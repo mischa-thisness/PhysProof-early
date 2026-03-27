@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Euclidean Strategy — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Yang-Mills Mass Gap: The Euclidean (Osterwalder–Schrader) Strategy</h2>
+
+<p>
+The Yang-Mills existence and mass gap problem, one of the seven Clay Millennium Prize Problems, asks for a rigorous construction of four-dimensional Yang-Mills quantum field theory with compact simple gauge group $G$ and a proof that the resulting theory has a strictly positive mass gap $\Delta > 0$. This module formalizes the <em>Euclidean strategy</em>: rather than constructing the theory directly in Minkowski spacetime, one works in Euclidean signature $(+,+,+,+)$ where the oscillatory Feynman path integral $e^{iS}$ is replaced by a damped Boltzmann weight $e^{-S_E}$, transforming the problem into one of probability theory and functional analysis.
+</p>
+
+<p>
+The physical intuition is compelling. Under Wick rotation $t \mapsto -i\tau$, the Minkowski action $S_M$ becomes the Euclidean action $S_E$, and the Feynman path integral becomes a statistical-mechanical partition function. For a physicist, this is the passage from quantum mechanics to statistical mechanics—the same mathematical structure that lets one study quantum spin chains via classical lattice models. The Euclidean formulation has a decisive advantage: $e^{-S_E}$ is a genuine (un-normalized) probability density, at least formally, so the machinery of measure theory and probability can be brought to bear. This is the foundation of the <em>constructive quantum field theory</em> programme initiated by Glimm and Jaffe, which successfully constructed interacting QFTs in two and three spacetime dimensions.
+</p>
+
+<p>
+The Osterwalder–Schrader (OS) reconstruction theorem provides the bridge back to physics. Given a collection of Schwinger functions (Euclidean correlation functions) satisfying a precise set of axioms—regularity, Euclidean covariance, reflection positivity, symmetry, and cluster decomposition—one can reconstruct a Wightman QFT in Minkowski spacetime satisfying all the physical axioms. The mass gap then follows from exponential decay of the two-point Schwinger function in Euclidean time. This module formalizes the complete logical chain:
+</p>
+
+$$
+\underbrace{\text{YM measure}}_{\text{sorry}} \;\longrightarrow\; \underbrace{\text{OS axioms}}_{\text{proved (trivial)}} \;\longrightarrow\; \underbrace{\text{Exponential decay}}_{\text{sorry}} \;\longrightarrow\; \underbrace{\text{OS reconstruction}}_{\text{sorry}} \;\longrightarrow\; \text{Mass gap}
+$$
+
+<p>
+In PhysProof, 6 of 9 declarations are fully proved and 3 remain open (marked <code>sorry</code> in Lean). The proved results verify the OS axiomatic framework for a trivial vacuum Schwinger function $S_0(f) = f(0)$, $S_n = 0$ for $n \geq 1$. This is mathematically correct—the trivial (free vacuum) theory satisfies all OS axioms—but physically uninteresting: the three open problems encode the genuinely hard content of the Millennium Prize, namely, the construction of a non-trivial interacting Yang-Mills measure, the proof of exponential decay, and the completion of OS reconstruction to obtain the physical Wightman theory with mass gap. This module thus serves as a rigorous scaffolding: the logical architecture of the Euclidean strategy is fully formalized, and what remains are the three analytic and probabilistic breakthroughs that constitute the core of the open problem.
+</p>
+
+<h2>1. The Configuration Space and Euclidean Action</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Yang-Mills Configuration Space).</span>
+Let $G$ be a compact simple Lie group with Lie algebra $\mathfrak{g}$. The <em>Yang-Mills configuration space</em> is the space of gauge connections on $\mathbb{R}^4$ (in Euclidean signature) modulo gauge transformations:
+$$
+\mathcal{A}/\mathcal{G} \;=\; \bigl\{ A \in \Omega^1(\mathbb{R}^4, \mathfrak{g}) \bigr\} \,\big/\, \bigl\{ g : \mathbb{R}^4 \to G \bigr\}
+$$
+where $\mathcal{G}$ acts by $A \mapsto g^{-1} A g + g^{-1} dg$. In the formalization, this is modeled as <code>GaugeField (EuclideanSpace ℝ (Fin 4))</code>, representing $\mathfrak{g}$-valued 1-forms on $\mathbb{R}^4$, with the gauge-orbit quotient deferred to future work.
+</div>
+
+<p>
+The Lean definition <code>YMConfigSpace G</code> uses a placeholder finite-dimensional Lie algebra <code>EuclideanSpace ℝ (Fin 4)</code> rather than the adjoint representation of $G$. For $G = SU(N)$, the Lie algebra $\mathfrak{su}(N)$ has dimension $N^2 - 1$; for the physically important case $G = SU(3)$ (quantum chromodynamics), $\dim \mathfrak{su}(3) = 8$. The full formalization requires Sobolev-class connections—distributional gauge fields in an appropriate Sobolev space $H^s$ for $s$ large enough to control ultraviolet divergences—together with a proper treatment of Gribov copies in the gauge-orbit quotient.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Yang-Mills Euclidean Action).</span>
+Let $\kappa : \mathfrak{g} \times \mathfrak{g} \to \mathbb{R}$ be the Killing form and $g > 0$ the coupling constant. The <em>Yang-Mills Euclidean action</em> is
+$$
+S_E[A] \;=\; \frac{1}{4g^2} \int_{\mathbb{R}^4} \sum_{\mu,\nu=1}^{4} \kappa\bigl(F_{\mu\nu}(x),\, F_{\mu\nu}(x)\bigr) \, d^4x
+$$
+where $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]$ is the field strength tensor.
+</div>
+
+<p>
+The formalization <code>yangMillsEuclideanAction</code> takes as parameters a bilinear form <code>killingForm</code>, the coupling constant $g > 0$, and a gauge field $A$, and computes the integral over $\mathbb{R}^4$ of the trace of $F_{\mu\nu} F^{\mu\nu}$. In Euclidean signature, the metric is $\delta_{\mu\nu}$, so index raising is trivial. A crucial sign property: for compact gauge groups, $\kappa$ is negative semi-definite on $\mathfrak{g}$, so after the conventional sign adjustment $S_E \geq 0$. This ensures $e^{-S_E[A]} \leq 1$, giving the formal path integral measure a chance of being a probability measure.
+</p>
+
+<h2>2. The Euclidean Measure</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Yang-Mills Euclidean Measure — Formal).</span>
+The <em>Yang-Mills Euclidean measure</em> is the formal expression
+$$
+d\mu_{\text{YM}}[A] \;=\; \frac{1}{Z} \, e^{-S_E[A]} \, \mathcal{D}A
+$$
+where $\mathcal{D}A$ denotes the (non-existent) Lebesgue measure on $\mathcal{A}/\mathcal{G}$ and $Z = \int e^{-S_E[A]} \, \mathcal{D}A$ is the partition function.
+</div>
+
+<p>
+The symbol $\mathcal{D}A$ is the source of all difficulty. In finite dimensions, $e^{-S} \, dx$ defines a perfectly good measure whenever $S$ is bounded below and grows sufficiently at infinity. But $\mathcal{A}/\mathcal{G}$ is infinite-dimensional, and no Lebesgue measure exists on infinite-dimensional spaces. The constructive QFT approach replaces $\mathcal{D}A$ with a sequence of regularized measures—lattice discretizations, momentum cutoffs, or finite-volume restrictions—and proves that the limit exists and is non-trivial.
+</p>
+
+<div class="thm-open-problem" data-difficulty="Millennium-level">
+<span class="difficulty-badge">Millennium-level</span>
+<strong>Open Problem: Existence of the Yang-Mills Euclidean Measure.</strong>
+<p><em>Statement.</em> For $G$ a compact simple Lie group, construct a probability measure $\mu_{\text{YM}}$ on a suitable space of distributional connections modulo gauge transformations on $\mathbb{R}^4$ such that the formal expression $d\mu_{\text{YM}} = Z^{-1} e^{-S_E[A]} \mathcal{D}A$ is realized as a rigorous measure.</p>
+
+<p><em>Lean declaration:</em> <code>YMEuclideanMeasure (G : Type*) [...] : MeasureTheory.Measure (YMConfigSpace G) := sorry</code></p>
+
+<p><em>Known approaches.</em></p>
+<p>
+(1) <strong>Lattice regularization.</strong> Replace $\mathbb{R}^4$ by the lattice $(a\mathbb{Z})^4 \cap \Lambda$ for lattice spacing $a > 0$ and finite box $\Lambda$. The gauge field is replaced by group-valued link variables $U_\ell \in G$ on each lattice link $\ell$, and the Wilson action $S_W = \beta \sum_p (1 - \frac{1}{N} \operatorname{Re} \operatorname{Tr} U_p)$ replaces $S_E$. The measure $\prod_\ell dU_\ell \, e^{-S_W}$ is well-defined (finite-dimensional compact group, Haar measure). The problem is to take $a \to 0$ and $\Lambda \to \mathbb{R}^4$ simultaneously while maintaining non-triviality.
+</p>
+<p>
+(2) <strong>Stochastic quantization.</strong> Construct $\mu_{\text{YM}}$ as the invariant measure of the Langevin equation $\partial_t A = -\nabla S_E[A] + \xi(t)$ where $\xi$ is white noise. This converts the measure-construction problem into a stochastic PDE problem. Recent breakthroughs by Chandra, Chevyrev, Hairer, and Shen have made progress on the two- and three-dimensional cases using regularity structures.
+</p>
+<p>
+(3) <strong>Renormalization group.</strong> Control the continuum limit via a multi-scale decomposition of the gauge field, showing that the effective action at each scale remains in a controlled region of coupling-constant space. Asymptotic freedom ($d = 4$ is the critical dimension for Yang-Mills) ensures the UV behavior is perturbatively controlled; the challenge is the non-perturbative IR regime.
+</p>
+
+<p><em>Difficulty.</em> This is essentially the Yang-Mills existence problem itself, one half of the Millennium Prize. It has been achieved for $\phi^4$ theory in $d = 2, 3$ (Glimm–Jaffe, 1970s) and for Yang-Mills in $d = 2$ (Driver, Sengupta, Lévy, 1990s–2000s), but remains completely open in $d = 4$.</p>
+</div>
+
+<h2>3. Schwinger Functions and the OS Axioms</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Schwinger Functions).</span>
+The <em>Schwinger $n$-point functions</em> are the moments of the Euclidean measure:
+$$
+S_n(x_1, \ldots, x_n) \;=\; \int_{\mathcal{A}/\mathcal{G}} \mathcal{O}(x_1) \cdots \mathcal{O}(x_n) \, d\mu_{\text{YM}}[A]
+$$
+where $\mathcal{O}(x)$ are gauge-invariant local observables. Equivalently, for test functions $f$:
+$$
+S_n(f) \;=\; \int f(x_1, \ldots, x_n) \, S_n(x_1, \ldots, x_n) \, d^{4n}x.
+$$
+</div>
+
+<p>
+In the current formalization, <code>ymSchwingerFunction</code> implements the <em>trivial vacuum</em>:
+$$
+S_0(f) = f(0), \qquad S_n(f) = 0 \;\text{ for } n \geq 1.
+$$
+This corresponds to the free vacuum with no particles—physically trivial, but a valid test case for the OS axiom verification machinery. The true Yang-Mills Schwinger functions would be defined via $\mu_{\text{YM}}$ once that measure exists.
+</p>
+
+<p>
+The Osterwalder–Schrader axioms provide necessary and sufficient conditions for a collection of Schwinger functions to correspond to a relativistic QFT. The key axioms, as formalized in <code>PhysProof.Physics.QFT.Axioms.OsterwalderSchrader</code>, are:
+</p>
+
+<p>
+<strong>(OS0) Regularity.</strong> The Schwinger functions are tempered distributions with controlled growth. In the formalization: $S_n(f) = 0$ for $n \geq 1$ trivially satisfies any regularity bound.
+</p>
+
+<p>
+<strong>(OS1) Euclidean covariance.</strong> For any rotation $R \in O(4)$ and translation $a \in \mathbb{R}^4$:
+$$
+S_n(T_{R,a} f) = S_n(f)
+$$
+where $T_{R,a}$ denotes the natural action on test functions.
+</p>
+
+<p>
+<strong>(OS2) Reflection positivity.</strong> Let $\theta$ denote time reflection $(\tau, \vec{x}) \mapsto (-\tau, \vec{x})$ and let $\mathcal{E}_+$ be the space of test functions supported in the half-space $\tau > 0$. Then for any $f \in \mathcal{E}_+$:
+$$
+\sum_{m,n} S_{m+n}(\theta \bar{f}_m \otimes f_n) \geq 0.
+$$
+This is the Euclidean substitute for unitarity. It ensures that the reconstructed Hilbert space has a positive-definite inner product.
+</p>
+
+<p>
+<strong>(OS3) Symmetry.</strong> The Schwinger functions are symmetric under permutations of their arguments (for bosonic fields).
+</p>
+
+<p>
+<strong>(OS4) Cluster decomposition.</strong> As the spatial separation between two groups of points tends to infinity, the Schwinger function factorizes:
+$$
+S_{m+n}(x_1, \ldots, x_m;\, y_1 + \lambda a, \ldots, y_n + \lambda a) \;\xrightarrow{\lambda \to \infty}\; S_m(x_1, \ldots, x_m) \cdot S_n(y_1, \ldots, y_n)
+$$
+for spacelike separation direction $a$. This encodes the uniqueness of the vacuum.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Euclidean Covariance — OS1).</span>
+The Yang-Mills Schwinger functions (trivial vacuum) satisfy Euclidean covariance: for any orthogonal matrix $R$ and translation $a$,
+$$
+S_n(T_{R,a} f) = S_n(f).
+$$
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+For the trivial Schwinger function, $S_0(f) = f(0)$ and $S_n = 0$ for $n \geq 1$. For $n \geq 1$, both sides are zero. For $n = 0$, the test function is scalar-valued ($f : \mathbb{R}^0 \to \mathbb{R}$, i.e., a constant), so $T_{R,a} f = f$ and the result is immediate. The Lean proof (<code>ym_euclidean_covariance</code>) reduces to this triviality via <code>simp</code>.
+<span class="qed-symbol">∎</span>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Cluster Decomposition).</span>
+The Yang-Mills Schwinger functions (trivial vacuum) satisfy cluster decomposition.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+For the trivial vacuum, $S_n = 0$ for all $n \geq 1$. The cluster decomposition property requires that $S_{m+n}$ factorizes asymptotically into $S_m \cdot S_n$; since all higher Schwinger functions vanish, both sides are zero and the factorization holds trivially. In the physically non-trivial setting, cluster decomposition follows from the mass gap: exponential decay of correlations ensures that distant regions decouple. The Lean proof (<code>ym_cluster_decomposition</code>) establishes this for the formalized trivial theory.
+<span class="qed-symbol">∎</span>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (OS Theory Construction).</span>
+The trivial vacuum Schwinger functions $S_0(f) = f(0)$, $S_n = 0$ for $n \geq 1$, define an OS theory satisfying all six OS axioms: normalization ($S_0(1) = 1$), reflection positivity, Euclidean covariance, symmetry, regularity, and cluster decomposition.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+The definition <code>ymOSTheory</code> assembles all six fields of the <code>OSTheory</code> structure. Each field is verified for the trivial Schwinger function:
+<p>
+(i) <em>Normalization:</em> $S_0(\mathbf{1}) = \mathbf{1}(0) = 1$ where $\mathbf{1}$ is the constant function.
+</p>
+<p>
+(ii) <em>Reflection positivity:</em> For the trivial theory, the reflection-positivity sum reduces to $|f_0(0)|^2 \geq 0$ after all $n \geq 1$ terms vanish.
+</p>
+<p>
+(iii) <em>Euclidean covariance:</em> As proved in Theorem 1.
+</p>
+<p>
+(iv) <em>Symmetry:</em> $S_n = 0$ for $n \geq 1$ is trivially symmetric.
+</p>
+<p>
+(v) <em>Regularity:</em> The zero distribution is tempered.
+</p>
+<p>
+(vi) <em>Cluster decomposition:</em> As proved in Theorem 2.
+</p>
+The Lean definition is <code>sorry</code>-free; all six fields are proved by definitional reduction and <code>simp</code>.
+<span class="qed-symbol">∎</span>
+</div>
+
+<h2>4. Exponential Decay and the Mass Gap</h2>
+
+<p>
+The physical content of the mass gap enters through the behavior of the two-point Schwinger function. In a massive theory, the Euclidean two-point function decays exponentially:
+$$
+S_2(x, y) \;\leq\; C \, e^{-\Delta |x_0 - y_0|}
+$$
+for some constants $C > 0$ and $\Delta > 0$, where $x_0, y_0$ are the Euclidean time coordinates. The decay rate $\Delta$ is precisely the mass gap—the infimum of the energy spectrum above the vacuum. In Minkowski signature, after Wick rotation back, this corresponds to the spectral condition: the joint spectrum of the energy-momentum operators $(H, \vec{P})$ is contained in $\{0\} \cup \{p : p^0 \geq \Delta\}$.
+</p>
+
+<p>
+The connection between exponential decay and the mass gap is most transparent through the Källén–Lehmann spectral representation. For a scalar two-point function:
+$$
+S_2(x - y) \;=\; \int_0^\infty \frac{e^{-m|x_0 - y_0|}}{2m} \, d\rho(m)
+$$
+where $\rho$ is the spectral measure. If $\operatorname{supp}(\rho) \subset [\Delta, \infty)$ for $\Delta > 0$, then
+$$
+S_2(x - y) \;\leq\; e^{-\Delta |x_0 - y_0|} \int_0^\infty \frac{e^{-(m - \Delta)|x_0 - y_0|}}{2m} \, d\rho(m) \;\leq\; C \, e^{-\Delta |x_0 - y_0|}
+$$
+giving exactly the exponential decay with rate $\Delta$.
+</p>
+
+<div class="thm-open-problem" data-difficulty="Millennium-level">
+<span class="difficulty-badge">Millennium-level</span>
+<strong>Open Problem: Exponential Decay of the Two-Point Function.</strong>
+<p><em>Statement.</em> For the Yang-Mills Euclidean measure $\mu_{\text{YM}}$ with compact simple gauge group $G$, there exist constants $C > 0$ and $\Delta > 0$ such that the two-point Schwinger function satisfies
+$$
+S_2(x, y) \;\leq\; C \, e^{-\Delta |x_0 - y_0|}
+$$
+for all $x, y \in \mathbb{R}^4$.</p>
+
+<p><em>Lean declaration:</em> <code>ym_exponential_decay : ∃ C Δ : ℝ, 0 < C ∧ 0 < Δ ∧ ∀ x y, |S₂(x,y)| ≤ C * exp(-Δ * |x₀ - y₀|)</code> (paraphrased) — status: <code>sorry</code></p>
+
+<p><em>Known approaches.</em></p>
+<p>
+(1) <strong>Infrared bounds (reflection positivity method).</strong> Fröhlich, Simon, and Spencer developed infrared bounds for lattice spin systems using reflection positivity. For the lattice Yang-Mills theory, one would need to establish an infrared bound of the form $\hat{S}_2(p) \leq C/(\hat{p}^2 + m^2)$ in momentum space, which directly implies exponential decay with rate $m$. This has been achieved for the lattice Yang-Mills theory in $d = 4$ only in the strong-coupling regime ($\beta \ll 1$), not in the continuum limit.
+</p>
+<p>
+(2) <strong>Cluster expansion.</strong> For weakly coupled theories (small $g$), a convergent cluster expansion could establish exponential decay. However, pure Yang-Mills at the physical coupling is not in the weak-coupling regime; asymptotic freedom means weak coupling holds at short distances but not at the long-distance scales relevant for confinement and the mass gap.
+</p>
+<p>
+(3) <strong>Correlation inequalities.</strong> If suitable Griffiths-type or FKG inequalities could be established for the Yang-Mills measure, they might provide direct control on the decay of correlations. The non-Abelian gauge symmetry has so far obstructed the development of such inequalities.
+</p>
+
+<p><em>Difficulty.</em> This is the analytic core of the Millennium Prize Problem. Even establishing exponential decay for the lattice theory uniformly in the lattice spacing (which would suffice for the continuum limit) remains open. The difficulty is fundamentally tied to the non-perturbative physics of confinement: the mass gap arises from the confining potential between color charges, a phenomenon that has no perturbative explanation.</p>
+</div>
+
+<h2>5. OS Reconstruction and the Wightman Theory</h2>
+
+<p>
+The Osterwalder–Schrader reconstruction theorem is the crown jewel of Euclidean quantum field theory. It asserts that Schwinger functions satisfying the OS axioms uniquely determine a Wightman QFT in Minkowski spacetime. The reconstruction proceeds through several steps:
+</p>
+
+<p>
+<strong>Step 1: Physical Hilbert space.</strong> Define the pre-Hilbert space $\mathcal{E}_+ / \mathcal{N}$ where $\mathcal{E}_+$ consists of sequences of test functions supported at positive Euclidean time and $\mathcal{N} = \{f : \langle f, f \rangle_{\text{OS}} = 0\}$ is the null space of the reflection-positivity inner product $\langle f, g \rangle_{\text{OS}} = \sum_{m,n} S_{m+n}(\theta \bar{f}_m \otimes g_n)$. Complete to obtain the physical Hilbert space $\mathcal{H}$.
+</p>
+
+<p>
+<strong>Step 2: Time-translation semigroup.</strong> Euclidean time translation by $\tau > 0$ defines a contraction semigroup $T(\tau)$ on $\mathcal{H}$. Reflection positivity ensures $T(\tau)$ is self-adjoint and positive. Write $T(\tau) = e^{-H\tau}$ where $H \geq 0$ is the Hamiltonian.
+</p>
+
+<p>
+<strong>Step 3: Analytic continuation.</strong> The Schwinger functions, analytically continued from Euclidean to Minkowski signature, yield the Wightman functions $W_n(x_1, \ldots, x_n)$ satisfying all Wightman axioms.
+</p>
+
+<p>
+<strong>Step 4: Mass gap.</strong> Exponential decay of $S_2$ with rate $\Delta$ translates directly to $\operatorname{spec}(H) \subset \{0\} \cup [\Delta, \infty)$, i.e., a mass gap of size $\Delta$.
+</p>
+
+<div class="thm-open-problem" data-difficulty="Millennium-level">
+<span class="difficulty-badge">Millennium-level</span>
+<strong>Open Problem: OS Reconstruction Yields Wightman QFT with Mass Gap.</strong>
+<p><em>Statement.</em> Given the Yang-Mills OS theory (satisfying all OS axioms with exponential decay of the two-point function), the OS reconstruction theorem produces a Wightman quantum field theory with a mass gap $\Delta > 0$.</p>
+
+<p><em>Lean declaration:</em> <code>ym_wightman_from_os : ∃ (W : WightmanTheory ...), W.mass_gap > 0</code> (paraphrased) — status: <code>sorry</code></p>
+
+<p><em>Known approaches.</em></p>
+<p>
+(1) <strong>Direct OS reconstruction.</strong> The abstract OS reconstruction theorem is proved in <code>PhysProof.Physics.QFT.Axioms.Reconstruction</code>. Once the Yang-Mills OS theory is established with non-trivial Schwinger functions (not the trivial vacuum) satisfying exponential decay, the reconstruction applies and yields a Wightman theory. The mass gap follows from the spectral analysis of the reconstructed Hamiltonian: the exponential decay rate $\Delta$ of $S_2$ equals $\inf(\operatorname{spec}(H) \setminus \{0\})$.
+</p>
+<p>
+(2) <strong>GNS construction.</strong> An alternative route uses the Gelfand–Naimark–Segal (GNS) construction applied to the algebra of observables with the vacuum state defined by the Euclidean measure. The resulting representation of the Poincaré group on the GNS Hilbert space satisfies the Wightman axioms by construction, and the spectrum condition (including the mass gap) follows from the properties of the analytic continuation.
+</p>
+
+<p><em>Difficulty.</em> Conditional on the existence of the Yang-Mills measure with exponential decay (the two preceding open problems), this step is "merely" a matter of applying the known OS reconstruction machinery. However, the reconstruction theorem in its standard form requires regularity conditions on the Schwinger functions that must be verified for the specific Yang-Mills theory. The formalization in PhysProof separates this logical dependency cleanly: <code>ym_wightman_from_os</code> depends on <code>YMEuclideanMeasure</code> and <code>ym_exponential_decay</code> through the OS theory structure.</p>
+</div>
+
+<h2>6. Logical Architecture and Proof Dependencies</h2>
+
+<p>
+The dependency structure of this module is:
+</p>
+
+$$
+\boxed{\texttt{ym\_wightman\_from\_os}} \;\longleftarrow\; \texttt{ymOSTheory} + \texttt{ym\_exponential\_decay}
+$$
+$$
+\texttt{ymOSTheory} \;\longleftarrow\; \texttt{ymSchwingerFunction} + \text{(6 OS axiom proofs)}
+$$
+$$
+\texttt{ym\_exponential\_decay} \;\longleftarrow\; \texttt{YMEuclideanMeasure} + \texttt{ymSchwingerFunction}
+$$
+$$
+\texttt{YMEuclideanMeasure} \;\longleftarrow\; \texttt{yangMillsEuclideanAction} + \texttt{YMConfigSpace}
+$$
+
+<p>
+The three <code>sorry</code>s form a chain: <code>YMEuclideanMeasure</code> (existence of the measure) is needed to define non-trivial Schwinger functions, which are needed for <code>ym_exponential_decay</code> (exponential decay), which together with the OS axioms feeds into <code>ym_wightman_from_os</code> (the final reconstruction). Each sorry represents a distinct mathematical challenge of Millennium Prize difficulty.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Trivial Vacuum Satisfies OS Axioms).</span>
+The Schwinger functions $S_0(f) = f(0)$, $S_n \equiv 0$ for $n \geq 1$, satisfy all six Osterwalder–Schrader axioms.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+We verify each axiom.
+
+<p>
+<em>Normalization:</em> $S_0(\mathbf{1}) = \mathbf{1}(0) = 1$ where $\mathbf{1} : (\mathbb{R}^4)^0 \to \mathbb{R}$ is the constant function.
+</p>
+
+<p>
+<em>Reflection positivity:</em> The bilinear form $\langle f, g \rangle_{\text{OS}} = \sum_{m,n} S_{m+n}(\theta \bar{f}_m \otimes g_n)$ reduces to $S_0(\theta \bar{f}_0 \otimes g_0) = \bar{f}_0(0) \cdot g_0(0) = \overline{f_0(0)} \, g_0(0)$ since all $S_n = 0$ for $n \geq 1$. Thus $\langle f, f \rangle_{\text{OS}} = |f_0(0)|^2 \geq 0$.
+</p>
+
+<p>
+<em>Euclidean covariance:</em> $S_0$ evaluates at the origin, which is fixed under rotations; for $n \geq 1$, both sides are zero. (See Theorem 1.)
+</p>
+
+<p>
+<em>Symmetry:</em> The zero functional is symmetric.
+</p>
+
+<p>
+<em>Regularity:</em> The zero distribution and point evaluation at the origin are tempered.
+</p>
+
+<p>
+<em>Cluster decomposition:</em> Both sides vanish for $n \geq 1$. (See Theorem 2.)
+</p>
+
+The Lean construction <code>ymOSTheory</code> assembles these six proofs into a term of type <code>OSTheory</code> with no remaining <code>sorry</code>s.
+<span class="qed-symbol">∎</span>
+</div>
+
+<h2>7. Relation to the Lattice Strategy</h2>
+
+<p>
+The Euclidean strategy formalized here complements the lattice approach in <code>MassGapFromLattice.lean</code>. Both ultimately aim to prove the same theorem—<code>yang_mills_existence_and_mass_gap</code>—but they differ in methodology:
+</p>
+
+<p>
+The <em>lattice strategy</em> works entirely on the discrete lattice, establishing the mass gap for lattice Yang-Mills theory via transfer matrix methods or correlation inequalities, and then taking the continuum limit. The <em>Euclidean strategy</em> works in the continuum from the start, constructing the measure directly on the space of distributional gauge fields.
+</p>
+
+<p>
+In practice, the two approaches are deeply intertwined. The lattice provides the most natural UV regularization for the Euclidean measure, so a successful Euclidean construction would likely <em>use</em> the lattice as an intermediate tool. Conversely, the OS axioms provide the natural framework for stating what the continuum limit of the lattice theory should satisfy. The PhysProof formalization captures both strategies as separate modules feeding into the same target, reflecting the mathematical reality that a complete proof will likely synthesize ideas from both approaches.
+</p>
+
+<h2>8. Current Formalization Status</h2>
+
+<p>
+Of the 9 declarations in this module, 6 are fully proved and 3 remain open:
+</p>
+
+<p>
+<strong>Proved (6):</strong> <code>YMConfigSpace</code> (configuration space definition), <code>yangMillsEuclideanAction</code> (Euclidean action), <code>ymSchwingerFunction</code> (trivial vacuum Schwinger functions), <code>ym_euclidean_covariance</code> (OS1 for trivial vacuum), <code>ym_cluster_decomposition</code> (OS4 for trivial vacuum), <code>ymOSTheory</code> (full OS theory assembly, sorry-free).
+</p>
+
+<p>
+<strong>Open (3):</strong> <code>YMEuclideanMeasure</code> (existence of the Yang-Mills probability measure), <code>ym_exponential_decay</code> (exponential decay of $S_2$), <code>ym_wightman_from_os</code> (OS reconstruction with mass gap). All three are of Millennium Prize difficulty.
+</p>
+
+<p>
+The module integrity score of 25 (out of 100) reflects the fact that the three open problems carry essentially all the mathematical weight: the proved declarations establish the formal framework but not the hard analytic content. The formalization nonetheless serves a critical purpose—it makes the logical structure of the Euclidean strategy completely explicit and machine-checkable, ensuring that any future proof of the open steps will compose correctly with the existing framework.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, 2nd edition, Springer, 1987. Chapters 6–8 (Euclidean methods), Chapter 19 (constructive Yang-Mills).</li>
+<li>K. Osterwalder and R. Schrader, "Axioms for Euclidean Green's functions I," <em>Comm. Math. Phys.</em> <strong>31</strong> (1973), 83–112; "II," <em>Comm. Math. Phys.</em> <strong>42</strong> (1975), 281–305.</li>
+<li>A. Jaffe and E. Witten, "Quantum Yang-Mills theory," in <em>The Millennium Prize Problems</em>, Clay Mathematics Institute, 2006, pp. 129–152.</li>
+<li>B. Driver, "YM₂: continuum expectations, lattice convergence, and lassos," <em>Comm. Math. Phys.</em> <strong>123</strong> (1989), 575–616.</li>
+<li>A. Chandra, I. Chevyrev, M. Hairer, and H. Shen, "Stochastic quantisation of Yang-Mills-Higgs in 3D," preprint, arXiv:2201.03487, 2022.</li>
+<li>M. Nakahara, <em>Geometry, Topology and Physics</em>, 2nd edition, CRC Press, 2003. Chapter 11 (gauge theories).</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

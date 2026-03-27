@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compact Simple Groups — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Compact Simple Lie Groups: The Killing–Cartan Classification in Lean 4</h2>
+
+<p>
+The gauge symmetries of fundamental physics are encoded by compact simple Lie groups. The Standard Model of particle physics rests on the gauge group $\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)$, where $\mathrm{SU}(3)$ governs the strong nuclear force (quantum chromodynamics) and $\mathrm{SU}(2)$ governs the weak nuclear force. Grand unified theories embed this product into a single compact simple group — $\mathrm{SU}(5)$ in the Georgi–Glashow model, $\mathrm{SO}(10)$ in the Pati–Salam framework, or the exceptional group $E_6$ in string-inspired unification. The Clay Mathematics Institute's formulation of the Yang–Mills existence and mass gap problem quantifies <em>universally</em> over all compact simple gauge groups $G$: one must show that for any such $G$, there exists a non-trivial quantum Yang–Mills theory on $\mathbb{R}^4$ satisfying the Wightman axioms and exhibiting a positive mass gap $\Delta > 0$. The classification of compact simple Lie groups — the Killing–Cartan classification — therefore serves as the domain of this universal quantifier, and its formalization is a prerequisite for any rigorous statement of the problem.
+</p>
+
+<p>
+This module of the PhysProof library formalizes the classification itself: four infinite families $A_n = \mathrm{SU}(n+1)$, $B_n = \mathrm{SO}(2n+1)$, $C_n = \mathrm{Sp}(2n)$, $D_n = \mathrm{SO}(2n)$, and five exceptional groups $G_2, F_4, E_6, E_7, E_8$, encoded as Dynkin diagram types. The typeclass <code>CompactSimpleLieGroup</code> captures the algebraic and topological conditions a group must satisfy, while concrete instances for $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$ — the physically most urgent cases — are proved from matrix group structure. A subtle but critical design choice, corrected during development, concerns the definition of simplicity: the standard Lie group notion requires only that <em>connected</em> closed normal subgroups be trivial or the whole group, not all closed normal subgroups. This distinction is essential because physically important groups like $\mathrm{SU}(n)$ have finite discrete centers $Z(\mathrm{SU}(n)) \cong \mathbb{Z}/n\mathbb{Z}$, which would otherwise violate the simplicity condition.
+</p>
+
+<h2>1. Simplicity for Lie Groups</h2>
+
+<p>
+The notion of simplicity for Lie groups diverges from that for abstract groups. A connected Lie group $G$ may have a nontrivial finite center yet still be "simple" in the Lie-theoretic sense. The correct definition, following Bröcker–tom Dieck [2] and Knapp [1], is:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Compact Simple Lie Group).</span>
+A topological group $G$ is a <em>compact simple Lie group</em> if:
+<ol style="margin-top:0.5em;">
+<li>$G$ is a compact, connected, Hausdorff topological group;</li>
+<li>$G$ is non-abelian: there exist $g, h \in G$ with $gh \neq hg$;</li>
+<li>every connected closed normal subgroup $N \trianglelefteq G$ satisfies $N = \{e\}$ or $N = G$;</li>
+<li>$G$ has no small subgroups: there exists an open neighborhood $U \ni e$ containing no nontrivial subgroup.</li>
+</ol>
+</div>
+
+<p>
+Condition (iv) is the no-small-subgroups property, equivalent (by the Gleason–Yamabe theorem, resolving Hilbert's fifth problem) to $G$ admitting a smooth manifold structure making it a Lie group. For matrix groups such as $\mathrm{SU}(n) \subset \mathrm{GL}(n, \mathbb{C})$, this follows from an eigenvalue argument: matrices sufficiently close to the identity in $\mathrm{GL}(n, \mathbb{C})$ have all eigenvalues near $1$, so any subgroup contained in a sufficiently small ball is trivial.
+</p>
+
+<p>
+The formalization encodes this as a Lean typeclass with fields <code>topGroup</code>, <code>compact</code>, <code>connected</code>, <code>t2</code>, <code>non_abelian</code>, <code>simple</code>, and <code>noSmallSubgroups</code>. The critical point — that condition (iii) quantifies over <em>connected</em> closed normal subgroups — was a correction made during development. The original definition required all closed normal subgroups to be trivial or $G$, which is unsatisfiable for $\mathrm{SU}(n)$ since $Z(\mathrm{SU}(n)) \cong \mathbb{Z}/n\mathbb{Z}$ is a proper nontrivial closed normal subgroup.
+</p>
+
+<h2>2. The Killing Form and Structural Theorems</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Lie Algebra Simplicity).</span>
+Let $G$ be a compact simple Lie group. Then $G$ has no proper non-trivial connected closed normal subgroups, i.e., the Lie algebra $\mathfrak{g}$ is simple.
+</div>
+
+<div class="thm-proof">
+This is immediate from the typeclass axiom <code>CompactSimpleLieGroup.simple</code>. For connected compact Lie groups, simplicity of the Lie algebra $\mathfrak{g}$ is equivalent to the topological condition: a connected closed normal subgroup $N \trianglelefteq G$ corresponds to an ideal $\mathfrak{n} \trianglelefteq \mathfrak{g}$ via the Lie functor, and the correspondence is bijective for connected subgroups. <span style="float:right;">$\square$</span>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Killing Form Negative Definiteness).</span>
+Let $G$ be a compact simple Lie group with Lie algebra $\mathfrak{g}$. The Killing form
+$$B(X, Y) = \operatorname{Tr}(\operatorname{ad}_X \circ \operatorname{ad}_Y)$$
+is negative definite on $\mathfrak{g}$.
+</div>
+
+<div class="thm-proof">
+Since $G$ is compact, it admits a bi-invariant Riemannian metric (via averaging a left-invariant metric over the Haar measure). The Killing form $B$ is a symmetric bilinear form on $\mathfrak{g}$ that is $\operatorname{Ad}$-invariant. For a simple Lie algebra $\mathfrak{g}$, any $\operatorname{Ad}$-invariant bilinear form is proportional to the Killing form (by Schur's lemma applied to the adjoint representation). Since $G$ is compact, the adjoint representation $\operatorname{ad}_X$ is skew-symmetric with respect to the bi-invariant inner product, i.e., $\operatorname{ad}_X \in \mathfrak{so}(\mathfrak{g})$. Therefore $\operatorname{Tr}(\operatorname{ad}_X^2) \leq 0$, with equality only if $\operatorname{ad}_X = 0$. For a non-abelian simple Lie algebra, $\operatorname{ad}_X = 0$ implies $X = 0$ (the center of a simple Lie algebra is trivial). Thus $B(X, X) < 0$ for all $X \neq 0$. <span style="float:right;">$\square$</span>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Finite Center).</span>
+The center $Z(G)$ of a compact simple Lie group $G$ is finite.
+</div>
+
+<div class="thm-proof">
+The center $Z(G)$ is a closed normal subgroup of $G$. As a closed subgroup of a compact group, $Z(G)$ is compact. Since $G$ is non-abelian, $Z(G) \neq G$. Since $G$ is simple (in the connected-subgroup sense), the identity component $Z(G)_0$ must be trivial: $Z(G)_0 = \{e\}$. Combined with the no-small-subgroups property and van Dantzig's theorem (available in Mathlib as <code>exist_openNormalSubgroup_sub_open_nhds_of_one</code>), the center is totally disconnected and discrete. A discrete closed subgroup of a compact group is finite. <span style="float:right;">$\square$</span>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Positive Lie Algebra Dimension).</span>
+For any compact simple Lie group $G$, $\dim \mathfrak{g} \geq 3$.
+</div>
+
+<div class="thm-proof">
+The smallest compact simple Lie group is $\mathrm{SU}(2) \cong S^3$, with $\dim \mathfrak{su}(2) = 3$. Since $G$ is non-abelian, $\dim \mathfrak{g} \geq 2$, but a $2$-dimensional Lie algebra over $\mathbb{R}$ is solvable (all $2$-dimensional Lie algebras are either abelian or isomorphic to the non-abelian solvable algebra), hence not simple. Therefore $\dim \mathfrak{g} \geq 3$. In the formalization, this is verified by case analysis on the Dynkin diagram types: $A_n$ gives $n(n+2) \geq 3$, $B_n$ gives $n(2n+1) \geq 10$, $C_n$ gives $n(2n+1) \geq 21$, $D_n$ gives $n(2n-1) \geq 28$, and the exceptionals are all $\geq 14$. <span style="float:right;">$\square$</span>
+</div>
+
+<h2>3. The Dynkin Classification</h2>
+
+<p>
+The formalization encodes the nine types of Dynkin diagrams as an inductive type with dimension formulas:
+</p>
+
+$$\begin{array}{lll}
+A_n \; (n \geq 1): & \mathrm{SU}(n+1), & \dim = n(n+2) \\
+B_n \; (n \geq 2): & \mathrm{SO}(2n+1), & \dim = n(2n+1) \\
+C_n \; (n \geq 3): & \mathrm{Sp}(2n), & \dim = n(2n+1) \\
+D_n \; (n \geq 4): & \mathrm{SO}(2n), & \dim = n(2n-1) \\
+G_2: & \dim = 14, \quad F_4: & \dim = 52 \\
+E_6: & \dim = 78, \quad E_7: & \dim = 133 \\
+E_8: & \dim = 248 &
+\end{array}$$
+
+<p>
+The classification theorem asserts that every compact simple Lie group corresponds to exactly one of these types. This is the deepest result in the module and remains unproved in the formalization.
+</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Open Problem: Dynkin Type Assignment.</strong>
+<p>
+<em>Statement:</em> A compact simple Lie group $G$ has <em>Dynkin type</em> $\tau$ if its root system is isomorphic to the root system of $\tau$. The predicate <code>HasDynkinType</code> encodes this as a <code>Prop</code>; the classification is the assertion that some such $\tau$ exists.
+</p>
+<p>
+<em>Known approaches:</em> Construct a maximal torus $T \subset G$ (exists by the maximal torus theorem for compact Lie groups). The roots of $\mathfrak{g}$ with respect to $\mathfrak{t}$ form a root system $\Phi \subset \mathfrak{t}^*$. Classify $\Phi$ by its Dynkin diagram. The full proof requires: (a) the maximal torus theorem, (b) the root space decomposition of $\mathfrak{g}_\mathbb{C}$, (c) the axioms of root systems, and (d) the classification of irreducible root systems by Dynkin diagrams.
+</p>
+<p>
+<em>Difficulty:</em> This is the full Killing–Cartan classification, requiring substantial Lie algebra machinery not yet available in Mathlib. The root system classification alone is a major formalization effort.
+</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Open Problem: The Classification Theorem.</strong>
+<p>
+<em>Statement:</em> Every compact simple Lie group corresponds to a Dynkin diagram type. Formally: for every compact simple Lie group $G$, there exists a Dynkin type $\tau$ such that $G$ has Dynkin type $\tau$.
+</p>
+<p>
+<em>Known approaches:</em> This is the culmination of <code>HasDynkinType</code> — once root systems and their classification are in place, one shows that every compact simple $G$ yields an irreducible root system, which must be one of the nine types. See Knapp [1, Ch. VI] and Hall [4, Ch. 7–8].
+</p>
+<p>
+<em>Difficulty:</em> Depends on <code>HasDynkinType</code> and the full root system classification. Estimated at several thousand lines of Lean.
+</p>
+</div>
+
+<h2>4. Givens Rotations and Path-Connectedness of $\mathrm{SO}(n)$</h2>
+
+<p>
+The proof that $\mathrm{SU}(n)$ and $\mathrm{SO}(n)$ are connected — essential for the simplicity axiom — relies on Givens rotations. A Givens rotation $G_{pq}(\theta)$ is the $n \times n$ matrix that agrees with the identity except in the $2 \times 2$ block at rows and columns $\{p, q\}$, where it contains the rotation:
+</p>
+
+$$G_{pq}(\theta)_{ij} = \begin{cases} \cos\theta & \text{if } i = j \in \{p, q\} \\ -\sin\theta & \text{if } i = p, \, j = q \\ \sin\theta & \text{if } i = q, \, j = p \\ \delta_{ij} & \text{otherwise} \end{cases}$$
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Givens Rotation is Orthogonal).</span>
+For $p \neq q$, $G_{pq}(\theta) \in \mathrm{O}(n)$, i.e., $G_{pq}(\theta) \cdot G_{pq}(\theta)^\top = I$.
+</div>
+
+<div class="thm-proof">
+We verify $(G \cdot G^\top)_{ij} = \sum_k G_{ik} G_{jk} = \delta_{ij}$. The sum splits according to whether $k \in \{p, q\}$ or not. For $i, j \notin \{p, q\}$, only $k = i$ contributes and gives $\delta_{ij}$. For $i = p, j = p$: $\cos^2\theta + \sin^2\theta = 1$. For $i = p, j = q$: $\cos\theta \cdot (-\sin\theta) + (-\sin\theta)(-\cos\theta) = 0$ — wait, more carefully, $G_{p,p} G_{q,p} + G_{p,q} G_{q,q} = \cos\theta \cdot \sin\theta + (-\sin\theta)\cos\theta = 0$. All remaining cases follow by symmetry. <span style="float:right;">$\square$</span>
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Givens Rotation has Determinant One).</span>
+For $p \neq q$, $\det G_{pq}(\theta) = 1$.
+</div>
+
+<div class="thm-proof">
+The matrix $G_{pq}(\theta)$ differs from the identity only in the $2 \times 2$ submatrix at rows and columns $\{p, q\}$. By the block structure of the determinant (or by cofactor expansion along rows other than $p$ and $q$, each contributing a factor of $1$), $\det G_{pq}(\theta) = \det \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix} = \cos^2\theta + \sin^2\theta = 1$. <span style="float:right;">$\square$</span>
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Path-Connectedness of $\mathrm{SO}(n)$).</span>
+Every element of $\mathrm{SO}(n)$ can be joined to the identity by a continuous path through $\mathrm{SO}(n)$.
+</div>
+
+<div class="thm-proof">
+Proceed by induction on $n$. For $n = 1$, $\mathrm{SO}(1) = \{1\}$ is trivially connected. For the induction step, given $A \in \mathrm{SO}(n)$, use Givens rotations to perform column elimination: there exist $\theta_1, \ldots, \theta_{n-1}$ such that $A \cdot G_{1,2}(\theta_1) \cdots G_{1,n}(\theta_{n-1})$ has first column equal to $e_1$. Since the product has determinant $1$, the remaining $(n-1) \times (n-1)$ block lies in $\mathrm{SO}(n-1)$. By the induction hypothesis, this block is path-connected to $I_{n-1}$, and each Givens factor $G_{1,k}(\theta_k)$ is connected to the identity via $t \mapsto G_{1,k}(t\theta_k)$. Composing these paths gives a continuous path from $A$ to $I_n$ in $\mathrm{SO}(n)$. <span style="float:right;">$\square$</span>
+</div>
+
+<h2>5. The Physically Relevant Instances</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem ($\mathrm{SU}(2)$ is Compact Simple).</span>
+The special unitary group $\mathrm{SU}(2)$ is a compact simple Lie group.
+</div>
+
+<div class="thm-proof">
+<em>Compactness:</em> $\mathrm{SU}(2) = \{U \in M_2(\mathbb{C}) : U^*U = I, \det U = 1\}$ is a closed and bounded subset of $M_2(\mathbb{C}) \cong \mathbb{R}^8$, hence compact by the Heine–Borel theorem. Explicitly, $\mathrm{SU}(2) \cong S^3$ via $\begin{pmatrix} \alpha & -\bar{\beta} \\ \beta & \bar{\alpha}\end{pmatrix}$ with $|\alpha|^2 + |\beta|^2 = 1$.
+
+<em>Connectedness:</em> $S^3$ is path-connected. Alternatively, use the Givens rotation path argument.
+
+<em>Non-abelianity:</em> The Pauli-type matrices $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ and $\begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}$ do not commute.
+
+<em>Simplicity:</em> The Lie algebra $\mathfrak{su}(2)$ has dimension $3$ and is isomorphic to $\mathfrak{so}(3)$. Every non-zero ideal of a $3$-dimensional simple Lie algebra equals the whole algebra (since any non-zero ideal must have dimension $\geq 1$, and the bracket relations $[e_1, e_2] = e_3$, $[e_2, e_3] = e_1$, $[e_3, e_1] = e_2$ force the ideal to be everything).
+
+<em>Hausdorff and no-small-subgroups:</em> Both follow from the matrix topology. <span style="float:right;">$\square$</span>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem ($\mathrm{SU}(3)$ is Compact Simple).</span>
+The special unitary group $\mathrm{SU}(3)$ is a compact simple Lie group.
+</div>
+
+<div class="thm-proof">
+Compactness and Hausdorff follow as for $\mathrm{SU}(2)$: $\mathrm{SU}(3)$ is a closed bounded subset of $M_3(\mathbb{C})$. Connectedness follows from the Givens rotation argument and path-connectedness of $\mathrm{SO}(n)$ adapted to the unitary case. Non-abelianity is verified by exhibiting two non-commuting elements (e.g., embed the non-commuting $\mathrm{SU}(2)$ elements into the upper-left $2 \times 2$ block). Simplicity of $\mathfrak{su}(3)$ requires showing it has no proper non-zero ideals; this is established by direct computation using the Gell-Mann basis $\{\lambda_1, \ldots, \lambda_8\}$ and the bracket relations $[T_a, T_b] = i f_{abc} T_c$, where $f_{abc}$ are the $\mathrm{SU}(3)$ structure constants. The structure constants are non-degenerate in the sense that the adjoint representation is irreducible, forcing any ideal to be $\{0\}$ or $\mathfrak{su}(3)$. <span style="float:right;">$\square$</span>
+</div>
+
+<h2>6. Remaining Open Instances</h2>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<strong>Open Problem: $\mathrm{SU}(n)$ is Compact Simple for $n \geq 2$.</strong>
+<p>
+<em>Statement:</em> For all $n \geq 2$, $\mathrm{SU}(n)$ satisfies the <code>CompactSimpleLieGroup</code> typeclass.
+</p>
+<p>
+<em>Status:</em> The concrete cases $\mathrm{SU}(2)$ and $\mathrm{SU}(3)$ are fully proved. The general instance is blocked by the Lie algebra simplicity of $\mathfrak{su}(n)$, which requires the adjoint representation and the Lie algebra–group correspondence. Establishing irreducibility of $\operatorname{ad} : \mathfrak{su}(n) \to \mathfrak{gl}(\mathfrak{su}(n))$ for general $n$ requires Schur's lemma applied to $\mathrm{SU}(n)$-representations, estimated at 500+ lines of Lean. Non-abelianity follows from embedding $\mathrm{SU}(2) \hookrightarrow \mathrm{SU}(n)$ into the upper-left block.
+</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<strong>Open Problem: $\mathrm{SO}(n)$ is Compact Simple for $n \geq 3$, $n \neq 4$.</strong>
+<p>
+<em>Statement:</em> For $n \geq 3$ with $n \neq 4$, $\mathrm{SO}(n)$ satisfies <code>CompactSimpleLieGroup</code>.
+</p>
+<p>
+<em>Status:</em> The exclusion of $n = 4$ is essential: $\mathrm{SO}(4) \cong (\mathrm{SU}(2) \times \mathrm{SU}(2)) / \mathbb{Z}_2$ is not simple, since each $\mathrm{SU}(2)$ factor gives a connected closed normal subgroup. Compactness, connectedness (via the Givens rotation lemma <code>so_joined_all</code>), and Hausdorff are proved. Simplicity of $\mathfrak{so}(n)$ for $n \geq 3$, $n \neq 4$ requires showing the adjoint representation is irreducible, again blocked by the Lie algebra–group correspondence machinery. The no-small-subgroups property requires the eigenvalue argument from Montgomery–Zippin.
+</p>
+</div>
+
+<h2>7. Architecture and Design Decisions</h2>
+
+<p>
+The formalization makes several deliberate design choices. First, the <code>CompactSimpleLieGroup</code> typeclass is a <code>Prop</code>-valued class on groups already carrying a topology, rather than a structure bundling a manifold. This avoids the need for a full smooth manifold formalization, deferring it to the no-small-subgroups axiom (which implies Lie group structure by Gleason–Yamabe). Second, the Dynkin diagrams are encoded as a pure inductive type with constructors <code>A n</code>, <code>B n</code>, <code>C n</code>, <code>D n</code>, <code>G2</code>, <code>F4</code>, <code>E6</code>, <code>E7</code>, <code>E8</code>, with rank constraints encoded as hypotheses rather than subtypes. The dimension function <code>lieDim</code> is a simple match expression, and its positivity is proved by <code>omega</code> after case analysis. Third, the exceptional groups are introduced as opaque types satisfying the typeclass, since the Yang–Mills problem only needs their <em>existence</em> as compact simple groups, not their explicit matrix realizations.
+</p>
+
+<p>
+Of the 14 declarations carrying proof obligations, 10 are fully proved. The four remaining open problems — <code>HasDynkinType</code>, <code>compact_simple_classification</code>, <code>instCompactSimpleLieGroupSU</code>, and <code>SOSimple</code> — share a common bottleneck: the Lie algebra–group correspondence and the adjoint representation theory that are not yet available in Mathlib at the required level of generality. The abstract typeclass and the classification statement's type signature are unaffected by these gaps.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Knapp, A. W. <em>Lie Groups Beyond an Introduction</em> (2nd ed.). Birkhäuser, 2002. Ch. VI: classification of compact simple Lie groups via Dynkin diagrams.</li>
+<li>Bröcker, T. and tom Dieck, T. <em>Representations of Compact Lie Groups</em>. Springer, 1985. Ch. I, Def. 3.11: definition of simple Lie group.</li>
+<li>Adams, J. F. <em>Lectures on Lie Groups</em>. University of Chicago Press, 1969.</li>
+<li>Hall, B. C. <em>Lie Groups, Lie Algebras, and Representations</em> (2nd ed.). Springer, 2015. Ch. 7–8: root systems, Dynkin diagrams, classification.</li>
+<li>Killing, W. "Die Zusammensetzung der stetigen endlichen Transformationsgruppen." <em>Math. Ann.</em>, 1888–1890.</li>
+<li>Cartan, É. "Sur la structure des groupes de transformations finis et continus." Thesis, Paris, 1894.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

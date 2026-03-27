@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical Constants — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Physical Constants as Dimensionally Typed Quantities</h2>
+
+<p>
+Every calculation in theoretical physics begins with a handful of universal numbers: the reduced Planck constant $\hbar$, the speed of light $c$, the gravitational constant $G$, the elementary charge $e$, and the Boltzmann constant $k_B$. These constants set the scales of quantum mechanics, relativity, gravitation, electromagnetism, and thermodynamics respectively. A remarkable amount of physics can go wrong — and historically has gone wrong — when these constants are handled carelessly: a missing factor of $c^2$ famously delayed early relativistic calculations, and the Mars Climate Orbiter was lost in 1999 due to an undetected unit mismatch between pound-force seconds and newton-seconds. The purpose of this module is to make such errors impossible at the level of the type checker.
+</p>
+
+<p>
+In the PhysProof library, each physical constant is not merely a real number but a <em>typed quantity</em>: a value tagged with its physical dimension. The reduced Planck constant $\hbar$ carries the dimension of action, $\text{M}\,\text{L}^2\,\text{T}^{-1}$; the speed of light $c$ carries the dimension of velocity, $\text{L}\,\text{T}^{-1}$; the gravitational constant $G$ carries the dimension $\text{L}^3\,\text{M}^{-1}\,\text{T}^{-2}$. When these constants appear in downstream formulas — the Yang–Mills Lagrangian, the spectral gap definition, energy inequalities — Lean's type system enforces dimensional consistency automatically. An expression like $\hbar + c$ would fail to type-check, because one cannot add an action to a velocity. This is the formalization strategy advocated by the dimensional analysis literature and adopted in modern computer algebra systems, here realized in a proof assistant where the dimensional constraints become logical propositions that participate in proofs.
+</p>
+
+<p>
+Following standard practice in quantum field theory (Weinberg, 1995, §1.1; Peskin and Schroeder, 1995), we work in <em>natural units</em> where $\hbar = c = 1$. This is captured by a Lean typeclass <code>NaturalUnits</code> that carries proofs of these equalities, allowing theorems to be stated generically over any unit system and specialized to natural units when needed. An extension, <code>PlanckUnits</code>, additionally sets $G = 1$, which is the regime relevant for quantum gravity. All five constants are defined with numerical value $1$ in the formalization; their SI values (drawn from the CODATA 2018 recommended values) are recorded in docstrings for reference but play no role in proofs. What <em>does</em> matter mathematically — and what is proved — is that each constant is strictly positive, a fact that feeds into spectral bounds, energy positivity, and norm estimates throughout the library. This module is one of the few completely sorry-free files in PhysProof: every definition and theorem is fully proved, with no open gaps.
+</p>
+
+<h2>1. Dimensional Framework</h2>
+
+<p>
+We briefly recall the dimensional infrastructure from the companion <code>Units</code> module on which the present file depends. A <em>dimension</em> is a 7-tuple of integers recording the exponents of the SI base dimensions:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Dimension).</span>
+A physical dimension is an element $d \in \mathbb{Z}^7$, written
+$$d = (\ell, m, t, i, \theta, n, j),$$
+representing the dimensional formula $\text{L}^\ell \, \text{M}^m \, \text{T}^t \, \text{I}^i \, \Theta^\theta \, \text{N}^n \, \text{J}^j$, where $\text{L}$ is length, $\text{M}$ is mass, $\text{T}$ is time, $\text{I}$ is electric current, $\Theta$ is thermodynamic temperature, $\text{N}$ is amount of substance, and $\text{J}$ is luminous intensity.
+</div>
+
+<p>
+A <em>quantity</em> of dimension $d$ is simply a real number tagged with $d$:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Quantity).</span>
+For a dimension $d$, the type $\operatorname{Quantity}(d)$ is defined as $\mathbb{R}$, equipped with the constraint that arithmetic operations respect dimensional rules. In Lean, $\operatorname{Quantity}(d)$ is a type alias for $\mathbb{R}$ parameterized by $d$, so that $\operatorname{Quantity}(d_1)$ and $\operatorname{Quantity}(d_2)$ are distinct types when $d_1 \neq d_2$.
+</div>
+
+<p>
+The key named dimensions used in this module are:
+</p>
+
+$$\operatorname{action} = (2,\, 1,\, -1,\, 0,\, 0,\, 0,\, 0) \quad \longleftrightarrow \quad \text{M}\,\text{L}^2\,\text{T}^{-1}$$
+
+$$\operatorname{velocity} = (1,\, 0,\, -1,\, 0,\, 0,\, 0,\, 0) \quad \longleftrightarrow \quad \text{L}\,\text{T}^{-1}$$
+
+$$\operatorname{charge} = (0,\, 0,\, 1,\, 1,\, 0,\, 0,\, 0) \quad \longleftrightarrow \quad \text{I}\,\text{T}$$
+
+<p>
+Two additional dimensions are defined locally in the module for the gravitational constant and the Boltzmann constant:
+</p>
+
+$$G_{\dim} = (3,\, -1,\, -2,\, 0,\, 0,\, 0,\, 0) \quad \longleftrightarrow \quad \text{L}^3\,\text{M}^{-1}\,\text{T}^{-2}$$
+
+$$k_{B,\dim} = (2,\, 1,\, -2,\, 0,\, -1,\, 0,\, 0) \quad \longleftrightarrow \quad \text{M}\,\text{L}^2\,\text{T}^{-2}\,\Theta^{-1}$$
+
+<h2>2. Constant Definitions</h2>
+
+<p>
+Each constant is defined as a typed quantity with value $1$. This reflects the natural/Planck unit convention: the <em>numerical</em> content is trivial, but the <em>dimensional</em> content is enforced by the type.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Reduced Planck Constant).</span>
+The reduced Planck constant is defined as
+$$\hbar := 1 \in \operatorname{Quantity}(\operatorname{action}).$$
+In SI units, $\hbar \approx 1.054\,571\,817 \times 10^{-34}\;\text{J}\!\cdot\!\text{s}$ (CODATA 2018).
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Speed of Light).</span>
+The speed of light in vacuum is defined as
+$$c := 1 \in \operatorname{Quantity}(\operatorname{velocity}).$$
+In SI units, $c = 299\,792\,458\;\text{m/s}$ (exact by definition since 2019).
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Gravitational Constant).</span>
+Newton's gravitational constant is defined as
+$$G := 1 \in \operatorname{Quantity}(G_{\dim}).$$
+In SI units, $G \approx 6.674\,30 \times 10^{-11}\;\text{m}^3\,\text{kg}^{-1}\,\text{s}^{-2}$ (CODATA 2018).
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Elementary Charge).</span>
+The elementary charge is defined as
+$$e := 1 \in \operatorname{Quantity}(\operatorname{charge}).$$
+In SI units, $e \approx 1.602\,176\,634 \times 10^{-19}\;\text{C}$ (exact since 2019 SI redefinition).
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Boltzmann Constant).</span>
+The Boltzmann constant is defined as
+$$k_B := 1 \in \operatorname{Quantity}(k_{B,\dim}).$$
+In SI units, $k_B \approx 1.380\,649 \times 10^{-23}\;\text{J/K}$ (exact since 2019 SI redefinition).
+</div>
+
+<h2>3. Positivity Theorems</h2>
+
+<p>
+The central mathematical content of this module consists of three positivity results. While their proofs are trivial — each constant equals $1$, and $0 < 1$ — their downstream significance is substantial. Positivity of $\hbar$ guarantees that quantum energy levels are bounded below; positivity of $c$ ensures that Lorentz boosts are well-defined; positivity of $G$ is needed for the attractive character of gravity and for bounds on the Planck mass. In the PhysProof library, these positivity facts propagate forward to spectral bounds, Hamiltonian lower bounds, and norm estimates throughout the Yang–Mills formalization.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Positivity of $\hbar$).</span>
+$0 < \hbar$.
+</div>
+
+<div class="thm-proof">
+<p>By definition, $\hbar = 1$ as an element of $\mathbb{R}$. The result follows from $0 < 1$, which is discharged by Lean's <code>norm_num</code> tactic. $\square$</p>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Positivity of $c$).</span>
+$0 < c$.
+</div>
+
+<div class="thm-proof">
+<p>Identical to the preceding proof: $c = 1$ and $0 < 1$. $\square$</p>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Positivity of $G$).</span>
+$0 < G$.
+</div>
+
+<div class="thm-proof">
+<p>Again, $G = 1$ and $0 < 1$. $\square$</p>
+</div>
+
+<p>
+One may wonder why these proofs deserve to be stated as theorems at all, given that they follow immediately from the definitions. The answer is twofold. First, they provide a stable API: downstream modules invoke <code>hbar_pos</code> without needing to unfold the definition of $\hbar$, so that if the representation of constants were changed (e.g., to carry SI numerical values), the downstream code would not break. Second, they serve as dimensional witnesses — the statement $0 < \hbar$ is well-typed only because $\hbar$ has type $\operatorname{Quantity}(\operatorname{action})$, which coerces to $\mathbb{R}$ in a controlled way, and the proof certifies that this coercion yields a positive real number.
+</p>
+
+<h2>4. Unit System Typeclasses</h2>
+
+<p>
+The module introduces two typeclasses that encode choices of unit system. This is a design pattern borrowed from abstract algebra in Mathlib, where typeclasses like <code>Field</code> or <code>NormedSpace</code> capture structural assumptions that theorems can be parameterized over. Here, the "structure" is a choice of units.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Natural Units).</span>
+The typeclass $\operatorname{NaturalUnits}$ consists of two fields:
+<ul>
+<li>$\operatorname{hbar\_eq\_one}$: a proof that $\hbar = 1$ (as a real number),</li>
+<li>$\operatorname{c\_eq\_one}$: a proof that $c = 1$ (as a real number).</li>
+</ul>
+A term of type $\operatorname{NaturalUnits}$ witnesses that we are working in a unit system where $\hbar = c = 1$.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Planck Units).</span>
+The typeclass $\operatorname{PlanckUnits}$ extends $\operatorname{NaturalUnits}$ with one additional field:
+<ul>
+<li>$\operatorname{G\_eq\_one}$: a proof that $G = 1$ (as a real number).</li>
+</ul>
+</div>
+
+<p>
+Since all constants are defined with value $1$, instantiating these typeclasses is immediate — the proofs are simply <code>rfl</code>. The purpose is not to make instantiation difficult but to make the <em>assumption</em> explicit: a theorem stated with the hypothesis <code>[NaturalUnits]</code> signals to the reader that it relies on the natural unit convention, and Lean's typeclass inference mechanism automatically supplies the necessary proofs when they are needed.
+</p>
+
+<h2>5. Dimensional Analysis and the Yang–Mills Connection</h2>
+
+<p>
+The deeper motivation for this infrastructure becomes apparent when we consider the Yang–Mills theory. The Yang–Mills Lagrangian density in four spacetime dimensions takes the form
+</p>
+
+$$\mathcal{L} = -\frac{1}{4g^2}\operatorname{tr}(F_{\mu\nu}F^{\mu\nu}),$$
+
+<p>
+where $F_{\mu\nu}$ is the curvature (field strength) of a connection on a principal $G$-bundle and $g$ is the coupling constant. In $d$ spacetime dimensions, dimensional analysis gives
+</p>
+
+$$[g] = \text{M}^{(4-d)/2}\,\text{L}^{(4-d)/2}$$
+
+<p>
+in natural units (where $[\mathcal{L}] = \text{M}^d\,\text{L}^{-d}$ and $[A_\mu] = \text{M}\,\text{L}^{-1}$ from the covariant derivative). In $d = 4$, the coupling $g$ is <em>dimensionless</em>, which is precisely the condition for the theory to be (perturbatively) renormalizable. This is the case formalized in PhysProof, and the typed quantity infrastructure ensures it: if one attempted to assign $g$ a dimensionful type in 4D, the Yang–Mills Lagrangian would fail to type-check.
+</p>
+
+<p>
+Similarly, the mass gap $\Delta > 0$ in the Yang–Mills existence and mass gap problem has the dimension of energy. In natural units, energy has the same dimension as mass ($E = mc^2$ with $c = 1$), so $\Delta$ is a positive real number with dimension $\text{M}$. The positivity of $\hbar$ and $c$ enters when converting between the mass gap and physical observables — for instance, the exponential decay of correlations at rate $\Delta / (\hbar c)$ in Euclidean field theory requires $\hbar c > 0$ to be well-defined, a fact supplied by the theorems <code>hbar_pos</code> and <code>c_pos</code> in combination.
+</p>
+
+<h2>6. Design Considerations</h2>
+
+<p>
+Several design choices in this module merit discussion.
+</p>
+
+<p>
+<strong>Why value 1?</strong> One could define $\hbar$ as its SI numerical value $1.054571817 \times 10^{-34}$ and $c$ as $299792458$. This would be more faithful to the physical constants as measured quantities, but it would complicate every downstream proof: any time a formula involves $\hbar$, the proof would need to manipulate a 34-digit decimal, and <code>norm_num</code> would need to verify arithmetic on these large numbers. Since the only property of $\hbar$ used in proofs is its positivity (and occasionally its value in natural units), setting $\hbar = 1$ costs nothing mathematically and gains substantial simplicity. The SI values are recorded in docstrings and could be recovered by defining a unit conversion map, but this is not needed for the Yang–Mills formalization.
+</p>
+
+<p>
+<strong>Typeclasses vs. hypotheses.</strong> The unit system is encoded as a typeclass rather than an explicit hypothesis for ergonomic reasons. A theorem like "the Yang–Mills Hamiltonian is bounded below" can be stated as
+</p>
+
+$$\forall\, [\operatorname{NaturalUnits}],\quad H \geq 0,$$
+
+<p>
+and Lean will automatically synthesize the instance when the theorem is applied in a context where natural units are in scope. This mirrors the way physicists silently assume $\hbar = c = 1$ without restating it in every equation.
+</p>
+
+<p>
+<strong>Extending to new constants.</strong> The pattern is uniform: define a dimension, define the constant as $1 : \operatorname{Quantity}(d)$, prove positivity by <code>norm_num</code>. Adding the fine structure constant $\alpha \approx 1/137$, the Fermi constant $G_F$, or other constants would follow the same template. The only subtlety is that $\alpha$ is dimensionless, so it would have type $\operatorname{Quantity}(\operatorname{dimensionless})$ and its value would be $1/137.036\ldots$ rather than $1$ — here the numerical value <em>would</em> be load-bearing.
+</p>
+
+<h2>7. Module Status</h2>
+
+<p>
+This module is <strong>fully proved</strong> with no <code>sorry</code> declarations. All five constant definitions, three positivity theorems, and both unit-system typeclasses are complete. The module serves as foundational infrastructure for the remainder of the PhysProof library: it is imported by every file that references a physical constant, and the dimensional type safety it provides propagates forward through all downstream definitions and theorems. In the dependency graph of PhysProof, this module sits at the base, depending only on the <code>Units</code> module (which defines <code>Dimension</code> and <code>Quantity</code>) and on Mathlib.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>CODATA 2018 Recommended Values of the Fundamental Physical Constants, NIST. Available at <a href="https://physics.nist.gov/cuu/Constants/">https://physics.nist.gov/cuu/Constants/</a>.</li>
+<li>S. Weinberg, <em>The Quantum Theory of Fields</em>, Vol. I, Cambridge University Press, 1995. <a href="https://doi.org/10.1017/CBO9781139644167">doi:10.1017/CBO9781139644167</a>.</li>
+<li>M. E. Peskin and D. V. Schroeder, <em>An Introduction to Quantum Field Theory</em>, Westview Press, 1995. <a href="https://doi.org/10.1201/9780429503559">doi:10.1201/9780429503559</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

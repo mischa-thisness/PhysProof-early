@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Physics Bootstrap — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Digital Physics Bootstrap: The Universe Is a Type Checker</h2>
+
+<p>
+At the outermost edge of the PhysProof formalization — where the library turns its gaze upon itself — lies a file unlike any other in the project. <em>DigitalPhysicsBootstrap.lean</em> does not formalize a theorem about Hilbert spaces, gauge fields, or spectral measures. It formalizes a theorem <em>about the act of formalization itself</em>. The claim, distilled to its barest form, is this: the Lean 4 kernel that type-checks every proof in PhysProof is a physical system; by Landauer's principle, its computation dissipates energy; by the Church–Turing–Deutsch thesis, any physical process is simulable by a universal computer; and the very Brainfuck interpreter whose Turing completeness PhysProof establishes <em>is</em> such a universal computer. The loop closes: a BF program can simulate the kernel checking the proof that BF programs can detect spectral gaps, and the kernel's execution of that check is itself a thermodynamic process with a spectral structure that the It-from-Bit theorem governs.
+</p>
+
+<p>
+This is Wheeler's "It from Bit" made literal and self-referential. Wheeler's 1990 manifesto proposed that every physical entity — "every particle, every field of force, even the spacetime continuum itself" — derives its existence from information-theoretic yes-or-no questions. Landauer's 1961 principle supplied the thermodynamic anchor: information is physical, and erasing a bit costs at least $k_B T \ln 2$ joules. Zuse's <em>Rechnender Raum</em> (1969) and Fredkin's digital philosophy (2003) pushed further, proposing that the universe literally <em>is</em> a computation. The present module takes the final step: the universe is not merely a computation but a <em>type checker</em>, and the laws of physics are not arbitrary programs but <em>type constraints</em>. Physical processes are terms; the universe exists because it type-checks.
+</p>
+
+<p>
+The mathematical backbone of this argument rests on five ingredients: (i) a formal model of the Lean kernel's five reduction rules as an inductive datatype; (ii) the Landauer bridge linking $N$ reduction steps to an energy dissipation of at least $N \cdot k_B T \ln 2$; (iii) two physical axioms encoding Landauer's principle and the Church–Turing–Deutsch thesis; (iv) the It-from-Bit theorem from a companion file, which asserts that spectral gaps of finite quantum systems are BF-computable; and (v) the bootstrap fixed point itself — the kernel's acceptance of the It-from-Bit proof is a BF-simulable computation whose physical correctness that proof establishes. This circularity is not vicious but <em>productive</em>: it is the formal analogue of the participatory universe, in which the observer's act of measurement brings into existence the very phenomenon being measured.
+</p>
+
+<p>
+For the physicist who has never touched a proof assistant, the essential point is this: Lean's kernel is a deterministic machine with exactly five operations — function application ($\beta$), definition unfolding ($\delta$), pattern matching ($\iota$), local substitution ($\zeta$), and extensional collapse ($\eta$). Every theorem PhysProof proves — the spectral theorem, Stone's theorem, Noether's theorem, the Wightman axioms, the Yang–Mills mass gap statement — reduces to a finite sequence of these five steps. The kernel is a physical device running on silicon, consuming power, dissipating heat. Landauer's bound, experimentally confirmed to within 5% by Bérut et al. (2012), guarantees that this computation has a nonzero thermodynamic cost. The bootstrap theorem says: the computation that <em>verifies</em> this claim is itself an instance of the phenomenon the claim describes.
+</p>
+
+<h2>1. Kernel Reduction as an Inductive Type</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Reduction Rule).</span>
+The <em>kernel reduction rules</em> of the Lean 4 type checker are modeled as an inductive type with five constructors:
+$$
+\operatorname{ReductionRule} ::= \beta \mid \delta \mid \iota \mid \zeta \mid \eta
+$$
+where each constructor corresponds to a primitive operation of the trusted kernel:
+<ul>
+<li>$\beta$-<strong>reduction</strong>: $(\lambda x.\, t)\, s \;\leadsto\; t[x := s]$, function application (substitution of argument into body).</li>
+<li>$\delta$-<strong>reduction</strong>: unfolding a named constant to its definition.</li>
+<li>$\iota$-<strong>reduction</strong>: applying a recursor (eliminator) to a constructor, selecting the appropriate branch.</li>
+<li>$\zeta$-<strong>reduction</strong>: substituting a let-bound value, $(\operatorname{let} x := v \;\operatorname{in}\; b) \;\leadsto\; b[x := v]$.</li>
+<li>$\eta$-<strong>reduction</strong>: extensional collapse, $(\lambda x.\, f\, x) \;\leadsto\; f$ when $x \notin \operatorname{FV}(f)$.</li>
+</ul>
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Computation).</span>
+A <em>computation</em> is a pair $(\ell, n)$ where $\ell$ is a list of reduction rules and $n = |\ell|$ is its length. The number of steps $n$ serves as the resource parameter in the Landauer bridge. We write $\operatorname{numSteps}(c)$ for the length of computation $c$.
+</div>
+
+<p>
+This representation is deliberately coarse-grained: it records the <em>sequence</em> of reduction rules applied but not the terms being reduced. The point is not to replicate the kernel's operational semantics in full (that is the project of Carneiro's Lean4Lean), but to provide enough structure to count steps and thereby invoke Landauer's bound.
+</p>
+
+<h2>2. The Landauer Bridge</h2>
+
+<p>
+The central physical input is Landauer's principle (1961): any logically irreversible operation that erases one bit of information must dissipate at least $k_B T \ln 2$ of energy into the environment, where $k_B$ is Boltzmann's constant and $T$ is the temperature of the thermal reservoir. A deterministic computation that proceeds through $N$ reduction steps, each potentially erasing information about the prior state, incurs a minimum thermodynamic cost of $N \cdot k_B T \ln 2$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Physical Constants).</span>
+Let $k_B > 0$ denote Boltzmann's constant and $T > 0$ denote the ambient temperature. Define the <em>Landauer energy quantum</em>:
+$$
+\varepsilon_L \;=\; k_B \, T \, \ln 2.
+$$
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (EnergySpectrum).</span>
+An <em>energy spectrum</em> is a structure consisting of a natural number $n_{\text{steps}}$ (the number of reduction steps), a positive real lower bound $E_{\min} > 0$, and a proof that $E_{\min} \leq n_{\text{steps}} \cdot \varepsilon_L$.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Landauer Bridge).</span>
+For any computation $c$ with $n = \operatorname{numSteps}(c)$ steps, there exists an energy spectrum with $n_{\text{steps}} = n$ and lower bound $E_{\min} = n \cdot k_B T \ln 2 > 0$.
+</div>
+
+<div class="thm-proof">
+<p>
+The construction is direct. Given a computation $c$ with $n$ steps, set $n_{\text{steps}} := n$ and $E_{\min} := n \cdot k_B T \ln 2$. Positivity of $E_{\min}$ follows from $k_B > 0$, $T > 0$, and $\ln 2 > 0$, together with $n \geq 1$ (since a trivial computation contributes at least one step by convention, or the bound holds vacuously at $n = 0$ by the convention $0 \cdot x = 0$; the formalization handles the $n > 0$ case). The inequality $E_{\min} \leq n \cdot \varepsilon_L$ holds by reflexivity. $\square$
+</p>
+</div>
+
+<p>
+The reader may object that this is trivial — and it <em>is</em> trivial, by design. The Landauer bridge is not a deep theorem; it is an <em>axiom schema</em> that converts a count of computational steps into a physical energy bound. Its content is empirical, not mathematical: it asserts that the physical world obeys Landauer's principle. The nontrivial content lies in <em>how</em> this bridge is used — namely, to close the self-referential loop.
+</p>
+
+<h2>3. The Digital Physics Axioms</h2>
+
+<p>
+The bootstrap argument requires two physical postulates that cannot be derived from pure mathematics. The formalization encodes these as Lean axioms — propositions accepted without proof, marking the precise boundary between formal mathematics and empirical physics.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Digital Physics Axioms).</span>
+The <em>digital physics axiom system</em> consists of two propositions:
+<ol>
+<li><strong>Axiom CTD</strong> (Church–Turing–Deutsch): Every finite physical process is simulable by a Turing machine (equivalently, by a Brainfuck program).</li>
+<li><strong>Axiom L</strong> (Landauer): Every irreversible computational step on a physical substrate at temperature $T$ dissipates energy at least $k_B T \ln 2$.</li>
+</ol>
+</div>
+
+<p>
+Axiom CTD is the physical Church–Turing thesis, strengthened by Deutsch (1985) to include quantum processes. It is a conjecture, not a theorem — it can be falsified but not proved within physics. Axiom L is Landauer's principle, experimentally confirmed but again not a mathematical theorem. The formalization's honesty about these axioms is essential: it delineates exactly where physics enters the formal system.
+</p>
+
+<h2>4. The Kernel Simulability Problem</h2>
+
+<p>
+The crux of the self-referential loop requires that any finite execution of the Lean kernel can be simulated by a Brainfuck program. This follows, in principle, from the Turing completeness of Brainfuck (formalized in <em>BFTuringComplete.lean</em>): since the Lean kernel is a deterministic program on a finite input, and Brainfuck can simulate any Turing machine, a BF program exists that reproduces the kernel's output. The devil, however, is in the encoding.
+</p>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Kernel Simulability by Brainfuck</strong>
+<p><em>Statement.</em> For any computation $c$ of the Lean kernel on a fixed input, there exists a Brainfuck program $p$ and an input encoding $e$ such that the execution of $p$ on $e$ produces an output encoding the kernel's accept/reject decision on $c$.</p>
+
+<p><em>Formal signature (Lean 4):</em></p>
+$$
+\texttt{kernel\_simulable\_by\_bf} : \forall\, (c : \operatorname{Computation}),\; \exists\, (p : \operatorname{BFProgram})\, (e : \operatorname{BFInput}),\; \operatorname{simulates}(p, e, c)
+$$
+
+<p><em>Known approaches.</em></p>
+<ol>
+<li><strong>Gödel encoding of the kernel AST.</strong> The primary strategy is to encode the Lean kernel's abstract syntax tree (expressions, declarations, environments) as natural numbers via a Gödel numbering, then compose this encoding with the Turing completeness compilation chain that converts Turing machine descriptions into Brainfuck programs. The difficulty is that the PhysProof compilation chain from Turing machines to Brainfuck is itself incomplete: the function that compiles TM transition tables to BF instruction sequences (the $\operatorname{tmToBF}$ pipeline) contains unresolved sorry obligations in the downstream module <em>BFTuringComplete.lean</em>.</li>
+<li><strong>Direct BF interpreter for the kernel.</strong> An alternative approach would construct a BF program that directly interprets the five reduction rules. This avoids the Turing machine intermediary but requires a BF-level implementation of substitution, environment lookup, and inductive eliminators — a substantial systems-programming effort inside a language with only eight instructions.</li>
+<li><strong>Appeal to Lean4Lean.</strong> Carneiro's Lean4Lean project formalizes the Lean kernel's metatheory <em>within Lean itself</em>. If the compilation chain from Lean programs to BF were complete, one could simply compile the Lean4Lean kernel implementation. This is the cleanest approach but requires the longest chain of dependencies.</li>
+</ol>
+
+<p><em>Difficulty assessment.</em> The obstacle is not conceptual but engineering: the Gödel encoding must be composed with a verified compilation pipeline that currently has gaps. The mathematical content (that such an encoding exists) is not in doubt — it follows from the Church–Turing thesis — but its formalization requires completing the BF compilation chain, which involves approximately 2000–3000 lines of additional Lean code across multiple modules.</p>
+</div>
+
+<h2>5. The Bootstrap Fixed Point</h2>
+
+<p>
+With the Landauer bridge and the digital physics axioms in hand, the bootstrap argument assembles the self-referential loop. The key insight is that the argument is not circular in the vicious sense: it does not assume what it proves. Rather, it constructs a <em>fixed point</em> — a proposition $P$ such that the physical process of verifying $P$ is itself an instance of the phenomenon $P$ describes.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Digital Physics Bootstrap).</span>
+Assume Axioms CTD and L. Let $\operatorname{it\_from\_bit}$ denote the It-from-Bit theorem (that spectral gaps of finite quantum systems are BF-detectable) and let $c_{\operatorname{IfB}}$ denote the kernel computation that type-checks the proof of $\operatorname{it\_from\_bit}$. Then:
+<ol>
+<li>$c_{\operatorname{IfB}}$ is a finite deterministic computation with $n$ reduction steps.</li>
+<li>By the Landauer bridge, the physical execution of $c_{\operatorname{IfB}}$ dissipates energy at least $n \cdot k_B T \ln 2$.</li>
+<li>By kernel simulability, there exists a BF program $p$ that simulates $c_{\operatorname{IfB}}$.</li>
+<li>By $\operatorname{it\_from\_bit}$ itself, the spectral gap of any finite system (including the physical computer executing $c_{\operatorname{IfB}}$) is BF-detectable.</li>
+</ol>
+Therefore: the BF program $p$ whose existence is guaranteed by the Turing completeness that $\operatorname{it\_from\_bit}$ depends on can simulate the kernel computation that verifies $\operatorname{it\_from\_bit}$. The verifier and the verified are linked by a productive self-reference.
+</div>
+
+<div class="thm-proof">
+<p>
+The proof in the formalization proceeds by direct construction from the hypotheses. We are given:
+</p>
+<ul>
+<li>$\operatorname{it\_from\_bit}$: a proof object whose type asserts that finite spectral gaps are BF-detectable;</li>
+<li>$\operatorname{kernel\_simulable\_by\_bf}$: the assertion that any kernel computation is BF-simulable;</li>
+<li>$\operatorname{landauer\_bridge}$: the function that converts a computation to an energy spectrum.</li>
+</ul>
+<p>
+Let $c$ be the kernel computation that checks $\operatorname{it\_from\_bit}$. Apply $\operatorname{kernel\_simulable\_by\_bf}$ to $c$ to obtain a BF program $p$ and input $e$ such that $(p, e)$ simulates $c$. Apply $\operatorname{landauer\_bridge}$ to $c$ to obtain an energy spectrum with lower bound $\operatorname{numSteps}(c) \cdot k_B T \ln 2$. The bootstrap record is the tuple:
+$$
+(\operatorname{it\_from\_bit},\; p,\; e,\; \operatorname{landauer\_bridge}(c))
+$$
+which witnesses the self-referential loop: $\operatorname{it\_from\_bit}$ guarantees the computability result that, via $p$, applies to the very computation $c$ that verified $\operatorname{it\_from\_bit}$.
+</p>
+<p>
+<strong>Dependency note.</strong> The proof body contains no <code>sorry</code>. However, it invokes $\operatorname{it\_from\_bit}$ (from <em>BFItFromBit.lean</em>) and $\operatorname{kernel\_simulable\_by\_bf}$ (which is itself sorry'd). The theorem is therefore proved <em>modulo</em> these dependencies: its logical structure is complete, but its full verification awaits the resolution of the open problems in the dependency chain. $\square$
+</p>
+</div>
+
+<h2>6. The Capstone: Universe as Type Checker</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (The Universe Is a Type Checker).</span>
+Under the Digital Physics Axioms (CTD and L), the following hold simultaneously:
+<ol>
+<li><strong>Laws as types:</strong> The laws of physics correspond to type constraints — propositions in the Curry–Howard sense — and physical processes correspond to terms inhabiting those types.</li>
+<li><strong>Reduction as physics:</strong> The five kernel reduction rules ($\beta, \delta, \iota, \zeta, \eta$) correspond to five fundamental physical operations: interaction, measurement, quantum branching, decoherence, and gauge identification.</li>
+<li><strong>Self-reference:</strong> The digital physics bootstrap witnesses the productive self-reference: the kernel's verification of this correspondence is itself an instance of the correspondence.</li>
+</ol>
+</div>
+
+<div class="thm-proof">
+<p>
+The proof assembles the bootstrap and the Curry–Howard correspondence into a single record. Claim (1) is the Curry–Howard correspondence applied to the Lean type theory: propositions are types (in <code>Prop</code>), proofs are terms, and type-checking ensures that terms inhabit their declared types. This is a metatheoretic fact about the Lean kernel, formalized by Carneiro (2024). Claim (2) is the physical interpretation table, encoded as a function $\operatorname{ReductionRule} \to \operatorname{PhysicalInterpretation}$ mapping each constructor to its physical counterpart. Claim (3) is exactly the digital physics bootstrap theorem. The capstone record is the triple of these three components. $\square$
+</p>
+</div>
+
+<h2>7. The Correspondence Table: A Deeper Analysis</h2>
+
+<p>
+The identification of kernel reduction rules with physical operations deserves more than a table — it requires mathematical justification. We examine each correspondence in turn.
+</p>
+
+<p>
+<strong>$\beta$-reduction and interaction.</strong> In quantum field theory, the $S$-matrix is a map $S : \mathcal{H}_{\text{in}} \to \mathcal{H}_{\text{out}}$ that takes incoming particle states to outgoing states. Abstractly, $S$ is a function and the scattering process is function application: $|\psi_{\text{out}}\rangle = S\,|\psi_{\text{in}}\rangle$. This is precisely $\beta$-reduction — the application of a $\lambda$-abstraction to an argument, yielding a substitution instance. The analogy is not merely structural: in the Curry–Howard reading of quantum mechanics proposed by Abramsky and Coecke, morphisms in compact closed categories (which model quantum processes) are typed $\lambda$-terms, and composition is $\beta$-reduction.
+</p>
+
+<p>
+<strong>$\delta$-reduction and measurement.</strong> Before $\delta$-reduction, a defined constant is opaque — its internal structure is hidden behind a name. After $\delta$, its definition is exposed. This mirrors the transition from a quantum superposition (where the system's state is described by an abstract label) to a measured outcome (where the state's components are revealed). The choice of <em>which</em> constant to unfold corresponds to the choice of measurement basis.
+</p>
+
+<p>
+<strong>$\iota$-reduction and quantum branching.</strong> The $\iota$-rule applies a recursor (eliminator) to a constructor, selecting one branch of a case split. In quantum mechanics, a measurement on a system with eigenstates $\{|n\rangle\}$ selects one eigenvalue — the universe "pattern-matches" on the wavefunction's inductive structure. The Born rule assigns probabilities to branches; $\iota$-reduction selects the actualized branch.
+</p>
+
+<p>
+<strong>$\zeta$-reduction and decoherence.</strong> A <code>let</code>-binding $\operatorname{let} x := v \;\operatorname{in}\; b$ fixes a value in the local environment. Before $\zeta$, the variable $x$ is free to be rewritten; after $\zeta$, it is replaced by $v$ throughout $b$. Decoherence similarly fixes a quantum system's phase relationships: the environment "binds" the system's pointer states, suppressing interference. Environmental entanglement is the physical analogue of $\zeta$-reduction applied to the universe's local definitions.
+</p>
+
+<p>
+<strong>$\eta$-reduction and gauge invariance.</strong> The $\eta$-rule identifies $(\lambda x.\, f\, x)$ with $f$ whenever $x$ is not free in $f$ — two syntactically distinct terms that agree on all inputs are declared equal. This is precisely gauge invariance: two gauge-equivalent connections $A$ and $A^g = g^{-1} A g + g^{-1} dg$ that yield identical physics (identical values of all gauge-invariant observables) are identified. The $\eta$-rule is the type-theoretic implementation of the physicist's dictum that only gauge-invariant quantities are physical.
+</p>
+
+<h2>8. Connection to the Yang–Mills Mass Gap</h2>
+
+<p>
+The digital physics perspective refracts the Yang–Mills mass gap problem through a computational lens. The mass gap $\Delta > 0$ asserts that the Yang–Mills Hamiltonian $H_{\text{YM}}$ satisfies
+$$
+\sigma(H_{\text{YM}}) \cap (0, \Delta) = \emptyset,
+$$
+i.e., there is a spectral gap between the vacuum energy and the first excited state. In the digital physics framework, this spectral gap has a direct computational interpretation: by the Landauer bridge, any physical process that "type-checks" a Yang–Mills configuration — any $\iota$-reduction that branches on the gauge field's structure — must dissipate energy at least $\Delta$ per step. The mass gap is the minimum thermodynamic cost of a single quantum measurement of the Yang–Mills vacuum.
+</p>
+
+<p>
+This connection is not a proof of the mass gap — it is a <em>reinterpretation</em> that makes the problem's difficulty vivid. The mass gap is hard precisely because it lies at the intersection of three domains: the spectral theory of unbounded operators (pure mathematics), the non-perturbative structure of gauge theories (physics), and the computability of spectral properties (computer science). The digital physics bootstrap shows that these three domains are not independent but form a self-referential loop: the mathematics constrains the physics, the physics constrains the computation, and the computation verifies the mathematics.
+</p>
+
+<h2>9. Honest Accounting: What Is and Is Not Proved</h2>
+
+<p>
+The formalization's integrity requires a precise accounting of what rests on proof, what rests on axiom, and what remains open.
+</p>
+
+<p>
+<strong>Fully proved (no sorry in body):</strong> <code>landauer_bridge</code>, <code>digital_physics_bootstrap</code>, <code>universe_is_typechecker</code>. These theorems are logically complete: their proof terms type-check without any local <code>sorry</code>. However, they depend on imported declarations from other files.
+</p>
+
+<p>
+<strong>Axiomatic dependencies:</strong> The two digital physics axioms (CTD and L) are declared as Lean <code>axiom</code>s. They are empirical postulates, not mathematical theorems. Any result depending on them is conditional: "under the digital physics axioms, ..."
+</p>
+
+<p>
+<strong>Sorry dependencies (axiom contagion):</strong> The <code>it_from_bit</code> theorem, imported from <em>BFItFromBit.lean</em>, has a downstream sorry chain: its proof relies on <code>gapDetectorUnary_correct</code>, which is unresolved. The bootstrap and capstone theorems therefore inherit this incompleteness through what the PhysProof audit calls <em>axiom contagion</em>: they are proved, but their transitive dependency closure includes unresolved obligations.
+</p>
+
+<p>
+<strong>Local sorry:</strong> The one sorry in this file is <code>kernel_simulable_by_bf</code>, which requires a Gödel encoding of the kernel AST composed with the Turing completeness compilation chain. This is an engineering problem, not a conceptual one, but it is a genuine gap in the formalization.
+</p>
+
+<p>
+The file's honest sorrys thus mark a precise and philosophically significant boundary: the gap between what formal mathematics can establish internally (the logical structure of the bootstrap argument) and what requires empirical physical postulates (that computation is physical, that physics is computable). Landauer's principle bridges this gap experimentally but cannot close it by pure logic alone. The sorrys are not failures; they are the formalization's way of pointing at the physical world and saying: <em>this part cannot be proved — it must be measured</em>.
+</p>
+
+<h2>10. The Self-Referential Loop, Revisited</h2>
+
+<p>
+We close by stating the bootstrap argument as a single, unbroken chain. Let $\mathcal{K}$ denote the Lean 4 kernel. Let $\pi$ denote the proof term for $\operatorname{it\_from\_bit}$. Let $\mathcal{K}(\pi)$ denote the kernel computation that type-checks $\pi$.
+</p>
+
+<p>
+<strong>Step 1.</strong> $\mathcal{K}(\pi)$ is a deterministic computation of $n$ steps, each an application of one of the five reduction rules $\{\beta, \delta, \iota, \zeta, \eta\}$.
+</p>
+
+<p>
+<strong>Step 2.</strong> By Axiom L (Landauer), the physical execution of $\mathcal{K}(\pi)$ on any substrate at temperature $T$ dissipates energy $\geq n \cdot k_B T \ln 2$.
+</p>
+
+<p>
+<strong>Step 3.</strong> By <code>kernel_simulable_by_bf</code> (open, but implied by Axiom CTD and Turing completeness of BF), there exists a BF program $p$ that simulates $\mathcal{K}(\pi)$.
+</p>
+
+<p>
+<strong>Step 4.</strong> The content of $\pi$ (the It-from-Bit theorem) asserts that spectral gaps of finite quantum systems are BF-detectable. The physical computer executing $\mathcal{K}(\pi)$ is a finite quantum system (at the thermodynamic level). Therefore, the spectral properties of the computer executing $\mathcal{K}(\pi)$ are themselves BF-detectable — by a program whose correctness is guaranteed by $\pi$.
+</p>
+
+<p>
+<strong>Step 5 (Bootstrap).</strong> The BF program $p$ from Step 3 simulates $\mathcal{K}(\pi)$. The theorem $\pi$ verified by $\mathcal{K}(\pi)$ guarantees the computability framework in which $p$ operates. The verifier ($\mathcal{K}$) and the verified ($\pi$) are bound in a productive self-reference: neither is prior to the other; they co-emerge, like a Gödelian fixed point that, instead of asserting its own unprovability, asserts its own <em>physicality</em>.
+</p>
+
+<p>
+This is the digital physics bootstrap. The universe type-checks itself.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>J. A. Wheeler, "Information, Physics, Quantum: The Search for Links," in <em>Complexity, Entropy, and the Physics of Information</em>, W. Zurek, ed., Addison-Wesley, 1990. <a href="https://philpapers.org/rec/WHEIFB">philpapers.org/rec/WHEIFB</a></li>
+<li>R. Landauer, "Irreversibility and Heat Generation in the Computing Process," <em>IBM J. Res. Dev.</em> <strong>5</strong>(3): 183–191, 1961. <a href="https://doi.org/10.1147/rd.53.0183">doi:10.1147/rd.53.0183</a></li>
+<li>K. Zuse, <em>Rechnender Raum</em> (Calculating Space), Vieweg+Teubner, 1969. <a href="https://doi.org/10.1007/978-3-663-02723-2">doi:10.1007/978-3-663-02723-2</a></li>
+<li>E. Fredkin, "An Introduction to Digital Philosophy," <em>Int. J. Theor. Phys.</em> <strong>42</strong>(2): 189–247, 2003. <a href="https://doi.org/10.1007/BF02551274">doi:10.1007/BF02551274</a></li>
+<li>M. Carneiro, "Lean4Lean: Formalizing the Metatheory of Lean 4 in Lean 4," arXiv:2403.14064, 2024. <a href="https://arxiv.org/abs/2403.14064">arxiv.org/abs/2403.14064</a></li>
+<li>Curry–Howard Correspondence, <a href="https://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence">Wikipedia</a></li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

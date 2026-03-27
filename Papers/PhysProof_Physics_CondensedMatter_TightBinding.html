@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tight Binding — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Tight-Binding Hamiltonians and the Spectral Bridge to Unbounded Operators</h2>
+
+<p>
+The tight-binding model is the workhorse of condensed matter physics. It approximates the behavior of electrons in a crystalline solid by assuming that each electron is tightly bound to an atomic site and can only "hop" to neighboring sites with some amplitude $t_{ij}$. Despite its simplicity, this model captures the essential physics of <em>band structure</em> — the organization of electronic energy levels into allowed bands separated by forbidden gaps. The band gap, the energy range in which no electronic states exist, determines whether a material is a metal, semiconductor, or insulator, and is arguably the single most consequential quantity in solid-state physics.
+</p>
+
+<p>
+In the language of quantum mechanics, the tight-binding Hamiltonian is a Hermitian matrix acting on the finite-dimensional Hilbert space $\mathbb{C}^N$, where $N$ is the number of lattice sites. Its eigenvalues are the allowed energies, and the gaps between clusters of eigenvalues correspond to band gaps. This finite-dimensional setting makes the model mathematically transparent: the spectral theorem reduces to the diagonalization of Hermitian matrices, self-adjointness is equivalent to the symmetry condition $\langle H\phi, \psi \rangle = \langle \phi, H\psi \rangle$, and every operator is automatically bounded.
+</p>
+
+<p>
+For the PhysProof project, the tight-binding model serves a specific architectural purpose. The Yang-Mills mass gap problem asks whether the Hamiltonian of a quantum Yang-Mills theory has a spectral gap above its ground state — a question formulated in terms of unbounded, self-adjoint operators on infinite-dimensional Hilbert spaces. The formalization strategy requires a unified framework in which the notion of "spectral gap" (<code>HasMassGap</code>) applies uniformly from the simplest finite-dimensional models to the full quantum field theory. This file constructs that bridge. A tight-binding Hamiltonian is first built as a Hermitian matrix on $\mathbb{C}^N$, then promoted to a continuous linear map via Mathlib's <code>toEuclideanLin</code>, and finally wrapped as an <code>UnboundedOperator</code> with domain equal to the full space $\top$. Since every bounded operator on a finite-dimensional space is trivially unbounded with full domain, this wrapping is mathematically trivial but architecturally essential: it places the tight-binding band gap and the Yang-Mills mass gap within the same formal definition.
+</p>
+
+<p>
+The file instantiates the Su-Schrieffer-Heeger (SSH) model, a one-dimensional chain with alternating hopping amplitudes $t_1$ and $t_2$ that models the $\pi$-electron system of polyacetylene. When $t_1 \neq t_2$, the SSH model exhibits a band gap of magnitude $2|t_1 - t_2|$ — a prediction experimentally confirmed in the conducting polymer work that earned the 2000 Nobel Prize in Chemistry. The SSH model is also the simplest example of a topological insulator, a fact exploited extensively in the modern classification of topological phases of matter [4]. All six declarations in this module — the SSH model construction, matrix Hermiticity, the continuous linear map and unbounded operator wrappings, self-adjointness, and the spectral characterization — are fully proved in Lean 4 with no remaining <code>sorry</code> placeholders.
+</p>
+
+<h2>1. The Tight-Binding Hamiltonian Structure</h2>
+
+<p>
+We begin by specifying the data of a tight-binding model on $N$ sites. The Hamiltonian is determined by hopping integrals and on-site energies, subject to the Hermiticity constraint that ensures the resulting operator is a physical observable.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-label">Definition (Tight-Binding Hamiltonian).</span>
+A <em>tight-binding Hamiltonian</em> on $N$ sites consists of:
+<ul>
+<li>A hopping function $t : \operatorname{Fin}(N) \times \operatorname{Fin}(N) \to \mathbb{C}$,</li>
+<li>An on-site energy function $V : \operatorname{Fin}(N) \to \mathbb{R}$,</li>
+</ul>
+subject to the Hermiticity condition
+$$
+t(i, j) = \overline{t(j, i)} \quad \text{for all } i, j \in \operatorname{Fin}(N).
+$$
+The associated matrix $H \in M_N(\mathbb{C})$ has entries
+$$
+H_{ij} = t(i,j) + \delta_{ij} \, V(i),
+$$
+where $\delta_{ij}$ is the Kronecker delta.
+</div>
+
+<p>
+In the Lean formalization, this is captured by the structure <code>TightBindingHamiltonian (N : ℕ)</code>, which bundles the hopping function, the on-site energies, and a proof of the Hermiticity condition as fields. The matrix $H$ is constructed by <code>toMatrix</code>, which packages the hopping-plus-diagonal formula as a <code>Matrix (Fin N) (Fin N) ℂ</code>.
+</p>
+
+<p>
+The physical Hamiltonian in Dirac notation reads
+$$
+\hat{H} = -\sum_{\langle i,j \rangle} t_{ij} \, |i\rangle\langle j| + \sum_i V_i \, |i\rangle\langle i|,
+$$
+where the first sum runs over pairs of sites connected by nonzero hopping. In practice, the hopping function $t(i,j)$ is nonzero only for nearest neighbors, but the definition imposes no such restriction — the Hermiticity condition $t(i,j) = \overline{t(j,i)}$ is the only constraint. This generality allows long-range hopping models and fully connected graphs within the same framework.
+</p>
+
+<h2>2. The Su-Schrieffer-Heeger Model</h2>
+
+<p>
+The SSH model, introduced by Su, Schrieffer, and Heeger in 1979 [2], describes $\pi$-electrons in polyacetylene, a conjugated polymer with alternating single and double carbon-carbon bonds. The model consists of a one-dimensional chain of $2N$ sites with two distinct hopping amplitudes $t_1$ and $t_2$ arranged in an alternating pattern:
+$$
+\cdots - t_1 - t_2 - t_1 - t_2 - t_1 - t_2 - \cdots
+$$
+All on-site energies are set to zero by a choice of energy origin.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-label">Definition (SSH Model).</span>
+For $N \in \mathbb{N}$ and $t_1, t_2 \in \mathbb{R}$, the <em>SSH model</em> is the tight-binding Hamiltonian on $2N$ sites with hopping function
+$$
+t(i, j) = \begin{cases}
+t_1 & \text{if } |i - j| = 1 \text{ and } \min(i,j) \text{ is even}, \\
+t_2 & \text{if } |i - j| = 1 \text{ and } \min(i,j) \text{ is odd}, \\
+0 & \text{otherwise},
+\end{cases}
+$$
+and on-site energies $V(i) = 0$ for all $i$.
+</div>
+
+<p>
+The Lean definition <code>sshModel (N : ℕ) (t1 t2 : ℝ)</code> implements this directly. The Hermiticity proof is short: the hopping values are real (so $\overline{t_k} = t_k$), and the adjacency condition $|i - j| = 1$ and the minimum $\min(i,j)$ are both symmetric under exchange of $i$ and $j$ (using <code>Or.comm</code> and <code>Nat.min_comm</code>).
+</p>
+
+<p>
+When $t_1 \neq t_2$, the SSH model exhibits a band gap. For a periodic chain analyzed via Bloch's theorem, the dispersion relation consists of two bands
+$$
+E_{\pm}(k) = \pm\sqrt{t_1^2 + t_2^2 + 2t_1 t_2 \cos(k)},
+$$
+separated by a gap of $2|t_1 - t_2|$ at $k = \pi$. This gap vanishes precisely when $t_1 = t_2$, the point of equal bond strengths. The topological character of the SSH model — the fact that the $t_1 > t_2$ and $t_1 < t_2$ phases are topologically distinct — is the subject of extensive modern study [4], though the current formalization focuses on the spectral aspects rather than topological invariants.
+</p>
+
+<h2>3. Matrix Hermiticity</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-label">Theorem (Matrix Hermiticity).</span>
+Let $H$ be a tight-binding Hamiltonian on $N$ sites. Then $H.\operatorname{toMatrix}$ is Hermitian:
+$$
+H.\operatorname{toMatrix}^\dagger = H.\operatorname{toMatrix}.
+$$
+</div>
+
+<div class="thm-proof">
+<span class="thm-label">Proof.</span>
+We must show that $H_{ij} = \overline{H_{ji}}$ for all $i, j$. The matrix entry is $H_{ij} = t(i,j) + \delta_{ij} V(i)$. Taking the conjugate transpose entry:
+$$
+\overline{H_{ji}} = \overline{t(j,i)} + \overline{\delta_{ji} V(j)} = \overline{t(j,i)} + \delta_{ij} V(i),
+$$
+where we used $\delta_{ji} = \delta_{ij}$ and the fact that on-site energies are real (so $\overline{V(i)} = V(i)$ and $j = i$ implies $V(j) = V(i)$). The Hermiticity condition $t(i,j) = \overline{t(j,i)}$ gives the result. In Lean, the proof proceeds by <code>ext i j</code>, simplifying the conjugate transpose entry, rewriting via <code>H.hermitian i j</code>, and handling the diagonal case ($i = j$) versus off-diagonal case ($i \neq j$) with <code>by_cases</code>.
+<span class="qed-symbol">$\square$</span>
+</div>
+
+<h2>4. Promotion to Continuous Linear Map</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-label">Definition (Continuous Linear Map Wrapping).</span>
+Given a tight-binding Hamiltonian $H$ on $N$ sites, we define the associated continuous linear map
+$$
+H.\operatorname{toCLM} : \operatorname{EuclideanSpace}(\mathbb{C}, \operatorname{Fin}(N)) \to_L \operatorname{EuclideanSpace}(\mathbb{C}, \operatorname{Fin}(N))
+$$
+as the image of $H.\operatorname{toMatrix}$ under Mathlib's <code>Matrix.toEuclideanLin</code>, composed with the continuity witness provided by finite-dimensionality.
+</div>
+
+<p>
+In finite dimensions, every linear map is automatically continuous with respect to any Hausdorff topology, so the only content of this definition is the translation from matrix representation to the functional-analytic type <code>EuclideanSpace ℂ (Fin N) →L[ℂ] EuclideanSpace ℂ (Fin N)</code> used by Mathlib's operator theory library. The Lean definition directly constructs the <code>ContinuousLinearMap</code> by pairing the linear map <code>Matrix.toEuclideanLin H.toMatrix</code> with its automatic continuity bound. This step is marked as trivial difficulty in the formalization — the mathematical content is nil, but the type-theoretic plumbing is necessary.
+</p>
+
+<h2>5. Wrapping as an Unbounded Operator</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-label">Definition (Unbounded Operator Wrapping).</span>
+Given a tight-binding Hamiltonian $H$ on $N$ sites, we define
+$$
+H.\operatorname{toUnboundedOperator} : \operatorname{UnboundedOperator}(\mathbb{C}, \operatorname{EuclideanSpace}(\mathbb{C}, \operatorname{Fin}(N)))
+$$
+with domain $\mathcal{D}(H) = \top$ (the entire space) and action given by $H.\operatorname{toCLM}$.
+</div>
+
+<p>
+This is the key architectural bridge in the PhysProof formalization. An unbounded operator is a partially defined linear map specified by a subspace (its domain) and a linear map on that subspace. For a bounded operator on a finite-dimensional space, the natural domain is the entire space — there are no domain issues, no subtleties about graph closedness, and no distinction between symmetric and self-adjoint. Setting the domain to $\top$ encodes all of this. The density condition $\overline{\mathcal{D}(H)} = \mathcal{H}$ is trivially satisfied since $\top$ is already the whole space.
+</p>
+
+<p>
+The value of this wrapping is not mathematical but formal: the <code>HasMassGap</code> predicate in PhysProof is defined for <code>UnboundedOperator</code>, and this definition allows us to ask whether a tight-binding Hamiltonian has a mass gap using exactly the same predicate that will be applied to the Yang-Mills Hamiltonian. The band gap $2|t_1 - t_2|$ of the SSH model and the conjectured mass gap of Yang-Mills theory are thereby instances of a single formal definition.
+</p>
+
+<h2>6. Self-Adjointness</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-label">Theorem (Self-Adjointness).</span>
+For any tight-binding Hamiltonian $H$ on $N$ sites, the unbounded operator $H.\operatorname{toUnboundedOperator}$ is self-adjoint.
+</div>
+
+<div class="thm-proof">
+<span class="thm-label">Proof.</span>
+Self-adjointness for an unbounded operator requires two conditions: (i) the operator is symmetric, meaning $\langle H\phi, \psi \rangle = \langle \phi, H\psi \rangle$ for all $\phi, \psi \in \mathcal{D}(H)$, and (ii) the domain of the adjoint $H^*$ equals the domain of $H$.
+
+For a bounded operator with domain $\mathcal{D}(H) = \top$, condition (ii) is automatic: the adjoint of a bounded operator defined on the whole space has domain equal to the whole space. Thus self-adjointness reduces to symmetry.
+
+Symmetry follows from matrix Hermiticity. For the inner product on $\operatorname{EuclideanSpace}(\mathbb{C}, \operatorname{Fin}(N))$ (which is linear in the second argument by Mathlib's convention), we compute:
+$$
+\langle H\phi, \psi \rangle = \sum_{i} \overline{(H\phi)_i} \, \psi_i = \sum_{i,j} \overline{H_{ij}} \, \overline{\phi_j} \, \psi_i = \sum_{i,j} H_{ji} \, \overline{\phi_j} \, \psi_i = \langle \phi, H\psi \rangle,
+$$
+where the third equality uses $\overline{H_{ij}} = H_{ji}$ (Hermiticity). In the Lean proof, this chain of equalities is mediated by the star-algebra structure: Hermiticity of the matrix translates to the star property $H^* = H$ in the $C^*$-algebra of matrices, which implies the inner product symmetry via the equivalence between the star operation and the adjoint in finite dimensions.
+<span class="qed-symbol">$\square$</span>
+</div>
+
+<p>
+The distinction between symmetric and self-adjoint operators is one of the deep subtleties of infinite-dimensional functional analysis — symmetric operators can fail to be self-adjoint if their domain is too small, and the theory of self-adjoint extensions (von Neumann's deficiency indices) is required to resolve the ambiguity. In finite dimensions, this distinction collapses entirely: every symmetric operator on $\mathbb{C}^N$ is automatically self-adjoint. The current proof exploits this collapse, but the same <code>isSelfAdjoint</code> predicate will require genuinely different arguments in the infinite-dimensional setting.
+</p>
+
+<h2>7. The Spectral Theorem</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-label">Theorem (Spectrum Equals Eigenvalues).</span>
+Let $H$ be a tight-binding Hamiltonian on $N$ sites. The spectrum of $H.\operatorname{toUnboundedOperator}$ is the set of eigenvalues of the Hermitian matrix $H.\operatorname{toMatrix}$:
+$$
+\sigma(H.\operatorname{toUnboundedOperator}) = \{ \lambda \in \mathbb{C} \mid \exists \, v \neq 0, \; H.\operatorname{toMatrix} \cdot v = \lambda \, v \}.
+$$
+</div>
+
+<div class="thm-proof">
+<span class="thm-label">Proof.</span>
+This is the finite-dimensional spectral theorem, which we prove by characterizing the spectrum through invertibility. Recall that $\lambda \in \sigma(T)$ if and only if $T - \lambda I$ is not invertible as a bounded operator.
+
+<em>($\supseteq$)</em> If $\lambda$ is an eigenvalue with eigenvector $v \neq 0$, then $(H - \lambda I)v = 0$, so $H - \lambda I$ has nontrivial kernel and is not injective, hence not invertible. Thus $\lambda \in \sigma(H)$.
+
+<em>($\subseteq$)</em> Suppose $\lambda \in \sigma(H)$, so $H - \lambda I$ is not invertible. Since we are in finite dimensions, we use the rank-nullity theorem: a linear map $\mathbb{C}^N \to \mathbb{C}^N$ is injective if and only if it is surjective. If $H - \lambda I$ were injective (trivial kernel), it would be surjective by rank-nullity, hence bijective. A bijective continuous linear map on a finite-dimensional space has a bounded inverse (its graph is closed, and the inverse is continuous by the open mapping theorem, or more elementarily by finite-dimensionality). This contradicts $\lambda \in \sigma(H)$. Therefore $\ker(H - \lambda I) \neq \{0\}$, and $\lambda$ is an eigenvalue.
+<span class="qed-symbol">$\square$</span>
+</div>
+
+<p>
+For the SSH model on a periodic chain, the eigenvalues organize into two bands $E_+(k)$ and $E_-(k)$ parametrized by the crystal momentum $k \in [0, 2\pi)$. The spectral gap — the minimum distance between the upper and lower bands — is $2|t_1 - t_2|$. In the <code>HasMassGap</code> framework, this means the SSH model with $t_1 \neq t_2$ has a mass gap equal to $2|t_1 - t_2|$. This provides a concrete, computable, and physically meaningful test case for the spectral gap machinery that will eventually be applied to Yang-Mills theory.
+</p>
+
+<h2>8. The Three-Layer Lifting Strategy</h2>
+
+<p>
+The formalization follows a deliberate three-layer strategy that recurs throughout PhysProof whenever a finite-dimensional quantum system must interface with the infinite-dimensional spectral framework:
+</p>
+
+<p>
+<strong>Layer 1: Hermitian matrix.</strong> The Hamiltonian is constructed as an $N \times N$ matrix over $\mathbb{C}$ with the Hermiticity proof $H_{ij} = \overline{H_{ji}}$ bundled into the structure. This is the natural representation for condensed matter physics and allows direct computation of matrix elements, eigenvalues, and band structures.
+</p>
+
+<p>
+<strong>Layer 2: Continuous linear map.</strong> The matrix is promoted to a <code>ContinuousLinearMap</code> via Mathlib's <code>Matrix.toEuclideanLin</code>. This layer connects matrix algebra to the functional-analytic type system, enabling the use of operator-theoretic results (norms, spectra, functional calculus) from Mathlib's extensive library.
+</p>
+
+<p>
+<strong>Layer 3: Unbounded operator.</strong> The continuous linear map is wrapped as an <code>UnboundedOperator</code> with domain $\top$. This final layer places the Hamiltonian in the same type universe as genuinely unbounded operators (Laplacians, Dirac operators, QFT Hamiltonians), allowing the <code>HasMassGap</code> predicate to apply uniformly.
+</p>
+
+<p>
+Each layer preserves the essential spectral data. The eigenvalues of the matrix are the spectrum of the continuous linear map, which are the spectrum of the unbounded operator. Self-adjointness of the matrix (Hermiticity) lifts to self-adjointness of the continuous linear map (star-algebra property) and then to self-adjointness of the unbounded operator (symmetric + full domain). This telescoping of proofs through layers is characteristic of formalization work: what a mathematician regards as "obvious" (a Hermitian matrix is a self-adjoint operator) requires explicit construction of the intermediate representations and proof that each promotion preserves the relevant properties.
+</p>
+
+<h2>9. Connections and Extensions</h2>
+
+<p>
+The tight-binding model sits at a crossroads in the PhysProof dependency graph. It depends on the crystal lattice infrastructure (<code>CrystalLattice.lean</code>) for the underlying spatial structure and on the unbounded operator spectrum machinery (<code>UnboundedOperator/Spectrum.lean</code>) for the spectral framework. Downstream, it blocks the <code>BandGap</code> module, which will formalize the notion of a band gap as a specific instance of <code>HasMassGap</code> and prove that the SSH model gap $2|t_1 - t_2|$ satisfies the formal predicate.
+</p>
+
+<p>
+Several natural extensions are suggested by the physics but deferred in the current formalization. The <em>Hubbard model</em> [3] adds an electron-electron interaction term $U \sum_i n_{i\uparrow} n_{i\downarrow}$ to the tight-binding Hamiltonian, breaking the single-particle picture and requiring second-quantized (Fock space) methods. The <em>Peierls substitution</em> $t_{ij} \to t_{ij} \exp\!\big(\frac{iq}{\hbar}\int_i^j \mathbf{A} \cdot d\mathbf{l}\big)$ incorporates external magnetic fields by threading magnetic flux through the hopping amplitudes, connecting tight-binding models to gauge theory — but this requires the gauge field infrastructure from Phase 2 of the project. The <em>topological classification</em> of the SSH model [4], involving winding numbers and the bulk-boundary correspondence, would extend the formalization from spectral properties to topological invariants.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>N. W. Ashcroft and N. D. Mermin, <em>Solid State Physics</em>, Harcourt, 1976. Ch. 10: the tight-binding (LCAO) method for computing band structure from atomic orbitals.</li>
+<li>W. P. Su, J. R. Schrieffer, and A. J. Heeger, "Solitons in Polyacetylene," <em>Phys. Rev. Lett.</em> <strong>42</strong>, 1698 (1979). <a href="https://doi.org/10.1103/PhysRevLett.42.1698">doi:10.1103/PhysRevLett.42.1698</a>.</li>
+<li>A. Altland and B. D. Simons, <em>Condensed Matter Field Theory</em>, 2nd ed., Cambridge University Press, 2010. Ch. 2.2: tight-binding models, Hubbard model, and band theory from second quantization.</li>
+<li>J. K. Asbóth, L. Oroszlány, and A. Pályi, <em>A Short Course on Topological Insulators</em>, Lecture Notes in Physics, vol. 919, Springer, 2016. <a href="https://doi.org/10.1007/978-3-319-25607-8">doi:10.1007/978-3-319-25607-8</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

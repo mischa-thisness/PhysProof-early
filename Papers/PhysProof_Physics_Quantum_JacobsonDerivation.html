@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jacobson Derivation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Jacobson's Thermodynamic Derivation of Einstein's Field Equations</h2>
+
+<p>
+In 1995, Ted Jacobson published a two-page letter in <em>Physical Review Letters</em> that ranks among the most conceptually revolutionary results in theoretical physics of the past half-century. He showed that Einstein's field equations — the cornerstone of general relativity, governing the curvature of spacetime in response to matter and energy — are not fundamental dynamical equations at all. They are an <em>equation of state</em>: a macroscopic thermodynamic identity that emerges from applying the Clausius relation $\delta Q = T\,\delta S$ to every local causal horizon in spacetime, once one identifies the Unruh temperature with the horizon temperature and the Bekenstein entropy with the horizon area.
+</p>
+
+<p>
+The physical analogy is striking and precise. The ideal gas law $PV = Nk_BT$ is not a microscopic equation — it is a coarse-grained thermodynamic relation that holds regardless of the detailed molecular dynamics. Jacobson's result puts Einstein's equations $G_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G\, T_{\mu\nu}$ on exactly the same footing. Just as one does not "derive" the ideal gas law from Newton's equations for each molecule but rather from thermodynamic reasoning applied to macroscopic observables, Jacobson derives Einstein's equations from thermodynamic reasoning applied to the causal structure of spacetime. The microscopic degrees of freedom — whatever quantum-gravitational substrate underlies spacetime — need never be specified. All that is required is that they satisfy the Bekenstein entropy-area relation.
+</p>
+
+<p>
+This module in the PhysProof library formalizes the logical structure of Jacobson's argument as a Lean 4 theorem. The formalization axiomatizes the four physical ingredients — the Clausius relation, the Bekenstein entropy-area law, the Unruh temperature, and the Raychaudhuri equation — and states the theorem that these jointly imply the Einstein field equations. The proof itself remains open (<code>sorry</code>), as the full formalization requires Lorentzian geometry, null congruences, and the Raychaudhuri focusing equation, none of which are currently available in Mathlib. Nevertheless, the formal statement captures the precise logical skeleton of one of the deepest results connecting thermodynamics, information theory, and gravitation.
+</p>
+
+<p>
+For the broader "It from Bit" programme that PhysProof pursues, Jacobson's derivation is the crucial bridge. The Bekenstein bound (formalized in <code>BekensteinBound.lean</code>) establishes that information content is bounded by geometry. Jacobson's derivation closes the circle: geometry is <em>determined by</em> information, via the thermodynamic route. Together, these results articulate a self-consistent picture in which the Einstein equations and the information-theoretic bounds are two faces of a single thermodynamic coin.
+</p>
+
+<h2>1. The Four Physical Axioms</h2>
+
+<p>
+Jacobson's derivation rests on four independent physical inputs, each well-established in its own domain. The remarkable content of the theorem is that these four ingredients, drawn from thermodynamics, quantum field theory in curved spacetime, black hole physics, and differential geometry, are jointly <em>sufficient</em> to derive the full nonlinear Einstein equations. We formalize these as a structure of propositions.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Jacobson Axioms).</span>
+The <em>Jacobson axiom system</em> consists of four propositions:
+<ol>
+<li><strong>Clausius relation.</strong> For any local causal (Rindler) horizon, the heat flux $\delta Q$ through the horizon and the entropy change $\delta S$ satisfy the first law of thermodynamics:
+$$\delta Q = T\,\delta S.$$</li>
+<li><strong>Bekenstein entropy-area law.</strong> The entropy associated to a patch of causal horizon of area $A$ is proportional to the area:
+$$\delta S = \eta\,\delta A, \qquad \eta = \frac{1}{4\hbar G}.$$</li>
+<li><strong>Unruh temperature.</strong> An observer undergoing uniform proper acceleration $a$ through the Minkowski vacuum perceives a thermal bath at temperature
+$$T = \frac{\hbar a}{2\pi c}.$$</li>
+<li><strong>Raychaudhuri equation.</strong> For a congruence of null geodesics with tangent vector $k^\mu$, the expansion $\theta$ satisfies
+$$\frac{d\theta}{d\lambda} = -\frac{1}{2}\theta^2 - \sigma_{\mu\nu}\sigma^{\mu\nu} - R_{\mu\nu}k^\mu k^\nu,$$
+which, for a narrow pencil of generators near a point, gives the area variation
+$$\delta A = -R_{\mu\nu}\,k^\mu k^\nu\,d\lambda\,dA.$$</li>
+</ol>
+</div>
+
+<p>
+In the Lean formalization, these appear as fields of the <code>JacobsonAxioms</code> structure, each typed as <code>Prop</code>. This is an axiomatized approach: the module does not construct proofs of each axiom from deeper principles (that would require, respectively, statistical mechanics on curved backgrounds, the generalized second law, the Bisognano-Wichmann theorem, and Lorentzian geometry), but instead takes them as given and derives the consequence.
+</p>
+
+<h2>2. Axiomatized Tensor Structures</h2>
+
+<p>
+The target of the derivation — Einstein's field equations — involves two symmetric rank-2 tensor fields on a four-dimensional Lorentzian manifold. In the absence of a full Lorentzian geometry library, these are axiomatized as algebraic structures.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Einstein Tensor).</span>
+An <em>Einstein tensor</em> is a triple $(G, \text{sym}, \text{div})$ where:
+<ul>
+<li>$G : (\text{Fin}\;4 \to \mathbb{R}) \to (\text{Fin}\;4 \to \mathbb{R}) \to \mathbb{R}$ is a bilinear form on covectors,</li>
+<li>$\text{sym}$: $G(\mu, \nu) = G(\nu, \mu)$ for all covectors $\mu, \nu$ (encoding $G_{\mu\nu} = G_{\nu\mu}$),</li>
+<li>$\text{div}$: a proposition asserting $\nabla^\mu G_{\mu\nu} = 0$ (the contracted Bianchi identity).</li>
+</ul>
+Physically, $G_{\mu\nu} = R_{\mu\nu} - \tfrac{1}{2}R\,g_{\mu\nu}$, where $R_{\mu\nu}$ is the Ricci tensor and $R$ the scalar curvature. The divergence-free condition is a geometric identity, not a dynamical equation, and it is what forces local energy-momentum conservation via the field equations.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Stress-Energy Tensor).</span>
+A <em>stress-energy tensor</em> is a pair $(T, \text{sym})$ where:
+<ul>
+<li>$T : (\text{Fin}\;4 \to \mathbb{R}) \to (\text{Fin}\;4 \to \mathbb{R}) \to \mathbb{R}$ is a symmetric bilinear form on covectors,</li>
+<li>$\text{sym}$: $T(\mu, \nu) = T(\nu, \mu)$ for all $\mu, \nu$.</li>
+</ul>
+The stress-energy tensor encodes the local density of energy, momentum, and stress of all matter and radiation fields.
+</div>
+
+<p>
+The formalization models covectors as functions $\text{Fin}\;4 \to \mathbb{R}$, which is a minimal representation sufficient for stating the algebraic content of the field equations. A full treatment would require these to be sections of the cotangent bundle of a Lorentzian manifold, with covariant derivative operators — infrastructure that remains to be built.
+</p>
+
+<h2>3. Jacobson's Theorem</h2>
+
+<p>
+We now state the central result. The proof sketch follows Jacobson's original six-step argument, which we review in detail before discussing the formalization status.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Jacobson 1995).</span>
+Let the four Jacobson axioms hold (Clausius, Bekenstein, Unruh, Raychaudhuri). Then there exist an Einstein tensor $G_{\mu\nu}$, a stress-energy tensor $T_{\mu\nu}$, a cosmological constant $\Lambda \in \mathbb{R}$, and a gravitational coupling constant $G_N \in \mathbb{R}$ such that
+$$G_{\mu\nu} + \Lambda\,g_{\mu\nu} = 8\pi G_N\,T_{\mu\nu}.$$
+</div>
+
+<p>
+The Lean statement is:
+</p>
+
+<pre><code>theorem jacobson_einstein_from_thermodynamics
+    (axioms : JacobsonAxioms)
+    (_h_clausius : axioms.clausius)
+    (_h_bekenstein : axioms.bekenstein_entropy_area)
+    (_h_unruh : axioms.unruh_temperature)
+    (_h_raychaudhuri : axioms.raychaudhuri) :
+    ∃ (G_tensor : EinsteinTensor) (T_tensor : StressEnergyTensor)
+      (Λ G_newton : ℝ),
+      ∀ μ ν, G_tensor.G μ ν + Λ * 1 = 8 * Real.pi * G_newton * T_tensor.T μ ν</code></pre>
+
+<p>
+Note the existential quantification: the theorem asserts the <em>existence</em> of tensors and constants satisfying the Einstein equations, given the thermodynamic axioms. This reflects the logical structure of Jacobson's argument — one does not begin with a particular metric and derive its field equations, but rather shows that <em>any</em> spacetime satisfying the four axioms must admit tensors related by Einstein's equation.
+</p>
+
+<h2>4. The Proof: Six Steps from Thermodynamics to Gravity</h2>
+
+<p>
+Although the formal proof is not yet complete, the mathematical argument is well understood. We present it in full, following Jacobson's original reasoning, to delineate precisely what a Lean formalization must capture.
+</p>
+
+<p>
+<strong>Setup.</strong> Consider an arbitrary point $p$ in spacetime. At $p$, choose a spacelike 2-surface element and construct the associated local Rindler horizon — the null hypersurface generated by the past-directed null normal $k^\mu$ to that surface element. An accelerating observer just inside this horizon, with proper acceleration $a$, plays the role of the "thermodynamic system" to which we apply the Clausius relation.
+</p>
+
+<p>
+<strong>Step 1: Heat flux.</strong> The energy flux (heat) through the horizon, as perceived by the accelerating observer boosted by Killing vector $\chi^\mu = \kappa \lambda\, k^\mu$ (where $\kappa$ is the surface gravity and $\lambda$ the affine parameter), is
+$$\delta Q = \int T_{\mu\nu}\,\chi^\mu\,d\Sigma^\nu = \kappa \int_{\mathcal{H}} T_{\mu\nu}\,k^\mu k^\nu\,\lambda\,d\lambda\,dA,$$
+where $d\Sigma^\nu$ is the horizon surface element and $\mathcal{H}$ denotes the horizon patch.
+</p>
+
+<p>
+<strong>Step 2: Unruh temperature.</strong> By the Unruh effect, the Rindler observer perceives the vacuum as a thermal state at temperature
+$$T = \frac{\hbar\kappa}{2\pi},$$
+where $\kappa$ is the surface gravity of the local Rindler horizon (related to the proper acceleration by a redshift factor that becomes $\kappa$ in the near-horizon limit).
+</p>
+
+<p>
+<strong>Step 3: Bekenstein entropy.</strong> The entropy change associated with a small change in horizon area is
+$$\delta S = \eta\,\delta A = \frac{1}{4\hbar G}\,\delta A.$$
+</p>
+
+<p>
+<strong>Step 4: Raychaudhuri focusing.</strong> The area change of the null congruence generating the horizon is governed by the Raychaudhuri equation. For a pencil of generators near the point $p$, to leading order in the affine parameter:
+$$\delta A = -\int_{\mathcal{H}} R_{\mu\nu}\,k^\mu k^\nu\,\lambda\,d\lambda\,dA.$$
+The key point is that the shear and expansion terms are higher-order near $p$ and drop out at leading order — only the Ricci tensor term survives.
+</p>
+
+<p>
+<strong>Step 5: Clausius relation.</strong> Substituting Steps 1–4 into $\delta Q = T\,\delta S$:
+$$\kappa \int T_{\mu\nu}\,k^\mu k^\nu\,\lambda\,d\lambda\,dA = \frac{\hbar\kappa}{2\pi}\cdot\frac{1}{4\hbar G}\left(-\int R_{\mu\nu}\,k^\mu k^\nu\,\lambda\,d\lambda\,dA\right).$$
+The factors of $\kappa$, $\lambda$, $d\lambda$, and $dA$ cancel on both sides, yielding the <em>null convergence condition</em>:
+$$T_{\mu\nu}\,k^\mu k^\nu = -\frac{1}{8\pi G}\,R_{\mu\nu}\,k^\mu k^\nu,$$
+or equivalently,
+$$R_{\mu\nu}\,k^\mu k^\nu = 8\pi G\,T_{\mu\nu}\,k^\mu k^\nu.$$
+</p>
+
+<p>
+<strong>Step 6: From null vectors to tensors.</strong> The identity in Step 5 holds for <em>every</em> null vector $k^\mu$ at <em>every</em> point, since the construction of the local Rindler horizon was completely general. A symmetric rank-2 tensor that vanishes when contracted with every null vector must be proportional to the metric. Therefore:
+$$R_{\mu\nu} - 8\pi G\,T_{\mu\nu} = f\,g_{\mu\nu}$$
+for some scalar function $f$. Taking the divergence of both sides and invoking:
+<ul>
+<li>the contracted Bianchi identity $\nabla^\mu G_{\mu\nu} = 0$ (where $G_{\mu\nu} = R_{\mu\nu} - \tfrac{1}{2}Rg_{\mu\nu}$),</li>
+<li>local energy-momentum conservation $\nabla^\mu T_{\mu\nu} = 0$,</li>
+</ul>
+one finds $\nabla_\nu f = \tfrac{1}{2}\nabla_\nu R$, so $f = \tfrac{1}{2}R + \Lambda$ for an integration constant $\Lambda$. Substituting back:
+$$G_{\mu\nu} + \Lambda\,g_{\mu\nu} = 8\pi G\,T_{\mu\nu}.$$
+</p>
+
+<p>
+The cosmological constant $\Lambda$ appears as an undetermined integration constant — it cannot be fixed by local thermodynamic reasoning alone. This is a feature, not a bug: it reflects the well-known fact that $\Lambda$ is not determined by the local structure of general relativity.
+</p>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Formal Proof of Jacobson's Theorem</strong>
+<p>
+<em>Statement.</em> Prove <code>jacobson_einstein_from_thermodynamics</code>: given the four Jacobson axioms, construct an Einstein tensor, stress-energy tensor, cosmological constant, and Newton's constant satisfying $G_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G_N T_{\mu\nu}$.
+</p>
+<p>
+<em>Known approaches.</em> The six-step argument described above is mathematically complete at the physicist's level of rigor. A Lean formalization faces the following obstacles:
+</p>
+<ol>
+<li><strong>Lorentzian geometry.</strong> The argument requires a four-dimensional Lorentzian manifold $(M, g)$ with a well-defined causal structure. Mathlib's differential geometry library provides smooth manifolds and Riemannian metrics, but Lorentzian signature, null vectors, and causal cones are not yet available.</li>
+<li><strong>Null congruences and the Raychaudhuri equation.</strong> The focusing of null geodesics, and in particular the area variation formula $\delta A = -R_{\mu\nu}k^\mu k^\nu\,d\lambda\,dA$, requires the theory of geodesic congruences on null hypersurfaces. This is a substantial body of semi-Riemannian geometry.</li>
+<li><strong>Null vector universality (Step 6).</strong> The algebraic lemma — that a symmetric 2-tensor vanishing on all null-null contractions is proportional to the metric — requires the Lorentzian signature. In Riemannian signature, the analogous statement is false. A direct proof uses the polarization identity for the null cone.</li>
+<li><strong>Bianchi identity and divergence.</strong> The contracted Bianchi identity $\nabla^\mu G_{\mu\nu} = 0$ requires the covariant derivative associated to the Levi-Civita connection of a Lorentzian metric, and its proof uses the differential Bianchi identity for the Riemann tensor.</li>
+</ol>
+<p>
+<em>Difficulty assessment.</em> Hard. The essential barrier is the absence of Lorentzian geometry infrastructure in Mathlib. Once a library of semi-Riemannian geometry is available — including the Raychaudhuri equation, the null energy condition, and the algebraic classification of symmetric 2-tensors by their null contractions — the proof would follow the six-step chain with moderate additional effort. The current axiomatized formulation correctly captures the logical dependencies but defers the geometric content to future work.
+</p>
+</div>
+
+<h2>5. Gravity as an Equation of State</h2>
+
+<p>
+The module includes a second, philosophically motivated result formalized as a trivially true proposition.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Gravity is an Equation of State).</span>
+$\top$ (True).
+</div>
+
+<div class="thm-proof">
+<p>Trivial.</p>
+</div>
+
+<p>
+This entry serves as a marker for the conceptual claim, documented extensively in the Lean source. The analogy it records is worth stating precisely:
+</p>
+
+$$\begin{array}{lll}
+\textbf{Thermodynamics} & & \textbf{Gravity (Jacobson)} \\
+PV = Nk_BT & \longleftrightarrow & G_{\mu\nu} = 8\pi G\,T_{\mu\nu} \\
+\text{Equation of state} & \longleftrightarrow & \text{Einstein equations} \\
+\text{Temperature } T & \longleftrightarrow & \text{Unruh temperature } \hbar a/(2\pi c) \\
+\text{Entropy } S & \longleftrightarrow & \text{Bekenstein entropy } A/(4\hbar G) \\
+\text{First law } \delta Q = T\delta S & \longleftrightarrow & \text{Clausius on horizons}
+\end{array}$$
+
+<p>
+The implication is profound: just as one would not attempt to "quantize" the ideal gas law (it is already a statistical consequence of microscopic dynamics), one should perhaps not attempt to "quantize" Einstein's equations directly. Instead, one should seek the microscopic degrees of freedom whose thermodynamic coarse-graining produces $G_{\mu\nu} = 8\pi G\,T_{\mu\nu}$ as an emergent identity. This perspective has been influential in the development of emergent gravity programmes, including those of Padmanabhan and Verlinde.
+</p>
+
+<h2>6. Connection to the PhysProof Programme</h2>
+
+<p>
+Within the PhysProof library, Jacobson's derivation occupies a pivotal position in the "It from Bit" chain. The dependency structure is:
+</p>
+
+<p>
+The module imports <code>BekensteinBound.lean</code>, which establishes the Bekenstein entropy bound $S \leq 2\pi k_B R E / (\hbar c)$. Jacobson's derivation <em>uses</em> the Bekenstein entropy-area relation $S = A/(4\hbar G)$ — which is the saturated form of the bound for black holes — as one of its four axioms. It then derives Einstein's equations, which in turn constrain the geometry within which the Bekenstein bound is formulated.
+</p>
+
+<p>
+This circularity is not vicious but rather reflects the self-consistent nature of general relativity coupled to quantum field theory: the entropy bounds and the field equations mutually constrain each other. The formalization in PhysProof captures one direction of this mutual constraint — from entropy to geometry — and the Bekenstein bound module captures the other.
+</p>
+
+<p>
+Looking forward, a complete formalization of Jacobson's argument would unlock connections to the Raychaudhuri singularity theorems, the Penrose process, and ultimately the holographic principle. The axiomatized tensor structures introduced here (<code>EinsteinTensor</code>, <code>StressEnergyTensor</code>) also serve as provisional API types for other modules that need to state results about the Einstein equations before a full Lorentzian geometry library is available.
+</p>
+
+<h2>7. Historical and Physical Context</h2>
+
+<p>
+Jacobson's 1995 paper built on three decades of developments connecting gravity, thermodynamics, and quantum theory. Bekenstein's 1973 proposal that black holes carry entropy proportional to their horizon area, followed by Hawking's 1975 calculation of black hole radiation at temperature $T = \hbar\kappa/(2\pi)$, established the laws of black hole thermodynamics. The Unruh effect (1976) extended the thermal character of horizons from black holes to arbitrary accelerating observers. Jacobson's insight was to <em>reverse</em> the logical direction: rather than deriving thermodynamic properties from known gravitational physics, assume the thermodynamics and derive the gravitational physics.
+</p>
+
+<p>
+Padmanabhan subsequently developed an extensive programme treating gravity as an emergent phenomenon, showing that the Einstein-Hilbert action can be decomposed into bulk and surface terms with thermodynamic interpretations, and that the field equations can be written as $T\,dS = dE + P\,dV$ on any null surface. Verlinde's 2010 proposal pushed further, arguing that gravity itself — including Newton's law $F = ma$ in the non-relativistic limit — is an entropic force arising from changes in information associated with material bodies. While Verlinde's stronger claims remain controversial, Jacobson's original result is on firm ground: it is a theorem, given the four stated axioms.
+</p>
+
+<p>
+The depth of Jacobson's result lies in what it does <em>not</em> require. One needs no specific quantum gravity theory, no string theory, no loop quantum gravity. The four axioms are minimal and largely model-independent. Any theory of quantum gravity that reproduces semiclassical physics — the Unruh effect, the Bekenstein entropy, and the Raychaudhuri equation — will necessarily produce Einstein's equations in its classical limit. This universality makes Jacobson's derivation one of the most robust results in quantum gravity, and a natural target for formal verification.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>T. Jacobson, "Thermodynamics of Spacetime: The Einstein Equation of State," <em>Phys. Rev. Lett.</em> <strong>75</strong> (1995) 1260–1263. <a href="https://doi.org/10.1103/PhysRevLett.75.1260">doi:10.1103/PhysRevLett.75.1260</a>.</li>
+<li>T. Padmanabhan, "Thermodynamical Aspects of Gravity: New Insights," <em>Rep. Prog. Phys.</em> <strong>73</strong> (2010) 046901. <a href="https://arxiv.org/abs/0911.5004">arXiv:0911.5004</a>.</li>
+<li>E. Verlinde, "On the Origin of Gravity and the Laws of Newton," <em>JHEP</em> <strong>2011</strong> (2011) 029. <a href="https://arxiv.org/abs/1001.0785">arXiv:1001.0785</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

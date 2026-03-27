@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamiltonian Mechanics — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Hamiltonian Mechanics: Legendre Duality and the Equivalence of Lagrangian and Hamiltonian Formulations</h2>
+
+<p>
+Every physicist learns early that there are two pictures of classical mechanics: Lagrange's, written in terms of positions and velocities on the tangent bundle $TQ$, and Hamilton's, written in terms of positions and momenta on the cotangent bundle $T^*Q$. The passage between them is the <em>Legendre transform</em>, a piece of convex duality that replaces velocity $\dot{q}$ with its conjugate momentum $p = \partial L / \partial \dot{q}$ and trades the Lagrangian $L(q, \dot{q})$ for the Hamiltonian $H(q, p)$. This module formalizes that passage in Lean 4 and proves, from first principles, that Hamilton's equations and the Euler–Lagrange equations are equivalent formulations of the same dynamics.
+</p>
+
+<p>
+Why does this matter for the Yang–Mills mass gap? Canonical quantization of any field theory begins by passing from the Lagrangian density to a Hamiltonian via the Legendre transform, then promoting the classical Poisson bracket $\{q, p\} = 1$ to the quantum commutator $[\hat{q}, \hat{p}] = i\hbar$. For Yang–Mills theory on a spatial slice $\Sigma$, the resulting Hamiltonian operator $H_{\text{YM}}$ generates time evolution of the gauge field. Its spectrum $\sigma(H_{\text{YM}}) = \{0\} \cup [\Delta, \infty)$ directly encodes the mass gap $\Delta$—the central quantity of the Clay Millennium Problem. Every theorem proved in this file is a link in the chain from classical field Lagrangians to the spectral theory of quantum Hamiltonians.
+</p>
+
+<p>
+The file is <strong>completely sorry-free</strong>: all seven declarations are fully proved in Lean 4, building on Mathlib's libraries for inner product spaces, convex functions, Fréchet differentiation, and the spectral theory of bilinear forms. The proofs deploy a blend of convex analysis (supporting hyperplanes, supercoercivity, the Fenchel–Moreau theorem) and differential calculus (envelope theorems, the chain rule for Fréchet derivatives, the Riesz isometry) that is characteristic of the modern geometric approach to mechanics found in Arnold [1] and Abraham–Marsden [2].
+</p>
+
+<h2>1. The Legendre Transform and Convex Duality</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Legendre Transform).</span>
+Let $V$ be a finite-dimensional real inner product space and $f : V \to \mathbb{R}$. The <em>Legendre transform</em> (convex conjugate) of $f$ is the function $f^* : V \to \mathbb{R}$ defined by
+$$
+f^*(y) \;=\; \sup_{x \in V} \bigl(\langle y, x \rangle - f(x)\bigr).
+$$
+When $f = L(q, \cdot)$ is the Lagrangian regarded as a function of velocity, $f^*$ is the Hamiltonian in the momentum variable.
+</div>
+
+<p>
+The formalization works on an abstract <code>NormedAddCommGroup V</code> carrying an <code>InnerProductSpace ℝ V</code> structure, with <code>FiniteDimensional ℝ V</code> assumed where compactness arguments are required. This generality covers the physically relevant cases: $V = \mathbb{R}^n$ for $n$-particle systems, as well as finite-dimensional approximations to infinite-dimensional field configuration spaces.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Supercoercivity).</span>
+A function $f : V \to \mathbb{R}$ is <em>supercoercive</em> if for every constant $C \in \mathbb{R}$, there exists $R > 0$ such that $f(x) \geq C\|x\|$ for all $x$ with $\|x\| \geq R$. Equivalently, $f(x)/\|x\| \to +\infty$ as $\|x\| \to \infty$.
+</div>
+
+<p>
+Supercoercivity is the growth condition ensuring that the supremum in the definition of $f^*$ is finite. For the standard kinetic Lagrangian $L(q, v) = \tfrac{1}{2}m\|v\|^2 - V(q)$, supercoercivity in $v$ holds because the quadratic kinetic energy dominates any linear term.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Boundedness of the Convex Conjugate).</span>
+Let $f : V \to \mathbb{R}$ be convex, lower-semicontinuous, and supercoercive on a finite-dimensional inner product space $V$. Then for every $z \in V$, the set $\{\langle z, x\rangle - f(x) : x \in V\}$ is bounded above, so $f^*(z) < \infty$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+Fix $z \in V$. By supercoercivity with $C = \|z\| + 1$, there exists $R_0$ such that $f(x) \geq (\|z\| + 1)\|x\|$ for $\|x\| \geq R_0$. Set $R = \max(R_0, 1)$.
+
+For $\|x\| \geq R$: by the Cauchy–Schwarz inequality, $\langle z, x\rangle \leq \|z\|\,\|x\|$, while $f(x) \geq (\|z\| + 1)\|x\|$. Therefore
+$$
+\langle z, x\rangle - f(x) \;\leq\; \|z\|\,\|x\| - (\|z\| + 1)\|x\| \;=\; -\|x\| \;\leq\; 0.
+$$
+
+For $\|x\| \leq R$: the function $g(x) = \langle z, x\rangle - f(x)$ is continuous (since convexity on all of a finite-dimensional space implies continuity). The closed ball $\overline{B}(0, R)$ is compact in finite dimensions, so $g$ attains its maximum $M$ on this ball.
+
+Combining: $g(x) \leq \max(M, 0)$ for all $x \in V$.
+</div>
+
+<h2>2. The Supporting Hyperplane Theorem and Subgradients</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Existence of Subgradients).</span>
+Let $f : V \to \mathbb{R}$ be convex and lower-semicontinuous on a finite-dimensional inner product space $V$. Then for every $y \in V$, there exists $p \in V$ such that
+$$
+f(x) \;\geq\; f(y) + \langle p,\, x - y \rangle \qquad \text{for all } x \in V.
+$$
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+Consider the strict epigraph $E = \{(x, t) \in V \times \mathbb{R} : f(x) < t\}$. Convexity of $f$ makes $E$ convex, and lower-semicontinuity makes $E$ open (in the product topology). The point $(y, f(y))$ does not belong to $E$.
+
+By the geometric Hahn–Banach separation theorem (available in Mathlib for locally convex spaces, and automatically for finite-dimensional spaces), there exists a continuous linear functional $\varphi : V \times \mathbb{R} \to \mathbb{R}$ and a constant $c$ such that $\varphi(y, f(y)) \leq c \leq \varphi(x, t)$ for all $(x, t) \in E$.
+
+Decompose $\varphi(x, t) = \ell(x) + \alpha t$ where $\ell : V \to \mathbb{R}$ is linear and $\alpha \in \mathbb{R}$. Since $(x, t) \in E$ for $t$ arbitrarily large (with $x$ fixed), we need $\alpha \geq 0$. In fact $\alpha > 0$: if $\alpha = 0$, the separation would require $\ell(y) \leq \ell(x)$ for all $x$ near $y$ (taking $t$ close to $f(x)$), which contradicts linearity unless $\ell = 0$, making separation impossible.
+
+Normalizing by $\alpha > 0$ and applying the Fréchet–Riesz representation theorem to $-\ell/\alpha$ yields a vector $p \in V$ satisfying the subgradient inequality.
+</div>
+
+<h2>3. The Fenchel–Moreau Involution Theorem</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Fenchel–Moreau / Legendre Transform Involutivity).</span>
+Let $f : V \to \mathbb{R}$ be convex and lower-semicontinuous on a finite-dimensional inner product space. Then $f^{**} = f$, i.e., the double Legendre transform recovers $f$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+The inequality $f^{**} \leq f$ is elementary: for any $x, y \in V$,
+$$
+\langle x, y\rangle - f^*(y) \;=\; \langle x, y\rangle - \sup_{z}\bigl(\langle y, z\rangle - f(z)\bigr) \;\leq\; f(x),
+$$
+since the supremum is at least the value at $z = x$. Taking the supremum over $y$ gives $f^{**}(x) \leq f(x)$.
+
+For the reverse inequality $f \leq f^{**}$, fix $x_0 \in V$. By the subgradient theorem, there exists $p \in V$ with $f(x) \geq f(x_0) + \langle p, x - x_0\rangle$ for all $x$. This rearranges to $\langle p, x_0\rangle - f(x_0) \geq \langle p, x\rangle - f(x)$ for all $x$, so
+$$
+f^*(p) \;=\; \sup_x \bigl(\langle p, x\rangle - f(x)\bigr) \;=\; \langle p, x_0\rangle - f(x_0).
+$$
+Therefore
+$$
+f^{**}(x_0) \;\geq\; \langle x_0, p\rangle - f^*(p) \;=\; \langle x_0, p\rangle - \langle p, x_0\rangle + f(x_0) \;=\; f(x_0),
+$$
+using symmetry of the real inner product.
+</div>
+
+<p>
+This result is the mathematical backbone of Lagrangian–Hamiltonian duality: the Lagrangian $L$ and the Hamiltonian $H = L^*$ determine each other completely, and $L = H^*$.
+</p>
+
+<h2>4. The Hamiltonian and Symplectic Structure</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Hamiltonian).</span>
+Given a Lagrangian $L : V \times V \times \mathbb{R} \to \mathbb{R}$ (with arguments position, velocity, and time), the Hamiltonian is $H : V \times V \times \mathbb{R} \to \mathbb{R}$ defined by
+$$
+H(q, p, t) \;=\; \sup_{v \in V}\bigl(\langle p, v\rangle - L(q, v, t)\bigr) \;=\; (L(q, \cdot, t))^*(p).
+$$
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Canonical Symplectic Form).</span>
+On $V \times V$ (representing positions and momenta), the canonical symplectic form is the skew-symmetric bilinear form
+$$
+\omega\bigl((dq, dp),\, (dq', dp')\bigr) \;=\; \langle dp, dq'\rangle - \langle dp', dq\rangle.
+$$
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Nondegeneracy of the Canonical Symplectic Form).</span>
+The canonical symplectic form $\omega$ on $V \times V$ is nondegenerate: if $\omega(u, v) = 0$ for all $v$, then $u = 0$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+Let $u = (\delta q, \delta p)$ and suppose $\omega(u, v) = 0$ for all $v = (dq', dp') \in V \times V$. Then
+$$
+\langle \delta p, dq'\rangle - \langle dp', \delta q\rangle = 0 \qquad \text{for all } dq', dp' \in V.
+$$
+Setting $dp' = 0$ gives $\langle \delta p, dq'\rangle = 0$ for all $dq'$, hence $\delta p = 0$ by nondegeneracy of the inner product. Setting $dq' = 0$ gives $\langle dp', \delta q\rangle = 0$ for all $dp'$, hence $\delta q = 0$. Thus $u = 0$.
+</div>
+
+<h2>5. Hamilton's Equations and the Hamiltonian Vector Field</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Hamiltonian Flow).</span>
+A smooth path $(q(t), p(t))$ in phase space satisfies <em>Hamilton's equations</em> if
+$$
+\dot{q}_i = \frac{\partial H}{\partial p_i}, \qquad \dot{p}_i = -\frac{\partial H}{\partial q_i},
+$$
+or equivalently, $\dot{x} = X_H(x)$ where $X_H$ is the Hamiltonian vector field defined by $\omega(X_H, \cdot) = dH$.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Energy Conservation).</span>
+Let $(q(t), p(t))$ be a solution of Hamilton's equations for a time-independent Hamiltonian $H(q, p)$. Then $H$ is conserved along the flow: $\frac{d}{dt}H(q(t), p(t)) = 0$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+By the chain rule for Fréchet derivatives,
+$$
+\frac{d}{dt}H(q, p) \;=\; \left\langle \frac{\partial H}{\partial q},\, \dot{q}\right\rangle + \left\langle \frac{\partial H}{\partial p},\, \dot{p}\right\rangle.
+$$
+Substituting Hamilton's equations $\dot{q} = \partial H/\partial p$ and $\dot{p} = -\partial H/\partial q$:
+$$
+\frac{d}{dt}H \;=\; \left\langle \frac{\partial H}{\partial q},\, \frac{\partial H}{\partial p}\right\rangle + \left\langle \frac{\partial H}{\partial p},\, -\frac{\partial H}{\partial q}\right\rangle \;=\; \left\langle \frac{\partial H}{\partial q},\, \frac{\partial H}{\partial p}\right\rangle - \left\langle \frac{\partial H}{\partial p},\, \frac{\partial H}{\partial q}\right\rangle \;=\; 0,
+$$
+where the final equality uses symmetry of the real inner product $\langle a, b\rangle = \langle b, a\rangle$.
+</div>
+
+<p>
+The Lean proof of energy conservation is notably clean: it reduces to the symmetry of the inner product after the chain rule is applied, with no additional analytic hypotheses beyond differentiability of $H$.
+</p>
+
+<h2>6. Equivalence of the Euler–Lagrange and Hamilton Equations</h2>
+
+<p>
+The central theorem of the file establishes that the two formulations of classical mechanics are logically equivalent under the Legendre transform.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Hamilton–Euler–Lagrange Equivalence).</span>
+Let $L : V \times V \times \mathbb{R} \to \mathbb{R}$ be a Lagrangian that is strongly convex in the velocity variable, and let $H = L^*$ be the corresponding Hamiltonian via the Legendre transform. A trajectory $q(t)$ with conjugate momentum $p(t) = \partial L/\partial \dot{q}$ satisfies the Euler–Lagrange equations
+$$
+\frac{d}{dt}\frac{\partial L}{\partial \dot{q}} = \frac{\partial L}{\partial q}
+$$
+if and only if $(q(t), p(t))$ satisfies Hamilton's equations
+$$
+\dot{q} = \frac{\partial H}{\partial p}, \qquad \dot{p} = -\frac{\partial H}{\partial q}.
+$$
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+The proof proceeds via the envelope theorem (Danskin's theorem), applied to the supremum defining the Legendre transform. Define the <em>gap function</em>
+$$
+D(v) \;=\; \bigl(\langle p, v\rangle - L(q, v, t)\bigr) - H(q, p, t) \;\leq\; 0,
+$$
+which satisfies $D(v) \leq 0$ for all $v$ (since $H$ is the supremum) and $D(v_0) = 0$ at any maximizer $v_0$. Thus $v_0$ is a global maximizer of $v \mapsto \langle p, v\rangle - L(q, v, t)$, and in particular a local minimizer of $-D$.
+
+<strong>Envelope identity for $\partial H/\partial p$.</strong> Since $D(v_0) = 0$ is a local minimum of the negated gap, Fermat's theorem (<code>IsLocalMin.fderiv_eq_zero</code> in Mathlib) gives
+$$
+0 = \nabla_v D\big|_{v_0} = p - \frac{\partial L}{\partial v}\bigg|_{v_0}.
+$$
+This is the <em>p-derivative bridge</em>: it identifies the conjugate momentum $p$ with the fiber derivative $\partial L/\partial \dot{q}$, and simultaneously gives $\dot{q} = v_0 = \partial H/\partial p$ (differentiating $H$ with respect to $p$ at the attained supremum).
+
+The Lean proof of this bridge lemma (<code>p_deriv_bridge</code>) requires careful interplay between the Riesz isometry (identifying $V^*$ with $V$) and the chain rule for Fréchet derivatives, since the momentum $p$ plays the dual role of a vector in $V$ and a continuous linear functional in $V^*$.
+
+<strong>Envelope identity for $\partial H/\partial q$.</strong> Differentiating $H(q, p, t) = \langle p, v_0\rangle - L(q, v_0, t)$ with respect to $q$ at the contact point (where $v_0 = v_0(q, p)$ depends on $q$, but the envelope theorem eliminates this dependence because $\partial D/\partial v = 0$ at the optimum):
+$$
+\frac{\partial H}{\partial q} = -\frac{\partial L}{\partial q}.
+$$
+
+<strong>Forward direction (Euler–Lagrange $\Rightarrow$ Hamilton).</strong> The Euler–Lagrange equation $\dot{p} = \frac{d}{dt}\frac{\partial L}{\partial \dot{q}} = \frac{\partial L}{\partial q}$ combined with the envelope identity $\partial H/\partial q = -\partial L/\partial q$ immediately gives $\dot{p} = -\partial H/\partial q$. The first Hamilton equation $\dot{q} = \partial H/\partial p$ is the content of the $p$-derivative bridge.
+
+<strong>Reverse direction (Hamilton $\Rightarrow$ Euler–Lagrange).</strong> Hamilton's first equation $\dot{q} = \partial H/\partial p$ identifies the velocity with the contact point $v_0$, so $p = \partial L/\partial \dot{q}$ by the $p$-derivative bridge. Hamilton's second equation $\dot{p} = -\partial H/\partial q = \partial L/\partial q$ then gives $\frac{d}{dt}\frac{\partial L}{\partial \dot{q}} = \frac{\partial L}{\partial q}$.
+
+All regularity hypotheses—boundedness above of the conjugate (<code>legendreTransform_bddAbove</code>), differentiability of $L$ and $H$ at the relevant points, and attainment of the supremum by strong convexity—are made explicit in the Lean statement and discharged in the proof.
+</div>
+
+<h2>7. Technical Architecture of the Formalization</h2>
+
+<p>
+The proof of the equivalence theorem rests on a carefully layered sequence of supporting results. The dependency structure is:
+</p>
+
+<p>
+<strong>Layer 1 (Convex Analysis):</strong> <code>legendreTransform_bddAbove</code> establishes finiteness of the conjugate via supercoercivity and compactness in finite dimensions. <code>exists_subgradient</code> provides the supporting hyperplane theorem via geometric Hahn–Banach on the strict epigraph.
+</p>
+
+<p>
+<strong>Layer 2 (Duality):</strong> <code>legendreTransform_involutive</code> (Fenchel–Moreau) combines both directions: the easy inequality $f^{**} \leq f$ from the definition, and the hard inequality $f^{**} \geq f$ from the subgradient theorem.
+</p>
+
+<p>
+<strong>Layer 3 (Differential Structure):</strong> <code>p_deriv_bridge</code> commutes differentiation with the Riesz isometry $V \cong V^*$, translating between the vector-space momentum $p \in V$ and the functional-analytic momentum $p \in V^*$. This is a technically subtle point that is invisible in coordinate-based physics but must be handled explicitly in a coordinate-free formalization.
+</p>
+
+<p>
+<strong>Layer 4 (Symplectic Geometry):</strong> <code>canonicalSymplecticForm_nondegenerate</code> verifies that phase space carries genuine symplectic structure. <code>hamiltonian_energy_conservation</code> exploits this structure (via inner product symmetry under Hamilton's equations) to obtain conservation of $H$.
+</p>
+
+<p>
+<strong>Layer 5 (Equivalence):</strong> <code>hamilton_eulerLagrange_equiv</code> assembles all preceding layers via the envelope theorem, establishing the biconditional.
+</p>
+
+<h2>8. Connections and Outlook</h2>
+
+<p>
+The Legendre transform formalized here is the finite-dimensional prototype for the field-theoretic construction in which the Yang–Mills Lagrangian density $\mathcal{L}_{\text{YM}} = -\tfrac{1}{4}\operatorname{Tr}(F_{\mu\nu}F^{\mu\nu})$ is transformed into the Yang–Mills Hamiltonian $H_{\text{YM}}$ on a spatial slice. In the field-theoretic setting, the configuration space $Q$ becomes the space of gauge connections on a principal $G$-bundle, and the cotangent bundle $T^*Q$ carries the conjugate electric field. The formal passage is identical to what is proved here; the analytical difficulties lie in the infinite-dimensional functional analysis and gauge invariance, not in the algebraic structure of the Legendre transform itself.
+</p>
+
+<p>
+A natural extension—flagged but deferred since the file is sorry-free—is the formalization of Poisson brackets $\{f, g\} = \sum_i \bigl(\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\bigr)$ and their relation to the quantum commutator $[\hat{q}, \hat{p}] = i\hbar$ via Dirac's canonical quantization prescription. This would close the loop from the classical mechanics formalized in this file to the quantum operator algebras that ultimately define the Yang–Mills mass gap.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>V. I. Arnold, <em>Mathematical Methods of Classical Mechanics</em>, 2nd ed., Graduate Texts in Mathematics 60, Springer-Verlag, 1989. Chapters 8–9: Hamiltonian formalism, Legendre transform, symplectic geometry.</li>
+<li>R. Abraham and J. E. Marsden, <em>Foundations of Mechanics</em>, 2nd ed., Benjamin/Cummings, 1978. Rigorous mathematical treatment of Hamiltonian mechanics on manifolds, symplectic geometry, and the Legendre transformation in infinite dimensions.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

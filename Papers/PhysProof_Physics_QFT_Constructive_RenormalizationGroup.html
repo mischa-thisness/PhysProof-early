@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renormalization Group — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Renormalization Group for Lattice Yang–Mills</h2>
+
+<p>
+The renormalization group is arguably the most profound conceptual advance in theoretical physics since the invention of quantum mechanics. Originating in the work of Stueckelberg and Petermann (1953), Gell-Mann and Low (1954), and brought to full maturity by Kadanoff (1966) and Wilson (1971), the RG provides the language for understanding how physical theories behave across scales. In the context of quantum field theory, the RG answers a deceptively simple question: if we observe a system at resolution $a$ and then coarsen our view to resolution $La$ (with $L > 1$), how does the effective description change?
+</p>
+
+<p>
+For lattice Yang–Mills theory, the RG is not merely a conceptual tool — it is the <em>only</em> known rigorous framework for constructing the continuum limit $a \to 0$. The lattice provides a well-defined regularization at spacing $a$, and the RG flow describes how the lattice coupling $g(a)$ must be tuned as $a \to 0$ so that correlation functions converge to a non-trivial limit. The miracle of asymptotic freedom — discovered independently by Gross and Wilczek and by Politzer in 1973, earning the 2004 Nobel Prize — is that this tuning drives $g(a) \to 0$, making each individual RG step amenable to perturbative analysis. The difficulty, and the reason the Yang–Mills existence and mass gap problem remains open, is that the <em>cumulative</em> effect of infinitely many such steps must be controlled non-perturbatively.
+</p>
+
+<p>
+This module formalizes the basic architecture of the block-spin renormalization group in Lean 4: the coarse-graining transformation, the one-loop beta function for $\mathrm{SU}(N)$, and the statement of UV stability. The proof that the beta function coefficient $\beta_0 > 0$ — the mathematical core of asymptotic freedom — is completed in full. The UV stability theorem, representing the culmination of Balaban's monumental program (1984–1989, approximately 500 pages across 14 papers), remains an open formalization challenge of exceptional difficulty.
+</p>
+
+<h2>1. The Block-Spin Transformation</h2>
+
+<p>
+The block-spin renormalization group, introduced by Kadanoff for spin systems and generalized to gauge theories by Wilson, proceeds by a sequence of three operations: blocking, integration, and rescaling. We formalize the transformation as a structure encoding these operations at the level of the effective coupling.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Block-Spin RG Transformation).</span>
+A <em>block-spin RG transformation</em> in $d$ spatial dimensions consists of:
+<ol>
+<li>A blocking factor $L \in \mathbb{N}$, $L \geq 1$, specifying that lattice sites are grouped into hypercubic blocks of $L^d$ sites;</li>
+<li>An effective coupling map $R : \mathbb{R}_{>0} \to \mathbb{R}_{>0}$, sending the bare coupling $g$ to the effective coupling $g' = R(g)$ after one RG step;</li>
+<li>The constraint that $R$ preserves positivity: $g > 0 \implies R(g) > 0$.</li>
+</ol>
+</div>
+
+<p>
+In the Lean formalization, this is captured by the structure <code>BlockSpinTransformation</code>, parameterized by the dimension $d$:
+</p>
+
+$$
+\texttt{BlockSpinTransformation}(d) = \big(L \in \mathbb{N},\; L > 0,\; R : \mathbb{R} \to \mathbb{R},\; \forall g > 0,\, R(g) > 0\big).
+$$
+
+<p>
+The physical content of the transformation is richer than this algebraic skeleton suggests. For a lattice gauge theory with link variables $U_\ell \in G$ (where $G$ is the gauge group, e.g., $\mathrm{SU}(N)$) and Wilson action
+</p>
+
+$$
+S[U] = \frac{1}{g^2} \sum_{\text{plaquettes } p} \operatorname{Re}\operatorname{Tr}(1 - U_p),
+$$
+
+<p>
+the RG step produces an effective action on the coarsened lattice:
+</p>
+
+$$
+e^{-S_{\text{eff}}[U_{\text{block}}]} = \int \mathcal{D}U_{\text{fluct}} \; e^{-S[U]} \; \delta\!\big(U_{\text{block}} - \operatorname{Avg}(U)\big),
+$$
+
+<p>
+where $U_{\text{block}}$ are block link variables obtained by averaging parallel transporters over blocks, and $U_{\text{fluct}}$ denotes the fluctuation (short-distance) degrees of freedom being integrated out. The effective action $S_{\text{eff}}$ is generically non-local and involves all possible gauge-invariant operators, not just the Wilson plaquette term. The art of the RG is to show that $S_{\text{eff}}$ remains "close" to the original form — that the flow stays in a controlled region of coupling space.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (RG Step).</span>
+An <em>RG step</em> in dimension $d$ is a triple $(R, g_{\text{in}}, g_{\text{out}})$ where $R$ is a block-spin transformation and $g_{\text{out}} = R(g_{\text{in}})$. The RG step maps a lattice theory at coupling $g_{\text{in}}$ and spacing $a$ to an effective theory at coupling $g_{\text{out}}$ and spacing $La$.
+</div>
+
+<p>
+The RG flow is the discrete dynamical system $g \mapsto R(g)$ on coupling space. Fixed points $g^* = R(g^*)$ correspond to scale-invariant theories (conformal field theories). The Gaussian fixed point $g^* = 0$ governs the UV behavior of asymptotically free theories.
+</p>
+
+<h2>2. The Beta Function and Asymptotic Freedom</h2>
+
+<p>
+The beta function $\beta(g)$ is the infinitesimal generator of the RG flow. For a continuous RG parameterized by a scale parameter $\mu$, it is defined as $\beta(g) = \mu \, \partial g / \partial \mu$, or equivalently $\beta(g) = \partial g / \partial \log \mu$. The one-loop computation for $\mathrm{SU}(N)$ pure Yang–Mills theory yields the celebrated result:
+</p>
+
+$$
+\beta(g) = -\beta_0 \, g^3 + O(g^5), \qquad \beta_0 = \frac{11N}{48\pi^2}.
+$$
+
+<p>
+The coefficient $\beta_0$ receives contributions from gluon self-interactions (the non-Abelian vertex) and the ghost loop required by gauge fixing. For $\mathrm{SU}(3)$ (quantum chromodynamics), $\beta_0 = 33/(48\pi^2) \approx 0.0697$; for $\mathrm{SU}(2)$, $\beta_0 = 22/(48\pi^2) \approx 0.0465$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (One-Loop Beta Coefficient).</span>
+The one-loop beta function coefficient for $\mathrm{SU}(N)$ Yang–Mills is
+$$
+\beta_0(N) = \frac{11N}{48\pi^2}.
+$$
+</div>
+
+<p>
+In the Lean formalization, this is the function <code>betaCoefficient_SUN</code>:
+</p>
+
+$$
+\texttt{betaCoefficient\_SUN}(N) = \frac{11 \cdot N}{48 \cdot \pi^2}.
+$$
+
+<p>
+The fundamental theorem of asymptotic freedom, in its mathematical essence, is that this coefficient is strictly positive.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Asymptotic Freedom for $\mathrm{SU}(N)$).</span>
+For all $N \geq 1$,
+$$
+\beta_0(N) = \frac{11N}{48\pi^2} > 0.
+$$
+Consequently, the one-loop beta function $\beta(g) = -\beta_0 g^3$ is strictly negative for $g > 0$: the coupling decreases under the RG flow toward shorter distances.
+</div>
+
+<div class="thm-proof">
+<p>
+We must show $11N/(48\pi^2) > 0$ for $N \geq 1$. The numerator satisfies $11N > 0$ since $11 > 0$ and $N \geq 1 > 0$. The denominator satisfies $48\pi^2 > 0$ since $48 > 0$ and $\pi^2 > 0$. The ratio of two positive reals is positive.
+</p>
+<p>
+In the Lean proof, this factors as <code>div_pos</code> applied to <code>mul_pos</code> (for the numerator $11 \cdot N$) and <code>mul_pos</code> composed with <code>sq_pos_of_pos</code> and <code>Real.pi_pos</code> (for the denominator $48 \cdot \pi^2$). The cast $N \in \mathbb{N} \hookrightarrow \mathbb{R}$ is handled by <code>Nat.cast_pos</code> from the hypothesis $1 \leq N$.
+</p>
+</div>
+
+<p>
+While the proof of $\beta_0 > 0$ is arithmetically elementary, its <em>physical</em> content is anything but. The sign of $\beta_0$ depends on the gauge group being non-Abelian. For quantum electrodynamics (the $\mathrm{U}(1)$ theory), the corresponding coefficient has the opposite sign — the coupling <em>increases</em> at short distances (the Landau pole problem). The positivity of $\beta_0$ for $\mathrm{SU}(N)$ is a consequence of the anti-screening behavior of non-Abelian gauge fields: virtual gluon loops <em>anti-screen</em> color charge, in contrast to the screening by virtual electron-positron pairs in QED.
+</p>
+
+<p>
+The physical consequences of asymptotic freedom are profound:
+</p>
+
+<p>
+<strong>Ultraviolet regime</strong> ($a \to 0$): The running coupling $g(a)$ satisfies the one-loop RG equation
+$$
+g^2(a) \sim \frac{1}{2\beta_0 \log(1/a\Lambda)},
+$$
+where $\Lambda$ is the dynamically generated scale (dimensional transmutation). As $a \to 0$, $g(a) \to 0$, and perturbation theory becomes arbitrarily accurate. This makes each individual RG step perturbatively tractable.
+</p>
+
+<p>
+<strong>Infrared regime</strong> ($a \to \infty$, or equivalently, long-distance physics): The coupling grows, perturbation theory breaks down, and non-perturbative phenomena — confinement, chiral symmetry breaking, and the mass gap — emerge. The mass gap is an infrared phenomenon invisible to any finite order of perturbation theory.
+</p>
+
+<h2>3. UV Stability and Balaban's Program</h2>
+
+<p>
+The central problem of constructive quantum field theory for Yang–Mills is to show that the successive RG steps, while individually perturbative, compose to give a well-defined continuum limit. This is the problem of <em>UV stability</em>: the partition function, correlation functions, and the effective action must remain controlled after arbitrarily many RG steps.
+</p>
+
+<p>
+The key difficulty is that after integrating out UV modes, the effective action $S_{\text{eff}}$ is not simply a Wilson action with a renormalized coupling. It contains all possible gauge-invariant operators — an infinite-dimensional coupling space. The RG must be analyzed as a flow on this infinite-dimensional space, and one must show that the flow remains in a "stable" region where the functional integral converges.
+</p>
+
+<p>
+Tadeusz Balaban addressed this problem in a monumental series of papers from 1984 to 1989, totaling approximately 500 pages across 14 publications. His approach, building on the earlier work of Glimm, Jaffe, and others in lower-dimensional theories, proceeds as follows:
+</p>
+
+<p>
+<strong>Step 1: Decomposition into large and small fields.</strong> At each RG step, the fluctuation field $A_{\text{fluct}}$ is decomposed into a "small-field" region (where $|A_{\text{fluct}}| \leq g^{-\delta}$ for some $\delta > 0$) and a "large-field" region. In the small-field region, the functional integral is controlled by a convergent expansion around the Gaussian. The large-field region is exponentially suppressed by the action.
+</p>
+
+<p>
+<strong>Step 2: Gauge fixing and the axial gauge.</strong> The fluctuation integral requires gauge fixing. Balaban uses a lattice version of the axial gauge, carefully controlling the Faddeev–Popov determinant and the gauge-fixing artifacts across RG steps.
+</p>
+
+<p>
+<strong>Step 3: Multi-scale cluster expansion.</strong> The small-field contribution is analyzed by a polymer/cluster expansion, producing a convergent series of local and quasi-local terms. The locality of the expansion is essential: it ensures that the effective action at scale $n$ depends on scale-$n$ block variables through operators with controlled decay.
+</p>
+
+<p>
+<strong>Step 4: Renormalization.</strong> At each step, the coupling, wave function, and vacuum energy are renormalized. The renormalized effective action is shown to remain in a ball of radius $O(g^{2+\epsilon})$ around the Gaussian fixed point (in a suitable norm), so the next RG step can be applied.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (UV Stability — Balaban).</span>
+Let $d = 4$ and $G = \mathrm{SU}(N)$. There exists $g_0 > 0$ such that for all bare couplings $0 < g < g_0$, the following holds. After $n$ block-spin RG steps (each with blocking factor $L$), the effective action $S_n^{\text{eff}}$ at scale $n$ satisfies:
+<ol>
+<li>$S_n^{\text{eff}}$ is well-defined as a gauge-invariant functional of the block variables;</li>
+<li>the partition function $Z_n = \int e^{-S_n^{\text{eff}}} \, \mathcal{D}U$ is finite and positive;</li>
+<li>the deviation of $S_n^{\text{eff}}$ from the renormalized Gaussian is bounded uniformly in $n$.</li>
+</ol>
+In particular, the sequence of effective theories converges (in a suitable sense) as $n \to \infty$, establishing the existence of the UV limit.
+</div>
+
+<div class="thm-open-problem" data-difficulty="Millennium Problem">
+<span class="difficulty-badge">Millennium Problem</span>
+<p><strong>Open Problem: UV Stability (Formal Verification).</strong></p>
+<p><strong>Statement.</strong> Formalize in Lean 4 the existence of a well-defined UV limit for 4-dimensional $\mathrm{SU}(N)$ lattice Yang–Mills theory: that the partition function, after appropriate renormalization of coupling, wave function, and vacuum energy, remains finite and positive as the number of RG steps $n \to \infty$ (equivalently, as the lattice spacing $a \to 0$).</p>
+<p><strong>Known approaches.</strong> Balaban's program (1984–1989) provides a complete mathematical proof of UV stability for 4D lattice Yang–Mills. The argument relies on:</p>
+<ul>
+<li>A multi-scale decomposition of the gauge field into fluctuation and background components at each RG scale;</li>
+<li>A large-field/small-field decomposition with exponential suppression of large-field contributions via the positivity of the Wilson action;</li>
+<li>A convergent cluster expansion for the small-field functional integral, organized as a polymer gas;</li>
+<li>Inductive bounds on the effective action showing it remains in a "stable manifold" near the Gaussian fixed point, with deviations of order $O(g^{2+\epsilon})$ in suitable norms;</li>
+<li>Careful lattice gauge-fixing (axial gauge) and control of Faddeev–Popov determinants.</li>
+</ul>
+<p><strong>Difficulty.</strong> Balaban's proof spans approximately 500 pages and relies on deep analytic estimates (Sobolev embeddings on lattices, random walk expansions, combinatorial bounds on polymers). Formalizing even a single paper in the series would require substantial infrastructure for lattice differential geometry, functional integration on compact groups, and multi-scale analysis. A complete formalization is a major long-term goal of the PhysProof project but lies well beyond current scope.</p>
+<p><strong>Relation to the mass gap.</strong> UV stability establishes the existence of the continuum Yang–Mills theory but does <em>not</em> prove the mass gap. The mass gap is an infrared property — it concerns the long-distance behavior of the theory where the coupling is strong. Proving the mass gap requires showing that the correlation functions $\langle \mathcal{O}(x) \mathcal{O}(0) \rangle$ decay exponentially as $|x| \to \infty$, with a rate bounded away from zero. This is the content of the Clay Millennium Problem.</p>
+</div>
+
+<h2>4. The RG as a Dynamical System</h2>
+
+<p>
+The renormalization group flow can be understood as a dynamical system on the (infinite-dimensional) space of effective actions. The structures formalized in this module — <code>BlockSpinTransformation</code> and <code>RGStep</code> — capture the finite-dimensional projection of this flow onto the coupling constant $g$.
+</p>
+
+<p>
+At the one-loop level, the discrete RG map $g \mapsto g' = R(g)$ for blocking factor $L$ is
+</p>
+
+$$
+\frac{1}{g'^2} = \frac{1}{g^2} + 2\beta_0 \log L + O(g^0),
+$$
+
+<p>
+or equivalently $g'^2 \approx g^2(1 - 2\beta_0 g^2 \log L)$ for small $g$. Iterating $n$ times with the initial condition $g_0$, we obtain the running coupling at scale $L^n a$:
+</p>
+
+$$
+\frac{1}{g_n^2} \approx \frac{1}{g_0^2} + 2n\beta_0 \log L.
+$$
+
+<p>
+As $n \to \infty$ (equivalently, $a \to 0$ with $g_0 = g(a)$ adjusted so that $g_n$ matches the physical coupling at fixed scale), we have $g_0 \to 0$ — the bare coupling vanishes in the continuum limit. This is the quantitative expression of asymptotic freedom. The property $\beta_0 > 0$, proved as <code>betaCoefficient_SUN_pos</code> in our formalization, is the essential input.
+</p>
+
+<p>
+The positivity requirement $R(g) > 0$ for $g > 0$, encoded in the field <code>effectiveCoupling_pos</code> of <code>BlockSpinTransformation</code>, ensures that the RG flow preserves the physical regime of positive coupling. This is a minimal consistency condition — a full treatment would additionally require that $R$ is smooth, that $R(g) < g$ for small $g$ (asymptotic freedom), and that the flow admits a well-defined $n \to \infty$ limit along appropriate trajectories.
+</p>
+
+<h2>5. From UV Stability to the Mass Gap</h2>
+
+<p>
+Even if Balaban's UV stability is fully formalized, the mass gap problem remains. The logical structure of the Millennium Problem, as stated by Jaffe and Witten, requires:
+</p>
+
+<p>
+<strong>(A) Existence:</strong> Construction of a quantum Yang–Mills theory on $\mathbb{R}^4$ satisfying the Wightman axioms (or the equivalent Osterwalder–Schrader axioms in the Euclidean formulation). UV stability, combined with the thermodynamic limit, accomplishes this.
+</p>
+
+<p>
+<strong>(B) Mass gap:</strong> The spectrum of the Hamiltonian $H$ satisfies $\sigma(H) \subset \{0\} \cup [\Delta, \infty)$ for some $\Delta > 0$, where $0$ is the vacuum eigenvalue. Equivalently, the two-point correlation function of any gauge-invariant operator decays as $\langle \mathcal{O}(x)\mathcal{O}(0)\rangle \sim e^{-\Delta|x|}$ for $|x| \to \infty$.
+</p>
+
+<p>
+The mass gap is an infrared phenomenon. It requires controlling the theory precisely where asymptotic freedom offers no help: at long distances, where the coupling is strong and non-perturbative effects dominate. The RG framework formalized here provides the UV half of the story. The IR half — cluster expansions at strong coupling, perhaps combined with a proof of confinement — remains one of the great open problems in mathematical physics.
+</p>
+
+<p>
+The PhysProof formalization captures this logical structure: the proved theorem <code>asymptotic_freedom_SUN</code> (i.e., <code>betaCoefficient_SUN_pos</code>) establishes the perturbative foundation, while the sorry'd <code>uv_stability</code> marks the boundary of current formalization, pointing toward the deep analytic work required to bridge lattice and continuum.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>T. Balaban, "Renormalization group approach to lattice gauge field theories. I. Generation of effective actions in a small field approximation and a coupling constant renormalization in four dimensions," <em>Commun. Math. Phys.</em> <strong>95</strong> (1984), 17–40.</li>
+<li>T. Balaban, "Large field renormalization. II. Localization, exponentiation, and bounds for the $\mathbb{R}$ operation," <em>Commun. Math. Phys.</em> <strong>122</strong> (1989), 355–392.</li>
+<li>D. J. Gross and F. Wilczek, "Ultraviolet behavior of non-Abelian gauge theories," <em>Phys. Rev. Lett.</em> <strong>30</strong> (1973), 1343–1346.</li>
+<li>H. D. Politzer, "Reliable perturbative results for strong interactions?" <em>Phys. Rev. Lett.</em> <strong>30</strong> (1973), 1346–1349.</li>
+<li>A. Jaffe and E. Witten, "Quantum Yang–Mills theory," Clay Mathematics Institute Millennium Problem statement.</li>
+<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, 2nd ed., Springer, 1987.</li>
+<li>K. G. Wilson and J. Kogut, "The renormalization group and the $\epsilon$ expansion," <em>Phys. Reports</em> <strong>12</strong> (1974), 75–199.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

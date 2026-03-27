@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yang-Mills Mass Gap — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Yang-Mills Existence and Mass Gap</h2>
+
+<p>
+This module formalizes the crown jewel of the PhysProof project: the Clay Millennium Prize Problem on Yang-Mills existence and mass gap. The problem, stated officially by Jaffe and Witten in 2000, asks whether for every compact simple gauge group $G$, there exists a non-trivial quantum Yang-Mills theory on $\mathbb{R}^4$ satisfying the Wightman axioms, whose Hamiltonian exhibits a spectral gap $\Delta > 0$ above the vacuum. A positive resolution would constitute one of the great achievements in mathematical physics, providing rigorous foundations for quantum chromodynamics — the theory that governs the strong nuclear force — and explaining at the deepest level why quarks are confined, why the strong force has finite range, and why protons and neutrons possess mass.
+</p>
+
+<p>
+The physical stakes are extraordinary. Every atom in the universe owes its structural integrity to confinement: the phenomenon whereby quarks, carrying color charge, are never observed in isolation but only bound into hadrons (protons, neutrons, mesons). The mass gap is the mechanism behind confinement. If the energy spectrum of the Yang-Mills Hamiltonian were gapless — if arbitrarily low-energy excitations above the vacuum existed — then the force between quarks would be long-range (like electromagnetism), color-charged states would propagate freely, and the universe would look nothing like what we observe. The mass gap $\Delta > 0$ forces the gauge bosons (gluons, in the case of $\operatorname{SU}(3)$) to effectively acquire mass at low energies, cutting off the interaction range and trapping quarks inside hadrons. Lattice QCD simulations have confirmed this picture numerically to extraordinary precision for decades, yet no one has produced a rigorous analytic proof in four spacetime dimensions.
+</p>
+
+<p>
+The Lean formalization in this file encodes the precise mathematical content of the prize problem. The field content is parameterized by $\operatorname{Fin}(4) \times \operatorname{Fin}(\dim \mathfrak{g})$, capturing the four spacetime components and $\dim(\mathfrak{g})$ Lie algebra components of the gauge connection $A_\mu^a$. The main theorem demands the existence of a Hilbert space $\mathcal{H}$, a <code>WightmanTheory</code> structure encoding axioms W0 through W7, nontriviality of the $S$-matrix, a spectral gap $\Delta > 0$ in the Hamiltonian, and a classical limit recovering the Yang-Mills Lagrangian. Two convergent attack strategies — a lattice path through Wilson's discretization with continuum limit, and a Euclidean path through Osterwalder–Schrader reconstruction — are scaffolded in companion modules, so that any future proof of either strategy immediately discharges the central theorem. All four declarations in this file remain open, each marked <code>sorry</code>, representing genuine unsolved problems in mathematics.
+</p>
+
+<h2>1. Formal Setup and Definitions</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Yang-Mills Field Content).</span>
+Let $G$ be a compact simple Lie group with Lie algebra $\mathfrak{g}$ satisfying $\dim(\mathfrak{g}) = n$. The <em>Yang-Mills field content</em> is the type
+$$\mathcal{F}_G := \operatorname{Fin}(4) \times \operatorname{Fin}(n),$$
+indexing the components of the gauge connection $A_\mu^a$ for $\mu \in \{0,1,2,3\}$ and $a \in \{1, \ldots, n\}$.
+</div>
+
+<p>
+For the physically important cases: $G = \operatorname{SU}(3)$ (quantum chromodynamics) gives $|\mathcal{F}_G| = 4 \times 8 = 32$ field components corresponding to four spacetime directions and eight gluon species; $G = \operatorname{SU}(2)$ (the weak sector before symmetry breaking) gives $|\mathcal{F}_G| = 4 \times 3 = 12$ field components. The Lean code establishes that $\mathcal{F}_G$ carries <code>Fintype</code> and <code>DecidableEq</code> instances, which are necessary for the combinatorial and measure-theoretic constructions downstream.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Wightman Axioms for Yang-Mills).</span>
+A <em>quantum Yang-Mills theory</em> with gauge group $G$ on $\mathbb{R}^4$ consists of:
+<br><br>
+<strong>(W0) Hilbert space.</strong> A separable Hilbert space $\mathcal{H}$ over $\mathbb{C}$.
+<br><br>
+<strong>(W1) Relativistic covariance.</strong> A continuous unitary representation $U : \widetilde{\mathcal{P}}_+^\uparrow \to \mathcal{U}(\mathcal{H})$ of the universal cover of the restricted Poincaré group.
+<br><br>
+<strong>(W2) Spectral condition.</strong> The joint spectrum of the generators $P^\mu$ of the translation subgroup lies in the closed forward light cone: $\operatorname{spec}(P) \subseteq \overline{V}_+ = \{p \in \mathbb{R}^4 : p^0 \geq 0,\; p^\mu p_\mu \geq 0\}$.
+<br><br>
+<strong>(W3) Vacuum.</strong> There exists a unique (up to phase) unit vector $\Omega \in \mathcal{H}$ invariant under all Poincaré transformations: $U(a, \Lambda)\Omega = \Omega$.
+<br><br>
+<strong>(W4) Field operators.</strong> For each $(\mu, a) \in \mathcal{F}_G$, an operator-valued tempered distribution $\phi_{\mu,a}$ on $\mathcal{S}(\mathbb{R}^4)$ with values in (possibly unbounded) operators on $\mathcal{H}$.
+<br><br>
+<strong>(W5) Common invariant domain.</strong> A dense subspace $\mathcal{D} \subset \mathcal{H}$ containing $\Omega$, stable under all $U(a,\Lambda)$ and all $\phi_{\mu,a}(f)$.
+<br><br>
+<strong>(W6) Covariance of fields.</strong> The fields transform correctly under the Poincaré group according to the appropriate representation.
+<br><br>
+<strong>(W7) Locality (microscopic causality).</strong> Fields at spacelike-separated points commute (or anticommute for half-integer spin, though Yang-Mills fields are bosonic):
+$$[\phi_{\mu,a}(f),\, \phi_{\nu,b}(g)] = 0 \quad \text{when } \operatorname{supp}(f) \text{ and } \operatorname{supp}(g) \text{ are spacelike separated}.$$
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Mass Gap).</span>
+A quantum field theory with Hamiltonian $H = P^0$ (the time-translation generator) has a <em>mass gap</em> $\Delta > 0$ if the spectrum of $H$ satisfies
+$$\sigma(H) \subseteq \{0\} \cup [\Delta, \infty).$$
+That is, the vacuum energy is $0$ (by convention), and the next eigenvalue or spectral point lies at or above $\Delta$. Equivalently, the infimum of $\sigma(H) \setminus \{0\}$ is strictly positive.
+</div>
+
+<p>
+The mass gap condition has a direct physical interpretation through the Källén–Lehmann spectral representation: the two-point Wightman function $\langle \Omega, \phi_{\mu,a}(x) \phi_{\nu,b}(y) \Omega \rangle$ admits a spectral decomposition whose support begins at mass $\Delta$. This forces exponential decay of connected Euclidean correlators at rate $e^{-\Delta|x-y|}$, which is the hallmark of a theory with massive excitations and no massless particles.
+</p>
+
+<h2>2. The Millennium Prize Theorem</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Yang-Mills Existence and Mass Gap).</span>
+For any compact simple Lie group $G$, there exists a quantum Yang-Mills theory on $\mathbb{R}^4$ with gauge group $G$ — that is, a Hilbert space $\mathcal{H}$, operator-valued distributions $\{\phi_{\mu,a}\}_{(\mu,a) \in \mathcal{F}_G}$ satisfying Wightman axioms W0–W7, a non-trivial $S$-matrix, and a classical limit recovering the Yang-Mills Lagrangian — such that the Hamiltonian has a mass gap: there exists $\Delta > 0$ with
+$$\sigma(H) \subseteq \{0\} \cup [\Delta, \infty).$$
+</div>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">MILLENNIUM</span>
+<strong>Open Problem: <code>yang_mills_existence_and_mass_gap</code></strong>
+<br><br>
+<em>Status:</em> Unsolved. This is one of the seven Clay Millennium Prize Problems, carrying a prize of $1{,}000{,}000$ USD. No proof or disproof is known. The <code>sorry</code> in the Lean source represents a genuine gap in human mathematical knowledge.
+<br><br>
+<em>Formal statement in Lean:</em> The theorem demands the construction of a <code>WightmanTheory</code> instance over the field content type <code>yangMillsFieldContent G</code>, together with proofs that the $S$-matrix is nontrivial, the spectral gap $\Delta$ is strictly positive, and the theory reduces to the classical Yang-Mills equations in the appropriate limit.
+<br><br>
+<em>Known approaches:</em>
+<br>
+(a) <strong>Lattice discretization and continuum limit.</strong> Replace $\mathbb{R}^4$ with a finite lattice $\Lambda = (a\mathbb{Z}/L\mathbb{Z})^4$, construct Wilson's lattice gauge theory, prove a uniform mass gap $\Delta(a, L) \geq \Delta_0 > 0$, and take the limits $L \to \infty$ (thermodynamic) and $a \to 0$ (continuum) while maintaining control of the gap. The lattice theory is well-defined (finite-dimensional integrals), and the gap on a finite lattice is expected to follow from Perron–Frobenius arguments on the transfer matrix. The critical obstacle is controlling the continuum limit: proving that correlation functions converge and the spectral gap survives as $a \to 0$.
+<br><br>
+(b) <strong>Euclidean/Osterwalder–Schrader reconstruction.</strong> Construct the Euclidean (imaginary-time) functional integral rigorously — a probability measure $d\mu$ on a space of connections modulo gauge transformations — prove exponential decay of Schwinger functions $\langle \phi(x_1) \cdots \phi(x_n) \rangle_E \leq C \exp(-\Delta \min_{i \neq j} |x_i - x_j|)$, verify the Osterwalder–Schrader axioms (including reflection positivity), and invoke the OS reconstruction theorem to obtain a Wightman theory with mass gap.
+<br><br>
+(c) <strong>Constructive QFT techniques.</strong> Multiscale cluster expansions, renormalization group methods, and functional integral estimates, building on the program that succeeded in lower dimensions. The work of Balaban in the 1980s made significant progress on ultraviolet stability of lattice Yang-Mills in 4D but did not complete the construction.
+<br><br>
+<em>Key difficulties:</em>
+<br>
+(i) <em>Non-perturbative nature.</em> The mass gap is an inherently non-perturbative phenomenon — it does not appear at any finite order in perturbation theory. Asymptotic freedom (the Nobel Prize-winning result of Gross, Wilczek, and Politzer) guarantees that the coupling weakens at short distances, but the strong-coupling infrared regime where the mass gap emerges remains analytically intractable.
+<br><br>
+(ii) <em>Ultraviolet renormalization.</em> Even defining the continuum measure requires controlling infinitely many divergent diagrams. Balaban's work provides a template but the estimates have not been completed to yield a thermodynamic limit.
+<br><br>
+(iii) <em>Gauge invariance and Gribov copies.</em> Fixing a gauge (e.g., Coulomb, Landau) introduces Gribov ambiguities: the gauge-fixing surface is not a global section of the gauge orbit space. This complicates the functional integral.
+<br><br>
+(iv) <em>Absence of small parameters.</em> Unlike $\phi^4$ theory in 2D or 3D where the coupling can be made small, 4D Yang-Mills at the scale of the mass gap is strongly coupled, with no obvious expansion parameter.
+</div>
+
+<h2>3. Partial Results and Lower-Dimensional Cases</h2>
+
+<p>
+Although the full 4D problem remains open, substantial partial results exist, and the PhysProof formalization encodes several of these as intermediate targets.
+</p>
+
+<h2>3.1. Lattice Mass Gap (Finite Volume)</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Yang-Mills Lattice Mass Gap).</span>
+For any compact simple Lie group $G$ and any finite lattice $\Lambda$ with lattice spacing $a > 0$, the lattice Yang-Mills theory (Wilson's formulation) with Hamiltonian $H_\Lambda$ has a mass gap: there exists $\Delta_\Lambda > 0$ such that
+$$\sigma(H_\Lambda) \subseteq \{0\} \cup [\Delta_\Lambda, \infty).$$
+</div>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">HARD</span>
+<strong>Open Problem: <code>yang_mills_lattice_mass_gap</code></strong>
+<br><br>
+<em>Status:</em> Open in the formalization. The result is widely expected and follows from standard arguments in statistical mechanics, but has not yet been formalized in Lean.
+<br><br>
+<em>Proof sketch:</em> On a finite lattice $\Lambda$ with $N$ sites, the Hilbert space is $L^2(G^{|\text{links}|}, d\mu_{\text{Haar}})$, which is finite-dimensional when $G$ is compact. The transfer matrix $T = e^{-aH_\Lambda}$ is a positive, bounded, self-adjoint operator on this space. By the Perron–Frobenius theorem for positivity-preserving operators, the largest eigenvalue $\lambda_0$ of $T$ is simple and strictly larger than the second eigenvalue $\lambda_1$. The mass gap is then
+$$\Delta_\Lambda = -\frac{1}{a} \ln\frac{\lambda_1}{\lambda_0} > 0.$$
+The strict inequality $\lambda_0 > \lambda_1$ follows from the fact that the Wilson action couples all links, making the transfer matrix positivity-improving (not merely positivity-preserving). Formalizing this requires: (i) the construction of the lattice Hilbert space, (ii) the definition of the transfer matrix from the Wilson action, (iii) the Perron–Frobenius theorem for compact group integrals, and (iv) verification that the Wilson action satisfies the irreducibility condition.
+<br><br>
+<em>Difficulty:</em> The mathematical content is well-understood; the challenge is purely one of formalization infrastructure — setting up lattice gauge theory within Lean/Mathlib's framework for measure theory and spectral theory on compact groups.
+</div>
+
+<h2>3.2. Three-Dimensional Mass Gap</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Yang-Mills Mass Gap in 3D).</span>
+For any compact simple Lie group $G$, there exists a quantum Yang-Mills theory on $\mathbb{R}^3$ satisfying the appropriate axioms, with a mass gap $\Delta > 0$.
+</div>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">VERY HARD</span>
+<strong>Open Problem: <code>yang_mills_3d_mass_gap</code></strong>
+<br><br>
+<em>Status:</em> Known in the mathematical physics literature but not formalized. The 3D case serves as a crucial test bed for methods aimed at the 4D problem.
+<br><br>
+<em>Known results:</em> Yang-Mills theory in three spacetime dimensions is super-renormalizable: the coupling constant $g^2$ has dimensions of mass, providing a natural scale. The theory has been constructed rigorously by Magnen, Rivasseau, and Sénéor using constructive QFT methods (multiscale cluster expansions and the Brydges–Kennedy–Abdesselam–Rivasseau forest formula). The mass gap in 3D follows from exponential decay of correlations, which can be established via:
+<br><br>
+(i) <em>Infrared asymptotic freedom in 3D:</em> Unlike 4D where the coupling runs logarithmically, in 3D the dimensionful coupling allows perturbative control at long distances (after resummation), and the mass gap appears already at leading order.
+<br><br>
+(ii) <em>Cluster expansion:</em> After UV renormalization (which is finite in 3D), the functional integral can be controlled by polymer/cluster expansion methods that establish exponential decay of truncated correlations.
+<br><br>
+<em>Why this is still rated "very hard":</em> Despite being mathematically known, the complete construction involves sophisticated machinery from constructive QFT that is far from Mathlib's current reach: multiscale decompositions, tree formulas for connected functions, rigorous renormalization group flows, and Osterwalder–Schrader reconstruction. Formalizing even the statement requires a working theory of functional integration over infinite-dimensional spaces of connections.
+</div>
+
+<h2>3.3. It from Bit Bridge</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (It from Bit — Yang-Mills).</span>
+The existence of a mass gap $\Delta > 0$ in the continuum Yang-Mills theory can be faithfully encoded as a property of a discrete computational model (a Brainfuck program), in the sense that the program halts with a specific output if and only if the mass gap exists and is bounded below by a computable threshold.
+</div>
+
+<div class="thm-open-problem" data-difficulty="medium">
+<span class="difficulty-badge">MEDIUM</span>
+<strong>Open Problem: <code>yang_mills_it_from_bit</code></strong>
+<br><br>
+<em>Status:</em> Open. This theorem connects the continuous spectral gap problem to a discrete computational statement, in the spirit of Wheeler's "It from Bit" philosophy. It is delegated to the companion file <code>ItFromBitBridge.lean</code>.
+<br><br>
+<em>Approach:</em> The bridge is constructed by: (i) encoding the lattice Yang-Mills partition function and spectral gap computation as a sequence of rational approximations, (ii) showing that the continuum mass gap $\Delta > 0$ is equivalent to the convergence of this sequence to a positive limit, and (iii) expressing the convergence check as a halting condition for a universal Turing machine, which is then compiled to a Brainfuck program. The "medium" difficulty reflects that this is primarily a computability-theory and encoding exercise, conditional on having the right definitions of lattice mass gap and continuum limit in place.
+</div>
+
+<h2>4. Attack Strategies in Detail</h2>
+
+<p>
+The PhysProof architecture encodes two parallel strategies, each scaffolded in its own companion file, both terminating at the theorem <code>yang_mills_existence_and_mass_gap</code> in this module.
+</p>
+
+<h2>4.1. The Lattice Strategy</h2>
+
+<p>
+The lattice approach, formalized in <code>MassGapFromLattice.lean</code>, follows Wilson's program:
+</p>
+
+<p>
+<strong>Step 1: Discretize.</strong> Replace $\mathbb{R}^4$ with a periodic lattice $\Lambda_{a,L} = (a\mathbb{Z}/L\mathbb{Z})^4$ of spacing $a$ and side length $L$. The gauge field is replaced by group-valued link variables $U_\ell \in G$ on each oriented link $\ell$ of the lattice. The Wilson action is
+$$S_W[U] = \frac{1}{g^2} \sum_{\text{plaquettes } p} \left(1 - \frac{1}{N} \operatorname{Re} \operatorname{Tr} U_p\right),$$
+where $U_p = U_{\ell_1} U_{\ell_2} U_{\ell_3}^{-1} U_{\ell_4}^{-1}$ is the holonomy around the plaquette.
+</p>
+
+<p>
+<strong>Step 2: Prove the lattice gap.</strong> For each finite $\Lambda_{a,L}$, prove $\Delta(a,L) > 0$ via Perron–Frobenius (Theorem 3.1 above).
+</p>
+
+<p>
+<strong>Step 3: Thermodynamic limit.</strong> Take $L \to \infty$ while holding $a$ fixed. Prove that $\Delta(a) := \lim_{L \to \infty} \Delta(a, L)$ exists and is strictly positive. This requires correlation inequalities or cluster expansion bounds uniform in $L$.
+</p>
+
+<p>
+<strong>Step 4: Continuum limit.</strong> Take $a \to 0$ while tuning the bare coupling $g(a)$ according to the renormalization group: $g^2(a) \sim -\frac{1}{\beta_0 \ln(a\mu)}$ for asymptotically free theories. Prove that $\Delta := \lim_{a \to 0} \Delta(a)$ exists, is strictly positive, and that the resulting correlation functions define a set of Wightman distributions satisfying all axioms. This is the hardest step and the point at which all current approaches stall.
+</p>
+
+<h2>4.2. The Euclidean Strategy</h2>
+
+<p>
+The Euclidean approach, formalized in <code>MassGapFromOS.lean</code>, works in imaginary time:
+</p>
+
+<p>
+<strong>Step 1: Euclidean functional integral.</strong> Construct a probability measure $d\mu$ on a suitable space of gauge-equivalence classes of connections on $\mathbb{R}^4$ (or more precisely, on a distributional completion thereof), with formal density $e^{-S_{YM}[A]}\,\mathcal{D}A / \text{gauge volume}$.
+</p>
+
+<p>
+<strong>Step 2: Schwinger functions.</strong> Define the Euclidean $n$-point functions (Schwinger functions) as moments of $d\mu$:
+$$S_n(x_1, \ldots, x_n) = \int \phi(x_1) \cdots \phi(x_n)\, d\mu.$$
+</p>
+
+<p>
+<strong>Step 3: Osterwalder–Schrader axioms.</strong> Verify the OS axioms for the Schwinger functions:
+<br>
+(OS0) Temperedness: $S_n$ are tempered distributions.
+<br>
+(OS1) Euclidean covariance under the Euclidean group $E(4)$.
+<br>
+(OS2) Reflection positivity: $\sum_{m,n} \int \overline{f_m(\theta x_1, \ldots)} S_{m+n}(\theta x_1, \ldots, y_1, \ldots) f_n(y_1, \ldots) \geq 0$, where $\theta$ is time-reflection.
+<br>
+(OS3) Symmetry under permutations.
+<br>
+(OS4) Cluster property.
+</p>
+
+<p>
+<strong>Step 4: Reconstruction.</strong> The Osterwalder–Schrader reconstruction theorem then yields a Wightman theory on Minkowski space. The mass gap follows from exponential decay of the two-point Schwinger function:
+$$S_2(x, y) \leq C \exp(-\Delta |x - y|) \quad \text{as } |x - y| \to \infty.$$
+</p>
+
+<h2>5. Connections to Physics</h2>
+
+<p>
+The mass gap problem lies at the intersection of several of the deepest ideas in twentieth-century physics:
+</p>
+
+<p>
+<strong>Asymptotic freedom.</strong> Gross, Wilczek, and Politzer showed in 1973 that non-abelian gauge theories are asymptotically free: the effective coupling decreases logarithmically at high energies. This means the ultraviolet behavior is controlled by perturbation theory. The mass gap, by contrast, is an infrared phenomenon, arising in the strongly-coupled regime where perturbative methods fail completely.
+</p>
+
+<p>
+<strong>Confinement.</strong> The physical consequence of the mass gap is color confinement. In QCD with gauge group $\operatorname{SU}(3)$, the mass gap implies that all physical states are color singlets — no isolated quarks or gluons can propagate to infinity. The mass gap $\Delta$ sets the scale of the lightest glueball mass, predicted by lattice simulations to be approximately $1.5$–$1.7\;\text{GeV}$.
+</p>
+
+<p>
+<strong>Lattice QCD.</strong> Wilson's lattice formulation (1974) provides a non-perturbative definition of the theory that is amenable to numerical simulation. Monte Carlo calculations on lattices of size up to $128^4$ consistently exhibit a mass gap, with continuum extrapolations agreeing with experimental hadron masses to percent-level accuracy. This overwhelming numerical evidence makes the mathematical community confident that the mass gap exists — but numerical simulation is not a proof.
+</p>
+
+<p>
+<strong>Dimensional dependence.</strong> The problem's difficulty is sharply dimension-dependent. In $d = 2$, Yang-Mills theory is exactly solvable (Migdal, 1975): there are no propagating degrees of freedom and the theory reduces to a topological model. In $d = 3$, the theory is super-renormalizable and has been constructed rigorously by Magnen, Rivasseau, and Sénéor. In $d = 4$, the theory is marginal (the coupling is dimensionless), asymptotic freedom produces logarithmic running, and the non-perturbative infrared regime remains inaccessible to current methods.
+</p>
+
+<h2>6. Architecture of the Formalization</h2>
+
+<p>
+The Lean file defines the field content type <code>yangMillsFieldContent G</code> as a product $\operatorname{Fin}(4) \times \operatorname{Fin}(\operatorname{lieDim}(G))$ and equips it with <code>Fintype</code> and <code>DecidableEq</code> instances. The central theorem <code>yang_mills_existence_and_mass_gap</code> is parameterized over an arbitrary compact simple Lie group $G$ and demands:
+</p>
+
+<p>
+(i) A Hilbert space $\mathcal{H}$ and a <code>WightmanTheory</code> structure on $\mathcal{F}_G$, encoding axioms W0–W7.
+<br>
+(ii) Nontriviality: the $S$-matrix is not the identity (the theory has genuine interactions).
+<br>
+(iii) Mass gap: a real number $\Delta > 0$ such that $\sigma(H) \subseteq \{0\} \cup [\Delta, \infty)$.
+<br>
+(iv) Classical limit: in an appropriate regime, the quantum theory reduces to the classical Yang-Mills equations formalized in <code>YangMillsClassical.lean</code>.
+</p>
+
+<p>
+The imports reveal the dependency structure of PhysProof:
+</p>
+
+<p>
+— <code>WightmanAxioms.lean</code> provides the axiomatic framework.
+<br>
+— <code>YangMillsClassical.lean</code> provides the classical field theory (Lagrangian, equations of motion, gauge symmetry).
+<br>
+— <code>CompactSimple.lean</code> provides the class <code>CompactSimpleLieGroup</code> with <code>lieDim</code>.
+<br>
+— <code>ScalarField.lean</code> provides the free scalar field, used as a sanity check: <code>free_scalar_has_mass_gap</code> verifies that the simplest massive QFT has a mass gap equal to the particle mass.
+<br>
+— <code>ItFromBitBridge.lean</code> provides the computability bridge.
+</p>
+
+<p>
+This architecture ensures that the central theorem is a clean assembly point: any resolution — whether via the lattice strategy, the Euclidean strategy, or some as-yet-unknown method — flows into <code>yang_mills_existence_and_mass_gap</code> through the companion files, immediately completing the formalization.
+</p>
+
+<h2>7. Summary of Open Problems</h2>
+
+<p>
+All four declarations in this module are marked <code>sorry</code>. We summarize their status:
+</p>
+
+<p>
+<strong>(1) <code>yang_mills_existence_and_mass_gap</code></strong> — The Millennium Prize Problem itself. Difficulty: millennium-class. No proof is known. The <code>sorry</code> represents a gap in human mathematical knowledge, not a gap in formalization effort.
+</p>
+
+<p>
+<strong>(2) <code>yang_mills_lattice_mass_gap</code></strong> — Mass gap on a finite lattice. Difficulty: hard. The mathematics is standard (Perron–Frobenius for transfer matrices) but formalization requires substantial infrastructure for lattice gauge theory in Lean.
+</p>
+
+<p>
+<strong>(3) <code>yang_mills_3d_mass_gap</code></strong> — Mass gap in three spacetime dimensions. Difficulty: very hard. Known in the constructive QFT literature but the proofs involve machinery far beyond current Mathlib.
+</p>
+
+<p>
+<strong>(4) <code>yang_mills_it_from_bit</code></strong> — Computational encoding of the mass gap. Difficulty: medium. Primarily a computability-theory exercise, contingent on having the right lattice definitions in place.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Clay Mathematics Institute, "Yang-Mills Existence and Mass Gap," Millennium Prize Problem. <a href="https://www.claymath.org/millennium/yang-mills-and-mass-gap/">https://www.claymath.org/millennium/yang-mills-and-mass-gap/</a></li>
+<li>A. Jaffe and E. Witten, "Quantum Yang-Mills Theory," Clay Mathematics Institute official problem statement, 2000. <a href="https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf">https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf</a></li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

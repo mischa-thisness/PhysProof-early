@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epstein-Glaser — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Epstein–Glaser Renormalization: Causal Perturbation Theory</h2>
+
+<p>
+In the standard physics curriculum, renormalization is presented as a procedure of almost alchemical character: one computes a Feynman integral, discovers it is divergent, introduces a regulator (a UV cutoff $\Lambda$ or dimensional parameter $\epsilon$), isolates the infinity, subtracts it via a counterterm, and takes a limit. That the final, finite answers agree with experiment to extraordinary precision — the anomalous magnetic moment of the electron is predicted to ten decimal places — has historically been taken as sufficient justification. But the intermediate steps, involving the arithmetic of infinite quantities, are mathematically indefensible. As Dirac himself lamented, the procedure amounts to "sweeping the difficulties under the rug."
+</p>
+
+<p>
+The Epstein–Glaser (EG) approach, introduced in their landmark 1973 paper [1], replaces this conceptually troubled procedure with a clean mathematical problem: the extension of distributions defined on $\mathbb{R}^{4n} \setminus \Delta$ (where $\Delta$ denotes the various diagonals $x_i = x_j$) to all of $\mathbb{R}^{4n}$. No UV cutoff is introduced; no infinite bare parameters appear; no subtraction of infinities is performed. Instead, one recognizes that the time-ordered products $T_n(x_1, \ldots, x_n)$ of field operators are well-defined distributions away from coincident points by the causal structure of Minkowski spacetime, and that the so-called "UV divergences" of the traditional approach are artifacts of attempting to multiply distributions at points where they are not defined. The problem of renormalization becomes the mathematically well-posed problem of extending these distributions to the diagonals, governed by Hörmander's theory of the scaling degree [5].
+</p>
+
+<p>
+This module formalizes the foundations of the Epstein–Glaser construction in Lean 4: the causal and spacelike relations on Minkowski spacetime $\mathbb{R}^{1,3}$, the Steinmann scaling degree that measures singularity strength, and the central distribution extension theorem that guarantees existence of the extension with controlled ambiguity. The remaining open formalization — the inductive Bogoliubov construction of $n$-point time-ordered products via causal factorization — is the architecturally central definition connecting the extension machinery to the perturbative construction of interacting quantum fields needed downstream for Yang–Mills theory.
+</p>
+
+<h2>1. Causal Structure of Minkowski Spacetime</h2>
+
+<p>
+The entire Epstein–Glaser program rests on the causal structure of spacetime. In Minkowski space $\mathbb{R}^{1,3}$ with metric signature $(+,-,-,-)$, two events $x$ and $y$ stand in one of three causal relations: $x$ causally precedes $y$, $y$ causally precedes $x$, or $x$ and $y$ are spacelike separated. The inductive construction of time-ordered products exploits the fact that when all arguments are causally ordered, the product is uniquely fixed; when arguments are spacelike separated, locality (commutativity of field operators) determines the product. Renormalization enters only at coincident points.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-number"></span> <span class="thm-title">(Causal Precedence)</span>.
+A spacetime point $x \in \mathbb{R}^{1,3}$ <em>causally precedes</em> $y \in \mathbb{R}^{1,3}$, written $x \preceq y$, if the difference $d = x - y$ satisfies
+$$d^0 \geq 0 \quad \text{and} \quad (d^0)^2 \geq \sum_{i=1}^{3} (d^i)^2.$$
+Equivalently, $x - y$ lies in the closed forward light cone $\overline{V}_+ = \{ v \in \mathbb{R}^{1,3} : v^0 \geq 0,\; \eta_{\mu\nu} v^\mu v^\nu \geq 0 \}$.
+</div>
+
+<p>
+In the Lean formalization, this is rendered as a predicate on functions $\operatorname{Fin} 4 \to \mathbb{R}$, where index $0$ is the time component and indices $1, 2, 3$ are spatial:
+</p>
+
+$$\operatorname{causallyPrecedes}(x, y) \;:\Leftrightarrow\; (x-y)_0 \geq 0 \;\wedge\; (x-y)_0^2 \geq \sum_{i \in \operatorname{Fin} 3} (x-y)_{i+1}^2.$$
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-number"></span> <span class="thm-title">(Spacelike Separation)</span>.
+Two spacetime points $x, y \in \mathbb{R}^{1,3}$ are <em>spacelike separated</em> if
+$$(x^0 - y^0)^2 < \sum_{i=1}^{3}(x^i - y^i)^2,$$
+i.e., the Minkowski interval $(x-y)^2 < 0$. No causal signal can connect spacelike-separated events.
+</div>
+
+<p>
+These two predicates partition the set of pairs of distinct spacetime points into three regions: the future cone, past cone, and spacelike complement. The causal factorization property — the key axiom of the EG construction — states that if the support of a test function can be decomposed into two causally separated parts, the time-ordered product factors accordingly. This is what makes the inductive construction possible.
+</p>
+
+<h2>2. The Steinmann Scaling Degree</h2>
+
+<p>
+The scaling degree, introduced by Steinmann and systematized by Epstein and Glaser [1], is the tool that quantifies how singular a distribution is at a point — in this formalization, at the origin. It plays the role that "degree of divergence" plays in the traditional power-counting analysis, but it is defined intrinsically, without reference to any regularization scheme.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-number"></span> <span class="thm-title">(Scaling Degree)</span>.
+Let $T$ be a distribution on $\mathbb{R}^n$. The <em>Steinmann scaling degree</em> of $T$ at the origin is
+$$\operatorname{sd}(T) = \inf\!\bigl\{\omega \in \mathbb{R} : \lim_{\lambda \to 0^+} \lambda^{\omega}\, T(\lambda\,\cdot\,) = 0 \;\text{in}\; \mathcal{S}'(\mathbb{R}^n)\bigr\},$$
+where $T(\lambda\,\cdot\,)$ denotes the rescaled distribution $\langle T(\lambda\,\cdot\,), \varphi \rangle = \lambda^{-n}\langle T, \varphi(\cdot/\lambda)\rangle$.
+</div>
+
+<p>
+Intuitively, $\operatorname{sd}(T)$ measures the "order of divergence" at the origin. For a smooth function, $\operatorname{sd} = 0$. For the Dirac delta $\delta^{(n)}$ on $\mathbb{R}^n$, $\operatorname{sd}(\delta^{(n)}) = n$. For its $k$-th derivative $\partial^\alpha \delta$ with $|\alpha| = k$, the scaling degree is $n + k$. Distributions with larger scaling degree are more singular and admit more renormalization ambiguity.
+</p>
+
+<p>
+In the current Lean formalization, the scaling degree is defined for pointwise functions $T : (\operatorname{Fin}\, 4 \to \mathbb{R}) \to \mathbb{R}$ rather than tempered distributions in $\mathcal{S}'$:
+</p>
+
+$$\operatorname{scalingDegree}(T) = \inf\!\bigl\{\omega \in \mathbb{N} : \forall x,\; \lim_{t \to 0^+} t^{\omega}\, T(t \cdot x) = 0\bigr\}.$$
+
+<p>
+This captures the correct mathematical intuition and type-checks cleanly in Lean. The planned refactoring to tempered distributions (continuous linear functionals on the Schwartz space $\mathcal{S}(\mathbb{R}^n)$, available in Mathlib as <code>SchwartzMap</code>) will make the definition fully rigorous in the distributional sense and will require the analytic content of Hörmander's scaling arguments.
+</p>
+
+<h2>3. The Distribution Extension Theorem</h2>
+
+<p>
+The mathematical heart of the Epstein–Glaser method is the theorem that distributions defined on $\mathbb{R}^n \setminus \{0\}$ with finite scaling degree can be extended to all of $\mathbb{R}^n$, and that the ambiguity of the extension is controlled and finite-dimensional. This is the theorem that replaces "subtraction of infinities" with a well-posed mathematical operation.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> <span class="thm-number"></span> <span class="thm-title">(Distribution Extension)</span>.
+Let $T_0 \in \mathcal{D}'(\mathbb{R}^n \setminus \{0\})$ be a distribution with finite scaling degree $\operatorname{sd}(T_0) = \omega < \infty$. Then:
+<ol style="list-style-type: lower-roman; margin-top: 0.5em;">
+<li>There exists an extension $T \in \mathcal{D}'(\mathbb{R}^n)$ such that $T|_{\mathbb{R}^n \setminus \{0\}} = T_0$.</li>
+<li>If $\omega < n$, the extension is <em>unique</em>.</li>
+<li>If $\omega \geq n$, any two extensions $T, T'$ differ by a distribution supported at the origin:
+$$T - T' = \sum_{|\alpha| \leq \omega - n} c_\alpha\, \partial^\alpha \delta,$$
+where $c_\alpha \in \mathbb{R}$ are finitely many constants.</li>
+</ol>
+</div>
+
+<p>
+The physical significance is profound. Part (ii) states that when the "degree of divergence" is below the spacetime dimension, there is no renormalization ambiguity — the theory is uniquely determined. Part (iii) states that when ambiguity exists, it is parameterized by finitely many constants (the $c_\alpha$), each multiplying a derivative of the delta function. These constants are precisely the <em>renormalization conditions</em> that must be fixed by experiment. The finiteness of this ambiguity at each perturbative order is the rigorous content of the statement that the theory is "renormalizable."
+</p>
+
+<div class="thm-proof">
+<em>Proof sketch (following Epstein–Glaser [1] and Scharf [2]).</em>
+
+<p>
+The proof proceeds by induction on $\omega - n$. Choose a smooth function $w \in C_c^\infty(\mathbb{R}^n)$ with $w(0) = 1$, and for a test function $\varphi \in \mathcal{D}(\mathbb{R}^n)$, write:
+</p>
+
+$$\varphi(x) = w(x) \sum_{|\alpha| \leq \omega - n} \frac{\partial^\alpha \varphi(0)}{\alpha!}\, x^\alpha + r(x),$$
+
+<p>
+where the remainder $r$ vanishes at the origin to order $\omega - n + 1$. The key estimate is that $T_0$ can be applied to $r$ without ambiguity because $r$ vanishes sufficiently fast at the origin, making $\langle T_0, r \rangle$ well-defined. One then defines the extension by
+</p>
+
+$$\langle T, \varphi \rangle = \langle T_0, r \rangle + \sum_{|\alpha| \leq \omega - n} c_\alpha\, \partial^\alpha \varphi(0),$$
+
+<p>
+where the $c_\alpha$ are free constants. A different choice of $w$ or $c_\alpha$ changes the extension by a linear combination of $\partial^\alpha \delta$, establishing the claimed ambiguity. Continuity of $T$ in the distribution topology follows from the scaling degree bound on $T_0$.
+</p>
+</div>
+
+<p>
+<strong>Note on the Lean proof.</strong> The theorem <code>distribution_extension_exists</code> is formally verified in the current codebase. However, an important caveat applies: the present formalization uses pointwise functions $T : (\operatorname{Fin}\, 4 \to \mathbb{R}) \to \mathbb{R}$ rather than distributions in $\mathcal{S}'$ or $\mathcal{D}'$. In this pointwise setting, the extension is trivially available (the function $T$ is already defined everywhere, or can be extended by zero). The genuine analytic content — that the extension exists as a <em>continuous linear functional</em> on test functions, with the specific ambiguity structure of part (iii) — will become substantive once the formalization is refactored to use Mathlib's <code>SchwartzMap</code> infrastructure for tempered distributions. This refactoring is noted as a planned improvement.
+</p>
+
+<h2>4. The Time-Ordered Product: Bogoliubov's Inductive Construction</h2>
+
+<p>
+With the distribution extension theorem in hand, the Epstein–Glaser program constructs the interacting quantum field theory by building $n$-point time-ordered products $T_n$ inductively. The construction, due originally to Bogoliubov and Shirkov and made fully rigorous by Epstein and Glaser, proceeds as follows. One is given $T_1(\varphi) = \varphi$ (the free field) and seeks to construct $T_n$ for all $n \geq 2$ satisfying the axioms of <em>causal factorization</em>, <em>symmetry</em>, and <em>Poincaré covariance</em>.
+</p>
+
+<p>
+The causal factorization axiom is the driving engine. It states: if the index set $\{1, \ldots, n\}$ can be partitioned into $I_1 \cup I_2$ such that every point in $\{x_i : i \in I_1\}$ causally precedes (or is spacelike separated from) every point in $\{x_j : j \in I_2\}$, then
+</p>
+
+$$T_n(x_1, \ldots, x_n) = T_{|I_1|}(x_{I_1}) \cdot T_{|I_2|}(x_{I_2}).$$
+
+<p>
+This axiom, together with lower-order data, uniquely determines $T_n$ on the complement of the thin diagonal $\Delta_n = \{(x_1, \ldots, x_n) : x_1 = \cdots = x_n\}$. The distribution extension theorem then extends $T_n$ to all of $\mathbb{R}^{4n}$, with the extension ambiguity providing the renormalization freedom.
+</p>
+
+<div class="thm-open-problem" data-difficulty="VERY HARD">
+<span class="difficulty-badge">VERY HARD</span>
+<strong>Open Formalization: Time-Ordered Product $T_n$</strong>
+
+<p><em>Statement.</em> Define the time-ordered product $T_n$ as an $n$-point distribution: a continuous linear functional on test functions $f : \mathbb{R}^{4n} \to \mathbb{R}$. The construction must satisfy:</p>
+
+<ol>
+<li><strong>Base case:</strong> $T_1 = \operatorname{id}$ (the free field, or identity on single test functions).</li>
+<li><strong>Causal factorization:</strong> For any causal partition $\{1,\ldots,n\} = I_1 \sqcup I_2$ with $\operatorname{supp}(x_{I_1})$ causally preceding $\operatorname{supp}(x_{I_2})$,
+$$T_n(x_1, \ldots, x_n)\big|_{\text{off-diagonal}} = T_{|I_1|}(x_{I_1}) \cdot T_{|I_2|}(x_{I_2}).$$</li>
+<li><strong>Extension to diagonal:</strong> Apply <code>distribution_extension_exists</code> to extend $T_n$ from $\mathbb{R}^{4n} \setminus \Delta_n$ to $\mathbb{R}^{4n}$.</li>
+<li><strong>Symmetry:</strong> $T_n$ is symmetric under permutations of its arguments (for bosonic fields).</li>
+</ol>
+
+<p><em>Known approaches.</em> The Bogoliubov inductive definition proceeds order by order: given $T_1, \ldots, T_{n-1}$, the retarded and advanced products $R_n$ and $A_n$ are constructed from the lower-order data, and the identity $T_n = R_n + T_{n-1} \cdot T_1$ (schematically) determines $T_n$ away from the thin diagonal. The extension theorem closes the induction. In the modern formulation of Brunetti and Fredenhagen [3], the construction is performed within the framework of microlocal analysis, using wavefront set conditions to control the singular structure of the distributions at each inductive step.</p>
+
+<p><em>Difficulty.</em> This is the architecturally central definition of the module. In Lean, it requires:</p>
+<ul>
+<li>A type for $n$-point distributions: continuous linear functionals on $\mathcal{S}(\mathbb{R}^{4n})$, which demands the Schwartz space infrastructure from Mathlib (currently available as <code>SchwartzMap</code>).</li>
+<li>An inductive definition over $n$ where each step invokes the distribution extension theorem, requiring careful management of the inductive hypothesis in the type system.</li>
+<li>Products of distributions, which in general require wavefront set conditions (Hörmander's criterion) to be well-defined — the causal factorization axiom ensures these conditions are satisfied, but this must be verified formally.</li>
+<li>The partition combinatorics of subsets of $\{1, \ldots, n\}$ with causal ordering constraints.</li>
+</ul>
+
+<p><em>Current status:</em> The definition is <code>sorry</code>'d in the Lean source. Completing it is the critical path for connecting the Epstein–Glaser distribution extension machinery to the perturbative construction of interacting quantum fields, particularly the Yang–Mills perturbative expansion needed downstream.</p>
+</div>
+
+<h2>5. Renormalization Freedom and Physical Consequences</h2>
+
+<p>
+The beauty of the Epstein–Glaser approach is that it makes the structure of renormalization freedom completely transparent. At each order $n$, the extension of $T_n$ to the diagonal introduces finitely many undetermined constants $c_\alpha$, one for each multi-index $\alpha$ with $|\alpha| \leq \operatorname{sd}(T_n) - 4n$. These constants must be fixed by <em>renormalization conditions</em> — experimental measurements that pin down the physical content of the theory.
+</p>
+
+<p>
+For quantum electrodynamics, the relevant renormalization conditions are: the electron mass, the electron charge (fine structure constant), and the normalization of the electron field. Once these three quantities are fixed at a reference scale, all predictions of the theory are determined to all orders. The Epstein–Glaser framework makes this counting of free parameters rigorous: it follows directly from the scaling degree computation that QED requires exactly three renormalization conditions, matching the traditional analysis but without ever introducing a divergent integral.
+</p>
+
+<p>
+The relationship between the EG extension ambiguity and the traditional renormalization group can be stated precisely. If $T$ and $T'$ are two extensions of $T_n$ corresponding to different renormalization conditions, then $T - T' = \sum c_\alpha \partial^\alpha \delta$, and the $c_\alpha$ depend on the renormalization scale $\mu$. The $\mu$-dependence of the $c_\alpha$ reproduces the standard renormalization group equations — the Callan–Symanzik equation and its generalizations — but derived from the mathematically clean starting point of distribution extension rather than from the manipulation of regulated integrals.
+</p>
+
+<h2>6. Toward Yang–Mills: The Road Ahead</h2>
+
+<p>
+The Epstein–Glaser framework, as formalized in this module, provides the perturbative backbone for a rigorous approach to Yang–Mills theory. The key steps remaining are:
+</p>
+
+<p>
+First, the completion of the time-ordered product construction (<code>timeOrderedProduct</code>), which connects the abstract distribution extension theorem to the concrete perturbative expansion. Second, the verification that the causal factorization axiom is compatible with the gauge symmetry of Yang–Mills theory — this requires the Becchi–Rouet–Stora–Tyutin (BRST) cohomological formulation, ensuring that the renormalization ambiguity at each order can be absorbed into field redefinitions that preserve gauge invariance. Third, the formalization must eventually address <em>non-perturbative</em> effects: the Epstein–Glaser construction produces a formal power series in the coupling constant, and the Yang–Mills mass gap is a non-perturbative phenomenon that cannot be seen at any finite order.
+</p>
+
+<p>
+Nevertheless, the perturbative construction is an essential waypoint. The existence of a consistent perturbative expansion, with controlled renormalization freedom, is strong evidence for the mathematical consistency of the full non-perturbative theory — and the Epstein–Glaser framework provides the most rigorous available language for stating and proving this consistency.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>H. Epstein and V. Glaser, "The role of locality in perturbation theory," <em>Ann. Inst. Henri Poincaré A</em> <strong>19</strong> (1973), 211–295. <a href="https://doi.org/10.1016/0246-0211(73)90022-4">doi:10.1016/0246-0211(73)90022-4</a>.</li>
+<li>G. Scharf, <em>Finite Quantum Electrodynamics: The Causal Approach</em>, 2nd ed., Springer, 1995. <a href="https://doi.org/10.1007/978-3-642-63345-4">doi:10.1007/978-3-642-63345-4</a>.</li>
+<li>R. Brunetti and K. Fredenhagen, "Microlocal analysis and interacting quantum field theories: Renormalization on physical backgrounds," <em>Commun. Math. Phys.</em> <strong>208</strong> (2000), 623–661. <a href="https://doi.org/10.1007/s002200000213">doi:10.1007/s002200000213</a>.</li>
+<li>N. N. Bogolubov, A. A. Logunov, A. I. Oksak, and I. T. Todorov, <em>General Principles of Quantum Field Theory</em>, Kluwer, 1990. <a href="https://doi.org/10.1007/978-94-009-0491-0">doi:10.1007/978-94-009-0491-0</a>.</li>
+<li>L. Hörmander, "Fourier integral operators. I," <em>Acta Math.</em> <strong>127</strong> (1971), 79–183. <a href="https://doi.org/10.1007/BF02392052">doi:10.1007/BF02392052</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

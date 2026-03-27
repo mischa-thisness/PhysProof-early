@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fock Space — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Fock Space: The Hilbert Space of Variable Particle Number</h2>
+
+<p>
+In ordinary quantum mechanics, the state space of $n$ identical particles is a tensor product $h^{\otimes n}$ of a single-particle Hilbert space $h$, with appropriate symmetry imposed. Bosons occupy the symmetric subspace $S^n(h)$; fermions occupy the antisymmetric subspace $\Lambda^n(h)$. But quantum field theory demands more: particles are created and destroyed, and the number of particles present is itself a quantum observable. The resolution, due to Vladimir Fock (1932), is to enlarge the state space to the <em>Fock space</em>&mdash;an infinite direct sum over all particle numbers:
+</p>
+
+$$
+\mathcal{F}_+(h) = \bigoplus_{n=0}^{\infty} S^n(h), \qquad \mathcal{F}_-(h) = \bigoplus_{n=0}^{\infty} \Lambda^n(h).
+$$
+
+<p>
+Here $\mathcal{F}_+(h)$ is the <em>bosonic</em> Fock space (symmetric tensor powers, for photons, gluons, Higgs bosons) and $\mathcal{F}_-(h)$ is the <em>fermionic</em> Fock space (exterior powers, for electrons, quarks, neutrinos). The direct sum is completed in the Hilbert-space sense: a vector $\Psi = (\Psi_0, \Psi_1, \Psi_2, \ldots)$ belongs to $\mathcal{F}_\pm(h)$ if and only if $\sum_{n=0}^\infty \|\Psi_n\|^2 < \infty$.
+</p>
+
+<p>
+The physical content of Fock space is accessed through <em>creation</em> and <em>annihilation</em> operators. For each one-particle wavefunction $f \in h$, the creation operator $a^\dagger(f)$ adds one particle with wavefunction $f$, and the annihilation operator $a(f)$ removes one. These operators satisfy the <em>canonical commutation relations</em> (CCR) for bosons,
+</p>
+
+$$
+[a(f),\, a^\dagger(g)] = \langle f, g \rangle \cdot I,
+$$
+
+<p>
+and the <em>canonical anti-commutation relations</em> (CAR) for fermions,
+</p>
+
+$$
+\{c(f),\, c^\dagger(g)\} = \langle f, g \rangle \cdot I.
+$$
+
+<p>
+From the CAR follows the Pauli exclusion principle: $c^\dagger(f)^2 = 0$, encoding the physical impossibility of placing two identical fermions in the same state. The Fock vacuum $\Omega = (1, 0, 0, \ldots)$ is the unique (up to phase) state annihilated by all $a(f)$, representing the empty universe.
+</p>
+
+<p>
+This module formalizes the Fock space construction in Lean 4, building on Mathlib's <code>lp G 2</code> (the Hilbert direct sum) applied to the family of $n$-particle sectors. The type-level construction is sorry-free: the bosonic Fock space is genuinely an <code>lp</code> space over the symmetric tensor powers $\operatorname{Sym}[\mathbb{C}]^n\, h$. The Hilbert-space instances (norm, inner product, completeness) on the Fock space itself are proved by inheriting from <code>lp</code>. However, the analytic structure on individual $n$-particle sectors remains sorry'd, as Mathlib (v4.29.0-rc6) does not yet provide inner product or norm instances on symmetric tensor powers or exterior powers. This is the central Mathlib gap confronted in this formalization.
+</p>
+
+<h2>1. The $n$-Particle Sectors</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Bosonic $n$-particle space).</span>
+Let $h$ be a complex inner product space. The <em>$n$-particle bosonic sector</em> is the $n$-th symmetric tensor power:
+$$
+\operatorname{BosonNParticleSpace}(h, n) := \operatorname{Sym}[\mathbb{C}]^n\, h.
+$$
+In Lean, this is defined as <code>SymmetricPower ℂ n h</code>, the submodule of the symmetric algebra consisting of elements of degree $n$.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Fermionic $n$-particle space).</span>
+Let $h$ be a complex inner product space. The <em>$n$-particle fermionic sector</em> is the $n$-th exterior power:
+$$
+\operatorname{FermionNParticleSpace}(h, n) := \textstyle\bigwedge\nolimits^n_{\mathbb{C}}\, h.
+$$
+In Lean, this is defined as <code>exteriorPower ℂ n h</code>, the submodule of the exterior algebra of degree $n$.
+</div>
+
+<p>
+For these sectors to serve as building blocks of a Hilbert space direct sum, each must carry a norm and inner product making it a complete inner product space. The physical formulas are well-known:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Bosonic sector inner product).</span>
+On pure symmetric tensors, the inner product on $S^n(h)$ is:
+$$
+\langle f_1 \otimes_s \cdots \otimes_s f_n,\; g_1 \otimes_s \cdots \otimes_s g_n \rangle_{S^n} = \frac{1}{n!} \sum_{\sigma \in \mathfrak{S}_n} \prod_{i=1}^{n} \langle f_i, g_{\sigma(i)} \rangle_h = \operatorname{perm}\bigl(\langle f_i, g_j \rangle\bigr),
+$$
+where $\operatorname{perm}$ denotes the matrix permanent. For $n = 0$, $S^0(h) \cong \mathbb{C}$ with the standard inner product.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Fermionic sector inner product).</span>
+On pure antisymmetric tensors, the inner product on $\Lambda^n(h)$ is:
+$$
+\langle f_1 \wedge \cdots \wedge f_n,\; g_1 \wedge \cdots \wedge g_n \rangle_{\Lambda^n} = \det\bigl(\langle f_i, g_j \rangle\bigr).
+$$
+</div>
+
+<p>
+The formalization introduces an auxiliary construction, <code>TensorPowerHilbert h n</code>, which builds the $n$-fold tensor product as an iterated binary tensor product:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Iterated binary tensor product).</span>
+Define $\operatorname{TensorPowerHilbert}(h, n)$ recursively:
+$$
+\operatorname{TensorPowerHilbert}(h, 0) = \mathbb{C}, \qquad \operatorname{TensorPowerHilbert}(h, n+1) = h \otimes_{\mathbb{C}} \operatorname{TensorPowerHilbert}(h, n).
+$$
+</div>
+
+<p>
+Since Mathlib provides <code>NormedAddCommGroup</code> and <code>InnerProductSpace ℂ</code> on the binary tensor product $E \otimes_\mathbb{C} F$ of inner product spaces, each level of the recursion inherits these instances. This yields a fully analytic $n$-fold tensor product&mdash;the "backbone" from which symmetric and exterior powers should eventually inherit their structure via symmetrization and antisymmetrization projectors.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>TensorPowerHilbert</code> instances).</span>
+For every $n \in \mathbb{N}$, the space $\operatorname{TensorPowerHilbert}(h, n)$ carries instances of <code>NormedAddCommGroup</code> and <code>InnerProductSpace ℂ</code>, inherited from Mathlib's binary tensor product instances.
+</div>
+
+<div class="thm-proof">
+By induction on $n$. The base case $n = 0$ is $\mathbb{C}$, which is a complete inner product space. For $n + 1$, $\operatorname{TensorPowerHilbert}(h, n+1) = h \otimes_\mathbb{C} \operatorname{TensorPowerHilbert}(h, n)$. By the inductive hypothesis, $\operatorname{TensorPowerHilbert}(h, n)$ is a normed inner product space over $\mathbb{C}$, and $h$ is as well. Mathlib's <code>TensorProduct.instNormedAddCommGroup</code> and <code>TensorProduct.instInnerProductSpace</code> then provide the required instances on the binary tensor product.
+</div>
+
+<p>
+The connection from this iterated binary tensor product to the symmetric and exterior powers is where the current formalization encounters Mathlib's limitations. We record the open problems:
+</p>
+
+<div class="thm-open-problem" data-difficulty="Hard"><span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Bosonic sector inner product space.</strong><br>
+<em>Statement.</em> For each $n$, $\operatorname{BosonNParticleSpace}(h, n) = \operatorname{Sym}[\mathbb{C}]^n\, h$ carries an <code>InnerProductSpace ℂ</code> structure with the inner product given by the permanent formula above.
+<br><br>
+<em>Known approaches.</em> The natural route is to realize $S^n(h)$ as the image of the symmetrization projector $P_S = \frac{1}{n!}\sum_{\sigma \in \mathfrak{S}_n} U_\sigma$ acting on $h^{\otimes n}$ (equipped with the iterated binary tensor product inner product via <code>TensorPowerHilbert</code>). Then $S^n(h) \cong \operatorname{ran}(P_S)$ inherits the inner product as a closed subspace. This requires:
+(i) constructing a linear equivalence between $\operatorname{Sym}[\mathbb{C}]^n\, h$ and $\operatorname{ran}(P_S) \subseteq \operatorname{TensorPowerHilbert}(h, n)$;
+(ii) transporting the inner product along this equivalence. Currently, Mathlib's <code>SymmetricPower</code> is defined as a quotient of the tensor power, not as a subspace of it. Bridging the quotient and subspace pictures requires establishing that the symmetrization projector descends to an isomorphism.
+<br><br>
+<em>Mathlib blockers.</em> <code>SymmetricPower ℂ n h</code> has only <code>AddCommGroup</code> and <code>Module ℂ</code>. No normed or inner product structure exists. The <code>PiTensorProduct</code> has only a <code>SeminormedAddCommGroup</code>, and the seminorm has not been proved to be a norm. Binary tensor products lack <code>CompleteSpace</code>.
+</div>
+
+<div class="thm-open-problem" data-difficulty="Hard"><span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Bosonic sector completeness.</strong><br>
+<em>Statement.</em> $\operatorname{BosonNParticleSpace}(h, n)$ is complete (i.e., a Hilbert space).
+<br><br>
+<em>Known approaches.</em> $S^n(h)$ is the range of the continuous symmetrization projector $P_S$ on the completed $n$-fold tensor product. Since $P_S^2 = P_S$ and $P_S^* = P_S$, the range is a closed subspace of a complete space, hence complete. This requires completeness of $h^{\otimes n}$, which is itself open in Mathlib (binary <code>CompleteSpace</code> on tensor products is a known TODO).
+</div>
+
+<div class="thm-open-problem" data-difficulty="Hard"><span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Fermionic sector analytic structure.</strong><br>
+<em>Statement.</em> $\operatorname{FermionNParticleSpace}(h, n) = \Lambda^n(h)$ carries <code>NormedAddCommGroup</code>, <code>InnerProductSpace ℂ</code>, and <code>CompleteSpace</code>.
+<br><br>
+<em>Known approaches.</em> The inner product on $\Lambda^n(h)$ is given by the determinant formula. $\Lambda^n(h)$ can be realized as the range of the antisymmetrization projector $P_A = \frac{1}{n!}\sum_\sigma \operatorname{sgn}(\sigma)\, U_\sigma$ on $h^{\otimes n}$, giving it the structure of a closed subspace of the completed tensor product. The same Mathlib gaps apply as for the bosonic case, with the additional complication that <code>exteriorPower</code> is defined as a submodule of the exterior algebra rather than as a quotient of the tensor power, so a different identification is needed.
+</div>
+
+<h2>2. The Fock Space</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Bosonic Fock space).</span>
+Given a one-particle Hilbert space $h$, the bosonic Fock space is
+$$
+\mathcal{F}_+(h) := \operatorname{lp}\bigl(n \mapsto S^n(h),\; 2\bigr) = \Bigl\{\Psi = (\Psi_n)_{n \geq 0} : \Psi_n \in S^n(h),\; \sum_{n=0}^\infty \|\Psi_n\|^2 < \infty\Bigr\}.
+$$
+In Lean: <code>BoseFockSpace h := lp (BosonNParticleSpace h) 2</code>.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Fermionic Fock space).</span>
+$$
+\mathcal{F}_-(h) := \operatorname{lp}\bigl(n \mapsto \Lambda^n(h),\; 2\bigr).
+$$
+In Lean: <code>FermiFockSpace h := lp (FermionNParticleSpace h) 2</code>.
+</div>
+
+<p>
+The crucial point is that Mathlib's <code>lp G p</code> construction provides Hilbert space instances automatically, given that each fiber $G(n)$ is a normed inner product space. Even though the sector-level instances are sorry'd, the type-level construction is genuine, and the Fock space instances are derived from <code>lp</code>'s own machinery.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Fock space is a Hilbert space).</span>
+$\mathcal{F}_+(h)$ carries <code>NormedAddCommGroup</code>, <code>InnerProductSpace ℂ</code>, and <code>CompleteSpace</code>. That is, it is a Hilbert space with inner product
+$$
+\langle \Psi, \Phi \rangle_{\mathcal{F}_+} = \sum_{n=0}^\infty \langle \Psi_n, \Phi_n \rangle_{S^n(h)}.
+$$
+</div>
+
+<div class="thm-proof">
+The space $\operatorname{lp}(G, 2)$ for a family $G : \mathbb{N} \to \text{Type}$ of inner product spaces inherits its Hilbert space structure from Mathlib. Specifically, <code>lp.instNormedAddCommGroup</code> provides the norm $\|\Psi\| = \bigl(\sum_n \|\Psi_n\|^2\bigr)^{1/2}$, the instance <code>lp.instInnerProductSpace</code> provides the inner product as the summable series of sector-level inner products, and <code>lp.instCompleteSpace</code> gives completeness. These are standard results for $\ell^2$-direct sums of Hilbert spaces. The same argument applies to $\mathcal{F}_-(h)$.
+</div>
+
+<h2>3. The Fock Vacuum</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Fock vacuum).</span>
+The vacuum state $\Omega \in \mathcal{F}_+(h)$ is the vector
+$$
+\Omega = (1, 0, 0, 0, \ldots),
+$$
+where the $n = 0$ component is $1 \in \mathbb{C} \cong S^0(h)$ and all higher components are zero. In Lean, this is constructed as an element of <code>lp (BosonNParticleSpace h) 2</code> by specifying the value at each index via <code>lp.single</code> at index $0$.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Vacuum is a unit vector).</span>
+$\|\Omega\| = 1$.
+</div>
+
+<div class="thm-proof">
+The norm of $\Omega$ in the $\ell^2$-direct sum is $\|\Omega\| = \bigl(\sum_n \|\Omega_n\|^2\bigr)^{1/2}$. Since $\Omega_n = 0$ for $n \geq 1$ and $\Omega_0 = 1 \in \mathbb{C} \cong S^0(h)$, we have $\|\Omega_0\| = |1| = 1$ and all other terms vanish. Hence $\|\Omega\| = 1$. In the Lean proof, this reduces to showing that the <code>lp.single</code> construction at index $0$ with the unit of $S^0(h)$ has norm one, which follows from the norm computation on <code>lp.single</code> and the fact that $\|1\|_{S^0(h)} = 1$.
+</div>
+
+<h2>4. Creation and Annihilation Operators</h2>
+
+<p>
+The creation and annihilation operators are the dynamical heart of second quantization. They act between adjacent particle-number sectors, raising or lowering the particle number by one.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Creation component).</span>
+For $f \in h$ and $n \in \mathbb{N}$, the creation component is the linear map
+$$
+a^\dagger_n(f) : S^n(h) \to S^{n+1}(h), \qquad \psi \mapsto \sqrt{n+1}\; f \otimes_s \psi,
+$$
+where $f \otimes_s \psi$ denotes the symmetric tensor product of $f$ with $\psi$. In Lean, this is constructed via <code>SymmetricPower.liftSingle</code> applied to the symmetric multiplication map, scaled by $\sqrt{n+1}$.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Annihilation component).</span>
+For $f \in h$ and $n \in \mathbb{N}$, the annihilation component is the linear map
+$$
+a_n(f) : S^{n+1}(h) \to S^n(h),
+$$
+defined on pure symmetric tensors by
+$$
+a_n(f)\bigl(\psi_0 \otimes_s \psi_1 \otimes_s \cdots \otimes_s \psi_n\bigr) = \frac{\sqrt{n+1}}{n+1} \sum_{i=0}^{n} \langle f, \psi_i \rangle \cdot \psi_0 \otimes_s \cdots \otimes_s \widehat{\psi_i} \otimes_s \cdots \otimes_s \psi_n,
+$$
+where $\widehat{\psi_i}$ denotes omission of the $i$-th factor.
+</div>
+
+<p>
+The annihilation map must be shown to be well-defined on symmetric tensors: if two elements of the $\pi$-tensor product represent the same symmetric tensor (differing by a permutation of factors), their images must agree. This is a nontrivial verification.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Annihilation respects the symmetric power relation).</span>
+If $x \sim y$ in $\bigotimes_{i=0}^n h$ (i.e., $x$ and $y$ differ by a permutation of tensor factors), then the annihilation map sends $x$ and $y$ to the same element of $S^n(h)$.
+</div>
+
+<div class="thm-proof">
+Let $x = \psi_0 \otimes \cdots \otimes \psi_n$ and $y = \psi_{\sigma(0)} \otimes \cdots \otimes \psi_{\sigma(n)}$ for some permutation $\sigma \in \mathfrak{S}_{n+1}$. The annihilation map applied to $x$ gives $\sum_{i=0}^n \langle f, \psi_i \rangle \cdot [\psi_0 \otimes_s \cdots \widehat{\psi_i} \cdots \otimes_s \psi_n]$, where brackets denote the image in the symmetric power. Applying the same map to $y$ gives $\sum_{j=0}^n \langle f, \psi_{\sigma(j)} \rangle \cdot [\psi_{\sigma(0)} \otimes_s \cdots \widehat{\psi_{\sigma(j)}} \cdots \otimes_s \psi_{\sigma(n)}]$. Reindexing the sum over $y$ by $i = \sigma(j)$ (using <code>Equiv.sum_comp</code>) and noting that the symmetric power quotient identifies all permutations of the remaining factors, each summand matches. Hence the two sums are equal in $S^n(h)$.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Creation operator on Fock space).</span>
+For $f \in h$, the creation operator $a^\dagger(f) : \mathcal{F}_+(h) \to \mathcal{F}_+(h)$ acts sector-wise:
+$$
+\bigl(a^\dagger(f)\Psi\bigr)_0 = 0, \qquad \bigl(a^\dagger(f)\Psi\bigr)_{n+1} = a^\dagger_n(f)\,\Psi_n.
+$$
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Annihilation operator on Fock space).</span>
+For $f \in h$, the annihilation operator $a(f) : \mathcal{F}_+(h) \to \mathcal{F}_+(h)$ acts sector-wise:
+$$
+\bigl(a(f)\Psi\bigr)_n = a_n(f)\,\Psi_{n+1}.
+$$
+</div>
+
+<p>
+Both operators are defined as functions on all of $\mathcal{F}_+(h)$. In the Lean formalization, membership in $\ell^p$ (the summability condition) is handled using <code>Classical.dec</code> on the <code>Memℓp</code> predicate, making the definitions total. This avoids domain issues at the cost of non-computability.
+</p>
+
+<h2>5. Adjointness and the CCR</h2>
+
+<p>
+The fundamental relationship between creation and annihilation is that they are formal adjoints of each other: $a(f) = (a^\dagger(f))^*$. This is established sector by sector and then lifted to the full Fock space.
+</p>
+
+<div class="thm-open-problem" data-difficulty="Medium"><span class="difficulty-badge">Medium</span>
+<strong>Open Problem: Sector-level adjointness.</strong><br>
+<em>Statement.</em> For all $\psi \in S^n(h)$ and $\phi \in S^{n+1}(h)$:
+$$
+\langle a^\dagger_n(f)\,\psi,\; \phi \rangle_{S^{n+1}} = \langle \psi,\; a_n(f)\,\phi \rangle_{S^n}.
+$$
+<em>Known approaches.</em> Direct computation using the inner product formulas on symmetric tensor powers. The creation component inserts $f$ symmetrically and scales by $\sqrt{n+1}$; the annihilation component contracts with $\langle f, \cdot \rangle$ and sums over slots with the same scaling. The permanent/sum-over-permutations structure of the inner product makes the two sides equal. This is a standard calculation in physics textbooks.
+<br><br>
+<em>Difficulty.</em> Blocked by the absence of the bosonic sector inner product instance (the permanent formula). Once that is available, the proof should be a direct algebraic verification.
+</div>
+
+<div class="thm-open-problem" data-difficulty="Medium"><span class="difficulty-badge">Medium</span>
+<strong>Open Problem: Creation is adjoint to annihilation.</strong><br>
+<em>Statement.</em> For all $\Phi, \Psi \in \mathcal{F}_+(h)$ in appropriate domains:
+$$
+\langle a^\dagger(f)\,\Phi,\; \Psi \rangle_{\mathcal{F}_+} = \langle \Phi,\; a(f)\,\Psi \rangle_{\mathcal{F}_+}.
+$$
+<em>Known approaches.</em> Unfold the Fock-space inner product as $\sum_{n=0}^\infty \langle (a^\dagger(f)\Phi)_n,\, \Psi_n \rangle$. By the sector-wise definition, $(a^\dagger(f)\Phi)_0 = 0$ and $(a^\dagger(f)\Phi)_{n+1} = a^\dagger_n(f)\Phi_n$. Reindexing the sum and applying the sector-level adjointness gives $\sum_n \langle \Phi_n,\, a_n(f)\Psi_{n+1} \rangle = \sum_n \langle \Phi_n,\, (a(f)\Psi)_n \rangle = \langle \Phi,\, a(f)\Psi \rangle$. Requires sector-level adjointness as a prerequisite.
+</div>
+
+<div class="thm-open-problem" data-difficulty="Hard"><span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Canonical Commutation Relations (CCR).</strong><br>
+<em>Statement.</em> For all $f, g \in h$:
+$$
+[a(f),\, a^\dagger(g)] = \langle f, g \rangle \cdot I,
+$$
+as an operator identity on a suitable dense domain in $\mathcal{F}_+(h)$.
+<br><br>
+<em>Known approaches.</em> The standard proof proceeds sector-wise. On the $n$-particle sector, one computes $(a(f)\, a^\dagger(g) - a^\dagger(g)\, a(f))\psi$ for $\psi \in S^n(h)$. The term $a(f)\,a^\dagger(g)\,\psi$ first symmetrically tensors $g$ into the $(n+1)$-particle sector and then contracts with $\langle f, \cdot \rangle$. The contraction hits either the newly inserted $g$ (producing $\langle f, g \rangle \psi$) or one of the original factors (producing terms that cancel with $a^\dagger(g)\,a(f)\,\psi$). The combinatorial bookkeeping involves careful tracking of the $\sqrt{n+1}$ and $\sqrt{n}$ factors.
+<br><br>
+<em>Difficulty.</em> Beyond the inner product blocker, this requires a precise sector-level computation with the permanent-based inner product, careful handling of the normalization factors, and arguments about summability to lift from sectors to the full Fock space. In the operator-theoretic setting, domain issues arise because $a^\dagger(f)$ is unbounded. The formal-algebraic identity holds on finite-particle vectors (the algebraic Fock space), but extending to the Hilbert space requires closability arguments.
+</div>
+
+<h2>6. The Fermionic Sector</h2>
+
+<p>
+The fermionic creation operator is defined using the exterior algebra's multiplicative structure: creation by $f \in h$ is wedge multiplication by $\iota(f)$, where $\iota : h \to \Lambda(h)$ is the canonical embedding.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Wedge multiplication preserves grading).</span>
+For $f \in h$ and $x \in \Lambda^n(h)$, we have $\iota(f) \cdot x \in \Lambda^{n+1}(h)$.
+</div>
+
+<div class="thm-proof">
+The element $\iota(f) \in \Lambda^1(h)$ lies in the degree-1 component of the exterior algebra. By the grading property, the product of a degree-$1$ element with a degree-$n$ element lies in degree $1 + n = n + 1$. In Mathlib's formalization, this follows from <code>ExteriorAlgebra.ι_mul_mem_exteriorPower</code>: since $\iota(f) \in \Lambda^1(h)$ (via <code>ExteriorAlgebra.ι_mem_exteriorPower</code>) and $x \in \Lambda^n(h)$, the product $\iota(f) \cdot x$ lies in $\Lambda^{1+n}(h)$, which equals $\Lambda^{n+1}(h)$ after rewriting with the commutativity of addition.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Fermionic creation component).</span>
+For $f \in h$, the fermionic creation component is
+$$
+c^\dagger_n(f) : \Lambda^n(h) \to \Lambda^{n+1}(h), \qquad x \mapsto \iota(f) \wedge x.
+$$
+</div>
+
+<p>
+For fermionic annihilation, the module uses the <em>left contraction</em> (interior product) $\operatorname{contractLeft}$, which acts as the formal adjoint of wedge multiplication with respect to the determinant inner product.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Left contraction lowers degree).</span>
+For a dual vector $d \in h^*$ and $x \in \Lambda^{n+1}(h)$, the left contraction $\iota_d(x) \in \Lambda^n(h)$.
+</div>
+
+<div class="thm-proof">
+By induction on the exterior algebra using <code>CliffordAlgebra.contractLeft</code>. The contraction is an antiderivation of degree $-1$ on the exterior algebra. On generators, $\iota_d(\iota(f)) = d(f) \in \Lambda^0(h) = \mathbb{C}$. By the antiderivation (graded Leibniz) rule, if $\iota_d$ maps degree-$(k+1)$ elements to degree-$k$ elements for all $k \leq n$, then for a product $\iota(f) \cdot x$ with $x \in \Lambda^n(h)$, we have $\iota_d(\iota(f) \cdot x) = d(f) \cdot x - \iota(f) \cdot \iota_d(x)$, where $d(f) \cdot x \in \Lambda^n(h)$ and $\iota(f) \cdot \iota_d(x) \in \Lambda^1 \cdot \Lambda^{n-1} \subseteq \Lambda^n(h)$. The formal Lean proof proceeds by <code>CliffordAlgebra.induction</code> on the exterior algebra structure.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Pauli exclusion principle).</span>
+For all $f \in h$, $\;c^\dagger(f)^2 = 0$. That is, applying the fermionic creation operator twice with the same wavefunction yields zero.
+</div>
+
+<div class="thm-proof">
+By definition, $c^\dagger(f)$ acts as wedge multiplication by $\iota(f)$. Therefore $c^\dagger(f)^2(x) = \iota(f) \wedge (\iota(f) \wedge x) = (\iota(f) \wedge \iota(f)) \wedge x$, using associativity of the wedge product. In the exterior algebra, $\iota(f) \wedge \iota(f) = 0$ is the fundamental relation (the defining property: $v \wedge v = 0$ for all $v$). Hence $c^\dagger(f)^2 = 0$. In the Lean proof, this reduces to <code>ExteriorAlgebra.ι_sq_zero</code>, which gives $\iota(f) * \iota(f) = 0$ in the exterior algebra, combined with the <code>mul_assoc</code> rewrite and <code>zero_mul</code>.
+</div>
+
+<div class="thm-open-problem" data-difficulty="Medium"><span class="difficulty-badge">Medium</span>
+<strong>Open Problem: Canonical Anti-Commutation Relations (CAR).</strong><br>
+<em>Statement.</em> For all $f, g \in h$:
+$$
+\{c(f),\, c^\dagger(g)\} = c(f)\,c^\dagger(g) + c^\dagger(g)\,c(f) = \langle f, g \rangle \cdot I.
+$$
+<em>Known approaches.</em> The CAR follow from the Clifford algebra relation. The exterior algebra $\Lambda(h)$ is the Clifford algebra for the zero quadratic form; the CAR encode the Clifford relation for a quadratic form derived from the inner product. Concretely, sector-by-sector: for $x \in \Lambda^n(h)$,
+$$
+c(f)\,c^\dagger(g)\,x + c^\dagger(g)\,c(f)\,x = \iota_{\langle f, \cdot \rangle}(\iota(g) \wedge x) + \iota(g) \wedge \iota_{\langle f, \cdot \rangle}(x).
+$$
+By the antiderivation property of the contraction, $\iota_d(\iota(g) \wedge x) = d(g) \cdot x - \iota(g) \wedge \iota_d(x)$, so the sum telescopes to $\langle f, g \rangle \cdot x$. This is purely algebraic and does not require the inner product instance on exterior powers.
+<br><br>
+<em>Difficulty.</em> The algebraic identity is straightforward but requires careful handling of the <code>contractLeft</code> antiderivation property in Lean, plus matching the inner product convention (linear in second argument).
+</div>
+
+<h2>7. The Mathlib Gap: A Roadmap</h2>
+
+<p>
+The formalization reveals a clear hierarchy of Mathlib dependencies blocking a sorry-free treatment. We summarize the critical path:
+</p>
+
+<p>
+<strong>Level 0 (available).</strong> Binary tensor product $E \otimes_\mathbb{C} F$ has <code>NormedAddCommGroup</code> and <code>InnerProductSpace</code>. The iterated construction <code>TensorPowerHilbert</code> inherits these.
+</p>
+
+<p>
+<strong>Level 1 (missing: completeness of tensor products).</strong> $E \otimes_\mathbb{C} F$ does not have <code>CompleteSpace</code> in Mathlib. This blocks completeness of the $n$-fold tensor product $h^{\otimes n}$ and hence completeness of any subspace or quotient thereof. A Mathlib TODO note acknowledges this gap.
+</p>
+
+<p>
+<strong>Level 2 (missing: normed structure on quotients/submodules).</strong> $\operatorname{Sym}[\mathbb{C}]^n\, h$ is a quotient of the tensor power, and $\Lambda^n(h)$ is a submodule of the exterior algebra. Transporting normed and inner product structure through quotient maps (for symmetric powers) and submodule inclusions (for exterior powers) requires that the relevant maps are isometric embeddings or quotient maps in the normed sense.
+</p>
+
+<p>
+<strong>Level 3 (missing: Pi tensor product norm is a norm).</strong> The <code>PiTensorProduct</code> has only a <code>SeminormedAddCommGroup</code>. Upgrading this to a genuine norm (proving the seminorm separates points) would unlock a parallel approach via the multi-linear tensor product rather than the iterated binary one.
+</p>
+
+<p>
+Despite these gaps, the formalization achieves its primary goal: the Fock space <em>type</em> is a genuine <code>lp</code> space, with proved Hilbert space instances at the Fock level. The sorry'd sector instances are localized and do not contaminate the overall construction. This architecture&mdash;sorry'd sectors, proved direct sum&mdash;is a deliberate design choice that unblocks all downstream constructions in the PhysProof library (free field Hamiltonians, scattering theory, the passage to interacting theories) while cleanly isolating the Mathlib-dependent obligations.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>V. A. Fock, "Konfigurationsraum und zweite Quantelung," <em>Zeitschrift für Physik</em> <strong>75</strong> (1932), 622–647.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. II: Fourier Analysis, Self-Adjointness</em>, Academic Press, 1975. Ch. X.7.</li>
+<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, 2nd ed., Springer, 1987.</li>
+<li>N. N. Bogolubov, A. A. Logunov, A. I. Oksak, and I. T. Todorov, <em>General Principles of Quantum Field Theory</em>, Kluwer, 1990.</li>
+<li>O. Bratteli and D. W. Robinson, <em>Operator Algebras and Quantum Statistical Mechanics, Vol. 2</em>, 2nd ed., Springer, 1997. Ch. 5.2.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

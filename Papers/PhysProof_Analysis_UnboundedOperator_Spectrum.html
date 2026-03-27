@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectrum — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Spectrum and Resolvent for Unbounded Operators</h2>
+
+<p>
+At the heart of quantum mechanics lies a deceptively simple question: given an observable — a self-adjoint operator $H$ on a Hilbert space — what values can a measurement return? The answer is encoded in the <em>spectrum</em> $\sigma(H)$, the set of complex numbers $z$ for which the shifted operator $(H - zI)$ fails to be boundedly invertible. For the Yang–Mills Millennium Prize Problem, the question sharpens to a single quantitative assertion: the spectrum of the Yang–Mills Hamiltonian takes the form $\sigma(H) = \{0\} \cup [\Delta, \infty)$ with $\Delta > 0$. This is the <em>mass gap</em>. The entire analytic apparatus for attacking this problem — perturbation theory, spectral measures, scattering theory — rests on the resolvent operator $R(z, H) = (H - zI)^{-1}$ and its behavior as $z$ approaches the spectrum.
+</p>
+
+<p>
+This paper presents the formalization, within the PhysProof Lean 4 library, of the resolvent set, spectrum, and spectral decomposition for unbounded operators on a complex Hilbert space. The treatment follows the classical development in Reed and Simon [1, Ch. VII], Kato [2, Ch. V.3], and Schmüdgen [3, Ch. 2]. The module is fully proved — all three previously open declarations have been completed — making it one of the debt-free critical-path modules upon which the spectral measure and projection-valued measure infrastructure depends. We develop, in order: the shifted operator $(T - zI)$; the resolvent set $\rho(T)$ and resolvent operator $R(z,T)$; the decomposition of the spectrum into point, continuous, and residual parts; the fundamental norm estimate for symmetric operators; the reality of the spectrum for self-adjoint operators; the first resolvent identity; and the openness of the resolvent set via the Neumann series.
+</p>
+
+<h2>1. The Shifted Operator and Resolvent Set</h2>
+
+<p>
+Let $\mathcal{H}$ be a complex Hilbert space and let $T$ be an unbounded operator on $\mathcal{H}$ with dense domain $\mathcal{D}(T) \subseteq \mathcal{H}$. For each $z \in \mathbb{C}$, we define the <em>shifted operator</em>
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Shifted Operator).</span>
+For an unbounded operator $T$ and $z \in \mathbb{C}$, the operator $T_z : \mathcal{D}(T) \to \mathcal{H}$ is the linear map
+$$T_z(x) = Tx - z x, \qquad x \in \mathcal{D}(T).$$
+This is denoted <code>shiftByScalar T z</code> in the formalization.
+</div>
+
+<p>
+Linearity of $T_z$ is immediate: for $x, y \in \mathcal{D}(T)$ and $c \in \mathbb{C}$,
+$$T_z(x + y) = T(x+y) - z(x+y) = T_z(x) + T_z(y),$$
+$$T_z(cx) = T(cx) - z(cx) = c(Tx - zx) = c \, T_z(x),$$
+where the second identity uses $\operatorname{smul\_comm}$ to commute the scalars $c$ and $z$. In Lean, $T_z$ is constructed as a $\mathbb{C}$-linear map from $T.\operatorname{domain}$ to $\mathcal{H}$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Resolvent Set).</span>
+The <em>resolvent set</em> $\rho(T)$ of an unbounded operator $T$ is the set of all $z \in \mathbb{C}$ such that:
+<ol style="margin-top:0.3em;">
+<li>$T_z : \mathcal{D}(T) \to \mathcal{H}$ is bijective (injective and surjective), and</li>
+<li>there exists a bounded linear operator $R : \mathcal{H} \to \mathcal{H}$ that inverts $T_z$, i.e., for every $y \in \mathcal{H}$ there exists $x \in \mathcal{D}(T)$ with $T_z(x) = y$ and $Ry = x$.</li>
+</ol>
+</div>
+
+<p>
+The requirement that the inverse be <em>bounded</em> is crucial. The closed graph theorem guarantees this automatically when $T$ is a closed operator — a fact formalized as the theorem <code>closed_bijective_boundedInverse</code> discussed below — but the definition is stated in the general form to apply to all unbounded operators.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Spectrum).</span>
+The <em>spectrum</em> of $T$ is the complement $\sigma(T) = \mathbb{C} \setminus \rho(T)$.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Resolvent Operator).</span>
+For $z \in \rho(T)$, the <em>resolvent</em> $R(z, T) : \mathcal{H} \to \mathcal{H}$ is the bounded linear operator satisfying $R(z,T) y = x$ whenever $T_z(x) = y$. In the formalization, this is extracted from the existential witness in the resolvent set membership.
+</div>
+
+<h2>2. Spectral Decomposition</h2>
+
+<p>
+The spectrum admits a canonical partition into three disjoint parts, distinguished by the failure mode of $T_z$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Point Spectrum).</span>
+The <em>point spectrum</em> $\sigma_p(T)$ consists of all eigenvalues of $T$:
+$$\sigma_p(T) = \{ z \in \mathbb{C} \mid \exists\, x \in \mathcal{D}(T),\; x \neq 0,\; T_z(x) = 0 \}.$$
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Continuous Spectrum).</span>
+The <em>continuous spectrum</em> $\sigma_c(T)$ consists of those $z \notin \sigma_p(T)$ for which $T_z$ is injective with dense (but not closed) range:
+$$\sigma_c(T) = \{ z \in \mathbb{C} \mid z \notin \sigma_p(T),\; \overline{\operatorname{ran}(T_z)} = \mathcal{H},\; \operatorname{ran}(T_z) \neq \mathcal{H} \}.$$
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Residual Spectrum).</span>
+The <em>residual spectrum</em> $\sigma_r(T)$ consists of those $z \notin \sigma_p(T)$ for which $T_z$ is injective but does <em>not</em> have dense range:
+$$\sigma_r(T) = \{ z \in \mathbb{C} \mid z \notin \sigma_p(T),\; \overline{\operatorname{ran}(T_z)} \neq \mathcal{H} \}.$$
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Spectral Decomposition).</span>
+$\sigma(T) = \sigma_p(T) \cup \sigma_c(T) \cup \sigma_r(T),$
+and the three parts are pairwise disjoint.
+</div>
+
+<div class="thm-proof">
+Let $z \in \sigma(T)$, so $z \notin \rho(T)$. There are three mutually exclusive cases:
+
+<strong>Case 1:</strong> $T_z$ is not injective. Then there exists a nonzero $x \in \mathcal{D}(T)$ with $T_z(x) = 0$, so $z \in \sigma_p(T)$.
+
+<strong>Case 2:</strong> $T_z$ is injective but $\operatorname{ran}(T_z)$ is not dense. Then $z \notin \sigma_p(T)$ and $z \in \sigma_r(T)$.
+
+<strong>Case 3:</strong> $T_z$ is injective and $\operatorname{ran}(T_z)$ is dense, but $\operatorname{ran}(T_z) \neq \mathcal{H}$. Then $z \in \sigma_c(T)$.
+
+The fourth logical possibility — $T_z$ is injective and surjective — would place $z$ in $\rho(T)$ (using the bounded inverse theorem for closed operators, or by assumption for general operators), contradicting $z \in \sigma(T)$. Conversely, every element of $\sigma_p(T)$, $\sigma_c(T)$, or $\sigma_r(T)$ fails to lie in $\rho(T)$ by construction. The disjointness is immediate from the definitions: $\sigma_p(T)$ requires non-injectivity, while $\sigma_c(T)$ and $\sigma_r(T)$ both require injectivity; within the latter, $\sigma_c(T)$ requires dense range and $\sigma_r(T)$ requires non-dense range. $\square$
+</div>
+
+<p>
+The Lean proof proceeds by classical case analysis on whether $T_z$ is injective and whether its range is dense, using <code>em</code> (excluded middle) to split on each Boolean condition. The completeness direction — showing that every $z \in \sigma(T)$ falls into one of the three parts — requires ruling out the case where $T_z$ is bijective yet $z \notin \rho(T)$. This is where the bounded inverse theorem enters.
+</p>
+
+<h2>3. The Bounded Inverse Theorem for Closed Operators</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>closed_bijective_boundedInverse</code>).</span>
+Let $T$ be a closed unbounded operator on $\mathcal{H}$. If $T_z : \mathcal{D}(T) \to \mathcal{H}$ is bijective, then $T_z^{-1}$ is bounded, i.e., $z \in \rho(T)$.
+</div>
+
+<div class="thm-proof">
+The operator $T_z$ inherits closedness from $T$: the graph of $T_z$ is the image of the graph of $T$ under the continuous map $(x, y) \mapsto (x, y - zx)$, which preserves closedness. A bijective linear map with closed graph is a closed bijection from a Banach space ($\mathcal{D}(T)$ equipped with the graph norm) to a Banach space ($\mathcal{H}$). By the closed graph theorem (equivalently, the open mapping theorem), the inverse $T_z^{-1} : \mathcal{H} \to \mathcal{D}(T)$ is continuous. Composing with the continuous inclusion $\mathcal{D}(T) \hookrightarrow \mathcal{H}$ yields a bounded linear operator $R : \mathcal{H} \to \mathcal{H}$ satisfying the resolvent condition. $\square$
+</div>
+
+<p>
+This theorem closes the logical gap in the spectral decomposition: for closed operators (and in particular for self-adjoint operators, which are always closed), bijectivity of $T_z$ is <em>sufficient</em> for membership in the resolvent set, so the four-way case analysis of the decomposition theorem is exhaustive. The Lean proof, marked as hard in difficulty, required careful handling of the graph norm topology and the application of Mathlib's closed graph theorem.
+</p>
+
+<h2>4. Symmetric Operators and the Fundamental Norm Estimate</h2>
+
+<p>
+The key technical engine for the spectral theory of self-adjoint operators is a single norm estimate for symmetric operators, from which both the reality of the spectrum and the emptiness of the residual spectrum follow.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Reality of the Quadratic Form).</span>
+If $T$ is symmetric, then $\langle Tx, x \rangle \in \mathbb{R}$ for all $x \in \mathcal{D}(T)$.
+</div>
+
+<div class="thm-proof">
+Since $T$ is symmetric, $\langle Tx, x \rangle = \langle x, Tx \rangle$ for all $x \in \mathcal{D}(T)$. By the conjugate symmetry of the inner product, $\langle x, Tx \rangle = \overline{\langle Tx, x \rangle}$. Thus $\langle Tx, x \rangle = \overline{\langle Tx, x \rangle}$, which is exactly the condition for $\langle Tx, x \rangle$ to be real. $\square$
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Norm Estimate for Symmetric Operators, <code>IsSymmetric.norm_shiftByScalar_le</code>).</span>
+If $T$ is symmetric and $z = a + bi \in \mathbb{C}$, then for all $x \in \mathcal{D}(T)$:
+$$|\operatorname{Im}(z)| \, \|x\| \leq \|T_z(x)\| = \|(T - zI)x\|.$$
+</div>
+
+<div class="thm-proof">
+Write $z = a + bi$ with $a, b \in \mathbb{R}$. For $x \in \mathcal{D}(T)$, compute:
+$$\langle T_z(x), x \rangle = \langle Tx - zx, x \rangle = \langle Tx, x \rangle - z\langle x, x \rangle = \langle Tx, x \rangle - z\|x\|^2.$$
+Since $\langle Tx, x\rangle$ is real (by the lemma above) and $z\|x\|^2 = (a + bi)\|x\|^2$, the imaginary part satisfies:
+$$\operatorname{Im}\langle T_z(x), x \rangle = -b\|x\|^2 = -\operatorname{Im}(z) \, \|x\|^2.$$
+By the Cauchy–Schwarz inequality:
+$$|\operatorname{Im}(z)| \, \|x\|^2 = |\operatorname{Im}\langle T_z(x), x \rangle| \leq |\langle T_z(x), x \rangle| \leq \|T_z(x)\| \, \|x\|.$$
+Dividing both sides by $\|x\|$ (with the case $x = 0$ being trivial) yields $|\operatorname{Im}(z)| \, \|x\| \leq \|T_z(x)\|$. $\square$
+</div>
+
+<p>
+This estimate has two immediate consequences. First, if $\operatorname{Im}(z) \neq 0$, then $T_z(x) = 0$ implies $x = 0$, so $T_z$ is injective — equivalently, non-real complex numbers cannot be eigenvalues of a symmetric operator. Second, the estimate gives a quantitative lower bound on $\|T_z(x)\|$, which is the key input to showing that $T_z$ has closed range.
+</p>
+
+<h2>5. Reality of the Spectrum</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>spectrum_real</code>).</span>
+If $T$ is self-adjoint, then $\sigma(T) \subseteq \mathbb{R}$.
+</div>
+
+<div class="thm-proof">
+It suffices to show that every $z \in \mathbb{C}$ with $\operatorname{Im}(z) \neq 0$ belongs to $\rho(T)$. We verify the three conditions:
+
+<strong>Injectivity.</strong> By the norm estimate (Theorem 4), $\|T_z(x)\| \geq |\operatorname{Im}(z)| \, \|x\|$. Since $\operatorname{Im}(z) \neq 0$, this implies $T_z(x) = 0 \Rightarrow x = 0$.
+
+<strong>Surjectivity.</strong> This is where self-adjointness (rather than mere symmetry) is essential. We show that $\operatorname{ran}(T_z)$ is both dense and closed.
+
+<em>Density:</em> Suppose $y \perp \operatorname{ran}(T_z)$, i.e., $\langle T_z(x), y \rangle = 0$ for all $x \in \mathcal{D}(T)$. This means $\langle Tx, y \rangle = z \langle x, y \rangle$ for all $x \in \mathcal{D}(T)$. Since $T = T^*$ (self-adjointness), $y \in \mathcal{D}(T^*) = \mathcal{D}(T)$ and $T^* y = \bar{z} y$, i.e., $T_{\bar{z}}(y) = 0$. But $\operatorname{Im}(\bar{z}) = -\operatorname{Im}(z) \neq 0$, so by the norm estimate applied to $\bar{z}$, we get $y = 0$. Hence $\operatorname{ran}(T_z)$ is dense.
+
+<em>Closedness:</em> Let $(T_z(x_n))$ be a Cauchy sequence in $\mathcal{H}$. The norm estimate gives $\|x_n - x_m\| \leq |\operatorname{Im}(z)|^{-1} \|T_z(x_n) - T_z(x_m)\|$, so $(x_n)$ is also Cauchy, converging to some $x \in \mathcal{H}$. Since $T$ is closed, the limit $(x, \lim T_z(x_n) + zx)$ lies in the graph of $T$, so $x \in \mathcal{D}(T)$ and the range is closed.
+
+A dense, closed subspace of $\mathcal{H}$ is all of $\mathcal{H}$, so $T_z$ is surjective.
+
+<strong>Boundedness of the inverse.</strong> The bijective closed operator $T_z$ has bounded inverse by the closed graph theorem (Theorem 3). Alternatively, the norm estimate directly gives $\|T_z^{-1}\| \leq |\operatorname{Im}(z)|^{-1}$. $\square$
+</div>
+
+<p>
+This is the content of Reed and Simon [1, Thm VII.11]. For quantum field theory, this theorem ensures that the spectrum of any physical Hamiltonian (being self-adjoint) lies on the real line, consistent with the requirement that energy eigenvalues are real numbers.
+</p>
+
+<h2>6. Empty Residual Spectrum for Self-Adjoint Operators</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>residualSpectrum_empty_of_isSelfAdjoint</code>).</span>
+If $T$ is self-adjoint, then $\sigma_r(T) = \emptyset$.
+</div>
+
+<div class="thm-proof">
+Let $z \in \sigma_r(T)$. By definition, $z \notin \sigma_p(T)$ (so $T_z$ is injective) and $\operatorname{ran}(T_z)$ is not dense. Since $\sigma(T) \subseteq \mathbb{R}$ for self-adjoint $T$, we may assume $z \in \mathbb{R}$, so $\bar{z} = z$.
+
+If $\operatorname{ran}(T_z)$ is not dense, there exists a nonzero $y \in \mathcal{H}$ with $y \perp \operatorname{ran}(T_z)$. As in the surjectivity argument above, $\langle T_z(x), y \rangle = 0$ for all $x \in \mathcal{D}(T)$ implies $y \in \mathcal{D}(T)$ and $Ty = \bar{z}y = zy$. Thus $y$ is a nonzero eigenvector with eigenvalue $z$, so $z \in \sigma_p(T)$, contradicting $z \notin \sigma_p(T)$. $\square$
+</div>
+
+<p>
+This is a fundamental structural result: the spectrum of a self-adjoint operator decomposes as $\sigma(T) = \sigma_p(T) \cup \sigma_c(T)$, with no residual part. For the Yang–Mills Hamiltonian, this means every spectral value is either an eigenvalue (a bound state energy) or belongs to the continuous spectrum (a scattering state energy threshold). The mass gap asks whether $\sigma_c(H)$ begins at some $\Delta > 0$ above the ground state.
+</p>
+
+<h2>7. The First Resolvent Identity</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (First Resolvent Identity, <code>resolvent_identity</code>).</span>
+For $z, w \in \rho(T)$:
+$$R(z, T) - R(w, T) = (z - w) \, R(z, T) \, R(w, T).$$
+</div>
+
+<div class="thm-proof">
+Starting from the identities $T_z \circ R(z,T) = I$ and $T_w \circ R(w,T) = I$ on $\mathcal{H}$, write
+$$T_z = T_w - (z - w)I.$$
+Apply $R(z,T)$ from the left and $R(w,T)$ from the right to the identity $T_z \, R(w,T) = I - (z-w) R(w,T)$:
+$$R(w,T) = R(z,T) \, T_z \, R(w,T) = R(z,T)[I - (z-w)R(w,T)] \cdot [\text{correction}].$$
+More directly: for any $y \in \mathcal{H}$, let $u = R(w,T) y \in \mathcal{D}(T)$ and $v = R(z,T) y \in \mathcal{D}(T)$. Then
+$$T_z(v) = y = T_w(u) = T_z(u) + (z-w)u.$$
+Hence $T_z(v - u) = (z-w)u = (z-w) R(w,T) y$. Applying $R(z,T)$:
+$$v - u = (z - w) R(z,T) R(w,T) y,$$
+which gives $R(z,T) y - R(w,T) y = (z-w) R(z,T) R(w,T) y$. Since $y$ is arbitrary, the operator identity follows. $\square$
+</div>
+
+<p>
+The resolvent identity reveals that $z \mapsto R(z, T)$ is an operator-valued analytic function on $\rho(T)$ — the derivative is $R(z,T)^2$, obtained by dividing through by $(z - w)$ and taking $w \to z$. This analyticity is the foundation of the functional calculus for unbounded operators and is essential for defining the spectral measure via contour integrals.
+</p>
+
+<h2>8. Openness of the Resolvent Set</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>resolventSet_isOpen</code>).</span>
+The resolvent set $\rho(T)$ is open in $\mathbb{C}$ (equivalently, the spectrum $\sigma(T)$ is closed).
+</div>
+
+<div class="thm-proof">
+Fix $z_0 \in \rho(T)$ and let $R_0 = R(z_0, T)$. We show that every $w$ with $|w - z_0| < \|R_0\|^{-1}$ also belongs to $\rho(T)$.
+
+Write $T_w = T_{z_0} - (w - z_0)I$, so
+$$T_w \circ R_0 = T_{z_0} \circ R_0 - (w - z_0) R_0 = I - (w - z_0) R_0.$$
+
+Since $\|(w - z_0) R_0\| \leq |w - z_0| \, \|R_0\| < 1$, the Neumann series
+$$S = \sum_{n=0}^{\infty} [(w - z_0) R_0]^n$$
+converges in operator norm and satisfies $S \circ [I - (w - z_0) R_0] = I$. Therefore $R_0 \circ S$ is a bounded right inverse for $T_w$:
+$$T_w \circ (R_0 \circ S) = [T_w \circ R_0] \circ S = [I - (w-z_0)R_0] \circ S = I.$$
+A similar argument with the left Neumann series shows that $R_0 \circ S$ is also a left inverse (on $\operatorname{ran}(T_w)$), establishing bijectivity and boundedness of $T_w^{-1}$. Hence $w \in \rho(T)$, and the resolvent set contains an open ball of radius $\|R_0\|^{-1}$ around $z_0$. $\square$
+</div>
+
+<p>
+The Neumann series proof is classical (see Kato [2, Ch. V.3]) and yields the quantitative estimate
+$$\|R(w, T)\| \leq \frac{\|R_0\|}{1 - |w - z_0| \, \|R_0\|}$$
+for $|w - z_0| < \|R_0\|^{-1}$. This shows that the resolvent norm can blow up only as $w$ approaches the spectrum, and the rate of blow-up encodes the distance to $\sigma(T)$:
+$$\operatorname{dist}(z, \sigma(T)) \geq \|R(z, T)\|^{-1}.$$
+For self-adjoint operators, equality holds (this is the content of the spectral radius formula for resolvents), a fact crucial for the numerical computation of spectral gaps.
+</p>
+
+<h2>9. Connection to Yang–Mills and the Mass Gap</h2>
+
+<p>
+The Yang–Mills Hamiltonian $H$ is a self-adjoint operator on the physical Hilbert space $\mathcal{H}$ of gauge-invariant states. By the results formalized here:
+</p>
+
+<ul>
+<li>$\sigma(H) \subseteq \mathbb{R}$ — energy levels are real (Theorem 5).</li>
+<li>$\sigma_r(H) = \emptyset$ — every spectral value is an eigenvalue or a continuous spectrum point (Theorem 6).</li>
+<li>$\sigma(H)$ is closed — the set of energy levels is a closed subset of $\mathbb{R}$ (Theorem 8).</li>
+<li>$R(z, H) = (H - zI)^{-1}$ exists and is analytic on $\mathbb{C} \setminus \sigma(H)$ — the resolvent is the analytic tool for probing the spectrum (Theorems 7–8).</li>
+</ul>
+
+<p>
+The mass gap conjecture asserts that $0$ is an isolated point of $\sigma(H)$ (the vacuum energy), and the next spectral value occurs at some $\Delta > 0$:
+$$\sigma(H) = \{0\} \cup [\Delta, \infty), \qquad \Delta > 0.$$
+Equivalently, $R(z, H)$ extends analytically through the interval $(0, \Delta)$, or the resolvent norm $\|R(z,H)\|$ remains bounded for $z$ in a neighborhood of $(0, \Delta)$. The norm estimate from Theorem 4 controls $\|R(z,H)\|$ for $z$ off the real axis:
+$$\|R(z, H)\| \leq |\operatorname{Im}(z)|^{-1},$$
+and the Neumann series (Theorem 8) shows how resolvent bounds propagate locally. The spectral measure and projection-valued measure infrastructure — which this module feeds into — will turn these resolvent estimates into statements about the spectral projections $E([0, \epsilon])$ and $E([\Delta - \epsilon, \Delta + \epsilon])$ that directly encode the mass gap.
+</p>
+
+<h2>10. Formalization Status</h2>
+
+<p>
+This module is <strong>fully proved</strong> with zero open sorry declarations. Three theorems that were previously marked as open have been completed:
+</p>
+
+<ul>
+<li><code>closed_bijective_boundedInverse</code> (hard) — proved via the closed graph theorem applied to the inverse of the closed bijective operator.</li>
+<li><code>spectrum_eq_union</code> (medium) — proved by case analysis on injectivity and density of range, using excluded middle.</li>
+<li><code>resolventSet_isOpen</code> (medium) — proved via the Neumann series convergence argument.</li>
+</ul>
+
+<p>
+All three results are guarded by <code>assert_no_sorry</code> regression checks, ensuring that future modifications cannot introduce unproved dependencies. This makes the spectrum module one of the <em>debt-free critical-path</em> modules in PhysProof: the spectral measure, projection-valued measure bridge, and ultimately the formal statement of the mass gap all depend on it, and they inherit no unproved obligations.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1972. <a href="https://doi.org/10.1016/B978-0-12-585001-8.X5001-6">doi:10.1016/B978-0-12-585001-8.X5001-6</a></li>
+<li>T. Kato, <em>Perturbation Theory for Linear Operators</em>, 2nd ed., Springer, 1976. <a href="https://doi.org/10.1007/978-3-642-66282-9">doi:10.1007/978-3-642-66282-9</a></li>
+<li>K. Schmüdgen, <em>Unbounded Self-adjoint Operators on Hilbert Space</em>, Springer, 2012. <a href="https://doi.org/10.1007/978-94-007-4753-1">doi:10.1007/978-94-007-4753-1</a></li>
+<li>J. B. Conway, <em>A Course in Functional Analysis</em>, 2nd ed., Springer, 1990. <a href="https://doi.org/10.1007/978-1-4757-4383-8">doi:10.1007/978-1-4757-4383-8</a></li>
+<li>N. Dunford and J. T. Schwartz, <em>Linear Operators, Part II: Spectral Theory</em>, Wiley-Interscience, 1963.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

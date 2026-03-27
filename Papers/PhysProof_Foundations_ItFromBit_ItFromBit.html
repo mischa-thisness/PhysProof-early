@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>It from Bit — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>It from Bit: Wheeler's Thesis as a Formal Theorem</h2>
+
+<p>
+In 1990, John Archibald Wheeler proposed one of the most provocative theses in the philosophy of physics: that every element of physical reality — every particle, every field, every fragment of spacetime — derives its existence from information, from binary answers to yes-or-no questions [1]. Wheeler called this the <em>It from Bit</em> doctrine. Under this view, physics is not merely <em>described</em> by information; physics <em>is</em> information. The universe, at its most fundamental level, is a computation.
+</p>
+
+<p>
+This paper presents the formalization, in the Lean 4 proof assistant, of Wheeler's thesis as a literal theorem within a finite toy model of spectral physics. The theorem <code>it_from_bit</code> establishes the following: a finite energy spectrum possesses a spectral gap — a physical property, an <em>it</em> — if and only if a concrete 95-instruction Brainfuck program, given a unary encoding of the spectrum on its tape, halts with output <code>[1]</code> — a binary computation, a <em>bit</em>. The proof is complete: no axioms are assumed beyond those of Lean's type theory and Mathlib's library, no steps are deferred via <code>sorry</code>, and the entire verification chain from interpreter semantics through program correctness to the capstone equivalence has been machine-checked.
+</p>
+
+<p>
+The result is, of course, a toy model. A finite list of natural numbers is not the Hamiltonian of a quantum field theory. But the architecture is not arbitrary. The property being decided — whether the ground state is separated from the first excited state by a nontrivial gap — is precisely the finite analogue of the Yang–Mills mass gap, the subject of a Clay Millennium Prize Problem [2]. And the tension with undecidability is real: Cubitt, Perez-Garcia, and Wolf proved in 2015 that the spectral gap problem for infinite lattice Hamiltonians is undecidable [3]. Our theorem lives exactly at the boundary where decidability still holds, and it demonstrates that within this boundary, Wheeler's metaphysical thesis can be rendered as mathematics.
+</p>
+
+<p>
+The layered irony of the construction deserves emphasis. We have built, from the bottom up: (i) a verified interpreter for Brainfuck, the simplest known Turing-complete programming language; (ii) a concrete Brainfuck program that reads an encoded spectrum and outputs <code>1</code> or <code>0</code>; (iii) a proof that this program faithfully computes a boolean predicate <code>hasGap</code>; and (iv) a proof that this boolean predicate is logically equivalent to a propositional statement about spectral gaps. The capstone theorem composes layers (iii) and (iv) into a single biconditional. The grand thesis about the informational substrate of reality is, in this model, a theorem about a tape machine.
+</p>
+
+<h2>1. The Propositional Spectral Gap</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Finite Spectrum).</span>
+A <em>finite spectrum</em> is a finite list $\operatorname{spec} : \operatorname{List}(\mathbb{N})$ of natural numbers representing energy levels. Energy $0$ represents the ground state.
+</div>
+
+<p>
+The boolean decision procedure <code>hasGap</code>, defined in an earlier module of the PhysProof library, operates on such lists. It checks three conditions: (a) the ground state $0$ is present in the spectrum; (b) there exist positive energy levels; and (c) the minimum positive energy level is strictly greater than $1$. The conjunction of these conditions ensures a nontrivial gap between the ground state and the first excitation.
+</p>
+
+<p>
+To connect this computational procedure to mathematical reasoning, we require a propositional reformulation — a statement in $\operatorname{Prop}$ rather than $\operatorname{Bool}$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Propositional Spectral Gap).</span>
+A finite spectrum $\operatorname{spec}$ has a <em>spectral gap of width</em> $\Delta$ if the following four conditions hold simultaneously:
+$$
+\operatorname{FiniteSpectrumHasGap}(\operatorname{spec}, \Delta) \;\stackrel{\text{def}}{\iff}\;
+\begin{cases}
+0 \in \operatorname{spec}, \\
+\Delta \geq 2, \\
+\forall\, e \in \operatorname{spec},\; e = 0 \;\lor\; \Delta \leq e, \\
+\exists\, e \in \operatorname{spec},\; \Delta \leq e.
+\end{cases}
+$$
+</div>
+
+<p>
+The requirement $\Delta \geq 2$ is not a mere convention; it ensures <em>nontriviality</em>. A gap of width $1$ would mean the first excited state sits at energy $1$, immediately adjacent to the ground state — no energy levels are missing. Requiring $\Delta \geq 2$ guarantees at least one missing level between the ground state and the first excitation, matching the boolean predicate's check that the minimum positive element exceeds $1$. The third condition states that every energy level is either the ground state or lies above the gap. The fourth ensures the spectrum is not trivially gapped by being empty above zero.
+</p>
+
+<p>
+We say $\operatorname{spec}$ <em>has a spectral gap</em> (without specifying width) if there exists $\Delta$ such that $\operatorname{FiniteSpectrumHasGap}(\operatorname{spec}, \Delta)$ holds.
+</p>
+
+<h2>2. Technical Lemmas on Fold-Minima</h2>
+
+<p>
+The bridge between the boolean and propositional formulations requires careful reasoning about the minimum of a list computed via left fold. If $x_0$ is an initial accumulator and $[x_1, \ldots, x_n]$ is a list, define
+$$
+m \;=\; \operatorname{foldl}(\min, x_0, [x_1, \ldots, x_n]) \;=\; \min(x_0, x_1, \ldots, x_n).
+$$
+We require four properties of this operation.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Fold-minimum bounded by initial value).</span>
+For any $x \in \mathbb{N}$ and list $\operatorname{xs}$,
+$$\operatorname{foldl}(\min, x, \operatorname{xs}) \leq x.$$
+</div>
+
+<div class="thm-proof">
+By induction on $\operatorname{xs}$. The base case is immediate ($x \leq x$). For the inductive step with head $y$ and tail $\operatorname{ys}$, we have $\operatorname{foldl}(\min, x, y :: \operatorname{ys}) = \operatorname{foldl}(\min, \min(x, y), \operatorname{ys})$. By the induction hypothesis applied with initial value $\min(x, y)$, this is $\leq \min(x, y) \leq x$.
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Fold-minimum bounded by any element).</span>
+For any $x \in \mathbb{N}$, list $\operatorname{xs}$, and $y \in \operatorname{xs}$,
+$$\operatorname{foldl}(\min, x, \operatorname{xs}) \leq y.$$
+</div>
+
+<div class="thm-proof">
+By induction on $\operatorname{xs}$. If $y$ is the head, then $\operatorname{foldl}(\min, x, y :: \operatorname{ys}) = \operatorname{foldl}(\min, \min(x,y), \operatorname{ys}) \leq \min(x,y) \leq y$ by Lemma 1. If $y$ is in the tail, apply the induction hypothesis.
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Fold-minimum is attained).</span>
+For any $x \in \mathbb{N}$ and list $\operatorname{xs}$,
+$$\operatorname{foldl}(\min, x, \operatorname{xs}) = x \quad\lor\quad \operatorname{foldl}(\min, x, \operatorname{xs}) \in \operatorname{xs}.$$
+</div>
+
+<div class="thm-proof">
+By induction on $\operatorname{xs}$. The base case is trivially the left disjunct. For the inductive step with head $y$ and tail $\operatorname{ys}$, we apply the induction hypothesis to $\operatorname{foldl}(\min, \min(x,y), \operatorname{ys})$. If the result equals $\min(x,y)$, we split on whether $\min(x,y) = x$ (left disjunct) or $\min(x,y) = y$ (right disjunct, since $y$ is in the list). If the result is a member of $\operatorname{ys}$, it is a member of $y :: \operatorname{ys}$.
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Lower bound on fold-minimum).</span>
+If $\ell \leq x$ and $\ell \leq y$ for all $y \in \operatorname{xs}$, then
+$$\ell \leq \operatorname{foldl}(\min, x, \operatorname{xs}).$$
+</div>
+
+<div class="thm-proof">
+By Lemma 3, the fold-minimum is either $x$ (in which case $\ell \leq x$ by hypothesis) or some element of $\operatorname{xs}$ (in which case $\ell$ is bounded below by the universal hypothesis on list membership).
+</div>
+
+<p>
+These four lemmas are elementary, but they form the technical backbone of the equivalence proof. The boolean predicate <code>hasGap</code> computes the minimum of the positive part of the spectrum via <code>foldl</code> and compares the result to $1$. Converting this comparison into the universally and existentially quantified statements of $\operatorname{FiniteSpectrumHasGap}$ requires precisely these properties.
+</p>
+
+<h2>3. The Bool–Prop Equivalence</h2>
+
+<p>
+The central technical result of this module is the equivalence between the computable boolean predicate and the logical proposition about spectral gaps. To state it precisely, we first describe the extraction lemma that decomposes a true value of <code>hasGap</code>.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Gap extraction).</span>
+If $\operatorname{hasGap}(\operatorname{spec}) = \operatorname{true}$, then there exist $p$ and $\operatorname{ps}$ such that:
+<ol style="margin-top:0.3em;">
+<li>$0 \in \operatorname{spec}$,</li>
+<li>$\operatorname{spec}.\operatorname{filter}(\cdot > 0) = p :: \operatorname{ps}$, and</li>
+<li>$\operatorname{foldl}(\min, p, \operatorname{ps}) > 1$.</li>
+</ol>
+</div>
+
+<div class="thm-proof">
+The predicate <code>hasGap</code> is defined as a conjunction of boolean tests: membership of $0$, non-emptiness of the positive filter, and the minimum-exceeds-one check. When the conjunction evaluates to <code>true</code>, each conjunct is <code>true</code>, and a case split on the filtered list (which must be non-empty by the second conjunct) yields the required witnesses $p$ and $\operatorname{ps}$.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Bool–Prop equivalence).</span>
+For any finite spectrum $\operatorname{spec}$,
+$$\operatorname{hasGap}(\operatorname{spec}) = \operatorname{true} \;\iff\; \exists\, \Delta,\; \operatorname{FiniteSpectrumHasGap}(\operatorname{spec}, \Delta).$$
+</div>
+
+<div class="thm-proof">
+<p>
+<strong>Forward direction.</strong> Assume $\operatorname{hasGap}(\operatorname{spec}) = \operatorname{true}$. By the extraction lemma, we obtain $p, \operatorname{ps}$ with $0 \in \operatorname{spec}$, $\operatorname{spec}.\operatorname{filter}(\cdot > 0) = p :: \operatorname{ps}$, and $m := \operatorname{foldl}(\min, p, \operatorname{ps}) > 1$. Set $\Delta := m$. We verify the four conditions of $\operatorname{FiniteSpectrumHasGap}$:
+</p>
+<ol>
+<li>$0 \in \operatorname{spec}$: given.</li>
+<li>$\Delta \geq 2$: since $m > 1$, we have $m \geq 2$.</li>
+<li>For all $e \in \operatorname{spec}$, either $e = 0$ or $\Delta \leq e$: if $e > 0$, then $e$ is in the filtered list $p :: \operatorname{ps}$, so by Lemma 2, $m = \operatorname{foldl}(\min, p, \operatorname{ps}) \leq e$, i.e., $\Delta \leq e$.</li>
+<li>There exists $e \in \operatorname{spec}$ with $\Delta \leq e$: by Lemma 3, $m$ is either $p$ or some element of $\operatorname{ps}$. In either case, this element is in the filtered list and hence in $\operatorname{spec}$, and satisfies $m \leq e$ (in fact $m = e$), so $\Delta \leq e$.</li>
+</ol>
+<p>
+<strong>Reverse direction.</strong> Assume there exists $\Delta \geq 2$ with $0 \in \operatorname{spec}$, every element of $\operatorname{spec}$ is either $0$ or $\geq \Delta$, and some $e_0 \in \operatorname{spec}$ satisfies $\Delta \leq e_0$. We must show $\operatorname{hasGap}(\operatorname{spec}) = \operatorname{true}$, which requires: (a) $0 \in \operatorname{spec}$ — given; (b) the positive filter is non-empty — since $e_0 \geq \Delta \geq 2 > 0$, $e_0$ passes the filter; (c) the fold-minimum of the positive filter exceeds $1$. For (c), every element of the positive filter satisfies $e \geq \Delta \geq 2 > 1$ (since if $e > 0$ and $e \in \operatorname{spec}$, then $e \geq \Delta \geq 2$). By Lemma 4 with lower bound $2$, the fold-minimum is $\geq 2 > 1$.
+</p>
+</div>
+
+<p>
+This theorem is proved in Lean without any use of <code>sorry</code> and passes the <code>assert_no_sorry</code> check. It is the first of the two components that feed into the capstone.
+</p>
+
+<h2>4. The Capstone: It from Bit</h2>
+
+<p>
+The second component is the Brainfuck correctness theorem, proved in the <code>GapCorrectness</code> module. It states that a concrete 95-instruction Brainfuck program, denoted $\operatorname{gapDetectorUnary}$, when executed on a tape containing a unary encoding of a finite spectrum, produces output $[1]$ if and only if $\operatorname{hasGap}(\operatorname{spec}) = \operatorname{true}$. The proof proceeds through a verified interpreter, fuel monotonicity lemmas, and a direct-function agreement argument establishing that the Brainfuck program computes the same function as the mathematical predicate.
+</p>
+
+<p>
+With both components in hand, the capstone is a simple composition.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (It from Bit).</span>
+For any finite spectrum $\operatorname{spec}$,
+$$\bigl(\exists\, \Delta,\; \operatorname{FiniteSpectrumHasGap}(\operatorname{spec}, \Delta)\bigr)
+\;\iff\;
+\operatorname{bfRun}(\operatorname{gapDetectorUnary},\; \operatorname{encode}(\operatorname{spec})) = [1].$$
+A physical property of the spectrum (the existence of a spectral gap) holds if and only if a Brainfuck program outputs the single byte $1$.
+</div>
+
+<div class="thm-proof">
+By composition. The Bool–Prop equivalence (Theorem 1) gives
+$$\bigl(\exists\, \Delta,\; \operatorname{FiniteSpectrumHasGap}(\operatorname{spec}, \Delta)\bigr) \;\iff\; \operatorname{hasGap}(\operatorname{spec}) = \operatorname{true}.$$
+The Brainfuck correctness theorem (<code>gapDetectorUnary_correct</code>) gives
+$$\operatorname{hasGap}(\operatorname{spec}) = \operatorname{true} \;\iff\; \operatorname{bfRun}(\operatorname{gapDetectorUnary},\; \operatorname{encode}(\operatorname{spec})) = [1].$$
+Chaining these two biconditionals yields the result.
+</div>
+
+<p>
+The proof is entirely machine-checked. Both the Bool–Prop equivalence and the Brainfuck correctness chain (including fuel monotonicity and direct-function agreement) are verified without <code>sorry</code>. The <code>assert_no_sorry</code> directive at the end of the Lean file confirms the integrity of the entire chain.
+</p>
+
+<h2>5. Interpretation and Limits</h2>
+
+<p>
+The theorem <code>it_from_bit</code> makes Wheeler's thesis precise within a carefully delimited scope. Several aspects deserve comment.
+</p>
+
+<p>
+<strong>The finite model.</strong> Our spectra are finite lists of natural numbers, not the continuous spectra of unbounded self-adjoint operators on infinite-dimensional Hilbert spaces. The spectral gap question for quantum field theories — in particular, the Yang–Mills mass gap problem [2] — concerns the latter. The PhysProof library's <code>ItFromBitBridge</code> module connects the two: if Yang–Mills has a mass gap, then for any finite approximation to its spectrum, the Brainfuck gap detector outputs $1$. This conditional bridges the toy model to the Millennium Prize Problem, but the bridge is one-directional and does not resolve the infinite case.
+</p>
+
+<p>
+<strong>The undecidability boundary.</strong> Cubitt, Perez-Garcia, and Wolf [3] proved that for infinite two-dimensional lattice Hamiltonians, the spectral gap problem is undecidable: there is no algorithm that, given a description of the local interaction, determines whether the Hamiltonian is gapped in the thermodynamic limit. Their result is the deepest obstruction to a universal "It from Bit" theorem. In our finite setting, the problem is trivially decidable — one can enumerate the spectrum and check. The formal theorem lives precisely at the edge where decidability holds. Crossing that edge requires not just larger spectra but a fundamentally different relationship between physics and computation.
+</p>
+
+<p>
+<strong>Why Brainfuck?</strong> The choice of Brainfuck as the computational substrate is deliberate and serves multiple purposes. First, it is the simplest known Turing-complete language, with only eight instructions operating on a tape of bytes. This minimality makes the interpreter easy to verify — the entire semantics can be formalized in a few hundred lines of Lean. Second, the tape-of-bytes model provides a natural encoding for finite spectra via unary representation. Third, and most importantly, the aesthetic of the construction demands it: if the thesis is that physical reality reduces to <em>bits</em>, the computation should be as close to raw bit manipulation as possible. A Brainfuck program reading a tape is about as bare-metal as computation gets.
+</p>
+
+<p>
+<strong>Constructivity.</strong> The proof is constructive in the sense that all components compute. The Brainfuck interpreter produces actual output; the <code>hasGap</code> predicate is a decidable boolean function; the equivalence between <code>Bool</code> and <code>Prop</code> is proved by explicit case analysis. There is no appeal to classical axioms beyond what Lean's kernel provides. In particular, the forward direction of the Bool–Prop equivalence is witnessed by a concrete $\Delta$ — the fold-minimum of the positive part of the spectrum — rather than asserted by contradiction.
+</p>
+
+<h2>6. The Architecture in Context</h2>
+
+<p>
+The "It from Bit" module sits at the base of the PhysProof library's vertical architecture, which aims to formalize physics from first principles toward the Yang–Mills existence and mass gap problem. The layers, from bottom to top, are:
+</p>
+
+<p>
+<strong>Layer 0 (Computation):</strong> A verified Brainfuck interpreter with fuel-bounded execution semantics, tape operations, and loop detection. This is pure computer science — no physics.
+</p>
+
+<p>
+<strong>Layer 1 (Program):</strong> A concrete Brainfuck program (<code>gapDetectorUnary</code>, 95 instructions) that implements the gap decision procedure. The program reads a unary-encoded spectrum from the tape, computes whether a nontrivial gap exists, and writes the result.
+</p>
+
+<p>
+<strong>Layer 2 (Correctness):</strong> The theorem <code>gapDetectorUnary_correct</code>, establishing that the Brainfuck program faithfully computes <code>hasGap</code>. This is the most technically demanding component, requiring fuel monotonicity arguments and agreement proofs between the program's behavior and the mathematical function.
+</p>
+
+<p>
+<strong>Layer 3 (Bridge):</strong> The Bool–Prop equivalence (<code>hasGap_iff_finiteSpectrumHasGap</code>) and the capstone composition (<code>it_from_bit</code>). This is the present module.
+</p>
+
+<p>
+<strong>Layer 4 (Physics):</strong> The connection to Yang–Mills via finite approximation (the <code>ItFromBitBridge</code> module), and upward into spectral theory, operator algebras, and gauge theory.
+</p>
+
+<p>
+The entire chain from Layer 0 through Layer 3 is sorry-free. Layer 4 contains open formalizations corresponding to genuinely open mathematical problems.
+</p>
+
+<h2>7. Philosophical Remarks</h2>
+
+<p>
+Wheeler's original "It from Bit" thesis was a philosophical program, not a mathematical claim. He envisioned a <em>participatory universe</em> in which the act of observation — of asking yes-or-no questions — brings physical reality into being. Our formalization captures only the <em>structural</em> content of this thesis: that a physical property (the spectral gap) is informationally equivalent to a computational output (a bit). We do not formalize the participatory or observer-dependent aspects of Wheeler's vision.
+</p>
+
+<p>
+Nevertheless, the formalization has a sharpness that the philosophical thesis lacks. Wheeler's claim is universally quantified — <em>every</em> physical property derives from bits. Our theorem is existentially witnessed — <em>this</em> physical property, for <em>this</em> class of systems, is equivalent to <em>this</em> computation. The gap between "every" and "this" is precisely the space in which the undecidability result of Cubitt, Perez-Garcia, and Wolf operates. The universal version of "It from Bit" is not merely unproved; for infinite systems, it is provably false. The spectral gap is not always decidable, and when it is not, no finite computation — no "bit" — can determine the "it."
+</p>
+
+<p>
+This makes the finite theorem both a validation and a refutation of Wheeler's program. Within the decidable fragment, the thesis is a theorem. Beyond it, the thesis fails. The boundary between the two is itself a deep fact about the relationship between physics and computation.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>J. A. Wheeler, "Information, Physics, Quantum: The Search for Links," <em>Proceedings of the 3rd International Symposium on Foundations of Quantum Mechanics</em>, pp. 354–368, 1990. <a href="https://philpapers.org/rec/WHEIFB">philpapers.org/rec/WHEIFB</a></li>
+<li>A. Jaffe and E. Witten, "Quantum Yang–Mills Theory," Clay Mathematics Institute Millennium Prize Problems, 2000. <a href="https://www.claymath.org/millennium/yang-mills-the-maths-gap/">claymath.org</a></li>
+<li>T. S. Cubitt, D. Perez-Garcia, and M. M. Wolf, "Undecidability of the Spectral Gap," <em>Nature</em> 528, pp. 207–211, 2015. <a href="https://arxiv.org/abs/1502.04573">arXiv:1502.04573</a></li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

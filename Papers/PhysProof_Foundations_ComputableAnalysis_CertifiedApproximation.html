@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certified Approximation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Certified Approximation: The Formal Currency of Computable Physics</h2>
+
+<p>
+Every prediction that physics makes about the natural world ultimately reduces to a number—an expectation value, a cross-section, an energy level. Yet the real numbers underlying these predictions are, in general, not computable objects: one cannot write down the decimal expansion of $\langle \psi | H | \psi \rangle$ in finite time. What a computer <em>can</em> produce is a rational approximation $a \in \mathbb{Q}$ together with a guarantee that $|a - v| \leq r$ for some known error radius $r \in \mathbb{Q}$. This is the epistemological situation of every laboratory measurement: an instrument reading (rational, finite precision) that approximates an underlying physical quantity (real, possibly irrational) to within some certified uncertainty.
+</p>
+
+<p>
+The <code>CertifiedApprox</code> structure in PhysProof formalizes this idea with full logical rigor. It packages three computable data—a rational value, a rational error radius, and a proof that the radius is non-negative—together with a fourth, computationally erased component: a machine-checked proof that the approximation lies within the stated radius of the true value. This is the formal counterpart of a physicist's error bar, except that the error bound is not merely estimated or hoped for—it is <em>proved</em> as a theorem in dependent type theory. The structure belongs to the tradition of <em>validated numerics</em>, in which every floating-point computation carries a rigorous enclosure of the true result. Here, however, the enclosures are not maintained by interval arithmetic libraries with their attendant rounding-mode subtleties, but by the Lean 4 kernel itself.
+</p>
+
+<p>
+The physical motivation is immediate. In quantum mechanics, a measurement of observable $A$ on state $|\psi\rangle$ yields an expectation value $\langle \psi | A | \psi \rangle \in \mathbb{R}$. No apparatus computes this real number exactly; instead, one obtains a rational reading $a$ with instrumental uncertainty $r$, and the claim $|a - \langle \psi | A | \psi \rangle| \leq r$ is precisely what <code>CertifiedApprox</code> encodes. When PhysProof eventually predicts a spectral gap $\Delta > 0$ for a Yang–Mills theory, that prediction will be a <code>CertifiedApprox</code>: a rational lower bound on $\Delta$ together with a proof, checked by the Lean kernel, that the bound is valid. This module builds the arithmetic of such certificates—addition, negation, subtraction, scalar multiplication, and general multiplication—each propagating error bounds through the standard estimates of validated numerics.
+</p>
+
+<h2>1. The Certified Approximation Structure</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Certified Approximation).</span>
+Let $v \in \mathbb{R}$ be a (possibly noncomputable) real number. A <em>certified approximation</em> of $v$ is a triple $(a, r, \pi)$ where:
+<ul>
+  <li>$a \in \mathbb{Q}$ is the <em>rational approximation</em> (the computable output),</li>
+  <li>$r \in \mathbb{Q}$ with $r \geq 0$ is the <em>error radius</em>,</li>
+  <li>$\pi$ is a proof that $|v - a| \leq r$.</li>
+</ul>
+We write $\operatorname{CertifiedApprox}(v)$ for the type of all such triples.
+</div>
+
+<p>
+In the Lean formalization, this is realized as a structure parameterized by <code>true_value : ℝ</code>:
+</p>
+
+$$
+\operatorname{CertifiedApprox}(v) \;=\; \bigl\{\, (a, r) \in \mathbb{Q} \times \mathbb{Q}_{\geq 0} \;\big|\; |v - a| \leq r \,\bigr\}.
+$$
+
+<p>
+The proof component $\pi$ is a term of type <code>|true_value - (value : ℝ)| ≤ (radius : ℝ)</code>, which lives in <code>Prop</code> and is therefore erased at runtime by Lean's compilation pipeline. The extracted program manipulates only the rational pair $(a, r)$; the proof obligation exists purely at type-checking time. This is the Curry–Howard manifestation of the metrological principle that a measurement result consists of a value and an uncertainty: the value and uncertainty are data; the claim that they are correct is a logical assertion.
+</p>
+
+<p>
+As a concrete example referenced in the source: if $v = 2\pi$ (the Bekenstein bound $2\pi R E$ at $R = E = 1$), then the certified approximation with $a = 62832/10000 = 6.2832$ and $r = 1/10000$ asserts that $|2\pi - 6.2832| \leq 0.0001$—a statement that can be verified by the kernel.
+</p>
+
+<h2>2. Error Propagation: Arithmetic of Certificates</h2>
+
+<p>
+The utility of certified approximations rests on the ability to combine them: if we have certificates for $a \approx v_1$ and $b \approx v_2$, we should be able to derive a certificate for $a + b \approx v_1 + v_2$, and similarly for other arithmetic operations. Each operation must propagate the error radius correctly. The estimates below are classical; the contribution of the formalization is that each is machine-checked.
+</p>
+
+<h3>2.1 Addition</h3>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Error Propagation for Addition).</span>
+Let $(a_1, r_1) \in \operatorname{CertifiedApprox}(v_1)$ and $(a_2, r_2) \in \operatorname{CertifiedApprox}(v_2)$. Then
+$$
+(a_1 + a_2,\; r_1 + r_2) \;\in\; \operatorname{CertifiedApprox}(v_1 + v_2).
+$$
+</div>
+
+<div class="thm-proof">
+We must show $|(v_1 + v_2) - (a_1 + a_2)| \leq r_1 + r_2$. Rewriting the left side:
+$$
+|(v_1 + v_2) - (a_1 + a_2)| = |(v_1 - a_1) + (v_2 - a_2)| \leq |v_1 - a_1| + |v_2 - a_2| \leq r_1 + r_2,
+$$
+where the first inequality is the triangle inequality and the second uses the hypotheses $|v_i - a_i| \leq r_i$.
+</div>
+
+<p>
+In the Lean proof, <code>ring_nf</code> handles the algebraic rewriting, <code>abs_add_le</code> provides the triangle inequality, and <code>add_le_add</code> combines the two bounds. The non-negativity of $r_1 + r_2$ follows from <code>add_nonneg</code>.
+</p>
+
+<h3>2.2 Negation and Subtraction</h3>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Error Propagation for Negation).</span>
+Let $(a, r) \in \operatorname{CertifiedApprox}(v)$. Then $(-a, r) \in \operatorname{CertifiedApprox}(-v)$.
+</div>
+
+<div class="thm-proof">
+We have $|{-v} - ({-a})| = |{-(v - a)}| = |v - a| \leq r$.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Subtraction).</span>
+Subtraction of certified approximations is defined by $x - y := x + (-y)$, exploiting the identity $v_1 - v_2 = v_1 + (-v_2)$. The resulting radius is $r_1 + r_2$, as for addition.
+</div>
+
+<p>
+The Lean implementation of <code>CertifiedApprox.sub</code> delegates to <code>add</code> and <code>neg</code> via the rewrite <code>sub_eq_add_neg</code>. This is a minor but pleasant illustration of the DRY principle in formalized mathematics: once addition and negation are certified, subtraction requires no new error analysis.
+</p>
+
+<h3>2.3 Scalar Multiplication</h3>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Error Propagation for Rational Scalar Multiplication).</span>
+Let $(a, r) \in \operatorname{CertifiedApprox}(v)$ and let $q \in \mathbb{Q}$. Then
+$$
+(qa,\; |q| \cdot r) \;\in\; \operatorname{CertifiedApprox}(v \cdot q).
+$$
+</div>
+
+<div class="thm-proof">
+We compute:
+$$
+|v \cdot q - a \cdot q| = |(v - a) \cdot q| = |v - a| \cdot |q| \leq r \cdot |q| = |q| \cdot r.
+$$
+The key steps are the multiplicativity of absolute value ($|xy| = |x||y|$) and the monotonicity $|v - a| \leq r \implies |q| \cdot |v - a| \leq |q| \cdot r$, valid since $|q| \geq 0$.
+</div>
+
+<p>
+In the Lean proof, the factoring is done by <code>ring</code>, the multiplicativity by <code>abs_mul</code>, and the monotonicity by <code>mul_le_mul_of_nonneg_left</code>. A <code>mul_comm</code> aligns the factors into the order $|q| \cdot r$ expected by the goal.
+</p>
+
+<h3>2.4 General Multiplication</h3>
+
+<p>
+Multiplication of two certified approximations is more delicate than addition, because the product $v_1 v_2$ involves cross-terms. The standard technique from validated numerics requires <em>auxiliary bounds</em> on the magnitudes of the operands.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Error Propagation for Multiplication).</span>
+Let $(a_1, r_1) \in \operatorname{CertifiedApprox}(v_1)$ and $(a_2, r_2) \in \operatorname{CertifiedApprox}(v_2)$. Suppose $A, B \in \mathbb{Q}$ satisfy $|v_1| \leq A$ and $|v_2| \leq B$. Then
+$$
+(a_1 a_2,\; A \cdot r_2 + B \cdot r_1 + r_1 \cdot r_2) \;\in\; \operatorname{CertifiedApprox}(v_1 \cdot v_2).
+$$
+</div>
+
+<div class="thm-proof">
+The proof proceeds by the standard decomposition. Write:
+$$
+v_1 v_2 - a_1 a_2 = v_1(v_2 - a_2) + a_2(v_1 - a_1).
+$$
+Taking absolute values and applying the triangle inequality:
+$$
+|v_1 v_2 - a_1 a_2| \leq |v_1| \cdot |v_2 - a_2| + |a_2| \cdot |v_1 - a_1|.
+$$
+Now $|v_1| \leq A$ and $|v_2 - a_2| \leq r_2$ give the first term bounded by $A \cdot r_2$. For the second term, we need a bound on $|a_2|$. From $|v_2 - a_2| \leq r_2$ and $|v_2| \leq B$, the reverse triangle inequality gives
+$$
+|a_2| \leq |v_2| + |v_2 - a_2| \leq B + r_2.
+$$
+Therefore $|a_2| \cdot |v_1 - a_1| \leq (B + r_2) \cdot r_1 = B \cdot r_1 + r_2 \cdot r_1$. Combining:
+$$
+|v_1 v_2 - a_1 a_2| \leq A \cdot r_2 + B \cdot r_1 + r_1 \cdot r_2. \qquad \square
+$$
+</div>
+
+<p>
+Several points deserve comment. First, the auxiliary bounds $A \geq |v_1|$ and $B \geq |v_2|$ are passed explicitly as arguments to <code>CertifiedApprox.mul</code>. In practice, these are often easy to obtain: if one already has a certified approximation $(a_i, r_i)$ for $v_i$, then $|v_i| \leq |a_i| + r_i$ provides a computable bound. The formalization separates the provision of these bounds from the multiplication itself, maintaining composability.
+</p>
+
+<p>
+Second, the error bound $A r_2 + B r_1 + r_1 r_2$ is not the tightest possible—one could use $|a_1| r_2 + |a_2| r_1$ if those are smaller than $A r_2 + B r_1$—but it has the virtue of depending only on the pre-declared bounds and radii, making it stable under composition. The cross-term $r_1 r_2$ is second-order and typically negligible when both radii are small.
+</p>
+
+<p>
+Third, the Lean proof of non-negativity of the radius requires showing $A \geq 0$ and $B \geq 0$, which follow from $|v_i| \leq A$ (resp. $B$) and $|v_i| \geq 0$. This is a minor but necessary bookkeeping step.
+</p>
+
+<h2>3. Certifying Positivity</h2>
+
+<p>
+A central application of certified approximations is <em>sign determination</em>: given a certified approximation of a quantity $v$, can we conclude that $v > 0$? This is the mechanism by which PhysProof will eventually certify the existence of a mass gap—by producing a rational lower bound on the spectral gap together with a proof that this lower bound is strictly positive.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Certifies Positive).</span>
+A certified approximation $(a, r)$ of $v$ <em>certifies positive</em> if $a > r$, i.e., if the rational approximation exceeds the error radius. We write $\operatorname{certifiesPositive}(a, r)$ for this predicate.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Positivity from Certificate).</span>
+If $(a, r) \in \operatorname{CertifiedApprox}(v)$ certifies positive (i.e., $a > r$), then $v > 0$.
+</div>
+
+<div class="thm-proof">
+From $|v - a| \leq r$ we deduce $v \geq a - r$. Since $a > r$, we have $a - r > 0$, hence $v > 0$.
+</div>
+
+<p>
+This is the formal manifestation of a simple but powerful principle: if the measured value exceeds the error bar, the true quantity is strictly positive. In the context of the Yang–Mills mass gap, this means that if we can compute $\Delta_{\text{approx}} \in \mathbb{Q}$ with $|\Delta_{\text{approx}} - \Delta| \leq r$ and $\Delta_{\text{approx}} > r$, then $\Delta > 0$—the mass gap exists. The entire PhysProof pipeline is designed so that this final inference is a single application of <code>positive_of_certifiesPositive</code>.
+</p>
+
+<h2>4. Extraction from Computable Reals</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Certification at Precision $n$).</span>
+Let $v$ be a computable real number (i.e., a term of type $\operatorname{ComputableReal}$ carrying an approximation sequence $\{a_n\}_{n \in \mathbb{N}}$ with $|a_n - v| \leq 1/(n+1)$). The <em>certification at precision $n$</em> is
+$$
+\operatorname{certify}(v, n) := \bigl(a_n,\; 1/(n+1)\bigr) \;\in\; \operatorname{CertifiedApprox}(v.\text{value}).
+$$
+</div>
+
+<p>
+This definition bridges the gap between the infinite-precision world of computable reals and the finite-precision world of certified approximations. A <code>ComputableReal</code> is an infinite stream of improving rational approximations; <code>certify</code> extracts a single snapshot at precision level $n$. The error bound $1/(n+1)$ comes directly from the <code>ComputableReal.error_bound</code> axiom, making the proof trivial.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Correctness of Certification).</span>
+For any computable real $v$ and precision $n \in \mathbb{N}$, we have
+$$
+|v.\text{value} - a_n| \leq \frac{1}{n+1}
+$$
+where $a_n$ is the $n$-th rational approximation in the computable real's approximation sequence. In particular, $\operatorname{certify}(v, n)$ is a valid certified approximation of $v.\text{value}$.
+</div>
+
+<div class="thm-proof">
+Immediate from the defining property of <code>ComputableReal</code>: the field <code>error_bound</code> asserts exactly this inequality for each $n$.
+</div>
+
+<h2>5. Algebraic Structure and Composability</h2>
+
+<p>
+The operations defined in this module form a partial algebraic structure on certified approximations. Addition and negation make the family $\bigsqcup_{v \in \mathbb{R}} \operatorname{CertifiedApprox}(v)$ into a "fibered" abelian group in the following sense: if $x \in \operatorname{CertifiedApprox}(v_1)$ and $y \in \operatorname{CertifiedApprox}(v_2)$, then $x + y \in \operatorname{CertifiedApprox}(v_1 + v_2)$ and $-x \in \operatorname{CertifiedApprox}(-v_1)$. The fibers change under the operations—we do not add two approximations of the <em>same</em> value, but of potentially different values—so this is not a group in the usual sense but rather a fibered structure over $(\mathbb{R}, +)$.
+</p>
+
+<p>
+Multiplication by a rational scalar is a module-like operation: $\operatorname{CertifiedApprox}(v)$ maps to $\operatorname{CertifiedApprox}(qv)$ for $q \in \mathbb{Q}$. General multiplication requires external bounds, making it a conditional operation. These conditions are automatically satisfiable in the computable setting (where approximations provide magnitude bounds), but they must be threaded explicitly through the type system.
+</p>
+
+<p>
+The composability of these operations is what makes certified approximations useful in practice. A complex physical prediction—say, the expectation value of a product of field operators—is built by chaining additions, multiplications, and scalar multiplications, each step carrying its error certificate. The final error bound is computed automatically from the chain, and the final proof is assembled by the Lean kernel from the component proofs. No step in the chain requires trusting a numerical library; every inequality is a theorem.
+</p>
+
+<h2>6. Relation to Validated Numerics and Interval Arithmetic</h2>
+
+<p>
+The <code>CertifiedApprox</code> structure is closely related to, but distinct from, classical interval arithmetic. In interval arithmetic, one represents a real number $v$ by an interval $[\underline{a}, \overline{a}]$ with $v \in [\underline{a}, \overline{a}]$. The center-radius representation used here—$v \in [a - r, a + r]$—is equivalent but emphasizes the "best estimate plus error bar" interpretation familiar from physics. The key distinction from software-level interval arithmetic (as in MPFI, Arb, or similar libraries) is that the containment proof is not maintained by runtime assertions or floating-point rounding modes, but by the type system: the bound field in <code>CertifiedApprox</code> is a <em>proof term</em> that the Lean kernel independently verifies.
+</p>
+
+<p>
+This design choice has both advantages and costs. The advantage is absolute certainty: there is no possibility of a rounding-mode bug, an uninitialized interval, or a library defect invalidating the bound, because the bound is checked by a small, trusted kernel rather than a large, complex numerical library. The cost is that proofs of arithmetic operations must be constructed explicitly, which is more laborious than relying on hardware rounding. For the purposes of PhysProof, where the goal is millennial-problem-level rigor rather than high-performance computation, this tradeoff is appropriate.
+</p>
+
+<h2>7. Role in the PhysProof Architecture</h2>
+
+<p>
+Within the PhysProof dependency graph, <code>CertifiedApprox</code> is blocked by <code>ComputableReal</code> (from which it extracts certificates) and in turn blocks <code>finite_dim_spectral</code> and <code>prediction_equiv</code>. The latter module establishes that physical predictions made via certified approximations are equivalent to predictions made via the spectral theorem—closing the loop between abstract Hilbert-space theory and concrete computable output.
+</p>
+
+<p>
+The intended workflow for a PhysProof prediction is:
+</p>
+
+<ol style="list-style-type: decimal; padding-left: 2em;">
+  <li>Formalize the physical observable as a self-adjoint operator $A$ on a Hilbert space $\mathcal{H}$.</li>
+  <li>Construct the expectation value $\langle \psi | A | \psi \rangle$ as a computable real, using the spectral theorem and computable functional calculus.</li>
+  <li>Apply <code>ComputableReal.certify</code> at a chosen precision $n$ to extract a <code>CertifiedApprox</code>.</li>
+  <li>If the prediction involves arithmetic (e.g., energy differences, scattering amplitudes), compose certificates using <code>add</code>, <code>mul</code>, etc.</li>
+  <li>If the goal is to establish strict positivity (e.g., a mass gap), apply <code>positive_of_certifiesPositive</code>.</li>
+</ol>
+
+<p>
+Every step in this pipeline is a verified Lean term. The final output is a rational number $a \in \mathbb{Q}$ that a computer has printed, together with a proof—checked by the Lean kernel—that $a$ approximates the true physical quantity to within a stated tolerance. This is the sense in which PhysProof aims not merely to state theorems about physics, but to <em>compute</em> physics with proof.
+</p>
+
+<h2>References</h2>
+
+<ol>
+  <li>W. Tucker, <em>Validated Numerics: A Short Introduction to Rigorous Computations</em>, Princeton University Press, 2011.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

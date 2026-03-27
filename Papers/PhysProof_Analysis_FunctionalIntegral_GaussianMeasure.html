@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaussian Measures — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Gaussian Measures on Hilbert Spaces</h2>
+
+<p>
+Every prediction in quantum field theory ultimately traces back to an integral over field configurations — the path integral. When Feynman first wrote $\int e^{-S[\phi]}\, \mathcal{D}\phi$, the expression was a breathtaking physical insight wrapped in mathematical nonsense: there is no translation-invariant measure $\mathcal{D}\phi$ on an infinite-dimensional space of fields. The constructive quantum field theory program, pioneered by Glimm, Jaffe, Nelson, and others in the 1960s and 70s, showed how to make these integrals rigorous. The key idea is to pass to Euclidean signature (replacing Minkowski time $t$ with imaginary time $\tau = it$), where the oscillatory $e^{iS}$ becomes the damped $e^{-S_E}$, and the path integral becomes a genuine probability measure on a function space. For the free field — the quadratic part of any quantum field theory — this probability measure is <em>Gaussian</em>.
+</p>
+
+<p>
+In finite dimensions, a Gaussian measure on $\mathbb{R}^n$ is simply the multivariate normal distribution $\mu_{m,C}$, specified by a mean vector $m \in \mathbb{R}^n$ and a positive-definite covariance matrix $C$, with density
+$$
+d\mu_{m,C}(x) = \frac{1}{(2\pi)^{n/2} (\det C)^{1/2}} \exp\!\Bigl(-\tfrac{1}{2}\langle x - m,\, C^{-1}(x - m)\rangle\Bigr)\, dx.
+$$
+The passage to infinite dimensions requires replacing $\mathbb{R}^n$ with a Hilbert space $H$, the matrix $C$ with a positive self-adjoint trace-class operator $C : H \to H$, and the Lebesgue density with a characterization through the Fourier transform. The resulting object — a Gaussian measure on $H$ — is the mathematical backbone of the Euclidean path integral. For the free scalar field of mass $m_0$ on $\mathbb{R}^d$, the covariance operator is $C = (-\Delta + m_0^2)^{-1}$, the inverse of the Helmholtz operator, and its integral kernel $C(x,y)$ is precisely the two-point Schwinger function, the Euclidean continuation of the Feynman propagator.
+</p>
+
+<p>
+This module in PhysProof formalizes the definition of Gaussian measures on real Hilbert spaces in Lean 4, following primarily the treatment in Bogachev [1] and the physical framework of Glimm and Jaffe [2]. It defines the <code>GaussianMeasure</code> structure, develops the Cameron–Martin space as a linear subspace, and states the Cameron–Martin theorem on absolute continuity of translated measures. The formalization connects directly to the Yang–Mills problem: the constructive approach builds the Yang–Mills measure as a perturbation of a Gaussian measure $\mu_C$ on a lattice, and the mass gap manifests as exponential decay of the covariance kernel $C(x,y) \sim e^{-m|x-y|}$ at large separations. Every Monte Carlo simulation in lattice QCD begins by sampling from precisely such a Gaussian — the formalized structure is not an abstraction but the literal object that numerical physicists compute with daily.
+</p>
+
+<h2>1. The Gaussian Measure Structure</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Gaussian Measure).</span>
+Let $H$ be a real separable Hilbert space with inner product $\langle \cdot, \cdot \rangle$, equipped with its Borel $\sigma$-algebra. A <em>Gaussian measure</em> on $H$ is a structure $\mu = (m, C, \mu)$ consisting of:
+<ul>
+  <li>A <em>mean vector</em> $m \in H$.</li>
+  <li>A <em>covariance operator</em> $C : H \to H$, a bounded linear operator satisfying:
+    <ul>
+      <li><em>Positivity</em>: $\langle x, Cx \rangle \geq 0$ for all $x \in H$.</li>
+      <li><em>Self-adjointness</em>: $\langle x, Cy \rangle = \langle Cx, y \rangle$ for all $x, y \in H$.</li>
+    </ul>
+  </li>
+  <li>A probability measure $\mu$ on $(H, \mathcal{B}(H))$, satisfying the <em>characteristic function identity</em>:
+    $$
+    \int_H e^{i\langle \xi, x \rangle}\, d\mu(x) = \exp\!\Bigl(i\langle \xi, m \rangle - \tfrac{1}{2}\langle \xi, C\xi \rangle\Bigr) \quad \text{for all } \xi \in H.
+    $$
+  </li>
+</ul>
+</div>
+
+<p>
+In the Lean formalization, this is encoded as the structure <code>PhysProof.GaussianMeasure H</code>, parameterized over a type <code>H</code> carrying instances of <code>NormedAddCommGroup</code>, <code>InnerProductSpace ℝ</code>, <code>CompleteSpace</code>, and <code>MeasurableSpace</code>. The fields <code>mean : H</code> and <code>covariance : H →L[ℝ] H</code> (a continuous linear map) encode the mean and covariance. The positivity axiom <code>covariance_pos</code> and symmetry axiom <code>covariance_symm</code> are stated as universally quantified propositions. The underlying measure is a <code>Measure H</code> equipped with <code>IsProbabilityMeasure</code>.
+</p>
+
+<p>
+A subtlety worth emphasizing: in infinite dimensions, a Gaussian measure cannot be supported on the Hilbert space $H$ itself when the covariance is not finite-rank. For instance, Wiener measure — the Gaussian measure with covariance given by the integral operator of Brownian motion — lives not on $L^2[0,1]$ but on $C[0,1]$, a strictly larger space. The abstract Wiener space construction of Gross [5] handles this by embedding $H$ continuously and densely into a Banach space $B$ and defining the measure on $B$. The current Lean formalization sidesteps this issue by working at a level of generality where the measure is simply assumed to exist on $H$ with the stated properties, deferring the construction problem to future work.
+</p>
+
+<p>
+The characteristic function identity is the defining analytic property that pins down the measure uniquely. In finite dimensions, it is equivalent to the density formula. In infinite dimensions, it serves as the <em>definition</em>, since there is no Lebesgue measure to write a density against. Currently, the Lean code encodes this field as the trivially true proposition <code>True</code>, a placeholder awaiting the complex-valued integration infrastructure (complex exponential integrals against arbitrary measures) that is not yet available in Mathlib. The field carries a detailed comment explaining the intended statement.
+</p>
+
+<h2>2. Physics of the Covariance Operator</h2>
+
+<p>
+The covariance operator $C$ carries the entire physical content of the free theory. For a free scalar field of mass $m_0$ on Euclidean $\mathbb{R}^d$, the covariance is the Green's function of the Helmholtz operator:
+$$
+C = (-\Delta + m_0^2)^{-1},
+$$
+with integral kernel
+$$
+C(x,y) = \int_{\mathbb{R}^d} \frac{e^{ip \cdot (x-y)}}{|p|^2 + m_0^2}\, \frac{d^dp}{(2\pi)^d}.
+$$
+This kernel is the Euclidean two-point function (Schwinger function). For $d \geq 2$ and $m_0 > 0$, it decays exponentially:
+$$
+C(x,y) \sim \text{const} \cdot |x - y|^{-(d-1)/2}\, e^{-m_0 |x-y|} \quad \text{as } |x - y| \to \infty.
+$$
+The exponential decay rate $m_0$ is the <em>mass</em> of the particle. In interacting theories — and in the Yang–Mills problem in particular — one must show that the full (non-Gaussian) measure retains exponential decay with a strictly positive rate. This is the <em>mass gap</em>.
+</p>
+
+<p>
+The positivity condition $\langle x, Cx \rangle \geq 0$ is a physical necessity: it is equivalent to the requirement that the Euclidean action $S_0[\phi] = \frac{1}{2}\langle \phi, C^{-1}\phi \rangle$ is non-negative, so that the Boltzmann weight $e^{-S_0}$ is bounded. The self-adjointness $\langle x, Cy \rangle = \langle Cx, y \rangle$ reflects the physical symmetry $C(x,y) = C(y,x)$ of the two-point function under exchange of arguments — a consequence of Euclidean invariance and the bosonic nature of the field.
+</p>
+
+<p>
+For $C$ to define a genuine Gaussian measure on $H$ (rather than merely a cylinder-set measure), $C$ must be <em>trace-class</em>: $\operatorname{Tr}(C) = \sum_n \langle e_n, Ce_n \rangle < \infty$ for any orthonormal basis $\{e_n\}$. Physically, $\operatorname{Tr}(C) = \int C(x,x)\, dx$ is the total field variance, which must be finite for the measure to concentrate on $H$. In practice, the covariance $(-\Delta + m_0^2)^{-1}$ on $\mathbb{R}^d$ is <em>not</em> trace-class on $L^2(\mathbb{R}^d)$ for $d \geq 2$ — this is why the measure must be constructed on a larger space, or equivalently, why ultraviolet regularization is needed and the continuum limit is non-trivial.
+</p>
+
+<h2>3. The Cameron–Martin Space</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Cameron–Martin Space).</span>
+Let $\mu$ be a Gaussian measure on $H$ with covariance $C$. The <em>Cameron–Martin space</em> is
+$$
+\mathcal{H}_{CM} = \operatorname{Range}(C^{1/2}) = \{ C^{1/2} x \mid x \in H \},
+$$
+equipped with the inner product $\langle C^{1/2}x,\, C^{1/2}y \rangle_{CM} = \langle x, y \rangle_H$, which makes it a Hilbert space in its own right.
+</div>
+
+<p>
+In the Lean formalization, the Cameron–Martin space is defined as a <code>Set H</code> via:
+$$
+\mathcal{H}_{CM}(\mu) = \{ h \in H \mid \exists\, x \in H,\; h = C(x) \},
+$$
+i.e., the range of $C$ rather than $C^{1/2}$. This is a simplification appropriate to the current level of the formalization; the full treatment using $C^{1/2}$ requires the functional calculus for positive operators, which is being developed elsewhere in PhysProof.
+</p>
+
+<p>
+The Cameron–Martin space is always a dense subspace of $H$ when $C$ is injective (which it is in the QFT setting, since $(-\Delta + m_0^2)^{-1}$ has trivial kernel), but it has $\mu$-measure zero. This is a characteristically infinite-dimensional phenomenon: the "typical" sample from a Gaussian measure does not lie in the Cameron–Martin space. For Wiener measure, $\mathcal{H}_{CM}$ consists of absolutely continuous functions with square-integrable derivative — but Brownian paths are almost surely nowhere differentiable. The Cameron–Martin space is thus much "smaller" than the support of the measure, yet it controls the measure's behavior under translations.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Subspace Properties).</span>
+The Cameron–Martin space $\mathcal{H}_{CM}(\mu)$ is a linear subspace of $H$. Specifically:
+<ol style="list-style-type: lower-roman;">
+  <li>$0 \in \mathcal{H}_{CM}(\mu)$.</li>
+  <li>If $h_1, h_2 \in \mathcal{H}_{CM}(\mu)$, then $h_1 + h_2 \in \mathcal{H}_{CM}(\mu)$.</li>
+  <li>If $h \in \mathcal{H}_{CM}(\mu)$ and $\alpha \in \mathbb{R}$, then $\alpha h \in \mathcal{H}_{CM}(\mu)$.</li>
+</ol>
+</div>
+
+<div class="thm-proof">
+<p>
+(i) Since $C$ is linear, $C(0) = 0$, so $0 \in \operatorname{Range}(C) = \mathcal{H}_{CM}$.
+</p>
+<p>
+(ii) If $h_1 = C(x_1)$ and $h_2 = C(x_2)$, then $h_1 + h_2 = C(x_1) + C(x_2) = C(x_1 + x_2)$ by linearity of $C$, so $h_1 + h_2 \in \operatorname{Range}(C)$.
+</p>
+<p>
+(iii) If $h = C(x)$, then $\alpha h = \alpha \cdot C(x) = C(\alpha x)$ by linearity, so $\alpha h \in \operatorname{Range}(C)$.
+</p>
+</div>
+
+<p>
+These three facts are fully proved in the Lean source (the proofs follow directly from linearity of the continuous linear map <code>covariance</code>). They establish $\mathcal{H}_{CM}$ as a sub-vector-space of $H$, the minimal algebraic requirement for the Cameron–Martin theorem to be meaningful.
+</p>
+
+<h2>4. The Cameron–Martin Theorem</h2>
+
+<p>
+The Cameron–Martin theorem, first proved by Cameron and Martin in 1944 [3] for Wiener measure and later generalized to abstract Gaussian measures, is one of the foundational results of infinite-dimensional analysis. It answers the question: <em>for which translations $h \in H$ does the translated measure $\mu_h(A) = \mu(A - h)$ remain absolutely continuous with respect to $\mu$?</em>
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Cameron–Martin).</span>
+Let $\mu$ be a centered Gaussian measure on $H$ with covariance $C$, and let $h \in H$. Define the translated measure $\mu_h$ by $\mu_h(A) = \mu(A - h)$. Then:
+<ol style="list-style-type: lower-roman;">
+  <li>If $h \in \mathcal{H}_{CM} = \operatorname{Range}(C^{1/2})$, then $\mu_h \ll \mu$ (absolute continuity), with Radon–Nikodym derivative
+  $$
+  \frac{d\mu_h}{d\mu}(x) = \exp\!\Bigl(\langle C^{-1/2}h,\, C^{-1/2}x \rangle - \tfrac{1}{2}\|C^{-1/2}h\|^2\Bigr).
+  $$
+  </li>
+  <li>If $h \notin \mathcal{H}_{CM}$, then $\mu_h \perp \mu$ (mutual singularity).</li>
+</ol>
+</div>
+
+<p>
+The dichotomy in part (ii) is the <em>Feldman–Hajek theorem</em> [4]: there is no middle ground. Two Gaussian measures are either equivalent (mutually absolutely continuous) or singular. This is a dramatic departure from finite-dimensional intuition, where any two non-degenerate Gaussians on $\mathbb{R}^n$ are mutually absolutely continuous.
+</p>
+
+<p>
+<strong>Proof sketch (following Bogachev [1], Theorem 2.6.1).</strong> The proof of part (i) proceeds through finite-dimensional approximations. Let $P_n$ be a sequence of finite-rank orthogonal projections converging strongly to the identity. On $P_n H \cong \mathbb{R}^n$, the projected Gaussian has an explicit density, and the translated density has the standard Gaussian shift form $\exp(\ell(x) - \frac{1}{2}\|\ell\|^2)$ where $\ell$ is a linear functional. The key step is showing that these finite-dimensional Radon–Nikodym derivatives converge in $L^1(\mu)$ to the infinite-dimensional expression. This convergence relies on the fact that $h \in \operatorname{Range}(C^{1/2})$, which ensures the exponent defines a square-integrable random variable under $\mu$.
+</p>
+
+<p>
+For part (ii), suppose $h \notin \operatorname{Range}(C^{1/2})$. Then the sequence of linear functionals $\ell_n(x) = \langle C^{-1/2}P_n h, C^{-1/2}x \rangle$ satisfies $\operatorname{Var}_\mu(\ell_n) = \|C^{-1/2}P_n h\|^2 \to \infty$, which forces the finite-dimensional Radon–Nikodym derivatives to converge to zero $\mu$-a.e. by the martingale convergence theorem, yielding singularity.
+</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">Very Hard</span>
+<p><strong>Open Problem: Cameron–Martin Theorem (<code>cameron_martin</code>)</strong></p>
+<p><em>Statement.</em> For a Gaussian measure $\mu$ on $H$ with covariance $C$ and an element $h \in \mathcal{H}_{CM}(\mu)$, the translated measure $\mu_h$ defined by $\mu_h(A) = \mu(A - h)$ is absolutely continuous with respect to $\mu$:
+$$
+\mu_h \ll \mu.
+$$
+</p>
+<p><em>Formalization status.</em> This theorem is <code>sorry</code>'d in the current Lean source. The statement in Lean reads:</p>
+<p style="font-family: monospace; margin-left: 2em;">
+theorem cameron_martin (h_mem : h ∈ CameronMartinSpace μ) : μ.measure.map (· + h) ≪ μ.measure
+</p>
+<p><em>Known approaches and obstacles.</em></p>
+<ol>
+  <li><strong>Feldman–Hajek route.</strong> The planned strategy uses the Feldman–Hajek theorem, which characterizes equivalence and singularity of Gaussian measures in terms of Hilbert–Schmidt conditions on the difference of their covariance operators. For a pure translation (same covariance, shifted mean), the theorem reduces to: equivalence holds if and only if the shift lies in $\operatorname{Range}(C^{1/2})$. This requires formalizing Hilbert–Schmidt and trace-class operators, the square root of a positive operator via the functional calculus, and the Radon–Nikodym theorem in the measure-theoretic setting of Mathlib.</li>
+  <li><strong>Direct finite-dimensional approximation.</strong> An alternative approach avoids the full Feldman–Hajek machinery by working with finite-dimensional projections $P_n$, proving the Cameron–Martin formula in $\mathbb{R}^n$ (where it is an explicit density computation), and passing to the limit via $L^1$-convergence of the Radon–Nikodym derivatives. This requires: (a) complex-valued integration against Gaussian measures, (b) the explicit density of a finite-dimensional Gaussian, and (c) a dominated convergence argument for the sequence of Radon–Nikodym derivatives.</li>
+  <li><strong>Degenne's formalization.</strong> Rémy Degenne's ongoing Lean 4 project on Brownian motion has formalized Gaussian measures on Banach and Hilbert spaces using a definition via projections to $\mathbb{R}$ (a measure is Gaussian if every continuous linear functional pushes it forward to a Gaussian on $\mathbb{R}$). This approach is equivalent but uses different infrastructure. Once merged into Mathlib, it could provide the missing building blocks.</li>
+</ol>
+<p><em>Blocking dependencies.</em> The primary obstacles are: (1) trace-class operator theory (needed for the covariance to be well-defined as a measure-theoretic object in infinite dimensions), (2) functional calculus for $C^{1/2}$, and (3) complex-valued integration (for the characteristic function identity that connects the measure to its parameters). These are items (1)–(3) of the broader PhysProof infrastructure roadmap.</p>
+</div>
+
+<h2>5. The Characteristic Function and Uniqueness</h2>
+
+<p>
+A Gaussian measure is uniquely determined by its mean and covariance through the characteristic function (Fourier transform). For a measure $\mu$ on $H$, the characteristic function $\hat{\mu} : H \to \mathbb{C}$ is defined by
+$$
+\hat{\mu}(\xi) = \int_H e^{i\langle \xi, x \rangle}\, d\mu(x).
+$$
+The measure $\mu$ is Gaussian with mean $m$ and covariance $C$ if and only if
+$$
+\hat{\mu}(\xi) = \exp\!\Bigl(i\langle \xi, m \rangle - \tfrac{1}{2}\langle \xi, C\xi \rangle\Bigr) \quad \text{for all } \xi \in H.
+$$
+This identity is the infinite-dimensional analogue of "completing the square" in the Gaussian integral. The right-hand side is the exponential of a quadratic form in $\xi$, which is the hallmark of Gaussianity. By the uniqueness theorem for characteristic functions (Bochner's theorem and its infinite-dimensional extensions), this identity determines $\mu$ uniquely.
+</p>
+
+<p>
+In the Lean source, the <code>charFunction</code> field currently stores the trivially true proposition <code>True</code> for each $\xi$, with a detailed comment indicating the intended formula. The field is architecturally present so that future work can strengthen it to the actual identity once Mathlib provides the necessary integration infrastructure for $\int_H f\, d\mu$ where $f$ takes values in $\mathbb{C}$.
+</p>
+
+<h2>6. Connection to the Yang–Mills Problem</h2>
+
+<p>
+The Gaussian measure formalized here is the starting point for the constructive approach to Yang–Mills theory. The full Yang–Mills path integral in Euclidean signature takes the schematic form
+$$
+d\mu_{YM}(A) = \frac{1}{Z} \exp\!\Bigl(-\frac{1}{4g^2}\int_{\mathbb{R}^4} \operatorname{Tr}(F_{\mu\nu} F^{\mu\nu})\, d^4x\Bigr)\, \mathcal{D}A,
+$$
+where $A$ is the gauge connection, $F_{\mu\nu}$ is the field strength, and $g$ is the coupling constant. The quadratic part of the action $S[A]$ defines a Gaussian measure $\mu_C$ (after gauge fixing), and the quartic and cubic terms define a perturbation. The rigorous construction proceeds by:
+</p>
+<ol>
+  <li>Discretizing spacetime on a lattice $\Lambda \subset a\mathbb{Z}^4$ with spacing $a$, where the Gaussian measure is finite-dimensional and well-defined.</li>
+  <li>Constructing the interacting measure as $d\mu_\Lambda = e^{-V_\Lambda}\, d\mu_C$ where $V_\Lambda$ is the lattice interaction, using cluster expansions to control the perturbation.</li>
+  <li>Taking the thermodynamic limit $\Lambda \to \mathbb{R}^4$ and the continuum limit $a \to 0$.</li>
+</ol>
+<p>
+The mass gap property — the existence of a positive lower bound $\Delta > 0$ on the spectrum of the Hamiltonian above the vacuum — manifests in the Euclidean framework as exponential decay of correlations: the connected two-point function satisfies
+$$
+\langle A_\mu(x)\, A_\nu(y) \rangle_{\text{conn}} \leq K\, e^{-\Delta |x - y|}
+$$
+for some constants $K, \Delta > 0$. For the free Gaussian, this decay rate equals the mass parameter $m_0$. For the interacting theory, proving that exponential decay persists (with a possibly renormalized rate $\Delta > 0$) is the mass gap problem. The Gaussian measure formalized here is thus not merely a mathematical preliminary but the base case of the inductive construction.
+</p>
+
+<h2>7. Formalization Status and Proof Architecture</h2>
+
+<p>
+The module contains 2 top-level declarations, of which 1 is fully proved and 1 remains open.
+</p>
+
+<p>
+<strong>Completed.</strong> The <code>GaussianMeasure</code> structure itself is fully defined with all axioms stated. The subspace properties of the Cameron–Martin space (closure under zero, addition, and scalar multiplication) are proved by direct appeal to the linearity of the covariance operator — these are short proofs that unfold the definition and apply <code>map_zero</code>, <code>map_add</code>, and <code>map_smul</code> from Mathlib's continuous linear map API.
+</p>
+
+<p>
+<strong>Open.</strong> The Cameron–Martin theorem (<code>cameron_martin</code>) remains <code>sorry</code>'d. This is the deepest result in the module and its proof requires substantial infrastructure not yet available: trace-class operators, the operator square root, and the Radon–Nikodym theorem for measures on Hilbert spaces. The characteristic function identity is present as a structural placeholder (encoded as <code>True</code>) awaiting complex-valued integration.
+</p>
+
+<p>
+The proof architecture envisioned for the Cameron–Martin theorem follows a two-stage plan. First, develop trace-class operator theory in the <code>PhysProof.Analysis</code> hierarchy, including the definition of $C^{1/2}$ for positive operators and the Hilbert–Schmidt norm. Second, state and prove the Feldman–Hajek dichotomy as a standalone theorem, from which Cameron–Martin follows as the special case of a pure translation. This factorization isolates the hardest analytic content (the dichotomy) from the measure-theoretic bookkeeping (the Radon–Nikodym derivative formula).
+</p>
+
+<h2>References</h2>
+
+<ol>
+  <li>V. I. Bogachev, <em>Gaussian Measures</em>, AMS Mathematical Surveys and Monographs, Vol. 62, 1998. <a href="https://bookstore.ams.org/surv-62">AMS Bookstore</a>.</li>
+  <li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, 2nd ed., Springer, 1987. <a href="https://doi.org/10.1007/978-1-4612-4728-9">DOI</a>.</li>
+  <li>R. H. Cameron and W. T. Martin, "Transformations of Wiener Integrals under Translations," <em>Annals of Mathematics</em>, 1944. <a href="https://doi.org/10.2307/1969276">DOI</a>.</li>
+  <li>J. Feldman, "Equivalence and Perpendicularity of Gaussian Processes," <em>Pacific Journal of Mathematics</em>, 1958. <a href="https://doi.org/10.2140/pjm.1958.8.699">DOI</a>.</li>
+  <li>B. Simon, <em>Functional Integration and Quantum Physics</em>, 2nd ed., AMS Chelsea, 2005. <a href="https://doi.org/10.1090/chel/351">DOI</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

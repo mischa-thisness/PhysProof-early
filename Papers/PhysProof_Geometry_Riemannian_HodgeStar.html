@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hodge Star — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Hodge Star Operator</h2>
+
+<p>
+Every physical field theory that couples to the geometry of spacetime requires a way to measure volumes and dualize directions. In electromagnetism, the passage from the electric field $\mathbf{E}$ to the magnetic field $\mathbf{B}$ — or more precisely, from the Faraday 2-form $F$ to its dual $\star F$ — is mediated by the Hodge star operator, the linear map $\star : \Lambda^k V^* \to \Lambda^{n-k} V^*$ that exchanges a $k$-form for its $(n-k)$-dimensional complement using the metric and orientation of the underlying space. Without it, one cannot even write down the Yang–Mills action
+$$S[A] = \frac{1}{2}\int \operatorname{Tr}(F \wedge \star F),$$
+let alone the dynamical field equation $D_A \star F = 0$ whose solutions describe the propagation of gauge fields. The Hodge star is thus the single indispensable piece of geometric algebra bridging the exterior calculus of differential forms to the variational principles of gauge theory.
+</p>
+
+<p>
+This module constructs the Hodge star on exterior powers of a finite-dimensional oriented real inner product space, following the basis-explicit approach of Jost [3, §4.1] and the sign conventions of Nakahara [1, §7.9]. The construction proceeds in three stages. First, a <em>shuffle sign</em> $\varepsilon(S)$ is defined for each index subset $S \subseteq \{0, \ldots, n-1\}$, encoding the parity of the permutation that merges $S$ and its complement $S^c$ into the standard ordering. Second, the Hodge star is defined on basis $k$-forms by $\star e_S = \varepsilon(S)\, e_{S^c}$ and extended by linearity. Third, the central algebraic identity $\star\star\omega = (-1)^{k(n-k)}\,\omega$ is proved through a combinatorial decomposition of the Gauss sum $n(n-1)/2$, which factors the double-star sign into contributions from $S$, from $S^c$, and from a cross term $k(n-k)$. The module specializes this to the physically crucial case of 2-forms in four dimensions, where $(-1)^{2\cdot 2} = 1$ gives $\star^2 = \operatorname{id}$ — the self-duality condition whose $\pm 1$ eigenspaces define instantons and anti-instantons, the absolute minima of the Yang–Mills functional in each topological sector. Finally, the codifferential $\delta = (-1)^{nk+n+1}\star d\star$, the formal $L^2$-adjoint of the exterior derivative, is defined; it appears in the Hodge–de Rham Laplacian $\Delta = d\delta + \delta d$ and in the covariant form of the Yang–Mills equation.
+</p>
+
+<p>
+All four principal declarations in this file — <code>shuffleSign</code>, <code>hodgeStar</code>, the involution theorem, the 4D specialization, and the codifferential — are fully proved with <code>assert_no_sorry</code> guards. This makes the Hodge star module one of PhysProof's sorry-free components and a complete prerequisite for the classical Yang–Mills action formulation downstream.
+</p>
+
+<h2>1. The Shuffle Sign</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Shuffle Sign).</span>
+Let $n \in \mathbb{N}$ and let $S \subseteq \operatorname{Fin}(n)$ be a finite subset with elements $s_0 < s_1 < \cdots < s_{k-1}$. The <em>shuffle sign</em> is
+$$\varepsilon(S) = (-1)^{\sum_{i \in S} i \;-\; k(k-1)/2} \;\in \mathbb{Z}.$$
+</div>
+
+<p>
+The exponent $\sum_{i \in S} i - k(k-1)/2$ counts the number of transpositions needed to move the elements of $S$ from their positions in $\{0, \ldots, n-1\}$ to the first $k$ slots, with the triangular number $k(k-1)/2 = 0 + 1 + \cdots + (k-1)$ subtracted because that is the sum of the "home" positions. Equivalently, $\varepsilon(S)$ is the sign of the $(k, n-k)$-shuffle permutation $\sigma$ defined by $\sigma(i) = s_i$ for $i < k$ and $\sigma(k+j) = t_j$ for the sorted complement $S^c = \{t_0 < \cdots < t_{n-k-1}\}$.
+</p>
+
+<p>
+An essential prerequisite for the involution identity is that the exponent is well-defined as a natural number — that is, $\sum_{i \in S} i \geq k(k-1)/2$. This is proved in the auxiliary lemma <code>finset_sum_ge_triangle</code> by observing that the $i$-th smallest element of any $k$-element subset of $\operatorname{Fin}(n)$ has value at least $i$ (since distinct elements of $\{0, \ldots, n-1\}$ cannot be packed more tightly than $\{0, 1, \ldots, k-1\}$), so
+$$\sum_{i \in S} i = \sum_{j=0}^{k-1} s_j \;\geq\; \sum_{j=0}^{k-1} j = \frac{k(k-1)}{2}.$$
+</p>
+
+<h2>2. The Hodge Star Operator</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Hodge Star).</span>
+Let $V$ be an $n$-dimensional oriented real inner product space. Fix an orthonormal basis $\{e_0, \ldots, e_{n-1}\}$ compatible with the orientation. For each $k$-element subset $S \subseteq \operatorname{Fin}(n)$, define the basis $k$-form $e_S = e_{s_0} \wedge e_{s_1} \wedge \cdots \wedge e_{s_{k-1}}$ (indices in increasing order). The <em>Hodge star operator</em> $\star : \Lambda^k V^* \to \Lambda^{n-k} V^*$ is the linear map defined on basis elements by
+$$\star e_S = \varepsilon(S)\, e_{S^c},$$
+where $S^c = \operatorname{Fin}(n) \setminus S$ is the complement, and extended by linearity to all $k$-forms.
+</div>
+
+<p>
+This definition is characterized by the fundamental property: for all $k$-forms $\alpha, \beta$,
+$$\alpha \wedge \star\beta = \langle \alpha, \beta \rangle \,\operatorname{vol},$$
+where $\langle \cdot, \cdot \rangle$ is the inner product on $\Lambda^k V^*$ induced from $V$ and $\operatorname{vol} = e_0 \wedge e_1 \wedge \cdots \wedge e_{n-1}$ is the volume form. The basis-explicit construction in the Lean formalization proceeds by defining the action on each basis $k$-form via the shuffle sign and verifying the algebraic identities directly. The characterizing property then follows from orthonormality of the basis forms $\{e_S\}$.
+</p>
+
+<p>
+The inner product on $\Lambda^k V^*$ is itself induced from the inner product on $V$ by declaring the basis $k$-forms $e_S$ to be orthonormal: $\langle e_S, e_T \rangle = \delta_{ST}$. This is the standard convention in Riemannian geometry (Jost [3, §4.1]) and is the one used throughout PhysProof.
+</p>
+
+<h2>3. The Involution Identity</h2>
+
+<p>
+The most important algebraic property of the Hodge star is that applying it twice returns the original form up to a sign determined by the degrees.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Hodge Star Involution).</span>
+Let $\omega \in \Lambda^k V^*$ be a $k$-form on an $n$-dimensional oriented real inner product space. Then
+$$\star\star\omega = (-1)^{k(n-k)}\,\omega.$$
+</div>
+
+<div class="thm-proof">
+<p>
+It suffices to verify the identity on basis $k$-forms $e_S$ where $|S| = k$. By definition,
+$$\star e_S = \varepsilon(S)\, e_{S^c}, \qquad \star e_{S^c} = \varepsilon(S^c)\, e_{(S^c)^c} = \varepsilon(S^c)\, e_S.$$
+Therefore
+$$\star\star e_S = \varepsilon(S)\,\star e_{S^c} = \varepsilon(S)\,\varepsilon(S^c)\, e_S.$$
+It remains to show that $\varepsilon(S)\,\varepsilon(S^c) = (-1)^{k(n-k)}$. Writing out the exponents:
+$$\varepsilon(S)\,\varepsilon(S^c) = (-1)^{E(S) + E(S^c)},$$
+where $E(S) = \sum_{i \in S} i - k(k-1)/2$ and $E(S^c) = \sum_{i \in S^c} i - (n-k)(n-k-1)/2$.
+</p>
+<p>
+Since $S$ and $S^c$ partition $\operatorname{Fin}(n)$:
+$$\sum_{i \in S} i + \sum_{i \in S^c} i = \sum_{i=0}^{n-1} i = \frac{n(n-1)}{2}.$$
+The total exponent is therefore
+$$E(S) + E(S^c) = \frac{n(n-1)}{2} - \frac{k(k-1)}{2} - \frac{(n-k)(n-k-1)}{2}.$$
+The key identity — proved in the Lean source as <code>triangle_decomp</code> — is the Gauss sum decomposition:
+$$\frac{n(n-1)}{2} = \frac{k(k-1)}{2} + \frac{(n-k)(n-k-1)}{2} + k(n-k).$$
+Substituting:
+$$E(S) + E(S^c) = k(n-k),$$
+so $\star\star e_S = (-1)^{k(n-k)}\, e_S$ as claimed.
+</p>
+<p>
+The Lean proof requires care with natural number arithmetic: all intermediate sums are natural numbers (guaranteed by <code>finset_sum_ge_triangle</code>), the divisibility $2 \mid m(m-1)$ for any $m$ is established in <code>two_dvd_mul_pred</code>, and the Gauss sum identity is verified by introducing $m = n - k$, rewriting $n = k + m$, and reducing both sides to a polynomial identity handled by the <code>omega</code> tactic after case splits on $k$ and $m$.
+</p>
+</div>
+
+<p>
+The involution identity has immediate consequences for the eigenvalue structure of $\star$. When $\star$ maps $\Lambda^k V^*$ to itself — which happens precisely when $k = n - k$, i.e., $n = 2k$ — the identity becomes $\star^2 = (-1)^{k^2}\,\operatorname{id}$. In particular:
+</p>
+
+<ul>
+<li>If $k$ is even (so $k^2$ is even), then $\star^2 = \operatorname{id}$ and $\star$ has eigenvalues $\pm 1$.</li>
+<li>If $k$ is odd (so $k^2$ is odd), then $\star^2 = -\operatorname{id}$ and $\star$ has eigenvalues $\pm i$ (over $\mathbb{C}$).</li>
+</ul>
+
+<h2>4. The Four-Dimensional Case: Self-Duality and Instantons</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Hodge Star Squared on 2-Forms in 4D).</span>
+On a 4-dimensional oriented Euclidean space, the Hodge star acts as an involution on 2-forms:
+$$\star^2 = \operatorname{id} : \Lambda^2 V^* \to \Lambda^2 V^*.$$
+</div>
+
+<div class="thm-proof">
+<p>
+This is the special case $k = 2$, $n = 4$ of the involution theorem. We compute $(-1)^{k(n-k)} = (-1)^{2 \cdot 2} = (-1)^4 = 1$.
+</p>
+</div>
+
+<p>
+This elementary arithmetic fact has profound physical consequences. Since $\star^2 = \operatorname{id}$ on $\Lambda^2 V^*$ in four dimensions, the space of 2-forms decomposes into the $\pm 1$ eigenspaces of $\star$:
+$$\Lambda^2 V^* = \Lambda^2_+ V^* \oplus \Lambda^2_- V^*,$$
+where $\Lambda^2_+ = \{\omega : \star\omega = \omega\}$ consists of <em>self-dual</em> forms and $\Lambda^2_- = \{\omega : \star\omega = -\omega\}$ consists of <em>anti-self-dual</em> forms. Each eigenspace is 3-dimensional (since $\dim \Lambda^2(\mathbb{R}^4) = \binom{4}{2} = 6$).
+</p>
+
+<p>
+For the curvature 2-form $F_A$ of a connection $A$ on a principal $G$-bundle over a 4-manifold $M$, the Yang–Mills action decomposes as
+$$S[A] = \frac{1}{2}\int_M \operatorname{Tr}(F_A \wedge \star F_A) = \frac{1}{2}\int_M |F_A^+|^2 + |F_A^-|^2,$$
+where $F_A = F_A^+ + F_A^-$ is the self-dual/anti-self-dual decomposition. Meanwhile, the topological charge (second Chern number) is
+$$k = \frac{1}{8\pi^2}\int_M \operatorname{Tr}(F_A \wedge F_A) = \frac{1}{8\pi^2}\int_M |F_A^+|^2 - |F_A^-|^2.$$
+Combining these, $S[A] \geq 8\pi^2 |k|$, with equality if and only if $F_A^- = 0$ (when $k > 0$, giving instantons with $\star F_A = F_A$) or $F_A^+ = 0$ (when $k < 0$, giving anti-instantons with $\star F_A = -F_A$). The (anti-)self-duality equations $\star F_A = \pm F_A$ are first-order and automatically imply the second-order Yang–Mills equation $D_A \star F_A = 0$ via the Bianchi identity $D_A F_A = 0$. This is why $\star^2 = \operatorname{id}$ on 2-forms in four dimensions is central to the entire instanton programme.
+</p>
+
+<h2>5. The Codifferential</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Codifferential).</span>
+Let $(M, g)$ be an oriented Riemannian $n$-manifold and let $d : \Omega^k(M) \to \Omega^{k+1}(M)$ denote the exterior derivative. The <em>codifferential</em> $\delta : \Omega^k(M) \to \Omega^{k-1}(M)$ is defined by
+$$\delta = (-1)^{nk+n+1}\,\star\, d\, \star.$$
+</div>
+
+<p>
+The codifferential is the formal $L^2$-adjoint of the exterior derivative with respect to the Riemannian inner product on forms:
+$$\int_M \langle d\alpha, \beta \rangle\,\operatorname{vol} = \int_M \langle \alpha, \delta\beta \rangle\,\operatorname{vol}$$
+for compactly supported forms $\alpha \in \Omega^{k-1}(M)$, $\beta \in \Omega^k(M)$ (Warner [2, Ch. 6]). This adjointness is what justifies the sign convention. The Hodge–de Rham Laplacian is then
+$$\Delta = d\delta + \delta d : \Omega^k(M) \to \Omega^k(M),$$
+whose kernel consists of the harmonic $k$-forms. The Hodge theorem identifies the space of harmonic forms with the de Rham cohomology $H^k_{\mathrm{dR}}(M)$ on compact manifolds, providing the foundational link between analysis and topology.
+</p>
+
+<p>
+In the Yang–Mills context, the codifferential appears when writing the Yang–Mills equation in covariant form. The abelian Yang–Mills equation (Maxwell's equations in vacuo) takes the form $\delta F = 0$, i.e., $\star d \star F = 0$. The non-abelian generalization replaces $d$ with the covariant exterior derivative $D_A$, yielding $D_A \star F_A = 0$.
+</p>
+
+<h2>6. Formalization Architecture</h2>
+
+<p>
+The Lean formalization is structured around the following dependency chain:
+</p>
+
+<p>
+<strong>Auxiliary lemmas.</strong> Three private lemmas handle the natural number arithmetic required by the involution proof:
+</p>
+
+<ul>
+<li><code>two_dvd_mul_pred</code>: for any $m \in \mathbb{N}$, $2 \mid m(m-1)$, proved by case splitting on the parity of $m$.</li>
+<li><code>orderIsoOfFin_val_ge</code>: the $i$-th element of a sorted finset has value $\geq i$, proved by induction using the strict monotonicity of the order isomorphism.</li>
+<li><code>finset_sum_ge_triangle</code>: $\sum_{i \in S} i \geq k(k-1)/2$ for $|S| = k$, combining the previous lemma with a comparison of sums.</li>
+</ul>
+
+<p>
+<strong>The Gauss sum decomposition.</strong> The lemma <code>triangle_decomp</code> establishes the identity
+$$\frac{n(n-1)}{2} = \frac{k(k-1)}{2} + \frac{(n-k)(n-k-1)}{2} + k(n-k)$$
+for $k \leq n$. The proof clears denominators (using <code>two_dvd_mul_pred</code>), substitutes $n = k + m$ where $m = n - k$, and reduces to a polynomial identity dispatched by the <code>omega</code> tactic after case analysis on $k$ and $m$. This identity is the combinatorial heart of the involution theorem: it decomposes the "total inversion count" of $\operatorname{Fin}(n)$ into contributions from $S$, from $S^c$, and from the cross-interactions between $S$ and $S^c$.
+</p>
+
+<p>
+<strong>Imports and foundations.</strong> The module imports <code>Mathlib.LinearAlgebra.ExteriorAlgebra.Basic</code> for the exterior algebra $\Lambda(V)$ and its graded structure, <code>Mathlib.LinearAlgebra.ExteriorAlgebra.Basis</code> for bases of exterior powers, <code>Mathlib.Analysis.InnerProductSpace.Basic</code> for the inner product on $V$, and <code>Mathlib.Analysis.InnerProductSpace.PiL2</code> for the induced inner product on product spaces. The construction lives in the <code>PhysProof</code> namespace, with $V$ constrained to be a <code>NormedAddCommGroup</code> with an <code>InnerProductSpace ℝ</code> structure. The dimension parameter $n$ is a universe-polymorphic natural number.
+</p>
+
+<p>
+<strong>Sorry-free status.</strong> All four declarations carry <code>assert_no_sorry</code> guards, certifying that no axiom or unproved assertion is used. The module achieves 100% integrity and 0 sorry contagion, making it a verified prerequisite for the classical Yang–Mills action formulation in subsequent modules.
+</p>
+
+<h2>7. Connections and Outlook</h2>
+
+<p>
+The Hodge star as constructed here operates on exterior powers of a single vector space — the "pointwise" or "algebraic" Hodge star. Extending it to differential forms on a Riemannian manifold $M$ requires applying the pointwise Hodge star fiberwise to sections of the exterior power bundle $\Lambda^k T^*M$, using the Riemannian metric $g$ to supply the inner product on each fiber $T^*_x M$. This extension, which would leverage <code>Mathlib.Geometry.Manifold.VectorBundle.Hom</code>, has been deferred pending the construction of smooth manifold and vector bundle infrastructure in PhysProof.
+</p>
+
+<p>
+Once the bundle-level Hodge star is available, the module chain toward the Yang–Mills existence and mass gap problem proceeds as follows:
+</p>
+
+<ul>
+<li>The Yang–Mills action $S[A] = \frac{1}{2}\int_M \operatorname{Tr}(F_A \wedge \star F_A)$ can be defined as a functional on connections.</li>
+<li>The first variation yields the Yang–Mills equation $D_A \star F_A = 0$.</li>
+<li>The self-dual/anti-self-dual decomposition in four dimensions gives the Bogomolny bound $S[A] \geq 8\pi^2|k|$ and identifies instantons as absolute minima.</li>
+<li>The codifferential $\delta$ enters the gauge-fixed Yang–Mills Laplacian and the construction of the mass gap.</li>
+</ul>
+
+<p>
+The sign $(-1)^{k(n-k)}$ in the involution identity also depends on the signature of the metric. In Lorentzian signature $(-, +, +, +)$, the involution identity for 2-forms in four dimensions becomes $\star^2 = -\operatorname{id}$, and the eigenvalues of $\star$ on 2-forms are $\pm i$. Self-duality in Lorentzian signature therefore requires complexification, leading to the distinction between the complexified self-dual and anti-self-dual Weyl curvatures in general relativity. The present module handles only the Euclidean (positive-definite) case; the Lorentzian extension will require additional sign-tracking infrastructure.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>M. Nakahara, <em>Geometry, Topology and Physics</em>, 2nd ed., Institute of Physics Publishing, 2003. <a href="https://doi.org/10.1201/9781315275826">doi:10.1201/9781315275826</a>. §7.9: Hodge star operator; Eq. (7.171): the involution property $\star^2 = (-1)^{k(n-k)}$.</li>
+<li>F. W. Warner, <em>Foundations of Differentiable Manifolds and Lie Groups</em>, Graduate Texts in Mathematics 94, Springer, 1983. <a href="https://doi.org/10.1007/978-1-4757-1799-0">doi:10.1007/978-1-4757-1799-0</a>. Chapter 6: the codifferential $\delta = \star d \star$, the Hodge–de Rham Laplacian, and harmonic forms.</li>
+<li>J. Jost, <em>Riemannian Geometry and Geometric Analysis</em>, 7th ed., Universitext, Springer, 2017. <a href="https://doi.org/10.1007/978-3-319-61860-9">doi:10.1007/978-3-319-61860-9</a>. §4.1: differential forms and the Hodge star via oriented orthonormal bases and the volume form.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

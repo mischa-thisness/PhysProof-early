@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilbert Space QM — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Hilbert Space Quantum Mechanics: States, Observables, and the Uncertainty Principle</h2>
+
+<p>
+Every quantum theory — from the textbook hydrogen atom to the Standard Model of particle physics — rests on a single mathematical scaffold: a complex Hilbert space $\mathcal{H}$ whose unit vectors encode the states of a physical system, whose self-adjoint operators encode the measurable quantities, and whose inner product encodes the probabilities of measurement outcomes. This framework, crystallized by von Neumann in the early 1930s and refined by generations of mathematical physicists, is not merely a convenient formalism: it is the unique structure (up to natural equivalences) that simultaneously respects the superposition principle, guarantees real-valued measurement outcomes, and produces a consistent probability calculus. The module <code>PhysProof.Physics.Quantum.HilbertSpaceQM</code> formalizes this scaffold in Lean 4, building atop Mathlib's <code>InnerProductSpace</code> and <code>ContinuousLinearMap</code> libraries to state and prove the core results that every subsequent quantum construction — Schrödinger evolution, the harmonic oscillator, second quantization, and ultimately the Wightman axioms — will depend upon.
+</p>
+
+<p>
+The physical stakes are immediate. The uncertainty principle $\Delta A \cdot \Delta B \geq \tfrac{1}{2}|\langle [A,B] \rangle|$ is not a statement about experimental imprecision; it is a theorem about the geometry of Hilbert space, derivable from the Cauchy–Schwarz inequality alone. Unitarity of time evolution $U(t) = e^{-iHt}$ is not an optional postulate; it is the mathematical guarantee that probabilities sum to one at all times — the conservation law without which quantum field theory would be internally inconsistent. Ehrenfest's theorem, connecting quantum expectation values to classical equations of motion, is the bridge that ensures the classical limit emerges correctly. All three results are proved in full in the formalization, with no <code>sorry</code> placeholders. The deliberate restriction to bounded self-adjoint operators keeps the current module clean and self-contained; the physically essential generalization to unbounded operators (where the distinction between symmetric and truly self-adjoint becomes critical) is deferred to the dedicated <code>UnboundedOperator</code> module that feeds into the spectral theory pipeline toward the Yang–Mills problem.
+</p>
+
+<h2>1. Quantum States</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Quantum State).</span>
+Let $\mathcal{H}$ be a complex Hilbert space, i.e., a complete inner product space over $\mathbb{C}$. A <em>pure quantum state</em> is a unit vector $\psi \in \mathcal{H}$ satisfying $\|\psi\| = 1$. Formally,
+$$
+\operatorname{QuantumState}(\mathcal{H}) \;=\; \{\, \psi \in \mathcal{H} \mid \|\psi\| = 1 \,\}.
+$$
+</div>
+
+<p>
+In the Lean formalization, this is realized as a subtype:
+<code>def QuantumState (H : Type*) [...] := { ψ : H // ‖ψ‖ = 1 }</code>,
+where the typeclass assumptions <code>[NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]</code> encode the Hilbert space axioms. Physically, two unit vectors $\psi$ and $e^{i\theta}\psi$ represent the same physical state — the space of distinct states is the projective Hilbert space $\mathbb{P}\mathcal{H}$ — but for algebraic computations (inner products, expectation values, operator application) one works with representatives, and the formalization follows this standard convention.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Vacuum State).</span>
+A unit vector $\Omega \in \mathcal{H}$ is a <em>vacuum state</em> for a Hamiltonian $H_{\text{op}} : \mathcal{H} \to \mathcal{H}$ if $\|\Omega\| = 1$ and $H_{\text{op}}\,\Omega = 0$. That is, $\Omega$ is a ground state with zero energy eigenvalue.
+</div>
+
+<p>
+The vacuum state will play a distinguished role in quantum field theory, where the Wightman axioms demand a unique (up to phase) Poincaré-invariant vacuum vector. Its definition here is preparatory.
+</p>
+
+<h2>2. Observables and the Spectrum</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Observable).</span>
+An <em>observable</em> on $\mathcal{H}$ is a bounded continuous linear map $A : \mathcal{H} \to \mathcal{H}$ that is self-adjoint:
+$$
+\langle A x,\, y \rangle \;=\; \langle x,\, A y \rangle \quad \text{for all } x, y \in \mathcal{H}.
+$$
+Equivalently, $A^* = A$ where $A^*$ denotes the Hilbert-space adjoint.
+</div>
+
+<p>
+In the formalization, an observable is a structure bundling a <code>ContinuousLinearMap</code> with a proof of <code>IsSelfAdjoint</code>. The restriction to bounded operators is a deliberate simplification: physically important observables such as position and momentum are unbounded, and their rigorous treatment requires careful attention to domains (the distinction between symmetric and self-adjoint operators that fills chapters of Reed and Simon [3]). The bounded case already suffices for finite-dimensional quantum mechanics, spin observables, and the algebraic framework that will eventually connect to the $C^*$-algebraic approach to QFT.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Spectrum).</span>
+The <em>spectrum</em> of an observable $A$ is the set of $\lambda \in \mathbb{C}$ for which $A - \lambda I$ is not invertible:
+$$
+\sigma(A) \;=\; \{\, \lambda \in \mathbb{C} \mid (A - \lambda I) \text{ is not invertible in } B(\mathcal{H})\,\}.
+$$
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Reality of the Spectrum).</span>
+If $A$ is a self-adjoint bounded operator on $\mathcal{H}$, then $\sigma(A) \subseteq \mathbb{R}$. More precisely, every $z \in \sigma(A)$ satisfies $\operatorname{Im}(z) = 0$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-label">Proof.</span>
+This is a direct application of the Mathlib result <code>IsSelfAdjoint.im_eq_zero_of_mem_spectrum</code>. Given $z \in \sigma(A)$ and the hypothesis $A^* = A$, one shows that if $\operatorname{Im}(z) \neq 0$ then $A - zI$ would be bounded below (since $\|(A - zI)x\| \geq |\operatorname{Im}(z)|\,\|x\|$ for self-adjoint $A$) and surjective, contradicting $z \in \sigma(A)$. The formal proof is a single-line invocation:
+<code>exact A.isSelfAdj.im_eq_zero_of_mem_spectrum hz</code>. <span class="qed">∎</span>
+</div>
+
+<p>
+Physically, the reality of the spectrum is the mathematical expression of the postulate that measurement outcomes are real numbers. This seemingly elementary fact has deep consequences: it is what forces observables to be self-adjoint (not merely symmetric), and in the unbounded setting it is the reason one must carefully verify self-adjointness rather than assuming it.
+</p>
+
+<h2>3. Expectation Values and the Born Rule</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Expectation Value).</span>
+The <em>expectation value</em> of an observable $A$ in a quantum state $\psi$ is
+$$
+\langle A \rangle_\psi \;=\; \operatorname{Re}\!\big(\langle \psi,\, A\psi \rangle\big).
+$$
+</div>
+
+<p>
+The use of $\operatorname{Re}$ in the definition is purely defensive: the following theorem guarantees that the imaginary part vanishes, so $\langle A \rangle_\psi = \langle \psi, A\psi \rangle$ as a real number. Taking the real part in the definition makes the function land in $\mathbb{R}$ by construction, which simplifies downstream type-theoretic reasoning in Lean.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Expectation Values are Real).</span>
+For any observable $A$ and quantum state $\psi$,
+$$
+\operatorname{Im}\!\big(\langle \psi,\, A\psi \rangle\big) = 0.
+$$
+</div>
+
+<div class="thm-proof">
+<span class="proof-label">Proof.</span>
+The proof proceeds by showing that $\langle \psi, A\psi \rangle$ equals its own complex conjugate — which forces the imaginary part to vanish. From self-adjointness $A^* = A$ one computes:
+$$
+\overline{\langle \psi,\, A\psi \rangle} \;=\; \langle A\psi,\, \psi \rangle \;=\; \langle A^*\psi,\, \psi \rangle \;=\; \langle \psi,\, A\psi \rangle,
+$$
+where the first equality is the conjugate-symmetry of the inner product, and the last uses $A^* = A$. The Lean proof assembles this chain via <code>inner_conj_symm</code> and <code>ContinuousLinearMap.adjoint_inner_left</code>, concluding with the criterion <code>RCLike.conj_eq_iff_im</code> that $\bar{z} = z$ implies $\operatorname{Im}(z) = 0$. <span class="qed">∎</span>
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Variance and Standard Deviation).</span>
+The <em>variance</em> of observable $A$ in state $\psi$ is
+$$
+\operatorname{Var}_\psi(A) \;=\; \langle A^2 \rangle_\psi - \langle A \rangle_\psi^2,
+$$
+and the <em>standard deviation</em> (or uncertainty) is $\Delta_\psi A = \sqrt{\operatorname{Var}_\psi(A)}$.
+</div>
+
+<p>
+The formalization notes that $A^2 = A \circ A$ is again self-adjoint when $A$ is (using <code>IsSelfAdjoint.pow 2</code>), so the expectation value $\langle A^2 \rangle_\psi$ is well-defined via the same machinery.
+</p>
+
+<h2>4. The Commutator and Compatibility</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Commutator).</span>
+The <em>commutator</em> of two bounded operators $A, B : \mathcal{H} \to \mathcal{H}$ is
+$$
+[A, B] \;=\; AB - BA.
+$$
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Compatibility).</span>
+Two observables $A$ and $B$ are <em>compatible</em> (simultaneously measurable) if and only if $[A, B] = 0$.
+</div>
+
+<p>
+Compatibility is the formal expression of a deep physical fact: one can assign simultaneous definite values to two observables if and only if they commute. When $[A,B] \neq 0$, no quantum state can be a simultaneous eigenstate of both, and the uncertainty principle quantifies the resulting trade-off.
+</p>
+
+<h2>5. The Robertson Uncertainty Principle</h2>
+
+<p>
+The uncertainty principle — perhaps the most iconic result in all of quantum mechanics — is not a vague philosophical statement about the limits of knowledge. It is a precise inequality, provable from the axioms of Hilbert space alone, that constrains the product of standard deviations of any two observables in any state. The version formalized here is the Robertson inequality, generalizing Heisenberg's original position-momentum relation to arbitrary observable pairs.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Robertson Uncertainty Principle).</span>
+For any two observables $A$, $B$ and any quantum state $\psi$,
+$$
+\Delta_\psi A \;\cdot\; \Delta_\psi B \;\geq\; \frac{1}{2}\,\big|\langle [A, B] \rangle_\psi\big|.
+$$
+</div>
+
+<div class="thm-proof">
+<span class="proof-label">Proof.</span>
+The proof proceeds in four steps, each translating a physical intuition into a precise inequality.
+
+<p><strong>Step 1 (Shift to centered operators).</strong> Define the shifted operators
+$$
+A' = A - \langle A \rangle_\psi \cdot I, \qquad B' = B - \langle B \rangle_\psi \cdot I.
+$$
+The key identity is
+$$
+\operatorname{Var}_\psi(A) = \|A'\psi\|^2,
+$$
+which rewrites the algebraic variance as a squared norm. This follows from expanding $\|A\psi - \langle A\rangle_\psi \cdot \psi\|^2$ using the unit-norm condition $\|\psi\| = 1$ and the definition of the expectation value. Formally, the Lean proof establishes this in the lemma <code>norm_sq_shifted</code>.</p>
+
+<p><strong>Step 2 (Commutator identity).</strong> The commutator is invariant under shifting:
+$$
+[A', B'] = [A, B].
+$$
+This is immediate since $A'$ and $B'$ differ from $A$ and $B$ by scalar multiples of the identity, and $[I, \cdot] = 0$.</p>
+
+<p><strong>Step 3 (The imaginary-part inequality).</strong> For any two vectors $u, v \in \mathcal{H}$, the Cauchy–Schwarz inequality gives $|\langle u, v \rangle|^2 \leq \|u\|^2 \|v\|^2$. Taking $u = A'\psi$ and $v = B'\psi$, and noting that the imaginary part of a complex number is bounded by its absolute value $|\operatorname{Im}(z)| \leq |z|$, one obtains:
+$$
+\|A'\psi\|^2 \cdot \|B'\psi\|^2 \;\geq\; |\langle A'\psi,\, B'\psi \rangle|^2 \;\geq\; \big(\operatorname{Im}\langle A'\psi,\, B'\psi \rangle\big)^2.
+$$
+</p>
+
+<p><strong>Step 4 (Connect to the commutator).</strong> The imaginary part of $\langle A'\psi, B'\psi \rangle$ is directly related to the commutator expectation value:
+$$
+\operatorname{Im}\langle A'\psi,\, B'\psi \rangle \;=\; \frac{1}{2}\,\operatorname{Im}\langle \psi,\, [A, B]\,\psi \rangle.
+$$
+To see this, note that $\langle A'\psi, B'\psi \rangle = \langle \psi, A'B'\psi \rangle$ (by self-adjointness of $A'$), while $\overline{\langle A'\psi, B'\psi \rangle} = \langle B'\psi, A'\psi \rangle = \langle \psi, B'A'\psi \rangle$. Subtracting and dividing by $2i$ extracts the imaginary part as $\frac{1}{2}\langle \psi, [A', B']\psi \rangle / i$, and using $[A',B'] = [A,B]$ from Step 2 completes the calculation.</p>
+
+<p>Combining all four steps and taking square roots yields the Robertson inequality. The Lean proof chains <code>norm_sq_shifted</code>, the commutator identity, the triangle inequality, and <code>abs_inner_le_norm</code> (Cauchy–Schwarz) in a single calculational block.</p>
+<span class="qed">∎</span>
+</div>
+
+<p>
+When specialized to position $\hat{x}$ and momentum $\hat{p}$ with $[\hat{x}, \hat{p}] = i\hbar I$, one recovers Heisenberg's famous $\Delta x \cdot \Delta p \geq \hbar/2$. This is confirmed in every quantum optics and matter-wave experiment ever performed, from the original electron diffraction observations to modern squeezed-state experiments that saturate the bound.
+</p>
+
+<h2>6. Unitary Time Evolution</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Unitarity of Time Evolution).</span>
+Let $H$ be a bounded self-adjoint operator (the Hamiltonian). The time-evolution operator $U(t) = e^{-iHt}$ is unitary for all $t \in \mathbb{R}$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-label">Proof.</span>
+The argument rests on a single algebraic observation: if $H$ is self-adjoint ($H^* = H$), then $-iH$ is skew-adjoint:
+$$
+(-iH)^* = \overline{(-i)}\,H^* = i\,H = -(- iH).
+$$
+The exponential of a skew-adjoint operator is unitary — this is a standard result in the theory of operator algebras, available in Mathlib as <code>exp_mem_unitary_of_mem_skewAdjoint</code>. The Lean proof verifies the skew-adjointness of $-iHt$ (which amounts to checking that $(-it) \cdot H$ remains skew-adjoint for real $t$) and then invokes this result directly.
+
+<p>For unbounded Hamiltonians, this elementary exponential argument does not apply (the exponential series need not converge in operator norm). The correct generalization is Stone's theorem, which establishes a bijective correspondence between strongly continuous one-parameter unitary groups $\{U(t)\}_{t \in \mathbb{R}}$ and self-adjoint (possibly unbounded) operators. That generalization is handled in the <code>UnboundedOperator</code> module.</p>
+<span class="qed">∎</span>
+</div>
+
+<p>
+Unitarity is the mathematical statement that probabilities are conserved under time evolution: if $\|\psi(0)\| = 1$ then $\|\psi(t)\| = \|U(t)\psi(0)\| = 1$ for all $t$. Without this property, quantum mechanics would be internally inconsistent — and quantum field theory, which is built on the same Hilbert-space framework, would be meaningless. The unitarity condition reappears as a fundamental axiom in the Wightman framework and in the construction of the Yang–Mills quantum field theory that PhysProof ultimately targets.
+</p>
+
+<h2>7. Ehrenfest's Theorem</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Ehrenfest).</span>
+Let $A$ be a time-independent observable and $H$ the Hamiltonian. Then the time derivative of the expectation value of $A$ in the Heisenberg picture satisfies
+$$
+\frac{d}{dt}\langle A \rangle_{\psi(t)} \;=\; -i\,\langle [A,\, H] \rangle_{\psi(t)}.
+$$
+(Here we set $\hbar = 1$; restoring units gives $\frac{d}{dt}\langle A\rangle = \frac{1}{i\hbar}\langle [A, H]\rangle$.)
+</div>
+
+<div class="thm-proof">
+<span class="proof-label">Proof.</span>
+In the bounded-operator setting, the time-evolved state is $\psi(t) = e^{-iHt}\psi(0)$, and the expectation value is
+$$
+\langle A \rangle_{\psi(t)} = \langle e^{-iHt}\psi,\, A\, e^{-iHt}\psi \rangle = \langle \psi,\, e^{iHt} A\, e^{-iHt}\psi \rangle.
+$$
+Differentiating the Heisenberg-picture operator $A_H(t) = e^{iHt} A\, e^{-iHt}$ at $t = 0$ gives
+$$
+\frac{d}{dt}\Big|_{t=0} A_H(t) = iHA - iAH = -i[A, H],
+$$
+using the product rule for the exponential and the identity $\frac{d}{dt}e^{Bt}\big|_{t=0} = B$. Taking the inner product with $\psi$ on both sides yields the result.
+
+<p>The Lean proof computes this derivative for bounded operators using Mathlib's differentiation infrastructure for continuous linear maps, establishing that the derivative of $t \mapsto \langle \psi, e^{iHt}Ae^{-iHt}\psi\rangle$ equals $-i\langle \psi, [A,H]\psi\rangle$ by expanding the product rule and simplifying with the adjoint relation $(e^{-iHt})^* = e^{iHt}$ (which follows from unitarity).</p>
+<span class="qed">∎</span>
+</div>
+
+<p>
+Ehrenfest's theorem is the bridge between quantum and classical mechanics. When applied to position and momentum operators with the Coulomb Hamiltonian, it yields $\frac{d}{dt}\langle \hat{x}\rangle = \langle \hat{p}\rangle/m$ and $\frac{d}{dt}\langle \hat{p}\rangle = -\langle \nabla V\rangle$, which are Newton's equations for the expectation values. The deviation from classical trajectories arises precisely when $\langle \nabla V \rangle \neq \nabla V(\langle \hat{x}\rangle)$, i.e., when the potential is sufficiently nonlinear that the wave packet's spatial extent matters — the hallmark of genuinely quantum behavior.
+</p>
+
+<h2>8. Summary of the Formalization</h2>
+
+<p>
+The module is entirely sorry-free. The five major results and their logical dependencies form a clean chain:
+</p>
+
+<p>
+<strong>Self-adjointness</strong> (the defining property of observables) feeds into:
+</p>
+<ol style="list-style-type: none; padding-left: 1em;">
+<li>$(i)$ <strong>expectationValue_real</strong> — via conjugate symmetry of the inner product and $A^* = A$;</li>
+<li>$(ii)$ <strong>spectrum_real</strong> — via the resolvent estimate $\|(A - zI)^{-1}\| \leq 1/|\operatorname{Im}(z)|$;</li>
+<li>$(iii)$ <strong>uncertainty_principle</strong> — via the variance-as-norm identity, Cauchy–Schwarz, and the commutator–imaginary-part connection;</li>
+<li>$(iv)$ <strong>timeEvolution_unitary</strong> — via the observation that $-iH$ is skew-adjoint when $H$ is self-adjoint;</li>
+<li>$(v)$ <strong>ehrenfest</strong> — via the product rule for operator exponentials and unitarity from $(iv)$.</li>
+</ol>
+
+<p>
+The deliberate restriction to bounded operators avoids the domain subtleties that plague the unbounded case (where symmetric $\neq$ self-adjoint, and the distinction is physically consequential — a symmetric operator with multiple self-adjoint extensions leads to ambiguous physics). The unbounded generalization, which is essential for position, momentum, and generic Hamiltonians, is handled in the <code>UnboundedOperator</code> module, and the spectral theorem for unbounded self-adjoint operators (which underlies the Born rule in its full generality via projection-valued measures) is the subject of the spectral theory pipeline. Together, these modules provide the operator-theoretic foundation upon which the Wightman axioms and the Yang–Mills existence and mass gap problem are ultimately built.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>J. von Neumann, <em>Mathematical Foundations of Quantum Mechanics</em>, Princeton University Press, 1932. Ch. III–IV: Hilbert space formulation, self-adjoint operators as observables, and the spectral theorem for measurement.</li>
+<li>J. J. Sakurai, <em>Modern Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2020. Ch. 1: states as kets in Hilbert space, observables as Hermitian operators, Born rule, and the uncertainty principle.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1972. Ch. VII–VIII: self-adjoint operators, spectral theorem, and functional calculus — the rigorous foundation.</li>
+<li>D. J. Griffiths, <em>Introduction to Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2018. Ch. 1, 3: measurement postulates, Born rule, and the generalized uncertainty principle.</li>
+<li>G. Teschl, <em>Mathematical Methods in Quantum Mechanics: With Applications to Schrödinger Operators</em>, 2nd ed., American Mathematical Society, 2014. Ch. 2–3: Hilbert space axioms, self-adjointness criteria, and the spectral theorem for unbounded operators.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

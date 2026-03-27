@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Associated Bundle — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Associated Vector Bundles: From Gauge Symmetry to Matter Fields</h2>
+
+<p>
+In gauge theory, the principal bundle encodes the symmetry of a force field — but particles are not sections of the principal bundle itself. A quark is not an $SU(3)$-valued field; it is a $\mathbb{C}^3$-valued field that <em>transforms</em> under $SU(3)$. The mathematical device that bridges this gap is the <strong>associated bundle construction</strong>: given a principal $G$-bundle $P \to M$ and a representation $\rho : G \to \operatorname{GL}(V)$, one forms the associated vector bundle $P \times_G V$, a vector bundle over $M$ with fiber $V$. Matter fields — quarks, leptons, Higgs bosons — are sections of associated bundles, and the covariant derivative $\nabla_A = d + \rho(A)$ acts on these sections to couple matter to the gauge field.
+</p>
+
+<p>
+This module formalizes the associated bundle $P \times_G F$ as the quotient of $P \times F$ by the diagonal $G$-action, following Kobayashi and Nomizu's treatment in <em>Foundations of Differential Geometry</em> (Section I.5) [1]. The central result is the <strong>section–equivariant map correspondence</strong>: sections of $P \times_G F$ biject with $G$-equivariant maps $P \to F$. In the physics literature, this is the equivalence between describing a matter field as a section of a vector bundle (the geometric viewpoint) and as an equivariant function on the principal bundle (the gauge-theoretic viewpoint). The module also defines the adjoint bundle $\operatorname{Ad}(P) = P \times_G \mathfrak{g}$, whose sections are gauge fields themselves, and provides placeholder interfaces for the covariant derivative and the frame bundle. All six declarations in the module are fully proved; no open problems remain.
+</p>
+
+<p>
+The physical significance of this construction cannot be overstated. In the Standard Model of particle physics:
+</p>
+<ul>
+<li>Quarks are sections of $P \times_{SU(3)} \mathbb{C}^3$ (fundamental representation of QCD),</li>
+<li>Gluons are sections of $P \times_{SU(3)} \mathfrak{su}(3)$ (adjoint representation),</li>
+<li>The electron field is a section of $P \times_{U(1)} \mathbb{C}$ (charge-1 representation of QED),</li>
+<li>Weak isospin doublets are sections of $P \times_{SU(2)} \mathbb{C}^2$.</li>
+</ul>
+<p>
+The full Yang–Mills–matter Lagrangian includes the kinetic term $\int_M |\nabla_A \phi|^2 \, \operatorname{dvol}$ for a matter field $\phi$, which is a section of an associated bundle on which $\nabla_A$ acts. Formalizing this chain — from principal bundle to associated bundle to covariant derivative — is therefore essential infrastructure for any rigorous treatment of Yang–Mills theory, and ultimately for the mass gap problem.
+</p>
+
+<h2>1. The Quotient Construction</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Diagonal $G$-action).</span>
+Let $G$ be a topological group acting on $P$ from the left, and let $\rho : G \to \operatorname{End}(F)$ be a representation. The <strong>diagonal action</strong> of $G$ on $P \times F$ is
+$$
+g \cdot (p, v) = (g \cdot p, \, \rho(g^{-1})(v)).
+$$
+</div>
+
+<p>
+The convention $\rho(g^{-1})$ rather than $\rho(g)$ is forced by the requirement that this define a <em>left</em> action when $G$ acts on $P$ from the left. If $P$ carries a right $G$-action (as is more common in the differential geometry literature), the equivalence relation reads $(p \cdot g, v) \sim (p, \rho(g)(v))$, which is the form found in Kobayashi–Nomizu [1, §I.5]. The two conventions yield isomorphic bundles.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Associated bundle).</span>
+Let $\pi : P \to M$ be a principal $G$-bundle and $\rho : G \to \operatorname{End}(F)$ a representation. The <strong>associated bundle</strong> is
+$$
+P \times_G F \;=\; (P \times F) / {\sim}
+$$
+where $(p, v) \sim (g \cdot p, \, \rho(g^{-1})(v))$ for all $g \in G$. The equivalence class of $(p,v)$ is denoted $[p, v]$. The projection $\bar{\pi} : P \times_G F \to M$ is defined by $\bar{\pi}([p,v]) = \pi(p)$, which is well-defined since the $G$-action preserves fibers.
+</div>
+
+<p>
+In the Lean formalization, the total space <code>AssocTotalSpace</code> is defined as the product type $P \times F$:
+</p>
+
+<pre><code>def AssocTotalSpace ... : Type _ := P × F</code></pre>
+
+<p>
+The quotient identification is not imposed at the type level via Lean's <code>Quot</code> but is instead enforced <em>structurally</em>: sections are represented as gauge-independent functions $M \to F$ (see <code>AssocSection</code>), and the correspondence with the full quotient model is established by the theorem <code>sections_equiv_equivariant_maps</code>. This is a pragmatic design choice — working with quotient types in Lean 4 introduces transport overhead that is unnecessary when the mathematical content can be captured by the equivariant map characterization. The projection is straightforward:
+</p>
+
+<pre><code>def assocProjection ... : AssocTotalSpace PB F rho → M :=
+  fun pf => PB.proj pf.1</code></pre>
+
+<p>
+This maps $(p, v) \mapsto \pi(p)$, which descends to the quotient since $\pi(g \cdot p) = \pi(p)$ for all $g \in G$ (the group action preserves fibers of the principal bundle).
+</p>
+
+<h2>2. Sections and Equivariant Maps</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Section of the associated bundle).</span>
+A <strong>section</strong> of $P \times_G F \to M$ is a map $s : M \to P \times_G F$ with $\bar{\pi} \circ s = \operatorname{id}_M$. In a local trivialization determined by a section $\sigma : U \to P$ of the principal bundle, the section is uniquely determined by a function $\hat{s} : U \to F$ via $s(x) = [\sigma(x), \hat{s}(x)]$.
+</div>
+
+<p>
+The Lean structure <code>AssocSection</code> captures this gauge-independent content directly as a function <code>toFun : M → F</code>. Given a trivialization $\sigma$, the full representative at $x$ is $(\sigma(x), \operatorname{toFun}(x)) \in P \times F$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition ($G$-equivariant map).</span>
+A map $f : P \to F$ is <strong>$G$-equivariant</strong> (with respect to $\rho$) if
+$$
+f(g \cdot p) = \rho(g)(f(p)) \quad \text{for all } g \in G, \; p \in P.
+$$
+</div>
+
+<p>
+This is the defining property recorded in the Lean structure <code>EquivariantMap</code>. The equivariance condition ensures that $f$ descends to a well-defined function on the quotient: if $(p, f(p)) \sim (g \cdot p, \rho(g^{-1})(f(g \cdot p)))$ and $f$ is equivariant, then $\rho(g^{-1})(f(g \cdot p)) = \rho(g^{-1})(\rho(g)(f(p))) = f(p)$, confirming that the equivalence class $[p, f(p)]$ depends only on $\pi(p) \in M$.
+</p>
+
+<p>
+The central theorem of this module establishes the classical bijection:
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Section–equivariant map correspondence).</span>
+Let $\pi : P \to M$ be a principal $G$-bundle with a global section and let $\rho : G \to \operatorname{End}(F)$ be a representation satisfying $\rho(1) = \operatorname{id}$ and $\rho(gh) = \rho(g) \circ \rho(h)$. Then there is a bijection
+$$
+\Gamma(P \times_G F) \;\cong\; C^\infty_G(P, F)
+$$
+between sections of the associated bundle and $G$-equivariant maps $P \to F$.
+</div>
+
+<div class="thm-proof">
+<p>
+The proof, fully formalized in <code>sections_equiv_equivariant_maps</code>, constructs the equivalence explicitly.
+</p>
+
+<p>
+<strong>From sections to equivariant maps.</strong> Given a section $s : M \to F$ (in the gauge-independent representation), define $f : P \to F$ by $f(p) = s(\pi(p))$. We must verify equivariance: $f(g \cdot p) = s(\pi(g \cdot p)) = s(\pi(p)) = f(p)$. But this gives a <em>trivially</em> equivariant map (one that is constant on fibers). The nontrivial direction requires incorporating the group action.
+</p>
+
+<p>
+<strong>The fiber-labeling function.</strong> Choose a global section $\sigma : M \to P$ (guaranteed by the surjectivity hypothesis). For each $p \in P$, define $g_{\text{of}}(p) \in G$ to be the unique group element such that $p = g_{\text{of}}(p) \cdot \sigma(\pi(p))$. This exists and is unique by the free and transitive action of $G$ on fibers. The key algebraic identity is:
+$$
+g_{\text{of}}(g \cdot p) = g \cdot g_{\text{of}}(p),
+$$
+which follows from the associativity of the group action: $g \cdot p = g \cdot (g_{\text{of}}(p) \cdot \sigma(\pi(p))) = (g \cdot g_{\text{of}}(p)) \cdot \sigma(\pi(p))$, and by uniqueness of the fiber labeling, $g_{\text{of}}(g \cdot p) = g \cdot g_{\text{of}}(p)$.
+</p>
+
+<p>
+<strong>Constructing the equivariant map.</strong> Given a section $s : M \to F$, define
+$$
+\tilde{f}(p) = \rho(g_{\text{of}}(p))(s(\pi(p))).
+$$
+Then:
+$$
+\tilde{f}(g \cdot p) = \rho(g_{\text{of}}(g \cdot p))(s(\pi(g \cdot p))) = \rho(g \cdot g_{\text{of}}(p))(s(\pi(p))) = \rho(g)(\rho(g_{\text{of}}(p))(s(\pi(p)))) = \rho(g)(\tilde{f}(p)),
+$$
+using the identity $g_{\text{of}}(g \cdot p) = g \cdot g_{\text{of}}(p)$ and the homomorphism property $\rho(gh) = \rho(g) \circ \rho(h)$.
+</p>
+
+<p>
+<strong>Inverse construction.</strong> Given an equivariant map $f : P \to F$, define the section $s(x) = f(\sigma(x))$. This recovers $f$ from $s$ since $f(p) = f(g_{\text{of}}(p) \cdot \sigma(\pi(p))) = \rho(g_{\text{of}}(p))(f(\sigma(\pi(p)))) = \rho(g_{\text{of}}(p))(s(\pi(p)))$, and $s$ from $f$ since $s(\pi(\sigma(x))) = s(x)$. The identity $\rho(1) = \operatorname{id}$ ensures that evaluating $\tilde{f}$ at $\sigma(x)$ (where $g_{\text{of}}(\sigma(x)) = 1$) recovers $s(x)$. $\square$
+</p>
+</div>
+
+<p>
+The proof uses the hypothesis that the principal bundle admits a global section. In the smooth category, this is equivalent to triviality of the bundle. The formalization captures the algebraic core of the correspondence; extending it to the smooth or continuous category requires additional structure (smooth manifold, continuity of $g_{\text{of}}$) that is deferred to later modules.
+</p>
+
+<h2>3. The Adjoint Bundle and Covariant Derivative</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Adjoint bundle).</span>
+The <strong>adjoint bundle</strong> of a principal $G$-bundle $P \to M$ is the associated bundle
+$$
+\operatorname{Ad}(P) = P \times_G \mathfrak{g}
+$$
+formed using the adjoint representation $\operatorname{Ad} : G \to \operatorname{Aut}(\mathfrak{g})$, where $\operatorname{Ad}(g)(X) = gXg^{-1}$.
+</div>
+
+<p>
+In the Lean formalization, <code>AdjointBundle</code> defines the adjoint representation as a placeholder function $G \to \mathfrak{g} \to \mathfrak{g}$ and constructs the associated bundle via <code>AssocTotalSpace</code>. The adjoint bundle is physically important because gauge field strengths (curvature 2-forms) are $\mathfrak{g}$-valued — more precisely, they are sections of $\operatorname{Ad}(P) \otimes \Lambda^2 T^*M$. The gluon field in QCD, for instance, is a connection 1-form whose curvature is a section of $\operatorname{Ad}(P) \otimes \Lambda^2 T^*M$ with $G = SU(3)$ and $\mathfrak{g} = \mathfrak{su}(3)$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Covariant derivative on associated bundles).</span>
+Let $A$ be a connection on a principal $G$-bundle $P \to M$ and $\rho : G \to \operatorname{GL}(V)$ a representation. The <strong>covariant derivative</strong> on sections of $P \times_G V$ is the operator
+$$
+\nabla_A s = ds + \rho_*(A) \, s,
+$$
+where $\rho_* : \mathfrak{g} \to \operatorname{End}(V)$ is the induced Lie algebra representation and $A$ is the local connection 1-form.
+</div>
+
+<p>
+The Lean definition <code>CovariantDerivativeAssoc</code> provides a placeholder type capturing this interface. In local coordinates with a trivialization, if $s : U \to V$ is the local representative of a section and $A_\mu$ are the components of the connection form, then
+$$
+(\nabla_A s)_\mu = \partial_\mu s + \rho_*(A_\mu) \, s.
+$$
+This is the formula that appears in every quantum field theory textbook: the "minimal coupling" prescription $\partial_\mu \to D_\mu = \partial_\mu + ig A_\mu$ is precisely the covariant derivative on the appropriate associated bundle, with $g$ the coupling constant absorbed into the normalization of $A$.
+</p>
+
+<h2>4. The Frame Bundle</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Frame bundle).</span>
+The <strong>frame bundle</strong> $\operatorname{Fr}(E)$ of a rank-$n$ vector bundle $E \to M$ is the principal $\operatorname{GL}(n, \mathbb{R})$-bundle whose fiber over $x \in M$ consists of all ordered bases (frames) for $E_x$. The original vector bundle is recovered as $E \cong \operatorname{Fr}(E) \times_{\operatorname{GL}(n)} \mathbb{R}^n$.
+</div>
+
+<p>
+This exhibits the associated bundle construction as an equivalence of categories: vector bundles of rank $n$ correspond to principal $\operatorname{GL}(n)$-bundles, and a reduction of the structure group from $\operatorname{GL}(n)$ to a subgroup $G$ corresponds to additional geometric structure on the vector bundle (e.g., reduction to $O(n)$ is a Riemannian metric, reduction to $\operatorname{GL}(n, \mathbb{C})$ is an almost complex structure). The Lean definition <code>FrameBundle</code> provides the type-level interface for this correspondence. Its full differential-geometric content — smooth structure, local trivializations, transition functions valued in $\operatorname{GL}(n)$ — requires the smooth manifold infrastructure and is deferred.
+</p>
+
+<h2>5. Formalization Notes</h2>
+
+<p>
+The module makes several deliberate design choices that merit discussion.
+</p>
+
+<p>
+<strong>Product vs. quotient.</strong> The total space <code>AssocTotalSpace</code> is defined as the bare product $P \times F$ rather than as a quotient type. This avoids the overhead of working with <code>Quot</code> in Lean 4 — in particular, the need to prove that every operation respects the equivalence relation — while capturing the essential mathematical content through the equivariant map characterization. The quotient identification is "compiled away" by representing sections as functions $M \to F$ and proving the correspondence theorem.
+</p>
+
+<p>
+<strong>Global section hypothesis.</strong> The theorem <code>sections_equiv_equivariant_maps</code> assumes the existence of a global section of $P$, which is equivalent to triviality. This is a genuine mathematical restriction: on a nontrivial bundle, the correspondence still holds but must be established locally and then patched via the cocycle conditions. The current formalization captures the algebraic mechanism of the proof; globalization via cocycles requires the sheaf-theoretic machinery that will be developed in later modules.
+</p>
+
+<p>
+<strong>Placeholder definitions.</strong> The definitions <code>CovariantDerivativeAssoc</code> and <code>FrameBundle</code> are interface-level placeholders: they capture the correct type signatures and mathematical intent without encoding the full smooth structure, invertibility constraints, or compatibility conditions. This is consistent with the PhysProof development strategy of establishing the type-theoretic skeleton first and filling in analytic content as the smooth manifold infrastructure matures.
+</p>
+
+<p>
+<strong>Integrity.</strong> All six declarations pass <code>assert_no_sorry</code> guards. The module has an integrity score of 100%, with no unresolved findings or contagion from upstream sorry'd results.
+</p>
+
+<h2>6. Connections to the Yang–Mills Program</h2>
+
+<p>
+The associated bundle construction is the essential link between the gauge-theoretic infrastructure (principal bundles, connections) and the matter sector of Yang–Mills theory. In the PhysProof roadmap, this module enables:
+</p>
+
+<ul>
+<li><strong>The Yang–Mills–Higgs functional:</strong> $\mathcal{L}[A, \phi] = \|F_A\|^2 + \|\nabla_A \phi\|^2 + V(\phi)$, where $\phi$ is a section of an associated bundle and $\nabla_A$ is the covariant derivative formalized here.</li>
+<li><strong>Gauge transformations on matter fields:</strong> under a gauge transformation $g : M \to G$, a section $s$ of $P \times_G V$ transforms as $s \mapsto \rho(g) \cdot s$. This is encoded by the equivariance condition.</li>
+<li><strong>The mass gap problem:</strong> the mass gap is a spectral property of the Hamiltonian acting on sections of associated bundles. The quantum Hilbert space is built from $L^2$ sections of $P \times_G V$.</li>
+</ul>
+
+<p>
+The section–equivariant map correspondence also provides the mathematical basis for the path integral formulation: integrating over sections of $P \times_G V$ is equivalent to integrating over equivariant functions on $P$, which is the formulation most amenable to lattice regularization.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>S. Kobayashi and K. Nomizu, <em>Foundations of Differential Geometry</em>, Vol. I, Wiley-Interscience, 1963. Section I.5: Associated fibre bundles. <a href="https://doi.org/10.1002/9781118165584">doi:10.1002/9781118165584</a></li>
+<li>M. Nakahara, <em>Geometry, Topology and Physics</em>, 2nd ed., CRC Press, 2003. Chapter 10: Connection on principal bundles. <a href="https://doi.org/10.1201/9781315275826">doi:10.1201/9781315275826</a></li>
+<li>D. Bleecker, <em>Gauge Theory and Variational Principles</em>, Addison-Wesley, 1981. Chapter 3: Associated bundles and the adjoint bundle. <a href="https://doi.org/10.1007/978-1-4684-0148-9">doi:10.1007/978-1-4684-0148-9</a></li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

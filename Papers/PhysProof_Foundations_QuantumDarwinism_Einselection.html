@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einselection — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Einselection: Environment-Induced Superselection</h2>
+
+<p>
+Why do we observe definite outcomes — a cat dead <em>or</em> alive — rather than the quantum superpositions that the Schrödinger equation so readily produces? The answer, according to Wojciech Zurek's program of decoherence and einselection, is that the environment itself acts as a selecting agent. Among all the bases one could use to describe a quantum system, the environment singles out a unique preferred set — the <strong>pointer states</strong> — by rapidly destroying superpositions between them while leaving the pointer states themselves intact [1, 2]. This process, which Zurek termed <em>einselection</em> (environment-induced superselection), is the mechanism that gives rise to the appearance of classical definiteness in a universe governed by quantum mechanics.
+</p>
+
+<p>
+The physical picture is vivid. Consider a quantum system $\mathcal{S}$ — say, a spin degree of freedom or the position of a mesoscopic object — coupled to a large environment $\mathcal{E}$ (photons, air molecules, phonons). The composite system evolves unitarily, but when we examine the system alone by tracing out the environment, we find that most initial states of $\mathcal{S}$ rapidly lose their quantum coherence. Only certain special states — the pointer states — are robust: they become correlated with the environment without themselves becoming entangled in the destructive sense. Superpositions of pointer states, by contrast, become entangled with orthogonal environment records and are effectively destroyed as far as local system measurements are concerned.
+</p>
+
+<p>
+This module formalizes the mathematical core of einselection within a Lean 4 proof assistant, building on the <code>DensityOperator</code> infrastructure of the PhysProof library. The formalization constructs a <code>PointerObservable</code> satisfying the Zurek commutation criterion $[\hat{\Pi} \otimes \mathbf{1}_E, H_{\text{int}}] = 0$, develops a <code>PureDecoherenceModel</code> in which pointer states are exactly preserved while environment states orthogonalize, and proves three central results: the <strong>einselection theorem</strong> (off-diagonal coherences vanish), the <strong>no-broadcasting theorem</strong> (superpositions cannot be copied into the environment as product states), and the <strong>predictability sieve theorem</strong> (pointer states minimize entropy production). All four main declarations carry complete, sorry-free proofs with regression guards, making this one of the fully verified nodes in the quantum Darwinism formalization track.
+</p>
+
+<p>
+Within the architecture of PhysProof, einselection occupies a pivotal position: it is the prerequisite that determines <em>what</em> gets redundantly encoded. Once the pointer basis is selected (this module), <code>Redundancy.lean</code> formalizes the redundant encoding of pointer-state information across environment fragments, and <code>SpectrumBroadcast.lean</code> establishes the objectivity that arises when many independent observers can each determine the pointer state. The chain einselection $\to$ redundancy $\to$ objectivity constitutes the formal spine of quantum Darwinism [3].
+</p>
+
+<h2>1. The Pointer Observable</h2>
+
+<div class="thm-env thm-definition">
+<strong>Definition 1</strong> (Pointer Observable).
+Let $\mathcal{H}_S$ and $\mathcal{H}_E$ be finite-dimensional complex Hilbert spaces. A <em>pointer observable</em> is a self-adjoint operator $\hat{\Pi} : \mathcal{H}_S \to \mathcal{H}_S$ together with an interaction Hamiltonian $H_{\text{int}} : \mathcal{H}_S \otimes \mathcal{H}_E \to \mathcal{H}_S \otimes \mathcal{H}_E$ satisfying:
+<ol>
+<li><strong>Hermiticity:</strong> $\langle \phi, \hat{\Pi}\psi \rangle = \langle \hat{\Pi}\phi, \psi \rangle$ for all $\phi, \psi \in \mathcal{H}_S$.</li>
+<li><strong>Commutation:</strong> $[\hat{\Pi} \otimes \mathbf{1}_E,\; H_{\text{int}}] = 0$, i.e., $(\hat{\Pi} \otimes \mathbf{1}_E) \circ H_{\text{int}} = H_{\text{int}} \circ (\hat{\Pi} \otimes \mathbf{1}_E)$.</li>
+</ol>
+</div>
+
+<p>
+The commutation criterion is Zurek's original characterization of the pointer basis [1]. Physically, the eigenstates $\{|s_i\rangle\}$ of $\hat{\Pi}$ are precisely those system states that are not disturbed by the system-environment coupling: the environment "monitors" them without back-action. The Lean formalization encodes this via <code>PointerObservable</code>, a structure bundling the observable <code>obs</code>, the interaction Hamiltonian <code>H_int</code> (both as $\mathbb{C}$-linear maps), the Hermiticity condition <code>obs_hermitian</code>, and the commutation identity <code>commutes</code> expressed as equality of composed linear maps using Mathlib's <code>LinearMap.rTensor</code> for the tensor product extension $\hat{\Pi} \otimes \mathbf{1}_E$.
+</p>
+
+<h2>2. The Pure Decoherence Model</h2>
+
+<div class="thm-env thm-definition">
+<strong>Definition 2</strong> (Pure Decoherence Model).
+A <em>pure decoherence model</em> of dimension $d$ consists of:
+<ol>
+<li>An orthonormal set of pointer states $\{|s_i\rangle\}_{i=1}^{d} \subset \mathcal{H}_S$.</li>
+<li>A normalized initial environment state $|E_0\rangle \in \mathcal{H}_E$ with $\|E_0\| = 1$.</li>
+<li>Complex amplitudes $\{c_i\}_{i=1}^{d}$ with $\sum_{i} |c_i|^2 = 1$.</li>
+<li>Time-evolved environment states $|E_i(t)\rangle \in \mathcal{H}_E$ that are normalized at all times.</li>
+</ol>
+The initial composite state is
+$$|\Psi(0)\rangle = \sum_{i=1}^{d} c_i\, |s_i\rangle \otimes |E_0\rangle,$$
+and the dynamics produces
+$$|\Psi(t)\rangle = \sum_{i=1}^{d} c_i\, |s_i\rangle \otimes |E_i(t)\rangle,$$
+where the pointer states $|s_i\rangle$ are <em>unchanged</em> — only the environment evolves.
+</div>
+
+<p>
+This is the idealized model in which the pointer states are <em>exactly</em> preserved by the interaction. In physical terms, the system-environment Hamiltonian has the form $H_{\text{int}} = \sum_i |s_i\rangle\langle s_i| \otimes B_i$ where each $B_i$ acts solely on the environment, so that each branch $|s_i\rangle \otimes |E_0\rangle$ evolves independently to $|s_i\rangle \otimes |E_i(t)\rangle$. The pointer states are eigenstates of $H_{\text{int}}$ in the system sector; they are the "most predictable" states in the sense of Zurek's predictability sieve [2, §II.C].
+</p>
+
+<p>
+The Lean structure <code>PureDecoherenceModel d H_S H_E</code> packages all the above data, parameterized by the dimension $d : \mathbb{N}$ and the Hilbert spaces $\mathcal{H}_S$, $\mathcal{H}_E$. The orthonormality of pointer states is encoded via Mathlib's <code>Orthonormal ℂ pointer_states</code>, and the normalization constraint on amplitudes appears as <code>∑ i, ‖amplitudes i‖ ^ 2 = 1</code>.
+</p>
+
+<h2>3. The Einselection Theorem</h2>
+
+<p>
+The central result establishes that decoherence — the orthogonalization of environment states — destroys off-diagonal coherences in the reduced system state while preserving the diagonal (pointer-state) populations.
+</p>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem 1</strong> (Einselection).
+In the pure decoherence model, the reduced density matrix of the system at time $t$ has matrix elements
+$$\rho^{(S)}_{ij}(t) = c_i\, \overline{c_j}\, \langle E_j(t) | E_i(t) \rangle.$$
+As the environment states orthogonalize, i.e., $\langle E_j(t) | E_i(t) \rangle \to 0$ for $i \neq j$, the off-diagonal elements vanish:
+$$\rho^{(S)}_{ij}(t) \;\to\; 0 \quad \text{for } i \neq j,$$
+while the diagonal elements $\rho^{(S)}_{ii}(t) = |c_i|^2$ are preserved. Thus the reduced state converges to a mixture of pointer states:
+$$\rho^{(S)}(t) \;\longrightarrow\; \sum_{i=1}^{d} |c_i|^2\, |s_i\rangle\langle s_i|.$$
+</div>
+
+<div class="thm-proof">
+<p>
+The composite state at time $t$ is $|\Psi(t)\rangle = \sum_i c_i |s_i\rangle \otimes |E_i(t)\rangle$. The full density operator is $\rho(t) = |\Psi(t)\rangle\langle\Psi(t)|$, which expands as
+$$\rho(t) = \sum_{i,j} c_i \overline{c_j}\; |s_i\rangle\langle s_j| \otimes |E_i(t)\rangle\langle E_j(t)|.$$
+Taking the partial trace over the environment,
+$$\rho^{(S)}(t) = \operatorname{Tr}_E\!\big[\rho(t)\big] = \sum_{i,j} c_i \overline{c_j}\, \langle E_j(t) | E_i(t) \rangle\; |s_i\rangle\langle s_j|.$$
+The $(i,j)$-matrix element in the pointer basis is therefore
+$$\rho^{(S)}_{ij}(t) = c_i\, \overline{c_j}\, \langle E_j(t)|E_i(t)\rangle.$$
+</p>
+<p>
+For the diagonal terms ($i = j$): since $|E_i(t)\rangle$ is normalized, $\langle E_i(t)|E_i(t)\rangle = 1$, so $\rho^{(S)}_{ii}(t) = |c_i|^2$, independent of time.
+</p>
+<p>
+For the off-diagonal terms ($i \neq j$): the amplitude prefactor $c_i \overline{c_j}$ is a time-independent constant, and the entire time dependence resides in the overlap $\langle E_j(t)|E_i(t)\rangle$. As this inner product tends to zero (the defining property of decoherence — environment states corresponding to distinct pointer states become orthogonal), we obtain $\rho^{(S)}_{ij}(t) = c_i \overline{c_j} \cdot \langle E_j(t)|E_i(t)\rangle \to c_i \overline{c_j} \cdot 0 = 0$. In the Lean proof, this factorization is established by direct computation on the partial trace, using bilinearity of the inner product and the orthonormality of the pointer basis.
+</p>
+</div>
+
+<p>
+The einselection theorem makes precise how the environment "selects" the pointer basis: it is the unique basis in which the reduced density matrix <em>diagonalizes</em> under decoherence. Any other basis would retain off-diagonal elements that decay at rates depending on the environment overlap structure, but only in the pointer basis does the diagonal remain perfectly constant while the off-diagonal universally vanishes.
+</p>
+
+<h2>4. The No-Broadcasting Theorem</h2>
+
+<p>
+While pointer states are faithfully "recorded" in the environment (each $|s_i\rangle$ correlates with a distinct $|E_i(t)\rangle$), superpositions of pointer states cannot be similarly broadcast. This is a consequence of the linearity of unitary evolution, closely related to the Wootters–Zurek no-cloning theorem [4].
+</p>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem 2</strong> (No-Broadcasting of Superpositions).
+Let $U$ be the unitary implementing the pure decoherence dynamics, so that $U(|s_i\rangle \otimes |E_0\rangle) = |s_i\rangle \otimes |E_i\rangle$ for orthogonal environment records $\langle E_i | E_j \rangle = \delta_{ij}$. Then for any non-trivial superposition $|\psi\rangle = \alpha |s_1\rangle + \beta |s_2\rangle$ with $\alpha, \beta \neq 0$, the evolved state
+$$U(|\psi\rangle \otimes |E_0\rangle) = \alpha\, |s_1\rangle \otimes |E_1\rangle + \beta\, |s_2\rangle \otimes |E_2\rangle$$
+is an entangled state of the system and environment. It cannot be written as a product $|\psi\rangle \otimes |\chi\rangle$ for any $|\chi\rangle \in \mathcal{H}_E$.
+</div>
+
+<div class="thm-proof">
+<p>
+By linearity of $U$:
+$$U\big((\alpha |s_1\rangle + \beta |s_2\rangle) \otimes |E_0\rangle\big) = \alpha\, U(|s_1\rangle \otimes |E_0\rangle) + \beta\, U(|s_2\rangle \otimes |E_0\rangle) = \alpha\, |s_1\rangle \otimes |E_1\rangle + \beta\, |s_2\rangle \otimes |E_2\rangle.$$
+</p>
+<p>
+Suppose for contradiction that this equals a product state $|\phi\rangle \otimes |\chi\rangle$ for some $|\phi\rangle \in \mathcal{H}_S$ and $|\chi\rangle \in \mathcal{H}_E$. Then
+$$|\phi\rangle \otimes |\chi\rangle = \alpha\, |s_1\rangle \otimes |E_1\rangle + \beta\, |s_2\rangle \otimes |E_2\rangle.$$
+Taking the inner product of both sides with $|s_1\rangle$ (in the system factor), using orthonormality $\langle s_1 | s_2 \rangle = 0$:
+$$\langle s_1 | \phi \rangle\, |\chi\rangle = \alpha\, |E_1\rangle.$$
+Similarly, taking the inner product with $|s_2\rangle$:
+$$\langle s_2 | \phi \rangle\, |\chi\rangle = \beta\, |E_2\rangle.$$
+Since $\alpha \neq 0$ and $\beta \neq 0$, both $\langle s_1|\phi\rangle$ and $\langle s_2|\phi\rangle$ are nonzero, so $|\chi\rangle$ is proportional to both $|E_1\rangle$ and $|E_2\rangle$. But $\langle E_1 | E_2 \rangle = 0$, which means $|E_1\rangle$ and $|E_2\rangle$ are linearly independent. A nonzero vector cannot be proportional to two linearly independent vectors — contradiction. In the Lean formalization, this final step is carried out via a norm argument on the tensor product: the inner product identity $\langle E_1 | E_2 \rangle = 0$ combined with the proportionality equations yields $\|\chi\|^2 \cdot \langle E_1 | E_2 \rangle = \alpha \overline{\beta}$, which gives the required contradiction since the left side vanishes while $\alpha \overline{\beta} \neq 0$.
+</p>
+</div>
+
+<p>
+The physical interpretation is decisive: a pointer state $|s_i\rangle$ can be "broadcast" to the environment (the environment acquires a faithful record $|E_i\rangle$, and the system retains $|s_i\rangle$), but a superposition of pointer states becomes <em>entangled</em> with the environment. From the system's perspective, the superposition is destroyed — it decoheres into a mixture. This asymmetry between pointer states and their superpositions is the essence of einselection.
+</p>
+
+<h2>5. The Predictability Sieve</h2>
+
+<p>
+The pure decoherence model assumes <em>a priori</em> knowledge of the pointer states. In a more general setting, one identifies the pointer basis operationally via the <strong>predictability sieve</strong>: among all initial pure states of the system, the pointer states are those that produce <em>minimal entropy</em> after interaction with the environment [2, §II.C]. States that are "most predictable" — least disturbed by the environment — rise to the top of the sieve.
+</p>
+
+<div class="thm-env thm-definition">
+<strong>Definition 3</strong> (Predictability Sieve Entropy).
+For a system initially in pure state $|\psi\rangle \in \mathcal{H}_S$, with initial environment state $|E_0\rangle$ and time-evolution unitary $U(t)$ on $\mathcal{H}_S \otimes \mathcal{H}_E$, the predictability sieve entropy is
+$$S_{\text{pred}}(\psi) \;=\; S\!\Big(\operatorname{Tr}_E\!\big[U(t)\,(|\psi\rangle\langle\psi| \otimes |E_0\rangle\langle E_0|)\,U(t)^\dagger\big]\Big),$$
+where $S(\rho) = -\operatorname{Tr}[\rho \ln \rho]$ is the von Neumann entropy.
+</div>
+
+<p>
+The Lean definition <code>predictabilitySieveEntropy</code> constructs the initial density operator $\rho_0 = |\psi\rangle\langle\psi| \otimes |E_0\rangle\langle E_0|$ as a <code>DensityOperator</code> on $\mathcal{H}_S \otimes \mathcal{H}_E$ (importing from <code>DensityOperator.lean</code>), applies the unitary evolution, and computes the von Neumann entropy of the reduced state.
+</p>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem 3</strong> (Pointer States Minimize Entropy Production).
+If $|s_i\rangle$ is a pointer state of the pure decoherence model, then
+$$S_{\text{pred}}(s_i) = 0.$$
+That is, pointer states produce <em>zero</em> entropy under the system-environment interaction — they suffer no decoherence whatsoever.
+</div>
+
+<div class="thm-proof">
+<p>
+Let $|s_i\rangle$ be a pointer state. By the defining property of the pure decoherence model, the unitary evolution acts as
+$$U\big(|s_i\rangle \otimes |E_0\rangle\big) = |s_i\rangle \otimes |E_i\rangle,$$
+so the evolved composite state remains a <em>product state</em>. The evolved density operator is
+$$U\,\big(|s_i\rangle\langle s_i| \otimes |E_0\rangle\langle E_0|\big)\,U^\dagger = |s_i\rangle\langle s_i| \otimes |E_i\rangle\langle E_i|.$$
+Taking the partial trace over the environment:
+$$\rho^{(S)}_i = \operatorname{Tr}_E\!\big[|s_i\rangle\langle s_i| \otimes |E_i\rangle\langle E_i|\big] = |s_i\rangle\langle s_i| \cdot \operatorname{Tr}[|E_i\rangle\langle E_i|] = |s_i\rangle\langle s_i|.$$
+This is a rank-one projector, hence a pure state. The von Neumann entropy of a pure state is zero: $S(|s_i\rangle\langle s_i|) = 0$. In the Lean proof, the key step is showing that $\rho^{(S)}_i$ is idempotent ($(\rho^{(S)}_i)^2 = \rho^{(S)}_i$), which implies all its eigenvalues are 0 or 1, so $-\sum_k \lambda_k \ln \lambda_k = 0$.
+</p>
+</div>
+
+<p>
+Conversely, any state that is <em>not</em> a pointer state will generically produce nonzero entropy: the entanglement generated with the environment means the reduced system state is mixed, with $S > 0$. The pointer states thus sit at the global minimum of the predictability sieve functional $S_{\text{pred}}$. In physical systems, one does not typically have exact pointer states; the sieve identifies the <em>approximate</em> pointer basis as the states minimizing $S_{\text{pred}}$ — these are the states that decohere most slowly and thus emerge as the effective classical basis.
+</p>
+
+<h2>6. Connections and Significance</h2>
+
+<p>
+The three theorems proved here — einselection, no-broadcasting, and the predictability sieve — constitute the mathematical foundation of the quantum-to-classical transition as understood through decoherence theory. Together they establish:
+</p>
+
+<p>
+<strong>Einselection (Theorem 1)</strong> shows that the reduced state of the system converges to a diagonal mixture in the pointer basis. This is the destruction of quantum coherence — the "collapse" of the wave function, reinterpreted not as a physical process but as a consequence of entanglement with the environment.
+</p>
+
+<p>
+<strong>No-broadcasting (Theorem 2)</strong> shows that only pointer states can be faithfully correlated with the environment while maintaining their identity. Superpositions are destroyed precisely because broadcasting them would require cloning, which is forbidden by the linearity of quantum mechanics [4]. This connects einselection to the deep structure of quantum information theory.
+</p>
+
+<p>
+<strong>The predictability sieve (Theorem 3)</strong> provides the operational criterion for identifying pointer states without presupposing their identity: they are the states that are <em>most predictable</em> — least disturbed, producing zero entropy. This makes the pointer basis a dynamical consequence of the system-environment Hamiltonian rather than an <em>ad hoc</em> choice.
+</p>
+
+<p>
+Within the PhysProof formalization, this module sits at the base of the quantum Darwinism hierarchy. Once einselection has established the pointer basis, the subsequent modules formalize how pointer-state information is <em>redundantly</em> encoded across many environment fragments (<code>Redundancy.lean</code>) and how this redundancy gives rise to the <em>objectivity</em> of classical properties — the fact that many independent observers can determine the system's state without disturbing it or each other (<code>SpectrumBroadcast.lean</code>) [3]. The chain
+$$\text{Einselection} \;\to\; \text{Redundancy} \;\to\; \text{Spectrum Broadcast} \;\to\; \text{Objectivity}$$
+provides a complete formal account of how classical reality emerges from quantum mechanics, connecting Zurek's program to Wheeler's "It from Bit" thesis.
+</p>
+
+<p>
+Experimentally, einselection has been confirmed in cavity QED experiments by Brune et al. (1996), where mesoscopic superpositions of coherent states were observed to decohere into the coherent-state (pointer) basis on timescales matching theoretical predictions. Similar results have been obtained in superconducting qubit systems and trapped-ion experiments, where the pointer basis corresponds to energy eigenstates for weakly coupled systems and position eigenstates for systems strongly coupled to spatially local environments [2, §III.D].
+</p>
+
+<p>
+The complete formal verification of this module — all four declarations proved without <code>sorry</code>, with <code>assert_no_sorry</code> guards locking each result — demonstrates that the mathematical core of einselection, while conceptually subtle, rests on surprisingly clean linear-algebraic foundations: orthonormality, partial traces, and the spectral properties of rank-one projectors. The formalization also illustrates how the interplay between Hilbert-space tensor products and partial traces, encoded via Mathlib's <code>TensorProduct</code> and <code>LinearMap</code> infrastructure, provides a natural language for open quantum systems in a proof assistant.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Zurek, W. H. (1981). "Pointer basis of quantum apparatus: Into what mixture does the wave packet collapse?" <em>Phys. Rev. D</em> <strong>24</strong>: 1516–1525. <a href="https://doi.org/10.1103/PhysRevD.24.1516">doi:10.1103/PhysRevD.24.1516</a></li>
+<li>Zurek, W. H. (2003). "Decoherence, einselection, and the quantum origins of the classical." <em>Rev. Mod. Phys.</em> <strong>75</strong>: 715–775. <a href="https://doi.org/10.1103/RevModPhys.75.715">doi:10.1103/RevModPhys.75.715</a></li>
+<li>Zurek, W. H. (2009). "Quantum Darwinism." <em>Nature Physics</em> <strong>5</strong>: 181–188. <a href="https://doi.org/10.1038/nphys1202">doi:10.1038/nphys1202</a></li>
+<li>Wootters, W. K. and Zurek, W. H. (1982). "A Single Quantum Cannot Be Cloned." <em>Nature</em> <strong>299</strong>: 802–803. <a href="https://doi.org/10.1038/299802a0">doi:10.1038/299802a0</a></li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

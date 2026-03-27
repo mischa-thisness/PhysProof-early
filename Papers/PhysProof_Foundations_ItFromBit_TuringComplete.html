@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turing Completeness — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Turing Completeness of Brainfuck via Register Machine Simulation</h2>
+
+<p>
+At the heart of computability theory lies a remarkable fact: models of computation that appear wildly different in structure — Turing machines with infinite tapes, lambda calculi built from pure abstraction, register machines manipulating natural numbers — all compute exactly the same class of functions. This equivalence, crystallized in the Church–Turing thesis, means that proving any one of these models can simulate another suffices to establish computational universality. The module <code>PhysProof.Foundations.ItFromBit.TuringComplete</code> formalizes exactly such a simulation: it shows that Brainfuck, an intentionally minimal programming language with just eight commands operating on a binary tape, can simulate any register machine. Since register machines are known to be Turing-equivalent, this establishes Brainfuck as a universal model of computation.
+</p>
+
+<p>
+Why does a physics formalization library care about the Turing completeness of an esoteric programming language? The answer is the "<em>It from Bit</em>" bridge that runs through PhysProof's foundational layer. Wheeler's slogan — that every physical quantity derives its meaning from binary yes-or-no observations — finds its formal expression in the interplay between computation and physics. The spectral gap problem, which asks whether the Hamiltonian of a quantum field theory has a mass gap above its ground state, is in general undecidable: Cubitt, Perez-Garcia, and Wolf showed that determining whether an infinite lattice Hamiltonian is gapped or gapless is equivalent to the halting problem. This undecidability result requires computational universality — without it, there is no halting problem to encode. By formalizing BF's Turing completeness, PhysProof establishes that even a language as minimal as Brainfuck captures all of computation, including in principle the spectral gap detection formalized elsewhere in the library. The Yang–Mills mass gap, one of the Clay Millennium Problems, lives at the intersection of quantum field theory and spectral theory; the undecidability of the general spectral gap problem tells us something deep about the boundary between what physics computes and what computation can decide.
+</p>
+
+<p>
+The formalization follows the classical simulation strategy: a register machine with increment, decrement-and-branch, and halt instructions is compiled into a BF program that encodes each register as a contiguous tape region. The compilation uses a dispatch-loop architecture where the BF program's main loop iterates through dispatch blocks — one for each RM instruction — testing whether the current program counter matches, and executing the corresponding operation when it does. This approach traces back to Boehm's 1964 proof that simple increment/decrement/branch languages are Turing complete, and to the standard simulation arguments in Jones's <em>Computability and Complexity from a Programming Perspective</em> (1997, Chapter 3). Of the thirteen key declarations in the module, nine are fully proved in Lean 4, including all BF primitive execution lemmas and the dispatch block correctness theorems for the increment and halt cases. The four remaining open problems center on the decrement-and-branch dispatch block and the full simulation theorem.
+</p>
+
+<h2>1. Register Machines</h2>
+
+<p>
+A <em>register machine</em> (also called a Minsky machine or counter machine) is one of the simplest models of computation known to be Turing-equivalent. It operates on a finite collection of registers, each holding a natural number, and executes a linear program of instructions.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Register Machine Instruction Set).</span>
+The instruction set $\operatorname{RMInstruction}$ of a register machine consists of three operations:
+$$
+\operatorname{RMInstruction} ::= \operatorname{inc}(r) \mid \operatorname{decBranch}(r, t) \mid \operatorname{halt}
+$$
+where $r \in \mathbb{N}$ is a register index and $t \in \mathbb{N}$ is a branch target (program counter value). The semantics are:
+<ul>
+<li>$\operatorname{inc}(r)$: set $\text{regs}[r] \leftarrow \text{regs}[r] + 1$, then $\text{pc} \leftarrow \text{pc} + 1$.</li>
+<li>$\operatorname{decBranch}(r, t)$: if $\text{regs}[r] > 0$, set $\text{regs}[r] \leftarrow \text{regs}[r] - 1$ and $\text{pc} \leftarrow \text{pc} + 1$; otherwise $\text{pc} \leftarrow t$.</li>
+<li>$\operatorname{halt}$: terminate execution.</li>
+</ul>
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Register Machine).</span>
+A register machine $M = (\mathcal{I}, n)$ consists of:
+<ul>
+<li>A program $\mathcal{I} = [I_0, I_1, \ldots, I_{k-1}]$, a finite list of instructions from $\operatorname{RMInstruction}$.</li>
+<li>A register count $n \in \mathbb{N}$.</li>
+</ul>
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Machine State and Execution).</span>
+The state of a register machine with $n$ registers is a pair $s = (\text{pc}, \text{regs})$ where $\text{pc} \in \mathbb{N}$ and $\text{regs} : \operatorname{Fin}(n) \to \mathbb{N}$. The single-step transition function $\operatorname{rmStep}(M, s) : \operatorname{Option}(\operatorname{RMState}(n))$ returns $\operatorname{none}$ when the machine halts (via the $\operatorname{halt}$ instruction, an invalid program counter, or an out-of-range register index) and $\operatorname{some}(s')$ otherwise.
+</div>
+
+<p>
+Fuel-bounded execution $\operatorname{rmRun}(M, s, f)$ iterates $\operatorname{rmStep}$ up to $f$ times, returning $\operatorname{some}(s_{\text{final}})$ if the machine halts within the fuel bound and $\operatorname{none}$ if fuel is exhausted. This fuel mechanism is essential in a constructive type theory like Lean 4, where all functions must be total: we cannot define a partial function that "runs until halting," since that halting may never occur.
+</p>
+
+<h2>2. BF Code Generation Primitives</h2>
+
+<p>
+The compilation from register machines to Brainfuck proceeds through a library of BF code generation primitives — pure functions that produce lists of BF instructions implementing common tape operations. The BF instruction set, defined in the companion module <code>PhysProof.Foundations.ItFromBit.Brainfuck</code>, consists of eight commands: <code>moveRight</code>, <code>moveLeft</code>, <code>increment</code>, <code>decrement</code>, <code>output</code>, <code>input</code>, and <code>loop body</code>.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (BF Primitives).</span>
+The following code generation functions produce BF instruction sequences:
+<ul>
+<li>$\operatorname{bfRight}(n)$: $n$ copies of <code>moveRight</code>. Moves the tape head right by $n$ positions.</li>
+<li>$\operatorname{bfLeft}(n)$: $n$ copies of <code>moveLeft</code>. Moves the tape head left by $n$ positions.</li>
+<li>$\operatorname{bfClear}$: the idiom $[-]$, which decrements the current cell in a loop until it reaches zero.</li>
+<li>$\operatorname{bfSet}(v)$: $v$ copies of <code>increment</code>, assuming the cell is already zero. Sets the current cell to $v$.</li>
+<li>$\operatorname{bfMoveL}(d)$: moves the current cell's value to the cell $d$ positions to the left, zeroing the source and adding to the destination. All other cells are preserved.</li>
+</ul>
+</div>
+
+<p>
+Each of these primitives has an associated multi-step execution lemma that specifies its effect on the tape state after a known number of BF execution steps. These lemmas are the workhorses of the simulation proof: they allow us to reason about the composed BF program in terms of its component primitives.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (bfMoveL Correctness).</span>
+For $d > 0$, executing $\operatorname{bfMoveL}(d)$ from a tape state with pointer at position $p$ and current cell value $v$:
+<ul>
+<li>adds $v$ to the cell at position $p - d$,</li>
+<li>sets the cell at position $p$ to $0$,</li>
+<li>leaves the pointer at position $p$,</li>
+<li>preserves all other cells.</li>
+</ul>
+The execution completes in a deterministic number of steps depending on $v$ and $d$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-label">Proof.</span>
+Each iteration of the loop body decrements the current cell, moves left by $d$, increments the destination cell, and returns right by $d$. After $v$ iterations the current cell reaches zero and the loop terminates. The iteration count is exactly $v$, yielding a total step count that is a linear function of $v$ and $d$. Proved in Lean 4 by induction on the cell value with careful tracking of tape state through each loop iteration. $\square$
+</div>
+
+<h2>3. Tape Layout and Compilation</h2>
+
+<p>
+The compilation strategy encodes the entire register machine state on the BF tape using a fixed layout. The first several cells serve as control cells, and each register occupies a dedicated region further along the tape.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Tape Layout).</span>
+The BF tape is organized as follows:
+<ul>
+<li><strong>Cell 0</strong> — the <em>running flag</em>: holds 1 while the machine is active, 0 when halted.</li>
+<li><strong>Cell 1</strong> — the <em>program counter</em>: holds the current value of $\text{pc}$.</li>
+<li><strong>Cell 2</strong> — the <em>match flag</em>: used during dispatch to test whether a dispatch block's index equals the current $\text{pc}$.</li>
+<li><strong>Cells 3, 4</strong> — scratch/temporary cells for arithmetic operations.</li>
+<li><strong>Cells $5, 5+1, \ldots, 5+n-1$</strong> — register values, where register $r$ is stored at cell $5 + r$.</li>
+</ul>
+We call a tape state <em>inter-dispatch</em> if the pointer is at cell 0, the running flag and pc are correctly set, and the register cells faithfully encode $\text{regs}$.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Compilation).</span>
+The function $\operatorname{compile}(M) : \operatorname{List}(\operatorname{BFInstruction})$ produces a BF program that simulates the register machine $M$. The compiled program has the structure:
+$$
+\operatorname{bfSet}(1) \; \texttt{++} \; [\operatorname{loop}(\textit{body})]
+$$
+where the initialization $\operatorname{bfSet}(1)$ sets cell 0 (the running flag) to 1, and $\textit{body}$ is the main dispatch loop. The loop body consists of:
+<ol>
+<li>A sequence of <em>dispatch blocks</em>, one for each instruction $I_j$ in $M.\mathcal{I}$, indexed by $j = 0, 1, \ldots, k-1$.</li>
+<li>A <em>finalization</em> sequence that resets scratch cells and repositions the pointer at cell 0 for the next iteration.</li>
+</ol>
+The main loop continues as long as cell 0 (the running flag) is nonzero.
+</div>
+
+<h2>4. Dispatch Block Architecture</h2>
+
+<p>
+The dispatch-loop architecture is the core engineering of the compilation. Each dispatch block is responsible for testing whether its index matches the current program counter and, if so, executing the corresponding RM instruction on the tape.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Dispatch Block).</span>
+For each instruction $I_j$ in the program, the dispatch block at index $j$ consists of:
+<ol>
+<li>A <em>dispatch prefix</em> $\operatorname{compileDispatchPrefix}(j)$: copies the pc value from cell 1, subtracts $j$, and stores the result as a match flag in cell 2. If $\text{pc} = j$, cell 2 becomes 1; otherwise cell 2 becomes 0.</li>
+<li>A <em>conditional body</em> $[\operatorname{loop}(\textit{instrBody})]$: entered only when cell 2 is nonzero (i.e., the match flag is set). The body executes the BF translation of instruction $I_j$ and clears cell 2.</li>
+</ol>
+</div>
+
+<p>
+The correctness of dispatch blocks is established through a series of theorems covering both the matching and non-matching cases.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Non-Matching Dispatch Prefix).</span>
+After executing $\operatorname{compileDispatchPrefix}(\textit{idx})$ from an inter-dispatch state with $\text{pc} \neq \textit{idx}$, the pointer is at cell 2, cell 2 holds 0, and all essential cells (0, 1, 3, 4, and all register cells) are unchanged.
+</div>
+
+<div class="thm-proof">
+<span class="proof-label">Proof.</span>
+Traced step by step through the prefix instruction sequence using the BF primitive execution lemmas. The prefix copies cell 1 to cell 2, then subtracts $\textit{idx}$ from cell 2 via a sequence of decrements. When $\text{pc} \neq \textit{idx}$, the result in cell 2 is nonzero after the subtraction, but the subsequent normalization step (a conditional that maps any nonzero value to 0) clears it. Proved in Lean 4 by case analysis on the relationship between $\text{pc}$ and $\textit{idx}$. $\square$
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Non-Matching Dispatch Block).</span>
+Executing a dispatch block at index $\textit{idx} \neq \text{pc}$ is a no-op on the essential state: the dispatch prefix computes a match flag of 0, the conditional loop body is skipped entirely, and the block returns to cell 0 with all register values, the running flag, and the program counter unchanged.
+</div>
+
+<div class="thm-proof">
+<span class="proof-label">Proof.</span>
+Follows from the non-matching dispatch prefix theorem. Since cell 2 is 0 after the prefix, the $[\operatorname{loop}(\ldots)]$ construct is not entered (BF loops test the current cell and skip the body if it is zero). The remaining instructions in the block restore the pointer to cell 0. Proved in Lean 4 by unfolding $\operatorname{compileInstruction}$ and applying the prefix lemma. $\square$
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Matching Dispatch Prefix).</span>
+After executing $\operatorname{compileDispatchPrefix}(\textit{idx})$ from an inter-dispatch state with $\text{pc} = \textit{idx}$, the pointer is at cell 2, cell 2 holds 1, and all essential cells are preserved.
+</div>
+
+<div class="thm-proof">
+<span class="proof-label">Proof.</span>
+Same structure as the non-matching case, but now $\text{pc} - \textit{idx} = 0$, so the normalization step maps 0 to 1 (the match flag). Proved in Lean 4 by the same tracing strategy. $\square$
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Matching Halt Block).</span>
+Executing a matching dispatch block for $I_j = \operatorname{halt}$ (with $\text{pc} = j$) clears cell 0 (setting the running flag to 0) and cell 1 (setting the pc to 0). This causes the main loop to terminate on its next iteration check.
+</div>
+
+<div class="thm-proof">
+<span class="proof-label">Proof.</span>
+After the matching prefix sets cell 2 to 1, the conditional body is entered. The halt body clears cell 0 via $\operatorname{bfClear}$ (after navigating to it) and clears cell 1 similarly, then clears cell 2 to exit the conditional. Proved by unfolding the instruction body and composing primitive lemmas. $\square$
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Matching Increment Block).</span>
+Executing a matching dispatch block for $I_j = \operatorname{inc}(r)$ (with $\text{pc} = j$) correctly updates the tape: register $r$'s cell is incremented by 1, the program counter cell is updated to $j + 1$, and all other cells are preserved.
+</div>
+
+<div class="thm-proof">
+<span class="proof-label">Proof.</span>
+After entering the conditional body, the increment instruction body navigates to cell $5 + r$, increments it, returns to cell 1, clears it, and sets it to $j + 1$. Composed from $\operatorname{bfRight}$, $\operatorname{bfLeft}$, $\operatorname{bfClear}$, and $\operatorname{bfSet}$ primitive lemmas. $\square$
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Finalization).</span>
+The finalization sequence at the end of the loop body resets all scratch cells and repositions the pointer at cell 0, preserving cells 0, 1, and all register cells.
+</div>
+
+<div class="thm-proof">
+<span class="proof-label">Proof.</span>
+The finalization consists of $\operatorname{bfRight}(1)$, $\operatorname{bfClear}$, and $\operatorname{bfRight}(3)$, placing the pointer at cell 4, followed by cleanup. Verified by direct tape-state tracing. $\square$
+</div>
+
+<h2>5. The Simulation Theorem</h2>
+
+<p>
+The goal of the formalization is to establish that the compiled BF program faithfully simulates the register machine: each step of the RM corresponds to one iteration of the BF main loop, with the tape state encoding the RM state before and after. The proof proceeds by composing the dispatch block lemmas into a single-step simulation, then lifting to multi-step simulation by induction on fuel.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Halt Simulation for Valid Halt Instructions).</span>
+If the register machine is in a state where $\mathcal{I}[\text{pc}] = \operatorname{halt}$, then executing the compiled BF program's main loop body from the corresponding inter-dispatch tape state terminates with cell 0 cleared, causing the main loop to exit.
+</div>
+
+<div class="thm-proof">
+<span class="proof-label">Proof.</span>
+The dispatch block for the halting instruction matches (since $\text{pc} = j$ for the appropriate $j$), and by the matching halt block theorem, cell 0 is cleared. All non-matching blocks before it are no-ops by the non-matching dispatch block theorem. The finalization preserves cell 0. $\square$
+</div>
+
+<p>
+The following four results remain open in the formalization. Each is stated precisely and annotated with its difficulty and known proof strategy.
+</p>
+
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Halt Simulation (General).</strong>
+<p><em>Statement.</em> When the register machine halts — either by executing a $\operatorname{halt}$ instruction or by reaching an invalid program counter — the compiled BF program terminates. Specifically, the main loop exits with cell 0 equal to 0.</p>
+<p><em>Known Approaches.</em> The valid-halt case ($\mathcal{I}[\text{pc}] = \operatorname{halt}$) is proved. The invalid-PC case requires showing that when no dispatch block matches (because $\text{pc} \geq |\mathcal{I}|$), all blocks are non-matching no-ops, so the running flag remains unchanged from the previous iteration — but the running flag was set to 1 initially, so an additional argument is needed. The strategy is to show that a well-formed RM execution can only reach an invalid PC through a $\operatorname{decBranch}$ with an out-of-range target, and that such states should be treated as halting by convention.</p>
+<p><em>Difficulty.</em> The case analysis is straightforward but requires careful handling of the invalid-PC convention and its interaction with the dispatch block enumeration.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Matching DecBranch Dispatch Block.</strong>
+<p><em>Statement.</em> Executing a matching dispatch block for $I_j = \operatorname{decBranch}(r, t)$ (with $\text{pc} = j$) correctly updates the tape:
+<ul>
+<li>If $\text{regs}[r] > 0$: register $r$ is decremented, $\text{pc}$ is set to $j + 1$.</li>
+<li>If $\text{regs}[r] = 0$: registers are unchanged, $\text{pc}$ is set to $t$.</li>
+</ul>
+In both cases, all other register cells and the running flag are preserved.</p>
+<p><em>Known Approaches.</em> The proof follows the same pattern as the proved $\operatorname{inc}$ case: trace through $\operatorname{compileDispatchPrefix}$, enter the conditional body, and verify the decrement-or-branch logic using the BF primitive lemmas. The complication is that the $\operatorname{decBranch}$ body contains a nested conditional (testing whether the register cell is zero), requiring approximately 300 lines of tape-state tracing — roughly three times the complexity of the $\operatorname{inc}$ case.</p>
+<p><em>Difficulty.</em> Mechanically intensive but conceptually identical to the proved increment case. The nested conditional introduces a case split within the conditional body, doubling the number of tape states to track.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="Very Hard">
+<span class="difficulty-badge">Very Hard</span>
+<strong>Open Problem: Single-Step Simulation.</strong>
+<p><em>Statement.</em> If $\operatorname{rmStep}(M, s) = \operatorname{some}(s')$, then executing one iteration of the compiled BF program's main loop from the inter-dispatch tape state encoding $s$ yields the inter-dispatch tape state encoding $s'$. Formally: for each RM instruction type, the composed effect of all dispatch blocks plus finalization correctly transforms the tape.</p>
+<p><em>Known Approaches.</em> Case split on the RM instruction at $s.\text{pc}$:
+<ul>
+<li>For $\operatorname{inc}(r)$: use <code>processAllDispatchBlocks_inc</code> and <code>finalization_full</code> (both proved) to show the tape transition is correct.</li>
+<li>For $\operatorname{decBranch}(r, t)$: requires the open <code>dispatchBlock_matching_decBranch</code> theorem.</li>
+<li>For $\operatorname{halt}$: this case does not arise since $\operatorname{rmStep}$ returns $\operatorname{none}$.</li>
+</ul>
+Additionally, two "other cells preserved" side conditions must be verified: that non-matching dispatch blocks and the finalization sequence do not disturb the register cells or control cells beyond those specified.</p>
+<p><em>Difficulty.</em> This is the hardest open problem in the module. It requires composing all dispatch block theorems into a single coherent tape-state transition, handling the interaction between matching and non-matching blocks, and verifying that the finalization correctly reconstitutes the inter-dispatch invariant. Two attempts have been made; both ran into difficulties with the side conditions for cell preservation across the full dispatch sequence.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Full Simulation Theorem.</strong>
+<p><em>Statement (corrected).</em> For any register machine $M$ and fuel bound $f$, if $\operatorname{rmRun}(M, s_0, f) = \operatorname{some}(s_f)$ where $s_0$ is the zero initial state (all registers zero, $\text{pc} = 0$), then running the compiled BF program $\operatorname{compile}(M)$ from the all-zeros tape halts with a tape state encoding $s_f$.</p>
+<p><em>Important note on formalization.</em> During formalization, the original statement — which allowed arbitrary initial RM states — was discovered to be false. The compiled BF program initializes the tape from the zero state; an RM starting with nonzero registers would not have those values reflected on the BF tape. The corrected version, restricting to the zero initial state, is the appropriate theorem. A variant for nonzero initial states would require a modified compilation that pre-loads register values.</p>
+<p><em>Known Approaches.</em> Induction on fuel $f$. The base case ($f = 0$) is trivial ($\operatorname{rmRun}$ returns $\operatorname{none}$). The inductive step uses the single-step simulation lemma to show that one RM step corresponds to one BF main-loop iteration, then applies the inductive hypothesis. This structure is standard and the multi-step induction scaffolding is proved; the theorem is blocked solely by the open single-step simulation lemma.</p>
+<p><em>Difficulty.</em> Conditional on the single-step simulation. Once that lemma is established, the full theorem follows by a routine induction.</p>
+</div>
+
+<h2>6. Turing Completeness and the Church–Turing Thesis</h2>
+
+<p>
+The significance of the simulation theorem extends beyond a mere compiler correctness result. Register machines — introduced by Minsky and studied by Shepherdson and Sturgis — are one of the standard Turing-equivalent models of computation. Their equivalence with Turing machines is well established: any Turing machine can be simulated by a register machine (via Gödel encoding of tape contents) and vice versa (by encoding register values in unary on a tape). Therefore, a language that can simulate all register machines can compute any Turing-computable function.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Informal: BF is Turing Complete).</span>
+Brainfuck can compute any partial recursive function $f : \mathbb{N}^k \rightharpoonup \mathbb{N}$. Equivalently, the class of functions computable by BF programs coincides with the class of Turing-computable functions.
+</div>
+
+<div class="thm-proof">
+<span class="proof-label">Proof (sketch).</span>
+Every partial recursive function is computable by a register machine (standard result; see Turing [3] and Jones [2, Ch. 3]). By the simulation theorem (once completed), every register machine computation can be faithfully executed by a compiled BF program. Conversely, BF programs are clearly simulable by Turing machines (the BF tape is a Turing tape, and the eight instructions are finite-state transitions). Therefore BF computes exactly the Turing-computable functions. $\square$
+</div>
+
+<p>
+The Church–Turing thesis — the philosophical claim that any "effectively computable" function is Turing-computable — is not a mathematical theorem but a widely accepted principle. Under this thesis, BF's Turing completeness means it captures all of effective computation, full stop. This is a strong claim: any algorithm, any decidable predicate, any computational process that can in principle be carried out by a physical system is expressible as a BF program.
+</p>
+
+<h2>7. Connection to Yang–Mills and Spectral Gap Undecidability</h2>
+
+<p>
+The Turing completeness result is not an isolated curiosity within PhysProof. It serves as the computational backbone of the "It from Bit" bridge connecting computation to physics. The key chain of reasoning is:
+</p>
+
+<p>
+<strong>(i)</strong> Turing completeness of BF (this module) implies that BF can simulate any computation, including algorithms that inspect Hamiltonians for spectral gaps.
+</p>
+
+<p>
+<strong>(ii)</strong> The undecidability of the spectral gap (Cubitt–Perez-Garcia–Wolf, 2015) shows that no algorithm can determine, for all Hamiltonians, whether the spectral gap is zero or positive. This undecidability is proved by encoding the halting problem into the spectral gap question — an encoding that requires computational universality.
+</p>
+
+<p>
+<strong>(iii)</strong> The Yang–Mills mass gap asks whether the quantum Yang–Mills theory on $\mathbb{R}^4$ has a positive mass gap $\Delta > 0$ above its ground state. While this is a specific physical question (not a decision problem over all Hamiltonians), the undecidability of the general spectral gap problem illuminates why the Yang–Mills gap is so difficult: the boundary between gapped and gapless phases of quantum systems is, in the general lattice setting, computationally intractable.
+</p>
+
+<p>
+Turing completeness is what makes step (ii) possible. Without a universal model of computation, there is no halting problem to reduce from. By formalizing BF's universality, PhysProof establishes that even the most minimal conceivable programming language — eight commands, a single tape of byte cells — is powerful enough to encode the computational content of quantum physics. The gap detector formalized in the companion modules can, in principle, be written in BF. Whether it halts with the correct answer is, of course, the million-dollar question.
+</p>
+
+<h2>8. Formalization Notes</h2>
+
+<p>
+The Lean 4 formalization makes several design choices worth highlighting:
+</p>
+
+<p>
+<strong>Fuel-bounded execution.</strong> Both $\operatorname{rmRun}$ and the BF interpreter use a fuel parameter to ensure totality. This is a standard technique in Lean 4 for formalizing potentially non-terminating computations. The simulation theorem relates the RM fuel to the number of BF execution steps.
+</p>
+
+<p>
+<strong>Zero initial state restriction.</strong> A notable finding during formalization was that the original top-level simulation theorem — stated for arbitrary initial RM states — is false. The compiled BF program begins from an all-zeros tape and initializes only the running flag; it does not pre-load register values. The corrected theorem restricts to the zero initial state $(\text{pc} = 0, \text{regs} = \lambda i.\, 0)$, which matches the tape initialization. This is not a limitation in practice: any desired initial register values can be set by prepending $\operatorname{inc}$ instructions to the RM program.
+</p>
+
+<p>
+<strong>Proof architecture.</strong> The formalization follows a bottom-up strategy: primitive BF operations are verified first, then composed into dispatch block lemmas, which are composed into the single-step simulation, which is lifted to multi-step by induction. Of the 13 key declarations, 9 are fully verified. The dependency structure is clear: the full simulation theorem depends on the single-step lemma, which depends on the decBranch dispatch block, which is the primary bottleneck. The remaining "cells preserved" side conditions are technical but follow the pattern of the proved cases.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>C. Boehm, "On a Family of Turing Machines and the Related Programming Language," <em>ICC Bulletin</em> <strong>3</strong>: 185–194, 1964. <a href="https://doi.org/10.1007/BF02166679">doi:10.1007/BF02166679</a>.</li>
+<li>N. D. Jones, <em>Computability and Complexity from a Programming Perspective</em>, MIT Press, 1997. Chapter 3: Universal programs and simulation. <a href="https://doi.org/10.7551/mitpress/2003.001.0001">doi:10.7551/mitpress/2003.001.0001</a>.</li>
+<li>A. M. Turing, "On Computable Numbers, with an Application to the Entscheidungsproblem," <em>Proc. London Math. Soc.</em> s2-<strong>42</strong>: 230–265, 1936. <a href="https://doi.org/10.1112/plms/s2-42.1.230">doi:10.1112/plms/s2-42.1.230</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

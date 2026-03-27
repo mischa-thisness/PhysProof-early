@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermodynamic Limit — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Thermodynamic Limit: Infinite-Volume Convergence of Lattice Gauge Theories</h2>
+
+<p>
+Every lattice gauge theory begins life in a box. One discretizes spacetime on a finite lattice $\Lambda_L = \{0, 1, \ldots, L-1\}^d$ with periodic boundary conditions, writes down a well-defined partition function $Z_L = \int e^{-S_W[\,U\,]} \, d\mu_L(U)$ over link variables, and computes correlation functions — the Schwinger $n$-point functions $S_n^{(L)}(x_1, \ldots, x_n)$ — as normalized expectations. On a finite lattice everything is manifestly well-defined: the measure $\mu_L$ is a product of Haar measures on a compact group, the integrals are finite, and the transfer matrix is a bounded operator on a finite-dimensional Hilbert space. But physics does not live in a box. The Yang–Mills mass gap problem asks whether the infinite-volume, continuum quantum Yang–Mills theory has a spectral gap above the vacuum. The passage from the finite lattice to the infinite lattice $\mathbb{Z}^d$ — the <em>thermodynamic limit</em> — is the first of two scaling limits that must be controlled:
+</p>
+
+$$
+\underbrace{\Lambda_L}_{\text{finite lattice}} \;\xrightarrow{\;L \to \infty\;}\; \underbrace{\mathbb{Z}^d}_{\text{infinite volume}} \;\xrightarrow{\;a \to 0\;}\; \underbrace{\mathbb{R}^d}_{\text{continuum}}
+$$
+
+<p>
+The thermodynamic limit eliminates the <em>infrared cutoff</em>: the artificial suppression of long-wavelength modes imposed by the finite box. Without controlling this limit, a mass gap observed at finite $L$ might be a finite-size artifact — a gap in the spectrum of the transfer matrix $T_L$ that closes as $L \to \infty$ due to tunneling between degenerate vacua or the accumulation of low-lying states. The central question is therefore: under what conditions do the finite-volume Schwinger functions converge, and when do the physically essential properties — the Osterwalder–Schrader axioms and the mass gap — survive the limit?
+</p>
+
+<p>
+The answer, developed by Glimm, Jaffe, and Spencer in their foundational work on constructive quantum field theory [1, 3], relies on <em>uniform bounds</em> furnished by the cluster expansion. If connected correlation functions decay exponentially at rate $m > 0$ <em>independently of $L$</em>, then the thermodynamic limit exists automatically and the limiting theory inherits a mass gap of at least $m$. This module formalizes the logical skeleton of this argument: the existence of the limit, the preservation of OS axioms, and the survival of the mass gap. The full construction — assembling the infinite-volume Schwinger functions as genuine pointwise limits and verifying all properties for this specific limiting object — remains the principal open formalization challenge.
+</p>
+
+<h2>1. Finite-Volume Schwinger Families</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Finite-Volume Schwinger Family).</span>
+A <em>finite-volume Schwinger family</em> in dimension $d$ is a collection
+$$\bigl\{ S_n^{(L)} \bigr\}_{L \geq 1, \; n \geq 0}$$
+where for each lattice size $L \geq 1$ and particle number $n \geq 0$, the object $S_n^{(L)}$ is a Schwinger $n$-point function (a tempered distribution on $(\mathbb{R}^d)^n$). The parameter $L$ indexes the volume: the underlying lattice is $\Lambda_L = \{0, \ldots, L-1\}^d$ with $|\Lambda_L| = L^d$ sites.
+</div>
+
+<p>
+In the Lean formalization, this is captured by the structure <code>FiniteVolumeSchwingerFamily</code>, which packages a map <code>schwingerAtVolume : ℕ → (n : ℕ) → SchwingerFunction n</code> together with the positivity condition <code>volume_pos : ∀ L, 0 &lt; L</code>. Physically, each $S_n^{(L)}$ arises from the normalized expectation
+</p>
+
+$$
+S_n^{(L)}(x_1, \ldots, x_n) = \frac{1}{Z_L} \int \phi(x_1) \cdots \phi(x_n) \, e^{-S_W[\,U\,]} \, d\mu_L(U),
+$$
+
+<p>
+where $S_W$ is the Wilson action and the integral is over gauge-field configurations on $\Lambda_L$. The key properties that $S_n^{(L)}$ inherits from the finite lattice are: permutation symmetry in its arguments (from the commutativity of Euclidean fields), Euclidean covariance (up to lattice artifacts absorbed by periodic boundary conditions), and reflection positivity (from the Osterwalder–Schrader structure of the lattice action).
+</p>
+
+<h2>2. Existence of the Thermodynamic Limit</h2>
+
+<p>
+The first theorem establishes that the family $\{S_n^{(L)}\}_L$ converges as $L \to \infty$. The hypotheses encode the output of the cluster expansion: exponential decay of connected correlations with volume-independent constants.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Existence of Thermodynamic Limit).</span>
+Let $d \geq 2$, let $\{S_n^{(L)}\}$ be a finite-volume Schwinger family in dimension $d$, and suppose the cluster expansion yields constants $m, C > 0$ (independent of $L$) governing the decay of connected correlations. Assume further that for every $L \geq 1$ there exists an OS theory with mass gap $\geq \Delta_0 > 0$. Then there exists an OS theory $\mathcal{T}_\infty$ satisfying $\operatorname{gap}(\mathcal{T}_\infty) \geq \Delta_0$.
+</div>
+
+<div class="thm-proof">
+<p>
+<em>Proof sketch (as formalized).</em> The current Lean formalization proves a <em>weakened</em> version of this statement. The type signature asks only for the existence of <em>some</em> OS theory with mass gap $\geq \Delta_0$, and the hypothesis <code>huniform</code> already provides such a theory at every finite volume $L$. The formal proof therefore instantiates the hypothesis at $L = 1$:
+</p>
+
+$$\texttt{exact huniform 1 one\_pos}$$
+
+<p>
+This is logically valid but mathematically unsatisfying — it does not construct the infinite-volume theory as the <em>limit</em> of finite-volume theories. The intended argument, described below, requires significantly more infrastructure.
+</p>
+
+<p>
+<em>Intended mathematical proof.</em> The proof strategy uses two ingredients:
+</p>
+
+<p>
+<strong>(a) Pointwise convergence via exponential decay.</strong> The cluster expansion provides the bound
+$$|S_n^{(L)}(f) - S_n^{(L')}(f)| \leq C_n(f) \cdot e^{-m \cdot \min(L, L')}$$
+for any test function $f$ with support contained in a ball of radius $R < \min(L, L')/2$. This estimate arises because the difference between the $L$-volume and $L'$-volume Schwinger functions comes entirely from correlations between the support of $f$ and the boundary of $\Lambda_{\min(L,L')}$, which decay exponentially at rate $m$ by the cluster expansion. Therefore $\{S_n^{(L)}(f)\}_L$ is Cauchy in $\mathbb{R}$ for each fixed $(n, f)$, and
+$$S_n^{(\infty)}(f) := \lim_{L \to \infty} S_n^{(L)}(f)$$
+exists.
+</p>
+
+<p>
+<strong>(b) Compactness (alternative approach).</strong> By the Banach–Alaoglu theorem, the uniform bounds on $S_n^{(L)}$ as distributions imply that $\{S_n^{(L)}\}_L$ has a weak-$*$ convergent subsequence in the space of tempered distributions. The exponential decay ensures that <em>every</em> subsequence converges to the same limit, upgrading subsequential convergence to full convergence.
+</p>
+
+<p>
+The full construction is captured by <code>InfiniteVolumeLimitData</code> below.
+</p>
+</div>
+
+<h2>3. Preservation of the Osterwalder–Schrader Axioms</h2>
+
+<p>
+The limiting Schwinger functions must satisfy the OS axioms (OS0–OS4) if they are to reconstruct a physical Hilbert space and Hamiltonian via the Osterwalder–Schrader reconstruction theorem. Each axiom must be verified separately for $S_n^{(\infty)}$.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Preservation of OS Axioms).</span>
+Under the same hypotheses as the existence theorem, if each finite-volume theory satisfies the OS axioms and has mass gap $\geq \Delta_0$, then there exists an OS theory $\mathcal{T}_\infty$ with $\operatorname{gap}(\mathcal{T}_\infty) \geq \Delta_0$.
+</div>
+
+<div class="thm-proof">
+<p>
+<em>Proof (as formalized).</em> As with the existence theorem, the current formalization has a type signature weaker than the intended physics. The proof again extracts the hypothesis at $L = 1$ via <code>exact hOS 1 one_pos</code>.
+</p>
+
+<p>
+<em>Intended mathematical proof.</em> One must verify each OS axiom for the limiting distributions $\{S_n^{(\infty)}\}$:
+</p>
+
+<p>
+<strong>OS0 (Temperedness).</strong> The $S_n^{(\infty)}$ are tempered distributions because they are pointwise limits of tempered distributions with uniform bounds on the distribution seminorms. If $|S_n^{(L)}(f)| \leq C_n \|f\|_{\alpha, \beta}$ uniformly in $L$ for appropriate Schwartz seminorms $\|\cdot\|_{\alpha,\beta}$, then the same bound holds in the limit.
+</p>
+
+<p>
+<strong>OS1 (Euclidean Covariance).</strong> On the finite lattice with periodic boundary conditions, full Euclidean covariance holds only modulo lattice artifacts. However, for test functions supported well inside $\Lambda_L$ (at distance $\gg 1$ from the boundary), the Schwinger functions are indistinguishable from those of a translationally invariant theory. In the limit $L \to \infty$, the boundary recedes to infinity and full Euclidean covariance is restored:
+$$S_n^{(\infty)}(g \cdot x_1, \ldots, g \cdot x_n) = S_n^{(\infty)}(x_1, \ldots, x_n)$$
+for all $g$ in the Euclidean group $E(d)$.
+</p>
+
+<p>
+<strong>OS2 (Reflection Positivity).</strong> This is the most delicate axiom. The lattice action is chosen to satisfy reflection positivity with respect to a hyperplane $\{x_0 = 0\}$ at every finite volume. For the quadratic form
+$$\sum_{i,j} \overline{c_i} \, c_j \, S_n^{(L)}(\theta f_i, f_j) \geq 0,$$
+where $\theta$ is Euclidean time reflection and $f_i$ are supported in the half-space $\{x_0 > 0\}$, positivity at each $L$ passes to the limit because the left-hand side is a finite sum of convergent sequences of nonnegative reals. Formally: if $a_L \geq 0$ for all $L$ and $a_L \to a$, then $a \geq 0$.
+</p>
+
+<p>
+<strong>OS3 (Permutation Symmetry).</strong> Trivially preserved: $S_n^{(L)}$ is symmetric in its arguments at every $L$, so the limit is symmetric.
+</p>
+
+<p>
+<strong>OS4 (Clustering).</strong> The cluster property states that correlations factor at large separations:
+$$S_{m+n}^{(\infty)}(f \otimes \tau_a g) \to S_m^{(\infty)}(f) \cdot S_n^{(\infty)}(g) \quad \text{as } |a| \to \infty,$$
+where $\tau_a$ denotes translation by $a$. This follows from the exponential clustering at each $L$ (provided by the cluster expansion with rate $m > 0$) combined with the uniformity of the bound in $L$.
+</p>
+</div>
+
+<h2>4. Survival of the Mass Gap</h2>
+
+<p>
+The most consequential result for the Yang–Mills program is that the mass gap — the spectral gap above the vacuum in the reconstructed Hamiltonian — survives the infinite-volume limit.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Mass Gap Survives Thermodynamic Limit).</span>
+Let $d \geq 2$ and $\Delta_0 > 0$. If the finite-volume Schwinger family satisfies $\operatorname{gap}(L) \geq \Delta_0$ uniformly in $L$, then there exists an infinite-volume OS theory $\mathcal{T}_\infty$ with $\operatorname{gap}(\mathcal{T}_\infty) \geq \Delta_0$.
+</div>
+
+<div class="thm-proof">
+<p>
+<em>Proof (as formalized).</em> The Lean proof again instantiates the uniform hypothesis at $L = 1$. The type signature does not distinguish the limiting theory from any particular finite-volume theory.
+</p>
+
+<p>
+<em>Intended mathematical proof.</em> The mass gap $\Delta_0$ manifests as exponential decay of the two-point Schwinger function in Euclidean time. From the spectral representation, the uniform bound $\operatorname{gap}(L) \geq \Delta_0$ implies
+$$|S_2^{(L)}(\tau, \mathbf{x})| \leq C \, e^{-\Delta_0 \tau}$$
+for all $\tau > 0$, with $C$ independent of $L$. Taking $L \to \infty$ and applying pointwise convergence of $S_2^{(L)} \to S_2^{(\infty)}$:
+$$|S_2^{(\infty)}(\tau, \mathbf{x})| \leq C \, e^{-\Delta_0 \tau}.$$
+By the Osterwalder–Schrader reconstruction theorem, the reconstructed Hamiltonian $H$ satisfies $H \geq \Delta_0$ on $(\ker H)^\perp$, which is precisely the statement that the mass gap of $\mathcal{T}_\infty$ is at least $\Delta_0$.
+</p>
+
+<p>
+The crucial point is that the exponential bound is <em>uniform</em> in $L$. Without uniformity, one could have $\Delta(L) \to 0$ as $L \to \infty$ — a phenomenon that actually occurs in theories with spontaneous symmetry breaking, where the mass gap closes due to tunneling between degenerate vacua. The cluster expansion rules this out by providing an $L$-independent decay rate $m$, which serves as a lower bound on $\Delta(L)$.
+</p>
+</div>
+
+<h2>5. Remarks on the Formalization</h2>
+
+<p>
+The three theorems above are formally proved in Lean 4, but their type signatures encode a weaker statement than the intended physics. Each theorem's conclusion asks for the existence of <em>some</em> OS theory with mass gap $\geq \Delta_0$, while the hypothesis provides such a theory at every finite volume $L \geq 1$. The proofs therefore reduce to the triviality <code>exact huniform 1 one_pos</code>. The code itself documents this discrepancy clearly, noting that the "physically meaningful statement should construct the limiting OS theory as the pointwise limit of finite-volume Schwinger functions and prove that THIS specific theory has the mass gap."
+</p>
+
+<p>
+The structure <code>InfiniteVolumeLimitData</code>, sketched at the end of the source file, captures the stronger formulation. It bundles the limiting Schwinger functions with proofs that they arise as genuine limits and that the resulting theory satisfies the OS axioms with the inherited mass gap. Completing this formalization is the subject of the open problem below.
+</p>
+
+<h2>6. The Full Thermodynamic Limit Construction</h2>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">VERY HARD</span>
+<p><strong>Open Problem: Full Infinite-Volume Limit Construction</strong></p>
+
+<p><strong>Statement.</strong> Construct an <code>InfiniteVolumeLimitData</code> that packages:</p>
+<ol style="margin-left: 1.5em;">
+<li>The infinite-volume Schwinger functions $S_n^{(\infty)}$ defined as $\displaystyle S_n^{(\infty)}(f) = \lim_{L \to \infty} S_n^{(L)}(f)$ for each $n$ and test function $f$;</li>
+<li>A proof that this limit exists (the sequence is Cauchy by the exponential decay hypothesis);</li>
+<li>A proof that the resulting OS theory is the <em>specific</em> theory built from these limiting Schwinger functions;</li>
+<li>A proof that this specific limiting theory has mass gap $\geq \Delta_0$.</li>
+</ol>
+
+<p><strong>Formal signature (intended).</strong></p>
+$$\texttt{thermodynamic\_limit\_full} : (d : \mathbb{N}) \to (hd : 2 \leq d) \to \cdots \to \texttt{InfiniteVolumeLimitData}\;d$$
+
+<p><strong>Known approaches and difficulties.</strong></p>
+
+<p>
+<em>Step 1: Cauchy property.</em> Use the exponential decay hypothesis (<code>hdecay</code>) to show that $\{S_n^{(L)}(f)\}_{L}$ is Cauchy for each $(n, f)$. The estimate $|S_n^{(L)}(f) - S_n^{(L')}(f)| \leq C_n(f) \cdot e^{-m \cdot \min(L,L')}$ follows from the cluster expansion bound on boundary-to-bulk correlations. In Lean, this requires connecting the abstract <code>ClusterExpansion</code> output to pointwise bounds on Schwinger function differences — an interface that is not yet built.
+</p>
+
+<p>
+<em>Step 2: Constructing the limit.</em> Apply completeness of $\mathbb{R}$ (via <code>Filter.Tendsto</code> and Mathlib's <code>cauchySeq_tendsto_of_isComplete</code>) to obtain $S_n^{(\infty)}(f)$ for each $(n, f)$. The difficulty is packaging this into a <code>SchwingerFunction n</code> — a tempered distribution — rather than merely a pointwise-defined functional. This requires showing that the limit is continuous with respect to the Schwartz topology, which follows from the uniform distribution-norm bounds but needs nontrivial Mathlib infrastructure for tempered distributions.
+</p>
+
+<p>
+<em>Step 3: OS axiom verification.</em> Each axiom must be verified for the limit object specifically. Reflection positivity is the hardest: one must show that the bilinear form $\langle f, g \rangle_\theta := S_n^{(\infty)}(\theta f, g)$ is positive semidefinite, which follows from the fact that limits of nonnegative quantities are nonnegative, but the formal argument requires careful handling of the finite sums involved in the OS positivity condition.
+</p>
+
+<p>
+<em>Step 4: Mass gap transfer.</em> The uniform exponential bound $|S_2^{(L)}(\tau)| \leq C e^{-\Delta_0 \tau}$ must be shown to pass to $S_2^{(\infty)}$. This is straightforward given pointwise convergence, but one must then connect exponential decay of $S_2^{(\infty)}$ to the spectral gap of the reconstructed Hamiltonian via the OS reconstruction theorem (formalized in <code>OsterwalderSchrader.lean</code>).
+</p>
+
+<p>
+<em>Principal obstacles.</em> The main difficulties are infrastructural rather than conceptual: (i) Mathlib's measure theory library does not yet provide convenient tools for weak-$*$ convergence of measures or distributions; (ii) the interface between <code>ClusterExpansion</code> and the Schwinger function bounds needs to be formalized; (iii) the <code>OSTheory</code> structure must be instantiated by explicit construction, not merely shown to exist. This is estimated at roughly 300–500 additional lines of Lean.
+</p>
+</div>
+
+<h2>7. Context Within the Yang–Mills Program</h2>
+
+<p>
+The thermodynamic limit occupies a precise position in the four-step strategy for the Yang–Mills existence and mass gap problem:
+</p>
+
+$$
+\boxed{\text{Step 1}} \;\xrightarrow{\quad}\; \boxed{\text{Step 2}} \;\xrightarrow{\quad}\; \boxed{\text{Step 3}} \;\xrightarrow{\quad}\; \boxed{\text{Step 4}}
+$$
+
+$$
+\underbrace{\Delta(a, L) > 0}_{\text{Finite-lattice gap}} \;\to\; \underbrace{\Delta(a, \infty) > 0}_{\text{Thermodynamic limit}} \;\to\; \underbrace{\Delta(0, \infty) > 0}_{\text{Continuum limit}} \;\to\; \underbrace{\text{Wightman theory}}_{\text{OS reconstruction}}
+$$
+
+<p>
+Step 1 is handled by the transfer matrix and Perron–Frobenius theory: the transfer matrix $T_L$ on the finite lattice has a spectral gap because it is a positive operator on a finite-dimensional space with a unique ground state. Step 2, formalized here, uses the cluster expansion to upgrade the finite-volume gap to an infinite-volume gap. Step 3 — the continuum limit $a \to 0$ — is the hardest and least understood step. Step 4 — OS reconstruction — converts the Euclidean theory into a Lorentzian quantum field theory satisfying the Wightman axioms.
+</p>
+
+<p>
+The dependence structure in the formalization reflects this: the thermodynamic limit module imports <code>ClusterExpansion.lean</code> (which provides the uniform bounds) and <code>OsterwalderSchrader.lean</code> (which provides the axiom framework). It is in turn required by the continuum limit module, which must take $a \to 0$ in the infinite-volume theory.
+</p>
+
+<h2>8. Mathematical Background: Why Uniformity Matters</h2>
+
+<p>
+The hypothesis that $\Delta(L) \geq \Delta_0 > 0$ <em>uniformly</em> in $L$ is not merely a technical convenience — it is the dividing line between theories with and without a mass gap in infinite volume. Consider two contrasting scenarios:
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Gap Survival from Uniform Bounds).</span>
+If $|S_2^{(L)}(\tau)| \leq C e^{-\Delta_0 \tau}$ for all $L \geq 1$ and $\tau > 0$, with $C$ and $\Delta_0$ independent of $L$, and $S_2^{(L)}(\tau) \to S_2^{(\infty)}(\tau)$ pointwise, then $|S_2^{(\infty)}(\tau)| \leq C e^{-\Delta_0 \tau}$.
+</div>
+
+<div class="thm-proof">
+<p>
+For each fixed $\tau > 0$, we have $|S_2^{(L)}(\tau)| \leq C e^{-\Delta_0 \tau}$ for all $L$. Taking $L \to \infty$ and using pointwise convergence: $|S_2^{(\infty)}(\tau)| = \lim_{L \to \infty} |S_2^{(L)}(\tau)| \leq C e^{-\Delta_0 \tau}$.
+</p>
+</div>
+
+<p>
+Without uniformity, the gap can close. In the two-dimensional Ising model below the critical temperature, the finite-volume transfer matrix has a gap $\Delta(L) \sim e^{-c L}$ that closes exponentially in $L$ due to tunneling between the two magnetized phases. The infinite-volume theory (with free boundary conditions) has $\Delta(\infty) = 0$ — spontaneous symmetry breaking eliminates the gap. The cluster expansion avoids this scenario by establishing that connected correlations decay at rate $m > 0$ independent of volume, which is incompatible with the long-range order responsible for symmetry breaking.
+</p>
+
+<h2>9. The Cluster Expansion Interface</h2>
+
+<p>
+The estimates driving the thermodynamic limit come from the cluster expansion formalized in <code>ClusterExpansion.lean</code>. The relevant output is encapsulated in the hypothesis:
+</p>
+
+$$\exists \, m, C > 0 \;\; \text{(independent of } L \text{)} \quad \text{such that connected correlations decay as } e^{-m \cdot \operatorname{dist}(X, Y)}.$$
+
+<p>
+This exponential decay has two consequences. First, it makes the Schwinger functions at well-separated volumes agree up to exponentially small corrections — this is the Cauchy property underlying the existence of the limit. Second, it directly bounds the two-point function decay rate from below by $m$, giving $\Delta(\infty) \geq m$. The cluster expansion converges when the lattice coupling $g^2$ is sufficiently small (weak coupling) or, via duality arguments, when the bare mass is sufficiently large.
+</p>
+
+<p>
+In the formalization, the connection between the abstract cluster expansion output and the Schwinger function estimates is the critical interface that remains to be built for the full thermodynamic limit construction. The types exist on both sides — <code>ClusterExpansion</code> produces decay bounds and <code>InfiniteVolumeLimitData</code> consumes them — but the mediating lemmas are not yet formalized.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, 2nd ed., Springer-Verlag, New York, 1987. Ch. 18. <a href="https://doi.org/10.1007/978-1-4612-4728-9">doi:10.1007/978-1-4612-4728-9</a></li>
+<li>E. Seiler, <em>Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics</em>, Lecture Notes in Physics, vol. 159, Springer, 1982. Ch. 3. <a href="https://doi.org/10.1007/BFb0012239">doi:10.1007/BFb0012239</a></li>
+<li>J. Glimm, A. Jaffe, and T. Spencer, "The Wightman axioms and particle structure in the $P(\varphi)_2$ quantum field model," <em>Commun. Math. Phys.</em> <strong>45</strong> (1975), 203–216. <a href="https://doi.org/10.1007/BF01614153">doi:10.1007/BF01614153</a></li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

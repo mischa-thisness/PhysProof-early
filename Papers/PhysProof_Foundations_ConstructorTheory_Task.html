@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constructor Tasks — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Constructor Tasks: Formalizing Deutsch's Theory of Possible and Impossible Transformations</h2>
+
+<p>
+Constructor theory, introduced by David Deutsch in 2013 [1], proposes a radical reformulation of the foundations of physics. Where conventional physics begins with dynamical laws — differential equations that, given initial conditions, predict the future state of a system — constructor theory begins with a different primitive: the distinction between <em>possible</em> and <em>impossible</em> transformations. A transformation is possible if a constructor for it can exist; it is impossible if the laws of physics preclude any such constructor. The theory does not compete with quantum mechanics or general relativity; rather, it provides a meta-framework in which the content of those theories can be expressed as constraints on which tasks are achievable.
+</p>
+
+<p>
+The appeal of this inversion is not merely philosophical. In constructor theory, the Yang-Mills mass gap — one of the Clay Millennium Problems — admits a striking restatement: <em>the task of creating a particle with energy in the interval $(0, \Delta)$ from the vacuum state is impossible</em>. This shifts the mathematical challenge from constructing an explicit dynamics and analyzing its spectrum to establishing an impossibility theorem, a mode of argument that is often more natural in mathematics (one proves that $\sqrt{2}$ is irrational, not that all rationals fail to square to 2). Equally, John Archibald Wheeler's "It from Bit" thesis — that every physical quantity derives its meaning from apparatus-elicited yes-or-no answers — translates directly into the constructor-theoretic claim that every measurement is a task performed by a constructor that retains its ability to measure again.
+</p>
+
+<p>
+This module formalizes the core primitives of Deutsch's theory: Definitions 1–3 of [1]. A <em>substrate</em> is any physical system whose state space we denote $S$. An <em>attribute</em> is a set of states sharing a physical property. A <em>task</em> is an ordered pair of attributes specifying an input-to-output transformation. A <em>constructor</em> is a system that performs a task and retains the ability to perform it again — the physical analogue of a catalyst. The central structural result is that sequential task composition is associative, endowing the collection of tasks with the morphisms of a category. This categorical structure is not ornamental: in constructor theory, the composition laws of tasks encode the causal structure of physical law, and the extensions of the framework to information [2] and temporal ordering [3] both rest on it.
+</p>
+
+<p>
+The formalization is completely sorry-free. All seven declarations — identity, composition, associativity, compatibility, constructor structure, possibility, and impossibility — are fully proved in Lean 4, forming the clean foundation on which the downstream <code>InformationMedium</code> and <code>MassGapAsImpossibility</code> modules build.
+</p>
+
+<h2>1. Substrates and Attributes</h2>
+
+<p>
+The first primitive is the notion of a <em>substrate</em> — any physical system that can be in various states — and an <em>attribute</em> — a collection of states that share a physical property. In quantum mechanics, for instance, a substrate might be a particle in a Hilbert space $\mathcal{H}$, and an attribute might be "has energy below $E$" or "is in the ground state." In the formalization, we work over an arbitrary type $S$ representing the state space and define attributes as subsets.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Attribute).</span>
+Let $S$ be a type (the state space of a substrate). An <strong>attribute</strong> of the substrate is a set $A \subseteq S$. We write $\operatorname{Attribute}(S) := \mathcal{P}(S)$.
+</div>
+
+<p>
+This definition is deliberately minimal: an attribute is simply a predicate on states. The physical content enters when we interpret specific attributes. For a quantum system with Hamiltonian $H$, examples include:
+</p>
+
+$$
+A_{\text{ground}} := \{\psi \in \mathcal{H} \mid H\psi = 0\}, \qquad A_{\text{excited}}(\Delta) := \{\psi \in \mathcal{H} \mid \langle \psi, H\psi \rangle \in (0, \Delta)\}.
+$$
+
+<p>
+The attribute $A_{\text{excited}}(\Delta)$ will reappear when we reformulate the mass gap: the impossibility of transitioning from the vacuum to any state in this attribute is precisely the mass gap condition.
+</p>
+
+<h2>2. Tasks</h2>
+
+<p>
+A <em>task</em> specifies what a physical transformation must accomplish, without prescribing how it is achieved. This separation of specification from implementation is the conceptual core of constructor theory. Formally:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Task).</span>
+A <strong>task</strong> on a substrate with state space $S$ is a pair $T = (A_{\text{in}}, A_{\text{out}})$ where $A_{\text{in}}, A_{\text{out}} \in \operatorname{Attribute}(S)$. The task is "performed" when any state $s \in A_{\text{in}}$ is transformed to some state $s' \in A_{\text{out}}$.
+<br><br>
+<em>Reference: Deutsch (2013) [1], Definition 1.</em>
+</div>
+
+<p>
+In the Lean formalization, this is a structure with two fields:
+</p>
+
+$$
+\operatorname{Task}(S) := \{ \text{input} : \operatorname{Attribute}(S),\; \text{output} : \operatorname{Attribute}(S) \}.
+$$
+
+<p>
+Note that a task says nothing about which specific state in $A_{\text{out}}$ the input is mapped to, nor by what mechanism. It is a <em>specification</em>, analogous to a type signature in programming: it declares the contract, not the implementation.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Identity Task).</span>
+For any attribute $A \in \operatorname{Attribute}(S)$, the <strong>identity task</strong> is $\operatorname{id}_A := (A, A)$. It specifies that states in $A$ are left within $A$.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Sequential Composition).</span>
+Given tasks $T_1 = (A_1, B_1)$ and $T_2 = (A_2, B_2)$ on the same substrate, their <strong>sequential composition</strong> is
+$$
+T_1 \circ T_2 := (A_1, B_2).
+$$
+The composed task accepts inputs of $T_1$ and produces outputs of $T_2$.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Compatibility).</span>
+Two tasks $T_1 = (A_1, B_1)$ and $T_2 = (A_2, B_2)$ are <strong>compatible</strong> if $B_1 \subseteq A_2$, i.e., the output attribute of the first is contained in the input attribute of the second.
+</div>
+
+<p>
+Compatibility ensures that the composition is physically meaningful: every state produced by $T_1$ is accepted by $T_2$. Without this condition, the composed task $T_1 \circ T_2$ is still well-defined as a pair of attributes, but there is no guarantee that performing $T_1$ followed by $T_2$ actually accomplishes the specification $(A_1, B_2)$.
+</p>
+
+<h2>3. The Category of Tasks</h2>
+
+<p>
+The central structural result of this module is that task composition is associative and that identity tasks serve as identities for composition. Together, these give the collection of tasks the structure of a category. In Deutsch's framework, this categorical structure encodes the causal order of physical transformations: the fact that "do $T_1$, then $T_2$, then $T_3$" is unambiguous regardless of how we parenthesize the operations reflects a deep feature of physical causation.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (Associativity of Task Composition).</span>
+For any tasks $T_1, T_2, T_3$ on a substrate with state space $S$,
+$$
+(T_1 \circ T_2) \circ T_3 = T_1 \circ (T_2 \circ T_3).
+$$
+<em>Reference: Deutsch (2013) [1], Section 3.1.</em>
+</div>
+
+<div class="thm-proof">
+<p>
+By definition, $T_1 \circ T_2 = (T_1.\text{input},\, T_2.\text{output})$. Therefore:
+</p>
+$$
+(T_1 \circ T_2) \circ T_3 = \bigl((T_1.\text{input},\, T_2.\text{output})\bigr) \circ T_3 = (T_1.\text{input},\, T_3.\text{output}).
+$$
+<p>
+Similarly:
+</p>
+$$
+T_1 \circ (T_2 \circ T_3) = T_1 \circ \bigl((T_2.\text{input},\, T_3.\text{output})\bigr) = (T_1.\text{input},\, T_3.\text{output}).
+$$
+<p>
+Both sides equal $(T_1.\text{input},\, T_3.\text{output})$.
+In Lean, this is proved by <code>simp [Task.compose]</code>, which unfolds the definition and observes that both sides are definitionally equal as structures.
+</p>
+</div>
+
+<p>
+The identity laws are even simpler, holding by definitional equality:
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-head">Lemma (Left Identity).</span>
+For any attribute $A$ and task $T$ on substrate $S$,
+$$
+\operatorname{id}_A \circ T = (A,\, T.\text{output}).
+$$
+</div>
+
+<div class="thm-proof">
+<p>
+$\operatorname{id}_A \circ T = (A, A) \circ T = (A,\, T.\text{output})$ by unfolding the definitions. In Lean: <code>rfl</code>.
+</p>
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-head">Lemma (Right Identity).</span>
+For any task $T$ and attribute $A$ on substrate $S$,
+$$
+T \circ \operatorname{id}_A = (T.\text{input},\, A).
+$$
+</div>
+
+<div class="thm-proof">
+<p>
+$T \circ \operatorname{id}_A = T \circ (A, A) = (T.\text{input},\, A)$. In Lean: <code>rfl</code>.
+</p>
+</div>
+
+<p>
+Observe that when $T.\text{input} = A$ and $T.\text{output} = A$ (that is, the identity is taken on the same attribute as the task's boundary), the identity laws reduce to $\operatorname{id}_A \circ T = T$ and $T \circ \operatorname{id}_A = T$. More precisely, these become exact equalities when the composition is restricted to compatible pairs with matching attributes — which is exactly the condition for a well-defined category.
+</p>
+
+<p>
+We can summarize the categorical structure as follows. Fix a substrate with state space $S$. Define a category $\mathbf{Task}(S)$ whose:
+</p>
+
+<ul>
+<li><strong>Objects</strong> are attributes $A \in \operatorname{Attribute}(S)$.</li>
+<li><strong>Morphisms</strong> $A \to B$ are tasks $(A, B) \in \operatorname{Task}(S)$ with input $A$ and output $B$.</li>
+<li><strong>Composition</strong> is sequential task composition $\circ$.</li>
+<li><strong>Identities</strong> are $\operatorname{id}_A$ for each attribute $A$.</li>
+</ul>
+
+<p>
+Associativity and the identity laws are exactly the category axioms. The compatibility condition $T_1.\text{output} \subseteq T_2.\text{input}$ then becomes the typing constraint that ensures morphisms are only composed when their source and target match. This category — whose structure is entirely determined by the laws of physics through the possible/impossible partition — is the fundamental object of constructor theory.
+</p>
+
+<h2>4. Constructors and the Possible/Impossible Dichotomy</h2>
+
+<p>
+A task specifies <em>what</em>; a constructor specifies <em>that it can be done</em>. The notion of a constructor captures the idea of a physical system that can reliably perform a task — and, crucially, can do so repeatedly. This repeatability distinguishes a constructor from a one-shot process: a match can start a fire once, but a lighter is a constructor (it retains the ability to start fires after each use).
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Constructor).</span>
+A <strong>constructor</strong> for a task $T = (A_{\text{in}}, A_{\text{out}})$ on substrate $S$ is a transformation $c : A_{\text{in}} \to A_{\text{out}}$ — that is, a function mapping every state $s \in A_{\text{in}}$ to some state $c(s) \in A_{\text{out}}$ — together with the property that after performing the transformation, the constructor <em>retains the ability</em> to perform it again.
+<br><br>
+<em>Reference: Deutsch (2013) [1], Definitions 2–3.</em>
+</div>
+
+<p>
+In the Lean formalization, the constructor is modeled by a function <code>perform : ∀ s ∈ T.input, S</code> together with a proof <code>output_valid</code> that the result lies in <code>T.output</code>, and a field <code>retains_ability</code> that captures repeatability. The constructor itself — the physical mechanism — is abstracted away; we only require that a valid transformation exists and can be iterated.
+</p>
+
+<p>
+The fundamental dichotomy of constructor theory is now stated in terms of the existence or non-existence of constructors:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Possible Task).</span>
+A task $T$ is <strong>possible</strong>, written $\operatorname{IsPossible}(T)$, if there exists a constructor for $T$. That is, the laws of physics permit a system that reliably and repeatedly performs the transformation specified by $T$.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Impossible Task).</span>
+A task $T$ is <strong>impossible</strong>, written $\operatorname{IsImpossible}(T)$, if no constructor for $T$ exists. That is, the laws of physics preclude any system from reliably performing $T$.
+</div>
+
+<p>
+In the formalization, $\operatorname{IsImpossible}(T)$ is defined as $\neg\, \operatorname{IsPossible}(T)$, ensuring that the dichotomy is exhaustive: every task is either possible or impossible, with no third option. This is not a trivial logical point — it reflects a substantive physical claim that the laws of physics are sharp enough to make a clean partition. Deutsch argues in [1] that this sharpness is itself a law of nature: there are no "borderline" tasks.
+</p>
+
+<h2>5. Physical Interpretation and Connections</h2>
+
+<h3>5.1. Wheeler's "It from Bit"</h3>
+
+<p>
+Wheeler's dictum that "every 'it' — every particle, every field of force, even the spacetime continuum itself — derives its function, its meaning, its very existence entirely from apparatus-elicited answers to yes-or-no questions" translates naturally into constructor language. An "apparatus" that elicits a yes-or-no answer is precisely a constructor: it takes a physical system (substrate) in some state (input attribute), produces a binary outcome (output attribute $\{0, 1\}$), and — critically — retains its ability to perform the measurement again. The apparatus is not consumed by the measurement.
+</p>
+
+<p>
+The BF (Butterley–Fillmore) gap detector formalized elsewhere in PhysProof is a concrete instance: given a spectrum encoding as input, it produces a gap/no-gap bit as output, and it can do this repeatedly for any input spectrum. In constructor-theoretic terms, the task
+</p>
+
+$$
+T_{\text{gap}} = \bigl(\{\text{spectrum encodings}\},\; \{0, 1\}\bigr)
+$$
+
+<p>
+is <em>possible</em> — a constructor for it exists. This is "It from Bit" made precise: the bit of information about whether a spectral gap exists is extracted from the physical system by a constructor performing a measurement task.
+</p>
+
+<h3>5.2. The Mass Gap as an Impossibility</h3>
+
+<p>
+The Yang-Mills mass gap problem asks whether the quantum Yang-Mills theory on $\mathbb{R}^4$ has a positive mass gap $\Delta > 0$ separating the vacuum from the first excited state. In constructor-theoretic language, this becomes a statement about an impossible task. Let $S$ be the state space of the Yang-Mills quantum field theory, and define the attributes:
+</p>
+
+$$
+A_{\text{vac}} := \{\Omega\}, \qquad A_{\text{sub-}\Delta} := \{\psi \in S \mid \langle \psi, H\psi \rangle \in (0, \Delta)\}.
+$$
+
+<p>
+The mass gap is equivalent to the assertion:
+</p>
+
+$$
+\operatorname{IsImpossible}\bigl((A_{\text{vac}},\; A_{\text{sub-}\Delta})\bigr).
+$$
+
+<p>
+No constructor exists that can transform the vacuum state into a state with energy in the interval $(0, Must)$. This reformulation is not merely linguistic. It shifts the mathematical burden from <em>constructing</em> a Hamiltonian and analyzing its spectrum (the traditional approach) to <em>proving an impossibility</em> — showing that no physical process can achieve a certain transformation. Impossibility proofs have a distinguished history in mathematics and physics (the impossibility of a perpetual motion machine, the impossibility of trisecting an angle with compass and straightedge, the impossibility of superluminal signaling). The constructor-theoretic formulation places the mass gap in this lineage.
+</p>
+
+<p>
+Within PhysProof, this connection is made formal in the downstream module <code>MassGapAsImpossibility</code>, which imports the task primitives defined here and uses them to state the mass gap as a constructor-theoretic impossibility. The clean categorical structure — associativity, identity laws, the possible/impossible partition — is prerequisite infrastructure for that formulation.
+</p>
+
+<h3>5.3. Extensions: Information and Time</h3>
+
+<p>
+The primitives formalized here serve as the foundation for two major extensions of constructor theory. Deutsch and Marletto's constructor theory of information [2] defines an <em>information medium</em> as a substrate on which certain copying and distinguishing tasks are possible — a definition that avoids the circularity of defining information in terms of observers or agents. The downstream <code>InformationMedium</code> module in PhysProof builds on the task and constructor definitions of this file to formalize that notion.
+</p>
+
+<p>
+More recently, Deutsch and Marletto [3] have proposed a constructor theory of time, in which the asymmetry between past and future — the arrow of time — emerges from the structure of which tasks are possible and which are not, rather than being imposed by boundary conditions on a time-symmetric dynamics. The task composition defined here, with its categorical associativity, provides the algebraic substrate on which temporal ordering can be defined.
+</p>
+
+<h2>6. Formalization Notes</h2>
+
+<p>
+The Lean 4 formalization imports <code>Mathlib.Data.Set.Basic</code> for the set-theoretic infrastructure underlying attributes and <code>Mathlib.Order.Defs.PartialOrder</code> for the subset relation used in compatibility. The proofs are notable for their simplicity: associativity reduces to <code>simp [Task.compose]</code> (the definition of composition only touches the first and last components of a chain, so reassociation is trivially true), and both identity laws hold by <code>rfl</code> (definitional equality). This simplicity is not a defect — it reflects the fact that the categorical structure of tasks is a <em>definition</em> rather than a deep theorem. The depth will come when we populate this framework with physical content: when we prove that specific tasks are possible or impossible given the axioms of quantum field theory.
+</p>
+
+<p>
+All seven declarations in this module are fully proved, giving the file an integrity score of 100%. No <code>sorry</code> placeholders remain. The file serves as a clean, self-contained foundation that downstream modules can import without inheriting any proof debt.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Deutsch, D. (2013). "Constructor Theory." <em>Synthese</em> 190(18): 4331–4359. <a href="https://arxiv.org/abs/1210.7439">arXiv:1210.7439</a>.</li>
+<li>Deutsch, D. &amp; Marletto, C. (2015). "Constructor Theory of Information." <em>Proc. R. Soc. A</em> 471(2174): 20140540. <a href="https://arxiv.org/abs/1405.5563">arXiv:1405.5563</a>.</li>
+<li>Deutsch, D. &amp; Marletto, C. (2025). "Constructor Theory of Time." <a href="https://arxiv.org/abs/2505.08692">arXiv:2505.08692</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

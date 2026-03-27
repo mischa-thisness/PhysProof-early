@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lagrangian Mechanics — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Lagrangian Mechanics: Variational Principles and the Euler–Lagrange Equations</h2>
+
+<p>
+Lagrangian mechanics is the variational framework on which all of modern theoretical physics is built. The central object is the <em>action functional</em> $S[q] = \int_a^b L(q(t), \dot{q}(t))\, dt$, which assigns a real number to each candidate trajectory $q$ of a mechanical system. Hamilton's principle asserts that the physically realized trajectories are precisely those at which the action is stationary under compactly supported variations — that is, those satisfying the Euler–Lagrange equations. This principle is not merely a reformulation of Newton's laws; it is the language in which gauge field theories, general relativity, and the Standard Model are written. The Yang–Mills action $S[A] = \frac{1}{4g^2}\int \operatorname{Tr}(F \wedge \star F)$, whose mass gap is the ultimate target of the PhysProof project, is a Lagrangian with the gauge connection $A$ playing the role of the dynamical variable and the field strength $F_{\mu\nu}$ playing the role of a generalized velocity. The Yang–Mills equations are precisely the Euler–Lagrange equations for this action. Every concept formalized in this module — action, stationarity, variational derivative, and the fundamental lemma of the calculus of variations — carries over directly.
+</p>
+
+<p>
+This module formalizes the complete logical chain from the action functional to Hamilton's principle for autonomous Lagrangians on $Q = \mathbb{R}$ with $C^2$ regularity, following Arnold's <em>Mathematical Methods of Classical Mechanics</em> [1, Theorem 12.3]. The proof proceeds in three stages: the fundamental lemma of the calculus of variations (Du Bois-Reymond), established by contradiction using Mathlib's smooth bump functions; the first variation formula, obtained by differentiating under the integral sign via the Leibniz integral rule with a compactness-based domination argument; and integration by parts, which converts the velocity variation $\dot{\eta}$ into a term involving the time derivative of the momentum $\partial_2 L$. The capstone theorem, <code>action_stationary_iff_eulerLagrange</code>, closes the biconditional: stationarity of the action holds if and only if the Euler–Lagrange equations are satisfied pointwise. The file is completely sorry-free — all five key declarations carry complete, machine-verified proofs.
+</p>
+
+<h2>1. The Configuration Space and the Lagrangian</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Configuration Space).</span>
+A <em>configuration space</em> is a structure $\mathcal{Q}$ consisting of a carrier type $Q$ equipped with a topology and a normed additive commutative group structure. In the formalization, manifold machinery is simplified away: $Q$ is a type with instances of <code>TopologicalSpace</code> and <code>NormedAddCommGroup</code>.
+</div>
+
+<p>
+In classical mechanics, the configuration space is the smooth manifold of generalized coordinates — $\mathbb{R}^n$ for $n$ unconstrained degrees of freedom, or a submanifold thereof when holonomic constraints are present. For this module, we work with $Q = \mathbb{R}$, which suffices to capture the full logical structure of the Euler–Lagrange theory while avoiding the differential-geometric overhead of tangent bundles on general manifolds. The extension to $\mathbb{R}^n$ is coordinate-by-coordinate; the extension to manifolds requires covariant derivatives and is deferred to later phases of the project.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Lagrangian).</span>
+A <em>time-dependent Lagrangian</em> on a configuration space $Q$ (equipped with inner product space structure) is a function
+$$L : Q \times Q \times \mathbb{R} \to \mathbb{R},$$
+where the three arguments represent position, velocity, and time respectively. An <em>autonomous Lagrangian</em> is a structure wrapping a function $L : Q \to Q \to \mathbb{R}$ with no time dependence.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Kinetic-Minus-Potential Lagrangian).</span>
+Given a mass $m > 0$ and a potential $V : Q \to \mathbb{R}$, the <em>standard Lagrangian</em> is
+$$L(q, \dot{q}) = \tfrac{1}{2}\, m \,\|\dot{q}\|^2 - V(q).$$
+</div>
+
+<p>
+This is the prototypical example: for a particle of mass $m$ moving in a potential $V$, the Euler–Lagrange equation $\frac{d}{dt}(m\dot{q}) = -\nabla V(q)$ recovers Newton's second law $F = ma$. The formalization defines this as <code>kineticMinusPotential</code>, returning an <code>AutonomousLagrangian Q</code>.
+</p>
+
+<h2>2. The Action Functional and Stationarity</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Action Functional).</span>
+Given an autonomous Lagrangian $L$ and a path $q : \mathbb{R} \to \mathbb{R}$, the <em>action</em> over the interval $[a, b]$ is
+$$S[q] = \int_a^b L\bigl(q(t),\, \dot{q}(t)\bigr)\, dt,$$
+defined via Mathlib's <code>intervalIntegral</code>.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Stationarity of the Action).</span>
+The action is <em>stationary</em> at a path $q$ if for every $C^2$ variation $\eta : \mathbb{R} \to \mathbb{R}$ with $\eta(a) = \eta(b) = 0$,
+$$\frac{d}{d\varepsilon}\bigg|_{\varepsilon = 0} \int_a^b L\bigl(q(t) + \varepsilon\, \eta(t),\; \dot{q}(t) + \varepsilon\, \dot{\eta}(t)\bigr)\, dt = 0.$$
+</div>
+
+<p>
+The formalization defines this as <code>isActionStationary L a b q</code>, quantifying over all $\eta$ that are <code>ContDiff ℝ 2</code> and vanish at both endpoints. The derivative in $\varepsilon$ is taken using Lean's <code>deriv</code> at $\varepsilon = 0$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Euler–Lagrange Equation).</span>
+A path $q : \mathbb{R} \to \mathbb{R}$ satisfies the <em>Euler–Lagrange equation</em> for an autonomous Lagrangian $L$ if, for all $t \in \mathbb{R}$,
+$$\frac{d}{dt}\!\left[\frac{\partial L}{\partial \dot{q}}\bigl(q(t), \dot{q}(t)\bigr)\right] = \frac{\partial L}{\partial q}\bigl(q(t), \dot{q}(t)\bigr).$$
+In the Lean formalization, $\partial_2 L$ denotes the derivative of $L$ in its second argument (velocity) and $\partial_1 L$ denotes the derivative in its first argument (position), so this reads:
+$$\operatorname{deriv}\!\bigl(s \mapsto \operatorname{deriv}(L(q(s)))\,(\dot{q}(s))\bigr)(t) \;=\; \operatorname{deriv}\!\bigl(x \mapsto L(x)(\dot{q}(t))\bigr)(q(t)).$$
+</div>
+
+<h2>3. The Fundamental Lemma of the Calculus of Variations</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Fundamental Lemma — Du Bois-Reymond).</span>
+Let $a < b$ and let $f : \mathbb{R} \to \mathbb{R}$ be continuous on $[a, b]$. If
+$$\int_a^b f(t)\, \eta(t)\, dt = 0$$
+for every smooth function $\eta : \mathbb{R} \to \mathbb{R}$ satisfying $\eta(a) = \eta(b) = 0$, then $f(t) = 0$ for all $t \in [a, b]$.
+</div>
+
+<div class="thm-proof">
+<p>
+Suppose for contradiction that $f(t_0) \neq 0$ for some $t_0 \in [a, b]$. Without loss of generality, assume $f(t_0) > 0$ (the case $f(t_0) < 0$ is symmetric). By continuity of $f$, there exists $\delta > 0$ such that $f(t) > f(t_0)/2 > 0$ for all $t \in (t_0 - \delta, t_0 + \delta) \cap [a, b]$.
+</p>
+<p>
+We now construct a test function $\eta$ that is non-negative, supported in $(t_0 - \delta, t_0 + \delta)$, smooth, positive at $t_0$, and vanishing at the endpoints $a$ and $b$. The formalization achieves this using Mathlib's <code>ContDiffBump</code> infrastructure, which provides smooth bump functions with prescribed support. Specifically, one obtains a smooth $\eta \geq 0$ with $\operatorname{supp}(\eta) \subseteq (t_0 - \delta, t_0 + \delta)$ and $\eta(t_0) > 0$.
+</p>
+<p>
+With this choice,
+$$\int_a^b f(t)\, \eta(t)\, dt = \int_{t_0 - \delta}^{t_0 + \delta} f(t)\, \eta(t)\, dt > 0,$$
+since the integrand $f(t)\,\eta(t)$ is non-negative on $(t_0 - \delta, t_0 + \delta)$, continuous, and strictly positive at $t_0$. A continuous non-negative function that is strictly positive at a point has a strictly positive integral over any neighborhood of that point. This contradicts the hypothesis that the integral vanishes for all such $\eta$.
+</p>
+</div>
+
+<p>
+The fundamental lemma is the bridge between integral conditions and pointwise conditions. It transforms "the integral of $f$ against all test functions vanishes" into "$f$ vanishes identically." This is the mechanism by which variational equations — stated as integral identities — yield differential equations — stated pointwise. The same logic underlies the derivation of every PDE from a variational principle, including the Yang–Mills equations.
+</p>
+
+<h2>4. The First Variation Formula</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (First Variation Formula).</span>
+Let $L$ be an autonomous Lagrangian that is $C^2$ in both arguments, let $q : \mathbb{R} \to \mathbb{R}$ be $C^2$, and let $\eta : \mathbb{R} \to \mathbb{R}$ be $C^2$ with $\eta(a) = \eta(b) = 0$. Then
+$$\frac{d}{d\varepsilon}\bigg|_{\varepsilon=0} \int_a^b L\bigl(q(t) + \varepsilon\,\eta(t),\; \dot{q}(t) + \varepsilon\,\dot{\eta}(t)\bigr)\, dt \;=\; \int_a^b \bigl[\partial_1 L\bigl(q(t), \dot{q}(t)\bigr)\,\eta(t) + \partial_2 L\bigl(q(t), \dot{q}(t)\bigr)\,\dot{\eta}(t)\bigr]\, dt,$$
+where $\partial_1 L$ and $\partial_2 L$ denote the partial derivatives of $L$ with respect to its first and second arguments.
+</div>
+
+<div class="thm-proof">
+<p>
+The key step is to interchange the derivative in $\varepsilon$ with the integral over $t$. This is justified by the Leibniz integral rule, formalized in Mathlib as <code>hasDerivAt_integral_of_dominated_loc_of_deriv_le</code>. To apply this result, we must verify:
+</p>
+<p>
+(i) <em>Pointwise differentiability.</em> For each $t \in [a, b]$, the integrand $\varepsilon \mapsto L(q(t) + \varepsilon\,\eta(t),\, \dot{q}(t) + \varepsilon\,\dot{\eta}(t))$ is differentiable in $\varepsilon$. This follows from the chain rule applied to $L$, which is $C^2$ and hence $C^1$ in particular. The derivative at $\varepsilon = 0$ is
+$$\partial_1 L(q(t), \dot{q}(t))\,\eta(t) + \partial_2 L(q(t), \dot{q}(t))\,\dot{\eta}(t)$$
+by the multivariable chain rule.
+</p>
+<p>
+(ii) <em>Domination.</em> The $\varepsilon$-derivative of the integrand must be bounded by an integrable function uniformly in $\varepsilon$ near zero. Since $q$, $\dot{q}$, $\eta$, and $\dot{\eta}$ are continuous and we integrate over the compact interval $[a, b]$, all quantities $q(t)$, $\dot{q}(t)$, $\eta(t)$, $\dot{\eta}(t)$ are bounded on $[a, b]$. By $C^2$ regularity of $L$, its partial derivatives $\partial_1 L$ and $\partial_2 L$ are continuous, hence bounded on compact sets. For $\varepsilon$ in a neighborhood of $0$, the arguments $(q(t) + \varepsilon\,\eta(t),\, \dot{q}(t) + \varepsilon\,\dot{\eta}(t))$ remain in a fixed compact subset of $\mathbb{R}^2$. Thus a uniform bound on the integrand's $\varepsilon$-derivative exists, and this bound is trivially integrable over the finite interval $[a, b]$.
+</p>
+<p>
+With these hypotheses verified, the Leibniz rule gives the stated identity.
+</p>
+</div>
+
+<h2>5. Integration by Parts and the Euler–Lagrange Residual</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (First Variation by Parts).</span>
+Under the same hypotheses as the first variation formula, and assuming additionally that $t \mapsto \partial_2 L(q(t), \dot{q}(t))$ is differentiable, we have
+$$\int_a^b \bigl[\partial_1 L(q(t), \dot{q}(t))\,\eta(t) + \partial_2 L(q(t), \dot{q}(t))\,\dot{\eta}(t)\bigr]\, dt \;=\; \int_a^b \left[\partial_1 L(q(t), \dot{q}(t)) - \frac{d}{dt}\partial_2 L(q(t), \dot{q}(t))\right] \eta(t)\, dt.$$
+</div>
+
+<div class="thm-proof">
+<p>
+The idea is to apply integration by parts to the second term $\int_a^b \partial_2 L(q(t), \dot{q}(t))\,\dot{\eta}(t)\, dt$, transferring the derivative from $\eta$ to the coefficient $\partial_2 L$. The formalization uses Mathlib's <code>intervalIntegral.integral_deriv_mul_eq_sub</code>, which states
+$$\int_a^b \bigl[u'(t)\,v(t) + u(t)\,v'(t)\bigr]\, dt = u(b)\,v(b) - u(a)\,v(a)$$
+for differentiable $u$ and $v$. Set $u(t) = \partial_2 L(q(t), \dot{q}(t))$ and $v(t) = \eta(t)$. Then
+$$\int_a^b \partial_2 L(q(t), \dot{q}(t))\,\dot{\eta}(t)\, dt = \bigl[\partial_2 L(q(t), \dot{q}(t))\,\eta(t)\bigr]_a^b - \int_a^b \frac{d}{dt}\!\left[\partial_2 L(q(t), \dot{q}(t))\right]\,\eta(t)\, dt.$$
+The boundary term vanishes because $\eta(a) = \eta(b) = 0$. Substituting back into the first variation formula yields the result.
+</p>
+</div>
+
+<p>
+The expression
+$$\mathcal{E}(t) \;:=\; \partial_1 L\bigl(q(t), \dot{q}(t)\bigr) - \frac{d}{dt}\partial_2 L\bigl(q(t), \dot{q}(t)\bigr)$$
+is the <em>Euler–Lagrange residual</em>. The first variation, after integration by parts, takes the form $\int_a^b \mathcal{E}(t)\,\eta(t)\, dt$, which is precisely the setting of the fundamental lemma.
+</p>
+
+<h2>6. Hamilton's Principle: The Capstone Biconditional</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Hamilton's Principle — <code>action_stationary_iff_eulerLagrange</code>).</span>
+Let $L$ be a $C^2$ autonomous Lagrangian, $a < b$, and $q : \mathbb{R} \to \mathbb{R}$ a $C^2$ path. Then the action $S[q] = \int_a^b L(q(t), \dot{q}(t))\, dt$ is stationary at $q$ if and only if $q$ satisfies the Euler–Lagrange equation:
+$$\operatorname{isActionStationary}(L, a, b, q) \;\iff\; \operatorname{isEulerLagrange}(L, q).$$
+That is,
+$$\left(\forall \eta \in C^2,\; \eta(a) = \eta(b) = 0 \implies \frac{d}{d\varepsilon}\Big|_0 S[q + \varepsilon\eta] = 0\right) \;\iff\; \left(\forall t,\; \frac{d}{dt}\partial_2 L(q, \dot{q}) = \partial_1 L(q, \dot{q})\right).$$
+</div>
+
+<div class="thm-proof">
+<p>
+<strong>Forward direction (EL $\Rightarrow$ Stationarity).</strong> Assume the Euler–Lagrange equation holds: for all $t$, $\frac{d}{dt}\partial_2 L(q(t), \dot{q}(t)) = \partial_1 L(q(t), \dot{q}(t))$. Let $\eta$ be any $C^2$ variation with $\eta(a) = \eta(b) = 0$. By the first variation formula, the derivative of the action equals $\int_a^b [\partial_1 L \cdot \eta + \partial_2 L \cdot \dot{\eta}]\, dt$. Applying integration by parts (the first-variation-by-parts theorem), this becomes
+$$\int_a^b \left[\partial_1 L(q(t), \dot{q}(t)) - \frac{d}{dt}\partial_2 L(q(t), \dot{q}(t))\right] \eta(t)\, dt.$$
+By the Euler–Lagrange hypothesis, the bracketed expression vanishes identically, so the integral is zero. Since $\eta$ was arbitrary, the action is stationary.
+</p>
+<p>
+<strong>Reverse direction (Stationarity $\Rightarrow$ EL).</strong> Assume that the action is stationary: for all $C^2$ variations $\eta$ vanishing at the endpoints, $\frac{d}{d\varepsilon}|_0 S[q + \varepsilon\eta] = 0$. By the first variation formula and integration by parts, this means
+$$\int_a^b \left[\partial_1 L(q(t), \dot{q}(t)) - \frac{d}{dt}\partial_2 L(q(t), \dot{q}(t))\right] \eta(t)\, dt = 0$$
+for all such $\eta$. Define the Euler–Lagrange residual $\mathcal{E}(t) = \partial_1 L(q(t), \dot{q}(t)) - \frac{d}{dt}\partial_2 L(q(t), \dot{q}(t))$. By the $C^2$ regularity of $L$ and $q$, the function $\mathcal{E}$ is continuous on $[a, b]$. We have shown that $\int_a^b \mathcal{E}(t)\,\eta(t)\, dt = 0$ for all smooth $\eta$ vanishing at the endpoints.
+</p>
+<p>
+By the fundamental lemma of the calculus of variations (Theorem 1), $\mathcal{E}(t) = 0$ for all $t \in [a, b]$. That is,
+$$\frac{d}{dt}\partial_2 L(q(t), \dot{q}(t)) = \partial_1 L(q(t), \dot{q}(t))$$
+for all $t$, which is exactly the Euler–Lagrange equation.
+</p>
+</div>
+
+<p>
+This biconditional — the equivalence of stationarity and the Euler–Lagrange equations — is the mathematical heart of Lagrangian mechanics. It establishes that the language of variational principles (global, integral conditions) and the language of differential equations (local, pointwise conditions) describe exactly the same physics. The forward direction is computationally useful: given a candidate solution of the EL equations, it immediately certifies stationarity. The reverse direction is conceptually fundamental: it shows that nature's selection criterion (stationarity of the action) is equivalent to the second-order ODE that governs the trajectory.
+</p>
+
+<h2>7. Connection to Field Theory and Yang–Mills</h2>
+
+<p>
+The framework formalized here generalizes directly to classical field theory by replacing the finite-dimensional configuration space $Q$ with a space of fields. In the Yang–Mills setting:
+</p>
+
+<p>
+The dynamical variable is a connection $1$-form $A = A_\mu^a T^a\, dx^\mu$ on a principal $G$-bundle over a Riemannian or Lorentzian $4$-manifold $M$. The "velocity" is the curvature $F = dA + A \wedge A$, which plays the role of $\dot{q}$. The Lagrangian density is
+$$\mathcal{L}[A] = \frac{1}{4g^2}\operatorname{Tr}(F_{\mu\nu} F^{\mu\nu}),$$
+and the action is $S[A] = \int_M \mathcal{L}\, d\operatorname{vol}$. Stationarity of this action under compactly supported variations $A \mapsto A + \varepsilon\, \delta A$ yields the Yang–Mills equations
+$$D_\mu F^{\mu\nu} = 0,$$
+where $D_\mu = \partial_\mu + [A_\mu, \cdot\,]$ is the gauge-covariant derivative. The derivation follows exactly the pattern formalized here: first variation, integration by parts (now using the divergence theorem on the manifold), and the fundamental lemma (now on function spaces). The definitions of action, stationarity, and the Euler–Lagrange biconditional carry over with the replacements $q \rightsquigarrow A$, $\dot{q} \rightsquigarrow F$, and $t \rightsquigarrow x^\mu$.
+</p>
+
+<p>
+The deferred extension to the quantum setting — relating the classical action to the path integral weight $e^{iS/\hbar}$ and recovering the stationary action principle as the $\hbar \to 0$ limit via stationary phase — requires functional integral infrastructure that is planned for Phase 4 of the PhysProof project.
+</p>
+
+<h2>8. Formalization Notes</h2>
+
+<p>
+Several design choices in the Lean formalization merit comment:
+</p>
+
+<p>
+<strong>Restriction to $Q = \mathbb{R}$.</strong> The Euler–Lagrange theorem is stated and proved for $Q = \mathbb{R}$ rather than $\mathbb{R}^n$ or a general manifold. This is deliberate: the core logical structure — fundamental lemma, first variation, integration by parts, biconditional — is identical in all dimensions, and working in $\mathbb{R}$ avoids multi-index bookkeeping. The extension to $\mathbb{R}^n$ is achieved by applying the theorem coordinate-by-coordinate.
+</p>
+
+<p>
+<strong>$C^2$ regularity.</strong> Both the Lagrangian and the path are required to be $C^2$ (<code>ContDiff ℝ 2</code>). This is the minimal regularity needed: $C^1$ for the Lagrangian suffices for the first variation formula, but $C^2$ is needed for the integration-by-parts step (which differentiates $\partial_2 L$ along the trajectory). The variations $\eta$ are also taken to be $C^2$, which is stronger than necessary (smooth or even $C_c^\infty$ would suffice) but simplifies the Lean proof obligations.
+</p>
+
+<p>
+<strong>Leibniz rule.</strong> The first variation formula is the technically hardest proof in the file. It uses Mathlib's <code>hasDerivAt_integral_of_dominated_loc_of_deriv_le</code>, which requires constructing a dominating function for the $\varepsilon$-derivative of the integrand. The compactness of $[a, b]$ and the continuity of all derivatives on compact sets provide the required uniform bound.
+</p>
+
+<p>
+<strong>Smooth bump functions.</strong> The fundamental lemma uses Mathlib's <code>ContDiffBump</code> infrastructure to construct non-negative smooth test functions with prescribed support. This is the only point in the proof where the existence of smooth partitions of unity (a deep topological fact) is invoked.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>V. I. Arnold, <em>Mathematical Methods of Classical Mechanics</em>, 2nd ed., Graduate Texts in Mathematics 60, Springer-Verlag, 1989. Variational principles, Euler–Lagrange equations, and symmetries.</li>
+<li>H. Goldstein, C. Poole, and J. Safko, <em>Classical Mechanics</em>, 3rd ed., Addison-Wesley, 2002. Standard graduate reference for Lagrangian and Hamiltonian mechanics.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

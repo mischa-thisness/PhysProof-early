@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correlation Decay — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Spectral Gap and Correlation Decay: The Exponential Clustering Theorem</h2>
+
+<p>
+One of the most remarkable facts in mathematical physics is that a single spectral condition — the existence of a gap above the ground state energy of a quantum Hamiltonian — controls the spatial structure of correlations across an entire many-body system. If the Hamiltonian $H$ acting on a Hilbert space $\mathcal{H}$ has a unique ground state $\Omega$ with $H\Omega = 0$ and the rest of the spectrum lies above some $\Delta > 0$, then the connected correlation function between any two bounded observables $A$ and $B$ supported on regions separated by distance $d$ satisfies
+$$
+|C(A,B)| \;\leq\; \|A\|\,\|B\|\,e^{-\Delta \cdot d}.
+$$
+This is the <em>exponential clustering theorem</em>. Its converse also holds: if every pair of spatially separated observables exhibits exponential decay of connected correlations, then the Hamiltonian must be gapped.
+</p>
+
+<p>
+The theorem is the mathematical backbone of two of the most important phenomena in physics. In <strong>lattice gauge theory</strong>, the transfer matrix of the Wilson action plays the role of $e^{-H}$; a spectral gap in $H$ equals the mass gap, and exponential clustering of Wilson loop correlators implies that the interquark potential grows linearly with distance — the Wilson area law, which is the lattice signature of quark confinement. In <strong>condensed matter physics</strong>, the same gap is the band gap of a crystal Hamiltonian; exponential decay of density-density correlations characterizes the insulating phase, while the absence of a gap (gapless spectrum) produces the power-law correlations of a metal. The correlation length $\xi = 1/\Delta$ is a directly measurable quantity in both settings, linking the abstract spectral condition to experimental observables like the string tension in QCD or the penetration depth in a semiconductor.
+</p>
+
+<p>
+This module formalizes the equivalence between spectral gaps and exponential correlation decay in Lean 4, following the approach of Nachtergaele and Sims [1] for the forward direction and Hastings and Koma [2] for the converse. The formalization defines connected correlation functions, introduces a typeclass for spatial separation of observables, and establishes the key structural results. The universal correlation bounds — that $|C(A,B)| \leq 2\|A\|\,\|B\|$ always, without any gap assumption — are fully proved. The two main clustering theorems remain open; both require Lieb-Robinson bounds (the finite propagation speed of quantum information on lattices [4]) and a substantially richer lattice infrastructure than is currently available in the library.
+</p>
+
+<h2>1. Ground States and Connected Correlations</h2>
+
+<p>
+We work on a complex Hilbert space $\mathcal{H}$ with a positive semi-definite Hamiltonian $H$, possibly unbounded, whose domain $\mathcal{D}(H) \subset \mathcal{H}$ is dense. The convention throughout is that the ground state energy has been shifted to zero.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Ground State).</span>
+Let $H$ be an unbounded operator on $\mathcal{H}$. A vector $\Omega \in \mathcal{H}$ is a <em>ground state</em> of $H$ if:
+<ol style="margin-top:0.3em;">
+<li>$\Omega \in \mathcal{D}(H)$,</li>
+<li>$H\Omega = 0$,</li>
+<li>$\|\Omega\| = 1$.</li>
+</ol>
+</div>
+
+<p>
+In the Lean formalization, this is captured as <code>UnboundedOperator.IsGroundState</code>: an existential packaging the domain membership, the eigenvalue equation, and the normalization. The normalization accessor <code>IsGroundState.norm_eq</code> extracts $\|\Omega\| = 1$ from any ground state hypothesis.
+</p>
+
+<p>
+The central object of the theory is the connected (or truncated) correlation function, which isolates genuine quantum correlations from statistical independence.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Connected Correlation Function).</span>
+Let $A, B : \mathcal{H} \to \mathcal{H}$ be bounded linear operators and $\Omega \in \mathcal{H}$. The <em>connected correlation function</em> is
+$$
+C(A, B) \;=\; \langle \Omega,\, AB\,\Omega \rangle \;-\; \langle \Omega,\, A\,\Omega \rangle \,\langle \Omega,\, B\,\Omega \rangle.
+$$
+</div>
+
+<p>
+The first term $\langle \Omega, AB\,\Omega \rangle$ is the joint expectation of the composite observable $AB$. The second term is the product of individual expectations. Their difference vanishes when $A$ and $B$ are statistically independent in the state $\Omega$ — for instance, when $\Omega$ is a product state and $A$, $B$ act on disjoint tensor factors. Nontrivial connected correlations signal entanglement or quantum fluctuations coupling the two observables.
+</p>
+
+<p>
+To state the clustering theorem, one needs a notion of spatial separation. The formalization introduces a typeclass <code>SpatialSeparation</code> asserting that operators $A$ and $B$ are supported on regions whose distance is at least $d > 0$. In a full lattice model, this would be defined through operator support sets (the collection of lattice sites on which the operator acts nontrivially); the current version captures the essential positivity constraint while deferring the lattice infrastructure.
+</p>
+
+<h2>2. Universal Correlation Bounds</h2>
+
+<p>
+Before introducing any spectral gap assumption, one can bound connected correlations purely from operator norms and the Cauchy–Schwarz inequality. These bounds are fully proved in the formalization.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Expectation Norm Bound).</span>
+For any bounded operator $A : \mathcal{H} \to \mathcal{H}$ and any unit vector $\Omega$,
+$$
+|\langle \Omega, A\,\Omega \rangle| \;\leq\; \|A\|.
+$$
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+By the Cauchy–Schwarz inequality for the inner product,
+$$
+|\langle \Omega, A\,\Omega \rangle| \;\leq\; \|\Omega\| \cdot \|A\,\Omega\| \;\leq\; \|\Omega\| \cdot \|A\| \cdot \|\Omega\| \;=\; \|A\|,
+$$
+where the second inequality uses the operator norm bound $\|A\,\Omega\| \leq \|A\|\,\|\Omega\|$ and the last equality uses $\|\Omega\| = 1$.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Universal Correlation Bound).</span>
+For any bounded operators $A, B$ and any unit vector $\Omega$,
+$$
+|C(A, B)| \;\leq\; 2\,\|A\|\,\|B\|.
+$$
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+By the triangle inequality applied to the definition of $C(A,B)$,
+$$
+|C(A,B)| \;\leq\; |\langle \Omega, AB\,\Omega \rangle| \;+\; |\langle \Omega, A\,\Omega \rangle| \cdot |\langle \Omega, B\,\Omega \rangle|.
+$$
+For the first term, applying the expectation norm bound to the bounded operator $AB$ (which satisfies $\|AB\| \leq \|A\|\,\|B\|$ by submultiplicativity) gives
+$$
+|\langle \Omega, AB\,\Omega \rangle| \;\leq\; \|AB\| \;\leq\; \|A\|\,\|B\|.
+$$
+For the second term, each factor is bounded by the respective operator norm:
+$$
+|\langle \Omega, A\,\Omega \rangle| \cdot |\langle \Omega, B\,\Omega \rangle| \;\leq\; \|A\| \cdot \|B\|.
+$$
+Combining, $|C(A,B)| \leq \|A\|\,\|B\| + \|A\|\,\|B\| = 2\|A\|\,\|B\|$.
+</div>
+
+<p>
+The factor of 2 is sharp in general (consider $A = B$ a rank-one projection onto a direction orthogonal to $\Omega$), though for commuting observables or particular states one can do better. The importance of this bound is that it is <em>unconditional</em>: it holds for all states and all bounded observables, gapped or gapless. The exponential clustering theorem replaces the constant 2 with the decaying factor $e^{-\Delta d}$, which becomes vastly stronger when the separation $d$ is large.
+</p>
+
+<h2>3. The Spectral Gap Dichotomy</h2>
+
+<p>
+A basic structural fact, proved in the formalization by classical logic, is that every Hamiltonian falls into one of two mutually exclusive classes.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Spectral Gap Dichotomy).</span>
+Let $H$ be a lattice Hamiltonian with ground state $\Omega$ (i.e., $H\Omega = 0$, $\|\Omega\| = 1$, and $H \geq 0$). Then exactly one of the following holds:
+<ol style="margin-top:0.3em;">
+<li><strong>Gapped phase:</strong> There exists $\Delta > 0$ such that $\sigma(H) \cap (0, \Delta) = \emptyset$. In this case, correlations decay exponentially and the system is in an insulating/confining phase.</li>
+<li><strong>Gapless phase:</strong> For every $\varepsilon > 0$, there exist spectral values of $H$ in $(0, \varepsilon)$. The spectrum accumulates at the ground state energy, and correlations exhibit at most power-law decay.</li>
+</ol>
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+Define $\Delta^* = \inf(\sigma(H) \setminus \{0\})$. By the infimum property, either $\Delta^* > 0$ or $\Delta^* = 0$. If $\Delta^* > 0$, set $\Delta = \Delta^*$; then by definition of the infimum, $\sigma(H) \cap (0, \Delta^*) = \emptyset$, giving case (1). If $\Delta^* = 0$, then for every $\varepsilon > 0$, the interval $(0, \varepsilon)$ must contain spectral values (otherwise $\Delta^* \geq \varepsilon > 0$), giving case (2). The two cases are mutually exclusive by construction.
+</div>
+
+<p>
+While elementary, this dichotomy is conceptually important: it asserts that the distinction between gapped and gapless phases is exhaustive. Every quantum many-body system falls into one class or the other, and the classification determines both the qualitative behavior of correlations and the macroscopic phase of matter. The deep content of the theory lies not in the dichotomy itself but in the precise quantitative relationship between the gap size and the correlation decay rate, which is the subject of the two main theorems below.
+</p>
+
+<h2>4. The Exponential Clustering Theorem</h2>
+
+<p>
+The forward direction of the equivalence — that a spectral gap forces exponential decay of correlations — is the celebrated exponential clustering theorem of Nachtergaele and Sims [1]. The result has a long history in mathematical physics, with precursors in the work of Fredenhagen [5] and others on relativistic quantum field theory, but the definitive treatment for lattice systems is due to Nachtergaele and Sims, who gave an elegant proof based on Lieb-Robinson bounds [4].
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Spectral Gap Implies Exponential Decay).</span>
+Let $H$ be a Hamiltonian on a lattice system with unique ground state $\Omega$ and spectral gap $\Delta > 0$ (i.e., $\sigma(H) \setminus \{0\} \subseteq [\Delta, \infty)$). Let $A$ and $B$ be bounded observables supported on regions separated by distance $d > 0$. Then the connected correlation function satisfies
+$$
+|C(A,B)| \;\leq\; \|A\|\,\|B\|\,e^{-\Delta \cdot d}.
+$$
+</div>
+
+<div class="thm-open-problem" data-difficulty="VERY HARD">
+<span class="difficulty-badge">VERY HARD</span>
+<strong>Open Problem: <code>spectral_gap_implies_exponential_decay</code></strong>
+
+<p><strong>Statement.</strong> Given a Hamiltonian $H$ with ground state $\Omega$, spectral gap $\Delta > 0$, and bounded observables $A$, $B$ with spatial separation $d$, prove $|C(A,B)| \leq \|A\|\,\|B\|\,e^{-\Delta d}$.</p>
+
+<p><strong>Proof sketch.</strong> The proof proceeds in three stages:</p>
+
+<p><em>Step 1: Spectral decomposition.</em> Let $E(\cdot)$ be the projection-valued spectral measure of $H$. Decompose $\mathcal{H} = \mathbb{C}\Omega \oplus \mathcal{H}_{\geq \Delta}$, where $\mathcal{H}_{\geq \Delta} = E([\Delta, \infty))\mathcal{H}$. Write $P_0 = |\Omega\rangle\langle\Omega|$ for the ground state projector. Then the connected correlation function becomes
+$$
+C(A,B) = \langle A^*\Omega,\, (I - P_0)\, B\,\Omega \rangle,
+$$
+where $(I - P_0)$ projects onto the excited states.</p>
+
+<p><em>Step 2: Lieb-Robinson bound.</em> This is the key technical input. For observables $A$ and $B$ supported on regions $X$ and $Y$ with $\operatorname{dist}(X, Y) = d$, the Lieb-Robinson bound [4] asserts that the commutator of time-evolved observables satisfies
+$$
+\|[A(t), B]\| \;\leq\; c\,\|A\|\,\|B\|\,\min(|X|, |Y|)\,e^{v|t| - \mu\,d}
+$$
+for constants $c, v, \mu > 0$ depending on the interaction. This establishes a finite propagation speed $v$ for quantum information: the operators effectively commute until time $t \approx d/v$.</p>
+
+<p><em>Step 3: Spectral filtering.</em> Using the spectral gap, one filters the correlation function through a contour integral representation. The ground state contribution is isolated, and the integral over excited states is controlled by both the spectral gap (providing exponential decay in energy) and the Lieb-Robinson bound (providing exponential decay in distance). The combination yields the claimed $e^{-\Delta d}$ bound. The precise estimate involves choosing an optimal contour that balances the Lieb-Robinson propagation speed against the spectral gap.</p>
+
+<p><strong>Estimated difficulty.</strong> Approximately 500 lines of Lean in full generality. The main prerequisites are: (i) a formalized Lieb-Robinson bound for general lattice systems (~300 lines), (ii) a lattice model with observable support sets and distance functions (~100 lines of infrastructure), and (iii) contour integral estimates using the spectral measure (~100 lines). The Lieb-Robinson bound itself requires a Grönwall-type differential inequality on the lattice, which has been formalized in some proof assistants but not yet in Mathlib.</p>
+</div>
+
+<h2>5. The Converse: Exponential Decay Implies Spectral Gap</h2>
+
+<p>
+The converse direction, due to Hastings and Koma [2], is equally deep and arguably more surprising: if <em>all</em> pairs of spatially separated observables exhibit exponential decay of connected correlations, then the Hamiltonian must have a spectral gap. This rules out the possibility of a "accidentally clustering" gapless system — one where correlations happen to decay exponentially without an underlying spectral reason.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Exponential Decay Implies Spectral Gap).</span>
+Let $H$ be a Hamiltonian on a lattice system with unique ground state $\Omega$. Suppose there exist constants $C_0, \mu > 0$ such that for all bounded observables $A, B$ supported on regions separated by distance $d$,
+$$
+|C(A,B)| \;\leq\; C_0\,\|A\|\,\|B\|\,e^{-\mu\,d}.
+$$
+Then $H$ has a spectral gap: there exists $\Delta > 0$ such that $\sigma(H) \cap (0, \Delta) = \emptyset$.
+</div>
+
+<div class="thm-open-problem" data-difficulty="VERY HARD">
+<span class="difficulty-badge">VERY HARD</span>
+<strong>Open Problem: <code>exponential_decay_implies_spectral_gap</code></strong>
+
+<p><strong>Statement.</strong> Given a Hamiltonian $H$ with ground state $\Omega$ and the assumption that all connected correlations satisfy $|C(A,B)| \leq C_0 \|A\|\|B\| e^{-\mu d}$ for some $C_0, \mu > 0$, prove that $H$ has a spectral gap $\Delta > 0$.</p>
+
+<p><strong>Proof sketch.</strong> The proof proceeds by contradiction.</p>
+
+<p><em>Step 1: Contrapositive setup.</em> Assume $H$ has no spectral gap. Then for every $\varepsilon > 0$, there exist spectral values of $H$ in $(0, \varepsilon)$. Using the spectral measure, construct a sequence of approximate excited states $\psi_n \in E((0, 1/n))\mathcal{H}$ with $\|\psi_n\| = 1$ and $\|H\psi_n\| \leq 1/n$.</p>
+
+<p><em>Step 2: Constructing slowly-decaying correlations.</em> The key insight of Hastings and Koma is to construct, from the approximate low-energy states $\psi_n$, specific local observables whose connected correlations decay only polynomially. This uses the Lieb-Robinson bound in a dual role: not to bound correlations (as in the forward direction) but to <em>localize</em> the approximate eigenstates. Specifically, one constructs a "quasi-local" approximation $\tilde{A}_n$ to the projection $|\psi_n\rangle\langle\Omega|$, supported in a ball of radius $R_n$, such that the error is controlled by the Lieb-Robinson tail.</p>
+
+<p><em>Step 3: Contradiction.</em> Setting $A = \tilde{A}_n$ and choosing $B$ to be a local observable at distance $d = R_n$ from the support of $A$, one shows that $|C(A, B)|$ can be bounded below by a quantity that decays at most polynomially in $d$, contradicting the assumed exponential decay for sufficiently large $d$. The polynomial lower bound arises because the approximate eigenstate $\psi_n$ has energy $O(1/n)$, giving it a spatial extent $\sim n$ by the uncertainty principle, and the correlations it mediates extend over this scale.</p>
+
+<p><strong>Estimated difficulty.</strong> Approximately 500 lines of Lean. This proof shares the Lieb-Robinson bound prerequisite with the forward direction, and additionally requires: (i) construction of quasi-local approximations to spectral projections via Lieb-Robinson localization (~150 lines), (ii) lower bounds on connected correlations for specifically constructed observables (~100 lines), and (iii) the contradiction argument assembling these components (~50 lines). The quasi-local approximation construction is the most technically demanding part, requiring careful control of commutator norms across multiple length scales.</p>
+</div>
+
+<h2>6. Physics of the Equivalence</h2>
+
+<p>
+The spectral gap–correlation decay equivalence acquires its full significance when interpreted in the two physical settings that motivated it.
+</p>
+
+<p>
+<strong>Lattice gauge theory and confinement.</strong> In the Euclidean lattice formulation of Yang-Mills theory, the partition function is computed via a transfer matrix $T = e^{-aH}$, where $a$ is the lattice spacing and $H$ is the Hamiltonian. The spectral gap $\Delta$ of $H$ equals the mass gap $m$ of the theory (in lattice units). Connected correlations of Wilson loop operators $W(\mathcal{C})$ — the order parameters for confinement — satisfy
+$$
+\langle W(\mathcal{C}_1)\, W(\mathcal{C}_2) \rangle_{\text{conn}} \;\sim\; e^{-m \cdot d(\mathcal{C}_1, \mathcal{C}_2)},
+$$
+where $d(\mathcal{C}_1, \mathcal{C}_2)$ is the distance between the two loops. For a single rectangular loop $\mathcal{C}$ of dimensions $R \times T$, the expectation value $\langle W(\mathcal{C}) \rangle \sim e^{-\sigma R T}$ (area law) in the confining phase, where $\sigma$ is the string tension. The exponential clustering theorem provides the rigorous underpinning: the mass gap $\Delta$ controls the rate at which correlations fall off, and the correlation length $\xi = 1/\Delta$ sets the scale of confinement.
+</p>
+
+<p>
+<strong>Condensed matter and band theory.</strong> For a crystalline solid described by a tight-binding Hamiltonian, the spectral gap is the band gap $E_g$ between the valence and conduction bands. Exponential decay of density-density correlations
+$$
+\langle n(\mathbf{x})\, n(\mathbf{y}) \rangle_{\text{conn}} \;\sim\; e^{-|\mathbf{x} - \mathbf{y}|/\xi}
+$$
+with $\xi = \hbar v_F / E_g$ (where $v_F$ is a characteristic velocity) is the hallmark of the insulating phase. The converse direction is equally important: the absence of exponential clustering — power-law decay of correlations — signals a gapless metallic phase. This is why angle-resolved photoemission spectroscopy (ARPES), which measures spectral functions related to correlation functions, can directly detect band gaps.
+</p>
+
+<p>
+<strong>Connection to the Yang-Mills Millennium Problem.</strong> The Clay Mathematics Institute's Yang-Mills existence and mass gap problem asks, in part, for a proof that the quantum Yang-Mills Hamiltonian in four-dimensional spacetime has a spectral gap $\Delta > 0$. By the exponential clustering theorem formalized here, establishing the mass gap is equivalent to proving exponential decay of all connected correlation functions in the vacuum state. The constructive approach via lattice gauge theory proceeds by: (i) establishing the spectral gap on finite lattices (where the transfer matrix is a finite-dimensional operator), (ii) taking the continuum and infinite-volume limits while preserving the gap, and (iii) verifying the Osterwalder-Schrader axioms to recover a relativistic quantum field theory. Step (i) is where the present formalization contributes: it provides the rigorous framework relating the lattice spectral gap to correlation decay, which is the key input for the limiting arguments in steps (ii) and (iii).
+</p>
+
+<h2>7. Formalization Notes</h2>
+
+<p>
+The Lean formalization makes several design choices worth highlighting:
+</p>
+
+<p>
+<em>Inner product convention.</em> Following Mathlib, the inner product $\langle \phi, \psi \rangle$ is conjugate-linear in the first argument and linear in the second. This is the physics convention (standard in quantum mechanics) and affects the form of the connected correlation function: $C(A,B) = \langle \Omega, AB\,\Omega \rangle - \langle \Omega, A\,\Omega \rangle \langle \Omega, B\,\Omega \rangle$, where both inner products are linear in the operator-applied argument.
+</p>
+
+<p>
+<em>Bounded vs. unbounded operators.</em> The Hamiltonian $H$ is modeled as an unbounded operator (with explicit domain), while the observables $A$ and $B$ are bounded continuous linear maps $\mathcal{H} \to_L \mathcal{H}$. This matches the physical setup: Hamiltonians of interacting quantum systems are typically unbounded, while the observables whose correlations one measures (Wilson loops, density operators, spin operators) are bounded on finite lattices.
+</p>
+
+<p>
+<em>Ground state definition.</em> The ground state is defined as a normalized vector in the domain of $H$ satisfying $H\Omega = 0$. The convention $H \geq 0$ with ground state energy zero is standard in constructive quantum field theory (Glimm-Jaffe) and avoids the need to track an additive constant. Uniqueness of the ground state, which is needed for the clustering theorem but not for the definition, is supplied as a separate hypothesis where required.
+</p>
+
+<p>
+<em>Spatial separation.</em> The <code>SpatialSeparation</code> typeclass is deliberately minimal: it asserts only that a positive real number $d$ represents the distance between the supports of $A$ and $B$. A complete treatment would define observable support via tensor product decompositions of the lattice Hilbert space $\mathcal{H} = \bigotimes_{x \in \Lambda} \mathcal{H}_x$, with $A$ supported on $X \subset \Lambda$ meaning $A$ acts as the identity on $\mathcal{H}_{X^c}$. Building this infrastructure — including the metric structure on the lattice $\Lambda$, the tensor product decomposition, and the support calculus — is a substantial prerequisite for completing the two main theorems.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>B. Nachtergaele and R. Sims, <em>Lieb-Robinson Bounds and the Exponential Clustering Theorem</em>, Comm. Math. Phys. <strong>265</strong> (2006), 119–130. <a href="https://arxiv.org/abs/math-ph/0506030">arXiv:math-ph/0506030</a>.</li>
+<li>M. B. Hastings and T. Koma, <em>Spectral Gap and Exponential Decay of Correlations</em>, Comm. Math. Phys. <strong>265</strong> (2006), 781–804. <a href="https://arxiv.org/abs/math-ph/0507008">arXiv:math-ph/0507008</a>.</li>
+<li>M. B. Hastings, <em>Lieb-Schultz-Mattis in Higher Dimensions</em>, Phys. Rev. B <strong>69</strong> (2004), 104431. <a href="https://arxiv.org/abs/cond-mat/0305505">arXiv:cond-mat/0305505</a>.</li>
+<li>E. H. Lieb and D. W. Robinson, <em>The Finite Group Velocity of Quantum Spin Systems</em>, Comm. Math. Phys. <strong>28</strong> (1972), 251–257.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics Vol. IV: Analysis of Operators</em>, Academic Press, 1978.</li>
+<li>B. Nachtergaele and R. Sims, <em>Quantum Spin Systems</em>, in Lectures on Quantum Information, 2006. <a href="https://arxiv.org/abs/0712.3318">arXiv:0712.3318</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

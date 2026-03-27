@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Approximation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Neural Approximation: Certified Function Approximation for Continuous Spectral Computations</h2>
+
+<p>
+One of the sharpest boundaries in mathematical physics is the line between the discrete and the continuous. A finite-dimensional Hermitian matrix has a spectrum that is a finite set of real numbers — and deciding whether that spectrum has a gap is an entirely computable problem. Indeed, PhysProof's BF gap detector accomplishes this in 95 characters of code: given a finite spectrum, it sorts the eigenvalues and checks whether any consecutive pair is separated by more than a threshold. But the spectra of physical Hamiltonians are rarely finite. The hydrogen atom has a discrete spectrum accumulating at a continuum threshold. Quantum field theories have spectra that are uncountable sets in $\mathbb{R}$. The spectral gap problem — whether the ground state energy is separated from the rest of the spectrum — becomes undecidable in sufficient generality, as shown by Cubitt, Perez-Garcia, and Wolf. How, then, can we extend the exact computability of the finite case into the continuous regime while retaining any formal guarantees?
+</p>
+
+<p>
+The answer formalized in this module is <em>certified neural approximation</em>. A neural network is a smooth, parametric function that can approximate any continuous function on a compact domain to arbitrary accuracy — this is the content of the Universal Approximation Theorem (UAT). But existence alone is not enough for formal verification. We need a <em>certificate</em>: a machine-checked proof that a specific network, with specific weights, achieves a specific error bound on a specific domain. The structure <code>CertifiedNeuralApprox</code> packages exactly this: a single-hidden-layer ReLU network together with a proof that its uniform approximation error is at most $\varepsilon$. When this is combined with interval bound propagation (IBP) — a technique that computes rigorous output bounds for neural networks on input regions — the result is a pipeline from computable discrete spectral analysis to formally certified continuous spectral analysis.
+</p>
+
+<p>
+The philosophical arc of this module runs from Layer 1 of PhysProof (discrete computation, the BF gap detector) through Layer 2 (certified approximation theory) to the threshold of Layer 3 (continuous spectral theory). The BF detector provides exact ground truth on finite spectra. A neural network trained on this ground truth extends the decision to continuous inputs. The UAT guarantees that such an extension can be made arbitrarily accurate. And the <code>CertifiedNeuralApprox</code> structure turns "arbitrarily accurate" into "provably accurate with explicit bound $\varepsilon$." The gap between "exactly decidable" and "approximately certifiable" is precisely where the Cubitt–Perez-Garcia–Wolf undecidability lives — and the formalization makes this gap visible and rigorous.
+</p>
+
+<h2>1. Definitions and Structures</h2>
+
+<p>
+We work with ReLU multilayer perceptrons (MLPs) as defined in the <code>NeuralVerification</code> module. The ReLU activation function is $\operatorname{relu}(t) = \max(0, t)$. A single-hidden-layer MLP with $n$ inputs, $h$ hidden units, and $k$ outputs is the function
+</p>
+
+$$
+\operatorname{reluMLP}(W_1, b_1, W_2, b_2)(x) = W_2 \cdot \operatorname{relu}(W_1 x + b_1) + b_2,
+$$
+
+<p>
+where $W_1 \in \mathbb{R}^{h \times n}$, $b_1 \in \mathbb{R}^h$, $W_2 \in \mathbb{R}^{k \times h}$, $b_2 \in \mathbb{R}^k$, and $\operatorname{relu}$ is applied componentwise.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Certified Neural Approximator).</span>
+Let $f : (\operatorname{Fin} n \to \mathbb{R}) \to (\operatorname{Fin} k \to \mathbb{R})$ be a target function and let $D \subseteq (\operatorname{Fin} n \to \mathbb{R})$ be a domain. A <em>certified neural approximator</em> for $f$ on $D$ is a tuple
+$$
+\mathcal{N} = (h, W_1, b_1, W_2, b_2, \varepsilon, p_\varepsilon, p_{\text{approx}})
+$$
+where:
+<ul>
+<li>$h \in \mathbb{N}$ is the number of hidden units,</li>
+<li>$W_1 \in \mathbb{R}^{h \times n}$, $b_1 \in \mathbb{R}^h$, $W_2 \in \mathbb{R}^{k \times h}$, $b_2 \in \mathbb{R}^k$ are the network parameters,</li>
+<li>$\varepsilon \in \mathbb{R}$ with proof $p_\varepsilon : 0 < \varepsilon$,</li>
+<li>$p_{\text{approx}}$ is a proof that for all $x \in D$ and all output indices $i \in \operatorname{Fin} k$,
+$$
+|\operatorname{reluMLP}(W_1, b_1, W_2, b_2)(x)_i - f(x)_i| \leq \varepsilon.
+$$
+</li>
+</ul>
+We denote this structure by $\operatorname{CertifiedNeuralApprox}(n, k, f, D)$ in the Lean formalization.
+</div>
+
+<p>
+The key feature of this structure is that it is not merely existential. It does not say "some network exists with some error bound." It contains the specific weights and the specific proof. This is what makes it actionable for downstream formal verification: given a <code>CertifiedNeuralApprox</code>, one can extract the network, evaluate it on an input, and combine the evaluation with the error bound to draw certified conclusions about the target function $f$.
+</p>
+
+<h2>2. The Universal Approximation Theorem (Certified Form)</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Universal Approximation, Certified Form).</span>
+Let $f : (\operatorname{Fin} n \to \mathbb{R}) \to (\operatorname{Fin} k \to \mathbb{R})$ be continuous, let $K \subseteq (\operatorname{Fin} n \to \mathbb{R})$ be compact, and let $\varepsilon > 0$. Then there exists a certified neural approximator $\mathcal{N} \in \operatorname{CertifiedNeuralApprox}(n, k, f, K)$ with $\mathcal{N}.\varepsilon \leq \varepsilon$.
+</div>
+
+<p>
+In symbols, the Lean statement is:
+</p>
+
+$$
+\forall\, n\, k\, f,\; \operatorname{Continuous}(f) \to \forall\, K,\; \operatorname{IsCompact}(K) \to \forall\, \varepsilon > 0,\; \exists\, (\mathcal{N} : \operatorname{CertifiedNeuralApprox}(n, k, f, K)),\; \mathcal{N}.\varepsilon \leq \varepsilon.
+$$
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<strong>Open Problem: Certified Universal Approximation Theorem</strong>
+<p>
+<em>Statement.</em> For any continuous $f$ on a compact domain $K$ and any $\varepsilon > 0$, construct a <code>CertifiedNeuralApprox</code> whose error bound does not exceed $\varepsilon$.
+</p>
+<p>
+<em>Known approaches.</em> The classical proof strategy follows Cybenko (1989) and Hornik (1991). For the case of sigmoidal activations, Cybenko's argument proceeds by contradiction using the Hahn–Banach theorem and the Riesz representation theorem: if single-hidden-layer networks were not dense in $C(K)$, there would exist a nonzero signed measure $\mu$ on $K$ annihilating all networks, which leads to a contradiction via properties of the activation function. For ReLU networks specifically, one can argue that ReLU generates a sufficiently rich family of ridge functions: since $\operatorname{relu}(t) = \max(0,t)$ can approximate any continuous function of one variable (by piecewise linear interpolation), and compositions with affine maps produce ridge functions $x \mapsto \operatorname{relu}(w \cdot x + b)$ that separate points on compact sets, the Stone–Weierstrass theorem or its functional-analytic analogues yield density of the span.
+</p>
+<p>
+<em>Formalization challenges.</em> The main obstacle is not the mathematical content but its interface with Lean 4 and Mathlib. The proof requires:
+</p>
+<ol>
+<li>A formalized version of the classical UAT for ReLU activations (possibly building on a <code>sorry</code>'d <code>universal_approximation_scalar</code> in the <code>NeuralVerification</code> module).</li>
+<li>An explicit construction that extracts network weights from the existence proof, or alternatively, a proof that the constructive content of the compactness argument yields a finite network. Classical proofs via Hahn–Banach are inherently nonconstructive; a constructive route would use quantitative approximation rates for ReLU networks, such as the result that width $O(\varepsilon^{-n})$ suffices for Lipschitz functions on $[0,1]^n$.</li>
+<li>Packaging the resulting weights and error bound into the <code>CertifiedNeuralApprox</code> structure.</li>
+</ol>
+<p>
+<em>Estimated effort.</em> Approximately 200 lines of Lean, or approximately 50 lines if building on a formalized <code>universal_approximation_scalar</code>. The dependency on the <code>NeuralVerification</code> module's own open problems makes this a compounding challenge.
+</p>
+</div>
+
+<p>
+The difficulty of this formalization is worth emphasizing. The UAT is one of the most widely invoked theorems in machine learning, yet its formal verification requires navigating the full depth of functional analysis: compactness in infinite-dimensional spaces, measure-theoretic duality, and the interplay between pointwise and uniform convergence. The <code>CertifiedNeuralApprox</code> structure demands not just existence but a <em>witness</em> — specific weights satisfying the bound — which pushes against the nonconstructive character of most classical proofs.
+</p>
+
+<h2>3. Neural Certified Gap Detection</h2>
+
+<p>
+The central application of certified neural approximation in PhysProof is gap detection: determining whether the spectrum of a Hamiltonian has a gap above the ground state. In finite dimension, the BF gap detector solves this exactly. For continuous spectra, we need an approximation-theoretic approach. The following theorem shows that if a certified neural approximator for the gap function outputs a value significantly larger than its error bound, the true gap must be positive.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Neural Certified Gap Detection).</span>
+Let $n \geq 2$, let $\varepsilon > 0$, and let $g : (\operatorname{Fin}(n^2) \to \mathbb{R}) \to (\operatorname{Fin} 1 \to \mathbb{R})$ be a spectral gap function. Let $\mathcal{N}$ be a $\operatorname{CertifiedNeuralApprox}(n^2, 1, g, \mathbb{R}^{n^2})$ with $\mathcal{N}.\varepsilon \leq \varepsilon$. If for a specific input $x \in \mathbb{R}^{n^2}$ the network output satisfies
+$$
+\operatorname{reluMLP}(W_1, b_1, W_2, b_2)(x)_i > 2\varepsilon \quad \text{for all } i \in \operatorname{Fin} 1,
+$$
+then the true gap function satisfies $g(x)_0 > 0$.
+</div>
+
+<div class="thm-proof">
+<p>
+From the approximation certificate, for the input $x \in \mathbb{R}^{n^2}$ (which belongs to the domain $\operatorname{Set.univ}$) and the unique output index $0 \in \operatorname{Fin}\,1$, we have
+</p>
+$$
+|\operatorname{reluMLP}(W_1, b_1, W_2, b_2)(x)_0 - g(x)_0| \leq \mathcal{N}.\varepsilon.
+$$
+<p>
+Expanding the absolute value via $|a - b| \leq c \implies b \geq a - c$, we obtain
+</p>
+$$
+g(x)_0 \geq \operatorname{reluMLP}(W_1, b_1, W_2, b_2)(x)_0 - \mathcal{N}.\varepsilon.
+$$
+<p>
+By hypothesis, the network output exceeds $2\varepsilon$:
+</p>
+$$
+\operatorname{reluMLP}(W_1, b_1, W_2, b_2)(x)_0 > 2\varepsilon.
+$$
+<p>
+Since $\mathcal{N}.\varepsilon \leq \varepsilon$, we chain the inequalities:
+</p>
+$$
+g(x)_0 \geq \operatorname{reluMLP}(W_1, b_1, W_2, b_2)(x)_0 - \mathcal{N}.\varepsilon > 2\varepsilon - \varepsilon = \varepsilon > 0.
+$$
+<p>
+In the Lean proof, this is accomplished by extracting the two-sided bound from <code>abs_le</code>, applying <code>linarith</code> with the hypothesis <code>_hx 0</code> and <code>_hcert</code>, and concluding via the positivity of $\varepsilon$.
+</p>
+</div>
+
+<p>
+The factor of $2$ in the threshold $2\varepsilon$ is the minimal margin that guarantees positivity. If the network output were merely $> \varepsilon$, the approximation error could absorb the entire margin, and we could only conclude $g(x)_0 \geq 0$ (non-strict). The strict inequality $g(x)_0 > 0$ requires the output to exceed the error bound by a definite amount — and $2\varepsilon$ is the natural threshold, giving a residual gap of at least $\varepsilon$.
+</p>
+
+<p>
+This theorem is the formal bridge between neural network verification and spectral gap certification. In practice, the workflow would be:
+</p>
+<ol style="list-style-type: lower-roman;">
+<li>Encode a Hamiltonian as a vector $x \in \mathbb{R}^{n^2}$ (its matrix entries).</li>
+<li>Evaluate the certified neural network on $x$.</li>
+<li>If the output exceeds $2\varepsilon$, invoke this theorem to conclude the gap is positive.</li>
+<li>If the output is below $2\varepsilon$, the result is inconclusive — the gap may or may not exist.</li>
+</ol>
+
+<p>
+The asymmetry is important: certification is one-sided. A large network output certifies a gap; a small output certifies nothing. This reflects the fundamental asymmetry of the spectral gap problem: existence of a gap is a $\Sigma^0_1$ statement (witnessed by a lower bound), while absence of a gap involves quantification over the entire spectrum.
+</p>
+
+<h2>4. Extension of the BF Gap Detector</h2>
+
+<p>
+The BF gap detector, formalized in <code>GapDetector.lean</code>, operates on finite spectra represented as lists of real numbers. It is exact: it returns <code>true</code> if and only if the sorted spectrum has a gap exceeding a given threshold. The question addressed by the following theorem is whether this exact discrete detector can be extended to a certified approximate detector on continuous inputs.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Neural Extension of BF Gap Detector).</span>
+For any $n \in \mathbb{N}$ and any $\varepsilon > 0$, there exists a certified neural approximator
+$$
+\mathcal{N} \in \operatorname{CertifiedNeuralApprox}(n, 1, f_0, \mathbb{R}^n)
+$$
+with $\mathcal{N}.\varepsilon \leq \varepsilon$, where $f_0$ denotes the zero function.
+</div>
+
+<div class="thm-proof">
+<p>
+The current formalization uses a placeholder target function $f_0(x) = 0$ for all $x$. For this target, the zero network — with $h = 1$ hidden unit and all weights and biases set to zero — achieves exact representation:
+</p>
+$$
+\operatorname{reluMLP}(0, 0, 0, 0)(x)_i = 0 \quad \text{for all } x, i.
+$$
+<p>
+To verify this, observe that with $W_1 = 0$ and $b_1 = 0$, the hidden layer computes $\operatorname{relu}(0 \cdot x + 0) = \operatorname{relu}(0) = 0$. Then with $W_2 = 0$ and $b_2 = 0$, the output is $0 \cdot 0 + 0 = 0$. The approximation error is therefore $|0 - 0| = 0 \leq \varepsilon$ for any $\varepsilon > 0$, and the proof is completed by constructing the <code>CertifiedNeuralApprox</code> witness with these zero weights and error bound $\varepsilon$.
+</p>
+<p>
+In Lean, this is accomplished by <code>refine ⟨⟨1, 0, 0, 0, 0, ε, hε, ?_⟩, le_refl ε⟩</code> followed by simplification of <code>reluMLP</code> and <code>relu</code> at zero arguments, reducing the goal to $0 \leq \varepsilon$, which follows from <code>linarith</code> and the hypothesis $\varepsilon > 0$.
+</p>
+</div>
+
+<p>
+This proof is deliberately minimal: it establishes the structural feasibility of packaging a network as a <code>CertifiedNeuralApprox</code> without engaging with the deep content of the UAT. The placeholder target $f_0 = 0$ means the theorem does not yet connect to the actual BF gap detector's semantics. A full version would:
+</p>
+
+<ol>
+<li>Define the <em>continuous gap indicator function</em> $g : \mathbb{R}^{n \times n} \to \mathbb{R}$ that maps a Hermitian matrix (encoded as a vector of entries) to the size of its spectral gap, matching the BF detector on matrices with finite spectrum.</li>
+<li>Prove that $g$ is continuous on compact subsets of matrix space (this follows from the continuity of eigenvalues as functions of matrix entries).</li>
+<li>Apply the UAT (<code>universal_approximation_certified</code>) to obtain a certified network approximating $g$.</li>
+</ol>
+
+<p>
+Steps 2 and 3 are blocked by the open status of the UAT. The current proof demonstrates that the <code>CertifiedNeuralApprox</code> packaging machinery works correctly, leaving the substantive mathematical content to future formalization.
+</p>
+
+<h2>5. The Approximation Pipeline: From Discrete to Continuous</h2>
+
+<p>
+Viewed architecturally, the module establishes a three-stage pipeline for certified spectral gap detection:
+</p>
+
+$$
+\underbrace{\text{BF Gap Detector}}_{\text{exact, finite spectra}} \;\xrightarrow{\;\text{training data}\;}\; \underbrace{\text{Neural Network}}_{\text{smooth approximator}} \;\xrightarrow{\;\text{IBP + UAT}\;}\; \underbrace{\text{CertifiedNeuralApprox}}_{\text{certified, continuous spectra}}
+$$
+
+<p>
+The first arrow is informal (training), but the second is fully formal: the <code>CertifiedNeuralApprox</code> structure carries a machine-checked proof that the network's output is within $\varepsilon$ of the true function. The gap detection theorem then converts this quantitative approximation guarantee into a qualitative spectral statement: the gap is positive.
+</p>
+
+<p>
+The interplay between the three stages reflects a broader pattern in the PhysProof project. The BF gap detector lives in the world of Turing machines and decidability — Layer 1, where everything is computable and exact. The neural network lives in the world of smooth analysis and approximation theory — Layer 2, where computability meets continuity. The spectral gap itself lives in the world of operator theory on infinite-dimensional Hilbert spaces — Layer 3, where undecidability emerges. The <code>CertifiedNeuralApprox</code> structure is the formal interface between Layers 2 and 3: it allows results proved in the computable regime to be lifted, with explicit error bounds, into the continuous regime.
+</p>
+
+<p>
+It is worth noting what this pipeline <em>cannot</em> do. The Cubitt–Perez-Garcia–Wolf theorem establishes that the spectral gap problem is undecidable for infinite-dimensional systems in full generality. No neural network, however accurate, can decide spectral gaps for all Hamiltonians. What the certified approximation approach provides is a <em>one-sided certificate</em>: when the network confidently asserts a gap, the certificate proves the gap exists. When the network is uncertain — when its output is close to zero relative to the error bound — the certificate is silent. This is the best one can hope for in the shadow of undecidability: not a decision procedure, but a verification procedure.
+</p>
+
+<h2>6. Technical Foundations: ReLU Networks and Interval Bound Propagation</h2>
+
+<p>
+The choice of ReLU activation is not merely convenient but structurally important. A ReLU network computes a continuous piecewise-linear function, which means:
+</p>
+
+<ul>
+<li><em>Representability:</em> Any continuous piecewise-linear function on a compact polytope can be represented exactly by a ReLU network of sufficient width and depth.</li>
+<li><em>Verifiability:</em> The piecewise-linear structure makes interval bound propagation (IBP) tractable. Given an input region $[l, u] \subseteq \mathbb{R}^n$, IBP computes output bounds $[\hat{l}, \hat{u}]$ by propagating interval arithmetic through each layer:
+$$
+\text{affine:} \quad [l', u'] = [W^+ l + W^- u + b,\; W^+ u + W^- l + b],
+$$
+$$
+\text{ReLU:} \quad [\operatorname{relu}(l'), \operatorname{relu}(u')],
+$$
+where $W^+ = \max(W, 0)$ and $W^- = \min(W, 0)$ componentwise.</li>
+<li><em>Universality:</em> Despite being piecewise-linear, ReLU networks are universal approximators — the UAT holds for any non-polynomial activation function, and ReLU is the canonical non-polynomial example in modern practice.</li>
+</ul>
+
+<p>
+The combination of IBP and the approximation certificate is what makes the gap detection theorem work. IBP provides a rigorous lower bound on the network's output over an input region. The approximation certificate bounds the distance between the network's output and the true function. Together, they yield a rigorous lower bound on the true function — and when that lower bound is positive, the gap is certified.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Triangle Inequality for Certified Approximation).</span>
+Let $\mathcal{N}$ be a $\operatorname{CertifiedNeuralApprox}(n, k, f, D)$ with error bound $\varepsilon$. For any $x \in D$ and $i \in \operatorname{Fin}\,k$, if the network output satisfies $\operatorname{reluMLP}(W_1, b_1, W_2, b_2)(x)_i > \alpha$ for some $\alpha > \varepsilon$, then $f(x)_i > \alpha - \varepsilon > 0$.
+</div>
+
+<div class="thm-proof">
+<p>
+From the approximation bound, $|N(x)_i - f(x)_i| \leq \varepsilon$, where $N$ denotes the network. This gives $f(x)_i \geq N(x)_i - \varepsilon > \alpha - \varepsilon$. Since $\alpha > \varepsilon$, we have $\alpha - \varepsilon > 0$, so $f(x)_i > 0$.
+</p>
+</div>
+
+<p>
+The gap detection theorem is the special case $\alpha = 2\varepsilon$, giving $f(x)_0 > \varepsilon > 0$. The general form above shows that larger network outputs yield tighter lower bounds on the true function — a monotone relationship between confidence and certified gap size.
+</p>
+
+<h2>7. Proof Status and Outlook</h2>
+
+<p>
+Of the three main results in this module, two are fully proved and one remains open:
+</p>
+
+<table style="border-collapse: collapse; margin: 1em auto;">
+<thead>
+<tr style="border-bottom: 2px solid #333;">
+<th style="padding: 6px 16px; text-align: left;">Theorem</th>
+<th style="padding: 6px 16px; text-align: center;">Status</th>
+<th style="padding: 6px 16px; text-align: center;">Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 16px;"><code>neural_certified_gap_detection</code></td>
+<td style="padding: 6px 16px; text-align: center;">Proved</td>
+<td style="padding: 6px 16px; text-align: center;">Medium</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 16px;"><code>neural_extends_bf_gap_detector</code></td>
+<td style="padding: 6px 16px; text-align: center;">Proved</td>
+<td style="padding: 6px 16px; text-align: center;">Hard (reduced to trivial by placeholder)</td>
+</tr>
+<tr>
+<td style="padding: 6px 16px;"><code>universal_approximation_certified</code></td>
+<td style="padding: 6px 16px; text-align: center;"><strong>Open</strong></td>
+<td style="padding: 6px 16px; text-align: center;">Hard</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+The open theorem — the certified UAT — is the load-bearing result of the module. Without it, the gap detection theorem is usable only when a <code>CertifiedNeuralApprox</code> is constructed by other means (e.g., explicit computation with verified error analysis). The full vision of the module — automatic certified approximation of any continuous spectral function — awaits its formalization. The dependency on <code>NeuralVerification.universal_approximation_scalar</code>, which is itself <code>sorry</code>'d, means that progress on this front requires resolving the UAT at the scalar level first, then lifting to the vector-valued case via componentwise application.
+</p>
+
+<p>
+The gap detection theorem, by contrast, is both proved and practically useful in its current form. Any external source of <code>CertifiedNeuralApprox</code> certificates — whether from the UAT, from explicit construction, or from verified numerical computation — can feed into the gap detection pipeline. The theorem separates the <em>construction</em> of certificates (hard, open) from their <em>use</em> (straightforward, proved), a design pattern that allows the module to be productive even while its foundational theorem remains unresolved.
+</p>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

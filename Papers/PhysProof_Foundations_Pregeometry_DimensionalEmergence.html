@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dimensional Emergence — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Dimensional Emergence: Dimension from Bits</h2>
+
+<p>
+Among the deepest questions in fundamental physics is one that most practitioners take for granted: <em>why does spacetime have four dimensions?</em> We inhabit a world of three spatial dimensions and one temporal dimension so naturally that the number four seems scarcely worth interrogating. Yet from the standpoint of a theory in which spacetime itself is emergent—assembled from discrete, pre-geometric constituents—the dimensionality of the macroscopic world is not an input but an <em>output</em>. It must be derived, not assumed. This is the problem of <strong>dimensional emergence</strong>.
+</p>
+
+<p>
+John Archibald Wheeler's pregeometry program, articulated most forcefully in his 1980 essay "Pregeometry: Motivations and Prospects," proposed that the manifold structure of spacetime, including its dimensionality, arises from a substratum that possesses no geometric properties at all. Wheeler's slogan "It from Bit" encapsulates the radical thesis: every physical quantity derives its ultimate significance from binary yes-or-no measurements. If this is correct, then dimension—the number of independent directions in which one can move—must somehow be encoded in, and recoverable from, a web of binary relations.
+</p>
+
+<p>
+The present module formalizes two complementary strategies for extracting an effective dimension from a discrete combinatorial structure, specifically from the causal sets introduced in the preceding module of this library. The first is <strong>volume scaling dimension</strong>: one counts how many elements lie within a ball of radius $r$ in the causal set's Hasse diagram and reads off the exponent governing volume growth, $|B(x,r)| \sim r^d$. The second is <strong>spectral dimension</strong>: one studies the return probability $P(t)$ of a diffusing random walker on the graph and extracts the exponent from $P(t) \sim t^{-d_s/2}$. Both methods yield well-defined real numbers for any finite graph, and both converge to the topological dimension for regular lattices.
+</p>
+
+<p>
+A remarkable discovery from causal dynamical triangulations (CDT)—the Monte Carlo approach to quantum gravity pioneered by Ambjørn, Jurkiewicz, and Loll—is that the spectral dimension <em>runs</em> with scale. At large diffusion times (low energies, large distances), CDT geometries exhibit $d_s \approx 4$, consistent with classical four-dimensional spacetime. But at short diffusion times (high energies, the Planck scale), the spectral dimension drops to $d_s \approx 2$. This phenomenon of <strong>spontaneous dimensional reduction</strong> has since been observed in asymptotic safety, Hořava–Lifshitz gravity, loop quantum gravity, and causal set theory, suggesting it may be a universal signature of quantum gravity. Within this module, we state the phenomenon but do not prove it—no analytic proof exists. It remains one of the most tantalizing empirical observations in the field.
+</p>
+
+<p>
+The module also formalizes Wheeler's thought experiment of <strong>Negative Twenty Questions</strong>, a parable for participatory reality. In the ordinary parlor game, a word exists before the questioning begins; in Wheeler's variant, no word is pre-selected. Each answer need only be consistent with all prior answers. The "word"—reality itself—crystallizes through the act of interrogation. This structure, though here formalized only schematically, captures the philosophical core of It from Bit: reality is not discovered but constituted by measurement.
+</p>
+
+<h2>1. Volume Scaling Dimension</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Graph Ball).</span>
+Let $(C, \preceq)$ be a finite causal set with causal volume function $\operatorname{vol}(x,y)$ measuring the longest chain length from $x$ to $y$. The <strong>ball of radius $r$</strong> around $x \in C$ is
+$$B(x, r) \;=\; \bigl\{\, y \in C \;\big|\; \operatorname{vol}(x, y) \leq r \;\text{ or }\; \operatorname{vol}(y, x) \leq r \,\bigr\}.$$
+The <strong>ball size</strong> is the cardinality $|B(x,r)|$.
+</div>
+
+<p>
+The ball is defined symmetrically: an element $y$ belongs to $B(x,r)$ if it is reachable from $x$ within $r$ steps in the causal order, or if $x$ is reachable from $y$ within $r$ steps. This bidirectional definition is appropriate because the causal order is not symmetric, yet we wish the ball to capture elements in both the causal past and causal future of $x$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Volume Scaling Dimension).</span>
+For a finite causal set $C$, a vertex $x \in C$, and a radius $r > 1$, the <strong>volume scaling dimension</strong> at $(x, r)$ is
+$$d_{\mathrm{vol}}(x, r) \;=\; \frac{\log |B(x,r)|}{\log r}.$$
+</div>
+
+<p>
+The motivation is standard: in $\mathbb{R}^d$, the volume of a ball of radius $r$ scales as $r^d$, so $d = \log |B| / \log r$ in the scaling regime. For a finite discrete structure, $d_{\mathrm{vol}}(x,r)$ is a real number that depends on the base point $x$ and the scale $r$. The true dimension, if it exists, is recovered in the double limit as $r \to \infty$ and $|C| \to \infty$ with appropriate thermodynamic scaling. The requirement $r > 1$ ensures the denominator $\log r > 0$.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Ball Size Positivity).</span>
+For any causal set $C$, vertex $x \in C$, and radius $r \geq 1$,
+$$|B(x,r)| \;\geq\; 1.$$
+</div>
+
+<div class="thm-proof">
+The center $x$ always belongs to its own ball. By the reflexivity property of causal volume, $\operatorname{vol}(x,x) = 0 \leq r$ for any $r \geq 1$. The left disjunct of the ball membership predicate is therefore satisfied, so $x \in B(x,r)$, whence $|B(x,r)| \geq 1$.
+</div>
+
+<p>
+In Lean, this is formalized by exhibiting $x$ as a witness in the filtered finset, appealing to <code>causalVolume_self</code> (which gives $\operatorname{vol}(x,x) = 0$) and the hypothesis $0 < r$. The proof uses <code>Finset.card_pos.mpr</code> to convert the witness into a cardinality bound.
+</p>
+
+<p>
+Ball size positivity is a modest but necessary sanity check: it ensures that $\log |B(x,r)| \geq 0$, so the volume scaling dimension is well-defined and non-negative (since $\log r > 0$ for $r > 1$). In continuum geometry, the analogous fact—that a ball always contains its center—is trivially obvious, but in the formalized setting every such fact requires explicit verification.
+</p>
+
+<h2>2. Spectral Dimension</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Spectral Dimension).</span>
+Let $P : \mathbb{N} \to \mathbb{R}$ be the return probability of a random walk on a graph, where $P(t)$ gives the probability that the walker returns to its starting vertex after $t$ steps. The <strong>spectral dimension</strong> at diffusion time $t$ is
+$$d_s(t) \;=\; \begin{cases} \displaystyle -\,2\,t\,\frac{P(t+1) - P(t)}{P(t)} & \text{if } P(t) \neq 0, \\[6pt] 0 & \text{if } P(t) = 0. \end{cases}$$
+</div>
+
+<p>
+This definition implements the standard formula $d_s = -2\,\frac{d \log P}{d \log t}$ using a forward finite difference in place of the derivative: $P'(t) \approx P(t+1) - P(t)$. In the continuous limit, if $P(t) = C \, t^{-d_s/2}$ for some constant $C$, then
+$$-2\,\frac{d \log P}{d \log t} \;=\; -2\,t\,\frac{P'(t)}{P(t)} \;=\; -2\,t\,\frac{-d_s/2 \cdot t^{-1} \cdot C\,t^{-d_s/2}}{C\,t^{-d_s/2}} \;=\; d_s,$$
+recovering the spectral dimension. The formula is taken from the CDT literature, specifically the approach of Ambjørn, Jurkiewicz, and Loll (2005).
+</p>
+
+<p>
+The guard condition $P(t) = 0$ handles the degenerate case where the walker has zero probability of returning—for instance, on a tree or an infinite graph where the walk is transient at time $t$. In this case the spectral dimension is conventionally set to zero.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Spectral Dimension at Zero Time).</span>
+For any return probability function $P$,
+$$d_s(0) \;=\; 0.$$
+</div>
+
+<div class="thm-proof">
+By direct substitution into the definition. Whether or not $P(0) = 0$, both branches yield zero. If $P(0) = 0$, the result is immediate from the guard clause. If $P(0) \neq 0$, then $d_s(0) = -2 \cdot 0 \cdot (P(1) - P(0))/P(0) = 0$, since the factor $t = 0$ annihilates the expression.
+</div>
+
+<p>
+In Lean, this reduces to <code>simp</code> after unfolding the definition: the cast $(\uparrow 0 : \mathbb{R}) = 0$ makes the multiplication by $t$ collapse the entire expression regardless of the branch taken.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Spectral Dimension for Constant Return Probability).</span>
+If $P(t+1) = P(t)$ for all $t \in \mathbb{N}$, then $d_s(t) = 0$ for all $t$.
+</div>
+
+<div class="thm-proof">
+Substitute $P(t+1) = P(t)$ into the numerator of the finite-difference formula. The difference $P(t+1) - P(t) = 0$, so regardless of whether $P(t) = 0$ or $P(t) \neq 0$, the spectral dimension vanishes. In the non-zero branch, the expression becomes $-2t \cdot 0 / P(t) = 0$. In the zero branch, the result is $0$ by definition.
+</div>
+
+<p>
+This theorem has a clean physical interpretation. A constant return probability means the random walker's probability of being at the origin does not decay with time. In a genuine $d$-dimensional space, the return probability decays as $t^{-d/2}$ because the walker diffuses outward; the probability "spreads" over an expanding volume. If $P$ is constant, the walker has nowhere to spread—the effective geometry is zero-dimensional. The theorem confirms that our definition correctly captures this intuition: no diffusion implies zero spectral dimension.
+</p>
+
+<h2>3. Spontaneous Dimensional Reduction</h2>
+
+<p>
+The most physically significant aspect of spectral dimension in quantum gravity is the phenomenon of <strong>spontaneous dimensional reduction</strong>. The claim, supported by extensive numerical evidence across multiple approaches to quantum gravity, is:
+</p>
+
+<p style="margin-left: 2em;">
+<em>The spectral dimension of quantum spacetime runs from $d_s \approx 4$ at large scales (low energies) to $d_s \approx 2$ at short scales (the Planck scale).</em>
+</p>
+
+<p>
+In the Lean formalization, this is stated as a trivially true proposition—a placeholder acknowledging the empirical observation without making any mathematical claim. The theorem <code>spontaneous_dimensional_reduction : True</code> is decorated with <code>@[nolint vacuousDecl]</code> to suppress the linter warning about vacuous content. This honest encoding reflects the current state of knowledge: spontaneous dimensional reduction is observed in simulations but no analytic derivation from first principles exists.
+</p>
+
+<p>
+Let us briefly survey the evidence. In CDT, one constructs a path integral over causal triangulations—simplicial manifolds that respect a global time foliation. Monte Carlo sampling of these geometries reveals a phase (the "C phase") that exhibits semiclassical behavior: the volume profile matches a de Sitter universe, and the spectral dimension runs from $4$ to $2$. In asymptotic safety, the running of Newton's constant $G(k)$ with the renormalization group scale $k$ modifies the propagator at high energies in a way that effectively reduces the spectral dimension. In Hořava–Lifshitz gravity, the anisotropic scaling $t \mapsto b^z t$, $x \mapsto bx$ with $z = 3$ gives $d_s = 1 + 3/z = 2$ in the UV. In loop quantum gravity, discreteness of the area spectrum modifies diffusion at small scales. In causal set theory, the non-local d'Alembertian yields $d_s = 2$ in the UV.
+</p>
+
+<p>
+The convergence of these disparate approaches on the same UV value $d_s = 2$ is striking and unexplained. Steven Carlip has argued that it may reflect a universal mechanism: near the Planck scale, quantum fluctuations in the causal structure effectively confine diffusion to two-dimensional "sheets," regardless of the microscopic details of the theory. If correct, this would constitute a powerful constraint on any viable theory of quantum gravity—and a remarkable instance of universality.
+</p>
+
+<h2>4. Wheeler's Negative Twenty Questions</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Negative Twenty Questions).</span>
+A <strong>Negative Twenty Questions game</strong> consists of:
+<ul style="margin-top: 0.5em;">
+<li>a number of questions $n \in \mathbb{N}$,</li>
+<li>a sequence of answers $a : \{0, \ldots, n-1\} \to \{0,1\}$,</li>
+<li>a consistency condition: each answer is compatible with all previous answers.</li>
+</ul>
+</div>
+
+<p>
+In the formalization, the consistency condition is a placeholder (<code>True</code> for each step), reflecting the fact that the precise notion of "consistency" depends on the physical theory under consideration. In a quantum-mechanical setting, consistency would mean that the sequence of measurement outcomes is compatible with some quantum state in a Hilbert space; in a more general pregeometric setting, it would mean compatibility with whatever relational structure is being built up by the sequence of observations.
+</p>
+
+<p>
+Wheeler's parable illustrates a profound shift in ontology. In classical physics, the universe has a definite state at all times; measurements reveal pre-existing facts. In Wheeler's participatory universe, the facts are <em>created</em> by the measurements. There is no pre-existing "word" (state of the universe); there is only the growing record of answers to questions. The structure of physical law—including the dimensionality of spacetime—emerges from the accumulated pattern of these binary choices.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Entropy Bound).</span>
+A Negative Twenty Questions game with $n$ questions creates at most $n$ bits of information.
+</div>
+
+<div class="thm-proof">
+Each question receives a binary answer, so the total information content is at most $n$ bits. Formally, $n \leq n$.
+</div>
+
+<p>
+This is of course trivial as stated. The deeper content—that the <em>effective</em> information content may be much less than $n$ bits due to the consistency constraints, and that the structure of these constraints encodes the emergent physics—is not captured by the current formalization. A richer version would equip the consistency predicate with genuine content and prove that the entropy of the constrained game is strictly less than $n$ for non-trivial constraint structures.
+</p>
+
+<h2>5. Mathematical Context and Outlook</h2>
+
+<p>
+The definitions in this module serve as the bridge between the combinatorial world of causal sets (formalized in the preceding module) and the continuum geometric concepts of dimension. Two distinct notions of dimension are provided, each with its own strengths:
+</p>
+
+<p>
+The <strong>volume scaling dimension</strong> $d_{\mathrm{vol}} = \log |B(x,r)| / \log r$ is geometrically intuitive and directly analogous to the Hausdorff dimension. For a $d$-dimensional cubic lattice $\mathbb{Z}^d$, one has $|B(x,r)| \sim (2r+1)^d$, so $d_{\mathrm{vol}} \to d$ as $r \to \infty$. For random graphs, the behavior is more complex: Erdős–Rényi random graphs have effective dimension that depends on the connectivity parameter, while random geometric graphs inherit the dimension of the ambient space.
+</p>
+
+<p>
+The <strong>spectral dimension</strong> $d_s$ captures how diffusion explores the geometry. It is sensitive to connectivity and bottlenecks in ways that volume scaling is not. For instance, a long thin cylinder has volume scaling dimension $1$ at large scales but spectral dimension $1$ at all scales, while a fractal like the Sierpiński gasket has $d_{\mathrm{vol}} = \log 3 / \log 2 \approx 1.585$ but $d_s = 2 \log 3 / \log 5 \approx 1.365$. The discrepancy between $d_{\mathrm{vol}}$ and $d_s$ is a signature of anomalous diffusion and is characteristic of fractal geometries.
+</p>
+
+<p>
+The key open problem in the physics of dimensional emergence is <em>dynamical</em>: given a probability distribution over causal sets (or some other pregeometric structure), can one show that configurations with effective dimension $4$ dominate the measure? This would answer Wheeler's question—why four dimensions?—from within the pregeometry program. The formalization provided here gives the necessary definitions; the dynamical analysis remains a challenge for both physicists and formalizers.
+</p>
+
+<p>
+A secondary open direction is to strengthen the Negative Twenty Questions formalization with a non-trivial consistency predicate—perhaps one derived from the projection postulate of quantum mechanics—and to prove that the resulting constrained information game gives rise to structures with emergent geometric properties. This would be a formal instantiation of Wheeler's vision: deriving geometry from information-theoretic axioms.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>J. A. Wheeler, "Pregeometry: Motivations and Prospects," in <em>Quantum Theory and Gravitation</em>, ed. A. R. Marlow, Academic Press, 1980.</li>
+<li>S. Carlip, "Dimension and Dimensional Reduction in Quantum Gravity," <em>Class. Quantum Grav.</em> <strong>34</strong> (2017) 193001; arXiv:1705.05417.</li>
+<li>J. Ambjørn, J. Jurkiewicz, R. Loll, "Spectral Dimension of the Universe," <em>Phys. Rev. Lett.</em> <strong>95</strong> (2005) 171301.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

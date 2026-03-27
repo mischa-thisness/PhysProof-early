@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martin-Löf Randomness — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Martin-Löf Randomness: Formalizing Algorithmic Incompressibility as the Essence of Quantum Randomness</h2>
+
+<p>
+What does it mean for a sequence of bits to be <em>truly random</em>? The question is deceptively simple and yet conceals one of the deepest confluences of mathematical logic, information theory, and the foundations of physics. In 1966, Per Martin-Löf proposed a definition that has since become the gold standard in algorithmic randomness theory: a sequence is random if and only if it passes every <em>effective statistical test</em> — that is, no computable procedure can detect any pattern or regularity in the sequence [1]. Five years later, Schnorr proved that this test-based notion coincides exactly with Kolmogorov incompressibility: a sequence is Martin-Löf random if and only if its initial segments cannot be compressed by any algorithm [2]. The resulting equivalence — randomness as the absence of computable structure equals randomness as maximal information content — is among the most beautiful theorems of twentieth-century mathematics.
+</p>
+
+<p>
+For physicists, this equivalence carries profound operational meaning. Bell's theorem establishes that quantum measurement outcomes cannot arise from any local hidden variable model; the resulting bit sequences are, in a precise sense, irreducibly random. Martin-Löf randomness gives <em>computational teeth</em> to this claim: a sequence of quantum outcomes is genuinely random precisely when no finite program can compress it. This closes the circle envisioned by Wheeler's "It from Bit" program [4]: the informational content of a quantum system decomposes into a compressible part (structured, extractable information such as a spectral gap) and an incompressible residual (the genuinely random quantum noise that no algorithm can predict or abbreviate).
+</p>
+
+<p>
+This paper presents the formalization of Martin-Löf randomness within the PhysProof library, a Lean 4 project aimed at formalizing physics from first principles. The formalization defines Martin-Löf tests as nested sequences of "suspicious" sets satisfying a combinatorial measure bound, defines ML-randomness as passing all such tests, and states Schnorr's equivalence theorem connecting randomness to Kolmogorov incompressibility. Of the three principal declarations, one — the definition of ML-randomness itself — is fully formalized. Two results remain open: a Kraft-type counting lemma and the full Schnorr equivalence, both blocked by upstream design constraints in the Kolmogorov complexity module. We present the complete mathematical arguments, analyze the structural obstacles, and situate the results within the broader PhysProof program connecting algorithmic information theory to quantum foundations.
+</p>
+
+<h2>1. Infinite Binary Sequences and Their Finite Projections</h2>
+
+<p>
+The ambient space of Martin-Löf randomness theory is Cantor space $2^\omega$, the set of all infinite binary sequences. In the formalization, this is modeled directly as the function type $\mathbb{N} \to \mathrm{Bool}$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Infinite Binary Sequence).</span>
+An <em>infinite binary sequence</em> is a function $s : \mathbb{N} \to \{0, 1\}$, where we identify $\{0,1\}$ with $\mathrm{Bool}$. The set of all such sequences is denoted $2^\omega$ and formalized as the type abbreviation $\operatorname{InfSequence} := \mathbb{N} \to \mathrm{Bool}$.
+</div>
+
+<p>
+To state measure-theoretic bounds on subsets of $2^\omega$, one works with finite prefixes and cylinder sets. The <em>prefix</em> of a sequence $s$ of length $n$ is the list $s \!\upharpoonright\! n = (s(0), s(1), \ldots, s(n-1))$, formalized as:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Sequence Prefix).</span>
+For $s \in 2^\omega$ and $n \in \mathbb{N}$, the <em>prefix of length $n$</em> is
+$$\operatorname{seqPrefix}(s, n) := [s(0), s(1), \ldots, s(n-1)].$$
+</div>
+
+<p>
+Given a set $S \subseteq 2^\omega$, we define its <em>projection onto length-$n$ strings</em>:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Prefix Projection).</span>
+For $S \subseteq 2^\omega$ and $n \in \mathbb{N}$,
+$$\operatorname{prefixesAt}(S, n) := \{ w \in \{0,1\}^n : \exists\, s \in S,\; s\!\upharpoonright\! n = w \}.$$
+This is the set of distinct length-$n$ prefixes realized by sequences in $S$.
+</div>
+
+<p>
+A fundamental finiteness property, proved in the formalization, is that $\operatorname{prefixesAt}(S, n)$ is always finite, since it is a subset of $\{0,1\}^n$, which has cardinality $2^n$.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Finiteness of Prefix Projections).</span>
+For any $S \subseteq 2^\omega$ and $n \in \mathbb{N}$, the set $\operatorname{prefixesAt}(S, n)$ is finite.
+</div>
+
+<div class="thm-proof">
+The set $\{0,1\}^n$ is in bijection with $\operatorname{Fin}(n) \to \mathrm{Bool}$ via $\operatorname{List.ofFn}$; the latter is finite since it is the range of a function from a finite type. Since $\operatorname{prefixesAt}(S, n) \subseteq \{0,1\}^n$, the result follows by monotonicity of finiteness. In Lean, this is established by showing that length-$n$ Boolean lists are contained in the range of $\operatorname{List.ofFn}$ applied to functions $\operatorname{Fin}(n) \to \mathrm{Bool}$, then using <code>Set.Finite.subset</code>.
+</div>
+
+<p>
+The connection between prefix projections and the fair-coin measure $\mu$ on $2^\omega$ is the key insight behind the combinatorial formulation of Martin-Löf tests: a cylinder set $[w]$ (the set of all extensions of a word $w \in \{0,1\}^n$) has measure $\mu([w]) = 2^{-n}$, so a set $S$ whose projection at level $n$ has cardinality $|\operatorname{prefixesAt}(S,n)| \leq k$ satisfies $\mu(S) \leq k \cdot 2^{-n}$.
+</p>
+
+<h2>2. Martin-Löf Tests and ML-Randomness</h2>
+
+<p>
+The central definitions of the theory are the notion of an effective statistical test and the sequences that evade all such tests.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Martin-Löf Test).</span>
+A <em>Martin-Löf test</em> is a sequence of sets $U_1, U_2, U_3, \ldots$ with $U_m \subseteq 2^\omega$ satisfying:
+<br><br>
+(i) <em>Nesting</em>: $U_{m+1} \subseteq U_m$ for all $m \in \mathbb{N}$.
+<br><br>
+(ii) <em>Measure bound</em>: For all $m, n \in \mathbb{N}$ with $n \geq m$,
+$$|\operatorname{prefixesAt}(U_m, n)| \leq 2^{n - m}.$$
+<br><br>
+The measure bound is a combinatorial proxy for the condition $\mu(U_m) \leq 2^{-m}$: since each length-$n$ prefix determines a cylinder of measure $2^{-n}$, having at most $2^{n-m}$ such cylinders gives total measure at most $2^{n-m} \cdot 2^{-n} = 2^{-m}$.
+</div>
+
+<p>
+In the standard presentation [1, 3], one additionally requires that the sets $U_m$ be computably enumerable (i.e., $\Sigma^0_1$ classes). The Lean formalization abstracts over this effectiveness condition, focusing on the combinatorial and measure-theoretic structure. The effectivity constraint is what makes the definition non-trivial: if arbitrary (non-computable) tests were allowed, <em>every</em> individual sequence would fail some test, and no sequence could be called random.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Martin-Löf Randomness).</span>
+A sequence $s \in 2^\omega$ is <em>Martin-Löf random</em> (ML-random) if it passes every Martin-Löf test. That is, for every ML-test $(U_m)_{m \geq 1}$, we have
+$$s \notin \bigcap_{m=1}^{\infty} U_m.$$
+Equivalently, for every ML-test there exists a level $m$ such that $s \notin U_m$.
+</div>
+
+<p>
+This definition is fully formalized in Lean as the predicate <code>MLRandom</code>. The formalization directly encodes the universal quantification over all ML-tests and the condition that the sequence eventually escapes every test.
+</p>
+
+<p>
+The definition captures a remarkable intuition: a random sequence is one that belongs to no "effectively definable" set of measure zero. The intersection $\bigcap_m U_m$ is a $\mathcal{G}_\delta$ set of measure zero (a set of "maximally suspicious" sequences), and ML-randomness says the sequence avoids every such computably-defined null set. Martin-Löf's foundational insight [1] was that while the class of all measure-zero sets is uncountable, the class of <em>effectively presented</em> measure-zero sets is countable, making the universal quantification meaningful: there exists a single <em>universal</em> ML-test that subsumes all others.
+</p>
+
+<h2>3. Kolmogorov Complexity and Incompressibility</h2>
+
+<p>
+The second pillar of the theory is Kolmogorov complexity. The <em>Kolmogorov complexity</em> $K(x)$ of a finite binary string $x$ is the length of the shortest program that produces $x$ on a fixed universal Turing machine $U$:
+$$K(x) = \min\{ |p| : U(p) = x \}.$$
+A string $x$ is <em>$c$-incompressible</em> if $K(x) \geq |x| - c$, meaning no program shorter than $|x| - c$ can produce it. An infinite sequence $s$ is <em>incompressible</em> if there exists a constant $c$ such that all its prefixes are $c$-incompressible:
+$$\exists\, c \in \mathbb{N},\; \forall\, n \in \mathbb{N},\quad K(s\!\upharpoonright\! n) \geq n - c.$$
+</p>
+
+<p>
+A counting argument shows that most strings are incompressible: for any $m \geq 1$, the number of strings $x \in \{0,1\}^n$ with $K(x) < n - m$ is at most $2^{n-m} - 1$, since there are fewer than $2^{n-m}$ programs of length less than $n - m$. This is the content of the Kraft counting lemma, which plays a crucial role in the proof of Schnorr's theorem.
+</p>
+
+<h2>4. Schnorr's Theorem: Randomness Equals Incompressibility</h2>
+
+<p>
+The deepest result in this module is Schnorr's characterization theorem, which equates the two seemingly different notions: the test-based definition of Martin-Löf and the complexity-based notion of Kolmogorov.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Schnorr 1971).</span>
+A sequence $s \in 2^\omega$ is Martin-Löf random if and only if it is incompressible:
+$$\operatorname{MLRandom}(s) \;\iff\; \exists\, c,\; \forall\, n,\; K(s\!\upharpoonright\! n) \geq n - c.$$
+</div>
+
+<p>
+The proof proceeds in two directions, each revealing different aspects of the interplay between computability and measure theory.
+</p>
+
+<h3>4.1. Forward Direction: Random Implies Incompressible</h3>
+
+<p>
+The forward direction proceeds by contrapositive: if $s$ is compressible, then $s$ fails an ML-test. The argument constructs an explicit test — the <em>compressibility test</em> — and shows the compressible sequence belongs to the intersection of all its levels.
+</p>
+
+<p>
+<strong>Proof sketch.</strong> Suppose $s$ is compressible, i.e., for every constant $c$ there exists $n$ such that $K(s\!\upharpoonright\! n) < n - c$. Define the compressibility test by setting
+$$U_m := \{ \alpha \in 2^\omega : \text{for infinitely many } n,\; K(\alpha\!\upharpoonright\! n) < n - m \}.$$
+More precisely, the $m$-th level is
+$$U_m = \{ \alpha \in 2^\omega : \exists\, n \geq m,\; K(\alpha\!\upharpoonright\! n) < n - m \}.$$
+</p>
+
+<p>
+We must verify:
+</p>
+
+<p>
+(i) <em>Nesting</em>: $U_{m+1} \subseteq U_m$, since if $K(\alpha\!\upharpoonright\! n) < n - (m+1)$ for some $n \geq m+1$, then certainly $K(\alpha\!\upharpoonright\! n) < n - m$ and $n \geq m$.
+</p>
+
+<p>
+(ii) <em>Measure bound</em>: $|\operatorname{prefixesAt}(U_m, n)| \leq 2^{n-m}$. This is where the Kraft counting lemma is needed: the number of strings $x \in \{0,1\}^n$ with $K(x) < n - m$ is at most $2^{n-m} - 1 < 2^{n-m}$, since there are fewer than $\sum_{k=0}^{n-m-1} 2^k = 2^{n-m} - 1$ programs of length less than $n-m$.
+</p>
+
+<p>
+(iii) <em>$s$ fails the test</em>: By the assumption of compressibility, for every $m$ there exists $n$ with $K(s\!\upharpoonright\! n) < n - m$, so $s \in U_m$ for all $m$, hence $s \in \bigcap_m U_m$.
+</p>
+
+<p>
+This direction is conceptually clean but technically depends on the Kraft counting lemma. In the Lean formalization, the counting lemma is stated but remains open (see Section 5), which blocks the complete formal verification of this direction.
+</p>
+
+<h3>4.2. Backward Direction: Incompressible Implies Random</h3>
+
+<p>
+The backward direction is the deeper half of Schnorr's theorem. It shows that any ML-test can be "converted" into a compression scheme: if $s$ fails the test $(U_m)$, then membership in $U_m$ provides computable information about $s$ that can be exploited to compress its prefixes.
+</p>
+
+<p>
+<strong>Proof sketch.</strong> Suppose $s$ is not ML-random, so there exists an ML-test $(U_m)$ with $s \in \bigcap_m U_m$. For each $m$ and each $n \geq m$, since $s\!\upharpoonright\! n \in \operatorname{prefixesAt}(U_m, n)$ and $|\operatorname{prefixesAt}(U_m, n)| \leq 2^{n-m}$, we can encode $s\!\upharpoonright\! n$ using:
+</p>
+
+<p>
+— The index of $s\!\upharpoonright\! n$ in an enumeration of $\operatorname{prefixesAt}(U_m, n)$, which requires at most $n - m$ bits;
+<br>
+— A description of $m$ and $n$, which requires $O(\log m + \log n)$ bits;
+<br>
+— A constant overhead for the decompression program.
+</p>
+
+<p>
+Therefore $K(s\!\upharpoonright\! n) \leq n - m + O(\log n)$. Choosing $m$ to grow (the sequence lies in $U_m$ for all $m$) while $n$ grows proportionally shows that the deficiency $n - K(s\!\upharpoonright\! n)$ is unbounded, contradicting incompressibility. More carefully: for each $m$, pick $n = n(m)$ such that $s\!\upharpoonright\! n \in \operatorname{prefixesAt}(U_m, n)$; then $K(s\!\upharpoonright\! n) \leq n - m + c'$ for a fixed constant $c'$, so $K(s\!\upharpoonright\! n) < n - c$ whenever $m > c + c'$. This holds for all $c$, so $s$ is compressible.
+</p>
+
+<h2>5. Open Problems: Formalization Gaps</h2>
+
+<p>
+Two of the three principal declarations in this module remain formally unproved, both blocked by upstream design issues in the Kolmogorov complexity module rather than by intrinsic mathematical difficulty.
+</p>
+
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Kraft Counting Lemma</strong>
+<br><br>
+<em>Statement.</em> For all $m, n \in \mathbb{N}$ with $n \geq m$, the number of strings $x \in \{0,1\}^n$ with $K(x) < n - m$ is at most $2^{n-m}$:
+$$|\{ x \in \{0,1\}^n : K(x) < n - m \}| \leq 2^{n-m}.$$
+
+<em>Standard proof.</em> Each string $x$ with $K(x) < n - m$ has a program $p$ with $|p| < n - m$ and $U(p) = x$. Since $U$ is a function (each program produces at most one output), distinct strings require distinct programs. The number of binary strings of length less than $n - m$ is $\sum_{k=0}^{n-m-1} 2^k = 2^{n-m} - 1 < 2^{n-m}$.
+
+<em>Obstacle in formalization.</em> The current Lean formalization of Kolmogorov complexity in <code>KolmogorovComplexity.lean</code> uses a <em>program index</em> (a natural number) rather than a <em>bit-length</em> as the complexity measure, and returns zero for strings not producible by any program. This breaks the standard Kraft counting argument in two ways: (1) the injectivity argument requires mapping strings to programs of bounded <em>length</em>, not bounded <em>index</em>; (2) the zero-default for non-producible strings means the set $\{x : K(x) < n - m\}$ may spuriously include strings that no program produces at all. Resolving this requires an upstream refactoring of the Kolmogorov complexity definition to use bit-length as the complexity measure and to handle non-producible strings correctly (e.g., by assigning them infinite complexity).
+
+<em>Difficulty: Hard</em> — not because the mathematical content is deep, but because the upstream refactoring has non-local consequences throughout the <code>AlgorithmicInfo</code> module hierarchy.
+</div>
+
+<div class="thm-open-problem" data-difficulty="Medium">
+<span class="difficulty-badge">Medium</span>
+<strong>Open Problem: Schnorr's Theorem (Martin-Löf Random $\Leftrightarrow$ Incompressible)</strong>
+<br><br>
+<em>Statement.</em> For $s \in 2^\omega$:
+$$\operatorname{MLRandom}(s) \;\iff\; \exists\, c \in \mathbb{N},\; \forall\, n \in \mathbb{N},\; K(s\!\upharpoonright\! n) \geq n - c.$$
+
+<em>Known approaches.</em>
+<br>
+<strong>Forward direction</strong> ($\Rightarrow$, contrapositive): Construct the compressibility test $(U_m)$ where $U_m = \{\alpha : \exists\, n \geq m,\; K(\alpha\!\upharpoonright\! n) < n - m\}$. Nesting is immediate. The measure bound $|\operatorname{prefixesAt}(U_m, n)| \leq 2^{n-m}$ follows from the Kraft counting lemma. If $s$ is compressible then $s \in \bigcap_m U_m$, contradicting ML-randomness. This direction is blocked by the Kraft counting lemma (above).
+<br><br>
+<strong>Backward direction</strong> ($\Leftarrow$, contrapositive): If $s$ fails an ML-test $(U_m)$, then for each $m$, membership in $U_m$ allows encoding $s\!\upharpoonright\! n$ using its index in $\operatorname{prefixesAt}(U_m, n)$, requiring $\leq n - m$ bits plus logarithmic overhead. Formalizing this requires: (a) constructing the compression program explicitly within the universal Turing machine framework, (b) bounding the description length of the index plus overhead, and (c) showing the deficiency is unbounded. This direction additionally requires the Kolmogorov complexity definition to support bit-length–based reasoning and effective enumeration of prefix sets.
+
+<em>Difficulty: Medium</em> — the mathematical arguments are well understood and follow standard textbook presentations [2, 3, Section 2.3]. The primary obstacle is the upstream Kolmogorov complexity formalization. Once the bit-length–based definition is in place and the Kraft counting lemma is proved, both directions should follow without major additional difficulty.
+</div>
+
+<h2>6. Structural Lemmas</h2>
+
+<p>
+The formalization establishes several auxiliary results that form the combinatorial scaffolding for the main definitions.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Prefix Length).</span>
+For any $s \in 2^\omega$ and $n \in \mathbb{N}$, $|\operatorname{seqPrefix}(s, n)| = n$.
+</div>
+
+<div class="thm-proof">
+By definition, $\operatorname{seqPrefix}(s, n) = \operatorname{map}(s, \operatorname{range}(n))$. The length of $\operatorname{range}(n)$ is $n$, and $\operatorname{map}$ preserves length.
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Prefix Membership).</span>
+If $s \in S$, then $\operatorname{seqPrefix}(s, n) \in \operatorname{prefixesAt}(S, n)$ for all $n$.
+</div>
+
+<div class="thm-proof">
+By definition of $\operatorname{prefixesAt}$, we need $\operatorname{seqPrefix}(s,n)$ to have length $n$ (established by the previous lemma) and a witness $s' \in S$ with $\operatorname{seqPrefix}(s', n) = \operatorname{seqPrefix}(s, n)$. Taking $s' = s$ suffices.
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Prefix Projection Subset).</span>
+$\operatorname{prefixesAt}(S, n) \subseteq \{ w \in \{0,1\}^* : |w| = n \}$ for all $S, n$.
+</div>
+
+<div class="thm-proof">
+Immediate from the definition: every element of $\operatorname{prefixesAt}(S,n)$ has length $n$ by the first conjunct of the membership condition.
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Boolean Lists of Fixed Length are Finite).</span>
+The set $\{ w \in \{0,1\}^* : |w| = n \}$ is finite for all $n$.
+</div>
+
+<div class="thm-proof">
+The function $f : (\operatorname{Fin}(n) \to \mathrm{Bool}) \to \operatorname{List}(\mathrm{Bool})$ defined by $f(g) = \operatorname{List.ofFn}(g)$ has range containing all length-$n$ Boolean lists. Since $\operatorname{Fin}(n) \to \mathrm{Bool}$ is a finite type, its image under $f$ is a finite set. The result follows by <code>Set.Finite.subset</code>. The Lean proof uses <code>List.ext_getElem</code> to verify that every length-$n$ list is in this range: given a list $w$ of length $n$, the function $g(i) = w[i]$ satisfies $\operatorname{List.ofFn}(g) = w$ element-wise.
+</div>
+
+<h2>7. Physical Significance: Quantum Randomness as Incompressibility</h2>
+
+<p>
+The formalization of Martin-Löf randomness occupies a pivotal position in the PhysProof architecture, bridging the abstract theory of algorithmic information to the concrete physics of quantum measurement. The connection operates through several layers.
+</p>
+
+<p>
+<strong>Bell's theorem and irreducible randomness.</strong> The Bell inequalities establish that no local hidden variable model can reproduce all quantum correlations. Consequently, the outcomes of quantum measurements on entangled systems cannot be generated by any deterministic (computable) process with access only to shared classical randomness. The bit sequences produced by such measurements are not merely "unpredictable in practice" — they are provably not computable from any local hidden state.
+</p>
+
+<p>
+<strong>Martin-Löf randomness as the right formalization.</strong> Among the several notions of algorithmic randomness (Schnorr randomness, computable randomness, Kurtz randomness, etc.), Martin-Löf randomness is the strongest notion with a clear computability-theoretic characterization and a robust equivalence class. It corresponds to passing all $\Sigma^0_1$ tests, avoiding all effective null sets, and incompressibility with respect to prefix-free Kolmogorov complexity. Nies and Scholz [4] extended this notion to quantum states, defining ML-random quantum states as density operators whose classical descriptions (in any computable basis) are ML-random. They showed that the Born rule, when applied to such states, produces ML-random bit sequences — closing the logical loop between quantum mechanics and algorithmic randomness.
+</p>
+
+<p>
+<strong>Compressible vs. incompressible information in spectra.</strong> Within the PhysProof architecture, the "gap detector" module extracts compressible information from the spectrum of a Hamiltonian: the presence or absence of a spectral gap is a single bit of structured, algorithmically extractable information. Schnorr's theorem tells us that everything beyond such compressible features — the detailed distribution of energy levels, the precise measurement outcomes — constitutes the incompressible, genuinely random content of quantum mechanics. This decomposition into compressible structure and incompressible noise is not merely metaphorical; it is a theorem about the information-theoretic content of physical systems.
+</p>
+
+<h2>8. The Road Ahead</h2>
+
+<p>
+The completion of the Martin-Löf randomness formalization requires resolving the upstream Kolmogorov complexity design issues, specifically transitioning from a program-index–based complexity measure to a bit-length–based one. Once this refactoring is in place, the Kraft counting lemma becomes a straightforward injectivity argument, and Schnorr's theorem follows by the proof sketches detailed in Section 4. The fully formalized Schnorr equivalence will then serve as the bridge to the Born rule module: quantum measurement outcomes produce ML-random sequences, and ML-randomness is exactly Kolmogorov incompressibility.
+</p>
+
+<p>
+More ambitiously, the framework naturally suggests formalizing the universal ML-test (Martin-Löf's theorem that a single "largest" effective null set exists, containing all non-random sequences) and the Levin–Schnorr theorem connecting ML-randomness to multiplicative complexity bounds. These extensions would further strengthen the computational foundation for quantum randomness in the PhysProof library.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Martin-Löf, P. (1966). "The definition of random sequences." <em>Information and Control</em> 9(6): 602–619. <a href="https://doi.org/10.1016/S0019-9958(66)80018-9">doi:10.1016/S0019-9958(66)80018-9</a></li>
+<li>Schnorr, C. P. (1971). "A unified approach to the definition of random sequences." <em>Mathematical Systems Theory</em> 5(3): 246–258. <a href="https://doi.org/10.1007/BF01694181">doi:10.1007/BF01694181</a></li>
+<li>Li, M. &amp; Vitányi, P. (2019). <em>An Introduction to Kolmogorov Complexity and Its Applications</em>. 4th ed. Springer. <a href="https://doi.org/10.1007/978-3-030-11298-1">doi:10.1007/978-3-030-11298-1</a></li>
+<li>Nies, A. &amp; Scholz, V. (2019). "Martin-Löf random quantum states." <em>J. Math. Phys.</em> 60: 092201. <a href="https://doi.org/10.1063/1.5094660">doi:10.1063/1.5094660</a></li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

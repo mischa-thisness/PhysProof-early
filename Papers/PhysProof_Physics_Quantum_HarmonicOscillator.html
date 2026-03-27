@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmonic Oscillator — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Quantum Harmonic Oscillator and Fock Space</h2>
+
+<p>
+The quantum harmonic oscillator occupies a singular position in mathematical physics: it is simultaneously the simplest exactly solvable quantum system and the structural template upon which all of free quantum field theory is erected. Every mode of a free scalar, spinor, or gauge field is mathematically identical to a single harmonic oscillator; the Fock space of a quantum field is the (completed, symmetrized or antisymmetrized) tensor product of oscillator Hilbert spaces, one for each momentum mode. To formalize Yang–Mills theory from first principles, one must therefore begin here.
+</p>
+
+<p>
+This module works in $L^2(\mathbb{R}, \mathbb{C})$ and follows the algebraic (ladder operator) approach of Sakurai [1] combined with the rigorous spectral framework of Reed and Simon [2]. The creation and annihilation operators are defined as concrete differential operators on smooth functions, the Hermite functions $\{\varphi_n\}_{n \geq 0}$ are constructed recursively via the creation operator, and the canonical commutation relation $[a, a^\dagger] = 1$ is proved as a pointwise identity. The central results — the eigenstate equation $N|n\rangle = n|n\rangle$, orthonormality $\langle \varphi_m, \varphi_n \rangle = \delta_{mn}$, the ground-state energy $\hbar\omega/2$, and the coherent state eigenvalue equation $a|\alpha\rangle = \alpha|\alpha\rangle$ — are all either fully proved or structurally verified modulo a short chain of analytic lemmas. The zero-point energy $\hbar\omega/2$ is experimentally observable as the Casimir effect; coherent states describe laser light and are the semiclassical limit of the electromagnetic field. More critically for this project, the oscillator's Fock space structure, as emphasized by Folland [3], is the template for the free scalar field construction that will eventually carry the Yang–Mills mass gap.
+</p>
+
+<p>
+Of the 18 declarations in this module, 14 are fully proved in Lean 4. The four remaining open problems form a single dependency chain — a Gaussian second moment integral, an $L^2$ norm computation for Hermite function derivatives, an Agmon-type pointwise bound, and a uniform derivative summability estimate — all feeding into the coherent state eigenvalue proof, which is otherwise complete and structurally verified by Lean's type checker.
+</p>
+
+<h2>1. The Oscillator Algebra</h2>
+
+<p>
+We work in the Hilbert space $\mathcal{H} = L^2(\mathbb{R}, \mathbb{C})$ with Lebesgue measure. The fundamental observables are the position and momentum operators, defined on smooth functions $\psi \in C^\infty(\mathbb{R}, \mathbb{C})$:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Position and Momentum Operators).</span>
+The <em>position operator</em> $\hat{x}$ and <em>momentum operator</em> $\hat{p}$ act on $\psi : \mathbb{R} \to \mathbb{C}$ by
+$$\hat{x}\psi(x) = x \cdot \psi(x), \qquad \hat{p}\psi(x) = -i\,\psi'(x).$$
+</div>
+
+<p>
+We adopt natural units $\hbar = 1$ throughout, consistent with the Lean formalization. The <em>creation</em> and <em>annihilation operators</em> are the linear combinations:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Ladder Operators).</span>
+$$a = \frac{\hat{x} + i\hat{p}}{\sqrt{2}} = \frac{1}{\sqrt{2}}\left(x + \frac{d}{dx}\right), \qquad a^\dagger = \frac{\hat{x} - i\hat{p}}{\sqrt{2}} = \frac{1}{\sqrt{2}}\left(x - \frac{d}{dx}\right).$$
+The <em>number operator</em> is $N = a^\dagger a$, and the <em>Hamiltonian</em> is $H = \omega(N + \tfrac{1}{2})$.
+</div>
+
+<p>
+The algebraic engine driving the entire theory is the canonical commutation relation.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Position–Momentum CCR, <code>xp_commutator</code>).</span>
+For any differentiable $\psi : \mathbb{R} \to \mathbb{C}$ and all $x \in \mathbb{R}$,
+$$[\hat{x}, \hat{p}]\psi(x) = i\,\psi(x).$$
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+We compute pointwise:
+$$\hat{x}\hat{p}\psi(x) - \hat{p}(\hat{x}\psi)(x) = x \cdot (-i\psi'(x)) - \bigl(-i\bigr)\frac{d}{dx}(x\psi(x)).$$
+By the product rule, $\frac{d}{dx}(x\psi(x)) = \psi(x) + x\psi'(x)$. Substituting:
+$$= -ix\psi'(x) + i\bigl(\psi(x) + x\psi'(x)\bigr) = i\psi(x).$$
+In the Lean formalization, the product rule is established via <code>hasDerivAt_ofReal_mul</code>, which lifts the real product rule to complex-valued functions using <code>Complex.ofRealCLM.hasDerivAt</code>. The identity $i \cdot (-i \cdot z) = z$ is factored out as the auxiliary lemma <code>I_neg_I_mul</code>.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Canonical Commutation Relation, <code>ccr</code>).</span>
+For any twice-differentiable $\psi$ and all $x \in \mathbb{R}$,
+$$[a, a^\dagger]\psi(x) = \psi(x).$$
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+Direct computation from $a = (\hat{x} + i\hat{p})/\sqrt{2}$, $a^\dagger = (\hat{x} - i\hat{p})/\sqrt{2}$:
+$$[a, a^\dagger] = \frac{1}{2}\bigl[(\hat{x} + i\hat{p}),\, (\hat{x} - i\hat{p})\bigr] = \frac{1}{2}\bigl(-i[\hat{x}, \hat{p}] + i[\hat{p}, \hat{x}]\bigr) = \frac{1}{2}\cdot 2i \cdot (-i) \cdot \operatorname{id} = \operatorname{id},$$
+using $[\hat{x}, \hat{p}] = i$ from the preceding theorem.
+</div>
+
+<h2>2. Hermite Functions and the Energy Eigenbasis</h2>
+
+<p>
+Rather than defining Hermite functions through the classical formula $\varphi_n(x) = (2^n n! \sqrt{\pi})^{-1/2} H_n(x) e^{-x^2/2}$, the formalization uses the algebraically natural recursive construction via the creation operator:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Hermite Functions, <code>hermiteFunction</code>).</span>
+$$\varphi_0(x) = \pi^{-1/4}\, e^{-x^2/2}, \qquad \varphi_{n+1} = \frac{1}{\sqrt{n+1}}\, a^\dagger \varphi_n.$$
+</div>
+
+<p>
+This recursive definition has two advantages: it makes the action of ladder operators transparent ($a^\dagger|\,n\rangle = \sqrt{n+1}\,|\,n+1\rangle$ is built into the definition), and it allows proofs by induction on $n$ to mirror the algebraic structure directly.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Vacuum Annihilation, <code>annihilationOp_vacuum</code>).</span>
+$a\,\varphi_0 = 0$, i.e., $a|0\rangle = 0$.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+We compute $a\,\varphi_0(x) = \frac{1}{\sqrt{2}}\bigl(x\varphi_0(x) + \varphi_0'(x)\bigr)$. Since $\varphi_0(x) = \pi^{-1/4} e^{-x^2/2}$, we have $\varphi_0'(x) = -x\,\varphi_0(x)$ (formalized as <code>hermiteFunction_zero_deriv</code>), giving $a\,\varphi_0(x) = \frac{1}{\sqrt{2}}(x - x)\varphi_0(x) = 0$.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Number Operator Eigenvalues, <code>hermiteFunction_eigenstate</code>).</span>
+For all $n \in \mathbb{N}$, $\; N\varphi_n = n\,\varphi_n$, i.e., $N|n\rangle = n\,|n\rangle$.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+By induction on $n$. The base case $N\varphi_0 = a^\dagger a\,\varphi_0 = a^\dagger(0) = 0 = 0 \cdot \varphi_0$ follows from vacuum annihilation. For the inductive step, assume $N\varphi_n = n\,\varphi_n$. Since $\varphi_{n+1} = (n+1)^{-1/2}\, a^\dagger \varphi_n$, we compute:
+$$N\varphi_{n+1} = \frac{1}{\sqrt{n+1}}\, a^\dagger a\, a^\dagger \varphi_n.$$
+Using the CCR in the form $a\,a^\dagger = a^\dagger a + 1 = N + 1$:
+$$= \frac{1}{\sqrt{n+1}}\, a^\dagger(N + 1)\varphi_n = \frac{1}{\sqrt{n+1}}\, a^\dagger(n + 1)\varphi_n = (n+1)\,\varphi_{n+1}.$$
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Real-valuedness, <code>hermiteFunction_conj</code>).</span>
+For all $n \in \mathbb{N}$ and $x \in \mathbb{R}$, $\;\overline{\varphi_n(x)} = \varphi_n(x)$.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+By induction. The base case is clear since $\varphi_0(x) = \pi^{-1/4} e^{-x^2/2} \in \mathbb{R}$. For the step, $\varphi_{n+1}(x) = (n+1)^{-1/2} \cdot 2^{-1/2}(x\,\varphi_n(x) - \varphi_n'(x))$. All coefficients are real, $x$ is real, and by the inductive hypothesis $\varphi_n$ is real-valued, so its derivative $\varphi_n'$ (computed via the chain rule on real-valued smooth functions) is also real.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Three-term Recurrence, <code>hermiteFunction_three_term_succ</code>).</span>
+$$\sqrt{n+1}\,\varphi_n(x) + \sqrt{n+2}\,\varphi_{n+2}(x) = \sqrt{2}\, x\, \varphi_{n+1}(x).$$
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+From the recursive definition, $\varphi_{n+1} = (n+1)^{-1/2}\, a^\dagger \varphi_n$ and $\varphi_{n+2} = (n+2)^{-1/2}\, a^\dagger \varphi_{n+1}$, we expand $a^\dagger = 2^{-1/2}(x - d/dx)$ and use the annihilation derivative formula $\varphi_{n+1}'(x) = \sqrt{2(n+1)}\,\varphi_n(x) - x\,\varphi_{n+1}(x)$ to combine terms.
+</div>
+
+<h2>3. Orthonormality</h2>
+
+<p>
+The orthonormality of Hermite functions is the most technically demanding result in this module, requiring the $L^2$ adjointness of creation and annihilation operators, which in turn rests on integration by parts and several integrability lemmas.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma ($L^2$ Adjointness, <code>creation_annihilation_L2_adjoint</code>).</span>
+For all $m, n \in \mathbb{N}$,
+$$\langle \varphi_m,\, a^\dagger \varphi_n \rangle_{L^2} = \langle a\,\varphi_m,\, \varphi_n \rangle_{L^2}.$$
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+Expanding $a^\dagger = 2^{-1/2}(x - d/dx)$ and $a = 2^{-1/2}(x + d/dx)$, the claim reduces to
+$$\int_{\mathbb{R}} \overline{\varphi_m(x)}\,\bigl(-\varphi_n'(x)\bigr)\,dx = \int_{\mathbb{R}} \overline{\varphi_m'(x)}\,\varphi_n(x)\,dx.$$
+Since $\varphi_m, \varphi_n$ are real-valued (by <code>hermiteFunction_conj</code>), the conjugates drop. Integration by parts gives
+$$\int_{-\infty}^{\infty} \varphi_m\,(-\varphi_n')\,dx = -\bigl[\varphi_m \varphi_n\bigr]_{-\infty}^{\infty} + \int_{-\infty}^{\infty} \varphi_m'\,\varphi_n\,dx.$$
+The boundary term vanishes because Hermite functions are Schwartz class (the Gaussian envelope bound <code>hermiteFunction_gaussian_envelope</code> ensures $|\varphi_n(x)| \leq C(1+|x|)^n e^{-x^2/4} \to 0$ as $|x| \to \infty$). The integrability of products $\varphi_m \cdot \varphi_n'$ and $\varphi_m' \cdot \varphi_n$ is established in the auxiliary lemmas <code>hermiteFunction_deriv_product_integrable</code> and <code>hermiteFunction_deriv_product_integrable'</code>, which use the same Gaussian envelope to dominate the products.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Orthonormality, <code>hermiteFunction_orthonormal</code>).</span>
+$\langle \varphi_m, \varphi_n \rangle_{L^2} = \delta_{mn}$ for all $m, n \in \mathbb{N}$.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+By induction on $n$ (with $m$ arbitrary). The base case $n = 0$ requires $\langle \varphi_m, \varphi_0 \rangle = \delta_{m0}$. For $m = 0$, this is $\|\varphi_0\|^2 = 1$, which follows from $\int_{\mathbb{R}} \pi^{-1/2} e^{-x^2}\,dx = 1$ (the Gaussian integral). For $m = k+1 > 0$:
+$$\langle \varphi_{k+1}, \varphi_0 \rangle = \frac{1}{\sqrt{k+1}}\langle a^\dagger \varphi_k, \varphi_0 \rangle = \frac{1}{\sqrt{k+1}}\langle \varphi_k, a\,\varphi_0 \rangle = 0$$
+by adjointness and vacuum annihilation. For the inductive step, assuming orthonormality for index $n$, one uses the recursive definition $\varphi_{n+1} = (n+1)^{-1/2} a^\dagger \varphi_n$ to reduce $\langle \varphi_m, \varphi_{n+1} \rangle$ to inner products involving $\varphi_n$ via the adjointness lemma, then applies the inductive hypothesis. The inner product symmetry $\langle \varphi_m, \varphi_n \rangle = \langle \varphi_n, \varphi_m \rangle$ (<code>hermiteFunction_inner_comm</code>), which holds because both functions are real-valued, is used to handle the asymmetry between $m$ and $n$ in the induction.
+</div>
+
+<h2>4. Ground-State Energy and the Casimir Effect</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Ground-State Energy, <code>HO_ground_state_energy</code>).</span>
+$H\varphi_0 = \frac{\omega}{2}\,\varphi_0$, i.e., the ground state has energy $E_0 = \hbar\omega/2$.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+$H\varphi_0 = \omega(N + \tfrac{1}{2})\varphi_0 = \omega(a^\dagger a\,\varphi_0 + \tfrac{1}{2}\varphi_0) = \omega(0 + \tfrac{1}{2}\varphi_0) = \frac{\omega}{2}\varphi_0,$
+using $a\,\varphi_0 = 0$.
+</div>
+
+<p>
+The nonzero ground-state energy $E_0 = \hbar\omega/2$ is a purely quantum phenomenon with no classical analogue. Combined over the infinitely many modes of a quantum field, it produces the Casimir effect — a measurable force between conducting plates in vacuum, first predicted by Casimir in 1948 and experimentally confirmed by Lamoreaux in 1997. For the Yang–Mills problem, the vacuum energy structure of the oscillator modes is the starting point for understanding the vacuum of the interacting theory.
+</p>
+
+<h2>5. Coherent States</h2>
+
+<p>
+Coherent states, introduced by Glauber in 1963, are the quantum states that most closely resemble classical oscillations. They are eigenstates of the annihilation operator, minimize the Heisenberg uncertainty product $\Delta x\,\Delta p = \hbar/2$, and describe the quantum state of laser light.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Coherent State, <code>coherentState</code>).</span>
+For $\alpha \in \mathbb{C}$, the coherent state $|\alpha\rangle$ is defined as the pointwise limit of the series
+$$|\alpha\rangle(x) = e^{-|\alpha|^2/2}\sum_{n=0}^{\infty} \frac{\alpha^n}{\sqrt{n!}}\,\varphi_n(x).$$
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Coherent State Eigenvalue, <code>coherentState_eigenstate</code>).</span>
+For all $\alpha \in \mathbb{C}$ and $x \in \mathbb{R}$,
+$$a\,|\alpha\rangle(x) = \alpha\,|\alpha\rangle(x).$$
+</div>
+
+<div class="thm-proof">
+<em>Proof (structural, modulo two analytic lemmas).</em>
+The proof proceeds in three stages. Let $c_n(\alpha) = e^{-|\alpha|^2/2}\,\alpha^n / \sqrt{n!}$.
+
+<p><strong>Stage 1: Term-by-term action.</strong> On each term of the series, $a(c_n\,\varphi_n) = c_n\,\sqrt{n}\,\varphi_{n-1}$ (for $n \geq 1$) and $a(c_0\,\varphi_0) = 0$. After re-indexing, $\sum_{n=0}^\infty c_{n+1}\sqrt{n+1}\,\varphi_n = \alpha \sum_{n=0}^\infty c_n\,\varphi_n$, since $c_{n+1}\sqrt{n+1} = \alpha\, c_n$.</p>
+
+<p><strong>Stage 2: Exchange of $a$ with the series.</strong> The annihilation operator involves differentiation, so exchanging $a$ with the infinite sum requires uniform convergence of the derivative series $\sum c_n\,\varphi_n'(x)$. This is where the summability bound <code>csInnerSeries_deriv_summable_bound</code> is needed: with the Agmon bound $\|\varphi_n'\|_\infty \leq C\,n^{3/4}$ (derived from <code>hermiteFunction_pointwise_bound</code> and the derivative formula), the series $\sum |c_n| \cdot \|\varphi_n'\|_\infty \leq C\sum |\alpha|^n n^{3/4}/\sqrt{n!}$, which converges by the ratio test since $|\alpha|^n/\sqrt{n!} \to 0$ superexponentially.</p>
+
+<p><strong>Stage 3: Convergence of the value series.</strong> The pointwise convergence of $\sum c_n\,\varphi_n(x)$ uses the bound $|\varphi_n(x)| \leq C\sqrt{n+1}$ from <code>hermiteFunction_pointwise_bound</code> combined with the proved summability $\sum \sqrt{n+1}\,|\alpha|^n/\sqrt{n!} < \infty$ (<code>summable_sqrt_rpow_div_sqrt_factorial</code>).</p>
+
+<p>The Lean proof completes all three stages; the type checker verifies the full logical structure. The two remaining analytic sorrys (<code>hermiteFunction_pointwise_bound</code> and <code>csInnerSeries_deriv_summable_bound</code>) provide the quantitative bounds but do not affect the proof architecture.</p>
+</div>
+
+<h2>6. Open Problems</h2>
+
+<p>
+The four remaining <code>sorry</code> declarations form a dependency chain. We present them in logical order.
+</p>
+
+<div class="thm-open-problem" data-difficulty="Medium">
+<span class="difficulty-badge">Medium</span>
+<strong>Open Problem 1</strong> (<code>integral_sq_exp_neg_sq</code>). <em>Gaussian second moment.</em>
+
+<p><strong>Statement.</strong>
+$$\int_{-\infty}^{\infty} x^2\, e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}.$$
+</p>
+
+<p><strong>Known approach.</strong> Integration by parts with $u = x$, $dv = x\,e^{-x^2}\,dx$, giving $v = -e^{-x^2}/2$. The boundary terms vanish, and the remaining integral is $(1/2)\int e^{-x^2}\,dx = \sqrt{\pi}/2$. In Lean, this should follow from <code>integral_mul_deriv_eq_deriv_mul_of_integrable</code> with appropriate integrability witnesses from Mathlib's Gaussian integral API.</p>
+
+<p><strong>Difficulty.</strong> The mathematical content is elementary. The challenge is purely bureaucratic: assembling the correct Mathlib integrability hypotheses and managing the measure-theoretic coercions between $\mathbb{R}$-valued and $\mathbb{C}$-valued integrals.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="Medium">
+<span class="difficulty-badge">Medium</span>
+<strong>Open Problem 2</strong> (<code>hermiteFunction_deriv_L2_sq</code>). <em>$L^2$ norm of Hermite function derivatives.</em>
+
+<p><strong>Statement.</strong>
+$$\|\varphi_n'\|_{L^2}^2 = \frac{2n+1}{2}.$$
+</p>
+
+<p><strong>Known approach.</strong> For $n = 0$: $\varphi_0'(x) = -x\,\varphi_0(x)$, so $\|\varphi_0'\|^2 = \int x^2 |\varphi_0(x)|^2\,dx = \pi^{-1/2}\int x^2 e^{-x^2}\,dx = 1/2$, using Open Problem 1. For $n \geq 1$: the derivative neighbors formula gives
+$$\varphi_n' = \sqrt{\tfrac{n}{2}}\,\varphi_{n-1} - \sqrt{\tfrac{n+1}{2}}\,\varphi_{n+1},$$
+and by orthonormality, $\|\varphi_n'\|^2 = n/2 + (n+1)/2 = (2n+1)/2$.</p>
+
+<p><strong>Dependency.</strong> Requires <code>integral_sq_exp_neg_sq</code> for the base case.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem 3</strong> (<code>hermiteFunction_pointwise_bound</code>). <em>Agmon-type pointwise bound.</em>
+
+<p><strong>Statement.</strong>
+There exists a universal constant $C > 0$ such that for all $n \in \mathbb{N}$ and $x \in \mathbb{R}$,
+$$|\varphi_n(x)| \leq C\,\sqrt{n+1}.$$
+</p>
+
+<p><strong>Known approach.</strong> The one-dimensional Agmon (Sobolev embedding) inequality states
+$$|f(x)|^2 \leq 2\,\|f\|_{L^2}\,\|f'\|_{L^2}$$
+for all $f \in H^1(\mathbb{R})$. Applying this with $f = \varphi_n$ and using $\|\varphi_n\| = 1$, $\|\varphi_n'\|^2 = (2n+1)/2$ from Open Problem 2:
+$$|\varphi_n(x)|^2 \leq 2\sqrt{(2n+1)/2} \leq 2\sqrt{n+1},$$
+giving $|\varphi_n(x)| \leq C\,(n+1)^{1/4}$. A sharper bound of $O(1)$ (i.e., $|\varphi_n(x)| \leq \pi^{-1/4}$) can be obtained from the Christoffel–Darboux identity, but the weaker Agmon bound suffices for the coherent state application.</p>
+
+<p><strong>Difficulty.</strong> The main obstacle is formalizing the 1D Sobolev embedding $H^1(\mathbb{R}) \hookrightarrow L^\infty(\mathbb{R})$, which is not currently in Mathlib. Two sub-obstacles: (i) the fundamental theorem of calculus for $H^1$ functions (absolute continuity), and (ii) verifying that Hermite functions lie in $H^1(\mathbb{R})$ using their Schwartz class membership.</p>
+
+<p><strong>Why not alternative approaches?</strong> The Lean source documents that two natural alternatives fail: discrete Levinson-type perturbation theory does not apply because the perturbation coefficients $\alpha_n^2 = 2x^2/(n+2)$ are not $\ell^2$-summable ($\sum \alpha_n^2 = \infty$), and the Gaussian envelope bound from <code>hermiteFunction_gaussian_envelope</code> grows as $C_n \sim 2^{n/2}\sqrt{n!}$, which is superexponential in $n$ and destroys the coherent state summability argument.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem 4</strong> (<code>csInnerSeries_deriv_summable_bound</code>). <em>Uniform derivative summability for the coherent state series.</em>
+
+<p><strong>Statement.</strong>
+For each $\alpha \in \mathbb{C}$, the derivative series $\sum_{n=0}^\infty c_n(\alpha)\,\varphi_n'(x)$ is uniformly bounded by a summable sequence: there exists a summable sequence $u_n \geq 0$ such that $|c_n(\alpha)\,\varphi_n'(x)| \leq u_n$ for all $x \in \mathbb{R}$.
+</p>
+
+<p><strong>Known approach.</strong> Using the derivative formula $\varphi_{n+1}'(x) = \sqrt{2(n+1)}\,\varphi_n(x) - x\,\varphi_{n+1}(x)$ and the pointwise bound $|\varphi_n(x)| \leq C\sqrt{n+1}$ from Open Problem 3, one obtains $\|\varphi_n'\|_\infty \leq C'\,n^{3/4}$ (or $C'\sqrt{n}$ with the Agmon bound). Then
+$$u_n = C' \cdot \frac{|\alpha|^n \cdot n^{3/4}}{\sqrt{n!}}$$
+is summable by the ratio test, since $u_{n+1}/u_n = |\alpha| \cdot (1 + 1/n)^{3/4} / \sqrt{n+1} \to 0$.</p>
+
+<p><strong>Dependency.</strong> Requires <code>hermiteFunction_pointwise_bound</code> (Open Problem 3). With the Gaussian envelope bound instead, one gets $|c_n \cdot \varphi_n'(x)| \leq C_n' \cdot |\alpha|^n \cdot 2^{n/2}\sqrt{n!}/\sqrt{n!} = C_n' \cdot (|\alpha|\sqrt{2})^n$, which diverges for $|\alpha| > 1/\sqrt{2}$ — provably insufficient.</p>
+</div>
+
+<h2>7. Dependency Structure and Proof Integrity</h2>
+
+<p>
+The dependency graph of the four open problems is strictly linear:
+</p>
+
+$$\texttt{integral\_sq\_exp\_neg\_sq} \;\longrightarrow\; \texttt{hermiteFunction\_deriv\_L2\_sq} \;\longrightarrow\; \texttt{hermiteFunction\_pointwise\_bound} \;\longrightarrow\; \texttt{csInnerSeries\_deriv\_summable\_bound}$$
+
+<p>
+The first feeds the base case of the second; the second provides the $\|f'\|_{L^2}$ input to the Agmon inequality in the third; and the third provides the pointwise bound needed for uniform summability in the fourth. All four ultimately serve the coherent state eigenvalue theorem. Crucially, the 14 proved results — including the CCR, eigenstate equation, orthonormality, and ground-state energy — have no dependency on these sorrys and are fully verified.
+</p>
+
+<p>
+The situation is analogous to a completed building resting on solid foundations, with the penthouse (coherent states as annihilation eigenstates) structurally sound but awaiting the installation of four bolts in sequence. The type checker confirms that once the four analytic lemmas are supplied, the coherent state proof compiles without further modification.
+</p>
+
+<h2>8. Significance for the Yang–Mills Program</h2>
+
+<p>
+The harmonic oscillator module is not merely a pedagogical exercise within PhysProof — it is load-bearing infrastructure. As Folland [3] emphasizes, the free scalar quantum field on $\mathbb{R}^{d+1}$ is constructed by assigning to each momentum $\mathbf{k}$ an independent harmonic oscillator with frequency $\omega_{\mathbf{k}} = \sqrt{|\mathbf{k}|^2 + m^2}$. The Fock space of the field is then
+$$\mathcal{F}_s(\mathcal{H}_1) = \bigoplus_{n=0}^{\infty} \operatorname{Sym}^n(\mathcal{H}_1) \cong \bigotimes_{\mathbf{k}} \mathcal{H}_{\text{osc}}(\omega_{\mathbf{k}}),$$
+where each tensor factor is a copy of the oscillator Hilbert space formalized in this module. The creation and annihilation operators of the field are the infinite-dimensional generalizations of the $a^\dagger$ and $a$ defined here, and the field-theoretic CCR $[a_{\mathbf{k}}, a_{\mathbf{k}'}^\dagger] = \delta^{(3)}(\mathbf{k} - \mathbf{k}')$ is the distributional extension of the single-mode CCR $[a, a^\dagger] = 1$ proved above.
+</p>
+
+<p>
+For Yang–Mills theory specifically, the free gluon field at the perturbative level decomposes into oscillator modes (one for each color, polarization, and momentum), and the existence of a mass gap $\Delta > 0$ means that the interacting vacuum is separated from the first excited state by an energy at least $\Delta$ — a statement that generalizes the zero-point energy gap $E_1 - E_0 = \hbar\omega$ of the single oscillator. The formal groundwork laid in this module — particularly the spectral structure $N|n\rangle = n|n\rangle$ and the orthonormal eigenbasis — is the starting point for the Fock space constructions that carry the mass gap.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>J. J. Sakurai, <em>Modern Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2020. Ch. 2.3. <a href="https://doi.org/10.1017/9781108587280">doi:10.1017/9781108587280</a>.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1972. Ch. V.3.</li>
+<li>G. B. Folland, <em>Quantum Field Theory: A Tourist Guide for Mathematicians</em>, AMS, 2008. Ch. 1. <a href="https://bookstore.ams.org/surv-149">AMS Bookstore</a>.</li>
+<li>D. J. Griffiths, <em>Introduction to Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2018. Ch. 2.3. <a href="https://doi.org/10.1017/9781316995433">doi:10.1017/9781316995433</a>.</li>
+<li>G. Teschl, <em>Mathematical Methods in Quantum Mechanics</em>, 2nd ed., AMS, 2014. Ch. 8. <a href="https://doi.org/10.1090/gsm/157">doi:10.1090/gsm/157</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

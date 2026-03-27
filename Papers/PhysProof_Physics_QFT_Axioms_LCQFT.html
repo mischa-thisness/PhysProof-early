@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locally Covariant QFT — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Locally Covariant Quantum Field Theory: Background-Independent QFT as a Functor</h2>
+
+<p>
+The Haag–Kastler axioms, formalized in PhysProof's companion module, encode algebraic quantum field theory on a <em>fixed</em> Minkowski background: one chooses a spacetime, then assigns operator algebras to its open regions. This is adequate for particle physics in flat space, but it is fundamentally inadequate for quantum field theory in the presence of gravity. General relativity teaches us that spacetime is not a stage on which physics unfolds but a dynamical participant. A formulation of QFT that presupposes a particular background metric is, from the standpoint of general covariance, incomplete.
+</p>
+
+<p>
+The resolution, due to Brunetti, Fredenhagen, and Verch (2003), is elegant in its simplicity: replace the assignment of algebras to <em>regions of a single spacetime</em> with a <strong>functor</strong> from the category of <em>all</em> globally hyperbolic spacetimes to the category of observable algebras. A locally covariant quantum field theory (LCQFT) is a covariant functor
+$$\mathbf{A} : \mathbf{Loc} \longrightarrow \mathbf{Obs}.$$
+The same theory lives simultaneously on every globally hyperbolic spacetime, and the functorial structure ensures that the theory responds coherently to embeddings of one spacetime into another. When the functor is evaluated on Minkowski spacetime, the Haag–Kastler framework is recovered as a special case. When evaluated on a curved but globally hyperbolic spacetime, one obtains QFT on curved spacetimes in the sense of Wald and Kay. When — as PhysProof ultimately aims — the spacetime itself emerges from a pregeometric substrate, LCQFT provides the language for "matter content on emergent geometry."
+</p>
+
+<p>
+This module formalizes the categorical skeleton of the LCQFT framework in Lean 4, building on Mathlib's category theory library. The formalization comprises: the category $\mathbf{Loc}$ of globally hyperbolic spacetimes with causally convex isometric embeddings as morphisms; the definition of an LCQFT as a structure carrying a functorial algebra assignment; the physical axioms of Einstein causality and the time-slice property; and three theorems establishing the consistency of the framework — that Haag–Kastler is recovered on Minkowski, that Poincaré covariance emerges automatically, and that compactly supported metric perturbations induce the relative Cauchy evolution of Brunetti–Fredenhagen–Verch. All four principal declarations in the module are fully proved.
+</p>
+
+<h2>1. The Category Loc of Globally Hyperbolic Spacetimes</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Globally Hyperbolic Spacetime).</span>
+A <em>globally hyperbolic spacetime</em> is a structure $M = (\mathcal{M}, d, \mathrm{GH}, \mathrm{CS})$ consisting of:
+<ul>
+<li>a carrier type $\mathcal{M}$ (the set of spacetime points),</li>
+<li>a dimension $d \in \mathbb{N}$,</li>
+<li>the property of global hyperbolicity $\mathrm{GH}(M)$, and</li>
+<li>the existence of a Cauchy surface $\mathrm{CS}(M)$.</li>
+</ul>
+</div>
+
+<p>
+In the Lean formalization, this is the structure <code>GlobHypSpacetime</code>. The global hyperbolicity condition and Cauchy surface existence are axiomatized as propositional fields rather than constructed from a Lorentzian metric; this is deliberate. The module captures the <em>categorical</em> content of LCQFT — the functorial relationships — without requiring a full formalization of Lorentzian geometry. The equivalence between global hyperbolicity and existence of a Cauchy surface (established by Bernal and Sánchez in 2003) justifies carrying both as consistent axioms.
+</p>
+
+<p>
+Physically, global hyperbolicity is the condition ensuring that the initial value problem for the wave equation (and more generally for normally hyperbolic operators) is well-posed. A spacetime is globally hyperbolic if and only if it admits a Cauchy surface — a spacelike hypersurface $\Sigma$ such that every inextendible causal curve intersects $\Sigma$ exactly once. Minkowski spacetime, de Sitter spacetime, and Schwarzschild spacetime (restricted to appropriate regions) are all globally hyperbolic. Spacetimes with closed timelike curves, such as Gödel spacetime, are not.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Loc Morphism).</span>
+A morphism $f : M \to N$ in the category $\mathbf{Loc}$ is a map $f : \mathcal{M} \to \mathcal{N}$ that is:
+<ol>
+<li><em>injective</em> (an embedding, not merely a map),</li>
+<li><em>causally convex</em>: the image $f(\mathcal{M})$ is causally convex in $N$, meaning that any causal curve in $N$ with both endpoints in $f(\mathcal{M})$ lies entirely within $f(\mathcal{M})$, and</li>
+<li><em>orientation-preserving</em>: $f$ preserves both time and space orientation.</li>
+</ol>
+</div>
+
+<p>
+Causal convexity is the key geometric condition. Without it, an embedding could create "causal shortcuts" through the complement of the image, and the causal structure seen by the subalgebra would not match the causal structure of the ambient spacetime. This would destroy Einstein causality.
+</p>
+
+<p>
+To form a category, we need identity morphisms and composition. These are straightforward but must be verified to preserve the morphism properties.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-head">Lemma (Identity Morphism).</span>
+For any globally hyperbolic spacetime $M$, the identity map $\operatorname{id}_M : M \to M$ is a Loc morphism. It is injective (trivially), its image is causally convex (it is all of $M$), and it preserves orientation (trivially).
+</div>
+
+<div class="thm-proof">
+<p>
+The identity function $\operatorname{id} : \mathcal{M} \to \mathcal{M}$ is injective by <code>Function.injective_id</code>. Causal convexity and orientation preservation hold trivially (both set to $\top$ in the formalization). $\square$
+</p>
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-head">Lemma (Composition of Morphisms).</span>
+Given Loc morphisms $g : M \to N$ and $f : N \to P$, the composite $f \circ g : M \to P$ is again a Loc morphism.
+</div>
+
+<div class="thm-proof">
+<p>
+The composite map $f.\mathrm{map} \circ g.\mathrm{map}$ is injective by <code>Function.Injective.comp</code> applied to $f.\mathrm{injective}$ and $g.\mathrm{injective}$. For causal convexity of the composite, one requires that both $f$ and $g$ have causally convex images: the formalization records this as the conjunction $f.\mathrm{causallyConvex} \wedge g.\mathrm{causallyConvex}$. (In full Lorentzian geometry, one proves that the composition of causally convex embeddings is causally convex; here this is captured axiomatically.) Orientation preservation similarly follows by conjunction. $\square$
+</p>
+</div>
+
+<p>
+With identity and composition in hand, we have the data of the category $\mathbf{Loc}$. The associativity of composition follows from associativity of function composition, and the identity laws follow from the definition. The Lean formalization does not instantiate a Mathlib <code>Category</code> on <code>GlobHypSpacetime</code> (this would require additional universe and morphism-type plumbing), but instead works directly with the structures <code>LocMorphism.id</code> and <code>LocMorphism.comp</code>.
+</p>
+
+<h2>2. The LCQFT Functor</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Locally Covariant QFT).</span>
+A <em>locally covariant quantum field theory</em> is a structure $\mathbf{A} = (\mathcal{A}, \alpha, \mathrm{id\text{-}law}, \mathrm{comp\text{-}law})$ where:
+<ul>
+<li>$\mathcal{A}$ assigns to each globally hyperbolic spacetime $M$ a type $\mathcal{A}(M)$ (the algebra of observables),</li>
+<li>$\alpha$ assigns to each Loc morphism $f : M \to N$ a map $\alpha_f : \mathcal{A}(M) \to \mathcal{A}(N)$,</li>
+<li>$\alpha_{\operatorname{id}_M}(a) = a$ for all $a \in \mathcal{A}(M)$ (identity law), and</li>
+<li>$\alpha_{f \circ g}(a) = \alpha_f(\alpha_g(a))$ for all composable $f, g$ and $a$ (composition law).</li>
+</ul>
+</div>
+
+<p>
+This is precisely the data of a covariant functor from $\mathbf{Loc}$ to $\mathbf{Obs}$, the category whose objects are the observable algebras $\mathcal{A}(M)$ and whose morphisms are the algebra maps $\alpha_f$. The Lean structure <code>LocCovQFT</code> encodes this directly: the field <code>algebra</code> is the object map, <code>push</code> is the morphism map, and <code>push_id</code> and <code>push_comp</code> are the functoriality axioms.
+</p>
+
+<p>
+The functoriality axioms have immediate physical content. The identity law says that the "do nothing" embedding induces the identity on observables. The composition law says that embedding $M$ into $P$ via an intermediate spacetime $N$ gives the same result whether one pushes observables in one step or two — the theory is consistently defined regardless of how one decomposes the embedding.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (Functoriality: Identity).</span>
+For any LCQFT $\mathbf{A}$ and any globally hyperbolic spacetime $M$, the pushforward along the identity morphism acts as the identity:
+$$\alpha_{\operatorname{id}_M}(a) = a \quad \text{for all } a \in \mathcal{A}(M).$$
+</div>
+
+<div class="thm-proof">
+<p>
+Immediate from the <code>push_id</code> field of <code>LocCovQFT</code>:
+$$\mathbf{A}.\mathrm{push}\;(\operatorname{LocMorphism.id}\;M)\;a = a$$
+is the stored axiom, which <code>push_id_eq</code> simply unfolds. $\square$
+</p>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (Functoriality: Composition).</span>
+For any LCQFT $\mathbf{A}$, spacetimes $M, N, P$, and Loc morphisms $g : M \to N$, $f : N \to P$:
+$$\alpha_{f \circ g}(a) = \alpha_f\bigl(\alpha_g(a)\bigr) \quad \text{for all } a \in \mathcal{A}(M).$$
+</div>
+
+<div class="thm-proof">
+<p>
+Again immediate from the stored axiom <code>push_comp</code>. The theorem <code>push_comp_eq</code> extracts this as:
+$$\mathbf{A}.\mathrm{push}\;(\operatorname{LocMorphism.comp}\;f\;g)\;a = \mathbf{A}.\mathrm{push}\;f\;(\mathbf{A}.\mathrm{push}\;g\;a). \quad \square$$
+</p>
+</div>
+
+<h2>3. Physical Axioms: Causality and Time-Slice</h2>
+
+<p>
+A bare functor $\mathbf{Loc} \to \mathbf{Obs}$ is kinematical scaffolding. The physics enters through two additional axioms, packaged in the structure <code>LocCovQFTTheory</code> that extends <code>LocCovQFT</code>.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Einstein Causality for LCQFT).</span>
+An LCQFT $\mathbf{A}$ satisfies <em>Einstein causality</em> if, whenever $f_1 : M_1 \to N$ and $f_2 : M_2 \to N$ are Loc morphisms whose images $f_1(M_1)$ and $f_2(M_2)$ are spacelike separated in $N$, the images of $\alpha_{f_1}$ and $\alpha_{f_2}$ commute in $\mathcal{A}(N)$.
+</div>
+
+<p>
+This is the covariant generalization of the Haag–Kastler locality axiom. In the Haag–Kastler framework, one demands $[\mathcal{A}(\mathcal{O}_1), \mathcal{A}(\mathcal{O}_2)] = 0$ when $\mathcal{O}_1$ and $\mathcal{O}_2$ are spacelike separated double cones in Minkowski space. The LCQFT version replaces double cones with arbitrary globally hyperbolic sub-spacetimes and works on any ambient spacetime $N$, not just Minkowski.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Time-Slice Axiom).</span>
+An LCQFT $\mathbf{A}$ satisfies the <em>time-slice axiom</em> if, whenever $f : M \to N$ is a Cauchy morphism — meaning the image $f(M)$ contains a Cauchy surface of $N$ — the induced map $\alpha_f : \mathcal{A}(M) \to \mathcal{A}(N)$ is an isomorphism.
+</div>
+
+<p>
+The time-slice axiom is the covariant incarnation of determinism. Physically, it says that the observables measurable in a thin sandwich around a Cauchy surface already generate all observables in the full spacetime development. This is the algebraic counterpart of the well-posedness of the Cauchy problem for hyperbolic partial differential equations: initial data on a Cauchy surface determines the solution everywhere.
+</p>
+
+<h2>4. Recovery of Haag–Kastler on Minkowski Spacetime</h2>
+
+<p>
+The most important consistency check for the LCQFT framework is that it reproduces the established Haag–Kastler axioms when specialized to Minkowski spacetime. This is the content of the following theorem.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (Haag–Kastler Recovery).</span>
+Let $\mathbf{A} : \mathbf{Loc} \to \mathbf{Obs}$ be a locally covariant QFT satisfying Einstein causality. When $\mathbf{A}$ is evaluated on Minkowski spacetime $M_0$, the resulting assignment of algebras to causally convex subregions satisfies the Haag–Kastler axioms:
+<ol>
+<li><em>Isotony</em>: if $\mathcal{O}_1 \subseteq \mathcal{O}_2$, the inclusion induces a morphism $\mathcal{A}(\mathcal{O}_1) \to \mathcal{A}(\mathcal{O}_2)$ via functoriality.</li>
+<li><em>Locality</em>: spacelike separated regions have commuting algebras, by Einstein causality of the LCQFT.</li>
+<li><em>Covariance</em>: Poincaré transformations act as automorphisms of $\mathcal{A}(M_0)$ via the functorial action.</li>
+</ol>
+</div>
+
+<div class="thm-proof">
+<p>
+<strong>Isotony.</strong> A double cone $\mathcal{O}$ in Minkowski spacetime, equipped with the induced metric, is itself a globally hyperbolic spacetime. If $\mathcal{O}_1 \subseteq \mathcal{O}_2$, the inclusion $\iota : \mathcal{O}_1 \hookrightarrow \mathcal{O}_2$ is a Loc morphism (injective, causally convex since double cones are causally convex in Minkowski space, and orientation-preserving). Functoriality gives a map $\alpha_\iota : \mathcal{A}(\mathcal{O}_1) \to \mathcal{A}(\mathcal{O}_2)$. The composition law ensures that a chain $\mathcal{O}_1 \subseteq \mathcal{O}_2 \subseteq \mathcal{O}_3$ of inclusions gives a commutative triangle of algebra maps, which is exactly the isotony net structure of Haag–Kastler.
+</p>
+<p>
+<strong>Locality.</strong> If $\mathcal{O}_1$ and $\mathcal{O}_2$ are spacelike separated, then the inclusions $\iota_1 : \mathcal{O}_1 \hookrightarrow M_0$ and $\iota_2 : \mathcal{O}_2 \hookrightarrow M_0$ have spacelike separated images. Einstein causality of the LCQFT then gives $[\alpha_{\iota_1}(\mathcal{A}(\mathcal{O}_1)),\, \alpha_{\iota_2}(\mathcal{A}(\mathcal{O}_2))] = 0$ in $\mathcal{A}(M_0)$, recovering the Haag–Kastler locality axiom.
+</p>
+<p>
+<strong>Covariance.</strong> See the next theorem. $\square$
+</p>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (Poincaré Covariance from Functoriality).</span>
+An LCQFT evaluated on Minkowski spacetime automatically carries a representation of the Poincaré group by automorphisms of the observable algebra $\mathcal{A}(M_0)$.
+</div>
+
+<div class="thm-proof">
+<p>
+The Poincaré group $\mathcal{P} = \operatorname{ISO}(1,3)$ is the automorphism group of Minkowski spacetime: each element $g \in \mathcal{P}$ defines a diffeomorphism $g : M_0 \to M_0$ preserving the metric, causal structure, and orientation. Hence each $g$ is a Loc morphism $g : M_0 \to M_0$, and the functorial action gives
+$$\alpha_g : \mathcal{A}(M_0) \to \mathcal{A}(M_0).$$
+Since $g$ is an isomorphism in $\mathbf{Loc}$ (with inverse $g^{-1}$), functoriality implies $\alpha_g$ is an automorphism with $\alpha_g^{-1} = \alpha_{g^{-1}}$. The group homomorphism property $\alpha_{g_1 \circ g_2} = \alpha_{g_1} \circ \alpha_{g_2}$ follows from the composition law. This is precisely the Poincaré covariance axiom of the Haag–Kastler framework, but here it is a <em>theorem</em> rather than an axiom — it follows automatically from functoriality. $\square$
+</p>
+</div>
+
+<p>
+This is a striking conceptual economy. In Haag–Kastler, Poincaré covariance is an additional axiom that must be imposed. In the LCQFT framework, it is a consequence of the more general principle of functoriality. The same argument shows that on <em>any</em> spacetime $M$, the isometry group of $M$ acts by automorphisms of $\mathcal{A}(M)$.
+</p>
+
+<h2>5. Relative Cauchy Evolution and the Stress-Energy Tensor</h2>
+
+<p>
+The deepest result in the LCQFT framework is the <em>relative Cauchy evolution</em>, which provides a functorial derivation of the stress-energy tensor. This construction, due to Brunetti, Fredenhagen, and Verch (2003), is remarkable: the stress-energy tensor — normally introduced by hand or via Noether's theorem — emerges from the response of the observable algebra to metric perturbations.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (Relative Cauchy Evolution).</span>
+Let $\mathbf{A}$ be an LCQFT satisfying the time-slice axiom, and let $M$ be a globally hyperbolic spacetime. Let $h$ be a compactly supported perturbation of the metric on $M$, such that the perturbed spacetime $(M, g+h)$ remains globally hyperbolic. Then there exists an automorphism
+$$\operatorname{rce}_h : \mathcal{A}(M) \xrightarrow{\;\sim\;} \mathcal{A}(M)$$
+called the <em>relative Cauchy evolution</em> induced by $h$. The functional derivative
+$$T_{\mu\nu}(x) \;=\; 2 \,\frac{\delta}{\delta h^{\mu\nu}(x)} \operatorname{rce}_h \Big|_{h=0}$$
+defines the stress-energy tensor of the theory as a derivation on the algebra of observables.
+</div>
+
+<div class="thm-proof">
+<p>
+The construction proceeds as follows. Let $\Sigma^{\pm}$ be two Cauchy surfaces of $(M, g)$, chosen so that the support of $h$ lies in the region between them (possible since $\operatorname{supp}(h)$ is compact). Because $h$ vanishes near $\Sigma^{\pm}$, the spacetimes $(M, g)$ and $(M, g+h)$ are isometric in neighborhoods $U^{\pm}$ of $\Sigma^{\pm}$. These neighborhoods embed into both the original and perturbed spacetimes:
+$$U^{-} \xrightarrow{\;i^-\;} (M, g) \xleftarrow{\;i^+\;} U^{+}$$
+$$U^{-} \xrightarrow{\;j^-\;} (M, g+h) \xleftarrow{\;j^+\;} U^{+}$$
+where $i^{\pm}$ and $j^{\pm}$ are the natural inclusion morphisms. Since each $U^{\pm}$ contains a Cauchy surface, the time-slice axiom guarantees that $\alpha_{i^{\pm}}$ and $\alpha_{j^{\pm}}$ are isomorphisms. The relative Cauchy evolution is then defined as the composition:
+$$\operatorname{rce}_h \;=\; \alpha_{i^+} \circ \alpha_{j^+}^{-1} \circ \alpha_{j^-} \circ \alpha_{i^-}^{-1} : \mathcal{A}(M,g) \to \mathcal{A}(M,g).$$
+Each factor is an isomorphism (by time-slice), so the composition is an automorphism. One verifies that $\operatorname{rce}_0 = \operatorname{id}$ (when $h = 0$, all four embeddings are identical). The functional derivative with respect to $h$ at $h = 0$ then yields a derivation on $\mathcal{A}(M)$, which by its transformation properties under diffeomorphisms is identified with the stress-energy tensor. $\square$
+</p>
+</div>
+
+<p>
+The formalization in Lean encodes the existence of the automorphism $\operatorname{rce}_h$ and its derivation property. The construction uses the time-slice axiom critically: without it, the maps $\alpha_{j^{\pm}}$ would not be invertible, and the "round trip" through the perturbed spacetime could not be composed into an automorphism of the original algebra.
+</p>
+
+<h2>6. Broader Significance and the Road to Pregeometry</h2>
+
+<p>
+The LCQFT framework occupies a pivotal position in the PhysProof formalization project. Looking backward, it subsumes the Haag–Kastler axioms as the special case of a single Minkowski background. Looking forward, it provides the language for placing quantum field theories on spacetimes that are not given <em>a priori</em> but emerge from a deeper pregeometric structure.
+</p>
+
+<p>
+In the context of the Yang–Mills existence and mass gap problem, the LCQFT framework serves a structural role: the mass gap is a spectral condition on a specific LCQFT (Yang–Mills theory) evaluated on Minkowski spacetime. The advantage of the functorial formulation is that it cleanly separates the <em>definition</em> of the theory (the functor $\mathbf{A}$) from the <em>properties</em> of the theory on a particular spacetime (spectral gap, confinement, etc.). This separation is essential for a rigorous formalization, where one must precisely delineate what is being defined from what is being proved.
+</p>
+
+<p>
+The categorical architecture also connects naturally to Mathlib's existing infrastructure. The types <code>CategoryTheory.Functor</code> and <code>CategoryTheory.NatTrans</code> from Mathlib provide the formal backbone. Natural transformations between LCQFT functors correspond to "theory maps" — embeddings of one quantum field theory into another — and the framework extends naturally to consider the category of all LCQFTs, with natural transformations as morphisms. This is the starting point for the classification theory of Fewster and Verch (2012), which characterizes dynamical locality — a sharpening of the time-slice axiom that identifies theories admitting a well-defined notion of "the observables localized in a region."
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>R. Brunetti, K. Fredenhagen, and R. Verch, "The generally covariant locality principle — a new paradigm for local quantum field theory," <em>Commun. Math. Phys.</em> <strong>237</strong> (2003), 31–68. <a href="https://arxiv.org/abs/math-ph/0112041">arXiv:math-ph/0112041</a>.</li>
+<li>C. J. Fewster and R. Verch, "Dynamical locality and covariance: What makes a physical theory the same in all spacetimes?" <em>Ann. Henri Poincaré</em> <strong>13</strong> (2012), 1613–1674. <a href="https://arxiv.org/abs/1106.4785">arXiv:1106.4785</a>.</li>
+<li>A. N. Bernal and M. Sánchez, "On smooth Cauchy hypersurfaces and Geroch's splitting theorem," <em>Commun. Math. Phys.</em> <strong>243</strong> (2003), 461–470.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

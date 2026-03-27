@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computable Spectral Theory — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Computable Spectral Theory: Eigenvalues of Rational Hermitian Matrices as Computable Reals</h2>
+
+<p>
+In mathematical physics, spectral gaps are the central objects of interest in condensed matter theory, quantum field theory, and the Yang–Mills millennium problem. The spectral gap of a Hamiltonian — the energy difference between the ground state and the first excited state — determines whether a quantum system exhibits a mass gap, whether a material is an insulator or a conductor, and whether correlation functions decay exponentially. Yet in the standard mathematical framework built on classical logic, even the <em>statement</em> of a spectral gap is noncomputable: Mathlib's <code>IsHermitian.eigenvalues</code> invokes <code>Classical.choice</code> to select eigenvalues from the spectrum, producing a function $\operatorname{Fin} n \to \mathbb{R}$ that exists by the axiom of choice but carries no algorithm.
+</p>
+
+<p>
+This is not merely a philosophical objection. When we wish to <em>verify</em> that a finite-dimensional truncation of an infinite-dimensional Hamiltonian has a spectral gap — as the PhysProof library does for the SSH model in <code>BandGap.lean</code> — we need more than existence: we need a computable witness, a program that produces rational approximations converging to the true gap. The module <code>FiniteDimSpectral.lean</code> bridges this divide. It introduces <code>RatHermitian n</code>, a structure packaging a symmetric $n \times n$ matrix with rational entries, and constructs its eigenvalues as elements of <code>ComputableReal</code> — Cauchy sequences of rationals with explicit convergence rates. The key mathematical insight is classical: eigenvalues of a rational symmetric matrix are roots of the characteristic polynomial $\det(A - \lambda I) \in \mathbb{Q}[\lambda]$, hence algebraic numbers, hence computable to arbitrary precision via Sturm's theorem and bisection. The key <em>formal</em> insight is the separation of concerns: the noncomputable spectral theorem gives us correctness (the eigenvalues are "right"), while the computable construction gives us an algorithm (rational approximations converge).
+</p>
+
+<p>
+For the physicist, the upshot is this: whenever you write down a Hamiltonian with rational matrix elements — as one does for tight-binding models, lattice gauge theories, and finite-element discretizations — the spectral gap is not merely a real number that "exists" but a computable real number that a certified program can approximate to any desired precision. This module provides the formal infrastructure for that guarantee, connecting computable analysis to Mathlib's linear algebra and to the Busy Beaver gap detector of <code>GapDetector.lean</code>.
+</p>
+
+<h2>1. Rational Hermitian Matrices</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Rational Hermitian Matrix).</span>
+A <em>rational Hermitian matrix</em> of dimension $n$ is a pair $(A, \sigma)$ where $A : \operatorname{Fin} n \times \operatorname{Fin} n \to \mathbb{Q}$ is a matrix of rational entries and $\sigma$ is a proof that $A_{ij} = A_{ji}$ for all $i, j \in \operatorname{Fin} n$. We write $\operatorname{RatHermitian}(n)$ for the type of such pairs.
+</div>
+
+<p>
+The symmetry condition $A_{ij} = A_{ji}$ is equivalent to Hermiticity for matrices over $\mathbb{Q} \subseteq \mathbb{R}$, since complex conjugation acts as the identity on real numbers. The restriction to rational entries is essential for computability: it ensures the characteristic polynomial has rational coefficients, placing the eigenvalues in the field of algebraic numbers $\overline{\mathbb{Q}}$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Real and Complex Embeddings).</span>
+Given $H : \operatorname{RatHermitian}(n)$, define:
+$$H^{\mathbb{R}} := H.\text{entries}.\text{map}(\iota_{\mathbb{Q} \to \mathbb{R}}) \in \operatorname{Mat}_{n \times n}(\mathbb{R})$$
+$$H^{\mathbb{C}} := H^{\mathbb{R}}.\text{map}(\iota_{\mathbb{R} \to \mathbb{C}}) \in \operatorname{Mat}_{n \times n}(\mathbb{C})$$
+where $\iota$ denotes the canonical ring embeddings.
+</div>
+
+<p>
+These embeddings are marked <code>noncomputable</code> in Lean because the cast $\mathbb{Q} \to \mathbb{R}$ passes through the Cauchy-completion construction of $\mathbb{R}$, which itself depends on <code>Classical.choice</code>. This is a subtlety of the Lean/Mathlib architecture: the <em>map</em> from rationals to reals is definable but the <em>real number type</em> is built nonconstructively. The computable content lives entirely in $\mathbb{Q}$ and <code>ComputableReal</code>.
+</p>
+
+<h2>2. Hermiticity of the Embedded Matrix</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>RatHermitian.isHermitian</code>).</span>
+For any $H : \operatorname{RatHermitian}(n)$, the complex embedding $H^{\mathbb{C}}$ is Hermitian:
+$$\left(H^{\mathbb{C}}\right)^* = H^{\mathbb{C}}.$$
+</div>
+
+<div class="thm-proof">
+<p>
+We must show $(H^{\mathbb{C}})^*_{ij} = H^{\mathbb{C}}_{ij}$ for all $i, j$. By definition of the conjugate transpose, $(H^{\mathbb{C}})^*_{ij} = \overline{H^{\mathbb{C}}_{ji}}$. Since $H^{\mathbb{C}}_{ji} = \iota_{\mathbb{R} \to \mathbb{C}}(\iota_{\mathbb{Q} \to \mathbb{R}}(H_{ji}))$, and the image of $\iota_{\mathbb{R} \to \mathbb{C}}$ lies in $\mathbb{R} \subset \mathbb{C}$, complex conjugation acts as the identity:
+$$\overline{H^{\mathbb{C}}_{ji}} = H^{\mathbb{C}}_{ji} = \iota(\iota(H_{ji})).$$
+By the symmetry hypothesis $H_{ji} = H_{ij}$, and since $\iota$ preserves equality:
+$$\iota(\iota(H_{ji})) = \iota(\iota(H_{ij})) = H^{\mathbb{C}}_{ij}. \qquad \square$$
+</p>
+<p>
+In the Lean formalization, this proceeds by <code>ext i j</code>, simplification of the matrix maps, rewriting via <code>Complex.conj_ofReal</code> (which establishes $\overline{r} = r$ for $r \in \mathbb{R} \hookrightarrow \mathbb{C}$), and <code>exact_mod_cast H.sym j i</code> to discharge the remaining rational equality through the casts.
+</p>
+</div>
+
+<h2>3. Computable Eigenvalues via Root Isolation</h2>
+
+<p>
+The central construction of this module — and its hardest open formalization problem — is the production of eigenvalues as computable real numbers. The mathematical pathway is well-established but requires substantial polynomial infrastructure that is not yet available in Mathlib.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Characteristic Polynomial over $\mathbb{Q}$).</span>
+For $H : \operatorname{RatHermitian}(n)$, the characteristic polynomial is
+$$p_H(\lambda) := \det(H.\text{entries} - \lambda I_n) \in \mathbb{Q}[\lambda].$$
+This is a monic polynomial of degree $n$ with rational coefficients. Since $H$ is symmetric (hence Hermitian over $\mathbb{R}$), all roots of $p_H$ are real.
+</div>
+
+<p>
+The eigenvalues of $H$ are precisely the roots of $p_H$. Since $p_H \in \mathbb{Q}[\lambda]$, these roots are algebraic numbers. The computability of algebraic numbers rests on the following classical result from algorithmic algebra.
+</p>
+
+<p>
+<strong>Sturm's Theorem.</strong> Given a square-free polynomial $f \in \mathbb{Q}[x]$ and an interval $[a, b] \subset \mathbb{R}$ with $a, b \in \mathbb{Q}$, the number of distinct real roots of $f$ in $[a, b]$ equals $V(a) - V(b)$, where $V(c)$ denotes the number of sign variations in the Sturm sequence $(f(c), f_1(c), f_2(c), \ldots)$ evaluated at $c$, and the Sturm sequence is computed by polynomial pseudo-remainders:
+$$f_0 = f, \quad f_1 = f', \quad f_{k+2} = -\operatorname{prem}(f_k, f_{k+1}).$$
+</p>
+
+<p>
+All operations — differentiation, pseudo-remainder, evaluation, sign computation — are exact over $\mathbb{Q}$. This yields a decision procedure: to isolate the $n$ real roots of $p_H$, start with a bounding interval $[-B, B]$ (where $B$ is any Cauchy bound on the roots), verify via Sturm's theorem that all $n$ roots lie within, then recursively bisect until each sub-interval contains exactly one root. Each bisection step halves the interval width, so after $k$ steps each root is localized to an interval of width $2B / 2^k$.
+</p>
+
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Formalization: <code>RatHermitian.computableEigenvalues</code></strong>
+
+<p><em>Statement.</em> For $H : \operatorname{RatHermitian}(n)$ with $n > 0$, construct a function
+$$\operatorname{computableEigenvalues}(H) : \operatorname{Fin} n \to \operatorname{ComputableReal}$$
+assigning to each index a computable real number representing an eigenvalue of $H$, with eigenvalues returned in non-decreasing order.</p>
+
+<p><em>Required infrastructure.</em></p>
+<ol>
+<li><strong>Symbolic determinant over $\mathbb{Q}[\lambda]$.</strong> Compute $\det(A - \lambda I)$ as an element of $\mathbb{Q}[\lambda]$, using Bareiss's algorithm or cofactor expansion. This produces a degree-$n$ polynomial with rational coefficients.</li>
+<li><strong>Sturm sequence computation.</strong> Implement the Sturm chain via iterated pseudo-remainder over $\mathbb{Q}[x]$. This requires polynomial arithmetic (addition, multiplication, pseudo-division) which exists in Mathlib but needs to be wired to the evaluation and sign-counting machinery.</li>
+<li><strong>Root isolation.</strong> Using Sturm's theorem, bisect $[-B, B]$ (where $B$ bounds all roots, e.g., $B = n \cdot \max_{ij} |A_{ij}|$) until each sub-interval contains exactly one root. Return isolating intervals $[a_k, b_k]$ with $b_k - a_k \leq 1/(m+1)$ for approximation index $m$.</li>
+<li><strong>Packaging as <code>ComputableReal</code>.</strong> For each isolated root, the midpoint sequence $((a_k + b_k)/2)_{k \in \mathbb{N}}$ is a Cauchy sequence of rationals converging to the root, with rate $|x_m - \lambda| \leq 1/(m+1)$. Package this as a <code>ComputableReal</code>.</li>
+</ol>
+
+<p><em>Estimated effort.</em> Approximately 300 lines: ~100 for polynomial manipulation and determinant computation, ~100 for the Sturm sequence and sign-variation counting, ~100 for the bisection loop and <code>ComputableReal</code> packaging.</p>
+
+<p><em>Known approaches.</em> Yap's <em>Fundamental Problems of Algorithmic Algebra</em> (2000), Chapter 6, gives a complete treatment of real root isolation via Sturm sequences. Alternative approaches include Descartes' rule of signs (Vincent–Akritas–Strzeboński algorithm) or continued fraction expansion, but Sturm's method is most directly formalizable since it requires only polynomial arithmetic and rational sign evaluation.</p>
+</div>
+
+<h2>4. Agreement of Computable and Classical Eigenvalues</h2>
+
+<p>
+Once computable eigenvalues are constructed, a critical coherence theorem must be established: the computable eigenvalues, when embedded into $\mathbb{R}$ via <code>ComputableReal.toReal</code>, agree with the noncomputable eigenvalues produced by Mathlib's spectral theorem.
+</p>
+
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Formalization: <code>RatHermitian.computableEigenvalues_agree</code></strong>
+
+<p><em>Statement.</em> For $H : \operatorname{RatHermitian}(n)$ with $n > 0$ and for all $i : \operatorname{Fin} n$,
+$$(\operatorname{computableEigenvalues}(H, \cdot)(i)).\operatorname{toReal} = H.\operatorname{isHermitian}.\operatorname{eigenvalues}(i).$$</p>
+
+<p><em>Proof sketch.</em> Both sides are roots of the same polynomial. The computable eigenvalues are constructed as the real roots of $p_H(\lambda) = \det(H.\text{entries} - \lambda I)$, isolated and sorted in non-decreasing order. Mathlib's <code>IsHermitian.eigenvalues</code> produces the eigenvalues of $H^{\mathbb{C}}$ via the spectral theorem (unitary diagonalization of Hermitian matrices), also sorted in non-decreasing order.</p>
+
+<p>The argument proceeds in two steps:</p>
+<ol>
+<li><strong>Same roots.</strong> The characteristic polynomial of $H^{\mathbb{C}}$ over $\mathbb{C}$ is $\det(H^{\mathbb{C}} - \lambda I) = \iota(p_H(\lambda))$, since the determinant commutes with the ring homomorphism $\iota : \mathbb{Q} \hookrightarrow \mathbb{C}$ (applied coefficient-wise). Thus $\lambda$ is a root of the computable construction if and only if it is an eigenvalue of $H^{\mathbb{C}}$.</li>
+<li><strong>Same ordering.</strong> Both constructions sort eigenvalues in non-decreasing order. Since the characteristic polynomial of a Hermitian matrix has exactly $n$ real roots (counted with multiplicity), and both constructions enumerate all $n$ roots in the same order, they must agree index-by-index.</li>
+</ol>
+
+<p><em>Difficulty.</em> This theorem depends on <code>computableEigenvalues</code> being resolved first. Given that construction, the proof itself is approximately 50 lines: the key lemma is that the determinant commutes with ring homomorphisms, which is available in Mathlib as <code>RingHom.map_det</code>.</p>
+</div>
+
+<h2>5. The Computable Spectral Gap</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Computable Spectral Gap).</span>
+For $H : \operatorname{RatHermitian}(n)$ with $n \geq 2$, the <em>computable spectral gap</em> is
+$$\Delta_H := \lambda_2 - \lambda_1 \in \operatorname{ComputableReal}$$
+where $\lambda_1 \leq \lambda_2 \leq \cdots \leq \lambda_n$ are the computable eigenvalues of $H$.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>RatHermitian.computableSpectralGap</code> — Proved).</span>
+The computable spectral gap is well-defined: given $H : \operatorname{RatHermitian}(n)$ and a proof $h : 2 \leq n$, the expression
+$$\operatorname{computableSpectralGap}(H, h) := \operatorname{computableEigenvalues}(H)\!\left(\langle 1, \cdot \rangle\right) - \operatorname{computableEigenvalues}(H)\!\left(\langle 0, \cdot \rangle\right)$$
+is a valid <code>ComputableReal</code>.
+</div>
+
+<div class="thm-proof">
+<p>
+This is definitional: subtraction of <code>ComputableReal</code> values is itself computable (given Cauchy sequences $(a_k)$ and $(b_k)$ with rates $r_a$ and $r_b$, the sequence $(a_k - b_k)$ is Cauchy with rate $r_a + r_b$). The indices $\langle 0, \cdot \rangle$ and $\langle 1, \cdot \rangle$ are valid elements of $\operatorname{Fin} n$ whenever $n \geq 2$, which is guaranteed by the hypothesis.
+</p>
+<p>
+<strong>Note on contagion.</strong> Although this definition is formally proved (no <code>sorry</code>), it inherits a dependency on the sorry'd <code>computableEigenvalues</code>. The definition is <em>correct</em> — if <code>computableEigenvalues</code> returns sorted eigenvalues, then this is the spectral gap — but it is not yet <em>fully certified</em> until the upstream sorry is resolved.
+</p>
+</div>
+
+<p>
+The spectral gap $\Delta_H \geq 0$ whenever the eigenvalues are sorted, with $\Delta_H = 0$ if and only if the ground state is degenerate. In the physics applications of PhysProof (SSH model, lattice gauge theory truncations), $\Delta_H > 0$ is precisely the condition asserting a mass gap or band gap in the finite-dimensional approximation.
+</p>
+
+<h2>6. Connection to the Gap Detector</h2>
+
+<p>
+The PhysProof library includes a Busy Beaver–based gap detector (<code>GapDetector.lean</code>) that operates on finite spectra: discrete multisets of natural numbers obtained by scaling and rounding continuous eigenvalues. The final theorem in this module connects the computable spectral gap to this detector.
+</p>
+
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Formalization: <code>RatHermitian.gapDetector_agrees</code></strong>
+
+<p><em>Statement.</em> If $H : \operatorname{RatHermitian}(n)$ has spectral gap $\Delta > 0$ and the discretization scale satisfies $s > 2/\Delta$, then the gap detector returns <code>true</code> on the discretized spectrum.</p>
+
+<p><em>Proof sketch.</em> The discretization maps each eigenvalue $\lambda_k$ to $\lfloor s \cdot \lambda_k \rceil \in \mathbb{N}$ (rounding to the nearest integer after scaling). If $\lambda_2 - \lambda_1 = \Delta$, then after scaling:
+$$s\lambda_2 - s\lambda_1 = s\Delta > 2.$$
+Since rounding introduces an error of at most $1/2$ per eigenvalue, the rounded values satisfy:
+$$\lfloor s\lambda_2 \rceil - \lfloor s\lambda_1 \rceil \geq s\Delta - 1 > 1.$$
+Thus the two smallest rounded values differ by at least $2$, which means they are not adjacent integers, and the gap detector (which checks for a gap of at least $2$ in the sorted discrete spectrum) returns <code>true</code>.</p>
+
+<p><em>Dependencies.</em> Requires both <code>computableEigenvalues</code> and <code>computableEigenvalues_agree</code> to be resolved, plus the discretization infrastructure connecting <code>ComputableReal</code> to <code>FiniteSpectrum</code>.</p>
+</div>
+
+<h2>7. Truncation Error and the Min-Max Principle</h2>
+
+<p>
+While not directly implemented in the current file, the module description references a <code>truncation_eigenvalue_bound</code> based on the Courant–Fischer min-max principle. This result is essential for connecting finite-dimensional computable spectral theory to infinite-dimensional physics.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Courant–Fischer Min-Max Principle).</span>
+Let $A$ be a Hermitian operator on a Hilbert space $\mathcal{H}$ with eigenvalues $\lambda_1 \leq \lambda_2 \leq \cdots$ (counted with multiplicity, when they exist). Then
+$$\lambda_k = \min_{\substack{V \subseteq \mathcal{H} \\ \dim V = k}} \max_{\substack{\psi \in V \\ \|\psi\| = 1}} \langle \psi, A\psi \rangle = \max_{\substack{W \subseteq \mathcal{H} \\ \dim W = k-1}} \min_{\substack{\psi \perp W \\ \|\psi\| = 1}} \langle \psi, A\psi \rangle.$$
+</div>
+
+<p>
+The min-max principle yields the following truncation bound: if $A_n$ is the $n \times n$ principal submatrix of a Hermitian operator $A$ (i.e., the compression to the first $n$ basis vectors), then
+$$\lambda_k(A_n) \geq \lambda_k(A) \quad \text{for all } k \leq n.$$
+This is the <em>interlacing inequality</em>, a consequence of the min-max characterization: the minimum over $k$-dimensional subspaces of a smaller space is at least as large as the minimum over all $k$-dimensional subspaces. For the spectral gap, this implies:
+$$\Delta(A_n) = \lambda_2(A_n) - \lambda_1(A_n) \quad \xrightarrow{n \to \infty} \quad \Delta(A)$$
+under suitable conditions on the convergence of $A_n \to A$ in the strong resolvent sense. Formalizing this convergence is part of the broader PhysProof roadmap connecting finite-dimensional computable spectral gaps to the infinite-dimensional mass gap.
+</p>
+
+<h2>8. Summary of Formalization Status</h2>
+
+<p>
+The module contains five principal declarations. Two are fully proved and three remain open:
+</p>
+
+<table style="border-collapse: collapse; width: 100%; margin: 1em 0;">
+<thead>
+<tr style="border-bottom: 2px solid #333;">
+<th style="text-align: left; padding: 6px;">Declaration</th>
+<th style="text-align: center; padding: 6px;">Kind</th>
+<th style="text-align: center; padding: 6px;">Status</th>
+<th style="text-align: center; padding: 6px;">Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px;"><code>isHermitian</code></td>
+<td style="text-align: center; padding: 6px;">theorem</td>
+<td style="text-align: center; padding: 6px;">proved</td>
+<td style="text-align: center; padding: 6px;">Easy</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px;"><code>computableEigenvalues</code></td>
+<td style="text-align: center; padding: 6px;">def</td>
+<td style="text-align: center; padding: 6px;">open</td>
+<td style="text-align: center; padding: 6px;">Hard</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px;"><code>computableEigenvalues_agree</code></td>
+<td style="text-align: center; padding: 6px;">theorem</td>
+<td style="text-align: center; padding: 6px;">open</td>
+<td style="text-align: center; padding: 6px;">Hard</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px;"><code>computableSpectralGap</code></td>
+<td style="text-align: center; padding: 6px;">def</td>
+<td style="text-align: center; padding: 6px;">proved</td>
+<td style="text-align: center; padding: 6px;">Medium</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px;"><code>gapDetector_agrees</code></td>
+<td style="text-align: center; padding: 6px;">theorem</td>
+<td style="text-align: center; padding: 6px;">open</td>
+<td style="text-align: center; padding: 6px;">Hard</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+The critical bottleneck is <code>computableEigenvalues</code>: it requires approximately 300 lines of polynomial root isolation infrastructure (Sturm sequences over $\mathbb{Q}[x]$, bisection with certified error bounds) that does not currently exist in Mathlib. Once this is resolved, the agreement theorem follows by standard arguments about ring homomorphisms and determinants, and the gap detector theorem follows by an elementary rounding analysis. The overall architecture is sound: the computable layer (operating in $\mathbb{Q}$ and <code>ComputableReal</code>) mirrors the noncomputable layer (operating in $\mathbb{R}$ and $\mathbb{C}$ via Mathlib's spectral theorem), and the agreement theorems certify that the mirror is faithful.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>C. K. Yap, <em>Fundamental Problems of Algorithmic Algebra</em>, Oxford University Press, 2000. Chapters 6–8: real root isolation, Sturm's theorem, and algebraic number computation.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conventions — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Conventions: Metric Signature, Index Types, and Tensor Calculus Foundations for Formalized Physics</h2>
+
+<p>
+Every sign in every equation of relativistic physics traces back to a single foundational choice: the signature of the Minkowski metric. Whether the Yang-Mills action carries the correct sign, whether the Hamiltonian is bounded below, whether the propagator has poles in the right half-plane — all of these depend on whether one writes $\eta = \operatorname{diag}(-1,+1,+1,+1)$ or $\eta = \operatorname{diag}(+1,-1,-1,-1)$. In a pen-and-paper calculation, a physicist can (and routinely does) silently switch conventions between sections of a paper, relying on experience to track the signs. In a formal verification library, this is catastrophic: a single inconsistent sign assumption renders the entire downstream development unsound, and unlike a misprint in a journal article, the type-checker will not forgive it.
+</p>
+
+<p>
+This module locks down the metric signature for the entire PhysProof library. We adopt the <em>mostly-plus</em> or <em>particle-physics</em> convention $\eta_{\mu\nu} = \operatorname{diag}(-1,+1,+1,+1)$, following Peskin and Schroeder [1] rather than the mostly-minus convention of Weinberg [2] or the notation-agnostic discussion in Misner, Thorne, and Wheeler [3]. The choice is not merely aesthetic. In the mostly-plus convention, the spatial part of the metric is positive-definite, so spatial inner products coincide with the ordinary Euclidean dot product. The Yang-Mills action takes the form
+$$S[A] = \frac{1}{4g^2}\int \operatorname{Tr}(F \wedge {*F}),$$
+where the Hodge dual ${*F}$ and the trace over the Lie algebra both carry metric-dependent signs. With $\eta = \operatorname{diag}(-1,+1,+1,+1)$, the magnetic energy density $\frac{1}{2}\mathbf{B}^2$ enters with a positive sign, ensuring that the Hamiltonian is bounded below — a necessary condition for the mass gap to be well-posed.
+</p>
+
+<p>
+Beyond the metric itself, this module formalizes the basic index machinery of relativistic tensor calculus: spacetime indices $\mu, \nu \in \{0,1,2,3\}$ as elements of $\operatorname{Fin} 4$, spatial indices $i, j \in \{1,2,3\}$ as elements of $\operatorname{Fin} 3$, the Lorentzian inner product, index-raising and index-lowering operations, and the four-dimensional Levi-Civita symbol $\varepsilon_{\mu\nu\rho\sigma}$. These are the atoms from which all of PhysProof's tensor expressions are built. The module is entirely sorry-free: every theorem carries a complete Lean proof, making it one of the foundational bedrock modules on which the rest of the formalization rests without any unresolved obligations.
+</p>
+
+<h2>1. Index Types and Spacetime Structure</h2>
+
+<p>
+The first step in any formalization of relativistic physics is to give a precise type to spacetime indices. In the physics literature, one writes $\mu, \nu = 0, 1, 2, 3$ with the implicit understanding that $0$ labels the time direction and $1, 2, 3$ label spatial directions. We make this explicit.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Spacetime Index).</span>
+A <em>spacetime index</em> is an element of $\operatorname{Fin} 4 = \{0, 1, 2, 3\}$. We adopt the convention that $0$ is the time component and $1, 2, 3$ are spatial components.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Spatial Index).</span>
+A <em>spatial index</em> is an element of $\operatorname{Fin} 3 = \{0, 1, 2\}$. It embeds into $\operatorname{Fin} 4$ via the successor map $i \mapsto i + 1$, so that spatial index $0$ corresponds to spacetime index $1$, and so on.
+</div>
+
+<p>
+The use of $\operatorname{Fin} n$ rather than an arbitrary finite type is deliberate: it provides decidable equality, linear ordering, and — critically for the proofs below — the <code>fin_cases</code> tactic, which allows the proof assistant to verify identities by exhaustive case analysis over all index values.
+</p>
+
+<h2>2. The Minkowski Metric</h2>
+
+<p>
+The central object of this module is the Minkowski metric tensor, formalized as a $4 \times 4$ real matrix.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Minkowski Metric).</span>
+The <em>Minkowski metric</em> is the diagonal matrix
+$$\eta_{\mu\nu} = \operatorname{diag}(-1, +1, +1, +1),$$
+that is, $\eta_{\mu\nu} = \delta_{\mu\nu} \cdot s_\mu$ where $s_0 = -1$ and $s_i = +1$ for $i = 1, 2, 3$. In Lean, this is defined as
+$$\eta = \operatorname{Matrix.diagonal}\!\left(\lambda\, i \Rightarrow \begin{cases} -1 & \text{if } i = 0 \\ +1 & \text{otherwise} \end{cases}\right).$$
+</div>
+
+<p>
+This is a non-degenerate symmetric bilinear form on $\mathbb{R}^4$ of Lorentzian signature $(1,3)$. It is emphatically <em>not</em> an inner product in the sense of Mathlib's <code>InnerProductSpace</code> class, because it is not positive-definite: the time-time component is negative. This distinction is important throughout PhysProof — wherever Mathlib provides theorems about inner product spaces, they apply only to the spatial components or to Euclidean subspaces, not to full Minkowski space.
+</p>
+
+<p>
+The three fundamental properties of $\eta$ are established as complete, sorry-free theorems.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Symmetry of the Minkowski Metric).</span>
+For all spacetime indices $\mu, \nu \in \operatorname{Fin} 4$,
+$$\eta_{\mu\nu} = \eta_{\nu\mu}.$$
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em> Since $\eta$ is defined as $\operatorname{Matrix.diagonal}(s)$ for a function $s : \operatorname{Fin} 4 \to \mathbb{R}$, we have $\eta_{\mu\nu} = 0$ whenever $\mu \neq \nu$ and $\eta_{\mu\mu} = s_\mu$. Both of these are manifestly symmetric. In Lean, the proof proceeds by unfolding the diagonal matrix definition and splitting on the equality cases: if $\mu = \nu$, both sides equal $s_\mu$; if $\mu \neq \nu$, both sides equal $0$.
+<span class="qed-symbol">∎</span>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Signature of the Minkowski Metric).</span>
+The diagonal entries of $\eta$ satisfy:
+$$\eta_{00} = -1, \qquad \eta_{ii} = +1 \quad \text{for all } i \in \operatorname{Fin} 3,$$
+where $i$ is embedded into $\operatorname{Fin} 4$ via the successor map. In other words, $\eta$ has signature $(1,3)$: one negative eigenvalue (time) and three positive eigenvalues (space).
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em> By direct computation. The time component: $\eta_{00} = s_0 = -1$ by definition. For each spatial index $i \in \operatorname{Fin} 3$, the embedded index $i.\operatorname{succ} \in \operatorname{Fin} 4$ satisfies $i.\operatorname{succ} \neq 0$ (since successor values are at least $1$), so $\eta_{i.\operatorname{succ},\, i.\operatorname{succ}} = s_{i.\operatorname{succ}} = +1$. In Lean, the spatial case is handled by <code>simp</code> after introducing the index variable.
+<span class="qed-symbol">∎</span>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Involutory Property).</span>
+The Minkowski metric is its own inverse:
+$$\eta^{\mu\rho}\,\eta_{\rho\nu} = \delta^\mu{}_\nu, \qquad \text{i.e.,} \quad \eta \cdot \eta = \mathbf{1}.$$
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em> We verify that the matrix product $(\eta \cdot \eta)_{\mu\nu} = \sum_{\rho=0}^{3} \eta_{\mu\rho}\,\eta_{\rho\nu}$ equals $\delta_{\mu\nu}$ for each of the $4 \times 4 = 16$ pairs $(\mu, \nu) \in \operatorname{Fin} 4 \times \operatorname{Fin} 4$.
+
+Since $\eta$ is diagonal, the sum collapses to a single term:
+$$(\eta \cdot \eta)_{\mu\nu} = \eta_{\mu\mu}\,\eta_{\mu\nu} = s_\mu \cdot \delta_{\mu\nu} \cdot s_\nu.$$
+When $\mu = \nu$, this gives $s_\mu^2 = (\pm 1)^2 = 1 = \delta_{\mu\mu}$. When $\mu \neq \nu$, the off-diagonal entry of $\eta$ vanishes, giving $0 = \delta_{\mu\nu}$.
+
+In Lean, the proof uses <code>ext i j</code> to reduce to individual matrix entries, then <code>fin_cases i; fin_cases j</code> to enumerate all 16 cases, each of which is discharged by <code>simp</code>. This brute-force approach is entirely appropriate for a $4 \times 4$ matrix and yields a proof that is both machine-checkable and completely transparent.
+<span class="qed-symbol">∎</span>
+</div>
+
+<p>
+The involutory property $\eta^2 = \mathbf{1}$ is the formal statement that the Minkowski metric is its own inverse, which is physically essential: it guarantees that raising and then lowering a spacetime index (or vice versa) is the identity operation. Without this, expressions like $x^\mu = \eta^{\mu\nu} x_\nu$ and $x_\mu = \eta_{\mu\nu} x^\nu$ would not be mutually inverse, and the entire apparatus of index gymnastics would be inconsistent.
+</p>
+
+<h2>3. The Lorentzian Inner Product and Index Operations</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Lorentzian Inner Product).</span>
+The <em>Lorentzian inner product</em> of two vectors $x, y \in \mathbb{R}^4$ is
+$$\langle x, y \rangle_L \;=\; x^\mu \,\eta_{\mu\nu}\, y^\nu \;=\; -x_0 y_0 + x_1 y_1 + x_2 y_2 + x_3 y_3,$$
+defined in Lean as $\langle x, y \rangle_L = (\eta \cdot x) \cdot y$, where the first product is matrix-vector multiplication and the second is the standard dot product on $\mathbb{R}^4$.
+</div>
+
+<p>
+Note the precise implementation: <code>lorentzInner x y = dotProduct (minkowskiMetric.mulVec x) y</code>. The matrix-vector product $\eta \cdot x$ lowers the index of $x$, producing $x_\mu = \eta_{\mu\nu} x^\nu$, and the subsequent dot product contracts this with $y^\mu$, yielding $x_\mu y^\mu = \eta_{\mu\nu} x^\nu y^\mu$. By the symmetry of $\eta$, this equals $\eta_{\mu\nu} x^\mu y^\nu$ as expected.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Index Raising and Lowering).</span>
+For a covariant vector $T_\mu \in \mathbb{R}^4$:
+<ul>
+<li><em>Raising:</em> $T^\mu = \eta^{\mu\nu} T_\nu$, implemented as <code>raiseIndex T = minkowskiMetric.mulVec T</code>.</li>
+<li><em>Lowering:</em> $T_\mu = \eta_{\mu\nu} T^\nu$, implemented as <code>lowerIndex T = minkowskiMetric.mulVec T</code>.</li>
+</ul>
+Since $\eta^{\mu\nu} = \eta_{\mu\nu}$ (the inverse of a diagonal matrix of $\pm 1$'s is itself), both operations are implemented by the same matrix multiplication. The involutory property $\eta^2 = \mathbf{1}$ guarantees that $\operatorname{raiseIndex} \circ \operatorname{lowerIndex} = \operatorname{id}$ and $\operatorname{lowerIndex} \circ \operatorname{raiseIndex} = \operatorname{id}$.
+</div>
+
+<p>
+The fact that raising and lowering use the <em>same</em> matrix is a special property of the Minkowski metric (and more generally, of any metric whose matrix squares to the identity). In a curved spacetime, $g^{\mu\nu} \neq g_{\mu\nu}$ in general, and the inverse metric must be computed separately. The formalization correctly captures this simplification for flat Minkowski space while leaving room for generalization.
+</p>
+
+<h2>4. The Levi-Civita Symbol</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Four-Dimensional Levi-Civita Symbol).</span>
+The <em>Levi-Civita symbol</em> $\varepsilon_{\mu\nu\rho\sigma}$ in four dimensions is defined by
+$$\varepsilon_{\mu\nu\rho\sigma} = \det\begin{pmatrix} \delta_{\mu,0} & \delta_{\mu,1} & \delta_{\mu,2} & \delta_{\mu,3} \\ \delta_{\nu,0} & \delta_{\nu,1} & \delta_{\nu,2} & \delta_{\nu,3} \\ \delta_{\rho,0} & \delta_{\rho,1} & \delta_{\rho,2} & \delta_{\rho,3} \\ \delta_{\sigma,0} & \delta_{\sigma,1} & \delta_{\sigma,2} & \delta_{\sigma,3} \end{pmatrix},$$
+where $\delta_{a,b}$ is the Kronecker delta. Equivalently, the matrix has the standard basis vectors $e_\mu, e_\nu, e_\rho, e_\sigma$ as its rows, and its determinant gives $+1$ for even permutations of $(0,1,2,3)$, $-1$ for odd permutations, and $0$ whenever any two indices coincide.
+</div>
+
+<p>
+The determinant-based definition is elegant because it automatically encodes total antisymmetry: swapping any two rows of a matrix negates the determinant, and a matrix with two equal rows has determinant zero. This avoids the need to define the Levi-Civita symbol via an explicit sign function on permutations (though the two approaches are equivalent).
+</p>
+
+<p>
+The Levi-Civita symbol is the essential ingredient for defining the Hodge dual of a two-form. In Yang-Mills theory, the field strength $F_{\mu\nu}$ is a Lie-algebra-valued two-form, and its Hodge dual is
+$$({*F})^{\mu\nu} = \frac{1}{2}\varepsilon^{\mu\nu\rho\sigma} F_{\rho\sigma}.$$
+The Yang-Mills action $S[A] = \frac{1}{4g^2}\int \operatorname{Tr}(F \wedge {*F})$ can then be written as
+$$S[A] = \frac{1}{4g^2}\int d^4x \;\frac{1}{2}\varepsilon^{\mu\nu\rho\sigma}\operatorname{Tr}(F_{\mu\nu} F_{\rho\sigma}),$$
+making the Levi-Civita symbol indispensable for the formalization of gauge theory.
+</p>
+
+<h2>5. Inner Product Conventions and the Physics-Mathematics Interface</h2>
+
+<p>
+A subtlety that pervades the entire PhysProof library is the mismatch between the mathematician's and the physicist's convention for inner products on complex Hilbert spaces. Mathlib's <code>inner</code> is conjugate-linear in the <em>first</em> argument and linear in the <em>second</em>:
+$$\langle \alpha \phi, \psi \rangle_{\text{Mathlib}} = \bar{\alpha}\,\langle \phi, \psi \rangle_{\text{Mathlib}}.$$
+Dirac's bra-ket notation $\langle \phi | \psi \rangle$, as used by physicists, is also linear in $|\psi\rangle$ (the second slot), so the <em>linearity structure agrees</em>. The conventions are identical:
+$$\langle \phi, \psi \rangle_{\text{Mathlib}} = \langle \phi | \psi \rangle_{\text{Dirac}}.$$
+This fortunate alignment means that no conjugation or reordering is needed when translating between PhysProof's formal statements and standard physics notation. The module records this correspondence explicitly in documentation comments, ensuring that contributors do not introduce inadvertent sign or conjugation errors.
+</p>
+
+<p>
+The module also documents the convention on units: unless operating within a <code>NaturalUnits</code> section, all formulas retain explicit factors of $\hbar$ and $c$. This is essential for dimensional analysis and for ensuring that the formalization correctly tracks physical dimensions even when they are not enforced at the type level.
+</p>
+
+<h2>6. Connection to the Yang-Mills Problem</h2>
+
+<p>
+The conventions established in this module propagate into every subsequent layer of the PhysProof library. To appreciate their importance, consider how the metric signature affects the Yang-Mills Hamiltonian. In the mostly-plus convention, the Yang-Mills Lagrangian density is
+$$\mathcal{L} = -\frac{1}{4g^2}\operatorname{Tr}(F_{\mu\nu} F^{\mu\nu}) = -\frac{1}{4g^2}\operatorname{Tr}(F_{\mu\nu}\,\eta^{\mu\alpha}\eta^{\nu\beta}\,F_{\alpha\beta}).$$
+Expanding in terms of electric and magnetic components $E_i = F_{0i}$ and $B_i = \frac{1}{2}\varepsilon_{ijk}F_{jk}$, and using $\eta^{00} = -1$, $\eta^{ij} = \delta^{ij}$, one obtains
+$$\mathcal{L} = \frac{1}{2g^2}\operatorname{Tr}(\mathbf{E}^2 - \mathbf{B}^2).$$
+The corresponding Hamiltonian density is
+$$\mathcal{H} = \frac{1}{2g^2}\operatorname{Tr}(\mathbf{E}^2 + \mathbf{B}^2) \geq 0,$$
+which is manifestly non-negative. This positivity is a <em>prerequisite</em> for the mass gap: one cannot have a spectral gap above a ground state energy that might be $-\infty$. Had we chosen the wrong sign convention, the magnetic energy would enter with a minus sign, the Hamiltonian would be unbounded below, and the mass gap problem would be ill-posed.
+</p>
+
+<p>
+The Levi-Civita symbol enters through the definition of the magnetic field $B_i = \frac{1}{2}\varepsilon_{ijk}F_{jk}$ and through the Hodge dual that appears in the topological $\theta$-term $\frac{\theta}{8\pi^2}\int \operatorname{Tr}(F \wedge F)$. Both expressions require a fixed orientation of spacetime, which is provided by the choice $\varepsilon_{0123} = +1$.
+</p>
+
+<h2>7. Summary of Formalization Status</h2>
+
+<p>
+This module contains no <code>sorry</code> declarations. All definitions are complete and all three theorems — symmetry of the metric, the $(1,3)$ signature pattern, and the involutory property $\eta^2 = \mathbf{1}$ — carry full Lean proofs verified by the Lean 4 type-checker. The proof techniques are straightforward: unfolding of diagonal matrix definitions, case splitting via <code>fin_cases</code> over the finite index types, and simplification by <code>simp</code>. While these proofs are elementary, their formalization eliminates an entire class of potential errors (sign mistakes in the metric) that has historically plagued physics calculations.
+</p>
+
+<p>
+The module serves as the foundation layer for all subsequent PhysProof developments. Every module that manipulates spacetime tensors — from the formalization of Lorentz transformations, through the definition of gauge connections and curvature, to the construction of the Yang-Mills Hamiltonian — imports these conventions and inherits the guarantee that the metric signature is consistent throughout.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>M. E. Peskin and D. V. Schroeder, <em>An Introduction to Quantum Field Theory</em>, Westview Press, 1995. Appendix: Conventions and Feynman Rules. <a href="https://doi.org/10.1201/9780429503559">doi:10.1201/9780429503559</a>.</li>
+<li>S. Weinberg, <em>The Quantum Theory of Fields, Vol. I: Foundations</em>, Cambridge University Press, 1995. Chapter 2: Relativistic Quantum Mechanics. <a href="https://doi.org/10.1017/CBO9781139644167">doi:10.1017/CBO9781139644167</a>.</li>
+<li>C. W. Misner, K. S. Thorne, and J. A. Wheeler, <em>Gravitation</em>, W. H. Freeman, 1973. Section 2.4: Metric tensor and signature conventions.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

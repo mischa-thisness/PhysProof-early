@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Representations — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Representations of Lie Groups and Lie Algebras</h2>
+<h2 style="font-size:1.1em; font-weight:normal; margin-top:-0.5em; color:#555;">PhysProof Module: <code>Algebra.LieGroup.Representations</code></h2>
+
+<p>
+The physical world is built from symmetries, and representation theory is the mathematical language that tells us <em>how</em> those symmetries act. When a physicist writes down a quark field $\psi^a(x)$ carrying a color index $a \in \{1,2,3\}$, the superscript is not mere bookkeeping: it declares that $\psi$ transforms in the <strong>fundamental representation</strong> of $\mathrm{SU}(3)$, meaning that under a gauge transformation $g(x) \in \mathrm{SU}(3)$, the field rotates as $\psi \mapsto g \cdot \psi$. The gluon field $A_\mu^a$, which mediates the strong force, carries an index $a \in \{1,\dots,8\}$ because it transforms in the <strong>adjoint representation</strong> of $\mathrm{SU}(3)$, a space of dimension $\dim \mathfrak{su}(3) = 8$. The entire Yang–Mills action functional
+$$
+S_{\mathrm{YM}}[A] = -\frac{1}{2g^2}\int_M \operatorname{Tr}(F \wedge {*F})
+$$
+depends on representation theory in an essential way: the trace $\operatorname{Tr}$ is the Killing form on the Lie algebra, which Schur's lemma guarantees is the <em>unique</em> (up to scale) $\operatorname{Ad}$-invariant bilinear form on a simple Lie algebra. Without this uniqueness, the gauge-invariant inner product $\|F\|^2$ would be ambiguous, and the classical Yang–Mills equations would not be well-defined.
+</p>
+
+<p>
+This module formalizes the core of finite-dimensional representation theory in Lean 4, building toward the structures needed for the Yang–Mills existence and mass gap problem. Starting from the definition of a Lie group representation as a group homomorphism $\rho : G \to \mathrm{GL}(V)$ and a Lie algebra representation as a bracket-preserving linear map $\rho : \mathfrak{g} \to \mathfrak{gl}(V)$, we prove both forms of Schur's lemma, establish irreducibility of the fundamental representation of $\mathrm{SU}(n)$ on $\mathbb{C}^n$ via a constructive argument, verify that the adjoint representation of $\mathrm{SU}(3)$ has the expected dimension 8, and develop basic character theory. Of fourteen declarations involving <code>sorry</code>, twelve are fully proved; the two remaining open problems — highest-weight classification and integrable character orthogonality — are documented below with their precise obstructions.
+</p>
+
+<h2>1. Basic Definitions</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Lie Group Representation).</span>
+Let $G$ be a Lie group and $V$ a finite-dimensional complex vector space. A <strong>representation</strong> of $G$ on $V$ is a smooth group homomorphism
+$$
+\rho : G \to \mathrm{GL}(V),
+$$
+i.e., a map satisfying $\rho(gh) = \rho(g)\rho(h)$ and $\rho(1_G) = \operatorname{id}_V$, which is additionally smooth as a map between manifolds.
+</div>
+
+<p>
+In the Lean formalization, the structure <code>LieGroupRep G V</code> packages a monoid homomorphism $\rho : G \to_* (V \to_{\ell[\mathbb{C}]} V)$ together with a smoothness field. The smoothness condition is currently a <code>True</code> placeholder — an acknowledged audit item — since upgrading it to the genuine condition $\rho \in C^\infty(G, \mathrm{GL}(V))$ requires the Mathlib smooth manifold infrastructure (<code>ContMDiff</code>) applied to the representation target. This placeholder does not affect any of the algebraic theorems proved in this module, all of which depend only on the group homomorphism property.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Lie Algebra Representation).</span>
+Let $\mathfrak{g}$ be a real Lie algebra and $V$ a real vector space. A <strong>representation</strong> of $\mathfrak{g}$ on $V$ is a linear map $\rho : \mathfrak{g} \to \mathfrak{gl}(V)$ satisfying the bracket compatibility condition:
+$$
+\rho(\![X, Y]\!) = \rho(X) \circ \rho(Y) - \rho(Y) \circ \rho(X) \quad \text{for all } X, Y \in \mathfrak{g}.
+$$
+</div>
+
+<p>
+The right-hand side is the commutator bracket on $\mathfrak{gl}(V)$, so bracket compatibility says precisely that $\rho$ is a Lie algebra homomorphism. The structure <code>LieAlgRep 𝔤 V</code> encodes the linear map $\rho$ together with the field <code>bracket_compat</code> certifying this identity.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Irreducibility).</span>
+A representation $(\rho, V)$ of $G$ is <strong>irreducible</strong> if $V \neq 0$ and $V$ has no proper $G$-invariant subspaces: whenever $W \subseteq V$ satisfies $\rho(g)(W) \subseteq W$ for all $g \in G$, then $W = \{0\}$ or $W = V$.
+</div>
+
+<p>
+Irreducible representations are the atoms of representation theory. By Maschke's theorem, every finite-dimensional representation of a compact group decomposes as a direct sum of irreducible representations, so classifying the irreducible ones is the central problem. In physics, irreducible representations correspond to particle multiplets — the quark color triplet, the gluon octet, the electroweak doublet.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Trivial Representation).</span>
+The <strong>trivial representation</strong> of $G$ on $V$ is defined by $\rho(g) = \operatorname{id}_V$ for all $g \in G$. This is the unique one-dimensional representation sending every element to $1 \in \mathbb{C}^*$.
+</div>
+
+<p>
+Physically, fields transforming in the trivial representation are gauge singlets — invariant under the symmetry group. In the Standard Model, right-handed neutrinos (if they exist) are singlets under $\mathrm{SU}(3)_C \times \mathrm{SU}(2)_L$.
+</p>
+
+<h2>2. The Adjoint Representation</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Adjoint Representation).</span>
+Let $G$ be a Lie group with Lie algebra $\mathfrak{g}$. The <strong>adjoint representation</strong> is the homomorphism
+$$
+\operatorname{Ad} : G \to \mathrm{GL}(\mathfrak{g}), \quad \operatorname{Ad}(g)(X) = gXg^{-1},
+$$
+where the right-hand side denotes conjugation in the Lie algebra, obtained by differentiating the conjugation map $C_g : h \mapsto ghg^{-1}$ at the identity.
+</div>
+
+<p>
+In the formalization, <code>adjointRep G</code> constructs a <code>LieGroupRep G (LieAlgebraOf G)</code> where the type <code>LieAlgebraOf G</code> serves as a proxy for $\mathfrak{g}$. The representation map sends $g$ to the linear endomorphism $\operatorname{Ad}(g)$ acting on $\mathfrak{g}$. The adjoint representation is the representation in which gauge bosons live: for $\mathrm{SU}(3)$, the adjoint is $8$-dimensional, corresponding to the eight gluons; for $\mathrm{SU}(2)$, it is $3$-dimensional, corresponding to the $W^+, W^-, Z^0$ bosons (before symmetry breaking).
+</p>
+
+<p>
+The infinitesimal version of the adjoint representation is the <strong>adjoint action</strong> of the Lie algebra on itself:
+$$
+\operatorname{ad} : \mathfrak{g} \to \mathfrak{gl}(\mathfrak{g}), \quad \operatorname{ad}(X)(Y) = [X, Y].
+$$
+The Killing form $B(X, Y) = \operatorname{Tr}(\operatorname{ad}(X) \circ \operatorname{ad}(Y))$ is defined using $\operatorname{ad}$ and provides the gauge-invariant inner product on $\mathfrak{g}$ that enters the Yang–Mills action.
+</p>
+
+<h2>3. The Fundamental Representation of $\mathrm{SU}(n)$</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Fundamental Representation).</span>
+The <strong>fundamental representation</strong> of $\mathrm{SU}(n)$ is the natural action on $\mathbb{C}^n$ by matrix multiplication:
+$$
+\rho_{\text{fund}} : \mathrm{SU}(n) \to \mathrm{GL}(\mathbb{C}^n), \quad \rho_{\text{fund}}(g)(v) = gv.
+$$
+</div>
+
+<p>
+In the Lean source, <code>fundamentalRepSU n</code> constructs this representation using the embedding of $\mathrm{SU}(n)$ into $\mathrm{GL}(n, \mathbb{C})$ via <code>SUMatrix.toGL</code>. The key construction helper is <code>mkRotationSU</code>, which builds explicit $90°$-rotation matrices in the $(j,k)$-plane of $\mathbb{C}^n$: these map $e_j \mapsto -e_k$ and $e_k \mapsto e_j$ while fixing all other basis vectors, and are verified to lie in $\mathrm{SU}(n)$.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Irreducibility of the Fundamental Representation).</span>
+For $n \geq 1$, the fundamental representation of $\mathrm{SU}(n)$ on $\mathbb{C}^n$ is irreducible.
+</div>
+
+<div class="thm-proof">
+<p>
+The proof, formalized as <code>fundamentalRepSU_irreducible</code> (~180 lines), proceeds constructively. Let $W \subseteq \mathbb{C}^n$ be a nonzero $\mathrm{SU}(n)$-invariant subspace and let $v \in W \setminus \{0\}$.
+</p>
+<p>
+<strong>Step 1: Isolating a basis component.</strong> Since $v \neq 0$, there exists an index $i$ with $v_i \neq 0$. Apply diagonal matrices from $\mathrm{SU}(n)$ with entries in $\{+1, -1, +i, -i\}$ to $v$. Specifically, the diagonal matrix $D$ with $D_{ii} = -1$ and $D_{jj} = -1$ for some $j \neq i$ (and $+1$ elsewhere) lies in $\mathrm{SU}(n)$ and sends $v$ to a vector $v'$ differing from $v$ in exactly the $i$-th and $j$-th components. By taking appropriate linear combinations of $v$ and its images under such diagonal matrices, we can isolate $v_i \cdot e_i \in W$ (up to contributions from a single other component), and then further operations eliminate the remaining contamination. The invariance of $W$ under these operations, together with $v_i \neq 0$, yields $e_i \in W$.
+</p>
+<p>
+<strong>Step 2: Sweeping out the full basis.</strong> Having obtained $e_i \in W$ for some $i$, we apply the rotation matrices $R_{i,k} \in \mathrm{SU}(n)$ constructed by <code>mkRotationSU</code>, which map $e_i \mapsto -e_k$ for each $k \neq i$. Since $W$ is invariant, $R_{i,k}(e_i) = -e_k \in W$, hence $e_k \in W$ for all $k$. Therefore $W$ contains every standard basis vector, so $W = \mathbb{C}^n$.
+</p>
+</div>
+
+<p>
+This argument is a concrete algebraic rendition of the geometric fact that $\mathrm{SU}(n)$ acts transitively on the unit sphere $S^{2n-1} \subset \mathbb{C}^n$. Transitivity on the sphere implies that any nonzero invariant subspace must contain a vector in every direction, hence must be all of $\mathbb{C}^n$. The formalized proof avoids invoking transitivity directly and instead explicitly constructs the group elements needed.
+</p>
+
+<h2>4. Schur's Lemma</h2>
+
+<p>
+Schur's lemma is the most important structural result in representation theory. It governs the morphisms between irreducible representations and, through its corollary for endomorphisms over $\mathbb{C}$, explains why Casimir operators act as scalars on irreducible representations — the basis for labeling particle multiplets by quantum numbers such as total spin $j(j+1)$.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Schur's Lemma, Basic Form).</span>
+Let $(\rho_1, V_1)$ and $(\rho_2, V_2)$ be irreducible representations of a group $G$, and let $f : V_1 \to V_2$ be a $G$-equivariant linear map (intertwiner), i.e., $f \circ \rho_1(g) = \rho_2(g) \circ f$ for all $g \in G$. Then either $f = 0$ or $f$ is a linear isomorphism.
+</div>
+
+<div class="thm-proof">
+<p>
+Consider $\ker f \subseteq V_1$. For any $v \in \ker f$ and $g \in G$,
+$$
+f(\rho_1(g)(v)) = \rho_2(g)(f(v)) = \rho_2(g)(0) = 0,
+$$
+so $\rho_1(g)(v) \in \ker f$. Hence $\ker f$ is a $G$-invariant subspace of $V_1$. Since $V_1$ is irreducible, $\ker f = \{0\}$ or $\ker f = V_1$.
+</p>
+<p>
+Similarly, $\operatorname{im} f \subseteq V_2$ is $G$-invariant: for any $f(v) \in \operatorname{im} f$ and $g \in G$,
+$$
+\rho_2(g)(f(v)) = f(\rho_1(g)(v)) \in \operatorname{im} f.
+$$
+Since $V_2$ is irreducible, $\operatorname{im} f = \{0\}$ or $\operatorname{im} f = V_2$.
+</p>
+<p>
+If $\ker f = V_1$, then $f = 0$. Otherwise $\ker f = \{0\}$ (so $f$ is injective) and $\operatorname{im} f \neq \{0\}$ (since $f \neq 0$), hence $\operatorname{im} f = V_2$ (so $f$ is surjective). Thus $f$ is a bijection, and being a bijective linear map, it is an isomorphism.
+</p>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Schur's Lemma, Endomorphism Form).</span>
+Let $(\rho, V)$ be a finite-dimensional irreducible representation of $G$ over $\mathbb{C}$, and let $f : V \to V$ be a $G$-equivariant endomorphism. Then $f = \lambda \cdot \operatorname{id}_V$ for some $\lambda \in \mathbb{C}$.
+</div>
+
+<div class="thm-proof">
+<p>
+Since $\mathbb{C}$ is algebraically closed and $V$ is finite-dimensional, $f$ has an eigenvalue $\lambda \in \mathbb{C}$. Consider $f - \lambda \cdot \operatorname{id}_V$. This map is $G$-equivariant:
+$$
+(f - \lambda \cdot \operatorname{id})\rho(g) = f\rho(g) - \lambda\rho(g) = \rho(g)f - \rho(g)\lambda \cdot \operatorname{id} = \rho(g)(f - \lambda \cdot \operatorname{id}).
+$$
+By the basic form of Schur's lemma, $f - \lambda \cdot \operatorname{id}$ is either zero or an isomorphism. But $\lambda$ is an eigenvalue, so $\ker(f - \lambda \cdot \operatorname{id}) \neq \{0\}$, which means $f - \lambda \cdot \operatorname{id}$ cannot be an isomorphism. Therefore $f - \lambda \cdot \operatorname{id} = 0$, i.e., $f = \lambda \cdot \operatorname{id}_V$.
+</p>
+</div>
+
+<p>
+In the Lean formalization, <code>schurs_lemma</code> and <code>schurs_lemma_endo</code> are proved following exactly this argument. The key technical ingredients are: (i) the $G$-invariance of $\ker f$ and $\operatorname{im} f$, which the proof establishes by unwinding the equivariance condition; (ii) for the endomorphism form, the existence of an eigenvalue over $\mathbb{C}$, supplied by Mathlib's <code>Module.End.exists_eigenvalue</code> for finite-dimensional complex vector spaces.
+</p>
+
+<p>
+<strong>Physical significance.</strong> The endomorphism form of Schur's lemma implies that any operator commuting with all $\rho(g)$ must be a scalar multiple of the identity. Applied to the Killing form: if $\mathfrak{g}$ is simple, then the adjoint representation is irreducible, and any $\operatorname{Ad}$-invariant symmetric bilinear form on $\mathfrak{g}$ must be proportional to the Killing form. This is why the Yang–Mills action $\operatorname{Tr}(F \wedge {*F})$ is essentially unique for a simple gauge group.
+</p>
+
+<h2>5. Characters and Class Functions</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Character).</span>
+The <strong>character</strong> of a finite-dimensional representation $(\rho, V)$ is the function
+$$
+\chi_\rho : G \to \mathbb{C}, \quad \chi_\rho(g) = \operatorname{Tr}(\rho(g)).
+$$
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Characters are Class Functions).</span>
+For any representation $(\rho, V)$ and any $g, h \in G$,
+$$
+\chi_\rho(hgh^{-1}) = \chi_\rho(g).
+$$
+</div>
+
+<div class="thm-proof">
+<p>
+By the cyclic property of the trace,
+$$
+\chi_\rho(hgh^{-1}) = \operatorname{Tr}(\rho(hgh^{-1})) = \operatorname{Tr}(\rho(h)\rho(g)\rho(h)^{-1}) = \operatorname{Tr}(\rho(g)) = \chi_\rho(g).
+$$
+The middle equality uses $\operatorname{Tr}(ABA^{-1}) = \operatorname{Tr}(B)$, which follows from $\operatorname{Tr}(AB) = \operatorname{Tr}(BA)$.
+</p>
+</div>
+
+<p>
+In the formalization, <code>character_conj_class</code> is proved by converting the group multiplication to composition and applying Mathlib's <code>trace_comp_comm'</code>. The proof is rated trivial in difficulty, though the Lean proof required a <code>show</code>/<code>change</code> tactic to convert between the multiplicative notation $\rho(h) * \rho(g) * \rho(h)^{-1}$ and the compositional notation $\rho(h) \circ \rho(g) \circ \rho(h)^{-1}$ that the trace lemma expects.
+</p>
+
+<p>
+Characters encode a remarkable amount of information. For compact groups, a representation is determined (up to isomorphism) by its character. Two representations are isomorphic if and only if their characters agree, and a representation is irreducible if and only if $\langle \chi, \chi \rangle = 1$ under the $L^2$ inner product with respect to Haar measure.
+</p>
+
+<h2>6. Physical Instantiations</h2>
+
+<p>
+The module instantiates the abstract framework for the two representations most relevant to quantum chromodynamics:
+</p>
+
+<p>
+<strong>Quark color representation.</strong> The fundamental representation of $\mathrm{SU}(3)$ on $\mathbb{C}^3$ describes how quarks transform under color $\mathrm{SU}(3)$. A quark field $\psi^a$ with $a \in \{1,2,3\}$ (conventionally labeled red, green, blue) transforms as $\psi \mapsto g\psi$ for $g \in \mathrm{SU}(3)$. The irreducibility theorem (<code>fundamentalRepSU_irreducible</code>) confirms that this representation cannot be decomposed further — there is no "sub-color" quantum number.
+</p>
+
+<p>
+<strong>Gluon representation.</strong> The adjoint representation of $\mathrm{SU}(3)$ acts on the Lie algebra $\mathfrak{su}(3)$. The formalization verifies:
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Gluon Representation Dimension).</span>
+The adjoint representation of $\mathrm{SU}(3)$ has dimension $8$.
+</div>
+
+<div class="thm-proof">
+<p>
+The Lie algebra $\mathfrak{su}(3)$ consists of $3 \times 3$ traceless skew-Hermitian matrices. A general element has the form $iH$ where $H$ is traceless Hermitian. A $3 \times 3$ Hermitian matrix has $9$ real parameters (3 diagonal reals and 3 complex upper-triangular entries), and the tracelessness condition removes one, giving $\dim_{\mathbb{R}} \mathfrak{su}(3) = 8$. In the formalization, this is verified via the Dynkin classification: $\mathrm{SU}(3)$ has Dynkin type $A_2$, and the dimension of a simple Lie algebra of type $A_n$ is $(n+1)^2 - 1$, giving $3^2 - 1 = 8$.
+</p>
+</div>
+
+<p>
+These eight dimensions correspond to the eight gluon fields $A_\mu^a$ for $a = 1, \dots, 8$, conventionally expanded in the basis of Gell-Mann matrices $\lambda_1, \dots, \lambda_8$.
+</p>
+
+<h2>7. Intertwiner Vanishing and the Anti-Fundamental Representation</h2>
+
+<p>
+A consequence of Schur's lemma proved in the module is the <strong>intertwiner vanishing theorem</strong>: if $(\rho_1, V_1)$ and $(\rho_2, V_2)$ are irreducible and non-isomorphic, then the only equivariant map between them is zero. This is immediate from the basic form of Schur's lemma — if $f \neq 0$, then $f$ is an isomorphism, contradicting the assumption that $\rho_1 \not\cong \rho_2$.
+</p>
+
+<p>
+The module also defines the <strong>anti-fundamental representation</strong> $\bar{\rho}_{\text{fund}}$ of $\mathrm{SU}(n)$, given by complex conjugation of the matrix entries: $\bar{\rho}(g)(v) = \bar{g} v$. For $n \geq 3$, the fundamental and anti-fundamental representations are non-isomorphic (they have different highest weights), reflecting the physical distinction between quarks and antiquarks. For $n = 2$, they are isomorphic via the $\mathrm{SU}(2)$ invariant tensor $\epsilon_{ab}$, which is why the Standard Model treats $\mathrm{SU}(2)$ doublets and anti-doublets interchangeably.
+</p>
+
+<h2>8. Open Problems</h2>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">VERY HARD</span>
+<p><strong>Open Problem: Highest-Weight Classification.</strong></p>
+<p><em>Statement.</em> Every finite-dimensional irreducible representation of a compact semisimple Lie group $G$ is uniquely determined (up to isomorphism) by its highest weight $\lambda \in \Lambda^+ \subset \mathfrak{t}^*$, where $\Lambda^+$ is the set of dominant integral weights with respect to a choice of maximal torus $T \subset G$ and positive root system.</p>
+
+<p><em>Formal statement (<code>highest_weight_classification</code>).</em> This theorem asserts a bijection between isomorphism classes of irreducible representations and the dominant weight lattice of $G$.</p>
+
+<p><em>Known approaches.</em></p>
+<ul>
+  <li><strong>Analytic approach (Peter–Weyl).</strong> The Peter–Weyl theorem decomposes $L^2(G)$ (with respect to Haar measure) as a Hilbert space direct sum of matrix coefficient spaces, one for each irreducible representation. Combined with the theory of highest weights for the Lie algebra (Verma modules, Weyl character formula), this yields the classification. This is the standard textbook route [1, Ch. 12].</li>
+  <li><strong>Algebraic approach.</strong> Work entirely at the Lie algebra level: classify irreducible finite-dimensional $\mathfrak{g}$-modules via highest weights using the PBW theorem, Verma modules, and the linkage principle. Then lift to the group using the exponential map and simple-connectedness.</li>
+</ul>
+
+<p><em>Obstruction in Lean.</em> The proof requires Haar integration on a compact Lie group, which in turn requires measurability of the representation map $\rho : G \to \mathrm{GL}(V)$. The current <code>LieGroupRep.smooth</code> field is a <code>True</code> placeholder. Even upgrading it to genuine smoothness, the Mathlib infrastructure for Haar measure on Lie groups and the Peter–Weyl theorem are not yet available. This is a deep formalization challenge touching measure theory, harmonic analysis, and the structure theory of compact groups.</p>
+
+<p><em>Difficulty assessment.</em> Very hard. Requires substantial new Mathlib infrastructure for Haar measure, smooth representation theory, and the Peter–Weyl theorem. A complete formalization would likely constitute a standalone contribution to the Mathlib library.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="medium">
+<span class="difficulty-badge">MEDIUM</span>
+<p><strong>Open Problem: Character Orthogonality (Integrable Case).</strong></p>
+<p><em>Statement.</em> Let $G$ be a compact group with Haar measure $\mu$, and let $(\rho_1, V_1)$, $(\rho_2, V_2)$ be irreducible representations. Then
+$$
+\int_G \overline{\chi_{\rho_1}(g)} \, \chi_{\rho_2}(g) \, d\mu(g) = \begin{cases} 1 & \text{if } \rho_1 \cong \rho_2, \\ 0 & \text{if } \rho_1 \not\cong \rho_2. \end{cases}
+$$
+</p>
+
+<p><em>Formal statement (<code>character_orthogonality</code>).</em> The algebraic core of this result — constructing the averaged intertwiner $\bar{f} = \int_G \rho_2(g)^{-1} \circ f \circ \rho_1(g) \, d\mu(g)$ and applying Schur's lemma to conclude $\bar{f} = 0$ or $\bar{f} = \lambda \cdot \operatorname{id}$ — is formalized. What remains is upgrading the smoothness placeholder to genuine measurability so that the integral is well-defined in Lean's measure theory framework.</p>
+
+<p><em>Obstruction in Lean.</em> The <code>LieGroupRep.smooth</code> field is currently <code>True</code>. The Haar integral $\int_G \rho_2(g)^{-1} \circ f \circ \rho_1(g) \, d\mu(g)$ requires that the integrand be measurable, which follows from smoothness (and hence continuity) of $\rho$. Once the smoothness field is upgraded to a genuine condition — either smoothness via <code>ContMDiff</code> or at least continuity — the integrable case can be closed by applying the algebraic core already in place.</p>
+
+<p><em>Difficulty assessment.</em> Medium. The mathematical content is complete; the remaining work is infrastructure-level: replacing the <code>True</code> placeholder with a real smoothness/measurability condition and connecting it to Mathlib's measure-theoretic integration.</p>
+</div>
+
+<h2>9. Formalization Status</h2>
+
+<p>
+The module contains 14 declarations that originally involved <code>sorry</code>. The current status is as follows.
+</p>
+
+<p><strong>Fully proved (12/14):</strong></p>
+<ul>
+  <li><code>LieGroupRep</code> — structure definition with smoothness placeholder.</li>
+  <li><code>schurs_lemma</code> — basic Schur's lemma via $G$-invariance of kernel and image.</li>
+  <li><code>schurs_lemma_endo</code> — endomorphism form over $\mathbb{C}$ using eigenvalue existence.</li>
+  <li><code>lieAlgebraOfAddCommGroup</code> — <code>AddCommGroup</code> instance for <code>LieAlgebraOf G</code>.</li>
+  <li><code>lieAlgebraOfModuleC</code> — complex module structure on <code>LieAlgebraOf G</code>.</li>
+  <li><code>adjointRep</code> — the adjoint representation $\operatorname{Ad} : G \to \mathrm{GL}(\mathfrak{g})$.</li>
+  <li><code>fundamentalRepSU</code> — the standard representation of $\mathrm{SU}(n)$ on $\mathbb{C}^n$.</li>
+  <li><code>mkRotationSU</code> — construction of $90°$ rotation matrices in $\mathrm{SU}(n)$.</li>
+  <li><code>fundamentalRepSU_irreducible</code> — irreducibility of $\mathbb{C}^n$ under $\mathrm{SU}(n)$.</li>
+  <li><code>antiFundamentalRepSU</code> — the conjugate fundamental representation.</li>
+  <li><code>character_conj_class</code> — characters are constant on conjugacy classes.</li>
+  <li><code>gluonRep_dim</code> — the adjoint of $\mathrm{SU}(3)$ has dimension 8.</li>
+</ul>
+
+<p><strong>Open (2/14):</strong></p>
+<ul>
+  <li><code>highest_weight_classification</code> — requires Peter–Weyl and Haar integration (very hard).</li>
+  <li><code>character_orthogonality</code> — algebraic core proved, blocked on measurability of $\rho$ (medium).</li>
+</ul>
+
+<h2>10. Relationship to the Yang–Mills Program</h2>
+
+<p>
+This module provides the representation-theoretic foundations for several downstream components of the PhysProof formalization of the Yang–Mills existence and mass gap problem:
+</p>
+
+<p>
+<strong>Gauge field structure.</strong> The Yang–Mills connection is a $\mathfrak{g}$-valued 1-form $A \in \Omega^1(M, \mathfrak{g})$ that transforms in the adjoint representation under gauge transformations. The adjoint representation formalized here (<code>adjointRep</code>) provides the target space and transformation law.
+</p>
+
+<p>
+<strong>The Yang–Mills action.</strong> The curvature 2-form $F = dA + A \wedge A$ takes values in $\mathfrak{g}$, and the action $S[A] = -\operatorname{Tr}(F \wedge {*F})$ uses the Killing form — the $\operatorname{Ad}$-invariant inner product whose essential uniqueness follows from Schur's lemma applied to the adjoint representation of a simple Lie algebra. The proved Schur's lemmas in this module underwrite this uniqueness.
+</p>
+
+<p>
+<strong>Matter coupling.</strong> Quarks couple to the gauge field through the fundamental representation. The irreducibility result (<code>fundamentalRepSU_irreducible</code>) ensures that the quark color space $\mathbb{C}^3$ cannot be further decomposed — the coupling is "atomic" in the representation-theoretic sense.
+</p>
+
+<p>
+<strong>Mass gap and spectral theory.</strong> The mass gap problem asks whether the quantum Yang–Mills Hamiltonian $H$ has a spectral gap: $\sigma(H) \subset \{0\} \cup [\Delta, \infty)$ with $\Delta > 0$. The representation theory formalized here structures the Hilbert space of states: the physical Hilbert space decomposes into sectors labeled by representations of the gauge group, and the mass gap must hold in each sector. The highest-weight classification (currently open) would provide the organizing principle for this decomposition.
+</p>
+
+<h2>References</h2>
+
+<ol>
+  <li>B. C. Hall, <em>Lie Groups, Lie Algebras, and Representations: An Elementary Introduction</em>, 2nd ed., Graduate Texts in Mathematics, vol. 222, Springer, 2015. <a href="https://doi.org/10.1007/978-3-319-13467-3">doi:10.1007/978-3-319-13467-3</a>.</li>
+  <li>W. Fulton and J. Harris, <em>Representation Theory: A First Course</em>, Graduate Texts in Mathematics, vol. 129, Springer, 1991. <a href="https://doi.org/10.1007/978-1-4612-0979-9">doi:10.1007/978-1-4612-0979-9</a>.</li>
+  <li>A. W. Knapp, <em>Representation Theory of Semisimple Groups: An Overview Based on Examples</em>, Princeton University Press, 2001.</li>
+  <li>I. Schur, "Neue Begründung der Theorie der Gruppencharaktere," <em>Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften zu Berlin</em>, 1905, pp. 406–432.</li>
+  <li>A. A. Kirillov, <em>An Introduction to Lie Groups and Lie Algebras</em>, Cambridge Studies in Advanced Mathematics, vol. 113, Cambridge University Press, 2008. <a href="https://doi.org/10.1017/CBO9780511755156">doi:10.1017/CBO9780511755156</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

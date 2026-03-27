@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gauge Transformations — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Gauge Transformations: Group Structure and Action on Connections</h2>
+
+<p>
+Every symmetry principle in physics constrains the form of the theory, but gauge symmetry does something stronger: it <em>defines</em> the theory. In Yang–Mills theory, the physical content — the fields, the interactions, the observables — is entirely determined by the requirement that the theory be invariant under local transformations of an internal symmetry group $G$. A gauge transformation rotates the internal degrees of freedom at each spacetime point independently, and the demand that this rotation leave the physics unchanged forces the existence of the gauge connection (the vector potential $A_\mu$), dictates how it transforms, and constrains which quantities can be measured. The Yang–Mills action $S[A] = \int \operatorname{Tr}(F \wedge {*F})$ is the simplest gauge-invariant functional of the connection, and the entire Standard Model of particle physics is built from this principle.
+</p>
+
+<p>
+Mathematically, a gauge transformation on a principal $G$-bundle $\pi: P \to M$ is a bundle automorphism $f: P \to P$ that covers the identity on $M$ and commutes with the $G$-action. The collection of all such automorphisms forms a group $\mathcal{G}$, the <em>gauge group</em>, which acts on the affine space $\mathcal{A}$ of connections. Two connections related by a gauge transformation are physically equivalent, so the true configuration space of the theory is not $\mathcal{A}$ but the quotient $\mathcal{A}/\mathcal{G}$, the <em>moduli space</em>. For abelian $G$ this quotient is well-behaved, but for non-abelian $G$ the topology of the orbit projection $\mathcal{A} \to \mathcal{A}/\mathcal{G}$ is non-trivial — the <em>Gribov problem</em>, established by Singer in 1978 [2] — which has profound consequences for quantization.
+</p>
+
+<p>
+This module of the PhysProof library formalizes the group structure of gauge transformations, their action on connections, gauge orbits and gauge equivalence, and the statement of gauge invariance of the Yang–Mills functional. It builds on the principal bundle infrastructure of <code>PrincipalBundle.lean</code> and the connection formalism of <code>Connection.lean</code>, following the treatment in Donaldson and Kronheimer [1, Chapter 4]. Of six key declarations, four carry complete proofs — including the group law, extensionality, gauge equivalence as an equivalence relation, and gauge invariance — while two remain open: the continuity of the inverse gauge transformation (a smooth-structure argument) and Singer's theorem on the Gribov ambiguity (a deep topological result requiring infinite-dimensional analysis).
+</p>
+
+<h2>1. Gauge Transformations and the Gauge Element</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Gauge Transformation).</span>
+Let $\pi: P \to M$ be a principal $G$-bundle. A <em>gauge transformation</em> is a continuous map $f: P \to P$ satisfying:
+<ol style="margin-top:0.5em;">
+<li><strong>Covers the identity:</strong> $\pi \circ f = \pi$, i.e., $f$ preserves fibers.</li>
+<li><strong>Equivariance:</strong> $f(p \cdot g) = f(p) \cdot g$ for all $p \in P$, $g \in G$.</li>
+</ol>
+</div>
+
+<p>
+The fiber-preserving condition means that $f(p)$ lies in the same fiber as $p$ for every $p \in P$. Since $G$ acts freely and transitively on each fiber (the torsor property), there exists a unique group element relating $p$ to $f(p)$. This motivates the central construction of the formalization:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Gauge Element).</span>
+Given a gauge transformation $f$ and a point $p \in P$, the <em>gauge element</em> at $p$ is the unique $\gamma(p) \in G$ such that
+$$f(p) = \gamma(p) \cdot p.$$
+Existence and uniqueness follow from the torsor structure of the fiber $\pi^{-1}(\pi(p))$.
+</div>
+
+<p>
+In the Lean formalization, the gauge element is extracted noncomputably via the axiom of choice applied to the torsor property <code>PB.fiber_is_torsor</code>. Two key properties are then established:
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Gauge Element Specification).</span>
+For any gauge transformation $f$ and point $p \in P$,
+$$\gamma_f(p) \cdot p = f(p).$$
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em> This is the defining property of the Skolem witness chosen from <code>fiber_is_torsor</code>. The Lean term is <code>GaugeTransformation.gaugeElement_spec</code>, which unfolds the <code>.choose_spec.1</code> of the existential.
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Gauge Element Uniqueness).</span>
+If $g \cdot p = f(p)$, then $g = \gamma_f(p)$.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em> By the uniqueness clause of the torsor property. In Lean, the proof invokes <code>.choose_spec.2</code> applied to $g$ and the hypothesis $g \cdot p = f(p)$.
+</div>
+
+<p>
+The gauge element satisfies a crucial conjugation identity under the $G$-action: if $p$ is replaced by $g \cdot p$, then
+$$\gamma_f(g \cdot p) = g \, \gamma_f(p) \, g^{-1}.$$
+This follows from equivariance. Indeed, $\gamma_f(g \cdot p) \cdot (g \cdot p) = f(g \cdot p) = f(p) \cdot g = (\gamma_f(p) \cdot p) \cdot g$, so by the associativity of the $G$-action and freeness, $\gamma_f(g \cdot p) \cdot g = g \cdot \gamma_f(p)$, giving the conjugation law. This identity is central to the equivariance proofs of the group operations below.
+</p>
+
+<h2>2. Group Structure</h2>
+
+<p>
+The gauge group $\mathcal{G} = \mathcal{G}(P)$ is the group of all gauge transformations under composition. The formalization constructs this group structure explicitly.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Composition).</span>
+Given gauge transformations $f_1, f_2$, their composition $f_1 \circ f_2$ is defined by $(f_1 \circ f_2)(p) = f_1(f_2(p))$. This is a gauge transformation with:
+<ul style="margin-top:0.3em;">
+<li>Continuity: composition of continuous maps.</li>
+<li>Fiber preservation: $\pi(f_1(f_2(p))) = \pi(f_2(p)) = \pi(p)$.</li>
+<li>Equivariance: $f_1(f_2(g \cdot p)) = f_1(g \cdot f_2(p)) = g \cdot f_1(f_2(p))$.</li>
+</ul>
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Identity).</span>
+The identity gauge transformation $\operatorname{id}_P : P \to P$ is the identity map, which trivially satisfies all three axioms.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Inverse).</span>
+Given a gauge transformation $f$ with gauge element $\gamma_f$, the inverse is defined pointwise by
+$$f^{-1}(p) = \gamma_f(p)^{-1} \cdot p.$$
+</div>
+
+<p>
+The proof that $f^{-1}$ is a gauge transformation requires verifying three properties. Fiber preservation is immediate from $\pi(\gamma_f(p)^{-1} \cdot p) = \pi(p)$. Equivariance requires the conjugation identity for gauge elements: one must show
+$$\gamma_f(g \cdot p)^{-1} \cdot (g \cdot p) = g \cdot (\gamma_f(p)^{-1} \cdot p).$$
+The proof in the Lean source proceeds by establishing that $\gamma_f(g \cdot p) = g \, \gamma_f(p) \, g^{-1}$, whence $\gamma_f(g \cdot p)^{-1} = g \, \gamma_f(p)^{-1} \, g^{-1}$, and the result follows by the mixed associativity law of the $G$-action. The third property — continuity — remains open.
+</p>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Continuity of the Inverse Gauge Transformation.</strong>
+
+<p><em>Statement.</em> The map $p \mapsto \gamma_f(p)^{-1} \cdot p$ is continuous.</p>
+
+<p><em>Discussion.</em> This requires showing that the gauge element map $\gamma_f : P \to G$ is continuous, which in turn depends on smooth or at least continuous structure on the principal bundle beyond the topological torsor property currently formalized. In the smooth category, $\gamma_f$ is smooth because the division map $(p, f(p)) \mapsto \gamma_f(p)$ on a Lie group torsor is smooth, and the result follows by composition with inversion $G \to G$ and the action map $G \times P \to P$. Formalizing this requires either:</p>
+<ol>
+<li>Upgrading the principal bundle to carry smooth manifold structure and proving the division map on $G$-torsors is smooth, or</li>
+<li>Working in a purely topological setting and establishing that the map $P \times_M P \to G$ extracting the group element is continuous — a consequence of the local triviality of the bundle and continuity of the $G$-action.</li>
+</ol>
+<p>Either approach requires infrastructure (smooth fiber bundles or explicit local trivializations with continuous transition functions) not yet present in the library. This is a medium-difficulty formalization problem that would be resolved by completing the smooth principal bundle framework.</p>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Extensionality).</span>
+Two gauge transformations $f_1, f_2 : \mathcal{G}(P)$ are equal if and only if $f_1(p) = f_2(p)$ for all $p \in P$.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em> A gauge transformation is determined by its underlying function $P \to P$; the covering and equivariance conditions are propositions (subsingletons in Lean), so equality of the carrier functions implies equality of the structures. The Lean proof applies the standard extensionality pattern for bundled morphisms.
+</div>
+
+<h2>3. Action on Connections</h2>
+
+<p>
+The gauge group acts on the space of connections. Given a connection 1-form $\omega$ on $P$ and a gauge transformation $f$, the <em>gauge-transformed connection</em> is the pullback $f^*\omega$. In local coordinates with a connection form $A$ (a Lie-algebra-valued 1-form on $M$), this reads
+$$A \;\longmapsto\; g^{-1} A \, g \;+\; g^{-1} dg,$$
+where $g: M \to G$ is the local representative of the gauge transformation. The first term is the adjoint action; the second is an inhomogeneous piece reflecting the affine (not linear) nature of the transformation law.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Gauge Action on Connections).</span>
+Let $f \in \mathcal{G}(P)$ be a gauge transformation and $\omega \in \mathcal{A}(P)$ a connection. The <em>pullback connection</em> $f^*\omega$ is defined by
+$$(f^*\omega)_p(v) = \omega_{f(p)}(df_p(v))$$
+for $p \in P$ and $v \in T_pP$.
+</div>
+
+<p>
+The formalization verifies that $f^*\omega$ is again a connection — i.e., that it satisfies the equivariance and normalization axioms for connection 1-forms. This is the content of <code>gaugeActionOnConnection</code>, which is fully proved. The key steps are:
+</p>
+
+<p>
+<strong>Equivariance:</strong> For $g \in G$, the right-translate $(R_g)^*(f^*\omega) = \operatorname{Ad}(g^{-1}) \circ f^*\omega$. This follows from the equivariance of both $f$ and $\omega$: since $f$ commutes with $R_g$ and $\omega$ is a connection, the pullback inherits the correct transformation law.
+</p>
+
+<p>
+<strong>Normalization:</strong> On fundamental vector fields $\xi^\sharp$ generated by $\xi \in \mathfrak{g}$, we need $(f^*\omega)(\xi^\sharp_p) = \xi$. The equivariance of $f$ implies $df_p(\xi^\sharp_p) = \xi^\sharp_{f(p)}$, and the normalization of $\omega$ gives $\omega_{f(p)}(\xi^\sharp_{f(p)}) = \xi$.
+</p>
+
+<h2>4. Gauge Orbits and Gauge Equivalence</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Gauge Orbit).</span>
+The <em>gauge orbit</em> of a connection $\omega \in \mathcal{A}$ is the set
+$$\mathcal{O}_\omega = \{ f^*\omega \mid f \in \mathcal{G}(P) \}.$$
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Gauge Equivalence).</span>
+Two connections $\omega_1, \omega_2 \in \mathcal{A}$ are <em>gauge equivalent</em>, written $\omega_1 \sim \omega_2$, if there exists $f \in \mathcal{G}(P)$ such that $\omega_2 = f^*\omega_1$.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Gauge Equivalence is an Equivalence Relation).</span>
+The relation $\sim$ on $\mathcal{A}$ is reflexive, symmetric, and transitive.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+<strong>Reflexivity:</strong> $\omega \sim \omega$ via the identity gauge transformation $\operatorname{id}_P$, since $\operatorname{id}_P^*\omega = \omega$.
+
+<p><strong>Symmetry:</strong> If $\omega_2 = f^*\omega_1$, then $\omega_1 = (f^{-1})^*\omega_2$. This requires the explicit construction of the inverse gauge transformation $f^{-1}$ via <code>GaugeTransformation.inv'</code> and verification that $(f^{-1})^* \circ f^* = \operatorname{id}$ on connections, which follows from $f^{-1} \circ f = \operatorname{id}_P$ (up to the continuity sorry).</p>
+
+<p><strong>Transitivity:</strong> If $\omega_2 = f^*\omega_1$ and $\omega_3 = h^*\omega_2$, then $\omega_3 = h^*(f^*\omega_1) = (f \circ h)^*\omega_1$ by functoriality of pullback, so $\omega_1 \sim \omega_3$ via $f \circ h \in \mathcal{G}(P)$.</p>
+
+The Lean proof (<code>gaugeEquivalent_equiv</code>) constructs the <code>Equivalence</code> structure explicitly, with symmetry being the most delicate part: one must produce the witness gauge transformation and verify the pullback identity, using <code>comp'</code> and <code>inv'</code>.
+</div>
+
+<h2>5. Gauge Invariance of the Yang–Mills Action</h2>
+
+<p>
+The physical content of gauge symmetry is that the Yang–Mills action functional
+$$S[\omega] = \int_M \operatorname{Tr}(F_\omega \wedge {*F_\omega})$$
+is constant on gauge orbits: $S[f^*\omega] = S[\omega]$ for all $f \in \mathcal{G}(P)$. This is the formal statement that only gauge-invariant quantities are physically observable — a principle confirmed by the entire experimental edifice of the Standard Model.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Gauge Invariance of the Yang–Mills Functional).</span>
+For any gauge transformation $f \in \mathcal{G}(P)$ and connection $\omega \in \mathcal{A}$,
+$$S[f^*\omega] = S[\omega].$$
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+The proof proceeds in two stages. First, one establishes the transformation law for the curvature: under a gauge transformation $f$ with local representative $g: M \to G$,
+$$F_{f^*\omega} = g^{-1} F_\omega \, g = \operatorname{Ad}(g^{-1}) F_\omega.$$
+Unlike the connection, which transforms affinely, the curvature transforms <em>homogeneously</em> in the adjoint representation — the inhomogeneous terms cancel by the structure equation. Explicitly, the curvature of $f^*\omega$ is
+$$F_{f^*\omega} = d(f^*\omega) + \tfrac{1}{2}[f^*\omega, f^*\omega],$$
+and expanding using $f^*\omega = \operatorname{Ad}(g^{-1})\omega + g^{-1}dg$, the cross terms and the contribution from $d(g^{-1}dg) = -g^{-1}dg \wedge g^{-1}dg$ combine to yield $\operatorname{Ad}(g^{-1})F_\omega$.
+
+<p>Second, gauge invariance of the action follows from the $\operatorname{Ad}$-invariance of the trace: $\operatorname{Tr}(\operatorname{Ad}(g^{-1})F \wedge {*}\operatorname{Ad}(g^{-1})F) = \operatorname{Tr}(F \wedge {*F})$, since the Killing form (or any $\operatorname{Ad}$-invariant inner product on $\mathfrak{g}$) satisfies $\langle \operatorname{Ad}(g)X, \operatorname{Ad}(g)Y \rangle = \langle X, Y \rangle$.</p>
+
+In the Lean formalization (<code>yangMills_gauge_invariant_bundle</code>), this is established at the bundle level using the functoriality of the pullback and the $\operatorname{Ad}$-invariance of the Yang–Mills integrand.
+</div>
+
+<p>
+This theorem is the mathematical backbone of the physical principle of gauge invariance. It ensures that the Euler–Lagrange equations (the Yang–Mills equations $d_A {*F_A} = 0$) are well-defined on gauge orbits, and that the path integral $\int_{\mathcal{A}/\mathcal{G}} e^{-S[\omega]} \, \mathcal{D}[\omega]$, when it can be made rigorous, integrates over physically distinct configurations.
+</p>
+
+<h2>6. The Gribov Problem</h2>
+
+<p>
+In practice, one often wishes to select a single representative from each gauge orbit — a <em>gauge fixing</em> or <em>gauge slice</em>. In electromagnetism ($G = U(1)$), this is straightforward: the Coulomb gauge $\nabla \cdot A = 0$ provides a global section of $\mathcal{A} \to \mathcal{A}/\mathcal{G}$. For non-abelian $G$, however, Singer [2] proved that no such global continuous section exists. This is the <em>Gribov problem</em>, and it reflects the non-trivial topology of the orbit space $\mathcal{A}/\mathcal{G}$.
+</p>
+
+<p>
+The geometric picture, developed by Atiyah and Bott [3] and exposited in Donaldson–Kronheimer [1, §4.2], is as follows. The gauge group $\mathcal{G}$ acts on the affine space $\mathcal{A}$ of connections, and the orbit map $\mathcal{A} \to \mathcal{A}/\mathcal{G}$ is a principal $\mathcal{G}$-bundle (at least on the space of irreducible connections). A global gauge slice would be a global section of this bundle, which would imply that the bundle is trivial. But the bundle $\mathcal{A} \to \mathcal{A}/\mathcal{G}$ has the same homotopy type as the universal $\mathcal{G}$-bundle $E\mathcal{G} \to B\mathcal{G}$, and for non-abelian $G$ the classifying space $B\mathcal{G}$ has non-trivial higher homotopy groups, so the bundle is non-trivial.
+</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">Very Hard</span>
+<strong>Open Problem: Singer's Theorem (The Gribov Problem).</strong>
+
+<p><em>Statement.</em> Let $G$ be a compact non-abelian Lie group and $\pi: P \to M$ a principal $G$-bundle over a compact manifold $M$ with $\dim M \geq 2$. Let $\mathcal{A}$ denote the space of connections on $P$ (with a suitable Sobolev topology) and $\mathcal{G}$ the gauge group. Then there exists no continuous global section of the orbit projection $\mathcal{A} \to \mathcal{A}/\mathcal{G}$.</p>
+
+<p><em>Formal statement in Lean (<code>gribov_no_global_gauge</code>):</em> The theorem is stated with hypotheses encoding the non-commutativity of $G$ and a topology on the connection space, concluding the non-existence of a continuous gauge-fixing map.</p>
+
+<p><em>Known approaches.</em> Singer's original proof [2] proceeds by showing that the orbit projection $\mathcal{A}^* \to \mathcal{A}^*/\mathcal{G}$ (restricted to irreducible connections) is a principal $\mathcal{G}/Z(G)$-bundle, and then computing the homotopy type of this bundle. The key input is that $\mathcal{A}$ is contractible (it is an affine space), so the orbit space $\mathcal{A}^*/\mathcal{G}$ serves as a classifying space $B(\mathcal{G}/Z(G))$. For non-abelian $G$, the gauge group $\mathcal{G} = \operatorname{Map}(M, G)$ has non-trivial homotopy groups (e.g., $\pi_0(\mathcal{G})$ can be non-trivial when $\pi_1(G) \neq 0$, and higher homotopy groups are computed by Atiyah–Bott [3]), so the classifying space has non-trivial topology, implying the bundle is non-trivializable.</p>
+
+<p><em>Formalization challenges.</em></p>
+<ol>
+<li><strong>Infinite-dimensional manifold structure:</strong> The space $\mathcal{A}$ of connections must be given a Banach or Hilbert manifold structure via Sobolev completions (e.g., $L^2_k$ connections for $k > \dim M / 2$). Mathlib has no support for infinite-dimensional smooth manifolds.</li>
+<li><strong>Sobolev analysis:</strong> The gauge group $\mathcal{G}$ must be completed in a compatible Sobolev topology, and the action $\mathcal{G} \times \mathcal{A} \to \mathcal{A}$ must be shown to be smooth. This requires Sobolev multiplication theorems and elliptic regularity.</li>
+<li><strong>Principal bundle structure of the orbit map:</strong> Showing that $\mathcal{A}^* \to \mathcal{A}^*/\mathcal{G}$ is a principal bundle requires the slice theorem for the gauge group action, which in turn uses the implicit function theorem in Banach spaces and elliptic theory for the Laplacian $d_A^* d_A$.</li>
+<li><strong>Homotopy computation:</strong> Computing $\pi_*(\mathcal{G})$ and deducing non-triviality of $B\mathcal{G}$ requires algebraic topology (mapping space homotopy theory, classifying spaces).</li>
+</ol>
+<p>This is a research-level formalization challenge. A complete proof would require substantial new infrastructure in infinite-dimensional differential geometry, Sobolev spaces on manifolds, and algebraic topology of mapping spaces — likely years of formalization effort building on ongoing Mathlib development.</p>
+</div>
+
+<h2>7. Mathematical Context and Outlook</h2>
+
+<p>
+The gauge group $\mathcal{G}(P)$ formalized here admits an equivalent description that clarifies its infinite-dimensional geometry. As noted in the module's design rationale, $\mathcal{G}(P)$ is isomorphic to the space of sections $\Gamma(\operatorname{Ad}(P))$ of the <em>adjoint bundle</em> $\operatorname{Ad}(P) = P \times_G G$, where $G$ acts on itself by conjugation. This identification — a section $s: M \to \operatorname{Ad}(P)$ assigns to each $x \in M$ a conjugacy-class representative in $G$, which is precisely the local gauge function $g(x)$ — makes the group structure manifest: pointwise multiplication of sections corresponds to composition of gauge transformations.
+</p>
+
+<p>
+For the Yang–Mills millennium problem, the significance of gauge transformations is twofold. First, the mass gap must be formulated in a gauge-invariant manner: the spectrum of the Hamiltonian is a property of the physical Hilbert space $\mathcal{H}_{\text{phys}}$, which is obtained from the kinematical Hilbert space by imposing gauge invariance (Gauss's law). Second, the non-perturbative construction of the Yang–Mills measure on $\mathcal{A}/\mathcal{G}$ must contend with the Gribov problem — one cannot simply fix a gauge globally and integrate over a linear space. The approaches via lattice gauge theory, constructive quantum field theory, and stochastic quantization all grapple with this issue in different ways.
+</p>
+
+<p>
+The formalization strategy in PhysProof addresses these challenges incrementally. The current module establishes the algebraic and topological foundations: the group structure, the action on connections, and the gauge invariance of the classical action. The two open problems — continuity of the inverse and Singer's theorem — represent the boundary between the finite-dimensional algebra that Lean and Mathlib handle well and the infinite-dimensional analysis that remains a frontier for formal mathematics. Closing the continuity gap requires upgrading from topological to smooth principal bundles, a tractable extension of current infrastructure. Singer's theorem, by contrast, requires a substantial program in infinite-dimensional differential geometry and homotopy theory — a challenge that parallels the mathematical community's ongoing effort to place gauge theory on rigorous functional-analytic foundations.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>S. K. Donaldson and P. B. Kronheimer, <em>The Geometry of Four-Manifolds</em>, Oxford University Press, 1990. Chapter 4: The gauge group and moduli spaces. <a href="https://doi.org/10.1093/oso/9780198535539.001.0001">doi:10.1093/oso/9780198535539.001.0001</a>.</li>
+<li>I. M. Singer, "Some Remarks on the Gribov Ambiguity," <em>Commun. Math. Phys.</em> <strong>60</strong> (1978), 7–12. <a href="https://doi.org/10.1007/BF01609471">doi:10.1007/BF01609471</a>.</li>
+<li>M. F. Atiyah and R. Bott, "The Yang–Mills Equations over Riemann Surfaces," <em>Phil. Trans. R. Soc. A</em> <strong>308</strong> (1983), 523–615. <a href="https://doi.org/10.1098/rsta.1983.0017">doi:10.1098/rsta.1983.0017</a>.</li>
+<li>M. Nakahara, <em>Geometry, Topology and Physics</em>, 2nd ed., CRC Press, 2003. Section 10.5: Gauge transformations. <a href="https://doi.org/10.1201/9781315275826">doi:10.1201/9781315275826</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

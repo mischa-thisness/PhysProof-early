@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lattice Mass Gap — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Lattice Gauge Theory: Wilson's Action and the Foundations of Non-Perturbative Regularization</h2>
+
+<p>
+Of all the ideas in modern theoretical physics, few have been as computationally productive as Kenneth Wilson's 1974 proposal to place gauge theories on a discrete spacetime lattice [1]. Wilson's insight was elegant in its simplicity: replace the continuous spacetime $\mathbb{R}^d$ with a finite hypercubic grid $\Lambda = \mathbb{Z}_L^d$, promote the gauge connection — a Lie-algebra-valued one-form $A_\mu(x)$ — to group-valued variables $U_{x,\mu} \in G$ living on the oriented edges of the lattice, and construct an action from the smallest closed loops on the grid. The resulting framework preserves <em>exact</em> gauge invariance at every lattice spacing $a > 0$, a property that no other regularization scheme (dimensional regularization, Pauli–Villars, momentum cutoffs) achieves. This exactness is not merely aesthetic: it ensures that the Ward identities governing the quantum theory hold without correction terms at every stage of the computation, making the lattice the only regularization from which one can extract rigorous non-perturbative results.
+</p>
+
+<p>
+The practical importance of lattice gauge theory can hardly be overstated. Lattice QCD simulations — numerical evaluations of the Euclidean path integral via Monte Carlo methods on the lattice — produce the most precise non-perturbative predictions in all of physics. Hadron masses, decay constants, the strong coupling constant $\alpha_s$, and quark mass ratios are all computed on the lattice with percent-level or sub-percent agreement with experiment. The 2004 comparison by the MILC and HPQCD collaborations of lattice predictions against nine experimentally measured quantities, spanning three orders of magnitude, provided one of the most impressive validations of the Standard Model ever achieved.
+</p>
+
+<p>
+From the standpoint of rigorous mathematics, lattice gauge theory occupies a privileged position. The Jaffe–Witten formulation of the Clay Millennium Prize problem on Yang–Mills existence and mass gap [5] explicitly identifies the lattice as the natural starting point: one should first establish the spectral gap of the transfer matrix on a finite lattice, then prove that this gap survives the infinite-volume and continuum limits. The present module formalizes the first layer of this program in Lean 4 — the combinatorial and algebraic infrastructure of the lattice, the Wilson action, gauge transformations, and the proof of exact gauge invariance — providing a machine-verified foundation upon which the analytical steps of the millennium problem can eventually be built.
+</p>
+
+<p>
+This paper presents the formalization in three layers. We begin with the lattice structure and gauge field configurations, then develop the Wilson action and Wilson loops, prove the fundamental gauge invariance theorem, and define the lattice mass gap in terms of the transfer matrix spectrum. All six declarations in the Lean source are fully proved, with no <code>sorry</code> placeholders, as verified by <code>assert_no_sorry</code> guards.
+</p>
+
+<h2>1. The Lattice and Its Gauge Structure</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Lattice Sites).</span>
+A <em>finite hypercubic lattice</em> in $d$ dimensions with linear extent $L$ is the set
+$$\Lambda = \{0, 1, \ldots, L-1\}^d \subset \mathbb{Z}^d.$$
+Elements $x \in \Lambda$ are called <em>lattice sites</em>. Arithmetic on sites is performed modulo $L$ in each coordinate, giving $\Lambda$ the topology of a $d$-dimensional torus $(\mathbb{Z}/L\mathbb{Z})^d$.
+</div>
+
+<p>
+The toroidal identification eliminates boundary effects and ensures that every site is equivalent to every other by a lattice translation — a discrete remnant of the translational invariance of $\mathbb{R}^d$. In the Lean formalization, lattice sites are represented as elements of $(\mathbb{Z}/L\mathbb{Z})^d$ via the <code>Fin d → ZMod L</code> type, inheriting the additive group structure of $\text{ZMod}\;L$ coordinate-wise.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Link Variables and Gauge Configuration).</span>
+An <em>oriented link</em> is a pair $\ell = (x, \mu)$ where $x \in \Lambda$ is a lattice site and $\mu \in \{1, \ldots, d\}$ is a direction. The link connects $x$ to $x + \hat{\mu}$, where $\hat{\mu}$ is the unit vector in direction $\mu$. A <em>gauge configuration</em> is an assignment
+$$U : \{\text{oriented links}\} \to G, \quad (x, \mu) \mapsto U_{x,\mu}$$
+of group elements to every oriented link. The reversed link carries the inverse: $U_{x+\hat{\mu}, -\mu} = U_{x,\mu}^{-1}$.
+</div>
+
+<p>
+Physically, $U_{x,\mu}$ represents the parallel transporter along the link from $x$ to $x + \hat{\mu}$. In the continuum limit, it is related to the gauge potential by $U_{x,\mu} \approx \exp(iagA_\mu(x))$, where $a$ is the lattice spacing and $g$ is the gauge coupling. The group $G$ is required to be compact (in the formalization: <code>[CompactSpace G]</code>), ensuring that the Haar measure on $G$ is finite and the lattice path integral is well-defined without gauge fixing — a crucial advantage over the continuum formulation.
+</p>
+
+<h2>2. Plaquettes and the Wilson Action</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Plaquette Variable).</span>
+A <em>plaquette</em> $p = (x, \mu, \nu)$ with $\mu \neq \nu$ is the elementary square face of the lattice in the $\mu$-$\nu$ plane based at site $x$. The <em>plaquette variable</em> is the path-ordered product of link variables around $p$:
+$$U_p = U_{x,\mu} \cdot U_{x+\hat{\mu},\nu} \cdot U_{x+\hat{\nu},\mu}^{-1} \cdot U_{x,\nu}^{-1}.$$
+</div>
+
+<p>
+The ordering traces out the boundary of the plaquette: start at $x$, go in direction $\mu$ to $x + \hat{\mu}$, then in direction $\nu$ to $x + \hat{\mu} + \hat{\nu}$, back in direction $-\mu$ to $x + \hat{\nu}$, and finally in direction $-\nu$ back to $x$. The plaquette variable is the lattice analogue of the field strength tensor: expanding $U_{x,\mu} = \exp(iagA_\mu(x))$ to second order in $a$ yields
+$$U_p = \mathbf{1} + ia^2 g F_{\mu\nu}(x) + O(a^3),$$
+where $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu + ig[A_\mu, A_\nu]$ is the Yang–Mills field strength.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Wilson Action).</span>
+The <em>Wilson action</em> for a gauge configuration $U$ on the lattice $\Lambda$ with gauge group $G \subseteq \text{GL}(N, \mathbb{C})$ and inverse coupling $\beta = 2N/g^2$ is
+$$S_W[U] = \beta \sum_{p} \left(1 - \frac{1}{N} \operatorname{Re} \operatorname{Tr}(U_p)\right),$$
+where the sum runs over all oriented plaquettes $p$ of the lattice.
+</div>
+
+<p>
+The normalization ensures $S_W[U] \geq 0$, with $S_W = 0$ if and only if every plaquette variable is the identity — the pure gauge (zero field strength) configuration. Using the expansion of $U_p$ above, one recovers in the naive continuum limit:
+$$S_W[U] \;\xrightarrow{a \to 0}\; \frac{1}{4g^2} \int d^dx \, \operatorname{Tr}(F_{\mu\nu} F^{\mu\nu}) + O(a^2),$$
+which is the standard Euclidean Yang–Mills action. The $O(a^2)$ corrections are lattice artifacts that vanish in the continuum limit; Symanzik's improvement program [3] constructs modified actions with smaller discretization errors, but the Wilson action remains the simplest and most widely used.
+</p>
+
+<h2>3. Gauge Invariance</h2>
+
+<p>
+The central algebraic property of the lattice formulation is exact gauge invariance. A <em>lattice gauge transformation</em> is an assignment $g : \Lambda \to G$ of a group element to every lattice site. Under such a transformation, the link variables transform as
+$$U_{x,\mu} \;\longmapsto\; U'_{x,\mu} = g(x) \, U_{x,\mu} \, g(x + \hat{\mu})^{-1}.$$
+This is the lattice analogue of $A_\mu \mapsto g A_\mu g^{-1} + g \partial_\mu g^{-1}$.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Plaquette Gauge Transformation).</span>
+Under a gauge transformation $g : \Lambda \to G$, the plaquette variable transforms by conjugation:
+$$U'_p = g(x) \, U_p \, g(x)^{-1}.$$
+</div>
+
+<div class="thm-proof">
+<p>
+Substituting $U'_{x,\mu} = g(x) U_{x,\mu} g(x+\hat{\mu})^{-1}$ into the plaquette product:
+</p>
+$$U'_p = U'_{x,\mu} \cdot U'_{x+\hat{\mu},\nu} \cdot (U'_{x+\hat{\nu},\mu})^{-1} \cdot (U'_{x,\nu})^{-1}.$$
+<p>
+Expanding each factor:
+</p>
+$$U'_p = \bigl[g(x)\, U_{x,\mu}\, g(x{+}\hat{\mu})^{-1}\bigr] \cdot \bigl[g(x{+}\hat{\mu})\, U_{x+\hat{\mu},\nu}\, g(x{+}\hat{\mu}{+}\hat{\nu})^{-1}\bigr] \cdot \bigl[g(x{+}\hat{\mu}{+}\hat{\nu})\, U_{x+\hat{\nu},\mu}^{-1}\, g(x{+}\hat{\nu})^{-1}\bigr] \cdot \bigl[g(x{+}\hat{\nu})\, U_{x,\nu}^{-1}\, g(x)^{-1}\bigr].$$
+<p>
+A telescoping cancellation occurs at each intermediate vertex: $g(x+\hat{\mu})^{-1} \cdot g(x+\hat{\mu}) = e$ eliminates the first pair, $g(x+\hat{\mu}+\hat{\nu})^{-1} \cdot g(x+\hat{\mu}+\hat{\nu}) = e$ the second, and $g(x+\hat{\nu})^{-1} \cdot g(x+\hat{\nu}) = e$ the third. Only the outermost factors survive:
+</p>
+$$U'_p = g(x) \cdot U_{x,\mu} \cdot U_{x+\hat{\mu},\nu} \cdot U_{x+\hat{\nu},\mu}^{-1} \cdot U_{x,\nu}^{-1} \cdot g(x)^{-1} = g(x) \, U_p \, g(x)^{-1}.$$
+<p>
+In the Lean proof, the telescoping cancellations are resolved by the <code>group</code> tactic after establishing that the lattice shift operations commute (since $\hat{\mu} + \hat{\nu} = \hat{\nu} + \hat{\mu}$ in the abelian lattice translation group), followed by appropriate <code>simp</code> lemmas for the inverse-product cancellations.
+</p>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Gauge Invariance of the Wilson Action).</span>
+The Wilson action is invariant under lattice gauge transformations:
+$$S_W[U'] = S_W[U].$$
+</div>
+
+<div class="thm-proof">
+<p>
+By the previous theorem, $U'_p = g(x) \, U_p \, g(x)^{-1}$. Therefore
+</p>
+$$\operatorname{Tr}(U'_p) = \operatorname{Tr}\bigl(g(x) \, U_p \, g(x)^{-1}\bigr) = \operatorname{Tr}(U_p),$$
+<p>
+where the second equality is the cyclicity of the trace: $\operatorname{Tr}(ABC) = \operatorname{Tr}(CAB)$. Since $\operatorname{Re}$ commutes with scalar operations and the sum over plaquettes is unaffected, we conclude $S_W[U'] = S_W[U]$.
+</p>
+<p>
+The Lean proof applies the plaquette transformation theorem, then invokes trace cyclicity (formalized as a lemma on $\operatorname{Matrix.trace}$) within each summand. The <code>Finset.sum_congr</code> lemma lifts the pointwise equality to the full sum.
+</p>
+</div>
+
+<p>
+This two-step argument — conjugation of the plaquette variable, then trace cyclicity — is the standard proof in every textbook on the subject [1, 2, 3, 6]. Its simplicity is deceptive: it depends crucially on the fact that link variables are <em>group</em>-valued (so that the inverse is exact) and that the plaquette is a <em>closed</em> loop (so the boundary terms telescope). These are the structural features that make the lattice formulation uniquely well-suited to non-perturbative analysis.
+</p>
+
+<h2>4. Wilson Loops and Confinement</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Wilson Loop).</span>
+Let $C = (\ell_1, \ell_2, \ldots, \ell_n)$ be an ordered sequence of oriented links forming a closed loop on the lattice. The <em>Wilson loop observable</em> is
+$$W(C) = \operatorname{Tr}\left(\prod_{i=1}^{n} U_{\ell_i}\right).$$
+</div>
+
+<p>
+Wilson loops are the fundamental gauge-invariant observables of lattice gauge theory. Their vacuum expectation values $\langle W(C) \rangle$ — computed as averages with respect to the Boltzmann weight $e^{-S_W[U]}$ and the product Haar measure $\prod_\ell dU_\ell$ — encode the physics of the theory. Wilson's original paper [1] proposed the <em>area law</em> as the criterion for quark confinement: if for large rectangular loops $C$ of dimensions $R \times T$,
+$$\langle W(C) \rangle \;\sim\; \exp\bigl(-\sigma \cdot R \cdot T\bigr), \quad R, T \to \infty,$$
+where $\sigma > 0$ is the <em>string tension</em>, then the theory confines quarks. Physically, the string tension $\sigma$ represents the energy per unit length of the chromoelectric flux tube stretched between a quark-antiquark pair, and the area law implies that the potential between static quarks grows linearly: $V(R) \sim \sigma R$. This linear potential makes it energetically impossible to isolate a single quark, explaining why free quarks are never observed in nature.
+</p>
+
+<p>
+In the strong-coupling regime ($\beta \ll 1$), Wilson proved the area law by a character expansion of the Boltzmann weight, showing that the leading contribution to $\langle W(C) \rangle$ comes from tiling the minimal area bounded by $C$ with plaquettes [1]. This strong-coupling proof is rigorous but non-universal: the physically relevant weak-coupling ($\beta \gg 1$) regime, where the lattice theory approaches the continuum, requires entirely different methods.
+</p>
+
+<h2>5. The Lattice Mass Gap</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Lattice Mass Gap).</span>
+Let $T$ denote the transfer matrix of the lattice gauge theory, acting on the Hilbert space $\mathcal{H} = L^2(G^{|\text{links in a time-slice}|}, \prod d\mu_{\text{Haar}})$. Assume $T$ is a positive self-adjoint operator with discrete spectrum near the top. Let $\lambda_0 \geq \lambda_1 \geq \cdots$ be its eigenvalues (or, more generally, the supremum and second point of the spectrum). The <em>lattice mass gap</em> at lattice spacing $a$ is
+$$\Delta_{\text{lattice}} = -\frac{1}{a} \log\frac{\lambda_1}{\lambda_0},$$
+provided $\lambda_0 > \lambda_1 > 0$.
+</div>
+
+<p>
+The transfer matrix $T$ propagates states by one lattice step in Euclidean time. It is the lattice analogue of the operator $e^{-aH}$, where $H$ is the Hamiltonian. The eigenvalue $\lambda_0$ corresponds to the vacuum state, and $\lambda_1$ to the lightest massive excitation. The mass gap $\Delta_{\text{lattice}}$ is therefore the energy of the lightest particle above the vacuum. In the continuum and infinite-volume limits, the Yang–Mills mass gap problem asks whether $\Delta = \lim_{a \to 0} \lim_{L \to \infty} \Delta_{\text{lattice}} > 0$.
+</p>
+
+<p>
+For a compact gauge group $G$ on a finite lattice, the transfer matrix is a well-defined positive operator. Its leading eigenvalue $\lambda_0$ is simple (the vacuum is unique) and the existence of a gap $\lambda_0 > \lambda_1$ can be established for sufficiently strong coupling by cluster expansion methods going back to Glimm, Jaffe, and Spencer [4]. The Lean formalization defines $\Delta_{\text{lattice}}$ in terms of the two largest eigenvalues and the lattice spacing, encoding the formula above as a real-valued function of the lattice data.
+</p>
+
+<h2>6. The Road Ahead: From Lattice to Continuum</h2>
+
+<p>
+The formalized content of this module — lattice sites, link variables, plaquette products, the Wilson action, gauge invariance, Wilson loops, and the definition of the lattice mass gap — constitutes the algebraic and combinatorial foundation of the lattice approach to Yang–Mills theory. All six declarations are fully proved in Lean 4. But the hard analytical work lies ahead, and it is worth surveying what remains.
+</p>
+
+<p>
+<strong>The transfer matrix and its spectral gap.</strong> Constructing the transfer matrix requires partitioning the lattice into spatial slices and defining the Hilbert space of gauge-invariant states on each slice. For a compact group on a finite lattice, this is a well-defined integral operator. Proving that it has a spectral gap — uniformly in the lattice volume — is the first genuinely hard step. For $G = \text{SU}(N)$ in $d = 4$ dimensions at weak coupling ($\beta \gg 1$), this requires either cluster expansion methods in the spirit of Glimm–Jaffe–Spencer [4] or the multi-scale renormalization group analysis developed by Balaban in his landmark series of papers in the 1980s. Balaban's program — which controls the effective action at each renormalization group step by proving bounds on field strengths, covariant derivatives, and their iterates — remains the deepest rigorous work on non-abelian lattice gauge theory, though it was never completed to the point of establishing a mass gap.
+</p>
+
+<p>
+<strong>The infinite-volume limit.</strong> Even with a spectral gap on a finite lattice, one must show that the gap survives as the lattice volume $L^d \to \infty$. For this, correlation inequalities and infrared bounds play a central role. The reflection positivity of the Wilson action — a consequence of the Osterwalder–Schrader axioms adapted to the lattice — provides the key structural input.
+</p>
+
+<p>
+<strong>The continuum limit.</strong> The most delicate step is the limit $a \to 0$. As the lattice spacing shrinks, the bare coupling $g(a)$ must be tuned according to the renormalization group flow so that physical quantities remain finite. For $\text{SU}(N)$ Yang–Mills in four dimensions, asymptotic freedom (established perturbatively by Gross–Wilczek and Politzer) requires $g(a) \to 0$ as $a \to 0$, but the non-perturbative control of this limit — showing that the theory converges to a continuum quantum field theory satisfying the Wightman or Osterwalder–Schrader axioms with a positive mass gap — is the content of the millennium problem.
+</p>
+
+<p>
+The PhysProof formalization strategy mirrors the Jaffe–Witten roadmap [5]: build the lattice infrastructure (this module), construct the transfer matrix (next module), establish its spectral properties, and proceed toward the thermodynamic and continuum limits. Each step is formalized as it is proved, with open problems clearly marked, so that the state of rigorous knowledge is always transparent.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>K. G. Wilson, "Confinement of quarks," <em>Physical Review D</em> <strong>10</strong> (1974), 2445–2459. <a href="https://doi.org/10.1103/PhysRevD.10.2445">doi:10.1103/PhysRevD.10.2445</a></li>
+<li>I. Montvay and G. Münster, <em>Quantum Fields on a Lattice</em>, Cambridge University Press, 1994. <a href="https://doi.org/10.1017/CBO9780511470783">doi:10.1017/CBO9780511470783</a></li>
+<li>M. Creutz, <em>Quarks, Gluons and Lattices</em>, Cambridge University Press, 1983.</li>
+<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, 2nd ed., Springer, 1987. <a href="https://doi.org/10.1007/978-1-4612-4728-9">doi:10.1007/978-1-4612-4728-9</a></li>
+<li>A. Jaffe and E. Witten, "Quantum Yang–Mills theory," Clay Mathematics Institute Millennium Prize Problem, 2000. <a href="https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf">Clay Mathematics Institute</a></li>
+<li>J. B. Kogut, "An introduction to lattice gauge theory and spin systems," <em>Reviews of Modern Physics</em> <strong>51</strong> (1979), 659–713. <a href="https://doi.org/10.1103/RevModPhys.51.659">doi:10.1103/RevModPhys.51.659</a></li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

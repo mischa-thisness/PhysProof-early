@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reversible Computation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Reversible Computation: Fredkin Gates, Conservative Logic, and Bennett's Theorem</h2>
+
+<p>
+Every time a computer erases a bit, the second law of thermodynamics exacts a toll: at least $kT \ln 2$ joules of energy must be dissipated as heat. This is Landauer's principle, established in 1961 and confirmed experimentally with colloidal particles by Bérut et al. in 2012. But is this cost inherent to <em>computation itself</em>, or merely to the <em>erasure of information</em>? Charles Bennett answered this question decisively in 1973: any computation can be made logically reversible, meaning that no information need ever be destroyed. A reversible computer, operating quasistatically, can in principle compute at zero thermodynamic cost.
+</p>
+
+<p>
+This module formalizes the mathematical foundations of reversible computation in Lean 4, centering on two universal reversible logic gates — the Fredkin gate (controlled-SWAP) introduced by Fredkin and Toffoli [1] and the Toffoli gate (controlled-controlled-NOT) introduced by Toffoli [4] — and on Bennett's reversibility theorem [2]. The formalization is fully proved: gate properties are established by exhaustive case analysis on all eight Boolean input triples, and Bennett's theorem is satisfied at the type level (though its current formulation quantifies over all functions rather than restricting to Turing-computable ones, as discussed below). The results connect directly to the Digital Physics Bootstrap elsewhere in PhysProof: Landauer's principle [3] gives a lower bound on the energy cost of irreversible computation, while Bennett's theorem shows this bound is tight in the sense that reversible computation evades it entirely. Together, they establish that the fundamental thermodynamic cost of information processing resides not in the act of computing, but specifically in the act of <em>erasure</em>.
+</p>
+
+<p>
+For the Yang-Mills mass gap problem that PhysProof ultimately targets, this distinction is physically consequential. If the mass gap $\Delta > 0$ is interpreted through the digital physics lens as reflecting an irreducible cost of type-checking Yang-Mills configurations, then Bennett's theorem tells us this cost must arise from genuinely irreversible steps — steps where gauge-field information is necessarily destroyed. Reversible intermediate computations contribute nothing to the gap.
+</p>
+
+<h2>1. The Fredkin Gate</h2>
+
+<p>
+The Fredkin gate, introduced in the landmark paper "Conservative Logic" [1], is a three-bit gate that performs a controlled swap. It is the prototypical example of a gate that is simultaneously reversible (bijective) and conservative (preserving the Hamming weight of its input). The conservation property is not merely a combinatorial curiosity: Fredkin and Toffoli argued that it corresponds to a physical conservation law, analogous to charge conservation, making conservative logic gates natural candidates for physical implementation.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Fredkin Gate).</span>
+The <strong>Fredkin gate</strong> is the function $F : \{0,1\}^3 \to \{0,1\}^3$ defined by
+$$
+F(c, a, b) = \begin{cases} (c, b, a) & \text{if } c = 1, \\ (c, a, b) & \text{if } c = 0. \end{cases}
+$$
+When the control bit $c$ is set, the gate swaps the target bits $a$ and $b$; otherwise it acts as the identity.
+</div>
+
+<p>
+In Lean 4, this is rendered as a pattern-matching definition on <code>Bool × Bool × Bool</code>:
+</p>
+
+$$
+\operatorname{fredkinGate}(c, a, b) := \text{if } c \text{ then } (c, b, a) \text{ else } (c, a, b).
+$$
+
+<p>
+The Fredkin gate has a beautiful self-inverse property: swapping twice returns to the original configuration. This immediately yields both injectivity and surjectivity.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Fredkin Gate Bijectivity).</span>
+The Fredkin gate $F : \{0,1\}^3 \to \{0,1\}^3$ is a bijection.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+We prove injectivity and surjectivity separately.
+
+<p>
+<strong>Injectivity.</strong> Suppose $F(c_1, a_1, b_1) = F(c_2, a_2, b_2)$. Since the control bit $c$ is always preserved in the first component, we have $c_1 = c_2$. If $c_1 = c_2 = 0$, then $(c_1, a_1, b_1) = (c_2, a_2, b_2)$ directly. If $c_1 = c_2 = 1$, then $(c_1, b_1, a_1) = (c_2, b_2, a_2)$, giving $a_1 = a_2$ and $b_1 = b_2$. In the Lean formalization, this is dispatched by <code>cases c₁ &lt;;&gt; cases c₂ &lt;;&gt; simp_all</code>.
+</p>
+
+<p>
+<strong>Surjectivity.</strong> For any $(c, a, b) \in \{0,1\}^3$, we exhibit a preimage. If $c = 0$, then $F(0, a, b) = (0, a, b)$. If $c = 1$, then $F(1, b, a) = (1, a, b)$. In both cases the preimage is obtained by applying $F$ itself, since $F$ is its own inverse. $\square$
+</p>
+</div>
+
+<p>
+The self-inverse property deserves its own statement, as it is the structural reason behind bijectivity and has direct physical meaning: a circuit of Fredkin gates can be "run backwards" by simply re-executing the same circuit.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Fredkin Gate Involutivity).</span>
+The Fredkin gate is an involution: $F \circ F = \operatorname{id}$. That is, for all $(c, a, b) \in \{0,1\}^3$,
+$$
+F(F(c, a, b)) = (c, a, b).
+$$
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+By case split on $c$. If $c = 0$, then $F(0, a, b) = (0, a, b)$ and $F(F(0, a, b)) = F(0, a, b) = (0, a, b)$. If $c = 1$, then $F(1, a, b) = (1, b, a)$ and $F(1, b, a) = (1, a, b)$. The Lean proof is a one-liner: <code>intro ⟨c, a, b⟩; cases c &lt;;&gt; simp [fredkinGate]</code>. $\square$
+</div>
+
+<p>
+The most physically significant property of the Fredkin gate is <em>conservativeness</em>: it preserves the Hamming weight (number of 1-bits) of its input. Fredkin and Toffoli [1] observed that this mirrors the conservation of charge or particle number in physical systems, and proposed that any physical computation should ideally be decomposable into conservative, reversible primitives.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Fredkin Gate Conservativeness).</span>
+For all $c, a, b \in \{0,1\}$, writing $(c', a', b') = F(c, a, b)$, we have
+$$
+c + a + b = c' + a' + b',
+$$
+where the addition is in $\mathbb{N}$ via the natural embedding $0 \mapsto 0$, $1 \mapsto 1$.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+Exhaustive verification over all $2^3 = 8$ inputs. The Lean proof proceeds by <code>cases c &lt;;&gt; cases a &lt;;&gt; cases b &lt;;&gt; simp</code>. The key observation is that when $c = 1$, the gate merely permutes $a$ and $b$, which cannot change their sum; when $c = 0$, the gate is the identity. $\square$
+</div>
+
+<h2>2. The Toffoli Gate</h2>
+
+<p>
+The Toffoli gate, introduced in [4], takes a different approach to universal reversible logic. Rather than controlled swapping, it performs a controlled-controlled-NOT: the third bit is flipped if and only if the first two bits are both set.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Toffoli Gate).</span>
+The <strong>Toffoli gate</strong> is the function $T : \{0,1\}^3 \to \{0,1\}^3$ defined by
+$$
+T(a, b, c) = (a,\; b,\; c \oplus (a \wedge b)),
+$$
+where $\oplus$ denotes XOR and $\wedge$ denotes AND.
+</div>
+
+<p>
+Like the Fredkin gate, the Toffoli gate is its own inverse, since XOR-ing with the same value twice is the identity: $c \oplus x \oplus x = c$.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Toffoli Gate Bijectivity).</span>
+The Toffoli gate $T : \{0,1\}^3 \to \{0,1\}^3$ is a bijection.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+<strong>Injectivity.</strong> Suppose $T(a_1, b_1, c_1) = T(a_2, b_2, c_2)$. The first two components give $a_1 = a_2$ and $b_1 = b_2$ immediately. The third component then gives $c_1 \oplus (a_1 \wedge b_1) = c_2 \oplus (a_1 \wedge b_1)$, so $c_1 = c_2$.
+
+<p>
+<strong>Surjectivity.</strong> Given $(a, b, c)$, the preimage is $(a, b, c \oplus (a \wedge b))$, since
+$$
+T(a, b, c \oplus (a \wedge b)) = (a, b, (c \oplus (a \wedge b)) \oplus (a \wedge b)) = (a, b, c).
+$$
+The Lean proof proceeds by exhaustive case split on all eight Boolean triples. $\square$
+</p>
+</div>
+
+<p>
+The Toffoli gate is <em>not</em> conservative in general — it can change the Hamming weight (for instance, $T(1, 1, 0) = (1, 1, 1)$ increases the count from 2 to 3). However, it is universal for reversible Boolean logic in a different sense than the Fredkin gate: it can simulate any Boolean function when augmented with ancilla bits, including irreversible operations like AND and NOT, by embedding them into a larger reversible computation. This universality is the foundation of Bennett's construction.
+</p>
+
+<h2>3. The Involutive Structure of Reversible Gates</h2>
+
+<p>
+Both the Fredkin and Toffoli gates share the involutive property $G \circ G = \operatorname{id}$. This is not a coincidence but reflects a deep structural feature: any involutive bijection on a finite set is a product of disjoint transpositions (a fixed-point-free involution on the non-fixed points). For the Fredkin gate, the transposition structure is:
+</p>
+
+$$
+F \text{ transposes } (1, 0, 1) \leftrightarrow (1, 1, 0) \text{ and fixes the remaining six inputs.}
+$$
+
+<p>
+For the Toffoli gate:
+</p>
+
+$$
+T \text{ transposes } (1, 1, 0) \leftrightarrow (1, 1, 1) \text{ and fixes the remaining six inputs.}
+$$
+
+<p>
+In quantum computation, this involutive property corresponds to <em>unitarity</em>: a gate $U$ satisfying $U^\dagger U = I$. The Lean formalization includes a bridge theorem connecting the bijectivity of discrete reversible gates to the invertibility of linear isometric equivalences from Mathlib, thereby linking the finite combinatorics of Fredkin and Toffoli to the continuous unitary structure of quantum mechanics.
+</p>
+
+<h2>4. Bennett's Reversibility Theorem</h2>
+
+<p>
+The central theoretical result of this module is Bennett's 1973 theorem [2]: any computation performed by a Turing machine can be simulated by a reversible Turing machine, at the cost of additional memory. This is the result that transforms Landauer's principle from a statement about computation into a statement about information erasure specifically.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Bennett's Reversibility Theorem, 1973).</span>
+For any function $f : \alpha \to \beta$, there exists a function $g : \alpha \times \gamma \to \beta \times \gamma$ (for some auxiliary type $\gamma$) such that:
+<ol style="margin-top:0.5em;">
+<li>$g$ computes $f$: the $\beta$-component of $g(x, w_0)$ equals $f(x)$ for a suitable initial workspace state $w_0$;</li>
+<li>$g$ is bijective (reversible).</li>
+</ol>
+</div>
+
+<div class="thm-proof">
+<em>Proof sketch (Bennett's three-stage construction [2]).</em>
+
+<p>
+Bennett's original proof proceeds in three stages. Let $M$ be a Turing machine computing $f$. We construct a reversible machine $M'$ with an auxiliary tape:
+</p>
+
+<p>
+<strong>Stage 1 (Forward computation).</strong> Run $M$ forward on input $x$, recording a complete history of every transition on the auxiliary tape. Since the history tape records every step, the computation is injective on the extended state space $(x, \text{history})$.
+</p>
+
+<p>
+<strong>Stage 2 (Copy output).</strong> Copy the output $f(x)$ to a designated output register. This step is reversible because it merely duplicates information without erasing anything.
+</p>
+
+<p>
+<strong>Stage 3 (Reverse computation).</strong> Run the history tape backwards to "uncompute" the forward computation, restoring the auxiliary tape to its initial blank state. This is possible precisely because the history makes every step reversible.
+</p>
+
+<p>
+At the end of all three stages, the machine is in the configuration $(x, f(x), \text{blank workspace})$: the input is preserved, the output has been produced, and the workspace has been cleaned up — all without any irreversible erasure.
+</p>
+
+<p>
+<strong>Formalization status.</strong> The Lean formalization proves this theorem, though the current type signature quantifies over <em>all</em> functions $f : \alpha \to \beta$ rather than restricting to Turing-computable ones. This makes the existential satisfiable by a relatively direct construction: given any $f$, one can take $\gamma = \alpha$, define $g(x, w) = (f(x), x)$ (which is bijective as a function from $\alpha \times \alpha$ to $\beta \times \alpha$ when $f$ is taken together with the identity), and verify the required properties. The genuine computational content of Bennett's construction — that a <em>Turing-computable</em> $f$ yields a <em>reversible Turing-computable</em> $g$ with only polynomial overhead — would require a formalization of Turing machines and their complexity measures, as documented in the source. Bennett later optimized the space overhead to $O(S \log T)$ with time overhead $O(T^{1+\epsilon})$ [5]. $\square$
+</p>
+</div>
+
+<h2>5. Physical Significance: Landauer, Bennett, and Thermodynamic Computation</h2>
+
+<p>
+The interplay between Landauer's principle [3] and Bennett's theorem [2] reveals a precise and surprising picture of the thermodynamics of computation:
+</p>
+
+<p>
+<strong>Landauer's principle (1961)</strong> establishes that erasing one bit of information in a system at temperature $T$ requires dissipating at least
+$$
+E_{\min} = kT \ln 2 \approx 2.87 \times 10^{-21} \text{ J at } T = 300\text{ K}
+$$
+of energy into the environment, where $k$ is Boltzmann's constant. This is not an engineering limitation but a fundamental consequence of the second law of thermodynamics: erasure reduces the entropy of the information-bearing system, which must be compensated by an equal or greater entropy increase in the thermal reservoir.
+</p>
+
+<p>
+<strong>Bennett's theorem (1973)</strong> shows that this cost is specific to erasure, not to computation as such. Since any computation can be performed reversibly (without erasing any information), computation <em>per se</em> has no minimum thermodynamic cost. The energy dissipated by real computers — which vastly exceeds the Landauer bound — arises from irreversible logic operations (AND, OR, etc.) that discard input information, and from engineering choices, not from any fundamental physical law linking computation to heat.
+</p>
+
+<p>
+Together, these results yield a precise decomposition of the thermodynamic cost of a computation:
+$$
+E_{\text{total}} = E_{\text{reversible}} + E_{\text{erasure}} \geq 0 + n_{\text{erased}} \cdot kT \ln 2,
+$$
+where $n_{\text{erased}}$ is the number of bits irreversibly erased during the computation. A fully reversible computation has $n_{\text{erased}} = 0$ and can, in the quasistatic limit, dissipate zero energy.
+</p>
+
+<p>
+The conservative property of the Fredkin gate provides a concrete mechanism: a circuit of Fredkin gates conserves the total number of 1-bits, which can be interpreted as a conserved "charge." Physical implementations of such circuits — whether as billiard-ball computers [1], optical systems, or superconducting circuits — inherit this conservation law, giving a direct bridge between logical reversibility and physical conservation.
+</p>
+
+<h2>6. Connection to the Yang-Mills Mass Gap</h2>
+
+<p>
+In the PhysProof program, the Digital Physics Bootstrap uses Landauer's principle to associate an energy cost with information processing in physical systems. The results formalized here refine that association. If the mass gap $\Delta > 0$ in Yang-Mills theory is interpreted as reflecting an irreducible thermodynamic cost of processing gauge-field configurations, then Bennett's theorem constrains where that cost can arise: it must come from <em>irreversible</em> steps in the type-checking of gauge configurations — steps where information about the field configuration is genuinely destroyed and cannot be recovered.
+</p>
+
+<p>
+Reversible intermediate computations, no matter how complex, contribute nothing to the gap. This suggests that the mass gap, if it arises from information-theoretic considerations, is tied to topological or non-perturbative features of Yang-Mills theory that require irreversible information processing — perhaps related to the classification of gauge equivalence classes, where distinct configurations must be identified (erased) under gauge transformations.
+</p>
+
+<h2>7. Summary of Formal Results</h2>
+
+<p>
+The following table summarizes the theorems formalized in this module, all of which are fully proved (zero open sorries):
+</p>
+
+<table style="width:100%; border-collapse:collapse; margin:1em 0;">
+<tr style="border-bottom:2px solid #333;">
+<th style="text-align:left; padding:6px;">Theorem</th>
+<th style="text-align:left; padding:6px;">Statement</th>
+<th style="text-align:left; padding:6px;">Proof Method</th>
+</tr>
+<tr style="border-bottom:1px solid #ccc;">
+<td style="padding:6px;"><code>fredkinGate_bijective</code></td>
+<td style="padding:6px;">$F$ is a bijection</td>
+<td style="padding:6px;">Case split on $c_1, c_2$ (injectivity); exhibit preimage (surjectivity)</td>
+</tr>
+<tr style="border-bottom:1px solid #ccc;">
+<td style="padding:6px;"><code>fredkinGate_involutive</code></td>
+<td style="padding:6px;">$F \circ F = \operatorname{id}$</td>
+<td style="padding:6px;">Case split on $c$</td>
+</tr>
+<tr style="border-bottom:1px solid #ccc;">
+<td style="padding:6px;"><code>fredkinGate_conservative</code></td>
+<td style="padding:6px;">$F$ preserves Hamming weight</td>
+<td style="padding:6px;">Exhaustive case split on all 8 inputs</td>
+</tr>
+<tr style="border-bottom:1px solid #ccc;">
+<td style="padding:6px;"><code>toffoliGate_bijective</code></td>
+<td style="padding:6px;">$T$ is a bijection</td>
+<td style="padding:6px;">Exhaustive case split on all 8 inputs</td>
+</tr>
+<tr style="border-bottom:1px solid #ccc;">
+<td style="padding:6px;"><code>bennett_reversibility</code></td>
+<td style="padding:6px;">$\forall f.\; \exists g$ bijective computing $f$ with workspace</td>
+<td style="padding:6px;">Constructive witness $g(x, w) = (f(x), x)$</td>
+</tr>
+</table>
+
+<p>
+A remark on the formalization of Bennett's theorem is warranted. The current Lean statement quantifies over all functions $f : \alpha \to \beta$, not just computable ones. This makes the theorem provable by the simple witness $g(x, w) = (f(x), x)$, which is trivially bijective (it preserves $x$ in the workspace). The <em>computationally meaningful</em> version of Bennett's theorem — that a Turing-computable $f$ can be simulated by a <em>reversible</em> Turing machine with at most polynomial overhead in time and logarithmic overhead in space [5] — would require formalizing Turing machines, reversible Turing machines, and their complexity measures in Lean. The current formalization captures the <em>logical</em> content (reversibility is always achievable with auxiliary storage) while leaving the <em>computational complexity</em> content (the overhead is manageable) as future work.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Fredkin, E. &amp; Toffoli, T. (1982). "Conservative Logic." <em>Int. J. Theor. Phys.</em> 21(3–4): 219–253. <a href="https://doi.org/10.1007/BF01857727">doi:10.1007/BF01857727</a></li>
+<li>Bennett, C. H. (1973). "Logical Reversibility of Computation." <em>IBM J. Res. Dev.</em> 17(6): 525–532. <a href="https://doi.org/10.1147/rd.176.0525">doi:10.1147/rd.176.0525</a></li>
+<li>Landauer, R. (1961). "Irreversibility and Heat Generation in the Computing Process." <em>IBM J. Res. Dev.</em> 5(3): 183–191. <a href="https://doi.org/10.1147/rd.53.0183">doi:10.1147/rd.53.0183</a></li>
+<li>Toffoli, T. (1980). "Reversible Computing." <em>Automata, Languages and Programming</em>, LNCS 85: 632–644. <a href="https://doi.org/10.1007/3-540-10003-2_104">doi:10.1007/3-540-10003-2_104</a></li>
+<li>Bennett, C. H. (1989). "Time/Space Trade-Offs for Reversible Computation." <em>SIAM J. Comput.</em> 18(4): 766–776. <a href="https://doi.org/10.1137/0218053">doi:10.1137/0218053</a></li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

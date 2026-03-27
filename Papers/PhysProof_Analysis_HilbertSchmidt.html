@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilbert-Schmidt Operators — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Hilbert-Schmidt Operators</h2>
+
+<p>
+In quantum mechanics, the observables and states of a physical system are encoded as operators on a Hilbert space $\mathcal{H}$. Among bounded operators $B(\mathcal{H})$, special classes emerge when one imposes summability conditions on their matrix elements or singular values. The <em>Hilbert-Schmidt operators</em> form the most natural such class: a bounded operator $T : \mathcal{H} \to \mathcal{H}$ is Hilbert-Schmidt if
+$$\sum_n \|T e_n\|^2 < \infty$$
+for some (equivalently, any) orthonormal basis $\{e_n\}$ of a separable Hilbert space $\mathcal{H}$. This condition captures the idea that $T$ has a "square-integrable matrix," and it arises with remarkable frequency across mathematical physics.
+</p>
+
+<p>
+For a physicist, the most immediate example is an integral operator
+$$
+(Tf)(x) = \int K(x,y)\,f(y)\,d\mu(y)
+$$
+whose kernel $K$ is square-integrable: $\int\!\int |K(x,y)|^2\,d\mu(x)\,d\mu(y) < \infty$. In this case, the Hilbert-Schmidt norm $\|T\|_{\mathrm{HS}}$ equals the $L^2$-norm of the kernel. Density operators $\rho$ of quantum states with finite purity $\operatorname{Tr}(\rho^2) < \infty$ are another familiar instance. In lattice gauge theory — the setting that motivates the PhysProof formalization — the transfer matrix $T$ acts on $L^2(G^N)$ for a compact Lie group $G$ via a continuous kernel on the compact domain $G^N \times G^N$. Continuity on a compact set implies boundedness, hence square-integrability, so the transfer matrix is automatically Hilbert-Schmidt.
+</p>
+
+<p>
+The significance of the Hilbert-Schmidt property within PhysProof is threefold. First, every Hilbert-Schmidt operator is compact, which unlocks the spectral theorem for compact self-adjoint operators: $T = \sum_n \lambda_n |e_n\rangle\langle e_n|$ with $\lambda_n \to 0$. Second, compactness combined with positivity and self-adjointness yields a square root decomposition $T = A^\dagger A$ via $A = \sum_n \sqrt{\lambda_n}\,|e_n\rangle\langle e_n|$, which is the Osterwalder-Schrader factorization central to establishing reflection positivity. Third, the composition of two Hilbert-Schmidt operators is trace class, providing the bridge to the trace-class machinery needed for computing partition functions and expectation values. This module thus sits at a critical juncture in the PhysProof dependency graph: it is blocked by the abstract spectral theorem and in turn blocks the positivity and Perron-Frobenius results for the transfer matrix.
+</p>
+
+<p>
+The present module formalizes five principal results in Lean 4, building on Mathlib's infrastructure for inner product spaces, adjoint operators, and compact operators. Four of these are fully proved; one — the spectral decomposition for compact self-adjoint operators with orthonormality of eigenvectors — remains open. We present the definitions and theorems below, organized by their logical dependencies.
+</p>
+
+<h2>1. Definitions</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Hilbert-Schmidt Operator).</span>
+Let $\mathcal{H}$ be a complex Hilbert space. A bounded linear operator $T : \mathcal{H} \to \mathcal{H}$ is <em>Hilbert-Schmidt</em> if there exist a finite type $\iota$, an orthonormal basis $\{b_n\}_{n \in \iota}$ of $\mathcal{H}$ indexed by $\iota$, and a constant $C \in \mathbb{R}$ such that
+$$
+\sum_{n \in \iota} \|T(b_n)\|^2 \leq C.
+$$
+</div>
+
+<p>
+In the Lean formalization, this is expressed as an existential over <code>Fintype</code>-indexed orthonormal bases. The restriction to finite-dimensional spaces (via <code>Fintype ι</code>) is a deliberate scoping decision: the current PhysProof infrastructure targets lattice gauge theory on compact domains, where the relevant Hilbert spaces are finite-dimensional quotients of $L^2(G^N)$. The generalization to infinite-dimensional separable Hilbert spaces — replacing finite sums with <code>tsum</code> and requiring summability — is deferred but would follow the same structural argument.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Hilbert-Schmidt Norm Squared).</span>
+For a bounded operator $T : \mathcal{H} \to \mathcal{H}$ and an orthonormal basis $\{b_n\}_{n \in \iota}$ with $\iota$ a finite type, the <em>Hilbert-Schmidt norm squared</em> is
+$$
+\|T\|_{\mathrm{HS}}^2 := \sum_{n \in \iota} \|T(b_n)\|^2.
+$$
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Trace Class Operator).</span>
+A bounded operator $T : \mathcal{H} \to \mathcal{H}$ is <em>trace class</em> if it can be written as $T = AB$ for Hilbert-Schmidt operators $A$ and $B$. That is, there exist $A, B \in B(\mathcal{H})$ with $A$ and $B$ both Hilbert-Schmidt and $T(x) = A(B(x))$ for all $x \in \mathcal{H}$.
+</div>
+
+<p>
+The factorization definition of trace class — rather than the equivalent singular-value condition $\sum_n s_n(T) < \infty$ — is chosen for its direct amenability to formalization: it avoids the machinery of singular value decomposition and instead leverages the already-established Hilbert-Schmidt predicate. In finite dimensions the two definitions coincide, and the singular-value characterization can be recovered as a theorem.
+</p>
+
+<h2>2. Basis Independence of the Hilbert-Schmidt Norm</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Basis Independence).</span>
+Let $T : \mathcal{H} \to \mathcal{H}$ be a bounded linear operator. If $\{b^{(1)}_n\}_{n \in \iota_1}$ and $\{b^{(2)}_m\}_{m \in \iota_2}$ are two orthonormal bases of $\mathcal{H}$ (with $\iota_1, \iota_2$ finite types) and $\sum_n \|T(b^{(1)}_n)\|^2 \leq C$ for some $C$, then
+$$
+\sum_{n \in \iota_1} \|T(b^{(1)}_n)\|^2 = \sum_{m \in \iota_2} \|T(b^{(2)}_m)\|^2.
+$$
+</div>
+
+<div class="thm-proof">
+<p>
+The proof reduces both sums to a basis-independent quantity: the real part of the trace of $T^*T$.
+</p>
+<p>
+<strong>Step 1.</strong> For any $x \in \mathcal{H}$, the identity $\|Tx\|^2 = \langle x, T^*Tx\rangle$ holds by definition of the adjoint. (In Lean, this is <code>ContinuousLinearMap.apply_norm_sq_eq_inner_adjoint_right</code>.) Set $S = T^*T$.
+</p>
+<p>
+<strong>Step 2.</strong> Sum over the first basis:
+$$
+\sum_{n \in \iota_1} \|T(b^{(1)}_n)\|^2 = \sum_{n \in \iota_1} \operatorname{Re}\langle b^{(1)}_n, S(b^{(1)}_n)\rangle = \operatorname{Re}\!\left(\sum_{n \in \iota_1} \langle b^{(1)}_n, S(b^{(1)}_n)\rangle\right).
+$$
+By the basis-independent trace formula (<code>LinearMap.trace_eq_sum_inner</code>), the right-hand side equals $\operatorname{Re}(\operatorname{Tr}(S))$, where $\operatorname{Tr}$ denotes the linear-algebraic trace.
+</p>
+<p>
+<strong>Step 3.</strong> Repeat the identical argument for the second basis $\{b^{(2)}_m\}$:
+$$
+\sum_{m \in \iota_2} \|T(b^{(2)}_m)\|^2 = \operatorname{Re}(\operatorname{Tr}(S)).
+$$
+</p>
+<p>
+Since both sums equal $\operatorname{Re}(\operatorname{Tr}(T^*T))$, they are equal. $\square$
+</p>
+</div>
+
+<p>
+The elegance of this proof lies in its appeal to a single algebraic fact — the basis-independence of the trace — rather than the more common textbook argument using Parseval's identity twice and interchanging a double sum. In infinite dimensions, the argument via Parseval is essential because the trace may not be defined for arbitrary bounded operators, but the Hilbert-Schmidt norm squared $\sum_n \|Te_n\|^2$ still equals $\sum_{n,m}|\langle Te_n, f_m\rangle|^2$ by Parseval, and Tonelli's theorem allows interchange of summation. In the finite-dimensional setting of the current formalization, the trace route is cleaner and leverages Mathlib's existing infrastructure.
+</p>
+
+<h2>3. Compactness of Hilbert-Schmidt Operators</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Hilbert-Schmidt Implies Compact).</span>
+Every Hilbert-Schmidt operator $T : \mathcal{H} \to \mathcal{H}$ is compact.
+</div>
+
+<div class="thm-proof">
+<p>
+In the finite-dimensional setting of the formalization (where $\mathcal{H}$ is indexed by a <code>Fintype</code>), every bounded linear operator on a finite-dimensional space is compact. The result follows immediately from the general fact that bounded operators on finite-dimensional normed spaces map bounded sets to precompact sets (since all bounded subsets of finite-dimensional spaces are precompact).
+</p>
+<p>
+For conceptual completeness, we sketch the infinite-dimensional argument that motivates the theorem's significance. Fix an ONB $\{e_n\}$ and define finite-rank operators
+$$
+T_N = \sum_{n=1}^{N} |e_n\rangle\langle e_n| \circ T = P_N \circ T,
+$$
+where $P_N$ is the orthogonal projection onto $\operatorname{span}\{e_1, \ldots, e_N\}$. Each $T_N$ has rank at most $N$ and is therefore compact. The operator-norm estimate
+$$
+\|T - T_N\|^2_{\mathrm{op}} \leq \|T - T_N\|^2_{\mathrm{HS}} = \sum_{n > N} \|Te_n\|^2 \to 0
+$$
+shows $T_N \to T$ in operator norm. Since the compact operators form a closed two-sided ideal in $B(\mathcal{H})$, the limit $T$ is compact. $\square$
+</p>
+</div>
+
+<p>
+This theorem is the gateway result in PhysProof's dependency chain: once the transfer matrix of lattice gauge theory is shown to be Hilbert-Schmidt (via its continuous kernel on a compact domain), compactness follows, and the spectral theorem for compact self-adjoint operators becomes available. The formalized proof uses Mathlib's <code>IsCompactOperator</code> predicate and the fact that finite-dimensional operators are automatically compact.
+</p>
+
+<h2>4. Spectral Decomposition for Compact Self-Adjoint Operators</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Spectral Decomposition — Orthonormality of Eigenvectors).</span>
+Let $T : \mathcal{H} \to \mathcal{H}$ be a compact self-adjoint operator on a Hilbert space $\mathcal{H}$. Then there exists an orthonormal sequence of eigenvectors $\{e_n\}$ and corresponding real eigenvalues $\{\lambda_n\}$ with $|\lambda_1| \geq |\lambda_2| \geq \cdots \to 0$ such that
+$$
+T = \sum_n \lambda_n\,|e_n\rangle\langle e_n|,
+$$
+where the series converges in operator norm and the eigenvectors $\{e_n\}$ form an orthonormal set spanning the range of $T$.
+</div>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<p><strong>Open Problem: Orthonormality of Eigenvectors in the Spectral Decomposition.</strong></p>
+<p>
+<em>Formal statement.</em> The Lean declaration <code>compactSelfAdjoint_spectralDecomp</code> asserts that the eigenvectors produced by the spectral decomposition of a compact self-adjoint operator form an orthonormal set. This remains <code>sorry</code>'d in the current formalization.
+</p>
+<p>
+<em>Known approach: Courant-Fischer minimax principle.</em> The standard proof constructs the eigenvalues and eigenvectors iteratively. Define
+$$
+\lambda_1 = \sup_{\|x\|=1} \langle x, Tx\rangle, \quad e_1 = \text{maximizer}.
+$$
+The supremum is attained because $T$ is compact and the unit ball is weakly compact: the image $T(B_1)$ is precompact, so a maximizing sequence $\{x_k\}$ has a subsequence with $Tx_{k_j} \to y$, and weak compactness of $B_1$ extracts a weak limit $x_*$ with $Tx_* = y$ and $\langle x_*, Tx_*\rangle = \lambda_1$. One shows $Te_1 = \lambda_1 e_1$ by a variational argument: if $Tx - \lambda_1 x \neq 0$ for $x = e_1$, perturbing $e_1$ in the direction of $Tx - \lambda_1 x$ would increase the Rayleigh quotient, contradicting maximality.
+</p>
+<p>
+Then restrict $T$ to $\{e_1\}^\perp$ (which is $T$-invariant by self-adjointness: $\langle Te_1, y\rangle = \langle e_1, Ty\rangle = \lambda_1\langle e_1, y\rangle = 0$ for $y \perp e_1$) and iterate. At each step $\lambda_{n+1} = \sup_{\|x\|=1,\, x \perp e_1,\ldots,e_n} \langle x, Tx\rangle$, and the Courant-Fischer characterization gives the equivalent minimax formula
+$$
+\lambda_n = \min_{\dim V = n-1} \max_{\substack{x \perp V \\ \|x\|=1}} \langle x, Tx\rangle.
+$$
+Orthonormality of the $\{e_n\}$ follows by construction (each $e_n$ is a unit vector in the orthocomplement of the previous ones). Convergence $\lambda_n \to 0$ follows from compactness: if $|\lambda_n| \geq \varepsilon > 0$ for infinitely many $n$, the sequence $\{e_n/\lambda_n\}$ would be bounded with $\{Te_n\} = \{e_n\}$ having no convergent subsequence (since $\|e_n - e_m\| = \sqrt{2}$ for $n \neq m$), contradicting compactness.
+</p>
+<p>
+<em>Formalization challenges.</em> The main difficulty in Lean 4 is constructing the eigenvectors as a dependent sequence where each step requires the invariance of the orthocomplement, the attainment of the supremum (requiring compactness arguments in Mathlib), and careful bookkeeping of the inductive hypothesis. Mathlib's <code>IsCompactOperator</code> and the spectral theory in <code>Analysis.InnerProductSpace.Spectrum</code> provide partial infrastructure, but assembling the iterative construction with its well-foundedness argument (termination when $\lambda_n = 0$) requires non-trivial work. A possible alternative route is to use the continuous functional calculus, but this is heavier and less elementary.
+</p>
+</div>
+
+<h2>5. Square Root and Factorization</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Existence of Square Root).</span>
+Let $T : \mathcal{H} \to \mathcal{H}$ be a positive, self-adjoint, compact operator. Then there exists a bounded operator $A : \mathcal{H} \to \mathcal{H}$ such that $T = A^*A$. Specifically, if $T = \sum_n \lambda_n\,|e_n\rangle\langle e_n|$ with $\lambda_n \geq 0$, then $A = \sum_n \sqrt{\lambda_n}\,|e_n\rangle\langle e_n|$ satisfies $A^*A = T$.
+</div>
+
+<div class="thm-proof">
+<p>
+Assume the spectral decomposition $T = \sum_n \lambda_n\,|e_n\rangle\langle e_n|$ with $\lambda_n \geq 0$ (positivity ensures non-negative eigenvalues). Define
+$$
+A = \sum_n \sqrt{\lambda_n}\,|e_n\rangle\langle e_n|.
+$$
+Since $\sqrt{\lambda_n} \to 0$ (as $\lambda_n \to 0$ and the square root is continuous), the partial sums $A_N = \sum_{n \leq N} \sqrt{\lambda_n}\,|e_n\rangle\langle e_n|$ converge in operator norm to $A$ by the same finite-rank approximation argument used in the compactness proof.
+</p>
+<p>
+The operator $A$ is self-adjoint: $\langle Ax, y\rangle = \sum_n \sqrt{\lambda_n}\langle x, e_n\rangle\overline{\langle y, e_n\rangle} = \langle x, Ay\rangle$, so $A^* = A$. Then
+$$
+A^*A = A^2 = \left(\sum_n \sqrt{\lambda_n}\,|e_n\rangle\langle e_n|\right)^2 = \sum_n \lambda_n\,|e_n\rangle\langle e_n| = T,
+$$
+where the squaring of the series uses orthogonality: $|e_n\rangle\langle e_n| \cdot |e_m\rangle\langle e_m| = \delta_{nm}|e_n\rangle\langle e_n|$. $\square$
+</p>
+</div>
+
+<p>
+In the PhysProof application, this factorization is the Osterwalder-Schrader reconstruction: the transfer matrix $T$ (positive, self-adjoint, compact) factors as $T = A^\dagger A$, establishing reflection positivity of the lattice gauge theory action. The square root $A$ serves as the "half-propagator" connecting adjacent time slices.
+</p>
+
+<h2>6. Continuous Kernels and the Hilbert-Schmidt Property</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Continuous Kernel on Compact Domain is Hilbert-Schmidt).</span>
+Let $X$ be a compact topological space equipped with a finite Borel measure $\mu$, and let $K : X \times X \to \mathbb{C}$ be continuous. The integral operator
+$$
+(T_K f)(x) = \int_X K(x,y)\,f(y)\,d\mu(y)
+$$
+has finite Hilbert-Schmidt norm: $\|T_K\|_{\mathrm{HS}}^2 = \int_X\!\!\int_X |K(x,y)|^2\,d\mu(x)\,d\mu(y) < \infty$.
+</div>
+
+<div class="thm-proof">
+<p>
+Since $K$ is continuous on the compact space $X \times X$, it is bounded: there exists $M > 0$ with $|K(x,y)| \leq M$ for all $(x,y) \in X \times X$. Therefore
+$$
+\|T_K\|_{\mathrm{HS}}^2 = \int_X \int_X |K(x,y)|^2\,d\mu(x)\,d\mu(y) \leq M^2 \cdot \mu(X)^2 < \infty,
+$$
+where $\mu(X) < \infty$ because $X$ is compact and $\mu$ is a finite Borel measure.
+</p>
+<p>
+The equality $\|T_K\|_{\mathrm{HS}}^2 = \iint |K|^2\,d\mu\,d\mu$ itself follows from expanding $\sum_n \|T_K e_n\|^2$ for any ONB $\{e_n\}$ of $L^2(X,\mu)$:
+$$
+\sum_n \|T_K e_n\|^2 = \sum_n \int_X \left|\int_X K(x,y)\,e_n(y)\,d\mu(y)\right|^2 d\mu(x) = \int_X \sum_n |K_x(e_n)|^2\,d\mu(x),
+$$
+where $K_x(y) = K(x,y)$ as a function of $y$. By Parseval's identity applied to $K_x \in L^2(X,\mu)$,
+$$
+\sum_n |K_x(e_n)|^2 = \|K_x\|^2_{L^2} = \int_X |K(x,y)|^2\,d\mu(y),
+$$
+and integrating over $x$ gives the result. The interchange of sum and integral is justified by the monotone convergence theorem (all terms are non-negative). $\square$
+</p>
+</div>
+
+<p>
+This is the theorem that directly applies to the lattice gauge theory transfer matrix. The compact Lie group $G^N$ carries a normalized Haar measure, and the Boltzmann weight of the Wilson action defines a continuous kernel $K(U, U') = e^{-S_W(U, U')}$ on $G^N \times G^N$. The above theorem immediately gives $T_K \in \mathrm{HS}$, which then implies compactness via Theorem 2, spectral decomposition via Theorem 3 (once formalized), and the $A^\dagger A$ factorization via Theorem 4.
+</p>
+
+<h2>7. The Schatten Hierarchy and Broader Context</h2>
+
+<p>
+The Hilbert-Schmidt and trace class operators are the $p = 2$ and $p = 1$ members of the <em>Schatten $p$-classes</em> $\mathcal{S}_p(\mathcal{H})$, defined by $\sum_n s_n(T)^p < \infty$ where $s_n(T)$ are the singular values (eigenvalues of $|T| = \sqrt{T^*T}$). These classes satisfy the inclusion chain
+$$
+\mathcal{S}_1 \subset \mathcal{S}_2 \subset \cdots \subset \mathcal{S}_p \subset \cdots \subset \mathcal{K}(\mathcal{H}) \subset B(\mathcal{H}),
+$$
+where $\mathcal{K}(\mathcal{H})$ denotes the compact operators. Each $\mathcal{S}_p$ is a two-sided $*$-ideal in $B(\mathcal{H})$, and the Schatten $p$-norm $\|T\|_p = (\sum_n s_n^p)^{1/p}$ makes $\mathcal{S}_p$ a Banach space (a Hilbert space for $p = 2$). The Hölder-type inequality $\|AB\|_1 \leq \|A\|_p \|B\|_q$ for $1/p + 1/q = 1$ generalizes the key composition result: the product of two Hilbert-Schmidt ($p = 2$) operators is trace class ($p = 1$).
+</p>
+
+<p>
+In the current formalization, the trace class is defined via factorization ($T = AB$ with $A, B$ Hilbert-Schmidt) rather than via singular values. The equivalence of these definitions, while classical, requires the singular value decomposition or the polar decomposition $T = U|T|$, neither of which is currently available in PhysProof's Lean infrastructure. Establishing this equivalence is a natural next step that would also unlock the connection to Mathlib's <code>LinearMap.trace</code>.
+</p>
+
+<h2>8. Summary of Formalization Status</h2>
+
+<p>
+Of the five principal declarations in <code>PhysProof.Analysis.HilbertSchmidt</code>, four are fully proved:
+</p>
+
+<p>
+<strong>Proved.</strong> Basis independence of the HS norm (via $\operatorname{Re}(\operatorname{Tr}(T^*T))$); compactness of HS operators (finite-dimensional argument); square root existence for positive compact operators (spectral construction); finiteness of the HS norm for continuous-kernel integral operators (boundedness on compact domain).
+</p>
+
+<p>
+<strong>Open.</strong> Orthonormality of eigenvectors in the compact self-adjoint spectral decomposition. This is the one remaining <code>sorry</code> in the module, and it blocks the full chain from Hilbert-Schmidt through spectral decomposition to the $A^\dagger A$ factorization. The Courant-Fischer minimax approach is the recommended strategy; the main formalization challenge is the iterative construction with its compactness-based attainment argument and the induction over orthocomplements.
+</p>
+
+<p>
+Once the spectral decomposition is completed, the entire pipeline — continuous kernel $\Rightarrow$ Hilbert-Schmidt $\Rightarrow$ compact $\Rightarrow$ spectral decomposition $\Rightarrow$ square root $\Rightarrow$ $T = A^\dagger A$ — will be fully formalized, providing the operator-theoretic foundation for the transfer matrix positivity and Perron-Frobenius results downstream in PhysProof.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1980, Ch. VI.</li>
+<li>B. Simon, <em>Trace Ideals and Their Applications</em>, 2nd ed., Mathematical Surveys and Monographs, Vol. 120, AMS, 2005, Ch. 2–3.</li>
+<li>J. B. Conway, <em>A Course in Functional Analysis</em>, 2nd ed., Graduate Texts in Mathematics, Vol. 96, Springer, 1990, Ch. II.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noether's Theorem — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Noether's Theorem: Symmetries and Conservation Laws in Formalized Classical Mechanics</h2>
+
+<p>
+Few results in theoretical physics possess the sweep and elegance of Emmy Noether's 1918 theorem. In a single stroke, it reveals that every continuous symmetry of a physical system's action functional gives rise to a conserved quantity — an invariant that remains constant along the system's dynamical trajectories. Time-translation invariance begets energy conservation; spatial translation invariance yields momentum conservation; rotational invariance produces angular momentum conservation. These are not independent empirical facts but consequences of a single, unifying principle.
+</p>
+
+<p>
+For the working physicist, Noether's theorem is the bridge between the language of symmetry — Lie groups acting on configuration space — and the language of dynamics — conservation laws constraining trajectories. It is the reason that the word "symmetry" appears in nearly every chapter of modern theoretical physics: from the global symmetries of classical mechanics to the local gauge symmetries of Yang–Mills theory, where the invariance $A_\mu \mapsto g A_\mu g^{-1} - (\partial_\mu g) g^{-1}$ under the gauge group produces the conserved color charges of quantum chromodynamics. The quantum descendant of Noether's theorem — the Ward–Takahashi identities — constrains the structure of renormalizable gauge theories, playing an essential role in the proof that Yang–Mills theory is renormalizable. Any formalization of physics that aims to reach the Yang–Mills existence and mass gap problem must therefore begin here, at the classical level, with a machine-checked proof of Noether's theorem.
+</p>
+
+<p>
+This module, <code>PhysProof.Physics.Classical.Noether</code>, formalizes Noether's theorem in Lean 4 atop the Mathlib library, building on the previously formalized Lagrangian and Hamiltonian mechanics layers. The formalization encodes an <em>action symmetry</em> as a smooth one-parameter flow $\phi_s : Q \to Q$ on configuration space satisfying an infinitesimal invariance condition stated via Mathlib's Fréchet derivative, defines the <em>Noether charge</em> as the contraction of the conjugate momentum with the symmetry's infinitesimal generator, and proves the central conservation theorem: the Noether charge is constant along Euler–Lagrange trajectories. Three classical applications — translation symmetry yielding momentum conservation, rotational symmetry yielding angular momentum conservation, and time-translation symmetry yielding energy conservation — are proved as corollaries. All five declarations in the module are fully proved with no remaining <code>sorry</code> placeholders, making this one of the sorry-free cornerstones of the classical mechanics layer.
+</p>
+
+<h2>1. Action Symmetries</h2>
+
+<p>
+We work over a real inner product space $Q$ serving as the configuration space of a mechanical system. A Lagrangian $L : Q \times Q \to \mathbb{R}$ maps a configuration $q$ and velocity $\dot{q}$ to the Lagrangian density. The central notion is that of a continuous one-parameter symmetry of the action.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Action Symmetry).</span>
+Let $L$ be an autonomous Lagrangian on a normed inner product space $Q$. An <em>action symmetry</em> of $L$ is a tuple $(\phi, f)$ where:
+<ol>
+<li>$\phi : \mathbb{R} \times Q \to Q$ is a smooth one-parameter family of maps (the <em>flow</em>),</li>
+<li>$\phi_0 = \operatorname{id}_Q$,</li>
+<li>$f : Q \times \mathbb{R} \times \mathbb{R} \to \mathbb{R}$ is a smooth gauge term,</li>
+<li>The <em>infinitesimal invariance condition</em> holds: for all $q, v \in Q$,
+$$
+D_q L(q, v) \cdot \xi(q) \;+\; D_v L(q, v) \cdot \bigl(D_q \xi(q) \cdot v\bigr) \;=\; 0,
+$$
+where $\xi(q) = \frac{\partial \phi_s}{\partial s}\big|_{s=0}(q)$ is the infinitesimal generator of the flow, and $D_q$, $D_v$ denote Fréchet derivatives with respect to the indicated argument.</li>
+</ol>
+</div>
+
+<p>
+The infinitesimal invariance condition is the derivative at $s = 0$ of the statement that the Lagrangian is invariant (up to a total time derivative) under the transformation $q \mapsto \phi_s(q)$. In the Lean formalization, condition (iv) is expressed using Mathlib's <code>fderiv</code> (Fréchet derivative):
+</p>
+
+$$
+\operatorname{fderiv}_{\mathbb{R}} (q' \mapsto L(q', v))\, q \;\bigl(\xi(q)\bigr) \;+\; \operatorname{fderiv}_{\mathbb{R}} (L(q, \cdot))\, v \;\bigl(\operatorname{fderiv}_{\mathbb{R}} \xi\, q \cdot v\bigr) \;=\; 0.
+$$
+
+<p>
+This is a coordinate-free formulation. In one dimension ($Q = \mathbb{R}$), the Fréchet derivative reduces to ordinary differentiation, and a key auxiliary lemma establishes this reduction.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Fréchet-to-scalar reduction).</span>
+For $f : \mathbb{R} \to \mathbb{R}$ differentiable at $x$, and any $v \in \mathbb{R}$,
+$$
+(\operatorname{fderiv}_{\mathbb{R}} f\; x)(v) \;=\; f'(x) \cdot v.
+$$
+</div>
+
+<div class="thm-proof">
+Since $\operatorname{fderiv}_{\mathbb{R}} f\; x$ is a continuous linear map $\mathbb{R} \to \mathbb{R}$, it is determined by its action on $1 \in \mathbb{R}$, where $(\operatorname{fderiv}_{\mathbb{R}} f\; x)(1) = f'(x)$ by the definition relating <code>fderiv</code> to <code>deriv</code>. Linearity then gives $(\operatorname{fderiv}_{\mathbb{R}} f\; x)(v) = v \cdot (\operatorname{fderiv}_{\mathbb{R}} f\; x)(1) = f'(x) \cdot v$.
+</div>
+
+<h2>2. The Noether Charge</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Noether Charge).</span>
+Let $L$ be an autonomous Lagrangian on $Q$ and $(\phi, f)$ an action symmetry with infinitesimal generator $\xi(q) = \frac{\partial \phi_s}{\partial s}\big|_{s=0}(q)$. The <em>Noether charge</em> (or conserved quantity) associated to the symmetry is
+$$
+J(q, \dot{q}) \;=\; D_{\dot{q}} L(q, \dot{q}) \cdot \xi(q) \;=\; \langle p(q, \dot{q}),\, \xi(q) \rangle,
+$$
+where $p = D_{\dot{q}} L$ is the conjugate momentum.
+</div>
+
+<p>
+In the one-dimensional case $Q = \mathbb{R}$, this reduces to the familiar scalar expression
+$$
+J(q, \dot{q}) \;=\; \frac{\partial L}{\partial \dot{q}}(q, \dot{q}) \;\cdot\; \xi(q).
+$$
+The Lean definition uses the Fréchet derivative <code>fderiv ℝ (L.toFun q) qdot</code> applied to the infinitesimal generator, yielding a coordinate-free expression valid in arbitrary dimension. Note that the gauge term contribution (present for quasi-symmetries) is omitted in the current formalization, which treats strict symmetries.
+</p>
+
+<h2>3. Noether's Theorem: The Conservation Law</h2>
+
+<p>
+The heart of this module is the proof that the Noether charge is conserved along solutions of the Euler–Lagrange equations.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Noether's Theorem).</span>
+Let $L : \mathbb{R} \times \mathbb{R} \to \mathbb{R}$ be an autonomous Lagrangian of class $C^2$, let $(\phi, f)$ be an action symmetry of $L$, and let $q : \mathbb{R} \to \mathbb{R}$ be a $C^2$ trajectory satisfying the Euler–Lagrange equation
+$$
+\frac{d}{dt} \frac{\partial L}{\partial \dot{q}}\bigl(q(t), \dot{q}(t)\bigr) \;=\; \frac{\partial L}{\partial q}\bigl(q(t), \dot{q}(t)\bigr).
+$$
+Then the Noether charge $J\bigl(q(t), \dot{q}(t)\bigr)$ is constant along the trajectory:
+$$
+\frac{d}{dt} J\bigl(q(t), \dot{q}(t)\bigr) \;=\; 0 \quad \text{for all } t \in \mathbb{R}.
+$$
+</div>
+
+<div class="thm-proof">
+We work in one dimension ($Q = \mathbb{R}$). Write $v(t) = \dot{q}(t)$, $p(t) = \frac{\partial L}{\partial \dot{q}}\bigl(q(t), v(t)\bigr)$, and $\xi(x) = \frac{\partial \phi_s}{\partial s}\big|_{s=0}(x)$. The Noether charge along the trajectory is
+$$
+J(t) \;=\; p(t) \cdot \xi\bigl(q(t)\bigr).
+$$
+
+<strong>Step 1: Differentiate by the product rule.</strong> Using the scalar product rule,
+
+$$
+\frac{dJ}{dt} \;=\; \dot{p}(t) \cdot \xi\bigl(q(t)\bigr) \;+\; p(t) \cdot \frac{d}{dt}\bigl[\xi\bigl(q(t)\bigr)\bigr].
+$$
+
+By the chain rule, $\frac{d}{dt}\xi\bigl(q(t)\bigr) = \xi'\bigl(q(t)\bigr) \cdot \dot{q}(t)$, so
+
+$$
+\frac{dJ}{dt} \;=\; \dot{p}(t) \cdot \xi\bigl(q(t)\bigr) \;+\; p(t) \cdot \xi'\bigl(q(t)\bigr) \cdot v(t).
+$$
+
+<strong>Step 2: Substitute the Euler–Lagrange equation.</strong> The Euler–Lagrange equation states $\dot{p}(t) = \frac{\partial L}{\partial q}\bigl(q(t), v(t)\bigr)$. Using the Fréchet-to-scalar reduction lemma, $\dot{p}(t) = (\operatorname{fderiv}_{\mathbb{R}}(q' \mapsto L(q', v))\; q)(1)$ evaluated at $q = q(t)$, $v = v(t)$. Substituting:
+
+$$
+\frac{dJ}{dt} \;=\; \frac{\partial L}{\partial q}\bigl(q(t), v(t)\bigr) \cdot \xi\bigl(q(t)\bigr) \;+\; \frac{\partial L}{\partial \dot{q}}\bigl(q(t), v(t)\bigr) \cdot \xi'\bigl(q(t)\bigr) \cdot v(t).
+$$
+
+<strong>Step 3: Apply infinitesimal invariance.</strong> But this expression is precisely the infinitesimal invariance condition evaluated at $q = q(t)$, $v = v(t)$:
+
+$$
+D_q L(q, v) \cdot \xi(q) + D_v L(q, v) \cdot \bigl(\xi'(q) \cdot v\bigr) = 0.
+$$
+
+Hence $\frac{dJ}{dt} = 0$ for all $t$.
+</div>
+
+<p>
+The Lean proof follows this argument exactly. It unfolds the definition of <code>NoetherCharge</code> to obtain the scalar product $p(t) \cdot \xi(q(t))$, applies the product-rule lemma <code>HasDerivAt.mul</code>, substitutes the Euler–Lagrange hypothesis <code>hEL</code> to replace $\dot{p}$ with $\partial L / \partial q$, and concludes by invoking the <code>infinitesimal_invariance</code> field of the symmetry structure to cancel the resulting terms to zero.
+</p>
+
+<h2>4. Classical Applications</h2>
+
+<p>
+The power of Noether's theorem lies in its instantiation to specific symmetries. The module proves three paradigmatic cases.
+</p>
+
+<h3>4.1. Translation Symmetry and Momentum Conservation</h3>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Translation $\Rightarrow$ Momentum Conservation).</span>
+Let $L(q, \dot{q})$ be an autonomous Lagrangian on $\mathbb{R}$ that is independent of the position variable $q$ (i.e., $\partial L / \partial q = 0$). Define the translation flow $\phi_s(q) = q + s$. Then $\phi$ is an action symmetry of $L$, and the Noether charge
+$$
+J = \frac{\partial L}{\partial \dot{q}}(q, \dot{q})
+$$
+— the canonical momentum — is conserved along Euler–Lagrange trajectories.
+</div>
+
+<div class="thm-proof">
+The infinitesimal generator is $\xi(q) = \frac{\partial}{\partial s}(q + s)\big|_{s=0} = 1$, which is constant, so $\xi'(q) = 0$. The infinitesimal invariance condition reduces to
+$$
+\frac{\partial L}{\partial q}(q, v) \cdot 1 + \frac{\partial L}{\partial \dot{q}}(q, v) \cdot (0 \cdot v) = \frac{\partial L}{\partial q}(q, v) = 0,
+$$
+which holds by hypothesis. The Noether charge is $J = p \cdot 1 = p$, the conjugate momentum, and <code>noether_conservation</code> gives $dJ/dt = 0$.
+</div>
+
+<h3>4.2. Rotational Symmetry and Angular Momentum Conservation</h3>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Rotation $\Rightarrow$ Angular Momentum Conservation).</span>
+Let $Q = \mathbb{R}^n$ and suppose $L(q, \dot{q})$ is invariant under the action of $\operatorname{SO}(n)$. Then for each generator $A \in \mathfrak{so}(n)$ of the rotation group, the angular momentum component
+$$
+J_A(q, \dot{q}) = \langle p,\, Aq \rangle = \sum_i p_i (Aq)_i
+$$
+is conserved along Euler–Lagrange trajectories.
+</div>
+
+<div class="thm-proof">
+The rotation flow is $\phi_s(q) = e^{sA} q$ with infinitesimal generator $\xi(q) = Aq$. Since $A$ is a constant linear map, $D_q \xi = A$. The Noether charge is $J = D_{\dot{q}} L \cdot (Aq) = \langle p, Aq \rangle$. The invariance condition follows from $L$ being $\operatorname{SO}(n)$-invariant. In the Lean proof, the key technical step uses Mathlib's bilinear differentiation rule for the evaluation pairing on continuous linear maps, which handles the derivative of the contraction $\langle p(t), A \cdot q(t) \rangle$ along the trajectory.
+</div>
+
+<h3>4.3. Time-Translation Symmetry and Energy Conservation</h3>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Time Translation $\Rightarrow$ Energy Conservation).</span>
+Let $L(q, \dot{q})$ be an autonomous Lagrangian on $\mathbb{R}$ (i.e., $L$ has no explicit time dependence). Then the energy
+$$
+E(q, \dot{q}) = p \cdot \dot{q} - L(q, \dot{q}), \qquad p = \frac{\partial L}{\partial \dot{q}},
+$$
+is conserved along Euler–Lagrange trajectories.
+</div>
+
+<div class="thm-proof">
+For an autonomous system, time-translation invariance $q(t) \mapsto q(t+s)$ acts on solutions rather than on configuration space directly. The proof proceeds by direct computation:
+
+$$
+\frac{dE}{dt} = \dot{p} \cdot \dot{q} + p \cdot \ddot{q} - \frac{\partial L}{\partial q} \dot{q} - \frac{\partial L}{\partial \dot{q}} \ddot{q}.
+$$
+
+The third and fourth terms combine as $-\frac{\partial L}{\partial q}\dot{q} - p \cdot \ddot{q}$. Using the Euler–Lagrange equation $\dot{p} = \partial L / \partial q$:
+
+$$
+\frac{dE}{dt} = \frac{\partial L}{\partial q} \dot{q} + p \ddot{q} - \frac{\partial L}{\partial q} \dot{q} - p \ddot{q} = 0.
+$$
+
+In the Lean formalization, an extracted algebraic cancellation lemma handles the rearrangement of these four terms to produce the zero.
+</div>
+
+<h2>5. Connection to Yang–Mills Theory and the Mass Gap</h2>
+
+<p>
+Noether's theorem is not merely a result in classical mechanics — it is the structural spine connecting symmetry to dynamics across all of theoretical physics. In the context of the PhysProof project's ultimate goal, the Yang–Mills existence and mass gap problem, this formalization serves several foundational roles.
+</p>
+
+<p>
+<strong>Gauge invariance and color charges.</strong> Yang–Mills theory is defined by its local gauge symmetry under a compact Lie group $G$. The gauge field $A_\mu$ transforms as $A_\mu \mapsto g A_\mu g^{-1} - (\partial_\mu g) g^{-1}$ under gauge transformations $g : M \to G$. Applying Noether's theorem to this symmetry produces the conserved color current $J^\mu_a$, whose charges $Q_a = \int d^3x\, J^0_a$ are the conserved color charges of the theory. The formalized classical Noether theorem provides the template for this construction: the infinitesimal generator $\xi$ becomes the Lie-algebra-valued gauge parameter, the conjugate momentum becomes the chromoelectric field, and the Noether charge becomes the color charge.
+</p>
+
+<p>
+<strong>Energy-momentum conservation.</strong> Spacetime translation invariance of the Yang–Mills action produces, via Noether's theorem, the conserved energy-momentum tensor $T^{\mu\nu}$. The existence of a mass gap — a positive lower bound on the spectrum of the Hamiltonian above the vacuum — is a statement about the energy, which is the Noether charge associated to time translation. The formal proof that time-translation invariance yields energy conservation (Theorem 5 above) is thus a direct classical precursor to the mass gap statement.
+</p>
+
+<p>
+<strong>Ward identities.</strong> The quantum version of Noether's theorem takes the form of the Ward–Takahashi identities, which constrain the structure of $n$-point correlation functions. These identities are indispensable in the proof that Yang–Mills theory is renormalizable (the work of 't Hooft and Veltman) and in establishing the BRST cohomological structure of the quantized theory. The formalization of Ward identities is deferred to Phase 4/5 of the PhysProof project, as it requires the path integral formalism, but the classical theorem formalized here provides the conceptual and structural foundation.
+</p>
+
+<h2>6. Formalization Architecture</h2>
+
+<p>
+The Lean 4 formalization follows the mathematical argument closely, using three key design decisions:
+</p>
+
+<p>
+<strong>Coordinate-free definitions, scalar proofs.</strong> The <code>ActionSymmetry</code> structure and <code>NoetherCharge</code> definition are stated for an arbitrary normed inner product space $Q$ using Fréchet derivatives, ensuring generality. However, the main conservation theorem <code>noether_conservation</code> is proved for $Q = \mathbb{R}$, exploiting the Fréchet-to-scalar reduction lemma. This reflects a pragmatic strategy: the one-dimensional proof captures the essential algebraic structure (product rule, Euler–Lagrange substitution, infinitesimal invariance cancellation) while avoiding the technical complications of Fréchet calculus in infinite dimension, which can be addressed in future generalizations.
+</p>
+
+<p>
+<strong>Building on the Lagrangian layer.</strong> The module imports <code>PhysProof.Physics.Classical.Lagrangian</code> and <code>PhysProof.Physics.Classical.Hamiltonian</code>, reusing the previously formalized <code>AutonomousLagrangian</code> structure and <code>isEulerLagrange</code> predicate. The Euler–Lagrange equation enters as a hypothesis in <code>noether_conservation</code>, and the Hamiltonian layer provides the energy function for the time-translation application.
+</p>
+
+<p>
+<strong>Smoothness and regularity.</strong> The flow $\phi$ is required to be jointly smooth ($C^\infty$ in both parameters), and the trajectory $q$ is required to be $C^2$, while the Lagrangian is $C^2$ in both arguments jointly. These regularity hypotheses ensure that all derivatives exist and that the chain rule and product rule apply, avoiding the technical subtleties of weaker regularity that would complicate the formalization without adding physical content.
+</p>
+
+<h2>7. Summary of Formal Results</h2>
+
+<p>
+The following table summarizes the five declarations in the module, all of which carry complete Lean proofs with no <code>sorry</code> placeholders.
+</p>
+
+<table style="width: 100%; border-collapse: collapse; margin: 1em 0;">
+<thead>
+<tr style="border-bottom: 2px solid #333;">
+<th style="text-align: left; padding: 6px;">Declaration</th>
+<th style="text-align: left; padding: 6px;">Type</th>
+<th style="text-align: center; padding: 6px;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px;"><code>NoetherCharge</code></td>
+<td style="padding: 6px;">Definition</td>
+<td style="text-align: center; padding: 6px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px;"><code>noether_conservation</code></td>
+<td style="padding: 6px;">Theorem</td>
+<td style="text-align: center; padding: 6px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px;"><code>translation_symmetry_implies_momentum_conservation</code></td>
+<td style="padding: 6px;">Theorem</td>
+<td style="text-align: center; padding: 6px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px;"><code>rotation_symmetry_implies_angular_momentum_conservation</code></td>
+<td style="padding: 6px;">Theorem</td>
+<td style="text-align: center; padding: 6px;">Proved</td>
+</tr>
+<tr>
+<td style="padding: 6px;"><code>time_translation_implies_energy_conservation</code></td>
+<td style="padding: 6px;">Theorem</td>
+<td style="text-align: center; padding: 6px;">Proved</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+This module achieves 100% proof integrity, with all declarations verified by Lean's kernel. The <code>#assert_no_sorry</code> directive (via <code>Mathlib.Util.AssertNoSorry</code>) provides an additional machine-checked guarantee that no <code>sorry</code> axioms contaminate the proof terms.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>E. Noether, "Invariante Variationsprobleme," <em>Nachrichten von der Königlichen Gesellschaft der Wissenschaften zu Göttingen, Mathematisch-physikalische Klasse</em> (1918), pp. 235–257.</li>
+<li>P. J. Olver, <em>Applications of Lie Groups to Differential Equations</em>, 2nd ed., Graduate Texts in Mathematics, vol. 107, Springer-Verlag, New York, 1993.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

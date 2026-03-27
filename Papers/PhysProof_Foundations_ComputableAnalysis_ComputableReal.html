@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computable Reals — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Computable Real Numbers: Programs as First-Class Mathematical Objects</h2>
+
+<p>
+In classical analysis, a real number is an equivalence class of Cauchy sequences of rationals — an abstract object whose existence may depend on the axiom of choice. In computable analysis, a real number is a <em>program</em>: a concrete procedure that, given a precision demand $n$, outputs a rational approximation $q_n$ guaranteed to be within $1/(n+1)$ of the true value. This shift from ontology to epistemology — from "what a number <em>is</em>" to "what a number <em>does</em>" — is not merely philosophical. It is the mathematical foundation required to treat physical quantities as computations.
+</p>
+
+<p>
+The module <code>ComputableReal</code> formalizes this notion in Lean 4, following Weihrauch's Type Two Effectivity (TTE) framework [1] and the constructive analysis program of Bishop and Bridges [2]. A <code>ComputableReal</code> is a pair consisting of an approximation function $\operatorname{approx} : \mathbb{N} \to \mathbb{Q}$ and a proof that this function satisfies a Cauchy condition with an <em>explicit</em> convergence rate. The file constructs computable arithmetic (addition, negation, subtraction, multiplication), defines the single noncomputable crossing point <code>toReal</code> that embeds into Mathlib's $\mathbb{R}$, and proves that this embedding preserves the algebraic structure. All nine declarations in this module are fully proved — there are no open problems.
+</p>
+
+<p>
+Within the PhysProof project's "It from Bit" framework, <code>ComputableReal</code> occupies a pivotal architectural position. The computation track (Layer 1) establishes that BF programs can detect spectral gaps in finite spectra. <code>ComputableReal</code> extends this to continuous spectra: a spectral gap is not a Platonic real number conjured by <code>Classical.choice</code>, but a running computation that produces ever-better rational approximations. The boundary between the computable and the classical is not hidden or distributed throughout the codebase — it is concentrated at a single, architecturally explicit point: the function <code>toReal</code>. Everything below this boundary is a computation; everything above inherits the noncomputability of the classical reals.
+</p>
+
+<h2>1. The Type of Computable Reals</h2>
+
+<div class="thm-env thm-definition">
+<strong>Definition 1</strong> (Computable Real Number).
+A <em>computable real number</em> is a pair $(f, \pi)$ where $f : \mathbb{N} \to \mathbb{Q}$ is an approximation function and $\pi$ is a proof that for all $m, n \in \mathbb{N}$,
+$$|f(m) - f(n)| \leq \frac{1}{\min(m, n) + 1}.$$
+We write $\operatorname{approx}(x, n)$ for the $n$-th rational approximation of a computable real $x$, and refer to the inequality above as the <em>Cauchy rate condition</em>.
+</div>
+
+<p>
+In Weihrauch's TTE framework [1, Definition 4.1.1], a computable real is a <em>name</em> — an infinite sequence of symbols that converges to the real number it represents. Our $\operatorname{approx}$ is this name, and the Cauchy rate condition is the modulus of convergence. The specific rate $1/(k+1)$ for $k = \min(m,n)$ is chosen because it simultaneously guarantees two properties: (i) the sequence is Cauchy (take $k \to \infty$), and (ii) each term $f(n)$ is within $1/(n+1)$ of the limit (set $m \to \infty$ and use continuity of the absolute value). This second property provides the concrete error control that distinguishes computable analysis from classical: to obtain $N$ decimal digits of precision, evaluate $\operatorname{approx}$ at index $10^N$.
+</p>
+
+<p>
+The Cauchy rate condition is a <code>Prop</code> in Lean's type theory, which means it is computationally erased at runtime. The only data that survives extraction is the function $f : \mathbb{N} \to \mathbb{Q}$ itself. This is by design: the proof that the program converges is a compile-time guarantee, not a runtime cost.
+</p>
+
+<h2>2. Concrete Instances</h2>
+
+<div class="thm-env thm-definition">
+<strong>Definition 2</strong> (Computable Zero, One, and Rational Embedding).
+<ul style="list-style: none; padding-left: 0;">
+<li>(a) The computable real $\mathbf{0}$ has $\operatorname{approx}(n) = 0$ for all $n$.</li>
+<li>(b) The computable real $\mathbf{1}$ has $\operatorname{approx}(n) = 1$ for all $n$.</li>
+<li>(c) For any $q \in \mathbb{Q}$, the computable real $\iota(q)$ has $\operatorname{approx}(n) = q$ for all $n$.</li>
+</ul>
+</div>
+
+<div class="thm-proof">
+The Cauchy rate condition for all three cases reduces to $|q - q| \leq 1/(\min(m,n)+1)$, i.e., $0 \leq 1/(\min(m,n)+1)$, which holds by positivity.
+</div>
+
+<p>
+The rational embedding $\iota : \mathbb{Q} \hookrightarrow \operatorname{ComputableReal}$ is the constant sequence construction. Every rational is trivially computable: the "program" simply outputs the same value regardless of the precision demand. This embedding will later be shown to commute with <code>toReal</code> (Theorem 6).
+</p>
+
+<h2>3. Computable Arithmetic</h2>
+
+<p>
+The core challenge in computable arithmetic is <em>precision management</em>: when combining two approximations, the errors compound, and the arguments must be evaluated at higher precision to ensure the result still satisfies the Cauchy rate at the requested precision.
+</p>
+
+<h3>3.1 Addition</h3>
+
+<div class="thm-env thm-definition">
+<strong>Definition 3</strong> (Computable Addition).
+For computable reals $x$ and $y$, define $(x + y)$ by
+$$\operatorname{approx}(x + y, n) = \operatorname{approx}(x, 2n+1) + \operatorname{approx}(y, 2n+1).$$
+</div>
+
+<div class="thm-env thm-lemma">
+<strong>Lemma 1</strong> (Addition Cauchy Rate).
+The function $n \mapsto \operatorname{approx}(x, 2n+1) + \operatorname{approx}(y, 2n+1)$ satisfies the Cauchy rate condition.
+</div>
+
+<div class="thm-proof">
+Fix $m, n \in \mathbb{N}$. We must show
+$$\bigl|\bigl(\operatorname{approx}(x, 2m{+}1) + \operatorname{approx}(y, 2m{+}1)\bigr) - \bigl(\operatorname{approx}(x, 2n{+}1) + \operatorname{approx}(y, 2n{+}1)\bigr)\bigr| \leq \frac{1}{\min(m,n)+1}.$$
+
+<strong>Step 1 (Algebraic rearrangement).</strong> The left-hand side equals
+$$\bigl|\bigl(\operatorname{approx}(x, 2m{+}1) - \operatorname{approx}(x, 2n{+}1)\bigr) + \bigl(\operatorname{approx}(y, 2m{+}1) - \operatorname{approx}(y, 2n{+}1)\bigr)\bigr|.$$
+
+<strong>Step 2 (Triangle inequality).</strong> By the triangle inequality, this is at most
+$$|\operatorname{approx}(x, 2m{+}1) - \operatorname{approx}(x, 2n{+}1)| + |\operatorname{approx}(y, 2m{+}1) - \operatorname{approx}(y, 2n{+}1)|.$$
+
+<strong>Step 3 (Cauchy rate for $x$ and $y$).</strong> The Cauchy rate for $x$ gives
+$$|\operatorname{approx}(x, 2m{+}1) - \operatorname{approx}(x, 2n{+}1)| \leq \frac{1}{\min(2m{+}1, 2n{+}1)+1},$$
+and similarly for $y$. The key identity is $\min(2m+1, 2n+1) = 2\min(m,n)+1$, which is verified by case analysis on whether $m \leq n$.
+
+<strong>Step 4 (Summation).</strong> Thus the total error is at most
+$$\frac{1}{2\min(m,n)+2} + \frac{1}{2\min(m,n)+2} = \frac{2}{2(\min(m,n)+1)} = \frac{1}{\min(m,n)+1}.$$
+</div>
+
+<p>
+The precision-doubling strategy ($2n+1$ instead of $n$) is the standard technique in constructive analysis [2]. Each summand contributes error at most $1/(2n+2) = 1/(2(n+1))$, and the two errors sum to exactly $1/(n+1)$, meeting the budget precisely. This is tight: no smaller index would suffice in general.
+</p>
+
+<h3>3.2 Negation and Subtraction</h3>
+
+<div class="thm-env thm-definition">
+<strong>Definition 4</strong> (Computable Negation).
+For a computable real $x$, define $(-x)$ by $\operatorname{approx}(-x, n) = -\operatorname{approx}(x, n)$.
+</div>
+
+<div class="thm-proof">
+The Cauchy rate for $-x$ follows immediately: $|{-}\operatorname{approx}(x,m) - ({-}\operatorname{approx}(x,n))| = |{-}(\operatorname{approx}(x,m) - \operatorname{approx}(x,n))| = |\operatorname{approx}(x,m) - \operatorname{approx}(x,n)|$, which satisfies the bound by the Cauchy rate for $x$.
+</div>
+
+<p>
+Negation requires no precision adjustment — it preserves the approximation index unchanged. Subtraction is defined as $x - y := x + (-y)$, inheriting the precision-doubling behavior of addition.
+</p>
+
+<h3>3.3 Multiplication</h3>
+
+<div class="thm-env thm-definition">
+<strong>Definition 5</strong> (Computable Multiplication).
+For computable reals $x$ and $y$, define $(x \cdot y)$ by evaluating both factors at a precision index $k$ chosen so that the product error remains within $1/(n+1)$. With $B = \max(|\operatorname{approx}(x, 0)|, |\operatorname{approx}(y, 0)|) + 2$, the index $k = \lceil 2B(n+1) \rceil$ suffices.
+</div>
+
+<p>
+The analysis of multiplication is more delicate than addition because the product error is <em>bilinear</em>. Writing $x_k = \operatorname{approx}(x, k)$ and $\tilde{x}$ for the true value, the error in the product satisfies:
+$$|x_k y_k - \tilde{x}\tilde{y}| = |x_k(y_k - \tilde{y}) + \tilde{y}(x_k - \tilde{x})| \leq |x_k| \cdot |y_k - \tilde{y}| + |\tilde{y}| \cdot |x_k - \tilde{x}|.$$
+</p>
+
+<p>
+To control this, we need a bound on the operands. The auxiliary lemma <code>approx_bound</code> provides this.
+</p>
+
+<div class="thm-env thm-lemma">
+<strong>Lemma 2</strong> (Approximation Bound).
+For any computable real $x$ and any $n \in \mathbb{N}$,
+$$|\operatorname{approx}(x, n)| \leq |\operatorname{approx}(x, 0)| + 1.$$
+</div>
+
+<div class="thm-proof">
+By the Cauchy rate with $m = n$ and the second argument $0$:
+$$|\operatorname{approx}(x, n) - \operatorname{approx}(x, 0)| \leq \frac{1}{\min(n, 0) + 1} = 1.$$
+Then by the triangle inequality:
+$$|\operatorname{approx}(x, n)| = |\operatorname{approx}(x, 0) + (\operatorname{approx}(x, n) - \operatorname{approx}(x, 0))| \leq |\operatorname{approx}(x, 0)| + |\operatorname{approx}(x, n) - \operatorname{approx}(x, 0)| \leq |\operatorname{approx}(x, 0)| + 1.$$
+</div>
+
+<p>
+This bound shows that all approximations of $x$ lie within a ball of radius $|\operatorname{approx}(x,0)| + 1$ centered at the origin. The "+2" in the definition of $B$ provides additional headroom, ensuring that even the limit $\tilde{x}$ (which lies within $1$ of $\operatorname{approx}(x,0)$) is bounded by $B$. With both factors bounded by $B$ and each evaluated at precision $1/(2B(n+1))$, the bilinear error is at most $B \cdot \frac{1}{2B(n+1)} + B \cdot \frac{1}{2B(n+1)} = \frac{1}{n+1}$.
+</p>
+
+<h2>4. The Crossing Point: From Computation to Classical Analysis</h2>
+
+<p>
+The central architectural decision in this module is the identification of a single, explicit boundary between computable and noncomputable mathematics. Below the boundary, every definition is constructive — a genuine algorithm that could be extracted and executed. Above the boundary, we work in Mathlib's classical $\mathbb{R}$, inheriting all the theorems of classical analysis but losing computability.
+</p>
+
+<div class="thm-env thm-definition">
+<strong>Definition 6</strong> (The Crossing Point).
+The function $\operatorname{toReal} : \operatorname{ComputableReal} \to \mathbb{R}$ is defined by embedding the approximation sequence into a Cauchy sequence over $\mathbb{R}$ and taking its equivalence class in the Cauchy completion. This definition is <em>noncomputable</em>: it is the unique point where <code>Classical.choice</code> enters the computable analysis infrastructure.
+</div>
+
+<p>
+The construction proceeds in stages. First, we verify that the sequence $n \mapsto (\operatorname{approx}(x, n) : \mathbb{R})$ (obtained by casting each rational approximation to a real number) is a Cauchy sequence in the sense of Mathlib's <code>IsCauSeq</code>. This follows directly from the Cauchy rate condition plus the order-preserving nature of the cast $\mathbb{Q} \hookrightarrow \mathbb{R}$. Second, we pass to the quotient $\mathbb{R} = \operatorname{CauSeq}(\mathbb{Q}, |\cdot|) / {\sim}$, which is where <code>Classical.choice</code> is invoked — the equivalence class is a noncomputable object.
+</p>
+
+<p>
+In the "It from Bit" language of the PhysProof project, this boundary formalizes Wheeler's distinction: the <em>Bit</em> is the rational approximation program $\operatorname{approx}$, which runs forever producing better answers. The <em>It</em> is the real-valued physical quantity $\operatorname{toReal}(x) \in \mathbb{R}$ that the program converges to. The boundary is not an artifact of formalization — it reflects a genuine epistemological distinction between what can be computed and what can only be asserted to exist.
+</p>
+
+<h2>5. The Error Bound</h2>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem 1</strong> (Error Bound).
+For any computable real $x$ and any $n \in \mathbb{N}$,
+$$|\operatorname{toReal}(x) - \operatorname{approx}(x, n)| \leq \frac{1}{n + 1}.$$
+</div>
+
+<div class="thm-proof">
+Since $\operatorname{toReal}(x)$ is the limit of the Cauchy sequence $k \mapsto \operatorname{approx}(x, k)$ (cast to $\mathbb{R}$), for any $\varepsilon > 0$ there exists $K$ such that $|\operatorname{toReal}(x) - \operatorname{approx}(x, k)| < \varepsilon$ for all $k \geq K$. Fix $n$ and let $k \geq \max(K, n)$. Then:
+$$|\operatorname{toReal}(x) - \operatorname{approx}(x, n)| \leq |\operatorname{toReal}(x) - \operatorname{approx}(x, k)| + |\operatorname{approx}(x, k) - \operatorname{approx}(x, n)|.$$
+The first term can be made arbitrarily small. For the second, the Cauchy rate gives $|\operatorname{approx}(x, k) - \operatorname{approx}(x, n)| \leq 1/(\min(k, n) + 1) = 1/(n+1)$ since $k \geq n$. Taking the limit $k \to \infty$ in the triangle inequality (or equivalently, taking $\varepsilon \to 0$) yields the result.
+</div>
+
+<p>
+This is the key computational guarantee of the entire module. It says that rational approximations are not merely converging to the true value — they do so at a <em>known, uniform rate</em>. To compute $\operatorname{toReal}(x)$ to within $10^{-N}$, evaluate $\operatorname{approx}(x, 10^N)$. There is no searching for a sufficiently large index, no existential quantifier to eliminate — the rate is baked into the type.
+</p>
+
+<h2>6. Algebraic Properties of the Embedding</h2>
+
+<p>
+The embedding $\operatorname{toReal}$ is not merely a set-theoretic injection — it preserves algebraic structure. The following theorems establish that $\operatorname{toReal}$ is a ring homomorphism (for the operations defined so far).
+</p>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem 2</strong> (Preservation of Addition).
+For computable reals $x$ and $y$,
+$$\operatorname{toReal}(x + y) = \operatorname{toReal}(x) + \operatorname{toReal}(y).$$
+</div>
+
+<div class="thm-proof">
+Both sides are limits of Cauchy sequences. The left-hand side is the limit of $n \mapsto \operatorname{approx}(x, 2n{+}1) + \operatorname{approx}(y, 2n{+}1)$, while the right-hand side is the sum of the limits of $n \mapsto \operatorname{approx}(x, n)$ and $n \mapsto \operatorname{approx}(y, n)$. Two Cauchy sequences in $\mathbb{R}$ that are equivalent (i.e., whose difference converges to zero) define the same real number. We verify equivalence: the difference between the $n$-th term of the left sequence and the $n$-th partial sum of the right sequences can be controlled by the Cauchy rates of $x$ and $y$, showing it tends to zero. Formally, this is carried out at the level of Mathlib's <code>CauSeq</code> quotient, using the fact that a subsequence of a Cauchy sequence converges to the same limit as the original.
+</div>
+
+<p>
+The proof of <code>toReal_add</code> is the most technically demanding result in this module (rated "hard" in the project metadata). The difficulty arises because the addition operation evaluates its arguments at index $2n+1$ rather than $n$, so the resulting Cauchy sequence is a <em>reparametrization</em> of the sum of the original sequences. Showing that this reparametrized sequence converges to the same limit requires reasoning about equivalence classes in the Cauchy completion — precisely the kind of reasoning that makes constructive real arithmetic nontrivial.
+</p>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem 3</strong> (Preservation of Negation).
+For a computable real $x$,
+$$\operatorname{toReal}(-x) = -\operatorname{toReal}(x).$$
+</div>
+
+<div class="thm-proof">
+Since $\operatorname{approx}(-x, n) = -\operatorname{approx}(x, n)$ for all $n$, the Cauchy sequence defining $\operatorname{toReal}(-x)$ is the termwise negation of the sequence defining $\operatorname{toReal}(x)$. The limit of the negation equals the negation of the limit.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem 4</strong> (Preservation of Rational Embedding).
+For any $q \in \mathbb{Q}$,
+$$\operatorname{toReal}(\iota(q)) = q,$$
+where we identify $q$ with its image in $\mathbb{R}$ under the canonical embedding $\mathbb{Q} \hookrightarrow \mathbb{R}$.
+</div>
+
+<div class="thm-proof">
+The computable real $\iota(q)$ is the constant sequence $(q, q, q, \ldots)$. Its image under $\operatorname{toReal}$ is the limit of the constant sequence $(q, q, q, \ldots)$ in $\mathbb{R}$, which is $q$.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem 5</strong> (Zero Preservation).
+$\operatorname{toReal}(\mathbf{0}) = 0.$
+</div>
+
+<div class="thm-proof">
+Immediate from Theorem 4 with $q = 0$, since $\mathbf{0} = \iota(0)$.
+</div>
+
+<h2>7. Semidecidable Positivity</h2>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem 6</strong> (Positivity from Eventual Witnesses).
+If a computable real $x$ is <em>eventually positive</em> — that is, there exists $n \in \mathbb{N}$ such that $\operatorname{approx}(x, n) - 1/(n+1) > 0$ — then $\operatorname{toReal}(x) > 0$.
+</div>
+
+<div class="thm-proof">
+By hypothesis, there exists $n$ with $\operatorname{approx}(x, n) > 1/(n+1)$. By the error bound (Theorem 1),
+$$\operatorname{toReal}(x) \geq \operatorname{approx}(x, n) - \frac{1}{n+1} > 0.$$
+</div>
+
+<p>
+This theorem connects computable witnesses to real-valued inequalities. It reflects a fundamental asymmetry in computable analysis: positivity of a computable real is <em>semidecidable</em>. If $x > 0$, there is a finite computation that certifies this (find an $n$ where the approximation exceeds the error bound). But if $x = 0$, no finite computation can certify it — every approximation might be nonzero yet converging to zero. This asymmetry is not a deficiency of the formalization; it is a theorem of computable analysis [1, §4.2]. In the context of spectral gap problems, this means: a program can certify the <em>existence</em> of a gap (by finding an approximation that exceeds the error tolerance), but certifying the <em>absence</em> of a gap requires different methods.
+</p>
+
+<h2>8. Architecture and Significance</h2>
+
+<p>
+The design of <code>ComputableReal</code> embodies a principle that pervades the PhysProof project: <em>make the boundary between computation and classical mathematics explicit and minimal</em>. In a typical formalization, <code>Classical.choice</code> appears implicitly throughout — in the definition of real numbers, in the construction of Hilbert spaces, in the statement of spectral theorems. Here, its role is architecturally confined to a single function, <code>toReal</code>, making it possible to reason precisely about what is computable and what is not.
+</p>
+
+<p>
+This module blocks three downstream components in the PhysProof dependency graph: <em>certified approximations</em> (which build error-controlled numerical methods on top of <code>ComputableReal</code>), <em>finite-dimensional spectral theory</em> (which needs computable eigenvalue approximations), and <em>prediction equivalence</em> (which relates computable predictions to physical measurements). Each of these inherits the computability guarantees established here: if a spectral gap is represented as a <code>ComputableReal</code>, then it comes equipped with a program that computes it to arbitrary rational precision, together with a formal proof that the approximations converge at the stated rate.
+</p>
+
+<p>
+The module achieves 100% proof integrity — all nine declarations are fully proved, with no <code>sorry</code> placeholders. Regression guards (<code>assert_no_sorry</code>) ensure that future modifications cannot silently introduce axiom dependencies.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>K. Weihrauch, <em>Computable Analysis: An Introduction</em>, Springer, 2000. <a href="https://doi.org/10.1007/978-3-642-56999-9">doi:10.1007/978-3-642-56999-9</a>.</li>
+<li>E. Bishop and D. Bridges, <em>Constructive Analysis</em>, Grundlehren der mathematischen Wissenschaften, vol. 279, Springer, 1985.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

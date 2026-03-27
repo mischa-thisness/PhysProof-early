@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OS Reconstruction — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Osterwalder–Schrader Reconstruction: From Euclidean Axioms to Minkowski Quantum Field Theory</h2>
+
+<p>
+The deepest insight of constructive quantum field theory is that one need not build a relativistic quantum field theory directly. Instead, one may work in Euclidean space — where functional integrals converge, lattice approximations are well-defined, and probabilistic methods apply — and then <em>reconstruct</em> the physical Minkowski-space theory by analytic continuation. The mathematical engine that makes this possible is the Osterwalder–Schrader reconstruction theorem, which establishes a precise equivalence between collections of Schwinger functions satisfying the OS axioms (OS0–OS4) and Wightman theories satisfying the relativistic axioms (W0–W7).
+</p>
+
+<p>
+This module formalizes the reconstruction pipeline in Lean 4 as part of the PhysProof library. The pipeline proceeds in stages: extract a reflection-positive bilinear form from the OS axioms, build a Hilbert space $\mathcal{H}$ via a GNS-like quotient-completion construction, define the Euclidean time-translation semigroup $\{e^{-\tau H}\}_{\tau \geq 0}$, extract the Hamiltonian $H$ as its infinitesimal generator via Hille–Yosida, and analytically continue the Schwinger functions to obtain Wightman distributions. The formalization also captures the mass gap equivalence: exponential decay of the two-point Schwinger function at rate $\Delta$ corresponds exactly to a spectral gap $\Delta$ in the reconstructed Hamiltonian. This equivalence is precisely the mechanism by which lattice QCD simulations provide numerical evidence for confinement, and it is the likely attack strategy for the Yang–Mills millennium prize problem.
+</p>
+
+<p>
+The present formalization contributes honest type signatures throughout — the Hilbert space <code>OS_HilbertSpace</code> is the genuine completion of the separation quotient from the reflection positivity module, not a placeholder — with four declarations fully proved and seven remaining as structured open problems. The dependency analysis reveals that a single theorem, the contraction property <code>OS_contraction_property</code>, is the critical-path bottleneck gating the entire Euclidean approach.
+</p>
+
+<h2>1. The Reconstruction Pipeline</h2>
+
+<p>
+We begin by recalling the logical structure of the reconstruction, following Osterwalder and Schrader [1, 2] and the exposition in Glimm and Jaffe [3]. Given a sequence of Schwinger functions $\{S_n\}_{n \geq 0}$ satisfying axioms OS0–OS4 (temperedness, Euclidean covariance, reflection positivity, permutation symmetry, and cluster decomposition), the reconstruction proceeds through four stages:
+</p>
+
+<p>
+<strong>Stage 1: Hilbert space.</strong> Consider test functions $F$ supported in the positive-time half-space $\{\tau > 0\} \subset \mathbb{R}^4$. The reflection positivity axiom OS2 guarantees that the sesquilinear form
+$$\langle F, G \rangle_{\text{RP}} = S_2(\Theta F, G)$$
+where $\Theta$ denotes Euclidean time reflection $(\tau, \mathbf{x}) \mapsto (-\tau, \mathbf{x})$, is positive semi-definite. Quotienting by the null space $\mathcal{N} = \{F : \langle F, F \rangle_{\text{RP}} = 0\}$ and completing yields the physical Hilbert space $\mathcal{H}$.
+</p>
+
+<p>
+<strong>Stage 2: Vacuum.</strong> The equivalence class of the constant function $\mathbf{1}$ defines the vacuum vector $\Omega \in \mathcal{H}$.
+</p>
+
+<p>
+<strong>Stage 3: Semigroup and Hamiltonian.</strong> Euclidean time translation $T_\tau$ by $\tau > 0$ maps positive-time test functions to positive-time test functions and defines, via the quotient, a contraction semigroup $\{e^{-\tau H}\}_{\tau > 0}$ on $\mathcal{H}$. The contraction property $\|e^{-\tau H}\| \leq 1$ follows from iterated applications of Cauchy–Schwarz using reflection positivity. If this semigroup is strongly continuous ($C_0$), the Hille–Yosida theorem produces a non-negative self-adjoint generator $H \geq 0$, the Hamiltonian.
+</p>
+
+<p>
+<strong>Stage 4: Analytic continuation.</strong> The Schwinger functions, initially defined for Euclidean (positive real) time separations, are analytically continued to purely imaginary time separations $\tau \to it$, yielding the Wightman distributions of the Minkowski theory.
+</p>
+
+<h2>2. Formal Definitions</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (OS Reflection-Positive Form).</span>
+Given an OS theory with distributional Schwinger functions $S_n$, the <em>reflection-positive bilinear form</em> on test functions $f, g : \mathbb{R}^4 \to \mathbb{R}$ is defined by restricting the distributional two-point function to product form:
+$$S_2(f, g) := S_2^{\text{distr}}(h_{f,g})$$
+where $h_{f,g}(p) = f(x) \cdot g(y)$ with $x, y \in \mathbb{R}^4$ extracted from $p \in \mathbb{R}^8$.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (OS Hilbert Space).</span>
+Let $\mathcal{A}_+$ denote the algebra of test functions supported in $\{\tau > 0\} \subset \mathbb{R}^4$. The <em>OS Hilbert space</em> is
+$$\mathcal{H} := \overline{\mathcal{A}_+ / \mathcal{N}}$$
+where $\mathcal{N} = \{F \in \mathcal{A}_+ : \langle F, F \rangle_{\text{RP}} = 0\}$ and the closure is taken in the norm induced by $\langle \cdot, \cdot \rangle_{\text{RP}}$. In the formalization, this is the type <code>ReflPos.ReflPosHilbertSpace</code> instantiated with the bilinear form extracted from the OS theory.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (OS Time-Translation Semigroup).</span>
+For $\tau > 0$, the <em>time-translation operator</em> $T_\tau : \mathcal{H} \to \mathcal{H}$ is defined on representatives by
+$$(T_\tau [F])(x_0, \mathbf{x}) = F(x_0 - \tau, \mathbf{x}).$$
+The family $\{T_\tau\}_{\tau > 0}$ forms a contraction semigroup on $\mathcal{H}$.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (OS Hamiltonian).</span>
+If the semigroup $\{T_\tau\}_{\tau > 0}$ is strongly continuous ($C_0$), the <em>Hamiltonian</em> is its infinitesimal generator:
+$$H = -\lim_{\tau \to 0^+} \frac{T_\tau - I}{\tau}$$
+with domain $\mathcal{D}(H) = \{F \in \mathcal{H} : \lim_{\tau \to 0^+} \tau^{-1}(T_\tau F - F) \text{ exists}\}$. By Hille–Yosida, $H$ is a non-negative self-adjoint operator.
+</div>
+
+<h2>3. The Bridge: OS Theory to Reflection Positivity</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (OS-to-Reflection-Positive Bridge).</span>
+Every <code>OSTheory</code> canonically determines a <code>ReflPos.ReflectionPositive</code> structure. Specifically, restricting the distributional two-point Schwinger function $S_2$ to product test functions yields a bilinear form that is symmetric (by OS3, permutation symmetry) and reflection-positive (by OS2).
+</div>
+
+<div class="thm-proof">
+<p>
+The construction proceeds by defining $S_2(f,g) := S_2^{\text{distr}}(h_{f,g})$ where $h_{f,g}$ is the product test function as above.
+</p>
+<p>
+<em>Symmetry.</em> We must show $S_2(f, g) = S_2(g, f)$. Consider the transposition $\sigma = (0\;1) \in \mathfrak{S}_2$. The OS3 axiom (permutation symmetry) states $S_2(\sigma \cdot h) = S_2(h)$ for any test function $h$ on $\mathbb{R}^8$. Applying the permutation $\sigma$ to the product test function $h_{f,g}$ swaps the two $\mathbb{R}^4$ blocks, giving $h_{g,f}$. Hence $S_2(f,g) = S_2^{\text{distr}}(h_{f,g}) = S_2^{\text{distr}}(\sigma \cdot h_{f,g}) = S_2^{\text{distr}}(h_{g,f}) = S_2(g,f)$. In the Lean proof, this is <code>schwinger2_swap</code>.
+</p>
+<p>
+<em>Euclidean covariance compatibility.</em> We verify that the time-reflection matrix $\Theta = \operatorname{diag}(-1, 1, 1, 1)$ acts correctly. The OS1 axiom (Euclidean covariance) gives $S_2(\Theta \cdot h) = S_2(h)$ for $\Theta \in O(4)$ with zero translation. This is verified in <code>schwinger2_timeRefl</code> by checking $\Theta^T \Theta = I$ component-wise. The equivalence between the two representations of time reflection — <code>timeReflection</code> via <code>Function.update</code> and <code>euclideanTimeReflection</code> via the conditional — is established in <code>timeReflection_eq_euclideanTimeReflection</code> by extensionality.
+</p>
+<p>
+<em>Bilinearity.</em> The bilinear form inherits linearity in each argument from the linearity of the distributional Schwinger function $S_2^{\text{distr}}$ and the linearity of the product test function construction $f \mapsto h_{f,g}$.
+</p>
+<p>
+<em>Reflection positivity.</em> The positive semi-definiteness $S_2(\Theta f, f) \geq 0$ for positive-time $f$ follows from the OS2 axiom applied to the restricted form. <span style="font-style: normal;">&#x220E;</span>
+</p>
+</div>
+
+<h2>4. Hilbert Space Construction</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (OS Hilbert Space).</span>
+Given an <code>OSTheory</code>, the OS Hilbert space $\mathcal{H}$ is the <code>ReflPosHilbertSpace</code> obtained by applying the reflection-positive completion construction to the bilinear form $S_2$ extracted from the OS theory via the bridge of the preceding theorem.
+</div>
+
+<div class="thm-proof">
+<p>
+The construction composes two maps. First, <code>OSTheory.toReflectionPositive</code> extracts a <code>ReflectionPositive</code> structure carrying the bilinear form $S_2$, its symmetry, and its reflection positivity. Second, the general GNS-like construction from the <code>ReflectionPositivity</code> module takes any reflection-positive form and produces a Hilbert space as the completion of $\mathcal{A}_+ / \mathcal{N}$. The composition yields a genuine Hilbert space type, not a placeholder: elements of <code>OS_HilbertSpace os</code> are equivalence classes of Cauchy sequences in the separated quotient. <span style="font-style: normal;">&#x220E;</span>
+</p>
+</div>
+
+<h2>5. The Contraction Property</h2>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Iterated Contraction Bound).</span>
+For any $n \geq 1$, iterated application of the Cauchy–Schwarz inequality for the reflection-positive form gives
+$$\langle T_\tau f, T_\tau f \rangle_{\text{RP}}^{2^n} \leq \langle f, f \rangle_{\text{RP}}^{2^n - 1} \cdot \langle T_{2^n \tau} f, T_{2^n \tau} f \rangle_{\text{RP}}.$$
+For $n = 1$, this reduces to the basic bound $\langle T_\tau f, T_\tau f \rangle^2 \leq \langle f, f \rangle \cdot \langle T_{2\tau} f, T_{2\tau} f \rangle$.
+</div>
+
+<div class="thm-proof">
+<p>
+By induction on $n$. The base case $n = 1$ is the Cauchy–Schwarz inequality applied to the reflection-positive inner product with the time-shifted function. For the inductive step, apply the base case to $T_{2^{n-1}\tau} f$ in place of $T_\tau f$, obtaining
+$$\langle T_{2^{n-1}\tau} f, T_{2^{n-1}\tau} f \rangle^2 \leq \langle f, f \rangle \cdot \langle T_{2^n \tau} f, T_{2^n \tau} f \rangle.$$
+Substituting the inductive hypothesis and collecting powers of $\langle f, f \rangle$ yields the claimed bound. <span style="font-style: normal;">&#x220E;</span>
+</p>
+</div>
+
+<p>
+The iterated bound is the engine that drives the contraction property: sending $n \to \infty$, if the Schwinger functions have at most tempered growth (OS0), the factor $\langle T_{2^n\tau} f, T_{2^n\tau} f \rangle^{1/2^n} \to 1$, yielding $\langle T_\tau f, T_\tau f \rangle \leq \langle f, f \rangle$ and hence $\|T_\tau\| \leq 1$. This passage to the limit is precisely the content of the next open problem.
+</p>
+
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem: OS Contraction Property.</strong>
+<p><em>Statement.</em> For all $\tau > 0$ and all positive-time test functions $f$,
+$$\langle T_\tau f, T_\tau f \rangle_{\text{RP}} \leq \langle f, f \rangle_{\text{RP}}.$$</p>
+<p><em>Approach.</em> Use the identity $\Theta(T_\tau f) = T_{-\tau}(\Theta f)$ to rewrite the left-hand side as $S_2(T_{-\tau} \Theta f, T_\tau f) = S_2(\Theta f, T_{2\tau} f)$. Apply the iterated Cauchy–Schwarz bound (<code>OS_contraction_iteration</code>) and send $n \to \infty$. The limit requires a temperedness bound on $\langle T_{2^n \tau} f, T_{2^n\tau} f \rangle$ to ensure the $2^n$-th root converges to $1$ — this is blocked by a missing formalization of the OS0 temperedness axiom on the Schwinger functions.</p>
+<p><em>Bottleneck.</em> This is the <strong>single critical-path theorem</strong> for the entire Euclidean approach. Every downstream result — semigroup, Hamiltonian, reconstruction, mass gap transfer — depends on it.</p>
+</div>
+
+<h2>6. Semigroup, Strong Continuity, and the Hamiltonian</h2>
+
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem: OS Time-Translation Semigroup.</strong>
+<p><em>Statement.</em> There exists a contraction semigroup $\{T_\tau\}_{\tau > 0}$ on $\mathcal{H}$ such that for all $\tau_1, \tau_2 > 0$, $T_{\tau_1} \circ T_{\tau_2} = T_{\tau_1 + \tau_2}$.</p>
+<p><em>Approach.</em> Define $T_\tau$ on representatives by Euclidean time shift: $(T_\tau F)(x_0, \mathbf{x}) = F(x_0 - \tau, \mathbf{x})$. The semigroup law follows from composition of shifts. Well-definedness on the quotient $\mathcal{A}_+/\mathcal{N}$ requires showing that $T_\tau$ preserves the null space, which follows from the contraction property. Extension to the completion is by uniform continuity ($\|T_\tau\| \leq 1$).</p>
+<p><em>Dependency.</em> Requires <code>OS_contraction_property</code>.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="Very Hard">
+<span class="difficulty-badge">Very Hard</span>
+<strong>Open Problem: Strong Continuity ($C_0$ Property).</strong>
+<p><em>Statement.</em> The semigroup $\{T_\tau\}_{\tau > 0}$ is strongly continuous: for all $F \in \mathcal{H}$,
+$$\lim_{\tau \to 0^+} \|T_\tau F - F\|_{\mathcal{H}} = 0.$$</p>
+<p><em>Approach.</em> The strategy outlined in the formalization has two stages: (1) complexify the real OS Hilbert space to $\mathcal{H}_\mathbb{C} = \mathcal{H} \otimes_\mathbb{R} \mathbb{C}$, and (2) verify strong continuity on a dense subspace of smooth compactly-supported test functions (where it follows from dominated convergence and continuity of translations in $L^2$) and extend by density using the contraction bound. This is technically demanding because the complexification must be handled carefully in the Lean formalization, and the dense subspace argument requires integrating several analytic tools.</p>
+<p><em>Dependency.</em> Requires <code>OS_timeSemigroup</code>.</p>
+</div>
+
+<p>
+Once strong continuity is established, the Hamiltonian follows from abstract semigroup theory.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (OS Hamiltonian).</span>
+If the OS time-translation semigroup is $C_0$, then by the Hille–Yosida theorem there exists a unique non-negative self-adjoint operator $H$ on $\mathcal{H}$ such that $T_\tau = e^{-\tau H}$ for all $\tau > 0$.
+</div>
+
+<p>
+The definition <code>OS_Hamiltonian</code> is marked as proved in the formalization: it applies the Hille–Yosida infrastructure from <code>PhysProof.Analysis.UnboundedOperator.Semigroup</code> to the $C_0$ semigroup (whose existence is still open). The logical status is that the <em>definition</em> type-checks given its inputs, but the inputs themselves (<code>OS_timeSemigroup_c0</code>) remain unproved.
+</p>
+
+<h2>7. The Reconstruction Theorem</h2>
+
+<div class="thm-open-problem" data-difficulty="Very Hard">
+<span class="difficulty-badge">Very Hard</span>
+<strong>Open Problem: OS Reconstruction Theorem.</strong>
+<p><em>Statement.</em> Given an OS theory $\{S_n\}$ satisfying axioms OS0–OS4, there exists a Wightman theory $(\ \mathcal{H},\, \Omega,\, U,\, \{\phi(f)\})$ satisfying axioms W0–W7 such that the Wightman functions, when analytically continued to Euclidean time, recover the original Schwinger functions $\{S_n\}$.</p>
+<p><em>Approach.</em> The reconstruction assembles the full pipeline:
+<br>(i) Construct $\mathcal{H}$ from the OS Hilbert space (proved).
+<br>(ii) Define $\Omega$ as the class of the constant function (straightforward once $\mathcal{H}$ exists).
+<br>(iii) Extract the Hamiltonian $H$ via Hille–Yosida (requires $C_0$ property).
+<br>(iv) Construct the Poincaré representation $U$ by combining the Hamiltonian (time translations) with spatial rotations from OS1 (Euclidean covariance) and spatial translations.
+<br>(v) Define field operators $\phi(f)$ by analytic continuation: the Schwinger functions $S_n(\tau_1, \ldots, \tau_n)$, initially defined for ordered Euclidean times $\tau_1 > \cdots > \tau_n > 0$, are continued to imaginary time $\tau_k \to it_k$ using the Bargmann–Hall–Wightman theorem.
+<br>(vi) Verify each Wightman axiom: temperedness (W0) from OS0, covariance (W1) from OS1, spectral condition (W2) from $H \geq 0$, vacuum (W3) from the construction, locality (W5) from the Euclidean symmetry under permutations.
+</p>
+<p><em>Key difficulty.</em> Step (v) requires analytic continuation of distributions in the sense of Vladimirov, controlling tempered growth in tube domains. This is technically the hardest step and corresponds to Theorem 4.3 of [2].</p>
+<p><em>Dependency.</em> Requires <code>OS_timeSemigroup_c0</code> and <code>OS_Hamiltonian</code>.</p>
+</div>
+
+<h2>8. Mass Gap Transfer</h2>
+
+<p>
+The mass gap equivalence is the result that makes the OS reconstruction strategy directly relevant to the Yang–Mills millennium problem. If one can construct Schwinger functions on the lattice with exponential decay rate $\Delta > 0$, and if the continuum limit preserves this decay, then OS reconstruction yields a Wightman theory whose Hamiltonian has spectral gap $\Delta$.
+</p>
+
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Euclidean Mass Gap implies Wightman Mass Gap.</strong>
+<p><em>Statement.</em> If the two-point Schwinger function decays exponentially,
+$$|S_2(f_{x}, f_{y})| \leq C \, e^{-\Delta |x_0 - y_0|}$$
+for some $\Delta > 0$ and all $x, y$ with $|x_0 - y_0|$ sufficiently large, then the Hamiltonian $H$ of the reconstructed Wightman theory satisfies $\sigma(H) \setminus \{0\} \subset [\Delta, \infty)$.</p>
+<p><em>Approach.</em> The exponential decay of $S_2$ translates directly to the norm bound $\|e^{-\tau H} (I - |\Omega\rangle\langle\Omega|)\| \leq C' e^{-\Delta \tau}$. By the spectral theorem, $e^{-\tau H} = \int_0^\infty e^{-\tau \lambda}\, dE(\lambda)$, and the exponential decay of the semigroup restricted to $\Omega^\perp$ forces $E([0, \Delta)) = |\Omega\rangle\langle\Omega|$, giving the spectral gap.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Wightman Mass Gap implies Euclidean Mass Gap.</strong>
+<p><em>Statement.</em> If a Wightman theory has Hamiltonian $H$ with spectral gap $\Delta > 0$ (i.e., $\sigma(H) \setminus \{0\} \subset [\Delta, \infty)$), then the Schwinger functions obtained by Wick rotation satisfy exponential decay at rate $\Delta$.</p>
+<p><em>Approach.</em> Starting from the spectral representation of the Wightman two-point function $\langle \Omega, \phi(x) \phi(y) \Omega \rangle = \int e^{-i p \cdot (x-y)}\, d\rho(p)$, perform the Wick rotation $t \to -i\tau$ to obtain $S_2 \sim \int e^{-\tau E}\, d\mu(E)$. The spectral gap $\sigma(H) \cap (0, \Delta) = \emptyset$ forces the measure $\mu$ to be supported on $\{0\} \cup [\Delta, \infty)$, yielding the exponential decay $|S_2(\tau) - \langle\Omega, \phi \Omega\rangle^2| \leq C e^{-\Delta \tau}$ after subtracting the vacuum contribution. The covariance and spectrum condition axioms (W1, W2) guarantee the analyticity needed for the Wick rotation.</p>
+</div>
+
+<h2>9. The Converse: Wightman to OS</h2>
+
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Wightman Theory implies OS Theory.</strong>
+<p><em>Statement.</em> Every Wightman theory $(\ \mathcal{H},\, \Omega,\, U,\, \{\phi(f)\})$ satisfying W0–W7 determines an OS theory $\{S_n\}$ satisfying OS0–OS4 via Wick rotation of the Wightman functions.</p>
+<p><em>Approach.</em> Define $S_n$ by analytic continuation of the Wightman functions to the Euclidean region (Schwinger points). The Bargmann–Hall–Wightman theorem guarantees the required analyticity. OS0 (temperedness) follows from W0; OS1 (Euclidean covariance) from W1 and analytic continuation of the Poincaré group to the Euclidean group; OS2 (reflection positivity) from the positivity of the Hilbert space inner product and the spectral condition W2; OS3 (symmetry) from locality W5 and analytic continuation; OS4 (cluster) from the uniqueness of the vacuum W6.</p>
+<p><em>Note.</em> Combined with the forward direction (<code>OS_reconstruction</code>), this would establish a complete equivalence between the OS and Wightman frameworks, as originally proved by Osterwalder and Schrader [1, 2].</p>
+</div>
+
+<h2>10. Dependency Structure and the Critical Path</h2>
+
+<p>
+The seven open problems form a strict dependency chain that illuminates the structure of the formalization effort:
+</p>
+
+$$
+\boxed{\texttt{OS\_contraction\_property}} \longrightarrow \texttt{OS\_timeSemigroup} \longrightarrow \texttt{OS\_timeSemigroup\_c0} \longrightarrow \texttt{OS\_reconstruction}
+$$
+
+$$
+\texttt{OS\_timeSemigroup\_c0} \longrightarrow \texttt{OS\_massGap\_implies\_Wightman\_massGap}
+$$
+
+<p>
+The contraction property is the single bottleneck. Its proof requires a formalized version of the OS0 temperedness axiom — specifically, polynomial bounds on $S_2(T_{2^n\tau} f, T_{2^n\tau} f)$ as $n \to \infty$ — which is not yet present in the <code>OsterwalderSchrader</code> module. Once this axiom is added and the contraction property proved, the semigroup and its strong continuity become accessible (though the latter remains technically demanding), and the full reconstruction follows by assembling the pipeline. The mass gap transfer and the converse direction (<code>Wightman_to_OS</code>) are logically independent of each other but both depend on the reconstruction infrastructure.
+</p>
+
+<p>
+The four proved results — the OS-to-reflection-positive bridge, the Hilbert space construction, the iterated contraction bound, and the Hamiltonian definition — establish the <em>type-level skeleton</em> of the reconstruction. They guarantee that all intermediate objects have mathematically honest types. What remains is to fill in the analytic core: the passage from distributional bounds to operator-norm estimates that constitutes the technical heart of the Osterwalder–Schrader theorem.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>K. Osterwalder and R. Schrader, "Axioms for Euclidean Green's functions I," <em>Commun. Math. Phys.</em> <strong>31</strong> (1973), 83–112. <a href="https://doi.org/10.1007/BF01645738">doi:10.1007/BF01645738</a></li>
+<li>K. Osterwalder and R. Schrader, "Axioms for Euclidean Green's functions II," <em>Commun. Math. Phys.</em> <strong>42</strong> (1975), 281–305. <a href="https://doi.org/10.1007/BF01608978">doi:10.1007/BF01608978</a></li>
+<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, 2nd ed., Springer, 1987. <a href="https://doi.org/10.1007/978-1-4612-4728-9">doi:10.1007/978-1-4612-4728-9</a></li>
+<li>R. F. Streater and A. S. Wightman, <em>PCT, Spin and Statistics, and All That</em>, Princeton University Press, 2000.</li>
+<li>E. Nelson, "Construction of quantum fields from Markoff fields," <em>J. Funct. Anal.</em> <strong>12</strong> (1973), 97–112. <a href="https://doi.org/10.1063/1.1666011">doi:10.1063/1.1666011</a></li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -82,6 +82,8 @@ supersession:
 	@python3 scripts/generate-narratives.py 2>&1 | tail -3 | sed 's/^/  /'
 	@echo "  Generating mathematical papers (this takes a while)..."
 	@python3 scripts/generate-papers.py 2>&1 | tail -3 | sed 's/^/  /'
+	@echo "  Exporting papers to Papers/..."
+	@python3 scripts/export-papers-html.py --clean 2>&1 | sed 's/^/  /'
 	@echo "  Computing universe metrics..."
 	@python3 scripts/compute-universe-metrics.py > /dev/null 2>&1
 	@bash scripts/push-diagrams.sh 2>/dev/null | sed 's/^/  /' || true
@@ -243,6 +245,8 @@ regenerate:
 	@python3 scripts/generate-narratives.py
 	@echo "Generating mathematical papers..."
 	@python3 scripts/generate-papers.py
+	@echo "Exporting papers to Papers/..."
+	@python3 scripts/export-papers-html.py --clean
 	@echo "Computing universe metrics..."
 	@python3 scripts/compute-universe-metrics.py
 	@bash scripts/push-diagrams.sh 2>/dev/null || true

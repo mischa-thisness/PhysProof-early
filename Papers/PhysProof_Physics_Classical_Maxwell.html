@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxwell / U(1) Gauge — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Maxwell's Electrodynamics as U(1) Yang-Mills Theory</h2>
+
+<p>
+Every beam of light, every radio signal, every spark of static electricity obeys a single set of equations that James Clerk Maxwell wrote down in 1865 [1]. These equations — governing electric fields $\mathbf{E}$, magnetic fields $\mathbf{B}$, charge densities $\rho$, and current densities $\mathbf{J}$ — unified what had seemed to be separate phenomena into one coherent theory of electromagnetism. A century later, Yang and Mills asked a profound question: what happens if we replace the simple phase symmetry underlying Maxwell's theory with a richer, non-abelian symmetry group? The answer — Yang-Mills theory — now underpins the Standard Model of particle physics and is the subject of one of the seven Millennium Prize Problems.
+</p>
+
+<p>
+This module formalizes the precise sense in which Maxwell's electrodynamics <em>is</em> Yang-Mills theory for the gauge group $\mathrm{U}(1)$. The electromagnetic potential $A_\mu$ is a connection on a $\mathrm{U}(1)$ principal bundle, the field strength tensor $F_{\mu\nu}$ is its curvature, and the Maxwell action $S[A] = -\tfrac{1}{4}\int F^{\mu\nu}F_{\mu\nu}$ equals the Yang-Mills action with the standard $\mathrm{U}(1)$ Killing form. Because $\mathrm{U}(1)$ is abelian, the Lie bracket $[A_\mu, A_\nu]$ vanishes identically — this single algebraic fact is why electromagnetism is a <em>linear</em> theory, unlike the strong and weak nuclear forces governed by $\mathrm{SU}(3)$ and $\mathrm{SU}(2)$. The formalization establishes that PhysProof's Yang-Mills framework correctly reproduces classical electrodynamics as a validation case: if the framework cannot handle the abelian case, it cannot handle the non-abelian generalization that the mass gap problem demands.
+</p>
+
+<p>
+All five principal declarations in this module carry complete, machine-verified proofs with no <code>sorry</code> placeholders, making it one of PhysProof's most complete files. The two deepest proofs — the Bianchi identity and gauge invariance — both rest on the same core technique: Mathlib's formalization of Schwarz's theorem on the symmetry of mixed partial derivatives (<code>isSymmSndFDerivAt</code>). This is a satisfying echo of classical physics pedagogy, where the identity $\partial_\mu\partial_\nu = \partial_\nu\partial_\mu$ for smooth functions is the engine behind both the homogeneous Maxwell equations and the gauge redundancy of the potential.
+</p>
+
+<h2>1. The U(1) Gauge Group and Its Lie Algebra</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Gauge Group U(1)).</span>
+The unitary group $\mathrm{U}(1)$ is the circle group $S^1 \subset \mathbb{C}^*$, realized in Mathlib as <code>Circle</code>. It is a compact, connected, abelian Lie group.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Lie Algebra $\mathfrak{u}(1)$).</span>
+The Lie algebra of $\mathrm{U}(1)$ is $\mathfrak{u}(1) \cong \mathbb{R}$, identified via the exponential map $\theta \mapsto e^{i\theta}$. In the formalization, this is defined as the type abbreviation <code>u1LieAlgebra := ℝ</code>.
+</div>
+
+<p>
+The abelianness of $\mathrm{U}(1)$ has an immediate and crucial consequence at the Lie algebra level. The Lie bracket on $\mathfrak{u}(1) = \mathbb{R}$ is the commutator inherited from the ring structure, which vanishes identically on a commutative ring.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (U(1) Lie Bracket).</span>
+The Lie bracket on $\mathfrak{u}(1) = \mathbb{R}$ is defined by
+$$
+[\cdot, \cdot]_{\mathfrak{u}(1)} : \mathbb{R} \times \mathbb{R} \to \mathbb{R}, \qquad [a, b]_{\mathfrak{u}(1)} := \llbracket a, b \rrbracket,
+$$
+where $\llbracket \cdot, \cdot \rrbracket$ denotes the Mathlib bracket instance on $\mathbb{R}$.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Vanishing of U(1) Bracket).</span>
+For all $a, b \in \mathbb{R}$,
+$$[a, b]_{\mathfrak{u}(1)} = 0.$$
+</div>
+
+<div class="thm-proof">
+<p>
+Unfolding the definition, $[a,b]_{\mathfrak{u}(1)} = \llbracket a, b\rrbracket$, where the bracket instance on $\mathbb{R}$ is the ring commutator $ab - ba$. Since $\mathbb{R}$ is commutative, $ab = ba$, so $ab - ba = 0$. In Lean, this is discharged by <code>ring</code>.
+</p>
+</div>
+
+<p>
+This vanishing bracket is the algebraic reason electromagnetism is linear. In a non-abelian gauge theory with group $G$, the field strength contains a term $[A_\mu, A_\nu]$ that produces cubic and quartic self-interaction vertices — gluons scatter off gluons. For $G = \mathrm{U}(1)$, this term is identically zero, and photons pass through each other without interaction at tree level.
+</p>
+
+<h2>2. The Electromagnetic Potential and Field Tensor</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Electromagnetic Potential).</span>
+An electromagnetic potential is a smooth $\mathbb{R}$-valued 1-form on $\mathbb{R}^4$, i.e., a gauge field for the Lie algebra $\mathfrak{u}(1) = \mathbb{R}$:
+$$
+A \in \Gamma\bigl(T^*\mathbb{R}^4 \otimes \mathfrak{u}(1)\bigr) = \operatorname{GaugeField}(\mathfrak{u}(1)).
+$$
+In coordinates, $A$ is a map $A : (\operatorname{Fin}\,4 \to \mathbb{R}) \to (\operatorname{Fin}\,4 \to \mathbb{R})$, sending a spacetime point $x^\mu$ to the four components $A_\nu(x)$.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Electromagnetic Field Tensor).</span>
+Given an electromagnetic potential $A$, the electromagnetic field tensor (Faraday tensor) is the antisymmetric 2-form
+$$
+F_{\mu\nu}(x) := \partial_\mu A_\nu(x) - \partial_\nu A_\mu(x),
+$$
+where $\partial_\mu$ denotes the Fréchet derivative in the $\mu$-th coordinate direction. Formally,
+$$
+F_{\mu\nu}(x) = D\bigl(y \mapsto A_\nu(y)\bigr)\big|_x(\mathbf{e}_\mu) \;-\; D\bigl(y \mapsto A_\mu(y)\bigr)\big|_x(\mathbf{e}_\nu),
+$$
+with $\mathbf{e}_\mu = \operatorname{Pi.single}\,\mu\,1$ the $\mu$-th standard basis vector.
+</div>
+
+<p>
+The components of $F_{\mu\nu}$ encode the physical electric and magnetic fields. In the standard $3+1$ decomposition with coordinates $(x^0, x^1, x^2, x^3) = (t, x, y, z)$:
+$$
+F_{\mu\nu} = \begin{pmatrix} 0 & -E_x & -E_y & -E_z \\ E_x & 0 & B_z & -B_y \\ E_y & -B_z & 0 & B_x \\ E_z & B_y & -B_x & 0 \end{pmatrix}.
+$$
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Electromagnetic Tensor Equals U(1) Field Strength).</span>
+For any electromagnetic potential $A$,
+$$
+F_{\mu\nu}^{\text{EM}}(A) = F_{\mu\nu}^{\text{YM}}([\cdot,\cdot]_{\mathfrak{u}(1)},\, A).
+$$
+That is, the electromagnetic field tensor coincides with the Yang-Mills field strength computed with the $\mathrm{U}(1)$ Lie bracket.
+</div>
+
+<div class="thm-proof">
+<p>
+By definition, the Yang-Mills field strength is
+$$
+F_{\mu\nu}^{\text{YM}} = \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu]_{\mathfrak{u}(1)}.
+$$
+By the vanishing bracket theorem, $[A_\mu, A_\nu]_{\mathfrak{u}(1)} = 0$ for all $\mu, \nu$. Hence $F^{\text{YM}}_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu = F_{\mu\nu}^{\text{EM}}$. In Lean, this proceeds by extensionality over $x$, $\mu$, $\nu$, unfolding both definitions, rewriting by <code>u1Bracket_eq_zero</code>, and simplifying $(\cdots) + 0 = (\cdots)$.
+</p>
+</div>
+
+<h2>3. The Maxwell Action and Yang-Mills Equivalence</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Maxwell Action).</span>
+The Maxwell action functional in natural units ($c = 1$, $\varepsilon_0 = 1$) is
+$$
+S[A] = -\frac{1}{4}\int_{\mathbb{R}^4} \sum_{\mu,\nu,\alpha,\beta} \eta^{\mu\alpha}\,\eta^{\nu\beta}\,F_{\alpha\beta}(x)\,F_{\mu\nu}(x)\; d^4x,
+$$
+where $\eta^{\mu\nu} = \operatorname{diag}(-1, +1, +1, +1)$ is the inverse Minkowski metric. The coefficient $-\tfrac{1}{4}$ arises from the normalization of the $\mathrm{U}(1)$ Killing form and the convention for the metric signature.
+</div>
+
+<p>
+The Yang-Mills action for a general gauge group $G$ with Killing form $\kappa$ and coupling constant $g$ is
+$$
+S_{\text{YM}}[A] = -\frac{1}{2g^2}\int_M \kappa\bigl(F_{\mu\nu},\, F^{\mu\nu}\bigr)\; d\operatorname{vol}.
+$$
+For $\mathrm{U}(1)$ with Lie algebra $\mathbb{R}$, the natural Killing form is $\kappa(a, b) = \tfrac{1}{2}ab$, corresponding to the standard normalization $\operatorname{Tr}(T^a T^b) = \tfrac{1}{2}\delta^{ab}$ for the single generator.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Maxwell Action Equals U(1) Yang-Mills Action).</span>
+For any electromagnetic potential $A$,
+$$
+S_{\text{Maxwell}}[A] = S_{\text{YM}}\bigl[A;\; g = 1,\; \kappa(a,b) = \tfrac{1}{2}ab,\; [\cdot,\cdot] = 0\bigr].
+$$
+</div>
+
+<div class="thm-proof">
+<p>
+Expanding the Yang-Mills action with $g = 1$ and $\kappa(a,b) = \tfrac{1}{2}ab$:
+$$
+S_{\text{YM}} = -\frac{1}{2}\int \frac{1}{2}\,F_{\mu\nu}\,F^{\mu\nu}\;d^4x = -\frac{1}{4}\int F_{\mu\nu}\,F^{\mu\nu}\;d^4x.
+$$
+By the previous theorem, $F^{\text{YM}}_{\mu\nu} = F^{\text{EM}}_{\mu\nu}$, so the integrand matches. The index contractions with the Minkowski metric are identical in both definitions. The proof in Lean proceeds by unfolding both <code>maxwellAction</code> and <code>yangMillsAction</code>, applying <code>electromagneticTensor_eq_fieldStrength</code> to replace the field strength, and then verifying the arithmetic identity $-\tfrac{1}{2} \cdot \tfrac{1}{2} = -\tfrac{1}{4}$ relating the two normalizations. The integral equality is obtained by <code>congr</code> after matching the integrands pointwise.
+</p>
+</div>
+
+<h2>4. The Bianchi Identity (Homogeneous Maxwell Equations)</h2>
+
+<p>
+Maxwell's equations split into two groups. The <em>inhomogeneous</em> equations $\partial^\mu F_{\mu\nu} = J_\nu$ are dynamical — they relate the field to its source. The <em>homogeneous</em> equations are purely kinematic: they follow from the fact that $F = dA$ is an exact 2-form, and they impose no constraint on the sources.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Bianchi Identity / Homogeneous Maxwell Equations).</span>
+For any smooth electromagnetic potential $A$ and any spacetime point $x$,
+$$
+\partial_\mu F_{\nu\rho}(x) + \partial_\nu F_{\rho\mu}(x) + \partial_\rho F_{\mu\nu}(x) = 0
+$$
+for all Lorentz indices $\mu, \nu, \rho \in \{0, 1, 2, 3\}$.
+</div>
+
+<div class="thm-proof">
+<p>
+This is the deepest proof in the module and rests on the symmetry of second-order Fréchet derivatives for smooth functions (Schwarz's theorem). Expanding $F_{\nu\rho} = \partial_\nu A_\rho - \partial_\rho A_\nu$, the left-hand side becomes
+$$
+\bigl(\partial_\mu\partial_\nu A_\rho - \partial_\mu\partial_\rho A_\nu\bigr) + \bigl(\partial_\nu\partial_\rho A_\mu - \partial_\nu\partial_\mu A_\rho\bigr) + \bigl(\partial_\rho\partial_\mu A_\nu - \partial_\rho\partial_\nu A_\mu\bigr).
+$$
+Regrouping into three pairs:
+$$
+\underbrace{(\partial_\mu\partial_\nu A_\rho - \partial_\nu\partial_\mu A_\rho)}_{= 0\text{ by Schwarz}} + \underbrace{(\partial_\nu\partial_\rho A_\mu - \partial_\rho\partial_\nu A_\mu)}_{= 0\text{ by Schwarz}} + \underbrace{(\partial_\rho\partial_\mu A_\nu - \partial_\mu\partial_\rho A_\nu)}_{= 0\text{ by Schwarz}} = 0.
+$$
+Each pair vanishes by the equality of mixed partials. In Lean, this uses <code>isSymmSndFDerivAt</code> from Mathlib, which states that for a $C^2$ function $f$, the second Fréchet derivative $D^2 f|_x$ is a symmetric bilinear map: $D^2 f|_x(u, v) = D^2 f|_x(v, u)$. The smoothness hypothesis on $A$ (inherited from the <code>GaugeField</code> type) ensures the required $C^2$ regularity.
+</p>
+</div>
+
+<p>
+In the $3+1$ decomposition, the Bianchi identity yields two of Maxwell's four equations: $\nabla \cdot \mathbf{B} = 0$ (no magnetic monopoles) and $\nabla \times \mathbf{E} + \partial_t \mathbf{B} = 0$ (Faraday's law of induction). These are <em>identities</em>, not equations of motion — they hold for any potential $A_\mu$ regardless of whether $A$ satisfies the Euler-Lagrange equations.
+</p>
+
+<h2>5. Gauge Invariance</h2>
+
+<p>
+A central feature of electromagnetism is that the potential $A_\mu$ is not directly observable — only the field strength $F_{\mu\nu}$ has physical meaning. Different potentials can produce the same field, and the transformation between them is a <em>gauge transformation</em>.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Gauge Invariance of the Field Tensor).</span>
+Let $A_\mu$ be an electromagnetic potential and $\chi : \mathbb{R}^4 \to \mathbb{R}$ a smooth scalar function. Under the gauge transformation
+$$
+A_\mu \;\longmapsto\; A'_\mu = A_\mu + \partial_\mu\chi,
+$$
+the field tensor is invariant: $F'_{\mu\nu} = F_{\mu\nu}$.
+</div>
+
+<div class="thm-proof">
+<p>
+Computing the transformed field tensor:
+$$
+F'_{\mu\nu} = \partial_\mu A'_\nu - \partial_\nu A'_\mu = \partial_\mu(A_\nu + \partial_\nu\chi) - \partial_\nu(A_\mu + \partial_\mu\chi).
+$$
+By linearity of the Fréchet derivative:
+$$
+F'_{\mu\nu} = (\partial_\mu A_\nu - \partial_\nu A_\mu) + (\partial_\mu\partial_\nu\chi - \partial_\nu\partial_\mu\chi).
+$$
+The first parenthetical is $F_{\mu\nu}$. The second vanishes by Schwarz's theorem (symmetry of mixed partials for smooth $\chi$), so $F'_{\mu\nu} = F_{\mu\nu}$.
+</p>
+<p>
+In Lean, the proof uses two key Mathlib facts: (i) linearity of <code>fderiv</code>, which distributes the derivative over the sum $A_\nu + \partial_\nu\chi$, and (ii) <code>isSymmSndFDerivAt</code> applied to $\chi$, which gives $\partial_\mu\partial_\nu\chi = \partial_\nu\partial_\mu\chi$. The subtraction then cancels exactly.
+</p>
+</div>
+
+<p>
+The physical import of gauge invariance is profound. It means the potential $A_\mu$ contains redundant (gauge) degrees of freedom. In four spacetime dimensions, $A_\mu$ has four components, but gauge invariance removes one, and the constraint $\partial^\mu F_{\mu 0} = \rho$ (Gauss's law) removes another, leaving the two physical polarization states of the photon. However, the potential is not merely a mathematical convenience: the Aharonov-Bohm effect demonstrates that the gauge-invariant holonomy $\exp\bigl(i q \oint A_\mu \, dx^\mu\bigr)$ has measurable consequences even in regions where $F_{\mu\nu} = 0$. Formalizing this effect is deferred to Phase 2, pending the development of fiber bundle holonomy in <code>Connection.lean</code>.
+</p>
+
+<h2>6. The 3+1 Decomposition</h2>
+
+<p>
+While the covariant formulation $\partial^\mu F_{\mu\nu} = J_\nu$ is elegant, experimental physics typically works with the familiar vector calculus form of Maxwell's equations. The $3+1$ decomposition splits the single covariant equation into separate equations by case analysis on the free Lorentz index $\nu$.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (3+1 Decomposition of Maxwell's Equations).</span>
+The covariant Maxwell equations $\partial^\mu F_{\mu\nu} = J_\nu$ and the Bianchi identity $\partial_{[\mu}F_{\nu\rho]} = 0$, when decomposed with coordinates $(x^0, x^1, x^2, x^3) = (t, \mathbf{x})$, yield the four standard Maxwell equations:
+$$
+\begin{aligned}
+\nabla \cdot \mathbf{E} &= \rho && \text{(Gauss's law)}, \\
+\nabla \times \mathbf{B} - \frac{\partial \mathbf{E}}{\partial t} &= \mathbf{J} && \text{(Ampère-Maxwell law)}, \\
+\nabla \cdot \mathbf{B} &= 0 && \text{(No magnetic monopoles)}, \\
+\nabla \times \mathbf{E} + \frac{\partial \mathbf{B}}{\partial t} &= 0 && \text{(Faraday's law)},
+\end{aligned}
+$$
+where $E_i = F_{0i}$, $B_i = \tfrac{1}{2}\epsilon_{ijk}F_{jk}$, $\rho = J_0$, and spatial indices run over $\{1, 2, 3\}$.
+</div>
+
+<div class="thm-proof">
+<p>
+The proof proceeds by case-splitting on the value of the free index $\nu \in \operatorname{Fin}\,4$.
+</p>
+<p>
+<strong>Case $\nu = 0$ (Gauss's law):</strong> The equation $\partial^\mu F_{\mu 0} = J_0$ becomes $\sum_{\mu=0}^{3}\eta^{\mu\alpha}\partial_\alpha F_{\mu 0} = \rho$. The diagonal term $\mu = 0$ gives $\eta^{00}\partial_0 F_{00} = -\partial_t F_{00}$. By antisymmetry of $F$, $F_{00} = -F_{00}$, so $F_{00} = 0$, eliminating this term. The surviving spatial terms $\sum_{i=1}^{3}\partial_i F_{i0} = \sum_i \partial_i E_i = \nabla \cdot \mathbf{E} = \rho$.
+</p>
+<p>
+<strong>Cases $\nu \in \{1, 2, 3\}$ (Ampère-Maxwell law):</strong> For spatial $\nu = j$, the equation $\partial^\mu F_{\mu j} = J_j$ separates into a time derivative $-\partial_t F_{0j} = -\partial_t(-E_j) = \partial_t E_j$ and spatial curl terms that assemble into $(\nabla \times \mathbf{B})_j$, yielding $(\nabla \times \mathbf{B})_j - \partial_t E_j = J_j$.
+</p>
+<p>
+The homogeneous pair ($\nabla \cdot \mathbf{B} = 0$ and Faraday's law) follows similarly from the Bianchi identity by case-splitting on the triple $(\mu, \nu, \rho)$.
+</p>
+</div>
+
+<h2>7. Structural Significance for the Yang-Mills Program</h2>
+
+<p>
+This module serves as the validation case for PhysProof's approach to the Yang-Mills existence and mass gap problem. The logical structure is:
+</p>
+
+<p>
+<strong>Yang-Mills theory</strong> (general gauge group $G$, field strength $F = dA + [A, A]$, action $S = -\tfrac{1}{2g^2}\int\kappa(F, F)$)
+$\;\xrightarrow{G = \mathrm{U}(1)}\;$
+<strong>Maxwell theory</strong> (field strength $F = dA$, action $S = -\tfrac{1}{4}\int F_{\mu\nu}F^{\mu\nu}$).
+</p>
+
+<p>
+The specialization works because:
+</p>
+
+<p>
+(i) The Lie bracket $[a, b]_{\mathfrak{u}(1)} = 0$ kills the self-interaction term in the field strength, so $F^{\text{YM}} = F^{\text{EM}}$.
+</p>
+<p>
+(ii) The Killing form $\kappa(a, b) = \tfrac{1}{2}ab$ on the one-dimensional Lie algebra $\mathbb{R}$, combined with coupling $g = 1$, produces the standard normalization $-\tfrac{1}{4}$.
+</p>
+<p>
+(iii) Every structural theorem — Bianchi identity, gauge invariance, equations of motion — specializes correctly.
+</p>
+
+<p>
+For the Millennium Prize Problem, one must move to a compact simple non-abelian gauge group $G$ (such as $\mathrm{SU}(2)$ or $\mathrm{SU}(3)$). The self-interaction term $[A, A] \neq 0$ introduces qualitative changes: the classical equations become nonlinear, perturbative quantization requires Faddeev-Popov ghosts, and — most crucially for the mass gap — the non-abelian dynamics are believed to produce confinement and a positive lower bound on the energy spectrum above the vacuum. None of these phenomena arise in the abelian case. Maxwell theory is the "zero test" — the case where everything is tractable, linear, and fully understood — against which the general framework must be validated before confronting the hard problems.
+</p>
+
+<p>
+The fact that all five declarations in this module are fully proved, with proofs verified by <code>assert_no_sorry</code> guards, gives concrete evidence that the Yang-Mills infrastructure in <code>YangMillsClassical.lean</code> is correctly set up: the definitions compose, the normalizations are consistent, and the proof techniques (particularly the iterated use of Schwarz symmetry for mixed partials) generalize naturally to the non-abelian setting where $F = dA + [A, A]$ introduces additional terms that must be tracked but do not disrupt the underlying differential-geometric structure.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>J. C. Maxwell, "A Dynamical Theory of the Electromagnetic Field," <em>Phil. Trans. Roy. Soc.</em> <strong>155</strong> (1865), 459–512. <a href="https://doi.org/10.1098/rstl.1865.0008">doi:10.1098/rstl.1865.0008</a>.</li>
+<li>J. D. Jackson, <em>Classical Electrodynamics</em>, 3rd ed., Wiley, 1999.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

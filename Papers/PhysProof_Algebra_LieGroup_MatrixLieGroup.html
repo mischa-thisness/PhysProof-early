@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrix Lie Groups — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Matrix Lie Groups: SU($n$) and SO($n$) in Formal Gauge Theory</h2>
+
+<p>
+Every Yang–Mills gauge theory is built atop a compact Lie group $G$ whose Lie algebra $\mathfrak{g}$ determines the field content and self-interaction structure of the theory. In quantum chromodynamics the gauge group is $\mathrm{SU}(3)$, whose eight-dimensional Lie algebra $\mathfrak{su}(3)$ gives rise to eight gluon fields. The electroweak sector of the Standard Model employs $\mathrm{SU}(2) \times \mathrm{U}(1)$. In every case, the Yang–Mills action functional takes the form
+$$S_{\mathrm{YM}}[A] = -\frac{1}{2g^2}\int_M \operatorname{Tr}(F_A \wedge {*}F_A),$$
+where $F_A$ is the curvature two-form of a connection $A$ on a principal $G$-bundle, and the trace is taken with respect to an $\operatorname{Ad}$-invariant inner product on $\mathfrak{g}$. For a compact simple Lie group, this inner product is a negative multiple of the Killing form — a fact that we establish formally in this module for $\mathfrak{su}(n)$.
+</p>
+
+<p>
+This module of the PhysProof library formalizes the matrix Lie groups $\mathrm{SU}(n)$ and $\mathrm{SO}(n)$ — the groups that serve as gauge groups in all physically relevant Yang–Mills theories — and develops their fundamental structural properties: group and topological structure, Lie algebras and their dimensions, the exponential map, connectedness, the Killing form, and the double cover $\mathrm{SU}(2) \to \mathrm{SO}(3)$. Of the 23 declarations in the formalization, 22 carry complete Lean proofs. The single remaining open problem — the simple connectivity of $\mathrm{SU}(n)$ — requires homotopy-theoretic machinery (fibration long exact sequences) that lies beyond current Mathlib infrastructure.
+</p>
+
+<p>
+For a physicist, the key results are: (i) $\mathrm{SU}(n)$ is a compact connected Lie group, ensuring that the gauge theory is well-posed and that the path integral has good analytic properties; (ii) the Killing form on $\mathfrak{su}(n)$ is negative definite, which guarantees the positivity of the Yang–Mills energy; and (iii) the double cover $\mathrm{SU}(2) \to \mathrm{SO}(3)$ underlies the distinction between spinors and vectors, and explains why fermions acquire a sign under $2\pi$ rotation.
+</p>
+
+<h2>1. The Special Unitary Group</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Special Unitary Group).</span>
+For $n \geq 1$, the <em>special unitary group</em> is
+$$\mathrm{SU}(n) = \{ A \in M_n(\mathbb{C}) \mid A^\dagger A = I_n,\; \det(A) = 1 \},$$
+where $A^\dagger = \overline{A}^{\mathsf{T}}$ denotes the conjugate transpose. Equivalently, $\mathrm{SU}(n)$ is the subgroup of the unitary group $\mathrm{U}(n)$ consisting of matrices with unit determinant. In the formalization, <code>SpecialUnitaryGroup n</code> is defined as a subtype of <code>Matrix (Fin n) (Fin n) ℂ</code> satisfying both the unitarity and determinant-one conditions, building on Mathlib's <code>Matrix.unitaryGroup</code>.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>instGroup</code>).</span>
+$\mathrm{SU}(n)$ is a group under matrix multiplication.
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+We verify the group axioms. <em>Closure:</em> If $A, B \in \mathrm{SU}(n)$, then $(AB)^\dagger(AB) = B^\dagger A^\dagger A B = B^\dagger B = I$ and $\det(AB) = \det(A)\det(B) = 1$. <em>Identity:</em> $I_n \in \mathrm{SU}(n)$ since $I^\dagger I = I$ and $\det(I) = 1$. <em>Inverses:</em> For $A \in \mathrm{SU}(n)$, we have $A^{-1} = A^\dagger$ since $A^\dagger A = I$, and $\det(A^\dagger) = \overline{\det(A)} = \overline{1} = 1$. <em>Associativity</em> is inherited from matrix multiplication. In the Lean proof, the group structure is derived from the fact that $\mathrm{SU}(n)$ is a subgroup of the multiplicative group of invertible matrices.
+<span class="qed">∎</span>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>inst_CompactSpace</code>).</span>
+$\mathrm{SU}(n)$ is compact in the subspace topology inherited from $M_n(\mathbb{C}) \cong \mathbb{C}^{n^2}$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+We show that $\mathrm{SU}(n)$ is closed and bounded in $M_n(\mathbb{C})$, then apply the Heine–Borel theorem. <em>Boundedness:</em> If $A^\dagger A = I$, then every column of $A$ is a unit vector in $\mathbb{C}^n$, so $|A_{ij}| \leq 1$ for all $i, j$. Hence $\mathrm{SU}(n)$ is contained in the closed ball of radius $n$ in $M_n(\mathbb{C})$. <em>Closedness:</em> The map $A \mapsto (A^\dagger A, \det A)$ is continuous, and $\mathrm{SU}(n)$ is the preimage of the closed set $\{(I_n, 1)\}$. The Heine–Borel theorem in $\mathbb{C}^{n^2} \cong \mathbb{R}^{2n^2}$ gives compactness.
+<span class="qed">∎</span>
+</div>
+
+<h2>2. The Lie Algebra $\mathfrak{su}(n)$</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Lie Algebra $\mathfrak{su}(n)$).</span>
+The Lie algebra of $\mathrm{SU}(n)$ is the real vector space
+$$\mathfrak{su}(n) = \{ X \in M_n(\mathbb{C}) \mid X^\dagger = -X,\; \operatorname{Tr}(X) = 0 \}$$
+of traceless skew-Hermitian matrices, with Lie bracket $[X, Y] = XY - YX$. In the formalization, this is realized as a submodule of $M_n(\mathbb{C})$ over $\mathbb{R}$.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>liealgebra_dim</code>).</span>
+$\dim_{\mathbb{R}} \mathfrak{su}(n) = n^2 - 1.$
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+We construct an explicit $\mathbb{R}$-linear isomorphism between $\mathfrak{su}(n)$ and a space of dimension $n^2 - 1$. The parameter count is as follows. A skew-Hermitian matrix $X$ satisfies $X^\dagger = -X$, which gives:
+
+<ul>
+<li><em>Diagonal entries:</em> $X_{ii} = -\overline{X_{ii}}$, so $\operatorname{Re}(X_{ii}) = 0$. Each diagonal entry is purely imaginary, contributing one real parameter per entry, for $n$ real parameters total.</li>
+<li><em>Off-diagonal entries ($i < j$):</em> $X_{ji} = -\overline{X_{ij}}$, so each strictly upper-triangular entry $X_{ij} = a + bi$ determines $X_{ji} = -a + bi$. This contributes $2 \cdot \binom{n}{2} = n(n-1)$ real parameters.</li>
+</ul>
+
+Thus a skew-Hermitian matrix has $n + n(n-1) = n^2$ real parameters. The tracelessness condition $\operatorname{Tr}(X) = \sum_i X_{ii} = 0$ imposes one real constraint (since all $X_{ii}$ are purely imaginary, $\sum_i \operatorname{Im}(X_{ii}) = 0$), reducing the count to $n^2 - 1$.
+
+In the Lean proof, the isomorphism is realized by the map <code>suLinearEquiv'</code>, which extracts the $n(n-1)/2$ real parts and $n(n-1)/2$ imaginary parts of the upper-triangular entries, together with the $n - 1$ imaginary parts of the first $n - 1$ diagonal entries (the last being determined by tracelessness). The index type is
+$$\underbrace{\{(i,j) \mid i < j\}}_{\text{real parts}} \;\oplus\; \underbrace{\{(i,j) \mid i < j\}}_{\text{imaginary parts}} \;\oplus\; \underbrace{\operatorname{Fin}(n-1)}_{\text{diag. imaginary parts}},$$
+which has cardinality $\frac{n(n-1)}{2} + \frac{n(n-1)}{2} + (n-1) = n^2 - 1$.
+<span class="qed">∎</span>
+</div>
+
+<h2>3. The Exponential Map and Its Surjectivity</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (<code>expMap</code>).</span>
+The exponential map $\exp : \mathfrak{su}(n) \to \mathrm{SU}(n)$ is defined by
+$$\exp(X) = e^X = \sum_{k=0}^{\infty} \frac{X^k}{k!}.$$
+</div>
+
+<p>
+That $\exp$ maps $\mathfrak{su}(n)$ into $\mathrm{SU}(n)$ follows from two observations: if $X^\dagger = -X$, then $(e^X)^\dagger = e^{X^\dagger} = e^{-X} = (e^X)^{-1}$, so $e^X \in \mathrm{U}(n)$; and $\det(e^X) = e^{\operatorname{Tr}(X)} = e^0 = 1$, so $e^X \in \mathrm{SU}(n)$.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>unitary_diag</code>).</span>
+Every unitary matrix $U \in \mathrm{U}(n)$ is diagonalizable. More precisely, there exists a unitary matrix $V$ and a diagonal matrix $D$ with entries on the unit circle such that $U = VDV^\dagger$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+Write $U = H_1 + iH_2$ where $H_1 = (U + U^\dagger)/2$ and $H_2 = (U^\dagger - U)/(2i)$ are both Hermitian. Since $U$ is normal ($U^\dagger U = U U^\dagger = I$), the Hermitian matrices $H_1$ and $H_2$ commute. By the simultaneous diagonalization theorem for commuting Hermitian matrices (proved as <code>simultaneous_diag_commuting_hermitian</code> via iterative application of the spectral theorem), there exists a single unitary $V$ that diagonalizes both. The eigenvalues of $U$ lie on the unit circle since $U$ is unitary.
+<span class="qed">∎</span>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>expMap_surjective</code>).</span>
+The exponential map $\exp : \mathfrak{su}(n) \to \mathrm{SU}(n)$ is surjective.
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+Let $U \in \mathrm{SU}(n)$. By the unitary diagonalization theorem, $U = V \operatorname{diag}(e^{i\theta_1}, \ldots, e^{i\theta_n}) V^\dagger$ for some unitary $V$ and real angles $\theta_j$.
+
+Since $\det(U) = 1$, we have $\prod_j e^{i\theta_j} = 1$, so $\sum_j \theta_j \in 2\pi\mathbb{Z}$. The key step is the angle adjustment lemma (<code>adjust_angles</code>): we can modify the $\theta_j$ by multiples of $2\pi$ (which does not change $e^{i\theta_j}$) to ensure $\sum_j \theta_j = 0$ exactly. The construction sets $\theta_j' = \theta_j$ for $j \geq 1$ and adjusts $\theta_0$ by subtracting the appropriate multiple of $2\pi$.
+
+With the adjusted angles satisfying $\sum_j \theta_j' = 0$, define
+$$X = V \operatorname{diag}(i\theta_1', \ldots, i\theta_n') V^\dagger.$$
+Then $X^\dagger = V \operatorname{diag}(-i\theta_1', \ldots, -i\theta_n') V^\dagger = -X$, so $X$ is skew-Hermitian. Also $\operatorname{Tr}(X) = i\sum_j \theta_j' = 0$. Thus $X \in \mathfrak{su}(n)$, and $e^X = V \operatorname{diag}(e^{i\theta_1'}, \ldots, e^{i\theta_n'}) V^\dagger = U$.
+<span class="qed">∎</span>
+</div>
+
+<h2>4. Connectedness and Simple Connectivity</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>connected</code>).</span>
+$\mathrm{SU}(n)$ is connected for all $n \geq 1$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+Every $U \in \mathrm{SU}(n)$ can be written as $U = \exp(X)$ for some $X \in \mathfrak{su}(n)$ by the surjectivity of the exponential map. Define the path $\gamma : [0, 1] \to \mathrm{SU}(n)$ by $\gamma(t) = \exp(tX)$. This path is continuous (the matrix exponential is continuous) and satisfies $\gamma(0) = I$ and $\gamma(1) = U$. Hence every element of $\mathrm{SU}(n)$ is path-connected to the identity, and $\mathrm{SU}(n)$ is connected.
+<span class="qed">∎</span>
+</div>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Open Problem (<code>simply_connected</code>).</strong> $\mathrm{SU}(n)$ is simply connected for $n \geq 2$, i.e., $\pi_1(\mathrm{SU}(n)) = 0$.
+
+<p><em>Statement:</em> For $n \geq 2$, every continuous loop $\gamma : S^1 \to \mathrm{SU}(n)$ is contractible. Equivalently, $\mathrm{SU}(n)$ admits the structure of a <code>SimplyConnectedSpace</code>. This contrasts with $\mathrm{SO}(n)$, which has $\pi_1(\mathrm{SO}(n)) \cong \mathbb{Z}/2\mathbb{Z}$ for $n \geq 3$ — the topological origin of spinors.</p>
+
+<p><em>Known approach:</em> The standard proof proceeds by induction on $n$ using the fiber bundle
+$$\mathrm{SU}(n) \hookrightarrow \mathrm{SU}(n+1) \xrightarrow{\pi} S^{2n+1},$$
+where $\pi(U)$ extracts the first column of $U$. The base case $\mathrm{SU}(2) \cong S^3$ is simply connected since $S^3$ is. The long exact sequence of homotopy groups for this fibration gives
+$$\cdots \to \pi_1(S^{2n+1}) \to \pi_0(\mathrm{SU}(n)) \to \pi_0(\mathrm{SU}(n+1)) \to \pi_0(S^{2n+1}) \to \cdots$$
+Since $\pi_1(S^{2n+1}) = 0$ for $n \geq 1$ and $\pi_0(\mathrm{SU}(n)) = 0$ (connectedness), the exactness gives $\pi_1(\mathrm{SU}(n+1)) \cong \pi_1(\mathrm{SU}(n))$, completing the induction.</p>
+
+<p><em>Difficulty:</em> This proof requires the long exact sequence of homotopy groups for fiber bundles, which is not available in Mathlib. Formalizing the Serre fibration structure, the connecting homomorphism, and the exactness of the resulting sequence is a substantial undertaking. One attempt has been made. An alternative approach via CW-complex structure is equally demanding.</p>
+
+<p><em>Physical significance:</em> Simple connectivity of $\mathrm{SU}(n)$ ensures that every $\mathrm{SU}(n)$-bundle over a simply connected base is trivializable. For Yang–Mills theory, it means that $\mathrm{SU}(n)$ gauge theories on $\mathbb{R}^4$ admit a global gauge, simplifying the analytic setup. On compact 4-manifolds, the failure of simple connectivity of $\mathrm{SO}(3)$ leads to topologically non-trivial bundles classified by $\pi_1(\mathrm{SO}(3)) \cong \mathbb{Z}/2\mathbb{Z}$, which is the origin of spinor structures.</p>
+</div>
+
+<h2>5. The Lie Algebra $\mathfrak{su}(2)$ and Pauli Generators</h2>
+
+<p>
+The Lie algebra $\mathfrak{su}(2)$ is three-dimensional and plays an outsized role in physics: it is the angular momentum algebra, the isospin algebra, and the simplest non-abelian gauge algebra. In the skew-Hermitian convention used in this formalization, the standard generators are
+$$T_1 = \frac{i}{2}\sigma_1 = \frac{1}{2}\begin{pmatrix} 0 & i \\ i & 0 \end{pmatrix}, \quad T_2 = \frac{i}{2}\sigma_2 = \frac{1}{2}\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \quad T_3 = \frac{i}{2}\sigma_3 = \frac{1}{2}\begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix},$$
+where $\sigma_1, \sigma_2, \sigma_3$ are the Pauli matrices.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>pauli_comm_T1_T2</code>, <code>pauli_comm_T2_T3</code>).</span>
+The generators satisfy the structure equations
+$$[T_1, T_2] = T_3, \quad [T_2, T_3] = T_1, \quad [T_3, T_1] = T_2.$$
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+Direct matrix computation. For instance, $[T_1, T_2] = T_1 T_2 - T_2 T_1$. Expanding over $\operatorname{Fin} 2$ indices:
+$$(T_1 T_2)_{00} = \sum_k (T_1)_{0k}(T_2)_{k0} = \tfrac{i}{2}\cdot(-\tfrac{1}{2}) = \tfrac{-i}{4} + 0 \cdot 0,$$
+and similarly for all entries. The Lean proofs verify all four matrix entries by case analysis on $\operatorname{Fin} 2$ and simplification of complex arithmetic. The cyclic structure $[T_a, T_b] = \epsilon_{abc}T_c$ reflects the isomorphism $\mathfrak{su}(2) \cong (\mathbb{R}^3, \times)$, where $\times$ is the cross product.
+<span class="qed">∎</span>
+</div>
+
+<h2>6. The Killing Form</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (<code>killingForm</code>).</span>
+The Killing form on $\mathfrak{su}(n)$ is the symmetric bilinear form
+$$\kappa(X, Y) = \operatorname{Tr}(\operatorname{ad}_X \circ \operatorname{ad}_Y),$$
+where $\operatorname{ad}_X(Z) = [X, Z] = XZ - ZX$ is the adjoint representation.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>killingForm_negative_definite</code>).</span>
+The Killing form on $\mathfrak{su}(n)$ is negative definite: for all $X \in \mathfrak{su}(n)$ with $X \neq 0$,
+$$\kappa(X, X) = 2n\operatorname{Tr}(X^2) < 0.$$
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+The identity $\kappa(X, Y) = 2n\operatorname{Tr}(XY)$ for $\mathfrak{su}(n)$ is a standard result that can be verified by choosing a basis and computing the trace of $\operatorname{ad}_X \circ \operatorname{ad}_Y$ in terms of matrix entries. For negative definiteness, let $X \in \mathfrak{su}(n)$ with $X \neq 0$. Since $X^\dagger = -X$, we have $X^2 = -X^\dagger X$, so
+$$\operatorname{Tr}(X^2) = -\operatorname{Tr}(X^\dagger X) = -\sum_{i,j} |X_{ij}|^2 < 0$$
+since $X \neq 0$ implies at least one $X_{ij} \neq 0$. Therefore $\kappa(X, X) = 2n \operatorname{Tr}(X^2) < 0$.
+
+The physical consequence is immediate: the Yang–Mills action for gauge group $\mathrm{SU}(n)$ uses the inner product $\langle X, Y \rangle = -\operatorname{Tr}(XY)$ on $\mathfrak{su}(n)$, which is positive definite precisely because the Killing form is negative definite. This ensures that the energy functional $E[A] = -\frac{1}{2}\int \operatorname{Tr}(F_A \wedge {*}F_A) \geq 0$.
+<span class="qed">∎</span>
+</div>
+
+<h2>7. The Special Orthogonal Group</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Special Orthogonal Group).</span>
+The <em>special orthogonal group</em> is
+$$\mathrm{SO}(n) = \{ A \in M_n(\mathbb{R}) \mid A^{\mathsf{T}} A = I_n,\; \det(A) = 1 \}.$$
+Its Lie algebra is $\mathfrak{so}(n) = \{ X \in M_n(\mathbb{R}) \mid X^{\mathsf{T}} = -X \}$, the space of real skew-symmetric matrices.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>liealgebra_dim'</code>).</span>
+$\dim_{\mathbb{R}} \mathfrak{so}(n) = \dfrac{n(n-1)}{2}.$
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+A skew-symmetric matrix $X$ satisfies $X^{\mathsf{T}} = -X$, so $X_{ji} = -X_{ij}$ and $X_{ii} = 0$. The matrix is determined by its strictly upper-triangular entries $\{X_{ij} : i < j\}$, which are $\binom{n}{2} = n(n-1)/2$ freely chosen real numbers. The Lean proof constructs an explicit linear isomorphism <code>soLinearEquiv'</code> between $\mathfrak{so}(n)$ and the function space $\{(i,j) \mid i < j\} \to \mathbb{R}$, using the combinatorial identity <code>card_strictUpperTri</code> that $|\{(i,j) \in \operatorname{Fin}(n)^2 \mid i < j\}| = n(n-1)/2$, proved by the Gauss summation formula $\sum_{k=0}^{n-1} k = n(n-1)/2$.
+<span class="qed">∎</span>
+</div>
+
+<h2>8. The Double Cover $\mathrm{SU}(2) \to \mathrm{SO}(3)$</h2>
+
+<p>
+The existence of a two-to-one surjection $\mathrm{SU}(2) \to \mathrm{SO}(3)$ is one of the most physically consequential facts in the representation theory of Lie groups. It is the mathematical origin of spin: the half-integer representations of $\mathrm{SU}(2)$ (spinors) do not descend to representations of $\mathrm{SO}(3)$. A fermion transforms under a representation of $\mathrm{SU}(2)$; under a $2\pi$ rotation, represented by $-I \in \mathrm{SU}(2)$, a spinor acquires a minus sign, while a vector (representation of $\mathrm{SO}(3)$) returns to itself. The formalization constructs this double cover explicitly via the adjoint representation.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Adjoint Map).</span>
+Define $\rho : \mathrm{SU}(2) \to \mathrm{GL}(3, \mathbb{R})$ by the conjugation action on $\mathfrak{su}(2) \cong \mathbb{R}^3$. For $U \in \mathrm{SU}(2)$ and $X \in \mathfrak{su}(2)$, set $\operatorname{Ad}_U(X) = UXU^\dagger$, and define the <em>adjoint matrix</em> $\rho(U) \in M_3(\mathbb{R})$ by expressing $UXU^\dagger$ in the basis $\{T_1, T_2, T_3\}$:
+$$\rho(U)_{ij} = -2\operatorname{Re}\!\big(\operatorname{Tr}(T_i \cdot U T_j U^\dagger)\big).$$
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (<code>adjointMatrix_orthogonal</code>).</span>
+For every $U \in \mathrm{SU}(2)$, the adjoint matrix $\rho(U)$ is orthogonal: $\rho(U)^{\mathsf{T}} \rho(U) = I_3$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+The inner product on $\mathfrak{su}(2)$ is $\langle X, Y \rangle = -2\operatorname{Re}(\operatorname{Tr}(XY))$. The conjugation action preserves this inner product:
+$$\langle UXU^\dagger, UYU^\dagger \rangle = -2\operatorname{Re}(\operatorname{Tr}(UXU^\dagger \cdot UYU^\dagger)) = -2\operatorname{Re}(\operatorname{Tr}(XY)) = \langle X, Y \rangle,$$
+using the cyclic property of the trace and $U^\dagger U = I$. Since $\rho(U)$ is the matrix of $\operatorname{Ad}_U$ in the orthonormal basis $\{T_1, T_2, T_3\}$ (orthonormal with respect to $\langle \cdot, \cdot \rangle$), an inner-product-preserving linear map has an orthogonal matrix.
+<span class="qed">∎</span>
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (<code>adjointMatrix_det</code>).</span>
+$\det(\rho(U)) = 1$ for all $U \in \mathrm{SU}(2)$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+The map $\det \circ\, \rho : \mathrm{SU}(2) \to \{+1, -1\}$ is continuous. Since $\mathrm{SU}(2)$ is connected (Theorem 4) and $\{+1, -1\}$ is discrete, the image is a single point. At the identity, $\rho(I) = I_3$, so $\det(\rho(I)) = 1$. Therefore $\det(\rho(U)) = 1$ for all $U$.
+<span class="qed">∎</span>
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (<code>ker_subset_pair</code>).</span>
+$\ker(\rho) \subseteq \{I, -I\}$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+If $\rho(U) = I_3$, then $UXU^\dagger = X$ for all $X \in \mathfrak{su}(2)$, i.e., $U$ commutes with every traceless skew-Hermitian $2 \times 2$ matrix. From $[U, T_1] = [U, T_2] = [U, T_3] = 0$ and the fact that $\{T_1, T_2, T_3\}$ span $\mathfrak{su}(2)$, it follows that $U$ commutes with all of $M_2(\mathbb{C})$ (since the $T_k$ together with the identity span $M_2(\mathbb{C})$ over $\mathbb{C}$). By Schur's lemma, $U = \lambda I$ for some $\lambda \in \mathbb{C}$. The unitarity condition gives $|\lambda| = 1$, and $\det(U) = \lambda^2 = 1$ gives $\lambda = \pm 1$. Hence $U \in \{I, -I\}$. The Lean proof extracts the commutativity conditions entry by entry from the equality $\rho(U) = I_3$ and solves the resulting system.
+<span class="qed">∎</span>
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (<code>SU2_to_SO3_surjective</code>).</span>
+$\rho : \mathrm{SU}(2) \to \mathrm{SO}(3)$ is surjective.
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+The image $\rho(\mathrm{SU}(2))$ is a closed subgroup of $\mathrm{SO}(3)$ (as the continuous image of a compact set in a Hausdorff space). It contains an open neighborhood of the identity: the lemma <code>surj_of_trace_pos</code> shows that for every $R \in \mathrm{SO}(3)$ with $1 + \operatorname{Tr}(R) > 0$, one can explicitly construct a $U \in \mathrm{SU}(2)$ with $\rho(U) = R$ using the Cayley–Klein parameterization. The set $\{R \in \mathrm{SO}(3) \mid \operatorname{Tr}(R) > -1\}$ is open and contains the identity. A closed subgroup of a connected topological group that contains an open set must equal the entire group: it is both open (as a union of translates of its open subset) and closed, so by connectedness of $\mathrm{SO}(3)$, it is all of $\mathrm{SO}(3)$.
+<span class="qed">∎</span>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>SU2_double_covers_SO3</code>).</span>
+There exists a surjective group homomorphism $\rho : \mathrm{SU}(2) \to \mathrm{SO}(3)$ with $|\ker(\rho)| = 2$. That is, $\mathrm{SU}(2)$ is a double cover of $\mathrm{SO}(3)$, and $\mathrm{SO}(3) \cong \mathrm{SU}(2)/\{{\pm I}\}$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+The preceding lemmas assemble: $\rho$ maps $\mathrm{SU}(2)$ into $\mathrm{SO}(3)$ (orthogonality + unit determinant), is surjective (<code>SU2_to_SO3_surjective</code>), is a group homomorphism ($\rho(UV) = \rho(U)\rho(V)$ follows from $(UV)X(UV)^\dagger = U(VXV^\dagger)U^\dagger$), and has kernel exactly $\{I, -I\}$. The containment $\ker(\rho) \subseteq \{I, -I\}$ is <code>ker_subset_pair</code>; the reverse inclusion $\{I, -I\} \subseteq \ker(\rho)$ is immediate since $(-I)X(-I)^\dagger = X$ for all $X$. By the first isomorphism theorem, $\mathrm{SO}(3) \cong \mathrm{SU}(2)/\{\pm I\}$.
+<span class="qed">∎</span>
+</div>
+
+<h2>9. The Short Exact Sequence $1 \to \mathrm{SU}(n) \to \mathrm{U}(n) \to \mathrm{U}(1) \to 1$</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>det_surjective_onto_U1</code>).</span>
+The determinant map $\det : \mathrm{U}(n) \to \mathrm{U}(1)$ is a surjective group homomorphism with $\ker(\det) = \mathrm{SU}(n)$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+That $\det$ is a group homomorphism is the multiplicativity of the determinant. For surjectivity: given any $e^{i\theta} \in \mathrm{U}(1)$, the matrix $\operatorname{diag}(e^{i\theta}, 1, \ldots, 1) \in \mathrm{U}(n)$ has determinant $e^{i\theta}$. The kernel is $\{U \in \mathrm{U}(n) \mid \det(U) = 1\} = \mathrm{SU}(n)$ by definition. This gives the short exact sequence of Lie groups
+$$1 \longrightarrow \mathrm{SU}(n) \longrightarrow \mathrm{U}(n) \xrightarrow{\;\det\;} \mathrm{U}(1) \longrightarrow 1.$$
+At the Lie algebra level, this becomes $0 \to \mathfrak{su}(n) \to \mathfrak{u}(n) \to i\mathbb{R} \to 0$, where the last map sends a skew-Hermitian matrix to $i \cdot \operatorname{Tr}(X)/n$.
+<span class="qed">∎</span>
+</div>
+
+<h2>10. Embeddings and Functoriality</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (<code>SU_into_SL</code>).</span>
+The natural inclusion $\mathrm{SU}(n) \hookrightarrow \mathrm{SL}(n, \mathbb{C})$ is an injective group homomorphism. Similarly, $\mathrm{SO}(n) \hookrightarrow \mathrm{O}(n)$ is the inclusion of the identity component. These embeddings realize the special unitary and special orthogonal groups as subgroups of the corresponding special linear and orthogonal groups.
+</div>
+
+<p>
+These inclusions are important for representation theory: every finite-dimensional representation of $\mathrm{SU}(n)$ extends uniquely to a holomorphic representation of $\mathrm{SL}(n, \mathbb{C})$ (the complexification), while the representations of $\mathrm{SO}(n)$ lift to representations of $\mathrm{Spin}(n) = \widetilde{\mathrm{SO}(n)}$ — the universal cover — which for $n = 3$ is precisely $\mathrm{SU}(2)$.
+</p>
+
+<h2>Summary of Formalization Status</h2>
+
+<p>
+The following table summarizes the formalized results. All 22 proved theorems carry complete, <code>sorry</code>-free Lean proofs verified by <code>assert_no_sorry</code>.
+</p>
+
+<table style="width:100%; border-collapse:collapse; margin:1em 0;">
+<tr style="border-bottom:2px solid #333;">
+<th style="text-align:left; padding:4px 8px;">Result</th>
+<th style="text-align:center; padding:4px 8px;">Difficulty</th>
+<th style="text-align:center; padding:4px 8px;">Status</th>
+</tr>
+<tr><td style="padding:4px 8px;">$\mathrm{SU}(n)$ group structure</td><td style="text-align:center;">medium</td><td style="text-align:center;">✓</td></tr>
+<tr><td style="padding:4px 8px;">$\mathrm{SU}(n)$ compactness</td><td style="text-align:center;">hard</td><td style="text-align:center;">✓</td></tr>
+<tr><td style="padding:4px 8px;">$\dim \mathfrak{su}(n) = n^2 - 1$</td><td style="text-align:center;">medium</td><td style="text-align:center;">✓</td></tr>
+<tr><td style="padding:4px 8px;">Exponential map well-defined</td><td style="text-align:center;">medium</td><td style="text-align:center;">✓</td></tr>
+<tr><td style="padding:4px 8px;">Unitary diagonalization</td><td style="text-align:center;">hard</td><td style="text-align:center;">✓</td></tr>
+<tr><td style="padding:4px 8px;">Exponential map surjective</td><td style="text-align:center;">hard</td><td style="text-align:center;">✓</td></tr>
+<tr><td style="padding:4px 8px;">$\mathrm{SU}(n)$ connected</td><td style="text-align:center;">hard</td><td style="text-align:center;">✓</td></tr>
+<tr><td style="padding:4px 8px;">$\mathrm{SU}(n)$ simply connected</td><td style="text-align:center;">very-hard</td><td style="text-align:center; color:#c00;">open</td></tr>
+<tr><td style="padding:4px 8px;">$\mathfrak{su}(2)$ structure constants</td><td style="text-align:center;">easy</td><td style="text-align:center;">✓</td></tr>
+<tr><td style="padding:4px 8px;">Killing form negative definite</td><td style="text-align:center;">medium</td><td style="text-align:center;">✓</td></tr>
+<tr><td style="padding:4px 8px;">$\dim \mathfrak{so}(n) = n(n-1)/2$</td><td style="text-align:center;">medium</td><td style="text-align:center;">✓</td></tr>
+<tr><td style="padding:4px 8px;">$\mathrm{SU}(2) \to \mathrm{SO}(3)$ double cover</td><td style="text-align:center;">hard</td><td style="text-align:center;">✓</td></tr>
+<tr><td style="padding:4px 8px;">$\det : \mathrm{U}(n) \twoheadrightarrow \mathrm{U}(1)$</td><td style="text-align:center;">easy</td><td style="text-align:center;">✓</td></tr>
+</table>
+
+<h2>References</h2>
+
+<ol>
+<li>B. C. Hall, <em>Lie Groups, Lie Algebras, and Representations: An Elementary Introduction</em>, 2nd ed., Graduate Texts in Mathematics, vol. 222, Springer, 2015. doi:10.1007/978-3-319-13467-3.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

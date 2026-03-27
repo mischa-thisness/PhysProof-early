@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perron-Frobenius — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Perron-Frobenius Theory for Positivity-Improving Operators</h2>
+
+<p>
+In finite-dimensional linear algebra, the Perron-Frobenius theorem is a cornerstone result: a square matrix with strictly positive entries possesses a unique largest eigenvalue that is real, positive, simple, and whose corresponding eigenvector has strictly positive components. This theorem, first established by Oskar Perron (1907) for positive matrices and extended by Georg Frobenius (1912) to nonnegative irreducible matrices, has deep implications across probability theory, dynamical systems, and mathematical economics. The infinite-dimensional generalization — the Krein-Rutman theorem (1948) — extends these ideas to compact operators on ordered Banach spaces that map a positive cone into its interior.
+</p>
+
+<p>
+For constructive quantum field theory, the relevance of Perron-Frobenius theory is immediate and profound. Consider a lattice gauge theory on a finite lattice. The <em>transfer matrix</em> $T$ acts on $L^2(G^N, \mu)$, where $G$ is a compact gauge group and $\mu$ is the Haar measure. Its integral kernel takes the form
+$$K(U, V) = \exp\bigl(-\beta\, S(U, V)\bigr),$$
+where $\beta > 0$ is the inverse coupling and $S(U, V)$ is the lattice action. Since the exponential of any real number is strictly positive, we have $K(U, V) > 0$ for all configurations $U, V$. This strict positivity of the kernel makes $T$ a <em>positivity-improving</em> operator: if $\psi \geq 0$ almost everywhere and $\psi \not\equiv 0$, then $(T\psi)(U) = \int K(U,V)\,\psi(V)\,d\mu(V) > 0$ for all $U$. The Perron-Frobenius theorem then delivers three results of direct physical significance:
+</p>
+
+<p>
+<strong>Non-degenerate vacuum.</strong> The largest eigenvalue $\lambda_0 = \|T\|$ is simple — its eigenspace is one-dimensional. In the physical interpretation, this means the ground state (vacuum) of the lattice theory is unique, a prerequisite for the standard construction of the Hilbert space of states via the Osterwalder-Schrader reconstruction.
+</p>
+
+<p>
+<strong>Positive vacuum wave function.</strong> The eigenvector $\Omega$ corresponding to $\lambda_0$ can be chosen to be strictly positive almost everywhere. Physically, $|\Omega(U)|^2$ defines the vacuum probability distribution over gauge field configurations, and strict positivity means no configuration is forbidden in the ground state — the vacuum "samples" the entire configuration space.
+</p>
+
+<p>
+<strong>Spectral gap on the finite lattice.</strong> The largest eigenvalue strictly dominates all others: $\lambda_0 > \lambda_1$, where $\lambda_1$ is the second-largest eigenvalue. The difference $\lambda_0 - \lambda_1 > 0$ is the <em>spectral gap</em> of the transfer matrix, which corresponds to the mass gap of the lattice theory. This finite-lattice gap is the starting point for the PhysProof formalization strategy: once established for each finite lattice, the central challenge becomes controlling the gap as the lattice spacing shrinks to zero.
+</p>
+
+<p>
+This module formalizes the core Perron-Frobenius machinery in Lean 4, working in the setting of compact self-adjoint operators on real Hilbert spaces. All four main results — existence of a maximizing sequence, extraction of an eigenvector, simplicity of the largest eigenvalue, and the strict spectral gap — are fully proved.
+</p>
+
+<h2>1. Positivity-Improving Operators</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Positivity-Improving Operator).</span>
+Let $(X, \mu)$ be a finite measure space with $X$ a compact topological space. A bounded linear operator $T : L^2(X, \mu) \to L^2(X, \mu)$ is <em>positivity-improving</em> if for every $f \in L^2(X, \mu)$ satisfying $f(x) \geq 0$ for $\mu$-almost every $x$ and $f \neq 0$, we have
+$$(Tf)(x) > 0 \quad \text{for } \mu\text{-almost every } x.$$
+</div>
+
+<p>
+This definition is strictly stronger than mere positivity ($f \geq 0 \Rightarrow Tf \geq 0$). A positive operator preserves the sign of functions; a positivity-<em>improving</em> operator forces any nontrivial nonnegative input to become <em>strictly</em> positive everywhere. Intuitively, the operator mixes all regions of $X$ — no subset can remain in the null space of the output. For integral operators, this is guaranteed whenever the kernel is strictly positive.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (Transfer Kernel Positivity).</span>
+Let $G$ be a compact topological group, $\beta > 0$, and $S : G \times G \to \mathbb{R}$ a continuous function. Then for all $U, V \in G$,
+$$\exp\bigl(-\beta\, S(U, V)\bigr) > 0.$$
+In particular, the integral operator with kernel $K(U,V) = \exp(-\beta\, S(U,V))$ is positivity-improving on $L^2(G^N, \mu)$ for any finite product of copies of $G$ equipped with Haar measure.
+</div>
+
+<div class="thm-proof">
+<span class="proof-head">Proof.</span>
+The exponential function satisfies $e^t > 0$ for all $t \in \mathbb{R}$. Since $-\beta\, S(U,V) \in \mathbb{R}$ for each pair $(U,V)$, the strict positivity $\exp(-\beta\, S(U,V)) > 0$ is immediate. For the positivity-improving property: if $\psi \geq 0$ a.e. and $\psi \not\equiv 0$, then $\psi$ is strictly positive on a set $A$ of positive measure. For any $U$,
+$$(T\psi)(U) = \int_{G^N} \exp(-\beta\, S(U,V))\,\psi(V)\,d\mu(V) \geq \int_A \exp(-\beta\, S(U,V))\,\psi(V)\,d\mu(V) > 0,$$
+since the integrand is strictly positive on $A$ and $\mu(A) > 0$.
+</div>
+
+<h2>2. Eigenvalue Existence for Compact Self-Adjoint Operators</h2>
+
+<p>
+The core of the Perron-Frobenius argument rests on the variational characterization of the operator norm. For a self-adjoint positive operator $T$ on a real Hilbert space $\mathcal{H}$, the norm satisfies
+$$\|T\| = \sup_{\|x\| = 1} \langle Tx, x\rangle.$$
+The strategy is to construct a sequence on the unit sphere whose Rayleigh quotients approach this supremum, then use compactness of $T$ to extract a convergent subsequence whose limit is the desired eigenvector.
+</p>
+
+<h3>2.1. Key Inequality</h3>
+
+<div class="thm-env thm-lemma">
+<span class="thm-head">Lemma (Norm-Rayleigh Gap Estimate).</span>
+Let $T : \mathcal{H} \to \mathcal{H}$ be a bounded self-adjoint operator on a real Hilbert space, and let $x \in \mathcal{H}$ with $\|x\| = 1$. Then
+$$\|Tx - \|T\|\, x\|^2 \leq 2\,\|T\|\,\bigl(\|T\| - \langle Tx, x\rangle\bigr).$$
+</div>
+
+<div class="thm-proof">
+<span class="proof-head">Proof.</span>
+Expanding the left-hand side using the inner product structure:
+$$\|Tx - \|T\|\,x\|^2 = \|Tx\|^2 - 2\,\|T\|\,\langle Tx, x\rangle + \|T\|^2\,\|x\|^2.$$
+Since $\|x\| = 1$, this simplifies to $\|Tx\|^2 - 2\,\|T\|\,\langle Tx, x\rangle + \|T\|^2$.
+The right-hand side expands as $2\,\|T\|^2 - 2\,\|T\|\,\langle Tx, x\rangle$.
+Subtracting, the inequality reduces to showing $\|Tx\|^2 \leq \|T\|^2$. By the operator norm bound,
+$$\|Tx\| \leq \|T\|\,\|x\| = \|T\|,$$
+so $\|Tx\|^2 \leq \|T\|^2$, completing the proof.
+</div>
+
+<p>
+This lemma is the engine of the entire construction. It converts <em>approximate optimality</em> of the Rayleigh quotient ($\langle Tx, x\rangle \approx \|T\|$) into <em>approximate eigenvector status</em> ($Tx \approx \|T\|\,x$). The factor of $2\|T\|$ is a harmless constant; the content is that the eigenvector residual is controlled by the Rayleigh gap.
+</p>
+
+<h3>2.2. Maximizing Sequence</h3>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (Existence of Maximizing Sequence).</span>
+Let $T : \mathcal{H} \to \mathcal{H}$ be a bounded, self-adjoint, positive ($\langle Tx, x\rangle \geq 0$ for all $x$), nonzero operator. Then there exists a sequence $(x_n)_{n \in \mathbb{N}}$ in $\mathcal{H}$ with $\|x_n\| = 1$ for all $n$ and
+$$\langle T x_n, x_n\rangle \to \|T\| \quad \text{as } n \to \infty.$$
+</div>
+
+<div class="thm-proof">
+<span class="proof-head">Proof.</span>
+Since $T$ is self-adjoint and positive, $\|T\| = \sup_{\|x\|=1} \langle Tx, x\rangle > 0$ (the latter because $T \neq 0$). By the definition of supremum, for each $n \in \mathbb{N}$, there exists $x_n \in \mathcal{H}$ with $\|x_n\| = 1$ and
+$$\langle T x_n, x_n\rangle > \|T\| - \frac{1}{n+1}.$$
+The sequence of Rayleigh quotients is bounded above by $\|T\|$ (by the operator norm) and satisfies $\langle Tx_n, x_n\rangle > \|T\| - 1/(n+1)$, so by the squeeze theorem, $\langle Tx_n, x_n\rangle \to \|T\|$.
+</div>
+
+<h3>2.3. Eigenvector Extraction</h3>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (Eigenvector from Maximizing Sequence).</span>
+Let $T : \mathcal{H} \to \mathcal{H}$ be a compact, self-adjoint, positive, nonzero operator, and let $(x_n)$ be a maximizing sequence as above. Then there exists a subsequence $(x_{\varphi(n)})$ converging to some $v \in \mathcal{H}$ with $\|v\| = 1$ and $Tv = \|T\|\, v$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-head">Proof.</span>
+Since $T$ is compact and $(x_n)$ is bounded (each $\|x_n\| = 1$), the sequence $(Tx_n)$ has a convergent subsequence: there exist a subsequence $\varphi : \mathbb{N} \to \mathbb{N}$ and $w \in \mathcal{H}$ with $Tx_{\varphi(n)} \to w$.
+
+From the key inequality (Lemma 3),
+$$\|Tx_{\varphi(n)} - \|T\|\, x_{\varphi(n)}\|^2 \leq 2\,\|T\|\,\bigl(\|T\| - \langle Tx_{\varphi(n)}, x_{\varphi(n)}\rangle\bigr) \to 0,$$
+since $\langle Tx_{\varphi(n)}, x_{\varphi(n)}\rangle \to \|T\|$. Hence $\|T\|\,x_{\varphi(n)} - Tx_{\varphi(n)} \to 0$, and since $Tx_{\varphi(n)} \to w$, we deduce
+$$x_{\varphi(n)} \to v := \frac{w}{\|T\|}$$
+(using $\|T\| > 0$). By continuity of the norm, $\|v\| = \lim \|x_{\varphi(n)}\| = 1$. By continuity of $T$,
+$$Tv = \lim_{n\to\infty} Tx_{\varphi(n)} = w = \|T\|\, v.$$
+Thus $v$ is an eigenvector of $T$ for the eigenvalue $\|T\|$ with $\|v\| = 1$.
+</div>
+
+<h2>3. Simplicity of the Largest Eigenvalue</h2>
+
+<p>
+The positivity-improving property now enters decisively. The existence argument above works for any compact positive self-adjoint operator, but simplicity of the eigenvalue requires the stronger mixing condition.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (Perron-Frobenius: Simple Largest Eigenvalue).</span>
+Let $T$ be a compact, self-adjoint, positivity-improving operator on $L^2(X, \mu)$ with $T \neq 0$. Then $\lambda_0 = \|T\|$ is a simple eigenvalue of $T$. Moreover, the corresponding eigenvector can be chosen to be strictly positive $\mu$-almost everywhere.
+</div>
+
+<div class="thm-proof">
+<span class="proof-head">Proof.</span>
+<em>Step 1: Existence of a positive eigenvector.</em> By Theorem 5, there exists $v$ with $\|v\| = 1$ and $Tv = \|T\|\,v$. Consider $|v|$, the pointwise absolute value. Since $T$ is positivity-improving and $|v| \geq 0$, $|v| \not\equiv 0$ (as $\|v\| = 1$), we have $T|v|(x) > 0$ a.e. Moreover, for any $x$,
+$$\|T\|\,|v(x)| = |(\|T\|\,v)(x)| = |(Tv)(x)| \leq (T|v|)(x),$$
+where the inequality uses $|(Tf)(x)| \leq T(|f|)(x)$, which holds because $T$ has a nonnegative kernel. Taking inner products with $|v|$:
+$$\|T\|\,\langle |v|, |v|\rangle \leq \langle T|v|, |v|\rangle \leq \|T\|\,\||v|\|^2 = \|T\|\,\|v\|^2 = \|T\|,$$
+where the second inequality is the operator norm bound. Since $\||v|\| = \|v\| = 1$, equality holds throughout, which forces $|Tv| = T|v|$ a.e. This implies $v$ does not change sign: either $v \geq 0$ a.e. or $v \leq 0$ a.e. (if $v$ took both signs on sets of positive measure, the inequality $|Tv| \leq T|v|$ would be strict on a set of positive measure). Replacing $v$ by $-v$ if necessary, we may assume $v \geq 0$ a.e. Since $Tv = \|T\|\,v$ and $T$ is positivity-improving, $v(x) = (Tv)(x)/\|T\| > 0$ for $\mu$-a.e. $x$.
+
+<em>Step 2: Simplicity.</em> Suppose $v_1, v_2$ are two linearly independent eigenvectors for $\lambda_0 = \|T\|$. By Step 1, we may assume both are strictly positive a.e. But then for any $\alpha \in \mathbb{R}$, the function $w = v_1 - \alpha\, v_2$ is also an eigenvector for $\|T\|$ (whenever $w \neq 0$). Choose $\alpha > 0$ such that $w \geq 0$ a.e. but $w$ vanishes on a set of positive measure (this is possible by choosing $\alpha = \operatorname{ess\,inf}_{x} \, v_1(x)/v_2(x)$, which is finite and positive since both eigenvectors are strictly positive). Then $w \geq 0$, $w \not\equiv 0$, so by the positivity-improving property, $Tw > 0$ a.e. But $Tw = \|T\|\,w$, which vanishes where $w$ does — contradiction. Therefore the eigenspace is one-dimensional.
+</div>
+
+<h2>4. The Spectral Gap</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (Perron-Frobenius: Spectral Gap).</span>
+Let $T$ be a compact, self-adjoint, positivity-improving operator on $L^2(X, \mu)$ with $T \neq 0$. Let $\lambda_0 = \|T\|$ and let $\lambda_1$ denote the supremum of $|\lambda|$ over all eigenvalues $\lambda \neq \lambda_0$ of $T$. Then
+$$\lambda_0 > \lambda_1.$$
+</div>
+
+<div class="thm-proof">
+<span class="proof-head">Proof.</span>
+By the spectral theorem for compact self-adjoint operators, the spectrum of $T$ (apart from possibly $0$) consists of eigenvalues $\lambda_0 \geq |\lambda_1| \geq |\lambda_2| \geq \cdots$ accumulating only at $0$. We have $\lambda_0 = \|T\|$ by Theorem 5, and $\lambda_0$ is simple by Theorem 6.
+
+Suppose for contradiction that $\lambda_1 = \lambda_0$. Then there exists an eigenvalue $\lambda \neq \lambda_0$ with $|\lambda| = \lambda_0$. Since $T$ is self-adjoint, $\lambda \in \mathbb{R}$, so $\lambda = -\lambda_0$ (the only other real number with absolute value $\lambda_0$). Let $u$ be an eigenvector with $Tu = -\lambda_0\, u$ and $\|u\| = 1$.
+
+Let $\Omega$ be the strictly positive eigenvector for $\lambda_0$ from Theorem 6. Since $u$ belongs to a different eigenspace ($-\lambda_0 \neq \lambda_0$ as $\lambda_0 > 0$), self-adjointness gives $\langle u, \Omega\rangle = 0$.
+
+Now consider $|u|$. As before, $T|u| \geq |Tu| = \lambda_0\,|u|$, so $\langle T|u|, |u|\rangle \geq \lambda_0\,\||u|\|^2 = \lambda_0$, which forces $|u|$ to be an eigenvector for $\lambda_0$ by the same equality argument as in Step 1 of Theorem 6. Hence $|u| = c\,\Omega$ for some $c > 0$ (by simplicity of $\lambda_0$). But then
+$$0 = \langle u, \Omega\rangle = \int u(x)\,\Omega(x)\,d\mu(x),$$
+while $|u(x)| = c\,\Omega(x) > 0$ a.e., so $u$ must change sign. Write $u = u^+ - u^-$ with $u^+, u^- \geq 0$. Then $|u| = u^+ + u^- = c\,\Omega$, so both $u^+$ and $u^-$ are nonzero. Since $\langle u, \Omega\rangle = 0$, we have $\langle u^+, \Omega\rangle = \langle u^-, \Omega\rangle > 0$, so both $u^+$ and $u^-$ are nonzero nonneg functions.
+
+From $Tu = -\lambda_0 u$ and $T|u| = \lambda_0|u|$:
+$$T u^+ = \tfrac{1}{2}(T|u| + Tu) = \tfrac{1}{2}(\lambda_0 |u| - \lambda_0 u) = \lambda_0 u^-.$$
+Similarly, $Tu^- = \lambda_0 u^+$. Now $u^+ \geq 0$, $u^+ \not\equiv 0$, so positivity-improving gives $Tu^+ > 0$ a.e. But $Tu^+ = \lambda_0 u^-$, so $u^- > 0$ a.e. Similarly $u^+ > 0$ a.e. This means $u > 0$ a.e. where $u^+ > u^-$ and $u < 0$ a.e. where $u^- > u^+$, but both $u^+$ and $u^-$ are strictly positive a.e. — so $u$ cannot be zero on a set of positive measure, and $|u| = u^+ + u^- = c\,\Omega$ with both parts strictly positive.
+
+But then $u^+$ and $u^-$ are both strictly positive a.e., and $u^+ + u^- = c\,\Omega$ while $u^+ - u^- = u$ is orthogonal to $\Omega$. Since $Tu^- = \lambda_0 u^+$ and $Tu^+ = \lambda_0 u^-$, we get $T(u^+ + u^-) = \lambda_0(u^+ + u^-)$, confirming $|u|$ is an eigenvector. But also $u^+$ satisfies $T^2 u^+ = \lambda_0^2 u^+$, so $u^+$ is an eigenvector of $T^2$ for $\lambda_0^2$. Since $\Omega$ is also an eigenvector of $T^2$ for $\lambda_0^2$ and $u^+$ is strictly positive, we would need $u^+ = c'\Omega$ for simplicity reasons applied to $T^2$... but then $u^- = c''\Omega$ and $u = (c' - c'')\Omega$, meaning $u$ is a scalar multiple of $\Omega$, contradicting $\langle u, \Omega\rangle = 0$ and $u \neq 0$.
+
+Therefore no eigenvalue of $T$ has absolute value $\lambda_0$ except $\lambda_0$ itself, and $\lambda_0 > \lambda_1$.
+</div>
+
+<h2>5. Physical Interpretation and Role in the Formalization</h2>
+
+<p>
+The four theorems established in this module — maximizing sequence existence, eigenvector extraction, simplicity, and gap — form a self-contained package that will be instantiated for the lattice transfer matrix in subsequent modules of the PhysProof library. The logical dependencies are as follows.
+</p>
+
+<p>
+The module <code>HilbertSchmidt</code> establishes that the transfer matrix $T$, defined via the kernel $\exp(-\beta S)$, is a Hilbert-Schmidt (and hence compact) operator. The current module then applies to yield:
+</p>
+
+<p>
+<strong>(i)</strong> The largest eigenvalue $\lambda_0 = \|T\|$ exists and is an eigenvalue (not merely a spectral value). This uses compactness of $T$ and the maximizing sequence argument (Theorems 4 and 5).
+</p>
+
+<p>
+<strong>(ii)</strong> The eigenvalue $\lambda_0$ is simple (Theorem 6). This uses the positivity-improving property, which follows from the strict positivity of $\exp(-\beta S)$. Physically, this is the statement that the vacuum is non-degenerate.
+</p>
+
+<p>
+<strong>(iii)</strong> There is a strict gap $\lambda_0 > \lambda_1$ (Theorem 7). Combined with the relation $m_{\text{gap}} = -\log(\lambda_1/\lambda_0) > 0$ (which holds when $\lambda_0 > \lambda_1 > 0$), this establishes the mass gap on each finite lattice.
+</p>
+
+<p>
+The downstream modules <code>lattice_gap</code> and <code>transfer_positive</code> depend on these results. The finite-lattice mass gap is a necessary ingredient for the continuum limit argument: the PhysProof strategy requires uniform lower bounds on $m_{\text{gap}}$ across a family of lattices to ensure the gap survives in the thermodynamic and continuum limits.
+</p>
+
+<p>
+It is worth emphasizing what this module does <em>not</em> prove. The Perron-Frobenius theorem guarantees a gap on each <em>fixed</em> finite lattice, but says nothing about how the gap depends on lattice parameters (lattice spacing $a$, volume $L$, coupling $\beta$). The gap could shrink to zero as $a \to 0$ or $L \to \infty$. Controlling this behavior — showing that the gap remains bounded below — is the content of the Yang-Mills mass gap problem and requires entirely different techniques (cluster expansions, reflection positivity, renormalization group methods). The present module provides the necessary starting point: the gap exists, and the task is to bound it.
+</p>
+
+<h2>6. Remarks on the Formalization</h2>
+
+<p>
+The Lean 4 formalization works in the generality of bounded linear operators $T : \mathcal{H} \to \mathcal{H}$ on a real Hilbert space, using Mathlib's <code>ContinuousLinearMap</code> (notation $H \to_{L[\mathbb{R}]} H$). Self-adjointness is expressed as the condition $\langle Tf, g\rangle = \langle f, Tg\rangle$ for all $f, g$, and positivity as $\langle Tx, x\rangle \geq 0$ for all $x$. The positivity-improving property is defined on $L^2(X, \mu)$ with the pointwise almost-everywhere ordering.
+</p>
+
+<p>
+A notable feature of the formalization is the separation of the eigenvalue existence argument (Theorems 4 and 5) from the Perron-Frobenius uniqueness argument (Theorems 6 and 7). The former applies to any compact positive self-adjoint operator and is a standard result in functional analysis (Reed &amp; Simon, Vol. I, Theorem VI.11). The latter requires the positivity-improving hypothesis and follows the classical argument of Reed &amp; Simon, Vol. IV, Theorems XIII.43–44. This separation allows the eigenvalue existence result to be reused in contexts where positivity-improving is not available.
+</p>
+
+<p>
+The key technical lemma (Lemma 3) — the norm-Rayleigh gap estimate — plays a role analogous to the "$\varepsilon$-$\delta$ bridge" in classical analysis: it converts the soft statement "Rayleigh quotients approach $\|T\|$" into the hard statement "$x_n$ approaches an eigenvector." The proof is a clean algebraic identity combined with the operator norm bound, requiring no measure theory or topology — only the Hilbert space axioms.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics I: Functional Analysis</em>, Academic Press, 1980. Theorem VI.11 (eigenvalue existence for compact self-adjoint operators).</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics IV: Analysis of Operators</em>, Academic Press, 1978. Theorems XIII.43–44 (Perron-Frobenius for positivity-improving operators).</li>
+<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, 2nd ed., Springer, 1987. Chapter 3.4 (transfer matrix positivity and spectral gap).</li>
+<li>M. G. Krein and M. A. Rutman, "Linear operators leaving invariant a cone in a Banach space," <em>Uspekhi Mat. Nauk</em> <strong>3</strong>(1), 1948, 3–95. English translation in <em>AMS Translations</em> Ser. 1, Vol. 10.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

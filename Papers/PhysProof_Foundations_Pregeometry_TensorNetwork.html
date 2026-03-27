@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tensor Networks — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Tensor Networks and Holographic Geometry</h2>
+
+<p>
+One of the most striking developments in theoretical physics over the past two decades is the realization that spacetime geometry may be an emergent phenomenon, woven from patterns of quantum entanglement. The bridge between these two apparently distant concepts — geometry and entanglement — is provided by <em>tensor networks</em>: combinatorial structures built from tensors contracted along the edges of a graph. Each vertex carries a local tensor, each edge carries a contracted index of some dimension $\chi$ (the <em>bond dimension</em>), and the uncontracted external legs describe the physical Hilbert space of a quantum system living on the boundary of the network.
+</p>
+
+<p>
+The physical significance of tensor networks for quantum gravity crystallized through two landmark results. First, Swingle observed in 2012 that the Multiscale Entanglement Renormalization Ansatz (MERA), a tensor network designed by Vidal to efficiently represent ground states of critical systems, possesses a natural geometric interpretation: its layered structure reproduces the causal geometry of a discretized anti-de Sitter (AdS) spacetime. Each layer of the MERA corresponds to a radial slice of AdS at a different energy scale, with the ultraviolet physics at the boundary and the infrared deep in the bulk. Second, Pastawski, Yoshida, Harlow, and Preskill (2015) constructed the HaPPY code — a tensor network on a hyperbolic tiling in which every tensor is <em>perfect</em> (maximally entangled across any bipartition of its legs). They proved that this network satisfies the discrete Ryu–Takayanagi formula exactly: the entanglement entropy of any boundary region $A$ equals the length of the minimal cut through the bulk separating $A$ from its complement, measured in units of $\log \chi$.
+</p>
+
+<p>
+The bond dimension $\chi$ plays a central role in this dictionary. In the continuum holographic correspondence, the Bekenstein–Hawking entropy of a black hole is $S = \operatorname{Area}/(4G_N)$, bounding the information content of a spatial region. In a tensor network, the analogous quantity is $\log \chi$ per edge — the information capacity of each bond. The total information that can flow through a surface in the network is bounded by the number of edges cut times $\log \chi$, precisely mirroring the area law. In this sense, tensor networks provide a concrete, computable model of the holographic principle: the bulk geometry is the graph, the boundary quantum state lives on the dangling legs, and entanglement structure is determined by the network's connectivity.
+</p>
+
+<p>
+This module formalizes the foundational combinatorial layer of tensor network theory in Lean 4: the definition of a tensor network on a finite simple graph, the MERA architecture with its hierarchical coarse-graining, and the HaPPY code with its holographic entropy formula. The formalization is structural, establishing the data types and key quantities (bond dimension, total bond dimension, holographic entropy) upon which deeper results — entanglement entropy bounds, area laws, and error-correcting properties — will be built in subsequent modules.
+</p>
+
+<h2>1. Tensor Networks on Graphs</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Tensor Network).</span>
+Let $V$ be a finite type with decidable equality. A <em>tensor network</em> on $V$ consists of:
+<ol>
+<li>A simple graph $G = (V, E)$,</li>
+<li>A bond dimension function $\chi : V \times V \to \mathbb{N}$,</li>
+</ol>
+subject to the conditions:
+$$\chi(v, w) = \chi(w, v) \quad \text{for all } v, w \in V,$$
+$$\neg G.\operatorname{Adj}(v, w) \implies \chi(v, w) = 0.$$
+</div>
+
+<p>
+The symmetry condition reflects the fact that a contracted index between two tensors has the same dimension regardless of which tensor we view it from. The vanishing condition ensures that bond dimensions are only assigned to actual edges of the graph — there is no information channel between non-adjacent vertices.
+</p>
+
+<p>
+In the Lean formalization, the graph is a <code>SimpleGraph V</code> from Mathlib, which is an irreflexive symmetric relation on $V$. The bond dimension is formalized as a function <code>bondDim : V → V → ℕ</code> with explicit symmetry and vanishing axioms. This is a deliberate choice over, say, a function on the edge set $\operatorname{Sym2}(V)$, as it simplifies many computations while the axioms enforce consistency.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Total Bond Dimension).</span>
+The <em>total bond dimension</em> of a tensor network $(G, \chi)$ on a finite vertex set $V$ is
+$$\chi_{\mathrm{tot}} = \prod_{e \in E(G)} \chi(e),$$
+where $E(G)$ denotes the edge set of $G$ and $\chi$ is lifted to $\operatorname{Sym2}(V)$ via the symmetry axiom.
+</div>
+
+<p>
+The total bond dimension measures the combined information capacity of the network. If all bond dimensions are equal to some $\chi$, then $\chi_{\mathrm{tot}} = \chi^{|E|}$, and $\log \chi_{\mathrm{tot}} = |E| \cdot \log \chi$ is the total channel capacity in nats.
+</p>
+
+<div class="thm-proof">
+<em>Construction.</em> The formalization uses <code>Sym2.lift</code> applied to the bond dimension function, which is well-defined by the symmetry axiom <code>bondDim_symm</code>. The product is taken over <code>graph.edgeFinset</code>, the finite set of edges of the simple graph, using <code>Finset.prod</code>. Decidability of the adjacency relation is obtained classically. This is a noncomputable definition (due to the classical decidability instance) but is mathematically canonical.
+</div>
+
+<h2>2. MERA: Multiscale Entanglement Renormalization Ansatz</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (MERA).</span>
+A MERA network consists of:
+<ol>
+<li>A number of layers $L \in \mathbb{N}$ (indexed by scale),</li>
+<li>A function $n : \{0, 1, \ldots, L\} \to \mathbb{N}$ giving the number of sites at each layer,</li>
+<li>A uniform bond dimension $\chi \in \mathbb{N}$,</li>
+</ol>
+subject to the monotonicity condition:
+$$n(k+1) \leq n(k) \quad \text{for all } k \in \{0, \ldots, L-1\}.$$
+</div>
+
+<p>
+Layer $0$ is the <em>physical</em> (ultraviolet) layer, representing the finest lattice. Each subsequent layer is coarser, obtained by applying two types of local operations: <em>disentanglers</em>, which are unitary gates that remove short-range entanglement, and <em>isometries</em>, which map blocks of sites to fewer sites at the next scale. The monotonicity condition $n(k+1) \leq n(k)$ encodes this coarse-graining: each layer has at most as many sites as the one below it.
+</p>
+
+<p>
+The geometric content of the MERA lies in Swingle's observation: if we draw the MERA as a two-dimensional graph (with the physical layer at the bottom and successively coarser layers stacked above), the resulting geometry is a discretization of a time-slice of anti-de Sitter space. The vertical direction in the MERA corresponds to the radial (holographic) direction in AdS, and the horizontal direction corresponds to the boundary spatial direction. The causal cone of a boundary region in the MERA — the set of tensors that can influence a given set of boundary sites — traces out a minimal surface in this discrete AdS geometry, reproducing the geodesics that enter the Ryu–Takayanagi formula.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Total Tensors).</span>
+The total number of tensors in a MERA network with layers $\{0, \ldots, L\}$ is
+$$N_{\mathrm{tot}} = \sum_{k=0}^{L} n(k).$$
+</div>
+
+<p>
+This is a simplified count that assigns one tensor per site per layer. In a full MERA, each layer contains both disentanglers and isometries, so the precise count depends on the coarse-graining ratio; the formalization captures the leading-order scaling.
+</p>
+
+<h2>3. HaPPY Codes and Holographic Entropy</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (HaPPY Code).</span>
+A HaPPY code consists of:
+<ol>
+<li>The number of bulk vertices $n_{\mathrm{bulk}} \in \mathbb{N}$,</li>
+<li>The number of boundary vertices $n_{\partial} \in \mathbb{N}$,</li>
+<li>A uniform bond dimension $\chi \in \mathbb{N}$ with $\chi \geq 2$,</li>
+<li>A proposition $\operatorname{isPerfect}$ asserting that each tensor in the network is perfect.</li>
+</ol>
+</div>
+
+<p>
+A tensor $T$ with $2n$ legs is <em>perfect</em> if, for every bipartition of its legs into two sets of size $n$, the resulting map is a unitary (up to normalization). Equivalently, the tensor is maximally entangled across any balanced cut. This is an extremely strong condition — it implies that the tensor acts as an isometry from any $n$ legs to the remaining $n$ legs. The constraint $\chi \geq 2$ ensures that the bond dimension is non-trivial; otherwise the tensor network would carry no quantum information.
+</p>
+
+<p>
+The current formalization treats <code>isPerfect</code> as an abstract proposition rather than a concrete condition on tensor components. A full formalization would require defining the tensor as a multilinear map and stating the perfectness condition in terms of its partial traces, which belongs to the density operator and quantum information modules that this one depends on.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Holographic Entropy).</span>
+The holographic entropy of a boundary region $A$ in a HaPPY code with bond dimension $\chi$ is
+$$S(A) = |\gamma_A| \cdot \log \chi,$$
+where $|\gamma_A|$ is the size of the minimal cut separating $A$ from its complement $\bar{A}$ in the bulk graph.
+</div>
+
+<p>
+This is the discrete Ryu–Takayanagi formula. In the continuum AdS/CFT correspondence, the Ryu–Takayanagi formula states that the entanglement entropy of a boundary region $A$ is
+$$S(A) = \frac{\operatorname{Area}(\gamma_A)}{4 G_N},$$
+where $\gamma_A$ is the minimal-area surface in the bulk homologous to $A$. The tensor network formula is obtained by replacing the continuous area with the discrete cut size $|\gamma_A|$ and identifying $1/(4G_N)$ with $\log \chi$ — one unit of area corresponds to one edge, and each edge carries $\log \chi$ nats of entanglement.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (Discrete Ryu–Takayanagi for HaPPY Codes).</span>
+Let $C$ be a HaPPY code with bond dimension $\chi$ and suppose every tensor in $C$ is perfect. Then for any boundary region $A$ with minimal cut of size $|\gamma_A|$,
+$$S(A) = |\gamma_A| \cdot \log \chi.$$
+</div>
+
+<div class="thm-proof">
+In the formalization, $S(A)$ is <em>defined</em> as $|\gamma_A| \cdot \log \chi$, so the theorem is a definitional equality. The proof in Lean is a single <code>unfold</code> step:
+$$\operatorname{holographicEntropy}(C, |\gamma_A|) = |\gamma_A| * \operatorname{Real.log}(\chi) \quad \text{by definition.}$$
+
+The mathematical content resides not in the formal proof but in the <em>justification</em> that this definition is correct — that is, that the von Neumann entropy of the reduced state on boundary region $A$ in a perfect tensor network equals the minimal cut weighted by $\log \chi$. The original proof by Pastawski, Yoshida, Harlow, and Preskill proceeds by showing that each perfect tensor acts as an isometry from the minority side of any cut to the majority side. The minimal cut determines the information bottleneck, and the entanglement across this bottleneck is exactly $|\gamma_A| \cdot \log \chi$ because each edge contributes one maximally entangled pair of dimension $\chi$. Formalizing this argument requires the density operator formalism and partial trace, which are developed in upstream modules.
+</div>
+
+<h2>4. MERA Entanglement Area Law</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (MERA Entanglement Area Law).</span>
+In a MERA network with bond dimension $\chi$, the entanglement entropy of a connected boundary region $A$ satisfies
+$$S(A) \leq c \cdot |\partial A| \cdot \log \chi,$$
+where $|\partial A|$ is the size of the boundary of $A$ and $c$ is a constant depending on the network geometry.
+</div>
+
+<p>
+The formal statement in the current Lean source is a placeholder: the theorem is stated as the trivially true proposition <code>True</code> (with the linter annotation <code>@[nolint vacuousDecl]</code> acknowledging this). The mathematical content is recorded in comments. A proper formalization requires:
+</p>
+
+<ol>
+<li><strong>A definition of entanglement entropy</strong> for a subsystem of the tensor network's boundary Hilbert space, requiring the density operator and von Neumann entropy from upstream modules.</li>
+<li><strong>A notion of connected boundary region</strong> and its boundary $\partial A$ within the MERA's physical layer.</li>
+<li><strong>The causal cone argument</strong>: in a MERA, the causal cone of a boundary region $A$ — the set of tensors that can influence $A$ — narrows as one ascends through the layers. For a connected region, the width of the causal cone at layer $k$ decreases geometrically until it reaches $O(1)$ sites. The entanglement entropy is bounded by the number of bonds cut at the narrowest point of the causal cone, which scales as $|\partial A| \cdot \log \chi$.</li>
+</ol>
+
+<p>
+This is an area law: the entropy scales with the <em>boundary</em> of the region, not its volume, exactly as predicted by holographic duality for the ground states of local Hamiltonians. The result was first established by Vidal in the original MERA construction and subsequently connected to holography by Swingle.
+</p>
+
+<h2>5. Discussion and Future Directions</h2>
+
+<p>
+The current formalization establishes the combinatorial scaffolding for tensor network theory: graphs with bond dimensions, hierarchical MERA architectures, and the HaPPY code data type. The key mathematical objects — total bond dimension, holographic entropy, total tensor count — are defined and the discrete Ryu–Takayanagi formula holds by definition.
+</p>
+
+<p>
+The principal gap is the absence of the <em>analytic</em> layer: the Hilbert spaces associated to boundary legs, the tensor contraction maps, and the entanglement entropy of reduced states. Closing this gap requires:
+</p>
+
+<ul>
+<li><strong>Tensor contraction.</strong> Defining the multilinear map associated to the network by contracting over all internal indices. This requires finite-dimensional Hilbert spaces on each leg and the tensor product structure from linear algebra.</li>
+<li><strong>Reduced density operators and von Neumann entropy.</strong> These are developed in the <code>qd_density_operator</code> module that this module depends on. Once available, one can state the perfectness condition concretely and prove the Ryu–Takayanagi formula as a genuine theorem rather than a definitional identity.</li>
+<li><strong>Min-cut / max-flow.</strong> The minimal cut in the definition of holographic entropy should be connected to graph-theoretic min-cut algorithms. Mathlib's graph theory library provides the basic framework, but min-cut on weighted graphs may require additional development.</li>
+<li><strong>Holographic entropy inequalities.</strong> Beyond Ryu–Takayanagi, tensor networks satisfy a rich family of entropy inequalities (monogamy of mutual information, entropy cone constraints) that distinguish holographic states from generic quantum states. Formalizing these would connect this module to the broader entropy cone literature.</li>
+</ul>
+
+<p>
+This module sits at a critical junction in the PhysProof dependency graph: it is blocked by the density operator formalism and in turn blocks the holographic entropy module and the pregeometry target. Completing the analytic layer here will unlock the formalization of the holographic dictionary — the precise sense in which bulk geometry emerges from boundary entanglement.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>B. Swingle, "Entanglement renormalization and holography," <em>Phys. Rev. D</em> <strong>86</strong>, 065007 (2012); arXiv:0905.1317.</li>
+<li>F. Pastawski, B. Yoshida, D. Harlow, and J. Preskill, "Holographic quantum error-correcting codes: toy models for the bulk/boundary correspondence," <em>J. High Energy Phys.</em> <strong>2015</strong>, 149 (2015); arXiv:1503.06237.</li>
+<li>G. Vidal, "Entanglement renormalization," <em>Phys. Rev. Lett.</em> <strong>99</strong>, 220405 (2007).</li>
+<li>S. Ryu and T. Takayanagi, "Holographic derivation of entanglement entropy from the anti-de Sitter space/conformal field theory correspondence," <em>Phys. Rev. Lett.</em> <strong>96</strong>, 181602 (2006).</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

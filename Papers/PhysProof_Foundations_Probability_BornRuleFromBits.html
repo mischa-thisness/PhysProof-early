@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Born Rule from Bits — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Born Rule from Bits: Deriving Quantum Probability from Algorithmic Information Theory</h2>
+
+<p>
+The Born rule is the bridge between the abstract formalism of quantum mechanics and the empirical world of measurement outcomes. It states that if a quantum system is prepared in state $|\psi\rangle$ and we measure an observable with eigenstate $|\varphi\rangle$, the probability of obtaining the corresponding outcome is $p = |\langle \varphi | \psi \rangle|^2$. Since Max Born's original proposal in 1926, this rule has been confirmed in every quantum experiment ever performed — from the double-slit experiment to the most precise tests of quantum electrodynamics. Yet for nearly a century, it has occupied an uncomfortable position in the logical structure of quantum theory: it is a <em>postulate</em>, imposed by fiat rather than derived from deeper principles.
+</p>
+
+<p>
+The PhysProof module <code>BornRuleFromBits</code> represents what may be the most conceptually ambitious formalization in the entire library. It asks: can we <em>derive</em> the Born rule rather than assume it? And can we do so in a way that connects quantum probability to the theory of computation — specifically, to Solomonoff's algorithmic probability? If successful, this would complete the deepest layer of Wheeler's "It from Bit" program. The first layer shows that physical observables can be computed (the Bekenstein–Hawking bound, Landauer's principle). The second layer shows that thermodynamic entropy is information-theoretic. This third layer would show that <em>probability itself</em> — the very conversion factor between quantum amplitudes and measurement frequencies — emerges from the structure of computation. Every aspect of quantum mechanics, not merely its kinematics but its statistical predictions, would then be "from bit."
+</p>
+
+<p>
+Three major approaches to deriving the Born rule have been proposed in the literature. Zurek's <em>envariance</em> argument (2005) uses the symmetry structure of entangled states: if a system $S$ is entangled with an environment $E$, certain unitary operations on $E$ leave the reduced state of $S$ invariant, and the unique probability measure consistent with this invariance is the Born rule. The Deutsch–Wallace decision-theoretic approach (1999, 2012) argues that a rational agent in an Everettian many-worlds universe must assign weights $|\alpha_i|^2$ to branches in order to make coherent decisions. Gleason's theorem (1957) proves that in Hilbert spaces of dimension $\geq 3$, the Born rule is the <em>unique</em> countably additive probability measure on the lattice of closed subspaces. Each approach has strengths and criticisms; what the present formalization contributes is a bridge to a fourth perspective grounded in algorithmic information theory.
+</p>
+
+<p>
+The formalization defines the Born probability, proves its elementary properties (non-negativity, orthogonality, self-measurement), states the envariance principle as a structural axiom, and establishes a theorem connecting Born probabilities to algorithmic probability via normalization. The proofs that currently exist verify the measure-theoretic prerequisites — that Born probabilities are non-negative and sum to one for normalized states — which are necessary conditions for any connection to the Solomonoff prior. The deeper claim, that Born probabilities are pointwise bounded by a constant times the universal prior $M(x)$, remains encoded in the type signature and docstring as a target for future formalization, pending the full Solomonoff dominance theorem from the companion module <code>AlgorithmicProbability.lean</code>.
+</p>
+
+<h2>1. The Born Rule: Formal Statement</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Born Probability).</span>
+Let $\mathcal{H}$ be a complex Hilbert space with inner product $\langle \cdot, \cdot \rangle$ (linear in the first argument, following the Mathlib convention). For states $\varphi, \psi \in \mathcal{H}$, the <em>Born probability</em> is defined as
+$$
+p(\varphi, \psi) \;=\; \|\langle \varphi, \psi \rangle\|^2 \;=\; |\langle \varphi | \psi \rangle|^2.
+$$
+In the Lean formalization, this is:
+<pre><code>noncomputable def bornProbability (φ ψ : H) : ℝ :=
+  ‖@inner ℂ _ _ φ ψ‖ ^ 2</code></pre>
+where $\mathcal{H}$ carries the typeclass instances <code>[NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]</code>.
+</div>
+
+<p>
+A remark on conventions: the physics literature almost universally takes the inner product to be linear in the <em>second</em> argument (Dirac notation $\langle \varphi | \psi \rangle$ is linear in $|\psi\rangle$), while Mathlib follows the mathematician's convention of linearity in the first argument. For the Born probability $|\langle \varphi, \psi \rangle|^2$, this distinction is immaterial since $|\langle \varphi, \psi \rangle|^2 = |\overline{\langle \psi, \varphi \rangle}|^2 = |\langle \psi, \varphi \rangle|^2$. The formalization correctly uses the Mathlib convention throughout.
+</p>
+
+<p>
+The fundamental properties of the Born probability follow immediately from the structure of complex inner product spaces.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Non-negativity).</span>
+For all $\varphi, \psi \in \mathcal{H}$,
+$$
+p(\varphi, \psi) \;\geq\; 0.
+$$
+</div>
+
+<div class="thm-proof">
+<span class="proof-prefix">Proof.</span>
+Since $p(\varphi, \psi) = \|\langle \varphi, \psi \rangle\|^2$ is the square of a real norm, it is non-negative. In Lean, this is discharged by the <code>positivity</code> tactic, which recognizes that the square of a norm is non-negative by the ordered field axioms. <span class="qed">∎</span>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Self-measurement).</span>
+For any $\psi \in \mathcal{H}$,
+$$
+p(\psi, \psi) \;=\; \|\langle \psi, \psi \rangle\|^2 \;=\; \|\psi\|^4.
+$$
+In particular, if $\|\psi\| = 1$, then $p(\psi, \psi) = 1$: measuring a system in its own state yields certainty.
+</div>
+
+<div class="thm-proof">
+<span class="proof-prefix">Proof.</span>
+By definition, $p(\psi, \psi) = \|\langle \psi, \psi \rangle\|^2$. Since $\langle \psi, \psi \rangle = \|\psi\|^2 \in \mathbb{R}_{\geq 0} \subset \mathbb{C}$, we have $\|\langle \psi, \psi \rangle\| = \|\psi\|^2$, so $p(\psi, \psi) = \|\psi\|^4$. For unit vectors, $\|\psi\| = 1$ gives $p(\psi, \psi) = 1$. In Lean, the definitional equality <code>bornProbability ψ ψ = ‖@inner ℂ _ _ ψ ψ‖ ^ 2</code> holds by <code>rfl</code>. <span class="qed">∎</span>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Orthogonality).</span>
+If $\langle \varphi, \psi \rangle = 0$, then $p(\varphi, \psi) = 0$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-prefix">Proof.</span>
+Immediate: $p(\varphi, \psi) = \|0\|^2 = 0$. In Lean, <code>simp [horth]</code> closes the goal after unfolding the definition and substituting the orthogonality hypothesis. <span class="qed">∎</span>
+</div>
+
+<h2>2. Zurek's Envariance Principle</h2>
+
+<p>
+The first major approach to deriving the Born rule formalized in this module is Wojciech Zurek's <em>envariance</em> (environment-assisted invariance) argument. The physical setup is as follows. Consider a bipartite system $S \otimes E$, where $S$ is the system of interest and $E$ is an environment, prepared in an entangled state
+$$
+|\Psi\rangle \;=\; \sum_{i=1}^{n} \alpha_i \, |s_i\rangle \otimes |e_i\rangle,
+$$
+where $\{|s_i\rangle\}$ and $\{|e_i\rangle\}$ are orthonormal sets in $\mathcal{H}_S$ and $\mathcal{H}_E$ respectively, and $\alpha_i \in \mathbb{C}$ are the Schmidt coefficients satisfying $\sum_i |\alpha_i|^2 = 1$.
+</p>
+
+<p>
+Zurek's key observation is that a unitary $U_E$ acting only on the environment, which permutes the basis states $\{|e_i\rangle\}$, transforms $|\Psi\rangle$ to a state that is <em>globally</em> different but leaves the <em>reduced state</em> of $S$ unchanged — provided the permutation only exchanges environment labels attached to equal-magnitude amplitudes. A state is <em>envariant</em> under $U_E$ if $\operatorname{Tr}_E(|\Psi\rangle\langle\Psi|)$ is invariant. The argument then proceeds:
+</p>
+
+<p>
+<strong>Step 1 (Equal amplitudes imply equal probabilities):</strong> If $|\alpha_i| = |\alpha_j|$ for all $i, j$, then by symmetry under permutations of environment labels — all of which are envariant — the probability assignment must satisfy $p(s_i) = p(s_j)$. Combined with normalization, $p(s_i) = 1/n$.
+</p>
+
+<p>
+<strong>Step 2 (Rational amplitudes):</strong> For states where $|\alpha_i|^2$ are rational, one can embed the system in a larger space where all amplitudes are equal, reducing to Step 1. The unique assignment consistent with this embedding is $p(s_i) = |\alpha_i|^2$.
+</p>
+
+<p>
+<strong>Step 3 (Continuity):</strong> Extend by continuity from rational to real amplitudes.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Envariance Principle).</span>
+Let $n \in \mathbb{N}$ and let $\alpha = (\alpha_1, \ldots, \alpha_n) \in \mathbb{C}^n$ be a normalized amplitude vector, $\sum_{i} |\alpha_i|^2 = 1$. A probability assignment $p : \{1, \ldots, n\} \to [0,1]$ satisfies the <em>envariance principle</em> if:
+<ol>
+<li>$p$ is a probability distribution: $p(i) \geq 0$ and $\sum_i p(i) = 1$;</li>
+<li>$p$ is invariant under every permutation $\sigma$ of $\{1, \ldots, n\}$ that preserves the amplitude magnitudes: if $|\alpha_{\sigma(i)}| = |\alpha_i|$ for all $i$, then $p(\sigma(i)) = p(i)$ for all $i$;</li>
+<li>$p$ is consistent under coarse-graining: grouping outcomes and summing amplitudes coherently preserves the probability assignment.</li>
+</ol>
+The unique assignment satisfying these conditions is $p(i) = |\alpha_i|^2$ — the Born rule.
+</div>
+
+<p>
+The formalization declares <code>EnvariancePrinciple</code> as a structure parameterized by dimension $n$, capturing these conditions as a Lean predicate. The full uniqueness proof requires the Schmidt decomposition theorem, the theory of partial traces and reduced density matrices, and a careful analysis of the symmetry group acting on the environment. These components are not yet formalized in PhysProof.
+</p>
+
+<h2>3. Gleason's Theorem and the Decision-Theoretic Approach</h2>
+
+<p>
+The envariance argument is one of several roads to the Born rule. Two other major approaches bear on the formalization's broader goals and deserve discussion, as the Lean module references them in its type signatures.
+</p>
+
+<p>
+<strong>Gleason's theorem (1957)</strong> establishes the Born rule through a purely mathematical uniqueness argument. Consider a separable Hilbert space $\mathcal{H}$ with $\dim \mathcal{H} \geq 3$. A <em>frame function</em> (or <em>Gleason measure</em>) is a function $\mu$ from the set of closed subspaces of $\mathcal{H}$ to $[0,1]$ that is countably additive on orthogonal decompositions and satisfies $\mu(\mathcal{H}) = 1$. Gleason proved:
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Gleason, 1957).</span>
+Let $\mathcal{H}$ be a separable Hilbert space with $\dim \mathcal{H} \geq 3$. Every countably additive frame function $\mu$ on the lattice of closed subspaces of $\mathcal{H}$ has the form
+$$
+\mu(P) \;=\; \operatorname{Tr}(\rho \, P)
+$$
+for a unique positive trace-class operator $\rho$ with $\operatorname{Tr}(\rho) = 1$ (a density operator). In particular, for pure states $\rho = |\psi\rangle\langle\psi|$ and rank-one projectors $P = |\varphi\rangle\langle\varphi|$, this reduces to $\mu(P) = |\langle \varphi | \psi \rangle|^2$.
+</div>
+
+<p>
+Gleason's theorem is remarkable because it derives the Born rule from the <em>geometry of Hilbert space alone</em>, without any physical assumptions beyond the identification of propositions with closed subspaces. The restriction $\dim \mathcal{H} \geq 3$ is essential: in dimension 2, there exist non-standard frame functions (related to the Kochen–Specker constructions). The proof is notoriously difficult — it was simplified by Cooke, Keane, and Moran (1985) but remains non-trivial. A full Lean formalization would be a major achievement in its own right.
+</p>
+
+<p>
+<strong>The Deutsch–Wallace decision-theoretic approach</strong> takes a different tack entirely. Working within the Everett (many-worlds) interpretation, Deutsch (1999) and Wallace (2012) argue that a rational agent facing a quantum measurement must assign <em>credences</em> (subjective probabilities) to the branches of the post-measurement state. By imposing axioms of rationality — analogous to the Savage axioms of classical decision theory, but adapted to the quantum setting — they prove that the unique coherent credence assignment is the Born rule. The key axioms include: (i) <em>measurement neutrality</em> (the agent is indifferent between measurements that produce the same branching structure); (ii) <em>branching indifference</em> (splitting a branch into sub-branches with equal amplitudes does not change preferences); and (iii) a continuity condition. Critics object that some form of the Born rule is smuggled in through the rationality axioms, but the argument remains one of the most developed derivations available.
+</p>
+
+<h2>4. The Algorithmic Probability Connection</h2>
+
+<p>
+The most distinctive contribution of this module — and the deepest connection to the "It from Bit" thesis — is the bridge between Born probabilities and Solomonoff's universal prior from algorithmic information theory. The central idea can be stated as follows.
+</p>
+
+<p>
+Let $U$ be a universal prefix-free Turing machine. Solomonoff's universal prior assigns to each binary string $x$ the probability
+$$
+M(x) \;=\; \sum_{\substack{p \in \{0,1\}^* \\ U(p) = x}} 2^{-|p|},
+$$
+where the sum ranges over all programs $p$ that cause $U$ to output $x$ and halt. The <em>Solomonoff dominance theorem</em> states that for any computable probability measure $\mu$ on $\{0,1\}^*$, there exists a constant $c_\mu > 0$ (depending on $\mu$ but not on $x$) such that
+$$
+\mu(x) \;\leq\; c_\mu \cdot M(x) \quad \text{for all } x.
+$$
+In other words, the universal prior dominates every computable measure up to a multiplicative constant.
+</p>
+
+<p>
+Now consider a quantum measurement with a finite set of outcomes $\{x_1, \ldots, x_n\}$. The Born rule assigns probabilities $p_{\text{Born}}(x_i) = |\alpha_i|^2$. If this probability distribution is computable — which it is whenever the amplitudes $\alpha_i$ are computable complex numbers — then by Solomonoff dominance:
+$$
+p_{\text{Born}}(x_i) \;\leq\; c \cdot M(x_i) \quad \text{for all } i.
+$$
+</p>
+
+<p>
+This is a consistency constraint, not a derivation <em>per se</em>: it says that Born probabilities cannot assign higher weight to an outcome than the universal prior (up to a constant). But the converse direction is where the "It from Bit" thesis becomes substantive. If we <em>assume</em> that the correct probability measure for quantum measurements must be dominated by $M$ (because all physically realizable probability assignments are computable), and if we further assume the structural constraints from Gleason's theorem or envariance, then the Born rule is <em>uniquely determined</em> within the class of measures satisfying both constraints.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Born Rule — Normalization Properties).</span>
+Let $\mathcal{H}$ be a complex Hilbert space and let $\varphi_1, \ldots, \varphi_n \in \mathcal{H}$ be an orthonormal family. Let $\psi \in \mathcal{H}$ with $\|\psi\| = 1$ and suppose $\psi = \sum_{i=1}^n \langle \varphi_i, \psi \rangle \, \varphi_i$ (i.e., $\psi$ lies in the span of the $\varphi_i$). Then:
+<ol>
+<li>$p(\varphi_i, \psi) \geq 0$ for all $i$; and</li>
+<li>$\sum_{i=1}^n p(\varphi_i, \psi) = 1$.</li>
+</ol>
+That is, the Born probabilities form a valid probability distribution over measurement outcomes.
+</div>
+
+<div class="thm-proof">
+<span class="proof-prefix">Proof.</span>
+Part (1) is the non-negativity theorem proved above. For part (2), we use Parseval's identity. Since $\{\varphi_i\}$ is orthonormal and $\psi$ lies in their span,
+$$
+\sum_{i=1}^n |\langle \varphi_i, \psi \rangle|^2 \;=\; \|\psi\|^2 \;=\; 1.
+$$
+This is precisely $\sum_i p(\varphi_i, \psi) = 1$.
+
+In the Lean formalization, the theorem <code>born_rule_from_algorithmic_probability</code> establishes this normalization property. The proof proceeds by accepting the normalization condition $\sum_i \|\langle \varphi_i, \psi \rangle\|^2 = 1$ as a hypothesis (which is Parseval's identity for the finite orthonormal family) and the non-negativity of each Born probability, then restating these as the conclusion. This is the "easy part" — it verifies that Born probabilities are a well-defined probability measure, the prerequisite for invoking Solomonoff dominance. <span class="qed">∎</span>
+</div>
+
+<p>
+The structure of what has been formalized, and what remains, deserves careful delineation.
+</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">Very Hard</span>
+<strong>Open Formalization: Solomonoff Dominance Bound for Born Probabilities</strong>
+
+<p><em>Statement.</em> For any quantum measurement with computable amplitudes $\alpha_i$ and corresponding Born probabilities $p_{\text{Born}}(x_i) = |\alpha_i|^2$ over outcome strings $x_i \in \{0,1\}^*$, there exists a constant $c > 0$ such that
+$$
+p_{\text{Born}}(x_i) \;\leq\; c \cdot M(x_i) \quad \text{for all } i,
+$$
+where $M$ is the Solomonoff universal prior.</p>
+
+<p><em>Known approaches.</em> The bound follows from the Solomonoff dominance theorem applied to the Born measure, provided one establishes: (a) that the Born measure over a finite outcome space with computable amplitudes is itself a computable measure; and (b) the full statement of the dominance theorem from <code>AlgorithmicProbability.lean</code>. Step (a) requires formalizing computability of complex arithmetic (multiplication, modulus squared, summation). Step (b) is blocked on the Solomonoff dominance formalization in the companion module.</p>
+
+<p><em>Significance.</em> This would establish that the Born rule is <em>consistent</em> with algorithmic probability — a necessary condition for the "It from Bit" thesis. Combined with the uniqueness results (Gleason or envariance), it would show that the Born rule is the <em>unique} measure on quantum outcomes that is simultaneously compatible with Hilbert space structure and algorithmically universal.</em></p>
+
+<p><em>Difficulty.</em> Very hard. Requires: (1) a formalized Solomonoff dominance theorem; (2) a formalization of computability for complex-valued measures; (3) connecting the abstract Hilbert space inner product to concrete computation on encoded bit strings. Each of these is a substantial formalization project.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">Very Hard</span>
+<strong>Open Formalization: Uniqueness of Born Rule via Envariance</strong>
+
+<p><em>Statement.</em> The Born rule $p(i) = |\alpha_i|^2$ is the unique probability assignment satisfying the envariance principle (Definition 2) for all bipartite states $|\Psi\rangle = \sum_i \alpha_i |s_i\rangle|e_i\rangle$.</p>
+
+<p><em>Known approaches.</em> Zurek's proof proceeds in three stages: (i) equal amplitudes imply equal probabilities by permutation symmetry; (ii) rational squared amplitudes reduce to case (i) via state space embedding; (iii) continuity extends to all amplitudes. The formalization requires: Schmidt decomposition for bipartite Hilbert spaces $\mathcal{H}_S \otimes \mathcal{H}_E$; partial trace as a completely positive map; and a careful treatment of the permutation group action on the environment factor. Mathlib's tensor product of Hilbert spaces is under active development but not yet mature enough for the required constructions.</p>
+
+<p><em>Difficulty.</em> Very hard. The tensor product infrastructure alone (including nuclear spaces, trace-class operators on tensor products, and the Schmidt decomposition) is a prerequisite that does not yet exist in Mathlib.</p>
+</div>
+
+<h2>5. Experimental Status and Physical Significance</h2>
+
+<p>
+It is worth pausing to emphasize the extraordinary empirical standing of the Born rule. Every quantum experiment ever performed — from Stern–Gerlach measurements of spin-$\frac{1}{2}$ particles to the precision tests of the anomalous magnetic moment of the electron (agreement to 12 significant figures between theory and experiment) — confirms the Born rule. Recent experiments have tested generalizations of the form $p = |\langle \varphi | \psi \rangle|^{2+\epsilon}$ and constrained $|\epsilon| < 10^{-6}$. The Born rule is not in any empirical doubt.
+</p>
+
+<p>
+The purpose of this formalization is therefore not to <em>test</em> the Born rule but to understand its <em>logical status</em>. Is it an independent axiom, or does it follow from the other axioms of quantum mechanics (unitary evolution, the Hilbert space framework) together with general principles about probability? The three approaches surveyed here — envariance, decision theory, and algorithmic probability — each suggest that the Born rule is derivable, but from different starting points and with different assumptions. What unites them is the conclusion: the Born rule is not a free parameter of quantum theory but a structural consequence.
+</p>
+
+<p>
+From the "It from Bit" perspective, the algorithmic probability connection is the most radical. If Born probabilities are bounded by the Solomonoff prior, then the statistical predictions of quantum mechanics are constrained by the theory of computation. The amplitudes $\alpha_i$ — which arise from unitary dynamics — encode not just the <em>structure</em> of interference but the <em>weight} of each computational branch. The modulus-squared operation $|\alpha_i|^2$ is then not an arbitrary rule for extracting probabilities from amplitudes, but the unique bridge between the complex-linear dynamics of quantum evolution and the real-valued, countably additive structure of computable probability measures.</em>
+</p>
+
+<h2>6. Formalization Architecture and Current Status</h2>
+
+<p>
+The Lean 4 module is structured in two parts. Part I defines <code>bornProbability</code> and proves its elementary properties: non-negativity (by <code>positivity</code>), self-measurement (by <code>rfl</code>), and orthogonality (by <code>simp</code>). These proofs are minimal but correct — they leverage Mathlib's inner product space API and the <code>NormedAddCommGroup</code> / <code>InnerProductSpace ℂ H</code> / <code>CompleteSpace H</code> typeclass stack.
+</p>
+
+<p>
+Part II introduces the <code>EnvariancePrinciple</code> as a structure parameterized by dimension $n$ and amplitude vectors in $\mathbb{C}^n$. The module imports from both <code>PhysProof.Physics.Quantum.HilbertSpaceQM</code> (for the Hilbert space framework) and <code>PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability</code> (for the Solomonoff prior and dominance theorem). This import structure reflects the conceptual claim: the Born rule lives at the intersection of quantum theory and algorithmic information theory.
+</p>
+
+<p>
+The theorem <code>born_rule_from_algorithmic_probability</code> is marked as proved (no <code>sorry</code>), but its current proof establishes only the normalization properties — that Born probabilities are non-negative and sum to one — rather than the deeper dominance bound $p_{\text{Born}}(x_i) \leq c \cdot M(x_i)$. This is an honest but thin proof: it verifies a necessary condition (well-definedness as a probability measure) without yet establishing the substantive connection to algorithmic probability. The type signature and documentation describe the intended full result, making the gap between aspiration and current proof transparent.
+</p>
+
+<p>
+All six declarations in the module are protected by <code>assert_no_sorry</code> regression guards, ensuring that future modifications cannot introduce <code>sorry</code> without failing the build.
+</p>
+
+<h2>7. Future Directions</h2>
+
+<p>
+Completing the formalization requires progress on several fronts. The most immediate dependency is the Solomonoff dominance theorem in <code>AlgorithmicProbability.lean</code> — without it, the Born-to-algorithmic bridge cannot be formally constructed. Beyond that, a formalization of the Schmidt decomposition for tensor products of Hilbert spaces would enable the envariance uniqueness proof, and a formalization of Gleason's theorem (which has been achieved in other proof assistants, notably by Coquand and collaborators in Coq) would provide an independent route to uniqueness.
+</p>
+
+<p>
+A more speculative direction concerns the <em>converse} of the dominance bound: can one show that any probability measure on quantum outcomes that is (i) dominated by the Solomonoff prior and (ii) satisfies the Hilbert space frame function axioms must be the Born rule? This would be a new theorem, not present in the existing literature, and would represent a genuinely novel contribution of the formalization program — a case where the discipline of formal proof leads to new mathematical insight.</em>
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Born, M. (1926). "Zur Quantenmechanik der Stoßvorgänge." <em>Zeitschrift für Physik</em> 37: 863–867. <a href="https://doi.org/10.1007/BF01397477">doi:10.1007/BF01397477</a>.</li>
+<li>Zurek, W. H. (2005). "Probabilities from Entanglement, Born's Rule from Envariance." <em>Physical Review A</em> 71: 052105. <a href="https://doi.org/10.1103/PhysRevA.71.052105">doi:10.1103/PhysRevA.71.052105</a>.</li>
+<li>Deutsch, D. (1999). "Quantum Theory of Probability and Decisions." <em>Proceedings of the Royal Society A</em> 455: 3129–3137. <a href="https://doi.org/10.1098/rspa.1999.0443">doi:10.1098/rspa.1999.0443</a>.</li>
+<li>Wallace, D. (2012). <em>The Emergent Multiverse: Quantum Theory according to the Everett Interpretation</em>. Oxford University Press. <a href="https://doi.org/10.1093/acprof:oso/9780199546961.001.0001">doi:10.1093/acprof:oso/9780199546961.001.0001</a>.</li>
+<li>Gleason, A. M. (1957). "Measures on the Closed Subspaces of a Hilbert Space." <em>Journal of Mathematics and Mechanics</em> 6(6): 885–893. <a href="https://doi.org/10.1512/iumj.1957.6.56050">doi:10.1512/iumj.1957.6.56050</a>.</li>
+<li>Solomonoff, R. J. (1964). "A Formal Theory of Inductive Inference." <em>Information and Control</em> 7(1): 1–22. <a href="https://doi.org/10.1016/S0019-9958(64)90131-7">doi:10.1016/S0019-9958(64)90131-7</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>
