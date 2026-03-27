@@ -630,7 +630,7 @@ noncomputable def massShellRestriction (m : ℝ) (hm : 0 < m)
   (massShellRestrictionFn_memLp m hm f).toLp (massShellRestrictionFn m hm f)
 
 /-- The Segal field operator as a plain function on Fock space:
-    φ(f)(Ψ) = a(f̃_m) Ψ + a†(conj f̃_m) Ψ
+    φ(f)(Ψ) = a(f̃_m) Ψ + a†(f̃_m) Ψ
 
     where f̃_m = massShellRestriction m hm f is the Fourier transform of f
     restricted to the mass shell, and a, a† are the Fock space annihilation
@@ -646,14 +646,20 @@ noncomputable def massShellRestriction (m : ℝ) (hm : 0 < m)
     -- is always satisfied on the "finite particle" subspace $\bigoplus_{n=0}^\infty S^n(h)$.
     -- Promoted `fieldMap` to a `LinearMap` on this dense subspace. For commutation
     -- relations, prove that $[\phi(f), \phi(g)] = i \Delta_m(f, g) I$ by expanding
-    -- $\phi(f) = a(f_{on}) + a^\dagger(\bar{f}_{on})$ and using the Fock space CCR:
+    -- $\phi(f) = a(f_{on}) + a^\dagger(f_{on})$ and using the Fock space CCR:
     -- $[a(f), a^\dagger(g)] = \langle f, g \rangle_{L^2(d\Omega_m)}$. Verify that the
     -- imaginary part of the inner product corresponds to the Pauli-Jordan propagator.
     -- STATUS: ACCEPTED — Correct, this is the path to making fieldMap work.
 
-    **Physics:** φ(f) creates a particle with wave packet f̃_m and
-    annihilates a particle with wave packet conj(f̃_m). The sum ensures
-    the field operator is self-adjoint (Hermitian) when f is real-valued.
+    **Physics:** φ(f) creates and annihilates a particle with wave packet f̃_m.
+    The operator a(h) + a†(h) is self-adjoint for any h in the one-particle space,
+    since the Fock space adjoint of a(h) is a†(h). This gives the correct two-point
+    function ⟨Ω, φ(f)φ(g)Ω⟩ = ⟨f̃_m, g̃_m⟩_{L²(dΩ_m)}.
+
+    **Convention note:** Earlier versions used a†(star f̃_m) (i.e., creation with the
+    conjugated wavefunction), but this breaks self-adjointness for complex f̃ and
+    gives the wrong two-point function. The correct convention per Reed & Simon Vol. II,
+    §X.7 and Glimm & Jaffe Ch. 3 is a(h) + a†(h) with the SAME vector h.
 
     **Reference:** Reed & Simon Vol. II, §X.7; Glimm & Jaffe Ch. 3 -/
 noncomputable def segalFieldFn (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
@@ -661,9 +667,9 @@ noncomputable def segalFieldFn (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
   fun Ψ =>
     BoseFockSpace.annihilation (OneParticleSpace m hm) (massShellRestriction m hm f) Ψ +
     BoseFockSpace.creation (OneParticleSpace m hm)
-      (star (massShellRestriction m hm f)) Ψ
+      (massShellRestriction m hm f) Ψ
 
-/-- The free scalar field operator φ(f) = a(f̃) + a†(conj f̃).
+/-- The free scalar field operator φ(f) = a(f̃) + a†(f̃).
 
     φ(f) maps n-particle states to superpositions of (n−1)- and
     (n+1)-particle states. -/
@@ -787,7 +793,7 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
     --   spin rep). The covariance reduces to:
     --   U(g) phi(f) x = phi(g . f) x'
     --   This follows from the explicit construction of the field operator
-    --   as phi(f) = a(f~) + a^dagger(conj f~) and the Poincare
+    --   as phi(f) = a(f~) + a^dagger(f~) and the Poincare
     --   representation on Fock space.
     -- REFERENCE: Streater & Wightman, PCT, Spin and Statistics, Ch. 3
   locality := by sorry
@@ -881,13 +887,14 @@ theorem massShellRestriction_nonzero (m : ℝ) (hm : 0 < m) :
     exact ⟨g_im, massShellRestriction_ne_zero_of_fn_ne_zero m hm g_im 0 him⟩
 
 /-- **The segalFieldFn applied to the vacuum equals creation of the
-    conjugate mass shell restriction applied to the vacuum.**
+    mass shell restriction applied to the vacuum.**
 
-    This follows from annihilation killing the vacuum. -/
+    This follows from annihilation killing the vacuum:
+    φ(f)|0⟩ = (a(f̃) + a†(f̃))|0⟩ = 0 + a†(f̃)|0⟩ = a†(f̃)|0⟩. -/
 theorem segalFieldFn_vacuum (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
     segalFieldFn m hm f (BoseFockSpace.vacuum (OneParticleSpace m hm)) =
     BoseFockSpace.creation (OneParticleSpace m hm)
-      (star (massShellRestriction m hm f))
+      (massShellRestriction m hm f)
       (BoseFockSpace.vacuum (OneParticleSpace m hm)) := by
   unfold segalFieldFn
   rw [BoseFockSpace.vacuum_annihilation]
@@ -902,7 +909,7 @@ theorem segalFieldFn_vacuum (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
     field creates genuine single-particle excitations from the vacuum.
 
     The proof uses the sector decomposition:
-    - φ(f)Ω = a†(conj f̃)Ω lives in sector 1 (one-particle space)
+    - φ(f)Ω = a†(f̃)Ω lives in sector 1 (one-particle space)
     - c·Ω lives in sector 0 (vacuum sector)
     Since these are in different sectors, φ(f)Ω = c·Ω forces c = 0 and
     then φ(f)Ω = 0, which is false when f̃ ≠ 0 (by the CCR on vacuum:
@@ -926,11 +933,11 @@ theorem freeScalarField_isWightman (m : ℝ) (hm : 0 < m) :
       c • (BoseFockSpace.vacuum (OneParticleSpace m hm) : ScalarFockSpace m hm) := by
     have h := Subtype.ext_iff.mp hc
     exact h
-  -- segalFieldFn on vacuum = creation(star f̃)(vacuum)  (annihilation kills vacuum)
+  -- segalFieldFn on vacuum = creation(f̃)(vacuum)  (annihilation kills vacuum)
   rw [segalFieldFn_vacuum] at heq
-  -- Now: creation(star f̃)(vacuum) = c • vacuum
+  -- Now: creation(f̃)(vacuum) = c • vacuum
   set vac := BoseFockSpace.vacuum (OneParticleSpace m hm) with hvac_def
-  set g := star (massShellRestriction m hm f) with hg_def
+  set g := massShellRestriction m hm f with hg_def
   -- Step 1: Show c = 0 by sector comparison.
   -- Sector 0 of creation(g)(vac) = 0, but sector 0 of c • vac = c • vac₀.
   -- Since vac₀ ≠ 0, we must have c = 0.
@@ -959,15 +966,11 @@ theorem freeScalarField_isWightman (m : ℝ) (hm : 0 < m) :
   -- Step 3: Use ccr_vacuum to derive g = 0.
   -- ccr_vacuum: a(g)(a†(g)|0⟩) - a†(g)(a(g)|0⟩) = ⟨g,g⟩|0⟩
   -- Since a†(g)|0⟩ = 0 (heq) and a(g)|0⟩ = 0 (vacuum_annihilation):
-  -- a(g)(0) - a†(g)(0) = ⟨g,g⟩|0⟩
-  -- 0 - 0 = ⟨g,g⟩|0⟩
-  -- ⟨g,g⟩|0⟩ = 0
+  -- 0 - 0 = ⟨g,g⟩|0⟩, so ⟨g,g⟩ = 0, so g = 0.
   have hccr := BoseFockSpace.ccr_vacuum (OneParticleSpace m hm) g g
   rw [heq, BoseFockSpace.vacuum_annihilation, BoseFockSpace.creation_zero,
       BoseFockSpace.annihilation_zero] at hccr
-  -- hccr : 0 - 0 = ⟨g,g⟩ • vac
   simp only [sub_zero] at hccr
-  -- hccr : 0 = ⟨g,g⟩ • vac
   have h_inner_zero : (inner (𝕜 := ℂ) g g : ℂ) = 0 := by
     by_contra h_ne
     have hvac_ne : vac ≠ 0 := by
@@ -975,66 +978,8 @@ theorem freeScalarField_isWightman (m : ℝ) (hm : 0 < m) :
       simp only [norm_zero] at this
       linarith [BoseFockSpace.vacuum_norm (OneParticleSpace m hm)]
     exact hvac_ne (smul_eq_zero.mp hccr.symm |>.resolve_left h_ne)
-  have hg_zero : g = 0 := inner_self_eq_zero.mp h_inner_zero
-  -- g = star(massShellRestriction) = 0 implies massShellRestriction = 0
-  -- Key: star is injective (since star_star gives involutivity), so star x = 0 → x = 0
-  -- Proof: If star x = star y then star(star x) = star(star y), so x = y.
-  -- Therefore star x = 0 = star 0 implies x = 0... but we need star 0 = 0.
-  -- Alternative: use that massShellRestriction is a Subtype of AEEqFun,
-  -- and star on AEEqFun is involutive. If star x = 0, then x = star(star x) = star 0.
-  -- We just need star (0 : Lp) = 0. For Lp = subtype of AEEqFun:
-  -- 0 has underlying AEEqFun = 0 : α →ₘ[μ] R
-  -- star ⟨0, p⟩ = ⟨star 0, ...⟩. AEEqFun.star uses mk (star ∘ f).
-  -- star (0 : AEEqFun) has coeFn ≈ star ∘ 0 = 0 a.e.
-  -- So star 0 =ᵃᵉ 0, hence they're equal as AEEqFun elements.
-  -- In Lean: this should be provable via ext/MeasureTheory.AEEqFun.coeFn_mk
-  apply hf
-  have hstar_zero : star (massShellRestriction m hm f) = 0 := hg_def ▸ hg_zero
-  -- star is injective (involutive → injective): star x = star y → x = y
-  -- star (massShellRestriction) = 0 = star (star 0) (since star(star 0) = 0 by star_star)
-  -- Wait, we need star 0 = 0. Let's use a Subtype argument.
-  -- For Lp, star is defined via the star on the underlying AEEqFun.
-  -- star (0 : Lp) = ⟨star (0 : AEEqFun), _⟩
-  -- star (0 : AEEqFun) = star 0 in AEEqFun, which maps to the ae-class of star ∘ 0 = 0
-  -- Actually, the simplest: use Function.Involutive.injective from star_star
-  have star_inj : Function.Injective (star : OneParticleSpace m hm → OneParticleSpace m hm) :=
-    (InvolutiveStar.star_involutive (R := OneParticleSpace m hm)).injective
-  -- star (massShellRestriction) = 0. We need star 0 = 0.
-  -- Key trick: star(star(0)) = 0 (by star_star). So star is a fixed point
-  -- if star(0) = 0, which follows from: 0 = star(star(0)).
-  -- In other words, star(0) = star(star(star(0))) = star(0), which is a tautology.
-  -- But we need star(0) = 0, not star(0) = star(0).
-  -- Another approach: if massShellRestriction = star(star(massShellRestriction)) = star(0),
-  -- then either star(0) = 0 (and we're done) or star(0) ≠ 0 (but then
-  -- massShellRestriction = star(0) ≠ 0, contradiction with hf_zero conclusion).
-  -- But we're IN a proof by contradiction (apply hf) so we want to show
-  -- massShellRestriction = 0.
-  -- Let's just compute: x = star(star x) and star x = 0,
-  -- so x = star 0 = star(star(star 0)) = star 0... still circular.
-  --
-  -- The REAL solution: star on Lp is Subtype.map star on AEEqFun.
-  -- star on AEEqFun preserves 0 because AEEqFun.instStar uses map (starRingEnd R),
-  -- and (starRingEnd R) is an AddEquiv mapping 0 to 0.
-  -- Let's just unfold.
-  have h_star_zero : (star (0 : OneParticleSpace m hm)) = 0 := by
-    -- star 0 =ᵃᵉ star ∘ 0 =ᵃᵉ 0, hence star 0 = 0 in Lp
-    -- Use Lp.ext_iff: two Lp elements are equal iff their coeFn's are ae-equal
-    show star (0 : MeasureTheory.Lp ℂ 2 (massShellMeasure m hm)) = 0
-    rw [MeasureTheory.Lp.ext_iff]
-    have h1 := MeasureTheory.Lp.coeFn_star (0 : MeasureTheory.Lp ℂ 2 (massShellMeasure m hm))
-    have h2 := MeasureTheory.Lp.coeFn_zero ℂ 2 (massShellMeasure m hm)
-    -- h1: ⇑(star 0) =ᵃᵉ[μ] star ⇑0
-    -- h2: ⇑(0 : Lp ℂ 2 μ) =ᵃᵉ[μ] 0
-    exact h1.trans (h2.mono fun x hx => by
-      -- Goal: star (↑↑0) x = ↑↑0 x
-      -- i.e., (star (coeFn 0)) x = (coeFn 0) x
-      -- hx: (coeFn 0) x = 0
-      -- Use Pi.star_apply: star f x = star (f x)
-      simp only [Pi.star_apply, hx, star_zero, Pi.zero_apply])
-  calc massShellRestriction m hm f
-      = star (star (massShellRestriction m hm f)) := (star_star _).symm
-    _ = star (0 : OneParticleSpace m hm) := by rw [hstar_zero]
-    _ = 0 := h_star_zero
+  -- g = massShellRestriction = 0 contradicts hf
+  exact hf (inner_self_eq_zero.mp h_inner_zero)
 
 /-- **The free scalar field has mass gap m.**
 
@@ -1056,6 +1001,7 @@ theorem freeScalarField_massGap (m : ℝ) (hm : 0 < m) :
   -- BLOCKED BY: energyMomentumOp (sorry'd), spectralMeasureH (sorry'd)
   -- REFERENCE: Reed & Simon Vol. II, Prop X.45
 
+set_option maxHeartbeats 800000 in
 /-- **The smeared 2-point function of the free scalar field equals the
     inner product of mass shell restrictions.**
 
@@ -1080,30 +1026,110 @@ theorem freeScalarField_twoPoint (m : ℝ) (hm : 0 < m)
     smearedWightmanFunction (freeScalarField m hm) [((), f), ((), g)] =
     @inner ℂ (OneParticleSpace m hm) _ (massShellRestriction m hm f)
       (massShellRestriction m hm g) := by
-  sorry
-  -- SORRY STATUS: Smeared 2-point function = L² inner product of mass shell restrictions
-  -- DIFFICULTY: medium (once fieldMap is replaced with the actual Segal field)
-  -- PREREQUISITE: freeScalarField.fieldMap is currently `fun _ _ => LinearMap.id`
-  --   (a placeholder). For this theorem to be true, fieldMap must be the Segal field
-  --   operator φ(f) = a(f̃_m) + a†(star(f̃_m)) acting on the common domain.
-  --   The actual Segal field function is defined as `segalFieldFn` in this file.
-  --   To promote it to fieldMap, creation/annihilation must be proved linear
-  --   (currently a function, not a LinearMap on the Submodule).
-  -- STRATEGY (once fieldMap is the Segal field):
-  --   1. Unfold smearedWightmanFunction to get ⟨Ω, φ(f)(φ(g)Ω)⟩
-  --   2. Expand φ(f) = a(f̃_m) + a†(star f̃_m) using the Segal field definition
-  --   3. Apply a(f̃_m)Ω = 0 (annihilation kills vacuum)
-  --   4. Compute ⟨Ω, a†(star f̃_m) a†(star g̃_m) Ω⟩ = 0 (wrong particle number)
-  --   5. The surviving term is ⟨Ω, a(f̃_m) a†(star g̃_m) Ω⟩ = ⟨f̃_m, g̃_m⟩
-  --      by the CCR [a(f̃), a†(g̃)] = ⟨f̃, g̃⟩
-  -- BLOCKED BY: fieldMap placeholder (must be replaced with segalFieldFn),
-  --   creation/annihilation linearity, CCR (ccr sorry in FockSpace.lean)
+  -- Step 1: Unfold smearedWightmanFunction to inner vacuum (phi(f)(phi(g) vacD)).val
+  unfold smearedWightmanFunction WightmanTheory.applyFieldOps
+  simp only [List.foldr_cons, List.foldr_nil]
+  -- Step 2: The fieldMap of freeScalarField applies segalFieldFn, so we can
+  -- state the goal in terms of segalFieldFn (definitionally equal)
+  show @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _
+    (BoseFockSpace.vacuum (OneParticleSpace m hm))
+    (segalFieldFn m hm f (segalFieldFn m hm g
+      (BoseFockSpace.vacuum (OneParticleSpace m hm)))) =
+    @inner ℂ (OneParticleSpace m hm) _ (massShellRestriction m hm f)
+      (massShellRestriction m hm g)
+  -- Step 3: phi(g)|0> = a†(g̃)|0> by segalFieldFn_vacuum
+  rw [segalFieldFn_vacuum m hm g]
+  -- Step 4: Unfold phi(f)(a†(g̃)|0>) to a(f̃)(a†(g̃)|0>) + a†(f̃)(a†(g̃)|0>)
+  show @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _
+    (BoseFockSpace.vacuum (OneParticleSpace m hm))
+    (BoseFockSpace.annihilation (OneParticleSpace m hm) (massShellRestriction m hm f)
+      (BoseFockSpace.creation (OneParticleSpace m hm) (massShellRestriction m hm g)
+        (BoseFockSpace.vacuum (OneParticleSpace m hm))) +
+     BoseFockSpace.creation (OneParticleSpace m hm) (massShellRestriction m hm f)
+      (BoseFockSpace.creation (OneParticleSpace m hm) (massShellRestriction m hm g)
+        (BoseFockSpace.vacuum (OneParticleSpace m hm)))) = _
+  -- Step 5: Use CCR: a(f̃)(a†(g̃)|0>) - a†(g̃)(a(f̃)|0>) = <f̃,g̃>|0>
+  -- Since a(f̃)|0> = 0, this gives a(f̃)(a†(g̃)|0>) = <f̃,g̃>|0>
+  have hccr := BoseFockSpace.ccr_vacuum (OneParticleSpace m hm)
+    (massShellRestriction m hm f) (massShellRestriction m hm g)
+  rw [BoseFockSpace.vacuum_annihilation, BoseFockSpace.creation_zero,
+      sub_zero] at hccr
+  rw [hccr]
+  -- Step 6: Compute inner vacuum (<f̃,g̃> • vacuum + creation(...))
+  -- = <f̃,g̃> * inner vacuum vacuum + inner vacuum (creation(...))
+  -- = <f̃,g̃> * 1 + 0 = <f̃,g̃>
+  -- Use abbreviations for the inner product scalar and the creation-creation term
+  set cc := (@inner ℂ (OneParticleSpace m hm) _ (massShellRestriction m hm f)
+    (massShellRestriction m hm g) : ℂ)
+  set Y := BoseFockSpace.creation (OneParticleSpace m hm) (massShellRestriction m hm f)
+    (BoseFockSpace.creation (OneParticleSpace m hm) (massShellRestriction m hm g)
+      (BoseFockSpace.vacuum (OneParticleSpace m hm)))
+  set vac := BoseFockSpace.vacuum (OneParticleSpace m hm)
+  set v₀ := SymmetricPower.tprod ℂ (ι := Fin 0) (M := OneParticleSpace m hm) Fin.elim0
+  -- The goal is: inner vac (cc • vac + Y) = cc where all types are BoseFockSpace
+  -- Use lp.inner_single_left: inner (lp.single 2 0 v₀) X = inner v₀ (X 0)
+  -- vac = lp.single 2 0 v₀ by definition
+  -- Reduce to sector-0 inner product using lp inner product definition
+  -- The key: inner vac (cc • vac + Y) = inner v₀ ((cc • vac + Y).1 0)
+  -- = inner v₀ (cc • v₀ + 0) = inner v₀ (cc • v₀)
+  -- = cc * ‖v₀‖² = cc * 1 = cc
+  -- Use the Fock space norm and inner product directly via lp machinery
+  -- vac = lp.single 2 0 v₀, so inner vac Ψ = inner v₀ (Ψ.1 0) by lp.inner_single_left
+  -- The inner product in BoseFockSpace (= lp _ 2) is ∑' n, inner (x n) (y n).
+  -- For vacuum = lp.single 2 0 v₀, only the n=0 term is nonzero.
+  -- We use the `hasSum` characterization of the lp inner product.
+  -- Strategy: show inner vac (cc • vac + Y) = cc by using that
+  -- vac has norm 1 (vacuum_norm) and the inner product is a tsum.
+  -- Specifically: inner vac (cc • vac + Y) = inner vac (cc • vac) + inner vac Y
+  -- and inner vac (cc • vac) = cc * ‖vac‖² = cc
+  -- and inner vac Y = 0 (sector orthogonality via creation_sector0)
+  -- Both of these follow from the BoseFockSpace inner product.
+  -- We bypass the type alias issue by working with norm/inner directly.
+  have hvac_norm : ‖vac‖ = 1 := BoseFockSpace.vacuum_norm _
+  -- inner vac vac = 1 (real, as a complex number)
+  have hvac_sq : @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _ vac vac =
+      (1 : ℂ) := by
+    change @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _ vac vac = 1
+    rw [inner_self_eq_norm_sq_to_K, hvac_norm]; simp
+  -- The full computation
+  -- inner vac (cc • vac + Y) = cc * inner vac vac + inner vac Y
+  -- where inner vac Y = inner v₀ (Y.1 0) = inner v₀ 0 = 0
+  -- Use the hasSum representation of the inner product
+  -- Use the Hilbert sum property directly: for lp spaces,
+  -- inner (lp.single 2 0 v₀) X = inner v₀ (X 0)
+  -- This IS lp.inner_single_left, applied at the BoseFockSpace level.
+  -- The trick: use `exact` with the composed proof rather than `rw`
+  -- which has trouble with the type alias.
+  -- Use Fock space level inner product linearity via the continuous linear map `innerSL`
+  -- innerSL provides: inner x (y + z) = inner x y + inner x z (by continuity/linearity)
+  have h_add : @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _ vac (cc • vac + Y) =
+      @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _ vac (cc • vac) +
+      @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _ vac Y :=
+    inner_add_right (𝕜 := ℂ) vac (cc • vac) Y
+  have h_smul : @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _ vac (cc • vac) =
+      cc * @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _ vac vac :=
+    inner_smul_right (𝕜 := ℂ) vac vac cc
+  -- inner vac Y = 0 by sector orthogonality
+  have hY_zero : @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _ vac Y = 0 := by
+    -- lp.inner_single_left gives: inner (lp.single 2 0 v₀) Y = inner v₀ (Y 0)
+    -- Since vac is definitionally lp.single 2 0 v₀, this applies.
+    -- Y 0 = 0 by creation_sector0, so inner v₀ 0 = 0.
+    have h := lp.inner_single_left (𝕜 := ℂ) 0 v₀ Y
+    -- h : inner (lp.single 2 0 v₀) Y = inner v₀ (Y 0)
+    -- The LHS of h is definitionally equal to our goal's LHS
+    -- Use `show` to match the lp type
+    show @inner ℂ (lp _ 2) _ (lp.single 2 0 v₀) Y = 0
+    rw [h, BoseFockSpace.creation_sector0, inner_zero_right]
+  -- Combine: inner vac (cc • vac + Y) = cc * 1 + 0 = cc
+  rw [h_add, h_smul, hvac_sq, mul_one, hY_zero, add_zero]
   -- REFERENCE: Reed & Simon Vol. II, Prop X.44; Folland, QFT, §4.3
 
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
 #print axioms freeScalarField_isWightman
 -- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
 #print axioms freeScalarField_massGap
+-- @audit type:axiom-trace axioms:propext,Quot.sound,Classical.choice,sorryAx
+#print axioms freeScalarField_twoPoint
 
 end PhysProof
 
