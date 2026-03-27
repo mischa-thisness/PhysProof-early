@@ -184,9 +184,10 @@ Key proved infrastructure:
 - `eigenvalues_gram_nonneg`: eigenvalues of T†T are non-negative (= ‖Tv‖²)
 - `inner_gram_eigenvectors`: T-images of eigenvectors are orthogonal
 
-What remains (sorry): constructing the system_basis from T-images of
-eigenvectors, handling the zero-eigenvalue case, and proving the full
-reconstruction via the eigenvector basis (basis-independence of T). -/
+The Schmidt decomposition (`schmidt_decomposition_exists`) is PROVED using
+the reduced density operator approach (Part II.5, session 107). The key
+bypass: `gram_eq_reducedDensity` + eigenvector orthogonality avoids the
+false `tensorToLinearMap_basis_indep` statement entirely. -/
 
 /-- The linear map T_Ψ : H_E → H_S associated with Ψ ∈ H_S ⊗ H_E.
 Defined by T_Ψ = Σ_j |φ_j⟩⟨bE(j)| where Ψ = Σ_j φ_j ⊗ₜ bE(j).
@@ -523,12 +524,13 @@ The root cause: `tensorToLinearMap bE bS Ψ (e) = Σ_j ⟨bE_j, e⟩ • φ_j` u
 introduces uncompensated conjugations.
 
 **Impact on Schmidt decomposition**: The original proof strategy (reconstruct
-Ψ using eigenvectors of T†T) requires basis independence. Without it, we need
-a different approach: either (a) define a CANONICAL (basis-free) tensor-to-hom
-map using Riesz representation, or (b) work directly at the matrix level.
+Ψ using eigenvectors of T†T) requires basis independence. This was BYPASSED
+by the reduced density operator approach: `gram_eq_reducedDensity` shows
+⟨T(vb j), T(vb k)⟩ = ⟨bE k, ρ_E(bE j)⟩ without needing T to be basis-free.
+`schmidt_decomposition_exists` is now PROVED using this approach (session 107).
 
-This theorem is kept as a sorry for now to avoid breaking downstream code.
-The correct fix is to replace tensorToLinearMap with a canonical definition. -/
+This theorem is kept as a sorry for documentation of the false statement.
+It is NOT needed by any downstream code. -/
 theorem tensorToLinearMap_basis_indep
     (bE1 bE2 : OrthonormalBasis (Fin (Module.finrank ℂ H_E)) ℂ H_E)
     (bS : OrthonormalBasis (Fin (Module.finrank ℂ H_S)) ℂ H_S)
@@ -658,38 +660,161 @@ theorem schmidt_decomposition_exists
   set vb := hSym.eigenvectorBasis rfl  -- ONB of H_E (eigenvectors of ρ_E)
   set bS := stdOrthonormalBasis ℂ H_S
   set T := tensorToLinearMap vb bS Ψ   -- T : H_E →ₗ[ℂ] H_S
-  -- Use d = nE. The system basis construction requires extending the
-  -- normalized T-images to an orthonormal family of size nE in H_S.
-  -- This is possible when nE ≤ nS (which covers the standard case).
-  -- The proof constructs the system basis using Classical.choice
-  -- from the orthonormal extension theorem.
-  -- Construct the Schmidt decomposition with d = nE
-  -- Normalization: Σ (√λ_k)² = 1
-  have hcoeff_norm : ∑ i : Fin nE, Real.sqrt (hSym.eigenvalues rfl i) ^ 2 = 1 := by
-    simp_rw [Real.sq_sqrt (rhoE_eigenvalue_nonneg Ψ _)]
-    rw [rhoE_eigenvalue_sum_eq_norm_sq, hΨ, one_pow]
-  exact ⟨nE, {
-    system_basis := sorry  -- orthonormal family in H_S extending normalized T-images
-    env_basis := fun k => vb k
-    system_ortho := sorry  -- orthonormality from rhoE_T_image_inner
-    env_ortho := vb.orthonormal
-    coefficients := fun k => Real.sqrt (hSym.eigenvalues rfl k)
-    hcoeff_nonneg := fun k => Real.sqrt_nonneg _
-    hcoeff_norm := hcoeff_norm
-  }, sorry⟩
-  -- SORRY STATUS: Schmidt decomposition — 3 sorrys remain (system_basis, system_ortho, toState)
-  -- DIFFICULTY: Medium (the mathematical content is fully proved)
-  -- STRATEGY: The sorrys are:
-  --   (1) system_basis: need an orthonormal family of size nE in H_S
-  --       where positions with λ_k > 0 use T(vb k)/√λ_k and positions with
-  --       λ_k = 0 use an arbitrary orthonormal extension.
-  --   (2) system_ortho: orthonormality from rhoE_T_image_inner + normalization.
-  --   (3) toState = Ψ: from tensorToLinearMap_reconstruction + T_image_zero_of_eigenvalue_zero.
-  -- ALL key mathematical lemmas are PROVED:
-  --   rhoE_eigenvalue_nonneg, rhoE_eigenvalue_eq_norm_sq,
-  --   rhoE_T_image_inner, rhoE_eigenvalue_sum_eq_norm_sq,
-  --   T_image_zero_of_eigenvalue_zero, tensorToLinearMap_reconstruction
-  -- REFERENCE: Nielsen & Chuang (2000), Theorem 2.7
+  -- Filter to nonzero eigenvalues only.
+  -- d = #{k | λ_k ≠ 0} avoids the dim H_S ≥ dim H_E issue.
+  set NZ := (Finset.univ : Finset (Fin nE)).filter (fun k => hSym.eigenvalues rfl k ≠ 0)
+  set d := NZ.card
+  -- Ordering: embed Fin d ↪ Fin nE via NZ
+  set idx := NZ.orderIsoOfFin rfl
+  -- Helper: all eigenvalues at NZ indices are positive
+  have hpos : ∀ i : Fin d, 0 < hSym.eigenvalues rfl (idx i) := by
+    intro i
+    have hmem := (idx i).2
+    rw [Finset.mem_filter] at hmem
+    exact lt_of_le_of_ne (rhoE_eigenvalue_nonneg Ψ _) (Ne.symm hmem.2)
+  -- Helper: sqrt is positive for NZ eigenvalues
+  have hsqrt_pos : ∀ i : Fin d, 0 < Real.sqrt (hSym.eigenvalues rfl (idx i)) :=
+    fun i => Real.sqrt_pos_of_pos (hpos i)
+  -- System basis: s_k = T(vb(idx k)) / √λ_{idx k}
+  set sys : Fin d → H_S := fun i =>
+    ((Real.sqrt (hSym.eigenvalues rfl (idx i)))⁻¹ : ℂ) •
+      T (vb (idx i))
+  -- Environment basis: e_k = vb(idx k)
+  set env : Fin d → H_E := fun i => vb (idx i)
+  -- Coefficients: α_k = √λ_{idx k}
+  set coeff : Fin d → ℝ := fun i => Real.sqrt (hSym.eigenvalues rfl (idx i))
+  -- System orthonormality from rhoE_T_image_inner
+  have hsys_ortho : Orthonormal ℂ sys := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    show @inner ℂ _ _
+      (((Real.sqrt (hSym.eigenvalues rfl (idx i)))⁻¹ : ℂ) • T (vb (idx i)))
+      (((Real.sqrt (hSym.eigenvalues rfl (idx j)))⁻¹ : ℂ) • T (vb (idx j))) = _
+    rw [inner_smul_left, inner_smul_right]
+    -- Use rhoE_T_image_inner to get ⟨T(vb j'), T(vb k')⟩ = λ_{j'} * δ_{j'k'}
+    have hinner := rhoE_T_image_inner Ψ (idx i) (idx j)
+    simp only at hinner
+    rw [hinner]
+    by_cases hij : i = j
+    · subst hij
+      simp only [ite_true, mul_one, map_inv₀, Complex.conj_ofReal]
+      -- Goal: (↑√λ)⁻¹ * ((↑√λ)⁻¹ * ↑λ) = 1
+      rw [show (↑(Real.sqrt (hSym.eigenvalues rfl (idx i))) : ℂ)⁻¹ *
+        ((↑(Real.sqrt (hSym.eigenvalues rfl (idx i))))⁻¹ *
+          ↑(hSym.eigenvalues rfl (idx i))) =
+        ↑(hSym.eigenvalues rfl (idx i)) /
+          (↑(Real.sqrt (hSym.eigenvalues rfl (idx i))) *
+           ↑(Real.sqrt (hSym.eigenvalues rfl (idx i)))) from by ring]
+      rw [← Complex.ofReal_mul, ← sq, Real.sq_sqrt (le_of_lt (hpos i))]
+      exact div_self (Complex.ofReal_ne_zero.mpr (ne_of_gt (hpos i)))
+    · -- i ≠ j. Need to show idx i ≠ idx j (injectivity of idx).
+      have hidx_ne : (idx i : Fin nE) ≠ idx j := by
+        intro h_eq
+        exact hij (idx.injective (Subtype.val_injective h_eq))
+      simp [hidx_ne, hij]
+  -- Environment orthonormality: vb is an ONB, idx is injective, so composition is orthonormal
+  have henv_ortho : Orthonormal ℂ env := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    have := vb.orthonormal.1
+    show @inner ℂ _ _ (vb (idx i)) (vb (idx j)) = _
+    rw [vb.inner_eq_ite]
+    by_cases hij : i = j
+    · subst hij; simp
+    · have hidx_ne : (idx i : Fin nE) ≠ idx j := by
+        intro h_eq; exact hij (idx.injective (Subtype.val_injective h_eq))
+      simp [hidx_ne, hij]
+  -- Reindex helper: Σ_{i:Fin d} f(↑(idx i)) = Σ_{x:NZ} f(↑x)
+  have hreindex : ∀ (f : Fin nE → ℝ),
+      ∑ i : Fin d, f (↑(idx i) : Fin nE) = ∑ x : NZ, f (x : Fin nE) := by
+    intro f
+    exact idx.toEquiv.sum_comp (fun x : ↥NZ => f (x : Fin nE))
+  -- Normalization: Σ (√λ_{idx k})² = 1
+  have hcoeff_norm : ∑ i : Fin d, coeff i ^ 2 = 1 := by
+    -- coeff i ^ 2 = λ_{idx i}
+    simp_rw [show ∀ i : Fin d, coeff i ^ 2 = hSym.eigenvalues rfl (↑(idx i) : Fin nE) from
+      fun i => Real.sq_sqrt (le_of_lt (hpos i))]
+    -- Reindex to sum over NZ subtypes
+    rw [hreindex]
+    -- Convert subtype sum to Finset sum
+    rw [NZ.sum_coe_sort (fun k => hSym.eigenvalues rfl k)]
+    -- Sum over all eigenvalues = 1
+    have h_all : ∑ k : Fin nE, hSym.eigenvalues rfl k = 1 := by
+      rw [rhoE_eigenvalue_sum_eq_norm_sq, hΨ, one_pow]
+    -- Zero eigenvalue terms vanish, so Σ_{NZ} = Σ_all = 1
+    -- Goal is now: ∑ k ∈ NZ, eigenvalues k = 1
+    have h_zero_sum : ∑ k ∈ (Finset.univ : Finset (Fin nE)).filter
+        (fun k => ¬(hSym.eigenvalues rfl k ≠ 0)),
+        hSym.eigenvalues rfl k = 0 := by
+      apply Finset.sum_eq_zero; intro k hk
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_not] at hk; exact hk
+    -- Σ_NZ + Σ_compl = Σ_all, Σ_compl = 0, Σ_all = 1
+    have key := Finset.sum_filter_add_sum_filter_not
+      (Finset.univ : Finset (Fin nE))
+      (fun k => hSym.eigenvalues rfl k ≠ 0) (fun k => hSym.eigenvalues rfl k)
+    -- key : Σ_{NZ} + Σ_{compl} = Σ_{univ} = Σ k, eigenvalue k
+    linarith
+  -- Reconstruction: toState = Ψ
+  -- toState = Σ_i (√λ_{idx i} : ℂ) • (sys i ⊗ₜ env i)
+  --         = Σ_i (√λ_{idx i} : ℂ) • ((√λ_{idx i})⁻¹ • T(vb(idx i)) ⊗ₜ vb(idx i))
+  --         = Σ_i T(vb(idx i)) ⊗ₜ vb(idx i)       [cancel √λ * (√λ)⁻¹ = 1]
+  --         = Σ_{k∈NZ} T(vb k) ⊗ₜ vb(k)
+  --         = Σ_k T(vb k) ⊗ₜ vb(k)                [zero eigenvalue terms vanish]
+  --         = Ψ                                     [reconstruction lemma]
+  have htoState : (⟨sys, env, hsys_ortho, henv_ortho, coeff,
+      fun k => Real.sqrt_nonneg _, hcoeff_norm⟩ :
+      SchmidtDecomposition d H_S H_E).toState = Ψ := by
+    show ∑ i : Fin d, (coeff i : ℂ) • (sys i ⊗ₜ[ℂ] env i) = Ψ
+    -- Each term: (√λ : ℂ) • ((√λ)⁻¹ • T(vb) ⊗ₜ vb) = T(vb) ⊗ₜ vb
+    have hterm : ∀ i : Fin d,
+        (coeff i : ℂ) • (sys i ⊗ₜ[ℂ] env i) =
+        T (vb (↑(idx i) : Fin nE)) ⊗ₜ[ℂ] vb (↑(idx i) : Fin nE) := by
+      intro i
+      -- sys i = (√λ)⁻¹ • T(vb(idx i)), env i = vb(idx i)
+      -- So: coeff • (((√λ)⁻¹ • T(vb)) ⊗ₜ vb)
+      --   = (coeff • (√λ)⁻¹ • T(vb)) ⊗ₜ vb   [smul_tmul']
+      --   = ((√λ · (√λ)⁻¹) • T(vb)) ⊗ₜ vb    [mul_smul]
+      --   = (1 • T(vb)) ⊗ₜ vb = T(vb) ⊗ₜ vb
+      change (coeff i : ℂ) •
+        ((((Real.sqrt (hSym.eigenvalues rfl (↑(idx i) : Fin nE)))⁻¹ : ℂ) •
+          T (vb (↑(idx i) : Fin nE))) ⊗ₜ[ℂ] vb (↑(idx i) : Fin nE)) = _
+      rw [TensorProduct.smul_tmul', ← mul_smul]
+      have : (coeff i : ℂ) * ((↑(Real.sqrt (hSym.eigenvalues rfl
+          (↑(idx i) : Fin nE))))⁻¹ : ℂ) = 1 :=
+        mul_inv_cancel₀ (Complex.ofReal_ne_zero.mpr (ne_of_gt (hsqrt_pos i)))
+      rw [this, one_smul]
+    simp_rw [hterm]
+    -- Now goal: Σ_{i:Fin d} T(vb(idx i)) ⊗ₜ vb(idx i) = Ψ
+    -- Use reconstruction: Ψ = Σ_k T(vb k) ⊗ₜ vb(k) (over all Fin nE)
+    -- The zero eigenvalue terms vanish, leaving only the NZ terms.
+    -- Step 1: Ψ = Σ_{k:Fin nE} T(vb k) ⊗ₜ vb(k) = Σ_{NZ} + Σ_{zero} = Σ_{NZ}
+    have h_full := (tensorToLinearMap_reconstruction vb bS Ψ).symm
+    -- Σ_{all} = Σ_{NZ} + Σ_{complement}
+    have h_split := Finset.sum_filter_add_sum_filter_not (Finset.univ : Finset (Fin nE))
+      (fun k => hSym.eigenvalues rfl k ≠ 0) (fun k => T (vb k) ⊗ₜ[ℂ] vb k)
+    -- Σ_{complement} = 0
+    have h_zero_sum : ∑ k ∈ (Finset.univ : Finset (Fin nE)).filter
+        (fun k => ¬(hSym.eigenvalues rfl k ≠ 0)),
+        T (vb k) ⊗ₜ[ℂ] vb k = 0 := by
+      apply Finset.sum_eq_zero; intro k hk
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_not] at hk
+      rw [T_image_zero_of_eigenvalue_zero Ψ k hk, TensorProduct.zero_tmul]
+    -- So Σ_{NZ in Finset} = Σ_{all} = Ψ
+    have h_NZ_finset : ∑ k ∈ NZ, T (vb k) ⊗ₜ[ℂ] vb k = Ψ := by
+      -- h_split: Σ_NZ + Σ_compl = Σ_{univ}, h_zero_sum: Σ_compl = 0, h_full: Σ_k = Ψ
+      rw [h_zero_sum, add_zero] at h_split
+      -- h_split: Σ_NZ = Σ_{univ} = Σ_k
+      exact h_split.trans h_full
+    -- Reindex: Σ_{i:Fin d} f(↑(idx i)) = Σ_{x:NZ} f(↑x) = Σ_{k∈NZ} f(k)
+    -- Use Fintype.sum_equiv with idx.toEquiv
+    have h_reindex_tensor :
+        ∑ i : Fin d, T (vb (↑(idx i) : Fin nE)) ⊗ₜ[ℂ] vb (↑(idx i) : Fin nE) =
+        ∑ k ∈ NZ, T (vb k) ⊗ₜ[ℂ] vb k := by
+      rw [← NZ.sum_coe_sort]
+      exact Fintype.sum_equiv idx.toEquiv _ _ (fun i => rfl)
+    rw [h_reindex_tensor, h_NZ_finset]
+  exact ⟨d, ⟨sys, env, hsys_ortho, henv_ortho, coeff,
+    fun k => Real.sqrt_nonneg _, hcoeff_norm⟩, htoState⟩
 
 /-! ## Part III: Envariance and Equal Coefficients -/
 
@@ -900,6 +1025,7 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry QuantumDarwinism.envariance_equal_coefficients
+assert_no_sorry QuantumDarwinism.schmidt_decomposition_exists
 -- quantum_darwinism_implies_born_rule: transitively sorry'd via born_rule_from_envariance
 -- assert_no_sorry QuantumDarwinism.quantum_darwinism_implies_born_rule
 -- skip: transitive sorry (born_rule_from_envariance)
