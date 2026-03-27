@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: completed
-stopped_at: Completed 04-01-PLAN.md
-last_updated: "2026-03-27T22:44:21.793Z"
+status: in-progress
+stopped_at: Completed 05-01-PLAN.md
+last_updated: "2026-03-27T23:22:00.000Z"
 last_activity: 2026-03-27
 progress:
   total_phases: 13
   completed_phases: 3
-  total_plans: 6
-  completed_plans: 5
-  percent: 83
+  total_plans: 7
+  completed_plans: 6
+  percent: 86
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-26)
 
 **Core value:** Prove that formal mathematics predicts reality -- every theorem linked to real experimental data, accessible to anyone with curiosity.
-**Current focus:** Phase 04 complete -- TestablePrediction generalization
+**Current focus:** Phase 05 data pipeline -- server-side API fetching complete
 
 ## Current Position
 
 Phase: 5
-Plan: Not started
-Status: Phase 04 complete
+Plan: 1 of 2 complete
+Status: Phase 05 in progress
 Last activity: 2026-03-27
 
-Progress: [=========-] 83%
+Progress: [=========-] 86%
 
 ## Performance Metrics
 
@@ -56,6 +56,7 @@ Progress: [=========-] 83%
 | Phase 01 P02 | 41min | 2 tasks | 3 files |
 | Phase 03 P02 | 11 | 1 tasks | 2 files |
 | Phase 04 P01 | 19min | 2 tasks | 5 files |
+| Phase 05 P01 | 10min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -72,6 +73,8 @@ Recent decisions affecting current work:
 - [Phase 01]: falsifies uses mt (modus tollens) per D-07 -- physics name for contrapositive
 - [Phase 03]: Used Dimension.dimensionless for frequency measurements; focused on exact structural predictions over encoding finite-mass correction
 - [Phase 04]: TestablePrediction typeclass with derived isConsistent def and generic falsify via mt; phantom types forced to Type universe; BekensteinTest uses mass interval [0,100] for consistency
+- [Phase 05]: Data injected into client HTML via template interpolation (JSON.stringify) rather than client-side import; LIVE_DATA_APIS points to Worker endpoints not raw external APIs
+- [Phase 05]: CODATA returns all matching constants (~84) rather than limiting to 20; PDG serialized at 600ms intervals for rate limit compliance
 
 ### Pending Todos
 
@@ -85,6 +88,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-27T22:39:46Z
-Stopped at: Completed 04-01-PLAN.md
-Resume file: .planning/phases/04-testableprediction-generalization/04-01-SUMMARY.md
+Last session: 2026-03-27T23:22:00Z
+Stopped at: Completed 05-01-PLAN.md
+Resume file: .planning/phases/05-data-pipeline/05-01-SUMMARY.md

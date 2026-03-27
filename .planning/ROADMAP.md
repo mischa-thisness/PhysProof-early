@@ -18,7 +18,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 2: Bell Test Showcase** - Encode 4 loophole-free Bell experiments and prove QM consistency + LHV violation
 - [ ] **Phase 3: Bekenstein & Spectral Validation** - Black hole entropy and hydrogen spectral line validation against formal bounds
 - [ ] **Phase 4: TestablePrediction Generalization** - Typeclass abstracting the theory-vs-experiment pattern from concrete examples
-- [ ] **Phase 5: Data Pipeline** - Server-side API fetching, KV caching, client-triggered refresh, fallback to bundled data
+- [ ] **Phase 5: Data Pipeline** - Server-side API fetching, KV caching, client-triggered refresh, fallback to bundled data (1/2 plans complete)
 - [ ] **Phase 6: Narrative Journey** - Guided scrollytelling through 4+ physics claims with proof sketches, data, and verdicts
 - [ ] **Phase 7: Core Scientific Visualizations** - D3.js theorem dependency graphs, animated proof-to-data flow, uncertainty error bars
 - [ ] **Phase 8: Data Explorer** - Drill-down dataset browser with Lean proof links, cross-references, and mode toggle
@@ -96,10 +96,8 @@ Plans:
   3. Cached responses are served from KV on subsequent requests (observable via response headers or timing)
   4. When external APIs are unreachable, bundled fallback data is returned (testable by blocking the upstream URL)
   5. Client can trigger a refresh for a specific dataset and see loading/success/error states
-**Plans:** 2 plans
-Plans:
-- [ ] 05-01-PLAN.md -- Server-side data pipeline: bundled data extraction, three fetchers (PDG/CODATA/HEPData), KV cache-through, route wiring (DATA-01, DATA-02, DATA-03, DATA-05, DATA-06)
-- [ ] 05-02-PLAN.md -- Client-side refresh integration and data pipeline smoke tests (DATA-04, DATA-06)
+**Plans**: 2 (1 complete, 1 pending)
+**UI hint**: yes
 
 ### Phase 6: Narrative Journey
 **Goal**: A curious non-physicist can walk through 4+ physics claims and understand why formal math predicts reality, seeing theorem to proof sketch to prediction to experiment to verdict for each claim
@@ -210,7 +208,7 @@ Note: Phase 5 (Data Pipeline) can execute in parallel with Phases 1-4 (Lean work
 | 2. Bell Test Showcase | 0/1 | Planning complete | - |
 | 3. Bekenstein & Spectral Validation | 0/2 | Planning complete | - |
 | 4. TestablePrediction Generalization | 0/0 | Not started | - |
-| 5. Data Pipeline | 0/2 | Planning complete | - |
+| 5. Data Pipeline | 0/0 | Not started | - |
 | 6. Narrative Journey | 0/0 | Not started | - |
 | 7. Core Scientific Visualizations | 0/0 | Not started | - |
 | 8. Data Explorer | 0/0 | Not started | - |
