@@ -9,6 +9,7 @@
 
 set -uo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 MODULE=${1:-""}
 
 echo "=== Lean Oracle ===  $(date '+%H:%M:%S')"
@@ -17,15 +18,12 @@ if [ -n "$MODULE" ]; then
     TARGET="PhysProof.$MODULE"
     echo "Target: $TARGET"
     BUILD_EXIT=0
-    OUTPUT=$(lake build "$TARGET" 2>&1) || BUILD_EXIT=$?
+    OUTPUT=$(LAKE_BUILD_LOG=.last-build-output bash "$SCRIPT_DIR/lake-build.sh" "$TARGET" 2>&1) || BUILD_EXIT=$?
 else
     echo "Target: full project"
     BUILD_EXIT=0
-    OUTPUT=$(lake build 2>&1) || BUILD_EXIT=$?
+    OUTPUT=$(LAKE_BUILD_LOG=.last-build-output bash "$SCRIPT_DIR/lake-build.sh" 2>&1) || BUILD_EXIT=$?
 fi
-
-# Save raw output
-echo "$OUTPUT" > .last-build-output
 
 # Count issues
 ERRORS=$(echo "$OUTPUT" | grep -c "error:" 2>/dev/null || echo 0)

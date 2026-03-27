@@ -162,7 +162,7 @@ echo "-> Phase 0: Build gate..."
 
 PHASE0_OK=false
 for attempt in 1 2 3; do
-    if lake build 2>&1 | tee "$TMPDIR_END/build-output"; then
+    if LAKE_BUILD_LOG="$TMPDIR_END/build-output" bash scripts/lake-build.sh; then
         DECL_COUNT=$(grep -oP '\d+(?= declarations)' "$TMPDIR_END/build-output" | tail -1 || echo "?")
         echo "  Build clean ($DECL_COUNT declarations)"
         PHASE0_OK=true

@@ -111,7 +111,7 @@ parallel:
 
 quick:
 	@echo "Quick session: build → scan → commit"
-	@lake build
+	@bash scripts/lake-build.sh
 	@bash scripts/sorry-scan.sh 2>/dev/null
 	@python3 -c "import json; s=json.load(open('.sorry-db')).get('stats',{}); print(f\"  Sorrys: {s.get('total',0)} open, {s.get('done',0)} done\")"
 	@git add PhysProof/ .sorry-db JOURNAL/ 2>/dev/null || true

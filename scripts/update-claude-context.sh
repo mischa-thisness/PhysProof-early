@@ -27,7 +27,7 @@ if [ -n "${BUILD_STATUS:-}" ]; then
         BUILD_OUT="$BUILD_STATUS"
     fi
 else
-    BUILD_RESULT=$(lake build 2>&1 || true)
+    BUILD_RESULT=$(bash scripts/lake-build.sh 2>&1 || true)
     if echo "$BUILD_RESULT" | grep -q "Build completed successfully"; then
         BUILD_OUT="Build completed successfully."
     else

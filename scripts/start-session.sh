@@ -50,7 +50,7 @@ if [ -f .build-clean-stamp ]; then
 fi
 
 if [ "$BUILD_CACHED" = false ]; then
-    BUILD_OUT=$(lake build 2>&1 || true)
+    BUILD_OUT=$(bash scripts/lake-build.sh 2>&1 || true)
     ERRORS=$(echo "$BUILD_OUT" | grep -c "error:" 2>/dev/null || true)
     BUILD_ERRORS=""
     if [ "$ERRORS" -gt 0 ]; then

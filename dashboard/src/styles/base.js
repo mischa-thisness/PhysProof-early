@@ -652,6 +652,11 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .ev-strategy .event-icon { background: color-mix(in srgb, var(--pink) 12%, transparent); color: var(--pink); }
 .ev-milestone .event-icon { background: color-mix(in srgb, var(--coral) 12%, transparent); color: var(--coral); }
 .ev-build .event-icon { background: color-mix(in srgb, var(--gray) 12%, transparent); color: var(--text2); }
+.ev-lakebuild .event-icon { background: color-mix(in srgb, var(--cyan) 12%, transparent); color: var(--cyan); }
+.ev-lakebuild { border-left: 2px solid color-mix(in srgb, var(--cyan) 40%, transparent); }
+.ev-lakebuild .event-code { max-height: 200px; font-size: 9px; border-color: color-mix(in srgb, var(--cyan) 20%, transparent); }
+.ev-lakebuild-raw { opacity: 0.7; }
+.ev-lakebuild-raw:hover { opacity: 1; }
 .ev-session_start .event-icon { background: color-mix(in srgb, var(--purple) 12%, transparent); color: var(--purple); }
 .ev-session_end .event-icon { background: color-mix(in srgb, var(--green) 12%, transparent); color: var(--green); }
 .ev-note .event-icon { background: color-mix(in srgb, var(--gray) 12%, transparent); color: var(--text3); }

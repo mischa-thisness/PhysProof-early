@@ -47,7 +47,7 @@ echo "-> Syncing to dashboard..."
 # Gather state (skip lake build if SKIP_BUILD is set — used by post-commit hook)
 BUILD_STATUS="${BUILD_STATUS:-unknown}"
 if [ -z "${SKIP_BUILD:-}" ]; then
-    if lake build 2>&1 | grep -qE "^error:|: error:"; then
+    if bash scripts/lake-build.sh 2>&1 | grep -qE "^error:|: error:"; then
         BUILD_STATUS="broken"
     else
         BUILD_STATUS="clean"
