@@ -1,0 +1,133 @@
+/- @dashboard
+id: falsifiability
+label: Falsifiability Pattern
+phase: 1
+difficulty: easy
+blocks: bell_test, bekenstein_test
+blockedBy: consistency
+desc: Named contrapositive pattern -- if measurement violates bound, theory is falsified
+relevance: Popper's falsifiability criterion formalized in Lean. If a theory T implies measurement m is consistent with bound B, and we observe that m is NOT consistent with B, then T is false. This is just modus tollens (mt) with a physics-meaningful name, making formal falsification discoverable by non-Lean readers.
+diffRationale: Direct application of mt (modus tollens) from Lean core. Zero sorrys expected.
+ref: Popper, The Logic of Scientific Discovery (1959)
+url: https://en.wikipedia.org/wiki/Falsifiability
+integrity: 100
+findings: 0
+contagion: 0
+---
+Falsifiability Pattern for Measurement Validation
+
+This file defines the `falsifies` theorem, a named wrapper around modus tollens
+(`mt`) that gives a physics-meaningful name to the contrapositive: if a theory
+predicts consistency with a bound, and the measurement violates the bound,
+then the theory is false.
+
+Main definitions
+
+- `Measurement.falsifies`   : named modus tollens for physics falsification
+- `Measurement.falsifies'`  : convenience variant using interval directly
+
+Physics context
+
+Popper's falsifiability criterion: a theory is scientific iff it makes
+predictions that could be shown wrong by experiment. This theorem IS
+that criterion, formalized in Lean. Given a theory T that predicts
+m.consistentWith bound, if we observe not (m.consistentWith bound),
+we conclude not T.
+
+Design decisions
+
+- D-07: falsifies is a named wrapper around mt (not a manual proof)
+- D-09: Phase 1 stays independent from BellTheorem.lean
+-/
+
+import PhysProof.Validation.Consistency
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+namespace PhysProof
+
+/-! ### The falsification pattern -/
+
+/-- Falsification by measurement: if theory T implies the measurement is
+    consistent with bound B, but the measurement is NOT consistent with B,
+    then T is false.
+
+    This is modus tollens (mt) with a physics-meaningful name.
+
+    ## Physics context
+    Popper's falsifiability criterion: a theory is scientific iff it makes
+    predictions that could be shown wrong by experiment. This theorem IS
+    that criterion, formalized in Lean.
+
+    ## Usage
+    Given:
+    - hTheory : T -> m.consistentWith bound  (the prediction)
+    - hViolation : not (m.consistentWith bound)  (the experimental refutation)
+    Conclude: not T
+
+    ## Example
+    If QM predicts S in [0, 2*sqrt(2)] and we measure S = 3.0 +- 0.01,
+    then [2.99, 3.01] is NOT a subset of [0, 2*sqrt(2)],
+    so QM would be falsified. (It isn't, because real experiments give
+    S < 2*sqrt(2).) -/
+theorem Measurement.falsifies {m : Measurement} {T : Prop} {bound : Set ℝ}
+    (hTheory : T → m.consistentWith bound)
+    (hViolation : ¬ (m.consistentWith bound)) : ¬ T :=
+  mt hTheory hViolation
+
+/-- Convenience variant of falsifies using interval directly.
+
+    Sometimes the hypothesis is stated in terms of `m.interval ⊆ bound`
+    rather than `m.consistentWith bound`. This variant accepts that form. -/
+theorem Measurement.falsifies' {m : Measurement} {T : Prop} {bound : Set ℝ}
+    (hTheory : T → m.interval ⊆ bound)
+    (hViolation : ¬ (m.interval ⊆ bound)) : ¬ T :=
+  mt hTheory hViolation
+
+/-! ### Type checks -/
+
+#check @Measurement.falsifies
+#check @Measurement.falsifies'
+
+/-! ### Toy falsification example -/
+
+/-- A toy measurement: value 3, uncertainty 1/10, interval [2.9, 3.1]. -/
+private def toyMeasurement : Measurement where
+  experimentName := "toy"
+  source := "toy example"
+  doi := ""
+  year := 2024
+  value := 3
+  uncertainty := 1 / 10
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- The toy measurement violates the bound [0, 2].
+
+    Proof strategy: assume [2.9, 3.1] ⊆ [0, 2]. By Icc decomposition,
+    this means 3 + 1/10 <= 2, i.e., 3.1 <= 2. Contradiction. -/
+private theorem toy_violates :
+    ¬ (toyMeasurement.consistentWith (Set.Icc (0 : ℝ) 2)) := by
+  rw [Measurement.consistentWith_Icc_iff]
+  push_neg
+  intro _
+  simp [toyMeasurement]
+  norm_num
+
+/-- End-to-end falsification: any theory predicting toyMeasurement is consistent
+    with [0, 2] is false. -/
+example (T : Prop)
+    (hTheory : T → toyMeasurement.consistentWith (Set.Icc (0 : ℝ) 2)) :
+    ¬ T :=
+  Measurement.falsifies hTheory toy_violates
+
+/-- Alternative: falsification stated as an explicit negation.
+
+    If all points in the measurement interval satisfy x <= 2,
+    that's inconsistent with the interval [2.9, 3.1] (since 3.0 > 2). -/
+example : ¬ (∀ x : ℝ, x ∈ toyMeasurement.interval → x ≤ 2) := by
+  push_neg
+  exact ⟨3, toyMeasurement.value_mem_interval, by norm_num⟩
+
+end PhysProof
