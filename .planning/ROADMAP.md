@@ -40,7 +40,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. `consistentWith` predicate can be used to state "measurement interval is contained in theoretical bound" and a simple example compiles
   4. Uncertainty propagation for addition and scalar multiplication produces correct wider intervals (verified by `example` proofs)
   5. `Falsifiable` pattern exists: given a consistency theorem, the contrapositive "violation implies theory is wrong" can be stated and proved
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 01-01-PLAN.md -- Measurement structure with interval construction and uncertainty propagation (LEAN-01, LEAN-03)
+- [ ] 01-02-PLAN.md -- Consistency predicate, falsifiability pattern, and file registration (LEAN-02, LEAN-04)
 
 ### Phase 2: Bell Test Showcase
 **Goal**: The first dramatic demonstration -- four real Bell test experiments are encoded in Lean and formally proved consistent with quantum mechanics while violating local hidden variables
@@ -194,7 +197,7 @@ Note: Phase 5 (Data Pipeline) can execute in parallel with Phases 1-4 (Lean work
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Lean Core Infrastructure | 0/0 | Not started | - |
+| 1. Lean Core Infrastructure | 0/2 | Planning complete | - |
 | 2. Bell Test Showcase | 0/0 | Not started | - |
 | 3. Bekenstein & Spectral Validation | 0/0 | Not started | - |
 | 4. TestablePrediction Generalization | 0/0 | Not started | - |
