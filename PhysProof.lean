@@ -13,6 +13,7 @@ import PhysProof.Foundations.Convention
 import PhysProof.Validation.Measurement
 import PhysProof.Validation.Consistency
 import PhysProof.Validation.Falsifiability
+import PhysProof.Validation.BellTest
 
 -- Algebra: Lie Groups & Representation Theory
 import PhysProof.Algebra.LieGroup.MatrixLieGroup

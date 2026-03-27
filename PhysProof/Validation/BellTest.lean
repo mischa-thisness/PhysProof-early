@@ -151,4 +151,81 @@ def shalm2015 : Measurement where
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
+/-! ## Per-experiment named theorems -/
+
+/-- Hensen et al. (2015) measurement violates the CHSH bound, ruling out
+    local hidden variable models. -/
+theorem hensen_violates_lhv : ¬ (hensen2015.consistentWith (Set.Icc 0 2)) :=
+  violates_lhv_of_lower_gt_two hensen2015 (by simp [hensen2015]; norm_num)
+
+/-- Hensen et al. (2015) measurement is consistent with the Tsirelson bound. -/
+theorem hensen_consistent_with_qm :
+    hensen2015.consistentWith (Set.Icc 0 (2 * Real.sqrt 2)) :=
+  consistent_qm_of_sq_le hensen2015
+    (by simp [hensen2015]; norm_num)
+    (by simp [hensen2015]; norm_num)
+
+/-- Aspect et al. (1982) measurement violates the CHSH bound, ruling out
+    local hidden variable models. -/
+theorem aspect_violates_lhv : ¬ (aspect1982.consistentWith (Set.Icc 0 2)) :=
+  violates_lhv_of_lower_gt_two aspect1982 (by simp [aspect1982]; norm_num)
+
+/-- Aspect et al. (1982) measurement is consistent with the Tsirelson bound. -/
+theorem aspect_consistent_with_qm :
+    aspect1982.consistentWith (Set.Icc 0 (2 * Real.sqrt 2)) :=
+  consistent_qm_of_sq_le aspect1982
+    (by simp [aspect1982]; norm_num)
+    (by simp [aspect1982]; norm_num)
+
+/-- Giustina et al. (2015) measurement violates the CHSH bound, ruling out
+    local hidden variable models. -/
+theorem giustina_violates_lhv : ¬ (giustina2015.consistentWith (Set.Icc 0 2)) :=
+  violates_lhv_of_lower_gt_two giustina2015 (by simp [giustina2015]; norm_num)
+
+/-- Giustina et al. (2015) measurement is consistent with the Tsirelson bound. -/
+theorem giustina_consistent_with_qm :
+    giustina2015.consistentWith (Set.Icc 0 (2 * Real.sqrt 2)) :=
+  consistent_qm_of_sq_le giustina2015
+    (by simp [giustina2015]; norm_num)
+    (by simp [giustina2015]; norm_num)
+
+/-- Shalm et al. (2015) measurement violates the CHSH bound, ruling out
+    local hidden variable models. -/
+theorem shalm_violates_lhv : ¬ (shalm2015.consistentWith (Set.Icc 0 2)) :=
+  violates_lhv_of_lower_gt_two shalm2015 (by simp [shalm2015]; norm_num)
+
+/-- Shalm et al. (2015) measurement is consistent with the Tsirelson bound. -/
+theorem shalm_consistent_with_qm :
+    shalm2015.consistentWith (Set.Icc 0 (2 * Real.sqrt 2)) :=
+  consistent_qm_of_sq_le shalm2015
+    (by simp [shalm2015]; norm_num)
+    (by simp [shalm2015]; norm_num)
+
+/-! ## Falsification chains -/
+
+/-- Any theory T that predicts the Hensen 2015 Bell test should be consistent
+    with local hidden variable models is falsified by the experimental data.
+    This is Popper's falsifiability criterion applied to Bell's theorem. -/
+theorem lhv_falsified_by_hensen (T : Prop)
+    (hT : T → hensen2015.consistentWith (Set.Icc 0 2)) : ¬ T :=
+  Measurement.falsifies hT hensen_violates_lhv
+
+/-! ## Type checks -/
+
+#check hensen2015
+#check aspect1982
+#check giustina2015
+#check shalm2015
+#check violates_lhv_of_lower_gt_two
+#check consistent_qm_of_sq_le
+#check hensen_violates_lhv
+#check hensen_consistent_with_qm
+#check aspect_violates_lhv
+#check aspect_consistent_with_qm
+#check giustina_violates_lhv
+#check giustina_consistent_with_qm
+#check shalm_violates_lhv
+#check shalm_consistent_with_qm
+#check lhv_falsified_by_hensen
+
 end PhysProof
