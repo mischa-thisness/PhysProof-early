@@ -152,17 +152,30 @@ theorem inclSM_SU5_mem (h : Matrix.specialUnitaryGroup (Fin 3) ℂ)
 def inclSM : StandardModelGroup →* SU5 where
   toFun := fun ⟨h, g, α⟩ => ⟨inclSM_SU5 h g α, inclSM_SU5_mem h g α⟩
   map_one' := by
-    sorry
-    -- SORRY STATUS: Embedding preserves identity
-    -- DIFFICULTY: Easy
-    -- STRATEGY: inclSM(I₃, I₂, 1) = blockdiag(1⁻²·I₃, 1³·I₂) = blockdiag(I₃, I₂) = I₅
+    -- inclSM(I₃, I₂, 1) = blockdiag(1⁻²·I₃, 1³·I₂) = blockdiag(I₃, I₂) = I₅
+    apply Subtype.ext
+    show inclSM_SU5 1 1 1 = (1 : Matrix (Fin 5) (Fin 5) ℂ)
+    simp only [inclSM_SU5, Circle.coe_one, one_zpow, one_smul]
+    -- ↑(1 : SU(n)) = 1 (identity matrix)
+    simp only [Submonoid.coe_one, Subgroup.coe_one]
+    rw [Matrix.fromBlocks_one]
+    exact Matrix.submatrix_one_equiv finSumFinEquiv.symm
   map_mul' := by
-    sorry
-    -- SORRY STATUS: Embedding preserves multiplication
-    -- DIFFICULTY: Medium
-    -- STRATEGY: Block diagonal matrices multiply block-wise:
-    --   blockdiag(A₁,B₁) · blockdiag(A₂,B₂) = blockdiag(A₁A₂, B₁B₂).
-    --   Then α₁⁻² h₁ · α₂⁻² h₂ = (α₁α₂)⁻² (h₁h₂) and similarly for the SU(2) block.
+    intro ⟨h₁, g₁, α₁⟩ ⟨h₂, g₂, α₂⟩
+    apply Subtype.ext
+    show inclSM_SU5 (h₁ * h₂) (g₁ * g₂) (α₁ * α₂) =
+         inclSM_SU5 h₁ g₁ α₁ * inclSM_SU5 h₂ g₂ α₂
+    simp only [inclSM_SU5, Matrix.reindex_apply]
+    -- RHS: submatrix(A) * submatrix(B) = submatrix(A * B)
+    rw [Matrix.submatrix_mul_equiv]
+    congr 1
+    -- Block diagonal multiplication: fromBlocks(A₁,B₁)·fromBlocks(A₂,B₂) = fromBlocks(A₁A₂+0,A₂0+0B₂,...)
+    rw [Matrix.fromBlocks_multiply]
+    -- Simplify zero blocks
+    simp only [Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add]
+    -- Block matching: (α₁⁻²·h₁)·(α₂⁻²·h₂) = (α₁α₂)⁻²·(h₁h₂)  etc.
+    simp only [Circle.coe_mul, mul_zpow, Submonoid.coe_mul]
+    congr 1 <;> exact (smul_mul_smul_comm _ _ _ _).symm
 
 /-- The kernel of the SM → SU(5) embedding is the Z₆ subgroup.
 

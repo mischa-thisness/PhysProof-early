@@ -134,18 +134,42 @@ def smKernelGenerator : StandardModelGroup := by
   refine (⟨?_, ?_⟩, ⟨?_, ?_⟩, Circle.exp (-(Real.pi / 3)))
   · -- SU(3) component: e^{2πi/3} · I₃
     exact Complex.exp (2 * Real.pi * Complex.I / 3) • (1 : Matrix (Fin 3) (Fin 3) ℂ)
-  · -- Proof that this is in SU(3)
-    sorry
-    -- SORRY STATUS: Need to verify det = 1 and unitarity for scalar multiple of identity
-    -- DIFFICULTY: Easy (concrete computation)
-    -- STRATEGY: exp(2πi/3)³ = exp(2πi) = 1, so det = 1. Unitarity: |exp(2πi/3)| = 1.
+  · -- Proof that ω·I₃ ∈ SU(3) where ω = exp(2πi/3)
+    rw [Matrix.mem_specialUnitaryGroup_iff]
+    constructor
+    · -- Unitarity: (ω·I)* · (ω·I) = |ω|² · I = I
+      rw [Matrix.mem_unitaryGroup_iff']
+      simp only [star_smul, star_one]
+      rw [smul_mul_smul_comm, mul_one]
+      suffices h : star (Complex.exp (2 * ↑Real.pi * Complex.I / 3)) *
+             Complex.exp (2 * ↑Real.pi * Complex.I / 3) = 1 by
+        rw [h, one_smul]
+      have : 2 * (Real.pi : ℂ) * Complex.I / 3 = ↑(2 * Real.pi / 3) * Complex.I := by
+        push_cast; ring
+      rw [this, Complex.star_def, ← Complex.exp_conj, ← Complex.exp_add]
+      rw [show (starRingEnd ℂ) (↑(2 * Real.pi / 3) * Complex.I) +
+          ↑(2 * Real.pi / 3) * Complex.I = 0 by
+        simp only [map_mul, Complex.conj_ofReal, Complex.conj_I, map_ofNat,
+          map_inv₀, map_natCast]; ring]
+      exact Complex.exp_zero
+    · -- det(ω·I₃) = ω³ = exp(2πi) = 1
+      simp only [Matrix.det_smul, Matrix.det_one, mul_one, Fintype.card_fin]
+      rw [← Complex.exp_nat_mul]
+      push_cast
+      rw [show (3 : ℂ) * (2 * ↑Real.pi * Complex.I / 3) = 2 * ↑Real.pi * Complex.I by ring]
+      rw [show (2 : ℂ) * ↑Real.pi * Complex.I = ↑(2 * Real.pi) * Complex.I by push_cast; ring]
+      rw [Complex.exp_mul_I]
+      simp [Complex.cos_two_pi, Complex.sin_two_pi]
   · -- SU(2) component: -I₂
     exact -(1 : Matrix (Fin 2) (Fin 2) ℂ)
   · -- Proof that -I₂ ∈ SU(2)
-    sorry
-    -- SORRY STATUS: Need to verify det(-I₂) = (-1)² = 1 and unitarity
-    -- DIFFICULTY: Trivial
-    -- STRATEGY: det(-I₂) = (-1)² = 1, and (-I₂)†(-I₂) = I₂†I₂ = I₂
+    rw [Matrix.mem_specialUnitaryGroup_iff]
+    constructor
+    · -- Unitarity: (-I)* · (-I) = I · I = I
+      rw [Matrix.mem_unitaryGroup_iff']
+      simp [star_neg, star_one]
+    · -- det(-I₂) = (-1)² = 1
+      simp [Matrix.det_neg, Matrix.det_one, Fintype.card_fin]
 
 /-- The Z₆ subgroup of the Standard Model group that acts trivially
     on all fermion representations.

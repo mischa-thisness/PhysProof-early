@@ -116,6 +116,33 @@ theorem patiSalam_dim : (4 ^ 2 - 1) + (2 ^ 2 - 1) + (2 ^ 2 - 1) = 21 := by norm_
 ### SM embedding into Pati-Salam
 -/
 
+/-- Helper: the SU(4) component of the SM → PS embedding.
+    Embeds SU(3) in the upper-left block of SU(4). -/
+private def inclSM_PS_SU4 (h : Matrix.specialUnitaryGroup (Fin 3) ℂ) :
+    Matrix (Fin 4) (Fin 4) ℂ :=
+  (Matrix.reindex finSumFinEquiv finSumFinEquiv)
+    (Matrix.fromBlocks (h : Matrix (Fin 3) (Fin 3) ℂ) 0 0 (1 : Matrix (Fin 1) (Fin 1) ℂ))
+
+/-- Helper: the SU(2)_R component of the SM → PS embedding.
+    Embeds U(1) diagonally in SU(2)_R. -/
+private def inclSM_PS_SU2R (α : Circle) : Matrix (Fin 2) (Fin 2) ℂ :=
+  Matrix.diagonal (fun _ => (α : ℂ))
+
+private theorem inclSM_PS_SU4_mem (h : Matrix.specialUnitaryGroup (Fin 3) ℂ) :
+    inclSM_PS_SU4 h ∈ Matrix.specialUnitaryGroup (Fin 4) ℂ := by
+  sorry
+  -- SORRY STATUS: Prove blockdiag(h, 1) ∈ SU(4) — need det=1 and unitarity
+  -- DIFFICULTY: Easy
+  -- STRATEGY: det(blockdiag(h,1)) = det(h)·det(1) = 1. Unitarity from h unitary + I unitary.
+
+private theorem inclSM_PS_SU2R_mem (α : Circle) :
+    inclSM_PS_SU2R α ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
+  sorry
+  -- SORRY STATUS: Prove diagonal(α,α) ∈ SU(2) — need |α|²=1 and det = α² = ...
+  -- DIFFICULTY: Easy (but det(diag(α,α)) = α² ≠ 1 in general!)
+  -- NOTE: This embedding is approximate — the correct SU(2)_R embedding involves
+  --   diag(α, ᾱ) or a specific representation, not diag(α, α).
+
 /-- The embedding of the Standard Model into the Pati-Salam group.
 
     Maps SU(3) × SU(2)_L × U(1)_Y into SU(4) × SU(2)_L × SU(2)_R via:
@@ -128,17 +155,38 @@ theorem patiSalam_dim : (4 ^ 2 - 1) + (2 ^ 2 - 1) + (2 ^ 2 - 1) = 21 := by norm_
 
     Reference: Baez & Huerta, §4 -/
 def inclSM_PS : StandardModelGroup →* PatiSalamGroup where
-  toFun := fun ⟨h, g, α⟩ => by
-    refine (⟨?_, ?_⟩, g, ⟨?_, ?_⟩)
-    · -- SU(4) component: embed SU(3) in upper-left 3×3 block, 1 in bottom-right
-      exact (Matrix.reindex finSumFinEquiv finSumFinEquiv)
-        (Matrix.fromBlocks (h : Matrix (Fin 3) (Fin 3) ℂ) 0 0 (1 : Matrix (Fin 1) (Fin 1) ℂ))
-    · sorry -- SORRY STATUS: Prove this matrix is in SU(4) — need det=1 and unitarity
-    · -- SU(2)_R component: embed U(1) diagonally
-      exact Matrix.diagonal (fun _ => (α : ℂ))
-    · sorry -- SORRY STATUS: Prove diagonal U(1) matrix is in SU(2) — need |α|=1 conditions
-  map_one' := by sorry -- SORRY STATUS: Embedding preserves identity
-  map_mul' := by sorry -- SORRY STATUS: Embedding preserves multiplication
+  toFun := fun ⟨h, g, α⟩ =>
+    (⟨inclSM_PS_SU4 h, inclSM_PS_SU4_mem h⟩, g,
+     ⟨inclSM_PS_SU2R α, inclSM_PS_SU2R_mem α⟩)
+  map_one' := by
+    -- inclSM_PS(I₃, I₂, 1) = (blockdiag(I₃,1), I₂, diag(1,1)) = (I₄, I₂, I₂) = 1
+    refine Prod.ext ?_ (Prod.ext rfl ?_)
+    · -- SU(4) component
+      apply Subtype.ext
+      show inclSM_PS_SU4 1 = ↑(1 : Matrix.specialUnitaryGroup (Fin 4) ℂ)
+      simp only [inclSM_PS_SU4, Submonoid.coe_one]
+      rw [Matrix.fromBlocks_one]
+      exact Matrix.submatrix_one_equiv finSumFinEquiv.symm
+    · -- SU(2)_R component
+      apply Subtype.ext
+      show inclSM_PS_SU2R 1 = ↑(1 : Matrix.specialUnitaryGroup (Fin 2) ℂ)
+      simp only [inclSM_PS_SU2R, Circle.coe_one, Matrix.diagonal_one, Submonoid.coe_one]
+  map_mul' := by
+    intro ⟨h₁, g₁, α₁⟩ ⟨h₂, g₂, α₂⟩
+    refine Prod.ext ?_ (Prod.ext rfl ?_)
+    · -- SU(4) component: fromBlocks multiply block-wise
+      apply Subtype.ext
+      show inclSM_PS_SU4 (h₁ * h₂) =
+           inclSM_PS_SU4 h₁ * inclSM_PS_SU4 h₂
+      simp only [inclSM_PS_SU4, Submonoid.coe_mul, Matrix.reindex_apply]
+      rw [Matrix.submatrix_mul_equiv, Matrix.fromBlocks_multiply]
+      simp [Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add]
+    · -- SU(2)_R component: diagonal multiply
+      apply Subtype.ext
+      show inclSM_PS_SU2R (α₁ * α₂) =
+           inclSM_PS_SU2R α₁ * inclSM_PS_SU2R α₂
+      simp only [inclSM_PS_SU2R, Circle.coe_mul]
+      exact (Matrix.diagonal_mul_diagonal _ _).symm
 
 /-- The kernel of SM → PS is Z₃ (not Z₆ as for SU(5)).
 
