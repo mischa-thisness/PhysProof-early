@@ -13,6 +13,7 @@ import PhysProof.Foundations.Convention
 import PhysProof.Validation.Measurement
 import PhysProof.Validation.Consistency
 import PhysProof.Validation.Falsifiability
+import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.BellTest
 import PhysProof.Validation.BekensteinTest
 import PhysProof.Validation.SpectralTest

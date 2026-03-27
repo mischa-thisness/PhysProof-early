@@ -63,6 +63,7 @@ which will ultimately validate the Yang-Mills mass gap.
 -/
 
 import PhysProof.Validation.Falsifiability
+import PhysProof.Validation.TestablePrediction
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -297,5 +298,26 @@ theorem high_frequency_theory_falsified (T : Prop)
 #check measured_to_predicted_ratio_bounds
 #check wrong_ratio_falsified
 #check rydberg_inconsistent_theory_falsified
+
+/-! ## TestablePrediction instances -/
+
+/-- Phantom type identifying the hydrogen 1S-2S transition as a testable prediction. -/
+inductive Hydrogen1S2STest : Type
+
+/-- The hydrogen 1S-2S transition as a testable prediction: the Parthey 2011
+    measurement (2466061413187018 +- 11 Hz) is compared against the Rydberg
+    prediction interval [2465 THz, 2468 THz]. -/
+noncomputable instance : TestablePrediction Hydrogen1S2STest where
+  theoreticalBound := Set.Icc 2465000000000000 2468000000000000
+  measurement := hydrogen_1s_2s
+
+/-- The hydrogen 1S-2S test prediction is consistent with the Rydberg formula. -/
+theorem hydrogen1S2STest_consistent :
+    TestablePrediction.isConsistent (alpha := Hydrogen1S2STest) :=
+  hydrogen_1s_2s_consistent_with_rydberg
+
+#check Hydrogen1S2STest
+#check @TestablePrediction.isConsistent (alpha := Hydrogen1S2STest)
+#check hydrogen1S2STest_consistent
 
 end PhysProof
