@@ -18,7 +18,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 2: Bell Test Showcase** - Encode 4 loophole-free Bell experiments and prove QM consistency + LHV violation
 - [ ] **Phase 3: Bekenstein & Spectral Validation** - Black hole entropy and hydrogen spectral line validation against formal bounds
 - [ ] **Phase 4: TestablePrediction Generalization** - Typeclass abstracting the theory-vs-experiment pattern from concrete examples
-- [ ] **Phase 5: Data Pipeline** - Server-side API fetching, KV caching, client-triggered refresh, fallback to bundled data
+- [ ] **Phase 5: Data Pipeline** - Server-side API fetching, KV caching, client-triggered refresh, fallback to bundled data (1/2 plans complete)
 - [ ] **Phase 6: Narrative Journey** - Guided scrollytelling through 4+ physics claims with proof sketches, data, and verdicts
 - [ ] **Phase 7: Core Scientific Visualizations** - D3.js theorem dependency graphs, animated proof-to-data flow, uncertainty error bars
 - [ ] **Phase 8: Data Explorer** - Drill-down dataset browser with Lean proof links, cross-references, and mode toggle
@@ -96,7 +96,7 @@ Plans:
   3. Cached responses are served from KV on subsequent requests (observable via response headers or timing)
   4. When external APIs are unreachable, bundled fallback data is returned (testable by blocking the upstream URL)
   5. Client can trigger a refresh for a specific dataset and see loading/success/error states
-**Plans**: TBD
+**Plans**: 2 (1 complete, 1 pending)
 **UI hint**: yes
 
 ### Phase 6: Narrative Journey

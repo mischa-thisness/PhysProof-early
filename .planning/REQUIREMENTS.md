@@ -20,12 +20,12 @@
 
 ### Data Pipeline (Cloudflare Worker + KV)
 
-- [ ] **DATA-01**: Server-side fetching from PDG API for particle masses and coupling constants
-- [ ] **DATA-02**: Server-side fetching from NIST/CODATA for fundamental constants
-- [ ] **DATA-03**: KV caching with tiered TTLs (30d PDG, 90d CODATA, 7d HEPData)
+- [x] **DATA-01**: Server-side fetching from PDG API for particle masses and coupling constants
+- [x] **DATA-02**: Server-side fetching from NIST/CODATA for fundamental constants
+- [x] **DATA-03**: KV caching with tiered TTLs (30d PDG, 90d CODATA, 7d HEPData)
 - [ ] **DATA-04**: Client-triggered refresh for specific datasets with loading states
-- [ ] **DATA-05**: Fallback to bundled data when APIs are unavailable
-- [ ] **DATA-06**: `/api/data/:dataset` endpoint returning structured JSON for each dataset
+- [x] **DATA-05**: Fallback to bundled data when APIs are unavailable
+- [x] **DATA-06**: `/api/data/:dataset` endpoint returning structured JSON for each dataset
 
 ### Narrative Journey (Guided Experience)
 
@@ -125,12 +125,12 @@
 | LEAN-08 | Phase 3 | Pending |
 | LEAN-09 | Phase 3 | Complete |
 | LEAN-10 | Phase 4 | Complete |
-| DATA-01 | Phase 5 | Pending |
-| DATA-02 | Phase 5 | Pending |
-| DATA-03 | Phase 5 | Pending |
+| DATA-01 | Phase 5, Plan 1 | Complete |
+| DATA-02 | Phase 5, Plan 1 | Complete |
+| DATA-03 | Phase 5, Plan 1 | Complete |
 | DATA-04 | Phase 5 | Pending |
-| DATA-05 | Phase 5 | Pending |
-| DATA-06 | Phase 5 | Pending |
+| DATA-05 | Phase 5, Plan 1 | Complete |
+| DATA-06 | Phase 5, Plan 1 | Complete |
 | NAR-01 | Phase 6 | Pending |
 | NAR-02 | Phase 6 | Pending |
 | NAR-03 | Phase 6 | Pending |
