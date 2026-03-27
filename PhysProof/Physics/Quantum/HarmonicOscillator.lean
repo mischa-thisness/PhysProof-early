@@ -1715,20 +1715,22 @@ private theorem hermiteFunction_deriv_L2_sq (n : ℕ) :
       have h4 := h_integrand x
       rw [hermiteFunction_conj k, hermiteFunction_conj (k+2)]
       linear_combination (1 / 4) * h4
-    -- h_eq2 expressed the integrand in terms of orthonormal products.
-    -- The remaining step: distribute ∫ over +/- and use orthonormality.
-    -- hermiteFunction_orthonormal k k = 1, (k+2)(k+2) = 1, k(k+2) = 0.
-    -- Result: (c₁²/4)*1 + (c₂²/4)*1 - (c₁c₂/2)*0
-    --       = (2(k+1)+2(k+2))/4 = (4k+6)/4 = (2k+3)/2
+    -- h_eq2 + h_integrand provide the pointwise identity.
+    -- Remaining: distribute ∫ over +/- using integral_add, integral_sub,
+    -- integral_const_mul (requires integrability from
+    -- hermiteFunction_product_integrable), then evaluate using
+    -- hermiteFunction_orthonormal (k=k → 1, k≠k+2 → 0).
+    -- Final arithmetic: c₁²/4 + c₂²/4 = (2(k+1)+2(k+2))/4 = (2k+3)/2.
     sorry
-    -- SORRY STATUS: Integral distribution + numerical evaluation
-    -- DIFFICULTY: Easy-Medium — mechanical but verbose
-    -- STRATEGY: integral_add, integral_sub need integrability proofs
-    --   (from hermiteFunction_L2), integral_const_mul pulls out
-    --   constants, hermiteFunction_orthonormal evaluates inner
-    --   products. Then √2²·(k+1)/4 + √2²·(k+2)/4 = (2k+3)/2.
-    -- DEPENDENCIES: h_eq2 (proved above), hermiteFunction_orthonormal
-    --   (proved), integrability lemmas
+    -- SORRY STATUS: Integral distribution + orthonormality evaluation
+    -- DIFFICULTY: Easy — all pieces are proved, needs integral linearity
+    -- STRATEGY: simp_rw [hermiteFunction_conj], then
+    --   integral_add/sub/const_mul with hermiteFunction_product_integrable,
+    --   hermiteFunction_orthonormal, and sq_sqrt for √2²=2.
+    -- KEY OBSTACLE: integral_add/sub pattern matching is fragile in Lean
+    --   when the integrand has sub-expressions like `a + b - c`.
+    -- DEPENDENCIES: h_eq2 (proved above), h_integrand (proved above),
+    --   hermiteFunction_product_integrable, hermiteFunction_orthonormal
 
 /-- Agmon-type pointwise bound for Hermite functions:
     ‖φ_n(x)‖ ≤ C · (n+1)^{1/2} for all x, n, where C is a universal constant.
