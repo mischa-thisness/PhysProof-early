@@ -80,6 +80,8 @@ supersession:
 	@python3 scripts/scan-references.py 2>&1 | tail -1 | sed 's/^/  /'
 	@echo "  Generating AI narratives (this takes a few minutes)..."
 	@python3 scripts/generate-narratives.py 2>&1 | tail -3 | sed 's/^/  /'
+	@echo "  Generating mathematical papers (this takes a while)..."
+	@python3 scripts/generate-papers.py 2>&1 | tail -3 | sed 's/^/  /'
 	@echo "  Computing universe metrics..."
 	@python3 scripts/compute-universe-metrics.py > /dev/null 2>&1
 	@bash scripts/push-diagrams.sh 2>/dev/null | sed 's/^/  /' || true
@@ -91,7 +93,8 @@ supersession:
 	@echo "╔══════════════════════════════════════════════════════════════╗"
 	@echo "║  SUPER SESSION READY                                       ║"
 	@echo "║  Ran: build, scan, 14 integrity checks, calibration,       ║"
-	@echo "║       guards, references, narratives, universe metrics,    ║"
+	@echo "║       guards, references, narratives, papers,              ║"
+	@echo "║       universe metrics,                                    ║"
 	@echo "║       diagrams, dashboard sync, blueprints                 ║"
 	@echo "╚══════════════════════════════════════════════════════════════╝"
 
@@ -238,6 +241,8 @@ regenerate:
 	@python3 scripts/scan-references.py
 	@echo "Generating AI narratives..."
 	@python3 scripts/generate-narratives.py
+	@echo "Generating mathematical papers..."
+	@python3 scripts/generate-papers.py
 	@echo "Computing universe metrics..."
 	@python3 scripts/compute-universe-metrics.py
 	@bash scripts/push-diagrams.sh 2>/dev/null || true
