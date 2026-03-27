@@ -301,10 +301,10 @@ noncomputable instance : TestablePrediction SgrABekensteinTest where
 /-- The Sgr A* Bekenstein test prediction is consistent: the mass measurement
     [4.02, 4.28] lies within the positive mass range [0, 100]. -/
 theorem sgrABekensteinTest_consistent :
-    TestablePrediction.isConsistent (alpha := SgrABekensteinTest) :=
-  Measurement.consistentWith_Icc _ _ _
-    (by simp [sgrA_mass]; norm_num)
-    (by simp [sgrA_mass]; norm_num)
+    TestablePrediction.isConsistent (alpha := SgrABekensteinTest) := by
+  show sgrA_mass.consistentWith (Set.Icc 0 100)
+  rw [Measurement.consistentWith_Icc_iff]
+  constructor <;> push_cast <;> norm_num [sgrA_mass]
 
 #check SgrABekensteinTest
 #check @TestablePrediction.isConsistent (alpha := SgrABekensteinTest)

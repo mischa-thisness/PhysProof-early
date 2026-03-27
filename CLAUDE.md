@@ -1155,7 +1155,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-27T16:14:25-06:00 -->
+<!-- Last updated: 2026-03-27T17:02:25-06:00 -->
 
 ## Current Project State
 
@@ -1163,14 +1163,18 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 134
-- Done: 421 (genuine proofs)
+- Open: 136
+- Done: 422 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 134
+- Ready: 136
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `inst_CompactSimpleLieGroup` — session 113
+- `liealgebra_simple` — session 113
+- `killingForm_negative_definite` — session 113
+- `center_finite` — session 113
 - `ib_resolvent_left_inverse` — session 110
 - `exp_diff_bound_of_contraction_commute` — session 110
 - `hermiteFunction_deriv_L2_sq` — session 110
@@ -1179,16 +1183,12 @@ Build completed successfully.
 - `adjointFieldMap_exists` — session 110
 - `adjoint.domain_invariant` — session 110
 - `integral_sq_exp_neg_sq` — session 109
-- `yosida_exp_diff_bound_on_domain` — session 109
-- `spectral_gap_implies_exponential_decay` — session 109
-- `freeScalarField_twoPoint` — session 109
-- `exp_diff_quot_norm_le` — session 108
 
 ### Sessions Completed
-       111 sessions
+       113 sessions
 
 ### Next Priority
-1. **Prove `so3_trace_givens12`** — straightforward Givens rotation diagonal computation, ~15 lines
-2. **Prove `so3_pi_rotations_cover_all_traces`** — show every SO(3) element is a product of two π-rotations. Use R_π(u) = 2uu^T - I formula and explicit axis construction.
-3. **Prove `so3_iterate_to_pi_rotation`** — this is the mathematical core. The quaternion product formula gives the angle range, then induction on doublings.
-4. After SO(3) simplicity: prove SU(2) simplicity via double cover, th
+1. **SO(3) simplicity chain** — `so3_iterate_to_pi_rotation`, `so3_pi_rotations_cover_all_traces`, `so3_no_proper_normal_subgroup`. Unblocks the `assert_no_sorry` guard.
+2. **GUT easy targets** — `gutBreakingVEV_traceless`, `gutBreakingVEV_hermitian`, `smKernelGenerator`, `inclSM_PS` are trivial/easy.
+3. **GapCorrectnessComputation bitmap proofs** — 7 trivial sorrys, all native_decide-style.
+4. **Spectral theorem chain** — `pushforward_integralBounded_eq` and downstream (unblocks 4 each).

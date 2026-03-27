@@ -1,12 +1,12 @@
 {
-  "generated": "2026-03-27T16:19:16.175040",
+  "generated": "2026-03-27T17:02:25.220576",
   "stats": {
-    "sorry_definitions": 32,
+    "sorry_definitions": 34,
     "total_downstream_poisoned": 63,
     "critical": 3,
     "high": 1,
     "medium": 18,
-    "low": 10
+    "low": 12
   },
   "chains": [
     {
@@ -75,7 +75,7 @@
     {
       "name": "inclSM",
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 151,
+      "line": 152,
       "kind": "def",
       "direct_users": 6,
       "downstream_poisoned": 6,
@@ -209,7 +209,7 @@
     {
       "name": "fiveBarRep",
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 221,
+      "line": 223,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -221,7 +221,7 @@
     {
       "name": "smKernelGenerator",
       "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
-      "line": 132,
+      "line": 133,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -399,6 +399,26 @@
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
       "line": 178,
       "kind": "def",
+      "direct_users": 0,
+      "downstream_poisoned": 0,
+      "severity": "low",
+      "direct_user_names": []
+    },
+    {
+      "name": "instCompactSimpleSU3",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 83,
+      "kind": "instance",
+      "direct_users": 0,
+      "downstream_poisoned": 0,
+      "severity": "low",
+      "direct_user_names": []
+    },
+    {
+      "name": "instCompactSimpleSU5",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 92,
+      "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,
       "severity": "low",

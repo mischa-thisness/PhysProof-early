@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-27T16:19:15.996745",
+  "generated": "2026-03-27T16:56:30.323675",
   "stats": {
     "total_findings": 27,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 5,
     "weak": 0,
     "low": 0,
-    "files_audited": 118,
+    "files_audited": 119,
     "files_with_findings": 15,
-    "files_clean": 103,
+    "files_clean": 104,
     "integrity_avg": 91
   },
   "findings": [
@@ -130,28 +130,28 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 309,
+      "line": 337,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 311,
+      "line": 339,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 313,
+      "line": 341,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 315,
+      "line": 343,
       "declaration": "grand_unified_bootstrap"
     },
     {
@@ -1396,6 +1396,15 @@
       "id": "spectral_test",
       "label": "Spectral Test",
       "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/TestablePrediction.lean",
+      "id": "testable_prediction",
+      "label": "TestablePrediction Typeclass",
+      "phase": 4,
       "integrity": 100,
       "findings": 0,
       "contagion": 0

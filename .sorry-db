@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-27T16:19:15.561645",
+  "generated": "2026-03-27T17:02:25.086903",
   "stats": {
-    "total": 134,
-    "total_sorry_tokens": 193,
-    "done": 421,
+    "total": 136,
+    "total_sorry_tokens": 201,
+    "done": 422,
     "vacuous": 0,
-    "ready": 134,
+    "ready": 136,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -59,10 +59,10 @@
         "done_tokens": 18
       },
       "8": {
-        "open": 17,
-        "done": 0,
-        "open_tokens": 31,
-        "done_tokens": 0
+        "open": 19,
+        "done": 1,
+        "open_tokens": 39,
+        "done_tokens": 1
       },
       "9": {
         "open": 6,
@@ -14173,7 +14173,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 135,
+      "line": 136,
       "name": "theorem inclSM_SU5_mem",
       "kind": "theorem",
       "decl_name": "inclSM_SU5_mem",
@@ -14210,7 +14210,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 151,
+      "line": 152,
       "name": "def inclSM",
       "kind": "def",
       "decl_name": "inclSM",
@@ -14250,7 +14250,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 179,
+      "line": 181,
       "name": "theorem inclSM_kernel_isZ6",
       "kind": "theorem",
       "decl_name": "inclSM_kernel_isZ6",
@@ -14286,7 +14286,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 193,
+      "line": 195,
       "name": "theorem inclSM_quotient_injective",
       "kind": "theorem",
       "decl_name": "inclSM_quotient_injective",
@@ -14326,7 +14326,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 221,
+      "line": 223,
       "name": "def fiveBarRep",
       "kind": "def",
       "decl_name": "fiveBarRep",
@@ -14334,7 +14334,7 @@
       "difficulty": "unknown",
       "sorry_count": 2,
       "description": "",
-      "strategy": "",
+      "strategy": "star of identity matrix entries: conj(\u03b4_{ij}) = \u03b4_{ij}, then sum reduces",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -14402,7 +14402,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 149,
+      "line": 151,
       "name": "theorem inclSM_PS_kernel_isZ3",
       "kind": "theorem",
       "decl_name": "inclSM_PS_kernel_isZ3",
@@ -14438,7 +14438,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 222,
+      "line": 224,
       "name": "theorem baez_huerta_commutative",
       "kind": "theorem",
       "decl_name": "baez_huerta_commutative",
@@ -14476,13 +14476,13 @@
     },
     {
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 238,
+      "line": 240,
       "name": "theorem applies",
       "kind": "theorem",
       "decl_name": "applies",
-      "status": "open",
+      "status": "done",
       "difficulty": "trivial",
-      "sorry_count": 4,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -14497,7 +14497,7 @@
         "grand_unification"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-27T16:53:46.084832",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -14512,13 +14512,13 @@
     },
     {
       "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
-      "line": 132,
+      "line": 133,
       "name": "def smKernelGenerator",
       "kind": "def",
       "decl_name": "smKernelGenerator",
       "status": "open",
       "difficulty": "easy",
-      "sorry_count": 3,
+      "sorry_count": 2,
       "description": "The generator of the Z\u2086 kernel of the Standard Model.  The element (\u03c9\u00b3 \u00b7 I\u2083, (-1) \u00b7 I\u2082, \u03c9\u207b\u00b9) where \u03c9 = e^{2\u03c0i/6} acts trivially on all SM fermions. Here \u03c9\u00b3 = e^{2\u03c0i/3} generates Z(SU(3)) \u2245 Z\u2083 and (-1)",
       "strategy": "exp(2\u03c0i/3)\u00b3 = 1 so det=1; |exp(2\u03c0i/3)|=1 so unitary",
       "reference": "Baez & Huerta (2010)",
@@ -14549,7 +14549,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
-      "line": 174,
+      "line": 170,
       "name": "theorem smKernel_order",
       "kind": "theorem",
       "decl_name": "smKernel_order",
@@ -14574,6 +14574,46 @@
         "phase9",
         "gut"
       ],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "line": 192,
+      "name": "instance inst_SMKernel.Normal_L192",
+      "kind": "instance",
+      "decl_name": "inst_SMKernel.Normal_L192",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Show smKernelGenerator commutes with all elements (it's in the center",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "compact_simple",
+        "matrix_lie"
+      ],
+      "blocks": [
+        "grand_unification",
+        "gut_anomaly",
+        "gut_coupling",
+        "gut_georgi_glashow",
+        "gut_pati_salam",
+        "gut_spin10",
+        "gut_symmetry_breaking"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -14694,7 +14734,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 205,
+      "line": 209,
       "name": "theorem stabilizer_is_standard_model",
       "kind": "theorem",
       "decl_name": "stabilizer_is_standard_model",
@@ -19768,7 +19808,81 @@
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 111,
+      "line": 83,
+      "name": "instance instCompactSimpleSU3",
+      "kind": "instance",
+      "decl_name": "instCompactSimpleSU3",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 6,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "gut_anomaly",
+        "gut_coupling",
+        "gut_georgi_glashow",
+        "gut_spin10",
+        "gut_symmetry_breaking",
+        "sm_gauge_group",
+        "ym_mass_gap"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 93,
+      "name": "instance instCompactSimpleSU5",
+      "kind": "instance",
+      "decl_name": "instCompactSimpleSU5",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 6,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "gut_anomaly",
+        "gut_coupling",
+        "gut_georgi_glashow",
+        "gut_spin10",
+        "gut_symmetry_breaking",
+        "sm_gauge_group",
+        "ym_mass_gap"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 137,
       "name": "theorem grand_unified_proof_su5",
       "kind": "theorem",
       "decl_name": "grand_unified_proof_su5",
@@ -19807,7 +19921,7 @@
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 171,
+      "line": 197,
       "name": "theorem grand_unified_proof_spin10",
       "kind": "theorem",
       "decl_name": "grand_unified_proof_spin10",
@@ -26411,7 +26525,7 @@
       ],
       "axiom_count": 7,
       "status": "blocked",
-      "sorry_count": 5
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
@@ -28637,7 +28751,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 5
+      "sorry_count": 17
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -29427,6 +29541,32 @@
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/TestablePrediction.lean",
+      "body": "# TestablePrediction: Generic Theory-vs-Experiment Pattern\n\nThis file defines the `TestablePrediction` typeclass that abstracts the common pattern\nfrom BellTest, BekensteinTest, and SpectralTest into a reusable structure.\n\n## Main definitions\n\n- `TestablePrediction`            : typeclass pairing a theoretical bound with a measurement\n- `TestablePrediction.isConsistent` : derived predicate -- measurement interval within bound\n- `TestablePrediction.falsify`    : generic falsification theorem via modus tollens\n\n## Physics context\n\nEvery scientific theory makes predictions about observable quantities. A testable\nprediction encodes two pieces of data:\n1. The **theoretical bound** on the observable (a set of reals)\n2. The **experimental measurement** of that observable (with uncertainty)\n\nConsistency means the measurement's uncertainty interval lies entirely within the\ntheoretical bound. Falsification is the contrapositive: if the measurement violates\nthe bound, the theory is false. This is Popper's falsifiability criterion formalized\nin Lean.\n\n## Design decisions\n\n- D-01: `isConsistent` is a derived def (not a field), using `Measurement.consistentWith`\n- D-02: Minimal fields only -- no `experimentName` or citation (those are in `Measurement`)\n- D-04: Generic `falsify` uses `mt` once, works for all instances\n- D-05: Typeclass defined here; instances in existing test files\n\n## Connection to Yang-Mills\n\nThe mass gap claim will ultimately be a `TestablePrediction` instance: the theoretical\nbound is the mass gap region (0, infinity), and the measurement will come from lattice\nQCD glueball mass simulations. The same `falsify` theorem will apply.",
+      "id": "testable_prediction",
+      "label": "TestablePrediction Typeclass",
+      "phase": 4,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "consistency"
+      ],
+      "desc": "Generic typeclass abstracting theory-vs-experiment validation pattern",
+      "relevance": "Every testable prediction in PhysProof pairs a theoretical bound with an experimental measurement. This typeclass captures the common pattern from BellTest, BekensteinTest, and SpectralTest, enabling a single generic falsify theorem via modus tollens that works for all instances. Eliminates per-experiment falsification boilerplate and establishes a uniform pattern for all future theory-vs-experiment validations.",
+      "diffRationale": "Pure typeclass definition with derived def and one-line mt proof. Zero sorrys expected.",
+      "ref": "Popper, The Logic of Scientific Discovery (1959)",
+      "url": "https://en.wikipedia.org/wiki/Falsifiability",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 450
+  }
 }
