@@ -1967,5 +1967,6 @@ assert_no_sorry adjointDomain_antitone_of_extension
 -- generator_shiftByScalarI/NegI_surjective (Bochner integral), stones_theorem (full bijection)
 assert_no_sorry StronglyContUnitaryGroup.generator_shiftByScalarI_surjective
 assert_no_sorry StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective
+assert_no_sorry exp_diff_quot_norm_le
 end PhysProof
 -- ============================================================

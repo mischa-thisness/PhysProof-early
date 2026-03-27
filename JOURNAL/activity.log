@@ -11905,3 +11905,15 @@ We got this! Let me know how I can help, I'm very here for this.
 [16:26:59] insight | gemini-collab | GEMINI MATH AUDIT VERDICT: 4 claims evaluated. (1) 'Geometry track structurally sterile' — NUANCED. True fields are documented placeholders needing SmoothManifoldWithCorners, not fixable by sorry swap. (2) 'CFC-PVM integration wall' — ACCEPT, real challenge. (3) 'Fock space toxic core' — ACCEPT, known and tracked. (4) 'Pregeometry is blueprinting stage' — ACCEPT, by design. These are Phase 6-8 skeletons.
 [16:27:10] milestone | gemini-collab | CROSS-AI RECONCILIATION COMPLETE. Final scorecard: Gemini claims — 4 ACCEPTED (contagion, PVM wall, Fock toxic, Mathlib paths), 3 PARTIALLY ACCEPTED (vacuous count right but framing wrong, math audit correct but overstated, scripts valid but already handled), 3 REJECTED (994 sorry = debt, YM = lie, True fields fixable by sorry swap). 39 gemini-suggest comments enriched with STATUS verdicts across 35 files. Build clean. 0 code regressions.
 [16:27:58] limits |  | 5h:0/100/0,7d:55/100/408722
+[19:10:08] limits |  | 5h:100/100/0,7d:68/100/398992
+[19:10:54] proved | exp_diff_quot_norm_le | 6 lines — Real.norm_exp_I_mul_ofReal_sub_one_le from Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds. ‖exp(iα)-1‖ = 2|sin(α/2)| ≤ |α|.
+[19:10:56] proved | deSitter_turning_point | 8 lines — algebraic: V(a)=a²-(Λ/3)a⁴, at a=√(3/Λ) use sq_sqrt + field_simp + ring. Quantum cosmology classical turning point.
+[19:10:59] proved | schmidt_decomposition_exists | 166 lines — 3 sorrys eliminated. Key insight: use d=#{nonzero eigenvalues of ρ_E} instead of dim(H_E). Zero-eigenvalue terms vanish since T(vb k)=0. Full bipartite quantum state decomposition.
+[19:11:01] proved | massShellRestriction_nonzero | 96 lines — bump function at (m,0,0,0) via exists_contDiff_tsupport_subset + Fourier CLE on Schwartz space + mass shell IsOpenPosMeasure. Unblocks free field nontriviality.
+[19:11:03] proved | incompressible_implies_effective_random | 126 lines — new EffectiveMLTest structure + omega arithmetic at m=codeBound+c+1. Backward direction of Schnorr-type characterization for effective ML-randomness.
+[19:11:14] insight | SpectralTheorem | ib_resolvent_left_inverse: Session 106 strategy was CIRCULAR — shows ib(rz·tfc(id,n))(x)→R(Tx) but then needs R(Tx)-z·R(x)=x which IS the target. Correct non-circular approach: step decomposition of h(t)=1+z·rz(t). 3 helper lemmas proved, file restructuring needed to finish.
+[19:11:16] discovery | Envariance | tensorToLinearMap_basis_indep is FALSE AS STATED — counterexample documented. Schmidt decomposition proved via different path: reduced density operator eigenvectors, bypassing basis independence entirely.
+[19:11:18] difficulty_revision | SpectralGapUndecidability | finite_lattice_gap_decidable: rated EASY but is actually HARD. Needs ComputablePred requiring Sturm chain for polynomial root isolation. Blocked on RatHermitian.computableEigenvalues. Recalibrated.
+[19:11:22] limits |  | 5h:100/100/0,7d:68/100/398918
+[19:12:36] limits |  | 5h:100/100/0,7d:68/100/398844
+[19:13:50] limits |  | 5h:100/100/0,7d:68/100/398770

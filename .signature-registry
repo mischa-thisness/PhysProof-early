@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-26T16:28:51.915448",
+  "generated": "2026-03-26T19:14:26.588281",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -2726,7 +2726,7 @@
     },
     "generator": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 192,
+      "line": 193,
       "kind": "def",
       "signature": "def generator : UnboundedOperator H where domain",
       "hash": "d3fe8bfd0eaaf5c4"
@@ -3258,7 +3258,7 @@
     },
     "for": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2169,
+      "line": 2221,
       "kind": "theorem",
       "signature": "theorem for general p using `polyFun p` on the FC side and a sorry'd algebraic evaluation on the operator side. The correct general statement (to be filled in when operator powers are available): For all x \u2208 D(T\u207f) where n = natDegree(p), and all y \u2208 H, \u27ea(\u222b p(t) dE(t)) x, y\u27eb = \u27ea\u03a3\u1d62 a\u1d62 T\u2071 x, y\u27eb For now we state and sorry the concrete identity polynomial case, which is the most important one for applications. Reference: Reed & Simon Vol. I, Thm VIII.5(d). -/",
       "hash": "a2c5ce343f1457f0"
@@ -3433,175 +3433,196 @@
     },
     "resolvent_integralBounded_agree": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 946,
+      "line": 959,
       "kind": "theorem",
       "signature": "private theorem resolvent_integralBounded_agree (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E\u2081 E\u2082 : ProjectionValuedMeasure H) (hE\u2081 : (SpectralMeasure.mk E\u2081).Represents T hsa) (hE\u2082 : (SpectralMeasure.mk E\u2082).Represents T hsa) {z : \u2102} (hz : z.im \u2260 0) : \u2200 (x y : H), @inner \u2102 H _ ((E\u2081.integralBounded (resolventFun z) (resolventFun_bdd hz)) x) y = @inner \u2102 H _ ((E\u2082.integralBounded (resolventFun z) (resolventFun_bdd hz)) x) y",
       "hash": "c0ac8f3593da6da8"
     },
     "bounded_integrals_agree_of_represents": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1020,
+      "line": 1033,
       "kind": "theorem",
       "signature": "private theorem bounded_integrals_agree_of_represents (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E\u2081 E\u2082 : ProjectionValuedMeasure H) (hE\u2081 : (SpectralMeasure.mk E\u2081).Represents T hsa) (hE\u2082 : (SpectralMeasure.mk E\u2082).Represents T hsa) (f : \u211d \u2192 \u2102) (hf\u2081 : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (hf\u2082 : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) : \u2200 (x y : H), @inner \u2102 H _ ((E\u2081.integralBounded f hf\u2081) x) y = @inner \u2102 H _ ((E\u2082.integralBounded f hf\u2082) x) y",
       "hash": "b50cd742c38d89ce"
     },
     "scalarMeasure_eq_of_bounded_integrals_agree": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1223,
+      "line": 1236,
       "kind": "theorem",
       "signature": "private theorem scalarMeasure_eq_of_bounded_integrals_agree (E\u2081 E\u2082 : ProjectionValuedMeasure H) (h_agree : \u2200 (f : \u211d \u2192 \u2102) (hf\u2081 : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (hf\u2082 : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (x y : H), @inner \u2102 H _ ((E\u2081.integralBounded f hf\u2081) x) y = @inner \u2102 H _ ((E\u2082.integralBounded f hf\u2082) x) y) : \u2200 (x : H) (S : Set \u211d), @inner \u2102 H _ x ((E\u2081.proj S).toClm x) = @inner \u2102 H _ x ((E\u2082.proj S).toClm x)",
       "hash": "feecfe843e08f155"
     },
     "scalarMeasure_diag_eq_of_represents": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1260,
+      "line": 1273,
       "kind": "theorem",
       "signature": "private theorem scalarMeasure_diag_eq_of_represents (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E\u2081 E\u2082 : ProjectionValuedMeasure H) (hE\u2081 : (SpectralMeasure.mk E\u2081).Represents T hsa) (hE\u2082 : (SpectralMeasure.mk E\u2082).Represents T hsa) : \u2200 (x : H) (S : Set \u211d), @inner \u2102 H _ x ((E\u2081.proj S).toClm x) = @inner \u2102 H _ x ((E\u2082.proj S).toClm x)",
       "hash": "0cb86905ea5bcd80"
     },
     "proj_eq_of_represents": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1284,
+      "line": 1297,
       "kind": "theorem",
       "signature": "private theorem proj_eq_of_represents (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E\u2081 E\u2082 : ProjectionValuedMeasure H) (hE\u2081 : (SpectralMeasure.mk E\u2081).Represents T hsa) (hE\u2082 : (SpectralMeasure.mk E\u2082).Represents T hsa) (S : Set \u211d) : E\u2081.proj S = E\u2082.proj S",
       "hash": "c256fdf91bd8a8ca"
     },
     "extensionality,": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1299,
+      "line": 1312,
       "kind": "structure",
       "signature": "structure extensionality, then applies `proj_eq_of_represents` for the deep measure-theoretic uniqueness step. Reference: Reed & Simon Vol. I, Thm VIII.6 (uniqueness); Schm\u00fcdgen, *Unbounded Self-adjoint Operators*, Thm 5.8 (uniqueness part). -/ private theorem spectralMeasure_unique (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E\u2081 E\u2082 : SpectralMeasure T hsa) (hE\u2081 : E\u2081.Represents T hsa) (hE\u2082 : E\u2082.Represents T hsa) : E\u2081 = E\u2082",
       "hash": "9c3ac0dfd13aed52"
     },
     "spectral_theorem": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1346,
+      "line": 1359,
       "kind": "theorem",
       "signature": "theorem spectral_theorem (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : \u2203! (E : SpectralMeasure T hsa), E.Represents T hsa",
       "hash": "831055ff43e8abbd"
     },
     "borelFunctionalCalculus": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1363,
+      "line": 1376,
       "kind": "def",
       "signature": "def borelFunctionalCalculus (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (f : \u211d \u2192 \u2102) : UnboundedOperator H",
       "hash": "e16b66df48ba8330"
     },
     "tfc": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1379,
+      "line": 1392,
       "kind": "def",
       "signature": "private def tfc (f : \u211d \u2192 \u2102) (n : \u2115) : \u211d \u2192 \u2102 := fun t => if \u2016f t\u2016 \u2264 (n : \u211d) then f t else 0 /",
       "hash": "80e0947daff5c91b"
     },
+    "resolventFun_mul_tfc_bdd": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1405,
+      "kind": "theorem",
+      "signature": "private theorem resolventFun_mul_tfc_bdd {z : \u2102} (hz : z.im \u2260 0) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(resolventFun z * tfc id\u2102 n) t\u2016 \u2264 C",
+      "hash": "a07c4a98fd971f21"
+    },
+    "one_plus_z_resolvent_bdd": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1410,
+      "kind": "theorem",
+      "signature": "private theorem one_plus_z_resolvent_bdd {z : \u2102} (hz : z.im \u2260 0) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016((1 : \u2102) + z * resolventFun z t)\u2016 \u2264 C",
+      "hash": "1ecc4a17a47cc6e8"
+    },
+    "resolventFun_mul_tfc_eq_at_int": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1429,
+      "kind": "theorem",
+      "signature": "private theorem resolventFun_mul_tfc_eq_at_int {z : \u2102} (hz : z.im \u2260 0) (n : \u2115) (k : \u2124) (hk : |k| \u2264 (n : \u2124)) : (resolventFun z * tfc id\u2102 n) (k : \u211d) = 1 + z * resolventFun z (k : \u211d)",
+      "hash": "71d4b6756c97c318"
+    },
     "integralUnbounded_eq_limUnder": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1398,
+      "line": 1450,
       "kind": "theorem",
       "signature": "private theorem integralUnbounded_eq_limUnder (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : (E.integralUnbounded f).domain) : (E.integralUnbounded f).toFun x = limUnder Filter.atTop (fun n => (E.integralBounded (tfc f n) (tfc_bdd f n)) (x : H))",
       "hash": "bd44048448a253e5"
     },
     "ib_indep": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1412,
+      "line": 1464,
       "kind": "theorem",
       "signature": "private theorem ib_indep (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf\u2081 hf\u2082 : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) : E.integralBounded f hf\u2081 = E.integralBounded f hf\u2082",
       "hash": "225ec713116f73b4"
     },
     "ib_fun_indep": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1421,
+      "line": 1473,
       "kind": "theorem",
       "signature": "private theorem ib_fun_indep (E : ProjectionValuedMeasure H) {f\u2081 f\u2082 : \u211d \u2192 \u2102} (hf : f\u2081 = f\u2082) (hf\u2081 : \u2203 C, \u2200 t, \u2016f\u2081 t\u2016 \u2264 C) (hf\u2082 : \u2203 C, \u2200 t, \u2016f\u2082 t\u2016 \u2264 C) : E.integralBounded f\u2081 hf\u2081 = E.integralBounded f\u2082 hf\u2082",
       "hash": "8b181cf788f09621"
     },
     "conj_tfc_mul_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1432,
+      "line": 1484,
       "kind": "theorem",
       "signature": "private theorem conj_tfc_mul_eq (f : \u211d \u2192 \u2102) {m n : \u2115} (hmn : n \u2264 m) : (fun t => starRingEnd \u2102 (tfc f m t)) * tfc f n = (fun t => starRingEnd \u2102 (tfc f n t)) * tfc f n",
       "hash": "e9d4f01879605387"
     },
     "inner_tfc_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1444,
+      "line": 1496,
       "kind": "theorem",
       "signature": "private theorem inner_tfc_eq (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) {m n : \u2115} (hmn : n \u2264 m) (x : H) : @inner \u2102 H _ ((E.integralBounded (tfc f m) (tfc_bdd f m)) x) ((E.integralBounded (tfc f n) (tfc_bdd f n)) x) = @inner \u2102 H _ ((E.integralBounded (tfc f n) (tfc_bdd f n)) x) ((E.integralBounded (tfc f n) (tfc_bdd f n)) x)",
       "hash": "ca121d6dea5cd661"
     },
     "cauchySeq_tfc": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1470,
+      "line": 1522,
       "kind": "theorem",
       "signature": "private theorem cauchySeq_tfc (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : H) (hx : x \u2208 (E.integralUnbounded f).domain) : CauchySeq (fun n => (E.integralBounded (tfc f n) (tfc_bdd f n)) x)",
       "hash": "fa43b0a92da25e47"
     },
     "tendsto_tfc": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1517,
+      "line": 1569,
       "kind": "theorem",
       "signature": "private theorem tendsto_tfc (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : (E.integralUnbounded f).domain) : Filter.Tendsto (fun n => (E.integralBounded (tfc f n) (tfc_bdd f n)) (x : H)) Filter.atTop (nhds ((E.integralUnbounded f).toFun x))",
       "hash": "a72b145fe418fefd"
     },
     "norm_tfc_id\u2102_eq_of_represents": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1541,
+      "line": 1593,
       "kind": "theorem",
       "signature": "private theorem norm_tfc_id\u2102_eq_of_represents (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E\u2081 E\u2082 : ProjectionValuedMeasure H) (hE\u2081 : (SpectralMeasure.mk E\u2081).Represents T hsa) (hE\u2082 : (SpectralMeasure.mk E\u2082).Represents T hsa) (x : H) (hxT : x \u2208 T.domain) (hxE\u2081 : x \u2208 (E\u2081.integralUnbounded id\u2102).domain) (hxE\u2082 : x \u2208 (E\u2082.integralUnbounded id\u2102).domain) : Filter.Tendsto (fun n => \u2016(E\u2081.integralBounded (tfc id\u2102 n) (tfc_bdd id\u2102 n)) x\u2016) Filter.atTop (nhds \u2016(E\u2082.integralUnbounded id\u2102).toFun \u27e8x, hxE\u2082\u27e9\u2016)",
       "hash": "262e2b3ddc133465"
     },
     "prodInd": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1568,
+      "line": 1620,
       "kind": "def",
       "signature": "private def prodInd (f g : \u211d \u2192 \u2102) (n : \u2115) : \u211d \u2192 \u2102 := fun t => if \u2016f t\u2016 \u2264 (n : \u211d) \u2227 \u2016g t\u2016 \u2264 (n : \u211d) then 1 else 0 /",
       "hash": "1b5c9646c8ccfde8"
     },
     "product_tfc_factorization": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1579,
+      "line": 1631,
       "kind": "theorem",
       "signature": "private theorem product_tfc_factorization (f g : \u211d \u2192 \u2102) (n : \u2115) : tfc f n * tfc g n = prodInd f g n * tfc (f * g) (n * n)",
       "hash": "ee6ca7465aa7de37"
     },
     "norm_integralBounded_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1601,
+      "line": 1653,
       "kind": "theorem",
       "signature": "private theorem norm_integralBounded_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_bdd : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (x : H) : \u2016(E.integralBounded f hf_bdd) x\u2016 \u2264 C * \u2016x\u2016",
       "hash": "3c7e05b7db9245eb"
     },
     "stepApprox_prodInd_eventually_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1610,
+      "line": 1662,
       "kind": "theorem",
       "signature": "private theorem stepApprox_prodInd_eventually_eq (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (k : \u2115) (x : H) : \u2203 N : \u2115, \u2200 n \u2265 N, (E.stepApprox (prodInd f g n) k) x = (E.stepApprox (fun _ => (1 : \u2102)) k) x",
       "hash": "3ea16b9427e0f8a9"
     },
     "tendsto_product_tfc": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1644,
+      "line": 1696,
       "kind": "theorem",
       "signature": "private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (x : H) (hx : x \u2208 (E.integralUnbounded (f * g)).domain) : Filter.Tendsto (fun n => (E.integralBounded (tfc f n * tfc g n) (ProjectionValuedMeasure.mul_bdd (tfc_bdd f n) (tfc_bdd g n))) x) Filter.atTop (nhds ((E.integralUnbounded (f * g)).toFun \u27e8x, hx\u27e9))",
       "hash": "494117e5cf4f66cf"
     },
     "functionalCalculus_comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1835,
+      "line": 1887,
       "kind": "theorem",
       "signature": "theorem functionalCalculus_comp (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (f g : \u211d \u2192 \u2102) : \u2200 (x : H) (hxg : x \u2208 (borelFunctionalCalculus T hsa E g).domain) (hgxf : (borelFunctionalCalculus T hsa E g).toFun \u27e8x, hxg\u27e9 \u2208 (borelFunctionalCalculus T hsa E f).domain) (hxfg : x \u2208 (borelFunctionalCalculus T hsa E (f * g)).domain), (borelFunctionalCalculus T hsa E (f * g)).toFun \u27e8x, hxfg\u27e9 = (borelFunctionalCalculus T hsa E f).toFun \u27e8(borelFunctionalCalculus T hsa E g).to",
       "hash": "e8f828e7c10ab604"
     },
     "polyFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2157,
+      "line": 2209,
       "kind": "def",
       "signature": "def polyFun (p : \u211d[X]) : \u211d \u2192 \u2102 := fun t => Polynomial.eval (algebraMap \u211d \u2102 t) (p.map (algebraMap \u211d \u2102)) /",
       "hash": "0d894d3e7469a875"
     },
     "functionalCalculus_polynomial": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2181,
+      "line": 2233,
       "kind": "theorem",
       "signature": "theorem functionalCalculus_polynomial (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (hE : E.Represents T hsa) :",
       "hash": "4494ca4474187580"
@@ -3727,266 +3748,266 @@
     },
     "UnitaryOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 107,
+      "line": 108,
       "kind": "structure",
       "signature": "structure UnitaryOp (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where /",
       "hash": "97afdda7ca76d874"
     },
     "UnitaryOp.ext'": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 121,
+      "line": 122,
       "kind": "theorem",
       "signature": "theorem UnitaryOp.ext' {U V : UnitaryOp H} (h : U.toClm = V.toClm) : U = V := by cases U; cases V; simp only at h; subst h; rfl",
       "hash": "f07964c0eae85d74"
     },
     "one": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 127,
+      "line": 128,
       "kind": "def",
       "signature": "def one : UnitaryOp H where toClm",
       "hash": "8f36d0098e9b835e"
     },
     "comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 133,
+      "line": 134,
       "kind": "def",
       "signature": "def comp (U V : UnitaryOp H) : UnitaryOp H where toClm",
       "hash": "40df904fc5b92a65"
     },
     "norm_apply": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 144,
+      "line": 145,
       "kind": "theorem",
       "signature": "theorem norm_apply (U : UnitaryOp H) (x : H) : \u2016U.toClm x\u2016 = \u2016x\u2016 := by have h",
       "hash": "9804e8cdd71ab56c"
     },
     "injective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 154,
+      "line": 155,
       "kind": "theorem",
       "signature": "theorem injective (U : UnitaryOp H) : Function.Injective U.toClm := by intro x y h have : \u2016x - y\u2016 = 0",
       "hash": "066c18e4b992cece"
     },
     "StronglyContUnitaryGroup": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 170,
+      "line": 171,
       "kind": "structure",
       "signature": "structure StronglyContUnitaryGroup (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where /",
       "hash": "5f37dcd1d5a8c98d"
     },
     "inner_unitaryGroup_neg": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 492,
+      "line": 493,
       "kind": "theorem",
       "signature": "theorem inner_unitaryGroup_neg (G : StronglyContUnitaryGroup H) (t : \u211d) (x y : H) : @inner \u2102 H _ ((G.U t).toClm x) y = @inner \u2102 H _ x ((G.U (-t)).toClm y)",
       "hash": "10c398d49d204759"
     },
     "apply_neg_cancel": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 512,
+      "line": 513,
       "kind": "theorem",
       "signature": "theorem apply_neg_cancel (G : StronglyContUnitaryGroup H) (t : \u211d) (x : H) : (G.U (-t)).toClm ((G.U t).toClm x) = x",
       "hash": "16e820ec5e6d7440"
     },
     "neg_apply_cancel": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 524,
+      "line": 525,
       "kind": "theorem",
       "signature": "theorem neg_apply_cancel (G : StronglyContUnitaryGroup H) (t : \u211d) (x : H) : (G.U t).toClm ((G.U (-t)).toClm x) = x",
       "hash": "1d2da4e99273171e"
     },
     "generator_domain_invariant": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 547,
+      "line": 548,
       "kind": "theorem",
       "signature": "theorem generator_domain_invariant (G : StronglyContUnitaryGroup H) (s : \u211d) (x : H) (hx : x \u2208 G.generator.domain) : (G.U s).toClm x \u2208 G.generator.domain",
       "hash": "804d19a6d97ae68a"
     },
     "generator_commutes_value": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 575,
+      "line": 576,
       "kind": "theorem",
       "signature": "theorem generator_commutes_value (G : StronglyContUnitaryGroup H) (s : \u211d) (x : G.generator.domain) : G.generator.toFun \u27e8(G.U s).toClm \u2191x, G.generator_domain_invariant s \u2191x x.property\u27e9 = (G.U s).toClm (G.generator.toFun x)",
       "hash": "38e552e97057e7e0"
     },
     "expFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 615,
+      "line": 616,
       "kind": "def",
       "signature": "def expFun (t : \u211d) : \u211d \u2192 \u2102 := fun s => Complex.exp (Complex.I * (t : \u2102) * (s : \u2102)) /",
       "hash": "fde5b7fad7d98481"
     },
     "expFun_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 619,
+      "line": 620,
       "kind": "theorem",
       "signature": "theorem expFun_bdd (t : \u211d) : \u2203 (C : \u211d), \u2200 (s : \u211d), \u2016expFun t s\u2016 \u2264 C := \u27e81, fun s => by simp only [expFun, Complex.norm_exp] rw [Complex.mul_re, Complex.mul_re, Complex.I_re, Complex.I_im, Complex.ofReal_re, Complex.ofReal_im, Complex.ofReal_re, Complex.ofReal_im] simp\u27e9 /",
       "hash": "6aa081fdfbd892dc"
     },
     "expFun_mul": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 628,
+      "line": 629,
       "kind": "theorem",
       "signature": "theorem expFun_mul (s t : \u211d) : expFun s * expFun t = expFun (s + t) := by ext u simp only [expFun, Pi.mul_apply, \u2190 Complex.exp_add] congr 1 push_cast ring /",
       "hash": "7e6b960da92d1cf8"
     },
     "expFun_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 636,
+      "line": 637,
       "kind": "theorem",
       "signature": "theorem expFun_zero : expFun (0 : \u211d) = fun _ => 1 := by ext u simp only [expFun, Complex.ofReal_zero, mul_zero, zero_mul, Complex.exp_zero] /",
       "hash": "1db1970711700673"
     },
     "expFun_conj": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 641,
+      "line": 642,
       "kind": "theorem",
       "signature": "theorem expFun_conj (t : \u211d) : starRingEnd \u2102 \u2218 expFun t = expFun (-t) := by funext u change (starRingEnd \u2102) (Complex.exp (Complex.I * (\u2191t : \u2102) * (\u2191u : \u2102))) = Complex.exp (Complex.I * (\u2191(-t) : \u2102) * (\u2191u : \u2102)) rw [\u2190 Complex.exp_conj] congr 1 simp only [map_mul, Complex.conj_I, Complex.conj_ofReal, Complex.ofReal_neg] ring /",
       "hash": "12d5f6b6e715228c"
     },
     "expFun_conj_mul": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 651,
+      "line": 652,
       "kind": "theorem",
       "signature": "theorem expFun_conj_mul (t : \u211d) : (starRingEnd \u2102 \u2218 expFun t) * expFun t = fun _ => 1",
       "hash": "2d1df236a5af57f4"
     },
     "spectralUnitaryOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 667,
+      "line": 668,
       "kind": "def",
       "signature": "def spectralUnitaryOp (E : SpectralMeasure A hsa) (t : \u211d) : H \u2192L[\u2102] H",
       "hash": "93adb9ad6aa5f2c7"
     },
     "spectralUnitaryOp_inner_preserving": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 679,
+      "line": 680,
       "kind": "theorem",
       "signature": "theorem spectralUnitaryOp_inner_preserving (E : SpectralMeasure A hsa) (t : \u211d) (x y : H) : @inner \u2102 H _ (spectralUnitaryOp E t x) (spectralUnitaryOp E t y) = @inner \u2102 H _ x y",
       "hash": "4986f0795916cdac"
     },
     "spectralUnitaryOp_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 710,
+      "line": 711,
       "kind": "theorem",
       "signature": "theorem spectralUnitaryOp_surjective (E : SpectralMeasure A hsa) (t : \u211d) : Function.Surjective (spectralUnitaryOp E t)",
       "hash": "333386891c8ec31f"
     },
     "spectralUnitaryGroup": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 727,
+      "line": 728,
       "kind": "def",
       "signature": "def spectralUnitaryGroup (E : SpectralMeasure A hsa) (t : \u211d) : UnitaryOp H where toClm",
       "hash": "89fb8bf1c70fbf95"
     },
     "spectralUnitaryGroup_map_add": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 741,
+      "line": 742,
       "kind": "theorem",
       "signature": "theorem spectralUnitaryGroup_map_add (E : SpectralMeasure A hsa) (s t : \u211d) : (spectralUnitaryGroup E (s + t)).toClm = ((spectralUnitaryGroup E s).toClm).comp (spectralUnitaryGroup E t).toClm",
       "hash": "56083bea7e528566"
     },
     "spectralUnitaryGroup_map_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 763,
+      "line": 764,
       "kind": "theorem",
       "signature": "theorem spectralUnitaryGroup_map_zero (E : SpectralMeasure A hsa) : spectralUnitaryGroup E 0 = UnitaryOp.one",
       "hash": "a9c4619e7dad32ab"
     },
     "spectralUnitaryGroup_inner_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 792,
+      "line": 793,
       "kind": "theorem",
       "signature": "private theorem spectralUnitaryGroup_inner_continuous (E : SpectralMeasure A hsa) (x y : H) : Continuous (fun t => @inner \u2102 H _ y ((spectralUnitaryGroup E t).toClm x))",
       "hash": "f945b17b1ec67bd4"
     },
     "norm_sq_unitaryOp_sub": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 950,
+      "line": 951,
       "kind": "theorem",
       "signature": "private theorem norm_sq_unitaryOp_sub (E : SpectralMeasure A hsa) (h : \u211d) (x : H) : \u2016(spectralUnitaryGroup E h).toClm x - x\u2016 ^ 2 = 2 * \u2016x\u2016 ^ 2 - 2 * RCLike.re (@inner \u2102 H _ x ((spectralUnitaryGroup E h).toClm x))",
       "hash": "ee59ec6414a6599a"
     },
     "spectralUnitaryGroup_strong_continuity": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 983,
+      "line": 984,
       "kind": "theorem",
       "signature": "theorem spectralUnitaryGroup_strong_continuity (E : SpectralMeasure A hsa) (x : H) : Continuous (fun t => (spectralUnitaryGroup E t).toClm x)",
       "hash": "1f1752bb602448f5"
     },
     "StronglyContUnitaryGroup.generator_isSymmetric": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1087,
+      "line": 1088,
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_isSymmetric (G : StronglyContUnitaryGroup H) : (StronglyContUnitaryGroup.generator G).IsSymmetric",
       "hash": "aa18de609c277772"
     },
     "exp_diff_quot_tendsto": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1148,
+      "line": 1149,
       "kind": "theorem",
       "signature": "private theorem exp_diff_quot_tendsto (\u03b1 : \u211d) : Filter.Tendsto (fun t : \u211d => (Complex.exp (Complex.I * (t : \u2102) * (\u03b1 : \u2102)) - 1) / (Complex.I * (t : \u2102))) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds (\u03b1 : \u2102))",
       "hash": "50e6dec2c4c5282f"
     },
     "exp_diff_quot_norm_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1206,
+      "line": 1207,
       "kind": "theorem",
       "signature": "private theorem exp_diff_quot_norm_le (\u03b1 : \u211d) (t : \u211d) (ht : t \u2260 0) : \u2016(Complex.exp (Complex.I * (t : \u2102) * (\u03b1 : \u2102)) - 1) / (Complex.I * (t : \u2102))\u2016 \u2264 |\u03b1|",
       "hash": "409400663f20142b"
     },
     "spectralGenerator_extends": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1238,
+      "line": 1236,
       "kind": "theorem",
       "signature": "theorem spectralGenerator_extends (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) : G.generator.IsExtensionOf A",
       "hash": "f7071447733d95ad"
     },
     "adjointDomain_antitone_of_extension": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1310,
+      "line": 1308,
       "kind": "theorem",
       "signature": "theorem adjointDomain_antitone_of_extension {S T : UnboundedOperator H} (hext : T.IsExtensionOf S) : (T.adjointDomain : Set H) \u2286 (S.adjointDomain : Set H)",
       "hash": "f90a4ac84d12d224"
     },
     "spectralGenerator_restriction": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1352,
+      "line": 1350,
       "kind": "theorem",
       "signature": "theorem spectralGenerator_restriction (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) : A.IsExtensionOf G.generator",
       "hash": "2584aadd9ed4a9bf"
     },
     "stones_theorem_forward": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1452,
+      "line": 1450,
       "kind": "theorem",
       "signature": "theorem stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint) (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) : \u2203 (G : StronglyContUnitaryGroup H), G.generator.IsExtensionOf A \u2227 A.IsExtensionOf G.generator",
       "hash": "fbc3523893c0189c"
     },
     "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1479,
+      "line": 1477,
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective (G : StronglyContUnitaryGroup H) : Function.Surjective ((G.generator).shiftByScalar (-Complex.I))",
       "hash": "6bf8275528ace274"
     },
     "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1697,
+      "line": 1695,
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective (G : StronglyContUnitaryGroup H) : Function.Surjective ((G.generator).shiftByScalar Complex.I)",
       "hash": "aaff76e027b8ba5f"
     },
     "stones_theorem_reverse": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1809,
+      "line": 1807,
       "kind": "theorem",
       "signature": "theorem stones_theorem_reverse (G : StronglyContUnitaryGroup H) : (StronglyContUnitaryGroup.generator G).IsSelfAdjoint",
       "hash": "00a9ce49285fd4e9"
     },
     "stones_theorem": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1924,
+      "line": 1922,
       "kind": "theorem",
       "signature": "theorem stones_theorem : \u2203 (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H),",
       "hash": "f52cf4ed0bef1352"
@@ -7113,9 +7134,44 @@
       "signature": "theorem martin_lof_random_incompressible (U : UniversalInterpreter) (s : InfSequence) : MLRandom s \u2194 isIncompressible U s",
       "hash": "071920e30407a020"
     },
+    "EffectiveMLTest": {
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 708,
+      "kind": "structure",
+      "signature": "structure EffectiveMLTest (U : UniversalInterpreter) extends MLTest where /",
+      "hash": "d6be6c265cbb4c8f"
+    },
+    "EffectiveMLRandom": {
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 722,
+      "kind": "def",
+      "signature": "noncomputable def EffectiveMLRandom (U : UniversalInterpreter) (s : InfSequence) : Prop",
+      "hash": "8cff811a7dfb66eb"
+    },
+    "MLRandom_implies_EffectiveMLRandom": {
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 728,
+      "kind": "theorem",
+      "signature": "theorem MLRandom_implies_EffectiveMLRandom (U : UniversalInterpreter) (s : InfSequence) (h : MLRandom s) : EffectiveMLRandom U s",
+      "hash": "e8c297468f542164"
+    },
+    "effective_test_failure_gives_K_bound": {
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 737,
+      "kind": "theorem",
+      "signature": "theorem effective_test_failure_gives_K_bound (U : UniversalInterpreter) (T : EffectiveMLTest U) (s : InfSequence) (hfail : \u2200 m, s \u2208 T.toMLTest.level m) : \u2200 m, K_bits U (seqPrefix s m) \u2264 T.codeBound",
+      "hash": "93963c9a8f011b03"
+    },
+    "incompressible_implies_effective_random": {
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 755,
+      "kind": "theorem",
+      "signature": "theorem incompressible_implies_effective_random (U : UniversalInterpreter) (s : InfSequence) (hinc : isIncompressible U s) : EffectiveMLRandom U s",
+      "hash": "60d9f7777851daf5"
+    },
     "spectral_gap_is_compressible": {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 697,
+      "line": 817,
       "kind": "theorem",
       "signature": "theorem spectral_gap_is_compressible (spec : FiniteSpectrum) :",
       "hash": "80f09615fa51feb9"
@@ -7267,9 +7323,30 @@
       "signature": "structure TripartiteEntropy (H_A H_B H_C : Type*) [NormedAddCommGroup H_A] [InnerProductSpace \u2102 H_A] [FiniteDimensional \u2102 H_A] [NormedAddCommGroup H_B] [InnerProductSpace \u2102 H_B] [FiniteDimensional \u2102 H_B] [NormedAddCommGroup H_C] [InnerProductSpace \u2102 H_C] [FiniteDimensional \u2102 H_C] where",
       "hash": "5a832d87b9a33431"
     },
+    "conditionalEntropy": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "line": 835,
+      "kind": "def",
+      "signature": "def conditionalEntropy (S_AB S_B : \u211d) : \u211d := S_AB - S_B /",
+      "hash": "9824cc2bacf349b7"
+    },
+    "strongSubadditivity_iff_conditionalEntropy_mono": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "line": 843,
+      "kind": "theorem",
+      "signature": "theorem strongSubadditivity_iff_conditionalEntropy_mono (t : TripartiteEntropy H_A H_B H_C) : vonNeumannEntropy t.\u03c1_ABC + vonNeumannEntropy t.\u03c1_B \u2264 vonNeumannEntropy t.\u03c1_AB + vonNeumannEntropy t.\u03c1_BC \u2194 conditionalEntropy (vonNeumannEntropy t.\u03c1_ABC) (vonNeumannEntropy t.\u03c1_BC) \u2264 conditionalEntropy (vonNeumannEntropy t.\u03c1_AB) (vonNeumannEntropy t.\u03c1_B)",
+      "hash": "25a57c28b97e97b9"
+    },
+    "subadditivity_from_strongSubadditivity": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "line": 861,
+      "kind": "theorem",
+      "signature": "theorem subadditivity_from_strongSubadditivity (t : TripartiteEntropy H_A H_B H_C) (hSSA : vonNeumannEntropy t.\u03c1_ABC + vonNeumannEntropy t.\u03c1_B \u2264 vonNeumannEntropy t.\u03c1_AB + vonNeumannEntropy t.\u03c1_BC) : vonNeumannEntropy t.\u03c1_ABC \u2264 vonNeumannEntropy t.\u03c1_AB + vonNeumannEntropy t.\u03c1_BC - vonNeumannEntropy t.\u03c1_B",
+      "hash": "77e56ed06e847840"
+    },
     "strongSubadditivity": {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 831,
+      "line": 901,
       "kind": "theorem",
       "signature": "theorem strongSubadditivity (t : TripartiteEntropy H_A H_B H_C) : vonNeumannEntropy t.\u03c1_ABC + vonNeumannEntropy t.\u03c1_B \u2264 vonNeumannEntropy t.\u03c1_AB + vonNeumannEntropy t.\u03c1_BC",
       "hash": "df672372d32fe3ec"
@@ -7395,182 +7472,182 @@
     },
     "tensorToLinearMap": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 198,
+      "line": 199,
       "kind": "def",
       "signature": "noncomputable def tensorToLinearMap (bE : OrthonormalBasis (Fin (Module.finrank \u2102 H_E)) \u2102 H_E) (bS : OrthonormalBasis (Fin (Module.finrank \u2102 H_S)) \u2102 H_S) (\u03a8 : H_S \u2297[\u2102] H_E) : H_E \u2192\u2097[\u2102] H_S",
       "hash": "4e31c913ffcd82d8"
     },
     "tensorToLinearMap_basis_apply": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 209,
+      "line": 210,
       "kind": "theorem",
       "signature": "theorem tensorToLinearMap_basis_apply (bE : OrthonormalBasis (Fin (Module.finrank \u2102 H_E)) \u2102 H_E) (bS : OrthonormalBasis (Fin (Module.finrank \u2102 H_S)) \u2102 H_S) (\u03a8 : H_S \u2297[\u2102] H_E) (k : Fin (Module.finrank \u2102 H_E)) : tensorToLinearMap bE bS \u03a8 (bE k) = \u2211 i, (bS.tensorProduct bE).repr \u03a8 (i, k) \u2022 bS i",
       "hash": "a3b8e4eadc6c9464"
     },
     "tensorToLinearMap_reconstruction": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 223,
+      "line": 224,
       "kind": "theorem",
       "signature": "theorem tensorToLinearMap_reconstruction (bE : OrthonormalBasis (Fin (Module.finrank \u2102 H_E)) \u2102 H_E) (bS : OrthonormalBasis (Fin (Module.finrank \u2102 H_S)) \u2102 H_S) (\u03a8 : H_S \u2297[\u2102] H_E) : \u03a8 = \u2211 k, (tensorToLinearMap bE bS \u03a8 (bE k)) \u2297\u209c[\u2102] (bE k)",
       "hash": "8cdbf913a6b587d8"
     },
     "eigenvalues_gram_nonneg": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 240,
+      "line": 241,
       "kind": "theorem",
       "signature": "theorem eigenvalues_gram_nonneg (T : H_E \u2192\u2097[\u2102] H_S) (i : Fin (Module.finrank \u2102 H_E)) : 0 \u2264 (LinearMap.isSymmetric_adjoint_comp_self T).eigenvalues rfl i",
       "hash": "84f44f30068d579b"
     },
     "inner_gram_eigenvectors": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 270,
+      "line": 271,
       "kind": "theorem",
       "signature": "theorem inner_gram_eigenvectors (T : H_E \u2192\u2097[\u2102] H_S) (hS : (LinearMap.adjoint T \u2218\u2097 T).IsSymmetric) (j k : Fin (Module.finrank \u2102 H_E)) : @inner \u2102 _ _ (T (hS.eigenvectorBasis rfl j)) (T (hS.eigenvectorBasis rfl k)) = (hS.eigenvalues rfl k : \u2102) * if j = k then 1 else 0",
       "hash": "0130592e1768e729"
     },
     "reconstruction_with_eigenbasis": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 293,
+      "line": 294,
       "kind": "theorem",
       "signature": "theorem reconstruction_with_eigenbasis (bE : OrthonormalBasis (Fin (Module.finrank \u2102 H_E)) \u2102 H_E) (bS : OrthonormalBasis (Fin (Module.finrank \u2102 H_S)) \u2102 H_S) (\u03a8 : H_S \u2297[\u2102] H_E) : \u03a8 = \u2211 k, (tensorToLinearMap bE bS \u03a8 (bE k)) \u2297\u209c[\u2102] (bE k)",
       "hash": "4cbdf1538e3120f5"
     },
     "norm_sq_tensor_sum": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 304,
+      "line": 305,
       "kind": "theorem",
       "signature": "private theorem norm_sq_tensor_sum {n : \u2115} (\u03c6 : Fin n \u2192 H_S) (bE : OrthonormalBasis (Fin n) \u2102 H_E) : \u2016\u2211 k, \u03c6 k \u2297\u209c[\u2102] (bE k)\u2016 ^ 2 = \u2211 k, \u2016\u03c6 k\u2016 ^ 2",
       "hash": "ea2883909c32e154"
     },
     "gram_eigenvalue_sum_eq_norm_sq": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 326,
+      "line": 327,
       "kind": "theorem",
       "signature": "theorem gram_eigenvalue_sum_eq_norm_sq (bS : OrthonormalBasis (Fin (Module.finrank \u2102 H_S)) \u2102 H_S) (bE : OrthonormalBasis (Fin (Module.finrank \u2102 H_E)) \u2102 H_E) (\u03a8 : H_S \u2297[\u2102] H_E) : let T",
       "hash": "8184dbcc75c2d1ca"
     },
     "normalized_T_images_orthonormal": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 349,
+      "line": 350,
       "kind": "theorem",
       "signature": "theorem normalized_T_images_orthonormal (T : H_E \u2192\u2097[\u2102] H_S) (hSym : (LinearMap.adjoint T \u2218\u2097 T).IsSymmetric) (j k : Fin (Module.finrank \u2102 H_E)) (hj : hSym.eigenvalues rfl j \u2260 0) (hk : hSym.eigenvalues rfl k \u2260 0) : @inner \u2102 _ _ (((Real.sqrt (hSym.eigenvalues rfl j))\u207b\u00b9 : \u2102) \u2022 T (hSym.eigenvectorBasis rfl j)) (((Real.sqrt (hSym.eigenvalues rfl k))\u207b\u00b9 : \u2102) \u2022 T (hSym.eigenvectorBasis rfl k)) = if j = k then (1 : \u2102) else 0",
       "hash": "5c93fbfcf91b078c"
     },
     "pureStateProjector": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 398,
+      "line": 399,
       "kind": "def",
       "signature": "noncomputable def pureStateProjector (\u03a8 : H_S \u2297[\u2102] H_E) : (H_S \u2297[\u2102] H_E) \u2192\u2097[\u2102] (H_S \u2297[\u2102] H_E)",
       "hash": "5a64fb733f4cf4ac"
     },
     "reducedDensityE": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 405,
+      "line": 406,
       "kind": "def",
       "signature": "noncomputable def reducedDensityE (\u03a8 : H_S \u2297[\u2102] H_E) : H_E \u2192\u2097[\u2102] H_E := partialTraceLeft (pureStateProjector \u03a8) /",
       "hash": "1fce4fb34ab1cda6"
     },
     "gram_eq_reducedDensity": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 421,
+      "line": 422,
       "kind": "theorem",
       "signature": "theorem gram_eq_reducedDensity (bE : OrthonormalBasis (Fin (Module.finrank \u2102 H_E)) \u2102 H_E) (\u03a8 : H_S \u2297[\u2102] H_E) (j k : Fin (Module.finrank \u2102 H_E)) : let bS",
       "hash": "6e0041bf86430ffb"
     },
     "reducedDensityE_isSymmetric": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 473,
+      "line": 474,
       "kind": "theorem",
       "signature": "theorem reducedDensityE_isSymmetric (\u03a8 : H_S \u2297[\u2102] H_E) : (reducedDensityE \u03a8).IsSymmetric",
       "hash": "6313ddea4a68ba60"
     },
     "tensorToLinearMap_basis_indep": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 532,
+      "line": 534,
       "kind": "theorem",
       "signature": "theorem tensorToLinearMap_basis_indep (bE1 bE2 : OrthonormalBasis (Fin (Module.finrank \u2102 H_E)) \u2102 H_E) (bS : OrthonormalBasis (Fin (Module.finrank \u2102 H_S)) \u2102 H_S) (\u03a8 : H_S \u2297[\u2102] H_E) : tensorToLinearMap bE1 bS \u03a8 = tensorToLinearMap bE2 bS \u03a8",
       "hash": "323c9f8a70b565d6"
     },
     "rhoE_eigenvalue_nonneg": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 548,
+      "line": 550,
       "kind": "theorem",
       "signature": "private theorem rhoE_eigenvalue_nonneg (\u03a8 : H_S \u2297[\u2102] H_E) (k : Fin (Module.finrank \u2102 H_E)) : 0 \u2264 (reducedDensityE_isSymmetric \u03a8).eigenvalues rfl k",
       "hash": "d67e9b1f87ce4391"
     },
     "rhoE_eigenvalue_eq_norm_sq": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 565,
+      "line": 567,
       "kind": "theorem",
       "signature": "private theorem rhoE_eigenvalue_eq_norm_sq (\u03a8 : H_S \u2297[\u2102] H_E) (k : Fin (Module.finrank \u2102 H_E)) : let hSym",
       "hash": "7d2ee84ffbbac85e"
     },
     "T_image_zero_of_eigenvalue_zero": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 583,
+      "line": 585,
       "kind": "theorem",
       "signature": "private theorem T_image_zero_of_eigenvalue_zero (\u03a8 : H_S \u2297[\u2102] H_E) (k : Fin (Module.finrank \u2102 H_E)) (hk : (reducedDensityE_isSymmetric \u03a8).eigenvalues rfl k = 0) : let hSym",
       "hash": "a23822044c636a26"
     },
     "rhoE_T_image_inner": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 598,
+      "line": 600,
       "kind": "theorem",
       "signature": "private theorem rhoE_T_image_inner (\u03a8 : H_S \u2297[\u2102] H_E) (j k : Fin (Module.finrank \u2102 H_E)) : let hSym",
       "hash": "023cd4cb73995bb5"
     },
     "rhoE_eigenvalue_sum_eq_norm_sq": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 616,
+      "line": 618,
       "kind": "theorem",
       "signature": "private theorem rhoE_eigenvalue_sum_eq_norm_sq (\u03a8 : H_S \u2297[\u2102] H_E) : let hSym",
       "hash": "357b020fa4925519"
     },
     "schmidt_decomposition_exists": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 640,
+      "line": 642,
       "kind": "theorem",
       "signature": "theorem schmidt_decomposition_exists (\u03a8 : H_S \u2297[\u2102] H_E) (h\u03a8 : \u2016\u03a8\u2016 = 1) : \u2203 (d : \u2115) (sd : SchmidtDecomposition d H_S H_E), sd.toState = \u03a8",
       "hash": "f88dd64e5d3e2d4c"
     },
     "perm_invariant_is_constant": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 700,
+      "line": 825,
       "kind": "theorem",
       "signature": "theorem perm_invariant_is_constant {d : \u2115} (f : Fin d \u2192 \u211d) (hinv : \u2200 \u03c3 : Equiv.Perm (Fin d), \u2200 i, f (\u03c3 i) = f i) : \u2200 i j : Fin d, f i = f j",
       "hash": "d97a343d31af01b7"
     },
     "envariance_equal_coefficients": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 725,
+      "line": 850,
       "kind": "theorem",
       "signature": "theorem envariance_equal_coefficients {d : \u2115} (hd : 0 < d) (sd : SchmidtDecomposition d H_S H_E) (h_coeff_inv : \u2200 \u03c3 : Equiv.Perm (Fin d), \u2200 i, sd.coefficients (\u03c3 i) = sd.coefficients i) : \u2200 i j : Fin d, sd.coefficients i = sd.coefficients j",
       "hash": "d4d2af023a6626f9"
     },
     "EnvarianceAxiom": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 742,
+      "line": 867,
       "kind": "def",
       "signature": "def EnvarianceAxiom (d : \u2115) (prob : Fin d \u2192 \u211d) (sd : SchmidtDecomposition d H_S H_E) : Prop",
       "hash": "f96ce19365e8270e"
     },
     "born_rule_equal_coefficients": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 761,
+      "line": 886,
       "kind": "theorem",
       "signature": "theorem born_rule_equal_coefficients {d : \u2115} (hd : 0 < d) (sd : SchmidtDecomposition d H_S H_E) (prob : Fin d \u2192 \u211d) (hprob_nonneg : \u2200 i, 0 \u2264 prob i) (hprob_sum : \u2211 i, prob i = 1) (henv_axiom : EnvarianceAxiom d prob sd) (heq : \u2200 i j : Fin d, sd.coefficients i = sd.coefficients j) : \u2200 i, prob i = 1 / d",
       "hash": "f0720f7199ec67b1"
     },
     "born_rule_from_envariance": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 808,
+      "line": 933,
       "kind": "theorem",
       "signature": "theorem born_rule_from_envariance {d : \u2115} (hd : 0 < d) (sd : SchmidtDecomposition d H_S H_E) (prob : Fin d \u2192 \u211d) (hprob_nonneg : \u2200 i, 0 \u2264 prob i) (hprob_sum : \u2211 i, prob i = 1) (henv_axiom : EnvarianceAxiom d prob sd) :",
       "hash": "f1e20c4c77a4e96a"
     },
     "quantum_darwinism_implies_born_rule": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 870,
+      "line": 995,
       "kind": "theorem",
       "signature": "theorem quantum_darwinism_implies_born_rule {d : \u2115} (hd : 0 < d) (model : PureDecoherenceModel d H_S H_E) (sd : SchmidtDecomposition d H_S H_E) (hsd : \u2200 i, sd.coefficients i = \u2016model.amplitudes i\u2016) (prob : Fin d \u2192 \u211d) (hprob_nonneg : \u2200 i, 0 \u2264 prob i) (hprob_sum : \u2211 i, prob i = 1) (henv_axiom : EnvarianceAxiom d prob sd) :",
       "hash": "b61b5dde06824f7e"
@@ -11770,273 +11847,294 @@
     },
     "massShell": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 161,
+      "line": 164,
       "kind": "def",
       "signature": "noncomputable def massShell (_m : \u211d) (_hm : 0 < _m) : Set (EuclideanSpace \u211d (Fin 3)) := Set.univ",
       "hash": "204c1c48d4f2f022"
     },
     "onShellEnergy": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 165,
+      "line": 168,
       "kind": "def",
       "signature": "noncomputable def onShellEnergy (m : \u211d) (_hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : \u211d",
       "hash": "3dfbba93d431b163"
     },
     "onShellEnergy_pos": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 169,
+      "line": 172,
       "kind": "theorem",
       "signature": "theorem onShellEnergy_pos (m : \u211d) (hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : 0 < onShellEnergy m hm p",
       "hash": "51b753e008fa7743"
     },
     "onShellEnergy_contDiff": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 178,
+      "line": 181,
       "kind": "theorem",
       "signature": "theorem onShellEnergy_contDiff (m : \u211d) (hm : 0 < m) : ContDiff \u211d \u22a4 (onShellEnergy m hm)",
       "hash": "ba66c968f5efee37"
     },
     "onShellEnergy_sq": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 185,
+      "line": 188,
       "kind": "theorem",
       "signature": "theorem onShellEnergy_sq (m : \u211d) (hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : onShellEnergy m hm p ^ 2 = \u2016p\u2016 ^ 2 + m ^ 2",
       "hash": "6ec0bf462205d0f7"
     },
     "onShellEnergy_ge_mass": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 194,
+      "line": 197,
       "kind": "theorem",
       "signature": "theorem onShellEnergy_ge_mass (m : \u211d) (hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : m \u2264 onShellEnergy m hm p",
       "hash": "86284fa343102409"
     },
     "onShellEnergy_zero": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 202,
+      "line": 205,
       "kind": "theorem",
       "signature": "theorem onShellEnergy_zero (m : \u211d) (hm : 0 < m) : onShellEnergy m hm 0 = m",
       "hash": "53494d969f7a5cef"
     },
     "onShellEnergy_eq_mass_iff": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 211,
+      "line": 214,
       "kind": "theorem",
       "signature": "theorem onShellEnergy_eq_mass_iff (m : \u211d) (hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : onShellEnergy m hm p = m \u2194 p = 0",
       "hash": "e46062f30f00a71b"
     },
     "multiParticle_energy_bound": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 235,
+      "line": 238,
       "kind": "theorem",
       "signature": "theorem multiParticle_energy_bound (m : \u211d) (hm : 0 < m) (n : \u2115) (momenta : Fin n \u2192 EuclideanSpace \u211d (Fin 3)) : (n : \u211d) * m \u2264 \u2211 i, onShellEnergy m hm (momenta i)",
       "hash": "15375e73991ec95d"
     },
     "massShellDensity_pos": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 245,
+      "line": 248,
       "kind": "theorem",
       "signature": "theorem massShellDensity_pos (m : \u211d) (hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : 0 < 1 / (2 * onShellEnergy m hm p)",
       "hash": "75a91ea9d93ab7ab"
     },
     "massShellMeasure": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 253,
+      "line": 256,
       "kind": "def",
       "signature": "noncomputable def massShellMeasure (m : \u211d) (hm : 0 < m) : MeasureTheory.Measure (EuclideanSpace \u211d (Fin 3))",
       "hash": "149fc8533fa36360"
     },
     "massShellDensity_le": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 259,
+      "line": 262,
       "kind": "theorem",
       "signature": "theorem massShellDensity_le (m : \u211d) (hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : (1 / (2 * onShellEnergy m hm p)) \u2264 1 / (2 * m)",
       "hash": "2aecbbf676f89549"
     },
     "massShellMeasure_sigmaFinite": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 270,
+      "line": 273,
       "kind": "instance",
       "signature": "noncomputable instance massShellMeasure_sigmaFinite (m : \u211d) (hm : 0 < m) : MeasureTheory.SigmaFinite (massShellMeasure m hm)",
       "hash": "d0c2bfb242d4f8e8"
     },
     "massShellMeasure_le_smul_volume": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 277,
+      "line": 280,
       "kind": "theorem",
       "signature": "theorem massShellMeasure_le_smul_volume (m : \u211d) (hm : 0 < m) : massShellMeasure m hm \u2264 ENNReal.ofReal (1 / (2 * m)) \u2022 MeasureTheory.volume",
       "hash": "34aca170dbef9022"
     },
     "massShellMeasure_hasTemperateGrowth": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 288,
+      "line": 291,
       "kind": "instance",
       "signature": "noncomputable instance massShellMeasure_hasTemperateGrowth (m : \u211d) (hm : 0 < m) : (massShellMeasure m hm).HasTemperateGrowth",
       "hash": "358947051bee4943"
     },
+    "massShellMeasure_isOpenPosMeasure": {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 302,
+      "kind": "instance",
+      "signature": "noncomputable instance massShellMeasure_isOpenPosMeasure (m : \u211d) (hm : 0 < m) : (massShellMeasure m hm).IsOpenPosMeasure",
+      "hash": "d8fb95aaca984382"
+    },
     "massShellEmbed": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 300,
+      "line": 323,
       "kind": "def",
       "signature": "noncomputable def massShellEmbed (m : \u211d) (hm : 0 < m) : EuclideanSpace \u211d (Fin 3) \u2192 EuclideanSpace \u211d (Fin 4)",
       "hash": "c7cbbca17fd6b8cb"
     },
     "massShellEmbed_continuous": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 309,
+      "line": 332,
       "kind": "theorem",
       "signature": "theorem massShellEmbed_continuous (m : \u211d) (hm : 0 < m) : Continuous (massShellEmbed m hm)",
       "hash": "09db555db6e10855"
     },
     "massShellEmbed_contDiff": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 324,
+      "line": 347,
       "kind": "theorem",
       "signature": "theorem massShellEmbed_contDiff (m : \u211d) (hm : 0 < m) : ContDiff \u211d \u22a4 (massShellEmbed m hm)",
       "hash": "9c137aa2a8d2d7f1"
     },
     "toComplexSchwartz": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 340,
+      "line": 363,
       "kind": "def",
       "signature": "noncomputable def toComplexSchwartz (f : SchwartzSpace4) : SchwartzMap (EuclideanSpace \u211d (Fin 4)) \u2102 where toFun",
       "hash": "84050ff14d854dd5"
     },
     "massShellRestrictionFn": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 361,
+      "line": 384,
       "kind": "def",
       "signature": "noncomputable def massShellRestrictionFn (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : EuclideanSpace \u211d (Fin 3) \u2192 \u2102",
       "hash": "ac934f6eae3aa433"
     },
     "massShellRestrictionFn_continuous": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 367,
+      "line": 390,
       "kind": "theorem",
       "signature": "theorem massShellRestrictionFn_continuous (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : Continuous (massShellRestrictionFn m hm f)",
       "hash": "7308f152df7f1001"
     },
     "massShellEmbed_norm_le": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 374,
+      "line": 397,
       "kind": "theorem",
       "signature": "theorem massShellEmbed_norm_le (m : \u211d) (hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : \u2016massShellEmbed m hm p\u2016 \u2264 m + 2 * \u2016p\u2016",
       "hash": "d85d1f9f7fbe45fd"
     },
     "massShellEmbed_norm_ge": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 398,
+      "line": 421,
       "kind": "theorem",
       "signature": "theorem massShellEmbed_norm_ge (m : \u211d) (hm : 0 < m) (p : EuclideanSpace \u211d (Fin 3)) : \u2016p\u2016 \u2264 \u2016massShellEmbed m hm p\u2016",
       "hash": "141f0b459d7187c5"
     },
     "onShellEnergy_hasTemperateGrowth": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 415,
+      "line": 438,
       "kind": "theorem",
       "signature": "theorem onShellEnergy_hasTemperateGrowth (m : \u211d) (hm : 0 < m) : Function.HasTemperateGrowth (onShellEnergy m hm)",
       "hash": "2f07c7f73a41f9f5"
     },
     "massShellEmbed_hasTemperateGrowth": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 452,
+      "line": 475,
       "kind": "theorem",
       "signature": "theorem massShellEmbed_hasTemperateGrowth (m : \u211d) (hm : 0 < m) : Function.HasTemperateGrowth (massShellEmbed m hm)",
       "hash": "b9e46cd4384ee415"
     },
     "massShellEmbed_polynomialBound": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 491,
+      "line": 514,
       "kind": "theorem",
       "signature": "theorem massShellEmbed_polynomialBound (m : \u211d) (hm : 0 < m) : \u2203 (k : \u2115) (C : \u211d), \u2200 p, \u2016p\u2016 \u2264 C * (1 + \u2016massShellEmbed m hm p\u2016) ^ k",
       "hash": "77e4547c55612040"
     },
     "massShellRestrictionSchwartz": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 506,
+      "line": 529,
       "kind": "def",
       "signature": "noncomputable def massShellRestrictionSchwartz (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : SchwartzMap (EuclideanSpace \u211d (Fin 3)) \u2102",
       "hash": "25228ece5c4675c9"
     },
     "massShellRestrictionSchwartz_eq": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 514,
+      "line": 537,
       "kind": "theorem",
       "signature": "theorem massShellRestrictionSchwartz_eq (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) (p : EuclideanSpace \u211d (Fin 3)) : massShellRestrictionSchwartz m hm f p = massShellRestrictionFn m hm f p",
       "hash": "286dfaef09d783bf"
     },
     "OneParticleSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 525,
+      "line": 548,
       "kind": "def",
       "signature": "noncomputable def OneParticleSpace (_m : \u211d) (_hm : 0 < _m) : Type := MeasureTheory.Lp \u2102 2 (massShellMeasure _m _hm)",
       "hash": "6c4e19ac02aefc19"
     },
     "ScalarFockSpace": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 558,
+      "line": 581,
       "kind": "def",
       "signature": "noncomputable def ScalarFockSpace (m : \u211d) (hm : 0 < m) : Type := BoseFockSpace (OneParticleSpace m hm)",
       "hash": "43abc4c024fddebe"
     },
     "massShellRestrictionFn_memLp": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 585,
+      "line": 608,
       "kind": "theorem",
       "signature": "theorem massShellRestrictionFn_memLp (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : MeasureTheory.MemLp (massShellRestrictionFn m hm f) 2 (massShellMeasure m hm)",
       "hash": "457e467cb6688ca7"
     },
     "massShellRestriction": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 604,
+      "line": 627,
       "kind": "def",
       "signature": "noncomputable def massShellRestriction (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : OneParticleSpace m hm",
       "hash": "7154f859bba092e6"
     },
     "segalFieldFn": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 636,
+      "line": 659,
       "kind": "def",
       "signature": "noncomputable def segalFieldFn (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : ScalarFockSpace m hm \u2192 ScalarFockSpace m hm",
       "hash": "cb75e78351a49b8d"
     },
     "freeScalarField": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 647,
+      "line": 670,
       "kind": "def",
       "signature": "noncomputable def freeScalarField (m : \u211d) (hm : 0 < m) : WightmanTheory Unit (ScalarFockSpace m hm) where separable",
       "hash": "14b680d10f5646c6"
     },
+    "exists_schwartz_ne_zero_at": {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 810,
+      "kind": "lemma",
+      "signature": "private lemma exists_schwartz_ne_zero_at (x\u2080 : EuclideanSpace \u211d (Fin 4)) : \u2203 h : SchwartzMap (EuclideanSpace \u211d (Fin 4)) \u2102, h x\u2080 \u2260 0",
+      "hash": "12ed37b26fb0a8d2"
+    },
+    "massShellRestriction_ne_zero_of_fn_ne_zero": {
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 822,
+      "kind": "lemma",
+      "signature": "private lemma massShellRestriction_ne_zero_of_fn_ne_zero (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) (p\u2080 : EuclideanSpace \u211d (Fin 3)) (hp\u2080 : massShellRestrictionFn m hm f p\u2080 \u2260 0) : massShellRestriction m hm f \u2260 0",
+      "hash": "f1b6b5ea7acbd2e8"
+    },
     "massShellRestriction_nonzero": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 793,
+      "line": 846,
       "kind": "theorem",
       "signature": "theorem massShellRestriction_nonzero (m : \u211d) (hm : 0 < m) : \u2203 f : SchwartzSpace4, massShellRestriction m hm f \u2260 0",
       "hash": "26ea0bd66425eac6"
     },
     "segalFieldFn_vacuum": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 811,
+      "line": 887,
       "kind": "theorem",
       "signature": "theorem segalFieldFn_vacuum (m : \u211d) (hm : 0 < m) (f : SchwartzSpace4) : segalFieldFn m hm f (BoseFockSpace.vacuum (OneParticleSpace m hm)) = BoseFockSpace.creation (OneParticleSpace m hm) (star (massShellRestriction m hm f)) (BoseFockSpace.vacuum (OneParticleSpace m hm))",
       "hash": "7851ad0741118513"
     },
     "freeScalarField_isWightman": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 836,
+      "line": 912,
       "kind": "theorem",
       "signature": "theorem freeScalarField_isWightman (m : \u211d) (hm : 0 < m) : (freeScalarField m hm).isNontrivial",
       "hash": "1ffc818e33e7375d"
     },
     "freeScalarField_massGap": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 966,
+      "line": 1042,
       "kind": "theorem",
       "signature": "theorem freeScalarField_massGap (m : \u211d) (hm : 0 < m) : (freeScalarField m hm).hasMassGap m",
       "hash": "c7e97468f35936f8"
     },
     "freeScalarField_twoPoint": {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1002,
+      "line": 1078,
       "kind": "theorem",
       "signature": "theorem freeScalarField_twoPoint (m : \u211d) (hm : 0 < m) (f g : SchwartzSpace4) : smearedWightmanFunction (freeScalarField m hm) [((), f), ((), g)] = @inner \u2102 (OneParticleSpace m hm) _ (massShellRestriction m hm f) (massShellRestriction m hm g)",
       "hash": "faa671a8c6b05dff"

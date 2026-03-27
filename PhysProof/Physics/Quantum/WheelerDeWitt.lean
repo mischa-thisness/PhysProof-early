@@ -18,6 +18,7 @@ links:
 -/
 import PhysProof.Linter
 import PhysProof.Physics.Quantum.SchrodingerEquation
+import Mathlib.Util.AssertNoSorry
 /-!
 # The Wheeler-DeWitt Equation: Quantum Cosmology
 
@@ -205,3 +206,10 @@ theorem deSitter_turning_point (Λ : ℝ) (hΛ : 0 < Λ) :
   ring
 
 end PhysProof.WheelerDeWitt
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.WheelerDeWitt
+assert_no_sorry deSitter_turning_point
+end PhysProof.WheelerDeWitt
+-- ============================================================

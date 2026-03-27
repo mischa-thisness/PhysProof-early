@@ -1116,7 +1116,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-26T16:28:52-06:00 -->
+<!-- Last updated: 2026-03-26T19:14:27-06:00 -->
 
 ## Current Project State
 
@@ -1124,14 +1124,18 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 114
-- Done: 410 (genuine proofs)
+- Open: 110
+- Done: 413 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 114
+- Ready: 110
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `exp_diff_quot_norm_le` — session 108
+- `deSitter_turning_point` — session 108
+- `schmidt_decomposition_exists` — session 108
+- `massShellRestriction_nonzero` — session 108
 - `OS_contraction_iteration` — session 106
 - `summable_sqrt_rpow_div_sqrt_factorial` — session 106
 - `yosida_exp_cauchy` — session 106
@@ -1140,17 +1144,13 @@ Build completed successfully.
 - `redundancy_scales_linearly` — session 105
 - `yosida_exp_contraction` — session 105
 - `yosida_approx_identity` — session 104
-- `yosida_approx_converges_on_domain` — session 104
-- `transferMatrix_largestEigenvalue` — session 104
-- `transferMatrix_secondEigenvalue` — session 104
-- `yosidaApprox_on_domain` — session 103
 
 ### Sessions Completed
-       107 sessions
+       108 sessions
 
 ### Next Priority
-1. **GaussianMeasure.charFunction upgrade**: Replace True with actual characteristic function formula — the one concrete True→real-type fix that's feasible now.
-2. **`ib_resolvent_left_inverse`** (SpectralTheorem): ~100 lines mechanical, unblocks PVM bridge.
-3. **Fix `hille_yosida` iff statement**: Add ‖R(r)‖≤1/r to RHS.
-4. **FockSpace BosonNParticleSpace concrete construction**: Resolve the toxic core. Use `(⨂[ℂ]^n H₁) ⧸ symmetrization` as concrete type.
-5. **CompactSimple.lean**: Use Gemini-va
+1. **`ib_resolvent_left_inverse`** (SpectralTheorem): File restructuring needed — move theorem past tfc section. Non-circular proof strategy now clear.
+2. **`integral_sq_exp_neg_sq`** (HarmonicOscillator): Gaussian moment ∫x²e^{-x²} = √π/2. Agent hit limit before attempting.
+3. **`dispatchBlock_matching_decBranch`** (TuringComplete): Mechanical — follows inc pattern. Agent hit limit.
+4. **`yosida_exp_diff_bound_on_domain`** (Semigroup): Medium. Agent hit limit.
+5. **Fix `tensorToLinearMap_basis_
