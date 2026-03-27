@@ -72,7 +72,7 @@ Plans:
 **Plans:** 2 plans
 Plans:
 - [ ] 03-01-PLAN.md -- BekensteinTest.lean: black hole saturation proofs with Sgr A* and M87* EHT data (LEAN-08)
-- [ ] 03-02-PLAN.md -- SpectralTest.lean: Rydberg formula, energy ratio E_2/E_1 = 1/4, 1S-2S consistency (LEAN-09)
+- [x] 03-02-PLAN.md -- SpectralTest.lean: Rydberg formula, energy ratio E_2/E_1 = 1/4, 1S-2S consistency (LEAN-09)
 
 ### Phase 4: TestablePrediction Generalization
 **Goal**: A reusable typeclass pattern emerges from the concrete Bell and Bekenstein examples, enabling any future theory-vs-experiment validation to follow the same structure

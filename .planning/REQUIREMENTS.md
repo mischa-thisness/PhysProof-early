@@ -15,7 +15,7 @@
 - [x] **LEAN-06**: `hensen_consistent_with_qm` -- Hensen 2015 S=2.42+/-0.20 is consistent with Tsirelson bound 2*sqrt(2)
 - [x] **LEAN-07**: `hensen_violates_lhv` -- Hensen 2015 S=2.42+/-0.20 violates classical bound S<=2
 - [ ] **LEAN-08**: Bekenstein bound validation with black hole entropy data (Sgr A*, M87*)
-- [ ] **LEAN-09**: Spectral theory validation -- hydrogen transition predictions vs CODATA measurements
+- [x] **LEAN-09**: Spectral theory validation -- hydrogen transition predictions vs CODATA measurements
 - [ ] **LEAN-10**: `TestablePrediction` typeclass for reusable theory-vs-experiment pattern
 
 ### Data Pipeline (Cloudflare Worker + KV)
@@ -123,7 +123,7 @@
 | LEAN-06 | Phase 2 | Complete |
 | LEAN-07 | Phase 2 | Complete |
 | LEAN-08 | Phase 3 | Pending |
-| LEAN-09 | Phase 3 | Pending |
+| LEAN-09 | Phase 3 | Complete |
 | LEAN-10 | Phase 4 | Pending |
 | DATA-01 | Phase 5 | Pending |
 | DATA-02 | Phase 5 | Pending |
