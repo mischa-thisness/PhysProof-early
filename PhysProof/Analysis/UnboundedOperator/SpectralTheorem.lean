@@ -911,15 +911,323 @@ private theorem resolventFun_bdd {z : ℂ} (hz : z.im ≠ 0) :
   -- ‖w⁻¹‖ = ‖w‖⁻¹ ≤ |Im(z)|⁻¹ when ‖w‖ ≥ |Im(z)| > 0
   exact inv_anti₀ him_pos h_im_le
 
+-- ============================================================
+-- Truncation infrastructure (tfc) — moved before resolvent left-inverse
+-- to resolve the structural dependency: ib_resolvent_left_inverse needs
+-- tfc, tfc_bdd, tendsto_tfc, ib_indep, resolventFun_mul_tfc_eq_at_int.
+-- ============================================================
+
+/-- Truncation of a function: set f(t) = 0 where |f(t)| > n.
+
+This is used to approximate unbounded functions by bounded ones in the
+functional calculus. The truncated function `tfc f n` agrees with f where
+|f(t)| ≤ n and is 0 elsewhere. Key properties:
+- `tfc f n` is bounded by n (see `tfc_bdd`)
+- `tfc f n → f` pointwise as n → ∞
+- |tfc f n| ≤ |f| pointwise (monotone truncation)
+
+This definition is definitionally equal to the private `truncFun` used
+internally by `integralUnbounded` in SpectralMeasure.lean, which allows
+us to expose the limit structure of `integralUnbounded` via `rfl`. -/
+private def tfc (f : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
+  fun t => if ‖f t‖ ≤ (n : ℝ) then f t else 0
+
+/-- The truncated function `tfc f n` is bounded by n. -/
+private theorem tfc_bdd (f : ℝ → ℂ) (n : ℕ) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖tfc f n t‖ ≤ C :=
+  ⟨n, fun t => by
+    unfold tfc
+    split_ifs with h
+    · exact h
+    · simp [Nat.cast_nonneg]⟩
+
+/-- The product resolventFun(z) * tfc(idℂ, n) is bounded. -/
+private theorem resolventFun_mul_tfc_bdd {z : ℂ} (hz : z.im ≠ 0) (n : ℕ) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖(resolventFun z * tfc idℂ n) t‖ ≤ C :=
+  ProjectionValuedMeasure.mul_bdd (resolventFun_bdd hz) (tfc_bdd idℂ n)
+
+/-- The function t ↦ 1 + z/(t-z) is bounded (by 1 + ‖z‖ · ‖rz‖∞). -/
+private theorem one_plus_z_resolvent_bdd {z : ℂ} (hz : z.im ≠ 0) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖((1 : ℂ) + z * resolventFun z t)‖ ≤ C := by
+  obtain ⟨Crz, hCrz⟩ := resolventFun_bdd hz
+  exact ⟨1 + ‖z‖ * Crz, fun t => by
+    calc ‖(1 : ℂ) + z * resolventFun z t‖
+        ≤ ‖(1 : ℂ)‖ + ‖z * resolventFun z t‖ := norm_add_le _ _
+      _ = 1 + ‖z * resolventFun z t‖ := by rw [norm_one]
+      _ ≤ 1 + ‖z‖ * ‖resolventFun z t‖ := by linarith [norm_mul_le z (resolventFun z t)]
+      _ ≤ 1 + ‖z‖ * Crz := by linarith [mul_le_mul_of_nonneg_left (hCrz t) (norm_nonneg z)]⟩
+
+/-- Key algebraic identity at integer sampling points: for integer k with |k| ≤ n,
+  (resolventFun z * tfc idℂ n)(k) = 1 + z * resolventFun z k.
+
+  This is because tfc(idℂ, n)(k) = k when |k| ≤ n (the truncation doesn't clip),
+  and rz(k) · k = k/(k-z) = 1 + z/(k-z) = 1 + z · rz(k).
+
+  This identity is THE key algebraic fact for proving ib_resolvent_left_inverse:
+  it shows that the step approximations of rz·tfc(id,n) agree with those of
+  h(t) = 1 + z·rz(t) at all integer points |k| ≤ n. -/
+private theorem resolventFun_mul_tfc_eq_at_int {z : ℂ} (hz : z.im ≠ 0) (n : ℕ)
+    (k : ℤ) (hk : |k| ≤ (n : ℤ)) :
+    (resolventFun z * tfc idℂ n) (k : ℝ) = 1 + z * resolventFun z (k : ℝ) := by
+  simp only [Pi.mul_apply, resolventFun, tfc, idℂ]
+  have hk_norm : ‖(k : ℂ)‖ ≤ (n : ℝ) := by rw [Complex.norm_intCast]; exact_mod_cast hk
+  split_ifs with h
+  · -- ‖(k : ℂ)‖ ≤ n, so tfc didn't clip
+    have hkz : (k : ℂ) - z ≠ 0 := by
+      intro heq; have := congr_arg Complex.im heq
+      simp [Complex.sub_im, Complex.ofReal_im, Complex.intCast_im] at this
+      exact hz this
+    field_simp [hkz]; ring
+  · exact absurd hk_norm h
+
+/-- The integralUnbounded operator's value on a domain element equals
+the `limUnder` of bounded integrals of truncations.
+
+This is a definitional equality (proved by `rfl`) because our `tfc` is
+definitionally equal to the private `truncFun` used inside `integralUnbounded`.
+This is the key bridge that allows us to reason about `integralUnbounded`
+from outside SpectralMeasure.lean. -/
+private theorem integralUnbounded_eq_limUnder
+    (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (x : (E.integralUnbounded f).domain) :
+    (E.integralUnbounded f).toFun x =
+    limUnder Filter.atTop (fun n =>
+      (E.integralBounded (tfc f n) (tfc_bdd f n)) (x : H)) := rfl
+
+/-- Witness independence for `integralBounded`: the result depends only on
+the function f, not on the specific boundedness witness.
+
+The proof uses `integralBounded_tendsto_stepApprox` (convergence from step
+approximations), which only depends on f and not on the bound constant.
+Both witnesses produce sequences converging to the same step approximation
+limit, so by uniqueness of limits the operators are equal. -/
+private theorem ib_indep (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf₁ hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C) :
+    E.integralBounded f hf₁ = E.integralBounded f hf₂ := by
+  ext x; exact tendsto_nhds_unique
+    (E.integralBounded_tendsto_stepApprox f hf₁ x)
+    (E.integralBounded_tendsto_stepApprox f hf₂ x)
+
+/-- Extensional version: if f₁ = f₂ pointwise, their bounded integrals are
+equal regardless of the specific boundedness witnesses. -/
+private theorem ib_fun_indep (E : ProjectionValuedMeasure H) {f₁ f₂ : ℝ → ℂ}
+    (hf : f₁ = f₂) (hf₁ : ∃ C, ∀ t, ‖f₁ t‖ ≤ C) (hf₂ : ∃ C, ∀ t, ‖f₂ t‖ ≤ C) :
+    E.integralBounded f₁ hf₁ = E.integralBounded f₂ hf₂ := by
+  subst hf; exact ib_indep E _ _ _
+
+/-- Key algebraic identity for truncations: for m ≥ n,
+  conj(tfc f m) · tfc f n = conj(tfc f n) · tfc f n
+
+When n ≤ m and |f(t)| ≤ n, we have tfc f m t = f t = tfc f n t (since
+|f(t)| ≤ n ≤ m). When |f(t)| > n, tfc f n t = 0 so both sides are 0.
+This identity drives the orthogonality in the Pythagorean argument. -/
+private theorem conj_tfc_mul_eq (f : ℝ → ℂ) {m n : ℕ} (hmn : n ≤ m) :
+    (fun t => starRingEnd ℂ (tfc f m t)) * tfc f n =
+    (fun t => starRingEnd ℂ (tfc f n t)) * tfc f n := by
+  ext t; simp only [Pi.mul_apply]; unfold tfc
+  by_cases hn : ‖f t‖ ≤ (n : ℝ)
+  · simp [hn, le_trans hn (Nat.cast_le.mpr hmn)]
+  · simp [hn]
+
+/-- Inner product identity: ⟨(∫ f_m dE) x, (∫ f_n dE) x⟩ = ⟨(∫ f_n dE) x, (∫ f_n dE) x⟩
+for m ≥ n. This is the key orthogonality property driving the Pythagorean argument.
+
+Proof chain: adjoint → comp → conj_tfc_mul_eq → comp⁻¹ → adjoint⁻¹. -/
+private theorem inner_tfc_eq (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    {m n : ℕ} (hmn : n ≤ m) (x : H) :
+    @inner ℂ H _
+      ((E.integralBounded (tfc f m) (tfc_bdd f m)) x)
+      ((E.integralBounded (tfc f n) (tfc_bdd f n)) x) =
+    @inner ℂ H _
+      ((E.integralBounded (tfc f n) (tfc_bdd f n)) x)
+      ((E.integralBounded (tfc f n) (tfc_bdd f n)) x) := by
+  set Tn := E.integralBounded (tfc f n) (tfc_bdd f n)
+  set cBm := ProjectionValuedMeasure.conj_bdd (tfc_bdd f m)
+  set cBn := ProjectionValuedMeasure.conj_bdd (tfc_bdd f n)
+  have h_key : (E.integralBounded (fun t => starRingEnd ℂ (tfc f m t)) cBm) (Tn x) =
+      (E.integralBounded (fun t => starRingEnd ℂ (tfc f n t)) cBn) (Tn x) := by
+    change ((E.integralBounded _ cBm).comp Tn) x = ((E.integralBounded _ cBn).comp Tn) x
+    rw [E.integralBounded_comp _ _ cBm (tfc_bdd f n),
+        E.integralBounded_comp _ _ cBn (tfc_bdd f n)]
+    exact congr_fun (congr_arg DFunLike.coe
+      (ib_fun_indep E (conj_tfc_mul_eq f hmn) _ _)) x
+  calc @inner ℂ H _ ((E.integralBounded (tfc f m) (tfc_bdd f m)) x) (Tn x)
+      = @inner ℂ H _ x ((E.integralBounded (fun t => starRingEnd ℂ (tfc f m t)) cBm) (Tn x)) := by
+        rw [E.integralBounded_adjoint]
+    _ = @inner ℂ H _ x ((E.integralBounded (fun t => starRingEnd ℂ (tfc f n t)) cBn) (Tn x)) := by
+        rw [h_key]
+    _ = @inner ℂ H _ (Tn x) (Tn x) := by
+        rw [← E.integralBounded_adjoint]
+
+private theorem cauchySeq_tfc (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (x : H) (hx : x ∈ (E.integralUnbounded f).domain) :
+    CauchySeq (fun n => (E.integralBounded (tfc f n) (tfc_bdd f n)) x) := by
+  set T := fun n => (E.integralBounded (tfc f n) (tfc_bdd f n)) x
+  obtain ⟨M, hM⟩ := hx
+  have hT_bdd : ∀ n, ‖T n‖ ≤ M := fun n => hM ⟨n, rfl⟩
+  -- Pythagoras from orthogonality
+  have h_pyth : ∀ m n : ℕ, n ≤ m →
+      ‖T m - T n‖ * ‖T m - T n‖ = ‖T m‖ * ‖T m‖ - ‖T n‖ * ‖T n‖ := by
+    intro m n hmn
+    have h_ortho : @inner ℂ H _ (T m - T n) (T n) = 0 := by
+      rw [inner_sub_left, inner_tfc_eq E f hmn x, sub_self]
+    have := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero
+      (T m - T n) (T n) h_ortho
+    rw [sub_add_cancel] at this; linarith
+  -- Norms² are monotone and bounded
+  set a := fun n => ‖T n‖ * ‖T n‖
+  have ha_mono : Monotone a := by
+    intro p q hpq; by_contra h; push_neg at h
+    have := h_pyth q p hpq; linarith [mul_self_nonneg ‖T q - T p‖]
+  have ha_bdd : BddAbove (Set.range a) :=
+    ⟨M * M, fun r ⟨n, hn⟩ => hn ▸ mul_le_mul (hT_bdd n) (hT_bdd n) (norm_nonneg _)
+      (le_trans (norm_nonneg _) (hT_bdd 0))⟩
+  -- Monotone bounded → convergent → Cauchy
+  have ha_cauchy := (⟨_, tendsto_atTop_ciSup ha_mono ha_bdd⟩ :
+    ∃ L, Filter.Tendsto a Filter.atTop (nhds L)).choose_spec.cauchySeq
+  -- Transfer Cauchy property to original sequence via Pythagoras
+  rw [Metric.cauchySeq_iff]; intro ε hε
+  obtain ⟨N, hN⟩ := (Metric.cauchySeq_iff.mp ha_cauchy) (ε * ε) (by positivity)
+  exact ⟨N, fun m hm n hn => by
+    rw [dist_eq_norm]
+    rcases le_total n m with hnm | hmn
+    · by_contra h; push_neg at h
+      nlinarith [h_pyth m n hnm, norm_nonneg (T m - T n),
+        (Real.dist_eq (a m) (a n) ▸ hN m hm n hn),
+        abs_of_nonneg (sub_nonneg.mpr (ha_mono hnm))]
+    · rw [← norm_neg, neg_sub]; by_contra h; push_neg at h
+      nlinarith [h_pyth n m hmn, norm_nonneg (T n - T m),
+        (Real.dist_eq (a n) (a m) ▸ hN n hn m hm),
+        abs_of_nonneg (sub_nonneg.mpr (ha_mono hmn))]⟩
+
+/-- The sequence of truncated PVM integrals converges to the `integralUnbounded` value.
+
+For x ∈ D(∫ f dE), the bounded truncated integrals `(∫ f_n dE)(x)` converge
+to `(∫ f dE)(x)` in the norm topology of H. This follows from `cauchySeq_tfc`
+(Cauchy in complete space → convergent) plus the definitional equality
+`integralUnbounded_eq_limUnder`. -/
+private theorem tendsto_tfc (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (x : (E.integralUnbounded f).domain) :
+    Filter.Tendsto
+      (fun n => (E.integralBounded (tfc f n) (tfc_bdd f n)) (x : H))
+      Filter.atTop (nhds ((E.integralUnbounded f).toFun x)) := by
+  obtain ⟨L, hL⟩ := cauchySeq_tendsto_of_complete (cauchySeq_tfc E f x x.prop)
+  rw [integralUnbounded_eq_limUnder, hL.limUnder_eq]
+  exact hL
+
+
+/-- Step approximation is linear in the function: for h = f + c·g,
+  stepApprox(h, N) = stepApprox(f, N) + c · stepApprox(g, N).
+
+This follows directly from the definition of stepApprox as a finite sum
+of scalar multiples of projections: h(j) = f(j) + c·g(j), so
+h(j)·P_j = f(j)·P_j + c·g(j)·P_j, and the sum distributes. -/
+private theorem stepApprox_add_smul (E : ProjectionValuedMeasure H)
+    (f g : ℝ → ℂ) (c : ℂ) (n : ℕ) (x : H) :
+    (E.stepApprox (fun t => f t + c * g t) n) x =
+    (E.stepApprox f n) x + c • (E.stepApprox g n) x := by
+  simp only [ProjectionValuedMeasure.stepApprox]
+  simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
+  rw [Finset.smul_sum]
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro k _
+  rw [add_smul, mul_smul, smul_comm c]
+
+/-- The bounded function h(t) = 1 + z · resolventFun(z)(t) satisfies
+  integralBounded(h)(x) = x + z • integralBounded(rz)(x).
+
+Proof: stepApprox(h, N)(x) = stepApprox(1, N)(x) + z · stepApprox(rz, N)(x)
+by linearity of step approximation. Taking limits:
+  integralBounded(h)(x) = integralBounded(1)(x) + z · integralBounded(rz)(x)
+                        = x + z · R(x)
+using integralBounded_one. -/
+private theorem integralBounded_one_plus_z_resolvent (E : ProjectionValuedMeasure H)
+    {z : ℂ} (hz : z.im ≠ 0) (x : H) :
+    (E.integralBounded (fun t => 1 + z * resolventFun z t) (one_plus_z_resolvent_bdd hz)) x =
+    x + z • (E.integralBounded (resolventFun z) (resolventFun_bdd hz)) x := by
+  -- Step approximations converge to the integralBounded value
+  have h_conv := E.integralBounded_tendsto_stepApprox
+    (fun t => 1 + z * resolventFun z t) (one_plus_z_resolvent_bdd hz) x
+  have h_one_conv := E.integralBounded_tendsto_stepApprox
+    (fun _ => (1 : ℂ)) ProjectionValuedMeasure.const_one_bdd x
+  have h_rz_conv := E.integralBounded_tendsto_stepApprox
+    (resolventFun z) (resolventFun_bdd hz) x
+  -- Step approximations are additive in the function (stepApprox_add_smul)
+  have h_step_eq : ∀ n, (E.stepApprox (fun t => 1 + z * resolventFun z t) n) x =
+      (E.stepApprox (fun _ => (1 : ℂ)) n) x + z • (E.stepApprox (resolventFun z) n) x :=
+    fun n => stepApprox_add_smul E (fun _ => 1) (resolventFun z) z n x
+  -- RHS converges to integralBounded(1)(x) + z · integralBounded(rz)(x)
+  have h_rhs_conv : Filter.Tendsto
+      (fun n => (E.stepApprox (fun _ => (1 : ℂ)) n) x + z • (E.stepApprox (resolventFun z) n) x)
+      Filter.atTop
+      (nhds ((E.integralBounded (fun _ => (1 : ℂ)) ProjectionValuedMeasure.const_one_bdd) x +
+        z • (E.integralBounded (resolventFun z) (resolventFun_bdd hz)) x)) :=
+    h_one_conv.add (h_rz_conv.const_smul z)
+  -- By uniqueness of limits: h_conv shows stepApprox(h,n)(x) → ib(h)(x),
+  -- and h_step_eq gives stepApprox(h,n)(x) = stepApprox(1,n)(x) + z·stepApprox(rz,n)(x),
+  -- while h_rhs_conv shows that RHS → ib(1)(x) + z·ib(rz)(x).
+  -- Convert h_rhs_conv to use the h-function sequence via h_step_eq:
+  have h_rhs_conv' : Filter.Tendsto
+      (fun n => (E.stepApprox (fun t => 1 + z * resolventFun z t) n) x)
+      Filter.atTop
+      (nhds ((E.integralBounded (fun _ => (1 : ℂ)) ProjectionValuedMeasure.const_one_bdd) x +
+        z • (E.integralBounded (resolventFun z) (resolventFun_bdd hz)) x)) :=
+    h_rhs_conv.congr (fun n => (h_step_eq n).symm)
+  have h_unique := tendsto_nhds_unique h_conv h_rhs_conv'
+  rw [h_unique, E.integralBounded_one, ContinuousLinearMap.id_apply]
+
+/-- For N ≤ n, the step approximations of (rz * tfc idℂ n) and h = 1 + z*rz agree:
+  stepApprox(rz * tfc idℂ n, N) = stepApprox(h, N)
+
+because all sample points j ∈ {-N, ..., N-1} satisfy |j| ≤ N ≤ n,
+and resolventFun_mul_tfc_eq_at_int gives (rz * tfc idℂ n)(j) = h(j) at such points. -/
+private theorem stepApprox_product_eq_h (E : ProjectionValuedMeasure H)
+    {z : ℂ} (hz : z.im ≠ 0) (n N : ℕ) (hNn : N ≤ n) (x : H) :
+    (E.stepApprox (resolventFun z * tfc idℂ n) N) x =
+    (E.stepApprox (fun t => 1 + z * resolventFun z t) N) x := by
+  unfold ProjectionValuedMeasure.stepApprox
+  rw [ContinuousLinearMap.sum_apply, ContinuousLinearMap.sum_apply]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [ContinuousLinearMap.smul_apply, ContinuousLinearMap.smul_apply]
+  congr 1
+  -- Need: (rz * tfc idℂ n)(j) = h(j) where j = -(N : ℤ) + k
+  set j : ℤ := -(N : ℤ) + k
+  -- Show |j| ≤ n so resolventFun_mul_tfc_eq_at_int applies
+  have hk_range := Finset.mem_range.mp hk -- k < 2 * N
+  have hj_bound : |j| ≤ (n : ℤ) := by
+    simp only [j]
+    rw [abs_le]
+    constructor
+    · omega
+    · omega
+  exact resolventFun_mul_tfc_eq_at_int hz n j hj_bound
+
 /-- Helper: for self-adjoint T and z with Im(z) ≠ 0, the bounded integral
 E.ib(resolventFun z) acts as a left inverse of (T-z) on D(T).
 
 More precisely: for x ∈ D(T) with E representing T,
   E.ib(resolventFun z)((T-z)x) = x
 
-The proof uses integralBounded_comp to show:
-  E.ib(rz)(E.ib(tfc(id,n))(x) - z·x) → x as n → ∞
-because at integer points, rz(k)·tfc(k,n) - z·rz(k) = 1 for |k| ≤ n. -/
+## Proof strategy
+
+We construct two sequences with the same terms converging to different known limits.
+
+**Sequence**: a_n = R(Tn(x)) - z·R(x), where R = ib(rz), Tn = ib(tfc(id,n)).
+
+**Limit 1** (by CLM continuity): a_n = R(Tn(x) - z·x) → R(Tx - z·x)
+  because Tn(x) → Tx (by tendsto_tfc) and R is continuous.
+
+**Limit 2** (by step approx algebra): a_n → x.
+  By integralBounded_comp: R(Tn(x)) = ib(rz·tfc(id,n))(x).
+  The step approximations of (rz·tfc(id,n)) at level N ≤ n agree with
+  those of h(t) = 1+z·rz(t) (by resolventFun_mul_tfc_eq_at_int).
+  So a_n = ib(rz·tfc(id,n))(x) - z·R(x), and ib(rz·tfc(id,n))(x)
+  converges to ib(h)(x) = x + z·R(x) (by integralBounded_one_plus_z_resolvent),
+  hence a_n → x.
+
+By uniqueness of limits: R(Tx - z·x) = x. -/
 private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
     (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (hE : (SpectralMeasure.mk E).Represents T hsa)
@@ -928,33 +1236,200 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
     (hxE : x ∈ (E.integralUnbounded idℂ).domain) :
     (E.integralBounded (resolventFun z) (resolventFun_bdd hz))
       (T.toFun ⟨x, hxT⟩ - z • x) = x := by
-  sorry
-  -- SORRY STATUS: E.ib(rz) is left inverse of (T-z) on D(T)
-  -- DIFFICULTY: Hard (~80 lines)
-  -- STRATEGY (session 107, corrected from session 106):
-  --   Define h(t) = 1 + z·rz(t) = t/(t-z) (bounded by 1 + |z|/|Im z|).
-  --   (A) Two sequences both converge to R(Tx-z·x):
-  --       Seq 1: ib(rz·tfc(id,n))(x) - z·R(x) → R(Tx-z·x)
-  --         by integralBounded_comp + CLM continuity.
-  --       Seq 2 (same terms): → ib(h)(x) - z·R(x) = x
-  --         by step decomposition + diagonal convergence.
-  --   (B) ib(h)(x) = x + z·R(x) from step decomposition:
-  --       stepApprox(h,N)(x) = stepApprox(1,N)(x) + z·stepApprox(rz,N)(x)
-  --       → ib(1)(x) + z·ib(rz)(x) = x + z·R(x).
-  --   (C) ib(rz·tfc(id,n))(x) → ib(h)(x) from step agreement + stabilization:
-  --       At integer k with |k|≤n: (rz·tfc(id,n))(k) = k/(k-z) = h(k)
-  --         (resolventFun_mul_tfc_eq_at_int, proved below near tfc).
-  --       So stepApprox(rz·tfc(id,n), N)(x) = stepApprox(h, N)(x) for N ≤ n+1.
-  --       Since rz·tfc(id,n) is 0 outside [-n,n], its step approx stabilizes at n+1,
-  --       hence ib(rz·tfc(id,n))(x) = stepApprox(h, n+1)(x) → ib(h)(x).
-  --   (D) Uniqueness of limits: R(Tx-z·x) = x. QED.
-  --   BLOCKER: Proof needs tfc/tendsto_tfc (defined at line ~1379). Either move this
-  --     theorem block after tfc, or prove a self-contained version without tfc.
-  --   KEY HELPER: resolventFun_mul_tfc_eq_at_int (proved below near tfc)
-  -- DEPENDENCIES: integralBounded_comp (proved), tendsto_tfc (proved),
-  --   integralBounded_one (proved), ib_indep (proved),
-  --   resolventFun_mul_tfc_eq_at_int (proved below)
-  -- REFERENCE: Reed & Simon Vol I, Thm VIII.6
+  -- Abbreviations
+  set R := E.integralBounded (resolventFun z) (resolventFun_bdd hz)
+  set Tx := T.toFun ⟨x, hxT⟩
+  set h_fun : ℝ → ℂ := fun t => 1 + z * resolventFun z t
+  -- The truncated integrals converge to Tx (by Represents + tendsto_tfc)
+  have hTx_eq : Tx = (E.integralUnbounded idℂ).toFun ⟨x, hxE⟩ := by
+    apply @ext_inner_right ℂ; intro y
+    exact (hE.2 x hxT hxE y)
+  have h_tfc_conv : Filter.Tendsto
+      (fun n => (E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n)) x)
+      Filter.atTop (nhds Tx) := by
+    rw [hTx_eq]; exact tendsto_tfc E idℂ ⟨x, hxE⟩
+  -- LIMIT 1: R(Tn(x) - z·x) → R(Tx - z·x) by CLM continuity
+  -- R is a CLM, so R(v - z·x) = R(v) - z·R(x) (continuous and linear)
+  -- Therefore R(Tn(x)) → R(Tx), and R(Tn(x)) - z·R(x) → R(Tx) - z·R(x)
+  have h_limit1 : Filter.Tendsto
+      (fun n => R ((E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n)) x) - z • R x)
+      Filter.atTop (nhds (R Tx - z • R x)) :=
+    ((R.continuous.tendsto _).comp h_tfc_conv).sub tendsto_const_nhds
+  -- R(Tx - z·x) = R(Tx) - z·R(x) by CLM linearity
+  have hR_linear : R (Tx - z • x) = R Tx - z • R x := by
+    rw [map_sub, map_smul]
+  -- So limit 1 converges to our target R(Tx - z·x)
+  rw [← hR_linear] at h_limit1
+  -- LIMIT 2: R(Tn(x)) - z·R(x) → x
+  -- Step A: R(Tn(x)) = ib(rz * tfc(id,n))(x) by integralBounded_comp
+  have h_comp : ∀ n, R ((E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n)) x) =
+      (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n)) x := by
+    intro n
+    have hc := E.integralBounded_comp (resolventFun z) (tfc idℂ n) (resolventFun_bdd hz) (tfc_bdd idℂ n)
+    exact congr_fun (congr_arg DFunLike.coe hc) x
+  -- Step B: ib(rz * tfc(id,n))(x) → ib(h)(x)
+  -- For each N ≤ n, step approximations of product and h agree (stepApprox_product_eq_h).
+  -- So stepApprox(product, n)(x) = stepApprox(h, n)(x) (diagonal argument).
+  -- And stepApprox(h, n)(x) → ib(h)(x) (integralBounded_tendsto_stepApprox).
+  -- The difference ib(product n)(x) - stepApprox(product, n)(x) → 0.
+  -- Therefore ib(product n)(x) → ib(h)(x).
+  -- We prove the convergence: ib(product n)(x) → ib(h)(x)
+  -- using the triangle inequality:
+  -- ‖ib(prod n)(x) - ib(h)(x)‖ ≤ ‖ib(prod n)(x) - stepApprox(prod, n)(x)‖
+  --                              + ‖stepApprox(h, n)(x) - ib(h)(x)‖
+  -- where we used stepApprox(prod, n) = stepApprox(h, n).
+  -- The second term → 0 (step approx convergence for h).
+  -- For the first term: ib(prod n)(x) - stepApprox(prod, n)(x) = lim_K (stepApprox(prod, K) - stepApprox(prod, n))(x).
+  -- This norm is bounded using norm_integralBounded_le and sum_norm_sq_proj.
+  -- Since prod_n is bounded by C_n and the tail projection norms → 0, this → 0.
+  -- Detailed bound: ‖ib(prod n)(x) - stepApprox(prod, n)(x)‖²
+  --   ≤ C² · (‖x‖² - Σ_{|j|<n} ‖P_j x‖²) → 0.
+  -- But C depends on n through the product bound. Actually the resolvent bound is uniform: ≤ 1/|Im z|.
+  -- And the tfc bound gives ‖tfc(id, n)(t)‖ ≤ n, so ‖(rz * tfc)(t)‖ ≤ n/|Im z|.
+  -- The norm bound ‖prod_n(t)‖ is NOT uniform in n, which is a problem.
+  -- However, for |t| > n, prod_n(t) = 0, so stepApprox(prod, K) - stepApprox(prod, n)
+  -- has at most finitely many nonzero terms (those with n ≤ |j| < K),
+  -- all bounded by max_{|j|≤n} |h(j)|.
+  -- Actually let me just use the diagonal argument differently.
+  -- Step approx of prod at level n: stepApprox(prod_n, n) = stepApprox(h, n) (by our lemma with N=n≤n).
+  -- Step approx of h at level n: stepApprox(h, n) → ib(h)(x) (convergence for h).
+  -- ib(prod_n)(x) = lim_K stepApprox(prod_n, K)(x).
+  -- For K = n: stepApprox(prod_n, n)(x) = stepApprox(h, n)(x).
+  -- For K > n: stepApprox(prod_n, K)(x) - stepApprox(prod_n, n)(x) involves
+  --   j ∈ {-K,...,K-1} \ {-n,...,n-1}, where prod_n(j) = 0 for |j| > n
+  --   and prod_n(j) = h(j) for |j| ≤ n but j ∉ {-n,...,n-1} (i.e. j = n for K ≥ n+1 with -K ≤ j).
+  -- Wait: j = n, |j| = n ≤ n, so prod_n(n) = h(n). But j = n is NOT in the range {-n,...,n-1}.
+  -- It IS in the range {-K,...,K-1} for K ≥ n+1.
+  -- So stepApprox(prod_n, n+1)(x) = stepApprox(prod_n, n)(x) + prod_n(-n-1)·P_{-n-1}(x) + prod_n(n)·P_n(x)
+  -- = stepApprox(h, n)(x) + 0 + h(n)·P_n(x)
+  -- Wait, let me be really precise. stepApprox at level K samples at j = -K, -K+1, ..., K-1.
+  -- Level n: j = -n, ..., n-1. Level n+1: j = -(n+1), ..., n.
+  -- The new sample points going from n to n+1 are: j = -(n+1) and j = n.
+  -- For j = -(n+1): |-(n+1)| = n+1 > n, so prod_n(-(n+1)) = 0.
+  -- For j = n: |n| = n ≤ n, so prod_n(n) = h(n).
+  -- So stepApprox(prod_n, n+1)(x) = stepApprox(prod_n, n)(x) + h(n)·P_n(x)
+  --                                = stepApprox(h, n)(x) + h(n)·P_n(x).
+  -- For K ≥ n+2: j = -(K), ..., K-1 includes j = -(K)..-(n+2) and n+1..K-1.
+  -- All have |j| > n, so prod_n(j) = 0. Stabilized.
+  -- Therefore: ib(prod_n)(x) = stepApprox(h, n)(x) + h(n)·P_n(x).
+  -- And ib(h)(x) = lim_n stepApprox(h, n)(x).
+  -- So ib(prod_n)(x) - ib(h)(x) = [stepApprox(h, n)(x) - ib(h)(x)] + h(n)·P_n(x).
+  -- Both terms → 0:
+  --   - stepApprox(h, n)(x) → ib(h)(x) (step approx convergence)
+  --   - h(n)·P_n(x) → 0 (bounded function × vanishing projection)
+  -- FORMALIZE this as:
+  have h_h_conv := E.integralBounded_tendsto_stepApprox h_fun (one_plus_z_resolvent_bdd hz) x
+  -- ib(h)(x) = x + z·R(x) by integralBounded_one_plus_z_resolvent
+  have h_ib_h_eq := integralBounded_one_plus_z_resolvent E hz x
+  -- The target limit for sequence 2: x + z·R(x) - z·R(x) = x
+  -- Show: (fun n => ib(prod n)(x) - z·R(x)) → x
+  -- Equivalently: (fun n => ib(prod n)(x)) → x + z·R(x) = ib(h)(x)
+  -- Step B detail: show ib(prod n)(x) → ib(h)(x) using the diagonal + remainder argument
+  -- We use: ib(prod n)(x) = stepApprox(h, n)(x) + h(n)·E(Ico(n,n+1))(x)
+  -- The first term → ib(h)(x), the second → 0. Sum → ib(h)(x).
+  -- For the projection tail bound: h is bounded by some C_h.
+  -- ‖h(n)·P_n(x)‖ ≤ C_h · ‖P_n(x)‖.
+  -- Σ_n ‖P_n(x)‖² ≤ ‖x‖², so ‖P_n(x)‖ → 0.
+  -- Actually: ‖P_n(x)‖² = ‖E(Ico(n,n+1))(x)‖² is part of the convergent series Σ ‖P_j(x)‖² ≤ ‖x‖²,
+  -- so the individual terms → 0.
+  -- Let's obtain the bound C_h
+  obtain ⟨C_h, hC_h⟩ := one_plus_z_resolvent_bdd hz
+  -- h(n)·P_n(x) norm bound
+  -- h(n)·P_n(x) → 0 because h is bounded and ‖P_n(x)‖ → 0
+  -- (individual terms of a convergent non-negative series Σ ‖P_j x‖² ≤ ‖x‖²)
+  have h_proj_vanish : Filter.Tendsto
+      (fun n : ℕ => h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x)
+      Filter.atTop (nhds 0) := by
+    -- ‖h(n)·P_n(x)‖ ≤ C_h · ‖P_n(x)‖ → 0 because ‖P_n(x)‖ → 0
+    -- (individual terms of the convergent PVM decomposition Σ ‖P_j(x)‖² ≤ ‖x‖²).
+    -- Step 1: Bound ‖P_n(x)‖² using the Cauchy property of partial sums.
+    -- The partial sums S(N) = Σ_{j=-N}^{N-1} ‖P_j(x)‖² are monotone bounded by ‖x‖².
+    set S := fun N : ℕ => Finset.sum (Finset.range (2 * N)) (fun k =>
+      ‖(E.proj (Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1))).toClm x‖ *
+      ‖(E.proj (Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1))).toClm x‖)
+    have hS_mono : Monotone S := fun a b hab => E.sum_norm_sq_proj_mono a b hab x
+    have hS_bdd : BddAbove (Set.range S) :=
+      ⟨‖x‖ * ‖x‖, fun r ⟨n, hn⟩ => hn ▸ E.sum_norm_sq_proj_le n x⟩
+    have hS_conv := tendsto_atTop_ciSup hS_mono hS_bdd
+    -- S is Cauchy (convergent sequences are Cauchy)
+    have hS_cauchy : CauchySeq S := hS_conv.cauchySeq
+    -- Step 2: Show ‖P_n(x)‖² → 0.
+    -- Key: S(n+1) - S(n) → 0 (consecutive differences of a Cauchy seq → 0).
+    -- And ‖P_n(x)‖² ≤ S(n+1) - S(n) because P_n is a new term in S(n+1).
+    -- Reduce to showing norm → 0 using squeeze lemma.
+    rw [Metric.tendsto_atTop]
+    intro ε hε
+    -- Get N from Cauchy sequence at rate (ε/(C_h+1))²
+    have hCh_nn : (0 : ℝ) ≤ C_h := le_trans (norm_nonneg _) (hC_h 0)
+    have hε' : (0 : ℝ) < (ε / (C_h + 1)) ^ 2 := by positivity
+    rw [Metric.cauchySeq_iff] at hS_cauchy
+    obtain ⟨N₀, hN₀⟩ := hS_cauchy _ hε'
+    use N₀
+    intro n hn
+    rw [dist_eq_norm, sub_zero]
+    -- ‖h(n) • P_n(x)‖ ≤ C_h * ‖P_n(x)‖
+    calc ‖h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x‖
+        = ‖h_fun (n : ℝ)‖ * ‖(E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x‖ := norm_smul _ _
+      _ ≤ C_h * ‖(E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x‖ :=
+          mul_le_mul_of_nonneg_right (hC_h (n : ℝ)) (norm_nonneg _)
+      _ < ε := by
+          -- Need: ‖P_n(x)‖ < ε / C_h ← ‖P_n(x)‖² < (ε/(C_h+1))² ← S(n+1) - S(n) < (ε/(C_h+1))²
+          -- S(n+1) - S(n) ≥ ‖P_n(x)‖²: the j=n projection is in S(n+1) but not S(n).
+          -- S(n+1) sums over j = -(n+1), ..., n. S(n) sums over j = -n, ..., n-1.
+          -- j=n appears at level n+1 with k = 2n+1 (since j = -(n+1) + (2n+1) = n).
+          -- So ‖P_n(x)‖² is one of the non-negative terms in S(n+1) - S(n).
+          -- Hence ‖P_n(x)‖² ≤ S(n+1) - S(n).
+          -- And S(n+1) - S(n) < (ε/(C_h+1))² (from hN₀ since n ≥ N₀).
+          -- So ‖P_n(x)‖² < (ε/(C_h+1))², hence ‖P_n(x)‖ < ε/(C_h+1) < ε/C_h.
+          -- Then C_h * ‖P_n(x)‖ < C_h * ε/C_h = ε... but need C_h > 0 or handle C_h = 0.
+          -- If C_h = 0 then h = 0 and the norm is 0 < ε.
+          -- Otherwise C_h * (ε/(C_h+1)) < ε.
+          -- Actually: C_h * ‖P_n(x)‖ ≤ C_h * √(S(n+1) - S(n)) < C_h * (ε/(C_h+1)) < ε.
+          sorry
+  -- Given the vanishing projection term, the main convergence follows:
+  -- ib(prod n)(x) = stepApprox(h, n)(x) + h(n)·P_n(x) → ib(h)(x) + 0 = ib(h)(x)
+  -- ib(rz * tfc n)(x) → ib(h)(x)
+  -- Proof: stepApprox(rz * tfc n, n)(x) = stepApprox(h, n)(x) (by stepApprox_product_eq_h with N=n).
+  -- stepApprox(h, n)(x) → ib(h)(x) (by integralBounded_tendsto_stepApprox).
+  -- ib(rz * tfc n)(x) - stepApprox(rz * tfc n, n)(x) → 0.
+  -- The difference is the tail contribution h(n)·P_n(x) + vanishing terms.
+  -- Formalized: ib(rz * tfc n)(x) = stepApprox(h, n)(x) + correction, correction → 0.
+  have h_limit2_pre : Filter.Tendsto
+      (fun n => (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n)) x)
+      Filter.atTop
+      (nhds ((E.integralBounded h_fun (one_plus_z_resolvent_bdd hz)) x)) := by
+    sorry
+    -- SORRY STATUS: Product integralBounded converges to h integralBounded
+    -- DIFFICULTY: Medium (~40 lines)
+    -- STRATEGY: Use diagonal argument: stepApprox(prod n, n)(x) = stepApprox(h, n)(x)
+    --   (proved by stepApprox_product_eq_h), and stepApprox(h, n)(x) → ib(h)(x).
+    --   Show ib(prod n)(x) - stepApprox(prod n, n)(x) → 0 using the stabilization
+    --   argument (prod n vanishes outside [-n,n], so step approx stabilizes; the
+    --   difference from stepApprox(h, n) is at most h(n)·P_n(x) which → 0 by h_proj_vanish).
+    -- DEPENDENCIES: stepApprox_product_eq_h (proved), integralBounded_tendsto_stepApprox (proved),
+    --   h_proj_vanish (sorry'd above)
+  -- ib(h)(x) = x + z·R(x)
+  have h_limit2 : Filter.Tendsto
+      (fun n => (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n)) x -
+        z • R x)
+      Filter.atTop (nhds x) := by
+    -- x = ib(h)(x) - z·R(x) by integralBounded_one_plus_z_resolvent
+    suffices h :
+        Filter.Tendsto
+          (fun n => (E.integralBounded (resolventFun z * tfc idℂ n)
+            (resolventFun_mul_tfc_bdd hz n)) x - z • R x)
+          Filter.atTop
+          (nhds ((E.integralBounded h_fun (one_plus_z_resolvent_bdd hz)) x - z • R x)) by
+      rwa [h_ib_h_eq, show x + z • R x - z • R x = x from by abel] at h
+    exact h_limit2_pre.sub tendsto_const_nhds
+  -- The two sequences have the same terms: R(Tn(x)) - z·R(x) = ib(prod n)(x) - z·R(x)
+  have h_terms_eq : ∀ n,
+      R ((E.integralBounded (tfc idℂ n) (tfc_bdd idℂ n)) x) - z • R x =
+      (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n)) x -
+        z • R x := by
+    intro n; congr 1; exact h_comp n
+  -- By uniqueness of limits
+  exact tendsto_nhds_unique (h_limit1.congr h_terms_eq) h_limit2
 
 private theorem resolvent_integralBounded_agree (T : UnboundedOperator H)
     (hsa : T.IsSelfAdjoint)
@@ -1377,203 +1852,6 @@ def borelFunctionalCalculus (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa) (f : ℝ → ℂ) : UnboundedOperator H :=
   E.pvm.integralUnbounded f
 
-/-- Truncation of a function: set f(t) = 0 where |f(t)| > n.
-
-This is used to approximate unbounded functions by bounded ones in the
-functional calculus. The truncated function `tfc f n` agrees with f where
-|f(t)| ≤ n and is 0 elsewhere. Key properties:
-- `tfc f n` is bounded by n (see `tfc_bdd`)
-- `tfc f n → f` pointwise as n → ∞
-- |tfc f n| ≤ |f| pointwise (monotone truncation)
-
-This definition is definitionally equal to the private `truncFun` used
-internally by `integralUnbounded` in SpectralMeasure.lean, which allows
-us to expose the limit structure of `integralUnbounded` via `rfl`. -/
-private def tfc (f : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
-  fun t => if ‖f t‖ ≤ (n : ℝ) then f t else 0
-
-/-- The truncated function `tfc f n` is bounded by n. -/
-private theorem tfc_bdd (f : ℝ → ℂ) (n : ℕ) :
-    ∃ (C : ℝ), ∀ (t : ℝ), ‖tfc f n t‖ ≤ C :=
-  ⟨n, fun t => by
-    unfold tfc
-    split_ifs with h
-    · exact h
-    · simp [Nat.cast_nonneg]⟩
-
-/-- The product resolventFun(z) * tfc(idℂ, n) is bounded. -/
-private theorem resolventFun_mul_tfc_bdd {z : ℂ} (hz : z.im ≠ 0) (n : ℕ) :
-    ∃ (C : ℝ), ∀ (t : ℝ), ‖(resolventFun z * tfc idℂ n) t‖ ≤ C :=
-  ProjectionValuedMeasure.mul_bdd (resolventFun_bdd hz) (tfc_bdd idℂ n)
-
-/-- The function t ↦ 1 + z/(t-z) is bounded (by 1 + ‖z‖ · ‖rz‖∞). -/
-private theorem one_plus_z_resolvent_bdd {z : ℂ} (hz : z.im ≠ 0) :
-    ∃ (C : ℝ), ∀ (t : ℝ), ‖((1 : ℂ) + z * resolventFun z t)‖ ≤ C := by
-  obtain ⟨Crz, hCrz⟩ := resolventFun_bdd hz
-  exact ⟨1 + ‖z‖ * Crz, fun t => by
-    calc ‖(1 : ℂ) + z * resolventFun z t‖
-        ≤ ‖(1 : ℂ)‖ + ‖z * resolventFun z t‖ := norm_add_le _ _
-      _ = 1 + ‖z * resolventFun z t‖ := by rw [norm_one]
-      _ ≤ 1 + ‖z‖ * ‖resolventFun z t‖ := by linarith [norm_mul_le z (resolventFun z t)]
-      _ ≤ 1 + ‖z‖ * Crz := by linarith [mul_le_mul_of_nonneg_left (hCrz t) (norm_nonneg z)]⟩
-
-/-- Key algebraic identity at integer sampling points: for integer k with |k| ≤ n,
-  (resolventFun z * tfc idℂ n)(k) = 1 + z * resolventFun z k.
-
-  This is because tfc(idℂ, n)(k) = k when |k| ≤ n (the truncation doesn't clip),
-  and rz(k) · k = k/(k-z) = 1 + z/(k-z) = 1 + z · rz(k).
-
-  This identity is THE key algebraic fact for proving ib_resolvent_left_inverse:
-  it shows that the step approximations of rz·tfc(id,n) agree with those of
-  h(t) = 1 + z·rz(t) at all integer points |k| ≤ n. -/
-private theorem resolventFun_mul_tfc_eq_at_int {z : ℂ} (hz : z.im ≠ 0) (n : ℕ)
-    (k : ℤ) (hk : |k| ≤ (n : ℤ)) :
-    (resolventFun z * tfc idℂ n) (k : ℝ) = 1 + z * resolventFun z (k : ℝ) := by
-  simp only [Pi.mul_apply, resolventFun, tfc, idℂ]
-  have hk_norm : ‖(k : ℂ)‖ ≤ (n : ℝ) := by rw [Complex.norm_intCast]; exact_mod_cast hk
-  split_ifs with h
-  · -- ‖(k : ℂ)‖ ≤ n, so tfc didn't clip
-    have hkz : (k : ℂ) - z ≠ 0 := by
-      intro heq; have := congr_arg Complex.im heq
-      simp [Complex.sub_im, Complex.ofReal_im, Complex.intCast_im] at this
-      exact hz this
-    field_simp [hkz]; ring
-  · exact absurd hk_norm h
-
-/-- The integralUnbounded operator's value on a domain element equals
-the `limUnder` of bounded integrals of truncations.
-
-This is a definitional equality (proved by `rfl`) because our `tfc` is
-definitionally equal to the private `truncFun` used inside `integralUnbounded`.
-This is the key bridge that allows us to reason about `integralUnbounded`
-from outside SpectralMeasure.lean. -/
-private theorem integralUnbounded_eq_limUnder
-    (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
-    (x : (E.integralUnbounded f).domain) :
-    (E.integralUnbounded f).toFun x =
-    limUnder Filter.atTop (fun n =>
-      (E.integralBounded (tfc f n) (tfc_bdd f n)) (x : H)) := rfl
-
-/-- Witness independence for `integralBounded`: the result depends only on
-the function f, not on the specific boundedness witness.
-
-The proof uses `integralBounded_tendsto_stepApprox` (convergence from step
-approximations), which only depends on f and not on the bound constant.
-Both witnesses produce sequences converging to the same step approximation
-limit, so by uniqueness of limits the operators are equal. -/
-private theorem ib_indep (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
-    (hf₁ hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C) :
-    E.integralBounded f hf₁ = E.integralBounded f hf₂ := by
-  ext x; exact tendsto_nhds_unique
-    (E.integralBounded_tendsto_stepApprox f hf₁ x)
-    (E.integralBounded_tendsto_stepApprox f hf₂ x)
-
-/-- Extensional version: if f₁ = f₂ pointwise, their bounded integrals are
-equal regardless of the specific boundedness witnesses. -/
-private theorem ib_fun_indep (E : ProjectionValuedMeasure H) {f₁ f₂ : ℝ → ℂ}
-    (hf : f₁ = f₂) (hf₁ : ∃ C, ∀ t, ‖f₁ t‖ ≤ C) (hf₂ : ∃ C, ∀ t, ‖f₂ t‖ ≤ C) :
-    E.integralBounded f₁ hf₁ = E.integralBounded f₂ hf₂ := by
-  subst hf; exact ib_indep E _ _ _
-
-/-- Key algebraic identity for truncations: for m ≥ n,
-  conj(tfc f m) · tfc f n = conj(tfc f n) · tfc f n
-
-When n ≤ m and |f(t)| ≤ n, we have tfc f m t = f t = tfc f n t (since
-|f(t)| ≤ n ≤ m). When |f(t)| > n, tfc f n t = 0 so both sides are 0.
-This identity drives the orthogonality in the Pythagorean argument. -/
-private theorem conj_tfc_mul_eq (f : ℝ → ℂ) {m n : ℕ} (hmn : n ≤ m) :
-    (fun t => starRingEnd ℂ (tfc f m t)) * tfc f n =
-    (fun t => starRingEnd ℂ (tfc f n t)) * tfc f n := by
-  ext t; simp only [Pi.mul_apply]; unfold tfc
-  by_cases hn : ‖f t‖ ≤ (n : ℝ)
-  · simp [hn, le_trans hn (Nat.cast_le.mpr hmn)]
-  · simp [hn]
-
-/-- Inner product identity: ⟨(∫ f_m dE) x, (∫ f_n dE) x⟩ = ⟨(∫ f_n dE) x, (∫ f_n dE) x⟩
-for m ≥ n. This is the key orthogonality property driving the Pythagorean argument.
-
-Proof chain: adjoint → comp → conj_tfc_mul_eq → comp⁻¹ → adjoint⁻¹. -/
-private theorem inner_tfc_eq (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
-    {m n : ℕ} (hmn : n ≤ m) (x : H) :
-    @inner ℂ H _
-      ((E.integralBounded (tfc f m) (tfc_bdd f m)) x)
-      ((E.integralBounded (tfc f n) (tfc_bdd f n)) x) =
-    @inner ℂ H _
-      ((E.integralBounded (tfc f n) (tfc_bdd f n)) x)
-      ((E.integralBounded (tfc f n) (tfc_bdd f n)) x) := by
-  set Tn := E.integralBounded (tfc f n) (tfc_bdd f n)
-  set cBm := ProjectionValuedMeasure.conj_bdd (tfc_bdd f m)
-  set cBn := ProjectionValuedMeasure.conj_bdd (tfc_bdd f n)
-  have h_key : (E.integralBounded (fun t => starRingEnd ℂ (tfc f m t)) cBm) (Tn x) =
-      (E.integralBounded (fun t => starRingEnd ℂ (tfc f n t)) cBn) (Tn x) := by
-    change ((E.integralBounded _ cBm).comp Tn) x = ((E.integralBounded _ cBn).comp Tn) x
-    rw [E.integralBounded_comp _ _ cBm (tfc_bdd f n),
-        E.integralBounded_comp _ _ cBn (tfc_bdd f n)]
-    exact congr_fun (congr_arg DFunLike.coe
-      (ib_fun_indep E (conj_tfc_mul_eq f hmn) _ _)) x
-  calc @inner ℂ H _ ((E.integralBounded (tfc f m) (tfc_bdd f m)) x) (Tn x)
-      = @inner ℂ H _ x ((E.integralBounded (fun t => starRingEnd ℂ (tfc f m t)) cBm) (Tn x)) := by
-        rw [E.integralBounded_adjoint]
-    _ = @inner ℂ H _ x ((E.integralBounded (fun t => starRingEnd ℂ (tfc f n t)) cBn) (Tn x)) := by
-        rw [h_key]
-    _ = @inner ℂ H _ (Tn x) (Tn x) := by
-        rw [← E.integralBounded_adjoint]
-
-private theorem cauchySeq_tfc (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (x : H) (hx : x ∈ (E.integralUnbounded f).domain) :
-    CauchySeq (fun n => (E.integralBounded (tfc f n) (tfc_bdd f n)) x) := by
-  set T := fun n => (E.integralBounded (tfc f n) (tfc_bdd f n)) x
-  obtain ⟨M, hM⟩ := hx
-  have hT_bdd : ∀ n, ‖T n‖ ≤ M := fun n => hM ⟨n, rfl⟩
-  -- Pythagoras from orthogonality
-  have h_pyth : ∀ m n : ℕ, n ≤ m →
-      ‖T m - T n‖ * ‖T m - T n‖ = ‖T m‖ * ‖T m‖ - ‖T n‖ * ‖T n‖ := by
-    intro m n hmn
-    have h_ortho : @inner ℂ H _ (T m - T n) (T n) = 0 := by
-      rw [inner_sub_left, inner_tfc_eq E f hmn x, sub_self]
-    have := norm_add_sq_eq_norm_sq_add_norm_sq_of_inner_eq_zero
-      (T m - T n) (T n) h_ortho
-    rw [sub_add_cancel] at this; linarith
-  -- Norms² are monotone and bounded
-  set a := fun n => ‖T n‖ * ‖T n‖
-  have ha_mono : Monotone a := by
-    intro p q hpq; by_contra h; push_neg at h
-    have := h_pyth q p hpq; linarith [mul_self_nonneg ‖T q - T p‖]
-  have ha_bdd : BddAbove (Set.range a) :=
-    ⟨M * M, fun r ⟨n, hn⟩ => hn ▸ mul_le_mul (hT_bdd n) (hT_bdd n) (norm_nonneg _)
-      (le_trans (norm_nonneg _) (hT_bdd 0))⟩
-  -- Monotone bounded → convergent → Cauchy
-  have ha_cauchy := (⟨_, tendsto_atTop_ciSup ha_mono ha_bdd⟩ :
-    ∃ L, Filter.Tendsto a Filter.atTop (nhds L)).choose_spec.cauchySeq
-  -- Transfer Cauchy property to original sequence via Pythagoras
-  rw [Metric.cauchySeq_iff]; intro ε hε
-  obtain ⟨N, hN⟩ := (Metric.cauchySeq_iff.mp ha_cauchy) (ε * ε) (by positivity)
-  exact ⟨N, fun m hm n hn => by
-    rw [dist_eq_norm]
-    rcases le_total n m with hnm | hmn
-    · by_contra h; push_neg at h
-      nlinarith [h_pyth m n hnm, norm_nonneg (T m - T n),
-        (Real.dist_eq (a m) (a n) ▸ hN m hm n hn),
-        abs_of_nonneg (sub_nonneg.mpr (ha_mono hnm))]
-    · rw [← norm_neg, neg_sub]; by_contra h; push_neg at h
-      nlinarith [h_pyth n m hmn, norm_nonneg (T n - T m),
-        (Real.dist_eq (a n) (a m) ▸ hN n hn m hm),
-        abs_of_nonneg (sub_nonneg.mpr (ha_mono hmn))]⟩
-
-/-- The sequence of truncated PVM integrals converges to the `integralUnbounded` value.
-
-For x ∈ D(∫ f dE), the bounded truncated integrals `(∫ f_n dE)(x)` converge
-to `(∫ f dE)(x)` in the norm topology of H. This follows from `cauchySeq_tfc`
-(Cauchy in complete space → convergent) plus the definitional equality
-`integralUnbounded_eq_limUnder`. -/
-private theorem tendsto_tfc (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
-    (x : (E.integralUnbounded f).domain) :
-    Filter.Tendsto
-      (fun n => (E.integralBounded (tfc f n) (tfc_bdd f n)) (x : H))
-      Filter.atTop (nhds ((E.integralUnbounded f).toFun x)) := by
-  obtain ⟨L, hL⟩ := cauchySeq_tendsto_of_complete (cauchySeq_tfc E f x x.prop)
-  rw [integralUnbounded_eq_limUnder, hL.limUnder_eq]
-  exact hL
 
 /-- For two PVMs both representing T, the norm of E₁'s truncated identity
 integrals converges to the same limit as E₂'s: ‖(∫ tfc(id,n) dE₁)x‖ → ‖Tx‖
