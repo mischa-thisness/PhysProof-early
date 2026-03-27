@@ -1,6 +1,7 @@
 // All API route handlers
 import { corsHeaders, checkAuth } from './cors.js';
 import { defaultState } from '../lib/constants.js';
+import { handleDataRequest } from './data.js';
 
 var apiHeaders = { ...corsHeaders, "Cache-Control": "no-cache, no-store" };
 
@@ -506,7 +507,10 @@ ${items}
         return new Response(svg, { headers: { ...corsHeaders, "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       }
 
-      return new Response("Not found", { status: 404, headers: apiHeaders });
+      // Data pipeline routes (PDG, CODATA, HEPData)
+      if (path.startsWith("/api/data/")) {
+        return handleDataRequest(request, env, path, url);
+      }
 
-  return new Response("Not found", { status: 404, headers: apiHeaders });
+      return new Response("Not found", { status: 404, headers: apiHeaders });
 }
