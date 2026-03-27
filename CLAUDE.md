@@ -1116,7 +1116,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-26T22:40:18-06:00 -->
+<!-- Last updated: 2026-03-27T03:01:45-06:00 -->
 
 ## Current Project State
 
@@ -1124,33 +1124,33 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 107
-- Done: 418 (genuine proofs)
+- Open: 106
+- Done: 419 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 107
+- Ready: 106
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `ib_resolvent_left_inverse` — session 110
+- `exp_diff_bound_of_contraction_commute` — session 110
+- `hermiteFunction_deriv_L2_sq` — session 110
+- `OS_contraction_property` — session 110
+- `schwingerDysonCondition` — session 110
+- `adjointFieldMap_exists` — session 110
+- `adjoint.domain_invariant` — session 110
 - `integral_sq_exp_neg_sq` — session 109
 - `yosida_exp_diff_bound_on_domain` — session 109
 - `spectral_gap_implies_exponential_decay` — session 109
 - `freeScalarField_twoPoint` — session 109
 - `exp_diff_quot_norm_le` — session 108
-- `deSitter_turning_point` — session 108
-- `schmidt_decomposition_exists` — session 108
-- `massShellRestriction_nonzero` — session 108
-- `OS_contraction_iteration` — session 106
-- `summable_sqrt_rpow_div_sqrt_factorial` — session 106
-- `yosida_exp_cauchy` — session 106
-- `minkowski_recovers_poincare` — session 105
 
 ### Sessions Completed
-       109 sessions
+       110 sessions
 
 ### Next Priority
-1. **ib_resolvent_left_inverse** 2 focused sorrys (~70 lines total) — now unblocked by file restructure
-2. **dispatchBlock_matching_decBranch** — add regs < 256 hypothesis, then 1 sorry becomes trivial
-3. **hermiteFunction_deriv_L2_sq** successor case — integral_const_mul pattern matching issue
-4. **exp_diff_bound_of_contraction_commute** — FTC-based bound, ~80-120 lines
-5. **so3_no_proper_normal_subgroup** — rotation angle arithmetic, ~200 lines
+1. **bounded_integrals_agree_of_represents** (SpectralTheorem) — now unblocked by ib_resolvent_left_inverse
+2. **spectralGenerator_extends** (StonesTheorem) — PVM dominated convergence remaining
+3. **so3_no_proper_normal_subgroup** (CompactSimple) — 3 focused sorrys
+4. **hille_yosida_reverse** (Semigroup) — fix iff statement bug, then ~300 lines
+5. **OS_timeSemigroup** (Reconstruction) — instance diamond resolution
