@@ -7,9 +7,9 @@
 
 ### Lean Validation Module
 
-- [ ] **LEAN-01**: `Measurement` structure encoding rational value +/- uncertainty with `Set.Icc` interval
+- [x] **LEAN-01**: `Measurement` structure encoding rational value +/- uncertainty with `Set.Icc` interval
 - [ ] **LEAN-02**: `consistentWith` predicate proving measurement interval is subset of theoretical bound
-- [ ] **LEAN-03**: Uncertainty propagation for addition, subtraction, and scalar multiplication
+- [x] **LEAN-03**: Uncertainty propagation for addition, subtraction, and scalar multiplication
 - [ ] **LEAN-04**: Falsifiability pattern -- if measurement violates bound, theory is falsified (contrapositive)
 - [ ] **LEAN-05**: Bell/CHSH experimental data encoded (Hensen 2015, Aspect 1982, Giustina 2015, Shalm 2015)
 - [ ] **LEAN-06**: `hensen_consistent_with_qm` -- Hensen 2015 S=2.42+/-0.20 is consistent with Tsirelson bound 2*sqrt(2)
@@ -115,9 +115,9 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| LEAN-01 | Phase 1 | Pending |
+| LEAN-01 | Phase 1 | Complete |
 | LEAN-02 | Phase 1 | Pending |
-| LEAN-03 | Phase 1 | Pending |
+| LEAN-03 | Phase 1 | Complete |
 | LEAN-04 | Phase 1 | Pending |
 | LEAN-05 | Phase 2 | Pending |
 | LEAN-06 | Phase 2 | Pending |

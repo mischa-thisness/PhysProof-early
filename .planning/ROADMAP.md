@@ -42,7 +42,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   5. `Falsifiable` pattern exists: given a consistency theorem, the contrapositive "violation implies theory is wrong" can be stated and proved
 **Plans:** 2 plans
 Plans:
-- [ ] 01-01-PLAN.md -- Measurement structure with interval construction and uncertainty propagation (LEAN-01, LEAN-03)
+- [x] 01-01-PLAN.md -- Measurement structure with interval construction and uncertainty propagation (LEAN-01, LEAN-03)
 - [ ] 01-02-PLAN.md -- Consistency predicate, falsifiability pattern, and file registration (LEAN-02, LEAN-04)
 
 ### Phase 2: Bell Test Showcase
