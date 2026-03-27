@@ -1,0 +1,282 @@
+/- @dashboard
+id: bekenstein_test
+label: Bekenstein Test
+phase: 3
+difficulty: easy
+blocks:
+blockedBy: measurement, consistency, falsifiability, bekenstein_bound
+desc: Bekenstein bound validation with Sgr A* and M87* black hole entropy data
+relevance: Black holes are the most information-dense objects in nature -- they exactly saturate the Bekenstein bound S = 2*pi*R*E. This file encodes EHT mass measurements for Sgr A* and M87*, defines the Bekenstein-Hawking entropy formula S_BH = 4*pi*M^2, and proves that Schwarzschild black holes saturate the bound (equality, not just inequality). The saturation proof is pure algebra: bekensteinBound(2M, M) = 2*pi*(2M)*M = 4*pi*M^2 = S_BH. Pi cancels on both sides, so `unfold; ring` suffices.
+diffRationale: Easy. Saturation proof is pure ring arithmetic. Per-measurement proofs are mechanical norm_num. Zero sorrys expected.
+ref: Bekenstein (1973), Hawking (1975), EHT Collaboration (2019, 2022)
+url: https://en.wikipedia.org/wiki/Black_hole_thermodynamics
+integrity: 100
+findings: 0
+contagion: 0
+---
+# Bekenstein Bound Validation: Black Hole Entropy
+
+This file connects the Bekenstein bound from `BekensteinBound.lean` to real astrophysical
+observations from the Event Horizon Telescope (EHT). It proves that Schwarzschild black
+holes *exactly saturate* the Bekenstein bound -- they are the most information-dense
+objects allowed by physics.
+
+## Main definitions
+
+- `bekensteinHawkingEntropy`          : S_BH = 4*pi*M^2 (Bekenstein-Hawking entropy in Planck units)
+- `schwarzschildRadius`               : R_s = 2*M (Schwarzschild radius in Planck units, G=c=1)
+- `sgrA_mass`                         : Sgr A* mass measurement from EHT 2022
+- `m87_mass`                          : M87* mass measurement from EHT 2019
+
+## Main results
+
+- `bekenstein_saturation`             : bekensteinBound(2M, M) = 4*pi*M^2 (pure algebra)
+- `bh_entropy_le_bekenstein`          : S_BH <= bekensteinBound(2M, M) (from equality)
+- `bh_entropy_saturates_bekenstein`   : S_BH = bekensteinBound(R_s, M) (via named helpers)
+- `sgrA_entropy_saturates`            : Sgr A* specific saturation instance
+- `m87_entropy_saturates`             : M87* specific saturation instance
+- `bekenstein_falsifies_supersaturation` : any theory claiming entropy > bound is falsified
+
+## Key technique
+
+The saturation proof is pure algebra: `bekensteinBound (2*M) M = 2*pi*(2*M)*M = 4*pi*M^2`.
+After unfolding `bekensteinBound`, this is exactly `ring`. No pi bounds, no norm_num on
+irrational quantities -- pi cancels on both sides of the equality.
+
+## Physics context
+
+The Bekenstein-Hawking entropy S_BH = A/(4*l_P^2) = 4*pi*M^2 (in Planck units) tells us
+that a black hole of mass M stores exactly 4*pi*M^2 nats of information on its horizon.
+The Bekenstein bound S <= 2*pi*R*E gives the maximum entropy for ANY object of radius R
+and energy E. For a Schwarzschild black hole, R = 2*M (Schwarzschild radius) and E = M
+(total mass-energy), so the bound gives S <= 2*pi*(2*M)*M = 4*pi*M^2 = S_BH. The bound
+is exactly saturated: black holes are maximally entropic.
+
+## Connection to Yang-Mills
+
+The Bekenstein bound constrains the information content of any physical region. In the
+context of Yang-Mills theory, the mass gap determines the minimum energy of excitations.
+Combined with the Bekenstein bound, this constrains the maximum number of distinguishable
+states (and hence spectrum levels) in a bounded region -- connecting to the spectral gap
+hierarchy in `SpectralGapHierarchy.lean`.
+
+## References
+
+- Bekenstein, J.D. (1973). "Black holes and entropy." Phys. Rev. D 7: 2333.
+- Hawking, S.W. (1975). "Particle creation by black holes." Comm. Math. Phys. 43: 199.
+- EHT Collaboration (2019). "First M87 Event Horizon Telescope Results." ApJL 875, L1.
+- EHT Collaboration (2022). "First Sagittarius A* Event Horizon Telescope Results." ApJL 930, L12.
+-/
+
+import PhysProof.Validation.Falsifiability
+import PhysProof.Physics.Quantum.BekensteinBound
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+namespace PhysProof
+
+/-! ## Helper definitions -/
+
+/-- The Bekenstein-Hawking entropy of a Schwarzschild black hole of mass M
+    in Planck units (G = c = hbar = k_B = 1).
+
+    S_BH = A / (4 * l_P^2) where A = 4*pi*R_s^2 = 4*pi*(2M)^2 = 16*pi*M^2,
+    and l_P = 1 in Planck units. So S_BH = 16*pi*M^2 / 4 = 4*pi*M^2.
+
+    This is the entropy of the black hole as derived by Bekenstein (1973) and
+    Hawking (1975) from the area of the event horizon. -/
+noncomputable def bekensteinHawkingEntropy (M : ℝ) : ℝ := 4 * Real.pi * M ^ 2
+
+/-- The Schwarzschild radius of a black hole of mass M in Planck units (G = c = 1).
+
+    R_s = 2*G*M/c^2 = 2*M in natural units.
+
+    This is the radius of the event horizon: the surface from within which
+    not even light can escape. -/
+noncomputable def schwarzschildRadius (M : ℝ) : ℝ := 2 * M
+
+/-! ## Generic reusable lemmas: Bekenstein saturation -/
+
+/-- **Core saturation theorem:** The Bekenstein bound at Schwarzschild radius equals
+    the Bekenstein-Hawking entropy.
+
+    bekensteinBound(2M, M) = 2*pi*(2M)*M = 4*pi*M^2
+
+    This is pure algebra -- pi cancels on both sides. The proof is just `unfold; ring`.
+    This is physically deep: it says black holes are the MOST information-dense objects
+    in nature, saturating the theoretical maximum. -/
+theorem bekenstein_saturation (M : ℝ) :
+    bekensteinBound (2 * M) M = 4 * Real.pi * M ^ 2 := by
+  unfold bekensteinBound; ring
+
+/-- The Bekenstein-Hawking entropy is at most the Bekenstein bound at Schwarzschild radius.
+
+    This follows trivially from saturation (equality implies <=). Stated separately
+    because the inequality form is often what's needed in applications. -/
+theorem bh_entropy_le_bekenstein (M : ℝ) :
+    bekensteinHawkingEntropy M ≤ bekensteinBound (2 * M) M := by
+  unfold bekensteinHawkingEntropy
+  rw [bekenstein_saturation]
+
+/-- **Saturation with named helpers:** The Bekenstein-Hawking entropy exactly equals
+    the Bekenstein bound evaluated at the Schwarzschild radius.
+
+    S_BH(M) = bekensteinBound(R_s(M), M)
+
+    This is the most readable form of the saturation result, using the named
+    `schwarzschildRadius` and `bekensteinHawkingEntropy` definitions. -/
+theorem bh_entropy_saturates_bekenstein (M : ℝ) :
+    bekensteinHawkingEntropy M = bekensteinBound (schwarzschildRadius M) M := by
+  unfold bekensteinHawkingEntropy schwarzschildRadius bekensteinBound; ring
+
+/-- The Bekenstein-Hawking entropy is non-negative for any mass. -/
+theorem bekensteinHawkingEntropy_nonneg (M : ℝ) :
+    0 ≤ bekensteinHawkingEntropy M := by
+  unfold bekensteinHawkingEntropy
+  apply mul_nonneg
+  apply mul_nonneg
+  · linarith [Real.pi_pos]
+  · exact Real.pi_pos.le
+  · exact sq_nonneg M
+
+/-- The Bekenstein-Hawking entropy is strictly positive for positive mass. -/
+theorem bekensteinHawkingEntropy_pos (M : ℝ) (hM : 0 < M) :
+    0 < bekensteinHawkingEntropy M := by
+  unfold bekensteinHawkingEntropy
+  have hpi : (0 : ℝ) < Real.pi := Real.pi_pos
+  positivity
+
+/-! ## Experimental data: EHT black hole mass measurements -/
+
+/-- **Sgr A* mass measurement (EHT 2022).**
+
+    The Event Horizon Telescope collaboration measured the mass of the
+    supermassive black hole at the center of the Milky Way:
+    M = (4.15 +/- 0.13) x 10^6 solar masses.
+
+    We encode the mass in units of 10^6 solar masses (the natural scale for
+    Sgr A*). Since the saturation proof is universal (works for ALL M > 0),
+    the specific units don't affect the mathematical content. -/
+def sgrA_mass : Measurement where
+  experimentName := "Sgr A* mass (EHT 2022)"
+  source := "EHT Collaboration, ApJL 930, L12 (2022)"
+  doi := "10.3847/2041-8213/ac6674"
+  year := 2022
+  value := 415 / 100        -- 4.15 (in units of 10^6 M_sun)
+  uncertainty := 13 / 100   -- +/- 0.13
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.mass
+
+/-- **M87* mass measurement (EHT 2019).**
+
+    The Event Horizon Telescope collaboration measured the mass of the
+    supermassive black hole at the center of M87:
+    M = (6.5 +/- 0.7) x 10^9 solar masses.
+
+    We encode the mass in units of 10^9 solar masses (the natural scale for
+    M87*). This was the first direct image of a black hole's shadow. -/
+def m87_mass : Measurement where
+  experimentName := "M87* mass (EHT 2019)"
+  source := "EHT Collaboration, ApJL 875, L1 (2019)"
+  doi := "10.3847/2041-8213/ab0ec7"
+  year := 2019
+  value := 65 / 10          -- 6.5 (in units of 10^9 M_sun)
+  uncertainty := 7 / 10     -- +/- 0.7
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.mass
+
+/-! ## Per-black-hole named theorems -/
+
+/-- The lower bound of the Sgr A* mass measurement is positive.
+    This ensures the Bekenstein bound is well-defined and positive for Sgr A*. -/
+theorem sgrA_mass_positive : (0 : ℝ) < (sgrA_mass.value : ℝ) - sgrA_mass.uncertainty := by
+  simp [sgrA_mass]; norm_num
+
+/-- The lower bound of the M87* mass measurement is positive.
+    This ensures the Bekenstein bound is well-defined and positive for M87*. -/
+theorem m87_mass_positive : (0 : ℝ) < (m87_mass.value : ℝ) - m87_mass.uncertainty := by
+  simp [m87_mass]; norm_num
+
+/-- **Sgr A* saturates the Bekenstein bound.**
+
+    The Bekenstein-Hawking entropy of a black hole with Sgr A*'s measured mass
+    exactly equals the Bekenstein bound at its Schwarzschild radius. This is
+    an instance of the universal saturation theorem. -/
+theorem sgrA_entropy_saturates :
+    bekensteinHawkingEntropy (sgrA_mass.value : ℝ) =
+    bekensteinBound (schwarzschildRadius (sgrA_mass.value : ℝ)) (sgrA_mass.value : ℝ) :=
+  bh_entropy_saturates_bekenstein _
+
+/-- **M87* saturates the Bekenstein bound.**
+
+    The Bekenstein-Hawking entropy of a black hole with M87*'s measured mass
+    exactly equals the Bekenstein bound at its Schwarzschild radius. This is
+    an instance of the universal saturation theorem. -/
+theorem m87_entropy_saturates :
+    bekensteinHawkingEntropy (m87_mass.value : ℝ) =
+    bekensteinBound (schwarzschildRadius (m87_mass.value : ℝ)) (m87_mass.value : ℝ) :=
+  bh_entropy_saturates_bekenstein _
+
+/-- The Bekenstein bound at Sgr A*'s Schwarzschild radius is strictly positive. -/
+theorem sgrA_bekenstein_pos :
+    0 < bekensteinBound (schwarzschildRadius (sgrA_mass.value : ℝ)) (sgrA_mass.value : ℝ) := by
+  rw [← sgrA_entropy_saturates]
+  exact bekensteinHawkingEntropy_pos _ (by simp [sgrA_mass]; norm_num)
+
+/-- The Bekenstein bound at M87*'s Schwarzschild radius is strictly positive. -/
+theorem m87_bekenstein_pos :
+    0 < bekensteinBound (schwarzschildRadius (m87_mass.value : ℝ)) (m87_mass.value : ℝ) := by
+  rw [← m87_entropy_saturates]
+  exact bekensteinHawkingEntropy_pos _ (by simp [m87_mass]; norm_num)
+
+/-! ## Falsification chain -/
+
+/-- **Falsification of super-saturation claims.**
+
+    Any theory T that claims a Schwarzschild black hole's entropy EXCEEDS the
+    Bekenstein bound is falsified by the algebraic equality. Since S_BH = bound
+    exactly, no theory can consistently claim S > bound.
+
+    This is Popper's falsifiability criterion applied to black hole thermodynamics:
+    the algebraic saturation proof serves as the "experimental" refutation. -/
+theorem bekenstein_falsifies_supersaturation (T : Prop) (M : ℝ)
+    (hT : T → bekensteinBound (schwarzschildRadius M) M < bekensteinHawkingEntropy M) :
+    ¬ T := by
+  intro hT_true
+  have hsat := bh_entropy_saturates_bekenstein M
+  linarith [hT hT_true]
+
+/-- **Falsification variant using the direct Bekenstein bound form.**
+
+    Any theory claiming that a black hole with Schwarzschild radius 2M and
+    energy M has entropy exceeding 4*pi*M^2 is falsified, because the
+    Bekenstein bound at (2M, M) equals exactly 4*pi*M^2. -/
+theorem bekenstein_falsifies_excess_entropy (T : Prop) (M : ℝ)
+    (hT : T → bekensteinBound (2 * M) M < 4 * Real.pi * M ^ 2) :
+    ¬ T := by
+  intro hT_true
+  have hsat := bekenstein_saturation M
+  linarith [hT hT_true]
+
+/-! ## Type checks -/
+
+#check bekensteinHawkingEntropy
+#check schwarzschildRadius
+#check bekenstein_saturation
+#check bh_entropy_le_bekenstein
+#check bh_entropy_saturates_bekenstein
+#check bekensteinHawkingEntropy_nonneg
+#check bekensteinHawkingEntropy_pos
+#check sgrA_mass
+#check m87_mass
+#check sgrA_mass_positive
+#check m87_mass_positive
+#check sgrA_entropy_saturates
+#check m87_entropy_saturates
+#check sgrA_bekenstein_pos
+#check m87_bekenstein_pos
+#check bekenstein_falsifies_supersaturation
+#check bekenstein_falsifies_excess_entropy
+
+end PhysProof
