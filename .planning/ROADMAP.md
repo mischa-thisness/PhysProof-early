@@ -69,7 +69,10 @@ Plans:
   3. A theorem proves the encoded entropy measurements are consistent with the Bekenstein bound S <= 2*pi*R*E using pi comparison infrastructure
   4. Hydrogen transition frequency data from CODATA is encoded and compared against spectral theory predictions
   5. The pi bounds used are tight (using `pi_gt_three` / tighter bounds), not weakened approximations
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 03-01-PLAN.md -- BekensteinTest.lean: black hole saturation proofs with Sgr A* and M87* EHT data (LEAN-08)
+- [ ] 03-02-PLAN.md -- SpectralTest.lean: Rydberg formula, energy ratio E_2/E_1 = 1/4, 1S-2S consistency (LEAN-09)
 
 ### Phase 4: TestablePrediction Generalization
 **Goal**: A reusable typeclass pattern emerges from the concrete Bell and Bekenstein examples, enabling any future theory-vs-experiment validation to follow the same structure
@@ -201,7 +204,7 @@ Note: Phase 5 (Data Pipeline) can execute in parallel with Phases 1-4 (Lean work
 |-------|----------------|--------|-----------|
 | 1. Lean Core Infrastructure | 0/2 | Planning complete | - |
 | 2. Bell Test Showcase | 0/1 | Planning complete | - |
-| 3. Bekenstein & Spectral Validation | 0/0 | Not started | - |
+| 3. Bekenstein & Spectral Validation | 0/2 | Planning complete | - |
 | 4. TestablePrediction Generalization | 0/0 | Not started | - |
 | 5. Data Pipeline | 0/0 | Not started | - |
 | 6. Narrative Journey | 0/0 | Not started | - |
