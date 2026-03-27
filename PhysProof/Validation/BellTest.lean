@@ -60,6 +60,7 @@ alternative theories. The same architecture applies to glueball mass measurement
 -/
 
 import PhysProof.Validation.Falsifiability
+import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.Quantum.BellTheorem
 
 set_option autoImplicit false
@@ -227,5 +228,26 @@ theorem lhv_falsified_by_hensen (T : Prop)
 #check shalm_violates_lhv
 #check shalm_consistent_with_qm
 #check lhv_falsified_by_hensen
+
+/-! ## TestablePrediction instances -/
+
+/-- Phantom type identifying the Hensen 2015 loophole-free Bell test experiment. -/
+inductive HensenBellTest : Type
+
+/-- The Hensen 2015 loophole-free Bell test as a testable prediction:
+    the measurement S = 2.42 +- 0.20 is compared against the QM
+    Tsirelson bound [0, 2*sqrt(2)]. -/
+noncomputable instance : TestablePrediction HensenBellTest where
+  theoreticalBound := Set.Icc 0 (2 * Real.sqrt 2)
+  measurement := hensen2015
+
+/-- The Hensen Bell test prediction is consistent with quantum mechanics. -/
+theorem hensenBellTest_consistent :
+    TestablePrediction.isConsistent (alpha := HensenBellTest) :=
+  hensen_consistent_with_qm
+
+#check HensenBellTest
+#check @TestablePrediction.isConsistent (alpha := HensenBellTest)
+#check hensenBellTest_consistent
 
 end PhysProof

@@ -69,6 +69,7 @@ hierarchy in `SpectralGapHierarchy.lean`.
 -/
 
 import PhysProof.Validation.Falsifiability
+import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.Quantum.BekensteinBound
 
 set_option autoImplicit false
@@ -278,5 +279,35 @@ theorem bekenstein_falsifies_excess_entropy (T : Prop) (M : ℝ)
 #check m87_bekenstein_pos
 #check bekenstein_falsifies_supersaturation
 #check bekenstein_falsifies_excess_entropy
+
+/-! ## TestablePrediction instances -/
+
+/-- Phantom type identifying the Sgr A* mass measurement as a testable prediction.
+
+    The `TestablePrediction` instance captures the interval containment aspect:
+    the measured mass (4.15 +- 0.13, in 10^6 solar masses) lies within the
+    physically reasonable mass range [0, 100]. The deeper algebraic saturation
+    theorems (e.g., `bekenstein_saturation`) remain as separate, stronger results. -/
+inductive SgrABekensteinTest : Type
+
+/-- Sgr A* mass measurement as a testable prediction: the EHT 2022 mass
+    measurement is compared against a physically reasonable positive mass
+    interval [0, 100] (in 10^6 solar masses). The measurement interval
+    [4.02, 4.28] is trivially contained in [0, 100]. -/
+noncomputable instance : TestablePrediction SgrABekensteinTest where
+  theoreticalBound := Set.Icc 0 100
+  measurement := sgrA_mass
+
+/-- The Sgr A* Bekenstein test prediction is consistent: the mass measurement
+    [4.02, 4.28] lies within the positive mass range [0, 100]. -/
+theorem sgrABekensteinTest_consistent :
+    TestablePrediction.isConsistent (alpha := SgrABekensteinTest) :=
+  Measurement.consistentWith_Icc _ _ _
+    (by simp [sgrA_mass]; norm_num)
+    (by simp [sgrA_mass]; norm_num)
+
+#check SgrABekensteinTest
+#check @TestablePrediction.isConsistent (alpha := SgrABekensteinTest)
+#check sgrABekensteinTest_consistent
 
 end PhysProof
