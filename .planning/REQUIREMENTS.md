@@ -1,21 +1,21 @@
 # Requirements: PhysProof Data Verifier
 
 **Defined:** 2026-03-26
-**Core Value:** Prove that formal mathematics predicts reality — every theorem linked to real experimental data, accessible to anyone with curiosity.
+**Core Value:** Prove that formal mathematics predicts reality -- every theorem linked to real experimental data, accessible to anyone with curiosity.
 
 ## v1 Requirements
 
 ### Lean Validation Module
 
-- [ ] **LEAN-01**: `Measurement` structure encoding rational value ± uncertainty with `Set.Icc` interval
-- [ ] **LEAN-02**: `consistentWith` predicate proving measurement interval ⊆ theoretical bound
+- [ ] **LEAN-01**: `Measurement` structure encoding rational value +/- uncertainty with `Set.Icc` interval
+- [ ] **LEAN-02**: `consistentWith` predicate proving measurement interval is subset of theoretical bound
 - [ ] **LEAN-03**: Uncertainty propagation for addition, subtraction, and scalar multiplication
-- [ ] **LEAN-04**: Falsifiability pattern — if measurement violates bound, theory is falsified (contrapositive)
+- [ ] **LEAN-04**: Falsifiability pattern -- if measurement violates bound, theory is falsified (contrapositive)
 - [ ] **LEAN-05**: Bell/CHSH experimental data encoded (Hensen 2015, Aspect 1982, Giustina 2015, Shalm 2015)
-- [ ] **LEAN-06**: `hensen_consistent_with_qm` — Hensen 2015 S=2.42±0.20 is consistent with Tsirelson bound 2√2
-- [ ] **LEAN-07**: `hensen_violates_lhv` — Hensen 2015 S=2.42±0.20 violates classical bound S≤2
+- [ ] **LEAN-06**: `hensen_consistent_with_qm` -- Hensen 2015 S=2.42+/-0.20 is consistent with Tsirelson bound 2*sqrt(2)
+- [ ] **LEAN-07**: `hensen_violates_lhv` -- Hensen 2015 S=2.42+/-0.20 violates classical bound S<=2
 - [ ] **LEAN-08**: Bekenstein bound validation with black hole entropy data (Sgr A*, M87*)
-- [ ] **LEAN-09**: Spectral theory validation — hydrogen transition predictions vs CODATA measurements
+- [ ] **LEAN-09**: Spectral theory validation -- hydrogen transition predictions vs CODATA measurements
 - [ ] **LEAN-10**: `TestablePrediction` typeclass for reusable theory-vs-experiment pattern
 
 ### Data Pipeline (Cloudflare Worker + KV)
@@ -29,16 +29,16 @@
 
 ### Narrative Journey (Guided Experience)
 
-- [ ] **NAR-01**: 4+ claim cards (mass gap, Bell nonlocality, Bekenstein, spectral theory) each with theorem → proof → prediction → experiment → verdict flow
+- [ ] **NAR-01**: 4+ claim cards (mass gap, Bell nonlocality, Bekenstein, spectral theory) each with theorem -> proof -> prediction -> experiment -> verdict flow
 - [ ] **NAR-02**: Scrollytelling progression through each claim using Scrollama.js
 - [ ] **NAR-03**: Expandable Lean proof snippets with KaTeX-rendered mathematics
 - [ ] **NAR-04**: Experimental data points appearing with animated transitions as user scrolls
-- [ ] **NAR-05**: Verdict display — green checkmark with "Nature obeys the bound. Lean proved it. Experiments confirm it."
-- [ ] **NAR-06**: Accessible to a curious non-physicist — plain language explanations alongside formal statements
+- [ ] **NAR-05**: Verdict display -- green checkmark with "Nature obeys the bound. Lean proved it. Experiments confirm it."
+- [ ] **NAR-06**: Accessible to a curious non-physicist -- plain language explanations alongside formal statements
 
 ### Data Explorer (Drill-Down)
 
-- [ ] **EXP-01**: Dataset browser — click any dataset (PDG, Bell, Lattice QCD, etc.) to see all measurements
+- [ ] **EXP-01**: Dataset browser -- click any dataset (PDG, Bell, Lattice QCD, etc.) to see all measurements
 - [ ] **EXP-02**: Each measurement links to its Lean proof module and shows formal status
 - [ ] **EXP-03**: Cross-reference panel showing which theorems a measurement validates
 - [ ] **EXP-04**: Live API refresh button per dataset with visual loading/success/error states
@@ -52,23 +52,23 @@
 
 ### Contradiction Detector
 
-- [ ] **CTR-01**: "What if this measurement violated the bound?" — show cascading theorem failures
+- [ ] **CTR-01**: "What if this measurement violated the bound?" -- show cascading theorem failures
 - [ ] **CTR-02**: D3.js dependency graph visualization with progressive BFS ripple animation (100-200ms per hop)
 - [ ] **CTR-03**: Human-impact summary at end of cascade ("the mass of your body depends on this gap existing")
-- [ ] **CTR-04**: Interactive — user can hypothetically adjust a measurement value and see what breaks
+- [ ] **CTR-04**: Interactive -- user can hypothetically adjust a measurement value and see what breaks
 
 ### Historical Timeline
 
 - [ ] **TIME-01**: Timeline showing when each theorem was mathematically proved vs when experiment confirmed it
-- [ ] **TIME-02**: Highlight predictions that came decades before confirmation (e.g., Dirac 1928 → positron 1932)
-- [ ] **TIME-03**: PhysProof formalization dates overlaid — "and now it's formally verified in Lean4"
+- [ ] **TIME-02**: Highlight predictions that came decades before confirmation (e.g., Dirac 1928 -> positron 1932)
+- [ ] **TIME-03**: PhysProof formalization dates overlaid -- "and now it's formally verified in Lean4"
 
 ### Scientific Visualizations
 
 - [ ] **VIZ-01**: D3.js force-directed subgraph for theorem dependencies within each claim
-- [ ] **VIZ-02**: Animated proof-to-data pipeline flow (4-stage: Theorem → Prediction → Measurement → Verdict)
-- [ ] **VIZ-03**: Uncertainty visualization — error bars, confidence intervals on measurement points
-- [ ] **VIZ-04**: Mass gap pipeline visualization (7-step lattice QCD → continuum flow) with interactive steps
+- [ ] **VIZ-02**: Animated proof-to-data pipeline flow (4-stage: Theorem -> Prediction -> Measurement -> Verdict)
+- [ ] **VIZ-03**: Uncertainty visualization -- error bars, confidence intervals on measurement points
+- [ ] **VIZ-04**: Mass gap pipeline visualization (7-step lattice QCD -> continuum flow) with interactive steps
 
 ### Accessibility & Polish
 
@@ -76,16 +76,16 @@
 - [ ] **A11Y-02**: Keyboard navigation for all interactive features
 - [ ] **A11Y-03**: Data table fallbacks for screen readers
 - [ ] **A11Y-04**: `prefers-reduced-motion` support for all animations
-- [ ] **A11Y-05**: Mobile responsive layout (3-col → 2-col → 1-col)
+- [ ] **A11Y-05**: Mobile responsive layout (3-col -> 2-col -> 1-col)
 
 ## v2 Requirements
 
 ### Advanced Lean Validation
 
-- **LEAN-V2-01**: Prediction derivation — derive Rydberg constant from hydrogen Hamiltonian formal structure
-- **LEAN-V2-02**: Multiplication uncertainty propagation (δ(a*b) = |a|δb + |b|δa + δaδb)
-- **LEAN-V2-03**: Connection to `CertifiedApproximation.lean` — bridge computed predictions to experimental data
-- **LEAN-V2-04**: Lattice QCD mass gap data validation (glueball mass ≈ 1.71 GeV)
+- **LEAN-V2-01**: Prediction derivation -- derive Rydberg constant from hydrogen Hamiltonian formal structure
+- **LEAN-V2-02**: Multiplication uncertainty propagation (delta(a*b) = |a|*delta(b) + |b|*delta(a) + delta(a)*delta(b))
+- **LEAN-V2-03**: Connection to `CertifiedApproximation.lean` -- bridge computed predictions to experimental data
+- **LEAN-V2-04**: Lattice QCD mass gap data validation (glueball mass ~ 1.71 GeV)
 
 ### Advanced Visualization
 
@@ -104,8 +104,8 @@
 | Feature | Reason |
 |---------|--------|
 | Statistical hypothesis testing (p-values) | Orthogonal to formal verification; would add complexity without mathematical certainty |
-| Floating-point arithmetic in Lean | Unsound; violates PhysProof's correctness guarantee. Use ℚ throughout |
-| `Decidable` for ℝ comparisons | Impossible in Mathlib; use Prop-valued statements proved by tactics |
+| Floating-point arithmetic in Lean | Unsound; violates PhysProof's correctness guarantee. Use rational throughout |
+| `Decidable` for real comparisons | Impossible in Mathlib; use Prop-valued statements proved by tactics |
 | Automatic unit conversion framework | Premature abstraction; manually convert to natural units |
 | `native_decide` for real comparisons | Requires external ComputableReal dependency; use squaring trick instead |
 | General numerical integration in Lean | Far beyond scope; use `CertifiedApprox` for specific values |
@@ -122,51 +122,51 @@
 | LEAN-05 | Phase 2 | Pending |
 | LEAN-06 | Phase 2 | Pending |
 | LEAN-07 | Phase 2 | Pending |
-| LEAN-08 | Phase 4 | Pending |
-| LEAN-09 | Phase 4 | Pending |
-| LEAN-10 | Phase 5 | Pending |
-| DATA-01 | Phase 3 | Pending |
-| DATA-02 | Phase 3 | Pending |
-| DATA-03 | Phase 3 | Pending |
-| DATA-04 | Phase 3 | Pending |
-| DATA-05 | Phase 3 | Pending |
-| DATA-06 | Phase 3 | Pending |
+| LEAN-08 | Phase 3 | Pending |
+| LEAN-09 | Phase 3 | Pending |
+| LEAN-10 | Phase 4 | Pending |
+| DATA-01 | Phase 5 | Pending |
+| DATA-02 | Phase 5 | Pending |
+| DATA-03 | Phase 5 | Pending |
+| DATA-04 | Phase 5 | Pending |
+| DATA-05 | Phase 5 | Pending |
+| DATA-06 | Phase 5 | Pending |
 | NAR-01 | Phase 6 | Pending |
 | NAR-02 | Phase 6 | Pending |
 | NAR-03 | Phase 6 | Pending |
 | NAR-04 | Phase 6 | Pending |
 | NAR-05 | Phase 6 | Pending |
 | NAR-06 | Phase 6 | Pending |
-| EXP-01 | Phase 7 | Pending |
-| EXP-02 | Phase 7 | Pending |
-| EXP-03 | Phase 7 | Pending |
-| EXP-04 | Phase 7 | Pending |
-| EXP-05 | Phase 7 | Pending |
-| LIVE-01 | Phase 8 | Pending |
-| LIVE-02 | Phase 8 | Pending |
-| LIVE-03 | Phase 8 | Pending |
-| CTR-01 | Phase 9 | Pending |
-| CTR-02 | Phase 9 | Pending |
-| CTR-03 | Phase 9 | Pending |
-| CTR-04 | Phase 9 | Pending |
-| TIME-01 | Phase 10 | Pending |
-| TIME-02 | Phase 10 | Pending |
-| TIME-03 | Phase 10 | Pending |
-| VIZ-01 | Phase 11 | Pending |
-| VIZ-02 | Phase 11 | Pending |
-| VIZ-03 | Phase 11 | Pending |
-| VIZ-04 | Phase 11 | Pending |
-| A11Y-01 | Phase 12 | Pending |
-| A11Y-02 | Phase 12 | Pending |
-| A11Y-03 | Phase 12 | Pending |
-| A11Y-04 | Phase 12 | Pending |
-| A11Y-05 | Phase 12 | Pending |
+| VIZ-01 | Phase 7 | Pending |
+| VIZ-02 | Phase 7 | Pending |
+| VIZ-03 | Phase 7 | Pending |
+| EXP-01 | Phase 8 | Pending |
+| EXP-02 | Phase 8 | Pending |
+| EXP-03 | Phase 8 | Pending |
+| EXP-04 | Phase 8 | Pending |
+| EXP-05 | Phase 8 | Pending |
+| LIVE-01 | Phase 9 | Pending |
+| LIVE-02 | Phase 9 | Pending |
+| LIVE-03 | Phase 9 | Pending |
+| CTR-01 | Phase 10 | Pending |
+| CTR-02 | Phase 10 | Pending |
+| CTR-03 | Phase 10 | Pending |
+| CTR-04 | Phase 10 | Pending |
+| TIME-01 | Phase 11 | Pending |
+| TIME-02 | Phase 11 | Pending |
+| TIME-03 | Phase 11 | Pending |
+| VIZ-04 | Phase 12 | Pending |
+| A11Y-01 | Phase 13 | Pending |
+| A11Y-02 | Phase 13 | Pending |
+| A11Y-03 | Phase 13 | Pending |
+| A11Y-04 | Phase 13 | Pending |
+| A11Y-05 | Phase 13 | Pending |
 
 **Coverage:**
-- v1 requirements: 43 total
-- Mapped to phases: 43
-- Unmapped: 0 ✓
+- v1 requirements: 46 total
+- Mapped to phases: 46
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-03-26*
-*Last updated: 2026-03-26 after initial definition*
+*Last updated: 2026-03-26 after roadmap creation (13 phases)*

@@ -1154,3 +1154,229 @@ Build completed successfully.
 3. **`dispatchBlock_matching_decBranch`** (TuringComplete): Mechanical — follows inc pattern. Agent hit limit.
 4. **`yosida_exp_diff_bound_on_domain`** (Semigroup): Medium. Agent hit limit.
 5. **Fix `tensorToLinearMap_basis_
+
+<!-- GSD:project-start source:PROJECT.md -->
+## Project
+
+**PhysProof Data Verifier**
+<!-- GSD:project-end -->
+
+<!-- GSD:stack-start source:codebase/STACK.md -->
+## Technology Stack
+
+## Languages
+- Lean 4 v4.29.0-rc6 — all formalization and proof code in `PhysProof/`
+- Python 3.14.3 — session tooling, sorry scanner, dashboard data pipeline (`scripts/*.py`)
+- JavaScript (ES module) — Cloudflare Worker dashboard backend (`dashboard/src/index.js`)
+- Bash — session lifecycle scripts, build wrappers, deploy automation (`scripts/*.sh`)
+## Runtime
+- Linux (x86_64, CachyOS kernel 6.19.7)
+- Lean runtime managed by **elan** (Lean version manager), installed at `~/.elan/bin/`
+- Lake v5.0.0 (bundled with Lean 4.29.0-rc6) — Lean build tool and package manager
+- npm (Node.js v25.7.0) — dashboard devDependencies only
+- Lockfile: `lake-manifest.json` (pinned Lean packages), `dashboard/package-lock.json` (npm)
+## Frameworks
+- Lean 4 — dependently-typed proof assistant and programming language
+- Mathlib v4.29.0-rc6 (rev `5c8398d`) — primary math library; the single most important dependency
+- Cloudflare Workers (runtime `2025-12-01`) — serverless edge runtime for dashboard
+- Wrangler v4.72.0 (devDependency) — local dev server for dashboard (`npx wrangler dev`)
+- `lake` — builds Lean, downloads precompiled oleans from Mathlib cache
+- `make` — orchestrates all project workflows via `Makefile`
+- Python stdlib only — no third-party Python packages required
+## Key Dependencies
+- `mathlib` v4.29.0-rc6 (leanprover-community) — analysis, topology, algebra, functional calculus; the foundation for all PhysProof proofs
+- `batteries` (leanprover-community, pinned to `bd58e35`) — extended Lean standard library utilities
+- `aesop` (leanprover-community, pinned to `c336170`) — automated proof search tactic
+- `plausible` (leanprover-community) — random testing / property-based testing for Lean
+- `LeanSearchClient` (leanprover-community) — Mathlib search integration
+- `importGraph` (leanprover-community) — import dependency analysis
+- `proofwidgets` v0.0.92 (leanprover-community) — interactive proof widgets in VS Code
+- `Qq` / quote4 (leanprover-community) — typed metaprogramming quotation
+- `Cli` v4.29.0-rc6 (leanprover) — command-line argument parsing
+## Configuration
+- `autoImplicit = false` — no implicit variables introduced automatically
+- `relaxedAutoImplicit = false` — strict mode
+- `maxHeartbeats = 500000` — raised timeout for complex proofs (10× default)
+- `maxSynthPendingDepth = 3` — typeclass resolution depth limit
+- `pp.unicode.fun = true` — pretty-print `fun a ↦ b`
+- `weak.linter.mathlibStandardSet = true` — Mathlib linting standards
+- `PHYSPROOF_DASH_URL` — dashboard URL (e.g., `https://physproof.thisness.us`)
+- `PHYSPROOF_SYNC_KEY` — bearer key for dashboard API write endpoints
+- `HYPOTHESIS_API_TOKEN` — hypothes.is API token for annotation ingestion
+- `lakefile.toml` — Lake project config, dependency declarations
+- `lean-toolchain` — pins exact Lean version (`leanprover/lean4:v4.29.0-rc6`)
+- `lake-manifest.json` — locked dependency revisions
+- `dashboard/wrangler.toml` — Cloudflare Worker config; KV namespace binding
+## Platform Requirements
+- elan installed (manages Lean/Lake versions)
+- `lake exe cache get` required before first build (downloads precompiled Mathlib oleans; compiling from source takes hours)
+- Python 3 (stdlib only) required for session tooling
+- Node.js + npm required only for dashboard local development (`npx wrangler dev`)
+- 1Password CLI (`op`) required for dashboard deployment (fetches Cloudflare Global API Key)
+- `dig` utility required for DNS resolution in `emit.sh` and `push-dashboard.sh`
+- Dashboard: Cloudflare Workers (account `0e9177e2217d7e43ef906314`, zone `thisness.us`)
+- Live at: `https://physproof.thisness.us/`
+- KV storage: Cloudflare KV namespace `3997ceb3dec04d4b87bfbaaa20262a23` (binding: `PHYSPROOF`)
+- Source hosting: Forgejo (`git@forgejo:mischa/PhysProof.git`) + SourceHut mirror (`git@git.sr.ht:~thisness-us/PhysProof-alpha`)
+<!-- GSD:stack-end -->
+
+<!-- GSD:conventions-start source:CONVENTIONS.md -->
+## Conventions
+
+## Language and Project Settings
+- `autoImplicit = false` — all variables must be explicitly introduced
+- `relaxedAutoImplicit = false` — no implicit argument inference shortcuts
+- `weak.linter.mathlibStandardSet = true` — Mathlib standard linting rules
+- `maxHeartbeats = 500000` — raised for complex analysis proofs
+- `maxSynthPendingDepth = 3`
+## File Header Convention
+## Main definitions
+* `PhysProof.SomeName` — description
+## Key results
+* `theorem_name` — what it proves
+## Connection to Yang-Mills
+## Naming Conventions (follow Mathlib exactly)
+## Namespace Pattern
+## Noncomputable Marking
+- `PhysProof/Foundations/ItFromBit/Brainfuck.lean`
+- `PhysProof/Foundations/ItFromBit/Interpreter.lean`
+- `PhysProof/Foundations/ItFromBit/TuringComplete.lean`
+- `PhysProof/Foundations/ItFromBit/GapDetector.lean`
+- `PhysProof/Foundations/ItFromBit/GapCorrectness.lean`
+- `PhysProof/Foundations/ItFromBit/ItFromBit.lean`
+## Import Policy
+## Variable Declarations
+## Documentation Standards
+- The mathematical definition
+- The physics interpretation
+- Any subtle distinctions from related concepts
+## Physics context
+## Mathematical properties
+## Sorry Documentation
+## Attribute Usage
+## Proof Style
+- `ext ⟨x, hx⟩` — extensionality with immediate destructuring
+- `simp only [...]` — explicit simp, never bare `simp` in final proofs
+- `exact?` / `apply?` — used for discovery, results then inlined
+- `omega` — arithmetic on `Nat` / `Int`
+- `nlinarith` — nonlinear arithmetic (e.g., Lorentz matrix identity proofs)
+- `native_decide` — used in ItFromBit roundtrip proofs for character-level facts
+- `linear_combination` — for goals of the form `a = b` provable by linear
+- `termination_by cs => cs.length` with `decreasing_by all_goals omega` —
+## Inner Product Convention
+## Error Handling
+- **Total functions**: Fuel-bounded BF interpreter returns `Option`, not a
+- **Obligatory hypotheses**: Functions that can fail take a proof of
+- **Subtype encoding**: Domain restrictions use subtype values
+## Formatting Observations
+- 2-space indentation throughout
+- Lines kept under ~100 characters where practical
+- Multi-line function signatures: one argument per line, aligned with opening paren
+- Structure field docstrings use `/-- ... -/` inside the `where` block
+<!-- GSD:conventions-end -->
+
+<!-- GSD:architecture-start source:ARCHITECTURE.md -->
+## Architecture
+
+## Pattern Overview
+- A single ultimate theorem (`yang_mills_existence_and_mass_gap`) drives all module existence
+- Every module exists because something above it in the dependency chain needs it
+- Infrastructure is built bottom-up but designed top-down: the theorem statement is written first, then its dependencies
+- `sorry` is used as a typed hole: it signals "this shape of thing is needed here" rather than "this is unfinished"
+- Two parallel proof strategies (lattice and Euclidean/OS) both targeting the same theorem statement
+## Layers
+- Purpose: Base types, physical constants, and global conventions used by everything
+- Location: `PhysProof/Foundations/`
+- Contains: `Dimension`, `Quantity` (units), named physical constants, metric signature, index types, Minkowski metric
+- Depends on: Mathlib only
+- Used by: All other layers
+- Purpose: Lie groups and representation theory needed by gauge theory
+- Location: `PhysProof/Algebra/LieGroup/`
+- Contains: `MatrixLieGroup`, `CompactSimpleLieGroup` typeclass, representation theory
+- Depends on: Mathlib (`SpecialLinearGroup`, `LieGroup`)
+- Used by: Geometry layer (principal bundles), Physics/Classical (Yang-Mills action), Targets
+- Purpose: Operator theory and functional analysis not in Mathlib
+- Location: `PhysProof/Analysis/`
+- Contains: `UnboundedOperator`, adjoints, spectrum, spectral measures, PVMs, spectral theorem, Stone's theorem, C₀-semigroups, Schwartz distributions, operator-valued distributions, Gaussian measures, reflection positivity
+- Depends on: Mathlib (`InnerProductSpace`, `MeasureTheory`, `SchwartzMap`)
+- Used by: Physics/Quantum, Physics/QFT, Targets
+- Purpose: Fiber bundles and differential geometry for gauge theory
+- Location: `PhysProof/Geometry/`
+- Contains: `PrincipalBundle`, `ConnectionForm`, curvature 2-form, gauge transformations, associated bundles, Hodge star
+- Depends on: Algebra layer (Lie groups), Mathlib (`FiberBundle`, `SmoothManifold`)
+- Used by: Physics/Classical (Yang-Mills classical), Targets (Phase 5)
+- Purpose: Classical and quantum physics theories built on Analysis + Algebra + Geometry
+- Location: `PhysProof/Physics/`
+- Sub-layers:
+- Depends on: All lower layers
+- Used by: Targets
+- Purpose: Formalize Wheeler's "It from Bit" thesis computationally; provide a computable characterization of the mass gap
+- Location: `PhysProof/Foundations/ItFromBit/`
+- Contains: Brainfuck syntax/semantics, fuel-bounded interpreter, gap detector programs, Turing completeness (RM simulation), gap correctness, It from Bit capstone
+- Depends on: Mathlib only (MUST remain computable — no `noncomputable`)
+- Used by: `Targets/ItFromBitBridge.lean`, `Targets/YangMillsMassGap.lean`
+- Purpose: Final theorem statements for the Clay Millennium Problem and related results
+- Location: `PhysProof/Targets/`
+- Contains: `YangMillsMassGap.lean` (THE theorem), `MassGapFromLattice.lean` (lattice strategy), `MassGapFromOS.lean` (Euclidean strategy), `ItFromBitBridge.lean` (computation ↔ spectral gap), `SpectralGapUndecidability.lean`, `SpectralGapHierarchy.lean`
+- Depends on: All layers
+- Used by: Nothing (leaf nodes)
+## Data Flow
+```
+```
+```
+```
+```
+```
+## Key Abstractions
+- Purpose: An operator with dense domain D ⊆ H and linear map D → H; replaces missing Mathlib type
+- Examples: `PhysProof/Analysis/UnboundedOperator/Basic.lean` (core), `Adjoint.lean` (self-adjointness), `Spectrum.lean` (resolvent/spectrum)
+- Pattern: `structure` with fields `domain : Submodule ℂ H`, `domain_dense : Dense domain`, `toFun : domain →ₗ[ℂ] H`
+- Purpose: All 7 Wightman axioms packaged as a structure; the formal definition of a QFT
+- Examples: `PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean`
+- Pattern: large `structure` with axiom fields; `hasMassGap`, `isNontrivial`, `hasClassicalLimit` are derived predicates
+- Purpose: The projection-valued measure of a self-adjoint operator; the precise definition of the mass gap
+- Examples: `PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean`
+- Pattern: `HasMassGap` requires `0 < Δ`, `E.pvm.proj (Set.Ioo 0 Δ) = zero`, `E.pvm.proj (Set.Ici Δ) ≠ zero`
+- Purpose: Marks the gauge group G as compact and simple — required by the Millennium theorem statement
+- Examples: `PhysProof/Algebra/LieGroup/CompactSimple.lean`
+- Pattern: Typeclass extending `LieGroup`, `CompactSpace`, `SimpleGroup`
+- Purpose: Discrete integer approximation of spectra, used by BF gap detector; bridges computation to analysis
+- Examples: `PhysProof/Targets/ItFromBitBridge.lean`, `PhysProof/Foundations/ItFromBit/ItFromBit.lean`
+## Entry Points
+- Location: `PhysProof.lean`
+- Triggers: `lake build PhysProof` — imports all 60+ files in dependency order
+- Responsibilities: Defines the full import DAG; acts as the library's public API surface
+- Location: `PhysProof/Targets/YangMillsMassGap.lean`
+- Triggers: Scientific focus of the project; `#print axioms yang_mills_existence_and_mass_gap`
+- Responsibilities: States the Millennium theorem, partial results, It from Bit corollary, and axiom audit trail
+- Location: `Makefile`
+- Triggers: `make build`, `make check F=...`, `make session`, `make end`, `make parallel`
+- Responsibilities: Wraps `lake build`, `scripts/lean-oracle.sh`, session lifecycle, dashboard deployment
+## Error Handling
+- `sorry` with mandatory `-- SORRY STATUS:` comment serves as a typed placeholder; the type checker enforces the correct type even for sorry'd terms
+- `#print axioms TheoremName` is used at build time (in source files) to audit axiom dependencies — `sorryAx` is expected; anything else is a red flag
+- `-- SORRY STATUS: Known theorem, not yet formalized` / `-- DIFFICULTY:` / `-- STRATEGY:` / `-- REFERENCE:` is the mandated sorry documentation format
+- Session-end scripts (`make end`, `scripts/end-session.sh`) run `sorry-scan.sh` to recount sorry status and update `.sorry-db`
+- `scripts/detect-vacuous.py` detects sorry'd theorems with vacuously true statements (audit finding: `spectral_theorem` had `∃! E, True`)
+## Cross-Cutting Concerns
+<!-- GSD:architecture-end -->
+
+<!-- GSD:workflow-start source:GSD defaults -->
+## GSD Workflow Enforcement
+
+Before using Edit, Write, or other file-changing tools, start work through a GSD command so planning artifacts and execution context stay in sync.
+
+Use these entry points:
+- `/gsd:quick` for small fixes, doc updates, and ad-hoc tasks
+- `/gsd:debug` for investigation and bug fixing
+- `/gsd:execute-phase` for planned phase work
+
+Do not make direct repo edits outside a GSD workflow unless the user explicitly asks to bypass it.
+<!-- GSD:workflow-end -->
+
+<!-- GSD:profile-start -->
+## Developer Profile
+
+> Profile not yet configured. Run `/gsd:profile-user` to generate your developer profile.
+> This section is managed by `generate-claude-profile` -- do not edit manually.
+<!-- GSD:profile-end -->
