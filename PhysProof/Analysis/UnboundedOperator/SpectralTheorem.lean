@@ -931,16 +931,29 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
   sorry
   -- SORRY STATUS: E.ib(rz) is left inverse of (T-z) on D(T)
   -- DIFFICULTY: Hard (~80 lines)
-  -- STRATEGY (session 106):
-  --   1. Tx = lim_n E.ib(tfc(idℂ,n))(x) (from tendsto_tfc + Represents)
-  --   2. E.ib(rz)(Tx - z·x) = lim_n E.ib(rz)(E.ib(tfc(idℂ,n))(x)) - z·E.ib(rz)(x)
-  --      by continuity of E.ib(rz) and linearity
-  --   3. = lim_n E.ib(rz·tfc(idℂ,n))(x) - z·E.ib(rz)(x) by integralBounded_comp
-  --   4. At integer k: rz(k)·tfc(k,n) - z·rz(k) = (k-z)/(k-z) = 1 for |k|≤n
-  --   5. The step approximation equals stepApprox(E, 1, M) for M ≤ n
-  --   6. Taking the limit: E.ib(h_n)(x) = x + tail → x as n → ∞
+  -- STRATEGY (session 107, corrected from session 106):
+  --   Define h(t) = 1 + z·rz(t) = t/(t-z) (bounded by 1 + |z|/|Im z|).
+  --   (A) Two sequences both converge to R(Tx-z·x):
+  --       Seq 1: ib(rz·tfc(id,n))(x) - z·R(x) → R(Tx-z·x)
+  --         by integralBounded_comp + CLM continuity.
+  --       Seq 2 (same terms): → ib(h)(x) - z·R(x) = x
+  --         by step decomposition + diagonal convergence.
+  --   (B) ib(h)(x) = x + z·R(x) from step decomposition:
+  --       stepApprox(h,N)(x) = stepApprox(1,N)(x) + z·stepApprox(rz,N)(x)
+  --       → ib(1)(x) + z·ib(rz)(x) = x + z·R(x).
+  --   (C) ib(rz·tfc(id,n))(x) → ib(h)(x) from step agreement + stabilization:
+  --       At integer k with |k|≤n: (rz·tfc(id,n))(k) = k/(k-z) = h(k)
+  --         (resolventFun_mul_tfc_eq_at_int, proved below near tfc).
+  --       So stepApprox(rz·tfc(id,n), N)(x) = stepApprox(h, N)(x) for N ≤ n+1.
+  --       Since rz·tfc(id,n) is 0 outside [-n,n], its step approx stabilizes at n+1,
+  --       hence ib(rz·tfc(id,n))(x) = stepApprox(h, n+1)(x) → ib(h)(x).
+  --   (D) Uniqueness of limits: R(Tx-z·x) = x. QED.
+  --   BLOCKER: Proof needs tfc/tendsto_tfc (defined at line ~1379). Either move this
+  --     theorem block after tfc, or prove a self-contained version without tfc.
+  --   KEY HELPER: resolventFun_mul_tfc_eq_at_int (proved below near tfc)
   -- DEPENDENCIES: integralBounded_comp (proved), tendsto_tfc (proved),
-  --   integralBounded_one (proved), ib_indep (proved)
+  --   integralBounded_one (proved), ib_indep (proved),
+  --   resolventFun_mul_tfc_eq_at_int (proved below)
   -- REFERENCE: Reed & Simon Vol I, Thm VIII.6
 
 private theorem resolvent_integralBounded_agree (T : UnboundedOperator H)
@@ -1387,6 +1400,45 @@ private theorem tfc_bdd (f : ℝ → ℂ) (n : ℕ) :
     split_ifs with h
     · exact h
     · simp [Nat.cast_nonneg]⟩
+
+/-- The product resolventFun(z) * tfc(idℂ, n) is bounded. -/
+private theorem resolventFun_mul_tfc_bdd {z : ℂ} (hz : z.im ≠ 0) (n : ℕ) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖(resolventFun z * tfc idℂ n) t‖ ≤ C :=
+  ProjectionValuedMeasure.mul_bdd (resolventFun_bdd hz) (tfc_bdd idℂ n)
+
+/-- The function t ↦ 1 + z/(t-z) is bounded (by 1 + ‖z‖ · ‖rz‖∞). -/
+private theorem one_plus_z_resolvent_bdd {z : ℂ} (hz : z.im ≠ 0) :
+    ∃ (C : ℝ), ∀ (t : ℝ), ‖((1 : ℂ) + z * resolventFun z t)‖ ≤ C := by
+  obtain ⟨Crz, hCrz⟩ := resolventFun_bdd hz
+  exact ⟨1 + ‖z‖ * Crz, fun t => by
+    calc ‖(1 : ℂ) + z * resolventFun z t‖
+        ≤ ‖(1 : ℂ)‖ + ‖z * resolventFun z t‖ := norm_add_le _ _
+      _ = 1 + ‖z * resolventFun z t‖ := by rw [norm_one]
+      _ ≤ 1 + ‖z‖ * ‖resolventFun z t‖ := by linarith [norm_mul_le z (resolventFun z t)]
+      _ ≤ 1 + ‖z‖ * Crz := by linarith [mul_le_mul_of_nonneg_left (hCrz t) (norm_nonneg z)]⟩
+
+/-- Key algebraic identity at integer sampling points: for integer k with |k| ≤ n,
+  (resolventFun z * tfc idℂ n)(k) = 1 + z * resolventFun z k.
+
+  This is because tfc(idℂ, n)(k) = k when |k| ≤ n (the truncation doesn't clip),
+  and rz(k) · k = k/(k-z) = 1 + z/(k-z) = 1 + z · rz(k).
+
+  This identity is THE key algebraic fact for proving ib_resolvent_left_inverse:
+  it shows that the step approximations of rz·tfc(id,n) agree with those of
+  h(t) = 1 + z·rz(t) at all integer points |k| ≤ n. -/
+private theorem resolventFun_mul_tfc_eq_at_int {z : ℂ} (hz : z.im ≠ 0) (n : ℕ)
+    (k : ℤ) (hk : |k| ≤ (n : ℤ)) :
+    (resolventFun z * tfc idℂ n) (k : ℝ) = 1 + z * resolventFun z (k : ℝ) := by
+  simp only [Pi.mul_apply, resolventFun, tfc, idℂ]
+  have hk_norm : ‖(k : ℂ)‖ ≤ (n : ℝ) := by rw [Complex.norm_intCast]; exact_mod_cast hk
+  split_ifs with h
+  · -- ‖(k : ℂ)‖ ≤ n, so tfc didn't clip
+    have hkz : (k : ℂ) - z ≠ 0 := by
+      intro heq; have := congr_arg Complex.im heq
+      simp [Complex.sub_im, Complex.ofReal_im, Complex.intCast_im] at this
+      exact hz this
+    field_simp [hkz]; ring
+  · exact absurd hk_norm h
 
 /-- The integralUnbounded operator's value on a domain element equals
 the `limUnder` of bounded integrals of truncations.
