@@ -1692,7 +1692,7 @@ function getNodeStyle(node, isSelected) {
   var gutFill = isProven ? provenFill : 'var(--node-fill-gut)';
   return {
     sc: isSimulation ? 'var(--phase-9)' : sc, isPlanned: isPlanned, isCritical: isCritical, isAudit: isAudit, isProven: isProven, isAxiom: isAxiom, isSimulation: isSimulation, isGUT: isGUT,
-    stroke: isSimulation ? 'var(--node-stroke-simulation)' : isSelected ? sc : isProven ? 'var(--node-stroke-proven)' : isAxiom ? 'var(--node-stroke-axiom)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--node-stroke-planned)' : isCritical ? 'var(--node-stroke-critical)' : 'var(--node-stroke-default)',
+    stroke: isSimulation ? 'var(--node-stroke-simulation)' : isSelected ? sc : (isProven && isGUT) ? 'var(--phase-8)' : isProven ? 'var(--node-stroke-proven)' : isAxiom ? 'var(--node-stroke-axiom)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--node-stroke-planned)' : isCritical ? 'var(--node-stroke-critical)' : 'var(--node-stroke-default)',
     strokeW: isSimulation ? 2 : isSelected ? 1.5 : isProven ? 1.5 : isAxiom ? 1.2 : isAudit ? 1.2 : isCritical ? 1.5 : 1,
     fill: isSimulation ? 'var(--node-fill-simulation)' : isGUT ? gutFill : isSelected ? 'var(--node-fill-selected)' : isProven ? provenFill : isAxiom ? 'var(--node-fill-axiom)' : isAudit ? 'var(--node-fill-audit)' : isPlanned ? 'var(--node-fill-planned)' : 'var(--node-fill)',
     dash: isAudit ? ' stroke-dasharray="5 2"' : isAxiom ? ' stroke-dasharray="3 1.5"' : isPlanned ? ' stroke-dasharray="4 2"' : '',
@@ -2678,7 +2678,7 @@ function _renderGraphInner(graphEl) {
     var isProven = isProvenNode;
     var isAxiomatized = isAxiomNode;
     var bottomRight = isAudit ? (n.status === 'done' ? '\u2713 audit' : 'gap') : isPlanned ? 'planned' : isProven ? 'proven' : isAxiomatized ? 'axiomatized' : n.sorry+' sorry';
-    var bottomColor = ns.isSimulation ? 'var(--simulation-text-muted)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text3)' : isProven ? (isCriticalNode ? 'var(--edge-critical)' : 'var(--status-done)') : isAxiomatized ? 'var(--node-stroke-axiom)' : 'var(--text4)';
+    var bottomColor = ns.isSimulation ? 'var(--simulation-text-muted)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text3)' : isProven ? (isCriticalNode ? 'var(--edge-critical)' : ns.isGUT ? phColor : 'var(--status-done)') : isAxiomatized ? 'var(--node-stroke-axiom)' : 'var(--text4)';
     // Physics pattern background for proven/axiomatized nodes
     if (isProvenNode) {
       // Use node-specific pattern if defined, otherwise generate one on the fly
@@ -2693,14 +2693,15 @@ function _renderGraphInner(graphEl) {
         var ph = 10 + (hash % 16);
         var pa = hash % 360;
         var dynId = 'pp-dyn-' + n.id.replace(/[^a-zA-Z0-9]/g,'');
+        var patStroke = (n.phase === 8) ? phColor : 'var(--status-done)';
         svg += '<defs><pattern id="' + dynId + '" patternUnits="userSpaceOnUse" width="' + pw + '" height="' + ph + '" patternTransform="rotate(' + pa + ')">'
-          + '<path d="M0 ' + (ph/2) + ' Q' + (pw/4) + ' 0 ' + (pw/2) + ' ' + (ph/2) + ' Q' + (3*pw/4) + ' ' + ph + ' ' + pw + ' ' + (ph/2) + '" fill="none" stroke="var(--status-done)" stroke-width="0.8" opacity="0.22"/>'
-          + '<path d="M0 ' + (ph*0.7) + ' Q' + (pw/4) + ' ' + (ph*0.3) + ' ' + (pw/2) + ' ' + (ph*0.7) + ' Q' + (3*pw/4) + ' ' + (ph*1.1) + ' ' + pw + ' ' + (ph*0.7) + '" fill="none" stroke="var(--status-done)" stroke-width="0.5" opacity="0.14"/>'
+          + '<path d="M0 ' + (ph/2) + ' Q' + (pw/4) + ' 0 ' + (pw/2) + ' ' + (ph/2) + ' Q' + (3*pw/4) + ' ' + ph + ' ' + pw + ' ' + (ph/2) + '" fill="none" stroke="' + patStroke + '" stroke-width="0.8" opacity="0.22"/>'
+          + '<path d="M0 ' + (ph*0.7) + ' Q' + (pw/4) + ' ' + (ph*0.3) + ' ' + (pw/2) + ' ' + (ph*0.7) + ' Q' + (3*pw/4) + ' ' + (ph*1.1) + ' ' + pw + ' ' + (ph*0.7) + '" fill="none" stroke="' + patStroke + '" stroke-width="0.5" opacity="0.14"/>'
           + '</pattern></defs>';
         patId = dynId;
       }
       var patRef = 'url(#' + patId + ')';
-      var provenGlowColor = isCriticalNode ? 'var(--edge-critical)' : 'var(--success-text)';
+      var provenGlowColor = isCriticalNode ? 'var(--edge-critical)' : (n.phase === 8) ? phColor : 'var(--success-text)';
       svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5" fill="'+patRef+'"/>';
       // Node heartbeat: proven nodes breathe with staggered animation-delay
       var breathDelay = (nodeBreathIdx * 0.7) % 4;
