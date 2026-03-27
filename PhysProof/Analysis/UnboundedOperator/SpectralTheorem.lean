@@ -1204,6 +1204,62 @@ private theorem stepApprox_product_eq_h (E : ProjectionValuedMeasure H)
     · omega
   exact resolventFun_mul_tfc_eq_at_int hz n j hj_bound
 
+/-- stepApprox at level K+1 equals stepApprox at level K plus two boundary terms:
+  the contributions at j = -(K+1) and j = K.
+
+  stepApprox(f, K+1)(x) = stepApprox(f, K)(x) + f(-(K+1)) · P_{-(K+1)}(x) + f(K) · P_K(x)
+
+  where P_j = E(Ico(j, j+1)). This follows from re-indexing the (K+1)-sum:
+  the inner terms (k = 1,...,2K) match the K-sum, while k = 0 and k = 2K+1 are new. -/
+private theorem stepApprox_succ (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (K : ℕ) (x : H) :
+    (E.stepApprox f (K + 1)) x =
+    (E.stepApprox f K) x +
+      f ((-(K + 1 : ℤ) : ℤ) : ℝ) • (E.proj (Ico ((-(K + 1 : ℤ) : ℤ) : ℝ) ((-(K + 1 : ℤ) : ℤ) + 1 : ℝ))).toClm x +
+      f ((K : ℤ) : ℝ) • (E.proj (Ico ((K : ℤ) : ℝ) ((K : ℤ) + 1 : ℝ))).toClm x := by
+  unfold ProjectionValuedMeasure.stepApprox
+  simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
+  -- The (K+1)-sum is over range(2K+2). Split into {0} ∪ {1,...,2K} ∪ {2K+1}.
+  -- Define the summand at level N
+  set g := fun (N : ℕ) (k : ℕ) =>
+    f ((-(N : ℤ) + k : ℤ) : ℝ) •
+    (E.proj (Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1))).toClm x
+  -- g(K+1, k+1) = g(K, k) for all k (because -(K+1)+(k+1) = -K+k)
+  have h_shift : ∀ k, g (K + 1) (k + 1) = g K k := by
+    intro k; simp only [g]; congr 2 <;> push_cast <;> ring
+  -- g(K+1, 0) is the -(K+1) boundary term
+  have h_left : g (K + 1) 0 =
+      f ((-(K + 1 : ℤ) : ℤ) : ℝ) • (E.proj (Ico ((-(K + 1 : ℤ) : ℤ) : ℝ) ((-(K + 1 : ℤ) : ℤ) + 1))).toClm x := by
+    simp only [g]; congr 2 <;> push_cast <;> ring
+  -- g(K+1, 2K+1) is the K boundary term
+  have h_right : g (K + 1) (2 * K + 1) =
+      f ((K : ℤ) : ℝ) • (E.proj (Ico ((K : ℤ) : ℝ) ((K : ℤ) + 1))).toClm x := by
+    simp only [g]; congr 2 <;> push_cast <;> ring
+  -- range(2K+2) = {0} ∪ {1,...,2K} ∪ {2K+1}
+  -- Sum over range(2K+2) = g(K+1,0) + Σ_{k'=0}^{2K-1} g(K+1,k'+1) + g(K+1,2K+1)
+  -- = left_term + Σ_{k'} g(K,k') + right_term = left_term + K_sum + right_term
+  -- The key: directly rewrite using Finset.sum_range_succ' at both ends
+  -- Actually, let's use the 3-way split explicitly.
+  -- Approach: peel off the first and last terms using Finset.sum_cons/sum_range_succ
+  -- range(2K+2) can be split as: first term 0, then range shifted, then last term 2K+1.
+  -- Use Fin.sum_univ_castSucc or Finset.sum_range_succ.
+  -- Finset.sum_range_succ: Σ_{k∈range(n+1)} f(k) = Σ_{k∈range(n)} f(k) + f(n)
+  have h2K2 : 2 * (K + 1) = 2 * K + 1 + 1 := by omega
+  rw [h2K2, Finset.sum_range_succ]
+  -- Now: Σ_{k∈range(2K+1)} g(K+1,k) + g(K+1,2K+1)
+  have h2K1 : 2 * K + 1 = (2 * K) + 1 := by omega
+  -- We need to also peel off the first term. Use Finset.sum_range_succ' (cons version)
+  -- Finset.sum_range_succ' : Σ_{k∈range(n+1)} f(k) = f(0) + Σ_{k∈range(n)} f(k+1)
+  rw [h2K1, Finset.sum_range_succ']
+  -- Now: (g(K+1,0) + Σ_{k∈range(2K)} g(K+1,k+1)) + g(K+1,2K+1)
+  -- Rewrite g(K+1,k+1) = g(K,k) and boundary terms
+  conv_lhs =>
+    rw [show (∑ i ∈ Finset.range (2 * K), g (K + 1) (i + 1)) =
+      (∑ i ∈ Finset.range (2 * K), g K i) from
+      Finset.sum_congr rfl (fun k _ => h_shift k)]
+  -- The boundary terms just need cast simplification: -(K+1)+0 = -(K+1) and -(K+1)+(2K+1) = K
+  congr 1 <;> (congr 1 <;> (try congr 2) <;> push_cast <;> ring)
+
 /-- Helper: for self-adjoint T and z with Im(z) ≠ 0, the bounded integral
 E.ib(resolventFun z) acts as a left inverse of (T-z) on D(T).
 
@@ -1373,19 +1429,82 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
       _ ≤ C_h * ‖(E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x‖ :=
           mul_le_mul_of_nonneg_right (hC_h (n : ℝ)) (norm_nonneg _)
       _ < ε := by
-          -- Need: ‖P_n(x)‖ < ε / C_h ← ‖P_n(x)‖² < (ε/(C_h+1))² ← S(n+1) - S(n) < (ε/(C_h+1))²
-          -- S(n+1) - S(n) ≥ ‖P_n(x)‖²: the j=n projection is in S(n+1) but not S(n).
-          -- S(n+1) sums over j = -(n+1), ..., n. S(n) sums over j = -n, ..., n-1.
-          -- j=n appears at level n+1 with k = 2n+1 (since j = -(n+1) + (2n+1) = n).
-          -- So ‖P_n(x)‖² is one of the non-negative terms in S(n+1) - S(n).
-          -- Hence ‖P_n(x)‖² ≤ S(n+1) - S(n).
-          -- And S(n+1) - S(n) < (ε/(C_h+1))² (from hN₀ since n ≥ N₀).
-          -- So ‖P_n(x)‖² < (ε/(C_h+1))², hence ‖P_n(x)‖ < ε/(C_h+1) < ε/C_h.
-          -- Then C_h * ‖P_n(x)‖ < C_h * ε/C_h = ε... but need C_h > 0 or handle C_h = 0.
-          -- If C_h = 0 then h = 0 and the norm is 0 < ε.
-          -- Otherwise C_h * (ε/(C_h+1)) < ε.
-          -- Actually: C_h * ‖P_n(x)‖ ≤ C_h * √(S(n+1) - S(n)) < C_h * (ε/(C_h+1)) < ε.
-          sorry
+          -- Abbreviate the projection term
+          set Pnx := (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x
+          -- Step 1: S(n+1) - S(n) < (ε/(C_h+1))² from Cauchy + monotonicity
+          have hn1 : n + 1 ≥ N₀ := Nat.le_succ_of_le hn
+          have h_mono_n : S n ≤ S (n + 1) := hS_mono (Nat.le_succ n)
+          have h_diff_lt : S (n + 1) - S n < (ε / (C_h + 1)) ^ 2 := by
+            have h_dist := hN₀ n hn (n + 1) hn1
+            rwa [dist_comm, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr h_mono_n)] at h_dist
+          -- Step 2: S(n) + ‖Pnx‖² ≤ S(n+1)
+          -- S(n+1) sums g(n+1,k) for k ∈ range(2(n+1)). Re-indexing S(n) via k↦k+1
+          -- embeds it as a sub-sum. The extra term at k=2n+1 gives ‖Pnx‖².
+          -- Define the summand at level N
+          set g := fun (N : ℕ) (k : ℕ) =>
+            ‖(E.proj (Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1))).toClm x‖ *
+            ‖(E.proj (Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1))).toClm x‖
+          -- g(n, k) = g(n+1, k+1) for all k
+          have h_reindex : ∀ k, g n k = g (n + 1) (k + 1) := by
+            intro k; simp only [g]; congr 3 <;> push_cast <;> ring
+          -- S(n) = Σ over re-indexed subset {1,...,2n} of range(2n+2)
+          have hSn_eq : S n = (Finset.image (· + 1) (Finset.range (2 * n))).sum (g (n + 1)) := by
+            conv_lhs => rw [show S n = (Finset.range (2 * n)).sum (g n) from rfl]
+            rw [Finset.sum_image (fun a _ b _ hab => by omega)]
+            exact Finset.sum_congr rfl (fun k _ => h_reindex k)
+          -- The image is a subset of range(2n+2)
+          have h_sub : Finset.image (· + 1) (Finset.range (2 * n)) ⊆ Finset.range (2 * (n + 1)) := by
+            intro k hk; rw [Finset.mem_image] at hk; obtain ⟨j, hj, rfl⟩ := hk
+            rw [Finset.mem_range] at hj ⊢; omega
+          -- k=2n+1 is in range(2n+2) but NOT in the re-indexed image
+          have h_2n1_mem : 2 * n + 1 ∈ Finset.range (2 * (n + 1)) := by
+            rw [Finset.mem_range]; omega
+          have h_2n1_not : 2 * n + 1 ∉ Finset.image (· + 1) (Finset.range (2 * n)) := by
+            rw [Finset.mem_image]; rintro ⟨j, hj, hjk⟩
+            rw [Finset.mem_range] at hj; omega
+          -- g(n+1, 2n+1) = ‖Pnx‖² (because -(n+1)+(2n+1) = n)
+          have h_g_eq : g (n + 1) (2 * n + 1) = ‖Pnx‖ * ‖Pnx‖ := by
+            simp only [g, Pnx]; congr 3 <;> push_cast <;> ring
+          -- S(n+1) ≥ sub-sum + single term ≥ S(n) + ‖Pnx‖²
+          have h_ge : S n + ‖Pnx‖ * ‖Pnx‖ ≤ S (n + 1) := by
+            rw [hSn_eq, ← h_g_eq]
+            -- Use {2n+1} ∪ image(+1, range(2n)) ⊆ range(2(n+1))
+            have h_union_sub : {2 * n + 1} ∪ Finset.image (· + 1) (Finset.range (2 * n)) ⊆
+                Finset.range (2 * (n + 1)) := by
+              intro k hk; rw [Finset.mem_union, Finset.mem_singleton] at hk
+              rcases hk with rfl | hk; exact h_2n1_mem; exact h_sub hk
+            have h_disj : Disjoint ({2 * n + 1} : Finset ℕ)
+                (Finset.image (· + 1) (Finset.range (2 * n))) :=
+              Finset.disjoint_singleton_left.mpr h_2n1_not
+            have h_union_le : (({2 * n + 1} ∪ Finset.image (· + 1) (Finset.range (2 * n))).sum
+                (g (n + 1)) : ℝ) ≤ (Finset.range (2 * (n + 1))).sum (g (n + 1)) :=
+              Finset.sum_le_sum_of_subset_of_nonneg h_union_sub (fun k _ _ => mul_self_nonneg _)
+            rw [Finset.sum_union h_disj, Finset.sum_singleton] at h_union_le
+            linarith
+          -- Step 3: ‖Pnx‖² ≤ S(n+1) - S(n) < (ε/(C_h+1))²
+          have h_Pnx_sq_lt : ‖Pnx‖ * ‖Pnx‖ < (ε / (C_h + 1)) ^ 2 := by linarith
+          -- Step 4: ‖Pnx‖ < ε/(C_h+1)
+          have hε_div_pos : (0 : ℝ) < ε / (C_h + 1) := div_pos hε (by linarith)
+          have h_Pnx_lt : ‖Pnx‖ < ε / (C_h + 1) := by
+            by_contra h_neg
+            push_neg at h_neg
+            have : (ε / (C_h + 1)) * (ε / (C_h + 1)) ≤ ‖Pnx‖ * ‖Pnx‖ :=
+              mul_le_mul h_neg h_neg hε_div_pos.le (norm_nonneg _)
+            linarith [sq_nonneg (ε / (C_h + 1))]
+          -- Step 5: C_h * ‖Pnx‖ < ε
+          by_cases hCh_zero : C_h = 0
+          · -- C_h = 0 → C_h * ‖Pnx‖ = 0 < ε
+            simp [hCh_zero]; exact hε
+          · -- C_h > 0 → C_h * (ε/(C_h+1)) < ε
+            have hCh_pos : 0 < C_h := lt_of_le_of_ne hCh_nn (Ne.symm hCh_zero)
+            calc C_h * ‖Pnx‖ < C_h * (ε / (C_h + 1)) :=
+                  mul_lt_mul_of_pos_left h_Pnx_lt hCh_pos
+              _ < ε := by
+                  -- C_h * (ε/(C_h+1)) = ε * (C_h/(C_h+1)) < ε * 1 = ε
+                  have h1 : C_h / (C_h + 1) < 1 := (div_lt_one (by linarith : (0:ℝ) < C_h + 1)).mpr (by linarith)
+                  calc C_h * (ε / (C_h + 1)) = ε * (C_h / (C_h + 1)) := by ring
+                    _ < ε * 1 := mul_lt_mul_of_pos_left h1 hε
+                    _ = ε := mul_one ε
   -- Given the vanishing projection term, the main convergence follows:
   -- ib(prod n)(x) = stepApprox(h, n)(x) + h(n)·P_n(x) → ib(h)(x) + 0 = ib(h)(x)
   -- ib(rz * tfc n)(x) → ib(h)(x)
@@ -1398,16 +1517,101 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
       (fun n => (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n)) x)
       Filter.atTop
       (nhds ((E.integralBounded h_fun (one_plus_z_resolvent_bdd hz)) x)) := by
-    sorry
-    -- SORRY STATUS: Product integralBounded converges to h integralBounded
-    -- DIFFICULTY: Medium (~40 lines)
-    -- STRATEGY: Use diagonal argument: stepApprox(prod n, n)(x) = stepApprox(h, n)(x)
-    --   (proved by stepApprox_product_eq_h), and stepApprox(h, n)(x) → ib(h)(x).
-    --   Show ib(prod n)(x) - stepApprox(prod n, n)(x) → 0 using the stabilization
-    --   argument (prod n vanishes outside [-n,n], so step approx stabilizes; the
-    --   difference from stepApprox(h, n) is at most h(n)·P_n(x) which → 0 by h_proj_vanish).
-    -- DEPENDENCIES: stepApprox_product_eq_h (proved), integralBounded_tendsto_stepApprox (proved),
-    --   h_proj_vanish (sorry'd above)
+    -- STEP A: For each n, ib(rz * tfc n)(x) = stepApprox(h, n)(x) + h_fun(n) · P_n(x)
+    -- by showing stepApprox(rz * tfc n, K)(x) eventually stabilizes (K ≥ n+1) and using
+    -- tendsto_nhds_unique with integralBounded_tendsto_stepApprox.
+    have h_ib_decomp : ∀ n : ℕ,
+        (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n)) x =
+        (E.stepApprox h_fun n) x +
+          h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x := by
+      intro n
+      -- The step approx of (rz * tfc n) stabilizes at level n+1:
+      -- for K ≥ n+1, stepApprox(rz * tfc n, K)(x) = stepApprox(rz * tfc n, n+1)(x)
+      -- because (rz * tfc n)(j) = 0 for integer j with |j| > n.
+      -- First, compute what stabilized value is:
+      -- stepApprox(rz * tfc n, n+1)(x) = stepApprox(rz * tfc n, n)(x) + new terms
+      -- = stepApprox(h, n)(x) + h_fun(n) · P_n(x) + 0
+      -- Key helper: (rz * tfc n)(j) = 0 for integer j with |j| > n
+      have h_vanish : ∀ (j : ℤ), n < |j| → (resolventFun z * tfc idℂ n) (j : ℝ) = 0 := by
+        intro j hj
+        simp only [Pi.mul_apply, tfc, idℂ]
+        -- Goal: resolventFun z ↑j * (if ‖↑↑j‖ ≤ ↑n then ↑↑j else 0) = 0
+        -- where ↑↑j is the ℤ → ℝ → ℂ coercion
+        -- The goal after simp is: resolventFun z ↑j * (if ‖↑↑j‖ ≤ ↑n then ↑↑j else 0) = 0
+        -- where ↑↑j : ℂ is the composite coercion ℤ → ℝ → ℂ
+        -- Need: ¬ ‖↑↑j‖ ≤ ↑n (i.e., the norm condition fails)
+        have h_not_le : ¬ ‖((j : ℤ) : ℝ)‖ ≤ (n : ℝ) := by
+          simp only [Real.norm_eq_abs]; push_neg
+          exact_mod_cast hj
+        -- ‖((j:ℤ):ℝ)‖ = ‖(((j:ℤ):ℝ):ℂ)‖ by Complex.norm_real
+        have h_norm_eq : ‖((j : ℤ) : ℝ)‖ = ‖(((j : ℤ) : ℝ) : ℂ)‖ := (Complex.norm_real _).symm
+        rw [h_norm_eq] at h_not_le
+        rw [if_neg h_not_le, mul_zero]
+      -- stepApprox(rz * tfc n, K) eventually constant at K = n+1
+      -- Proof: for K ≥ n+1, all new sample points j with |j| > n have f(j) = 0.
+      -- We show stepApprox(rz * tfc n, K)(x) = stepApprox(rz * tfc n, n+1)(x) for K ≥ n+1,
+      -- and ib is the limit, so ib = stepApprox(rz * tfc n, n+1)(x).
+      -- Actually, directly show ib(rz * tfc n)(x) = this value using tendsto_nhds_unique.
+      set fn := resolventFun z * tfc idℂ n
+      have h_conv := E.integralBounded_tendsto_stepApprox fn (resolventFun_mul_tfc_bdd hz n) x
+      -- Show stepApprox(fn, K)(x) is eventually constant
+      -- Key: stepApprox(fn, K) for K ≥ n+1 only adds terms at j with |j| > n, which are 0
+      have h_stab : ∀ K : ℕ, n + 1 ≤ K → E.stepApprox fn K x = E.stepApprox fn (n + 1) x := by
+        intro K hK
+        -- Induction: stepApprox(fn, K+1) = stepApprox(fn, K) + two boundary terms = stepApprox(fn, K)
+        -- because both boundary terms vanish (fn(j) = 0 for |j| > n).
+        induction K with
+        | zero => omega
+        | succ K ih =>
+          by_cases hK' : n + 1 ≤ K
+          · -- K ≥ n+1: use IH and show the boundary terms in stepApprox_succ vanish
+            rw [stepApprox_succ E fn K x]
+            have hK_bound : n < |((K : ℤ))| := by
+              rw [Int.abs_natCast]; omega
+            have hK1_bound : n < |(-(↑K + 1 : ℤ))| := by
+              rw [abs_neg, show (↑K + 1 : ℤ) = ((K + 1 : ℕ) : ℤ) from by push_cast; ring,
+                  Int.abs_natCast]; omega
+            rw [h_vanish (K : ℤ) hK_bound, h_vanish (-(↑K + 1 : ℤ)) hK1_bound]
+            simp [zero_smul, add_zero]
+            exact ih hK'
+          · -- K = n: then K+1 = n+1, so it's the base case
+            have : K = n := by omega
+            subst this
+            rfl
+      have h_stab_tend : Filter.Tendsto (fun K => E.stepApprox fn K x)
+          Filter.atTop (nhds (E.stepApprox fn (n + 1) x)) :=
+        tendsto_atTop_of_eventually_const (fun K hK => h_stab K hK)
+      have h_ib_eq := tendsto_nhds_unique h_conv h_stab_tend
+      -- Now decompose stepApprox(fn, n+1)(x) = stepApprox(fn, n)(x) + h_fun(n) · P_n(x)
+      -- (the extra term at j=n when going from level n to n+1, and j=-(n+1) contributes 0)
+      have h_step_decomp : E.stepApprox fn (n + 1) x =
+          (E.stepApprox fn n) x + h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x := by
+        -- Use stepApprox_succ: stepApprox(fn, n+1) = stepApprox(fn, n) + fn(-(n+1))·P + fn(n)·P
+        rw [stepApprox_succ E fn n x]
+        -- fn(-(n+1)) = 0 (vanishes because |-(n+1)| = n+1 > n)
+        have h1 : fn ((-(↑n + 1 : ℤ) : ℤ) : ℝ) = 0 := by
+          exact h_vanish (-(↑n + 1 : ℤ)) (by
+            rw [abs_neg, show (↑n + 1 : ℤ) = ((n + 1 : ℕ) : ℤ) from by push_cast; ring,
+                Int.abs_natCast]; omega)
+        -- fn(n) = h_fun(n) (by resolventFun_mul_tfc_eq_at_int)
+        have h2 : fn ((n : ℤ) : ℝ) = h_fun (n : ℝ) := by
+          exact resolventFun_mul_tfc_eq_at_int hz n (n : ℤ) (by rw [Int.abs_natCast])
+        rw [h1, h2, zero_smul, add_zero]
+        simp only [Int.cast_natCast]
+      -- stepApprox(fn, n) = stepApprox(h, n) by stepApprox_product_eq_h
+      have h_fn_eq_h := stepApprox_product_eq_h E hz n n (le_refl n) x
+      rw [h_ib_eq, h_step_decomp, h_fn_eq_h]
+    -- STEP B: The decomposed sequence → ib(h)(x) + 0 = ib(h)(x)
+    have h_sum_conv : Filter.Tendsto
+        (fun n => (E.stepApprox h_fun n) x +
+          h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x)
+        Filter.atTop
+        (nhds ((E.integralBounded h_fun (one_plus_z_resolvent_bdd hz)) x)) := by
+      have h1 := h_h_conv  -- stepApprox(h, n)(x) → ib(h)(x)
+      have h2 := h_proj_vanish  -- h_fun(n) · P_n(x) → 0
+      convert h1.add h2 using 1
+      rw [add_zero]
+    exact h_sum_conv.congr (fun n => (h_ib_decomp n).symm)
   -- ib(h)(x) = x + z·R(x)
   have h_limit2 : Filter.Tendsto
       (fun n => (E.integralBounded (resolventFun z * tfc idℂ n) (resolventFun_mul_tfc_bdd hz n)) x -
