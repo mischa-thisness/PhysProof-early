@@ -1,16 +1,16 @@
 {
-  "generated": "2026-03-27T09:23:52.851902",
+  "generated": "2026-03-27T16:19:15.996745",
   "stats": {
-    "total_findings": 23,
+    "total_findings": 27,
     "critical": 0,
     "high": 0,
     "medium": 5,
     "weak": 0,
     "low": 0,
-    "files_audited": 108,
-    "files_with_findings": 14,
-    "files_clean": 94,
-    "integrity_avg": 90
+    "files_audited": 118,
+    "files_with_findings": 15,
+    "files_clean": 103,
+    "integrity_avg": 91
   },
   "findings": [
     {
@@ -125,6 +125,34 @@
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
       "line": 665,
       "declaration": "it_from_bit_not_LHV"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 309,
+      "declaration": "grand_unified_bootstrap"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 311,
+      "declaration": "grand_unified_bootstrap"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 313,
+      "declaration": "grand_unified_bootstrap"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 315,
+      "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
@@ -364,7 +392,7 @@
       "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
       "id": "algorithmic_probability",
       "label": "Algorithmic Probability",
-      "phase": 8,
+      "phase": 9,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -374,7 +402,7 @@
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
       "id": "kolmogorov_complexity",
       "label": "Kolmogorov Complexity",
-      "phase": 8,
+      "phase": 9,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -384,7 +412,7 @@
       "file": "PhysProof/Foundations/CellularAutomata.lean",
       "id": "cellular_automata",
       "label": "Cellular Automata",
-      "phase": 8,
+      "phase": 9,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -444,7 +472,7 @@
       "file": "PhysProof/Foundations/ConstructorTheory/InformationMedium.lean",
       "id": "constructor_info_medium",
       "label": "Information Medium",
-      "phase": 8,
+      "phase": 9,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -454,7 +482,7 @@
       "file": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
       "id": "mass_gap_impossible",
       "label": "Mass Gap as Impossibility",
-      "phase": 8,
+      "phase": 9,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -464,7 +492,7 @@
       "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
       "id": "constructor_task",
       "label": "Constructor Tasks",
-      "phase": 8,
+      "phase": 9,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -594,7 +622,7 @@
       "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
       "id": "born_rule_from_bits",
       "label": "Born Rule from Bits",
-      "phase": 8,
+      "phase": 9,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -604,7 +632,7 @@
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
       "id": "martin_lof_randomness",
       "label": "Martin-L\u00f6f Randomness",
-      "phase": 8,
+      "phase": 9,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -624,7 +652,7 @@
       "file": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean",
       "id": "qd_einselection",
       "label": "Einselection",
-      "phase": 8,
+      "phase": 9,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -634,7 +662,7 @@
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
       "id": "qd_envariance",
       "label": "Envariance",
-      "phase": 8,
+      "phase": 9,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -644,7 +672,7 @@
       "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
       "id": "nonlocal_realism",
       "label": "Nonlocal Realism",
-      "phase": 8,
+      "phase": 9,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -653,7 +681,7 @@
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
       "id": "qd_redundancy",
       "label": "QD Redundancy",
-      "phase": 8,
+      "phase": 9,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -663,7 +691,7 @@
       "file": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
       "id": "qd_spectrum_broadcast",
       "label": "Spectrum Broadcast",
-      "phase": 8,
+      "phase": 9,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -673,7 +701,7 @@
       "file": "PhysProof/Foundations/ReversibleComputation.lean",
       "id": "reversible_computation",
       "label": "Reversible Computation",
-      "phase": 8,
+      "phase": 9,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -846,6 +874,62 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+      "id": "gut_anomaly",
+      "label": "Anomaly Cancellation",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+      "id": "gut_coupling",
+      "label": "Coupling Unification",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "id": "gut_georgi_glashow",
+      "label": "Georgi-Glashow SU(5)",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "id": "gut_pati_salam",
+      "label": "Pati-Salam Model",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "id": "gut_spin10",
+      "label": "Spin(10) Model",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "id": "sm_gauge_group",
+      "label": "Standard Model Gauge Group",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "id": "gut_symmetry_breaking",
+      "label": "GUT Symmetry Breaking",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
@@ -1087,7 +1171,7 @@
       "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
       "id": "bekenstein_bound",
       "label": "Bekenstein Bound",
-      "phase": 8,
+      "phase": 9,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
@@ -1097,7 +1181,7 @@
       "file": "PhysProof/Physics/Quantum/BellTheorem.lean",
       "id": "bell_theorem",
       "label": "Bell's Theorem",
-      "phase": 8,
+      "phase": 9,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1152,11 +1236,20 @@
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
       "id": "digital_physics",
       "label": "Digital Physics Bootstrap",
-      "phase": 8,
+      "phase": 9,
       "integrity": 100,
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-18"
+    },
+    {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "id": "grand_unification",
+      "label": "Grand Unified Proof",
+      "phase": 8,
+      "integrity": 100,
+      "findings": 4,
+      "auditDate": "2026-03-27"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1294,6 +1387,15 @@
       "id": "measurement",
       "label": "Measurement",
       "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/SpectralTest.lean",
+      "id": "spectral_test",
+      "label": "Spectral Test",
+      "phase": 3,
       "integrity": 100,
       "findings": 0,
       "contagion": 0

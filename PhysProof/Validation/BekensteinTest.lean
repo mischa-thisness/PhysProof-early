@@ -154,7 +154,7 @@ theorem bekensteinHawkingEntropy_pos (M : ℝ) (hM : 0 < M) :
 
     The Event Horizon Telescope collaboration measured the mass of the
     supermassive black hole at the center of the Milky Way:
-    M = (4.15 +/- 0.13) x 10^6 solar masses.
+    M = (4.15 ± 0.13) x 10^6 solar masses.
 
     We encode the mass in units of 10^6 solar masses (the natural scale for
     Sgr A*). Since the saturation proof is universal (works for ALL M > 0),
@@ -165,15 +165,15 @@ def sgrA_mass : Measurement where
   doi := "10.3847/2041-8213/ac6674"
   year := 2022
   value := 415 / 100        -- 4.15 (in units of 10^6 M_sun)
-  uncertainty := 13 / 100   -- +/- 0.13
+  uncertainty := 13 / 100   -- ± 0.13
   uncertainty_nonneg := by norm_num
-  dimension := Dimension.mass
+  dimension := Dimension.mass_
 
 /-- **M87* mass measurement (EHT 2019).**
 
     The Event Horizon Telescope collaboration measured the mass of the
     supermassive black hole at the center of M87:
-    M = (6.5 +/- 0.7) x 10^9 solar masses.
+    M = (6.5 ± 0.7) x 10^9 solar masses.
 
     We encode the mass in units of 10^9 solar masses (the natural scale for
     M87*). This was the first direct image of a black hole's shadow. -/
@@ -183,9 +183,9 @@ def m87_mass : Measurement where
   doi := "10.3847/2041-8213/ab0ec7"
   year := 2019
   value := 65 / 10          -- 6.5 (in units of 10^9 M_sun)
-  uncertainty := 7 / 10     -- +/- 0.7
+  uncertainty := 7 / 10     -- ± 0.7
   uncertainty_nonneg := by norm_num
-  dimension := Dimension.mass
+  dimension := Dimension.mass_
 
 /-! ## Per-black-hole named theorems -/
 
@@ -223,13 +223,13 @@ theorem m87_entropy_saturates :
 theorem sgrA_bekenstein_pos :
     0 < bekensteinBound (schwarzschildRadius (sgrA_mass.value : ℝ)) (sgrA_mass.value : ℝ) := by
   rw [← sgrA_entropy_saturates]
-  exact bekensteinHawkingEntropy_pos _ (by simp [sgrA_mass]; norm_num)
+  exact bekensteinHawkingEntropy_pos _ (by simp [sgrA_mass])
 
 /-- The Bekenstein bound at M87*'s Schwarzschild radius is strictly positive. -/
 theorem m87_bekenstein_pos :
     0 < bekensteinBound (schwarzschildRadius (m87_mass.value : ℝ)) (m87_mass.value : ℝ) := by
   rw [← m87_entropy_saturates]
-  exact bekensteinHawkingEntropy_pos _ (by simp [m87_mass]; norm_num)
+  exact bekensteinHawkingEntropy_pos _ (by simp [m87_mass])
 
 /-! ## Falsification chain -/
 
