@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-26T16:12:36.867580",
+  "generated": "2026-03-26T16:37:43.441613",
   "stats": {
     "total_findings": 21,
     "critical": 0,
@@ -28,21 +28,21 @@
       "type": "true-placeholder",
       "fix": "add_characteristic_function_identity",
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 134,
+      "line": 135,
       "declaration": "GaussianMeasure"
     },
     {
       "severity": "high",
       "type": "statement-bug",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 209,
+      "line": 210,
       "declaration": "constructSpectralPVM"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2196,
+      "line": 2197,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -66,7 +66,7 @@
       "severity": "MEDIUM",
       "type": "true-placeholder",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 440,
+      "line": 441,
       "declaration": "HorizontalPath"
     },
     {
@@ -97,14 +97,14 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1026,
+      "line": 1027,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1028,
+      "line": 1029,
       "declaration": "freeScalarField_twoPoint"
     },
     {
