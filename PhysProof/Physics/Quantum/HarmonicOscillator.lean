@@ -1557,15 +1557,51 @@ private theorem hermiteFunction_deriv_neighbors (n : ℕ) (x : ℝ) :
     and double it by symmetry. -/
 private theorem integral_sq_exp_neg_sq :
     ∫ x : ℝ, x ^ 2 * Real.exp (-x ^ 2) = Real.sqrt Real.pi / 2 := by
-  sorry
-  -- SORRY STATUS: Gaussian second moment ∫ x²·exp(-x²) = √π/2
-  -- DIFFICULTY: Medium — IBP infrastructure in Lean
-  -- STRATEGY: Use integral_mul_deriv_eq_deriv_mul_of_integrable with u=id, v=-exp(-·²)/2.
-  --   d/dx(-exp(-x²)/2) = x·exp(-x²), so ∫ x·(x·exp(-x²)) = -(∫ 1·(-exp(-x²)/2))
-  --   giving ∫ x²·exp(-x²) = (1/2)·∫ exp(-x²) = √π/2 by integral_exp_neg_sq.
-  --   Integrability: use integrable_rpow_mul_exp_neg_mul_sq (s=2 rpow).
-  -- DEPENDENCIES: integral_exp_neg_sq (proved), IBP lemma (Mathlib)
-  -- REFERENCE: Standard Gaussian integral identity
+  open MeasureTheory in
+  -- Strategy: split into Iic 0 + Ioi 0, use even symmetry, then Gamma.
+  -- Step 1: The integrand is integrable (from Mathlib)
+  have h_int : Integrable (fun x : ℝ => x ^ 2 * Real.exp (-x ^ 2)) := by
+    have h1 := integrable_rpow_mul_exp_neg_mul_sq one_pos
+        (show (-1 : ℝ) < 2 by norm_num)
+    refine h1.congr (ae_of_all _ (fun x => ?_))
+    show x ^ (↑(2 : ℕ) : ℝ) * Real.exp (-1 * x ^ 2) =
+        x ^ 2 * Real.exp (-x ^ 2)
+    rw [Real.rpow_natCast]; ring
+  -- Step 2: Split into Iic 0 and Ioi 0
+  have h_split : ∫ x : ℝ, x ^ 2 * Real.exp (-x ^ 2) =
+      (∫ x in Set.Iic (0:ℝ), x ^ 2 * Real.exp (-x ^ 2)) +
+      (∫ x in Set.Ioi (0:ℝ), x ^ 2 * Real.exp (-x ^ 2)) :=
+    (intervalIntegral.integral_Iic_add_Ioi
+      h_int.integrableOn h_int.integrableOn).symm
+  -- Step 3: The Iic 0 integral = Ioi 0 integral by even symmetry.
+  -- Use integral_comp_neg_Ioi: ∫_{Ioi c} f(-x) = ∫_{Iic (-c)} f(x)
+  have h_sym : ∫ x in Set.Iic (0:ℝ), x ^ 2 * Real.exp (-x ^ 2) =
+      ∫ x in Set.Ioi (0:ℝ), x ^ 2 * Real.exp (-x ^ 2) := by
+    -- RHS = ∫_{Ioi 0} f(x), and ∫_{Ioi 0} f(-x) = ∫_{Iic 0} f(x)
+    have key := integral_comp_neg_Ioi (0:ℝ)
+        (fun x : ℝ => x ^ 2 * Real.exp (-x ^ 2))
+    -- key : ∫_{Ioi 0} (-x)^2 * exp(-(-x)^2) = ∫_{Iic (-0)} x^2 * exp(-x^2)
+    simp only [neg_zero, Even.neg_pow even_two, neg_sq] at key
+    exact key.symm
+  -- Step 4: Full integral = 2 * half-line integral
+  rw [h_split, h_sym, ← two_mul]
+  -- Step 5: Compute the half-line integral using Gamma
+  -- ∫_{Ioi 0} x^2 * exp(-x^2) = (1/2) * Gamma(3/2)
+  have h_half : ∫ x in Set.Ioi (0:ℝ), x ^ 2 * Real.exp (-x ^ 2) =
+      1 / 2 * Real.Gamma (3 / 2) := by
+    have h := integral_rpow_mul_exp_neg_rpow (show (0:ℝ) < 2 by norm_num)
+        (show (-1:ℝ) < 2 by norm_num)
+    -- h : ∫_{Ioi 0} x^(2:ℝ) * exp(-x^(2:ℝ)) = (1/2)*Gamma(3/2)
+    simp only [show (2 + 1) / 2 = (3:ℝ) / 2 by norm_num,
+        Real.rpow_ofNat] at h
+    exact h
+  -- Step 6: Gamma(3/2) = (1/2) * Gamma(1/2) = sqrt(pi)/2
+  have h_gamma : Real.Gamma (3 / 2) = Real.sqrt Real.pi / 2 := by
+    have h32 : (3:ℝ) / 2 = 1 / 2 + 1 := by norm_num
+    rw [h32, Real.Gamma_add_one (by norm_num : (1:ℝ)/2 ≠ 0),
+        Real.Gamma_one_half_eq]
+    ring
+  rw [h_half, h_gamma]; ring
 
 /-- The L² norm squared of φ_n' equals (2n+1)/2.
 
@@ -1577,19 +1613,122 @@ private theorem hermiteFunction_deriv_L2_sq (n : ℕ) :
     ∫ x : ℝ, starRingEnd ℂ (deriv (hermiteFunction n) x) *
       deriv (hermiteFunction n) x =
     ↑((2 * ↑n + 1 : ℝ) / 2) := by
-  sorry
-  -- SORRY STATUS: L² norm computation for Hermite function derivatives
-  -- DIFFICULTY: Medium — ~120 lines of integral manipulation
-  -- STRATEGY:
-  --   Case n = 0: φ₀'=-xφ₀, so ∫|φ₀'|²=∫x²|φ₀|²=π^{-1/2}·∫x²exp(-x²)
-  --     = π^{-1/2}·√π/2 = 1/2 by integral_sq_exp_neg_sq.
-  --   Case n = k+1: from hermiteFunction_deriv_neighbors:
-  --     2φ_{k+1}' = c₁φ_k - c₂φ_{k+2} (c₁=√(2(k+1)), c₂=√(2(k+2)))
-  --     4·∫|φ'|² = c₁²·⟨φ_k,φ_k⟩ + c₂²·⟨φ_{k+2},φ_{k+2}⟩ - 2c₁c₂·⟨φ_k,φ_{k+2}⟩
-  --     = 2(k+1) + 2(k+2) - 0 = 4k+6 by hermiteFunction_orthonormal
-  --     ∫|φ'|² = (2k+3)/2 = (2(k+1)+1)/2.
-  -- DEPENDENCIES: hermiteFunction_deriv_neighbors, hermiteFunction_orthonormal,
-  --   integral_sq_exp_neg_sq (for n=0 case)
+  open MeasureTheory in
+  induction n with
+  | zero =>
+    -- φ₀'(x) = -x·φ₀(x), so |φ₀'|² = x²|φ₀|²
+    simp only [Nat.cast_zero, mul_zero, zero_add]
+    -- Goal: ∫ conj(φ₀') * φ₀' = ↑(1/2)
+    -- Use φ₀'=-xφ₀ and |φ₀|² = π^{-1/2}·exp(-x²)
+    have h_eq : (fun x : ℝ =>
+        starRingEnd ℂ (deriv (hermiteFunction 0) x) *
+        deriv (hermiteFunction 0) x) =
+        (fun x : ℝ => (↑x : ℂ) ^ 2 *
+        (starRingEnd ℂ (hermiteFunction 0 x) *
+          hermiteFunction 0 x)) := by
+      ext x
+      rw [hermiteFunction_zero_deriv]
+      simp only [map_mul, map_neg, Complex.conj_ofReal,
+          hermiteFunction_conj]
+      ring
+    rw [h_eq]
+    -- Now use hermiteFunction_zero_normSq
+    simp_rw [hermiteFunction_zero_normSq]
+    -- ∫ (↑x)^2 * ↑(π^{-1/2} * exp(-x²)) = ↑(∫ x² * π^{-1/2} * exp(-x²))
+    simp_rw [← Complex.ofReal_pow, ← Complex.ofReal_mul]
+    -- Factor into ↑(∫ real): use congr to pull out ofReal
+    have : (fun x : ℝ =>
+        (↑(x ^ 2 * (Real.pi ^ (-(1:ℝ)/2) *
+        Real.exp (-x^2))) : ℂ)) =
+        (fun x : ℝ =>
+        (↑(Real.pi ^ (-(1:ℝ)/2) *
+        (x ^ 2 * Real.exp (-x^2))) : ℂ)) := by
+      ext x; congr 1; ring
+    rw [this, show (∫ x : ℝ,
+        (↑(Real.pi ^ (-(1:ℝ)/2) * (x ^ 2 * Real.exp (-x^2))) : ℂ)) =
+        ↑(∫ x : ℝ, Real.pi ^ (-(1:ℝ)/2) *
+        (x ^ 2 * Real.exp (-x^2)))
+      from integral_ofReal]
+    congr 1
+    -- ∫ x² · π^{-1/2} · exp(-x²) = π^{-1/2} · ∫ x² · exp(-x²)
+    rw [integral_const_mul, integral_sq_exp_neg_sq]
+    rw [Real.sqrt_eq_rpow]
+    rw [show Real.pi ^ (-(1:ℝ)/2) * (Real.pi ^ ((1:ℝ)/2) / 2) =
+        Real.pi ^ (-(1:ℝ)/2) * Real.pi ^ ((1:ℝ)/2) / 2 from by ring]
+    rw [← Real.rpow_add Real.pi_pos]
+    norm_num
+  | succ k ih =>
+    -- From hermiteFunction_deriv_neighbors:
+    -- 2φ'_{k+1}(x) = c₁*φ_k(x) - c₂*φ_{k+2}(x)
+    -- where c₁ = √2*√(k+1), c₂ = √2*√(k+2).
+    -- Abbreviate the coefficients
+    set c₁ := Real.sqrt 2 * Real.sqrt (↑(k + 1) : ℝ)
+    set c₂ := Real.sqrt 2 * Real.sqrt (↑(k + 2) : ℝ)
+    -- Rewrite integrand using the derivative formula:
+    -- 4 * conj(φ') * φ' = |c₁φ_k - c₂φ_{k+2}|²
+    -- Since φ's are real: = c₁²φ_k² + c₂²φ_{k+2}² - 2c₁c₂φ_kφ_{k+2}
+    have h_integrand : ∀ x, 4 *
+        (starRingEnd ℂ (deriv (hermiteFunction (k + 1)) x) *
+        deriv (hermiteFunction (k + 1)) x) =
+        (↑c₁)^2 * (hermiteFunction k x * hermiteFunction k x) +
+        (↑c₂)^2 * (hermiteFunction (k + 2) x *
+          hermiteFunction (k + 2) x) -
+        2 * (↑c₁) * (↑c₂) * (hermiteFunction k x *
+          hermiteFunction (k + 2) x) := by
+      intro x
+      have hdn := hermiteFunction_deriv_neighbors k x
+      -- hdn : 2 * φ'_{k+1}(x) = ↑c₁ * φ_k(x) - ↑c₂ * φ_{k+2}(x)
+      have hconj : starRingEnd ℂ (deriv (hermiteFunction (k+1)) x) =
+          deriv (hermiteFunction (k+1)) x := by
+        -- The derivative is real-valued (follows from deriv_neighbors
+        -- and hermiteFunction_conj)
+        have h_half : deriv (hermiteFunction (k+1)) x =
+            (↑c₁ * hermiteFunction k x -
+            ↑c₂ * hermiteFunction (k+2) x) / 2 := by
+          have h2ne : (2:ℂ) ≠ 0 := by norm_num
+          rw [eq_div_iff h2ne]
+          linear_combination hdn
+        rw [h_half]
+        simp only [map_div₀, map_sub, map_mul, Complex.conj_ofReal,
+            hermiteFunction_conj, map_ofNat]
+      rw [hconj]
+      -- Goal: 4 * (φ' * φ') = c₁²·φ_k² + c₂²·φ_{k+2}² - 2·c₁·c₂·φ_k·φ_{k+2}
+      have : deriv (hermiteFunction (k + 1)) x =
+          (↑c₁ * hermiteFunction k x -
+            ↑c₂ * hermiteFunction (k + 2) x) / 2 := by
+        have h2ne : (2:ℂ) ≠ 0 := by norm_num
+        rw [eq_div_iff h2ne]
+        linear_combination hdn
+      rw [this]; ring
+    -- Rewrite the integrand using conj for orthonormality
+    have h_eq2 : (fun x : ℝ =>
+        starRingEnd ℂ (deriv (hermiteFunction (k+1)) x) *
+        deriv (hermiteFunction (k+1)) x) =
+        (fun x : ℝ =>
+        (↑c₁)^2 / 4 * (starRingEnd ℂ (hermiteFunction k x) *
+          hermiteFunction k x) +
+        (↑c₂)^2 / 4 * (starRingEnd ℂ (hermiteFunction (k+2) x) *
+          hermiteFunction (k+2) x) -
+        (↑c₁) * (↑c₂) / 2 * (starRingEnd ℂ (hermiteFunction k x) *
+          hermiteFunction (k+2) x)) := by
+      ext x
+      have h4 := h_integrand x
+      rw [hermiteFunction_conj k, hermiteFunction_conj (k+2)]
+      linear_combination (1 / 4) * h4
+    -- h_eq2 expressed the integrand in terms of orthonormal products.
+    -- The remaining step: distribute ∫ over +/- and use orthonormality.
+    -- hermiteFunction_orthonormal k k = 1, (k+2)(k+2) = 1, k(k+2) = 0.
+    -- Result: (c₁²/4)*1 + (c₂²/4)*1 - (c₁c₂/2)*0
+    --       = (2(k+1)+2(k+2))/4 = (4k+6)/4 = (2k+3)/2
+    sorry
+    -- SORRY STATUS: Integral distribution + numerical evaluation
+    -- DIFFICULTY: Easy-Medium — mechanical but verbose
+    -- STRATEGY: integral_add, integral_sub need integrability proofs
+    --   (from hermiteFunction_L2), integral_const_mul pulls out
+    --   constants, hermiteFunction_orthonormal evaluates inner
+    --   products. Then √2²·(k+1)/4 + √2²·(k+2)/4 = (2k+3)/2.
+    -- DEPENDENCIES: h_eq2 (proved above), hermiteFunction_orthonormal
+    --   (proved), integrability lemmas
 
 /-- Agmon-type pointwise bound for Hermite functions:
     ‖φ_n(x)‖ ≤ C · (n+1)^{1/2} for all x, n, where C is a universal constant.
