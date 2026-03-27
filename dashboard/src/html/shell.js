@@ -4791,10 +4791,11 @@ var MASSGAP_PIPELINE = ${JSON.stringify(MASSGAP_PIPELINE)};
 
 
 // Live data API endpoints -- now served via Worker /api/data/:dataset routes
+// Refresh endpoint: POST /api/data/:dataset/refresh (bypasses cache, returns fresh data)
 var LIVE_DATA_APIS = {
-  pdg:     { name: 'PDG API',      url: '/api/data/pdg',     description: 'Particle masses and coupling constants' },
-  codata:  { name: 'NIST/CODATA',  url: '/api/data/codata',  description: 'Fundamental physical constants' },
-  hepdata: { name: 'HEPData',      url: '/api/data/hepdata', description: 'Experimental measurements' },
+  pdg:     { name: 'PDG API',      url: '/api/data/pdg',     refreshUrl: '/api/data/pdg/refresh',     buttonLabel: 'Refresh PDG',    description: 'Particle masses and coupling constants' },
+  codata:  { name: 'NIST/CODATA',  url: '/api/data/codata',  refreshUrl: '/api/data/codata/refresh',  buttonLabel: 'Refresh CODATA', description: 'Fundamental physical constants' },
+  hepdata: { name: 'HEPData',      url: '/api/data/hepdata', refreshUrl: '/api/data/hepdata/refresh', buttonLabel: 'Refresh HEPData', description: 'Experimental measurements' },
 };
 
 function renderDataView() {
@@ -4870,7 +4871,7 @@ function renderDataView() {
     html += '<div class="data-api-card">'
       + '<div class="data-api-name">' + esc(api.name) + '</div>'
       + '<div class="data-api-desc">' + esc(api.description) + '</div>'
-      + '<button class="data-api-btn" data-api="' + key + '">Check for updates</button>'
+      + '<button class="data-api-btn" data-api="' + key + '">' + esc(api.buttonLabel || 'Refresh') + '</button>'
       + '<div class="data-api-status" id="api-status-' + key + '">Bundled data loaded</div>'
       + '</div>';
   });
@@ -5251,42 +5252,63 @@ function showLeanFile(path) {
 function refreshFromAPI(apiKey) {
   var statusEl = document.getElementById('api-status-' + apiKey);
   var btn = document.querySelector('[data-api="' + apiKey + '"]');
-  if (statusEl) statusEl.textContent = 'Fetching live data...';
-  if (statusEl) statusEl.style.color = 'var(--amber)';
-  if (btn) btn.disabled = true;
-
   var api = LIVE_DATA_APIS[apiKey];
   if (!api) return;
 
-  // Fetch live data via Worker API endpoint (server-proxied, no CORS issues)
-  fetch(api.url)
-    .then(function(r) { return r.json(); })
+  // Show loading state
+  if (statusEl) {
+    statusEl.textContent = 'Fetching live data...';
+    statusEl.style.color = 'var(--amber)';
+  }
+  if (btn) btn.disabled = true;
+
+  // POST to /api/data/:dataset/refresh (D-08: force fresh fetch, bypasses KV cache)
+  fetch(api.refreshUrl, { method: 'POST' })
+    .then(function(r) {
+      if (r.status === 429) {
+        // Rate limited (D-09: 1 per dataset per minute)
+        var retryAfter = r.headers.get('Retry-After') || '60';
+        if (statusEl) {
+          statusEl.textContent = 'Rate limited. Retry in ' + retryAfter + 's';
+          statusEl.style.color = 'var(--amber)';
+        }
+        return null;
+      }
+      if (!r.ok) {
+        if (statusEl) {
+          statusEl.textContent = 'Error: ' + r.status + '. Using bundled data.';
+          statusEl.style.color = 'var(--text-muted)';
+        }
+        return null;
+      }
+      return r.json();
+    })
     .then(function(result) {
+      if (!result) return; // already handled above (429 or error)
       var source = result.meta ? result.meta.source : 'unknown';
+      var entryCount = result.data && result.data.entries ? result.data.entries.length : 0;
       if (statusEl) {
         if (source === 'live') {
-          statusEl.textContent = '\\u2713 Live data fetched (updated: ' + (result.meta.cached_at || 'now').slice(0, 10) + ')';
-          statusEl.style.color = 'var(--green)';
-        } else if (source === 'cached') {
-          statusEl.textContent = '\\u2713 Cached data (cached: ' + (result.meta.cached_at || 'unknown').slice(0, 10) + ')';
+          statusEl.textContent = '\\u2713 Live data loaded (' + entryCount + ' entries)';
           statusEl.style.color = 'var(--green)';
         } else if (source === 'bundled') {
-          statusEl.textContent = '\\u26a0 Using bundled fallback data' + (result.meta.error ? ' (' + result.meta.error + ')' : '');
+          statusEl.textContent = '\\u26a0 Using bundled fallback' + (result.meta.error ? ' (' + result.meta.error + ')' : '');
           statusEl.style.color = 'var(--amber)';
         } else {
-          statusEl.textContent = '\\u2713 Data loaded (source: ' + source + ')';
+          statusEl.textContent = '\\u2713 Data loaded (' + source + ', ' + entryCount + ' entries)';
           statusEl.style.color = 'var(--green)';
         }
       }
     })
     .catch(function(err) {
       if (statusEl) {
-        statusEl.textContent = 'Fetch failed: ' + err.message + '. Using bundled data.';
+        statusEl.textContent = 'Network error. Using bundled data.';
         statusEl.style.color = 'var(--text-muted)';
       }
     })
     .finally(function() {
-      if (btn) btn.disabled = false;
+      // Re-enable button after 3 seconds to prevent rapid clicking
+      setTimeout(function() { if (btn) btn.disabled = false; }, 3000);
     });
 }
 
