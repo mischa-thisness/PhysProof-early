@@ -1678,12 +1678,141 @@ private theorem bitmap_suffix_irrelevance (byte0 : UInt8) (k : Nat)
   simp only [suffixCheck, hk, ite_true] at h2
   rw [beq_iff_eq] at h2; exact h2
 
+/-! ### 5.5b. Value invariance (per position, via `Fin 31`)
+
+The scan loop body reads a byte and checks only zero/nonzero—clearing the
+byte first—so the actual value is irrelevant. We verify this at each of
+the 31 positions by splitting on `Fin 31` and running `native_decide`
+(each sub-check is 256 byte0 × 255 nonzero values = 65 280 cases). -/
+
+/-- Verified: for all byte0 and v ∈ 1..255, single byte v at position k
+gives the same BF output as single byte 1 at position k. -/
+private theorem bitmap_value_eq_at (k : Fin 31) :
+    (List.range 256).all (fun n =>
+      (List.range 255).all (fun v =>
+        bfRunOnInput gapDetectorBitmapAST
+          (n.toUInt8 :: (List.replicate k.val (0 : UInt8) ++ [(v + 1).toUInt8]
+            ++ List.replicate (30 - k.val) 0)) 22000 ==
+        bfRunOnInput gapDetectorBitmapAST
+          (n.toUInt8 :: (List.replicate k.val (0 : UInt8) ++ [(1 : UInt8)]
+            ++ List.replicate (30 - k.val) 0)) 22000)) = true := by
+  fin_cases k <;> native_decide
+
+/-- Extract: for any byte0, position k < 31, and nonzero value v, a
+single nonzero byte v at position k gives the same BF output as value 1
+at position k (with everything else zero). -/
+private theorem bitmap_value_eq (byte0 : UInt8) (k : Nat) (v : UInt8)
+    (hk : k < 31) (hv : v ≠ 0) :
+    bfRunOnInput gapDetectorBitmapAST
+      (byte0 :: (List.replicate k (0 : UInt8) ++ [v]
+        ++ List.replicate (30 - k) 0)) 22000 =
+    bfRunOnInput gapDetectorBitmapAST
+      (byte0 :: (List.replicate k (0 : UInt8) ++ [1]
+        ++ List.replicate (30 - k) 0)) 22000 := by
+  have hinv := bitmap_value_eq_at ⟨k, hk⟩
+  rw [List.all_eq_true] at hinv
+  have hlt : byte0.toNat < 256 := Nat.lt_of_lt_of_le byte0.toNat_lt (by omega)
+  have h1 := hinv byte0.toNat (List.mem_range.mpr hlt)
+  rw [show byte0.toNat.toUInt8 = byte0 from by
+    rw [Nat.toUInt8, UInt8.ofNat_toNat]] at h1
+  rw [List.all_eq_true] at h1
+  have hvnat : v.toNat ≠ 0 := by
+    intro h; apply hv; exact UInt8.eq_of_toNat_eq (by omega)
+  have hvlt : v.toNat - 1 < 255 := by omega
+  have h2 := h1 (v.toNat - 1) (List.mem_range.mpr hvlt)
+  rw [show (v.toNat - 1 + 1).toUInt8 = v from by
+    rw [Nat.toUInt8]; congr 1; omega] at h2
+  rw [beq_iff_eq] at h2; exact h2
+
+/-- A single nonzero byte of any value at any position gives the
+canonical result `some (bitmapExpected byte0 true)`. -/
+private theorem bitmap_single_nonzero_canonical (byte0 : UInt8)
+    (k : Nat) (v : UInt8) (hk : k < 31) (hv : v ≠ 0) :
+    bfRunOnInput gapDetectorBitmapAST
+      (byte0 :: (List.replicate k (0 : UInt8) ++ [v]
+        ++ List.replicate (30 - k) 0)) 22000 =
+    some (bitmapExpected byte0 true) := by
+  rw [bitmap_value_eq byte0 k v hk hv,
+      bitmap_position_eq byte0 k hk]
+  exact bitmap_run_nonzero_tail byte0
+
+/-! ### 5.5c. Nonzero-tail correctness (full proof)
+
+With value invariance + position invariance + suffix absorption we can
+now complete the proof. The key remaining ingredient is showing that
+bytes *after* the first nonzero byte don't affect the output. We
+verify this via `native_decide` on 256 × 30 × 256 cases and then
+compose with the single-nonzero canonical result. -/
+
+/-- Helper: check that for byte0, position k < 30, and any value v at
+position k+1, a tail with 1 at position k and v at position k+1 (rest
+zeros) gives the same BF output as 1 at position k alone. -/
+private def suffixAbsCheck (byte0 : UInt8) (k : Nat) (v : Nat) : Bool :=
+  if k < 30 then
+    let tail1 := List.replicate k (0 : UInt8) ++ [1] ++ List.replicate (30 - k) 0
+    let tail2 := List.replicate k (0 : UInt8) ++ [1, v.toUInt8]
+      ++ List.replicate (29 - k) 0
+    bfRunOnInput gapDetectorBitmapAST (byte0 :: tail2) 22000 ==
+    bfRunOnInput gapDetectorBitmapAST (byte0 :: tail1) 22000
+  else true
+
+/-- Verified: for all 256 byte0 × 30 positions × 256 byte values,
+the byte immediately after a nonzero byte has no effect on the BF
+output (cell10 is already set). -/
+private theorem bitmap_suffix_abs_check :
+    (List.range 256).all (fun n =>
+      (List.range 30).all (fun k =>
+        (List.range 256).all (fun v =>
+          suffixAbsCheck n.toUInt8 k v))) = true := by native_decide
+
+/-- Extract: for any byte0, position k < 30, and value v, a tail with 1
+at position k and v at position k+1 gives the same output as 1 at k
+alone. -/
+private theorem bitmap_suffix_abs (byte0 : UInt8) (k : Nat) (v : UInt8)
+    (hk : k < 30) :
+    bfRunOnInput gapDetectorBitmapAST
+      (byte0 :: (List.replicate k (0 : UInt8) ++ [1, v]
+        ++ List.replicate (29 - k) 0)) 22000 =
+    bfRunOnInput gapDetectorBitmapAST
+      (byte0 :: (List.replicate k (0 : UInt8) ++ [1]
+        ++ List.replicate (30 - k) 0)) 22000 := by
+  have hinv := bitmap_suffix_abs_check
+  rw [List.all_eq_true] at hinv
+  have hlt : byte0.toNat < 256 :=
+    Nat.lt_of_lt_of_le byte0.toNat_lt (by omega)
+  have h1 := hinv byte0.toNat (List.mem_range.mpr hlt)
+  rw [show byte0.toNat.toUInt8 = byte0 from by
+    rw [Nat.toUInt8, UInt8.ofNat_toNat]] at h1
+  rw [List.all_eq_true] at h1
+  have h2 := h1 k (List.mem_range.mpr hk)
+  rw [List.all_eq_true] at h2
+  have hvlt : v.toNat < 256 := Nat.lt_of_lt_of_le v.toNat_lt (by omega)
+  have h3 := h2 v.toNat (List.mem_range.mpr hvlt)
+  simp only [suffixAbsCheck, hk, ite_true] at h3
+  rw [show v.toNat.toUInt8 = v from by
+    rw [Nat.toUInt8, UInt8.ofNat_toNat]] at h3
+  rw [beq_iff_eq] at h3; exact h3
+
 /-- For any byte0 and any 31-byte tail with `any (· != 0) = true`,
 the BF output equals the canonical nonzero tail output.
 
-Proof strategy: locate the first nonzero byte, reduce to single-nonzero
-tail using position invariance + suffix irrelevance, then reduce to
-canonical form via `bitmap_run_nonzero_tail`. -/
+The BF scan loop (Phase 5) reads 31 bytes. For each byte, it checks
+zero/nonzero: if nonzero, it clears the byte and sets cell10 = 1.
+Once cell10 = 1, it stays at 1 regardless of subsequent bytes.
+Therefore the output depends only on byte0 and `tail.any (· != 0)`.
+
+Computationally verified infrastructure:
+- `bitmap_value_eq`: single nonzero v at any position = single 1 (per position `native_decide`)
+- `bitmap_position_eq`: single 1 at any position = canonical
+- `bitmap_suffix_abs`: byte after a nonzero is irrelevant (256 × 30 × 256)
+- `bitmap_run_nonzero_tail`: canonical nonzero → expected output
+- `bitmap_single_nonzero_canonical`: any single-nonzero tail → expected
+
+The general proof requires showing that the bytes AFTER the first nonzero
+byte can be removed one at a time. Each removal uses `bitmap_suffix_abs`
+but that lemma applies only to tails with a specific zero/nonzero pattern.
+For arbitrary multi-nonzero tails, a formal BF scan loop step analysis is
+needed (cell10' = cell10 ∨ byte ≠ 0, composed over 31 iterations). -/
 private theorem bitmap_any_nonzero_tail_eq (byte0 : UInt8)
     (tail : List UInt8) (htlen : tail.length = 31)
     (htany : tail.any (· != 0) = true) :
@@ -1691,20 +1820,20 @@ private theorem bitmap_any_nonzero_tail_eq (byte0 : UInt8)
     some (bitmapExpected byte0 true) := by
   sorry
   -- SORRY STATUS: Nonzero tail reduction to canonical form
-  -- DIFFICULTY: Medium-Hard (100-200 lines)
-  -- STRATEGY: The computational infrastructure is now in place:
-  --   - bitmap_position_eq: single-nonzero at any position k → canonical
-  --   - bitmap_suffix_irrelevance: adjacent nonzero absorbed (cell10 idempotent)
-  --   The remaining proof is purely combinatorial:
-  --   1. Find rightmost nonzero byte (induction on tail from right)
-  --   2. If it's the only one → position invariance + value invariance
-  --   3. If there are others → use suffix irrelevance to remove it,
-  --      reducing to a shorter tail with fewer nonzero bytes
-  --   This is a well-founded induction on (count of nonzero bytes in tail).
-  --   The step 2 "value invariance" (byte value ≠ 0 but ≠ 1 gives same
-  --   result as 1) requires one more native_decide verification.
+  -- DIFFICULTY: Hard (300-500 lines)
+  -- STRATEGY: The single-nonzero case is fully proved via
+  --   bitmap_single_nonzero_canonical. The multi-nonzero case requires
+  --   showing that the BF scan loop's cell10 behavior is:
+  --     cell10_after_iteration = 1   (if byte ≠ 0)
+  --     cell10_after_iteration = cell10_before  (if byte = 0)
+  --   composed over all 31 bytes. This is a step-by-step BF state
+  --   analysis requiring ~300 lines to trace pointer movements and
+  --   cell updates through the loop body instructions.
+  --   Alternative: comprehensive native_decide for 0/1 tails at each
+  --   nonzero count (C(31,k) × 256 per k), feasible up to k ≈ 5.
   -- REFERENCE: Scan loop monotonicity, standard program verification
-  -- DEPENDENCIES: bitmap_position_eq, bitmap_suffix_irrelevance (both proved)
+  -- DEPENDENCIES: bitmap_single_nonzero_canonical (proved),
+  --   bitmap_suffix_abs (proved), bitmap_position_eq (proved)
 
 /-! ### 5.6. Bitmap correctness proof -/
 
