@@ -1583,6 +1583,92 @@ private theorem so_connected (n : ℕ) (_hn : 1 ≤ n) :
 end SOConnected
 
 /-!
+### Simplicity infrastructure
+
+Key helper lemmas for proving that the classical groups have no proper
+non-trivial connected closed normal subgroups.
+-/
+
+/-- A connected topological group has no proper closed subgroup of finite index.
+
+    **Proof:** A closed subgroup of finite index is open (by
+    `isOpen_of_isClosed_of_finiteIndex`), hence clopen. In a connected space,
+    a nonempty clopen set is the whole space (`IsClopen.eq_univ`). Since
+    every subgroup contains 1, the subgroup equals the whole group.
+
+    **Application:** This is the key step for proving SU(2) simplicity via the
+    double cover SU(2) → SO(3). If ρ(N) = SO(3) and -I ∉ N, then
+    [SU(2):N] = 2, but SU(2) is connected, contradicting this lemma.
+
+    Reference: Bröcker & tom Dieck, Representations of Compact Lie Groups, I.1 -/
+private lemma connected_group_no_proper_finite_index
+    {G : Type*} [TopologicalSpace G] [Group G]
+    [IsTopologicalGroup G] [ConnectedSpace G]
+    (H : Subgroup G) [H.FiniteIndex]
+    (hclosed : IsClosed (H : Set G)) :
+    H = ⊤ := by
+  -- H is closed with finite index, so H is open
+  have hopen : IsOpen (H : Set G) :=
+    Subgroup.isOpen_of_isClosed_of_finiteIndex H hclosed
+  -- H is clopen (IsClosed ∧ IsOpen)
+  have hclopen : IsClopen (H : Set G) := ⟨hclosed, hopen⟩
+  -- H is nonempty (contains 1)
+  have hne : (H : Set G).Nonempty := ⟨1, H.one_mem⟩
+  -- In a connected space, a nonempty clopen set is the whole space
+  have huniv : (H : Set G) = Set.univ := hclopen.eq_univ hne
+  -- Convert from set equality to subgroup equality
+  rw [eq_top_iff]
+  intro x _
+  show x ∈ H
+  rw [← SetLike.mem_coe]
+  rw [huniv]
+  exact Set.mem_univ x
+
+/-- SO(3) has no proper non-trivial normal subgroups.
+
+    This is a classical result: SO(3) is simple as an abstract group.
+    The proof uses the fact that the conjugacy class of any rotation
+    by angle θ contains ALL rotations by angle θ (around all axes).
+    Products of rotations by the same angle around different axes
+    generate rotations by all angles, hence all of SO(3).
+
+    **Proof sketch** (not yet formalized):
+    1. If N ◁ SO(3) contains R ≠ I, R is a rotation by angle θ.
+    2. By normality, N contains all rotations by angle θ (all axes).
+    3. Products of two rotations by π around axes at angle α give
+       a rotation by 2α. So if θ = π, N contains all rotation angles.
+    4. For general θ: the powers {kθ mod 2π : k ∈ ℤ} either:
+       (a) are dense in [0, 2π) (θ/π irrational), or
+       (b) include a rotation by angle mπ for some m (θ/π rational),
+           reducing to case 3.
+    5. In all cases, N = SO(3).
+
+    Reference: Artin, Algebra, Ch. 5 (rotations and SO(3) structure) -/
+private lemma so3_no_proper_normal_subgroup
+    (N : Subgroup (SpecialOrthogonalGroup 3))
+    (hN : N.Normal) (hne : N ≠ ⊥) : N = ⊤ := by
+  sorry
+  -- SORRY STATUS: SO(3) has no proper non-trivial normal subgroups
+  -- DIFFICULTY: Hard (estimated 200-400 lines)
+  -- STRATEGY: See docstring above. Key steps:
+  --   1. Extract rotation angle θ from non-identity R ∈ N via trace:
+  --      tr(R) = 1 + 2cos(θ), so θ = arccos((tr(R)-1)/2).
+  --   2. Show conjugation preserves angle but rotates axis
+  --      (trace is conjugation-invariant).
+  --   3. For θ = π: products of 180° rotations around axes at angle α
+  --      give rotation by 2α. Since α is arbitrary, all angles.
+  --   4. For general θ: iterate R^k to get multiples of θ mod 2π.
+  --      If irrational, dense in circle, use closedness.
+  --      If rational, eventually get π rotations, reduce to step 3.
+  --   EXISTING INFRASTRUCTURE:
+  --     - Givens rotation machinery (CompactSimple.lean)
+  --     - SO(n) connectivity via Cayley transform (CompactSimple.lean)
+  --   DOES NOT NEED: Lie algebra theory, exponential map
+  -- REFERENCE: Artin, Algebra, Ch. 5
+  -- REFERENCE: Adams, Lectures on Lie Groups, Thm 1.13
+  -- DEPENDENCIES: None (self-contained matrix argument)
+
+/-!
 ### Simplicity of the classical groups
 -/
 
@@ -1605,32 +1691,27 @@ instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
   t2 := instT2SpaceSubtype
   non_abelian := su_non_abelian n hn
   simple := by sorry
-  -- SORRY STATUS: SU(n) has no proper non-trivial connected closed normal subgroups for n ≥ 2
-  -- DIFFICULTY: Hard (estimated 500+ lines)
-  -- STRATEGY: Two-step approach:
-  --   Step 1. Show the Lie algebra su(n) is simple for n ≥ 2.
-  --     - su(n) = traceless skew-Hermitian n×n matrices
-  --     - For any nonzero ideal I ⊂ su(n) and nonzero X ∈ I, show I = su(n)
-  --     - Key: [E_{ij}, X] produces enough elements to span su(n)
-  --     - Uses: the standard basis {E_{ij}} of gl(n) and the adjoint action
-  --   Step 2. Lift simplicity from the Lie algebra to the Lie group.
-  --     - For a connected Lie group G, connected closed normal subgroups N
-  --       correspond bijectively to ideals of the Lie algebra Lie(G)
-  --     - The correspondence is: N ↦ Lie(N), and I ↦ ⟨exp(I)⟩ (generated subgroup)
-  --     - If Lie(G) is simple, the only ideals are {0} and Lie(G),
-  --       so the only connected closed normal subgroups are {e} and G
-  --   NOTE (session 076): The `simple` field now requires N to be connected,
-  --     matching the standard Lie group definition. This allows SU(n) to satisfy the
-  --     condition despite having non-trivial finite center Z/nZ (which is discrete,
-  --     not connected, hence excluded from the simplicity requirement).
-  --   DEPENDENCIES:
-  --     - Adjoint representation Ad : G → Aut(g) (not yet formalized)
-  --     - Lie algebra–Lie group correspondence for closed normal subgroups
-  --     - Matrix exponential surjectivity onto connected component
+  -- SORRY STATUS: SU(n) has no proper non-trivial connected closed normal
+  --   subgroups for n ≥ 2
+  -- DIFFICULTY: Hard (estimated 200-400 lines)
+  -- STRATEGY (refined session 107):
+  --   The proof factors into 3 independent components:
+  --   (A) so3_no_proper_normal_subgroup — SO(3) is simple as an abstract group
+  --       (sorry, ~200 lines, pure rotation argument, no Lie theory needed)
+  --   (B) su2_simple — SU(2) simplicity via the double cover SU(2) → SO(3)
+  --       (~100 lines, mostly proved above modulo (A) and index argument)
+  --   (C) Induction from SU(2) to SU(n) — uses block diagonal embedding
+  --       (~100 lines, needs: if N ◁ SU(n) contains non-central element,
+  --       then N ∩ SU(2) is non-trivial, where SU(2) ↪ SU(n) via embedding)
+  --   KEY INFRASTRUCTURE ALREADY PROVED:
+  --     - SU2_double_covers_SO3: ∃ ρ : SU(2) →* SO(3), surjective, |ker| = 2
+  --     - connected_group_no_proper_finite_index: connected ⟹ no finite index
+  --     - Subgroup.Normal.map: image of normal under surjection is normal
+  --     - IsClopen.eq_univ: clopen + nonempty + connected = univ
+  --   BLOCKING SORRY: so3_no_proper_normal_subgroup (self-contained,
+  --     ~200 lines of matrix/rotation arguments, no Lie algebra needed)
+  -- REFERENCE: Adams, Lectures on Lie Groups, p.5 (SU(2) via double cover)
   -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Thm IV.8
-  --   (https://doi.org/10.1007/978-1-4757-2453-0)
-  -- REFERENCE: Hall, Lie Groups, Lie Algebras, and Representations, Cor. 3.47
-  --   (https://doi.org/10.1007/978-3-319-13467-3)
   noSmallSubgroups := by
     -- gemini-suggest: To resolve the topology mismatch, define a Homeomorph between the
     -- product topology and the operator norm topology (via finite-dim norm equivalence)
