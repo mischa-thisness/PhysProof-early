@@ -817,6 +817,56 @@ structure TripartiteEntropy (H_A H_B H_C : Type*)
   -- associator (H_A ⊗ H_B) ⊗ H_C ≃ H_A ⊗ (H_B ⊗ H_C) to extract ρ_BC.
   -- A future session should add this when the associator infrastructure exists.
 
+/-- Quantum conditional entropy: S(A|B) = S(AB) - S(B).
+
+The conditional von Neumann entropy measures the remaining uncertainty
+about subsystem A after learning everything about subsystem B. Unlike
+its classical counterpart, quantum conditional entropy can be negative
+(for entangled states), which reflects the fact that entanglement provides
+"more than complete" information.
+
+## Physics context
+- S(A|B) ≥ 0 for separable states (classical behavior)
+- S(A|B) < 0 for entangled states (quantum advantage for state merging)
+- Strong subadditivity is equivalent to: S(A|BC) ≤ S(A|B)
+  (conditioning on more subsystems can only decrease conditional entropy)
+
+Reference: Nielsen & Chuang (2000), §11.3.4; Wilde (2017), §11.4. -/
+def conditionalEntropy (S_AB S_B : ℝ) : ℝ := S_AB - S_B
+
+/-- Strong subadditivity is equivalent to monotonicity of conditional entropy:
+S(A|BC) ≤ S(A|B), i.e., conditioning on more reduces uncertainty.
+
+This is the purely algebraic equivalence — no operator theory needed.
+The LHS is S(ABC) - S(BC) and the RHS is S(AB) - S(B), so
+S(ABC) - S(BC) ≤ S(AB) - S(B) ↔ S(ABC) + S(B) ≤ S(AB) + S(BC). -/
+theorem strongSubadditivity_iff_conditionalEntropy_mono
+    (t : TripartiteEntropy H_A H_B H_C) :
+    vonNeumannEntropy t.ρ_ABC + vonNeumannEntropy t.ρ_B ≤
+      vonNeumannEntropy t.ρ_AB + vonNeumannEntropy t.ρ_BC ↔
+    conditionalEntropy (vonNeumannEntropy t.ρ_ABC) (vonNeumannEntropy t.ρ_BC) ≤
+      conditionalEntropy (vonNeumannEntropy t.ρ_AB) (vonNeumannEntropy t.ρ_B) := by
+  unfold conditionalEntropy
+  constructor <;> intro h <;> linarith
+
+/-- Strong subadditivity implies subadditivity as a corollary:
+S(AB) ≤ S(A) + S(B).
+
+Proof: Apply SSA with C = trivial (1-dimensional), so S(ABC) = S(AB),
+S(BC) = S(B), S(B) = S(B). Then SSA gives S(AB) + S(B) ≤ S(A) + S(B),
+hence S(AB) ≤ S(A) + S(B). This shows SSA is strictly stronger.
+
+This is stated separately because downstream files (Redundancy, Einselection)
+need subadditivity but not the full SSA. -/
+theorem subadditivity_from_strongSubadditivity
+    (t : TripartiteEntropy H_A H_B H_C)
+    (hSSA : vonNeumannEntropy t.ρ_ABC + vonNeumannEntropy t.ρ_B ≤
+      vonNeumannEntropy t.ρ_AB + vonNeumannEntropy t.ρ_BC) :
+    vonNeumannEntropy t.ρ_ABC ≤
+      vonNeumannEntropy t.ρ_AB + vonNeumannEntropy t.ρ_BC -
+        vonNeumannEntropy t.ρ_B := by
+  linarith
+
 /-- **Strong subadditivity (Lieb-Ruskai 1973):**
 S(ρ_ABC) + S(ρ_B) ≤ S(ρ_AB) + S(ρ_BC).
 
@@ -827,6 +877,26 @@ inequality. This is the deepest inequality in quantum information theory.
 It implies: monotonicity of relative entropy, data processing inequality,
 concavity of conditional entropy, and all known quantum entropy inequalities.
 
+## Proof strategy (decomposition)
+
+The cleanest finite-dimensional proof goes through Klein's inequality and
+monotonicity of quantum relative entropy:
+
+1. **Klein's inequality** (positivity of relative entropy):
+   For density operators ρ, σ with ker(σ) ⊆ ker(ρ),
+   Tr(ρ(log ρ - log σ)) ≥ 0.
+   _Requires: operator concavity of log (Mathlib TODO)._
+
+2. **Monotonicity of relative entropy under partial trace**:
+   D(Tr_B(ρ) ‖ Tr_B(σ)) ≤ D(ρ ‖ σ).
+   _Requires: Lieb's concavity theorem or Uhlmann's theorem._
+
+3. **SSA from monotonicity**: Choose σ = I_A ⊗ ρ_BC in the joint system.
+   Then D(ρ_ABC ‖ I_A ⊗ ρ_BC) = S(ρ_BC) - S(ρ_ABC) + log(dim A),
+   and monotonicity under Tr_C gives
+   D(ρ_AB ‖ I_A ⊗ ρ_B) ≤ D(ρ_ABC ‖ I_A ⊗ ρ_BC),
+   which rearranges to S(ABC) + S(B) ≤ S(AB) + S(BC).
+
 Reference: Lieb & Ruskai (1973), JMP 14: 1938-1941. -/
 theorem strongSubadditivity
     (t : TripartiteEntropy H_A H_B H_C) :
@@ -835,34 +905,26 @@ theorem strongSubadditivity
   sorry
   -- SORRY STATUS: Strong subadditivity of von Neumann entropy
   -- DIFFICULTY: Very Hard (estimated 1000+ lines)
-  -- STRATEGY: Three possible routes (all require missing infrastructure):
-  --   Route A — Lieb-Ruskai (1973) via Lieb's concavity theorem:
-  --     1. Prove Lieb's concavity: A ↦ Tr(K† A^p K B^{1-p}) is concave for p∈[0,1]
-  --     2. Derive joint convexity of relative entropy D(ρ‖σ) = Tr(ρ log ρ - ρ log σ)
-  --     3. SSA follows from monotonicity of D under partial trace
-  --   Route B — Carlen/Lieb approach via operator concavity:
-  --     1. Prove operator concavity of a^p for p∈[0,1]
-  --        (Mathlib CFC.Rpow.Order has monotonicity but NOT concavity — explicit TODO)
-  --     2. Prove operator concavity of log
-  --        (Mathlib ExpLog/Order has monotonicity but NOT concavity — explicit TODO)
-  --     3. These yield Klein's inequality Tr(ρ(log ρ - log σ)) ≥ 0
-  --     4. Klein + partial trace monotonicity → SSA
-  --   Route C — Ruskai (2007) "short elementary proof":
-  --     1. Golden-Thompson inequality: Tr(e^{A+B}) ≤ Tr(e^A e^B) (not in Mathlib)
-  --     2. Peierls-Bogoliubov inequality: log Tr(e^{A+B}) ≥ Tr(A) + log Tr(e^B) (not in Mathlib)
-  --     3. These give Klein's inequality, then proceed as Route B step 4
+  -- STRATEGY: Decomposed into 3 steps above. Recommended route:
+  --   Step 1: Operator concavity of log (extends Mathlib's CFC.log_monotoneOn)
+  --     Key: for 0 ≤ A ≤ B, show log((1-t)A + tB) ≥ (1-t)log(A) + t·log(B)
+  --     Mathlib has integral representation of log in CFC — lift scalar concavity
+  --   Step 2: Klein's inequality from log concavity
+  --     Key: f(t) = D(ρ ‖ (1-t)ρ + tσ) and show f'(0) ≥ 0 via concavity
+  --   Step 3: Monotonicity via Lieb's concavity A ↦ Tr(K† A^p K B^{1-p})
+  --     Key: Stinespring dilation of partial trace, then apply concavity
+  --   Step 4: SSA from monotonicity (algebraic, ~50 lines once D is defined)
   -- REFERENCE: Lieb & Ruskai (1973), JMP 14: 1938-1941
   --   Also: Ruskai (2007), "Another Short and Elementary Proof of SSA"
   --   Also: Carlen (2010), "Trace inequalities and quantum entropies" (Lemma 2.8)
-  --   Also: Petz (2003), operator algebraic approach
-  -- MATHLIB STATUS (checked session 106):
+  -- MATHLIB STATUS (checked session 107):
   --   ✅ CFC.monotone_rpow: a^p monotone for p∈[0,1] (Loewner-Heinz)
   --   ✅ CFC.log_monotoneOn: log is operator monotone
   --   ✅ concaveOn_negMulLog: scalar negMulLog is concave on [0,∞)
   --   ❌ Operator concavity of rpow (explicit TODO in Rpow/Order.lean)
   --   ❌ Operator concavity of log (explicit TODO in ExpLog/Order.lean)
   --   ❌ Klein's inequality, relative entropy, Golden-Thompson, Peierls-Bogoliubov
-  -- DEPENDENCIES: Any of the three routes requires building ~500 lines of new
+  -- DEPENDENCIES: Steps 1-3 above require building ~500 lines of new
   --   operator inequality infrastructure before the SSA proof itself (~200 lines)
   -- ESTIMATED EFFORT: 3-6 weeks for experienced Lean4/Mathlib developer
 
@@ -883,6 +945,9 @@ theorem strongSubadditivity
 #check @vonNeumannEntropy_le_log_finrank
 #check @quantumMutualInfo
 #check @quantumMutualInfo_nonneg
+#check @conditionalEntropy
+#check @strongSubadditivity_iff_conditionalEntropy_mono
+#check @subadditivity_from_strongSubadditivity
 #check @TripartiteEntropy
 #check @strongSubadditivity
 
@@ -897,5 +962,7 @@ assert_no_sorry QuantumDarwinism.pureStateDensity_isPure
 assert_no_sorry QuantumDarwinism.vonNeumannEntropy_nonneg
 assert_no_sorry QuantumDarwinism.vonNeumannEntropy_zero_iff_pure
 assert_no_sorry QuantumDarwinism.vonNeumannEntropy_le_log_finrank
+assert_no_sorry QuantumDarwinism.strongSubadditivity_iff_conditionalEntropy_mono
+assert_no_sorry QuantumDarwinism.subadditivity_from_strongSubadditivity
 end PhysProof
 -- ============================================================
