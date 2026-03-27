@@ -562,21 +562,25 @@ theorem finite_lattice_gap_decidable (L : ℕ) (_hL : 0 < L) :
       desc.finiteVolumeHasGap L) := by
   sorry
   -- SORRY STATUS: Finite-lattice gap decidability
-  -- DIFFICULTY: Hard (requires computable eigenvalue algorithm)
-  -- STRATEGY: For each desc, H_L is a d^(L²) × d^(L²) symmetric matrix
-  --   over ℚ (interaction data is ℚ×ℚ). The gap > 0 iff the smallest
-  --   eigenvalue has multiplicity exactly 1, equivalently the square-free
-  --   part of charpoly shares its smallest root with charpoly but not with
-  --   gcd(charpoly, charpoly'). All these operations are computable over ℚ
-  --   but require: (a) Sturm sequences for root counting/comparison, or
-  --   (b) algebraic number comparison via resultants. Neither exists in
-  --   Mathlib v4.29. Specifically blocked on:
-  --   1. Matrix.charpoly is noncomputable (uses ring ops that need decidableEq)
-  --   2. No formalized Sturm chain for polynomial root isolation
-  --   3. No Computable/Primrec infrastructure for matrix operations
-  --   Once FiniteDimSpectral.computableEigenvalues is proved, this follows
-  --   by composing the computable eigenvalue gap with the Primcodable encoding.
-  -- DEPENDENCIES: FiniteDimSpectral.computableEigenvalues
+  -- DIFFICULTY: Hard (requires computable eigenvalue algorithm infrastructure)
+  -- ANALYSIS: ComputablePred requires constructing a Computable (α → Bool)
+  --   witness, i.e., a function in Lean's computability framework (Primrec
+  --   or Partrec) that decides the predicate. The mathematical content is
+  --   clear: H_L is a d^(L²) × d^(L²) Hermitian matrix with entries in
+  --   ℚ[i]. The gap > 0 iff the characteristic polynomial has a simple
+  --   minimal root, which is decidable via gcd(p, p') over ℚ[i].
+  -- BLOCKERS (Mathlib v4.29 gaps):
+  --   1. No Primcodable/Computable for Polynomial ℚ operations
+  --   2. No Computable infrastructure for Matrix operations
+  --   3. Matrix.charpoly is noncomputable (uses ring ops + Classical.choice)
+  --   4. No formalized Sturm chain for polynomial root isolation
+  --   5. No Computable infrastructure for ℚ polynomial GCD
+  -- STRATEGY: Once FiniteDimSpectral.computableEigenvalues is proved, this
+  --   follows by composing the computable eigenvalue gap with Primcodable
+  --   encoding. Alternative: formalize polynomial GCD over ℚ as Primrec,
+  --   construct charpoly computably, and check root multiplicity.
+  -- DEPENDENCIES: FiniteDimSpectral.computableEigenvalues (or equivalent
+  --   polynomial root isolation infrastructure)
   -- REFERENCE: Standard computational linear algebra; Cubitt et al. Sec. 2;
   --   Yap "Fundamental Problems of Algorithmic Algebra" Ch. 6 (Sturm theory)
 
