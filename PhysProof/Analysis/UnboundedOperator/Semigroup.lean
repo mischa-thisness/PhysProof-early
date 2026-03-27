@@ -2649,5 +2649,6 @@ assert_no_sorry hille_yosida_forward
 assert_no_sorry yosidaApprox_on_domain
 assert_no_sorry yosida_exp_contraction
 -- assert_no_sorry yosida_exp_cauchy  -- skip: still contains sorry (session 107)
+assert_no_sorry yosida_exp_diff_bound_on_domain
 end PhysProof
 -- ============================================================

@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-26T19:14:26.931171",
+  "generated": "2026-03-26T22:40:17.962430",
   "stats": {
-    "total": 110,
-    "total_sorry_tokens": 150,
-    "done": 413,
+    "total": 107,
+    "total_sorry_tokens": 153,
+    "done": 418,
     "vacuous": 0,
-    "ready": 110,
+    "ready": 107,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -17,22 +17,22 @@
         "done_tokens": 28
       },
       "1": {
-        "open": 24,
-        "done": 100,
-        "open_tokens": 25,
-        "done_tokens": 100
+        "open": 22,
+        "done": 102,
+        "open_tokens": 24,
+        "done_tokens": 102
       },
       "2": {
-        "open": 11,
+        "open": 12,
         "done": 119,
-        "open_tokens": 13,
+        "open_tokens": 14,
         "done_tokens": 119
       },
       "3": {
-        "open": 34,
-        "done": 67,
-        "open_tokens": 67,
-        "done_tokens": 67
+        "open": 32,
+        "done": 70,
+        "open_tokens": 70,
+        "done_tokens": 70
       },
       "4": {
         "open": 16,
@@ -499,7 +499,42 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1600,
+      "line": 1647,
+      "name": "lemma so3_no_proper_normal_subgroup",
+      "kind": "lemma",
+      "decl_name": "so3_no_proper_normal_subgroup",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "See docstring above. Key steps:",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "matrix_lie"
+      ],
+      "blocks": [
+        "digital_physics",
+        "principal_bundle",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 1686,
       "name": "instance instCompactSimpleLieGroupSU",
       "kind": "instance",
       "decl_name": "instCompactSimpleLieGroupSU",
@@ -534,7 +569,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1674,
+      "line": 1755,
       "name": "instance SOSimple",
       "kind": "instance",
       "decl_name": "SOSimple",
@@ -569,7 +604,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1781,
+      "line": 1862,
       "name": "theorem SU2_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU2_is_compact_simple",
@@ -604,7 +639,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1784,
+      "line": 1865,
       "name": "theorem SU3_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU3_is_compact_simple",
@@ -2005,7 +2040,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1273,
+      "line": 1281,
       "name": "theorem gluonRep_dim",
       "kind": "theorem",
       "decl_name": "gluonRep_dim",
@@ -2932,13 +2967,13 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 607,
+      "line": 719,
       "name": "theorem spectral_gap_implies_exponential_decay",
       "kind": "theorem",
       "decl_name": "spectral_gap_implies_exponential_decay",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Use the spectral decomposition of H. The connected",
       "reference": "[Nachtergaele & Sims, Commun. Math. Phys. 265 (2006)](https://arxiv.org/abs/math-ph/0506030)",
@@ -2951,7 +2986,7 @@
         "lattice_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-26T22:19:35.053373",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -2966,7 +3001,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 664,
+      "line": 767,
       "name": "theorem exponential_decay_implies_spectral_gap",
       "kind": "theorem",
       "decl_name": "exponential_decay_implies_spectral_gap",
@@ -3000,7 +3035,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 697,
+      "line": 800,
       "name": "theorem spectral_gap_dichotomy",
       "kind": "theorem",
       "decl_name": "spectral_gap_dichotomy",
@@ -3853,7 +3888,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1864,
+      "line": 1898,
       "name": "theorem exp_diff_bound_of_contraction_commute",
       "kind": "theorem",
       "decl_name": "exp_diff_bound_of_contraction_commute",
@@ -3886,13 +3921,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1894,
+      "line": 1928,
       "name": "theorem yosida_exp_diff_bound_on_domain",
       "kind": "theorem",
       "decl_name": "yosida_exp_diff_bound_on_domain",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Key estimate for Yosida semigroup convergence: for contraction Yosida semigroups, \u2016exp(tA_m)x - exp(tA_n)x\u2016 \u2264 t \u00b7 \u2016A_m x - A_n x\u2016.  This follows from `exp_diff_bound_of_contraction_commute` once we es",
       "strategy": "Prove resolvent commutativity from resolvent_identity (already proved),",
       "reference": "Pazy, Proposition 1.2.5",
@@ -3904,7 +3939,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-26T22:19:35.053473",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -3919,7 +3954,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1938,
+      "line": 2004,
       "name": "theorem yosida_exp_cauchy",
       "kind": "theorem",
       "decl_name": "yosida_exp_cauchy",
@@ -3952,7 +3987,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2070,
+      "line": 2136,
       "name": "theorem hille_yosida_reverse",
       "kind": "theorem",
       "decl_name": "hille_yosida_reverse",
@@ -3985,7 +4020,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2117,
+      "line": 2195,
       "name": "theorem hille_yosida",
       "kind": "theorem",
       "decl_name": "hille_yosida",
@@ -4018,7 +4053,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2392,
+      "line": 2470,
       "name": "theorem lumer_phillips",
       "kind": "theorem",
       "decl_name": "lumer_phillips",
@@ -4804,14 +4839,14 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 923,
+      "line": 1231,
       "name": "theorem ib_resolvent_left_inverse",
       "kind": "theorem",
       "decl_name": "ib_resolvent_left_inverse",
       "status": "open",
       "difficulty": "hard",
-      "sorry_count": 1,
-      "description": "Helper: for self-adjoint T and z with Im(z) \u2260 0, the bounded integral E.ib(resolventFun z) acts as a left inverse of (T-z) on D(T).  More precisely: for x \u2208 D(T) with E representing T, E.ib(resolventF",
+      "sorry_count": 2,
+      "description": "",
       "strategy": "",
       "reference": "",
       "estimated_lines": 0,
@@ -4840,7 +4875,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 959,
+      "line": 1434,
       "name": "theorem resolvent_integralBounded_agree",
       "kind": "theorem",
       "decl_name": "resolvent_integralBounded_agree",
@@ -4876,7 +4911,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1033,
+      "line": 1508,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -4912,7 +4947,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1236,
+      "line": 1711,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -4948,7 +4983,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1273,
+      "line": 1748,
       "name": "theorem scalarMeasure_diag_eq_of_represents",
       "kind": "theorem",
       "decl_name": "scalarMeasure_diag_eq_of_represents",
@@ -4984,7 +5019,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1317,
+      "line": 1792,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
@@ -5029,7 +5064,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1359,
+      "line": 1834,
       "name": "theorem spectral_theorem",
       "kind": "theorem",
       "decl_name": "spectral_theorem",
@@ -5082,7 +5117,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1696,
+      "line": 1974,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -5127,7 +5162,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1887,
+      "line": 2165,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -5188,7 +5223,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2233,
+      "line": 2511,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -7635,14 +7670,14 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1687,
+      "line": 1816,
       "name": "theorem bitmap_any_nonzero_tail_eq",
       "kind": "theorem",
       "decl_name": "bitmap_any_nonzero_tail_eq",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "For any byte0 and any 31-byte tail with `any (\u00b7 != 0) = true`, the BF output equals the canonical nonzero tail output.  Proof strategy: locate the first nonzero byte, reduce to single-nonzero tail usi",
+      "description": "",
       "strategy": "The computational infrastructure is now in place:",
       "reference": "",
       "estimated_lines": 0,
@@ -7669,7 +7704,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1726,
+      "line": 1855,
       "name": "theorem gapDetectorBitmap_correct",
       "kind": "theorem",
       "decl_name": "gapDetectorBitmap_correct",
@@ -7713,7 +7748,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1881,
+      "line": 2010,
       "name": "theorem unary_bitmap_agree",
       "kind": "theorem",
       "decl_name": "unary_bitmap_agree",
@@ -8357,7 +8392,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3211,
+      "line": 3646,
       "name": "theorem finalization_preserves_cell0",
       "kind": "theorem",
       "decl_name": "finalization_preserves_cell0",
@@ -8402,7 +8437,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3564,
+      "line": 3999,
       "name": "theorem singleStepSimulation",
       "kind": "theorem",
       "decl_name": "singleStepSimulation",
@@ -8437,7 +8472,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3908,
+      "line": 4343,
       "name": "theorem haltSimulation_of_halt",
       "kind": "theorem",
       "decl_name": "haltSimulation_of_halt",
@@ -8482,7 +8517,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4100,
+      "line": 4535,
       "name": "theorem brainfuck_simulates_register_machine",
       "kind": "theorem",
       "decl_name": "brainfuck_simulates_register_machine",
@@ -13721,7 +13756,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 129,
+      "line": 131,
       "name": "def DoubleCone",
       "kind": "def",
       "decl_name": "DoubleCone",
@@ -13762,7 +13797,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 147,
+      "line": 149,
       "name": "def causalComplement",
       "kind": "def",
       "decl_name": "causalComplement",
@@ -13834,7 +13869,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 342,
+      "line": 344,
       "name": "def GNS_Hilbert",
       "kind": "def",
       "decl_name": "GNS_Hilbert",
@@ -13865,7 +13900,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 365,
+      "line": 367,
       "name": "def HKTheory.hasMassGap",
       "kind": "def",
       "decl_name": "HKTheory.hasMassGap",
@@ -13896,13 +13931,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 402,
+      "line": 451,
       "name": "theorem wightman_to_haagKastler",
       "kind": "theorem",
       "decl_name": "wightman_to_haagKastler",
       "status": "open",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 6,
       "description": "",
       "strategy": " \ud835\udc9c(O) = C*-algebra generated by {\u03c6(f) : supp f \u2286 O}",
       "reference": "[Haag, *Local Quantum Physics*, Ch. III](https://link.springer.com/book/10.1007/978-3-642-61458-3)",
@@ -14592,7 +14627,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1031,
+      "line": 1151,
       "name": "theorem OS_contraction_property",
       "kind": "theorem",
       "decl_name": "OS_contraction_property",
@@ -14627,7 +14662,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1055,
+      "line": 1184,
       "name": "def OS_timeSemigroup",
       "kind": "def",
       "decl_name": "OS_timeSemigroup",
@@ -14662,7 +14697,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1090,
+      "line": 1227,
       "name": "theorem OS_timeSemigroup_c0",
       "kind": "theorem",
       "decl_name": "OS_timeSemigroup_c0",
@@ -14697,7 +14732,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1120,
+      "line": 1257,
       "name": "def OS_Hamiltonian",
       "kind": "def",
       "decl_name": "OS_Hamiltonian",
@@ -14742,7 +14777,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1153,
+      "line": 1290,
       "name": "theorem OS_reconstruction",
       "kind": "theorem",
       "decl_name": "OS_reconstruction",
@@ -14777,7 +14812,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1193,
+      "line": 1330,
       "name": "theorem OS_massGap_implies_Wightman_massGap",
       "kind": "theorem",
       "decl_name": "OS_massGap_implies_Wightman_massGap",
@@ -14812,7 +14847,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1215,
+      "line": 1352,
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "decl_name": "Wightman_massGap_implies_OS_massGap",
@@ -14847,7 +14882,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1248,
+      "line": 1385,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -16159,16 +16194,16 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 360,
-      "name": "def bosonSectorInner",
+      "line": 539,
+      "name": "def bosonSymInner",
       "kind": "def",
-      "decl_name": "bosonSectorInner",
+      "decl_name": "bosonSymInner",
       "status": "open",
-      "difficulty": "unknown",
+      "difficulty": "hard",
       "sorry_count": 1,
-      "description": "The inner product on the n-particle bosonic sector. For n = 0: concrete via `bosonZeroInner` (the standard \u2102 inner product on `Sym[\u2102]^0 h \u2245 \u2102`). For n \u2265 1: sorry'd (Mathlib blocker \u2014 permanent formula",
-      "strategy": "",
-      "reference": "",
+      "description": "",
+      "strategy": "For each fixed f : Fin n \u2192 h, the second-argument map is CONCRETE:",
+      "reference": "Reed & Simon Vol. II, Ch. X.7",
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [
@@ -16191,7 +16226,39 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 427,
+      "line": 565,
+      "name": "def bosonSectorInner",
+      "kind": "def",
+      "decl_name": "bosonSectorInner",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "The inner product on the n-particle bosonic sector. For n = 0: concrete via `bosonZeroInner` (the standard \u2102 inner product on `Sym[\u2102]^0 h \u2245 \u2102`). For n \u2265 1: sorry'd (Mathlib blocker \u2014 permanent formula",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "free_field"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-26T22:19:35.055541",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 632,
       "name": "def bosonSectorCore",
       "kind": "def",
       "decl_name": "bosonSectorCore",
@@ -16223,7 +16290,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 471,
+      "line": 676,
       "name": "instance BosonNParticleSpace.instNormedAddCommGroup",
       "kind": "instance",
       "decl_name": "BosonNParticleSpace.instNormedAddCommGroup",
@@ -16255,7 +16322,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 491,
+      "line": 696,
       "name": "instance BosonNParticleSpace.instInnerProductSpace",
       "kind": "instance",
       "decl_name": "BosonNParticleSpace.instInnerProductSpace",
@@ -16287,7 +16354,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 548,
+      "line": 753,
       "name": "instance BosonNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "BosonNParticleSpace.instCompleteSpace",
@@ -16319,7 +16386,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 583,
+      "line": 788,
       "name": "instance FermionNParticleSpace.instNormedAddCommGroup",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instNormedAddCommGroup",
@@ -16351,7 +16418,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 642,
+      "line": 847,
       "name": "instance FermionNParticleSpace.instInnerProductSpace",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instInnerProductSpace",
@@ -16383,7 +16450,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 692,
+      "line": 897,
       "name": "instance FermionNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instCompleteSpace",
@@ -16415,7 +16482,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 723,
+      "line": 928,
       "name": "opaque BoseFockSpace",
       "kind": "opaque",
       "decl_name": "BoseFockSpace",
@@ -16447,7 +16514,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 739,
+      "line": 944,
       "name": "instance instNormedAddCommGroup",
       "kind": "instance",
       "decl_name": "instNormedAddCommGroup",
@@ -16479,7 +16546,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 748,
+      "line": 953,
       "name": "instance instInnerProductSpace",
       "kind": "instance",
       "decl_name": "instInnerProductSpace",
@@ -16511,7 +16578,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 756,
+      "line": 961,
       "name": "instance instCompleteSpace",
       "kind": "instance",
       "decl_name": "instCompleteSpace",
@@ -16543,7 +16610,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 767,
+      "line": 972,
       "name": "def vacuum",
       "kind": "def",
       "decl_name": "vacuum",
@@ -16575,7 +16642,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 780,
+      "line": 985,
       "name": "theorem vacuum_norm",
       "kind": "theorem",
       "decl_name": "vacuum_norm",
@@ -16617,7 +16684,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 905,
+      "line": 1110,
       "name": "def creationComponent",
       "kind": "def",
       "decl_name": "creationComponent",
@@ -16649,7 +16716,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1021,
+      "line": 1226,
       "name": "lemma annihilationOnPiTensor_respects",
       "kind": "lemma",
       "decl_name": "annihilationOnPiTensor_respects",
@@ -16691,7 +16758,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1098,
+      "line": 1303,
       "name": "def annihilationComponent",
       "kind": "def",
       "decl_name": "annihilationComponent",
@@ -16723,7 +16790,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1118,
+      "line": 1323,
       "name": "theorem annihilationComponent_adjoint",
       "kind": "theorem",
       "decl_name": "annihilationComponent_adjoint",
@@ -16755,7 +16822,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1155,
+      "line": 1360,
       "name": "def creation",
       "kind": "def",
       "decl_name": "creation",
@@ -16787,7 +16854,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1179,
+      "line": 1384,
       "name": "def annihilation",
       "kind": "def",
       "decl_name": "annihilation",
@@ -16819,7 +16886,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1355,
+      "line": 1560,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
@@ -16851,7 +16918,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1528,
+      "line": 1733,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -16883,7 +16950,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1601,
+      "line": 1806,
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "kind": "lemma",
       "decl_name": "\u03b9_mul_mem_exteriorPower",
@@ -16925,7 +16992,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1623,
+      "line": 1828,
       "name": "def fermionicCreationComponent",
       "kind": "def",
       "decl_name": "fermionicCreationComponent",
@@ -16967,7 +17034,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1647,
+      "line": 1852,
       "name": "lemma contractLeft_mem_exteriorPower",
       "kind": "lemma",
       "decl_name": "contractLeft_mem_exteriorPower",
@@ -17009,7 +17076,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2090,
+      "line": 2295,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -17041,7 +17108,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2128,
+      "line": 2333,
       "name": "theorem pauli_exclusion",
       "kind": "theorem",
       "decl_name": "pauli_exclusion",
@@ -17283,14 +17350,14 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 670,
+      "line": 676,
       "name": "def freeScalarField",
       "kind": "def",
       "decl_name": "freeScalarField",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 14,
-      "description": "The free scalar field operator \u03c6(f) = a(f\u0303) + a\u2020(conj f\u0303).  \u03c6(f) maps n-particle states to superpositions of (n\u22121)- and (n+1)-particle states.",
+      "description": "The free scalar field operator \u03c6(f) = a(f\u0303) + a\u2020(f\u0303).  \u03c6(f) maps n-particle states to superpositions of (n\u22121)- and (n+1)-particle states.",
       "strategy": "Utilize the Wightman axioms (covariance, spectrum condition, locality). Apply the GNS construction for state representations or OS reconstruction for Euclidean fields.",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
       "estimated_lines": 0,
@@ -17317,7 +17384,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 846,
+      "line": 852,
       "name": "theorem massShellRestriction_nonzero",
       "kind": "theorem",
       "decl_name": "massShellRestriction_nonzero",
@@ -17351,7 +17418,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 912,
+      "line": 919,
       "name": "theorem freeScalarField_isWightman",
       "kind": "theorem",
       "decl_name": "freeScalarField_isWightman",
@@ -17385,7 +17452,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1042,
+      "line": 987,
       "name": "theorem freeScalarField_massGap",
       "kind": "theorem",
       "decl_name": "freeScalarField_massGap",
@@ -17419,13 +17486,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1078,
+      "line": 1024,
       "name": "theorem freeScalarField_twoPoint",
       "kind": "theorem",
       "decl_name": "freeScalarField_twoPoint",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Utilize the Wightman axioms (covariance, spectrum condition, locality). Apply the GNS construction for state representations or OS reconstruction for Euclidean fields.",
       "reference": "[Folland, QFT, \u00a74.3](https://bookstore.ams.org/surv-149)",
@@ -17438,7 +17505,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": "2026-03-17T18:58:47.872425",
+      "last_attempt": "2026-03-26T22:19:35.055839",
       "last_attempt_notes": "REVERTED: was marked done but proves True/PUnit, not real content",
       "tags": [],
       "dummy_model_candidate": null,
@@ -18036,9 +18103,9 @@
       "name": "theorem integral_sq_exp_neg_sq",
       "kind": "theorem",
       "decl_name": "integral_sq_exp_neg_sq",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Helper: the Gaussian second moment \u222b x\u00b2 exp(-x\u00b2) = \u221a\u03c0/2.  Proof by integration by parts: with u=x, dv=x\u00b7exp(-x\u00b2)dx, we get v=-exp(-x\u00b2)/2, so \u222b x\u00b2e^{-x\u00b2} = (1/2)\u222b e^{-x\u00b2} = \u221a\u03c0/2. In Lean, we use Mathli",
       "strategy": "Use integral_mul_deriv_eq_deriv_mul_of_integrable with u=id, v=-exp(-\u00b7\u00b2)/2.",
       "reference": "Standard Gaussian integral identity",
@@ -18050,7 +18117,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-26T22:19:35.055980",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -18065,7 +18132,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1576,
+      "line": 1612,
       "name": "theorem hermiteFunction_deriv_L2_sq",
       "kind": "theorem",
       "decl_name": "hermiteFunction_deriv_L2_sq",
@@ -18098,7 +18165,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1602,
+      "line": 1770,
       "name": "theorem hermiteFunction_pointwise_bound",
       "kind": "theorem",
       "decl_name": "hermiteFunction_pointwise_bound",
@@ -18131,7 +18198,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1655,
+      "line": 1823,
       "name": "theorem summable_sqrt_rpow_div_sqrt_factorial",
       "kind": "theorem",
       "decl_name": "summable_sqrt_rpow_div_sqrt_factorial",
@@ -18164,7 +18231,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1717,
+      "line": 1885,
       "name": "theorem csInnerSeries_deriv_summable_bound",
       "kind": "theorem",
       "decl_name": "csInnerSeries_deriv_summable_bound",
@@ -18197,7 +18264,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1900,
+      "line": 2068,
       "name": "theorem coherentState_eigenstate",
       "kind": "theorem",
       "decl_name": "coherentState_eigenstate",
@@ -18596,7 +18663,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 194,
+      "line": 195,
       "name": "theorem deSitter_turning_point",
       "kind": "theorem",
       "decl_name": "deSitter_turning_point",
@@ -20783,7 +20850,7 @@
       ],
       "axiom_count": 10,
       "status": "blocked",
-      "sorry_count": 6
+      "sorry_count": 7
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
@@ -21479,7 +21546,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
@@ -21769,7 +21836,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 5
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -21922,7 +21989,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 7
+      "sorry_count": 8
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
@@ -25121,7 +25188,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 1
+      "sorry_count": 6
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
@@ -26448,7 +26515,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 16
+      "sorry_count": 15
     },
     {
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
@@ -26725,7 +26792,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 4
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
@@ -27739,6 +27806,83 @@
       "axiom_count": 0,
       "status": "blocked",
       "sorry_count": 3
+    },
+    {
+      "file": "PhysProof/Validation/Consistency.lean",
+      "body": "Consistency Predicate for Measurement Validation\n\nThis file defines the `consistentWith` predicate for stating that a measurement's\nuncertainty interval is entirely contained within a theoretical bound.\n\nMain definitions\n\n- `Measurement.consistentWith`       : predicate stating m.interval \u2286 bound\n- `Measurement.consistentWith_Icc_iff` : decomposes Icc-bound consistency into two scalar inequalities\n- `Measurement.consistentWith_Icc`   : direct construction from two scalar inequalities\n\nPhysics context\n\nIf theory T predicts that observable X lies in bound B, and we measure\nX = v +- u, then the measurement is consistent with T iff [v-u, v+u] \u2286 B.\nThis is the formal statement of \"experiment agrees with theory.\"\n\nThe key workhorse is `consistentWith_Icc_iff`: for interval bounds [lo, hi],\nconsistency reduces to just proving `lo <= v-u` and `v+u <= hi` -- two scalar\ncomparisons typically closed by `push_cast; norm_num` or `linarith`.\n\nDesign decisions\n\n- D-06: consistentWith is `m.interval \u2286 bound` (not an alternative formulation)\n- Uses `Set.Icc_subset_Icc_iff` from Mathlib (not hand-rolled)",
+      "id": "consistency",
+      "label": "Consistency Predicate",
+      "phase": 1,
+      "difficulty": "easy",
+      "blocks": [
+        "bell_test",
+        "bekenstein_test"
+      ],
+      "blockedBy": [
+        "measurement"
+      ],
+      "desc": "Predicate for proving measurement intervals fall within theoretical bounds",
+      "relevance": "The consistentWith predicate is the central formal statement that a measurement agrees with a theory. It states that the measurement's uncertainty interval [v-u, v+u] is entirely contained in the theoretical bound. Combined with Icc decomposition, it reduces physics consistency proofs to two scalar inequalities closable by norm_num/linarith.",
+      "diffRationale": "Direct application of Mathlib Set.Icc_subset_Icc_iff. Zero sorrys expected.",
+      "ref": "Taylor, Introduction to Error Analysis (1997)",
+      "url": "https://en.wikipedia.org/wiki/Uncertainty",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/Falsifiability.lean",
+      "body": "Falsifiability Pattern for Measurement Validation\n\nThis file defines the `falsifies` theorem, a named wrapper around modus tollens\n(`mt`) that gives a physics-meaningful name to the contrapositive: if a theory\npredicts consistency with a bound, and the measurement violates the bound,\nthen the theory is false.\n\nMain definitions\n\n- `Measurement.falsifies`   : named modus tollens for physics falsification\n- `Measurement.falsifies'`  : convenience variant using interval directly\n\nPhysics context\n\nPopper's falsifiability criterion: a theory is scientific iff it makes\npredictions that could be shown wrong by experiment. This theorem IS\nthat criterion, formalized in Lean. Given a theory T that predicts\nm.consistentWith bound, if we observe not (m.consistentWith bound),\nwe conclude not T.\n\nDesign decisions\n\n- D-07: falsifies is a named wrapper around mt (not a manual proof)\n- D-09: Phase 1 stays independent from BellTheorem.lean",
+      "id": "falsifiability",
+      "label": "Falsifiability Pattern",
+      "phase": 1,
+      "difficulty": "easy",
+      "blocks": [
+        "bell_test",
+        "bekenstein_test"
+      ],
+      "blockedBy": [
+        "consistency"
+      ],
+      "desc": "Named contrapositive pattern -- if measurement violates bound, theory is falsified",
+      "relevance": "Popper's falsifiability criterion formalized in Lean. If a theory T implies measurement m is consistent with bound B, and we observe that m is NOT consistent with B, then T is false. This is just modus tollens (mt) with a physics-meaningful name, making formal falsification discoverable by non-Lean readers.",
+      "diffRationale": "Direct application of mt (modus tollens) from Lean core. Zero sorrys expected.",
+      "ref": "Popper, The Logic of Scientific Discovery (1959)",
+      "url": "https://en.wikipedia.org/wiki/Falsifiability",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/Measurement.lean",
+      "body": "# Experimental Measurement with Uncertainty\n\nThis file defines the core `Measurement` structure for encoding experimental\nphysics data with uncertainty, citation metadata, and dimensional information.\n\n## Main definitions\n\n- `Measurement`                     : structure with rational value, uncertainty, citation, dimension\n- `Measurement.interval`            : maps to `Set.Icc` over `R` via `Q`-to-`R` coercion\n- `Measurement.interval_nonempty`   : proves lower <= upper (well-formedness for `Icc_subset_Icc_iff`)\n- `Measurement.addValues`           : uncertainty propagation for addition (uncertainties add)\n- `Measurement.scaleValue`          : uncertainty propagation for scalar multiplication (|q| * uncertainty)\n- `Measurement.subValues`           : uncertainty propagation for subtraction (uncertainties add)\n\n## Physics context\n\nEvery measurement in physics has uncertainty. A reading of \"2.42 +- 0.20\"\nmeans the true value lies in [2.22, 2.62] with high confidence. The central\nvalue is what the instrument reads; the uncertainty quantifies how much the\ntrue value might differ. Both are always rational numbers (finite precision\ninstruments produce finite decimal outputs).\n\n## Citation metadata\n\nThe Lean file IS the database. Every number is traceable to a published paper\nvia `experimentName`, `source`, `doi`, and `year` fields. This eliminates the\nneed for a separate data store \u2014 the formal proof carries its own evidence.\n\n## Connection to Yang-Mills\n\nThe mass gap claim will ultimately be validated against lattice QCD measurements\n(e.g., glueball mass from lattice simulations). Each such measurement will be\nencoded as a `Measurement` and checked against the formally proved bound.\n\n## Design decisions\n\n- **D-01:** Use `Q` for all values (exact arithmetic, `norm_num`-friendly)\n- **D-02:** Citation metadata as structure fields (Lean file = database)\n- **D-03:** `dimension : Dimension` as plain field (not type parameter)\n- **D-08:** Follows `CertifiedApprox.lean` patterns for error propagation",
+      "id": "measurement",
+      "label": "Measurement",
+      "phase": 1,
+      "difficulty": "easy",
+      "blocks": [
+        "bell_test",
+        "bekenstein_test",
+        "spectral_test"
+      ],
+      "blockedBy": [],
+      "desc": "Experimental measurement with uncertainty, citation, and interval containment",
+      "relevance": "Every experimental physics claim in PhysProof begins as a Measurement. This structure carries a rational value with uncertainty, full citation metadata, and dimensional information. The interval construction maps to Set.Icc over R, enabling formal consistency proofs against theoretical bounds. The Lean file IS the database \u2014 every number is traceable to a published paper.",
+      "diffRationale": "Structure definition and basic operations use only Mathlib interval/cast infrastructure. Zero sorrys expected.",
+      "ref": "Taylor, Introduction to Error Analysis (1997)",
+      "url": "https://en.wikipedia.org/wiki/Measurement_uncertainty",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
     }
   ],
   "meta": {
