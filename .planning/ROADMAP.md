@@ -55,7 +55,9 @@ Plans:
   3. `hensen_consistent_with_qm` theorem compiles: Hensen measurement interval is subset of [0, 2*sqrt(2)] using the squaring trick
   4. `hensen_violates_lhv` theorem compiles: Hensen measurement lower bound exceeds 2 (pure rational arithmetic)
   5. At least one additional experiment (Aspect or Giustina) has both consistency and violation proofs
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 02-01-PLAN.md -- Generic lemmas, four experiment definitions, per-experiment proofs, falsification chain (LEAN-05, LEAN-06, LEAN-07)
 
 ### Phase 3: Bekenstein & Spectral Validation
 **Goal**: Extend experimental validation beyond Bell tests to black hole entropy bounds and hydrogen spectral line predictions
@@ -198,7 +200,7 @@ Note: Phase 5 (Data Pipeline) can execute in parallel with Phases 1-4 (Lean work
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Lean Core Infrastructure | 0/2 | Planning complete | - |
-| 2. Bell Test Showcase | 0/0 | Not started | - |
+| 2. Bell Test Showcase | 0/1 | Planning complete | - |
 | 3. Bekenstein & Spectral Validation | 0/0 | Not started | - |
 | 4. TestablePrediction Generalization | 0/0 | Not started | - |
 | 5. Data Pipeline | 0/0 | Not started | - |
