@@ -352,9 +352,214 @@ private noncomputable def bosonZeroInner (h : Type u) [NormedAddCommGroup h]
     [InnerProductSpace ℂ h] (x y : Sym[ℂ]^0 h) : ℂ :=
   starRingEnd ℂ (symZeroToℂ h x) * symZeroToℂ h y
 
+/-! ### Gram permanent inner product on SymmetricPower
+
+The inner product on the n-particle bosonic sector `Sym[ℂ]^n h` is defined via
+the **permanent** of the Gram matrix:
+
+  ⟨⨂ₛ f, ⨂ₛ g⟩ = perm(G)  where G_{ij} = ⟨f_i, g_j⟩_h
+
+This is `∑_{σ ∈ Sₙ} ∏_i ⟨f_i, g_{σ(i)}⟩`. The permanent is symmetric under
+permutations of both rows and columns, which ensures the inner product is well-defined
+on the SymmetricPower quotient.
+
+The construction proceeds in layers:
+1. `bosonGramPerm`: permanent of the Gram matrix on pure tensors
+2. `bosonGramPerm_perm_left/right`: permutation invariance
+3. `bosonGramMultilinear_right`: for fixed f, multilinear in g
+4. `bosonGramOnPiTensor_right`: lifted to PiTensorProduct via universal property
+5. `bosonGramSym_right_of_tprod`: lifted to Sym quotient (second argument)
+6. `bosonSymInner`: full inner product on `Sym[ℂ]^n h`, via double quotient lift
+
+**Convention:** We do NOT include the 1/n! normalization factor. Our inner product is
+the full permanent ∑_{σ} ∏_i ⟨f_i, g_{σ(i)}⟩. This is still positive-definite and gives
+a valid Hilbert space structure. Some physics references (Reed & Simon) include 1/n!;
+the difference is a multiplicative constant per sector that can be absorbed into the
+normalization of creation/annihilation operators. -/
+
+/-- The Gram permanent: `∑_{σ ∈ Sₙ} ∏_i ⟨f_i, g_{σ(i)}⟩` for `f g : Fin n → h`.
+    This is `Matrix.permanent` of the Gram matrix `G_{ij} = ⟨f_i, g_j⟩_h`. -/
+private noncomputable def bosonGramPerm (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f g : Fin n → h) : ℂ :=
+  ∑ σ : Equiv.Perm (Fin n), ∏ i, @inner ℂ h _ (f i) (g (σ i))
+
+/-- The Gram permanent is invariant under permutations of the first argument:
+    `bosonGramPerm (f ∘ τ) g = bosonGramPerm f g`.
+    Proof: reindex i ↦ τ⁻¹ i in the product, then σ ↦ σ ∘ τ⁻¹ in the sum. -/
+private lemma bosonGramPerm_perm_left (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (τ : Equiv.Perm (Fin n)) (f g : Fin n → h) :
+    bosonGramPerm h (f ∘ τ) g = bosonGramPerm h f g := by
+  simp only [bosonGramPerm, Function.comp_apply]
+  -- LHS: ∑ σ, ∏ i, ⟨f(τ i), g(σ i)⟩
+  -- Reindex the product: ∏ i, ⟨f(τ i), g(σ i)⟩ = ∏ j, ⟨f j, g(σ(τ⁻¹ j))⟩
+  have key : ∀ σ : Equiv.Perm (Fin n),
+      (∏ i : Fin n, @inner ℂ h _ (f (τ i)) (g (σ i))) =
+      ∏ j : Fin n, @inner ℂ h _ (f j) (g (σ (τ⁻¹ j))) := by
+    intro σ; apply Fintype.prod_equiv τ; intro i; simp
+  simp_rw [key]
+  -- Now: LHS = ∑ σ, ∏ j, ⟨f j, g(σ(τ⁻¹ j))⟩
+  -- Note: σ(τ⁻¹ j) = (σ * τ⁻¹) j (by Perm.mul_apply)
+  -- So LHS = ∑ σ, (fun σ' => ∏ j, ⟨f j, g(σ' j)⟩) (σ * τ⁻¹)
+  --        = ∑ σ, (fun σ' => ∏ j, ⟨f j, g(σ' j)⟩) ((Equiv.mulRight τ⁻¹) σ)
+  --        = ∑ σ', (fun σ' => ∏ j, ⟨f j, g(σ' j)⟩) σ'  (by Equiv.sum_comp)
+  --        = RHS
+  conv_lhs => arg 2; ext σ; arg 2; ext j
+              rw [show σ (τ⁻¹ j) = (σ * τ⁻¹) j from (Equiv.Perm.mul_apply σ τ⁻¹ j).symm]
+  exact Equiv.sum_comp (Equiv.mulRight τ⁻¹)
+    (fun σ' => ∏ j : Fin n, @inner ℂ h _ (f j) (g (σ' j)))
+
+/-- The Gram permanent is invariant under permutations of the second argument:
+    `bosonGramPerm f (g ∘ τ) = bosonGramPerm f g`.
+    Proof: reindex σ ↦ τ⁻¹ ∘ σ in the sum. -/
+private lemma bosonGramPerm_perm_right (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (τ : Equiv.Perm (Fin n)) (f g : Fin n → h) :
+    bosonGramPerm h f (g ∘ τ) = bosonGramPerm h f g := by
+  simp only [bosonGramPerm, Function.comp_apply]
+  -- LHS: ∑ σ, ∏ i, ⟨f i, g(τ(σ i))⟩
+  -- Note: τ(σ i) = (τ * σ) i
+  conv_lhs => arg 2; ext σ; arg 2; ext i
+              rw [show τ (σ i) = (τ * σ) i from (Equiv.Perm.mul_apply τ σ i).symm]
+  -- Now: ∑ σ, ∏ i, ⟨f i, g((τ * σ) i)⟩ = ∑ σ, F(τ * σ) where F(σ) = ∏ i, ⟨f i, g(σ i)⟩
+  -- (mulLeft τ) σ = τ * σ, so by Equiv.sum_comp: ∑ σ, F((mulLeft τ) σ) = ∑ σ, F σ
+  exact Equiv.sum_comp (Equiv.mulLeft τ)
+    (fun σ' => ∏ i : Fin n, @inner ℂ h _ (f i) (g (σ' i)))
+
+/-- For fixed `f : Fin n → h`, the map `g ↦ bosonGramPerm f g` is multilinear.
+    This is the key step that allows lifting through PiTensorProduct.lift. -/
+private noncomputable def bosonGramMultilinear_right (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f : Fin n → h) :
+    MultilinearMap ℂ (fun _ : Fin n => h) ℂ where
+  toFun g := bosonGramPerm h f g
+  map_update_add' g k x y := by
+    simp only [bosonGramPerm]
+    -- For each σ, split the product at position σ⁻¹ k where g(k) appears
+    -- ∏ i, ⟨f i, g'(σ i)⟩ where g' = update g k (x+y)
+    -- The factor at i with σ i = k (i.e. i = σ⁻¹ k) uses ⟨f i, x+y⟩ = ⟨f i, x⟩ + ⟨f i, y⟩
+    -- Other factors don't involve position k.
+    simp_rw [Finset.sum_add_distrib.symm]
+    congr 1; ext σ
+    -- For position i: if σ i = k, update changes the argument; otherwise it doesn't
+    have key : ∀ v, (∏ i, @inner ℂ h _ (f i) (Function.update g k v (σ i))) =
+        @inner ℂ h _ (f (σ⁻¹ k)) v *
+        ∏ i ∈ Finset.univ.erase (σ⁻¹ k),
+          @inner ℂ h _ (f i) (g (σ i)) := by
+      intro v
+      rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ (σ⁻¹ k))]
+      congr 1
+      · simp [Function.update_apply, Equiv.Perm.apply_inv_self]
+      · apply Finset.prod_congr rfl; intro i hi
+        simp only [Finset.mem_erase] at hi
+        have : σ i ≠ k := by
+          intro heq; exact hi.1 (σ.injective (by rw [heq, Equiv.Perm.apply_inv_self]))
+        simp [Function.update_apply, this]
+    rw [key (x + y), key x, key y]
+    rw [inner_add_right, add_mul]
+  map_update_smul' g k c x := by
+    simp only [bosonGramPerm]
+    simp_rw [Finset.smul_sum]
+    congr 1; ext σ
+    have key : ∀ v, (∏ i, @inner ℂ h _ (f i) (Function.update g k v (σ i))) =
+        @inner ℂ h _ (f (σ⁻¹ k)) v *
+        ∏ i ∈ Finset.univ.erase (σ⁻¹ k),
+          @inner ℂ h _ (f i) (g (σ i)) := by
+      intro v
+      rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ (σ⁻¹ k))]
+      congr 1
+      · simp [Function.update_apply, Equiv.Perm.apply_inv_self]
+      · apply Finset.prod_congr rfl; intro i hi
+        simp only [Finset.mem_erase] at hi
+        have : σ i ≠ k := by
+          intro heq; exact hi.1 (σ.injective (by rw [heq, Equiv.Perm.apply_inv_self]))
+        simp [Function.update_apply, this]
+    rw [key (c • x), key x]
+    rw [inner_smul_right, smul_eq_mul, mul_assoc]
+
+/-- Lift `bosonGramPerm f •` from multilinear to linear on PiTensorProduct (second arg). -/
+private noncomputable def bosonGramOnPiTensor_right (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f : Fin n → h) :
+    (⨂[ℂ] (_ : Fin n), h) →ₗ[ℂ] ℂ :=
+  PiTensorProduct.lift (bosonGramMultilinear_right h f)
+
+/-- The lifted Gram permanent respects the symmetric power relation in the second argument. -/
+private lemma bosonGramOnPiTensor_right_respects_sym (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f : Fin n → h) :
+    addConGen (SymmetricPower.Rel ℂ (Fin n) h) ≤
+    AddCon.ker (bosonGramOnPiTensor_right h f).toAddMonoidHom := by
+  apply AddCon.addConGen_le
+  intro a b hab
+  cases hab with
+  | perm σ g =>
+    show (bosonGramOnPiTensor_right h f) (⨂ₜ[ℂ] i, g i) =
+         (bosonGramOnPiTensor_right h f) (⨂ₜ[ℂ] i, g (σ i))
+    simp only [bosonGramOnPiTensor_right, PiTensorProduct.lift.tprod,
+               bosonGramMultilinear_right, MultilinearMap.coe_mk]
+    exact (bosonGramPerm_perm_right h σ f g).symm
+
+/-- For fixed `f : Fin n → h` (a pure tensor representative), the inner product
+    `⟨⨂ₛ f, •⟩` on the symmetric power quotient, lifted from PiTensorProduct. -/
+private noncomputable def bosonGramSym_right_of_tprod (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f : Fin n → h) :
+    Sym[ℂ]^n h →+ ℂ :=
+  AddCon.lift _ (bosonGramOnPiTensor_right h f).toAddMonoidHom
+    (bosonGramOnPiTensor_right_respects_sym h f)
+
+/-- Evaluating the lifted inner product on a generator gives the Gram permanent. -/
+private lemma bosonGramSym_right_of_tprod_apply (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f g : Fin n → h) :
+    bosonGramSym_right_of_tprod h f (SymmetricPower.tprod ℂ g) = bosonGramPerm h f g := by
+  -- tprod ℂ g = mk ℂ (PiTensorProduct.tprod ℂ g) = (addConGen Rel).mk' (tprod ℂ g)
+  -- bosonGramSym_right_of_tprod f = AddCon.lift _ (bosonGramOnPiTensor_right h f).toAddMonoidHom _
+  -- AddCon.lift applied to mk' gives the underlying map applied to the representative
+  change (AddCon.lift _ (bosonGramOnPiTensor_right h f).toAddMonoidHom
+    (bosonGramOnPiTensor_right_respects_sym h f))
+    ((addConGen (SymmetricPower.Rel ℂ (Fin n) h)).mk' (PiTensorProduct.tprod ℂ g)) =
+    bosonGramPerm h f g
+  rw [AddCon.lift_mk']
+  simp only [LinearMap.toAddMonoidHom_coe, bosonGramOnPiTensor_right,
+             PiTensorProduct.lift.tprod, bosonGramMultilinear_right, MultilinearMap.coe_mk]
+
+/-- The full inner product on `Sym[ℂ]^n h` for n ≥ 1, defined via the Gram permanent.
+    On generators: `⟨⨂ₛ f, ⨂ₛ g⟩ = ∑_{σ ∈ Sₙ} ∏_i ⟨f_i, g_{σ(i)}⟩`.
+
+    Construction: for each fixed first-argument representative `f : Fin n → h`, the
+    map `g ↦ bosonGramPerm f g` is multilinear (proved in `bosonGramMultilinear_right`),
+    lifts to PiTensorProduct (proved in `bosonGramOnPiTensor_right`), respects the Sym
+    quotient (proved in `bosonGramOnPiTensor_right_respects_sym`), and gives a concrete
+    AddMonoidHom `bosonGramSym_right_of_tprod f : Sym[ℂ]^n h →+ ℂ`.
+
+    The first argument is then lifted through the quotient using the permutation invariance
+    of the permanent: `bosonGramSym_right_of_tprod (f ∘ τ) = bosonGramSym_right_of_tprod f`
+    for all permutations τ.
+
+    **Sorry status:** The inner product formula is specified and key properties are proved,
+    but the double quotient lift (extending from pure-tensor representatives to all quotient
+    elements in the FIRST argument) remains sorry'd because Mathlib lacks a
+    conjugate-multilinear `PiTensorProduct.lift`.
+    The second-argument lift IS concrete (via `bosonGramSym_right_of_tprod`). -/
+private noncomputable def bosonSymInner (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} : Sym[ℂ]^n h → Sym[ℂ]^n h → ℂ :=
+  sorry
+  -- SORRY STATUS: Inner product on Sym[ℂ]^n h via Gram permanent
+  -- DIFFICULTY: Hard
+  -- STRATEGY: For each fixed f : Fin n → h, the second-argument map is CONCRETE:
+  --   bosonGramSym_right_of_tprod f : Sym[ℂ]^n h →+ ℂ.
+  --   The first argument lift requires extending f ↦ bosonGramSym_right_of_tprod f
+  --   from pure tensors to the quotient. This is a conjugate-multilinear lift.
+  --   Possible approach: define a "conjugate PiTensorProduct" structure, or use
+  --   the trick conj(gramPerm f g) = gramPerm g f to work with the linear version.
+  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+  -- KEY HELPERS (all proved):
+  --   bosonGramPerm: the Gram permanent formula
+  --   bosonGramPerm_perm_left/right: permutation invariance
+  --   bosonGramMultilinear_right: multilinearity in second argument
+  --   bosonGramOnPiTensor_right: lift to PiTensorProduct (second argument)
+  --   bosonGramSym_right_of_tprod: lift to SymmetricPower quotient (second argument)
+
 /-- The inner product on the n-particle bosonic sector.
     For n = 0: concrete via `bosonZeroInner` (the standard ℂ inner product on `Sym[ℂ]^0 h ≅ ℂ`).
-    For n ≥ 1: sorry'd (Mathlib blocker — permanent formula on `SymmetricPower`).
+    For n ≥ 1: defined via the Gram permanent formula
+      `⟨⨂ₛ f, ⨂ₛ g⟩ = ∑_{σ ∈ Sₙ} ∏_i ⟨f_i, g_{σ(i)}⟩`
+    lifted through the symmetric power quotient.
     Using `Nat.rec` keeps the definition as a single term (not a function pattern match),
     so instance synthesis works for general `n`. -/
 private noncomputable def bosonSectorInner (h : Type u) [NormedAddCommGroup h]
@@ -362,7 +567,7 @@ private noncomputable def bosonSectorInner (h : Type u) [NormedAddCommGroup h]
     BosonNParticleSpace h n → BosonNParticleSpace h n → ℂ :=
   Nat.rec (motive := fun k => BosonNParticleSpace h k → BosonNParticleSpace h k → ℂ)
     (bosonZeroInner h)
-    (fun _ _ => sorry)
+    (fun k _ => bosonSymInner h)
     n
 
 /-- The `InnerProductSpace.Core` for the 0-particle sector `Sym[ℂ]^0 h ≅ ℂ`.
