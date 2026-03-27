@@ -3480,6 +3480,29 @@ function openPaper(filePath) {
             '\\\\Z': '\\\\mathbb{Z}'
           }
         });
+        // Post-render: make long proofs collapsible
+        body.querySelectorAll('.thm-proof').forEach(function(proof) {
+          if (proof.innerHTML.length > 400) {
+            var details = document.createElement('details');
+            details.className = 'proof-collapsible';
+            var summary = document.createElement('summary');
+            summary.textContent = '';
+            var content = document.createElement('div');
+            content.className = 'proof-content';
+            content.innerHTML = proof.innerHTML;
+            details.appendChild(summary);
+            details.appendChild(content);
+            proof.replaceWith(details);
+          }
+        });
+        // Post-render: wire cross-reference links to open papers
+        body.querySelectorAll('a.paper-xref').forEach(function(link) {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            var target = link.getAttribute('data-file');
+            if (target) openPaper(target);
+          });
+        });
       });
     })
     .catch(function(err) {

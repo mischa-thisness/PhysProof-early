@@ -39,6 +39,34 @@ export const PAPER_CSS = `
 .thm-proof::before { content: "Proof. "; font-style: italic; }
 .thm-proof::after { content: "\\25A0"; float: right; color: var(--text3); }
 
+/* Collapsible proofs */
+details.proof-collapsible { margin: 16px 0; }
+details.proof-collapsible summary {
+  cursor: pointer;
+  font-style: italic;
+  color: var(--text);
+  padding: 8px 16px;
+  list-style: none;
+  user-select: none;
+}
+details.proof-collapsible summary::before { content: "\\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 16px; }
+details.proof-collapsible .proof-content::after { content: "\\25A0"; float: right; color: var(--text3); }
+
+/* Cross-reference links to other papers */
+a.paper-xref {
+  color: var(--amber);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--amber);
+  cursor: pointer;
+}
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 16px; border-top: 1px solid var(--border); }
+.see-also-title { font-weight: 600; font-size: 13px; color: var(--text3); margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+
 .thm-open-problem {
   margin: 16px 0;
   padding: 12px 16px;

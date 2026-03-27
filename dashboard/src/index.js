@@ -114,6 +114,18 @@ body{background:#0a0a0f;margin:0;padding:40px 20px;display:flex;justify-content:
 .thm-proof{margin:20px 0;padding:14px 18px}
 .thm-proof::before{content:"Proof. ";font-style:italic}
 .thm-proof::after{content:"\\25A0";float:right;color:var(--text3)}
+details.proof-collapsible{margin:20px 0}
+details.proof-collapsible summary{cursor:pointer;font-style:italic;color:var(--text);padding:8px 18px;list-style:none;user-select:none}
+details.proof-collapsible summary::before{content:"\\25B6  Proof. ";font-style:italic}
+details.proof-collapsible[open] summary::before{content:"\\25BC  Proof. "}
+details.proof-collapsible summary::-webkit-details-marker{display:none}
+details.proof-collapsible .proof-content{padding:8px 18px}
+details.proof-collapsible .proof-content::after{content:"\\25A0";float:right;color:var(--text3)}
+a.paper-xref{color:var(--amber);text-decoration:none;border-bottom:1px dotted var(--amber);cursor:pointer}
+a.paper-xref:hover{color:var(--text);border-bottom-color:var(--text)}
+.see-also{margin:24px 0 12px;padding:12px 18px;border-top:1px solid #333}
+.see-also-title{font-weight:600;font-size:13px;color:#888;margin-bottom:8px}
+.see-also a{display:inline-block;margin:2px 8px 2px 0;font-size:13px}
 .thm-open-problem{margin:20px 0;padding:14px 18px;border:2px solid var(--amber);border-radius:4px;background:color-mix(in srgb,var(--amber) 5%,transparent)}
 .thm-open-problem::before{content:"OPEN PROBLEM";display:block;font-weight:700;font-size:11px;letter-spacing:0.08em;color:var(--amber);margin-bottom:6px}
 .difficulty-badge{float:right;font-size:10px;padding:2px 8px;border-radius:3px;background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red)}
@@ -121,7 +133,12 @@ body{background:#0a0a0f;margin:0;padding:40px 20px;display:flex;justify-content:
 <div class="paper-body">${content}</div>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"><\/script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"><\/script>
-<script>document.addEventListener("DOMContentLoaded",function(){renderMathInElement(document.querySelector(".paper-body"),{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false})});<\/script>
+<script>document.addEventListener("DOMContentLoaded",function(){
+var pb=document.querySelector(".paper-body");
+renderMathInElement(pb,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});
+pb.querySelectorAll(".thm-proof").forEach(function(p){if(p.innerHTML.length>400){var d=document.createElement("details");d.className="proof-collapsible";var s=document.createElement("summary");s.textContent="";var c=document.createElement("div");c.className="proof-content";c.innerHTML=p.innerHTML;d.appendChild(s);d.appendChild(c);p.replaceWith(d)}});
+pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var f=a.getAttribute("data-file");if(f)window.location="/paper?path="+encodeURIComponent(f)})});
+});<\/script>
 </body></html>`;
         return new Response(paperHtml, { headers: { "Content-Type": "text/html; charset=utf-8" } });
       }
