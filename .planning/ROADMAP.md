@@ -57,7 +57,7 @@ Plans:
   5. At least one additional experiment (Aspect or Giustina) has both consistency and violation proofs
 **Plans:** 1 plan
 Plans:
-- [ ] 02-01-PLAN.md -- Generic lemmas, four experiment definitions, per-experiment proofs, falsification chain (LEAN-05, LEAN-06, LEAN-07)
+- [x] 02-01-PLAN.md -- Generic lemmas, four experiment definitions, per-experiment proofs, falsification chain (LEAN-05, LEAN-06, LEAN-07)
 
 ### Phase 3: Bekenstein & Spectral Validation
 **Goal**: Extend experimental validation beyond Bell tests to black hole entropy bounds and hydrogen spectral line predictions
