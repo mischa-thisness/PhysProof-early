@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-27T12:11:16.741383",
+  "generated": "2026-03-27T16:14:24.973341",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -5092,7 +5092,7 @@
     },
     "foldl_min_le_init": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 114,
+      "line": 120,
       "kind": "theorem",
       "signature": "private theorem foldl_min_le_init (x : Nat) (xs : List Nat) : xs.foldl Nat.min x \u2264 x",
       "hash": "fd6cea339749457e"
@@ -5113,591 +5113,591 @@
     },
     "gapDetectorDirect": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 160,
+      "line": 166,
       "kind": "def",
       "signature": "def gapDetectorDirect (spec : FiniteSpectrum) : Bool := spec.contains 0 && !(spec.contains 1) && spec.any (\u00b7 \u2265 2) /-! ## 2. Direct Function Equals `hasGap` -/ /",
       "hash": "059b91f5383478d1"
     },
     "gapDetectorDirect_eq_hasGap": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 175,
+      "line": 181,
       "kind": "theorem",
       "signature": "theorem gapDetectorDirect_eq_hasGap (spec : FiniteSpectrum) : gapDetectorDirect spec = hasGap spec",
       "hash": "f633ccfb2e10a125"
     },
-    "bfRun_fuel_mono": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 260,
-      "kind": "theorem",
-      "signature": "theorem bfRun_fuel_mono (prog : List BFInstruction) (s : BFState) (fuel k : Nat) (result : BFState) (h : bfRun prog s fuel = some result) : bfRun prog s (fuel + k) = some result",
-      "hash": "ebd8115dd1b58163"
-    },
-    "bfRunOnInput_fuel_mono": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 287,
-      "kind": "theorem",
-      "signature": "theorem bfRunOnInput_fuel_mono (prog : List BFInstruction) (inp : List UInt8) (fuel k : Nat) (result : List UInt8) (h : bfRunOnInput prog inp fuel = some result) : bfRunOnInput prog inp (fuel + k) = some result",
-      "hash": "4c6b11d611397b55"
-    },
     "foldl_max_ge_init": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 298,
+      "line": 251,
       "kind": "theorem",
       "signature": "private theorem foldl_max_ge_init (x : Nat) (xs : List Nat) : x \u2264 xs.foldl Nat.max x",
       "hash": "ec422c0cf4686eda"
     },
     "foldl_max_ge_mem": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 305,
+      "line": 258,
       "kind": "theorem",
       "signature": "private theorem foldl_max_ge_mem (x : Nat) {y : Nat} {xs : List Nat} (hy : y \u2208 xs) : y \u2264 xs.foldl Nat.max x",
       "hash": "230384a7b91ba97a"
     },
     "encodeUnary_length'": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 317,
+      "line": 270,
       "kind": "theorem",
       "signature": "private theorem encodeUnary_length' (a : Nat) (as : List Nat) : (encodeUnary (a :: as)).length = as.foldl Nat.max a + 1",
       "hash": "32a7c2e506e9593b"
     },
     "spec_elem_lt_encodeLen": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 325,
+      "line": 278,
       "kind": "theorem",
       "signature": "theorem spec_elem_lt_encodeLen (spec : FiniteSpectrum) (x : Nat) (hx : x \u2208 spec) : x < (encodeUnary spec).length",
       "hash": "d835d1b1e73589f5"
     },
-    "bfExecOne_append": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 347,
-      "kind": "theorem",
-      "signature": "private theorem bfExecOne_append (i : BFInstruction) (is rest : List BFInstruction) (s : BFState) : bfExecOne ((i :: is) ++ rest) s = (bfExecOne (i :: is) s).map (fun \u27e8prog', s'\u27e9 => (prog' ++ rest, s'))",
-      "hash": "b0cb52647f04914f"
-    },
-    "bfRun_append": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 371,
-      "kind": "theorem",
-      "signature": "private theorem bfRun_append (prog rest : List BFInstruction) (s : BFState) (fuel : Nat) (s' : BFState) (h : bfRun prog s fuel = some s') : \u2203 fuel', fuel' \u2264 fuel \u2227 bfRun (prog ++ rest) s fuel = bfRun rest s' fuel'",
-      "hash": "505d632cd22387e4"
-    },
-    "bfRunOnInput_fuel_ge": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 426,
-      "kind": "theorem",
-      "signature": "private theorem bfRunOnInput_fuel_ge (prog : List BFInstruction) (inp : List UInt8) (f fuel : Nat) (result : List UInt8) (hf : f \u2264 fuel) (h : bfRunOnInput prog inp f = some result) : bfRunOnInput prog inp fuel = some result",
-      "hash": "2c3acc42aed3dd51"
-    },
-    "scanBody": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 439,
-      "kind": "def",
-      "signature": "private def scanBody : List BFInstruction := [.decrement, .loop [.loop [.decrement], .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .loop [.decrement], .increment, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft], .input] /",
-      "hash": "5dcca3d37cca9a33"
-    },
-    "phase4": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 448,
-      "kind": "def",
-      "signature": "private def phase4 : List BFInstruction := [.moveRight, .moveRight, .moveRight, .loop [.moveRight, .loop [.moveRight, .loop [.moveRight, .increment, .moveLeft, .loop [.decrement]], .moveLeft, .loop [.decrement]], .moveLeft, .loop [.decrement]], .moveRight, .moveRight, .moveRight, .output] /",
-      "hash": "e7da6e28c89da8ca"
-    },
-    "scan_iteration_cur1": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 472,
-      "kind": "theorem",
-      "signature": "private theorem scan_iteration_cur1 (fA fB fC b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB fC 1 (b :: bs)) (fuel + 4) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB fC b bs) fuel",
-      "hash": "35fdebe9ef2b6ce9"
-    },
-    "scan_iteration_cur2_fC0": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 479,
-      "kind": "theorem",
-      "signature": "private theorem scan_iteration_cur2_fC0 (fA fB b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB 0 2 (b :: bs)) (fuel + 20) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB 1 b bs) fuel",
-      "hash": "1cc15b3a6bce5470"
-    },
-    "scan_iteration_cur2_fC1": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 488,
-      "kind": "theorem",
-      "signature": "private theorem scan_iteration_cur2_fC1 (fA fB b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB 1 2 (b :: bs)) (fuel + 22) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB 1 b bs) fuel",
-      "hash": "026d2a0aeba08a52"
-    },
-    "bfRun_map_output_fuel_ge'": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 496,
-      "kind": "theorem",
-      "signature": "private theorem bfRun_map_output_fuel_ge' (prog : List BFInstruction) (s : BFState) (f fuel : Nat) (result : List UInt8) (hf : f \u2264 fuel) (h : (bfRun prog s f).map BFState.outputBuf = some result) : (bfRun prog s fuel).map BFState.outputBuf = some result",
-      "hash": "8df369cd26224d24"
-    },
-    "scanAndOutput_output": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 506,
-      "kind": "theorem",
-      "signature": "private theorem scanAndOutput_output (flagA flagB flagC currentByte : UInt8) (remaining : List UInt8) (hcur : currentByte = 1 \u2228 currentByte = 2) (hrem : \u2200 v \u2208 remaining, v = 1 \u2228 v = 2) (hfA : flagA = 0 \u2228 flagA = 1) (hfB : flagB = 0 \u2228 flagB = 1) (hfC : flagC = 0 \u2228 flagC = 1) (fuel : Nat) (hfuel : (remaining.length + 1) * 25 + 35 \u2264 fuel) : (bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState flagA flagB flagC currentByte remaining) fuel).map BFState.outputBuf = some [if flagA != 0 && fl",
-      "hash": "1f12f516686f0838"
-    },
-    "phase12": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 573,
-      "kind": "def",
-      "signature": "private def phase12 : List BFInstruction := [ .input, .decrement, .loop [.loop [.decrement], .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .increment, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft] ] ++ [ .moveRight, .input, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .increment, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .decrement, .loop [.loop [.decrement], .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .decrement, .moveLeft, .mov",
-      "hash": "ea09d67b329ae922"
-    },
-    "phase34": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 592,
-      "kind": "def",
-      "signature": "private def phase34 : List BFInstruction := [ .moveRight, .input, .loop [.decrement, .loop [.loop [.decrement], .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .loop [.decrement], .increment, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft], .input] ] ++ [ .moveRight, .moveRight, .moveRight, .loop [.moveRight, .loop [.moveRight, .loop [.moveRight, .increment, .moveLeft, .loop [.decrement]], .moveLeft, .loop [.decrement]], .moveLeft, .loop [.decrement]], .moveRight, .moveRight, ",
-      "hash": "19cc6e72e308d457"
-    },
-    "phase12_enters_scan_b1_b1": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 622,
-      "kind": "theorem",
-      "signature": "private theorem phase12_enters_scan_b1_b1 (b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun gapDetectorUnaryAST (BFState.initial (1 :: 1 :: b :: bs)) (fuel + 20) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 0 1 0 b bs) fuel",
-      "hash": "71a72ac72312d00b"
-    },
-    "phase12_enters_scan_b1_b2": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 636,
-      "kind": "theorem",
-      "signature": "private theorem phase12_enters_scan_b1_b2 (b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun gapDetectorUnaryAST (BFState.initial (1 :: 2 :: b :: bs)) (fuel + 35) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 0 0 0 b bs) fuel",
-      "hash": "4e9385dd83b4ae1e"
-    },
-    "phase12_enters_scan_b2_b1": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 650,
-      "kind": "theorem",
-      "signature": "private theorem phase12_enters_scan_b2_b1 (b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun gapDetectorUnaryAST (BFState.initial (2 :: 1 :: b :: bs)) (fuel + 35) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 1 1 0 b bs) fuel",
-      "hash": "6a276b0b7c992b72"
-    },
-    "phase12_enters_scan_b2_b2": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 664,
-      "kind": "theorem",
-      "signature": "private theorem phase12_enters_scan_b2_b2 (b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun gapDetectorUnaryAST (BFState.initial (2 :: 2 :: b :: bs)) (fuel + 50) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 1 0 0 b bs) fuel",
-      "hash": "1f185dae1a005657"
-    },
-    "bfGap_on_bytes": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 678,
-      "kind": "theorem",
-      "signature": "private theorem bfGap_on_bytes (b0 b1 : UInt8) (rest : List UInt8) (hb0 : b0 = 1 \u2228 b0 = 2) (hb1 : b1 = 1 \u2228 b1 = 2) (hrest : \u2200 v \u2208 rest, v = 1 \u2228 v = 2) (fuel : Nat) (hfuel : (rest.length + 2) * 25 + 1200 \u2264 fuel) : bfRunOnInput gapDetectorUnaryAST (b0 :: b1 :: rest) fuel = some [if (b0 == 2) && !(b1 == 2) && rest.any (\u00b7 == 2) then 1 else 0]",
-      "hash": "38b1631b830e83b8"
-    },
-    "bfGap_empty": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 748,
-      "kind": "theorem",
-      "signature": "private theorem bfGap_empty (fuel : Nat) (hfuel : 1200 \u2264 fuel) : bfRunOnInput gapDetectorUnaryAST [] fuel = some [0]",
-      "hash": "b41b90ede978c4f1"
-    },
-    "bfGap_single": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 753,
-      "kind": "theorem",
-      "signature": "private theorem bfGap_single (b : UInt8) (hb : b = 1 \u2228 b = 2) (fuel : Nat) (hfuel : 1220 \u2264 fuel) : bfRunOnInput gapDetectorUnaryAST [b] fuel = some [0]",
-      "hash": "ca287512c832752e"
-    },
     "gapDetectorUnary_correct": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 759,
+      "line": 290,
       "kind": "theorem",
       "signature": "theorem gapDetectorUnary_correct (spec : FiniteSpectrum) (fuel : Nat) (hfuel : (encodeUnary spec).length * 25 + 1200 \u2264 fuel) : bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [if hasGap spec then 1 else 0]",
       "hash": "21cc3be1105a2b67"
     },
-    "bitmapDm2Body": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 904,
-      "kind": "def",
-      "signature": "private def bitmapDm2Body : List BFInstruction := [.decrement, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .loop [.decrement], .increment, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .loop [ .moveRight, .increment, .moveLeft, .loop [.decrement], .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .decrement, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft ], .moveRight, .moveRight, .moveRight, .mov",
-      "hash": "3222c7d7abaa30c8"
-    },
-    "dm2_loop_exit": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 941,
-      "kind": "theorem",
-      "signature": "private theorem dm2_loop_exit (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (t q : UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St 0 t q rest inp outp) (fuel + 1) = bfRun prog (mkDm2St 0 t q rest inp outp) fuel",
-      "hash": "93738018b5540787"
-    },
-    "dm2_loop_enter": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 949,
-      "kind": "theorem",
-      "signature": "private theorem dm2_loop_enter (v t q : UInt8) (hv : v \u2260 0) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v t q rest inp outp) (fuel + 1) = bfRun (bitmapDm2Body ++ [BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v t q rest inp outp) fuel",
-      "hash": "d00b19e783f5c0fa"
-    },
-    "dm2_body_toggle0": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 964,
-      "kind": "theorem",
-      "signature": "private theorem dm2_body_toggle0 (v q : UInt8) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun (bitmapDm2Body ++ [BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v 0 q rest inp outp) (fuel + 46) = bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St (v - 1) 1 q rest inp outp) fuel",
-      "hash": "2d637ba9154e8680"
-    },
-    "dm2_body_toggle1": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 981,
-      "kind": "theorem",
-      "signature": "private theorem dm2_body_toggle1 (v q : UInt8) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun (bitmapDm2Body ++ [BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v 1 q rest inp outp) (fuel + 51) = bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St (v - 1) 0 (q + 1) rest inp outp) fuel",
-      "hash": "779ea78cd19fc267"
-    },
-    "dm2_step0": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 996,
-      "kind": "theorem",
-      "signature": "private theorem dm2_step0 (v q : UInt8) (hv : v \u2260 0) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v 0 q rest inp outp) (fuel + 47) = bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St (v - 1) 1 q rest inp outp) fuel",
-      "hash": "c1707647821db1c3"
-    },
-    "dm2_step1": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1009,
-      "kind": "theorem",
-      "signature": "private theorem dm2_step1 (v q : UInt8) (hv : v \u2260 0) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v 1 q rest inp outp) (fuel + 52) = bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St (v - 1) 0 (q + 1) rest inp outp) fuel",
-      "hash": "de10161ddd3e4c32"
-    },
-    "dm2_loop_correct": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1036,
-      "kind": "theorem",
-      "signature": "private theorem dm2_loop_correct (n : Nat) (hn : n \u2264 255) (q : UInt8) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) (hfuel : 52 * n + 1 \u2264 fuel) : \u2203 fuel_rem, fuel_rem \u2264 fuel \u2227 bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St n.toUInt8 0 q rest inp outp) fuel = bfRun prog (mkDm2St 0 (n % 2).toUInt8 (q + (n / 2).toUInt8) rest inp outp) fuel_rem",
-      "hash": "783757b30f9df431"
-    },
-    "uint8_and_or_distrib": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1114,
-      "kind": "theorem",
-      "signature": "private theorem uint8_and_or_distrib (x y z : UInt8) : (x ||| y) &&& z = (x &&& z) ||| (y &&& z)",
-      "hash": "cd39df01c0a73e4b"
-    },
-    "uint8_shr_or": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1122,
-      "kind": "theorem",
-      "signature": "private theorem uint8_shr_or (x y n : UInt8) : (x ||| y) >>> n = (x >>> n) ||| (y >>> n)",
-      "hash": "fa92a3ea0c59b66e"
-    },
-    "uint8_or_zero'": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1131,
-      "kind": "theorem",
-      "signature": "private theorem uint8_or_zero' (x : UInt8) : x ||| 0 = x := by apply UInt8.eq_of_toBitVec_eq; rw [UInt8.toBitVec_or]; exact BitVec.or_zero /",
-      "hash": "bbaf3d0a62fc9157"
-    },
-    "uint8_or_one_and_one": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1135,
-      "kind": "theorem",
-      "signature": "private theorem uint8_or_one_and_one (x : UInt8) : (x ||| 1) &&& 1 = 1 := by apply UInt8.eq_of_toBitVec_eq rw [UInt8.toBitVec_and, UInt8.toBitVec_or] apply BitVec.eq_of_getLsbD_eq intro i hi simp only [BitVec.getLsbD_and, BitVec.getLsbD_or] cases (UInt8.toBitVec 1).getLsbD i <;> simp /",
-      "hash": "e9f3145070e7a7b8"
-    },
-    "uint8_and1_or_one": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1144,
-      "kind": "theorem",
-      "signature": "private theorem uint8_and1_or_one (x : UInt8) : (x &&& 1) ||| 1 = 1 := by apply UInt8.eq_of_toBitVec_eq rw [UInt8.toBitVec_or, UInt8.toBitVec_and] apply BitVec.eq_of_getLsbD_eq intro i hi simp [BitVec.getLsbD_or, BitVec.getLsbD_and] /",
-      "hash": "8ef75551ddd4a7dd"
-    },
-    "uint8_or_ne_zero_right": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1152,
-      "kind": "theorem",
-      "signature": "private theorem uint8_or_ne_zero_right (x y : UInt8) (hy : y \u2260 0) : x ||| y \u2260 0 := by intro h; apply hy; apply UInt8.eq_of_toBitVec_eq exact (BitVec.or_eq_zero_iff.mp (by rw [\u2190 UInt8.toBitVec_or]; exact congrArg _ h)).2 /",
-      "hash": "f9baae1a4686b09d"
-    },
-    "shift_shr1_and1_zero'": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1162,
-      "kind": "theorem",
-      "signature": "private theorem shift_shr1_and1_zero' (n : Nat) (hn : n < 8) (hn1 : n \u2260 1) : (((1 : UInt8) <<< n.toUInt8) >>> (1 : UInt8)) &&& 1 = 0",
-      "hash": "856588ad83213324"
-    },
-    "shift_shr2_zero'": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1167,
-      "kind": "theorem",
-      "signature": "private theorem shift_shr2_zero' (n : Nat) (hn : n < 2) : ((1 : UInt8) <<< n.toUInt8) >>> (2 : UInt8) = 0",
-      "hash": "55683f6f22cc948a"
-    },
-    "shift_shr2_ne_zero'": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1172,
-      "kind": "theorem",
-      "signature": "private theorem shift_shr2_ne_zero' (n : Nat) (hn2 : 2 \u2264 n) (hn8 : n < 8) : ((1 : UInt8) <<< n.toUInt8) >>> (2 : UInt8) \u2260 0",
-      "hash": "3ddff457edb66930"
-    },
-    "shift_one_ne_zero'": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1177,
-      "kind": "theorem",
-      "signature": "private theorem shift_one_ne_zero' (n : Nat) (hn : n < 8) : ((1 : UInt8) <<< n.toUInt8) \u2260 0",
-      "hash": "76113bc04131fd31"
-    },
-    "bitmap_foldl_and1": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1189,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_foldl_and1 (spec : List Nat) (acc : UInt8) : (spec.foldl (fun (a : UInt8) (level : Nat) => if level / 8 == 0 then a ||| ((1 : UInt8) <<< (level % 8).toUInt8) else a) acc) &&& 1 = if spec.contains 0 then 1 else acc &&& 1",
-      "hash": "0625ed277cc07f7f"
-    },
-    "bitmap_foldl_shr1_and1": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1221,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_foldl_shr1_and1 (spec : List Nat) (acc : UInt8) : ((spec.foldl (fun (a : UInt8) (level : Nat) => if level / 8 == 0 then a ||| ((1 : UInt8) <<< (level % 8).toUInt8) else a) acc) >>> (1 : UInt8)) &&& 1 = if spec.contains 1 then 1 else (acc >>> (1 : UInt8)) &&& 1",
-      "hash": "910ff2ba040a49aa"
-    },
-    "bitmap_foldl_shr2_ne_zero": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1257,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_foldl_shr2_ne_zero (spec : List Nat) (acc : UInt8) : ((spec.foldl (fun (a : UInt8) (level : Nat) => if level / 8 == 0 then a ||| ((1 : UInt8) <<< (level % 8).toUInt8) else a) acc) >>> (2 : UInt8) \u2260 0) \u2194 (acc >>> (2 : UInt8) \u2260 0 \u2228 \u2203 e \u2208 spec, 2 \u2264 e \u2227 e < 8)",
-      "hash": "71c43b131be3dace"
-    },
-    "bitmap_byte_foldl_ne_zero": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1298,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_byte_foldl_ne_zero (j : Nat) (spec : List Nat) (acc : UInt8) : (spec.foldl (fun (a : UInt8) (level : Nat) => if level / 8 == j then a ||| ((1 : UInt8) <<< (level % 8).toUInt8) else a) acc \u2260 0) \u2194 (acc \u2260 0 \u2228 \u2203 e \u2208 spec, e / 8 = j)",
-      "hash": "76aebb7940647a46"
-    },
-    "encodeBitmap_getElem": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1326,
-      "kind": "theorem",
-      "signature": "private theorem encodeBitmap_getElem (spec : FiniteSpectrum) (j : Nat) (hj : j < 32) : (encodeBitmap spec)[j]'(by rw [show (encodeBitmap spec).length = 32 from by simp [encodeBitmap, List.length_map, List.length_range]]; exact hj) = spec.foldl (fun (a : UInt8) (level : Nat) => if level / 8 == j then a ||| ((1 : UInt8) <<< (level % 8).toUInt8) else a) 0",
-      "hash": "86d1841ae80279b2"
-    },
-    "encodeBitmap_byte_ne_zero": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1334,
-      "kind": "theorem",
-      "signature": "private theorem encodeBitmap_byte_ne_zero (spec : FiniteSpectrum) (j : Nat) (hj : j < 32) : (encodeBitmap spec)[j]'(by rw [show (encodeBitmap spec).length = 32 from by simp [encodeBitmap, List.length_map, List.length_range]]; exact hj) \u2260 0 \u2194 \u2203 e \u2208 spec, e / 8 = j",
-      "hash": "7dcbf887ab5f9a3e"
-    },
-    "encodeBitmap_length": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1343,
-      "kind": "theorem",
-      "signature": "private theorem encodeBitmap_length (spec : FiniteSpectrum) : (encodeBitmap spec).length = 32",
-      "hash": "e1a69ebff79c9ee7"
-    },
-    "encodeBitmap_byte0_bit0": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1349,
-      "kind": "theorem",
-      "signature": "private theorem encodeBitmap_byte0_bit0 (spec : FiniteSpectrum) : (encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) &&& 1 = if spec.contains 0 then 1 else 0",
-      "hash": "469459d13dc94f88"
-    },
-    "encodeBitmap_byte0_bit1": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1359,
-      "kind": "theorem",
-      "signature": "private theorem encodeBitmap_byte0_bit1 (spec : FiniteSpectrum) : ((encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) >>> 1) &&& 1 = if spec.contains 1 then 1 else 0",
-      "hash": "2691550228f478c1"
-    },
-    "encodeBitmap_byte0_div4_pos": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1370,
-      "kind": "theorem",
-      "signature": "private theorem encodeBitmap_byte0_div4_pos (spec : FiniteSpectrum) (_hbound : \u2200 e \u2208 spec, e < 256) : ((encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) >>> 2 \u2260 0) \u2194 (\u2203 e \u2208 spec, 2 \u2264 e \u2227 e < 8)",
-      "hash": "4958701e571302e2"
-    },
-    "encodeBitmap_tail_nonzero": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1386,
-      "kind": "theorem",
-      "signature": "private theorem encodeBitmap_tail_nonzero (spec : FiniteSpectrum) (hbound : \u2200 e \u2208 spec, e < 256) : ((encodeBitmap spec).drop 1).any (\u00b7 != 0) = true \u2194 (\u2203 e \u2208 spec, 8 \u2264 e)",
-      "hash": "14339bc18b53853f"
-    },
-    "bitmapCheckByte0": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1429,
-      "kind": "def",
-      "signature": "private def bitmapCheckByte0 (byte0 : UInt8) (tail : List UInt8) (fuel : Nat) : Bool := let flagA",
-      "hash": "11aa60705cb2f38f"
-    },
-    "bitmap_correct_zero_tail": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1441,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_correct_zero_tail : (List.range 256).all (fun n => bitmapCheckByte0 n.toUInt8 (List.replicate 31 0) 22000) = true",
-      "hash": "2ce8bfa29732c76b"
-    },
-    "bitmap_correct_nonzero_tail": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1446,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_correct_nonzero_tail : (List.range 256).all (fun n => bitmapCheckByte0 n.toUInt8 (1 :: List.replicate 30 0) 22000) = true",
-      "hash": "9736a4bc6c80bb77"
-    },
-    "all_zero_of_not_any_bne": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1453,
-      "kind": "theorem",
-      "signature": "private theorem all_zero_of_not_any_bne {l : List UInt8} (h : l.any (\u00b7 != 0) = false) : \u2200 x \u2208 l, x = 0",
-      "hash": "6bdf26cc22ce68e1"
-    },
-    "eq_replicate_zero_of_all_zero": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1463,
-      "kind": "theorem",
-      "signature": "private theorem eq_replicate_zero_of_all_zero {l : List UInt8} (h : \u2200 x \u2208 l, x = (0 : UInt8)) : l = List.replicate l.length 0",
-      "hash": "944da5d45f06e419"
-    },
-    "bitmapExpected": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1476,
-      "kind": "def",
-      "signature": "private def bitmapExpected (byte0 : UInt8) (anyTailNonzero : Bool) : List UInt8",
-      "hash": "927f59c709d88a7f"
-    },
-    "bitmap_check_zero_at": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1488,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_check_zero_at (n : Nat) (hn : n < 256) : bitmapCheckByte0 n.toUInt8 (List.replicate 31 0) 22000 = true",
-      "hash": "1e0eb19ac148272b"
-    },
-    "bitmap_check_nonzero_at": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1496,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_check_nonzero_at (n : Nat) (hn : n < 256) : bitmapCheckByte0 n.toUInt8 (1 :: List.replicate 30 0) 22000 = true",
-      "hash": "b76e6771968260a6"
-    },
-    "bitmap_run_zero_tail": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1503,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_run_zero_tail (byte0 : UInt8) : bfRunOnInput gapDetectorBitmapAST (byte0 :: List.replicate 31 0) 22000 = some (bitmapExpected byte0 false)",
-      "hash": "c24afb29a74e21d6"
-    },
-    "bitmap_run_nonzero_tail": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1525,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_run_nonzero_tail (byte0 : UInt8) : bfRunOnInput gapDetectorBitmapAST (byte0 :: (1 :: List.replicate 30 0)) 22000 = some (bitmapExpected byte0 true)",
-      "hash": "f0f03db1cd0c4f3d"
-    },
-    "bitmapCheckPosition": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1565,
-      "kind": "def",
-      "signature": "private def bitmapCheckPosition (byte0 : UInt8) (k : Nat) : Bool := let canonicalTail",
-      "hash": "51cfaeb5d662437a"
-    },
-    "bitmap_position_invariance": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1574,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_position_invariance : (List.range 256).all (fun n => (List.range 31).all (fun k => bitmapCheckPosition n.toUInt8 k)) = true",
-      "hash": "74614e3e9e31563c"
-    },
-    "bitmap_position_eq": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1582,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_position_eq (byte0 : UInt8) (k : Nat) (hk : k < 31) : bfRunOnInput gapDetectorBitmapAST (byte0 :: (List.replicate k (0 : UInt8) ++ [1] ++ List.replicate (30 - k) 0)) 22000 = bfRunOnInput gapDetectorBitmapAST (byte0 :: ((1 : UInt8) :: List.replicate 30 0)) 22000",
-      "hash": "d4241815d454b943"
-    },
-    "bitmap_double_nonzero_check": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1617,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_double_nonzero_check : (List.range 256).all (fun n => bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: ((1 : UInt8) :: 1 :: List.replicate 29 0)) 22000 == bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: ((1 : UInt8) :: List.replicate 30 0)) 22000 ) = true",
-      "hash": "86b7cc2896c57021"
-    },
-    "bitmap_double_eq_single": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1627,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_double_eq_single (byte0 : UInt8) : bfRunOnInput gapDetectorBitmapAST (byte0 :: ((1 : UInt8) :: 1 :: List.replicate 29 0)) 22000 = bfRunOnInput gapDetectorBitmapAST (byte0 :: ((1 : UInt8) :: List.replicate 30 0)) 22000",
-      "hash": "086514699e2f2e5a"
-    },
-    "suffixCheck": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1644,
-      "kind": "def",
-      "signature": "private def suffixCheck (byte0 : UInt8) (k : Nat) : Bool := if k < 30 then let single",
-      "hash": "4851e5789d2a8ed3"
-    },
-    "bitmap_suffix_irrelevance_check": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1655,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_suffix_irrelevance_check : (List.range 256).all (fun n => (List.range 30).all (fun k => suffixCheck n.toUInt8 k)) = true",
-      "hash": "cc8f0ab228027b50"
-    },
-    "bitmap_suffix_irrelevance": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1661,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_suffix_irrelevance (byte0 : UInt8) (k : Nat) (hk : k < 30) : bfRunOnInput gapDetectorBitmapAST (byte0 :: (List.replicate k (0 : UInt8) ++ [1, 1] ++ List.replicate (29 - k) 0)) 22000 = bfRunOnInput gapDetectorBitmapAST (byte0 :: (List.replicate k (0 : UInt8) ++ [1] ++ List.replicate (30 - k) 0)) 22000",
-      "hash": "139244be35885f5a"
-    },
-    "bitmap_value_eq_at": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1690,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_value_eq_at (k : Fin 31) : (List.range 256).all (fun n => (List.range 255).all (fun v => bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: (List.replicate k.val (0 : UInt8) ++ [(v + 1).toUInt8] ++ List.replicate (30 - k.val) 0)) 22000 == bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: (List.replicate k.val (0 : UInt8) ++ [(1 : UInt8)] ++ List.replicate (30 - k.val) 0)) 22000)) = true",
-      "hash": "412d599e00e68ca4"
-    },
-    "bitmap_value_eq": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1704,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_value_eq (byte0 : UInt8) (k : Nat) (v : UInt8) (hk : k < 31) (hv : v \u2260 0) : bfRunOnInput gapDetectorBitmapAST (byte0 :: (List.replicate k (0 : UInt8) ++ [v] ++ List.replicate (30 - k) 0)) 22000 = bfRunOnInput gapDetectorBitmapAST (byte0 :: (List.replicate k (0 : UInt8) ++ [1] ++ List.replicate (30 - k) 0)) 22000",
-      "hash": "7605da5b02854c69"
-    },
-    "bitmap_single_nonzero_canonical": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1729,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_single_nonzero_canonical (byte0 : UInt8) (k : Nat) (v : UInt8) (hk : k < 31) (hv : v \u2260 0) : bfRunOnInput gapDetectorBitmapAST (byte0 :: (List.replicate k (0 : UInt8) ++ [v] ++ List.replicate (30 - k) 0)) 22000 = some (bitmapExpected byte0 true)",
-      "hash": "1bffb5a1aa94e624"
-    },
-    "suffixAbsCheck": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1750,
-      "kind": "def",
-      "signature": "private def suffixAbsCheck (byte0 : UInt8) (k : Nat) (v : Nat) : Bool := if k < 30 then let tail1",
-      "hash": "f46db58800f6dd3b"
-    },
-    "bitmap_suffix_abs_check": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1762,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_suffix_abs_check : (List.range 256).all (fun n => (List.range 30).all (fun k => (List.range 256).all (fun v => suffixAbsCheck n.toUInt8 k v))) = true",
-      "hash": "1b6565a55799bc5e"
-    },
-    "bitmap_suffix_abs": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1771,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_suffix_abs (byte0 : UInt8) (k : Nat) (v : UInt8) (hk : k < 30) : bfRunOnInput gapDetectorBitmapAST (byte0 :: (List.replicate k (0 : UInt8) ++ [1, v] ++ List.replicate (29 - k) 0)) 22000 = bfRunOnInput gapDetectorBitmapAST (byte0 :: (List.replicate k (0 : UInt8) ++ [1] ++ List.replicate (30 - k) 0)) 22000",
-      "hash": "ebfb2d284fe45765"
-    },
-    "bitmap_any_nonzero_tail_eq": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1816,
-      "kind": "theorem",
-      "signature": "private theorem bitmap_any_nonzero_tail_eq (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) (htany : tail.any (\u00b7 != 0) = true) : bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 22000 = some (bitmapExpected byte0 true)",
-      "hash": "6ed8aa596bb71946"
-    },
     "gapDetectorBitmap_correct": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1855,
+      "line": 440,
       "kind": "theorem",
       "signature": "theorem gapDetectorBitmap_correct (spec : FiniteSpectrum) (hbound : \u2200 e \u2208 spec, e < 256) (fuel : Nat) (hfuel : 22000 \u2264 fuel) : bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel = some [if hasGap spec then 1 else 0]",
       "hash": "f5de67b957fbcc95"
     },
     "unary_bitmap_agree": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 2010,
+      "line": 595,
       "kind": "theorem",
       "signature": "theorem unary_bitmap_agree (spec : FiniteSpectrum) (hbound : \u2200 e \u2208 spec, e < 256) (fuel_u fuel_b : Nat) (hfu : (encodeUnary spec).length * 25 + 1200 \u2264 fuel_u) (hfb : 22000 \u2264 fuel_b) : (bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel_u).map decodeUnary = (bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel_b).map decodeBitmap",
       "hash": "8e36bc95950fd38b"
+    },
+    "bfRun_fuel_mono": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 37,
+      "kind": "theorem",
+      "signature": "theorem bfRun_fuel_mono (prog : List BFInstruction) (s : BFState) (fuel k : Nat) (result : BFState) (h : bfRun prog s fuel = some result) : bfRun prog s (fuel + k) = some result",
+      "hash": "ebd8115dd1b58163"
+    },
+    "bfRunOnInput_fuel_mono": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 64,
+      "kind": "theorem",
+      "signature": "theorem bfRunOnInput_fuel_mono (prog : List BFInstruction) (inp : List UInt8) (fuel k : Nat) (result : List UInt8) (h : bfRunOnInput prog inp fuel = some result) : bfRunOnInput prog inp (fuel + k) = some result",
+      "hash": "4c6b11d611397b55"
+    },
+    "bfRunOnInput_fuel_ge": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 74,
+      "kind": "theorem",
+      "signature": "theorem bfRunOnInput_fuel_ge (prog : List BFInstruction) (inp : List UInt8) (f fuel : Nat) (result : List UInt8) (hf : f \u2264 fuel) (h : bfRunOnInput prog inp f = some result) : bfRunOnInput prog inp fuel = some result",
+      "hash": "038fb6a3a949c800"
+    },
+    "bfRun_map_output_fuel_ge'": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 81,
+      "kind": "theorem",
+      "signature": "private theorem bfRun_map_output_fuel_ge' (prog : List BFInstruction) (s : BFState) (f fuel : Nat) (result : List UInt8) (hf : f \u2264 fuel) (h : (bfRun prog s f).map BFState.outputBuf = some result) : (bfRun prog s fuel).map BFState.outputBuf = some result",
+      "hash": "8df369cd26224d24"
+    },
+    "bfExecOne_append": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 94,
+      "kind": "theorem",
+      "signature": "private theorem bfExecOne_append (i : BFInstruction) (is rest : List BFInstruction) (s : BFState) : bfExecOne ((i :: is) ++ rest) s = (bfExecOne (i :: is) s).map (fun \u27e8prog', s'\u27e9 => (prog' ++ rest, s'))",
+      "hash": "b0cb52647f04914f"
+    },
+    "bfRun_append": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 118,
+      "kind": "theorem",
+      "signature": "private theorem bfRun_append (prog rest : List BFInstruction) (s : BFState) (fuel : Nat) (s' : BFState) (h : bfRun prog s fuel = some s') : \u2203 fuel', fuel' \u2264 fuel \u2227 bfRun (prog ++ rest) s fuel = bfRun rest s' fuel'",
+      "hash": "505d632cd22387e4"
+    },
+    "scanBody": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 174,
+      "kind": "def",
+      "signature": "private def scanBody : List BFInstruction := [.decrement, .loop [.loop [.decrement], .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .loop [.decrement], .increment, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft], .input] /",
+      "hash": "5dcca3d37cca9a33"
+    },
+    "phase4": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 183,
+      "kind": "def",
+      "signature": "private def phase4 : List BFInstruction := [.moveRight, .moveRight, .moveRight, .loop [.moveRight, .loop [.moveRight, .loop [.moveRight, .increment, .moveLeft, .loop [.decrement]], .moveLeft, .loop [.decrement]], .moveLeft, .loop [.decrement]], .moveRight, .moveRight, .moveRight, .output] /",
+      "hash": "e7da6e28c89da8ca"
+    },
+    "scan_iteration_cur1": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 207,
+      "kind": "theorem",
+      "signature": "private theorem scan_iteration_cur1 (fA fB fC b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB fC 1 (b :: bs)) (fuel + 4) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB fC b bs) fuel",
+      "hash": "35fdebe9ef2b6ce9"
+    },
+    "scan_iteration_cur2_fC0": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 214,
+      "kind": "theorem",
+      "signature": "private theorem scan_iteration_cur2_fC0 (fA fB b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB 0 2 (b :: bs)) (fuel + 20) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB 1 b bs) fuel",
+      "hash": "1cc15b3a6bce5470"
+    },
+    "scan_iteration_cur2_fC1": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 223,
+      "kind": "theorem",
+      "signature": "private theorem scan_iteration_cur2_fC1 (fA fB b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB 1 2 (b :: bs)) (fuel + 22) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState fA fB 1 b bs) fuel",
+      "hash": "026d2a0aeba08a52"
+    },
+    "scanAndOutput_output": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 233,
+      "kind": "theorem",
+      "signature": "theorem scanAndOutput_output (flagA flagB flagC currentByte : UInt8) (remaining : List UInt8) (hcur : currentByte = 1 \u2228 currentByte = 2) (hrem : \u2200 v \u2208 remaining, v = 1 \u2228 v = 2) (hfA : flagA = 0 \u2228 flagA = 1) (hfB : flagB = 0 \u2228 flagB = 1) (hfC : flagC = 0 \u2228 flagC = 1) (fuel : Nat) (hfuel : (remaining.length + 1) * 25 + 35 \u2264 fuel) : (bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState flagA flagB flagC currentByte remaining) fuel).map BFState.outputBuf = some [if flagA != 0 && flagB != 0",
+      "hash": "8e1bed2369327b59"
+    },
+    "phase12": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 302,
+      "kind": "def",
+      "signature": "private def phase12 : List BFInstruction := [ .input, .decrement, .loop [.loop [.decrement], .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .increment, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft] ] ++ [ .moveRight, .input, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .increment, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .decrement, .loop [.loop [.decrement], .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .decrement, .moveLeft, .mov",
+      "hash": "ea09d67b329ae922"
+    },
+    "phase34": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 321,
+      "kind": "def",
+      "signature": "private def phase34 : List BFInstruction := [ .moveRight, .input, .loop [.decrement, .loop [.loop [.decrement], .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .loop [.decrement], .increment, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft], .input] ] ++ [ .moveRight, .moveRight, .moveRight, .loop [.moveRight, .loop [.moveRight, .loop [.moveRight, .increment, .moveLeft, .loop [.decrement]], .moveLeft, .loop [.decrement]], .moveLeft, .loop [.decrement]], .moveRight, .moveRight, ",
+      "hash": "19cc6e72e308d457"
+    },
+    "phase12_enters_scan_b1_b1": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 351,
+      "kind": "theorem",
+      "signature": "private theorem phase12_enters_scan_b1_b1 (b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun gapDetectorUnaryAST (BFState.initial (1 :: 1 :: b :: bs)) (fuel + 20) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 0 1 0 b bs) fuel",
+      "hash": "71a72ac72312d00b"
+    },
+    "phase12_enters_scan_b1_b2": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 365,
+      "kind": "theorem",
+      "signature": "private theorem phase12_enters_scan_b1_b2 (b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun gapDetectorUnaryAST (BFState.initial (1 :: 2 :: b :: bs)) (fuel + 35) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 0 0 0 b bs) fuel",
+      "hash": "4e9385dd83b4ae1e"
+    },
+    "phase12_enters_scan_b2_b1": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 379,
+      "kind": "theorem",
+      "signature": "private theorem phase12_enters_scan_b2_b1 (b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun gapDetectorUnaryAST (BFState.initial (2 :: 1 :: b :: bs)) (fuel + 35) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 1 1 0 b bs) fuel",
+      "hash": "6a276b0b7c992b72"
+    },
+    "phase12_enters_scan_b2_b2": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 393,
+      "kind": "theorem",
+      "signature": "private theorem phase12_enters_scan_b2_b2 (b : UInt8) (bs : List UInt8) (fuel : Nat) : bfRun gapDetectorUnaryAST (BFState.initial (2 :: 2 :: b :: bs)) (fuel + 50) = bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 1 0 0 b bs) fuel",
+      "hash": "1f185dae1a005657"
+    },
+    "bfGap_on_bytes": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 409,
+      "kind": "theorem",
+      "signature": "theorem bfGap_on_bytes (b0 b1 : UInt8) (rest : List UInt8) (hb0 : b0 = 1 \u2228 b0 = 2) (hb1 : b1 = 1 \u2228 b1 = 2) (hrest : \u2200 v \u2208 rest, v = 1 \u2228 v = 2) (fuel : Nat) (hfuel : (rest.length + 2) * 25 + 1200 \u2264 fuel) : bfRunOnInput gapDetectorUnaryAST (b0 :: b1 :: rest) fuel = some [if (b0 == 2) && !(b1 == 2) && rest.any (\u00b7 == 2) then 1 else 0]",
+      "hash": "6a7a50aef90f907d"
+    },
+    "bfGap_empty": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 479,
+      "kind": "theorem",
+      "signature": "theorem bfGap_empty (fuel : Nat) (hfuel : 1200 \u2264 fuel) : bfRunOnInput gapDetectorUnaryAST [] fuel = some [0]",
+      "hash": "b915460513725a76"
+    },
+    "bfGap_single": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 484,
+      "kind": "theorem",
+      "signature": "theorem bfGap_single (b : UInt8) (hb : b = 1 \u2228 b = 2) (fuel : Nat) (hfuel : 1220 \u2264 fuel) : bfRunOnInput gapDetectorUnaryAST [b] fuel = some [0]",
+      "hash": "68b92c2086203159"
+    },
+    "bitmapDm2Body": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 502,
+      "kind": "def",
+      "signature": "private def bitmapDm2Body : List BFInstruction := [.decrement, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .loop [.decrement], .increment, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .loop [ .moveRight, .increment, .moveLeft, .loop [.decrement], .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .decrement, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft ], .moveRight, .moveRight, .moveRight, .mov",
+      "hash": "3222c7d7abaa30c8"
+    },
+    "dm2_loop_exit": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 539,
+      "kind": "theorem",
+      "signature": "private theorem dm2_loop_exit (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (t q : UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St 0 t q rest inp outp) (fuel + 1) = bfRun prog (mkDm2St 0 t q rest inp outp) fuel",
+      "hash": "93738018b5540787"
+    },
+    "dm2_loop_enter": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 547,
+      "kind": "theorem",
+      "signature": "private theorem dm2_loop_enter (v t q : UInt8) (hv : v \u2260 0) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v t q rest inp outp) (fuel + 1) = bfRun (bitmapDm2Body ++ [BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v t q rest inp outp) fuel",
+      "hash": "d00b19e783f5c0fa"
+    },
+    "dm2_body_toggle0": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 562,
+      "kind": "theorem",
+      "signature": "private theorem dm2_body_toggle0 (v q : UInt8) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun (bitmapDm2Body ++ [BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v 0 q rest inp outp) (fuel + 46) = bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St (v - 1) 1 q rest inp outp) fuel",
+      "hash": "2d637ba9154e8680"
+    },
+    "dm2_body_toggle1": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 579,
+      "kind": "theorem",
+      "signature": "private theorem dm2_body_toggle1 (v q : UInt8) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun (bitmapDm2Body ++ [BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v 1 q rest inp outp) (fuel + 51) = bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St (v - 1) 0 (q + 1) rest inp outp) fuel",
+      "hash": "779ea78cd19fc267"
+    },
+    "dm2_step0": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 594,
+      "kind": "theorem",
+      "signature": "private theorem dm2_step0 (v q : UInt8) (hv : v \u2260 0) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v 0 q rest inp outp) (fuel + 47) = bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St (v - 1) 1 q rest inp outp) fuel",
+      "hash": "c1707647821db1c3"
+    },
+    "dm2_step1": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 607,
+      "kind": "theorem",
+      "signature": "private theorem dm2_step1 (v q : UInt8) (hv : v \u2260 0) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) : bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St v 1 q rest inp outp) (fuel + 52) = bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St (v - 1) 0 (q + 1) rest inp outp) fuel",
+      "hash": "de10161ddd3e4c32"
+    },
+    "dm2_loop_correct": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 634,
+      "kind": "theorem",
+      "signature": "theorem dm2_loop_correct (n : Nat) (hn : n \u2264 255) (q : UInt8) (rest : Int \u2192 UInt8) (inp : List UInt8) (outp : List UInt8) (prog : List BFInstruction) (fuel : Nat) (hfuel : 52 * n + 1 \u2264 fuel) : \u2203 fuel_rem, fuel_rem \u2264 fuel \u2227 bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog) (mkDm2St n.toUInt8 0 q rest inp outp) fuel = bfRun prog (mkDm2St 0 (n % 2).toUInt8 (q + (n / 2).toUInt8) rest inp outp) fuel_rem",
+      "hash": "acd49939bd74de83"
+    },
+    "uint8_and_or_distrib": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 712,
+      "kind": "theorem",
+      "signature": "private theorem uint8_and_or_distrib (x y z : UInt8) : (x ||| y) &&& z = (x &&& z) ||| (y &&& z)",
+      "hash": "cd39df01c0a73e4b"
+    },
+    "uint8_shr_or": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 720,
+      "kind": "theorem",
+      "signature": "private theorem uint8_shr_or (x y n : UInt8) : (x ||| y) >>> n = (x >>> n) ||| (y >>> n)",
+      "hash": "fa92a3ea0c59b66e"
+    },
+    "uint8_or_zero'": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 729,
+      "kind": "theorem",
+      "signature": "private theorem uint8_or_zero' (x : UInt8) : x ||| 0 = x := by apply UInt8.eq_of_toBitVec_eq; rw [UInt8.toBitVec_or]; exact BitVec.or_zero /",
+      "hash": "bbaf3d0a62fc9157"
+    },
+    "uint8_or_one_and_one": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 733,
+      "kind": "theorem",
+      "signature": "private theorem uint8_or_one_and_one (x : UInt8) : (x ||| 1) &&& 1 = 1 := by apply UInt8.eq_of_toBitVec_eq rw [UInt8.toBitVec_and, UInt8.toBitVec_or] apply BitVec.eq_of_getLsbD_eq intro i hi simp only [BitVec.getLsbD_and, BitVec.getLsbD_or] cases (UInt8.toBitVec 1).getLsbD i <;> simp /",
+      "hash": "e9f3145070e7a7b8"
+    },
+    "uint8_and1_or_one": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 742,
+      "kind": "theorem",
+      "signature": "private theorem uint8_and1_or_one (x : UInt8) : (x &&& 1) ||| 1 = 1 := by apply UInt8.eq_of_toBitVec_eq rw [UInt8.toBitVec_or, UInt8.toBitVec_and] apply BitVec.eq_of_getLsbD_eq intro i hi simp [BitVec.getLsbD_or, BitVec.getLsbD_and] /",
+      "hash": "8ef75551ddd4a7dd"
+    },
+    "uint8_or_ne_zero_right": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 750,
+      "kind": "theorem",
+      "signature": "private theorem uint8_or_ne_zero_right (x y : UInt8) (hy : y \u2260 0) : x ||| y \u2260 0 := by intro h; apply hy; apply UInt8.eq_of_toBitVec_eq exact (BitVec.or_eq_zero_iff.mp (by rw [\u2190 UInt8.toBitVec_or]; exact congrArg _ h)).2 /",
+      "hash": "f9baae1a4686b09d"
+    },
+    "shift_shr1_and1_zero'": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 760,
+      "kind": "theorem",
+      "signature": "private theorem shift_shr1_and1_zero' (n : Nat) (hn : n < 8) (hn1 : n \u2260 1) : (((1 : UInt8) <<< n.toUInt8) >>> (1 : UInt8)) &&& 1 = 0",
+      "hash": "856588ad83213324"
+    },
+    "shift_shr2_zero'": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 765,
+      "kind": "theorem",
+      "signature": "private theorem shift_shr2_zero' (n : Nat) (hn : n < 2) : ((1 : UInt8) <<< n.toUInt8) >>> (2 : UInt8) = 0",
+      "hash": "55683f6f22cc948a"
+    },
+    "shift_shr2_ne_zero'": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 770,
+      "kind": "theorem",
+      "signature": "private theorem shift_shr2_ne_zero' (n : Nat) (hn2 : 2 \u2264 n) (hn8 : n < 8) : ((1 : UInt8) <<< n.toUInt8) >>> (2 : UInt8) \u2260 0",
+      "hash": "3ddff457edb66930"
+    },
+    "shift_one_ne_zero'": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 775,
+      "kind": "theorem",
+      "signature": "private theorem shift_one_ne_zero' (n : Nat) (hn : n < 8) : ((1 : UInt8) <<< n.toUInt8) \u2260 0",
+      "hash": "76113bc04131fd31"
+    },
+    "bitmap_foldl_and1": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 789,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_foldl_and1 (spec : List Nat) (acc : UInt8) : (spec.foldl (fun (a : UInt8) (level : Nat) => if level / 8 == 0 then a ||| ((1 : UInt8) <<< (level % 8).toUInt8) else a) acc) &&& 1 = if spec.contains 0 then 1 else acc &&& 1",
+      "hash": "0625ed277cc07f7f"
+    },
+    "bitmap_foldl_shr1_and1": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 821,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_foldl_shr1_and1 (spec : List Nat) (acc : UInt8) : ((spec.foldl (fun (a : UInt8) (level : Nat) => if level / 8 == 0 then a ||| ((1 : UInt8) <<< (level % 8).toUInt8) else a) acc) >>> (1 : UInt8)) &&& 1 = if spec.contains 1 then 1 else (acc >>> (1 : UInt8)) &&& 1",
+      "hash": "910ff2ba040a49aa"
+    },
+    "bitmap_foldl_shr2_ne_zero": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 857,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_foldl_shr2_ne_zero (spec : List Nat) (acc : UInt8) : ((spec.foldl (fun (a : UInt8) (level : Nat) => if level / 8 == 0 then a ||| ((1 : UInt8) <<< (level % 8).toUInt8) else a) acc) >>> (2 : UInt8) \u2260 0) \u2194 (acc >>> (2 : UInt8) \u2260 0 \u2228 \u2203 e \u2208 spec, 2 \u2264 e \u2227 e < 8)",
+      "hash": "71c43b131be3dace"
+    },
+    "bitmap_byte_foldl_ne_zero": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 898,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_byte_foldl_ne_zero (j : Nat) (spec : List Nat) (acc : UInt8) : (spec.foldl (fun (a : UInt8) (level : Nat) => if level / 8 == j then a ||| ((1 : UInt8) <<< (level % 8).toUInt8) else a) acc \u2260 0) \u2194 (acc \u2260 0 \u2228 \u2203 e \u2208 spec, e / 8 = j)",
+      "hash": "76aebb7940647a46"
+    },
+    "encodeBitmap_getElem": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 926,
+      "kind": "theorem",
+      "signature": "private theorem encodeBitmap_getElem (spec : FiniteSpectrum) (j : Nat) (hj : j < 32) : (encodeBitmap spec)[j]'(by rw [show (encodeBitmap spec).length = 32 from by simp [encodeBitmap, List.length_map, List.length_range]]; exact hj) = spec.foldl (fun (a : UInt8) (level : Nat) => if level / 8 == j then a ||| ((1 : UInt8) <<< (level % 8).toUInt8) else a) 0",
+      "hash": "86d1841ae80279b2"
+    },
+    "encodeBitmap_byte_ne_zero": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 934,
+      "kind": "theorem",
+      "signature": "theorem encodeBitmap_byte_ne_zero (spec : FiniteSpectrum) (j : Nat) (hj : j < 32) : (encodeBitmap spec)[j]'(by rw [show (encodeBitmap spec).length = 32 from by simp [encodeBitmap, List.length_map, List.length_range]]; exact hj) \u2260 0 \u2194 \u2203 e \u2208 spec, e / 8 = j",
+      "hash": "ce405304403bb439"
+    },
+    "encodeBitmap_length": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 941,
+      "kind": "theorem",
+      "signature": "theorem encodeBitmap_length (spec : FiniteSpectrum) : (encodeBitmap spec).length = 32",
+      "hash": "3e12cf99a858c740"
+    },
+    "encodeBitmap_byte0_bit0": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 947,
+      "kind": "theorem",
+      "signature": "theorem encodeBitmap_byte0_bit0 (spec : FiniteSpectrum) : (encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) &&& 1 = if spec.contains 0 then 1 else 0",
+      "hash": "05d0e92a9ed628e6"
+    },
+    "encodeBitmap_byte0_bit1": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 957,
+      "kind": "theorem",
+      "signature": "theorem encodeBitmap_byte0_bit1 (spec : FiniteSpectrum) : ((encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) >>> 1) &&& 1 = if spec.contains 1 then 1 else 0",
+      "hash": "a71e5a2c2e8e5246"
+    },
+    "encodeBitmap_byte0_div4_pos": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 968,
+      "kind": "theorem",
+      "signature": "theorem encodeBitmap_byte0_div4_pos (spec : FiniteSpectrum) (_hbound : \u2200 e \u2208 spec, e < 256) : ((encodeBitmap spec)[0]'(by simp [encodeBitmap_length]) >>> 2 \u2260 0) \u2194 (\u2203 e \u2208 spec, 2 \u2264 e \u2227 e < 8)",
+      "hash": "92abdd1a7afd2bc1"
+    },
+    "encodeBitmap_tail_nonzero": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 984,
+      "kind": "theorem",
+      "signature": "theorem encodeBitmap_tail_nonzero (spec : FiniteSpectrum) (hbound : \u2200 e \u2208 spec, e < 256) : ((encodeBitmap spec).drop 1).any (\u00b7 != 0) = true \u2194 (\u2203 e \u2208 spec, 8 \u2264 e)",
+      "hash": "9b1559789cf5290c"
+    },
+    "bitmapCheckByte0": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1029,
+      "kind": "def",
+      "signature": "private def bitmapCheckByte0 (byte0 : UInt8) (tail : List UInt8) (fuel : Nat) : Bool := let flagA",
+      "hash": "11aa60705cb2f38f"
+    },
+    "bitmap_correct_zero_tail": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1041,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_correct_zero_tail : (List.range 256).all (fun n => bitmapCheckByte0 n.toUInt8 (List.replicate 31 0) 22000) = true",
+      "hash": "2ce8bfa29732c76b"
+    },
+    "bitmap_correct_nonzero_tail": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1051,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_correct_nonzero_tail : (List.range 256).all (fun n => bitmapCheckByte0 n.toUInt8 (1 :: List.replicate 30 0) 22000) = true",
+      "hash": "9736a4bc6c80bb77"
+    },
+    "all_zero_of_not_any_bne": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1062,
+      "kind": "theorem",
+      "signature": "theorem all_zero_of_not_any_bne {l : List UInt8} (h : l.any (\u00b7 != 0) = false) : \u2200 x \u2208 l, x = 0",
+      "hash": "bb5483de75f8a5dd"
+    },
+    "eq_replicate_zero_of_all_zero": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1072,
+      "kind": "theorem",
+      "signature": "theorem eq_replicate_zero_of_all_zero {l : List UInt8} (h : \u2200 x \u2208 l, x = (0 : UInt8)) : l = List.replicate l.length 0",
+      "hash": "8b95e027188630e1"
+    },
+    "bitmapExpected": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1085,
+      "kind": "def",
+      "signature": "def bitmapExpected (byte0 : UInt8) (anyTailNonzero : Bool) : List UInt8",
+      "hash": "b82c67fc7118cc57"
+    },
+    "bitmap_check_zero_at": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1097,
+      "kind": "theorem",
+      "signature": "theorem bitmap_check_zero_at (n : Nat) (hn : n < 256) : bitmapCheckByte0 n.toUInt8 (List.replicate 31 0) 22000 = true",
+      "hash": "efd719b73c7f74f0"
+    },
+    "bitmap_check_nonzero_at": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1105,
+      "kind": "theorem",
+      "signature": "theorem bitmap_check_nonzero_at (n : Nat) (hn : n < 256) : bitmapCheckByte0 n.toUInt8 (1 :: List.replicate 30 0) 22000 = true",
+      "hash": "ed1032c0cc2b9a4f"
+    },
+    "bitmap_run_zero_tail": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1112,
+      "kind": "theorem",
+      "signature": "theorem bitmap_run_zero_tail (byte0 : UInt8) : bfRunOnInput gapDetectorBitmapAST (byte0 :: List.replicate 31 0) 22000 = some (bitmapExpected byte0 false)",
+      "hash": "b8323e51cc6f35a0"
+    },
+    "bitmap_run_nonzero_tail": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1134,
+      "kind": "theorem",
+      "signature": "theorem bitmap_run_nonzero_tail (byte0 : UInt8) : bfRunOnInput gapDetectorBitmapAST (byte0 :: (1 :: List.replicate 30 0)) 22000 = some (bitmapExpected byte0 true)",
+      "hash": "65335e6dca5c5152"
+    },
+    "bitmapCheckPosition": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1174,
+      "kind": "def",
+      "signature": "private def bitmapCheckPosition (byte0 : UInt8) (k : Nat) : Bool := let canonicalTail",
+      "hash": "51cfaeb5d662437a"
+    },
+    "bitmap_position_invariance": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1183,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_position_invariance : (List.range 256).all (fun n => (List.range 31).all (fun k => bitmapCheckPosition n.toUInt8 k)) = true",
+      "hash": "74614e3e9e31563c"
+    },
+    "bitmap_position_eq": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1194,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_position_eq (byte0 : UInt8) (k : Nat) (hk : k < 31) : bfRunOnInput gapDetectorBitmapAST (byte0 :: (List.replicate k (0 : UInt8) ++ [1] ++ List.replicate (30 - k) 0)) 22000 = bfRunOnInput gapDetectorBitmapAST (byte0 :: ((1 : UInt8) :: List.replicate 30 0)) 22000",
+      "hash": "d4241815d454b943"
+    },
+    "bitmap_double_nonzero_check": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1229,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_double_nonzero_check : (List.range 256).all (fun n => bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: ((1 : UInt8) :: 1 :: List.replicate 29 0)) 22000 == bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: ((1 : UInt8) :: List.replicate 30 0)) 22000 ) = true",
+      "hash": "86b7cc2896c57021"
+    },
+    "bitmap_double_eq_single": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1243,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_double_eq_single (byte0 : UInt8) : bfRunOnInput gapDetectorBitmapAST (byte0 :: ((1 : UInt8) :: 1 :: List.replicate 29 0)) 22000 = bfRunOnInput gapDetectorBitmapAST (byte0 :: ((1 : UInt8) :: List.replicate 30 0)) 22000",
+      "hash": "086514699e2f2e5a"
+    },
+    "suffixCheck": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1260,
+      "kind": "def",
+      "signature": "private def suffixCheck (byte0 : UInt8) (k : Nat) : Bool := if k < 30 then let single",
+      "hash": "4851e5789d2a8ed3"
+    },
+    "bitmap_suffix_irrelevance_check": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1271,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_suffix_irrelevance_check : (List.range 256).all (fun n => (List.range 30).all (fun k => suffixCheck n.toUInt8 k)) = true",
+      "hash": "cc8f0ab228027b50"
+    },
+    "bitmap_suffix_irrelevance": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1281,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_suffix_irrelevance (byte0 : UInt8) (k : Nat) (hk : k < 30) : bfRunOnInput gapDetectorBitmapAST (byte0 :: (List.replicate k (0 : UInt8) ++ [1, 1] ++ List.replicate (29 - k) 0)) 22000 = bfRunOnInput gapDetectorBitmapAST (byte0 :: (List.replicate k (0 : UInt8) ++ [1] ++ List.replicate (30 - k) 0)) 22000",
+      "hash": "139244be35885f5a"
+    },
+    "bitmap_value_eq_at": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1310,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_value_eq_at (k : Fin 31) : (List.range 256).all (fun n => (List.range 255).all (fun v => bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: (List.replicate k.val (0 : UInt8) ++ [(v + 1).toUInt8] ++ List.replicate (30 - k.val) 0)) 22000 == bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: (List.replicate k.val (0 : UInt8) ++ [(1 : UInt8)] ++ List.replicate (30 - k.val) 0)) 22000)) = true",
+      "hash": "412d599e00e68ca4"
+    },
+    "bitmap_value_eq": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1328,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_value_eq (byte0 : UInt8) (k : Nat) (v : UInt8) (hk : k < 31) (hv : v \u2260 0) : bfRunOnInput gapDetectorBitmapAST (byte0 :: (List.replicate k (0 : UInt8) ++ [v] ++ List.replicate (30 - k) 0)) 22000 = bfRunOnInput gapDetectorBitmapAST (byte0 :: (List.replicate k (0 : UInt8) ++ [1] ++ List.replicate (30 - k) 0)) 22000",
+      "hash": "7605da5b02854c69"
+    },
+    "bitmap_single_nonzero_canonical": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1340,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_single_nonzero_canonical (byte0 : UInt8) (k : Nat) (v : UInt8) (hk : k < 31) (hv : v \u2260 0) : bfRunOnInput gapDetectorBitmapAST (byte0 :: (List.replicate k (0 : UInt8) ++ [v] ++ List.replicate (30 - k) 0)) 22000 = some (bitmapExpected byte0 true)",
+      "hash": "1bffb5a1aa94e624"
+    },
+    "suffixAbsCheck": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1361,
+      "kind": "def",
+      "signature": "private def suffixAbsCheck (byte0 : UInt8) (k : Nat) (v : Nat) : Bool := if k < 30 then let tail1",
+      "hash": "f46db58800f6dd3b"
+    },
+    "bitmap_suffix_abs_check": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1373,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_suffix_abs_check : (List.range 256).all (fun n => (List.range 30).all (fun k => (List.range 256).all (fun v => suffixAbsCheck n.toUInt8 k v))) = true",
+      "hash": "1b6565a55799bc5e"
+    },
+    "bitmap_suffix_abs": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1386,
+      "kind": "theorem",
+      "signature": "private theorem bitmap_suffix_abs (byte0 : UInt8) (k : Nat) (v : UInt8) (hk : k < 30) : bfRunOnInput gapDetectorBitmapAST (byte0 :: (List.replicate k (0 : UInt8) ++ [1, v] ++ List.replicate (29 - k) 0)) 22000 = bfRunOnInput gapDetectorBitmapAST (byte0 :: (List.replicate k (0 : UInt8) ++ [1] ++ List.replicate (30 - k) 0)) 22000",
+      "hash": "ebfb2d284fe45765"
+    },
+    "bitmap_any_nonzero_tail_eq": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1431,
+      "kind": "theorem",
+      "signature": "theorem bitmap_any_nonzero_tail_eq (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) (htany : tail.any (\u00b7 != 0) = true) : bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 22000 = some (bitmapExpected byte0 true)",
+      "hash": "daa8f5328d7dc73b"
     },
     "FiniteSpectrum": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",

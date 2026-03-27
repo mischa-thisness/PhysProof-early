@@ -100,6 +100,7 @@ import PhysProof.Foundations.ItFromBit.Brainfuck
 import PhysProof.Foundations.ItFromBit.Interpreter
 import PhysProof.Foundations.ItFromBit.GapDetector
 import PhysProof.Foundations.ItFromBit.TuringComplete
+import PhysProof.Foundations.ItFromBit.GapCorrectnessComputation
 import PhysProof.Foundations.ItFromBit.GapCorrectness
 import PhysProof.Foundations.ItFromBit.ItFromBit
 

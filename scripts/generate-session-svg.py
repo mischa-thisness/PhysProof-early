@@ -571,7 +571,7 @@ def generate_popup_text(info: dict) -> list:
         lines.append(f"* {info['agent_count']} orbiting dots = parallel agents")
 
     if info['files_new'] >= 3:
-        lines.append(f"* Tree = {info['files_new']} new files")
+        lines.append(f"* Tree = {len(info.get('file_names', []))} files")
 
     energy_kj = info['energy_joules'] / 1000
     if energy_kj > 0:
@@ -802,11 +802,42 @@ def generate_svg(info: dict) -> str:
   <circle cx="{ring_cx}" cy="{ring_cy}" r="{heartbeat_size}" fill="url(#heartbeat)"
           style="animation: heartPulse 4s ease-in-out infinite"/>''')
 
-    # ---- Progress Horizon (completion line at bottom) ----
+    # ---- Completion stats (used by rings below, no visual bar) ----
     open_count = info['open_count'] or 1
     done_count = info['done_count'] or 1
     total_sorrys = open_count + done_count
     completion_pct = done_count / max(total_sorrys, 1)
+
+    # ---- Quote Line (bottom, replaces Progress Horizon) ----
+    # Each session gets a deterministic quote from pioneers of physics + computation
+    QUOTES = [
+        # (quote, author, source_url)
+        ("Every it — every particle, every field of force, even the spacetime continuum itself — derives its function, its meaning, its very existence entirely from bits.",
+         "J.A. Wheeler", "https://philpapers.org/archive/WHEIPQ.pdf"),
+        ("Information is physical.",
+         "R. Landauer", "https://physicstoday.aip.org/features/information-is-physical"),
+        ("Nature isn't classical, dammit, and if you want to make a simulation of nature, you'd better make it quantum mechanical.",
+         "R. Feynman", "https://link.springer.com/article/10.1007/BF02650179"),
+        ("The miracle of the appropriateness of the language of mathematics for the formulation of the laws of physics is a wonderful gift which we neither understand nor deserve.",
+         "E. Wigner", "https://en.wikipedia.org/wiki/The_Unreasonable_Effectiveness_of_Mathematics_in_the_Natural_Sciences"),
+        ("Those who are not shocked when they first come across quantum theory cannot possibly have understood it.",
+         "N. Bohr", "https://www.goodreads.com/quotes/164661"),
+        ("The quantum theory of parallel universes is not the problem, it is the solution.",
+         "D. Deutsch", "https://www.goodreads.com/work/quotes/171066-the-fabric-of-reality"),
+        ("To say that prediction is the purpose of a scientific theory is to confuse means with ends.",
+         "D. Deutsch", "https://www.azquotes.com/author/3904-David_Deutsch"),
+        ("It always bothers me that it takes a computing machine an infinite number of logical operations to figure out what goes on in no matter how tiny a region of space.",
+         "R. Feynman", "https://permalink.lanl.gov/object/tr?what=info:lanl-repo/lareport/LA-UR-02-4969-02"),
+        ("What we call reality arises in the last analysis from the posing of yes-no questions.",
+         "J.A. Wheeler", "https://www.themarginalian.org/2016/09/02/it-from-bit-wheeler/"),
+        ("The whole scientific process resembles biological evolution. A problem is like an ecological niche, and a theory is like a gene being tested for viability in that niche.",
+         "D. Deutsch", "https://www.goodreads.com/work/quotes/171066-the-fabric-of-reality"),
+    ]
+    quote_idx = sn % len(QUOTES)
+    quote_text, quote_author, _quote_url = QUOTES[quote_idx]
+    # Truncate long quotes for SVG display
+    if len(quote_text) > 120:
+        quote_text = quote_text[:117] + "..."
     horizon_base_y = canvas_h - 45
     # RNG for fossils (used later)
     mt_rng = hashlib.md5(f"horizon-{sn}".encode()).digest()
@@ -814,19 +845,13 @@ def generate_svg(info: dict) -> str:
     def mt_float(idx, lo=0.0, hi=1.0):
         return lo + (mt_rng[idx % 16] / 255.0) * (hi - lo)
 
-    # Progress line: width proportional to completion
-    horizon_line_w = int((canvas_w - 100) * completion_pct)
-    pct_display = f'{completion_pct * 100:.0f}%'
     parts.append(f'''
-  <!-- Progress Horizon: {pct_display} complete -->
-  <line x1="50" y1="{horizon_base_y}" x2="{canvas_w - 50}" y2="{horizon_base_y}"
-        stroke="{primary_dim}" stroke-width="1" opacity="0.1"/>
-  <line x1="50" y1="{horizon_base_y}" x2="{50 + horizon_line_w}" y2="{horizon_base_y}"
-        stroke="{primary}" stroke-width="2" opacity="0.35"/>
-  <text x="{50 + horizon_line_w + 8}" y="{horizon_base_y + 4}" font-family="monospace" font-size="11"
-        fill="{primary}" opacity="0.5" font-weight="600">{pct_display}</text>
-  <text x="48" y="{horizon_base_y + 4}" text-anchor="end" font-family="monospace" font-size="8"
-        fill="{primary_dim}" opacity="0.35">{done_count}/{total_sorrys}</text>''')
+  <!-- Session Quote -->
+  <text x="{canvas_w // 2}" y="{horizon_base_y}" text-anchor="middle"
+        font-family="monospace" font-size="9" fill="{primary_dim}" opacity="0.4"
+        font-style="italic">"{quote_text}"</text>
+  <text x="{canvas_w // 2}" y="{horizon_base_y + 14}" text-anchor="middle"
+        font-family="monospace" font-size="8" fill="{primary_dim}" opacity="0.3">— {quote_author}</text>''')
 
     # ---- LEFT PANEL: gauge bars ----
     panel_x = 20
@@ -856,8 +881,8 @@ def generate_svg(info: dict) -> str:
   <text x="{panel_x}" y="{energy_y + 22}" font-family="monospace" font-size="9"
         fill="{warm}" opacity="0.5">10^{landauer_exp} &#215; Landauer</text>''')
 
-    # 2. Context bar
-    ctx_y = energy_y + 32
+    # 2. Context bar (spaced below Landauer label)
+    ctx_y = energy_y + 42
     ctx_fill_w = int(bar_w * info['context_pct'] / 100)
     parts.append(f'''
   <!-- Context Window Gauge -->
@@ -1187,17 +1212,21 @@ def generate_svg(info: dict) -> str:
 
     # ---- File Tree (left side, if scaffolding) ----
     if is_scaffolding:
-        n_branches = info['files_new']
         file_names = info.get('file_names', [])
+        # Every branch must have a label — use file_names as source of truth.
+        # files_new overcounts (matches "NEW" keyword in sorry status etc).
+        n_branches = len(file_names) if file_names else info['files_new']
         tree_x = 140  # shifted right to fit file name labels on the left
         tree_base_y = 400
         tree_top_y = 220
         trunk_h = tree_base_y - tree_top_y
 
-        parts.append(f'\n  <!-- File Tree: {info["files_new"]} new files -->')
+        parts.append(f'\n  <!-- File Tree: {n_branches} files -->')
+        tree_label = (f'{n_branches} NEW FILES' if info['files_new'] > 0
+                      else f'{n_branches} FILES')
         parts.append(f'  <text x="{tree_x}" y="{tree_base_y + 16}" text-anchor="middle"'
                      f' font-family="monospace" font-size="10" fill="{accent}" opacity="0.5">'
-                     f'{info["files_new"]} NEW FILES</text>')
+                     f'{tree_label}</text>')
         parts.append(f'  <line x1="{tree_x}" y1="{tree_base_y}" x2="{tree_x}" y2="{tree_top_y}"'
                      f' stroke="{accent}" stroke-width="1.5" opacity="0.3"'
                      f' stroke-dasharray="40" style="animation: treeGrow 3s ease-out forwards"/>')
@@ -1391,7 +1420,8 @@ def generate_svg(info: dict) -> str:
     # ---- Labels: session info (top), equation + quote (bottom) ----
     theme_tag = info['themes'][0] if info['themes'] else 'general'
     agent_txt = f'{info["agent_count"]} agents' if is_parallel else '1 agent'
-    files_txt = f' &#183; {info["files_new"]} new files' if info['files_new'] > 0 else ''
+    n_files = len(info.get('file_names', [])) or info['files_modified']
+    files_txt = f' &#183; {n_files} files' if n_files > 0 else ''
     lines_txt = f' &#183; {info["lines_added"]} lines' if info['lines_added'] > 0 else ''
     parts.append(f'''
   <!-- Session info -->

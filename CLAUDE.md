@@ -1155,7 +1155,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-27T12:11:17-06:00 -->
+<!-- Last updated: 2026-03-27T16:14:25-06:00 -->
 
 ## Current Project State
 
@@ -1163,10 +1163,10 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 126
-- Done: 420 (genuine proofs)
+- Open: 134
+- Done: 421 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 126
+- Ready: 134
 - Blocked: 0
 - Stuck: 0
 
