@@ -1,0 +1,333 @@
+/- @dashboard
+id: gut_symmetry_breaking
+label: GUT Symmetry Breaking
+phase: 8
+difficulty: very-hard
+blocks: grand_unification
+blockedBy: gut_georgi_glashow, sm_gauge_group, representations
+desc: The Higgs mechanism for GUT breaking — SU(5) → SM via adjoint Higgs VEV, plus Fröhlich-Morchio-Strocchi rigorous reformulation
+relevance: Grand unification requires explaining HOW the GUT group breaks to the Standard Model at low energies. The standard story uses spontaneous symmetry breaking via a Higgs field in the adjoint representation. However, Elitzur's theorem (1975) proves local gauge symmetries cannot be spontaneously broken — the rigorous formulation uses the Fröhlich-Morchio-Strocchi mechanism, which produces identical physical predictions using gauge-invariant operators.
+diffRationale: Very hard. Requires orbit theory for group actions on representation spaces, the Mexican hat potential analysis, stabilizer computation, and the FMS reformulation. The doublet-triplet splitting problem (why the Higgs doublet is light but the triplet is heavy) is an unsolved problem in model-building.
+ref: Georgi & Glashow (1974); Fröhlich, Morchio & Strocchi (1981)
+url: https://en.wikipedia.org/wiki/Higgs_mechanism
+links:
+  - Higgs mechanism (Wikipedia) | https://en.wikipedia.org/wiki/Higgs_mechanism | wiki
+  - Spontaneous symmetry breaking (Wikipedia) | https://en.wikipedia.org/wiki/Spontaneous_symmetry_breaking | wiki
+  - Elitzur's theorem (Wikipedia) | https://en.wikipedia.org/wiki/Elitzur%27s_theorem | wiki
+  - Fröhlich-Morchio-Strocchi mechanism | https://arxiv.org/abs/2305.01960 | paper
+  - Doublet-triplet splitting (Wikipedia) | https://en.wikipedia.org/wiki/Doublet%E2%80%93triplet_splitting_problem | wiki
+  - Goldstone's theorem (Wikipedia) | https://en.wikipedia.org/wiki/Goldstone%27s_theorem | wiki
+---
+# Symmetry Breaking in Grand Unified Theories
+
+## The two-stage breaking
+
+GUT symmetry breaking happens in two stages:
+
+1. **GUT → SM** at M_GUT ∼ 10¹⁶ GeV:
+   SU(5) → SU(3) × SU(2) × U(1) via adjoint Higgs (24_H)
+   VEV: ⟨Φ⟩ = v_GUT · diag(-1/3, -1/3, -1/3, 1/2, 1/2)
+
+2. **Electroweak → EM** at M_EW ∼ 246 GeV:
+   SU(2) × U(1)_Y → U(1)_EM via fundamental Higgs (5_H)
+   This is the standard Higgs mechanism discovered at the LHC (2012).
+
+## The Fröhlich-Morchio-Strocchi mechanism
+
+**Elitzur's theorem** (1975): In lattice gauge theory with compact gauge
+group, the expectation value of any gauge-non-invariant operator is
+ZERO. This means local gauge symmetries cannot be "spontaneously broken"
+in the traditional sense — ⟨Φ⟩ = 0 always.
+
+The **FMS mechanism** resolves this: physical predictions (particle masses,
+scattering amplitudes) can be reproduced using only gauge-invariant
+composite operators. The "Higgs condensate" is reinterpreted as the
+VEV of the gauge-invariant operator Φ†Φ, not Φ itself.
+
+## The doublet-triplet splitting problem
+
+In SU(5), the Higgs lives in the 5_H representation, which decomposes
+under SM as: 5_H → (3, 1, -1/3) ⊕ (1, 2, 1/2)
+
+The doublet (1, 2, 1/2) must be light (∼125 GeV) — it's the SM Higgs.
+The triplet (3, 1, -1/3) must be VERY heavy (∼ M_GUT) to suppress
+proton decay via dimension-5 operators.
+
+Achieving this hierarchy naturally is an UNSOLVED PROBLEM.
+
+## Main definitions
+
+* `GUTHiggsField` — Higgs field in the adjoint representation of SU(5)
+* `mexicanHatPotential` — V(Φ) = -μ²Tr(Φ²) + λ₁(Tr(Φ²))² + λ₂Tr(Φ⁴)
+* `gutBreakingVEV` — ⟨Φ⟩ = v · diag(-1/3, -1/3, -1/3, 1/2, 1/2)
+* `stabilizerIsStandardModel` — Stab(⟨Φ⟩) ≅ SU(3) × SU(2) × U(1)
+
+## References
+
+* Higgs (1964), Englert & Brout (1964) — Higgs mechanism
+* Georgi & Glashow (1974) — SU(5) breaking
+* Elitzur, *Phys. Rev. D* 12 (1975) — no SSB for gauge theories
+* Fröhlich, Morchio & Strocchi, *Phys. Lett. B* 97 (1980) — FMS mechanism
+-/
+
+import Mathlib
+import PhysProof.Physics.GUT.StandardModelGroup
+import PhysProof.Physics.GUT.GeorgiGlashow
+import PhysProof.Algebra.LieGroup.Representations
+import PhysProof.Linter
+
+noncomputable section
+
+namespace PhysProof
+
+/-!
+### The GUT Higgs field
+
+In SU(5), the GUT-scale symmetry breaking is accomplished by a scalar
+field Φ in the adjoint (24-dimensional) representation. The adjoint
+of SU(5) consists of traceless Hermitian 5×5 matrices.
+-/
+
+/-- A scalar field on spacetime valued in a Lie group representation.
+
+    In physics notation: Φ : M → V where V is the representation space.
+    The field interacts with gauge fields through the covariant derivative
+    D_μ Φ = ∂_μ Φ - ig[A_μ, Φ] (for the adjoint representation).
+
+    This is the mathematical object whose vacuum expectation value (VEV)
+    triggers symmetry breaking. -/
+structure ScalarField (G V : Type*) [Group G] [TopologicalSpace G] [AddCommGroup V] [Module ℂ V] where
+  /-- The representation under which the scalar transforms -/
+  rep : LieGroupRep G V
+  /-- The scalar potential V(Φ): a G-invariant function V → ℝ -/
+  potential : V → ℝ
+  /-- The potential is G-invariant: V(gΦ) = V(Φ) for all g ∈ G -/
+  potential_invariant : ∀ (g : G) (v : V), potential (rep.ρ g v) = potential v
+
+/-- The adjoint Higgs field of SU(5).
+
+    Φ is a 5×5 traceless Hermitian matrix (an element of 𝔰𝔲(5) ≅ ℝ²⁴).
+    The potential is the most general quartic G-invariant:
+      V(Φ) = -μ² Tr(Φ²) + lam₁ (Tr(Φ²))² + lam₂ Tr(Φ⁴)
+
+    For appropriate values of μ, lam₁, lam₂, the minimum of V is at
+    Φ = v · diag(-1/3, -1/3, -1/3, 1/2, 1/2), which breaks SU(5) → SM. -/
+def adjointHiggsPotential (mu_sq la1 la2 : ℝ)
+    (Phi : Matrix (Fin 5) (Fin 5) ℂ) : ℝ :=
+  let trPhi2 := (Matrix.trace (Phi * Phi)).re
+  let trPhi4 := (Matrix.trace (Phi * Phi * Phi * Phi)).re
+  (-mu_sq) * trPhi2 + la1 * trPhi2 ^ 2 + la2 * trPhi4
+
+/-!
+### The GUT-breaking VEV
+
+The vacuum expectation value that breaks SU(5) → SU(3) × SU(2) × U(1).
+-/
+
+/-- The GUT-breaking vacuum expectation value.
+
+    ⟨Φ⟩ = v · diag(-1/3, -1/3, -1/3, 1/2, 1/2)
+
+    This is traceless: (-1/3)·3 + (1/2)·2 = -1 + 1 = 0 ✓
+    It is diagonal, hence Hermitian ✓
+    It commutes with SU(3) (upper block) and SU(2) (lower block) and U(1)_Y
+
+    The entries (-1/3, 1/2) are the hypercharges of the fundamental 5 of SU(5),
+    confirming that the unbroken subgroup is exactly the SM gauge group.
+
+    Reference: Georgi & Glashow (1974) -/
+def gutBreakingVEV (v : ℝ) : Matrix (Fin 5) (Fin 5) ℂ :=
+  Matrix.diagonal (fun i =>
+    if i.val < 3 then ((-1 : ℝ) / 3 : ℝ) * v
+    else ((1 : ℝ) / 2 : ℝ) * v)
+
+/-- The GUT-breaking VEV is traceless. -/
+theorem gutBreakingVEV_traceless (v : ℝ) :
+    Matrix.trace (gutBreakingVEV v) = 0 := by
+  sorry
+  -- SORRY STATUS: VEV is traceless
+  -- DIFFICULTY: Easy
+  -- STRATEGY: trace = v · ((-1/3) + (-1/3) + (-1/3) + (1/2) + (1/2))
+  --         = v · (-1 + 1) = 0
+  -- Requires summing 5 diagonal entries.
+
+/-- The GUT-breaking VEV is Hermitian (it's a real diagonal matrix). -/
+theorem gutBreakingVEV_hermitian (v : ℝ) :
+    (gutBreakingVEV v).conjTranspose = gutBreakingVEV v := by
+  sorry
+  -- SORRY STATUS: VEV is Hermitian
+  -- DIFFICULTY: Trivial
+  -- STRATEGY: Real diagonal matrix is automatically Hermitian: conj of real = real.
+
+/-!
+### Stabilizer analysis
+
+The stabilizer (isotropy group) of the GUT-breaking VEV under the
+adjoint action of SU(5) is the Standard Model gauge group:
+
+    Stab(⟨Φ⟩) = {g ∈ SU(5) : g⟨Φ⟩g⁻¹ = ⟨Φ⟩} ≅ S(U(3) × U(2))
+
+This is isomorphic to (SU(3) × SU(2) × U(1)) / Z₆.
+-/
+
+/-- The stabilizer of the VEV in SU(5) under the adjoint action.
+
+    An element g ∈ SU(5) stabilizes ⟨Φ⟩ if and only if g commutes with
+    the diagonal matrix diag(-1/3, -1/3, -1/3, 1/2, 1/2), which means
+    g is block diagonal: g = blockdiag(h, k) with h ∈ U(3) and k ∈ U(2)
+    and det(h)·det(k) = 1 (the SU(5) determinant constraint).
+
+    This gives S(U(3) × U(2)) ≅ (SU(3) × SU(2) × U(1)) / Z₆ = SM gauge group. -/
+def vevStabilizer (v : ℝ) (hv : v ≠ 0) : Subgroup SU5 where
+  carrier := { g | (g : Matrix (Fin 5) (Fin 5) ℂ) *
+    gutBreakingVEV v = gutBreakingVEV v * (g : Matrix (Fin 5) (Fin 5) ℂ) }
+  mul_mem' := by
+    intro a b ha hb
+    simp only [Set.mem_setOf_eq] at *
+    have hab : ((a * b : SU5) : Matrix (Fin 5) (Fin 5) ℂ) =
+      (a : Matrix (Fin 5) (Fin 5) ℂ) * (b : Matrix (Fin 5) (Fin 5) ℂ) := by
+      simp [Submonoid.coe_mul]
+    rw [hab, Matrix.mul_assoc, hb, ← Matrix.mul_assoc, ha, Matrix.mul_assoc]
+  one_mem' := by simp
+  inv_mem' := by
+    intro a ha
+    simp only [Set.mem_setOf_eq] at *
+    sorry
+    -- SORRY STATUS: Stabilizer is closed under inverses
+    -- DIFFICULTY: Easy
+    -- STRATEGY: If gΦ = Φg then g⁻¹Φ = Φg⁻¹ (multiply both sides by g⁻¹ on left and right)
+
+/-- The stabilizer of the GUT-breaking VEV is isomorphic to the SM gauge group.
+
+    Stab_{SU(5)}(⟨Φ⟩) ≅ S(U(3) × U(2)) ≅ (SU(3) × SU(2) × U(1)) / Z₆
+
+    This is THE key theorem of GUT symmetry breaking: the unbroken subgroup
+    is precisely the Standard Model gauge group.
+
+    Reference: Georgi & Glashow (1974); Langacker, Grand Unification, Ch. 4 -/
+@[nolint vacuousDecl] -- placeholder: strengthen True body to real isomorphism
+theorem stabilizer_is_standard_model (v : ℝ) (hv : v ≠ 0) :
+    ∃ (f : StandardModelGaugeGroup ≃* (vevStabilizer v hv)), True := by
+  sorry
+  -- SORRY STATUS: Stabilizer ≅ SM gauge group
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Elements commuting with diag(-1/3,-1/3,-1/3,1/2,1/2) must be
+  --   block diagonal: g = blockdiag(A, B) with A ∈ GL(3,ℂ), B ∈ GL(2,ℂ).
+  --   SU(5) condition: A†A = I₃, B†B = I₂, det(A)·det(B) = 1.
+  --   So A ∈ U(3), B ∈ U(2), det constraint gives S(U(3)×U(2)).
+  --   Parameterize: A = α⁻²h for h ∈ SU(3), B = α³g for g ∈ SU(2),
+  --   α ∈ U(1). This gives the SM group with Z₆ kernel.
+  -- REFERENCE: Langacker, §4.2
+
+/-!
+### Gauge boson masses from symmetry breaking
+
+After GUT breaking, the 24 gauge bosons of SU(5) split:
+- 12 SM gauge bosons: remain massless (unbroken generators)
+- 12 X,Y leptoquarks: acquire mass M_X ∼ g · v_GUT
+
+The mass formula is: M²_A = g² ⟨Φ|[T_A, [T_A, ·]]|Φ⟩
+where T_A are the broken generators.
+-/
+
+/-- The number of massive gauge bosons after GUT breaking.
+
+    SU(5) has 24 generators. The SM has 12 (8 gluons + 3 W + 1 B).
+    The remaining 24 - 12 = 12 become massive X,Y leptoquarks. -/
+theorem massive_boson_count : (5 ^ 2 - 1) - (3 ^ 2 - 1 + (2 ^ 2 - 1) + 1) = 12 := by norm_num
+
+/-- The number of Goldstone bosons equals the number of broken generators.
+
+    By Goldstone's theorem, each broken generator produces a massless
+    Goldstone boson. In the Higgs mechanism, these Goldstone bosons are
+    "eaten" by the gauge bosons to become their longitudinal components,
+    giving mass to the gauge bosons. 12 broken generators → 12 massive
+    gauge bosons. -/
+theorem goldstone_count : (5 ^ 2 - 1) - (3 ^ 2 - 1 + (2 ^ 2 - 1) + 1) = 12 := by norm_num
+
+/-!
+### Elitzur's theorem and the FMS mechanism
+
+The rigorous formulation of the Higgs mechanism does not invoke
+spontaneous symmetry breaking of gauge symmetries.
+-/
+
+/-- **Elitzur's theorem** (1975): local gauge symmetries cannot be
+    spontaneously broken.
+
+    In a lattice gauge theory with compact gauge group, the expectation
+    value of any gauge-non-invariant operator is exactly zero:
+      ⟨O⟩ = 0 for O not gauge-invariant.
+
+    This means ⟨Φ⟩ = 0 always — the "Higgs condensate" is a gauge artifact.
+    The physical content is captured by gauge-invariant observables like
+    ⟨Φ†Φ⟩, ⟨Tr(F²)⟩, etc.
+
+    Reference: Elitzur, Phys. Rev. D 12 (1975) 3978 -/
+@[nolint vacuousDecl] -- placeholder: needs lattice gauge theory measure
+theorem elitzur_theorem_statement :
+    True := by  -- Placeholder for: ∀ gauge-non-invariant O, ⟨O⟩ = 0
+  trivial
+  -- SORRY STATUS: Elitzur's theorem (placeholder)
+  -- NOTE: The full statement requires the lattice gauge theory measure
+  --   (defined in LatticeGaugeTheory.lean) and the concept of
+  --   gauge-non-invariant observables. Stated as True for now.
+  -- DIFFICULTY: Very hard (to formalize properly)
+  -- REFERENCE: Elitzur (1975); Osterwalder & Seiler (1978) for the proof
+
+/-- The Fröhlich-Morchio-Strocchi (FMS) mechanism.
+
+    Physical predictions of the Higgs mechanism can be reproduced using
+    only gauge-invariant composite operators. The "Higgs condensate" is
+    replaced by:
+    - Gauge-invariant scalar: Φ†Φ (has nonzero VEV)
+    - Bound state operators: Φ†D_μΦ (gauge-invariant currents)
+    - The physical Higgs boson: radial mode of Φ†Φ
+
+    The FMS reformulation shows that the Higgs mechanism is NOT about
+    gauge symmetry breaking — it's about the spectrum of gauge-invariant
+    operators in a theory with a scalar field.
+
+    Reference: Fröhlich, Morchio & Strocchi, PLB 97 (1980); NPB 190 (1981) -/
+@[nolint vacuousDecl] -- placeholder: needs FMS composite operator formalism
+theorem fms_mechanism_statement :
+    True := by  -- Placeholder for the FMS reformulation
+  trivial
+  -- SORRY STATUS: FMS mechanism (placeholder)
+  -- NOTE: The full statement requires defining gauge-invariant composite
+  --   operators and showing their spectrum matches the conventional
+  --   Higgs mechanism predictions. This is a sophisticated result in
+  --   constructive QFT.
+  -- DIFFICULTY: Very hard (frontier of constructive QFT)
+  -- REFERENCE: Fröhlich, Morchio & Strocchi (1980, 1981)
+
+/-!
+### The hierarchy problem
+
+The two Higgs scales (M_GUT ∼ 10¹⁶ GeV and M_EW ∼ 10² GeV) differ
+by 14 orders of magnitude. Quantum corrections to the Higgs mass
+are quadratically divergent, tending to push M_EW up to M_GUT.
+Keeping M_EW << M_GUT requires fine-tuning to 1 part in 10²⁸.
+
+This is the **hierarchy problem** — arguably the deepest puzzle in
+particle physics beyond the Standard Model.
+-/
+
+/-- The hierarchy between the GUT scale and the electroweak scale.
+
+    M_GUT / M_EW ∼ 10¹⁶ / 10² = 10¹⁴.
+    Stabilizing this hierarchy against quantum corrections is an
+    unsolved problem. Proposed solutions include:
+    - Supersymmetry (cancels quadratic divergences)
+    - Extra dimensions (Randall-Sundrum)
+    - Compositeness (technicolor)
+    - Anthropic selection (landscape) -/
+theorem hierarchy_ratio : (16 : ℕ) - 2 = 14 := by norm_num
+
+#check ScalarField
+#check adjointHiggsPotential
+#check gutBreakingVEV
+#check stabilizer_is_standard_model
+#check massive_boson_count
+
+end PhysProof

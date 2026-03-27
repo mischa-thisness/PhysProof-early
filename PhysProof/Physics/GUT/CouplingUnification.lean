@@ -1,0 +1,272 @@
+/- @dashboard
+id: gut_coupling
+label: Coupling Unification
+phase: 8
+difficulty: hard
+blocks: grand_unification
+blockedBy: gut_georgi_glashow, sm_gauge_group, renormalization_group
+desc: Running gauge coupling constants and the grand unification prediction — the three SM couplings converge at M_GUT
+relevance: The most quantitative prediction of grand unification is that the three SM coupling constants (α₁, α₂, α₃) converge to a single value α_GUT at the unification scale M_GUT ∼ 10¹⁶ GeV. This is computed using the renormalization group equations with the one-loop β-function coefficients for each SM subgroup. The near-convergence of couplings in the SM (exact in SUSY) is considered the strongest quantitative evidence for grand unification.
+diffRationale: Hard. Requires extending the existing RG infrastructure (RenormalizationGroup.lean) to handle multi-coupling running, the Dynkin index computation for SM representations, and the threshold correction analysis at the GUT scale. The one-loop β-coefficients are concrete numbers.
+ref: Georgi, Quinn & Weinberg, PRL 33 (1974)
+url: https://doi.org/10.1103/PhysRevLett.33.451
+links:
+  - Gauge coupling unification (nLab) | https://ncatlab.org/nlab/show/gauge+coupling+unification | nlab
+  - Renormalization group (Wikipedia) | https://en.wikipedia.org/wiki/Renormalization_group | wiki
+  - Asymptotic freedom (Wikipedia) | https://en.wikipedia.org/wiki/Asymptotic_freedom | wiki
+  - Running coupling constant (Wikipedia) | https://en.wikipedia.org/wiki/Coupling_constant#Running_coupling | wiki
+  - Georgi, Quinn & Weinberg (1974) | https://doi.org/10.1103/PhysRevLett.33.451 | paper
+---
+# Gauge Coupling Unification
+
+## The one-loop running
+
+The three Standard Model gauge couplings run according to:
+
+    d(1/αᵢ)/d(ln μ) = -bᵢ/(2π)
+
+where the one-loop β-function coefficients for the SM (with N_gen = 3
+generations and N_H = 1 Higgs doublet) are:
+
+    b₁ = -4/3 · N_gen - 1/10 · N_H = -4 - 1/10 = -41/10
+    b₂ = 22/3 - 4/3 · N_gen - 1/6 · N_H = 22/3 - 4 - 1/6 = 19/6
+    b₃ = 11 - 4/3 · N_gen = 11 - 4 = 7
+
+(Sign convention: bᵢ > 0 means asymptotic freedom.)
+
+## The unification condition
+
+At the GUT scale M_GUT, all three couplings meet:
+    α₁(M_GUT) = α₂(M_GUT) = α₃(M_GUT) = α_GUT
+
+The GUT normalization of U(1)_Y includes a factor 5/3:
+    α₁ = (5/3) α'   where α' = g'²/(4π)
+
+With this normalization, the SM couplings nearly converge at
+∼ 10¹⁵⁻¹⁶ GeV. In the MSSM (minimal supersymmetric SM), they
+converge precisely — this was historically the strongest evidence
+for SUSY GUTs.
+
+## Predictions
+
+1. **Weinberg angle:** sin²θ_W = 3/8 at M_GUT, running down to ≈ 0.231 at M_Z
+2. **GUT scale:** M_GUT ≈ 2 × 10¹⁶ GeV (from intersection of couplings)
+3. **Proton lifetime:** τ_p ∝ M_GUT⁴ / α_GUT² ∼ 10³⁴⁻³⁵ years (SUSY SU(5))
+
+## Main definitions
+
+* `betaCoeff_SM` — one-loop β-function coefficients (b₁, b₂, b₃)
+* `runningCoupling` — solution of the one-loop RG equation
+* `unification_condition` — α₁(M) = α₂(M) = α₃(M)
+* `weinbergAngle_running` — sin²θ_W(μ) from the running couplings
+
+## References
+
+* Georgi, Quinn & Weinberg, *PRL* 33 (1974) — first GUT RG analysis
+* Dimopoulos, Raby & Wilczek, *Phys. Rev. D* 24 (1981) — SUSY unification
+* Langacker & Luo, *Phys. Rev. D* 44 (1991) — precision unification analysis
+-/
+
+import Mathlib
+import PhysProof.Physics.GUT.StandardModelGroup
+import PhysProof.Physics.GUT.GeorgiGlashow
+import PhysProof.Linter
+
+noncomputable section
+
+open Real
+
+namespace PhysProof
+
+/-!
+### One-loop β-function coefficients
+
+The one-loop β-function coefficient bᵢ for gauge group factor Gᵢ
+with fermions in representations Rⱼ and scalars in representations Sₖ:
+
+    bᵢ = (11/3) C₂(Gᵢ) - (4/3) Σⱼ T(Rⱼ) - (1/3) Σₖ T(Sₖ)
+
+where C₂(G) is the quadratic Casimir of the adjoint and T(R) is
+the Dynkin index of representation R.
+-/
+
+/-- The one-loop β-function coefficients for the three SM gauge groups.
+
+    With 3 generations and 1 Higgs doublet:
+
+    b₃ (SU(3)): (11/3)·3 - (4/3)·3·(1/2)·2 = 11 - 4 = 7
+    b₂ (SU(2)): (11/3)·2 - (4/3)·3·(1/2)·4 - (1/3)·(1/2) = 22/3 - 4 - 1/6 = 19/6
+    b₁ (U(1)):  0 - (4/3)·3·Σ Y² - (1/3)·Σ Y²_scalars = -41/10
+
+    (b₁ uses the GUT-normalized hypercharge with factor 5/3.) -/
+structure BetaCoefficients where
+  b1 : ℚ  -- U(1)_Y (GUT normalized)
+  b2 : ℚ  -- SU(2)_L
+  b3 : ℚ  -- SU(3)_C
+
+/-- The Standard Model one-loop β coefficients (3 generations, 1 Higgs doublet).
+
+    These determine how the coupling constants run from low to high energy.
+    The signs tell us:
+    - b₃ = 7 > 0: SU(3) is asymptotically free (coupling decreases at high E)
+    - b₂ = 19/6 > 0: SU(2) is asymptotically free
+    - b₁ = -41/10 < 0: U(1) is NOT asymptotically free (coupling increases)
+
+    Reference: Georgi, Quinn & Weinberg (1974) -/
+def betaCoeff_SM : BetaCoefficients where
+  b1 := -41/10  -- U(1)_Y
+  b2 := 19/6    -- SU(2)_L
+  b3 := 7       -- SU(3)_C
+
+/-- SU(3) is asymptotically free (b₃ > 0). -/
+theorem su3_asymptotically_free : betaCoeff_SM.b3 > 0 := by
+  simp [betaCoeff_SM]
+
+/-- SU(2) is asymptotically free (b₂ > 0). -/
+theorem su2_asymptotically_free : betaCoeff_SM.b2 > 0 := by
+  simp [betaCoeff_SM]
+
+/-- U(1) is NOT asymptotically free (b₁ < 0). -/
+theorem u1_not_asymptotically_free : betaCoeff_SM.b1 < 0 := by
+  norm_num [betaCoeff_SM]
+
+/-!
+### The MSSM β-coefficients
+
+In the Minimal Supersymmetric Standard Model (MSSM), each SM particle
+gets a superpartner. The β-coefficients change to:
+
+    b₃ᵐˢˢᵐ = 3,  b₂ᵐˢˢᵐ = -1,  b₁ᵐˢˢᵐ = -33/5
+
+With THESE coefficients, the three couplings converge PRECISELY to a
+single point — this was the strongest quantitative evidence for SUSY GUTs.
+-/
+
+/-- The MSSM one-loop β coefficients.
+
+    The key change from the SM: SUSY partners contribute additional
+    fermion and scalar loops that reduce the β-coefficients. The
+    crucial result: with MSSM coefficients, the three couplings
+    converge precisely at M_GUT ≈ 2 × 10¹⁶ GeV.
+
+    Reference: Dimopoulos, Raby & Wilczek (1981) -/
+def betaCoeff_MSSM : BetaCoefficients where
+  b1 := -33/5   -- U(1)_Y (GUT normalized)
+  b2 := -1      -- SU(2)_L (no longer AF!)
+  b3 := 3       -- SU(3)_C (still AF, but weaker)
+
+/-!
+### Running coupling constants
+
+The one-loop solution of the RG equation is:
+
+    1/αᵢ(μ) = 1/αᵢ(μ₀) + bᵢ/(2π) · ln(μ/μ₀)
+
+Starting from the measured values at μ₀ = M_Z ≈ 91.2 GeV:
+    α₁⁻¹(M_Z) ≈ 59.0  (GUT normalized)
+    α₂⁻¹(M_Z) ≈ 29.6
+    α₃⁻¹(M_Z) ≈ 8.5
+-/
+
+/-- The one-loop running coupling at energy scale μ, given initial value at μ₀.
+
+    1/α(μ) = 1/α(μ₀) + b/(2π) · ln(μ/μ₀)
+
+    This is the exact solution of d(1/α)/d(ln μ) = -b/(2π). -/
+def runningCouplingInverse (α_inv_0 : ℝ) (b : ℝ) (μ μ₀ : ℝ) : ℝ :=
+  α_inv_0 + b / (2 * Real.pi) * Real.log (μ / μ₀)
+
+/-- Measured values of the inverse coupling constants at M_Z ≈ 91.2 GeV.
+
+    These are experimental inputs from precision electroweak measurements.
+    The U(1) coupling uses the GUT normalization α₁ = (5/3)α'.
+
+    Reference: PDG 2024, Table 1.1 -/
+structure MeasuredCouplings where
+  α1_inv : ℝ  -- 1/α₁(M_Z) ≈ 59.0 (GUT normalized)
+  α2_inv : ℝ  -- 1/α₂(M_Z) ≈ 29.6
+  α3_inv : ℝ  -- 1/α₃(M_Z) ≈ 8.5
+  M_Z    : ℝ  -- Z boson mass ≈ 91.19 GeV
+
+/-- Approximate measured couplings at the Z mass. -/
+def measuredCouplings : MeasuredCouplings where
+  α1_inv := 59.0
+  α2_inv := 29.6
+  α3_inv := 8.5
+  M_Z    := 91.19
+
+/-- The grand unification condition: all three couplings meet at one scale.
+
+    At the GUT scale M_GUT:
+      α₁(M_GUT) = α₂(M_GUT) = α₃(M_GUT) = α_GUT
+
+    This gives two equations (α₁ = α₂ and α₂ = α₃) in two unknowns
+    (M_GUT and α_GUT), which is generically solvable. The fact that the
+    solution is approximately consistent (near-convergence in SM, exact
+    in MSSM) is the strongest quantitative evidence for grand unification.
+
+    Reference: Georgi, Quinn & Weinberg (1974) -/
+def unification_condition (betas : BetaCoefficients) (mc : MeasuredCouplings) (M_GUT : ℝ) : Prop :=
+  let α1_inv_GUT := runningCouplingInverse mc.α1_inv betas.b1 M_GUT mc.M_Z
+  let α2_inv_GUT := runningCouplingInverse mc.α2_inv betas.b2 M_GUT mc.M_Z
+  let α3_inv_GUT := runningCouplingInverse mc.α3_inv betas.b3 M_GUT mc.M_Z
+  α1_inv_GUT = α2_inv_GUT ∧ α2_inv_GUT = α3_inv_GUT
+
+/-- The running Weinberg angle as a function of energy scale.
+
+    sin²θ_W(μ) = α₁(μ) / (α₁(μ) + α₂(μ))
+               = (1/α₂(μ)) / (1/α₁(μ) + 1/α₂(μ))... actually
+    sin²θ_W(μ) = (3/8) · α₁(μ) / α₂(μ)   (with GUT normalization)
+
+    At the GUT scale: α₁ = α₂, so sin²θ_W = 3/8.
+    At M_Z: sin²θ_W ≈ 0.231 (measured). -/
+def weinbergAngle_running (α1_inv α2_inv : ℝ) : ℝ :=
+  (3 / 8) * (α2_inv / α1_inv)
+
+/-- At the GUT scale (where α₁ = α₂), the Weinberg angle is exactly 3/8. -/
+theorem weinbergAngle_at_GUT (α_inv : ℝ) (hα : α_inv > 0) :
+    weinbergAngle_running α_inv α_inv = 3 / 8 := by
+  unfold weinbergAngle_running
+  rw [div_self (ne_of_gt hα)]
+  ring
+
+/-!
+### The unification scale
+
+Solving the unification condition for the SM β-coefficients gives
+M_GUT ∼ 10¹⁵ GeV (SM, approximate convergence) or
+M_GUT ∼ 2 × 10¹⁶ GeV (MSSM, precise convergence).
+-/
+
+/-- The GUT scale is approximately 10¹⁵⁻¹⁶ GeV.
+
+    The exact value depends on:
+    - SM vs MSSM β-coefficients
+    - Two-loop corrections
+    - Threshold corrections at M_GUT (heavy particles integrated out)
+    - Threshold corrections at M_SUSY (if SUSY exists)
+
+    In the MSSM: M_GUT ≈ 2 × 10¹⁶ GeV, α_GUT⁻¹ ≈ 24.3. -/
+def gutScale_estimate : ℝ := 2e16  -- GeV, MSSM value
+
+/-- The proton lifetime prediction from coupling unification.
+
+    τ_p ∝ M_GUT⁴ / (α_GUT² · m_p⁵)
+
+    For MSSM SU(5): τ_p ∼ 10³⁴⁻³⁵ years
+    For minimal SM SU(5): τ_p ∼ 10³⁰⁻³¹ years (ruled out by Super-K!)
+
+    Current experimental bound (Super-Kamiokande, 2024):
+    τ_p > 2.4 × 10³⁴ years (for p → e⁺π⁰)
+
+    Reference: PDG 2024, Proton Decay review -/
+def protonLifetime_from_gut (M_GUT α_GUT m_p : ℝ) : ℝ :=
+  M_GUT ^ 4 / (α_GUT ^ 2 * m_p ^ 5)
+
+#check betaCoeff_SM
+#check betaCoeff_MSSM
+#check runningCouplingInverse
+#check unification_condition
+#check weinbergAngle_at_GUT
+
+end PhysProof
