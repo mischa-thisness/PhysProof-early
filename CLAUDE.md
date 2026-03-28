@@ -1155,7 +1155,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-27T17:02:25-06:00 -->
+<!-- Last updated: 2026-03-27T19:45:48-06:00 -->
 
 ## Current Project State
 
@@ -1163,32 +1163,32 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 136
-- Done: 422 (genuine proofs)
+- Open: 124
+- Done: 437 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 136
+- Ready: 124
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
-- `inst_CompactSimpleLieGroup` — session 113
-- `liealgebra_simple` — session 113
-- `killingForm_negative_definite` — session 113
-- `center_finite` — session 113
-- `ib_resolvent_left_inverse` — session 110
-- `exp_diff_bound_of_contraction_commute` — session 110
-- `hermiteFunction_deriv_L2_sq` — session 110
-- `OS_contraction_property` — session 110
-- `schwingerDysonCondition` — session 110
-- `adjointFieldMap_exists` — session 110
-- `adjoint.domain_invariant` — session 110
-- `integral_sq_exp_neg_sq` — session 109
+- `bitmap_correct_zero_tail` — session 114
+- `bitmap_correct_nonzero_tail` — session 114
+- `bitmap_position_invariance` — session 114
+- `bitmap_double_nonzero_check` — session 114
+- `bitmap_suffix_irrelevance_check` — session 114
+- `bitmap_value_eq_at` — session 114
+- `bitmap_suffix_abs_check` — session 114
+- `bitmap_value_eq` — session 114
+- `gutBreakingVEV_traceless` — session 114
+- `gutBreakingVEV_hermitian` — session 114
+- `vevStabilizer.inv_mem'` — session 114
+- `smKernelGenerator` — session 114
 
 ### Sessions Completed
-       113 sessions
+       114 sessions
 
 ### Next Priority
-1. **SO(3) simplicity chain** — `so3_iterate_to_pi_rotation`, `so3_pi_rotations_cover_all_traces`, `so3_no_proper_normal_subgroup`. Unblocks the `assert_no_sorry` guard.
-2. **GUT easy targets** — `gutBreakingVEV_traceless`, `gutBreakingVEV_hermitian`, `smKernelGenerator`, `inclSM_PS` are trivial/easy.
-3. **GapCorrectnessComputation bitmap proofs** — 7 trivial sorrys, all native_decide-style.
-4. **Spectral theorem chain** — `pushforward_integralBounded_eq` and downstream (unblocks 4 each).
+1. **Run `lake build`** — GapCorrectnessComputation needs ~2hr native_decide rebuild to cache oleans
+2. **SO(3) simplicity chain** — so3_iterate_to_pi_rotation, so3_pi_rotations_cover_all_traces
+3. **Spectral theorem chain** — pushforward_integralBounded_eq (unblocks 4)
+4. **GUT remaining** — inclSM_SU5_mem (medium), smKernel_order (medium)

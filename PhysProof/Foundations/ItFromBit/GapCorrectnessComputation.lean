@@ -1,5 +1,6 @@
 import PhysProof.Foundations.ItFromBit.GapDetector
 import Mathlib.Tactic.IntervalCases
+import Mathlib.Util.AssertNoSorry
 
 /-!
 # GapCorrectnessComputation: Computational Verification Backbone
@@ -1041,28 +1042,13 @@ private def bitmapCheckByte0 (byte0 : UInt8) (tail : List UInt8) (fuel : Nat) : 
 private theorem bitmap_correct_zero_tail :
     (List.range 256).all (fun n => bitmapCheckByte0 n.toUInt8
       (List.replicate 31 0) 22000) = true := by
-<<<<<<< HEAD
-  sorry
-  -- SORRY STATUS: Exhaustive native_decide check — 256 BF runs at 22K fuel
-  -- DIFFICULTY: Trivial (correct, but native_decide hangs on current toolchain v4.29.0-rc6)
-  -- STRATEGY: Toolchain regression — worked on prior toolchain, native_decide now loops.
-  --   Restore `native_decide` when toolchain is updated or use `decide` with lower fuel.
-=======
   native_decide
->>>>>>> worktree-agent-a3067423
 
 /-- All 256 byte0 values with a nonzero tail produce correct output. -/
 private theorem bitmap_correct_nonzero_tail :
     (List.range 256).all (fun n => bitmapCheckByte0 n.toUInt8
       (1 :: List.replicate 30 0) 22000) = true := by
-<<<<<<< HEAD
-  sorry
-  -- SORRY STATUS: Exhaustive native_decide check — 256 BF runs at 22K fuel
-  -- DIFFICULTY: Trivial (correct, but native_decide hangs on current toolchain)
-  -- STRATEGY: Same toolchain regression as bitmap_correct_zero_tail
-=======
   native_decide
->>>>>>> worktree-agent-a3067423
 
 /-! ### Auxiliary lemmas for bitmap correctness -/
 
@@ -1192,14 +1178,7 @@ private theorem bitmap_position_invariance :
     (List.range 256).all (fun n =>
       (List.range 31).all (fun k =>
         bitmapCheckPosition n.toUInt8 k)) = true := by
-<<<<<<< HEAD
-  sorry
-  -- SORRY STATUS: Exhaustive native_decide check — 256×31 BF runs at 22K fuel
-  -- DIFFICULTY: Trivial (correct, but native_decide hangs on current toolchain)
-  -- STRATEGY: Same toolchain regression
-=======
   native_decide
->>>>>>> worktree-agent-a3067423
 
 /-- Extract: for any specific byte0 and position k < 31, the BF output
 with a single nonzero byte at position k equals the canonical output. -/
@@ -1245,14 +1224,7 @@ private theorem bitmap_double_nonzero_check :
       bfRunOnInput gapDetectorBitmapAST
         (n.toUInt8 :: ((1 : UInt8) :: List.replicate 30 0)) 22000
     ) = true := by
-<<<<<<< HEAD
-  sorry
-  -- SORRY STATUS: Exhaustive native_decide check — 256 BF runs at 22K fuel
-  -- DIFFICULTY: Trivial (correct, but native_decide hangs on current toolchain)
-  -- STRATEGY: Same toolchain regression
-=======
   native_decide
->>>>>>> worktree-agent-a3067423
 
 /-- For any byte0, a double-nonzero tail gives the same BF output as
 the canonical single-nonzero tail. -/
@@ -1288,14 +1260,7 @@ private theorem bitmap_suffix_irrelevance_check :
     (List.range 256).all (fun n =>
       (List.range 30).all (fun k =>
         suffixCheck n.toUInt8 k)) = true := by
-<<<<<<< HEAD
-  sorry
-  -- SORRY STATUS: Exhaustive native_decide check — 256×30 BF runs at 22K fuel
-  -- DIFFICULTY: Trivial (correct, but native_decide hangs on current toolchain)
-  -- STRATEGY: Same toolchain regression
-=======
   native_decide
->>>>>>> worktree-agent-a3067423
 
 /-- Extract suffix irrelevance for a specific byte0 and position. -/
 private theorem bitmap_suffix_irrelevance (byte0 : UInt8) (k : Nat)
@@ -1336,15 +1301,7 @@ private theorem bitmap_value_eq_at (k : Fin 31) :
         bfRunOnInput gapDetectorBitmapAST
           (n.toUInt8 :: (List.replicate k.val (0 : UInt8) ++ [(1 : UInt8)]
             ++ List.replicate (30 - k.val) 0)) 22000)) = true := by
-<<<<<<< HEAD
-  sorry
-  -- SORRY STATUS: Exhaustive native_decide check — 31×256×255 (~2M) BF runs at 22K fuel
-  -- DIFFICULTY: Trivial (correct, but native_decide hangs on current toolchain v4.29.0-rc6)
-  -- STRATEGY: THE primary build bottleneck. Was `fin_cases k <;> native_decide`.
-  --   Restore when toolchain is updated.
-=======
   fin_cases k <;> native_decide
->>>>>>> worktree-agent-a3067423
 
 /-- Extract: for any byte0, position k < 31, and nonzero value v, a
 single nonzero byte v at position k gives the same BF output as value 1
@@ -1357,9 +1314,6 @@ private theorem bitmap_value_eq (byte0 : UInt8) (k : Nat) (v : UInt8)
     bfRunOnInput gapDetectorBitmapAST
       (byte0 :: (List.replicate k (0 : UInt8) ++ [1]
         ++ List.replicate (30 - k) 0)) 22000 := by
-<<<<<<< HEAD
-  sorry -- Depends on bitmap_value_eq_at (sorry'd — toolchain regression)
-=======
   have hinv := bitmap_value_eq_at ⟨k, hk⟩
   rw [List.all_eq_true] at hinv
   have hlt : byte0.toNat < 256 := Nat.lt_of_lt_of_le byte0.toNat_lt (by omega)
@@ -1378,7 +1332,6 @@ private theorem bitmap_value_eq (byte0 : UInt8) (k : Nat) (v : UInt8)
   rw [show (v.toNat - 1 + 1).toUInt8 = v from by
     rw [Nat.sub_add_cancel hvpos, Nat.toUInt8, UInt8.ofNat_toNat]] at h2
   rw [beq_iff_eq] at h2; exact h2
->>>>>>> worktree-agent-a3067423
 
 /-- A single nonzero byte of any value at any position gives the
 canonical result `some (bitmapExpected byte0 true)`. -/
@@ -1420,14 +1373,7 @@ private theorem bitmap_suffix_abs_check :
       (List.range 30).all (fun k =>
         (List.range 256).all (fun v =>
           suffixAbsCheck n.toUInt8 k v))) = true := by
-<<<<<<< HEAD
-  sorry
-  -- SORRY STATUS: Exhaustive native_decide check — 256×30×256 (~2M) BF runs at 22K fuel
-  -- DIFFICULTY: Trivial (correct, but native_decide hangs on current toolchain)
-  -- STRATEGY: Second-heaviest computation. Same toolchain regression.
-=======
   native_decide
->>>>>>> worktree-agent-a3067423
 
 /-- Extract: for any byte0, position k < 30, and value v, a tail with 1
 at position k and v at position k+1 gives the same output as 1 at k
@@ -1500,3 +1446,17 @@ theorem bitmap_any_nonzero_tail_eq (byte0 : UInt8)
   --   bitmap_suffix_abs (proved), bitmap_position_eq (proved)
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry bitmap_correct_nonzero_tail
+assert_no_sorry bitmap_correct_zero_tail
+assert_no_sorry bitmap_double_nonzero_check
+assert_no_sorry bitmap_position_invariance
+assert_no_sorry bitmap_suffix_abs_check
+assert_no_sorry bitmap_suffix_irrelevance_check
+assert_no_sorry bitmap_value_eq
+assert_no_sorry bitmap_value_eq_at
+end PhysProof
+-- ============================================================

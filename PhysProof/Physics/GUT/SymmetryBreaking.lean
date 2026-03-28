@@ -75,6 +75,7 @@ import PhysProof.Physics.GUT.StandardModelGroup
 import PhysProof.Physics.GUT.GeorgiGlashow
 import PhysProof.Algebra.LieGroup.Representations
 import PhysProof.Linter
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -361,3 +362,11 @@ theorem hierarchy_ratio : (16 : ℕ) - 2 = 14 := by norm_num
 #check massive_boson_count
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry gutBreakingVEV_hermitian
+assert_no_sorry gutBreakingVEV_traceless
+end PhysProof
+-- ============================================================

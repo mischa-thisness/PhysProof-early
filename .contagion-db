@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-27T17:02:25.220576",
+  "generated": "2026-03-27T19:45:48.189116",
   "stats": {
-    "sorry_definitions": 34,
-    "total_downstream_poisoned": 63,
+    "sorry_definitions": 30,
+    "total_downstream_poisoned": 54,
     "critical": 3,
-    "high": 1,
-    "medium": 18,
+    "high": 0,
+    "medium": 15,
     "low": 12
   },
   "chains": [
@@ -73,38 +73,6 @@
       ]
     },
     {
-      "name": "inclSM",
-      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 152,
-      "kind": "def",
-      "direct_users": 6,
-      "downstream_poisoned": 6,
-      "severity": "high",
-      "direct_user_names": [
-        "inclSM_kernel_isZ6",
-        "inclSM_quotient_injective",
-        "protonLifetime_scaling",
-        "baez_huerta_commutative",
-        "grand_unified_proof_su5",
-        "grand_unified_proof_spin10"
-      ]
-    },
-    {
-      "name": "inclSM_PS",
-      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 130,
-      "kind": "def",
-      "direct_users": 4,
-      "downstream_poisoned": 4,
-      "severity": "medium",
-      "direct_user_names": [
-        "inclSM_PS_kernel_isZ3",
-        "patiSalam_new_bosons",
-        "baez_huerta_commutative",
-        "grand_unified_proof_spin10"
-      ]
-    },
-    {
       "name": "freeScalarField",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
       "line": 676,
@@ -143,19 +111,6 @@
       "direct_user_names": [
         "bounded_spectral_theorem",
         "for"
-      ]
-    },
-    {
-      "name": "vevStabilizer",
-      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 181,
-      "kind": "def",
-      "direct_users": 2,
-      "downstream_poisoned": 2,
-      "severity": "medium",
-      "direct_user_names": [
-        "stabilizer_is_standard_model",
-        "grand_unified_proof_su5"
       ]
     },
     {
@@ -209,25 +164,13 @@
     {
       "name": "fiveBarRep",
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 223,
+      "line": 236,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
       "severity": "medium",
       "direct_user_names": [
         "protonLifetime_scaling"
-      ]
-    },
-    {
-      "name": "smKernelGenerator",
-      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
-      "line": 133,
-      "kind": "def",
-      "direct_users": 1,
-      "downstream_poisoned": 1,
-      "severity": "medium",
-      "direct_user_names": [
-        "SMKernel"
       ]
     },
     {
