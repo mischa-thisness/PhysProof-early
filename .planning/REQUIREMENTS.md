@@ -38,11 +38,11 @@
 
 ### Data Explorer (Drill-Down)
 
-- [ ] **EXP-01**: Dataset browser -- click any dataset (PDG, Bell, Lattice QCD, etc.) to see all measurements
-- [ ] **EXP-02**: Each measurement links to its Lean proof module and shows formal status
-- [ ] **EXP-03**: Cross-reference panel showing which theorems a measurement validates
-- [ ] **EXP-04**: Live API refresh button per dataset with visual loading/success/error states
-- [ ] **EXP-05**: Toggle between narrative mode and explorer mode
+- [x] **EXP-01**: Dataset browser -- click any dataset (PDG, Bell, Lattice QCD, etc.) to see all measurements
+- [x] **EXP-02**: Each measurement links to its Lean proof module and shows formal status
+- [x] **EXP-03**: Cross-reference panel showing which theorems a measurement validates
+- [x] **EXP-04**: Live API refresh button per dataset with visual loading/success/error states
+- [x] **EXP-05**: Toggle between narrative mode and explorer mode
 
 ### Live Computation
 
@@ -140,11 +140,11 @@
 | VIZ-01 | Phase 7 | Complete |
 | VIZ-02 | Phase 7 | Complete |
 | VIZ-03 | Phase 7 | Complete |
-| EXP-01 | Phase 8 | Pending |
-| EXP-02 | Phase 8 | Pending |
-| EXP-03 | Phase 8 | Pending |
-| EXP-04 | Phase 8 | Pending |
-| EXP-05 | Phase 8 | Pending |
+| EXP-01 | Phase 8 | Complete |
+| EXP-02 | Phase 8 | Complete |
+| EXP-03 | Phase 8 | Complete |
+| EXP-04 | Phase 8 | Complete |
+| EXP-05 | Phase 8 | Complete |
 | LIVE-01 | Phase 9 | Pending |
 | LIVE-02 | Phase 9 | Pending |
 | LIVE-03 | Phase 9 | Pending |

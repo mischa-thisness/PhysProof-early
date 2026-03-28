@@ -142,7 +142,7 @@ Plans:
   5. Each dataset has a refresh button that triggers a live API fetch with visual loading/success/error feedback
 **Plans:** 1 plan
 Plans:
-- [ ] 08-01-PLAN.md -- Mode toggle, explorer layout with collapsible datasets, cross-reference panel, Lean proof links (EXP-01, EXP-02, EXP-03, EXP-04, EXP-05)
+- [x] 08-01-PLAN.md -- Mode toggle, explorer layout with collapsible datasets, cross-reference panel, Lean proof links (EXP-01, EXP-02, EXP-03, EXP-04, EXP-05)
 **UI hint**: yes
 
 ### Phase 9: Live Computation
