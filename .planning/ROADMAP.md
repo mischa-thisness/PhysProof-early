@@ -155,7 +155,7 @@ Plans:
   3. A timestamp shows when data was last fetched and from which source (PDG, CODATA, or bundled fallback)
 **Plans:** 1 plan
 Plans:
-- [ ] 09-01-PLAN.md -- Formal bounds definition, client-side validation logic, live validation panel with pass/fail indicators and provenance timestamps (LIVE-01, LIVE-02, LIVE-03)
+- [x] 09-01-PLAN.md -- Formal bounds definition, client-side validation logic, live validation panel with pass/fail indicators and provenance timestamps (LIVE-01, LIVE-02, LIVE-03)
 **UI hint**: yes
 
 ### Phase 10: Contradiction Detector

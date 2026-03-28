@@ -46,9 +46,9 @@
 
 ### Live Computation
 
-- [ ] **LIVE-01**: Fetch latest PDG values and compute whether they fall within Lean-proved bounds in real time
-- [ ] **LIVE-02**: Visual comparison: formal bound (from Lean) vs live measurement (from API) with pass/fail indicator
-- [ ] **LIVE-03**: Timestamp showing when data was last fetched and from which source
+- [x] **LIVE-01**: Fetch latest PDG values and compute whether they fall within Lean-proved bounds in real time
+- [x] **LIVE-02**: Visual comparison: formal bound (from Lean) vs live measurement (from API) with pass/fail indicator
+- [x] **LIVE-03**: Timestamp showing when data was last fetched and from which source
 
 ### Contradiction Detector
 
@@ -145,9 +145,9 @@
 | EXP-03 | Phase 8 | Complete |
 | EXP-04 | Phase 8 | Complete |
 | EXP-05 | Phase 8 | Complete |
-| LIVE-01 | Phase 9 | Pending |
-| LIVE-02 | Phase 9 | Pending |
-| LIVE-03 | Phase 9 | Pending |
+| LIVE-01 | Phase 9 | Complete |
+| LIVE-02 | Phase 9 | Complete |
+| LIVE-03 | Phase 9 | Complete |
 | CTR-01 | Phase 10 | Pending |
 | CTR-02 | Phase 10 | Pending |
 | CTR-03 | Phase 10 | Pending |
