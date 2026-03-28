@@ -6698,7 +6698,7 @@ function renderProofProgress(sorryDb) {
       + '<span class="narrative-verdict-text">' + esc(stageContent.verdictText || '') + '</span>'
       + '<span class="narrative-verdict-detail">' + esc(c.whatRemains) + '</span>'
       + '</div>'
-      + '<button class="contradiction-trigger" onclick="launchContradiction(\'' + c.id + '\')">'
+      + '<button class="contradiction-trigger" onclick="launchContradiction(&quot;' + c.id + '&quot;)">'
       + 'What if this violated the bound?'
       + '</button>'
       + '</div>';
