@@ -140,7 +140,9 @@ Plans:
   3. Clicking a dataset shows all measurements, each linking to its Lean proof module with formal status (proved/sorry)
   4. A cross-reference panel shows which theorems a selected measurement validates
   5. Each dataset has a refresh button that triggers a live API fetch with visual loading/success/error feedback
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 08-01-PLAN.md -- Mode toggle, explorer layout with collapsible datasets, cross-reference panel, Lean proof links (EXP-01, EXP-02, EXP-03, EXP-04, EXP-05)
 **UI hint**: yes
 
 ### Phase 9: Live Computation
@@ -217,7 +219,7 @@ Note: Phase 5 (Data Pipeline) can execute in parallel with Phases 1-4 (Lean work
 | 5. Data Pipeline | 0/0 | Not started | - |
 | 6. Narrative Journey | 1/2 | In Progress|  |
 | 7. Core Scientific Visualizations | 0/2 | Planning complete | - |
-| 8. Data Explorer | 0/0 | Not started | - |
+| 8. Data Explorer | 0/1 | Planning complete | - |
 | 9. Live Computation | 0/0 | Not started | - |
 | 10. Contradiction Detector | 0/0 | Not started | - |
 | 11. Historical Timeline | 0/0 | Not started | - |
