@@ -23,7 +23,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 7: Core Scientific Visualizations** - D3.js theorem dependency graphs, animated proof-to-data flow, uncertainty error bars
 - [ ] **Phase 8: Data Explorer** - Drill-down dataset browser with Lean proof links, cross-references, and mode toggle
 - [ ] **Phase 9: Live Computation** - Real-time PDG value fetching with Lean-proved bound comparison and pass/fail indicators
-- [ ] **Phase 10: Contradiction Detector** - "What if this violated the bound?" cascading failure visualization with D3.js ripple
+- [x] **Phase 10: Contradiction Detector** - "What if this violated the bound?" cascading failure visualization with D3.js ripple (completed 2026-03-28)
 - [ ] **Phase 11: Historical Timeline** - When theorems were proved vs when experiments confirmed them, with PhysProof overlay
 - [ ] **Phase 12: Mass Gap Pipeline Visualization** - Interactive 7-step lattice QCD to continuum flow with drill-down steps
 - [ ] **Phase 13: Accessibility & Polish** - Semantic HTML, ARIA roles, keyboard navigation, reduced motion, responsive layout
@@ -167,9 +167,9 @@ Plans:
   2. A D3.js dependency graph shows theorems lighting up in BFS order with 100-200ms delay between hops
   3. After the cascade completes, a human-impact summary appears ("the mass of your body depends on this gap existing")
   4. Users can interactively adjust a measurement value with a slider and see the cascade update in response
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 Plans:
-- [ ] 10-01-PLAN.md -- Contradiction detector engine, D3 BFS cascade visualization, interactive slider, human-impact summaries, smoke test (CTR-01, CTR-02, CTR-03, CTR-04)
+- [x] 10-01-PLAN.md -- Contradiction detector engine, D3 BFS cascade visualization, interactive slider, human-impact summaries, smoke test (CTR-01, CTR-02, CTR-03, CTR-04)
 **UI hint**: yes
 
 ### Phase 11: Historical Timeline
@@ -225,7 +225,7 @@ Note: Phase 5 (Data Pipeline) can execute in parallel with Phases 1-4 (Lean work
 | 7. Core Scientific Visualizations | 0/2 | Planning complete | - |
 | 8. Data Explorer | 0/1 | Planning complete | - |
 | 9. Live Computation | 0/1 | Planning complete | - |
-| 10. Contradiction Detector | 0/1 | Planning complete | - |
+| 10. Contradiction Detector | 1/1 | Complete   | 2026-03-28 |
 | 11. Historical Timeline | 0/0 | Not started | - |
 | 12. Mass Gap Pipeline Visualization | 0/0 | Not started | - |
 | 13. Accessibility & Polish | 0/0 | Not started | - |

@@ -52,10 +52,10 @@
 
 ### Contradiction Detector
 
-- [ ] **CTR-01**: "What if this measurement violated the bound?" -- show cascading theorem failures
-- [ ] **CTR-02**: D3.js dependency graph visualization with progressive BFS ripple animation (100-200ms per hop)
-- [ ] **CTR-03**: Human-impact summary at end of cascade ("the mass of your body depends on this gap existing")
-- [ ] **CTR-04**: Interactive -- user can hypothetically adjust a measurement value and see what breaks
+- [x] **CTR-01**: "What if this measurement violated the bound?" -- show cascading theorem failures
+- [x] **CTR-02**: D3.js dependency graph visualization with progressive BFS ripple animation (100-200ms per hop)
+- [x] **CTR-03**: Human-impact summary at end of cascade ("the mass of your body depends on this gap existing")
+- [x] **CTR-04**: Interactive -- user can hypothetically adjust a measurement value and see what breaks
 
 ### Historical Timeline
 
@@ -148,10 +148,10 @@
 | LIVE-01 | Phase 9 | Complete |
 | LIVE-02 | Phase 9 | Complete |
 | LIVE-03 | Phase 9 | Complete |
-| CTR-01 | Phase 10 | Pending |
-| CTR-02 | Phase 10 | Pending |
-| CTR-03 | Phase 10 | Pending |
-| CTR-04 | Phase 10 | Pending |
+| CTR-01 | Phase 10 | Complete |
+| CTR-02 | Phase 10 | Complete |
+| CTR-03 | Phase 10 | Complete |
+| CTR-04 | Phase 10 | Complete |
 | TIME-01 | Phase 11 | Pending |
 | TIME-02 | Phase 11 | Pending |
 | TIME-03 | Phase 11 | Pending |
