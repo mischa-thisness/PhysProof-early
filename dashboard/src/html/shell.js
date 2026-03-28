@@ -6733,7 +6733,7 @@ function renderMassGapPipeline(sorryDb) {
     if (sorryDb && sorryDb.entries) {
       var modulePrefix = step.leanModule;
       sorryDb.entries.forEach(function(entry) {
-        var entryModule = (entry.file || '').replace(/\//g, '.').replace(/\.lean$/, '');
+        var entryModule = (entry.file || '').split('/').join('.').replace(/\.lean$/, '');
         if (entryModule === modulePrefix || entryModule.indexOf(modulePrefix + '.') === 0) {
           if (entry.status === 'open' || entry.status === 'stuck') sorryOpen++;
           else if (entry.status === 'done') sorryDone++;
