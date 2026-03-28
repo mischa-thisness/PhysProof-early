@@ -8,7 +8,7 @@ blockedBy: tight_binding, bloch_theory, bf_bridge
 milestone: true
 desc: HasBandGap := HasMassGap -- the definitional equality that unifies QCD and condensed matter
 relevance: MILESTONE: Band gap IS mass gap. Same predicate, different Hamiltonian. Connects transistors to Yang-Mills.
-diffRationale: ssh_has_band_gap PROVED (existential gap, N>=2). silicon_has_band_gap proved. band_gap_it_from_bit proved. File is sorry-free!
+diffRationale: ssh_has_band_gap PROVED (existential gap, N>=2). silicon_has_band_gap proved. band_gap_it_from_bit proved. 1 open sorry remains (band_gap_it_from_bit_bridge — spectral measure support).
 ref: Ashcroft & Mermin Ch. 28; Su-Schrieffer-Heeger PRL 42 (1979)
 url: https://en.wikipedia.org/wiki/Band_gap
 links:

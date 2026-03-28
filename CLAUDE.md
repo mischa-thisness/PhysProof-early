@@ -1155,7 +1155,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-27T19:45:48-06:00 -->
+<!-- Last updated: 2026-03-28T14:47:42-06:00 -->
 
 ## Current Project State
 
@@ -1185,10 +1185,10 @@ Build completed successfully.
 - `smKernelGenerator` — session 114
 
 ### Sessions Completed
-       114 sessions
+       115 sessions
 
 ### Next Priority
-1. **Run `lake build`** — GapCorrectnessComputation needs ~2hr native_decide rebuild to cache oleans
-2. **SO(3) simplicity chain** — so3_iterate_to_pi_rotation, so3_pi_rotations_cover_all_traces
-3. **Spectral theorem chain** — pushforward_integralBounded_eq (unblocks 4)
-4. **GUT remaining** — inclSM_SU5_mem (medium), smKernel_order (medium)
+1. Fix the `bitmap_value_eq_at` `fin_cases` synthesis error (pre-existing, likely needs `DecidableEq (Fin 31)` or a Mathlib API change)
+2. Further optimize GapCorrectnessComputation — the bitmap `native_decide` section still takes ~20 min (256x30x256 BF runs); could be replaced with structural proofs
+3. Attempt the easy HarmonicOscillator sorry (line 1752, `hermiteFunction_deriv_L2_sq` successor case)
+4. SO(3) simplicity chain targets

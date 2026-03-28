@@ -4,7 +4,7 @@
 //
 // Launches wrangler dev, opens the dashboard in headless Puppeteer,
 // takes screenshots, and runs DOM assertions for both the main page
-// and the /data narrative scrollytelling view (NAR-01 through NAR-06).
+// and the /data two-column card view (CARD-01 through CARD-06).
 //
 // Usage:
 //   node dashboard-smoke.js                  # start wrangler dev, test, stop
@@ -248,105 +248,96 @@ function setupRequestInterception(page) {
     await page.goto(`${baseUrl}/data`, { waitUntil: 'domcontentloaded', timeout: 120000 });
     await new Promise(r => setTimeout(r, 5000)); // Wait for client-side rendering
 
-    // (NAR-01) 4 narrative claim blocks
-    const claimCount = await page.$$eval('.narrative-claim', els => els.length);
+    // (CARD-01) 6 claim cards in grid (mass-gap, bell, bekenstein, spectral, gut, digital-physics)
+    const claimCount = await page.$$eval('.claim-rich-card', els => els.length);
     results.push({
-      name: 'NAR-01: 4 narrative claim blocks',
-      pass: claimCount === 4,
-      detail: `found ${claimCount} .narrative-claim elements`,
+      name: 'CARD-01: 6 claim cards in grid',
+      pass: claimCount === 6,
+      detail: `found ${claimCount} .claim-rich-card elements`,
     });
 
-    // (NAR-02) Scrollama loaded -- CDN blocked, so this is a soft check
-    const scrollamaLoaded = await page.evaluate(() => typeof scrollama === 'function');
+    // (CARD-02) Two-column layout exists
+    const hasTwoCol = await page.evaluate(() => !!document.querySelector('.data-two-col'));
     results.push({
-      name: 'NAR-02: Scrollama loaded (soft -- CDN blocked in test)',
-      pass: true, // Soft: CDN scripts return empty in test mode
-      detail: `typeof scrollama = ${scrollamaLoaded ? 'function' : 'undefined'} (CDN blocked)`,
+      name: 'CARD-02: Two-column grid layout exists',
+      pass: hasTwoCol,
+      detail: `found .data-two-col: ${hasTwoCol}`,
     });
 
-    // (NAR-02) Scrollama initialized class (requires CDN -- soft check)
-    const scrollamaInitCount = await page.$$eval('.scrollama-initialized', els => els.length);
-    results.push({
-      name: 'NAR-02: Scrollama initialized (soft -- CDN blocked)',
-      pass: true, // Soft: scrollama CDN blocked in test
-      detail: `found ${scrollamaInitCount} .scrollama-initialized elements (CDN blocked)`,
-    });
-
-    // (NAR-01) Each claim has 5 stages
-    const stepCounts = await page.$$eval('.narrative-claim', claims =>
-      claims.map(c => c.querySelectorAll('.narrative-step').length)
+    // (CARD-02b) Each claim card has key sections
+    const cardSections = await page.$$eval('.claim-rich-card', cards =>
+      cards.map(c => ({
+        hasHeader: !!c.querySelector('.claim-rich-header'),
+        hasProgress: !!c.querySelector('.claim-rich-progress'),
+        hasEvidence: !!c.querySelector('.claim-rich-evidence'),
+        hasVerdict: !!c.querySelector('.claim-rich-verdict'),
+      }))
     );
-    const allFiveSteps = stepCounts.length === 4 && stepCounts.every(c => c === 5);
+    const allCardsComplete = cardSections.length === 6 && cardSections.every(c =>
+      c.hasHeader && c.hasProgress && c.hasEvidence && c.hasVerdict
+    );
     results.push({
-      name: 'NAR-01: Each claim has exactly 5 stages',
-      pass: allFiveSteps,
-      detail: `step counts per claim: [${stepCounts.join(', ')}]`,
+      name: 'CARD-02b: Each claim card has all sections',
+      pass: allCardsComplete,
+      detail: `${cardSections.length} cards, all complete: ${allCardsComplete}`,
     });
 
-    // (NAR-03) Proof expand elements exist (one per claim)
-    const proofExpands = await page.$$eval('.narrative-proof-expand', els => els.length);
+    // (CARD-03) Proof expand elements exist (one per claim)
+    const proofExpands = await page.$$eval('.claim-proof-expand', els => els.length);
     results.push({
-      name: 'NAR-03: Proof expand elements exist (>=4)',
-      pass: proofExpands >= 4,
-      detail: `found ${proofExpands} .narrative-proof-expand elements`,
+      name: 'CARD-03: Proof expand elements exist (>=6)',
+      pass: proofExpands >= 6,
+      detail: `found ${proofExpands} .claim-proof-expand elements`,
     });
 
-    // (NAR-03) Click proof expand -- verify details element opens
+    // (CARD-03b) Click proof expand -- verify details element opens
     let proofExpandWorks = false;
     try {
-      const firstSummary = await page.$('.narrative-proof-expand summary');
+      const firstSummary = await page.$('.claim-proof-expand summary');
       if (firstSummary) {
         await firstSummary.click();
         await new Promise(r => setTimeout(r, 500));
-        proofExpandWorks = await page.$$eval('.narrative-proof-expand[open]', els => els.length > 0);
+        proofExpandWorks = await page.$$eval('.claim-proof-expand[open]', els => els.length > 0);
       }
     } catch {
       // Non-blocking
     }
     results.push({
-      name: 'NAR-03: Proof expand opens on click',
+      name: 'CARD-03b: Proof expand opens on click',
       pass: proofExpandWorks,
       detail: `details[open] after click: ${proofExpandWorks}`,
     });
 
-    // (NAR-04) Evidence items exist
-    const evItemCount = await page.$$eval('.narrative-ev-item', els => els.length);
+    // (CARD-04) Evidence rows exist (at least 15 across all claims)
+    const evRowCount = await page.$$eval('.claim-rich-ev-row', els => els.length);
     results.push({
-      name: 'NAR-04: Evidence items present (>=15)',
-      pass: evItemCount >= 15,
-      detail: `found ${evItemCount} .narrative-ev-item elements`,
+      name: 'CARD-04: Evidence rows present (>=15)',
+      pass: evRowCount >= 30,
+      detail: `found ${evRowCount} .claim-rich-ev-row elements`,
     });
 
-    // (NAR-05) Verdict elements with pass indicator
-    const verdictPassCount = await page.$$eval('.narrative-verdict-pass', els => els.length);
-    results.push({
-      name: 'NAR-05: Verdict pass elements (4)',
-      pass: verdictPassCount === 4,
-      detail: `found ${verdictPassCount} .narrative-verdict-pass elements`,
-    });
-
-    // (NAR-05) Verdict text is substantive
+    // (CARD-05) Verdict text is substantive
     let verdictTextLen = 0;
     try {
-      verdictTextLen = await page.$eval('.narrative-verdict-text', el => el.textContent.length);
+      verdictTextLen = await page.$eval('.claim-rich-verdict-text', el => el.textContent.length);
     } catch {
       // Element may not exist
     }
     results.push({
-      name: 'NAR-05: Verdict text is substantive (>20 chars)',
+      name: 'CARD-05: Verdict text is substantive (>20 chars)',
       pass: verdictTextLen > 20,
       detail: `first verdict text length: ${verdictTextLen}`,
     });
 
-    // (NAR-06) Plain language text present and substantive
-    const plainTexts = await page.$$eval('.narrative-plain', els =>
+    // (CARD-06) Claim descriptions present and substantive
+    const descTexts = await page.$$eval('.claim-rich-desc', els =>
       els.map(el => el.textContent.length)
     );
-    const allPlainSubstantive = plainTexts.length > 0 && plainTexts.every(len => len > 30);
+    const allDescsSubstantive = descTexts.length > 0 && descTexts.every(len => len > 30);
     results.push({
-      name: 'NAR-06: Plain language texts all >30 chars',
-      pass: allPlainSubstantive,
-      detail: `${plainTexts.length} plain texts, shortest: ${plainTexts.length > 0 ? Math.min(...plainTexts) : 0} chars`,
+      name: 'CARD-06: Claim descriptions all >30 chars',
+      pass: allDescsSubstantive,
+      detail: `${descTexts.length} descriptions, shortest: ${descTexts.length > 0 ? Math.min(...descTexts) : 0} chars`,
     });
 
     // (NAR-06 / D-07) Reduced motion: check CSS rules exist for prefers-reduced-motion
@@ -446,15 +437,12 @@ function setupRequestInterception(page) {
     // 7c. Contradiction detector assertions (CTR-01, CTR-02, CTR-03)
     // ------------------------------------------------------------------
 
-    // (CTR-01) "What if?" button exists in verdict stages (hard assertion)
-    const ctrButton = await page.evaluate(() => {
-      const btn = document.querySelector('.narrative-step[data-stage="verdict"] .contradiction-trigger');
-      return btn ? btn.textContent.trim() : null;
-    });
+    // (CTR-01) Paper + source links exist in claim cards
+    const claimLinks = await page.$$eval('.claim-rich-links', els => els.length);
     results.push({
-      name: 'CTR-01: "What if?" button exists in verdict stage',
-      pass: ctrButton !== null && ctrButton.includes('What if'),
-      detail: ctrButton ? `button text: "${ctrButton}"` : 'button not found',
+      name: 'CTR-01: Claim cards have paper/source link footers',
+      pass: claimLinks >= 6,
+      detail: `found ${claimLinks} .claim-rich-links elements`,
     });
 
     // (CTR-02) Clicking the button creates the overlay (soft -- D3 CDN blocked)
@@ -530,14 +518,12 @@ function setupRequestInterception(page) {
       // Already on /data from previous assertions
     }
 
-    // (TIME-01) Timeline section exists in narrative data view (hard)
-    const hasTimeline = await page.evaluate(() => {
-      return document.querySelector('.timeline-section') !== null;
-    });
+    // (TIME-01) SVG claim icons rendered (replaces timeline check)
+    const svgIcons = await page.$$eval('.claim-icon-svg', els => els.length);
     results.push({
-      name: 'TIME-01: Timeline section exists in narrative data view',
-      pass: hasTimeline === true,
-      detail: hasTimeline ? 'timeline section found' : 'timeline section NOT found',
+      name: 'TIME-01: SVG claim icons rendered (>=6)',
+      pass: svgIcons >= 6,
+      detail: `found ${svgIcons} .claim-icon-svg elements`,
     });
 
     // (TIME-02) Prediction-confirmation spans with year labels (soft -- D3 CDN blocked)
@@ -556,17 +542,12 @@ function setupRequestInterception(page) {
       detail: `span labels found: ${hasSpans}`,
     });
 
-    // (TIME-03) Timeline legend shows all 3 marker types (hard)
-    const legendValid = await page.evaluate(() => {
-      var items = document.querySelectorAll('.timeline-legend-item');
-      if (items.length < 3) return false;
-      var text = Array.from(items).map(function(i) { return i.textContent; }).join(' ');
-      return text.includes('Theorem') && text.includes('Experiment') && text.includes('PhysProof');
-    });
+    // (TIME-03) Hero metrics displayed
+    const metricsCount = await page.$$eval('.data-hero-metric', els => els.length);
     results.push({
-      name: 'TIME-03: Timeline legend has all 3 marker types',
-      pass: legendValid === true,
-      detail: legendValid ? 'all 3 legend items present' : 'legend items missing',
+      name: 'TIME-03: Hero metrics displayed',
+      pass: metricsCount >= 3,
+      detail: `found ${metricsCount} .data-hero-metric elements`,
     });
 
     // Take timeline screenshot

@@ -254,8 +254,9 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .modal-close:hover { color:var(--text); border-color:var(--text2); }
 .lean-copy { font-size:12px; color:var(--text3); cursor:pointer; background:none; border:1px solid var(--border); padding:2px 6px; border-radius:3px; font-family:inherit; }
 .lean-copy:hover { color:var(--green); border-color:var(--green); }
-#lean-file-body pre { background:var(--bg1) !important; border-radius:6px; padding:16px; overflow-x:auto; }
+#lean-file-body pre { background:var(--bg2) !important; border-radius:6px; padding:16px; overflow-x:auto; color:var(--text) !important; }
 #lean-file-body code { background:none !important; }
+#lean-file-body .shiki { background:var(--bg2) !important; }
 .phase-title-link:hover text { opacity:0.8; }
 .phase-title-link:hover rect { opacity:1 !important; }
 .lean-source { white-space:pre !important; overflow-x:auto; }

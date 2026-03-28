@@ -267,4 +267,5 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 -- (none yet — all declarations in this file still have sorry)
+assert_no_sorry applies
 -- ============================================================

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-27T19:45:48.167065",
+  "generated": "2026-03-28T14:47:42.168215",
   "stats": {
     "total": 124,
     "total_sorry_tokens": 184,
@@ -7948,7 +7948,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1041,
+      "line": 1114,
       "name": "theorem bitmap_correct_zero_tail",
       "kind": "theorem",
       "decl_name": "bitmap_correct_zero_tail",
@@ -7977,7 +7977,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1047,
+      "line": 1120,
       "name": "theorem bitmap_correct_nonzero_tail",
       "kind": "theorem",
       "decl_name": "bitmap_correct_nonzero_tail",
@@ -8006,7 +8006,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1176,
+      "line": 1249,
       "name": "theorem bitmap_position_invariance",
       "kind": "theorem",
       "decl_name": "bitmap_position_invariance",
@@ -8035,7 +8035,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1219,
+      "line": 1292,
       "name": "theorem bitmap_double_nonzero_check",
       "kind": "theorem",
       "decl_name": "bitmap_double_nonzero_check",
@@ -8064,7 +8064,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1258,
+      "line": 1331,
       "name": "theorem bitmap_suffix_irrelevance_check",
       "kind": "theorem",
       "decl_name": "bitmap_suffix_irrelevance_check",
@@ -8093,7 +8093,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1294,
+      "line": 1367,
       "name": "theorem bitmap_value_eq_at",
       "kind": "theorem",
       "decl_name": "bitmap_value_eq_at",
@@ -8122,7 +8122,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1308,
+      "line": 1381,
       "name": "theorem bitmap_value_eq",
       "kind": "theorem",
       "decl_name": "bitmap_value_eq",
@@ -8151,7 +8151,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1370,
+      "line": 1443,
       "name": "theorem bitmap_suffix_abs_check",
       "kind": "theorem",
       "decl_name": "bitmap_suffix_abs_check",
@@ -8180,7 +8180,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1425,
+      "line": 1498,
       "name": "theorem bitmap_any_nonzero_tail_eq",
       "kind": "theorem",
       "decl_name": "bitmap_any_nonzero_tail_eq",
@@ -14738,7 +14738,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 145,
+      "line": 146,
       "name": "theorem gutBreakingVEV_traceless",
       "kind": "theorem",
       "decl_name": "gutBreakingVEV_traceless",
@@ -14776,7 +14776,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 152,
+      "line": 153,
       "name": "theorem gutBreakingVEV_hermitian",
       "kind": "theorem",
       "decl_name": "gutBreakingVEV_hermitian",
@@ -14811,7 +14811,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 186,
+      "line": 187,
       "name": "def vevStabilizer",
       "kind": "def",
       "decl_name": "vevStabilizer",
@@ -14846,7 +14846,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 239,
+      "line": 240,
       "name": "theorem stabilizer_is_standard_model",
       "kind": "theorem",
       "decl_name": "stabilizer_is_standard_model",
@@ -26123,7 +26123,7 @@
       "milestone": true,
       "desc": "HasBandGap := HasMassGap -- the definitional equality that unifies QCD and condensed matter",
       "relevance": "MILESTONE: Band gap IS mass gap. Same predicate, different Hamiltonian. Connects transistors to Yang-Mills.",
-      "diffRationale": "ssh_has_band_gap PROVED (existential gap, N>=2). silicon_has_band_gap proved. band_gap_it_from_bit proved. File is sorry-free!",
+      "diffRationale": "ssh_has_band_gap PROVED (existential gap, N>=2). silicon_has_band_gap proved. band_gap_it_from_bit proved. 1 open sorry remains (band_gap_it_from_bit_bridge \u2014 spectral measure support).",
       "ref": "Ashcroft & Mermin Ch. 28; Su-Schrieffer-Heeger PRL 42 (1979)",
       "url": "https://en.wikipedia.org/wiki/Band_gap",
       "integrity": "100",

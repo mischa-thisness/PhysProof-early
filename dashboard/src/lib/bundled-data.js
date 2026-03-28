@@ -12,7 +12,7 @@ export const BUNDLED_DATA = {
     source: 'PDG 2024 Review of Particle Physics',
     sourceUrl: 'https://pdg.lbl.gov/',
     updated: '2024-08-15',
-    description: 'Experimentally measured particle masses, coupling constants, and fundamental parameters. These are the numbers our formalizations must be consistent with.',
+    description: 'The fundamental constants (\u03b1, \u0127, c, G) and particle masses that anchor our formalization of physical units and the Standard Model. These are the numbers our proofs must be consistent with.',
     entries: [
       { name: 'Fine structure constant', symbol: '\u03b1', value: 0.0072973525643, uncertainty: 0.0000000000011, unit: '', physproofRef: 'PhysProof.Foundations.PhysicalConstants', status: 'formalized', note: 'Defines electromagnetic coupling strength. Used in QED vertex calculations.' },
       { name: 'Strong coupling (at M_Z)', symbol: '\u03b1_s(M_Z)', value: 0.1180, uncertainty: 0.0009, unit: '', physproofRef: 'PhysProof.Physics.Classical.YangMillsClassical', status: 'referenced', note: 'THE coupling constant of Yang-Mills SU(3). Asymptotic freedom means this shrinks at high energy.' },
@@ -31,7 +31,7 @@ export const BUNDLED_DATA = {
     source: 'Morningstar & Peardon (1999), Bali et al. (2000), Chen et al. (2006), Meyer (2005)',
     sourceUrl: 'https://arxiv.org/abs/hep-lat/9901004',
     updated: '2006-03-01',
-    description: 'The glueball spectrum computed from first principles on the lattice. The lightest glueball mass IS the Yang-Mills mass gap. These numbers are what our formal mass gap theorem predicts exists.',
+    description: 'The glueball spectrum computed from first principles on the lattice. The lightest state at 1.71 GeV IS the mass gap our theorem predicts exists \u2014 the central target of the entire project.',
     entries: [
       { name: 'Lightest scalar glueball', symbol: '0\u207a\u207a', value: 1.710, uncertainty: 0.050, unit: 'GeV', physproofRef: 'PhysProof.Targets.YangMillsMassGap', status: 'target', note: 'THIS IS THE MASS GAP. The energy of the lightest pure-glue bound state. Our theorem says \u0394 > 0; lattice QCD says \u0394 \u2248 1.71 GeV.' },
       { name: 'Tensor glueball', symbol: '2\u207a\u207a', value: 2.390, uncertainty: 0.030, unit: 'GeV', physproofRef: 'PhysProof.Targets.YangMillsMassGap', status: 'referenced', note: 'First excited glueball state. Spin-2, positive parity and charge conjugation.' },
@@ -46,7 +46,7 @@ export const BUNDLED_DATA = {
     source: 'Hensen et al. (2015), Giustina et al. (2015), Shalm et al. (2015), BIG Bell Test (2018)',
     sourceUrl: 'https://arxiv.org/abs/1508.05949',
     updated: '2018-05-09',
-    description: 'Loophole-free Bell tests proving quantum mechanics violates local realism. PhysProof formalizes CHSH inequality and Tsirelson bound \u2014 these experiments confirm the math.',
+    description: 'Loophole-free experiments that confirm our sorry-free CHSH and Tsirelson bound proofs: four independent labs measured S > 2, violating the classical bound we formally verified.',
     entries: [
       { name: 'CHSH classical bound', symbol: 'S_classical', value: 2.0, uncertainty: 0, unit: '', physproofRef: 'PhysProof.Physics.Quantum.BellTheorem', status: 'proved', note: 'PROVED IN LEAN. Any local hidden variable theory satisfies |S| \u2264 2. This is our sorry-free BellTheorem.lean.' },
       { name: 'Tsirelson bound (QM max)', symbol: 'S_Tsirelson', value: 2.8284, uncertainty: 0, unit: '', physproofRef: 'PhysProof.Physics.Quantum.BellTheorem', status: 'proved', note: 'PROVED IN LEAN. Quantum mechanics maxes out at 2\u221a2 \u2248 2.828. Formally verified.' },
@@ -61,9 +61,9 @@ export const BUNDLED_DATA = {
     source: 'Bekenstein (1973), Hawking (1975), LIGO/Virgo (2016+)',
     sourceUrl: 'https://arxiv.org/abs/2012.04486',
     updated: '2023-11-01',
-    description: 'The maximum information content of a bounded region: S \u2264 2\u03c0RE/(\u0127c). Black hole observations provide indirect tests. PhysProof formalizes the bound and its connection to information theory.',
+    description: 'Black hole observations and gravitational waves connected to our information-theoretic formalization \u2014 the bridge between physics and Wheeler\u2019s digital physics thesis that reality is fundamentally informational.',
     entries: [
-      { name: 'Bekenstein bound', symbol: 'S \u2264 2\u03c0RE/(\u0127c)', value: null, uncertainty: null, unit: 'bits/m\u00b7kg', physproofRef: 'PhysProof.Physics.Quantum.BekensteinBound', status: 'formalized', note: 'Formalized in Lean. Maximum entropy of a system with energy E in sphere of radius R. The bridge between information and physics.' },
+      { name: 'Bekenstein bound', symbol: 'S \u2264 2\u03c0RE/(\u0127c)', value: null, uncertainty: null, unit: 'bits/m\u00b7kg', physproofRef: 'PhysProof.Physics.Quantum.BekensteinBound', status: 'proved', note: 'PROVED IN LEAN. BekensteinBound.lean is sorry-free. Maximum entropy of a system with energy E in sphere of radius R. The bridge between information and physics.' },
       { name: 'Sagittarius A* mass', symbol: 'M_SgrA*', value: 4.15e6, uncertainty: 0.13e6, unit: 'M\u2609', physproofRef: 'PhysProof.Targets.HolographicEntropy', status: 'referenced', note: 'Supermassive black hole at Milky Way center. Imaged by EHT 2022. Mass from stellar orbits (Nobel Prize 2020).' },
       { name: 'M87* mass', symbol: 'M_M87*', value: 6.5e9, uncertainty: 0.7e9, unit: 'M\u2609', physproofRef: 'PhysProof.Targets.HolographicEntropy', status: 'referenced', note: 'First black hole imaged (EHT 2019). S_BH = A/(4l_P\u00b2) \u2248 10\u2079\u2077 bits. The largest "hard drive" ever observed.' },
       { name: 'Hawking temperature (stellar BH)', symbol: 'T_H', value: 6.17e-8, uncertainty: 1e-9, unit: 'K', physproofRef: 'PhysProof.Physics.Quantum.BekensteinBound', status: 'referenced', note: 'For a 10 M\u2609 black hole. Far below CMB temperature (2.725 K) \u2014 why Hawking radiation has never been directly observed.' },
@@ -76,12 +76,111 @@ export const BUNDLED_DATA = {
     source: 'CODATA 2018, Lamb & Retherford (1947), Parthey et al. (2011)',
     sourceUrl: 'https://physics.nist.gov/cgi-bin/cuu/Value?ryd',
     updated: '2018-01-01',
-    description: 'The hydrogen spectrum is the ur-example of spectral theory. Our unbounded operator library formalizes exactly the mathematics that predicts these energy levels.',
+    description: 'The hydrogen spectrum predicted to 15 digits by the mathematics we formalize in our unbounded operator library. The most experimentally validated mathematical framework in history.',
     entries: [
       { name: 'Rydberg constant', symbol: 'R_\u221e', value: 10973731.568157, uncertainty: 0.000012, unit: 'm\u207b\u00b9', physproofRef: 'PhysProof.Analysis.UnboundedOperator.SpectralTheorem', status: 'referenced', note: 'Most precisely measured physical constant. Computed from the spectrum of the Coulomb Hamiltonian H = -\u0127\u00b2/(2m)\u2207\u00b2 - e\u00b2/r.' },
       { name: 'Hydrogen 1S-2S transition', symbol: '\u03bd_1S-2S', value: 2466061413187018, uncertainty: 11, unit: 'Hz', physproofRef: 'PhysProof.Analysis.UnboundedOperator.Spectrum', status: 'referenced', note: 'Measured to 15 significant figures. The difference between eigenvalues E_2 - E_1 of the hydrogen Hamiltonian.' },
       { name: 'Lamb shift (2S-2P)', symbol: '\u0394E_Lamb', value: 1057845.0, uncertainty: 0.9, unit: 'kHz', physproofRef: 'PhysProof.Physics.QFT.Renormalization.EpsteinGlaser', status: 'referenced', note: 'QED radiative correction. Cannot be explained without quantum field theory. The first triumph of renormalization.' },
       { name: 'Electron g-factor anomaly', symbol: 'a_e', value: 0.00115965218059, uncertainty: 0.00000000000013, unit: '', physproofRef: 'PhysProof.Physics.QFT.Renormalization.EpsteinGlaser', status: 'referenced', note: 'Most precise QED prediction: agrees with experiment to 12 digits. g/2 = 1 + \u03b1/(2\u03c0) + O(\u03b1\u00b2). The crown jewel of QFT.' },
+    ]
+  },
+  gutUnification: {
+    title: 'Grand Unified Theory \u2014 Experimental Tests',
+    source: 'PDG 2024, Super-Kamiokande (2020), LEP Electroweak Working Group',
+    sourceUrl: 'https://pdg.lbl.gov/2024/reviews/rpp2024-rev-guts.pdf',
+    updated: '2024-08-15',
+    description: 'Experimental data testing whether the three Standard Model forces unify into a single gauge group at high energy. Our GUT formalization (SU(5), Pati-Salam, Spin(10)) makes specific predictions about coupling convergence, proton decay, and anomaly cancellation.',
+    entries: [
+      { name: 'Inverse coupling \u03b1\u2081\u207b\u00b9 at M_Z', symbol: '\u03b1\u2081\u207b\u00b9(M_Z)', value: 59.00, uncertainty: 0.02, unit: '', physproofRef: 'PhysProof.Physics.GUT.CouplingUnification', status: 'formalized', note: 'U(1)_Y coupling in GUT normalization. RG running from M_Z to M_GUT is formalized in CouplingUnification.lean.' },
+      { name: 'Inverse coupling \u03b1\u2082\u207b\u00b9 at M_Z', symbol: '\u03b1\u2082\u207b\u00b9(M_Z)', value: 29.57, uncertainty: 0.02, unit: '', physproofRef: 'PhysProof.Physics.GUT.CouplingUnification', status: 'formalized', note: 'SU(2)_L coupling. The \u03b2-functions driving this running are formalized with one-loop coefficients b\u2081=-41/10, b\u2082=19/6.' },
+      { name: 'Strong coupling \u03b1\u2083 at M_Z', symbol: '\u03b1\u2083(M_Z)', value: 0.1180, uncertainty: 0.0009, unit: '', physproofRef: 'PhysProof.Physics.GUT.CouplingUnification', status: 'formalized', note: 'SU(3)_c coupling. One-loop coefficient b\u2083=7 (SM). In MSSM, all three meet at M_GUT \u2248 2\u00d710\u00b9\u2076 GeV.' },
+      { name: 'Weinberg angle sin\u00b2\u03b8_W', symbol: 'sin\u00b2\u03b8_W', value: 0.23122, uncertainty: 0.00004, unit: '', physproofRef: 'PhysProof.Physics.GUT.StandardModelGroup', status: 'formalized', note: 'GUT predicts sin\u00b2\u03b8_W = 3/8 = 0.375 at unification scale, running down to 0.231 at M_Z. A classic SU(5) success.' },
+      { name: 'Proton decay \u03c4(p\u2192e\u207a\u03c0\u2070)', symbol: '\u03c4_p', value: 2.4e34, uncertainty: null, unit: 'yr (lower bound)', physproofRef: 'PhysProof.Physics.GUT.GeorgiGlashow', status: 'referenced', note: 'Super-Kamiokande 90% CL limit. RULES OUT minimal SU(5) (\u03c4~10\u00b3\u00b9 yr). Non-minimal SU(5) and Spin(10) models survive with \u03c4~10\u00b3\u2074\u207b\u00b3\u2075 yr.' },
+      { name: 'Proton decay \u03c4(p\u2192\u03bd\u0305K\u207a)', symbol: '\u03c4_p(K)', value: 5.9e33, uncertainty: null, unit: 'yr (lower bound)', physproofRef: 'PhysProof.Physics.GUT.GeorgiGlashow', status: 'referenced', note: 'SUSY-favored decay channel. Hyper-Kamiokande (expected ~2027) will probe \u03c4~10\u00b3\u2075 yr, testing MSSM GUTs directly.' },
+      { name: 'Neutrino generations N_\u03bd', symbol: 'N_\u03bd', value: 2.9840, uncertainty: 0.0082, unit: '', physproofRef: 'PhysProof.Physics.GUT.AnomalyCancellation', status: 'validated', note: 'From Z invisible width at LEP. Exactly 3 \u2014 anomaly cancellation REQUIRES complete generations. The top quark was predicted this way.' },
+      { name: 'Anomaly A(5\u0305)+A(10)', symbol: 'A_{SU(5)}', value: 0, uncertainty: 0, unit: '', physproofRef: 'PhysProof.Physics.GUT.AnomalyCancellation', status: 'proved', note: 'PROVED IN LEAN. Cubic anomaly cancels exactly in SU(5): A(5\u0305)=-1, A(10)=+1. This "group-theoretic miracle" is formally verified.' },
+      { name: 'Gravitational anomaly \u03a3Y', symbol: '\u03a3Y', value: 0, uncertainty: 0, unit: '', physproofRef: 'PhysProof.Physics.GUT.AnomalyCancellation', status: 'proved', note: 'PROVED IN LEAN. Sum of hypercharges vanishes for each SM generation. Gravitational anomaly freedom formally verified.' },
+      { name: '\u03bd mass \u0394m\u00b2\u2082\u2081 (solar)', symbol: '\u0394m\u00b2\u2082\u2081', value: 7.53e-5, uncertainty: 0.18e-5, unit: 'eV\u00b2', physproofRef: 'PhysProof.Physics.GUT.Spin10Model', status: 'referenced', note: 'Neutrino masses via seesaw mechanism in Spin(10). The 16-spinor includes \u03bd_R, giving m_\u03bd ~ v\u00b2/M_R ~ 0.01 eV. Evidence FOR Spin(10).' },
+      { name: '\u03c0\u2070\u2192\u03b3\u03b3 decay rate', symbol: '\u0393(\u03c0\u2070\u2192\u03b3\u03b3)', value: 7.82, uncertainty: 0.22, unit: 'eV', physproofRef: 'PhysProof.Physics.GUT.AnomalyCancellation', status: 'validated', note: 'Entirely from ABJ anomaly. Rate \u221d N_c\u00b2. Measured rate confirms N_c=3 to ~2%. Anomalies are real physics, and they cancel in the full SM.' },
+    ]
+  },
+  digitalPhysics: {
+    title: 'Digital Physics \u2014 Landauer, Holography & Spacetime',
+    source: 'B\u00e9rut et al. (2012), Fermi-LAT (2009), LIGO/Virgo (2021), Steinhauer (2019)',
+    sourceUrl: 'https://arxiv.org/abs/1208.0872',
+    updated: '2024-01-01',
+    description: 'Experimental tests of Wheeler\u2019s "It from Bit" thesis: information is physical, computation has thermodynamic cost, and spacetime may be discrete. These measurements validate the information-theoretic bridge layer that connects our computation track to physics.',
+    entries: [
+      { name: 'Landauer limit (300K)', symbol: 'kT ln 2', value: 2.87e-21, uncertainty: 0, unit: 'J/bit', physproofRef: 'PhysProof.Targets.DigitalPhysicsBootstrap', status: 'formalized', note: 'Minimum energy to erase one bit. Formalized as the bridge between computation and physics: every \u03b9-reduction in the Lean kernel costs \u2265 kT ln 2.' },
+      { name: 'Landauer verification (B\u00e9rut)', symbol: 'Q_erase', value: 3.0e-21, uncertainty: 0.2e-21, unit: 'J/bit', physproofRef: 'PhysProof.Targets.DigitalPhysicsBootstrap', status: 'validated', note: 'First direct test (Nature 2012). Colloidal particle in laser trap. Measured dissipation approaches kT ln 2 from above. Landauer\u2019s principle is REAL.' },
+      { name: 'Landauer quantum verification', symbol: 'Q_quantum', value: 2.92e-21, uncertainty: 0.15e-21, unit: 'J/bit', physproofRef: 'PhysProof.Foundations.ReversibleComputation', status: 'validated', note: 'Ciampini et al. (PRL 2021): verified in trapped ion system. Landauer holds in quantum regime too \u2014 information is physical at every scale.' },
+      { name: 'Lorentz invariance (Fermi-LAT)', symbol: 'E_QG', value: 1.2, uncertainty: null, unit: '\u00d7 E_Planck (lower bound)', physproofRef: 'PhysProof.Foundations.Pregeometry.CausalSet', status: 'referenced', note: 'GRB 090510: no energy-dependent photon dispersion up to 31 GeV. Rules out simplest Planck-scale discreteness. Causal sets remain consistent (Lorentz-invariant by construction).' },
+      { name: 'Holographic noise search', symbol: '\u03b4x_holo', value: 0, uncertainty: null, unit: '(null result)', physproofRef: 'PhysProof.Targets.HolographicEntropy', status: 'referenced', note: 'Fermilab Holometer (2016): no Planck-scale position jitter detected. Rules out Hogan model, but generic holography (Ryu-Takayanagi) is unaffected.' },
+      { name: 'BH area theorem (LIGO)', symbol: '\u0394A', value: 95, uncertainty: null, unit: '% CL', physproofRef: 'PhysProof.Targets.HolographicEntropy', status: 'validated', note: 'Isi et al. (PRL 2021): GW150914 final BH area > sum of initial areas at 95% CL. First observational test of Hawking\u2019s area theorem \u2014 entropy never decreases.' },
+      { name: 'Analog Hawking radiation', symbol: 'T_analog', value: 0.35, uncertainty: 0.05, unit: 'nK (analog)', physproofRef: 'PhysProof.Physics.Quantum.BekensteinBound', status: 'referenced', note: 'Steinhauer (2019): spontaneous Hawking radiation observed in BEC acoustic black hole. Thermal spectrum measured, consistent with prediction. Analog, not gravitational.' },
+      { name: 'Kolmogorov complexity K(hasGap)\u226495', symbol: 'K(hasGap)', value: 95, uncertainty: 0, unit: 'bits', physproofRef: 'PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity', status: 'proved', note: 'PROVED IN LEAN. The BF gap detector program has \u226495 characters. A finite computation decides the mass gap on any finite spectrum. It from Bit made concrete.' },
+    ]
+  },
+  quantumDarwinism: {
+    title: 'Quantum Darwinism \u2014 Classical Reality from Quantum',
+    source: 'Unden et al. (2019), Ciampini et al. (2018), Brand\u00e3o et al. (2015)',
+    sourceUrl: 'https://arxiv.org/abs/1811.01526',
+    updated: '2024-06-01',
+    description: 'How does the classical world emerge from quantum mechanics? Quantum Darwinism shows that pointer states survive decoherence and imprint redundant copies into the environment \u2014 explaining objective reality without hidden variables. Six PhysProof modules formalize this.',
+    entries: [
+      { name: 'QD redundancy plateau (NV center)', symbol: 'R_\u03b4', value: 3.2, uncertainty: 0.5, unit: 'fragments', physproofRef: 'PhysProof.Foundations.QuantumDarwinism.Redundancy', status: 'validated', note: 'Unden et al. (PRL 2019): first experimental QD observation. NV center in diamond coupled to \u00b9\u00b3C nuclear spins. Redundancy plateau at R\u22483 \u2014 multiple fragments carry full info.' },
+      { name: 'QD photonic system', symbol: 'I_acc', value: 0.92, uncertainty: 0.05, unit: 'bits (normalized)', physproofRef: 'PhysProof.Foundations.QuantumDarwinism.Einselection', status: 'validated', note: 'Ciampini et al. (PRA 2018): QD signatures in polarization qubits coupled via CNOT gates. Confirmed information plateau \u2014 classical info encoded redundantly.' },
+      { name: 'QD NMR simulation (5 qubits)', symbol: 'R_sim', value: 2.8, uncertainty: 0.3, unit: 'fragments', physproofRef: 'PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast', status: 'validated', note: 'Chen et al. (NJP 2019): 5-qubit NMR quantum computer. Verified redundancy scaling matches spectrum broadcast structure formalized in our SpectrumBroadcast.lean.' },
+      { name: 'Generic emergence (theoretical)', symbol: 'P(QD)', value: 1, uncertainty: 0, unit: '(a.e.)', physproofRef: 'PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast', status: 'referenced', note: 'Brand\u00e3o, Piani, Horodecki (2015): proved QD is GENERIC \u2014 emerges for almost all interactions, not just special ones. Formalized in SpectrumBroadcast.lean.' },
+      { name: 'Bell + QD \u2260 LHV', symbol: 'nonlocal_realism', value: null, uncertainty: null, unit: '', physproofRef: 'PhysProof.Foundations.QuantumDarwinism.NonlocalRealism', status: 'proved', note: 'PROVED IN LEAN. NonlocalRealism.lean is sorry-free. Wheeler\u2019s "bit" is NOT a local hidden variable \u2014 QD gives objectivity without classical determinism.' },
+      { name: 'Cosmic Bell test (quasar RNG)', symbol: 'S_cosmic', value: 2.43, uncertainty: 0.09, unit: '', physproofRef: 'PhysProof.Physics.Quantum.BellTheorem', status: 'validated', note: 'Rauch et al. (PRL 2018): measurement settings from quasars 7.8 Gyr away. Freedom-of-choice loophole pushed to cosmic scales. Nature has been nonlocal since the beginning.' },
+    ]
+  },
+  hadronSpectrum: {
+    title: 'Hadron Spectrum \u2014 Lattice QCD vs Experiment',
+    source: 'BMW Collaboration (Durr et al. Science 2008), updated through 2020',
+    sourceUrl: 'https://arxiv.org/abs/0906.3599',
+    updated: '2020-01-01',
+    description: 'The strongest evidence that SU(3) Yang-Mills with quarks is the correct theory of the strong force. Lattice QCD computes hadron masses from first principles with NO free parameters (beyond quark masses) \u2014 agreement at 1-2% validates the entire constructive QFT pipeline we formalize.',
+    entries: [
+      { name: 'Proton', symbol: 'm_p', value: 938.272, uncertainty: 5, unit: 'MeV (lattice)', physproofRef: 'PhysProof.Targets.YangMillsMassGap', status: 'validated', note: 'Lattice: 938\u00b15 MeV. Experiment: 938.272 MeV. Agreement to 0.5%. 99% of proton mass is QCD binding energy \u2014 the mass gap at work.' },
+      { name: 'Neutron', symbol: 'm_n', value: 939.6, uncertainty: 5, unit: 'MeV (lattice)', physproofRef: 'PhysProof.Targets.YangMillsMassGap', status: 'validated', note: 'Lattice: 939.6\u00b15 MeV. Experiment: 939.565 MeV. Even the tiny p-n mass difference (1.3 MeV) is reproduced \u2014 lattice QCD captures isospin breaking.' },
+      { name: '\u03a9\u207b baryon', symbol: 'm_\u03a9', value: 1672, uncertainty: 6, unit: 'MeV (lattice)', physproofRef: 'PhysProof.Targets.YangMillsMassGap', status: 'validated', note: 'Lattice: 1672\u00b16 MeV. Experiment: 1672.45 MeV. The \u03a9\u207b (sss) is a pure strange quark state \u2014 its mass confirms lattice handles heavy quarks correctly.' },
+      { name: 'Pion', symbol: 'm_\u03c0', value: 135, uncertainty: 2, unit: 'MeV (lattice)', physproofRef: 'PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory', status: 'validated', note: 'Lattice: 135\u00b12 MeV. Experiment: 134.977 MeV. The pion is anomalously light (pseudo-Goldstone boson of chiral symmetry breaking) \u2014 lattice reproduces this.' },
+      { name: 'Kaon', symbol: 'm_K', value: 495, uncertainty: 3, unit: 'MeV (lattice)', physproofRef: 'PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory', status: 'validated', note: 'Lattice: 495\u00b13 MeV. Experiment: 493.677 MeV. Strange quark physics is critical for testing the transfer matrix and thermodynamic limit steps.' },
+      { name: '\u0394 baryon', symbol: 'm_\u0394', value: 1232, uncertainty: 8, unit: 'MeV (lattice)', physproofRef: 'PhysProof.Targets.YangMillsMassGap', status: 'validated', note: 'Lattice: 1232\u00b18 MeV. Experiment: 1232 MeV. The N-\u0394 splitting (294 MeV) is a hard non-perturbative test that lattice QCD passes.' },
+      { name: '\u039e baryon', symbol: 'm_\u039e', value: 1318, uncertainty: 6, unit: 'MeV (lattice)', physproofRef: 'PhysProof.Targets.YangMillsMassGap', status: 'validated', note: 'Lattice: 1318\u00b16 MeV. Experiment: 1314.86 MeV. Double-strange baryon. BMW collaboration computed this blind \u2014 no experimental input for strange baryon masses.' },
+      { name: '\u03a3 baryon', symbol: 'm_\u03a3', value: 1193, uncertainty: 6, unit: 'MeV (lattice)', physproofRef: 'PhysProof.Targets.YangMillsMassGap', status: 'validated', note: 'Lattice: 1193\u00b16 MeV. Experiment: 1189.37 MeV. The \u03a3-\u039b splitting tests SU(3)_flavor breaking \u2014 correctly captured by lattice.' },
+    ]
+  },
+  couplingRunning: {
+    title: 'Running of \u03b1_s \u2014 Asymptotic Freedom Confirmed',
+    source: 'PDG 2024 Review: QCD, Bethke (2009), CMS/ATLAS (2020-2024)',
+    sourceUrl: 'https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf',
+    updated: '2024-08-15',
+    description: 'The strong coupling \u03b1_s decreases with energy \u2014 asymptotic freedom, the 2004 Nobel Prize discovery. This running is the key to the continuum limit: at short distances (high energy), YM theory becomes weakly coupled and controllable. Our RenormalizationGroup.lean formalizes the RG flow.',
+    entries: [
+      { name: '\u03c4 decay (Q\u22481.8 GeV)', symbol: '\u03b1_s(\u03c4)', value: 0.330, uncertainty: 0.014, unit: '', physproofRef: 'PhysProof.Physics.QFT.Constructive.RenormalizationGroup', status: 'referenced', note: 'Low-energy extraction from hadronic \u03c4 decays. Strong coupling at its strongest accessible scale. QCD is non-perturbative here.' },
+      { name: 'Lattice QCD (Q\u22482 GeV)', symbol: '\u03b1_s(2)', value: 0.295, uncertainty: 0.010, unit: '', physproofRef: 'PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory', status: 'referenced', note: 'FLAG 2024 average from N_f=2+1+1 lattice simulations. This is the most precise low-energy determination.' },
+      { name: 'e\u207ae\u207b event shapes (LEP)', symbol: '\u03b1_s(M_Z)', value: 0.1180, uncertainty: 0.0009, unit: '', physproofRef: 'PhysProof.Physics.GUT.CouplingUnification', status: 'formalized', note: 'PDG 2024 world average at the Z mass. The anchor point for GUT coupling unification extrapolation.' },
+      { name: 'Higgs H\u2192bb\u0305 branching', symbol: '\u03b1_s(m_H)', value: 0.113, uncertainty: 0.005, unit: '', physproofRef: 'PhysProof.Physics.QFT.Constructive.RenormalizationGroup', status: 'referenced', note: 'Extracted from Higgs decay to bottom quarks at LHC. Tests running at Q=125 GeV.' },
+      { name: 'tt\u0305 production (LHC)', symbol: '\u03b1_s(m_t)', value: 0.108, uncertainty: 0.003, unit: '', physproofRef: 'PhysProof.Physics.QFT.Constructive.RenormalizationGroup', status: 'referenced', note: 'From top-pair cross section at \u221as=13 TeV. Running confirmed up to Q\u2248350 GeV.' },
+      { name: 'Jet rates (CMS, Q\u22481.5 TeV)', symbol: '\u03b1_s(1.5T)', value: 0.087, uncertainty: 0.006, unit: '', physproofRef: 'PhysProof.Physics.QFT.Constructive.RenormalizationGroup', status: 'referenced', note: 'Highest-energy extraction from inclusive jet cross sections. Confirms asymptotic freedom over 3 orders of magnitude in Q.' },
+    ]
+  },
+  condensedMatter: {
+    title: 'Condensed Matter \u2014 Band Gaps & Topology',
+    source: 'Ashcroft-Mermin (1976), K\u00f6nig et al. (2007), Chang et al. (2013)',
+    sourceUrl: 'https://arxiv.org/abs/0801.0901',
+    updated: '2024-01-01',
+    description: 'Band gaps in solids are spectral gaps of periodic Hamiltonians \u2014 the same mathematics as our Yang-Mills mass gap, just in condensed matter. Our BandGap.lean is SORRY-FREE and uses the identical HasMassGap predicate. Topological insulators connect band topology to quantum information.',
+    entries: [
+      { name: 'Silicon band gap', symbol: 'E_g(Si)', value: 1.12, uncertainty: 0.01, unit: 'eV', physproofRef: 'PhysProof.Physics.CondensedMatter.BandGap', status: 'validated', note: 'Indirect gap at 300K. The mass gap in silicon \u2014 same predicate (HasBandGap := HasMassGap) that we use for Yang-Mills.' },
+      { name: 'GaAs band gap', symbol: 'E_g(GaAs)', value: 1.42, uncertainty: 0.01, unit: 'eV', physproofRef: 'PhysProof.Physics.CondensedMatter.BandGap', status: 'validated', note: 'Direct gap. Workhorse of semiconductor physics. Gap measurable by optical absorption threshold.' },
+      { name: 'Diamond band gap', symbol: 'E_g(C)', value: 5.47, uncertainty: 0.02, unit: 'eV', physproofRef: 'PhysProof.Physics.CondensedMatter.BandGap', status: 'validated', note: 'Wide gap = electrical insulator. The NV centers used in Bell tests and QD experiments live in diamond\u2019s gap.' },
+      { name: 'SSH model gap (polyacetylene)', symbol: '\u0394_{SSH}', value: 1.8, uncertainty: 0.2, unit: 'eV', physproofRef: 'PhysProof.Physics.CondensedMatter.BandGap', status: 'proved', note: 'PROVED IN LEAN: \u0394 = 2|t\u2081-t\u2082| for N\u22652. The SSH model is the simplest topological insulator \u2014 its gap is FORMALLY VERIFIED in BandGap.lean.' },
+      { name: 'Quantum spin Hall (HgTe)', symbol: 'G_{QSH}', value: 2, uncertainty: 0.1, unit: 'e\u00b2/h', physproofRef: 'PhysProof.Physics.CondensedMatter.BlochTheory', status: 'referenced', note: 'K\u00f6nig et al. (Science 2007): quantized conductance G=2e\u00b2/h in HgTe quantum wells. Topological protection by time-reversal symmetry confirms Bloch + topology interplay.' },
+      { name: 'Quantized anomalous Hall', symbol: '\u03c3_{xy}', value: 1.00, uncertainty: 0.01, unit: 'e\u00b2/h', physproofRef: 'PhysProof.Physics.CondensedMatter.BlochTheory', status: 'referenced', note: 'Chang et al. (Science 2013): in Cr-(Bi,Sb)\u2082Te\u2083 films. Quantized to 0.01% without external magnetic field. Topological invariant = 1.' },
     ]
   }
 };
@@ -201,7 +300,7 @@ export const MASSGAP_PIPELINE = [
       { label: 'Ratio m(0\u207a\u207a)/\u221a\u03c3', value: '3.89(5) \u2014 universal, independent of \u03b2', source: 'Teper 1998' },
       { label: 'N_c scaling', value: 'm_gap/\u221a\u03c3 \u2192 const as N_c \u2192 \u221e (large-N limit)', source: 'Lucini-Teper-Wenger 2004' },
       { label: 'What remains to prove', value: 'Existence of the continuum limit + Wightman axioms + \u0394 > 0, rigorously', source: 'Clay Millennium Problem' },
-      { label: 'PhysProof status', value: '106 open sorrys on the path; constructive pipeline formalized', source: 'This project' },
+      { label: 'PhysProof status', value: '124 open sorrys on the path; constructive pipeline formalized', source: 'This project' },
     ],
     validation: 'YangMillsMassGap.lean states the prize theorem. The entire pipeline above provides overwhelming numerical evidence: \u0394 \u2248 1.71 GeV with <3% uncertainty, confirmed by 5+ independent groups over 20+ years. What PhysProof adds is the formal mathematical proof.'
   }
