@@ -4801,9 +4801,24 @@ var LIVE_DATA_APIS = {
   hepdata: { name: 'HEPData',      url: '/api/data/hepdata', refreshUrl: '/api/data/hepdata/refresh', buttonLabel: 'Refresh HEPData', description: 'Experimental measurements' },
 };
 
+// Data view mode: 'narrative' (default, scrollytelling) or 'explorer' (full dataset browser)
+var dataViewMode = 'narrative';
+
+// Map dataset keys to LIVE_DATA_APIS keys for per-dataset refresh
+var DATASET_API_MAP = { pdg: 'pdg', spectral: 'codata' };
+
+function toggleDataMode() {
+  dataViewMode = (dataViewMode === 'narrative') ? 'explorer' : 'narrative';
+  history.replaceState(null, '', dataViewMode === 'explorer' ? '/data#explorer' : '/data');
+  renderDataView();
+}
+
 function renderDataView() {
   var content = document.getElementById('content');
   if (!content) return;
+
+  // Hash-based mode detection
+  if (window.location.hash === '#explorer') dataViewMode = 'explorer';
 
   // Compute validation stats
   var totalEntries = 0, formalizedCount = 0, provedCount = 0, validatedCount = 0, referencedCount = 0, plannedCount = 0, targetCount = 0;
@@ -4827,17 +4842,21 @@ function renderDataView() {
   var viewHash = (sorryDb && sorryDb.stats) ? ((sorryDb.stats.done || 0) + '-' + (sorryDb.stats.total || 0)) : 'unknown';
   var html = '<div class="data-view" data-view-hash="' + viewHash + '">';
 
-  // Hero section
+  // Hero section with mode toggle
+  var isExplorer = (dataViewMode === 'explorer');
   html += '<div class="data-hero">'
     + '<h1 class="data-hero-title">The Physics, Proved</h1>'
     + '<p class="data-hero-subtitle">Four claims about reality. Each backed by formal proofs in Lean4 and validated against experimental data. '
     + provedTotal + ' theorems proved, ' + openTotal + ' open.</p>'
+    + '<div class="explorer-toggle-wrapper">'
+    + '<div class="explorer-toggle-btn">'
+    + '<span class="toggle-option' + (!isExplorer ? ' toggle-active' : '') + '" data-mode="narrative">Narrative</span>'
+    + '<span class="toggle-option' + (isExplorer ? ' toggle-active' : '') + '" data-mode="explorer">Explorer</span>'
+    + '</div>'
+    + '</div>'
     + '</div>';
 
-  // Live proof progress — reads from sorry-db via appData
-  html += renderProofProgress(sorryDb);
-
-  // Summary cards
+  // Summary cards (always visible)
   html += '<div class="data-summary-grid">'
     + dataCard('Formalized', formalizedCount, totalEntries, 'Constants defined with exact types in Lean4', 'var(--green)')
     + dataCard('Proved', provedCount, totalEntries, 'Theorems formally verified (sorry-free)', 'var(--purple)')
@@ -4846,6 +4865,15 @@ function renderDataView() {
     + dataCard('Target', targetCount, totalEntries, 'Key predictions our proofs aim to establish', 'var(--red)')
     + dataCard('Planned', plannedCount, totalEntries, 'Future formalization targets', 'var(--text-muted)')
     + '</div>';
+
+  if (dataViewMode === 'explorer') {
+    // Explorer mode — full dataset browser
+    html += renderExplorerView(sorryDb);
+  } else {
+    // Narrative mode — proof progress, pipeline, validation engine, refresh panel
+
+  // Live proof progress — reads from sorry-db via appData
+  html += renderProofProgress(sorryDb);
 
   // Mass Gap Validation Pipeline — the core testing section
   html += renderMassGapPipeline();
@@ -4880,6 +4908,7 @@ function renderDataView() {
       + '</div>';
   });
   html += '</div></div>';
+  } // end narrative mode
 
   // Connection to mass gap — the punchline
   html += '<div class="data-mass-gap-connection">'
@@ -4908,7 +4937,8 @@ function renderDataView() {
     + 'The proton mass — 99% of all visible matter — is a consequence of this gap.</p>'
     + '</div>';
 
-  // Methodology
+  // Methodology (narrative mode only)
+  if (dataViewMode !== 'explorer') {
   html += '<div class="data-methodology">'
     + '<h2 class="data-section-title">Methodology</h2>'
     + '<p>This page connects three layers: <strong>experimental measurements</strong> (left column) from real particle physics experiments, '
@@ -4921,15 +4951,42 @@ function renderDataView() {
     + 'the formal mathematical structure we have proved in Lean4. A "proved" theorem in PhysProof is checked by the Lean kernel — '
     + 'there is no ambiguity about its correctness.</p>'
     + '</div>';
+  }
 
   html += '</div>'; // close data-view
   content.innerHTML = html;
 
-  // Initialize Scrollama for narrative scroll-driven progression
-  initScrollama();
+  // Initialize Scrollama for narrative scroll-driven progression (narrative mode only)
+  if (dataViewMode !== 'explorer') {
+    initScrollama();
+  }
 
   // Wire event delegation (avoids inline onclick which breaks in template literals)
   content.addEventListener('click', function(e) {
+    // Mode toggle
+    var toggleOpt = e.target.closest('.toggle-option[data-mode]');
+    if (toggleOpt) {
+      var newMode = toggleOpt.getAttribute('data-mode');
+      if (newMode !== dataViewMode) {
+        dataViewMode = newMode;
+        history.replaceState(null, '', dataViewMode === 'explorer' ? '/data#explorer' : '/data');
+        renderDataView();
+      }
+      return;
+    }
+    // Explorer section collapse
+    var sectionHeader = e.target.closest('.explorer-section-header');
+    if (sectionHeader) {
+      var section = sectionHeader.closest('.explorer-section');
+      if (section) section.classList.toggle('collapsed');
+      return;
+    }
+    // Explorer refresh buttons
+    var explorerRefresh = e.target.closest('.explorer-refresh-btn[data-api]');
+    if (explorerRefresh) {
+      refreshFromAPI(explorerRefresh.getAttribute('data-api'));
+      return;
+    }
     // Dataset toggle
     var toggleHeader = e.target.closest('[data-toggle-dataset]');
     if (toggleHeader) {
@@ -5827,6 +5884,95 @@ function renderMassGapPipeline() {
   return html;
 }
 
+// ============================================================
+// Explorer Mode — Full Dataset Browser
+// ============================================================
+
+function renderExplorerView(sorryDb) {
+  var html = '<div class="explorer-layout">'
+    + '<div style="margin-bottom:20px">'
+    + '<h2 class="data-section-title">Dataset Explorer</h2>'
+    + '<p class="data-section-desc">Browse all measurements. Click any entry to see which theorems it validates.</p>'
+    + '</div>';
+
+  var dsKeys = Object.keys(PHYS_DATASETS);
+  dsKeys.forEach(function(key, idx) {
+    var ds = PHYS_DATASETS[key];
+    var isCollapsed = idx > 0; // first dataset expanded, rest collapsed
+    var apiKey = DATASET_API_MAP[key] || null;
+
+    html += '<div class="explorer-section' + (isCollapsed ? ' collapsed' : '') + '" id="explorer-' + key + '">';
+
+    // Section header (clickable to collapse)
+    html += '<div class="explorer-section-header">'
+      + '<div style="display:flex;align-items:center;gap:10px">'
+      + '<h3 class="explorer-section-title">' + esc(ds.title) + '</h3>'
+      + '<span class="explorer-section-count">' + ds.entries.length + ' measurements</span>'
+      + '</div>'
+      + '<span class="explorer-section-chevron">\\u25bc</span>'
+      + '</div>';
+
+    // Section body (entries)
+    html += '<div class="explorer-section-body">';
+    ds.entries.forEach(function(entry) {
+      html += renderExplorerEntry(entry, sorryDb, key);
+    });
+    html += '</div>';
+
+    // Section footer (source link + refresh button)
+    html += '<div class="explorer-section-footer">'
+      + '<a href="' + esc(ds.sourceUrl) + '" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;font-size:11px">' + esc(ds.source.split(',')[0]) + '</a>';
+
+    if (apiKey) {
+      html += '<div style="display:flex;align-items:center;gap:8px">'
+        + '<button class="explorer-refresh-btn" data-api="' + apiKey + '">Refresh from ' + esc(LIVE_DATA_APIS[apiKey].name) + '</button>'
+        + '<span class="data-api-status" id="api-status-' + apiKey + '" style="font-size:11px;color:var(--text-muted)">Bundled</span>'
+        + '</div>';
+    } else {
+      html += '<span class="explorer-no-api">No live API</span>';
+    }
+
+    html += '</div>';
+
+    html += '</div>'; // close explorer-section
+  });
+
+  html += '</div>'; // close explorer-layout
+  return html;
+}
+
+function renderExplorerEntry(entry, sorryDb, datasetKey) {
+  var statusClass = 'data-status-' + entry.status;
+  var statusLabel = entry.status.charAt(0).toUpperCase() + entry.status.slice(1);
+  var statusIcon = { formalized: '\\u2611', proved: '\\u2713', validated: '\\u2714', referenced: '\\u25cb', planned: '\\u25cc', target: '\\u25ce' }[entry.status] || '\\u25cb';
+  var valueStr = entry.value !== null ? (typeof entry.value === 'number' && entry.value > 1e4 ? entry.value.toExponential(4) : String(entry.value)) : '\\u2014';
+  var uncStr = entry.uncertainty !== null && entry.uncertainty > 0 ? ' \\u00b1 ' + (entry.uncertainty > 1e4 ? entry.uncertainty.toExponential(1) : String(entry.uncertainty)) : '';
+  var moduleName = entry.physproofRef ? entry.physproofRef.split('.').pop() : '';
+  var leanPath = entry.physproofRef ? entry.physproofRef.replace(/\\./g, '/') + '.lean' : '';
+
+  var html = '<div class="explorer-entry" data-physproof-ref="' + esc(entry.physproofRef || '') + '" data-dataset-key="' + esc(datasetKey) + '">'
+    + '<span class="explorer-entry-name">' + esc(entry.name) + '</span>'
+    + '<span class="explorer-entry-value">'
+    + '<span class="data-entry-symbol">' + (entry.symbol || '') + '</span>'
+    + '<span class="data-entry-num"> = ' + valueStr + uncStr + '</span>'
+    + (entry.unit ? '<span class="data-entry-unit"> ' + entry.unit + '</span>' : '')
+    + '</span>'
+    + '<span class="data-entry-status ' + statusClass + '">' + statusIcon + ' ' + statusLabel + '</span>';
+
+  if (leanPath) {
+    html += '<a class="explorer-lean-link" href="#" data-lean-file="' + leanPath + '" title="' + esc(entry.physproofRef) + '">' + esc(moduleName) + '</a>';
+  }
+
+  html += '<span class="explorer-xref-link" data-xref-ref="' + esc(entry.physproofRef || '') + '" data-xref-dataset="' + esc(datasetKey) + '">cross-refs</span>';
+
+  if (entry.note) {
+    html += '<span class="explorer-entry-note">' + esc(entry.note) + '</span>';
+  }
+
+  html += '</div>';
+  return html;
+}
+
 function renderDatasetSection(key, ds, sorryDb) {
   var html = '<div class="data-dataset-card" id="dataset-' + key + '">'
     + '<div class="dataset-card-header">'
@@ -5991,11 +6137,26 @@ window.addEventListener('popstate', function(e) {
     // Derive from current URL
     viewId = VIEW_IDS[window.location.pathname] || 'graph';
   }
+  // Detect explorer hash for data view
+  if (viewId === 'data') {
+    dataViewMode = (window.location.hash === '#explorer') ? 'explorer' : 'narrative';
+  }
   currentView = viewId;
   document.title = VIEW_TITLES[viewId] || 'PhysProof';
   renderHeader();
   renderStats();
   renderCurrentView();
+});
+
+// Handle hash changes within the data view
+window.addEventListener('hashchange', function() {
+  if (currentView === 'data') {
+    var newMode = (window.location.hash === '#explorer') ? 'explorer' : 'narrative';
+    if (newMode !== dataViewMode) {
+      dataViewMode = newMode;
+      renderDataView();
+    }
+  }
 });
 
 // ============================================================
