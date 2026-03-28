@@ -4879,7 +4879,7 @@ function renderDataView() {
   html += renderProofProgress(sorryDb);
 
   // Mass Gap Validation Pipeline — the core testing section
-  html += renderMassGapPipeline();
+  html += renderMassGapPipeline(sorryDb);
 
   // Validation engine — horizontal dataset cards
   html += '<div class="data-validation-engine">'
@@ -4984,6 +4984,11 @@ function renderDataView() {
     } else {
       renderLiveValidationResults();
     }
+    // Initialize D3 mass gap flow animation
+    if (typeof d3 !== 'undefined') {
+      var flowContainer = document.getElementById('massgap-flow-container');
+      if (flowContainer) initMassGapAnimation(flowContainer);
+    }
   }
 
   // Wire event delegation (avoids inline onclick which breaks in template literals)
@@ -5049,6 +5054,18 @@ function renderDataView() {
     var toggleHeader = e.target.closest('[data-toggle-dataset]');
     if (toggleHeader) {
       toggleDataset(toggleHeader.getAttribute('data-toggle-dataset'));
+      return;
+    }
+    // Pipeline card expand/collapse (but not when clicking footer links)
+    var pipelineCard = e.target.closest('.pipeline-card[data-pipeline-step]');
+    if (pipelineCard && !e.target.closest('.pipeline-card-footer')) {
+      // Collapse any other expanded card
+      var allCards = content.querySelectorAll('.pipeline-card-expanded');
+      allCards.forEach(function(c) {
+        if (c !== pipelineCard) c.classList.remove('pipeline-card-expanded');
+      });
+      // Toggle this card
+      pipelineCard.classList.toggle('pipeline-card-expanded');
       return;
     }
     // Lean file links
@@ -6694,12 +6711,15 @@ function renderProofProgress(sorryDb) {
   return html;
 }
 
-function renderMassGapPipeline() {
+function renderMassGapPipeline(sorryDb) {
   var html = '<div class="pipeline-section">'
     + '<div class="pipeline-section-header">'
     + '<h2 class="data-section-title">Mass Gap Validation Pipeline</h2>'
-    + '<p class="data-section-desc">Real lattice QCD data mapped to each step of the constructive QFT chain.</p>'
+    + '<p class="data-section-desc">Real lattice QCD data mapped to each step of the constructive QFT chain. Click any step to expand.</p>'
     + '</div>';
+
+  // D3 flow animation container (rendered post-insert by initMassGapAnimation)
+  html += '<div class="massgap-flow-svg" id="massgap-flow-container"></div>';
 
   html += '<div class="pipeline-grid">';
   MASSGAP_PIPELINE.forEach(function(step, i) {
@@ -6707,17 +6727,32 @@ function renderMassGapPipeline() {
     var statusLabel = step.status.charAt(0).toUpperCase() + step.status.slice(1);
     var statusClass = 'pipeline-status-' + step.status;
 
-    html += '<div class="pipeline-card ' + statusClass + '">'
+    // Look up sorry status for this module
+    var sorryOpen = 0;
+    var sorryDone = 0;
+    if (sorryDb && sorryDb.entries) {
+      var modulePrefix = step.leanModule;
+      sorryDb.entries.forEach(function(entry) {
+        var entryModule = (entry.file || '').replace(/\//g, '.').replace(/\.lean$/, '');
+        if (entryModule === modulePrefix || entryModule.indexOf(modulePrefix + '.') === 0) {
+          if (entry.status === 'open' || entry.status === 'stuck') sorryOpen++;
+          else if (entry.status === 'done') sorryDone++;
+        }
+      });
+    }
+
+    html += '<div class="pipeline-card ' + statusClass + '" data-pipeline-step="' + step.step + '">'
       + '<div class="pipeline-card-head">'
       + '<span class="pipeline-card-num">' + step.step + '</span>'
+      + '<span class="pipeline-card-expand-icon">\u25b8</span>'
       + '<span class="pipeline-card-status data-status-' + step.status + '">' + statusIcon + ' ' + statusLabel + '</span>'
       + '</div>'
       + '<h3 class="pipeline-card-title">' + esc(step.title) + '</h3>'
       + '<div class="pipeline-card-subtitle">' + esc(step.subtitle) + '</div>';
 
-    // Data rows
+    // Summary data rows (label + value only, shown when collapsed)
     html += '<div class="pipeline-data">';
-    step.data.forEach(function(d) {
+    step.data.slice(0, 3).forEach(function(d) {
       html += '<div class="pipeline-datum">'
         + '<span class="pipeline-datum-label">' + esc(d.label) + '</span>'
         + '<span class="pipeline-datum-value">' + esc(d.value) + '</span>'
@@ -6725,13 +6760,44 @@ function renderMassGapPipeline() {
     });
     html += '</div>';
 
-    // Module link + validation
+    // Expandable detail section (hidden by default)
+    html += '<div class="pipeline-card-detail">';
+
+    // Description
+    html += '<div class="pipeline-detail-desc">' + esc(step.description) + '</div>';
+
+    // Full data table with sources
+    html += '<table class="pipeline-detail-table"><thead><tr>'
+      + '<th>Measurement</th><th>Value</th><th>Source</th>'
+      + '</tr></thead><tbody>';
+    step.data.forEach(function(d) {
+      html += '<tr>'
+        + '<td>' + esc(d.label) + '</td>'
+        + '<td>' + esc(d.value) + '</td>'
+        + '<td>' + esc(d.source) + '</td>'
+        + '</tr>';
+    });
+    html += '</tbody></table>';
+
+    // Validation note
+    html += '<div class="pipeline-detail-validation">' + esc(step.validation) + '</div>';
+
+    // Sorry status badge
+    var sorryBadgeClass = sorryOpen === 0 ? 'sorry-badge-done' : (sorryOpen <= 5 ? 'sorry-badge-partial' : 'sorry-badge-open');
+    var sorryText = sorryOpen === 0
+      ? 'Formalization: Complete (sorry-free)'
+      : 'Formalization: ' + sorryOpen + ' sorry' + (sorryOpen !== 1 ? 's' : '') + ' remaining' + (sorryDone > 0 ? ', ' + sorryDone + ' proved' : '');
+    html += '<div class="pipeline-detail-sorry ' + sorryBadgeClass + '">' + sorryText + '</div>';
+
+    html += '</div>'; // close pipeline-card-detail
+
+    // Module link footer
     html += '<div class="pipeline-card-footer">'
       + '<a href="#" class="data-entry-ref" data-lean-file="' + step.leanModule.replace(/\./g, '/') + '.lean">'
       + esc(step.leanModule.split('.').pop()) + '</a>'
       + '</div>';
 
-    // Arrow connector between cards (except last)
+    // Close card
     html += '</div>';
     if (i < MASSGAP_PIPELINE.length - 1) {
       html += '<div class="pipeline-arrow">\u2192</div>';
@@ -6739,6 +6805,160 @@ function renderMassGapPipeline() {
   });
   html += '</div></div>';
   return html;
+}
+
+function initMassGapAnimation(containerEl) {
+  if (!containerEl) return;
+  if (typeof d3 === 'undefined') return;
+
+  // Guard against replay
+  if (containerEl.hasAttribute('data-massgap-anim-played')) return;
+
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var w = 700;
+  var h = 80;
+  var stepCount = MASSGAP_PIPELINE.length;
+  var spacing = w / (stepCount + 1);
+
+  var svg = d3.select(containerEl)
+    .append('svg')
+    .attr('viewBox', '0 0 ' + w + ' ' + h)
+    .attr('role', 'img')
+    .attr('aria-label', 'Mass gap pipeline flow: 7 steps from Lattice Gauge Theory to Yang-Mills Mass Gap')
+    .attr('preserveAspectRatio', 'xMidYMid meet')
+    .style('width', '100%')
+    .style('max-height', h + 'px');
+
+  var stepData = MASSGAP_PIPELINE.map(function(step, i) {
+    return {
+      index: i,
+      step: step.step,
+      title: step.title,
+      status: step.status,
+      cx: spacing * (i + 1),
+      cy: 35
+    };
+  });
+
+  var shouldAnimate = !reducedMotion;
+
+  // Draw connecting arrows first (behind circles)
+  stepData.forEach(function(d, i) {
+    if (i === 0) return;
+    var prev = stepData[i - 1];
+    var g = svg.append('g').attr('class', 'massgap-flow-link-' + i);
+
+    g.append('line')
+      .attr('x1', prev.cx + 16)
+      .attr('y1', d.cy)
+      .attr('x2', d.cx - 16)
+      .attr('y2', d.cy)
+      .attr('stroke', 'var(--border)')
+      .attr('stroke-width', 2)
+      .attr('stroke-dasharray', '4 3');
+
+    // Arrow head
+    g.append('polygon')
+      .attr('points', function() {
+        var ax = d.cx - 18;
+        var ay = d.cy;
+        return (ax-4) + ',' + (ay-4) + ' ' + (ax+4) + ',' + ay + ' ' + (ax-4) + ',' + (ay+4);
+      })
+      .attr('fill', 'var(--border)');
+
+    if (shouldAnimate) {
+      g.style('opacity', 0.15);
+    }
+  });
+
+  // Draw step circles
+  stepData.forEach(function(d, i) {
+    var g = svg.append('g').attr('class', 'massgap-flow-step-' + i);
+    var fillColor = d.status === 'target' ? 'var(--red)' : 'var(--green)';
+    var strokeDash = d.status === 'target' ? '3 2' : 'none';
+
+    g.append('circle')
+      .attr('cx', d.cx)
+      .attr('cy', d.cy)
+      .attr('r', 14)
+      .attr('fill', 'var(--bg2)')
+      .attr('stroke', fillColor)
+      .attr('stroke-width', 2)
+      .attr('stroke-dasharray', strokeDash);
+
+    g.append('text')
+      .attr('x', d.cx)
+      .attr('y', d.cy + 4)
+      .attr('text-anchor', 'middle')
+      .attr('font-size', '11px')
+      .attr('font-weight', '700')
+      .attr('font-family', "'JetBrains Mono', monospace")
+      .attr('fill', fillColor)
+      .text(d.step);
+
+    // Label below
+    g.append('text')
+      .attr('x', d.cx)
+      .attr('y', d.cy + 28)
+      .attr('text-anchor', 'middle')
+      .attr('font-size', '8px')
+      .attr('fill', 'var(--text-dim)')
+      .text(d.title.length > 12 ? d.title.substring(0, 11) + '\u2026' : d.title);
+
+    if (shouldAnimate) {
+      g.style('opacity', 0.15);
+    }
+  });
+
+  if (shouldAnimate) {
+    // Animate steps lighting up sequentially
+    stepData.forEach(function(d, i) {
+      svg.select('.massgap-flow-step-' + i)
+        .transition()
+        .delay(i * 500)
+        .duration(400)
+        .ease(d3.easeCubicOut)
+        .style('opacity', 1);
+
+      if (i > 0) {
+        svg.select('.massgap-flow-link-' + i)
+          .transition()
+          .delay(i * 500)
+          .duration(300)
+          .ease(d3.easeCubicOut)
+          .style('opacity', 1);
+
+        // Solidify the connecting line
+        svg.select('.massgap-flow-link-' + i + ' line')
+          .transition()
+          .delay(i * 500)
+          .duration(300)
+          .attr('stroke', d.status === 'target' ? 'var(--red)' : 'var(--green)')
+          .attr('stroke-dasharray', 'none');
+
+        svg.select('.massgap-flow-link-' + i + ' polygon')
+          .transition()
+          .delay(i * 500)
+          .duration(300)
+          .attr('fill', d.status === 'target' ? 'var(--red)' : 'var(--green)');
+      }
+    });
+    containerEl.setAttribute('data-massgap-anim-played', '1');
+  } else {
+    // No animation: show final state immediately
+    stepData.forEach(function(d, i) {
+      if (i > 0) {
+        var prevStatus = stepData[i - 1].status;
+        var lineColor = prevStatus === 'target' ? 'var(--red)' : 'var(--green)';
+        svg.select('.massgap-flow-link-' + i + ' line')
+          .attr('stroke', lineColor)
+          .attr('stroke-dasharray', 'none');
+        svg.select('.massgap-flow-link-' + i + ' polygon')
+          .attr('fill', lineColor);
+      }
+    });
+  }
 }
 
 // ============================================================

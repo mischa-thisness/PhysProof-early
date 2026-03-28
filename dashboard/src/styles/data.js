@@ -1012,6 +1012,147 @@ export const DATA_CSS = `
   }
 }
 
+/* Pipeline card interactivity (VIZ-04) */
+.pipeline-card[data-pipeline-step] {
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.pipeline-card[data-pipeline-step]:hover {
+  border-color: color-mix(in srgb, var(--text-bright) 40%, var(--border));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Expand/collapse icon */
+.pipeline-card-expand-icon {
+  font-size: 12px;
+  color: var(--text-muted);
+  transition: transform 0.3s ease;
+  display: inline-block;
+  margin-left: 4px;
+}
+.pipeline-card-expanded .pipeline-card-expand-icon {
+  transform: rotate(90deg);
+}
+
+/* Expandable detail panel */
+.pipeline-card-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.pipeline-card-expanded .pipeline-card-detail {
+  max-height: 600px;
+}
+
+/* Description text */
+.pipeline-detail-desc {
+  font-size: 11px;
+  color: var(--text);
+  line-height: 1.5;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* Full data table with sources */
+.pipeline-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  margin: 0;
+}
+.pipeline-detail-table th {
+  text-align: left;
+  padding: 4px 8px;
+  font-weight: 600;
+  color: var(--heading-color);
+  border-bottom: 1px solid var(--border);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.pipeline-detail-table td {
+  padding: 3px 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+  vertical-align: top;
+}
+.pipeline-detail-table td:first-child {
+  color: var(--text);
+  min-width: 80px;
+}
+.pipeline-detail-table td:nth-child(2) {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-bright);
+  white-space: nowrap;
+}
+.pipeline-detail-table td:nth-child(3) {
+  color: var(--text-dim);
+  font-style: italic;
+  font-size: 9px;
+}
+.pipeline-detail-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Validation note */
+.pipeline-detail-validation {
+  font-size: 11px;
+  color: var(--text);
+  font-style: italic;
+  line-height: 1.5;
+  padding: 8px 12px;
+  border-left: 3px solid var(--blue);
+  margin: 6px 12px;
+  background: color-mix(in srgb, var(--blue) 5%, transparent);
+  border-radius: 0 4px 4px 0;
+}
+
+/* Sorry status badge */
+.pipeline-detail-sorry {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 12px;
+  margin: 6px 12px 8px;
+  border-radius: 6px;
+  text-align: center;
+}
+.pipeline-detail-sorry.sorry-badge-done {
+  color: var(--green);
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--green) 30%, transparent);
+}
+.pipeline-detail-sorry.sorry-badge-partial {
+  color: var(--yellow);
+  background: color-mix(in srgb, var(--yellow) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--yellow) 30%, transparent);
+}
+.pipeline-detail-sorry.sorry-badge-open {
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--red) 30%, transparent);
+}
+
+/* D3 flow animation SVG */
+.massgap-flow-svg {
+  width: 100%;
+  max-height: 80px;
+  margin: 0 24px 12px;
+  max-width: calc(100% - 48px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pipeline-card-detail {
+    transition: none;
+  }
+  .pipeline-card-expand-icon {
+    transition: none;
+  }
+}
+@media (max-width: 500px) {
+  .massgap-flow-svg text[font-size="8px"] {
+    display: none;
+  }
+}
+
 /* === Narrative Journey (Phase 6) === */
 
 /* 1. Layout container */
