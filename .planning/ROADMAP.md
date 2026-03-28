@@ -112,7 +112,7 @@ Plans:
 **Plans:** 1/2 plans executed
 Plans:
 - [x] 06-01-PLAN.md -- Narrative CSS + HTML structure + Scrollama init + interactive behavior (NAR-01, NAR-02, NAR-03, NAR-04, NAR-05, NAR-06)
-- [ ] 06-02-PLAN.md -- Smoke test extension + visual verification checkpoint (NAR-01, NAR-02, NAR-03, NAR-04, NAR-05, NAR-06)
+- [x] 06-02-PLAN.md -- Smoke test extension + visual verification checkpoint (NAR-01, NAR-02, NAR-03, NAR-04, NAR-05, NAR-06)
 **UI hint**: yes
 
 ### Phase 7: Core Scientific Visualizations
