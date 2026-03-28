@@ -167,7 +167,9 @@ Plans:
   2. A D3.js dependency graph shows theorems lighting up in BFS order with 100-200ms delay between hops
   3. After the cascade completes, a human-impact summary appears ("the mass of your body depends on this gap existing")
   4. Users can interactively adjust a measurement value with a slider and see the cascade update in response
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 10-01-PLAN.md -- Contradiction detector engine, D3 BFS cascade visualization, interactive slider, human-impact summaries, smoke test (CTR-01, CTR-02, CTR-03, CTR-04)
 **UI hint**: yes
 
 ### Phase 11: Historical Timeline
@@ -223,7 +225,7 @@ Note: Phase 5 (Data Pipeline) can execute in parallel with Phases 1-4 (Lean work
 | 7. Core Scientific Visualizations | 0/2 | Planning complete | - |
 | 8. Data Explorer | 0/1 | Planning complete | - |
 | 9. Live Computation | 0/1 | Planning complete | - |
-| 10. Contradiction Detector | 0/0 | Not started | - |
+| 10. Contradiction Detector | 0/1 | Planning complete | - |
 | 11. Historical Timeline | 0/0 | Not started | - |
 | 12. Mass Gap Pipeline Visualization | 0/0 | Not started | - |
 | 13. Accessibility & Polish | 0/0 | Not started | - |
