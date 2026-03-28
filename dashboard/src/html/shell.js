@@ -4940,6 +4940,21 @@ function renderDataView() {
     + 'The proton mass — 99% of all visible matter — is a consequence of this gap.</p>'
     + '</div>';
 
+  // Historical timeline (narrative mode only)
+  if (dataViewMode !== 'explorer') {
+  html += '<div class="timeline-section">'
+    + '<h2 class="data-section-title">When Math Predicted the Future</h2>'
+    + '<p class="data-section-desc">Blue markers show when theorems were proved. Green shows when experiments confirmed them. '
+    + 'Purple shows when PhysProof formalized them in Lean4. Some predictions came decades before confirmation.</p>'
+    + '<div class="timeline-container" id="history-timeline"></div>'
+    + '<div class="timeline-legend">'
+    + '<span class="timeline-legend-item"><span class="timeline-legend-dot" style="background:#3b82f6"></span> Theorem proved</span>'
+    + '<span class="timeline-legend-item"><span class="timeline-legend-dot" style="background:#22c55e"></span> Experiment confirmed</span>'
+    + '<span class="timeline-legend-item"><span class="timeline-legend-dot" style="background:#a855f7"></span> Formalized in PhysProof</span>'
+    + '</div>'
+    + '</div>';
+  }
+
   // Methodology (narrative mode only)
   if (dataViewMode !== 'explorer') {
   html += '<div class="data-methodology">'
@@ -4962,6 +4977,7 @@ function renderDataView() {
   // Initialize Scrollama for narrative scroll-driven progression (narrative mode only)
   if (dataViewMode !== 'explorer') {
     initScrollama();
+    renderTimeline('#history-timeline');
     // Trigger live validation on first render (skip on re-renders)
     if (!_liveValidationFetched) {
       fetchAndValidate();
@@ -5436,6 +5452,173 @@ var NARRATIVE_CLAIMS = [
       whatRemains: 'The spectral theorem itself (T = \u222b \u03bb dE(\u03bb)) has 21 open sorrys. Key blocker: bounded_integrals_agree_of_represents (now unblocked by ib_resolvent_left_inverse). Once complete, this connects atomic physics to our unbounded operator library.'
     }
   ];
+
+// Historical timeline events — when math predicted the future
+var TIMELINE_EVENTS = [
+  // Theorem-proved dates (blue)
+  { year: 1928, label: 'Dirac equation predicts antimatter', type: 'theorem', description: 'Paul Dirac\'s relativistic wave equation predicted the existence of positrons — the first antimatter particle.', claimId: 'spectral-prediction' },
+  { year: 1935, label: 'EPR paradox posed', type: 'theorem', description: 'Einstein, Podolsky, and Rosen challenge quantum mechanics with the "spooky action at a distance" thought experiment.', claimId: 'bell-nonlocality' },
+  { year: 1964, label: 'Bell\'s inequality derived', type: 'theorem', description: 'John Bell proves no local hidden variable theory can reproduce quantum correlations. A theorem with testable consequences.', claimId: 'bell-nonlocality' },
+  { year: 1973, label: 'Asymptotic freedom discovered', type: 'theorem', description: 'Gross, Wilczek, and Politzer show non-abelian gauge theories weaken at short distances — key to understanding the strong force.', claimId: 'mass-gap' },
+  { year: 1974, label: 'Bekenstein entropy bound', type: 'theorem', description: 'Jacob Bekenstein derives the maximum entropy of a bounded region: S <= 2piRE/(hbar c). Information has physical limits.', claimId: 'bekenstein-info' },
+  { year: 1975, label: 'Hawking radiation predicted', type: 'theorem', description: 'Stephen Hawking shows black holes radiate thermally. Connects quantum mechanics, gravity, and thermodynamics.', claimId: 'bekenstein-info' },
+  { year: 2000, label: 'Clay Millennium Prize: Yang-Mills', type: 'theorem', description: 'The Yang-Mills existence and mass gap problem is named one of seven Millennium Prize Problems. $1M prize offered.', claimId: 'mass-gap' },
+  // Experiment-confirmed dates (green)
+  { year: 1932, label: 'Positron discovered (Anderson)', type: 'experiment', description: 'Carl Anderson discovers the positron in cosmic rays — confirming Dirac\'s 1928 prediction 4 years later.', claimId: 'spectral-prediction' },
+  { year: 1947, label: 'Lamb shift measured', type: 'experiment', description: 'Willis Lamb measures the 2S-2P energy difference in hydrogen, confirming QED radiative corrections.', claimId: 'spectral-prediction' },
+  { year: 1982, label: 'Aspect Bell test', type: 'experiment', description: 'Alain Aspect performs the first conclusive Bell test with entangled photons. Quantum correlations violate classical bounds.', claimId: 'bell-nonlocality' },
+  { year: 1997, label: 'Casimir effect measured to 1%', type: 'experiment', description: 'Lamoreaux measures the Casimir force between conducting plates to 1% precision, confirming vacuum energy predictions.', claimId: 'bekenstein-info' },
+  { year: 1999, label: 'Lattice QCD glueball mass', type: 'experiment', description: 'Morningstar and Peardon compute the 0++ glueball mass at 1.71 GeV using lattice QCD — numerical evidence for the mass gap.', claimId: 'mass-gap' },
+  { year: 2015, label: 'Loophole-free Bell tests', type: 'experiment', description: 'Delft, Vienna, and NIST simultaneously close all major loopholes. Bell inequality violation confirmed beyond reasonable doubt.', claimId: 'bell-nonlocality' },
+  { year: 2019, label: 'M87* black hole imaged (EHT)', type: 'experiment', description: 'Event Horizon Telescope images M87* — entropy ~10^97 bits, consistent with Bekenstein bound.', claimId: 'bekenstein-info' },
+  // PhysProof formalization dates (purple)
+  { year: 2024, label: 'PhysProof project started', type: 'physproof', description: 'Formalization of physics in Lean4 begins. Yang-Mills mass gap and Wheeler\'s "It from Bit" as twin anchors.', claimId: 'mass-gap' },
+  { year: 2025, label: 'BellTheorem.lean sorry-free', type: 'physproof', description: 'CHSH inequality and Tsirelson bound formally verified. First complete proof connecting to experimental Bell tests.', claimId: 'bell-nonlocality' },
+  { year: 2025.3, label: 'Spectral theory library formalized', type: 'physproof', description: 'Unbounded operators, spectral measures, PVMs, Stone\'s theorem — the mathematical backbone of quantum mechanics.', claimId: 'spectral-prediction' },
+  { year: 2026, label: '410+ theorems proved in Lean4', type: 'physproof', description: 'PhysProof reaches 410+ formally verified theorems spanning 7 physics domains. 114 open targets remain.', claimId: 'mass-gap' },
+];
+
+// Prediction-confirmation pairs for span connectors
+var TIMELINE_SPANS = [
+  { theoremYear: 1928, experimentYear: 1932, label: '4 years', theoremLabel: 'Dirac equation', experimentLabel: 'Positron discovered' },
+  { theoremYear: 1964, experimentYear: 1982, label: '18 years', theoremLabel: 'Bell\'s inequality', experimentLabel: 'Aspect Bell test' },
+  { theoremYear: 1964, experimentYear: 2015, label: '51 years', theoremLabel: 'Bell\'s inequality', experimentLabel: 'Loophole-free tests' },
+  { theoremYear: 1974, experimentYear: 2019, label: '45 years', theoremLabel: 'Bekenstein bound', experimentLabel: 'M87* imaged' },
+  { theoremYear: 1975, experimentYear: 2019, label: '44 years', theoremLabel: 'Hawking radiation', experimentLabel: 'M87* imaged' },
+];
+
+function renderTimeline(containerSelector) {
+  if (typeof d3 === 'undefined') return;
+  var container = document.querySelector(containerSelector);
+  if (!container) return;
+
+  var margin = { top: 20, right: 30, bottom: 35, left: 30 };
+  var width = 900;
+  var totalHeight = 170;
+  var innerW = width - margin.left - margin.right;
+  var innerH = totalHeight - margin.top - margin.bottom;
+
+  // Row positions by type
+  var rowY = { theorem: 20, experiment: 55, physproof: 90 };
+  var colors = { theorem: '#3b82f6', experiment: '#22c55e', physproof: '#a855f7' };
+  var radii = { theorem: 6, experiment: 6, physproof: 8 };
+
+  var svg = d3.select(containerSelector)
+    .append('svg')
+    .attr('viewBox', '0 0 ' + width + ' ' + totalHeight)
+    .attr('preserveAspectRatio', 'xMidYMid meet')
+    .style('width', '100%')
+    .style('max-width', width + 'px');
+
+  var g = svg.append('g')
+    .attr('transform', 'translate(' + margin.left + ',' + margin.top + ')');
+
+  // Scale
+  var x = d3.scaleLinear()
+    .domain([1925, 2027])
+    .range([0, innerW]);
+
+  // Axis
+  var axis = d3.axisBottom(x)
+    .tickValues([1930, 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020])
+    .tickFormat(function(d) { return d; });
+
+  g.append('g')
+    .attr('class', 'timeline-axis')
+    .attr('transform', 'translate(0,' + innerH + ')')
+    .call(axis);
+
+  // Row labels
+  var rowLabels = [
+    { label: 'Theorems', y: rowY.theorem, color: colors.theorem },
+    { label: 'Experiments', y: rowY.experiment, color: colors.experiment },
+    { label: 'PhysProof', y: rowY.physproof, color: colors.physproof },
+  ];
+  rowLabels.forEach(function(rl) {
+    g.append('text')
+      .attr('x', -8)
+      .attr('y', rl.y + 4)
+      .attr('text-anchor', 'end')
+      .attr('fill', rl.color)
+      .attr('font-size', '10px')
+      .attr('font-family', 'JetBrains Mono, monospace')
+      .text(rl.label);
+  });
+
+  // Span connectors (draw before markers so markers are on top)
+  var spanG = g.append('g').attr('class', 'timeline-spans');
+  TIMELINE_SPANS.forEach(function(span) {
+    var x1 = x(span.theoremYear);
+    var x2 = x(span.experimentYear);
+    var y1 = rowY.theorem;
+    var y2 = rowY.experiment;
+
+    // Dashed connecting line
+    spanG.append('line')
+      .attr('x1', x1).attr('y1', y1)
+      .attr('x2', x2).attr('y2', y2)
+      .attr('stroke', '#888')
+      .attr('stroke-width', 1)
+      .attr('stroke-dasharray', '4,3')
+      .attr('opacity', 0.6);
+
+    // Year-gap label centered on the line
+    var midX = (x1 + x2) / 2;
+    var midY = (y1 + y2) / 2;
+    spanG.append('text')
+      .attr('class', 'timeline-span-label')
+      .attr('x', midX)
+      .attr('y', midY - 5)
+      .attr('text-anchor', 'middle')
+      .attr('font-size', '11px')
+      .attr('fill', '#999')
+      .text(span.label);
+  });
+
+  // Check reduced motion preference
+  var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Event markers
+  var tip = ensureTooltip();
+  g.selectAll('.timeline-marker')
+    .data(TIMELINE_EVENTS)
+    .enter()
+    .append('circle')
+    .attr('class', 'timeline-marker')
+    .attr('cx', function(d) { return x(Math.floor(d.year)); })
+    .attr('cy', function(d) { return rowY[d.type]; })
+    .attr('r', prefersReducedMotion ? function(d) { return radii[d.type]; } : 0)
+    .attr('fill', function(d) { return colors[d.type]; })
+    .attr('stroke', 'rgba(0,0,0,0.3)')
+    .attr('stroke-width', 1)
+    .attr('cursor', 'pointer')
+    .on('mouseover', function(event, d) {
+      d3.select(this).transition().duration(150).attr('r', radii[d.type] + 3);
+      tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
+        + '<span style="color:' + colors[d.type] + '">' + Math.floor(d.year) + '</span><br>'
+        + '<span style="font-size:12px;opacity:0.8">' + esc(d.description) + '</span>';
+      tip.style.opacity = '1';
+      tip.style.left = (event.clientX + 12) + 'px';
+      tip.style.top = (event.clientY - 10) + 'px';
+    })
+    .on('mousemove', function(event) {
+      tip.style.left = (event.clientX + 12) + 'px';
+      tip.style.top = (event.clientY - 10) + 'px';
+    })
+    .on('mouseout', function(event, d) {
+      d3.select(this).transition().duration(150).attr('r', radii[d.type]);
+      tip.style.opacity = '0';
+    });
+
+  // Animate markers appearing (skip if reduced motion)
+  if (!prefersReducedMotion) {
+    g.selectAll('.timeline-marker')
+      .transition()
+      .duration(600)
+      .delay(function(d, i) { return i * 40; })
+      .attr('r', function(d) { return radii[d.type]; });
+  }
+}
 
 // Narrative stage content for each claim
 var NARRATIVE_STAGE_CONTENT = {

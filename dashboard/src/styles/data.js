@@ -1873,4 +1873,68 @@ export const DATA_CSS = `
     min-height: 200px;
   }
 }
+
+/* Historical Timeline */
+.timeline-section {
+  padding: 32px 24px;
+  border-top: 1px solid var(--border);
+  margin-top: 32px;
+}
+.timeline-container {
+  width: 100%;
+  min-height: 180px;
+  overflow-x: auto;
+}
+.timeline-legend {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.timeline-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.timeline-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.timeline-marker {
+  cursor: pointer;
+  transition: r 0.2s;
+}
+.timeline-span-label {
+  font-size: 11px;
+  fill: var(--text-dim);
+  text-anchor: middle;
+}
+.timeline-axis text {
+  font-size: 12px;
+  fill: var(--text-dim);
+  font-family: JetBrains Mono, monospace;
+}
+.timeline-axis line,
+.timeline-axis path {
+  stroke: var(--border);
+}
+@media (prefers-reduced-motion: reduce) {
+  .timeline-marker {
+    transition: none;
+  }
+}
+@media (max-width: 600px) {
+  .timeline-container {
+    min-height: 140px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .timeline-section {
+    padding: 24px 12px;
+  }
+}
 `;
