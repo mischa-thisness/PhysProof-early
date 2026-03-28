@@ -4981,6 +4981,33 @@ function renderDataView() {
       if (section) section.classList.toggle('collapsed');
       return;
     }
+    // Explorer cross-reference close
+    var xrefClose = e.target.closest('[data-xref-close]');
+    if (xrefClose) {
+      var panel = xrefClose.closest('.explorer-xref-panel');
+      if (panel) panel.remove();
+      return;
+    }
+    // Explorer cross-reference links
+    var xrefLink = e.target.closest('.explorer-xref-link');
+    if (xrefLink) {
+      var ref = xrefLink.getAttribute('data-xref-ref');
+      var dsKey = xrefLink.getAttribute('data-xref-dataset');
+      var entryEl = xrefLink.closest('.explorer-entry');
+      if (entryEl) {
+        // Check if panel was already open for this entry (toggle off)
+        var wasOpen = entryEl.querySelector('.explorer-xref-panel');
+        // Close all open panels
+        var openPanels = document.querySelectorAll('.explorer-xref-panel');
+        openPanels.forEach(function(p) { p.remove(); });
+        // Only open new panel if this entry didn't already have one
+        if (!wasOpen) {
+          var panelHtml = renderCrossRefPanel(ref, dsKey);
+          entryEl.insertAdjacentHTML('beforeend', panelHtml);
+        }
+      }
+      return;
+    }
     // Explorer refresh buttons
     var explorerRefresh = e.target.closest('.explorer-refresh-btn[data-api]');
     if (explorerRefresh) {
@@ -5967,6 +5994,114 @@ function renderExplorerEntry(entry, sorryDb, datasetKey) {
 
   if (entry.note) {
     html += '<span class="explorer-entry-note">' + esc(entry.note) + '</span>';
+  }
+
+  html += '</div>';
+  return html;
+}
+
+// Build cross-reference lookup: physproofRef -> matching NARRATIVE_CLAIMS
+var _xrefCache = null;
+function buildCrossReferences() {
+  if (_xrefCache) return _xrefCache;
+  var xrefMap = {};
+
+  // Domain-based mapping: dataset key -> likely claim IDs
+  var domainMap = {
+    latticeQCD: ['mass-gap'],
+    bellTests: ['bell-nonlocality'],
+    bekenstein: ['bekenstein-info'],
+    spectral: ['spectral-prediction'],
+    pdg: ['mass-gap', 'spectral-prediction']
+  };
+
+  NARRATIVE_CLAIMS.forEach(function(claim) {
+    claim.evidence.forEach(function(ev) {
+      // Match by source containing a physproofRef module path
+      if (ev.source) {
+        var sourceKey = ev.source.replace(/\s/g, '');
+        // Check all dataset entries for matching physproofRef
+        Object.keys(PHYS_DATASETS).forEach(function(dsKey) {
+          PHYS_DATASETS[dsKey].entries.forEach(function(entry) {
+            if (!entry.physproofRef) return;
+            var ref = entry.physproofRef;
+            // Direct source match (e.g., evidence source mentions the module)
+            if (sourceKey.indexOf(ref) >= 0 || sourceKey.indexOf(ref.split('.').pop()) >= 0) {
+              if (!xrefMap[ref]) xrefMap[ref] = [];
+              var exists = xrefMap[ref].some(function(x) { return x.claimId === claim.id && x.measurement === ev.measurement; });
+              if (!exists) {
+                xrefMap[ref].push({ claimId: claim.id, claimTitle: claim.title, claimIcon: claim.icon, measurement: ev.measurement, evidenceSummary: ev.detail, verdict: ev.verdict });
+              }
+            }
+          });
+        });
+      }
+    });
+  });
+
+  // Add domain-based cross-references for entries not already matched
+  Object.keys(PHYS_DATASETS).forEach(function(dsKey) {
+    var claimIds = domainMap[dsKey] || [];
+    PHYS_DATASETS[dsKey].entries.forEach(function(entry) {
+      if (!entry.physproofRef) return;
+      var ref = entry.physproofRef;
+      claimIds.forEach(function(cid) {
+        var claim = NARRATIVE_CLAIMS.find(function(c) { return c.id === cid; });
+        if (!claim) return;
+        if (!xrefMap[ref]) xrefMap[ref] = [];
+        var exists = xrefMap[ref].some(function(x) { return x.claimId === cid; });
+        if (!exists) {
+          xrefMap[ref].push({ claimId: claim.id, claimTitle: claim.title, claimIcon: claim.icon, measurement: '', evidenceSummary: 'This measurement belongs to the ' + claim.title + ' evidence domain.', verdict: 'related' });
+        }
+      });
+    });
+  });
+
+  _xrefCache = xrefMap;
+  return xrefMap;
+}
+
+function renderCrossRefPanel(physproofRef, datasetKey) {
+  var xrefs = buildCrossReferences();
+  var matches = xrefs[physproofRef] || [];
+
+  // Also include domain-based claims from the dataset key
+  var domainMap = {
+    latticeQCD: ['mass-gap'],
+    bellTests: ['bell-nonlocality'],
+    bekenstein: ['bekenstein-info'],
+    spectral: ['spectral-prediction'],
+    pdg: ['mass-gap', 'spectral-prediction']
+  };
+  var domainClaims = domainMap[datasetKey] || [];
+  domainClaims.forEach(function(cid) {
+    var already = matches.some(function(m) { return m.claimId === cid; });
+    if (!already) {
+      var claim = NARRATIVE_CLAIMS.find(function(c) { return c.id === cid; });
+      if (claim) {
+        matches.push({ claimId: claim.id, claimTitle: claim.title, claimIcon: claim.icon, measurement: '', evidenceSummary: 'This measurement is part of the ' + claim.title + ' evidence domain.', verdict: 'related' });
+      }
+    }
+  });
+
+  var html = '<div class="explorer-xref-panel">'
+    + '<div class="explorer-xref-header">'
+    + '<span>Cross-References</span>'
+    + '<span class="explorer-xref-close" data-xref-close="true">Close</span>'
+    + '</div>';
+
+  if (matches.length === 0) {
+    html += '<div class="explorer-xref-empty">No direct theorem cross-references for this measurement.</div>';
+  } else {
+    matches.forEach(function(m) {
+      html += '<div class="explorer-xref-claim">'
+        + '<span class="explorer-xref-icon">' + (m.claimIcon || '') + '</span>'
+        + '<div>'
+        + '<div class="explorer-xref-title">' + esc(m.claimTitle) + '</div>'
+        + '<div class="explorer-xref-evidence">' + esc(m.evidenceSummary) + '</div>'
+        + '</div>'
+        + '</div>';
+    });
   }
 
   html += '</div>';
