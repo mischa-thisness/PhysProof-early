@@ -1011,4 +1011,257 @@ export const DATA_CSS = `
     grid-template-columns: 1fr;
   }
 }
+
+/* === Narrative Journey (Phase 6) === */
+
+/* 1. Layout container */
+.narrative-claim {
+  position: relative;
+  display: flex;
+  gap: 24px;
+  margin-bottom: 60px;
+  padding: 0 24px;
+}
+
+/* 2. Sticky graphic panel */
+.narrative-graphic {
+  position: sticky;
+  top: 80px;
+  align-self: flex-start;
+  height: calc(100vh - 120px);
+  width: 40%;
+  flex-shrink: 0;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 3. Graphic inner content */
+.narrative-graphic-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+.narrative-graphic-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+.narrative-graphic-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin-bottom: 8px;
+}
+.narrative-graphic-stage {
+  font-size: 14px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.narrative-graphic-content {
+  margin-top: 24px;
+  width: 100%;
+}
+
+/* 4. Steps column */
+.narrative-steps {
+  width: 60%;
+}
+
+/* 5. Individual step — DEFAULT opacity 1 for graceful degradation */
+.narrative-step {
+  min-height: 50vh;
+  padding: 40px 0;
+  opacity: 1;
+}
+/* Only dim steps when Scrollama is initialized */
+.scrollama-initialized .narrative-step {
+  opacity: 0.3;
+  transition: opacity 0.4s ease;
+}
+.scrollama-initialized .narrative-step.is-active {
+  opacity: 1;
+}
+
+/* 6. Stage label */
+.narrative-stage-label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  margin-top: 0;
+}
+
+/* 7. Plain language text */
+.narrative-plain {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--heading-color);
+  margin-bottom: 16px;
+}
+
+/* 8. Proof expand (details element) */
+.narrative-proof-expand {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+.narrative-proof-expand summary {
+  font-size: 14px;
+  color: var(--cyan);
+  font-weight: 600;
+}
+.narrative-lean-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  background: var(--bg1);
+  padding: 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+  white-space: pre;
+  color: var(--text-dim);
+  margin-top: 8px;
+}
+
+/* 9. Evidence items — DEFAULT visible for graceful degradation */
+.narrative-ev-item {
+  opacity: 1;
+  transform: translateY(0);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+}
+/* Only animate when Scrollama is initialized */
+.scrollama-initialized .narrative-ev-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.narrative-ev-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.narrative-ev-name {
+  font-weight: 600;
+  color: var(--heading-color);
+  font-size: 14px;
+}
+.narrative-ev-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--cyan);
+  margin-top: 4px;
+}
+.narrative-ev-detail {
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+.narrative-ev-source {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-style: italic;
+}
+.narrative-ev-icon {
+  margin-right: 6px;
+}
+.narrative-ev-icon.ev-proved { color: var(--green); }
+.narrative-ev-icon.ev-validates { color: var(--cyan); }
+.narrative-ev-icon.ev-supports { color: var(--amber); }
+.narrative-ev-icon.ev-consistent { color: var(--text-dim); }
+.narrative-ev-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 10. Verdict */
+.narrative-verdict-pass {
+  background: rgba(76, 175, 80, 0.1);
+  border: 1px solid var(--green);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.narrative-verdict-fail {
+  background: rgba(244, 67, 54, 0.1);
+  border: 1px solid var(--red);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.narrative-verdict-icon {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 12px;
+  color: var(--green);
+}
+.narrative-verdict-fail .narrative-verdict-icon {
+  color: var(--red);
+}
+.narrative-verdict-text {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--heading-color);
+  display: block;
+  margin-bottom: 8px;
+}
+.narrative-verdict-detail {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* 11. Progress bars in graphic panel */
+.narrative-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+/* 12. What remains */
+.narrative-remains {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.6;
+  padding: 16px;
+  background: var(--bg2);
+  border-radius: 8px;
+  border-left: 3px solid var(--amber);
+  margin-top: 16px;
+}
+
+/* 13. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .narrative-step { opacity: 1 !important; transition: none !important; }
+  .narrative-ev-item { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .narrative-verdict-icon { animation: none !important; }
+}
+
+/* 14. Mobile responsive */
+@media (max-width: 768px) {
+  .narrative-claim { flex-direction: column; padding: 0 16px; }
+  .narrative-graphic { position: relative; top: auto; width: 100%; height: auto; min-height: 200px; }
+  .narrative-steps { width: 100%; }
+  .narrative-step { min-height: auto; padding: 20px 0; }
+}
 `;

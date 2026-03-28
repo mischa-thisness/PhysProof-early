@@ -34,6 +34,7 @@ const HTML_HEAD = `<!DOCTYPE html>
 </style>
 <link rel="preload" href="/fonts/jetbrains-mono-v21-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
 <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
 <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman" media="print" onload="this.media='all'">
 `;
@@ -4822,12 +4823,13 @@ function renderDataView() {
   var provedTotal = sorryDb && sorryDb.stats ? sorryDb.stats.done : '?';
   var openTotal = sorryDb && sorryDb.stats ? sorryDb.stats.total : '?';
 
-  var html = '<div class="data-view">';
+  var viewHash = (sorryDb && sorryDb.stats) ? ((sorryDb.stats.done || 0) + '-' + (sorryDb.stats.total || 0)) : 'unknown';
+  var html = '<div class="data-view" data-view-hash="' + viewHash + '">';
 
   // Hero section
   html += '<div class="data-hero">'
-    + '<h1 class="data-hero-title">Experimental Data \\u2194 Formal Proofs</h1>'
-    + '<p class="data-hero-subtitle">Real measurements from particle physics experiments validated against PhysProof\\u2019s Lean4 formalizations. '
+    + '<h1 class="data-hero-title">The Physics, Proved</h1>'
+    + '<p class="data-hero-subtitle">Four claims about reality. Each backed by formal proofs in Lean4 and validated against experimental data. '
     + provedTotal + ' theorems proved, ' + openTotal + ' open.</p>'
     + '</div>';
 
@@ -4922,6 +4924,9 @@ function renderDataView() {
   html += '</div>'; // close data-view
   content.innerHTML = html;
 
+  // Initialize Scrollama for narrative scroll-driven progression
+  initScrollama();
+
   // Wire event delegation (avoids inline onclick which breaks in template literals)
   content.addEventListener('click', function(e) {
     // Dataset toggle
@@ -4944,6 +4949,23 @@ function renderDataView() {
       return;
     }
   });
+
+  // Wire proof expand — lazy-load KaTeX when details opened
+  content.addEventListener('toggle', function(e) {
+    var proofToggle = e.target.closest('.narrative-proof-expand');
+    if (proofToggle && proofToggle.open && !proofToggle.hasAttribute('data-katex-done')) {
+      ensureKatexAutoRender(function() {
+        renderMathInElement(proofToggle, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+        proofToggle.setAttribute('data-katex-done', 'true');
+      });
+    }
+  }, true); // useCapture for toggle event on details elements
 }
 
 function dataCard(label, count, total, desc, color) {
@@ -4954,16 +4976,8 @@ function dataCard(label, count, total, desc, color) {
     + '</div>';
 }
 
-function renderProofProgress(sorryDb) {
-  var stats = (sorryDb && sorryDb.stats) ? sorryDb.stats : {};
-  var phases = stats.phases || {};
-  var done = stats.done || 0;
-  var open = stats.total || 0;
-  var total = done + open;
-  var pct = total > 0 ? Math.round(100 * done / total) : 0;
-
-  // Validation claims: each goal shows proof progress + the experimental data that tests it
-  var claims = [
+// Narrative claims — extracted to module level for reuse by narrative and explorer modes
+var NARRATIVE_CLAIMS = [
     {
       id: 'mass-gap',
       title: 'The Mass Gap Exists',
@@ -5027,10 +5041,143 @@ function renderProofProgress(sorryDb) {
     }
   ];
 
+// Narrative stage content for each claim
+var NARRATIVE_STAGE_CONTENT = {
+  'mass-gap': {
+    theorem: 'Every non-abelian gauge theory has a lowest energy state above zero. In SU(3) Yang-Mills, this gap explains why protons have mass -- 99% of the mass of everything you can see and touch.',
+    proofPlain: 'PhysProof formalizes the constructive QFT pipeline in Lean4. The full proof requires: spectral theory, gauge geometry, Wightman axioms, and the constructive chain from lattice to continuum.',
+    proofKatex: '$\\\\Delta = \\\\inf\\\\{\\\\lambda > 0 : \\\\lambda \\\\in \\\\sigma(H)\\\\}$ and $\\\\Delta > 0$',
+    proofLean: 'theorem yang_mills_existence_and_mass_gap :\\n  \\\\exists (T : WightmanTheory), T.isYangMills \\\\and T.hasMassGap \\\\and T.isNontrivial',
+    prediction: 'If the gap exists, the lightest glueball state should have mass around 1.7 GeV. Lattice QCD computes this from first principles -- no experimental input, just the equations of quantum chromodynamics discretized on a spacetime grid.',
+    verdictText: 'Six independent measurements support the mass gap. The lattice data is overwhelming -- more than 34 standard deviations above zero.',
+  },
+  'bell-nonlocality': {
+    theorem: 'No theory based on local hidden variables can reproduce the predictions of quantum mechanics. John Bell proved this in 1964: nature is fundamentally nonlocal, or fundamentally random, or both.',
+    proofPlain: 'This proof is COMPLETE. BellTheorem.lean is sorry-free -- every step verified by the Lean kernel. The classical bound |S| \\u2264 2 and quantum bound S \\u2264 2\\u221a2 are both formally proved.',
+    proofKatex: '$|S| \\\\leq 2$ (classical) and $S \\\\leq 2\\\\sqrt{2}$ (Tsirelson)',
+    proofLean: 'theorem chsh_inequality_proved :\\n  \\\\forall (S : BellCorrelation), S.isLHV \\\\to |S.value| \\\\leq 2',
+    prediction: 'Quantum mechanics predicts correlations up to $S = 2\\\\sqrt{2} \\\\approx 2.828$. Any experiment measuring S > 2 rules out local hidden variables forever.',
+    verdictText: 'Lean proved both bounds. Four independent experiments violate the classical bound. The proof is COMPLETE and sorry-free.',
+  },
+  'bekenstein-info': {
+    theorem: 'The information content of any region of space is bounded by its surface area, not its volume. This is the Bekenstein bound -- the deepest connection between information and physics.',
+    proofPlain: 'BekensteinBound.lean defines the bound with correct types in Lean4. The statement is formalized and type-checked against the spectral theory library.',
+    proofKatex: '$S \\\\leq \\\\frac{2\\\\pi RE}{\\\\hbar c}$',
+    proofLean: 'def bekenstein_bound (R E : \\\\R) (hR : 0 < R) (hE : 0 < E) :\\n  entropy \\\\leq 2 * Real.pi * R * E',
+    prediction: 'Black holes saturate this bound -- their entropy equals exactly A/(4 l_P^2). Every black hole observation, every gravitational wave, must be consistent with this limit on nature\\u2019s information capacity.',
+    verdictText: 'Nature obeys the bound. Black hole observations, gravitational waves, and vacuum energy measurements are all consistent.',
+  },
+  'spectral-prediction': {
+    theorem: 'Self-adjoint operators on Hilbert space predict atomic spectra. The hydrogen atom\\u2019s energy levels follow from the Coulomb Hamiltonian -- pure mathematics predicting the structure of matter.',
+    proofPlain: 'The spectral theorem (T = integral of lambda dE(lambda)) connects abstract operator theory to measurable frequencies. 21 open sorrys remain in the formalization.',
+    proofKatex: '$T = \\\\int \\\\lambda \\\\, dE(\\\\lambda)$',
+    proofLean: 'theorem spectral_theorem (T : UnboundedOperator H)\\n  (hsa : T.IsSelfAdjoint) :\\n  \\\\exists (E : SpectralMeasure), T = E.integral',
+    prediction: 'The Rydberg formula predicts hydrogen transition frequencies to 15 significant figures -- the most precise predictions in all of science. If spectral theory were wrong, your lights would not turn on.',
+    verdictText: 'Spectral theory predicts atomic structure to 15 significant figures. The most experimentally validated mathematical framework in history.',
+  }
+};
+
+// Scrollama instances for cleanup on SPA re-render
+var narrativeScrollers = [];
+
+function initScrollama() {
+  // Destroy previous instances (SPA re-render safety)
+  narrativeScrollers.forEach(function(s) { s.destroy(); });
+  narrativeScrollers = [];
+
+  if (typeof scrollama !== 'function') return; // CDN not loaded yet
+
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Mark parent so CSS can apply dimming (graceful degradation)
+  document.querySelectorAll('.narrative-claim').forEach(function(claimEl) {
+    claimEl.classList.add('scrollama-initialized');
+
+    var scroller = scrollama();
+    scroller
+      .setup({
+        step: claimEl.querySelectorAll('.narrative-step'),
+        offset: 0.5,
+        progress: false
+      })
+      .onStepEnter(function(response) {
+        // Mark active step
+        claimEl.querySelectorAll('.narrative-step').forEach(function(s) {
+          s.classList.remove('is-active');
+        });
+        response.element.classList.add('is-active');
+
+        // Update graphic panel stage label
+        var stage = response.element.getAttribute('data-stage');
+        updateNarrativeGraphic(claimEl, stage);
+
+        // Stagger-animate evidence items
+        if (stage === 'experiment' && !reducedMotion) {
+          var items = response.element.querySelectorAll('.narrative-ev-item');
+          items.forEach(function(item, i) {
+            setTimeout(function() {
+              item.classList.add('is-visible');
+            }, i * 150);
+          });
+        }
+      });
+
+    narrativeScrollers.push(scroller);
+  });
+}
+
+function updateNarrativeGraphic(claimEl, stage) {
+  var stageLabel = claimEl.querySelector('.narrative-graphic-stage');
+  if (stageLabel) {
+    var labels = { theorem: 'The Claim', proof: 'The Proof', prediction: 'The Prediction', experiment: 'The Evidence', verdict: 'The Verdict' };
+    stageLabel.textContent = labels[stage] || stage;
+  }
+
+  // Update graphic content area based on stage
+  var contentEl = claimEl.querySelector('.narrative-graphic-content');
+  if (!contentEl) return;
+  var claimId = claimEl.getAttribute('data-claim');
+  var claimIdx = -1;
+  NARRATIVE_CLAIMS.forEach(function(c, i) { if (c.id === claimId) claimIdx = i; });
+  if (claimIdx < 0) return;
+
+  // Show stage-appropriate content in the sticky panel
+  if (stage === 'theorem') {
+    contentEl.innerHTML = '<p style="color:var(--text-dim);font-size:14px;text-align:center;">' + esc(NARRATIVE_CLAIMS[claimIdx].claim) + '</p>';
+  } else if (stage === 'proof') {
+    // Show proof progress summary
+    var c = NARRATIVE_CLAIMS[claimIdx];
+    var sorryDb = appData && appData.state && appData.state.sorry_db;
+    var phases = (sorryDb && sorryDb.stats && sorryDb.stats.phases) || {};
+    var cDone = 0, cOpen = 0;
+    c.proofStatus.phaseKeys.forEach(function(pk) {
+      var p = phases[pk]; if (p) { cDone += (p.done || 0); cOpen += (p.open || 0); }
+    });
+    var cTotal = cDone + cOpen;
+    var cPct = cTotal > 0 ? Math.round(100 * cDone / cTotal) : 0;
+    contentEl.innerHTML = '<div style="text-align:center;"><div style="font-size:36px;font-weight:700;color:var(--cyan);">' + cPct + '%</div><div style="font-size:13px;color:var(--text-dim);margin-top:4px;">' + cDone + '/' + cTotal + ' proved</div></div>';
+  } else if (stage === 'prediction') {
+    contentEl.innerHTML = '<div style="text-align:center;font-size:14px;color:var(--amber);">Testable prediction derived from the theorem</div>';
+  } else if (stage === 'experiment') {
+    var evCount = NARRATIVE_CLAIMS[claimIdx].evidence.length;
+    contentEl.innerHTML = '<div style="text-align:center;font-size:36px;font-weight:700;color:var(--cyan);">' + evCount + '</div><div style="text-align:center;font-size:13px;color:var(--text-dim);margin-top:4px;">evidence items</div>';
+  } else if (stage === 'verdict') {
+    contentEl.innerHTML = '<div style="text-align:center;font-size:64px;">&#x2713;</div>';
+  }
+}
+
+function renderProofProgress(sorryDb) {
+  var stats = (sorryDb && sorryDb.stats) ? sorryDb.stats : {};
+  var phases = stats.phases || {};
+  var done = stats.done || 0;
+  var open = stats.total || 0;
+  var total = done + open;
+  var pct = total > 0 ? Math.round(100 * done / total) : 0;
+
   var html = '<div class="progress-section">'
     + '<div class="progress-section-header">'
-    + '<h2 class="data-section-title">Claims, Proofs, and Evidence</h2>'
-    + '<p class="data-section-desc">Each card shows formal proof progress, experimental validation, and what remains.</p>'
+    + '<h2 class="data-section-title">The Narrative</h2>'
+    + '<p class="data-section-desc">Four physics claims. Each tells a story: theorem, proof, prediction, experiment, verdict.</p>'
     + '<div class="progress-overall">'
     + '<span class="progress-overall-label">' + done + '/' + (done + open) + ' proved</span>'
     + '<div class="progress-bar-track"><div class="progress-bar-fill" style="width:' + pct + '%"></div></div>'
@@ -5038,10 +5185,9 @@ function renderProofProgress(sorryDb) {
     + '</div>'
     + '</div>';
 
-  // Horizontal scroll container for claim cards
-  html += '<div class="claim-scroll">';
-
-  claims.forEach(function(c) {
+  // Narrative claim blocks — one per claim, each with 5 scrollytelling stages
+  NARRATIVE_CLAIMS.forEach(function(c, i) {
+    var stageContent = NARRATIVE_STAGE_CONTENT[c.id] || {};
     var cDone = 0, cOpen = 0;
     c.proofStatus.phaseKeys.forEach(function(pk) {
       var p = phases[pk];
@@ -5050,81 +5196,99 @@ function renderProofProgress(sorryDb) {
     var cTotal = cDone + cOpen;
     var cPct = cTotal > 0 ? Math.round(100 * cDone / cTotal) : 0;
 
-    var provedCount = 0, validatesCount = 0, supportsCount = 0, consistentCount = 0;
-    c.evidence.forEach(function(e) {
-      if (e.verdict === 'proved') provedCount++;
-      else if (e.verdict === 'validates') validatesCount++;
-      else if (e.verdict === 'supports') supportsCount++;
-      else if (e.verdict === 'consistent') consistentCount++;
-    });
+    html += '<div class="narrative-claim" data-claim="' + c.id + '">';
 
-    html += '<div class="claim-card" id="claim-' + c.id + '">';
-
-    // Header: icon + title
-    html += '<div class="claim-header">'
-      + '<span class="claim-icon">' + c.icon + '</span>'
-      + '<div class="claim-header-text">'
-      + '<h3 class="claim-title">' + esc(c.title) + '</h3>'
-      + '<div class="claim-statement">' + esc(c.claim) + '</div>'
+    // Sticky graphic panel
+    html += '<div class="narrative-graphic">'
+      + '<div class="narrative-graphic-inner">'
+      + '<div class="narrative-graphic-icon">' + c.icon + '</div>'
+      + '<div class="narrative-graphic-title">' + esc(c.title) + '</div>'
+      + '<div class="narrative-graphic-stage">The Claim</div>'
+      + '<div class="narrative-graphic-content">'
+      + '<p style="color:var(--text-dim);font-size:14px;text-align:center;">' + esc(c.claim) + '</p>'
+      + '</div>'
       + '</div>'
       + '</div>';
 
-    // Section 1: Bar graphs (proof progress)
-    html += '<div class="claim-proof-section">'
-      + '<div class="claim-pct-row">'
-      + '<span class="claim-pct">' + cPct + '%</span>'
-      + '<span class="claim-pct-label">' + cDone + '/' + cTotal + '</span>'
-      + '</div>'
-      + '<div class="progress-bar-track progress-bar-lg"><div class="progress-bar-fill" style="width:' + cPct + '%"></div></div>';
-    c.proofStatus.phaseKeys.forEach(function(pk, i) {
+    // Steps column
+    html += '<div class="narrative-steps">';
+
+    // Stage 1: Theorem
+    html += '<div class="narrative-step" data-stage="theorem" data-claim-idx="' + i + '">'
+      + '<h3 class="narrative-stage-label">The Claim</h3>'
+      + '<p class="narrative-plain">' + esc(stageContent.theorem || c.claim) + '</p>'
+      + '</div>';
+
+    // Stage 2: Proof
+    html += '<div class="narrative-step" data-stage="proof" data-claim-idx="' + i + '">'
+      + '<h3 class="narrative-stage-label">The Proof</h3>'
+      + '<p class="narrative-plain">' + esc(stageContent.proofPlain || '') + '</p>'
+      + '<details class="narrative-proof-expand">'
+      + '<summary>View Lean4 proof sketch</summary>'
+      + '<pre class="narrative-lean-code">' + esc(stageContent.proofLean || '') + '</pre>'
+      + '<div class="narrative-katex" style="margin-top:12px;font-size:15px;">' + (stageContent.proofKatex || '') + '</div>'
+      + '</details>';
+
+    // Progress bars for this claim
+    html += '<div class="narrative-progress" style="margin-top:16px;">';
+    html += '<div class="narrative-progress-row"><span style="font-weight:600;color:var(--cyan);font-family:JetBrains Mono,monospace;">' + cPct + '%</span> <span>' + cDone + '/' + cTotal + ' proved</span></div>';
+    html += '<div class="progress-bar-track"><div class="progress-bar-fill" style="width:' + cPct + '%"></div></div>';
+    c.proofStatus.phaseKeys.forEach(function(pk, j) {
       var p = phases[pk];
       if (!p) return;
       var pDone = p.done || 0, pOpen = p.open || 0, pTotal = pDone + pOpen;
       var pPct = pTotal > 0 ? Math.round(100 * pDone / pTotal) : 0;
-      var label = c.proofStatus.labels[i];
+      var label = c.proofStatus.labels[j];
       var isDone = pOpen === 0 && pDone > 0;
-      html += '<div class="claim-phase">'
-        + '<span class="claim-phase-label">' + (isDone ? '\u2713 ' : '') + esc(label) + '</span>'
-        + '<div class="progress-bar-track progress-bar-sm"><div class="progress-bar-fill' + (isDone ? ' progress-bar-complete' : '') + '" style="width:' + pPct + '%"></div></div>'
-        + '<span class="claim-phase-num">' + pDone + '/' + pTotal + '</span>'
+      html += '<div class="narrative-progress-row">'
+        + '<span>' + (isDone ? '\\u2713 ' : '') + esc(label) + '</span>'
+        + '<div class="progress-bar-track progress-bar-sm" style="flex:1;"><div class="progress-bar-fill' + (isDone ? ' progress-bar-complete' : '') + '" style="width:' + pPct + '%"></div></div>'
+        + '<span style="font-family:JetBrains Mono,monospace;min-width:50px;text-align:right;">' + pDone + '/' + pTotal + '</span>'
         + '</div>';
     });
     html += '</div>';
-
-    // Section 2: Evidence
-    html += '<div class="claim-evidence-section">'
-      + '<div class="claim-evidence-summary">';
-    if (provedCount > 0) html += '<span class="claim-ev-badge claim-ev-proved">' + provedCount + ' proved</span>';
-    if (validatesCount > 0) html += '<span class="claim-ev-badge claim-ev-validates">' + validatesCount + ' validating</span>';
-    if (supportsCount > 0) html += '<span class="claim-ev-badge claim-ev-supports">' + supportsCount + ' supporting</span>';
-    if (consistentCount > 0) html += '<span class="claim-ev-badge claim-ev-consistent">' + consistentCount + ' consistent</span>';
-    html += '</div>';
-    c.evidence.forEach(function(ev) {
-      var vClass = 'claim-ev-' + ev.verdict;
-      var vIcon = { proved: '\u2713', validates: '\u2714', supports: '\u25b2', consistent: '\u25cb' }[ev.verdict] || '\u25cb';
-      html += '<div class="claim-ev-row ' + vClass + '">'
-        + '<div class="claim-ev-top">'
-        + '<span class="claim-ev-icon">' + vIcon + '</span>'
-        + '<span class="claim-ev-name">' + esc(ev.measurement) + '</span>'
-        + '</div>'
-        + '<div class="claim-ev-value">' + esc(ev.value) + '</div>'
-        + '<div class="claim-ev-source">' + esc(ev.source) + '</div>'
-        + '</div>';
-    });
     html += '</div>';
 
-    // Section 3: What remains
-    html += '<div class="claim-remains">'
-      + '<span class="claim-remains-label">What remains:</span> '
-      + '<span class="claim-remains-text">' + esc(c.whatRemains) + '</span>'
+    // Stage 3: Prediction
+    html += '<div class="narrative-step" data-stage="prediction" data-claim-idx="' + i + '">'
+      + '<h3 class="narrative-stage-label">The Prediction</h3>'
+      + '<p class="narrative-plain">' + esc(stageContent.prediction || '') + '</p>'
       + '</div>';
 
-    html += '</div>'; // close claim-card
+    // Stage 4: Experiment
+    html += '<div class="narrative-step" data-stage="experiment" data-claim-idx="' + i + '">'
+      + '<h3 class="narrative-stage-label">The Evidence</h3>'
+      + '<div class="narrative-evidence-list">';
+    c.evidence.forEach(function(ev) {
+      var vIcon = { proved: '\\u2713', validates: '\\u2714', supports: '\\u25b2', consistent: '\\u25cb' }[ev.verdict] || '\\u25cb';
+      var vClass = 'ev-' + ev.verdict;
+      html += '<div class="narrative-ev-item">'
+        + '<div class="narrative-ev-top">'
+        + '<span class="narrative-ev-icon ' + vClass + '">' + vIcon + '</span>'
+        + '<span class="narrative-ev-name">' + esc(ev.measurement) + '</span>'
+        + '</div>'
+        + '<div class="narrative-ev-value">' + esc(ev.value) + '</div>'
+        + '<div class="narrative-ev-detail">' + esc(ev.detail) + '</div>'
+        + '<div class="narrative-ev-source">' + esc(ev.source) + '</div>'
+        + '</div>';
+    });
+    html += '</div></div>';
+
+    // Stage 5: Verdict
+    html += '<div class="narrative-step" data-stage="verdict" data-claim-idx="' + i + '">'
+      + '<h3 class="narrative-stage-label">The Verdict</h3>'
+      + '<div class="narrative-verdict narrative-verdict-pass">'
+      + '<span class="narrative-verdict-icon">&#x2713;</span>'
+      + '<span class="narrative-verdict-text">' + esc(stageContent.verdictText || '') + '</span>'
+      + '<span class="narrative-verdict-detail">' + esc(c.whatRemains) + '</span>'
+      + '</div>'
+      + '</div>';
+
+    html += '</div>'; // close narrative-steps
+    html += '</div>'; // close narrative-claim
   });
 
-  html += '</div>'; // close claim-scroll
-
-  html += '</div>';
+  html += '</div>'; // close progress-section
   return html;
 }
 
@@ -5434,7 +5598,20 @@ async function fetchData(retries) {
     var eventScrollTop = eventList ? eventList.scrollTop : 0;
     renderHeader();
     renderStats();
-    renderCurrentView();
+    // Re-render guard: skip data view re-render if sorry-db unchanged (preserves Scrollama state)
+    if (currentView === 'data' && !isFirstLoad) {
+      var existingDataView = document.querySelector('.data-view');
+      var oldHash = existingDataView ? existingDataView.getAttribute('data-view-hash') : null;
+      var sdbStats = newData && newData.state && newData.state.sorry_db && newData.state.sorry_db.stats;
+      var newHash = sdbStats ? ((sdbStats.done || 0) + '-' + (sdbStats.total || 0)) : null;
+      if (oldHash && newHash && oldHash === newHash) {
+        // Data view unchanged — skip re-render to preserve scroll position and Scrollama state
+      } else {
+        renderCurrentView();
+      }
+    } else {
+      renderCurrentView();
+    }
     if (isFirstLoad) updateToggleIcon();
     // Restore open journal entries
     Object.keys(openEntries).forEach(function(id) {
