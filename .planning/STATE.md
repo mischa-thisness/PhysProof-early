@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: verifying
-stopped_at: Completed 11-01-PLAN.md
-last_updated: "2026-03-28T02:12:45.077Z"
+stopped_at: Completed 12-01-PLAN.md
+last_updated: "2026-03-28T02:20:19.360Z"
 last_activity: 2026-03-28
 progress:
   total_phases: 13
-  completed_phases: 10
+  completed_phases: 11
   total_plans: 19
-  completed_plans: 15
+  completed_plans: 16
   percent: 86
 ---
 
@@ -21,12 +21,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-26)
 
 **Core value:** Prove that formal mathematics predicts reality -- every theorem linked to real experimental data, accessible to anyone with curiosity.
-**Current focus:** Phase 11 — historical-timeline
+**Current focus:** Phase 12 — mass-gap-pipeline-visualization
 
 ## Current Position
 
-Phase: 12
-Plan: Not started
+Phase: 12 (mass-gap-pipeline-visualization) — EXECUTING
+Plan: 1 of 1
 Status: Phase complete — ready for verification
 Last activity: 2026-03-28
 
@@ -66,6 +66,7 @@ Progress: [=========-] 86%
 | Phase 09 P01 | 3min | 2 tasks | 2 files |
 | Phase 10 P01 | 4min | 2 tasks | 3 files |
 | Phase 11 P01 | 4min | 2 tasks | 3 files |
+| Phase 12 P01 | 8min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -97,6 +98,8 @@ Recent decisions affecting current work:
 - [Phase 10]: Button always rendered (not D3-gated) since HTML built server-side; launchContradiction handles no-D3 gracefully
 - [Phase 11]: Three vertical rows for timeline marker types (theorem, experiment, physproof) to prevent overlap
 - [Phase 11]: Span connectors as diagonal dashed lines between theorem/experiment rows with centered year-gap labels
+- [Phase 12]: Accordion UX: only one pipeline card expanded at a time
+- [Phase 12]: Sorry status computed by matching sorryDb entries against step leanModule prefix
 
 ### Pending Todos
 
@@ -110,6 +113,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T02:12:09.928Z
-Stopped at: Completed 11-01-PLAN.md
+Last session: 2026-03-28T02:20:19.358Z
+Stopped at: Completed 12-01-PLAN.md
 Resume file: None

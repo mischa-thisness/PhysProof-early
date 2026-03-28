@@ -25,7 +25,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 9: Live Computation** - Real-time PDG value fetching with Lean-proved bound comparison and pass/fail indicators
 - [x] **Phase 10: Contradiction Detector** - "What if this violated the bound?" cascading failure visualization with D3.js ripple (completed 2026-03-28)
 - [x] **Phase 11: Historical Timeline** - When theorems were proved vs when experiments confirmed them, with PhysProof overlay (completed 2026-03-28)
-- [ ] **Phase 12: Mass Gap Pipeline Visualization** - Interactive 7-step lattice QCD to continuum flow with drill-down steps
+- [x] **Phase 12: Mass Gap Pipeline Visualization** - Interactive 7-step lattice QCD to continuum flow with drill-down steps (completed 2026-03-28)
 - [ ] **Phase 13: Accessibility & Polish** - Semantic HTML, ARIA roles, keyboard navigation, reduced motion, responsive layout
 
 ## Phase Details
@@ -193,9 +193,9 @@ Plans:
   1. The mass gap pipeline visualization shows all 7 steps from lattice gauge theory to continuum limit
   2. Each step is clickable, expanding to show the Lean module, sorry status, and a plain-language explanation
   3. The flow animates forward, showing how each step feeds the next
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 Plans:
-- [ ] 12-01-PLAN.md -- Interactive pipeline with expand/collapse, D3 flow animation, sorry status, smoke test (VIZ-04)
+- [x] 12-01-PLAN.md -- Interactive pipeline with expand/collapse, D3 flow animation, sorry status, smoke test (VIZ-04)
 **UI hint**: yes
 
 ### Phase 13: Accessibility & Polish
@@ -234,5 +234,5 @@ Note: Phase 5 (Data Pipeline) can execute in parallel with Phases 1-4 (Lean work
 | 9. Live Computation | 0/1 | Planning complete | - |
 | 10. Contradiction Detector | 1/1 | Complete    | 2026-03-28 |
 | 11. Historical Timeline | 1/1 | Complete    | 2026-03-28 |
-| 12. Mass Gap Pipeline Visualization | 0/1 | Planning complete | - |
+| 12. Mass Gap Pipeline Visualization | 1/1 | Complete   | 2026-03-28 |
 | 13. Accessibility & Polish | 0/2 | Planning complete | - |
