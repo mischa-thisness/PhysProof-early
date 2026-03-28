@@ -1285,4 +1285,23 @@ export const DATA_CSS = `
 @media (prefers-reduced-motion: reduce) {
   .claim-subgraph circle { transition: none !important; }
 }
+
+/* Pipeline animation (Phase 7, Plan 02) */
+.pipeline-anim {
+  width: 100%;
+  max-height: 140px;
+}
+/* Error bars chart (Phase 7, Plan 02) */
+.error-bars {
+  width: 100%;
+  max-height: 300px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pipeline-anim circle,
+  .error-bars circle { transition: none !important; }
+}
+@media (max-width: 768px) {
+  .pipeline-anim { max-height: 280px; }
+  .error-bars { max-height: 200px; }
+}
 `;

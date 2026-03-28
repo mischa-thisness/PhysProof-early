@@ -5352,6 +5352,242 @@ function renderSubgraph(containerEl, graphData) {
   return simulation;
 }
 
+function renderPipeline(containerEl, claimId, animateNow) {
+  var w = containerEl.clientWidth || 400;
+  var h = 120;
+  var stages = [
+    { label: 'Theorem', color: 'var(--purple)' },
+    { label: 'Prediction', color: 'var(--cyan)' },
+    { label: 'Measurement', color: 'var(--amber)' },
+    { label: 'Verdict', color: 'var(--green)' }
+  ];
+  var stageW = w / stages.length;
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Check if animation already played for this claim
+  var playedKey = 'data-pipeline-played-' + claimId;
+  var alreadyPlayed = containerEl.hasAttribute(playedKey);
+
+  d3.select(containerEl).select('svg.pipeline-anim').remove();
+
+  var svg = d3.select(containerEl)
+    .append('svg')
+    .attr('class', 'pipeline-anim')
+    .attr('viewBox', '0 0 ' + w + ' ' + h)
+    .attr('role', 'img')
+    .attr('aria-label', 'Proof to data pipeline: Theorem, Prediction, Measurement, Verdict');
+
+  var shouldAnimate = animateNow && !reducedMotion && !alreadyPlayed;
+
+  stages.forEach(function(stage, i) {
+    var cx = stageW * i + stageW / 2;
+    var cy = h / 2;
+    var g = svg.append('g').attr('class', 'pipeline-stage-' + i);
+
+    // Connection line (not for first stage)
+    if (i > 0) {
+      g.append('line')
+        .attr('x1', stageW * (i - 1) + stageW / 2 + 20)
+        .attr('y1', cy)
+        .attr('x2', cx - 20)
+        .attr('y2', cy)
+        .attr('stroke', 'var(--border)')
+        .attr('stroke-width', 2)
+        .attr('stroke-dasharray', '4 3');
+    }
+
+    // Circle
+    g.append('circle')
+      .attr('cx', cx)
+      .attr('cy', cy)
+      .attr('r', 18)
+      .attr('fill', 'var(--bg2)')
+      .attr('stroke', 'var(--border)')
+      .attr('stroke-width', 2);
+
+    // Label
+    g.append('text')
+      .attr('x', cx)
+      .attr('y', cy + 36)
+      .attr('text-anchor', 'middle')
+      .attr('font-size', '11px')
+      .attr('fill', 'var(--text-dim)')
+      .text(stage.label);
+
+    // Initial state: dimmed if animating, full if not
+    g.style('opacity', shouldAnimate ? 0.2 : 1);
+  });
+
+  if (shouldAnimate) {
+    // Animate stages sequentially
+    stages.forEach(function(stage, i) {
+      svg.select('.pipeline-stage-' + i)
+        .transition()
+        .delay(i * 700)
+        .duration(500)
+        .ease(d3.easeCubicOut)
+        .style('opacity', 1);
+
+      svg.select('.pipeline-stage-' + i + ' circle')
+        .transition()
+        .delay(i * 700)
+        .duration(500)
+        .attr('fill', stage.color)
+        .attr('stroke', stage.color);
+
+      if (i > 0) {
+        svg.select('.pipeline-stage-' + i + ' line')
+          .transition()
+          .delay(i * 700)
+          .duration(300)
+          .attr('stroke', stage.color)
+          .attr('stroke-dasharray', 'none');
+      }
+    });
+    containerEl.setAttribute(playedKey, '1');
+  } else {
+    // Reduced motion, already played, or no animation: show final state
+    stages.forEach(function(stage, i) {
+      svg.select('.pipeline-stage-' + i + ' circle')
+        .attr('fill', stage.color)
+        .attr('stroke', stage.color);
+      if (i > 0) {
+        svg.select('.pipeline-stage-' + i + ' line')
+          .attr('stroke', stage.color)
+          .attr('stroke-dasharray', 'none');
+      }
+    });
+  }
+}
+
+function renderErrorBars(containerEl, evidence) {
+  // Parse numeric evidence entries: "1.710 +/- 0.050 GeV" -> {value: 1.710, uncertainty: 0.050}
+  var valueRe = /^([\d.]+)\s*[\u00b1\xb1\+\-\/]+\s*([\d.]+)/;
+  var numericData = [];
+  evidence.forEach(function(ev) {
+    if (!ev.value) return;
+    var m = ev.value.match(valueRe);
+    if (m) {
+      numericData.push({
+        label: ev.measurement || 'Unknown',
+        value: parseFloat(m[1]),
+        uncertainty: parseFloat(m[2]),
+        source: ev.source || '',
+        verdict: ev.verdict || ''
+      });
+    }
+  });
+  if (numericData.length === 0) return;
+
+  var w = containerEl.clientWidth || 400;
+  var h = Math.min(300, Math.max(200, (containerEl.clientHeight || 300) - 60));
+  var margin = { top: 20, right: 20, bottom: 50, left: 50 };
+
+  d3.select(containerEl).select('svg.error-bars').remove();
+
+  var svg = d3.select(containerEl)
+    .append('svg')
+    .attr('class', 'error-bars')
+    .attr('viewBox', '0 0 ' + w + ' ' + h)
+    .attr('role', 'img')
+    .attr('aria-label', 'Measurement values with error bars');
+
+  // Scales
+  var xScale = d3.scaleBand()
+    .domain(numericData.map(function(d) { return d.label; }))
+    .range([margin.left, w - margin.right])
+    .padding(0.3);
+
+  var allVals = [];
+  numericData.forEach(function(d) {
+    allVals.push(d.value - d.uncertainty);
+    allVals.push(d.value + d.uncertainty);
+  });
+  var yMin = d3.min(allVals);
+  var yMax = d3.max(allVals);
+  // Add padding: if range is tiny, expand it
+  var yRange = yMax - yMin;
+  if (yRange < 0.001) yRange = 1;
+  var yScale = d3.scaleLinear()
+    .domain([yMin - yRange * 0.15, yMax + yRange * 0.15])
+    .range([h - margin.bottom, margin.top]);
+
+  // Draw error bars (vertical lines + caps + circles)
+  var tip = ensureTooltip();
+  numericData.forEach(function(d) {
+    var cx = xScale(d.label) + xScale.bandwidth() / 2;
+    var yHi = yScale(d.value + d.uncertainty);
+    var yLo = yScale(d.value - d.uncertainty);
+    var yMid = yScale(d.value);
+
+    // Vertical bar
+    svg.append('line')
+      .attr('x1', cx).attr('y1', yHi)
+      .attr('x2', cx).attr('y2', yLo)
+      .attr('stroke', 'var(--cyan)')
+      .attr('stroke-width', 2);
+
+    // Top cap
+    svg.append('line')
+      .attr('x1', cx - 4).attr('y1', yHi)
+      .attr('x2', cx + 4).attr('y2', yHi)
+      .attr('stroke', 'var(--cyan)')
+      .attr('stroke-width', 2);
+
+    // Bottom cap
+    svg.append('line')
+      .attr('x1', cx - 4).attr('y1', yLo)
+      .attr('x2', cx + 4).attr('y2', yLo)
+      .attr('stroke', 'var(--cyan)')
+      .attr('stroke-width', 2);
+
+    // Central circle
+    svg.append('circle')
+      .attr('cx', cx).attr('cy', yMid)
+      .attr('r', 5)
+      .attr('fill', 'var(--cyan)')
+      .attr('stroke', 'var(--bg1)')
+      .attr('stroke-width', 1.5)
+      .style('cursor', 'pointer')
+      .attr('aria-label', d.label + ': ' + d.value + ' plus or minus ' + d.uncertainty)
+      .on('mouseover', (function(dd) {
+        return function(event) {
+          tip.innerHTML = '<strong>' + esc(dd.label) + '</strong><br>'
+            + 'Value: ' + dd.value + ' &plusmn; ' + dd.uncertainty + '<br>'
+            + '<span style="color:var(--text-dim)">' + esc(dd.source) + '</span>';
+          tip.style.left = (event.clientX + 12) + 'px';
+          tip.style.top = (event.clientY - 10) + 'px';
+          tip.style.opacity = '1';
+        };
+      })(d))
+      .on('mouseout', function() {
+        tip.style.opacity = '0';
+      })
+      .on('mousemove', function(event) {
+        tip.style.left = (event.clientX + 12) + 'px';
+        tip.style.top = (event.clientY - 10) + 'px';
+      });
+  });
+
+  // X-axis labels
+  var shouldRotate = numericData.length > 3;
+  svg.append('g')
+    .selectAll('text')
+    .data(numericData)
+    .join('text')
+    .attr('x', function(d) { return xScale(d.label) + xScale.bandwidth() / 2; })
+    .attr('y', h - margin.bottom + 16)
+    .attr('text-anchor', shouldRotate ? 'end' : 'middle')
+    .attr('font-size', '10px')
+    .attr('fill', 'var(--text-dim)')
+    .attr('transform', function(d) {
+      if (!shouldRotate) return '';
+      var x = xScale(d.label) + xScale.bandwidth() / 2;
+      return 'rotate(-30,' + x + ',' + (h - margin.bottom + 16) + ')';
+    })
+    .text(function(d) { return d.label.length > 20 ? d.label.slice(0, 18) + '\u2026' : d.label; });
+}
+
 function updateNarrativeGraphic(claimEl, stage) {
   var stageLabel = claimEl.querySelector('.narrative-graphic-stage');
   if (stageLabel) {
@@ -5394,10 +5630,25 @@ function updateNarrativeGraphic(claimEl, stage) {
     var cPct = cTotal > 0 ? Math.round(100 * cDone / cTotal) : 0;
     contentEl.innerHTML = '<div style="text-align:center;"><div style="font-size:36px;font-weight:700;color:var(--cyan);">' + cPct + '%</div><div style="font-size:13px;color:var(--text-dim);margin-top:4px;">' + cDone + '/' + cTotal + ' proved</div></div>';
   } else if (stage === 'prediction') {
-    contentEl.innerHTML = '<div style="text-align:center;font-size:14px;color:var(--amber);">Testable prediction derived from the theorem</div>';
+    if (hasD3) {
+      contentEl.innerHTML = '';
+      renderPipeline(contentEl, claimId, true);
+    } else {
+      contentEl.innerHTML = '<div style="text-align:center;font-size:14px;color:var(--amber);">Testable prediction derived from the theorem</div>';
+    }
   } else if (stage === 'experiment') {
-    var evCount = NARRATIVE_CLAIMS[claimIdx].evidence.length;
-    contentEl.innerHTML = '<div style="text-align:center;font-size:36px;font-weight:700;color:var(--cyan);">' + evCount + '</div><div style="text-align:center;font-size:13px;color:var(--text-dim);margin-top:4px;">evidence items</div>';
+    if (hasD3) {
+      contentEl.innerHTML = '';
+      renderErrorBars(contentEl, NARRATIVE_CLAIMS[claimIdx].evidence);
+      // If no numeric data rendered (all non-numeric evidence), show fallback
+      if (!contentEl.querySelector('svg.error-bars')) {
+        var evCount = NARRATIVE_CLAIMS[claimIdx].evidence.length;
+        contentEl.innerHTML = '<div style="text-align:center;font-size:36px;font-weight:700;color:var(--cyan);">' + evCount + '</div><div style="text-align:center;font-size:13px;color:var(--text-dim);margin-top:4px;">evidence items</div>';
+      }
+    } else {
+      var evCount = NARRATIVE_CLAIMS[claimIdx].evidence.length;
+      contentEl.innerHTML = '<div style="text-align:center;font-size:36px;font-weight:700;color:var(--cyan);">' + evCount + '</div><div style="text-align:center;font-size:13px;color:var(--text-dim);margin-top:4px;">evidence items</div>';
+    }
   } else if (stage === 'verdict') {
     contentEl.innerHTML = '<div style="text-align:center;font-size:64px;">&#x2713;</div>';
   }
