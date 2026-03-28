@@ -524,8 +524,8 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .sysmetrics-row > .sysm-group + .sysm-group { border-left: 1px solid var(--border); padding-left: 12px; }
 .sysmetrics-cell { display: flex; align-items: center; gap: 4px; min-width: 0; flex: 1 1 0; }
 .sysmetrics-cell svg { flex: 1 1 0; min-width: 40px; }
-.sysmetrics-label { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #a28de8; min-width: 30px; flex-shrink: 0; }
-.sysmetrics-val { font-size: 9px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0; color: #a28de8; }
+.sysmetrics-label { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #a08be4; min-width: 30px; flex-shrink: 0; }
+.sysmetrics-val { font-size: 9px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0; color: #a08be4; }
 .sysmetrics-bar { flex: 1 1 0; min-width: 40px; height: 4px; background: var(--bg); border-radius: 2px; overflow: hidden; border: 1px solid var(--border); display: flex; }
 .sysmetrics-core { flex: 0 0 auto; width: 3px; height: 10px; border-radius: 1px; }
 .sysmetrics-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
@@ -534,15 +534,15 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   width: 14px; height: 14px; border-radius: 50%; overflow: visible; position: relative; z-index: 1;
   background: radial-gradient(circle at 36% 30%,
     rgba(255,255,255,0.95) 0%,
-    rgba(190,235,255,0.75) 20%,
-    rgba(120,210,240,0.55) 45%,
-    rgba(60,160,210,0.4) 70%,
-    rgba(30,100,180,0.3) 100%);
+    rgba(210,195,255,0.75) 20%,
+    rgba(175,155,240,0.55) 45%,
+    rgba(140,115,210,0.4) 70%,
+    rgba(100,80,180,0.3) 100%);
   box-shadow:
     0 3px 6px rgba(0,0,0,0.4),
-    0 0 24px 8px rgba(6,182,212,0.7),
-    0 0 50px 18px rgba(6,182,212,0.3),
-    0 0 80px 30px rgba(6,182,212,0.1),
+    0 0 24px 8px rgba(160,139,228,0.7),
+    0 0 50px 18px rgba(160,139,228,0.3),
+    0 0 80px 30px rgba(160,139,228,0.1),
     inset 0 -3px 5px rgba(180,120,220,0.3),
     inset 0 2px 3px rgba(255,255,255,0.5);
   animation: opalite-glow 5s ease-in-out infinite;
@@ -568,22 +568,22 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .opalite-moon {
   position: absolute; border-radius: 50%; pointer-events: none;
   width: 3.5px; height: 3.5px; top: -1.75px; left: -1.75px;
-  background: radial-gradient(circle at 40% 35%, #fff 0%, #c4b3f0 50%, #a28de8 100%);
-  box-shadow: 0 0 5px 2px rgba(162,141,232,0.5), 0 0 10px 3px rgba(162,141,232,0.2);
+  background: radial-gradient(circle at 40% 35%, #fff 0%, #c4b3f0 50%, #a08be4 100%);
+  box-shadow: 0 0 5px 2px rgba(160,139,228,0.5), 0 0 10px 3px rgba(160,139,228,0.2);
 }
-.sysmetrics-dot-agents { background: var(--green); box-shadow: 0 0 4px color-mix(in srgb, var(--green) 53%, transparent); }
-.sysmetrics-dot-lean { background: var(--green); box-shadow: 0 0 3px color-mix(in srgb, var(--green) 40%, transparent); }
+.sysmetrics-dot-agents { background: #a08be4; box-shadow: 0 0 4px rgba(160,139,228,0.53); }
+.sysmetrics-dot-lean { background: #a08be4; box-shadow: 0 0 3px rgba(160,139,228,0.4); }
 .sysmetrics-dot-idle { background: var(--text3); opacity: 0.3; }
 @keyframes opalite-glow {
-  0%,100% { transform: scale(0.7); opacity: 0.45; box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 0 10px 4px rgba(6,182,212,0.35), 0 0 20px 8px rgba(6,182,212,0.15), 0 0 30px 12px rgba(6,182,212,0.05), inset 0 -2px 3px rgba(162,141,232,0.2), inset 0 1px 2px rgba(255,255,255,0.3); }
-  50% { transform: scale(1.2); opacity: 1; box-shadow: 0 3px 6px rgba(0,0,0,0.4), 0 0 28px 10px rgba(6,182,212,0.75), 0 0 55px 20px rgba(6,182,212,0.35), 0 0 80px 30px rgba(6,182,212,0.12), inset 0 -3px 5px rgba(162,141,232,0.4), inset 0 2px 3px rgba(255,255,255,0.6); }
+  0%,100% { transform: scale(0.7); opacity: 0.45; box-shadow: 0 2px 4px rgba(0,0,0,0.3), 0 0 10px 4px rgba(160,139,228,0.35), 0 0 20px 8px rgba(160,139,228,0.15), 0 0 30px 12px rgba(160,139,228,0.05), inset 0 -2px 3px rgba(160,139,228,0.2), inset 0 1px 2px rgba(255,255,255,0.3); }
+  50% { transform: scale(1.2); opacity: 1; box-shadow: 0 3px 6px rgba(0,0,0,0.4), 0 0 28px 10px rgba(160,139,228,0.75), 0 0 55px 20px rgba(160,139,228,0.35), 0 0 80px 30px rgba(160,139,228,0.12), inset 0 -3px 5px rgba(160,139,228,0.4), inset 0 2px 3px rgba(255,255,255,0.6); }
 }
 @keyframes opalite-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes opalite-orbit { from { transform: var(--orb-tilt) rotate(0deg) translateX(var(--orb-r)) rotate(0deg); } to { transform: var(--orb-tilt) rotate(360deg) translateX(var(--orb-r)) rotate(-360deg); } }
 .sysm-group { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; margin-right: 4px; }
 .sysm-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: auto; color: var(--text3); font-size: 8px; border-left: 1px solid var(--border); padding-left: 12px; }
 .sysmetrics-tags { gap: 4px; flex-wrap: wrap; }
-.sysmetrics-module { font-size: 8px; padding: 1px 5px; background: color-mix(in srgb, var(--blue) 8%, transparent); border: 1px solid color-mix(in srgb, var(--blue) 19%, transparent); border-radius: 3px; color: var(--sysmetrics-module-text); white-space: nowrap; }
+.sysmetrics-module { font-size: 8px; padding: 1px 5px; background: rgba(160,139,228,0.08); border: 1px solid rgba(160,139,228,0.19); border-radius: 3px; color: #a08be4; white-space: nowrap; }
 
 /* === Computational Universe Panel === */
 .universe-panel { flex: 1; min-height: 0; overflow-y: auto; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; padding: 0; display: flex; flex-direction: column; }

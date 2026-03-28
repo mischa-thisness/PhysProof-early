@@ -146,7 +146,7 @@ export const THEME_CSS = `
 
   /* Misc accent colors */
   --ant-cargo: light-dark(#a28de8, #a28de8);
-  --sysmetrics-module-text: light-dark(#a28de8, #a28de8);
+  --sysmetrics-module-text: light-dark(#a08be4, #a08be4);
   --code-block-bg: light-dark(#f1f3f5, #0a0a0a);
 
   /* Graph animation colors */

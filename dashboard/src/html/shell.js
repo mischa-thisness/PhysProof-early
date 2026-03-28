@@ -3982,9 +3982,9 @@ function renderSysmetricsWidget() {
   // Row accent colors — one hue family per row for visual cohesion
   // Hardcode #a28de8 instead of var(--blue) because inline SVG stroke
   // attributes don't always resolve CSS custom properties
-  var C = '#9f87e7';   // CPU row
-  var M = 'var(--green)';  // Memory row
-  var IO = 'var(--text3)'; // I/O row
+  var C = '#a08be4';   // CPU row
+  var M = '#a08be4';   // Memory row
+  var IO = '#a08be4';  // I/O row
 
   var html = '<div class="sysmetrics-widget' + staleClass + '">';
 
@@ -3999,7 +3999,7 @@ function renderSysmetricsWidget() {
       var r, g, b;
       if (pct > 80)      { r = 226; g = 75;  b = 74; }   // red
       else if (pct > 50) { r = 186; g = 117; b = 23; }   // amber
-      else               { r = Math.round(99 + pct * 0.6); g = Math.round(79 + pct * 0.56); b = Math.round(159 + pct * 0.72); } // purple scale (#9f87e7)
+      else               { r = Math.round(100 + pct * 0.6); g = Math.round(83 + pct * 0.5); b = Math.round(164 + pct * 0.64); } // purple scale (#a08be4)
       html += '<div class="sysmetrics-core" style="background:rgb(' + r + ',' + g + ',' + b + ')" title="' + pct + '%"></div>';
     });
   }
@@ -4115,9 +4115,9 @@ function renderSysmetricsWidget() {
       html += '<span class="opalite-orbit" style="--orb-tilt:' + tilt + ';--orb-r:' + orbR + 'px;animation:opalite-orbit ' + orbSpeed + 's linear ' + orbDelay + 's infinite"><span class="opalite-moon"></span></span>';
     }
     html += '</span>'
-      + '<span class="sysmetrics-label" style="color:var(--cyan);min-width:0">LAKE BUILD</span>';
+      + '<span class="sysmetrics-label" style="color:#a08be4;min-width:0">LAKE BUILD</span>';
     if (latest.lake_count > 0) {
-      html += '<span class="sysmetrics-val" style="color:var(--cyan)">' + latest.lake_count + ' module' + (latest.lake_count > 1 ? 's' : '') + '</span>';
+      html += '<span class="sysmetrics-val" style="color:#a08be4">' + latest.lake_count + ' module' + (latest.lake_count > 1 ? 's' : '') + '</span>';
     }
   } else if (leanActive) {
     html += '<span class="sysmetrics-dot sysmetrics-dot-lean"></span>'
