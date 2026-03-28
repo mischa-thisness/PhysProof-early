@@ -1560,4 +1560,200 @@ export const DATA_CSS = `
     padding: 0 14px 12px;
   }
 }
+
+/* ============================================
+   Live Validation Panel (Phase 9)
+   ============================================ */
+
+.live-validation {
+  padding: 0 24px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 28px;
+}
+
+.live-validation-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.live-validate-btn {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  color: var(--cyan);
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.live-validate-btn:hover:not(:disabled) {
+  border-color: var(--cyan);
+  background: color-mix(in srgb, var(--cyan) 8%, transparent);
+}
+.live-validate-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.live-validation-bound {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.live-validation-bound-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.live-validation-bound-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+.live-validation-bound-module {
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-muted);
+}
+
+.live-validation-bound-desc {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.live-validation-lean-badge {
+  display: inline-block;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+.live-validation-lean-badge.proved {
+  background: color-mix(in srgb, var(--green) 15%, transparent);
+  color: var(--green);
+}
+.live-validation-lean-badge.formalized {
+  background: color-mix(in srgb, var(--purple) 15%, transparent);
+  color: var(--purple);
+}
+
+.live-validation-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 30%, transparent);
+}
+.live-validation-row:last-child {
+  border-bottom: none;
+}
+
+.live-validation-detail-row {
+  padding: 4px 0;
+}
+
+.live-validation-measurement {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--text);
+  min-width: 180px;
+  flex-shrink: 0;
+}
+
+.live-validation-bound-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  flex: 1;
+  min-width: 0;
+}
+
+.live-validation-result {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.live-validation-result.pass {
+  background: color-mix(in srgb, var(--green) 15%, transparent);
+  color: var(--green);
+}
+.live-validation-result.fail {
+  background: color-mix(in srgb, var(--red) 15%, transparent);
+  color: var(--red);
+}
+.live-validation-result.formalized {
+  background: color-mix(in srgb, rgba(128,128,128,1) 10%, transparent);
+  color: var(--text-muted);
+}
+
+.live-validation-timestamp {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 12px;
+  text-align: right;
+}
+
+.live-validation-loading {
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 16px 0;
+  text-align: center;
+  font-style: italic;
+}
+
+.live-validation-no-bound {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 8px 0;
+}
+
+/* Live Validation responsive */
+@media (max-width: 768px) {
+  .live-validation {
+    padding: 0 12px;
+    padding-bottom: 20px;
+  }
+  .live-validation-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .live-validation-measurement {
+    min-width: 140px;
+    font-size: 12px;
+  }
+  .live-validation-bound-label {
+    font-size: 11px;
+  }
+  .live-validation-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .live-validate-btn {
+    align-self: flex-start;
+  }
+}
 `;
