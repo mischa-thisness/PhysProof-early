@@ -59,9 +59,9 @@
 
 ### Historical Timeline
 
-- [ ] **TIME-01**: Timeline showing when each theorem was mathematically proved vs when experiment confirmed it
-- [ ] **TIME-02**: Highlight predictions that came decades before confirmation (e.g., Dirac 1928 -> positron 1932)
-- [ ] **TIME-03**: PhysProof formalization dates overlaid -- "and now it's formally verified in Lean4"
+- [x] **TIME-01**: Timeline showing when each theorem was mathematically proved vs when experiment confirmed it
+- [x] **TIME-02**: Highlight predictions that came decades before confirmation (e.g., Dirac 1928 -> positron 1932)
+- [x] **TIME-03**: PhysProof formalization dates overlaid -- "and now it's formally verified in Lean4"
 
 ### Scientific Visualizations
 
@@ -152,9 +152,9 @@
 | CTR-02 | Phase 10 | Complete |
 | CTR-03 | Phase 10 | Complete |
 | CTR-04 | Phase 10 | Complete |
-| TIME-01 | Phase 11 | Pending |
-| TIME-02 | Phase 11 | Pending |
-| TIME-03 | Phase 11 | Pending |
+| TIME-01 | Phase 11 | Complete |
+| TIME-02 | Phase 11 | Complete |
+| TIME-03 | Phase 11 | Complete |
 | VIZ-04 | Phase 12 | Pending |
 | A11Y-01 | Phase 13 | Pending |
 | A11Y-02 | Phase 13 | Pending |

@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: verifying
-stopped_at: Completed 10-01-PLAN.md
-last_updated: "2026-03-28T01:52:30.989Z"
+stopped_at: Completed 11-01-PLAN.md
+last_updated: "2026-03-28T02:12:09.929Z"
 last_activity: 2026-03-28
 progress:
   total_phases: 13
-  completed_phases: 9
-  total_plans: 15
-  completed_plans: 14
+  completed_phases: 10
+  total_plans: 19
+  completed_plans: 15
   percent: 86
 ---
 
@@ -21,12 +21,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-26)
 
 **Core value:** Prove that formal mathematics predicts reality -- every theorem linked to real experimental data, accessible to anyone with curiosity.
-**Current focus:** Phase 10 — contradiction-detector
+**Current focus:** Phase 11 — historical-timeline
 
 ## Current Position
 
-Phase: 11
-Plan: Not started
+Phase: 11 (historical-timeline) — EXECUTING
+Plan: 1 of 1
 Status: Phase complete — ready for verification
 Last activity: 2026-03-28
 
@@ -65,6 +65,7 @@ Progress: [=========-] 86%
 | Phase 08 P01 | 10min | 2 tasks | 2 files |
 | Phase 09 P01 | 3min | 2 tasks | 2 files |
 | Phase 10 P01 | 4min | 2 tasks | 3 files |
+| Phase 11 P01 | 4min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -94,6 +95,8 @@ Recent decisions affecting current work:
 - [Phase 08]: Explorer mode toggle with segmented control, inline cross-reference panels, collapsible sections
 - [Phase 09]: Bell CHSH is the primary pass/fail validation case; formalized constants show status without inequality checking
 - [Phase 10]: Button always rendered (not D3-gated) since HTML built server-side; launchContradiction handles no-D3 gracefully
+- [Phase 11]: Three vertical rows for timeline marker types (theorem, experiment, physproof) to prevent overlap
+- [Phase 11]: Span connectors as diagonal dashed lines between theorem/experiment rows with centered year-gap labels
 
 ### Pending Todos
 
@@ -107,6 +110,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T01:51:47.098Z
-Stopped at: Completed 10-01-PLAN.md
+Last session: 2026-03-28T02:12:09.928Z
+Stopped at: Completed 11-01-PLAN.md
 Resume file: None

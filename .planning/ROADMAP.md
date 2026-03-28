@@ -24,7 +24,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 8: Data Explorer** - Drill-down dataset browser with Lean proof links, cross-references, and mode toggle
 - [ ] **Phase 9: Live Computation** - Real-time PDG value fetching with Lean-proved bound comparison and pass/fail indicators
 - [x] **Phase 10: Contradiction Detector** - "What if this violated the bound?" cascading failure visualization with D3.js ripple (completed 2026-03-28)
-- [ ] **Phase 11: Historical Timeline** - When theorems were proved vs when experiments confirmed them, with PhysProof overlay
+- [x] **Phase 11: Historical Timeline** - When theorems were proved vs when experiments confirmed them, with PhysProof overlay (completed 2026-03-28)
 - [ ] **Phase 12: Mass Gap Pipeline Visualization** - Interactive 7-step lattice QCD to continuum flow with drill-down steps
 - [ ] **Phase 13: Accessibility & Polish** - Semantic HTML, ARIA roles, keyboard navigation, reduced motion, responsive layout
 
@@ -180,9 +180,9 @@ Plans:
   1. A horizontal timeline shows theorem-proved dates and experiment-confirmed dates as distinct markers
   2. Predictions that preceded confirmation by decades are visually highlighted (e.g., Dirac 1928 -> positron 1932)
   3. PhysProof formalization dates are overlaid on the timeline with a distinct marker style
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 Plans:
-- [ ] 11-01-PLAN.md -- Timeline data, D3 horizontal visualization with theorem/experiment/PhysProof markers, decade-spanning prediction connectors, smoke test (TIME-01, TIME-02, TIME-03)
+- [x] 11-01-PLAN.md -- Timeline data, D3 horizontal visualization with theorem/experiment/PhysProof markers, decade-spanning prediction connectors, smoke test (TIME-01, TIME-02, TIME-03)
 **UI hint**: yes
 
 ### Phase 12: Mass Gap Pipeline Visualization
@@ -233,6 +233,6 @@ Note: Phase 5 (Data Pipeline) can execute in parallel with Phases 1-4 (Lean work
 | 8. Data Explorer | 0/1 | Planning complete | - |
 | 9. Live Computation | 0/1 | Planning complete | - |
 | 10. Contradiction Detector | 1/1 | Complete    | 2026-03-28 |
-| 11. Historical Timeline | 0/1 | Planning complete | - |
+| 11. Historical Timeline | 1/1 | Complete   | 2026-03-28 |
 | 12. Mass Gap Pipeline Visualization | 0/1 | Planning complete | - |
 | 13. Accessibility & Polish | 0/2 | Planning complete | - |
