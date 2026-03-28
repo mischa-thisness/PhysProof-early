@@ -4870,7 +4870,10 @@ function renderDataView() {
     // Explorer mode — full dataset browser
     html += renderExplorerView(sorryDb);
   } else {
-    // Narrative mode — proof progress, pipeline, validation engine, refresh panel
+    // Narrative mode — live validation, proof progress, pipeline, validation engine, refresh panel
+
+  // Live validation — formal bounds vs experimental measurements
+  html += renderLiveValidation();
 
   // Live proof progress — reads from sorry-db via appData
   html += renderProofProgress(sorryDb);
@@ -4959,6 +4962,12 @@ function renderDataView() {
   // Initialize Scrollama for narrative scroll-driven progression (narrative mode only)
   if (dataViewMode !== 'explorer') {
     initScrollama();
+    // Trigger live validation on first render (skip on re-renders)
+    if (!_liveValidationFetched) {
+      fetchAndValidate();
+    } else {
+      renderLiveValidationResults();
+    }
   }
 
   // Wire event delegation (avoids inline onclick which breaks in template literals)
@@ -5006,6 +5015,12 @@ function renderDataView() {
           entryEl.insertAdjacentHTML('beforeend', panelHtml);
         }
       }
+      return;
+    }
+    // Live validation fetch button
+    var liveValidateBtn = e.target.closest('.live-validate-btn');
+    if (liveValidateBtn) {
+      fetchAndValidate();
       return;
     }
     // Explorer refresh buttons
@@ -5059,6 +5074,302 @@ function dataCard(label, count, total, desc, color) {
     + '<div class="data-card-label">' + esc(label) + '</div>'
     + '<div class="data-card-desc">' + esc(desc) + '</div>'
     + '</div>';
+}
+
+// Formal bounds — Lean-proved mathematical constants for live validation
+// These are hardcoded from proved theorems, not dynamic values
+var FORMAL_BOUNDS = [
+  {
+    id: 'chsh-violation',
+    name: 'CHSH Violation (Bell Tests)',
+    description: 'Loophole-free experiments must exceed S > 2 to violate local hidden variables',
+    leanModule: 'PhysProof.Physics.Quantum.BellTheorem',
+    leanStatus: 'proved',
+    bound: { type: 'lower', value: 2.0, label: 'S > 2 (violates LHV)' },
+    tsirelson: { value: 2.8284271247, label: 'S \\u2264 2\\u221a2 (Tsirelson)' },
+    dataset: 'bellTests',
+    matchSymbols: ['S_Delft', 'S_Vienna', 'S_NIST', 'S_BBT'],
+    unit: ''
+  },
+  {
+    id: 'fine-structure',
+    name: 'Fine Structure Constant',
+    description: 'Electromagnetic coupling constant formalized in PhysProof',
+    leanModule: 'PhysProof.Foundations.PhysicalConstants',
+    leanStatus: 'formalized',
+    bound: null,
+    dataset: 'pdg',
+    matchSymbols: ['\\u03b1'],
+    unit: ''
+  },
+  {
+    id: 'proton-mass',
+    name: 'Proton Mass',
+    description: 'Formalized with dimensional analysis type system',
+    leanModule: 'PhysProof.Foundations.PhysicalConstants',
+    leanStatus: 'formalized',
+    bound: null,
+    dataset: 'pdg',
+    matchSymbols: ['m_p'],
+    unit: 'MeV/c\\u00b2'
+  },
+  {
+    id: 'planck-constant',
+    name: 'Reduced Planck Constant',
+    description: 'Fundamental quantum of action, exact since 2019 SI redefinition',
+    leanModule: 'PhysProof.Foundations.PhysicalConstants',
+    leanStatus: 'formalized',
+    bound: null,
+    dataset: 'codata',
+    matchSymbols: ['\\u0127', 'hbar'],
+    unit: 'J\\u00b7s'
+  },
+  {
+    id: 'speed-of-light',
+    name: 'Speed of Light',
+    description: 'Exact by definition (299,792,458 m/s)',
+    leanModule: 'PhysProof.Foundations.PhysicalConstants',
+    leanStatus: 'formalized',
+    bound: null,
+    dataset: 'codata',
+    matchSymbols: ['c'],
+    unit: 'm/s'
+  }
+];
+
+// Live validation state — populated by fetchAndValidate()
+var _liveValidationResults = null;
+var _liveValidationFetched = false;
+
+// Check a measurement against a formal bound
+// Returns { status: 'pass'|'fail'|'formalized', details: [string] }
+function checkBound(formalBound, measurement) {
+  if (!formalBound.bound) {
+    return { status: 'formalized', details: ['Formalized in Lean \\u2014 no inequality bound'] };
+  }
+
+  var val = measurement.value;
+  var unc = measurement.uncertainty || 0;
+  var details = [];
+  var allPass = true;
+
+  // For Bell CHSH: check value - uncertainty > 2.0 (violates LHV)
+  if (formalBound.bound.type === 'lower') {
+    var lowerEdge = val - unc;
+    if (lowerEdge > formalBound.bound.value) {
+      details.push('\\u2713 ' + measurement.symbol + ' - \\u03c3 = ' + lowerEdge.toFixed(2) + ' > ' + formalBound.bound.value + ' (violates LHV)');
+    } else {
+      details.push('\\u2717 ' + measurement.symbol + ' - \\u03c3 = ' + lowerEdge.toFixed(2) + ' \\u2264 ' + formalBound.bound.value + ' (does not violate LHV)');
+      allPass = false;
+    }
+  }
+
+  // Also check Tsirelson upper bound if present
+  if (formalBound.tsirelson) {
+    var upperEdge = val + unc;
+    if (upperEdge <= formalBound.tsirelson.value) {
+      details.push('\\u2713 ' + measurement.symbol + ' + \\u03c3 = ' + upperEdge.toFixed(2) + ' \\u2264 ' + formalBound.tsirelson.value.toFixed(4) + ' (within Tsirelson)');
+    } else {
+      details.push('\\u2717 ' + measurement.symbol + ' + \\u03c3 = ' + upperEdge.toFixed(2) + ' > ' + formalBound.tsirelson.value.toFixed(4) + ' (exceeds Tsirelson)');
+      allPass = false;
+    }
+  }
+
+  return { status: allPass ? 'pass' : 'fail', details: details };
+}
+
+// Fetch data from pipeline endpoints and validate against formal bounds
+function fetchAndValidate() {
+  var btn = document.querySelector('.live-validate-btn');
+  if (btn) { btn.disabled = true; }
+
+  var results = { bounds: [], timestamp: new Date().toISOString(), sources: {} };
+
+  // Collect promises for live API data
+  var fetches = {};
+  Object.keys(LIVE_DATA_APIS).forEach(function(key) {
+    fetches[key] = fetch(LIVE_DATA_APIS[key].url)
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .catch(function() { return null; });
+  });
+
+  Promise.all([fetches.pdg, fetches.codata, fetches.hepdata]).then(function(responses) {
+    var apiData = { pdg: responses[0], codata: responses[1], hepdata: responses[2] };
+
+    // Record sources
+    Object.keys(apiData).forEach(function(key) {
+      if (apiData[key] && apiData[key].meta) {
+        results.sources[key] = {
+          source: apiData[key].meta.source || 'unknown',
+          cached_at: apiData[key].meta.cached_at || null
+        };
+      }
+    });
+
+    // For each formal bound, find matching measurements
+    FORMAL_BOUNDS.forEach(function(fb) {
+      var boundResult = { id: fb.id, name: fb.name, description: fb.description, leanModule: fb.leanModule, leanStatus: fb.leanStatus, measurements: [] };
+
+      // Look in bundled PHYS_DATASETS first (bellTests are here)
+      var dataset = PHYS_DATASETS[fb.dataset];
+      if (dataset) {
+        dataset.entries.forEach(function(entry) {
+          if (fb.matchSymbols.indexOf(entry.symbol) !== -1) {
+            var check = checkBound(fb, entry);
+            boundResult.measurements.push({
+              name: entry.name,
+              symbol: entry.symbol,
+              value: entry.value,
+              uncertainty: entry.uncertainty,
+              unit: entry.unit || fb.unit,
+              status: check.status,
+              details: check.details,
+              source: 'bundled'
+            });
+          }
+        });
+      }
+
+      // Also check live API data for matches (may override bundled with fresher values)
+      Object.keys(apiData).forEach(function(apiKey) {
+        var resp = apiData[apiKey];
+        if (!resp || !resp.data || !resp.data.entries) return;
+        resp.data.entries.forEach(function(entry) {
+          if (fb.matchSymbols.indexOf(entry.symbol) !== -1) {
+            // Only add if not already found from bundled data
+            var alreadyHave = boundResult.measurements.some(function(m) { return m.symbol === entry.symbol && m.name === entry.name; });
+            if (!alreadyHave) {
+              var check = checkBound(fb, entry);
+              boundResult.measurements.push({
+                name: entry.name,
+                symbol: entry.symbol,
+                value: entry.value,
+                uncertainty: entry.uncertainty,
+                unit: entry.unit || fb.unit,
+                status: check.status,
+                details: check.details,
+                source: (resp.meta && resp.meta.source) || 'live'
+              });
+            }
+          }
+        });
+      });
+
+      // If no matching measurements and no bound, still include
+      if (!fb.bound && boundResult.measurements.length === 0) {
+        boundResult.measurements.push({
+          name: fb.name,
+          symbol: fb.matchSymbols[0] || '',
+          value: null,
+          uncertainty: null,
+          unit: fb.unit,
+          status: 'formalized',
+          details: ['Formalized in Lean \\u2014 no inequality bound'],
+          source: 'bundled'
+        });
+      }
+
+      results.bounds.push(boundResult);
+    });
+
+    _liveValidationResults = results;
+    _liveValidationFetched = true;
+    renderLiveValidationResults();
+
+    // Re-enable button after 3s cooldown
+    setTimeout(function() { if (btn) btn.disabled = false; }, 3000);
+  });
+}
+
+// Render the live validation results into the DOM
+function renderLiveValidationResults() {
+  var container = document.getElementById('live-validation-results');
+  if (!container || !_liveValidationResults) return;
+
+  var r = _liveValidationResults;
+  var html = '';
+
+  r.bounds.forEach(function(bound) {
+    var statusBadge = bound.leanStatus === 'proved'
+      ? '<span class="live-validation-lean-badge proved">\\u2713 Proved</span>'
+      : '<span class="live-validation-lean-badge formalized">\\u2611 Formalized</span>';
+
+    html += '<div class="live-validation-bound">'
+      + '<div class="live-validation-bound-header">'
+      + '<div>'
+      + '<span class="live-validation-bound-title">' + esc(bound.name) + '</span> '
+      + statusBadge
+      + '</div>'
+      + '<div class="live-validation-bound-module">' + esc(bound.leanModule) + '</div>'
+      + '</div>'
+      + '<div class="live-validation-bound-desc">' + esc(bound.description) + '</div>';
+
+    if (bound.measurements.length === 0) {
+      html += '<div class="live-validation-no-bound">No matching measurements found</div>';
+    } else {
+      bound.measurements.forEach(function(m) {
+        var resultClass = m.status;
+        var resultLabel = m.status === 'pass' ? '\\u2713 PASS' : (m.status === 'fail' ? '\\u2717 FAIL' : 'Formalized');
+
+        var valueStr = '';
+        if (m.value !== null) {
+          valueStr = m.symbol + ' = ' + m.value;
+          if (m.uncertainty) valueStr += ' \\u00b1 ' + m.uncertainty;
+          if (m.unit) valueStr += ' ' + m.unit;
+        }
+
+        html += '<div class="live-validation-row">'
+          + '<div class="live-validation-measurement">' + (valueStr || esc(m.name)) + '</div>'
+          + '<div class="live-validation-bound-label">' + (m.details.length > 0 ? esc(m.details[0]) : '') + '</div>'
+          + '<div class="live-validation-result ' + resultClass + '">' + resultLabel + '</div>'
+          + '</div>';
+
+        // Show additional detail lines if more than one
+        for (var i = 1; i < m.details.length; i++) {
+          html += '<div class="live-validation-row live-validation-detail-row">'
+            + '<div class="live-validation-measurement"></div>'
+            + '<div class="live-validation-bound-label">' + esc(m.details[i]) + '</div>'
+            + '<div class="live-validation-result ' + resultClass + '"></div>'
+            + '</div>';
+        }
+      });
+    }
+
+    html += '</div>';
+  });
+
+  // Timestamp with source provenance
+  var sourceInfo = [];
+  Object.keys(r.sources).forEach(function(key) {
+    var s = r.sources[key];
+    sourceInfo.push(key + ': ' + s.source + (s.cached_at ? ' (' + new Date(s.cached_at).toLocaleString() + ')' : ''));
+  });
+  var tsText = 'Last checked: ' + new Date(r.timestamp).toLocaleString();
+  if (sourceInfo.length > 0) {
+    tsText += ' \\u2014 Sources: ' + sourceInfo.join(', ');
+  } else {
+    tsText += ' \\u2014 from bundled data';
+  }
+  html += '<div class="live-validation-timestamp">' + tsText + '</div>';
+
+  container.innerHTML = html;
+}
+
+// Render the live validation section (returns static HTML shell, populated by fetchAndValidate)
+function renderLiveValidation() {
+  var html = '<div class="live-validation">'
+    + '<div class="live-validation-header">'
+    + '<div>'
+    + '<h2 class="data-section-title">\\u2699 Live Validation</h2>'
+    + '<p class="data-section-desc">Formal Lean bounds vs experimental measurements \\u2014 computed in real time.</p>'
+    + '</div>'
+    + '<button class="live-validate-btn">Fetch Latest</button>'
+    + '</div>'
+    + '<div id="live-validation-results">'
+    + '<div class="live-validation-loading">Loading validation data...</div>'
+    + '</div>'
+    + '</div>';
+  return html;
 }
 
 // Narrative claims — extracted to module level for reuse by narrative and explorer modes
