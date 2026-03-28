@@ -126,8 +126,8 @@ Plans:
   4. All visualizations are interactive (hoverable nodes, clickable for detail) not static images
 **Plans:** 2 plans
 Plans:
-- [ ] 07-01-PLAN.md -- D3 CDN integration + force-directed theorem dependency subgraphs (VIZ-01)
-- [ ] 07-02-PLAN.md -- Pipeline animation + uncertainty error bars + smoke test extension (VIZ-02, VIZ-03)
+- [x] 07-01-PLAN.md -- D3 CDN integration + force-directed theorem dependency subgraphs (VIZ-01)
+- [x] 07-02-PLAN.md -- Pipeline animation + uncertainty error bars + smoke test extension (VIZ-02, VIZ-03)
 **UI hint**: yes
 
 ### Phase 8: Data Explorer

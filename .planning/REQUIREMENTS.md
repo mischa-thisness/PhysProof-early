@@ -66,8 +66,8 @@
 ### Scientific Visualizations
 
 - [x] **VIZ-01**: D3.js force-directed subgraph for theorem dependencies within each claim
-- [ ] **VIZ-02**: Animated proof-to-data pipeline flow (4-stage: Theorem -> Prediction -> Measurement -> Verdict)
-- [ ] **VIZ-03**: Uncertainty visualization -- error bars, confidence intervals on measurement points
+- [x] **VIZ-02**: Animated proof-to-data pipeline flow (4-stage: Theorem -> Prediction -> Measurement -> Verdict)
+- [x] **VIZ-03**: Uncertainty visualization -- error bars, confidence intervals on measurement points
 - [ ] **VIZ-04**: Mass gap pipeline visualization (7-step lattice QCD -> continuum flow) with interactive steps
 
 ### Accessibility & Polish
@@ -138,8 +138,8 @@
 | NAR-05 | Phase 6 | Complete |
 | NAR-06 | Phase 6 | Complete |
 | VIZ-01 | Phase 7 | Complete |
-| VIZ-02 | Phase 7 | Pending |
-| VIZ-03 | Phase 7 | Pending |
+| VIZ-02 | Phase 7 | Complete |
+| VIZ-03 | Phase 7 | Complete |
 | EXP-01 | Phase 8 | Pending |
 | EXP-02 | Phase 8 | Pending |
 | EXP-03 | Phase 8 | Pending |
