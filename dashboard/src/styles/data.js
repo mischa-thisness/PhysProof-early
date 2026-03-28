@@ -1264,4 +1264,25 @@ export const DATA_CSS = `
   .narrative-steps { width: 100%; }
   .narrative-step { min-height: auto; padding: 20px 0; }
 }
+
+/* D3 visualization styles (Phase 7) */
+.claim-subgraph {
+  width: 100%;
+  max-height: 400px;
+}
+.viz-tooltip {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--text);
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  max-width: 240px;
+  line-height: 1.4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .claim-subgraph circle { transition: none !important; }
+}
 `;
