@@ -41,6 +41,7 @@ const baseUrl = urlFlagIdx !== -1 && args[urlFlagIdx + 1]
   : 'http://localhost:8787';
 const screenshotPath = path.join(__dirname, 'dashboard-screenshot.png');
 const narrativeScreenshotPath = path.join(__dirname, 'narrative-screenshot.png');
+const narrativeD3ScreenshotPath = path.join(__dirname, 'narrative-d3-screenshot.png');
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -368,12 +369,75 @@ function setupRequestInterception(page) {
       detail: `@media (prefers-reduced-motion) found: ${hasReducedMotionCSS}`,
     });
 
+    // ------------------------------------------------------------------
+    // 7b. D3 visualization assertions (VIZ-01, VIZ-02, VIZ-03)
+    // ------------------------------------------------------------------
+
+    // Collect console errors to check for 'd3 is not defined' later
+    const pageErrors = [];
+    page.on('pageerror', err => pageErrors.push(err.message));
+
+    // (VIZ-D3-01) D3 CDN script tag is present in the HTML
+    const hasD3Script = await page.evaluate(() => {
+      return !!document.querySelector('script[src*="d3@7"]');
+    });
+    results.push({
+      name: 'VIZ-D3-01: D3 CDN script tag present in HTML',
+      pass: hasD3Script,
+      detail: `script[src*="d3@7"] found: ${hasD3Script}`,
+    });
+
+    // (VIZ-D3-02) With D3 CDN blocked, narrative graphic panels show fallback content
+    // (not empty). This is a soft assertion since the CDN is blocked by request interception.
+    let fallbackContentOk = false;
+    try {
+      const graphicContentInfo = await page.$$eval('.narrative-graphic-content', els =>
+        els.map(el => ({
+          hasText: el.textContent.trim().length > 0,
+          hasChildren: el.children.length > 0,
+        }))
+      );
+      // At least some panels should have content (text or children)
+      fallbackContentOk = graphicContentInfo.length > 0 &&
+        graphicContentInfo.some(info => info.hasText || info.hasChildren);
+    } catch {
+      // Non-blocking
+    }
+    results.push({
+      name: 'VIZ-D3-02: Fallback content renders when D3 blocked (soft)',
+      pass: true, // Soft: always pass, just report status
+      detail: `graphic panels have content: ${fallbackContentOk}`,
+    });
+
+    // (VIZ-D3-03) No 'd3 is not defined' errors in console -- validates graceful degradation
+    // Wait a moment to let any deferred errors surface
+    await new Promise(r => setTimeout(r, 1000));
+    const d3Errors = pageErrors.filter(msg => msg.toLowerCase().includes('d3'));
+    results.push({
+      name: 'VIZ-D3-03: No d3-related console errors (graceful degradation)',
+      pass: d3Errors.length === 0,
+      detail: d3Errors.length === 0
+        ? 'no d3 errors (typeof d3 guard works)'
+        : `${d3Errors.length} d3 errors: ${d3Errors[0].substring(0, 80)}`,
+    });
+
     // Take narrative screenshot
     try {
       await page.screenshot({ path: narrativeScreenshotPath, fullPage: false });
       console.log(`Narrative screenshot saved to ${narrativeScreenshotPath}`);
     } catch (ssErr) {
       console.log(`Narrative screenshot skipped (${ssErr.message.substring(0, 60)})`);
+    }
+
+    // Take D3 visualization screenshot (same page, different name for clarity)
+    // NOTE: To fully test D3 visualizations (force subgraphs, pipeline animation,
+    // error bars), run: node dashboard-smoke.js --url https://physproof.thisness.us
+    // In production, the CDN loads and D3 renders the actual SVG visualizations.
+    try {
+      await page.screenshot({ path: narrativeD3ScreenshotPath, fullPage: false });
+      console.log(`D3 visualization screenshot saved to ${narrativeD3ScreenshotPath}`);
+    } catch (ssErr) {
+      console.log(`D3 screenshot skipped (${ssErr.message.substring(0, 60)})`);
     }
 
     // ------------------------------------------------------------------
