@@ -180,7 +180,9 @@ Plans:
   1. A horizontal timeline shows theorem-proved dates and experiment-confirmed dates as distinct markers
   2. Predictions that preceded confirmation by decades are visually highlighted (e.g., Dirac 1928 -> positron 1932)
   3. PhysProof formalization dates are overlaid on the timeline with a distinct marker style
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 11-01-PLAN.md -- Timeline data, D3 horizontal visualization with theorem/experiment/PhysProof markers, decade-spanning prediction connectors, smoke test (TIME-01, TIME-02, TIME-03)
 **UI hint**: yes
 
 ### Phase 12: Mass Gap Pipeline Visualization
@@ -228,6 +230,6 @@ Note: Phase 5 (Data Pipeline) can execute in parallel with Phases 1-4 (Lean work
 | 8. Data Explorer | 0/1 | Planning complete | - |
 | 9. Live Computation | 0/1 | Planning complete | - |
 | 10. Contradiction Detector | 1/1 | Complete    | 2026-03-28 |
-| 11. Historical Timeline | 0/0 | Not started | - |
+| 11. Historical Timeline | 0/1 | Planning complete | - |
 | 12. Mass Gap Pipeline Visualization | 0/1 | Planning complete | - |
 | 13. Accessibility & Polish | 0/0 | Not started | - |
