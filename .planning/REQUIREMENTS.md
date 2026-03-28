@@ -29,12 +29,12 @@
 
 ### Narrative Journey (Guided Experience)
 
-- [ ] **NAR-01**: 4+ claim cards (mass gap, Bell nonlocality, Bekenstein, spectral theory) each with theorem -> proof -> prediction -> experiment -> verdict flow
-- [ ] **NAR-02**: Scrollytelling progression through each claim using Scrollama.js
-- [ ] **NAR-03**: Expandable Lean proof snippets with KaTeX-rendered mathematics
-- [ ] **NAR-04**: Experimental data points appearing with animated transitions as user scrolls
-- [ ] **NAR-05**: Verdict display -- green checkmark with "Nature obeys the bound. Lean proved it. Experiments confirm it."
-- [ ] **NAR-06**: Accessible to a curious non-physicist -- plain language explanations alongside formal statements
+- [x] **NAR-01**: 4+ claim cards (mass gap, Bell nonlocality, Bekenstein, spectral theory) each with theorem -> proof -> prediction -> experiment -> verdict flow
+- [x] **NAR-02**: Scrollytelling progression through each claim using Scrollama.js
+- [x] **NAR-03**: Expandable Lean proof snippets with KaTeX-rendered mathematics
+- [x] **NAR-04**: Experimental data points appearing with animated transitions as user scrolls
+- [x] **NAR-05**: Verdict display -- green checkmark with "Nature obeys the bound. Lean proved it. Experiments confirm it."
+- [x] **NAR-06**: Accessible to a curious non-physicist -- plain language explanations alongside formal statements
 
 ### Data Explorer (Drill-Down)
 
@@ -131,12 +131,12 @@
 | DATA-04 | Phase 5 | Complete |
 | DATA-05 | Phase 5, Plan 1 | Complete |
 | DATA-06 | Phase 5, Plan 1 | Complete |
-| NAR-01 | Phase 6 | Pending |
-| NAR-02 | Phase 6 | Pending |
-| NAR-03 | Phase 6 | Pending |
-| NAR-04 | Phase 6 | Pending |
-| NAR-05 | Phase 6 | Pending |
-| NAR-06 | Phase 6 | Pending |
+| NAR-01 | Phase 6 | Complete |
+| NAR-02 | Phase 6 | Complete |
+| NAR-03 | Phase 6 | Complete |
+| NAR-04 | Phase 6 | Complete |
+| NAR-05 | Phase 6 | Complete |
+| NAR-06 | Phase 6 | Complete |
 | VIZ-01 | Phase 7 | Pending |
 | VIZ-02 | Phase 7 | Pending |
 | VIZ-03 | Phase 7 | Pending |

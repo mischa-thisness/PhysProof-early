@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 05-02-PLAN.md
-last_updated: "2026-03-27T23:36:12.888Z"
-last_activity: 2026-03-27
+stopped_at: Completed 06-01-PLAN.md
+last_updated: "2026-03-28T00:02:49.018Z"
+last_activity: 2026-03-28
 progress:
   total_phases: 13
   completed_phases: 4
-  total_plans: 8
-  completed_plans: 7
+  total_plans: 10
+  completed_plans: 8
   percent: 86
 ---
 
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-26)
 
 **Core value:** Prove that formal mathematics predicts reality -- every theorem linked to real experimental data, accessible to anyone with curiosity.
-**Current focus:** Phase 05 data pipeline -- server-side API fetching complete
+**Current focus:** Phase 06 — narrative-journey
 
 ## Current Position
 
-Phase: 6
-Plan: Not started
+Phase: 06 (narrative-journey) — EXECUTING
+Plan: 2 of 2
 Status: Ready to execute
-Last activity: 2026-03-27
+Last activity: 2026-03-28
 
 Progress: [=========-] 86%
 
@@ -58,6 +58,7 @@ Progress: [=========-] 86%
 | Phase 04 P01 | 19min | 2 tasks | 5 files |
 | Phase 05 P01 | 10min | 2 tasks | 4 files |
 | Phase 05 P02 | 6min | 2 tasks | 2 files |
+| Phase 06 P01 | 5min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -77,6 +78,9 @@ Recent decisions affecting current work:
 - [Phase 05]: Data injected into client HTML via template interpolation (JSON.stringify) rather than client-side import; LIVE_DATA_APIS points to Worker endpoints not raw external APIs
 - [Phase 05]: CODATA returns all matching constants (~84) rather than limiting to 20; PDG serialized at 600ms intervals for rate limit compliance
 - [Phase 05]: Client refresh buttons POST to /api/data/:dataset/refresh with 3s cooldown and full UI state machine
+- [Phase 06]: Extracted NARRATIVE_CLAIMS to module level for reuse by explorer mode (Phase 8)
+- [Phase 06]: Used toggle event with useCapture for lazy KaTeX proof expand on details elements
+- [Phase 06]: Re-render guard uses data-view-hash (done-total counts) to preserve Scrollama state during 30s poll
 
 ### Pending Todos
 
@@ -90,6 +94,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-27T23:35:19.775Z
-Stopped at: Completed 05-02-PLAN.md
+Last session: 2026-03-28T00:02:49.017Z
+Stopped at: Completed 06-01-PLAN.md
 Resume file: None
