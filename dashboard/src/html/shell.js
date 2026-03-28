@@ -35,6 +35,7 @@ const HTML_HEAD = `<!DOCTYPE html>
 <link rel="preload" href="/fonts/jetbrains-mono-v21-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
 <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
 <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman" media="print" onload="this.media='all'">
 `;
@@ -5079,11 +5080,18 @@ var NARRATIVE_STAGE_CONTENT = {
 
 // Scrollama instances for cleanup on SPA re-render
 var narrativeScrollers = [];
+// D3 force simulations for cleanup on SPA re-render
+var narrativeSimulations = [];
+var vizTooltip = null;
 
 function initScrollama() {
   // Destroy previous instances (SPA re-render safety)
   narrativeScrollers.forEach(function(s) { s.destroy(); });
   narrativeScrollers = [];
+  // Stop D3 force simulations from previous render
+  narrativeSimulations.forEach(function(sim) { sim.stop(); });
+  narrativeSimulations = [];
+  if (vizTooltip) { vizTooltip.remove(); vizTooltip = null; }
 
   if (typeof scrollama !== 'function') return; // CDN not loaded yet
 
@@ -5126,6 +5134,224 @@ function initScrollama() {
   });
 }
 
+// D3 visualization helpers (Phase 7)
+function statusColor(status) {
+  var map = {
+    done: 'var(--green)', open: 'var(--amber)', planned: 'var(--text-muted)',
+    stuck: 'var(--red)', 'in-progress': 'var(--purple)'
+  };
+  return map[status] || 'var(--text-muted)';
+}
+
+function statusStroke(status) {
+  var map = {
+    done: 'var(--node-stroke-proven)', open: 'var(--node-stroke-default)',
+    planned: 'var(--node-stroke-planned)'
+  };
+  return map[status] || 'var(--node-stroke-default)';
+}
+
+function ensureTooltip() {
+  if (vizTooltip) return vizTooltip;
+  var tip = document.createElement('div');
+  tip.className = 'viz-tooltip';
+  tip.style.position = 'fixed';
+  tip.style.opacity = '0';
+  tip.style.pointerEvents = 'none';
+  document.body.appendChild(tip);
+  vizTooltip = tip;
+  return tip;
+}
+
+function truncateLabel(text, maxLen) {
+  if (!text) return '';
+  return text.length > maxLen ? text.slice(0, maxLen - 1) + '\u2026' : text;
+}
+
+function getClaimSubgraph(claimId) {
+  var claim = null;
+  NARRATIVE_CLAIMS.forEach(function(c) { if (c.id === claimId) claim = c; });
+  if (!claim) return { nodes: [], links: [] };
+
+  var phaseNums = claim.proofStatus.phaseKeys.map(Number);
+  var sourceNodes = NODES.length > 0 ? NODES : [];
+
+  // Filter nodes by claim's phases
+  var filtered = sourceNodes.filter(function(n) {
+    return phaseNums.indexOf(n.phase) >= 0;
+  });
+
+  // Cap at 15 nodes: prefer milestones + their 1-hop neighbors, sorted by blocks count
+  if (filtered.length > 15) {
+    var milestones = filtered.filter(function(n) { return n.milestone; });
+    var neighborIds = {};
+    milestones.forEach(function(m) {
+      (m.blocks || []).forEach(function(b) { neighborIds[b] = true; });
+      (m.blockedBy || []).forEach(function(b) { neighborIds[b] = true; });
+    });
+    var neighbors = filtered.filter(function(n) {
+      return !n.milestone && neighborIds[n.id];
+    });
+    var combined = milestones.concat(neighbors);
+    combined.sort(function(a, b) { return (b.blocks || []).length - (a.blocks || []).length; });
+    filtered = combined.slice(0, 15);
+  }
+
+  // Build node id set for link filtering
+  var nodeIds = {};
+  filtered.forEach(function(n) { nodeIds[n.id] = true; });
+
+  // Build subgraph nodes
+  var subNodes = filtered.map(function(n) {
+    return { id: n.id, label: n.label, status: n.status, phase: n.phase, file: n.file, sorry: n.sorry || 0 };
+  });
+
+  // Build links from blocks/blockedBy where both endpoints exist in subgraph
+  var linkSet = {};
+  var links = [];
+  filtered.forEach(function(n) {
+    (n.blocks || []).forEach(function(targetId) {
+      if (nodeIds[targetId]) {
+        var key = n.id + '->' + targetId;
+        if (!linkSet[key]) {
+          linkSet[key] = true;
+          links.push({ source: n.id, target: targetId });
+        }
+      }
+    });
+    (n.blockedBy || []).forEach(function(sourceId) {
+      if (nodeIds[sourceId]) {
+        var key = sourceId + '->' + n.id;
+        if (!linkSet[key]) {
+          linkSet[key] = true;
+          links.push({ source: sourceId, target: n.id });
+        }
+      }
+    });
+  });
+
+  return { nodes: subNodes, links: links };
+}
+
+function renderSubgraph(containerEl, graphData) {
+  var w = containerEl.clientWidth || 300;
+  var h = Math.min((containerEl.clientHeight || 480) - 80, 400);
+  if (h < 150) h = 250;
+
+  // Remove previous SVG
+  d3.select(containerEl).select('svg.claim-subgraph').remove();
+
+  var svg = d3.select(containerEl).append('svg')
+    .attr('class', 'claim-subgraph')
+    .attr('viewBox', '0 0 ' + w + ' ' + h)
+    .attr('role', 'img')
+    .attr('aria-label', 'Theorem dependency graph')
+    .attr('preserveAspectRatio', 'xMidYMid meet')
+    .style('width', '100%')
+    .style('max-height', h + 'px');
+
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var simulation = d3.forceSimulation(graphData.nodes)
+    .force('link', d3.forceLink(graphData.links).id(function(d) { return d.id; }).distance(60))
+    .force('charge', d3.forceManyBody().strength(-150))
+    .force('center', d3.forceCenter(w / 2, h / 2))
+    .force('collide', d3.forceCollide(20));
+
+  // Draw links
+  var link = svg.append('g')
+    .selectAll('line')
+    .data(graphData.links)
+    .join('line')
+    .attr('stroke', 'var(--edge-default)')
+    .attr('stroke-width', 1.5)
+    .attr('stroke-opacity', 0.6);
+
+  // Draw nodes
+  var node = svg.append('g')
+    .selectAll('circle')
+    .data(graphData.nodes)
+    .join('circle')
+    .attr('r', 8)
+    .attr('fill', function(d) { return statusColor(d.status); })
+    .attr('stroke', function(d) { return statusStroke(d.status); })
+    .attr('stroke-width', 1.5)
+    .attr('cursor', 'pointer');
+
+  // Draw labels
+  svg.append('g')
+    .selectAll('text')
+    .data(graphData.nodes)
+    .join('text')
+    .text(function(d) { return truncateLabel(d.label, 12); })
+    .attr('font-size', '9px')
+    .attr('fill', 'var(--text-dim)')
+    .attr('text-anchor', 'middle')
+    .attr('dy', 20)
+    .attr('pointer-events', 'none');
+
+  var labels = svg.selectAll('text');
+
+  if (reducedMotion) {
+    // Run simulation to convergence without animation
+    for (var i = 0; i < 120; i++) simulation.tick();
+    simulation.stop();
+    link
+      .attr('x1', function(d) { return d.source.x; })
+      .attr('y1', function(d) { return d.source.y; })
+      .attr('x2', function(d) { return d.target.x; })
+      .attr('y2', function(d) { return d.target.y; });
+    node
+      .attr('cx', function(d) { return d.x; })
+      .attr('cy', function(d) { return d.y; });
+    labels
+      .attr('x', function(d) { return d.x; })
+      .attr('y', function(d) { return d.y; });
+  } else {
+    simulation.on('tick', function() {
+      link
+        .attr('x1', function(d) { return d.source.x; })
+        .attr('y1', function(d) { return d.source.y; })
+        .attr('x2', function(d) { return d.target.x; })
+        .attr('y2', function(d) { return d.target.y; });
+      node
+        .attr('cx', function(d) { return d.x; })
+        .attr('cy', function(d) { return d.y; });
+      labels
+        .attr('x', function(d) { return d.x; })
+        .attr('y', function(d) { return d.y; });
+    });
+  }
+
+  // Tooltip on hover
+  var tip = ensureTooltip();
+  node.on('mouseover', function(event, d) {
+    tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
+      + 'Status: ' + esc(d.status) + '<br>'
+      + 'Sorrys: ' + d.sorry;
+    tip.style.left = (event.clientX + 12) + 'px';
+    tip.style.top = (event.clientY - 10) + 'px';
+    tip.style.opacity = '1';
+  });
+  node.on('mouseout', function() {
+    tip.style.opacity = '0';
+  });
+  node.on('mousemove', function(event) {
+    tip.style.left = (event.clientX + 12) + 'px';
+    tip.style.top = (event.clientY - 10) + 'px';
+  });
+
+  // Click to open source on GitHub
+  node.on('click', function(event, d) {
+    if (d.file) {
+      window.open('https://github.com/mischa-robots/PhysProof/blob/main/PhysProof/' + d.file, '_blank');
+    }
+  });
+
+  narrativeSimulations.push(simulation);
+  return simulation;
+}
+
 function updateNarrativeGraphic(claimEl, stage) {
   var stageLabel = claimEl.querySelector('.narrative-graphic-stage');
   if (stageLabel) {
@@ -5142,8 +5368,19 @@ function updateNarrativeGraphic(claimEl, stage) {
   if (claimIdx < 0) return;
 
   // Show stage-appropriate content in the sticky panel
+  var hasD3 = typeof d3 !== 'undefined';
   if (stage === 'theorem') {
-    contentEl.innerHTML = '<p style="color:var(--text-dim);font-size:14px;text-align:center;">' + esc(NARRATIVE_CLAIMS[claimIdx].claim) + '</p>';
+    if (hasD3) {
+      var graphData = getClaimSubgraph(claimId);
+      if (graphData.nodes.length > 0) {
+        contentEl.innerHTML = '';
+        renderSubgraph(contentEl, graphData);
+      } else {
+        contentEl.innerHTML = '<p style="color:var(--text-dim);font-size:14px;text-align:center;">' + esc(NARRATIVE_CLAIMS[claimIdx].claim) + '</p>';
+      }
+    } else {
+      contentEl.innerHTML = '<p style="color:var(--text-dim);font-size:14px;text-align:center;">' + esc(NARRATIVE_CLAIMS[claimIdx].claim) + '</p>';
+    }
   } else if (stage === 'proof') {
     // Show proof progress summary
     var c = NARRATIVE_CLAIMS[claimIdx];
