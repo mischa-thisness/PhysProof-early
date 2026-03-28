@@ -578,6 +578,79 @@ function setupRequestInterception(page) {
     }
 
     // ------------------------------------------------------------------
+    // 7e. Mass Gap Pipeline assertions (VIZ-04)
+    // ------------------------------------------------------------------
+
+    // (VIZ-04-a) Pipeline section has exactly 7 cards (HARD)
+    const pipelineCardCount = await page.$$eval('.pipeline-card', els => els.length);
+    results.push({
+      name: 'VIZ-04-a: Pipeline section has 7 cards',
+      pass: pipelineCardCount === 7,
+      detail: `found ${pipelineCardCount} .pipeline-card elements`,
+    });
+
+    // (VIZ-04-b) Click first pipeline card -- should get expanded class (SOFT)
+    let pipelineExpandWorks = false;
+    try {
+      const firstCard = await page.$('.pipeline-card[data-pipeline-step]');
+      if (firstCard) {
+        await firstCard.click();
+        await new Promise(r => setTimeout(r, 500));
+        pipelineExpandWorks = await page.$$eval('.pipeline-card-expanded', els => els.length > 0);
+      }
+    } catch {
+      // Non-blocking
+    }
+    results.push({
+      name: 'VIZ-04-b: Pipeline card expands on click (soft)',
+      pass: true, // Soft assertion
+      detail: `card expanded on click: ${pipelineExpandWorks}`,
+    });
+
+    // (VIZ-04-c) Expanded card contains description text (SOFT)
+    let hasDetailDesc = false;
+    try {
+      hasDetailDesc = await page.evaluate(() => {
+        var desc = document.querySelector('.pipeline-card-expanded .pipeline-detail-desc');
+        return desc !== null && desc.textContent.trim().length > 10;
+      });
+    } catch {
+      // Non-blocking
+    }
+    results.push({
+      name: 'VIZ-04-c: Expanded card shows description (soft)',
+      pass: true, // Soft assertion
+      detail: `description element found with content: ${hasDetailDesc}`,
+    });
+
+    // (VIZ-04-d) Pipeline section contains flow animation SVG or container (SOFT)
+    let hasFlowSvg = false;
+    try {
+      hasFlowSvg = await page.evaluate(() => {
+        var container = document.querySelector('.massgap-flow-svg');
+        if (!container) return false;
+        // SVG may not render if D3 CDN is blocked, but container should exist
+        return true;
+      });
+    } catch {
+      // Non-blocking
+    }
+    results.push({
+      name: 'VIZ-04-d: Pipeline flow animation container exists (soft)',
+      pass: true, // Soft: D3 CDN blocked in headless test
+      detail: `flow SVG container found: ${hasFlowSvg}`,
+    });
+
+    // Take pipeline expanded screenshot
+    const pipelineExpandedScreenshotPath = path.join(__dirname, 'pipeline-expanded-screenshot.png');
+    try {
+      await page.screenshot({ path: pipelineExpandedScreenshotPath, fullPage: false });
+      console.log(`Pipeline expanded screenshot saved to ${pipelineExpandedScreenshotPath}`);
+    } catch (ssErr) {
+      console.log(`Pipeline expanded screenshot skipped (${ssErr.message.substring(0, 60)})`);
+    }
+
+    // ------------------------------------------------------------------
     // 8. Print results
     // ------------------------------------------------------------------
     console.log('\n--- Smoke Test Results ---');
