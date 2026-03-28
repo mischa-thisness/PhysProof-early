@@ -191,7 +191,9 @@ Plans:
   1. The mass gap pipeline visualization shows all 7 steps from lattice gauge theory to continuum limit
   2. Each step is clickable, expanding to show the Lean module, sorry status, and a plain-language explanation
   3. The flow animates forward, showing how each step feeds the next
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 12-01-PLAN.md -- Interactive pipeline with expand/collapse, D3 flow animation, sorry status, smoke test (VIZ-04)
 **UI hint**: yes
 
 ### Phase 13: Accessibility & Polish
@@ -227,5 +229,5 @@ Note: Phase 5 (Data Pipeline) can execute in parallel with Phases 1-4 (Lean work
 | 9. Live Computation | 0/1 | Planning complete | - |
 | 10. Contradiction Detector | 1/1 | Complete    | 2026-03-28 |
 | 11. Historical Timeline | 0/0 | Not started | - |
-| 12. Mass Gap Pipeline Visualization | 0/0 | Not started | - |
+| 12. Mass Gap Pipeline Visualization | 0/1 | Planning complete | - |
 | 13. Accessibility & Polish | 0/0 | Not started | - |
