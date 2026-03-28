@@ -208,7 +208,10 @@ Plans:
   3. Screen readers receive data table fallbacks for all visualizations (D3 graphs, timelines, pipeline)
   4. All animations respect `prefers-reduced-motion` -- setting the OS preference disables transitions
   5. Layout adapts from 3-column to 2-column to 1-column at standard breakpoints (1200px, 768px)
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 13-01-PLAN.md -- ARIA roles, labels, keyboard navigation for all data view interactive elements (A11Y-01, A11Y-02)
+- [ ] 13-02-PLAN.md -- Screen reader data table fallbacks, prefers-reduced-motion enforcement, responsive breakpoints (A11Y-03, A11Y-04, A11Y-05)
 **UI hint**: yes
 
 ## Progress
@@ -232,4 +235,4 @@ Note: Phase 5 (Data Pipeline) can execute in parallel with Phases 1-4 (Lean work
 | 10. Contradiction Detector | 1/1 | Complete    | 2026-03-28 |
 | 11. Historical Timeline | 0/1 | Planning complete | - |
 | 12. Mass Gap Pipeline Visualization | 0/1 | Planning complete | - |
-| 13. Accessibility & Polish | 0/0 | Not started | - |
+| 13. Accessibility & Polish | 0/2 | Planning complete | - |
