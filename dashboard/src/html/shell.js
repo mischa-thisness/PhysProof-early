@@ -5473,15 +5473,15 @@ var NARRATIVE_CLAIMS = [
 // Historical timeline events — when math predicted the future
 var TIMELINE_EVENTS = [
   // Theorem-proved dates (blue)
-  { year: 1928, label: 'Dirac equation predicts antimatter', type: 'theorem', description: 'Paul Dirac\'s relativistic wave equation predicted the existence of positrons — the first antimatter particle.', claimId: 'spectral-prediction' },
+  { year: 1928, label: 'Dirac equation predicts antimatter', type: 'theorem', description: "Paul Dirac's relativistic wave equation predicted the existence of positrons — the first antimatter particle.", claimId: 'spectral-prediction' },
   { year: 1935, label: 'EPR paradox posed', type: 'theorem', description: 'Einstein, Podolsky, and Rosen challenge quantum mechanics with the "spooky action at a distance" thought experiment.', claimId: 'bell-nonlocality' },
-  { year: 1964, label: 'Bell\'s inequality derived', type: 'theorem', description: 'John Bell proves no local hidden variable theory can reproduce quantum correlations. A theorem with testable consequences.', claimId: 'bell-nonlocality' },
+  { year: 1964, label: 'Bell\'s inequality derived', type: 'theorem', description: "John Bell proves no local hidden variable theory can reproduce quantum correlations. A theorem with testable consequences.", claimId: 'bell-nonlocality' },
   { year: 1973, label: 'Asymptotic freedom discovered', type: 'theorem', description: 'Gross, Wilczek, and Politzer show non-abelian gauge theories weaken at short distances — key to understanding the strong force.', claimId: 'mass-gap' },
   { year: 1974, label: 'Bekenstein entropy bound', type: 'theorem', description: 'Jacob Bekenstein derives the maximum entropy of a bounded region: S <= 2piRE/(hbar c). Information has physical limits.', claimId: 'bekenstein-info' },
   { year: 1975, label: 'Hawking radiation predicted', type: 'theorem', description: 'Stephen Hawking shows black holes radiate thermally. Connects quantum mechanics, gravity, and thermodynamics.', claimId: 'bekenstein-info' },
   { year: 2000, label: 'Clay Millennium Prize: Yang-Mills', type: 'theorem', description: 'The Yang-Mills existence and mass gap problem is named one of seven Millennium Prize Problems. $1M prize offered.', claimId: 'mass-gap' },
   // Experiment-confirmed dates (green)
-  { year: 1932, label: 'Positron discovered (Anderson)', type: 'experiment', description: 'Carl Anderson discovers the positron in cosmic rays — confirming Dirac\'s 1928 prediction 4 years later.', claimId: 'spectral-prediction' },
+  { year: 1932, label: 'Positron discovered (Anderson)', type: 'experiment', description: "Carl Anderson discovers the positron in cosmic rays — confirming Dirac's 1928 prediction 4 years later.", claimId: 'spectral-prediction' },
   { year: 1947, label: 'Lamb shift measured', type: 'experiment', description: 'Willis Lamb measures the 2S-2P energy difference in hydrogen, confirming QED radiative corrections.', claimId: 'spectral-prediction' },
   { year: 1982, label: 'Aspect Bell test', type: 'experiment', description: 'Alain Aspect performs the first conclusive Bell test with entangled photons. Quantum correlations violate classical bounds.', claimId: 'bell-nonlocality' },
   { year: 1997, label: 'Casimir effect measured to 1%', type: 'experiment', description: 'Lamoreaux measures the Casimir force between conducting plates to 1% precision, confirming vacuum energy predictions.', claimId: 'bekenstein-info' },
@@ -5489,17 +5489,17 @@ var TIMELINE_EVENTS = [
   { year: 2015, label: 'Loophole-free Bell tests', type: 'experiment', description: 'Delft, Vienna, and NIST simultaneously close all major loopholes. Bell inequality violation confirmed beyond reasonable doubt.', claimId: 'bell-nonlocality' },
   { year: 2019, label: 'M87* black hole imaged (EHT)', type: 'experiment', description: 'Event Horizon Telescope images M87* — entropy ~10^97 bits, consistent with Bekenstein bound.', claimId: 'bekenstein-info' },
   // PhysProof formalization dates (purple)
-  { year: 2024, label: 'PhysProof project started', type: 'physproof', description: 'Formalization of physics in Lean4 begins. Yang-Mills mass gap and Wheeler\'s "It from Bit" as twin anchors.', claimId: 'mass-gap' },
+  { year: 2024, label: 'PhysProof project started', type: 'physproof', description: 'Formalization of physics in Lean4 begins. Yang-Mills mass gap and Wheeler\'s It from Bit as twin anchors.', claimId: 'mass-gap' },
   { year: 2025, label: 'BellTheorem.lean sorry-free', type: 'physproof', description: 'CHSH inequality and Tsirelson bound formally verified. First complete proof connecting to experimental Bell tests.', claimId: 'bell-nonlocality' },
-  { year: 2025.3, label: 'Spectral theory library formalized', type: 'physproof', description: 'Unbounded operators, spectral measures, PVMs, Stone\'s theorem — the mathematical backbone of quantum mechanics.', claimId: 'spectral-prediction' },
+  { year: 2025.3, label: 'Spectral theory library formalized', type: 'physproof', description: "Unbounded operators, spectral measures, PVMs, Stone's theorem — the mathematical backbone of quantum mechanics.", claimId: 'spectral-prediction' },
   { year: 2026, label: '410+ theorems proved in Lean4', type: 'physproof', description: 'PhysProof reaches 410+ formally verified theorems spanning 7 physics domains. 114 open targets remain.', claimId: 'mass-gap' },
 ];
 
 // Prediction-confirmation pairs for span connectors
 var TIMELINE_SPANS = [
   { theoremYear: 1928, experimentYear: 1932, label: '4 years', theoremLabel: 'Dirac equation', experimentLabel: 'Positron discovered' },
-  { theoremYear: 1964, experimentYear: 1982, label: '18 years', theoremLabel: 'Bell\'s inequality', experimentLabel: 'Aspect Bell test' },
-  { theoremYear: 1964, experimentYear: 2015, label: '51 years', theoremLabel: 'Bell\'s inequality', experimentLabel: 'Loophole-free tests' },
+  { theoremYear: 1964, experimentYear: 1982, label: '18 years', theoremLabel: "Bell's inequality", experimentLabel: 'Aspect Bell test' },
+  { theoremYear: 1964, experimentYear: 2015, label: '51 years', theoremLabel: "Bell's inequality", experimentLabel: 'Loophole-free tests' },
   { theoremYear: 1974, experimentYear: 2019, label: '45 years', theoremLabel: 'Bekenstein bound', experimentLabel: 'M87* imaged' },
   { theoremYear: 1975, experimentYear: 2019, label: '44 years', theoremLabel: 'Hawking radiation', experimentLabel: 'M87* imaged' },
 ];
