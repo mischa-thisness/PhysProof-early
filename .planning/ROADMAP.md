@@ -124,7 +124,10 @@ Plans:
   2. An animated 4-stage pipeline (Theorem -> Prediction -> Measurement -> Verdict) plays when the user scrolls to the proof-to-data section
   3. Measurement data points render with proper error bars showing the uncertainty interval
   4. All visualizations are interactive (hoverable nodes, clickable for detail) not static images
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 07-01-PLAN.md -- D3 CDN integration + force-directed theorem dependency subgraphs (VIZ-01)
+- [ ] 07-02-PLAN.md -- Pipeline animation + uncertainty error bars + smoke test extension (VIZ-02, VIZ-03)
 **UI hint**: yes
 
 ### Phase 8: Data Explorer
@@ -213,7 +216,7 @@ Note: Phase 5 (Data Pipeline) can execute in parallel with Phases 1-4 (Lean work
 | 4. TestablePrediction Generalization | 0/0 | Not started | - |
 | 5. Data Pipeline | 0/0 | Not started | - |
 | 6. Narrative Journey | 1/2 | In Progress|  |
-| 7. Core Scientific Visualizations | 0/0 | Not started | - |
+| 7. Core Scientific Visualizations | 0/2 | Planning complete | - |
 | 8. Data Explorer | 0/0 | Not started | - |
 | 9. Live Computation | 0/0 | Not started | - |
 | 10. Contradiction Detector | 0/0 | Not started | - |
