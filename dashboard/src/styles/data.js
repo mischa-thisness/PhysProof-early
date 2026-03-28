@@ -1756,4 +1756,121 @@ export const DATA_CSS = `
     align-self: flex-start;
   }
 }
+
+/* ============================================================
+   Contradiction Detector — "What if this violated the bound?"
+   ============================================================ */
+
+.contradiction-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  overflow-y: auto;
+  animation: cascadeFadeIn 0.3s ease;
+}
+.contradiction-overlay-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+.contradiction-overlay-close {
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  font-size: 24px;
+  cursor: pointer;
+  padding: 8px;
+  line-height: 1;
+}
+.contradiction-overlay-close:hover {
+  color: var(--text-primary);
+}
+.cascade-slider-wrap {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.cascade-slider {
+  width: 100%;
+  accent-color: var(--red);
+  height: 6px;
+  cursor: pointer;
+}
+.cascade-slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+.cascade-graph-container {
+  width: 100%;
+  max-width: 800px;
+  min-height: 300px;
+  position: relative;
+}
+.cascade-graph-container svg {
+  width: 100%;
+  max-height: 450px;
+}
+.cascade-impact {
+  max-width: 600px;
+  text-align: center;
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.08);
+  animation: cascadeFadeIn 0.5s ease;
+}
+.cascade-impact-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+.contradiction-trigger {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var(--red);
+  color: var(--red);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+.contradiction-trigger:hover {
+  background: var(--red);
+  color: white;
+}
+@keyframes cascadeFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contradiction-overlay,
+  .cascade-impact {
+    animation: none;
+  }
+}
+@media (max-width: 600px) {
+  .contradiction-overlay {
+    padding: 1rem;
+  }
+  .cascade-graph-container {
+    min-height: 200px;
+  }
+}
 `;

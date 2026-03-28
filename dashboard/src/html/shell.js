@@ -5983,6 +5983,339 @@ function renderErrorBars(containerEl, evidence) {
     .text(function(d) { return d.label.length > 20 ? d.label.slice(0, 18) + '\u2026' : d.label; });
 }
 
+// ============================================================
+// Contradiction Detector — "What if this violated the bound?"
+// ============================================================
+
+var HUMAN_IMPACT_SUMMARIES = {
+  'mass-gap': 'The mass of your body depends on this gap existing. Without it, protons would have no mass, atoms could not form, and you would not exist.',
+  'bell-nonlocality': 'Quantum encryption, MRI scanners, and transistors all depend on quantum correlations being real. If Bell\'s theorem failed, the technology you\'re reading this on might not work.',
+  'bekenstein-info': 'If information had no physical limits, black holes could destroy information forever. The consistency of physics itself -- past predicting future -- depends on this bound.',
+  'spectral-prediction': 'If spectral theory failed, atomic structure would be unpredictable. Chemistry, biology, the color of stars -- everything built on atoms -- would have no mathematical foundation.'
+};
+
+function buildCascadeGraph(claimId) {
+  var subgraph = getClaimSubgraph(claimId);
+  if (subgraph.nodes.length === 0) return { nodes: [], links: [], maxDepth: 0 };
+
+  // Build adjacency from blocks edges
+  var nodeMap = {};
+  subgraph.nodes.forEach(function(n) { nodeMap[n.id] = n; });
+
+  // Identify root nodes: non-done nodes are vulnerable (would fail first)
+  var roots = subgraph.nodes.filter(function(n) { return n.status !== 'done'; });
+  // If all nodes are done, all theorems would be invalidated in a hypothetical violation
+  if (roots.length === 0) roots = subgraph.nodes.slice();
+
+  // Build adjacency map from links (source -> targets)
+  var adj = {};
+  subgraph.links.forEach(function(l) {
+    var src = typeof l.source === 'object' ? l.source.id : l.source;
+    var tgt = typeof l.target === 'object' ? l.target.id : l.target;
+    if (!adj[src]) adj[src] = [];
+    adj[src].push(tgt);
+    if (!adj[tgt]) adj[tgt] = [];
+    adj[tgt].push(src);
+  });
+
+  // BFS from roots
+  var depth = {};
+  var queue = [];
+  roots.forEach(function(r) {
+    depth[r.id] = 0;
+    queue.push(r.id);
+  });
+
+  var maxDepth = 0;
+  while (queue.length > 0) {
+    var current = queue.shift();
+    var neighbors = adj[current] || [];
+    neighbors.forEach(function(nid) {
+      if (depth[nid] === undefined) {
+        depth[nid] = depth[current] + 1;
+        if (depth[nid] > maxDepth) maxDepth = depth[nid];
+        queue.push(nid);
+      }
+    });
+  }
+
+  // Assign depth to all nodes (unreachable nodes get maxDepth + 1)
+  var cascadeNodes = subgraph.nodes.map(function(n) {
+    return {
+      id: n.id,
+      label: n.label,
+      status: n.status,
+      depth: depth[n.id] !== undefined ? depth[n.id] : maxDepth + 1,
+      file: n.file,
+      sorry: n.sorry || 0
+    };
+  });
+
+  return { nodes: cascadeNodes, links: subgraph.links, maxDepth: maxDepth };
+}
+
+function renderCascade(containerEl, cascadeData, maxVisibleDepth) {
+  containerEl.innerHTML = '';
+  if (!cascadeData || cascadeData.nodes.length === 0) {
+    containerEl.innerHTML = '<p style="color:var(--text-dim);text-align:center;">No theorem dependencies found for this claim.</p>';
+    return null;
+  }
+
+  var hasD3 = typeof d3 !== 'undefined';
+  if (!hasD3) {
+    containerEl.innerHTML = '<p style="color:var(--text-dim);text-align:center;">D3.js required for cascade visualization.</p>';
+    return null;
+  }
+
+  var w = Math.min(containerEl.clientWidth || 700, 800);
+  var h = 400;
+
+  var svg = d3.select(containerEl).append('svg')
+    .attr('class', 'cascade-svg')
+    .attr('viewBox', '0 0 ' + w + ' ' + h)
+    .attr('role', 'img')
+    .attr('aria-label', 'Contradiction cascade: theorems failing in chain reaction')
+    .attr('preserveAspectRatio', 'xMidYMid meet')
+    .style('width', '100%')
+    .style('max-height', h + 'px');
+
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Deep copy nodes/links for D3 mutation safety
+  var simNodes = cascadeData.nodes.map(function(n) {
+    return { id: n.id, label: n.label, status: n.status, depth: n.depth, file: n.file, sorry: n.sorry };
+  });
+  var simLinks = cascadeData.links.map(function(l) {
+    return { source: typeof l.source === 'object' ? l.source.id : l.source, target: typeof l.target === 'object' ? l.target.id : l.target };
+  });
+
+  var simulation = d3.forceSimulation(simNodes)
+    .force('link', d3.forceLink(simLinks).id(function(d) { return d.id; }).distance(55))
+    .force('charge', d3.forceManyBody().strength(-120))
+    .force('center', d3.forceCenter(w / 2, h / 2))
+    .force('collide', d3.forceCollide(18));
+
+  // Draw links
+  var link = svg.append('g')
+    .selectAll('line')
+    .data(simLinks)
+    .join('line')
+    .attr('stroke', 'var(--edge-default)')
+    .attr('stroke-width', 1.5)
+    .attr('stroke-opacity', 0.15);
+
+  // Draw nodes — start gray/dim
+  var node = svg.append('g')
+    .selectAll('circle')
+    .data(simNodes)
+    .join('circle')
+    .attr('r', 9)
+    .attr('fill', '#444')
+    .attr('stroke', '#333')
+    .attr('stroke-width', 1.5)
+    .attr('opacity', 0.2)
+    .attr('cursor', 'pointer');
+
+  // Draw labels
+  var labels = svg.append('g')
+    .selectAll('text')
+    .data(simNodes)
+    .join('text')
+    .text(function(d) { return truncateLabel(d.label, 12); })
+    .attr('font-size', '8px')
+    .attr('fill', 'var(--text-dim)')
+    .attr('text-anchor', 'middle')
+    .attr('dy', 20)
+    .attr('pointer-events', 'none')
+    .attr('opacity', 0.2);
+
+  // Run simulation to near-convergence, then position
+  for (var i = 0; i < 120; i++) simulation.tick();
+
+  function updatePositions() {
+    link
+      .attr('x1', function(d) { return d.source.x; })
+      .attr('y1', function(d) { return d.source.y; })
+      .attr('x2', function(d) { return d.target.x; })
+      .attr('y2', function(d) { return d.target.y; });
+    node
+      .attr('cx', function(d) { return d.x; })
+      .attr('cy', function(d) { return d.y; });
+    labels
+      .attr('x', function(d) { return d.x; })
+      .attr('y', function(d) { return d.y; });
+  }
+  updatePositions();
+  simulation.stop();
+
+  // BFS ripple animation
+  if (reducedMotion) {
+    // No animation — show final state immediately
+    node
+      .attr('fill', function(d) { return d.depth <= maxVisibleDepth ? 'var(--red)' : '#444'; })
+      .attr('opacity', function(d) { return d.depth <= maxVisibleDepth ? 1 : 0.2; })
+      .attr('stroke', function(d) { return d.depth <= maxVisibleDepth ? '#b91c1c' : '#333'; });
+    labels
+      .attr('opacity', function(d) { return d.depth <= maxVisibleDepth ? 0.9 : 0.2; });
+    link
+      .attr('stroke-opacity', function(d) {
+        var sd = typeof d.source === 'object' ? d.source.depth : 0;
+        var td = typeof d.target === 'object' ? d.target.depth : 0;
+        return (sd <= maxVisibleDepth && td <= maxVisibleDepth) ? 0.7 : 0.15;
+      })
+      .attr('stroke', function(d) {
+        var sd = typeof d.source === 'object' ? d.source.depth : 0;
+        var td = typeof d.target === 'object' ? d.target.depth : 0;
+        return (sd <= maxVisibleDepth && td <= maxVisibleDepth) ? 'var(--red)' : 'var(--edge-default)';
+      });
+  } else {
+    // Animate BFS ripple: 150ms delay per depth level
+    for (var depth = 0; depth <= maxVisibleDepth; depth++) {
+      (function(d) {
+        setTimeout(function() {
+          node.filter(function(n) { return n.depth === d; })
+            .transition().duration(200)
+            .attr('fill', 'var(--red)')
+            .attr('opacity', 1)
+            .attr('stroke', '#b91c1c');
+          labels.filter(function(n) { return n.depth === d; })
+            .transition().duration(200)
+            .attr('opacity', 0.9);
+          // Light up links where both endpoints are lit
+          link.filter(function(l) {
+            var sd = typeof l.source === 'object' ? l.source.depth : 0;
+            var td = typeof l.target === 'object' ? l.target.depth : 0;
+            return sd <= d && td <= d;
+          })
+            .transition().duration(200)
+            .attr('stroke-opacity', 0.7)
+            .attr('stroke', 'var(--red)');
+        }, d * 150);
+      })(depth);
+    }
+  }
+
+  // Tooltip
+  var tip = ensureTooltip();
+  node.on('mouseover', function(event, d) {
+    var parentInfo = d.depth > 0 ? 'Fails at wave ' + d.depth : 'Directly violated';
+    tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
+      + parentInfo + '<br>'
+      + 'Status: ' + esc(d.status) + '<br>'
+      + (d.sorry > 0 ? 'Sorrys: ' + d.sorry : 'Fully proved');
+    tip.style.left = (event.clientX + 12) + 'px';
+    tip.style.top = (event.clientY - 10) + 'px';
+    tip.style.opacity = '1';
+  });
+  node.on('mouseout', function() { tip.style.opacity = '0'; });
+  node.on('mousemove', function(event) {
+    tip.style.left = (event.clientX + 12) + 'px';
+    tip.style.top = (event.clientY - 10) + 'px';
+  });
+
+  narrativeSimulations.push(simulation);
+  return simulation;
+}
+
+function launchContradiction(claimId) {
+  // Remove existing overlay if present
+  var existing = document.querySelector('.contradiction-overlay');
+  if (existing) {
+    existing.remove();
+  }
+
+  // Find claim info
+  var claim = null;
+  NARRATIVE_CLAIMS.forEach(function(c) { if (c.id === claimId) claim = c; });
+  if (!claim) return;
+
+  var cascadeData = buildCascadeGraph(claimId);
+
+  // Create overlay
+  var overlay = document.createElement('div');
+  overlay.className = 'contradiction-overlay';
+
+  // Header
+  var header = document.createElement('div');
+  header.className = 'contradiction-overlay-header';
+  header.innerHTML = '<h2 style="margin:0;font-size:22px;">What if "' + esc(claim.title) + '" were wrong?</h2>';
+  var closeBtn = document.createElement('button');
+  closeBtn.className = 'contradiction-overlay-close';
+  closeBtn.innerHTML = '&#x2715;';
+  closeBtn.setAttribute('aria-label', 'Close contradiction detector');
+  header.appendChild(closeBtn);
+  overlay.appendChild(header);
+
+  // Slider
+  var sliderWrap = document.createElement('div');
+  sliderWrap.className = 'cascade-slider-wrap';
+  sliderWrap.innerHTML = '<label style="color:var(--text-primary);font-size:14px;font-weight:600;">Violation severity</label>'
+    + '<input type="range" class="cascade-slider" min="0" max="100" value="50" aria-label="Violation severity">'
+    + '<div class="cascade-slider-labels"><span>Barely violated</span><span>Catastrophically wrong</span></div>';
+  overlay.appendChild(sliderWrap);
+
+  // Cascade graph container
+  var graphContainer = document.createElement('div');
+  graphContainer.className = 'cascade-graph-container';
+  overlay.appendChild(graphContainer);
+
+  // Impact summary (initially hidden)
+  var impactDiv = document.createElement('div');
+  impactDiv.className = 'cascade-impact';
+  impactDiv.style.display = 'none';
+  var impactText = HUMAN_IMPACT_SUMMARIES[claimId] || 'The consequences of this violation would cascade through the entire mathematical framework.';
+  impactDiv.innerHTML = '<p class="cascade-impact-text">' + esc(impactText) + '</p>';
+  overlay.appendChild(impactDiv);
+
+  document.body.appendChild(overlay);
+
+  // Map slider (0-100) to maxVisibleDepth (0 to cascadeData.maxDepth)
+  function getDepthFromSlider(val) {
+    if (cascadeData.maxDepth === 0) return 0;
+    return Math.round((val / 100) * cascadeData.maxDepth);
+  }
+
+  var slider = overlay.querySelector('.cascade-slider');
+  var currentSim = null;
+
+  function render() {
+    var val = parseInt(slider.value, 10);
+    var maxVisibleDepth = getDepthFromSlider(val);
+    if (currentSim) { currentSim.stop(); }
+    currentSim = renderCascade(graphContainer, cascadeData, maxVisibleDepth);
+
+    // Show impact after cascade completes (or immediately if reduced motion)
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var showDelay = reducedMotion ? 300 : (maxVisibleDepth * 150 + 500);
+    setTimeout(function() {
+      if (maxVisibleDepth >= cascadeData.maxDepth && cascadeData.maxDepth > 0) {
+        impactDiv.style.display = 'block';
+      } else {
+        impactDiv.style.display = 'none';
+      }
+    }, showDelay);
+  }
+
+  render();
+
+  slider.addEventListener('input', function() {
+    render();
+  });
+
+  // Close handlers
+  function closeOverlay() {
+    if (currentSim) currentSim.stop();
+    overlay.remove();
+  }
+  closeBtn.addEventListener('click', closeOverlay);
+  document.addEventListener('keydown', function escHandler(e) {
+    if (e.key === 'Escape') {
+      closeOverlay();
+      document.removeEventListener('keydown', escHandler);
+    }
+  });
+}
+
 function updateNarrativeGraphic(claimEl, stage) {
   var stageLabel = claimEl.querySelector('.narrative-graphic-stage');
   if (stageLabel) {
@@ -6165,6 +6498,9 @@ function renderProofProgress(sorryDb) {
       + '<span class="narrative-verdict-text">' + esc(stageContent.verdictText || '') + '</span>'
       + '<span class="narrative-verdict-detail">' + esc(c.whatRemains) + '</span>'
       + '</div>'
+      + '<button class="contradiction-trigger" onclick="launchContradiction(\'' + c.id + '\')">'
+      + 'What if this violated the bound?'
+      + '</button>'
       + '</div>';
 
     html += '</div>'; // close narrative-steps
