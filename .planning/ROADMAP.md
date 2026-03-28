@@ -153,7 +153,9 @@ Plans:
   1. The dashboard fetches current PDG values and displays them alongside Lean-proved theoretical bounds
   2. A visual comparison shows formal bound (from Lean) vs live measurement (from API) with a green/red pass/fail indicator
   3. A timestamp shows when data was last fetched and from which source (PDG, CODATA, or bundled fallback)
-**Plans**: TBD
+**Plans:** 1 plan
+Plans:
+- [ ] 09-01-PLAN.md -- Formal bounds definition, client-side validation logic, live validation panel with pass/fail indicators and provenance timestamps (LIVE-01, LIVE-02, LIVE-03)
 **UI hint**: yes
 
 ### Phase 10: Contradiction Detector
@@ -220,7 +222,7 @@ Note: Phase 5 (Data Pipeline) can execute in parallel with Phases 1-4 (Lean work
 | 6. Narrative Journey | 1/2 | In Progress|  |
 | 7. Core Scientific Visualizations | 0/2 | Planning complete | - |
 | 8. Data Explorer | 0/1 | Planning complete | - |
-| 9. Live Computation | 0/0 | Not started | - |
+| 9. Live Computation | 0/1 | Planning complete | - |
 | 10. Contradiction Detector | 0/0 | Not started | - |
 | 11. Historical Timeline | 0/0 | Not started | - |
 | 12. Mass Gap Pipeline Visualization | 0/0 | Not started | - |
