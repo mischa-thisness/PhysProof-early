@@ -5475,7 +5475,7 @@ var TIMELINE_EVENTS = [
   // Theorem-proved dates (blue)
   { year: 1928, label: 'Dirac equation predicts antimatter', type: 'theorem', description: "Paul Dirac's relativistic wave equation predicted the existence of positrons — the first antimatter particle.", claimId: 'spectral-prediction' },
   { year: 1935, label: 'EPR paradox posed', type: 'theorem', description: 'Einstein, Podolsky, and Rosen challenge quantum mechanics with the "spooky action at a distance" thought experiment.', claimId: 'bell-nonlocality' },
-  { year: 1964, label: 'Bell\'s inequality derived', type: 'theorem', description: "John Bell proves no local hidden variable theory can reproduce quantum correlations. A theorem with testable consequences.", claimId: 'bell-nonlocality' },
+  { year: 1964, label: "Bell's inequality derived", type: 'theorem', description: "John Bell proves no local hidden variable theory can reproduce quantum correlations. A theorem with testable consequences.", claimId: 'bell-nonlocality' },
   { year: 1973, label: 'Asymptotic freedom discovered', type: 'theorem', description: 'Gross, Wilczek, and Politzer show non-abelian gauge theories weaken at short distances — key to understanding the strong force.', claimId: 'mass-gap' },
   { year: 1974, label: 'Bekenstein entropy bound', type: 'theorem', description: 'Jacob Bekenstein derives the maximum entropy of a bounded region: S <= 2piRE/(hbar c). Information has physical limits.', claimId: 'bekenstein-info' },
   { year: 1975, label: 'Hawking radiation predicted', type: 'theorem', description: 'Stephen Hawking shows black holes radiate thermally. Connects quantum mechanics, gravity, and thermodynamics.', claimId: 'bekenstein-info' },
@@ -5489,7 +5489,7 @@ var TIMELINE_EVENTS = [
   { year: 2015, label: 'Loophole-free Bell tests', type: 'experiment', description: 'Delft, Vienna, and NIST simultaneously close all major loopholes. Bell inequality violation confirmed beyond reasonable doubt.', claimId: 'bell-nonlocality' },
   { year: 2019, label: 'M87* black hole imaged (EHT)', type: 'experiment', description: 'Event Horizon Telescope images M87* — entropy ~10^97 bits, consistent with Bekenstein bound.', claimId: 'bekenstein-info' },
   // PhysProof formalization dates (purple)
-  { year: 2024, label: 'PhysProof project started', type: 'physproof', description: 'Formalization of physics in Lean4 begins. Yang-Mills mass gap and Wheeler\'s It from Bit as twin anchors.', claimId: 'mass-gap' },
+  { year: 2024, label: 'PhysProof project started', type: 'physproof', description: 'Formalization of physics in Lean4 begins. Yang-Mills mass gap and Wheeler's It from Bit as twin anchors.', claimId: 'mass-gap' },
   { year: 2025, label: 'BellTheorem.lean sorry-free', type: 'physproof', description: 'CHSH inequality and Tsirelson bound formally verified. First complete proof connecting to experimental Bell tests.', claimId: 'bell-nonlocality' },
   { year: 2025.3, label: 'Spectral theory library formalized', type: 'physproof', description: "Unbounded operators, spectral measures, PVMs, Stone's theorem — the mathematical backbone of quantum mechanics.", claimId: 'spectral-prediction' },
   { year: 2026, label: '410+ theorems proved in Lean4', type: 'physproof', description: 'PhysProof reaches 410+ formally verified theorems spanning 7 physics domains. 114 open targets remain.', claimId: 'mass-gap' },
@@ -6189,7 +6189,7 @@ function renderErrorBars(containerEl, evidence) {
 
 var HUMAN_IMPACT_SUMMARIES = {
   'mass-gap': 'The mass of your body depends on this gap existing. Without it, protons would have no mass, atoms could not form, and you would not exist.',
-  'bell-nonlocality': 'Quantum encryption, MRI scanners, and transistors all depend on quantum correlations being real. If Bell\'s theorem failed, the technology you\'re reading this on might not work.',
+  'bell-nonlocality': "Quantum encryption, MRI scanners, and transistors all depend on quantum correlations being real. If Bell's theorem failed, the technology you're reading this on might not work.",
   'bekenstein-info': 'If information had no physical limits, black holes could destroy information forever. The consistency of physics itself -- past predicting future -- depends on this bound.',
   'spectral-prediction': 'If spectral theory failed, atomic structure would be unpredictable. Chemistry, biology, the color of stars -- everything built on atoms -- would have no mathematical foundation.'
 };
