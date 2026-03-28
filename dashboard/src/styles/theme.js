@@ -78,7 +78,8 @@ export const THEME_CSS = `
   --node-fill-proven-5: light-dark(#dccce8, #44206b);   /* violet */
   --node-fill-proven-6: light-dark(#e8ccdb, #6b1844);   /* pink */
   --node-fill-proven-7: light-dark(#c0e0dc, #0a4e48);   /* teal */
-  --node-fill-proven-8: light-dark(#111111, #000000);    /* simulation */
+  --node-fill-proven-8: light-dark(#f5ebc8, #b8930a);    /* gold — grand unified proof */
+  --node-fill-proven-9: light-dark(#111111, #000000);    /* simulation */
 
   /* Graph node strokes (darken for light bg contrast) */
   --node-stroke-default: light-dark(#adb5bd, #4a4a4a);

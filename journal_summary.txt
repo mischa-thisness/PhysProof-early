@@ -1,0 +1,145 @@
+Total Sessions: 75
+
+--- Recent Blockers & Failures ---
+- **Worked**: toReflectionPositive symmetry on third attempt — `norm_num` with `Nat.div/mod`
+  was the key to Fin(8) arithmetic. Previous attempts used `simp` which couldn't handle it.
+- **Worked**: Sorry decomposition strategy — breaking monolithic sorrys into focused leaf
+  sorrys with clear upstream dependencies (Stone's 1→7, SU2 1→4)
+- **Worked**: SO(2) base case via angle existence + Cramer's rule
+- **Didn't work**: Kramers bound — genuinely needs asymptotic analysis not in Mathlib
+- **Didn't work**: SU2 surjectivity — needs Rodrigues formula or topological argument
+
+- **Worked**: GaugeTransformation agent — basePoint independence lemma was the key insight
+- **Worked**: SpectralMeasure agent — Riesz adjoint subtlety caught and fixed
+- **Didn't work**: API stability for long-running agents — 4/6 agents lost after ~70 min
+- **Lesson**: For 1-hour sessions, API outages are a real risk. Consider checkpointing.
+
+- **Worked**: `cauchySeq_stepApprox` via monotone bounded convergence — the key insight is that
+  ∑ ‖E(Iₖ)x‖² is monotone and bounded by ‖x‖², so it converges, so it's Cauchy, so the step
+  function sequence is Cauchy in the operator norm
+- **Worked**: Strong continuity reduction to weak continuity + norm² identity — elegant
+  decomposition that isolates the analytical content
+- **Worked**: Gram operator + CFC sqrt infrastructure — systematic von Neumann bounded
+  transform construction via Mathlib's CFC
+- **Worked**: Quaternion parameterization for SU2→SO3 — cleaner than Rodrigues formula
+- **Didn't work**: Entry verification for SU2→SO3 — `nlinarith` times out on the polynomial
+  expressions after `field_simp`. Need `polyrith` or manual algebraic manipulation.
+- **Didn't work**: FockSpace typeclass diamonds — sorry'd NormedAddCommGroup on n-particle
+  spaces creates diamond conflicts that block linearity proofs for creation operators
+
+- **Worked**: Zigzag enumeration for integralBounded_one — `Equiv.intEquivNat` provides a
+  canonical ordering of integer intervals that makes PVM σ-additivity applicable
+- **Worked**: Step-level diagonal collapse for integralBounded_comp — E(Iₖ)E(Iⱼ) = δₖⱼ E(Iₖ)
+  simplifies double sums to single sums, reducing multiplicativity to pointwise product
+- **Worked**: Uniform convergence for inner_continuous — |e^{iλt}| = 1 makes the Cauchy
+  bound independent of t, giving uniform convergence for free
+- **Worked**: `linear_combination` for quaternion entries — handles multivariate polynomial
+  identities that nlinarith times out on
+- **Worked**: BF composition approach for bfGap_on_bytes — stepping through program phases
+  with high-heartbeat simp is more tractable than induction
+- **Didn't work**: Representations blocked by Haar integration — compact group integration
+  needs smooth structure + operator-valued Bochner integral
+- **Didn't work**: HarmonicOscillator orthonormality — needs formal Hermite polynomial connection
+
+- **Worked**: All 12 agents merged cleanly — file-disjoint partition works perfectly at scale
+- **Worked**: `antisym_sq_identity` forcing R = Rᵀ for trace=-1 — elegant reduction of 180° rotation case
+- **Worked**: `SchwartzMap.compCLM` + `HasTemperateGrowth` for Poincaré Schwartz decay — Mathlib's infrastructure is surprisingly complete here
+- **Worked**: `linear_combination` for quaternion denominator clearing — the right tactic for multivariate polynomial identities
+- **Worked**: Trace+spectral theorem for ssh_has_band_gap — clean existential proof avoiding explicit eigenvalue computation
+- **Didn't work**: fermionicCreationComponent linearity — confirmed genuinely blocked by instance diamond, not "easy" as rated
+- **Didn't work**: spectralGapMatrix_continuous — Mathlib has no eigenvalue perturbation theory
+- **Didn't work**: Danskin's theorem for Hamiltonian-EL equivalence — not in Mathlib, substantial infrastructure gap
+
+--- Recent Patterns Discovered ---
+- **Fin(8) coordinate arithmetic**: `norm_num` with `Nat.div_eq_of_lt` and `Nat.mod_eq_of_lt`
+  handles Fin index computations that `simp` and `omega` cannot
+- **Three-term recurrence from ladder operators**: (a + a†)φ_{n+1} decomposes via
+  a|n+1⟩ = √(n+1)|n⟩ and a†|n+1⟩ = √(n+2)|n+2⟩, giving the classical Hermite recurrence
+
+- **CFC bridge pattern**: To use Mathlib's `ContinuousFunctionalCalculus` for our
+  `BoundedSelfAdjoint` type, prove `IsSelfAdjoint T.toClm` (bridging inner-product
+  self-adjointness to star-algebra self-adjointness: `star T = T`), then wrap CFC
+  results through `cfcApply`. This unlocks spectral mapping, functional calculus
+  composition, and all CFC infrastructure.
+- **Step function PVM integral**: Approximate ∫ f dE as norm-limit of
+  T_n = Σ f(k) E([k, k+1)) over [-n, n]. Bound ‖T_n x‖ ≤ C‖x‖ via Pythagorean
+  theorem on orthogonal PVM projections. Take limit via completeness of H →L[ℂ] H.
+- **HorizontalPath consistency**: The "horizontal" condition on lifted paths must be
+  about the *velocity vector* along the path, not about ALL tangent vectors at points
+  on the path. The stronger condition forces ω = 0 everywhere (inconsistent with
+  `reproduces_fundamental`). Use True placeholder until smooth path infrastructure exists.
+
+- **Monotone bounded convergence for Cauchy**: If {aₙ} is monotone increasing with aₙ ≤ M,
+  then aₙ converges (by `tendsto_atTop_ciSup`), so it's Cauchy. Use this to show sequences
+  whose norm is controlled by aₙ are also Cauchy. Applied to PVM step function norms.
+- **Strong → weak continuity reduction**: ‖U(h)x - x‖² = 2‖x‖² - 2 Re⟨x, U(h)x⟩ reduces
+  strong continuity to weak continuity (scalar functions). The norm² identity uses unitarity.
+- **Gram operator for bounded transform**: S = R(i)*R(i) where R(i) = (T-iI)⁻¹ gives
+  S = (I+T²)⁻¹. Then √S via CFC, and B = T·√S is the bounded transform. The key is that
+  R(i) maps all of H into D(T), so polynomial approximations to √S also map into D(T).
+- **Quaternion → SO(3) via adjoint matrix**: Parameterize SU(2) by unit quaternions (a,b,c,d)
+  with a²+b²+c²+d²=1. The adjoint matrix entries are explicit quadratic forms in (a,b,c,d).
+  Surjectivity then reduces to extracting quaternion coordinates from an SO(3) matrix using
+  trace and antisymmetric entries.
+
+- **Zigzag enumeration for PVM σ-additivity**: Use `Equiv.intEquivNat` to enumerate integer
+  intervals in zigzag order (0,1,-1,2,-2,...). This gives a sequence of disjoint intervals
+  whose union is ℝ, making `proj_iUnion_disjoint` applicable for PVM normalization proofs.
+- **Step-level diagonal collapse**: For PVM step functions on the same partition,
+  E(Iₖ)E(Iⱼ) = δₖⱼ E(Iₖ) collapses double sums to single sums. This is the key
+  algebraic fact that makes PVM integral multiplicativity work at the step function level.
+- **Uniform convergence from norm-independent bounds**: When the Cauchy bound for a
+  parameterized sequence depends only on the sup-norm (not the parameter), convergence
+  is automatically uniform. Applied: |e^{iλt}| = 1 gives t-independent bounds.
+- **`linear_combination` for multivariate algebra**: When `nlinarith` times out on
+  polynomial identities, `linear_combination` with explicit algebraic certificates
+  (from `have` statements decomposing products) handles the computation.
+
+- **antisym_sq_identity for symmetry**: When trace(R) = -1 for R ∈ SO(3), `(R01-R10)²+(R02-R20)²+(R12-R21)² = (1+tr)(3-tr) = 0` forces R symmetric. Use `sq_eq_zero_iff` + `sub_eq_zero` to extract component equalities.
+- **SchwartzMap.compCLM for Poincaré actions**: To show f∘(affine) is Schwartz, decompose the affine map into CLEs (PiLp.continuousLinearEquiv) and CLMs (mulVecLin), prove HasTemperateGrowth for each, compose, and extract decay from `SchwartzMap.compCLM`.
+- **backward.isDefEq.respectTransparency for grading**: When SetLike.GradedMul.mul_mem fails due to `(ι ℂ).range ^ 1 ≠ (ι ℂ).range` definitional unification, `set_option backward.isDefEq.respectTransparency false` fixes it (matching Mathlib's own ExteriorAlgebra.Grading).
+- **Spectral theorem for nonzero eigenvalue existence**: If A is Hermitian and A ≠ 0, then `A = U * diag(λ) * U*` with some λᵢ ≠ 0. Combined with trace = Σλᵢ = 0, forces both positive and negative eigenvalues.
+
+--- Recent Audit Issues ---
+- Translation: All new proofs are mathematically honest
+- Noncomputable: Appropriately noncomputable
+- Axiom creep: No new axioms
+- Sorry decomposition: sesquilinearFormOfBounded → pvmIntegralOp (cleaner target)
+
+- Translation: All new constructions are mathematically honest. `killingForm_negative_definite`
+  is placeholder-level (non-bilinear form) matching the placeholder `LieAlgebraOf` — documented.
+- Noncomputable: Appropriately noncomputable in analysis files, computable in algebra files
+- Axiom creep: No new axioms. `horizontalLift_unique` depends on same ODE chain as `horizontalLift_exists`
+- Contagious sorry: `pvmIntegralOp` moved from definition-sorry to theorem-sorry (`cauchySeq_stepApprox`),
+  reducing cascade risk. `integralBounded_one/comp/adjoint` are theorem-level sorrys with no cascade.
+- Simp health: No new @[simp] lemmas added
+- Typeclass: No new typeclass diamonds
+
+- Translation: All constructions are mathematically honest. Creation operators match
+  Reed & Simon Vol II construction. YM Euclidean action matches standard physics.
+- Noncomputable: Appropriately noncomputable in analysis files
+- Axiom creep: No new axioms. New sorrys are theorem-level with clear strategies.
+- Contagious sorry: `cauchySeq_stepApprox` proved — pvmIntegralOp definition chain
+  is now sorry-free (huge cascade reduction). FockSpace sorry count increased but
+  sorrys are structural (typeclass diamonds), not mathematical content.
+- Simp health: No problematic @[simp] lemmas added
+- Typeclass: New `PartialOrder`/`StarOrderedRing` on B(H) needed for CFC.sqrt —
+  these are mathematically correct and don't create diamonds.
+
+- Translation: All proofs mathematically honest. `integralBounded_one/comp` are genuine
+  functional analysis. `surj_of_trace_pos` is verified algebraic geometry.
+- Noncomputable: Appropriately noncomputable in analysis files
+- Axiom creep: No new axioms
+- Contagious sorry: `integralBounded_one/comp` being proved eliminates transitive sorry
+  from `spectralUnitaryOp_inner_preserving`, `_surjective`, `map_add`, `map_zero`,
+  `strong_continuity`. These should now be fully sorry-free pending merge verification.
+- Simp health: No problematic @[simp] lemmas
+- Typeclass: No new diamonds
+
+- **Translation**: 4 errors found and fixed (CompactSimpleLieGroup.simple, ssh_has_band_gap gap formula, yangMills_topological_bound, hamilton_eulerLagrange_equiv precedence)
+- **Noncomputable**: No new noncomputable creep in ItFromBit files
+- **Axiom creep**: No unexpected axiom dependencies
+- **Contagious sorry**: sl2c_to_lorentz definition-sorry eliminated — #1 known contagion chain broken
+- **Simp**: No new simp lemmas added
+- **Typeclass**: FockSpace instance diamond confirmed genuinely blocking (NormedAddCommGroup ≠ Submodule.add)
+

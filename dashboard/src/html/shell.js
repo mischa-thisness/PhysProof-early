@@ -2635,7 +2635,7 @@ function _renderGraphInner(graphEl) {
       svg += '<text x="'+dotCx+'" y="'+(dotCy+4)+'" text-anchor="middle" font-size="10" style="fill:'+sc+'">'+statusIcon+'</text>';
     }
 
-    var textFill = ns.isSimulation ? 'var(--simulation-text)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text2)' : 'var(--heading-color)';
+    var textFill = ns.isSimulation ? 'var(--simulation-text)' : (isProvenNode && n.phase === 8) ? '#1a1200' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text2)' : 'var(--heading-color)';
     // Two-line label: split at word boundary near midpoint
     var fullLabel = n.label || '';
     var maxLineChars = compact ? 13 : 17;
@@ -2678,7 +2678,7 @@ function _renderGraphInner(graphEl) {
     var isProven = isProvenNode;
     var isAxiomatized = isAxiomNode;
     var bottomRight = isAudit ? (n.status === 'done' ? '\u2713 audit' : 'gap') : isPlanned ? 'planned' : isProven ? 'proven' : isAxiomatized ? 'axiomatized' : n.sorry+' sorry';
-    var bottomColor = ns.isSimulation ? 'var(--simulation-text-muted)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text3)' : isProven ? (isCriticalNode ? 'var(--edge-critical)' : ns.isGUT ? phColor : 'var(--status-done)') : isAxiomatized ? 'var(--node-stroke-axiom)' : 'var(--text4)';
+    var bottomColor = ns.isSimulation ? 'var(--simulation-text-muted)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text3)' : isProven ? (isCriticalNode ? 'var(--edge-critical)' : (n.phase === 8) ? '#3d2e00' : 'var(--status-done)') : isAxiomatized ? 'var(--node-stroke-axiom)' : 'var(--text4)';
     // Physics pattern background for proven/axiomatized nodes
     if (isProvenNode) {
       // Use node-specific pattern if defined, otherwise generate one on the fly
@@ -2720,7 +2720,8 @@ function _renderGraphInner(graphEl) {
       + ' font-family="\\'JetBrains Mono\\', monospace">'+bottomRight+'</text>';
 
     var diffLabel = {millennium:"\\u2605\\u2605\\u2605\\u2605\\u2605", "very-hard":"\\u2605\\u2605\\u2605\\u2605", hard:"\\u2605\\u2605\\u2605", medium:"\\u2605\\u2605", easy:"\\u2605"};
-    svg += '<text x="'+(px-nodeW/2+10)+'" y="'+(py+nodeH/2-5)+'" font-size="6.5" style="fill:'+(isAudit ? 'var(--node-stroke-audit)' : 'var(--text4)')+'"'
+    var starColor = isAudit ? 'var(--node-stroke-audit)' : (isProvenNode && n.phase === 8) ? '#3d2e00' : 'var(--text4)';
+    svg += '<text x="'+(px-nodeW/2+10)+'" y="'+(py+nodeH/2-5)+'" font-size="6.5" style="fill:'+starColor+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace">'+(diffLabel[n.difficulty] || "\\u2605")+'</text>';
 
     // Audit severity indicator dot (top-right corner)
@@ -4784,7 +4785,7 @@ function escHtml(s) {
 
 // Bundled reference datasets -- injected from server-side bundled-data.js module
 // Avoids duplication: single source of truth in dashboard/src/lib/bundled-data.js
-var PHYS_DATASETS = \${JSON.stringify(BUNDLED_DATA)};
+var PHYS_DATASETS = ${JSON.stringify(BUNDLED_DATA)};
 
 // Mass Gap Validation Pipeline -- injected from server-side bundled-data.js module
 var MASSGAP_PIPELINE = ${JSON.stringify(MASSGAP_PIPELINE)};
