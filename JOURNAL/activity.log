@@ -12736,3 +12736,6 @@ Note: This linter can be disabled with `set_option linter.style.longLine false`
 [14:44:56] limits |  | 5h:17/100/0,7d:94/100/242105
 [14:46:14] limits |  | 5h:17/100/0,7d:94/100/242027
 [14:47:27] limits |  | 5h:17/100/0,7d:94/100/241953
+[14:47:45] session_end | 115 | Dashboard data page sync audit + GapCorrectnessComputation build time optimization.. 0 open, 0 done
+[14:47:45] limits |  | 5h:17/100/0,7d:94/100/241935
+[14:48:04] session_end | session-115 | Dashboard data sync (9 fixes: false proved→formalized, BekensteinBound→proved, 5 stale counts). GapCorrectnessComputation build 2h→30min via precomputed UInt8 simp lemmas replacing expensive decide:=true. Added bfSteps infrastructure. Fixed missing FinCases import. 124 open, 437 done.
