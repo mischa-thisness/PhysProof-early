@@ -114,8 +114,8 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 | Metric | Value |
 |--------|-------|
 | Lean source files | 119 |
-| Lines of Lean | 73626 |
-| Open sorrys | 124 (precisely typed) |
+| Lines of Lean | 71295 |
+| Open sorrys | 149 (precisely typed) |
 | Proven (sorry -> done) | 371 |
 | Declarations | 2037 (+3497 auto-generated) |
 | Dashboard nodes | 99 (across 7 phases) |

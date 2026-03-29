@@ -12739,3 +12739,142 @@ Note: This linter can be disabled with `set_option linter.style.longLine false`
 [14:47:45] session_end | 115 | Dashboard data page sync audit + GapCorrectnessComputation build time optimization.. 0 open, 0 done
 [14:47:45] limits |  | 5h:17/100/0,7d:94/100/241935
 [14:48:04] session_end | session-115 | Dashboard data sync (9 fixes: false proved→formalized, BekensteinBound→proved, 5 stale counts). GapCorrectnessComputation build 2h→30min via precomputed UInt8 simp lemmas replacing expensive decide:=true. Added bfSteps infrastructure. Fixed missing FinCases import. 124 open, 437 done.
+[11:19:14] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[11:19:14] lakebuild | full | FAIL 0
+0 errors: 
+[11:19:16] insight | 116 | [hypothesis] 3 annotations ingested: may all being have form |P|; verify; yes, and what should we do about it?
+[11:19:41] context |  | 0/1000000
+[11:19:42] limits |  | 5h:17/100/0,7d:94/100/168018
+[11:19:43] build | 116 | session start: 10 build errors
+[11:19:44] limits |  | 5h:17/100/0,7d:94/100/168016
+[11:20:58] limits |  | 5h:17/100/0,7d:94/100/167943
+[11:22:11] limits |  | 5h:17/100/0,7d:94/100/167870
+[11:23:24] limits |  | 5h:17/100/0,7d:94/100/167797
+[11:24:37] limits |  | 5h:17/100/0,7d:94/100/167723
+[11:25:51] limits |  | 5h:17/100/0,7d:94/100/167649
+[11:27:04] limits |  | 5h:17/100/0,7d:94/100/167576
+[11:28:18] limits |  | 5h:17/100/0,7d:94/100/167503
+[11:29:30] limits |  | 5h:17/100/0,7d:94/100/167430
+[11:30:44] limits |  | 5h:17/100/0,7d:94/100/167357
+[11:31:57] limits |  | 5h:17/100/0,7d:94/100/167283
+[11:33:10] limits |  | 5h:17/100/0,7d:94/100/167210
+[11:34:23] limits |  | 5h:17/100/0,7d:94/100/167137
+[11:35:36] limits |  | 5h:17/100/0,7d:94/100/167064
+[11:36:50] limits |  | 5h:17/100/0,7d:94/100/166991
+[11:38:03] limits |  | 5h:17/100/0,7d:94/100/166917
+[11:39:16] limits |  | 5h:17/100/0,7d:94/100/166844
+[11:40:30] limits |  | 5h:17/100/0,7d:94/100/166770
+[11:41:44] limits |  | 5h:17/100/0,7d:94/100/166697
+[11:42:57] limits |  | 5h:17/100/0,7d:94/100/166623
+[11:44:11] limits |  | 5h:17/100/0,7d:94/100/166549
+[11:45:25] limits |  | 5h:17/100/0,7d:94/100/166476
+[11:46:38] limits |  | 5h:17/100/0,7d:94/100/166402
+[11:47:51] limits |  | 5h:17/100/0,7d:94/100/166329
+[11:49:04] limits |  | 5h:17/100/0,7d:94/100/166256
+[11:50:18] limits |  | 5h:17/100/0,7d:94/100/166182
+[11:51:32] limits |  | 5h:17/100/0,7d:94/100/166109
+[11:52:45] limits |  | 5h:17/100/0,7d:94/100/166036
+[11:53:59] limits |  | 5h:17/100/0,7d:94/100/165962
+[11:55:12] limits |  | 5h:17/100/0,7d:94/100/165889
+[11:56:25] limits |  | 5h:17/100/0,7d:94/100/165815
+[11:57:39] limits |  | 5h:17/100/0,7d:94/100/165742
+[11:58:52] limits |  | 5h:17/100/0,7d:94/100/165668
+[12:00:06] limits |  | 5h:17/100/0,7d:94/100/165594
+[12:01:19] limits |  | 5h:17/100/0,7d:94/100/165521
+[12:02:33] limits |  | 5h:17/100/0,7d:94/100/165448
+[12:03:46] limits |  | 5h:17/100/0,7d:94/100/165374
+[12:04:59] limits |  | 5h:17/100/0,7d:94/100/165301
+[12:06:13] limits |  | 5h:17/100/0,7d:94/100/165228
+[12:07:26] limits |  | 5h:17/100/0,7d:94/100/165155
+[12:08:42] limits |  | 5h:17/100/0,7d:94/100/165079
+[12:09:55] limits |  | 5h:17/100/0,7d:94/100/165005
+[12:11:08] limits |  | 5h:17/100/0,7d:94/100/164932
+[12:12:22] limits |  | 5h:17/100/0,7d:94/100/164858
+[12:13:35] limits |  | 5h:17/100/0,7d:94/100/164785
+[12:14:49] limits |  | 5h:17/100/0,7d:94/100/164711
+[12:16:03] limits |  | 5h:17/100/0,7d:94/100/164638
+[12:17:16] limits |  | 5h:17/100/0,7d:94/100/164564
+[12:18:30] limits |  | 5h:17/100/0,7d:94/100/164491
+[12:19:45] limits |  | 5h:17/100/0,7d:94/100/164416
+[12:20:58] limits |  | 5h:17/100/0,7d:94/100/164342
+[12:22:11] limits |  | 5h:17/100/0,7d:94/100/164269
+[12:23:25] limits |  | 5h:17/100/0,7d:94/100/164196
+[12:24:39] limits |  | 5h:17/100/0,7d:94/100/164122
+[12:25:52] limits |  | 5h:17/100/0,7d:94/100/164048
+[12:27:06] limits |  | 5h:17/100/0,7d:94/100/163975
+[12:28:20] limits |  | 5h:17/100/0,7d:94/100/163901
+[12:29:34] limits |  | 5h:17/100/0,7d:94/100/163827
+[12:30:47] limits |  | 5h:17/100/0,7d:94/100/163753
+[12:32:00] limits |  | 5h:17/100/0,7d:94/100/163680
+[12:33:14] limits |  | 5h:17/100/0,7d:94/100/163607
+[12:34:28] limits |  | 5h:17/100/0,7d:94/100/163533
+[12:35:41] limits |  | 5h:17/100/0,7d:94/100/163459
+[12:36:54] limits |  | 5h:17/100/0,7d:94/100/163386
+[12:38:08] limits |  | 5h:17/100/0,7d:94/100/163313
+[12:39:21] limits |  | 5h:17/100/0,7d:94/100/163239
+[12:40:34] limits |  | 5h:17/100/0,7d:94/100/163166
+[12:41:51] limits |  | 5h:17/100/0,7d:94/100/163089
+[12:43:05] limits |  | 5h:17/100/0,7d:94/100/163016
+[12:44:18] limits |  | 5h:17/100/0,7d:94/100/162942
+[12:45:32] limits |  | 5h:17/100/0,7d:94/100/162869
+[12:46:45] limits |  | 5h:17/100/0,7d:94/100/162795
+[12:47:59] limits |  | 5h:17/100/0,7d:94/100/162722
+[12:49:12] limits |  | 5h:17/100/0,7d:94/100/162649
+[12:50:25] limits |  | 5h:17/100/0,7d:94/100/162575
+[12:51:38] limits |  | 5h:17/100/0,7d:94/100/162502
+[12:52:52] limits |  | 5h:17/100/0,7d:94/100/162429
+[12:54:05] limits |  | 5h:17/100/0,7d:94/100/162355
+[12:54:50] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[12:54:50] lakebuild | full | FAIL 0
+0 errors: 
+[12:55:19] context |  | 0/1000000
+[12:55:19] limits |  | 5h:17/100/0,7d:94/100/162282
+[12:55:19] limits |  | 5h:17/100/0,7d:94/100/162281
+[12:55:20] build | 116 | session start: 3 build errors
+[12:56:32] limits |  | 5h:17/100/0,7d:94/100/162208
+[12:57:19] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[12:57:19] lakebuild | full | FAIL 0
+0 errors: 
+[12:57:45] limits |  | 5h:17/100/0,7d:94/100/162135
+[12:57:47] context |  | 0/1000000
+[12:57:48] limits |  | 5h:17/100/0,7d:94/100/162133
+[12:57:48] build | 116 | session start: 3 build errors
+[12:58:51] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[12:58:51] lakebuild | full | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[12:58:59] limits |  | 5h:17/100/0,7d:94/100/162062
+[12:59:28] context |  | 0/1000000
+[12:59:29] limits |  | 5h:17/100/0,7d:94/100/162032
+[12:59:30] build | 116 | session start: build clean
+[13:00:12] limits |  | 5h:17/100/0,7d:94/100/161988
+[13:01:26] limits |  | 5h:17/100/0,7d:94/100/161914
+[13:02:09] context |  | Gemini CLI initializing as Claude Code/1000000
+[13:02:23] log | Gemini (acting as Claude) successfully initialized. Ready to continue Session 116. Build is clean, 131 open sorrys. | 
+[13:02:32] limits |  | 5h:17/100/0,7d:94/100/161849
+[13:02:32] context |  | 4000000/1000000
+[13:02:40] limits |  | 5h:17/100/0,7d:94/100/161841
+Gemini (as Claude Code) entering Session 116. Build is clean, ingested briefing successfully.
+Target picked: pushforward_integralBounded_eq in SpectralTheorem.lean
+[13:03:53] limits |  | 5h:17/100/0,7d:94/100/161768
+[13:04:35] log | Attacking Target 1: pushforward_integralBounded_eq in SpectralTheorem.lean. Initiating mathematical research. | 
+[13:05:07] limits |  | 5h:17/100/0,7d:94/100/161694
+[13:06:20] limits |  | 5h:17/100/0,7d:94/100/161621
+[13:07:33] limits |  | 5h:17/100/0,7d:94/100/161547
+[13:08:47] limits |  | 5h:17/100/0,7d:94/100/161474
+[13:10:00] limits |  | 5h:17/100/0,7d:94/100/161401
+[13:11:13] limits |  | 5h:17/100/0,7d:94/100/161327
+[13:12:26] limits |  | 5h:17/100/0,7d:94/100/161254
+[13:13:40] limits |  | 5h:17/100/0,7d:94/100/161180
+[13:14:54] limits |  | 5h:17/100/0,7d:94/100/161106
+[13:16:08] limits |  | 5h:17/100/0,7d:94/100/161033
+[13:17:21] limits |  | 5h:17/100/0,7d:94/100/160959
+[13:18:35] limits |  | 5h:17/100/0,7d:94/100/160885
+[13:19:49] limits |  | 5h:17/100/0,7d:94/100/160812
+[13:21:02] limits |  | 5h:17/100/0,7d:94/100/160738
+[13:22:16] limits |  | 5h:17/100/0,7d:94/100/160665
+[13:23:29] limits |  | 5h:17/100/0,7d:94/100/160591
+[13:24:43] limits |  | 5h:17/100/0,7d:94/100/160518
+[13:25:56] limits |  | 5h:17/100/0,7d:94/100/160445
+[13:27:09] limits |  | 5h:17/100/0,7d:94/100/160372
+[13:28:23] limits |  | 5h:17/100/0,7d:94/100/160298
