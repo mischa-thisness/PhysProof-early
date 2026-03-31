@@ -237,58 +237,6 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 /* Documentation prose */
 .detail-doc { font-size: 10px; line-height: 1.6; color: var(--text); }
 
-/* Proof Replay */
-.proof-replay-step { display: flex; align-items: baseline; gap: 6px; padding: 2px 0; font-size: 10px; }
-.proof-replay-num { color: var(--text3); font-size: 8px; font-weight: 600; min-width: 14px; text-align: right; flex-shrink: 0; }
-.proof-replay-tactic { font-family: 'Berkeley Mono', 'JetBrains Mono', monospace; font-size: 10px; color: var(--cyan); word-break: break-all; }
-.proof-replay-src { font-size: 7px; padding: 1px 4px; border-radius: 2px; background: var(--bg2); color: var(--text3); flex-shrink: 0; white-space: nowrap; }
-
-/* Attempt Timeline */
-.attempt-timeline { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
-.attempt-entry { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 5px; border-radius: 3px; background: var(--bg); border: 1px solid var(--border); font-size: 8px; min-width: 32px; }
-.attempt-entry.success { border-color: color-mix(in srgb, var(--green) 40%, transparent); }
-.attempt-entry.fail { border-color: color-mix(in srgb, var(--red) 40%, transparent); }
-.attempt-entry.partial { border-color: color-mix(in srgb, var(--amber) 40%, transparent); }
-.attempt-card { padding: 6px 8px; margin-bottom: 4px; border-radius: 4px; background: color-mix(in srgb, var(--bg2) 60%, transparent); }
-.attempt-card-header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.attempt-journal-link { font-size: 10px; font-weight: 600; color: var(--cyan); text-decoration: none; cursor: pointer; }
-.attempt-journal-link:hover { text-decoration: underline; color: var(--link-hover, var(--cyan)); }
-.attempt-result-badge { font-size: 9px; font-weight: 600; }
-.attempt-card-strategy { font-size: 9px; color: var(--text2); margin-top: 3px; line-height: 1.4; }
-.attempt-card-reason { font-size: 9px; color: var(--red); margin-top: 2px; font-style: italic; opacity: 0.85; }
-.attempt-session { font-weight: 600; color: var(--text2); }
-.attempt-icon { font-size: 10px; }
-.attempt-approach { font-size: 7px; color: var(--text3); max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
-
-/* Critical Path Chain */
-.critical-chain { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; font-size: 9px; }
-.critical-chain-node { padding: 2px 5px; border-radius: 3px; background: var(--bg); border: 1px solid var(--border); color: var(--text2); cursor: pointer; white-space: nowrap; }
-.critical-chain-node:hover { color: var(--amber); border-color: var(--amber); }
-.critical-chain-node.is-target { border-color: var(--pink); color: var(--pink); font-weight: 600; }
-.critical-chain-arrow { color: var(--text3); font-size: 8px; }
-.critical-chain-hops { font-size: 8px; color: var(--text3); margin-left: 4px; }
-
-/* Similar Sorrys */
-.similar-sorry-link { font-size: 10px; color: var(--text2); cursor: pointer; display: inline-block; padding: 1px 0; }
-.similar-sorry-link:hover { color: var(--amber); }
-.similar-sorry-shared { font-size: 8px; color: var(--text3); margin-left: 4px; }
-
-/* Dead-end Summary */
-.dead-end-item { font-size: 10px; color: var(--text3); padding: 2px 0; display: flex; gap: 4px; align-items: baseline; }
-.dead-end-tactic { font-family: 'Berkeley Mono', 'JetBrains Mono', monospace; color: var(--red); font-size: 10px; flex-shrink: 0; }
-.dead-end-reason { font-size: 9px; color: var(--text3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-/* Difficulty Gauge */
-.difficulty-gauge { display: flex; gap: 8px; align-items: center; }
-.difficulty-label { font-size: 10px; padding: 3px 8px; border-radius: 3px; font-weight: 600; text-align: center; min-width: 60px; }
-.difficulty-label.rated { background: var(--bg); border: 1px solid var(--border); }
-.difficulty-label.measured { background: var(--bg); border: 1px solid var(--border); }
-.difficulty-vs { font-size: 8px; color: var(--text3); }
-.difficulty-verdict { font-size: 9px; font-weight: 600; margin-left: 4px; }
-.difficulty-verdict.accurate { color: var(--green); }
-.difficulty-verdict.over { color: var(--amber); }
-.difficulty-verdict.under { color: var(--red); }
-
 /* Millennium special box */
 .millennium-box { margin-top: 8px; padding: 8px 10px; border-radius: 4px; background: color-mix(in srgb, var(--pink) 7%, transparent); border: 1px solid color-mix(in srgb, var(--pink) 15%, transparent); font-size: 10px; color: var(--pink); line-height: 1.5; }
 

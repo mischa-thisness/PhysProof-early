@@ -1672,19 +1672,9 @@ function mergeApiData(sorrys) {
       });
       if (fm.difficulties.length > 0) n.difficulty = diffOrder[maxDiff];
     } else if (n.status !== "planned" && n.sorry > 0) {
-      // File not in sorry-db — check if ANY sorry-db entry partially matches this file
-      // before assuming all sorrys were eliminated (prevents false "done" marking)
-      var hasPartialMatch = sorrys.some(function(s) {
-        var sf = (s.file || "").replace(/^PhysProof\//, "");
-        return sf.indexOf(n.file.replace(/\.lean$/, "")) >= 0 && s.status !== "done";
-      });
-      if (hasPartialMatch) {
-        // Found open sorrys — don't mark done
-        n.status = "ready";
-      } else {
-        n.sorry = 0;
-        n.status = "done";
-      }
+      // File not in sorry-db means all sorrys were eliminated
+      n.sorry = 0;
+      n.status = "done";
     }
   });
 }
@@ -2406,8 +2396,8 @@ function _renderGraphInner(graphEl) {
     var lblCharW = compact ? 6.5 : 8.5;
     var lblW = phLabel.length * lblCharW + 16;
     var lblH = compact ? 20 : 26;
-    var titleBgFill = b.p === 9 ? 'var(--phase-9)' : 'var(--bg3)';
-    var titleColor = b.p === 9 ? 'var(--simulation-text-muted)' : phC;
+    var titleBgFill = b.p === 9 ? 'var(--node-fill-simulation)' : 'var(--bg3)';
+    var titleColor = b.p === 9 ? 'var(--simulation-text)' : phC;
     phaseLabelsHtml += '<g class="phase-title-link" data-phase="'+b.p+'" style="cursor:pointer">';
     phaseLabelsHtml += '<rect x="0" y="'+(b.y)+'" width="'+lblW+'" height="'+lblH+'" style="fill:'+titleBgFill+';opacity:0.9"/>';
     phaseLabelsHtml += '<text x="8" y="'+(b.y + lblH - 6)+'" font-size="'+phLabelFontSize+'" style="fill:'+titleColor+'"'
@@ -2417,9 +2407,9 @@ function _renderGraphInner(graphEl) {
     phaseLabelsHtml += '</g>';
     var barW = compact ? 80 : 140, barH = compact ? 6 : 8, barX = W - barW - 8, barY = b.y + (compact ? 5 : 7);
     var statsFontSize = compact ? 10 : 14;
-    var barBgFill = b.p === 9 ? 'var(--simulation-text-muted)' : 'var(--bg2)';
-    var barFillOpacity = b.p === 9 ? '0.5' : '0.7';
-    var labelBgFill = b.p === 9 ? 'var(--phase-9)' : 'var(--bg3)';
+    var barBgFill = b.p === 9 ? 'var(--text-muted)' : 'var(--bg2)';
+    var barFillOpacity = b.p === 9 ? '1' : '0.7';
+    var labelBgFill = b.p === 9 ? 'var(--node-fill-simulation)' : 'var(--bg3)';
     phaseLabelsHtml += '<rect x="'+(barX-6)+'" y="'+(b.y)+'" width="'+(barW+20)+'" height="'+lblH+'" style="fill:'+labelBgFill+';opacity:0.9"/>';
     phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+barW+'" height="'+barH+'" rx="3" style="fill:'+barBgFill+'"/>';
     if (pctW > 0) {
@@ -3169,247 +3159,6 @@ function renderDetail() {
     }
   }
 
-  // -- Intelligence sections setup (shared variables for sections 10a-10f)
-  var allSorrysDetail = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
-  var nodePathDetail = n.file ? n.file.replace(/\\.lean$/, '') : '';
-  var nodeSorrysAll = nodePathDetail ? allSorrysDetail.filter(function(s) {
-    if (!s.file) return false;
-    var sf = s.file.replace(/\\.lean$/, '');
-    return sf.indexOf(nodePathDetail) >= 0;
-  }) : [];
-
-  // 10a. Proof Replay — for proved sorrys with proof_trace.proof_tactics
-  var provedWithReplay = nodeSorrysAll.filter(function(s) {
-    return s.status === 'done' && s.proof_trace && s.proof_trace.proof_tactics && s.proof_trace.proof_tactics.length > 0;
-  });
-  if (provedWithReplay.length > 0) {
-    html += '<div class="detail-section">';
-    html += '<div class="detail-section-title">Proof replay</div>';
-    provedWithReplay.forEach(function(s) {
-      html += '<div style="margin-bottom:6px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span>';
-      if (s.proof_trace.elapsed) html += '<span style="font-size:8px;color:var(--text3);margin-left:6px">' + esc(String(s.proof_trace.elapsed)) + '</span>';
-      html += '</div>';
-      var tactics = s.proof_trace.proof_tactics;
-      var maxSteps = 12;
-      var shown = tactics.length > maxSteps ? tactics.slice(0, maxSteps) : tactics;
-      var sources = s.proof_trace.proof_sources || [];
-      shown.forEach(function(t, i) {
-        html += '<div class="proof-replay-step">';
-        html += '<span class="proof-replay-num">' + (i + 1) + '</span>';
-        html += '<span class="proof-replay-tactic">' + esc(typeof t === 'string' ? t : (t.tactic || String(t))) + '</span>';
-        var src = sources[i] || (typeof t === 'object' ? t.source : '');
-        if (src) html += '<span class="proof-replay-src">' + esc(String(src)) + '</span>';
-        html += '</div>';
-      });
-      if (tactics.length > maxSteps) {
-        html += '<div style="font-size:8px;color:var(--text3);padding-left:20px">+' + (tactics.length - maxSteps) + ' more steps</div>';
-      }
-    });
-    html += '</div>';
-  }
-
-  // 10b. Attempt History — expandable cards with journal links
-  var sorrysWithAttempts = nodeSorrysAll.filter(function(s) {
-    return (s.attempt_history && s.attempt_history.length > 0) || (s.strategy_evolution && s.strategy_evolution.length > 0);
-  });
-  if (sorrysWithAttempts.length > 0) {
-    html += '<div class="detail-section">';
-    html += '<div class="detail-section-title">Attempt history</div>';
-    sorrysWithAttempts.forEach(function(s) {
-      var entries = (s.attempt_history || []).concat(s.strategy_evolution || []);
-      if (entries.length === 0) return;
-      // Deduplicate by session+strategy
-      var seen = {};
-      entries = entries.filter(function(a) {
-        var key = (a.session || '') + '|' + (a.strategy || a.approach || '');
-        if (seen[key]) return false;
-        seen[key] = true;
-        return true;
-      });
-      // Sort by session number
-      entries.sort(function(a, b) { return (a.session || 0) - (b.session || 0); });
-
-      html += '<div style="margin-bottom:6px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span>';
-      html += '<span style="font-size:8px;color:var(--text3);margin-left:6px">' + entries.length + ' attempt' + (entries.length !== 1 ? 's' : '') + '</span>';
-      if (s.checkpoint) html += '<span style="font-size:8px;color:var(--amber);margin-left:4px" title="Checkpoint at session ' + (s.checkpoint_session || '?') + '">\uD83D\uDCBE resumable</span>';
-      html += '</div>';
-
-      entries.forEach(function(a) {
-        var result = (a.result || '').toLowerCase();
-        var borderColor = result === 'success' ? 'var(--green)' : result === 'fail' || result === 'failure' ? 'var(--red)' : 'var(--amber)';
-        var icon = result === 'success' ? '\u2713' : result === 'fail' || result === 'failure' ? '\u2717' : '\u25D0';
-        var strategy = a.strategy || a.approach || '';
-        var reason = a.reason || '';
-        var sessionNum = a.session || '?';
-        var sessionPad = typeof sessionNum === 'number' ? String(sessionNum).padStart(3, '0') : sessionNum;
-
-        html += '<div class="attempt-card" style="border-left:3px solid ' + borderColor + '">';
-        // Header row: session link + result icon
-        html += '<div class="attempt-card-header">';
-        html += '<a href="#" class="attempt-journal-link" data-session="' + esc(String(sessionPad)) + '" title="Jump to session ' + esc(String(sessionNum)) + ' journal">';
-        html += 'Session ' + esc(String(sessionNum)) + '</a>';
-        html += '<span class="attempt-result-badge" style="color:' + borderColor + '">' + icon + ' ' + esc(a.result || 'partial') + '</span>';
-        if (a.subgoals_closed) {
-          html += '<span style="font-size:8px;color:var(--text3)">' + a.subgoals_closed + ' subgoal' + (a.subgoals_closed !== 1 ? 's' : '') + ' closed</span>';
-        }
-        html += '</div>';
-        // Strategy (full text, not truncated)
-        if (strategy) {
-          html += '<div class="attempt-card-strategy">' + esc(strategy) + '</div>';
-        }
-        // Reason for failure (if present)
-        if (reason) {
-          html += '<div class="attempt-card-reason">' + esc(reason) + '</div>';
-        }
-        html += '</div>';
-      });
-    });
-    html += '</div>';
-  }
-
-  // 10c. Critical Path
-  if (blocksNodes.length > 0) {
-    var sorryMap = {};
-    allSorrysDetail.forEach(function(s) { if (s.name) sorryMap[s.name] = s; });
-    var visited = {};
-    visited[n.id] = true;
-    var chains = [];
-    var traceCriticalPath = function(startId, chain) {
-      var startNode = NODE_MAP[startId];
-      if (!startNode) return;
-      var nextBlocks = startNode.blocks || [];
-      if (nextBlocks.length === 0) {
-        if (chain.length > 0) chains.push(chain.slice());
-        return;
-      }
-      nextBlocks.forEach(function(bid) {
-        if (visited[bid]) { chain.push(bid); chains.push(chain.slice()); chain.pop(); return; }
-        visited[bid] = true;
-        chain.push(bid);
-        if (chain.length >= 8) { chains.push(chain.slice()); }
-        else { traceCriticalPath(bid, chain); }
-        chain.pop();
-      });
-    };
-    traceCriticalPath(n.id, []);
-    if (chains.length > 0) {
-      chains.sort(function(a, b) { return b.length - a.length; });
-      var bestChain = chains[0];
-      var milestones = ['ym_mass_gap', 'digital_physics', 'grand_unification', 'pregeometry_target'];
-      var reachesMilestone = bestChain.some(function(id) { return milestones.indexOf(id) >= 0; });
-      html += '<div class="detail-section">';
-      html += '<div class="detail-section-title">Critical path' + (reachesMilestone ? ' \u2B50' : '') + '</div>';
-      html += '<div class="critical-chain">';
-      html += '<span class="critical-chain-node" style="border-color:var(--cyan);color:var(--cyan)">' + esc(n.label) + '</span>';
-      bestChain.forEach(function(bid) {
-        html += '<span class="critical-chain-arrow">\u2192</span>';
-        var bn = NODE_MAP[bid];
-        var isMilestone = milestones.indexOf(bid) >= 0;
-        html += '<a href="#" class="critical-chain-node dep-nav-link' + (isMilestone ? ' is-target' : '') + '" data-node-id="' + esc(bid) + '">' + esc(bn ? bn.label : bid) + '</a>';
-      });
-      html += '<span class="critical-chain-hops">' + bestChain.length + ' hop' + (bestChain.length !== 1 ? 's' : '') + '</span>';
-      html += '</div>';
-      if (chains.length > 1) {
-        html += '<div style="font-size:8px;color:var(--text3);margin-top:2px">' + chains.length + ' path' + (chains.length !== 1 ? 's' : '') + ' total</div>';
-      }
-      html += '</div>';
-    }
-  }
-
-  // 10d. Similar Sorrys
-  var openWithGoals = nodeSorrysAll.filter(function(s) { return s.status !== 'done' && s.goal_state; });
-  if (openWithGoals.length > 0) {
-    var nodeTypeNames = {};
-    openWithGoals.forEach(function(s) {
-      var matches = (s.goal_state || '').match(/\b[A-Z][A-Za-z0-9_]+/g);
-      if (matches) matches.forEach(function(m) { nodeTypeNames[m] = (nodeTypeNames[m] || 0) + 1; });
-    });
-    var otherSorrys = allSorrysDetail.filter(function(s) {
-      if (!s.goal_state || s.status === 'done' || !s.file) return false;
-      return s.file.replace(/\\.lean$/, '').indexOf(nodePathDetail) < 0;
-    });
-    var scored = [];
-    otherSorrys.forEach(function(s) {
-      var matches = (s.goal_state || '').match(/\b[A-Z][A-Za-z0-9_]+/g) || [];
-      var shared = [];
-      matches.forEach(function(m) { if (nodeTypeNames[m] && shared.indexOf(m) < 0) shared.push(m); });
-      if (shared.length >= 2) scored.push({ sorry: s, shared: shared, score: shared.length });
-    });
-    scored.sort(function(a, b) { return b.score - a.score; });
-    var topSimilar = scored.slice(0, 5);
-    if (topSimilar.length > 0) {
-      html += '<div class="detail-section">';
-      html += '<div class="detail-section-title">Similar sorrys</div>';
-      topSimilar.forEach(function(item) {
-        var sorryFile = (item.sorry.file || '').replace(/\\.lean$/, '');
-        var targetNode = NODES.find(function(nd) { var nf = (nd.file || '').replace(/\\.lean$/, ''); return nf && sorryFile.indexOf(nf) >= 0; });
-        html += '<div style="padding:2px 0">';
-        if (targetNode) { html += '<a href="#" class="similar-sorry-link dep-nav-link" data-node-id="' + esc(targetNode.id) + '">' + esc(item.sorry.name || 'unknown') + '</a>'; }
-        else { html += '<span class="similar-sorry-link">' + esc(item.sorry.name || 'unknown') + '</span>'; }
-        html += '<span class="similar-sorry-shared">' + item.shared.slice(0, 3).join(', ') + (item.shared.length > 3 ? ' +' + (item.shared.length - 3) : '') + '</span>';
-        html += '</div>';
-      });
-      html += '</div>';
-    }
-  }
-
-  // 10e. Dead-end Summary
-  var sorrysWithDeadEnds = nodeSorrysAll.filter(function(s) {
-    return s.status !== 'done' && ((s.dead_ends && s.dead_ends.length > 0) || (s.proof_trace && s.proof_trace.tree_summary) || (s.attempt_history && s.attempt_history.some(function(a) { return (a.result || '').toLowerCase() === 'fail' || (a.result || '').toLowerCase() === 'failure'; })));
-  });
-  if (sorrysWithDeadEnds.length > 0) {
-    html += '<div class="detail-section">';
-    html += '<div class="detail-section-title">Dead ends</div>';
-    sorrysWithDeadEnds.forEach(function(s) {
-      html += '<div style="margin-bottom:4px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span></div>';
-      if (s.dead_ends && s.dead_ends.length > 0) {
-        s.dead_ends.slice(0, 5).forEach(function(de) {
-          html += '<div class="dead-end-item"><span>\u2717</span>';
-          html += '<span class="dead-end-tactic">' + esc(typeof de === 'string' ? de : (de.tactic || de.strategy || String(de))) + '</span>';
-          if (typeof de === 'object' && de.reason) html += '<span class="dead-end-reason">' + esc(de.reason.substring(0, 80)) + '</span>';
-          html += '</div>';
-        });
-      }
-      if (s.proof_trace && s.proof_trace.tree_summary && typeof s.proof_trace.tree_summary === 'string') {
-        html += '<div class="dead-end-item"><span>\u2717</span><span class="dead-end-reason">' + esc(s.proof_trace.tree_summary.substring(0, 120)) + '</span></div>';
-      }
-      var failures = (s.attempt_history || []).filter(function(a) { return (a.result || '').toLowerCase() === 'fail' || (a.result || '').toLowerCase() === 'failure'; });
-      failures.slice(-3).forEach(function(f) {
-        var desc = f.strategy || f.reason || 'failed attempt';
-        if (desc.length > 80) desc = desc.substring(0, 80) + '\u2026';
-        html += '<div class="dead-end-item"><span>\u2717</span><span class="dead-end-reason">S' + (f.session || '?') + ': ' + esc(desc) + '</span></div>';
-      });
-    });
-    html += '</div>';
-  }
-
-  // 10f. Difficulty Gauge
-  var DIFF_RANKS = { 'trivial': 1, 'easy': 2, 'medium': 3, 'hard': 4, 'very_hard': 5, 'research': 6 };
-  var sorrysWithGauge = nodeSorrysAll.filter(function(s) { return s.difficulty && s.measured_difficulty && s.difficulty !== s.measured_difficulty; });
-  var sorrysWithGaugeMatch = nodeSorrysAll.filter(function(s) { return s.difficulty && s.measured_difficulty && s.difficulty === s.measured_difficulty; });
-  var allGauge = sorrysWithGauge.concat(sorrysWithGaugeMatch);
-  if (allGauge.length > 0) {
-    html += '<div class="detail-section">';
-    html += '<div class="detail-section-title">Difficulty calibration</div>';
-    allGauge.forEach(function(s) {
-      var ratedRank = DIFF_RANKS[(s.difficulty || '').toLowerCase()] || 0;
-      var measuredRank = DIFF_RANKS[(s.measured_difficulty || '').toLowerCase()] || 0;
-      var verdict, verdictClass;
-      if (ratedRank === measuredRank) { verdict = 'accurate'; verdictClass = 'accurate'; }
-      else if (ratedRank > measuredRank) { verdict = 'over-estimated'; verdictClass = 'over'; }
-      else { verdict = 'under-estimated'; verdictClass = 'under'; }
-      html += '<div style="margin-bottom:4px">';
-      html += '<span style="font-size:10px;color:var(--text)">' + esc(s.name) + '</span>';
-      html += '<div class="difficulty-gauge">';
-      html += '<span class="difficulty-label rated">' + esc(s.difficulty) + '</span>';
-      html += '<span class="difficulty-vs">\u2192</span>';
-      html += '<span class="difficulty-label measured">' + esc(s.measured_difficulty) + '</span>';
-      html += '<span class="difficulty-verdict ' + verdictClass + '">' + verdict + '</span>';
-      html += '</div></div>';
-    });
-    html += '</div>';
-  }
-
   // 6. Combined prose: narrative + description + documentation in one block
   var narrative = null;
   if (narrativeData && narrativeData.files && n.file) {
@@ -3549,41 +3298,6 @@ function renderDetail() {
         openDrawer();
         renderGraph();
       }
-    });
-  });
-
-  // Bind attempt history journal links — navigate to /live and expand the session
-  panel.querySelectorAll('.attempt-journal-link').forEach(function(el) {
-    el.addEventListener('click', function(e) {
-      e.preventDefault();
-      var sessionId = el.getAttribute('data-session');
-      if (!sessionId) return;
-      // Switch to live view
-      if (typeof switchView === 'function') {
-        switchView('live');
-      } else if (typeof currentView !== 'undefined') {
-        currentView = 'live';
-        if (typeof renderLiveView === 'function') renderLiveView();
-      }
-      // After render, find and expand the session journal entry
-      setTimeout(function() {
-        var journalEntry = document.getElementById('je-' + sessionId);
-        if (!journalEntry) {
-          // Try without leading zeros
-          journalEntry = document.getElementById('je-' + parseInt(sessionId, 10));
-        }
-        if (journalEntry) {
-          journalEntry.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          // Auto-expand if collapsed
-          var content = journalEntry.querySelector('.journal-content');
-          if (content && content.style.display === 'none') {
-            journalEntry.querySelector('.journal-entry-header').click();
-          }
-          // Flash highlight
-          journalEntry.style.outline = '2px solid var(--cyan)';
-          setTimeout(function() { journalEntry.style.outline = ''; }, 2000);
-        }
-      }, 300);
     });
   });
 }
@@ -4789,12 +4503,11 @@ function renderLearnView() {
   content.style.padding = '0';
   var ff = 'font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif';
 
-  // Section tabs: Diagrams | Documents | Annotations
+  // Section tabs: Diagrams | Documents
   var html = '<div style="max-width:100%;padding:24px 30px 0;' + ff + '">'
     + '<div style="display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:16px">'
     + '<button id="learn-tab-diagrams" class="learn-tab" style="padding:10px 24px;font-size:14px;font-weight:600;color:var(--cyan);background:none;border:none;border-bottom:2px solid var(--cyan);cursor:pointer;' + ff + '">Diagrams</button>'
     + '<button id="learn-tab-documents" class="learn-tab" style="padding:10px 24px;font-size:14px;font-weight:400;color:var(--text2);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;' + ff + '">Documents</button>'
-    + '<button id="learn-tab-annotations" class="learn-tab" style="padding:10px 24px;font-size:14px;font-weight:400;color:var(--text2);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;' + ff + '">Annotations</button>'
     + '</div></div>';
 
   // Diagrams section
@@ -4838,26 +4551,6 @@ function renderLearnView() {
     + '<div style="font-size:12px;color:var(--text3)">Annotate a page with the <code style="background:var(--bg);padding:2px 6px;border-radius:4px">phys-docs</code> tag on Hypothesis to generate one.</div>'
     + '</div></div>';
 
-  // Annotations section (hidden by default, populated via API)
-  html += '<div id="learn-annotations-section" style="display:none;padding:0 30px 40px;' + ff + '">'
-    + '<p style="color:var(--text2);font-size:13px;line-height:1.7;margin-bottom:16px">'
-    + 'Hypothesis annotations from papers, articles, and web pages that inform PhysProof\u2019s proof strategies. '
-    + 'Each annotation includes the source context \u2014 the actual content of the page or PDF around the highlight \u2014 '
-    + 'and a relevance analysis connecting it to the project\u2019s proof targets.</p>'
-    + '<div id="learn-annotations-grid" style="display:flex;flex-direction:column;gap:16px"></div>'
-    + '<div id="learn-annotations-empty" style="display:none;text-align:center;padding:60px 20px;color:var(--text2)">'
-    + '<div style="font-size:48px;margin-bottom:16px;opacity:0.3">&#128196;</div>'
-    + '<div style="font-size:15px;margin-bottom:8px">No annotations yet</div>'
-    + '<div style="font-size:12px;color:var(--text3)">Annotate any page with the <code style="background:var(--bg);padding:2px 6px;border-radius:4px">phys</code> tag on <a href="https://hypothes.is" target="_blank" rel="noopener" style="color:var(--cyan)">Hypothesis</a> to add one.</div>'
-    + '</div></div>';
-
-  // Annotation detail overlay
-  html += '<div id="learn-annotation-fs" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:color-mix(in srgb, var(--bg) 93%, transparent);z-index:1000;overflow:auto;backdrop-filter:blur(10px)">'
-    + '<div style="max-width:900px;margin:0 auto;padding:40px 50px 80px">'
-    + '<div id="learn-annotation-close" style="position:fixed;top:20px;right:30px;color:color-mix(in srgb, var(--heading-color) 53%, transparent);font-size:28px;cursor:pointer;z-index:1002;background:color-mix(in srgb, var(--bg) 87%, transparent);border:1px solid color-mix(in srgb, var(--text) 13%, transparent);border-radius:8px;padding:4px 14px">&times;</div>'
-    + '<div id="learn-annotation-content" style="color:var(--text);font-size:14px;line-height:1.8"></div>'
-    + '</div></div>';
-
   // Fullscreen overlay — scrollable both directions for large diagrams
   html += '<div id="learn-fs" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:color-mix(in srgb, var(--bg) 93%, transparent);z-index:1000;overflow:auto;padding:20px 40px 60px;backdrop-filter:blur(10px)">'
     + '<div id="learn-fs-close" style="position:fixed;top:20px;right:30px;color:color-mix(in srgb, var(--heading-color) 53%, transparent);font-size:28px;cursor:pointer;z-index:1002;background:color-mix(in srgb, var(--bg) 87%, transparent);border:1px solid color-mix(in srgb, var(--text) 13%, transparent);border-radius:8px;padding:4px 14px">&times;</div>'
@@ -4876,29 +4569,24 @@ function renderLearnView() {
   // Tab switching
   var tabDiagrams = document.getElementById('learn-tab-diagrams');
   var tabDocuments = document.getElementById('learn-tab-documents');
-  var tabAnnotations = document.getElementById('learn-tab-annotations');
   var secDiagrams = document.getElementById('learn-diagrams-section');
   var secDocuments = document.getElementById('learn-documents-section');
-  var secAnnotations = document.getElementById('learn-annotations-section');
 
-  function switchLearnTab(tab) {
-    var tabs = [tabDiagrams, tabDocuments, tabAnnotations];
-    var secs = [secDiagrams, secDocuments, secAnnotations];
-    var names = ['diagrams', 'documents', 'annotations'];
-    for (var i = 0; i < tabs.length; i++) {
-      var active = (names[i] === tab);
-      tabs[i].style.color = active ? 'var(--cyan)' : 'var(--text2)';
-      tabs[i].style.borderBottomColor = active ? 'var(--cyan)' : 'transparent';
-      tabs[i].style.fontWeight = active ? '600' : '500';
-      secs[i].style.display = active ? '' : 'none';
-    }
-    if (tab === 'documents') loadDocuments();
-    if (tab === 'annotations') loadAnnotations();
+  function switchTab(tab) {
+    var isDiagrams = (tab === 'diagrams');
+    tabDiagrams.style.color = isDiagrams ? 'var(--cyan)' : 'var(--text2)';
+    tabDiagrams.style.borderBottomColor = isDiagrams ? 'var(--cyan)' : 'transparent';
+    tabDiagrams.style.fontWeight = isDiagrams ? '600' : '500';
+    tabDocuments.style.color = isDiagrams ? 'var(--text2)' : 'var(--cyan)';
+    tabDocuments.style.borderBottomColor = isDiagrams ? 'transparent' : 'var(--cyan)';
+    tabDocuments.style.fontWeight = isDiagrams ? '500' : '600';
+    secDiagrams.style.display = isDiagrams ? '' : 'none';
+    secDocuments.style.display = isDiagrams ? 'none' : '';
+    if (!isDiagrams) loadDocuments();
   }
 
-  tabDiagrams.addEventListener('click', function() { switchLearnTab('diagrams'); });
-  tabDocuments.addEventListener('click', function() { switchLearnTab('documents'); });
-  tabAnnotations.addEventListener('click', function() { switchLearnTab('annotations'); });
+  tabDiagrams.addEventListener('click', function() { switchTab('diagrams'); });
+  tabDocuments.addEventListener('click', function() { switchTab('documents'); });
 
   // Bind diagram card clicks
   content.querySelectorAll('.learn-card').forEach(function(card) {
@@ -4933,20 +4621,10 @@ function renderLearnView() {
     if (e.target === rfs) { rfs.style.display = 'none'; document.body.style.overflow = ''; }
   });
 
-  // Bind annotation detail close
-  var afs = document.getElementById('learn-annotation-fs');
-  document.getElementById('learn-annotation-close').addEventListener('click', function() {
-    afs.style.display = 'none'; document.body.style.overflow = '';
-  });
-  afs.addEventListener('click', function(e) {
-    if (e.target === afs) { afs.style.display = 'none'; document.body.style.overflow = ''; }
-  });
-
-  // Escape key for all overlays
+  // Escape key for both overlays
   document.addEventListener('keydown', function learnEsc(e) {
     if (e.key === 'Escape') {
-      if (afs.style.display !== 'none') { afs.style.display = 'none'; document.body.style.overflow = ''; }
-      else if (rfs.style.display !== 'none') { rfs.style.display = 'none'; document.body.style.overflow = ''; }
+      if (rfs.style.display !== 'none') { rfs.style.display = 'none'; document.body.style.overflow = ''; }
       else if (fs.style.display !== 'none') { fs.style.display = 'none'; document.body.style.overflow = ''; }
     }
   });
@@ -5022,190 +4700,6 @@ function openReport(reportId) {
     rc.innerHTML = renderMarkdownToHtml(report.markdown);
   }).catch(function(err) {
     rc.innerHTML = '<div style="color:var(--error-text);padding:40px">Failed to load report: ' + err.message + '</div>';
-  });
-}
-
-function loadAnnotations() {
-  var grid = document.getElementById('learn-annotations-grid');
-  var empty = document.getElementById('learn-annotations-empty');
-  if (!grid) return;
-
-  grid.innerHTML = '<div style="color:var(--text2);padding:20px">Loading annotations...</div>';
-
-  fetch('/api/annotations').then(function(r) { return r.json(); }).then(function(annotations) {
-    if (!annotations || annotations.length === 0) {
-      grid.innerHTML = '';
-      empty.style.display = '';
-      return;
-    }
-    empty.style.display = 'none';
-
-    var IMPACT_COLORS = {
-      'VALIDATES': 'var(--green, #1D9E75)',
-      'REDIRECTS': 'var(--amber, #BA7517)',
-      'CONTRADICTS': 'var(--error-text, #e55)',
-      'INFORMS': 'var(--cyan, #5ba8c8)',
-    };
-
-    var cards = '';
-    annotations.forEach(function(a) {
-      var date = (a.created || '').slice(0, 10);
-      var hasCtx = a.has_context;
-      var ctxBadge = hasCtx
-        ? '<span style="font-size:9px;padding:2px 8px;border-radius:8px;border:1px solid var(--cyan)44;color:var(--cyan)">' + (a.content_type || 'context') + '</span>'
-        : '<span style="font-size:9px;padding:2px 8px;border-radius:8px;border:1px solid var(--text2)44;color:var(--text2)">no context</span>';
-
-      var relBadge = '';
-      if (a.relevance && a.relevance.impact) {
-        var impactColor = IMPACT_COLORS[a.relevance.impact] || 'var(--text2)';
-        relBadge = '<span style="font-size:9px;padding:2px 8px;border-radius:8px;border:1px solid ' + impactColor + '44;color:' + impactColor + '">' + a.relevance.impact + '</span>';
-      }
-
-      var tagBadges = (a.tags || []).map(function(t) {
-        return '<span style="font-size:9px;padding:2px 6px;border-radius:8px;border:1px solid var(--purple)44;color:var(--purple)">' + escHtml(t) + '</span>';
-      }).join(' ');
-
-      var title = a.doc_title || (a.uri || '').split('/').pop() || 'Unknown source';
-      var quotePreview = a.quote ? escHtml(a.quote).slice(0, 150) : '';
-      if (a.quote && a.quote.length > 150) quotePreview += '...';
-      var commentPreview = a.comment ? escHtml(a.comment).slice(0, 200) : '';
-      if (a.comment && a.comment.length > 200) commentPreview += '...';
-
-      cards += '<div class="ann-card" data-ann-id="' + (a.id || '') + '" title="Click to view full annotation" style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;cursor:pointer;transition:all 0.3s">'
-        + '<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px">'
-        + '<div style="font-size:14px;font-weight:600;color:var(--text);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + escHtml(title) + '</div>'
-        + '<div style="font-size:11px;color:var(--text2);white-space:nowrap;margin-left:12px">' + date + '</div>'
-        + '</div>';
-
-      if (quotePreview) {
-        cards += '<div style="font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:8px;border-left:2px solid var(--cyan);padding-left:10px;font-style:italic">' + quotePreview + '</div>';
-      }
-      if (commentPreview) {
-        cards += '<div style="font-size:12.5px;color:var(--text);line-height:1.5;margin-bottom:10px">' + commentPreview + '</div>';
-      }
-      if (a.relevance && a.relevance.relevant_to) {
-        cards += '<div style="font-size:11px;color:var(--text2);margin-bottom:8px"><span style="color:var(--text3)">Relevant to:</span> ' + escHtml(a.relevance.relevant_to) + '</div>';
-      }
-
-      cards += '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
-        + ctxBadge + relBadge + tagBadges
-        + (a.session_id ? '<span style="font-size:9px;color:var(--text3);margin-left:auto">session ' + escHtml(a.session_id) + '</span>' : '')
-        + '</div></div>';
-    });
-    grid.innerHTML = cards;
-
-    // Bind annotation card clicks
-    grid.querySelectorAll('.ann-card').forEach(function(card) {
-      card.addEventListener('click', function() {
-        var id = card.getAttribute('data-ann-id');
-        if (id) openAnnotation(id);
-      });
-      card.addEventListener('mouseenter', function() { card.style.borderColor = 'var(--cyan)'; card.style.transform = 'translateY(-2px)'; card.style.boxShadow = 'var(--modal-shadow)'; });
-      card.addEventListener('mouseleave', function() { card.style.borderColor = 'var(--border)'; card.style.transform = ''; card.style.boxShadow = ''; });
-    });
-  }).catch(function(err) {
-    grid.innerHTML = '<div style="color:var(--error-text);padding:20px">Failed to load annotations: ' + err.message + '</div>';
-  });
-}
-
-function openAnnotation(annId) {
-  var afs = document.getElementById('learn-annotation-fs');
-  var ac = document.getElementById('learn-annotation-content');
-  if (!afs || !ac) return;
-
-  ac.innerHTML = '<div style="color:var(--text2);padding:40px;text-align:center">Loading annotation...</div>';
-  afs.style.display = 'block';
-  afs.scrollTop = 0;
-  document.body.style.overflow = 'hidden';
-
-  fetch('/api/annotation/' + annId).then(function(r) { return r.json(); }).then(function(ann) {
-    if (!ann) {
-      ac.innerHTML = '<div style="color:var(--error-text);padding:40px">Annotation not found.</div>';
-      return;
-    }
-
-    var ff = 'font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;';
-    var html = '<div style="' + ff + '">';
-
-    // Header
-    var title = ann.doc_title || 'Annotation';
-    html += '<h2 style="font-size:22px;font-weight:700;margin-bottom:4px;color:var(--heading-color)">' + escHtml(title) + '</h2>';
-    if (ann.uri) {
-      html += '<a href="' + escHtml(ann.uri) + '" target="_blank" rel="noopener" style="font-size:12px;color:var(--cyan);word-break:break-all">' + escHtml(ann.uri) + '</a>';
-    }
-    html += '<div style="font-size:11px;color:var(--text3);margin:8px 0 20px">' + escHtml(ann.created || '') + '</div>';
-
-    // Highlighted quote
-    if (ann.quote) {
-      html += '<div style="margin-bottom:20px">'
-        + '<div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:6px">Highlighted text</div>'
-        + '<blockquote style="border-left:3px solid var(--cyan);padding:12px 16px;margin:0;background:color-mix(in srgb, var(--cyan) 5%, transparent);border-radius:0 8px 8px 0;font-size:14px;line-height:1.7;color:var(--text)">'
-        + escHtml(ann.quote)
-        + '</blockquote></div>';
-    }
-
-    // User comment
-    if (ann.comment) {
-      html += '<div style="margin-bottom:20px">'
-        + '<div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:6px">Comment</div>'
-        + '<div style="font-size:14px;line-height:1.7;color:var(--text);padding:12px 16px;background:var(--bg);border-radius:8px;border:1px solid var(--border)">'
-        + escHtml(ann.comment)
-        + '</div></div>';
-    }
-
-    // Source context
-    var ctx = ann.source_context || {};
-    if (ctx.context_window) {
-      html += '<div style="margin-bottom:20px">'
-        + '<div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:6px">Source context <span style="font-size:10px;color:var(--text3);text-transform:none">(' + escHtml(ctx.content_type || 'unknown') + ', ' + ctx.context_window.length + ' chars)</span></div>'
-        + '<div style="font-size:13px;line-height:1.8;color:var(--text2);padding:16px;background:var(--bg);border-radius:8px;border:1px solid var(--border);max-height:400px;overflow-y:auto;white-space:pre-wrap;word-wrap:break-word">'
-        + escHtml(ctx.context_window)
-        + '</div></div>';
-    }
-
-    // Relevance analysis
-    var rel = ann.relevance;
-    if (rel) {
-      var IMPACT_COLORS = {
-        'VALIDATES': 'var(--green, #1D9E75)',
-        'REDIRECTS': 'var(--amber, #BA7517)',
-        'CONTRADICTS': 'var(--error-text, #e55)',
-        'INFORMS': 'var(--cyan, #5ba8c8)',
-      };
-      var impactColor = IMPACT_COLORS[rel.impact] || 'var(--text2)';
-
-      html += '<div style="margin-bottom:20px">'
-        + '<div style="font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text3);margin-bottom:6px">Relevance analysis</div>'
-        + '<div style="padding:16px;background:var(--bg);border-radius:8px;border:1px solid var(--border)">';
-
-      if (rel.relevant_to) {
-        html += '<div style="margin-bottom:8px"><span style="font-size:11px;color:var(--text3)">Relevant to:</span> <span style="font-size:13px;color:var(--text)">' + escHtml(rel.relevant_to) + '</span></div>';
-      }
-      if (rel.impact) {
-        html += '<div style="margin-bottom:8px"><span style="font-size:11px;color:var(--text3)">Strategy impact:</span> <span style="font-size:13px;font-weight:600;color:' + impactColor + '">' + escHtml(rel.impact) + '</span></div>';
-      }
-      if (rel.explanation) {
-        html += '<div style="margin-bottom:8px"><span style="font-size:11px;color:var(--text3)">Explanation:</span> <span style="font-size:13px;color:var(--text)">' + escHtml(rel.explanation) + '</span></div>';
-      }
-      if (rel.action) {
-        html += '<div><span style="font-size:11px;color:var(--text3)">Action:</span> <span style="font-size:13px;color:var(--text)">' + escHtml(rel.action) + '</span></div>';
-      }
-      html += '</div></div>';
-    }
-
-    // Tags
-    if (ann.tags && ann.tags.length > 0) {
-      html += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">';
-      ann.tags.forEach(function(t) {
-        html += '<span style="font-size:10px;padding:3px 10px;border-radius:10px;border:1px solid var(--purple)44;color:var(--purple)">' + escHtml(t) + '</span>';
-      });
-      html += '</div>';
-    }
-
-    html += '</div>';
-    ac.innerHTML = html;
-  }).catch(function(err) {
-    ac.innerHTML = '<div style="color:var(--error-text);padding:40px">Failed to load annotation: ' + err.message + '</div>';
   });
 }
 
