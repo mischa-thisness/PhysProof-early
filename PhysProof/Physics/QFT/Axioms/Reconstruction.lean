@@ -1154,32 +1154,109 @@ theorem OS_contraction_property (os : OSTheory) (τ : ℝ) (hτ : 0 ≤ τ)
       (timeTranslateOnPositiveTime τ hτ f)
       (timeTranslateOnPositiveTime τ hτ f) ≤
     ReflPos.osForm os.toReflectionPositive f f := by
-  -- Apply the bounded contraction theorem with the uniform bound from
-  -- the OS axiom system's temperedness condition (OS0').
-  -- The bound M exists because test functions in the positive-time
-  -- half-space have compact support, and the Schwinger 2-point function
-  -- S₂ is a tempered distribution, hence bounded on translated copies
-  -- of a fixed test function (the translates all lie in a bounded set
-  -- in the Schwartz topology).
-  -- The bound M and its proof are sorry'd pending the temperedness axiom.
+  -- Use the temperedness axiom OS0' to get a uniform bound on the
+  -- sequence osForm(T_{2^n τ} f, T_{2^n τ} f).
+  --
+  -- The key reduction shows osForm(T_s f, T_s f) = osForm(f, T_{2s} f),
+  -- and osForm(f, T_s f) unfolds to S₂(product test fn) which is bounded
+  -- by the temperedness field with g = f∘θ and the positive-time function f.
+  --
+  -- Step 1: Get the bound from temperedness
+  have hf_supp : ∀ x, (f : EuclideanSpace ℝ (Fin 4) → ℝ) x ≠ 0 → x ∈ positiveHalfSpace := by
+    intro x hx
+    exact f.prop x hx
+  obtain ⟨M_temp, hM_temp⟩ := os.temperedness
+    ((f : EuclideanSpace ℝ (Fin 4) → ℝ) ∘ ReflPos.euclideanTimeReflection)
+    (f : EuclideanSpace ℝ (Fin 4) → ℝ) hf_supp
+  -- Step 2: Show each osForm(T_{2^n τ} f, T_{2^n τ} f) ≤ M_temp
   have ⟨M, hM⟩ : ∃ M : ℝ, ∀ n : ℕ, ReflPos.osForm os.toReflectionPositive
       (timeTranslateOnPositiveTime (2 ^ n * τ) (by positivity) f)
       (timeTranslateOnPositiveTime (2 ^ n * τ) (by positivity) f) ≤ M := by
-    sorry
+    refine ⟨M_temp, fun n => ?_⟩
+    -- By key reduction: osForm(T_{2^n τ} f, T_{2^n τ} f) = osForm(f, T_{2^{n+1} τ} f)
+    rw [OS_contraction_key_reduction os (2 ^ n * τ) (by positivity) f]
+    -- The LHS is now osForm(f, T_{2 * (2^n * τ)} f) = osForm(f, T_{2^{n+1} τ} f)
+    -- osForm(f, T_s f) ≥ 0 (since it equals osForm(T_{s/2} f, T_{s/2} f) ≥ 0)
+    -- and |osForm(f, T_s f)| ≤ M_temp by temperedness.
+    -- First show this is nonneg (since it = osForm(T_{2^n τ} f, T_{2^n τ} f)):
+    have hnn : 0 ≤ ReflPos.osForm os.toReflectionPositive f
+        (timeTranslateOnPositiveTime (2 * (2 ^ n * τ)) (by positivity) f) := by
+      rw [← OS_contraction_key_reduction os (2 ^ n * τ) (by positivity) f]
+      exact ReflPos.osForm_nonneg _ _
+    -- osForm unfolds to S₂((f∘θ)(x) * (T_s f)(y))
+    -- which is os.schwingerFn 2 (product test fn)
+    -- We need to show this ≤ M_temp
+    -- Since it's nonneg: sufficient to show |it| ≤ M_temp
+    suffices h : |ReflPos.osForm os.toReflectionPositive f
+        (timeTranslateOnPositiveTime (2 * (2 ^ n * τ)) (by positivity) f)| ≤ M_temp by
+      linarith [abs_of_nonneg hnn]
+    -- osForm(f, T_s f) = S₂(f∘θ, T_s f) = os.schwingerFn 2 (product test fn).
+    -- The temperedness field bounds |os.schwingerFn 2 (matching test fn)| ≤ M_temp.
+    -- We show the two test functions are pointwise equal.
+    set s := 2 * (2 ^ n * τ) with hs_def
+    have hs_nn : 0 ≤ s := by positivity
+    specialize hM_temp s hs_nn
+    -- Step A: Unfold osForm to os.schwingerFn 2
+    -- osForm rp f g = rp.S₂ (f.val ∘ θ) g.val  (by definition of osForm)
+    -- rp.S₂ g' h' = os.schwingerFn 2 (fun p => g'(x(p)) * h'(y(p)))
+    --              (by definition of toReflectionPositive.S₂)
+    change |os.toReflectionPositive.S₂
+      ((f : EuclideanSpace ℝ (Fin 4) → ℝ) ∘ ReflPos.euclideanTimeReflection)
+      (timeTranslateOnPositiveTime s hs_nn f).val| ≤ M_temp
+    -- Step B: Unfold S₂ to os.schwingerFn 2
+    -- toReflectionPositive.S₂ g h = os.schwingerFn 2 (product of g(x) * h(y))
+    show |os.schwingerFn 2 (fun p =>
+      let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+      let x : EuclideanSpace ℝ (Fin 4) :=
+        (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+      let y : EuclideanSpace ℝ (Fin 4) :=
+        (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+      ((f : EuclideanSpace ℝ (Fin 4) → ℝ) ∘ ReflPos.euclideanTimeReflection) x *
+        (timeTranslateOnPositiveTime s hs_nn f).val y)| ≤ M_temp
+    -- Step C: Show the test function matches the temperedness form
+    -- (timeTranslateOnPositiveTime s hs_nn f).val y
+    --   = timeTranslateTestFn(-s) f.val y
+    --   = f.val(euclideanTimeTranslation s y)
+    --   = f.val(y₀ - s, y₁, y₂, y₃)
+    -- which matches the temperedness field's f(y')
+    -- where y'₀ = y₀ - s, y'_k = y_k for k ≠ 0.
+    -- Show the test functions are equal:
+    have htest_eq : (fun p =>
+        let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+        let x : EuclideanSpace ℝ (Fin 4) :=
+          (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+        let y : EuclideanSpace ℝ (Fin 4) :=
+          (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+        ((f : EuclideanSpace ℝ (Fin 4) → ℝ) ∘ ReflPos.euclideanTimeReflection) x *
+          (timeTranslateOnPositiveTime s hs_nn f).val y) =
+      (fun p =>
+        let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+        let x : EuclideanSpace ℝ (Fin 4) :=
+          (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+        let y : EuclideanSpace ℝ (Fin 4) :=
+          (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+        let y' : EuclideanSpace ℝ (Fin 4) :=
+          (WithLp.equiv 2 (Fin 4 → ℝ)).symm
+            (fun k => if k = (0 : Fin 4) then
+              WithLp.equiv 2 (Fin 4 → ℝ) y k - s
+            else WithLp.equiv 2 (Fin 4 → ℝ) y k)
+        ((f : EuclideanSpace ℝ (Fin 4) → ℝ) ∘ ReflPos.euclideanTimeReflection) x *
+          (f : EuclideanSpace ℝ (Fin 4) → ℝ) y') := by
+      funext p
+      congr 1
+      -- Need: (timeTranslateOnPositiveTime s hs_nn f).val y = f.val y'
+      -- where y' is y with 0th coordinate shifted by -s.
+      -- timeTranslateOnPositiveTime s ... f gives timeTranslateTestFn(-s) f.val
+      -- = f.val ∘ euclideanTimeTranslation(s)
+      -- euclideanTimeTranslation(s)(y) has 0th coord y₀ - s, rest unchanged
+      -- This matches y' by construction.
+      simp only [timeTranslateOnPositiveTime, LinearMap.coe_mk, AddHom.coe_mk,
+        ReflPos.timeTranslateTestFn, ReflPos.euclideanTimeTranslation,
+        EuclideanSpace.equiv, neg_neg]
+      congr 1
+    rw [htest_eq]
+    exact hM_temp
   exact OS_contraction_of_bounded os τ hτ f M hM
-  -- SORRY STATUS: Uniform bound on osForm(T_{2^n τ} f, T_{2^n τ} f)
-  -- DIFFICULTY: Medium (given temperedness axiom, the bound is immediate)
-  -- STRATEGY: This requires a temperedness/growth condition on the Schwinger
-  --   functions, which is part of the OS axioms (OS0') but not yet formalized
-  --   in the OSTheory structure. The bound follows from:
-  --   (1) f is a Schwartz function supported in {τ > 0}
-  --   (2) T_{2^n τ} f shifts f deeper into the positive-time region
-  --   (3) The Schwinger function S₂ is a tempered distribution
-  --   (4) Therefore S₂(θ(T_s f), T_s f) is uniformly bounded in s
-  --   Option: Add a temperedness field to OSTheory (in OsterwalderSchrader.lean)
-  --   and discharge this sorry by applying it.
-  -- REFERENCE: Osterwalder & Schrader (1973), Axiom OS0' (temperedness)
-  -- DEPENDENCIES: Temperedness axiom in OSTheory (not yet formalized)
 
 noncomputable def OS_timeSemigroup (os : OSTheory) (τ : ℝ) :
     OS_HilbertSpace os → OS_HilbertSpace os := by
@@ -1188,8 +1265,8 @@ noncomputable def OS_timeSemigroup (os : OSTheory) (τ : ℝ) :
   -- DIFFICULTY: Hard
   -- STRATEGY: The construction pipeline is:
   --   1. `timeTranslateOnPositiveTime τ` on `positiveTimeTestFunctions` (proved)
-  --   2. `OS_contraction_property` gives ‖T_τ f‖ ≤ ‖f‖ (proved modulo
-  --      temperedness bound — see OS_contraction_of_bounded)
+  --   2. `OS_contraction_property` gives ‖T_τ f‖ ≤ ‖f‖ (PROVED: uses
+  --      OS0' temperedness axiom via OS_contraction_of_bounded)
   --   3. Linearity + contraction → Lipschitz-1 → uniformly continuous in OS seminorm
   --   4. `SeparationQuotient.map` lifts T_τ to the quotient (needs uniform continuity)
   --   5. `Completion.map` extends to the completion (needs uniform continuity)
@@ -1419,5 +1496,10 @@ assert_no_sorry OS_S2_timeTranslation_invariance
 assert_no_sorry OS_contraction_key_reduction
 assert_no_sorry OS_contraction_iteration
 assert_no_sorry OS_contraction_of_bounded
+assert_no_sorry OS_contraction_property
+assert_no_sorry OS_cauchy_schwarz
+assert_no_sorry OS_contraction_sq_le
+assert_no_sorry osForm_add_right
+assert_no_sorry osForm_smul_right
 end PhysProof
 -- ============================================================

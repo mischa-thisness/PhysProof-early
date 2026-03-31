@@ -42,8 +42,8 @@ partial def isContaminated (declName : Name) : MetaM (Option Name) := do
   
   -- Check dependencies
   let info ← getConstInfo declName
-  let deps := info.value?.getD (Expr.const ``True []).getUsedConstants
-  for dep in deps do
+  let deps := (info.value?.getD (Expr.const ``True [])).getUsedConstants
+  for dep in deps.toList do
     if let some root ← isContaminated dep then
       return some root
   return none
@@ -56,7 +56,7 @@ private def checkContagion (declName : Name) : MetaM (Option MessageData) := do
       Resolve the toxic definition or mark this theorem as @[nolint axiomContagion]."
   return none
 
-@[env_linter] public def axiomContagion : Batteries.Tactic.Lint.Linter where
+@[env_linter] public meta def axiomContagion : Batteries.Tactic.Lint.Linter where
   test := checkContagion
   noErrorsFound := "No toxic contagion found in PhysProof."
   errorsFound := "CONTAGION DETECTED. The following theorems depend on toxic definitions."
@@ -66,11 +66,11 @@ private def checkContagion (declName : Name) : MetaM (Option MessageData) := do
 -- ============================================================
 
 /-- Tactic that checks if two quantities have matching dimensions. -/
-syntax (name := check_dimension) "check_dimension " term " == " term : tactic
+syntax (name := check_dimension) "check_dimension " term ", " term : tactic
 
 @[tactic check_dimension] def evalCheckDimension : Tactic := fun stx => do
   match stx with
-  | `(tactic| check_dimension $t1 == $t2) =>
+  | `(tactic| check_dimension $t1, $t2) =>
     let e1 ← elabTerm t1 none
     let e2 ← elabTerm t2 none
     let type1 ← inferType e1
@@ -106,7 +106,7 @@ private def checkPhysicality (declName : Name) : MetaM (Option MessageData) := d
       return some m!"declaration defines a Toy model. Verify it satisfies microcausality and spectrum conditions."
   return none
 
-@[env_linter] public def physicalityLinter : Batteries.Tactic.Lint.Linter where
+@[env_linter] public meta def physicalityLinter : Batteries.Tactic.Lint.Linter where
   test := checkPhysicality
   noErrorsFound := "No unphysical formulations detected."
   errorsFound := "POTENTIAL UNPHYSICAL FORMULATIONS. Check causality and energy bounds."
@@ -151,12 +151,9 @@ private def checkVacuousConclusion (declName : Name) : MetaM (Option MessageData
             return some m!"field '{fieldName}' has type `True`."
   return none
 
-@[env_linter] public def vacuousDecl : Batteries.Tactic.Lint.Linter where
+@[env_linter] public meta def vacuousDecl : Batteries.Tactic.Lint.Linter where
   test := checkVacuousConclusion
   noErrorsFound := "No vacuous declarations found."
   errorsFound := "VACUOUS DECLARATIONS FOUND."
 
 end PhysProof.Linter
-
-end
-hysProof.Linter
