@@ -249,6 +249,13 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .attempt-entry.success { border-color: color-mix(in srgb, var(--green) 40%, transparent); }
 .attempt-entry.fail { border-color: color-mix(in srgb, var(--red) 40%, transparent); }
 .attempt-entry.partial { border-color: color-mix(in srgb, var(--amber) 40%, transparent); }
+.attempt-card { padding: 6px 8px; margin-bottom: 4px; border-radius: 4px; background: color-mix(in srgb, var(--bg2) 60%, transparent); }
+.attempt-card-header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.attempt-journal-link { font-size: 10px; font-weight: 600; color: var(--cyan); text-decoration: none; cursor: pointer; }
+.attempt-journal-link:hover { text-decoration: underline; color: var(--link-hover, var(--cyan)); }
+.attempt-result-badge { font-size: 9px; font-weight: 600; }
+.attempt-card-strategy { font-size: 9px; color: var(--text2); margin-top: 3px; line-height: 1.4; }
+.attempt-card-reason { font-size: 9px; color: var(--red); margin-top: 2px; font-style: italic; opacity: 0.85; }
 .attempt-session { font-weight: 600; color: var(--text2); }
 .attempt-icon { font-size: 10px; }
 .attempt-approach { font-size: 7px; color: var(--text3); max-width: 60px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }

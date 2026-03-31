@@ -2396,8 +2396,8 @@ function _renderGraphInner(graphEl) {
     var lblCharW = compact ? 6.5 : 8.5;
     var lblW = phLabel.length * lblCharW + 16;
     var lblH = compact ? 20 : 26;
-    var titleBgFill = 'var(--bg3)';
-    var titleColor = b.p === 9 ? 'var(--phase-9)' : phC;
+    var titleBgFill = b.p === 9 ? 'var(--phase-9)' : 'var(--bg3)';
+    var titleColor = b.p === 9 ? 'var(--simulation-text-muted)' : phC;
     phaseLabelsHtml += '<g class="phase-title-link" data-phase="'+b.p+'" style="cursor:pointer">';
     phaseLabelsHtml += '<rect x="0" y="'+(b.y)+'" width="'+lblW+'" height="'+lblH+'" style="fill:'+titleBgFill+';opacity:0.9"/>';
     phaseLabelsHtml += '<text x="8" y="'+(b.y + lblH - 6)+'" font-size="'+phLabelFontSize+'" style="fill:'+titleColor+'"'
@@ -2407,16 +2407,16 @@ function _renderGraphInner(graphEl) {
     phaseLabelsHtml += '</g>';
     var barW = compact ? 80 : 140, barH = compact ? 6 : 8, barX = W - barW - 8, barY = b.y + (compact ? 5 : 7);
     var statsFontSize = compact ? 10 : 14;
-    var barBgFill = 'var(--bg2)';
-    var barFillOpacity = '0.7';
-    var labelBgFill = 'var(--bg3)';
+    var barBgFill = b.p === 9 ? 'var(--simulation-text-muted)' : 'var(--bg2)';
+    var barFillOpacity = b.p === 9 ? '0.5' : '0.7';
+    var labelBgFill = b.p === 9 ? 'var(--phase-9)' : 'var(--bg3)';
     phaseLabelsHtml += '<rect x="'+(barX-6)+'" y="'+(b.y)+'" width="'+(barW+20)+'" height="'+lblH+'" style="fill:'+labelBgFill+';opacity:0.9"/>';
     phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+barW+'" height="'+barH+'" rx="3" style="fill:'+barBgFill+'"/>';
     if (pctW > 0) {
       phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+(barW * pctW / 100)+'" height="'+barH+'" rx="3" style="fill:'+phC+';opacity:'+barFillOpacity+'"/>';
     }
     var statsText = compact ? ps.done+'/'+ps.total : ps.done+'/'+ps.total+' \u00b7 '+pct+'%';
-    var statsColor = b.p === 9 ? 'var(--phase-9)' : phC;
+    var statsColor = b.p === 9 ? 'var(--simulation-text-muted)' : phC;
     phaseLabelsHtml += '<text x="'+(barX - 6)+'" y="'+(barY + barH + 1)+'" text-anchor="end" font-size="'+statsFontSize+'" style="fill:'+statsColor+';opacity:0.9"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="400">'
       + statsText+'</text>';
@@ -3198,7 +3198,7 @@ function renderDetail() {
     html += '</div>';
   }
 
-  // 10b. Attempt History Timeline
+  // 10b. Attempt History — expandable cards with journal links
   var sorrysWithAttempts = nodeSorrysAll.filter(function(s) {
     return (s.attempt_history && s.attempt_history.length > 0) || (s.strategy_evolution && s.strategy_evolution.length > 0);
   });
@@ -3206,30 +3206,53 @@ function renderDetail() {
     html += '<div class="detail-section">';
     html += '<div class="detail-section-title">Attempt history</div>';
     sorrysWithAttempts.forEach(function(s) {
-      var entries = s.attempt_history || s.strategy_evolution || [];
+      var entries = (s.attempt_history || []).concat(s.strategy_evolution || []);
       if (entries.length === 0) return;
-      html += '<div style="margin-bottom:4px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span>';
-      if (s.checkpoint) html += '<span style="font-size:8px;color:var(--amber);margin-left:4px" title="Checkpoint at session ' + (s.checkpoint_session || '?') + '">\uD83D\uDCBE</span>';
+      // Deduplicate by session+strategy
+      var seen = {};
+      entries = entries.filter(function(a) {
+        var key = (a.session || '') + '|' + (a.strategy || a.approach || '');
+        if (seen[key]) return false;
+        seen[key] = true;
+        return true;
+      });
+      // Sort by session number
+      entries.sort(function(a, b) { return (a.session || 0) - (b.session || 0); });
+
+      html += '<div style="margin-bottom:6px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span>';
+      html += '<span style="font-size:8px;color:var(--text3);margin-left:6px">' + entries.length + ' attempt' + (entries.length !== 1 ? 's' : '') + '</span>';
+      if (s.checkpoint) html += '<span style="font-size:8px;color:var(--amber);margin-left:4px" title="Checkpoint at session ' + (s.checkpoint_session || '?') + '">\uD83D\uDCBE resumable</span>';
       html += '</div>';
-      html += '<div class="attempt-timeline">';
-      var maxEntries = 10;
-      var showEntries = entries.length > maxEntries ? entries.slice(entries.length - maxEntries) : entries;
-      showEntries.forEach(function(a) {
+
+      entries.forEach(function(a) {
         var result = (a.result || '').toLowerCase();
-        var cls = result === 'success' ? 'success' : result === 'fail' || result === 'failure' ? 'fail' : 'partial';
+        var borderColor = result === 'success' ? 'var(--green)' : result === 'fail' || result === 'failure' ? 'var(--red)' : 'var(--amber)';
         var icon = result === 'success' ? '\u2713' : result === 'fail' || result === 'failure' ? '\u2717' : '\u25D0';
-        var approach = a.strategy || a.approach || '';
-        if (approach.length > 30) approach = approach.substring(0, 30) + '\u2026';
-        html += '<div class="attempt-entry ' + cls + '" title="' + esc(a.strategy || a.approach || '') + '">';
-        html += '<span class="attempt-session">S' + (a.session || '?') + '</span>';
-        html += '<span class="attempt-icon">' + icon + '</span>';
-        if (approach) html += '<span class="attempt-approach">' + esc(approach) + '</span>';
+        var strategy = a.strategy || a.approach || '';
+        var reason = a.reason || '';
+        var sessionNum = a.session || '?';
+        var sessionPad = typeof sessionNum === 'number' ? String(sessionNum).padStart(3, '0') : sessionNum;
+
+        html += '<div class="attempt-card" style="border-left:3px solid ' + borderColor + '">';
+        // Header row: session link + result icon
+        html += '<div class="attempt-card-header">';
+        html += '<a href="#" class="attempt-journal-link" data-session="' + esc(String(sessionPad)) + '" title="Jump to session ' + esc(String(sessionNum)) + ' journal">';
+        html += 'Session ' + esc(String(sessionNum)) + '</a>';
+        html += '<span class="attempt-result-badge" style="color:' + borderColor + '">' + icon + ' ' + esc(a.result || 'partial') + '</span>';
+        if (a.subgoals_closed) {
+          html += '<span style="font-size:8px;color:var(--text3)">' + a.subgoals_closed + ' subgoal' + (a.subgoals_closed !== 1 ? 's' : '') + ' closed</span>';
+        }
+        html += '</div>';
+        // Strategy (full text, not truncated)
+        if (strategy) {
+          html += '<div class="attempt-card-strategy">' + esc(strategy) + '</div>';
+        }
+        // Reason for failure (if present)
+        if (reason) {
+          html += '<div class="attempt-card-reason">' + esc(reason) + '</div>';
+        }
         html += '</div>';
       });
-      if (entries.length > maxEntries) {
-        html += '<span style="font-size:8px;color:var(--text3)">+' + (entries.length - maxEntries) + ' earlier</span>';
-      }
-      html += '</div>';
     });
     html += '</div>';
   }
@@ -3516,6 +3539,41 @@ function renderDetail() {
         openDrawer();
         renderGraph();
       }
+    });
+  });
+
+  // Bind attempt history journal links — navigate to /live and expand the session
+  panel.querySelectorAll('.attempt-journal-link').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      var sessionId = el.getAttribute('data-session');
+      if (!sessionId) return;
+      // Switch to live view
+      if (typeof switchView === 'function') {
+        switchView('live');
+      } else if (typeof currentView !== 'undefined') {
+        currentView = 'live';
+        if (typeof renderLiveView === 'function') renderLiveView();
+      }
+      // After render, find and expand the session journal entry
+      setTimeout(function() {
+        var journalEntry = document.getElementById('je-' + sessionId);
+        if (!journalEntry) {
+          // Try without leading zeros
+          journalEntry = document.getElementById('je-' + parseInt(sessionId, 10));
+        }
+        if (journalEntry) {
+          journalEntry.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // Auto-expand if collapsed
+          var content = journalEntry.querySelector('.journal-content');
+          if (content && content.style.display === 'none') {
+            journalEntry.querySelector('.journal-entry-header').click();
+          }
+          // Flash highlight
+          journalEntry.style.outline = '2px solid var(--cyan)';
+          setTimeout(function() { journalEntry.style.outline = ''; }, 2000);
+        }
+      }, 300);
     });
   });
 }
