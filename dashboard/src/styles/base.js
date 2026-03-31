@@ -226,6 +226,9 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .detail-sorry:last-child { border-bottom: none; }
 .detail-sorry-name { font-size: 10px; color: var(--text); font-weight: 600; }
 .detail-sorry-desc { font-size: 10px; color: var(--text3); margin-top: 1px; }
+.detail-goal-state { margin-top: 4px; }
+.detail-goal-state-label { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cyan); margin-bottom: 2px; }
+.detail-goal-state-code { font-family: 'Berkeley Mono', 'JetBrains Mono', monospace; font-size: 10px; line-height: 1.5; color: var(--text); background: var(--bg); border-left: 3px solid var(--cyan); padding: 6px 10px; margin: 0; white-space: pre-wrap; word-break: break-all; max-height: 160px; overflow-y: auto; border-radius: 0 4px 4px 0; }
 
 /* References: small type tags */
 .detail-ref { display: flex; align-items: baseline; gap: 5px; padding: 2px 0; font-size: 10px; }
@@ -680,6 +683,14 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .ev-context .event-icon { background: color-mix(in srgb, var(--cyan) 12%, transparent); color: var(--cyan); }
 .ev-sysmetrics .event-icon { background: color-mix(in srgb, var(--text3) 12%, transparent); color: var(--text3); }
 .ev-limits .event-icon { background: color-mix(in srgb, var(--cyan) 12%, transparent); color: var(--cyan); }
+.ev-goal_state .event-icon { background: color-mix(in srgb, var(--cyan) 12%, transparent); color: var(--cyan); }
+.ev-tactic_progress .event-icon { background: color-mix(in srgb, var(--text2) 12%, transparent); color: var(--text2); }
+.ev-eureka .event-icon { background: color-mix(in srgb, #FFD700 18%, transparent); color: #FFD700; font-weight: 700; }
+.ev-loogle_hit .event-icon { background: color-mix(in srgb, var(--ev-discovery) 12%, transparent); color: var(--ev-discovery); }
+.ev-leansearch_hit .event-icon { background: color-mix(in srgb, var(--ev-discovery) 12%, transparent); color: var(--ev-discovery); }
+.ev-eureka-card { border-left: 4px solid #FFD700; background: color-mix(in srgb, #FFD700 5%, transparent); }
+.ev-eureka-card .event-message { font-style: italic; }
+.ev-goal_state { border-left: 2px solid var(--cyan); }
 .ev-infra { opacity: 0.5; }
 .ev-infra:hover { opacity: 0.8; }
 .infra-toggle { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; }
