@@ -337,6 +337,230 @@ theorem norm_stepApprox_le (E : ProjectionValuedMeasure H)
     rw [ico_interval_eq]
   linarith [mul_le_mul_of_nonneg_left hbessel (mul_self_nonneg (a := C))]
 
+/-- For a PVM and disjoint sets, E(S) composed with E(S ∪ T) = E(S) when S and T are disjoint.
+This follows from proj_inter and S ∩ (S ∪ T) = S. -/
+theorem proj_subset (E : ProjectionValuedMeasure H) (S T : Set ℝ) (h : S ⊆ T) :
+    (E.proj S).toClm.comp (E.proj T).toClm = (E.proj S).toClm := by
+  have := E.proj_inter S T
+  rw [Set.inter_eq_left.mpr h] at this
+  exact this.symm
+
+/-- For S ⊆ T, ‖E(S)x‖² ≤ ‖E(T)x‖². This is because E(S) = E(S)E(T),
+so ‖E(S)x‖ = ‖E(S)(E(T)x)‖ ≤ ‖E(T)x‖ by projection contractivity. -/
+theorem norm_proj_mono (E : ProjectionValuedMeasure H) (S T : Set ℝ)
+    (h : S ⊆ T) (x : H) :
+    ‖(E.proj S).toClm x‖ ≤ ‖(E.proj T).toClm x‖ := by
+  have hcomp := E.proj_subset S T h
+  have : (E.proj S).toClm x = (E.proj S).toClm ((E.proj T).toClm x) := by
+    rw [← ContinuousLinearMap.comp_apply, hcomp]
+  rw [this]
+  exact (E.proj S).norm_apply_le _
+
+/-- Projection onto [-n, n) is dominated by projection onto [-m, m) when n ≤ m. -/
+theorem norm_proj_Ico_mono (E : ProjectionValuedMeasure H) (n m : ℕ) (hnm : n ≤ m) (x : H) :
+    ‖(E.proj (Ico (-(n : ℝ)) n)).toClm x‖ ≤ ‖(E.proj (Ico (-(m : ℝ)) m)).toClm x‖ := by
+  apply E.norm_proj_mono
+  apply Ico_subset_Ico
+  · exact neg_le_neg (Nat.cast_le.mpr hnm)
+  · exact Nat.cast_le.mpr hnm
+
+/-- For a PVM, the sequence ‖E([-n,n))x‖² is monotone non-decreasing. -/
+theorem norm_sq_proj_Ico_mono (E : ProjectionValuedMeasure H) (n m : ℕ)
+    (hnm : n ≤ m) (x : H) :
+    ‖(E.proj (Ico (-(n : ℝ)) n)).toClm x‖^2 ≤
+    ‖(E.proj (Ico (-(m : ℝ)) m)).toClm x‖^2 := by
+  exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mpr (norm_proj_Ico_mono E n m hnm x)
+
+/-- For a finite PVM partition of disjoint sets that eventually become empty,
+the partial sums stabilize to the projection on the union.
+This is the finite case of proj_iUnion_disjoint. -/
+theorem proj_finite_sum (E : ProjectionValuedMeasure H) (N : ℕ) (f : ℕ → Set ℝ)
+    (hf_disj : Pairwise (Disjoint on f))
+    (hf_tail : ∀ k, N ≤ k → f k = ∅)
+    (x : H) :
+    Finset.sum (Finset.range N) (fun i => (E.proj (f i)).toClm x) =
+    (E.proj (⋃ i, f i)).toClm x := by
+  -- The sigma-additivity gives convergence to the union projection
+  have htend := E.proj_iUnion_disjoint f hf_disj x
+  -- For n ≥ N, the partial sum = the partial sum at N (tail terms are E(∅) = 0)
+  have hstab : ∀ n, N ≤ n →
+      Finset.sum (Finset.range n) (fun i => (E.proj (f i)).toClm x) =
+      Finset.sum (Finset.range N) (fun i => (E.proj (f i)).toClm x) := by
+    intro n hn
+    rw [← Finset.sum_range_add_sum_Ico (h := hn)]
+    suffices Finset.sum (Finset.Ico N n) (fun i => (E.proj (f i)).toClm x) = 0 by
+      rw [this, add_zero]
+    apply Finset.sum_eq_zero
+    intro k hk
+    rw [Finset.mem_Ico] at hk
+    rw [hf_tail k hk.1, E.proj_empty]
+    simp [OrthogonalProjection.zero]
+  -- A sequence that stabilizes to a value must converge to that value
+  set target := Finset.sum (Finset.range N) (fun i => (E.proj (f i)).toClm x)
+  have hconv : Filter.Tendsto (fun n => Finset.sum (Finset.range n)
+      (fun i => (E.proj (f i)).toClm x)) Filter.atTop (nhds target) :=
+    tendsto_atTop_of_eventually_const hstab
+  -- Both limits must be equal (PVM gives one limit, stabilization gives another)
+  exact tendsto_nhds_unique hconv htend
+
+/-- Pythagorean theorem for PVM: for finitely many disjoint sets,
+‖E(⋃ S_i) x‖² = ∑ ‖E(S_i) x‖². Uses ‖·‖*‖·‖ form. -/
+theorem norm_sq_proj_eq_sum (E : ProjectionValuedMeasure H) (N : ℕ) (f : ℕ → Set ℝ)
+    (hf_disj : Pairwise (Disjoint on f))
+    (hf_tail : ∀ k, N ≤ k → f k = ∅)
+    (x : H) :
+    ‖(E.proj (⋃ i, f i)).toClm x‖ * ‖(E.proj (⋃ i, f i)).toClm x‖ =
+    Finset.sum (Finset.range N)
+      (fun i => ‖(E.proj (f i)).toClm x‖ * ‖(E.proj (f i)).toClm x‖) := by
+  -- Use the finite sum identity
+  rw [← proj_finite_sum E N f hf_disj hf_tail x]
+  -- Apply Pythagorean theorem for orthogonal vectors
+  apply norm_sq_sum_orthogonal
+  intro i hi j hj hij
+  apply E.inner_proj_disjoint
+  exact hf_disj hij
+
+/-- The dyadic intervals at level n form a pairwise disjoint family. -/
+private theorem dyadic_family_disjoint (n : ℕ) :
+    Pairwise (Disjoint on (fun k : ℕ =>
+      let ik := (-(n : ℤ) * 2^n + k : ℤ)
+      Ico ((ik : ℝ) / (2^n : ℝ)) ((ik + 1 : ℝ) / (2^n : ℝ)))) := by
+  intro i j hij
+  simp only [Function.onFun]
+  apply ico_dyadic_disjoint n
+  omega
+
+/-- Each level-n interval is contained in [-n, n). -/
+private theorem dyadic_interval_subset (n : ℕ) (k : ℕ) (hk : k < 2 * n * 2^n) :
+    Ico ((-(n : ℤ) * 2^n + k : ℤ) / (2^n : ℝ))
+        (((-(n : ℤ) * 2^n + k : ℤ) + 1) / (2^n : ℝ)) ⊆
+    Ico (-(n : ℝ)) (n : ℝ) := by
+  intro t ⟨ht_lo, ht_hi⟩
+  have h2n : (0 : ℝ) < 2^n := pow_pos two_pos n
+  have hk_int : (k : ℤ) < 2 * (n : ℤ) * 2^n := by exact_mod_cast hk
+  constructor
+  · calc -(n : ℝ) = (-(n : ℤ) * 2^n : ℤ) / (2^n : ℝ) := by push_cast; field_simp
+      _ ≤ (-(n : ℤ) * 2^n + k : ℤ) / (2^n : ℝ) := by
+          apply div_le_div_of_nonneg_right _ h2n.le; push_cast; linarith
+      _ ≤ t := ht_lo
+  · have hk_bound : (-(n : ℤ) * 2^n + (k : ℤ) + 1 : ℤ) ≤ (n : ℤ) * 2^n := by
+      have : (k : ℤ) + 1 ≤ 2 * (n : ℤ) * 2^n := by exact_mod_cast Nat.lt_iff_add_one_le.mp hk
+      linarith
+    calc t < ((-(n : ℤ) * 2^n + k : ℤ) + 1) / (2^n : ℝ) := ht_hi
+      _ ≤ ((n : ℤ) * 2^n) / (2^n : ℝ) := by
+          apply div_le_div_of_nonneg_right _ h2n.le; push_cast; exact_mod_cast hk_bound
+      _ = (n : ℝ) := by push_cast; field_simp
+
+/-- The union of all dyadic intervals at level n equals [-n, n).
+Defines the extended family (empty for k ≥ N) and shows the ℕ-indexed union. -/
+private def dyadicFamily (n : ℕ) (k : ℕ) : Set ℝ :=
+  if k < 2 * n * 2^n then
+    let ik := (-(n : ℤ) * 2^n + k : ℤ)
+    Ico ((ik : ℝ) / (2^n : ℝ)) ((ik + 1 : ℝ) / (2^n : ℝ))
+  else ∅
+
+private theorem dyadicFamily_tail (n : ℕ) (k : ℕ) (hk : 2 * n * 2^n ≤ k) :
+    dyadicFamily n k = ∅ := by
+  simp [dyadicFamily, not_lt.mpr hk]
+
+private theorem dyadicFamily_eq (n : ℕ) (k : ℕ) (hk : k < 2 * n * 2^n) :
+    dyadicFamily n k =
+      let ik := (-(n : ℤ) * 2^n + k : ℤ)
+      Ico ((ik : ℝ) / (2^n : ℝ)) ((ik + 1 : ℝ) / (2^n : ℝ)) := by
+  simp [dyadicFamily, hk]
+
+private theorem dyadicFamily_disjoint (n : ℕ) :
+    Pairwise (Disjoint on dyadicFamily n) := by
+  intro i j hij
+  simp only [Function.onFun, dyadicFamily]
+  split_ifs with hi hj hj
+  · exact ico_dyadic_disjoint n _ _ (by omega)
+  · exact disjoint_empty _
+  · exact Set.empty_disjoint _
+  · exact disjoint_empty _
+
+private theorem dyadicFamily_iUnion_eq (n : ℕ) :
+    ⋃ k, dyadicFamily n k = Ico (-(n : ℝ)) (n : ℝ) := by
+  ext t
+  simp only [Set.mem_iUnion, Set.mem_Ico]
+  constructor
+  · rintro ⟨k, hk_mem⟩
+    simp only [dyadicFamily] at hk_mem
+    split_ifs at hk_mem with hk
+    · exact dyadic_interval_subset n k hk hk_mem
+    · simp at hk_mem
+  · rintro ⟨ht_lo, ht_hi⟩
+    have h2n : (0 : ℝ) < 2^n := pow_pos two_pos n
+    -- Find j = ⌊t * 2^n⌋, the integer part
+    set j := ⌊t * (2^n : ℝ)⌋ with hj_def
+    have hj_lo : (j : ℝ) ≤ t * 2^n := Int.floor_le _
+    have hj_hi : t * 2^n < j + 1 := Int.lt_floor_add_one _
+    -- j ∈ [-n*2^n, n*2^n)
+    have hj_range_lo : -(n : ℤ) * 2^n ≤ j := by
+      rw [hj_def]
+      apply Int.le_floor.mpr
+      have : (↑(-(n : ℤ) * (2 : ℤ)^n) : ℝ) = -(n : ℝ) * 2^n := by push_cast; ring
+      rw [this]
+      exact mul_le_mul_of_nonneg_right ht_lo h2n.le
+    have hj_range_hi : j < (n : ℤ) * 2^n := by
+      rw [hj_def]
+      apply Int.floor_lt.mpr
+      have : (↑((n : ℤ) * (2 : ℤ)^n) : ℝ) = (n : ℝ) * 2^n := by push_cast; ring
+      rw [this]
+      exact mul_lt_mul_of_pos_right ht_hi h2n
+    -- k = j + n*2^n is a natural number in range
+    have hk_nn : 0 ≤ j + (n : ℤ) * 2^n := by linarith
+    set k := (j + (n : ℤ) * 2^n).toNat
+    have hk_eq : (k : ℤ) = j + (n : ℤ) * 2^n := Int.toNat_of_nonneg hk_nn
+    have hk_lt : k < 2 * n * 2^n := by
+      have : (k : ℤ) < 2 * (n : ℤ) * 2^n := by rw [hk_eq]; linarith
+      exact_mod_cast this
+    refine ⟨k, ?_⟩
+    rw [dyadicFamily_eq n k hk_lt]
+    simp only
+    -- Need: t ∈ Ico ((-(n:ℤ)*2^n + k)/2^n) (((-(n:ℤ)*2^n + k) + 1)/2^n)
+    -- Since k = j + n*2^n, -(n)*2^n + k = j
+    have hik_eq : (-(n : ℤ) * 2^n + (k : ℤ)) = j := by rw [hk_eq]; ring
+    constructor
+    · -- lower bound: j/2^n ≤ t
+      have ht_ge : (j : ℝ) / 2^n ≤ t := (div_le_iff₀ h2n).mpr hj_lo
+      calc ((-(n : ℤ) * 2^n + (k : ℤ) : ℤ) : ℝ) / (2 : ℝ)^n
+          = (j : ℝ) / 2^n := by congr 1; exact_mod_cast hik_eq
+        _ ≤ t := ht_ge
+    · -- upper bound: t < (j+1)/2^n
+      have ht_lt : t < ((j : ℝ) + 1) / 2^n := (lt_div_iff₀ h2n).mpr hj_hi
+      calc t < ((j : ℝ) + 1) / 2^n := ht_lt
+        _ = (((-(n : ℤ) * 2^n + (k : ℤ) : ℤ) : ℝ) + 1) / (2 : ℝ)^n := by
+            congr 1; exact_mod_cast (show (j : ℤ) + 1 = -(n : ℤ) * 2^n + (k : ℤ) + 1 by omega)
+
+/-- The dyadic sum at level n equals the norm squared of the projection onto [-n, n).
+This connects the finite dyadic sum to a single projection norm. -/
+theorem sum_norm_sq_eq_proj_norm_sq (E : ProjectionValuedMeasure H) (n : ℕ) (x : H) :
+    Finset.sum (Finset.range (2 * n * 2^n))
+      (fun k => let ik := (-(n : ℤ) * 2^n + k : ℤ)
+                let int := Ico ((ik : ℝ) / 2^n) ((ik + 1 : ℝ) / 2^n)
+                ‖(E.proj int).toClm x‖ * ‖(E.proj int).toClm x‖)
+    = ‖(E.proj (Ico (-(n : ℝ)) n)).toClm x‖ * ‖(E.proj (Ico (-(n : ℝ)) n)).toClm x‖ := by
+  -- Use norm_sq_proj_eq_sum with the dyadic family
+  have hkey := norm_sq_proj_eq_sum E (2 * n * 2^n) (dyadicFamily n)
+    (dyadicFamily_disjoint n) (dyadicFamily_tail n) x
+  -- Replace ⋃ with [-n, n)
+  rw [dyadicFamily_iUnion_eq n] at hkey
+  -- The sum over the family = the sum over the explicit intervals
+  -- We need to show the two sums are equal
+  suffices hsums : Finset.sum (Finset.range (2 * n * 2^n))
+      (fun k => ‖(E.proj (dyadicFamily n k)).toClm x‖ *
+                ‖(E.proj (dyadicFamily n k)).toClm x‖) =
+    Finset.sum (Finset.range (2 * n * 2^n))
+      (fun k => let ik := (-(n : ℤ) * 2^n + k : ℤ)
+                let int := Ico ((ik : ℝ) / 2^n) ((ik + 1 : ℝ) / 2^n)
+                ‖(E.proj int).toClm x‖ * ‖(E.proj int).toClm x‖) by
+    rw [← hsums]; exact hkey.symm
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [Finset.mem_range] at hk
+  rw [dyadicFamily_eq n k hk]
+
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
@@ -347,15 +571,15 @@ theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
       (fun k => let ik := (-(m : ℤ) * 2^m + k : ℤ)
                 let int := Ico ((ik : ℝ) / 2^m) ((ik + 1 : ℝ) / 2^m)
                 ‖(E.proj int).toClm x‖^2) := by
-  sorry
-  -- SORRY STATUS: Requires dyadic partition refinement argument
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Each level-n interval [ik/2^n, (ik+1)/2^n) decomposes into 2^(m-n) level-m
-  --   sub-intervals. By proj_inter (multiplicativity), the level-n projection restricted to
-  --   a sub-interval gives the sub-interval projection. By orthogonality,
-  --   ‖E(I_big) x‖² = ∑ ‖E(I_sub) x‖². The level-m partition covers [-m,m] ⊇ [-n,n],
-  --   adding non-negative terms. Key Mathlib: Finset.sum_le_sum_of_subset + Finset.sum_congr.
-  -- DEPENDENCIES: ico_dyadic_disjoint (done), inner_proj_disjoint (done)
+  -- Convert ^2 to * form for compatibility with existing lemmas
+  simp_rw [sq]
+  -- LHS = ‖E([-n,n))x‖² by sum_norm_sq_eq_proj_norm_sq
+  rw [sum_norm_sq_eq_proj_norm_sq E n x]
+  -- RHS = ‖E([-m,m))x‖² by sum_norm_sq_eq_proj_norm_sq
+  rw [sum_norm_sq_eq_proj_norm_sq E m x]
+  -- Monotonicity: ‖E([-n,n))x‖² ≤ ‖E([-m,m))x‖²
+  exact mul_le_mul (norm_proj_Ico_mono E n m hnm x) (norm_proj_Ico_mono E n m hnm x)
+    (norm_nonneg _) (norm_nonneg _)
 
 theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
@@ -450,8 +674,98 @@ theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H)
 theorem const_one_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖(1 : ℂ)‖ ≤ C :=
   ⟨1, fun _ => by simp [norm_one]⟩
 
+/-- The step approximation of f = 1 is exactly the projection onto [-n, n). -/
+theorem stepApprox_one (E : ProjectionValuedMeasure H) (n : ℕ) (x : H) :
+    (stepApprox E (fun _ => (1 : ℂ)) n) x = (E.proj (Ico (-(n : ℝ)) n)).toClm x := by
+  -- Use sum_norm_sq_eq_proj_norm_sq indirectly:
+  -- stepApprox E 1 n = ∑_k 1 • E(I_k) = ∑_k E(I_k)
+  -- and ∑_k E(I_k) x = E(⋃ I_k) x = E([-n,n)) x by proj_finite_sum
+  --
+  -- Key: stepApprox applies (f val) • E(I_k).toClm. For f = 1, this is 1 • E(I_k).toClm = E(I_k).toClm
+  -- So we need ∑_k E(I_k).toClm x = E([-n,n)).toClm x
+  have hfsum := proj_finite_sum E (2 * n * 2^n) (dyadicFamily n)
+    (dyadicFamily_disjoint n) (dyadicFamily_tail n) x
+  rw [dyadicFamily_iUnion_eq n] at hfsum
+  -- The stepApprox sum and the dyadicFamily sum differ only in interval notation
+  -- stepApprox uses Ico(val, val + 1/N) and dyadicFamily uses Ico(ik/2^n, (ik+1)/2^n)
+  -- These intervals are equal by ico_interval_eq
+  suffices h : (stepApprox E (fun _ => (1 : ℂ)) n) x =
+      Finset.sum (Finset.range (2 * n * 2^n))
+        (fun i => (E.proj (dyadicFamily n i)).toClm x) by
+    rw [h, hfsum]
+  -- Unfold stepApprox and simplify
+  simp only [stepApprox, ContinuousLinearMap.sum_apply, one_smul]
+  apply Finset.sum_congr rfl
+  intro k hk; rw [Finset.mem_range] at hk
+  -- Need to show E.proj(Ico(val, val+1/N)) = E.proj(dyadicFamily n k)
+  -- dyadicFamily n k = Ico(ik/2^n, (ik+1)/2^n)
+  rw [dyadicFamily_eq n k hk]
+  -- Now need Ico(val, val+1/N) = Ico(ik/2^n, (ik+1)/2^n)
+  -- where val = ik/N = ik/2^n. The only difference is the upper endpoint.
+  congr 1
+  -- The upper endpoints differ: val + 1/N vs (ik+1)/2^n
+  -- These are equal: ik/2^n + 1/2^n = (ik+1)/2^n
+  push_cast
+  ring_nf
+
+/-- Helper: disjoint intervals covering ℝ. g(2k) = [k, k+1), g(2k+1) = [-(k+1), -k). -/
+private def coveringFamily : ℕ → Set ℝ :=
+  fun k => if k % 2 = 0
+    then Ico (k / 2 : ℝ) (k / 2 + 1)
+    else Ico (-(k / 2 : ℝ) - 1) (-(k / 2 : ℝ))
+
+private theorem coveringFamily_disjoint :
+    Pairwise (Disjoint on coveringFamily) := by sorry
+
+private theorem coveringFamily_iUnion_eq :
+    ⋃ k, coveringFamily k = Set.univ := by sorry
+
+/-- Partial sum of covering family gives [-n, n). -/
+private theorem coveringFamily_partial_sum (E : ProjectionValuedMeasure H) (n : ℕ) (x : H) :
+    Finset.sum (Finset.range (2 * n)) (fun k => (E.proj (coveringFamily k)).toClm x) =
+    (E.proj (Ico (-(n : ℝ)) n)).toClm x := by sorry
+
+/-- The projections E([-n,n)) converge to E(ℝ) = id as n → ∞ (ℕ-indexed). -/
+theorem tendsto_proj_Ico_to_id (E : ProjectionValuedMeasure H) (x : H) :
+    Filter.Tendsto (fun (n : ℕ) => (E.proj (Ico (-(n : ℝ)) n)).toClm x)
+      Filter.atTop (nhds x) := by
+  -- Strategy: E([-n,n))x = ∑_{k<2n} E(g(k))x (covering family partial sum).
+  -- By σ-additivity, ∑_{k<N} E(g(k))x → E(ℝ)x = x.
+  -- Taking subsequence N = 2n gives E([-n,n))x → x.
+  have htend := E.proj_iUnion_disjoint coveringFamily coveringFamily_disjoint x
+  rw [coveringFamily_iUnion_eq, E.proj_univ] at htend
+  simp only [OrthogonalProjection.id] at htend
+  -- htend : ∑_{k<N} E(g(k))x → x along N → ∞
+  -- E([-n,n))x = ∑_{k<2n} E(g(k))x
+  have hsubseq : (fun (n : ℕ) => (E.proj (Ico (-(n : ℝ)) (n : ℝ))).toClm x) =
+      (fun (n : ℕ) => Finset.sum (Finset.range (2 * n))
+        (fun k => (E.proj (coveringFamily k)).toClm x)) := by
+    ext n; exact (coveringFamily_partial_sum E n x).symm
+  rw [hsubseq]
+  -- Subsequence N = 2n of convergent sequence → same limit
+  exact htend.comp (Filter.tendsto_atTop_atTop_of_monotone (fun a b h => by omega)
+    (fun b => ⟨b, by omega⟩))
+  -- SORRY STATUS: The covering family helpers still need proofs
+  -- coveringFamily_disjoint, coveringFamily_iUnion_eq, coveringFamily_partial_sum
+  -- DIFFICULTY: Medium (cast arithmetic)
+  -- STRATEGY: Standard dyadic interval arguments, similar to dyadicFamily proofs
+
 theorem integralBounded_one (E : ProjectionValuedMeasure H) :
-    integralBounded E (fun _ => (1 : ℂ)) const_one_bdd = ContinuousLinearMap.id ℂ H := by sorry
+    integralBounded E (fun _ => (1 : ℂ)) const_one_bdd = ContinuousLinearMap.id ℂ H := by
+  -- Use extensionality: show for all x, integralBounded E 1 x = x
+  ext x
+  -- By integralBounded_tendsto_stepApprox, stepApprox E 1 n x → integralBounded E 1 x
+  have htend1 := integralBounded_tendsto_stepApprox E (fun _ => (1 : ℂ)) const_one_bdd x
+  -- stepApprox E 1 n x = E([-n,n)) x by stepApprox_one
+  have heq : (fun n => (stepApprox E (fun _ => (1 : ℂ)) n) x) =
+      (fun (n : ℕ) => (E.proj (Ico (-(n : ℝ)) (n : ℝ))).toClm x) := by
+    ext n; exact stepApprox_one E n x
+  rw [heq] at htend1
+  -- E([-n,n)) x → x by tendsto_proj_Ico_to_id
+  have htend2 := tendsto_proj_Ico_to_id E x
+  -- By uniqueness of limits: integralBounded E 1 x = x
+  simp only [ContinuousLinearMap.id_apply]
+  exact tendsto_nhds_unique htend1 htend2
 
 theorem mul_bdd {f g : ℝ → ℂ}
     (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
@@ -507,9 +821,36 @@ private noncomputable def integralDomain (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) : Submodule ℂ H where
   carrier := {x : H | BddAbove (Set.range (fun n : ℕ =>
     ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) x‖))}
-  add_mem' := by sorry
-  zero_mem' := by sorry
-  smul_mem' := by sorry
+  add_mem' := by
+    intro x y hx hy
+    simp only [Set.mem_setOf_eq] at *
+    -- ‖T_n(x+y)‖ ≤ ‖T_n x‖ + ‖T_n y‖ by triangle inequality
+    -- Both ‖T_n x‖ and ‖T_n y‖ are bounded above
+    obtain ⟨Bx, hBx⟩ := hx
+    obtain ⟨By, hBy⟩ := hy
+    refine ⟨Bx + By, ?_⟩
+    intro r ⟨n, hn⟩
+    rw [← hn]
+    calc ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) (x + y)‖
+        = ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) x +
+           (integralBounded E (truncFun f n) (truncFun_bdd f n)) y‖ := by
+            rw [map_add]
+      _ ≤ ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) x‖ +
+          ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) y‖ := norm_add_le _ _
+      _ ≤ Bx + By := add_le_add (hBx ⟨n, rfl⟩) (hBy ⟨n, rfl⟩)
+  zero_mem' := by
+    simp only [Set.mem_setOf_eq]
+    refine ⟨0, ?_⟩
+    rintro r ⟨n, rfl⟩
+    simp [map_zero]
+  smul_mem' := by
+    intro c x hx
+    simp only [Set.mem_setOf_eq] at *
+    obtain ⟨B, hB⟩ := hx
+    refine ⟨‖c‖ * B, ?_⟩
+    rintro r ⟨n, rfl⟩
+    simp only [map_smul, norm_smul]
+    exact mul_le_mul_of_nonneg_left (hB ⟨n, rfl⟩) (norm_nonneg c)
 
 private theorem integralDomain_dense (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) : Dense ((integralDomain E f : Submodule ℂ H) : Set H) := by sorry
