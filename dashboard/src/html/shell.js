@@ -3274,7 +3274,7 @@ function renderDetail() {
     var visited = {};
     visited[n.id] = true;
     var chains = [];
-    function traceCriticalPath(startId, chain) {
+    var traceCriticalPath = function(startId, chain) {
       var startNode = NODE_MAP[startId];
       if (!startNode) return;
       var nextBlocks = startNode.blocks || [];
@@ -3290,7 +3290,7 @@ function renderDetail() {
         else { traceCriticalPath(bid, chain); }
         chain.pop();
       });
-    }
+    };
     traceCriticalPath(n.id, []);
     if (chains.length > 0) {
       chains.sort(function(a, b) { return b.length - a.length; });
