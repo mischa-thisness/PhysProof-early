@@ -1749,15 +1749,80 @@ private theorem hermiteFunction_deriv_L2_sq (n : ℕ) :
     -- Remaining: distribute integrals, apply orthonormality,
     -- evaluate c₁²/4+c₂²/4 = (2k+3)/2.
     -- All ingredients proved (h_eq2, hdist, orthonormality).
-    sorry
-    -- SORRY STATUS: Final arithmetic in successor case
-    -- DIFFICULTY: Easy — integral_const_mul pattern matching issues
-    -- STRATEGY: Rewrite each ∫ c*(φ*φ) using funext + hermiteFunction_conj
-    --   to get ∫ c*(star(φ)*φ), then integral_const_mul, then
-    --   hermiteFunction_orthonormal. Final: c₁²/4+c₂²/4 = (2k+3)/2
-    --   where c₁² = 2(k+1), c₂² = 2(k+2) by sq_sqrt.
-    -- KEY BLOCKER: integral_const_mul needs `∫ a, r * f a` pattern
-    --   but `f a = star(φ)(a) * φ(a)` isn't in `g a` form.
+    -- Step 1: Rewrite each integral to use star(φ)*φ and factor
+    -- Use congrArg to rewrite under each ∫
+    have rw_kk : (fun x : ℝ => (↑c₁ : ℂ) ^ 2 / 4 *
+        (hermiteFunction k x * hermiteFunction k x)) =
+        (fun x : ℝ => (↑c₁ : ℂ) ^ 2 / 4 *
+        (starRingEnd ℂ (hermiteFunction k x) *
+        hermiteFunction k x)) := by
+      ext x; rw [hermiteFunction_conj]
+    have rw_k2k2 : (fun x : ℝ => (↑c₂ : ℂ) ^ 2 / 4 *
+        (hermiteFunction (k + 2) x *
+        hermiteFunction (k + 2) x)) =
+        (fun x : ℝ => (↑c₂ : ℂ) ^ 2 / 4 *
+        (starRingEnd ℂ (hermiteFunction (k + 2) x) *
+        hermiteFunction (k + 2) x)) := by
+      ext x; rw [hermiteFunction_conj]
+    have rw_kk2 : (fun x : ℝ => (↑c₁ : ℂ) * ↑c₂ / 2 *
+        (hermiteFunction k x *
+        hermiteFunction (k + 2) x)) =
+        (fun x : ℝ => (↑c₁ : ℂ) * ↑c₂ / 2 *
+        (starRingEnd ℂ (hermiteFunction k x) *
+        hermiteFunction (k + 2) x)) := by
+      ext x; rw [hermiteFunction_conj]
+    rw [rw_kk, rw_k2k2, rw_kk2]
+    -- Step 2: Factor out constants with integral_const_mul
+    -- Need explicit show to get the right ∫ a, r * f a pattern
+    rw [show (∫ x : ℝ, (↑c₁ : ℂ) ^ 2 / 4 *
+        (starRingEnd ℂ (hermiteFunction k x) *
+        hermiteFunction k x)) =
+        (↑c₁ : ℂ) ^ 2 / 4 *
+        ∫ x : ℝ, starRingEnd ℂ (hermiteFunction k x) *
+        hermiteFunction k x from
+      integral_const_mul _ _]
+    rw [show (∫ x : ℝ, (↑c₂ : ℂ) ^ 2 / 4 *
+        (starRingEnd ℂ (hermiteFunction (k + 2) x) *
+        hermiteFunction (k + 2) x)) =
+        (↑c₂ : ℂ) ^ 2 / 4 *
+        ∫ x : ℝ, starRingEnd ℂ (hermiteFunction (k + 2) x) *
+        hermiteFunction (k + 2) x from
+      integral_const_mul _ _]
+    rw [show (∫ x : ℝ, (↑c₁ : ℂ) * ↑c₂ / 2 *
+        (starRingEnd ℂ (hermiteFunction k x) *
+        hermiteFunction (k + 2) x)) =
+        (↑c₁ : ℂ) * ↑c₂ / 2 *
+        ∫ x : ℝ, starRingEnd ℂ (hermiteFunction k x) *
+        hermiteFunction (k + 2) x from
+      integral_const_mul _ _]
+    -- Step 3: Apply orthonormality
+    rw [hermiteFunction_orthonormal k k,
+        hermiteFunction_orthonormal (k + 2) (k + 2),
+        hermiteFunction_orthonormal k (k + 2)]
+    -- k = k is true, (k+2) = (k+2) is true, k ≠ k+2
+    have hkne : k ≠ k + 2 := by omega
+    simp only [hkne, ↓reduceIte, mul_one,
+        mul_zero, sub_zero]
+    -- Step 4: Arithmetic: (↑c₁)²/4 + (↑c₂)²/4 = ↑((2k+3)/2)
+    -- c₁² = 2(k+1) and c₂² = 2(k+2) in ℝ
+    have hsq₁ : c₁ ^ 2 = 2 * (↑(k + 1) : ℝ) := by
+      simp only [c₁, mul_pow]
+      rw [Real.sq_sqrt (by positivity : (0:ℝ) ≤ 2),
+          Real.sq_sqrt
+            (by positivity : (0:ℝ) ≤ (↑(k + 1) : ℝ))]
+    have hsq₂ : c₂ ^ 2 = 2 * (↑(k + 2) : ℝ) := by
+      simp only [c₂, mul_pow]
+      rw [Real.sq_sqrt (by positivity : (0:ℝ) ≤ 2),
+          Real.sq_sqrt
+            (by positivity : (0:ℝ) ≤ (↑(k + 2) : ℝ))]
+    -- Lift to ℂ: (↑c₁)² = ↑(c₁²) etc.
+    have hlift₁ : (↑c₁ : ℂ) ^ 2 = ↑(c₁ ^ 2) := by
+      push_cast; ring
+    have hlift₂ : (↑c₂ : ℂ) ^ 2 = ↑(c₂ ^ 2) := by
+      push_cast; ring
+    rw [hlift₁, hlift₂, hsq₁, hsq₂]
+    push_cast
+    ring
 
 /-- Agmon-type pointwise bound for Hermite functions:
     ‖φ_n(x)‖ ≤ C · (n+1)^{1/2} for all x, n, where C is a universal constant.
