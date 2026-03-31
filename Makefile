@@ -2,7 +2,7 @@
 #
 # Usage: make help
 
-.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill
+.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill pantograph-scan pantograph-index pantograph-inspect pantograph-search pantograph-calibrate pantograph-trace
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives diagrams latex vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index build-dashboard
 
@@ -42,6 +42,15 @@ help:
 	@echo "  ─────────────────────────────────────────────────────────────"
 	@echo "  make calibrate         Deadends + difficulty calibration from journals"
 	@echo "  make guards            Generate assert_no_sorry guards (CHECK=1 for report)"
+	@echo ""
+	@echo "  Pantograph (proof intelligence)"
+	@echo "  ─────────────────────────────────────────────────────────────"
+	@echo "  make pantograph-scan   Extract goal states for all open sorrys"
+	@echo "  make pantograph-index  Build tactic recommendation index"
+	@echo "  make pantograph-inspect Resolve symbols for top sorrys"
+	@echo "  make pantograph-search NAME=x  Tree search for a specific sorry"
+	@echo "  make pantograph-calibrate      Empirical difficulty from proof traces"
+	@echo "  make pantograph-trace  Analyze proof traces, generate journal sections"
 	@echo ""
 	@echo "  Dashboard & publishing"
 	@echo "  ─────────────────────────────────────────────────────────────"
@@ -169,6 +178,29 @@ ifdef ALL
 else
 	@python3 scripts/update-sorry.py --list-ready
 endif
+
+# ── Pantograph (proof intelligence) ──────────────────────────
+
+pantograph-scan: scan
+	@python3 scripts/pantograph-scan.py
+
+pantograph-index:
+	@python3 scripts/pantograph-index.py
+
+pantograph-inspect:
+	@python3 scripts/pantograph-inspect.py
+
+pantograph-search:
+ifndef NAME
+	$(error Usage: make pantograph-search NAME=sorry_name)
+endif
+	@python3 scripts/pantograph-search.py --name $(NAME) --save-trace --verbose
+
+pantograph-calibrate:
+	@python3 scripts/pantograph-calibrate.py
+
+pantograph-trace:
+	@python3 scripts/pantograph-trace.py --markdown --update-patterns
 
 # ── Integrity ────────────────────────────────────────────────
 
