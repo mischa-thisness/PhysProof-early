@@ -7,7 +7,14 @@ and performs analysis:
   1. Builds readable proof search trees from JSON traces
   2. Detects eureka moments (steps where goal count collapsed > 50%)
   3. Detects recurring proof patterns across different sorrys
-  4. Generates markdown for journal sections
+  4. Generates comprehensive journal sections showing agent intelligence:
+     - Goal evolution: step-by-step goal transformation for proved sorrys
+     - Tactic traces: per-sorry tactic table with source attribution
+     - Dead-end analysis: why failed tactics failed, with auto-derived lessons
+     - Lemma discovery: external search hits, what was used vs discarded
+     - Cross-sorry connections: shared tactics/patterns across proofs
+     - Proof metrics: elegance ratios, calibration data
+     - Mathlib modules touched: which Mathlib areas were leveraged
   5. Updates .proof-patterns.json with newly discovered patterns
 
 Usage:
@@ -36,6 +43,9 @@ PROOF_PATTERNS_FILE = os.path.join(PROJECT_DIR, ".proof-patterns.json")
 
 # Eureka threshold: goal count reduction percentage
 EUREKA_THRESHOLD = 0.50  # > 50% goal reduction in one step
+
+# Unicode arrow for goal evolution display
+_DOWN_ARROW = "\u2193"  # ↓
 
 
 # ---------------------------------------------------------------------------
@@ -385,16 +395,571 @@ def compute_elegance(traces: list[dict]) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
+# Goal evolution analysis
+# ---------------------------------------------------------------------------
+
+def compute_goal_evolution(traces: list[dict]) -> list[dict]:
+    """Build step-by-step goal transformation for proved sorrys.
+
+    For each proved sorry with proof_tactics, reconstruct how the goal
+    changed at each tactic step.  When full goalTexts are available (from
+    the search tree), we show the exact goal at each step.  Otherwise we
+    synthesize a readable summary from the tactic sequence.
+
+    Returns a list of dicts, one per proved sorry, each with:
+      - name, file, elapsed, depth
+      - steps: [{tactic, source, goal_before, goal_after, eureka, char_reduction}]
+    """
+    results = []
+    for entry in traces:
+        trace = entry.get("trace", {})
+        if trace.get("result") != "proved":
+            continue
+
+        tactics = trace.get("proof_tactics", [])
+        sources = trace.get("proof_sources", [])
+        if not tactics:
+            continue
+
+        # Try to extract goalTexts from tree_summary or embedded nodes
+        # The search tree may store per-node goalTexts, but these are
+        # typically only in the full JSON output, not the saved trace.
+        # We reconstruct what we can.
+        tree_summary = trace.get("tree_summary", {})
+        goal_texts = trace.get("goal_texts", [])  # if saved
+
+        steps = []
+        for i, tactic in enumerate(tactics):
+            source = sources[i] if i < len(sources) else "?"
+            step: dict = {
+                "tactic": tactic,
+                "source": source,
+                "step_num": i + 1,
+            }
+
+            # If we have per-step goal texts
+            if goal_texts and i < len(goal_texts):
+                step["goal_before"] = goal_texts[i]
+                if i + 1 < len(goal_texts):
+                    step["goal_after"] = goal_texts[i + 1]
+                    # Detect eureka: large character reduction
+                    before_len = len(goal_texts[i])
+                    after_len = len(goal_texts[i + 1])
+                    if before_len > 0:
+                        reduction = (before_len - after_len) / before_len
+                        step["char_reduction"] = round(reduction * 100)
+                        if reduction > 0.4:
+                            step["eureka"] = True
+                elif i == len(tactics) - 1:
+                    step["goal_after"] = "(QED)"
+
+            steps.append(step)
+
+        elapsed = trace.get("elapsed", 0)
+        results.append({
+            "name": entry["name"],
+            "file": entry["file"],
+            "elapsed": elapsed,
+            "depth": len(tactics),
+            "steps": steps,
+            "has_goal_texts": bool(goal_texts),
+        })
+
+    return results
+
+
+# ---------------------------------------------------------------------------
+# Dead-end analysis
+# ---------------------------------------------------------------------------
+
+ERROR_LESSON_MAP = {
+    "type mismatch": "wrong type",
+    "application type mismatch": "wrong argument types",
+    "unknown identifier": "lemma not in scope",
+    "unknown tactic": "tactic not available",
+    "no progress": "ineffective",
+    "no goals": "already solved",
+    "unsolved goals": "incomplete",
+    "timeout": "too complex",
+    "tactic failed": "inapplicable",
+    "maximum recursion depth": "infinite loop",
+    "declaration has metavariables": "incomplete proof",
+    "expected token": "syntax error",
+    "simp made no progress": "no matching simp lemma",
+    "omega failed": "not linear arithmetic",
+    "linarith failed": "not linear arithmetic",
+    "ring failed": "not a ring identity",
+    "norm_num failed": "not numeric normalization",
+    "aesop failed": "beyond aesop scope",
+    "exact? failed": "no exact match found",
+    "apply? failed": "no applicable lemma found",
+    "function expected": "not a function",
+    "invalid field": "wrong field name",
+    "ambiguous": "multiple interpretations",
+}
+
+
+def _derive_lesson(error: str) -> str:
+    """Auto-derive a lesson from an error message."""
+    if not error:
+        return "unknown"
+    error_lower = error.lower()
+    for pattern, lesson in ERROR_LESSON_MAP.items():
+        if pattern in error_lower:
+            return lesson
+    # Fallback: extract the first useful phrase
+    if len(error) > 60:
+        return error[:57] + "..."
+    return error
+
+
+def compute_dead_ends(traces: list[dict]) -> list[dict]:
+    """Analyze dead ends: why failed tactics failed.
+
+    For each sorry with trace data, extract failed tactic attempts
+    from the search tree summary.  When individual node errors are
+    available, classify them.  Otherwise, summarize from aggregate
+    data (tree_summary.failed count, source breakdown).
+
+    Returns a list of dicts, one per sorry with dead-end data.
+    """
+    results = []
+    for entry in traces:
+        trace = entry.get("trace", {})
+        tree_summary = trace.get("tree_summary", {})
+        total_failed = tree_summary.get("failed", 0)
+        source_breakdown = tree_summary.get("sourceBreakdown", {})
+
+        if total_failed == 0 and not entry.get("dead_ends"):
+            continue
+
+        # Try to extract individual dead-end records from trace
+        # (These come from the search tree nodes that were not successful)
+        dead_end_details = trace.get("dead_end_details", [])
+
+        # Also check the sorry-level dead_ends field
+        sorry_dead_ends = entry.get("dead_ends")
+        if isinstance(sorry_dead_ends, int):
+            sorry_dead_ends = None  # just a count, no details
+
+        individual_ends = []
+        if dead_end_details:
+            for de in dead_end_details[:20]:
+                individual_ends.append({
+                    "tactic": de.get("tactic", "?"),
+                    "source": de.get("source", "?"),
+                    "error": de.get("error", ""),
+                    "lesson": _derive_lesson(de.get("error", "")),
+                })
+        elif isinstance(sorry_dead_ends, list):
+            for de in sorry_dead_ends[:20]:
+                if isinstance(de, dict):
+                    individual_ends.append({
+                        "tactic": de.get("tactic", "?"),
+                        "source": de.get("source", "?"),
+                        "error": de.get("error", ""),
+                        "lesson": _derive_lesson(de.get("error", "")),
+                    })
+
+        # Compute patterns from the dead ends
+        lesson_counts: dict[str, int] = Counter()
+        source_fail_counts: dict[str, int] = Counter()
+        for de in individual_ends:
+            lesson_counts[de["lesson"]] += 1
+            source_fail_counts[de["source"]] += 1
+
+        # Also derive source-level failure counts from sourceBreakdown
+        # (sourceBreakdown has total per source, not just failures)
+        proof_sources = trace.get("proof_sources", [])
+        proof_source_counts = Counter(proof_sources)
+
+        results.append({
+            "name": entry["name"],
+            "file": entry["file"],
+            "total_failed": total_failed,
+            "source_breakdown": source_breakdown,
+            "individual_ends": individual_ends,
+            "lesson_counts": dict(lesson_counts),
+            "source_fail_counts": dict(source_fail_counts),
+            "result": trace.get("result", "failed"),
+        })
+
+    return results
+
+
+# ---------------------------------------------------------------------------
+# Lemma discovery analysis
+# ---------------------------------------------------------------------------
+
+def compute_lemma_discovery(traces: list[dict]) -> list[dict]:
+    """Analyze which external searches were made and what was used.
+
+    For proved sorrys, identify which tactics came from external search
+    (loogle, leansearch) vs the built-in battery.  For all sorrys,
+    collect search queries and their outcomes.
+
+    Returns a list of discovery records.
+    """
+    discoveries = []
+    for entry in traces:
+        trace = entry.get("trace", {})
+        tactics = trace.get("proof_tactics", [])
+        sources = trace.get("proof_sources", [])
+        tree_summary = trace.get("tree_summary", {})
+        source_breakdown = tree_summary.get("sourceBreakdown", {})
+
+        # Find external-source tactics in the proof path
+        external_in_proof = []
+        for i, (tactic, source) in enumerate(zip(tactics, sources)):
+            if source in ("loogle", "leansearch", "tactic_index"):
+                external_in_proof.append({
+                    "tactic": tactic,
+                    "source": source,
+                    "step": i + 1,
+                    "used": True,
+                    "verdict": "closing lemma" if i == len(tactics) - 1 else "intermediate step",
+                })
+
+        # Count how many external attempts were made overall (from source breakdown)
+        loogle_total = source_breakdown.get("loogle", 0)
+        leansearch_total = source_breakdown.get("leansearch", 0)
+        index_total = source_breakdown.get("tactic_index", 0)
+        loogle_used = sum(1 for s in sources if s == "loogle")
+        leansearch_used = sum(1 for s in sources if s == "leansearch")
+        index_used = sum(1 for s in sources if s == "tactic_index")
+
+        # Build rejected attempts (tried but not in proof path)
+        rejected = []
+        dead_end_details = trace.get("dead_end_details", [])
+        for de in dead_end_details:
+            if de.get("source") in ("loogle", "leansearch", "tactic_index"):
+                rejected.append({
+                    "tactic": de.get("tactic", "?"),
+                    "source": de.get("source", "?"),
+                    "error": de.get("error", ""),
+                    "used": False,
+                    "verdict": _derive_lesson(de.get("error", "")),
+                })
+
+        if external_in_proof or rejected or loogle_total > 0 or leansearch_total > 0:
+            discoveries.append({
+                "name": entry["name"],
+                "file": entry["file"],
+                "result": trace.get("result", "failed"),
+                "external_in_proof": external_in_proof,
+                "rejected": rejected[:10],
+                "search_stats": {
+                    "loogle": {"tried": loogle_total, "used": loogle_used},
+                    "leansearch": {"tried": leansearch_total, "used": leansearch_used},
+                    "tactic_index": {"tried": index_total, "used": index_used},
+                },
+            })
+
+    return discoveries
+
+
+# ---------------------------------------------------------------------------
+# Cross-sorry connections
+# ---------------------------------------------------------------------------
+
+def compute_cross_sorry_connections(traces: list[dict],
+                                    proof_patterns: list[dict]) -> list[dict]:
+    """Find lemmas/tactics that appeared across multiple proofs.
+
+    Cross-references:
+    1. Tactics that appear in 2+ proof paths
+    2. Patterns from .proof-patterns.json matched to current traces
+    3. Shared lemma names (extracted from exact/apply/rw tactics)
+
+    Returns list of connection records.
+    """
+    # Collect all tactics from proved sorrys
+    tactic_to_sorrys: dict[str, list[str]] = defaultdict(list)
+    lemma_to_sorrys: dict[str, list[str]] = defaultdict(list)
+
+    for entry in traces:
+        trace = entry.get("trace", {})
+        if trace.get("result") != "proved":
+            continue
+        name = entry["name"]
+        for tactic in trace.get("proof_tactics", []):
+            tactic_to_sorrys[tactic].append(name)
+            # Extract lemma names from tactics like "exact foo", "apply bar",
+            # "rw [baz]", "simp [qux]"
+            lemmas = _extract_lemma_names(tactic)
+            for lemma in lemmas:
+                lemma_to_sorrys[lemma].append(name)
+
+    connections = []
+
+    # Shared tactics (appear in 2+ different proofs)
+    for tactic, sorrys in sorted(tactic_to_sorrys.items(),
+                                  key=lambda x: -len(set(x[1]))):
+        unique = sorted(set(sorrys))
+        if len(unique) >= 2:
+            connections.append({
+                "type": "shared_tactic",
+                "tactic": tactic,
+                "sorrys": unique,
+                "count": len(unique),
+            })
+
+    # Shared lemmas
+    for lemma, sorrys in sorted(lemma_to_sorrys.items(),
+                                 key=lambda x: -len(set(x[1]))):
+        unique = sorted(set(sorrys))
+        if len(unique) >= 2:
+            connections.append({
+                "type": "shared_lemma",
+                "lemma": lemma,
+                "sorrys": unique,
+                "count": len(unique),
+            })
+
+    # Match proof patterns from .proof-patterns.json
+    for pattern in proof_patterns:
+        pattern_tactics = set(pattern.get("tactics", []))
+        if not pattern_tactics:
+            continue
+        matching_sorrys = []
+        for entry in traces:
+            trace = entry.get("trace", {})
+            if trace.get("result") != "proved":
+                continue
+            proof_set = set(trace.get("proof_tactics", []))
+            if pattern_tactics & proof_set:
+                matching_sorrys.append(entry["name"])
+        if len(matching_sorrys) >= 2:
+            connections.append({
+                "type": "known_pattern",
+                "pattern_name": pattern.get("name", "?"),
+                "tactics": pattern.get("tactics", []),
+                "sorrys": matching_sorrys,
+                "count": len(matching_sorrys),
+            })
+
+    # Deduplicate: prefer shared_lemma over shared_tactic for the same group
+    seen_groups = set()
+    deduped = []
+    for conn in connections:
+        key = (conn["type"], tuple(conn["sorrys"]))
+        if key not in seen_groups:
+            seen_groups.add(key)
+            deduped.append(conn)
+
+    # Sort by count descending
+    deduped.sort(key=lambda c: -c["count"])
+    return deduped[:30]
+
+
+def _extract_lemma_names(tactic: str) -> list[str]:
+    """Extract lemma/theorem names from a tactic string.
+
+    Examples:
+      "exact foo_bar"      -> ["foo_bar"]
+      "apply Foo.bar"      -> ["Foo.bar"]
+      "rw [foo, bar]"      -> ["foo", "bar"]
+      "simp [foo, bar]"    -> ["foo", "bar"]
+      "simp only [a, b]"   -> ["a", "b"]
+      "have := foo"        -> ["foo"]
+      "intro x"            -> []
+      "constructor"        -> []
+    """
+    names = []
+    tactic = tactic.strip()
+
+    # exact/apply: everything after the keyword is the lemma
+    for prefix in ("exact ", "apply ", "refine "):
+        if tactic.startswith(prefix):
+            rest = tactic[len(prefix):].strip()
+            # Take the first token (may have arguments after it)
+            name = rest.split()[0] if rest else ""
+            if name and not name.startswith("(") and not name.startswith("?"):
+                names.append(name)
+            return names
+
+    # rw/simp/simp only: extract from brackets
+    bracket_match = re.search(r'\[([^\]]+)\]', tactic)
+    if bracket_match:
+        items = bracket_match.group(1).split(",")
+        for item in items:
+            item = item.strip().lstrip("+-<>").strip()
+            # Filter out non-name tokens
+            if item and not item.startswith("(") and not item[0].isdigit():
+                name = item.split()[0]
+                if re.match(r'^[a-zA-Z_]', name):
+                    names.append(name)
+
+    return names
+
+
+# ---------------------------------------------------------------------------
+# Mathlib modules touched
+# ---------------------------------------------------------------------------
+
+def compute_mathlib_modules(traces: list[dict]) -> list[dict]:
+    """Aggregate which Mathlib modules were referenced in proofs.
+
+    Derives module names from lemma names in proof tactics.  Mathlib
+    naming convention: `Foo.Bar.baz_qux` -> module `Foo.Bar`.
+
+    Returns a list of module records sorted by usage count.
+    """
+    module_lemmas: dict[str, set[str]] = defaultdict(set)
+    module_sorrys: dict[str, set[str]] = defaultdict(set)
+
+    for entry in traces:
+        trace = entry.get("trace", {})
+        if trace.get("result") != "proved":
+            continue
+        name = entry["name"]
+        for tactic in trace.get("proof_tactics", []):
+            lemmas = _extract_lemma_names(tactic)
+            for lemma in lemmas:
+                module = _infer_module(lemma)
+                if module:
+                    module_lemmas[module].add(lemma)
+                    module_sorrys[module].add(name)
+
+    # Also check key_symbols from sorry-db for additional module info
+    # (These are populated by pantograph-scan.py)
+
+    results = []
+    for module in sorted(module_lemmas.keys()):
+        results.append({
+            "module": module,
+            "lemmas": sorted(module_lemmas[module]),
+            "lemma_count": len(module_lemmas[module]),
+            "sorrys": sorted(module_sorrys[module]),
+            "sorry_count": len(module_sorrys[module]),
+        })
+
+    results.sort(key=lambda r: -r["lemma_count"])
+    return results
+
+
+def _infer_module(lemma_name: str) -> str | None:
+    """Infer a Mathlib module path from a lemma name.
+
+    Heuristic: names with dots like `Set.subset_def` suggest module `Set`.
+    Names with CamelCase prefixes like `IsSelfAdjoint.real_of_mem` suggest
+    module related to the prefix.  Single-word names like `trivial` or
+    `rfl` don't map to a specific module.
+
+    Returns a module name or None if not inferrable.
+    """
+    if not lemma_name or lemma_name in ("trivial", "rfl", "rfl'"):
+        return None
+
+    # Skip tactic-like names
+    if lemma_name in ("constructor", "contradiction", "ext", "funext"):
+        return None
+
+    parts = lemma_name.split(".")
+    if len(parts) >= 2:
+        # Check if the prefix looks like a hypothesis name (lowercase, short)
+        # e.g., "hsa.real_of_mem" is a method call on hypothesis `hsa`,
+        # not a Mathlib module reference.
+        prefix = parts[0]
+        if prefix[0].islower() and len(prefix) <= 5:
+            return None
+
+        # E.g., "Set.subset_def" -> "Set"
+        # "InnerProductSpace.adjoint_eq" -> "InnerProductSpace"
+        return ".".join(parts[:-1])
+
+    # Single-part name with underscores: harder to infer
+    # E.g., "spectrum_nonempty" might be from Spectrum module
+    # We use a heuristic: if it starts with a known prefix, use that
+    if "_" in lemma_name:
+        prefix = lemma_name.split("_")[0]
+        if prefix[0].isupper() and len(prefix) > 2:
+            return prefix
+
+    return None
+
+
+# ---------------------------------------------------------------------------
 # Markdown generation
 # ---------------------------------------------------------------------------
 
 def generate_markdown(traces: list[dict], eurekas: list[dict],
                       new_patterns: list[dict],
-                      elegance: list[dict]) -> str:
-    """Generate journal-ready markdown sections."""
+                      elegance: list[dict],
+                      goal_evolution: list[dict] | None = None,
+                      dead_ends: list[dict] | None = None,
+                      lemma_discovery: list[dict] | None = None,
+                      cross_connections: list[dict] | None = None,
+                      mathlib_modules: list[dict] | None = None) -> str:
+    """Generate journal-ready markdown sections.
+
+    Section order:
+      1. ## Goal evolution (new)
+      2. ## Tactic traces (existing)
+      3. ## Dead-end analysis (new)
+      4. ## Lemma discovery (new)
+      5. ## Cross-sorry connections (new)
+      6. ## Proof metrics (existing)
+      7. ## Mathlib modules touched (new)
+    """
     lines = []
 
-    # --- Tactic traces ---
+    # ===================================================================
+    # 1. Goal evolution
+    # ===================================================================
+    lines.append("## Goal evolution")
+    lines.append("")
+
+    if goal_evolution:
+        for evo in goal_evolution:
+            name = evo["name"]
+            elapsed = _format_elapsed(evo["elapsed"])
+            depth = evo["depth"]
+            lines.append(f"### {name} ({elapsed}, {depth} tactic{'s' if depth != 1 else ''})")
+            lines.append("")
+
+            if evo["has_goal_texts"]:
+                # Full goal evolution with before/after
+                for step in evo["steps"]:
+                    if step.get("goal_before"):
+                        # Indent the goal text, truncate long goals
+                        goal_preview = step["goal_before"].strip()
+                        if len(goal_preview) > 120:
+                            goal_preview = goal_preview[:117] + "..."
+                        lines.append(f"```")
+                        lines.append(goal_preview)
+                        lines.append(f"```")
+
+                    eureka_marker = ""
+                    if step.get("eureka"):
+                        reduction = step.get("char_reduction", 0)
+                        eureka_marker = f"  **eureka: {reduction}% reduction**"
+
+                    source_marker = ""
+                    if step["source"] not in ("battery", "?"):
+                        source_marker = f"  [{step['source']}]"
+
+                    lines.append(f"  {_DOWN_ARROW} `{step['tactic']}`{source_marker}{eureka_marker}")
+                    lines.append("")
+
+                lines.append("QED")
+            else:
+                # Compact display: just the tactic sequence
+                for step in evo["steps"]:
+                    source_marker = ""
+                    if step["source"] not in ("battery", "?"):
+                        source_marker = f"  [{step['source']}]"
+                    lines.append(f"  {step['step_num']}. `{step['tactic']}`{source_marker}")
+                lines.append(f"  QED")
+
+            lines.append("")
+    else:
+        lines.append("No proved traces with tactic sequences available.")
+        lines.append("")
+
+    # ===================================================================
+    # 2. Tactic traces (existing)
+    # ===================================================================
     lines.append("## Tactic traces")
     lines.append("")
 
@@ -438,12 +1003,12 @@ def generate_markdown(traces: list[dict], eurekas: list[dict],
             best = trace.get("best_progress")
             if best:
                 lines.append(
-                    f"- `{name}` — {nodes} nodes, {elapsed}, "
+                    f"- `{name}` -- {nodes} nodes, {elapsed}, "
                     f"best: {best.get('goalsReduced', 0)} goals reduced "
                     f"via `{best.get('tactic', '?')}` [{best.get('source', '?')}]"
                 )
             else:
-                lines.append(f"- `{name}` — {nodes} nodes, {elapsed}, no progress")
+                lines.append(f"- `{name}` -- {nodes} nodes, {elapsed}, no progress")
         lines.append("")
 
     if not proved and not failed:
@@ -458,7 +1023,171 @@ def generate_markdown(traces: list[dict], eurekas: list[dict],
             lines.append(f"- **{e['sorry_name']}** ({e.get('eureka_type', '?')}): {e['description']}")
         lines.append("")
 
-    # --- Proof metrics ---
+    # ===================================================================
+    # 3. Dead-end analysis (new)
+    # ===================================================================
+    lines.append("## Dead-end analysis")
+    lines.append("")
+
+    if dead_ends:
+        for de_entry in dead_ends:
+            name = de_entry["name"]
+            total = de_entry["total_failed"]
+            result_str = "proved" if de_entry["result"] == "proved" else "failed"
+            lines.append(f"### {name} -- {total} dead end{'s' if total != 1 else ''} ({result_str})")
+            lines.append("")
+
+            individual = de_entry.get("individual_ends", [])
+            if individual:
+                lines.append("| Tactic | Source | Error | Lesson |")
+                lines.append("|--------|--------|-------|--------|")
+                for de in individual[:15]:
+                    tactic = de["tactic"]
+                    if len(tactic) > 40:
+                        tactic = tactic[:37] + "..."
+                    error = de["error"]
+                    if len(error) > 40:
+                        error = error[:37] + "..."
+                    lines.append(
+                        f"| `{tactic}` | {de['source']} "
+                        f"| {error} | {de['lesson']} |"
+                    )
+                lines.append("")
+
+            # Pattern summary
+            lesson_counts = de_entry.get("lesson_counts", {})
+            if lesson_counts:
+                total_with_lessons = sum(lesson_counts.values())
+                top_lessons = sorted(lesson_counts.items(), key=lambda x: -x[1])[:3]
+                lesson_summary = ", ".join(
+                    f"{count}/{total_with_lessons} {lesson}" for lesson, count in top_lessons
+                )
+                lines.append(f"**Pattern:** {lesson_summary}")
+                lines.append("")
+            elif total > 0:
+                # No individual details, just the aggregate
+                source_breakdown = de_entry.get("source_breakdown", {})
+                if source_breakdown:
+                    src_parts = [f"{src}: {count}" for src, count in
+                                 sorted(source_breakdown.items(), key=lambda x: -x[1])]
+                    lines.append(f"**Source breakdown:** {', '.join(src_parts)}")
+                    lines.append("")
+    else:
+        lines.append("No dead-end data available.")
+        lines.append("")
+
+    # ===================================================================
+    # 4. Lemma discovery (new)
+    # ===================================================================
+    lines.append("## Lemma discovery")
+    lines.append("")
+
+    if lemma_discovery:
+        has_any_data = False
+        for disc in lemma_discovery:
+            external = disc.get("external_in_proof", [])
+            rejected = disc.get("rejected", [])
+            stats = disc.get("search_stats", {})
+
+            # Check if there's anything interesting to report
+            any_external_tried = any(
+                s.get("tried", 0) > 0 for s in stats.values()
+            )
+            if not external and not rejected and not any_external_tried:
+                continue
+
+            has_any_data = True
+            name = disc["name"]
+            result_str = "proved" if disc["result"] == "proved" else "failed"
+            lines.append(f"### {name} ({result_str})")
+            lines.append("")
+
+            all_items = []
+            for ext in external:
+                all_items.append({
+                    "tactic": ext["tactic"],
+                    "source": ext["source"],
+                    "used": True,
+                    "verdict": ext["verdict"],
+                })
+            for rej in rejected:
+                all_items.append({
+                    "tactic": rej["tactic"],
+                    "source": rej["source"],
+                    "used": False,
+                    "verdict": rej["verdict"],
+                })
+
+            if all_items:
+                lines.append("| Tactic | Source | Used? | Verdict |")
+                lines.append("|--------|--------|-------|---------|")
+                for item in all_items[:12]:
+                    tactic = item["tactic"]
+                    if len(tactic) > 45:
+                        tactic = tactic[:42] + "..."
+                    used = "**yes**" if item["used"] else "no"
+                    lines.append(
+                        f"| `{tactic}` | {item['source']} "
+                        f"| {used} | {item['verdict']} |"
+                    )
+                lines.append("")
+
+            # Search stats summary
+            stat_parts = []
+            for src, s in stats.items():
+                tried = s.get("tried", 0)
+                used = s.get("used", 0)
+                if tried > 0:
+                    stat_parts.append(f"{src}: {used}/{tried} used")
+            if stat_parts:
+                lines.append(f"Search efficiency: {', '.join(stat_parts)}")
+                lines.append("")
+
+        if not has_any_data:
+            lines.append("No external search data available (all tactics from built-in battery).")
+            lines.append("")
+    else:
+        lines.append("No lemma discovery data available.")
+        lines.append("")
+
+    # ===================================================================
+    # 5. Cross-sorry connections (new)
+    # ===================================================================
+    lines.append("## Cross-sorry connections")
+    lines.append("")
+
+    if cross_connections:
+        for conn in cross_connections[:15]:
+            conn_type = conn["type"]
+            sorrys = conn["sorrys"]
+            count = conn["count"]
+            sorry_list = ", ".join(f"`{s}`" for s in sorrys[:4])
+            if len(sorrys) > 4:
+                sorry_list += f" (+{len(sorrys) - 4} more)"
+
+            if conn_type == "shared_tactic":
+                lines.append(
+                    f"- `{conn['tactic']}`: used in {count} proofs -- {sorry_list}"
+                )
+            elif conn_type == "shared_lemma":
+                lines.append(
+                    f"- `{conn['lemma']}` lemma: used in {count} proofs -- {sorry_list}"
+                )
+            elif conn_type == "known_pattern":
+                tactic_seq = " -> ".join(conn.get("tactics", []))
+                lines.append(
+                    f"- **{conn['pattern_name']}** pattern (`{tactic_seq}`): "
+                    f"matched {count} proofs -- {sorry_list}"
+                )
+
+        lines.append("")
+    else:
+        lines.append("No cross-sorry connections found (need 2+ proved sorrys with shared tactics).")
+        lines.append("")
+
+    # ===================================================================
+    # 6. Proof metrics (existing)
+    # ===================================================================
     lines.append("## Proof metrics")
     lines.append("")
 
@@ -529,6 +1258,39 @@ def generate_markdown(traces: list[dict], eurekas: list[dict],
             )
         lines.append("")
 
+    # ===================================================================
+    # 7. Mathlib modules touched (new)
+    # ===================================================================
+    lines.append("## Mathlib modules touched")
+    lines.append("")
+
+    if mathlib_modules:
+        lines.append("| Module | Lemmas used | Sorrys helped |")
+        lines.append("|--------|-------------|---------------|")
+
+        for mod in mathlib_modules[:20]:
+            module_name = mod["module"]
+            if len(module_name) > 40:
+                module_name = module_name[:37] + "..."
+            lemma_list = ", ".join(f"`{l}`" for l in mod["lemmas"][:3])
+            if mod["lemma_count"] > 3:
+                lemma_list += f" (+{mod['lemma_count'] - 3})"
+            lines.append(
+                f"| {module_name} | {lemma_list} | {mod['sorry_count']} |"
+            )
+
+        lines.append("")
+
+        # Summary
+        total_modules = len(mathlib_modules)
+        total_lemmas = sum(m["lemma_count"] for m in mathlib_modules)
+        lines.append(f"Total: {total_lemmas} lemma{'s' if total_lemmas != 1 else ''} "
+                      f"from {total_modules} module{'s' if total_modules != 1 else ''}")
+        lines.append("")
+    else:
+        lines.append("No Mathlib module data available (no proved sorrys with external lemma references).")
+        lines.append("")
+
     return "\n".join(lines)
 
 
@@ -554,9 +1316,14 @@ def _format_elapsed(seconds: int | float) -> str:
 
 def generate_json(traces: list[dict], eurekas: list[dict],
                   new_patterns: list[dict],
-                  elegance: list[dict]) -> dict:
+                  elegance: list[dict],
+                  goal_evolution: list[dict] | None = None,
+                  dead_ends: list[dict] | None = None,
+                  lemma_discovery: list[dict] | None = None,
+                  cross_connections: list[dict] | None = None,
+                  mathlib_modules: list[dict] | None = None) -> dict:
     """Generate structured JSON output."""
-    return {
+    result = {
         "generated": datetime.now().isoformat(),
         "trace_count": len(traces),
         "proved": sum(1 for t in traces if t.get("trace", {}).get("result") == "proved"),
@@ -575,6 +1342,17 @@ def generate_json(traces: list[dict], eurekas: list[dict],
             for t in traces
         ],
     }
+    if goal_evolution is not None:
+        result["goal_evolution"] = goal_evolution
+    if dead_ends is not None:
+        result["dead_ends"] = dead_ends
+    if lemma_discovery is not None:
+        result["lemma_discovery"] = lemma_discovery
+    if cross_connections is not None:
+        result["cross_connections"] = cross_connections
+    if mathlib_modules is not None:
+        result["mathlib_modules"] = mathlib_modules
+    return result
 
 
 # ---------------------------------------------------------------------------
@@ -587,14 +1365,19 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Analysis outputs:
+  - Goal evolution: step-by-step goal transformation for proved sorrys
   - Tactic traces: per-sorry tactic table with source attribution
-  - Eureka moments: steps where progress was dramatic
+  - Dead-end analysis: why failed tactics failed, with auto-derived lessons
+  - Lemma discovery: external search hits, what was used vs discarded
+  - Cross-sorry connections: shared tactics/patterns across proofs
   - Proof metrics: elegance ratios, calibration data
+  - Mathlib modules touched: which Mathlib areas were leveraged
+  - Eureka moments: steps where progress was dramatic
   - New patterns: shared tactic sequences across sorrys
 
 Examples:
   python3 scripts/pantograph-trace.py --markdown > journal_section.md
-  python3 scripts/pantograph-trace.py --json | jq '.eurekas'
+  python3 scripts/pantograph-trace.py --json | jq '.goal_evolution'
   python3 scripts/pantograph-trace.py --name myTheorem
   python3 scripts/pantograph-trace.py --update-patterns
 """,
@@ -639,21 +1422,33 @@ Examples:
 
     if args.verbose:
         print(f"Found {len(traces)} sorrys with proof traces")
-        proved = sum(1 for t in traces if t.get("trace", {}).get("result") == "proved")
-        print(f"  Proved: {proved}")
-        print(f"  Failed: {len(traces) - proved}")
+        proved_count = sum(1 for t in traces if t.get("trace", {}).get("result") == "proved")
+        print(f"  Proved: {proved_count}")
+        print(f"  Failed: {len(traces) - proved_count}")
 
-    # Run analysis
+    # Run all analyses
     eurekas = detect_eurekas(traces)
     existing_patterns_data = load_proof_patterns()
     existing_patterns = existing_patterns_data.get("patterns", [])
     new_patterns = detect_new_patterns(traces, existing_patterns)
     elegance = compute_elegance(traces)
 
+    # New analyses
+    goal_evolution = compute_goal_evolution(traces)
+    dead_ends = compute_dead_ends(traces)
+    lemma_discovery = compute_lemma_discovery(traces)
+    cross_connections = compute_cross_sorry_connections(traces, existing_patterns)
+    mathlib_modules = compute_mathlib_modules(traces)
+
     if args.verbose:
         print(f"  Eureka moments: {len(eurekas)}")
         print(f"  New patterns: {len(new_patterns)}")
         print(f"  Elegance metrics: {len(elegance)} proved sorrys")
+        print(f"  Goal evolutions: {len(goal_evolution)}")
+        print(f"  Dead-end analyses: {len(dead_ends)}")
+        print(f"  Lemma discoveries: {len(lemma_discovery)}")
+        print(f"  Cross-sorry connections: {len(cross_connections)}")
+        print(f"  Mathlib modules: {len(mathlib_modules)}")
 
     # Update patterns file if requested
     if args.update_patterns and new_patterns:
@@ -674,21 +1469,46 @@ Examples:
 
     # Output
     if args.json:
-        output = generate_json(traces, eurekas, new_patterns, elegance)
+        output = generate_json(
+            traces, eurekas, new_patterns, elegance,
+            goal_evolution=goal_evolution,
+            dead_ends=dead_ends,
+            lemma_discovery=lemma_discovery,
+            cross_connections=cross_connections,
+            mathlib_modules=mathlib_modules,
+        )
         print(json.dumps(output, indent=2))
     elif args.markdown:
-        md = generate_markdown(traces, eurekas, new_patterns, elegance)
+        md = generate_markdown(
+            traces, eurekas, new_patterns, elegance,
+            goal_evolution=goal_evolution,
+            dead_ends=dead_ends,
+            lemma_discovery=lemma_discovery,
+            cross_connections=cross_connections,
+            mathlib_modules=mathlib_modules,
+        )
         print(md)
     else:
         # Default: human-readable summary
         print(f"\nProof Trace Analysis")
-        print(f"{'=' * 50}")
+        print(f"{'=' * 60}")
         proved = [t for t in traces if t.get("trace", {}).get("result") == "proved"]
         failed = [t for t in traces if t.get("trace", {}).get("result") != "proved"]
 
         print(f"  Total traces: {len(traces)}")
         print(f"  Proved: {len(proved)}")
         print(f"  Failed: {len(failed)}")
+
+        if goal_evolution:
+            print(f"\n  Goal evolutions ({len(goal_evolution)}):")
+            for evo in goal_evolution[:3]:
+                depth = evo["depth"]
+                elapsed = _format_elapsed(evo["elapsed"])
+                steps = [s["tactic"] for s in evo["steps"][:4]]
+                steps_str = " -> ".join(steps)
+                if depth > 4:
+                    steps_str += " -> ..."
+                print(f"    {evo['name']}: {steps_str} ({elapsed})")
 
         if eurekas:
             print(f"\n  Eureka moments ({len(eurekas)}):")
@@ -718,6 +1538,28 @@ Examples:
                 else:
                     print(f"    {entry['name']}: no progress ({nodes} nodes)")
 
+        if dead_ends:
+            total_de = sum(de["total_failed"] for de in dead_ends)
+            print(f"\n  Dead ends: {total_de} total across {len(dead_ends)} sorrys")
+
+        if lemma_discovery:
+            external_used = sum(
+                len(d.get("external_in_proof", [])) for d in lemma_discovery
+            )
+            print(f"\n  Lemma discovery: {external_used} external lemmas used in proofs")
+
+        if cross_connections:
+            print(f"\n  Cross-sorry connections ({len(cross_connections)}):")
+            for conn in cross_connections[:3]:
+                if conn["type"] == "shared_lemma":
+                    print(f"    {conn['lemma']}: {conn['count']} proofs")
+                elif conn["type"] == "shared_tactic":
+                    print(f"    {conn['tactic']}: {conn['count']} proofs")
+
+        if mathlib_modules:
+            total_lemmas = sum(m["lemma_count"] for m in mathlib_modules)
+            print(f"\n  Mathlib modules: {len(mathlib_modules)} modules, {total_lemmas} lemmas")
+
         if new_patterns:
             print(f"\n  New patterns ({len(new_patterns)}):")
             for p in new_patterns[:5]:
@@ -731,7 +1573,7 @@ Examples:
                 print(f"  Most elegant: {elegance[0]['name']} "
                       f"(ratio {elegance[0]['elegance_ratio']})")
 
-        print(f"{'=' * 50}")
+        print(f"{'=' * 60}")
 
         # Hint about markdown/json modes
         if not args.json and not args.markdown:
