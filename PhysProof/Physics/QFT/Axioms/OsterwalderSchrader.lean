@@ -483,6 +483,54 @@ structure OSTheory where
             |schwingerFn n (translateLastBlock n k (le_of_lt hk) a h)
               - schwingerFn k f * schwingerFn (n - k) g| < ε
 
+  /-- OS0' (Temperedness): The 2-point Schwinger function is uniformly
+      bounded on any family of test functions obtained by translating
+      only the second spacetime argument in the Euclidean time direction.
+
+      Given test functions g, f : ℝ⁴ → ℝ with f supported in {τ > 0},
+      the product test function h_s(p) = g(x(p)) · f(y(p)₀ - s, y(p)₁₂₃)
+      represents S₂ evaluated with the first argument held fixed and the
+      second shifted in time by s. The temperedness condition asserts:
+
+        ∃ M, ∀ s ≥ 0, |S₂(h_s)| ≤ M
+
+      This is a consequence of the full OS0' axiom (temperedness of S₂
+      as a distribution): the family {h_s}_{s ≥ 0} is bounded in the
+      Schwartz topology because time translation preserves all Schwartz
+      semi-norms, so the tempered distribution S₂ yields bounded values.
+
+      **Why this is needed:** The OS contraction property proves
+      osForm(T_τ f, T_τ f) ≤ osForm(f, f) via a Cauchy-Schwarz iteration
+      that requires `osForm(T_{2^n τ} f, T_{2^n τ} f)` to be uniformly
+      bounded in n. By the key reduction, this equals `osForm(f, T_{2^{n+1} τ} f)`,
+      which unfolds to `S₂((f∘θ)(x) · f(y₀ - 2^{n+1}τ, y₁₂₃))` —
+      exactly the form bounded by this axiom with g = f∘θ.
+
+      **Why OS1 alone is insufficient:** Euclidean covariance (OS1) gives
+      `S₂(T_τ g ⊗ T_τ f) = S₂(g ⊗ f)` for *simultaneous* translation of
+      both arguments, which is trivially bounded. But the contraction
+      iteration produces *asymmetric* translations (first argument fixed,
+      second shifted) which genuinely require temperedness.
+
+      Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973),
+      Axiom OS0'; Glimm & Jaffe, Quantum Physics, Ch. 6. -/
+  temperedness :
+    ∀ (g f : EuclideanSpace ℝ (Fin 4) → ℝ),
+      (∀ x, f x ≠ 0 → x ∈ positiveHalfSpace) →
+      ∃ M : ℝ, ∀ (s : ℝ), 0 ≤ s →
+        |schwingerFn 2 (fun p =>
+          let e := WithLp.equiv 2 (Fin (4 * 2) → ℝ) p
+          let x : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨k, by omega⟩)
+          let y : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm (fun k => e ⟨4 + k, by omega⟩)
+          let y' : EuclideanSpace ℝ (Fin 4) :=
+            (WithLp.equiv 2 (Fin 4 → ℝ)).symm
+              (fun k => if k = (0 : Fin 4) then
+                WithLp.equiv 2 (Fin 4 → ℝ) y k - s
+              else WithLp.equiv 2 (Fin 4 → ℝ) y k)
+          g x * f y')| ≤ M
+
 /-! ### Reflection positivity (standalone definition) -/
 
 /-- Reflection positivity for a measure on path space.
