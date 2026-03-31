@@ -156,14 +156,86 @@ omit [CompleteSpace H] in
 private theorem ico_dyadic_disjoint (n : ℕ) (j k : ℤ) (hjk : j ≠ k) :
     Disjoint (Ico ((j : ℝ) / (2^n : ℝ)) ((j + 1 : ℝ) / (2^n : ℝ)))
              (Ico ((k : ℝ) / (2^n : ℝ)) ((k + 1 : ℝ) / (2^n : ℝ))) := by
-  sorry
+  rw [Set.Ico_disjoint_Ico]
+  have h2n : (0 : ℝ) < 2^n := pow_pos two_pos n
+  rcases ne_iff_lt_or_gt.mp hjk with hjk | hjk
+  · -- j < k, so j + 1 ≤ k
+    have hle : (j + 1 : ℤ) ≤ k := hjk
+    have : (j + 1 : ℝ) / 2^n ≤ (k : ℝ) / 2^n := by
+      apply div_le_div_of_nonneg_right _ h2n.le
+      exact_mod_cast hle
+    calc min ((j + 1 : ℝ) / 2^n) ((k + 1 : ℝ) / 2^n)
+        ≤ (j + 1 : ℝ) / 2^n := min_le_left _ _
+      _ ≤ (k : ℝ) / 2^n := this
+      _ ≤ max ((j : ℝ) / 2^n) ((k : ℝ) / 2^n) := le_max_right _ _
+  · -- k < j, so k + 1 ≤ j
+    have hle : (k + 1 : ℤ) ≤ j := hjk
+    have : (k + 1 : ℝ) / 2^n ≤ (j : ℝ) / 2^n := by
+      apply div_le_div_of_nonneg_right _ h2n.le
+      exact_mod_cast hle
+    calc min ((j + 1 : ℝ) / 2^n) ((k + 1 : ℝ) / 2^n)
+        ≤ (k + 1 : ℝ) / 2^n := min_le_right _ _
+      _ ≤ (j : ℝ) / 2^n := this
+      _ ≤ max ((j : ℝ) / 2^n) ((k : ℝ) / 2^n) := le_max_left _ _
 
 theorem sum_norm_sq_proj_le (E : ProjectionValuedMeasure H) (n : ℕ) (x : H) :
     Finset.sum (Finset.range (2 * n * 2^n))
       (fun k => let ik := (-(n : ℤ) * 2^n + k : ℤ)
                 let int := Ico ((ik : ℝ) / 2^n) ((ik + 1 : ℝ) / 2^n)
                 ‖(E.proj int).toClm x‖ * ‖(E.proj int).toClm x‖)
-    ≤ ‖x‖ * ‖x‖ := by sorry
+    ≤ ‖x‖ * ‖x‖ := by
+  -- Define the projection vectors
+  set S := Finset.range (2 * n * 2^n)
+  set v : ℕ → H := fun k =>
+    let ik := (-(n : ℤ) * 2^n + k : ℤ)
+    (E.proj (Ico ((ik : ℝ) / 2^n) ((ik + 1 : ℝ) / 2^n))).toClm x
+  -- Show pairwise orthogonality of projection vectors
+  have hortho : ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+      @inner ℂ H _ (v i) (v j) = 0 := by
+    intro i _ j _ hij
+    apply E.inner_proj_disjoint
+    apply ico_dyadic_disjoint n
+    omega
+  -- Pythagorean theorem: ‖∑ v_k‖² = ∑ ‖v_k‖²
+  have hpyth := norm_sq_sum_orthogonal S v hortho
+  -- Set w = ∑ v_k
+  set w := Finset.sum S v
+  -- Each inner product ⟨v_k, v_k⟩ = ⟨x, v_k⟩ (self-adjoint + idempotent)
+  have hinner_eq : ∀ k, @inner ℂ H _ (v k) (v k) = @inner ℂ H _ x (v k) := by
+    intro k
+    simp only [v]
+    set ik := (-(n : ℤ) * 2^n + k : ℤ)
+    set I := Ico ((ik : ℝ) / 2^n) ((ik + 1 : ℝ) / 2^n)
+    set P := E.proj I
+    calc @inner ℂ H _ (P.toClm x) (P.toClm x)
+        = @inner ℂ H _ x (P.toClm (P.toClm x)) := by rw [P.self_adjoint]
+      _ = @inner ℂ H _ x (P.toClm x) := by rw [P.apply_apply]
+  -- ‖w‖² = ∑ ‖v_k‖² = ∑ re⟨v_k, v_k⟩ = ∑ re⟨x, v_k⟩ = re⟨x, w⟩
+  have hwnorm_eq : ‖w‖ * ‖w‖ = RCLike.re (@inner ℂ H _ x w) := by
+    -- ‖w‖² = ∑ ‖v_k‖²  (Pythagorean theorem)
+    rw [hpyth]
+    -- ∑ ‖v_k‖ * ‖v_k‖ = ∑ re⟨v_k, v_k⟩ = ∑ re⟨x, v_k⟩
+    have : Finset.sum S (fun k => ‖v k‖ * ‖v k‖) =
+        Finset.sum S (fun k => RCLike.re (@inner ℂ H _ x (v k))) := by
+      congr 1; ext k
+      rw [show ‖v k‖ * ‖v k‖ = RCLike.re (@inner ℂ H _ (v k) (v k)) from
+        (inner_self_eq_norm_mul_norm (𝕜 := ℂ) (v k)).symm, hinner_eq]
+    rw [this]
+    -- ∑ re⟨x, v_k⟩ = re(∑ ⟨x, v_k⟩) = re⟨x, ∑ v_k⟩ = re⟨x, w⟩
+    rw [← map_sum, inner_sum]
+  -- By Cauchy-Schwarz: re⟨x, w⟩ ≤ ‖x‖ * ‖w‖
+  have hCS : RCLike.re (@inner ℂ H _ x w) ≤ ‖x‖ * ‖w‖ :=
+    le_trans (RCLike.re_le_norm _) (norm_inner_le_norm x w)
+  -- Therefore ‖w‖ ≤ ‖x‖
+  have hw_le : ‖w‖ ≤ ‖x‖ := by
+    by_cases hw : ‖w‖ = 0
+    · rw [hw]; exact norm_nonneg x
+    · have hwpos : 0 < ‖w‖ := lt_of_le_of_ne (norm_nonneg w) (Ne.symm hw)
+      nlinarith
+  -- Finally: ∑ ‖v_k‖² = ‖w‖² ≤ ‖x‖²
+  calc Finset.sum S (fun k => ‖v k‖ * ‖v k‖)
+      = ‖w‖ * ‖w‖ := hpyth.symm
+    _ ≤ ‖x‖ * ‖x‖ := mul_le_mul hw_le hw_le (norm_nonneg w) (norm_nonneg x)
 
 def stepApprox (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (n : ℕ) : H →L[ℂ] H :=
@@ -173,10 +245,97 @@ def stepApprox (E : ProjectionValuedMeasure H)
     let val := (ik : ℝ) / N
     (f val) • (E.proj (Ico val (val + 1/N))).toClm)
 
+-- Helper: the interval val + 1/2^n = (ik+1)/2^n
+private theorem ico_interval_eq (n : ℕ) (ik : ℤ) :
+    Ico ((ik : ℝ) / (2 : ℝ)^n) ((ik : ℝ) / (2 : ℝ)^n + 1 / (2 : ℝ)^n)
+    = Ico ((ik : ℝ) / (2 : ℝ)^n) ((ik + 1 : ℝ) / (2 : ℝ)^n) := by
+  congr 1
+  field_simp
+
 theorem norm_stepApprox_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hf : ∀ t, ‖f t‖ ≤ C) (n : ℕ) (x : H) :
-    ‖(stepApprox E f n) x‖ ≤ C * ‖x‖ := by sorry
+    ‖(stepApprox E f n) x‖ ≤ C * ‖x‖ := by
+  -- Unfold stepApprox
+  have happly : (stepApprox E f n) x = Finset.sum (Finset.range (2 * n * 2^n)) (fun k =>
+      let ik := (-(n : ℤ) * (2 : ℤ)^n + k : ℤ)
+      let val := (ik : ℝ) / (2 : ℝ)^n
+      f val • (E.proj (Ico val (val + 1/(2 : ℝ)^n))).toClm x) := by
+    simp only [stepApprox, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
+    congr 1; ext k; push_cast; ring_nf
+  rw [happly]
+  set S := Finset.range (2 * n * 2^n)
+  -- Define the projection vectors (unscaled)
+  set pv : ℕ → H := fun k =>
+    let ik := (-(n : ℤ) * (2 : ℤ)^n + k : ℤ)
+    let val := (ik : ℝ) / (2 : ℝ)^n
+    (E.proj (Ico val (val + 1/(2 : ℝ)^n))).toClm x
+  -- Define the scaled vectors
+  set w : ℕ → H := fun k =>
+    let ik := (-(n : ℤ) * (2 : ℤ)^n + k : ℤ)
+    let val := (ik : ℝ) / (2 : ℝ)^n
+    f val • pv k
+  -- The pv_k are pairwise orthogonal (projections onto disjoint intervals)
+  have hortho_pv : ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+      @inner ℂ H _ (pv i) (pv j) = 0 := by
+    intro i _ j _ hij
+    simp only [pv]
+    rw [ico_interval_eq, ico_interval_eq]
+    apply E.inner_proj_disjoint
+    apply ico_dyadic_disjoint n
+    omega
+  -- Therefore w_k are also orthogonal
+  have hortho : ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+      @inner ℂ H _ (w i) (w j) = 0 := by
+    intro i hi j hj hij
+    simp only [w, inner_smul_left, inner_smul_right]
+    rw [hortho_pv i hi j hj hij]; ring
+  -- Pythagorean: ‖∑ w_k‖² = ∑ ‖w_k‖²
+  have hpyth := norm_sq_sum_orthogonal S w hortho
+  -- Reduce to squared norm bound
+  suffices hsq : ‖Finset.sum S w‖ * ‖Finset.sum S w‖ ≤
+      C * C * (‖x‖ * ‖x‖) by
+    have h1 := norm_nonneg (Finset.sum S w)
+    have h2 := mul_nonneg hC (norm_nonneg x)
+    -- From a² ≤ b² with a ≥ 0, b ≥ 0, derive a ≤ b
+    by_contra h
+    push_neg at h
+    have : C * ‖x‖ < ‖Finset.sum S w‖ := h
+    have : C * C * (‖x‖ * ‖x‖) < ‖Finset.sum S w‖ * ‖Finset.sum S w‖ := by nlinarith
+    linarith
+  rw [hpyth]
+  -- ∑ ‖w_k‖² ≤ C² * ∑ ‖pv_k‖² ≤ C² * ‖x‖²
+  -- Step 1: ‖w_k‖ = ‖f_k‖ * ‖pv_k‖, so ‖w_k‖² ≤ C² * ‖pv_k‖²
+  have hbound : ∀ k, ‖w k‖ * ‖w k‖ ≤
+      C * C * (‖pv k‖ * ‖pv k‖) := by
+    intro k
+    simp only [w, norm_smul]
+    set a := ‖f ((↑(-(↑n : ℤ) * (2 : ℤ) ^ n + ↑k) : ℝ) / (2 : ℝ) ^ n)‖
+    set b := ‖pv k‖
+    have ha : a ≤ C := hf _
+    have hab : 0 ≤ a := norm_nonneg _
+    have hb : 0 ≤ b := norm_nonneg _
+    -- Need: a * b * (a * b) ≤ C * C * (b * b)
+    -- = (a * a) * (b * b) ≤ (C * C) * (b * b)
+    have : a * b * (a * b) = a * a * (b * b) := by ring
+    rw [this]
+    exact mul_le_mul (mul_le_mul ha ha hab hC) le_rfl (mul_self_nonneg _) (mul_self_nonneg _)
+  -- Step 2: ∑ ‖w_k‖² ≤ C² * ∑ ‖pv_k‖²
+  have hsum : Finset.sum S (fun i => ‖w i‖ * ‖w i‖) ≤
+      C * C * Finset.sum S (fun i => ‖pv i‖ * ‖pv i‖) := by
+    calc Finset.sum S (fun i => ‖w i‖ * ‖w i‖)
+        ≤ Finset.sum S (fun i => C * C * (‖pv i‖ * ‖pv i‖)) :=
+          Finset.sum_le_sum (fun k _ => hbound k)
+      _ = C * C * Finset.sum S (fun i => ‖pv i‖ * ‖pv i‖) := by
+          rw [← Finset.mul_sum]
+  -- Step 3: ∑ ‖pv_k‖² ≤ ‖x‖² (Bessel inequality)
+  -- Need to connect pv to the projection format in sum_norm_sq_proj_le
+  have hbessel : Finset.sum S (fun i => ‖pv i‖ * ‖pv i‖) ≤ ‖x‖ * ‖x‖ := by
+    have := sum_norm_sq_proj_le E n x
+    convert this using 1
+    congr 1; ext k; simp only [pv]
+    rw [ico_interval_eq]
+  linarith [mul_le_mul_of_nonneg_left hbessel (mul_self_nonneg (a := C))]
 
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
@@ -187,19 +346,46 @@ theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     Finset.sum (Finset.range (2 * m * 2^m))
       (fun k => let ik := (-(m : ℤ) * 2^m + k : ℤ)
                 let int := Ico ((ik : ℝ) / 2^m) ((ik + 1 : ℝ) / 2^m)
-                ‖(E.proj int).toClm x‖^2) := by sorry
+                ‖(E.proj int).toClm x‖^2) := by
+  sorry
+  -- SORRY STATUS: Requires dyadic partition refinement argument
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Each level-n interval [ik/2^n, (ik+1)/2^n) decomposes into 2^(m-n) level-m
+  --   sub-intervals. By proj_inter (multiplicativity), the level-n projection restricted to
+  --   a sub-interval gives the sub-interval projection. By orthogonality,
+  --   ‖E(I_big) x‖² = ∑ ‖E(I_sub) x‖². The level-m partition covers [-m,m] ⊇ [-n,n],
+  --   adding non-negative terms. Key Mathlib: Finset.sum_le_sum_of_subset + Finset.sum_congr.
+  -- DEPENDENCIES: ico_dyadic_disjoint (done), inner_proj_disjoint (done)
 
 theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hf : ∀ t, ‖f t‖ ≤ C) (n m : ℕ) (hnm : n ≤ m) (x : H) :
     ‖(stepApprox E f m) x - (stepApprox E f n) x‖^2 ≤
     4 * C^2 * (‖(E.proj (Ico (-(m : ℝ)) m)).toClm x‖^2 -
-              ‖(E.proj (Ico (-(n : ℝ)) n)).toClm x‖^2) := by sorry
+              ‖(E.proj (Ico (-(n : ℝ)) n)).toClm x‖^2) := by
+  sorry
+  -- SORRY STATUS: Bound on difference of step approximations
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Write difference as sum over (level-m intervals in [-m,m] \ [-n,n])
+  --   plus (level-m refinement terms minus level-n coarse terms in [-n,n]).
+  --   The latter vanish by partition refinement. The former are bounded by
+  --   C² * sum of projection norms on the annular region, which equals
+  --   ‖E([-m,m])x‖² - ‖E([-n,n])x‖² by orthogonality. Factor of 4 from
+  --   |f(t_m) - f(t_n)| ≤ 2C.
+  -- DEPENDENCIES: sum_norm_sq_proj_mono (needed), ico_dyadic_disjoint (done)
 
 theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hf : ∀ t, ‖f t‖ ≤ C) (x : H) :
-    CauchySeq (fun n => (stepApprox E f n) x) := by sorry
+    CauchySeq (fun n => (stepApprox E f n) x) := by
+  sorry
+  -- SORRY STATUS: Step approximations form a Cauchy sequence
+  -- DIFFICULTY: Medium (once norm_sq_stepApprox_diff_le is done)
+  -- STRATEGY: Use norm_sq_stepApprox_diff_le to bound ‖s_m x - s_n x‖² → 0.
+  --   The RHS telescopes: ‖E([-m,m])x‖² - ‖E([-n,n])x‖² → 0 because
+  --   ‖E([-n,n])x‖² is monotone increasing and bounded by ‖x‖² (Bessel),
+  --   hence convergent, so Cauchy. Apply Metric.cauchySeq_iff.mpr.
+  -- DEPENDENCIES: norm_sq_stepApprox_diff_le (needed)
 
 private def pvmIntegralMap (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
