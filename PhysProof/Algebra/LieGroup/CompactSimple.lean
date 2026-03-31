@@ -1670,11 +1670,18 @@ private lemma so3_trace_conj (R g : SpecialOrthogonalGroup 3) :
 /-- The trace of a Givens rotation G₁₂(θ) is 1 + 2cos(θ). -/
 private lemma so3_trace_givens12 (θ : ℝ) :
     Matrix.trace (givensRotation12 θ).val = 1 + 2 * Real.cos θ := by
-  sorry
-  -- SORRY STATUS: Trace of Givens rotation
-  -- DIFFICULTY: Medium (~15 lines)
-  -- STRATEGY: Unfold givensRotation12/givensRotationSO/givensRotation,
-  --   compute trace as sum of diagonal entries, simplify with split_ifs.
+  -- Unfold to the raw Givens rotation matrix
+  show Matrix.trace (givensRotation (0 : Fin 3) (1 : Fin 3) θ) = 1 + 2 * Real.cos θ
+  -- Trace = ∑ i : Fin 3, M i i
+  simp only [Matrix.trace, Matrix.diag_apply, Fin.sum_univ_three]
+  -- Compute each diagonal entry directly
+  have h0 : givensRotation (0 : Fin 3) (1 : Fin 3) θ 0 0 = Real.cos θ := by
+    simp [givensRotation]
+  have h1 : givensRotation (0 : Fin 3) (1 : Fin 3) θ 1 1 = Real.cos θ := by
+    simp [givensRotation]
+  have h2 : givensRotation (0 : Fin 3) (1 : Fin 3) θ 2 2 = 1 := by
+    simp [givensRotation]
+  rw [h0, h1, h2]; ring
 
 /-- The product of two π-rotations around axes at angle α apart gives a rotation
     with trace 4cos²(α) - 1. Since α can be any value, this covers trace ∈ [-1, 3].
