@@ -3159,6 +3159,147 @@ function renderDetail() {
     }
   }
 
+  // -- Pantograph intelligence sections --
+  var allSorrysPI = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
+  var nodePathPI = n.file ? n.file.replace(/\.lean$/, '') : '';
+  var nodeSorrysPI = nodePathPI ? allSorrysPI.filter(function(s) {
+    if (!s.file) return false;
+    return s.file.replace(/\.lean$/, '').indexOf(nodePathPI) >= 0;
+  }) : [];
+
+  // Proof Replay (proved sorrys with tactic traces)
+  var piReplays = nodeSorrysPI.filter(function(s) {
+    return s.status === 'done' && s.proof_trace && s.proof_trace.proof_tactics && s.proof_trace.proof_tactics.length > 0;
+  });
+  if (piReplays.length > 0) {
+    html += '<div class="detail-section"><div class="detail-section-title">Proof replay</div>';
+    piReplays.forEach(function(s) {
+      html += '<div style="margin-bottom:6px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span>';
+      if (s.proof_trace.elapsed) html += '<span style="font-size:8px;color:var(--text3);margin-left:6px">' + esc(String(s.proof_trace.elapsed)) + 's</span>';
+      html += '</div>';
+      var tacs = s.proof_trace.proof_tactics;
+      var srcs = s.proof_trace.proof_sources || [];
+      var shown = tacs.length > 12 ? tacs.slice(0, 12) : tacs;
+      shown.forEach(function(t, i) {
+        var tStr = typeof t === 'string' ? t : String(t);
+        var src = srcs[i] || '';
+        html += '<div style="display:flex;align-items:baseline;gap:6px;padding:1px 0;font-size:9px">';
+        html += '<span style="color:var(--text3);min-width:16px">' + (i + 1) + '.</span>';
+        html += '<code style="color:var(--cyan);font-size:9px">' + esc(tStr) + '</code>';
+        if (src) html += '<span style="font-size:7px;color:var(--text3);background:var(--bg2);padding:0 3px;border-radius:2px">' + esc(src) + '</span>';
+        html += '</div>';
+      });
+      if (tacs.length > 12) html += '<div style="font-size:8px;color:var(--text3);padding-left:20px">+' + (tacs.length - 12) + ' more</div>';
+    });
+    html += '</div>';
+  }
+
+  // Attempt History (cards with full strategy text)
+  var piAttempts = nodeSorrysPI.filter(function(s) {
+    return (s.attempt_history && s.attempt_history.length > 0) || (s.strategy_evolution && s.strategy_evolution.length > 0);
+  });
+  if (piAttempts.length > 0) {
+    html += '<div class="detail-section"><div class="detail-section-title">Attempt history</div>';
+    piAttempts.forEach(function(s) {
+      var entries = (s.attempt_history || []).concat(s.strategy_evolution || []);
+      if (entries.length === 0) return;
+      var seenK = {};
+      entries = entries.filter(function(a) {
+        var k = (a.session || '') + '|' + (a.strategy || a.approach || '');
+        if (seenK[k]) return false;
+        seenK[k] = true;
+        return true;
+      });
+      entries.sort(function(a, b) { return (a.session || 0) - (b.session || 0); });
+      html += '<div style="margin-bottom:6px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span>';
+      html += '<span style="font-size:8px;color:var(--text3);margin-left:6px">' + entries.length + ' attempt' + (entries.length !== 1 ? 's' : '') + '</span>';
+      if (s.checkpoint) html += '<span style="font-size:8px;color:var(--amber);margin-left:4px">\uD83D\uDCBE</span>';
+      html += '</div>';
+      entries.forEach(function(a) {
+        var res = (a.result || '').toLowerCase();
+        var bClr = res === 'success' ? 'var(--green)' : (res === 'fail' || res === 'failure') ? 'var(--red)' : 'var(--amber)';
+        var ico = res === 'success' ? '\u2713' : (res === 'fail' || res === 'failure') ? '\u2717' : '\u25D0';
+        html += '<div style="border-left:3px solid ' + bClr + ';padding:4px 8px;margin-bottom:3px;border-radius:0 3px 3px 0;background:color-mix(in srgb,var(--bg2) 60%,transparent)">';
+        html += '<div style="display:flex;align-items:center;gap:6px"><span style="font-size:10px;font-weight:600;color:var(--cyan)">Session ' + esc(String(a.session || '?')) + '</span>';
+        html += '<span style="font-size:9px;font-weight:600;color:' + bClr + '">' + ico + ' ' + esc(a.result || 'partial') + '</span></div>';
+        if (a.strategy || a.approach) html += '<div style="font-size:9px;color:var(--text2);margin-top:2px;line-height:1.4">' + esc(a.strategy || a.approach) + '</div>';
+        if (a.reason) html += '<div style="font-size:9px;color:var(--red);margin-top:1px;font-style:italic;opacity:0.85">' + esc(a.reason) + '</div>';
+        html += '</div>';
+      });
+    });
+    html += '</div>';
+  }
+
+  // Critical Path (trace blocks[] to milestones)
+  if (blocksNodes.length > 0) {
+    var cpV = {}; cpV[n.id] = true;
+    var cpC = [];
+    var cpT = function(sid, ch) {
+      var sn = NODE_MAP[sid];
+      if (!sn) return;
+      var nb = sn.blocks || [];
+      if (nb.length === 0) { if (ch.length > 0) cpC.push(ch.slice()); return; }
+      nb.forEach(function(bid) {
+        if (cpV[bid]) { ch.push(bid); cpC.push(ch.slice()); ch.pop(); return; }
+        cpV[bid] = true; ch.push(bid);
+        if (ch.length >= 8) cpC.push(ch.slice()); else cpT(bid, ch);
+        ch.pop();
+      });
+    };
+    cpT(n.id, []);
+    if (cpC.length > 0) {
+      cpC.sort(function(a, b) { return b.length - a.length; });
+      var bc = cpC[0];
+      var cpMs = ['ym_mass_gap', 'digital_physics', 'grand_unification', 'pregeometry_target'];
+      var cpHit = bc.some(function(id) { return cpMs.indexOf(id) >= 0; });
+      html += '<div class="detail-section"><div class="detail-section-title">Critical path' + (cpHit ? ' \u2B50' : '') + ' <span style="font-size:8px;color:var(--text3)">' + bc.length + ' hop' + (bc.length !== 1 ? 's' : '') + '</span></div>';
+      html += '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:9px">';
+      html += '<span style="color:var(--cyan);font-weight:600">' + esc(n.label) + '</span>';
+      bc.forEach(function(bid) {
+        html += '<span style="color:var(--text3)">\u2192</span>';
+        var bn = NODE_MAP[bid];
+        var isM = cpMs.indexOf(bid) >= 0;
+        html += '<a href="#" class="dep-nav-link" data-node-id="' + esc(bid) + '" style="color:' + (isM ? 'var(--coral)' : 'var(--text2)') + ';text-decoration:none;font-weight:' + (isM ? '700' : '400') + '">' + esc(bn ? bn.label : bid) + '</a>';
+      });
+      html += '</div></div>';
+    }
+  }
+
+  // Dead-end Summary
+  var piDeadEnds = nodeSorrysPI.filter(function(s) {
+    return s.status !== 'done' && (s.attempt_history && s.attempt_history.some(function(a) { var r = (a.result || '').toLowerCase(); return r === 'fail' || r === 'failure'; }));
+  });
+  if (piDeadEnds.length > 0) {
+    html += '<div class="detail-section"><div class="detail-section-title">Dead ends</div>';
+    piDeadEnds.forEach(function(s) {
+      html += '<div style="margin-bottom:4px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span></div>';
+      var fails = (s.attempt_history || []).filter(function(a) { var r = (a.result || '').toLowerCase(); return r === 'fail' || r === 'failure'; });
+      fails.slice(-5).forEach(function(f) {
+        var desc = f.strategy || f.reason || 'failed attempt';
+        if (desc.length > 100) desc = desc.substring(0, 100) + '\u2026';
+        html += '<div style="font-size:9px;color:var(--text3);padding:1px 0"><span style="color:var(--red)">\u2717</span> S' + (f.session || '?') + ': ' + esc(desc) + '</div>';
+      });
+    });
+    html += '</div>';
+  }
+
+  // Difficulty Gauge
+  var piGauge = nodeSorrysPI.filter(function(s) { return s.difficulty && s.measured_difficulty; });
+  if (piGauge.length > 0) {
+    var piDR = { trivial: 1, easy: 2, medium: 3, hard: 4, 'very-hard': 5, very_hard: 5, research: 6 };
+    html += '<div class="detail-section"><div class="detail-section-title">Difficulty calibration</div>';
+    piGauge.forEach(function(s) {
+      var rr = piDR[(s.difficulty || '').toLowerCase()] || 0;
+      var mr = piDR[(s.measured_difficulty || '').toLowerCase()] || 0;
+      var vt = rr === mr ? 'accurate' : rr > mr ? 'over-est' : 'under-est';
+      var vc = rr === mr ? 'var(--green)' : rr > mr ? 'var(--amber)' : 'var(--red)';
+      html += '<div style="font-size:9px;padding:2px 0"><span style="color:var(--text)">' + esc(s.name) + '</span> ';
+      html += '<span style="color:var(--text3)">' + esc(s.difficulty) + ' \u2192 ' + esc(s.measured_difficulty) + '</span> ';
+      html += '<span style="color:' + vc + ';font-weight:600">' + vt + '</span></div>';
+    });
+    html += '</div>';
+  }
+
   // 6. Combined prose: narrative + description + documentation in one block
   var narrative = null;
   if (narrativeData && narrativeData.files && n.file) {
