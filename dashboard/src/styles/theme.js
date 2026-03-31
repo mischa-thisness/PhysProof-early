@@ -57,7 +57,7 @@ export const THEME_CSS = `
   --phase-6: light-dark(#cc4488, #FF5599);   /* hot pink — pregeometry */
   --phase-7: light-dark(#11998B, #22BBBB);   /* teal — computable physics */
   --phase-8: light-dark(#DAA520, #FFD700);   /* gold — grand unified proof */
-  --phase-9: light-dark(#222222, #FFFFFF);   /* white/black — simulation (PHASE X) */
+  --phase-9: light-dark(#000000, #ffffff);   /* inverted — simulation (PHASE X) */
 
   /* Graph node fills */
   --node-fill: light-dark(#ffffff, #191919);
@@ -67,7 +67,7 @@ export const THEME_CSS = `
   --node-fill-audit: light-dark(#fef9ee, #15120d);
   --node-fill-planned: light-dark(#f0f0f8, #131318);
   --node-fill-gut: light-dark(#fdf6e3, #1a1608);
-  --node-fill-simulation: light-dark(#111111, #000000);
+  --node-fill-simulation: light-dark(#ffffff, #000000);
 
   /* Per-phase proven fills (mostly phase color, dimmed) */
   --node-fill-proven-0: light-dark(#d8dadc, #3a3a3a);   /* grey */
@@ -79,7 +79,7 @@ export const THEME_CSS = `
   --node-fill-proven-6: light-dark(#e8ccdb, #6b1844);   /* pink */
   --node-fill-proven-7: light-dark(#c0e0dc, #0a4e48);   /* teal */
   --node-fill-proven-8: light-dark(#f5ebc8, #b8930a);    /* gold — grand unified proof */
-  --node-fill-proven-9: light-dark(#111111, #000000);    /* simulation */
+  --node-fill-proven-9: light-dark(#f0f0f0, #0a0a0a);    /* simulation */
 
   /* Graph node strokes (darken for light bg contrast) */
   --node-stroke-default: light-dark(#adb5bd, #4a4a4a);
@@ -88,11 +88,11 @@ export const THEME_CSS = `
   --node-stroke-audit: light-dark(#b86406, #D97706);
   --node-stroke-planned: light-dark(#adb5bd, #3a3a50);
   --node-stroke-critical: light-dark(#a28de8, #a28de8);
-  --node-stroke-simulation: light-dark(#333333, #000000);
+  --node-stroke-simulation: light-dark(#cccccc, #333333);
 
   /* Phase X text colors (medium grey readable on both white and black backgrounds) */
-  --simulation-text: light-dark(#333333, #cccccc);
-  --simulation-text-muted: light-dark(#555555, #999999);
+  --simulation-text: light-dark(#555555, #aaaaaa);
+  --simulation-text-muted: light-dark(#777777, #888888);
 
   /* Edges and decorations */
   --edge-default: light-dark(#ccc, #333);

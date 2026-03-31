@@ -186,6 +186,9 @@ PUSH_SCRIPT=$(mktemp /tmp/physproof-push-XXXXXX.py)
 CLEANUP_FILES="$CLEANUP_FILES $PUSH_SCRIPT"
 cat > "$PUSH_SCRIPT" << 'PUSH_PY'
 import json, glob, re, os, subprocess, sys
+# This script runs from project root; scripts/ is where journal_utils lives
+sys.path.insert(0, os.path.join(os.getcwd(), 'scripts'))
+from journal_utils import extract_proved_count, extract_goal
 
 files = sorted(glob.glob('JOURNAL/session-*.md'))
 if not files:
@@ -207,35 +210,8 @@ for path in files:
     sid = m.group(1)
     with open(path) as f:
         content = f.read()
-    goal = ''
-    gm = re.search(r'^## Goal\s*\n(.+)', content, re.MULTILINE)
-    if gm:
-        goal = gm.group(1).strip()[:200]
-    # Count sorrys proved from multiple formats:
-    #   - '**done**' or '→ done' (old format)
-    #   - 'N sorrys eliminated' or 'N sorry eliminated'
-    #   - 'N sorrys → 0' or 'N sorry tokens eliminated'
-    #   - Individual proof lines with 'proved' or '✓'
-    proved = 0
-    status_section = re.search(r'## Sorry status changes?\s*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
-    if status_section:
-        text = status_section.group(1)
-        proved += len(re.findall(r'(?:\*\*done\*\*|→\s*done\b)', text))
-        for m2 in re.findall(r'(\d+)\s+sorry(?:s)?\s+eliminated', text):
-            proved += int(m2)
-        for m2 in re.findall(r'(\d+)\s+sorry(?:s)?\s*(?:→|->)\s*0', text):
-            proved += int(m2)
-    # Also check "What I proved" section for individual proof counts
-    proved_section = re.search(r'## What I proved\s*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
-    if proved_section:
-        text = proved_section.group(1)
-        for m2 in re.findall(r'(\d+)\s+sorry(?:s)?\s+(?:eliminated|proved|resolved)', text):
-            proved += int(m2)
-        # Count individual "- \x60theorem_name\x60" proof lines
-        proved += len(re.findall(r'^\s*-\s+\*\*?\x60[^\x60]+\x60', text, re.MULTILINE))
-    # Deduplicate: if both sections count the same proofs, use max
-    if proved == 0 and 'proved' in content.lower():
-        proved = 1  # At least 1 if the word 'proved' appears
+    goal = extract_goal(content)
+    proved = extract_proved_count(content)
     # Check for companion SVG
     svg_path = path.replace('.md', '.svg')
     svg_content = ''
@@ -296,3 +272,59 @@ else:
     print(f'  ⚠ Pushed {total_pushed}/{total_pushed+total_failed} journals ({total_failed} failed)')
 PUSH_PY
 python3 "$PUSH_SCRIPT" || echo "  Session journal push failed"
+
+# Push Hypothesis annotations if inbox exists
+if [ -f ".hypothesis-inbox.json" ]; then
+    echo "-> Pushing Hypothesis annotations..."
+    ANN_PAYLOAD_FILE=$(mktemp /tmp/physproof-annotations-XXXXXX.json)
+    export ANN_PAYLOAD_FILE
+    CLEANUP_FILES="$CLEANUP_FILES $ANN_PAYLOAD_FILE"
+
+    python3 -c "
+import json, os, hashlib
+
+inbox_path = '.hypothesis-inbox.json'
+with open(inbox_path) as f:
+    raw = json.load(f)
+
+annotations = []
+for ann in raw:
+    doc = ann.get('document', {})
+    titles = doc.get('title', [])
+    # Extract quote from selectors
+    quote = ''
+    for target in ann.get('target', []):
+        for sel in target.get('selector', []):
+            if sel.get('type') == 'TextQuoteSelector':
+                quote = sel.get('exact', '')
+                break
+    annotations.append({
+        'id': ann.get('id', hashlib.md5(ann.get('uri', '').encode()).hexdigest()[:12]),
+        'uri': ann.get('uri', ''),
+        'doc_title': titles[0] if titles else '',
+        'quote': quote,
+        'comment': ann.get('text', '').strip(),
+        'created': ann.get('created', '')[:10],
+        'tags': [t for t in ann.get('tags', []) if t not in ('phys', 'phys-ingested')],
+        'source_context': ann.get('source_context', {}),
+        'relevance': ann.get('relevance', None),
+        'session_id': '',
+    })
+
+with open(os.environ['ANN_PAYLOAD_FILE'], 'w') as f:
+    json.dump({'annotations': annotations}, f)
+" 2>/dev/null
+
+    if [ -s "$ANN_PAYLOAD_FILE" ]; then
+        ANN_RESPONSE=$(curl -s -w "\n%{http_code}" $RESOLVE_OPT -X POST "${DASH_URL}/api/annotations" \
+            -H "Content-Type: application/json" \
+            -H "X-Sync-Key: ${SYNC_KEY}" \
+            -d "@${ANN_PAYLOAD_FILE}" 2>/dev/null || echo -e "\n000")
+        ANN_CODE=$(echo "$ANN_RESPONSE" | tail -1)
+        if [ "$ANN_CODE" = "200" ]; then
+            echo "  ✅ Annotations synced"
+        else
+            echo "  ⚠ Annotation sync failed (HTTP $ANN_CODE)"
+        fi
+    fi
+fi

@@ -47,7 +47,7 @@ def extract_section(text: str, heading: str) -> str:
     # Match the heading, capture everything until the next ## heading or EOF
     pattern = re.compile(
         r'^##\s+' + re.escape(heading) + r'\b[^\n]*\n(.*?)(?=^##\s|\Z)',
-        re.MULTILINE | re.DOTALL
+        re.MULTILINE | re.DOTALL | re.IGNORECASE
     )
     m = pattern.search(text)
     return m.group(1).strip() if m else ''
@@ -274,7 +274,12 @@ def build_sorry_index(db: dict) -> dict[str, int]:
 
 
 def find_sorry_idx(index: dict[str, int], name: str) -> int | None:
-    """Find a sorry entry by name, trying exact match then cleaned variants."""
+    """Find a sorry entry by name, trying exact match then cleaned variants.
+
+    Does NOT fall back to short-name matching (e.g., matching 'bar' against
+    'Foo.bar') because that creates false positives when different modules
+    have identically-named declarations.
+    """
     # Exact match
     if name in index:
         return index[name]
@@ -289,10 +294,12 @@ def find_sorry_idx(index: dict[str, int], name: str) -> int | None:
     if dotted in index:
         return index[dotted]
 
-    # Try last component only (e.g., "expMap" matching "SpecialUnitaryGroup.expMap")
-    for key, idx in index.items():
-        if key.endswith('.' + name) or key.endswith(' ' + name):
-            return idx
+    # Try fully-qualified suffix match only if name contains a dot
+    # (i.e., it looks like a qualified name itself)
+    if '.' in name:
+        for key, idx in index.items():
+            if key.endswith('.' + name) or key.endswith(' ' + name):
+                return idx
 
     return None
 

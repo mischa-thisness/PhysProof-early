@@ -25,10 +25,14 @@ Every visual element is a METAPHOR for something real:
 """
 
 import sys
+import os
 import re
 import math
 import hashlib
 from pathlib import Path
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__))))
+from journal_utils import extract_proved_names, extract_section
 
 
 def extract_session_info(journal_path: str) -> dict:
@@ -77,63 +81,8 @@ def extract_session_info(journal_path: str) -> dict:
         if m:
             info['agent_count'] = int(m.group(1))
 
-    # ---- Proved theorem names ----
-    proved = set()
-
-    # Pattern 1: `theorem_name` ... **done** / **PROVED** / **DEFINED**
-    for m in re.finditer(r'`(\w+)`.*?\*\*(?:done|PROVED|DEFINED|proved)\*\*', text):
-        proved.add(m.group(1))
-
-    # Pattern 2: in "Sorry status changes" section — `name`: ... -> **done**
-    sorry_section = re.search(r'## Sorry status changes(.*?)(?:\n## |\Z)', text, re.S)
-    if sorry_section:
-        for m in re.finditer(r'`(\w+)`.*?(?:\*\*done\*\*|\*\*PROVED\*\*)', sorry_section.group(1)):
-            proved.add(m.group(1))
-
-    # Pattern 3: lines starting with - `name` — **PROVED** in "What we proved"
-    proved_section = re.search(r'## What we proved(.*?)(?:\n## |\Z)', text, re.S)
-    if proved_section:
-        for m in re.finditer(r'`(\w+)`\s*(?:.*?\*\*(?:PROVED|DEFINED|proved|done)\*\*|—.*?(?:sorry.free|PROVED))', proved_section.group(1)):
-            proved.add(m.group(1))
-        # Pattern 4: "N leaf sorrys" -> done
-        for m in re.finditer(r'`(\w+)`\s+\d+\s+leaf\s+sorry', proved_section.group(1)):
-            proved.add(m.group(1))
-
-    # Pattern 5: In "What we proved", under "### File (N proved)" headers,
-    # bullet lines with backtick names are proved UNLESS they say "sorry" or "blocked"
-    if proved_section:
-        psec = proved_section.group(1)
-        for block_m in re.finditer(r'###[^\n]*proved[^\n]*\n((?:(?!###|##)[^\n]*\n)*)', psec, re.I):
-            block = block_m.group(1)
-            for line_m in re.finditer(r'^\s*-\s+`(\w+)`', block, re.M):
-                name = line_m.group(1)
-                line_start = line_m.start()
-                line_end = block.find('\n', line_start)
-                if line_end == -1:
-                    line_end = len(block)
-                full_line = block[line_start:line_end]
-                if re.search(r"sorry'd|sorry|placeholder|blocked|stuck|remains sorry|upgraded.*sorry", full_line, re.I):
-                    continue
-                proved.add(name)
-
-    # Pattern 6: backtick names after a bullet that end with "PROVED" or "sorry-free"
-    for m in re.finditer(r'^\s*-\s+`(\w+)`.*?(?:PROVED|sorry.free|done)', text, re.M | re.I):
-        proved.add(m.group(1))
-
-    # Pattern 7: comma-separated backtick names on a single line
-    if proved_section:
-        psec = proved_section.group(1)
-        for block_m in re.finditer(r'###[^\n]*proved[^\n]*\n((?:(?!###|##)[^\n]*\n)*)', psec, re.I):
-            block = block_m.group(1)
-            for line in block.split('\n'):
-                if not line.strip().startswith('-'):
-                    continue
-                if re.search(r"sorry|placeholder|blocked|stuck", line, re.I):
-                    continue
-                names_on_line = re.findall(r'`(\w+)`', line)
-                for name in names_on_line:
-                    proved.add(name)
-
+    # ---- Proved theorem names (canonical extractor from journal_utils) ----
+    proved = set(extract_proved_names(text))
     info['proved_names'] = sorted(proved)
     info['proved_count'] = len(proved)
 

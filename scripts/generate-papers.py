@@ -320,6 +320,7 @@ def call_claude_cli(user_prompt):
 def main():
     dry_run = "--dry-run" in sys.argv
     force = "--force" in sys.argv
+    new_only = "--new-only" in sys.argv
     single_file = None
     if "--file" in sys.argv:
         idx = sys.argv.index("--file")
@@ -383,12 +384,15 @@ def main():
 
         # Check cache
         cached = existing_papers.get("files", {}).get(file_path, {})
-        if not force and cached.get("input_hash") == input_hash and cached.get("paper"):
-            print(f"  [{idx}/{n_nodes}] {label}... [cached]")
-            result_files[file_path] = cached
-            stats["cached"] += 1
-            stats["total_tokens"] += cached.get("tokens_used", 0)
-            continue
+        if not force and cached.get("paper"):
+            # --new-only: skip any file that already has a paper (even if stale)
+            # default: skip only if input_hash matches (regenerate stale papers)
+            if new_only or cached.get("input_hash") == input_hash:
+                print(f"  [{idx}/{n_nodes}] {label}... [cached]")
+                result_files[file_path] = cached
+                stats["cached"] += 1
+                stats["total_tokens"] += cached.get("tokens_used", 0)
+                continue
 
         if dry_run:
             print(f"  [{idx}/{n_nodes}] {label}... [would generate]")

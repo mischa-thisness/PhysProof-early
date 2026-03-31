@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-29T13:28:55.561729",
+  "generated": "2026-03-31T12:25:22.544923",
   "stats": {
-    "total": 149,
-    "total_sorry_tokens": 215,
-    "done": 428,
+    "total": 156,
+    "total_sorry_tokens": 225,
+    "done": 424,
     "vacuous": 0,
-    "ready": 149,
+    "ready": 156,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -17,10 +17,10 @@
         "done_tokens": 29
       },
       "1": {
-        "open": 39,
-        "done": 93,
-        "open_tokens": 46,
-        "done_tokens": 93
+        "open": 46,
+        "done": 89,
+        "open_tokens": 56,
+        "done_tokens": 89
       },
       "2": {
         "open": 15,
@@ -289,7 +289,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T11:03:24.072992",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -324,7 +324,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T11:03:24.073003",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -523,7 +523,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T11:03:24.073019",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -562,7 +562,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T11:03:24.073023",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -601,7 +601,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T11:03:24.073027",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -640,7 +640,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T11:03:24.073030",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -710,7 +710,7 @@
         "ym_mass_gap"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-17T00:00:00",
+      "last_attempt": "2026-03-31T11:03:24.073038",
       "last_attempt_notes": "[session 51] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
@@ -745,7 +745,7 @@
         "ym_mass_gap"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-17T00:00:00",
+      "last_attempt": "2026-03-31T11:03:24.073042",
       "last_attempt_notes": "[session 51] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4447,7 +4447,7 @@
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox",
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "sorry_count": 1,
       "description": "",
       "strategy": "For m > n, stepApprox m x - stepApprox n x involves projections",
@@ -4761,7 +4761,7 @@
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "sorry_count": 1,
       "description": "",
       "strategy": "For step integrals, this follows from self-adjointness of projections:",
@@ -5209,15 +5209,123 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1257,
+      "line": 776,
+      "name": "theorem stepApprox_eq_of_proj_Ico_eq",
+      "kind": "theorem",
+      "decl_name": "stepApprox_eq_of_proj_Ico_eq",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "If two PVMs have the same projections on all integer-aligned intervals Ico(k, k+1), their step approximations at every level n agree.  The step approximation `stepApprox E f n` sums over dyadic interv",
+      "strategy": "stepApprox now uses dyadic intervals Ico(ik/2^n, (ik+1)/2^n).",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1147,
+      "name": "theorem stepApprox_product_eq_h",
+      "kind": "theorem",
+      "decl_name": "stepApprox_product_eq_h",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "For N \u2264 n, the step approximations of (rz * tfc id\u2102 n) and h = 1 + z*rz agree: stepApprox(rz * tfc id\u2102 n, N) = stepApprox(h, N)  The key algebraic fact: at any sample point t with |t| \u2264 n, (rz * tfc i",
+      "strategy": "stepApprox now uses dyadic sample points t_j = ik/2^N where",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1169,
+      "name": "theorem stepApprox_succ",
+      "kind": "theorem",
+      "decl_name": "stepApprox_succ",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "stepApprox at level K+1 equals stepApprox at level K plus boundary terms.  With dyadic stepApprox, the level-(K+1) sum covers [-K-1, K+1) with width 1/2^(K+1), while level-K covers [-K, K) with width ",
+      "strategy": "With dyadic partitions, stepApprox(K+1) covers [-K-1, K+1) at width 1/2^(K+1)",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1211,
       "name": "theorem ib_resolvent_left_inverse",
       "kind": "theorem",
       "decl_name": "ib_resolvent_left_inverse",
-      "status": "done",
+      "status": "open",
       "difficulty": "hard",
-      "sorry_count": 0,
+      "sorry_count": 1,
       "description": "",
-      "strategy": "",
+      "strategy": "S now uses dyadic partial sums (Finset.range (2*N*2^N)).",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -5245,7 +5353,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1608,
+      "line": 1502,
       "name": "theorem resolvent_integralBounded_agree",
       "kind": "theorem",
       "decl_name": "resolvent_integralBounded_agree",
@@ -5281,7 +5389,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1682,
+      "line": 1576,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -5317,7 +5425,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1885,
+      "line": 1779,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -5353,7 +5461,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1922,
+      "line": 1816,
       "name": "theorem scalarMeasure_diag_eq_of_represents",
       "kind": "theorem",
       "decl_name": "scalarMeasure_diag_eq_of_represents",
@@ -5389,7 +5497,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1966,
+      "line": 1860,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
@@ -5425,27 +5533,28 @@
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "line": 1993,
-      "name": "theorem spectral_theorem",
+      "name": "theorem stepApprox_prodInd_eventually_eq",
       "kind": "theorem",
-      "decl_name": "spectral_theorem",
-      "status": "done",
-      "difficulty": "very-hard",
-      "sorry_count": 0,
-      "description": "",
-      "strategy": " Bounded transform approach:",
-      "reference": "[Schm\u00fcdgen, Unbounded Self-adjoint Operators on Hilbert Space, Theorem 5.9](https://scholar.google.com/scholar?q=Schm%C3%BCdgen%2C%20Unbounded%20Self-adjoint%20Operators%20on%20Hilbert%20Space%2C%20Theorem%205.9)",
+      "decl_name": "stepApprox_prodInd_eventually_eq",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "For each step approximation level k, the step approximations of prodInd and 1 agree for sufficiently large n (at the 2k\u00b72^k dyadic sample points in [-k,k)).",
+      "strategy": "stepApprox now samples at dyadic points t_j = ik/2^k for",
+      "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
         "spectral_measure"
       ],
       "blocks": [
         "digital_physics",
+        "hilbert_schmidt",
         "mass_gap_def",
         "stones_thm"
       ],
-      "attempts": 2,
-      "last_attempt": "2026-03-21T00:00:00",
-      "last_attempt_notes": "[session 83] [success] (from journal)",
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5455,35 +5564,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 80,
-          "strategy": "(from journal)",
-          "result": "fail",
-          "reason": "",
-          "timestamp": "2026-03-20T00:00:00",
-          "source": "backfill"
-        },
-        {
-          "session": 83,
-          "strategy": "(from journal)",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-21T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2133,
+      "line": 2010,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
-      "status": "done",
+      "status": "open",
       "difficulty": "hard",
-      "sorry_count": 0,
+      "sorry_count": 1,
       "description": "",
       "strategy": "Show tfc f n \u00b7 tfc g n and tfc (f*g) n give the same limit:",
       "reference": "",
@@ -5508,21 +5599,11 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 80,
-          "strategy": "~400 lines",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-20T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2324,
+      "line": 2177,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -5557,7 +5638,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2353,
+      "line": 2206,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -5996,9 +6077,9 @@
       "name": "theorem spectralUnitaryGroup_inner_continuous",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_inner_continuous",
-      "status": "done",
+      "status": "open",
       "difficulty": "hard",
-      "sorry_count": 0,
+      "sorry_count": 4,
       "description": "",
       "strategy": "\u27e8y, U(t)x\u27e9 = \u27e8y, (\u222b e^{i\u03bbt} dE) x\u27e9 = \u222b e^{i\u03bbt} d\u03bc_{y,x}(\u03bb)",
       "reference": "Reed & Simon Vol. I, Thm VII.2 + VIII.8",
@@ -6023,21 +6104,11 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 75,
-          "strategy": "(from journal)",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-20T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 984,
+      "line": 968,
       "name": "theorem spectralUnitaryGroup_strong_continuity",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_strong_continuity",
@@ -6082,7 +6153,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1207,
+      "line": 1191,
       "name": "theorem exp_diff_quot_norm_le",
       "kind": "theorem",
       "decl_name": "exp_diff_quot_norm_le",
@@ -6117,7 +6188,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1236,
+      "line": 1220,
       "name": "theorem spectralGenerator_extends",
       "kind": "theorem",
       "decl_name": "spectralGenerator_extends",
@@ -6152,7 +6223,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1350,
+      "line": 1334,
       "name": "theorem spectralGenerator_restriction",
       "kind": "theorem",
       "decl_name": "spectralGenerator_restriction",
@@ -6187,7 +6258,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1450,
+      "line": 1434,
       "name": "theorem stones_theorem_forward",
       "kind": "theorem",
       "decl_name": "stones_theorem_forward",
@@ -6222,7 +6293,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1477,
+      "line": 1461,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
@@ -6257,7 +6328,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1695,
+      "line": 1679,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
@@ -6302,7 +6373,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1922,
+      "line": 1906,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -22276,7 +22347,7 @@
       "kind": "theorem",
       "decl_name": "finite_lattice_gap_decidable",
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "sorry_count": 1,
       "description": "",
       "strategy": "The finite-volume Hamiltonian H_L is a Hermitian matrix of",
@@ -23677,7 +23748,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 11
+      "sorry_count": 17
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
@@ -23825,7 +23896,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 6
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
@@ -30087,8 +30158,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 450
-  }
+  ]
 }

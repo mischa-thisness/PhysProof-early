@@ -89,8 +89,8 @@ supersession:
 	@python3 scripts/scan-references.py 2>&1 | tail -1 | sed 's/^/  /'
 	@echo "  Generating AI narratives (this takes a few minutes)..."
 	@python3 scripts/generate-narratives.py 2>&1 | tail -3 | sed 's/^/  /'
-	@echo "  Generating mathematical papers (this takes a while)..."
-	@python3 scripts/generate-papers.py 2>&1 | tail -3 | sed 's/^/  /'
+	@echo "  Generating mathematical papers (new files only)..."
+	@python3 scripts/generate-papers.py --new-only 2>&1 | tail -3 | sed 's/^/  /'
 	@echo "  Exporting papers to Papers/..."
 	@python3 scripts/export-papers-html.py --clean 2>&1 | sed 's/^/  /'
 	@echo "  Computing universe metrics..."

@@ -82,8 +82,9 @@ HIGHLIGHT_TYPES = {
     'difficulty_revision', 'translation', 'dependency',
 }
 
-# All known event types (for filtering garbage lines)
-VALID_EVENT_TYPES = {
+# Known event types — auto-extended from activity.log at parse time.
+# New types are accepted but logged to stderr as a heads-up.
+KNOWN_EVENT_TYPES = {
     'session_start', 'session_end', 'strategy', 'attempt', 'code',
     'error', 'insight', 'proved', 'stuck', 'build', 'milestone',
     'note', 'proof_complete', 'proof_done', 'proof_progress', 'proof_attempt',
@@ -93,6 +94,8 @@ VALID_EVENT_TYPES = {
     'v2:sorry_start', 'v2:session_start', 'v2:tactic_attempt', 'v2:session_narrative',
     'hypothesis',
 }
+# Types to always skip (infra noise, not substantive)
+SKIP_EVENT_TYPES = {'sysmetrics'}
 
 # Display order for highlight event types
 HIGHLIGHT_ORDER = [
@@ -116,8 +119,8 @@ LINE_RE = re.compile(r'^\[(\d{2}:\d{2}:\d{2})\]\s+(\S+)\s*\|\s*(.*?)\s*\|\s*(.*)
 
 def extract_section(content, heading):
     """Extract content under a ## heading, tolerating parenthetical suffixes."""
-    pattern = r'^## ' + re.escape(heading) + r'[^\n]*\n(.+?)(?=\n## |\Z)'
-    m = re.search(pattern, content, re.MULTILINE | re.DOTALL)
+    pattern = r'^##\s+' + re.escape(heading) + r'[^\n]*\n(.+?)(?=\n##\s|\Z)'
+    m = re.search(pattern, content, re.MULTILINE | re.DOTALL | re.IGNORECASE)
     return m.group(1).strip() if m else ''
 
 
@@ -186,9 +189,12 @@ def parse_activity_log(log_path):
                     if current:
                         entries.append(current)
                     ts, etype, target, msg = m.groups()
-                    if etype == 'sysmetrics' or etype not in VALID_EVENT_TYPES:
+                    if etype in SKIP_EVENT_TYPES:
                         current = None
                         continue
+                    if etype not in KNOWN_EVENT_TYPES:
+                        KNOWN_EVENT_TYPES.add(etype)
+                        print(f'  (new event type discovered: {etype})', file=sys.stderr)
                     current = LogEntry(ts, etype, target.strip(), msg.strip())
                 else:
                     # Continuation line

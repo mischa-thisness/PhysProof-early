@@ -110,20 +110,16 @@ def apply_calibrations(calibrations, db, dry_run=True):
     """Apply calibrations to sorry-db, preferring the most recent session."""
     sorrys = db.get('sorrys', [])
 
-    # Build name → sorry index map (by decl_name or name substring)
+    # Build name → sorry index map (by decl_name, exact match only)
     name_map = {}
     for i, s in enumerate(sorrys):
-        # Try decl_name first
         dn = s.get('decl_name', '')
         if dn:
             name_map[dn] = i
-            # Also map the short name (after last dot)
-            short = dn.rsplit('.', 1)[-1] if '.' in dn else dn
-            name_map.setdefault(short, i)
-        # Also map display name parts
-        name_parts = s.get('name', '').split()
-        if len(name_parts) >= 2:
-            name_map.setdefault(name_parts[-1], i)
+            # Also strip kind prefix for matching
+            cleaned = re.sub(r'^(?:theorem|def|instance|lemma|noncomputable def|noncomputable instance)\s+', '', dn)
+            if cleaned and cleaned != dn:
+                name_map.setdefault(cleaned, i)
 
     # Group calibrations by decl_name, keep most recent
     latest = {}

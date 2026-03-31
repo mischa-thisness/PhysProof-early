@@ -208,7 +208,9 @@ Graph shows 88 nodes across 7 phases. Clicking a node shows its sorry details in
 - **Diagnostics tools**: Use `lean-oracle.sh` for rich build feedback on specific modules (e.g. `make check F=Analysis.UnboundedOperator.Basic`).
 - **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration (not raw tokens), propagates `blockedBy` from `@dashboard` YAML into sorry-level `blocks/blocked_by` fields, and derives node status from the dependency graph. `update-sorry.py` allows command-line manipulation (via `make sorry-list`/`sorry-ready`).
 - **Session journals**: `push-dashboard.sh` bulk-POSTs all `JOURNAL/session-*.md` with full markdown. Proved count extracted from `## Sorry status changes` section. Sessions in `.claude/sessions/` are auto-bridged to `JOURNAL/` format.
-- **Hypothesis annotations**: `make session` fetches annotations tagged `phys` from Hypothesis (hypothes.is) via `scripts/fetch-hypothesis.py` and includes them in the session briefing under `## Hypothesis annotations`. After ingestion, annotations are retagged `phys-ingested`. During the session, emit `insight` events prefixed with `[hypothesis]` when an annotation informs your work. Include a `## Hypothesis annotations` section in the session journal documenting which annotations were used and how. Raw annotation data is saved to `.hypothesis-inbox.json` for programmatic access.
+- **Hypothesis annotations**: `make session` fetches annotations tagged `phys` from Hypothesis (hypothes.is) via `scripts/fetch-hypothesis.py --fetch-context --defer-emit`. This fetches the source page/PDF content behind each annotation (not just the highlight and comment) and includes it in the session briefing under `## Hypothesis annotations`. Emission is deferred — after emitting `session_start`, run `./scripts/emit-hypothesis.sh SESSION_ID` to emit annotation events to the live feed in the correct order. After ingestion, annotations are retagged `phys-ingested`. The `## Hypothesis annotations` section in the session journal is **required when annotations exist** — include a structured relevance analysis for each annotation (see TEMPLATE.md). Raw annotation data with source context is saved to `.hypothesis-inbox.json`. Annotations are also synced to the dashboard and viewable at `/learn` under the "Annotations" tab.
+- **Hypothesis relevance analysis**: After ingesting annotations, run `python3 scripts/analyze-annotations.py --prompt` to get a context-rich analysis prompt (includes source context + top proof targets + project areas). Reason about each annotation, then record structured analysis with `python3 scripts/analyze-annotations.py --record --input -` (pipe JSON array with id, relevant_to, impact, explanation, action). The script merges relevance into `.hypothesis-inbox.json` and auto-pushes to the dashboard. Impact values: VALIDATES, REDIRECTS, CONTRADICTS, INFORMS.
+- **Hypothesis annotation sync**: `push-dashboard.sh` syncs annotations from `.hypothesis-inbox.json` to the dashboard KV store. The `/learn` page has an "Annotations" tab showing all ingested annotations with source context and relevance analysis. Use `scripts/push-annotations.sh` for standalone sync.
 
 ### Live Feed Emit Protocol
 
@@ -1149,10 +1151,11 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 8. **Proof patterns discovered** — reusable strategies, name + when to apply + key lemma
 9. **Difficulty calibration** — expected vs actual for each sorry touched
 10. **Files modified** — with line counts
-11. **How this connects to the mass gap** — one paragraph linking today's work to YM
-12. **What was strange or interesting** — one paragraph of what was found to strange or interesting, something that exhbits intelligence 
+11. **Hypothesis annotations** — **REQUIRED when annotations were ingested.** For each annotation: source context, relevance analysis (which sorry/module it touches), strategy impact (VALIDATES/REDIRECTS/CONTRADICTS/INFORMS), and action item. If no annotations, write "No Hypothesis annotations this session."
+12. **How this connects to the mass gap** — one paragraph linking today's work to YM
+13. **What was strange or interesting** — one paragraph of what was found to strange or interesting, something that exhibits intelligence
 
-**When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
+**When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
 <!-- Last updated: 2026-03-29T13:28:55-06:00 -->

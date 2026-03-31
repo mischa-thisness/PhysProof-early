@@ -1,12 +1,12 @@
 {
-  "generated": "2026-03-29T13:28:55.619134",
+  "generated": "2026-03-31T11:03:24.625470",
   "stats": {
-    "sorry_definitions": 30,
-    "total_downstream_poisoned": 54,
+    "sorry_definitions": 27,
+    "total_downstream_poisoned": 51,
     "critical": 3,
     "high": 0,
-    "medium": 15,
-    "low": 12
+    "medium": 13,
+    "low": 11
   },
   "chains": [
     {
@@ -88,19 +88,6 @@
       ]
     },
     {
-      "name": "instCompactSimpleLieGroupSU",
-      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1889,
-      "kind": "instance",
-      "direct_users": 2,
-      "downstream_poisoned": 2,
-      "severity": "medium",
-      "direct_user_names": [
-        "SU2_is_compact_simple",
-        "SU3_is_compact_simple"
-      ]
-    },
-    {
       "name": "spectralPVM",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
       "line": 283,
@@ -123,18 +110,6 @@
       "severity": "medium",
       "direct_user_names": [
         "BosonNParticleSpace.instInnerProductSpace"
-      ]
-    },
-    {
-      "name": "HasDynkinType",
-      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 520,
-      "kind": "def",
-      "direct_users": 1,
-      "downstream_poisoned": 1,
-      "severity": "medium",
-      "direct_user_names": [
-        "compact_simple_classification"
       ]
     },
     {
@@ -256,16 +231,6 @@
       "direct_user_names": [
         "latticeMassGap"
       ]
-    },
-    {
-      "name": "SOSimple",
-      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1958,
-      "kind": "instance",
-      "direct_users": 0,
-      "downstream_poisoned": 0,
-      "severity": "low",
-      "direct_user_names": []
     },
     {
       "name": "fourierTransform",

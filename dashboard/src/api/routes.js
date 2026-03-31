@@ -31,7 +31,7 @@ export async function handleApiRequest(request, env, path, url) {
           state: state || defaultState(),
           sessions: safeSessions.slice(-30),
           sessionCount: safeSessions.length,
-          totalSessionProven: 0,
+          totalSessionProven: safeSessions.reduce((sum, s) => sum + (s.sorrys_proved || 0), 0),
           history: safeHistory.slice(-100),
           events: safeEvents.slice(-1000),
           lastSync,
@@ -474,6 +474,56 @@ ${items}
         const report = await env.PHYSPROOF.get("report:" + id, "json");
         if (!report) return new Response("Not found", { status: 404, headers: apiHeaders });
         return Response.json(report, { headers: { ...corsHeaders, "Cache-Control": "public, max-age=300" } });
+      }
+
+      // === Annotations API (Hypothesis) ===
+
+      if (path === "/api/annotations" && request.method === "POST") {
+        const authErr = checkAuth(request, env);
+        if (authErr) return authErr;
+        const rawBody = await request.text();
+        if (rawBody.length > 2 * 1024 * 1024) {
+          return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
+        }
+        const body = JSON.parse(rawBody);
+        const annotations = body.annotations || [];
+        const existing = await env.PHYSPROOF.get("annotation-index", "json") || [];
+        const indexMap = new Map(existing.map(a => [a.id, a]));
+        for (const ann of annotations) {
+          if (ann.id) {
+            // Store full annotation with source context
+            await env.PHYSPROOF.put("annotation:" + ann.id, JSON.stringify(ann));
+            // Index entry (lightweight — for listing)
+            indexMap.set(ann.id, {
+              id: ann.id,
+              uri: ann.uri || "",
+              doc_title: ann.doc_title || "",
+              quote: (ann.quote || "").slice(0, 200),
+              comment: (ann.comment || "").slice(0, 300),
+              created: ann.created || "",
+              tags: ann.tags || [],
+              has_context: !!(ann.source_context && ann.source_context.context_window),
+              content_type: ann.source_context ? ann.source_context.content_type || "" : "",
+              relevance: ann.relevance || null,
+              session_id: ann.session_id || "",
+            });
+          }
+        }
+        const newIndex = [...indexMap.values()].sort((a, b) => (b.created || "").localeCompare(a.created || ""));
+        await env.PHYSPROOF.put("annotation-index", JSON.stringify(newIndex));
+        return Response.json({ ok: true, count: newIndex.length }, { headers: apiHeaders });
+      }
+
+      if (path === "/api/annotations" && request.method === "GET") {
+        const index = await env.PHYSPROOF.get("annotation-index", "json") || [];
+        return Response.json(index, { headers: apiHeaders });
+      }
+
+      if (path.startsWith("/api/annotation/")) {
+        const id = path.replace("/api/annotation/", "").replace(/[^a-zA-Z0-9_-]/g, "");
+        const ann = await env.PHYSPROOF.get("annotation:" + id, "json");
+        if (!ann) return new Response("Not found", { status: 404, headers: apiHeaders });
+        return Response.json(ann, { headers: { ...corsHeaders, "Cache-Control": "public, max-age=300" } });
       }
 
       // === Diagram API ===

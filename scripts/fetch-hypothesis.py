@@ -5,15 +5,22 @@ Fetches all annotations with tag 'phys', outputs markdown, then retags as 'phys-
 Maintains a local ledger (.hypothesis-ingested-ids) so annotations are never re-ingested
 even if the API retag fails.
 
+With --fetch-context: fetches the source page/PDF behind each annotation and extracts
+readable text around the annotation position. Saves as source_context in the inbox JSON.
+
 Usage:
     python3 scripts/fetch-hypothesis.py                  # Print markdown to stdout
     python3 scripts/fetch-hypothesis.py --json           # Print raw JSON
     python3 scripts/fetch-hypothesis.py --no-retag       # Don't retag after fetching
     python3 scripts/fetch-hypothesis.py --emit SESSION   # Also emit events to dashboard
+    python3 scripts/fetch-hypothesis.py --fetch-context  # Fetch source page/PDF content
+    python3 scripts/fetch-hypothesis.py --defer-emit     # Save emit data for later (don't emit now)
 """
 
+import html as html_mod
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.request
@@ -22,13 +29,20 @@ import urllib.error
 API_BASE = "https://api.hypothes.is/api"
 TAG = "phys"
 INGESTED_TAG = "phys-ingested"
-LEDGER_FILE = os.path.join(os.path.dirname(__file__), "..", ".hypothesis-ingested-ids")
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
+LEDGER_FILE = os.path.join(PROJECT_ROOT, ".hypothesis-ingested-ids")
+INBOX_FILE = os.path.join(PROJECT_ROOT, ".hypothesis-inbox.json")
+PENDING_EMIT_FILE = os.path.join(PROJECT_ROOT, ".hypothesis-pending-emit.json")
+
+# Skip fetching context for our own dashboard — it's dynamic JS, not readable content
+OWN_DOMAINS = {"physproof.thisness.us", "localhost", "127.0.0.1"}
 
 
 def get_token():
     token = os.environ.get("HYPOTHESIS_API_TOKEN", "")
     if not token:
-        env_path = os.path.join(os.path.dirname(__file__), "..", ".env")
+        env_path = os.path.join(PROJECT_ROOT, ".env")
         try:
             with open(env_path) as f:
                 for line in f:
@@ -134,6 +148,154 @@ def extract_quote(annotation):
     return ""
 
 
+def extract_text_position(annotation):
+    """Extract start/end character offsets from TextPositionSelector."""
+    for target in annotation.get("target", []):
+        for selector in target.get("selector", []):
+            if selector.get("type") == "TextPositionSelector":
+                return selector.get("start"), selector.get("end")
+    return None, None
+
+
+# ── Source context fetching ──────────────────────────────────────────
+
+def strip_html_tags(html_str):
+    """Strip HTML tags and decode entities to get readable text."""
+    # Remove script/style blocks
+    text = re.sub(r'<(script|style|noscript)[^>]*>.*?</\1>', '', html_str, flags=re.DOTALL | re.IGNORECASE)
+    # Remove HTML tags
+    text = re.sub(r'<[^>]+>', ' ', text)
+    # Decode HTML entities
+    text = html_mod.unescape(text)
+    # Collapse whitespace
+    text = re.sub(r'\s+', ' ', text).strip()
+    return text
+
+
+def fetch_page_text(uri, timeout=15):
+    """Fetch a web page and extract readable text. Returns (text, content_type)."""
+    try:
+        from urllib.parse import urlparse
+        parsed = urlparse(uri)
+        if parsed.hostname in OWN_DOMAINS:
+            return None, "skipped-own-domain"
+
+        req = urllib.request.Request(uri, headers={
+            "User-Agent": "PhysProof-HypothesisBot/1.0 (research project; +https://physproof.thisness.us)",
+            "Accept": "text/html,application/xhtml+xml,application/pdf,*/*",
+        })
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            content_type = resp.headers.get("Content-Type", "").lower()
+            data = resp.read(2 * 1024 * 1024)  # max 2MB
+
+            if "pdf" in content_type or uri.lower().endswith(".pdf"):
+                return extract_pdf_text(data), "pdf"
+            else:
+                html_str = data.decode("utf-8", errors="replace")
+                return strip_html_tags(html_str), "html"
+    except Exception as e:
+        print(f"  Context fetch failed for {uri}: {e}", file=sys.stderr)
+        return None, "error"
+
+
+def extract_pdf_text(pdf_bytes):
+    """Extract text from PDF bytes using pdftotext (poppler) if available."""
+    import tempfile
+    try:
+        with tempfile.NamedTemporaryFile(suffix=".pdf", delete=False) as tmp:
+            tmp.write(pdf_bytes)
+            tmp_path = tmp.name
+        result = subprocess.run(
+            ["pdftotext", "-layout", "-l", "20", tmp_path, "-"],
+            capture_output=True, text=True, timeout=30
+        )
+        os.unlink(tmp_path)
+        if result.returncode == 0:
+            return result.stdout
+    except FileNotFoundError:
+        print("  pdftotext not found — install poppler-utils for PDF context", file=sys.stderr)
+    except Exception as e:
+        print(f"  PDF extraction failed: {e}", file=sys.stderr)
+    try:
+        os.unlink(tmp_path)
+    except Exception:
+        pass
+    return None
+
+
+def extract_context_window(full_text, quote, char_start=None, window=1500):
+    """Extract a window of text around the annotation position.
+
+    Uses TextPositionSelector offsets if available, otherwise finds the quote
+    in the full text. Returns ~3000 chars centered on the annotation.
+    """
+    if not full_text:
+        return None
+
+    pos = None
+
+    # Try position selector first
+    if char_start is not None and 0 <= char_start < len(full_text):
+        pos = char_start
+    # Fall back to finding the quote
+    elif quote:
+        # Try exact match first, then fuzzy (first 40 chars)
+        idx = full_text.find(quote)
+        if idx == -1 and len(quote) > 40:
+            idx = full_text.find(quote[:40])
+        if idx >= 0:
+            pos = idx
+
+    if pos is None:
+        # Can't locate — return first 3000 chars as general context
+        return full_text[:window * 2] if len(full_text) > window * 2 else full_text
+
+    start = max(0, pos - window)
+    end = min(len(full_text), pos + len(quote or "") + window)
+    context = full_text[start:end]
+
+    # Clean up: try to start/end at sentence boundaries
+    if start > 0:
+        first_period = context.find(". ")
+        if 0 < first_period < 200:
+            context = context[first_period + 2:]
+    if end < len(full_text):
+        last_period = context.rfind(". ")
+        if last_period > len(context) - 200 and last_period > 0:
+            context = context[:last_period + 1]
+
+    return context
+
+
+def fetch_source_context(annotation):
+    """Fetch and extract source context for a single annotation.
+
+    Returns a dict with: source_text (full extracted text around annotation),
+    content_type (html/pdf/skipped), and context_window (focused ~3000 chars).
+    """
+    uri = annotation.get("uri", "")
+    if not uri:
+        return {"source_text": None, "content_type": "no-uri", "context_window": None}
+
+    quote = extract_quote(annotation)
+    char_start, _ = extract_text_position(annotation)
+
+    full_text, content_type = fetch_page_text(uri)
+
+    if not full_text:
+        return {"source_text": None, "content_type": content_type, "context_window": None}
+
+    context = extract_context_window(full_text, quote, char_start)
+
+    return {
+        "source_text": full_text[:10000],  # Cap stored full text at 10KB
+        "content_type": content_type,
+        "context_window": context,
+    }
+
+
+# ── Output formatting ────────────────────────────────────────────────
+
 def format_markdown(annotations):
     """Format annotations as a markdown section for session briefing."""
     if not annotations:
@@ -178,14 +340,36 @@ def format_markdown(annotations):
         if tags:
             lines.append(f"  Tags: {', '.join(tags)}")
 
+        # Source context (if fetched)
+        ctx = ann.get("_source_context", {})
+        context_window = ctx.get("context_window")
+        if context_window:
+            ctype = ctx.get("content_type", "unknown")
+            lines.append(f"\n  **Source context** ({ctype}, {len(context_window)} chars):")
+            # Show first 800 chars of context in briefing (full context in inbox JSON)
+            preview = context_window[:800]
+            if len(context_window) > 800:
+                preview += "..."
+            for cline in preview.split("\n")[:15]:
+                lines.append(f"  > {cline}")
+
         lines.append("")
+
+    # Relevance analysis prompt
+    lines.append("---")
+    lines.append("**Relevance analysis required.** For each annotation above, assess:")
+    lines.append("1. **Relevant to**: which sorry, file, module, or project area?")
+    lines.append("2. **Strategy impact**: does this change, validate, or contradict a current approach?")
+    lines.append("3. **Action**: what should be done differently because of this annotation?")
+    lines.append("Include this analysis in the session journal under `## Hypothesis annotations`.")
+    lines.append("")
 
     return "\n".join(lines)
 
 
 def emit_events(annotations, session_id):
     """Emit a single consolidated dashboard event summarizing all annotations."""
-    emit_script = os.path.join(os.path.dirname(__file__), "emit.sh")
+    emit_script = os.path.join(SCRIPT_DIR, "emit.sh")
     if not os.path.exists(emit_script) or not annotations:
         return
 
@@ -220,16 +404,50 @@ def emit_events(annotations, session_id):
         pass
 
 
+def save_pending_emit(annotations):
+    """Save annotation data for deferred emission (after session_start)."""
+    summaries = []
+    for ann in annotations:
+        comment = ann.get("text", "").strip()
+        doc = ann.get("document", {})
+        titles = doc.get("title", [])
+        title = titles[0] if titles else ""
+        uri = ann.get("uri", "")
+        quote = extract_quote(ann)
+        summaries.append({
+            "comment": comment[:200],
+            "title": title[:200],
+            "uri": uri,
+            "quote": quote[:200] if quote else "",
+            "created": ann.get("created", "")[:10],
+            "id": ann.get("id", ""),
+        })
+
+    with open(PENDING_EMIT_FILE, "w") as f:
+        json.dump({"count": len(annotations), "annotations": summaries}, f, indent=2)
+    print(f"(saved {len(annotations)} annotations for deferred emission)", file=sys.stderr)
+
+
 def save_annotations_file(annotations):
-    """Save raw annotations to .hypothesis-inbox.json for session use."""
-    out_path = os.path.join(os.path.dirname(__file__), "..", ".hypothesis-inbox.json")
-    with open(out_path, "w") as f:
-        json.dump(annotations, f, indent=2)
+    """Save raw annotations (with source context) to .hypothesis-inbox.json."""
+    # Strip internal keys before saving
+    clean = []
+    for ann in annotations:
+        entry = dict(ann)
+        ctx = entry.pop("_source_context", None)
+        if ctx:
+            entry["source_context"] = ctx
+        clean.append(entry)
+
+    with open(INBOX_FILE, "w") as f:
+        json.dump(clean, f, indent=2)
 
 
 def main():
     args = sys.argv[1:]
     do_retag = "--no-retag" not in args
+    do_fetch_context = "--fetch-context" in args
+    defer_emit = "--defer-emit" in args
     emit_session = None
     if "--emit" in args:
         idx = args.index("--emit")
@@ -245,6 +463,21 @@ def main():
 
     annotations = fetch_annotations(token)
 
+    # Fetch source context for each annotation if requested
+    if do_fetch_context and annotations:
+        print(f"Fetching source context for {len(annotations)} annotation(s)...", file=sys.stderr)
+        for ann in annotations:
+            uri = ann.get("uri", "")
+            doc = ann.get("document", {})
+            titles = doc.get("title", [])
+            title = titles[0] if titles else uri[:60]
+            print(f"  Fetching: {title}...", file=sys.stderr)
+            ctx = fetch_source_context(ann)
+            ann["_source_context"] = ctx
+            ctype = ctx.get("content_type", "?")
+            clen = len(ctx.get("context_window", "") or "")
+            print(f"    -> {ctype}, {clen} chars of context", file=sys.stderr)
+
     if as_json:
         print(json.dumps(annotations, indent=2))
         return
@@ -253,10 +486,10 @@ def main():
     print(format_markdown(annotations))
 
     if not annotations:
-        # Clear stale inbox from previous session
-        inbox_path = os.path.join(os.path.dirname(__file__), "..", ".hypothesis-inbox.json")
-        if os.path.exists(inbox_path):
-            os.remove(inbox_path)
+        # Clear stale inbox/emit files from previous session
+        for path in [INBOX_FILE, PENDING_EMIT_FILE]:
+            if os.path.exists(path):
+                os.remove(path)
         return
 
     # Save for session reference
@@ -266,8 +499,10 @@ def main():
     new_ids = [a["id"] for a in annotations if "id" in a]
     save_ingested_ids(new_ids)
 
-    # Emit events to dashboard
-    if emit_session:
+    # Emit events to dashboard (or defer for later)
+    if defer_emit:
+        save_pending_emit(annotations)
+    elif emit_session:
         emit_events(annotations, emit_session)
 
     # Retag as ingested (best-effort — local ledger is the real guard)

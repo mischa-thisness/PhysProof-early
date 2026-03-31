@@ -250,8 +250,10 @@ PID_TARGETS=$!
 PID_GIT=$!
 
 # 7. Hypothesis annotations (fetch phys tag only, retag after ingestion)
+#    --fetch-context: also fetch source page/PDF content for each annotation
+#    --defer-emit: save emit data for after session_start (not emitted here)
 (
-    python3 scripts/fetch-hypothesis.py --emit "$SESSION_ID" 2>"$TMPDIR_SESSION/hypothesis-errors" || echo ""
+    python3 scripts/fetch-hypothesis.py --fetch-context --defer-emit 2>"$TMPDIR_SESSION/hypothesis-errors" || echo ""
 ) > "$TMPDIR_SESSION/hypothesis.md" &
 PID_HYPOTHESIS=$!
 
@@ -704,10 +706,18 @@ $LEAN_SNAPSHOT
 1. **Read this briefing** — see CLAUDE.md "Live Feed Emit Protocol" for event types and frequency (15-25 events/session)
 2. **Emit session_start with your strategy** (single combined event — do NOT emit a separate strategy event):
    \`./scripts/emit.sh session_start "$SESSION_ID" "Your session strategy here"\`
-3. **If build is broken**: fix compilation errors first
-4. **Check Hypothesis annotations above** — if any are relevant to the session's proving or tooling work, emit an insight event:
-   \`./scripts/emit.sh insight <target> "[hypothesis] <what the annotation contributes>"\`
-   Incorporate relevant annotations into your approach (references, strategies, corrections from papers).
+3. **Analyze Hypothesis annotations** (AFTER session_start — ordering matters for live feed):
+   \`./scripts/emit-hypothesis.sh "$SESSION_ID"\`
+   Then run the structured analysis pipeline:
+   a. \`python3 scripts/analyze-annotations.py --prompt\` — read the full context prompt
+   b. Reason about each annotation's relevance to the project
+   c. Record your analysis (pipe JSON to stdin):
+      \`python3 scripts/analyze-annotations.py --record --input - <<'EOF'
+      [{"id":"...","relevant_to":"...","impact":"VALIDATES|REDIRECTS|CONTRADICTS|INFORMS","explanation":"...","action":"..."}]
+      EOF\`
+   This writes structured data, merges it into the inbox, and pushes to the dashboard.
+   The analysis also feeds into your required \`## Hypothesis annotations\` journal section.
+4. **If build is broken**: fix compilation errors first
 5. **Otherwise**: pick the top-ranked ready sorry from the targets above
 6. **Work loop**: edit -> \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) -> emit events -> fix -> repeat
 7. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg>\` throughout the session. Aim for 15-25 events per session.
@@ -724,11 +734,11 @@ $LEAN_SNAPSHOT
     \`bash scripts/pantograph-pickle.sh save <sorry_name> <state_id> <module>\`
    Standard: strategy, attempt, code, error, insight, proved, stuck, build.
    Reasoning (emit 3-5 per session): pivot, discovery, translation, counterexample, dependency, difficulty_revision, axiom_alarm, pattern.
-8. **Before ending**, write \`$SESSION_FILE\`. Required sections listed in CLAUDE.md "Session Journal Requirements" (11 minimum).
-   Full template with examples: \`JOURNAL/TEMPLATE.md\`. Include \`## Hypothesis annotations\` if any were relevant.
+11. **Before ending**, write \`$SESSION_FILE\`. Required sections listed in CLAUDE.md "Session Journal Requirements" (12 minimum).
+   Full template with examples: \`JOURNAL/TEMPLATE.md\`. **\`## Hypothesis annotations\` is REQUIRED if any annotations were ingested** — include relevance analysis.
    Update \`.sorry-db\` for any sorry you touched:
    \`python3 scripts/update-sorry.py <name> --status done\`
-9. **End the session with ONE command**: \`make end MSG="session $SESSION_ID: [what you did]"\`
+12. **End the session with ONE command**: \`make end MSG="session $SESSION_ID: [what you did]"\`
    This handles: sorry scan -> CLAUDE.md update -> journal bridge -> git commit/push -> dashboard sync -> SourceHut sync.
    For parallel sessions: merge agent worktrees, commit, write journal FIRST, then run \`make end\`.
    \`make end\` must run on the **main** branch (it will refuse to run from worktree branches).
