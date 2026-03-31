@@ -108,8 +108,12 @@ noncomputable def schwarzschildRadius (M : ℝ) : ℝ := 2 * M
     This is physically deep: it says black holes are the MOST information-dense objects
     in nature, saturating the theoretical maximum. -/
 theorem bekenstein_saturation (M : ℝ) :
-    bekensteinBound (2 * M) M = 4 * Real.pi * M ^ 2 := by
-  unfold bekensteinBound; ring
+    bekensteinBound (2 * M) M = 4 * Real.pi * M ^ 2 :=
+  calc
+    bekensteinBound (2 * M) M
+      = 2 * Real.pi * (2 * M) * M := by unfold bekensteinBound; rfl
+    _ = 2 * Real.pi * 2 * (M * M) := by ring
+    _ = 4 * Real.pi * M^2        := by ring
 
 /-- The Bekenstein-Hawking entropy is at most the Bekenstein bound at Schwarzschild radius.
 

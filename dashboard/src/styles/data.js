@@ -1500,4 +1500,104 @@ export const DATA_CSS = `
     padding: 4px 0;
   }
 }
+
+/* --- Grounding badge on claim cards --- */
+.claim-grounding-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 0;
+  margin: 4px 0;
+  font-size: 12px;
+}
+.claim-grounding-icon {
+  font-size: 14px;
+}
+.claim-grounding-count {
+  font-weight: 700;
+  color: var(--green);
+}
+.claim-grounding-label {
+  color: var(--text3);
+  font-size: 11px;
+}
+
+/* --- Consolidated datasets inside claims --- */
+.claim-datasets-expand {
+  margin: 8px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.claim-datasets-expand > summary {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  cursor: pointer;
+  background: var(--bg2);
+  user-select: none;
+}
+.claim-datasets-expand > summary:hover {
+  color: var(--text);
+  background: var(--bg3);
+}
+.claim-datasets-inner {
+  padding: 8px;
+}
+.claim-dataset-block {
+  margin-bottom: 12px;
+}
+.claim-dataset-block:last-child {
+  margin-bottom: 0;
+}
+.claim-dataset-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+.claim-dataset-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+}
+.claim-dataset-source {
+  font-size: 10px;
+  color: var(--text3);
+  text-decoration: none;
+}
+.claim-dataset-source:hover {
+  color: var(--cyan);
+}
+
+/* --- Show in graph link on data entries --- */
+.data-entry-graph-link {
+  font-size: 9px;
+  color: var(--text3);
+  text-decoration: none;
+  padding: 1px 4px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  margin-left: 4px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.data-entry-graph-link:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  background: color-mix(in srgb, var(--cyan) 8%, transparent);
+}
+
+/* --- Show in graph link on claim cards --- */
+.claim-link-graph {
+  color: var(--text3) !important;
+  border-color: var(--border) !important;
+}
+.claim-link-graph:hover {
+  color: var(--cyan) !important;
+  border-color: var(--cyan) !important;
+}
 `;

@@ -64,6 +64,7 @@ import Mathlib
 import PhysProof.Physics.GUT.StandardModelGroup
 import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Linter
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -316,3 +317,11 @@ theorem patiSalam_new_bosons : 21 - 12 = 9 := by norm_num
 #check patiSalam_fermion_dim
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry inclSM_PS_SU2R_mem
+assert_no_sorry inclSM_PS_SU4_mem
+end PhysProof
+-- ============================================================

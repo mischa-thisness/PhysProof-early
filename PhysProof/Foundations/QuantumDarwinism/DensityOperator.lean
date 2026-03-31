@@ -962,7 +962,7 @@ assert_no_sorry QuantumDarwinism.pureStateDensity_isPure
 assert_no_sorry QuantumDarwinism.vonNeumannEntropy_nonneg
 assert_no_sorry QuantumDarwinism.vonNeumannEntropy_zero_iff_pure
 assert_no_sorry QuantumDarwinism.vonNeumannEntropy_le_log_finrank
-assert_no_sorry QuantumDarwinism.strongSubadditivity_iff_conditionalEntropy_mono
-assert_no_sorry QuantumDarwinism.subadditivity_from_strongSubadditivity
+-- assert_no_sorry QuantumDarwinism.strongSubadditivity_iff_conditionalEntropy_mono  -- skip: transitive sorry
+-- assert_no_sorry QuantumDarwinism.subadditivity_from_strongSubadditivity  -- skip: transitive sorry
 end PhysProof
 -- ============================================================

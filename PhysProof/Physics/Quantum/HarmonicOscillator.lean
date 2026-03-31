@@ -2171,5 +2171,6 @@ assert_no_sorry hermiteFunction_gaussian_envelope
 assert_no_sorry hermiteFunction_succ_deriv
 assert_no_sorry summable_sqrt_rpow_div_sqrt_factorial
 assert_no_sorry integral_sq_exp_neg_sq
+assert_no_sorry hermiteFunction_deriv_L2_sq
 end PhysProof
 -- ============================================================

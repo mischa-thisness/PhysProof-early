@@ -104,6 +104,11 @@ import PhysProof.Foundations.ItFromBit.TuringComplete
 import PhysProof.Foundations.ItFromBit.GapCorrectnessComputation
 import PhysProof.Foundations.ItFromBit.GapCorrectness
 import PhysProof.Foundations.ItFromBit.ItFromBit
+import PhysProof.Foundations.ItFromBit.HardwareInTheLoop
+
+-- Foundations: Metatheory (Lean4Lean — verified kernel types)
+import PhysProof.Foundations.Metatheory.VExpr
+import PhysProof.Foundations.Metatheory.Soundness
 
 -- Foundations: Digital Physics Extensions (Phase 6A)
 import PhysProof.Foundations.CellularAutomata

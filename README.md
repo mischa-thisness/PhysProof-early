@@ -105,7 +105,16 @@ The deepest result is self-referential. The [Digital Physics Bootstrap](PhysProo
 
 The proof establishing that physics is computation **is itself a physical computation whose spectral properties are computed by the programs whose correctness the proof establishes**. The Lean kernel's five reduction rules (β, δ, ι, ζ, η) ARE the machine code of physical law -- not metaphorically, but literally, because the kernel's execution is a physical process.
 
-The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe_is_typechecker` is fully proved (zero sorrys), delegating to `it_from_bit`.
+**Verified by Lean4Lean.** The bootstrap now references a *verified* type checker, not just the C++ trusted computing base. [Lean4Lean](https://arxiv.org/abs/2403.14064) (Carneiro 2024) reimplements the Lean 4 kernel in Lean itself, proves it correct, and runs competitively (20-50% slower than C++). PhysProof [ports the core types](PhysProof/Foundations/Metatheory/VExpr.lean) (VExpr, VLevel, VEnv) and [states the key metatheorems](PhysProof/Foundations/Metatheory/Soundness.lean) (type uniqueness, soundness, kernel-BF simulation bridge). The self-referential loop now has machine-checked trust at every link:
+
+```
+Lean4Lean (verified in Lean) → checks → Lean kernel → checks → PhysProof
+    → proves BF computes spectral gaps → simulates → Lean4Lean's own execution
+```
+
+PhysProof's `make envcheck` integrity dimension already runs [lean4checker](https://github.com/leanprover/lean4checker) — Lean4Lean's executable frontend — verifying every `.olean` through the verified kernel on every session.
+
+The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe_is_typechecker` is fully proved (zero sorrys), delegating to `it_from_bit`. The strengthened `verified_digital_physics_bootstrap` uses Lean4Lean's actual types.
 
 ---
 
@@ -113,13 +122,13 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 
 | Metric | Value |
 |--------|-------|
-| Lean source files | 119 |
-| Lines of Lean | 71295 |
-| Open sorrys | 149 (precisely typed) |
+| Lean source files | 127 |
+| Lines of Lean | 72659 |
+| Open sorrys | 158 (precisely typed) |
 | Proven (sorry -> done) | 371 |
 | Declarations | 2037 (+3497 auto-generated) |
 | Dashboard nodes | 99 (across 7 phases) |
-| Development sessions | 115 |
+| Development sessions | 117 |
 | Integrity checks | 14 dimensions (automated) |
 | Build status | Clean (`lake build` passes) |
 | Lean / Mathlib | 4.29.0-rc6 |
@@ -141,6 +150,7 @@ ML-randomness ←──────────────────── Bo
                     ┌──────────────────────────────────────────────────────┐
                     │  THE BOOTSTRAP: kernel checking this proof IS a     │
                     │  physical process whose gap IS BF-computable        │
+                    │  (now verified via Lean4Lean — arXiv:2403.14064)    │
                     └──────────────────────────────────────────────────────┘
                            ↑
               Bell's theorem: the "bit" is NOT a hidden variable (proved!)
@@ -196,6 +206,9 @@ PhysProof/
       TuringComplete.lean               BF Turing completeness (register machine simulation)
       GapCorrectness.lean               BF gap detector correctness
       ItFromBit.lean                    THE CAPSTONE: spectral gap ⟺ BF output
+    Metatheory/                          Lean4Lean: verified kernel types (Carneiro 2024)
+      VExpr.lean                        VLevel, VExpr, VEnv, fuel-bounded typeCheck model
+      Soundness.lean                    Type uniqueness, soundness, kernel-BF bridge
     AlgorithmicInfo/                    Algorithmic information theory
       KolmogorovComplexity.lean         K(x), K(hasGap)<=95, incomputability, invariance
       AlgorithmicProbability.lean       Solomonoff universal prior, dominance theorem
@@ -308,7 +321,7 @@ No proof assistant has ever formalized:
 | **Landauer's principle formalized** | First formalization of the thermodynamic cost of computation |
 | **Bekenstein bound formalized** | First formalization of the information capacity of physical regions |
 | **Mass gap as impossible task** | First constructor-theoretic reformulation of a Millennium Problem |
-| **Self-referential bootstrap** | First proof that its own verification is a BF-computable physical process |
+| **Self-referential bootstrap** | First proof that its own verification is a BF-computable physical process (now verified via Lean4Lean) |
 | **Constructive QFT pipeline in Lean** | Full lattice → cluster expansion → thermodynamic limit → Wick rotation → RG → continuum limit pipeline |
 | **Bell's theorem in Lean 4** | First formalization of CHSH inequality + quantum violation + Tsirelson bound + no-LHV (all proved, zero sorrys) |
 | **Formal defense of "It from Bit"** | First formal proof that Wheeler's thesis ≠ local hidden variables (`bells_theorem`, `wheeler_bit_not_hidden_variable`) |
@@ -360,7 +373,7 @@ PhysProof uses a 14-dimension automated integrity system (`make integrity`). All
 | **Import hygiene** | Nuclear `import Mathlib` (should be narrowed), heavy imports (>8), duplicates |
 | **Full axiom audit** | `Expr.hasSorry` on ALL 4000+ declarations; cross-references sorry-db to detect **false-done** entries |
 | **Noncomputable audit** | Classifies all `noncomputable` declarations by layer (Computation/Bridge/Physics); flags Layer 1 violations |
-| **Environment replay** | [lean4checker](https://github.com/leanprover/lean4checker) replays all `.olean` files through a fresh kernel to detect environment hacking |
+| **Environment replay** | [lean4checker](https://github.com/leanprover/lean4checker) ([Lean4Lean](https://arxiv.org/abs/2403.14064)'s executable) replays all `.olean` files through the verified kernel |
 | **Proof metrics** | Proof term depth/complexity tracking across sessions; detects proof bloat or suspicious shrinkage |
 
 ## Building

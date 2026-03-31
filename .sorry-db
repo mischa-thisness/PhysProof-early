@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-29T13:28:55.561729",
+  "generated": "2026-03-31T15:21:26.617024",
   "stats": {
-    "total": 149,
-    "total_sorry_tokens": 215,
-    "done": 428,
+    "total": 158,
+    "total_sorry_tokens": 231,
+    "done": 429,
     "vacuous": 0,
-    "ready": 149,
+    "ready": 158,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -17,10 +17,10 @@
         "done_tokens": 29
       },
       "1": {
-        "open": 39,
-        "done": 93,
-        "open_tokens": 46,
-        "done_tokens": 93
+        "open": 44,
+        "done": 91,
+        "open_tokens": 57,
+        "done_tokens": 91
       },
       "2": {
         "open": 15,
@@ -29,10 +29,10 @@
         "done_tokens": 120
       },
       "3": {
-        "open": 32,
-        "done": 70,
-        "open_tokens": 70,
-        "done_tokens": 70
+        "open": 31,
+        "done": 71,
+        "open_tokens": 69,
+        "done_tokens": 71
       },
       "4": {
         "open": 16,
@@ -41,9 +41,9 @@
         "done_tokens": 45
       },
       "5": {
-        "open": 4,
+        "open": 5,
         "done": 2,
-        "open_tokens": 6,
+        "open_tokens": 7,
         "done_tokens": 2
       },
       "6": {
@@ -59,15 +59,15 @@
         "done_tokens": 18
       },
       "8": {
-        "open": 15,
-        "done": 8,
-        "open_tokens": 30,
-        "done_tokens": 8
+        "open": 13,
+        "done": 10,
+        "open_tokens": 28,
+        "done_tokens": 10
       },
       "9": {
-        "open": 6,
+        "open": 11,
         "done": 24,
-        "open_tokens": 6,
+        "open_tokens": 11,
         "done_tokens": 24
       }
     }
@@ -4256,9 +4256,9 @@
       "name": "theorem ico_dyadic_disjoint",
       "kind": "theorem",
       "decl_name": "ico_dyadic_disjoint",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -4275,83 +4275,7 @@
         "spectral_thm"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 161,
-      "name": "theorem sum_norm_sq_proj_le",
-      "kind": "theorem",
-      "decl_name": "sum_norm_sq_proj_le",
-      "status": "open",
-      "difficulty": "unknown",
-      "sorry_count": 1,
-      "description": "",
-      "strategy": "",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "spectrum"
-      ],
-      "blocks": [
-        "bf_bridge",
-        "corr_decay",
-        "digital_physics",
-        "neural_verification",
-        "pvm_bridge",
-        "spectral_thm"
-      ],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 176,
-      "name": "theorem norm_stepApprox_le",
-      "kind": "theorem",
-      "decl_name": "norm_stepApprox_le",
-      "status": "open",
-      "difficulty": "unknown",
-      "sorry_count": 1,
-      "description": "",
-      "strategy": "",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "spectrum"
-      ],
-      "blocks": [
-        "bf_bridge",
-        "corr_decay",
-        "digital_physics",
-        "neural_verification",
-        "pvm_bridge",
-        "spectral_thm"
-      ],
-      "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T15:15:21.836683",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4367,6 +4291,82 @@
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
       "line": 181,
+      "name": "theorem sum_norm_sq_proj_le",
+      "kind": "theorem",
+      "decl_name": "sum_norm_sq_proj_le",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectrum"
+      ],
+      "blocks": [
+        "bf_bridge",
+        "corr_decay",
+        "digital_physics",
+        "neural_verification",
+        "pvm_bridge",
+        "spectral_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-31T15:15:21.836698",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 255,
+      "name": "theorem norm_stepApprox_le",
+      "kind": "theorem",
+      "decl_name": "norm_stepApprox_le",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectrum"
+      ],
+      "blocks": [
+        "bf_bridge",
+        "corr_decay",
+        "digital_physics",
+        "neural_verification",
+        "pvm_bridge",
+        "spectral_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-31T15:15:21.836705",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 340,
       "name": "theorem sum_norm_sq_proj_mono",
       "kind": "theorem",
       "decl_name": "sum_norm_sq_proj_mono",
@@ -4374,7 +4374,7 @@
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
-      "strategy": "",
+      "strategy": "Each level-n interval [ik/2^n, (ik+1)/2^n) decomposes into 2^(m-n) level-m",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -4404,7 +4404,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 192,
+      "line": 360,
       "name": "theorem norm_sq_stepApprox_diff_le",
       "kind": "theorem",
       "decl_name": "norm_sq_stepApprox_diff_le",
@@ -4412,7 +4412,7 @@
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
-      "strategy": "",
+      "strategy": "Write difference as sum over (level-m intervals in [-m,m] \\ [-n,n])",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -4442,7 +4442,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 199,
+      "line": 377,
       "name": "theorem cauchySeq_stepApprox",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox",
@@ -4480,7 +4480,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 204,
+      "line": 390,
       "name": "def pvmIntegralMap",
       "kind": "def",
       "decl_name": "pvmIntegralMap",
@@ -4518,7 +4518,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 211,
+      "line": 397,
       "name": "theorem norm_pvmIntegralMap_le",
       "kind": "theorem",
       "decl_name": "norm_pvmIntegralMap_le",
@@ -4556,7 +4556,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 216,
+      "line": 402,
       "name": "def pvmIntegralOp",
       "kind": "def",
       "decl_name": "pvmIntegralOp",
@@ -4594,7 +4594,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 225,
+      "line": 411,
       "name": "def sesquilinearFormOfBounded",
       "kind": "def",
       "decl_name": "sesquilinearFormOfBounded",
@@ -4642,7 +4642,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 230,
+      "line": 416,
       "name": "def integralBounded",
       "kind": "def",
       "decl_name": "integralBounded",
@@ -4680,7 +4680,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 267,
+      "line": 453,
       "name": "theorem integralBounded_one",
       "kind": "theorem",
       "decl_name": "integralBounded_one",
@@ -4718,7 +4718,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 280,
+      "line": 466,
       "name": "theorem integralBounded_comp",
       "kind": "theorem",
       "decl_name": "integralBounded_comp",
@@ -4756,7 +4756,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 292,
+      "line": 478,
       "name": "theorem integralBounded_adjoint",
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
@@ -4794,7 +4794,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 320,
+      "line": 506,
       "name": "def integralDomain",
       "kind": "def",
       "decl_name": "integralDomain",
@@ -4832,7 +4832,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 328,
+      "line": 514,
       "name": "theorem integralDomain_dense",
       "kind": "theorem",
       "decl_name": "integralDomain_dense",
@@ -4870,7 +4870,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 331,
+      "line": 517,
       "name": "theorem cauchySeq_truncIntegrals",
       "kind": "theorem",
       "decl_name": "cauchySeq_truncIntegrals",
@@ -4908,7 +4908,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 337,
+      "line": 523,
       "name": "def integralLinearMap",
       "kind": "def",
       "decl_name": "integralLinearMap",
@@ -4946,7 +4946,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 344,
+      "line": 530,
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
@@ -5209,13 +5209,121 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1257,
+      "line": 774,
+      "name": "theorem stepApprox_eq_of_proj_Ico_eq",
+      "kind": "theorem",
+      "decl_name": "stepApprox_eq_of_proj_Ico_eq",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "If two PVMs have the same projections on all integer-aligned intervals Ico(k, k+1), their step approximations at every level n agree.  The step approximation `stepApprox E f n x` is `\u03a3_{j=-n}^{n-1} f(",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1137,
+      "name": "theorem stepApprox_product_eq_h",
+      "kind": "theorem",
+      "decl_name": "stepApprox_product_eq_h",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "For N \u2264 n, the step approximations of (rz * tfc id\u2102 n) and h = 1 + z*rz agree: stepApprox(rz * tfc id\u2102 n, N) = stepApprox(h, N)  because all sample points j \u2208 {-N, ..., N-1} satisfy |j| \u2264 N \u2264 n, and r",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1159,
+      "name": "theorem stepApprox_succ",
+      "kind": "theorem",
+      "decl_name": "stepApprox_succ",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "stepApprox at level K+1 equals stepApprox at level K plus two boundary terms: the contributions at j = -(K+1) and j = K.  stepApprox(f, K+1)(x) = stepApprox(f, K)(x) + f(-(K+1)) \u00b7 P_{-(K+1)}(x) + f(K)",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1193,
       "name": "theorem ib_resolvent_left_inverse",
       "kind": "theorem",
       "decl_name": "ib_resolvent_left_inverse",
-      "status": "done",
+      "status": "open",
       "difficulty": "hard",
-      "sorry_count": 0,
+      "sorry_count": 2,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -5245,7 +5353,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1608,
+      "line": 1544,
       "name": "theorem resolvent_integralBounded_agree",
       "kind": "theorem",
       "decl_name": "resolvent_integralBounded_agree",
@@ -5281,7 +5389,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1682,
+      "line": 1618,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -5317,7 +5425,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1885,
+      "line": 1821,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -5353,7 +5461,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1922,
+      "line": 1858,
       "name": "theorem scalarMeasure_diag_eq_of_represents",
       "kind": "theorem",
       "decl_name": "scalarMeasure_diag_eq_of_represents",
@@ -5389,7 +5497,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1966,
+      "line": 1902,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
@@ -5424,7 +5532,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1993,
+      "line": 1929,
       "name": "theorem spectral_theorem",
       "kind": "theorem",
       "decl_name": "spectral_theorem",
@@ -5477,13 +5585,49 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2133,
+      "line": 2035,
+      "name": "theorem stepApprox_prodInd_eventually_eq",
+      "kind": "theorem",
+      "decl_name": "stepApprox_prodInd_eventually_eq",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "For each step approximation level k, the step approximations of prodInd and 1 agree for sufficiently large n (at the 2k integer sample points in [-k,k)).",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2072,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
-      "status": "done",
+      "status": "open",
       "difficulty": "hard",
-      "sorry_count": 0,
+      "sorry_count": 3,
       "description": "",
       "strategy": "Show tfc f n \u00b7 tfc g n and tfc (f*g) n give the same limit:",
       "reference": "",
@@ -5508,21 +5652,11 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 80,
-          "strategy": "~400 lines",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-20T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2324,
+      "line": 2266,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -5557,7 +5691,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2353,
+      "line": 2295,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -5996,9 +6130,9 @@
       "name": "theorem spectralUnitaryGroup_inner_continuous",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_inner_continuous",
-      "status": "done",
+      "status": "open",
       "difficulty": "hard",
-      "sorry_count": 0,
+      "sorry_count": 4,
       "description": "",
       "strategy": "\u27e8y, U(t)x\u27e9 = \u27e8y, (\u222b e^{i\u03bbt} dE) x\u27e9 = \u222b e^{i\u03bbt} d\u03bc_{y,x}(\u03bb)",
       "reference": "Reed & Simon Vol. I, Thm VII.2 + VIII.8",
@@ -6023,27 +6157,17 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 75,
-          "strategy": "(from journal)",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-20T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 984,
+      "line": 961,
       "name": "theorem spectralUnitaryGroup_strong_continuity",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_strong_continuity",
-      "status": "done",
+      "status": "open",
       "difficulty": "hard",
-      "sorry_count": 0,
+      "sorry_count": 1,
       "description": "",
       "strategy": "Show \u2016U(t)x - U(s)x\u2016\u00b2 = \u222b |e^{i\u03bbt} - e^{i\u03bbs}|\u00b2 d\u03bc_x(\u03bb)",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -6068,56 +6192,11 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 74,
-          "strategy": "(from journal)",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-19T00:00:00",
-          "source": "backfill"
-        }
-      ]
-    },
-    {
-      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1207,
-      "name": "theorem exp_diff_quot_norm_le",
-      "kind": "theorem",
-      "decl_name": "exp_diff_quot_norm_le",
-      "status": "done",
-      "difficulty": "medium",
-      "sorry_count": 0,
-      "description": "The exponential difference quotient is bounded: |(e^{i\u03b1t}-1)/(it)| \u2264 |\u03b1|.  This is the domination bound for PVM convergence: each spectral integrand (e^{i\u03bbt}-1)/(it) is bounded by |\u03bb|, uniformly in t.",
-      "strategy": "Euler's formula \u2192 norm computation \u2192 2|sin(\u03b8/2)| \u2264 |\u03b8|",
-      "reference": "Standard",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "spectral_thm"
-      ],
-      "blocks": [
-        "digital_physics",
-        "ovd",
-        "schrodinger"
-      ],
-      "attempts": 0,
-      "last_attempt": "2026-03-26T19:12:52.158852",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
       "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1236,
+      "line": 1207,
       "name": "theorem spectralGenerator_extends",
       "kind": "theorem",
       "decl_name": "spectralGenerator_extends",
@@ -6152,7 +6231,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1350,
+      "line": 1321,
       "name": "theorem spectralGenerator_restriction",
       "kind": "theorem",
       "decl_name": "spectralGenerator_restriction",
@@ -6187,7 +6266,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1450,
+      "line": 1421,
       "name": "theorem stones_theorem_forward",
       "kind": "theorem",
       "decl_name": "stones_theorem_forward",
@@ -6222,7 +6301,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1477,
+      "line": 1448,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
@@ -6257,7 +6336,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1695,
+      "line": 1666,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
@@ -6302,7 +6381,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1922,
+      "line": 1893,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -8774,6 +8853,35 @@
       ]
     },
     {
+      "file": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean",
+      "line": 27,
+      "name": "theorem hardware_agrees_with_abstract",
+      "kind": "theorem",
+      "decl_name": "hardware_agrees_with_abstract",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 2,
+      "description": "The semantic execution of a computational program on physical hardware.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
       "line": 291,
       "name": "theorem it_from_bit",
@@ -9362,6 +9470,170 @@
         "digital_physics",
         "gap_undecidability",
         "kolmogorov_complexity"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 234,
+      "name": "def godelEncode",
+      "kind": "def",
+      "decl_name": "godelEncode",
+      "status": "open",
+      "difficulty": "easy",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Define recursively on VExpr constructors using prime powers",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_turing_complete",
+        "metatheory_vexpr"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 254,
+      "name": "theorem typeCheck_rm_simulable",
+      "kind": "theorem",
+      "decl_name": "typeCheck_rm_simulable",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "--   1. G\u00f6del-encode VExpr, VLevel, VEnv, VConstant as natural numbers",
+      "reference": "Cutland, \"Computability\" (1980), Chapter 4",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_turing_complete",
+        "metatheory_vexpr"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 289,
+      "name": "theorem verified_typeCheck_bf_simulable",
+      "kind": "theorem",
+      "decl_name": "verified_typeCheck_bf_simulable",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "--   1. From typeCheck_rm_simulable, get RM program simulating typeCheck",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_turing_complete",
+        "metatheory_vexpr"
+      ],
+      "blocks": [
+        "digital_physics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
+      "line": 300,
+      "name": "def typeCheck",
+      "kind": "def",
+      "decl_name": "typeCheck",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Import from Lean4Lean when toolchains align (v4.26.0 \u2192 v4.29.0)",
+      "reference": "Lean4Lean addDecl (arXiv:2403.14064, Section 7)",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "metatheory_soundness"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
+      "line": 322,
+      "name": "def VEnv.size",
+      "kind": "def",
+      "decl_name": "VEnv.size",
+      "status": "open",
+      "difficulty": "easy",
+      "sorry_count": 1,
+      "description": "The number of constants in a finite environment.",
+      "strategy": "Switch to Finmap when importing Lean4Lean",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "metatheory_soundness"
       ],
       "attempts": 0,
       "last_attempt": null,
@@ -14776,13 +15048,13 @@
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 131,
+      "line": 134,
       "name": "theorem inclSM_PS_SU4_mem",
       "kind": "theorem",
       "decl_name": "inclSM_PS_SU4_mem",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Helper: the SU(2)_R component of the SM \u2192 PS embedding. Embeds U(1) diagonally in SU(2)_R.",
       "strategy": "det(blockdiag(h,1)) = det(h)\u00b7det(1) = 1. Unitarity from h unitary + I unitary.",
       "reference": "",
@@ -14797,7 +15069,7 @@
         "gut_spin10"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T15:15:21.838577",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -14812,13 +15084,13 @@
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 138,
+      "line": 158,
       "name": "theorem inclSM_PS_SU2R_mem",
       "kind": "theorem",
       "decl_name": "inclSM_PS_SU2R_mem",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -14833,7 +15105,7 @@
         "gut_spin10"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T15:15:21.838593",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -14848,7 +15120,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 157,
+      "line": 198,
       "name": "def inclSM_PS",
       "kind": "def",
       "decl_name": "inclSM_PS",
@@ -14884,7 +15156,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 199,
+      "line": 246,
       "name": "theorem inclSM_PS_kernel_isZ3",
       "kind": "theorem",
       "decl_name": "inclSM_PS_kernel_isZ3",
@@ -19673,9 +19945,9 @@
       "name": "theorem hermiteFunction_deriv_L2_sq",
       "kind": "theorem",
       "decl_name": "hermiteFunction_deriv_L2_sq",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The L\u00b2 norm squared of \u03c6_n' equals (2n+1)/2.  From the derivative neighbors formula at n \u2265 1: \u03c6_n' = (\u221a(2n)/2) \u03c6_{n-1} - (\u221a(2(n+1))/2) \u03c6_{n+1} and orthonormality of Hermite functions. For n = 0: \u03c6\u2080' =",
       "strategy": "Use hermiteFunction_deriv_neighbors + hermiteFunction_orthonormal",
       "reference": "",
@@ -19687,7 +19959,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T15:15:21.839816",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -19702,7 +19974,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1770,
+      "line": 1835,
       "name": "theorem hermiteFunction_pointwise_bound",
       "kind": "theorem",
       "decl_name": "hermiteFunction_pointwise_bound",
@@ -19735,7 +20007,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1823,
+      "line": 1888,
       "name": "theorem summable_sqrt_rpow_div_sqrt_factorial",
       "kind": "theorem",
       "decl_name": "summable_sqrt_rpow_div_sqrt_factorial",
@@ -19768,7 +20040,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 1885,
+      "line": 1950,
       "name": "theorem csInnerSeries_deriv_summable_bound",
       "kind": "theorem",
       "decl_name": "csInnerSeries_deriv_summable_bound",
@@ -19801,7 +20073,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
-      "line": 2068,
+      "line": 2133,
       "name": "theorem coherentState_eigenstate",
       "kind": "theorem",
       "decl_name": "coherentState_eigenstate",
@@ -20233,7 +20505,7 @@
     },
     {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 314,
+      "line": 315,
       "name": "theorem kernel_simulable_by_bf",
       "kind": "theorem",
       "decl_name": "kernel_simulable_by_bf",
@@ -22463,6 +22735,41 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Validation/QCDTest.lean",
+      "line": 56,
+      "name": "theorem mass_gap_bounded_by_proton",
+      "kind": "theorem",
+      "decl_name": "mass_gap_bounded_by_proton",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "Theoretical prediction: The mass gap Delta must be less than the proton mass. The proton is a composite state; the gap Delta is the energy of the lowest excitation above the vacuum. If Delta > m_p, th",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "consistency",
+        "measurement",
+        "weightman_axioms"
+      ],
+      "blocks": [
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
     }
   ],
   "nodes": [
@@ -23597,7 +23904,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 19
+      "sorry_count": 16
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -23677,7 +23984,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 11
+      "sorry_count": 20
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
@@ -23825,7 +24132,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 7
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
@@ -24757,6 +25064,116 @@
       "axiom_count": 0,
       "status": "ready",
       "sorry_count": 5
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "body": "# Lean4Lean Soundness: Metatheorems and the Kernel-BF Bridge\n\nThis file states the key metatheorems of Lean's type theory \u2014 proved in\nLean4Lean (Carneiro, [arXiv:2403.14064](https://arxiv.org/abs/2403.14064))\n\u2014 and builds the bridge from the verified typechecker to BF simulation.\n\n## Metatheorems (from Lean4Lean)\n\n- **Type uniqueness**: if `\u0393 \u22a2 e : \u03b1` and `\u0393 \u22a2 e : \u03b2`, then `\u03b1 \u2261 \u03b2`\n- **Soundness**: if `typeCheck` accepts, the declaration is well-typed\n- **Weakening**: typing is preserved under context extension\n- **Closedness**: well-typed terms have no dangling de Bruijn indices\n\nThese are stated as axioms here, with references to their Lean4Lean proofs.\n\n## The Kernel-BF Bridge\n\nThe central construction for the Digital Physics Bootstrap:\n\n1. Lean4Lean's typechecker is a fuel-bounded Lean 4 function (total)\n2. Total functions on finite data are register-machine computable\n3. Register machines compile to BF (`TuringComplete.lean`)\n4. Therefore the kernel's accept/reject decision is BF-computable\n\nThis gives `kernel_simulable_by_bf` (in `DigitalPhysicsBootstrap.lean`)\na concrete proof strategy.\n\n## Connection to PhysProof integrity\n\n- `make envcheck` (lean4checker) IS Lean4Lean's executable frontend\n- `make sig-drift` catches violations of type uniqueness\n- `make axioms` detects false-done via `Expr.hasSorry` \u2014 which Lean4Lean's\n  soundness guarantees cannot be introduced by the verified checker",
+      "id": "metatheory_soundness",
+      "label": "Lean4Lean Soundness",
+      "phase": 9,
+      "difficulty": "hard",
+      "blocks": [
+        "digital_physics"
+      ],
+      "blockedBy": [
+        "metatheory_vexpr",
+        "bf_turing_complete"
+      ],
+      "desc": "Metatheorems of Lean's type theory (type uniqueness, soundness, \\",
+      "relevance": "Type uniqueness validates our signature drift detector. Soundness \\",
+      "diffRationale": "Hard. The metatheorems are stated with sorry referencing \\",
+      "ref": "Carneiro (2024), arXiv:2403.14064, Sections 2.3-4",
+      "url": "https://arxiv.org/abs/2403.14064",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-31",
+      "links": [
+        {
+          "title": "Lean4Lean paper",
+          "url": "https://arxiv.org/abs/2403.14064",
+          "type": "paper"
+        },
+        {
+          "title": "Lean4Lean source",
+          "url": "https://github.com/digama0/lean4lean",
+          "type": "code"
+        },
+        {
+          "title": "Church-Turing thesis",
+          "url": "https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis",
+          "type": "wiki"
+        },
+        {
+          "title": "G\u00f6del numbering",
+          "url": "https://en.wikipedia.org/wiki/G%C3%B6del_numbering",
+          "type": "wiki"
+        },
+        {
+          "title": "Register machine",
+          "url": "https://en.wikipedia.org/wiki/Register_machine",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 6,
+      "status": "blocked",
+      "sorry_count": 3
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
+      "body": "# Lean4Lean: Verified Expression Types\n\nThis file ports the core type-theoretic definitions from Mario Carneiro's\n[Lean4Lean](https://github.com/digama0/lean4lean) project\n([arXiv:2403.14064](https://arxiv.org/abs/2403.14064)) \u2014 the first complete\nverified typechecker for Lean 4, written in Lean itself.\n\n## Why this matters for PhysProof\n\nThe Digital Physics Bootstrap (`DigitalPhysicsBootstrap.lean`) claims:\n\"the universe is a type checker.\" Before Lean4Lean, this referred to the\nC++ kernel \u2014 a 6000-line trusted computing base we could describe but\nnot formally reason about. Lean4Lean changes this:\n\n1. **The kernel's reduction rules are verified.** The 5 rules (\u03b2,\u03b4,\u03b9,\u03b6,\u03b7)\n   identified with physical operations in the Bootstrap have been\n   machine-checked for correctness.\n\n2. **The typechecker is a Lean 4 function.** Lean4Lean's `addDecl` is a\n   fuel-bounded total function \u2014 hence computable, hence\n   register-machine encodable, hence BF-simulable. This gives\n   `kernel_simulable_by_bf` a concrete proof path.\n\n3. **Type uniqueness is proved.** If `\u0393 \u22a2 e : \u03b1` and `\u0393 \u22a2 e : \u03b2`, then\n   `\u03b1 \u2261 \u03b2`. Our signature drift detector catches a real metatheoretic\n   invariant.\n\n4. **A real bug was found.** An integer overflow in `Expr.data.hasLooseBVars`\n   was discovered through formal verification \u2014 validating our `@[csimp]`\n   integrity dimension.\n\n## What we port\n\nWe port the mathematical SPECIFICATION (types and theorem statements),\nnot the implementation. The proofs live in Lean4Lean; we reference them\nvia sorry + citation. When Lean4Lean updates to our toolchain (v4.29.0),\nthese sorrys can be replaced with actual imports.\n\n## Connection to lean4checker (envcheck)\n\nPhysProof already uses Lean4Lean indirectly: our `make envcheck` integrity\ndimension runs `lean4checker`, which IS Lean4Lean's executable frontend\n(arXiv:2403.14064, Section 7). It replays `.olean` files through the\nverified kernel. This file makes the connection explicit and formal.",
+      "id": "metatheory_vexpr",
+      "label": "Lean4Lean VExpr",
+      "phase": 9,
+      "difficulty": "medium",
+      "blocks": [
+        "metatheory_soundness"
+      ],
+      "blockedBy": [],
+      "desc": "Verified expression types from Lean4Lean \u2014 the actual mathematical objects \\",
+      "relevance": "Lean4Lean (Carneiro 2024) verified an independent typechecker for Lean 4 \\",
+      "diffRationale": "Medium. The types are straightforward ports from arXiv:2403.14064. \\",
+      "ref": "Carneiro (2024), \"Lean4Lean: Verifying a Typechecker for Lean, in Lean\"",
+      "url": "https://arxiv.org/abs/2403.14064",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-31",
+      "links": [
+        {
+          "title": "Lean4Lean paper",
+          "url": "https://arxiv.org/abs/2403.14064",
+          "type": "paper"
+        },
+        {
+          "title": "Lean4Lean source",
+          "url": "https://github.com/digama0/lean4lean",
+          "type": "code"
+        },
+        {
+          "title": "lean4checker",
+          "url": "https://github.com/leanprover/lean4checker",
+          "type": "code"
+        },
+        {
+          "title": "Type Checking in Lean 4",
+          "url": "https://ammkrn.github.io/type_checking_in_lean4/",
+          "type": "edu"
+        },
+        {
+          "title": "Calculus of Inductive Constructions",
+          "url": "https://en.wikipedia.org/wiki/Calculus_of_inductive_constructions",
+          "type": "wiki"
+        },
+        {
+          "title": "De Bruijn index",
+          "url": "https://en.wikipedia.org/wiki/De_Bruijn_index",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
@@ -27000,7 +27417,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
@@ -28831,7 +29248,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
@@ -29989,6 +30406,27 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/DigitalTest.lean",
+      "body": "",
+      "id": "digital_test",
+      "label": "Digital Physics & Spacetime Noise",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "causal_set"
+      ],
+      "desc": "Validates the \"graininess\" of spacetime using Holometer and Fermi-LAT LIV data.",
+      "relevance": "If spacetime is emergent from bits (Track 6), it should exhibit noise at the Planck scale. This file formalizes the lack of observed Lorentz Invariance Violation as a bound on the \"digital\" clock rate of the universe.",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/Falsifiability.lean",
       "body": "Falsifiability Pattern for Measurement Validation\n\nThis file defines the `falsifies` theorem, a named wrapper around modus tollens\n(`mt`) that gives a physics-meaningful name to the contrapositive: if a theory\npredicts consistency with a bound, and the measurement violates the bound,\nthen the theory is false.\n\nMain definitions\n\n- `Measurement.falsifies`   : named modus tollens for physics falsification\n- `Measurement.falsifies'`  : convenience variant using interval directly\n\nPhysics context\n\nPopper's falsifiability criterion: a theory is scientific iff it makes\npredictions that could be shown wrong by experiment. This theorem IS\nthat criterion, formalized in Lean. Given a theory T that predicts\nm.consistentWith bound, if we observe not (m.consistentWith bound),\nwe conclude not T.\n\nDesign decisions\n\n- D-07: falsifies is a named wrapper around mt (not a manual proof)\n- D-09: Phase 1 stays independent from BellTheorem.lean",
       "id": "falsifiability",
@@ -30010,6 +30448,27 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/GUTTest.lean",
+      "body": "",
+      "id": "gut_test",
+      "label": "GUT & Symmetry Breaking Validation",
+      "phase": 9,
+      "difficulty": "hard",
+      "blocks": [
+        "grand_unification"
+      ],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "standard_model_group"
+      ],
+      "desc": "Validates GUT candidates against proton decay limits and the weak mixing angle.",
+      "relevance": "Any Grand Unified Theory (SU(5), SO(10), etc.) must explain why the proton hasn't decayed yet. This file encodes the Super-Kamiokande lower bound on proton lifetime as a formal constraint.",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -30038,6 +30497,27 @@
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/QCDTest.lean",
+      "body": "# QCD and Mass Gap Experimental Validation\n\nThis file connects PDG data on the strong force to the Yang-Mills mass gap track.\n\n## Main definitions\n- `strong_coupling_mz` : alpha_s(M_Z) = 0.1180 +- 0.0009 (PDG 2024)\n- `proton_mass_pdg`   : m_p = 938.272088 +- 0.000006 MeV (PDG 2024)\n\n## Formal Predictions\n1. **Asymptotic Freedom**: Prove that alpha_s decreases at high energy (beta function is negative).\n2. **Mass Gap Bound**: Prove that the proton mass (a bound state) must be greater than the mass gap Delta.",
+      "id": "qcd_test",
+      "label": "QCD & Mass Gap Validation",
+      "phase": 5,
+      "difficulty": "medium",
+      "blocks": [
+        "ym_mass_gap"
+      ],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "weightman_axioms"
+      ],
+      "desc": "Validates the strong coupling constant (asymptotic freedom) and the proton mass (gap manifestation).",
+      "relevance": "The proton mass is the \"smoking gun\" for the Yang-Mills mass gap. 99% of its mass comes from QCD binding energy (the gap), not quark masses. This file formalizes the consistency between the PDG world average and the theoretical prediction of a positive spectral gap.",
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Validation/SpectralTest.lean",

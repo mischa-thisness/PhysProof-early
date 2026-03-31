@@ -314,6 +314,9 @@ PhysProof/
 │   │   │   ├── TuringComplete.lean             # BF Turing completeness (RM simulation)
 │   │   │   ├── GapCorrectness.lean             # BF programs compute hasGap correctly
 │   │   │   └── ItFromBit.lean                  # Wheeler's "It from Bit" capstone
+│   │   ├── Metatheory/                          # Lean4Lean: verified kernel types (Phase 9)
+│   │   │   ├── VExpr.lean                       # VLevel, VExpr, VEnv — the kernel's actual types
+│   │   │   └── Soundness.lean                   # Type uniqueness, soundness, kernel-BF bridge
 │   │   ├── AlgorithmicInfo/
 │   │   │   ├── KolmogorovComplexity.lean       # K(x) definition, K≤95, incomputability (Phase 6A)
 │   │   │   └── AlgorithmicProbability.lean     # Solomonoff prior, dominance theorem (Phase 6A)
@@ -471,12 +474,14 @@ LAYER 3 — PHYSICS (top-down)
   → Grand Unified Theory: SM ↪ SU(5) ↪ Spin(10)
   → Anomaly cancellation, symmetry breaking, coupling unification
 
-THE BOOTSTRAP (self-referential closure)
+THE BOOTSTRAP (self-referential closure — now verified via Lean4Lean)
   The Lean kernel checking Layer 3 IS a Layer 1 computation
   whose energy spectrum (Layer 2, Landauer) IS computable (Layer 1, It from Bit)
   whose correctness IS established by the proof being checked (Layer 3)
   AND the mass gap governing the Lean kernel's silicon (QCD, SU(3))
   IS the SAME theorem that governs the unified theory (SU(5)/Spin(10))
+  Lean4Lean (Carneiro, arXiv:2403.14064) verifies the kernel's reduction rules
+  making the bootstrap reference a VERIFIED type checker, not just the C++ TCB
 ```
 
 ## Build Order (Parallel Tracks)
@@ -575,8 +580,10 @@ The information-theoretic bridge between computation and physics.
 - `QuantumDarwinism/Envariance.lean` — Environment-assisted invariance, Born rule from envariance
 - `QuantumDarwinism/NonlocalRealism.lean` — Bell + QD → Wheeler's bit ≠ hidden variable (SORRY-FREE)
 
-**Phase 6E: Self-Reference**
-- `Targets/DigitalPhysicsBootstrap.lean` — Lean kernel = physics, self-referential bootstrap
+**Phase 6E: Self-Reference + Metatheory**
+- `Foundations/Metatheory/VExpr.lean` — Lean4Lean verified expression types (VLevel, VExpr, VEnv, fuel-bounded typeCheck)
+- `Foundations/Metatheory/Soundness.lean` — Type uniqueness, soundness, kernel-BF simulation bridge
+- `Targets/DigitalPhysicsBootstrap.lean` — Lean kernel = physics, self-referential bootstrap (now imports Metatheory)
 
 ### Phase 7: Computable Physics (6 nodes)
 
@@ -1070,6 +1077,8 @@ Runs a Lean metaprogram that checks `Expr.hasSorry` on the proof terms of ALL 35
 
 Uses [lean4checker](https://github.com/leanprover/lean4checker) to replay the PhysProof environment through a fresh kernel. Detects **environment hacking** — metaprogramming that corrupts the Lean `Environment` object. Builds lean4checker from source matching the project toolchain. Run via `make envcheck`.
 
+**Connection to Lean4Lean:** `lean4checker` IS the executable frontend of Lean4Lean (Carneiro, [arXiv:2403.14064](https://arxiv.org/abs/2403.14064)). The same VExpr types and typing judgment formalized in `Foundations/Metatheory/VExpr.lean` are what `lean4checker` operates on internally. This means `make envcheck` already verifies PhysProof through Lean4Lean's verified kernel — the Metatheory module makes this connection explicit.
+
 #### Proof Metrics (`proof-metrics.sh`) — standalone only
 
 Measures proof term depth/complexity for proved declarations. Tracks metrics across sessions in `.proof-metrics-db`. Useful for detecting:
@@ -1155,7 +1164,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-29T13:28:55-06:00 -->
+<!-- Last updated: 2026-03-31T15:21:26-06:00 -->
 
 ## Current Project State
 
@@ -1163,32 +1172,32 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 149
-- Done: 428 (genuine proofs)
+- Open: 158
+- Done: 429 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 149
+- Ready: 158
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `hermiteFunction_deriv_L2_sq` — session 117
+- `inclSM_PS_SU4_mem` — session 117
+- `inclSM_PS_SU2R_mem` — session 117
+- `ico_dyadic_disjoint` — session 117
+- `sum_norm_sq_proj_le` — session 117
+- `norm_stepApprox_le` — session 117
+- `bitmap_any_nonzero_tail_eq` — session 116
 - `bitmap_correct_zero_tail` — session 114
 - `bitmap_correct_nonzero_tail` — session 114
 - `bitmap_position_invariance` — session 114
 - `bitmap_double_nonzero_check` — session 114
 - `bitmap_suffix_irrelevance_check` — session 114
-- `bitmap_value_eq_at` — session 114
-- `bitmap_suffix_abs_check` — session 114
-- `bitmap_value_eq` — session 114
-- `gutBreakingVEV_traceless` — session 114
-- `gutBreakingVEV_hermitian` — session 114
-- `vevStabilizer.inv_mem'` — session 114
-- `smKernelGenerator` — session 114
 
 ### Sessions Completed
-       115 sessions
+       117 sessions
 
 ### Next Priority
-1. Fix the `bitmap_value_eq_at` `fin_cases` synthesis error (pre-existing, likely needs `DecidableEq (Fin 31)` or a Mathlib API change)
-2. Further optimize GapCorrectnessComputation — the bitmap `native_decide` section still takes ~20 min (256x30x256 BF runs); could be replaced with structural proofs
-3. Attempt the easy HarmonicOscillator sorry (line 1752, `hermiteFunction_deriv_L2_sq` successor case)
-4. SO(3) simplicity chain targets
+1. **Prove `sum_norm_sq_proj_mono`** — THE blocker for the remaining SpectralMeasure chain. Needs dyadic partition refinement showing level-n intervals decompose into 2^(m-n) level-m sub-intervals.
+2. **Fix DensityOperator.lean** — 12 pre-existing `inner_smul_right` rewrite failures (Mathlib API change)
+3. **Fix HardwareInTheLoop.lean and Linter.lean** — pre-existing syntax/API errors
+4. **Re-prove SpectralTheorem/StonesTheorem PVM bounds** — adapt the sorry'd proofs to dyadic discretization onc

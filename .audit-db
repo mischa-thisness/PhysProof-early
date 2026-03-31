@@ -1,15 +1,15 @@
 {
-  "generated": "2026-03-29T12:58:52.468681",
+  "generated": "2026-03-31T14:46:13.268712",
   "stats": {
-    "total_findings": 27,
+    "total_findings": 28,
     "critical": 0,
     "high": 0,
     "medium": 5,
     "weak": 0,
     "low": 0,
-    "files_audited": 119,
-    "files_with_findings": 15,
-    "files_clean": 104,
+    "files_audited": 124,
+    "files_with_findings": 16,
+    "files_clean": 108,
     "integrity_avg": 91
   },
   "findings": [
@@ -49,7 +49,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2731,
+      "line": 2369,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -123,7 +123,7 @@
     },
     {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 665,
+      "line": 672,
       "declaration": "it_from_bit_not_LHV"
     },
     {
@@ -195,6 +195,13 @@
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
       "line": 367,
       "declaration": "yang_mills_it_from_bit"
+    },
+    {
+      "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Validation/QCDTest.lean",
+      "line": 70,
+      "declaration": "mass_gap_bounded_by_proton"
     }
   ],
   "nodes": [
@@ -567,6 +574,26 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "id": "metatheory_soundness",
+      "label": "Lean4Lean Soundness",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-31"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
+      "id": "metatheory_vexpr",
+      "label": "Lean4Lean VExpr",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-31"
     },
     {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
@@ -1249,7 +1276,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-03-29"
+      "auditDate": "2026-03-31"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1334,7 +1361,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-03-29"
+      "auditDate": "2026-03-31"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -1374,6 +1401,14 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/DigitalTest.lean",
+      "id": "digital_test",
+      "label": "Digital Physics & Spacetime Noise",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Validation/Falsifiability.lean",
       "id": "falsifiability",
       "label": "Falsifiability Pattern",
@@ -1383,6 +1418,14 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/GUTTest.lean",
+      "id": "gut_test",
+      "label": "GUT & Symmetry Breaking Validation",
+      "phase": 9,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Validation/Measurement.lean",
       "id": "measurement",
       "label": "Measurement",
@@ -1390,6 +1433,15 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QCDTest.lean",
+      "id": "qcd_test",
+      "label": "QCD & Mass Gap Validation",
+      "phase": 5,
+      "integrity": 100,
+      "findings": 1,
+      "auditDate": "2026-03-31"
     },
     {
       "file": "PhysProof/Validation/SpectralTest.lean",

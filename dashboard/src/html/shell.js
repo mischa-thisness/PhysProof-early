@@ -2742,6 +2742,30 @@ function _renderGraphInner(graphEl) {
       }
     }
 
+    // Experimental grounding indicator (bottom-left corner, green dot)
+    if (graphColorMode === 'status' && nodeHasGrounding(n)) {
+      var gEntries = getNodeGrounding(n);
+      var hasValidated = gEntries.some(function(g) { return g.entry.status === 'validated' || g.entry.status === 'proved'; });
+      var gDotColor = hasValidated ? 'var(--green)' : 'var(--cyan)';
+      svg += '<circle cx="'+(px-nodeW/2+5)+'" cy="'+(py+nodeH/2-5)+'" r="2.5" style="fill:'+gDotColor+'">'
+        + '<title>' + gEntries.length + ' experimental measurement' + (gEntries.length !== 1 ? 's' : '') + '</title></circle>';
+    }
+
+    // Grounding mode: override node appearance when graphColorMode === 'grounding'
+    if (graphColorMode === 'grounding') {
+      var gEntries2 = getNodeGrounding(n);
+      var gCount = gEntries2.length;
+      var hasV = gEntries2.some(function(g) { return g.entry.status === 'validated' || g.entry.status === 'proved'; });
+      var gStroke = gCount === 0 ? 'var(--text3)' : hasV ? 'var(--green)' : 'var(--cyan)';
+      var gOpacity = gCount === 0 ? '0.35' : '1';
+      svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5"'
+        + ' fill="none" stroke="'+gStroke+'" stroke-width="'+(gCount > 0 ? '2' : '0.8')+'" opacity="'+gOpacity+'"/>';
+      if (gCount > 0) {
+        svg += '<text x="'+(px+nodeW/2-6)+'" y="'+(py-nodeH/2+10)+'" font-size="7" style="fill:'+gStroke+'" text-anchor="end"'
+          + ' font-family="\'JetBrains Mono\', monospace" font-weight="700">' + gCount + '</text>';
+      }
+    }
+
     svg += '</g>';
   });
 
@@ -3372,6 +3396,44 @@ function renderDetail() {
       + 'that doesn\\u2019t exist yet.</div>';
   }
 
+  // 10. Experimental evidence — measurements from PHYS_DATASETS linked to this node
+  var grounding = getNodeGrounding(n);
+  if (grounding.length > 0) {
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title">Experimental evidence (' + grounding.length + ')</div>';
+    var validatedCount = 0, provedEvidenceCount = 0;
+    grounding.forEach(function(g) {
+      if (g.entry.status === 'validated') validatedCount++;
+      if (g.entry.status === 'proved') provedEvidenceCount++;
+    });
+    if (validatedCount > 0 || provedEvidenceCount > 0) {
+      html += '<div style="display:flex;gap:8px;margin-bottom:6px;font-size:9px">';
+      if (provedEvidenceCount > 0) html += '<span style="color:var(--green);font-weight:600">' + provedEvidenceCount + ' proved</span>';
+      if (validatedCount > 0) html += '<span style="color:var(--cyan);font-weight:600">' + validatedCount + ' validated</span>';
+      html += '<span style="color:var(--text3)">' + (grounding.length - validatedCount - provedEvidenceCount) + ' referenced</span>';
+      html += '</div>';
+    }
+    grounding.forEach(function(g) {
+      var e = g.entry;
+      var evColor = e.status === 'proved' ? 'var(--green)' : e.status === 'validated' ? 'var(--cyan)' : e.status === 'formalized' ? 'var(--purple)' : 'var(--text3)';
+      var evIcon = e.status === 'proved' ? '\\u2713' : e.status === 'validated' ? '\\u2714' : e.status === 'formalized' ? '\\u2611' : '\\u25cb';
+      var valueStr = e.value !== null ? (typeof e.value === 'number' && Math.abs(e.value) > 1e4 ? e.value.toExponential(3) : String(e.value)) : '\\u2014';
+      var uncStr = e.uncertainty !== null && e.uncertainty > 0 ? ' \\u00b1 ' + (e.uncertainty > 1e4 ? e.uncertainty.toExponential(1) : String(e.uncertainty)) : '';
+      html += '<div style="border-left:3px solid ' + evColor + ';padding:3px 8px;margin-bottom:3px;border-radius:0 3px 3px 0;background:color-mix(in srgb, var(--bg2) 60%, transparent)">';
+      html += '<div style="display:flex;align-items:center;gap:6px">';
+      html += '<span style="color:' + evColor + ';font-size:10px">' + evIcon + '</span>';
+      html += '<span style="font-size:9px;font-weight:600;color:var(--text)">' + esc(e.name) + '</span>';
+      html += '</div>';
+      html += '<div style="font-size:9px;color:var(--cyan);margin-top:1px">';
+      html += '<span>' + (e.symbol || '') + ' = ' + valueStr + uncStr + '</span>';
+      if (e.unit) html += ' <span style="color:var(--text3)">' + esc(e.unit) + '</span>';
+      html += '</div>';
+      if (e.note) html += '<div style="font-size:8px;color:var(--text3);margin-top:1px;line-height:1.3">' + esc(e.note) + '</div>';
+      html += '</div>';
+    });
+    html += '</div>';
+  }
+
   // Stone's Theorem friendship rock
   if (n.id === "stones_thm") {
     html += '<div style="margin-top:12px;text-align:center">' + stonesRockSVG() + '</div>';
@@ -3803,8 +3865,57 @@ function renderLegend() {
   html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:1.5px;background:var(--amber);border-radius:1px;vertical-align:middle"></span> selected</div>';
   html += '<div class="legend-item" style="margin-left:8px"><span style="display:inline-block;width:18px;height:2px;background:var(--edge-critical);border-radius:1px;vertical-align:middle"></span> critical path</div>';
   html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:1.5px;background:var(--node-stroke-audit);border-radius:1px;vertical-align:middle;border-top:1px dashed var(--node-stroke-audit)"></span> audit gap</div>';
+  html += '<div class="legend-item"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);vertical-align:middle"></span> grounded</div>';
+  html += '<div class="legend-item" style="margin-left:auto"><button class="legend-toggle-btn" onclick="toggleGraphColorMode()" style="font-size:8px;padding:2px 6px;border:1px solid var(--border);border-radius:3px;background:var(--bg2);color:var(--text2);cursor:pointer;font-family:inherit">' + (graphColorMode === 'grounding' ? 'Show status' : 'Show grounding') + '</button></div>';
   html += '</div>';
   legendEl.innerHTML = html;
+}
+
+function toggleGraphColorMode() {
+  graphColorMode = (graphColorMode === 'status') ? 'grounding' : 'status';
+  _groundingCache = null; // force rebuild
+  renderGraph();
+  renderLegend();
+}
+
+// Navigate from data page to graph view and select a node by module path
+function showInGraph(physproofRef) {
+  if (!physproofRef) return;
+  // Convert PhysProof.Foo.Bar -> Foo/Bar.lean to match node.file
+  var filePath = physproofRef.replace(/^PhysProof\\./, '').split('.').join('/') + '.lean';
+  // Find matching node
+  var target = null;
+  NODES.forEach(function(n) {
+    if (!n.file) return;
+    if (n.file === filePath || n.file.indexOf(filePath.replace(/\\.lean$/, '')) >= 0 || filePath.indexOf(n.file.replace(/\\.lean$/, '')) >= 0) {
+      target = n;
+    }
+  });
+  if (!target) {
+    // Try fuzzy match: last segment
+    var lastSeg = filePath.split('/').pop().replace(/\\.lean$/, '');
+    NODES.forEach(function(n) {
+      if (!n.file) return;
+      if (n.file.indexOf(lastSeg) >= 0) target = n;
+    });
+  }
+  // Switch to graph view
+  navigateTo('graph');
+  if (target) {
+    selectedNode = target;
+    syncAPP();
+    // Wait for graph to render, then highlight
+    setTimeout(function() {
+      renderGraph();
+      renderDetail();
+      // Scroll graph node into view
+      var graphEl = document.getElementById('graph');
+      var nodeEl = graphEl && graphEl.querySelector('[data-id="' + target.id + '"]');
+      if (nodeEl) {
+        nodeEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+      }
+    }, 100);
+  }
 }
 
 
@@ -4970,6 +5081,75 @@ var dataViewMode = 'narrative';
 // Map dataset keys to LIVE_DATA_APIS keys for per-dataset refresh
 var DATASET_API_MAP = { pdg: 'pdg', spectral: 'codata' };
 
+// --- Grounding: map Lean module paths to experimental dataset entries ---
+// Builds a lookup from module path fragments (matching node.file) to dataset entries.
+// Called lazily and cached.
+var _groundingCache = null;
+function buildGroundingLookup() {
+  if (_groundingCache) return _groundingCache;
+  var lookup = {}; // key: file path fragment (e.g. "Analysis/UnboundedOperator/SpectralTheorem") -> [{ dataset, entry }]
+  Object.keys(PHYS_DATASETS).forEach(function(dsKey) {
+    PHYS_DATASETS[dsKey].entries.forEach(function(entry) {
+      if (!entry.physproofRef) return;
+      // Convert "PhysProof.Foo.Bar" -> "Foo/Bar"
+      var fileFrag = entry.physproofRef.replace(/^PhysProof\\./, '').split('.').join('/');
+      if (!lookup[fileFrag]) lookup[fileFrag] = [];
+      lookup[fileFrag].push({ datasetKey: dsKey, datasetTitle: PHYS_DATASETS[dsKey].title, entry: entry });
+    });
+  });
+  _groundingCache = lookup;
+  return lookup;
+}
+
+// Get grounding entries for a graph node (by its file path)
+function getNodeGrounding(node) {
+  if (!node || !node.file) return [];
+  var lookup = buildGroundingLookup();
+  var nodePath = node.file.replace(/\\.lean$/, '');
+  var results = [];
+  Object.keys(lookup).forEach(function(frag) {
+    if (nodePath.indexOf(frag) >= 0 || frag.indexOf(nodePath) >= 0) {
+      lookup[frag].forEach(function(item) {
+        // Deduplicate by entry name
+        var exists = results.some(function(r) { return r.entry.name === item.entry.name; });
+        if (!exists) results.push(item);
+      });
+    }
+  });
+  return results;
+}
+
+// Check if a node has any experimental grounding
+function nodeHasGrounding(node) {
+  return getNodeGrounding(node).length > 0;
+}
+
+// Grounding depth for a claim: count unique measurements with verdict 'validates' or 'proved'
+function getClaimGroundingDepth(claim) {
+  var total = 0, validated = 0, proved = 0;
+  if (claim.evidence) {
+    claim.evidence.forEach(function(ev) {
+      total++;
+      if (ev.verdict === 'validates') validated++;
+      else if (ev.verdict === 'proved') proved++;
+    });
+  }
+  return { total: total, validated: validated, proved: proved, grounded: validated + proved };
+}
+
+// Map claim IDs to their associated dataset keys for consolidation
+var CLAIM_DATASET_MAP = {
+  'mass-gap': ['latticeQCD', 'hadronSpectrum'],
+  'bell-nonlocality': ['bellTests'],
+  'bekenstein-info': ['bekenstein'],
+  'spectral-prediction': ['spectral'],
+  'gut-unification': ['gutUnification'],
+  'digital-physics': ['digitalPhysics']
+};
+
+// Graph coloring mode: 'status' (default) or 'grounding'
+var graphColorMode = 'status';
+
 function toggleDataMode() {
   dataViewMode = (dataViewMode === 'narrative') ? 'explorer' : 'narrative';
   history.replaceState(null, '', dataViewMode === 'explorer' ? '/data#explorer' : '/data');
@@ -5016,7 +5196,6 @@ function renderDataView() {
     + '<nav class="data-section-nav" aria-label="Data page sections">'
     + '<a href="#data-claims" class="data-section-nav-link" data-scroll="data-section-claims">Claims</a>'
     + '<a href="#data-pipeline" class="data-section-nav-link" data-scroll="data-section-pipeline">Pipeline</a>'
-    + '<a href="#data-datasets" class="data-section-nav-link" data-scroll="data-section-datasets">Datasets</a>'
     + '<a href="#data-validation" class="data-section-nav-link" data-scroll="data-card-validation">Validation</a>'
     + '</nav>'
     + '</div>'
@@ -5075,41 +5254,7 @@ function renderDataView() {
   html += '<div class="data-card data-card-pipeline">' + renderMassGapPipeline(sorryDb) + '</div>';
   html += '</div>'; // close data-section-band
 
-  // === DATASETS SECTION ===
-  html += '<div id="data-datasets" class="data-card-full data-section-band data-section-datasets">'
-    + '<div class="data-section-header">'
-    + '<h2 class="data-section-title">Experimental Datasets</h2>'
-    + '<p class="data-section-desc">These are the numbers our proofs must be consistent with \\u2014 measurements from real detectors, particle colliders, '
-    + 'and photon experiments, not theoretical predictions. Each entry is tagged with its PhysProof status: '
-    + 'formalized (type-checked), proved (sorry-free), validated (experiment confirms proof), '
-    + 'referenced (connected to a module), target (what we aim to prove), or planned (future work).</p>'
-    + '</div>';
-
-  html += '<div class="data-card-full data-dataset-grid">';
-  Object.keys(PHYS_DATASETS).forEach(function(key) {
-    var ds = PHYS_DATASETS[key];
-    html += '<div class="data-card data-card-dataset">' + renderDatasetSection(key, ds, sorryDb) + '</div>';
-  });
-
-  // Live Data Sources card (inside dataset grid)
-  html += '<div class="data-card data-card-dataset">'
-    + '<h3 class="data-card-title">Live Data Sources</h3>'
-    + '<p class="data-card-desc">Bundled data curated from published results. Click to check for updates from live APIs.</p>'
-    + '<div class="data-api-list">';
-  Object.keys(LIVE_DATA_APIS).forEach(function(key) {
-    var api = LIVE_DATA_APIS[key];
-    html += '<div class="data-api-row">'
-      + '<div><div class="data-api-name">' + esc(api.name) + '</div>'
-      + '<div class="data-api-desc">' + esc(api.description) + '</div></div>'
-      + '<button class="data-api-btn" data-api="' + key + '">' + esc(api.buttonLabel || 'Refresh') + '</button>'
-      + '</div>';
-  });
-  html += '</div></div>';
-
-  html += '</div>'; // close data-dataset-grid
-  html += '</div>'; // close data-section-band
-
-  // === LIVE VALIDATION SECTION (after datasets) ===
+  // === LIVE VALIDATION SECTION (datasets now consolidated into claims above) ===
   html += '<div id="data-validation" class="data-card-full data-section-band data-section-validation">'
     + '<div class="data-card data-card-validation">' + renderLiveValidation() + '</div>'
     + '</div>';
@@ -5157,6 +5302,13 @@ function renderDataView() {
       return;
     }
     // Lean file links — use full openLeanFile (Shiki highlighting, copy button)
+    // Show in graph — navigate to graph view and select the node
+    var graphLink = e.target.closest('[data-show-in-graph]');
+    if (graphLink) {
+      e.preventDefault();
+      showInGraph(graphLink.getAttribute('data-show-in-graph'));
+      return;
+    }
     var leanLink = e.target.closest('[data-lean-file]');
     if (leanLink) {
       e.preventDefault();
@@ -5307,6 +5459,39 @@ function renderClaimCard(c, sorryDb, phases) {
     + '<span class="claim-rich-remains-text">' + esc(c.whatRemains) + '</span>'
     + '</div>';
 
+  // Grounding depth badge
+  var gd = getClaimGroundingDepth(c);
+  html += '<div class="claim-grounding-badge">'
+    + '<span class="claim-grounding-icon" style="color:var(--green)">\\u25C9</span>'
+    + '<span class="claim-grounding-count">' + gd.grounded + '/' + gd.total + '</span>'
+    + '<span class="claim-grounding-label">experimentally grounded</span>'
+    + '</div>';
+
+  // Consolidated datasets — expandable within the claim
+  var claimDatasets = CLAIM_DATASET_MAP[c.id] || [];
+  if (claimDatasets.length > 0) {
+    var hasEntries = claimDatasets.some(function(dk) { return PHYS_DATASETS[dk]; });
+    if (hasEntries) {
+      html += '<details class="claim-datasets-expand">'
+        + '<summary>Experimental datasets (' + claimDatasets.reduce(function(acc, dk) { var ds = PHYS_DATASETS[dk]; return acc + (ds ? ds.entries.length : 0); }, 0) + ' measurements)</summary>'
+        + '<div class="claim-datasets-inner">';
+      claimDatasets.forEach(function(dk) {
+        var ds = PHYS_DATASETS[dk];
+        if (!ds) return;
+        html += '<div class="claim-dataset-block">'
+          + '<div class="claim-dataset-header">'
+          + '<span class="claim-dataset-title">' + esc(ds.title) + '</span>'
+          + '<a href="' + esc(ds.sourceUrl) + '" target="_blank" rel="noopener" class="claim-dataset-source">' + esc(ds.source.split(',')[0]) + '</a>'
+          + '</div>';
+        ds.entries.forEach(function(entry) {
+          html += renderDataEntry(entry, sorryDb);
+        });
+        html += '</div>';
+      });
+      html += '</div></details>';
+    }
+  }
+
   // Paper + source links footer
   var leanPath = c.leanModule ? c.leanModule.split('.').join('/') + '.lean' : '';
   html += '<div class="claim-rich-links">';
@@ -5319,6 +5504,10 @@ function renderClaimCard(c, sorryDb, phases) {
     html += '<a href="#" class="claim-link claim-link-source" data-lean-file="' + leanPath + '">View source</a>';
   } else {
     html += '<span class="claim-link claim-link-source claim-link-disabled" title="No source file linked" aria-disabled="true">View source</span>';
+  }
+  // Show in graph link
+  if (c.leanModule) {
+    html += '<a href="#" class="claim-link claim-link-graph" data-show-in-graph="' + esc(c.leanModule) + '">Show in graph</a>';
   }
   html += '</div>';
 
@@ -7550,6 +7739,7 @@ function renderDataEntry(entry, sorryDb) {
     + '<div class="data-entry-center">'
     + '<span class="data-entry-status ' + statusClass + '">' + statusIcon + ' ' + statusLabel + '</span>'
     + '<a class="data-entry-ref" href="#" data-lean-file="' + entry.physproofRef.split('.').join('/') + '.lean">' + esc(entry.physproofRef.split('.').pop()) + '</a>'
+    + '<a class="data-entry-graph-link" href="#" data-show-in-graph="' + esc(entry.physproofRef) + '" title="Show in dependency graph">graph</a>'
     + '</div>'
     + '<div class="data-entry-right">'
     + '<div class="data-entry-note">' + esc(entry.note) + '</div>'

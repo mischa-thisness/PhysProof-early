@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-29T13:28:55.124356",
+  "generated": "2026-03-31T15:21:26.186784",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -1086,6 +1086,59 @@
           "description": "On Computable Numbers, with an Application to the \\ undecidability that makes Turing completeness meaningful.",
           "urls": [
             "https://doi.org/10.1112/plms/s2-42.1.230"
+          ]
+        }
+      ]
+    },
+    "PhysProof/Foundations/Metatheory/Soundness.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Carneiro 2024",
+          "url": "https://arxiv.org/abs/2403.14064",
+          "description": "Lean4Lean: Verifying a Typechecker for Lean, in Lean. \\ Section 4: Typechecker verification (inferLambda.WF et al.).",
+          "urls": [
+            "https://arxiv.org/abs/2403.14064"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Church 1936",
+          "url": "https://doi.org/10.2307/2371045",
+          "description": "An Unsolvable Problem of Elementary Number Theory. The Church-Turing \\ data, is register-machine (hence BF) computable.",
+          "urls": [
+            "https://doi.org/10.2307/2371045"
+          ]
+        }
+      ]
+    },
+    "PhysProof/Foundations/Metatheory/VExpr.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Carneiro 2024",
+          "url": "https://arxiv.org/abs/2403.14064",
+          "description": "Lean4Lean: Verifying a Typechecker for Lean, in Lean. The first complete \\ slower than C++). Found a real soundness bug in Expr.data.",
+          "urls": [
+            "https://arxiv.org/abs/2403.14064"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Carneiro 2019",
+          "url": "https://github.com/digama0/lean-type-theory/releases/tag/v1.0",
+          "description": "The Type Theory of Lean. Master's thesis, Carnegie Mellon University. \\ rules and the typing judgment.",
+          "urls": [
+            "https://github.com/digama0/lean-type-theory/releases/tag/v1.0"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Coquand & Abel 2020",
+          "url": "https://doi.org/10.1016/j.entcs.2020.08.001",
+          "description": "Failure of Normalization in Impredicative Type Theory with Proof-Irrelevant \\ this is why the typechecker needs a fuel parameter.",
+          "urls": [
+            "https://doi.org/10.1016/j.entcs.2020.08.001"
           ]
         }
       ]
@@ -2829,11 +2882,11 @@
     }
   },
   "stats": {
-    "files_with_references": 74,
-    "total_entries": 294,
+    "files_with_references": 76,
+    "total_entries": 299,
     "by_type": {
-      "PAPER": 142,
-      "TEXTBOOK": 143,
+      "PAPER": 145,
+      "TEXTBOOK": 145,
       "EXPERIMENT": 2,
       "OPEN": 7
     }
