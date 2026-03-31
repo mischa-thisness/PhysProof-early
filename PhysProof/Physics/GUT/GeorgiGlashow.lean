@@ -72,6 +72,30 @@ noncomputable section
 
 namespace PhysProof
 
+/-- For α ∈ Circle ⊆ ℂ, |α^n| = 1, so conj(α^n) · α^n = 1. -/
+private lemma circle_star_mul_self (α : Circle) (n : ℤ) :
+    starRingEnd ℂ ((α : ℂ) ^ n) * (α : ℂ) ^ n = 1 := by
+  have hn : ‖(α : ℂ) ^ n‖ = 1 := by
+    rw [norm_zpow]; simp [Circle.norm_coe α]
+  rw [← Complex.inv_eq_conj hn, inv_mul_cancel₀ (zpow_ne_zero _ (Circle.coe_ne_zero α))]
+
+/-- star on matrices commutes with reindex (for the same equiv on both sides). -/
+private lemma star_reindex_eq (M : Matrix (Fin 3 ⊕ Fin 2) (Fin 3 ⊕ Fin 2) ℂ) :
+    star (Matrix.reindex finSumFinEquiv finSumFinEquiv M) =
+    Matrix.reindex finSumFinEquiv finSumFinEquiv (star M) := by
+  change (Matrix.reindex finSumFinEquiv finSumFinEquiv M).conjTranspose = _
+  rw [Matrix.conjTranspose_reindex]; rfl
+
+/-- For M ∈ U(n) and α ∈ Circle, (α^k • M)ᴴ * (α^k • M) = 1.
+    The scalar |α^k|² = 1 and Mᴴ M = 1. -/
+private lemma scaled_unitary_ct_mul {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ)
+    (hM : M ∈ Matrix.unitaryGroup (Fin n) ℂ) (α : Circle) (k : ℤ) :
+    ((α : ℂ) ^ k • M).conjTranspose * ((α : ℂ) ^ k • M) = 1 := by
+  rw [Matrix.conjTranspose_smul, smul_mul_assoc, mul_smul_comm, smul_smul]
+  rw [show star ((α : ℂ) ^ k) = starRingEnd ℂ ((α : ℂ) ^ k) from rfl]
+  rw [circle_star_mul_self, one_smul]
+  exact Matrix.mem_unitaryGroup_iff'.mp hM
+
 /-!
 ### SU(5) as a gauge group
 -/
@@ -137,14 +161,44 @@ theorem inclSM_SU5_mem (h : Matrix.specialUnitaryGroup (Fin 3) ℂ)
     (g : Matrix.specialUnitaryGroup (Fin 2) ℂ)
     (α : Circle) :
     inclSM_SU5 h g α ∈ Matrix.specialUnitaryGroup (Fin 5) ℂ := by
-  sorry
-  -- SORRY STATUS: SM embedding lands in SU(5)
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Show det(blockdiag(α⁻²h, α³g)) = det(α⁻²h) · det(α³g)
-  --   = (α⁻²)³ det(h) · (α³)² det(g) = α⁻⁶ · 1 · α⁶ · 1 = 1.
-  --   Unitarity: blockdiag(A,B)† · blockdiag(A,B) = blockdiag(A†A, B†B)
-  --   = blockdiag(I₃, I₂) = I₅ since h ∈ SU(3) and g ∈ SU(2).
-  -- REFERENCE: Baez & Huerta, §3.1
+  rw [Matrix.mem_specialUnitaryGroup_iff]
+  set B := Matrix.fromBlocks
+    ((α : ℂ) ^ (-(2 : ℤ)) • (h : Matrix (Fin 3) (Fin 3) ℂ)) 0 0
+    ((α : ℂ) ^ (3 : ℤ) • (g : Matrix (Fin 2) (Fin 2) ℂ))
+  -- First prove Bᴴ * B = 1 at the fromBlocks level (before reindex)
+  have hBu : B.conjTranspose * B = 1 := by
+    simp only [B, Matrix.fromBlocks_conjTranspose, Matrix.conjTranspose_zero,
+      Matrix.fromBlocks_multiply, Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add]
+    rw [scaled_unitary_ct_mul _ (Matrix.specialUnitaryGroup_le_unitaryGroup h.prop) α _,
+        scaled_unitary_ct_mul _ (Matrix.specialUnitaryGroup_le_unitaryGroup g.prop) α _]
+    exact Matrix.fromBlocks_one
+  refine ⟨?_, ?_⟩
+  · -- Unitarity: reindex preserves Bᴴ * B = 1
+    rw [Matrix.mem_unitaryGroup_iff']
+    show star (Matrix.reindex finSumFinEquiv finSumFinEquiv B) *
+         Matrix.reindex finSumFinEquiv finSumFinEquiv B = 1
+    -- star(reindex B) = reindex(Bᴴ) via conjTranspose_reindex
+    change (Matrix.reindex finSumFinEquiv finSumFinEquiv B).conjTranspose *
+      Matrix.reindex finSumFinEquiv finSumFinEquiv B = 1
+    rw [Matrix.conjTranspose_reindex]
+    -- Combine: reindex(Bᴴ) * reindex(B) = reindex(Bᴴ * B) via submatrix_mul_equiv
+    simp only [Matrix.reindex_apply, Matrix.submatrix_mul_equiv]
+    rw [hBu]
+    exact Matrix.submatrix_one_equiv _
+  · -- Determinant: det(reindex(fromBlocks(α⁻²h, 0, 0, α³g))) = α⁻⁶ · 1 · α⁶ · 1 = 1
+    show (Matrix.reindex finSumFinEquiv finSumFinEquiv B).det = 1
+    rw [Matrix.det_reindex_self]
+    simp only [B, Matrix.det_fromBlocks_zero₁₂]
+    simp only [Matrix.det_smul, Fintype.card_fin]
+    have hd : (↑h : Matrix (Fin 3) (Fin 3) ℂ).det = 1 := h.prop.2
+    have gd : (↑g : Matrix (Fin 2) (Fin 2) ℂ).det = 1 := g.prop.2
+    rw [hd, gd, mul_one, mul_one]
+    -- (α⁻²)³ · (α³)² = α⁻⁶ · α⁶ = 1
+    have h1 : ((α : ℂ) ^ (-(2 : ℤ))) ^ (3 : ℕ) = (α : ℂ) ^ (-(6 : ℤ)) := by
+      rw [← zpow_natCast, ← zpow_mul]; norm_num
+    have h2 : ((α : ℂ) ^ (3 : ℤ)) ^ (2 : ℕ) = (α : ℂ) ^ (6 : ℤ) := by
+      rw [← zpow_natCast, ← zpow_mul]; norm_num
+    rw [h1, h2, zpow_neg, inv_mul_cancel₀ (zpow_ne_zero _ (Circle.coe_ne_zero α))]
 
 /-- The SM embedding as a group homomorphism from the Standard Model group to SU(5).
 
@@ -244,12 +298,22 @@ def fiveBarRep : LieGroupRep SU5 (Fin 5 → ℂ) where
     }
     map_one' := by
       ext v i
-      sorry -- SORRY STATUS: conjugate of identity is identity action on vectors
-      -- DIFFICULTY: Easy
-      -- STRATEGY: star of identity matrix entries: conj(δ_{ij}) = δ_{ij}, then sum reduces
+      -- conj(δ_{ij}) = δ_{ij}, so ∑ j, conj(1_ij) * v_j = v_i
+      simp [Matrix.one_apply]
     map_mul' := by
-      intro g1 g2; ext v i
-      sorry -- SORRY STATUS: representation respects multiplication (matrix conjugation)
+      intro g1 g2
+      apply LinearMap.ext; intro v; funext i
+      -- ∑_j conj((g₁g₂)_{ij}) v_j = ∑_k conj(g₁_{ik}) (∑_j conj(g₂_{kj}) v_j)
+      -- LHS: ρ(g₁g₂) applied to v at index i
+      -- RHS: (ρ(g₁) ∘ ρ(g₂)) applied to v at i, which is definitionally ρ(g₁)(ρ(g₂)(v))(i)
+      show ∑ j, starRingEnd ℂ ((g1 * g2).val i j) * v j =
+           ∑ k, starRingEnd ℂ (g1.val i k) *
+             (∑ j, starRingEnd ℂ (g2.val k j) * v j)
+      -- Unfold (g₁g₂).val = g₁.val * g₂.val and expand matrix multiplication
+      show ∑ j, starRingEnd ℂ ((g1.val * g2.val) i j) * v j = _
+      simp only [Matrix.mul_apply, map_sum, map_mul, Finset.sum_mul]
+      rw [Finset.sum_comm]
+      congr 1; ext k; rw [Finset.mul_sum]; congr 1; ext j; ring
   }
 
 /-- The 10-dimensional representation: the antisymmetric tensor ∧²(ℂ⁵).
