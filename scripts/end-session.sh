@@ -154,6 +154,24 @@ PID_CONTAGION=$!
 ) > "$TMPDIR_END/bridge-output" &
 PID_BRIDGE=$!
 
+# 7. Pantograph trace analysis (proof search trees → journal sections + patterns)
+PANTOGRAPH_BIN="/home/mischa/projects/Pantograph/.lake/build/bin/repl"
+if [ -x "$PANTOGRAPH_BIN" ]; then
+    (
+        python3 scripts/pantograph-trace.py --markdown --update-patterns 2>/dev/null || echo "(trace analysis skipped)"
+    ) > "$TMPDIR_END/pantograph-trace" &
+    PID_PANTO_TRACE=$!
+
+    # 8. Pantograph calibration (empirical difficulty measurement)
+    (
+        python3 scripts/pantograph-calibrate.py --update 2>/dev/null || echo "(calibration skipped)"
+    ) > "$TMPDIR_END/pantograph-calibrate" &
+    PID_PANTO_CALIBRATE=$!
+else
+    PID_PANTO_TRACE=""
+    PID_PANTO_CALIBRATE=""
+fi
+
 # Wait for Phase A
 wait $PID_SORRY      || echo "  (sorry scan failed)"
 wait $PID_REFS       || echo "  (reference scan failed)"
@@ -161,6 +179,16 @@ wait $PID_VACUOUS    || echo "  (vacuous check failed)"
 wait $PID_SIG_DRIFT  || echo "  (signature drift failed)"
 wait $PID_CONTAGION  || echo "  (contagion check failed)"
 wait $PID_BRIDGE     || echo "  (journal bridge failed)"
+
+# Wait for Pantograph jobs (if running)
+if [ -n "${PID_PANTO_TRACE:-}" ]; then
+    wait $PID_PANTO_TRACE     || echo "  (pantograph trace failed)"
+    wait $PID_PANTO_CALIBRATE || echo "  (pantograph calibration failed)"
+    PANTO_TRACE_OUT=$(cat "$TMPDIR_END/pantograph-trace" 2>/dev/null || echo "")
+    PANTO_CALIBRATE_OUT=$(cat "$TMPDIR_END/pantograph-calibrate" 2>/dev/null || echo "")
+    echo "  Pantograph trace: $(echo "$PANTO_TRACE_OUT" | head -1)"
+    echo "  Pantograph calibration: $(echo "$PANTO_CALIBRATE_OUT" | tail -1)"
+fi
 
 # Read Phase A results
 IFS='|' read -r TOTAL DONE READY < "$TMPDIR_END/sorry-stats" || { TOTAL=0; DONE=0; READY=0; }
@@ -280,9 +308,9 @@ with open('$LATEST') as f:
 found = []
 missing = []
 for section in REQUIRED:
-    # Match heading with optional parenthetical suffix
+    # Match heading with optional parenthetical suffix (case-insensitive)
     pattern = r'^## ' + re.escape(section)
-    if re.search(pattern, content, re.MULTILINE):
+    if re.search(pattern, content, re.MULTILINE | re.IGNORECASE):
         found.append(section)
     else:
         # Try common variants
@@ -290,12 +318,12 @@ for section in REQUIRED:
             'What we proved': ['What I proved', 'Progress'],
             'What should happen next': ['Next session should', 'Next session'],
             'What worked': [\"What worked / what didn't\", \"What didn't work\"],
-            'How this connects to the mass gap': ['Mass gap', 'It from Bit'],
+            'How this connects to the mass gap': ['Mass gap'],
             'Sorry status changes': ['Sorry status'],
         }
         matched = False
         for v in variants.get(section, []):
-            if re.search(r'^## ' + re.escape(v), content, re.MULTILINE):
+            if re.search(r'^## ' + re.escape(v), content, re.MULTILINE | re.IGNORECASE):
                 found.append(section)
                 matched = True
                 break
@@ -366,6 +394,30 @@ echo "  Sorry docs: $(echo "$SORRY_DOCS_OUT" | head -1)"
 # ══════════════════════════════════════════════════════════════════════
 echo "-> Phase C: Cleanup..."
 
+# Activity log rotation: archive entries older than 30 days
+ACTIVITY_LOG="JOURNAL/activity.log"
+if [ -f "$ACTIVITY_LOG" ]; then
+    LINE_COUNT=$(wc -l < "$ACTIVITY_LOG" 2>/dev/null || echo 0)
+    if [ "$LINE_COUNT" -gt 5000 ]; then
+        mkdir -p JOURNAL/activity-archive
+        ARCHIVE_NAME="JOURNAL/activity-archive/activity-$(date +%Y-%m).log"
+        # Keep last 3000 lines in active log, archive the rest
+        ARCHIVE_LINES=$((LINE_COUNT - 3000))
+        head -n "$ARCHIVE_LINES" "$ACTIVITY_LOG" >> "$ARCHIVE_NAME"
+        tail -n 3000 "$ACTIVITY_LOG" > "${ACTIVITY_LOG}.tmp"
+        mv "${ACTIVITY_LOG}.tmp" "$ACTIVITY_LOG"
+        echo "  Activity log: archived $ARCHIVE_LINES lines to $ARCHIVE_NAME (kept 3000)"
+    fi
+fi
+
+# Pantograph checkpoint pruning (remove checkpoints older than 5 sessions)
+if [ -d .proof-checkpoints ] && [ -x "$PANTOGRAPH_BIN" ]; then
+    PRUNE_OUT=$(bash scripts/pantograph-pickle.sh prune --max-age 5 2>/dev/null || echo "")
+    if [ -n "$PRUNE_OUT" ]; then
+        echo "  Checkpoints: $PRUNE_OUT"
+    fi
+fi
+
 # Worktree cleanup
 WORKTREE_COUNT=0
 while IFS= read -r wt_path; do
@@ -412,25 +464,32 @@ echo "-> Phase D: Committing + pushing..."
 git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db .audit-db .references-db .contagion-db \
     .signature-registry .proof-metrics-db JOURNAL/ JOURNAL/session-*.md scripts/ \
     dashboard/ dashboard-v2/ \
+    .tactic-index.json .proof-patterns.json .tactic-invocations.json \
     Makefile lakefile.toml lean-toolchain PhysProof.lean README.md .gitignore \
-    .claude/sessions/ docs/ .devlog/ Linter.lean 2>/dev/null || true
+    .claude/sessions/ docs/ .devlog/ Linter.lean tests/ 2>/dev/null || true
 
 # Safety net: also add any tracked files that are modified but not yet staged
 git diff --name-only | xargs -r git add 2>/dev/null || true
 
-COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && echo "  Committed" || {
+COMMIT_OK=0
+COMMIT_OUTPUT=$(git commit -m "$MSG" 2>&1) && { echo "  Committed"; COMMIT_OK=1; } || {
     if echo "$COMMIT_OUTPUT" | grep -q "nothing to commit"; then
         echo "  (nothing to commit)"
+        COMMIT_OK=1  # nothing to commit is fine
     else
         echo "  Commit failed:"
         echo "$COMMIT_OUTPUT" | sed 's/^/    /'
     fi
 }
 
-if git push origin main 2>&1; then
-    echo "  Forgejo: pushed ($(git rev-parse --short HEAD))"
+if [ "$COMMIT_OK" -eq 1 ]; then
+    if git push origin main 2>&1; then
+        echo "  Forgejo: pushed ($(git rev-parse --short HEAD))"
+    else
+        echo "  Forgejo: push failed"
+    fi
 else
-    echo "  Forgejo: push failed"
+    echo "  !! Skipping push — commit failed"
 fi
 
 # ══════════════════════════════════════════════════════════════════════
@@ -439,41 +498,35 @@ fi
 # The session_end event should tell a STORY — what was achieved, what
 # was discovered, what the key insight was. Observers watching the live
 # dashboard should feel the session's impact.
+#
+# Gated on Phase D: only emit if commit succeeded (or nothing to commit).
 # ══════════════════════════════════════════════════════════════════════
+if [ "$COMMIT_OK" -eq 0 ]; then
+    echo "-> Phase E: SKIPPED (commit failed — not emitting session_end)"
+else
 echo "-> Phase E: Syncing + emitting..."
 
 SID=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "?")
 
 # Build a rich session recap message for the live feed
 SESSION_RECAP=$(python3 -c "
-import re, glob
+import sys, os, glob
+sys.path.insert(0, os.path.join(os.getcwd(), 'scripts'))
+from journal_utils import extract_proved_names, extract_goal
 
 new_proofs = $NEW_PROOFS
 total_done = $DONE
 total_open = $TOTAL
 
-# Extract proved theorems from sorry status changes (cleanest source)
-proved_names = []
 journals = sorted(glob.glob('JOURNAL/session-*.md'), reverse=True)
+proved_names = []
+goal = ''
 if journals:
     with open(journals[0]) as f:
         content = f.read()
-    m = re.search(r'## Sorry status changes?\s*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
-    if m:
-        for line in m.group(1).split('\n'):
-            if '**done**' in line or '→ done' in line:
-                nm = re.search(r'\x60([a-zA-Z_][a-zA-Z0-9_.]*)\x60', line)
-                if nm:
-                    proved_names.append(nm.group(1))
+    proved_names = extract_proved_names(content)
+    goal = extract_goal(content)
 
-# Extract goal for narrative context
-goal = ''
-if journals:
-    gm = re.search(r'^## Goal\s*\n(.+)', content, re.MULTILINE)
-    if gm:
-        goal = gm.group(1).strip()[:100]
-
-# Build the recap — this goes to the live dashboard feed
 parts = []
 if new_proofs > 0:
     parts.append(f'{new_proofs} proved')
@@ -494,7 +547,7 @@ print(''.join(parts)[:500])
 
 # Parallel: dashboard sync, SourceHut sync, session recap emit, usage stats
 (
-    SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>&1
+    SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>&1  # SKIP_BRIDGE: already bridged in Phase A
 ) > "$TMPDIR_END/dashboard-sync" &
 PID_DASH=$!
 
@@ -518,7 +571,9 @@ PID_EMIT_STATS=$!
 # If proofs were made, emit individual proved events for the feed
 if [ "$NEW_PROOFS" -gt 0 ]; then
     python3 -c "
-import json, re, glob, subprocess, os
+import sys, os, glob, subprocess
+sys.path.insert(0, os.path.join(os.getcwd(), 'scripts'))
+from journal_utils import extract_proved_names
 
 journals = sorted(glob.glob('JOURNAL/session-*.md'), reverse=True)
 if not journals:
@@ -526,27 +581,12 @@ if not journals:
 with open(journals[0]) as f:
     content = f.read()
 
-# Find sorry status changes: name → done
-m = re.search(r'## Sorry status changes?\s*\n(.*?)(?=\n## |\Z)', content, re.DOTALL)
-if not m:
-    exit()
-
-emit = os.path.join(os.path.dirname(os.path.abspath('$0')), 'scripts', 'emit.sh')
-for line in m.group(1).split('\n'):
-    if '**done**' in line or '→ done' in line:
-        nm = re.search(r'\`([^\`]+)\`', line)
-        if nm:
-            name = nm.group(1)
-            # Extract approach if present (text after the status marker)
-            approach = ''
-            am = re.search(r'(?:\*\*done\*\*|→ done)[^—]*—\s*(.*)', line)
-            if am:
-                approach = am.group(1).strip()[:200]
-            msg = f'{name} proved'
-            if approach:
-                msg += f': {approach}'
-            subprocess.run([emit, 'proved', name, msg],
-                          timeout=5, capture_output=True)
+names = extract_proved_names(content)
+emit = os.path.join(os.getcwd(), 'scripts', 'emit.sh')
+for name in names:
+    msg = f'{name} proved'
+    subprocess.run([emit, 'proved', name, msg],
+                  timeout=5, capture_output=True)
 " 2>/dev/null || true &
 PID_EMIT_PROOFS=$!
 fi
@@ -578,6 +618,8 @@ echo "  Live feed: $SESSION_RECAP"
 
 # Kill sysmetrics daemon (no longer needed after session ends)
 pkill -f 'emit-sysmetrics.py' 2>/dev/null && echo "  Sysmetrics: daemon stopped" || true
+
+fi  # end COMMIT_OK gate for Phase E
 
 # ══════════════════════════════════════════════════════════════════════
 # SUMMARY

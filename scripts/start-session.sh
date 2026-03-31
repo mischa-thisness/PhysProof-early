@@ -78,6 +78,54 @@ if ! bash scripts/sorry-scan.sh 2>.sorry-scan-errors; then
 fi
 
 # ══════════════════════════════════════════════════════════════════════
+# STEP 2.5: PANTOGRAPH ENRICHMENT (goal states + tactic index)
+#
+# Runs after sorry-scan to enrich .sorry-db with structured goal states
+# from Pantograph, build the tactic recommendation index, and resolve
+# key symbols for top sorrys. These feed into the briefing and agents.
+# ══════════════════════════════════════════════════════════════════════
+PANTOGRAPH_BIN="/home/mischa/projects/Pantograph/.lake/build/bin/repl"
+if [ -x "$PANTOGRAPH_BIN" ]; then
+    echo "-> [2.5/10] Pantograph enrichment (goal states + tactic index)..."
+
+    # 2.5a. Goal state extraction (enriches .sorry-db with goal_state fields)
+    (
+        python3 scripts/pantograph-scan.py --timeout 60 2>"$TMPDIR_SESSION/pantograph-scan-errors" || true
+    ) > "$TMPDIR_SESSION/pantograph-scan.out" &
+    PID_PANTO_SCAN=$!
+
+    # Wait for scan before running index + inspect (they depend on scan output)
+    wait $PID_PANTO_SCAN || echo "   (pantograph scan failed)"
+    PANTO_SCAN_OUT=$(cat "$TMPDIR_SESSION/pantograph-scan.out" 2>/dev/null || echo "")
+    echo "   Scan: $(echo "$PANTO_SCAN_OUT" | tail -1)"
+
+    # 2.5b + 2.5c: Tactic index + symbol inspection (parallel, both read scan output)
+    (
+        python3 scripts/pantograph-index.py 2>/dev/null || echo "(tactic index failed)"
+    ) > "$TMPDIR_SESSION/pantograph-index.out" &
+    PID_PANTO_INDEX=$!
+
+    (
+        python3 scripts/pantograph-inspect.py --max 20 --timeout 60 2>/dev/null || echo "(inspect failed)"
+    ) > "$TMPDIR_SESSION/pantograph-inspect.out" &
+    PID_PANTO_INSPECT=$!
+
+    wait $PID_PANTO_INDEX   || echo "   (tactic index failed)"
+    wait $PID_PANTO_INSPECT || echo "   (symbol inspect failed)"
+
+    PANTO_INDEX_OUT=$(cat "$TMPDIR_SESSION/pantograph-index.out" 2>/dev/null || echo "")
+    PANTO_INSPECT_OUT=$(cat "$TMPDIR_SESSION/pantograph-inspect.out" 2>/dev/null || echo "")
+    echo "   Index: $(echo "$PANTO_INDEX_OUT" | tail -1)"
+    echo "   Inspect: $(echo "$PANTO_INSPECT_OUT" | tail -1)"
+else
+    echo "-> [2.5/10] Pantograph: not installed (skipping enrichment)"
+    echo "   Install: cd /home/mischa/projects/Pantograph && lake build"
+    PANTO_SCAN_OUT=""
+    PANTO_INDEX_OUT=""
+    PANTO_INSPECT_OUT=""
+fi
+
+# ══════════════════════════════════════════════════════════════════════
 # STEP 3: STATS (from sorry-db, needed for briefing header + terminal)
 # ══════════════════════════════════════════════════════════════════════
 echo "-> [3/10] Computing stats..."
@@ -493,6 +541,72 @@ $PROOF_METRICS_OUT
 ### Noncomputable audit (constructive computability)
 $NONCOMPUTABLE_OUT
 
+## Pantograph intelligence
+
+### Goal states extracted
+$PANTO_SCAN_OUT
+
+### Tactic recommendation index
+$PANTO_INDEX_OUT
+
+### Symbol resolution (top sorrys)
+$PANTO_INSPECT_OUT
+
+### Goal states for top targets
+$(python3 -c "
+import json
+try:
+    with open('.sorry-db') as f:
+        db = json.load(f)
+    sorrys = [s for s in db.get('sorrys', [])
+              if s.get('status') != 'done' and s.get('goal_state')]
+    # Sort by blocks count (impact)
+    sorrys.sort(key=lambda s: len(s.get('blocks', [])), reverse=True)
+    for s in sorrys[:9]:
+        name = s.get('decl_name', s.get('name', '?'))
+        gs = s.get('goal_state', '')
+        imports = s.get('suggested_imports', [])
+        print(f'#### \`{name}\`')
+        print(f'\`\`\`lean')
+        print(gs)
+        print(f'\`\`\`')
+        if imports:
+            print(f'Suggested imports: {\", \".join(imports[:5])}')
+        print()
+except Exception as e:
+    print(f'(goal state display failed: {e})')
+" 2>/dev/null || echo "(no goal states available — run make pantograph-scan)")
+
+### Tactic suggestions for top targets
+$(python3 -c "
+import json
+try:
+    with open('.tactic-index.json') as f:
+        index = json.load(f)
+    with open('.sorry-db') as f:
+        db = json.load(f)
+    sorrys = [s for s in db.get('sorrys', [])
+              if s.get('status') != 'done' and s.get('goal_state')]
+    sorrys.sort(key=lambda s: len(s.get('blocks', [])), reverse=True)
+    patterns = index.get('patterns', {})
+    for s in sorrys[:5]:
+        name = s.get('decl_name', s.get('name', '?'))
+        gs = s.get('goal_state', '')
+        # Simple pattern matching: look for head category
+        matches = []
+        for pat, tactics in patterns.items():
+            if any(kw in gs.lower() for kw in pat.lower().split('_')[:2]):
+                for t in tactics[:3]:
+                    matches.append(t.get('tactic', '?'))
+        if matches:
+            print(f'- \`{name}\`: try {', '.join(matches[:3])}')
+except:
+    pass
+" 2>/dev/null || true)
+
+### Proof checkpoints (resumable)
+$(bash scripts/pantograph-pickle.sh list 2>/dev/null || echo "(no checkpoints)")
+
 ## Top proof targets (ranked by impact)
 $TARGETS
 
@@ -597,6 +711,17 @@ $LEAN_SNAPSHOT
 5. **Otherwise**: pick the top-ranked ready sorry from the targets above
 6. **Work loop**: edit -> \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) -> emit events -> fix -> repeat
 7. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg>\` throughout the session. Aim for 15-25 events per session.
+8. **Pantograph proof search**: Before manual proof work, try \`python3 scripts/pantograph-search.py --name <sorry> --save-trace --verbose\`
+   - Queries Loogle + LeanSearch for candidate lemmas automatically
+   - Tries tactic battery with tree search and backtracking
+   - If it finds the proof, you just need to transcribe the tactic sequence into the .lean file
+   - Use \`python3 scripts/lemma-search.py --goal "<goal state>"\` for manual lemma discovery
+9. **Pantograph emit**: Use \`./scripts/pantograph-emit.sh <type> <target> <msg>\` for structured events:
+   - \`goal_state\`: emit the actual Lean goal when starting a sorry
+   - \`eureka\`: emit when a tactic collapses the goal dramatically
+   - \`loogle_hit\` / \`leansearch_hit\`: emit when external search finds a key lemma
+10. **Checkpoints**: If you close some subgoals but can't finish, save progress:
+    \`bash scripts/pantograph-pickle.sh save <sorry_name> <state_id> <module>\`
    Standard: strategy, attempt, code, error, insight, proved, stuck, build.
    Reasoning (emit 3-5 per session): pivot, discovery, translation, counterexample, dependency, difficulty_revision, axiom_alarm, pattern.
 8. **Before ending**, write \`$SESSION_FILE\`. Required sections listed in CLAUDE.md "Session Journal Requirements" (11 minimum).
