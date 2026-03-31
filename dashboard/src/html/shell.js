@@ -1672,9 +1672,19 @@ function mergeApiData(sorrys) {
       });
       if (fm.difficulties.length > 0) n.difficulty = diffOrder[maxDiff];
     } else if (n.status !== "planned" && n.sorry > 0) {
-      // File not in sorry-db means all sorrys were eliminated
-      n.sorry = 0;
-      n.status = "done";
+      // File not in sorry-db — check if ANY sorry-db entry partially matches this file
+      // before assuming all sorrys were eliminated (prevents false "done" marking)
+      var hasPartialMatch = sorrys.some(function(s) {
+        var sf = (s.file || "").replace(/^PhysProof\//, "");
+        return sf.indexOf(n.file.replace(/\.lean$/, "")) >= 0 && s.status !== "done";
+      });
+      if (hasPartialMatch) {
+        // Found open sorrys — don't mark done
+        n.status = "ready";
+      } else {
+        n.sorry = 0;
+        n.status = "done";
+      }
     }
   });
 }
