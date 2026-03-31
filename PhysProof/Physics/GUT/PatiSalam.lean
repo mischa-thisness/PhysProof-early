@@ -124,24 +124,65 @@ private def inclSM_PS_SU4 (h : Matrix.specialUnitaryGroup (Fin 3) ℂ) :
     (Matrix.fromBlocks (h : Matrix (Fin 3) (Fin 3) ℂ) 0 0 (1 : Matrix (Fin 1) (Fin 1) ℂ))
 
 /-- Helper: the SU(2)_R component of the SM → PS embedding.
-    Embeds U(1) diagonally in SU(2)_R. -/
+    Embeds U(1) diagonally in SU(2)_R via α ↦ diag(α, α⁻¹).
+
+    Note: the correct embedding is diag(α, ᾱ) = diag(α, α⁻¹) (since |α|=1),
+    NOT diag(α, α) which would have det = α² ≠ 1 in general. -/
 private def inclSM_PS_SU2R (α : Circle) : Matrix (Fin 2) (Fin 2) ℂ :=
-  Matrix.diagonal (fun _ => (α : ℂ))
+  Matrix.diagonal (![↑α, ↑(α⁻¹)])
 
 private theorem inclSM_PS_SU4_mem (h : Matrix.specialUnitaryGroup (Fin 3) ℂ) :
     inclSM_PS_SU4 h ∈ Matrix.specialUnitaryGroup (Fin 4) ℂ := by
-  sorry
-  -- SORRY STATUS: Prove blockdiag(h, 1) ∈ SU(4) — need det=1 and unitarity
-  -- DIFFICULTY: Easy
-  -- STRATEGY: det(blockdiag(h,1)) = det(h)·det(1) = 1. Unitarity from h unitary + I unitary.
+  rw [Matrix.mem_specialUnitaryGroup_iff]
+  obtain ⟨hU, hD⟩ := h.2
+  constructor
+  · -- Unitarity: A * star A = 1
+    rw [Matrix.mem_unitaryGroup_iff]
+    simp only [inclSM_PS_SU4, Matrix.star_eq_conjTranspose]
+    rw [Matrix.conjTranspose_reindex]
+    simp only [Matrix.reindex_apply]
+    rw [Matrix.submatrix_mul_equiv]
+    rw [Matrix.fromBlocks_conjTranspose, Matrix.fromBlocks_multiply]
+    simp only [Matrix.conjTranspose_zero, Matrix.conjTranspose_one,
+               Matrix.mul_zero, Matrix.zero_mul, Matrix.one_mul,
+               add_zero, zero_add]
+    -- Now the 1×1 block is just 1; need ↑h * conjTranspose ↑h = 1
+    have h1 : (↑h : Matrix (Fin 3) (Fin 3) ℂ) * Matrix.conjTranspose (↑h) = 1 := by
+      rwa [← Matrix.star_eq_conjTranspose, ← Matrix.mem_unitaryGroup_iff]
+    rw [h1, Matrix.fromBlocks_one, Matrix.submatrix_one_equiv]
+  · -- det = 1
+    simp only [inclSM_PS_SU4, Matrix.reindex_apply, Matrix.det_submatrix_equiv_self,
+               Matrix.det_fromBlocks_zero₂₁, Matrix.det_one, mul_one]
+    exact hD
 
 private theorem inclSM_PS_SU2R_mem (α : Circle) :
     inclSM_PS_SU2R α ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
-  sorry
-  -- SORRY STATUS: Prove diagonal(α,α) ∈ SU(2) — need |α|²=1 and det = α² = ...
-  -- DIFFICULTY: Easy (but det(diag(α,α)) = α² ≠ 1 in general!)
-  -- NOTE: This embedding is approximate — the correct SU(2)_R embedding involves
-  --   diag(α, ᾱ) or a specific representation, not diag(α, α).
+  rw [Matrix.mem_specialUnitaryGroup_iff]
+  constructor
+  · -- Unitarity: diag(α, α⁻¹) * star(diag(α, α⁻¹)) = 1
+    rw [Matrix.mem_unitaryGroup_iff]
+    simp only [inclSM_PS_SU2R, Matrix.star_eq_conjTranspose, Matrix.diagonal_conjTranspose,
+               Matrix.diagonal_mul_diagonal]
+    -- Each diagonal entry z * star z = |z|² = 1 for z on the unit circle
+    ext i j
+    simp only [Matrix.diagonal_apply, Matrix.one_apply]
+    split
+    · -- Each diagonal entry z * conj z = 1 for z on the unit circle
+      subst_eqs; fin_cases i <;> dsimp
+      · -- i=0: ↑α * star ↑α = 1
+        change (↑α : ℂ) * starRingEnd ℂ ↑α = 1
+        rw [← Circle.coe_inv_eq_conj, Circle.coe_inv]
+        exact mul_inv_cancel₀ (Circle.coe_ne_zero α)
+      · -- i=1: (↑α)⁻¹ * star((↑α)⁻¹) = 1
+        -- Goal: (↑α)⁻¹ * (starRingEnd ℂ) (↑α)⁻¹ = 1  [i.e. α⁻¹ * conj(α⁻¹)]
+        -- conj(α⁻¹) = conj(α)⁻¹ = α, so α⁻¹ * α = 1
+        rw [map_inv₀]  -- (starRingEnd ℂ) (↑α)⁻¹ → ((starRingEnd ℂ) ↑α)⁻¹
+        rw [← Circle.coe_inv_eq_conj, Circle.coe_inv, ← mul_inv]
+        simp [Circle.coe_ne_zero]
+    · rfl
+  · -- det = α * α⁻¹ = 1
+    simp only [inclSM_PS_SU2R, Matrix.det_diagonal, Fin.prod_univ_two]
+    simp [-Circle.coe_mul]
 
 /-- The embedding of the Standard Model into the Pati-Salam group.
 
@@ -163,30 +204,36 @@ def inclSM_PS : StandardModelGroup →* PatiSalamGroup where
     refine Prod.ext ?_ (Prod.ext rfl ?_)
     · -- SU(4) component
       apply Subtype.ext
-      show inclSM_PS_SU4 1 = ↑(1 : Matrix.specialUnitaryGroup (Fin 4) ℂ)
+      change inclSM_PS_SU4 1 = ↑(1 : Matrix.specialUnitaryGroup (Fin 4) ℂ)
       simp only [inclSM_PS_SU4, Submonoid.coe_one]
       rw [Matrix.fromBlocks_one]
       exact Matrix.submatrix_one_equiv finSumFinEquiv.symm
     · -- SU(2)_R component
       apply Subtype.ext
-      show inclSM_PS_SU2R 1 = ↑(1 : Matrix.specialUnitaryGroup (Fin 2) ℂ)
-      simp only [inclSM_PS_SU2R, Circle.coe_one, Matrix.diagonal_one, Submonoid.coe_one]
+      change inclSM_PS_SU2R 1 = ↑(1 : Matrix.specialUnitaryGroup (Fin 2) ℂ)
+      simp only [inclSM_PS_SU2R, inv_one, Circle.coe_one, Submonoid.coe_one]
+      ext i j
+      fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
   map_mul' := by
     intro ⟨h₁, g₁, α₁⟩ ⟨h₂, g₂, α₂⟩
     refine Prod.ext ?_ (Prod.ext rfl ?_)
     · -- SU(4) component: fromBlocks multiply block-wise
       apply Subtype.ext
-      show inclSM_PS_SU4 (h₁ * h₂) =
+      change inclSM_PS_SU4 (h₁ * h₂) =
            inclSM_PS_SU4 h₁ * inclSM_PS_SU4 h₂
       simp only [inclSM_PS_SU4, Submonoid.coe_mul, Matrix.reindex_apply]
       rw [Matrix.submatrix_mul_equiv, Matrix.fromBlocks_multiply]
       simp [Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add]
     · -- SU(2)_R component: diagonal multiply
       apply Subtype.ext
-      show inclSM_PS_SU2R (α₁ * α₂) =
+      change inclSM_PS_SU2R (α₁ * α₂) =
            inclSM_PS_SU2R α₁ * inclSM_PS_SU2R α₂
-      simp only [inclSM_PS_SU2R, Circle.coe_mul]
-      exact (Matrix.diagonal_mul_diagonal _ _).symm
+      simp only [inclSM_PS_SU2R, mul_inv_rev, Circle.coe_mul, Circle.coe_inv]
+      ext i j
+      simp only [Matrix.diagonal_mul_diagonal', Matrix.diagonal_apply]
+      split
+      · subst_eqs; fin_cases i <;> simp [mul_comm]
+      · rfl
 
 /-- The kernel of SM → PS is Z₃ (not Z₆ as for SU(5)).
 
