@@ -3152,6 +3152,7 @@ function renderDetail() {
         html += '<div class="detail-sorry">';
         html += '<span class="detail-sorry-name">' + esc(s.name || 'unknown') + '</span>';
         if (s.description) html += '<div class="detail-sorry-desc">' + renderInline(s.description) + '</div>';
+        if (s.goal_state) html += '<div class="detail-goal-state"><div class="detail-goal-state-label">Goal State</div><pre class="detail-goal-state-code">' + esc(s.goal_state) + '</pre></div>';
         html += '</div>';
       });
       html += '</div>';
@@ -3676,7 +3677,8 @@ var ICONS = {
   session_start:'\\u2192', session_end:'\\u25a1', note:'\\u00b7', hypothesis:'\\u2690',
   context:'\\u25a8', limits:'\\u25a8', sysmetrics:'\\u2261',
   pivot:'\\u21bb', discovery:'\\u2603', translation:'\\u2194', counterexample:'\\u2298',
-  dependency:'\\u2193', difficulty_revision:'\\u2195', axiom_alarm:'\\u26a0', pattern:'\\u2261'
+  dependency:'\\u2193', difficulty_revision:'\\u2195', axiom_alarm:'\\u26a0', pattern:'\\u2261',
+  goal_state:'?', tactic_progress:'\\u25b8', eureka:'!', loogle_hit:'L', leansearch_hit:'S'
 };
 var TYPE_LABELS = {
   attempt:'attempt', error:'error', insight:'insight', proved:'proved',
@@ -3684,7 +3686,8 @@ var TYPE_LABELS = {
   build:'build', lakebuild:'lake build', session_start:'session', session_end:'done', note:'note', hypothesis:'hypothesis',
   context:'context', limits:'limits', sysmetrics:'sysmetrics',
   pivot:'pivot', discovery:'discovery', translation:'translation', counterexample:'counterexample',
-  dependency:'dependency', difficulty_revision:'difficulty', axiom_alarm:'axiom alarm', pattern:'pattern'
+  dependency:'dependency', difficulty_revision:'difficulty', axiom_alarm:'axiom alarm', pattern:'pattern',
+  goal_state:'goal', tactic_progress:'tactic', eureka:'eureka', loogle_hit:'loogle', leansearch_hit:'leansearch'
 };
 var TYPE_COLORS = {
   proved:'var(--green)', error:'var(--red)', insight:'#a28de8',
@@ -3693,7 +3696,8 @@ var TYPE_COLORS = {
   sysmetrics:'var(--text3)', limits:'var(--cyan)', lakebuild:'var(--cyan)',
   pivot:'var(--ev-pivot)', discovery:'var(--ev-discovery)', translation:'var(--ev-translation)', counterexample:'var(--ev-counterexample)',
   dependency:'var(--ev-dependency)', difficulty_revision:'var(--warning-text)', axiom_alarm:'var(--ev-axiom-alarm)', pattern:'var(--ev-pattern)',
-  reasoning:'var(--ev-discovery)'
+  reasoning:'var(--ev-discovery)',
+  goal_state:'var(--cyan)', tactic_progress:'var(--text2)', eureka:'#FFD700', loogle_hit:'var(--ev-discovery)', leansearch_hit:'var(--ev-discovery)'
 };
 
 function formatEventMessage(e) {
@@ -4297,7 +4301,7 @@ function renderLiveView() {
     + '</div>'
     + renderSysmetricsWidget()
     + '<div id="event-filters" style="padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--border)">'
-    + ['all','proved','discovery','insight','pivot','strategy','stuck','error','build','lakebuild','milestone'].map(function(f) {
+    + ['all','proved','eureka','discovery','insight','pivot','strategy','stuck','error','build','lakebuild','milestone'].map(function(f) {
         var fc = TYPE_COLORS[f] || 'var(--text3)';
         return '<button class="nav-link event-filter-btn' + (f === 'all' ? ' active' : '') + '" data-filter="' + f + '" style="font-size:8px;padding:2px 8px' + (f !== 'all' ? ';border-color:' + fc + '44' : '') + '">' + f + '</button>';
       }).join('')
@@ -4313,7 +4317,8 @@ function renderLiveView() {
         var isInfra = e.type === 'sysmetrics' || e.type === 'context' || e.type === 'limits';
         var isRawBuild = e.type === 'lakebuild' && e.target && e.target.indexOf('raw:') === 0;
         var displayTarget = isRawBuild ? e.target.slice(4) : e.target;
-        return '<div class="event ev-' + esc(e.type) + (isInfra ? ' ev-infra' : '') + (isRawBuild ? ' ev-lakebuild-raw' : '') + '" style="' + (isInfra ? 'display:none' : '') + '">'
+        var isEureka = e.type === 'eureka';
+        return '<div class="event ev-' + esc(e.type) + (isInfra ? ' ev-infra' : '') + (isRawBuild ? ' ev-lakebuild-raw' : '') + (isEureka ? ' ev-eureka-card' : '') + '" style="' + (isInfra ? 'display:none' : '') + '">'
           + '<div class="event-top">'
           + '<div class="event-icon">' + (ICONS[e.type] || '\\u00b7') + '</div>'
           + '<div class="event-type" style="color:' + (TYPE_COLORS[e.type] || 'var(--text3)') + '">' + esc(TYPE_LABELS[e.type] || e.type) + (isRawBuild ? ' <span style="opacity:0.5;font-weight:400">raw</span>' : '') + '</div>'
@@ -4327,7 +4332,7 @@ function renderLiveView() {
             })() : '')
           + '<div class="event-time">' + relTime(e.timestamp) + '</div>'
           + '</div>'
-          + (e.message && e.type !== 'code' && !isRawBuild ? '<div class="event-message">' + formatEventMessage(e) + '</div>' : '')
+          + (e.message && e.type !== 'code' && !isRawBuild ? '<div class="event-message">' + (isEureka ? '<em>' : '') + formatEventMessage(e) + (isEureka ? '</em>' : '') + '</div>' : '')
           + (e.type === 'code' && e.message ? '<div class="event-code">' + esc(e.message) + '</div>' : '')
           + (isRawBuild && e.message ? '<div class="event-code">' + esc(e.message) + '</div>' : '')
           + (e.branch ? '<div class="event-branch">&#9095; ' + esc(e.branch) + ' ' + esc(e.git_hash || '') + '</div>' : '')
