@@ -3224,6 +3224,274 @@ function renderDetail() {
     html += '</div>';
   }
 
+  // 10. Intelligence sections (proof replay, attempt timeline, critical path, similar sorrys, dead-ends, difficulty gauge)
+  var allSorrysDetail = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
+  var nodePathDetail = n.file ? n.file.replace(/\\.lean$/, '') : '';
+  var nodeSorrysAll = nodePathDetail ? allSorrysDetail.filter(function(s) {
+    if (!s.file) return false;
+    var sf = s.file.replace(/\\.lean$/, '');
+    return sf.indexOf(nodePathDetail) >= 0;
+  }) : [];
+
+  // 10a. Proof Replay — for proved sorrys with proof_trace.proof_tactics
+  var provedWithReplay = nodeSorrysAll.filter(function(s) {
+    return s.status === 'done' && s.proof_trace && s.proof_trace.proof_tactics && s.proof_trace.proof_tactics.length > 0;
+  });
+  if (provedWithReplay.length > 0) {
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title">Proof replay</div>';
+    provedWithReplay.forEach(function(s) {
+      html += '<div style="margin-bottom:6px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span>';
+      if (s.proof_trace.elapsed) html += '<span style="font-size:8px;color:var(--text3);margin-left:6px">' + esc(String(s.proof_trace.elapsed)) + '</span>';
+      html += '</div>';
+      var tactics = s.proof_trace.proof_tactics;
+      var maxSteps = 12;
+      var shown = tactics.length > maxSteps ? tactics.slice(0, maxSteps) : tactics;
+      var sources = s.proof_trace.proof_sources || [];
+      shown.forEach(function(t, i) {
+        html += '<div class="proof-replay-step">';
+        html += '<span class="proof-replay-num">' + (i + 1) + '</span>';
+        html += '<span class="proof-replay-tactic">' + esc(typeof t === 'string' ? t : (t.tactic || String(t))) + '</span>';
+        var src = sources[i] || (typeof t === 'object' ? t.source : '');
+        if (src) html += '<span class="proof-replay-src">' + esc(String(src)) + '</span>';
+        html += '</div>';
+      });
+      if (tactics.length > maxSteps) {
+        html += '<div style="font-size:8px;color:var(--text3);padding-left:20px">+' + (tactics.length - maxSteps) + ' more steps</div>';
+      }
+    });
+    html += '</div>';
+  }
+
+  // 10b. Attempt History Timeline — for sorrys with attempt_history or strategy_evolution
+  var sorrysWithAttempts = nodeSorrysAll.filter(function(s) {
+    return (s.attempt_history && s.attempt_history.length > 0) || (s.strategy_evolution && s.strategy_evolution.length > 0);
+  });
+  if (sorrysWithAttempts.length > 0) {
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title">Attempt history</div>';
+    sorrysWithAttempts.forEach(function(s) {
+      var entries = s.attempt_history || s.strategy_evolution || [];
+      if (entries.length === 0) return;
+      html += '<div style="margin-bottom:4px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span>';
+      if (s.checkpoint) html += '<span style="font-size:8px;color:var(--amber);margin-left:4px" title="Checkpoint at session ' + (s.checkpoint_session || '?') + '">\uD83D\uDCBE</span>';
+      html += '</div>';
+      html += '<div class="attempt-timeline">';
+      var maxEntries = 10;
+      var showEntries = entries.length > maxEntries ? entries.slice(entries.length - maxEntries) : entries;
+      showEntries.forEach(function(a) {
+        var result = (a.result || '').toLowerCase();
+        var cls = result === 'success' ? 'success' : result === 'fail' || result === 'failure' ? 'fail' : 'partial';
+        var icon = result === 'success' ? '\u2713' : result === 'fail' || result === 'failure' ? '\u2717' : '\u25D0';
+        var approach = a.strategy || a.approach || '';
+        if (approach.length > 30) approach = approach.substring(0, 30) + '\u2026';
+        html += '<div class="attempt-entry ' + cls + '" title="' + esc(a.strategy || a.approach || '') + '">';
+        html += '<span class="attempt-session">S' + (a.session || '?') + '</span>';
+        html += '<span class="attempt-icon">' + icon + '</span>';
+        if (approach) html += '<span class="attempt-approach">' + esc(approach) + '</span>';
+        html += '</div>';
+      });
+      if (entries.length > maxEntries) {
+        html += '<span style="font-size:8px;color:var(--text3)">+' + (entries.length - maxEntries) + ' earlier</span>';
+      }
+      html += '</div>';
+    });
+    html += '</div>';
+  }
+
+  // 10c. Critical Path — trace blocks[] transitively to final targets
+  if (blocksNodes.length > 0) {
+    var sorryMap = {};
+    allSorrysDetail.forEach(function(s) { if (s.name) sorryMap[s.name] = s; });
+    // BFS from this node through blocks[] chains
+    var visited = {};
+    visited[n.id] = true;
+    var chains = [];
+    function traceCriticalPath(startId, chain) {
+      var startNode = NODE_MAP[startId];
+      if (!startNode) return;
+      var nextBlocks = startNode.blocks || [];
+      if (nextBlocks.length === 0) {
+        if (chain.length > 0) chains.push(chain.slice());
+        return;
+      }
+      nextBlocks.forEach(function(bid) {
+        if (visited[bid]) {
+          chain.push(bid);
+          chains.push(chain.slice());
+          chain.pop();
+          return;
+        }
+        visited[bid] = true;
+        chain.push(bid);
+        if (chain.length >= 8) {
+          chains.push(chain.slice());
+        } else {
+          traceCriticalPath(bid, chain);
+        }
+        chain.pop();
+      });
+    }
+    traceCriticalPath(n.id, []);
+    // Pick the longest chain (most interesting)
+    if (chains.length > 0) {
+      chains.sort(function(a, b) { return b.length - a.length; });
+      var bestChain = chains[0];
+      // Check if it reaches a milestone
+      var milestones = ['ym_mass_gap', 'digital_physics', 'grand_unification', 'pregeometry_target'];
+      var reachesMilestone = bestChain.some(function(id) { return milestones.indexOf(id) >= 0; });
+      html += '<div class="detail-section">';
+      html += '<div class="detail-section-title">Critical path' + (reachesMilestone ? ' \u2B50' : '') + '</div>';
+      html += '<div class="critical-chain">';
+      html += '<span class="critical-chain-node" style="border-color:var(--cyan);color:var(--cyan)">' + esc(n.label) + '</span>';
+      bestChain.forEach(function(bid) {
+        html += '<span class="critical-chain-arrow">\u2192</span>';
+        var bn = NODE_MAP[bid];
+        var isMilestone = milestones.indexOf(bid) >= 0;
+        html += '<a href="#" class="critical-chain-node dep-nav-link' + (isMilestone ? ' is-target' : '') + '" data-node-id="' + esc(bid) + '">' + esc(bn ? bn.label : bid) + '</a>';
+      });
+      html += '<span class="critical-chain-hops">' + bestChain.length + ' hop' + (bestChain.length !== 1 ? 's' : '') + '</span>';
+      html += '</div>';
+      if (chains.length > 1) {
+        html += '<div style="font-size:8px;color:var(--text3);margin-top:2px">' + chains.length + ' path' + (chains.length !== 1 ? 's' : '') + ' total</div>';
+      }
+      html += '</div>';
+    }
+  }
+
+  // 10d. Similar Sorrys — find open sorrys sharing key type names from goal_state
+  var openWithGoals = nodeSorrysAll.filter(function(s) {
+    return s.status !== 'done' && s.goal_state;
+  });
+  if (openWithGoals.length > 0) {
+    // Extract capitalized type names from all goal_states for this node
+    var nodeTypeNames = {};
+    openWithGoals.forEach(function(s) {
+      var matches = (s.goal_state || '').match(/\b[A-Z][A-Za-z0-9_]+/g);
+      if (matches) matches.forEach(function(m) { nodeTypeNames[m] = (nodeTypeNames[m] || 0) + 1; });
+    });
+    // Find other open sorrys from OTHER files that share type names
+    var otherSorrys = allSorrysDetail.filter(function(s) {
+      if (!s.goal_state || s.status === 'done') return false;
+      if (!s.file) return false;
+      var sf = s.file.replace(/\\.lean$/, '');
+      return sf.indexOf(nodePathDetail) < 0; // different file
+    });
+    var scored = [];
+    otherSorrys.forEach(function(s) {
+      var matches = (s.goal_state || '').match(/\b[A-Z][A-Za-z0-9_]+/g) || [];
+      var shared = [];
+      matches.forEach(function(m) {
+        if (nodeTypeNames[m] && shared.indexOf(m) < 0) shared.push(m);
+      });
+      if (shared.length >= 2) {
+        scored.push({ sorry: s, shared: shared, score: shared.length });
+      }
+    });
+    scored.sort(function(a, b) { return b.score - a.score; });
+    var topSimilar = scored.slice(0, 5);
+    if (topSimilar.length > 0) {
+      html += '<div class="detail-section">';
+      html += '<div class="detail-section-title">Similar sorrys</div>';
+      topSimilar.forEach(function(item) {
+        // Find which graph node this sorry belongs to
+        var sorryFile = (item.sorry.file || '').replace(/\\.lean$/, '');
+        var targetNode = NODES.find(function(nd) {
+          var nf = (nd.file || '').replace(/\\.lean$/, '');
+          return nf && sorryFile.indexOf(nf) >= 0;
+        });
+        html += '<div style="padding:2px 0">';
+        if (targetNode) {
+          html += '<a href="#" class="similar-sorry-link dep-nav-link" data-node-id="' + esc(targetNode.id) + '">' + esc(item.sorry.name || 'unknown') + '</a>';
+        } else {
+          html += '<span class="similar-sorry-link">' + esc(item.sorry.name || 'unknown') + '</span>';
+        }
+        html += '<span class="similar-sorry-shared">' + item.shared.slice(0, 3).join(', ') + (item.shared.length > 3 ? ' +' + (item.shared.length - 3) : '') + '</span>';
+        html += '</div>';
+      });
+      html += '</div>';
+    }
+  }
+
+  // 10e. Dead-end Summary — show failed tactics/strategies so agents don't repeat mistakes
+  var sorrysWithDeadEnds = nodeSorrysAll.filter(function(s) {
+    return s.status !== 'done' && (
+      (s.dead_ends && s.dead_ends.length > 0) ||
+      (s.proof_trace && s.proof_trace.tree_summary) ||
+      (s.attempt_history && s.attempt_history.some(function(a) { return (a.result || '').toLowerCase() === 'fail' || (a.result || '').toLowerCase() === 'failure'; }))
+    );
+  });
+  if (sorrysWithDeadEnds.length > 0) {
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title">Dead ends</div>';
+    sorrysWithDeadEnds.forEach(function(s) {
+      html += '<div style="margin-bottom:4px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span></div>';
+      // From dead_ends array
+      if (s.dead_ends && s.dead_ends.length > 0) {
+        s.dead_ends.slice(0, 5).forEach(function(de) {
+          html += '<div class="dead-end-item">';
+          html += '<span>\u2717</span>';
+          html += '<span class="dead-end-tactic">' + esc(typeof de === 'string' ? de : (de.tactic || de.strategy || String(de))) + '</span>';
+          if (typeof de === 'object' && de.reason) html += '<span class="dead-end-reason">' + esc(de.reason.substring(0, 80)) + '</span>';
+          html += '</div>';
+        });
+      }
+      // From proof_trace.tree_summary (failed nodes)
+      if (s.proof_trace && s.proof_trace.tree_summary) {
+        var summary = s.proof_trace.tree_summary;
+        if (typeof summary === 'string') {
+          html += '<div class="dead-end-item"><span>\u2717</span><span class="dead-end-reason">' + esc(summary.substring(0, 120)) + '</span></div>';
+        }
+      }
+      // From attempt_history failures
+      var failures = (s.attempt_history || []).filter(function(a) {
+        return (a.result || '').toLowerCase() === 'fail' || (a.result || '').toLowerCase() === 'failure';
+      });
+      failures.slice(-3).forEach(function(f) {
+        var desc = f.strategy || f.reason || 'failed attempt';
+        if (desc.length > 80) desc = desc.substring(0, 80) + '\u2026';
+        html += '<div class="dead-end-item">';
+        html += '<span>\u2717</span>';
+        html += '<span class="dead-end-reason">S' + (f.session || '?') + ': ' + esc(desc) + '</span>';
+        html += '</div>';
+      });
+    });
+    html += '</div>';
+  }
+
+  // 10f. Difficulty Gauge — visual comparison of rated vs measured difficulty
+  var DIFF_RANKS = { 'trivial': 1, 'easy': 2, 'medium': 3, 'hard': 4, 'very_hard': 5, 'research': 6 };
+  var sorrysWithGauge = nodeSorrysAll.filter(function(s) {
+    return s.difficulty && s.measured_difficulty && s.difficulty !== s.measured_difficulty;
+  });
+  // Also show when they match (accurate calibration is worth noting)
+  var sorrysWithGaugeMatch = nodeSorrysAll.filter(function(s) {
+    return s.difficulty && s.measured_difficulty && s.difficulty === s.measured_difficulty;
+  });
+  var allGauge = sorrysWithGauge.concat(sorrysWithGaugeMatch);
+  if (allGauge.length > 0) {
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title">Difficulty calibration</div>';
+    allGauge.forEach(function(s) {
+      var ratedRank = DIFF_RANKS[(s.difficulty || '').toLowerCase()] || 0;
+      var measuredRank = DIFF_RANKS[(s.measured_difficulty || '').toLowerCase()] || 0;
+      var verdict, verdictClass;
+      if (ratedRank === measuredRank) { verdict = 'accurate'; verdictClass = 'accurate'; }
+      else if (ratedRank > measuredRank) { verdict = 'over-estimated'; verdictClass = 'over'; }
+      else { verdict = 'under-estimated'; verdictClass = 'under'; }
+      html += '<div style="margin-bottom:4px">';
+      html += '<span style="font-size:10px;color:var(--text)">' + esc(s.name) + '</span>';
+      html += '<div class="difficulty-gauge">';
+      html += '<span class="difficulty-label rated">' + esc(s.difficulty) + '</span>';
+      html += '<span class="difficulty-vs">\u2192</span>';
+      html += '<span class="difficulty-label measured">' + esc(s.measured_difficulty) + '</span>';
+      html += '<span class="difficulty-verdict ' + verdictClass + '">' + verdict + '</span>';
+      html += '</div>';
+      html += '</div>';
+    });
+    html += '</div>';
+  }
+
   // 9. Millennium box (special case)
   if (n.id === "ym_mass_gap") {
     html += '<div class="millennium-box">Clay Millennium Prize Problem #6. Worth $1,000,000. '
