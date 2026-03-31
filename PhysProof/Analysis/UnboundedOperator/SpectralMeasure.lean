@@ -911,5 +911,7 @@ namespace PhysProof
 assert_no_sorry ProjectionValuedMeasure.ico_dyadic_disjoint
 assert_no_sorry ProjectionValuedMeasure.norm_stepApprox_le
 assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_le
+assert_no_sorry ProjectionValuedMeasure.integralBounded_one
+assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_mono
 end PhysProof
 -- ============================================================

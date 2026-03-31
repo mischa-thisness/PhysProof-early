@@ -67,6 +67,7 @@ import PhysProof.Physics.GUT.StandardModelGroup
 import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Algebra.LieGroup.Representations
 import PhysProof.Linter
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -411,3 +412,10 @@ def protonLifetime_scaling (M_X : ℝ) (α_GUT : ℝ) (m_p : ℝ)
 #check adjoint_decomposition_dim
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry inclSM_SU5_mem
+end PhysProof
+-- ============================================================

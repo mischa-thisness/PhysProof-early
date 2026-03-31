@@ -330,152 +330,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .left-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden; }
 .right-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden; }
 
-/* === Ant Swarm Animation === */
-/* Path: start(title) → bite(5h bar) → deposit(ctx bar end) → bite → deposit → exit(title) */
-/* CSS vars set by JS: --ant-start, --ant-bite, --ant-deposit, --ant-bite-y, --ant-deposit-y */
-.ant-trail { position: fixed; top: 0; left: 0; right: 0; height: 0; pointer-events: none; z-index: 50; }
-.ant { position: absolute; top: -10px; line-height: 1; opacity: 0; will-change: opacity, transform; }
-.ant-1, .ant-2, .ant-3 { animation: none; }
-.ants-active .ant-1 { animation: ant1 120s linear 1 forwards; }
-.ants-active .ant-2 { animation: ant2 130s linear 15s 1 forwards; }
-.ants-active .ant-3 { animation: ant3 115s linear 35s 1 forwards; }
-.ant-svg { width: 16px; height: 10px; display: block; }
-.ant-svg .ant-legs-l { animation: legs-walk-l 0.2s linear infinite; transform-origin: center; }
-.ant-svg .ant-legs-r { animation: legs-walk-r 0.2s linear infinite; transform-origin: center; }
-.ant-cargo { position: absolute; top: -1px; left: 5px; width: 5px; height: 4px; background: var(--ant-cargo); border-radius: 1px; opacity: 0; }
-.ant-1 .ant-cargo, .ant-2 .ant-cargo, .ant-3 .ant-cargo { animation: none; }
-.ants-active .ant-1 .ant-cargo { animation: cargo1 120s linear 1 forwards; }
-.ants-active .ant-2 .ant-cargo { animation: cargo2 130s linear 15s 1 forwards; }
-.ants-active .ant-3 .ant-cargo { animation: cargo3 115s linear 35s 1 forwards; }
-
-@keyframes legs-walk-l { 0%,100% { transform: rotate(-15deg); } 50% { transform: rotate(15deg); } }
-@keyframes legs-walk-r { 0%,100% { transform: rotate(15deg); } 50% { transform: rotate(-15deg); } }
-
-/* BY = var(--ant-bite-y, 18px), DY = var(--ant-deposit-y, 18px) — vertical position of bars */
-/* ── Ant 1 (120s) — steady, moderate wobble ── */
-/* rotate() is FIRST = applied last in screen space, so it rotates the already-flipped ant */
-/* negative = head tilts down, positive = head tilts up */
-/* Bite: dive to bar → chomp → pull chunk below bar → climb back carrying chunk */
-/* Drop: dive to bar → push chunk below bar → release → climb back empty */
-@keyframes ant1 {
-  0%    { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
-  0.8%  { left:var(--ant-start,71%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,0); }
-  2%    { left:65%; opacity:1; transform:rotate(-6deg) scaleX(1) translate(0,3px); }
-  3.5%  { left:58%; opacity:1; transform:rotate(8deg) scaleX(1) translate(0,-4px); }
-  5%    { left:51%; opacity:1; transform:rotate(-8deg) scaleX(1) translate(0,5px); }
-  6.5%  { left:44%; opacity:1; transform:rotate(6deg) scaleX(1) translate(0,-3px); }
-  8%    { left:37%; opacity:1; transform:rotate(-10deg) scaleX(1) translate(0,6px); }
-  9.5%  { left:30%; opacity:1; transform:rotate(4deg) scaleX(1) translate(0,-2px); }
-  10.5% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-25deg) scaleX(1) translate(0,4px); }
-  11.2% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)); }
-  11.8% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)) scale(1.25); }
-  12.1% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-85deg) scaleX(1) translate(0,calc(var(--ant-bite-y,18px) + 16px)) scale(1.1); }
-  12.5% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-70deg) scaleX(1) translate(0,calc(var(--ant-bite-y,18px) + 12px)); }
-  12.8% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,calc(var(--ant-bite-y,18px) + 10px)); }
-  13.4% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-40deg) scaleX(-1) translate(0,calc(var(--ant-bite-y,18px) + 4px)); }
-  14%   { left:var(--ant-bite,21%); opacity:1; transform:rotate(70deg) scaleX(-1) translate(0,4px); }
-  15.2% { left:30%; opacity:1; transform:rotate(8deg) scaleX(-1) translate(0,-5px); }
-  16.5% { left:40%; opacity:1; transform:rotate(-7deg) scaleX(-1) translate(0,4px); }
-  18%   { left:50%; opacity:1; transform:rotate(6deg) scaleX(-1) translate(0,-3px); }
-  19.5% { left:60%; opacity:1; transform:rotate(-8deg) scaleX(-1) translate(0,5px); }
-  21%   { left:70%; opacity:1; transform:rotate(7deg) scaleX(-1) translate(0,-4px); }
-  22.5% { left:80%; opacity:1; transform:rotate(-6deg) scaleX(-1) translate(0,3px); }
-  23.5% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-25deg) scaleX(-1) translate(0,-2px); }
-  24.2% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
-  24.6% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-85deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 14px)) scale(1.15); }
-  25%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 10px)); }
-  25.5% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-50deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 4px)); }
-  26%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(70deg) scaleX(-1) translate(0,-3px); }
-  26.3% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,-3px); }
-  28%   { left:var(--ant-start,71%); opacity:1; transform:rotate(-4deg) scaleX(1) translate(0,2px); }
-  28.5% { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
-  100%  { left:var(--ant-start,71%); opacity:0; }
-}
-@keyframes cargo1 {
-  0%,12.1% { opacity:0; } 12.5% { opacity:1; } 23.5% { opacity:1; } 24.6% { opacity:0; }
-  100% { opacity:0; }
-}
-
-/* ── Ant 2 (130s) — nervous, pauses mid-stride ── */
-@keyframes ant2 {
-  0%    { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
-  0.7%  { left:var(--ant-start,71%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,0); }
-  2%    { left:63%; opacity:1; transform:rotate(10deg) scaleX(1) translate(0,-5px); }
-  3.5%  { left:56%; opacity:1; transform:rotate(-8deg) scaleX(1) translate(0,4px); }
-  4.5%  { left:55%; opacity:1; transform:rotate(2deg) scaleX(1) translate(0,1px); }
-  5.5%  { left:48%; opacity:1; transform:rotate(8deg) scaleX(1) translate(0,-4px); }
-  7%    { left:40%; opacity:1; transform:rotate(-9deg) scaleX(1) translate(0,5px); }
-  8%    { left:39%; opacity:1; transform:rotate(-5deg) scaleX(1) translate(0,3px); }
-  9.5%  { left:31%; opacity:1; transform:rotate(6deg) scaleX(1) translate(0,-3px); }
-  11%   { left:var(--ant-bite,20%); opacity:1; transform:rotate(-25deg) scaleX(1) translate(0,4px); }
-  11.7% { left:var(--ant-bite,20%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)); }
-  12.3% { left:var(--ant-bite,20%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)) scale(1.25); }
-  12.6% { left:var(--ant-bite,20%); opacity:1; transform:rotate(-85deg) scaleX(1) translate(0,calc(var(--ant-bite-y,18px) + 18px)) scale(1.1); }
-  13%   { left:var(--ant-bite,20%); opacity:1; transform:rotate(-70deg) scaleX(1) translate(0,calc(var(--ant-bite-y,18px) + 14px)); }
-  13.3% { left:var(--ant-bite,20%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,calc(var(--ant-bite-y,18px) + 12px)); }
-  13.8% { left:var(--ant-bite,20%); opacity:1; transform:rotate(-45deg) scaleX(-1) translate(0,calc(var(--ant-bite-y,18px) + 5px)); }
-  14.3% { left:var(--ant-bite,20%); opacity:1; transform:rotate(65deg) scaleX(-1) translate(0,3px); }
-  15.5% { left:28%; opacity:1; transform:rotate(8deg) scaleX(-1) translate(0,-5px); }
-  17%   { left:37%; opacity:1; transform:rotate(-7deg) scaleX(-1) translate(0,4px); }
-  18%   { left:38%; opacity:1; transform:rotate(4deg) scaleX(-1) translate(0,-2px); }
-  19.5% { left:48%; opacity:1; transform:rotate(-8deg) scaleX(-1) translate(0,5px); }
-  21%   { left:58%; opacity:1; transform:rotate(7deg) scaleX(-1) translate(0,-4px); }
-  22.5% { left:67%; opacity:1; transform:rotate(-7deg) scaleX(-1) translate(0,4px); }
-  24%   { left:77%; opacity:1; transform:rotate(6deg) scaleX(-1) translate(0,-3px); }
-  25.5% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-25deg) scaleX(-1) translate(0,3px); }
-  26.2% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
-  26.6% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-85deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 16px)) scale(1.15); }
-  27%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 10px)); }
-  27.5% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-45deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 4px)); }
-  28%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(65deg) scaleX(-1) translate(0,-3px); }
-  28.3% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,-3px); }
-  30%   { left:var(--ant-start,71%); opacity:1; transform:rotate(-4deg) scaleX(1) translate(0,2px); }
-  30.5% { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
-  100%  { left:var(--ant-start,71%); opacity:0; }
-}
-@keyframes cargo2 {
-  0%,12.6% { opacity:0; } 13% { opacity:1; } 25.5% { opacity:1; } 26.6% { opacity:0; }
-  100% { opacity:0; }
-}
-
-/* ── Ant 3 (115s) — wanderer, biggest vertical drift ── */
-@keyframes ant3 {
-  0%    { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
-  1%    { left:var(--ant-start,71%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,0); }
-  3%    { left:61%; opacity:1; transform:rotate(12deg) scaleX(1) translate(0,-6px); }
-  5%    { left:52%; opacity:1; transform:rotate(-10deg) scaleX(1) translate(0,5px); }
-  7%    { left:44%; opacity:1; transform:rotate(8deg) scaleX(1) translate(0,-4px); }
-  9%    { left:36%; opacity:1; transform:rotate(-12deg) scaleX(1) translate(0,6px); }
-  11%   { left:28%; opacity:1; transform:rotate(10deg) scaleX(1) translate(0,-5px); }
-  12.5% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-25deg) scaleX(1) translate(0,4px); }
-  13.2% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)); }
-  13.8% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(1) translate(0,var(--ant-bite-y,18px)) scale(1.25); }
-  14.1% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-85deg) scaleX(1) translate(0,calc(var(--ant-bite-y,18px) + 20px)) scale(1.1); }
-  14.5% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-70deg) scaleX(1) translate(0,calc(var(--ant-bite-y,18px) + 14px)); }
-  14.8% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,calc(var(--ant-bite-y,18px) + 10px)); }
-  15.4% { left:var(--ant-bite,21%); opacity:1; transform:rotate(-35deg) scaleX(-1) translate(0,calc(var(--ant-bite-y,18px) + 4px)); }
-  16%   { left:var(--ant-bite,21%); opacity:1; transform:rotate(75deg) scaleX(-1) translate(0,5px); }
-  17.5% { left:32%; opacity:1; transform:rotate(12deg) scaleX(-1) translate(0,-6px); }
-  19.5% { left:43%; opacity:1; transform:rotate(-10deg) scaleX(-1) translate(0,5px); }
-  21.5% { left:53%; opacity:1; transform:rotate(8deg) scaleX(-1) translate(0,-4px); }
-  23.5% { left:63%; opacity:1; transform:rotate(-12deg) scaleX(-1) translate(0,6px); }
-  25.5% { left:74%; opacity:1; transform:rotate(10deg) scaleX(-1) translate(0,-5px); }
-  27.5% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-25deg) scaleX(-1) translate(0,4px); }
-  28.2% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,var(--ant-deposit-y,18px)); }
-  28.6% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-85deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 18px)) scale(1.15); }
-  29%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-80deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 12px)); }
-  29.5% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(-40deg) scaleX(-1) translate(0,calc(var(--ant-deposit-y,18px) + 5px)); }
-  30%   { left:var(--ant-deposit,86%); opacity:1; transform:rotate(70deg) scaleX(-1) translate(0,-4px); }
-  30.3% { left:var(--ant-deposit,86%); opacity:1; transform:rotate(0deg) scaleX(1) translate(0,-4px); }
-  32%   { left:var(--ant-start,71%); opacity:1; transform:rotate(-5deg) scaleX(1) translate(0,3px); }
-  32.5% { left:var(--ant-start,71%); opacity:0; transform:rotate(0deg) scaleX(1) translate(0,0); }
-  100%  { left:var(--ant-start,71%); opacity:0; }
-}
-@keyframes cargo3 {
-  0%,14.1% { opacity:0; } 14.5% { opacity:1; } 27.5% { opacity:1; } 28.6% { opacity:0; }
-  100% { opacity:0; }
-}
-
+/* Ant swarm animation removed */
 .journal-panel { display: flex; flex-direction: column; gap: 0; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow-y: auto; min-height: 0; }
 .journal-panel::-webkit-scrollbar { width: 4px; }
 .journal-panel::-webkit-scrollbar-track { background: transparent; }
@@ -638,6 +493,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 
 .event { padding: 10px 16px; border-bottom: 1px solid color-mix(in srgb, var(--heading-color) 2%, transparent); transition: background .15s; }
 .event:hover { background: color-mix(in srgb, var(--heading-color) 1%, transparent); }
+.event-focused { outline: 1px solid var(--amber); outline-offset: -1px; background: color-mix(in srgb, var(--amber) 4%, transparent) !important; }
 .event-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
 .event-icon { width: 18px; height: 18px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; flex-shrink: 0; }
 .event-type { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
@@ -730,7 +586,6 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 
   /* Hide decorative elements */
   #stickbug-canvas, .stickbug-speech { display: none !important; }
-  .ant-trail { display: none; }
   .sysmetrics-widget { display: none; }
 
   /* Sidebar: stack below graph */
@@ -783,10 +638,8 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   /* Default: show feed (Live tab), hide journals */
   body.mobile-view-live .journal-panel { display: none !important; }
   body.mobile-view-live .feed { display: block !important; }
-  body.mobile-view-live .ant-trail { display: none !important; }
   body.mobile-view-journals .feed { display: none !important; }
   body.mobile-view-journals .journal-panel { display: block !important; }
-  body.mobile-view-journals .ant-trail { display: none !important; }
 
   /* Video popups */
   .alffa-video-popup { width: calc(100vw - 20px) !important; }

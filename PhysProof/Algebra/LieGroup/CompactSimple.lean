@@ -2093,5 +2093,6 @@ assert_no_sorry so_joined_all
 -- assert_no_sorry lieDim_pos  -- skip: transitive sorry
 assert_no_sorry CompactSimpleLieGroup.center_finite
 -- assert_no_sorry so3_no_proper_normal_subgroup  -- skip: sorry in so3_iterate_to_pi_rotation, so3_pi_rotations_cover_all_traces
+assert_no_sorry so3_trace_givens12
 end PhysProof
 -- ============================================================

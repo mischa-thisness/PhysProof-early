@@ -123,12 +123,12 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 | Metric | Value |
 |--------|-------|
 | Lean source files | 127 |
-| Lines of Lean | 72659 |
-| Open sorrys | 158 (precisely typed) |
+| Lines of Lean | 73583 |
+| Open sorrys | 153 (precisely typed) |
 | Proven (sorry -> done) | 371 |
 | Declarations | 2037 (+3497 auto-generated) |
 | Dashboard nodes | 99 (across 7 phases) |
-| Development sessions | 117 |
+| Development sessions | 118 |
 | Integrity checks | 14 dimensions (automated) |
 | Build status | Clean (`lake build` passes) |
 | Lean / Mathlib | 4.29.0-rc6 |
@@ -206,6 +206,7 @@ PhysProof/
       TuringComplete.lean               BF Turing completeness (register machine simulation)
       GapCorrectness.lean               BF gap detector correctness
       ItFromBit.lean                    THE CAPSTONE: spectral gap ⟺ BF output
+      HardwareInTheLoop.lean            Bridge: BF computation ↔ physical hardware
     Metatheory/                          Lean4Lean: verified kernel types (Carneiro 2024)
       VExpr.lean                        VLevel, VExpr, VEnv, fuel-bounded typeCheck model
       Soundness.lean                    Type uniqueness, soundness, kernel-BF bridge
@@ -249,8 +250,19 @@ PhysProof/
     FunctionalIntegral/                 Gaussian measures, reflection positivity
     SpectralGap/CorrelationDecay.lean   Spectral gap ↔ exponential decay
 
+  Validation/                           Experimental physics verification
+    Measurement.lean                    Measurement structure (value ± uncertainty)
+    Consistency.lean                    consistentWith predicate (interval ⊆ bound)
+    TestablePrediction.lean             Generic theory-vs-experiment typeclass
+    BellTest.lean                       Bell inequality tests (4 experiments)
+    BekensteinTest.lean                 Black hole entropy (Sgr A*, M87*)
+    SpectralTest.lean                   Hydrogen 1S-2S spectral test
+    QCDTest.lean                        Strong coupling + proton mass (PDG 2024)
+    GUTTest.lean                        Proton decay limits (Super-K 2020)
+    DigitalTest.lean                    Holometer null result (spacetime noise)
+
   Algebra/LieGroup/                     SU(n), SO(n), compact simple groups, representations
-  Geometry/FiberBundle/                 Principal bundles, connections, curvature, gauge orbits
+  Geometry/FiberBundle/                 Principal bundles, connections, curvature, gauge quotient
   Geometry/Riemannian/HodgeStar.lean    Hodge star on differential forms
 
   Physics/
@@ -266,6 +278,7 @@ PhysProof/
         LCQFT.lean                      Locally covariant QFT functor Loc → Obs (Brunetti-Fredenhagen-Verch)
       FreeField/                        Fock space, free massive scalar
       Constructive/                     Lattice gauge theory, transfer matrix, continuum limit
+        LatticeLimit.lean                 Mass gap survives continuum limit a→0
         SymmetryRecovery.lean             Lattice → continuum symmetry recovery
         ClusterExpansion.lean             Cluster (Mayer) expansion, polymer models
         WickRotation.lean                 Wick rotation, Minkowski ↔ Euclidean bridge

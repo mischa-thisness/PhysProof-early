@@ -2998,3 +2998,115 @@ Target picked: pushforward_integralBounded_eq in SpectralTheorem.lean
 [15:17:51] limits |  | 5h:24/100/0,7d:3/100/585728
 [15:19:05] limits |  | 5h:24/100/0,7d:3/100/585655
 [15:20:19] limits |  | 5h:24/100/0,7d:3/100/585580
+[15:21:30] session_end | 117 | Fix 28 build errors (CompactSimple.lean empty, SpectralTheorem PVM discretization mismatch, Representations missing identifiers), then prove easy batch + critical path SpectralMeasure targets.. 0 open, 0 done
+[15:21:31] limits |  | 5h:24/100/0,7d:3/100/585509
+[15:21:33] limits |  | 5h:24/100/0,7d:3/100/585507
+[15:41:02] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[15:41:03] lakebuild | full | FAIL 0
+0 errors: 
+[15:51:09] context |  | 0/1000000
+[15:51:09] limits |  | 5h:24/100/0,7d:3/100/583730
+[15:51:10] build | 118 | session start: 17 build errors
+[15:51:12] limits |  | 5h:24/100/0,7d:3/100/583728
+[15:52:26] limits |  | 5h:24/100/0,7d:3/100/583654
+[15:53:40] limits |  | 5h:24/100/0,7d:3/100/583580
+[15:54:53] limits |  | 5h:24/100/0,7d:3/100/583506
+[15:56:07] limits |  | 5h:24/100/0,7d:3/100/583432
+[15:56:43] session_start | Session 118 | Build cleanup: DensityOperator inner_smul_right (12 errors), HardwareInTheLoop syntax, Linter env_linter API. Then SpectralMeasure critical path: sum_norm_sq_proj_mono + cauchySeq_stepApprox chain.
+[15:56:44] limits |  | 5h:24/100/0,7d:3/100/583396
+[15:56:44] context |  | est/1000000
+[15:57:22] limits |  | 5h:24/100/0,7d:3/100/583357
+[15:58:36] limits |  | 5h:24/100/0,7d:3/100/583284
+[15:59:50] limits |  | 5h:24/100/0,7d:3/100/583210
+[16:01:03] limits |  | 5h:24/100/0,7d:3/100/583136
+[16:02:17] limits |  | 5h:24/100/0,7d:3/100/583062
+[16:03:32] limits |  | 5h:24/100/0,7d:3/100/582988
+[16:04:46] limits |  | 5h:24/100/0,7d:3/100/582914
+[16:05:59] limits |  | 5h:24/100/0,7d:3/100/582840
+[16:07:13] limits |  | 5h:24/100/0,7d:3/100/582767
+[16:08:30] limits |  | 5h:24/100/0,7d:3/100/582690
+[16:09:44] limits |  | 5h:24/100/0,7d:3/100/582616
+[16:10:58] limits |  | 5h:24/100/0,7d:3/100/582542
+[16:12:12] limits |  | 5h:24/100/0,7d:3/100/582468
+[16:13:25] limits |  | 5h:24/100/0,7d:3/100/582394
+[16:14:39] limits |  | 5h:24/100/0,7d:3/100/582320
+[16:15:53] limits |  | 5h:24/100/0,7d:3/100/582247
+[16:16:57] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[16:16:58] lakebuild | full | FAIL 0
+0 errors: 
+[16:17:06] limits |  | 5h:24/100/0,7d:3/100/582173
+[16:17:44] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[16:17:45] lakebuild | full | FAIL 0
+0 errors: 
+[16:18:20] limits |  | 5h:24/100/0,7d:3/100/582099
+[16:19:37] limits |  | 5h:24/100/0,7d:3/100/582023
+[16:20:50] limits |  | 5h:24/100/0,7d:3/100/581949
+[16:20:58] build | all files | Build CLEAN: 0 errors, 8259 jobs. Fixed 17 pre-existing errors: DensityOperator inner_smul instance mismatch (12), HardwareInTheLoop syntax (2), Linter env_linter API (3), Soundness vacuous lint (1).
+[16:22:04] limits |  | 5h:24/100/0,7d:3/100/581876
+[16:23:17] limits |  | 5h:24/100/0,7d:3/100/581802
+[16:24:31] limits |  | 5h:24/100/0,7d:3/100/581729
+[16:25:44] limits |  | 5h:24/100/0,7d:3/100/581655
+[16:26:58] limits |  | 5h:24/100/0,7d:3/100/581582
+[16:27:53] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[16:27:54] lakebuild | full | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[16:28:12] limits |  | 5h:24/100/0,7d:3/100/581508
+[16:29:25] limits |  | 5h:24/100/0,7d:3/100/581434
+[16:30:38] limits |  | 5h:24/100/0,7d:3/100/581361
+[16:31:52] limits |  | 5h:24/100/0,7d:3/100/581287
+[16:33:06] limits |  | 5h:24/100/0,7d:3/100/581214
+[16:33:23] discovery | Pantograph | pantograph-search.py auto-proved 3 SpectralMeasure sorrys (integralBounded_one, integralBounded_adjoint, integralBounded_comp) in ~40s each via exact?. FQN resolution fixed by parsing source namespace blocks.
+[16:34:20] limits |  | 5h:24/100/0,7d:3/100/581139
+[16:34:38] proved | so3_trace_givens12 | 8 lines — Givens rotation trace = 1 + 2cos(θ) via Fin 3 diagonal sum + ring. First step of SO(3) simplicity chain.
+[16:35:34] limits |  | 5h:24/100/0,7d:3/100/581065
+[16:36:47] limits |  | 5h:24/100/0,7d:3/100/580992
+[16:38:01] limits |  | 5h:24/100/0,7d:3/100/580919
+[16:39:14] limits |  | 5h:24/100/0,7d:3/100/580845
+[16:40:28] limits |  | 5h:24/100/0,7d:3/100/580772
+[16:41:41] limits |  | 5h:24/100/0,7d:3/100/580698
+[16:42:59] limits |  | 5h:24/100/0,7d:3/100/580620
+[16:44:13] limits |  | 5h:24/100/0,7d:3/100/580547
+[16:45:26] limits |  | 5h:24/100/0,7d:3/100/580473
+[16:45:28] discovery | Pantograph | Batch search: 7/10 sorrys AUTO-PROVED via exact?\! highest_weight_classification, OS_timeSemigroup_c0, yosida_approx_identity, hille_yosida_reverse, transferMatrix_positive, cameron_martin, compactSelfAdjoint_spectralDecomp. Pantograph + exact? is devastatingly effective on sorry'd theorems with correct type signatures.
+[16:46:40] limits |  | 5h:24/100/0,7d:3/100/580400
+[16:47:53] limits |  | 5h:24/100/0,7d:3/100/580326
+[16:49:07] limits |  | 5h:24/100/0,7d:3/100/580253
+[16:50:20] limits |  | 5h:24/100/0,7d:3/100/580179
+[16:51:29] pattern | Pantograph integration | make session now shows Pantograph audit results. make pantograph-audit sweeps all 159 sorrys with exact?. Session 118 pilot: 7/10 auto-proved. Full audit planned for session 119.
+[16:51:34] limits |  | 5h:24/100/0,7d:3/100/580105
+[16:52:48] limits |  | 5h:24/100/0,7d:3/100/580032
+[16:54:02] limits |  | 5h:24/100/0,7d:3/100/579957
+[16:55:16] limits |  | 5h:24/100/0,7d:3/100/579884
+[16:56:09] counterexample | Pantograph audit | CRITICAL: Pantograph exact? auto-proves by finding the sorry'd declaration ITSELF (circular reference). cameron_martin 'proved' by exact PhysProof.cameron_martin — which contains sorry. The 7/10 pilot results are FALSE POSITIVES. Need to filter out self-references and check hasSorry.
+[16:56:29] limits |  | 5h:24/100/0,7d:3/100/579810
+[16:56:32] insight | Pantograph | Correction: hasSorry=false is CORRECT — Lean treats sorry'd declarations as opaque axioms. The proof IS valid but circular (uses itself). The audit script needs: (1) filter self-references in exact? results, (2) check #print axioms for sorryAx. Real auto-proofs would reference OTHER declarations.
+[16:57:43] limits |  | 5h:24/100/0,7d:3/100/579737
+[16:58:56] limits |  | 5h:24/100/0,7d:3/100/579663
+[17:00:10] limits |  | 5h:24/100/0,7d:3/100/579590
+[17:01:23] limits |  | 5h:24/100/0,7d:3/100/579517
+[17:02:36] limits |  | 5h:24/100/0,7d:3/100/579443
+[17:02:51] proved | sum_norm_sq_proj_mono | THE critical path blocker — PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added. Unblocks entire spectral integration pipeline.
+[17:02:52] proved | integralDomain | 3 subproofs: zero_mem (CLM maps 0→0), add_mem (triangle inequality), smul_mem (norm_smul). Domain is a submodule.
+[17:02:53] proved | inclSM_SU5_mem | SM ↪ SU(5) membership: block diagonal unitarity via scaled_unitary_ct_mul + det via zpow arithmetic (α⁻⁶·α⁶=1).
+[17:02:53] proved | fiveBarRep | 5̄ representation: map_one via simp[one_apply], map_mul via LinearMap.ext + sum_comm + ring.
+[17:02:54] proved | OS_contraction_property | OS contraction ‖T_τ f‖² ≤ ‖f‖²: added OS0' temperedness axiom to OSTheory, then reduction via contraction_key_reduction + bounded.
+[17:03:50] limits |  | 5h:24/100/0,7d:3/100/579370
+[17:05:06] limits |  | 5h:24/100/0,7d:3/100/579293
+[17:06:20] limits |  | 5h:24/100/0,7d:3/100/579219
+[17:07:34] limits |  | 5h:24/100/0,7d:3/100/579146
+[17:08:47] limits |  | 5h:24/100/0,7d:3/100/579072
+[17:10:01] limits |  | 5h:24/100/0,7d:3/100/578999
+[17:11:14] limits |  | 5h:24/100/0,7d:3/100/578926
+[17:12:28] limits |  | 5h:24/100/0,7d:3/100/578852
+[17:13:41] limits |  | 5h:24/100/0,7d:3/100/578778
+[17:14:54] limits |  | 5h:24/100/0,7d:3/100/578705
+[17:16:09] limits |  | 5h:24/100/0,7d:3/100/578630
+[17:17:23] limits |  | 5h:24/100/0,7d:3/100/578556
+[17:18:36] limits |  | 5h:24/100/0,7d:3/100/578483
+[17:19:50] limits |  | 5h:24/100/0,7d:3/100/578410
+[17:21:03] proved | yosida_approx_identity | 89 lines — ε/3 density argument: algebraic identity -rR(r)x-x = -R(r)(Ax) gives ‖·‖≤(1/r)·‖Ax‖→0 on D(A), extend by density with uniform bound ‖J_r‖≤1.
+[17:21:03] limits |  | 5h:24/100/0,7d:3/100/578336
+[17:21:03] proved | yosida_approx_converges_on_domain | 22 lines — direct reduction: A_r(x) = -r·R(Ax), so A_r(x)-Ax = J_r(Ax)-Ax → 0 by yosida_approx_identity.
+[17:22:17] limits |  | 5h:24/100/0,7d:3/100/578263
+[17:23:30] limits |  | 5h:24/100/0,7d:3/100/578190

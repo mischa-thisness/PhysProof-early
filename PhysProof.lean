@@ -17,6 +17,9 @@ import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.BellTest
 import PhysProof.Validation.BekensteinTest
 import PhysProof.Validation.SpectralTest
+import PhysProof.Validation.QCDTest
+import PhysProof.Validation.GUTTest
+import PhysProof.Validation.DigitalTest
 
 -- Algebra: Lie Groups & Representation Theory
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
@@ -30,6 +33,7 @@ import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Geometry.FiberBundle.Curvature
 import PhysProof.Geometry.FiberBundle.GaugeTransformation
 import PhysProof.Geometry.FiberBundle.AssociatedBundle
+import PhysProof.Geometry.FiberBundle.GaugeQuotient
 
 -- Analysis: Unbounded Operators & Spectral Theory
 import PhysProof.Analysis.UnboundedOperator.Basic
@@ -95,6 +99,7 @@ import PhysProof.Physics.QFT.Constructive.WickRotation
 import PhysProof.Physics.QFT.Constructive.ThermodynamicLimit
 import PhysProof.Physics.QFT.Constructive.RenormalizationGroup
 import PhysProof.Physics.QFT.Constructive.SymmetryRecovery
+import PhysProof.Physics.QFT.Constructive.LatticeLimit
 
 -- Foundations: It from Bit / Computation
 import PhysProof.Foundations.ItFromBit.Brainfuck

@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-31T15:21:26.617024",
+  "generated": "2026-03-31T17:23:33.595783",
   "stats": {
-    "total": 158,
-    "total_sorry_tokens": 231,
-    "done": 429,
+    "total": 153,
+    "total_sorry_tokens": 222,
+    "done": 440,
     "vacuous": 0,
-    "ready": 158,
+    "ready": 153,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -17,40 +17,40 @@
         "done_tokens": 29
       },
       "1": {
-        "open": 44,
-        "done": 91,
-        "open_tokens": 57,
-        "done_tokens": 91
+        "open": 42,
+        "done": 96,
+        "open_tokens": 53,
+        "done_tokens": 96
       },
       "2": {
-        "open": 15,
-        "done": 120,
-        "open_tokens": 17,
-        "done_tokens": 120
+        "open": 14,
+        "done": 121,
+        "open_tokens": 16,
+        "done_tokens": 121
       },
       "3": {
-        "open": 31,
-        "done": 71,
-        "open_tokens": 69,
-        "done_tokens": 71
+        "open": 30,
+        "done": 72,
+        "open_tokens": 68,
+        "done_tokens": 72
       },
       "4": {
-        "open": 16,
-        "done": 45,
-        "open_tokens": 17,
-        "done_tokens": 45
+        "open": 18,
+        "done": 46,
+        "open_tokens": 19,
+        "done_tokens": 46
       },
       "5": {
-        "open": 5,
+        "open": 4,
         "done": 2,
-        "open_tokens": 7,
+        "open_tokens": 6,
         "done_tokens": 2
       },
       "6": {
-        "open": 1,
-        "done": 10,
-        "open_tokens": 1,
-        "done_tokens": 10
+        "open": 2,
+        "done": 11,
+        "open_tokens": 2,
+        "done_tokens": 11
       },
       "7": {
         "open": 8,
@@ -59,10 +59,10 @@
         "done_tokens": 18
       },
       "8": {
-        "open": 13,
-        "done": 10,
-        "open_tokens": 28,
-        "done_tokens": 10
+        "open": 11,
+        "done": 12,
+        "open_tokens": 25,
+        "done_tokens": 12
       },
       "9": {
         "open": 11,
@@ -503,9 +503,9 @@
       "name": "lemma so3_trace_givens12",
       "kind": "lemma",
       "decl_name": "so3_trace_givens12",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The trace of a Givens rotation G\u2081\u2082(\u03b8) is 1 + 2cos(\u03b8).",
       "strategy": "Unfold givensRotation12/givensRotationSO/givensRotation,",
       "reference": "",
@@ -523,7 +523,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T17:23:33.534323",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -538,7 +538,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1685,
+      "line": 1692,
       "name": "lemma so3_pi_rotations_cover_all_traces",
       "kind": "lemma",
       "decl_name": "so3_pi_rotations_cover_all_traces",
@@ -577,7 +577,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1715,
+      "line": 1722,
       "name": "lemma so3_trace_doubling",
       "kind": "lemma",
       "decl_name": "so3_trace_doubling",
@@ -616,7 +616,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1748,
+      "line": 1755,
       "name": "lemma so3_iterate_to_pi_rotation",
       "kind": "lemma",
       "decl_name": "so3_iterate_to_pi_rotation",
@@ -655,7 +655,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1856,
+      "line": 1863,
       "name": "lemma so3_no_proper_normal_subgroup",
       "kind": "lemma",
       "decl_name": "so3_no_proper_normal_subgroup",
@@ -690,7 +690,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1889,
+      "line": 1896,
       "name": "instance instCompactSimpleLieGroupSU",
       "kind": "instance",
       "decl_name": "instCompactSimpleLieGroupSU",
@@ -725,7 +725,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1958,
+      "line": 1965,
       "name": "instance SOSimple",
       "kind": "instance",
       "decl_name": "SOSimple",
@@ -760,7 +760,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2065,
+      "line": 2072,
       "name": "theorem SU2_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU2_is_compact_simple",
@@ -795,7 +795,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2068,
+      "line": 2075,
       "name": "theorem SU3_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU3_is_compact_simple",
@@ -3734,7 +3734,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 238,
+      "line": 240,
       "name": "def generator",
       "kind": "def",
       "decl_name": "generator",
@@ -3767,7 +3767,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 547,
+      "line": 549,
       "name": "theorem semigroup_integral_identity",
       "kind": "theorem",
       "decl_name": "semigroup_integral_identity",
@@ -3810,7 +3810,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 688,
+      "line": 690,
       "name": "theorem generator_isClosed",
       "kind": "theorem",
       "decl_name": "generator_isClosed",
@@ -3853,7 +3853,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1054,
+      "line": 1056,
       "name": "theorem hille_yosida_forward",
       "kind": "theorem",
       "decl_name": "hille_yosida_forward",
@@ -3912,7 +3912,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1656,
+      "line": 1658,
       "name": "theorem yosidaApprox_on_domain",
       "kind": "theorem",
       "decl_name": "yosidaApprox_on_domain",
@@ -3945,13 +3945,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1705,
+      "line": 1707,
       "name": "theorem yosida_approx_identity",
       "kind": "theorem",
       "decl_name": "yosida_approx_identity",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "For x \u2208 D(A), -rR(r)x - x = -R(r)(Ax), and",
       "reference": "Pazy, Lemma 1.3.2",
@@ -3963,7 +3963,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T17:23:33.534676",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -3978,13 +3978,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1735,
+      "line": 1818,
       "name": "theorem yosida_approx_converges_on_domain",
       "kind": "theorem",
       "decl_name": "yosida_approx_converges_on_domain",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "A_r x = -rR(r)(Ax) (algebraic identity on D(A)).",
       "reference": "Pazy, Theorem 1.3.1 (\u2190), step 2",
@@ -3996,7 +3996,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T17:23:33.534682",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4011,7 +4011,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1804,
+      "line": 1907,
       "name": "theorem yosida_exp_contraction",
       "kind": "theorem",
       "decl_name": "yosida_exp_contraction",
@@ -4044,7 +4044,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1898,
+      "line": 2001,
       "name": "theorem exp_diff_bound_of_contraction_commute",
       "kind": "theorem",
       "decl_name": "exp_diff_bound_of_contraction_commute",
@@ -4077,7 +4077,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1928,
+      "line": 2127,
       "name": "theorem yosida_exp_diff_bound_on_domain",
       "kind": "theorem",
       "decl_name": "yosida_exp_diff_bound_on_domain",
@@ -4110,7 +4110,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2004,
+      "line": 2203,
       "name": "theorem yosida_exp_cauchy",
       "kind": "theorem",
       "decl_name": "yosida_exp_cauchy",
@@ -4143,7 +4143,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2136,
+      "line": 2335,
       "name": "theorem hille_yosida_reverse",
       "kind": "theorem",
       "decl_name": "hille_yosida_reverse",
@@ -4176,7 +4176,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2195,
+      "line": 2394,
       "name": "theorem hille_yosida",
       "kind": "theorem",
       "decl_name": "hille_yosida",
@@ -4209,7 +4209,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2470,
+      "line": 2669,
       "name": "theorem lumer_phillips",
       "kind": "theorem",
       "decl_name": "lumer_phillips",
@@ -4366,13 +4366,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 340,
+      "line": 564,
       "name": "theorem sum_norm_sq_proj_mono",
       "kind": "theorem",
       "decl_name": "sum_norm_sq_proj_mono",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Each level-n interval [ik/2^n, (ik+1)/2^n) decomposes into 2^(m-n) level-m",
       "reference": "",
@@ -4389,7 +4389,7 @@
         "spectral_thm"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T17:23:33.534733",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4404,7 +4404,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 360,
+      "line": 584,
       "name": "theorem norm_sq_stepApprox_diff_le",
       "kind": "theorem",
       "decl_name": "norm_sq_stepApprox_diff_le",
@@ -4442,7 +4442,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 377,
+      "line": 601,
       "name": "theorem cauchySeq_stepApprox",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox",
@@ -4480,7 +4480,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 390,
+      "line": 614,
       "name": "def pvmIntegralMap",
       "kind": "def",
       "decl_name": "pvmIntegralMap",
@@ -4518,7 +4518,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 397,
+      "line": 621,
       "name": "theorem norm_pvmIntegralMap_le",
       "kind": "theorem",
       "decl_name": "norm_pvmIntegralMap_le",
@@ -4556,7 +4556,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 402,
+      "line": 626,
       "name": "def pvmIntegralOp",
       "kind": "def",
       "decl_name": "pvmIntegralOp",
@@ -4594,7 +4594,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 411,
+      "line": 635,
       "name": "def sesquilinearFormOfBounded",
       "kind": "def",
       "decl_name": "sesquilinearFormOfBounded",
@@ -4642,7 +4642,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 416,
+      "line": 640,
       "name": "def integralBounded",
       "kind": "def",
       "decl_name": "integralBounded",
@@ -4680,13 +4680,127 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 453,
+      "line": 717,
+      "name": "theorem coveringFamily_disjoint",
+      "kind": "theorem",
+      "decl_name": "coveringFamily_disjoint",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "Helper: disjoint intervals covering \u211d. g(2k) = [k, k+1), g(2k+1) = [-(k+1), -k).",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectrum"
+      ],
+      "blocks": [
+        "bf_bridge",
+        "corr_decay",
+        "digital_physics",
+        "neural_verification",
+        "pvm_bridge",
+        "spectral_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 720,
+      "name": "theorem coveringFamily_iUnion_eq",
+      "kind": "theorem",
+      "decl_name": "coveringFamily_iUnion_eq",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "Helper: disjoint intervals covering \u211d. g(2k) = [k, k+1), g(2k+1) = [-(k+1), -k).",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectrum"
+      ],
+      "blocks": [
+        "bf_bridge",
+        "corr_decay",
+        "digital_physics",
+        "neural_verification",
+        "pvm_bridge",
+        "spectral_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 724,
+      "name": "theorem coveringFamily_partial_sum",
+      "kind": "theorem",
+      "decl_name": "coveringFamily_partial_sum",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "Partial sum of covering family gives [-n, n).",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectrum"
+      ],
+      "blocks": [
+        "bf_bridge",
+        "corr_decay",
+        "digital_physics",
+        "neural_verification",
+        "pvm_bridge",
+        "spectral_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 753,
       "name": "theorem integralBounded_one",
       "kind": "theorem",
       "decl_name": "integralBounded_one",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Once pvmIntegralOp is constructed as the norm-limit of step function",
       "reference": "Reed & Simon Vol. I, Thm VII.2",
@@ -4703,7 +4817,7 @@
         "spectral_thm"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-20T00:00:00",
+      "last_attempt": "2026-03-31T17:23:33.534760",
       "last_attempt_notes": "[session 75] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4718,7 +4832,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 466,
+      "line": 780,
       "name": "theorem integralBounded_comp",
       "kind": "theorem",
       "decl_name": "integralBounded_comp",
@@ -4756,7 +4870,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 478,
+      "line": 792,
       "name": "theorem integralBounded_adjoint",
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
@@ -4794,13 +4908,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 506,
+      "line": 820,
       "name": "def integralDomain",
       "kind": "def",
       "decl_name": "integralDomain",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 3,
+      "sorry_count": 0,
       "description": "",
       "strategy": "The carrier is {x \u2208 H | \u222b |f(\u03bb)|\u00b2 d\u27e8x, E(\u03bb)x\u27e9 < \u221e}.",
       "reference": "Reed & Simon Vol. I, Thm VIII.5",
@@ -4817,7 +4931,7 @@
         "spectral_thm"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-19T00:00:00",
+      "last_attempt": "2026-03-31T17:23:33.534769",
       "last_attempt_notes": "[session 69] [success] truncation characterization",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4832,7 +4946,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 514,
+      "line": 855,
       "name": "theorem integralDomain_dense",
       "kind": "theorem",
       "decl_name": "integralDomain_dense",
@@ -4870,7 +4984,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 517,
+      "line": 858,
       "name": "theorem cauchySeq_truncIntegrals",
       "kind": "theorem",
       "decl_name": "cauchySeq_truncIntegrals",
@@ -4908,7 +5022,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 523,
+      "line": 864,
       "name": "def integralLinearMap",
       "kind": "def",
       "decl_name": "integralLinearMap",
@@ -4946,7 +5060,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 530,
+      "line": 871,
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
@@ -8858,14 +8972,49 @@
       "name": "theorem hardware_agrees_with_abstract",
       "kind": "theorem",
       "decl_name": "hardware_agrees_with_abstract",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 2,
+      "sorry_count": 0,
       "description": "The semantic execution of a computational program on physical hardware.",
       "strategy": "",
       "reference": "",
       "estimated_lines": 0,
-      "blocked_by": [],
+      "blocked_by": [
+        "bf_interpreter",
+        "turing_complete"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-03-31T16:16:12.668002",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean",
+      "line": 65,
+      "name": "theorem hardware_preserves_gap_detection",
+      "kind": "theorem",
+      "decl_name": "hardware_preserves_gap_detection",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "If hardware satisfies the spec and the abstract computation detects a gap (returns `some [1]` at some fuel level), then the hardware also returns `some [1]`.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_interpreter",
+        "turing_complete"
+      ],
       "blocks": [],
       "attempts": 0,
       "last_attempt": null,
@@ -9487,7 +9636,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 234,
+      "line": 235,
       "name": "def godelEncode",
       "kind": "def",
       "decl_name": "godelEncode",
@@ -9521,7 +9670,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 254,
+      "line": 255,
       "name": "theorem typeCheck_rm_simulable",
       "kind": "theorem",
       "decl_name": "typeCheck_rm_simulable",
@@ -9555,7 +9704,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 289,
+      "line": 290,
       "name": "theorem verified_typeCheck_bf_simulable",
       "kind": "theorem",
       "decl_name": "verified_typeCheck_bf_simulable",
@@ -10243,7 +10392,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 470,
+      "line": 480,
       "name": "def DensityOperator.traceRight",
       "kind": "def",
       "decl_name": "DensityOperator.traceRight",
@@ -10280,7 +10429,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 640,
+      "line": 660,
       "name": "def DensityOperator.traceLeft",
       "kind": "def",
       "decl_name": "DensityOperator.traceLeft",
@@ -10317,7 +10466,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 901,
+      "line": 921,
       "name": "theorem strongSubadditivity",
       "kind": "theorem",
       "decl_name": "strongSubadditivity",
@@ -14855,13 +15004,13 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 136,
+      "line": 160,
       "name": "theorem inclSM_SU5_mem",
       "kind": "theorem",
       "decl_name": "inclSM_SU5_mem",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The SM embedding lands in SU(5): the image has determinant 1 and is unitary.",
       "strategy": "det(blockdiag(\u03b1\u207b\u00b2h,\u03b1\u00b3g)) = \u03b1\u207b\u2076\u00b7\u03b1\u2076 = 1; unitarity from blocks",
       "reference": "Baez & Huerta, \u00a73.1",
@@ -14874,7 +15023,7 @@
         "grand_unification"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T17:23:33.536310",
       "last_attempt_notes": "",
       "tags": [
         "phase9",
@@ -14892,7 +15041,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 152,
+      "line": 206,
       "name": "def inclSM",
       "kind": "def",
       "decl_name": "inclSM",
@@ -14932,7 +15081,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 194,
+      "line": 248,
       "name": "theorem inclSM_kernel_isZ6",
       "kind": "theorem",
       "decl_name": "inclSM_kernel_isZ6",
@@ -14968,7 +15117,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 208,
+      "line": 262,
       "name": "theorem inclSM_quotient_injective",
       "kind": "theorem",
       "decl_name": "inclSM_quotient_injective",
@@ -15008,13 +15157,13 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 236,
+      "line": 290,
       "name": "def fiveBarRep",
       "kind": "def",
       "decl_name": "fiveBarRep",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 2,
+      "sorry_count": 0,
       "description": "",
       "strategy": "star of identity matrix entries: conj(\u03b4_{ij}) = \u03b4_{ij}, then sum reduces",
       "reference": "",
@@ -15033,7 +15182,7 @@
         "gut_symmetry_breaking"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T17:23:33.536332",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -15048,7 +15197,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 134,
+      "line": 135,
       "name": "theorem inclSM_PS_SU4_mem",
       "kind": "theorem",
       "decl_name": "inclSM_PS_SU4_mem",
@@ -15084,7 +15233,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 158,
+      "line": 159,
       "name": "theorem inclSM_PS_SU2R_mem",
       "kind": "theorem",
       "decl_name": "inclSM_PS_SU2R_mem",
@@ -15120,7 +15269,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 198,
+      "line": 199,
       "name": "def inclSM_PS",
       "kind": "def",
       "decl_name": "inclSM_PS",
@@ -15156,7 +15305,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 246,
+      "line": 247,
       "name": "theorem inclSM_PS_kernel_isZ3",
       "kind": "theorem",
       "decl_name": "inclSM_PS_kernel_isZ3",
@@ -15961,7 +16110,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
-      "line": 551,
+      "line": 599,
       "name": "def OSTheory.hasMassGap",
       "kind": "def",
       "decl_name": "OSTheory.hasMassGap",
@@ -16440,9 +16589,9 @@
       "name": "theorem OS_contraction_property",
       "kind": "theorem",
       "decl_name": "OS_contraction_property",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Use timeTranslate_comp_theta to rewrite \u03b8(T_\u03c4 f) as T_{-\u03c4}(\u03b8f),",
       "reference": "Glimm & Jaffe, Quantum Physics, Ch. 6 Thm 6.2.1",
@@ -16456,7 +16605,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T17:23:33.536633",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -16471,7 +16620,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1184,
+      "line": 1261,
       "name": "def OS_timeSemigroup",
       "kind": "def",
       "decl_name": "OS_timeSemigroup",
@@ -16506,7 +16655,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1227,
+      "line": 1304,
       "name": "theorem OS_timeSemigroup_c0",
       "kind": "theorem",
       "decl_name": "OS_timeSemigroup_c0",
@@ -16541,7 +16690,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1257,
+      "line": 1334,
       "name": "def OS_Hamiltonian",
       "kind": "def",
       "decl_name": "OS_Hamiltonian",
@@ -16586,7 +16735,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1290,
+      "line": 1367,
       "name": "theorem OS_reconstruction",
       "kind": "theorem",
       "decl_name": "OS_reconstruction",
@@ -16621,7 +16770,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1330,
+      "line": 1407,
       "name": "theorem OS_massGap_implies_Wightman_massGap",
       "kind": "theorem",
       "decl_name": "OS_massGap_implies_Wightman_massGap",
@@ -16656,7 +16805,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1352,
+      "line": 1429,
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "decl_name": "Wightman_massGap_implies_OS_massGap",
@@ -16691,7 +16840,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1385,
+      "line": 1462,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -21727,7 +21876,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 397,
+      "line": 400,
       "name": "theorem ym_wightman_from_os",
       "kind": "theorem",
       "decl_name": "ym_wightman_from_os",
@@ -22737,14 +22886,49 @@
       "statement_typechecks": true
     },
     {
+      "file": "PhysProof/Validation/GUTTest.lean",
+      "line": 73,
+      "name": "theorem su5_minimal_falsified",
+      "kind": "theorem",
+      "decl_name": "su5_minimal_falsified",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "Minimal SU(5) is falsified by proton decay experiments.  Minimal SU(5) predicts \u03c4(p \u2192 e\u207a\u03c0\u2070) ~ 10\u00b3\u00b9 years (Georgi-Glashow 1974). Super-Kamiokande measures \u03c4 > 2.4 \u00d7 10\u00b3\u2074 years. The prediction is incons",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "consistency",
+        "measurement",
+        "testable_prediction"
+      ],
+      "blocks": [
+        "grand_unification"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
       "file": "PhysProof/Validation/QCDTest.lean",
       "line": 56,
       "name": "theorem mass_gap_bounded_by_proton",
       "kind": "theorem",
       "decl_name": "mass_gap_bounded_by_proton",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Theoretical prediction: The mass gap Delta must be less than the proton mass. The proton is a composite state; the gap Delta is the energy of the lowest excitation above the vacuum. If Delta > m_p, th",
       "strategy": "",
       "reference": "",
@@ -22753,6 +22937,41 @@
         "consistency",
         "measurement",
         "weightman_axioms"
+      ],
+      "blocks": [
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-31T16:16:12.671135",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Validation/QCDTest.lean",
+      "line": 84,
+      "name": "theorem proton_mass_supports_gap",
+      "kind": "theorem",
+      "decl_name": "proton_mass_supports_gap",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "TestablePrediction for the proton mass: theory predicts it is strictly positive.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "consistency",
+        "measurement",
+        "testable_prediction"
       ],
       "blocks": [
         "ym_mass_gap"
@@ -22845,7 +23064,7 @@
       ],
       "axiom_count": 10,
       "status": "blocked",
-      "sorry_count": 10
+      "sorry_count": 9
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
@@ -23831,7 +24050,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 4
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -23904,7 +24123,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 16
+      "sorry_count": 14
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -24881,6 +25100,24 @@
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean",
+      "body": "# Verified Hardware-in-the-Loop for Digital Physics\n\nThis module connects Wheeler's abstract \"It from Bit\" thesis to physical computation.\nIt provides the scaffolding to prove that the Brainfuck gap detector behaves\nidentically on verified hardware as it does in abstract Lean semantics.\n\n## Main definitions\n\n- `HardwareSpec` : specification that hardware faithfully executes BF programs\n- `hardware_preserves_gap_detection` : if hardware is faithful and abstract BF detects\n  a gap, then the hardware also detects it\n\n## Physics context\n\nThe key claim of digital physics is that physical computation IS physics \u2014 not\njust a metaphor. If a BF program running on silicon computes `hasGap = true`,\nand we prove that the BF program correctly decides `hasGap` (GapCorrectness.lean),\nand we prove that the hardware faithfully runs the BF program (this file), then\nthe physical device IS a proof witness of the mass gap.\n\n## Connection to the bootstrap\n\nThe Lean kernel checking this very proof is running on silicon whose behavior\nis governed by QCD (the strong force binds the quarks in the CPU's atoms).\nThe mass gap of QCD IS the theorem being checked. This self-reference is the\nheart of the \"It from Bit\" bootstrap.",
+      "id": "hardware_in_the_loop",
+      "label": "Hardware-in-the-Loop Verification",
+      "phase": 6,
+      "difficulty": "very_hard",
+      "blocks": [],
+      "blockedBy": [
+        "bf_interpreter",
+        "bf_turing_complete"
+      ],
+      "desc": "Bridge between abstract BF computation and physical hardware execution.",
+      "relevance": "Closes the loop in Wheeler's \"It from Bit\" \u2014 if the abstract BF gap detector",
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
@@ -26286,6 +26523,23 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
+      "body": "# Gauge Quotient Space\n\nThis module constructs the true physical configuration space of Yang-Mills theory\nas a quotient type `A / G` (connections modulo gauge transformations).\n\n## Main definitions\n\n- `GaugeQuotientSpace` : the quotient `ConnectionForm / GaugeEquivalent`\n- `gaugeSetoid` : the gauge equivalence as a `Setoid`\n\n## Physics context\n\nAny physical observable (Hamiltonian, Wilson loops, etc.) defined on `GaugeQuotientSpace`\nis automatically gauge-invariant \u2014 the Lean type system enforces this. An observable\nthat accidentally depends on the gauge choice simply won't typecheck as a function\non the quotient.\n\n## Design decisions\n\nThis file builds on the existing gauge infrastructure in `GaugeTransformation.lean`,\nwhich already defines `GaugeEquivalent`, `GaugeOrbit`, and proves the equivalence\nrelation properties (`gaugeEquivalent_equiv`). We use `Quotient` to construct the\ntype-theoretic quotient.\n\n-- SORRY STATUS: The quotient type is well-defined but downstream usage (lifting\n-- the Yang-Mills action to the quotient, showing the quotient is a smooth manifold)\n-- requires significant work on infinite-dimensional manifold theory.\n-- DIFFICULTY: Very hard (the moduli space A/G has singularities at reducible connections)\n-- REFERENCE: Donaldson & Kronheimer, \"The Geometry of 4-Manifolds\", Ch. 4",
+      "id": "gauge_quotient",
+      "label": "Gauge Quotient Space",
+      "phase": 2,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "gauge_transform"
+      ],
+      "desc": "Configuration space A/G as quotient of connections by gauge transformations.",
+      "relevance": "The physical configuration space of Yang-Mills theory is A/G \u2014 connections",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
       "body": "# Gauge Transformations: Group Structure and Action on Connections\n\n-- gemini-suggest: Propose formalizing the gauge group as the space of sections of the adjoint bundle `Ad(P) = P \u00d7_G G` where `G` acts on itself by conjugation, using `Mathlib.Topology.FiberBundle.Basic`.\n-- STATUS: ACCEPTED \u2014 correct mathematical formulation. Gauge group = Gamma(Ad(P)) where Ad(P) = P x_G G with conjugation action.\n\nThis file extends the GaugeTransformation defined in PrincipalBundle.lean\nwith group structure, action on connections, gauge orbits, and the Gribov problem.\n\n## Connection to Yang-Mills\n\nGauge transformations are THE fundamental symmetry of Yang-Mills theory. A gauge\ntransformation is a bundle automorphism of the principal bundle P covering the\nidentity on M, equivalently a G-valued function g : M -> G. Under a gauge\ntransformation, the connection transforms as A -> g^{-1} A g + g^{-1} dg (affinely),\nwhile the curvature transforms as F -> g^{-1} F g (homogeneously, in the adjoint\nrepresentation). The Yang-Mills action S[A] = int Tr(F wedge *F) is gauge-invariant.\nThe moduli space of Yang-Mills connections is the quotient A/G of the space of\nconnections by the gauge group -- the Gribov problem shows this quotient has\nnontrivial topology for non-Abelian G.\n\n## Main definitions\n\n* `gaugeActionOnConnection` -- action of gauge transformations on connections\n* `GaugeOrbit` -- the orbit of a connection under gauge transformations\n* `GaugeEquivalent` -- two connections related by a gauge transformation",
       "id": "gauge_transform",
@@ -27375,7 +27629,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 6
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
@@ -27902,7 +28156,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 7
+      "sorry_count": 6
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -28472,6 +28726,27 @@
           "type": "mathlib"
         }
       ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "body": "# Lattice Mass Gap Survives the Continuum Limit\n\nThis file states and develops the key theorem connecting finite-lattice\nmass gap bounds to the continuum Yang-Mills mass gap.\n\n## Main definitions\n\n- `latticeGapSurvivesContinuumLimit` : the mass gap persists as a \u2192 0\n\n## Physics context\n\nOn a finite lattice with spacing `a`, the transfer matrix has a discrete\nspectrum with a computable gap `\u0394(a)`. The question is whether\n`lim_{a\u21920} \u0394(a) > 0` \u2014 i.e., whether the gap survives the continuum limit.\n\nThis requires:\n1. Uniform lower bounds on `\u0394(a)` independent of `a` (from cluster expansion)\n2. The thermodynamic limit `L \u2192 \u221e` commutes with `a \u2192 0`\n3. Osterwalder-Schrader reconstruction gives a Wightman theory with gap \u2265 \u0394\n\n## Connection to Yang-Mills\n\nThis is the primary strategy for the Millennium Prize: establish the mass gap\non the lattice (computable, finite-dimensional), then take the limit.",
+      "id": "lattice_limit",
+      "label": "Lattice Mass Gap Limit",
+      "phase": 4,
+      "difficulty": "very_hard",
+      "blocks": [
+        "ym_mass_gap"
+      ],
+      "blockedBy": [
+        "lattice",
+        "continuum",
+        "thermo_limit"
+      ],
+      "desc": "The lattice mass gap survives the continuum limit a \u2192 0.",
+      "relevance": "The central technical challenge of the constructive QFT approach to Yang-Mills:",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -30407,21 +30682,21 @@
     },
     {
       "file": "PhysProof/Validation/DigitalTest.lean",
-      "body": "",
+      "body": "# Digital Physics & Spacetime Noise Validation\n\n## Main definitions\n\n- `planck_length_codata` : l_P = 1.616255 \u00d7 10\u207b\u00b3\u2075 m (CODATA 2018)\n- `holometer_null_result` : null result for holographic noise (Chou et al. 2016)\n\n## Physics context\n\nWheeler's \"It from Bit\" suggests spacetime emerges from information processing.\nSome models (e.g., holographic noise models) predict measurable fluctuations\nat the Planck scale. The Fermilab Holometer, a pair of 40-meter interferometers,\nsearched for such correlations and found none \u2014 the null result constrains the\n\"graininess\" of spacetime and bounds the digital clock rate.\n\n## References\n\n- CODATA 2018: Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)\n- Holometer: Chou et al., Phys. Rev. Lett. 117, 111102 (2016)",
       "id": "digital_test",
       "label": "Digital Physics & Spacetime Noise",
-      "phase": 6,
-      "difficulty": "hard",
+      "phase": 4,
+      "difficulty": "medium",
       "blocks": [
         "pregeometry_target"
       ],
       "blockedBy": [
         "measurement",
         "consistency",
-        "causal_set"
+        "testable_prediction"
       ],
-      "desc": "Validates the \"graininess\" of spacetime using Holometer and Fermi-LAT LIV data.",
-      "relevance": "If spacetime is emergent from bits (Track 6), it should exhibit noise at the Planck scale. This file formalizes the lack of observed Lorentz Invariance Violation as a bound on the \"digital\" clock rate of the universe.",
+      "desc": "Validates digital spacetime models against Holometer null result and Planck length data.",
+      "relevance": "If spacetime is emergent from bits (Wheeler's \"It from Bit\"), it might exhibit",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -30454,24 +30729,24 @@
     },
     {
       "file": "PhysProof/Validation/GUTTest.lean",
-      "body": "",
+      "body": "# GUT Experimental Validation\n\n## Main definitions\n\n- `proton_lifetime_limit` : \u03c4(p \u2192 e\u207a\u03c0\u2070) > 2.4 \u00d7 10\u00b3\u2074 years (Super-K 2020)\n- `weak_mixing_angle_pdg` : sin\u00b2\u03b8_W(M_Z) = 0.23121 \u00b1 0.00004 (PDG 2024)\n\n## Physics context\n\nThe Super-Kamiokande experiment sets the strongest lower bound on proton\nlifetime for the p \u2192 e\u207a\u03c0\u2070 channel. Minimal SU(5) (Georgi-Glashow 1974)\npredicted \u03c4 ~ 10\u00b3\u00b9 years, which was ruled out in the 1980s. This file\nformalizes both the experimental bound and the falsification of minimal SU(5).\n\n## References\n\n- Super-K: Takenaka et al., Phys. Rev. D 102, 112011 (2020)\n- PDG 2024: Workman et al., PTEP 2022, 083C01",
       "id": "gut_test",
       "label": "GUT & Symmetry Breaking Validation",
-      "phase": 9,
-      "difficulty": "hard",
+      "phase": 4,
+      "difficulty": "medium",
       "blocks": [
         "grand_unification"
       ],
       "blockedBy": [
         "measurement",
         "consistency",
-        "standard_model_group"
+        "testable_prediction"
       ],
       "desc": "Validates GUT candidates against proton decay limits and the weak mixing angle.",
-      "relevance": "Any Grand Unified Theory (SU(5), SO(10), etc.) must explain why the proton hasn't decayed yet. This file encodes the Super-Kamiokande lower bound on proton lifetime as a formal constraint.",
+      "relevance": "Any Grand Unified Theory (SU(5), SO(10), etc.) must explain why the proton",
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Validation/Measurement.lean",
@@ -30500,10 +30775,10 @@
     },
     {
       "file": "PhysProof/Validation/QCDTest.lean",
-      "body": "# QCD and Mass Gap Experimental Validation\n\nThis file connects PDG data on the strong force to the Yang-Mills mass gap track.\n\n## Main definitions\n- `strong_coupling_mz` : alpha_s(M_Z) = 0.1180 +- 0.0009 (PDG 2024)\n- `proton_mass_pdg`   : m_p = 938.272088 +- 0.000006 MeV (PDG 2024)\n\n## Formal Predictions\n1. **Asymptotic Freedom**: Prove that alpha_s decreases at high energy (beta function is negative).\n2. **Mass Gap Bound**: Prove that the proton mass (a bound state) must be greater than the mass gap Delta.",
+      "body": "# QCD and Mass Gap Experimental Validation\n\nThis file connects PDG data on the strong force to the Yang-Mills mass gap track.\n\n## Main definitions\n\n- `strong_coupling_mz` : alpha_s(M_Z) = 0.1180 \u00b1 0.0009 (PDG 2024)\n- `proton_mass_pdg`   : m_p = 938.272088 \u00b1 0.000006 MeV (PDG 2024)\n\n## Physics context\n\nThe proton mass is the \"smoking gun\" for the Yang-Mills mass gap. In QCD, 99%\nof the proton's mass comes from the binding energy of quarks and gluons \u2014 this\nIS the mass gap manifesting as physical mass. If \u0394 > 0 for SU(3) Yang-Mills,\nthen bound states like the proton must have mass \u2265 \u0394.\n\n## References\n\n- PDG 2024: Workman et al., PTEP 2022, 083C01\n- doi: 10.1093/ptep/ptac097",
       "id": "qcd_test",
       "label": "QCD & Mass Gap Validation",
-      "phase": 5,
+      "phase": 4,
       "difficulty": "medium",
       "blocks": [
         "ym_mass_gap"
@@ -30511,12 +30786,12 @@
       "blockedBy": [
         "measurement",
         "consistency",
-        "weightman_axioms"
+        "testable_prediction"
       ],
-      "desc": "Validates the strong coupling constant (asymptotic freedom) and the proton mass (gap manifestation).",
-      "relevance": "The proton mass is the \"smoking gun\" for the Yang-Mills mass gap. 99% of its mass comes from QCD binding energy (the gap), not quark masses. This file formalizes the consistency between the PDG world average and the theoretical prediction of a positive spectral gap.",
+      "desc": "Validates the strong coupling constant and proton mass against theoretical predictions.",
+      "relevance": "The proton mass is the physical manifestation of the Yang-Mills mass gap \u2014 99%",
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 1
     },
     {

@@ -2,7 +2,7 @@
 #
 # Usage: make help
 
-.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill pantograph-scan pantograph-index pantograph-inspect pantograph-search pantograph-calibrate pantograph-trace
+.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill pantograph-scan pantograph-index pantograph-inspect pantograph-search pantograph-audit pantograph-calibrate pantograph-trace
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives diagrams latex vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index build-dashboard
 
@@ -49,6 +49,7 @@ help:
 	@echo "  make pantograph-index  Build tactic recommendation index"
 	@echo "  make pantograph-inspect Resolve symbols for top sorrys"
 	@echo "  make pantograph-search NAME=x  Tree search for a specific sorry"
+	@echo "  make pantograph-audit  Sweep ALL open sorrys with exact? (~100 min)"
 	@echo "  make pantograph-calibrate      Empirical difficulty from proof traces"
 	@echo "  make pantograph-trace  Analyze proof traces, generate journal sections"
 	@echo ""
@@ -195,6 +196,11 @@ ifndef NAME
 	$(error Usage: make pantograph-search NAME=sorry_name)
 endif
 	@python3 scripts/pantograph-search.py --name $(NAME) --save-trace --emit --verbose
+
+pantograph-audit:
+	@echo "Pantograph audit: sweeping all open sorrys with exact?..."
+	@python3 scripts/pantograph-audit.py --timeout 60 --emit 2>&1 | sed 's/^/  /'
+	@echo "Audit complete. Results in .pantograph-audit.json"
 
 pantograph-calibrate:
 	@python3 scripts/pantograph-calibrate.py

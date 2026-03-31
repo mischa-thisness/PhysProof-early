@@ -604,6 +604,26 @@ except:
     pass
 " 2>/dev/null || true)
 
+### Pantograph audit (auto-provable sorrys)
+$(python3 -c "
+import json, os
+if os.path.isfile('.pantograph-audit.json'):
+    with open('.pantograph-audit.json') as f:
+        audit = json.load(f)
+    proved = audit.get('proved', [])
+    total = audit.get('total', 0)
+    print(f'Last audit: {len(proved)}/{total} auto-provable ({len(proved)/max(total,1)*100:.0f}%)')
+    if proved:
+        print('Auto-provable:')
+        for p in proved:
+            print(f'  - \`{p[\"name\"]}\` ({p.get(\"file\",\"\").split(\"/\")[-1]}) — {\"|\".join(p.get(\"tactics\",[]))}')
+    failed = len(audit.get('failed', []))
+    errors = len(audit.get('error', []))
+    print(f'Failed: {failed}, FQN errors: {errors}')
+else:
+    print('No audit yet. Run: make pantograph-audit')
+" 2>/dev/null || echo "(pantograph audit not available)")
+
 ### Proof checkpoints (resumable)
 $(bash scripts/pantograph-pickle.sh list 2>/dev/null || echo "(no checkpoints)")
 

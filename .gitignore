@@ -28,3 +28,9 @@ docs/blueprints/
 .claude/gsd-file-manifest.json
 .lake-build.lock
 tests/*-screenshot.png
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+!.env.example

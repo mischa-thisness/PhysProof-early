@@ -391,6 +391,9 @@ noncomputable def ymOSTheory {G : Type*}
       · right; exact ymSchwingerFunction_pos (show n - k ≠ 0 by omega) g
       · left; exact ymSchwingerFunction_pos hk0 f
     rw [hSn, hProd, sub_self, abs_zero]; exact hε
+  temperedness := by
+    intro g f _hf
+    exact ⟨0, fun s _hs => by rw [ymSchwingerFunction_pos (show (2 : ℕ) ≠ 0 by omega)]; simp⟩
 
 /-- Using OS reconstruction, the Yang-Mills theory gives a Wightman QFT
     with a mass gap. -/

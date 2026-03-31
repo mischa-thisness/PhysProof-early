@@ -375,7 +375,9 @@ noncomputable def partialTraceRight
         intro a
         have h1 : (c • x) ⊗ₜ[ℂ] bB j = c • (x ⊗ₜ[ℂ] bB j) :=
           TensorProduct.smul_tmul' c x (bB j)
-        rw [h1, map_smul, inner_smul_right, smul_smul]
+        rw [h1, map_smul]
+        have h2 := inner_smul_right (𝕜 := ℂ) (bA a ⊗ₜ[ℂ] bB j) (T (x ⊗ₜ[ℂ] bB j)) c
+        rw [h2, smul_smul]
       simp_rw [hrew, ← Finset.smul_sum]
   }
 
@@ -409,7 +411,9 @@ theorem inner_partialTraceRight
         (@inner ℂ H_A _ (bA a) ψ • (bA a ⊗ₜ[ℂ] bB j))
         (T (ψ ⊗ₜ[ℂ] bB j)) := by
     intro a
-    rw [inner_smul_left, mul_comm]
+    have h := inner_smul_left (𝕜 := ℂ) (bA a ⊗ₜ[ℂ] bB j) (T (ψ ⊗ₜ[ℂ] bB j))
+        (@inner ℂ H_A _ (bA a) ψ)
+    rw [h, mul_comm]
     congr 1
     exact (inner_conj_symm (𝕜 := ℂ) ψ (bA a)).symm
   rw [show (∑ a : Fin (Module.finrank ℂ H_A),
@@ -419,7 +423,9 @@ theorem inner_partialTraceRight
       @inner ℂ (H_A ⊗[ℂ] H_B) _
         (@inner ℂ H_A _ (bA a) ψ • (bA a ⊗ₜ[ℂ] bB j))
         (T (ψ ⊗ₜ[ℂ] bB j)) from Finset.sum_congr rfl (fun a _ => key a)]
-  rw [← sum_inner (𝕜 := ℂ)]
+  have hsi := sum_inner (𝕜 := ℂ) (E := H_A ⊗[ℂ] H_B) Finset.univ
+      (fun a => @inner ℂ H_A _ (bA a) ψ • (bA a ⊗ₜ[ℂ] bB j)) (T (ψ ⊗ₜ[ℂ] bB j))
+  rw [← hsi]
   simp_rw [TensorProduct.smul_tmul']
   rw [← TensorProduct.sum_tmul, bA.sum_repr']
 
@@ -446,7 +452,9 @@ theorem inner_partialTraceRight_general
         (@inner ℂ H_A _ (bA a) φ • (bA a ⊗ₜ[ℂ] bB j))
         (T (ψ ⊗ₜ[ℂ] bB j)) := by
     intro a
-    rw [inner_smul_left, mul_comm]
+    have h := inner_smul_left (𝕜 := ℂ) (bA a ⊗ₜ[ℂ] bB j) (T (ψ ⊗ₜ[ℂ] bB j))
+        (@inner ℂ H_A _ (bA a) φ)
+    rw [h, mul_comm]
     congr 1
     exact (inner_conj_symm (𝕜 := ℂ) φ (bA a)).symm
   rw [show (∑ a : Fin (Module.finrank ℂ H_A),
@@ -456,7 +464,9 @@ theorem inner_partialTraceRight_general
       @inner ℂ (H_A ⊗[ℂ] H_B) _
         (@inner ℂ H_A _ (bA a) φ • (bA a ⊗ₜ[ℂ] bB j))
         (T (ψ ⊗ₜ[ℂ] bB j)) from Finset.sum_congr rfl (fun a _ => key a)]
-  rw [← sum_inner (𝕜 := ℂ)]
+  have hsi := sum_inner (𝕜 := ℂ) (E := H_A ⊗[ℂ] H_B) Finset.univ
+      (fun a => @inner ℂ H_A _ (bA a) φ • (bA a ⊗ₜ[ℂ] bB j)) (T (ψ ⊗ₜ[ℂ] bB j))
+  rw [← hsi]
   simp_rw [TensorProduct.smul_tmul']
   rw [← TensorProduct.sum_tmul, bA.sum_repr']
 
@@ -494,7 +504,7 @@ noncomputable def DensityOperator.traceRight
               (ρ.op (φ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j))
               (ψ ⊗ₜ[ℂ] stdOrthonormalBasis ℂ H_B j) := by
             congr 1; ext j
-            exact inner_conj_symm (𝕜 := ℂ) _ _
+            exact inner_conj_symm (𝕜 := ℂ) (E := H_A ⊗[ℂ] H_B) _ _
   pos := by
     intro ψ
     -- Re⟨ψ, (Tr_B ρ)(ψ)⟩ = Re(Σⱼ ⟨ψ ⊗ fⱼ, ρ(ψ ⊗ fⱼ)⟩) ≥ 0 by positivity of ρ
@@ -557,7 +567,9 @@ noncomputable def partialTraceLeft
         intro j
         have h1 : bA a ⊗ₜ[ℂ] (c • x) = c • (bA a ⊗ₜ[ℂ] x) :=
           TensorProduct.tmul_smul c (bA a) x
-        rw [h1, map_smul, inner_smul_right, smul_smul]
+        rw [h1, map_smul]
+        have h2 := inner_smul_right (𝕜 := ℂ) (bA a ⊗ₜ[ℂ] bB j) (T (bA a ⊗ₜ[ℂ] x)) c
+        rw [h2, smul_smul]
       simp_rw [hrew, ← Finset.smul_sum]
   }
 
@@ -582,7 +594,9 @@ theorem inner_partialTraceLeft
         (@inner ℂ H_B _ (bB j) χ • (bA a ⊗ₜ[ℂ] bB j))
         (T (bA a ⊗ₜ[ℂ] χ)) := by
     intro j
-    rw [inner_smul_left, mul_comm]
+    have h := inner_smul_left (𝕜 := ℂ) (bA a ⊗ₜ[ℂ] bB j) (T (bA a ⊗ₜ[ℂ] χ))
+        (@inner ℂ H_B _ (bB j) χ)
+    rw [h, mul_comm]
     congr 1
     exact (inner_conj_symm (𝕜 := ℂ) χ (bB j)).symm
   rw [show (∑ j : Fin (Module.finrank ℂ H_B),
@@ -592,7 +606,9 @@ theorem inner_partialTraceLeft
       @inner ℂ (H_A ⊗[ℂ] H_B) _
         (@inner ℂ H_B _ (bB j) χ • (bA a ⊗ₜ[ℂ] bB j))
         (T (bA a ⊗ₜ[ℂ] χ)) from Finset.sum_congr rfl (fun j _ => key j)]
-  rw [← sum_inner (𝕜 := ℂ)]
+  have hsi := sum_inner (𝕜 := ℂ) (E := H_A ⊗[ℂ] H_B) Finset.univ
+      (fun j => @inner ℂ H_B _ (bB j) χ • (bA a ⊗ₜ[ℂ] bB j)) (T (bA a ⊗ₜ[ℂ] χ))
+  rw [← hsi]
   simp_rw [← TensorProduct.tmul_smul]
   rw [← TensorProduct.tmul_sum, bB.sum_repr']
 
@@ -617,7 +633,9 @@ theorem inner_partialTraceLeft_general
         (@inner ℂ H_B _ (bB j) χ • (bA a ⊗ₜ[ℂ] bB j))
         (T (bA a ⊗ₜ[ℂ] ψ)) := by
     intro j
-    rw [inner_smul_left, mul_comm]
+    have h := inner_smul_left (𝕜 := ℂ) (bA a ⊗ₜ[ℂ] bB j) (T (bA a ⊗ₜ[ℂ] ψ))
+        (@inner ℂ H_B _ (bB j) χ)
+    rw [h, mul_comm]
     congr 1
     exact (inner_conj_symm (𝕜 := ℂ) χ (bB j)).symm
   rw [show (∑ j : Fin (Module.finrank ℂ H_B),
@@ -627,7 +645,9 @@ theorem inner_partialTraceLeft_general
       @inner ℂ (H_A ⊗[ℂ] H_B) _
         (@inner ℂ H_B _ (bB j) χ • (bA a ⊗ₜ[ℂ] bB j))
         (T (bA a ⊗ₜ[ℂ] ψ)) from Finset.sum_congr rfl (fun j _ => key j)]
-  rw [← sum_inner (𝕜 := ℂ)]
+  have hsi := sum_inner (𝕜 := ℂ) (E := H_A ⊗[ℂ] H_B) Finset.univ
+      (fun j => @inner ℂ H_B _ (bB j) χ • (bA a ⊗ₜ[ℂ] bB j)) (T (bA a ⊗ₜ[ℂ] ψ))
+  rw [← hsi]
   simp_rw [← TensorProduct.tmul_smul]
   rw [← TensorProduct.tmul_sum, bB.sum_repr']
 
@@ -663,7 +683,7 @@ noncomputable def DensityOperator.traceLeft
               (ρ.op (stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] χ))
               (stdOrthonormalBasis ℂ H_A a ⊗ₜ[ℂ] ψ) := by
             congr 1; ext a
-            exact inner_conj_symm (𝕜 := ℂ) _ _
+            exact inner_conj_symm (𝕜 := ℂ) (E := H_A ⊗[ℂ] H_B) _ _
   pos := by
     intro χ
     show 0 ≤ (@inner ℂ H_B _ χ (partialTraceLeft ρ.op χ)).re

@@ -391,6 +391,18 @@ var STATUS_COLORS = {
 };
 var PHASE_COLORS = { 0: "var(--phase-0)", 1: "var(--phase-1)", 2: "var(--phase-2)", 3: "var(--phase-3)", 4: "var(--phase-4)", 5: "var(--phase-5)", 6: "var(--phase-6)", 7: "var(--phase-7)", 8: "var(--phase-8)", 9: "var(--phase-9)" };
 var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Pregeometry", 7: "Computable Physics", 8: "Grand Unified Proof", 9: "Simulation" };
+var PHASE_SUBTITLES = {
+  0: "BF interpreter, Turing completeness, gap detector, It from Bit",
+  1: "Unbounded operators, spectral theory, PVMs, Stone\\'s theorem",
+  2: "Fiber bundles, connections, curvature, gauge transformations, Hodge star",
+  3: "Wightman axioms, Poincar\\u00e9 group, operator-valued distributions",
+  4: "Lattice gauge theory, transfer matrix, cluster expansion, continuum limit",
+  5: "Yang-Mills existence and mass gap \\u2014 the \\u20ac1M theorem",
+  6: "Causal sets, tensor networks, holography, LCQFT, Wheeler-DeWitt",
+  7: "Computable reals, certified approximation, neural verification",
+  8: "SM group, SU(5), Pati-Salam, Spin(10), anomaly cancellation",
+  9: "The Lean kernel IS a computation whose physics IT proves"
+};
 var PHASE_DISPLAY = { 9: "PHASE X" }; // Override phase number display for Phase 9 (Simulation)
 var PHASE_NARRATIVES = {
   0: {
@@ -486,9 +498,13 @@ function relTime(iso) {
   var hr = Math.floor(min / 60);
   var rm = min % 60;
   if (hr < 24) return rm > 0 ? hr + "h " + rm + "m ago" : hr + "h ago";
-  var days = Math.floor(hr / 24);
-  if (days < 7) return days + "d " + (hr % 24) + "h ago";
+  // >24h: show absolute date
   return d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + " " + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+}
+function absTime(iso) {
+  if (!iso) return '';
+  var d = new Date(iso);
+  return d.toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' }) + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 }
 function esc(s) { return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 function renderInline(s) {
@@ -500,10 +516,79 @@ function renderInline(s) {
 
 function toggleJournal(sid) {
   var el = document.getElementById('je-' + sid);
-  if (el) el.classList.toggle('open');
+  if (!el) return;
+  el.classList.toggle('open');
+  // Lazy render: render markdown on first expand
+  if (el.classList.contains('open')) {
+    var contentEl = el.querySelector('.journal-content');
+    if (contentEl && contentEl.getAttribute('data-lazy')) {
+      var mdKey = contentEl.getAttribute('data-lazy');
+      var sess = (appData && appData.sessions || []).find(function(s) {
+        return String(s.id || s.session_id || '') === mdKey;
+      });
+      if (sess) {
+        var mdHtml = '';
+        if (sess.svg) mdHtml += '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + sess.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ') + '</div>';
+        mdHtml += sess.markdown ? renderMd(sess.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(sess.summary || 'No content') + '</div>';
+        contentEl.innerHTML = mdHtml;
+      }
+      contentEl.removeAttribute('data-lazy');
+    }
+  }
 }
 
 function showStatTip(which) {
+  if (which === 'bootstrap') {
+    var bChain = [
+      { stage: 'Lean kernel', desc: 'Type-checks proofs via dependent type theory', node: null },
+      { stage: 'BF interpreter', desc: 'Turing-complete computation formalized in Lean', node: 'bf_interpreter' },
+      { stage: 'Gap detector', desc: 'BF program that decides spectral gaps on finite spectra', node: 'bf_gap_detector' },
+      { stage: 'Mass gap theorem', desc: 'Yang-Mills has \\u0394 > 0 (the \\u20ac1M question)', node: 'ym_mass_gap' },
+      { stage: 'QCD binding', desc: 'Mass gap gives 99% of proton mass via QCD', node: null },
+      { stage: 'Silicon substrate', desc: 'Protons in silicon chips run the Lean kernel', node: null }
+    ];
+    var bHtml = '<div style="padding:12px">';
+    bHtml += '<div style="font-size:14px;font-weight:700;color:var(--heading-color);margin-bottom:8px">Bootstrap depth: 6</div>';
+    bHtml += '<div style="font-size:11px;color:var(--text2);margin-bottom:12px;line-height:1.5">'
+      + 'The Lean kernel checking Layer 3 IS a Layer 1 computation '
+      + 'whose energy cost (Layer 2, Landauer) IS bounded by the physics being proved (Layer 3). '
+      + 'The proof validates itself.</div>';
+    bChain.forEach(function(b, i) {
+      var proved = false;
+      if (b.node && NODE_MAP[b.node]) {
+        var bn = NODE_MAP[b.node];
+        proved = bn.status === 'done' && bn.sorry === 0;
+      }
+      var icon = proved ? '<span style="color:var(--green)">\\u2713</span>' : (b.node ? '<span style="color:var(--amber)">\\u25cb</span>' : '<span style="color:var(--text3)">\\u25C7</span>');
+      bHtml += '<div style="display:flex;align-items:center;gap:8px;padding:4px 0;font-size:11px">';
+      bHtml += '<span style="color:var(--purple);font-weight:700;min-width:16px">' + (i + 1) + '</span>';
+      bHtml += icon;
+      bHtml += '<span style="color:var(--text);font-weight:600">' + esc(b.stage) + '</span>';
+      bHtml += '</div>';
+      bHtml += '<div style="font-size:10px;color:var(--text3);padding-left:32px;margin-bottom:4px">' + esc(b.desc) + '</div>';
+      if (i < bChain.length - 1) {
+        bHtml += '<div style="padding-left:7px;color:var(--purple);font-size:10px">\\u2193</div>';
+      }
+    });
+    bHtml += '<div style="padding-left:7px;color:var(--purple);font-size:10px;margin-top:2px">\\u21ba back to 1</div>';
+    bHtml += '</div>';
+    var bModal = document.getElementById('bootstrap-modal');
+    if (!bModal) {
+      bModal = document.createElement('div');
+      bModal.id = 'bootstrap-modal';
+      bModal.className = 'modal-overlay';
+      bModal.setAttribute('role', 'dialog');
+      bModal.setAttribute('aria-modal', 'true');
+      bModal.onclick = function(e) { if (e.target === bModal) closeModal('bootstrap-modal'); };
+      bModal.innerHTML = '<div class="modal-content" style="max-width:420px">'
+        + '<button class="modal-close" aria-label="Close" onclick="closeModal(\\u0027bootstrap-modal\\u0027)">&times;</button>'
+        + '<div class="modal-body" id="bootstrap-modal-body"></div></div>';
+      document.body.appendChild(bModal);
+    }
+    document.getElementById('bootstrap-modal-body').innerHTML = bHtml;
+    openModal('bootstrap-modal');
+    return;
+  }
   var um = appData && appData.universeMetrics;
   if (!um) return;
   if (which === 'energy' && um.energy) {
@@ -761,6 +846,15 @@ function buildNodes(apiNodes, sorrys) {
       }
     });
   }
+  // Pre-compute adjacency map: ADJ[id] = {neighbor1: true, neighbor2: true, ...}
+  // Turns O(nodes × edges) selection check into O(nodes) with O(1) lookups
+  ADJ = {};
+  EDGES.forEach(function(e) {
+    if (!ADJ[e.from]) ADJ[e.from] = {};
+    if (!ADJ[e.to]) ADJ[e.to] = {};
+    ADJ[e.from][e.to] = true;
+    ADJ[e.to][e.from] = true;
+  });
   CRITICAL_NODES = {};
   CRITICAL_PATH.forEach(function(id) { CRITICAL_NODES[id] = true; });
   CRITICAL_PATH_ITFROMBIT.forEach(function(id) { CRITICAL_NODES[id] = true; });
@@ -799,6 +893,7 @@ CRITICAL_EDGES["spectral_measure->bf_bridge"] = true;
 var CRITICAL_NODES = {};
 var AUDIT_NODES = {};
 var EDGES = [];
+var ADJ = {};
 
 var DIFF_STARS = {
   millennium: "\u2605\u2605\u2605\u2605\u2605",
@@ -1595,6 +1690,24 @@ function renderStats() {
   }
   extraHtml += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text2)">' + sessionCount + '</div><div class="pp-stat-label">sessions</div></div>';
 
+  // Bootstrap depth: count self-referential loop stages
+  // Lean kernel -> BF computation -> gap detector -> mass gap -> QCD -> silicon -> Lean kernel
+  var bootstrapChain = ['lean_kernel', 'bf_interpreter', 'bf_gap_detector', 'ym_mass_gap', 'qcd_binding', 'silicon_substrate'];
+  var bootstrapProved = 0;
+  bootstrapChain.forEach(function(stage) {
+    var node = NODE_MAP[stage];
+    if (node && node.status === 'done' && node.sorry === 0) bootstrapProved++;
+  });
+  // Also count from actual bootstrap-related nodes
+  var bootstrapNodes = ['bf_interpreter', 'bf_turing_complete', 'bf_gap_detector', 'bf_gap_correct', 'it_from_bit', 'digital_physics'];
+  var bpTotal = 0, bpDone = 0;
+  bootstrapNodes.forEach(function(bid) {
+    var bn = NODE_MAP[bid];
+    if (bn) { bpTotal++; if (bn.status === 'done' && bn.sorry === 0) bpDone++; }
+  });
+  var bootstrapDepth = 6; // fixed: kernel -> BF -> Turing -> gap detect -> mass gap -> QCD -> silicon -> kernel
+  extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;bootstrap&quot;)"><div class="pp-stat-value" style="color:var(--purple)">' + bootstrapDepth + '</div><div class="pp-stat-label">bootstrap depth</div></div>';
+
   // 4. Last activity + build status
   var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
   var activityTime = appData.lastActivity;
@@ -2030,14 +2143,14 @@ function _renderGraphInner(graphEl) {
   var mid = !compact && containerW < 1000;
 
   var nodeW = compact ? 110 : 140;
-  var nodeH = compact ? 50 : 56;
+  var nodeH = compact ? 90 : 110;
   var colW = compact ? 122 : (mid ? 146 : 158);
   var rowH = nodeH + (colW - nodeW);
   var offX = compact ? 6 : 12;
   var offY = compact ? 28 : 36;
   var pad = compact ? 10 : 16;
   var labelLen = compact ? 28 : 36;
-  var fontSize = compact ? 7 : 8;
+  var fontSize = compact ? 9 : 11;
 
   // Determine max columns that fit
   var maxCols = Math.max(2, Math.floor((containerW - offX * 2) / colW));
@@ -2340,6 +2453,10 @@ function _renderGraphInner(graphEl) {
     + '@keyframes nodeBreath { 0%,100% { opacity:0.7; } 50% { opacity:1; } }'
     + '@keyframes criticalPulse { 0%,100% { opacity:0.3; } 50% { opacity:0.8; } }'
     + '@keyframes heatPulse { 0%,100% { opacity:0.4; } 50% { opacity:0.8; } }'
+    + '@media (prefers-reduced-motion: reduce) {'
+    + '  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }'
+    + '  animateMotion { dur: 0.01s; repeatCount: 1; }'
+    + '}'
     + '</style>'
     + '</defs>';
   }
@@ -2395,22 +2512,98 @@ function _renderGraphInner(graphEl) {
     var phLabel = phPrefix+': '+PHASE_NAMES[b.p].toUpperCase();
     var lblCharW = compact ? 6.5 : 8.5;
     var lblW = phLabel.length * lblCharW + 16;
-    var lblH = compact ? 20 : 26;
+    var lblH = compact ? 34 : 46;
     var titleBgFill = b.p === 9 ? 'var(--node-fill-simulation)' : 'var(--bg3)';
     var titleColor = b.p === 9 ? 'var(--simulation-text)' : phC;
+
+    // Phase status: complete / active / blocked
+    var phaseStatus = pct === 100 ? 'complete' : (ps.done > 0 ? 'active' : 'planned');
+    var statusIcon = phaseStatus === 'complete' ? '\\u2713' : phaseStatus === 'active' ? '\\u25C9' : '\\u25cb';
+    var statusColor = phaseStatus === 'complete' ? 'var(--green)' : phaseStatus === 'active' ? phC : 'var(--text3)';
+
+    // Compute phase-level metrics
+    var phHawking = 0, phConfined = 0, phGrounded = 0;
+    var phSorrys = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
+    var phaseNodeFiles = {};
+    NODES.forEach(function(nn) { if (nn.phase === b.p && nn.file) phaseNodeFiles[nn.file.replace(/\\.lean$/, '')] = true; });
+    var phOpenNames = {};
+    phSorrys.forEach(function(s) {
+      if (!s.file) return;
+      var sf = s.file.replace(/\\.lean$/, '');
+      var inPhase = Object.keys(phaseNodeFiles).some(function(pf) { return sf.indexOf(pf) >= 0 || pf.indexOf(sf) >= 0; });
+      if (!inPhase) return;
+      if (s.status !== 'done') phOpenNames[s.name] = true;
+      // Hawking: blocks outside this phase
+      (s.blocks || []).forEach(function(bid) {
+        var ts = phSorrys.find(function(t) { return t.name === bid; });
+        if (ts && ts.file) {
+          var tf = ts.file.replace(/\\.lean$/, '');
+          var tInPhase = Object.keys(phaseNodeFiles).some(function(pf) { return tf.indexOf(pf) >= 0 || pf.indexOf(tf) >= 0; });
+          if (!tInPhase) phHawking++;
+        }
+      });
+    });
+    // Confinement within phase
+    phSorrys.forEach(function(s) {
+      if (!s.file || s.status === 'done') return;
+      var sf = s.file.replace(/\\.lean$/, '');
+      var inPhase = Object.keys(phaseNodeFiles).some(function(pf) { return sf.indexOf(pf) >= 0 || pf.indexOf(sf) >= 0; });
+      if (!inPhase) return;
+      (s.blocks || []).forEach(function(bid) { if (phOpenNames[bid]) phConfined++; });
+    });
+    // Grounded nodes in this phase
+    NODES.forEach(function(nn) { if (nn.phase === b.p && nodeHasGrounding(nn)) phGrounded++; });
+
+    // Background rect (full width)
+    phaseLabelsHtml += '<rect x="0" y="'+(b.y)+'" width="'+W+'" height="'+lblH+'" style="fill:'+titleBgFill+';opacity:0.92"/>';
+
+    // Title + status icon
     phaseLabelsHtml += '<g class="phase-title-link" data-phase="'+b.p+'" style="cursor:pointer">';
-    phaseLabelsHtml += '<rect x="0" y="'+(b.y)+'" width="'+lblW+'" height="'+lblH+'" style="fill:'+titleBgFill+';opacity:0.9"/>';
-    phaseLabelsHtml += '<text x="8" y="'+(b.y + lblH - 6)+'" font-size="'+phLabelFontSize+'" style="fill:'+titleColor+'"'
+    phaseLabelsHtml += '<text x="8" y="'+(b.y + (compact ? 14 : 18))+'" font-size="'+phLabelFontSize+'" style="fill:'+titleColor+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="600" letter-spacing="0.08em"'
       + ' text-decoration="underline" text-decoration-color="'+titleColor+'" text-decoration-style="dotted">'
+      + '<tspan style="fill:'+statusColor+'">'+statusIcon+'</tspan> '
       + phLabel+'</text>';
     phaseLabelsHtml += '</g>';
+
+    // Subtitle
+    var subtitle = PHASE_SUBTITLES[b.p] || '';
+    if (subtitle && !compact) {
+      phaseLabelsHtml += '<text x="8" y="'+(b.y + 35)+'" font-size="11" style="fill:var(--text2)"'
+        + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="400">'
+        + subtitle + '</text>';
+    }
+
+    // Phase metrics (left of progress bar)
+    var metricsX = compact ? (W - 160) : (W - 320);
+    var metricsY = b.y + (compact ? 14 : 18);
+    var metricParts = [];
+    if (phGrounded > 0) metricParts.push({ label: phGrounded + ' grounded', color: 'var(--cyan)' });
+    if (phHawking > 0) metricParts.push({ label: phHawking + ' hawking', color: 'var(--amber)' });
+    if (phConfined > 0) metricParts.push({ label: phConfined + ' confined', color: 'var(--purple)' });
+    if (!compact && metricParts.length > 0) {
+      var mOffset = 0;
+      metricParts.forEach(function(mp) {
+        phaseLabelsHtml += '<text x="'+(metricsX + mOffset)+'" y="'+metricsY+'" font-size="11" style="fill:'+mp.color+'"'
+          + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="600">'
+          + mp.label + '</text>';
+        mOffset += mp.label.length * 7 + 14;
+      });
+    }
+
+    // Subtitle line on compact (shorter)
+    if (subtitle && compact) {
+      var shortSub = subtitle.length > 40 ? subtitle.substring(0, 37) + '...' : subtitle;
+      phaseLabelsHtml += '<text x="8" y="'+(b.y + 28)+'" font-size="9" style="fill:var(--text2)"'
+        + ' font-family="\\'JetBrains Mono\\', monospace">'
+        + shortSub + '</text>';
+    }
+
+    // Progress bar + stats (right side)
     var barW = compact ? 80 : 140, barH = compact ? 6 : 8, barX = W - barW - 8, barY = b.y + (compact ? 5 : 7);
     var statsFontSize = compact ? 10 : 14;
     var barBgFill = b.p === 9 ? 'var(--text-muted)' : 'var(--bg2)';
     var barFillOpacity = b.p === 9 ? '1' : '0.7';
-    var labelBgFill = b.p === 9 ? 'var(--node-fill-simulation)' : 'var(--bg3)';
-    phaseLabelsHtml += '<rect x="'+(barX-6)+'" y="'+(b.y)+'" width="'+(barW+20)+'" height="'+lblH+'" style="fill:'+labelBgFill+';opacity:0.9"/>';
     phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+barW+'" height="'+barH+'" rx="3" style="fill:'+barBgFill+'"/>';
     if (pctW > 0) {
       phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+(barW * pctW / 100)+'" height="'+barH+'" rx="3" style="fill:'+phC+';opacity:'+barFillOpacity+'"/>';
@@ -2420,6 +2613,14 @@ function _renderGraphInner(graphEl) {
     phaseLabelsHtml += '<text x="'+(barX - 6)+'" y="'+(barY + barH + 1)+'" text-anchor="end" font-size="'+statsFontSize+'" style="fill:'+statsColor+';opacity:0.9"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="400">'
       + statsText+'</text>';
+
+    // Phase metrics below progress bar (non-compact)
+    if (!compact && metricParts.length > 0) {
+      phaseLabelsHtml += '<text x="'+(barX - 6)+'" y="'+(barY + barH + 16)+'" text-anchor="end" font-size="10" style="fill:var(--text2)"'
+        + ' font-family="\\'JetBrains Mono\\', monospace">'
+        + metricParts.map(function(mp) { return mp.label; }).join(' \\u00b7 ')
+        + '</text>';
+    }
   });
 
   // Helper to compute edge path
@@ -2545,13 +2746,12 @@ function _renderGraphInner(graphEl) {
   });
 
   var nodeBreathIdx = 0; // Counter for staggering proven node heartbeat animation
+  var renderAdj = selectedNode ? (ADJ[selectedNode.id] || {}) : {};
   NODES.forEach(function(n) {
     var px = gx(n), py = gy(n);
     var sc = STATUS_COLORS[n.status] || "var(--text-muted)";
     var isSelected = selectedNode && selectedNode.id === n.id;
-    var isConnected = selectedNode && EDGES.some(function(e) {
-      return (e.from === selectedNode.id && e.to === n.id) || (e.to === selectedNode.id && e.from === n.id);
-    });
+    var isConnected = selectedNode && !!renderAdj[n.id];
     var opacity = !selectedNode ? 1
       : (isSelected || isConnected) ? 1
       : 0.55;
@@ -2665,8 +2865,8 @@ function _renderGraphInner(graphEl) {
       }
     }
     var textX = px - nodeW/2 + 19;
-    var textY1 = line2 ? py - 9 : py - 3;
-    var textY2 = py + 2;
+    var textY1 = line2 ? py - nodeH/2 + 20 : py - nodeH/2 + 24;
+    var textY2 = py - nodeH/2 + 31;
     var fontW = n.milestone ? 600 : 400;
     svg += '<text x="'+textX+'" y="'+textY1+'" font-size="'+fontSize+'" style="fill:'+textFill+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="'+fontW+'">'
@@ -2727,28 +2927,79 @@ function _renderGraphInner(graphEl) {
     svg += '<text x="'+(px-nodeW/2+10)+'" y="'+(py+nodeH/2-5)+'" font-size="6.5" style="fill:'+starColor+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace">'+(diffLabel[n.difficulty] || "\\u2605")+'</text>';
 
-    // Audit severity indicator dot (top-right corner)
-    if (typeof n.integrity === 'number' && n.integrity < 91 && n.auditFindings > 0) {
-      var sevDotColor = n.integrity < 26 ? 'var(--red)' : n.integrity < 51 ? 'var(--warning-text)' : n.integrity < 76 ? 'var(--amber)' : 'var(--cyan)';
-      var sevDotR = n.integrity < 26 ? 3.5 : n.integrity < 51 ? 3 : n.integrity < 76 ? 2.5 : 2;
-      svg += '<circle cx="'+(px+nodeW/2-4)+'" cy="'+(py-nodeH/2+4)+'" r="'+sevDotR+'" style="fill:'+sevDotColor+'"/>';
-      // Severity-based additional stroke for low integrity nodes
-      if (n.integrity < 26) {
-        svg += '<rect x="'+(px-nodeW/2-1)+'" y="'+(py-nodeH/2-1)+'" width="'+(nodeW+2)+'" height="'+(nodeH+2)+'" rx="6"'
-          + ' fill="none" style="stroke:var(--red);stroke-width:1.5;opacity:0.6" stroke-dasharray="4 2"/>';
-      } else if (n.integrity < 51) {
-        svg += '<rect x="'+(px-nodeW/2-1)+'" y="'+(py-nodeH/2-1)+'" width="'+(nodeW+2)+'" height="'+(nodeH+2)+'" rx="6"'
-          + ' fill="none" style="stroke:var(--warning-text);stroke-width:1.2;opacity:0.5" stroke-dasharray="6 3"/>';
+    // Experimental evidence text lines (middle area of taller card)
+    var gLines = getNodeGrounding(n);
+    if (gLines.length > 0) {
+      var evTextX = px - nodeW/2 + 6;
+      var evStartY = py - nodeH/2 + 44;
+      var evMaxLines = compact ? 3 : 5;
+      var evShown = gLines.slice(0, evMaxLines);
+      evShown.forEach(function(g, gi) {
+        var evName = g.entry.name;
+        var evMaxChars = compact ? 16 : 20;
+        if (evName.length > evMaxChars) evName = evName.substring(0, evMaxChars - 1) + '\\u2026';
+        var evStatus = g.entry.status;
+        var evIcon = evStatus === 'proved' ? '\\u2713' : evStatus === 'validated' ? '\\u2714' : evStatus === 'formalized' ? '\\u2611' : '\\u25cb';
+        var evFill = evStatus === 'proved' ? 'var(--green)' : evStatus === 'validated' ? 'var(--cyan)' : 'var(--text3)';
+        svg += '<text x="'+evTextX+'" y="'+(evStartY + gi * 11)+'" font-size="7" style="fill:'+evFill+'"'
+          + ' font-family="\\'JetBrains Mono\\', monospace">'
+          + evIcon + ' ' + esc(evName) + '</text>';
+      });
+      if (gLines.length > evMaxLines) {
+        svg += '<text x="'+evTextX+'" y="'+(evStartY + evMaxLines * 11)+'" font-size="6.5" style="fill:var(--text3);opacity:0.6"'
+          + ' font-family="\\'JetBrains Mono\\', monospace">+' + (gLines.length - evMaxLines) + ' more</text>';
       }
     }
 
-    // Experimental grounding indicator (bottom-left corner, green dot)
-    if (graphColorMode === 'status' && nodeHasGrounding(n)) {
-      var gEntries = getNodeGrounding(n);
-      var hasValidated = gEntries.some(function(g) { return g.entry.status === 'validated' || g.entry.status === 'proved'; });
-      var gDotColor = hasValidated ? 'var(--green)' : 'var(--cyan)';
-      svg += '<circle cx="'+(px-nodeW/2+5)+'" cy="'+(py+nodeH/2-5)+'" r="2.5" style="fill:'+gDotColor+'">'
-        + '<title>' + gEntries.length + ' experimental measurement' + (gEntries.length !== 1 ? 's' : '') + '</title></circle>';
+    // Key dependency info + last session (bottom area of card)
+    var depInfoY = py + nodeH/2 - 16;
+    var depBlocks = n.blocks || [];
+    var depBlockedBy = n.blockedBy || [];
+    // Show dependency summary
+    if (depBlocks.length > 0 || depBlockedBy.length > 0) {
+      var depParts = [];
+      if (depBlocks.length > 0) {
+        // Check if it unblocks a milestone
+        var cpMilestones = {ym_mass_gap:'YM', digital_physics:'DP', grand_unification:'GU', pregeometry_target:'PG'};
+        var unblocksMilestone = null;
+        depBlocks.forEach(function(bid) { if (cpMilestones[bid]) unblocksMilestone = cpMilestones[bid]; });
+        if (unblocksMilestone) {
+          depParts.push('\\u2192 ' + unblocksMilestone);
+        } else {
+          depParts.push('\\u2192 ' + depBlocks.length);
+        }
+      }
+      if (depBlockedBy.length > 0) depParts.push(depBlockedBy.length + ' \\u2192');
+      var depText = depParts.join('  ');
+      var depColor = depBlocks.some(function(bid) { return !!{ym_mass_gap:1,digital_physics:1,grand_unification:1,pregeometry_target:1}[bid]; }) ? 'var(--coral)' : 'var(--text2)';
+      svg += '<text x="'+(px-nodeW/2+6)+'" y="'+depInfoY+'" font-size="8" font-weight="600" style="fill:'+depColor+'"'
+        + ' font-family="\\'JetBrains Mono\\', monospace">' + depText + '</text>';
+    }
+    // Last-touched session number
+    var lastSession = 0;
+    if (n.file && appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) {
+      var nodeP = n.file.replace(/\\.lean$/, '');
+      appData.state.sorry_db.sorrys.forEach(function(s) {
+        if (!s.file) return;
+        var sf = s.file.replace(/\\.lean$/, '');
+        if (sf.indexOf(nodeP) < 0 && nodeP.indexOf(sf) < 0) return;
+        if (s.attempt_history) {
+          s.attempt_history.forEach(function(a) {
+            if (a.session && a.session > lastSession) lastSession = a.session;
+          });
+        }
+      });
+    }
+    if (lastSession > 0) {
+      svg += '<text x="'+(px+nodeW/2-6)+'" y="'+depInfoY+'" font-size="8" font-weight="600" style="fill:var(--text2)" text-anchor="end"'
+        + ' font-family="\\'JetBrains Mono\\', monospace">S' + lastSession + '</text>';
+    }
+
+    // Audit integrity label (top-right corner)
+    if (typeof n.integrity === 'number' && n.integrity < 100) {
+      var intColor = n.integrity < 26 ? 'var(--red)' : n.integrity < 51 ? 'var(--warning-text)' : n.integrity < 76 ? 'var(--amber)' : n.integrity < 91 ? 'var(--cyan)' : 'var(--text3)';
+      svg += '<text x="'+(px+nodeW/2-4)+'" y="'+(py-nodeH/2+10)+'" font-size="7" font-weight="600" style="fill:'+intColor+'" text-anchor="end"'
+        + ' font-family="\\'JetBrains Mono\\', monospace">int ' + n.integrity + '%</text>';
     }
 
     // Grounding mode: override node appearance when graphColorMode === 'grounding'
@@ -2762,7 +3013,7 @@ function _renderGraphInner(graphEl) {
         + ' fill="none" stroke="'+gStroke+'" stroke-width="'+(gCount > 0 ? '2' : '0.8')+'" opacity="'+gOpacity+'"/>';
       if (gCount > 0) {
         svg += '<text x="'+(px+nodeW/2-6)+'" y="'+(py-nodeH/2+10)+'" font-size="7" style="fill:'+gStroke+'" text-anchor="end"'
-          + ' font-family="\'JetBrains Mono\', monospace" font-weight="700">' + gCount + '</text>';
+          + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="700">' + gCount + '</text>';
       }
     }
 
@@ -2871,9 +3122,6 @@ function _renderGraphInner(graphEl) {
     });
   });
 
-  // Hover minicard: floating HTML tooltip on node hover
-  setupHoverMinicard(graphEl);
-
   // Animate node spinner characters (rainbow symbol cycle)
   initNodeSpinners();
 }
@@ -2965,13 +3213,13 @@ function setupHoverMinicard(graphEl) {
 function updateSelection() {
   var graphEl = document.getElementById("graph-svg");
   if (!graphEl) return;
+  // Pre-compute neighbor set for selected node (O(1) lookups via ADJ map)
+  var selAdj = selectedNode && ADJ[selectedNode.id] || {};
   // Update node opacity and highlight
   graphEl.querySelectorAll("[data-id]").forEach(function(el) {
     var id = el.getAttribute("data-id");
     var isSelected = selectedNode && selectedNode.id === id;
-    var isConnected = selectedNode && EDGES.some(function(e) {
-      return (e.from === selectedNode.id && e.to === id) || (e.to === selectedNode.id && e.from === id);
-    });
+    var isConnected = selectedNode && !!selAdj[id];
     var opacity = !selectedNode ? 1
       : (isSelected || isConnected) ? 1
       : 0.55;
@@ -3434,6 +3682,91 @@ function renderDetail() {
     html += '</div>';
   }
 
+  // 11. Physics meta-stats: Hawking radiation + Confinement index
+  if (n.file && appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) {
+    var metaPath = n.file.replace(/\\.lean$/, '');
+    var metaSorrys = appData.state.sorry_db.sorrys.filter(function(s) {
+      if (!s.file) return false;
+      var sf = s.file.replace(/\\.lean$/, '');
+      return sf.indexOf(metaPath) >= 0;
+    });
+
+    // Hawking radiation: sorrys in THIS file that block sorrys in OTHER files
+    // When proved, they "radiate" changes downstream — like a black hole emitting particles
+    var hawkingCount = 0;
+    var hawkingTargets = {};
+    metaSorrys.forEach(function(s) {
+      (s.blocks || []).forEach(function(bid) {
+        // Check if blocked target is in a DIFFERENT file
+        var targetSorry = appData.state.sorry_db.sorrys.find(function(t) { return t.name === bid; });
+        if (targetSorry && targetSorry.file) {
+          var tf = targetSorry.file.replace(/\\.lean$/, '');
+          if (tf.indexOf(metaPath) < 0 && metaPath.indexOf(tf) < 0) {
+            hawkingCount++;
+            var tMod = tf.split('/').pop();
+            hawkingTargets[tMod] = (hawkingTargets[tMod] || 0) + 1;
+          }
+        }
+      });
+    });
+    if (hawkingCount > 0) {
+      var hawkingFiles = Object.keys(hawkingTargets).slice(0, 3);
+      html += '<div class="detail-section">';
+      html += '<div class="detail-section-title" style="color:var(--amber)">Hawking radiation (' + hawkingCount + ')</div>';
+      html += '<div style="font-size:9px;color:var(--text2);margin-bottom:4px">'
+        + hawkingCount + ' sorry' + (hawkingCount !== 1 ? 's' : '') + ' in this module block proofs in other files. '
+        + 'Proving them will radiate changes downstream.</div>';
+      hawkingFiles.forEach(function(f) {
+        html += '<div style="font-size:9px;color:var(--text3);padding:1px 0">'
+          + '<span style="color:var(--amber)">\\u2192</span> ' + esc(f) + ' (' + hawkingTargets[f] + ')</div>';
+      });
+      if (Object.keys(hawkingTargets).length > 3) {
+        html += '<div style="font-size:8px;color:var(--text3)">+' + (Object.keys(hawkingTargets).length - 3) + ' more files</div>';
+      }
+      html += '</div>';
+    }
+
+    // Confinement index: open sorrys in this file that mutually depend on each other
+    // Like QCD confinement — they can't be proved in isolation
+    var openMeta = metaSorrys.filter(function(s) { return s.status !== 'done'; });
+    var openNames = {};
+    openMeta.forEach(function(s) { openNames[s.name] = true; });
+    var confinedPairs = 0;
+    var confinedNames = {};
+    openMeta.forEach(function(s) {
+      (s.blocks || []).forEach(function(bid) {
+        if (openNames[bid]) {
+          confinedPairs++;
+          confinedNames[s.name] = true;
+          confinedNames[bid] = true;
+        }
+      });
+      (s.blocked_by || []).forEach(function(bid) {
+        if (openNames[bid]) {
+          confinedPairs++;
+          confinedNames[s.name] = true;
+          confinedNames[bid] = true;
+        }
+      });
+    });
+    var confinedCount = Object.keys(confinedNames).length;
+    if (confinedCount > 0) {
+      html += '<div class="detail-section">';
+      html += '<div class="detail-section-title" style="color:var(--purple)">Confinement index: ' + confinedCount + '</div>';
+      html += '<div style="font-size:9px;color:var(--text2);margin-bottom:4px">'
+        + confinedCount + ' open sorry' + (confinedCount !== 1 ? 's' : '') + ' are mutually dependent \\u2014 like confined quarks, '
+        + 'they must be proved together, not in isolation.</div>';
+      Object.keys(confinedNames).slice(0, 5).forEach(function(cn) {
+        html += '<div style="font-size:9px;color:var(--text3);padding:1px 0">'
+          + '<span style="color:var(--purple)">\\u25C6</span> ' + esc(cn) + '</div>';
+      });
+      if (confinedCount > 5) {
+        html += '<div style="font-size:8px;color:var(--text3)">+' + (confinedCount - 5) + ' more</div>';
+      }
+      html += '</div>';
+    }
+  }
+
   // Stone's Theorem friendship rock
   if (n.id === "stones_thm") {
     html += '<div style="margin-top:12px;text-align:center">' + stonesRockSVG() + '</div>';
@@ -3864,8 +4197,10 @@ function renderLegend() {
   html += '<div class="legend-item"><span style="color:var(--node-stroke-axiom)">\u26A1</span> axiomatized</div>';
   html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:1.5px;background:var(--amber);border-radius:1px;vertical-align:middle"></span> selected</div>';
   html += '<div class="legend-item" style="margin-left:8px"><span style="display:inline-block;width:18px;height:2px;background:var(--edge-critical);border-radius:1px;vertical-align:middle"></span> critical path</div>';
-  html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:1.5px;background:var(--node-stroke-audit);border-radius:1px;vertical-align:middle;border-top:1px dashed var(--node-stroke-audit)"></span> audit gap</div>';
-  html += '<div class="legend-item"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);vertical-align:middle"></span> grounded</div>';
+  html += '<div class="legend-item"><span style="color:var(--amber);font-size:9px;font-weight:600">int 87%</span> integrity</div>';
+  html += '<div class="legend-item"><span style="color:var(--coral);font-size:9px;font-weight:600">\\u2192 YM</span> unblocks milestone</div>';
+  html += '<div class="legend-item"><span style="color:var(--text2);font-size:9px;font-weight:600">S115</span> last session</div>';
+  html += '<div class="legend-item"><span style="color:var(--cyan);font-size:9px">\\u2714</span> experimental evidence</div>';
   html += '<div class="legend-item" style="margin-left:auto"><button class="legend-toggle-btn" onclick="toggleGraphColorMode()" style="font-size:8px;padding:2px 6px;border:1px solid var(--border);border-radius:3px;background:var(--bg2);color:var(--text2);cursor:pointer;font-family:inherit">' + (graphColorMode === 'grounding' ? 'Show status' : 'Show grounding') + '</button></div>';
   html += '</div>';
   legendEl.innerHTML = html;
@@ -4454,37 +4789,7 @@ function renderLiveView() {
   // Journal panel (left column)
   html += '<div class="main">';
 
-  // Ant swarm animation — SVG ant facing left (head=left, abdomen=right)
-  var antSvg = '<svg class="ant-svg" viewBox="0 0 24 14" fill="none">'
-    // head
-    + '<ellipse cx="4" cy="7" rx="3" ry="2.8" style="fill:var(--text-dim)"/>'
-    // thorax
-    + '<ellipse cx="10.5" cy="7" rx="3.5" ry="3.2" style="fill:var(--text4)"/>'
-    // abdomen
-    + '<ellipse cx="18.5" cy="7" rx="4.5" ry="3.5" style="fill:var(--text2)"/>'
-    // antennae
-    + '<path d="M2.5 5 Q0 1.5 -1 0.5" style="stroke:var(--text-dim)" stroke-width="0.8" fill="none"/>'
-    + '<path d="M2.5 5.5 Q1.5 2.5 0.5 2" style="stroke:var(--text-dim)" stroke-width="0.8" fill="none"/>'
-    // eyes
-    + '<circle cx="2.8" cy="6" r="0.6" style="fill:var(--border)"/>'
-    // left legs (animated group)
-    + '<g class="ant-legs-l">'
-    + '<line x1="8" y1="4" x2="5.5" y2="0.5" style="stroke:var(--text4)" stroke-width="0.9" stroke-linecap="round"/>'
-    + '<line x1="11" y1="4" x2="9" y2="0.5" style="stroke:var(--text4)" stroke-width="0.9" stroke-linecap="round"/>'
-    + '<line x1="14" y1="4.5" x2="12.5" y2="1" style="stroke:var(--text4)" stroke-width="0.9" stroke-linecap="round"/>'
-    + '</g>'
-    // right legs (animated group, opposite phase)
-    + '<g class="ant-legs-r">'
-    + '<line x1="8" y1="10" x2="5.5" y2="13.5" style="stroke:var(--text4)" stroke-width="0.9" stroke-linecap="round"/>'
-    + '<line x1="11" y1="10" x2="9" y2="13.5" style="stroke:var(--text4)" stroke-width="0.9" stroke-linecap="round"/>'
-    + '<line x1="14" y1="9.5" x2="12.5" y2="13" style="stroke:var(--text4)" stroke-width="0.9" stroke-linecap="round"/>'
-    + '</g>'
-    + '</svg>';
-  html += '<div class="ant-trail">'
-    + '<div class="ant ant-1">' + antSvg + '<div class="ant-cargo"></div></div>'
-    + '<div class="ant ant-2">' + antSvg + '<div class="ant-cargo"></div></div>'
-    + '<div class="ant ant-3">' + antSvg + '<div class="ant-cargo"></div></div>'
-    + '</div>';
+  // Ant trail animation removed — was 120s CSS keyframes with forced reflows
 
   html += '<div class="journal-panel">'
     + '<div class="journal-header"><span>Session journal</span>'
@@ -4500,20 +4805,26 @@ function renderLiveView() {
       var isFirst = ri === 0;
       var sid = esc(String(s.id || s.session_id || '?'));
       var hasContent = !!(s.markdown);
+      // Lazy render: only render markdown for the first (open) entry; others render on click
+      var contentHtml;
+      if (isFirst) {
+        contentHtml = '<div class="journal-content">'
+          + (s.svg ? '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + s.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ') + '</div>' : '')
+          + (hasContent ? renderMd(s.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(s.summary || 'No content') + '</div>')
+          + '</div>';
+      } else {
+        contentHtml = '<div class="journal-content" data-lazy="' + sid + '"><div style="color:var(--text3);font-size:10px;padding:8px">Loading...</div></div>';
+      }
       return '<div class="journal-entry' + (isFirst ? ' open' : '') + '" id="je-' + sid + '">'
         + '<div class="journal-entry-header" title="Expand/collapse session journal" onclick="toggleJournal(&#39;' + sid + '&#39;)">'
         + '<span class="journal-chevron">&#9654;</span>'
         + '<span class="journal-id">#' + sid + '</span>'
         + '<span class="journal-goal-short">' + esc(s.goal || '') + '</span>'
         + '<span class="journal-meta">'
-        + ''
         + '<span>' + relTime(s.timestamp) + '</span>'
         + '</span>'
         + '</div>'
-        + '<div class="journal-content">'
-        + (s.svg ? '<div class="journal-svg" style="margin:8px 0 12px;border-radius:6px;overflow:hidden;opacity:0.9">' + s.svg.replace(/<svg /, '<svg style="width:100%;height:auto;display:block" ') + '</div>' : '')
-        + (hasContent ? renderMd(s.markdown) : '<div style="color:var(--text3);font-size:10px">' + esc(s.summary || 'No content') + '</div>')
-        + '</div>'
+        + contentHtml
         + '</div>';
     }).join('');
   }
@@ -4552,25 +4863,33 @@ function renderLiveView() {
     + '<div style="font-size:9px;color:var(--text3);white-space:nowrap">last ' + evts.length + ' events</div>'
     + '</div>'
     + renderSysmetricsWidget()
-    + '<div id="event-filters" style="padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--border)">'
-    + ['all','proved','eureka','discovery','insight','pivot','strategy','stuck','error','build','lakebuild','milestone'].map(function(f) {
-        var fc = TYPE_COLORS[f] || 'var(--text3)';
-        return '<button class="nav-link event-filter-btn' + (f === 'all' ? ' active' : '') + '" data-filter="' + f + '" style="font-size:8px;padding:2px 8px' + (f !== 'all' ? ';border-color:' + fc + '44' : '') + '">' + f + '</button>';
-      }).join('')
+    + '<div id="event-filters" style="padding:6px 16px;display:flex;gap:4px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--border)">'
+    + '<button class="nav-link event-filter-btn active" data-filter="all" style="font-size:8px;padding:2px 8px">all</button>'
+    + '<button class="nav-link event-filter-btn" data-filter="proofs" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['proved'] || 'var(--text3)') + '44">' + '\u2713 proofs</button>'
+    + '<button class="nav-link event-filter-btn" data-filter="process" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['strategy'] || 'var(--text3)') + '44">' + '\u2699 process</button>'
+    + '<button class="nav-link event-filter-btn" data-filter="build" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['error'] || 'var(--text3)') + '44">' + '\u2692 build</button>'
+    + '<button class="nav-link event-filter-btn" data-filter="milestone" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['milestone'] || 'var(--text3)') + '44">' + '\u2691 sessions</button>'
     + '<span style="flex:1"></span>'
     + '<label class="infra-toggle" title="Show infrastructure events (sysmetrics, limits, context)">'
     + '<input type="checkbox" id="infra-toggle-cb">'
     + '<span class="infra-toggle-label">infra</span>'
     + '</label>'
     + '</div>'
+    + '<div id="new-events-badge" style="display:none;position:sticky;top:0;z-index:2;text-align:center;padding:4px;cursor:pointer;font-size:9px;font-weight:600;color:var(--green);background:color-mix(in srgb, var(--green) 8%, var(--bg1));border-bottom:1px solid var(--green)" onclick="document.getElementById(&#39;event-list&#39;).scrollTop=0;this.style.display=&#39;none&#39;"></div>'
     + '<div id="event-list">'
     + (evts.length === 0 ? '<div class="empty">No activity yet. Start a Claude Code session and use <code>emit.sh</code> to push events.</div>' : '')
-    + evts.slice(0, 1000).map(function(e) {
+    + evts.slice(0, 1000).map(function(e, idx) {
         var isInfra = e.type === 'sysmetrics' || e.type === 'context' || e.type === 'limits';
         var isRawBuild = e.type === 'lakebuild' && e.target && e.target.indexOf('raw:') === 0;
+        // Session separator: insert a divider before session_end events (they mark the boundary)
+        var separator = '';
+        if (e.type === 'session_end' && idx > 0) {
+          var sessLabel = e.target ? e.target : '';
+          separator = '<div class="event-session-sep" style="text-align:center;padding:6px 0;font-size:8px;color:var(--text3);letter-spacing:.08em;border-bottom:1px solid var(--border);opacity:0.6">\u2500\u2500 ' + esc(sessLabel || 'session') + ' \u2500\u2500</div>';
+        }
         var displayTarget = isRawBuild ? e.target.slice(4) : e.target;
         var isEureka = e.type === 'eureka';
-        return '<div class="event ev-' + esc(e.type) + (isInfra ? ' ev-infra' : '') + (isRawBuild ? ' ev-lakebuild-raw' : '') + (isEureka ? ' ev-eureka-card' : '') + '" style="' + (isInfra ? 'display:none' : '') + '">'
+        return separator + '<div class="event ev-' + esc(e.type) + (isInfra ? ' ev-infra' : '') + (isRawBuild ? ' ev-lakebuild-raw' : '') + (isEureka ? ' ev-eureka-card' : '') + '" style="' + (isInfra ? 'display:none' : '') + '">'
           + '<div class="event-top">'
           + '<div class="event-icon">' + (ICONS[e.type] || '\\u00b7') + '</div>'
           + '<div class="event-type" style="color:' + (TYPE_COLORS[e.type] || 'var(--text3)') + '">' + esc(TYPE_LABELS[e.type] || e.type) + (isRawBuild ? ' <span style="opacity:0.5;font-weight:400">raw</span>' : '') + '</div>'
@@ -4582,11 +4901,11 @@ function renderLiveView() {
               }
               return '<div class="event-target">' + esc(displayTarget) + '</div>';
             })() : '')
-          + '<div class="event-time">' + relTime(e.timestamp) + '</div>'
+          + '<div class="event-time" title="' + absTime(e.timestamp) + '">' + relTime(e.timestamp) + '</div>'
           + '</div>'
           + (e.message && e.type !== 'code' && !isRawBuild ? '<div class="event-message">' + (isEureka ? '<em>' : '') + formatEventMessage(e) + (isEureka ? '</em>' : '') + '</div>' : '')
           + (e.type === 'code' && e.message ? '<div class="event-code">' + esc(e.message) + '</div>' : '')
-          + (isRawBuild && e.message ? '<div class="event-code">' + esc(e.message) + '</div>' : '')
+          + (isRawBuild && e.message ? '<details class="event-code-details"><summary style="cursor:pointer;font-size:9px;color:var(--text3);padding:4px 0 2px 26px">build output (' + e.message.split('\\n').length + ' lines)</summary><div class="event-code">' + esc(e.message) + '</div></details>' : '')
           + (e.branch ? '<div class="event-branch">&#9095; ' + esc(e.branch) + ' ' + esc(e.git_hash || '') + '</div>' : '')
           + '</div>';
       }).join('')
@@ -4599,51 +4918,31 @@ function renderLiveView() {
   html += '</div>'; // close live-container
   content.innerHTML = html;
 
-  // Compute exact ant positions from actual DOM elements
-  // Ant trail is position:fixed — anchor top to .main, use viewport % for X,
-  // Y offsets relative to .main top (same as before the app-shell refactor)
-  var trail = document.querySelector('.ant-trail');
-  var mainEl = document.querySelector('.main');
-  if (trail && mainEl) {
-    var mainRect = mainEl.getBoundingClientRect();
-    var vw = window.innerWidth;
-    trail.style.top = Math.round(mainRect.top) + 'px';
-    var ctxTitle = document.getElementById('swarm-ctx-title');
-    if (ctxTitle) {
-      var titleRect = ctxTitle.getBoundingClientRect();
-      trail.style.setProperty('--ant-start', (titleRect.left / vw * 100).toFixed(1) + '%');
-    }
-    var h5Fill = document.querySelector('#bar-5-hour .context-meter-fill');
-    if (h5Fill) {
-      var h5Rect = h5Fill.getBoundingClientRect();
-      trail.style.setProperty('--ant-bite', (h5Rect.left / vw * 100).toFixed(1) + '%');
-      trail.style.setProperty('--ant-bite-y', Math.round(h5Rect.top - mainRect.top + 10) + 'px');
-    }
-    var ctxFill = document.querySelector('#bar-swarmctx .context-meter-fill');
-    if (ctxFill) {
-      var ctxRect = ctxFill.getBoundingClientRect();
-      trail.style.setProperty('--ant-deposit', ((ctxRect.right - 16) / vw * 100).toFixed(1) + '%');
-      trail.style.setProperty('--ant-deposit-y', Math.round(ctxRect.top - mainRect.top + 10) + 'px');
-    }
-  }
+  // Ant trail layout positioning removed (ant trail was removed)
 
   // Bind event filter buttons
   var filterBtns = document.querySelectorAll('.event-filter-btn');
   var infraToggle = document.getElementById('infra-toggle-cb');
+  var FILTER_GROUPS = {
+    proofs: ['proved','eureka','discovery','insight','loogle_hit','leansearch_hit'],
+    process: ['strategy','pivot','stuck','attempt','pattern','difficulty_revision','counterexample','translation'],
+    build: ['build','lakebuild','error','axiom_alarm'],
+    milestone: ['milestone','session_start','session_end']
+  };
   function applyEventFilters() {
     var activeBtn = document.querySelector('.event-filter-btn.active');
     var filter = activeBtn ? activeBtn.getAttribute('data-filter') : 'all';
     var showInfra = infraToggle && infraToggle.checked;
+    var groupTypes = FILTER_GROUPS[filter];
     var eventEls = document.querySelectorAll('#event-list .event');
     eventEls.forEach(function(el) {
       var cls = el.className || '';
       var isInfra = cls.indexOf('ev-infra') >= 0;
-      // Infrastructure events: hide unless toggle is on
       if (isInfra && !showInfra) { el.style.display = 'none'; return; }
       if (filter === 'all') { el.style.display = ''; return; }
       var match = false;
-      if (filter === 'milestone') {
-        match = cls.indexOf('ev-milestone') >= 0 || cls.indexOf('ev-session_start') >= 0 || cls.indexOf('ev-session_end') >= 0;
+      if (groupTypes) {
+        match = groupTypes.some(function(t) { return cls.indexOf('ev-' + t) >= 0; });
       } else {
         match = cls.indexOf('ev-' + filter) >= 0;
       }
@@ -4660,26 +4959,41 @@ function renderLiveView() {
   if (infraToggle) {
     infraToggle.addEventListener('change', applyEventFilters);
   }
+  // Expose filter function for incremental event updates
+  window._applyEventFilters = applyEventFilters;
 
-  // Trigger ant animation on new session_start events
-  var latestEvents = appData && appData.events || [];
-  var latestStart = null;
-  for (var ei = latestEvents.length - 1; ei >= 0; ei--) {
-    if (latestEvents[ei].type === 'session_start') {
-      latestStart = latestEvents[ei].timestamp || latestEvents[ei].received_at;
-      break;
-    }
+  // Keyboard shortcuts for live feed: j/k navigate events, f cycles filters
+  if (!window._liveKeyHandler) {
+    window._liveKeyHandler = function(e) {
+      if (currentView !== 'live') return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      var evList = document.getElementById('event-list');
+      if (!evList) return;
+      var visible = Array.from(evList.querySelectorAll('.event')).filter(function(el) { return el.style.display !== 'none'; });
+      if (e.key === 'j' || e.key === 'k') {
+        e.preventDefault();
+        var cur = evList.querySelector('.event-focused');
+        var idx = cur ? visible.indexOf(cur) : -1;
+        if (cur) cur.classList.remove('event-focused');
+        var next = e.key === 'j' ? Math.min(idx + 1, visible.length - 1) : Math.max(idx - 1, 0);
+        if (visible[next]) {
+          visible[next].classList.add('event-focused');
+          visible[next].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      } else if (e.key === 'f') {
+        e.preventDefault();
+        var btns = document.querySelectorAll('.event-filter-btn');
+        var activeIdx = -1;
+        btns.forEach(function(b, i) { if (b.classList.contains('active')) activeIdx = i; });
+        var nextIdx = (activeIdx + 1) % btns.length;
+        btns.forEach(function(b) { b.classList.remove('active'); });
+        btns[nextIdx].classList.add('active');
+        applyEventFilters();
+      }
+    };
+    document.addEventListener('keydown', window._liveKeyHandler);
   }
-  if (latestStart && latestStart !== lastSeenSessionStart) {
-    lastSeenSessionStart = latestStart;
-    var trailEl = document.querySelector('.ant-trail');
-    if (trailEl) {
-      // Remove and re-add ants-active to restart animation
-      trailEl.classList.remove('ants-active');
-      void trailEl.offsetWidth; // force reflow
-      trailEl.classList.add('ants-active');
-    }
-  }
+
 }
 
 // ============================================================
@@ -7964,6 +8278,69 @@ async function fetchData(retries) {
       updateGaugeAgeLabels();
       return;
     }
+
+    // Incremental event update: if only events changed (not sync/sessions),
+    // prepend new events to the existing list instead of full DOM rebuild.
+    // This preserves scroll position, filter state, and avoids layout thrashing.
+    if (appData && eventsChanged && !syncChanged && !sessionsChanged && currentView === 'live') {
+      var eventList = document.getElementById('event-list');
+      if (eventList && oldEvts.length > 0 && newEvts.length > 0) {
+        var oldLatest = oldEvts[oldEvts.length - 1].timestamp || oldEvts[oldEvts.length - 1].received_at;
+        // Find new events (those after the last known timestamp)
+        var newOnly = [];
+        for (var ei = newEvts.length - 1; ei >= 0; ei--) {
+          var ets = newEvts[ei].timestamp || newEvts[ei].received_at;
+          if (ets === oldLatest) break;
+          newOnly.unshift(newEvts[ei]);
+        }
+        if (newOnly.length > 0 && newOnly.length < 50) {
+          // Patch: prepend new events as HTML, cap total DOM children at 500
+          appData.events = newEvts;
+          appData.lastActivity = newData.lastActivity;
+          appData.sysmetrics = newSm || oldSm;
+          var frag = document.createDocumentFragment();
+          newOnly.forEach(function(e) {
+            var isInfra = e.type === 'sysmetrics' || e.type === 'context' || e.type === 'limits';
+            var isRawBuild = e.type === 'lakebuild' && e.target && e.target.indexOf('raw:') === 0;
+            var displayTarget = isRawBuild ? e.target.slice(4) : e.target;
+            var isEureka = e.type === 'eureka';
+            var div = document.createElement('div');
+            div.className = 'event ev-' + (e.type || '') + (isInfra ? ' ev-infra' : '') + (isRawBuild ? ' ev-lakebuild-raw' : '') + (isEureka ? ' ev-eureka-card' : '');
+            if (isInfra) div.style.display = 'none';
+            div.innerHTML = '<div class="event-top">'
+              + '<div class="event-icon">' + (ICONS[e.type] || '\u00b7') + '</div>'
+              + '<div class="event-type" style="color:' + (TYPE_COLORS[e.type] || 'var(--text3)') + '">' + esc(TYPE_LABELS[e.type] || e.type) + '</div>'
+              + (displayTarget ? '<div class="event-target">' + esc(displayTarget) + '</div>' : '')
+              + '<div class="event-time">' + relTime(e.timestamp) + '</div>'
+              + '</div>'
+              + (e.message && e.type !== 'code' && !isRawBuild ? '<div class="event-message">' + formatEventMessage(e) + '</div>' : '');
+            frag.appendChild(div);
+          });
+          eventList.insertBefore(frag, eventList.firstChild);
+          // Cap DOM children at 500
+          while (eventList.children.length > 500) {
+            eventList.removeChild(eventList.lastChild);
+          }
+          // Show "new events" badge if user has scrolled down
+          if (eventList.scrollTop > 50) {
+            var badge = document.getElementById('new-events-badge');
+            if (badge) {
+              var prev = parseInt(badge.getAttribute('data-count') || '0', 10);
+              var total = prev + newOnly.length;
+              badge.setAttribute('data-count', total);
+              badge.textContent = total + ' new event' + (total > 1 ? 's' : '') + ' \u2191';
+              badge.style.display = '';
+            }
+          }
+          // Re-apply current filters to new elements
+          var applyFn = window._applyEventFilters;
+          if (applyFn) applyFn();
+          updateGaugeAgeLabels();
+          return;
+        }
+      }
+    }
+
     var isFirstLoad = !appData;
     appData = newData;
     syncAPP();
@@ -8349,16 +8726,25 @@ function resetPollInterval() {
   _pollTimer = setInterval(fetchData, currentView === 'live' ? 5000 : 30000);
 }
 
-// Pause/resume spinners when tab hidden/visible
+// Pause/resume spinners AND polling when tab hidden/visible
 document.addEventListener('visibilitychange', function() {
   if (document.hidden) {
     if (window._claudeSpinnerTimer) { clearInterval(window._claudeSpinnerTimer); window._claudeSpinnerPaused = true; }
     if (window._nodeSpinnerTimer) { clearInterval(window._nodeSpinnerTimer); window._nodeSpinnerPaused = true; }
+    // Stop polling while tab is hidden — saves network + CPU
+    clearInterval(_pollTimer);
+    window._pollPaused = true;
   } else {
     if (window._claudeSpinnerPaused) { window._claudeSpinnerPaused = false; initSpinner(); }
     if (window._nodeSpinnerPaused) {
       window._nodeSpinnerPaused = false;
       initNodeSpinners();
+    }
+    // Resume polling and immediately fetch fresh data
+    if (window._pollPaused) {
+      window._pollPaused = false;
+      fetchData();
+      _pollTimer = setInterval(fetchData, currentView === 'live' ? 5000 : 30000);
     }
   }
 });

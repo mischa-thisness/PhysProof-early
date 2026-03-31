@@ -259,6 +259,25 @@ def find_sorry(db: dict, name: str) -> dict | None:
     return None
 
 
+def _parse_namespace_at_line(file_path: str, target_line: int) -> str:
+    """Parse the enclosing namespace stack at a given line number."""
+    if not os.path.isfile(file_path):
+        return ""
+    ns_stack = []
+    with open(file_path) as f:
+        for i, line in enumerate(f, 1):
+            stripped = line.strip()
+            if stripped.startswith("namespace "):
+                ns_stack.append(stripped.split()[1])
+            elif stripped.startswith("end ") and ns_stack:
+                end_ns = stripped.split()[1] if len(stripped.split()) > 1 else ""
+                if ns_stack and (not end_ns or ns_stack[-1] == end_ns):
+                    ns_stack.pop()
+            if i >= target_line:
+                break
+    return ".".join(ns_stack)
+
+
 def build_fqn_candidates(sorry: dict) -> list[str]:
     """Build FQN candidates for a sorry, preferring pantograph_fqn if available."""
     candidates = []
@@ -270,8 +289,16 @@ def build_fqn_candidates(sorry: dict) -> list[str]:
 
     decl_name = sorry["decl_name"]
 
-    # Try common namespace prefixes
+    # Try namespace-aware FQN from source file parsing
     file_path = sorry.get("file", "")
+    line = sorry.get("line", 0)
+    if file_path and line:
+        ns = _parse_namespace_at_line(file_path, line)
+        if ns:
+            candidate = f"{ns}.{decl_name}"
+            if candidate not in candidates:
+                candidates.insert(0, candidate)  # highest priority
+
     module = file_to_module(file_path) if file_path else ""
 
     # Try module-derived namespaces
@@ -887,12 +914,41 @@ def search(sorry: dict, module_name: str,
         term_responses = run_pantograph_batch(module_name, cmds, timeout=timeout)
         for r in term_responses:
             if "root" in r:
-                proof_term = r["root"].get("pp", "")
+                root = r["root"]
+                if isinstance(root, dict):
+                    proof_term = root.get("pp", "")
+                elif isinstance(root, str):
+                    proof_term = root
                 break
 
+    # Check for circular proof (exact? finding the sorry'd declaration itself)
+    is_circular = False
+    if tree.is_proved:
+        # Check replay responses for self-referential messages
+        if term_responses:
+            for r in term_responses:
+                msgs = r.get("messages", [])
+                for msg in msgs:
+                    msg_data = msg.get("data", "") if isinstance(msg, dict) else str(msg)
+                    if fqn in msg_data:
+                        is_circular = True
+                        break
+                # Also check the proof term pp for self-reference
+                root = r.get("root", "")
+                root_pp = root.get("pp", "") if isinstance(root, dict) else str(root)
+                if fqn in root_pp:
+                    is_circular = True
+        # Fallback: check proof term string
+        if proof_term and fqn in str(proof_term):
+            is_circular = True
+
+    if is_circular:
+        proof_term = None
+
     result = {
-        "status": "proved" if tree.is_proved else "failed",
+        "status": "circular" if is_circular else ("proved" if tree.is_proved else "failed"),
         "fqn": fqn,
+        "circular": is_circular,
         "elapsed": round(elapsed, 2),
         "nodesExplored": len(tree.nodes),
         "treeSummary": tree.summary(),
@@ -1128,9 +1184,11 @@ Examples:
     else:
         # Human-readable output
         print(f"\n{'=' * 60}")
-        status = result["status"].upper()
-        elapsed = result["elapsed"]
-        nodes = result["nodesExplored"]
+        status = result.get("status", "unknown").upper()
+        elapsed = result.get("elapsed", 0)
+        nodes = result.get("nodesExplored", 0)
+        if "error" in result:
+            print(f"  ERROR: {result['error']}")
         print(f"  Result: {status}")
         print(f"  Time: {elapsed:.1f}s")
         print(f"  Nodes explored: {nodes}")

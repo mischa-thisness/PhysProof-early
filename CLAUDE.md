@@ -313,7 +313,8 @@ PhysProof/
 │   │   │   ├── GapDetector.lean                # BF programs for spectral gap detection
 │   │   │   ├── TuringComplete.lean             # BF Turing completeness (RM simulation)
 │   │   │   ├── GapCorrectness.lean             # BF programs compute hasGap correctly
-│   │   │   └── ItFromBit.lean                  # Wheeler's "It from Bit" capstone
+│   │   │   ├── ItFromBit.lean                  # Wheeler's "It from Bit" capstone
+│   │   │   └── HardwareInTheLoop.lean         # Bridge: BF computation ↔ physical hardware (Phase 6)
 │   │   ├── Metatheory/                          # Lean4Lean: verified kernel types (Phase 9)
 │   │   │   ├── VExpr.lean                       # VLevel, VExpr, VEnv — the kernel's actual types
 │   │   │   └── Soundness.lean                   # Type uniqueness, soundness, kernel-BF bridge
@@ -370,6 +371,7 @@ PhysProof/
 │   │   │   ├── Connection.lean                 # Ehresmann connection
 │   │   │   ├── Curvature.lean                  # Curvature 2-form
 │   │   │   ├── GaugeTransformation.lean        # Gauge group, gauge orbits
+│   │   │   ├── GaugeQuotient.lean              # Configuration space A/G as quotient type
 │   │   │   └── AssociatedBundle.lean           # P ×_G F
 │   │   └── Riemannian/
 │   │       └── HodgeStar.lean                  # Hodge star operator and differential forms
@@ -427,7 +429,8 @@ PhysProof/
 │   │       │   ├── WickRotation.lean           # Wick rotation, Minkowski ↔ Euclidean bridge
 │   │       │   ├── ThermodynamicLimit.lean     # Infinite volume limit, mass gap survival
 │   │       │   ├── RenormalizationGroup.lean   # Block-spin RG, asymptotic freedom
-│   │       │   └── SymmetryRecovery.lean       # Lattice → continuum symmetry recovery (Phase 4)
+│   │       │   ├── SymmetryRecovery.lean       # Lattice → continuum symmetry recovery (Phase 4)
+│   │       │   └── LatticeLimit.lean          # Mass gap survives continuum limit a→0 (Phase 4)
 │   │       └── Renormalization/
 │   │           └── EpsteinGlaser.lean          # Causal perturbation theory
 │   │
@@ -444,6 +447,18 @@ PhysProof/
 │       ├── PregeometryTarget.lean               # Wheeler's thesis: spacetime from information (Phase 6K)
 │       └── GrandUnification.lean                # THE Grand Unified Proof capstone (Phase 8)
 │
+│   ├── Validation/
+│   │   ├── Measurement.lean                    # Measurement structure (value ± uncertainty)
+│   │   ├── Consistency.lean                    # consistentWith predicate (interval ⊆ bound)
+│   │   ├── Falsifiability.lean                 # Popper's falsifiability framework
+│   │   ├── TestablePrediction.lean             # Generic theory-vs-experiment typeclass
+│   │   ├── BellTest.lean                       # Bell inequality tests (Hensen, Aspect, etc.)
+│   │   ├── BekensteinTest.lean                 # Black hole entropy (Sgr A*, M87*)
+│   │   ├── SpectralTest.lean                   # Hydrogen 1S-2S spectral test
+│   │   ├── QCDTest.lean                        # Strong coupling + proton mass (PDG 2024)
+│   │   ├── GUTTest.lean                        # Proton decay limits (Super-K 2020)
+│   │   └── DigitalTest.lean                    # Holometer null result (spacetime noise)
+│   │
 │   └── Linter.lean                              # Compile-time vacuous declaration linter
 ```
 
@@ -1164,7 +1179,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-31T15:21:26-06:00 -->
+<!-- Last updated: 2026-03-31T17:23:33-06:00 -->
 
 ## Current Project State
 
@@ -1172,32 +1187,33 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 158
-- Done: 429 (genuine proofs)
+- Open: 153
+- Done: 440 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 158
+- Ready: 153
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `sum_norm_sq_proj_mono` — session 118
+- `integralDomain.zero_mem'` — session 118
+- `integralDomain.add_mem'` — session 118
+- `integralDomain.smul_mem'` — session 118
+- `so3_trace_givens12` — session 118
+- `inclSM_SU5_mem` — session 118
+- `fiveBarRep.map_one'` — session 118
+- `fiveBarRep.map_mul'` — session 118
+- `OS_contraction_property` — session 118
+- `yosida_approx_identity` — session 118
+- `yosida_approx_converges_on_domain` — session 118
 - `hermiteFunction_deriv_L2_sq` — session 117
-- `inclSM_PS_SU4_mem` — session 117
-- `inclSM_PS_SU2R_mem` — session 117
-- `ico_dyadic_disjoint` — session 117
-- `sum_norm_sq_proj_le` — session 117
-- `norm_stepApprox_le` — session 117
-- `bitmap_any_nonzero_tail_eq` — session 116
-- `bitmap_correct_zero_tail` — session 114
-- `bitmap_correct_nonzero_tail` — session 114
-- `bitmap_position_invariance` — session 114
-- `bitmap_double_nonzero_check` — session 114
-- `bitmap_suffix_irrelevance_check` — session 114
 
 ### Sessions Completed
-       117 sessions
+       118 sessions
 
 ### Next Priority
-1. **Prove `sum_norm_sq_proj_mono`** — THE blocker for the remaining SpectralMeasure chain. Needs dyadic partition refinement showing level-n intervals decompose into 2^(m-n) level-m sub-intervals.
-2. **Fix DensityOperator.lean** — 12 pre-existing `inner_smul_right` rewrite failures (Mathlib API change)
-3. **Fix HardwareInTheLoop.lean and Linter.lean** — pre-existing syntax/API errors
-4. **Re-prove SpectralTheorem/StonesTheorem PVM bounds** — adapt the sorry'd proofs to dyadic discretization onc
+1. **Run `make pantograph-audit`** — full sweep of all open sorrys with exact? (circular detection fixed). This should be the FIRST thing in session 119.
+2. **Prove `norm_sq_stepApprox_diff_le`** — next SpectralMeasure blocker (partition refinement)
+3. **Prove `cauchySeq_stepApprox`** — depends on above, unblocks integralBounded_comp/adjoint
+4. **Fix `exp_diff_bound_of_contraction_commute`** — 90% done, needs HasDerivAt scalar field fix
+5. **DensityOperator partial trace proofs** — now that inne
