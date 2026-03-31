@@ -711,7 +711,7 @@ $LEAN_SNAPSHOT
 5. **Otherwise**: pick the top-ranked ready sorry from the targets above
 6. **Work loop**: edit -> \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) -> emit events -> fix -> repeat
 7. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg>\` throughout the session. Aim for 15-25 events per session.
-8. **Pantograph proof search**: Before manual proof work, try \`python3 scripts/pantograph-search.py --name <sorry> --save-trace --verbose\`
+8. **Pantograph proof search**: Before manual proof work, try \`python3 scripts/pantograph-search.py --name <sorry> --save-trace --emit --verbose\`
    - Queries Loogle + LeanSearch for candidate lemmas automatically
    - Tries tactic battery with tree search and backtracking
    - If it finds the proof, you just need to transcribe the tactic sequence into the .lean file

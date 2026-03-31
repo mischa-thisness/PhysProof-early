@@ -194,7 +194,7 @@ pantograph-search:
 ifndef NAME
 	$(error Usage: make pantograph-search NAME=sorry_name)
 endif
-	@python3 scripts/pantograph-search.py --name $(NAME) --save-trace --verbose
+	@python3 scripts/pantograph-search.py --name $(NAME) --save-trace --emit --verbose
 
 pantograph-calibrate:
 	@python3 scripts/pantograph-calibrate.py

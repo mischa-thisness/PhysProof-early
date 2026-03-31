@@ -48,6 +48,29 @@ DEFAULT_MAX_DEPTH = 8       # max tactic sequence length
 DEFAULT_MAX_NODES = 200     # max search tree nodes before giving up
 TACTIC_TIMEOUT = 30         # seconds per individual tactic attempt
 
+EMIT_SCRIPT = os.path.join(PROJECT_DIR, "scripts", "emit.sh")
+PANTOGRAPH_EMIT_SCRIPT = os.path.join(PROJECT_DIR, "scripts", "pantograph-emit.sh")
+
+
+# ---------------------------------------------------------------------------
+# Live feed emission — show proof search on dashboard
+# ---------------------------------------------------------------------------
+
+def emit(event_type: str, target: str, message: str) -> None:
+    """Emit an event to the live dashboard feed. Non-blocking, best-effort."""
+    script = PANTOGRAPH_EMIT_SCRIPT if os.path.isfile(PANTOGRAPH_EMIT_SCRIPT) else EMIT_SCRIPT
+    if not os.path.isfile(script):
+        return
+    try:
+        subprocess.Popen(
+            ["bash", script, event_type, target, message[:500]],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            cwd=PROJECT_DIR,
+        )
+    except Exception:
+        pass  # never block the search on emission failures
+
 
 # ---------------------------------------------------------------------------
 # Tactic battery — common finishing tactics, ordered by speed/likelihood
@@ -552,7 +575,7 @@ class SearchTree:
 
 def gather_tactics(sorry: dict, goal_state: str,
                    use_index: bool = True, use_lemma_search: bool = True,
-                   verbose: bool = False) -> list[tuple[str, str]]:
+                   verbose: bool = False, do_emit: bool = False) -> list[tuple[str, str]]:
     """Gather an ordered list of (tactic, source) pairs to try.
 
     Priority order:
@@ -560,6 +583,7 @@ def gather_tactics(sorry: dict, goal_state: str,
       2. Lemma search candidates (Loogle + LeanSearch) as exact/apply
       3. Standard tactic battery
     """
+    target = sorry.get("decl_name", "?")
     tactics = []
     seen = set()
 
@@ -577,6 +601,10 @@ def gather_tactics(sorry: dict, goal_state: str,
                 add(tactic, source)
             if verbose and matched:
                 print(f"  [index] {len(matched)} tactic recommendations")
+            if do_emit and matched:
+                tactic_names = [t for t, _ in matched[:3]]
+                emit("tactic_progress", target,
+                     f"[tactic_index] {len(matched)} recommendations: {', '.join(tactic_names)}")
 
     # 2. Lemma search candidates
     if use_lemma_search and goal_state:
@@ -586,6 +614,16 @@ def gather_tactics(sorry: dict, goal_state: str,
         for lemma_name, source in lemmas:
             add(f"exact {lemma_name}", source)
             add(f"apply {lemma_name}", source)
+        # Emit per-source discoveries
+        if do_emit:
+            loogle_hits = [n for n, s in lemmas if s == "loogle"]
+            leansearch_hits = [n for n, s in lemmas if s == "leansearch"]
+            if loogle_hits:
+                emit("loogle_hit", target,
+                     f"{len(loogle_hits)} hits: {', '.join(loogle_hits[:3])}")
+            if leansearch_hits:
+                emit("leansearch_hit", target,
+                     f"{len(leansearch_hits)} hits: {', '.join(leansearch_hits[:3])}")
 
     # 3. Standard tactic battery
     for tactic, source in TACTIC_BATTERY:
@@ -600,7 +638,8 @@ def search(sorry: dict, module_name: str,
            timeout: int = DEFAULT_TIMEOUT,
            use_index: bool = True,
            use_lemma_search: bool = True,
-           verbose: bool = False) -> tuple[SearchTree, dict]:
+           verbose: bool = False,
+           do_emit: bool = False) -> tuple[SearchTree, dict]:
     """Run breadth-first tactic search for a sorry.
 
     Returns (search_tree, result_dict).
@@ -656,6 +695,12 @@ def search(sorry: dict, module_name: str,
         }
 
     goal_state = initial_goal_texts[0] if initial_goal_texts else ""
+    target = sorry.get("decl_name", "?")
+
+    # Emit initial goal state to live feed
+    if do_emit and goal_state:
+        preview = goal_state[:300].replace("\n", " ")
+        emit("goal_state", target, f"{num_initial_goals} goal(s): {preview}")
 
     if verbose:
         print(f"  Initial goals: {num_initial_goals}")
@@ -682,6 +727,7 @@ def search(sorry: dict, module_name: str,
         use_index=use_index,
         use_lemma_search=use_lemma_search,
         verbose=verbose,
+        do_emit=do_emit,
     )
 
     if verbose:
@@ -765,6 +811,26 @@ def search(sorry: dict, module_name: str,
                     status = "PROVED!" if len(new_goals) == 0 else f"{len(new_goals)} goals"
                     print(f"    [{source}] {tactic} -> {status}")
 
+                # Emit tactic progress and eureka moments
+                if do_emit:
+                    goals_before = parent_node.goals_after
+                    goals_after = len(new_goals)
+                    if goals_after == 0:
+                        # PROVED — will be emitted below with full context
+                        pass
+                    elif goals_after < goals_before:
+                        # Progress — goal count reduced
+                        goal_preview = goal_texts[0][:80].replace("\n", " ") if goal_texts else ""
+                        emit("tactic_progress", target,
+                             f"`{tactic}` [{source}] → {goals_after} goal(s): {goal_preview}")
+                        # Eureka detection: goal text shrank dramatically
+                        if parent_node.goal_texts:
+                            before_len = len(parent_node.goal_texts[0])
+                            after_len = len(goal_texts[0]) if goal_texts else before_len
+                            if before_len > 20 and after_len < before_len * 0.5:
+                                emit("eureka", target,
+                                     f"Goal collapsed {before_len}→{after_len} chars via `{tactic}` [{source}]")
+
                 if tree.is_proved:
                     # Found a proof!
                     break
@@ -839,6 +905,15 @@ def search(sorry: dict, module_name: str,
         result["proofDepth"] = len(result["proofTactics"])
         if proof_term:
             result["proofTerm"] = proof_term
+        # Emit proved with full attribution
+        if do_emit:
+            tactics_str = " → ".join(result["proofTactics"][:5])
+            sources_used = set(result["proofSources"])
+            source_str = "+".join(sorted(sources_used))
+            dead_ends = tree.summary().get("failed", 0)
+            emit("proved", target,
+                 f"[pantograph] {elapsed:.0f}s, {len(tree.nodes)} nodes, "
+                 f"{dead_ends} dead ends. Via [{source_str}]: {tactics_str}")
     else:
         best = tree.get_best_progress()
         if best and best.goals_after < num_initial_goals:
@@ -848,6 +923,18 @@ def search(sorry: dict, module_name: str,
                 "tactic": best.tactic,
                 "source": best.source,
             }
+        # Emit stuck with context
+        if do_emit:
+            dead_ends = tree.summary().get("failed", 0)
+            if best and best.goals_after < num_initial_goals:
+                emit("stuck", target,
+                     f"[pantograph] {elapsed:.0f}s, {len(tree.nodes)} nodes, "
+                     f"{dead_ends} dead ends. Best: {num_initial_goals}→{best.goals_after} goals "
+                     f"via `{best.tactic}` [{best.source}]")
+            else:
+                emit("stuck", target,
+                     f"[pantograph] {elapsed:.0f}s, {len(tree.nodes)} nodes, "
+                     f"{dead_ends} dead ends. No progress on {num_initial_goals} goal(s)")
 
     return tree, result
 
@@ -945,6 +1032,10 @@ Examples:
         "--save-trace", action="store_true",
         help="Save proof trace to .sorry-db entry",
     )
+    parser.add_argument(
+        "--emit", action="store_true",
+        help="Emit events to the live dashboard feed during search",
+    )
     args = parser.parse_args()
 
     # Load sorry-db
@@ -978,6 +1069,12 @@ Examples:
     print(f"  Module: {module_name}")
     print(f"  Timeout: {args.timeout}s, Max depth: {args.max_depth}, Max nodes: {args.max_nodes}")
 
+    # Emit search start
+    if args.emit:
+        emit("strategy", sorry["decl_name"],
+             f"[pantograph] tree search: depth {args.max_depth}, "
+             f"max {args.max_nodes} nodes, {args.timeout}s timeout")
+
     tree, result = search(
         sorry=sorry,
         module_name=module_name,
@@ -987,6 +1084,7 @@ Examples:
         use_index=not args.no_index,
         use_lemma_search=not args.no_lemma_search,
         verbose=args.verbose,
+        do_emit=args.emit,
     )
 
     # Save trace to sorry-db if requested
