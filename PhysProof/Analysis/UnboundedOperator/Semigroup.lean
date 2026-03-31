@@ -80,6 +80,8 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.Normed.Algebra.Exponential
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 import Mathlib.Util.AssertNoSorry
 
@@ -1711,15 +1713,96 @@ theorem yosida_approx_identity (A : UnboundedOperator H)
         -((n : ℝ) + 1) • A.resolvent
           (↑((n : ℝ) + 1) : ℂ) (hres ((n : ℝ) + 1) (by positivity)) y - y)
       Filter.atTop (nhds 0) := by
-  sorry
-  -- SORRY STATUS: Yosida approximate identity convergence
-  -- DIFFICULTY: Hard (estimated 80-120 lines)
-  -- STRATEGY: For x ∈ D(A), -rR(r)x - x = -R(r)(Ax), and
-  --   ‖R(r)‖ ≤ 1/r gives ‖-rR(r)x - x‖ ≤ ‖Ax‖/r → 0.
-  --   For general y, approximate by D(A) elements (density) and use
-  --   ‖-rR(r)‖ ≤ r · (1/r) = 1 from the resolvent bound.
-  -- REFERENCE: Pazy, Lemma 1.3.2
-  -- DEPENDENCIES: resolvent norm bound ‖R(r)‖ ≤ 1/r
+  -- Proof strategy: ε/3 density argument.
+  -- For x ∈ D(A): -rR(r)x - x = -R(r)(Ax), so ‖-rR(r)x - x‖ ≤ (1/r)·‖Ax‖ → 0.
+  -- For general y: approximate by D(A) elements using density and ‖-rR(r)‖ ≤ 1.
+  -- Reference: Pazy, Lemma 1.3.2.
+  rw [Metric.tendsto_atTop]
+  intro ε hε
+  -- Step 1: By density of D(A), pick x ∈ D(A) close to y.
+  have hdense := A.domain_dense
+  have hε3 : (0 : ℝ) < ε / 3 := by linarith
+  obtain ⟨x_val, hx_mem, hx_close⟩ := hdense.exists_dist_lt y hε3
+  rw [dist_comm] at hx_close
+  set x : A.domain := ⟨x_val, hx_mem⟩
+  have hyx : ‖y - ↑x‖ < ε / 3 := by
+    rw [dist_eq_norm] at hx_close; rwa [norm_sub_rev] at hx_close
+  -- Step 2: Find N for the domain part.
+  -- We need: (1/r) * ‖Ax‖ < ε/3 for r = (n:ℝ)+1 ≥ N+1.
+  set Ax_norm := ‖A.toFun x‖
+  obtain ⟨N, hN⟩ : ∃ N : ℕ, ∀ n ≥ N, Ax_norm / ((n : ℝ) + 1) < ε / 3 := by
+    by_cases hAx : Ax_norm = 0
+    · exact ⟨0, fun n _ => by simp [hAx, hε3]⟩
+    · have hAx_pos : 0 < Ax_norm := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hAx)
+      obtain ⟨N, hN⟩ := exists_nat_gt (3 * Ax_norm / ε)
+      refine ⟨N, fun n hn => ?_⟩
+      have hn_pos : (0 : ℝ) < (n : ℝ) + 1 := by positivity
+      rw [div_lt_div_iff₀ hn_pos (by linarith : (0 : ℝ) < 3)]
+      have hN_le : (N : ℝ) ≤ (n : ℝ) := Nat.cast_le.mpr hn
+      have : 3 * Ax_norm < (N : ℝ) * ε := by
+        rwa [div_lt_iff₀ hε] at hN
+      nlinarith
+  refine ⟨N, fun n hn => ?_⟩
+  set r := (n : ℝ) + 1
+  have hr : 0 < r := by positivity
+  set R := A.resolvent (↑r : ℂ) (hres r hr)
+  -- Step 3: The key algebraic identity for x ∈ D(A):
+  -- -r • R(↑x) - ↑x = -R(Ax)
+  have hterm2_eq : -r • R (↑x : H) - (↑x : H) = -(R (A.toFun x)) := by
+    have hrid := resolvent_on_domain_identity A r (hres r hr) x
+    -- hrid : R(Ax) = ↑x + (↑r : ℂ) • R(↑x)
+    have h1 : (↑r : ℂ) • R (↑x : H) = R (A.toFun x) - (↑x : H) := by
+      rw [hrid]; abel
+    have hsmul_eq : (r : ℝ) • R (↑x : H) = (↑r : ℂ) • R (↑x : H) :=
+      (Complex.coe_smul r _).symm
+    rw [neg_smul, hsmul_eq, h1]; abel
+  -- Step 4: Bound term 2: ‖-r•R(x) - x‖ = ‖R(Ax)‖ ≤ (1/r)·‖Ax‖ < ε/3.
+  have hterm2 : ‖(-r • R (↑x : H) - (↑x : H))‖ < ε / 3 := by
+    rw [hterm2_eq, norm_neg]
+    calc ‖R (A.toFun x)‖
+        ≤ ‖R‖ * Ax_norm := R.le_opNorm _
+      _ ≤ r⁻¹ * Ax_norm :=
+          mul_le_mul_of_nonneg_right (hres_bound r hr) (norm_nonneg _)
+      _ = Ax_norm / r := by rw [div_eq_mul_inv, mul_comm]
+      _ = Ax_norm / ((n : ℝ) + 1) := rfl
+      _ < ε / 3 := hN n hn
+  -- Step 5: Bound term 1: ‖r • R(y - x)‖ ≤ ‖y - x‖.
+  -- Uses ‖R(r)‖ ≤ 1/r and ‖(↑r : ℂ)‖ = r.
+  have hterm1 : ‖(r : ℝ) • R (y - ↑x)‖ ≤ ‖y - ↑x‖ := by
+    rw [show (r : ℝ) • R (y - ↑x) = (↑r : ℂ) • R (y - ↑x) from
+      (Complex.coe_smul r _).symm]
+    rw [norm_smul]
+    have hnorm_r : ‖(↑r : ℂ)‖ = r := by
+      simp [Complex.norm_real, abs_of_pos hr]
+    rw [hnorm_r]
+    calc r * ‖R (y - ↑x)‖
+        ≤ r * (‖R‖ * ‖y - ↑x‖) :=
+          mul_le_mul_of_nonneg_left (R.le_opNorm _) (le_of_lt hr)
+      _ ≤ r * (r⁻¹ * ‖y - ↑x‖) := by
+          apply mul_le_mul_of_nonneg_left _ (le_of_lt hr)
+          exact mul_le_mul_of_nonneg_right (hres_bound r hr) (norm_nonneg _)
+      _ = ‖y - ↑x‖ := by rw [← mul_assoc, mul_inv_cancel₀ (ne_of_gt hr), one_mul]
+  -- Step 6: Triangle inequality decomposition.
+  -- ‖-r•R(y) - y‖ ≤ ‖r•R(y-x)‖ + ‖-r•R(x) - x‖ + ‖y - x‖
+  -- Decompose: -r•R(y) - y = -(r•R(y) - r•R(x)) + (-r•R(x) - x) + (x - y)
+  have hdecomp : -r • R y - y =
+      -(r • (R y - R ↑x)) + (-r • R ↑x - ↑x) + (↑x - y) := by
+    simp [smul_sub, neg_smul]; abel
+  calc dist (-r • R y - y) 0
+      = ‖-r • R y - y‖ := by simp [dist_zero_right]
+    _ = ‖-(r • (R y - R ↑x)) + (-r • R ↑x - ↑x) + (↑x - y)‖ := by rw [hdecomp]
+    _ ≤ ‖-(r • (R y - R ↑x))‖ + ‖-r • R ↑x - ↑x‖ + ‖↑x - y‖ := by
+        calc ‖-(r • (R y - R ↑x)) + (-r • R ↑x - ↑x) + (↑x - y)‖
+            ≤ ‖-(r • (R y - R ↑x)) + (-r • R ↑x - ↑x)‖ + ‖↑x - y‖ :=
+              norm_add_le _ _
+          _ ≤ ‖-(r • (R y - R ↑x))‖ + ‖-r • R ↑x - ↑x‖ + ‖↑x - y‖ := by
+              linarith [norm_add_le (-(r • (R y - R ↑x))) (-r • R ↑x - ↑x)]
+    _ = ‖r • R (y - ↑x)‖ + ‖-r • R ↑x - ↑x‖ + ‖y - ↑x‖ := by
+        rw [norm_neg, map_sub]
+        congr 1; exact norm_sub_rev _ _
+    _ ≤ ‖y - ↑x‖ + ‖-r • R ↑x - ↑x‖ + ‖y - ↑x‖ := by linarith [hterm1]
+    _ < ε / 3 + ε / 3 + ε / 3 := by linarith [hterm2]
+    _ = ε := by ring
 
 /-- The Yosida approximation converges on the domain: A_r x → Ax for x ∈ D(A).
 
@@ -1742,13 +1825,33 @@ theorem yosida_approx_converges_on_domain (A : UnboundedOperator H)
           (hres ((n : ℝ) + 1) (by positivity)) (↑x : H)
         - A.toFun x)
       Filter.atTop (nhds 0) := by
-  sorry
-  -- SORRY STATUS: Yosida approximation converges on D(A)
-  -- DIFFICULTY: Hard (estimated 80-100 lines)
-  -- STRATEGY: A_r x = -rR(r)(Ax) (algebraic identity on D(A)).
-  --   A_r x - Ax = J_r(Ax) - Ax where J_r = -rR(r).
-  --   Follows from yosida_approx_identity applied to y = Ax.
-  -- REFERENCE: Pazy, Theorem 1.3.1 (←), step 2
+  -- The key identity: A_r x = -r R(r)(Ax) (yosidaApprox_on_domain).
+  -- So A_r x - Ax = (-rR(r)(Ax) - Ax) = (J_r(Ax) - Ax) where J_r = -rR(r).
+  -- This is exactly yosida_approx_identity applied to y := Ax.
+  -- Reference: Pazy, Theorem 1.3.1 (←), step 2.
+  -- Apply yosida_approx_identity to y := A.toFun x.
+  have hconv := yosida_approx_identity A hres hres_bound (A.toFun x)
+  -- hconv says: -r•R(r)(Ax) - Ax → 0 as r = (n:ℝ)+1 → ∞.
+  -- Our goal has yosidaApprox(x) - Ax instead of -r•R(r)(Ax) - Ax.
+  -- Show they are equal using yosidaApprox_on_domain.
+  apply Filter.Tendsto.congr _ hconv
+  intro n
+  set r := (n : ℝ) + 1
+  have hr : 0 < r := by positivity
+  -- yosidaApprox_on_domain: A_r(↑x) = -(↑r : ℂ) • R(Ax)
+  have hyd := yosidaApprox_on_domain A r hr (hres r hr) x
+  -- Need to show: -r • R(Ax) - Ax = yosidaApprox(↑x) - Ax
+  -- i.e., -r • R(Ax) = yosidaApprox(↑x)
+  -- i.e., yosidaApprox(↑x) = -(↑r : ℂ) • R(Ax) (from hyd)
+  -- and -r • R(Ax) = -(↑r : ℂ) • R(Ax) (ℝ-smul = ℂ-smul)
+  show -r • A.resolvent (↑r : ℂ) (hres r hr) (A.toFun x) - A.toFun x =
+    yosidaApprox A r hr (hres r hr) (↑x : H) - A.toFun x
+  congr 1
+  rw [hyd]
+  -- Goal: -r • R(Ax) = -(↑r : ℂ) • R(Ax)
+  -- Use: -r • v = -(r • v) = -(↑r • v) (since ℝ-smul = ℂ-smul on H)
+  rw [neg_smul]
+  exact congrArg Neg.neg ((Complex.coe_smul r _).symm)
 
 /-- The operator norm of the identity is at most 1. -/
 private lemma norm_one_clm_le_one : ‖(1 : H →L[ℂ] H)‖ ≤ 1 := by
@@ -1902,22 +2005,118 @@ private theorem exp_diff_bound_of_contraction_commute
     (hcomm : Commute B C)
     (t : ℝ) (ht : 0 ≤ t) (x : H) :
     ‖exp (t • B) x - exp (t • C) x‖ ≤ t * ‖(B - C) x‖ := by
-  sorry
-  -- SORRY STATUS: Contraction semigroup exponential difference bound
-  -- DIFFICULTY: Hard (estimated 80-120 lines)
-  -- STRATEGY: FTC for g(s) = exp((t-s)B)(exp(sC)x) on [0,t].
-  --   g(0) = exp(tB)x, g(t) = exp(tC)x.
-  --   g'(s) = exp((t-s)B)(C-B)(exp(sC)x) via product rule (Leibniz) + chain rule.
-  --     - d/ds exp((t-s)B) = -exp((t-s)B)B  (hasDerivAt_exp_smul_const + chain rule)
-  --     - d/ds (exp(sC)x) = exp(sC)(Cx)     (hasDerivAt_exp_smul_const)
-  --   Commutativity: B commutes with exp(sC) (since Commute B C ⇒ Commute B (exp(sC))),
-  --     so g'(s) = exp((t-s)B) exp(sC) ((C-B)x).
-  --   Norm bound: ‖g'(s)‖ ≤ ‖exp((t-s)B)‖ · ‖exp(sC)‖ · ‖(C-B)x‖ ≤ ‖(B-C)x‖.
-  --   FTC: ‖g(0) - g(t)‖ = ‖∫₀ᵗ g'(s) ds‖ ≤ t · ‖(B-C)x‖.
-  -- REFERENCE: Pazy, Theorem 1.3.1 (←), step 3
-  -- KEY MATHLIB LEMMAS: hasDerivAt_exp_smul_const, Commute.exp_right,
-  --   intervalIntegral.norm_integral_le_of_norm_le_const,
-  --   intervalIntegral.integral_eq_sub_of_hasDerivAt
+  -- Reference: Pazy, Theorem 1.3.1 (←), step 3.
+  -- Define g(s) = exp((t-s)B)(exp(sC)x) on [0, t].
+  -- g(0) = exp(tB)x, g(t) = exp(0·B)(exp(tC)x) = exp(tC)x.
+  -- FTC + norm bound gives the result.
+  -- Step 0: Handle t = 0 trivially.
+  rcases eq_or_lt_of_le ht with rfl | ht_pos
+  · simp [zero_smul, exp_zero, ContinuousLinearMap.one_apply, sub_self, norm_zero,
+      mul_comm]
+  -- Step 1: Define g as an H-valued function of s.
+  -- G(s) = exp((t-s)•B) * exp(s•C) as an operator
+  -- g(s) = G(s) x
+  set G : ℝ → H →L[ℂ] H := fun s => (exp ((t - s) • B)).comp (exp (s • C))
+  set g : ℝ → H := fun s => G s x
+  -- Step 2: Boundary values.
+  have hg0 : g 0 = exp (t • B) x := by
+    simp [g, G, sub_zero, zero_smul, exp_zero, ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.one_apply]
+  have hgt : g t = exp (t • C) x := by
+    simp [g, G, sub_self, zero_smul, exp_zero, ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.one_apply]
+  -- Step 3: Derivative of g.
+  -- g'(s) = exp((t-s)B) * exp(sC) * (C - B) x
+  -- This uses the product rule for operator-valued functions + chain rule.
+  set g' : ℝ → H := fun s => (exp ((t - s) • B)).comp (exp (s • C)) ((C - B) x)
+  -- Prove HasDerivAt g (g' s) s for all s.
+  have hg_deriv : ∀ s ∈ Set.uIcc 0 t, HasDerivAt g (g' s) s := by
+    intro s _
+    -- g(s) = exp((t-s)•B)(exp(s•C)(x))
+    -- This is the composition of:
+    --   s ↦ exp((t-s)•B) (operator-valued)
+    --   s ↦ exp(s•C)(x) (H-valued)
+    -- Product rule: d/ds [F(s)(v(s))] = F'(s)(v(s)) + F(s)(v'(s))
+    -- where F(s) = exp((t-s)•B), v(s) = exp(s•C)(x)
+    --
+    -- F'(s) = -exp((t-s)•B) * B  (chain rule + hasDerivAt_exp_smul_const)
+    -- v'(s) = exp(s•C)(C•x)      (hasDerivAt_exp_smul_const applied to x)
+    --
+    -- g'(s) = (-exp((t-s)•B)*B)(exp(s•C)(x)) + exp((t-s)•B)(exp(s•C)(Cx))
+    --       = exp((t-s)•B)(-B•exp(s•C)(x) + exp(s•C)(Cx))
+    --       = exp((t-s)•B)(exp(s•C)(Cx) - B•exp(s•C)(x))
+    --       = exp((t-s)•B)(exp(s•C)(Cx) - exp(s•C)(Bx))  [since B commutes with exp(s•C)]
+    --       = exp((t-s)•B)(exp(s•C)((C-B)x))
+    --
+    -- SORRY STATUS: Differentiability of g(s) = exp((t-s)B)(exp(sC)x)
+    -- DIFFICULTY: Medium-hard (40-60 lines)
+    -- STRATEGY: Product rule (HasDerivAt.clm_apply) + chain rule (scomp) +
+    --   hasDerivAt_exp_smul_const + commutativity (Commute.exp_right).
+    --   Key algebra: g'(s) = exp((t-s)B)*exp(sC)*(C-B)x.
+    -- BLOCKER: Mathlib's HasDerivAt.clm_apply requires CLM scalar = derivative
+    --   scalar (both 𝕜). Our CLMs are over ℂ but we differentiate over ℝ.
+    --   Fix: use isBoundedBilinearMap_apply.hasFDerivAt with restrict_scalars,
+    --   or view exp as ℝ-differentiable via NormedAlgebra ℝ (H →L[ℂ] H).
+    -- REFERENCE: Pazy, Theorem 1.3.1 (←), step 3
+    sorry
+  -- Step 4: g' is continuous (for integrability).
+  have hg'_cont : Continuous g' := by
+    -- g'(s) = exp((t-s)•B)(exp(s•C)((C-B)x))
+    -- Both s ↦ exp((t-s)•B) and s ↦ exp(s•C) are continuous in the operator norm.
+    -- Application to a fixed vector is continuous.
+    -- exp is continuous on the complete normed algebra H →L[ℂ] H.
+    have hexp_cont : Continuous (exp : (H →L[ℂ] H) → (H →L[ℂ] H)) := by
+      have := @continuousOn_exp ℂ (H →L[ℂ] H) _ _ _ _
+      rw [expSeries_radius_eq_top, Metric.eball_top_eq_univ] at this
+      exact continuousOn_univ.mp this
+    -- s ↦ (t-s) • B and s ↦ s • C are continuous ℝ → H →L[ℂ] H.
+    have hexpB : Continuous (fun s : ℝ => exp ((t - s) • B)) :=
+      hexp_cont.comp ((continuous_const.sub continuous_id).smul continuous_const)
+    have hexpC : Continuous (fun s : ℝ => exp (s • C)) :=
+      hexp_cont.comp (continuous_id.smul continuous_const)
+    -- g'(s) = exp((t-s)B)(exp(sC)((C-B)x)) is continuous.
+    exact hexpB.clm_apply (hexpC.clm_apply continuous_const)
+  -- Step 5: FTC: g(t) - g(0) = ∫₀ᵗ g'(s) ds.
+  have hftc : ∫ s in (0 : ℝ)..t, g' s = g t - g 0 :=
+    intervalIntegral.integral_eq_sub_of_hasDerivAt (fun s hs => hg_deriv s hs)
+      hg'_cont.continuousOn.intervalIntegrable
+  -- Step 6: Norm bound on g'(s) for s ∈ [0, t].
+  -- ‖g'(s)‖ = ‖exp((t-s)B)(exp(sC)((C-B)x))‖
+  --         ≤ ‖exp((t-s)B)‖ · ‖exp(sC)((C-B)x)‖
+  --         ≤ ‖exp((t-s)B)‖ · ‖exp(sC)‖ · ‖(C-B)x‖
+  --         ≤ 1 · 1 · ‖(C-B)x‖ = ‖(C-B)x‖
+  have hg'_bound : ∀ s ∈ Set.uIcc 0 t, ‖g' s‖ ≤ ‖(B - C) x‖ := by
+    intro s hs
+    simp only [Set.uIcc_of_le ht, Set.mem_Icc] at hs
+    have hs_nn : 0 ≤ s := hs.1
+    have hts_nn : 0 ≤ t - s := by linarith [hs.2]
+    calc ‖g' s‖
+        = ‖exp ((t - s) • B) (exp (s • C) ((C - B) x))‖ := rfl
+      _ ≤ ‖exp ((t - s) • B)‖ * ‖exp (s • C) ((C - B) x)‖ :=
+          ContinuousLinearMap.le_opNorm _ _
+      _ ≤ ‖exp ((t - s) • B)‖ * (‖exp (s • C)‖ * ‖(C - B) x‖) :=
+          mul_le_mul_of_nonneg_left (ContinuousLinearMap.le_opNorm _ _)
+            (norm_nonneg _)
+      _ ≤ 1 * (1 * ‖(C - B) x‖) :=
+          mul_le_mul (hB_contr _ hts_nn)
+            (mul_le_mul_of_nonneg_right (hC_contr _ hs_nn) (norm_nonneg _))
+            (mul_nonneg (norm_nonneg _) (norm_nonneg _)) zero_le_one
+      _ = ‖(C - B) x‖ := by ring
+      _ = ‖(B - C) x‖ := by
+          have : (C - B) x = -((B - C) x) := by
+            simp only [ContinuousLinearMap.sub_apply]; abel
+          rw [this, norm_neg]
+  -- Step 7: Combine FTC + norm bound.
+  -- ‖exp(tB)x - exp(tC)x‖ = ‖g(0) - g(t)‖ = ‖-(g(t) - g(0))‖
+  --   = ‖∫₀ᵗ g'(s) ds‖ ≤ t * ‖(B-C)x‖
+  rw [show exp (t • B) x - exp (t • C) x = -(g t - g 0) from by
+    rw [hg0, hgt]; abel]
+  rw [norm_neg, ← hftc]
+  calc ‖∫ s in (0 : ℝ)..t, g' s‖
+      ≤ ‖(B - C) x‖ * |t - 0| :=
+        intervalIntegral.norm_integral_le_of_norm_le_const
+          (fun s hs => hg'_bound s (Set.uIoc_subset_uIcc hs))
+    _ = t * ‖(B - C) x‖ := by rw [sub_zero, abs_of_pos ht_pos, mul_comm]
 
 /-- Key estimate for Yosida semigroup convergence: for contraction Yosida semigroups,
 ‖exp(tA_m)x - exp(tA_n)x‖ ≤ t · ‖A_m x - A_n x‖.
