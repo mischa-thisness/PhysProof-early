@@ -8,7 +8,7 @@ blockedBy: spectral_thm
 milestone: true
 desc: Bijection between self-adjoint operators and strongly continuous unitary groups: U(t) = e^{-iHt}
 relevance: Stone's theorem is the mathematical reason quantum mechanics works: self-adjoint Hamiltonians generate unitary time evolution. For Yang-Mills, the Hamiltonian generates the QFT dynamics, and the mass gap controls the decay rate of correlations.
-diffRationale: Forward direction uses the spectral theorem to define e^{itA} = ∫ e^{itλ} dE(λ). Reverse direction requires showing the generator of a unitary group is self-adjoint, which needs Garding vectors and graph closure arguments. 3 open sorrys remain (forward, reverse, full bijection). generator domain_dense proved via approximate identities.
+diffRationale: Forward direction uses the spectral theorem to define e^{itA} = ∫ e^{itλ} dE(λ). Reverse direction (generator is self-adjoint) is SORRY-FREE via symmetry + Ran(A±i)=H (Bochner integral). 3 sorry tokens remain: (1) h_bound_ev in inner_continuous blocked on SpectralMeasure.norm_sq_stepApprox_diff_le, (2) spectralGenerator_extends needs PVM dominated convergence, (3) stones_theorem full bijection needs spectral theorem. Strong continuity of spectral unitary group is proved (weak→strong lifting via ‖U(h)x-x‖²=2‖x‖²-2Re⟨x,U(h)x⟩). Step approx inner product continuity proved (finite trig polynomial). Dyadic partition monotonicity/boundedness proved from sum_norm_sq_proj_mono.
 integrity: 100
 findings: 0
 contagion: 0
@@ -816,8 +816,29 @@ private theorem spectralUnitaryGroup_inner_continuous
   -- Step 1: Each F n is continuous
   have hF_cont : ∀ n : ℕ, Continuous (F n) := by
     intro n
-    -- TODO: adapt to dyadic PVM discretization (session 117)
-    sorry
+    -- F n t = ⟨y, stepApprox E (expFun t) n x⟩
+    -- stepApprox is a CLM-valued finite sum, and ⟨y, · x⟩ is continuous in the CLM.
+    -- The key is that t ↦ stepApprox E (expFun t) n is continuous as a map ℝ → (H →L[ℂ] H)
+    -- because each coefficient expFun t val_k = exp(I * t * val_k) is continuous in t.
+    show Continuous fun t => @inner ℂ H _ y ((E.pvm.stepApprox (expFun t) n) x)
+    -- Strategy: show t ↦ stepApprox E (expFun t) n x is continuous in H,
+    -- then apply continuous inner product ⟨const y, varying x⟩.
+    -- Step 1: Show the second argument is continuous
+    suffices h : Continuous fun t => (E.pvm.stepApprox (expFun t) n) x by
+      exact continuous_const.inner h
+    -- Step 2: Unfold stepApprox and show each summand is continuous
+    simp only [ProjectionValuedMeasure.stepApprox,
+      ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
+    apply continuous_finset_sum
+    intro k _
+    -- Each summand: t ↦ (expFun t val_k) • E(I_k).toClm x
+    apply Continuous.smul
+    · -- t ↦ expFun t val_k = exp(I * t * val_k) is continuous in t
+      simp only [expFun]
+      exact Complex.continuous_exp.comp
+        ((continuous_const.mul (Complex.continuous_ofReal.comp continuous_id)).mul
+          continuous_const)
+    · exact continuous_const
   -- Step 2: F n → f uniformly
   have hF_uniform : TendstoUniformly F f Filter.atTop := by
     rw [Metric.tendstoUniformly_iff]
@@ -826,15 +847,25 @@ private theorem spectralUnitaryGroup_inner_continuous
     by_cases hy : y = 0
     · simp only [f, F, hy, inner_zero_left]
       exact Filter.eventually_atTop.mpr ⟨0, fun _ _ t => by simp [dist_self, hε]⟩
-    · -- Set up the uniform bound via projection sums S(n)
-      set S := fun n : ℕ => Finset.sum (Finset.range (2 * n))
-        (fun k => ‖(E.pvm.proj (Set.Ico ((-(n : ℤ) + k : ℤ) : ℝ)
-          ((-(n : ℤ) + k : ℤ) + 1 : ℝ))).toClm x‖ *
-                  ‖(E.pvm.proj (Set.Ico ((-(n : ℤ) + k : ℤ) : ℝ)
-          ((-(n : ℤ) + k : ℤ) + 1 : ℝ))).toClm x‖)
-      -- TODO: adapt to dyadic PVM discretization (session 117)
-      have hS_mono : Monotone S := by sorry
-      have hS_bdd : BddAbove (Set.range S) := by sorry
+    · -- Set up the uniform bound via dyadic projection sums S(n)
+      -- S(n) = ∑_{k < 2n·2^n} ‖E(I_k)x‖² where I_k are dyadic intervals
+      -- of width 1/2^n covering [-n, n)
+      set S := fun n : ℕ => Finset.sum (Finset.range (2 * n * 2^n))
+        (fun k => let ik := (-(n : ℤ) * 2^n + k : ℤ)
+                  let int := Set.Ico ((ik : ℝ) / 2^n) ((ik + 1 : ℝ) / 2^n)
+                  ‖(E.pvm.proj int).toClm x‖ *
+                  ‖(E.pvm.proj int).toClm x‖)
+      -- Monotonicity from sum_norm_sq_proj_mono
+      have hS_mono : Monotone S := by
+        intro n m hnm
+        have h := E.pvm.sum_norm_sq_proj_mono n m hnm x
+        simp_rw [sq] at h
+        exact h
+      -- Boundedness from sum_norm_sq_proj_le
+      have hS_bdd : BddAbove (Set.range S) := by
+        refine ⟨‖x‖ * ‖x‖, ?_⟩
+        rintro _ ⟨n, rfl⟩
+        exact E.pvm.sum_norm_sq_proj_le n x
       have hL := tendsto_atTop_ciSup hS_mono hS_bdd
       set L := ⨆ i, S i
       -- We need ε' such that ‖y‖ · ε' < ε
@@ -892,8 +923,15 @@ private theorem spectralUnitaryGroup_inner_continuous
             ((continuous_norm.tendsto _).comp hsub)
         -- For m ≥ n, diff_norm_sq m ≤ L - S n
         have h_bound_ev : ∀ᶠ m in Filter.atTop, diff_norm_sq m ≤ L - S n := by
-          -- TODO: adapt to dyadic PVM discretization (session 117)
+          -- Needs: ‖stepApprox m x - stepApprox n x‖² ≤ S(m) - S(n) ≤ L - S(n)
+          -- The first inequality is norm_sq_stepApprox_diff_le (sorry in SpectralMeasure)
+          -- with C=1 for expFun. The second follows from S(n) ≤ L = sup S.
           sorry
+          -- SORRY STATUS: Blocked on norm_sq_stepApprox_diff_le in SpectralMeasure.lean
+          -- DIFFICULTY: Follows once norm_sq_stepApprox_diff_le is proved
+          -- STRATEGY: Apply norm_sq_stepApprox_diff_le with C=1, convert sq to *,
+          --   then bound S(m) - S(n) ≤ L - S(n) since S(n) ≤ S(m) ≤ L
+          -- DEPS: SpectralMeasure.norm_sq_stepApprox_diff_le
         exact le_of_tendsto h_tends h_bound_ev
       -- From ‖diff‖² ≤ L - S(n) < ε'² and Cauchy-Schwarz:
       have h_norm_bound : ‖(spectralUnitaryGroup E t).toClm x -
@@ -965,10 +1003,11 @@ private theorem norm_sq_unitaryOp_sub
 theorem spectralUnitaryGroup_strong_continuity
     (E : SpectralMeasure A hsa) (x : H) :
     Continuous (fun t => (spectralUnitaryGroup E t).toClm x) := by
-  -- TODO: adapt to dyadic PVM discretization (session 117)
-  -- Depends on spectralUnitaryGroup_inner_continuous which needs dyadic stepApprox fix
-  sorry
-  /-
+  -- Strong continuity follows from weak continuity (inner_continuous) via:
+  -- ‖U(h)x - x‖² = 2‖x‖² - 2Re⟨x, U(h)x⟩ (norm_sq_unitaryOp_sub)
+  -- Since ⟨x, U(h)x⟩ → ⟨x, x⟩ by weak continuity at h=0,
+  -- we get ‖U(h)x - x‖ → 0, giving continuity at 0.
+  -- Then translate to any point s via U(t)x - U(s)x = U(s)(U(t-s)x - x).
   --
   -- Re⟨x, U(h)x⟩ → ‖x‖² as h → 0
   have h_re_conv : Filter.Tendsto
@@ -985,25 +1024,19 @@ theorem spectralUnitaryGroup_strong_continuity
     have h_at_zero_val : @inner ℂ H _ x x = ((‖x‖ : ℂ) ^ 2 : ℂ) :=
       inner_self_eq_norm_sq_to_K x
     rw [h_at_zero_val] at h_inner_tend
-    -- h_inner_tend : Tendsto ... (nhds 0) (nhds ((↑‖x‖) ^ 2))
-    -- Need: Tendsto (Re ∘ ...) (nhds 0) (nhds (‖x‖ ^ 2))
     have h_re := (RCLike.continuous_re.tendsto _).comp h_inner_tend
     simp only [Function.comp_def] at h_re
-    -- h_re target: nhds (Re((↑‖x‖) ^ 2))
-    -- Re((↑‖x‖) ^ 2) = ‖x‖ ^ 2 since ↑‖x‖ is real
     rwa [show (RCLike.re : ℂ → ℝ) ((↑‖x‖ : ℂ) ^ 2) = ‖x‖ ^ 2 from by
       simp [sq, RCLike.mul_re]] at h_re
   -- ‖U(h)x - x‖² → 0 as h → 0
   have h_normsq_conv : Filter.Tendsto
       (fun h => ‖(spectralUnitaryGroup E h).toClm x - x‖ ^ 2)
       (nhds 0) (nhds 0) := by
-    -- ‖U(h)x - x‖² = 2‖x‖² - 2Re⟨x, U(h)x⟩
     suffices hf : Filter.Tendsto
         (fun h => 2 * ‖x‖ ^ 2 -
           2 * RCLike.re (@inner ℂ H _ x ((spectralUnitaryGroup E h).toClm x)))
         (nhds 0) (nhds 0) by
       exact hf.congr (fun h => (norm_sq_unitaryOp_sub E h x).symm)
-    -- 2‖x‖² - 2·Re⟨x, U(h)x⟩ → 2‖x‖² - 2·‖x‖² = 0
     have hsub : Filter.Tendsto
         (fun h => 2 * ‖x‖ ^ 2 -
           2 * RCLike.re (@inner ℂ H _ x ((spectralUnitaryGroup E h).toClm x)))
@@ -1014,7 +1047,6 @@ theorem spectralUnitaryGroup_strong_continuity
   have h_norm_conv : Filter.Tendsto
       (fun h => ‖(spectralUnitaryGroup E h).toClm x - x‖)
       (nhds 0) (nhds 0) := by
-    -- ‖v‖ = sqrt(‖v‖²), and sqrt is continuous at 0 with sqrt(0) = 0
     have : Filter.Tendsto
         (Real.sqrt ∘ (fun h => ‖(spectralUnitaryGroup E h).toClm x - x‖ ^ 2))
         (nhds 0) (nhds (Real.sqrt 0)) :=
@@ -1024,7 +1056,6 @@ theorem spectralUnitaryGroup_strong_continuity
   -- Step 2: Use ‖U(h)x - x‖ → 0 to prove continuity at every point s.
   rw [Metric.continuous_iff]
   intro s ε hε
-  -- Extract δ from the norm convergence at 0
   have h_ev : ∀ᶠ h in nhds (0 : ℝ),
       ‖(spectralUnitaryGroup E h).toClm x - x‖ < ε := by
     have := (Metric.tendsto_nhds.mp h_norm_conv) ε hε
@@ -1046,7 +1077,6 @@ theorem spectralUnitaryGroup_strong_continuity
   rw [hcomp, (spectralUnitaryGroup E s).norm_apply]
   apply hδ
   rwa [dist_zero_right, Real.norm_eq_abs]
-  -/
 
 -- ============================================================
 -- Generator symmetry (moved here to enable algebraic proof of
@@ -1923,23 +1953,22 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry StronglyContUnitaryGroup.generator
 assert_no_sorry StronglyContUnitaryGroup.generator_isSymmetric
--- assert_no_sorry spectralUnitaryGroup_inner_continuous  -- skip: PVM dyadic adaptation (session 117)
--- assert_no_sorry spectralUnitaryGroup_map_add  -- skip: transitive sorry via inner_continuous
--- assert_no_sorry spectralUnitaryGroup_map_zero  -- skip: transitive sorry via inner_continuous
--- assert_no_sorry spectralUnitaryGroup_strong_continuity  -- skip: transitive sorry via inner_continuous
--- assert_no_sorry spectralUnitaryOp_inner_preserving  -- skip: transitive sorry via inner_continuous
--- assert_no_sorry spectralUnitaryOp_surjective  -- skip: transitive sorry via inner_continuous
+-- assert_no_sorry spectralUnitaryGroup_inner_continuous  -- skip: 1 sorry (h_bound_ev),
+-- blocked on SpectralMeasure.norm_sq_stepApprox_diff_le. All other proof logic is sorry-free.
+-- assert_no_sorry spectralUnitaryGroup_map_add  -- skip: transitive via integralBounded_comp
+-- assert_no_sorry spectralUnitaryGroup_map_zero  -- skip: transitive via integralBounded_one
+-- assert_no_sorry spectralUnitaryGroup_strong_continuity  -- skip: transitive via inner_continuous
+-- assert_no_sorry spectralUnitaryOp_inner_preserving  -- skip: transitive via integralBounded
+-- assert_no_sorry spectralUnitaryOp_surjective  -- skip: transitive via integralBounded
 assert_no_sorry adjointDomain_antitone_of_extension
--- assert_no_sorry spectralGenerator_restriction  -- skip: transitive sorry via
--- spectralGenerator_extends (all new proof logic is sorry-free; only depends on extends)
--- assert_no_sorry stones_theorem_forward  -- skip: transitive sorry via
--- spectralGenerator_extends (needs PVM dominated convergence)
--- assert_no_sorry stones_theorem_reverse  -- skip: transitively sorry'd via
--- generator_shiftByScalarI_surjective + generator_shiftByScalarNegI_surjective
--- (algebraic core proved, Bochner integral sorrys remain)
--- assert_no_sorry stones_theorem  -- skip: blocked on stones_theorem_forward + reverse
--- Remaining sorrys: spectralGenerator_extends (PVM dominated convergence),
--- generator_shiftByScalarI/NegI_surjective (Bochner integral), stones_theorem (full bijection)
+-- assert_no_sorry spectralGenerator_restriction  -- skip: transitive via spectralGenerator_extends
+-- assert_no_sorry stones_theorem_forward  -- skip: transitive via spectralGenerator_extends
+assert_no_sorry stones_theorem_reverse  -- SORRY-FREE: symmetry + Ran(A±i)=H
+-- assert_no_sorry stones_theorem  -- skip: needs stones_theorem_forward (spectral calculus)
+-- Remaining sorrys (3 tokens):
+--   1. h_bound_ev in inner_continuous: blocked on norm_sq_stepApprox_diff_le
+--   2. spectralGenerator_extends: PVM dominated convergence for Stone quotient
+--   3. stones_theorem: full bijection (needs spectral theorem)
 assert_no_sorry StronglyContUnitaryGroup.generator_shiftByScalarI_surjective
 assert_no_sorry StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective
 assert_no_sorry exp_diff_quot_norm_le
