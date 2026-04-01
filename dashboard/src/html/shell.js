@@ -2724,7 +2724,7 @@ function _renderGraphInner(graphEl) {
     var sorryToNode = {};
     allSorrysDep.forEach(function(s) {
       if (!s.file || !s.name) return;
-      var sf = (s.file || '').replace(/^PhysProof\//, '').replace(/\.lean$/, '');
+      var sf = (s.file || '').replace(/^PhysProof\\//, '').replace(/\\.lean$/, '');
       NODES.forEach(function(n) {
         var nf = (n.file || '').replace(/\.lean$/, '');
         if (sf.indexOf(nf) >= 0 || nf.indexOf(sf) >= 0) {
@@ -4454,7 +4454,7 @@ function renderProofTimeline() {
       session: provedSession,
       difficulty: s.difficulty || 'medium',
       strategy: strategy,
-      file: (s.file || '').replace(/^PhysProof\//, ''),
+      file: (s.file || '').replace(/^PhysProof\\//, ''),
     });
   });
 
@@ -4516,8 +4516,7 @@ function renderProofTimeline() {
         + 'font-size:8px;color:' + dc + ';background:color-mix(in srgb, ' + dc + ' 8%, var(--bg2));'
         + 'border:1px solid color-mix(in srgb, ' + dc + ' 25%, transparent);cursor:default;'
         + 'transition:background 150ms ease'
-        + '" onmouseenter="this.style.background=\'color-mix(in srgb, ' + dc + ' 18%, var(--bg2))\'"'
-        + ' onmouseleave="this.style.background=\'color-mix(in srgb, ' + dc + ' 8%, var(--bg2))\'">'
+        + '">'
         + '<span style="width:4px;height:4px;border-radius:50%;background:' + dc + '"></span>'
         + esc(shortName) + '</span>';
     });
