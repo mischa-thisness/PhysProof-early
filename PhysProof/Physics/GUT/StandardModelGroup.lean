@@ -58,6 +58,8 @@ import PhysProof.Linter
 
 noncomputable section
 
+open Matrix Circle Complex
+
 namespace PhysProof
 
 /-!
@@ -182,6 +184,112 @@ def smKernelGenerator : StandardModelGroup := by
 def SMKernel : Subgroup StandardModelGroup :=
   Subgroup.zpowers smKernelGenerator
 
+/-- The kernel generator commutes with every element of the Standard Model group.
+
+    Each component of the generator is a scalar matrix (or in a commutative group):
+    - SU(3): ω·I₃ = algebraMap ℂ _ ω commutes with all matrices by Algebra.commutes
+    - SU(2): -I₂ = algebraMap ℂ _ (-1) commutes with all matrices
+    - Circle: commutative group -/
+private theorem smKernelGenerator_comm (g : StandardModelGroup) :
+    g * smKernelGenerator = smKernelGenerator * g := by
+  show (g.1 * smKernelGenerator.1, g.2 * smKernelGenerator.2) =
+       (smKernelGenerator.1 * g.1, smKernelGenerator.2 * g.2)
+  congr 1
+  · apply Subtype.ext; simp only [Submonoid.coe_mul]
+    rw [show (smKernelGenerator.1 : Matrix (Fin 3) (Fin 3) ℂ) =
+        algebraMap ℂ _ (cexp (2 * ↑Real.pi * I / 3)) from by
+      simp [smKernelGenerator, Algebra.algebraMap_eq_smul_one]]
+    exact (Algebra.commutes _ _).symm
+  · show (g.2.1 * smKernelGenerator.2.1, g.2.2 * smKernelGenerator.2.2) =
+         (smKernelGenerator.2.1 * g.2.1, smKernelGenerator.2.2 * g.2.2)
+    congr 1
+    · apply Subtype.ext; simp only [Submonoid.coe_mul]
+      rw [show (smKernelGenerator.2.1 : Matrix (Fin 2) (Fin 2) ℂ) =
+          algebraMap ℂ _ (-1 : ℂ) from by
+        simp [smKernelGenerator, Algebra.algebraMap_eq_smul_one]]
+      exact (Algebra.commutes _ _).symm
+    · exact mul_comm _ _
+
+/-- Circle.exp(-π/3) raised to the 6th power is 1: exp(-2π) = 1. -/
+private theorem circle_exp_neg_pi_third_pow_six : Circle.exp (-(Real.pi / 3)) ^ 6 = 1 := by
+  rw [show Circle.exp (-(Real.pi / 3)) ^ 6 =
+      Circle.exp ((6 : ℕ) * (-(Real.pi / 3))) from by rw [← Circle.exp_natCast_mul]]
+  push_cast; rw [show (6 : ℝ) * -(Real.pi / 3) = -(2 * Real.pi) from by ring, Circle.exp_neg]
+  have : Circle.exp (2 * Real.pi) = 1 := by apply Subtype.ext; simp
+  rw [this, inv_one]
+
+/-- The kernel generator has order exactly 6: gen^6 = 1 in StandardModelGroup.
+
+    Componentwise: (exp(2πi/3))^6 = exp(4πi) = 1, (-1)^6 = 1, exp(-2πi) = 1. -/
+private theorem smKernelGenerator_pow_six : smKernelGenerator ^ 6 = 1 := by
+  show (smKernelGenerator.1 ^ 6, smKernelGenerator.2 ^ 6) = (1, 1)
+  congr 1
+  · -- SU(3): (exp(2πi/3)·I₃)^6 = I₃
+    apply Subtype.ext; simp only [SubmonoidClass.coe_pow, OneMemClass.coe_one]
+    rw [show (smKernelGenerator.1 : Matrix (Fin 3) (Fin 3) ℂ) =
+        cexp (2 * ↑Real.pi * I / 3) • (1 : Matrix (Fin 3) (Fin 3) ℂ) from by
+      simp [smKernelGenerator], smul_pow, one_pow]
+    suffices h : cexp (2 * ↑Real.pi * I / 3) ^ 6 = 1 by rw [h, one_smul]
+    rw [← Complex.exp_nat_mul]; push_cast
+    rw [show (6 : ℂ) * (2 * ↑Real.pi * I / 3) = (2 : ℤ) * (2 * ↑Real.pi * I) from by
+      push_cast; ring]
+    exact exp_int_mul_two_pi_mul_I 2
+  · -- SU(2) × Circle
+    show (smKernelGenerator.2.1 ^ 6, smKernelGenerator.2.2 ^ 6) = (1, 1)
+    congr 1
+    · -- SU(2): (-I₂)^6 = I₂
+      apply Subtype.ext; simp only [SubmonoidClass.coe_pow, OneMemClass.coe_one]
+      rw [show (smKernelGenerator.2.1 : Matrix (Fin 2) (Fin 2) ℂ) =
+          -(1 : Matrix (Fin 2) (Fin 2) ℂ) from by simp [smKernelGenerator]]
+      norm_num
+    · exact circle_exp_neg_pi_third_pow_six
+
+/-- gen^3 ≠ 1: the Circle component is exp(-π) ≠ 1. -/
+private theorem smKernelGenerator_pow_three_ne : smKernelGenerator ^ 3 ≠ 1 := by
+  intro h
+  have h2 : smKernelGenerator.2.2 ^ 3 = 1 := congr_arg (fun x => x.2.2) h
+  change Circle.exp (-(Real.pi / 3)) ^ 3 = 1 at h2
+  rw [← Circle.exp_natCast_mul] at h2; push_cast at h2
+  rw [show (3 : ℝ) * -(Real.pi / 3) = -Real.pi from by ring, Circle.exp_neg, inv_eq_one] at h2
+  exact Circle.exp_pi_ne_one h2
+
+/-- gen^2 ≠ 1: the SU(3) component is exp(4πi/3)·I₃ ≠ I₃ since 2/3 is not an integer. -/
+private theorem smKernelGenerator_pow_two_ne : smKernelGenerator ^ 2 ≠ 1 := by
+  intro h
+  have h1 : smKernelGenerator.1 ^ 2 = 1 := congr_arg (fun x => x.1) h
+  have h2 : (smKernelGenerator.1 : Matrix (Fin 3) (Fin 3) ℂ) ^ 2 = 1 := by
+    have := congr_arg Subtype.val h1
+    simpa [SubmonoidClass.coe_pow, OneMemClass.coe_one] using this
+  rw [show (smKernelGenerator.1 : Matrix (Fin 3) (Fin 3) ℂ) =
+      cexp (2 * ↑Real.pi * I / 3) • (1 : Matrix (Fin 3) (Fin 3) ℂ) from by
+    simp [smKernelGenerator], smul_pow, one_pow] at h2
+  have hω : cexp (2 * ↑Real.pi * I / 3) ^ 2 = 1 := by
+    have := congr_fun (congr_fun h2 (0 : Fin 3)) (0 : Fin 3); simpa using this
+  rw [← Complex.exp_nat_mul] at hω; push_cast at hω
+  rw [Complex.exp_eq_one_iff] at hω; obtain ⟨n, hn⟩ := hω
+  have h2piI_ne : (2 : ℂ) * ↑Real.pi * I ≠ 0 :=
+    mul_ne_zero (mul_ne_zero two_ne_zero (ofReal_ne_zero.mpr Real.pi_ne_zero)) I_ne_zero
+  have heq : (n : ℂ) = 2 / 3 := by
+    have : (2 : ℂ) * (2 * ↑Real.pi * I / 3) = 2 / 3 * (2 * ↑Real.pi * I) := by ring
+    rw [this] at hn; exact mul_right_cancel₀ h2piI_ne hn.symm
+  have hr : (n : ℝ) = 2 / 3 := by
+    have := congr_arg Complex.re heq; simp at this; exact this
+  have h3n : (3 : ℤ) * n = 2 := by exact_mod_cast show (3 : ℝ) * n = 2 by linarith
+  omega
+
+/-- orderOf smKernelGenerator = 6.
+
+    Uses orderOf_eq_of_pow_and_pow_div_prime: gen^6 = 1 and for each prime p | 6,
+    gen^(6/p) ≠ 1. The primes dividing 6 are 2 and 3. -/
+private theorem smKernelGenerator_orderOf : orderOf smKernelGenerator = 6 := by
+  apply orderOf_eq_of_pow_and_pow_div_prime (by norm_num : (0 : ℕ) < 6) smKernelGenerator_pow_six
+  intro p hp hd
+  have hp2 : 2 ≤ p := hp.two_le
+  have hp6 : p ≤ 6 := Nat.le_of_dvd (by norm_num) hd
+  interval_cases p <;> simp_all (config := { decide := true })
+  · exact smKernelGenerator_pow_three_ne
+  · exact smKernelGenerator_pow_two_ne
+
 /-- The Z₆ kernel has order 6.
 
     The generator (ω · I₃, -I₂, ω⁻¹) has order lcm(3, 2) = 6 because:
@@ -192,13 +300,9 @@ def SMKernel : Subgroup StandardModelGroup :=
 
     Reference: Baez & Huerta, Theorem 1 -/
 theorem smKernel_order : Nat.card SMKernel = 6 := by
-  sorry
-  -- SORRY STATUS: Order of the Z₆ kernel
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Show smKernelGenerator^6 = 1 and smKernelGenerator^k ≠ 1 for 0 < k < 6.
-  --   Each component: (ω·I₃)^6 = I₃, (-I₂)^6 = I₂, (ω⁻¹)^6 = 1.
-  --   Minimality: at k=1,2,3,4,5 at least one component is nontrivial.
-  -- REFERENCE: Baez & Huerta, Theorem 1
+  change Nat.card ↥(Subgroup.zpowers smKernelGenerator) = 6
+  rw [@Nat.card_zpowers StandardModelGroup _ smKernelGenerator]
+  exact smKernelGenerator_orderOf
 
 /-- The Standard Model gauge group: the quotient (SU(3) × SU(2) × U(1)) / Z₆.
 
@@ -216,11 +320,17 @@ def StandardModelGaugeGroup : Type :=
 instance : SMKernel.Normal := by
   constructor
   intro n hn g
-  sorry
-  -- SORRY STATUS: Z₆ kernel is normal in SM group (it's central)
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Show smKernelGenerator commutes with all elements (it's in the center
-  --   of each factor), so conjugation fixes it. Then zpowers of a central element is normal.
+  -- SMKernel = zpowers of smKernelGenerator, which is central (scalar matrices commute
+  -- with everything, and Circle is commutative). Central subgroups are always normal.
+  rw [SMKernel, Subgroup.mem_zpowers_iff] at hn ⊢
+  obtain ⟨k, rfl⟩ := hn
+  refine ⟨k, ?_⟩
+  -- g * gen^k * g⁻¹ = gen^k because gen commutes with g
+  rw [← conj_zpow]; congr 1
+  calc smKernelGenerator
+      = smKernelGenerator * (g * g⁻¹) := by rw [mul_inv_cancel, mul_one]
+    _ = smKernelGenerator * g * g⁻¹ := by rw [mul_assoc]
+    _ = g * smKernelGenerator * g⁻¹ := by rw [← smKernelGenerator_comm g]
 
 instance : Group StandardModelGaugeGroup := by
   unfold StandardModelGaugeGroup
