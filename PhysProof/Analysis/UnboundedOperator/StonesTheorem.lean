@@ -854,7 +854,11 @@ private theorem spectralUnitaryGroup_inner_continuous
       -- For all n in our filter, and all t
       filter_upwards [hL_bound] with n hn t
       -- ‖U(t)x - stepApprox n x‖² ≤ L - S(n) (by passing stepApprox bound to limit)
-      have htend := E.pvm.integralBounded_tendsto_stepApprox (expFun t) (expFun_bdd t) x
+      have hc_exp : Continuous (expFun t) := by
+        show Continuous (fun s : ℝ => Complex.exp (Complex.I * (t : ℂ) * (s : ℂ)))
+        exact Complex.continuous_exp.comp
+          (continuous_const.mul Complex.continuous_ofReal)
+      have htend := E.pvm.integralBounded_tendsto_stepApprox (expFun t) (expFun_bdd t) hc_exp x
       -- expFun bound: ‖expFun t s‖ ≤ 1 for all s
       have hexp1 : ∀ s : ℝ, ‖expFun t s‖ ≤ 1 := fun s => by
         simp only [expFun, Complex.norm_exp, Complex.mul_re, Complex.mul_re,

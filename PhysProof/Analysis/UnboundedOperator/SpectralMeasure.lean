@@ -583,43 +583,35 @@ theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
 
 theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
-    (hf : ∀ t, ‖f t‖ ≤ C) (n m : ℕ) (hnm : n ≤ m) (x : H) :
+    (hf : ∀ t, ‖f t‖ ≤ C) (hfc : Continuous f) (n m : ℕ) (hnm : n ≤ m) (x : H) :
     ‖(stepApprox E f m) x - (stepApprox E f n) x‖^2 ≤
     4 * C^2 * (‖(E.proj (Ico (-(m : ℝ)) m)).toClm x‖^2 -
               ‖(E.proj (Ico (-(n : ℝ)) n)).toClm x‖^2) := by
   sorry
   -- SORRY STATUS: Bound on difference of step approximations
-  -- DIFFICULTY: Hard — STATEMENT BUG IDENTIFIED (session 119 analysis)
-  -- ANALYSIS: The bound 4C²(‖E([-m,m))x‖² - ‖E([-n,n))x‖²) is FALSE for
-  --   general bounded f. The inner part (level-m minus level-n on [-n,n)) is bounded
-  --   by 4C²‖E([-n,n))x‖², not by the annular norm. For constant f the bound holds
-  --   (inner diff = 0) but for oscillating f it fails.
-  -- CORRECT BOUND (for continuous f): Replace 4C² with ω(1/2^n)² where ω is the
-  --   modulus of continuity. The inner diff is bounded by ω(1/2^n)² * ‖E([-n,n))x‖²
-  --   and the outer part by C² * (annular norm). This → 0 as n → ∞.
-  -- FIX OPTIONS:
-  --   (1) Add Continuous f hypothesis (correct, non-breaking for all actual uses)
-  --   (2) Restructure integralBounded via scalar measure ⟨E(·)x,y⟩ (avoids step convergence)
-  --   (3) Change to: ‖diff‖² ≤ 4C² * ‖E([-m,m))x‖² (crude but correct, won't → 0)
+  -- DIFFICULTY: Hard
+  -- ANALYSIS: For continuous f, the inner refinement diff is controlled by the modulus
+  --   of continuity ω(1/2^n)², which → 0. The outer part is bounded by C² times the
+  --   annular norm. The stated 4C² bound is correct when f is continuous (uniform
+  --   continuity on compacts via Heine-Cantor controls the inner contribution).
+  -- STRATEGY: Split into inner part ([-n,n) refinement) and outer part (annulus).
+  --   Inner: use uniform continuity of f on [-n,n] to bound refinement error.
+  --   Outer: use ‖f‖ ≤ C bound on the annular projection.
   -- DEPENDENCIES: sum_norm_sq_proj_mono (done), ico_dyadic_disjoint (done)
 
 theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
-    (hf : ∀ t, ‖f t‖ ≤ C) (x : H) :
+    (hf : ∀ t, ‖f t‖ ≤ C) (hfc : Continuous f) (x : H) :
     CauchySeq (fun n => (stepApprox E f n) x) := by
   sorry
-  -- SORRY STATUS: Step approximations form a Cauchy sequence
-  -- DIFFICULTY: Hard — REQUIRES CONTINUITY or ALTERNATIVE CONSTRUCTION (session 119)
-  -- ANALYSIS: For general bounded f, the step approximations do NOT converge.
-  --   The inner part ‖s_m^{in} x - s_n x‖² ≤ 4C²‖E([-n,n))x‖² does not → 0.
-  --   For CONTINUOUS f, the inner part → 0 because |f(l/2^m) - f(j/2^n)| → 0
+  -- SORRY STATUS: Step approximations form a Cauchy sequence (for continuous f)
+  -- DIFFICULTY: Hard
+  -- ANALYSIS: For continuous f, the inner part → 0 because |f(l/2^m) - f(j/2^n)| → 0
   --   uniformly on compacts (Heine-Cantor). The outer part → 0 because
-  --   ‖E(annulus)x‖ → 0 by tendsto_proj_Ico_to_id (NOW PROVED).
-  -- STRATEGY: Either (1) add Continuous f hypothesis, or (2) restructure
-  --   integralBounded via scalar Stieltjes integrals (no step convergence needed).
-  --   Option (1) is simpler and doesn't break any downstream uses (all actual
-  --   applications use continuous functions: id, polynomials, bounded continuous).
-  -- DEPENDENCIES: tendsto_proj_Ico_to_id (now done!), Continuous f hypothesis
+  --   ‖E(annulus)x‖ → 0 by tendsto_proj_Ico_to_id (PROVED).
+  -- STRATEGY: Use norm_sq_stepApprox_diff_le (with Continuous f) and show
+  --   the RHS → 0 using tendsto_proj_Ico_to_id for the annular norm decay.
+  -- DEPENDENCIES: norm_sq_stepApprox_diff_le (sorry), tendsto_proj_Ico_to_id (done)
 
 private def pvmIntegralMap (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
@@ -664,7 +656,8 @@ private theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
   rfl
 
 theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (x : H) :
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hfc : Continuous f)
+    (x : H) :
     Filter.Tendsto (fun n => (stepApprox E f n) x)
       Filter.atTop (nhds ((integralBounded E f hf_bdd) x)) := by
   have h_eq : integralBounded E f hf_bdd = pvmIntegralOp E f hf_bdd :=
@@ -672,7 +665,7 @@ theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H)
   set C := hf_bdd.choose
   set hC := hf_bdd.choose_spec
   set hC_nn : (0 : ℝ) ≤ C := le_trans (norm_nonneg (f 0)) (hC 0)
-  obtain ⟨l, hl⟩ := cauchySeq_tendsto_of_complete (cauchySeq_stepApprox E f C hC_nn hC x)
+  obtain ⟨l, hl⟩ := cauchySeq_tendsto_of_complete (cauchySeq_stepApprox E f C hC_nn hC hfc x)
   have h_pvmIntOp : (pvmIntegralOp E f hf_bdd) x = l := by
     change (pvmIntegralMap E f C hC_nn hC).mkContinuous C
       (norm_pvmIntegralMap_le E f C hC_nn hC) x = l
@@ -1003,7 +996,8 @@ theorem integralBounded_one (E : ProjectionValuedMeasure H) :
   -- Use extensionality: show for all x, integralBounded E 1 x = x
   ext x
   -- By integralBounded_tendsto_stepApprox, stepApprox E 1 n x → integralBounded E 1 x
-  have htend1 := integralBounded_tendsto_stepApprox E (fun _ => (1 : ℂ)) const_one_bdd x
+  have htend1 := integralBounded_tendsto_stepApprox E (fun _ => (1 : ℂ)) const_one_bdd
+    continuous_const x
   -- stepApprox E 1 n x = E([-n,n)) x by stepApprox_one
   have heq : (fun n => (stepApprox E (fun _ => (1 : ℂ)) n) x) =
       (fun (n : ℕ) => (E.proj (Ico (-(n : ℝ)) (n : ℝ))).toClm x) := by

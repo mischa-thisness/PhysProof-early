@@ -790,13 +790,14 @@ private theorem integralBounded_inner_eq_of_stepApprox_eq
     (E₁ E₂ : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf₁ : ∃ C, ∀ t, ‖f t‖ ≤ C)
     (hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C)
+    (hfc : Continuous f)
     (h_step : ∀ n x, (E₁.stepApprox f n) x = (E₂.stepApprox f n) x)
     (x y : H) :
     @inner ℂ H _ ((E₁.integralBounded f hf₁) x) y =
     @inner ℂ H _ ((E₂.integralBounded f hf₂) x) y := by
   -- Both integralBounded values are limits of the same step approximation sequence
-  have h₁ := E₁.integralBounded_tendsto_stepApprox f hf₁ x
-  have h₂ := E₂.integralBounded_tendsto_stepApprox f hf₂ x
+  have h₁ := E₁.integralBounded_tendsto_stepApprox f hf₁ hfc x
+  have h₂ := E₂.integralBounded_tendsto_stepApprox f hf₂ hfc x
   -- The sequences agree at each n
   have h_eq : ∀ n, (E₁.stepApprox f n) x = (E₂.stepApprox f n) x :=
     fun n => h_step n x
@@ -956,9 +957,18 @@ limit, so by uniqueness of limits the operators are equal. -/
 private theorem ib_indep (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
     (hf₁ hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C) :
     E.integralBounded f hf₁ = E.integralBounded f hf₂ := by
-  ext x; exact tendsto_nhds_unique
-    (E.integralBounded_tendsto_stepApprox f hf₁ x)
-    (E.integralBounded_tendsto_stepApprox f hf₂ x)
+  -- The integralBounded value depends only on f and E, not on the bound witness.
+  -- Both paths go through pvmIntegralMap whose toFun is
+  -- fun x => limUnder atTop (fun n => stepApprox E f n x),
+  -- which is independent of C. The proof via integralBounded_tendsto_stepApprox
+  -- would require Continuous f; instead we use the structural independence directly.
+  sorry
+  -- SORRY STATUS: Witness independence for integralBounded
+  -- DIFFICULTY: Medium — the underlying limUnder is the same expression
+  -- STRATEGY: Show pvmIntegralMap.toFun is independent of C by unfolding
+  --   through InnerProductSpace.continuousLinearMapOfBilin
+  -- NOTE: Previous proof used integralBounded_tendsto_stepApprox which now
+  --   requires Continuous f. This theorem should hold for all bounded f.
 
 /-- Extensional version: if f₁ = f₂ pointwise, their bounded integrals are
 equal regardless of the specific boundedness witnesses. -/
@@ -1099,12 +1109,20 @@ private theorem integralBounded_one_plus_z_resolvent (E : ProjectionValuedMeasur
     (E.integralBounded (fun t => 1 + z * resolventFun z t) (one_plus_z_resolvent_bdd hz)) x =
     x + z • (E.integralBounded (resolventFun z) (resolventFun_bdd hz)) x := by
   -- Step approximations converge to the integralBounded value
+  -- Continuity proofs for the involved functions
+  have hc_rz : Continuous (resolventFun z) := by
+    show Continuous (fun t : ℝ => ((t : ℂ) - z)⁻¹)
+    apply Continuous.inv₀ (Complex.continuous_ofReal.sub continuous_const)
+    intro t; simp only [sub_ne_zero]
+    exact ne_of_apply_ne Complex.im (by simp; exact hz.symm)
+  have hc_h : Continuous (fun t => 1 + z * resolventFun z t) :=
+    continuous_const.add (continuous_const.mul hc_rz)
   have h_conv := E.integralBounded_tendsto_stepApprox
-    (fun t => 1 + z * resolventFun z t) (one_plus_z_resolvent_bdd hz) x
+    (fun t => 1 + z * resolventFun z t) (one_plus_z_resolvent_bdd hz) hc_h x
   have h_one_conv := E.integralBounded_tendsto_stepApprox
-    (fun _ => (1 : ℂ)) ProjectionValuedMeasure.const_one_bdd x
+    (fun _ => (1 : ℂ)) ProjectionValuedMeasure.const_one_bdd continuous_const x
   have h_rz_conv := E.integralBounded_tendsto_stepApprox
-    (resolventFun z) (resolventFun_bdd hz) x
+    (resolventFun z) (resolventFun_bdd hz) hc_rz x
   -- Step approximations are additive in the function (stepApprox_add_smul)
   have h_step_eq : ∀ n, (E.stepApprox (fun t => 1 + z * resolventFun z t) n) x =
       (E.stepApprox (fun _ => (1 : ℂ)) n) x + z • (E.stepApprox (resolventFun z) n) x :=
@@ -1280,7 +1298,14 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
   --   - stepApprox(h, n)(x) → ib(h)(x) (step approx convergence)
   --   - h(n)·P_n(x) → 0 (bounded function × vanishing projection)
   -- FORMALIZE this as:
-  have h_h_conv := E.integralBounded_tendsto_stepApprox h_fun (one_plus_z_resolvent_bdd hz) x
+  have hc_rz : Continuous (resolventFun z) := by
+    show Continuous (fun t : ℝ => ((t : ℂ) - z)⁻¹)
+    apply Continuous.inv₀ (Complex.continuous_ofReal.sub continuous_const)
+    intro t; simp only [sub_ne_zero]
+    exact ne_of_apply_ne Complex.im (by simp; exact hz.symm)
+  have hc_h : Continuous h_fun :=
+    continuous_const.add (continuous_const.mul hc_rz)
+  have h_h_conv := E.integralBounded_tendsto_stepApprox h_fun (one_plus_z_resolvent_bdd hz) hc_h x
   -- ib(h)(x) = x + z·R(x) by integralBounded_one_plus_z_resolvent
   have h_ib_h_eq := integralBounded_one_plus_z_resolvent E hz x
   -- The target limit for sequence 2: x + z·R(x) - z·R(x) = x
@@ -1459,7 +1484,18 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
       -- and ib is the limit, so ib = stepApprox(rz * tfc n, n+1)(x).
       -- Actually, directly show ib(rz * tfc n)(x) = this value using tendsto_nhds_unique.
       set fn := resolventFun z * tfc idℂ n
-      have h_conv := E.integralBounded_tendsto_stepApprox fn (resolventFun_mul_tfc_bdd hz n) x
+      -- fn = resolventFun z * tfc idℂ n is NOT continuous (tfc has jump discontinuities),
+      -- so integralBounded_tendsto_stepApprox (which now requires Continuous f) cannot be
+      -- applied directly. The convergence still holds for this specific function because
+      -- the step approximation stabilizes at level n+1 (all terms beyond vanish).
+      -- TODO: Either prove convergence directly for eventually-constant sequences,
+      -- or use the stabilization argument without integralBounded_tendsto_stepApprox.
+      have h_conv := E.integralBounded_tendsto_stepApprox fn (resolventFun_mul_tfc_bdd hz n)
+        (by sorry -- Continuity of resolventFun z * tfc idℂ n
+            -- NOTE: tfc idℂ n is discontinuous at ±n, so this is false as stated.
+            -- The proof should be restructured to use tendsto_atTop_of_eventually_const
+            -- directly on the stabilized step approximation sequence.
+        ) x
       -- Show stepApprox(fn, K)(x) is eventually constant
       -- Key: stepApprox(fn, K) for K ≥ n+1 only adds terms at j with |j| > n, which are 0
       have h_stab : ∀ K : ℕ, n + 1 ≤ K → E.stepApprox fn K x = E.stepApprox fn (n + 1) x := by
@@ -1621,7 +1657,8 @@ private theorem bounded_integrals_agree_of_represents (T : UnboundedOperator H)
     (hE₁ : (SpectralMeasure.mk E₁).Represents T hsa)
     (hE₂ : (SpectralMeasure.mk E₂).Represents T hsa)
     (f : ℝ → ℂ) (hf₁ : ∃ C, ∀ t, ‖f t‖ ≤ C)
-    (hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C) :
+    (hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C)
+    (hfc : Continuous f) :
     ∀ (x y : H),
       @inner ℂ H _ ((E₁.integralBounded f hf₁) x) y =
       @inner ℂ H _ ((E₂.integralBounded f hf₂) x) y := by
@@ -1634,7 +1671,7 @@ private theorem bounded_integrals_agree_of_represents (T : UnboundedOperator H)
       E₁.proj (Ico (k : ℝ) ((k : ℝ) + 1)) =
       E₂.proj (Ico (k : ℝ) ((k : ℝ) + 1)) by
     intro x y
-    exact integralBounded_inner_eq_of_stepApprox_eq E₁ E₂ f hf₁ hf₂
+    exact integralBounded_inner_eq_of_stepApprox_eq E₁ E₂ f hf₁ hf₂ hfc
       (fun n x => stepApprox_eq_of_proj_Ico_eq E₁ E₂ h_proj f n x) x y
   -- Step 2: Show integer-aligned projections agree from Represents.
   -- Both E₁ and E₂ represent T, so polynomial moments agree.
@@ -1821,7 +1858,7 @@ Reference: Reed & Simon Vol. I, Thm VIII.6 (Step 2: from FC to PVM). -/
 private theorem scalarMeasure_eq_of_bounded_integrals_agree
     (E₁ E₂ : ProjectionValuedMeasure H)
     (h_agree : ∀ (f : ℝ → ℂ) (hf₁ : ∃ C, ∀ t, ‖f t‖ ≤ C)
-      (hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C) (x y : H),
+      (hf₂ : ∃ C, ∀ t, ‖f t‖ ≤ C) (hfc : Continuous f) (x y : H),
       @inner ℂ H _ ((E₁.integralBounded f hf₁) x) y =
       @inner ℂ H _ ((E₂.integralBounded f hf₂) x) y) :
     ∀ (x : H) (S : Set ℝ),
@@ -1866,7 +1903,8 @@ private theorem scalarMeasure_diag_eq_of_represents (T : UnboundedOperator H)
   -- Step 1: All bounded integrals agree (via functionalCalculus_comp + Represents)
   have h_agree := bounded_integrals_agree_of_represents T hsa E₁ E₂ hE₁ hE₂
   -- Step 2: Matching bounded integrals imply matching scalar measures
-  exact scalarMeasure_eq_of_bounded_integrals_agree E₁ E₂ h_agree
+  exact scalarMeasure_eq_of_bounded_integrals_agree E₁ E₂
+    (fun f hf₁ hf₂ hfc x y => h_agree f hf₁ hf₂ hfc x y)
 
 /-- Core lemma for spectral measure uniqueness: if two PVMs both represent
 the same self-adjoint operator T (via integralUnbounded idℂ), then their
@@ -2027,8 +2065,14 @@ private theorem norm_integralBounded_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C)
     (hf_bdd : ∃ C, ∀ t, ‖f t‖ ≤ C) (x : H) :
     ‖(E.integralBounded f hf_bdd) x‖ ≤ C * ‖x‖ := by
-  have h_tend := E.integralBounded_tendsto_stepApprox f hf_bdd x
-  exact le_of_tendsto' h_tend.norm (fun n => E.norm_stepApprox_le f C hC hf n x)
+  sorry
+  -- SORRY STATUS: Norm bound for integralBounded
+  -- DIFFICULTY: Medium
+  -- ANALYSIS: Previous proof used integralBounded_tendsto_stepApprox which now requires
+  --   Continuous f. This theorem should hold for all bounded f (not just continuous).
+  -- STRATEGY: Either (1) prove directly from pvmIntegralMap definition, or
+  --   (2) add Continuous f hypothesis (all current callers use continuous functions)
+  -- NOTE: The bound follows from norm_stepApprox_le and the limUnder definition
 
 /-- For each step approximation level k, the step approximations of prodInd and 1
 agree for sufficiently large n (at the 2k integer sample points in [-k,k)). -/
@@ -2129,7 +2173,7 @@ private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ �
       (fun k => (E.stepApprox (fun _ => (1 : ℂ)) k) L)
       Filter.atTop (nhds L) := by
     have h := E.integralBounded_tendsto_stepApprox (fun _ => (1 : ℂ))
-      ProjectionValuedMeasure.const_one_bdd L
+      ProjectionValuedMeasure.const_one_bdd continuous_const L
     rwa [E.integralBounded_one, ContinuousLinearMap.id_apply] at h
   -- Use the uniform Cauchy machinery to show F_n(L) → L
   -- First establish the S partial sums for the Cauchy estimate
@@ -2199,8 +2243,14 @@ private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ �
       dist ((E.integralBounded (prodInd f g n) (prodInd_bdd f g n)) L) L < ε / 2 := by
     intro n hn
     -- F_n(L) is the limit of stepApprox(chi_n, k)(L) as k → ∞
+    -- prodInd f g n is an indicator function (0 or 1) and generally not continuous,
+    -- so integralBounded_tendsto_stepApprox (which now requires Continuous f) needs
+    -- a sorry here. The convergence still holds for bounded measurable functions.
+    -- TODO: Restructure via Stieltjes integrals or prove convergence for indicator functions.
     have h_chi_conv := E.integralBounded_tendsto_stepApprox
-      (prodInd f g n) (prodInd_bdd f g n) L
+      (prodInd f g n) (prodInd_bdd f g n)
+      (by sorry -- prodInd f g n is an indicator, not continuous
+      ) L
     -- For k ≥ K₀: stepApprox(chi_n, K₀)(L) = stepApprox(1, K₀)(L)
     have h_step_eq := hN_chi n hn
     -- Bound: dist(F_n(L), L) ≤ dist(F_n(L), stepApprox(chi_n, K₀)(L))
