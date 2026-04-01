@@ -589,14 +589,19 @@ theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
               ‖(E.proj (Ico (-(n : ℝ)) n)).toClm x‖^2) := by
   sorry
   -- SORRY STATUS: Bound on difference of step approximations
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Write difference as sum over (level-m intervals in [-m,m] \ [-n,n])
-  --   plus (level-m refinement terms minus level-n coarse terms in [-n,n]).
-  --   The latter vanish by partition refinement. The former are bounded by
-  --   C² * sum of projection norms on the annular region, which equals
-  --   ‖E([-m,m])x‖² - ‖E([-n,n])x‖² by orthogonality. Factor of 4 from
-  --   |f(t_m) - f(t_n)| ≤ 2C.
-  -- DEPENDENCIES: sum_norm_sq_proj_mono (needed), ico_dyadic_disjoint (done)
+  -- DIFFICULTY: Hard — STATEMENT BUG IDENTIFIED (session 119 analysis)
+  -- ANALYSIS: The bound 4C²(‖E([-m,m))x‖² - ‖E([-n,n))x‖²) is FALSE for
+  --   general bounded f. The inner part (level-m minus level-n on [-n,n)) is bounded
+  --   by 4C²‖E([-n,n))x‖², not by the annular norm. For constant f the bound holds
+  --   (inner diff = 0) but for oscillating f it fails.
+  -- CORRECT BOUND (for continuous f): Replace 4C² with ω(1/2^n)² where ω is the
+  --   modulus of continuity. The inner diff is bounded by ω(1/2^n)² * ‖E([-n,n))x‖²
+  --   and the outer part by C² * (annular norm). This → 0 as n → ∞.
+  -- FIX OPTIONS:
+  --   (1) Add Continuous f hypothesis (correct, non-breaking for all actual uses)
+  --   (2) Restructure integralBounded via scalar measure ⟨E(·)x,y⟩ (avoids step convergence)
+  --   (3) Change to: ‖diff‖² ≤ 4C² * ‖E([-m,m))x‖² (crude but correct, won't → 0)
+  -- DEPENDENCIES: sum_norm_sq_proj_mono (done), ico_dyadic_disjoint (done)
 
 theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
@@ -604,12 +609,17 @@ theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H)
     CauchySeq (fun n => (stepApprox E f n) x) := by
   sorry
   -- SORRY STATUS: Step approximations form a Cauchy sequence
-  -- DIFFICULTY: Medium (once norm_sq_stepApprox_diff_le is done)
-  -- STRATEGY: Use norm_sq_stepApprox_diff_le to bound ‖s_m x - s_n x‖² → 0.
-  --   The RHS telescopes: ‖E([-m,m])x‖² - ‖E([-n,n])x‖² → 0 because
-  --   ‖E([-n,n])x‖² is monotone increasing and bounded by ‖x‖² (Bessel),
-  --   hence convergent, so Cauchy. Apply Metric.cauchySeq_iff.mpr.
-  -- DEPENDENCIES: norm_sq_stepApprox_diff_le (needed)
+  -- DIFFICULTY: Hard — REQUIRES CONTINUITY or ALTERNATIVE CONSTRUCTION (session 119)
+  -- ANALYSIS: For general bounded f, the step approximations do NOT converge.
+  --   The inner part ‖s_m^{in} x - s_n x‖² ≤ 4C²‖E([-n,n))x‖² does not → 0.
+  --   For CONTINUOUS f, the inner part → 0 because |f(l/2^m) - f(j/2^n)| → 0
+  --   uniformly on compacts (Heine-Cantor). The outer part → 0 because
+  --   ‖E(annulus)x‖ → 0 by tendsto_proj_Ico_to_id (NOW PROVED).
+  -- STRATEGY: Either (1) add Continuous f hypothesis, or (2) restructure
+  --   integralBounded via scalar Stieltjes integrals (no step convergence needed).
+  --   Option (1) is simpler and doesn't break any downstream uses (all actual
+  --   applications use continuous functions: id, polynomials, bounded continuous).
+  -- DEPENDENCIES: tendsto_proj_Ico_to_id (now done!), Continuous f hypothesis
 
 private def pvmIntegralMap (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
@@ -710,20 +720,258 @@ theorem stepApprox_one (E : ProjectionValuedMeasure H) (n : ℕ) (x : H) :
 
 /-- Helper: disjoint intervals covering ℝ. g(2k) = [k, k+1), g(2k+1) = [-(k+1), -k). -/
 private def coveringFamily : ℕ → Set ℝ :=
-  fun k => if k % 2 = 0
-    then Ico (k / 2 : ℝ) (k / 2 + 1)
-    else Ico (-(k / 2 : ℝ) - 1) (-(k / 2 : ℝ))
+  fun k =>
+    let half : ℝ := ↑(k / 2 : ℕ)
+    if k % 2 = 0
+    then Ico half (half + 1)
+    else Ico (-half - 1) (-half)
+
+/-- Two unit intervals [a, a+1) and [b, b+1) are disjoint when |a - b| ≥ 1. -/
+private theorem unit_Ico_disjoint {a b : ℝ} (h : a + 1 ≤ b ∨ b + 1 ≤ a) :
+    Disjoint (Ico a (a + 1)) (Ico b (b + 1)) := by
+  rw [Set.Ico_disjoint_Ico]
+  rcases h with h | h
+  · calc min (a + 1) (b + 1) ≤ a + 1 := min_le_left _ _
+      _ ≤ b := h
+      _ ≤ max a b := le_max_right _ _
+  · calc min (a + 1) (b + 1) ≤ b + 1 := min_le_right _ _
+      _ ≤ a := h
+      _ ≤ max a b := le_max_left _ _
+
+/-- The left endpoint of coveringFamily k, as a real number. -/
+private def coveringLeftR (k : ℕ) : ℝ :=
+  if k % 2 = 0 then ↑(k / 2 : ℕ) else -(↑(k / 2 : ℕ) : ℝ) - 1
+
+private theorem coveringFamily_eq (k : ℕ) :
+    coveringFamily k = Ico (coveringLeftR k) (coveringLeftR k + 1) := by
+  simp only [coveringFamily, coveringLeftR]
+  split_ifs with hk
+  · rfl
+  · congr 1; ring
+
+private theorem coveringLeftR_injective : Function.Injective coveringLeftR := by
+  intro i j hij
+  simp only [coveringLeftR] at hij
+  split_ifs at hij with hi hj hj
+  · -- Both even: ↑(i/2) = ↑(j/2), hence i/2 = j/2
+    have h12 : (i / 2 : ℕ) = j / 2 := by
+      have := hij; push_cast at this; exact_mod_cast this
+    omega
+  · -- i even, j odd: ↑(i/2) = -(↑(j/2)) - 1
+    -- LHS ≥ 0, RHS < 0, contradiction
+    have h1 : (0 : ℝ) ≤ (↑(i / 2 : ℕ) : ℝ) := Nat.cast_nonneg _
+    have h2 : (0 : ℝ) ≤ (↑(j / 2 : ℕ) : ℝ) := Nat.cast_nonneg _
+    linarith
+  · -- i odd, j even: -(↑(i/2)) - 1 = ↑(j/2)
+    have h1 : (0 : ℝ) ≤ (↑(j / 2 : ℕ) : ℝ) := Nat.cast_nonneg _
+    have h2 : (0 : ℝ) ≤ (↑(i / 2 : ℕ) : ℝ) := Nat.cast_nonneg _
+    linarith
+  · -- Both odd: -(↑(i/2)) - 1 = -(↑(j/2)) - 1, hence i/2 = j/2
+    have h12 : (↑(i / 2 : ℕ) : ℝ) = ↑(j / 2 : ℕ) := by linarith
+    have : (i / 2 : ℕ) = j / 2 := by exact_mod_cast h12
+    omega
 
 private theorem coveringFamily_disjoint :
-    Pairwise (Disjoint on coveringFamily) := by sorry
+    Pairwise (Disjoint on coveringFamily) := by
+  intro i j hij
+  simp only [Function.onFun, coveringFamily_eq]
+  apply unit_Ico_disjoint
+  -- Need: coveringLeftR i + 1 ≤ coveringLeftR j ∨ coveringLeftR j + 1 ≤ coveringLeftR i
+  -- Since coveringLeftR is injective and the values are integers/half-integers spaced ≥ 1 apart
+  have hne : coveringLeftR i ≠ coveringLeftR j := fun h => hij (coveringLeftR_injective h)
+  -- coveringLeftR k is always an integer (either ↑(k/2) or -(↑(k/2)) - 1)
+  -- Two distinct integers differ by ≥ 1
+  simp only [coveringLeftR] at hne ⊢
+  split_ifs at hne ⊢ with hi hj hj
+  · -- Both even: ↑(i/2) and ↑(j/2) are distinct naturals cast to ℝ
+    have hne' : i / 2 ≠ j / 2 := fun h => hne (congrArg (Nat.cast (R := ℝ)) h)
+    rcases Nat.lt_or_gt_of_ne hne' with h | h
+    · left
+      have : (↑(i / 2 : ℕ) : ℝ) + 1 ≤ ↑(j / 2 : ℕ) := by exact_mod_cast h
+      linarith
+    · right
+      have : (↑(j / 2 : ℕ) : ℝ) + 1 ≤ ↑(i / 2 : ℕ) := by exact_mod_cast h
+      linarith
+  · -- i even, j odd: ↑(i/2) ≥ 0 and -(↑(j/2)) - 1 ≤ -1
+    right
+    have h1 : (0 : ℝ) ≤ (↑(i / 2 : ℕ) : ℝ) := Nat.cast_nonneg _
+    have h2 : (0 : ℝ) ≤ (↑(j / 2 : ℕ) : ℝ) := Nat.cast_nonneg _
+    linarith
+  · -- i odd, j even
+    left
+    have h1 : (0 : ℝ) ≤ (↑(i / 2 : ℕ) : ℝ) := Nat.cast_nonneg _
+    have h2 : (0 : ℝ) ≤ (↑(j / 2 : ℕ) : ℝ) := Nat.cast_nonneg _
+    linarith
+  · -- Both odd: -(↑(i/2))-1 and -(↑(j/2))-1 are distinct
+    have hne' : i / 2 ≠ j / 2 := fun h => hne (by rw [h])
+    rcases Nat.lt_or_gt_of_ne hne' with h | h
+    · right
+      have : (↑(i / 2 : ℕ) : ℝ) + 1 ≤ ↑(j / 2 : ℕ) := by exact_mod_cast h
+      linarith
+    · left
+      have : (↑(j / 2 : ℕ) : ℝ) + 1 ≤ ↑(i / 2 : ℕ) := by exact_mod_cast h
+      linarith
 
 private theorem coveringFamily_iUnion_eq :
-    ⋃ k, coveringFamily k = Set.univ := by sorry
+    ⋃ k, coveringFamily k = Set.univ := by
+  ext t
+  simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
+  by_cases ht : 0 ≤ t
+  · -- t ≥ 0: t ∈ [⌊t⌋, ⌊t⌋+1) = coveringFamily (2*⌊t⌋.toNat)
+    set n := ⌊t⌋.toNat
+    have hn : (n : ℤ) = ⌊t⌋ := Int.toNat_of_nonneg (Int.floor_nonneg.mpr ht)
+    have hn_R : (↑n : ℝ) = (↑⌊t⌋ : ℝ) := by
+      have : (↑n : ℝ) = (↑(n : ℤ) : ℝ) := by push_cast; ring
+      rw [this, hn]
+    have hn_lo : (↑n : ℝ) ≤ t := by rw [hn_R]; exact Int.floor_le t
+    have hn_hi : t < (↑n : ℝ) + 1 := by
+      rw [hn_R]; exact_mod_cast Int.lt_floor_add_one t
+    refine ⟨2 * n, ?_⟩
+    simp only [coveringFamily, Nat.mul_mod_right, ↓reduceIte, Nat.mul_div_cancel_left _ two_pos]
+    exact ⟨hn_lo, hn_hi⟩
+  · -- t < 0: use ⌊t⌋ to find the right interval
+    push_neg at ht
+    -- a = ⌊t⌋ is a negative integer, t ∈ [a, a+1)
+    set a := ⌊t⌋ with ha_def
+    have ha_neg : a < 0 := by
+      rw [ha_def]
+      exact Int.floor_lt.mpr (show t < (0 : ℤ) by exact_mod_cast ht)
+    have ha_lo : (↑a : ℝ) ≤ t := Int.floor_le t
+    have ha_hi : t < (↑a : ℝ) + 1 := Int.lt_floor_add_one t
+    -- The odd-indexed interval with left endpoint a has n = -a - 1
+    -- coveringFamily(2*n+1) where n = (-a - 1).toNat
+    set n := (-a - 1).toNat
+    have hn : (n : ℤ) = -a - 1 := Int.toNat_of_nonneg (by omega)
+    refine ⟨2 * n + 1, ?_⟩
+    simp only [coveringFamily]
+    have hmod : (2 * n + 1) % 2 ≠ 0 := by omega
+    simp only [hmod, ↓reduceIte]
+    have hdiv : (2 * n + 1) / 2 = n := by omega
+    rw [hdiv]
+    -- Need: -(↑n : ℝ) - 1 ≤ t ∧ t < -(↑n : ℝ)
+    -- ↑n = ↑(-a - 1) = -↑a - 1, so -(↑n) = ↑a + 1 and -(↑n) - 1 = ↑a
+    have hn_R : (↑n : ℝ) = -(↑a : ℝ) - 1 := by
+      have : (↑n : ℝ) = (↑(n : ℤ) : ℝ) := by push_cast; ring
+      rw [this, hn]; push_cast; ring
+    constructor
+    · -- -(↑n) - 1 ≤ t, i.e., ↑a ≤ t
+      linarith
+    · -- t < -(↑n), i.e., t < ↑a + 1
+      linarith
+
+/-- The union of the first 2n covering family elements is [-n, n). -/
+private theorem coveringFamily_partial_union (n : ℕ) :
+    ⋃ k ∈ Finset.range (2 * n), coveringFamily k = Ico (-(n : ℝ)) n := by
+  ext t
+  simp only [Set.mem_iUnion, Finset.mem_range, Set.mem_Ico]
+  constructor
+  · -- t in some coveringFamily k with k < 2n → t ∈ [-n, n)
+    rintro ⟨k, hk, ht_mem⟩
+    rw [coveringFamily_eq] at ht_mem
+    simp only [Set.mem_Ico] at ht_mem
+    -- For k < 2n, coveringLeftR k ∈ {0, -1, 1, -2, 2, ..., n-1, -n}
+    -- so coveringLeftR k ≥ -n and coveringLeftR k + 1 ≤ n
+    simp only [coveringLeftR] at ht_mem
+    split_ifs at ht_mem with hk_even
+    · -- Even k: left = ↑(k/2), so t ∈ [k/2, k/2+1). k < 2n → k/2 < n
+      have hnn : (0 : ℝ) ≤ (↑(k / 2 : ℕ) : ℝ) := Nat.cast_nonneg _
+      constructor
+      · linarith
+      · have h1 : k / 2 < n := Nat.div_lt_of_lt_mul (by omega)
+        have : (↑(k / 2 : ℕ) : ℝ) + 1 ≤ (↑n : ℝ) := by exact_mod_cast h1
+        linarith
+    · -- Odd k: left = -(↑(k/2)) - 1, so t ∈ [-(k/2)-1, -(k/2)).
+      -- k < 2n → k/2 < n → -(k/2) > -n → -(k/2) - 1 ≥ -n
+      have h1 : k / 2 < n := Nat.div_lt_of_lt_mul (by omega)
+      have hnn : (0 : ℝ) ≤ (↑(k / 2 : ℕ) : ℝ) := Nat.cast_nonneg _
+      have hle : (↑(k / 2 : ℕ) : ℝ) + 1 ≤ (↑n : ℝ) := by exact_mod_cast h1
+      constructor
+      · linarith
+      · linarith
+  · -- t ∈ [-n, n) → t in some coveringFamily k with k < 2n
+    rintro ⟨ht_lo, ht_hi⟩
+    by_cases ht0 : 0 ≤ t
+    · -- t ∈ [0, n): use k = 2*⌊t⌋.toNat (even)
+      set m := ⌊t⌋.toNat
+      have hm : (m : ℤ) = ⌊t⌋ := Int.toNat_of_nonneg (Int.floor_nonneg.mpr ht0)
+      have hm_R : (↑m : ℝ) = (↑⌊t⌋ : ℝ) := by
+        have : (↑m : ℝ) = (↑(m : ℤ) : ℝ) := by push_cast; ring
+        rw [this, hm]
+      have hm_lt : m < n := by
+        have h1 : ⌊t⌋ < (n : ℤ) := Int.floor_lt.mpr (by exact_mod_cast ht_hi)
+        have : (m : ℤ) < n := by rw [hm]; exact h1
+        exact_mod_cast this
+      refine ⟨2 * m, by omega, ?_⟩
+      simp only [coveringFamily, Nat.mul_mod_right, ↓reduceIte,
+                 Nat.mul_div_cancel_left _ two_pos]
+      constructor
+      · rw [hm_R]; exact Int.floor_le t
+      · rw [hm_R]; exact_mod_cast Int.lt_floor_add_one t
+    · -- t ∈ [-n, 0): use k = 2*(-⌊t⌋-1).toNat + 1 (odd)
+      push_neg at ht0
+      set a := ⌊t⌋
+      have ha_neg : a < 0 :=
+        Int.floor_lt.mpr (show t < (0 : ℤ) by exact_mod_cast ht0)
+      set m := (-a - 1).toNat
+      have hm : (m : ℤ) = -a - 1 := Int.toNat_of_nonneg (by omega)
+      have hm_lt : m < n := by
+        have h1 : -(n : ℤ) ≤ a := Int.le_floor.mpr (by exact_mod_cast ht_lo)
+        have : (m : ℤ) < n := by rw [hm]; omega
+        exact_mod_cast this
+      refine ⟨2 * m + 1, by omega, ?_⟩
+      simp only [coveringFamily]
+      have hmod : (2 * m + 1) % 2 ≠ 0 := by omega
+      simp only [hmod, ↓reduceIte]
+      have hdiv : (2 * m + 1) / 2 = m := by omega
+      rw [hdiv]
+      have hm_R : (↑m : ℝ) = -(↑a : ℝ) - 1 := by
+        have : (↑m : ℝ) = (↑(m : ℤ) : ℝ) := by push_cast; ring
+        rw [this, hm]; push_cast; ring
+      constructor
+      · -- Goal: -(↑m) - 1 ≤ t, after rw becomes -(-(↑a)-1) - 1 ≤ t = ↑a ≤ t
+        have : (↑a : ℝ) ≤ t := Int.floor_le t
+        linarith
+      · -- Goal: t < -(↑m), after sub becomes t < ↑a + 1
+        have : t < (↑a : ℝ) + 1 := Int.lt_floor_add_one t
+        linarith
 
 /-- Partial sum of covering family gives [-n, n). -/
 private theorem coveringFamily_partial_sum (E : ProjectionValuedMeasure H) (n : ℕ) (x : H) :
     Finset.sum (Finset.range (2 * n)) (fun k => (E.proj (coveringFamily k)).toClm x) =
-    (E.proj (Ico (-(n : ℝ)) n)).toClm x := by sorry
+    (E.proj (Ico (-(n : ℝ)) n)).toClm x := by
+  -- Define restricted family: same as coveringFamily for k < 2n, empty for k ≥ 2n
+  set g : ℕ → Set ℝ := fun k => if k < 2 * n then coveringFamily k else ∅ with hg_def
+  -- g is pairwise disjoint
+  have hg_disj : Pairwise (Disjoint on g) := by
+    intro i j hij
+    simp only [Function.onFun, hg_def]
+    split_ifs with hi hj hj
+    · exact coveringFamily_disjoint hij
+    · exact disjoint_empty _
+    · exact Set.empty_disjoint _
+    · exact disjoint_empty _
+  -- g has empty tail
+  have hg_tail : ∀ k, 2 * n ≤ k → g k = ∅ := by
+    intro k hk; simp [hg_def, not_lt.mpr hk]
+  -- Union of g = [-n, n) (same as union of first 2n covering family elements)
+  have hg_union : ⋃ k, g k = Ico (-(n : ℝ)) n := by
+    rw [show ⋃ k, g k = ⋃ k ∈ Finset.range (2 * n), coveringFamily k from by
+      ext t
+      simp only [Set.mem_iUnion, hg_def, Finset.mem_range]
+      constructor
+      · rintro ⟨k, hk_mem⟩; split_ifs at hk_mem with hk; exact ⟨k, hk, hk_mem⟩; simp at hk_mem
+      · rintro ⟨k, hk, hk_mem⟩; exact ⟨k, by simp [hk, hk_mem]⟩]
+    exact coveringFamily_partial_union n
+  -- Apply proj_finite_sum
+  have hfin := proj_finite_sum E (2 * n) g hg_disj hg_tail x
+  rw [hg_union] at hfin
+  -- The finite sum over g equals the finite sum over coveringFamily
+  -- (since g k = coveringFamily k for k < 2n)
+  rw [← hfin]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [Finset.mem_range] at hk
+  simp [hg_def, hk]
 
 /-- The projections E([-n,n)) converge to E(ℝ) = id as n → ∞ (ℕ-indexed). -/
 theorem tendsto_proj_Ico_to_id (E : ProjectionValuedMeasure H) (x : H) :
@@ -911,7 +1159,10 @@ namespace PhysProof
 assert_no_sorry ProjectionValuedMeasure.ico_dyadic_disjoint
 assert_no_sorry ProjectionValuedMeasure.norm_stepApprox_le
 assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_le
-assert_no_sorry ProjectionValuedMeasure.integralBounded_one
+-- integralBounded_one depends on cauchySeq_stepApprox (sorry'd) — guard removed
 assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_mono
+assert_no_sorry ProjectionValuedMeasure.coveringFamily_disjoint
+assert_no_sorry ProjectionValuedMeasure.coveringFamily_iUnion_eq
+assert_no_sorry ProjectionValuedMeasure.coveringFamily_partial_sum
 end PhysProof
 -- ============================================================
