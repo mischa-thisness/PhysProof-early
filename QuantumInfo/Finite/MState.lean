@@ -33,6 +33,8 @@ Important definitions:
  * `average`: Averages a function over an ensemble, with appropriate weights
 -/
 
+set_option backward.isDefEq.respectTransparency false
+
 noncomputable section
 
 open BigOperators
@@ -553,8 +555,13 @@ instance instInhabited [Nonempty d] : Inhabited (MState d) where
 
 @[simp]
 theorem M_default [Unique d] : (default : MState d).M = 1 := by
-  simp [instInhabited, uniform]
-  rfl
+  show (@uniform d _ _ _).M = 1
+  show (ofClassical ProbDistribution.uniform).M = 1
+  show HermitianMat.diagonal ℂ (fun x => ↑(ProbDistribution.uniform x)) = 1
+  have : (fun x : d => (ProbDistribution.uniform x : ℝ)) = 1 := by
+    ext x
+    simp [ProbDistribution.uniform_def, Fintype.card_unique]
+  rw [this, HermitianMat.diagonal_one]
 
 section ptrace
 
@@ -886,7 +893,7 @@ theorem pure_iff_rank_eq_one {d : Type*} [Fintype d] [DecidableEq d] (ρ : MStat
             rw [ Fintype.card_subtype ] at h_diag ; exact h_diag;
           obtain ⟨i, hi⟩ : ∃ i : d, h_herm.eigenvalues i ≠ 0 := by
             exact not_forall.mp fun h => by simp [ h ] at h_diag;
-          rw [ Finset.sum_eq_add_sum_diff_singleton ( Finset.mem_univ i ) ] at h_diag;
+          rw [ Finset.sum_eq_add_sum_diff_singleton_of_mem ( Finset.mem_univ i ) ] at h_diag;
           exact ⟨ i, hi, fun j hj => Classical.not_not.1 fun hj' => absurd h_diag ( by rw [ if_neg hi ] ; exact ne_of_gt ( lt_add_of_pos_right _ ( lt_of_lt_of_le ( by simp [ hj' ] ) ( Finset.single_le_sum ( fun x _ => by positivity ) ( Finset.mem_sdiff.2 ⟨ Finset.mem_univ j, by simp [ hj ] ⟩ ) ) ) ) ) ⟩;
         -- Since the diagonal matrix in the spectral theorem has exactly one non-zero entry, we can write ρ.m as |ψ⟩⟨ψ| for some ket ψ.
         use fun j => (h_herm.eigenvectorUnitary : Matrix d d ℂ) j i * Real.sqrt (h_herm.eigenvalues i);

@@ -90,6 +90,7 @@ instance : LinearOrderedCommMonoidWithZero Prob where
     rw [← Subtype.coe_lt_coe]
     exact mul_lt_mul_of_pos_left hb ha
   zero_le a := a.2.1
+  bot_le a := a.2.1
 
 @[simp]
 theorem zero_le_coe {p : Prob} : 0 ≤ (p : ℝ) :=
@@ -153,7 +154,7 @@ def NNReal.asProb' (p : ℝ≥0) (hp : p.1 ≤ 1) : Prob :=
   ⟨p, ⟨p.2, hp⟩⟩
 
 theorem zero_lt_coe {p : Prob} (hp : p ≠ 0) : (0 : ℝ) < p :=
-  lt_of_le_of_ne' p.zero_le (unitInterval.coe_ne_zero.mpr hp)
+  lt_of_le_of_ne' p.zero_le (ne_iff.mpr hp)
 
 /-- Subtract a probability from another. Truncates to zero, so this is often not great
 to work with, for the same reason that Nat subtraction is a pain. But, it lets you write
@@ -182,11 +183,8 @@ instance : OrderTopology Prob :=
   orderTopology_of_ordConnected (ht := Set.ordConnected_Icc)
 
 @[simp, norm_cast]
-theorem coe_iInf {ι : Type*} [Nonempty ι] (f : ι → Prob) : ↑(⨅ t, f t) = (⨅ t, f t : ℝ) := by
-  apply Monotone.map_ciInf_of_continuousAt
-  · fun_prop
-  · exact fun _ _ ↦ id
-  · exact OrderBot.bddBelow _
+theorem coe_iInf {ι : Type*} [Nonempty ι] (f : ι → Prob) : ↑(⨅ t, f t) = (⨅ t, f t : ℝ) :=
+  Set.Icc.coe_iInf (zero_le_one)
 
 instance : Nontrivial Prob where
   exists_pair_ne := ⟨0, 1, by simp [← Prob.ne_iff]⟩
@@ -320,6 +318,7 @@ end pi
 
 /-- Mixable instances on subtypes (of other mixable types), assuming that they
  have the correct closure properties. -/
+@[reducible]
 def instSubtype {T : Type*} {P : T → Prop} (inst : Mixable U T)
     (h : ∀{x y:T},
       ∀⦃a b : ℝ⦄, (ha : 0 ≤ a) → (hb : 0 ≤ b) → (hab : a + b = 1) →
@@ -394,14 +393,13 @@ theorem negLog_Antitone : Antitone negLog := by
   · rfl
   · subst y
     exfalso
-    change x.1 ≤ 0 at h
-    have : ¬(x.1 = 0) := unitInterval.coe_ne_zero.mpr (by assumption)
-    have : 0 ≤ x.1 := zero_le
-    linarith +splitNe
+    have hlt : (0 : ℝ) < x := zero_lt_coe (by assumption)
+    have hle : (x : ℝ) ≤ 0 := h
+    linarith
   · exact OrderTop.le_top _
   · rw [ENNReal.coe_le_coe, ← NNReal.coe_le_coe, coe_mk, coe_mk, neg_le_neg_iff]
     apply (Real.log_le_log_iff _ _).mpr h
-    <;> exact lt_of_le_of_ne zero_le (unitInterval.coe_ne_zero.mpr (by assumption)).symm
+    <;> exact zero_lt_coe (by assumption)
 
 @[simp]
 theorem negLog_zero : —log (0 : Prob) = ⊤ := by
@@ -409,7 +407,12 @@ theorem negLog_zero : —log (0 : Prob) = ⊤ := by
 
 @[simp]
 theorem negLog_one : —log 1 = 0 := by
-  simp [negLog]
+  show negLog 1 = 0
+  unfold negLog
+  have h1ne : (1 : Prob) ≠ 0 := by
+    intro h; exact absurd (congr_arg Subtype.val h) one_ne_zero
+  simp only [h1ne, ↓reduceIte, coe_one, Real.log_one, neg_zero, ENNReal.coe_eq_zero]
+  exact Subtype.ext rfl
 
 @[simp]
 theorem negLog_eq_top_iff {p : Prob} : —log p = ⊤ ↔ p = 0 := by
@@ -471,20 +474,19 @@ theorem negLog_eq_ofReal_neg_log {p : Prob} (hp : 0 < p) :
 
 @[simp]
 theorem zero_lt_negLog {p : Prob} : 0 < —log p ↔ p ≠ 1 := by
-  --This is messy enough it's probably a sign we're missing other simp lemmas
-  rw [negLog]
-  split_ifs with h
-  · simp [h]
-  constructor <;> intro h₂ <;> contrapose! h₂
-  · simp [h₂]
-  simp only [nonpos_iff_eq_zero, ENNReal.coe_eq_zero] at h₂
-  rw [Subtype.ext_iff] at h₂
-  simp only [NNReal.val_eq_coe, NNReal.coe_zero, neg_eq_zero, Real.log_eq_zero,
-    Set.Icc.coe_eq_zero, Set.Icc.coe_eq_one] at h₂
-  rcases h₂ with h₂|h₂|h₂
-  · contradiction
-  · assumption
-  · linarith [p.zero_le_coe]
+  constructor
+  · intro h hp
+    subst hp
+    simp [negLog_one] at h
+  · intro hp
+    rw [negLog]
+    split_ifs with h
+    · exact ENNReal.zero_lt_top
+    · rw [ENNReal.coe_pos, ← NNReal.coe_pos, NNReal.coe_mk]
+      exact neg_pos.mpr (Real.log_neg (zero_lt_coe h) (by
+        rcases lt_or_eq_of_le coe_le_one with h' | h'
+        · exact h'
+        · exact absurd (Prob.ext h') hp))
 
 @[fun_prop]
 theorem Continuous_negLog : Continuous negLog := by
@@ -496,9 +498,9 @@ theorem Continuous_negLog : Continuous negLog := by
     rw [Metric.eventually_nhds_iff]
     use Real.exp (-x), by positivity
     rintro ⟨a, ha0, ha1⟩ ha'
-    rw [Subtype.dist_eq, Set.Icc.coe_zero, dist_zero_right, Real.norm_eq_abs] at ha'
+    rw [Subtype.dist_eq, coe_zero, dist_zero_right, Real.norm_eq_abs] at ha'
     split_ifs with h; · simp
-    rw [Subtype.mk_eq_mk, Set.Icc.coe_zero] at h
+    rw [Subtype.mk_eq_mk, coe_zero] at h
     simp only [ENNReal.coe_lt_coe, ← NNReal.coe_lt_coe, NNReal.coe_mk]
     replace ha' := Real.log_lt_log (by positivity) ((le_abs_self _).trans_lt ha')
     simp only [Real.log_exp] at ha'

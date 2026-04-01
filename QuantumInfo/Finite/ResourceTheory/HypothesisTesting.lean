@@ -13,6 +13,8 @@ import QuantumInfo.Finite.CPTPMap
 import QuantumInfo.Finite.Entropy
 import QuantumInfo.Finite.POVM
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 Defines `OptimalHypothesisRate`, the optimal rate of distinguishing an `MState` ρ from a set of other
 mixed states `S`, with at most Type I error ε.

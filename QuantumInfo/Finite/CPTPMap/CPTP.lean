@@ -296,15 +296,12 @@ def replacement [Nonempty dIn] [DecidableEq dOut] (ρ : MState dOut) : CPTPMap d
 @[simp]
 theorem replacement_apply [Nonempty dIn] [DecidableEq dOut] (ρ : MState dOut) (ρ₀ : MState dIn) :
     replacement ρ ρ₀ = ρ := by
-  simp [replacement, instMFunLike, PTPMap.instMFunLike, HPMap.instFunLike, HPMap.map,
-    MState.traceLeft]
-  --This should be simp...
   ext i j
-  simp
-  rw [HermitianMat.instFun]
-  simp [-HermitianMat.mat_apply, Matrix.traceLeft, ← Finset.sum_mul]
-  convert one_mul _
-  exact ρ₀.tr'
+  show (∑ x : dIn, ρ₀.m x x * ρ.m i j) = ρ.m i j
+  rw [← Finset.sum_mul]
+  have h := ρ₀.tr'
+  simp only [Matrix.trace, Matrix.diag] at h
+  rw [h, one_mul]
 
 --In principle we can relax the `Nonempty dIn`: for the case where `IsEmpty dIn`, we just take the
 -- 0 map, and it's CPTP.
@@ -560,7 +557,16 @@ private lemma purify_MState_pure_basis_default_entry (i j : dOut × dOut) :
   change (MState.pure (Ket.basis (default : dOut × dOut))).M.val i j = _
   simp only [MState.pure, Matrix.vecMulVec_apply, Ket.basis, Ket.to_bra,
     Braket.instFunLikeKet, Braket.instFunLikeBra]
-  split_ifs <;> simp_all [eq_comm]
+  split_ifs with h
+  · obtain ⟨hi, hj⟩ := h; subst hi; subst hj
+    unfold Braket.instFunLikeKet Braket.instFunLikeBra at *
+    simp
+  · push_neg at h
+    unfold Braket.instFunLikeKet Braket.instFunLikeBra at *
+    simp only [DFunLike.coe, mul_eq_zero]
+    by_cases hi : i = default
+    · subst hi; right; simp [Ne.symm (h rfl)]
+    · left; simp [Ne.symm hi]
 
 omit [Inhabited dOut] in
 private lemma purify_replacement_single_eq (ρ₀ : MState (dOut × dOut)) (b₁ b₂ : dOut × dOut) :

@@ -7,6 +7,8 @@ import QuantumInfo.Finite.Entropy.VonNeumann
 
 import QuantumInfo.ForMathlib.HermitianMat.Unitary
 
+set_option backward.isDefEq.respectTransparency false
+
 noncomputable section
 
 variable {d d₁ d₂ d₃ : Type*}
@@ -1562,8 +1564,11 @@ theorem qRelativeEnt_additive (ρ₁ σ₁ : MState d₁) (ρ₂ σ₂ : MState 
 @[simp]
 theorem sandwichedRelRentropy_relabel (ρ σ : MState d) (e : d₂ ≃ d) :
     D̃_ α(ρ.relabel e‖σ.relabel e) = D̃_ α(ρ‖σ) := by
-  simp only [SandwichedRelRentropy, MState.relabel_M]
-  rw! [HermitianMat.ker_reindex_le_iff] --Why doesn't this `simp`? Because it's an if condition, I'm guessing
+  delta SandwichedRelRentropy
+  simp only [MState.relabel_M]
+  open Classical in
+  refine dite_congr rfl (fun hα => ?_) (fun _ => rfl)
+  refine dite_congr (propext (HermitianMat.ker_reindex_le_iff σ.M ρ.M e.symm)) (fun h => ?_) (fun _ => rfl)
   simp [HermitianMat.conj_submatrix]
 
 @[simp]

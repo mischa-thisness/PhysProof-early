@@ -103,10 +103,15 @@ protected def innerₗ : LinearMap.BilinForm R (HermitianMat n α) where
   toFun A := {
     toFun := (⟪A, ·⟫_R)
     map_add' := A.inner_add_right
-    map_smul' r B := by simp
+    map_smul' r B := by
+      show ⟪A, r • B⟫_R = r • ⟪A, B⟫_R
+      rw [smul_eq_mul, HermitianMat.inner_smul_right]
   }
   map_add' A B := by ext1; apply A.inner_add_left B
-  map_smul' A B := by ext1; simp
+  map_smul' r A := by
+    ext1 B
+    show ⟪r • A, B⟫_R = r • ⟪A, B⟫_R
+    rw [smul_eq_mul, HermitianMat.inner_smul_left]
 
 end ring
 section starring
@@ -181,6 +186,7 @@ theorem inner_mul_nonneg (h : 0 ≤ A.mat * B.mat) : 0 ≤ ⟪A, B⟫ := by
   rw [Matrix.nonneg_iff_posSemidef] at h
   exact (RCLike.nonneg_iff.mp h.trace_nonneg).left
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The inner product for PSD matrices is nonnegative. -/
 theorem inner_ge_zero (hA : 0 ≤ A) (hB : 0 ≤ B) : 0 ≤ ⟪A, B⟫ := by
   rw [zero_le_iff] at hB
@@ -206,6 +212,7 @@ theorem inner_le_mul_trace (hA : 0 ≤ A) (hB : 0 ≤ B) : ⟪A, B⟫ ≤ A.trac
   simp [mul_comm]
 
 --TODO cleanup
+set_option backward.isDefEq.respectTransparency false in
 private theorem inner_zero_iff_aux_lemma [DecidableEq n] (hA₁ : A.mat.PosSemidef) (hB₁ : B.mat.PosSemidef) :
   RCLike.re (A.val * B.val).trace = 0 ↔
     LinearMap.range (Matrix.toEuclideanLin A.val) ≤
@@ -214,12 +221,8 @@ private theorem inner_zero_iff_aux_lemma [DecidableEq n] (hA₁ : A.mat.PosSemid
   --Thanks Aristotle
   have h_trace_zero : (RCLike.re ((A.val * B.val).trace)) = 0 ↔ (A.val * B.val) = 0 := by
     -- Since $A$ and $B$ are positive semidefinite, we can write them as $A = C^* C$ and $B = D^* D$ for some matrices $C$ and $D$.
-    obtain ⟨C, hC⟩ : ∃ C : Matrix n n 𝕜, A.val = C.conjTranspose * C := by
-      rw [← Matrix.nonneg_iff_posSemidef] at hA₁
-      exact CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hA₁
-    obtain ⟨D, hD⟩ : ∃ D : Matrix n n 𝕜, B.val = D.conjTranspose * D := by
-      erw [← Matrix.nonneg_iff_posSemidef] at hB₁
-      exact CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hB₁
+    obtain ⟨C, hC⟩ := Matrix.posSemidef_iff_eq_conjTranspose_mul_self.mp hA₁
+    obtain ⟨D, hD⟩ := Matrix.posSemidef_iff_eq_conjTranspose_mul_self.mp hB₁
     have h_trace_zero_iff : (RCLike.re ((A.val * B.val).trace)) = 0 ↔ (D * C.conjTranspose) = 0 := by
       -- Since $\operatorname{Tr}((DC)^* DC) = \sum_{i,j} |(DC)_{ij}|^2$, and this sum is zero if and only if each term is zero, we have $\operatorname{Tr}((DC)^* DC) = 0$ if and only if $DC = 0$.
       have h_trace_zero_iff : (RCLike.re ((D * C.conjTranspose).conjTranspose * (D * C.conjTranspose)).trace) = 0 ↔ (D * C.conjTranspose) = 0 := by
@@ -322,14 +325,17 @@ open ComplexOrder
 variable {d : Type*} [Fintype d] {𝕜 : Type*} [RCLike 𝕜]
 
 --Check that it synthesizes ok
+set_option backward.isDefEq.respectTransparency false in
 #guard_msgs(drop info) in
 #synth ContractibleSpace (HermitianMat d ℂ)
 
+set_option backward.isDefEq.respectTransparency false in
 @[fun_prop]
 theorem inner_continuous : Continuous (Inner.inner ℝ (E := HermitianMat d 𝕜)) := by
   rw [funext₂ inner_eq_re_trace]
   fun_prop
 
+set_option backward.isDefEq.respectTransparency false in
 @[fun_prop] --fun_prop can actually prove this, should I leave this on or not?
 theorem inner_bilinForm_Continuous (A : HermitianMat d 𝕜) : Continuous ⇑(HermitianMat.innerₗ A) :=
   LinearMap.continuous_of_finiteDimensional _
@@ -340,6 +346,7 @@ section innerproductspace
 
 variable {d d₂ : Type*} [Fintype d] [Fintype d₂] {𝕜 : Type*} [RCLike 𝕜]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- We define the Hermitian inner product as our "canonical" inner product, which does induce a norm.
 This disagrees slightly with Mathlib convention on the `Matrix` type, which avoids asserting one norm
 as there are several reasonable ones; for Hermitian matrices, though, this seem to be the right choice. -/
@@ -350,7 +357,7 @@ noncomputable def InnerProductCore : InnerProductSpace.Core ℝ (HermitianMat d 
       simpa using inner_comm y x
     re_inner_nonneg := inner_self_nonneg
     add_left := by simp [inner, add_mul]
-    smul_left x y r := by simp
+    smul_left x y r := by simp [HermitianMat.inner_smul_left]
     definite x h := by
       replace h : ∑ j, ∑ i, (RCLike.re (x i j) ^ 2 + RCLike.im (x i j) ^ 2) = 0 := by
         convert h
@@ -391,17 +398,23 @@ theorem norm_eq_sqrt_inner_self (A : HermitianMat d 𝕜) : ‖A‖ = √(⟪A, 
     neg_mul_eq_mul_neg]
   congr 2 <;> (rw [← A.H]; simp)
 
+set_option backward.isDefEq.respectTransparency false in
 noncomputable instance instNormedSpace : NormedSpace ℝ (HermitianMat d 𝕜) where
   norm_smul_le r x := by
-    simp [norm_eq_sqrt_inner_self, ← mul_assoc, Real.sqrt_mul',
-      inner_self_nonneg, Real.sqrt_mul_self_eq_abs]
+    simp only [norm_eq_sqrt_inner_self]
+    rw [HermitianMat.inner_smul_left, HermitianMat.inner_smul_right]
+    rw [← mul_assoc]
+    rw [Real.sqrt_mul (mul_self_nonneg r)]
+    rw [Real.sqrt_mul_self_eq_abs, Real.norm_eq_abs]
 
+set_option backward.isDefEq.respectTransparency false in
 noncomputable instance instInnerProductSpace : InnerProductSpace ℝ (HermitianMat d 𝕜) :=
    letI : Inner ℝ (HermitianMat d 𝕜) := InnerProductCore.toInner;
    letI : NormedSpace ℝ (HermitianMat d 𝕜) := instNormedSpace;
   { InnerProductCore with
     norm_sq_eq_re_inner := fun x => by
-      rw [norm_eq_sqrt_inner_self, Real.sq_sqrt (inner_self_nonneg x), RCLike.re_to_real]
+      simp only [RCLike.re_to_real]
+      rw [norm_eq_sqrt_inner_self, Real.sq_sqrt (inner_self_nonneg x)]
   }
 
 instance : CompleteSpace (HermitianMat d 𝕜) :=
@@ -416,6 +429,7 @@ noncomputable instance : NormedAddCommGroup (HermitianMat d ℂ) :=
 
 --PR'ed in #35056
 open ComplexOrder in
+@[reducible]
 def _root_.RCLike.instOrderClosed : OrderClosedTopology 𝕜 where
   isClosed_le' := by
     conv => enter [1, 1, p]; rw [RCLike.le_iff_re_im]
@@ -460,6 +474,7 @@ theorem isClosed_nonneg : IsClosed { A : HermitianMat n 𝕜 | 0 ≤ A } := by
 
 --TODO: The PosDef matrices are open *within* the HermitianMat space (not in the ambient space of matrices.)
 
+set_option backward.isDefEq.respectTransparency false in
 instance : OrderClosedTopology (HermitianMat d 𝕜) where
   isClosed_le' := by
     classical
@@ -468,6 +483,7 @@ instance : OrderClosedTopology (HermitianMat d 𝕜) where
     ext ⟨x, y⟩
     simp only [Set.mem_setOf_eq, Set.mem_preimage, ← sub_nonneg (b := x)]
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Equivalently: the matrices `X` such that `X - A` is PSD and `B - X` is PSD, form a compact set. -/
 instance : CompactIccSpace (HermitianMat d 𝕜) where
   isCompact_Icc := by
@@ -492,12 +508,11 @@ theorem unitInterval_IsCompact : IsCompact {m : HermitianMat d 𝕜 | 0 ≤ m �
 
 @[simp]
 theorem norm_one : ‖(1 : HermitianMat d 𝕜)‖ = √(Fintype.card d : ℝ) := by
-  rw [norm_eq_sqrt_real_inner (F := HermitianMat d 𝕜)]
+  rw [norm_eq_sqrt_inner_self]
   congr 1
-  simp only [inner_def, mat_one, Matrix.one_apply, Matrix.trace, Matrix.diag_apply,
-    Matrix.mul_apply, star_one, one_mul, Finset.sum_ite_eq', Finset.mem_univ, ↑reduceIte,
-    map_one, Finset.sum_const, Finset.card_univ, smul_eq_mul, mul_one]
-  simp [selfadjMap]
+  simp only [inner_eq_re_trace, mat_one, Matrix.trace, Matrix.diag_apply,
+    Matrix.one_apply, Finset.sum_ite_eq', Finset.mem_univ, ↑reduceIte,
+    Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one, RCLike.natCast_re]
 
 theorem norm_eq_trace_sq : ‖A‖ ^ 2 = (A.mat ^ 2).trace := by
   rw [norm_eq_frobenius, ← RCLike.ofReal_pow, ← Real.rpow_two, ← Real.rpow_mul (by positivity)]

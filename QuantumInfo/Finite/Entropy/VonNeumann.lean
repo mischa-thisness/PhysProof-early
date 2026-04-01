@@ -49,6 +49,8 @@ and then prove facts about them.
 -- * These measures track their classical values on `MState.ofClassical` states
 -/
 
+set_option backward.isDefEq.respectTransparency false
+
 noncomputable section
 
 variable {d d₁ d₂ d₃ : Type*}

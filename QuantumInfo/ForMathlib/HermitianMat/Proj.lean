@@ -24,6 +24,8 @@ import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Ba
    nonpositive) eigenvalues.
 -/
 
+set_option backward.isDefEq.respectTransparency false
+
 noncomputable section
 namespace HermitianMat
 

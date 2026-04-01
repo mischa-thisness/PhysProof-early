@@ -161,12 +161,23 @@ variable  [TopologicalSpace R] [SMul R α] [ContinuousSMul R α] [StarModule R �
 
 instance : ContinuousSMul R (HermitianMat n α) where
   continuous_smul := by
-    rw [continuous_induced_rng]
+    apply Continuous.subtype_mk
+    show Continuous (fun p : R × (selfAdjoint (Matrix n n α)) => (p.1 • (p.2 : Matrix n n α)))
     fun_prop
 
 --Shorcut instances:
 instance : IsTopologicalAddGroup (HermitianMat n 𝕜) := inferInstance
-instance : ContinuousSMul ℝ (HermitianMat n ℂ) := inferInstance
+instance : ContinuousSMul ℝ (HermitianMat n ℂ) where
+  continuous_smul := by
+    apply Continuous.subtype_mk
+    show Continuous (fun p : ℝ × (selfAdjoint (Matrix n n ℂ)) => (p.1 • (p.2 : Matrix n n ℂ)))
+    have : Continuous (fun p : ℝ × (selfAdjoint (Matrix n n ℂ)) => ((p.1 : ℂ) • (p.2 : Matrix n n ℂ))) := by
+      exact (Complex.continuous_ofReal.comp continuous_fst).smul
+        (continuous_subtype_val.comp continuous_snd)
+    refine this.congr (fun ⟨r, x⟩ => ?_)
+    show (r : ℂ) • (x : Matrix n n ℂ) = r • (x : Matrix n n ℂ)
+    ext i j
+    simp [Matrix.smul_apply, Complex.real_smul]
 
 --TODO: Would be good to figure out the general (not just RCLike) version of this.
 instance : T3Space (HermitianMat n 𝕜) :=
@@ -197,6 +208,7 @@ theorem mat_finset_sum (f : ι → HermitianMat n α) (s : Finset ι) :
 section module
 
 variable [Semiring R] [Module R α] [StarModule R α]
+set_option backward.isDefEq.respectTransparency false in
 instance : Module R (HermitianMat n α) :=
   inferInstanceAs (Module R (selfAdjoint (Matrix n n α)))
 
@@ -208,7 +220,7 @@ def matₗ : HermitianMat n α →L[R] Matrix n n α where
   toFun := mat
   cont := by fun_prop
   map_add' := by simp
-  map_smul' := by simp
+  map_smul' := fun _ _ => rfl
 
 end module
 end addcommgroup
@@ -331,6 +343,7 @@ theorem commute_self_inv : Commute A.mat A⁻¹.mat := by
 end commring
 section rclike
 
+set_option backward.isDefEq.respectTransparency false in
 variable [Finite n] in
 instance FiniteDimensional : FiniteDimensional ℝ (HermitianMat n 𝕜) :=
   FiniteDimensional.finiteDimensional_submodule (selfAdjoint.submodule ℝ (Matrix n n 𝕜))
@@ -405,9 +418,10 @@ variable (R : Type*) [Star R] [TrivialStar R] [CommSemiring R] [Algebra R α] [S
 /-- `HermitianMat.conj` as an `R`-linear map, where `R` is the ring of relevant reals. -/
 def conjLinear {m} (B : Matrix m n α) : HermitianMat n α →ₗ[R] HermitianMat m α where
   toAddHom := conj B
-  map_smul' _ _ := by
-    ext1
-    simp
+  map_smul' r x := by
+    apply HermitianMat.ext
+    show B * (r • x).mat * B.conjTranspose = (r • conj B x).mat
+    simp [conj_apply_mat, Matrix.smul_mul, Matrix.mul_smul]
 
 @[simp]
 theorem conjLinear_apply (B : Matrix m n α) : conjLinear R B A = conj B A  := by
@@ -429,7 +443,7 @@ instance [i : Nonempty n] : FaithfulSMul ℝ (HermitianMat n 𝕜) where
     simpa [RCLike.smul_re, -mat_apply] using congr(RCLike.re ($(h 1).val i.some i.some))
 
 /-- The continuous linear map associated with a Hermitian matrix. -/
-def lin : EuclideanSpace 𝕜 n →L[𝕜] EuclideanSpace 𝕜 n where
+noncomputable def lin : EuclideanSpace 𝕜 n →L[𝕜] EuclideanSpace 𝕜 n where
   toLinearMap := A.mat.toEuclideanLin
   cont := LinearMap.continuous_of_finiteDimensional _
 
@@ -450,7 +464,7 @@ noncomputable def eigenspace (μ : 𝕜) : Submodule 𝕜 (EuclideanSpace 𝕜 n
 
 /-- The kernel of a Hermitian matrix `A` as a submodule of Euclidean space, defined by
 `LinearMap.ker A.toMat.toEuclideanLin`. Equivalently, the zero-eigenspace. -/
-def ker : Submodule 𝕜 (EuclideanSpace 𝕜 n) :=
+noncomputable def ker : Submodule 𝕜 (EuclideanSpace 𝕜 n) :=
   LinearMap.ker A.lin.toLinearMap
 
 theorem mem_ker_iff_mulVec_zero (x : EuclideanSpace 𝕜 n) : x ∈ A.ker ↔ A.mat.mulVec x = 0 := by
@@ -475,7 +489,7 @@ theorem ker_pos_smul {c : ℝ} (hc : c ≠ 0) : (c • A).ker = A.ker := by
 
 /-- The support of a Hermitian matrix `A` as a submodule of Euclidean space, defined by
 `LinearMap.range A.toMat.toEuclideanLin`. Equivalently, the sum of all nonzero eigenspaces. -/
-def support : Submodule 𝕜 (EuclideanSpace 𝕜 n) :=
+noncomputable def support : Submodule 𝕜 (EuclideanSpace 𝕜 n) :=
   LinearMap.range A.lin.toLinearMap
 
 /-- The support of a Hermitian matrix is the sum of its nonzero eigenspaces. -/

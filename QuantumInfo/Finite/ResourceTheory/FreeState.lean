@@ -13,6 +13,8 @@ import Mathlib.Tactic
 import QuantumInfo.Finite.CPTPMap
 import QuantumInfo.Finite.Entropy
 
+set_option backward.isDefEq.respectTransparency false
+
 open scoped Topology
 
 /-- A `ResourcePretheory` is a family of Hilbert spaces closed under tensor products, with an instance of

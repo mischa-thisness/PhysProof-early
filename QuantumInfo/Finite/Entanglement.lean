@@ -39,6 +39,8 @@ TODO:
    For other properties, see Sec. IV.F of [2] above.
 -/
 
+set_option backward.isDefEq.respectTransparency false
+
 noncomputable section
 
 open ENNReal
@@ -79,9 +81,8 @@ theorem convex_roof_ne_top : ∀ ρ, convex_roof_ENNReal g ρ ≠ ∞ := fun ρ 
     simp only
     exact Fintype.equivFin d
   use (congrPEnsemble ed) <| spectral_ensemble ρ
-  rw [mix_congrPEnsemble_eq_mix ed]
-  push_neg
-  convert spectral_ensemble_mix
+  simp only [not_not, mix_congrPEnsemble_eq_mix ed]
+  exact spectral_ensemble_mix
 
 omit [Nonempty d] in
 /-- The convex roof extension `mixed_convex_roof_ENNReal` is never ∞. -/
@@ -117,16 +118,14 @@ theorem le_mixed_convex_roof (ρ : MState d) :
   unfold mixed_convex_roof
   rw [WithTop.le_untop_iff]
   apply le_iInf; intro ⟨n, hnpos⟩; apply le_iInf; intro e; apply le_iInf; intro hmix
-  rw [some_eq_coe', ENNReal.coe_le_coe]
-  exact h n hnpos e hmix
+  exact WithTop.coe_le_coe.mpr (h n hnpos e hmix)
 
 theorem le_convex_roof (ρ : MState d) :
   (∀ n > 0, ∀ e : PEnsemble d (Fin n), mix (toMEnsemble e) = ρ → c ≤ pure_average_NNReal (g ∘ KetUpToPhase.mk) e) → (c ≤ convex_roof g ρ) := fun h => by
   unfold convex_roof
   rw [WithTop.le_untop_iff]
   apply le_iInf; intro ⟨n, hnpos⟩; apply le_iInf; intro e; apply le_iInf; intro hmix
-  rw [some_eq_coe', ENNReal.coe_le_coe]
-  exact h n hnpos e hmix
+  exact WithTop.coe_le_coe.mpr (h n hnpos e hmix)
 
 theorem convex_roof_le (ρ : MState d):
 (∃ n > 0, ∃ e : PEnsemble d (Fin n), mix (toMEnsemble e) = ρ ∧ pure_average_NNReal (g ∘ KetUpToPhase.mk) e ≤ c) → (convex_roof g ρ ≤ c) := fun h => by
@@ -134,8 +133,7 @@ theorem convex_roof_le (ρ : MState d):
   unfold convex_roof
   rw [WithTop.untop_le_iff]
   apply iInf_le_of_le ⟨n, hnpos⟩; apply iInf_le_of_le e; apply iInf_le_of_le hmix
-  rw [some_eq_coe', ENNReal.coe_le_coe]
-  exact h
+  exact WithTop.coe_le_coe.mpr h
 
 omit [Nonempty d] in
 theorem mixed_convex_roof_le (ρ : MState d):
@@ -144,8 +142,7 @@ theorem mixed_convex_roof_le (ρ : MState d):
   unfold mixed_convex_roof
   rw [WithTop.untop_le_iff]
   apply iInf_le_of_le ⟨n, hnpos⟩; apply iInf_le_of_le e; apply iInf_le_of_le hmix
-  rw [some_eq_coe', ENNReal.coe_le_coe]
-  exact h
+  exact WithTop.coe_le_coe.mpr h
 
 /-- The mixed convex roof extension of `f` is smaller than or equal to its convex roof extension, since
 the former minimizes over a larger set of ensembles. -/

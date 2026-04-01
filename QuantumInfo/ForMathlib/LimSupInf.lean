@@ -178,7 +178,7 @@ lemma exists_liminf_zero_of_forall_liminf_le_with_UB (y : ℝ≥0) (f : ℝ≥0 
     rwa [Filter.liminf_congr]
     have h := hg₁.eventually (gt_mem_nhds <| half_pos hz)
     peel h with h
-    rw [min_eq_left h.le]
+    congr 1; exact min_eq_left h.le
 
 /- (∀ x, x > 0 → liminf (n ↦ f x n) ≤ y) →
   ∃ g : ℕ → ℝ, (∀ x, g x > 0) ∧ (liminf g = 0) ∧ (liminf (n ↦ f (g n) n) ≤ y) -/
@@ -375,20 +375,24 @@ lemma exists_liminf_zero_of_forall_liminf_limsup_le_with_UB (y₁ y₂ : ℝ≥0
       Filter.atTop.limsup (fun n ↦ f₂ (g n) n) ≤ y₂ := by
   -- Fix some sequences of positive real numbers $x_k$ and $N_0(k)$.
   obtain ⟨x, hx⟩ : ∃ x : ℕ → ℝ≥0, (∀ k, 0 < x k) ∧ (∀ k, x k ≤ z / 2) ∧ (∀ k, x k ≤ 1 / (k + 1)) ∧ Filter.Tendsto x Filter.atTop (𝓝 0) := by
-    use fun k => Min.min ( z / 2 ) ( 1 / ( k + 1 ) )
-    simp_all only [gt_iff_lt, one_div, lt_inf_iff, div_pos_iff_of_pos_left, Nat.ofNat_pos, inv_pos, add_pos_iff,
-      Nat.cast_pos, zero_lt_one, or_true, and_self, implies_true, inf_le_left, inf_le_right, true_and]
-    rw [ Filter.tendsto_congr' ];
-    any_goals filter_upwards [ Filter.eventually_gt_atTop ⌈ ( z / 2 ) ⁻¹⌉₊ ] with k hk; rw [ min_eq_right ];
-    · refine' tendsto_order.2 ⟨ fun x => _, fun x hx => _ ⟩
-      · aesop
-      · simp_all only [gt_iff_lt, Filter.eventually_atTop, ge_iff_le]
-        exact ⟨ ⌈x⁻¹⌉₊, fun n hn => inv_lt_of_inv_lt₀ hx <| lt_of_le_of_lt ( Nat.le_ceil _ ) <| mod_cast Nat.lt_succ_of_le hn ⟩;
-    · rw [ inv_le_comm₀ ] <;> norm_cast
-      · simp_all only [inv_div, Nat.cast_add, Nat.cast_one]
+    use fun k => min ( z / 2 ) ( 1 / ( k + 1 ) )
+    refine ⟨fun k => lt_min (half_pos hz) (by positivity), fun k => inf_le_left, fun k => inf_le_right, ?_⟩
+    have h_min_eq : ∀ᶠ (k : ℕ) in Filter.atTop, min (z / 2) (1 / ((↑k : ℝ≥0) + 1)) = 1 / ((↑k : ℝ≥0) + 1) := by
+      filter_upwards [ Filter.eventually_gt_atTop ⌈ ( z / 2 ) ⁻¹⌉₊ ] with k hk
+      refine min_eq_right ?_
+      rw [one_div, inv_le_comm₀] <;> norm_cast
+      · simp_all only [Nat.cast_add, Nat.cast_one]
         exact le_trans ( Nat.le_ceil _ ) ( mod_cast by linarith )
       · aesop
       · aesop
+    rw [ Filter.tendsto_congr' h_min_eq ]
+    refine' tendsto_order.2 ⟨ fun x => _, fun x hx => _ ⟩
+    · aesop
+    · simp_all only [gt_iff_lt, Filter.eventually_atTop, ge_iff_le]
+      refine ⟨ ⌈x⁻¹⌉₊, fun n hn => ?_ ⟩
+      rw [one_div]
+      refine inv_lt_of_inv_lt₀ hx (lt_of_le_of_lt (Nat.le_ceil _) ?_)
+      exact_mod_cast show ⌈x⁻¹⌉₊ < n + 1 from Nat.lt_add_one_iff.mpr hn
   obtain ⟨N0, hN0⟩ : ∃ N0 : ℕ → ℕ, ∀ k, ∀ n ≥ N0 k, f₂ (x k) n ≤ y₂ + (k + 1 : ℝ≥0)⁻¹ := by
     have h_limsup : ∀ k, Filter.limsup (f₂ (x k)) Filter.atTop ≤ y₂ := by
       exact fun k => hf₂ _ ( hx.1 k );

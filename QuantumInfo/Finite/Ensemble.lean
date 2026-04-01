@@ -8,6 +8,8 @@ import QuantumInfo.Finite.MState
 open MState
 open BigOperators
 
+set_option backward.isDefEq.respectTransparency false
+
 noncomputable section
 
 /-- A mixed-state ensemble is a random variable valued in `MState d`. That is,

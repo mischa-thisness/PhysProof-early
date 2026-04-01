@@ -12,6 +12,8 @@ These are proved using `inv_antitone`, so, first showing that the matrix inverse
 is operator antitone for positive definite matrices.
 -/
 
+set_option backward.isDefEq.respectTransparency false
+
 variable {d d₂ 𝕜 : Type*}
 variable [Fintype d] [DecidableEq d] [Fintype d₂] [DecidableEq d₂]
 variable [RCLike 𝕜]

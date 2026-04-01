@@ -6,6 +6,8 @@ Authors: Alex Meiburg
 import QuantumInfo.ForMathlib.HermitianMat.Rpow
 import QuantumInfo.ForMathlib.Majorization
 
+set_option backward.isDefEq.respectTransparency false
+
 variable {d d₂ 𝕜 : Type*} [Fintype d] [DecidableEq d] [Fintype d₂] [DecidableEq d₂]
 variable [RCLike 𝕜]
 variable {A B : HermitianMat d 𝕜} {x q r : ℝ}

@@ -17,6 +17,8 @@ where the P_i are the projectors onto the i-th eigenspaces of ρ = ∑ᵢ pᵢ P
 TODO: Generalize to pinching with respect to arbitrary P(O)VM.
 -/
 
+set_option backward.isDefEq.respectTransparency false
+
 noncomputable section
 open scoped Matrix RealInnerProductSpace
 
@@ -76,7 +78,7 @@ theorem pinching_sum (ρ : MState d) : ∑ k, pinching_kraus ρ k = 1 := by
     rw [Finset.sum_set_coe (f := fun i => if x = i then 1 else 0), Finset.sum_ite_eq_of_mem]
     rwa [Set.mem_toFinset]
   simp [-HermitianMat.mat_apply]
-  rw [← cfc_sum, Finset.sum_fn, cfc_congr heq, cfc_one (R := ℝ) (ha := _)]
+  rw [← cfc_sum_univ, Finset.sum_fn, cfc_congr heq, cfc_one (R := ℝ) (ha := _)]
   rw [IsSelfAdjoint, Matrix.star_eq_conjTranspose, ρ.Hermitian]
 
 def pinching_map (ρ : MState d) : CPTPMap d d ℂ :=
@@ -155,7 +157,9 @@ theorem pinching_bound (ρ σ : MState d) : ρ.M ≤ (↑(Fintype.card (spectrum
     simp [MatrixMap.of_kraus, HermitianMat.conj]
   --Rewrite ρ as its spectral decomposition
   obtain ⟨ψs, hρm⟩ := ρ.spectralDecomposition
-  simp only [hρm, map_sum, Finset.smul_sum]
+  simp only [hρm, map_sum]
+  rw [Finset.smul_sum]
+  simp_rw [Finset.smul_sum]
   rw [Finset.sum_comm (α := d)]
   gcongr with i _
   --

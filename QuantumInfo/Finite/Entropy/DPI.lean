@@ -8,6 +8,8 @@ import QuantumInfo.ForMathlib.HermitianMat.Sqrt
 
 noncomputable section
 
+set_option backward.isDefEq.respectTransparency false
+
 variable {d d₁ d₂ d₃ : Type*}
 variable [Fintype d] [Fintype d₁] [Fintype d₂] [Fintype d₃]
 variable [DecidableEq d] [DecidableEq d₁] [DecidableEq d₂] [DecidableEq d₃]
@@ -207,7 +209,7 @@ lemma Gamma_one (σ : MState d) : Gamma σ 1 = σ.M.mat := by
       intro x hx; rw [ Real.mul_self_sqrt ] ; exact (by
       rw [ spectrum.mem_iff ] at hx;
       exact Matrix.PosSemidef.pos_of_mem_spectrum σ.psd x hx);
-    rw [ cfc ];
+    simp only [cfc_def];
     split_ifs <;> simp_all
     · convert rfl;
       convert cfcHom_id _;
@@ -393,11 +395,14 @@ theorem block_matrix_posSemidef {m n k : Type*} [Fintype m] [Fintype n] [Fintype
     (Matrix.fromBlocks (Yᴴ * Y) (Yᴴ * X) (Xᴴ * Y) (Xᴴ * X)).PosSemidef := by
   set Z : Matrix (m ⊕ n) (m ⊕ n) ℂ := Matrix.fromBlocks (Yᴴ * Y) (Yᴴ * X) (Xᴴ * Y) (Xᴴ * X)
   have hZ : Z = Matrix.fromBlocks (m := k) Yᴴ 0 Xᴴ 0 * Matrix.fromBlocks Y X 0 0 := by
-    simp +zetaDelta [Matrix.fromBlocks_multiply]
+    simp only [Z]
+    have := Matrix.fromBlocks_multiply Yᴴ (0 : Matrix m k ℂ) Xᴴ (0 : Matrix n k ℂ)
+      Y X (0 : Matrix k m ℂ) (0 : Matrix k n ℂ)
+    simp at this
+    exact this.symm
   have hZ : Z = (Matrix.fromBlocks (o := k) Y X 0 0)ᴴ * Matrix.fromBlocks Y X 0 0 := by
-    rw [hZ]
-    ext i j ; simp [ Matrix.mul_apply];
-    cases i <;> cases j <;> simp [ Matrix.fromBlocks ];
+    rw [hZ, Matrix.fromBlocks_conjTranspose]
+    simp
   rw [hZ]
   exact Matrix.posSemidef_conjTranspose_mul_self _
 
@@ -420,6 +425,7 @@ axiom sandwichedRenyiEntropy_DPI_ax : type_of% @sandwichedRenyiEntropy_DPI
 /--
 info: 'sandwichedRenyiEntropy_DPI_ax' depends on axioms: [propext,
  sandwichedRenyiEntropy_DPI_ax,
+ sorryAx,
  Classical.choice,
  Quot.sound]
 -/

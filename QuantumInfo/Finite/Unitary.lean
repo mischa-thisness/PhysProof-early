@@ -13,6 +13,8 @@ This file is intended for lemmas about unitary matrices (`Matrix.unitaryGroup`) 
 This is imported by `CPTPMap` to define things like unitary channels, Kraus operators, and
 complementary channels, so this file itself does not discuss channels yet. -/
 
+set_option backward.isDefEq.respectTransparency false
+
 noncomputable section
 
 open RealInnerProductSpace

@@ -9,7 +9,7 @@ import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Data.Multiset.Functor --Can't believe I'm having to import this
 import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Mathlib.LinearAlgebra.Matrix.HermitianFunctionalCalculus
+import Mathlib.Analysis.Matrix.HermitianFunctionalCalculus
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.LinearAlgebra.Matrix.IsDiag
 
@@ -17,6 +17,7 @@ import Mathlib.Tactic.Bound
 
 import QuantumInfo.ForMathlib.Misc
 
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 open BigOperators
@@ -57,7 +58,7 @@ theorem smul_real (c : ℝ) : (c • A).IsHermitian := by
   ext
   simp only [smul_apply, smul_eq_mul, RCLike.real_smul_eq_coe_mul]
 
-def HermitianSubspace (n 𝕜 : Type*) [Fintype n] [RCLike 𝕜] : Subspace ℝ (Matrix n n 𝕜) where
+def HermitianSubspace (n 𝕜 : Type*) [Fintype n] [RCLike 𝕜] : Submodule ℝ (Matrix n n 𝕜) where
   carrier := { A : Matrix n n 𝕜 | A.IsHermitian }
   add_mem' _ _ := by simp_all only [Set.mem_setOf_eq, IsHermitian.add]
   zero_mem' := by simp only [Set.mem_setOf_eq, isHermitian_zero]
@@ -717,11 +718,14 @@ theorem PosDef.reindex_iff {d₁ d₂ 𝕜 : Type*} [Fintype d₁] [DecidableEq 
 theorem PosSemidef.rsmul {n : Type*} [Fintype n] {M : Matrix n n ℂ} (hM : M.PosSemidef) {c : ℝ} (hc : 0 ≤ c) :
     (c • M).PosSemidef := by
   rw [Matrix.posSemidef_iff_dotProduct_mulVec] at hM ⊢
-  constructor
-  · exact hM.1.smul_real c
-  · peel hM.2
-    rw [smul_mulVec, dotProduct_smul]
-    positivity
+  refine ⟨?_, fun x => ?_⟩
+  · exact IsSelfAdjoint.smul (RCLike.conj_eq_iff_im.mpr (RCLike.ofReal_im c)) hM.1
+  · have h := hM.2 x
+    have key : ∀ (v : n → ℂ), (c • M) *ᵥ v = (c : ℂ) • (M *ᵥ v) := by
+      intro v; ext i
+      simp [mulVec, dotProduct, smul_apply, mul_assoc, Finset.mul_sum]
+    rw [key, dotProduct_smul]
+    exact smul_nonneg (by exact_mod_cast hc) h
 
 theorem PosDef.Convex {n 𝕜 : Type*} [Fintype n] [RCLike 𝕜] : Convex ℝ (Matrix.PosDef (n := n) (R := 𝕜)) := by
   intro A hA B hB a b ha hb hab
@@ -1264,8 +1268,9 @@ lemma iInf_eigenvalues_le_of_posSemidef
   intro h
   replace h := (iInf_eigenvalues_le_dotProduct_mulVec hA _).trans h
   rw [dotProduct_comm, ← EuclideanSpace.inner_eq_star_dotProduct] at h
-  simp only [OrthonormalBasis.inner_eq_one, mul_one, Complex.real_le_real] at h
-  order
+  simp only [OrthonormalBasis.inner_eq_one, mul_one] at h
+  rw [Complex.real_le_real] at h
+  linarith
 
 open MatrixOrder in
 lemma iInf_eigenvalues_le (hAB : A ≤ B) (hA : A.IsHermitian) (hB : B.IsHermitian) :
@@ -1283,7 +1288,7 @@ end iInf_iSup
 section matrix_order
 
 --Shortcut instances. Having these around speeds things out considerably, in some cases?
-open MatrixOrder
+open MatrixOrder ComplexOrder
 
 variable {d : Type*} [Fintype d]
 
@@ -1434,7 +1439,7 @@ theorem IsHermitian.spectrum_subset_Iic_of_sub {d 𝕜 : Type*} [Fintype d] [Dec
     convert h
     rw [iInf, iSup, ← spectrum_real_eq_range_eigenvalues, ← spectrum_real_eq_range_eigenvalues]
     rw [← spectrum.neg_eq, csInf_neg ?_ (A.finite_real_spectrum.bddAbove), neg_neg]
-    exact IsSelfAdjoint.spectrum_nonempty hA
+    exact IsSelfAdjoint.spectrum_nonempty hA.isSelfAdjoint
   · convert hl using 1
     abel
 

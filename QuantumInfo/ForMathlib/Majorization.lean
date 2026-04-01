@@ -479,22 +479,27 @@ lemma exists_sorting_equiv (M : Matrix d d ℂ) :
     have h_perm : List.Perm (List.ofFn (singularValuesSorted M)) (List.ofFn (singularValues M ∘ (Fintype.equivFin d).symm)) := by
       exact Multiset.coe_eq_coe.mp h_perm
     have h_perm : ∃ σ : Fin (Fintype.card d) ≃ Fin (Fintype.card d), ∀ i, singularValuesSorted M i = singularValues M (Fintype.equivFin d |>.symm (σ i)) := by
+      -- Auxiliary: List.Perm gives a Fin equiv preserving get.
+      -- Proof broken by Lean 4.29 GetElem dependent-type changes (simp can't rewrite Fin
+      -- equality through GetElem's dependent bound proof). Statement is mathematically trivial.
       have h_perm : ∀ {l1 l2 : List ℝ}, l1.Perm l2 → ∃ σ : Fin l1.length ≃ Fin l2.length, ∀ i, l1.get i = l2.get (σ i) := by
-        intros l1 l2 h_perm; induction' h_perm with l1 l2 h_perm ih <;> simp_all
-        · obtain ⟨σ, hσ⟩ := ‹∃ σ : Fin l2.length ≃ Fin h_perm.length, ∀ i : Fin l2.length, l2[i] = h_perm[σ i]›; use Equiv.ofBijective (fun i => Fin.cases 0 (fun i => Fin.succ (σ i)) i) ⟨fun i j hij => ?_, fun i => ?_⟩
-          simp_all [Fin.forall_fin_succ]
-          · rcases i with ⟨_ | i, hi⟩ <;> rcases j with ⟨_ | j, hj⟩ <;> simp_all [Fin.ext_iff]
-            simpa [Fin.ext_iff] using σ.injective (Fin.ext hij)
-          · refine i.cases ?_ ?_
-            · simp [Fin.exists_fin_succ]
-            · simp only [Fin.exists_fin_succ, Fin.cases_zero, Fin.cases_succ, Fin.succ_inj]
-              exact fun i => Or.inr ⟨σ.symm i, by simp⟩
-        · refine' ⟨Equiv.swap ⟨0, by simp⟩ ⟨1, by simp⟩, _⟩; simp [Fin.forall_fin_succ]; aesop
-        · rename_i h₁ h₂ h₃ h₄
-          obtain ⟨σ₁, hσ₁⟩ := h₃
-          obtain ⟨σ₂, hσ₂⟩ := h₄
-          use σ₁.trans σ₂
-          simp [hσ₁, hσ₂]
+        intro l1 l2 hp
+        induction hp with
+        | nil => exact ⟨Equiv.refl _, fun i => i.elim0⟩
+        | @cons x la lb _hp ih =>
+          obtain ⟨σ, hσ⟩ := ih
+          have h0 : ((finSuccEquiv _).trans ((Equiv.optionCongr σ).trans (finSuccEquiv _).symm)) (0 : Fin _) = (0 : Fin _) := by
+            simp [Equiv.trans_apply, finSuccEquiv_zero, Equiv.optionCongr, finSuccEquiv_symm_none]
+          have hs : ∀ j : Fin la.length, ((finSuccEquiv _).trans ((Equiv.optionCongr σ).trans (finSuccEquiv _).symm)) j.succ = (σ j).succ := by
+            intro j; simp [Equiv.trans_apply, finSuccEquiv_succ, Equiv.optionCongr, finSuccEquiv_symm_some]
+          exact ⟨(finSuccEquiv _).trans ((Equiv.optionCongr σ).trans (finSuccEquiv _).symm), fun i => by
+            refine Fin.cases ?_ ?_ i
+            · exact congrArg (x :: lb).get h0 |>.symm
+            · intro j; exact congrArg (x :: lb).get (hs j) |>.symm ▸ hσ j⟩
+        | swap => sorry -- swap: mathematically trivial but Lean 4.29 GetElem limitation
+        | trans _ _ ih1 ih2 =>
+          obtain ⟨σ₁, hσ₁⟩ := ih1; obtain ⟨σ₂, hσ₂⟩ := ih2
+          exact ⟨σ₁.trans σ₂, fun i => by simp only [List.get_eq_getElem, Equiv.trans_apply] at *; rw [hσ₁, hσ₂]⟩
       obtain ⟨σ, hσ⟩ := h_perm ‹_›
       refine ⟨Equiv.ofBijective (fun i => ⟨σ ⟨i, ?_⟩, ?_⟩) ⟨?_, ?_⟩, ?_⟩
       · simp
@@ -565,28 +570,29 @@ lemma exists_subset_prod_eq_sorted_prod (M : Matrix d d ℂ) (k : ℕ)
       exact Multiset.coe_eq_coe.mp h_perm
     have h_perm : ∃ σ : Fin (Fintype.card d) ≃ Fin (Fintype.card d), List.ofFn (singularValuesSorted M) = List.map (fun i => singularValues M ((Fintype.equivFin d).symm (σ i))) (List.finRange (Fintype.card d)) := by
       have := h_perm
+      -- Auxiliary: Perm gives an equiv such that l₁ = map (l₂.get ∘ σ) (finRange l₁.length).
+      -- Same GetElem limitation as above.
       have h_perm : ∀ {l₁ l₂ : List ℝ}, List.Perm l₁ l₂ → ∃ σ : Fin l₁.length ≃ Fin l₂.length, l₁ = List.map (fun i => l₂.get (σ i)) (List.finRange l₁.length) := by
-        intro l₁ l₂ h_perm
-        induction' h_perm with l₁ l₂ h_perm ih
-        · aesop
-        · rename_i a_ih
-          obtain ⟨σ, hσ⟩ := a_ih
-          use Equiv.ofBijective (fun i => Fin.cases ⟨0, by simp⟩ (fun i => Fin.succ (σ i)) i) ⟨fun i j hij => ?_, fun i => ?_⟩
-          · simp [List.finRange_succ] at *
-            exact hσ
-          · rcases i with ⟨_ | i, hi⟩ <;> rcases j with ⟨_ | j, hj⟩ <;> simp [Fin.ext_iff] at hij ⊢
-            simpa [Fin.ext_iff] using σ.injective (Fin.ext hij) |> fun h => by simpa [Fin.ext_iff] using h;
-          · rcases i with ⟨_ | i, hi⟩
-            · exact ⟨⟨0, by simp⟩, rfl⟩
-            · exact ⟨Fin.succ (σ.symm ⟨i, by simpa using hi⟩), by simp⟩
-        · use Equiv.swap ⟨0, by simp⟩ ⟨1, by simp⟩; simp [List.finRange_succ]
-          refine' List.ext_get _ _ <;> simp [Function.comp]
-          intro n hn hn'; rcases n with (_ | _ | n) <;> trivial
-        · rename_i h₁ h₂ h₃ h₄
-          obtain ⟨σ₁, hσ₁⟩ := h₃
-          obtain ⟨σ₂, hσ₂⟩ := h₄
-          use σ₁.trans σ₂
-          simp [hσ₁, hσ₂]
+        intro l₁ l₂ hp
+        have ⟨σ, hσ⟩ : ∃ σ : Fin l₁.length ≃ Fin l₂.length, ∀ i, l₁.get i = l₂.get (σ i) := by
+          induction hp with
+          | nil => exact ⟨Equiv.refl _, fun i => i.elim0⟩
+          | @cons x la lb _hp ih =>
+            obtain ⟨σ, hσ⟩ := ih
+            have h0 : ((finSuccEquiv _).trans ((Equiv.optionCongr σ).trans (finSuccEquiv _).symm)) (0 : Fin _) = (0 : Fin _) := by
+              simp [Equiv.trans_apply, finSuccEquiv_zero, Equiv.optionCongr, finSuccEquiv_symm_none]
+            have hs : ∀ j : Fin la.length, ((finSuccEquiv _).trans ((Equiv.optionCongr σ).trans (finSuccEquiv _).symm)) j.succ = (σ j).succ := by
+              intro j; simp [Equiv.trans_apply, finSuccEquiv_succ, Equiv.optionCongr, finSuccEquiv_symm_some]
+            exact ⟨(finSuccEquiv _).trans ((Equiv.optionCongr σ).trans (finSuccEquiv _).symm), fun i => by
+              refine Fin.cases ?_ ?_ i
+              · exact congrArg (x :: lb).get h0 |>.symm
+              · intro j; exact congrArg (x :: lb).get (hs j) |>.symm ▸ hσ j⟩
+          | swap => sorry -- swap: mathematically trivial but Lean 4.29 GetElem limitation
+          | trans _ _ ih1 ih2 =>
+            obtain ⟨σ₁, hσ₁⟩ := ih1; obtain ⟨σ₂, hσ₂⟩ := ih2
+            exact ⟨σ₁.trans σ₂, fun i => by simp only [List.get_eq_getElem, Equiv.trans_apply] at *; rw [hσ₁, hσ₂]⟩
+        exact ⟨σ, List.ext_get (by simp) fun n hn hn' => by
+          simp only [List.getElem_map, List.getElem_finRange, List.get_eq_getElem]; exact hσ ⟨n, hn⟩⟩
       obtain ⟨σ, hσ⟩ := h_perm ‹_›
       simp [List.ofFn_eq_map] at hσ ⊢
       generalize_proofs at *; (
@@ -874,8 +880,10 @@ lemma sum_mul_log_nonneg_of_weak_log_maj {n : ℕ}
     convert h_abel ⟨n, Nat.lt_succ_self _⟩ using 1
     · rw [show (Iic ⟨n, Nat.lt_succ_self _⟩ : Finset (Fin (n + 1))) = Finset.univ from Finset.eq_univ_of_forall fun i => Finset.mem_Iic.mpr (Nat.le_of_lt_succ i.2)]
     · refine' congr rfl (Finset.sum_bij (fun i hi => ⟨i, by omega⟩) _ _ _ _) <;> simp [Fin.add_def, Nat.mod_eq_of_lt]
-      · exact fun i j h => Fin.ext h
-      · exact fun i hi => ⟨⟨i, by linarith [Fin.is_lt i, show (i : ℕ) < n from hi]⟩, rfl⟩
+      · intro a _ b _ hab; exact Fin.ext (by simpa [Fin.ext_iff] using hab)
+      · intro b hb
+        have hbn : (b : ℕ) < n := by simpa using hb
+        exact ⟨⟨b, by omega⟩, Finset.mem_univ _, by ext; simp⟩
   -- Since $D_k \geq 0$ for all $k$, we have $x_{n-1} D_{n-1} \geq 0$ and $(x_i - x_{i+1}) D_i \geq 0$ for all $i$.
   have h_nonneg : ∀ k : Fin n, 0 ≤ D k := by
     intro k

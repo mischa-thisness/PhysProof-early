@@ -16,6 +16,8 @@ The bundled versions are `HPMap`, `UnitalMap`, `TPMap`, `PMap`, and `CPMap` resp
 in Bundled.lean.
 -/
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace MatrixMap
 
 variable {A B C D : Type*} [Fintype A] [Fintype B] [Fintype C] [Fintype D]

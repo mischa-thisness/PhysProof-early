@@ -11,6 +11,8 @@ Quantities of quantum _relative entropy_, namely the (standard) quantum relative
 entropy, and generalizations such as sandwiched Rényi relative entropy.
 -/
 
+set_option backward.isDefEq.respectTransparency false
+
 noncomputable section
 
 variable {d d₁ d₂ d₃ m n : Type*}
@@ -304,7 +306,7 @@ theorem isometry_mul_conjTranspose_le_one {m n : Type*} [Fintype m] [Fintype n]
     simp_all [ Matrix.conjTranspose_sub, Matrix.conjTranspose_one, Matrix.conjTranspose_mul ];
   have h_pos : Matrix.PosSemidef (1 - V * Vᴴ) := by
     rw [ h_pos ] at *; apply Matrix.posSemidef_conjTranspose_mul_self;
-  grind
+  exact sub_nonneg.mp h_pos.nonneg
 
 /-
 If `A†A = I` and `B†B = I` (both isometries into the same space), then `||(A†B)|| ≤ 1`,

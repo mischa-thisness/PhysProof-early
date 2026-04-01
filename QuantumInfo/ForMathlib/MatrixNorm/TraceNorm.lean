@@ -9,6 +9,8 @@ import QuantumInfo.ForMathlib.Isometry
 open BigOperators
 open Classical
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace Matrix
 noncomputable section traceNorm
 

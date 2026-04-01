@@ -22,8 +22,14 @@ instance : PartialOrder (HermitianMat n 𝕜) :=
   inferInstanceAs (PartialOrder (selfAdjoint _))
 
 open MatrixOrder in
-instance : IsOrderedAddMonoid (HermitianMat n 𝕜) :=
-  inferInstanceAs (IsOrderedAddMonoid (selfAdjoint _))
+instance : IsOrderedAddMonoid (HermitianMat n 𝕜) where
+  add_le_add_left a b h c := by
+    show (↑(a + c) : Matrix n n 𝕜) ≤ ↑(b + c)
+    rw [Matrix.le_iff]
+    have : (↑(b + c) : Matrix n n 𝕜) - ↑(a + c) = b.mat - a.mat := by
+      simp [add_sub_add_right_eq_sub]
+    rw [this]
+    exact (Matrix.le_iff.mp h : _)
 
 omit [Fintype n] in
 theorem le_iff : A ≤ B ↔ (B - A).mat.PosSemidef := by
@@ -46,23 +52,38 @@ omit [Fintype n] in
 theorem lt_iff_posdef : A < B ↔ (B - A).mat.PosSemidef ∧ A ≠ B :=
   lt_iff_le_and_ne
 
+set_option backward.isDefEq.respectTransparency false in
 instance : IsStrictOrderedModule ℝ (HermitianMat n 𝕜) where
   smul_lt_smul_of_pos_left a ha b b₂ hb := by
     rw [HermitianMat.lt_iff_posdef] at hb ⊢
-    simp only [← smul_sub, ne_eq, smul_right_inj ha.ne']
-    exact ⟨hb.left.smul ha.le, hb.right⟩
+    refine ⟨?_, ?_⟩
+    · have : (a • b₂ - a • b).mat = a • (b₂ - b).mat := by
+        show a • b₂.mat - a • b.mat = a • (b₂.mat - b.mat)
+        rw [smul_sub]
+      rw [this]
+      exact hb.left.smul ha.le
+    · intro h
+      exact hb.right (smul_right_injective _ ha.ne' h)
   smul_lt_smul_of_pos_right a ha b b2 hb := by
     rw [HermitianMat.lt_iff_posdef] at ha ⊢
     rw [sub_zero] at ha
     rw [← sub_pos] at hb
-    convert And.intro (ha.left.smul hb.le) ha.right using 1
-    · simp [← sub_smul]
-    simp only [ne_eq, not_iff_not]
-    constructor
+    refine ⟨?_, ?_⟩
+    · have : (b2 • a - b • a).mat = (b2 - b) • a.mat := by
+        show b2 • a.mat - b • a.mat = (b2 - b) • a.mat
+        rw [sub_smul]
+      rw [this]
+      exact ha.left.smul hb.le
     · intro h
-      rw [eq_comm, ← sub_eq_zero, ← sub_smul] at h
-      simpa [eq_comm, hb.ne'] using h
-    · rintro rfl; simp
+      apply ha.right.symm
+      have h1 : b2 • a - b • a = 0 := sub_eq_zero.mpr h.symm
+      have h2 : (b2 - b) • a = 0 := by
+        ext1
+        show (b2 - b) • a.mat = (0 : HermitianMat n 𝕜).mat
+        have : b2 • a.mat - b • a.mat = (0 : HermitianMat n 𝕜).mat :=
+          congrArg HermitianMat.mat h1
+        rwa [← sub_smul] at this
+      exact (smul_eq_zero.mp h2).resolve_left hb.ne'
 
 theorem posSemidef_iff_spectrum_Ici [DecidableEq n] (A : HermitianMat n 𝕜) :
     0 ≤ A ↔ spectrum ℝ A.mat ⊆ Set.Ici 0 := by
@@ -98,10 +119,15 @@ def evalHermitianMatTrace : PositivityExt where eval {_u _α} _zα _pα e := do
     pure (.nonnegative (← mkAppM ``HermitianMat.trace_nonneg #[pfA]))
 
 --Without these shortcut instances, `gcongr` fails to close certain goals...? Why? TODO
-instance : PosSMulMono ℝ (HermitianMat n 𝕜) := inferInstance
-instance : SMulPosMono ℝ (HermitianMat n 𝕜) := inferInstance
+set_option backward.isDefEq.respectTransparency false in
+instance : PosSMulMono ℝ (HermitianMat n 𝕜) :=
+  PosSMulStrictMono.toPosSMulMono
+set_option backward.isDefEq.respectTransparency false in
+instance : SMulPosMono ℝ (HermitianMat n 𝕜) :=
+  SMulPosStrictMono.toSMulPosMono
 
 --Without explicitly giving this instance, Lean times out trying to find it sometimes.
+set_option backward.isDefEq.respectTransparency false in
 instance : PosSMulReflectLE ℝ (HermitianMat n 𝕜) :=
   PosSMulMono.toPosSMulReflectLE
 
@@ -332,11 +358,13 @@ example (hA : A.mat.PosSemidef) : 0 ≤ A := by
 example [Nonempty n] (hA : A.mat.PosDef) : 0 < A := by
   positivity
 
+set_option backward.isDefEq.respectTransparency false in
 example [DecidableEq n] [DecidableEq m] [Nonempty n] [Nonempty m]
   (A B : HermitianMat n ℂ) (hA : 0 ≤ A) (hB : 0 ≤ B) (M : Matrix m n ℂ) :
     0 < (2 : HermitianMat (n × m) ℂ) + (3 • A) ⊗ₖ (Real.pi • B).conj M := by
   positivity
 
+set_option backward.isDefEq.respectTransparency false in
 example (A B : HermitianMat n ℂ) (hA : 0 < A) (hB : 0 < B) :
     0 < ((37 • A) ⊗ₖ ((38 : ℝ) • B)).trace := by
   positivity

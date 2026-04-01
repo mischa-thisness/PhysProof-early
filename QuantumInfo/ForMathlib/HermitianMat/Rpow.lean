@@ -18,6 +18,8 @@ variable {A B : HermitianMat d 𝕜} {x q r : ℝ}
 
 -/
 
+set_option backward.isDefEq.respectTransparency false
+
 noncomputable section
 namespace HermitianMat
 

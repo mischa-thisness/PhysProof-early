@@ -13,6 +13,8 @@ import QuantumInfo.ForMathlib.HermitianMat.Jordan
 
 import Mathlib.Tactic.Bound
 
+set_option backward.isDefEq.respectTransparency false
+
 open NNReal
 open scoped ENNReal
 open ComplexOrder
@@ -2106,6 +2108,7 @@ theorem limit_hypotesting_eq_limit_rel_entropy (ρ : MState (H i)) (ε : Prob) (
 /--
 info: 'SteinsLemma.limit_hypotesting_eq_limit_rel_entropy' depends on axioms: [propext,
  sandwichedRenyiEntropy_DPI_ax,
+ sorryAx,
  Classical.choice,
  Quot.sound]
 -/

@@ -15,6 +15,7 @@ Hermitian matrices have a Jordan algebra structure given by
 `HermMul`. When `A` and `B` commute, this reduces to standard matrix multiplication.
 -/
 
+set_option backward.isDefEq.respectTransparency false
 noncomputable section
 
 section starRing
