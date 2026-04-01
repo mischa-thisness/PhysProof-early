@@ -144,17 +144,8 @@ if [ "$PAYLOAD_SIZE" -gt 5242880 ]; then
     exit 1
 fi
 
-# Resolve DNS via Cloudflare to avoid local DNS overrides
-DASH_HOST=$(echo "$DASH_URL" | sed 's|https://||;s|/.*||')
-DASH_IP=$(dig +short "$DASH_HOST" @1.1.1.1 2>/dev/null | head -1)
-RESOLVE_OPT=""
-if [ -n "$DASH_IP" ]; then
-    RESOLVE_OPT="--resolve ${DASH_HOST}:443:${DASH_IP}"
-fi
-export _RESOLVE_OPT="$RESOLVE_OPT"
-
 # Push to worker
-RESPONSE=$(curl -s -w "\n%{http_code}" $RESOLVE_OPT -X POST "${DASH_URL}/api/sync" \
+RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "${DASH_URL}/api/sync" \
     -H "Content-Type: application/json" \
     -H "X-Sync-Key: ${SYNC_KEY}" \
     -d "@${PAYLOAD_FILE}" 2>/dev/null || echo -e "\n000")
@@ -256,7 +247,6 @@ entries.sort(key=lambda e: e['session_id'])
 import tempfile, math
 CHUNK_SIZE = 15  # ~15 sessions per chunk keeps well under 2MB
 chunks = [entries[i:i+CHUNK_SIZE] for i in range(0, len(entries), CHUNK_SIZE)]
-resolve_opt = os.environ.get('_RESOLVE_OPT', '')
 total_pushed = 0
 total_failed = 0
 
@@ -268,8 +258,6 @@ for ci, chunk in enumerate(chunks):
     payload_file.close()
 
     cmd = ['curl', '-s', '-w', '\n%{http_code}']
-    if resolve_opt:
-        cmd += resolve_opt.split()
     cmd += ['-X', 'POST',
            dash_url + '/api/session',
            '-H', 'Content-Type: application/json',

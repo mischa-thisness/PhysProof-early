@@ -48,7 +48,7 @@ MESSAGE="${3:-}"
 # Truncate fields to reasonable lengths (sysmetrics payloads are structured JSON, don't truncate)
 MAX_TARGET=120
 TARGET="${TARGET:0:$MAX_TARGET}"
-if [ "$EVENT_TYPE" != "sysmetrics" ]; then
+if [ "$EVENT_TYPE" != "sysmetrics" ] && [ "$EVENT_TYPE" != "vitals" ]; then
     MAX_MESSAGE=500
     MESSAGE="${MESSAGE:0:$MAX_MESSAGE}"
 fi
@@ -97,23 +97,31 @@ if [ -z "$PAYLOAD" ]; then
 fi
 rm -f "$EMIT_ERR"
 
-# Resolve DNS via Cloudflare to avoid local DNS overrides
-DASH_HOST=$(echo "$DASH_URL" | sed 's|https://||;s|/.*||')
-DASH_IP=$(dig +short "$DASH_HOST" @1.1.1.1 2>/dev/null | head -1)
-RESOLVE_OPT=""
-if [ -n "$DASH_IP" ]; then
-    RESOLVE_OPT="--resolve ${DASH_HOST}:443:${DASH_IP}"
-fi
-
 # Push to dashboard (fire-and-forget, never block Claude Code)
-# Push to dashboard (fire-and-forget, never block Claude Code)
-curl -s $RESOLVE_OPT -X POST "${DASH_URL}/api/event" \
+curl -s -X POST "${DASH_URL}/api/event" \
     -H "Content-Type: application/json" \
     -H "X-Sync-Key: ${SYNC_KEY}" \
     -d "$PAYLOAD" \
-    --max-time 3 \
+    --max-time 5 \
     > /dev/null 2>&1
 
 # Also append to local activity log
 mkdir -p JOURNAL
 echo "[$(date '+%H:%M:%S')] $EVENT_TYPE | $TARGET | $MESSAGE" >> JOURNAL/activity.log
+
+# Piggyback usage stats refresh (cooldown: 60s, background, never block)
+# Skip if this IS a gauge event (context/limits/sysmetrics) to avoid loops
+if [ "$EVENT_TYPE" != "context" ] && [ "$EVENT_TYPE" != "limits" ] && [ "$EVENT_TYPE" != "sysmetrics" ] && [ "$EVENT_TYPE" != "vitals" ]; then
+    STATS_COOLDOWN_FILE="/tmp/.physproof-stats-cooldown"
+    STATS_COOLDOWN=60  # seconds
+    NOW=$(date +%s)
+    LAST_EMIT=0
+    if [ -f "$STATS_COOLDOWN_FILE" ]; then
+        LAST_EMIT=$(cat "$STATS_COOLDOWN_FILE" 2>/dev/null || echo 0)
+    fi
+    if [ $(( NOW - LAST_EMIT )) -ge $STATS_COOLDOWN ]; then
+        echo "$NOW" > "$STATS_COOLDOWN_FILE"
+        DIR="$(cd "$(dirname "$0")" && pwd)"
+        "$DIR/emit-stats.sh" > /dev/null 2>&1 &
+    fi
+fi

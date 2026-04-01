@@ -305,22 +305,10 @@ def push_to_dashboard(metrics):
         print("No dashboard credentials found", file=sys.stderr)
         return False
 
-    host = dash_url.replace("https://", "").split("/")[0]
-    resolve_opt = []
-    try:
-        ip = subprocess.check_output(
-            ["dig", "+short", host, "@1.1.1.1"],
-            timeout=3, text=True, stderr=subprocess.DEVNULL
-        ).strip().split("\n")[0]
-        if ip:
-            resolve_opt = ["--resolve", f"{host}:443:{ip}"]
-    except Exception:
-        pass
-
     data = json.dumps(metrics, separators=(",", ":"))
     try:
         r = subprocess.run(
-            ["curl", "-s"] + resolve_opt + [
+            ["curl", "-s"] + [
                 "-X", "POST", f"{dash_url}/api/universe-metrics",
                 "-H", "Content-Type: application/json",
                 "-H", f"X-Sync-Key: {sync_key}",

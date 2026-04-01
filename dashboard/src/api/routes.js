@@ -22,8 +22,9 @@ export async function handleApiRequest(request, env, path, url) {
           env.PHYSPROOF.get("usage-limits", "json"),
           wantSysmetrics ? env.PHYSPROOF.get("sysmetrics", "json") : Promise.resolve(null),
           env.PHYSPROOF.get("universe-metrics", "json"),
+          env.PHYSPROOF.get("session-vitals", "json"),
         ];
-        const [state, sessions, history, events, lastSync, lastActivity, contextUsage, usageLimits, sysmetrics, universeMetrics] = await Promise.all(fetches);
+        const [state, sessions, history, events, lastSync, lastActivity, contextUsage, usageLimits, sysmetrics, universeMetrics, sessionVitals] = await Promise.all(fetches);
         const safeSessions = sessions || [];
         const safeHistory = history || [];
         const safeEvents = events || [];
@@ -40,6 +41,7 @@ export async function handleApiRequest(request, env, path, url) {
           usageLimits: usageLimits || null,
           sysmetrics: sysmetrics || null,
           universeMetrics: universeMetrics || null,
+          sessionVitals: sessionVitals || null,
         }, { headers: apiHeaders });
       }
 
@@ -77,7 +79,7 @@ export async function handleApiRequest(request, env, path, url) {
           event.message = event.message.slice(13).trimStart();
         }
         // Truncate fields to prevent oversized events (skip sysmetrics — it needs full JSON payload)
-        if (event.type !== "sysmetrics" && event.message && event.message.length > 500) event.message = event.message.slice(0, 500) + "...";
+        if (event.type !== "sysmetrics" && event.type !== "vitals" && event.message && event.message.length > 500) event.message = event.message.slice(0, 500) + "...";
         if (event.target && event.target.length > 120) event.target = event.target.slice(0, 120) + "...";
         // Gauge events: update KV directly, skip event list (shown as widgets instead)
         if (event.type === "context" && event.message) {
@@ -128,6 +130,16 @@ export async function handleApiRequest(request, env, path, url) {
             ring.push(sample);
             // Keep last 60 samples
             await env.PHYSPROOF.put("sysmetrics", JSON.stringify(ring.slice(-60)));
+          } catch (e) { /* ignore parse errors */ }
+          return Response.json({ ok: true }, { headers: apiHeaders });
+        }
+        // Vitals: store latest session vitals snapshot
+        if (event.type === "vitals" && event.message) {
+          await env.PHYSPROOF.put("last-activity", event.received_at);
+          try {
+            const vitals = typeof event.message === "string" ? JSON.parse(event.message) : event.message;
+            vitals.received_at = event.received_at;
+            await env.PHYSPROOF.put("session-vitals", JSON.stringify(vitals));
           } catch (e) { /* ignore parse errors */ }
           return Response.json({ ok: true }, { headers: apiHeaders });
         }

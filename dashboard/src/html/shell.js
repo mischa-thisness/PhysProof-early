@@ -4376,6 +4376,34 @@ function renderInlineLimitPlaceholder(label) {
     + '</span>';
 }
 
+function renderJournalHeaderVitals() {
+  var v = appData && appData.sessionVitals;
+  if (!v) return '';
+  var ageMs = v.received_at ? Date.now() - new Date(v.received_at).getTime() : 999999;
+  if (ageMs > 1800000) return ''; // hide if >30min stale
+  var html = '';
+  // Proofs
+  var proofColor = v.session_proofs > 0 ? 'var(--green)' : 'var(--text3)';
+  html += '<span style="color:' + proofColor + ';font-weight:600">' + (v.session_proofs || 0) + ' proved</span>';
+  html += '<div class="feed-header-sep">|</div>';
+  // Velocity
+  var vel = v.proof_velocity_h || 0;
+  html += '<span style="color:var(--text3)">' + vel.toFixed(1) + '/hr</span>';
+  html += '<div class="feed-header-sep">|</div>';
+  // Build
+  var buildColor = v.build_status === 'clean' ? 'var(--green)' : 'var(--red)';
+  html += '<span style="color:' + buildColor + '">' + (v.build_status || '?') + '</span>';
+  // Agents
+  if (v.active_agents > 0) {
+    html += '<div class="feed-header-sep">|</div>';
+    html += '<span style="color:var(--blue)">' + v.active_agents + '/' + v.total_agents + ' agents</span>';
+  }
+  // Sorrys
+  html += '<div class="feed-header-sep">|</div>';
+  html += '<span style="color:var(--text3)">' + (v.sorrys_open || 0) + ' open</span>';
+  return html;
+}
+
 function renderJournalHeaderLimits() {
   var lim = appData && appData.usageLimits;
   var hasData = lim && (lim.h5 || lim.d7);
@@ -4781,6 +4809,128 @@ function renderSysmetricsWidget() {
   return html;
 }
 
+function renderSessionVitals() {
+  var v = appData && appData.sessionVitals;
+  if (!v) return '';
+  var ageMs = v.received_at ? Date.now() - new Date(v.received_at).getTime() : 999999;
+  var stale = ageMs > 300000;
+  if (stale && ageMs > 1800000) return ''; // hide after 30 min
+  var staleClass = stale ? ' gauge-stale' : '';
+
+  var V = '#5ba37a'; // green family for vitals
+  var A = '#c4a35a'; // amber for alerts
+  var P = '#a08be4'; // purple to match sysmetrics
+
+  function sev(val, warn, crit, base) {
+    if (val >= crit) return 'var(--red)';
+    if (val >= warn) return 'var(--amber)';
+    return base;
+  }
+
+  var html = '<div class="session-vitals-widget' + staleClass + '" style="padding:6px 16px;border-bottom:1px solid var(--border);background:var(--bg1);font-size:9px">';
+
+  // ── ROW 1: Proofs & Velocity ───────────────────────────
+  html += '<div class="sysmetrics-row">';
+
+  // Session proofs
+  var proofColor = v.session_proofs > 0 ? V : 'var(--text3)';
+  html += '<div class="sysmetrics-cell">'
+    + '<span class="sysmetrics-label" style="color:' + V + '">SESSION</span>'
+    + '<span class="sysmetrics-val" style="color:' + proofColor + ';font-size:11px;font-weight:700">' + (v.session_proofs || 0) + ' proved</span>'
+    + '</div>';
+
+  // Proof velocity
+  var vel = v.proof_velocity_h || 0;
+  var velColor = vel > 3 ? V : vel > 0 ? A : 'var(--text3)';
+  html += '<div class="sysmetrics-cell">'
+    + '<span class="sysmetrics-label" style="color:' + V + '">VELOCITY</span>'
+    + '<span class="sysmetrics-val" style="color:' + velColor + '">' + vel.toFixed(1) + '/hr</span>'
+    + '</div>';
+
+  // Tokens per proof
+  if (v.session_proofs > 0 && v.tokens_per_proof > 0) {
+    var tpp = v.tokens_per_proof;
+    var tppStr = tpp >= 1000 ? Math.round(tpp / 1000) + 'K' : tpp;
+    var tppColor = sev(tpp, 100000, 200000, P);
+    html += '<div class="sysmetrics-cell">'
+      + '<span class="sysmetrics-label" style="color:' + P + '">TOK/PROOF</span>'
+      + '<span class="sysmetrics-val" style="color:' + tppColor + '">' + tppStr + '</span>'
+      + '</div>';
+  }
+
+  // Build status
+  var buildColor = v.build_status === 'clean' ? V : 'var(--red)';
+  var buildAge = v.build_age_s || 0;
+  var buildAgeStr = buildAge < 60 ? buildAge + 's' : buildAge < 3600 ? Math.round(buildAge / 60) + 'm' : Math.round(buildAge / 3600) + 'h';
+  html += '<div class="sysmetrics-cell">'
+    + '<span class="sysmetrics-label" style="color:' + V + '">BUILD</span>'
+    + '<span class="sysmetrics-val" style="color:' + buildColor + '">' + (v.build_status || '?') + ' <span style="opacity:0.5">' + buildAgeStr + ' ago</span></span>'
+    + '</div>';
+
+  // Session elapsed
+  var elapsed = v.session_elapsed_min || 0;
+  var elapsedStr = elapsed < 60 ? elapsed + 'm' : Math.floor(elapsed / 60) + 'h ' + (elapsed % 60) + 'm';
+  html += '<span class="sysm-right">'
+    + '<span style="color:var(--text3)">' + elapsedStr + ' elapsed</span>'
+    + '</span>';
+
+  html += '</div>';
+
+  // ── ROW 2: Agents & Context ────────────────────────────
+  html += '<div class="sysmetrics-row">';
+
+  // Active agents
+  var agentColor = (v.active_agents || 0) > 0 ? P : 'var(--text3)';
+  html += '<div class="sysmetrics-cell">'
+    + '<span class="sysmetrics-label" style="color:' + P + '">AGENTS</span>'
+    + '<span class="sysmetrics-val" style="color:' + agentColor + '">' + (v.active_agents || 0) + '/' + (v.total_agents || 0) + ' active</span>'
+    + '</div>';
+
+  // Max agent context
+  if (v.max_agent_ctx_pct > 0) {
+    var maxCtxColor = sev(v.max_agent_ctx_pct, 60, 85, P);
+    html += '<div class="sysmetrics-cell">'
+      + '<span class="sysmetrics-label" style="color:' + P + '">HOTTEST</span>'
+      + '<div class="sysmetrics-bar" style="max-width:60px"><div class="context-meter-fill" style="width:' + v.max_agent_ctx_pct + '%;background:' + maxCtxColor + '"></div></div>'
+      + '<span class="sysmetrics-val" style="color:' + maxCtxColor + '">' + v.max_agent_ctx_pct + '% <span style="opacity:0.5">' + esc(v.max_agent_name || '') + '</span></span>'
+      + '</div>';
+  }
+
+  // Compressions
+  if (v.compressions > 0) {
+    html += '<div class="sysmetrics-cell">'
+      + '<span class="sysmetrics-label" style="color:' + A + '">COMPRESS</span>'
+      + '<span class="sysmetrics-val" style="color:' + A + '">' + v.compressions + '</span>'
+      + '</div>';
+  }
+
+  // Contagion
+  if (v.contagion_count > 0) {
+    var contColor = sev(v.contagion_count, 3, 10, A);
+    html += '<div class="sysmetrics-cell">'
+      + '<span class="sysmetrics-label" style="color:' + A + '">CONTAGION</span>'
+      + '<span class="sysmetrics-val" style="color:' + contColor + '">' + v.contagion_count + ' chains</span>'
+      + '</div>';
+  }
+
+  // Sorry counts + trajectory sparkline
+  var open = v.sorrys_open || 0;
+  var done = v.sorrys_done || 0;
+  var traj = v.sorry_trajectory || [];
+  var sorryColor = V;
+  html += '<span class="sysm-right" style="gap:8px">';
+  if (traj.length > 1) {
+    html += sparklineSvg(traj, 60, 14, V);
+  }
+  html += '<span style="color:' + sorryColor + '">' + open + ' open</span>'
+    + '<span style="color:var(--text3)">' + done + ' done</span>';
+  html += '</span>';
+
+  html += '</div>';
+  html += '</div>';
+  return html;
+}
+
 function renderLiveView() {
   if (!appData) return;
   var state = appData.state;
@@ -4804,7 +4954,7 @@ function renderLiveView() {
     + '<div class="feed-header-sep">|</div>'
     + renderJournalHeaderLimits()
     + '<a href="/feed.xml" target="_blank" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a></div>'
-    + renderBootstrapBar();
+;
   if (sessions.length === 0) {
     html += '<div class="journal-empty">No sessions recorded yet.<br>Push via <code>POST /api/session</code></div>';
   } else {
@@ -4867,6 +5017,27 @@ function renderLiveView() {
   html += '<div class="feed">'
     + '<div class="feed-header">'
     + '<div class="feed-title">Live proof activity</div>'
+    + (function() {
+        var v = appData && appData.sessionVitals;
+        if (!v || !v.received_at) return '';
+        var vAge = Date.now() - new Date(v.received_at).getTime();
+        if (vAge > 1800000) return '';
+        var parts = '';
+        // Session elapsed
+        var el = v.session_elapsed_min || 0;
+        var elStr = el < 60 ? el + 'm' : Math.floor(el / 60) + 'h ' + (el % 60) + 'm';
+        parts += '<div class="feed-header-sep">|</div>'
+          + '<div class="feed-ctx-title">Session</div>'
+          + '<span class="feed-ctx-pct" style="font-weight:600">' + elStr + '</span>';
+        // Max agent context
+        if (v.max_agent_ctx_pct > 0) {
+          var hColor = v.max_agent_ctx_pct >= 85 ? 'var(--red)' : v.max_agent_ctx_pct >= 60 ? 'var(--amber)' : 'var(--blue)';
+          parts += '<div class="feed-header-sep">|</div>'
+            + '<div class="feed-ctx-title">Hottest agent</div>'
+            + '<span class="feed-ctx-pct" style="color:' + hColor + '">' + v.max_agent_ctx_pct + '%</span>';
+        }
+        return parts;
+      })()
     + ctxBar
     + '<div style="font-size:9px;color:var(--text3);white-space:nowrap">last ' + evts.length + ' events</div>'
     + '</div>'
@@ -4887,7 +5058,7 @@ function renderLiveView() {
     + '<div id="event-list">'
     + (evts.length === 0 ? '<div class="empty">No activity yet. Start a Claude Code session and use <code>emit.sh</code> to push events.</div>' : '')
     + evts.slice(0, 1000).map(function(e, idx) {
-        var isInfra = e.type === 'sysmetrics' || e.type === 'context' || e.type === 'limits';
+        var isInfra = e.type === 'sysmetrics' || e.type === 'context' || e.type === 'limits' || e.type === 'vitals';
         var isRawBuild = e.type === 'lakebuild' && e.target && e.target.indexOf('raw:') === 0;
         // Session separator: insert a divider before session_end events (they mark the boundary)
         var separator = '';
@@ -8256,6 +8427,24 @@ async function fetchData(retries) {
     if (appData) {
       appData.contextUsage = newData.contextUsage;
       appData.usageLimits = newData.usageLimits;
+      appData.sessionVitals = newData.sessionVitals;
+    }
+
+    // Session vitals: patch in-place like sysmetrics
+    var newVitals = newData.sessionVitals;
+    if (newVitals) {
+      var existingVitals = document.querySelector('.session-vitals-widget');
+      if (existingVitals) {
+        var savedVitals = appData ? appData.sessionVitals : null;
+        if (appData) appData.sessionVitals = newVitals;
+        var newVitalsHtml = renderSessionVitals();
+        if (newVitalsHtml) {
+          var vtmp = document.createElement('div');
+          vtmp.innerHTML = newVitalsHtml;
+          existingVitals.replaceWith(vtmp.firstChild);
+        }
+        if (appData) appData.sessionVitals = savedVitals || newVitals;
+      }
     }
 
     // Sysmetrics: always patch in-place (never triggers full re-render)
@@ -8308,7 +8497,7 @@ async function fetchData(retries) {
           appData.sysmetrics = newSm || oldSm;
           var frag = document.createDocumentFragment();
           newOnly.forEach(function(e) {
-            var isInfra = e.type === 'sysmetrics' || e.type === 'context' || e.type === 'limits';
+            var isInfra = e.type === 'sysmetrics' || e.type === 'context' || e.type === 'limits' || e.type === 'vitals';
             var isRawBuild = e.type === 'lakebuild' && e.target && e.target.indexOf('raw:') === 0;
             var displayTarget = isRawBuild ? e.target.slice(4) : e.target;
             var isEureka = e.type === 'eureka';

@@ -77,16 +77,8 @@ for path in sys.argv[1:]:
 print(json.dumps({'reports': reports, 'replace': True}))
 " "${FILES[@]}")
 
-# Resolve DNS via Cloudflare
-DASH_HOST=$(echo "$DASH_URL" | sed 's|https://||;s|/.*||')
-DASH_IP=$(dig +short "$DASH_HOST" @1.1.1.1 2>/dev/null | head -1)
-RESOLVE_OPT=""
-if [ -n "$DASH_IP" ]; then
-    RESOLVE_OPT="--resolve ${DASH_HOST}:443:${DASH_IP}"
-fi
-
 # Push
-RESPONSE=$(curl -s -w "\n%{http_code}" $RESOLVE_OPT -X POST "${DASH_URL}/api/reports" \
+RESPONSE=$(curl -s -w "\n%{http_code}" -X POST "${DASH_URL}/api/reports" \
     -H "Content-Type: application/json" \
     -H "X-Sync-Key: ${SYNC_KEY}" \
     -d "$PAYLOAD" 2>/dev/null || echo -e "\n000")

@@ -83,12 +83,22 @@ for var, iso in [('H5_RESET', h5_reset_iso), ('D7_RESET', d7_reset_iso)]:
     fi
 fi
 
-# Emit context window only if explicitly provided (not auto-discovered)
+# Emit context window: use explicit values if provided, otherwise auto-detect from JSONL
 if [ -n "$CTX_TOTAL" ] && [ "$CTX_TOTAL" -gt 0 ] 2>/dev/null; then
     "$DIR/emit-context.sh" "${CTX_USED:-0}" "$CTX_TOTAL"
+else
+    "$DIR/emit-context.sh"
 fi
 
 # Emit usage limits if available
 if [ "$H5_TOTAL" -gt 0 ] 2>/dev/null || [ "$D7_TOTAL" -gt 0 ] 2>/dev/null; then
     "$DIR/emit-limits.sh" "$H5_USED" "$H5_TOTAL" "$H5_RESET" "$D7_USED" "$D7_TOTAL" "$D7_RESET"
+fi
+
+# Emit session vitals
+if [ -f "$DIR/session-vitals.py" ]; then
+    VITALS=$(python3 "$DIR/session-vitals.py" 2>/dev/null)
+    if [ -n "$VITALS" ] && [ "$VITALS" != "{}" ]; then
+        "$DIR/emit.sh" vitals "" "$VITALS"
+    fi
 fi

@@ -1179,7 +1179,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-31T20:01:10-06:00 -->
+<!-- Last updated: 2026-03-31T21:54:06-06:00 -->
 
 ## Current Project State
 
@@ -1209,10 +1209,11 @@ Build completed successfully.
 - `OS_contraction_property` — session 118
 
 ### Sessions Completed
-       119 sessions
+       120 sessions
 
 ### Next Priority
-1. **Fix `norm_sq_stepApprox_diff_le` statement** — add Continuous f hypothesis, use modulus of continuity bound
-2. **Prove `cauchySeq_stepApprox`** — once diff bound is fixed
-3. **FockSpace Mathlib contribution** — conjugate-multilinear PiTensorProduct.lift or symmetrization projector
-4. **Full Pantograph audit** — fix theorem-only filter, run on all 150 sorrys
+1. **Fix `norm_sq_stepApprox_diff_le` statement** — add Continuous f hypothesis, use modulus of continuity bound (session 119 finding)
+2. **SpectralMeasure critical path** — 9 sorrys, all genuinely hard, requires manual proof work
+3. **SpectralTheorem** — 14 sorrys, all private, all failed audit
+4. **FockSpace** — 11 sorrys, all failed audit. Mathlib-blocked (session 119)
+5. **GapCorrectnessComputation** — 8 sorrys (BF execution), all private, may benefit from native_decide but audit timeout

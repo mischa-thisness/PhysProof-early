@@ -282,21 +282,9 @@ def emit(metrics):
         "timestamp": metrics.get("ts", ""),
     }
     data = json.dumps(event)
-    # Resolve DNS via Cloudflare (local DNS may not resolve the dashboard host)
-    host = dash_url.replace("https://", "").split("/")[0]
-    resolve_opt = []
-    try:
-        ip = subprocess.check_output(
-            ["dig", "+short", host, "@1.1.1.1"],
-            timeout=3, text=True, stderr=subprocess.DEVNULL
-        ).strip().split("\n")[0]
-        if ip:
-            resolve_opt = ["--resolve", f"{host}:443:{ip}"]
-    except Exception:
-        pass
     try:
         subprocess.run(
-            ["curl", "-s"] + resolve_opt + [
+            ["curl", "-s"] + [
                 "-X", "POST", f"{dash_url}/api/event",
                 "-H", "Content-Type: application/json",
                 "-H", f"X-Sync-Key: {sync_key}",

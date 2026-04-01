@@ -1,35 +1,48 @@
 #!/bin/bash
 # usage-stats.sh — Query and report Claude usage for live emissions
 #
-# Sources:
-#   1. Anthropic OAuth API: api.anthropic.com/api/oauth/usage
-#      → 5h/7d utilization (requires anthropic-beta header)
-#   2. ~/.claude/.credentials.json: OAuth access token
-#   3. ~/.claude/stats-cache.json: today's cumulative tokens
-#   4. Session dir timestamps: elapsed time
+# Sources (in priority order):
+#   1. Claude.ai cookie API: claude.ai/api/organizations/{orgId}/usage
+#      → Most accurate, same data as the web UI (requires sessionKey + orgId)
+#   2. Anthropic OAuth API: api.anthropic.com/api/oauth/usage
+#      → Fallback, can lag behind reality (requires OAuth token)
+#   3. Estimation from session elapsed time (last resort)
 #
 # Usage:
 #   ./scripts/usage-stats.sh              # Print stats
 #   ./scripts/usage-stats.sh --json       # JSON output
 #   ./scripts/usage-stats.sh --oneline    # One-line for embedding in emit.sh messages
 #
-# Rate limit: The /api/oauth/usage endpoint is aggressively rate-limited.
-# Cache results for at least 60s. Do NOT poll more than 1x/min.
+# Configuration (in .env):
+#   CLAUDE_SESSION_KEY=sk-ant-...         # From browser cookie
+#   CLAUDE_ORG_ID=...                     # From claude.ai/api/organizations
 #
-# References:
-#   - https://codelynx.dev/posts/claude-code-usage-limits-statusline
-#   - https://github.com/f-is-h/Usage4Claude
-#   - https://github.com/anthropics/claude-code/issues/31637
+# Rate limit: Cache results for at least 60s. Do NOT poll more than 1x/min.
 
 set -uo pipefail
+
+# Load env
+if [ -f "$(dirname "$0")/../.env" ]; then
+    set -a
+    source "$(dirname "$0")/../.env" 2>/dev/null
+    set +a
+fi
 
 CREDS_FILE="$HOME/.claude/.credentials.json"
 STATS_FILE="$HOME/.claude/stats-cache.json"
 CACHE_FILE="/tmp/.physproof-usage-cache.json"
 CACHE_TTL=60  # seconds
 
-# --- Cached API query ---
-query_usage_api() {
+SESSION_KEY="${CLAUDE_SESSION_KEY:-}"
+ORG_ID="${CLAUDE_ORG_ID:-}"
+
+# --- Cookie-based API query (claude.ai, most accurate) ---
+query_cookie_api() {
+    if [ -z "$SESSION_KEY" ] || [ -z "$ORG_ID" ]; then
+        echo '{"error":"no_cookie_credentials"}'
+        return 1
+    fi
+
     # Check cache first
     if [ -f "$CACHE_FILE" ]; then
         CACHE_AGE=$(( $(date +%s) - $(stat -c %Y "$CACHE_FILE" 2>/dev/null || echo 0) ))
@@ -39,7 +52,41 @@ query_usage_api() {
         fi
     fi
 
-    # Read credentials
+    RESULT=$(curl -s --max-time 5 \
+        -H "Accept: */*" \
+        -H "Content-Type: application/json" \
+        -H "anthropic-client-platform: web_claude_ai" \
+        -H "anthropic-client-version: 1.0.0" \
+        -H "origin: https://claude.ai" \
+        -H "referer: https://claude.ai/settings/usage" \
+        -H "sec-fetch-dest: empty" \
+        -H "sec-fetch-mode: cors" \
+        -H "sec-fetch-site: same-origin" \
+        -H "Cookie: sessionKey=${SESSION_KEY}" \
+        -H "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" \
+        "https://claude.ai/api/organizations/${ORG_ID}/usage" 2>/dev/null)
+
+    # Validate response has expected structure
+    if echo "$RESULT" | python3 -c "import sys,json; d=json.load(sys.stdin); assert 'five_hour' in d" 2>/dev/null; then
+        echo "$RESULT" > "$CACHE_FILE"
+        echo "$RESULT"
+        return 0
+    else
+        return 1
+    fi
+}
+
+# --- OAuth API query (fallback) ---
+query_oauth_api() {
+    # Check cache first
+    if [ -f "$CACHE_FILE" ]; then
+        CACHE_AGE=$(( $(date +%s) - $(stat -c %Y "$CACHE_FILE" 2>/dev/null || echo 0) ))
+        if [ "$CACHE_AGE" -lt "$CACHE_TTL" ]; then
+            cat "$CACHE_FILE"
+            return
+        fi
+    fi
+
     TOKEN=$(python3 -c "
 import json
 with open('$CREDS_FILE') as f:
@@ -48,10 +95,9 @@ with open('$CREDS_FILE') as f:
 
     if [ -z "$TOKEN" ]; then
         echo '{"error":"no_token"}'
-        return
+        return 1
     fi
 
-    # Query with required anthropic-beta header
     RESULT=$(curl -s --max-time 5 \
         -H "Accept: application/json" \
         -H "Content-Type: application/json" \
@@ -60,17 +106,18 @@ with open('$CREDS_FILE') as f:
         -H "User-Agent: physproof-usage/1.0" \
         "https://api.anthropic.com/api/oauth/usage" 2>/dev/null)
 
-    # Check for valid response
     if echo "$RESULT" | python3 -c "import sys,json; d=json.load(sys.stdin); assert 'five_hour' in d" 2>/dev/null; then
         echo "$RESULT" > "$CACHE_FILE"
         echo "$RESULT"
+        return 0
     else
-        # Return cached data if available, else error
+        # Return cached data if available
         if [ -f "$CACHE_FILE" ]; then
             cat "$CACHE_FILE"
-        else
-            echo '{"error":"api_failed","raw":"'"$(echo "$RESULT" | head -c 200)"'"}'
+            return 0
         fi
+        echo '{"error":"api_failed"}'
+        return 1
     fi
 }
 
@@ -128,7 +175,7 @@ result = {
     'seven_day_resets': seven_reset,
     'today_tokens': today_tokens,
     'elapsed_min': elapsed_min,
-    'source': 'api' if five_util >= 0 else 'estimate'
+    'source': sys.argv[2] if len(sys.argv) > 2 else 'unknown'
 }
 
 fmt = sys.argv[1] if len(sys.argv) > 1 else 'pretty'
@@ -136,11 +183,11 @@ fmt = sys.argv[1] if len(sys.argv) > 1 else 'pretty'
 if fmt == 'json':
     print(json.dumps(result))
 elif fmt == 'oneline':
-    src = '(api)' if result['source'] == 'api' else '(est)'
+    src = '(' + result['source'] + ')'
     print(f\"[5h: {result['five_hour_pct']:.0f}% used, {result['budget_remaining_pct']:.0f}% left {src} | 7d: {result['seven_day_pct']:.0f}% | {elapsed_min}m elapsed | {today_tokens:,} tokens today]\")
 else:
     print('=== PhysProof Usage Stats ===')
-    src = '(from API)' if result['source'] == 'api' else '(estimated)'
+    src = '(' + result['source'] + ')'
     print(f\"5-hour utilization: {result['five_hour_pct']:.1f}% {src}\")
     print(f\"Budget remaining:   {result['budget_remaining_pct']:.1f}%\")
     print(f\"7-day utilization:  {result['seven_day_pct']:.1f}%\")
@@ -148,20 +195,41 @@ else:
         print(f\"5-hour resets at:   {five_reset}\")
     print(f\"Session elapsed:    {elapsed_min} min\")
     print(f\"Today tokens:       {today_tokens:,}\")
-" "$2"
+" "$2" "$3"
 }
 
 # --- Main ---
-API_RESULT=$(query_usage_api)
+# Try cookie API first (most accurate), fall back to OAuth
+API_RESULT=""
+SOURCE="estimate"
+
+if [ -n "$SESSION_KEY" ] && [ -n "$ORG_ID" ]; then
+    API_RESULT=$(query_cookie_api)
+    if [ $? -eq 0 ] && ! echo "$API_RESULT" | grep -q '"error"'; then
+        SOURCE="cookie"
+    else
+        API_RESULT=""
+    fi
+fi
+
+if [ -z "$API_RESULT" ] || echo "$API_RESULT" | grep -q '"error"'; then
+    API_RESULT=$(query_oauth_api)
+    if [ $? -eq 0 ] && ! echo "$API_RESULT" | grep -q '"error"'; then
+        SOURCE="oauth"
+    else
+        API_RESULT='{}'
+        SOURCE="estimate"
+    fi
+fi
 
 case "${1:-}" in
     --json)
-        parse_usage "$API_RESULT" "json"
+        parse_usage "$API_RESULT" "json" "$SOURCE"
         ;;
     --oneline)
-        parse_usage "$API_RESULT" "oneline"
+        parse_usage "$API_RESULT" "oneline" "$SOURCE"
         ;;
     *)
-        parse_usage "$API_RESULT" "pretty"
+        parse_usage "$API_RESULT" "pretty" "$SOURCE"
         ;;
 esac
