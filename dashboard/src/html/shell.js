@@ -1649,7 +1649,24 @@ function renderStats() {
   var sep = '<span class="pp-stat-sep">|</span>';
   var html = '<div class="pp-stats">';
 
-  // 1. Progress bar + sorrys proved / open
+  // 1. Progress bar + sorrys proved / open + sparkline
+  // Build sorry count trajectory from session data (sorrys_proved per session → cumulative)
+  var sorrySparkData = [];
+  var sortedSessions = (appData.sessions || []).slice().sort(function(a, b) {
+    return parseInt(a.id || a.session_id || '0', 10) - parseInt(b.id || b.session_id || '0', 10);
+  });
+  var cumProved = 0;
+  sortedSessions.forEach(function(s) {
+    cumProved += (s.sorrys_proved || 0);
+    sorrySparkData.push(cumProved);
+  });
+  // Ensure we end at the actual proved count
+  if (sorrySparkData.length > 0 && sorrySparkData[sorrySparkData.length - 1] !== provenCount) {
+    sorrySparkData.push(provenCount);
+  }
+  // Take last 30 data points for the sparkline
+  var sparkSlice = sorrySparkData.length > 30 ? sorrySparkData.slice(-30) : sorrySparkData;
+
   html += '<div class="pp-stat" style="gap:3px">'
     + '<div class="pp-stat-value" style="color:var(--green)">' + provenCount + '</div>'
     + '<div class="pp-stat-value" style="color:var(--text3);font-size:14px">/</div>'
@@ -1658,8 +1675,14 @@ function renderStats() {
     + '<div class="pp-progress">'
     + '<div class="pp-progress-bar"><div class="pp-progress-fill" style="width:' + pct + '%;background:var(--green)"></div></div>'
     + '<div class="pp-progress-pct">' + pct + '%</div>'
-    + '</div>'
     + '</div>';
+  // Sorry count sparkline (last 30 sessions)
+  if (sparkSlice.length >= 2) {
+    html += '<div class="pp-sparkline" title="Proofs proved over last ' + sparkSlice.length + ' sessions" style="width:60px;height:16px;margin-left:4px;opacity:0.7">'
+      + sparklineSvg(sparkSlice, 60, 16, 'var(--green)')
+      + '</div>';
+  }
+  html += '</div>';
   html += sep;
 
   // 2. Unblocked count (replaces "ready to attempt")
@@ -2692,6 +2715,121 @@ function _renderGraphInner(graphEl) {
     }
   });
 
+  // ── Sorry-level dependency edges ──
+  // Draw thin dashed lines between nodes showing which sorrys block which other sorrys
+  // These are hidden by default and toggled via the "Show deps" button in the legend
+  if (showSorryDeps) {
+    var allSorrysDep = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
+    // Build a map: sorry name -> file -> node id
+    var sorryToNode = {};
+    allSorrysDep.forEach(function(s) {
+      if (!s.file || !s.name) return;
+      var sf = (s.file || '').replace(/^PhysProof\//, '').replace(/\.lean$/, '');
+      NODES.forEach(function(n) {
+        var nf = (n.file || '').replace(/\.lean$/, '');
+        if (sf.indexOf(nf) >= 0 || nf.indexOf(sf) >= 0) {
+          sorryToNode[s.name] = n.id;
+        }
+      });
+    });
+    // Count how many sorrys each sorry blocks (for coloring)
+    var sorryBlockCount = {};
+    allSorrysDep.forEach(function(s) {
+      if (s.blocks && s.blocks.length > 0) {
+        sorryBlockCount[s.name] = s.blocks.length;
+      }
+    });
+    // Build cross-node sorry dependency edges (skip intra-node edges)
+    var depEdgesSeen = {};
+    allSorrysDep.forEach(function(s) {
+      if (!s.blocks || s.status === 'done') return;
+      var fromNode = sorryToNode[s.name];
+      if (!fromNode) return;
+      s.blocks.forEach(function(targetName) {
+        var toNode = sorryToNode[targetName];
+        if (!toNode || toNode === fromNode) return;
+        var edgeKey = fromNode + '>' + toNode;
+        if (depEdgesSeen[edgeKey]) {
+          depEdgesSeen[edgeKey].count++;
+          return;
+        }
+        depEdgesSeen[edgeKey] = { from: fromNode, to: toNode, count: 1, maxBlocks: sorryBlockCount[s.name] || 0 };
+      });
+    });
+    // Draw the sorry-level dependency edges
+    Object.keys(depEdgesSeen).forEach(function(key) {
+      var de = depEdgesSeen[key];
+      var fromN = NODE_MAP[de.from];
+      var toN = NODE_MAP[de.to];
+      if (!fromN || !toN) return;
+      // Skip if this is already a phase-level edge
+      var alreadyEdge = EDGES.some(function(e) { return e.from === de.from && e.to === de.to; });
+      if (alreadyEdge) return;
+      var x1 = gx(fromN), y1 = gy(fromN), x2 = gx(toN), y2 = gy(toN);
+      var ey1 = y1 + nodeH/2, ey2 = y2 - nodeH/2;
+      if (Math.abs(y2 - y1) < rowH * 0.3) { ey1 = y1; ey2 = y2; }
+      var mx = (x1 + x2) / 2, my = (ey1 + ey2) / 2;
+      var dd = 'M'+x1+' '+ey1+' C'+x1+' '+my+', '+x2+' '+my+', '+x2+' '+ey2;
+      // Color by impact: red for high (5+), amber for medium (2-4), gray for low (0-1)
+      var depColor = de.count >= 5 ? 'var(--red)' : de.count >= 2 ? 'var(--amber)' : 'var(--text3)';
+      var depOpacity = de.count >= 5 ? '0.6' : de.count >= 2 ? '0.45' : '0.3';
+      var isSelDep = selectedNode && (selectedNode.id === de.from || selectedNode.id === de.to);
+      var depVis = isSelDep ? 'inline' : 'inline'; // always visible when toggle is on
+      svg += '<path d="'+dd+'" fill="none" stroke-dasharray="3 3"'
+        + ' class="sorry-dep-edge" data-dep-from="'+de.from+'" data-dep-to="'+de.to+'"'
+        + ' style="stroke:'+depColor+';stroke-width:'+(isSelDep ? '1.5' : '0.8')+';opacity:'+(isSelDep ? '0.8' : depOpacity)+';display:'+depVis+'"/>';
+    });
+  }
+
+  // ── Critical path highlight (longest sorry dependency chain) ──
+  if (showSorryDeps) {
+    // Find the longest chain using BFS from all open sorrys
+    var allSorrysCP = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
+    var sorryGraph = {};
+    allSorrysCP.forEach(function(s) {
+      if (s.status === 'done' || !s.blocks) return;
+      sorryGraph[s.name] = s.blocks.filter(function(b) {
+        return allSorrysCP.some(function(t) { return t.name === b && t.status !== 'done'; });
+      });
+    });
+    // Find longest path via DFS with memoization
+    var longestMemo = {};
+    function longestFrom(name) {
+      if (longestMemo[name] !== undefined) return longestMemo[name];
+      var children = sorryGraph[name] || [];
+      if (children.length === 0) { longestMemo[name] = [name]; return [name]; }
+      var best = [];
+      children.forEach(function(c) {
+        var sub = longestFrom(c);
+        if (sub.length > best.length) best = sub;
+      });
+      longestMemo[name] = [name].concat(best);
+      return longestMemo[name];
+    }
+    var critChain = [];
+    Object.keys(sorryGraph).forEach(function(name) {
+      var chain = longestFrom(name);
+      if (chain.length > critChain.length) critChain = chain;
+    });
+    // Draw the critical dependency chain in purple
+    if (critChain.length >= 2) {
+      for (var ci = 0; ci < critChain.length - 1; ci++) {
+        var cfrom = sorryToNode ? sorryToNode[critChain[ci]] : null;
+        var cto = sorryToNode ? sorryToNode[critChain[ci + 1]] : null;
+        if (!cfrom || !cto || cfrom === cto) continue;
+        var cfromN = NODE_MAP[cfrom], ctoN = NODE_MAP[cto];
+        if (!cfromN || !ctoN) continue;
+        var cx1 = gx(cfromN), cy1 = gy(cfromN) + nodeH/2;
+        var cx2 = gx(ctoN), cy2 = gy(ctoN) - nodeH/2;
+        var cmx = (cx1 + cx2) / 2, cmy = (cy1 + cy2) / 2;
+        var cdd = 'M'+cx1+' '+cy1+' C'+cx1+' '+cmy+', '+cx2+' '+cmy+', '+cx2+' '+cy2;
+        svg += '<path d="'+cdd+'" fill="none" stroke-dasharray="6 3"'
+          + ' class="sorry-dep-critical"'
+          + ' style="stroke:var(--purple);stroke-width:2;opacity:0.7"/>';
+      }
+    }
+  }
+
   // Proof particles: animated circles flowing along proved edges
   provedEdgePaths.forEach(function(pe, idx) {
     var dur = 4 + (idx * 1.37 % 4); // 4-8s pseudo-random per edge
@@ -3267,6 +3405,26 @@ function updateSelection() {
     }
     el.style.display = show ? "inline" : "none";
   });
+  // Sorry-level dependency edges: highlight connected ones when node is selected
+  if (showSorryDeps) {
+    graphEl.querySelectorAll(".sorry-dep-edge").forEach(function(el) {
+      var from = el.getAttribute("data-dep-from");
+      var to = el.getAttribute("data-dep-to");
+      if (selectedNode) {
+        var isUpstream = selectedNode.id === to;   // blocker of selected
+        var isDownstream = selectedNode.id === from; // blocked by selected
+        var isConnected = isUpstream || isDownstream;
+        el.style.strokeWidth = isConnected ? '1.8' : '0.8';
+        el.style.opacity = isConnected ? '0.85' : '0.2';
+        if (isUpstream) el.style.stroke = 'var(--red)';
+        else if (isDownstream) el.style.stroke = 'var(--amber)';
+      } else {
+        el.style.strokeWidth = '0.8';
+        el.style.opacity = '';
+        el.style.stroke = '';
+      }
+    });
+  }
 }
 
 function renderDetail() {
@@ -4209,9 +4367,37 @@ function renderLegend() {
   html += '<div class="legend-item"><span style="color:var(--coral);font-size:9px;font-weight:600">\\u2192 YM</span> unblocks milestone</div>';
   html += '<div class="legend-item"><span style="color:var(--text2);font-size:9px;font-weight:600">S115</span> last session</div>';
   html += '<div class="legend-item"><span style="color:var(--cyan);font-size:9px">\\u2714</span> experimental evidence</div>';
-  html += '<div class="legend-item" style="margin-left:auto"><button class="legend-toggle-btn" onclick="toggleGraphColorMode()" style="font-size:8px;padding:2px 6px;border:1px solid var(--border);border-radius:3px;background:var(--bg2);color:var(--text2);cursor:pointer;font-family:inherit">' + (graphColorMode === 'grounding' ? 'Show status' : 'Show grounding') + '</button></div>';
+  // Dependency edge legend items (only shown when deps are active)
+  if (showSorryDeps) {
+    html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:0;border-top:1px dashed var(--red);vertical-align:middle"></span> high impact (5+)</div>';
+    html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:0;border-top:1px dashed var(--amber);vertical-align:middle"></span> medium (2-4)</div>';
+    html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:0;border-top:1px dashed var(--text3);vertical-align:middle"></span> low (0-1)</div>';
+    html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:0;border-top:2px dashed var(--purple);vertical-align:middle"></span> critical chain</div>';
+  }
+  html += '<div class="legend-item" style="margin-left:auto;display:flex;gap:4px">';
+  html += '<button class="legend-toggle-btn" onclick="toggleSorryDeps()" style="font-size:8px;padding:2px 6px;border:1px solid ' + (showSorryDeps ? 'var(--purple)' : 'var(--border)') + ';border-radius:3px;background:' + (showSorryDeps ? 'color-mix(in srgb, var(--purple) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showSorryDeps ? 'var(--purple)' : 'var(--text2)') + ';cursor:pointer;font-family:inherit">' + (showSorryDeps ? 'Hide deps' : 'Show deps') + '</button>';
+  html += '<button class="legend-toggle-btn" onclick="toggleTimeline()" style="font-size:8px;padding:2px 6px;border:1px solid ' + (showTimeline ? 'var(--green)' : 'var(--border)') + ';border-radius:3px;background:' + (showTimeline ? 'color-mix(in srgb, var(--green) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showTimeline ? 'var(--green)' : 'var(--text2)') + ';cursor:pointer;font-family:inherit">' + (showTimeline ? 'Hide timeline' : 'Timeline') + '</button>';
+  html += '<button class="legend-toggle-btn" onclick="toggleGraphColorMode()" style="font-size:8px;padding:2px 6px;border:1px solid var(--border);border-radius:3px;background:var(--bg2);color:var(--text2);cursor:pointer;font-family:inherit">' + (graphColorMode === 'grounding' ? 'Show status' : 'Show grounding') + '</button>';
+  html += '</div>';
   html += '</div>';
   legendEl.innerHTML = html;
+}
+
+function toggleSorryDeps() {
+  showSorryDeps = !showSorryDeps;
+  renderGraph();
+  renderLegend();
+}
+
+function toggleTimeline() {
+  showTimeline = !showTimeline;
+  var timelineEl = document.getElementById('proof-timeline');
+  if (showTimeline) {
+    renderProofTimeline();
+  } else if (timelineEl) {
+    timelineEl.remove();
+  }
+  renderLegend();
 }
 
 function toggleGraphColorMode() {
@@ -4219,6 +4405,131 @@ function toggleGraphColorMode() {
   _groundingCache = null; // force rebuild
   renderGraph();
   renderLegend();
+}
+
+// ── Proof Timeline ──
+// Shows a timeline of proved sorrys across sessions, rendered as an overlay panel
+function renderProofTimeline() {
+  var existing = document.getElementById('proof-timeline');
+  if (existing) existing.remove();
+
+  var graphWrap = document.querySelector('.graph-wrap');
+  if (!graphWrap) return;
+
+  var sessions = (appData && appData.sessions) || [];
+  var allSorrys = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
+  var diffColors = {
+    'trivial': 'var(--text3)',
+    'easy': 'var(--green)',
+    'medium': 'var(--amber)',
+    'hard': 'var(--red)',
+    'very-hard': 'var(--coral)',
+    'millennium': 'var(--purple)'
+  };
+
+  // Build timeline data: extract proved sorrys with their session info from attempt_history
+  var timelineEntries = [];
+  allSorrys.forEach(function(s) {
+    if (s.status !== 'done') return;
+    var provedSession = 0;
+    var strategy = '';
+    if (s.attempt_history && s.attempt_history.length > 0) {
+      // Find the successful attempt
+      for (var i = s.attempt_history.length - 1; i >= 0; i--) {
+        var a = s.attempt_history[i];
+        if (a.result === 'success' || a.result === 'proved') {
+          provedSession = a.session || 0;
+          strategy = a.strategy || '';
+          break;
+        }
+        if (a.session && a.session > provedSession) {
+          provedSession = a.session;
+          strategy = a.strategy || '';
+        }
+      }
+    }
+    if (provedSession === 0 && s.proved_session) provedSession = s.proved_session;
+    timelineEntries.push({
+      name: s.name || 'unknown',
+      session: provedSession,
+      difficulty: s.difficulty || 'medium',
+      strategy: strategy,
+      file: (s.file || '').replace(/^PhysProof\//, ''),
+    });
+  });
+
+  // Sort by session number
+  timelineEntries.sort(function(a, b) { return a.session - b.session; });
+
+  // Group by session
+  var bySession = {};
+  timelineEntries.forEach(function(e) {
+    var key = e.session || 0;
+    if (!bySession[key]) bySession[key] = [];
+    bySession[key].push(e);
+  });
+  var sessionKeys = Object.keys(bySession).map(Number).sort(function(a, b) { return a - b; });
+
+  // Build the timeline panel HTML
+  var panel = document.createElement('div');
+  panel.id = 'proof-timeline';
+  panel.style.cssText = 'position:relative;background:var(--bg1);border:1px solid var(--border);border-radius:8px;'
+    + 'padding:16px;margin-top:8px;max-height:500px;overflow-y:auto;font-family:"JetBrains Mono",monospace;';
+
+  var html = '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">'
+    + '<span style="font-size:12px;font-weight:700;color:var(--text)">Proof Timeline</span>'
+    + '<span style="font-size:9px;color:var(--text3)">' + timelineEntries.length + ' proofs across ' + sessionKeys.length + ' sessions</span>'
+    + '</div>';
+
+  // Difficulty legend
+  html += '<div style="display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap">';
+  ['trivial', 'easy', 'medium', 'hard', 'very-hard', 'millennium'].forEach(function(d) {
+    html += '<span style="display:flex;align-items:center;gap:3px;font-size:8px;color:var(--text3)">'
+      + '<span style="width:6px;height:6px;border-radius:50%;background:' + (diffColors[d] || 'var(--text3)') + ';display:inline-block"></span>'
+      + d + '</span>';
+  });
+  html += '</div>';
+
+  // Timeline visualization
+  html += '<div class="timeline-track" style="position:relative;padding-left:50px">';
+
+  // Track line
+  html += '<div style="position:absolute;left:42px;top:0;bottom:0;width:2px;background:var(--border);border-radius:1px"></div>';
+
+  sessionKeys.forEach(function(sessionNum) {
+    var entries = bySession[sessionNum];
+    var sessionLabel = sessionNum > 0 ? 'S' + sessionNum : 'Pre';
+
+    html += '<div class="timeline-session" style="position:relative;margin-bottom:12px">';
+    // Session marker
+    html += '<div style="position:absolute;left:-50px;top:2px;width:38px;text-align:right;font-size:9px;font-weight:600;color:var(--text2)">' + sessionLabel + '</div>';
+    html += '<div style="position:absolute;left:-11px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--bg1);border:2px solid var(--text2);z-index:1"></div>';
+
+    // Proved sorrys in this session
+    html += '<div style="display:flex;flex-wrap:wrap;gap:4px;padding:2px 0 2px 8px">';
+    entries.forEach(function(e) {
+      var dc = diffColors[e.difficulty] || 'var(--text3)';
+      var shortName = e.name.length > 30 ? e.name.substring(0, 27) + '...' : e.name;
+      var tooltip = e.name + (e.strategy ? '\\nStrategy: ' + e.strategy : '') + '\\nDifficulty: ' + e.difficulty + (e.file ? '\\nFile: ' + e.file : '');
+      html += '<span class="timeline-dot" title="' + esc(tooltip) + '" style="'
+        + 'display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:3px;'
+        + 'font-size:8px;color:' + dc + ';background:color-mix(in srgb, ' + dc + ' 8%, var(--bg2));'
+        + 'border:1px solid color-mix(in srgb, ' + dc + ' 25%, transparent);cursor:default;'
+        + 'transition:background 150ms ease'
+        + '" onmouseenter="this.style.background=\'color-mix(in srgb, ' + dc + ' 18%, var(--bg2))\'"'
+        + ' onmouseleave="this.style.background=\'color-mix(in srgb, ' + dc + ' 8%, var(--bg2))\'">'
+        + '<span style="width:4px;height:4px;border-radius:50%;background:' + dc + '"></span>'
+        + esc(shortName) + '</span>';
+    });
+    html += '</div>';
+
+    html += '</div>';
+  });
+
+  html += '</div>'; // close timeline-track
+
+  panel.innerHTML = html;
+  graphWrap.appendChild(panel);
 }
 
 // Navigate from data page to graph view and select a node by module path
@@ -5642,6 +5953,10 @@ var CLAIM_DATASET_MAP = {
 
 // Graph coloring mode: 'status' (default) or 'grounding'
 var graphColorMode = 'status';
+// Show sorry-level dependency edges in graph
+var showSorryDeps = false;
+// Show proof timeline overlay
+var showTimeline = false;
 
 function toggleDataMode() {
   dataViewMode = (dataViewMode === 'narrative') ? 'explorer' : 'narrative';
