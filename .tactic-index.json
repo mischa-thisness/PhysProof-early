@@ -1,0 +1,6237 @@
+{
+  "generated": "2026-04-01T08:40:29.766048",
+  "invocation_count": 202,
+  "pattern_count": 174,
+  "entries": [
+    {
+      "pattern": "{G : Type u} → [inst : Group G] → [inst : TopologicalSpace G] → [inst : IsTopologicalGroup G] → {P : Type u} → {M : Type u} → [inst : TopologicalSpace P] → [inst : MulAction G P] → [inst : Topological",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 21
+        },
+        {
+          "name": "PB",
+          "count": 14
+        },
+        {
+          "name": "Group",
+          "count": 7
+        },
+        {
+          "name": "IsTopologicalGroup",
+          "count": 7
+        },
+        {
+          "name": "MulAction",
+          "count": 7
+        },
+        {
+          "name": "PhysProof.PrincipalBundle",
+          "count": 7
+        },
+        {
+          "name": "PhysProof.ConnectionForm",
+          "count": 7
+        },
+        {
+          "name": "PhysProof.TangentData",
+          "count": 3
+        },
+        {
+          "name": "PhysProof.LieAlgebraOf",
+          "count": 1
+        },
+        {
+          "name": "PB.LocalSection",
+          "count": 1
+        }
+      ],
+      "example_count": 7,
+      "examples": [
+        "fundamentalVectorField",
+        "IsFlat",
+        "horizontalLift",
+        "localGaugePotential",
+        "HorizontalPath"
+      ],
+      "files": [
+        "PhysProof.Geometry.FiberBundle.Connection",
+        "PhysProof.Geometry.FiberBundle.GaugeTransformation"
+      ]
+    },
+    {
+      "pattern": "∀ {G : Type u} [inst : Group G] [inst : TopologicalSpace G] [inst : IsTopologicalGroup G] {P : Type u} {M : Type u} [inst : TopologicalSpace P] [inst : MulAction G P] [inst : TopologicalSpace M] {PB :",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 5
+        },
+        {
+          "name": "rfl",
+          "count": 4
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 4
+        },
+        {
+          "name": "ext",
+          "count": 2
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 21
+        },
+        {
+          "name": "PB",
+          "count": 16
+        },
+        {
+          "name": "Group",
+          "count": 7
+        },
+        {
+          "name": "IsTopologicalGroup",
+          "count": 7
+        },
+        {
+          "name": "MulAction",
+          "count": 7
+        },
+        {
+          "name": "PhysProof.PrincipalBundle",
+          "count": 7
+        },
+        {
+          "name": "PhysProof.ConnectionForm",
+          "count": 5
+        },
+        {
+          "name": "PB.proj",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.GaugeTransformation",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.yangMillsActionBundle",
+          "count": 2
+        }
+      ],
+      "example_count": 7,
+      "examples": [
+        "horizontal_vertical_split",
+        "horizontalLift_exists",
+        "parallelTransport_const_loop",
+        "holonomyGroup_one_mem",
+        "GaugeTransformation.ext'"
+      ],
+      "files": [
+        "PhysProof.Geometry.FiberBundle.Connection",
+        "PhysProof.Geometry.FiberBundle.GaugeTransformation"
+      ]
+    },
+    {
+      "pattern": "∀ {H_S : Type u} {H_E : Type u} [inst : NormedAddCommGroup H_S] [inst : InnerProductSpace ℂ H_S] [inst : FiniteDimensional ℂ H_S] [inst : NormedAddCommGroup H_E] [inst : InnerProductSpace ℂ H_E] [inst",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 3
+        },
+        {
+          "name": "rfl",
+          "count": 2
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "H_S",
+          "count": 23
+        },
+        {
+          "name": "H_E",
+          "count": 23
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "count": 8
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 8
+        },
+        {
+          "name": "FiniteDimensional",
+          "count": 8
+        },
+        {
+          "name": "OrthonormalBasis",
+          "count": 2
+        },
+        {
+          "name": "Module.finrank",
+          "count": 2
+        },
+        {
+          "name": "TensorProduct",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.SchmidtDecomposition",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.tensorToLinearMap",
+          "count": 1
+        }
+      ],
+      "example_count": 4,
+      "examples": [
+        "gram_eigenvalue_sum_eq_norm_sq",
+        "schmidt_decomposition_exists",
+        "envariance_equal_coefficients",
+        "quantum_darwinism_implies_born_rule"
+      ],
+      "files": [
+        "PhysProof.Foundations.QuantumDarwinism.Envariance"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (A : PhysProof.UnboundedOperator H) (hres : ∀ (r : ℝ), 0 < r → ↑r ∈ A.resolventSet), (∀ (r : ℝ) (hr",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 3
+        },
+        {
+          "name": "rfl",
+          "count": 2
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 2
+        },
+        {
+          "name": "ext",
+          "count": 2
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 3
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 3
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 3
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 3
+        },
+        {
+          "name": "PhysProof.yosidaApprox",
+          "count": 2
+        },
+        {
+          "name": "Filter.Tendsto",
+          "count": 2
+        },
+        {
+          "name": "Filter.atTop",
+          "count": 2
+        },
+        {
+          "name": "CauchySeq",
+          "count": 1
+        },
+        {
+          "name": "NormedSpace.exp",
+          "count": 1
+        }
+      ],
+      "example_count": 3,
+      "examples": [
+        "yosida_exp_cauchy",
+        "yosida_approx_identity",
+        "yosida_approx_converges_on_domain"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.Semigroup"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] {A : PhysProof.UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : PhysProof.SpectralMeasure A hsa) (",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 3
+        },
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 3
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 3
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 3
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 3
+        },
+        {
+          "name": "IsSelfAdjoint",
+          "count": 3
+        },
+        {
+          "name": "PhysProof.SpectralMeasure",
+          "count": 3
+        },
+        {
+          "name": "PhysProof.spectralUnitaryOp",
+          "count": 3
+        },
+        {
+          "name": "PhysProof.spectralUnitaryGroup",
+          "count": 3
+        },
+        {
+          "name": "Function.Surjective",
+          "count": 1
+        }
+      ],
+      "example_count": 3,
+      "examples": [
+        "spectralUnitaryOp_inner_preserving",
+        "spectralUnitaryOp_surjective",
+        "spectralUnitaryGroup_map_add"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem"
+      ]
+    },
+    {
+      "pattern": "(n : ℕ) → PhysProof.LieGroupRep (PhysProof.SpecialUnitaryGroup n) (EuclideanSpace ℂ (Fin n))",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.LieGroupRep",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.SpecialUnitaryGroup",
+          "count": 2
+        },
+        {
+          "name": "EuclideanSpace",
+          "count": 2
+        }
+      ],
+      "example_count": 2,
+      "examples": [
+        "fundamentalRepSU",
+        "antiFundamentalRepSU"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.Representations"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (Ham : PhysProof.UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : PhysProof.SpectralMeasure Ham ",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "omega",
+          "count": 1
+        },
+        {
+          "name": "left",
+          "count": 1
+        },
+        {
+          "name": "right",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "Ham",
+          "count": 7
+        },
+        {
+          "name": "Omega",
+          "count": 4
+        },
+        {
+          "name": "PhysProof.HasMassGap",
+          "count": 3
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "count": 2
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 2
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 2
+        },
+        {
+          "name": "Ham.IsSelfAdjoint",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.SpectralMeasure",
+          "count": 2
+        },
+        {
+          "name": "Ham.IsGroundState",
+          "count": 1
+        }
+      ],
+      "example_count": 2,
+      "examples": [
+        "spectral_gap_implies_exponential_decay",
+        "spectral_gap_dichotomy"
+      ],
+      "files": [
+        "PhysProof.Analysis.SpectralGap.CorrelationDecay"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (A : PhysProof.UnboundedOperator H), (∃ S, S.IsContraction ∧ ↑S.generator.graph = ↑A.graph) ↔ A.IsC",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 2
+        },
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 2
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 2
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 2
+        },
+        {
+          "name": "IsContraction",
+          "count": 2
+        },
+        {
+          "name": "IsClosed",
+          "count": 2
+        },
+        {
+          "name": "Function.Surjective",
+          "count": 1
+        }
+      ],
+      "example_count": 2,
+      "examples": [
+        "hille_yosida",
+        "lumer_phillips"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.Semigroup"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (E : PhysProof.ProjectionValuedMeasure H), E.integralBounded (fun x => 1) PhysProof.ProjectionValue",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "sorry",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 2
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 2
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.ProjectionValuedMeasure",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.ProjectionValuedMeasure.const_one_bdd",
+          "count": 2
+        },
+        {
+          "name": "ContinuousLinearMap.id",
+          "count": 2
+        }
+      ],
+      "example_count": 2,
+      "examples": [
+        "ProjectionValuedMeasure.integralBounded_one",
+        "integralBounded_one"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] {A : PhysProof.UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : PhysProof.SpectralMeasure A hsa), ",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 2
+        },
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 2
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 2
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 2
+        },
+        {
+          "name": "IsSelfAdjoint",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.SpectralMeasure",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.spectralUnitaryGroup",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.UnitaryOp.one",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.SpectralMeasure.Represents",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.StronglyContUnitaryGroup",
+          "count": 1
+        }
+      ],
+      "example_count": 2,
+      "examples": [
+        "spectralUnitaryGroup_map_zero",
+        "spectralGenerator_restriction"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem"
+      ]
+    },
+    {
+      "pattern": "∀ (idx nRegs : Nat) (running pc nextPc : UInt8) (regs : Fin nRegs → Nat) (s : PhysProof.BFState) (rest : List PhysProof.BFInstruction), PhysProof.InterDispatchState nRegs running pc nextPc regs s → UI",
+      "head": "forall",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "UInt8.ofNat",
+          "count": 4
+        },
+        {
+          "name": "UInt8",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.BFState",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.BFInstruction",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.InterDispatchState",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.BFMultiStep",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.compileDispatchPrefix",
+          "count": 2
+        }
+      ],
+      "example_count": 2,
+      "examples": [
+        "dispatchPrefix_nonmatching",
+        "dispatchPrefix_matching"
+      ],
+      "files": [
+        "PhysProof.Foundations.ItFromBit.TuringComplete"
+      ]
+    },
+    {
+      "pattern": "{G : Type u} → [inst : Group G] → [inst : TopologicalSpace G] → [inst : IsTopologicalGroup G] → {P : Type u} → {M : Type u} → [inst : TopologicalSpace P] → [inst : MulAction G P] → [inst : Topological",
+      "head": "eq",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 6
+        },
+        {
+          "name": "PB",
+          "count": 4
+        },
+        {
+          "name": "Group",
+          "count": 2
+        },
+        {
+          "name": "IsTopologicalGroup",
+          "count": 2
+        },
+        {
+          "name": "MulAction",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.PrincipalBundle",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.ConnectionForm",
+          "count": 2
+        },
+        {
+          "name": "Set.Icc",
+          "count": 2
+        },
+        {
+          "name": "PB.proj",
+          "count": 2
+        }
+      ],
+      "example_count": 2,
+      "examples": [
+        "parallelTransport",
+        "holonomy"
+      ],
+      "files": [
+        "PhysProof.Geometry.FiberBundle.Connection"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (T : PhysProof.UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : PhysProof.SpectralMeasure T hsa) (",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "left",
+          "count": 1
+        },
+        {
+          "name": "right",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 2
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 2
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 2
+        },
+        {
+          "name": "IsSelfAdjoint",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.SpectralMeasure",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.HasMassGap",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.SpectralMeasureSupportsSpectrum",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.FiniteSpectrum",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.FiniteSpectrumEmbedsInSpectrum",
+          "count": 1
+        }
+      ],
+      "example_count": 2,
+      "examples": [
+        "spectrum_avoids_gap",
+        "it_from_bit_bridge"
+      ],
+      "files": [
+        "PhysProof.Targets.ItFromBitBridge"
+      ]
+    },
+    {
+      "pattern": "{H_A : Type u} → {H_B : Type u} → [inst : NormedAddCommGroup H_A] → [inst : InnerProductSpace ℂ H_A] → [inst : FiniteDimensional ℂ H_A] → [inst : NormedAddCommGroup H_B] → [inst : InnerProductSpace ℂ ",
+      "head": "norm",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "H_A",
+          "count": 11
+        },
+        {
+          "name": "H_B",
+          "count": 11
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "count": 4
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 4
+        },
+        {
+          "name": "FiniteDimensional",
+          "count": 4
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.DensityOperator",
+          "count": 4
+        },
+        {
+          "name": "TensorProduct",
+          "count": 2
+        }
+      ],
+      "example_count": 2,
+      "examples": [
+        "DensityOperator.traceRight",
+        "DensityOperator.traceLeft"
+      ],
+      "files": [
+        "PhysProof.Foundations.QuantumDarwinism.DensityOperator"
+      ]
+    },
+    {
+      "pattern": "∀ (G : Type u) [inst : TopologicalSpace G] [inst : Group G] [hG : PhysProof.CompactSimpleLieGroup G] (N : Subgroup G), N.Normal → IsClosed ↑N → ConnectedSpace ↥N → N = ⊥ ∨ N = ⊤",
+      "head": "forall",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.CompactSimpleLieGroup",
+          "count": 1
+        },
+        {
+          "name": "Subgroup",
+          "count": 1
+        },
+        {
+          "name": "Normal",
+          "count": 1
+        },
+        {
+          "name": "IsClosed",
+          "count": 1
+        },
+        {
+          "name": "ConnectedSpace",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "liealgebra_simple"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.CompactSimple"
+      ]
+    },
+    {
+      "pattern": "∀ (G : Type u) [inst : TopologicalSpace G] [inst : Group G] [inst : IsTopologicalGroup G] [_hG : PhysProof.CompactSimpleLieGroup G], ∃ B, (∀ (X : PhysProof.LieAlgebraOf G), B X X ≤ 0) ∧ ∀ (X : PhysPro",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.LieAlgebraOf",
+          "count": 2
+        },
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "IsTopologicalGroup",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.CompactSimpleLieGroup",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.LieAlgebraOf.zero",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "killingForm_negative_definite"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.CompactSimple"
+      ]
+    },
+    {
+      "pattern": "∀ (G : Type u) [inst : TopologicalSpace G] [inst : Group G] [hG : PhysProof.CompactSimpleLieGroup G], (↑(Subgroup.center G)).Finite",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.CompactSimpleLieGroup",
+          "count": 1
+        },
+        {
+          "name": "Subgroup.center",
+          "count": 1
+        },
+        {
+          "name": "Finite",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "center_finite"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.CompactSimple"
+      ]
+    },
+    {
+      "pattern": "∀ (G : Type u) [inst : TopologicalSpace G] [inst : Group G] [inst : PhysProof.CompactSimpleLieGroup G], 0 < PhysProof.lieDim G",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        },
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.CompactSimpleLieGroup",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.lieDim",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "lieDim_pos"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.CompactSimple"
+      ]
+    },
+    {
+      "pattern": "PhysProof.CompactSimpleLieGroup (PhysProof.SpecialUnitaryGroup 2)",
+      "head": "other",
+      "tactics": [
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.CompactSimpleLieGroup",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.SpecialUnitaryGroup",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "SU2_is_compact_simple"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.CompactSimple"
+      ]
+    },
+    {
+      "pattern": "PhysProof.CompactSimpleLieGroup (PhysProof.SpecialUnitaryGroup 3)",
+      "head": "other",
+      "tactics": [
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.CompactSimpleLieGroup",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.SpecialUnitaryGroup",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "SU3_is_compact_simple"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.CompactSimple"
+      ]
+    },
+    {
+      "pattern": "(R : Type u) → (L : Type u) → [inst : CommRing R] → [inst : LieRing L] → [inst : LieAlgebra R L] → LinearMap.BilinForm R L",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "CommRing",
+          "count": 1
+        },
+        {
+          "name": "LieRing",
+          "count": 1
+        },
+        {
+          "name": "LieAlgebra",
+          "count": 1
+        },
+        {
+          "name": "LinearMap.BilinForm",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "killingForm"
+      ],
+      "files": [
+        "Mathlib.Algebra.Lie.TraceForm"
+      ]
+    },
+    {
+      "pattern": "∀ (n : ℕ), 1 ≤ n → ∀ (z : ℂ), ‖z‖ = 1 → ∃ A, (↑A).det = z",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [],
+      "example_count": 1,
+      "examples": [
+        "det_surjective_onto_U1"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.MatrixLieGroup"
+      ]
+    },
+    {
+      "pattern": "(n : ℕ) → PhysProof.SpecialUnitaryGroup n → Matrix.SpecialLinearGroup (Fin n) ℂ",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.SpecialUnitaryGroup",
+          "count": 1
+        },
+        {
+          "name": "Matrix.SpecialLinearGroup",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "SU_into_SL"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.MatrixLieGroup"
+      ]
+    },
+    {
+      "pattern": "(G : Type u) → (V : Type u) → [Group G] → [TopologicalSpace G] → [inst : AddCommGroup V] → [Module ℂ V] → Type (max u u)",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "AddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "Module",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "LieGroupRep"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.Representations"
+      ]
+    },
+    {
+      "pattern": "∀ {G : Type u} {V : Type u} {W : Type u} [inst : Group G] [inst : TopologicalSpace G] [inst : AddCommGroup V] [inst : Module ℂ V] [inst : AddCommGroup W] [inst : Module ℂ W] (ρ_V : PhysProof.LieGroupR",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "left",
+          "count": 1
+        },
+        {
+          "name": "right",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "AddCommGroup",
+          "count": 2
+        },
+        {
+          "name": "Module",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.LieGroupRep",
+          "count": 2
+        },
+        {
+          "name": "IsIrreducible",
+          "count": 2
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Function.Bijective",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "schurs_lemma"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.Representations"
+      ]
+    },
+    {
+      "pattern": "∀ {G : Type u} {V : Type u} [inst : Group G] [inst : TopologicalSpace G] [CompactSpace G] [inst : AddCommGroup V] [inst : Module ℂ V] [FiniteDimensional ℂ V] (ρ : PhysProof.LieGroupRep G V), ρ.IsIrred",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "CompactSpace",
+          "count": 1
+        },
+        {
+          "name": "AddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "Module",
+          "count": 1
+        },
+        {
+          "name": "FiniteDimensional",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.LieGroupRep",
+          "count": 1
+        },
+        {
+          "name": "IsIrreducible",
+          "count": 1
+        },
+        {
+          "name": "LinearMap.id",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "schurs_lemma_endo"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.Representations"
+      ]
+    },
+    {
+      "pattern": "(G : Type u) → [inst : Group G] → [inst : TopologicalSpace G] → [inst : IsTopologicalGroup G] → AddCommGroup (PhysProof.LieAlgebraOf G)",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "IsTopologicalGroup",
+          "count": 1
+        },
+        {
+          "name": "AddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.LieAlgebraOf",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "lieAlgebraOfAddCommGroup"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.Representations"
+      ]
+    },
+    {
+      "pattern": "(G : Type u) → [inst : Group G] → [inst : TopologicalSpace G] → [inst : IsTopologicalGroup G] → Module ℂ (PhysProof.LieAlgebraOf G)",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "IsTopologicalGroup",
+          "count": 1
+        },
+        {
+          "name": "Module",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.LieAlgebraOf",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "lieAlgebraOfModuleC"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.Representations"
+      ]
+    },
+    {
+      "pattern": "(G : Type u) → [inst : Group G] → [inst : TopologicalSpace G] → [inst : IsTopologicalGroup G] → PhysProof.LieGroupRep G (PhysProof.LieAlgebraOf G)",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "IsTopologicalGroup",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.LieGroupRep",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.LieAlgebraOf",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "adjointRep"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.Representations"
+      ]
+    },
+    {
+      "pattern": "∀ (n : ℕ), 1 ≤ n → (PhysProof.fundamentalRepSU n).IsIrreducible",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "left",
+          "count": 1
+        },
+        {
+          "name": "right",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.fundamentalRepSU",
+          "count": 1
+        },
+        {
+          "name": "IsIrreducible",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "fundamentalRepSU_irreducible"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.Representations"
+      ]
+    },
+    {
+      "pattern": "∀ (G : Type u) [inst : TopologicalSpace G] [inst : Group G] (V : Type u) [inst : AddCommGroup V] [inst : Module ℂ V] [inst : FiniteDimensional ℂ V] (ρ : PhysProof.LieGroupRep G V) (g h : G), PhysProof",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.character",
+          "count": 2
+        },
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "AddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "Module",
+          "count": 1
+        },
+        {
+          "name": "FiniteDimensional",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.LieGroupRep",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "character_conj_class"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.Representations"
+      ]
+    },
+    {
+      "pattern": "(PhysProof.DynkinType.A 2 ⋯).dim = 8",
+      "head": "eq",
+      "tactics": [
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.DynkinType.A",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "gluonRep_dim"
+      ],
+      "files": [
+        "PhysProof.Algebra.LieGroup.Representations"
+      ]
+    },
+    {
+      "pattern": "{n : ℕ} → {H : Type u} → [inst : NormedAddCommGroup H] → [inst : InnerProductSpace ℂ H] → [inst : CompleteSpace H] → (φ : PhysProof.OperatorValuedDistribution n H) → ↥φ.commonDomain → List (PhysProof.",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.OperatorValuedDistribution",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.SchwartzSpace",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "wightmanFunction"
+      ],
+      "files": [
+        "PhysProof.Analysis.Distribution.OperatorValuedDistribution"
+      ]
+    },
+    {
+      "pattern": "{n : ℕ} → EuclideanSpace ℝ (Fin n) → PhysProof.TemperedDistribution n",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "EuclideanSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.TemperedDistribution",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "delta"
+      ],
+      "files": [
+        "PhysProof.Analysis.Distribution.TemperedDistribution"
+      ]
+    },
+    {
+      "pattern": "{n : ℕ} → (f : EuclideanSpace ℝ (Fin n) → ℝ) → Continuous f → (∃ C N, ∀ (x : EuclideanSpace ℝ (Fin n)), ‖f x‖ ≤ C * (1 + ‖x‖) ^ N) → PhysProof.TemperedDistribution n",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "EuclideanSpace",
+          "count": 2
+        },
+        {
+          "name": "Continuous",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.TemperedDistribution",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "ofFunction"
+      ],
+      "files": [
+        "PhysProof.Analysis.Distribution.TemperedDistribution"
+      ]
+    },
+    {
+      "pattern": "{n : ℕ} → PhysProof.TemperedDistribution n → Fin n → PhysProof.TemperedDistribution n",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.TemperedDistribution",
+          "count": 2
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "deriv"
+      ],
+      "files": [
+        "PhysProof.Analysis.Distribution.TemperedDistribution"
+      ]
+    },
+    {
+      "pattern": "(H : Type u) → [inst : NormedAddCommGroup H] → [InnerProductSpace ℝ H] → [CompleteSpace H] → [MeasurableSpace H] → Type u",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "MeasurableSpace",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "GaussianMeasure"
+      ],
+      "files": [
+        "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure"
+      ]
+    },
+    {
+      "pattern": "Function.Involutive PhysProof.ReflPos.euclideanTimeReflection",
+      "head": "other",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "Function.Involutive",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.ReflPos.euclideanTimeReflection",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "euclideanTimeReflection_involutive"
+      ],
+      "files": [
+        "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity"
+      ]
+    },
+    {
+      "pattern": "PhysProof.ReflPos.ReflectionPositive → Type",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.ReflPos.ReflectionPositive",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "OSHilbertSpace"
+      ],
+      "files": [
+        "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [CompleteSpace H] (T : H →L[ℂ] H) {ι₁ : Type u} {ι₂ : Type u} [inst : Fintype ι₁] [inst : Fintype ι₂] (b₁ : OrthonormalBasis",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "Fintype",
+          "count": 2
+        },
+        {
+          "name": "OrthonormalBasis",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.Analysis.hilbertSchmidtNormSq",
+          "count": 2
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "hilbertSchmidtNormSq_basis_independent"
+      ],
+      "files": [
+        "PhysProof.Analysis.HilbertSchmidt"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [CompleteSpace H] (T : H →L[ℂ] H), PhysProof.Analysis.IsHilbertSchmidt T → IsCompactOperator ⇑T",
+      "head": "forall",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.Analysis.IsHilbertSchmidt",
+          "count": 1
+        },
+        {
+          "name": "IsCompactOperator",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "hilbertSchmidt_isCompact"
+      ],
+      "files": [
+        "PhysProof.Analysis.HilbertSchmidt"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [CompleteSpace H] (T : H →L[ℂ] H), IsCompactOperator ⇑T → (∀ (x y : H), inner ℂ (T x) y = inner ℂ x (T y)) → (∀ (x : H), 0 ≤",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "IsCompactOperator",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "positiveSelfAdjoint_sqrtExists"
+      ],
+      "files": [
+        "PhysProof.Analysis.HilbertSchmidt"
+      ]
+    },
+    {
+      "pattern": "∀ {X : Type u} [inst : TopologicalSpace X] [CompactSpace X] [inst : MeasurableSpace X] (μ : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure μ] (K : X → X → ℂ), (Continuous fun p => K p.1 p.2) ",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "CompactSpace",
+          "count": 1
+        },
+        {
+          "name": "MeasurableSpace",
+          "count": 1
+        },
+        {
+          "name": "MeasureTheory.Measure",
+          "count": 1
+        },
+        {
+          "name": "MeasureTheory.IsFiniteMeasure",
+          "count": 1
+        },
+        {
+          "name": "Continuous",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "continuousKernel_hilbertSchmidtNorm_finite"
+      ],
+      "files": [
+        "PhysProof.Analysis.HilbertSchmidt"
+      ]
+    },
+    {
+      "pattern": "{H : Type u} → [inst : NormedAddCommGroup H] → [inst : InnerProductSpace ℂ H] → [inst : CompleteSpace H] → PhysProof.UnboundedOperator H → H → Prop",
+      "head": "arrow",
+      "tactics": [
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "UnboundedOperator.IsGroundState"
+      ],
+      "files": [
+        "PhysProof.Analysis.SpectralGap.CorrelationDecay"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (T : PhysProof.BoundedSelfAdjoint H), ∀ z ∈ spectrum ℂ T.toClm, z.im = 0",
+      "head": "forall",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BoundedSelfAdjoint",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "spectrum_real"
+      ],
+      "files": [
+        "PhysProof.Analysis.SpectralTheory.PVMBridge"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (T : PhysProof.BoundedSelfAdjoint H) [Nontrivial H], ∀ z ∈ spectrum ℂ T.toClm, ‖z‖ ≤ ‖T.toClm‖",
+      "head": "forall",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BoundedSelfAdjoint",
+          "count": 1
+        },
+        {
+          "name": "Nontrivial",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "spectrum_bounded"
+      ],
+      "files": [
+        "PhysProof.Analysis.SpectralTheory.PVMBridge"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] {T : PhysProof.UnboundedOperator H} (hsa : T.IsSelfAdjoint), PhysProof.gramResolvent T hsa * PhysPr",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.gramResolvent",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.resolventAtI",
+          "count": 2
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 1
+        },
+        {
+          "name": "IsSelfAdjoint",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "gramResolvent_comm_resolventAtI"
+      ],
+      "files": [
+        "PhysProof.Analysis.SpectralTheory.PVMBridge"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] {T : PhysProof.UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H), (PhysProof.gramSqrt T hsa) y ∈",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 1
+        },
+        {
+          "name": "IsSelfAdjoint",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.gramSqrt",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "gramSqrt_maps_to_domain"
+      ],
+      "files": [
+        "PhysProof.Analysis.SpectralTheory.PVMBridge"
+      ]
+    },
+    {
+      "pattern": "{H : Type u} → [inst : NormedAddCommGroup H] → [inst : InnerProductSpace ℂ H] → [inst : CompleteSpace H] → (T : PhysProof.UnboundedOperator H) → T.IsSelfAdjoint → H →L[ℂ] H",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 1
+        },
+        {
+          "name": "IsSelfAdjoint",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "boundedTransformClm"
+      ],
+      "files": [
+        "PhysProof.Analysis.SpectralTheory.PVMBridge"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] {T : PhysProof.UnboundedOperator H} (hsa : T.IsSelfAdjoint), IsSelfAdjoint (PhysProof.boundedTransf",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "IsSelfAdjoint",
+          "count": 2
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.boundedTransformClm",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "boundedTransformClm_isSelfAdjoint"
+      ],
+      "files": [
+        "PhysProof.Analysis.SpectralTheory.PVMBridge"
+      ]
+    },
+    {
+      "pattern": "{H : Type u} → [inst : NormedAddCommGroup H] → [inst : InnerProductSpace ℂ H] → [inst : CompleteSpace H] → (T : PhysProof.UnboundedOperator H) → T.IsSelfAdjoint → PhysProof.BoundedSelfAdjoint H",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 1
+        },
+        {
+          "name": "IsSelfAdjoint",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BoundedSelfAdjoint",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "boundedTransform"
+      ],
+      "files": [
+        "PhysProof.Analysis.SpectralTheory.PVMBridge"
+      ]
+    },
+    {
+      "pattern": "{H : Type u} → [inst : NormedAddCommGroup H] → [inst : InnerProductSpace ℂ H] → [inst : CompleteSpace H] → PhysProof.C0Semigroup H → PhysProof.UnboundedOperator H",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.C0Semigroup",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "generator"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.Semigroup"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (S : PhysProof.C0Semigroup H) (x : ↥S.generator.domain) (t : ℝ) (ht : 0 ≤ t), (S.T ⟨t, ht⟩) ↑x - ↑x",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.C0Semigroup",
+          "count": 1
+        },
+        {
+          "name": "TExtend",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "semigroup_integral_identity"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.Semigroup"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (S : PhysProof.C0Semigroup H), S.generator.IsClosed",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.C0Semigroup",
+          "count": 1
+        },
+        {
+          "name": "IsClosed",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "generator_isClosed"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.Semigroup"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (A : PhysProof.UnboundedOperator H) (S : PhysProof.C0Semigroup H), S.IsContraction → ↑S.generator.g",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.C0Semigroup",
+          "count": 1
+        },
+        {
+          "name": "IsContraction",
+          "count": 1
+        },
+        {
+          "name": "IsClosed",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "hille_yosida_forward"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.Semigroup"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (A : PhysProof.UnboundedOperator H) (r : ℝ) (hr : 0 < r) (hr_res : ↑r ∈ A.resolventSet) (x : ↥A.dom",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.yosidaApprox",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "yosidaApprox_on_domain"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.Semigroup"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (A : PhysProof.UnboundedOperator H) (r : ℝ) (hr : 0 < r) (hr_res : ↑r ∈ A.resolventSet), ‖A.resolve",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 1
+        },
+        {
+          "name": "NormedSpace.exp",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.yosidaApprox",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "yosida_exp_contraction"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.Semigroup"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (E : PhysProof.ProjectionValuedMeasure H) (n : ℕ) (x : H), (∑ k ∈ Finset.range (2 * n * 2 ^ n), hav",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.ProjectionValuedMeasure",
+          "count": 1
+        },
+        {
+          "name": "Finset.range",
+          "count": 1
+        },
+        {
+          "name": "Set.Ico",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "sum_norm_sq_proj_le"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (E : PhysProof.ProjectionValuedMeasure H) (f : ℝ → ℂ) (C : ℝ), 0 ≤ C → (∀ (t : ℝ), ‖f t‖ ≤ C) → ∀ (",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.ProjectionValuedMeasure",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "norm_stepApprox_le"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+      ]
+    },
+    {
+      "pattern": "{H : Type u} → [inst : NormedAddCommGroup H] → [inst : InnerProductSpace ℂ H] → [inst : CompleteSpace H] → PhysProof.ProjectionValuedMeasure H → (f : ℝ → ℂ) → (∃ C, ∀ (t : ℝ), ‖f t‖ ≤ C) → H →L[ℂ] H",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.ProjectionValuedMeasure",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "integralBounded"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+      ]
+    },
+    {
+      "pattern": "{H : Type u} → [inst : NormedAddCommGroup H] → [inst : InnerProductSpace ℂ H] → [inst : CompleteSpace H] → PhysProof.ProjectionValuedMeasure H → (ℝ → ℂ) → PhysProof.UnboundedOperator H",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.ProjectionValuedMeasure",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "integralUnbounded"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (T : PhysProof.UnboundedOperator H) (hsa : T.IsSelfAdjoint), ∃! E, PhysProof.SpectralMeasure.Repres",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 1
+        },
+        {
+          "name": "IsSelfAdjoint",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.SpectralMeasure.Represents",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "spectral_theorem"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.SpectralTheorem"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (T : PhysProof.UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : PhysProof.SpectralMeasure T hsa), ",
+      "head": "forall",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.borelFunctionalCalculus",
+          "count": 2
+        },
+        {
+          "name": "PhysProof",
+          "count": 2
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 1
+        },
+        {
+          "name": "IsSelfAdjoint",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.SpectralMeasure",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.SpectralMeasure.Represents",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "functionalCalculus_polynomial"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.SpectralTheorem"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (E : PhysProof.ProjectionValuedMeasure H) (f g : ℝ → ℂ) (hf : ∃ C, ∀ (t : ℝ), ‖f t‖ ≤ C) (hg : ∃ C,",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "sorry",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.ProjectionValuedMeasure",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "ProjectionValuedMeasure.integralBounded_comp"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (A : PhysProof.UnboundedOperator H) (hsa : A.IsSelfAdjoint) (E : PhysProof.SpectralMeasure A hsa), ",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "IsExtensionOf",
+          "count": 2
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 1
+        },
+        {
+          "name": "IsSelfAdjoint",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.SpectralMeasure",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.SpectralMeasure.Represents",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "stones_theorem_forward"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (G : PhysProof.StronglyContUnitaryGroup H), Function.Surjective ⇑(G.generator.shiftByScalar (-Compl",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.StronglyContUnitaryGroup",
+          "count": 1
+        },
+        {
+          "name": "Function.Surjective",
+          "count": 1
+        },
+        {
+          "name": "Complex.I",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (G : PhysProof.StronglyContUnitaryGroup H), Function.Surjective ⇑(G.generator.shiftByScalar Complex",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.StronglyContUnitaryGroup",
+          "count": 1
+        },
+        {
+          "name": "Function.Surjective",
+          "count": 1
+        },
+        {
+          "name": "Complex.I",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem"
+      ]
+    },
+    {
+      "pattern": "∀ {n : ℕ} (H : PhysProof.RatHermitian n), (H.toRealMatrix.map fun r => ↑r).IsHermitian",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.RatHermitian",
+          "count": 1
+        },
+        {
+          "name": "IsHermitian",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "RatHermitian.isHermitian"
+      ],
+      "files": [
+        "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral"
+      ]
+    },
+    {
+      "pattern": "{n : ℕ} → PhysProof.RatHermitian n → 2 ≤ n → PhysProof.ComputableReal",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.RatHermitian",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.ComputableReal",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "RatHermitian.computableSpectralGap"
+      ],
+      "files": [
+        "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral"
+      ]
+    },
+    {
+      "pattern": "∀ (n : ℕ), 2 ≤ n → ∀ (ε : ℝ), 0 < ε → ∀ (gap_fn : (Fin (n * n) → ℝ) → Fin 1 → ℝ) (_cert : PhysProof.CertifiedNeuralApprox (n * n) 1 gap_fn Set.univ), _cert.ε ≤ ε → ∀ (x : Fin (n * n) → ℝ), (∀ (i : Fin",
+      "head": "forall",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.CertifiedNeuralApprox",
+          "count": 1
+        },
+        {
+          "name": "Set.univ",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.reluMLP",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "neural_certified_gap_detection"
+      ],
+      "files": [
+        "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation"
+      ]
+    },
+    {
+      "pattern": "∀ (max_dim : ℕ) (ε : ℝ), 0 < ε → ∃ net, net.ε ≤ ε",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        }
+      ],
+      "key_constants": [],
+      "example_count": 1,
+      "examples": [
+        "neural_extends_bf_gap_detector"
+      ],
+      "files": [
+        "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation"
+      ]
+    },
+    {
+      "pattern": "∀ (byte0 : UInt8) (tail : List UInt8), tail.length = 31 → (tail.any fun x => x != 0) = true → PhysProof.bfRunOnInput PhysProof.gapDetectorBitmapAST (byte0 :: tail) 22000 = some (PhysProof.bitmapExpect",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "UInt8",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.bfRunOnInput",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.gapDetectorBitmapAST",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.bitmapExpected",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "bitmap_any_nonzero_tail_eq"
+      ],
+      "files": [
+        "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation"
+      ]
+    },
+    {
+      "pattern": "PhysProof.RegisterMachine → List PhysProof.BFInstruction",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.RegisterMachine",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BFInstruction",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "compile"
+      ],
+      "files": [
+        "PhysProof.Foundations.ItFromBit.TuringComplete"
+      ]
+    },
+    {
+      "pattern": "∀ (d : Nat), d > 0 → ∀ (rest : List PhysProof.BFInstruction) (s : PhysProof.BFState), ∃ nSteps s', PhysProof.BFMultiStep nSteps (PhysProof.bfMoveL d ++ rest, s) (rest, s') ∧ s'.tape s.pointer = 0 ∧ s'",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        },
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.BFInstruction",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BFState",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BFMultiStep",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.bfMoveL",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "bfMultiStep_bfMoveL"
+      ],
+      "files": [
+        "PhysProof.Foundations.ItFromBit.TuringComplete"
+      ]
+    },
+    {
+      "pattern": "∀ (idx : Nat) (instr : PhysProof.RMInstruction) (nRegs : Nat) (running pc nextPc : UInt8) (regs : Fin nRegs → Nat) (s : PhysProof.BFState), PhysProof.InterDispatchState nRegs running pc nextPc regs s ",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.InterDispatchState",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.RMInstruction",
+          "count": 1
+        },
+        {
+          "name": "UInt8",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BFState",
+          "count": 1
+        },
+        {
+          "name": "UInt8.ofNat",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BFMultiStep",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.compileInstruction",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "dispatchBlock_nonmatching"
+      ],
+      "files": [
+        "PhysProof.Foundations.ItFromBit.TuringComplete"
+      ]
+    },
+    {
+      "pattern": "∀ (idx nRegs : Nat) (pc nextPc : UInt8) (regs : Fin nRegs → Nat) (s : PhysProof.BFState), PhysProof.InterDispatchState nRegs 1 pc nextPc regs s → UInt8.ofNat idx = pc → ∃ nSteps s', PhysProof.BFMultiS",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "UInt8.ofNat",
+          "count": 2
+        },
+        {
+          "name": "UInt8",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BFState",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.InterDispatchState",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BFMultiStep",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.compileInstruction",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.RMInstruction.halt",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "dispatchBlock_matching_halt"
+      ],
+      "files": [
+        "PhysProof.Foundations.ItFromBit.TuringComplete"
+      ]
+    },
+    {
+      "pattern": "∀ (idx r nRegs : Nat) (pc nextPc : UInt8) (regs : Fin nRegs → Nat) (s : PhysProof.BFState), PhysProof.InterDispatchState nRegs 1 pc nextPc regs s → UInt8.ofNat idx = pc → ∀ (hr : r < nRegs), ∃ nSteps ",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "UInt8.ofNat",
+          "count": 4
+        },
+        {
+          "name": "UInt8",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BFState",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.InterDispatchState",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BFMultiStep",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.compileInstruction",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.RMInstruction.inc",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "dispatchBlock_matching_inc"
+      ],
+      "files": [
+        "PhysProof.Foundations.ItFromBit.TuringComplete"
+      ]
+    },
+    {
+      "pattern": "∀ (s : PhysProof.BFState), s.pointer = 0 → ∃ nSteps s', PhysProof.BFMultiStep nSteps (PhysProof.finalizationCode✝, s) ([], s') ∧ s'.tape 0 = s.tape 0 ∧ s'.pointer = 0",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.BFState",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BFMultiStep",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.finalizationCode",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "finalization_preserves_cell0"
+      ],
+      "files": [
+        "PhysProof.Foundations.ItFromBit.TuringComplete"
+      ]
+    },
+    {
+      "pattern": "∀ (rm : PhysProof.RegisterMachine) (s : PhysProof.RMState rm.numRegisters) (hpc : s.pc < rm.instructions.length), rm.instructions[s.pc] = PhysProof.RMInstruction.halt → autoParam (rm.instructions.leng",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.compileLoopBody",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.RegisterMachine",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.RMState",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.RMInstruction.halt",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.haltSimulation_of_halt._auto_1",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BFMultiStep",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BFInstruction.loop",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.mkBFState",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "haltSimulation_of_halt"
+      ],
+      "files": [
+        "PhysProof.Foundations.ItFromBit.TuringComplete"
+      ]
+    },
+    {
+      "pattern": "PhysProof.InfSequence → Prop",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.InfSequence",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "MLRandom"
+      ],
+      "files": [
+        "PhysProof.Foundations.Probability.MartinLofRandomness"
+      ]
+    },
+    {
+      "pattern": "(G : Type u) → [inst : Group G] → [inst : TopologicalSpace G] → [IsTopologicalGroup G] → (P : Type u) → [TopologicalSpace P] → Type u",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 2
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "IsTopologicalGroup",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "LieAlgValued1Form"
+      ],
+      "files": [
+        "PhysProof.Geometry.FiberBundle.Connection"
+      ]
+    },
+    {
+      "pattern": "(G : Type u) → [inst : Group G] → [inst : TopologicalSpace G] → [inst : IsTopologicalGroup G] → (P : Type u) → (M : Type u) → [inst : TopologicalSpace P] → [inst : MulAction G P] → [inst : Topological",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 3
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "IsTopologicalGroup",
+          "count": 1
+        },
+        {
+          "name": "MulAction",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.PrincipalBundle",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "ConnectionForm"
+      ],
+      "files": [
+        "PhysProof.Geometry.FiberBundle.Connection"
+      ]
+    },
+    {
+      "pattern": "(G : Type u) → [inst : TopologicalSpace G] → [inst : Group G] → [PhysProof.YMGaugeGroup G] → Type",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.YMGaugeGroup",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "ymLieAlgebra"
+      ],
+      "files": [
+        "PhysProof.Physics.Classical.YangMillsClassical"
+      ]
+    },
+    {
+      "pattern": "{gAlg : Type u} → [inst : NormedAddCommGroup gAlg] → [inst : NormedSpace ℝ gAlg] → (gAlg → gAlg → gAlg) → (gAlg →ₗ[ℝ] gAlg →ₗ[ℝ] ℝ) → (g : ℝ) → 0 < g → PhysProof.GaugeField gAlg → ℝ",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "NormedSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.GaugeField",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "yangMillsAction"
+      ],
+      "files": [
+        "PhysProof.Physics.Classical.YangMillsClassical"
+      ]
+    },
+    {
+      "pattern": "{G : Type u} → [TopologicalSpace G] → [inst : Group G] → {gAlg : Type u} → [inst : NormedAddCommGroup gAlg] → [inst : NormedSpace ℝ gAlg] → (Ad : PhysProof.AdjointRep G gAlg) → (gauge : (Fin 4 → ℝ) → ",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.GaugeField",
+          "count": 2
+        },
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "NormedSpace",
+          "count": 1
+        },
+        {
+          "name": "Ad",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.AdjointRep",
+          "count": 1
+        },
+        {
+          "name": "ContDiff",
+          "count": 1
+        },
+        {
+          "name": "Ad.toFun",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "gaugeTransform"
+      ],
+      "files": [
+        "PhysProof.Physics.Classical.YangMillsClassical"
+      ]
+    },
+    {
+      "pattern": "∀ {gAlg : Type u} [inst : NormedAddCommGroup gAlg] [inst : NormedSpace ℝ gAlg] {G : Type u} [inst : TopologicalSpace G] [inst : Group G] (Ad : PhysProof.AdjointRep G gAlg) (bracket : gAlg → gAlg → gAl",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "Ad.toFun",
+          "count": 3
+        },
+        {
+          "name": "Ad",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.yangMillsAction",
+          "count": 2
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "NormedSpace",
+          "count": 1
+        },
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.AdjointRep",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.GaugeField",
+          "count": 1
+        },
+        {
+          "name": "ContDiff",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "yangMillsAction_gauge_invariant"
+      ],
+      "files": [
+        "PhysProof.Physics.Classical.YangMillsClassical"
+      ]
+    },
+    {
+      "pattern": "∀ {gAlg : Type u} [inst : NormedAddCommGroup gAlg] [inst : NormedSpace ℝ gAlg] (bracket : gAlg → gAlg → gAlg), PhysProof.BracketLeftAdd bracket → PhysProof.BracketRightAdd bracket → PhysProof.BracketJ",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.covariantDerivative",
+          "count": 3
+        },
+        {
+          "name": "PhysProof.fieldStrength",
+          "count": 3
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "NormedSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BracketLeftAdd",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BracketRightAdd",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BracketJacobi",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BracketSkew",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.GaugeField",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "bianchi_identity"
+      ],
+      "files": [
+        "PhysProof.Physics.Classical.YangMillsClassical"
+      ]
+    },
+    {
+      "pattern": "∀ (N : ℕ) (t1 t2 : ℝ), 1 < N → t1 ≠ t2 → ∀ [inst : Fact (0 < 2 * N)], have H := (PhysProof.sshModel N t1 t2).toUnboundedOperator; ∃ (hsa : H.IsSelfAdjoint), ∃ E Δ, PhysProof.HasBandGap H hsa E Δ",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "Fact",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.sshModel",
+          "count": 1
+        },
+        {
+          "name": "IsSelfAdjoint",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.HasBandGap",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "ssh_has_band_gap"
+      ],
+      "files": [
+        "PhysProof.Physics.CondensedMatter.BandGap"
+      ]
+    },
+    {
+      "pattern": "∀ (params : PhysProof.SiliconParams), ∃ N, ∃ (x : Fact (0 < N)), ∃ H_si, have H := H_si.toUnboundedOperator; ∃ (hsa : H.IsSelfAdjoint), ∃ E Δ, PhysProof.HasBandGap H hsa E Δ",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.SiliconParams",
+          "count": 1
+        },
+        {
+          "name": "Fact",
+          "count": 1
+        },
+        {
+          "name": "H_si",
+          "count": 1
+        },
+        {
+          "name": "H_si.toUnboundedOperator",
+          "count": 1
+        },
+        {
+          "name": "IsSelfAdjoint",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.HasBandGap",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "silicon_has_band_gap"
+      ],
+      "files": [
+        "PhysProof.Physics.CondensedMatter.BandGap"
+      ]
+    },
+    {
+      "pattern": "PhysProof.StandardModelGroup →* PhysProof.SU5",
+      "head": "other",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.StandardModelGroup",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.SU5",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "inclSM"
+      ],
+      "files": [
+        "PhysProof.Physics.GUT.GeorgiGlashow"
+      ]
+    },
+    {
+      "pattern": "PhysProof.StandardModelGroup →* PhysProof.PatiSalamGroup",
+      "head": "other",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.StandardModelGroup",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.PatiSalamGroup",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "inclSM_PS"
+      ],
+      "files": [
+        "PhysProof.Physics.GUT.PatiSalam"
+      ]
+    },
+    {
+      "pattern": "PhysProof.StandardModelGroup",
+      "head": "other",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.StandardModelGroup",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "smKernelGenerator"
+      ],
+      "files": [
+        "PhysProof.Physics.GUT.StandardModelGroup"
+      ]
+    },
+    {
+      "pattern": "∀ (v : ℝ), (PhysProof.gutBreakingVEV v).trace = 0",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.gutBreakingVEV",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "gutBreakingVEV_traceless"
+      ],
+      "files": [
+        "PhysProof.Physics.GUT.SymmetryBreaking"
+      ]
+    },
+    {
+      "pattern": "∀ (v : ℝ), (PhysProof.gutBreakingVEV v).conjTranspose = PhysProof.gutBreakingVEV v",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.gutBreakingVEV",
+          "count": 2
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "gutBreakingVEV_hermitian"
+      ],
+      "files": [
+        "PhysProof.Physics.GUT.SymmetryBreaking"
+      ]
+    },
+    {
+      "pattern": "(v : ℝ) → v ≠ 0 → Subgroup PhysProof.SU5",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "Subgroup",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.SU5",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "vevStabilizer"
+      ],
+      "files": [
+        "PhysProof.Physics.GUT.SymmetryBreaking"
+      ]
+    },
+    {
+      "pattern": "PhysProof.MinkowskiSpace → PhysProof.MinkowskiSpace → Set PhysProof.MinkowskiSpace",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.MinkowskiSpace",
+          "count": 3
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "DoubleCone"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Axioms.HaagKastler"
+      ]
+    },
+    {
+      "pattern": "Set PhysProof.MinkowskiSpace → Set PhysProof.MinkowskiSpace",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.MinkowskiSpace",
+          "count": 2
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "causalComplement"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Axioms.HaagKastler"
+      ]
+    },
+    {
+      "pattern": "Type (max (w + 1) (x + 1))",
+      "head": "other",
+      "tactics": [],
+      "key_constants": [],
+      "example_count": 1,
+      "examples": [
+        "HKTheory"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Axioms.HaagKastler"
+      ]
+    },
+    {
+      "pattern": "(𝒜 : Type u) → [inst : NonUnitalCStarAlgebra 𝒜] → [inst : PartialOrder 𝒜] → [StarOrderedRing 𝒜] → (𝒜 →ₚ[ℂ] ℂ) → Type u",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "NonUnitalCStarAlgebra",
+          "count": 1
+        },
+        {
+          "name": "PartialOrder",
+          "count": 1
+        },
+        {
+          "name": "StarOrderedRing",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "GNS_Hilbert"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Axioms.HaagKastler"
+      ]
+    },
+    {
+      "pattern": "PhysProof.HKTheory → ℝ → Prop",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.HKTheory",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "HKTheory.hasMassGap"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Axioms.HaagKastler"
+      ]
+    },
+    {
+      "pattern": "PhysProof.OSTheory → PhysProof.ReflPos.ReflectionPositive",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.OSTheory",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.ReflPos.ReflectionPositive",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "OSTheory.toReflectionPositive"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Axioms.Reconstruction"
+      ]
+    },
+    {
+      "pattern": "PhysProof.OSTheory → Type",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.OSTheory",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "OS_HilbertSpace"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Axioms.Reconstruction"
+      ]
+    },
+    {
+      "pattern": "∀ (os : PhysProof.OSTheory) (τ : ℝ) (hτ : 0 ≤ τ) (f : ↥PhysProof.ReflPos.positiveTimeTestFunctions) (n : ℕ), PhysProof.ReflPos.osForm os.toReflectionPositive ((PhysProof.timeTranslateOnPositiveTime τ ",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.timeTranslateOnPositiveTime",
+          "count": 4
+        },
+        {
+          "name": "PhysProof.ReflPos.osForm",
+          "count": 3
+        },
+        {
+          "name": "PhysProof.OSTheory",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.ReflPos.positiveTimeTestFunctions",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "OS_contraction_iteration"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Axioms.Reconstruction"
+      ]
+    },
+    {
+      "pattern": "(os : PhysProof.OSTheory) → PhysProof.OS_HilbertSpace os → PhysProof.OS_HilbertSpace os",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.OS_HilbertSpace",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.OSTheory",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "OS_Hamiltonian"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Axioms.Reconstruction"
+      ]
+    },
+    {
+      "pattern": "PhysProof.PoincareCover → PhysProof.SchwartzSpace4 → PhysProof.SchwartzSpace4",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.SchwartzSpace4",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.PoincareCover",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "poincareActTestFn"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Axioms.WightmanAxioms"
+      ]
+    },
+    {
+      "pattern": "{FI : Type u} → [inst : Fintype FI] → [inst : DecidableEq FI] → {H : Type u} → [inst : NormedAddCommGroup H] → [inst : InnerProductSpace ℂ H] → [inst : CompleteSpace H] → PhysProof.WightmanTheory FI H",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "FI",
+          "count": 4
+        },
+        {
+          "name": "PhysProof.MinkowskiSpace",
+          "count": 3
+        },
+        {
+          "name": "Fintype",
+          "count": 1
+        },
+        {
+          "name": "DecidableEq",
+          "count": 1
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.WightmanTheory",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "WightmanTheory.hasClassicalLimit"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Axioms.WightmanAxioms"
+      ]
+    },
+    {
+      "pattern": "PhysProof.Constructive.RGFlow → PhysProof.Constructive.SchwingerFamily → Prop",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.Constructive.RGFlow",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.Constructive.SchwingerFamily",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "ContinuumLimitExists"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Constructive.ContinuumLimit"
+      ]
+    },
+    {
+      "pattern": "ℝ → Prop",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [],
+      "example_count": 1,
+      "examples": [
+        "ContinuumMassGap"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Constructive.ContinuumLimit"
+      ]
+    },
+    {
+      "pattern": "∀ (N : ℕ), 2 ≤ N → ∃ rg, PhysProof.Constructive.AsymptoticFreedom rg ∧ rg.betaFunction = fun g => -PhysProof.Constructive.betaCoefficient_SUN N * g ^ 3",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        },
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.Constructive.AsymptoticFreedom",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.Constructive.betaCoefficient_SUN",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "asymptotic_freedom_SUN"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Constructive.RenormalizationGroup"
+      ]
+    },
+    {
+      "pattern": "∀ (d : ℕ), 2 ≤ d → ∀ (family : PhysProof.Constructive.FiniteVolumeSchwingerFamily d), (∃ m C, 0 < m ∧ 0 < C) → ∀ (Δ₀ : ℝ), 0 < Δ₀ → (∀ (L : ℕ), 0 < L → ∃ os_L, os_L.hasMassGap Δ₀) → ∃ os_inf, os_inf.h",
+      "head": "forall",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.Constructive.FiniteVolumeSchwingerFamily",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "thermodynamic_limit_exists"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit"
+      ]
+    },
+    {
+      "pattern": "∀ (d : ℕ), 2 ≤ d → ∀ (family : PhysProof.Constructive.FiniteVolumeSchwingerFamily d) (Δ₀ : ℝ), 0 < Δ₀ → (∀ (L : ℕ), 0 < L → ∃ os_L, os_L.hasMassGap Δ₀) → ∃ os_inf, os_inf.hasMassGap Δ₀",
+      "head": "forall",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.Constructive.FiniteVolumeSchwingerFamily",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "thermodynamic_limit_preserves_OS"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit"
+      ]
+    },
+    {
+      "pattern": "∀ (d : ℕ), 2 ≤ d → ∀ (Δ₀ : ℝ), 0 < Δ₀ → ∀ (family : PhysProof.Constructive.FiniteVolumeSchwingerFamily d), (∀ (L : ℕ), 0 < L → ∃ os_L, os_L.hasMassGap Δ₀) → ∃ os_inf, os_inf.hasMassGap Δ₀",
+      "head": "forall",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.Constructive.FiniteVolumeSchwingerFamily",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "thermodynamic_limit_preserves_gap"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit"
+      ]
+    },
+    {
+      "pattern": "ℕ → ℕ → (G : Type u) → [Group G] → [inst : TopologicalSpace G] → [CompactSpace G] → [MeasurableSpace G] → Type u",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "CompactSpace",
+          "count": 1
+        },
+        {
+          "name": "MeasurableSpace",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "SpatialLatticeHilbert"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Constructive.TransferMatrix"
+      ]
+    },
+    {
+      "pattern": "(G : Type u) → [inst : Group G] → [inst : TopologicalSpace G] → [inst : CompactSpace G] → [inst : MeasurableSpace G] → (d L : ℕ) → ℝ → MeasureTheory.Measure G → ((Fin ((d - 1) * L ^ (d - 1)) → G) → (F",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.Constructive.SpatialLatticeHilbert",
+          "count": 2
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "CompactSpace",
+          "count": 1
+        },
+        {
+          "name": "MeasurableSpace",
+          "count": 1
+        },
+        {
+          "name": "MeasureTheory.Measure",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "transferMatrix"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Constructive.TransferMatrix"
+      ]
+    },
+    {
+      "pattern": "(G : Type u) → [inst : MeasurableSpace G] → (d L Nt : ℕ) → ℝ → MeasureTheory.Measure G → ((Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ) → 0 < Nt → ℝ",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "Nt",
+          "count": 2
+        },
+        {
+          "name": "MeasurableSpace",
+          "count": 1
+        },
+        {
+          "name": "MeasureTheory.Measure",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "partitionFunction"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Constructive.TransferMatrix"
+      ]
+    },
+    {
+      "pattern": "∀ (os : PhysProof.OSTheory) (Δ : ℝ), 0 < Δ → os.hasMassGap Δ → ∃ C, 0 < C ∧ ∀ (τ : ℝ), 1 ≤ τ → ∃ S₂_value, |S₂_value| ≤ C * Real.exp (-Δ * τ)",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.OSTheory",
+          "count": 1
+        },
+        {
+          "name": "Real.exp",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "schwinger_two_point_decay"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Constructive.WickRotation"
+      ]
+    },
+    {
+      "pattern": "(h : Type u) → [inst : NormedAddCommGroup h] → [inst : InnerProductSpace ℂ h] → (n : ℕ) → NormedAddCommGroup (PhysProof.BosonNParticleSpace h n)",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 2
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.BosonNParticleSpace",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "BosonNParticleSpace.instNormedAddCommGroup"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.FreeField.FockSpace"
+      ]
+    },
+    {
+      "pattern": "(h : Type u) → [inst : NormedAddCommGroup h] → [InnerProductSpace ℂ h] → [CompleteSpace h] → Type u",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "BoseFockSpace"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.FreeField.FockSpace"
+      ]
+    },
+    {
+      "pattern": "(m : ℝ) → 0 < m → MeasureTheory.Measure (EuclideanSpace ℝ (Fin 3))",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "MeasureTheory.Measure",
+          "count": 1
+        },
+        {
+          "name": "EuclideanSpace",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "massShellMeasure"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.FreeField.ScalarField"
+      ]
+    },
+    {
+      "pattern": "∀ (m : ℝ) (hm : 0 < m), Function.HasTemperateGrowth (PhysProof.massShellEmbed m hm)",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "Function.HasTemperateGrowth",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.massShellEmbed",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "massShellEmbed_hasTemperateGrowth"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.FreeField.ScalarField"
+      ]
+    },
+    {
+      "pattern": "(_m : ℝ) → 0 < _m → Type",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [],
+      "example_count": 1,
+      "examples": [
+        "OneParticleSpace"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.FreeField.ScalarField"
+      ]
+    },
+    {
+      "pattern": "∀ (m : ℝ) (hm : 0 < m) (f : PhysProof.SchwartzSpace4), MeasureTheory.MemLp (PhysProof.massShellRestrictionFn m hm f) 2 (PhysProof.massShellMeasure m hm)",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.SchwartzSpace4",
+          "count": 1
+        },
+        {
+          "name": "MeasureTheory.MemLp",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.massShellRestrictionFn",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.massShellMeasure",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "massShellRestrictionFn_memLp"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.FreeField.ScalarField"
+      ]
+    },
+    {
+      "pattern": "(m : ℝ) → (hm : 0 < m) → PhysProof.SchwartzSpace4 → PhysProof.OneParticleSpace m hm",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.SchwartzSpace4",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.OneParticleSpace",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "massShellRestriction"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.FreeField.ScalarField"
+      ]
+    },
+    {
+      "pattern": "∀ (m : ℝ) (hm : 0 < m), ∃ f, PhysProof.massShellRestriction m hm f ≠ 0",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.massShellRestriction",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "massShellRestriction_nonzero"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.FreeField.ScalarField"
+      ]
+    },
+    {
+      "pattern": "∀ (m : ℝ) (hm : 0 < m), (PhysProof.freeScalarField m hm).isNontrivial",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.freeScalarField",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "freeScalarField_isWightman"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.FreeField.ScalarField"
+      ]
+    },
+    {
+      "pattern": "∀ (m : ℝ) (hm : 0 < m) (f g : PhysProof.SchwartzSpace4), PhysProof.smearedWightmanFunction (PhysProof.freeScalarField m hm) [((), f), ((), g)] = inner ℂ (PhysProof.massShellRestriction m hm f) (PhysPr",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.massShellRestriction",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.SchwartzSpace4",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.smearedWightmanFunction",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.freeScalarField",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "freeScalarField_twoPoint"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.FreeField.ScalarField"
+      ]
+    },
+    {
+      "pattern": "((Fin 4 → ℝ) → ℝ) → ℕ",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [],
+      "example_count": 1,
+      "examples": [
+        "scalingDegree"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser"
+      ]
+    },
+    {
+      "pattern": "∀ (T : (Fin 4 → ℝ) → ℝ) (_sd : ℕ), ∃ T', ∀ (x : Fin 4 → ℝ), x ≠ 0 → T' x = T x",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        }
+      ],
+      "key_constants": [],
+      "example_count": 1,
+      "examples": [
+        "distribution_extension_exists"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser"
+      ]
+    },
+    {
+      "pattern": "∀ (ψ : ℝ → ℂ), ContDiff ℝ 2 ψ → ∀ (x : ℝ), PhysProof.annihilationOp (PhysProof.creationOp ψ) x - PhysProof.creationOp (PhysProof.annihilationOp ψ) x = ψ x",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.annihilationOp",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.creationOp",
+          "count": 2
+        },
+        {
+          "name": "ContDiff",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "ccr"
+      ],
+      "files": [
+        "PhysProof.Physics.Quantum.HarmonicOscillator"
+      ]
+    },
+    {
+      "pattern": "ℕ → ℝ → ℂ",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [],
+      "example_count": 1,
+      "examples": [
+        "hermiteFunction"
+      ],
+      "files": [
+        "PhysProof.Physics.Quantum.HarmonicOscillator"
+      ]
+    },
+    {
+      "pattern": "∀ (n : ℕ) (x : ℝ), PhysProof.numberOp (PhysProof.hermiteFunction n) x = ↑n * PhysProof.hermiteFunction n x",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.hermiteFunction",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.numberOp",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "hermiteFunction_eigenstate"
+      ],
+      "files": [
+        "PhysProof.Physics.Quantum.HarmonicOscillator"
+      ]
+    },
+    {
+      "pattern": "∀ (m n : ℕ), ∫ (x : ℝ), (starRingEnd ℂ) (PhysProof.hermiteFunction m x) * PhysProof.hermiteFunction n x = if m = n then 1 else 0",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        },
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.hermiteFunction",
+          "count": 2
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "hermiteFunction_orthonormal"
+      ],
+      "files": [
+        "PhysProof.Physics.Quantum.HarmonicOscillator"
+      ]
+    },
+    {
+      "pattern": "∀ (ω : ℝ) (hω : 0 < ω) (x : ℝ), PhysProof.HO_Hamiltonian ω hω (PhysProof.hermiteFunction 0) x = ↑ω / 2 * PhysProof.hermiteFunction 0 x",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.hermiteFunction",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.HO_Hamiltonian",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "HO_ground_state_energy"
+      ],
+      "files": [
+        "PhysProof.Physics.Quantum.HarmonicOscillator"
+      ]
+    },
+    {
+      "pattern": "ℂ → ℝ → ℂ",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [],
+      "example_count": 1,
+      "examples": [
+        "coherentState"
+      ],
+      "files": [
+        "PhysProof.Physics.Quantum.HarmonicOscillator"
+      ]
+    },
+    {
+      "pattern": "∀ (α : ℂ) (x : ℝ), PhysProof.annihilationOp (PhysProof.coherentState α) x = α * PhysProof.coherentState α x",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.coherentState",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.annihilationOp",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "coherentState_eigenstate"
+      ],
+      "files": [
+        "PhysProof.Physics.Quantum.HarmonicOscillator"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (T : PhysProof.Observable H) (ψ₀ : PhysProof.QuantumState H) (t : ℝ), HasDerivAt (PhysProof.Schrodi",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.SchrodingerSolution",
+          "count": 2
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.Observable",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.QuantumState",
+          "count": 1
+        },
+        {
+          "name": "HasDerivAt",
+          "count": 1
+        },
+        {
+          "name": "Complex.I",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "schrodinger_equation"
+      ],
+      "files": [
+        "PhysProof.Physics.Quantum.SchrodingerEquation"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (T : PhysProof.Observable H) (ψ₀ : PhysProof.QuantumState H) (t : ℝ), ‖PhysProof.SchrodingerSolutio",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.Observable",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.QuantumState",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.SchrodingerSolution",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "schrodinger_unitarity"
+      ],
+      "files": [
+        "PhysProof.Physics.Quantum.SchrodingerEquation"
+      ]
+    },
+    {
+      "pattern": "(m : ℝ) → 0 < m → (EuclideanSpace ℝ (Fin 3) → ℝ) → (ℝ → EuclideanSpace ℝ (Fin 3) → ℂ) → Prop",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "EuclideanSpace",
+          "count": 2
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "schrodingerWavefunction"
+      ],
+      "files": [
+        "PhysProof.Physics.Quantum.SchrodingerEquation"
+      ]
+    },
+    {
+      "pattern": "∀ (m : ℝ) (hm : 0 < m) (V : EuclideanSpace ℝ (Fin 3) → ℝ) (ψ : ℝ → EuclideanSpace ℝ (Fin 3) → ℂ), PhysProof.schrodingerWavefunction m hm V ψ → ∫ (x : EuclideanSpace ℝ (Fin 3)), ‖ψ 0 x‖ ^ 2 = 1 → (Diff",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "EuclideanSpace",
+          "count": 6
+        },
+        {
+          "name": "PhysProof.schrodingerWavefunction",
+          "count": 1
+        },
+        {
+          "name": "Differentiable",
+          "count": 1
+        },
+        {
+          "name": "HasDerivAt",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "born_rule_preserved"
+      ],
+      "files": [
+        "PhysProof.Physics.Quantum.SchrodingerEquation"
+      ]
+    },
+    {
+      "pattern": "{G : Type u} → [inst : Group G] → {N : ℕ} → PhysProof.LatticeGaugeField G N → PhysProof.LatticePlaquette N → G",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.LatticeGaugeField",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.LatticePlaquette",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "plaquetteHolonomy"
+      ],
+      "files": [
+        "PhysProof.Targets.MassGapFromLattice"
+      ]
+    },
+    {
+      "pattern": "{G : Type u} → [inst : Group G] → {N : ℕ} → ℝ → (G → ℝ) → ℕ → PhysProof.LatticeGaugeField G N → ℝ",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.LatticeGaugeField",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "wilsonAction"
+      ],
+      "files": [
+        "PhysProof.Targets.MassGapFromLattice"
+      ]
+    },
+    {
+      "pattern": "∀ {G : Type u} [inst : TopologicalSpace G] [inst : Group G] [PhysProof.CompactSimpleLieGroup G] (_g : ℝ), 0 < _g → ∀ (a : ℝ), 0 < a → ∃ correction, |correction| ≤ a ^ 2",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.CompactSimpleLieGroup",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "wilsonAction_continuum_limit"
+      ],
+      "files": [
+        "PhysProof.Targets.MassGapFromLattice"
+      ]
+    },
+    {
+      "pattern": "(G : Type u) → [inst : TopologicalSpace G] → [inst : Group G] → [IsTopologicalGroup G] → [CompactSpace G] → ℕ → Type u",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "IsTopologicalGroup",
+          "count": 1
+        },
+        {
+          "name": "CompactSpace",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "TimesliceHilbert"
+      ],
+      "files": [
+        "PhysProof.Targets.MassGapFromLattice"
+      ]
+    },
+    {
+      "pattern": "{G : Type u} → [inst : TopologicalSpace G] → [inst : Group G] → [IsTopologicalGroup G] → [CompactSpace G] → [PhysProof.CompactSimpleLieGroup G] → {N : ℕ} → ℝ → (G → ℝ) → ℕ → PhysProof.SpatialGaugeConf",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.SpatialGaugeConfig",
+          "count": 2
+        },
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "IsTopologicalGroup",
+          "count": 1
+        },
+        {
+          "name": "CompactSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.CompactSimpleLieGroup",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.SpatialSite",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "temporalPlaquetteAction"
+      ],
+      "files": [
+        "PhysProof.Targets.MassGapFromLattice"
+      ]
+    },
+    {
+      "pattern": "{G : Type u} → [inst : TopologicalSpace G] → [inst : Group G] → [inst : IsTopologicalGroup G] → [inst : CompactSpace G] → [PhysProof.CompactSimpleLieGroup G] → {N : ℕ} → ℝ → ℝ → PhysProof.TimesliceHil",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.TimesliceHilbert",
+          "count": 2
+        },
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "IsTopologicalGroup",
+          "count": 1
+        },
+        {
+          "name": "CompactSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.CompactSimpleLieGroup",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "latticeHamiltonian"
+      ],
+      "files": [
+        "PhysProof.Targets.MassGapFromLattice"
+      ]
+    },
+    {
+      "pattern": "{G : Type u} → [inst : TopologicalSpace G] → [inst : Group G] → [IsTopologicalGroup G] → [CompactSpace G] → [PhysProof.CompactSimpleLieGroup G] → {N : ℕ} → ℝ → ℝ → ℝ",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "IsTopologicalGroup",
+          "count": 1
+        },
+        {
+          "name": "CompactSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.CompactSimpleLieGroup",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "latticeMassGap"
+      ],
+      "files": [
+        "PhysProof.Targets.MassGapFromLattice"
+      ]
+    },
+    {
+      "pattern": "∀ (G : Type u) [inst : TopologicalSpace G] [inst : Group G] [IsTopologicalGroup G] [CompactSpace G] [PhysProof.CompactSimpleLieGroup G] (N : ℕ) (β : ℝ), 0 < β → ∃ C, 0 < C ∧ C ≤ 1",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "IsTopologicalGroup",
+          "count": 1
+        },
+        {
+          "name": "CompactSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.CompactSimpleLieGroup",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "transferMatrix_bounded"
+      ],
+      "files": [
+        "PhysProof.Targets.MassGapFromLattice"
+      ]
+    },
+    {
+      "pattern": "(G : Type u) → [inst : TopologicalSpace G] → [inst : Group G] → [PhysProof.CompactSimpleLieGroup G] → Type",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.CompactSimpleLieGroup",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "YMConfigSpace"
+      ],
+      "files": [
+        "PhysProof.Targets.MassGapFromOS"
+      ]
+    },
+    {
+      "pattern": "{G : Type u} → [inst : TopologicalSpace G] → [inst : Group G] → [PhysProof.CompactSimpleLieGroup G] → {gAlg : Type u} → [inst : NormedAddCommGroup gAlg] → [inst : NormedSpace ℝ gAlg] → [inst : LieRing",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.CompactSimpleLieGroup",
+          "count": 1
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "NormedSpace",
+          "count": 1
+        },
+        {
+          "name": "LieRing",
+          "count": 1
+        },
+        {
+          "name": "LieAlgebra",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.GaugeField",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "yangMillsEuclideanAction"
+      ],
+      "files": [
+        "PhysProof.Targets.MassGapFromOS"
+      ]
+    },
+    {
+      "pattern": "{G : Type u} → [inst : TopologicalSpace G] → [inst : Group G] → [PhysProof.CompactSimpleLieGroup G] → (n : ℕ) → PhysProof.SchwingerFunction n",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.CompactSimpleLieGroup",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.SchwingerFunction",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "ymSchwingerFunction"
+      ],
+      "files": [
+        "PhysProof.Targets.MassGapFromOS"
+      ]
+    },
+    {
+      "pattern": "∀ {G : Type u} [inst : TopologicalSpace G] [inst : Group G] [inst : PhysProof.CompactSimpleLieGroup G] (n : ℕ) (R : Matrix (Fin 4) (Fin 4) ℝ), R * R.transpose = 1 → ∀ (a : PhysProof.EuclideanSpace4) (",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.ymSchwingerFunction",
+          "count": 2
+        },
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.CompactSimpleLieGroup",
+          "count": 1
+        },
+        {
+          "name": "Matrix",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.EuclideanSpace4",
+          "count": 1
+        },
+        {
+          "name": "EuclideanSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.euclideanTransformTestFn",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "ym_euclidean_covariance"
+      ],
+      "files": [
+        "PhysProof.Targets.MassGapFromOS"
+      ]
+    },
+    {
+      "pattern": "∀ {G : Type u} [inst : TopologicalSpace G] [inst : Group G] [inst : PhysProof.CompactSimpleLieGroup G] (n k : ℕ) (hk : k < n) (f : EuclideanSpace ℝ (Fin (4 * k)) → ℝ) (g : EuclideanSpace ℝ (Fin (4 * (",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "left",
+          "count": 1
+        },
+        {
+          "name": "right",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "EuclideanSpace",
+          "count": 4
+        },
+        {
+          "name": "WithLp.equiv",
+          "count": 4
+        },
+        {
+          "name": "PhysProof.ymSchwingerFunction",
+          "count": 3
+        },
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.CompactSimpleLieGroup",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.translateLastBlock",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "ym_cluster_decomposition"
+      ],
+      "files": [
+        "PhysProof.Targets.MassGapFromOS"
+      ]
+    },
+    {
+      "pattern": "{G : Type u} → [inst : TopologicalSpace G] → [inst : Group G] → [PhysProof.CompactSimpleLieGroup G] → PhysProof.OSTheory",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "TopologicalSpace",
+          "count": 1
+        },
+        {
+          "name": "Group",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.CompactSimpleLieGroup",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.OSTheory",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "ymOSTheory"
+      ],
+      "files": [
+        "PhysProof.Targets.MassGapFromOS"
+      ]
+    },
+    {
+      "pattern": "{n : ℕ} → (H : Matrix (Fin n) (Fin n) ℝ) → H.IsHermitian → ℝ",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "Matrix",
+          "count": 1
+        },
+        {
+          "name": "IsHermitian",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "spectralGapMatrix"
+      ],
+      "files": [
+        "PhysProof.Targets.NeuralVerification"
+      ]
+    },
+    {
+      "pattern": "(d L : ℕ) → Fin (L * L) → Fin (L * L) → Matrix (Fin (d * d)) (Fin (d * d)) ℂ → Matrix (Fin (d ^ (L * L))) (Fin (d ^ (L * L))) ℂ",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "Matrix",
+          "count": 2
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "embedBondInteraction"
+      ],
+      "files": [
+        "PhysProof.Targets.SpectralGapUndecidability"
+      ]
+    },
+    {
+      "pattern": "∀ (d L : ℕ) (site1 site2 : Fin (L * L)) (h : Matrix (Fin (d * d)) (Fin (d * d)) ℂ), h.IsHermitian → (PhysProof.embedBondInteraction d L site1 site2 h).IsHermitian",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "IsHermitian",
+          "count": 2
+        },
+        {
+          "name": "Matrix",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.embedBondInteraction",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "embedBondInteraction_isHermitian"
+      ],
+      "files": [
+        "PhysProof.Targets.SpectralGapUndecidability"
+      ]
+    },
+    {
+      "pattern": "(desc : PhysProof.LatticeHamiltonianDesc) → (L : ℕ) → Matrix (Fin (desc.localDim ^ (L * L))) (Fin (desc.localDim ^ (L * L))) ℂ",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.LatticeHamiltonianDesc",
+          "count": 1
+        },
+        {
+          "name": "Matrix",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "LatticeHamiltonianDesc.finiteVolumeHamiltonian"
+      ],
+      "files": [
+        "PhysProof.Targets.SpectralGapUndecidability"
+      ]
+    },
+    {
+      "pattern": "∀ (desc : PhysProof.LatticeHamiltonianDesc) (L : ℕ), desc.interaction.IsHermitian → (desc.finiteVolumeHamiltonian L).IsHermitian",
+      "head": "forall",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "IsHermitian",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.LatticeHamiltonianDesc",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian"
+      ],
+      "files": [
+        "PhysProof.Targets.SpectralGapUndecidability"
+      ]
+    },
+    {
+      "pattern": "PhysProof.LatticeHamiltonianDesc → ℕ → ℝ",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.LatticeHamiltonianDesc",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "LatticeHamiltonianDesc.finiteVolumeGap"
+      ],
+      "files": [
+        "PhysProof.Targets.SpectralGapUndecidability"
+      ]
+    },
+    {
+      "pattern": "PhysProof.LatticeHamiltonianDesc → Prop",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.LatticeHamiltonianDesc",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "LatticeHamiltonianDesc.hasSpectralGap"
+      ],
+      "files": [
+        "PhysProof.Targets.SpectralGapUndecidability"
+      ]
+    },
+    {
+      "pattern": "(∀ (spec : PhysProof.FiniteSpectrum), (∃ Δ, PhysProof.FiniteSpectrumHasGap spec Δ) ↔ PhysProof.hasGap spec = true) ∧ ¬ComputablePred fun desc => desc.hasSpectralGap",
+      "head": "eq",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.FiniteSpectrum",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.FiniteSpectrumHasGap",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.hasGap",
+          "count": 1
+        },
+        {
+          "name": "ComputablePred",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "gap_detector_correct_but_not_universal"
+      ],
+      "files": [
+        "PhysProof.Targets.SpectralGapUndecidability"
+      ]
+    },
+    {
+      "pattern": "PhysProof.LatticeHamiltonianDesc → ℕ → Prop",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.LatticeHamiltonianDesc",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "LatticeHamiltonianDesc.finiteVolumeHasGap"
+      ],
+      "files": [
+        "PhysProof.Targets.SpectralGapUndecidability"
+      ]
+    },
+    {
+      "pattern": "{H : Type u} → [inst : NormedAddCommGroup H] → [inst : InnerProductSpace ℂ H] → [inst : FiniteDimensional ℂ H] → (ψ : H) → ‖ψ‖ = 1 → PhysProof.QuantumDarwinism.DensityOperator H",
+      "head": "eq",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "FiniteDimensional",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.DensityOperator",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "pureStateDensity"
+      ],
+      "files": [
+        "PhysProof.Foundations.QuantumDarwinism.DensityOperator"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : FiniteDimensional ℂ H] (ψ : H) (hψ : ‖ψ‖ = 1), (PhysProof.QuantumDarwinism.pureStateDensity ψ hψ).IsPure",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "FiniteDimensional",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.pureStateDensity",
+          "count": 1
+        },
+        {
+          "name": "IsPure",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "pureStateDensity_isPure"
+      ],
+      "files": [
+        "PhysProof.Foundations.QuantumDarwinism.DensityOperator"
+      ]
+    },
+    {
+      "pattern": "{H : Type u} → [inst : NormedAddCommGroup H] → [inst : InnerProductSpace ℂ H] → [inst : FiniteDimensional ℂ H] → PhysProof.QuantumDarwinism.DensityOperator H → ℝ",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "FiniteDimensional",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.DensityOperator",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "vonNeumannEntropy"
+      ],
+      "files": [
+        "PhysProof.Foundations.QuantumDarwinism.DensityOperator"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : FiniteDimensional ℂ H] (ρ : PhysProof.QuantumDarwinism.DensityOperator H), 0 ≤ PhysProof.QuantumDarwinism.vonNeumann",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "FiniteDimensional",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.DensityOperator",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.vonNeumannEntropy",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "vonNeumannEntropy_nonneg"
+      ],
+      "files": [
+        "PhysProof.Foundations.QuantumDarwinism.DensityOperator"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : FiniteDimensional ℂ H] (ρ : PhysProof.QuantumDarwinism.DensityOperator H), PhysProof.QuantumDarwinism.vonNeumannEntr",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "left",
+          "count": 1
+        },
+        {
+          "name": "right",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "FiniteDimensional",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.DensityOperator",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.vonNeumannEntropy",
+          "count": 1
+        },
+        {
+          "name": "IsPure",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "vonNeumannEntropy_zero_iff_pure"
+      ],
+      "files": [
+        "PhysProof.Foundations.QuantumDarwinism.DensityOperator"
+      ]
+    },
+    {
+      "pattern": "{N : ℕ} → PhysProof.QuantumDarwinism.QDarwinismSetup N → Finset (Fin N) → ℝ",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.QuantumDarwinism.QDarwinismSetup",
+          "count": 1
+        },
+        {
+          "name": "Finset",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "fragmentMutualInfo"
+      ],
+      "files": [
+        "PhysProof.Foundations.QuantumDarwinism.Redundancy"
+      ]
+    },
+    {
+      "pattern": "∀ {N : ℕ}, 0 < N → ∀ (setup : PhysProof.QuantumDarwinism.QDarwinismSetup N) (δ : ℝ), 0 < δ → δ < 1 → ∀ (η : ℝ), 0 < η → (∀ (F : Finset (Fin N)), PhysProof.QuantumDarwinism.fragmentMutualInfo setup F ≥",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.QuantumDarwinism.fragmentMutualInfo",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.QDarwinismSetup",
+          "count": 1
+        },
+        {
+          "name": "Finset",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.redundancy",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "redundancy_scales_linearly"
+      ],
+      "files": [
+        "PhysProof.Foundations.QuantumDarwinism.Redundancy"
+      ]
+    },
+    {
+      "pattern": "∀ {N : ℕ} (setup : PhysProof.QuantumDarwinism.QDarwinismSetup N) (F : Finset (Fin N)), PhysProof.QuantumDarwinism.PureGlobalState setup → PhysProof.QuantumDarwinism.fragmentMutualInfo setup F + PhysPr",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.QuantumDarwinism.fragmentMutualInfo",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.QDarwinismSetup",
+          "count": 1
+        },
+        {
+          "name": "Finset",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.QuantumDarwinism.PureGlobalState",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "complementary_redundancy"
+      ],
+      "files": [
+        "PhysProof.Foundations.QuantumDarwinism.Redundancy"
+      ]
+    },
+    {
+      "pattern": "∀ (h : ↥(Matrix.specialUnitaryGroup (Fin 3) ℂ)) (g : ↥(Matrix.specialUnitaryGroup (Fin 2) ℂ)) (α : Circle), PhysProof.inclSM_SU5 h g α ∈ Matrix.specialUnitaryGroup (Fin 5) ℂ",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "Matrix.specialUnitaryGroup",
+          "count": 3
+        },
+        {
+          "name": "Circle",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.inclSM_SU5",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "inclSM_SU5_mem"
+      ],
+      "files": [
+        "PhysProof.Physics.GUT.GeorgiGlashow"
+      ]
+    },
+    {
+      "pattern": "PhysProof.LieGroupRep PhysProof.SU5 (Fin 5 → ℂ)",
+      "head": "arrow",
+      "tactics": [],
+      "key_constants": [
+        {
+          "name": "PhysProof.LieGroupRep",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.SU5",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "fiveBarRep"
+      ],
+      "files": [
+        "PhysProof.Physics.GUT.GeorgiGlashow"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (E : PhysProof.ProjectionValuedMeasure H) (n m : ℕ), n ≤ m → ∀ (x : H), (∑ k ∈ Finset.range (2 * n ",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "Finset.range",
+          "count": 2
+        },
+        {
+          "name": "Set.Ico",
+          "count": 2
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.ProjectionValuedMeasure",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "sum_norm_sq_proj_mono"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+      ]
+    },
+    {
+      "pattern": "∀ (os : PhysProof.OSTheory) (τ : ℝ) (hτ : 0 ≤ τ) (f : ↥PhysProof.ReflPos.positiveTimeTestFunctions), PhysProof.ReflPos.osForm os.toReflectionPositive ((PhysProof.timeTranslateOnPositiveTime τ hτ) f) (",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "omega",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "PhysProof.ReflPos.osForm",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.timeTranslateOnPositiveTime",
+          "count": 2
+        },
+        {
+          "name": "PhysProof.OSTheory",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.ReflPos.positiveTimeTestFunctions",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "OS_contraction_property"
+      ],
+      "files": [
+        "PhysProof.Physics.QFT.Axioms.Reconstruction"
+      ]
+    }
+  ]
+}

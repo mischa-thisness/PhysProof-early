@@ -1,0 +1,482 @@
+{
+  "generated": "2026-04-01T08:40:29.769640",
+  "pattern_count": 15,
+  "patterns": [
+    {
+      "name": "forall_rw/simp",
+      "tactics": [
+        "rw/simp"
+      ],
+      "frequency": 21,
+      "type_heads": {
+        "forall": 20,
+        "other": 1
+      },
+      "key_constants": [
+        "NormedAddCommGroup",
+        "InnerProductSpace",
+        "CompleteSpace",
+        "UInt8.ofNat",
+        "H_S"
+      ],
+      "examples": [
+        "character_conj_class",
+        "euclideanTimeReflection_involutive",
+        "hilbertSchmidtNormSq_basis_independent",
+        "norm_stepApprox_le",
+        "spectralUnitaryGroup_map_add"
+      ],
+      "modules": [
+        "PhysProof.Algebra.LieGroup.Representations",
+        "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
+        "PhysProof.Analysis.HilbertSchmidt",
+        "PhysProof.Analysis.UnboundedOperator.Semigroup",
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+        "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation",
+        "PhysProof.Foundations.ItFromBit.TuringComplete",
+        "PhysProof.Foundations.QuantumDarwinism.DensityOperator",
+        "PhysProof.Foundations.QuantumDarwinism.Envariance",
+        "PhysProof.Foundations.QuantumDarwinism.Redundancy",
+        "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+        "PhysProof.Physics.Classical.YangMillsClassical",
+        "PhysProof.Physics.GUT.SymmetryBreaking",
+        "PhysProof.Physics.Quantum.HarmonicOscillator",
+        "PhysProof.Targets.SpectralGapUndecidability"
+      ],
+      "description": "Use [rw/simp] for goals of type [forall, other]"
+    },
+    {
+      "name": "forall_rfl+rw/simp",
+      "tactics": [
+        "rfl",
+        "rw/simp"
+      ],
+      "frequency": 14,
+      "type_heads": {
+        "forall": 14
+      },
+      "key_constants": [
+        "NormedAddCommGroup",
+        "InnerProductSpace",
+        "CompleteSpace",
+        "H_S",
+        "H_E"
+      ],
+      "examples": [
+        "boundedTransformClm_isSelfAdjoint",
+        "yosidaApprox_on_domain",
+        "yosida_exp_contraction",
+        "spectralUnitaryOp_inner_preserving",
+        "OS_contraction_iteration"
+      ],
+      "modules": [
+        "PhysProof.Analysis.SpectralTheory.PVMBridge",
+        "PhysProof.Analysis.UnboundedOperator.Semigroup",
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+        "PhysProof.Foundations.QuantumDarwinism.Envariance",
+        "PhysProof.Physics.QFT.Axioms.Reconstruction",
+        "PhysProof.Physics.QFT.FreeField.ScalarField",
+        "PhysProof.Physics.Quantum.HarmonicOscillator",
+        "PhysProof.Physics.Quantum.SchrodingerEquation",
+        "PhysProof.Targets.ItFromBitBridge"
+      ],
+      "description": "Use [rfl, rw/simp] for goals of type [forall]"
+    },
+    {
+      "name": "forall_ext+rfl+rw/simp",
+      "tactics": [
+        "ext",
+        "rfl",
+        "rw/simp",
+        "use/exact ⟨...⟩"
+      ],
+      "frequency": 12,
+      "type_heads": {
+        "forall": 12
+      },
+      "key_constants": [
+        "NormedAddCommGroup",
+        "InnerProductSpace",
+        "CompleteSpace",
+        "TopologicalSpace",
+        "H_S"
+      ],
+      "examples": [
+        "center_finite",
+        "schurs_lemma_endo",
+        "gramSqrt_maps_to_domain",
+        "semigroup_integral_identity",
+        "generator_isClosed"
+      ],
+      "modules": [
+        "PhysProof.Algebra.LieGroup.CompactSimple",
+        "PhysProof.Algebra.LieGroup.Representations",
+        "PhysProof.Analysis.SpectralTheory.PVMBridge",
+        "PhysProof.Analysis.UnboundedOperator.Semigroup",
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+        "PhysProof.Foundations.QuantumDarwinism.Envariance",
+        "PhysProof.Foundations.QuantumDarwinism.Redundancy",
+        "PhysProof.Geometry.FiberBundle.Connection"
+      ],
+      "description": "Use [ext, rfl, rw/simp, use/exact ⟨...⟩] for goals of type [forall]"
+    },
+    {
+      "name": "forall_rfl+rw/simp+use/exact ⟨...⟩",
+      "tactics": [
+        "rfl",
+        "rw/simp",
+        "use/exact ⟨...⟩"
+      ],
+      "frequency": 7,
+      "type_heads": {
+        "forall": 7
+      },
+      "key_constants": [
+        "TopologicalSpace",
+        "PB",
+        "NormedAddCommGroup",
+        "InnerProductSpace",
+        "CompleteSpace"
+      ],
+      "examples": [
+        "continuousKernel_hilbertSchmidtNorm_finite",
+        "lumer_phillips",
+        "spectralGenerator_restriction",
+        "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
+        "horizontal_vertical_split"
+      ],
+      "modules": [
+        "PhysProof.Analysis.HilbertSchmidt",
+        "PhysProof.Analysis.UnboundedOperator.Semigroup",
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+        "PhysProof.Geometry.FiberBundle.Connection",
+        "PhysProof.Physics.CondensedMatter.BandGap"
+      ],
+      "description": "Use [rfl, rw/simp, use/exact ⟨...⟩] for goals of type [forall]"
+    },
+    {
+      "name": "forall_rw/simp+use/exact ⟨...⟩",
+      "tactics": [
+        "rw/simp",
+        "use/exact ⟨...⟩"
+      ],
+      "frequency": 5,
+      "type_heads": {
+        "forall": 5
+      },
+      "key_constants": [
+        "TopologicalSpace",
+        "Group",
+        "IsTopologicalGroup",
+        "PhysProof.LieAlgebraOf",
+        "PhysProof.CompactSimpleLieGroup"
+      ],
+      "examples": [
+        "killingForm_negative_definite",
+        "spectralUnitaryOp_surjective",
+        "neural_extends_bf_gap_detector",
+        "gaugeEquivalent_equiv",
+        "schwinger_two_point_decay"
+      ],
+      "modules": [
+        "PhysProof.Algebra.LieGroup.CompactSimple",
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+        "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+        "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+        "PhysProof.Physics.QFT.Constructive.WickRotation"
+      ],
+      "description": "Use [rw/simp, use/exact ⟨...⟩] for goals of type [forall]"
+    },
+    {
+      "name": "other_omega",
+      "tactics": [
+        "omega"
+      ],
+      "frequency": 5,
+      "type_heads": {
+        "other": 2,
+        "eq": 1,
+        "arrow": 1,
+        "forall": 1
+      },
+      "key_constants": [
+        "PhysProof.CompactSimpleLieGroup",
+        "PhysProof.SpecialUnitaryGroup",
+        "PhysProof.DynkinType.A",
+        "NormedAddCommGroup",
+        "InnerProductSpace"
+      ],
+      "examples": [
+        "SU2_is_compact_simple",
+        "SU3_is_compact_simple",
+        "gluonRep_dim",
+        "UnboundedOperator.IsGroundState",
+        "finalization_preserves_cell0"
+      ],
+      "modules": [
+        "PhysProof.Algebra.LieGroup.CompactSimple",
+        "PhysProof.Algebra.LieGroup.Representations",
+        "PhysProof.Analysis.SpectralGap.CorrelationDecay",
+        "PhysProof.Foundations.ItFromBit.TuringComplete"
+      ],
+      "description": "Use [omega] for goals of type [other, eq, arrow]"
+    },
+    {
+      "name": "forall_omega+rfl+rw/simp",
+      "tactics": [
+        "omega",
+        "rfl",
+        "rw/simp",
+        "use/exact ⟨...⟩"
+      ],
+      "frequency": 5,
+      "type_heads": {
+        "forall": 5
+      },
+      "key_constants": [
+        "PhysProof.compileLoopBody",
+        "PhysProof.ReflPos.osForm",
+        "PhysProof.timeTranslateOnPositiveTime",
+        "PhysProof.RegisterMachine",
+        "PhysProof.RMState"
+      ],
+      "examples": [
+        "det_surjective_onto_U1",
+        "haltSimulation_of_halt",
+        "silicon_has_band_gap",
+        "freeScalarField_isWightman",
+        "OS_contraction_property"
+      ],
+      "modules": [
+        "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+        "PhysProof.Foundations.ItFromBit.TuringComplete",
+        "PhysProof.Physics.CondensedMatter.BandGap",
+        "PhysProof.Physics.QFT.Axioms.Reconstruction",
+        "PhysProof.Physics.QFT.FreeField.ScalarField"
+      ],
+      "description": "Use [omega, rfl, rw/simp, use/exact ⟨...⟩] for goals of type [forall]"
+    },
+    {
+      "name": "forall_use/exact ⟨...⟩",
+      "tactics": [
+        "use/exact ⟨...⟩"
+      ],
+      "frequency": 4,
+      "type_heads": {
+        "forall": 4
+      },
+      "key_constants": [
+        "NormedAddCommGroup",
+        "InnerProductSpace",
+        "CompleteSpace",
+        "PhysProof.UnboundedOperator",
+        "TopologicalSpace"
+      ],
+      "examples": [
+        "hille_yosida",
+        "spectral_theorem",
+        "wilsonAction_continuum_limit",
+        "transferMatrix_bounded"
+      ],
+      "modules": [
+        "PhysProof.Analysis.UnboundedOperator.Semigroup",
+        "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+        "PhysProof.Targets.MassGapFromLattice"
+      ],
+      "description": "Use [use/exact ⟨...⟩] for goals of type [forall]"
+    },
+    {
+      "name": "forall_ext+rw/simp",
+      "tactics": [
+        "ext",
+        "rw/simp"
+      ],
+      "frequency": 3,
+      "type_heads": {
+        "forall": 3
+      },
+      "key_constants": [
+        "Matrix.specialUnitaryGroup",
+        "PhysProof.RatHermitian",
+        "IsHermitian",
+        "PhysProof.gutBreakingVEV",
+        "Circle"
+      ],
+      "examples": [
+        "RatHermitian.isHermitian",
+        "gutBreakingVEV_traceless",
+        "inclSM_SU5_mem"
+      ],
+      "modules": [
+        "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+        "PhysProof.Physics.GUT.GeorgiGlashow",
+        "PhysProof.Physics.GUT.SymmetryBreaking"
+      ],
+      "description": "Use [ext, rw/simp] for goals of type [forall]"
+    },
+    {
+      "name": "forall_ext+rw/simp+use/exact ⟨...⟩",
+      "tactics": [
+        "ext",
+        "rw/simp",
+        "use/exact ⟨...⟩"
+      ],
+      "frequency": 2,
+      "type_heads": {
+        "forall": 2
+      },
+      "key_constants": [
+        "NormedAddCommGroup",
+        "InnerProductSpace",
+        "CompleteSpace",
+        "IsCompactOperator",
+        "PhysProof.massShellRestriction"
+      ],
+      "examples": [
+        "positiveSelfAdjoint_sqrtExists",
+        "massShellRestriction_nonzero"
+      ],
+      "modules": [
+        "PhysProof.Analysis.HilbertSchmidt",
+        "PhysProof.Physics.QFT.FreeField.ScalarField"
+      ],
+      "description": "Use [ext, rw/simp, use/exact ⟨...⟩] for goals of type [forall]"
+    },
+    {
+      "name": "forall_omega+rw/simp",
+      "tactics": [
+        "omega",
+        "rw/simp"
+      ],
+      "frequency": 2,
+      "type_heads": {
+        "forall": 2
+      },
+      "key_constants": [
+        "Omega",
+        "Ham",
+        "PhysProof.ymSchwingerFunction",
+        "NormedAddCommGroup",
+        "InnerProductSpace"
+      ],
+      "examples": [
+        "spectral_gap_implies_exponential_decay",
+        "ym_euclidean_covariance"
+      ],
+      "modules": [
+        "PhysProof.Analysis.SpectralGap.CorrelationDecay",
+        "PhysProof.Targets.MassGapFromOS"
+      ],
+      "description": "Use [omega, rw/simp] for goals of type [forall]"
+    },
+    {
+      "name": "forall_sorry",
+      "tactics": [
+        "sorry"
+      ],
+      "frequency": 2,
+      "type_heads": {
+        "forall": 2
+      },
+      "key_constants": [
+        "NormedAddCommGroup",
+        "InnerProductSpace",
+        "CompleteSpace",
+        "PhysProof.ProjectionValuedMeasure",
+        "PhysProof.ProjectionValuedMeasure.const_one_bdd"
+      ],
+      "examples": [
+        "ProjectionValuedMeasure.integralBounded_one",
+        "ProjectionValuedMeasure.integralBounded_comp"
+      ],
+      "modules": [
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+      ],
+      "description": "Use [sorry] for goals of type [forall]"
+    },
+    {
+      "name": "forall_rfl+use/exact ⟨...⟩",
+      "tactics": [
+        "rfl",
+        "use/exact ⟨...⟩"
+      ],
+      "frequency": 2,
+      "type_heads": {
+        "forall": 2
+      },
+      "key_constants": [
+        "IsExtensionOf",
+        "NormedAddCommGroup",
+        "InnerProductSpace",
+        "CompleteSpace",
+        "PhysProof.UnboundedOperator"
+      ],
+      "examples": [
+        "stones_theorem_forward",
+        "distribution_extension_exists"
+      ],
+      "modules": [
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+        "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser"
+      ],
+      "description": "Use [rfl, use/exact ⟨...⟩] for goals of type [forall]"
+    },
+    {
+      "name": "forall_ext+omega+rfl",
+      "tactics": [
+        "ext",
+        "omega",
+        "rfl",
+        "rw/simp",
+        "use/exact ⟨...⟩"
+      ],
+      "frequency": 2,
+      "type_heads": {
+        "forall": 2
+      },
+      "key_constants": [
+        "PhysProof.BFInstruction",
+        "PhysProof.BFState",
+        "PhysProof.BFMultiStep",
+        "PhysProof.bfMoveL",
+        "PhysProof.Constructive.AsymptoticFreedom"
+      ],
+      "examples": [
+        "bfMultiStep_bfMoveL",
+        "asymptotic_freedom_SUN"
+      ],
+      "modules": [
+        "PhysProof.Foundations.ItFromBit.TuringComplete",
+        "PhysProof.Physics.QFT.Constructive.RenormalizationGroup"
+      ],
+      "description": "Use [ext, omega, rfl, rw/simp, use/exact ⟨...⟩] for goals of type [forall]"
+    },
+    {
+      "name": "forall_rfl",
+      "tactics": [
+        "rfl"
+      ],
+      "frequency": 2,
+      "type_heads": {
+        "forall": 2
+      },
+      "key_constants": [
+        "Function.HasTemperateGrowth",
+        "PhysProof.massShellEmbed",
+        "NormedAddCommGroup",
+        "InnerProductSpace",
+        "FiniteDimensional"
+      ],
+      "examples": [
+        "massShellEmbed_hasTemperateGrowth",
+        "vonNeumannEntropy_nonneg"
+      ],
+      "modules": [
+        "PhysProof.Foundations.QuantumDarwinism.DensityOperator",
+        "PhysProof.Physics.QFT.FreeField.ScalarField"
+      ],
+      "description": "Use [rfl] for goals of type [forall]"
+    }
+  ]
+}

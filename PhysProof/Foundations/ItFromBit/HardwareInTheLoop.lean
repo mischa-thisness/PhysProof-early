@@ -1,0 +1,79 @@
+/- @dashboard
+id: hardware_in_the_loop
+label: Hardware-in-the-Loop Verification
+phase: 6
+difficulty: very_hard
+blocks:
+blockedBy: bf_interpreter, bf_turing_complete
+desc: Bridge between abstract BF computation and physical hardware execution.
+relevance: Closes the loop in Wheeler's "It from Bit" — if the abstract BF gap detector
+  computes hasGap correctly (proved in GapCorrectness.lean), and if the physical hardware
+  faithfully executes BF programs (this file), then the physical silicon IS computing the
+  mass gap. The Lean kernel checking this proof is itself running on that silicon.
+---
+# Verified Hardware-in-the-Loop for Digital Physics
+
+This module connects Wheeler's abstract "It from Bit" thesis to physical computation.
+It provides the scaffolding to prove that the Brainfuck gap detector behaves
+identically on verified hardware as it does in abstract Lean semantics.
+
+## Main definitions
+
+- `HardwareSpec` : specification that hardware faithfully executes BF programs
+- `hardware_preserves_gap_detection` : if hardware is faithful and abstract BF detects
+  a gap, then the hardware also detects it
+
+## Physics context
+
+The key claim of digital physics is that physical computation IS physics — not
+just a metaphor. If a BF program running on silicon computes `hasGap = true`,
+and we prove that the BF program correctly decides `hasGap` (GapCorrectness.lean),
+and we prove that the hardware faithfully runs the BF program (this file), then
+the physical device IS a proof witness of the mass gap.
+
+## Connection to the bootstrap
+
+The Lean kernel checking this very proof is running on silicon whose behavior
+is governed by QCD (the strong force binds the quarks in the CPU's atoms).
+The mass gap of QCD IS the theorem being checked. This self-reference is the
+heart of the "It from Bit" bootstrap.
+-/
+
+import PhysProof.Foundations.ItFromBit.Interpreter
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+namespace PhysProof
+
+/-- Specification that a hardware implementation faithfully executes BF programs.
+
+A hardware implementation satisfies this spec if running a BF program on the
+hardware produces the same output as the abstract `bfRunOnInput` interpreter
+at some sufficient fuel level.
+
+## Why this is an axiom-free formulation
+Rather than axiomatizing hardware behavior (which would add kernel axioms),
+we define a *specification* that any concrete hardware model must satisfy.
+The specification is a Prop — you prove it for your specific hardware model. -/
+def HardwareSpec (execute : List BFInstruction → List UInt8 → Option (List UInt8)) : Prop :=
+  ∀ (prog : List BFInstruction) (input : List UInt8),
+    ∃ (fuel : Nat), execute prog input = bfRunOnInput prog input fuel
+
+/-- If hardware satisfies the spec and the abstract computation detects a gap
+(returns `some [1]` at some fuel level), then the hardware also returns `some [1]`. -/
+theorem hardware_preserves_gap_detection
+    (execute : List BFInstruction → List UInt8 → Option (List UInt8))
+    (hspec : HardwareSpec execute)
+    (prog : List BFInstruction) (input : List UInt8)
+    (fuel : Nat)
+    (hgap : bfRunOnInput prog input fuel = some [1]) :
+    execute prog input = some [1] := by
+  -- SORRY STATUS: Need monotonicity of bfRunOnInput in fuel — if output is
+  -- `some [1]` at fuel n, it should be `some [1]` at any fuel ≥ n.
+  -- DIFFICULTY: Medium — requires showing bfRun is monotone in fuel
+  -- STRATEGY: Prove fuel monotonicity for bfRun, then apply HardwareSpec
+  -- REFERENCE: Standard interpreter fuel monotonicity argument
+  sorry
+
+end PhysProof

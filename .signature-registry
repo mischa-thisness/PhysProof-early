@@ -1,5 +1,5 @@
 {
-  "generated": "2026-03-31T22:07:33.988838",
+  "generated": "2026-04-01T08:41:14.307953",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -8057,6 +8057,20 @@
       "kind": "theorem",
       "signature": "theorem wheeler_survives_bell : \u00ac \u2203 (model : LocalHiddenVariableModel), model.correlation 0 0 = quantumCorrelation_singlet 0 (\u03c0 / 4) \u2227 model.correlation 0 1 = quantumCorrelation_singlet 0 (-(\u03c0 / 4)) \u2227 model.correlation 1 0 = quantumCorrelation_singlet (\u03c0 / 2) (\u03c0 / 4) \u2227 model.correlation 1 1 = quantumCorrelation_singlet (\u03c0 / 2) (-(\u03c0 / 4))",
       "hash": "482622623b596e19"
+    },
+    "strongSubadditivity_matrix": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean",
+      "line": 134,
+      "kind": "theorem",
+      "signature": "theorem strongSubadditivity_matrix {dA dB dC : Type*} [Fintype dA] [Fintype dB] [Fintype dC] [DecidableEq dA] [DecidableEq dB] [DecidableEq dC] (\u03c1 : MState (dA \u00d7 dB \u00d7 dC)) : 0 \u2264 qcmi \u03c1",
+      "hash": "2cbcef67c0d25226"
+    },
+    "densityOperator_equiv_MState": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean",
+      "line": 169,
+      "kind": "def",
+      "signature": "noncomputable def densityOperator_equiv_MState {d : Type*} [Fintype d] [DecidableEq d] (_b : OrthonormalBasis d \u2102 (EuclideanSpace \u2102 d)) : PhysProof.QuantumDarwinism.DensityOperator (EuclideanSpace \u2102 d) \u2192 MState d",
+      "hash": "4f1b53286ce62964"
     },
     "QDarwinismSetup": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",

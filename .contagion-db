@@ -1,12 +1,12 @@
 {
-  "generated": "2026-03-31T22:07:34.435926",
+  "generated": "2026-04-01T08:41:15.183564",
   "stats": {
-    "sorry_definitions": 33,
+    "sorry_definitions": 34,
     "total_downstream_poisoned": 59,
     "critical": 3,
     "high": 0,
     "medium": 16,
-    "low": 14
+    "low": 15
   },
   "chains": [
     {
@@ -307,6 +307,16 @@
       "name": "VEnv.size",
       "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
       "line": 322,
+      "kind": "def",
+      "direct_users": 0,
+      "downstream_poisoned": 0,
+      "severity": "low",
+      "direct_user_names": []
+    },
+    {
+      "name": "densityOperator_equiv_MState",
+      "file": "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean",
+      "line": 169,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,

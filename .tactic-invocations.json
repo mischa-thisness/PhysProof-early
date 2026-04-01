@@ -1,0 +1,3569 @@
+[
+  {
+    "name": "liealgebra_simple",
+    "fqn": "PhysProof.CompactSimpleLieGroup.liealgebra_simple",
+    "module": "PhysProof.Algebra.LieGroup.CompactSimple",
+    "type": "∀ (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G] [hG : PhysProof.CompactSimpleLieGroup G]\n  (N : Subgroup G), N.Normal → IsClosed ↑N → ConnectedSpace ↥N → N = ⊥ ∨ N = ⊤",
+    "value_snippet": "fun G [TopologicalSpace G] [Group G] [PhysProof.CompactSimpleLieGroup G] => PhysProof.CompactSimpleLieGroup.simple",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 155
+    },
+    "source_end": {
+      "column": 11,
+      "line": 165
+    }
+  },
+  {
+    "name": "killingForm_negative_definite",
+    "fqn": "PhysProof.CompactSimpleLieGroup.killingForm_negative_definite",
+    "module": "PhysProof.Algebra.LieGroup.CompactSimple",
+    "type": "∀ (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : IsTopologicalGroup G]\n  [_hG : PhysProof.CompactSimpleLieGroup G],\n  ∃ B,\n    (∀ (X : PhysProof.LieAlgebraOf G), B X X ≤ 0) ∧\n      ∀ (X : PhysProof.LieAlgebraOf G), X ≠ PhysProof.LieAlgebraOf.zero G → B X X < 0",
+    "value_snippet": "fun G [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [PhysProof.CompactSimpleLieGroup G] =>\n  let z := PhysProof.LieAlgebraOf.zero G;\n  Exists.intro (fun X _Y => if X = z then 0 else -1)\n    ⟨fun X =>\n      id\n        (if h : X = z then Eq.mpr (id (congrFun' (congrArg LE.le (if_pos h)) 0)) (le_refl 0)\n        else\n          Eq.mpr (id (congrFun' (congrArg LE.le (if_neg h)) 0))\n            (Mathlib.Meta.NormNum.isInt_le_true\n              (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)\n ",
+    "tactics": [
+      "rw/simp",
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 167
+    },
+    "source_end": {
+      "column": 12,
+      "line": 205
+    }
+  },
+  {
+    "name": "center_finite",
+    "fqn": "PhysProof.CompactSimpleLieGroup.center_finite",
+    "module": "PhysProof.Algebra.LieGroup.CompactSimple",
+    "type": "∀ (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G] [hG : PhysProof.CompactSimpleLieGroup G],\n  (↑(Subgroup.center G)).Finite",
+    "value_snippet": "fun G [TopologicalSpace G] [Group G] [PhysProof.CompactSimpleLieGroup G] =>\n  let Z := Subgroup.center G;\n  Eq.mpr\n    (id\n      (congrArg (fun _a => (↑_a).Finite)\n        (have this := rfl;\n        this)))\n    (have hZ_def := rfl;\n    Exists.casesOn PhysProof.CompactSimpleLieGroup.noSmallSubgroups fun U h =>\n      And.casesOn h fun hU_nhds hU_nss =>\n        Exists.casesOn (Eq.mp (congrArg (fun _a => _a) (propext mem_nhds_iff)) hU_nhds) fun V h =>\n          And.casesOn h fun hVU right =>\n       ",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 342
+    },
+    "source_end": {
+      "column": 43,
+      "line": 417
+    }
+  },
+  {
+    "name": "lieDim_pos",
+    "fqn": "PhysProof.lieDim_pos",
+    "module": "PhysProof.Algebra.LieGroup.CompactSimple",
+    "type": "∀ (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : PhysProof.CompactSimpleLieGroup G],\n  0 < PhysProof.lieDim G",
+    "value_snippet": "fun G [TopologicalSpace G] [Group G] [PhysProof.CompactSimpleLieGroup G] =>\n  id\n    (PhysProof.DynkinType.casesOn (motive := fun t =>\n      Classical.choose (PhysProof.compact_simple_classification G) = t →\n        0 < (Classical.choose (PhysProof.compact_simple_classification G)).dim)\n      (Classical.choose (PhysProof.compact_simple_classification G))\n      (fun n h h_1 =>\n        Eq.symm h_1 ▸\n          Eq.mpr\n            (id\n              (propext\n                (mul_pos_iff_of_pos_right\n ",
+    "tactics": [
+      "rw/simp",
+      "ext",
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 576
+    },
+    "source_end": {
+      "column": 31,
+      "line": 597
+    }
+  },
+  {
+    "name": "SU2_is_compact_simple",
+    "fqn": "PhysProof.SU2_is_compact_simple",
+    "module": "PhysProof.Algebra.LieGroup.CompactSimple",
+    "type": "PhysProof.CompactSimpleLieGroup (PhysProof.SpecialUnitaryGroup 2)",
+    "value_snippet": "PhysProof.instCompactSimpleLieGroupSU 2\n  (Decidable.byContradiction fun a =>\n    Lean.Omega.Constraint.not_sat'_of_isImpossible (of_decide_eq_true (id (Eq.refl true)))\n      (Lean.Omega.tidy_sat\n        (Lean.Omega.Constraint.addInequality_sat\n          (le_of_le_of_eq\n            (Int.sub_nonneg_of_le (Int.add_one_le_of_lt (Lean.Omega.Int.ofNat_lt_of_lt (Nat.lt_of_not_le a))))\n            (id (Eq.refl (↑2 - (↑2 + 1))))))))",
+    "tactics": [
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 2063
+    },
+    "source_end": {
+      "column": 42,
+      "line": 2066
+    }
+  },
+  {
+    "name": "SU3_is_compact_simple",
+    "fqn": "PhysProof.SU3_is_compact_simple",
+    "module": "PhysProof.Algebra.LieGroup.CompactSimple",
+    "type": "PhysProof.CompactSimpleLieGroup (PhysProof.SpecialUnitaryGroup 3)",
+    "value_snippet": "PhysProof.instCompactSimpleLieGroupSU 3\n  (Decidable.byContradiction fun a =>\n    Lean.Omega.Constraint.not_sat'_of_isImpossible (of_decide_eq_true (id (Eq.refl true)))\n      (Lean.Omega.tidy_sat\n        (Lean.Omega.Constraint.addInequality_sat\n          (le_of_le_of_eq\n            (Int.sub_nonneg_of_le (Int.add_one_le_of_lt (Lean.Omega.Int.ofNat_lt_of_lt (Nat.lt_of_not_le a))))\n            (id (Eq.refl (↑2 - (↑3 + 1))))))))",
+    "tactics": [
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 2068
+    },
+    "source_end": {
+      "column": 42,
+      "line": 2069
+    }
+  },
+  {
+    "name": "killingForm",
+    "fqn": "killingForm",
+    "module": "Mathlib.Algebra.Lie.TraceForm",
+    "type": "(R : Type u_1) →\n  (L : Type u_3) → [inst : CommRing R] → [inst_1 : LieRing L] → [inst_2 : LieAlgebra R L] → LinearMap.BilinForm R L",
+    "value_snippet": "fun R L [CommRing R] [LieRing L] [LieAlgebra R L] => LieModule.traceForm R L L",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 342
+    },
+    "source_end": {
+      "column": 87,
+      "line": 345
+    }
+  },
+  {
+    "name": "det_surjective_onto_U1",
+    "fqn": "PhysProof.det_surjective_onto_U1",
+    "module": "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+    "type": "∀ (n : ℕ), 1 ≤ n → ∀ (z : ℂ), ‖z‖ = 1 → ∃ A, (↑A).det = z",
+    "value_snippet": "fun n hn z hz =>\n  have hz_conj :=\n    have h := RCLike.mul_conj z;\n    Eq.mp\n      (congrArg (Eq (z * (starRingEnd ℂ) z))\n        (Eq.trans (congrFun' (congrArg HPow.hPow (Eq.trans (congrArg RCLike.ofReal hz) RCLike.ofReal_one)) 2)\n          (one_pow 2)))\n      h;\n  let d := fun i => if ↑i = 0 then z else 1;\n  Exists.intro\n    ⟨Matrix.diagonal d,\n      Eq.mpr (id (congrArg (fun _a => Matrix.diagonal d * _a = 1) (Matrix.diagonal_conjTranspose d)))\n        (Eq.mpr (id (congrArg (fun _a => _a = 1)",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 3392
+    },
+    "source_end": {
+      "column": 70,
+      "line": 3421
+    }
+  },
+  {
+    "name": "SU_into_SL",
+    "fqn": "PhysProof.SU_into_SL",
+    "module": "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+    "type": "(n : ℕ) → PhysProof.SpecialUnitaryGroup n → Matrix.SpecialLinearGroup (Fin n) ℂ",
+    "value_snippet": "fun n A => ⟨↑A, ⋯⟩",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 3436
+    },
+    "source_end": {
+      "column": 19,
+      "line": 3440
+    }
+  },
+  {
+    "name": "LieGroupRep",
+    "fqn": "PhysProof.LieGroupRep",
+    "module": "PhysProof.Algebra.LieGroup.Representations",
+    "type": "(G : Type u_1) →\n  (V : Type u_2) → [Group G] → [TopologicalSpace G] → [inst : AddCommGroup V] → [Module ℂ V] → Type (max u_1 u_2)",
+    "value_snippet": "",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 86
+    },
+    "source_end": {
+      "column": 26,
+      "line": 111
+    }
+  },
+  {
+    "name": "schurs_lemma",
+    "fqn": "PhysProof.LieGroupRep.schurs_lemma",
+    "module": "PhysProof.Algebra.LieGroup.Representations",
+    "type": "∀ {G : Type u_1} {V : Type u_2} {W : Type u_3} [inst : Group G] [inst_1 : TopologicalSpace G] [inst_2 : AddCommGroup V]\n  [inst_3 : Module ℂ V] [inst_4 : AddCommGroup W] [inst_5 : Module ℂ W] (ρ_V : PhysProof.LieGroupRep G V)\n  (ρ_W : PhysProof.LieGroupRep G W),\n  ρ_V.IsIrreducible →\n    ρ_W.IsIrreducible → ∀ (f : V →ₗ[ℂ] W), (∀ (g : G), f ∘ₗ ρ_V.ρ g = ρ_W.ρ g ∘ₗ f) → f = 0 ∨ Function.Bijective ⇑f",
+    "value_snippet": "fun {G} {V} {W} [Group G] [TopologicalSpace G] [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W] ρ_V ρ_W hV hW\n    f hf_equiv =>\n  have hker_inv := fun g v hv =>\n    Eq.mpr (id (congrArg (fun _a => _a) (propext LinearMap.mem_ker)))\n      (have this := LinearMap.ext_iff.mp (hf_equiv g) v;\n      Eq.mp (congrArg (fun _a => f ((ρ_V.ρ g) v) = _a) (map_zero (ρ_W.ρ g)))\n        (Eq.mp\n          (congrArg (fun _a => f ((ρ_V.ρ g) v) = (ρ_W.ρ g) _a)\n            (Eq.mp (congrArg (fun _a => _a) (p",
+    "tactics": [
+      "rw/simp",
+      "left",
+      "right",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 173
+    },
+    "source_end": {
+      "column": 18,
+      "line": 250
+    }
+  },
+  {
+    "name": "schurs_lemma_endo",
+    "fqn": "PhysProof.LieGroupRep.schurs_lemma_endo",
+    "module": "PhysProof.Algebra.LieGroup.Representations",
+    "type": "∀ {G : Type u_1} {V : Type u_2} [inst : Group G] [inst_1 : TopologicalSpace G] [CompactSpace G]\n  [inst_3 : AddCommGroup V] [inst_4 : Module ℂ V] [FiniteDimensional ℂ V] (ρ : PhysProof.LieGroupRep G V),\n  ρ.IsIrreducible → ∀ (f : V →ₗ[ℂ] V), (∀ (g : G), f ∘ₗ ρ.ρ g = ρ.ρ g ∘ₗ f) → ∃ c, f = c • LinearMap.id",
+    "value_snippet": "fun {G} {V} [Group G] [TopologicalSpace G] [CompactSpace G] [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] ρ hρ f\n    hf_equiv =>\n  if hV : Nontrivial V then\n    Exists.casesOn (Module.End.exists_eigenvalue f) fun c hc =>\n      let g := f - c • LinearMap.id;\n      have hg_def := rfl;\n      have hg_equiv := fun x =>\n        Eq.mpr\n          (id\n            (congr\n              (congrArg Eq\n                (LinearMap.comp.congr_simp g (f - c • LinearMap.id) hg_def (ρ.ρ x) (ρ.ρ x) (Eq.refl (",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 252
+    },
+    "source_end": {
+      "column": 59,
+      "line": 303
+    }
+  },
+  {
+    "name": "lieAlgebraOfAddCommGroup",
+    "fqn": "PhysProof.lieAlgebraOfAddCommGroup",
+    "module": "PhysProof.Algebra.LieGroup.Representations",
+    "type": "(G : Type u_1) →\n  [inst : Group G] →\n    [inst_1 : TopologicalSpace G] → [inst_2 : IsTopologicalGroup G] → AddCommGroup (PhysProof.LieAlgebraOf G)",
+    "value_snippet": "fun G [Group G] [TopologicalSpace G] [IsTopologicalGroup G] =>\n  { toAdd := PhysProof.lieAlgebraOfAdd G, add_assoc := ⋯, toZero := PhysProof.lieAlgebraOfZero G, zero_add := ⋯,\n    add_zero := ⋯, nsmul := fun k a => { coords := fun n => ↑k * a.coords n }, nsmul_zero := ⋯, nsmul_succ := ⋯,\n    toNeg := PhysProof.lieAlgebraOfNeg G, toSub := PhysProof.lieAlgebraOfSub G, sub_eq_add_neg := ⋯,\n    zsmul := fun k a => { coords := fun n => ↑k * a.coords n }, zsmul_zero' := ⋯, zsmul_succ' := ⋯, zsmul_neg'",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 361
+    },
+    "source_end": {
+      "column": 60,
+      "line": 380
+    }
+  },
+  {
+    "name": "lieAlgebraOfModuleC",
+    "fqn": "PhysProof.lieAlgebraOfModuleC",
+    "module": "PhysProof.Algebra.LieGroup.Representations",
+    "type": "(G : Type u_1) →\n  [inst : Group G] →\n    [inst_1 : TopologicalSpace G] → [inst_2 : IsTopologicalGroup G] → Module ℂ (PhysProof.LieAlgebraOf G)",
+    "value_snippet": "fun G [Group G] [TopologicalSpace G] [IsTopologicalGroup G] =>\n  { toSMul := PhysProof.lieAlgebraOfSMulC G, mul_smul := ⋯, one_smul := ⋯, smul_zero := ⋯, smul_add := ⋯, add_smul := ⋯,\n    zero_smul := ⋯ }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 442
+    },
+    "source_end": {
+      "column": 57,
+      "line": 486
+    }
+  },
+  {
+    "name": "adjointRep",
+    "fqn": "PhysProof.adjointRep",
+    "module": "PhysProof.Algebra.LieGroup.Representations",
+    "type": "(G : Type u_1) →\n  [inst : Group G] →\n    [inst_1 : TopologicalSpace G] → [inst_2 : IsTopologicalGroup G] → PhysProof.LieGroupRep G (PhysProof.LieAlgebraOf G)",
+    "value_snippet": "fun G [Group G] [TopologicalSpace G] [IsTopologicalGroup G] =>\n  { ρ := { toFun := fun _g => LinearMap.id, map_one' := ⋯, map_mul' := ⋯ } }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 492
+    },
+    "source_end": {
+      "column": 3,
+      "line": 520
+    }
+  },
+  {
+    "name": "fundamentalRepSU",
+    "fqn": "PhysProof.fundamentalRepSU",
+    "module": "PhysProof.Algebra.LieGroup.Representations",
+    "type": "(n : ℕ) → PhysProof.LieGroupRep (PhysProof.SpecialUnitaryGroup n) (EuclideanSpace ℂ (Fin n))",
+    "value_snippet": "fun n => { ρ := { toFun := PhysProof.suAction✝ n, map_one' := ⋯, map_mul' := ⋯ } }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 572
+    },
+    "source_end": {
+      "column": 3,
+      "line": 591
+    }
+  },
+  {
+    "name": "fundamentalRepSU_irreducible",
+    "fqn": "PhysProof.fundamentalRepSU_irreducible",
+    "module": "PhysProof.Algebra.LieGroup.Representations",
+    "type": "∀ (n : ℕ), 1 ≤ n → (PhysProof.fundamentalRepSU n).IsIrreducible",
+    "value_snippet": "fun n hn _hV W hWinv =>\n  if hW0 : W = ⊥ then Or.inl hW0\n  else\n    Or.inr\n      (have hW0' :=\n        Classical.byContradiction fun h =>\n          hW0\n            (Eq.mpr (id (congrArg (fun _a => _a) (propext (Submodule.eq_bot_iff W)))) fun v hv =>\n              Eq.mp\n                (Eq.trans (propext (Mathlib.Tactic.Push.not_exists fun v => v ∈ W ∧ v ≠ 0))\n                  (forall_congr fun v =>\n                    Eq.trans (Mathlib.Tactic.Push.not_and_eq (v ∈ W) (v ≠ 0))\n                   ",
+    "tactics": [
+      "rw/simp",
+      "left",
+      "right",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 929
+    },
+    "source_end": {
+      "column": 74,
+      "line": 963
+    }
+  },
+  {
+    "name": "antiFundamentalRepSU",
+    "fqn": "PhysProof.antiFundamentalRepSU",
+    "module": "PhysProof.Algebra.LieGroup.Representations",
+    "type": "(n : ℕ) → PhysProof.LieGroupRep (PhysProof.SpecialUnitaryGroup n) (EuclideanSpace ℂ (Fin n))",
+    "value_snippet": "fun n => { ρ := { toFun := PhysProof.suConjAction✝ n, map_one' := ⋯, map_mul' := ⋯ } }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 973
+    },
+    "source_end": {
+      "column": 3,
+      "line": 997
+    }
+  },
+  {
+    "name": "character_conj_class",
+    "fqn": "PhysProof.character_conj_class",
+    "module": "PhysProof.Algebra.LieGroup.Representations",
+    "type": "∀ (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G] (V : Type u_2) [inst_2 : AddCommGroup V]\n  [inst_3 : Module ℂ V] [inst_4 : FiniteDimensional ℂ V] (ρ : PhysProof.LieGroupRep G V) (g h : G),\n  PhysProof.character G V ρ (h * g * h⁻¹) = PhysProof.character G V ρ g",
+    "value_snippet": "fun G [TopologicalSpace G] [Group G] V [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] ρ g h =>\n  id\n    (have hmul1 := MonoidHom.map_mul ρ.ρ (h * g) h⁻¹;\n    have hmul2 := MonoidHom.map_mul ρ.ρ h g;\n    Eq.mpr (id (congrArg (fun _a => (LinearMap.trace ℂ V) _a = (LinearMap.trace ℂ V) (ρ.ρ g)) hmul1))\n      (Eq.mpr (id (congrArg (fun _a => (LinearMap.trace ℂ V) (_a * ρ.ρ h⁻¹) = (LinearMap.trace ℂ V) (ρ.ρ g)) hmul2))\n        (id\n          (Eq.mpr\n            (id\n              (congrArg (fun ",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1032
+    },
+    "source_end": {
+      "column": 30,
+      "line": 1062
+    }
+  },
+  {
+    "name": "gluonRep_dim",
+    "fqn": "PhysProof.gluonRep_dim",
+    "module": "PhysProof.Algebra.LieGroup.Representations",
+    "type": "(PhysProof.DynkinType.A 2 ⋯).dim = 8",
+    "value_snippet": "Eq.refl\n  (PhysProof.DynkinType.A 2\n      (Decidable.byContradiction fun a =>\n        Lean.Omega.Constraint.not_sat'_of_isImpossible (of_decide_eq_true (id (Eq.refl true)))\n          (Lean.Omega.tidy_sat\n            (Lean.Omega.Constraint.addInequality_sat\n              (le_of_le_of_eq\n                (Int.sub_nonneg_of_le (Int.add_one_le_of_lt (Lean.Omega.Int.ofNat_lt_of_lt (Nat.lt_of_not_le a))))\n                (id (Eq.refl (↑1 - (↑2 + 1))))))))).dim",
+    "tactics": [
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1262
+    },
+    "source_end": {
+      "column": 5,
+      "line": 1283
+    }
+  },
+  {
+    "name": "wightmanFunction",
+    "fqn": "PhysProof.OperatorValuedDistribution.wightmanFunction",
+    "module": "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
+    "type": "{n : ℕ} →\n  {H : Type u_1} →\n    [inst : NormedAddCommGroup H] →\n      [inst_1 : InnerProductSpace ℂ H] →\n        [inst_2 : CompleteSpace H] →\n          (φ : PhysProof.OperatorValuedDistribution n H) → ↥φ.commonDomain → List (PhysProof.SchwartzSpace n) → ℂ",
+    "value_snippet": "fun {n} {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] φ Ω fs => inner ℂ ↑Ω ↑(φ.applyFields fs Ω)",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 142
+    },
+    "source_end": {
+      "column": 50,
+      "line": 146
+    }
+  },
+  {
+    "name": "delta",
+    "fqn": "PhysProof.TemperedDistribution.delta",
+    "module": "PhysProof.Analysis.Distribution.TemperedDistribution",
+    "type": "{n : ℕ} → EuclideanSpace ℝ (Fin n) → PhysProof.TemperedDistribution n",
+    "value_snippet": "fun {n} x₀ =>\n  (BoundedContinuousFunction.evalCLM ℝ x₀).comp\n    (SchwartzMap.toBoundedContinuousFunctionCLM ℝ (EuclideanSpace ℝ (Fin n)) ℝ)",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 122
+    },
+    "source_end": {
+      "column": 54,
+      "line": 128
+    }
+  },
+  {
+    "name": "ofFunction",
+    "fqn": "PhysProof.TemperedDistribution.ofFunction",
+    "module": "PhysProof.Analysis.Distribution.TemperedDistribution",
+    "type": "{n : ℕ} →\n  (f : EuclideanSpace ℝ (Fin n) → ℝ) →\n    Continuous f →\n      (∃ C N, ∀ (x : EuclideanSpace ℝ (Fin n)), ‖f x‖ ≤ C * (1 + ‖x‖) ^ N) → PhysProof.TemperedDistribution n",
+    "value_snippet": "fun {n} f hcont hgrowth =>\n  let C := hgrowth.choose;\n  have N := ⋯.choose;\n  have hf := ⋯;\n  have hC := ⋯;\n  SchwartzMap.mkCLMtoNormedSpace (fun φ => ∫ (x : EuclideanSpace ℝ (Fin n)), f x * φ x) ⋯ ⋯ ⋯",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 171
+    },
+    "source_end": {
+      "column": 17,
+      "line": 267
+    }
+  },
+  {
+    "name": "deriv",
+    "fqn": "PhysProof.TemperedDistribution.deriv",
+    "module": "PhysProof.Analysis.Distribution.TemperedDistribution",
+    "type": "{n : ℕ} → PhysProof.TemperedDistribution n → Fin n → PhysProof.TemperedDistribution n",
+    "value_snippet": "fun {n} T i =>\n  ContinuousLinearMap.comp T (-LineDeriv.lineDerivOpCLM ℝ (PhysProof.SchwartzSpace n) (EuclideanSpace.single i 1))",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 269
+    },
+    "source_end": {
+      "column": 39,
+      "line": 276
+    }
+  },
+  {
+    "name": "GaussianMeasure",
+    "fqn": "PhysProof.GaussianMeasure",
+    "module": "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure",
+    "type": "(H : Type u_1) →\n  [inst : NormedAddCommGroup H] → [InnerProductSpace ℝ H] → [CompleteSpace H] → [MeasurableSpace H] → Type u_1",
+    "value_snippet": "",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 93
+    },
+    "source_end": {
+      "column": 28,
+      "line": 136
+    }
+  },
+  {
+    "name": "euclideanTimeReflection_involutive",
+    "fqn": "PhysProof.ReflPos.euclideanTimeReflection_involutive",
+    "module": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
+    "type": "Function.Involutive PhysProof.ReflPos.euclideanTimeReflection",
+    "value_snippet": "fun x =>\n  PiLp.ext fun i =>\n    Eq.mpr\n      (id\n        (congrFun'\n          (congrArg Eq\n            (congrFun'\n              (congrArg WithLp.ofLp\n                (congrArg (⇑(PiLp.continuousLinearEquiv 2 ℝ fun x => ℝ).symm)\n                  (funext fun i =>\n                    ite_congr (Eq.refl (i = 0))\n                      (fun a =>\n                        congrArg Neg.neg\n                          (congrFun'\n                            (congrArg (⇑(PiLp.continuousLinearEquiv 2 ℝ fun x ",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 113
+    },
+    "source_end": {
+      "column": 37,
+      "line": 123
+    }
+  },
+  {
+    "name": "OSHilbertSpace",
+    "fqn": "PhysProof.ReflPos.OSHilbertSpace",
+    "module": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
+    "type": "PhysProof.ReflPos.ReflectionPositive → Type",
+    "value_snippet": "fun rp => UniformSpace.Completion (SeparationQuotient ↥PhysProof.ReflPos.positiveTimeTestFunctions)",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 301
+    },
+    "source_end": {
+      "column": 42,
+      "line": 328
+    }
+  },
+  {
+    "name": "hilbertSchmidtNormSq_basis_independent",
+    "fqn": "PhysProof.Analysis.hilbertSchmidtNormSq_basis_independent",
+    "module": "PhysProof.Analysis.HilbertSchmidt",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [CompleteSpace H] (T : H →L[ℂ] H)\n  {ι₁ : Type u_2} {ι₂ : Type u_3} [inst_3 : Fintype ι₁] [inst_4 : Fintype ι₂] (b₁ : OrthonormalBasis ι₁ ℂ H)\n  (b₂ : OrthonormalBasis ι₂ ℂ H),\n  (∃ C, ∑ n, ‖T (b₁ n)‖ ^ 2 ≤ C) →\n    PhysProof.Analysis.hilbertSchmidtNormSq T b₁ = PhysProof.Analysis.hilbertSchmidtNormSq T b₂",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] T {ι₁} {ι₂} [Fintype ι₁] [Fintype ι₂] b₁ b₂\n    hsum =>\n  id\n    (let S := (ContinuousLinearMap.adjoint T).comp T;\n    have h1 :=\n      Eq.mpr\n        (id\n          (congrFun'\n            (congrArg Eq\n              (Finset.sum_congr (Eq.refl Finset.univ) fun x a =>\n                (fun x => ContinuousLinearMap.apply_norm_sq_eq_inner_adjoint_right T x) (b₁ x)))\n            (RCLike.re ((LinearMap.trace ℂ H) ↑S))))\n        (Eq",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 124
+    },
+    "source_end": {
+      "column": 13,
+      "line": 155
+    }
+  },
+  {
+    "name": "hilbertSchmidt_isCompact",
+    "fqn": "PhysProof.Analysis.hilbertSchmidt_isCompact",
+    "module": "PhysProof.Analysis.HilbertSchmidt",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [CompleteSpace H] (T : H →L[ℂ] H),\n  PhysProof.Analysis.IsHilbertSchmidt T → IsCompactOperator ⇑T",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] T hhs =>\n  Exists.casesOn hhs fun ι h =>\n    Exists.casesOn h fun hfin h =>\n      Exists.casesOn h fun b h => Exists.casesOn h fun w h => isCompactOperator_of_locallyCompactSpace_rng T",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 157
+    },
+    "source_end": {
+      "column": 54,
+      "line": 176
+    }
+  },
+  {
+    "name": "positiveSelfAdjoint_sqrtExists",
+    "fqn": "PhysProof.Analysis.positiveSelfAdjoint_sqrtExists",
+    "module": "PhysProof.Analysis.HilbertSchmidt",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [CompleteSpace H] (T : H →L[ℂ] H),\n  IsCompactOperator ⇑T →\n    (∀ (x y : H), inner ℂ (T x) y = inner ℂ x (T y)) →\n      (∀ (x : H), 0 ≤ (inner ℂ (T x) x).re) →\n        ∃ A, (∀ (x y : H), inner ℂ (A x) y = inner ℂ x (A y)) ∧ ∀ (x : H), T x = A (A x)",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] T hcompact hsa hpos =>\n  have hTsym := hsa;\n  have hTsa := LinearMap.IsSymmetric.isSelfAdjoint hTsym;\n  have hTpos :=\n    ⟨hTsym, fun x =>\n      Eq.mpr (id (congrArg (fun _a => 0 ≤ _a) (ContinuousLinearMap.reApplyInnerSelf.eq_1 T x))) (hpos x)⟩;\n  have hT_nonneg :=\n    Eq.mpr (id (congrArg (fun _a => _a) (propext (ContinuousLinearMap.le_def 0 T))))\n      (Eq.mpr (id (congrArg (fun _a => _a.IsPositive) (sub_zero T))) hTpos);",
+    "tactics": [
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 229
+    },
+    "source_end": {
+      "column": 7,
+      "line": 274
+    }
+  },
+  {
+    "name": "continuousKernel_hilbertSchmidtNorm_finite",
+    "fqn": "PhysProof.Analysis.continuousKernel_hilbertSchmidtNorm_finite",
+    "module": "PhysProof.Analysis.HilbertSchmidt",
+    "type": "∀ {X : Type u_2} [inst : TopologicalSpace X] [CompactSpace X] [inst_2 : MeasurableSpace X] (μ : MeasureTheory.Measure X)\n  [MeasureTheory.IsFiniteMeasure μ] (K : X → X → ℂ),\n  (Continuous fun p => K p.1 p.2) → ∃ C, 0 ≤ C ∧ ∀ (x : X), ∫ (y : X), ‖K x y‖ ^ 2 ∂μ ≤ C",
+    "value_snippet": "fun {X} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X] μ [MeasureTheory.IsFiniteMeasure μ] K hK =>\n  have hKnorm := Continuous.comp continuous_norm hK;\n  Exists.casesOn (Bornology.IsBounded.exists_norm_le (IsCompact.isBounded (isCompact_range hKnorm))) fun M hM =>\n    Exists.intro (M ^ 2 * μ.real Set.univ)\n      ⟨mul_nonneg (Even.pow_nonneg (even_two_mul 1) M) MeasureTheory.measureReal_nonneg, fun x =>\n        Trans.trans\n          (MeasureTheory.integral_mono_of_nonneg\n            (F",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 276
+    },
+    "source_end": {
+      "column": 64,
+      "line": 313
+    }
+  },
+  {
+    "name": "UnboundedOperator.IsGroundState",
+    "fqn": "PhysProof.UnboundedOperator.IsGroundState",
+    "module": "PhysProof.Analysis.SpectralGap.CorrelationDecay",
+    "type": "{H : Type u_1} →\n  [inst : NormedAddCommGroup H] →\n    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → PhysProof.UnboundedOperator H → H → Prop",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] Ham Omega =>\n  ∃ (hd : Omega ∈ Ham.domain), Ham.toFun ⟨Omega, hd⟩ = 0 ∧ ‖Omega‖ = 1",
+    "tactics": [
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 108
+    },
+    "source_end": {
+      "column": 70,
+      "line": 126
+    }
+  },
+  {
+    "name": "spectral_gap_implies_exponential_decay",
+    "fqn": "PhysProof.spectral_gap_implies_exponential_decay",
+    "module": "PhysProof.Analysis.SpectralGap.CorrelationDecay",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (Ham : PhysProof.UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : PhysProof.SpectralMeasure Ham hsa) (Δ : ℝ),\n  PhysProof.HasMassGap Ham hsa E Δ →\n    ∀ (Omega : H),\n      Ham.IsGroundState Omega →\n        ∀ (A B : H →L[ℂ] H) (d : ℝ) [_sep : PhysProof.SpatialSeparation A B d],\n          PhysProof.ExcitedDecayBound A B Omega Δ d →\n            ‖PhysProof.connectedCorrelation A B Omega‖ ≤ A.opNorm * B.opNorm * Real.exp (-Δ * d)",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] Ham hsa E Δ _hgap Omega hOmega A B d\n    [PhysProof.SpatialSeparation A B d] hdecay =>\n  have hΩnorm := PhysProof.UnboundedOperator.IsGroundState.norm_eq hOmega;\n  Eq.mpr\n    (id\n      (congrArg (fun _a => ‖_a‖ ≤ A.opNorm * B.opNorm * Real.exp (-Δ * d))\n        (PhysProof.connectedCorrelation_excited_subspace A B Omega hΩnorm)))\n    (Trans.trans\n      (Trans.trans\n        (Trans.trans (norm_inner_le_norm Omega (B (A Omega -",
+    "tactics": [
+      "rw/simp",
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 676
+    },
+    "source_end": {
+      "column": 14,
+      "line": 742
+    }
+  },
+  {
+    "name": "spectral_gap_dichotomy",
+    "fqn": "PhysProof.spectral_gap_dichotomy",
+    "module": "PhysProof.Analysis.SpectralGap.CorrelationDecay",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (Ham : PhysProof.UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : PhysProof.SpectralMeasure Ham hsa),\n  (∃ Δ, PhysProof.HasMassGap Ham hsa E Δ) ∨ ∀ (Δ : ℝ), 0 < Δ → ¬PhysProof.HasMassGap Ham hsa E Δ",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] Ham hsa E =>\n  if h : ∃ Δ, PhysProof.HasMassGap Ham hsa E Δ then Or.inl h else Or.inr fun Δ x hgap => h (Exists.intro Δ hgap)",
+    "tactics": [
+      "left",
+      "right",
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 793
+    },
+    "source_end": {
+      "column": 46,
+      "line": 808
+    }
+  },
+  {
+    "name": "spectrum_real",
+    "fqn": "PhysProof.BoundedSelfAdjoint.spectrum_real",
+    "module": "PhysProof.Analysis.SpectralTheory.PVMBridge",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (T : PhysProof.BoundedSelfAdjoint H), ∀ z ∈ spectrum ℂ T.toClm, z.im = 0",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] T z hz =>\n  IsSelfAdjoint.im_eq_zero_of_mem_spectrum (PhysProof.BoundedSelfAdjoint.isSelfAdjoint_toClm T) hz",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 157
+    },
+    "source_end": {
+      "column": 59,
+      "line": 171
+    }
+  },
+  {
+    "name": "spectrum_bounded",
+    "fqn": "PhysProof.BoundedSelfAdjoint.spectrum_bounded",
+    "module": "PhysProof.Analysis.SpectralTheory.PVMBridge",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (T : PhysProof.BoundedSelfAdjoint H) [Nontrivial H], ∀ z ∈ spectrum ℂ T.toClm, ‖z‖ ≤ ‖T.toClm‖",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] T [Nontrivial H] z hz =>\n  spectrum.norm_le_norm_of_mem hz",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 173
+    },
+    "source_end": {
+      "column": 39,
+      "line": 186
+    }
+  },
+  {
+    "name": "gramResolvent_comm_resolventAtI",
+    "fqn": "PhysProof.gramResolvent_comm_resolventAtI",
+    "module": "PhysProof.Analysis.SpectralTheory.PVMBridge",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  {T : PhysProof.UnboundedOperator H} (hsa : T.IsSelfAdjoint),\n  PhysProof.gramResolvent T hsa * PhysProof.resolventAtI T hsa =\n    PhysProof.resolventAtI T hsa * PhysProof.gramResolvent T hsa",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {T} hsa =>\n  have hcomm :=\n    ContinuousLinearMap.ext fun y =>\n      id\n        (id\n          (id\n            (let hz_i := PhysProof.selfAdjoint_imagUnit_in_resolventSet hsa;\n            Eq.mpr\n              (id\n                (congrArg\n                  (fun _a =>\n                    (T.resolvent (-Complex.I)\n                          (PhysProof.selfAdjoint_nonreal_in_resolventSet hsa\n                            (of_eq_t",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 827
+    },
+    "source_end": {
+      "column": 41,
+      "line": 902
+    }
+  },
+  {
+    "name": "gramSqrt_maps_to_domain",
+    "fqn": "PhysProof.gramSqrt_maps_to_domain",
+    "module": "PhysProof.Analysis.SpectralTheory.PVMBridge",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  {T : PhysProof.UnboundedOperator H} (hsa : T.IsSelfAdjoint) (y : H), (PhysProof.gramSqrt T hsa) y ∈ ↑T.domain",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {T} hsa y =>\n  have hy_mem := Eq.mpr (id (congrArg (fun _a => y ∈ _a) (Dense.closure_eq T.domain_dense))) (Set.mem_univ y);\n  Exists.casesOn (Eq.mp (congrArg (fun _a => _a) (propext mem_closure_iff_seq_limit)) hy_mem) fun v h =>\n    And.casesOn h fun hv_mem hv_lim =>\n      let v_dom := fun n => ⟨v n, hv_mem n⟩;\n      have h_sqrt_lim :=\n        Filter.Tendsto.comp\n          (ContinuousAt.tendsto (Continuous.continuousAt (Con",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1212
+    },
+    "source_end": {
+      "column": 18,
+      "line": 1332
+    }
+  },
+  {
+    "name": "boundedTransformClm",
+    "fqn": "PhysProof.boundedTransformClm",
+    "module": "PhysProof.Analysis.SpectralTheory.PVMBridge",
+    "type": "{H : Type u_1} →\n  [inst : NormedAddCommGroup H] →\n    [inst_1 : InnerProductSpace ℂ H] →\n      [inst_2 : CompleteSpace H] → (T : PhysProof.UnboundedOperator H) → T.IsSelfAdjoint → H →L[ℂ] H",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] T hsa =>\n  { toFun := fun y => T.toFun ⟨(PhysProof.gramSqrt T hsa) y, ⋯⟩, map_add' := ⋯, map_smul' := ⋯ }.mkContinuous 1 ⋯",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 1334
+    },
+    "source_end": {
+      "column": 5,
+      "line": 1514
+    }
+  },
+  {
+    "name": "boundedTransformClm_isSelfAdjoint",
+    "fqn": "PhysProof.boundedTransformClm_isSelfAdjoint",
+    "module": "PhysProof.Analysis.SpectralTheory.PVMBridge",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  {T : PhysProof.UnboundedOperator H} (hsa : T.IsSelfAdjoint), IsSelfAdjoint (PhysProof.boundedTransformClm T hsa)",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {T} hsa =>\n  id\n    (let B := PhysProof.boundedTransformClm T hsa;\n    Eq.mpr\n      (id\n        (congrArg (fun _a => star _a = _a)\n          (have this := rfl;\n          this)))\n      (have hB_def := rfl;\n      ContinuousLinearMap.ext fun x =>\n        have hsub :=\n          Dense.eq_zero_of_inner_right ℂ T.domain_dense fun v hv =>\n            let v_dom := ⟨v, hv⟩;\n            let sqrtSx := ⟨(PhysProof.gramSqrt T hsa) x, Phy",
+    "tactics": [
+      "rfl",
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1603
+    },
+    "source_end": {
+      "column": 27,
+      "line": 1671
+    }
+  },
+  {
+    "name": "boundedTransform",
+    "fqn": "PhysProof.boundedTransform",
+    "module": "PhysProof.Analysis.SpectralTheory.PVMBridge",
+    "type": "{H : Type u_1} →\n  [inst : NormedAddCommGroup H] →\n    [inst_1 : InnerProductSpace ℂ H] →\n      [inst_2 : CompleteSpace H] →\n        (T : PhysProof.UnboundedOperator H) → T.IsSelfAdjoint → PhysProof.BoundedSelfAdjoint H",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] T hsa =>\n  { toClm := PhysProof.boundedTransformClm T hsa, self_adjoint := ⋯ }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 1673
+    },
+    "source_end": {
+      "column": 72,
+      "line": 1706
+    }
+  },
+  {
+    "name": "generator",
+    "fqn": "PhysProof.C0Semigroup.generator",
+    "module": "PhysProof.Analysis.UnboundedOperator.Semigroup",
+    "type": "{H : Type u_1} →\n  [inst : NormedAddCommGroup H] →\n    [inst_1 : InnerProductSpace ℂ H] →\n      [inst_2 : CompleteSpace H] → PhysProof.C0Semigroup H → PhysProof.UnboundedOperator H",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] S =>\n  {\n    domain :=\n      {\n        carrier :=\n          {x |\n            ∃ y,\n              Filter.Tendsto (fun t => if h : 0 ≤ t then t⁻¹ • ((S.T ⟨t, h⟩) x - x) else 0) (nhdsWithin 0 (Set.Ioi 0))\n                (nhds y)},\n        add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ },\n    domain_dense := ⋯, toFun := { toFun := fun x => Exists.choose ⋯, map_add' := ⋯, map_smul' := ⋯ } }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 229
+    },
+    "source_end": {
+      "column": 3,
+      "line": 538
+    }
+  },
+  {
+    "name": "semigroup_integral_identity",
+    "fqn": "PhysProof.C0Semigroup.semigroup_integral_identity",
+    "module": "PhysProof.Analysis.UnboundedOperator.Semigroup",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (S : PhysProof.C0Semigroup H) (x : ↥S.generator.domain) (t : ℝ) (ht : 0 ≤ t),\n  (S.T ⟨t, ht⟩) ↑x - ↑x = ∫ (s : ℝ) in 0..t, (S.TExtend s) (S.generator.toFun x)",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] S x t ht =>\n  let v := ↑x;\n  Eq.mpr\n    (id\n      (congrArg (fun _a => (S.T ⟨t, ht⟩) _a - _a = ∫ (s : ℝ) in 0..t, (S.TExtend s) (S.generator.toFun x))\n        (have this := rfl;\n        this)))\n    (let Ax := S.generator.toFun x;\n    Eq.mpr\n      (id\n        (congrArg (fun _a => (S.T ⟨t, ht⟩) v - v = ∫ (s : ℝ) in 0..t, (S.TExtend s) _a)\n          (have this := rfl;\n          this)))\n      (let F := fun s => (S.TExtend s) v;",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 540
+    },
+    "source_end": {
+      "column": 17,
+      "line": 672
+    }
+  },
+  {
+    "name": "generator_isClosed",
+    "fqn": "PhysProof.C0Semigroup.generator_isClosed",
+    "module": "PhysProof.Analysis.UnboundedOperator.Semigroup",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (S : PhysProof.C0Semigroup H), S.generator.IsClosed",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] S =>\n  Eq.mpr (id (congrArg (fun _a => _a) (PhysProof.UnboundedOperator.IsClosed.eq_1 S.generator)))\n    (IsSeqClosed.isClosed fun ⦃u⦄ ⦃p⦄ hu hp =>\n      (fun xseq hxseq =>\n          have hfst :=\n            Filter.Tendsto.congr\n              (fun n =>\n                Eq.mpr (id (congrArg (fun _a => _a = ↑(xseq n)) Function.comp_apply))\n                  (Eq.mpr (id (congrArg (fun _a => _a.1 = ↑(xseq n)) (Eq.symm (hxseq n))",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 674
+    },
+    "source_end": {
+      "column": 40,
+      "line": 868
+    }
+  },
+  {
+    "name": "hille_yosida_forward",
+    "fqn": "PhysProof.hille_yosida_forward",
+    "module": "PhysProof.Analysis.UnboundedOperator.Semigroup",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (A : PhysProof.UnboundedOperator H) (S : PhysProof.C0Semigroup H),\n  S.IsContraction → ↑S.generator.graph = ↑A.graph → A.IsClosed ∧ ∀ (r : ℝ), 0 < r → ↑r ∈ A.resolventSet",
+    "value_snippet": "fun {H} [⋯] [⋯] [⋯] A S hcontr hgraph =>\n  ⟨Eq.mpr (id (congrArg (fun _a => _a) (PhysProof.UnboundedOperator.IsClosed.eq_1 A)))\n      (Eq.mpr (id (congrArg (fun _a => IsClosed _a) (Eq.symm hgraph))) (PhysProof.C0Semigroup.generator_isClosed S)),\n    have hclosed_A :=\n      Eq.mpr (id (congrArg (fun _a => _a) (PhysProof.UnboundedOperator.IsClosed.eq_1 A)))\n        (Eq.mpr (id (congrArg (fun _a => IsClosed _a) (Eq.symm hgraph))) (PhysProof.C0Semigroup.generator_isClosed S));\n    have hdiss := fun ",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1043
+    },
+    "source_end": {
+      "column": 41,
+      "line": 1544
+    }
+  },
+  {
+    "name": "yosidaApprox_on_domain",
+    "fqn": "PhysProof.yosidaApprox_on_domain",
+    "module": "PhysProof.Analysis.UnboundedOperator.Semigroup",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (A : PhysProof.UnboundedOperator H) (r : ℝ) (hr : 0 < r) (hr_res : ↑r ∈ A.resolventSet) (x : ↥A.domain),\n  (PhysProof.yosidaApprox A r hr hr_res) ↑x = -(↑r • (A.resolvent (↑r) hr_res) (A.toFun x))",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] A r hr hr_res x =>\n  let R := A.resolvent (↑r) hr_res;\n  Eq.mpr\n    (id\n      (congrArg (fun _a => (PhysProof.yosidaApprox A r hr hr_res) ↑x = -(↑r • _a (A.toFun x)))\n        (have this := rfl;\n        this)))\n    (have hrid := PhysProof.resolvent_on_domain_identity A r hr_res x;\n    id\n      (id\n        (Eq.mpr (id (congrArg (fun _a => -(r ^ 2 • R) ↑x - (r • 1) ↑x = -(↑r • _a)) hrid))\n          (Eq.mpr\n            (id\n    ",
+    "tactics": [
+      "rfl",
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1653
+    },
+    "source_end": {
+      "column": 40,
+      "line": 1691
+    }
+  },
+  {
+    "name": "yosida_exp_contraction",
+    "fqn": "PhysProof.yosida_exp_contraction",
+    "module": "PhysProof.Analysis.UnboundedOperator.Semigroup",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (A : PhysProof.UnboundedOperator H) (r : ℝ) (hr : 0 < r) (hr_res : ↑r ∈ A.resolventSet),\n  ‖A.resolvent (↑r) hr_res‖ ≤ r⁻¹ → ∀ (t : ℝ), 0 ≤ t → ‖NormedSpace.exp (t • PhysProof.yosidaApprox A r hr hr_res)‖ ≤ 1",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] A r hr hr_res hr_bound t ht =>\n  let R := A.resolvent (↑r) hr_res;\n  let B₁ := -(t * r ^ 2) • R;\n  let B₂ := -(t * r) • 1;\n  have htAr :=\n    have hdef := rfl;\n    Eq.mpr (id (congrArg (fun _a => t • _a = B₁ + B₂) hdef))\n      (Eq.mpr (id (congrArg (fun _a => _a = B₁ + B₂) (smul_sub t (-(r ^ 2 • R)) (r • 1))))\n        (Eq.mpr (id (congrArg (fun _a => _a - t • r • 1 = B₁ + B₂) (smul_neg t (r ^ 2 • R))))\n          (Eq.mpr (id",
+    "tactics": [
+      "rfl",
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1791
+    },
+    "source_end": {
+      "column": 41,
+      "line": 1854
+    }
+  },
+  {
+    "name": "yosida_exp_cauchy",
+    "fqn": "PhysProof.yosida_exp_cauchy",
+    "module": "PhysProof.Analysis.UnboundedOperator.Semigroup",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (A : PhysProof.UnboundedOperator H) (hres : ∀ (r : ℝ), 0 < r → ↑r ∈ A.resolventSet),\n  (∀ (r : ℝ) (hr : 0 < r), ‖A.resolvent ↑r ⋯‖ ≤ r⁻¹) →\n    ∀ (t : ℝ), 0 ≤ t → ∀ (x : H), CauchySeq fun n => (NormedSpace.exp (t • PhysProof.yosidaApprox A (↑n + 1) ⋯ ⋯)) x",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] A hres hres_bound t ht x =>\n  let E := fun n =>\n    NormedSpace.exp\n      (t •\n        PhysProof.yosidaApprox A (↑n + 1)\n          (Right.add_pos_of_nonneg_of_pos (Nat.cast_nonneg' n)\n            (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)\n              (Eq.refl (Nat.ble 1 1))))\n          (hres (↑n + 1)\n            (Right.add_pos_of_nonneg_of_pos (Nat.cast_nonneg' n)\n             ",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1995
+    },
+    "source_end": {
+      "column": 20,
+      "line": 2121
+    }
+  },
+  {
+    "name": "hille_yosida",
+    "fqn": "PhysProof.hille_yosida",
+    "module": "PhysProof.Analysis.UnboundedOperator.Semigroup",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (A : PhysProof.UnboundedOperator H),\n  (∃ S, S.IsContraction ∧ ↑S.generator.graph = ↑A.graph) ↔ A.IsClosed ∧ ∀ (r : ℝ), 0 < r → ↑r ∈ A.resolventSet",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] A =>\n  {\n    mp := fun x =>\n      match x with\n      | Exists.intro S ⟨hcontr, hgraph⟩ => PhysProof.hille_yosida_forward A S hcontr hgraph,\n    mpr := fun x =>\n      match x with\n      | ⟨hclosed, hres⟩ => PhysProof.hille_yosida_reverse A hclosed hres }",
+    "tactics": [
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 2176
+    },
+    "source_end": {
+      "column": 63,
+      "line": 2203
+    }
+  },
+  {
+    "name": "lumer_phillips",
+    "fqn": "PhysProof.lumer_phillips",
+    "module": "PhysProof.Analysis.UnboundedOperator.Semigroup",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (A : PhysProof.UnboundedOperator H),\n  (∃ S, S.IsContraction ∧ ↑S.generator.graph = ↑A.graph) ↔\n    A.IsClosed ∧\n      (∀ (x : ↥A.domain), (inner ℂ (A.toFun x) ↑x).re ≤ 0) ∧ ∃ r, 0 < r ∧ Function.Surjective ⇑(A.shiftByScalar ↑r)",
+    "value_snippet": "fun {H} [⋯] [⋯] [⋯] A =>\n  {\n    mp := fun h =>\n      match h with\n      | Exists.intro S ⟨hcontr, hgraph⟩ =>\n        have hhy := (PhysProof.hille_yosida A).mp (Exists.intro S ⟨hcontr, hgraph⟩);\n        ⟨hhy.left,\n          ⟨fun x =>\n            have hx_in_graph := Exists.intro x rfl;\n            Exists.casesOn (Eq.mp (congrArg (fun _a => (↑x, A.toFun x) ∈ _a) (Eq.symm hgraph)) hx_in_graph)\n              fun x' hx' =>\n              have hval_eq := congr_arg Prod.fst hx';\n              have hfun_",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 2461
+    },
+    "source_end": {
+      "column": 78,
+      "line": 2635
+    }
+  },
+  {
+    "name": "sum_norm_sq_proj_le",
+    "fqn": "PhysProof.ProjectionValuedMeasure.sum_norm_sq_proj_le",
+    "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (E : PhysProof.ProjectionValuedMeasure H) (n : ℕ) (x : H),\n  (∑ k ∈ Finset.range (2 * n * 2 ^ n),\n      have ik := -↑n * 2 ^ n + ↑k;\n      have int := Set.Ico (↑ik / 2 ^ n) ((↑ik + 1) / 2 ^ n);\n      ‖(E.proj int).toClm x‖ * ‖(E.proj int).toClm x‖) ≤\n    ‖x‖ * ‖x‖",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] E n x =>\n  let S := Finset.range (2 * n * 2 ^ n);\n  Eq.mpr\n    (id\n      (congrArg\n        (fun _a =>\n          (∑ k ∈ _a,\n              let ik := -↑n * 2 ^ n + ↑k;\n              let int := Set.Ico (↑ik / 2 ^ n) ((↑ik + 1) / 2 ^ n);\n              ‖(E.proj int).toClm x‖ * ‖(E.proj int).toClm x‖) ≤\n            ‖x‖ * ‖x‖)\n        (have this := rfl;\n        this)))\n    (let v := fun k =>\n      let ik := -↑n * 2 ^ n + ↑k;\n      ",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 181
+    },
+    "source_end": {
+      "column": 75,
+      "line": 238
+    }
+  },
+  {
+    "name": "norm_stepApprox_le",
+    "fqn": "PhysProof.ProjectionValuedMeasure.norm_stepApprox_le",
+    "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (E : PhysProof.ProjectionValuedMeasure H) (f : ℝ → ℂ) (C : ℝ),\n  0 ≤ C → (∀ (t : ℝ), ‖f t‖ ≤ C) → ∀ (n : ℕ) (x : H), ‖(E.stepApprox f n) x‖ ≤ C * ‖x‖",
+    "value_snippet": "fun {H} [⋯] [⋯] [⋯] E f C hC hf n x =>\n  have happly :=\n    Eq.mpr\n      (id\n        (congr\n          (congrArg Eq\n            (Eq.trans\n              (Eq.trans\n                (congrFun'\n                  (congrArg DFunLike.coe\n                    (Finset.sum_congr (Eq.refl (Finset.range (2 * n * 2 ^ n))) fun x a =>\n                      Eq.refl\n                        (f (↑(-↑n * ↑(2 ^ n) + ↑x) / ↑(2 ^ n)) •\n                          (E.proj\n                              (Set.Ico (↑(-↑n * ↑(2 ",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 255
+    },
+    "source_end": {
+      "column": 73,
+      "line": 338
+    }
+  },
+  {
+    "name": "integralBounded",
+    "fqn": "PhysProof.ProjectionValuedMeasure.integralBounded",
+    "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+    "type": "{H : Type u_1} →\n  [inst : NormedAddCommGroup H] →\n    [inst_1 : InnerProductSpace ℂ H] →\n      [inst_2 : CompleteSpace H] →\n        PhysProof.ProjectionValuedMeasure H → (f : ℝ → ℂ) → (∃ C, ∀ (t : ℝ), ‖f t‖ ≤ C) → H →L[ℂ] H",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] E f hf_bdd =>\n  InnerProductSpace.continuousLinearMapOfBilin (PhysProof.ProjectionValuedMeasure.sesquilinearFormOfBounded✝ E f hf_bdd)",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 416
+    },
+    "source_end": {
+      "column": 85,
+      "line": 419
+    }
+  },
+  {
+    "name": "integralUnbounded",
+    "fqn": "PhysProof.ProjectionValuedMeasure.integralUnbounded",
+    "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+    "type": "{H : Type u_1} →\n  [inst : NormedAddCommGroup H] →\n    [inst_1 : InnerProductSpace ℂ H] →\n      [inst_2 : CompleteSpace H] → PhysProof.ProjectionValuedMeasure H → (ℝ → ℂ) → PhysProof.UnboundedOperator H",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] E f =>\n  { domain := PhysProof.ProjectionValuedMeasure.integralDomain✝ E f, domain_dense := ⋯,\n    toFun := PhysProof.ProjectionValuedMeasure.integralLinearMap✝ E f }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 530
+    },
+    "source_end": {
+      "column": 32,
+      "line": 534
+    }
+  },
+  {
+    "name": "spectral_theorem",
+    "fqn": "PhysProof.spectral_theorem",
+    "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (T : PhysProof.UnboundedOperator H) (hsa : T.IsSelfAdjoint), ∃! E, PhysProof.SpectralMeasure.Represents T hsa E",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] T hsa =>\n  let E := { pvm := PhysProof.constructSpectralPVM✝ T hsa };\n  have hE := PhysProof.constructSpectralPVM_represents✝ T hsa;\n  Exists.intro E ⟨hE, fun E' hE' => PhysProof.spectralMeasure_unique✝ T hsa E' E hE' hE⟩",
+    "tactics": [
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1904
+    },
+    "source_end": {
+      "column": 71,
+      "line": 1936
+    }
+  },
+  {
+    "name": "functionalCalculus_polynomial",
+    "fqn": "PhysProof.functionalCalculus_polynomial",
+    "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (T : PhysProof.UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : PhysProof.SpectralMeasure T hsa),\n  PhysProof.SpectralMeasure.Represents T hsa E →\n    ∀ (x : H) (hx_T : x ∈ T.domain) (hx_FC : x ∈ (PhysProof.borelFunctionalCalculus T hsa E PhysProof.idℂ).domain)\n      (y : H),\n      inner ℂ ((PhysProof.borelFunctionalCalculus T hsa E PhysProof.idℂ).toFun ⟨x, hx_FC⟩) y =\n        inner ℂ (T.toFun ⟨x, hx_T⟩) y",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] T hsa E hE x hx_T hx_FC y =>\n  Eq.symm (hE.right x hx_T hx_FC y)",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 2274
+    },
+    "source_end": {
+      "column": 34,
+      "line": 2309
+    }
+  },
+  {
+    "name": "ProjectionValuedMeasure.integralBounded_one",
+    "fqn": "PhysProof.ProjectionValuedMeasure.integralBounded_one",
+    "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (E : PhysProof.ProjectionValuedMeasure H),\n  E.integralBounded (fun x => 1) PhysProof.ProjectionValuedMeasure.const_one_bdd = ContinuousLinearMap.id ℂ H",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] E => sorry",
+    "tactics": [
+      "sorry"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 453
+    },
+    "source_end": {
+      "column": 95,
+      "line": 454
+    }
+  },
+  {
+    "name": "spectralUnitaryOp_inner_preserving",
+    "fqn": "PhysProof.spectralUnitaryOp_inner_preserving",
+    "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  {A : PhysProof.UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : PhysProof.SpectralMeasure A hsa) (t : ℝ) (x y : H),\n  inner ℂ ((PhysProof.spectralUnitaryOp E t) x) ((PhysProof.spectralUnitaryOp E t) y) = inner ℂ x y",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {A} {hsa} E t x y =>\n  id\n    (Eq.mpr\n      (id\n        (congrArg (fun _a => _a = inner ℂ x y)\n          (PhysProof.ProjectionValuedMeasure.integralBounded_adjoint E.pvm (PhysProof.expFun t) (PhysProof.expFun_bdd t)\n            x ((E.pvm.integralBounded (PhysProof.expFun t) (PhysProof.expFun_bdd t)) y))))\n      (have h_apply := rfl;\n      Eq.mpr (id (congrArg (fun _a => inner ℂ x _a = inner ℂ x y) h_apply))\n        (Eq.mpr\n",
+    "tactics": [
+      "rfl",
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 672
+    },
+    "source_end": {
+      "column": 38,
+      "line": 702
+    }
+  },
+  {
+    "name": "ProjectionValuedMeasure.integralBounded_comp",
+    "fqn": "PhysProof.ProjectionValuedMeasure.integralBounded_comp",
+    "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (E : PhysProof.ProjectionValuedMeasure H) (f g : ℝ → ℂ) (hf : ∃ C, ∀ (t : ℝ), ‖f t‖ ≤ C)\n  (hg : ∃ C, ∀ (t : ℝ), ‖g t‖ ≤ C), (E.integralBounded f hf).comp (E.integralBounded g hg) = E.integralBounded (f * g) ⋯",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] E f g hf hg => sorry",
+    "tactics": [
+      "sorry"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 466
+    },
+    "source_end": {
+      "column": 57,
+      "line": 470
+    }
+  },
+  {
+    "name": "spectralUnitaryOp_surjective",
+    "fqn": "PhysProof.spectralUnitaryOp_surjective",
+    "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  {A : PhysProof.UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : PhysProof.SpectralMeasure A hsa) (t : ℝ),\n  Function.Surjective ⇑(PhysProof.spectralUnitaryOp E t)",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {A} {hsa} E t y =>\n  Exists.intro ((PhysProof.spectralUnitaryOp E (-t)) y)\n    (have hcomp :=\n      id\n        (Eq.mpr\n          (id\n            (congrArg (fun _a => _a = ContinuousLinearMap.id ℂ H)\n              (PhysProof.ProjectionValuedMeasure.integralBounded_comp E.pvm (PhysProof.expFun t) (PhysProof.expFun (-t))\n                (PhysProof.expFun_bdd t) (PhysProof.expFun_bdd (-t)))))\n          (Eq.mpr\n            (id\n ",
+    "tactics": [
+      "rw/simp",
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 704
+    },
+    "source_end": {
+      "column": 12,
+      "line": 725
+    }
+  },
+  {
+    "name": "spectralUnitaryGroup_map_add",
+    "fqn": "PhysProof.spectralUnitaryGroup_map_add",
+    "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  {A : PhysProof.UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : PhysProof.SpectralMeasure A hsa) (s t : ℝ),\n  (PhysProof.spectralUnitaryGroup E (s + t)).toClm =\n    (PhysProof.spectralUnitaryGroup E s).toClm.comp (PhysProof.spectralUnitaryGroup E t).toClm",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {A} {hsa} E s t =>\n  id\n    (id\n      (Eq.mpr\n        (id\n          (congrArg (fun _a => E.pvm.integralBounded (PhysProof.expFun (s + t)) (PhysProof.expFun_bdd (s + t)) = _a)\n            (PhysProof.ProjectionValuedMeasure.integralBounded_comp E.pvm (PhysProof.expFun s) (PhysProof.expFun t)\n              (PhysProof.expFun_bdd s) (PhysProof.expFun_bdd t))))\n        ((fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Com",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 734
+    },
+    "source_end": {
+      "column": 29,
+      "line": 757
+    }
+  },
+  {
+    "name": "spectralUnitaryGroup_map_zero",
+    "fqn": "PhysProof.spectralUnitaryGroup_map_zero",
+    "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  {A : PhysProof.UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : PhysProof.SpectralMeasure A hsa),\n  PhysProof.spectralUnitaryGroup E 0 = PhysProof.UnitaryOp.one",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {A} {hsa} E =>\n  have hclm :=\n    id\n      (id\n        (have h1 :=\n          (fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] E E_1 e_E =>\n              Eq.rec (motive := fun E_2 e_E =>\n                ∀ (f f_1 : ℝ → ℂ) (e_f : f = f_1) (hf_bdd : ∃ C, ∀ (t : ℝ), ‖f t‖ ≤ C),\n                  E.integralBounded f hf_bdd = E_2.integralBounded f_1 (e_f ▸ hf_bdd))\n                (fun f f_1 e_f =>\n       ",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 759
+    },
+    "source_end": {
+      "column": 27,
+      "line": 780
+    }
+  },
+  {
+    "name": "spectralGenerator_restriction",
+    "fqn": "PhysProof.spectralGenerator_restriction",
+    "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  {A : PhysProof.UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : PhysProof.SpectralMeasure A hsa),\n  PhysProof.SpectralMeasure.Represents A hsa E →\n    ∀ (G : PhysProof.StronglyContUnitaryGroup H),\n      (∀ (t : ℝ), G.U t = PhysProof.spectralUnitaryGroup E t) → A.IsExtensionOf G.generator",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {A} {hsa} E hE G hG =>\n  have hA_sub_gen := PhysProof.spectralGenerator_extends E hE G hG;\n  have hgen_sym := PhysProof.StronglyContUnitaryGroup.generator_isSymmetric G;\n  fun ⦃p⦄ hp =>\n  Exists.casesOn hp fun w hpx =>\n    Subtype.casesOn (motive := fun x => (↑x, G.generator.toFun x) = p → p ∈ ↑A.graph) w\n      (fun x hx_gen hpx =>\n        Eq.mpr (id (congrArg (fun _a => _a ∈ ↑A.graph) (Eq.symm hpx)))\n          (have hx_in_",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1303
+    },
+    "source_end": {
+      "column": 44,
+      "line": 1408
+    }
+  },
+  {
+    "name": "stones_theorem_forward",
+    "fqn": "PhysProof.stones_theorem_forward",
+    "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (A : PhysProof.UnboundedOperator H) (hsa : A.IsSelfAdjoint) (E : PhysProof.SpectralMeasure A hsa),\n  PhysProof.SpectralMeasure.Represents A hsa E → ∃ G, G.generator.IsExtensionOf A ∧ A.IsExtensionOf G.generator",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] A hsa E hE =>\n  let G :=\n    { U := PhysProof.spectralUnitaryGroup E, map_zero := PhysProof.spectralUnitaryGroup_map_zero E,\n      map_add := PhysProof.spectralUnitaryGroup_map_add E,\n      strong_continuity := PhysProof.spectralUnitaryGroup_strong_continuity E };\n  Exists.intro G\n    ⟨PhysProof.spectralGenerator_extends E hE G fun x => rfl,\n      PhysProof.spectralGenerator_restriction E hE G fun x => rfl⟩",
+    "tactics": [
+      "rfl",
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1410
+    },
+    "source_end": {
+      "column": 56,
+      "line": 1433
+    }
+  },
+  {
+    "name": "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
+    "fqn": "PhysProof.StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
+    "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (G : PhysProof.StronglyContUnitaryGroup H), Function.Surjective ⇑(G.generator.shiftByScalar (-Complex.I))",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] G z =>\n  let f := fun s => Real.exp (-s) • (G.U s).toClm z;\n  have hf_def := rfl;\n  let F := fun T => ∫ (s : ℝ) in 0..T, f s;\n  have hF_def := rfl;\n  have hf_cont :=\n    Continuous.smul (Continuous.comp Real.continuous_exp (Continuous.comp continuous_neg continuous_id))\n      (G.strong_continuity z);\n  have hf_ii := fun a b => Continuous.intervalIntegrable hf_cont a b;\n  have hf0 :=\n    of_eq_true\n      (Eq.trans\n        (c",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1435
+    },
+    "source_end": {
+      "column": 6,
+      "line": 1658
+    }
+  },
+  {
+    "name": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
+    "fqn": "PhysProof.StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
+    "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (G : PhysProof.StronglyContUnitaryGroup H), Function.Surjective ⇑(G.generator.shiftByScalar Complex.I)",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] G =>\n  let G' :=\n    { U := fun t => G.U (-t),\n      map_zero := Eq.mpr (id (congrArg (fun _a => G.U _a = PhysProof.UnitaryOp.one) neg_zero)) G.map_zero,\n      map_add := fun s t =>\n        Eq.mpr\n          (id\n            (congrArg (fun _a => (G.U _a).toClm = (G.U (-s)).toClm.comp (G.U (-t)).toClm)\n              (have this := neg_add s t;\n              this)))\n          (Eq.mpr (id (congrArg (fun _a => _a = (G.U (-s)).toCl",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1660
+    },
+    "source_end": {
+      "column": 6,
+      "line": 1762
+    }
+  },
+  {
+    "name": "RatHermitian.isHermitian",
+    "fqn": "PhysProof.RatHermitian.isHermitian",
+    "module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+    "type": "∀ {n : ℕ} (H : PhysProof.RatHermitian n), (H.toRealMatrix.map fun r => ↑r).IsHermitian",
+    "value_snippet": "fun {n} H =>\n  Matrix.ext fun i j =>\n    id\n      (id\n        (Eq.mpr (id (congrArg (fun _a => _a = ↑↑(H.entries i j)) (Complex.conj_ofReal ↑(H.entries j i))))\n          ((fun r r_1 e_r => e_r ▸ Eq.refl ↑r) (↑(H.entries j i)) (↑(H.entries i j))\n            (cast (Eq.symm (propext Rat.cast_inj)) (H.sym j i)))))",
+    "tactics": [
+      "rw/simp",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 74
+    },
+    "source_end": {
+      "column": 26,
+      "line": 89
+    }
+  },
+  {
+    "name": "RatHermitian.computableSpectralGap",
+    "fqn": "PhysProof.RatHermitian.computableSpectralGap",
+    "module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+    "type": "{n : ℕ} → PhysProof.RatHermitian n → 2 ≤ n → PhysProof.ComputableReal",
+    "value_snippet": "fun {n} H hn =>\n  have eigs := H.computableEigenvalues ⋯;\n  eigs ⟨1, ⋯⟩ - eigs ⟨0, ⋯⟩",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 146
+    },
+    "source_end": {
+      "column": 41,
+      "line": 159
+    }
+  },
+  {
+    "name": "neural_certified_gap_detection",
+    "fqn": "PhysProof.neural_certified_gap_detection",
+    "module": "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+    "type": "∀ (n : ℕ),\n  2 ≤ n →\n    ∀ (ε : ℝ),\n      0 < ε →\n        ∀ (gap_fn : (Fin (n * n) → ℝ) → Fin 1 → ℝ) (_cert : PhysProof.CertifiedNeuralApprox (n * n) 1 gap_fn Set.univ),\n          _cert.ε ≤ ε →\n            ∀ (x : Fin (n * n) → ℝ),\n              (∀ (i : Fin 1), PhysProof.reluMLP _cert.W₁ _cert.b₁ _cert.W₂ _cert.b₂ x i > 2 * ε) → gap_fn x 0 > 0",
+    "value_snippet": "fun n hn ε hε gap_fn _cert _hcert x _hx =>\n  have h_approx := _cert.approx_bound x (Set.mem_univ x) 0;\n  have h_lower :=\n    have this := abs_le.mp h_approx;\n    le_of_not_gt fun a =>\n      Mathlib.Tactic.Linarith.lt_irrefl\n        (Eq.mp\n          (congrArg (fun _a => _a < 0)\n            (Mathlib.Tactic.Ring.of_eq\n              (Mathlib.Tactic.Ring.add_congr\n                (Mathlib.Tactic.Ring.sub_congr\n                  (Mathlib.Tactic.Ring.sub_congr\n                    (Mathlib.Tactic.Ring.a",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 114
+    },
+    "source_end": {
+      "column": 26,
+      "line": 143
+    }
+  },
+  {
+    "name": "neural_extends_bf_gap_detector",
+    "fqn": "PhysProof.neural_extends_bf_gap_detector",
+    "module": "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+    "type": "∀ (max_dim : ℕ) (ε : ℝ), 0 < ε → ∃ net, net.ε ≤ ε",
+    "value_snippet": "fun max_dim ε hε =>\n  Exists.intro\n    { hiddenDim := 1, W₁ := 0, b₁ := 0, W₂ := 0, b₂ := 0, ε := ε, ε_pos := hε,\n      approx_bound := fun x a i =>\n        Eq.mpr\n          (id\n            (congrFun'\n              (congrArg LE.le\n                (Eq.trans\n                  (congrArg abs\n                    (Eq.trans\n                      (congrFun'\n                        (congrArg HSub.hSub\n                          (Eq.trans\n                            (congrFun'\n                             ",
+    "tactics": [
+      "rw/simp",
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 147
+    },
+    "source_end": {
+      "column": 10,
+      "line": 176
+    }
+  },
+  {
+    "name": "bitmap_any_nonzero_tail_eq",
+    "fqn": "PhysProof.bitmap_any_nonzero_tail_eq",
+    "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation",
+    "type": "∀ (byte0 : UInt8) (tail : List UInt8),\n  tail.length = 31 →\n    (tail.any fun x => x != 0) = true →\n      PhysProof.bfRunOnInput PhysProof.gapDetectorBitmapAST (byte0 :: tail) 22000 =\n        some (PhysProof.bitmapExpected byte0 true)",
+    "value_snippet": "fun byte0 tail htlen htany =>\n  Eq.mpr\n    (id\n      (congrArg (fun _a => _a = some (PhysProof.bitmapExpected byte0 true))\n        (PhysProof.scan_loop_full_invariance byte0 tail htlen)))\n    (Eq.mpr\n      (id\n        (congrArg\n          (fun _a =>\n            (if _a = true then some (PhysProof.bitmapExpected byte0 true)\n              else some (PhysProof.bitmapExpected byte0 false)) =\n              some (PhysProof.bitmapExpected byte0 true))\n          htany))\n      (of_eq_true\n        (Eq.trans",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1207
+    },
+    "source_end": {
+      "column": 6,
+      "line": 1215
+    }
+  },
+  {
+    "name": "compile",
+    "fqn": "PhysProof.compile",
+    "module": "PhysProof.Foundations.ItFromBit.TuringComplete",
+    "type": "PhysProof.RegisterMachine → List PhysProof.BFInstruction",
+    "value_snippet": "fun rm =>\n  [PhysProof.BFInstruction.increment] ++\n    [PhysProof.BFInstruction.loop\n        ((List.mapIdx (fun idx instr => PhysProof.compileInstruction idx instr) rm.instructions).flatten ++\n                  PhysProof.bfRight 1 ++\n                PhysProof.bfClear ++\n              PhysProof.bfRight 3 ++\n            PhysProof.bfMoveL 3 ++\n          PhysProof.bfLeft 4)]",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 432
+    },
+    "source_end": {
+      "column": 4,
+      "line": 477
+    }
+  },
+  {
+    "name": "bfMultiStep_bfMoveL",
+    "fqn": "PhysProof.bfMultiStep_bfMoveL",
+    "module": "PhysProof.Foundations.ItFromBit.TuringComplete",
+    "type": "∀ (d : Nat),\n  d > 0 →\n    ∀ (rest : List PhysProof.BFInstruction) (s : PhysProof.BFState),\n      ∃ nSteps s',\n        PhysProof.BFMultiStep nSteps (PhysProof.bfMoveL d ++ rest, s) (rest, s') ∧\n          s'.tape s.pointer = 0 ∧\n            s'.tape (s.pointer - ↑d) = s.tape (s.pointer - ↑d) + s.current ∧\n              s'.pointer = s.pointer ∧\n                (∀ (i : Int), i ≠ s.pointer → i ≠ s.pointer - ↑d → s'.tape i = s.tape i) ∧\n                  s'.inputBuf = s.inputBuf ∧ s'.outputBuf = s.outputBuf",
+    "value_snippet": "fun d hd rest s =>\n  have hbfMoveL :=\n    Eq.mpr\n      (id\n        (Eq.trans\n          (Eq.trans\n            (congr\n              (congrArg Eq\n                (ite_congr (Eq.refl (d = 0)) (fun a => Eq.refl []) fun a =>\n                  congrFun'\n                    (congrArg List.cons\n                      (congrArg PhysProof.BFInstruction.loop\n                        (Eq.trans\n                          (congrFun'\n                            (congrArg HAppend.hAppend\n                           ",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext",
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1008
+    },
+    "source_end": {
+      "column": 38,
+      "line": 1292
+    }
+  },
+  {
+    "name": "dispatchPrefix_nonmatching",
+    "fqn": "PhysProof.dispatchPrefix_nonmatching",
+    "module": "PhysProof.Foundations.ItFromBit.TuringComplete",
+    "type": "∀ (idx nRegs : Nat) (running pc nextPc : UInt8) (regs : Fin nRegs → Nat) (s : PhysProof.BFState)\n  (rest : List PhysProof.BFInstruction),\n  PhysProof.InterDispatchState nRegs running pc nextPc regs s →\n    UInt8.ofNat idx ≠ pc →\n      ∃ nSteps s',\n        PhysProof.BFMultiStep nSteps (PhysProof.compileDispatchPrefix idx ++ rest, s) (rest, s') ∧\n          s'.pointer = 2 ∧\n            s'.tape 0 = running ∧\n              s'.tape 1 = pc ∧\n                s'.tape 2 = 0 ∧\n                  s'.tape 3 = 0 ∧\n                    s'.tape 4 = nextPc ∧\n                      (∀ (i : Fin nRegs), s'.tape (5 + ↑↑i) = UInt8.ofNat (regs i)) ∧\n                        s'.inputBuf = [] ∧ s'.outputBuf = []",
+    "value_snippet": "fun idx nRegs running pc nextPc regs s rest hstate hne =>\n  And.casesOn hstate fun hptr right =>\n    And.casesOn right fun hcell0 right =>\n      And.casesOn right fun hcell1 right =>\n        And.casesOn right fun hcell2 right =>\n          And.casesOn right fun hcell3 right =>\n            And.casesOn right fun hcell4 right =>\n              And.casesOn right fun hregs right =>\n                And.casesOn right fun hinp hout =>\n                  have core :=\n                    let notBody :=\n     ",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 1834
+    },
+    "source_end": {
+      "column": 38,
+      "line": 2178
+    }
+  },
+  {
+    "name": "dispatchBlock_nonmatching",
+    "fqn": "PhysProof.dispatchBlock_nonmatching",
+    "module": "PhysProof.Foundations.ItFromBit.TuringComplete",
+    "type": "∀ (idx : Nat) (instr : PhysProof.RMInstruction) (nRegs : Nat) (running pc nextPc : UInt8) (regs : Fin nRegs → Nat)\n  (s : PhysProof.BFState),\n  PhysProof.InterDispatchState nRegs running pc nextPc regs s →\n    UInt8.ofNat idx ≠ pc →\n      ∃ nSteps s',\n        PhysProof.BFMultiStep nSteps (PhysProof.compileInstruction idx instr, s) ([], s') ∧\n          PhysProof.InterDispatchState nRegs running pc nextPc regs s'",
+    "value_snippet": "fun idx instr nRegs running pc nextPc regs s hstate hne =>\n  let suffix :=\n    [PhysProof.BFInstruction.loop\n          ((PhysProof.bfClear ++\n              match instr with\n              | PhysProof.RMInstruction.halt => PhysProof.compileHalt\n              | PhysProof.RMInstruction.inc r => PhysProof.compileInc idx r\n              | PhysProof.RMInstruction.decBranch r target => PhysProof.compileDecBranch idx r target) ++\n            [])] ++\n      PhysProof.bfLeft 2;\n  have hci :=\n    of_eq_true\n",
+    "tactics": [
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 2181
+    },
+    "source_end": {
+      "column": 24,
+      "line": 2257
+    }
+  },
+  {
+    "name": "dispatchPrefix_matching",
+    "fqn": "PhysProof.dispatchPrefix_matching",
+    "module": "PhysProof.Foundations.ItFromBit.TuringComplete",
+    "type": "∀ (idx nRegs : Nat) (running pc nextPc : UInt8) (regs : Fin nRegs → Nat) (s : PhysProof.BFState)\n  (rest : List PhysProof.BFInstruction),\n  PhysProof.InterDispatchState nRegs running pc nextPc regs s →\n    UInt8.ofNat idx = pc →\n      ∃ nSteps s',\n        PhysProof.BFMultiStep nSteps (PhysProof.compileDispatchPrefix idx ++ rest, s) (rest, s') ∧\n          s'.pointer = 2 ∧\n            s'.tape 0 = running ∧\n              s'.tape 1 = pc ∧\n                s'.tape 2 = 1 ∧\n                  s'.tape 3 = 0 ∧\n                    s'.tape 4 = nextPc ∧\n                      (∀ (i : Fin nRegs), s'.tape (5 + ↑↑i) = UInt8.ofNat (regs i)) ∧\n                        s'.inputBuf = [] ∧ s'.outputBuf = []",
+    "value_snippet": "fun idx nRegs running pc nextPc regs s rest hstate hpc_eq =>\n  And.casesOn hstate fun hptr right =>\n    And.casesOn right fun hcell0 right =>\n      And.casesOn right fun hcell1 right =>\n        And.casesOn right fun hcell2 right =>\n          And.casesOn right fun hcell3 right =>\n            And.casesOn right fun hcell4 right =>\n              And.casesOn right fun hregs right =>\n                And.casesOn right fun hinp hout =>\n                  have core :=\n                    let notBody :=\n  ",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 2259
+    },
+    "source_end": {
+      "column": 38,
+      "line": 2457
+    }
+  },
+  {
+    "name": "dispatchBlock_matching_halt",
+    "fqn": "PhysProof.dispatchBlock_matching_halt",
+    "module": "PhysProof.Foundations.ItFromBit.TuringComplete",
+    "type": "∀ (idx nRegs : Nat) (pc nextPc : UInt8) (regs : Fin nRegs → Nat) (s : PhysProof.BFState),\n  PhysProof.InterDispatchState nRegs 1 pc nextPc regs s →\n    UInt8.ofNat idx = pc →\n      ∃ nSteps s',\n        PhysProof.BFMultiStep nSteps (PhysProof.compileInstruction idx PhysProof.RMInstruction.halt, s) ([], s') ∧\n          s'.pointer = 0 ∧\n            s'.tape 0 = 0 ∧\n              s'.tape 1 = 0 ∧\n                s'.tape 2 = 0 ∧\n                  s'.tape 3 = 0 ∧\n                    s'.tape 4 = nextPc ∧\n                      (∀ (i : Fin nRegs), s'.tape (5 + ↑↑i) = UInt8.ofNat (regs i)) ∧\n                        s'.inputBuf = [] ∧ s'.outputBuf = []",
+    "value_snippet": "fun idx nRegs pc nextPc regs s hstate hpc_eq =>\n  let suffix := [PhysProof.BFInstruction.loop (PhysProof.bfClear ++ PhysProof.compileHalt ++ [])] ++ PhysProof.bfLeft 2;\n  have hci :=\n    of_eq_true\n      (Eq.trans\n        (congr\n          (congrArg Eq\n            (Eq.trans\n              (congrFun'\n                (congrArg HAppend.hAppend\n                  (congrArg (HAppend.hAppend (PhysProof.compileDispatchPrefix idx))\n                    (congrFun'\n                      (congrArg List.cons\n  ",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 2459
+    },
+    "source_end": {
+      "column": 23,
+      "line": 2603
+    }
+  },
+  {
+    "name": "dispatchBlock_matching_inc",
+    "fqn": "PhysProof.dispatchBlock_matching_inc",
+    "module": "PhysProof.Foundations.ItFromBit.TuringComplete",
+    "type": "∀ (idx r nRegs : Nat) (pc nextPc : UInt8) (regs : Fin nRegs → Nat) (s : PhysProof.BFState),\n  PhysProof.InterDispatchState nRegs 1 pc nextPc regs s →\n    UInt8.ofNat idx = pc →\n      ∀ (hr : r < nRegs),\n        ∃ nSteps s',\n          PhysProof.BFMultiStep nSteps (PhysProof.compileInstruction idx (PhysProof.RMInstruction.inc r), s) ([], s') ∧\n            s'.pointer = 0 ∧\n              s'.tape 0 = 1 ∧\n                s'.tape 1 = pc ∧\n                  s'.tape 2 = 0 ∧\n                    s'.tape 3 = 0 ∧\n                      s'.tape 4 = UInt8.ofNat (idx + 1) ∧\n                        s'.tape (5 + ↑r) = UInt8.ofNat (regs ⟨r, hr⟩ + 1) ∧\n                          (∀ (i : Fin nRegs), ↑i ≠ r → s'.tape (5 + ↑↑i) = UInt8.ofNat (regs i)) ∧\n                            s'.inputBuf = [] ∧ s'.outputBuf = []",
+    "value_snippet": "fun idx r nRegs pc nextPc regs s hstate hpc_eq hr =>\n  let suffix :=\n    [PhysProof.BFInstruction.loop (PhysProof.bfClear ++ PhysProof.compileInc idx r ++ [])] ++ PhysProof.bfLeft 2;\n  have hci :=\n    of_eq_true\n      (Eq.trans\n        (congr\n          (congrArg Eq\n            (Eq.trans\n              (congrFun'\n                (congrArg HAppend.hAppend\n                  (congrArg (HAppend.hAppend (PhysProof.compileDispatchPrefix idx))\n                    (congrFun'\n                      (congrAr",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 2605
+    },
+    "source_end": {
+      "column": 50,
+      "line": 2782
+    }
+  },
+  {
+    "name": "finalization_preserves_cell0",
+    "fqn": "PhysProof.finalization_preserves_cell0",
+    "module": "PhysProof.Foundations.ItFromBit.TuringComplete",
+    "type": "∀ (s : PhysProof.BFState),\n  s.pointer = 0 →\n    ∃ nSteps s',\n      PhysProof.BFMultiStep nSteps (PhysProof.finalizationCode✝, s) ([], s') ∧ s'.tape 0 = s.tape 0 ∧ s'.pointer = 0",
+    "value_snippet": "fun s hptr =>\n  id\n    (Exists.casesOn\n      (PhysProof.bfMultiStep_bfRight 1\n        (PhysProof.bfClear ++ PhysProof.bfRight 3 ++ PhysProof.bfMoveL 3 ++ PhysProof.bfLeft 4) s)\n      fun s₁ h =>\n      And.casesOn h fun h₁ right =>\n        And.casesOn right fun hptr₁ right =>\n          And.casesOn right fun htape₁ right =>\n            And.casesOn right fun hinp₁ hout₁ =>\n              Exists.casesOn\n                (PhysProof.bfMultiStep_bfClear (PhysProof.bfRight 3 ++ PhysProof.bfMoveL 3 ++ Phys",
+    "tactics": [
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 3644
+    },
+    "source_end": {
+      "column": 15,
+      "line": 3693
+    }
+  },
+  {
+    "name": "haltSimulation_of_halt",
+    "fqn": "PhysProof.haltSimulation_of_halt",
+    "module": "PhysProof.Foundations.ItFromBit.TuringComplete",
+    "type": "∀ (rm : PhysProof.RegisterMachine) (s : PhysProof.RMState rm.numRegisters) (hpc : s.pc < rm.instructions.length),\n  rm.instructions[s.pc] = PhysProof.RMInstruction.halt →\n    autoParam (rm.instructions.length ≤ 256) PhysProof.haltSimulation_of_halt._auto_1 →\n      ∃ nSteps bfFinal,\n        PhysProof.BFMultiStep nSteps\n          (PhysProof.compileLoopBody rm ++ [PhysProof.BFInstruction.loop (PhysProof.compileLoopBody rm)],\n            PhysProof.mkBFState rm.numRegisters s)\n          ([], bfFinal)",
+    "value_snippet": "fun rm s hpc hhalt_instr hSmall =>\n  have hbody :=\n    Eq.mpr\n      (id\n        (congrArg\n          (fun _a =>\n            ∃ n sMid,\n              PhysProof.BFMultiStep n (_a, PhysProof.mkBFState rm.numRegisters s) ([], sMid) ∧\n                sMid.tape 0 = 0 ∧ sMid.pointer = 0)\n          (PhysProof.compileLoopBody_eq rm)))\n      (have hInitState := PhysProof.mkBFState_isInterDispatchState✝ rm.numRegisters s;\n      have hfun_align :=\n        funext fun k =>\n          funext fun instr =>\n        ",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 4343
+    },
+    "source_end": {
+      "column": 18,
+      "line": 4394
+    }
+  },
+  {
+    "name": "MLRandom",
+    "fqn": "PhysProof.MLRandom",
+    "module": "PhysProof.Foundations.Probability.MartinLofRandomness",
+    "type": "PhysProof.InfSequence → Prop",
+    "value_snippet": "fun s => ∀ (T : PhysProof.MLTest), PhysProof.passes_test s T",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 208
+    },
+    "source_end": {
+      "column": 31,
+      "line": 217
+    }
+  },
+  {
+    "name": "LieAlgValued1Form",
+    "fqn": "PhysProof.LieAlgValued1Form",
+    "module": "PhysProof.Geometry.FiberBundle.Connection",
+    "type": "(G : Type u_1) →\n  [inst : Group G] →\n    [inst_1 : TopologicalSpace G] → [IsTopologicalGroup G] → (P : Type u_2) → [TopologicalSpace P] → Type u_2",
+    "value_snippet": "",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 99
+    },
+    "source_end": {
+      "column": 26,
+      "line": 134
+    }
+  },
+  {
+    "name": "fundamentalVectorField",
+    "fqn": "PhysProof.fundamentalVectorField",
+    "module": "PhysProof.Geometry.FiberBundle.Connection",
+    "type": "{G : Type u_1} →\n  [inst : Group G] →\n    [inst_1 : TopologicalSpace G] →\n      [inst_2 : IsTopologicalGroup G] →\n        {P : Type u_2} →\n          {M : Type u_3} →\n            [inst_3 : TopologicalSpace P] →\n              [inst_4 : MulAction G P] →\n                [inst_5 : TopologicalSpace M] →\n                  PhysProof.PrincipalBundle G P M → PhysProof.LieAlgebraOf G → P → PhysProof.TangentData P",
+    "value_snippet": "fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P} {M} [TopologicalSpace P] [MulAction G P]\n    [TopologicalSpace M] PB ξ p =>\n  { basePoint := p, coords := ξ.coords }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 151
+    },
+    "source_end": {
+      "column": 40,
+      "line": 165
+    }
+  },
+  {
+    "name": "ConnectionForm",
+    "fqn": "PhysProof.ConnectionForm",
+    "module": "PhysProof.Geometry.FiberBundle.Connection",
+    "type": "(G : Type u_1) →\n  [inst : Group G] →\n    [inst_1 : TopologicalSpace G] →\n      [inst_2 : IsTopologicalGroup G] →\n        (P : Type u_2) →\n          (M : Type u_3) →\n            [inst_3 : TopologicalSpace P] →\n              [inst_4 : MulAction G P] → [inst_5 : TopologicalSpace M] → PhysProof.PrincipalBundle G P M → Type u_2",
+    "value_snippet": "",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 167
+    },
+    "source_end": {
+      "column": 79,
+      "line": 184
+    }
+  },
+  {
+    "name": "horizontal_vertical_split",
+    "fqn": "PhysProof.ConnectionForm.horizontal_vertical_split",
+    "module": "PhysProof.Geometry.FiberBundle.Connection",
+    "type": "∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] {P : Type u_2}\n  {M : Type u_3} [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] [inst_5 : TopologicalSpace M]\n  {PB : PhysProof.PrincipalBundle G P M} (ω : PhysProof.ConnectionForm G P M PB) (p : P) (v : PhysProof.TangentData P),\n  ∃ v_H v_V,\n    v_H ∈ ω.horizontalSpace p ∧\n      v_V ∈ PhysProof.ConnectionForm.verticalSpace p ∧ v.coords = fun n => v_H.coords n + v_V.coords n",
+    "value_snippet": "fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P} {M} [TopologicalSpace P] [MulAction G P]\n    [TopologicalSpace M] {PB} ω p v =>\n  let ξ := ω.form.apply p { basePoint := p, coords := v.coords };\n  let v_V := PhysProof.fundamentalVectorField PB ξ p;\n  let v_H := { basePoint := p, coords := fun n => v.coords n - ξ.coords n };\n  Exists.intro v_H\n    (Exists.intro v_V\n      ⟨id\n          (id\n            (id\n              (have hlin := ω.form.linear_in_coords p v_H v_V;\n             ",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 209
+    },
+    "source_end": {
+      "column": 43,
+      "line": 265
+    }
+  },
+  {
+    "name": "IsFlat",
+    "fqn": "PhysProof.ConnectionForm.IsFlat",
+    "module": "PhysProof.Geometry.FiberBundle.Connection",
+    "type": "{G : Type u_1} →\n  [inst : Group G] →\n    [inst_1 : TopologicalSpace G] →\n      [inst_2 : IsTopologicalGroup G] →\n        {P : Type u_2} →\n          {M : Type u_3} →\n            [inst_3 : TopologicalSpace P] →\n              [inst_4 : MulAction G P] →\n                [inst_5 : TopologicalSpace M] →\n                  {PB : PhysProof.PrincipalBundle G P M} → PhysProof.ConnectionForm G P M PB → Prop",
+    "value_snippet": "fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P} {M} [TopologicalSpace P] [MulAction G P]\n    [TopologicalSpace M] {PB} ω =>\n  ∀ (x : M),\n    ∃ U,\n      ∃ (_ : x ∈ U),\n        ∃ σ,\n          ∀ (y : M) (hy : y ∈ U) (v : PhysProof.TangentData M),\n            ω.form.apply (σ.toFun y hy) { basePoint := σ.toFun y hy, coords := v.coords } =\n              PhysProof.LieAlgebraOf.zero G",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 267
+    },
+    "source_end": {
+      "column": 80,
+      "line": 277
+    }
+  },
+  {
+    "name": "horizontalLift",
+    "fqn": "PhysProof.ConnectionForm.horizontalLift",
+    "module": "PhysProof.Geometry.FiberBundle.Connection",
+    "type": "{G : Type u_1} →\n  [inst : Group G] →\n    [inst_1 : TopologicalSpace G] →\n      [inst_2 : IsTopologicalGroup G] →\n        {P : Type u_2} →\n          {M : Type u_3} →\n            [inst_3 : TopologicalSpace P] →\n              [inst_4 : MulAction G P] →\n                [inst_5 : TopologicalSpace M] →\n                  {PB : PhysProof.PrincipalBundle G P M} →\n                    PhysProof.ConnectionForm G P M PB → P → PhysProof.TangentData M → PhysProof.TangentData P",
+    "value_snippet": "fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P} {M} [TopologicalSpace P] [MulAction G P]\n    [TopologicalSpace M] {PB} ω p v =>\n  have w := { basePoint := p, coords := v.coords };\n  have ξ := ω.form.apply p w;\n  { basePoint := p, coords := fun n => v.coords n - ξ.coords n }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 290
+    },
+    "source_end": {
+      "column": 39,
+      "line": 305
+    }
+  },
+  {
+    "name": "localGaugePotential",
+    "fqn": "PhysProof.ConnectionForm.localGaugePotential",
+    "module": "PhysProof.Geometry.FiberBundle.Connection",
+    "type": "{G : Type u_1} →\n  [inst : Group G] →\n    [inst_1 : TopologicalSpace G] →\n      [inst_2 : IsTopologicalGroup G] →\n        {P : Type u_2} →\n          {M : Type u_3} →\n            [inst_3 : TopologicalSpace P] →\n              [inst_4 : MulAction G P] →\n                [inst_5 : TopologicalSpace M] →\n                  {PB : PhysProof.PrincipalBundle G P M} →\n                    PhysProof.ConnectionForm G P M PB →\n                      (U : Set M) → PB.LocalSection U → PhysProof.LieAlgValued1Form G M",
+    "value_snippet": "fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P} {M} [TopologicalSpace P] [MulAction G P]\n    [TopologicalSpace M] {PB} ω U σ =>\n  {\n    apply := fun x v =>\n      if hx : x ∈ U then ω.form.apply (σ.toFun x hx) { basePoint := σ.toFun x hx, coords := v.coords }\n      else PhysProof.LieAlgebraOf.zero G,\n    linear_in_coords := ⋯ }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 382
+    },
+    "source_end": {
+      "column": 23,
+      "line": 402
+    }
+  },
+  {
+    "name": "HorizontalPath",
+    "fqn": "PhysProof.HorizontalPath",
+    "module": "PhysProof.Geometry.FiberBundle.Connection",
+    "type": "{G : Type u_1} →\n  [inst : Group G] →\n    [inst_1 : TopologicalSpace G] →\n      [inst_2 : IsTopologicalGroup G] →\n        {P : Type u_2} →\n          {M : Type u_3} →\n            [inst_3 : TopologicalSpace P] →\n              [inst_4 : MulAction G P] →\n                [inst_5 : TopologicalSpace M] →\n                  {PB : PhysProof.PrincipalBundle G P M} →\n                    PhysProof.ConnectionForm G P M PB → (↑(Set.Icc 0 1) → M) → Type u_2",
+    "value_snippet": "",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 420
+    },
+    "source_end": {
+      "column": 33,
+      "line": 448
+    }
+  },
+  {
+    "name": "horizontalLift_exists",
+    "fqn": "PhysProof.horizontalLift_exists",
+    "module": "PhysProof.Geometry.FiberBundle.Connection",
+    "type": "∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] {P : Type u_2}\n  {M : Type u_3} [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] [inst_5 : TopologicalSpace M]\n  {PB : PhysProof.PrincipalBundle G P M} (ω : PhysProof.ConnectionForm G P M PB) (γ : ↑(Set.Icc 0 1) → M) (p₀ : P),\n  PB.proj p₀ = γ ⟨0, ⋯⟩ → ∃ hp, hp.lift ⟨0, ⋯⟩ = p₀",
+    "value_snippet": "fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P} {M} [TopologicalSpace P] [MulAction G P]\n    [TopologicalSpace M] {PB} ω γ p₀ hp₀ =>\n  let lift := fun t => if h : ↑t = 0 then p₀ else (PB.proj_surjective (γ t)).choose;\n  have covers := fun t =>\n    id\n      (Decidable.casesOn ((↑t).decidableEq 0)\n        (fun h =>\n          Eq.mpr (id (congrFun' (congrArg Eq (congrArg PB.proj (dif_neg h))) (γ t)))\n            (Exists.choose_spec (PB.proj_surjective (γ t))))\n        fun h =>\n    ",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 450
+    },
+    "source_end": {
+      "column": 31,
+      "line": 498
+    }
+  },
+  {
+    "name": "parallelTransport",
+    "fqn": "PhysProof.parallelTransport",
+    "module": "PhysProof.Geometry.FiberBundle.Connection",
+    "type": "{G : Type u_1} →\n  [inst : Group G] →\n    [inst_1 : TopologicalSpace G] →\n      [inst_2 : IsTopologicalGroup G] →\n        {P : Type u_2} →\n          {M : Type u_3} →\n            [inst_3 : TopologicalSpace P] →\n              [inst_4 : MulAction G P] →\n                [inst_5 : TopologicalSpace M] →\n                  {PB : PhysProof.PrincipalBundle G P M} →\n                    PhysProof.ConnectionForm G P M PB → (γ : ↑(Set.Icc 0 1) → M) → (p₀ : P) → PB.proj p₀ = γ ⟨0, ⋯⟩ → P",
+    "value_snippet": "fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P} {M} [TopologicalSpace P] [MulAction G P]\n    [TopologicalSpace M] {PB} ω γ p₀ hp₀ =>\n  ⋯.choose.lift ⟨1, ⋯⟩",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 536
+    },
+    "source_end": {
+      "column": 65,
+      "line": 560
+    }
+  },
+  {
+    "name": "holonomy",
+    "fqn": "PhysProof.holonomy",
+    "module": "PhysProof.Geometry.FiberBundle.Connection",
+    "type": "{G : Type u_1} →\n  [inst : Group G] →\n    [inst_1 : TopologicalSpace G] →\n      [inst_2 : IsTopologicalGroup G] →\n        {P : Type u_2} →\n          {M : Type u_3} →\n            [inst_3 : TopologicalSpace P] →\n              [inst_4 : MulAction G P] →\n                [inst_5 : TopologicalSpace M] →\n                  {PB : PhysProof.PrincipalBundle G P M} →\n                    PhysProof.ConnectionForm G P M PB →\n                      (γ : ↑(Set.Icc 0 1) → M) → γ ⟨0, ⋯⟩ = γ ⟨1, ⋯⟩ → (p : P) → PB.proj p = γ ⟨0, ⋯⟩ → G",
+    "value_snippet": "fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P} {M} [TopologicalSpace P] [MulAction G P]\n    [TopologicalSpace M] {PB} ω γ hloop p hp =>\n  Exists.choose ⋯",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 587
+    },
+    "source_end": {
+      "column": 57,
+      "line": 615
+    }
+  },
+  {
+    "name": "holonomyGroup",
+    "fqn": "PhysProof.holonomyGroup",
+    "module": "PhysProof.Geometry.FiberBundle.Connection",
+    "type": "{G : Type u_1} →\n  [inst : Group G] →\n    [inst_1 : TopologicalSpace G] →\n      [inst_2 : IsTopologicalGroup G] →\n        {P : Type u_2} →\n          {M : Type u_3} →\n            [inst_3 : TopologicalSpace P] →\n              [inst_4 : MulAction G P] →\n                [inst_5 : TopologicalSpace M] →\n                  {PB : PhysProof.PrincipalBundle G P M} → PhysProof.ConnectionForm G P M PB → P → Set G",
+    "value_snippet": "fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P} {M} [TopologicalSpace P] [MulAction G P]\n    [TopologicalSpace M] {PB} ω p =>\n  {g | ∃ γ, ∃ (hloop : γ ⟨0, ⋯⟩ = γ ⟨1, ⋯⟩) (hp : PB.proj p = γ ⟨0, ⋯⟩), PhysProof.holonomy ω γ hloop p hp = g}",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 630
+    },
+    "source_end": {
+      "column": 33,
+      "line": 642
+    }
+  },
+  {
+    "name": "parallelTransport_const_loop",
+    "fqn": "PhysProof.parallelTransport_const_loop",
+    "module": "PhysProof.Geometry.FiberBundle.Connection",
+    "type": "∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] {P : Type u_2}\n  {M : Type u_3} [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] [inst_5 : TopologicalSpace M]\n  {PB : PhysProof.PrincipalBundle G P M} (ω : PhysProof.ConnectionForm G P M PB) (p : P),\n  PhysProof.parallelTransport ω (fun x => PB.proj p) p ⋯ = p",
+    "value_snippet": "fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P} {M} [TopologicalSpace P] [MulAction G P]\n    [TopologicalSpace M] {PB} ω p =>\n  id\n    (let constPath := { lift := fun x => p, covers := fun x => rfl };\n    have h_chosen_start := Exists.choose_spec (PhysProof.horizontalLift_exists ω (fun x => PB.proj p) p rfl);\n    have h_agree :=\n      PhysProof.horizontalLift_unique ω (fun x => PB.proj p)\n        (PhysProof.horizontalLift_exists ω (fun x => PB.proj p) p rfl).choose constPath (E",
+    "tactics": [
+      "rfl",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 644
+    },
+    "source_end": {
+      "column": 34,
+      "line": 678
+    }
+  },
+  {
+    "name": "holonomyGroup_one_mem",
+    "fqn": "PhysProof.holonomyGroup_one_mem",
+    "module": "PhysProof.Geometry.FiberBundle.Connection",
+    "type": "∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] {P : Type u_2}\n  {M : Type u_3} [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] [inst_5 : TopologicalSpace M]\n  {PB : PhysProof.PrincipalBundle G P M} (ω : PhysProof.ConnectionForm G P M PB) (p : P),\n  1 ∈ PhysProof.holonomyGroup ω p",
+    "value_snippet": "fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P} {M} [TopologicalSpace P] [MulAction G P]\n    [TopologicalSpace M] {PB} ω p =>\n  Exists.intro (fun x => PB.proj p)\n    (Exists.intro rfl\n      (Exists.intro rfl\n        (have hpt := PhysProof.parallelTransport_const_loop ω p;\n        have huniq :=\n          (Exists.choose_spec\n              (PhysProof.PrincipalBundle.fiber_is_torsor PB p (PhysProof.parallelTransport ω (fun x => PB.proj p) p rfl)\n                (PhysProof.parallelT",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 680
+    },
+    "source_end": {
+      "column": 25,
+      "line": 715
+    }
+  },
+  {
+    "name": "GaugeTransformation.ext'",
+    "fqn": "PhysProof.GaugeTransformation.ext'",
+    "module": "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+    "type": "∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] {P : Type u_2}\n  {M : Type u_3} [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] [inst_5 : TopologicalSpace M]\n  {PB : PhysProof.PrincipalBundle G P M} (f₁ f₂ : PhysProof.GaugeTransformation PB), f₁.toFun = f₂.toFun → f₁ = f₂",
+    "value_snippet": "fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P} {M} [TopologicalSpace P] [MulAction G P]\n    [TopologicalSpace M] {PB} f₁ f₂ h =>\n  PhysProof.GaugeTransformation.casesOn (motive := fun t => f₁ = t → f₁ = f₂) f₁\n    (fun toFun continuous_toFun covers_id equivariant h_1 =>\n      Eq.ndrec (motive := fun f₁ => f₁.toFun = f₂.toFun → f₁ = f₂)\n        (fun h =>\n          PhysProof.GaugeTransformation.casesOn (motive := fun t =>\n            f₂ = t →\n              { toFun := toFun, cont",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 190
+    },
+    "source_end": {
+      "column": 78,
+      "line": 194
+    }
+  },
+  {
+    "name": "gaugeActionOnConnection",
+    "fqn": "PhysProof.gaugeActionOnConnection",
+    "module": "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+    "type": "{G : Type u_1} →\n  [inst : Group G] →\n    [inst_1 : TopologicalSpace G] →\n      [inst_2 : IsTopologicalGroup G] →\n        {P : Type u_2} →\n          {M : Type u_3} →\n            [inst_3 : TopologicalSpace P] →\n              [inst_4 : MulAction G P] →\n                [inst_5 : TopologicalSpace M] →\n                  {PB : PhysProof.PrincipalBundle G P M} →\n                    PhysProof.GaugeTransformation PB →\n                      PhysProof.ConnectionForm G P M PB → PhysProof.ConnectionForm G P M PB",
+    "value_snippet": "fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P} {M} [TopologicalSpace P] [MulAction G P]\n    [TopologicalSpace M] {PB} f ω =>\n  { form := { apply := fun p v => ω.form.apply (f.toFun p) v, linear_in_coords := ⋯ }, reproduces_fundamental := ⋯,\n    equivariant := ⋯ }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 324
+    },
+    "source_end": {
+      "column": 39,
+      "line": 378
+    }
+  },
+  {
+    "name": "yangMills_gauge_invariant_bundle",
+    "fqn": "PhysProof.yangMills_gauge_invariant_bundle",
+    "module": "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+    "type": "∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] {P : Type u_2}\n  {M : Type u_3} [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] [inst_5 : TopologicalSpace M]\n  {PB : PhysProof.PrincipalBundle G P M} (f : PhysProof.GaugeTransformation PB) (ω : PhysProof.ConnectionForm G P M PB)\n  (g_metric : PhysProof.RiemannianMetricPlaceholder M) (killingForm : PhysProof.KillingFormPlaceholder G),\n  PhysProof.yangMillsActionBundle PB g_metric killingForm (PhysProof.gaugeActionOnConnection f ω) =\n    PhysProof.yangMillsActionBundle PB g_metric killingForm ω",
+    "value_snippet": "fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P} {M} [TopologicalSpace P] [MulAction G P]\n    [TopologicalSpace M] {PB} f ω g_metric killingForm =>\n  Eq.refl (PhysProof.yangMillsActionBundle PB g_metric killingForm (PhysProof.gaugeActionOnConnection f ω))",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 397
+    },
+    "source_end": {
+      "column": 5,
+      "line": 409
+    }
+  },
+  {
+    "name": "gaugeEquivalent_equiv",
+    "fqn": "PhysProof.gaugeEquivalent_equiv",
+    "module": "PhysProof.Geometry.FiberBundle.GaugeTransformation",
+    "type": "∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] {P : Type u_2}\n  {M : Type u_3} [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] [inst_5 : TopologicalSpace M]\n  {PB : PhysProof.PrincipalBundle G P M}, Equivalence PhysProof.GaugeEquivalent",
+    "value_snippet": "fun {G} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P} {M} [TopologicalSpace P] [MulAction G P]\n    [TopologicalSpace M] {PB} =>\n  { refl := fun ω => Exists.intro PhysProof.GaugeTransformation.one' (PhysProof.gaugeAction_one ω),\n    symm := fun {x y} x_1 =>\n      match x_1 with\n      | Exists.intro f hf =>\n        Eq.ndrec (motive := fun {y} => PhysProof.GaugeEquivalent x y → PhysProof.GaugeEquivalent y x)\n          (fun x_2 =>\n            Exists.intro f.inv'\n              (Eq.mpr (id",
+    "tactics": [
+      "rw/simp",
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 423
+    },
+    "source_end": {
+      "column": 49,
+      "line": 451
+    }
+  },
+  {
+    "name": "ymLieAlgebra",
+    "fqn": "PhysProof.ymLieAlgebra",
+    "module": "PhysProof.Physics.Classical.YangMillsClassical",
+    "type": "(G : Type u_1) → [inst : TopologicalSpace G] → [inst_1 : Group G] → [PhysProof.YMGaugeGroup G] → Type",
+    "value_snippet": "fun G [TopologicalSpace G] [Group G] [PhysProof.YMGaugeGroup G] => ℕ → ℝ",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 135
+    },
+    "source_end": {
+      "column": 7,
+      "line": 146
+    }
+  },
+  {
+    "name": "yangMillsAction",
+    "fqn": "PhysProof.yangMillsAction",
+    "module": "PhysProof.Physics.Classical.YangMillsClassical",
+    "type": "{gAlg : Type u_1} →\n  [inst : NormedAddCommGroup gAlg] →\n    [inst_1 : NormedSpace ℝ gAlg] →\n      (gAlg → gAlg → gAlg) → (gAlg →ₗ[ℝ] gAlg →ₗ[ℝ] ℝ) → (g : ℝ) → 0 < g → PhysProof.GaugeField gAlg → ℝ",
+    "value_snippet": "fun {gAlg} [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg] bracket killingForm g _hg A =>\n  -(1 / (2 * g ^ 2)) *\n    ∫ (x : Fin 4 → ℝ),\n      ∑ μ,\n        ∑ ν,\n          ∑ α,\n            ∑ β,\n              PhysProof.minkowskiMetric μ α * PhysProof.minkowskiMetric ν β *\n                (killingForm (PhysProof.fieldStrength bracket A x α β)) (PhysProof.fieldStrength bracket A x μ ν)",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 192
+    },
+    "source_end": {
+      "column": 39,
+      "line": 226
+    }
+  },
+  {
+    "name": "gaugeTransform",
+    "fqn": "PhysProof.gaugeTransform",
+    "module": "PhysProof.Physics.Classical.YangMillsClassical",
+    "type": "{G : Type u_1} →\n  [TopologicalSpace G] →\n    [inst : Group G] →\n      {gAlg : Type u_2} →\n        [inst_1 : NormedAddCommGroup gAlg] →\n          [inst_2 : NormedSpace ℝ gAlg] →\n            (Ad : PhysProof.AdjointRep G gAlg) →\n              (gauge : (Fin 4 → ℝ) → G) →\n                (gaugeDeriv : (Fin 4 → ℝ) → Fin 4 → gAlg) →\n                  (A : PhysProof.GaugeField gAlg) →\n                    (ContDiff ℝ ⊤ fun x μ => (Ad.toFun (gauge x)) (A.toFun x μ) + gaugeDeriv x μ) →\n                      PhysProof.GaugeField gAlg",
+    "value_snippet": "fun {G} [TopologicalSpace G] [Group G] {gAlg} [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg] Ad gauge gaugeDeriv A\n    hgd =>\n  { toFun := fun x μ => (Ad.toFun (gauge x)) (A.toFun x μ) + gaugeDeriv x μ, smooth := hgd }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 251
+    },
+    "source_end": {
+      "column": 69,
+      "line": 281
+    }
+  },
+  {
+    "name": "yangMillsAction_gauge_invariant",
+    "fqn": "PhysProof.yangMillsAction_gauge_invariant",
+    "module": "PhysProof.Physics.Classical.YangMillsClassical",
+    "type": "∀ {gAlg : Type u_1} [inst : NormedAddCommGroup gAlg] [inst_1 : NormedSpace ℝ gAlg] {G : Type u_2}\n  [inst_2 : TopologicalSpace G] [inst_3 : Group G] (Ad : PhysProof.AdjointRep G gAlg) (bracket : gAlg → gAlg → gAlg)\n  (killingForm : gAlg →ₗ[ℝ] gAlg →ₗ[ℝ] ℝ),\n  (∀ (g₀ : G) (X Y : gAlg), (killingForm ((Ad.toFun g₀) X)) ((Ad.toFun g₀) Y) = (killingForm X) Y) →\n    ∀ (g_coupling : ℝ) (hg : 0 < g_coupling) (gauge : (Fin 4 → ℝ) → G) (gaugeDeriv : (Fin 4 → ℝ) → Fin 4 → gAlg)\n      (A : PhysProof.GaugeField gAlg)\n      (hgd : ContDiff ℝ ⊤ fun x μ => (Ad.toFun (gauge x)) (A.toFun x μ) + gaugeDeriv x μ),\n      PhysProof.yangMillsAction bracket killingForm g_coupling hg (PhysProof.gaugeTransform Ad gauge gaugeDeriv A hgd) =\n        PhysProof.yangMillsAction bracket killingForm g_coupling hg A",
+    "value_snippet": "fun {gAlg} [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg] {G} [TopologicalSpace G] [Group G] Ad bracket killingForm\n    hKilling_inv g_coupling hg gauge gaugeDeriv A hgd =>\n  id\n    ((fun {α β γ} [HMul α β γ] a a_1 e_a =>\n        Eq.rec (motive := fun a_2 e_a => ∀ (a_3 a_4 : β), a_3 = a_4 → a * a_3 = a_2 * a_4)\n          (fun a_2 a_3 e_a => e_a ▸ Eq.refl (a * a_2)) e_a)\n      (-(1 / (2 * g_coupling ^ 2))) (-(1 / (2 * g_coupling ^ 2))) (Eq.refl (-(1 / (2 * g_coupling ^ 2))))\n      (∫ (x : Fin 4 →",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 316
+    },
+    "source_end": {
+      "column": 29,
+      "line": 359
+    }
+  },
+  {
+    "name": "bianchi_identity",
+    "fqn": "PhysProof.bianchi_identity",
+    "module": "PhysProof.Physics.Classical.YangMillsClassical",
+    "type": "∀ {gAlg : Type u_1} [inst : NormedAddCommGroup gAlg] [inst_1 : NormedSpace ℝ gAlg] (bracket : gAlg → gAlg → gAlg),\n  PhysProof.BracketLeftAdd bracket →\n    PhysProof.BracketRightAdd bracket →\n      PhysProof.BracketJacobi bracket →\n        PhysProof.BracketSkew bracket →\n          ∀ (bracketCLM : gAlg →L[ℝ] gAlg →L[ℝ] gAlg),\n            (∀ (a b : gAlg), (bracketCLM a) b = bracket a b) →\n              ∀ (A : PhysProof.GaugeField gAlg) (x : Fin 4 → ℝ) (mu nu rho : Fin 4),\n                PhysProof.covariantDerivative bracket A (fun y => PhysProof.fieldStrength bracket A y nu rho) x mu +\n                      PhysProof.covariantDerivative bracket A (fun y => PhysProof.fieldStrength bracket A y rho mu) x\n                        nu +\n                    PhysProof.covariantDerivative bracket A (fun y => PhysProof.fieldStrength bracket A y mu nu) x rho =\n                  0",
+    "value_snippet": "fun {gAlg} [⋯] [⋯] bracket _hla _hra hJ hskew bracketCLM hbracket_eq A x mu nu rho =>\n  id\n    (have hAi := fun i => ContDiff.comp (contDiff_apply ℝ gAlg i) A.smooth;\n    have hfAi := fun i => ContDiff.fderiv_right (hAi i) le_top;\n    have fsc := fun a b c =>\n      have hAa :=\n        DifferentiableAt.hasFDerivAt\n          (Differentiable.differentiableAt\n            (ContDiff.differentiable (hAi a)\n              (of_eq_true (Eq.trans (congrArg Not (eq_false WithTop.top_ne_zero)) not_false_eq_tr",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 453
+    },
+    "source_end": {
+      "column": 6,
+      "line": 590
+    }
+  },
+  {
+    "name": "ssh_has_band_gap",
+    "fqn": "PhysProof.ssh_has_band_gap",
+    "module": "PhysProof.Physics.CondensedMatter.BandGap",
+    "type": "∀ (N : ℕ) (t1 t2 : ℝ),\n  1 < N →\n    t1 ≠ t2 →\n      ∀ [inst : Fact (0 < 2 * N)],\n        have H := (PhysProof.sshModel N t1 t2).toUnboundedOperator;\n        ∃ (hsa : H.IsSelfAdjoint), ∃ E Δ, PhysProof.HasBandGap H hsa E Δ",
+    "value_snippet": "fun N t1 t2 _hN _hne [Fact (0 < 2 * N)] =>\n  let H_ssh := PhysProof.sshModel N t1 t2;\n  Eq.mpr\n    (id\n      (congrArg\n        (fun _a =>\n          let H := _a.toUnboundedOperator;\n          ∃ (hsa : H.IsSelfAdjoint), ∃ E Δ, PhysProof.HasBandGap H hsa E Δ)\n        (have this := rfl;\n        this)))\n    (let H_op := H_ssh.toUnboundedOperator;\n    Eq.mpr\n      (id\n        (congrArg\n          (fun _a =>\n            let H := _a;\n            ∃ (hsa : H.IsSelfAdjoint), ∃ E Δ, PhysProof.HasBandGap H hs",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 770
+    },
+    "source_end": {
+      "column": 54,
+      "line": 824
+    }
+  },
+  {
+    "name": "silicon_has_band_gap",
+    "fqn": "PhysProof.silicon_has_band_gap",
+    "module": "PhysProof.Physics.CondensedMatter.BandGap",
+    "type": "∀ (params : PhysProof.SiliconParams),\n  ∃ N,\n    ∃ (x : Fact (0 < N)),\n      ∃ H_si,\n        have H := H_si.toUnboundedOperator;\n        ∃ (hsa : H.IsSelfAdjoint), ∃ E Δ, PhysProof.HasBandGap H hsa E Δ",
+    "value_snippet": "fun params =>\n  have hfact :=\n    {\n      out :=\n        Decidable.byContradiction fun a =>\n          Lean.Omega.Constraint.not_sat'_of_isImpossible (of_decide_eq_true (id (Eq.refl true)))\n            (Lean.Omega.tidy_sat\n              (Lean.Omega.Constraint.addInequality_sat\n                (le_of_le_of_eq (Int.sub_nonneg_of_le (Lean.Omega.Int.ofNat_le_of_le (Nat.le_of_not_lt a)))\n                  (id (Eq.refl (↑0 - ↑(2 * 1))))))) };\n  Exists.intro (2 * 1)\n    (Exists.intro hfact\n      (Exists",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 836
+    },
+    "source_end": {
+      "column": 72,
+      "line": 882
+    }
+  },
+  {
+    "name": "inclSM",
+    "fqn": "PhysProof.inclSM",
+    "module": "PhysProof.Physics.GUT.GeorgiGlashow",
+    "type": "PhysProof.StandardModelGroup →* PhysProof.SU5",
+    "value_snippet": "{\n  toFun := fun x =>\n    match x with\n    | (h, g, α) => ⟨PhysProof.inclSM_SU5 h g α, ⋯⟩,\n  map_one' := ⋯, map_mul' := ⋯ }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 149
+    },
+    "source_end": {
+      "column": 55,
+      "line": 178
+    }
+  },
+  {
+    "name": "inclSM_PS",
+    "fqn": "PhysProof.inclSM_PS",
+    "module": "PhysProof.Physics.GUT.PatiSalam",
+    "type": "PhysProof.StandardModelGroup →* PhysProof.PatiSalamGroup",
+    "value_snippet": "{\n  toFun := fun x =>\n    match x with\n    | (h, g, α) => (⟨PhysProof.inclSM_PS_SU4✝ h, ⋯⟩, g, ⟨PhysProof.inclSM_PS_SU2R✝ α, ⋯⟩),\n  map_one' := ⋯, map_mul' := ⋯ }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 188
+    },
+    "source_end": {
+      "column": 11,
+      "line": 237
+    }
+  },
+  {
+    "name": "smKernelGenerator",
+    "fqn": "PhysProof.smKernelGenerator",
+    "module": "PhysProof.Physics.GUT.StandardModelGroup",
+    "type": "PhysProof.StandardModelGroup",
+    "value_snippet": "(⟨Complex.exp (2 * ↑Real.pi * Complex.I / 3) • 1, ⋯⟩, ⟨-1, ⋯⟩, Circle.exp (-(Real.pi / 3)))",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 126
+    },
+    "source_end": {
+      "column": 61,
+      "line": 172
+    }
+  },
+  {
+    "name": "gutBreakingVEV_traceless",
+    "fqn": "PhysProof.gutBreakingVEV_traceless",
+    "module": "PhysProof.Physics.GUT.SymmetryBreaking",
+    "type": "∀ (v : ℝ), (PhysProof.gutBreakingVEV v).trace = 0",
+    "value_snippet": "fun v =>\n  id\n    (Eq.mpr\n      (id\n        (congrFun'\n          (congrArg Eq\n            (Eq.trans\n              (Eq.trans\n                (congrArg Matrix.trace\n                  (congrArg Matrix.diagonal\n                    (funext fun i =>\n                      ite_congr (Eq.refl (↑i < 3))\n                        (fun a =>\n                          congrFun'\n                            (congrArg HMul.hMul\n                              (Eq.trans (Complex.ofReal_div (-1) 3)\n                   ",
+    "tactics": [
+      "rw/simp",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 145
+    },
+    "source_end": {
+      "column": 6,
+      "line": 150
+    }
+  },
+  {
+    "name": "gutBreakingVEV_hermitian",
+    "fqn": "PhysProof.gutBreakingVEV_hermitian",
+    "module": "PhysProof.Physics.GUT.SymmetryBreaking",
+    "type": "∀ (v : ℝ), (PhysProof.gutBreakingVEV v).conjTranspose = PhysProof.gutBreakingVEV v",
+    "value_snippet": "fun v =>\n  Matrix.ext fun i j =>\n    id\n      (Decidable.casesOn (instDecidableEqFin 5 j i)\n        (fun h =>\n          Eq.mpr\n            (id\n              (congrFun' (congrArg Eq (congrArg star (if_neg h)))\n                (if i = j then if ↑i < 3 then ↑(-1 / 3) * ↑v else ↑(1 / 2) * ↑v else 0)))\n            (have hij := fun heq => h (Eq.symm heq);\n            of_eq_true\n              (Eq.trans\n                (congr (congrArg Eq (star_zero ℂ))\n                  (ite_congr (eq_false hij) (fun a",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 152
+    },
+    "source_end": {
+      "column": 41,
+      "line": 166
+    }
+  },
+  {
+    "name": "vevStabilizer",
+    "fqn": "PhysProof.vevStabilizer",
+    "module": "PhysProof.Physics.GUT.SymmetryBreaking",
+    "type": "(v : ℝ) → v ≠ 0 → Subgroup PhysProof.SU5",
+    "value_snippet": "fun v hv =>\n  { carrier := {g | ↑g * PhysProof.gutBreakingVEV v = PhysProof.gutBreakingVEV v * ↑g}, mul_mem' := ⋯, one_mem' := ⋯,\n    inv_mem' := ⋯ }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 179
+    },
+    "source_end": {
+      "column": 31,
+      "line": 229
+    }
+  },
+  {
+    "name": "DoubleCone",
+    "fqn": "PhysProof.DoubleCone",
+    "module": "PhysProof.Physics.QFT.Axioms.HaagKastler",
+    "type": "PhysProof.MinkowskiSpace → PhysProof.MinkowskiSpace → Set PhysProof.MinkowskiSpace",
+    "value_snippet": "fun x y =>\n  {z | x 0 ≤ z 0 ∧ PhysProof.lorentzInner (z - x) (z - x) ≤ 0 ∧ z 0 ≤ y 0 ∧ PhysProof.lorentzInner (y - z) (y - z) ≤ 0}",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 116
+    },
+    "source_end": {
+      "column": 54,
+      "line": 136
+    }
+  },
+  {
+    "name": "causalComplement",
+    "fqn": "PhysProof.causalComplement",
+    "module": "PhysProof.Physics.QFT.Axioms.HaagKastler",
+    "type": "Set PhysProof.MinkowskiSpace → Set PhysProof.MinkowskiSpace",
+    "value_snippet": "fun O => {x | ∀ y ∈ O, PhysProof.lorentzInner (x - y) (x - y) > 0}",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 138
+    },
+    "source_end": {
+      "column": 51,
+      "line": 151
+    }
+  },
+  {
+    "name": "HKTheory",
+    "fqn": "PhysProof.HKTheory",
+    "module": "PhysProof.Physics.QFT.Axioms.HaagKastler",
+    "type": "Type (max (w + 1) (x + 1))",
+    "value_snippet": "",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 209
+    },
+    "source_end": {
+      "column": 79,
+      "line": 311
+    }
+  },
+  {
+    "name": "GNS_Hilbert",
+    "fqn": "PhysProof.GNS_Hilbert",
+    "module": "PhysProof.Physics.QFT.Axioms.HaagKastler",
+    "type": "(𝒜 : Type u_1) →\n  [inst : NonUnitalCStarAlgebra 𝒜] → [inst_1 : PartialOrder 𝒜] → [StarOrderedRing 𝒜] → (𝒜 →ₚ[ℂ] ℂ) → Type u_1",
+    "value_snippet": "fun 𝒜 [NonUnitalCStarAlgebra 𝒜] [PartialOrder 𝒜] [StarOrderedRing 𝒜] ω => ω.GNS",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 324
+    },
+    "source_end": {
+      "column": 7,
+      "line": 347
+    }
+  },
+  {
+    "name": "HKTheory.hasMassGap",
+    "fqn": "PhysProof.HKTheory.hasMassGap",
+    "module": "PhysProof.Physics.QFT.Axioms.HaagKastler",
+    "type": "PhysProof.HKTheory → ℝ → Prop",
+    "value_snippet": "fun hk Δ =>\n  0 < Δ ∧\n    ∃ C,\n      0 < C ∧\n        ∀ (O₁ O₂ : Set PhysProof.MinkowskiSpace) (a₁ : hk.net.algebra O₁) (a₂ : hk.net.algebra O₂),\n          O₂ ⊆ PhysProof.causalComplement O₁ →\n            ∀ (d : ℝ),\n              0 < d →\n                (∀ x ∈ O₁, ∀ y ∈ O₂, PhysProof.lorentzInner (x - y) (x - y) ≥ d ^ 2) →\n                  ‖hk.vacuum ((hk.net.embed O₁) a₁ * (hk.net.embed O₂) a₂) -\n                        hk.vacuum ((hk.net.embed O₁) a₁) * hk.vacuum ((hk.net.embed O₂) a₂)‖ ≤\n    ",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 351
+    },
+    "source_end": {
+      "column": 77,
+      "line": 381
+    }
+  },
+  {
+    "name": "OSTheory.toReflectionPositive",
+    "fqn": "PhysProof.OSTheory.toReflectionPositive",
+    "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+    "type": "PhysProof.OSTheory → PhysProof.ReflPos.ReflectionPositive",
+    "value_snippet": "fun os =>\n  {\n    S₂ := fun f g =>\n      os.schwingerFn 2 fun p =>\n        have e := (WithLp.equiv 2 (Fin (4 * 2) → ℝ)) p;\n        have x := (WithLp.equiv 2 (Fin 4 → ℝ)).symm fun k => e ⟨↑k, ⋯⟩;\n        have y := (WithLp.equiv 2 (Fin 4 → ℝ)).symm fun k => e ⟨4 + ↑k, ⋯⟩;\n        f x * g y,\n    bilinear_left := ⋯, bilinear_right := ⋯, symmetry := ⋯, positivity := ⋯ }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 144
+    },
+    "source_end": {
+      "column": 3,
+      "line": 404
+    }
+  },
+  {
+    "name": "OS_HilbertSpace",
+    "fqn": "PhysProof.OS_HilbertSpace",
+    "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+    "type": "PhysProof.OSTheory → Type",
+    "value_snippet": "fun os => PhysProof.ReflPos.OSHilbertSpace os.toReflectionPositive",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 408
+    },
+    "source_end": {
+      "column": 48,
+      "line": 423
+    }
+  },
+  {
+    "name": "OS_contraction_iteration",
+    "fqn": "PhysProof.OS_contraction_iteration",
+    "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+    "type": "∀ (os : PhysProof.OSTheory) (τ : ℝ) (hτ : 0 ≤ τ) (f : ↥PhysProof.ReflPos.positiveTimeTestFunctions) (n : ℕ),\n  PhysProof.ReflPos.osForm os.toReflectionPositive ((PhysProof.timeTranslateOnPositiveTime τ hτ) f)\n        ((PhysProof.timeTranslateOnPositiveTime τ hτ) f) ^\n      2 ^ n ≤\n    PhysProof.ReflPos.osForm os.toReflectionPositive f f ^ (2 ^ n - 1) *\n      PhysProof.ReflPos.osForm os.toReflectionPositive ((PhysProof.timeTranslateOnPositiveTime (2 ^ n * τ) ⋯) f)\n        ((PhysProof.timeTranslateOnPositiveTime (2 ^ n * τ) ⋯) f)",
+    "value_snippet": "fun os τ hτ f n =>\n  Nat.recAux\n    (of_eq_true\n      (Eq.trans\n        (congr\n          (congrArg LE.le\n            (Eq.trans\n              (congrArg\n                (HPow.hPow\n                  (PhysProof.ReflPos.osForm os.toReflectionPositive ((PhysProof.timeTranslateOnPositiveTime τ hτ) f)\n                    ((PhysProof.timeTranslateOnPositiveTime τ hτ) f)))\n                (pow_zero 2))\n              (pow_one\n                (PhysProof.ReflPos.osForm os.toReflectionPositive ((PhysProof.tim",
+    "tactics": [
+      "rfl",
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 964
+    },
+    "source_end": {
+      "column": 24,
+      "line": 1029
+    }
+  },
+  {
+    "name": "OS_Hamiltonian",
+    "fqn": "PhysProof.OS_Hamiltonian",
+    "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+    "type": "(os : PhysProof.OSTheory) → PhysProof.OS_HilbertSpace os → PhysProof.OS_HilbertSpace os",
+    "value_snippet": "fun os => PhysProof.ReflPos.OSHamiltonian os.toReflectionPositive",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 1247
+    },
+    "source_end": {
+      "column": 53,
+      "line": 1260
+    }
+  },
+  {
+    "name": "poincareActTestFn",
+    "fqn": "PhysProof.poincareActTestFn",
+    "module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+    "type": "PhysProof.PoincareCover → PhysProof.SchwartzSpace4 → PhysProof.SchwartzSpace4",
+    "value_snippet": "fun g f =>\n  let a := g.1;\n  let A := g.2;\n  let Λ_inv := (PhysProof.sl2c_to_lorentz A)⁻¹;\n  let affineMap := fun x => (↑Λ_inv).mulVec (x - a);\n  let eucAffine := fun x => (WithLp.equiv 2 (Fin 4 → ℝ)).symm (affineMap ((WithLp.equiv 2 (Fin 4 → ℝ)) x));\n  { toFun := f.toFun ∘ eucAffine, smooth' := ⋯, decay' := ⋯ }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 231
+    },
+    "source_end": {
+      "column": 3,
+      "line": 340
+    }
+  },
+  {
+    "name": "WightmanTheory.hasClassicalLimit",
+    "fqn": "PhysProof.WightmanTheory.hasClassicalLimit",
+    "module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+    "type": "{FI : Type u_1} →\n  [inst : Fintype FI] →\n    [inst_1 : DecidableEq FI] →\n      {H : Type u_2} →\n        [inst_2 : NormedAddCommGroup H] →\n          [inst_3 : InnerProductSpace ℂ H] →\n            [inst_4 : CompleteSpace H] →\n              PhysProof.WightmanTheory FI H →\n                ((PhysProof.MinkowskiSpace → ℝ) → ℝ) →\n                  ((PhysProof.MinkowskiSpace → ℝ) → PhysProof.MinkowskiSpace → ℝ) → Prop",
+    "value_snippet": "fun {FI} [Fintype FI] [DecidableEq FI] {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] qft\n    classicalAction eulerLagrangeOp =>\n  (∃ C, ∀ (φ : PhysProof.MinkowskiSpace → ℝ), classicalAction φ ≥ C) ∧\n    (∃ φ₀, ∀ (φ : PhysProof.MinkowskiSpace → ℝ), classicalAction φ₀ ≤ classicalAction φ) ∧\n      (∃ φ, classicalAction φ ≠ 0) ∧ PhysProof.schwingerDysonCondition qft eulerLagrangeOp",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 623
+    },
+    "source_end": {
+      "column": 45,
+      "line": 658
+    }
+  },
+  {
+    "name": "ContinuumLimitExists",
+    "fqn": "PhysProof.Constructive.ContinuumLimitExists",
+    "module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+    "type": "PhysProof.Constructive.RGFlow → PhysProof.Constructive.SchwingerFamily → Prop",
+    "value_snippet": "fun rg schwinger =>\n  PhysProof.Constructive.AsymptoticFreedom rg ∧\n    ∃ S_cont, Filter.Tendsto schwinger.atSpacing (nhdsWithin 0 (Set.Ioi 0)) (nhds S_cont)",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 148
+    },
+    "source_end": {
+      "column": 79,
+      "line": 159
+    }
+  },
+  {
+    "name": "ContinuumMassGap",
+    "fqn": "PhysProof.Constructive.ContinuumMassGap",
+    "module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+    "type": "ℝ → Prop",
+    "value_snippet": "fun Delta =>\n  0 < Delta ∧\n    ∃ gapAtSpacing,\n      (∀ (a : ℝ), 0 < a → 0 < gapAtSpacing a) ∧ Filter.Tendsto gapAtSpacing (nhdsWithin 0 (Set.Ioi 0)) (nhds Delta)",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 165
+    },
+    "source_end": {
+      "column": 71,
+      "line": 181
+    }
+  },
+  {
+    "name": "asymptotic_freedom_SUN",
+    "fqn": "PhysProof.Constructive.asymptotic_freedom_SUN",
+    "module": "PhysProof.Physics.QFT.Constructive.RenormalizationGroup",
+    "type": "∀ (N : ℕ),\n  2 ≤ N →\n    ∃ rg,\n      PhysProof.Constructive.AsymptoticFreedom rg ∧\n        rg.betaFunction = fun g => -PhysProof.Constructive.betaCoefficient_SUN N * g ^ 3",
+    "value_snippet": "fun N hN =>\n  let β₀ := PhysProof.Constructive.betaCoefficient_SUN N;\n  Eq.mpr\n    (id\n      (congrArg (fun _a => ∃ rg, PhysProof.Constructive.AsymptoticFreedom rg ∧ rg.betaFunction = fun g => -_a * g ^ 3)\n        (have this := rfl;\n        this)))\n    (have hβ₀_def := rfl;\n    have hβ₀ :=\n      PhysProof.Constructive.betaCoefficient_SUN_pos N\n        (Nat.one_le_iff_ne_zero.mpr fun a =>\n          Lean.Omega.Constraint.not_sat'_of_isImpossible (of_decide_eq_true (id (Eq.refl true)))\n            ",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext",
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 173
+    },
+    "source_end": {
+      "column": 52,
+      "line": 249
+    }
+  },
+  {
+    "name": "thermodynamic_limit_exists",
+    "fqn": "PhysProof.Constructive.thermodynamic_limit_exists",
+    "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+    "type": "∀ (d : ℕ),\n  2 ≤ d →\n    ∀ (family : PhysProof.Constructive.FiniteVolumeSchwingerFamily d),\n      (∃ m C, 0 < m ∧ 0 < C) →\n        ∀ (Δ₀ : ℝ), 0 < Δ₀ → (∀ (L : ℕ), 0 < L → ∃ os_L, os_L.hasMassGap Δ₀) → ∃ os_inf, os_inf.hasMassGap Δ₀",
+    "value_snippet": "fun d hd family hdecay Δ₀ hΔ₀ huniform => huniform 1 one_pos",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 84
+    },
+    "source_end": {
+      "column": 26,
+      "line": 109
+    }
+  },
+  {
+    "name": "thermodynamic_limit_preserves_OS",
+    "fqn": "PhysProof.Constructive.thermodynamic_limit_preserves_OS",
+    "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+    "type": "∀ (d : ℕ),\n  2 ≤ d →\n    ∀ (family : PhysProof.Constructive.FiniteVolumeSchwingerFamily d) (Δ₀ : ℝ),\n      0 < Δ₀ → (∀ (L : ℕ), 0 < L → ∃ os_L, os_L.hasMassGap Δ₀) → ∃ os_inf, os_inf.hasMassGap Δ₀",
+    "value_snippet": "fun d hd family Δ₀ hΔ₀ hOS => hOS 1 one_pos",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 111
+    },
+    "source_end": {
+      "column": 21,
+      "line": 130
+    }
+  },
+  {
+    "name": "thermodynamic_limit_preserves_gap",
+    "fqn": "PhysProof.Constructive.thermodynamic_limit_preserves_gap",
+    "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+    "type": "∀ (d : ℕ),\n  2 ≤ d →\n    ∀ (Δ₀ : ℝ),\n      0 < Δ₀ →\n        ∀ (family : PhysProof.Constructive.FiniteVolumeSchwingerFamily d),\n          (∀ (L : ℕ), 0 < L → ∃ os_L, os_L.hasMassGap Δ₀) → ∃ os_inf, os_inf.hasMassGap Δ₀",
+    "value_snippet": "fun d hd Δ₀ hΔ₀ family huniform => huniform 1 one_pos",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 132
+    },
+    "source_end": {
+      "column": 26,
+      "line": 152
+    }
+  },
+  {
+    "name": "SpatialLatticeHilbert",
+    "fqn": "PhysProof.Constructive.SpatialLatticeHilbert",
+    "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+    "type": "ℕ → ℕ → (G : Type u_2) → [Group G] → [inst : TopologicalSpace G] → [CompactSpace G] → [MeasurableSpace G] → Type u_2",
+    "value_snippet": "fun d L G [Group G] [TopologicalSpace G] [CompactSpace G] [MeasurableSpace G] => (Fin ((d - 1) * L ^ (d - 1)) → G) → ℂ",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 68
+    },
+    "source_end": {
+      "column": 39,
+      "line": 87
+    }
+  },
+  {
+    "name": "transferMatrix",
+    "fqn": "PhysProof.Constructive.transferMatrix",
+    "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+    "type": "(G : Type u_1) →\n  [inst : Group G] →\n    [inst_1 : TopologicalSpace G] →\n      [inst_2 : CompactSpace G] →\n        [inst_3 : MeasurableSpace G] →\n          (d L : ℕ) →\n            ℝ →\n              MeasureTheory.Measure G →\n                ((Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ) →\n                  PhysProof.Constructive.SpatialLatticeHilbert d L G →\n                    PhysProof.Constructive.SpatialLatticeHilbert d L G",
+    "value_snippet": "fun G [Group G] [TopologicalSpace G] [CompactSpace G] [MeasurableSpace G] d L β μ temporalAction ψ U =>\n  ∫ (V : Fin ((d - 1) * L ^ (d - 1)) → G),\n    Complex.exp (-↑β * ↑(temporalAction U V)) * ψ V ∂MeasureTheory.Measure.pi fun x => μ",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 101
+    },
+    "source_end": {
+      "column": 44,
+      "line": 147
+    }
+  },
+  {
+    "name": "partitionFunction",
+    "fqn": "PhysProof.Constructive.partitionFunction",
+    "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+    "type": "(G : Type u_1) →\n  [inst : MeasurableSpace G] →\n    (d L Nt : ℕ) →\n      ℝ →\n        MeasureTheory.Measure G →\n          ((Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ) → 0 < Nt → ℝ",
+    "value_snippet": "fun G [MeasurableSpace G] d L Nt β μ temporalAction hNt =>\n  ∫ (configs : Fin Nt → Fin ((d - 1) * L ^ (d - 1)) → G),\n    ∏ t,\n      Real.exp\n        (-β *\n          temporalAction (configs t)\n            (configs ⟨(↑t + 1) % Nt, ⋯⟩)) ∂MeasureTheory.Measure.pi fun x => MeasureTheory.Measure.pi fun x => μ",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 359
+    },
+    "source_end": {
+      "column": 78,
+      "line": 410
+    }
+  },
+  {
+    "name": "schwinger_two_point_decay",
+    "fqn": "PhysProof.schwinger_two_point_decay",
+    "module": "PhysProof.Physics.QFT.Constructive.WickRotation",
+    "type": "∀ (os : PhysProof.OSTheory) (Δ : ℝ),\n  0 < Δ → os.hasMassGap Δ → ∃ C, 0 < C ∧ ∀ (τ : ℝ), 1 ≤ τ → ∃ S₂_value, |S₂_value| ≤ C * Real.exp (-Δ * τ)",
+    "value_snippet": "fun os Δ hΔ hgap =>\n  And.casesOn hgap fun left right =>\n    Exists.casesOn right fun C₀ h =>\n      Exists.casesOn h fun K h =>\n        And.casesOn h fun left hK =>\n          Exists.intro (|C₀| + 1)\n            ⟨Right.add_pos_of_nonneg_of_pos (abs_nonneg C₀)\n                (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)\n                  (Eq.refl (Nat.ble 1 1))),\n              fun τ hτ =>\n              let x := (WithLp.equiv 2 (Fin 4 → ℝ)).symm fun i => i",
+    "tactics": [
+      "rw/simp",
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 170
+    },
+    "source_end": {
+      "column": 16,
+      "line": 230
+    }
+  },
+  {
+    "name": "BosonNParticleSpace.instNormedAddCommGroup",
+    "fqn": "PhysProof.BosonNParticleSpace.instNormedAddCommGroup",
+    "module": "PhysProof.Physics.QFT.FreeField.FockSpace",
+    "type": "(h : Type u) →\n  [inst : NormedAddCommGroup h] →\n    [inst_1 : InnerProductSpace ℂ h] → (n : ℕ) → NormedAddCommGroup (PhysProof.BosonNParticleSpace h n)",
+    "value_snippet": "fun h [NormedAddCommGroup h] [InnerProductSpace ℂ h] n =>\n  let _acg := (addConGen (SymmetricPower.Rel ℂ (Fin n) h)).addCommGroup;\n  let _mod := SymmetricPower.module ℂ (Fin n) h;\n  InnerProductSpace.Core.toNormedAddCommGroup",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 669
+    },
+    "source_end": {
+      "column": 25,
+      "line": 689
+    }
+  },
+  {
+    "name": "BoseFockSpace",
+    "fqn": "PhysProof.BoseFockSpace",
+    "module": "PhysProof.Physics.QFT.FreeField.FockSpace",
+    "type": "(h : Type u) → [inst : NormedAddCommGroup h] → [InnerProductSpace ℂ h] → [CompleteSpace h] → Type u",
+    "value_snippet": "fun h [NormedAddCommGroup h] [InnerProductSpace ℂ h] [CompleteSpace h] =>\n  ↥(lp (fun n => PhysProof.BosonNParticleSpace h n) 2)",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 909
+    },
+    "source_end": {
+      "column": 48,
+      "line": 930
+    }
+  },
+  {
+    "name": "massShellMeasure",
+    "fqn": "PhysProof.massShellMeasure",
+    "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+    "type": "(m : ℝ) → 0 < m → MeasureTheory.Measure (EuclideanSpace ℝ (Fin 3))",
+    "value_snippet": "fun m hm => MeasureTheory.volume.withDensity fun p => ENNReal.ofReal (1 / (2 * PhysProof.onShellEnergy m hm p))",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 253
+    },
+    "source_end": {
+      "column": 55,
+      "line": 259
+    }
+  },
+  {
+    "name": "massShellEmbed_hasTemperateGrowth",
+    "fqn": "PhysProof.massShellEmbed_hasTemperateGrowth",
+    "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+    "type": "∀ (m : ℝ) (hm : 0 < m), Function.HasTemperateGrowth (PhysProof.massShellEmbed m hm)",
+    "value_snippet": "fun m hm =>\n  let spatial :=\n    {\n      toFun := fun p =>\n        (WithLp.equiv 2 (Fin 4 → ℝ)).symm fun i =>\n          match i with\n          | 0 => 0\n          | ⟨n.succ, h⟩ => (WithLp.equiv 2 (Fin 3 → ℝ)) p ⟨n, Nat.lt_of_succ_lt_succ h⟩,\n      map_add' := fun p q =>\n        Equiv.injective (WithLp.equiv 2 (Fin 4 → ℝ))\n          (funext fun i =>\n            List.Mem.casesOn (motive := fun a x =>\n              List.finRange 4 = a →\n                Fintype.complete i ≍ x →\n                  (Wit",
+    "tactics": [
+      "rfl"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 470
+    },
+    "source_end": {
+      "column": 62,
+      "line": 508
+    }
+  },
+  {
+    "name": "OneParticleSpace",
+    "fqn": "PhysProof.OneParticleSpace",
+    "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+    "type": "(_m : ℝ) → 0 < _m → Type",
+    "value_snippet": "fun _m _hm => ↥(MeasureTheory.Lp ℂ 2 (PhysProof.massShellMeasure _m _hm))",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 544
+    },
+    "source_end": {
+      "column": 48,
+      "line": 549
+    }
+  },
+  {
+    "name": "massShellRestrictionFn_memLp",
+    "fqn": "PhysProof.massShellRestrictionFn_memLp",
+    "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+    "type": "∀ (m : ℝ) (hm : 0 < m) (f : PhysProof.SchwartzSpace4),\n  MeasureTheory.MemLp (PhysProof.massShellRestrictionFn m hm f) 2 (PhysProof.massShellMeasure m hm)",
+    "value_snippet": "fun m hm f =>\n  let g := PhysProof.massShellRestrictionSchwartz m hm f;\n  have hg_def := rfl;\n  have heq := funext fun p => PhysProof.massShellRestrictionSchwartz_eq m hm f p;\n  Eq.mpr (id (congrArg (fun _a => MeasureTheory.MemLp _a 2 (PhysProof.massShellMeasure m hm)) (Eq.symm heq)))\n    (SchwartzMap.memLp g 2 (PhysProof.massShellMeasure m hm))",
+    "tactics": [
+      "rfl",
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 598
+    },
+    "source_end": {
+      "column": 41,
+      "line": 617
+    }
+  },
+  {
+    "name": "massShellRestriction",
+    "fqn": "PhysProof.massShellRestriction",
+    "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+    "type": "(m : ℝ) → (hm : 0 < m) → PhysProof.SchwartzSpace4 → PhysProof.OneParticleSpace m hm",
+    "value_snippet": "fun m hm f => MeasureTheory.MemLp.toLp (PhysProof.massShellRestrictionFn m hm f) ⋯",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 619
+    },
+    "source_end": {
+      "column": 76,
+      "line": 630
+    }
+  },
+  {
+    "name": "massShellRestriction_nonzero",
+    "fqn": "PhysProof.massShellRestriction_nonzero",
+    "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+    "type": "∀ (m : ℝ) (hm : 0 < m), ∃ f, PhysProof.massShellRestriction m hm f ≠ 0",
+    "value_snippet": "fun m hm =>\n  Exists.casesOn (PhysProof.exists_schwartz_ne_zero_at✝ (PhysProof.massShellEmbed m hm 0)) fun h hh =>\n    let g := FourierTransformInv.fourierInv h;\n    let g_re := (SchwartzMap.postcompCLM Complex.reCLM) g;\n    let g_im := (SchwartzMap.postcompCLM Complex.imCLM) g;\n    let a := PhysProof.toComplexSchwartz g_re;\n    let b := PhysProof.toComplexSchwartz g_im;\n    have hdecomp :=\n      id\n        (SchwartzMap.ext fun x =>\n          id\n            (Eq.mpr (id (congrArg (fun _a => g x =",
+    "tactics": [
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 842
+    },
+    "source_end": {
+      "column": 76,
+      "line": 887
+    }
+  },
+  {
+    "name": "freeScalarField_isWightman",
+    "fqn": "PhysProof.freeScalarField_isWightman",
+    "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+    "type": "∀ (m : ℝ) (hm : 0 < m), (PhysProof.freeScalarField m hm).isNontrivial",
+    "value_snippet": "fun m hm =>\n  Exists.casesOn (PhysProof.massShellRestriction_nonzero m hm) fun f hf =>\n    Exists.intro ()\n      (Exists.intro f\n        (id fun h =>\n          match h with\n          | Exists.intro c hc =>\n            have heq :=\n              have h := Subtype.ext_iff.mp hc;\n              h;\n            let vac := PhysProof.BoseFockSpace.vacuum (PhysProof.OneParticleSpace m hm);\n            have hvac_def := rfl;\n            let g := PhysProof.massShellRestriction m hm f;\n            have hg_def",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 903
+    },
+    "source_end": {
+      "column": 47,
+      "line": 982
+    }
+  },
+  {
+    "name": "freeScalarField_twoPoint",
+    "fqn": "PhysProof.freeScalarField_twoPoint",
+    "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
+    "type": "∀ (m : ℝ) (hm : 0 < m) (f g : PhysProof.SchwartzSpace4),\n  PhysProof.smearedWightmanFunction (PhysProof.freeScalarField m hm) [((), f), ((), g)] =\n    inner ℂ (PhysProof.massShellRestriction m hm f) (PhysProof.massShellRestriction m hm g)",
+    "value_snippet": "fun m hm f g =>\n  id\n    (id\n      (id\n        (id\n          (Eq.mpr\n            (id\n              (congrArg\n                (fun _a =>\n                  inner ℂ (PhysProof.BoseFockSpace.vacuum (PhysProof.OneParticleSpace m hm))\n                      (PhysProof.segalFieldFn m hm f _a) =\n                    inner ℂ (PhysProof.massShellRestriction m hm f) (PhysProof.massShellRestriction m hm g))\n                (PhysProof.segalFieldFn_vacuum m hm g)))\n            (id\n              (have hccr :=\n  ",
+    "tactics": [
+      "rfl",
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1005
+    },
+    "source_end": {
+      "column": 57,
+      "line": 1124
+    }
+  },
+  {
+    "name": "scalingDegree",
+    "fqn": "PhysProof.scalingDegree",
+    "module": "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
+    "type": "((Fin 4 → ℝ) → ℝ) → ℕ",
+    "value_snippet": "fun T => sInf {ω | ∀ (x : Fin 4 → ℝ), Filter.Tendsto (fun t => t ^ ↑ω * T (t • x)) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)}",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 129
+    },
+    "source_end": {
+      "column": 38,
+      "line": 147
+    }
+  },
+  {
+    "name": "distribution_extension_exists",
+    "fqn": "PhysProof.distribution_extension_exists",
+    "module": "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
+    "type": "∀ (T : (Fin 4 → ℝ) → ℝ) (_sd : ℕ), ∃ T', ∀ (x : Fin 4 → ℝ), x ≠ 0 → T' x = T x",
+    "value_snippet": "fun T _sd => Exists.intro T fun x x_1 => rfl",
+    "tactics": [
+      "rfl",
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 149
+    },
+    "source_end": {
+      "column": 21,
+      "line": 170
+    }
+  },
+  {
+    "name": "ccr",
+    "fqn": "PhysProof.ccr",
+    "module": "PhysProof.Physics.Quantum.HarmonicOscillator",
+    "type": "∀ (ψ : ℝ → ℂ),\n  ContDiff ℝ 2 ψ →\n    ∀ (x : ℝ),\n      PhysProof.annihilationOp (PhysProof.creationOp ψ) x - PhysProof.creationOp (PhysProof.annihilationOp ψ) x = ψ x",
+    "value_snippet": "fun ψ hψ x =>\n  have hψ1 := ContDiff.differentiable (ContDiff.of_le hψ one_le_two) one_ne_zero;\n  have hψ2 :=\n    have h := contDiff_succ_iff_deriv.mp;\n    ContDiff.differentiable (h hψ).right.right one_ne_zero;\n  id\n    (id\n      (id\n        (id\n          (have h_IIψ' :=\n            HasDerivAt.const_mul Complex.I (HasDerivAt.const_mul (-Complex.I) (DifferentiableAt.hasDerivAt (hψ2 x)));\n          have hprod := PhysProof.hasDerivAt_ofReal_mul✝ ψ (hψ1 x);\n          have h_cr := HasDerivAt.const_s",
+    "tactics": [
+      "rfl",
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 165
+    },
+    "source_end": {
+      "column": 6,
+      "line": 215
+    }
+  },
+  {
+    "name": "hermiteFunction",
+    "fqn": "PhysProof.hermiteFunction",
+    "module": "PhysProof.Physics.Quantum.HarmonicOscillator",
+    "type": "ℕ → ℝ → ℂ",
+    "value_snippet": "fun x =>\n  Nat.brecOn (motive := fun x => ℝ → ℂ) x fun x f =>\n    (match (motive := (x : ℕ) → Nat.below (motive := fun x => ℝ → ℂ) x → ℝ → ℂ) x with\n      | 0 => fun x x_1 => ↑(Real.pi ^ (-1 / 4)) * Complex.exp (-(↑x_1 ^ 2 / 2))\n      | n.succ => fun x x_1 => ↑(1 / √↑(n + 1)) * PhysProof.creationOp x.1 x_1)\n      f",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 229
+    },
+    "source_end": {
+      "column": 94,
+      "line": 242
+    }
+  },
+  {
+    "name": "hermiteFunction_eigenstate",
+    "fqn": "PhysProof.hermiteFunction_eigenstate",
+    "module": "PhysProof.Physics.Quantum.HarmonicOscillator",
+    "type": "∀ (n : ℕ) (x : ℝ), PhysProof.numberOp (PhysProof.hermiteFunction n) x = ↑n * PhysProof.hermiteFunction n x",
+    "value_snippet": "fun n x =>\n  have h :=\n    Nat.recAux (motive := fun n =>\n      ∀ (y : ℝ), PhysProof.numberOp (PhysProof.hermiteFunction n) y = ↑n * PhysProof.hermiteFunction n y)\n      (fun y =>\n        Eq.mpr (id (congrArg (fun _a => _a = ↑0 * PhysProof.hermiteFunction 0 y) (PhysProof.numberOp_vacuum y)))\n          (of_eq_true\n            (Eq.trans\n              (congrArg (Eq 0)\n                (Eq.trans (congrFun' (congrArg HMul.hMul (CharP.cast_eq_zero ℂ 0)) (PhysProof.hermiteFunction 0 y))\n                ",
+    "tactics": [
+      "rfl",
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 413
+    },
+    "source_end": {
+      "column": 19,
+      "line": 454
+    }
+  },
+  {
+    "name": "hermiteFunction_orthonormal",
+    "fqn": "PhysProof.hermiteFunction_orthonormal",
+    "module": "PhysProof.Physics.Quantum.HarmonicOscillator",
+    "type": "∀ (m n : ℕ),\n  ∫ (x : ℝ), (starRingEnd ℂ) (PhysProof.hermiteFunction m x) * PhysProof.hermiteFunction n x = if m = n then 1 else 0",
+    "value_snippet": "fun m n =>\n  have h :=\n    have pull_const := fun c f => MeasureTheory.integral_const_mul (↑c) f;\n    have annihilation_vacuum_integral := fun j =>\n      have this :=\n        funext fun x =>\n          Eq.mpr\n            (id\n              (congrArg (fun _a => (starRingEnd ℂ) _a * PhysProof.hermiteFunction j x = 0)\n                (PhysProof.annihilationOp_vacuum x)))\n            (of_eq_true\n              (Eq.trans\n                (congrFun'\n                  (congrArg Eq\n                    (Eq.t",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "ext",
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1173
+    },
+    "source_end": {
+      "column": 12,
+      "line": 1237
+    }
+  },
+  {
+    "name": "HO_ground_state_energy",
+    "fqn": "PhysProof.HO_ground_state_energy",
+    "module": "PhysProof.Physics.Quantum.HarmonicOscillator",
+    "type": "∀ (ω : ℝ) (hω : 0 < ω) (x : ℝ),\n  PhysProof.HO_Hamiltonian ω hω (PhysProof.hermiteFunction 0) x = ↑ω / 2 * PhysProof.hermiteFunction 0 x",
+    "value_snippet": "fun ω hω x =>\n  id\n    (Eq.mpr\n      (id\n        (congrArg (fun _a => ↑ω * (_a + 1 / 2 * PhysProof.hermiteFunction 0 x) = ↑ω / 2 * PhysProof.hermiteFunction 0 x)\n          (PhysProof.numberOp_vacuum x)))\n      (Eq.mpr\n        (id\n          (congrArg (fun _a => ↑ω * _a = ↑ω / 2 * PhysProof.hermiteFunction 0 x)\n            (zero_add (1 / 2 * PhysProof.hermiteFunction 0 x))))\n        (Mathlib.Tactic.Ring.of_eq\n          (Mathlib.Tactic.Ring.mul_congr (Mathlib.Tactic.Ring.atom_pf ↑ω)\n            (Ma",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1239
+    },
+    "source_end": {
+      "column": 6,
+      "line": 1249
+    }
+  },
+  {
+    "name": "coherentState",
+    "fqn": "PhysProof.coherentState",
+    "module": "PhysProof.Physics.Quantum.HarmonicOscillator",
+    "type": "ℂ → ℝ → ℂ",
+    "value_snippet": "fun α x => Complex.exp (-(↑(Complex.normSq α) / 2)) * ∑' (n : ℕ), α ^ n / ↑√↑n.factorial * PhysProof.hermiteFunction n x",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 1360
+    },
+    "source_end": {
+      "column": 85,
+      "line": 1367
+    }
+  },
+  {
+    "name": "coherentState_eigenstate",
+    "fqn": "PhysProof.coherentState_eigenstate",
+    "module": "PhysProof.Physics.Quantum.HarmonicOscillator",
+    "type": "∀ (α : ℂ) (x : ℝ), PhysProof.annihilationOp (PhysProof.coherentState α) x = α * PhysProof.coherentState α x",
+    "value_snippet": "fun α x =>\n  let K := Complex.exp (-(↑(Complex.normSq α) / 2));\n  have hcs := funext fun y => PhysProof.coherentState_eq✝ α y;\n  Eq.mpr (id (congrArg (fun _a => PhysProof.annihilationOp _a x = α * _a x) hcs))\n    (Eq.mpr\n      (id\n        (congrArg (fun _a => _a = α * (fun y => K * PhysProof.csInnerSeries✝ α y) x)\n          (have this := PhysProof.annihilationOp_const_mul✝ K (PhysProof.csInnerSeries✝¹ α) x;\n          this)))\n      (Eq.mpr\n        (id\n          (congrArg (fun _a => K * _a = α * (",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 2125
+    },
+    "source_end": {
+      "column": 6,
+      "line": 2148
+    }
+  },
+  {
+    "name": "schrodinger_equation",
+    "fqn": "PhysProof.schrodinger_equation",
+    "module": "PhysProof.Physics.Quantum.SchrodingerEquation",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (T : PhysProof.Observable H) (ψ₀ : PhysProof.QuantumState H) (t : ℝ),\n  HasDerivAt (PhysProof.SchrodingerSolution T ψ₀) (-Complex.I • T.op (PhysProof.SchrodingerSolution T ψ₀ t)) t",
+    "value_snippet": "fun {H} [inst : NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] T ψ₀ t =>\n  id\n    (id\n      (Eq.mpr\n        (id\n          (HasDerivAt.congr_simp (fun t => (NormedSpace.exp ((-Complex.I * ↑t) • T.op)) ↑ψ₀)\n            (fun t => (NormedSpace.exp (t • -Complex.I • T.op)) ↑ψ₀)\n            (funext fun t =>\n              congrFun'\n                (congrArg DFunLike.coe\n                  (NormedSpace.exp.congr_simp ((-Complex.I * ↑t) • T.op) (t • -Complex.I • T.op)\n                    ",
+    "tactics": [
+      "rfl",
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 139
+    },
+    "source_end": {
+      "column": 82,
+      "line": 169
+    }
+  },
+  {
+    "name": "schrodinger_unitarity",
+    "fqn": "PhysProof.schrodinger_unitarity",
+    "module": "PhysProof.Physics.Quantum.SchrodingerEquation",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (T : PhysProof.Observable H) (ψ₀ : PhysProof.QuantumState H) (t : ℝ), ‖PhysProof.SchrodingerSolution T ψ₀ t‖ = 1",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] T ψ₀ t =>\n  id\n    (let U := PhysProof.timeEvolution T t;\n    Eq.mpr\n      (id\n        (congrArg (fun _a => ‖_a ↑ψ₀‖ = 1)\n          (have this := rfl;\n          this)))\n      (have hU := PhysProof.timeEvolution_unitary T t;\n      have key :=\n        have h_adj := ContinuousLinearMap.adjoint_inner_left U (↑ψ₀) (U ↑ψ₀);\n        Eq.symm\n          (Eq.mp (congrArg (fun _a => inner ℂ _a ↑ψ₀ = inner ℂ (U ↑ψ₀) (U ↑ψ₀)) (Continuous",
+    "tactics": [
+      "rfl",
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 171
+    },
+    "source_end": {
+      "column": 15,
+      "line": 188
+    }
+  },
+  {
+    "name": "schrodingerWavefunction",
+    "fqn": "PhysProof.schrodingerWavefunction",
+    "module": "PhysProof.Physics.Quantum.SchrodingerEquation",
+    "type": "(m : ℝ) → 0 < m → (EuclideanSpace ℝ (Fin 3) → ℝ) → (ℝ → EuclideanSpace ℝ (Fin 3) → ℂ) → Prop",
+    "value_snippet": "fun m _hm V ψ =>\n  ∀ (t : ℝ) (x : EuclideanSpace ℝ (Fin 3)),\n    HasDerivAt (fun s => ψ s x)\n      (-Complex.I * (-(PhysProof.PhysConst.hbar ^ 2 / (2 * m)) • Laplacian.laplacian (ψ t) x + ↑(V x) * ψ t x) /\n        ↑PhysProof.PhysConst.hbar)\n      t",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 219
+    },
+    "source_end": {
+      "column": 7,
+      "line": 239
+    }
+  },
+  {
+    "name": "born_rule_preserved",
+    "fqn": "PhysProof.born_rule_preserved",
+    "module": "PhysProof.Physics.Quantum.SchrodingerEquation",
+    "type": "∀ (m : ℝ) (hm : 0 < m) (V : EuclideanSpace ℝ (Fin 3) → ℝ) (ψ : ℝ → EuclideanSpace ℝ (Fin 3) → ℂ),\n  PhysProof.schrodingerWavefunction m hm V ψ →\n    ∫ (x : EuclideanSpace ℝ (Fin 3)), ‖ψ 0 x‖ ^ 2 = 1 →\n      (Differentiable ℝ fun t => ∫ (x : EuclideanSpace ℝ (Fin 3)), ‖ψ t x‖ ^ 2) →\n        (∀ (t : ℝ), HasDerivAt (fun s => ∫ (x : EuclideanSpace ℝ (Fin 3)), ‖ψ s x‖ ^ 2) 0 t) →\n          ∀ (t : ℝ), ∫ (x : EuclideanSpace ℝ (Fin 3)), ‖ψ t x‖ ^ 2 = 1",
+    "value_snippet": "fun m hm V ψ _hschrod hnorm hDiff hDerivZero =>\n  let N := fun t => ∫ (x : EuclideanSpace ℝ (Fin 3)), ‖ψ t x‖ ^ 2;\n  have hN_def := rfl;\n  have hN_deriv := fun t =>\n    HasDerivAt.deriv\n      (Eq.mp\n        (congrArg (fun _a => ∀ (t : ℝ), HasDerivAt _a 0 t)\n          (have this := rfl;\n          this))\n        hDerivZero t);\n  have hN_const := fun t =>\n    is_const_of_deriv_eq_zero\n        (Eq.mp\n          (congrArg (fun _a => Differentiable ℝ _a)\n            (have this := rfl;\n            this)",
+    "tactics": [
+      "rfl",
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 241
+    },
+    "source_end": {
+      "column": 12,
+      "line": 289
+    }
+  },
+  {
+    "name": "spectrum_avoids_gap",
+    "fqn": "PhysProof.spectrum_avoids_gap",
+    "module": "PhysProof.Targets.ItFromBitBridge",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (T : PhysProof.UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : PhysProof.SpectralMeasure T hsa) (Δ : ℝ),\n  PhysProof.HasMassGap T hsa E Δ →\n    ∀ (r : ℝ), 0 < r → r < Δ → ↑r ∈ T.spectrum → PhysProof.SpectralMeasureSupportsSpectrum E → False",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] T hsa E Δ hgap r hr_pos hr_lt hr_spec\n    hE_support =>\n  have hΔr :=\n    lt_of_not_ge fun a =>\n      Mathlib.Tactic.Linarith.lt_irrefl\n        (Eq.mp\n          (congrArg (fun _a => _a < 0)\n            (Mathlib.Tactic.Ring.of_eq\n              (Mathlib.Tactic.Ring.add_congr\n                (Mathlib.Tactic.Ring.sub_congr (Mathlib.Tactic.Ring.atom_pf r) (Mathlib.Tactic.Ring.atom_pf Δ)\n                  (Mathlib.Tactic.Ring.sub",
+    "tactics": [
+      "rfl",
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 124
+    },
+    "source_end": {
+      "column": 26,
+      "line": 159
+    }
+  },
+  {
+    "name": "it_from_bit_bridge",
+    "fqn": "PhysProof.it_from_bit_bridge",
+    "module": "PhysProof.Targets.ItFromBitBridge",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (T : PhysProof.UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : PhysProof.SpectralMeasure T hsa)\n  (spec : PhysProof.FiniteSpectrum),\n  PhysProof.FiniteSpectrumEmbedsInSpectrum spec T →\n    ∀ (Δ : ℝ),\n      PhysProof.HasMassGap T hsa E Δ →\n        0 ∈ spec →\n          (∃ e ∈ spec, 2 ≤ e) →\n            1 < Δ → PhysProof.SpectralMeasureSupportsSpectrum E → ∃ Δ_fin, PhysProof.FiniteSpectrumHasGap spec Δ_fin",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] T hsa E spec hembed Δ hgap h0 hexcited hΔ_large\n    hE_support =>\n  Exists.intro 2\n    ⟨h0,\n      ⟨le_refl 2,\n        ⟨fun e he =>\n          if he0 : e = 0 then Or.inl he0\n          else\n            Or.inr\n              (have he_pos := Nat.pos_of_ne_zero he0;\n              Decidable.byContradiction fun h_lt =>\n                Eq.ndrec (motive := fun x => x ∈ spec → ¬x = 0 → 0 < x → x < 2 → False)\n                  (fun he h",
+    "tactics": [
+      "left",
+      "right",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 161
+    },
+    "source_end": {
+      "column": 18,
+      "line": 223
+    }
+  },
+  {
+    "name": "plaquetteHolonomy",
+    "fqn": "PhysProof.plaquetteHolonomy",
+    "module": "PhysProof.Targets.MassGapFromLattice",
+    "type": "{G : Type u_1} → [inst : Group G] → {N : ℕ} → PhysProof.LatticeGaugeField G N → PhysProof.LatticePlaquette N → G",
+    "value_snippet": "fun {G} [Group G] {N} U p =>\n  have x := p.site;\n  have μ := p.dir1;\n  have ν := p.dir2;\n  U { site := x, dir := μ } * U { site := PhysProof.shiftSite x μ, dir := ν } *\n      (U { site := PhysProof.shiftSite x ν, dir := μ })⁻¹ *\n    (U { site := x, dir := ν })⁻¹",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 123
+    },
+    "source_end": {
+      "column": 75,
+      "line": 131
+    }
+  },
+  {
+    "name": "wilsonAction",
+    "fqn": "PhysProof.wilsonAction",
+    "module": "PhysProof.Targets.MassGapFromLattice",
+    "type": "{G : Type u_1} → [inst : Group G] → {N : ℕ} → ℝ → (G → ℝ) → ℕ → PhysProof.LatticeGaugeField G N → ℝ",
+    "value_snippet": "fun {G} [Group G] {N} β trace n U =>\n  β *\n    ∑ x,\n      ∑ μ,\n        ∑ ν,\n          if h : μ < ν then\n            1 - 1 / ↑n * trace (PhysProof.plaquetteHolonomy U { site := x, dir1 := μ, dir2 := ν, dirs_ne := ⋯ })\n          else 0",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 135
+    },
+    "source_end": {
+      "column": 10,
+      "line": 148
+    }
+  },
+  {
+    "name": "wilsonAction_continuum_limit",
+    "fqn": "PhysProof.wilsonAction_continuum_limit",
+    "module": "PhysProof.Targets.MassGapFromLattice",
+    "type": "∀ {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : Group G] [PhysProof.CompactSimpleLieGroup G] (_g : ℝ),\n  0 < _g → ∀ (a : ℝ), 0 < a → ∃ correction, |correction| ≤ a ^ 2",
+    "value_snippet": "fun {G} [TopologicalSpace G] [Group G] [PhysProof.CompactSimpleLieGroup G] _g _hg a ha =>\n  Exists.intro 0\n    (of_eq_true\n      (Eq.trans (congrFun' (congrArg LE.le (abs_of_nonneg (of_eq_true (eq_true (Std.le_refl 0))))) (a ^ 2))\n        (eq_true (sq_nonneg a))))",
+    "tactics": [
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 150
+    },
+    "source_end": {
+      "column": 47,
+      "line": 177
+    }
+  },
+  {
+    "name": "TimesliceHilbert",
+    "fqn": "PhysProof.TimesliceHilbert",
+    "module": "PhysProof.Targets.MassGapFromLattice",
+    "type": "(G : Type u_1) →\n  [inst : TopologicalSpace G] → [inst_1 : Group G] → [IsTopologicalGroup G] → [CompactSpace G] → ℕ → Type u_1",
+    "value_snippet": "fun G [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] N => PhysProof.SpatialGaugeConfig G N → ℂ",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 215
+    },
+    "source_end": {
+      "column": 28,
+      "line": 235
+    }
+  },
+  {
+    "name": "temporalPlaquetteAction",
+    "fqn": "PhysProof.temporalPlaquetteAction",
+    "module": "PhysProof.Targets.MassGapFromLattice",
+    "type": "{G : Type u_1} →\n  [inst : TopologicalSpace G] →\n    [inst_1 : Group G] →\n      [IsTopologicalGroup G] →\n        [CompactSpace G] →\n          [PhysProof.CompactSimpleLieGroup G] →\n            {N : ℕ} →\n              ℝ →\n                (G → ℝ) →\n                  ℕ →\n                    PhysProof.SpatialGaugeConfig G N →\n                      PhysProof.SpatialGaugeConfig G N → (PhysProof.SpatialSite N → G) → ℝ",
+    "value_snippet": "fun {G} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [PhysProof.CompactSimpleLieGroup G] {N}\n    _β trace n _U_spatial _U'_spatial _V_temporal =>\n  _β * ∑ x, ∑ i, (1 - 1 / ↑n * trace (PhysProof.temporalPlaquetteHolonomy _U_spatial _U'_spatial _V_temporal x i))",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 278
+    },
+    "source_end": {
+      "column": 98,
+      "line": 308
+    }
+  },
+  {
+    "name": "latticeHamiltonian",
+    "fqn": "PhysProof.latticeHamiltonian",
+    "module": "PhysProof.Targets.MassGapFromLattice",
+    "type": "{G : Type u_1} →\n  [inst : TopologicalSpace G] →\n    [inst_1 : Group G] →\n      [inst_2 : IsTopologicalGroup G] →\n        [inst_3 : CompactSpace G] →\n          [PhysProof.CompactSimpleLieGroup G] →\n            {N : ℕ} → ℝ → ℝ → PhysProof.TimesliceHilbert G N → PhysProof.TimesliceHilbert G N",
+    "value_snippet": "fun {G} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [PhysProof.CompactSimpleLieGroup G] {N}\n    _β _a ψ cfg =>\n  -(1 / ↑_a) * PhysProof.operatorLogTransferMatrix _β ψ cfg",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 406
+    },
+    "source_end": {
+      "column": 76,
+      "line": 433
+    }
+  },
+  {
+    "name": "latticeMassGap",
+    "fqn": "PhysProof.latticeMassGap",
+    "module": "PhysProof.Targets.MassGapFromLattice",
+    "type": "{G : Type u_1} →\n  [inst : TopologicalSpace G] →\n    [inst_1 : Group G] →\n      [IsTopologicalGroup G] → [CompactSpace G] → [PhysProof.CompactSimpleLieGroup G] → {N : ℕ} → ℝ → ℝ → ℝ",
+    "value_snippet": "fun {G} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [PhysProof.CompactSimpleLieGroup G] {N}\n    _β _a =>\n  -(1 / _a) * Real.log (PhysProof.transferMatrix_secondEigenvalue _β / PhysProof.transferMatrix_largestEigenvalue _β)",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 493
+    },
+    "source_end": {
+      "column": 79,
+      "line": 518
+    }
+  },
+  {
+    "name": "transferMatrix_bounded",
+    "fqn": "PhysProof.transferMatrix_bounded",
+    "module": "PhysProof.Targets.MassGapFromLattice",
+    "type": "∀ (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G] [IsTopologicalGroup G] [CompactSpace G]\n  [PhysProof.CompactSimpleLieGroup G] (N : ℕ) (β : ℝ), 0 < β → ∃ C, 0 < C ∧ C ≤ 1",
+    "value_snippet": "fun G [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [PhysProof.CompactSimpleLieGroup G] N β\n    hβ =>\n  Exists.intro 1 ⟨one_pos, le_refl 1⟩",
+    "tactics": [
+      "use/exact ⟨...⟩"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 522
+    },
+    "source_end": {
+      "column": 31,
+      "line": 553
+    }
+  },
+  {
+    "name": "YMConfigSpace",
+    "fqn": "PhysProof.YMConfigSpace",
+    "module": "PhysProof.Targets.MassGapFromOS",
+    "type": "(G : Type u_1) → [inst : TopologicalSpace G] → [inst_1 : Group G] → [PhysProof.CompactSimpleLieGroup G] → Type",
+    "value_snippet": "fun G [TopologicalSpace G] [Group G] [PhysProof.CompactSimpleLieGroup G] =>\n  PhysProof.GaugeField (EuclideanSpace ℝ (Fin 4))",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 93
+    },
+    "source_end": {
+      "column": 39,
+      "line": 108
+    }
+  },
+  {
+    "name": "yangMillsEuclideanAction",
+    "fqn": "PhysProof.yangMillsEuclideanAction",
+    "module": "PhysProof.Targets.MassGapFromOS",
+    "type": "{G : Type u_1} →\n  [inst : TopologicalSpace G] →\n    [inst_1 : Group G] →\n      [PhysProof.CompactSimpleLieGroup G] →\n        {gAlg : Type u_2} →\n          [inst : NormedAddCommGroup gAlg] →\n            [inst_2 : NormedSpace ℝ gAlg] →\n              [inst_3 : LieRing gAlg] →\n                [LieAlgebra ℝ gAlg] → (gAlg →ₗ[ℝ] gAlg →ₗ[ℝ] ℝ) → (g : ℝ) → 0 < g → PhysProof.GaugeField gAlg → ℝ",
+    "value_snippet": "fun {G} [TopologicalSpace G] [Group G] [PhysProof.CompactSimpleLieGroup G] {gAlg} [NormedAddCommGroup gAlg]\n    [NormedSpace ℝ gAlg] [LieRing gAlg] [LieAlgebra ℝ gAlg] killingForm g _hg A =>\n  1 / (4 * g ^ 2) *\n    ∫ (x : Fin 4 → ℝ),\n      ∑ μ,\n        ∑ ν,\n          (killingForm (PhysProof.fieldStrength (fun x1 x2 => ⁅x1, x2⁆) A x μ ν))\n            (PhysProof.fieldStrength (fun x1 x2 => ⁅x1, x2⁆) A x μ ν)",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 110
+    },
+    "source_end": {
+      "column": 40,
+      "line": 130
+    }
+  },
+  {
+    "name": "ymSchwingerFunction",
+    "fqn": "PhysProof.ymSchwingerFunction",
+    "module": "PhysProof.Targets.MassGapFromOS",
+    "type": "{G : Type u_1} →\n  [inst : TopologicalSpace G] →\n    [inst_1 : Group G] → [PhysProof.CompactSimpleLieGroup G] → (n : ℕ) → PhysProof.SchwingerFunction n",
+    "value_snippet": "fun {G} [TopologicalSpace G] [Group G] [PhysProof.CompactSimpleLieGroup G] n =>\n  if n = 0 then fun f => f 0 else fun x => 0",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 160
+    },
+    "source_end": {
+      "column": 44,
+      "line": 179
+    }
+  },
+  {
+    "name": "ym_euclidean_covariance",
+    "fqn": "PhysProof.ym_euclidean_covariance",
+    "module": "PhysProof.Targets.MassGapFromOS",
+    "type": "∀ {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : PhysProof.CompactSimpleLieGroup G] (n : ℕ)\n  (R : Matrix (Fin 4) (Fin 4) ℝ),\n  R * R.transpose = 1 →\n    ∀ (a : PhysProof.EuclideanSpace4) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),\n      PhysProof.ymSchwingerFunction n (PhysProof.euclideanTransformTestFn n R a f) = PhysProof.ymSchwingerFunction n f",
+    "value_snippet": "fun {G} [TopologicalSpace G] [Group G] [PhysProof.CompactSimpleLieGroup G] n R _hR a f =>\n  if hn : n = 0 then\n    Eq.ndrec (motive := fun n =>\n      ∀ (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),\n        PhysProof.ymSchwingerFunction n (PhysProof.euclideanTransformTestFn n R a f) =\n          PhysProof.ymSchwingerFunction n f)\n      (fun f =>\n        Eq.mpr\n          (id\n            (congrArg (fun _a => _a = PhysProof.ymSchwingerFunction 0 f)\n              (PhysProof.ymSchwingerFunction_zero (PhysP",
+    "tactics": [
+      "rw/simp",
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 197
+    },
+    "source_end": {
+      "column": 63,
+      "line": 221
+    }
+  },
+  {
+    "name": "ym_cluster_decomposition",
+    "fqn": "PhysProof.ym_cluster_decomposition",
+    "module": "PhysProof.Targets.MassGapFromOS",
+    "type": "∀ {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : PhysProof.CompactSimpleLieGroup G] (n k : ℕ)\n  (hk : k < n) (f : EuclideanSpace ℝ (Fin (4 * k)) → ℝ) (g : EuclideanSpace ℝ (Fin (4 * (n - k))) → ℝ)\n  (h : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),\n  (∀ (x : EuclideanSpace ℝ (Fin (4 * n))),\n      h x =\n        f ((WithLp.equiv 2 (Fin (4 * k) → ℝ)).symm fun i => (WithLp.equiv 2 (Fin (4 * n) → ℝ)) x ⟨↑i, ⋯⟩) *\n          g\n            ((WithLp.equiv 2 (Fin (4 * (n - k)) → ℝ)).symm fun i =>\n              (WithLp.equiv 2 (Fin (4 * n) → ℝ)) x ⟨4 * k + ↑i, ⋯⟩)) →\n    ∀ (ε : ℝ),\n      0 < ε →\n        ∃ R,\n          0 < R ∧\n            ∀ (a : Fin 3 → ℝ),\n              ∑ i, a i ^ 2 > R ^ 2 →\n                |PhysProof.ymSchwingerFunction n (PhysProof.translateLastBlock n k ⋯ a h) -\n                      PhysProof.ymSchwingerFunction k f * PhysProof.ymSchwingerFunction (n - k) g| <\n                  ε",
+    "value_snippet": "fun {G} [TopologicalSpace G] [Group G] [PhysProof.CompactSimpleLieGroup G] n k hk f g h _hfact ε hε =>\n  Exists.intro 1\n    ⟨one_pos, fun a _ha =>\n      have hn := fun a =>\n        Lean.Omega.Constraint.not_sat'_of_isImpossible (of_decide_eq_true (id (Eq.refl true)))\n          (Lean.Omega.Constraint.combine_sat'\n            (Lean.Omega.Constraint.addInequality_sat\n              (le_of_le_of_eq (Int.natCast_nonneg k) (Eq.symm Lean.Omega.LinearCombo.coordinate_eval_1)))\n            (Lean.Omega.tid",
+    "tactics": [
+      "rw/simp",
+      "left",
+      "right",
+      "use/exact ⟨...⟩",
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 264
+    },
+    "source_end": {
+      "column": 47,
+      "line": 308
+    }
+  },
+  {
+    "name": "ymOSTheory",
+    "fqn": "PhysProof.ymOSTheory",
+    "module": "PhysProof.Targets.MassGapFromOS",
+    "type": "{G : Type u_1} →\n  [inst : TopologicalSpace G] → [inst_1 : Group G] → [PhysProof.CompactSimpleLieGroup G] → PhysProof.OSTheory",
+    "value_snippet": "fun {G} [TopologicalSpace G] [Group G] [PhysProof.CompactSimpleLieGroup G] =>\n  { schwingerFn := PhysProof.ymSchwingerFunction, schwinger_zero := ⋯, schwinger_linear := ⋯, euclidean_covariance := ⋯,\n    reflection_positivity := ⋯, permutation_symmetry := ⋯, cluster_decomposition := ⋯ }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 329
+    },
+    "source_end": {
+      "column": 49,
+      "line": 393
+    }
+  },
+  {
+    "name": "spectralGapMatrix",
+    "fqn": "PhysProof.spectralGapMatrix",
+    "module": "PhysProof.Targets.NeuralVerification",
+    "type": "{n : ℕ} → (H : Matrix (Fin n) (Fin n) ℝ) → H.IsHermitian → ℝ",
+    "value_snippet": "fun {n} H hH =>\n  if h : 2 ≤ n then\n    have eigs := hH.eigenvalues₀;\n    have last := ⟨n - 1, ⋯⟩;\n    have secondLast := ⟨n - 2, ⋯⟩;\n    eigs secondLast - eigs last\n  else 0",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 425
+    },
+    "source_end": {
+      "column": 5,
+      "line": 450
+    }
+  },
+  {
+    "name": "embedBondInteraction",
+    "fqn": "PhysProof.embedBondInteraction",
+    "module": "PhysProof.Targets.SpectralGapUndecidability",
+    "type": "(d L : ℕ) →\n  Fin (L * L) → Fin (L * L) → Matrix (Fin (d * d)) (Fin (d * d)) ℂ → Matrix (Fin (d ^ (L * L))) (Fin (d ^ (L * L))) ℂ",
+    "value_snippet": "fun d L site1 site2 h =>\n  if hd : d = 0 then 0\n  else\n    have hd_pos := ⋯;\n    Matrix.of fun s t =>\n      if ∀ (k : Fin (L * L)), k ≠ site1 → k ≠ site2 → PhysProof.siteValue✝ d ↑s ↑k = PhysProof.siteValue✝¹ d ↑t ↑k then\n        h (PhysProof.combinedSiteIdx✝ d hd_pos ↑s ↑site1 ↑site2) (PhysProof.combinedSiteIdx✝¹ d hd_pos ↑t ↑site1 ↑site2)\n      else 0",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 262
+    },
+    "source_end": {
+      "column": 9,
+      "line": 293
+    }
+  },
+  {
+    "name": "embedBondInteraction_isHermitian",
+    "fqn": "PhysProof.embedBondInteraction_isHermitian",
+    "module": "PhysProof.Targets.SpectralGapUndecidability",
+    "type": "∀ (d L : ℕ) (site1 site2 : Fin (L * L)) (h : Matrix (Fin (d * d)) (Fin (d * d)) ℂ),\n  h.IsHermitian → (PhysProof.embedBondInteraction d L site1 site2 h).IsHermitian",
+    "value_snippet": "fun d L site1 site2 h hh =>\n  id\n    (Decidable.casesOn (instDecidableEqNat d 0)\n      (fun h_1 =>\n        Eq.mpr (id (congrArg Matrix.IsHermitian (dif_neg h_1)))\n          (Matrix.IsHermitian.ext fun i j =>\n            id\n              (if hagree :\n                  ∀ (k : Fin (L * L)),\n                    k ≠ site1 → k ≠ site2 → PhysProof.siteValue✝ d ↑j ↑k = PhysProof.siteValue✝¹ d ↑i ↑k then\n                have hagree' := fun k hk1 hk2 => Eq.symm (hagree k hk1 hk2);\n                Eq.mpr\n ",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 295
+    },
+    "source_end": {
+      "column": 23,
+      "line": 327
+    }
+  },
+  {
+    "name": "LatticeHamiltonianDesc.finiteVolumeHamiltonian",
+    "fqn": "PhysProof.LatticeHamiltonianDesc.finiteVolumeHamiltonian",
+    "module": "PhysProof.Targets.SpectralGapUndecidability",
+    "type": "(desc : PhysProof.LatticeHamiltonianDesc) →\n  (L : ℕ) → Matrix (Fin (desc.localDim ^ (L * L))) (Fin (desc.localDim ^ (L * L))) ℂ",
+    "value_snippet": "fun desc L =>\n  ∑ bond ∈ PhysProof.latticeBonds L, PhysProof.embedBondInteraction desc.localDim L bond.1 bond.2 desc.interaction",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 358
+    },
+    "source_end": {
+      "column": 71,
+      "line": 378
+    }
+  },
+  {
+    "name": "LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian",
+    "fqn": "PhysProof.LatticeHamiltonianDesc.finiteVolumeHamiltonian_isHermitian",
+    "module": "PhysProof.Targets.SpectralGapUndecidability",
+    "type": "∀ (desc : PhysProof.LatticeHamiltonianDesc) (L : ℕ),\n  desc.interaction.IsHermitian → (desc.finiteVolumeHamiltonian L).IsHermitian",
+    "value_snippet": "fun desc L hHerm =>\n  id\n    (isSelfAdjoint_sum (PhysProof.latticeBonds L) fun bond x =>\n      PhysProof.embedBondInteraction_isHermitian desc.localDim L bond.1 bond.2 desc.interaction hHerm)",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 380
+    },
+    "source_end": {
+      "column": 28,
+      "line": 397
+    }
+  },
+  {
+    "name": "LatticeHamiltonianDesc.finiteVolumeGap",
+    "fqn": "PhysProof.LatticeHamiltonianDesc.finiteVolumeGap",
+    "module": "PhysProof.Targets.SpectralGapUndecidability",
+    "type": "PhysProof.LatticeHamiltonianDesc → ℕ → ℝ",
+    "value_snippet": "fun desc L =>\n  let N := desc.localDim ^ (L * L);\n  if hN : N < 2 then 0\n  else\n    if hHerm : (desc.finiteVolumeHamiltonian L).IsHermitian then\n      have evals := hHerm.eigenvalues₀;\n      have hN₂ := ⋯;\n      have _hNpos := ⋯;\n      have _hcard := ⋯;\n      have iE₀ := ⟨N - 1, ⋯⟩;\n      have iE₁ := ⟨N - 2, ⋯⟩;\n      evals iE₁ - evals iE₀\n    else 0",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 399
+    },
+    "source_end": {
+      "column": 5,
+      "line": 437
+    }
+  },
+  {
+    "name": "LatticeHamiltonianDesc.hasSpectralGap",
+    "fqn": "PhysProof.LatticeHamiltonianDesc.hasSpectralGap",
+    "module": "PhysProof.Targets.SpectralGapUndecidability",
+    "type": "PhysProof.LatticeHamiltonianDesc → Prop",
+    "value_snippet": "fun desc => ∃ Δ, 0 < Δ ∧ ∀ (L : ℕ), 1 ≤ L → desc.finiteVolumeGap L ≥ Δ",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 439
+    },
+    "source_end": {
+      "column": 66,
+      "line": 449
+    }
+  },
+  {
+    "name": "gap_detector_correct_but_not_universal",
+    "fqn": "PhysProof.gap_detector_correct_but_not_universal",
+    "module": "PhysProof.Targets.SpectralGapUndecidability",
+    "type": "(∀ (spec : PhysProof.FiniteSpectrum), (∃ Δ, PhysProof.FiniteSpectrumHasGap spec Δ) ↔ PhysProof.hasGap spec = true) ∧\n  ¬ComputablePred fun desc => desc.hasSpectralGap",
+    "value_snippet": "⟨fun spec => Iff.symm (PhysProof.hasGap_iff_finiteSpectrumHasGap spec), PhysProof.spectral_gap_undecidable⟩",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 511
+    },
+    "source_end": {
+      "column": 28,
+      "line": 527
+    }
+  },
+  {
+    "name": "LatticeHamiltonianDesc.finiteVolumeHasGap",
+    "fqn": "PhysProof.LatticeHamiltonianDesc.finiteVolumeHasGap",
+    "module": "PhysProof.Targets.SpectralGapUndecidability",
+    "type": "PhysProof.LatticeHamiltonianDesc → ℕ → Prop",
+    "value_snippet": "fun desc L => desc.finiteVolumeGap L > 0",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 529
+    },
+    "source_end": {
+      "column": 28,
+      "line": 543
+    }
+  },
+  {
+    "name": "yosida_approx_identity",
+    "fqn": "PhysProof.yosida_approx_identity",
+    "module": "PhysProof.Analysis.UnboundedOperator.Semigroup",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (A : PhysProof.UnboundedOperator H) (hres : ∀ (r : ℝ), 0 < r → ↑r ∈ A.resolventSet),\n  (∀ (r : ℝ) (hr : 0 < r), ‖A.resolvent ↑r ⋯‖ ≤ r⁻¹) →\n    ∀ (y : H), Filter.Tendsto (fun n => -(↑n + 1) • (A.resolvent ↑(↑n + 1) ⋯) y - y) Filter.atTop (nhds 0)",
+    "value_snippet": "fun {H} [⋯] [⋯] [⋯] A hres hres_bound y =>\n  Eq.mpr (id (congrArg (fun _a => _a) (propext Metric.tendsto_atTop))) fun ε hε =>\n    have hdense := A.domain_dense;\n    have hε3 :=\n      lt_of_not_ge fun a =>\n        Mathlib.Tactic.Linarith.lt_irrefl\n          (Eq.mp\n            (congrArg (fun _a => _a < 0)\n              (Mathlib.Tactic.Ring.of_eq\n                (Mathlib.Tactic.Ring.add_congr\n                  (Mathlib.Tactic.Ring.sub_congr\n                    (Mathlib.Tactic.Ring.cast_zero (Mathli",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1695
+    },
+    "source_end": {
+      "column": 20,
+      "line": 1805
+    }
+  },
+  {
+    "name": "yosida_approx_converges_on_domain",
+    "fqn": "PhysProof.yosida_approx_converges_on_domain",
+    "module": "PhysProof.Analysis.UnboundedOperator.Semigroup",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (A : PhysProof.UnboundedOperator H) (hres : ∀ (r : ℝ), 0 < r → ↑r ∈ A.resolventSet),\n  (∀ (r : ℝ) (hr : 0 < r), ‖A.resolvent ↑r ⋯‖ ≤ r⁻¹) →\n    ∀ (x : ↥A.domain),\n      Filter.Tendsto (fun n => (PhysProof.yosidaApprox A (↑n + 1) ⋯ ⋯) ↑x - A.toFun x) Filter.atTop (nhds 0)",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] A hres hres_bound x =>\n  have hconv := PhysProof.yosida_approx_identity A hres hres_bound (A.toFun x);\n  Filter.Tendsto.congr\n    (fun n =>\n      let r := ↑n + 1;\n      have hr :=\n        Right.add_pos_of_nonneg_of_pos (Nat.cast_nonneg' n)\n          (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)\n            (Eq.refl (Nat.ble 1 1)));\n      have hyd := PhysProof.yosidaApprox_on_domain ",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1807
+    },
+    "source_end": {
+      "column": 54,
+      "line": 1854
+    }
+  },
+  {
+    "name": "pureStateDensity",
+    "fqn": "PhysProof.QuantumDarwinism.pureStateDensity",
+    "module": "PhysProof.Foundations.QuantumDarwinism.DensityOperator",
+    "type": "{H : Type u_1} →\n  [inst : NormedAddCommGroup H] →\n    [inst_1 : InnerProductSpace ℂ H] →\n      [inst_2 : FiniteDimensional ℂ H] → (ψ : H) → ‖ψ‖ = 1 → PhysProof.QuantumDarwinism.DensityOperator H",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] ψ _hψ =>\n  { op := { toFun := fun φ => inner ℂ ψ φ • ψ, map_add' := ⋯, map_smul' := ⋯ }, hermitian := ⋯, pos := ⋯,\n    trace_one := ⋯ }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 123
+    },
+    "source_end": {
+      "column": 8,
+      "line": 153
+    }
+  },
+  {
+    "name": "pureStateDensity_isPure",
+    "fqn": "PhysProof.QuantumDarwinism.pureStateDensity_isPure",
+    "module": "PhysProof.Foundations.QuantumDarwinism.DensityOperator",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : FiniteDimensional ℂ H] (ψ : H)\n  (hψ : ‖ψ‖ = 1), (PhysProof.QuantumDarwinism.pureStateDensity ψ hψ).IsPure",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [FiniteDimensional ℂ H] ψ hψ =>\n  id\n    (id\n      (id\n        (LinearMap.ext fun φ =>\n          Eq.mpr\n            (id\n              (congrFun'\n                (congrArg Eq\n                  (congrFun'\n                    (congrArg HSMul.hSMul\n                      (Eq.trans (inner_smul_right ψ ψ (inner ℂ ψ φ))\n                        (congrArg (HMul.hMul (inner ℂ ψ φ))\n                          (Eq.trans\n                          ",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 155
+    },
+    "source_end": {
+      "column": 6,
+      "line": 166
+    }
+  },
+  {
+    "name": "vonNeumannEntropy",
+    "fqn": "PhysProof.QuantumDarwinism.vonNeumannEntropy",
+    "module": "PhysProof.Foundations.QuantumDarwinism.DensityOperator",
+    "type": "{H : Type u_1} →\n  [inst : NormedAddCommGroup H] →\n    [inst_1 : InnerProductSpace ℂ H] →\n      [inst_2 : FiniteDimensional ℂ H] → PhysProof.QuantumDarwinism.DensityOperator H → ℝ",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] ρ =>\n  let n := Module.finrank ℂ H;\n  have hn := ⋯;\n  have eigs := ⋯.eigenvalues hn;\n  ∑ i, (eigs i).negMulLog",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 184
+    },
+    "source_end": {
+      "column": 38,
+      "line": 197
+    }
+  },
+  {
+    "name": "vonNeumannEntropy_nonneg",
+    "fqn": "PhysProof.QuantumDarwinism.vonNeumannEntropy_nonneg",
+    "module": "PhysProof.Foundations.QuantumDarwinism.DensityOperator",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : FiniteDimensional ℂ H]\n  (ρ : PhysProof.QuantumDarwinism.DensityOperator H), 0 ≤ PhysProof.QuantumDarwinism.vonNeumannEntropy ρ",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] ρ =>\n  id\n    (Finset.sum_nonneg fun i a =>\n      Real.negMulLog_nonneg\n        (LinearMap.IsPositive.nonneg_eigenvalues (PhysProof.QuantumDarwinism.DensityOperator.isPositive ρ) rfl i)\n        (have hnn := fun j =>\n          LinearMap.IsPositive.nonneg_eigenvalues (PhysProof.QuantumDarwinism.DensityOperator.isPositive ρ) rfl j;\n        have htrace :=\n          have h :=\n            LinearMap.IsSymmetric.re_trace_eq_s",
+    "tactics": [
+      "rfl"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 199
+    },
+    "source_end": {
+      "column": 12,
+      "line": 220
+    }
+  },
+  {
+    "name": "vonNeumannEntropy_zero_iff_pure",
+    "fqn": "PhysProof.QuantumDarwinism.vonNeumannEntropy_zero_iff_pure",
+    "module": "PhysProof.Foundations.QuantumDarwinism.DensityOperator",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : FiniteDimensional ℂ H]\n  (ρ : PhysProof.QuantumDarwinism.DensityOperator H), PhysProof.QuantumDarwinism.vonNeumannEntropy ρ = 0 ↔ ρ.IsPure",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] ρ =>\n  let n := Module.finrank ℂ H;\n  let hn := rfl;\n  let eigs := (PhysProof.QuantumDarwinism.DensityOperator.isSymmetric ρ).eigenvalues hn;\n  let b := (PhysProof.QuantumDarwinism.DensityOperator.isSymmetric ρ).eigenvectorBasis hn;\n  have hnn := fun i =>\n    LinearMap.IsPositive.nonneg_eigenvalues (PhysProof.QuantumDarwinism.DensityOperator.isPositive ρ) rfl i;\n  have hle := fun i =>\n    have htrace :=\n      have h :",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "left",
+      "right",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 222
+    },
+    "source_end": {
+      "column": 19,
+      "line": 325
+    }
+  },
+  {
+    "name": "DensityOperator.traceRight",
+    "fqn": "PhysProof.QuantumDarwinism.DensityOperator.traceRight",
+    "module": "PhysProof.Foundations.QuantumDarwinism.DensityOperator",
+    "type": "{H_A : Type u_1} →\n  {H_B : Type u_2} →\n    [inst : NormedAddCommGroup H_A] →\n      [inst_1 : InnerProductSpace ℂ H_A] →\n        [inst_2 : FiniteDimensional ℂ H_A] →\n          [inst_3 : NormedAddCommGroup H_B] →\n            [inst_4 : InnerProductSpace ℂ H_B] →\n              [inst_5 : FiniteDimensional ℂ H_B] →\n                PhysProof.QuantumDarwinism.DensityOperator (TensorProduct ℂ H_A H_B) →\n                  PhysProof.QuantumDarwinism.DensityOperator H_A",
+    "value_snippet": "fun {H_A} {H_B} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [FiniteDimensional ℂ H_A] [NormedAddCommGroup H_B]\n    [InnerProductSpace ℂ H_B] [FiniteDimensional ℂ H_B] ρ =>\n  { op := PhysProof.QuantumDarwinism.partialTraceRight ρ.op, hermitian := ⋯, pos := ⋯, trace_one := ⋯ }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 473
+    },
+    "source_end": {
+      "column": 21,
+      "line": 534
+    }
+  },
+  {
+    "name": "DensityOperator.traceLeft",
+    "fqn": "PhysProof.QuantumDarwinism.DensityOperator.traceLeft",
+    "module": "PhysProof.Foundations.QuantumDarwinism.DensityOperator",
+    "type": "{H_A : Type u_1} →\n  {H_B : Type u_2} →\n    [inst : NormedAddCommGroup H_A] →\n      [inst_1 : InnerProductSpace ℂ H_A] →\n        [inst_2 : FiniteDimensional ℂ H_A] →\n          [inst_3 : NormedAddCommGroup H_B] →\n            [inst_4 : InnerProductSpace ℂ H_B] →\n              [inst_5 : FiniteDimensional ℂ H_B] →\n                PhysProof.QuantumDarwinism.DensityOperator (TensorProduct ℂ H_A H_B) →\n                  PhysProof.QuantumDarwinism.DensityOperator H_B",
+    "value_snippet": "fun {H_A} {H_B} [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [FiniteDimensional ℂ H_A] [NormedAddCommGroup H_B]\n    [InnerProductSpace ℂ H_B] [FiniteDimensional ℂ H_B] ρ =>\n  { op := PhysProof.QuantumDarwinism.partialTraceLeft ρ.op, hermitian := ⋯, pos := ⋯, trace_one := ⋯ }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 654
+    },
+    "source_end": {
+      "column": 21,
+      "line": 703
+    }
+  },
+  {
+    "name": "gram_eigenvalue_sum_eq_norm_sq",
+    "fqn": "PhysProof.QuantumDarwinism.gram_eigenvalue_sum_eq_norm_sq",
+    "module": "PhysProof.Foundations.QuantumDarwinism.Envariance",
+    "type": "∀ {H_S : Type u_1} {H_E : Type u_2} [inst : NormedAddCommGroup H_S] [inst_1 : InnerProductSpace ℂ H_S]\n  [inst_2 : FiniteDimensional ℂ H_S] [inst_3 : NormedAddCommGroup H_E] [inst_4 : InnerProductSpace ℂ H_E]\n  [inst_5 : FiniteDimensional ℂ H_E] (bS : OrthonormalBasis (Fin (Module.finrank ℂ H_S)) ℂ H_S)\n  (bE : OrthonormalBasis (Fin (Module.finrank ℂ H_E)) ℂ H_E) (Ψ : TensorProduct ℂ H_S H_E),\n  have T := PhysProof.QuantumDarwinism.tensorToLinearMap bE bS Ψ;\n  have hSym := ⋯;\n  ∑ k, hSym.eigenvalues ⋯ k = ‖Ψ‖ ^ 2",
+    "value_snippet": "fun {H_S} {H_E} [NormedAddCommGroup H_S] [InnerProductSpace ℂ H_S] [FiniteDimensional ℂ H_S] [NormedAddCommGroup H_E]\n    [InnerProductSpace ℂ H_E] [FiniteDimensional ℂ H_E] bS bE Ψ =>\n  let T := PhysProof.QuantumDarwinism.tensorToLinearMap bE bS Ψ;\n  let hSym := LinearMap.isSymmetric_adjoint_comp_self T;\n  Eq.mpr (id (congrArg (fun _a => _a = ‖Ψ‖ ^ 2) (Eq.symm (LinearMap.IsSymmetric.re_trace_eq_sum_eigenvalues rfl hSym))))\n    (Eq.mpr\n      (id (congrArg (fun _a => RCLike.re _a = ‖Ψ‖ ^ 2) (Line",
+    "tactics": [
+      "rfl",
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 324
+    },
+    "source_end": {
+      "column": 48,
+      "line": 345
+    }
+  },
+  {
+    "name": "schmidt_decomposition_exists",
+    "fqn": "PhysProof.QuantumDarwinism.schmidt_decomposition_exists",
+    "module": "PhysProof.Foundations.QuantumDarwinism.Envariance",
+    "type": "∀ {H_S : Type u_1} {H_E : Type u_2} [inst : NormedAddCommGroup H_S] [inst_1 : InnerProductSpace ℂ H_S]\n  [inst_2 : FiniteDimensional ℂ H_S] [inst_3 : NormedAddCommGroup H_E] [inst_4 : InnerProductSpace ℂ H_E]\n  [inst_5 : FiniteDimensional ℂ H_E] (Ψ : TensorProduct ℂ H_S H_E), ‖Ψ‖ = 1 → ∃ d sd, sd.toState = Ψ",
+    "value_snippet": "fun {H_S} {H_E} [NormedAddCommGroup H_S] [InnerProductSpace ℂ H_S] [FiniteDimensional ℂ H_S] [NormedAddCommGroup H_E]\n    [InnerProductSpace ℂ H_E] [FiniteDimensional ℂ H_E] Ψ hΨ =>\n  if hnE : Module.finrank ℂ H_E = 0 then\n    False.elim\n      (let bE := stdOrthonormalBasis ℂ H_E;\n      let bS := stdOrthonormalBasis ℂ H_S;\n      have hΨ0 :=\n        Eq.mpr (id (congrArg (fun _a => _a = 0) (Eq.symm (OrthonormalBasis.sum_repr (bS.tensorProduct bE) Ψ))))\n          (of_eq_true\n            (Eq.trans\n ",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 628
+    },
+    "source_end": {
+      "column": 56,
+      "line": 817
+    }
+  },
+  {
+    "name": "envariance_equal_coefficients",
+    "fqn": "PhysProof.QuantumDarwinism.envariance_equal_coefficients",
+    "module": "PhysProof.Foundations.QuantumDarwinism.Envariance",
+    "type": "∀ {H_S : Type u_1} {H_E : Type u_2} [inst : NormedAddCommGroup H_S] [inst_1 : InnerProductSpace ℂ H_S]\n  [inst_2 : FiniteDimensional ℂ H_S] [inst_3 : NormedAddCommGroup H_E] [inst_4 : InnerProductSpace ℂ H_E]\n  [inst_5 : FiniteDimensional ℂ H_E] {d : ℕ},\n  0 < d →\n    ∀ (sd : PhysProof.QuantumDarwinism.SchmidtDecomposition d H_S H_E),\n      (∀ (σ : Equiv.Perm (Fin d)) (i : Fin d), sd.coefficients (σ i) = sd.coefficients i) →\n        ∀ (i j : Fin d), sd.coefficients i = sd.coefficients j",
+    "value_snippet": "fun {H_S} {H_E} [NormedAddCommGroup H_S] [InnerProductSpace ℂ H_S] [FiniteDimensional ℂ H_S] [NormedAddCommGroup H_E]\n    [InnerProductSpace ℂ H_E] [FiniteDimensional ℂ H_E] {d} hd sd h_coeff_inv =>\n  PhysProof.QuantumDarwinism.perm_invariant_is_constant sd.coefficients h_coeff_inv",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 833
+    },
+    "source_end": {
+      "column": 56,
+      "line": 855
+    }
+  },
+  {
+    "name": "quantum_darwinism_implies_born_rule",
+    "fqn": "PhysProof.QuantumDarwinism.quantum_darwinism_implies_born_rule",
+    "module": "PhysProof.Foundations.QuantumDarwinism.Envariance",
+    "type": "∀ {H_S : Type u_1} {H_E : Type u_2} [inst : NormedAddCommGroup H_S] [inst_1 : InnerProductSpace ℂ H_S]\n  [inst_2 : FiniteDimensional ℂ H_S] [inst_3 : NormedAddCommGroup H_E] [inst_4 : InnerProductSpace ℂ H_E]\n  [inst_5 : FiniteDimensional ℂ H_E] {d : ℕ},\n  0 < d →\n    ∀ (model : PhysProof.QuantumDarwinism.PureDecoherenceModel d H_S H_E)\n      (sd : PhysProof.QuantumDarwinism.SchmidtDecomposition d H_S H_E),\n      (∀ (i : Fin d), sd.coefficients i = ‖model.amplitudes i‖) →\n        ∀ (prob : Fin d → ℝ),\n          (∀ (i : Fin d), 0 ≤ prob i) →\n            ∑ i, prob i = 1 →\n              PhysProof.QuantumDarwinism.EnvarianceAxiom d prob sd → ∀ (i : Fin d), prob i = ‖model.amplitudes i‖ ^ 2",
+    "value_snippet": "fun {H_S} {H_E} [NormedAddCommGroup H_S] [InnerProductSpace ℂ H_S] [FiniteDimensional ℂ H_S] [NormedAddCommGroup H_E]\n    [InnerProductSpace ℂ H_E] [FiniteDimensional ℂ H_E] {d} hd model sd hsd prob hprob_nonneg hprob_sum henv_axiom i =>\n  have hborn := PhysProof.QuantumDarwinism.born_rule_from_envariance hd sd prob hprob_nonneg hprob_sum henv_axiom i;\n  Eq.mpr (id (congrArg (fun _a => _a = ‖model.amplitudes i‖ ^ 2) hborn))\n    (Eq.mpr (id (congrArg (fun _a => _a ^ 2 = ‖model.amplitudes i‖ ^ 2) ",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 983
+    },
+    "source_end": {
+      "column": 19,
+      "line": 1008
+    }
+  },
+  {
+    "name": "fragmentMutualInfo",
+    "fqn": "PhysProof.QuantumDarwinism.fragmentMutualInfo",
+    "module": "PhysProof.Foundations.QuantumDarwinism.Redundancy",
+    "type": "{N : ℕ} → PhysProof.QuantumDarwinism.QDarwinismSetup N → Finset (Fin N) → ℝ",
+    "value_snippet": "fun {N} setup F => setup.system_entropy + setup.S_fragment F - setup.S_system_fragment F",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 164
+    },
+    "source_end": {
+      "column": 71,
+      "line": 176
+    }
+  },
+  {
+    "name": "redundancy_scales_linearly",
+    "fqn": "PhysProof.QuantumDarwinism.redundancy_scales_linearly",
+    "module": "PhysProof.Foundations.QuantumDarwinism.Redundancy",
+    "type": "∀ {N : ℕ},\n  0 < N →\n    ∀ (setup : PhysProof.QuantumDarwinism.QDarwinismSetup N) (δ : ℝ),\n      0 < δ →\n        δ < 1 →\n          ∀ (η : ℝ),\n            0 < η →\n              (∀ (F : Finset (Fin N)), PhysProof.QuantumDarwinism.fragmentMutualInfo setup F ≥ ↑F.card * η) →\n                ↑N * η ≥ setup.system_entropy →\n                  0 < setup.system_entropy →\n                    PhysProof.QuantumDarwinism.fragmentMutualInfo setup ∅ = 0 →\n                      ∃ C, 0 < C ∧ PhysProof.QuantumDarwinism.redundancy setup δ ≥ ↑N / C",
+    "value_snippet": "fun {N} hN setup δ hδ hδ1 η hη_pos hη hNη hsys hI_empty =>\n  have hN_pos := Nat.cast_pos.mpr hN;\n  have hN_ne := ne_of_gt hN_pos;\n  have huniv_threshold :=\n    have h1 := hη Finset.univ;\n    Trans.trans\n      (Trans.trans\n        (Trans.trans\n          (mul_le_mul_of_nonneg_right\n            (le_of_not_gt fun a =>\n              Mathlib.Tactic.Linarith.lt_irrefl\n                (Eq.mp\n                  (congrArg (fun _a => _a < 0)\n                    (Mathlib.Tactic.Ring.of_eq\n                   ",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 230
+    },
+    "source_end": {
+      "column": 39,
+      "line": 333
+    }
+  },
+  {
+    "name": "complementary_redundancy",
+    "fqn": "PhysProof.QuantumDarwinism.complementary_redundancy",
+    "module": "PhysProof.Foundations.QuantumDarwinism.Redundancy",
+    "type": "∀ {N : ℕ} (setup : PhysProof.QuantumDarwinism.QDarwinismSetup N) (F : Finset (Fin N)),\n  PhysProof.QuantumDarwinism.PureGlobalState setup →\n    PhysProof.QuantumDarwinism.fragmentMutualInfo setup F + PhysProof.QuantumDarwinism.fragmentMutualInfo setup Fᶜ =\n      2 * setup.system_entropy",
+    "value_snippet": "fun {N} setup F hpure =>\n  id\n    (Eq.mpr\n      (id\n        (congrArg\n          (fun _a =>\n            setup.system_entropy + _a - setup.S_system_fragment F +\n                (setup.system_entropy + setup.S_fragment Fᶜ - setup.S_system_fragment Fᶜ) =\n              2 * setup.system_entropy)\n          (hpure.fragment_complement F)))\n      (Eq.mpr\n        (id\n          (congrArg\n            (fun _a =>\n              setup.system_entropy + setup.S_system_fragment Fᶜ - _a +\n                  (setup.sy",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 400
+    },
+    "source_end": {
+      "column": 6,
+      "line": 432
+    }
+  },
+  {
+    "name": "inclSM_SU5_mem",
+    "fqn": "PhysProof.inclSM_SU5_mem",
+    "module": "PhysProof.Physics.GUT.GeorgiGlashow",
+    "type": "∀ (h : ↥(Matrix.specialUnitaryGroup (Fin 3) ℂ)) (g : ↥(Matrix.specialUnitaryGroup (Fin 2) ℂ)) (α : Circle),\n  PhysProof.inclSM_SU5 h g α ∈ Matrix.specialUnitaryGroup (Fin 5) ℂ",
+    "value_snippet": "fun h g α =>\n  Eq.mpr (id (congrArg (fun _a => _a) (propext Matrix.mem_specialUnitaryGroup_iff)))\n    (let B := Matrix.fromBlocks (↑α ^ (-2) • ↑h) 0 0 (↑α ^ 3 • ↑g);\n    have hBu :=\n      Eq.mpr\n        (id\n          (congrFun'\n            (congrArg Eq\n              (Eq.trans\n                (Eq.trans\n                  (congrFun'\n                    (congrArg HMul.hMul\n                      (Eq.trans (Matrix.fromBlocks_conjTranspose (↑α ^ (-2) • ↑h) 0 0 (↑α ^ 3 • ↑g))\n                        (co",
+    "tactics": [
+      "rw/simp",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 160
+    },
+    "source_end": {
+      "column": 82,
+      "line": 202
+    }
+  },
+  {
+    "name": "fiveBarRep",
+    "fqn": "PhysProof.fiveBarRep",
+    "module": "PhysProof.Physics.GUT.GeorgiGlashow",
+    "type": "PhysProof.LieGroupRep PhysProof.SU5 (Fin 5 → ℂ)",
+    "value_snippet": "{\n  ρ :=\n    { toFun := fun g => { toFun := fun v i => ∑ j, (starRingEnd ℂ) (↑g i j) * v j, map_add' := ⋯, map_smul' := ⋯ },\n      map_one' := ⋯, map_mul' := ⋯ } }",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 279
+    },
+    "source_end": {
+      "column": 3,
+      "line": 318
+    }
+  },
+  {
+    "name": "sum_norm_sq_proj_mono",
+    "fqn": "PhysProof.ProjectionValuedMeasure.sum_norm_sq_proj_mono",
+    "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (E : PhysProof.ProjectionValuedMeasure H) (n m : ℕ),\n  n ≤ m →\n    ∀ (x : H),\n      (∑ k ∈ Finset.range (2 * n * 2 ^ n),\n          have ik := -↑n * 2 ^ n + ↑k;\n          have int := Set.Ico (↑ik / 2 ^ n) ((↑ik + 1) / 2 ^ n);\n          ‖(E.proj int).toClm x‖ ^ 2) ≤\n        ∑ k ∈ Finset.range (2 * m * 2 ^ m),\n          have ik := -↑m * 2 ^ m + ↑k;\n          have int := Set.Ico (↑ik / 2 ^ m) ((↑ik + 1) / 2 ^ m);\n          ‖(E.proj int).toClm x‖ ^ 2",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] E n m hnm x =>\n  Eq.mpr\n    (id\n      (congr\n        (congrArg LE.le\n          (Finset.sum_congr (Eq.refl (Finset.range (2 * n * 2 ^ n))) fun x_1 a =>\n            Eq.refl\n              (‖(E.proj (Set.Ico (↑(-↑n * 2 ^ n + ↑x_1) / 2 ^ n) ((↑(-↑n * 2 ^ n + ↑x_1) + 1) / 2 ^ n))).toClm x‖ ^ 2)))\n        (Finset.sum_congr (Eq.refl (Finset.range (2 * m * 2 ^ m))) fun x_1 a =>\n          Eq.refl\n            (‖(E.proj (Set.Ico (↑(-↑m",
+    "tactics": [
+      "rw/simp"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 564
+    },
+    "source_end": {
+      "column": 35,
+      "line": 582
+    }
+  },
+  {
+    "name": "integralBounded_one",
+    "fqn": "PhysProof.ProjectionValuedMeasure.integralBounded_one",
+    "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (E : PhysProof.ProjectionValuedMeasure H),\n  E.integralBounded (fun x => 1) PhysProof.ProjectionValuedMeasure.const_one_bdd = ContinuousLinearMap.id ℂ H",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] E =>\n  ContinuousLinearMap.ext fun x =>\n    have htend1 :=\n      PhysProof.ProjectionValuedMeasure.integralBounded_tendsto_stepApprox E (fun x => 1)\n        PhysProof.ProjectionValuedMeasure.const_one_bdd x;\n    have heq := funext fun n => PhysProof.ProjectionValuedMeasure.stepApprox_one E n x;\n    have htend2 := PhysProof.ProjectionValuedMeasure.tendsto_proj_Ico_to_id E x;\n    id\n      (tendsto_nhds_unique\n        (Eq.mp\n ",
+    "tactics": [],
+    "source_start": {
+      "column": 0,
+      "line": 1001
+    },
+    "source_end": {
+      "column": 41,
+      "line": 1016
+    }
+  },
+  {
+    "name": "OS_contraction_property",
+    "fqn": "PhysProof.OS_contraction_property",
+    "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
+    "type": "∀ (os : PhysProof.OSTheory) (τ : ℝ) (hτ : 0 ≤ τ) (f : ↥PhysProof.ReflPos.positiveTimeTestFunctions),\n  PhysProof.ReflPos.osForm os.toReflectionPositive ((PhysProof.timeTranslateOnPositiveTime τ hτ) f)\n      ((PhysProof.timeTranslateOnPositiveTime τ hτ) f) ≤\n    PhysProof.ReflPos.osForm os.toReflectionPositive f f",
+    "value_snippet": "fun os τ hτ f =>\n  have hf_supp := fun x hx => Subtype.prop f x hx;\n  Exists.casesOn (os.temperedness (↑f ∘ PhysProof.ReflPos.euclideanTimeReflection) (↑f) hf_supp) fun M_temp hM_temp =>\n    match\n      Exists.intro M_temp fun n =>\n        Eq.mpr\n          (id\n            (congrArg (fun _a => _a ≤ M_temp)\n              (PhysProof.OS_contraction_key_reduction os (2 ^ n * τ)\n                (mul_nonneg\n                  (le_of_lt\n                    (pow_pos\n                      (Mathlib.Meta.Pos",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "omega"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1151
+    },
+    "source_end": {
+      "column": 48,
+      "line": 1259
+    }
+  }
+]
