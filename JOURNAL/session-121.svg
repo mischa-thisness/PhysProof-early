@@ -349,9 +349,9 @@
           fill="#e5654c" opacity="0.6">?</text>
   </g>
   <g class="svg-popup" transform="translate(450, 150)" style="opacity:0;pointer-events:none;transition:opacity 0.3s ease">
-    <rect x="-210" y="-130" width="420" height="260" rx="4"
+    <rect x="-210" y="-130" width="420" height="280" rx="4"
           fill="#0a0c1e" stroke="#e5654c" stroke-width="0.5" opacity="0.95"/>
-    <rect x="-206" y="-128" width="412" height="256" rx="3"
+    <rect x="-206" y="-128" width="412" height="276" rx="3"
           fill="none" stroke="#4b9ef0" stroke-width="0.3" opacity="0.25"/>
     <text x="-190" y="-115" font-family="sans-serif" font-size="7" fill="#aabbcc">Session 121: parallel, analysis, scaffolding</text>
     <text x="-190" y="-99" font-family="sans-serif" font-size="7" fill="#82bffb">* 8 stars = theorems (colored by domain)</text>
@@ -362,13 +362,16 @@
     <text x="-185" y="-49" font-family="monospace" font-size="7" fill="#8899aa">(pulse speed = energy intensity)</text>
     <text x="-190" y="-39" font-family="sans-serif" font-size="7" fill="#82bffb">* Token stream = Lean symbols falling</text>
     <text x="-190" y="-29" font-family="sans-serif" font-size="7" fill="#82bffb">* Context: ~75% of 1M window</text>
-    <text x="-190" y="-19" font-family="sans-serif" font-size="7" fill="#82bffb">* Phase ring: Analysis, Computation, Geometry, QFT</text>
-    <text x="-190" y="-9" font-family="sans-serif" font-size="7" fill="#82bffb">* Red tendrils: axiom contagion chains</text>
-    <text x="-190" y="1" font-family="sans-serif" font-size="7" fill="#82bffb">* Glyph: spun by token stream</text>
-    <text x="-190" y="11" font-family="sans-serif" font-size="7" fill="#82bffb">* Session Arc: peaks=proofs, dips=stuck</text>
-    <text x="-190" y="21" font-family="sans-serif" font-size="7" fill="#82bffb">* Activity wave = domain work intensity</text>
-    <text x="-190" y="31" font-family="sans-serif" font-size="7" fill="#e5654c">* Progress line: 442/596 sorrys done</text>
-    <text x="-190" y="47" font-family="sans-serif" font-size="7" fill="#e5654c">Progress: 442 proved / 154 open</text>
+    <text x="-190" y="-19" font-family="sans-serif" font-size="7" fill="#82bffb">* Phase ring: colored arcs = domain activity</text>
+    <text x="-185" y="-9" font-family="monospace" font-size="7" fill="#8899aa">(bright arc = active domain, dim = inactive)</text>
+    <text x="-190" y="1" font-family="sans-serif" font-size="7" fill="#ff4444">* Red tendril: axiom contagion (59 poisoned)</text>
+    <text x="-185" y="11" font-family="monospace" font-size="7" fill="#8899aa">(sorry'd defs silently poison downstream;</text>
+    <text x="-185" y="21" font-family="monospace" font-size="7" fill="#8899aa"> red dot = contagion endpoint in network)</text>
+    <text x="-190" y="31" font-family="sans-serif" font-size="7" fill="#82bffb">* Session Arc: peaks=proofs, dips=stuck</text>
+    <text x="-190" y="41" font-family="sans-serif" font-size="7" fill="#82bffb">* Activity wave = domain work intensity</text>
+    <text x="-190" y="51" font-family="sans-serif" font-size="7" fill="#22DD77">* Green ring: 74% complete (442/596)</text>
+    <text x="-190" y="61" font-family="sans-serif" font-size="7" fill="#cc8844">* Copperslug: session companion</text>
+    <text x="-190" y="77" font-family="sans-serif" font-size="7" fill="#e5654c">Progress: 442 proved / 154 open</text>
   </g>
 
 </svg>
