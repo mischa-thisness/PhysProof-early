@@ -1,0 +1,1671 @@
+{
+  "generated": "2026-04-01T09:53:13.611940",
+  "stats": {
+    "total": 151,
+    "likely_bug": 5,
+    "suspicious": 15,
+    "valid": 131,
+    "duplicate_sets": 2
+  },
+  "results": [
+    {
+      "name": "HasDynkinType",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 520,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "def HasDynkinType (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (\u03c4 : DynkinType) : Prop := sorry",
+      "goal_state": "(G : Type u_1) \u2192\n  [inst : TopologicalSpace G] \u2192 [inst_1 : Group G] \u2192 [PhysProof.CompactSimpleLieGroup G] \u2192 PhysProof.DynkinType \u2192 Prop"
+    },
+    {
+      "name": "compact_simple_classification",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 537,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem compact_simple_classification (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 \u03c4 : DynkinType, HasDynkinType G \u03c4 := by",
+      "goal_state": "\u2200 (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : PhysProof.CompactSimpleLieGroup G],\n  \u2203 \u03c4, PhysProof.HasDynkinType G \u03c4"
+    },
+    {
+      "name": "so3_pi_rotations_cover_all_traces",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 1692,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "so3_trace_doubling",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 1722,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "so3_iterate_to_pi_rotation",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 1755,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "instCompactSimpleLieGroupSU",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 1896,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "instance instCompactSimpleLieGroupSU (n : \u2115) (hn : 2 \u2264 n) : CompactSimpleLieGroup (SpecialUnitaryGroup n) where",
+      "goal_state": "\u2200 (n : \u2115), 2 \u2264 n \u2192 PhysProof.CompactSimpleLieGroup (PhysProof.SpecialUnitaryGroup n)"
+    },
+    {
+      "name": "SOSimple",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 1965,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "instance SOSimple (n : \u2115) (hn : 3 \u2264 n) (h4 : n \u2260 4) : CompactSimpleLieGroup (SpecialOrthogonalGroup n) where",
+      "goal_state": "\u2200 (n : \u2115), 3 \u2264 n \u2192 n \u2260 4 \u2192 PhysProof.CompactSimpleLieGroup (PhysProof.SpecialOrthogonalGroup n)"
+    },
+    {
+      "name": "simply_connected",
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 1159,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem simply_connected (n : \u2115) (_hn : 2 \u2264 n) : SimplyConnectedSpace (SpecialUnitaryGroup n) := by",
+      "goal_state": null
+    },
+    {
+      "name": "highest_weight_classification",
+      "file": "PhysProof/Algebra/LieGroup/Representations.lean",
+      "line": 1093,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem highest_weight_classification (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (V W : Type*) [AddCommGroup V] [Module \u2102 V] [FiniteDimensional \u2102 V] [AddCommGroup W] [Module \u2102 W] [FiniteDimensional \u2102 W] (\u03c1 : LieGroupRep G V) (h\u03c1 : \u03c1.IsIrreducible) (\u03c3 : LieGroupRep G W) (h\u03c3 : \u03c3.IsIrreducible) (hchar : \u2200 g : G, character G V \u03c1 g = character G W \u03c3 g) : Nonempty (V \u2243\u2097[\u2102] W) := by",
+      "goal_state": "\u2200 (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G] [PhysProof.CompactSimpleLieGroup G] (V : Type u_2)\n  (W : Type u_3) [inst_3 : AddCommGroup V] [inst_4 : Module \u2102 V] [inst_5 : FiniteDimensional \u2102 V]\n  [inst_6 : AddCommGroup W] [inst_7 : Module \u2102 W] [inst_8 : FiniteDimensional \u2102 W] (\u03c1 : PhysProof.LieGroupRep G V),\n  \u03c1.IsIrreducible \u2192\n    \u2200 (\u03c3 : PhysProof.LieGroupRep G W),\n      \u03c3.IsIrreducible \u2192 (\u2200 (g : G), PhysProof.character G V \u03c1 g = PhysProof.character G W \u03c3 g) \u2192 Nonempty (V \u2243\u2097["
+    },
+    {
+      "name": "character_orthogonality",
+      "file": "PhysProof/Algebra/LieGroup/Representations.lean",
+      "line": 1166,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem character_orthogonality (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] [MeasurableSpace G] [BorelSpace G] (V W : Type*) [AddCommGroup V] [Module \u2102 V] [FiniteDimensional \u2102 V] [AddCommGroup W] [Module \u2102 W] [FiniteDimensional \u2102 W] (\u03c1 : LieGroupRep G V) (h\u03c1 : \u03c1.IsIrreducible) (\u03c3 : LieGroupRep G W) (h\u03c3 : \u03c3.IsIrreducible) (\u03bc : MeasureTheory.Measure G) [\u03bc.IsMulLeftInvariant] [\u03bc.IsMulRightInvariant] (h\u03bc : \u03bc Set.univ = 1) (hineq : \u00ac Nonempty (V \u2243\u2097[\u2102] W)) : \u222b g : G, (characte",
+      "goal_state": "\u2200 (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G] [PhysProof.CompactSimpleLieGroup G]\n  [inst_3 : MeasurableSpace G] [BorelSpace G] (V : Type u_2) (W : Type u_3) [inst_5 : AddCommGroup V]\n  [inst_6 : Module \u2102 V] [inst_7 : FiniteDimensional \u2102 V] [inst_8 : AddCommGroup W] [inst_9 : Module \u2102 W]\n  [inst_10 : FiniteDimensional \u2102 W] (\u03c1 : PhysProof.LieGroupRep G V),\n  \u03c1.IsIrreducible \u2192\n    \u2200 (\u03c3 : PhysProof.LieGroupRep G W),\n      \u03c3.IsIrreducible \u2192\n        \u2200 (\u03bc : MeasureTheory.Measure G) ["
+    },
+    {
+      "name": "adjointFieldMap_exists",
+      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+      "line": 155,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem adjointFieldMap_exists (\u03c6 : OperatorValuedDistribution n H) (f : SchwartzSpace n) (y : \u03c6.commonDomain) : \u2203 (z : H), \u2200 (x : \u03c6.commonDomain), @inner \u2102 H _ (x : H) z = @inner \u2102 H _ (\u03c6.fieldMap f x) (y : H) := by",
+      "goal_state": "\u2200 {n : \u2115} {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  (\u03c6 : PhysProof.OperatorValuedDistribution n H) (f : PhysProof.SchwartzSpace n) (y : \u21a5\u03c6.commonDomain),\n  \u2203 z, \u2200 (x : \u21a5\u03c6.commonDomain), inner \u2102 (\u2191x) z = inner \u2102 ((\u03c6.fieldMap f) x) \u2191y"
+    },
+    {
+      "name": "adjoint",
+      "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
+      "line": 224,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable def adjoint (\u03c6 : OperatorValuedDistribution n H) : OperatorValuedDistribution n H where",
+      "goal_state": "{n : \u2115} \u2192\n  {H : Type u_1} \u2192\n    [inst : NormedAddCommGroup H] \u2192\n      [inst_1 : InnerProductSpace \u2102 H] \u2192\n        [inst_2 : CompleteSpace H] \u2192 PhysProof.OperatorValuedDistribution n H \u2192 PhysProof.OperatorValuedDistribution n H"
+    },
+    {
+      "name": "fourierTransform",
+      "file": "PhysProof/Analysis/Distribution/TemperedDistribution.lean",
+      "line": 355,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "def fourierTransform (T : TemperedDistribution n) : TemperedDistribution n := by",
+      "goal_state": "{n : \u2115} \u2192 PhysProof.TemperedDistribution n \u2192 PhysProof.TemperedDistribution n"
+    },
+    {
+      "name": "cameron_martin",
+      "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "line": 216,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem cameron_martin {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H] [MeasurableSpace H] [MeasurableAdd H] (\u03bc : GaussianMeasure H) (h : H) (hh : h \u2208 CameronMartinSpace \u03bc) : \u03bc.measure.map (\u00b7 + h) \u226a \u03bc.measure := by",
+      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u211d H] [inst_2 : CompleteSpace H]\n  [inst_3 : MeasurableSpace H] [MeasurableAdd H] (\u03bc : PhysProof.GaussianMeasure H),\n  \u2200 h \u2208 PhysProof.CameronMartinSpace \u03bc,\n    (MeasureTheory.Measure.map (fun x => x + h) \u03bc.measure).AbsolutelyContinuous \u03bc.measure"
+    },
+    {
+      "name": "OSHamiltonian",
+      "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
+      "line": 372,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable def OSHamiltonian (rp : ReflectionPositive) : OSHilbertSpace rp \u2192 OSHilbertSpace rp := by",
+      "goal_state": "(rp : PhysProof.ReflPos.ReflectionPositive) \u2192 PhysProof.ReflPos.OSHilbertSpace rp \u2192 PhysProof.ReflPos.OSHilbertSpace rp"
+    },
+    {
+      "name": "compactSelfAdjoint_spectralDecomp",
+      "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+      "line": 206,
+      "status": "open",
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "missing_hypothesis",
+          "verdict": "SUSPICIOUS",
+          "reason": "Spectral statement without IsSelfAdjoint/Hermitian hypothesis"
+        }
+      ],
+      "extracted_signature": "theorem compactSelfAdjoint_spectralDecomp (T : H \u2192L[\u2102] H) (hcompact : IsCompactOperator T) (hsa : \u2200 x y : H, @inner \u2102 H _ (T x) y = @inner \u2102 H _ x (T y)) : Nonempty (CompactSpectralDecomp T) := by",
+      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [CompleteSpace H] (T : H \u2192L[\u2102] H),\n  IsCompactOperator \u21d1T \u2192\n    (\u2200 (x y : H), inner \u2102 (T x) y = inner \u2102 x (T y)) \u2192 Nonempty (PhysProof.Analysis.CompactSpectralDecomp T)"
+    },
+    {
+      "name": "exponential_decay_implies_spectral_gap",
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 767,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem exponential_decay_implies_spectral_gap {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (xi : \u211d) (_hxi : 0 < xi) (Omega : H) (_hOmega : Ham.IsGroundState Omega) (_hdecay : \u2200 (A B : H \u2192L[\u2102] H) (d : \u211d), SpatialSeparation A B d \u2192 \u2016connectedCorrelation A B Omega\u2016 \u2264 ContinuousLinearMap.opNorm A * ContinuousLinearMap.opNorm B * exp (-d / xi)) : \u2203 (\u0394 : \u211d), HasMassGap Ham hsa E \u0394 := so",
+      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  (Ham : PhysProof.UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : PhysProof.SpectralMeasure Ham hsa) (xi : \u211d),\n  0 < xi \u2192\n    \u2200 (Omega : H),\n      Ham.IsGroundState Omega \u2192\n        (\u2200 (A B : H \u2192L[\u2102] H) (d : \u211d),\n            PhysProof.SpatialSeparation A B d \u2192\n              \u2016PhysProof.connectedCorrelation A B Omega\u2016 \u2264 A.opNorm * B.opNorm * Real.exp (-d / xi)) \u2192\n          \u2203 \u0394, PhysProof.H"
+    },
+    {
+      "name": "spectralPVM",
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 283,
+      "status": "open",
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "missing_hypothesis",
+          "verdict": "SUSPICIOUS",
+          "reason": "Spectral statement without IsSelfAdjoint/Hermitian hypothesis"
+        }
+      ],
+      "extracted_signature": "def spectralPVM (T : BoundedSelfAdjoint H) : ProjectionValuedMeasure H := by",
+      "goal_state": "{H : Type u_1} \u2192\n  [inst : NormedAddCommGroup H] \u2192\n    [inst_1 : InnerProductSpace \u2102 H] \u2192\n      [inst_2 : CompleteSpace H] \u2192 PhysProof.BoundedSelfAdjoint H \u2192 PhysProof.ProjectionValuedMeasure H"
+    },
+    {
+      "name": "bounded_spectral_theorem",
+      "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+      "line": 302,
+      "status": "open",
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "missing_hypothesis",
+          "verdict": "SUSPICIOUS",
+          "reason": "Spectral statement without IsSelfAdjoint/Hermitian hypothesis"
+        }
+      ],
+      "extracted_signature": "theorem bounded_spectral_theorem (T : BoundedSelfAdjoint H) : \u2200 (x y : H), @inner \u2102 H _ x (T.toClm y) = (spectralPVM T).scalarMeasure x y (Set.univ) := by",
+      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  (T : PhysProof.BoundedSelfAdjoint H) (x y : H),\n  inner \u2102 x (T.toClm y) = (PhysProof.spectralPVM T).scalarMeasure x y Set.univ"
+    },
+    {
+      "name": "exp_diff_bound_of_contraction_commute",
+      "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
+      "line": 2001,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "hille_yosida_reverse",
+      "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
+      "line": 2335,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem hille_yosida_reverse (A : UnboundedOperator H) (hclosed : A.IsClosed) (hres : \u2200 (r : \u211d), 0 < r \u2192 (r : \u2102) \u2208 A.resolventSet) : \u2203 (S : C0Semigroup H), S.IsContraction \u2227 (S.generator.graph : Set (H \u00d7 H)) = (A.graph : Set (H \u00d7 H)) := by",
+      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  (A : PhysProof.UnboundedOperator H),\n  A.IsClosed \u2192 (\u2200 (r : \u211d), 0 < r \u2192 \u2191r \u2208 A.resolventSet) \u2192 \u2203 S, S.IsContraction \u2227 \u2191S.generator.graph = \u2191A.graph"
+    },
+    {
+      "name": "norm_sq_stepApprox_diff_le",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 584,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (n m : \u2115) (hnm : n \u2264 m) (x : H) : \u2016(stepApprox E f m) x - (stepApprox E f n) x\u2016^2 \u2264 4 * C^2 * (\u2016(E.proj (Ico (-(m : \u211d)) m)).toClm x\u2016^2 - \u2016(E.proj (Ico (-(n : \u211d)) n)).toClm x\u2016^2) := by",
+      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  (E : PhysProof.ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d),\n  0 \u2264 C \u2192\n    (\u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) \u2192\n      \u2200 (n m : \u2115),\n        n \u2264 m \u2192\n          \u2200 (x : H),\n            \u2016(E.stepApprox f m) x - (E.stepApprox f n) x\u2016 ^ 2 \u2264\n              4 * C ^ 2 * (\u2016(E.proj (Set.Ico (-\u2191m) \u2191m)).toClm x\u2016 ^ 2 - \u2016(E.proj (Set.Ico (-\u2191n) \u2191n)).toClm x\u2016 ^ 2)"
+    },
+    {
+      "name": "cauchySeq_stepApprox",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 606,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (x : H) : CauchySeq (fun n => (stepApprox E f n) x) := by",
+      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  (E : PhysProof.ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d),\n  0 \u2264 C \u2192 (\u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) \u2192 \u2200 (x : H), CauchySeq fun n => (E.stepApprox f n) x"
+    },
+    {
+      "name": "pvmIntegralMap",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 624,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "norm_pvmIntegralMap_le",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 631,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "integralBounded_comp",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1028,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem integralBounded_comp (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) : (integralBounded E f hf).comp (integralBounded E g hg) = integralBounded E (f * g) (mul_bdd hf hg) := by sorry",
+      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  (E : PhysProof.ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 C, \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C)\n  (hg : \u2203 C, \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C), (E.integralBounded f hf).comp (E.integralBounded g hg) = E.integralBounded (f * g) \u22ef"
+    },
+    {
+      "name": "integralBounded_adjoint",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1040,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem integralBounded_adjoint (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (x y : H) : @inner \u2102 H _ (integralBounded E f hf x) y = @inner \u2102 H _ x (integralBounded E (fun t => starRingEnd \u2102 (f t)) (conj_bdd hf) y) := by sorry",
+      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  (E : PhysProof.ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : \u2203 C, \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (x y : H),\n  inner \u2102 ((E.integralBounded f hf) x) y = inner \u2102 x ((E.integralBounded (fun t => (starRingEnd \u2102) (f t)) \u22ef) y)"
+    },
+    {
+      "name": "integralDomain_dense",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1103,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "cauchySeq_truncIntegrals",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1106,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "integralLinearMap",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1112,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "pushforward_stepApprox_unfold",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 550,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "pushforward_integralBounded_eq",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 569,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "constructSpectralPVM_domain_eq",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 611,
+      "status": "open",
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "missing_hypothesis",
+          "verdict": "SUSPICIOUS",
+          "reason": "Spectral statement without IsSelfAdjoint/Hermitian hypothesis"
+        }
+      ],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "constructSpectralPVM_inner_eq",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 678,
+      "status": "open",
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "missing_hypothesis",
+          "verdict": "SUSPICIOUS",
+          "reason": "Spectral statement without IsSelfAdjoint/Hermitian hypothesis"
+        }
+      ],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "stepApprox_eq_of_proj_Ico_eq",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 774,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "stepApprox_product_eq_h",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1137,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "stepApprox_succ",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1159,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "ib_resolvent_left_inverse",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1193,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "bounded_integrals_agree_of_represents",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1618,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "scalarMeasure_eq_of_bounded_integrals_agree",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1821,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "spectralMeasure_unique",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1902,
+      "status": "open",
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "missing_hypothesis",
+          "verdict": "SUSPICIOUS",
+          "reason": "Spectral statement without IsSelfAdjoint/Hermitian hypothesis"
+        }
+      ],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "stepApprox_prodInd_eventually_eq",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2035,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "tendsto_product_tfc",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2072,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "functionalCalculus_comp",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 2266,
+      "status": "open",
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "missing_hypothesis",
+          "verdict": "SUSPICIOUS",
+          "reason": "Operator composition without domain compatibility condition"
+        }
+      ],
+      "extracted_signature": "theorem functionalCalculus_comp (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (hrep : E.Represents T hsa) (f g : \u211d \u2192 \u2102) : (borelFunctionalCalculus T hsa E (f * g)).toFun = sorry := by sorry",
+      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  (T : PhysProof.UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : PhysProof.SpectralMeasure T hsa),\n  PhysProof.SpectralMeasure.Represents T hsa E \u2192\n    \u2200 (f g : \u211d \u2192 \u2102), (PhysProof.borelFunctionalCalculus T hsa E (f * g)).toFun = sorry"
+    },
+    {
+      "name": "spectralUnitaryGroup_inner_continuous",
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 793,
+      "status": "open",
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "missing_hypothesis",
+          "verdict": "SUSPICIOUS",
+          "reason": "Spectral statement without IsSelfAdjoint/Hermitian hypothesis"
+        }
+      ],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "spectralUnitaryGroup_strong_continuity",
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 961,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem spectralUnitaryGroup_strong_continuity (E : SpectralMeasure A hsa) (x : H) : Continuous (fun t => (spectralUnitaryGroup E t).toClm x) := by",
+      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  {A : PhysProof.UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : PhysProof.SpectralMeasure A hsa) (x : H),\n  Continuous fun t => (PhysProof.spectralUnitaryGroup E t).toClm x"
+    },
+    {
+      "name": "spectralGenerator_extends",
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1207,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem spectralGenerator_extends (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) : G.generator.IsExtensionOf A := by",
+      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  {A : PhysProof.UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : PhysProof.SpectralMeasure A hsa),\n  PhysProof.SpectralMeasure.Represents A hsa E \u2192\n    \u2200 (G : PhysProof.StronglyContUnitaryGroup H),\n      (\u2200 (t : \u211d), G.U t = PhysProof.spectralUnitaryGroup E t) \u2192 G.generator.IsExtensionOf A"
+    },
+    {
+      "name": "stones_theorem",
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1893,
+      "status": "open",
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "missing_hypothesis",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unitary group statement without continuity hypothesis"
+        }
+      ],
+      "extracted_signature": "theorem stones_theorem : \u2203 (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H), -- The reverse map produces a self-adjoint generator (\u2200 (G : StronglyContUnitaryGroup H), (\u03a6.symm G).val.IsSelfAdjoint) \u2227 -- The forward map's generator agrees with the original operator (\u2200 (A : { A : UnboundedOperator H // A.IsSelfAdjoint }), (\u03a6 A).generator = A.val) := by",
+      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H],\n  \u2203 \u03a6,\n    (\u2200 (G : PhysProof.StronglyContUnitaryGroup H), (\u2191(\u03a6.symm G)).IsSelfAdjoint) \u2227\n      \u2200 (A : { A // A.IsSelfAdjoint }), (\u03a6 A).generator = \u2191A"
+    },
+    {
+      "name": "RatHermitian.computableEigenvalues",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 109,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "def RatHermitian.computableEigenvalues {n : \u2115} (H : RatHermitian n) (_hn : 0 < n) : Fin n \u2192 ComputableReal := by",
+      "goal_state": "{n : \u2115} \u2192 PhysProof.RatHermitian n \u2192 0 < n \u2192 Fin n \u2192 PhysProof.ComputableReal"
+    },
+    {
+      "name": "RatHermitian.computableEigenvalues_agree",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 128,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem RatHermitian.computableEigenvalues_agree {n : \u2115} [Fintype (Fin n)] [DecidableEq (Fin n)] (H : RatHermitian n) (hn : 0 < n) : \u2200 i : Fin n, (H.computableEigenvalues hn i).toReal = H.isHermitian.eigenvalues i := by",
+      "goal_state": "\u2200 {n : \u2115} [inst : Fintype (Fin n)] [inst_1 : DecidableEq (Fin n)] (H : PhysProof.RatHermitian n) (hn : 0 < n)\n  (i : Fin n), (H.computableEigenvalues hn i).toReal = \u22ef.eigenvalues i"
+    },
+    {
+      "name": "RatHermitian.gapDetector_agrees",
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 189,
+      "status": "open",
+      "verdict": "LIKELY_BUG",
+      "findings": [
+        {
+          "check": "true_conclusion",
+          "verdict": "LIKELY_BUG",
+          "reason": "Conclusion is literally True \u2014 no mathematical content"
+        }
+      ],
+      "extracted_signature": "theorem RatHermitian.gapDetector_agrees {n : \u2115} (H : RatHermitian n) (hn : 2 \u2264 n) (\u0394 : \u211a) (_h\u0394 : 0 < \u0394) (scale : \u2115) (_hscale : 2 / \u0394 < \u2191scale) : -- If the true spectral gap is \u2265 \u0394, and the scale resolves the gap, -- then the BF gap detector returns true True := by",
+      "goal_state": "\u2200 {n : \u2115} (H : PhysProof.RatHermitian n), 2 \u2264 n \u2192 \u2200 (\u0394 : \u211a), 0 < \u0394 \u2192 \u2200 (scale : \u2115), 2 / \u0394 < \u2191scale \u2192 True"
+    },
+    {
+      "name": "universal_approximation_certified",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 95,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem universal_approximation_certified (n k : \u2115) (f : (Fin n \u2192 \u211d) \u2192 (Fin k \u2192 \u211d)) (_hf : Continuous f) (K : Set (Fin n \u2192 \u211d)) (_hK : IsCompact K) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) : \u2203 (approx : CertifiedNeuralApprox n k f K), approx.\u03b5 \u2264 \u03b5 := by",
+      "goal_state": "\u2200 (n k : \u2115) (f : (Fin n \u2192 \u211d) \u2192 Fin k \u2192 \u211d),\n  Continuous f \u2192 \u2200 (K : Set (Fin n \u2192 \u211d)), IsCompact K \u2192 \u2200 (\u03b5 : \u211d), 0 < \u03b5 \u2192 \u2203 approx, approx.\u03b5 \u2264 \u03b5"
+    },
+    {
+      "name": "physical_predictions_are_computable",
+      "file": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+      "line": 110,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem physical_predictions_are_computable (pred : PhysicalPrediction) : \u2203 (gap : ComputableReal), -- The ComputableReal can be certified to the desired precision \u2203 (n : \u2115), (1 : \u211a) / (\u2191n + 1) \u2264 pred.precision := by",
+      "goal_state": "\u2200 (pred : PhysProof.PhysicalPrediction), \u2203 gap n, 1 / (\u2191n + 1) \u2264 pred.precision"
+    },
+    {
+      "name": "phase12_enters_scan_b1_b1",
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 417,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "phase12_enters_scan_b1_b2",
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 424,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "phase12_enters_scan_b2_b1",
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 431,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "phase12_enters_scan_b2_b2",
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 438,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "dm2_body_toggle0",
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 600,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "dm2_body_toggle1",
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 612,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "scan_loop_step_invariant",
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1192,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem scan_loop_step_invariant (st : BFState) (byte : UInt8) (cell10_initial : UInt8) (bytes_processed : List UInt8) : ScanLoopInvariant st cell10_initial bytes_processed \u2192 ScanLoopInvariant st cell10_initial (bytes_processed ++ [byte]) := by",
+      "goal_state": "\u2200 (st : PhysProof.BFState) (byte cell10_initial : UInt8) (bytes_processed : List UInt8),\n  PhysProof.ScanLoopInvariant st cell10_initial bytes_processed \u2192\n    PhysProof.ScanLoopInvariant st cell10_initial (bytes_processed ++ [byte])"
+    },
+    {
+      "name": "scan_loop_full_invariance",
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1199,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem scan_loop_full_invariance (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) : bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 22000 = if tail.any (\u00b7 != 0) then some (bitmapExpected byte0 true) else some (bitmapExpected byte0 false) := by",
+      "goal_state": "\u2200 (byte0 : UInt8) (tail : List UInt8),\n  tail.length = 31 \u2192\n    PhysProof.bfRunOnInput PhysProof.gapDetectorBitmapAST (byte0 :: tail) 22000 =\n      if (tail.any fun x => x != 0) = true then some (PhysProof.bitmapExpected byte0 true)\n      else some (PhysProof.bitmapExpected byte0 false)"
+    },
+    {
+      "name": "hardware_preserves_gap_detection",
+      "file": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean",
+      "line": 65,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem hardware_preserves_gap_detection (execute : List BFInstruction \u2192 List UInt8 \u2192 Option (List UInt8)) (hspec : HardwareSpec execute) (prog : List BFInstruction) (input : List UInt8) (fuel : Nat) (hgap : bfRunOnInput prog input fuel = some [1]) : execute prog input = some [1] := by",
+      "goal_state": "\u2200 (execute : List PhysProof.BFInstruction \u2192 List UInt8 \u2192 Option (List UInt8)),\n  PhysProof.HardwareSpec execute \u2192\n    \u2200 (prog : List PhysProof.BFInstruction) (input : List UInt8) (fuel : Nat),\n      PhysProof.bfRunOnInput prog input fuel = some [1] \u2192 execute prog input = some [1]"
+    },
+    {
+      "name": "haltSimulation",
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 883,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem haltSimulation (rm : RegisterMachine) (s : RMState rm.numRegisters) (hhalt : rmStep rm s = none) : \u2203 (nSteps : Nat) (bfFinal : BFState), BFMultiStep nSteps (compileLoopBody rm ++ [.loop (compileLoopBody rm)], mkBFState rm.numRegisters s) ([], bfFinal) := by",
+      "goal_state": "\u2200 (rm : PhysProof.RegisterMachine) (s : PhysProof.RMState rm.numRegisters),\n  PhysProof.rmStep rm s = none \u2192\n    \u2203 nSteps bfFinal,\n      PhysProof.BFMultiStep nSteps\n        (PhysProof.compileLoopBody rm ++ [PhysProof.BFInstruction.loop (PhysProof.compileLoopBody rm)],\n          PhysProof.mkBFState rm.numRegisters s)\n        ([], bfFinal)"
+    },
+    {
+      "name": "dispatchBlock_matching_decBranch",
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 2792,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem dispatchBlock_matching_decBranch (idx r target : Nat) (nRegs : Nat) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (hstate : InterDispatchState nRegs 1 pc nextPc regs s) (hpc_eq : UInt8.ofNat idx = pc) (hr : r < nRegs) : \u2203 (nSteps : Nat) (s' : BFState), BFMultiStep nSteps (compileInstruction idx (.decBranch r target), s) ([], s') \u2227 s'.pointer = 0 \u2227 s'.tape 0 = 1 \u2227 s'.tape 1 = pc \u2227 s'.tape 2 = 0 \u2227 s'.tape 3 = 0 \u2227 s'.tape 4 = (if (regs \u27e8r, hr\u27e9 : Nat) > 0 then UInt8.of",
+      "goal_state": "\u2200 (idx r target nRegs : Nat) (pc nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : PhysProof.BFState),\n  PhysProof.InterDispatchState nRegs 1 pc nextPc regs s \u2192\n    UInt8.ofNat idx = pc \u2192\n      \u2200 (hr : r < nRegs),\n        \u2203 nSteps s',\n          PhysProof.BFMultiStep nSteps\n              (PhysProof.compileInstruction idx (PhysProof.RMInstruction.decBranch r target), s) ([], s') \u2227\n            s'.pointer = 0 \u2227\n              s'.tape 0 = 1 \u2227\n                s'.tape 1 = pc \u2227\n                  s'.tape 2 = "
+    },
+    {
+      "name": "singleStepSimulation",
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 3999,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem singleStepSimulation (rm : RegisterMachine) (s : RMState rm.numRegisters) (s' : RMState rm.numRegisters) (hstep : rmStep rm s = some s') (hSmall : rm.instructions.length \u2264 256 := by omega)",
+      "goal_state": "\u2200 (rm : PhysProof.RegisterMachine) (s s' : PhysProof.RMState rm.numRegisters),\n  PhysProof.rmStep rm s = some s' \u2192\n    autoParam (rm.instructions.length \u2264 256) PhysProof.singleStepSimulation._auto_1 \u2192\n      (\u2200 (r : Nat), rm.instructions[s.pc]? = some (PhysProof.RMInstruction.inc r) \u2192 r < rm.numRegisters) \u2192\n        \u2203 nSteps bfMid,\n          PhysProof.BFMultiStep nSteps\n            (PhysProof.compileLoopBody rm ++ [PhysProof.BFInstruction.loop (PhysProof.compileLoopBody rm)],\n              PhysPro"
+    },
+    {
+      "name": "brainfuck_simulates_register_machine",
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 4535,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem brainfuck_simulates_register_machine (rm : RegisterMachine) (s\u2080 : RMState rm.numRegisters) (fuel : Nat) (s\u2099 : RMState rm.numRegisters) (hrun : rmRun rm s\u2080 fuel = some s\u2099) : \u2203 (n : Nat) (bfFinal : BFState), BFMultiStep n (compile rm, BFState.initial []) ([], bfFinal) := by",
+      "goal_state": "\u2200 (rm : PhysProof.RegisterMachine) (s\u2080 : PhysProof.RMState rm.numRegisters) (fuel : Nat)\n  (s\u2099 : PhysProof.RMState rm.numRegisters),\n  PhysProof.rmRun rm s\u2080 fuel = some s\u2099 \u2192\n    \u2203 n bfFinal, PhysProof.BFMultiStep n (PhysProof.compile rm, PhysProof.BFState.initial []) ([], bfFinal)"
+    },
+    {
+      "name": "godelEncode",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 235,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable def godelEncode : VExpr \u2192 Nat := sorry",
+      "goal_state": "PhysProof.Metatheory.VExpr \u2192 Nat"
+    },
+    {
+      "name": "typeCheck_rm_simulable",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 255,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem typeCheck_rm_simulable : \u2203 (rm : RegisterMachine), \u2200 (env : VEnv) (decl : VConstant) (fuel : Nat), \u2203 (initState : RMState rm.numRegisters) (rmFuel : Nat) (finalState : RMState rm.numRegisters), rmRun rm initState rmFuel = some finalState := by",
+      "goal_state": "\u2203 rm,\n  \u2200 (env : PhysProof.Metatheory.VEnv) (decl : PhysProof.Metatheory.VConstant) (fuel : Nat),\n    \u2203 initState rmFuel finalState, PhysProof.rmRun rm initState rmFuel = some finalState"
+    },
+    {
+      "name": "verified_typeCheck_bf_simulable",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 290,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem verified_typeCheck_bf_simulable : \u2200 (env : VEnv) (decl : VConstant) (fuel : Nat), \u2203 (prog : List BFInstruction) (inp : List UInt8) (bfFuel : Nat) (output : List UInt8), bfRunOnInput prog inp bfFuel = some output := by",
+      "goal_state": "\u2200 (env : PhysProof.Metatheory.VEnv) (decl : PhysProof.Metatheory.VConstant) (fuel : Nat),\n  \u2203 prog inp bfFuel output, PhysProof.bfRunOnInput prog inp bfFuel = some output"
+    },
+    {
+      "name": "typeCheck",
+      "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
+      "line": 300,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable def typeCheck (_env : VEnv) (_decl : VConstant) (_fuel : Nat) : TypeCheckResult := sorry -- SORRY STATUS: Axiomatized \u2014 full implementation in digama0/lean4lean -- DIFFICULTY: N/A (not a PhysProof proof target \u2014 the proof exists externally) -- STRATEGY: Import from Lean4Lean when toolchains align (v4.26.0 \u2192 v4.29.0) -- REFERENCE: Lean4Lean addDecl (arXiv:2403.14064, Section 7) ",
+      "goal_state": "PhysProof.Metatheory.VEnv \u2192 PhysProof.Metatheory.VConstant \u2192 Nat \u2192 PhysProof.Metatheory.TypeCheckResult"
+    },
+    {
+      "name": "VEnv.size",
+      "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
+      "line": 322,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable def VEnv.size (_env : VEnv) : Nat := sorry",
+      "goal_state": "PhysProof.Metatheory.VEnv \u2192 Nat"
+    },
+    {
+      "name": "kraft_counting_lemma",
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 462,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem kraft_counting_lemma (U : UniversalInterpreter) (m n : \u2115) (hmn : m \u2264 n) : (prefixesAt (compressibilityLevel U m) n).ncard \u2264 2 ^ (n - m) := by",
+      "goal_state": "\u2200 (U : PhysProof.UniversalInterpreter) (m n : \u2115),\n  m \u2264 n \u2192 (PhysProof.prefixesAt (PhysProof.compressibilityLevel U m) n).ncard \u2264 2 ^ (n - m)"
+    },
+    {
+      "name": "martin_lof_random_incompressible",
+      "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
+      "line": 583,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem martin_lof_random_incompressible (U : UniversalInterpreter) (s : InfSequence) : MLRandom s \u2194 isIncompressible U s := by",
+      "goal_state": "\u2200 (U : PhysProof.UniversalInterpreter) (s : PhysProof.InfSequence),\n  PhysProof.MLRandom s \u2194 PhysProof.isIncompressible U s"
+    },
+    {
+      "name": "strongSubadditivity",
+      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+      "line": 921,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem strongSubadditivity (t : TripartiteEntropy H_A H_B H_C) : vonNeumannEntropy t.\u03c1_ABC + vonNeumannEntropy t.\u03c1_B \u2264 vonNeumannEntropy t.\u03c1_AB + vonNeumannEntropy t.\u03c1_BC := by",
+      "goal_state": "\u2200 {H_A : Type u_1} {H_B : Type u_2} [inst : NormedAddCommGroup H_A] [inst_1 : InnerProductSpace \u2102 H_A]\n  [inst_2 : FiniteDimensional \u2102 H_A] [inst_3 : NormedAddCommGroup H_B] [inst_4 : InnerProductSpace \u2102 H_B]\n  [inst_5 : FiniteDimensional \u2102 H_B] {H_C : Type u_3} [inst_6 : NormedAddCommGroup H_C]\n  [inst_7 : InnerProductSpace \u2102 H_C] [inst_8 : FiniteDimensional \u2102 H_C]\n  (t : PhysProof.QuantumDarwinism.TripartiteEntropy H_A H_B H_C),\n  PhysProof.QuantumDarwinism.vonNeumannEntropy t.\u03c1_ABC + PhysProo"
+    },
+    {
+      "name": "tensorToLinearMap_basis_indep",
+      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+      "line": 534,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem tensorToLinearMap_basis_indep (bE1 bE2 : OrthonormalBasis (Fin (Module.finrank \u2102 H_E)) \u2102 H_E) (bS : OrthonormalBasis (Fin (Module.finrank \u2102 H_S)) \u2102 H_S) (\u03a8 : H_S \u2297[\u2102] H_E) : tensorToLinearMap bE1 bS \u03a8 = tensorToLinearMap bE2 bS \u03a8 := by",
+      "goal_state": "\u2200 {H_S : Type u_1} {H_E : Type u_2} [inst : NormedAddCommGroup H_S] [inst_1 : InnerProductSpace \u2102 H_S]\n  [FiniteDimensional \u2102 H_S] [inst_3 : NormedAddCommGroup H_E] [inst_4 : InnerProductSpace \u2102 H_E]\n  [FiniteDimensional \u2102 H_E] (bE1 bE2 : OrthonormalBasis (Fin (Module.finrank \u2102 H_E)) \u2102 H_E)\n  (bS : OrthonormalBasis (Fin (Module.finrank \u2102 H_S)) \u2102 H_S) (\u03a8 : TensorProduct \u2102 H_S H_E),\n  PhysProof.QuantumDarwinism.tensorToLinearMap bE1 bS \u03a8 = PhysProof.QuantumDarwinism.tensorToLinearMap bE2 bS \u03a8"
+    },
+    {
+      "name": "born_rule_from_envariance",
+      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+      "line": 933,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem born_rule_from_envariance {d : \u2115} (hd : 0 < d) (sd : SchmidtDecomposition d H_S H_E) (prob : Fin d \u2192 \u211d) (hprob_nonneg : \u2200 i, 0 \u2264 prob i) (hprob_sum : \u2211 i, prob i = 1) (henv_axiom : EnvarianceAxiom d prob sd) : -- The Born rule: p(i) = \u03b1\u1d62\u00b2 \u2200 i, prob i = sd.coefficients i ^ 2 := by",
+      "goal_state": "\u2200 {H_S : Type u_1} {H_E : Type u_2} [inst : NormedAddCommGroup H_S] [inst_1 : InnerProductSpace \u2102 H_S]\n  [inst_2 : FiniteDimensional \u2102 H_S] [inst_3 : NormedAddCommGroup H_E] [inst_4 : InnerProductSpace \u2102 H_E]\n  [inst_5 : FiniteDimensional \u2102 H_E] {d : \u2115},\n  0 < d \u2192\n    \u2200 (sd : PhysProof.QuantumDarwinism.SchmidtDecomposition d H_S H_E) (prob : Fin d \u2192 \u211d),\n      (\u2200 (i : Fin d), 0 \u2264 prob i) \u2192\n        \u2211 i, prob i = 1 \u2192\n          PhysProof.QuantumDarwinism.EnvarianceAxiom d prob sd \u2192 \u2200 (i : Fin d), pr"
+    },
+    {
+      "name": "densityOperator_equiv_MState",
+      "file": "PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean",
+      "line": 169,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable def densityOperator_equiv_MState {d : Type*} [Fintype d] [DecidableEq d] (_b : OrthonormalBasis d \u2102 (EuclideanSpace \u2102 d)) : PhysProof.QuantumDarwinism.DensityOperator (EuclideanSpace \u2102 d) \u2192 MState d := sorry",
+      "goal_state": "{d : Type u_1} \u2192\n  [inst : Fintype d] \u2192\n    [inst_1 : DecidableEq d] \u2192\n      OrthonormalBasis d \u2102 (EuclideanSpace \u2102 d) \u2192\n        PhysProof.QuantumDarwinism.DensityOperator (EuclideanSpace \u2102 d) \u2192 MState d"
+    },
+    {
+      "name": "generic_quantum_darwinism",
+      "file": "PhysProof/Foundations/QuantumDarwinism/Redundancy.lean",
+      "line": 347,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem generic_quantum_darwinism {N : \u2115} (hN : 2 \u2264 N) (setup : QDarwinismSetup N) (hdim : \u2200 k, (Module.finrank \u2102 (setup.H_E k)) \u2265 (Module.finrank \u2102 setup.H_S) ^ 2) : -- For most states, quantum Darwinism holds with redundancy \u221d N \u2203 (R\u2080 : \u211d), R\u2080 \u2265 2 \u2227 HasQuantumDarwinism setup (1/2) R\u2080 := by",
+      "goal_state": "\u2200 {N : \u2115},\n  2 \u2264 N \u2192\n    \u2200 (setup : PhysProof.QuantumDarwinism.QDarwinismSetup N),\n      (\u2200 (k : Fin N), Module.finrank \u2102 (setup.H_E k) \u2265 Module.finrank \u2102 setup.H_S ^ 2) \u2192\n        \u2203 R\u2080 \u2265 2, PhysProof.QuantumDarwinism.HasQuantumDarwinism setup (1 / 2) R\u2080"
+    },
+    {
+      "name": "horizontalLift_unique",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 507,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem horizontalLift_unique {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hp\u2081 hp\u2082 : HorizontalPath \u03c9 \u03b3) (h_start : hp\u2081.lift \u27e80, by norm_num\u27e9 = hp\u2082.lift \u27e80, by norm_num\u27e9) : \u2200 t, hp\u2081.lift t = hp\u2082.lift t := by",
+      "goal_state": "\u2200 {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] {P : Type u_2}\n  {M : Type u_3} [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] [inst_5 : TopologicalSpace M]\n  {PB : PhysProof.PrincipalBundle G P M} (\u03c9 : PhysProof.ConnectionForm G P M PB) (\u03b3 : \u2191(Set.Icc 0 1) \u2192 M)\n  (hp\u2081 hp\u2082 : PhysProof.HorizontalPath \u03c9 \u03b3),\n  hp\u2081.lift \u27e80, \u22ef\u27e9 = hp\u2082.lift \u27e80, \u22ef\u27e9 \u2192 \u2200 (t : \u2191(Set.Icc 0 1)), hp\u2081.lift t = hp\u2082.lift t"
+    },
+    {
+      "name": "GaugeTransformation.inv'",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "line": 133,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable def GaugeTransformation.inv' (f : GaugeTransformation PB) : GaugeTransformation PB where",
+      "goal_state": "{G : Type u_1} \u2192\n  [inst : Group G] \u2192\n    [inst_1 : TopologicalSpace G] \u2192\n      [inst_2 : IsTopologicalGroup G] \u2192\n        {P : Type u_2} \u2192\n          {M : Type u_3} \u2192\n            [inst_3 : TopologicalSpace P] \u2192\n              [inst_4 : MulAction G P] \u2192\n                [inst_5 : TopologicalSpace M] \u2192\n                  {PB : PhysProof.PrincipalBundle G P M} \u2192\n                    PhysProof.GaugeTransformation PB \u2192 PhysProof.GaugeTransformation PB"
+    },
+    {
+      "name": "gribov_no_global_gauge",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "line": 545,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem gribov_no_global_gauge (\u03c4 : TopologicalSpace (ConnectionForm G P M PB)) (hG : \u00ac \u2200 (g h : G), g * h = h * g) : \u00ac \u2203 (S : Set (ConnectionForm G P M PB)), IsContinuousGaugeSlice \u03c4 S := by",
+      "goal_state": "\u2200 {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] {P : Type u_2}\n  {M : Type u_3} [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] [inst_5 : TopologicalSpace M]\n  {PB : PhysProof.PrincipalBundle G P M} (\u03c4 : TopologicalSpace (PhysProof.ConnectionForm G P M PB)),\n  (\u00ac\u2200 (g h : G), g * h = h * g) \u2192 \u00ac\u2203 S, PhysProof.IsContinuousGaugeSlice \u03c4 S"
+    },
+    {
+      "name": "fieldStrength_gauge_covariant",
+      "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
+      "line": 291,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem fieldStrength_gauge_covariant {G : Type*} [TopologicalSpace G] [Group G] {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (Ad : AdjointRep G gAlg) (bracket : gAlg \u2192 gAlg \u2192 gAlg) (killingForm : gAlg \u2192\u2097[\u211d] gAlg \u2192\u2097[\u211d] \u211d) (gauge : (Fin 4 \u2192 \u211d) \u2192 G) (gaugeDeriv : (Fin 4 \u2192 \u211d) \u2192 Fin 4 \u2192 gAlg) (A : GaugeField gAlg) (hgd : ContDiff \u211d \u22a4 (fun x : Fin 4 \u2192 \u211d => fun \u03bc : Fin 4 => Ad.toFun (gauge x) (A.toFun x \u03bc) + gaugeDeriv x \u03bc)) (x : Fin 4 \u2192 \u211d) (mu nu : Fin 4) : fieldStrength bracket (gau",
+      "goal_state": "\u2200 {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : Group G] {gAlg : Type u_2} [inst_2 : NormedAddCommGroup gAlg]\n  [inst_3 : NormedSpace \u211d gAlg] (Ad : PhysProof.AdjointRep G gAlg) (bracket : gAlg \u2192 gAlg \u2192 gAlg)\n  (killingForm : gAlg \u2192\u2097[\u211d] gAlg \u2192\u2097[\u211d] \u211d) (gauge : (Fin 4 \u2192 \u211d) \u2192 G) (gaugeDeriv : (Fin 4 \u2192 \u211d) \u2192 Fin 4 \u2192 gAlg)\n  (A : PhysProof.GaugeField gAlg) (hgd : ContDiff \u211d \u22a4 fun x \u03bc => (Ad.toFun (gauge x)) (A.toFun x \u03bc) + gaugeDeriv x \u03bc)\n  (x : Fin 4 \u2192 \u211d) (mu nu : Fin 4),\n  PhysProof.fieldStren"
+    },
+    {
+      "name": "band_gap_it_from_bit",
+      "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
+      "line": 890,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem band_gap_it_from_bit {H_space : Type*} [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (H_crystal : UnboundedOperator H_space) (hsa : H_crystal.IsSelfAdjoint) (E : SpectralMeasure H_crystal hsa) (\u0394 : \u211d) (hgap : HasBandGap H_crystal hsa E \u0394) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec H_crystal) (h0 : (0 : Nat) \u2208 spec) (hexcited : \u2203 e \u2208 spec, 2 \u2264 e) (h\u0394_large : 1 < \u0394) : \u2203 (\u0394_fin : \u2115), FiniteSpectrumHasGap spec \u0394_fin := -- The ba",
+      "goal_state": "\u2200 {H_space : Type u_1} [inst : NormedAddCommGroup H_space] [inst_1 : InnerProductSpace \u2102 H_space]\n  [inst_2 : CompleteSpace H_space] (H_crystal : PhysProof.UnboundedOperator H_space) (hsa : H_crystal.IsSelfAdjoint)\n  (E : PhysProof.SpectralMeasure H_crystal hsa) (\u0394 : \u211d),\n  PhysProof.HasBandGap H_crystal hsa E \u0394 \u2192\n    \u2200 (spec : PhysProof.FiniteSpectrum),\n      PhysProof.FiniteSpectrumEmbedsInSpectrum spec H_crystal \u2192\n        0 \u2208 spec \u2192 (\u2203 e \u2208 spec, 2 \u2264 e) \u2192 1 < \u0394 \u2192 \u2203 \u0394_fin, PhysProof.FiniteSpectr"
+    },
+    {
+      "name": "inclSM_kernel_isZ6",
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 249,
+      "status": "open",
+      "verdict": "LIKELY_BUG",
+      "findings": [
+        {
+          "check": "true_conclusion",
+          "verdict": "LIKELY_BUG",
+          "reason": "Existential with True body \u2014 witness is trivial"
+        },
+        {
+          "check": "duplicate_statement",
+          "verdict": "SUSPICIOUS",
+          "reason": "Same type signature as: inclSM_PS_kernel_isZ3 in PhysProof/Physics/GUT/PatiSalam.lean, PhysProof/Physics/GUT/GeorgiGlashow.lean"
+        }
+      ],
+      "extracted_signature": "theorem inclSM_kernel_isZ6 : \u2203 (f : ZMod 6 \u2243* (inclSM.ker : Subgroup StandardModelGroup)), True := by",
+      "goal_state": "\u2203 f, True"
+    },
+    {
+      "name": "inclSM_quotient_injective",
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 263,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem inclSM_quotient_injective : Function.Injective (QuotientGroup.lift SMKernel inclSM (by sorry -- Need: SMKernel \u2264 inclSM.ker )) := by",
+      "goal_state": "Function.Injective \u21d1(QuotientGroup.lift PhysProof.SMKernel PhysProof.inclSM \u22ef)"
+    },
+    {
+      "name": "inclSM_PS_kernel_isZ3",
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 247,
+      "status": "open",
+      "verdict": "LIKELY_BUG",
+      "findings": [
+        {
+          "check": "true_conclusion",
+          "verdict": "LIKELY_BUG",
+          "reason": "Existential with True body \u2014 witness is trivial"
+        }
+      ],
+      "extracted_signature": "theorem inclSM_PS_kernel_isZ3 : \u2203 (f : ZMod 3 \u2243* (inclSM_PS.ker : Subgroup StandardModelGroup)), True := by",
+      "goal_state": "\u2203 f, True"
+    },
+    {
+      "name": "baez_huerta_commutative",
+      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
+      "line": 225,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem baez_huerta_commutative : inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS := by",
+      "goal_state": "PhysProof.inclSU5_Spin10.comp PhysProof.inclSM = PhysProof.inclPS_Spin10.comp PhysProof.inclSM_PS"
+    },
+    {
+      "name": "smKernel_order",
+      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "line": 194,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem smKernel_order : Nat.card SMKernel = 6 := by",
+      "goal_state": "Nat.card \u21a5PhysProof.SMKernel = 6"
+    },
+    {
+      "name": "inst_SMKernel.Normal_L216",
+      "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+      "line": 216,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "instance : SMKernel.Normal := by",
+      "goal_state": null
+    },
+    {
+      "name": "stabilizer_is_standard_model",
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 240,
+      "status": "open",
+      "verdict": "LIKELY_BUG",
+      "findings": [
+        {
+          "check": "true_conclusion",
+          "verdict": "LIKELY_BUG",
+          "reason": "Existential with True body \u2014 witness is trivial"
+        }
+      ],
+      "extracted_signature": "theorem stabilizer_is_standard_model (v : \u211d) (hv : v \u2260 0) : \u2203 (f : StandardModelGaugeGroup \u2243* (vevStabilizer v hv)), True := by",
+      "goal_state": "\u2200 (v : \u211d) (hv : v \u2260 0), \u2203 f, True"
+    },
+    {
+      "name": "wightman_to_haagKastler",
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 451,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem wightman_to_haagKastler {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type u} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) : \u2203 hk : HKTheory.{u, u}, \u2200 \u0394 : \u211d, qft.hasMassGap \u0394 \u2192 hk.hasMassGap \u0394 := by",
+      "goal_state": "\u2200 {FI : Type u_1} [inst : Fintype FI] [inst_1 : DecidableEq FI] {H : Type u} [inst_2 : NormedAddCommGroup H]\n  [inst_3 : InnerProductSpace \u2102 H] [inst_4 : CompleteSpace H] (qft : PhysProof.WightmanTheory FI H),\n  \u2203 hk, \u2200 (\u0394 : \u211d), qft.hasMassGap \u0394 \u2192 hk.hasMassGap \u0394"
+    },
+    {
+      "name": "OS_timeSemigroup",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1261,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable def OS_timeSemigroup (os : OSTheory) (\u03c4 : \u211d) : OS_HilbertSpace os \u2192 OS_HilbertSpace os := by",
+      "goal_state": "(os : PhysProof.OSTheory) \u2192 \u211d \u2192 PhysProof.OS_HilbertSpace os \u2192 PhysProof.OS_HilbertSpace os"
+    },
+    {
+      "name": "OS_timeSemigroup_c0",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1304,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem OS_timeSemigroup_c0 (os : OSTheory) : \u2203 (H_os : Type) (_ : NormedAddCommGroup H_os) (_ : InnerProductSpace \u2102 H_os) (_ : CompleteSpace H_os) (S : C0Semigroup H_os), S.IsContraction := by",
+      "goal_state": "\u2200 (os : PhysProof.OSTheory), \u2203 H_os x x_1, \u2203 (x_2 : CompleteSpace H_os), \u2203 S, S.IsContraction"
+    },
+    {
+      "name": "OS_reconstruction",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1367,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem OS_reconstruction (os : OSTheory) : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory Unit H_space), qft.isNontrivial := by",
+      "goal_state": "\u2200 (os : PhysProof.OSTheory), \u2203 H_space x x_1, \u2203 (x_2 : CompleteSpace H_space), \u2203 qft, qft.isNontrivial"
+    },
+    {
+      "name": "OS_massGap_implies_Wightman_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1407,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem OS_massGap_implies_Wightman_massGap (os : OSTheory) (\u0394 : \u211d) (h\u0394 : 0 < \u0394) (hos : os.hasMassGap \u0394) : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory Unit H_space), qft.hasMassGap \u0394 := by",
+      "goal_state": "\u2200 (os : PhysProof.OSTheory) (\u0394 : \u211d),\n  0 < \u0394 \u2192 os.hasMassGap \u0394 \u2192 \u2203 H_space x x_1, \u2203 (x_2 : CompleteSpace H_space), \u2203 qft, qft.hasMassGap \u0394"
+    },
+    {
+      "name": "Wightman_massGap_implies_OS_massGap",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1429,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem Wightman_massGap_implies_OS_massGap {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (\u0394 : \u211d) (h\u0394 : 0 < \u0394) (hqft : qft.hasMassGap \u0394) : \u2203 os : OSTheory, os.hasMassGap \u0394 := by",
+      "goal_state": "\u2200 {FI : Type u_1} [inst : Fintype FI] [inst_1 : DecidableEq FI] {H : Type u_2} [inst_2 : NormedAddCommGroup H]\n  [inst_3 : InnerProductSpace \u2102 H] [inst_4 : CompleteSpace H] (qft : PhysProof.WightmanTheory FI H) (\u0394 : \u211d),\n  0 < \u0394 \u2192 qft.hasMassGap \u0394 \u2192 \u2203 os, os.hasMassGap \u0394"
+    },
+    {
+      "name": "Wightman_to_OS",
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 1462,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem Wightman_to_OS {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) : \u2203 os : OSTheory, \u2200 (n : \u2115) (R : Matrix (Fin 4) (Fin 4) \u211d), R * R.transpose = 1 \u2192 \u2200 (a : EuclideanSpace4) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d), os.schwingerFn n (euclideanTransformTestFn n R a f) = os.schwingerFn n f := by",
+      "goal_state": "\u2200 {FI : Type u_1} [inst : Fintype FI] [inst_1 : DecidableEq FI] {H : Type u_2} [inst_2 : NormedAddCommGroup H]\n  [inst_3 : InnerProductSpace \u2102 H] [inst_4 : CompleteSpace H] (qft : PhysProof.WightmanTheory FI H),\n  \u2203 os,\n    \u2200 (n : \u2115) (R : Matrix (Fin 4) (Fin 4) \u211d),\n      R * R.transpose = 1 \u2192\n        \u2200 (a : PhysProof.EuclideanSpace4) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d),\n          os.schwingerFn n (PhysProof.euclideanTransformTestFn n R a f) = os.schwingerFn n f"
+    },
+    {
+      "name": "WightmanTheory",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 374,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "structure WightmanTheory (FieldIndex : Type*) [Fintype FieldIndex] [DecidableEq FieldIndex] (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where",
+      "goal_state": "(FieldIndex : Type u_1) \u2192\n  [Fintype FieldIndex] \u2192\n    [DecidableEq FieldIndex] \u2192\n      (H : Type u_2) \u2192 [inst : NormedAddCommGroup H] \u2192 [InnerProductSpace \u2102 H] \u2192 [CompleteSpace H] \u2192 Type (max u_1 u_2)"
+    },
+    {
+      "name": "schwingerDysonCondition",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 604,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "def schwingerDysonCondition {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d) : Prop := sorry",
+      "goal_state": "{FI : Type u_1} \u2192\n  [inst : Fintype FI] \u2192\n    [inst_1 : DecidableEq FI] \u2192\n      {H : Type u_2} \u2192\n        [inst_2 : NormedAddCommGroup H] \u2192\n          [inst_3 : InnerProductSpace \u2102 H] \u2192\n            [inst_4 : CompleteSpace H] \u2192\n              PhysProof.WightmanTheory FI H \u2192 ((PhysProof.MinkowskiSpace \u2192 \u211d) \u2192 PhysProof.MinkowskiSpace \u2192 \u211d) \u2192 Prop"
+    },
+    {
+      "name": "wightmanFunction",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 708,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable def wightmanFunction {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (n : \u2115) (_alpha : Fin n \u2192 FI) : (Fin n \u2192 MinkowskiSpace) \u2192 \u2102 := sorry -- SORRY STATUS: Distributional kernel of the Wightman n-point function -- DIFFICULTY: Hard \u2014 requires Schwartz nuclear theorem -- STRATEGY: The smeared version smearedWightmanFunction is fully defined. --   The pointwise kernel exists by the nucl",
+      "goal_state": "{FI : Type u_1} \u2192\n  [inst : Fintype FI] \u2192\n    [inst_1 : DecidableEq FI] \u2192\n      {H : Type u_2} \u2192\n        [inst_2 : NormedAddCommGroup H] \u2192\n          [inst_3 : InnerProductSpace \u2102 H] \u2192\n            [inst_4 : CompleteSpace H] \u2192\n              PhysProof.WightmanTheory FI H \u2192 (n : \u2115) \u2192 (Fin n \u2192 FI) \u2192 (Fin n \u2192 PhysProof.MinkowskiSpace) \u2192 \u2102"
+    },
+    {
+      "name": "yang_mills_continuum_limit",
+      "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
+      "line": 207,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem yang_mills_continuum_limit (G : Type*) [Group G] [TopologicalSpace G] [CompactSpace G] : \u2203 (\u0394 : \u211d), ContinuumMassGap \u0394 := by",
+      "goal_state": "\u2200 (G : Type u_1) [Group G] [inst : TopologicalSpace G] [CompactSpace G], \u2203 \u0394, PhysProof.Constructive.ContinuumMassGap \u0394"
+    },
+    {
+      "name": "uv_stability",
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 263,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem uv_stability (N : \u2115) (hN : 2 \u2264 N) : \u2203 (g\u2080 : \u211d), 0 < g\u2080 \u2227 \u2200 (g : \u211d), 0 < g \u2192 g < g\u2080 \u2192 \u2203 (rg_steps : \u2115 \u2192 RGStep 4), \u2200 k, (rg_steps k).coupling_out < (rg_steps k).coupling_in := by",
+      "goal_state": "\u2200 (N : \u2115),\n  2 \u2264 N \u2192\n    \u2203 g\u2080,\n      0 < g\u2080 \u2227 \u2200 (g : \u211d), 0 < g \u2192 g < g\u2080 \u2192 \u2203 rg_steps, \u2200 (k : \u2115), (rg_steps k).coupling_out < (rg_steps k).coupling_in"
+    },
+    {
+      "name": "thermodynamic_limit_full",
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 203,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable def thermodynamic_limit_full (d : \u2115) (hd : 2 \u2264 d) (\u0394\u2080 : \u211d) (h\u0394\u2080 : 0 < \u0394\u2080) (family : FiniteVolumeSchwingerFamily d) /- Exponential decay of connected correlations, uniform in volume -/ (hdecay : \u2203 (m C : \u211d), 0 < m \u2227 0 < C \u2227 \u2200 (L : \u2115) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d), 0 < L \u2192 |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| \u2264 C * Real.exp (-m * \u2191L)) /- Each finite volume has mass gap \u2265 \u0394\u2080 -/ (huniform : \u2200 (L : \u2115), 0 < L \u2192 \u2203 (os_L : OSTheory), os",
+      "goal_state": "(d : \u2115) \u2192\n  2 \u2264 d \u2192\n    (\u0394\u2080 : \u211d) \u2192\n      0 < \u0394\u2080 \u2192\n        (family : PhysProof.Constructive.FiniteVolumeSchwingerFamily d) \u2192\n          (\u2203 m C,\n              0 < m \u2227\n                0 < C \u2227\n                  \u2200 (L n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d),\n                    0 < L \u2192\n                      |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| \u2264\n                        C * Real.exp (-m * \u2191L)) \u2192\n            (\u2200 (L : \u2115),\n                0 < L \u2192\n                  "
+    },
+    {
+      "name": "transferMatrix_positive",
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 303,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem transferMatrix_positive (L : \u2115) (\u03b2 : \u211d) (h\u03b2 : 0 < \u03b2) (\u03bc : MeasureTheory.Measure G) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) : \u2203 (A : SpatialLatticeHilbert d L G \u2192 SpatialLatticeHilbert d L G), \u2200 (\u03c8 : SpatialLatticeHilbert d L G), transferMatrix G d L \u03b2 \u03bc temporalAction \u03c8 = A (A \u03c8) := by",
+      "goal_state": "\u2200 (d : \u2115) (G : Type u_1) [inst : Group G] [inst_1 : TopologicalSpace G] [inst_2 : CompactSpace G] [IsTopologicalGroup G]\n  [inst_4 : MeasurableSpace G] (L : \u2115) (\u03b2 : \u211d),\n  0 < \u03b2 \u2192\n    \u2200 (\u03bc : MeasureTheory.Measure G)\n      (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d),\n      \u2203 A,\n        \u2200 (\u03c8 : PhysProof.Constructive.SpatialLatticeHilbert d L G),\n          PhysProof.Constructive.transferMatrix G d L \u03b2 \u03bc temporalAction \u03c8 = A (A \u03c8)"
+    },
+    {
+      "name": "wick_rotation_wightman_to_schwinger",
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 148,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem wick_rotation_wightman_to_schwinger {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (wightman : WightmanTheory FieldIndex H) (hgap : \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 wightman.hasMassGap \u0394) : \u2203 (os : OSTheory), \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 os.hasMassGap \u0394 := by",
+      "goal_state": "\u2200 {FieldIndex : Type u_1} [inst : DecidableEq FieldIndex] [inst_1 : Fintype FieldIndex] {H : Type u_2}\n  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace \u2102 H] [inst_4 : CompleteSpace H]\n  (wightman : PhysProof.WightmanTheory FieldIndex H),\n  (\u2203 \u0394, 0 < \u0394 \u2227 wightman.hasMassGap \u0394) \u2192 \u2203 os \u0394, 0 < \u0394 \u2227 os.hasMassGap \u0394"
+    },
+    {
+      "name": "massGap_equivalence",
+      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
+      "line": 252,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem massGap_equivalence {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (wightman : WightmanTheory FieldIndex H) (os : OSTheory) (\u0394 : \u211d) (h\u0394 : 0 < \u0394) : (wightman.hasMassGap \u0394 \u2192 os.hasMassGap \u0394) \u2227 (os.hasMassGap \u0394 \u2192 wightman.hasMassGap \u0394) := by",
+      "goal_state": "\u2200 {FieldIndex : Type u_1} [inst : DecidableEq FieldIndex] [inst_1 : Fintype FieldIndex] {H : Type u_2}\n  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace \u2102 H] [inst_4 : CompleteSpace H]\n  (wightman : PhysProof.WightmanTheory FieldIndex H) (os : PhysProof.OSTheory) (\u0394 : \u211d),\n  0 < \u0394 \u2192 (wightman.hasMassGap \u0394 \u2192 os.hasMassGap \u0394) \u2227 (os.hasMassGap \u0394 \u2192 wightman.hasMassGap \u0394)"
+    },
+    {
+      "name": "bosonSymInner",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 539,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "bosonSectorCore",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 632,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "BosonNParticleSpace.instInnerProductSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 696,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable instance BosonNParticleSpace.instInnerProductSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) : InnerProductSpace \u2102 (BosonNParticleSpace h n) := by",
+      "goal_state": "(h : Type u) \u2192\n  [inst : NormedAddCommGroup h] \u2192\n    [inst_1 : InnerProductSpace \u2102 h] \u2192 (n : \u2115) \u2192 InnerProductSpace \u2102 (PhysProof.BosonNParticleSpace h n)"
+    },
+    {
+      "name": "BosonNParticleSpace.instCompleteSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 753,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable instance BosonNParticleSpace.instCompleteSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] [CompleteSpace h] (n : \u2115) : CompleteSpace (BosonNParticleSpace h n) := sorry",
+      "goal_state": "\u2200 (h : Type u) [inst : NormedAddCommGroup h] [inst_1 : InnerProductSpace \u2102 h] [CompleteSpace h] (n : \u2115),\n  CompleteSpace (PhysProof.BosonNParticleSpace h n)"
+    },
+    {
+      "name": "FermionNParticleSpace.instNormedAddCommGroup",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 788,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable instance FermionNParticleSpace.instNormedAddCommGroup (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) : NormedAddCommGroup (FermionNParticleSpace h n) := -- Use InnerProductSpace.Core.toNormedAddCommGroup so that the underlying AddCommGroup -- and Module are definitionally equal to the Submodule's concrete algebraic instances. -- This resolves the instance diamond that previously blocked fermionicCreationComponent -- map_add' and map_smul'. The inner product is ",
+      "goal_state": "(h : Type u) \u2192\n  [inst : NormedAddCommGroup h] \u2192\n    [inst_1 : InnerProductSpace \u2102 h] \u2192 (n : \u2115) \u2192 NormedAddCommGroup (PhysProof.FermionNParticleSpace h n)"
+    },
+    {
+      "name": "FermionNParticleSpace.instInnerProductSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 847,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable instance FermionNParticleSpace.instInnerProductSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] (n : \u2115) : InnerProductSpace \u2102 (FermionNParticleSpace h n) := by",
+      "goal_state": "(h : Type u) \u2192\n  [inst : NormedAddCommGroup h] \u2192\n    [inst_1 : InnerProductSpace \u2102 h] \u2192 (n : \u2115) \u2192 InnerProductSpace \u2102 (PhysProof.FermionNParticleSpace h n)"
+    },
+    {
+      "name": "FermionNParticleSpace.instCompleteSpace",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 897,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable instance FermionNParticleSpace.instCompleteSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace \u2102 h] [CompleteSpace h] (n : \u2115) : CompleteSpace (FermionNParticleSpace h n) := sorry",
+      "goal_state": "\u2200 (h : Type u) [inst : NormedAddCommGroup h] [inst_1 : InnerProductSpace \u2102 h] [CompleteSpace h] (n : \u2115),\n  CompleteSpace (PhysProof.FermionNParticleSpace h n)"
+    },
+    {
+      "name": "annihilationComponent_adjoint",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1323,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem annihilationComponent_adjoint (f : h) (n : \u2115) (\u03c8 : BosonNParticleSpace h n) (\u03c6 : BosonNParticleSpace h (n + 1)) : @inner \u2102 _ (BosonNParticleSpace.instInnerProductSpace h (n + 1)).toInner (creationComponent h f n \u03c8) \u03c6 = @inner \u2102 _ (BosonNParticleSpace.instInnerProductSpace h n).toInner \u03c8 (annihilationComponent h f n \u03c6) := by",
+      "goal_state": null
+    },
+    {
+      "name": "creation_adjoint",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1560,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem creation_adjoint (f : h) (\u03a6 \u03a8 : BoseFockSpace h) : @inner \u2102 _ (instInnerProductSpace h).toInner (creation h f \u03a6) \u03a8 = @inner \u2102 _ (instInnerProductSpace h).toInner \u03a6 (annihilation h f \u03a8) := by",
+      "goal_state": null
+    },
+    {
+      "name": "ccr",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 1733,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem ccr (f g : h) (\u03a8 : BoseFockSpace h) : annihilation h f (creation h g \u03a8) - creation h g (annihilation h f \u03a8) = (inner (\ud835\udd5c := \u2102) f g : \u2102) \u2022 \u03a8 := by",
+      "goal_state": null
+    },
+    {
+      "name": "car",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 2295,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem car (f g : h) (\u03a8 : FermiFockSpace h) : annihilation h f (creation h g \u03a8) + creation h g (annihilation h f \u03a8) = (inner (\ud835\udd5c := \u2102) f g : \u2102) \u2022 \u03a8 := by",
+      "goal_state": null
+    },
+    {
+      "name": "freeScalarField",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 676,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable def freeScalarField (m : \u211d) (hm : 0 < m) : WightmanTheory Unit (ScalarFockSpace m hm) where",
+      "goal_state": "(m : \u211d) \u2192 (hm : 0 < m) \u2192 PhysProof.WightmanTheory Unit (PhysProof.ScalarFockSpace m hm)"
+    },
+    {
+      "name": "freeScalarField_massGap",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 987,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem freeScalarField_massGap (m : \u211d) (hm : 0 < m) : (freeScalarField m hm).hasMassGap m := by",
+      "goal_state": "\u2200 (m : \u211d) (hm : 0 < m), (PhysProof.freeScalarField m hm).hasMassGap m"
+    },
+    {
+      "name": "timeOrderedProduct",
+      "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
+      "line": 178,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable def timeOrderedProduct (n : \u2115) : (EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d) \u2192 \u211d := sorry -- SORRY STATUS: Inductive construction of T-products -- DIFFICULTY: Very hard -- STRATEGY: Bogoliubov's inductive definition using causal factorization: --   T(x_1,...,x_n) = T(x_i in I) * T(x_j in J) when I causally precedes J. --   Renormalization = extending to coincident points via distribution extension. -- REFERENCE: Scharf, Finite Quantum Electrodynamics, Ch. 3; --   Epstein & Glaser, Ann. In",
+      "goal_state": "(n : \u2115) \u2192 (EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d) \u2192 \u211d"
+    },
+    {
+      "name": "hermiteFunction_pointwise_bound",
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 1835,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "csInnerSeries_deriv_summable_bound",
+      "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+      "line": 1950,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": null,
+      "goal_state": null
+    },
+    {
+      "name": "jacobson_einstein_from_thermodynamics",
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 127,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem jacobson_einstein_from_thermodynamics (axioms : JacobsonAxioms) (_h_clausius : axioms.clausius) (_h_bekenstein : axioms.bekenstein_entropy_area) (_h_unruh : axioms.unruh_temperature) (_h_raychaudhuri : axioms.raychaudhuri) : \u2203 (G_tensor : EinsteinTensor) (T_tensor : StressEnergyTensor) (\u039b G_newton : \u211d), \u2200 \u03bc \u03bd, G_tensor.G \u03bc \u03bd + \u039b * 1 = 8 * Real.pi * G_newton * T_tensor.T \u03bc \u03bd := by",
+      "goal_state": "\u2200 (axioms : PhysProof.Jacobson.JacobsonAxioms),\n  axioms.clausius \u2192\n    axioms.bekenstein_entropy_area \u2192\n      axioms.unruh_temperature \u2192\n        axioms.raychaudhuri \u2192\n          \u2203 G_tensor T_tensor \u039b G_newton,\n            \u2200 (\u03bc \u03bd : Fin 4 \u2192 \u211d), G_tensor.G \u03bc \u03bd + \u039b * 1 = 8 * Real.pi * G_newton * T_tensor.T \u03bc \u03bd"
+    },
+    {
+      "name": "hydrogen_hamiltonian_selfadjoint",
+      "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "line": 315,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem hydrogen_hamiltonian_selfadjoint (e_sq : \u211d) (he : 0 < e_sq) : \u2203 (H_hilb : Type) (_ : NormedAddCommGroup H_hilb) (_ : InnerProductSpace \u2102 H_hilb) (_ : CompleteSpace H_hilb) (T : UnboundedOperator H_hilb), T.IsSelfAdjoint := by",
+      "goal_state": "\u2200 (e_sq : \u211d), 0 < e_sq \u2192 \u2203 H_hilb x x_1, \u2203 (x_2 : CompleteSpace H_hilb), \u2203 T, T.IsSelfAdjoint"
+    },
+    {
+      "name": "kernel_simulable_by_bf",
+      "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+      "line": 315,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem kernel_simulable_by_bf (decision : KernelDecision) (computation : KernelComputation) : \u2203 (prog : List BFInstruction) (inp : List UInt8) (fuel : \u2115), bfRunOnInput prog inp fuel = some [if decision = .accept then 1 else 0] := by",
+      "goal_state": "\u2200 (decision : PhysProof.KernelDecision) (computation : PhysProof.KernelComputation),\n  \u2203 prog inp fuel,\n    PhysProof.bfRunOnInput prog inp fuel = some [if decision = PhysProof.KernelDecision.accept then 1 else 0]"
+    },
+    {
+      "name": "instCompactSimpleSU3",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 83,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "instance instCompactSimpleSU3 : CompactSimpleLieGroup (Matrix.specialUnitaryGroup (Fin 3) \u2102) where",
+      "goal_state": "PhysProof.CompactSimpleLieGroup \u21a5(Matrix.specialUnitaryGroup (Fin 3) \u2102)"
+    },
+    {
+      "name": "instCompactSimpleSU5",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 93,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "instance instCompactSimpleSU5 : CompactSimpleLieGroup (Matrix.specialUnitaryGroup (Fin 5) \u2102) where",
+      "goal_state": "PhysProof.CompactSimpleLieGroup \u21a5(Matrix.specialUnitaryGroup (Fin 5) \u2102)"
+    },
+    {
+      "name": "grand_unified_proof_su5",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 137,
+      "status": "open",
+      "verdict": "LIKELY_BUG",
+      "findings": [
+        {
+          "check": "true_conclusion",
+          "verdict": "LIKELY_BUG",
+          "reason": "Existential with True body \u2014 witness is trivial"
+        }
+      ],
+      "extracted_signature": "theorem grand_unified_proof_su5 : /- 1. Embedding -/ (\u2203 (\u03b9 : StandardModelGroup \u2192* SU5), Function.Injective (QuotientGroup.lift SMKernel \u03b9 (by sorry))) \u2227 /- 2. Anomaly cancellation -/ (anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0) \u2227 /- 3. Mass gap (THE Millennium Prize Problem) -/ (\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent SU5) H_space), qft.isNontrivial \u2227 \u2203",
+      "goal_state": "(\u2203 \u03b9, Function.Injective \u21d1(QuotientGroup.lift PhysProof.SMKernel \u03b9 \u22ef)) \u2227\n  PhysProof.anomaly_antifundamental.value + (PhysProof.anomaly_antisymmetric 5).value = 0 \u2227\n    (\u2203 H_space x x_1, \u2203 (x_2 : CompleteSpace H_space), \u2203 qft, qft.isNontrivial \u2227 \u2203 \u0394, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2227\n      (\u2203 v, \u2203 (hv : v \u2260 0), \u2203 f, True) \u2227 5 ^ 2 - 1 = 24"
+    },
+    {
+      "name": "grand_unified_proof_spin10",
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 197,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem grand_unified_proof_spin10 : /- 1. Baez-Huerta commutative diagram -/ (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) \u2227 /- 2. Spinor dimension -/ (2 ^ (10 / 2 - 1) = 16) \u2227 /- 3. Anomaly cancellation (automatic for Spin(10) spinor) -/ (\u2203 (A_16 : \u2124), A_16 = 0) \u2227 /- 4. Mass gap (Millennium Prize Problem for Spin(10)) -/ (\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent S",
+      "goal_state": "PhysProof.inclSU5_Spin10.comp PhysProof.inclSM = PhysProof.inclPS_Spin10.comp PhysProof.inclSM_PS \u2227\n  2 ^ (10 / 2 - 1) = 16 \u2227\n    (\u2203 A_16, A_16 = 0) \u2227\n      (\u2203 H_space x x_1, \u2203 (x_2 : CompleteSpace H_space), \u2203 qft, qft.isNontrivial \u2227 \u2203 \u0394, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2227\n        10 + 5 + 1 = 16"
+    },
+    {
+      "name": "bit_implies_it",
+      "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "line": 251,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem bit_implies_it (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (hgap : \u2200 (spec : FiniteSpectrum), FiniteSpectrumEmbedsInSpectrum spec T \u2192 \u2203 \u0394, FiniteSpectrumHasGap spec \u0394) : \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 HasMassGap T hsa E \u0394 := by",
+      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  (T : PhysProof.UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : PhysProof.SpectralMeasure T hsa),\n  (\u2200 (spec : PhysProof.FiniteSpectrum),\n      PhysProof.FiniteSpectrumEmbedsInSpectrum spec T \u2192 \u2203 \u0394, PhysProof.FiniteSpectrumHasGap spec \u0394) \u2192\n    \u2203 \u0394, 0 < \u0394 \u2227 PhysProof.HasMassGap T hsa E \u0394"
+    },
+    {
+      "name": "operatorLogTransferMatrix",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 383,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable def operatorLogTransferMatrix {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) : TimesliceHilbert G N \u2192 TimesliceHilbert G N := sorry -- SORRY STATUS: Operator logarithm of the transfer matrix -- DIFFICULTY: Hard -- STRATEGY: Use functional calculus for bounded positive operators. --   The transfer matrix T is positive and bounded (compact, even), --   so log T is defined via the spectral decomposition: -- ",
+      "goal_state": "{G : Type u_1} \u2192\n  [inst : TopologicalSpace G] \u2192\n    [inst_1 : Group G] \u2192\n      [inst_2 : IsTopologicalGroup G] \u2192\n        [inst_3 : CompactSpace G] \u2192\n          [PhysProof.CompactSimpleLieGroup G] \u2192\n            {N : \u2115} \u2192 \u211d \u2192 PhysProof.TimesliceHilbert G N \u2192 PhysProof.TimesliceHilbert G N"
+    },
+    {
+      "name": "transferMatrix_largestEigenvalue",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 451,
+      "status": "open",
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "missing_hypothesis",
+          "verdict": "SUSPICIOUS",
+          "reason": "Spectral statement without IsSelfAdjoint/Hermitian hypothesis"
+        }
+      ],
+      "extracted_signature": "noncomputable def transferMatrix_largestEigenvalue {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) : \u211d := sorry -- SORRY STATUS: Largest eigenvalue of transfer matrix -- DIFFICULTY: Medium-Hard -- STRATEGY: For a compact self-adjoint operator T on a Hilbert space, --   the largest eigenvalue equals the operator norm: \u03bb\u2080 = \u2016T\u2016. --   Requires: TimesliceHilbert as a Hilbert space with T as a bounded --   self-adjoint opera",
+      "goal_state": "{G : Type u_1} \u2192\n  [inst : TopologicalSpace G] \u2192\n    [inst_1 : Group G] \u2192\n      [IsTopologicalGroup G] \u2192 [CompactSpace G] \u2192 [PhysProof.CompactSimpleLieGroup G] \u2192 {N : \u2115} \u2192 \u211d \u2192 \u211d"
+    },
+    {
+      "name": "transferMatrix_secondEigenvalue",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 477,
+      "status": "open",
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "missing_hypothesis",
+          "verdict": "SUSPICIOUS",
+          "reason": "Spectral statement without IsSelfAdjoint/Hermitian hypothesis"
+        }
+      ],
+      "extracted_signature": "noncomputable def transferMatrix_secondEigenvalue {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) : \u211d := sorry -- SORRY STATUS: Second-largest eigenvalue of transfer matrix -- DIFFICULTY: Medium-Hard -- STRATEGY: Use the min-max characterization (Courant-Fischer): --   \u03bb\u2081 = sup_{\u03c8 \u22a5 e\u2080} \u27e8\u03c8, T\u03c8\u27e9/\u27e8\u03c8,\u03c8\u27e9 --   where e\u2080 is the ground-state eigenvector of T.",
+      "goal_state": "{G : Type u_1} \u2192\n  [inst : TopologicalSpace G] \u2192\n    [inst_1 : Group G] \u2192\n      [IsTopologicalGroup G] \u2192 [CompactSpace G] \u2192 [PhysProof.CompactSimpleLieGroup G] \u2192 {N : \u2115} \u2192 \u211d \u2192 \u211d"
+    },
+    {
+      "name": "lattice_massGap_pos",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 568,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem lattice_massGap_pos {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [CompactSimpleLieGroup G] (_N : \u2115) (_hN : 0 < _N) (_\u03b2 _a : \u211d) (_h\u03b2 : 0 < _\u03b2) (_ha : 0 < _a) : 0 < latticeMassGap (G := G) (N := _N) _\u03b2 _a := by",
+      "goal_state": "\u2200 {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : IsTopologicalGroup G]\n  [inst_3 : CompactSpace G] [inst_4 : PhysProof.CompactSimpleLieGroup G] (_N : \u2115),\n  0 < _N \u2192 \u2200 (_\u03b2 _a : \u211d), 0 < _\u03b2 \u2192 0 < _a \u2192 0 < PhysProof.latticeMassGap _\u03b2 _a"
+    },
+    {
+      "name": "lattice_massGap_uniform",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 607,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem lattice_massGap_uniform {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [CompactSimpleLieGroup G] (_N : \u2115) (_\u03b2 : \u211d) : \u2203 \u0394\u2080 : \u211d, 0 < \u0394\u2080 \u2227 \u2200 a : \u211d, 0 < a \u2192 latticeMassGap (G := G) (N := _N) _\u03b2 a \u2265 \u0394\u2080 := by",
+      "goal_state": "\u2200 {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : IsTopologicalGroup G]\n  [inst_3 : CompactSpace G] [inst_4 : PhysProof.CompactSimpleLieGroup G] (_N : \u2115) (_\u03b2 : \u211d),\n  \u2203 \u0394\u2080, 0 < \u0394\u2080 \u2227 \u2200 (a : \u211d), 0 < a \u2192 PhysProof.latticeMassGap _\u03b2 a \u2265 \u0394\u2080"
+    },
+    {
+      "name": "lattice_to_wightman",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 658,
+      "status": "open",
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "duplicate_statement",
+          "verdict": "SUSPICIOUS",
+          "reason": "Same type signature as: ym_wightman_from_os in PhysProof/Targets/MassGapFromOS.lean, PhysProof/Targets/MassGapFromLattice.lean"
+        }
+      ],
+      "extracted_signature": "theorem lattice_to_wightman {G : Type*} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394 := by",
+      "goal_state": "\u2200 {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : PhysProof.CompactSimpleLieGroup G],\n  \u2203 H_space x x_1, \u2203 (x_2 : CompleteSpace H_space), \u2203 qft, qft.isNontrivial \u2227 \u2203 \u0394, 0 < \u0394 \u2227 qft.hasMassGap \u0394"
+    },
+    {
+      "name": "YMEuclideanMeasure",
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 146,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "noncomputable def YMEuclideanMeasure (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : MeasureTheory.Measure (YMConfigSpace G) := sorry -- SORRY STATUS: Existence of the YM measure is essentially the problem itself -- DIFFICULTY: Millennium-adjacent -- STRATEGY: --   1. UV cutoff: use lattice regularisation (a > 0) --   2. IR cutoff: restrict to a finite box --   3. Take limits while controlling the mass gap -- REFERENCE: [Glimm & Jaffe, Quantum Physics, Ch. 19](https://en.w",
+      "goal_state": "(G : Type u_1) \u2192\n  [inst : TopologicalSpace G] \u2192\n    [inst_1 : Group G] \u2192\n      [inst_2 : PhysProof.CompactSimpleLieGroup G] \u2192 MeasureTheory.Measure (PhysProof.YMConfigSpace G)"
+    },
+    {
+      "name": "ym_exponential_decay",
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 314,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem ym_exponential_decay {G : Type*} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (\u0394 C : \u211d), 0 < \u0394 \u2227 0 < C \u2227 \u2200 (x y : EuclideanSpace4), |ymSchwingerFunction (G := G) 2 (sorry)| \u2264 C * Real.exp (-\u0394 * |x 0 - y 0|) := by",
+      "goal_state": "\u2200 {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : PhysProof.CompactSimpleLieGroup G],\n  \u2203 \u0394 C,\n    0 < \u0394 \u2227\n      0 < C \u2227\n        \u2200 (x y : PhysProof.EuclideanSpace4),\n          |PhysProof.ymSchwingerFunction 2 sorry| \u2264 C * Real.exp (-\u0394 * |x.ofLp 0 - y.ofLp 0|)"
+    },
+    {
+      "name": "ym_wightman_from_os",
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 400,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem ym_wightman_from_os {G : Type*} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394 := by",
+      "goal_state": "\u2200 {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : PhysProof.CompactSimpleLieGroup G],\n  \u2203 H_space x x_1, \u2203 (x_2 : CompleteSpace H_space), \u2203 qft, qft.isNontrivial \u2227 \u2203 \u0394, 0 < \u0394 \u2227 qft.hasMassGap \u0394"
+    },
+    {
+      "name": "universal_approximation_scalar",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 329,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem universal_approximation_scalar {a b : \u211d} (hab : a < b) (f : \u211d \u2192 \u211d) (hf : ContinuousOn f (Set.Icc a b)) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) : \u2203 (m : \u2115) (W\u2081 : Matrix (Fin m) (Fin 1) \u211d) (b\u2081 : Fin m \u2192 \u211d) (W\u2082 : Matrix (Fin 1) (Fin m) \u211d) (b\u2082 : Fin 1 \u2192 \u211d), \u2200 x \u2208 Set.Icc a b, |reluMLP W\u2081 b\u2081 W\u2082 b\u2082 (fun _ => x) 0 - f x| \u2264 \u03b5 := by",
+      "goal_state": "\u2200 {a b : \u211d},\n  a < b \u2192\n    \u2200 (f : \u211d \u2192 \u211d),\n      ContinuousOn f (Set.Icc a b) \u2192\n        \u2200 (\u03b5 : \u211d),\n          0 < \u03b5 \u2192 \u2203 m W\u2081 b\u2081 W\u2082 b\u2082, \u2200 x \u2208 Set.Icc a b, |PhysProof.reluMLP W\u2081 b\u2081 W\u2082 b\u2082 (fun x_1 => x) 0 - f x| \u2264 \u03b5"
+    },
+    {
+      "name": "spectralGapMatrix_continuous",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 474,
+      "status": "open",
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "missing_hypothesis",
+          "verdict": "SUSPICIOUS",
+          "reason": "Spectral statement without IsSelfAdjoint/Hermitian hypothesis"
+        }
+      ],
+      "extracted_signature": "theorem spectralGapMatrix_continuous (n : \u2115) : Continuous (fun (p : { H : Matrix (Fin n) (Fin n) \u211d // H.IsHermitian }) => spectralGapMatrix p.1 p.2) := by",
+      "goal_state": "\u2200 (n : \u2115), Continuous fun p => PhysProof.spectralGapMatrix \u2191p \u22ef"
+    },
+    {
+      "name": "neural_extends_bf_gap_detection",
+      "file": "PhysProof/Targets/NeuralVerification.lean",
+      "line": 533,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem neural_extends_bf_gap_detection (n : \u2115) (hn : 2 \u2264 n) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) (R : \u211d) (hR : 0 < R) : -- For Hermitian matrices with entries bounded by R: \u2203 (m : \u2115) -- number of hidden units (W\u2081 : Matrix (Fin m) (Fin (n * n)) \u211d) (b\u2081 : Fin m \u2192 \u211d) (W\u2082 : Matrix (Fin 1) (Fin m) \u211d) (b\u2082 : Fin 1 \u2192 \u211d), -- The ReLU MLP approximates the spectral gap to within \u03b5 \u2200 (H : Matrix (Fin n) (Fin n) \u211d) (hH : H.IsHermitian), (\u2200 i j, |H i j| \u2264 R) \u2192 |reluMLP W\u2081 b\u2081 W\u2082 b\u2082 (flattenMatrix H) 0 - spectralGapMatrix H hH",
+      "goal_state": "\u2200 (n : \u2115),\n  2 \u2264 n \u2192\n    \u2200 (\u03b5 : \u211d),\n      0 < \u03b5 \u2192\n        \u2200 (R : \u211d),\n          0 < R \u2192\n            \u2203 m W\u2081 b\u2081 W\u2082 b\u2082,\n              \u2200 (H : Matrix (Fin n) (Fin n) \u211d) (hH : H.IsHermitian),\n                (\u2200 (i j : Fin n), |H i j| \u2264 R) \u2192\n                  |PhysProof.reluMLP W\u2081 b\u2081 W\u2082 b\u2082 (PhysProof.flattenMatrix H) 0 - PhysProof.spectralGapMatrix H hH| \u2264 \u03b5"
+    },
+    {
+      "name": "spectral_gap_undecidable",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 471,
+      "status": "open",
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "missing_hypothesis",
+          "verdict": "SUSPICIOUS",
+          "reason": "Spectral statement without IsSelfAdjoint/Hermitian hypothesis"
+        }
+      ],
+      "extracted_signature": "theorem spectral_gap_undecidable : \u00ac ComputablePred (fun desc : LatticeHamiltonianDesc => desc.hasSpectralGap) := sorry -- SORRY STATUS: Spectral gap undecidability -- DIFFICULTY: Millennium-adjacent (the paper is 146 pages) -- STRATEGY: Reduce from the halting problem using ComputablePred.of_eq --   and the Cubitt-Perez-Garcia-Wolf encoding. --   1. Construct a computable function encode : Code \u2192 LatticeHamiltonianDesc --   2. Show: (eval c n).Dom \u2194 \u00ac(encode c).hasSpectralGap (or the other pola",
+      "goal_state": "\u00acComputablePred fun desc => desc.hasSpectralGap"
+    },
+    {
+      "name": "spectral_gap_halting_reduction",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 497,
+      "status": "open",
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "missing_hypothesis",
+          "verdict": "SUSPICIOUS",
+          "reason": "Spectral statement without IsSelfAdjoint/Hermitian hypothesis"
+        }
+      ],
+      "extracted_signature": "theorem spectral_gap_halting_reduction : \u2203 (encode : Nat.Partrec.Code \u2192 LatticeHamiltonianDesc), Computable encode \u2227 \u2200 (c : Nat.Partrec.Code), (Nat.Partrec.Code.eval c 0).Dom \u2194 \u00ac (encode c).hasSpectralGap := sorry -- SORRY STATUS: Cubitt-Perez-Garcia-Wolf reduction -- DIFFICULTY: Millennium-adjacent (146-page paper) -- STRATEGY: Construct the encoding function following the paper: --   1. Encode the program as a set of Wang tile rules --   2. Build local Hamiltonian terms from the tiling --   3.",
+      "goal_state": "\u2203 encode, Computable encode \u2227 \u2200 (c : Nat.Partrec.Code), (c.eval 0).Dom \u2194 \u00ac(encode c).hasSpectralGap"
+    },
+    {
+      "name": "finite_lattice_gap_decidable",
+      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+      "line": 560,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem finite_lattice_gap_decidable (L : \u2115) (_hL : 0 < L) : ComputablePred (fun desc : LatticeHamiltonianDesc => desc.finiteVolumeHasGap L) := by",
+      "goal_state": "\u2200 (L : \u2115), 0 < L \u2192 ComputablePred fun desc => desc.finiteVolumeHasGap L"
+    },
+    {
+      "name": "yang_mills_existence_and_mass_gap",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 199,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem yang_mills_existence_and_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), /- Axioms W0-W7 are encoded in the WightmanTheory structure -/ /- Non-triviality: -/ qft.isNontrivial \u2227 /- Mass gap: there exists Delta > 0 such that H has no spectrum in (0,Delta): -/ (\u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassG",
+      "goal_state": "\u2200 (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : PhysProof.CompactSimpleLieGroup G],\n  \u2203 H_space x x_1,\n    \u2203 (x_2 : CompleteSpace H_space),\n      \u2203 qft,\n        qft.isNontrivial \u2227 (\u2203 \u0394, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2227 qft.hasClassicalLimit (fun x => sorry) fun x x_3 => sorry"
+    },
+    {
+      "name": "yang_mills_lattice_mass_gap",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 263,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem yang_mills_lattice_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (L : \u2115) (hL : 0 < L) : \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 \u2200 (\u03b2 : \u211d) (_ : 0 < \u03b2), \u2203 (gap : \u211d), gap \u2265 \u0394 := by",
+      "goal_state": "\u2200 (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G] [PhysProof.CompactSimpleLieGroup G] (L : \u2115),\n  0 < L \u2192 \u2203 \u0394, 0 < \u0394 \u2227 \u2200 (\u03b2 : \u211d), 0 < \u03b2 \u2192 \u2203 gap, gap \u2265 \u0394"
+    },
+    {
+      "name": "yang_mills_3d_mass_gap",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 283,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem yang_mills_3d_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394 := by",
+      "goal_state": "\u2200 (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : PhysProof.CompactSimpleLieGroup G],\n  \u2203 H_space x x_1, \u2203 (x_2 : CompleteSpace H_space), \u2203 qft, qft.isNontrivial \u2227 \u2203 \u0394, 0 < \u0394 \u2227 qft.hasMassGap \u0394"
+    },
+    {
+      "name": "yang_mills_it_from_bit",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 328,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem yang_mills_it_from_bit (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (H_space : Type*) [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_space) (Ham : UnboundedOperator H_space) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u0394 : \u211d) (hgap : HasMassGap Ham hsa E \u0394) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec Ham) (h0 : (0 : Nat) \u2208 spec) (hexcited : \u2203",
+      "goal_state": "\u2200 (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : PhysProof.CompactSimpleLieGroup G]\n  (H_space : Type u_2) [inst_3 : NormedAddCommGroup H_space] [inst_4 : InnerProductSpace \u2102 H_space]\n  [inst_5 : CompleteSpace H_space] (qft : PhysProof.WightmanTheory (PhysProof.yangMillsFieldContent G) H_space)\n  (Ham : PhysProof.UnboundedOperator H_space) (hsa : Ham.IsSelfAdjoint) (E : PhysProof.SpectralMeasure Ham hsa) (\u0394 : \u211d),\n  PhysProof.HasMassGap Ham hsa E \u0394 \u2192\n    \u2200 (spec : PhysPro"
+    },
+    {
+      "name": "su5_minimal_falsified",
+      "file": "PhysProof/Validation/GUTTest.lean",
+      "line": 73,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem su5_minimal_falsified : \u00ac ((10 : \u211d)^31 \u2265 (proton_lifetime_limit.value : \u211d) - proton_lifetime_limit.uncertainty) := by",
+      "goal_state": "\u00ac10 ^ 31 \u2265 \u2191PhysProof.proton_lifetime_limit.value - \u2191PhysProof.proton_lifetime_limit.uncertainty"
+    },
+    {
+      "name": "proton_mass_supports_gap",
+      "file": "PhysProof/Validation/QCDTest.lean",
+      "line": 84,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem proton_mass_supports_gap : TestablePrediction.isConsistent (alpha := MassGapScaleTest) := by",
+      "goal_state": "PhysProof.TestablePrediction.isConsistent"
+    }
+  ],
+  "duplicates": {
+    "inclSM_kernel_isZ6": {
+      "names": [
+        "inclSM_kernel_isZ6",
+        "inclSM_PS_kernel_isZ3"
+      ],
+      "files": [
+        "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+        "PhysProof/Physics/GUT/PatiSalam.lean"
+      ],
+      "signature": "\u2203 f, True"
+    },
+    "lattice_to_wightman": {
+      "names": [
+        "lattice_to_wightman",
+        "ym_wightman_from_os"
+      ],
+      "files": [
+        "PhysProof/Targets/MassGapFromLattice.lean",
+        "PhysProof/Targets/MassGapFromOS.lean"
+      ],
+      "signature": "\u2200 {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : PhysProof.CompactSimpleLieGroup G], \u2203 H_space x x_1, \u2203 (x_2 : CompleteSpace H_space), \u2203 qft, qft.isNontrivial \u2227 \u2203 \u0394, 0 < \u0394 \u2227 q"
+    }
+  }
+}

@@ -4,7 +4,7 @@
 
 .PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill pantograph-scan pantograph-index pantograph-inspect pantograph-search pantograph-audit pantograph-calibrate pantograph-trace
 # Aliases (backward compat)
-.PHONY: sorry-list sorry-ready scan-references narratives diagrams latex vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index build-dashboard
+.PHONY: sorry-list sorry-ready scan-references narratives diagrams latex vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index build-dashboard validate-statements mathlib-gaps
 
 help:
 	@echo "PhysProof Commands"
@@ -37,6 +37,8 @@ help:
 	@echo "  make lint              Run env_linters + compile custom linter"
 	@echo "    Individual: audit contagion deps sig-drift sorry-docs csimp"
 	@echo "                imports axioms envcheck proof-metrics noncomputable"
+	@echo "  make validate-statements  Validate theorem statements for plausibility"
+	@echo "  make mathlib-gaps         Track Mathlib features blocking PhysProof"
 	@echo ""
 	@echo "  Continuous learning"
 	@echo "  ─────────────────────────────────────────────────────────────"
@@ -260,6 +262,12 @@ proof-metrics:
 
 noncomputable:
 	@python3 scripts/noncomputable-audit.py || true
+
+validate-statements:
+	@python3 scripts/validate-statements.py
+
+mathlib-gaps:
+	@python3 scripts/mathlib-gaps.py
 
 # ── Continuous learning ──────────────────────────────────────
 
