@@ -131,7 +131,7 @@ makes grand unification possible.
 
     Reference: Baez & Huerta, Theorem 1 -/
 def smKernelGenerator : StandardModelGroup := by
-  refine (⟨?_, ?_⟩, ⟨?_, ?_⟩, Circle.exp (-(Real.pi / 3)))
+  refine (⟨?_, ?_⟩, ⟨?_, ?_⟩, Circle.exp (Real.pi / 3))
   · -- SU(3) component: e^{2πi/3} · I₃
     exact Complex.exp (2 * Real.pi * Complex.I / 3) • (1 : Matrix (Fin 3) (Fin 3) ℂ)
   · -- Proof that ω·I₃ ∈ SU(3) where ω = exp(2πi/3)

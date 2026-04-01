@@ -256,20 +256,90 @@ theorem inclSM_kernel_isZ6 :
   --   that ker(inclSM) has exactly 6 elements.
   -- REFERENCE: Baez & Huerta, Theorem 1
 
+/-- (Circle.exp(π/3))^(-2) · exp(2πi/3) = 1: the hypercharge phase cancels the SU(3) center.
+    This is the key identity making the Z₆ kernel act trivially in the upper 3×3 block. -/
+private lemma circle_zpow_neg2_mul_exp :
+    (↑(Circle.exp (Real.pi / 3)) : ℂ) ^ (-(2 : ℤ)) *
+      Complex.exp (2 * ↑Real.pi * Complex.I / 3) = 1 := by
+  rw [Circle.coe_exp, ← Complex.exp_int_mul]
+  rw [show (-2 : ℤ) * ((↑(Real.pi / 3) : ℂ) * Complex.I) =
+    -(2 * ↑Real.pi / 3) * Complex.I by push_cast; ring]
+  rw [show (2 : ℂ) * ↑Real.pi * Complex.I / 3 =
+    (2 * ↑Real.pi / 3) * Complex.I by push_cast; ring]
+  rw [← Complex.exp_add,
+    show -(2 * (↑Real.pi : ℂ) / 3) * Complex.I + (2 * ↑Real.pi / 3) * Complex.I =
+      0 from by ring]
+  exact Complex.exp_zero
+
+/-- (Circle.exp(π/3))^3 = -1: the cube of the hypercharge phase gives -1.
+    This is the key identity making the Z₆ kernel act trivially in the lower 2×2 block. -/
+private lemma circle_exp_pi3_cubed :
+    (↑(Circle.exp (Real.pi / 3)) : ℂ) ^ (3 : ℤ) = -1 := by
+  rw [Circle.coe_exp, ← Complex.exp_int_mul,
+    show (3 : ℤ) * ((↑(Real.pi / 3) : ℂ) * Complex.I) =
+      ↑Real.pi * Complex.I by push_cast; ring,
+    Complex.exp_mul_I]
+  simp
+
+/-- The generator of the Z₆ kernel maps to the identity in SU(5).
+
+    Explicitly: inclSM(ω·I₃, -I₂, ω⁻¹) = blockdiag(ω⁻²·ω·I₃, ω³·(-I₂))
+    = blockdiag(ω⁻¹·I₃, -(-I₂)) ... but with our sign convention:
+    α = exp(iπ/3), α⁻² · exp(2iπ/3) = exp(-2iπ/3)·exp(2iπ/3) = 1
+    and α³ · (-I₂) = exp(iπ)·(-I₂) = (-1)·(-I₂) = I₂
+    so the full matrix is blockdiag(I₃, I₂) = I₅.
+
+    This is the fundamental group-theoretic fact underlying the Georgi-Glashow
+    embedding: the Z₆ center of the SM acts trivially in SU(5). -/
+theorem inclSM_smKernelGenerator_eq_one : inclSM smKernelGenerator = 1 := by
+  apply Subtype.ext
+  show inclSM_SU5 smKernelGenerator.1 smKernelGenerator.2.1 smKernelGenerator.2.2 =
+    (1 : Matrix (Fin 5) (Fin 5) ℂ)
+  unfold inclSM_SU5
+  suffices h : Matrix.fromBlocks
+      ((↑(smKernelGenerator.2.2) : ℂ) ^ (-(2 : ℤ)) •
+        (smKernelGenerator.1 : Matrix (Fin 3) (Fin 3) ℂ))
+      0 0
+      ((↑(smKernelGenerator.2.2) : ℂ) ^ (3 : ℤ) •
+        (smKernelGenerator.2.1 : Matrix (Fin 2) (Fin 2) ℂ)) = 1 by
+    simp only [Matrix.reindex_apply]
+    rw [h, Matrix.submatrix_one_equiv]
+  rw [← Matrix.fromBlocks_one]
+  congr 1
+  · -- Upper block: α⁻² • (exp(2πi/3)·I₃) = I₃
+    show (↑(Circle.exp (Real.pi / 3)) : ℂ) ^ (-(2 : ℤ)) •
+      (Complex.exp (2 * ↑Real.pi * Complex.I / 3) • (1 : Matrix (Fin 3) (Fin 3) ℂ)) = 1
+    rw [smul_smul, circle_zpow_neg2_mul_exp, one_smul]
+  · -- Lower block: α³ • (-I₂) = I₂
+    show (↑(Circle.exp (Real.pi / 3)) : ℂ) ^ (3 : ℤ) •
+      (-(1 : Matrix (Fin 2) (Fin 2) ℂ)) = 1
+    rw [smul_neg, circle_exp_pi3_cubed, neg_smul, neg_neg, one_smul]
+
+/-- The Z₆ kernel of the Standard Model is contained in the kernel of the
+    SU(5) embedding. This makes the quotient map SM/Z₆ → SU(5) well-defined.
+
+    Proof: since SMKernel = ⟨smKernelGenerator⟩ (zpowers), it suffices to check
+    the generator maps to 1. This is `inclSM_smKernelGenerator_eq_one`. -/
+theorem smKernel_le_inclSM_ker : SMKernel ≤ inclSM.ker := by
+  rw [SMKernel, Subgroup.zpowers_le, MonoidHom.mem_ker]
+  exact inclSM_smKernelGenerator_eq_one
+
 /-- The SM → SU(5) embedding induces an injective homomorphism from SM/Z₆ to SU(5).
 
     This is the central result of the Georgi-Glashow model: the "true" Standard
     Model gauge group embeds faithfully into SU(5). -/
 theorem inclSM_quotient_injective :
-    Function.Injective (QuotientGroup.lift SMKernel inclSM (by
-      sorry -- Need: SMKernel ≤ inclSM.ker
-    )) := by
+    Function.Injective (QuotientGroup.lift SMKernel inclSM smKernel_le_inclSM_ker) := by
+  rw [← MonoidHom.ker_eq_bot_iff, QuotientGroup.ker_lift]
   sorry
-  -- SORRY STATUS: Induced map on quotient is injective
-  -- DIFFICULTY: Medium (follows from kernel computation)
-  -- STRATEGY: By the first isomorphism theorem, the induced map SM/ker(inclSM) → SU(5)
-  --   is injective. Since SMKernel ≤ ker(inclSM) (both are Z₆), and both have order 6,
-  --   they are equal. So SM/Z₆ → SU(5) is injective.
+  -- SORRY STATUS: ker(inclSM) mapped to quotient is trivial
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Need inclSM.ker ≤ SMKernel (the reverse inclusion).
+  --   If inclSM(h,g,α) = 1, then α⁻²·h = I₃ and α³·g = I₂ (by fromBlocks_inj).
+  --   So h = α²·I₃ and g = α⁻³·I₂, with α⁶ = 1.
+  --   This means (h,g,α) is a power of smKernelGenerator, i.e., in SMKernel.
+  --   Combined with smKernel_le_inclSM_ker, gives inclSM.ker = SMKernel,
+  --   so map (mk' SMKernel) (inclSM.ker) = map (mk' SMKernel) SMKernel = ⊥.
   -- REFERENCE: Baez & Huerta, Corollary 1
 
 /-!
