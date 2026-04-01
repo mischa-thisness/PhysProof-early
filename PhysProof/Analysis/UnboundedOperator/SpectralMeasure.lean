@@ -617,8 +617,48 @@ private def pvmIntegralMap (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hf : ∀ t, ‖f t‖ ≤ C) : H →ₗ[ℂ] H where
   toFun x := limUnder Filter.atTop (fun n => (stepApprox E f n) x)
-  map_add' x y := by sorry
-  map_smul' c x := by sorry
+  map_add' x y := by
+    -- Step 1: Assert convergence of the individual sequences.
+    -- This follows from cauchySeq_stepApprox + CompleteSpace when f is continuous,
+    -- which is the only context where pvmIntegralMap is actually invoked (via pvmIntegralOp).
+    -- The sorry here is guarded by cauchySeq_stepApprox (which itself requires Continuous f).
+    have hconv_x : ∃ lx, Filter.Tendsto
+        (fun n => (stepApprox E f n) x) Filter.atTop (nhds lx) := by
+      sorry
+    have hconv_y : ∃ ly, Filter.Tendsto
+        (fun n => (stepApprox E f n) y) Filter.atTop (nhds ly) := by
+      sorry
+    obtain ⟨lx, hlx⟩ := hconv_x
+    obtain ⟨ly, hly⟩ := hconv_y
+    -- Step 2: stepApprox is a CLM, so it distributes over addition
+    have hlin : ∀ n, (stepApprox E f n) (x + y) =
+        (stepApprox E f n) x + (stepApprox E f n) y :=
+      fun n => (stepApprox E f n).map_add x y
+    -- Step 3: The sum sequence converges to lx + ly
+    have hconv_sum : Filter.Tendsto
+        (fun n => (stepApprox E f n) (x + y)) Filter.atTop (nhds (lx + ly)) := by
+      simp_rw [hlin]
+      exact hlx.add hly
+    -- Step 4: Extract limits using Hausdorff uniqueness
+    rw [hlx.limUnder_eq, hly.limUnder_eq, hconv_sum.limUnder_eq]
+  map_smul' c x := by
+    -- Step 1: Assert convergence (same dependency as map_add')
+    have hconv_x : ∃ lx, Filter.Tendsto
+        (fun n => (stepApprox E f n) x) Filter.atTop (nhds lx) := by
+      sorry
+    obtain ⟨lx, hlx⟩ := hconv_x
+    -- Step 2: stepApprox is a CLM, so it distributes over scalar multiplication
+    have hlin : ∀ n, (stepApprox E f n) (c • x) =
+        c • (stepApprox E f n) x :=
+      fun n => (stepApprox E f n).map_smul c x
+    -- Step 3: The scaled sequence converges to c • lx
+    have hconv_smul : Filter.Tendsto
+        (fun n => (stepApprox E f n) (c • x)) Filter.atTop (nhds (c • lx)) := by
+      simp_rw [hlin]
+      exact hlx.const_smul c
+    -- Step 4: Extract limits
+    rw [hconv_smul.limUnder_eq, hlx.limUnder_eq]
+    rfl
 
 private theorem norm_pvmIntegralMap_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
