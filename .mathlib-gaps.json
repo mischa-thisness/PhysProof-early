@@ -1,0 +1,158 @@
+{
+  "generated": "2026-04-01T09:53:13.873085",
+  "stats": {
+    "active_gaps": 6,
+    "total_file_mentions": 15,
+    "total_blocked_sorrys": 2
+  },
+  "gaps": {
+    "trace_class_operators": {
+      "id": "trace_class_operators",
+      "description": "Trace class operators, partial trace, trace norm",
+      "mathlib_area": "Mathlib.Analysis.Normed.Operator",
+      "file_mentions": [
+        {
+          "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+          "line": 234,
+          "comment": "--   Both require trace-class operator theory not yet in Mathlib."
+        },
+        {
+          "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+          "line": 10,
+          "comment": "diffRationale: Hard. Mathlib lacks trace-class operators, partial trace, and von Neumann entropy. Must build from finite-dimensional linear algebra. Positivity/trace-preservation proofs are non-trivia"
+        }
+      ],
+      "blocked_sorrys": [],
+      "pr_references": [],
+      "workaround": null
+    },
+    "compact_operator_spectral": {
+      "id": "compact_operator_spectral",
+      "description": "Spectral theorem for compact operators (eigenvalues/eigenvectors)",
+      "mathlib_area": "Mathlib.Analysis.Normed.Operator.Compact",
+      "file_mentions": [
+        {
+          "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+          "line": 213,
+          "comment": "-- STRATEGY: This needs the compact operator spectral theorem (not in Mathlib as of v4.29.0)."
+        },
+        {
+          "file": "PhysProof/Analysis/HilbertSchmidt.lean",
+          "line": 223,
+          "comment": "--   Key Mathlib gaps: IsCompactOperator has no eigenvalue/eigenvector theory yet."
+        },
+        {
+          "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+          "line": 11,
+          "comment": "diffRationale: 3 sorrys (spectralPVM, bounded_spectral_theorem, boundedTransform). 500-1500 lines estimated. Must build PVM infrastructure from scratch (no Mathlib support), then connect to CFC. PR #3"
+        }
+      ],
+      "blocked_sorrys": [],
+      "pr_references": [
+        "PR #36520"
+      ],
+      "workaround": null
+    },
+    "lorentzian_geometry": {
+      "id": "lorentzian_geometry",
+      "description": "Lorentzian manifolds, causal structure, timelike curves",
+      "mathlib_area": "(none \u2014 not started in Mathlib)",
+      "file_mentions": [
+        {
+          "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+          "line": 10,
+          "comment": "diffRationale: Hard. Requires axiomatized Lorentzian manifold (no Mathlib support). Definitions are clean but theorems need Lorentzian causality theory."
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+          "line": 10,
+          "comment": "diffRationale: Hard. The logical chain (Clausius + Unruh + Bekenstein + Raychaudhuri \u2192 Einstein) is beautiful but requires Lorentzian geometry objects not in Mathlib."
+        }
+      ],
+      "blocked_sorrys": [],
+      "pr_references": [],
+      "workaround": null
+    },
+    "gaussian_measure": {
+      "id": "gaussian_measure",
+      "description": "Gaussian measures on Banach/Hilbert spaces",
+      "mathlib_area": "Mathlib.Probability",
+      "file_mentions": [
+        {
+          "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+          "line": 10,
+          "comment": "diffRationale: 2 sorrys (charFunction, cameron_martin). Degenne's Brownian motion project has formalized Gaussian measures on Banach/Hilbert spaces in Lean4 but this is not yet in Mathlib."
+        }
+      ],
+      "blocked_sorrys": [],
+      "pr_references": [],
+      "workaround": null
+    },
+    "polynomial_root_isolation": {
+      "id": "polynomial_root_isolation",
+      "description": "Polynomial root isolation for computable eigenvalues",
+      "mathlib_area": "Mathlib.RingTheory.Polynomial",
+      "file_mentions": [
+        {
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 119,
+          "comment": "-- DEPENDENCIES: Polynomial root isolation infrastructure (not in Mathlib)"
+        }
+      ],
+      "blocked_sorrys": [],
+      "pr_references": [],
+      "workaround": null
+    },
+    "uncategorized": {
+      "id": "uncategorized",
+      "description": "Mathlib gaps not yet categorized",
+      "mathlib_area": "(various)",
+      "file_mentions": [
+        {
+          "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+          "line": 224,
+          "comment": "-- STRATEGY: The proof requires several components not yet in Mathlib:"
+        },
+        {
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 235,
+          "comment": "--   2. Min-max characterization (not in Mathlib)"
+        },
+        {
+          "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+          "line": 10,
+          "comment": "diffRationale: Hard. The equal-coefficient case is clean (permutation symmetry). The extension to unequal coefficients requires rational approximation and continuity arguments. The Schmidt decompositi"
+        },
+        {
+          "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+          "line": 680,
+          "comment": "-- DIFFICULTY: Medium (Mathlib gap)"
+        },
+        {
+          "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+          "line": 682,
+          "comment": "--   Hilbert spaces (quotients of tensor products of L\u00b2). Mathlib lacks"
+        },
+        {
+          "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
+          "line": 572,
+          "comment": "-- BLOCKERS (Mathlib v4.29 gaps):"
+        }
+      ],
+      "blocked_sorrys": [
+        {
+          "name": "RatHermitian.computableEigenvalues_agree",
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 128
+        },
+        {
+          "name": "bosonSectorCore",
+          "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+          "line": 632
+        }
+      ],
+      "pr_references": [],
+      "workaround": null
+    }
+  }
+}
