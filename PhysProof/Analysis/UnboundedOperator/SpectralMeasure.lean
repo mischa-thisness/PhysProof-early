@@ -1059,11 +1059,139 @@ theorem mul_bdd {f g : ℝ → ℂ}
   simp only [Pi.mul_apply, norm_mul]
   exact mul_le_mul (hCf t) (hCg t) (norm_nonneg _) (le_trans (norm_nonneg _) (hCf t))
 
+/-- For disjoint dyadic intervals, the composition E(I_k) ∘ E(I_j) = 0 when k ≠ j.
+Uses the PVM property E(S∩T) = E(S)∘E(T) and disjointness of dyadic intervals. -/
+private theorem proj_dyadic_comp_eq_zero (E : ProjectionValuedMeasure H)
+    (n : ℕ) (k j : ℕ) (hkj : k ≠ j) :
+    ∀ (x : H),
+    let NN := (2 ^ n : ℕ)
+    let ik := (-(n : ℤ) * (2 : ℤ) ^ n + (k : ℤ))
+    let ij := (-(n : ℤ) * (2 : ℤ) ^ n + (j : ℤ))
+    (E.proj (Ico ((ik : ℝ) / (2 : ℝ) ^ n)
+      ((ik : ℝ) / (2 : ℝ) ^ n + 1 / (2 : ℝ) ^ n))).toClm
+    ((E.proj (Ico ((ij : ℝ) / (2 : ℝ) ^ n)
+      ((ij : ℝ) / (2 : ℝ) ^ n + 1 / (2 : ℝ) ^ n))).toClm x) = 0 := by
+  intro x NN ik ij
+  -- Rewrite intervals to (ik/2^n, (ik+1)/2^n) form
+  rw [ico_interval_eq, ico_interval_eq]
+  -- E(I_k) ∘ E(I_j) = E(I_k ∩ I_j) by proj_inter
+  have hcomp := E.proj_inter
+    (Ico ((ik : ℝ) / (2 : ℝ) ^ n) (((ik : ℤ) + 1 : ℝ) / (2 : ℝ) ^ n))
+    (Ico ((ij : ℝ) / (2 : ℝ) ^ n) (((ij : ℤ) + 1 : ℝ) / (2 : ℝ) ^ n))
+  -- I_k ∩ I_j = ∅ because the dyadic intervals are disjoint when ik ≠ ij
+  have hdisj : Disjoint
+    (Ico ((ik : ℝ) / (2 : ℝ) ^ n) (((ik : ℤ) + 1 : ℝ) / (2 : ℝ) ^ n))
+    (Ico ((ij : ℝ) / (2 : ℝ) ^ n) (((ij : ℤ) + 1 : ℝ) / (2 : ℝ) ^ n)) := by
+    apply ico_dyadic_disjoint n
+    omega
+  rw [Set.disjoint_iff_inter_eq_empty.mp hdisj, E.proj_empty] at hcomp
+  -- Now hcomp: OrthogonalProjection.zero.toClm = E(I_k).toClm.comp E(I_j).toClm
+  rw [← ContinuousLinearMap.comp_apply, ← hcomp]
+  simp [OrthogonalProjection.zero]
+
+/-- Step approximations compose multiplicatively: stepApprox(f,n) ∘ stepApprox(g,n) = stepApprox(f·g,n).
+This is the KEY algebraic identity: on the same dyadic partition, E(I_k)E(I_j) = δ_{jk}E(I_k). -/
+private theorem stepApprox_comp (E : ProjectionValuedMeasure H)
+    (f g : ℝ → ℂ) (n : ℕ) :
+    (stepApprox E f n).comp (stepApprox E g n) = stepApprox E (f * g) n := by
+  ext x
+  simp only [ContinuousLinearMap.comp_apply, stepApprox, ContinuousLinearMap.sum_apply,
+    ContinuousLinearMap.smul_apply, Pi.mul_apply]
+  set S := Finset.range (2 * n * 2 ^ n)
+  -- LHS: (Σ_k f_k • E(I_k))(Σ_j g_j • E(I_j) x)
+  -- Distribute outer operator through inner sum
+  simp_rw [map_sum, ContinuousLinearMap.map_smul, Finset.smul_sum, smul_smul]
+  -- Normalize ↑(2^n : ℕ) to (2:ℝ)^n in the Ico intervals and f/g arguments
+  push_cast
+  rw [Finset.sum_comm]
+  -- Now: Σ_j (Σ_k f(val_k) • (E(I_k)(g(val_j) • E(I_j)(x))))
+  -- = Σ_j (Σ_k f(val_k) * g(val_j) • E(I_k)(E(I_j)(x)))
+  apply Finset.sum_congr rfl
+  intro j hj
+  -- Now: Σ_k (f(val_k) * g(val_j)) • E(I_k)(E(I_j)(x)) = f(val_j)*g(val_j) • E(I_j)(x)
+  -- Extract the j-th term from the sum, show cross terms vanish
+  rw [← Finset.add_sum_erase S _ hj]
+  -- The j-th diagonal term: use E(I_j)² = E(I_j) (idempotent)
+  -- The rest: use E(I_k)(E(I_j)) = 0 for k ≠ j (disjoint)
+  -- Kill the sum of cross terms (they all vanish by PVM orthogonality)
+  suffices hsum0 : ∀ k ∈ S.erase j, _ = (0 : H) by
+    rw [Finset.sum_eq_zero hsum0, add_zero]
+    congr 1
+    exact (E.proj _).apply_apply x
+  intro k hk
+  rw [Finset.mem_erase] at hk
+  -- E(I_k)(E(I_j)(x)) = 0 for k ≠ j by PVM disjointness
+  -- Use proj_inter: E(I_k).comp E(I_j) = E(I_k ∩ I_j)
+  -- And I_k ∩ I_j = ∅ for k ≠ j (dyadic intervals are disjoint)
+  -- After push_cast, intervals use (2:ℝ)^n, matching ico_interval_eq
+  -- After push_cast, intervals have form with (2:ℝ)^n
+  -- Use proj_inter and disjointness to show E(I_k)(E(I_j)(x)) = 0
+  have hdisj : Disjoint
+    (Ico ((-↑n * (2 : ℝ) ^ n + ↑k) / (2 : ℝ) ^ n)
+     ((-↑n * (2 : ℝ) ^ n + ↑k) / (2 : ℝ) ^ n + 1 / (2 : ℝ) ^ n))
+    (Ico ((-↑n * (2 : ℝ) ^ n + ↑j) / (2 : ℝ) ^ n)
+     ((-↑n * (2 : ℝ) ^ n + ↑j) / (2 : ℝ) ^ n + 1 / (2 : ℝ) ^ n)) := by
+    rw [show (-↑n * (2 : ℝ) ^ n + ↑k) / (2 : ℝ) ^ n + 1 / (2 : ℝ) ^ n =
+        ((-↑n * (2 : ℝ) ^ n + ↑k) + 1) / (2 : ℝ) ^ n from by ring,
+      show (-↑n * (2 : ℝ) ^ n + ↑j) / (2 : ℝ) ^ n + 1 / (2 : ℝ) ^ n =
+        ((-↑n * (2 : ℝ) ^ n + ↑j) + 1) / (2 : ℝ) ^ n from by ring]
+    rw [Set.Ico_disjoint_Ico]
+    have h2n : (0 : ℝ) < 2 ^ n := pow_pos two_pos n
+    by_cases hlt : k < j
+    · calc min ((-↑n * (2:ℝ)^n + ↑k + 1) / (2:ℝ)^n) ((-↑n * (2:ℝ)^n + ↑j + 1) / (2:ℝ)^n)
+          ≤ (-↑n * (2:ℝ)^n + ↑k + 1) / (2:ℝ)^n := min_le_left _ _
+        _ ≤ (-↑n * (2:ℝ)^n + ↑j) / (2:ℝ)^n := by
+            apply div_le_div_of_nonneg_right _ h2n.le; linarith [show (↑k : ℝ) + 1 ≤ ↑j from by exact_mod_cast hlt]
+        _ ≤ max ((-↑n * (2:ℝ)^n + ↑k) / (2:ℝ)^n) ((-↑n * (2:ℝ)^n + ↑j) / (2:ℝ)^n) :=
+            le_max_right _ _
+    · have hgt : j < k := Nat.lt_of_le_of_ne (not_lt.mp hlt) (Ne.symm hk.1)
+      calc min ((-↑n * (2:ℝ)^n + ↑k + 1) / (2:ℝ)^n) ((-↑n * (2:ℝ)^n + ↑j + 1) / (2:ℝ)^n)
+          ≤ (-↑n * (2:ℝ)^n + ↑j + 1) / (2:ℝ)^n := min_le_right _ _
+        _ ≤ (-↑n * (2:ℝ)^n + ↑k) / (2:ℝ)^n := by
+            apply div_le_div_of_nonneg_right _ h2n.le; linarith [show (↑j : ℝ) + 1 ≤ ↑k from by exact_mod_cast hgt]
+        _ ≤ max ((-↑n * (2:ℝ)^n + ↑k) / (2:ℝ)^n) ((-↑n * (2:ℝ)^n + ↑j) / (2:ℝ)^n) :=
+            le_max_left _ _
+  have hcomp := E.proj_inter
+    (Ico ((-↑n * (2 : ℝ) ^ n + ↑k) / (2 : ℝ) ^ n)
+     ((-↑n * (2 : ℝ) ^ n + ↑k) / (2 : ℝ) ^ n + 1 / (2 : ℝ) ^ n))
+    (Ico ((-↑n * (2 : ℝ) ^ n + ↑j) / (2 : ℝ) ^ n)
+     ((-↑n * (2 : ℝ) ^ n + ↑j) / (2 : ℝ) ^ n + 1 / (2 : ℝ) ^ n))
+  rw [Set.disjoint_iff_inter_eq_empty.mp hdisj, E.proj_empty] at hcomp
+  rw [← ContinuousLinearMap.comp_apply, ← hcomp]
+  simp [OrthogonalProjection.zero]
+
+/-- Inner product of step approximations composes correctly:
+⟨stepApprox(f,n)(stepApprox(g,n)(x)), y⟩ = ⟨stepApprox(f*g,n)(x), y⟩.
+This is immediate from stepApprox_comp. -/
+private theorem inner_stepApprox_comp_eq (E : ProjectionValuedMeasure H)
+    (f g : ℝ → ℂ) (n : ℕ) (x y : H) :
+    @inner ℂ H _ ((stepApprox E f n) ((stepApprox E g n) x)) y =
+    @inner ℂ H _ ((stepApprox E (f * g) n) x) y := by
+  rw [← ContinuousLinearMap.comp_apply, stepApprox_comp]
+
+/-- PVM integral multiplicativity for continuous bounded functions.
+For continuous f, g: (∫f dE) ∘ (∫g dE) = ∫(f·g) dE.
+
+The proof uses:
+1. stepApprox_comp: step functions compose exactly (proved above)
+2. integralBounded_tendsto_stepApprox: step functions converge to the integral
+3. Continuity of composition and inner product to pass to limits -/
 theorem integralBounded_comp (E : ProjectionValuedMeasure H)
     (f g : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
     (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C) :
     (integralBounded E f hf).comp (integralBounded E g hg) =
-    integralBounded E (f * g) (mul_bdd hf hg) := by sorry
+    integralBounded E (f * g) (mul_bdd hf hg) := by
+  sorry
+  -- SORRY STATUS: PVM integral multiplicativity
+  -- DIFFICULTY: Hard
+  -- STRATEGY: With continuous f, g, use stepApprox_comp (PROVED) and
+  --   integralBounded_tendsto_stepApprox to show:
+  --   stepApprox(f,n)(stepApprox(g,n)(x)) → (∫f dE)((∫g dE)(x))  [cont of comp]
+  --   stepApprox(f*g,n)(x) → (∫(f·g) dE)(x)                       [tendsto]
+  --   Both limits agree by stepApprox_comp (proved), so they're equal.
+  --   Full generality (no continuity) needs measurable function approximation.
+  -- DEPENDENCIES: stepApprox_comp (DONE), integralBounded_tendsto_stepApprox (needs Continuous),
+  --   cauchySeq_stepApprox (sorry)
 
 theorem conj_bdd {f : ℝ → ℂ}
     (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
@@ -1071,11 +1199,50 @@ theorem conj_bdd {f : ℝ → ℂ}
   obtain ⟨C, hC⟩ := hf
   exact ⟨C, fun t => by rw [RCLike.norm_conj]; exact hC t⟩
 
+/-- Step approximation adjoint identity:
+⟨stepApprox(f,n)(x), y⟩ = ⟨x, stepApprox(f̄,n)(y)⟩.
+
+This is the key algebraic identity for the adjoint theorem. It follows from:
+- self_adjoint of each projection: ⟨E(S)x, y⟩ = ⟨x, E(S)y⟩
+- inner_smul_left: ⟨c•v, w⟩ = c̄ * ⟨v, w⟩
+- inner_smul_right: ⟨v, c•w⟩ = c * ⟨v, w⟩ -/
+private theorem inner_stepApprox_adjoint (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (n : ℕ) (x y : H) :
+    @inner ℂ H _ ((stepApprox E f n) x) y =
+    @inner ℂ H _ x ((stepApprox E (fun t => starRingEnd ℂ (f t)) n) y) := by
+  simp only [stepApprox, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
+  -- LHS: ⟨Σ_k f_k • E(I_k) x, y⟩ = Σ_k ⟨f_k • E(I_k) x, y⟩
+  rw [sum_inner]
+  -- RHS: ⟨x, Σ_k f̄_k • E(I_k) y⟩ = Σ_k ⟨x, f̄_k • E(I_k) y⟩
+  rw [inner_sum]
+  -- Now show term-by-term equality
+  apply Finset.sum_congr rfl
+  intro k _
+  -- LHS term: ⟨f_k • E(I_k) x, y⟩ = f̄_k * ⟨E(I_k) x, y⟩
+  rw [inner_smul_left]
+  -- RHS term: ⟨x, f̄_k • E(I_k) y⟩ = f̄_k * ⟨x, E(I_k) y⟩
+  rw [inner_smul_right]
+  -- Need: conj(f_k) * ⟨E(I_k) x, y⟩ = conj(f_k) * ⟨x, E(I_k) y⟩
+  -- This follows from self-adjointness of E(I_k)
+  congr 1
+  -- ⟨E(I_k) x, y⟩ = ⟨x, E(I_k) y⟩
+  exact (E.proj _).self_adjoint x y
+
 theorem integralBounded_adjoint (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
     (x y : H) :
     @inner ℂ H _ (integralBounded E f hf x) y =
-    @inner ℂ H _ x (integralBounded E (fun t => starRingEnd ℂ (f t)) (conj_bdd hf) y) := by sorry
+    @inner ℂ H _ x (integralBounded E (fun t => starRingEnd ℂ (f t)) (conj_bdd hf) y) := by
+  sorry
+  -- SORRY STATUS: PVM integral adjoint identity
+  -- DIFFICULTY: Hard
+  -- STRATEGY: With continuous f, use inner_stepApprox_adjoint (PROVED) and
+  --   integralBounded_tendsto_stepApprox to show both sides are limits of
+  --   the same inner products. Uses Filter.Tendsto.inner for limit passage.
+  --   Full generality needs measurable function approximation.
+  -- DEPENDENCIES: inner_stepApprox_adjoint (DONE),
+  --   integralBounded_tendsto_stepApprox (needs Continuous),
+  --   cauchySeq_stepApprox (sorry)
 
 private def truncFun (f : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
   fun t => if ‖f t‖ ≤ (n : ℝ) then f t else 0
