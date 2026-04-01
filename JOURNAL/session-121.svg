@@ -303,42 +303,42 @@
     SESSION 121 &#183; parallel &#183; 5 agents &#183; 8 proved &#183; 154 open &#183; 10 files &#183; 279 lines
   </text>
 
-  <!-- Copperslug (large, lower-left corner) -->
-  <g transform="translate(30, 240)" style="animation: slugCrawl 8s ease-in-out infinite">
+  <!-- Copperslug (large, bottom area, right of activity wave) -->
+  <g transform="translate(220, 268)" style="animation: slugCrawl 8s ease-in-out infinite">
     <!-- Speech bubble -->
     <g opacity="0.85">
-      <rect x="35" y="-62" width="155" height="22" rx="6"
+      <rect x="20" y="-38" width="155" height="22" rx="6"
             fill="#0e1028" stroke="#cc8844" stroke-width="0.8"/>
-      <polygon points="42,-40 48,-35 54,-40"
+      <polygon points="28,-16 34,-12 40,-16"
                fill="#0e1028" stroke="#cc8844" stroke-width="0.8"/>
-      <text x="112" y="-47" text-anchor="middle"
+      <text x="97" y="-23" text-anchor="middle"
             font-family="monospace" font-size="11" fill="#cc8844" font-style="italic">the constellation thickens.</text>
     </g>
     <!-- Slime trail (long, visible) -->
-    <line x1="-55" y1="15" x2="-8" y2="15" stroke="#cc8844" stroke-width="2" opacity="0.25"
+    <line x1="-55" y1="8" x2="-8" y2="8" stroke="#cc8844" stroke-width="2" opacity="0.25"
           stroke-dasharray="5 3" style="animation: slugTrail 3s linear infinite"/>
     <!-- Body (prominent) -->
-    <ellipse cx="10" cy="12" rx="22" ry="9" fill="#2d4466" opacity="0.6"/>
+    <ellipse cx="8" cy="6" rx="18" ry="7" fill="#2d4466" opacity="0.6"/>
     <!-- Shell fill (subtle) -->
-    <circle cx="2" cy="2" r="20" fill="#cc8844" opacity="0.06"/>
+    <circle cx="1" cy="0" r="16" fill="#cc8844" opacity="0.06"/>
     <!-- Shell (spiral, bright) -->
-    <circle cx="2" cy="2" r="20" fill="none" stroke="#cc8844" stroke-width="3" opacity="0.6"
+    <circle cx="1" cy="0" r="16" fill="none" stroke="#cc8844" stroke-width="2.5" opacity="0.6"
             style="animation: slugGlow 4s ease-in-out infinite"/>
-    <path d="M 2,2 C 10,-8 18,2 10,10 C 2,18 -8,12 -2,4 C 4,-2 10,4 5,8"
-          fill="none" stroke="#cc8844" stroke-width="2" opacity="0.5"/>
-    <path d="M 2,2 C 6,0 8,2 6,5 C 4,7 1,6 2,4"
-          fill="none" stroke="#cc8844" stroke-width="1.2" opacity="0.4"/>
-    <!-- Eye stalks (thicker) -->
-    <line x1="24" y1="7" x2="38" y2="-6" stroke="#3d5577" stroke-width="1.8" opacity="0.6"/>
-    <line x1="27" y1="4" x2="42" y2="-3" stroke="#3d5577" stroke-width="1.8" opacity="0.6"/>
+    <path d="M 1,0 C 8,-7 14,0 8,7 C 2,14 -6,10 -2,3 C 3,-2 8,3 4,6"
+          fill="none" stroke="#cc8844" stroke-width="1.5" opacity="0.5"/>
+    <path d="M 1,0 C 4,-1 6,1 4,3 C 2,5 0,4 1,2"
+          fill="none" stroke="#cc8844" stroke-width="1" opacity="0.4"/>
+    <!-- Eye stalks -->
+    <line x1="20" y1="2" x2="32" y2="-7" stroke="#3d5577" stroke-width="1.5" opacity="0.6"/>
+    <line x1="22" y1="0" x2="35" y2="-4" stroke="#3d5577" stroke-width="1.5" opacity="0.6"/>
     <!-- Eyes (bright glowing) -->
-    <circle cx="38" cy="-6" r="2.8" fill="#82bffb" opacity="0.85" filter="url(#glow5)"/>
-    <circle cx="42" cy="-3" r="2.8" fill="#82bffb" opacity="0.85" filter="url(#glow5)"/>
+    <circle cx="32" cy="-7" r="2.5" fill="#82bffb" opacity="0.85" filter="url(#glow5)"/>
+    <circle cx="35" cy="-4" r="2.5" fill="#82bffb" opacity="0.85" filter="url(#glow5)"/>
     <!-- Eye highlights -->
-    <circle cx="37" cy="-7" r="0.8" fill="#ffffff" opacity="0.6"/>
-    <circle cx="41" cy="-4" r="0.8" fill="#ffffff" opacity="0.6"/>
+    <circle cx="31" cy="-8" r="0.7" fill="#ffffff" opacity="0.6"/>
+    <circle cx="34" cy="-5" r="0.7" fill="#ffffff" opacity="0.6"/>
     <!-- Label -->
-    <text x="8" y="36" text-anchor="middle" font-family="monospace" font-size="9"
+    <text x="5" y="22" text-anchor="middle" font-family="monospace" font-size="8"
           fill="#cc8844" opacity="0.45" font-weight="600">copperslug</text>
   </g>
 
