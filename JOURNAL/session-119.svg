@@ -70,6 +70,18 @@
         0% { stroke-dashoffset: 600; }
         100% { stroke-dashoffset: 0; }
       }
+      @keyframes slugCrawl {
+        0%,100% { transform: translateX(0); }
+        50% { transform: translateX(3px); }
+      }
+      @keyframes slugGlow {
+        0%,100% { opacity: 0.5; }
+        50% { opacity: 0.7; }
+      }
+      @keyframes slugTrail {
+        0% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -12; }
+      }
       .svg-popup { opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
       .svg-popup.show { opacity: 1; pointer-events: auto; }
       .svg-popup-btn { cursor: pointer; }
@@ -221,6 +233,38 @@
   <text x="50" y="10" font-family="monospace" font-size="7" fill="#44ff88" opacity="0.45">
     SESSION 119 &#183; parallel &#183; 2 agents &#183; 3 proved &#183; 0 open &#183; 1 files &#183; 272 lines
   </text>
+
+  <!-- Copperslug -->
+  <g transform="translate(830, 266)" style="animation: slugCrawl 8s ease-in-out infinite">
+    <!-- Speech bubble -->
+    <g opacity="0.6">
+      <rect x="-148" y="-16" width="153" height="13" rx="3"
+            fill="#0e1028" stroke="#cc8844" stroke-width="0.4"/>
+      <polygon points="-1,-3 2,0 4,-3"
+               fill="#0e1028" stroke="#cc8844" stroke-width="0.4"/>
+      <text x="-71" y="-7" text-anchor="middle"
+            font-family="monospace" font-size="5.5" fill="#cc8844" font-style="italic">multiple agents, one snail. the ratio holds.</text>
+    </g>
+    <!-- Slime trail -->
+    <line x1="-18" y1="5.5" x2="-2" y2="5.5" stroke="#cc8844" stroke-width="0.6" opacity="0.2"
+          stroke-dasharray="2 2" style="animation: slugTrail 3s linear infinite"/>
+    <!-- Body -->
+    <ellipse cx="3" cy="4.5" rx="5" ry="2.2" fill="#2d4466" opacity="0.5"/>
+    <!-- Shell (spiral) -->
+    <circle cx="1" cy="2" r="3.8" fill="none" stroke="#cc8844" stroke-width="1" opacity="0.45"
+            style="animation: slugGlow 4s ease-in-out infinite"/>
+    <path d="M 1,2 C 2.5,0.5 3.5,1.5 2.5,2.5 C 1.5,3.5 0,3 0.5,2 C 1,1 2,1.5 1.5,2.2"
+          fill="none" stroke="#cc8844" stroke-width="0.6" opacity="0.35"/>
+    <!-- Eye stalks -->
+    <line x1="6" y1="3.5" x2="8.5" y2="1" stroke="#2d4466" stroke-width="0.5" opacity="0.5"/>
+    <line x1="6.5" y1="3" x2="9.5" y2="1.5" stroke="#2d4466" stroke-width="0.5" opacity="0.5"/>
+    <!-- Eyes (tiny glowing dots) -->
+    <circle cx="8.5" cy="1" r="0.6" fill="#82e7fb" opacity="0.7" filter="url(#glow3)"/>
+    <circle cx="9.5" cy="1.5" r="0.6" fill="#82e7fb" opacity="0.7" filter="url(#glow3)"/>
+    <!-- Label -->
+    <text x="0" y="11" text-anchor="middle" font-family="monospace" font-size="5"
+          fill="#cc8844" opacity="0.35">copperslug</text>
+  </g>
 
   <!-- Interactive popup -->
   <g class="svg-popup-btn" transform="translate(888, 10)" style="cursor:pointer">

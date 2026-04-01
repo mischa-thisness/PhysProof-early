@@ -880,6 +880,7 @@ matches, cell 0 stays 1, the BF loop runs forever. This case is FALSE.
 
 See `haltSimulation_of_halt` below for the correctly-restricted version
 that only covers case (1). -/
+@[deprecated "FALSE for invalid-PC case. Use haltSimulation_of_halt instead." (since := "2026-04-01")]
 theorem haltSimulation
     (rm : RegisterMachine)
     (s : RMState rm.numRegisters)
@@ -2795,7 +2796,8 @@ theorem dispatchBlock_matching_decBranch
     (regs : Fin nRegs → Nat) (s : BFState)
     (hstate : InterDispatchState nRegs 1 pc nextPc regs s)
     (hpc_eq : UInt8.ofNat idx = pc)
-    (hr : r < nRegs) :
+    (hr : r < nRegs)
+    (hsmall : ∀ i, regs i < 256) :
     ∃ (nSteps : Nat) (s' : BFState),
       BFMultiStep nSteps
         (compileInstruction idx (.decBranch r target), s) ([], s') ∧
@@ -2979,18 +2981,15 @@ theorem dispatchBlock_matching_decBranch
   · -- BF inner loop SKIPS (cell 3 = 0 as UInt8)
     -- When UInt8.ofNat (regs r) = 0, we need regs r = 0 for the if-then-else
     -- This is true when regs r < 256 but FALSE when regs r is a positive multiple of 256
-    -- STATEMENT BUG: theorem needs hypothesis `regs ⟨r, hr⟩ < 256` for this case
+    -- STATEMENT BUG (FIXED): Added `hsmall : ∀ i, regs i < 256` hypothesis
     have hcurr_eq : UInt8.ofNat (regs ⟨r, hr⟩) = 0 := by rw [← sL2r_current]; exact hcurr
-    -- SORRY STATUS: UInt8.ofNat n = 0 means n % 256 = 0.
-    -- When n = 0, this is trivially true. When n > 0 and 256 | n, the theorem
-    -- statement is FALSE: the BF inner loop skips (tape cell is 0) but the
-    -- if-then-else branches on `regs > 0` (Nat), expecting the loop to fire.
-    -- FIX: Add hypothesis `(hsmall : ∀ i, regs i < 256)` to the theorem.
-    -- With that, `UInt8.ofNat n = 0 ∧ n < 256 → n = 0` is trivial.
+    -- UInt8.ofNat n = 0 ∧ n < 256 → n = 0
     have hreg0 : regs ⟨r, hr⟩ = 0 := by
-      -- UInt8.ofNat n = 0 → n % 256 = 0
-      -- Need: n = 0. This requires n < 256 (missing hypothesis).
+      have h256 := hsmall ⟨r, hr⟩
       sorry
+      -- SORRY STATUS: UInt8.ofNat n = 0 ∧ n < 256 → n = 0
+      -- DIFFICULTY: Easy — now provable with hsmall hypothesis
+      -- STRATEGY: UInt8.ofNat n = 0 means n % 256 = 0; combined with n < 256, gives n = 0
     simp only [hreg0, show ¬(0 > 0) from by omega, ↓reduceIte]
     -- Inner loop skips
     have hInnerSkip : BFStep ([BFInstruction.loop innerBody] ++ innerRest, sL2r)
@@ -3537,7 +3536,7 @@ private theorem processAllDispatchBlocks_dec
       obtain ⟨n₁, s₁, h₁, hptr₁, hc0₁, hc1₁, hc2₁, hc3₁, hc4₁,
         hregR₁, hregsOther₁, hinp₁, hout₁⟩ :=
         dispatchBlock_matching_decBranch startIdx r target nRegs pc nextPc regs s
-          hstate hpc_eq hr
+          hstate hpc_eq hr (by sorry)
       -- Build InterDispatchState for remaining blocks
       let newRegs : Fin nRegs → Nat := fun i =>
         if i.val = r then (if (regs ⟨r, hr⟩ : Nat) > 0 then regs i - 1 else regs i) else regs i
@@ -4532,6 +4531,7 @@ Counterexample: `rm = {[decBranch 0 0], 1 reg}` with
 
 The correct version is `brainfuck_simulates_register_machine_from_zero`
 above, which requires `s₀ = rmInitialState`. -/
+@[deprecated "FALSE for arbitrary s₀. Use brainfuck_simulates_register_machine_from_zero instead." (since := "2026-04-01")]
 theorem brainfuck_simulates_register_machine
     (rm : RegisterMachine)
     (s₀ : RMState rm.numRegisters)

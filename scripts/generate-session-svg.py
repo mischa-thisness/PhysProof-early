@@ -541,6 +541,139 @@ def theme_quote(themes, sn):
     return entry  # (quote_text, attribution, url)
 
 
+def copperslug_quote(info: dict) -> str:
+    """Generate a session-aware quote from Copperslug, the buddy snail.
+
+    Copperslug is a wry, philosophical snail who watches proof sessions unfold.
+    It speaks in short, observant quips — slow wisdom from a creature that
+    knows patience is how you cross any gap.
+    """
+    sn = info['session_num']
+    proved = info['proved_count']
+    open_c = info['open_count']
+    done = info['done_count']
+    agents = info['agent_count']
+    themes = info.get('themes', [])
+    stuck = info.get('stuck_count', 0)
+    strange = info.get('strange_text', '')
+    contagion = info.get('contagion_depth', 0)
+    fossils = len(info.get('failed_strategies', []))
+
+    # Pool of quotes keyed by session conditions
+    # Each is a (condition, [quotes]) pair — first matching condition wins
+    # The session hash picks among the matching quotes for determinism
+    candidates = []
+
+    if proved >= 8:
+        candidates += [
+            "eight stars in one pass. even i felt that.",
+            "the constellation thickens.",
+            "i could feel the type checker purring.",
+        ]
+    elif proved >= 4:
+        candidates += [
+            "not bad for a warm-blooded species.",
+            "four proofs. the trail is warming.",
+            "steady progress. i approve.",
+        ]
+    elif proved == 0 and stuck > 0:
+        candidates += [
+            "some days the shell is heavy.",
+            "stuck is just slow with a deadline.",
+            "i've been on this leaf for hours. i understand.",
+        ]
+    elif proved == 0 and fossils > 0:
+        candidates += [
+            "the fossils remember what didn't work. that's also knowledge.",
+            "failed strategies are just proofs of impossibility.",
+            "even dead ends leave a slime trail.",
+        ]
+    elif proved == 0:
+        candidates += [
+            "not every session needs stars. some need patience.",
+            "the audit sees what the proof doesn't.",
+            "i moved three centimeters today. we both did our best.",
+        ]
+    elif proved == 1:
+        candidates += [
+            "one star. sometimes that's the whole sky.",
+            "one proof at a time. my kind of pace.",
+            "a single step? i respect that.",
+        ]
+
+    if agents >= 6 and not candidates:
+        candidates += [
+            f"{agents} agents. i can barely coordinate my own antennae.",
+            "parallel sessions. as if one dimension of time weren't enough.",
+            "swarm intelligence — spoken like someone who's never been a snail.",
+        ]
+    elif agents > 1 and not candidates:
+        candidates += [
+            "multiple agents, one snail. the ratio holds.",
+            "parallel proofs. i'll catch up eventually.",
+        ]
+
+    if contagion > 40 and not candidates:
+        candidates += [
+            "those red tendrils worry me.",
+            f"{contagion} poisoned nodes. the sorry graph needs healing.",
+            "contagion spreads faster than i move. that's saying something.",
+        ]
+
+    if 'analysis' in themes and not candidates:
+        candidates += [
+            "spectral theory: where even the spectrum has gaps.",
+            "unbounded operators. unbounded patience.",
+        ]
+    if 'computation' in themes and not candidates:
+        candidates += [
+            "brainfuck is turing complete. so is persistence.",
+            "bits all the way down. even under my shell.",
+        ]
+    if 'scaffolding' in themes and not candidates:
+        candidates += [
+            "new files. new possibilities. same snail.",
+            "the skeleton grows before the muscle.",
+        ]
+
+    # Milestone quotes
+    if done > 0 and open_c > 0:
+        pct = done * 100 // (done + open_c)
+        if pct >= 80 and not candidates:
+            candidates += [
+                f"{pct}% done. the finish line is a feeling, not a place.",
+                "the last sorrys are always the hardest.",
+            ]
+        elif pct >= 50 and not candidates:
+            candidates += [
+                "past the halfway mark. downhill from here. i hope.",
+                f"{pct}%. more done than open. momentum.",
+            ]
+
+    # Fallback: session-number-aware generics
+    if not candidates:
+        generics = [
+            "slow and steady proves the theorem.",
+            "every sorry was young once.",
+            "i've seen 120 sessions from this spot. the view improves.",
+            "the mass gap isn't going anywhere. neither am i.",
+            "patience is just applied topology.",
+            "a proof is a path. i know paths.",
+            "the type checker doesn't sleep either.",
+            "lean builds. i wait. we understand each other.",
+            "somewhere in this repo, a sorry becomes a theorem.",
+            "the universe computes. i observe.",
+            "between every two proofs there is a snail's journey.",
+            "information wants to be free. so do i, but the shell stays.",
+        ]
+        candidates = generics
+
+    # Deterministic selection from candidates using session hash
+    h = hashlib.md5(f"copperslug-{sn}-{proved}-{done}".encode()).digest()
+    idx = h[0] % len(candidates)
+    return candidates[idx]
+
+
 def generate_popup_text(info: dict) -> list:
     """Generate explainer popup content listing only elements present in THIS SVG."""
     sn = info['session_num']
@@ -748,6 +881,21 @@ def generate_svg(info: dict) -> str:
         100% { stroke-dashoffset: 0; }
       }'''
 
+    # Copperslug (buddy snail) animation
+    slug_keyframes = '''
+      @keyframes slugCrawl {
+        0%,100% { transform: translateX(0); }
+        50% { transform: translateX(3px); }
+      }
+      @keyframes slugGlow {
+        0%,100% { opacity: 0.5; }
+        50% { opacity: 0.7; }
+      }
+      @keyframes slugTrail {
+        0% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -12; }
+      }'''
+
     parts.append(f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {canvas_w} {canvas_h}" preserveAspectRatio="xMidYMid meet">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -792,7 +940,7 @@ def generate_svg(info: dict) -> str:
       @keyframes waveFloat {{ 0%,100% {{ transform:translateY(0) }} 50% {{ transform:translateY(-1px) }} }}
       @keyframes textGlow {{ 0%,100% {{ opacity:0.5 }} 50% {{ opacity:0.3 }} }}
       @keyframes ringBreathe {{ 0%,100% {{ stroke-opacity:0.2 }} 50% {{ stroke-opacity:0.35 }} }}
-      @keyframes gaugeShine {{ 0%,100% {{ opacity:0.7 }} 50% {{ opacity:0.9 }} }}{token_keyframes}{agent_keyframes}{tree_keyframes}{fracture_keyframes}{tendril_keyframes}{surprise_keyframes}{waveform_keyframes}
+      @keyframes gaugeShine {{ 0%,100% {{ opacity:0.7 }} 50% {{ opacity:0.9 }} }}{token_keyframes}{agent_keyframes}{tree_keyframes}{fracture_keyframes}{tendril_keyframes}{surprise_keyframes}{waveform_keyframes}{slug_keyframes}
       .svg-popup {{ opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }}
       .svg-popup.show {{ opacity: 1; pointer-events: auto; }}
       .svg-popup-btn {{ cursor: pointer; }}
@@ -1428,6 +1576,49 @@ def generate_svg(info: dict) -> str:
 
     # Bottom: quote only (equation removed)
     # (quotes removed — landscape format has no room)
+
+    # ---- Copperslug (Claude Code buddy snail) ----
+    # Sits near bottom-right, above the activity wave, with a speech bubble quote
+    slug_x = canvas_w - 70
+    slug_y = wave_y - 12
+    quote = copperslug_quote(info)
+    # Estimate bubble width from quote length (monospace font-size 5 ~ 3px/char)
+    bubble_w = max(len(quote) * 3.2 + 12, 60)
+    bubble_x = -bubble_w + 5  # bubble extends left from the snail
+    bubble_y = -16  # above the snail
+    # Shell copper tone, body dim blue, trail shimmers
+    parts.append(f'''
+  <!-- Copperslug -->
+  <g transform="translate({slug_x}, {slug_y})" style="animation: slugCrawl 8s ease-in-out infinite">
+    <!-- Speech bubble -->
+    <g opacity="0.6">
+      <rect x="{bubble_x:.0f}" y="{bubble_y}" width="{bubble_w:.0f}" height="13" rx="3"
+            fill="#0e1028" stroke="#cc8844" stroke-width="0.4"/>
+      <polygon points="-1,{bubble_y + 13} 2,{bubble_y + 16} 4,{bubble_y + 13}"
+               fill="#0e1028" stroke="#cc8844" stroke-width="0.4"/>
+      <text x="{bubble_x + bubble_w / 2:.0f}" y="{bubble_y + 9}" text-anchor="middle"
+            font-family="monospace" font-size="5.5" fill="#cc8844" font-style="italic">{quote}</text>
+    </g>
+    <!-- Slime trail -->
+    <line x1="-18" y1="5.5" x2="-2" y2="5.5" stroke="#cc8844" stroke-width="0.6" opacity="0.2"
+          stroke-dasharray="2 2" style="animation: slugTrail 3s linear infinite"/>
+    <!-- Body -->
+    <ellipse cx="3" cy="4.5" rx="5" ry="2.2" fill="#2d4466" opacity="0.5"/>
+    <!-- Shell (spiral) -->
+    <circle cx="1" cy="2" r="3.8" fill="none" stroke="#cc8844" stroke-width="1" opacity="0.45"
+            style="animation: slugGlow 4s ease-in-out infinite"/>
+    <path d="M 1,2 C 2.5,0.5 3.5,1.5 2.5,2.5 C 1.5,3.5 0,3 0.5,2 C 1,1 2,1.5 1.5,2.2"
+          fill="none" stroke="#cc8844" stroke-width="0.6" opacity="0.35"/>
+    <!-- Eye stalks -->
+    <line x1="6" y1="3.5" x2="8.5" y2="1" stroke="#2d4466" stroke-width="0.5" opacity="0.5"/>
+    <line x1="6.5" y1="3" x2="9.5" y2="1.5" stroke="#2d4466" stroke-width="0.5" opacity="0.5"/>
+    <!-- Eyes (tiny glowing dots) -->
+    <circle cx="8.5" cy="1" r="0.6" fill="{primary_bright}" opacity="0.7" filter="url(#glow3)"/>
+    <circle cx="9.5" cy="1.5" r="0.6" fill="{primary_bright}" opacity="0.7" filter="url(#glow3)"/>
+    <!-- Label -->
+    <text x="0" y="11" text-anchor="middle" font-family="monospace" font-size="5"
+          fill="#cc8844" opacity="0.35">copperslug</text>
+  </g>''')
 
     # ---- Popup system ----
     parts.append(f'''

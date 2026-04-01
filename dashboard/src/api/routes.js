@@ -143,10 +143,11 @@ export async function handleApiRequest(request, env, path, url) {
           } catch (e) { /* ignore parse errors */ }
           return Response.json({ ok: true }, { headers: apiHeaders });
         }
-        // Normal events: dedup and append to event list
+        // Normal events: dedup via hash set (O(1) lookup instead of O(n) scan)
         const events = await env.PHYSPROOF.get("events", "json") || [];
-        const isDupe = events.some(e => e.type === event.type && e.target === event.target && e.message === event.message);
-        if (!isDupe) events.push(event);
+        const dedupKey = event.type + '|' + event.target + '|' + event.message;
+        const recentKeys = new Set(events.slice(-100).map(e => e.type + '|' + e.target + '|' + e.message));
+        if (!recentKeys.has(dedupKey)) events.push(event);
         await env.PHYSPROOF.put("events", JSON.stringify(events.slice(-500)));
         await env.PHYSPROOF.put("last-activity", event.received_at);
         return Response.json({ ok: true }, { headers: apiHeaders });

@@ -436,11 +436,15 @@ def main():
     # Cost estimate ($15/MTok output for Opus)
     stats["estimated_cost_usd"] = round(stats["total_tokens"] * 0.000075, 2)
 
+    # Merge with existing papers (preserve papers not touched in this run)
+    merged_files = dict(existing_papers.get("files", {}))
+    merged_files.update(result_files)
+
     # Build output
     db = {
         "generated": datetime.now(timezone.utc).isoformat(),
         "model": MODEL,
-        "files": result_files,
+        "files": merged_files,
         "stats": stats,
     }
 

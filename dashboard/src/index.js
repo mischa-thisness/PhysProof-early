@@ -7,6 +7,18 @@ import { corsHeaders } from './api/cors.js';
 import { FONTS } from './fonts/fonts.js';
 import { MASCOT_SVG } from './assets/mascot.js';
 
+const securityHeaders = {
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.cdnfonts.com; font-src 'self' https://fonts.cdnfonts.com; img-src 'self' data: blob:; connect-src 'self'",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+};
+
+function withSecurityHeaders(headers) {
+  return { ...headers, ...securityHeaders };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -83,7 +95,7 @@ export default {
 
       // Privacy policy (standalone page)
       if (path === "/privacy") {
-        return new Response(PRIVACY_HTML, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" } });
+        return new Response(PRIVACY_HTML, { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" }) });
       }
 
       // Standalone paper view (full-page rendering with KaTeX)
@@ -140,7 +152,7 @@ pb.querySelectorAll(".thm-proof").forEach(function(p){if(p.innerHTML.length>400)
 pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var f=a.getAttribute("data-file");if(f)window.location="/paper?path="+encodeURIComponent(f)})});
 });<\/script>
 </body></html>`;
-        return new Response(paperHtml, { headers: { "Content-Type": "text/html; charset=utf-8" } });
+        return new Response(paperHtml, { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8" }) });
       }
 
       // SPA — serve for all dashboard routes
@@ -156,10 +168,10 @@ pb.querySelectorAll("a.paper-xref").forEach(function(a){a.addEventListener("clic
           }
         } catch (e) { /* Use default description if KV read fails */ }
         return new Response(buildSpaHtml({ ogDescription: ogDesc }), {
-          headers: {
+          headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "no-cache"
-          }
+          })
         });
       }
 

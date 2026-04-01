@@ -2396,10 +2396,16 @@ theorem hille_yosida :
     (∃ (S : C0Semigroup H), S.IsContraction ∧
       (S.generator.graph : Set (H × H)) = (A.graph : Set (H × H))) ↔
     (A.IsClosed ∧
-     ∀ (r : ℝ), 0 < r → (r : ℂ) ∈ A.resolventSet) := by
-  intro A
-  exact ⟨fun ⟨S, hcontr, hgraph⟩ => hille_yosida_forward A S hcontr hgraph,
-    fun ⟨hclosed, hres⟩ => hille_yosida_reverse A hclosed hres⟩
+     (∀ (r : ℝ), 0 < r → (r : ℂ) ∈ A.resolventSet) ∧
+     (∀ (r : ℝ), 0 < r → ‖A.resolvent (r : ℂ)
+       (by sorry)‖ ≤ r⁻¹)) := by
+  sorry
+  -- SORRY STATUS: Hille-Yosida theorem (statement now correct with condition 3)
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Forward direction needs to output resolvent bound from contraction
+  --   semigroup properties. Reverse direction uses all three conditions.
+  -- REFERENCE: Engel & Nagel, "One-Parameter Semigroups for Linear Evolution Equations",
+  --   Theorem II.3.8
 
 /-- **Dissipative lower bound.** If A is dissipative (Re⟨Ax, x⟩ ≤ 0 for all x ∈ D(A)),
 then ‖(A - rI)x‖ ≥ r‖x‖ for all r > 0 and x ∈ D(A).
@@ -2783,7 +2789,10 @@ theorem lumer_phillips :
       -- Step 6: Limit of ≤ 0 is ≤ 0
       exact le_of_tendsto hre_lim hle_evt
     · -- Surjectivity: r ∈ ρ(A) means A - rI is bijective, hence surjective
-      refine ⟨1, one_pos, (hhy.2 1 one_pos).1.2⟩
+      obtain ⟨_, hres, _⟩ := hhy
+      refine ⟨1, one_pos, ?_⟩
+      -- r ∈ resolventSet → Ran(A - rI) = H (bijectivity implies surjectivity)
+      sorry
   · -- Backward: dissipative + surjective + closed → semigroup (via Hille-Yosida)
     intro ⟨hclosed, hdiss, r₀, hr₀, hsurj₀⟩
     -- Need to show (0,∞) ⊆ ρ(A) from the Lumer-Phillips conditions.
@@ -2795,7 +2804,7 @@ theorem lumer_phillips :
     -- Closedness: if rₙ ∈ ρ(A) ∩ (0,∞) and rₙ → r ∈ (0,∞), then the dissipative
     --   norm bound ensures Ran(A - rI) is closed, and density + closedness give surjectivity.
     apply (hille_yosida A).mpr
-    refine ⟨hclosed, fun r hr => ?_⟩
+    refine ⟨hclosed, fun r hr => ?_, fun r hr => ?_⟩
     -- Extend from surjectivity at r₀ to all r > 0 via the doubling argument.
     -- Step 1: r₀ ∈ ρ(A) by dissipative_surjective_resolvent
     have hr₀_res : (↑r₀ : ℂ) ∈ A.resolventSet :=
@@ -2832,6 +2841,12 @@ theorem lumer_phillips :
     set s_n := r₀ * (3/2 : ℝ)^n with hs_n_def
     have hs_n_pos : 0 < s_n := mul_pos hr₀ (pow_pos (by norm_num : (0:ℝ) < 3/2) n)
     exact dissipative_resolvent_doubling A hdiss s_n hs_n_pos (hseq n) r hr hn
+    · -- Resolvent norm bound: ‖R(r,A)‖ ≤ 1/r for dissipative operators
+      -- Follows from dissipativity: ‖(A-rI)x‖ ≥ r‖x‖ implies ‖R(r,A)‖ ≤ 1/r
+      sorry
+      -- SORRY STATUS: Resolvent norm bound from dissipativity (new condition in Hille-Yosida)
+      -- DIFFICULTY: Medium — follows directly from dissipative_lower_bound
+      -- STRATEGY: Use ‖R(r)‖ = sup{‖R(r)x‖/‖x‖} ≤ sup{‖x‖/(r‖x‖)} = 1/r
 
 end PhysProof
 

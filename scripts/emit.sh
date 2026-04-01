@@ -98,16 +98,17 @@ fi
 rm -f "$EMIT_ERR"
 
 # Push to dashboard (fire-and-forget, never block Claude Code)
-curl -s -X POST "${DASH_URL}/api/event" \
+# Use --header @- to avoid SYNC_KEY appearing in ps aux
+printf 'X-Sync-Key: %s\n' "$SYNC_KEY" | curl -s -X POST "${DASH_URL}/api/event" \
     -H "Content-Type: application/json" \
-    -H "X-Sync-Key: ${SYNC_KEY}" \
+    -H @- \
     -d "$PAYLOAD" \
     --max-time 5 \
     > /dev/null 2>&1
 
 # Also append to local activity log
 mkdir -p JOURNAL
-echo "[$(date '+%H:%M:%S')] $EVENT_TYPE | $TARGET | $MESSAGE" >> JOURNAL/activity.log
+printf '[%s] %s | %s | %s\n' "$(date '+%H:%M:%S')" "$EVENT_TYPE" "$TARGET" "$MESSAGE" >> JOURNAL/activity.log
 
 # Piggyback usage stats refresh (cooldown: 60s, background, never block)
 # Skip if this IS a gauge event (context/limits/sysmetrics) to avoid loops
