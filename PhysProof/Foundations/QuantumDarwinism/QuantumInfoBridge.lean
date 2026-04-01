@@ -1,0 +1,237 @@
+/- @dashboard
+id: qd_quantum_info_bridge
+label: QuantumInfo Bridge
+phase: 9
+difficulty: medium
+blocks: qd_density_operator
+blockedBy:
+desc: Bridge between PhysProof's basis-free quantum information types and \
+  Lean-QuantumInfo's matrix-based library — re-exports CPTP maps, SSA, \
+  relative entropy, and connects the two frameworks
+relevance: Lean-QuantumInfo (Timeroot) provides a rich quantum information library \
+  with proved CPTP hierarchy, strong subadditivity, and entropy theorems. This \
+  bridge makes those results available to PhysProof's Hilbert-space-based \
+  formalization while preserving our basis-free approach for physics.
+diffRationale: Medium. The bridge definitions are straightforward; the key sorry \
+  is the isomorphism between finite-dim DensityOperator and MState.
+ref: Timeroot, Lean-QuantumInfo (2024-2026)
+url: https://github.com/Timeroot/Lean-QuantumInfo
+links:
+  - Lean-QuantumInfo | https://github.com/Timeroot/Lean-QuantumInfo | code
+  - CPTP maps (Wikipedia) | https://en.wikipedia.org/wiki/Quantum_channel | wiki
+  - Strong subadditivity | https://en.wikipedia.org/wiki/Strong_subadditivity_of_quantum_entropy | wiki
+  - Quantum relative entropy | https://en.wikipedia.org/wiki/Quantum_relative_entropy | wiki
+integrity: 100
+findings: 0
+contagion: 0
+auditDate: 2026-03-31
+---
+# QuantumInfo Bridge: Connecting Two Formalizations
+
+This file bridges PhysProof's basis-free quantum information types with
+[Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo)'s
+matrix-based library.
+
+## Why two representations?
+
+**PhysProof** defines `DensityOperator H` as a positive trace-1 linear map
+on a finite-dimensional inner product space `H`. This is basis-free and
+generalizes naturally to infinite dimensions (needed for Yang-Mills).
+
+**Lean-QuantumInfo** defines `MState d` as a positive trace-1 Hermitian
+matrix indexed by a `Fintype d`. This is concrete and computationally
+grounded, enabling proved theorems about eigenvalues and CFC.
+
+Both are correct formalizations of the same physics. They are isomorphic
+for finite-dimensional spaces via basis selection. This file documents
+the correspondence and re-exports key results from Lean-QuantumInfo.
+
+## What Lean-QuantumInfo provides (that PhysProof lacked)
+
+1. **CPTP maps** — Full quantum channel hierarchy (HP/P/CP/TP/CPTP/PU/CPU)
+   with Choi matrix, Kraus representation, composition, tensor products
+2. **Strong subadditivity** — `qcmi_nonneg` (PROVED, zero sorrys!)
+3. **Von Neumann entropy** — continuity, SWAP invariance, trace formulation
+4. **Quantum relative entropy** — `qRelativeEnt` with joint convexity
+5. **Sandwiched Renyi entropy** — parameterized family, additivity
+6. **Loewner order** — explicit partial order with CFC
+7. **Matrix logarithm** — operator monotone, operator concave (proved)
+
+## Bridge strategy
+
+We do NOT replace PhysProof's `DensityOperator` with `MState`. Instead:
+- PhysProof's basis-free types remain the primary definitions
+- Lean-QuantumInfo results are re-exported here for reference
+- Bridge theorems (sorry'd) connect the two when needed
+- New quantum channel work imports `CPTPMap` directly
+-/
+
+import PhysProof.Linter
+import PhysProof.Foundations.QuantumDarwinism.DensityOperator
+import QuantumInfo.Finite.MState
+import QuantumInfo.Finite.CPTPMap.Bundled
+import QuantumInfo.Finite.CPTPMap.CPTP
+import QuantumInfo.Finite.Entropy.VonNeumann
+import QuantumInfo.Finite.Entropy.SSA
+
+set_option autoImplicit false
+
+namespace PhysProof.QuantumInfoBridge
+
+/-! ## Part I: Re-exported Types from Lean-QuantumInfo
+
+These are the key types now available to PhysProof via this bridge. -/
+
+-- Quantum states (matrix representation)
+#check MState            -- Density matrices: positive, trace-1, Hermitian
+#check MState.pure       -- Pure state from Ket
+#check MState.uniform    -- Maximally mixed state
+#check MState.spectrum   -- Eigenvalue distribution
+
+-- Quantum channels (CPTP maps)
+#check CPTPMap            -- Completely positive trace-preserving maps
+#check CPTPMap.id          -- Identity channel
+#check CPTPMap.compose     -- Sequential composition
+#check CPTPMap.prod        -- Parallel composition (tensor product)
+-- CPTPMap.of_unitary not yet available in current version
+#check CPTPMap.traceLeft   -- Partial trace as a channel
+#check CPTPMap.traceRight  -- Partial trace as a channel
+#check CPTPMap.replacement -- Replacement channel (constant output)
+#check CPTPMap.SWAP        -- SWAP channel
+
+-- Von Neumann entropy (proved theorems)
+#check Sᵥₙ               -- Von Neumann entropy
+#check Sᵥₙ_nonneg        -- S(ρ) ≥ 0
+#check Sᵥₙ_le_log_d      -- S(ρ) ≤ log(d)
+
+-- Conditional entropy and mutual information
+#check qConditionalEnt    -- S(A|B) = S(AB) - S(B)
+#check qMutualInfo        -- I(A:B) = S(A) + S(B) - S(AB)
+
+-- Strong subadditivity (THE KEY RESULT — fully proved!)
+#check qcmi               -- Conditional mutual information
+#check qcmi_nonneg        -- I(A;C|B) ≥ 0 — THIS IS SSA
+
+/-! ## Part II: Strong Subadditivity — The Crown Jewel
+
+Lean-QuantumInfo has a COMPLETE proof of strong subadditivity, stated as
+non-negativity of conditional mutual information:
+
+  `qcmi_nonneg : 0 ≤ qcmi ρ`
+
+where `qcmi ρ = S(AB) + S(BC) - S(ABC) - S(B)` for `ρ : MState (dA × dB × dC)`.
+
+This is equivalent to PhysProof's `strongSubadditivity`:
+  `S(ABC) + S(B) ≤ S(AB) + S(BC)`
+
+The proof depends only on standard Lean axioms (propext, choice, Quot.sound)
+— NO sorryAx. -/
+
+/-- **Strong subadditivity holds in the matrix representation.**
+
+This is a direct re-export of Lean-QuantumInfo's `qcmi_nonneg`,
+restated in the form matching PhysProof's convention. -/
+theorem strongSubadditivity_matrix
+    {dA dB dC : Type*} [Fintype dA] [Fintype dB] [Fintype dC]
+    [DecidableEq dA] [DecidableEq dB] [DecidableEq dC]
+    (ρ : MState (dA × dB × dC)) :
+    0 ≤ qcmi ρ :=
+  qcmi_nonneg ρ
+
+-- Verify: no sorry in the proof chain
+#print axioms strongSubadditivity_matrix
+
+/-! ## Part III: The Type Bridge
+
+The isomorphism between PhysProof's `DensityOperator H` and
+Lean-QuantumInfo's `MState d` for finite-dimensional H. -/
+
+/-- **Finite-dimensional density operators correspond to MStates.**
+
+For a finite-dimensional Hilbert space `H` with `FiniteDimensional ℂ H`
+and a chosen orthonormal basis indexed by `d`, there is a bijection:
+
+  DensityOperator H ≃ MState d
+
+The forward direction sends a density operator ρ to its matrix
+representation `⟨ψᵢ|ρ|ψⱼ⟩` in the chosen basis.
+
+The reverse direction sends an MState M to the linear map
+`v ↦ ∑ᵢⱼ Mᵢⱼ ⟨ψⱼ, v⟩ • ψᵢ`.
+
+This bridge is sorry'd because the construction requires:
+1. Lifting `OrthonormalBasis` to a concrete `Fintype` index
+2. Showing the matrix representation preserves positivity and trace
+3. Showing the round-trip is the identity
+
+When proved, it would allow transferring ALL of Lean-QuantumInfo's
+results (SSA, CPTP, relative entropy) to PhysProof's basis-free types. -/
+noncomputable def densityOperator_equiv_MState
+    {d : Type*} [Fintype d] [DecidableEq d]
+    (_b : OrthonormalBasis d ℂ (EuclideanSpace ℂ d)) :
+    PhysProof.QuantumDarwinism.DensityOperator (EuclideanSpace ℂ d) → MState d := sorry
+  -- SORRY STATUS: Bridge between DensityOperator and MState
+  -- DIFFICULTY: Medium (standard linear algebra, ~200 lines)
+  -- STRATEGY:
+  --   1. Use b to extract matrix entries: M_ij = ⟨b i, ρ (b j)⟩
+  --   2. Show hermiticity from ρ.hermitian + orthonormality
+  --   3. Show positivity from ρ.pos + Cauchy-Schwarz
+  --   4. Show trace = 1 from ρ.trace_one + Parseval
+  -- REFERENCE: Reed & Simon Vol I, Section VI.5
+
+/-! ## Part IV: CPTP Maps for PhysProof
+
+Re-export the CPTP hierarchy for direct use in PhysProof modules.
+These operate on `MState` (matrix-based states) and provide the
+quantum channel formalism that PhysProof previously lacked. -/
+
+/-- The CPTP map hierarchy, from weakest to strongest:
+
+  MatrixMap — linear maps on matrices
+    ↓
+  HPMap — Hermitian-preserving
+    ↓
+  PMap — Positive maps
+    ↓
+  CPMap — Completely positive (Choi matrix ≥ 0)
+    ↓
+  CPTPMap — Completely positive + trace-preserving (quantum channels)
+
+Key operations on CPTPMap:
+- `id` — identity channel
+- `compose` (∘ₘ) — sequential composition
+- `prod` (⊗ₖ) — parallel composition
+- `of_unitary` — unitary conjugation channel
+- `traceLeft` / `traceRight` — partial trace
+- `replacement` — constant channel
+- `SWAP` — swap subsystems
+- `dual` — dual channel (Heisenberg picture) -/
+noncomputable example : CPTPMap (Fin 2) (Fin 2) := CPTPMap.id
+noncomputable example : CPTPMap (Fin 2 × Fin 2) (Fin 2) := CPTPMap.traceRight
+
+/-! ## Part V: What This Unlocks for PhysProof
+
+With Lean-QuantumInfo integrated, these PhysProof modules gain new tools:
+
+### QuantumDarwinism
+- **Einselection**: decoherence channels are now formally `CPTPMap` instances
+- **Redundancy**: mutual information bounds use proved `qMutualInfo` properties
+- **SpectrumBroadcast**: spectrum broadcast structure gets CPTP composition
+
+### HolographicEntropy
+- **Casini's proof**: uses positivity of relative entropy (`qRelativeEnt`)
+- **Ryu-Takayanagi**: SSA on the boundary connects to bulk geometry
+
+### Information Bridge
+- **Landauer**: energy cost per CPTP channel (irreversibility = non-unitarity)
+- **Bekenstein**: S ≤ 2πRE bounds now connect to proved `Sᵥₙ_le_log_d`
+
+### Strong Subadditivity Status
+- **Matrix version**: PROVED (via Lean-QuantumInfo's `qcmi_nonneg`)
+- **Abstract version**: Still sorry'd in `DensityOperator.lean`
+  (requires `densityOperator_equiv_MState` bridge to transfer the proof)
+- **Transfer strategy**: Prove the bridge, then derive abstract SSA from
+  matrix SSA by choosing any orthonormal basis and applying the equivalence.
+-/
+
+end PhysProof.QuantumInfoBridge

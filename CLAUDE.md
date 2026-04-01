@@ -38,7 +38,7 @@ Before marking any task complete, show validation output: for HTML/JS, open the 
 
 ### lakefile.toml
 
-Current config: Mathlib v4.29.0-rc6, `autoImplicit = false`, `relaxedAutoImplicit = false`.
+Current config: Mathlib v4.29.0-rc6, [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (local fork bumped to v4.29.0-rc6), `autoImplicit = false`, `relaxedAutoImplicit = false`.
 
 ```bash
 lake update
@@ -589,6 +589,7 @@ The information-theoretic bridge between computation and physics.
 
 **Phase 6D: Quantum Darwinism (classicality from quantum)**
 - `QuantumDarwinism/DensityOperator.lean` — Density matrices, partial trace, von Neumann entropy, mutual info
+- `QuantumDarwinism/QuantumInfoBridge.lean` — Bridge to Lean-QuantumInfo: CPTP maps, SSA (proved!), relative entropy
 - `QuantumDarwinism/Einselection.lean` — Pointer states, decoherence, predictability sieve, no-broadcast
 - `QuantumDarwinism/Redundancy.lean` — Redundancy R_δ, QD condition, info plateau, generic emergence
 - `QuantumDarwinism/SpectrumBroadcast.lean` — Spectrum broadcast structure, strong QD, SBS characterization

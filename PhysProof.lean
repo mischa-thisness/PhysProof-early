@@ -139,6 +139,7 @@ import PhysProof.Foundations.Probability.BornRuleFromBits
 
 -- Foundations: Quantum Darwinism (Phase 6D — classicality from quantum)
 import PhysProof.Foundations.QuantumDarwinism.DensityOperator
+import PhysProof.Foundations.QuantumDarwinism.QuantumInfoBridge
 import PhysProof.Foundations.QuantumDarwinism.Einselection
 import PhysProof.Foundations.QuantumDarwinism.Redundancy
 import PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast

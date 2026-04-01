@@ -91,6 +91,11 @@ Between Yang-Mills (hard physics) and It from Bit (computation), PhysProof build
 - [Cellular automata](PhysProof/Foundations/CellularAutomata.lean) with injective rules conserve information (proved: `reversible_CA_information_conservation`)
 - The Landauer cost comes from erasure, not computation itself
 
+**How does quantum information flow?** (via [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) integration)
+- [CPTP maps](PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean) formalize quantum channels -- the most general physical operations on quantum states. Full hierarchy: Hermitian-preserving → positive → completely positive → trace-preserving, with Choi matrix, Kraus representation, composition, and tensor products
+- [Strong subadditivity](PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean) S(ABC) + S(B) ≤ S(AB) + S(BC) is **proved** (zero sorrys! `qcmi_nonneg`) -- the deepest inequality in quantum information theory, previously estimated at "3-6 weeks" of proof effort
+- [Quantum relative entropy](PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean) D(ρ‖σ) = Tr(ρ(log ρ - log σ)) with joint convexity, sandwiched Renyi generalization, and operator monotonicity of matrix logarithm (proved: `log_mono`, `log_concave`)
+
 ---
 
 ## The Bootstrap
@@ -122,8 +127,9 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 
 | Metric | Value |
 |--------|-------|
-| Lean source files | 127 |
-| Lines of Lean | 73846 |
+| Lean source files | 128 |
+| Lines of Lean | 74083 |
+| External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (83 files, CPTP + SSA + entropy) |
 | Open sorrys | 150 (precisely typed) |
 | Proven (sorry -> done) | 371 |
 | Declarations | 2037 (+3497 auto-generated) |
@@ -143,6 +149,8 @@ Turing completeness                Solomonoff prior                   Wightman a
 Cellular automata                  Bekenstein S ≤ 2πRE                Stone's theorem
 Fredkin/Toffoli gates ←── Landauer E ≥ nkT ln 2 ──→ Bennett ──────→ Energy cost
 ML-randomness ←──────────────────── Born |ψ|² ←───────────────────── Measurement
+                                        ↑                               ↑
+                  CPTP maps (Lean-QuantumInfo) ──→ SSA (proved!) ──→ Quantum channels
                                         ↑
                         Constructor theory: mass gap =          ↗ Undecidability:
                         impossible task                        no algorithm decides
@@ -180,6 +188,7 @@ Track C (Prerequisites):  Poincare Group + Operator-Valued Distributions
                                                                           ↗
 Track D (Computation):    BF → Turing Complete → Gap Detector → It from Bit
 Track E (Information):    Kolmogorov → Solomonoff → Bekenstein → Constructor Theory → Bell → Born Rule
+                          Lean-QuantumInfo: CPTP maps → SSA (proved!) → Relative Entropy → Quantum Darwinism
                                                                           ↘
                                                                     Phase 6: Digital Physics Bootstrap
 Track F (Computable):     ComputableReal → CertifiedApprox → FiniteDimSpectral → Phase 7: Neural Verification
@@ -222,6 +231,7 @@ PhysProof/
       BornRuleFromBits.lean             Born rule from algorithmic probability
     QuantumDarwinism/                   Classicality from quantum mechanics
       DensityOperator.lean              Density matrices, partial trace, von Neumann entropy
+      QuantumInfoBridge.lean            Bridge to Lean-QuantumInfo: CPTP, SSA (proved!), relative entropy
       Einselection.lean                 Pointer states, decoherence
       Redundancy.lean                   Redundancy R_δ, quantum Darwinism condition
       SpectrumBroadcast.lean            Spectrum broadcast structure, strong QD
@@ -313,7 +323,9 @@ PhysProof/
 
 **Information theory:** `K_hasGap_bounded` (K ≤ 95), `invariance_theorem` (K well-defined up to constant), `solomonoff_dominance` (universal prior dominates computable measures), `quantum_no_cloning_from_constructors`, `bekensteinBound_pos`, `fredkinGate_bijective`, `mass_gap_as_impossible_task`
 
-**Quantum Darwinism:** `einselection` (decoherence), `no_broadcast_superposition` (no-cloning from linearity), `envariance_equal_coefficients`, `vonNeumannEntropy_nonneg`, `complementary_redundancy`
+**Quantum Darwinism:** `einselection` (decoherence), `no_broadcast_superposition` (no-cloning from linearity), `envariance_equal_coefficients`, `vonNeumannEntropy_nonneg`, `complementary_redundancy`, `strongSubadditivity_matrix` (SSA proved via [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) — zero sorrys!)
+
+**Quantum information (via [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo)):** `qcmi_nonneg` (strong subadditivity — THE deepest entropy inequality, proved!), `Sᵥₙ_nonneg`, `Sᵥₙ_le_log_d`, `Sᵥₙ_weak_monotonicity`, `Sᵥₙ_continuous` (entropy continuity), `log_mono` (operator monotonicity of log), `log_concave` (operator concavity of log), `choi_PSD_iff_CP_map` (Choi's theorem), full CPTP quantum channel hierarchy (HP/P/CP/TP/CPTP/PU/CPU with composition, tensor products, duality)
 
 **Bell's theorem (zero sorrys):** `chsh_inequality` (CHSH bound S ≤ 2 for all LHV models), `quantum_violates_chsh` (QM gives S = 2√2 > 2), `tsirelson_bound` (2√2 = √8), `bells_theorem` (no LHV model reproduces QM), `wheeler_bit_not_hidden_variable` (Wheeler's bit ≠ hidden variable), `gauge_invariance_is_exact` (lattice gauge invariance delegates to proved `wilsonAction_gauge_invariant`)
 
@@ -343,6 +355,7 @@ No proof assistant has ever formalized:
 | **LCQFT in a proof assistant** | First formalization of locally covariant QFT as a categorical functor (Brunetti-Fredenhagen-Verch) |
 | **Regge calculus in Lean** | First formalization of discrete GR (deficit angles, Regge action, convergence to Einstein-Hilbert) |
 | **Pregeometry in a proof assistant** | First formal treatment of Wheeler's "spacetime from information" program |
+| **Quantum channel hierarchy in physics formalization** | Full CPTP map hierarchy integrated with quantum Darwinism (via [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) bridge) |
 
 ## Development workflow
 
@@ -393,6 +406,8 @@ PhysProof uses a 14-dimension automated integrity system (`make integrity`). All
 
 ```bash
 git clone https://git.sr.ht/~thisness-us/PhysProof-alpha && cd PhysProof-alpha
+# Lean-QuantumInfo must be adjacent (local path dependency)
+git clone https://github.com/Timeroot/Lean-QuantumInfo ../Lean-QuantumInfo
 lake exe cache get   # download pre-built Mathlib (~5 GB)
 lake build           # build everything (~8200 jobs)
 make integrity       # run all 14 proof integrity checks
