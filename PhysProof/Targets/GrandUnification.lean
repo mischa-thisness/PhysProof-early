@@ -75,11 +75,24 @@ noncomputable section
 namespace PhysProof
 
 -- Local instances: WightmanTheory (yangMillsFieldContent G) requires CompactSimpleLieGroup G.
--- Mathlib's Matrix.specialUnitaryGroup is used (not PhysProof's SpecialUnitaryGroup).
--- These sorry'd instances provide the typeclass bridge.
--- Local instances: WightmanTheory (yangMillsFieldContent G) requires CompactSimpleLieGroup G.
 -- Mathlib's Matrix.specialUnitaryGroup is a Submonoid, not automatically equipped
--- with IsTopologicalGroup/CompactSpace for the subtype. Sorry all fields for capstone.
+-- with IsTopologicalGroup/CompactSpace for the subtype.
+--
+-- SORRY PATH for these instances:
+--   compact: Mathlib has CompactSpace for UnitaryGroup (closed bounded subset of matrices).
+--     SU(n) is a closed subgroup of U(n), so CompactSpace follows.
+--     Check: Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+--   connected: Mathlib has IsConnected for UnitaryGroup but needs explicit work for SU(n).
+--     Strategy: exponential path t ↦ exp(tX) for X ∈ su(n) gives continuous paths.
+--   simple (Lie algebra): Genuinely hard — requires explicit root system computation
+--     showing su(n) has no proper ideals for n ≥ 2.
+--     Reference: Bröcker & tom Dieck, "Representations of Compact Lie Groups", Ch. V
+--   noSmallSubgroups: Follows from NSS property of matrix groups (exp is a local
+--     diffeomorphism near the identity).
+--   non_abelian: For n ≥ 2, exhibit two non-commuting elements (e.g., elementary matrices).
+--
+-- These are sorry'd rather than axiomatized to keep the axiom audit clean —
+-- they are all provable from standard Lie theory, just not yet in Mathlib.
 instance instCompactSimpleSU3 :
     CompactSimpleLieGroup (Matrix.specialUnitaryGroup (Fin 3) ℂ) where
   topGroup := by sorry

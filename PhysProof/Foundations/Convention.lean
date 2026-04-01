@@ -73,6 +73,30 @@ TEXTBOOK: Misner, Thorne & Wheeler, Gravitation (1973)
 
 namespace PhysProof
 
+/-! ### Convention: Natural Units
+
+Throughout PhysProof, we work in natural units where ℏ = c = 1.
+This is standard in QFT formalization (Reed & Simon, Streater-Wightman).
+The `Units.lean` file provides the typed unit system for when explicit
+units are needed (e.g., `Validation/` tests against experimental data). -/
+
+/-! ### Convention: Inner Product
+
+We use Mathlib's inner product convention, which is conjugate-linear
+in the FIRST argument and linear in the SECOND:
+
+  `@inner ℂ H _ x y = conj(x) · y`
+
+This matches the mathematics convention (Reed & Simon) but differs
+from the physics convention (Peskin & Schroeder) where `⟨φ|ψ⟩` is
+linear in the second (ket) argument.
+
+The bra-ket translation: `⟨φ|A|ψ⟩ = @inner ℂ H _ φ (A ψ)`.
+
+Note: Mathlib's `inner` is `inner_product_space.inner` which is
+sesquilinear: `inner (a • x) y = conj a * inner x y` and
+`inner x (a • y) = a * inner x y`. -/
+
 /-! ### Index types -/
 
 /-- Spacetime indices μ, ν ∈ {0, 1, 2, 3}.

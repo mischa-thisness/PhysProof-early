@@ -55,6 +55,7 @@ import PhysProof.Algebra.LieGroup.MatrixLieGroup
 import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Algebra.LieGroup.Representations
 import PhysProof.Linter
+import Mathlib.Util.AssertNoSorry
 
 noncomputable section
 
@@ -460,3 +461,10 @@ theorem weinbergAngle_GUT_value : weinbergAngle_GUT = 3 / 8 := rfl
 #check weinbergAngle_GUT
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry smKernel_order
+end PhysProof
+-- ============================================================

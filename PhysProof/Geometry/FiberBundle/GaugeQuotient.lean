@@ -35,7 +35,7 @@ which already defines `GaugeEquivalent`, `GaugeOrbit`, and proves the equivalenc
 relation properties (`gaugeEquivalent_equiv`). We use `Quotient` to construct the
 type-theoretic quotient.
 
--- SORRY STATUS: The quotient type is well-defined but downstream usage (lifting
+-- FUTURE WORK: The quotient type is well-defined but downstream usage (lifting
 -- the Yang-Mills action to the quotient, showing the quotient is a smooth manifold)
 -- requires significant work on infinite-dimensional manifold theory.
 -- DIFFICULTY: Very hard (the moduli space A/G has singularities at reducible connections)

@@ -59,7 +59,7 @@ theorem latticeGapSurvivesContinuumLimit
     (latticeGap : ℝ → ℝ)
     (huniform : ∀ (a : ℝ), 0 < a → gapBound ≤ latticeGap a) :
     ∀ (a : ℝ), 0 < a → 0 < latticeGap a := by
-  -- SORRY STATUS: The uniform bound gives positivity immediately.
+  -- NOTE: The uniform bound gives positivity immediately via linarith.
   -- The HARD part (not yet stated) is proving the uniform bound itself
   -- from cluster expansion + RG analysis.
   -- DIFFICULTY: The statement above is trivial from huniform. The real

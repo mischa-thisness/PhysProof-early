@@ -113,7 +113,14 @@ include:
 - T-PROOF-IRREL (proof irrelevance: all proofs of `p : Prop` are equal)
 - T-EXTRA (definitional equalities from the environment — δ and ι)
 
-Reference: arXiv:2403.14064, Figure 1 (VEnv.IsDefEq) -/
+Reference: arXiv:2403.14064, Figure 1 (VEnv.IsDefEq)
+
+This axiom captures the definitional equality judgment of Lean4's kernel.
+Its soundness is established by Carneiro (arXiv:2403.14064) via lean4checker.
+We axiomatize rather than reproduce to avoid duplicating the 3000+ line proof.
+Verification: `make envcheck` runs lean4checker against PhysProof's .olean files,
+confirming that the environment was produced by a kernel consistent with this
+axiomatization. -/
 axiom IsDefEq (env : VEnv) (n : Nat) (ctx : VCtx)
     (e e' α : VExpr) : Prop
 

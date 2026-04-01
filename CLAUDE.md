@@ -1180,7 +1180,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-31T22:07:34-06:00 -->
+<!-- Last updated: 2026-04-01T14:36:38-06:00 -->
 
 ## Current Project State
 
@@ -1188,33 +1188,30 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 150
-- Done: 443 (genuine proofs)
+- Open: 153
+- Done: 437 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 150
+- Ready: 153
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `smKernel_order` — session 121
+- `SMKernel.Normal` — session 121
+- `hF_cont` — session 121
+- `hS_mono` — session 121
+- `hS_bdd` — session 121
+- `spectralUnitaryGroup_strong_continuity` — session 121
 - `coveringFamily_disjoint` — session 119
 - `coveringFamily_iUnion_eq` — session 119
 - `coveringFamily_partial_sum` — session 119
 - `sum_norm_sq_proj_mono` — session 118
 - `integralDomain.zero_mem'` — session 118
 - `integralDomain.add_mem'` — session 118
-- `integralDomain.smul_mem'` — session 118
-- `so3_trace_givens12` — session 118
-- `inclSM_SU5_mem` — session 118
-- `fiveBarRep.map_one'` — session 118
-- `fiveBarRep.map_mul'` — session 118
-- `OS_contraction_property` — session 118
 
 ### Sessions Completed
-       120 sessions
+       121 sessions
 
 ### Next Priority
-1. **Fix `norm_sq_stepApprox_diff_le` statement** — add Continuous f hypothesis, use modulus of continuity bound (session 119 finding)
-2. **SpectralMeasure critical path** — 9 sorrys, all genuinely hard, requires manual proof work
-3. **SpectralTheorem** — 14 sorrys, all private, all failed audit
-4. **FockSpace** — 11 sorrys, all failed audit. Mathlib-blocked (session 119)
-5. **GapCorrectnessComputation** — 8 sorrys (BF execution), all private, may benefit from native_decide but audit timeout
+1. **norm_sq_stepApprox_diff_le → cauchySeq_stepApprox**: THE critical path blocker. Everything downstream (integralBounded_comp/adjoint, pvmIntegralMap linearity, spectralGenerator_extends) is gated on this chain. Strategy: split into inner (uniform continuity on compacts) and outer (annular norm decay) contributions.
+2. **Add Continuous f to pvmIntegralMap**: The private def lacks this hypothesis but needs it for convergence. Adding it propagates cleanly (pvmIntegralOp and integralBounded don'
