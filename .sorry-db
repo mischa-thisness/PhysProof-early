@@ -1,11 +1,11 @@
 {
-  "generated": "2026-03-31T17:23:33.595783",
+  "generated": "2026-03-31T20:01:10.731178",
   "stats": {
-    "total": 153,
-    "total_sorry_tokens": 222,
-    "done": 440,
+    "total": 150,
+    "total_sorry_tokens": 219,
+    "done": 443,
     "vacuous": 0,
-    "ready": 153,
+    "ready": 150,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -17,10 +17,10 @@
         "done_tokens": 29
       },
       "1": {
-        "open": 42,
-        "done": 96,
-        "open_tokens": 53,
-        "done_tokens": 96
+        "open": 39,
+        "done": 99,
+        "open_tokens": 50,
+        "done_tokens": 99
       },
       "2": {
         "open": 14,
@@ -4442,7 +4442,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 601,
+      "line": 606,
       "name": "theorem cauchySeq_stepApprox",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox",
@@ -4480,7 +4480,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 614,
+      "line": 624,
       "name": "def pvmIntegralMap",
       "kind": "def",
       "decl_name": "pvmIntegralMap",
@@ -4518,7 +4518,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 621,
+      "line": 631,
       "name": "theorem norm_pvmIntegralMap_le",
       "kind": "theorem",
       "decl_name": "norm_pvmIntegralMap_le",
@@ -4556,7 +4556,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 626,
+      "line": 636,
       "name": "def pvmIntegralOp",
       "kind": "def",
       "decl_name": "pvmIntegralOp",
@@ -4594,7 +4594,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 635,
+      "line": 645,
       "name": "def sesquilinearFormOfBounded",
       "kind": "def",
       "decl_name": "sesquilinearFormOfBounded",
@@ -4642,7 +4642,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 640,
+      "line": 650,
       "name": "def integralBounded",
       "kind": "def",
       "decl_name": "integralBounded",
@@ -4680,13 +4680,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 717,
+      "line": 774,
       "name": "theorem coveringFamily_disjoint",
       "kind": "theorem",
       "decl_name": "coveringFamily_disjoint",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Helper: disjoint intervals covering \u211d. g(2k) = [k, k+1), g(2k+1) = [-(k+1), -k).",
       "strategy": "",
       "reference": "",
@@ -4703,7 +4703,7 @@
         "spectral_thm"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T20:01:10.672596",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4714,17 +4714,19 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "key_symbols": [],
+      "suggested_imports": []
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 720,
+      "line": 815,
       "name": "theorem coveringFamily_iUnion_eq",
       "kind": "theorem",
       "decl_name": "coveringFamily_iUnion_eq",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Helper: disjoint intervals covering \u211d. g(2k) = [k, k+1), g(2k+1) = [-(k+1), -k).",
       "strategy": "",
       "reference": "",
@@ -4741,7 +4743,7 @@
         "spectral_thm"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T20:01:10.672609",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4752,17 +4754,19 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "key_symbols": [],
+      "suggested_imports": []
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 724,
+      "line": 939,
       "name": "theorem coveringFamily_partial_sum",
       "kind": "theorem",
       "decl_name": "coveringFamily_partial_sum",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Partial sum of covering family gives [-n, n).",
       "strategy": "",
       "reference": "",
@@ -4779,7 +4783,7 @@
         "spectral_thm"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-03-31T20:01:10.672616",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4790,11 +4794,13 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "key_symbols": [],
+      "suggested_imports": []
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 753,
+      "line": 1001,
       "name": "theorem integralBounded_one",
       "kind": "theorem",
       "decl_name": "integralBounded_one",
@@ -4832,7 +4838,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 780,
+      "line": 1028,
       "name": "theorem integralBounded_comp",
       "kind": "theorem",
       "decl_name": "integralBounded_comp",
@@ -4870,7 +4876,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 792,
+      "line": 1040,
       "name": "theorem integralBounded_adjoint",
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
@@ -4908,7 +4914,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 820,
+      "line": 1068,
       "name": "def integralDomain",
       "kind": "def",
       "decl_name": "integralDomain",
@@ -4946,7 +4952,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 855,
+      "line": 1103,
       "name": "theorem integralDomain_dense",
       "kind": "theorem",
       "decl_name": "integralDomain_dense",
@@ -4984,7 +4990,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 858,
+      "line": 1106,
       "name": "theorem cauchySeq_truncIntegrals",
       "kind": "theorem",
       "decl_name": "cauchySeq_truncIntegrals",
@@ -5022,7 +5028,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 864,
+      "line": 1112,
       "name": "def integralLinearMap",
       "kind": "def",
       "decl_name": "integralLinearMap",
@@ -5060,7 +5066,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 871,
+      "line": 1119,
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
@@ -15004,7 +15010,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 160,
+      "line": 161,
       "name": "theorem inclSM_SU5_mem",
       "kind": "theorem",
       "decl_name": "inclSM_SU5_mem",
@@ -15041,7 +15047,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 206,
+      "line": 207,
       "name": "def inclSM",
       "kind": "def",
       "decl_name": "inclSM",
@@ -15081,7 +15087,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 248,
+      "line": 249,
       "name": "theorem inclSM_kernel_isZ6",
       "kind": "theorem",
       "decl_name": "inclSM_kernel_isZ6",
@@ -15117,7 +15123,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 262,
+      "line": 263,
       "name": "theorem inclSM_quotient_injective",
       "kind": "theorem",
       "decl_name": "inclSM_quotient_injective",
@@ -15157,7 +15163,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 290,
+      "line": 291,
       "name": "def fiveBarRep",
       "kind": "def",
       "decl_name": "fiveBarRep",
@@ -24123,7 +24129,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 14
+      "sorry_count": 11
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",

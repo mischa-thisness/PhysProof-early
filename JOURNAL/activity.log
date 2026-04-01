@@ -3110,3 +3110,141 @@ Target picked: pushforward_integralBounded_eq in SpectralTheorem.lean
 [17:21:03] proved | yosida_approx_converges_on_domain | 22 lines — direct reduction: A_r(x) = -r·R(Ax), so A_r(x)-Ax = J_r(Ax)-Ax → 0 by yosida_approx_identity.
 [17:22:17] limits |  | 5h:24/100/0,7d:3/100/578263
 [17:23:30] limits |  | 5h:24/100/0,7d:3/100/578190
+[17:23:36] session_end | 118 | Fix 17 pre-existing build errors (DensityOperator, HardwareInTheLoop, Linter), then parallel proof session on SpectralMeasure critical path + 4 other files. Pantograph integration and audit tooling.. 0 open, 0 done
+[17:23:37] limits |  | 5h:24/100/0,7d:3/100/578183
+[17:27:12] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[17:27:13] lakebuild | full | FAIL 0
+0 errors: 
+[17:33:17] context |  | 0/1000000
+[17:33:18] limits |  | 5h:24/100/0,7d:3/100/577601
+[17:33:19] build | 119 | session start: 3 build errors
+[17:33:20] limits |  | 5h:24/100/0,7d:3/100/577599
+[17:34:34] limits |  | 5h:24/100/0,7d:3/100/577526
+[17:35:22] session_start | Session 119 | Pantograph audit sweep in progress. 3 build errors to fix. 153 open sorrys, 440 done.
+[17:35:23] limits |  | 5h:24/100/0,7d:3/100/577477
+[17:35:23] context |  | est/1000000
+[17:35:47] limits |  | 5h:24/100/0,7d:3/100/577452
+[17:36:35] build | all files | Build clean: 0 errors, 8259 jobs. Fixed 1 stale assert_no_sorry guard (integralBounded_one transitive sorry).
+[17:37:00] limits |  | 5h:24/100/0,7d:3/100/577379
+[17:38:14] limits |  | 5h:24/100/0,7d:3/100/577305
+[17:39:28] limits |  | 5h:24/100/0,7d:3/100/577231
+[17:40:42] limits |  | 5h:24/100/0,7d:3/100/577158
+[17:41:55] limits |  | 5h:24/100/0,7d:3/100/577084
+[17:43:08] limits |  | 5h:24/100/0,7d:3/100/577011
+[17:44:11] insight | Pantograph | Third false-positive category: sorry'd DEFINITIONS. HasDynkinType := sorry (type Prop), so exact? finds PEmpty (any Prop works). For def sorrys, exact? success is meaningless — the def body needs to be filled, not 'proved'. Audit must skip def/instance sorrys.
+[17:44:23] limits |  | 5h:24/100/0,7d:3/100/576938
+[17:45:36] limits |  | 5h:24/100/0,7d:3/100/576863
+[17:46:50] limits |  | 5h:24/100/0,7d:3/100/576790
+[17:48:04] limits |  | 5h:24/100/0,7d:3/100/576716
+[17:49:19] limits |  | 5h:24/100/0,7d:3/100/576641
+[17:50:32] limits |  | 5h:24/100/0,7d:3/100/576567
+[17:51:46] limits |  | 5h:24/100/0,7d:3/100/576493
+[17:53:00] limits |  | 5h:24/100/0,7d:3/100/576420
+[17:53:53] stuck | FockSpace | All 11 sorrys blocked: Mathlib v4.29 lacks InnerProductSpace on SymmetricPower/ExteriorPower. Root cause: PiTensorProduct.lift only handles multilinear, not conjugate-multilinear maps. Need either Mathlib contribution or symmetrization projector approach.
+[17:54:14] limits |  | 5h:24/100/0,7d:3/100/576346
+[17:55:27] limits |  | 5h:24/100/0,7d:3/100/576272
+[17:56:41] limits |  | 5h:24/100/0,7d:3/100/576198
+[17:57:55] limits |  | 5h:24/100/0,7d:3/100/576125
+[17:59:08] limits |  | 5h:24/100/0,7d:3/100/576051
+[18:00:24] limits |  | 5h:24/100/0,7d:3/100/575975
+[18:01:39] limits |  | 5h:24/100/0,7d:3/100/575901
+[18:02:52] limits |  | 5h:24/100/0,7d:3/100/575827
+[18:04:06] limits |  | 5h:24/100/0,7d:3/100/575753
+[18:05:21] limits |  | 5h:24/100/0,7d:3/100/575679
+[18:06:35] limits |  | 5h:24/100/0,7d:3/100/575604
+[18:07:50] limits |  | 5h:24/100/0,7d:3/100/575530
+[18:09:05] limits |  | 5h:24/100/0,7d:3/100/575454
+[18:10:21] limits |  | 5h:24/100/0,7d:3/100/575379
+[18:11:39] limits |  | 5h:24/100/0,7d:3/100/575300
+[18:12:53] limits |  | 5h:24/100/0,7d:3/100/575226
+[18:14:07] limits |  | 5h:24/100/0,7d:3/100/575152
+[18:15:21] limits |  | 5h:24/100/0,7d:3/100/575079
+[18:16:34] limits |  | 5h:24/100/0,7d:3/100/575005
+[18:17:48] limits |  | 5h:24/100/0,7d:3/100/574932
+[18:19:02] limits |  | 5h:24/100/0,7d:3/100/574858
+[18:20:15] limits |  | 5h:24/100/0,7d:3/100/574784
+[18:21:29] limits |  | 5h:24/100/0,7d:3/100/574711
+[18:22:42] limits |  | 5h:24/100/0,7d:3/100/574637
+[18:23:56] limits |  | 5h:24/100/0,7d:3/100/574563
+[18:25:11] limits |  | 5h:24/100/0,7d:3/100/574489
+[18:26:25] limits |  | 5h:24/100/0,7d:3/100/574414
+[18:27:39] limits |  | 5h:24/100/0,7d:3/100/574340
+[18:28:53] limits |  | 5h:24/100/0,7d:3/100/574267
+[18:30:07] limits |  | 5h:24/100/0,7d:3/100/574193
+[18:31:20] limits |  | 5h:24/100/0,7d:3/100/574119
+[18:32:33] limits |  | 5h:24/100/0,7d:3/100/574046
+[18:33:51] limits |  | 5h:24/100/0,7d:3/100/573968
+[18:35:05] limits |  | 5h:24/100/0,7d:3/100/573895
+[18:36:19] limits |  | 5h:24/100/0,7d:3/100/573821
+[18:37:33] limits |  | 5h:24/100/0,7d:3/100/573747
+[18:37:48] proved | coveringFamily_disjoint | Pairwise disjoint covering intervals via injective integer left-endpoint map + unit interval disjointness. 4 cases: even/odd × even/odd.
+[18:37:49] proved | coveringFamily_iUnion_eq | Union of covering intervals = Set.univ via floor function. Positive reals: [floor(t), floor(t)+1). Negative: same.
+[18:37:49] proved | coveringFamily_partial_sum | First 2n covering projections sum to E([-n,n)) via restricted family + proj_finite_sum.
+[18:37:50] counterexample | norm_sq_stepApprox_diff_le | STATEMENT BUG: bound 4C²·(annular norm) is FALSE for general bounded f. Inner refinement diff contributes 4C²·‖E([-n,n))x‖² not controlled by annular term. Correct bound needs Continuous f hypothesis (modulus of continuity).
+[18:38:46] limits |  | 5h:100/100/4873,7d:24/100/573673
+[18:40:00] limits |  | 5h:100/100/4800,7d:24/100/573599
+[18:41:14] limits |  | 5h:100/100/4726,7d:24/100/573526
+[18:42:28] limits |  | 5h:100/100/4652,7d:24/100/573452
+[18:43:42] limits |  | 5h:100/100/4578,7d:24/100/573378
+[18:45:00] limits |  | 5h:100/100/4500,7d:24/100/573299
+[18:46:15] limits |  | 5h:100/100/4425,7d:24/100/573225
+[18:47:28] limits |  | 5h:100/100/4352,7d:24/100/573151
+[18:48:42] limits |  | 5h:100/100/4277,7d:24/100/573077
+[18:49:56] limits |  | 5h:100/100/4203,7d:24/100/573003
+[18:51:13] limits |  | 5h:100/100/4127,7d:24/100/572926
+[18:52:28] limits |  | 5h:100/100/4052,7d:24/100/572852
+[18:53:43] limits |  | 5h:100/100/3977,7d:24/100/572777
+[18:54:56] limits |  | 5h:100/100/3903,7d:24/100/572703
+[18:56:13] limits |  | 5h:100/100/3826,7d:24/100/572626
+[18:57:27] limits |  | 5h:100/100/3753,7d:24/100/572553
+[18:58:41] limits |  | 5h:100/100/3679,7d:24/100/572479
+[18:59:54] limits |  | 5h:100/100/3606,7d:24/100/572406
+[19:01:08] limits |  | 5h:100/100/3532,7d:24/100/572332
+[19:02:22] limits |  | 5h:100/100/3458,7d:24/100/572258
+[19:03:35] limits |  | 5h:100/100/3384,7d:24/100/572184
+[19:04:51] limits |  | 5h:100/100/3309,7d:24/100/572109
+[19:06:05] limits |  | 5h:100/100/3235,7d:24/100/572035
+[19:07:19] limits |  | 5h:100/100/3161,7d:24/100/571961
+[19:08:34] limits |  | 5h:100/100/3086,7d:24/100/571886
+[19:09:47] limits |  | 5h:100/100/3013,7d:24/100/571813
+[19:11:01] limits |  | 5h:100/100/2939,7d:24/100/571739
+[19:12:14] limits |  | 5h:100/100/2865,7d:24/100/571665
+[19:13:28] limits |  | 5h:100/100/2792,7d:24/100/571592
+[19:14:42] limits |  | 5h:100/100/2718,7d:24/100/571518
+[19:15:56] limits |  | 5h:100/100/2644,7d:24/100/571444
+[19:17:09] limits |  | 5h:100/100/2570,7d:24/100/571370
+[19:18:23] limits |  | 5h:100/100/2496,7d:24/100/571296
+[19:19:38] limits |  | 5h:100/100/2422,7d:24/100/571222
+[19:20:52] limits |  | 5h:100/100/2348,7d:24/100/571148
+[19:22:06] limits |  | 5h:100/100/2274,7d:24/100/571074
+[19:23:20] limits |  | 5h:100/100/2200,7d:24/100/571000
+[19:24:35] limits |  | 5h:100/100/2125,7d:24/100/570925
+[19:25:48] limits |  | 5h:100/100/2051,7d:24/100/570851
+[19:27:02] limits |  | 5h:100/100/1978,7d:24/100/570778
+[19:28:16] limits |  | 5h:100/100/1904,7d:24/100/570704
+[19:29:33] limits |  | 5h:100/100/1827,7d:24/100/570627
+[19:30:48] limits |  | 5h:100/100/1752,7d:24/100/570552
+[19:32:04] limits |  | 5h:100/100/1676,7d:24/100/570476
+[19:33:17] limits |  | 5h:100/100/1602,7d:24/100/570402
+[19:34:31] limits |  | 5h:100/100/1529,7d:24/100/570329
+[19:35:45] limits |  | 5h:100/100/1455,7d:24/100/570255
+[19:36:58] limits |  | 5h:100/100/1381,7d:24/100/570181
+[19:38:13] limits |  | 5h:100/100/1308,7d:24/100/570108
+[19:39:26] limits |  | 5h:100/100/1233,7d:24/100/570033
+[19:40:44] limits |  | 5h:100/100/1156,7d:24/100/569956
+[19:41:58] limits |  | 5h:100/100/1082,7d:24/100/569882
+[19:43:16] limits |  | 5h:100/100/1003,7d:24/100/569803
+[19:44:30] limits |  | 5h:100/100/930,7d:24/100/569730
+[19:45:44] limits |  | 5h:100/100/856,7d:24/100/569656
+[19:46:57] limits |  | 5h:100/100/782,7d:24/100/569582
+[19:48:12] limits |  | 5h:100/100/708,7d:24/100/569508
+[19:49:26] limits |  | 5h:100/100/634,7d:24/100/569434
+[19:50:40] limits |  | 5h:100/100/560,7d:24/100/569360
+[19:51:56] limits |  | 5h:100/100/484,7d:24/100/569284
+[19:53:10] limits |  | 5h:100/100/410,7d:24/100/569210
+[19:54:24] limits |  | 5h:100/100/336,7d:24/100/569136
+[19:55:38] limits |  | 5h:100/100/262,7d:24/100/569062
+[19:56:52] limits |  | 5h:100/100/188,7d:24/100/568988
+[19:58:08] limits |  | 5h:100/100/112,7d:24/100/568912
+[19:59:22] limits |  | 5h:100/100/38,7d:24/100/568838
+[20:00:36] limits |  | 5h:100/100/0,7d:24/100/568764

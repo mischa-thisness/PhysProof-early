@@ -1179,7 +1179,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-03-31T17:23:33-06:00 -->
+<!-- Last updated: 2026-03-31T20:01:10-06:00 -->
 
 ## Current Project State
 
@@ -1187,14 +1187,17 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 153
-- Done: 440 (genuine proofs)
+- Open: 150
+- Done: 443 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 153
+- Ready: 150
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `coveringFamily_disjoint` — session 119
+- `coveringFamily_iUnion_eq` — session 119
+- `coveringFamily_partial_sum` — session 119
 - `sum_norm_sq_proj_mono` — session 118
 - `integralDomain.zero_mem'` — session 118
 - `integralDomain.add_mem'` — session 118
@@ -1204,16 +1207,12 @@ Build completed successfully.
 - `fiveBarRep.map_one'` — session 118
 - `fiveBarRep.map_mul'` — session 118
 - `OS_contraction_property` — session 118
-- `yosida_approx_identity` — session 118
-- `yosida_approx_converges_on_domain` — session 118
-- `hermiteFunction_deriv_L2_sq` — session 117
 
 ### Sessions Completed
-       118 sessions
+       119 sessions
 
 ### Next Priority
-1. **Run `make pantograph-audit`** — full sweep of all open sorrys with exact? (circular detection fixed). This should be the FIRST thing in session 119.
-2. **Prove `norm_sq_stepApprox_diff_le`** — next SpectralMeasure blocker (partition refinement)
-3. **Prove `cauchySeq_stepApprox`** — depends on above, unblocks integralBounded_comp/adjoint
-4. **Fix `exp_diff_bound_of_contraction_commute`** — 90% done, needs HasDerivAt scalar field fix
-5. **DensityOperator partial trace proofs** — now that inne
+1. **Fix `norm_sq_stepApprox_diff_le` statement** — add Continuous f hypothesis, use modulus of continuity bound
+2. **Prove `cauchySeq_stepApprox`** — once diff bound is fixed
+3. **FockSpace Mathlib contribution** — conjugate-multilinear PiTensorProduct.lift or symmetrization projector
+4. **Full Pantograph audit** — fix theorem-only filter, run on all 150 sorrys

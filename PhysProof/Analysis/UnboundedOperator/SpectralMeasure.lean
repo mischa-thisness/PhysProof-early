@@ -1159,7 +1159,7 @@ namespace PhysProof
 assert_no_sorry ProjectionValuedMeasure.ico_dyadic_disjoint
 assert_no_sorry ProjectionValuedMeasure.norm_stepApprox_le
 assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_le
--- integralBounded_one depends on cauchySeq_stepApprox (sorry'd) — guard removed
+-- assert_no_sorry ProjectionValuedMeasure.integralBounded_one  -- skip: transitive sorry via cauchySeq_stepApprox
 assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_mono
 assert_no_sorry ProjectionValuedMeasure.coveringFamily_disjoint
 assert_no_sorry ProjectionValuedMeasure.coveringFamily_iUnion_eq

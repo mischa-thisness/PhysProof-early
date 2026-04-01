@@ -2512,7 +2512,7 @@ function _renderGraphInner(graphEl) {
     var phLabel = phPrefix+': '+PHASE_NAMES[b.p].toUpperCase();
     var lblCharW = compact ? 6.5 : 8.5;
     var lblW = phLabel.length * lblCharW + 16;
-    var lblH = compact ? 34 : 46;
+    var lblH = compact ? 22 : 26;
     var titleBgFill = b.p === 9 ? 'var(--node-fill-simulation)' : 'var(--bg3)';
     var titleColor = b.p === 9 ? 'var(--simulation-text)' : phC;
 
@@ -2554,72 +2554,76 @@ function _renderGraphInner(graphEl) {
     // Grounded nodes in this phase
     NODES.forEach(function(nn) { if (nn.phase === b.p && nodeHasGrounding(nn)) phGrounded++; });
 
-    // Background rect (full width)
-    phaseLabelsHtml += '<rect x="0" y="'+(b.y)+'" width="'+W+'" height="'+lblH+'" style="fill:'+titleBgFill+';opacity:0.92"/>';
-
-    // Title + status icon
-    phaseLabelsHtml += '<g class="phase-title-link" data-phase="'+b.p+'" style="cursor:pointer">';
-    phaseLabelsHtml += '<text x="8" y="'+(b.y + (compact ? 14 : 18))+'" font-size="'+phLabelFontSize+'" style="fill:'+titleColor+'"'
-      + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="600" letter-spacing="0.08em"'
-      + ' text-decoration="underline" text-decoration-color="'+titleColor+'" text-decoration-style="dotted">'
-      + '<tspan style="fill:'+statusColor+'">'+statusIcon+'</tspan> '
-      + phLabel+'</text>';
-    phaseLabelsHtml += '</g>';
-
-    // Subtitle
     var subtitle = PHASE_SUBTITLES[b.p] || '';
-    if (subtitle && !compact) {
-      phaseLabelsHtml += '<text x="8" y="'+(b.y + 35)+'" font-size="11" style="fill:var(--text2)"'
-        + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="400">'
-        + subtitle + '</text>';
-    }
-
-    // Phase metrics (left of progress bar)
-    var metricsX = compact ? (W - 160) : (W - 320);
-    var metricsY = b.y + (compact ? 14 : 18);
     var metricParts = [];
     if (phGrounded > 0) metricParts.push({ label: phGrounded + ' grounded', color: 'var(--cyan)' });
     if (phHawking > 0) metricParts.push({ label: phHawking + ' hawking', color: 'var(--amber)' });
     if (phConfined > 0) metricParts.push({ label: phConfined + ' confined', color: 'var(--purple)' });
-    if (!compact && metricParts.length > 0) {
-      var mOffset = 0;
-      metricParts.forEach(function(mp) {
-        phaseLabelsHtml += '<text x="'+(metricsX + mOffset)+'" y="'+metricsY+'" font-size="11" style="fill:'+mp.color+'"'
-          + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="600">'
-          + mp.label + '</text>';
-        mOffset += mp.label.length * 7 + 14;
-      });
+
+    // Minimal background: only behind title text, not full width
+    // Title char width: bold 14px uppercase with letter-spacing needs ~10px/char
+    var titleCharW = compact ? 7 : 10;
+    var titlePixelW = (phLabel.length + 2) * titleCharW + 24;
+    var subtitlePixelW = (!compact && subtitle) ? subtitle.length * 7.5 + 24 : 0;
+    var titleTextW = titlePixelW + subtitlePixelW;
+    if (titleTextW > W * 0.85) titleTextW = W * 0.85;
+    phaseLabelsHtml += '<rect x="0" y="'+(b.y)+'" width="'+titleTextW+'" height="'+lblH+'" rx="0" style="fill:'+titleBgFill+';opacity:0.88"/>';
+
+    // Title + status icon + subtitle inline (non-compact)
+    phaseLabelsHtml += '<g class="phase-title-link" data-phase="'+b.p+'" style="cursor:pointer">';
+    var titleY = b.y + (compact ? 15 : 19);
+    phaseLabelsHtml += '<text x="8" y="'+titleY+'" font-size="'+phLabelFontSize+'" style="fill:'+titleColor+'"'
+      + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="600" letter-spacing="0.08em"'
+      + ' text-decoration="underline" text-decoration-color="'+titleColor+'" text-decoration-style="dotted">'
+      + '<tspan style="fill:'+statusColor+'">'+statusIcon+'</tspan> '
+      + phLabel + '</text>';
+    phaseLabelsHtml += '</g>';
+    // Subtitle as separate text element (no underline inheritance)
+    if (!compact && subtitle) {
+      var subtitleX = titlePixelW + 4;
+      phaseLabelsHtml += '<text x="'+subtitleX+'" y="'+titleY+'" font-size="12" style="fill:var(--text2)"'
+        + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="400">'
+        + subtitle + '</text>';
     }
 
-    // Subtitle line on compact (shorter)
-    if (subtitle && compact) {
+    // Compact subtitle on second line
+    if (compact && subtitle) {
       var shortSub = subtitle.length > 40 ? subtitle.substring(0, 37) + '...' : subtitle;
       phaseLabelsHtml += '<text x="8" y="'+(b.y + 28)+'" font-size="9" style="fill:var(--text2)"'
         + ' font-family="\\'JetBrains Mono\\', monospace">'
         + shortSub + '</text>';
     }
 
-    // Progress bar + stats (right side)
+    // Progress bar + stats + metrics (right side, single line)
     var barW = compact ? 80 : 140, barH = compact ? 6 : 8, barX = W - barW - 8, barY = b.y + (compact ? 5 : 7);
     var statsFontSize = compact ? 10 : 14;
     var barBgFill = b.p === 9 ? 'var(--text-muted)' : 'var(--bg2)';
     var barFillOpacity = b.p === 9 ? '1' : '0.7';
+    // Background only behind stats area
+    var statsAreaW = barW + 12;
+    if (!compact) statsAreaW += metricParts.reduce(function(a, mp) { return a + mp.label.length * 7 + 14; }, 0) + 60;
+    phaseLabelsHtml += '<rect x="'+(W - statsAreaW)+'" y="'+(b.y)+'" width="'+statsAreaW+'" height="'+lblH+'" rx="0" style="fill:'+titleBgFill+';opacity:0.88"/>';
     phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+barW+'" height="'+barH+'" rx="3" style="fill:'+barBgFill+'"/>';
     if (pctW > 0) {
       phaseLabelsHtml += '<rect x="'+barX+'" y="'+barY+'" width="'+(barW * pctW / 100)+'" height="'+barH+'" rx="3" style="fill:'+phC+';opacity:'+barFillOpacity+'"/>';
     }
     var statsText = compact ? ps.done+'/'+ps.total : ps.done+'/'+ps.total+' \u00b7 '+pct+'%';
     var statsColor = b.p === 9 ? 'var(--simulation-text-muted)' : phC;
-    phaseLabelsHtml += '<text x="'+(barX - 6)+'" y="'+(barY + barH + 1)+'" text-anchor="end" font-size="'+statsFontSize+'" style="fill:'+statsColor+';opacity:0.9"'
+    phaseLabelsHtml += '<text x="'+(barX - 6)+'" y="'+(barY + barH + 1)+'" text-anchor="end" font-size="'+statsFontSize+'" style="fill:'+statsColor+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="400">'
       + statsText+'</text>';
 
-    // Phase metrics below progress bar (non-compact)
+    // Metrics on same line as stats, to the left of the count
     if (!compact && metricParts.length > 0) {
-      phaseLabelsHtml += '<text x="'+(barX - 6)+'" y="'+(barY + barH + 16)+'" text-anchor="end" font-size="10" style="fill:var(--text2)"'
-        + ' font-family="\\'JetBrains Mono\\', monospace">'
-        + metricParts.map(function(mp) { return mp.label; }).join(' \\u00b7 ')
-        + '</text>';
+      var mText = metricParts.map(function(mp) { return mp.label; }).join(' \\u00b7 ');
+      var mX = barX - 6 - (statsText.length * 8) - 16;
+      phaseLabelsHtml += '<text x="'+mX+'" y="'+(barY + barH + 1)+'" text-anchor="end" font-size="10" style="fill:var(--text2)"'
+        + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="600">';
+      metricParts.forEach(function(mp, mi) {
+        phaseLabelsHtml += '<tspan style="fill:'+mp.color+'">' + mp.label + '</tspan>';
+        if (mi < metricParts.length - 1) phaseLabelsHtml += '<tspan style="fill:var(--text3)"> \\u00b7 </tspan>';
+      });
+      phaseLabelsHtml += '</text>';
     }
   });
 
@@ -2975,8 +2979,8 @@ function _renderGraphInner(graphEl) {
       svg += '<text x="'+(px-nodeW/2+6)+'" y="'+depInfoY+'" font-size="8" font-weight="600" style="fill:'+depColor+'"'
         + ' font-family="\\'JetBrains Mono\\', monospace">' + depText + '</text>';
     }
-    // Last-touched session number
-    var lastSession = 0;
+    // Last-touched session number + total attempts
+    var lastSession = 0, totalAttempts = 0;
     if (n.file && appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) {
       var nodeP = n.file.replace(/\\.lean$/, '');
       appData.state.sorry_db.sorrys.forEach(function(s) {
@@ -2984,15 +2988,19 @@ function _renderGraphInner(graphEl) {
         var sf = s.file.replace(/\\.lean$/, '');
         if (sf.indexOf(nodeP) < 0 && nodeP.indexOf(sf) < 0) return;
         if (s.attempt_history) {
+          totalAttempts += s.attempt_history.length;
           s.attempt_history.forEach(function(a) {
             if (a.session && a.session > lastSession) lastSession = a.session;
           });
         }
       });
     }
-    if (lastSession > 0) {
+    if (lastSession > 0 || totalAttempts > 0) {
+      var sessionLabel = lastSession > 0 ? 'S' + lastSession : '';
+      var attemptLabel = totalAttempts > 0 ? totalAttempts + 'a' : '';
+      var sep = (sessionLabel && attemptLabel) ? ' ' : '';
       svg += '<text x="'+(px+nodeW/2-6)+'" y="'+depInfoY+'" font-size="8" font-weight="600" style="fill:var(--text2)" text-anchor="end"'
-        + ' font-family="\\'JetBrains Mono\\', monospace">S' + lastSession + '</text>';
+        + ' font-family="\\'JetBrains Mono\\', monospace">' + sessionLabel + sep + attemptLabel + '</text>';
     }
 
     // Audit integrity label (top-right corner)

@@ -1,15 +1,15 @@
 {
-  "generated": "2026-03-31T15:50:39.902262",
+  "generated": "2026-03-31T17:32:49.747489",
   "stats": {
-    "total_findings": 28,
+    "total_findings": 27,
     "critical": 0,
     "high": 0,
     "medium": 5,
     "weak": 0,
     "low": 0,
     "files_audited": 127,
-    "files_with_findings": 16,
-    "files_clean": 111,
+    "files_with_findings": 15,
+    "files_clean": 112,
     "integrity_avg": 91
   },
   "findings": [
@@ -35,7 +35,7 @@
       "severity": "high",
       "category": "statement-bug",
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2184,
+      "line": 2383,
       "declaration": "hille_yosida_reverse"
     },
     {
@@ -165,7 +165,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 431,
+      "line": 434,
       "declaration": "ym_wightman_from_os"
     },
     {
@@ -195,13 +195,6 @@
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
       "line": 367,
       "declaration": "yang_mills_it_from_bit"
-    },
-    {
-      "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice",
-      "file": "PhysProof/Validation/QCDTest.lean",
-      "line": 70,
-      "declaration": "mass_gap_bounded_by_proton"
     }
   ],
   "nodes": [
@@ -546,6 +539,14 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean",
+      "id": "hardware_in_the_loop",
+      "label": "Hardware-in-the-Loop Verification",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
       "id": "bf_interpreter",
       "label": "BF Interpreter",
@@ -773,6 +774,14 @@
       "findings": 2,
       "contagion": 2,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/GaugeQuotient.lean",
+      "id": "gauge_quotient",
+      "label": "Gauge Quotient Space",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
@@ -1115,6 +1124,14 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
+      "id": "lattice_limit",
+      "label": "Lattice Mass Gap Limit",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
       "id": "renormalization_group",
       "label": "Renormalization Group",
@@ -1404,7 +1421,7 @@
       "file": "PhysProof/Validation/DigitalTest.lean",
       "id": "digital_test",
       "label": "Digital Physics & Spacetime Noise",
-      "phase": 6,
+      "phase": 4,
       "integrity": 100,
       "findings": 0
     },
@@ -1421,7 +1438,7 @@
       "file": "PhysProof/Validation/GUTTest.lean",
       "id": "gut_test",
       "label": "GUT & Symmetry Breaking Validation",
-      "phase": 9,
+      "phase": 4,
       "integrity": 100,
       "findings": 0
     },
@@ -1438,10 +1455,9 @@
       "file": "PhysProof/Validation/QCDTest.lean",
       "id": "qcd_test",
       "label": "QCD & Mass Gap Validation",
-      "phase": 5,
+      "phase": 4,
       "integrity": 100,
-      "findings": 1,
-      "auditDate": "2026-03-31"
+      "findings": 0
     },
     {
       "file": "PhysProof/Validation/SpectralTest.lean",
