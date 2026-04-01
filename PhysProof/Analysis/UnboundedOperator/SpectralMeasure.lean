@@ -581,6 +581,62 @@ theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
   exact mul_le_mul (norm_proj_Ico_mono E n m hnm x) (norm_proj_Ico_mono E n m hnm x)
     (norm_nonneg _) (norm_nonneg _)
 
+/-- stepApprox E f n factors through E([-n,n)): stepApprox f n x = stepApprox f n (E([-n,n))x).
+This is because each dyadic interval I_k ⊆ [-n,n), so E(I_k) = E(I_k) ∘ E([-n,n)). -/
+theorem stepApprox_factored (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (n : ℕ) (x : H) :
+    (stepApprox E f n) x =
+    (stepApprox E f n) ((E.proj (Ico (-(n : ℝ)) n)).toClm x) := by
+  -- stepApprox = ∑ f(val_k) • E(I_k) applied to argument
+  -- For each k in range, I_k ⊂ [-n,n), so E(I_k) = E(I_k) ∘ E([-n,n)) by proj_subset
+  -- Therefore E(I_k)(x) = E(I_k)(E([-n,n))x) for each summand
+  have hfact : ∀ (S : Set ℝ), S ⊆ Ico (-(n : ℝ)) n →
+      (E.proj S).toClm x = (E.proj S).toClm ((E.proj (Ico (-(n : ℝ)) n)).toClm x) := by
+    intro S hS
+    have hcomp := proj_subset E S (Ico (-(n : ℝ)) n) hS
+    rw [show (E.proj S).toClm ((E.proj (Ico (-(n : ℝ)) n)).toClm x) =
+        ((E.proj S).toClm.comp (E.proj (Ico (-(n : ℝ)) n)).toClm) x from rfl, hcomp]
+  simp only [stepApprox, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [Finset.mem_range] at hk
+  congr 1
+  apply hfact
+  -- I_k ⊂ [-n,n)
+  show Ico _ _ ⊆ Ico (-(n : ℝ)) n
+  have h2n : (0 : ℝ) < ↑(2^n : ℕ) := by positivity
+  intro t ⟨ht_lo, ht_hi⟩
+  refine ⟨?_, ?_⟩
+  · -- Lower bound: -n ≤ t
+    have hle : (-(n : ℤ) * ↑(2^n : ℕ) : ℤ) ≤ (-(n : ℤ) * ↑(2^n : ℕ) + k : ℤ) := by omega
+    have : -(n : ℝ) ≤ ↑(-(n : ℤ) * ↑(2^n : ℕ) + k : ℤ) / ↑(2^n : ℕ) := by
+      rw [le_div_iff₀ h2n]
+      calc -(n : ℝ) * ↑(2^n : ℕ) = ↑(-(n : ℤ) * ↑(2^n : ℕ) : ℤ) := by push_cast; ring
+        _ ≤ ↑(-(n : ℤ) * ↑(2^n : ℕ) + k : ℤ) := by exact_mod_cast hle
+    linarith
+  · -- Upper bound: t < n
+    have hle : (-(n : ℤ) * ↑(2^n : ℕ) + k : ℤ) + 1 ≤ (n : ℤ) * ↑(2^n : ℕ) := by
+      have : (k : ℤ) + 1 ≤ 2 * (n : ℤ) * ↑(2^n : ℕ) := by exact_mod_cast hk
+      linarith
+    have hup : ↑(-(n : ℤ) * ↑(2^n : ℕ) + k : ℤ) / ↑(2^n : ℕ) + 1 / ↑(2^n : ℕ) ≤ (n : ℝ) := by
+      rw [← add_div, div_le_iff₀ h2n]
+      calc (↑(-(n : ℤ) * ↑(2^n : ℕ) + k : ℤ) + 1 : ℝ)
+          = ↑((-(n : ℤ) * ↑(2^n : ℕ) + k + 1 : ℤ)) := by push_cast; ring
+        _ ≤ ↑((n : ℤ) * ↑(2^n : ℕ) : ℤ) := by exact_mod_cast hle
+        _ = (n : ℝ) * ↑(2^n : ℕ) := by push_cast; ring
+    linarith
+
+/-- The outer contribution: stepApprox f m applied to the annular projection.
+For n ≤ m, stepApprox f m x - stepApprox f m (E([-n,n))x) is the contribution from outside [-n,n).
+Its norm is bounded by C * ‖(E([-m,m)) - E([-n,n)))x‖. -/
+theorem norm_stepApprox_outer_le (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C) (n m : ℕ) (x : H) :
+    ‖(stepApprox E f m) x - (stepApprox E f m) ((E.proj (Ico (-(n : ℝ)) n)).toClm x)‖ ≤
+    C * ‖x - (E.proj (Ico (-(n : ℝ)) n)).toClm x‖ := by
+  -- By linearity: LHS = ‖stepApprox f m (x - E([-n,n))x)‖
+  rw [← map_sub]
+  exact norm_stepApprox_le E f C hC hf m _
+
 theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hf : ∀ t, ‖f t‖ ≤ C) (hfc : Continuous f) (n m : ℕ) (hnm : n ≤ m) (x : H) :
@@ -599,19 +655,8 @@ theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
   --   Outer: use ‖f‖ ≤ C bound on the annular projection.
   -- DEPENDENCIES: sum_norm_sq_proj_mono (done), ico_dyadic_disjoint (done)
 
-theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
-    (hf : ∀ t, ‖f t‖ ≤ C) (hfc : Continuous f) (x : H) :
-    CauchySeq (fun n => (stepApprox E f n) x) := by
-  sorry
-  -- SORRY STATUS: Step approximations form a Cauchy sequence (for continuous f)
-  -- DIFFICULTY: Hard
-  -- ANALYSIS: For continuous f, the inner part → 0 because |f(l/2^m) - f(j/2^n)| → 0
-  --   uniformly on compacts (Heine-Cantor). The outer part → 0 because
-  --   ‖E(annulus)x‖ → 0 by tendsto_proj_Ico_to_id (PROVED).
-  -- STRATEGY: Use norm_sq_stepApprox_diff_le (with Continuous f) and show
-  --   the RHS → 0 using tendsto_proj_Ico_to_id for the annular norm decay.
-  -- DEPENDENCIES: norm_sq_stepApprox_diff_le (sorry), tendsto_proj_Ico_to_id (done)
+-- cauchySeq_stepApprox_fixed and cauchySeq_stepApprox are defined after
+-- tendsto_proj_Ico_to_id (which they depend on). See below.
 
 private def pvmIntegralMap (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
@@ -695,24 +740,8 @@ private theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
   rw [InnerProductSpace.continuousLinearMapOfBilin_apply]
   rfl
 
-theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hfc : Continuous f)
-    (x : H) :
-    Filter.Tendsto (fun n => (stepApprox E f n) x)
-      Filter.atTop (nhds ((integralBounded E f hf_bdd) x)) := by
-  have h_eq : integralBounded E f hf_bdd = pvmIntegralOp E f hf_bdd :=
-    integralBounded_eq_pvmIntegralOp E f hf_bdd
-  set C := hf_bdd.choose
-  set hC := hf_bdd.choose_spec
-  set hC_nn : (0 : ℝ) ≤ C := le_trans (norm_nonneg (f 0)) (hC 0)
-  obtain ⟨l, hl⟩ := cauchySeq_tendsto_of_complete (cauchySeq_stepApprox E f C hC_nn hC hfc x)
-  have h_pvmIntOp : (pvmIntegralOp E f hf_bdd) x = l := by
-    change (pvmIntegralMap E f C hC_nn hC).mkContinuous C
-      (norm_pvmIntegralMap_le E f C hC_nn hC) x = l
-    simp only [LinearMap.mkContinuous_apply]
-    exact hl.limUnder_eq
-  rw [h_eq, h_pvmIntOp]
-  exact hl
+-- integralBounded_tendsto_stepApprox and const_one_bdd are defined after
+-- cauchySeq_stepApprox (which they depend on). See below tendsto_proj_Ico_to_id.
 
 theorem const_one_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖(1 : ℂ)‖ ≤ C :=
   ⟨1, fun _ => by simp [norm_one]⟩
@@ -1030,6 +1059,137 @@ theorem tendsto_proj_Ico_to_id (E : ProjectionValuedMeasure H) (x : H) :
   -- coveringFamily_disjoint, coveringFamily_iUnion_eq, coveringFamily_partial_sum
   -- DIFFICULTY: Medium (cast arithmetic)
   -- STRATEGY: Standard dyadic interval arguments, similar to dyadicFamily proofs
+
+/-- For fixed N and y = E([-N,N))x, the step approximations converge as k → ∞.
+This is because on the fixed compact [-N,N], f is uniformly continuous (Heine-Cantor),
+so the Riemann-sum-like step approximation converges. -/
+private theorem cauchySeq_stepApprox_fixed (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
+    (hf : ∀ t, ‖f t‖ ≤ C) (hfc : Continuous f) (N : ℕ) (y : H)
+    (hy : y = (E.proj (Ico (-(N : ℝ)) N)).toClm y) :
+    CauchySeq (fun k => (stepApprox E f k) y) := by
+  sorry
+  -- SORRY STATUS: Step approximation Cauchy on fixed interval (Heine-Cantor)
+  -- DIFFICULTY: Hard (but simpler than the full cauchySeq_stepApprox — fixed compact interval)
+  -- STRATEGY: For k₁ ≤ k₂, on [-N,N] the level-k₂ partition refines level-k₁.
+  --   The refinement error is bounded by ω_f(1/2^{k₁}, [-N,N]) * ‖y‖ where ω_f
+  --   is the modulus of continuity on the FIXED compact [-N,N].
+  --   By Heine-Cantor, ω_f(h, [-N,N]) → 0 as h → 0.
+  --   Since 1/2^{k₁} → 0, the error → 0, giving Cauchy.
+  -- KEY INSIGHT: The interval [-N,N] is FIXED (doesn't grow with k),
+  --   so uniform continuity gives a modulus that depends only on N, not k.
+  -- DEPENDENCIES: Heine-Cantor (Mathlib), stepApprox_factored (DONE), PVM orthogonality (DONE)
+
+theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
+    (hf : ∀ t, ‖f t‖ ≤ C) (hfc : Continuous f) (x : H) :
+    CauchySeq (fun n => (stepApprox E f n) x) := by
+  -- Strategy: Fix a large N. Decompose for m, n ≥ N:
+  --   ‖stepApprox f m x - stepApprox f n x‖
+  --   ≤ ‖stepApprox f m (E_N x) - stepApprox f n (E_N x)‖   -- (I) inner on fixed [-N,N)
+  --   + 2C * ‖x - E_N x‖                                     -- (II) outer
+  -- (I) → 0 by cauchySeq_stepApprox_fixed on the fixed compact [-N,N)
+  -- (II) → 0 by tendsto_proj_Ico_to_id
+  -- Choose N to make outer small, then K (depending on N) to make inner small.
+  rw [Metric.cauchySeq_iff]
+  intro ε hε
+  -- Step 1: Choose N₁ for outer control (E_N x → x)
+  have h_proj_tend := tendsto_proj_Ico_to_id E x
+  have h_outer : Filter.Tendsto
+      (fun n : ℕ => ‖x - (E.proj (Ico (-(n : ℝ)) n)).toClm x‖) Filter.atTop (nhds 0) := by
+    have h0 : Filter.Tendsto
+        (fun n : ℕ => x - (E.proj (Ico (-(n : ℝ)) n)).toClm x)
+        Filter.atTop (nhds 0) := by
+      rw [show (0 : H) = x - x from (sub_self x).symm]
+      exact Filter.Tendsto.sub tendsto_const_nhds h_proj_tend
+    rw [show (0 : ℝ) = ‖(0 : H)‖ from by simp]
+    exact h0.norm
+  obtain ⟨N₁, hN₁⟩ := (Filter.Tendsto.eventually h_outer
+    (Metric.ball_mem_nhds 0 (div_pos hε (mul_pos (by norm_num : (0:ℝ) < 4)
+      (show (0:ℝ) < C + 1 from by linarith))))).exists_forall_of_atTop
+  -- Step 2: For fixed N₁, the step approximations on E_{N₁} x converge
+  set y := (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x
+  have hy_proj : y = (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm y := by
+    show (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x =
+      (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm ((E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x)
+    rw [(E.proj (Ico (-(N₁ : ℝ)) N₁)).apply_apply]
+  have hcauchy_y := cauchySeq_stepApprox_fixed E f C hC hf hfc N₁ y hy_proj
+  rw [Metric.cauchySeq_iff] at hcauchy_y
+  obtain ⟨N₂, hN₂⟩ := hcauchy_y (ε / 2) (half_pos hε)
+  -- Step 3: M = max(N₁, N₂) works for the full sequence
+  refine ⟨max N₁ N₂, fun m hm n hn => ?_⟩
+  have hm_N₂ : N₂ ≤ m := le_trans (le_max_right _ _) hm
+  have hn_N₂ : N₂ ≤ n := le_trans (le_max_right _ _) hn
+  rw [dist_eq_norm]
+  -- Decompose: T_m x - T_n x = T_m(x-y) + (T_m y - T_n y) + T_n(y-x)
+  have h1 : (stepApprox E f m) x - (stepApprox E f n) x =
+      (stepApprox E f m) (x - y) +
+      ((stepApprox E f m) y - (stepApprox E f n) y) +
+      (stepApprox E f n) (y - x) := by simp [map_sub]
+  -- Outer bound: ‖x - y‖ < ε/(4(C+1))
+  have hxy_small : ‖x - y‖ < ε / (4 * (C + 1)) := by
+    have := hN₁ N₁ (le_refl N₁)
+    rwa [Real.dist_0_eq_abs, abs_of_nonneg (norm_nonneg _)] at this
+  -- Inner bound: ‖T_m y - T_n y‖ < ε/2
+  have hinner : ‖(stepApprox E f m) y - (stepApprox E f n) y‖ < ε / 2 := by
+    rw [← dist_eq_norm]; exact hN₂ m hm_N₂ n hn_N₂
+  -- Combine via triangle inequality
+  -- Triangle: ‖a + b + c‖ ≤ ‖a‖ + ‖b‖ + ‖c‖
+  have htri : ‖(stepApprox E f m) x - (stepApprox E f n) x‖ ≤
+      ‖(stepApprox E f m) (x - y)‖ +
+      ‖(stepApprox E f m) y - (stepApprox E f n) y‖ +
+      ‖(stepApprox E f n) (y - x)‖ := by
+    rw [h1]
+    calc ‖_ + _ + _‖ ≤ ‖_ + _‖ + ‖(stepApprox E f n) (y - x)‖ := norm_add_le _ _
+      _ ≤ (‖(stepApprox E f m) (x - y)‖ +
+           ‖(stepApprox E f m) y - (stepApprox E f n) y‖) +
+          ‖(stepApprox E f n) (y - x)‖ := by gcongr; exact norm_add_le _ _
+      _ = _ := by ring
+  calc ‖(stepApprox E f m) x - (stepApprox E f n) x‖
+      ≤ ‖(stepApprox E f m) (x - y)‖ +
+        ‖(stepApprox E f m) y - (stepApprox E f n) y‖ +
+        ‖(stepApprox E f n) (y - x)‖ := htri
+    _ ≤ C * ‖x - y‖ + ‖(stepApprox E f m) y - (stepApprox E f n) y‖ + C * ‖x - y‖ := by
+        gcongr
+        · exact norm_stepApprox_le E f C hC hf m _
+        · rw [norm_sub_rev]; exact norm_stepApprox_le E f C hC hf n _
+    _ = 2 * C * ‖x - y‖ + ‖(stepApprox E f m) y - (stepApprox E f n) y‖ := by ring
+    _ < 2 * C * (ε / (4 * (C + 1))) + ε / 2 := by
+        have h_xy := hxy_small
+        have h_in := hinner
+        have hCn : 0 ≤ 2 * C := by linarith
+        have := mul_le_mul_of_nonneg_left (le_of_lt h_xy) hCn
+        linarith
+    _ ≤ ε := by
+        have hC1 : 0 < C + 1 := by linarith
+        suffices h : 2 * C * (ε / (4 * (C + 1))) ≤ ε / 2 by linarith
+        -- 2C * ε/(4(C+1)) = εC/(2(C+1)) ≤ ε/2 since C/(C+1) ≤ 1
+        -- 2C * (ε / (4(C+1))) = εC / (2(C+1)) ≤ ε/2 since C/(C+1) ≤ 1
+        have h2C1 : (0 : ℝ) < 2 * (C + 1) := by positivity
+        have key : 2 * C * (ε / (4 * (C + 1))) = ε * C / (2 * (C + 1)) := by
+          field_simp; ring
+        rw [key]
+        rw [div_le_div_iff₀ h2C1 two_pos]
+        nlinarith
+
+theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hfc : Continuous f)
+    (x : H) :
+    Filter.Tendsto (fun n => (stepApprox E f n) x)
+      Filter.atTop (nhds ((integralBounded E f hf_bdd) x)) := by
+  have h_eq : integralBounded E f hf_bdd = pvmIntegralOp E f hf_bdd :=
+    integralBounded_eq_pvmIntegralOp E f hf_bdd
+  set C := hf_bdd.choose
+  set hC := hf_bdd.choose_spec
+  set hC_nn : (0 : ℝ) ≤ C := le_trans (norm_nonneg (f 0)) (hC 0)
+  obtain ⟨l, hl⟩ := cauchySeq_tendsto_of_complete (cauchySeq_stepApprox E f C hC_nn hC hfc x)
+  have h_pvmIntOp : (pvmIntegralOp E f hf_bdd) x = l := by
+    change (pvmIntegralMap E f C hC_nn hC).mkContinuous C
+      (norm_pvmIntegralMap_le E f C hC_nn hC) x = l
+    simp only [LinearMap.mkContinuous_apply]
+    exact hl.limUnder_eq
+  rw [h_eq, h_pvmIntOp]
+  exact hl
 
 theorem integralBounded_one (E : ProjectionValuedMeasure H) :
     integralBounded E (fun _ => (1 : ℂ)) const_one_bdd = ContinuousLinearMap.id ℂ H := by
