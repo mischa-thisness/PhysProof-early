@@ -940,6 +940,8 @@ After all sub-agents return, the orchestrator runs this sequence:
 
 5. **Import order:** Mathlib files have complex import dependencies. If you get "unknown identifier" for something you know exists, you probably need an additional import. Use `import Mathlib` as a nuclear option for debugging, then narrow down.
 
+6. **Mathlib blockers:** Some theorems require Mathlib infrastructure that doesn't exist yet (e.g., `SimplyConnectedSpace` for non-contractible spaces, π₁(Sⁿ)=0, fibration long exact sequence). Before investing time, search Mathlib for the key typeclasses/lemmas. If they're missing, classify the sorry as `mathlib-blocker` rather than `very-hard` — no amount of proof effort within PhysProof can overcome missing upstream infrastructure.
+
 ### Physics-Specific
 
 1. **Physicists' conventions vs. math conventions:** Inner products are linear in the *second* argument in physics (⟨φ|ψ⟩) but linear in the *first* in Mathlib's `inner`. Be consistent — use Mathlib's convention in the code, document the physics convention in comments.
@@ -1225,18 +1227,32 @@ Run `make integrity` for the full automated suite. Run `make vacuous` for vacuou
 - `hasClassicalLimit` is too weak — doesn't connect to actual YM equations
 - W6 covariance and W3 spectral condition are `True` placeholders
 
-**True placeholder fields (session 131, tracked by `structure-field-audit.py`):**
-- 4 CRITICAL: `LieGroupRep.smooth`, `LieAlgValued1Form.smooth`, `HorizontalPath.is_horizontal`, `LieAlgValued2Form.smooth` — all smoothness/geometric conditions reduced to `True`
+**True placeholder fields (session 133 update, tracked by `structure-field-audit.py`):**
+- 3 CRITICAL: `LieGroupRep.smooth`, `LieAlgValued1Form.smooth`, `LieAlgValued2Form.smooth` — smoothness conditions reduced to `True`
 - 1 HIGH: `PrefixFreeSet.kraft_inequality` — information-theoretic bound not enforced
-- 43 "done" proofs tainted by True-field structures
+- `HorizontalPath.is_horizontal` upgraded to real ODE condition ω(dγ̃/dt) = 0 in session 133 (was CRITICAL True placeholder)
+- 41 "done" proofs tainted by True-field structures
 
 **Tautological proofs (session 131, tracked by `tautology-audit.py`):**
-- 2 false-done: `gluonRep_dim` (definitional rfl), `horizontalLift_exists` (True placeholder dep)
+- 2 false-done: `gluonRep_dim` (definitional rfl), `horizontalLift_exists` (True placeholder dep → now correctly sorry'd after session 133 fix)
 - `quantum_classical_without_LHV` restates hypotheses as conclusion
 
-**Instance sorry contagion (session 131, tracked by `instance-sorry-audit.py`):**
-- 7 CRITICAL sorry'd instances: 5 in FockSpace (Boson/Fermion InnerProductSpace, CompleteSpace), 2 in GrandUnification (SU(3), SU(5))
+**Instance sorry contagion (session 133 update, tracked by `instance-sorry-audit.py`):**
+- 5 CRITICAL sorry'd instances: 3 in FockSpace (BosonNParticleSpace.instCompleteSpace, FermionNParticleSpace.instNormedAddCommGroup not yet resolved), 2 in GrandUnification (SU(3), SU(5))
+- Session 133: Boson/Fermion instInnerProductSpace sorrys eliminated via InnerProductSpace.ofCore (12 sorry tokens removed)
 - These poison downstream code via silent typeclass resolution — no `sorry` visible at use sites
+
+**False/deprecated statements (accumulated, sessions 130-133):**
+- `haltSimulation`: includes invalid-PC case where BF loop never terminates. Use `haltSimulation_of_halt` instead.
+- `brainfuck_simulates_register_machine`: uses arbitrary s₀ but BF starts from initial. Use `brainfuck_simulates_register_machine_from_zero` instead.
+- `kraft_counting_lemma`: cross-length existential in compressibilityLevel allows overcounting. Restricted same-length version `kraft_counting_restricted` IS proved.
+- `martin_lof_random_incompressible` backward: MLRandom s is vacuously false for ALL sequences (singletonTest construction), so biconditional can't hold. Forward direction simplified.
+- `ym_exponential_decay`: had `sorry` in test function argument (statement itself was malformed). Fixed session 133.
+- `stepApprox_succ`: legacy from integer-grid era. Needs reformulation.
+
+**Vacuous axiomatizations (session 133, NOT caught by automated tools):**
+- `JacobsonAxioms` had 4 bare `Prop` fields with no mathematical content — no sorry, no True, just unrestricted Props. The theorem was existentially quantified over arbitrary tensors, making it trivially satisfiable. Restructured to genuine SymBilinForm + ClausiusOnAllHorizons in session 133.
+- **Lesson**: Sorry scanners catch `sorry`, vacuous scan catches `True`, but bare `Prop` fields with no constraints are invisible to all automated checks. When reviewing axiomatic structures, verify fields have mathematical content, not just types.
 
 ### Physical Realism Principle
 

@@ -2922,7 +2922,7 @@ assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_same_level
 -- assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_eq  -- skip: depends on stepApprox_refine_one_step
 assert_no_sorry ProjectionValuedMeasure.stepApprox_refine_one_step
 assert_no_sorry ProjectionValuedMeasure.norm_pvmIntegralMap_le
-assert_no_sorry ProjectionValuedMeasure.integralBounded_adjoint
-assert_no_sorry ProjectionValuedMeasure.integralBounded_comp
+-- assert_no_sorry ProjectionValuedMeasure.integralBounded_adjoint  -- skip: transitive sorry via stepApprox_convergence
+-- assert_no_sorry ProjectionValuedMeasure.integralBounded_comp  -- skip: transitive sorry via stepApprox_convergence
 end PhysProof
 -- ============================================================

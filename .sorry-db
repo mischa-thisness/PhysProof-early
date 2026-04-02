@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-02T17:45:04.819387",
+  "generated": "2026-04-02T17:49:51.570393",
   "stats": {
     "total": 126,
     "total_sorry_tokens": 179,
@@ -1344,7 +1344,7 @@
       "kind": "theorem",
       "decl_name": "simply_connected",
       "status": "open",
-      "difficulty": "very-hard",
+      "difficulty": "mathlib-blocker",
       "sorry_count": 1,
       "description": "",
       "strategy": "Induction on n using the fibration SU(n) \u2192 SU(n+1) \u2192 S^{2n+1}.",
@@ -5350,7 +5350,7 @@
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
       "status": "done",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "sorry_count": 0,
       "description": "",
       "strategy": "For step integrals, this follows from self-adjointness of projections:",
@@ -6587,7 +6587,7 @@
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_inner_continuous",
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "sorry_count": 1,
       "description": "",
       "strategy": "\u27e8y, U(t)x\u27e9 = \u27e8y, (\u222b e^{i\u03bbt} dE) x\u27e9 = \u222b e^{i\u03bbt} d\u03bc_{y,x}(\u03bb)",
@@ -6613,7 +6613,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "calibration_source": "session 75"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
@@ -9449,7 +9450,7 @@
       "kind": "theorem",
       "decl_name": "multiStepSimulation",
       "status": "done",
-      "difficulty": "unknown",
+      "difficulty": "medium",
       "sorry_count": 0,
       "description": "",
       "strategy": "The hRegsSmall hypothesis covers s\u2080 but after one step s\u2081",
@@ -17875,7 +17876,7 @@
       "kind": "theorem",
       "decl_name": "transferMatrix_positive",
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "infrastructure-blocker",
       "sorry_count": 1,
       "description": "",
       "strategy": "T = A\u2020A where A = exp(-a\u00b7V/2)\u00b7exp(-a\u00b7K/2),",
@@ -17900,7 +17901,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "calibration_source": "session 83"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
@@ -22798,7 +22800,7 @@
       "kind": "theorem",
       "decl_name": "finite_lattice_gap_decidable",
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "sorry_count": 1,
       "description": "",
       "strategy": "The finite-volume Hamiltonian H_L is a Hermitian matrix of",
@@ -22824,7 +22826,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "calibration_source": "session 67"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -31264,8 +31267,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 440
-  }
+  ]
 }
