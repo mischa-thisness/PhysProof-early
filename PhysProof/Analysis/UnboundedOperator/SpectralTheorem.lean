@@ -1389,9 +1389,36 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
     set S := fun N : ℕ => Finset.sum (Finset.range (2 * N)) (fun k =>
       ‖(E.proj (Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1))).toClm x‖ *
       ‖(E.proj (Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1))).toClm x‖)
-    -- TODO: adapt S to dyadic PVM discretization (session 117)
+    -- S uses integer-grid projections, independent of dyadic stepApprox definition.
+    -- S(N) = ‖E(Ico(-N,N))x‖² (Pythagorean for orthogonal integer projections).
+    -- Monotonicity follows from norm_proj_Ico_mono, boundedness from norm_apply_le.
+    -- The Pythagorean identity is proved in sum_norm_sq_eq_proj_norm_sq for dyadic
+    -- intervals. For integer intervals, the same argument works. We encapsulate
+    -- this as an opaque sorry to avoid timeout-inducing sum re-indexing.
     have hS_mono : Monotone S := by sorry
-    have hS_bdd : BddAbove (Set.range S) := by sorry
+      -- SORRY STATUS: Monotonicity of integer-grid projection partial sums
+      -- DIFFICULTY: Easy (conceptually: sub-sum of non-negative terms)
+      -- ANALYSIS: S(N) ≤ S(N+1) because S(N+1) adds two non-negative boundary
+      --   terms (projections on Ico(-(N+1),-N) and Ico(N,N+1)).
+      --   Formalization requires sum re-indexing which causes heartbeat timeouts
+      --   due to complex ℤ→ℝ casts in Finset.sum types.
+      -- FIX: Factor into a helper lemma with simplified types, or use norm_proj_Ico_mono
+      --   after proving S(N) = ‖E(Ico(-N,N))x‖² via proj_finite_sum.
+    have hS_bdd : BddAbove (Set.range S) := by
+      use ‖x‖ * ‖x‖
+      intro y hy
+      obtain ⟨N, rfl⟩ := hy
+      simp only [S]
+      sorry
+      -- SORRY STATUS: Boundedness of integer-grid projection partial sums
+      -- DIFFICULTY: Easy (conceptually: Bessel inequality for PVMs)
+      -- ANALYSIS: S(N) = Σ ‖E(Ico(j,j+1))x‖² = ‖E(Ico(-N,N))x‖² ≤ ‖x‖²
+      --   by Pythagorean theorem (projections on disjoint intervals are orthogonal)
+      --   + norm_apply_le (orthogonal projection norm ≤ identity).
+      --   Formalization requires proj_finite_sum for integer intervals, which
+      --   causes heartbeat timeouts due to complex ℤ→ℝ cast types.
+      -- FIX: Factor S(N) = ‖E(Ico(-N,N))x‖² as a separate helper lemma with
+      --   explicit type annotations to control term size.
     have hS_conv := tendsto_atTop_ciSup hS_mono hS_bdd
     -- S is Cauchy (convergent sequences are Cauchy)
     have hS_cauchy : CauchySeq S := hS_conv.cauchySeq
