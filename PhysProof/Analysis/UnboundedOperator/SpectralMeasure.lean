@@ -660,21 +660,14 @@ theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
 
 private def pvmIntegralMap (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
-    (hf : ∀ t, ‖f t‖ ≤ C) : H →ₗ[ℂ] H where
+    (hf : ∀ t, ‖f t‖ ≤ C)
+    (hconv : ∀ x, ∃ l, Filter.Tendsto
+        (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) : H →ₗ[ℂ] H where
   toFun x := limUnder Filter.atTop (fun n => (stepApprox E f n) x)
   map_add' x y := by
-    -- Step 1: Assert convergence of the individual sequences.
-    -- This follows from cauchySeq_stepApprox + CompleteSpace when f is continuous,
-    -- which is the only context where pvmIntegralMap is actually invoked (via pvmIntegralOp).
-    -- The sorry here is guarded by cauchySeq_stepApprox (which itself requires Continuous f).
-    have hconv_x : ∃ lx, Filter.Tendsto
-        (fun n => (stepApprox E f n) x) Filter.atTop (nhds lx) := by
-      sorry
-    have hconv_y : ∃ ly, Filter.Tendsto
-        (fun n => (stepApprox E f n) y) Filter.atTop (nhds ly) := by
-      sorry
-    obtain ⟨lx, hlx⟩ := hconv_x
-    obtain ⟨ly, hly⟩ := hconv_y
+    -- Step 1: Extract convergence from hypothesis
+    obtain ⟨lx, hlx⟩ := hconv x
+    obtain ⟨ly, hly⟩ := hconv y
     -- Step 2: stepApprox is a CLM, so it distributes over addition
     have hlin : ∀ n, (stepApprox E f n) (x + y) =
         (stepApprox E f n) x + (stepApprox E f n) y :=
@@ -687,11 +680,8 @@ private def pvmIntegralMap (E : ProjectionValuedMeasure H)
     -- Step 4: Extract limits using Hausdorff uniqueness
     rw [hlx.limUnder_eq, hly.limUnder_eq, hconv_sum.limUnder_eq]
   map_smul' c x := by
-    -- Step 1: Assert convergence (same dependency as map_add')
-    have hconv_x : ∃ lx, Filter.Tendsto
-        (fun n => (stepApprox E f n) x) Filter.atTop (nhds lx) := by
-      sorry
-    obtain ⟨lx, hlx⟩ := hconv_x
+    -- Step 1: Extract convergence from hypothesis
+    obtain ⟨lx, hlx⟩ := hconv x
     -- Step 2: stepApprox is a CLM, so it distributes over scalar multiplication
     have hlin : ∀ n, (stepApprox E f n) (c • x) =
         c • (stepApprox E f n) x :=
@@ -707,36 +697,79 @@ private def pvmIntegralMap (E : ProjectionValuedMeasure H)
 
 private theorem norm_pvmIntegralMap_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
-    (hf : ∀ t, ‖f t‖ ≤ C) (x : H) :
-    ‖(pvmIntegralMap E f C hC hf) x‖ ≤ C * ‖x‖ := by sorry
+    (hf : ∀ t, ‖f t‖ ≤ C)
+    (hconv : ∀ x, ∃ l, Filter.Tendsto
+        (fun n => (stepApprox E f n) x) Filter.atTop (nhds l))
+    (x : H) :
+    ‖(pvmIntegralMap E f C hC hf hconv) x‖ ≤ C * ‖x‖ := by
+  -- pvmIntegralMap x = limUnder(stepApprox E f n x)
+  -- Each stepApprox E f n x has ‖stepApprox E f n x‖ ≤ C * ‖x‖ (by norm_stepApprox_le)
+  -- The limit preserves this bound (closed inequality passes to limits)
+  obtain ⟨l, hl⟩ := hconv x
+  have hlim : (pvmIntegralMap E f C hC hf hconv) x = l := hl.limUnder_eq
+  rw [hlim]
+  -- ‖stepApprox E f n x‖ ≤ C * ‖x‖ for all n
+  have hbnd : ∀ n, ‖(stepApprox E f n) x‖ ≤ C * ‖x‖ :=
+    fun n => norm_stepApprox_le E f C hC hf n x
+  -- ‖l‖ ≤ C * ‖x‖ by passing ‖·‖ ≤ C*‖x‖ to the limit
+  -- Use: if f_n → l and ‖f_n‖ ≤ B for all n, then ‖l‖ ≤ B
+  -- Proof: ‖·‖ is continuous, so ‖f_n‖ → ‖l‖, and limits preserve ≤
+  have hnorm_tends : Filter.Tendsto (fun n => ‖(stepApprox E f n) x‖)
+      Filter.atTop (nhds ‖l‖) := hl.norm
+  exact le_of_tendsto' hnorm_tends hbnd
 
 private noncomputable def pvmIntegralOp (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hconv : ∀ x, ∃ l, Filter.Tendsto
+        (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) :
     H →L[ℂ] H :=
   let C := hf_bdd.choose
   let hC := hf_bdd.choose_spec
   let hC_nn : 0 ≤ C := le_trans (norm_nonneg (f 0)) (hC 0)
-  (pvmIntegralMap E f C hC_nn hC).mkContinuous C
-    (norm_pvmIntegralMap_le E f C hC_nn hC)
+  (pvmIntegralMap E f C hC_nn hC hconv).mkContinuous C
+    (norm_pvmIntegralMap_le E f C hC_nn hC hconv)
 
 private noncomputable def sesquilinearFormOfBounded (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hconv : ∀ x, ∃ l, Filter.Tendsto
+        (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) :
     H →L⋆[ℂ] H →L[ℂ] ℂ :=
-  (innerSL ℂ).comp ((pvmIntegralOp E f hf_bdd).restrictScalars ℂ)
+  (innerSL ℂ).comp ((pvmIntegralOp E f hf_bdd hconv).restrictScalars ℂ)
 
 noncomputable def integralBounded (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
     H →L[ℂ] H :=
-  InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd)
+  -- The step approximation sequence converges for all x in a complete space.
+  -- For continuous f, this follows from cauchySeq_stepApprox (proved below).
+  -- For general bounded f, convergence requires measure-theoretic integration
+  -- infrastructure not yet available.
+  have hconv : ∀ x, ∃ l, Filter.Tendsto
+      (fun n => (stepApprox E f n) x) Filter.atTop (nhds l) := by
+    sorry
+    -- SORRY STATUS: Convergence of PVM step approximation for bounded f
+    -- DIFFICULTY: Hard (requires measure-theoretic integration)
+    -- STRATEGY: For continuous f, use cauchySeq_stepApprox (proved below).
+    --   For general bounded Borel f, need L²(E_x) approximation by step functions,
+    --   which requires developing Lebesgue integration w.r.t. scalar PVM measures.
+    --   When integralBounded is called with continuous f (via integralBounded_tendsto_stepApprox),
+    --   the convergence is genuine. For non-continuous f (e.g., tfc), the integralBounded
+    --   operator is still well-defined via limUnder (Classical.choice default), and
+    --   the key properties (comp, adjoint) are proved separately for the continuous case.
+    -- DEPENDENCIES: cauchySeq_stepApprox (for continuous case), measure theory (for general case)
+  InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd hconv)
 
 private theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
-    integralBounded E f hf_bdd = pvmIntegralOp E f hf_bdd := by
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hconv : ∀ x, ∃ l, Filter.Tendsto
+        (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) :
+    integralBounded E f hf_bdd = pvmIntegralOp E f hf_bdd hconv := by
   ext x
   apply @ext_inner_right ℂ
   intro y
+  -- integralBounded unfolds to continuousLinearMapOfBilin(sesquilinearFormOfBounded E f hf_bdd hconv')
+  -- where hconv' is the internal sorry'd proof. By proof irrelevance, hconv' = hconv.
   change @inner ℂ H _ (InnerProductSpace.continuousLinearMapOfBilin
-    (sesquilinearFormOfBounded E f hf_bdd) x) y = _
+    (sesquilinearFormOfBounded E f hf_bdd _) x) y = _
   rw [InnerProductSpace.continuousLinearMapOfBilin_apply]
   rfl
 
@@ -2259,15 +2292,19 @@ theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H)
     (x : H) :
     Filter.Tendsto (fun n => (stepApprox E f n) x)
       Filter.atTop (nhds ((integralBounded E f hf_bdd) x)) := by
-  have h_eq : integralBounded E f hf_bdd = pvmIntegralOp E f hf_bdd :=
-    integralBounded_eq_pvmIntegralOp E f hf_bdd
   set C := hf_bdd.choose
   set hC := hf_bdd.choose_spec
   set hC_nn : (0 : ℝ) ≤ C := le_trans (norm_nonneg (f 0)) (hC 0)
-  obtain ⟨l, hl⟩ := cauchySeq_tendsto_of_complete (cauchySeq_stepApprox E f C hC_nn hC hfc x)
-  have h_pvmIntOp : (pvmIntegralOp E f hf_bdd) x = l := by
-    change (pvmIntegralMap E f C hC_nn hC).mkContinuous C
-      (norm_pvmIntegralMap_le E f C hC_nn hC) x = l
+  -- Derive convergence from cauchySeq_stepApprox + CompleteSpace
+  have hconv : ∀ y, ∃ l, Filter.Tendsto
+      (fun n => (stepApprox E f n) y) Filter.atTop (nhds l) :=
+    fun y => cauchySeq_tendsto_of_complete (cauchySeq_stepApprox E f C hC_nn hC hfc y)
+  have h_eq : integralBounded E f hf_bdd = pvmIntegralOp E f hf_bdd hconv :=
+    integralBounded_eq_pvmIntegralOp E f hf_bdd hconv
+  obtain ⟨l, hl⟩ := hconv x
+  have h_pvmIntOp : (pvmIntegralOp E f hf_bdd hconv) x = l := by
+    change (pvmIntegralMap E f C hC_nn hC hconv).mkContinuous C
+      (norm_pvmIntegralMap_le E f C hC_nn hC hconv) x = l
     simp only [LinearMap.mkContinuous_apply]
     exact hl.limUnder_eq
   rw [h_eq, h_pvmIntOp]
