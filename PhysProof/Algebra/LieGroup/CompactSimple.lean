@@ -2260,6 +2260,34 @@ private lemma so3_pi_product_trace (alpha : ℝ) :
   -- Remaining: trig identity cos²α - sin²α + cos²α - sin²α + 1 = 1 + 2cos(2α)
   nlinarith [Real.sin_sq_add_cos_sq alpha, Real.cos_two_mul alpha]
 
+set_option maxHeartbeats 6400000 in
+/-- Half-turn decomposition: piRotX * conjugated piRotX
+    equals a Givens rotation by -2α in the (0,1)-plane.
+    This means givensRotation12(-2α) is in any normal
+    subgroup containing piRotX. -/
+private lemma so3_pi_product_is_rotation (alpha : ℝ) :
+    (piRotX * (givensRotation12 alpha * piRotX *
+      (givensRotation12 alpha)⁻¹)).val =
+      givensRotation (0 : Fin 3) (1 : Fin 3) (-(2 * alpha)) := by
+  rw [givensRotation12_inv]
+  show (givensRotation (1 : Fin 3) (2 : Fin 3) Real.pi *
+     (givensRotation (0 : Fin 3) (1 : Fin 3) alpha *
+      givensRotation (1 : Fin 3) (2 : Fin 3) Real.pi *
+      givensRotation (0 : Fin 3) (1 : Fin 3) (-alpha))) =
+    givensRotation (0 : Fin 3) (1 : Fin 3) (-(2 * alpha))
+  have hsc := Real.sin_sq_add_cos_sq alpha
+  ext i j
+  simp only [givensRotation, Matrix.mul_apply,
+    Fin.sum_univ_three, Real.cos_pi, Real.sin_pi,
+    Real.cos_neg, Real.sin_neg, Fin.isValue]
+  fin_cases i <;> fin_cases j <;>
+    simp (config := { decide := true })
+  -- 4 remaining trig identities (simp already resolved cos_neg/sin_neg):
+  -- cos²α - sin²α = cos(2α), and ±2sinαcosα = ±sin(2α)
+  all_goals first
+    | (rw [Real.cos_two_mul]; nlinarith [hsc])
+    | (rw [Real.sin_two_mul]; ring)
+
 private lemma so3_pi_rotations_cover_all_traces
     (N : Subgroup (SpecialOrthogonalGroup 3)) (hN : N.Normal)
     (hpi : ∃ R ∈ N, Matrix.trace R.val = -1) :
@@ -2292,18 +2320,51 @@ private lemma so3_pi_rotations_cover_all_traces
     intro R hR
     obtain ⟨h, hhconj⟩ := so3_pi_rotations_conjugate piRotX R hPX_tr hR
     rw [← hhconj]; exact hN.conj_mem piRotX hPX h
-  -- Step 6: For any R ∈ SO(3) with trace t ∈ [-1, 3], R ∈ N
-  -- Need: same-trace elements in SO(3) are conjugate + IVT on trace function
+  -- Step 6: givensRotation12(θ) ∈ N for all θ.
+  -- From so3_pi_product_is_rotation: the product equals givensRotation(0)(1)(-2α).
+  -- So givensRotation12(-2α) ∈ N for all α, hence givensRotation12(θ) ∈ N for all θ.
+  have hgivens12_in_N : ∀ θ : ℝ, givensRotation12 θ ∈ N := by
+    intro θ
+    -- Product piRotX * conj(piRotX) = givensRotation12(-(2 * (-θ/2))) = givensRotation12(θ)
+    have hprod := hprod_in_N (-θ / 2)
+    have heq : piRotX * (givensRotation12 (-θ / 2) * piRotX *
+        (givensRotation12 (-θ / 2))⁻¹) = givensRotation12 θ := by
+      apply Subtype.ext
+      rw [so3_pi_product_is_rotation]
+      show givensRotation (0 : Fin 3) (1 : Fin 3) (-(2 * (-θ / 2))) =
+        givensRotation (0 : Fin 3) (1 : Fin 3) θ
+      congr 1; ring
+    rw [← heq]; exact hprod
+  -- Step 7: Every element of SO(3) is conjugate to some givensRotation12(θ).
+  -- Strategy: R has eigenvalue 1 (det(R-I)=0), find eigenvector, conjugate to fix e₀,
+  -- then the result is a (1,2)-plane rotation, which is conjugate to (0,1)-plane rotation.
+  -- This gives R = g⁻¹ * h⁻¹ * givensRotation12(θ) * h * g, which is in N by normality.
+  rw [eq_top_iff]; intro R _
+  -- Handle R = 1 separately
+  by_cases hR1 : R = 1
+  · rw [hR1]; exact N.one_mem
+  -- R ≠ 1: Find eigenvector for eigenvalue 1 using det(R-I) = 0
+  have hdet := so3_det_sub_one_eq_zero R
+  obtain ⟨v, hv_ne, hv_zero⟩ :=
+    Matrix.exists_mulVec_eq_zero_iff.mpr hdet
+  -- v ≠ 0 and (R-I)*v = 0, i.e., R*v = v
+  have hRv : R.val.mulVec v = v := by
+    have h : (R.val - 1).mulVec v = 0 := hv_zero
+    rw [Matrix.sub_mulVec, Matrix.one_mulVec] at h
+    -- h : R.val.mulVec v - v = 0
+    exact sub_eq_zero.mp h
   sorry
   -- SORRY STATUS: π-rotations in a normal subgroup generate SO(3)
-  -- DIFFICULTY: Hard (remaining gap: same-trace conjugacy in SO(3))
+  -- DIFFICULTY: Medium (remaining gap: eigenvector extraction + block decomposition)
   -- PROVEN SO FAR:
   --   • piRotX ∈ N (via so3_pi_rotations_conjugate)
   --   • All π-rotations ∈ N (via normality + conjugacy)
-  --   • Products of π-rotations achieve trace 1+2cos(2α) ∈ [-1,3] (so3_pi_product_trace)
-  -- REMAINING: Show elements with the same trace are conjugate in SO(3),
-  --   or equivalently, show that every element of SO(3) is a product of π-rotations.
-  --   This requires the axis-angle decomposition of SO(3) rotations.
+  --   • givensRotation12(θ) ∈ N for all θ (via product identity)
+  --   • det(R - I) = 0 for all R ∈ SO(3)
+  --   • There exists v ≠ 0 with (R-I)*v = 0
+  -- REMAINING: Extract R*v = v from (R-I)*v = 0 (vector arithmetic),
+  --   normalize v, use SO(3) transitivity to conjugate R to block form,
+  --   show block rotation is conjugate to givensRotation12 hence in N.
   -- REFERENCE: Artin, Algebra, Ch. 5
 
 /-- If N ◁ SO(3) contains a rotation with trace t, then it contains rotations with
