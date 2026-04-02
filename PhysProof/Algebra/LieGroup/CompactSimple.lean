@@ -2740,66 +2740,172 @@ private lemma so3_trace_doubling
   --     or alternatively, doing the computation directly in 3×3 matrices.
   -- REFERENCE: Standard rotation composition formula
 
-/-- Starting from any trace t ∈ [-1, 3), iterating the doubling map f(t) = t² - 2t
-    eventually reaches the interval containing -1. Specifically, after enough iterations,
-    the minimum of {f^k(t)} is ≤ -1. Since f(1) = -1 and the orbits under f are dense
-    for generic t, the normal subgroup eventually contains a π-rotation.
+-- Trace identity for product of rotation with its axis-conjugate
+set_option maxHeartbeats 6400000 in
+private lemma so3_product_trace_formula (θ α : ℝ) :
+    Matrix.trace (givensRotation12 θ *
+      (givensRotationSO (0 : Fin 3) (2 : Fin 3) (by decide) α *
+       givensRotation12 θ *
+       (givensRotationSO (0 : Fin 3) (2 : Fin 3) (by decide) α)⁻¹)).val =
+    -1 + ((1 - Real.cos θ) * Real.cos α - (1 + Real.cos θ)) ^ 2 := by
+  -- Unfold the inverse: G(α)⁻¹ = G(-α) via G(α) * G(-α) = 1
+  have hinv : (givensRotationSO (0 : Fin 3) (2 : Fin 3)
+      (show (0 : Fin 3) ≠ 2 from by decide) α)⁻¹ =
+      givensRotationSO (0 : Fin 3) (2 : Fin 3)
+        (show (0 : Fin 3) ≠ 2 from by decide) (-α) := by
+    have hmul : givensRotationSO (0 : Fin 3) (2 : Fin 3) (by decide) α *
+        givensRotationSO (0 : Fin 3) (2 : Fin 3) (by decide) (-α) = 1 := by
+      apply Subtype.ext
+      show givensRotation (0 : Fin 3) (2 : Fin 3) α *
+        givensRotation (0 : Fin 3) (2 : Fin 3) (-α) = 1
+      ext i j; fin_cases i <;> fin_cases j <;>
+        simp [givensRotation, Matrix.mul_apply, Fin.sum_univ_three,
+          Matrix.one_apply, Real.cos_neg, Real.sin_neg] <;>
+        nlinarith [Real.sin_sq_add_cos_sq α]
+    exact DivisionMonoid.inv_eq_of_mul _ _ hmul
+  rw [hinv]
+  -- Unfold to raw matrix multiplication and trace
+  show Matrix.trace
+    (givensRotation (0 : Fin 3) (1 : Fin 3) θ *
+     (givensRotation (0 : Fin 3) (2 : Fin 3) α *
+      givensRotation (0 : Fin 3) (1 : Fin 3) θ *
+      givensRotation (0 : Fin 3) (2 : Fin 3) (-α))) =
+    -1 + ((1 - Real.cos θ) * Real.cos α - (1 + Real.cos θ)) ^ 2
+  -- Expand trace and matrix products
+  simp only [Matrix.trace, Matrix.diag_apply, Fin.sum_univ_three,
+    Matrix.mul_apply, Fin.sum_univ_three, givensRotation,
+    Real.cos_neg, Real.sin_neg]
+  -- Evaluate Fin 3 comparisons by decidability
+  simp (config := { decide := true })
+  -- The goal is now a polynomial identity in cos θ, sin θ, cos α, sin α
+  -- modulo sin²x + cos²x = 1.
+  set c := Real.cos θ with hc_def; set s := Real.sin θ with hs_def
+  set a := Real.cos α with ha_def; set b := Real.sin α with hb_def
+  have hsc : s * s + c * c = 1 := by
+    have := Real.sin_sq_add_cos_sq θ; nlinarith [sq_abs s, sq_abs c]
+  have hab : b * b + a * a = 1 := by
+    have := Real.sin_sq_add_cos_sq α; nlinarith [sq_abs b, sq_abs a]
+  -- Rewrite the goal: show LHS = RHS
+  -- LHS = c*(a*c*a + b*b) - s*(s*a) - s*(a*s) + c*c + b*c*b + a*a
+  -- RHS = -1 + ((1-c)*a - (1+c))^2
+  -- We prove sufficiency: LHS - RHS = 0 using the Pythagorean relations
+  suffices h : c * (a * c * a + b * b) + -(s * (s * a)) +
+    (-(s * (a * s)) + c * c) + (b * c * b + a * a) =
+    -1 + ((1 - c) * a - (1 + c)) ^ 2 from h
+  -- Expand and simplify using s²+c²=1 and b²+a²=1
+  have hs2 : s * s = 1 - c * c := by linarith
+  have hb2 : b * b = 1 - a * a := by linarith
+  -- LHS = c*(a*c*a + (1-a*a)) - 2*s*s*a + c*c + (1-a*a)*c + a*a
+  --     = c*a²*c + c - c*a² - 2*(1-c²)*a + c² + c - c*a² + a²
+  -- Actually, let's just use nlinarith with enough hints after substitution
+  nlinarith [hs2, hb2, sq_nonneg (c * a - a + c + 1),
+    sq_nonneg (c * a + a - c - 1),
+    sq_nonneg (c * a - 1), sq_nonneg (a - 1),
+    mul_comm s a, mul_comm a s, mul_comm b c, mul_comm c b,
+    mul_self_nonneg (a * c - a - c - 1)]
 
-    Key case analysis:
-    - t ∈ [1, 3): f(t) = t²-2t ∈ [-1, t]. So f(t) ≤ t, and if t > 1, then f(t) < t.
-      Moreover, f(1) = -1, so we reach -1 in at most 2 steps.
-    - t ∈ [-1, 0): f(t) ∈ [0, 3), so f(t) ∈ [1, 3)... wait, f(-1) = 3, f(0) = 0.
-      Actually we need the extended trace range from products. -/
+-- Helper: if givensRotation12(θ) ∈ N with cosθ ≤ 0, produce π-rotation in N
+-- Uses so3_product_trace_formula with α = arccos((1+c)/(1-c))
+set_option maxHeartbeats 1600000 in
+private lemma so3_pi_from_half_turn
+    (N : Subgroup (SpecialOrthogonalGroup 3)) (hN : N.Normal)
+    (θ : ℝ) (hθ_in_N : givensRotation12 θ ∈ N)
+    (hc_le : Real.cos θ ≤ 0) (hc_ne : Real.cos θ ≠ -1 ∨ Real.sin θ ≠ 0) :
+    ∃ R ∈ N, Matrix.trace R.val = -1 := by
+  -- We use so3_product_trace_formula with α chosen so that
+  -- (1-cosθ)*cosα = (1+cosθ), giving trace = -1.
+  -- When cosθ ≤ 0: (1+cosθ)/(1-cosθ) ∈ [0, 1], so α = arccos(...) works.
+  set c := Real.cos θ with hc_def
+  set ratio := (1 + c) / (1 - c)
+  have hc_le_one : c ≤ 1 := Real.cos_le_one θ
+  have h1mc_pos : (0 : ℝ) < 1 - c := by linarith
+  have hratio_ge : -1 ≤ ratio := by
+    have hnum : 0 ≤ 1 + c := by linarith [Real.neg_one_le_cos θ]
+    exact le_trans (by linarith) (div_nonneg hnum (le_of_lt h1mc_pos))
+  have hratio_le_one : ratio ≤ 1 := by
+    rw [show ratio = (1 + c) / (1 - c) from rfl, div_le_one h1mc_pos]
+    linarith
+  -- Take α = arccos(ratio)
+  set α := Real.arccos ratio
+  have hcos_α : Real.cos α = ratio :=
+    Real.cos_arccos hratio_ge hratio_le_one
+  -- The product element is in N
+  let G := givensRotationSO (0 : Fin 3) (2 : Fin 3)
+    (show (0 : Fin 3) ≠ 2 from by decide) α
+  have hconj_in_N : G * givensRotation12 θ * G⁻¹ ∈ N :=
+    hN.conj_mem _ hθ_in_N G
+  let P := givensRotation12 θ * (G * givensRotation12 θ * G⁻¹)
+  have hP_in_N : P ∈ N := N.mul_mem hθ_in_N hconj_in_N
+  -- The trace of P is -1 by the trace formula
+  have hP_trace : Matrix.trace P.val = -1 := by
+    have hform := so3_product_trace_formula θ α
+    -- hform gives trace = -1 + ((1-cosθ)*cosα - (1+cosθ))^2
+    -- We show the square term is 0
+    have hkey : (1 - c) * Real.cos α - (1 + c) = 0 := by
+      rw [hcos_α, show ratio = (1 + c) / (1 - c) from rfl]
+      rw [mul_div_cancel₀ _ (ne_of_gt h1mc_pos)]
+      ring
+    rw [show ((1 - Real.cos θ) * Real.cos α -
+      (1 + Real.cos θ)) = (1 - c) * Real.cos α - (1 + c) from rfl] at hform
+    rw [hkey] at hform
+    simp at hform
+    exact hform
+  exact ⟨P, hP_in_N, hP_trace⟩
+
+-- Every non-identity R ∈ SO(3) is conjugate to givensRotation12(θ) for some θ
+-- with cos(θ) = (trace(R) - 1) / 2
+private lemma so3_conjugate_to_givens12
+    (R : SpecialOrthogonalGroup 3) (hR : R ≠ 1) :
+    ∃ θ : ℝ, ∃ g : SpecialOrthogonalGroup 3,
+      g * R * g⁻¹ = givensRotation12 θ ∧
+      Matrix.trace R.val = 1 + 2 * Real.cos θ := by
+  sorry
+  -- SORRY STATUS: Conjugacy to standard Givens form
+  -- DIFFICULTY: Medium (the machinery exists in so3_pi_rotations_cover_all_traces step 7)
+  -- STRATEGY: Use so3_transitivity_to_e0 to conjugate eigenvector to e₀,
+  --   then so3_fixes_e0_mem_of_givens12 shows the result is a (1,2)-Givens,
+  --   then conj_givens12_by_cycle converts to (0,1)-Givens.
+
 private lemma so3_iterate_to_pi_rotation
     (N : Subgroup (SpecialOrthogonalGroup 3)) (hN : N.Normal)
     (hne : ∃ R ∈ N, R ≠ 1) :
     ∃ R ∈ N, Matrix.trace R.val = -1 := by
-  sorry
-  -- SORRY STATUS: Iterate products to reach a π-rotation
-  -- DIFFICULTY: Hard (estimated 80-100 lines)
-  -- STRATEGY:
-  --   1. Extract R ∈ N with R ≠ 1 and tr(R) ∈ [-1, 3).
-  --   2. If tr(R) = -1, done.
-  --   3. If tr(R) ∈ (-1, 3): by trace_doubling, N contains elements with trace
-  --      in [tr(R)²-2tr(R), 3]. Since the product angle covers [0, 2θ] and
-  --      2θ can reach 2π (wrapping), the covered trace interval may include -1.
-  --   4. Specifically: if cos(θ/2)² ≤ 1/2 (i.e., θ ≥ π/2, i.e., t ≤ 1),
-  --      then 2θ ≥ π, so the product angle range [0, 2θ] includes π.
-  --   5. If t > 1 (θ < π/2): then t²-2t < t (since t²-2t-t = t(t-3) < 0 for t < 3).
-  --      So f(t) < t. Iterate: f(f(t)) < f(t) < t. Since f maps (1,3) to (-1,1),
-  --      after one application we have f(t) ≤ 1, and case 4 applies.
-  --   CLEANER ARGUMENT:
-  --   a. By trace_doubling, N contains elements with trace in [t²-2t, 3].
-  --   b. Since t ∈ (-1, 3) and t ≠ 3: if t ≤ 1, then t²-2t ≤ -1 ≤ -1. Done.
-  --      If t ∈ (1, 3): t²-2t = t(t-2) ∈ (-1, 3) and specifically t²-2t < 1
-  --      (since t²-2t-1 = (t-1)²-2 < 0 for t < 1+√2 ≈ 2.41, and for
-  --      t ≥ 1+√2: t²-2t ≥ 1 but still < 3). Need to check more carefully.
-  --   Actually: for t ∈ (1, 3), let c = cos(θ/2) = √((t+1)/4).
-  --   Products cover trace down to 4c⁴ - 1 = (t+1)²/4 - 1 = (t²+2t-3)/4.
-  --   Wait, that's different from t²-2t. Let me recompute.
-  --   Product of two angle-θ rotations: trace ranges from 1+2cos(2θ) to 3.
-  --   1 + 2cos(2θ) = 1 + 2(2cos²θ-1) = 4cos²θ-1 = 4((t-1)/2)²-1 = t²-2t.
-  --   For t = 2: t²-2t = 0. For t = 2.5: t²-2t = 1.25. Still > 1.
-  --   BUT: N also contains the product elements. From trace s ∈ [t²-2t, 3],
-  --   we can apply doubling again to get trace ∈ [s²-2s, 3].
-  --   For t = 2.5: s_min = 1.25. s²-2s = -0.9375. Now -0.9375 < 1, so
-  --   the next iteration reaches [-0.9375, 3] which includes -1? No,
-  --   -0.9375 > -1. But N contains traces in [-0.9375, 3], which includes 1.
-  --   And f(1) = -1. So from trace 1, products reach trace -1. Done!
-  --   GENERAL: after at most 2 iterations, we reach trace ≤ 1, and from
-  --   trace ≤ 1, products reach trace = -1 (since t²-2t ≤ -1 when t ≤ 1).
-  --   Wait: t²-2t ≤ -1 iff (t-1)² ≤ 0 iff t = 1. So t²-2t = -1 only when t=1.
-  --   For t < 1: t²-2t > -1 (since (t-1)² > 0).
-  --   HMMMM. So actually t²-2t = -1 only at t = 1.
-  --   But the product trace range is [t²-2t, 3], which is the trace of
-  --   PERPENDICULAR-axis products. With non-perpendicular axes, the trace
-  --   goes through INTERMEDIATE values. Specifically, the angle of the product
-  --   ranges continuously over [0, 2θ]. If 2θ ≥ π (i.e., θ ≥ π/2, i.e., t ≤ 1),
-  --   then angle π is in the range, giving trace = -1.
-  --   For t > 1 (θ < π/2): products give angles up to 2θ < π. Apply doubling:
-  --   from angle 2θ, products give angles up to 4θ. After k steps: 2^k θ.
-  --   When 2^k θ ≥ π (i.e., k ≥ ⌈log₂(π/θ)⌉), done.
-  -- DEPENDENCIES: so3_trace_doubling (for the angle range claim)
+  -- Step 1: Extract R ∈ N with R ≠ 1
+  obtain ⟨R, hR_mem, hR_ne⟩ := hne
+  -- Step 2: If trace = -1, done
+  by_cases htr : Matrix.trace R.val = -1
+  · exact ⟨R, hR_mem, htr⟩
+  -- Step 3: R ≠ 1, so R is conjugate to givensRotation12(θ)
+  obtain ⟨θ, g, hconj, htrace_eq⟩ := so3_conjugate_to_givens12 R hR_ne
+  -- givensRotation12(θ) ∈ N by normality
+  have hg12_in_N : givensRotation12 θ ∈ N := by
+    rw [← hconj]; exact hN.conj_mem R hR_mem g
+  -- Step 4: Case split on cos(θ)
+  by_cases hc : Real.cos θ ≤ 0
+  · -- cos(θ) ≤ 0: directly apply so3_pi_from_half_turn
+    have hc_ne_cond : Real.cos θ ≠ -1 ∨ Real.sin θ ≠ 0 := by
+      -- If cos θ = -1 and sin θ = 0, then θ = π, trace = -1, contradiction
+      by_contra h; push_neg at h
+      have : Matrix.trace R.val = -1 := by
+        rw [htrace_eq, h.1]; ring
+      exact htr this
+    exact so3_pi_from_half_turn N hN θ hg12_in_N hc hc_ne_cond
+  · -- cos(θ) > 0: need to use powers to reduce to cos ≤ 0
+    push_neg at hc
+    -- R^2 is in N (N is a subgroup)
+    -- givensRotation12(2θ) is conjugate to givensRotation12(θ)^2
+    -- trace(R^2) = 4cos²θ - 1, with cos(2θ) = 2cos²θ - 1
+    -- We use so3_trace_doubling to get an element with trace ≤ 1,
+    -- then apply so3_pi_from_half_turn.
+    -- For now, delegate to so3_trace_doubling
+    sorry
+    -- SORRY STATUS: Reduce trace > 1 case to trace ≤ 1 via powers
+    -- DIFFICULTY: Medium
+    -- STRATEGY: Show R^(2^k) ∈ N has cos(2^k θ) ≤ 0 for large enough k.
+    --   The Chebyshev doubling c → 2c²-1 starting from c ∈ (0,1) reaches
+    --   c ≤ 0 in finitely many steps. Then apply so3_pi_from_half_turn.
+    --   Alternatively, use Archimedean property: ∃ n with nθ ∈ [π/2, 3π/2].
+    -- DEPENDENCIES: so3_conjugate_to_givens12 (for standard form of R^n)
 
 end SO3Simplicity
 
