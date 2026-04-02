@@ -449,7 +449,7 @@ def hsl_to_rgb(h, s, l):
     return f"#{int((r+m_val)*255):02x}{int((g+m_val)*255):02x}{int((b+m_val)*255):02x}"
 
 
-def abbrev_name(name, max_len=14):
+def abbrev_name(name, max_len=24):
     """Abbreviate a theorem name for labeling."""
     if len(name) <= max_len:
         return name
@@ -801,12 +801,11 @@ def generate_svg(info: dict) -> str:
     # dimension, then let side elements (energy bars, token stream) sit at
     # the edges without competing for attention.
     canvas_w = 900
-    canvas_h = 300  # landscape strip — 1/3 height of original
+    canvas_h = 300  # landscape strip
 
-    ring_r_target = 100  # fill the 300px height with room for wave/labels
-    # Center: shifted right to avoid left panel overlap,
-    # vertically centered
-    ring_cx = canvas_w // 2 + 10
+    ring_r_target = 90  # fit in 300px height
+    # Center: shifted right to leave room for snail on left
+    ring_cx = canvas_w // 2 + 80
     ring_cy = canvas_h // 2
 
     # ---- Build SVG ----
@@ -882,9 +881,12 @@ def generate_svg(info: dict) -> str:
       }'''
 
     # Copperslug (buddy snail) animation
+    # NOTE: CSS transform on SVG elements OVERRIDES the SVG transform attribute,
+    # so we cannot use transform in keyframes — it would snap the snail to (0,0).
+    # Instead we animate a margin-like offset via a nested <g>.
     slug_keyframes = '''
       @keyframes slugCrawl {
-        0%,100% { transform: translateX(0); }
+        0%,100% { transform: translateX(0px); }
         50% { transform: translateX(3px); }
       }
       @keyframes slugGlow {
@@ -997,12 +999,12 @@ def generate_svg(info: dict) -> str:
     # (horizon quote removed — landscape format has no room)
 
     # ---- LEFT PANEL: gauge bars ----
-    panel_x = 20
+    panel_x = 10  # left-aligned
     bar_w = 130
-    bar_h = 6
+    bar_h = 8
 
     # 1. Energy bar (pulsing, with Landauer exponent)
-    energy_y = 22
+    energy_y = 30
     max_energy_kj = 2000
     energy_fill_w = max(4, int(bar_w * min(1.0, energy_kj / max_energy_kj))) if energy_kj > 0 else 2
     energy_label = f'{energy_kj:.0f} kJ' if energy_kj >= 1 else '0 kJ'
@@ -1012,43 +1014,43 @@ def generate_svg(info: dict) -> str:
     energy_pulse_dur = max(2, 6 - energy_kj / 500)
     parts.append(f'''
   <!-- Energy Gauge -->
-  <text x="{panel_x}" y="{energy_y - 2}" font-family="monospace" font-size="7"
+  <text x="{panel_x}" y="{energy_y - 2}" font-family="monospace" font-size="14"
         fill="{primary}" opacity="0.7" font-weight="600">ENERGY</text>
   <rect x="{panel_x}" y="{energy_y}" width="{bar_w}" height="{bar_h}" rx="2"
         fill="#0e1028" stroke="{primary_dim}" stroke-width="0.5" opacity="0.5"/>
   <rect x="{panel_x}" y="{energy_y}" width="{energy_fill_w}" height="{bar_h}" rx="2"
         fill="url(#thermoGrad)" opacity="0.85"
         style="animation: gaugeShine {energy_pulse_dur:.1f}s ease-in-out infinite"/>
-  <text x="{panel_x + bar_w + 10}" y="{energy_y + 6}" font-family="monospace" font-size="7"
+  <text x="{panel_x + bar_w + 10}" y="{energy_y + 6}" font-family="monospace" font-size="14"
         fill="{warm}" opacity="0.85">{energy_label}</text>
-  <text x="{panel_x}" y="{energy_y + 15}" font-family="monospace" font-size="7"
+  <text x="{panel_x}" y="{energy_y + 24}" font-family="monospace" font-size="14"
         fill="{warm}" opacity="0.5">10^{landauer_exp} &#215; Landauer</text>''')
 
     # 2. Context bar (spaced below Landauer label)
-    ctx_y = energy_y + 22
+    ctx_y = energy_y + 42
     ctx_fill_w = int(bar_w * info['context_pct'] / 100)
     parts.append(f'''
   <!-- Context Window Gauge -->
-  <text x="{panel_x}" y="{ctx_y - 2}" font-family="monospace" font-size="7"
+  <text x="{panel_x}" y="{ctx_y - 2}" font-family="monospace" font-size="14"
         fill="{primary}" opacity="0.7" font-weight="600">CONTEXT</text>
   <rect x="{panel_x}" y="{ctx_y}" width="{bar_w}" height="{bar_h}" rx="2"
         fill="#0e1028" stroke="{primary_dim}" stroke-width="0.4" opacity="0.5"/>
   <rect x="{panel_x}" y="{ctx_y}" width="{ctx_fill_w}" height="{bar_h}" rx="2"
         fill="url(#contextGrad)" opacity="0.6"
         style="animation: gaugeShine 4s ease-in-out infinite"/>
-  <text x="{panel_x + bar_w + 10}" y="{ctx_y + 6}" font-family="monospace" font-size="7"
+  <text x="{panel_x + bar_w + 10}" y="{ctx_y + 6}" font-family="monospace" font-size="14"
         fill="{primary_dim}" opacity="0.6">~{info['context_pct']}% of 1M</text>''')
 
     # ---- Proof Depth Waveform (left panel, below gauges) ----
     if has_timeline:
-        wf_y_center = ctx_y + 26
+        wf_y_center = ctx_y + 36
         wf_x_start = panel_x
         wf_x_end = panel_x + bar_w + 40
         wf_amp = 6
 
         parts.append(f'''
   <!-- Proof Depth Waveform -->
-  <text x="{panel_x}" y="{wf_y_center - 9}" font-family="monospace" font-size="7"
+  <text x="{panel_x}" y="{wf_y_center - 9}" font-family="monospace" font-size="14"
         fill="{primary}" opacity="0.5" font-weight="600">SESSION ARC</text>''')
 
         # Baseline
@@ -1138,7 +1140,7 @@ def generate_svg(info: dict) -> str:
                         'Computation': 'CMP', 'Information': 'INF',
                         'Pregeometry': 'PRE', 'Targets': 'TGT'}[domain]
         parts.append(f'  <text x="{lx:.0f}" y="{ly:.0f}" text-anchor="middle"'
-                     f' font-family="monospace" font-size="7" fill="{color}"'
+                     f' font-family="monospace" font-size="14" fill="{color}"'
                      f' opacity="{label_opacity}" font-weight="{"600" if active else "400"}">'
                      f'{short_domain}</text>')
 
@@ -1178,7 +1180,7 @@ def generate_svg(info: dict) -> str:
         pct_x = ring_cx + (comp_ring_r + 8) * math.cos(end_rad)
         pct_y = ring_cy + (comp_ring_r + 8) * math.sin(end_rad)
         parts.append(f'  <text x="{pct_x:.0f}" y="{pct_y:.0f}" text-anchor="middle"'
-                     f' font-family="monospace" font-size="7" fill="{comp_color}" opacity="0.6"'
+                     f' font-family="monospace" font-size="14" fill="{comp_color}" opacity="0.6"'
                      f' font-weight="600">{completion_pct*100:.0f}%</text>')
 
     # ---- Dependency Fracture Lines (radiating from center) ----
@@ -1248,7 +1250,7 @@ def generate_svg(info: dict) -> str:
         parts.append(f'\n  <!-- Proof Constellation -->')
         above_ring_y = ring_cy - topo_r - 7
         parts.append(f'  <text x="{ring_cx}" y="{above_ring_y}" text-anchor="middle"'
-                     f' font-family="monospace" font-size="9" fill="{primary_bright}" opacity="0.65"'
+                     f' font-family="monospace" font-size="18" fill="{primary_bright}" opacity="0.65"'
                      f' font-weight="600" letter-spacing="0.2em">{proved} THEOREM{"S" if proved != 1 else ""} PROVED</text>')
         # Session delta badge
         stuck = info.get('stuck_count', 0)
@@ -1257,14 +1259,11 @@ def generate_svg(info: dict) -> str:
             delta_parts.append(f'-{stuck} stuck')
         delta_txt = ' / '.join(delta_parts)
         parts.append(f'  <text x="{ring_cx}" y="{above_ring_y + 6}" text-anchor="middle"'
-                     f' font-family="monospace" font-size="7" opacity="0.5">'
+                     f' font-family="monospace" font-size="14" opacity="0.5">'
                      f'<tspan fill="#22DD77">{delta_parts[0]}</tspan>'
                      f'{"<tspan fill=\\'#ff4444\\'> / " + delta_parts[1] + "</tspan>" if stuck > 0 else ""}'
                      f'</text>')
         below_ring_y = ring_cy + topo_r + 9
-        parts.append(f'  <text x="{ring_cx}" y="{below_ring_y}" text-anchor="middle"'
-                     f' font-family="monospace" font-size="7" fill="{primary_dim}" opacity="0.4">'
-                     f'{total_proofs} total proofs across {info["session_num"]} sessions</text>')
         star_positions = []
         n_stars = min(proved, 16)
         for i in range(n_stars):
@@ -1324,12 +1323,12 @@ def generate_svg(info: dict) -> str:
                 if label_y < min_label_y:
                     label_y = sy + star_r + 4
                 parts.append(f'  <text x="{label_x:.1f}" y="{label_y:.1f}" text-anchor="middle"'
-                             f' font-family="monospace" font-size="7" fill="{star_color}" opacity="0.7"'
+                             f' font-family="monospace" font-size="14" fill="{star_color}" opacity="0.7"'
                              f' font-weight="500">{label}</text>')
     else:
         parts.append(f'''
   <!-- Empty constellation (no proofs this session) -->
-  <text x="{ring_cx}" y="{ring_cy}" text-anchor="middle" font-family="serif" font-size="9"
+  <text x="{ring_cx}" y="{ring_cy}" text-anchor="middle" font-family="serif" font-size="18"
         fill="{primary_dim}" opacity="0.4" font-style="italic">no stars born this session</text>''')
 
     # ---- Agent Swarm (if parallel) ----
@@ -1337,9 +1336,6 @@ def generate_svg(info: dict) -> str:
         n_agents = min(info['agent_count'], 12)
         parts.append(f'\n  <!-- Agent Swarm: {n_agents} agents -->')
         agents_y = ring_cy + topo_r + 15
-        parts.append(f'  <text x="{ring_cx}" y="{agents_y}" text-anchor="middle"'
-                     f' font-family="monospace" font-size="7" fill="{accent}" opacity="0.6"'
-                     f' font-weight="600">{n_agents} PARALLEL AGENTS</text>')
 
         for i in range(n_agents):
             agent_hue = (base_hue + i * (360 / n_agents)) % 360
@@ -1369,7 +1365,7 @@ def generate_svg(info: dict) -> str:
         tree_label = (f'{n_branches} NEW FILES' if info['files_new'] > 0
                       else f'{n_branches} FILES')
         parts.append(f'  <text x="{tree_x}" y="{tree_base_y + 5}" text-anchor="middle"'
-                     f' font-family="monospace" font-size="7" fill="{accent}" opacity="0.5">'
+                     f' font-family="monospace" font-size="14" fill="{accent}" opacity="0.5">'
                      f'{tree_label}</text>')
         parts.append(f'  <line x1="{tree_x}" y1="{tree_base_y}" x2="{tree_x}" y2="{tree_top_y}"'
                      f' stroke="{accent}" stroke-width="0.5" opacity="0.3"'
@@ -1400,7 +1396,7 @@ def generate_svg(info: dict) -> str:
                     lx = bud_x + 5
                     anchor = 'start'
                 parts.append(f'  <text x="{lx}" y="{bud_y + 1}" text-anchor="{anchor}"'
-                             f' font-family="monospace" font-size="7" fill="{accent}" opacity="0"'
+                             f' font-family="monospace" font-size="14" fill="{accent}" opacity="0"'
                              f' style="animation: treeGrow 1s ease-out {delay + 0.7:.1f}s forwards">'
                              f'{label}</text>')
 
@@ -1411,14 +1407,14 @@ def generate_svg(info: dict) -> str:
     rain_x_max = 845
 
     parts.append(f'\n  <!-- Token Stream -->')
-    parts.append(f'  <text x="{rain_x_max}" y="15" text-anchor="end"'
-                 f' font-family="monospace" font-size="7" fill="{primary_dim}" opacity="0.5">TOKEN STREAM</text>')
+    parts.append(f'  <text x="{rain_x_max}" y="32" text-anchor="end"'
+                 f' font-family="monospace" font-size="14" fill="{primary_dim}" opacity="0.5">TOKEN STREAM</text>')
     for i in range(density):
         sym = lean_symbols[i % len(lean_symbols)]
         rx = int(rng_float(i + 70, rain_x_min, rain_x_max))
         dur = 6 + rng_float(i + 80, 0, 8)
         delay = rng_float(i + 90, 0, 12)
-        size = rng_float(i + 120, 7, 9)
+        size = rng_float(i + 120, 14, 18)
         parts.append(f'  <text x="{rx}" y="0" font-family="monospace" font-size="{size:.0f}"'
                      f' fill="{primary}" opacity="0"'
                      f' style="animation: tokenFall {dur:.1f}s linear {delay:.1f}s infinite">'
@@ -1438,9 +1434,10 @@ def generate_svg(info: dict) -> str:
     wave_freq2 = 0.008 + info['agent_count'] * 0.002
     wave_end_x = int(ring_cx - topo_r - 20)  # end before circle labels
     wave_points = []
-    for x in range(10, wave_end_x, 3):
+    wave_start_x = 10  # left-aligned
+    for x in range(wave_start_x, wave_end_x, 3):
         # Domain-aware amplitude: each domain occupies a band
-        band_idx = min(6, (x - 10) * 7 // max(wave_end_x - 10, 1))
+        band_idx = min(6, (x - wave_start_x) * 7 // max(wave_end_x - wave_start_x, 1))
         band_domain = ['Analysis', 'Geometry', 'QFT', 'Computation', 'Information', 'Pregeometry', 'Targets'][band_idx]
         local_amp = base_amp * domain_amps[band_domain]
         y = wave_y + local_amp * math.sin(wave_freq1 * x + sn * 0.7) * math.cos(wave_freq2 * x + sn * 0.3)
@@ -1450,7 +1447,7 @@ def generate_svg(info: dict) -> str:
     parts.append(f'''
   <!-- Session Activity Wave (amplitude = domain activity, frequency = proof intensity) -->
   <text x="10" y="{wave_y - 2}" text-anchor="start"
-        font-family="monospace" font-size="7" fill="{primary}" opacity="0.6" font-weight="600">ACTIVITY</text>
+        font-family="monospace" font-size="14" fill="{primary}" opacity="0.6" font-weight="600">ACTIVITY</text>
   <polyline points="{wave_path}" fill="none"
             stroke="{primary}" stroke-width="1.5" opacity="0.35"
             style="animation: waveFloat 6s ease-in-out infinite"/>''')
@@ -1459,7 +1456,7 @@ def generate_svg(info: dict) -> str:
     if info['agent_count'] > 1:
         wave_freq3 = 0.025 + info['agent_count'] * 0.003
         wave_points2 = []
-        for x in range(10, wave_end_x, 3):
+        for x in range(wave_start_x, wave_end_x, 3):
             y = wave_y + 5 + base_amp * 0.5 * math.sin(wave_freq3 * x + sn * 1.3)
             wave_points2.append(f"{x},{y:.1f}")
         wave_path2 = ' '.join(wave_points2)
@@ -1472,7 +1469,7 @@ def generate_svg(info: dict) -> str:
         loc_amp = min(4, info['lines_added'] / 300)
         wave_freq4 = 0.04 + (info['lines_added'] / 3000)
         wave_points3 = []
-        for x in range(10, wave_end_x, 3):
+        for x in range(wave_start_x, wave_end_x, 3):
             y = wave_y - 3 + loc_amp * math.sin(wave_freq4 * x + sn * 2.1) * math.cos(wave_freq4 * 0.7 * x)
             wave_points3.append(f"{x},{y:.1f}")
         wave_path3 = ' '.join(wave_points3)
@@ -1483,7 +1480,7 @@ def generate_svg(info: dict) -> str:
     # Domain color ticks along the wave baseline
     for i, d in enumerate(['Analysis', 'Geometry', 'QFT', 'Computation', 'Information', 'Pregeometry', 'Targets']):
         if d in info['domains_touched']:
-            tick_x = 10 + i * ((wave_end_x - 10) // 7) + (wave_end_x - 10) // 14
+            tick_x = wave_start_x + i * ((wave_end_x - wave_start_x) // 7) + (wave_end_x - wave_start_x) // 14
             dc = domain_colors.get(d, primary)
             parts.append(f'  <line x1="{tick_x}" y1="{wave_y + base_amp + 1}" x2="{tick_x}" y2="{wave_y + base_amp + 4}"'
                          f' stroke="{dc}" stroke-width="0.7" opacity="0.5"/>')
@@ -1493,10 +1490,10 @@ def generate_svg(info: dict) -> str:
         fossil_y_start = wave_y + base_amp + 7
         parts.append(f'\n  <!-- Strategy Fossils: {len(info["failed_strategies"])} failed approaches -->')
         parts.append(f'  <text x="48" y="{fossil_y_start - 1}" text-anchor="end"'
-                     f' font-family="monospace" font-size="7" fill="#ff6644" opacity="0.6" font-weight="600">FOSSILS</text>')
+                     f' font-family="monospace" font-size="14" fill="#ff6644" opacity="0.6" font-weight="600">FOSSILS</text>')
 
         for i, strategy in enumerate(info['failed_strategies'][:4]):
-            fy = fossil_y_start + i * 5
+            fy = fossil_y_start + i * 18
             # Stratum line — jagged, colored by depth
             strata_points = []
             for sx in range(55, wave_end_x, 6):
@@ -1510,7 +1507,7 @@ def generate_svg(info: dict) -> str:
                          f' stroke="{strata_color}" stroke-width="0.8" opacity="{opacity:.2f}"/>')
             # Struck-through label — readable
             label = strategy[:55]
-            parts.append(f'  <text x="55" y="{fy - 1}" font-family="monospace" font-size="7"'
+            parts.append(f'  <text x="55" y="{fy - 1}" font-family="monospace" font-size="14"'
                          f' fill="{strata_color}" opacity="{opacity + 0.1:.2f}"'
                          f' text-decoration="line-through">{label}</text>')
 
@@ -1527,7 +1524,7 @@ def generate_svg(info: dict) -> str:
 
         parts.append(f'\n  <!-- Moment of Surprise (petals={n_petals}, r={glyph_r_base}+{glyph_r_var}) -->')
         parts.append(f'  <text x="{glyph_cx}" y="{glyph_cy - glyph_r_var - 5}" text-anchor="middle"'
-                     f' font-family="monospace" font-size="7" fill="{accent}" opacity="0.6" font-weight="600">INSIGHT</text>')
+                     f' font-family="monospace" font-size="14" fill="{accent}" opacity="0.6" font-weight="600">INSIGHT</text>')
 
         # Generate polar rose glyph — symmetric, unique per session
         glyph_points = []
@@ -1570,54 +1567,63 @@ def generate_svg(info: dict) -> str:
     lines_txt = f' &#183; {info["lines_added"]} lines' if info['lines_added'] > 0 else ''
     parts.append(f'''
   <!-- Session info -->
-  <text x="50" y="10" font-family="monospace" font-size="7" fill="{accent}" opacity="0.45">
-    SESSION {sn:03d} &#183; {theme_tag} &#183; {agent_txt} &#183; {proved} proved &#183; {info['open_count']} open{files_txt}{lines_txt}
+  <text x="10" y="16" font-family="monospace" font-size="14" fill="{accent}" opacity="0.45">
+    SESSION {sn:03d} &#183; {theme_tag} &#183; {agent_txt} &#183; {proved} proved &#183; {info['open_count']} open
   </text>''')
 
     # Bottom: quote only (equation removed)
     # (quotes removed — landscape format has no room)
 
     # ---- Copperslug (Claude Code buddy snail) ----
-    # Sits near bottom-right, above the activity wave, with a speech bubble quote
-    slug_x = canvas_w - 70
-    slug_y = wave_y - 12
+    # Bottom-left, fills bottom portion of the frame
+    slug_scale = 50
+    # Position so the shell sits in the bottom-left with the head/eyes peeking up-right.
+    # Local body center is ~(3, 4.5), eyes at ~(9, 1). At scale 50:
+    #   shell center canvas = (slug_x + 1*50, slug_y + 2*50) — we want this near bottom-left
+    #   eyes canvas = (slug_x + 9*50, slug_y + 1*50) — should be visible
+    slug_x = -120  # shell partially off-screen left, body/eyes visible
+    slug_y = canvas_h - 260  # body fills bottom half
     quote = copperslug_quote(info)
-    # Estimate bubble width from quote length (monospace font-size 5 ~ 3px/char)
-    bubble_w = max(len(quote) * 3.2 + 12, 60)
-    bubble_x = -bubble_w + 5  # bubble extends left from the snail
-    bubble_y = -16  # above the snail
+    # Bubble positioned near the snail's eyes (outside the scale group, in canvas coords relative to slug_x/y)
+    bubble_w = max(len(quote) * 7.5 + 20, 140)
+    bubble_h = 28
+    # Eyes are at local (9, 1) → canvas offset (9*50, 1*50) = (450, 50) from slug_x/y
+    bubble_x = 430  # near the eyes
+    bubble_y = -10  # above the eye line
     # Shell copper tone, body dim blue, trail shimmers
     parts.append(f'''
   <!-- Copperslug -->
-  <g transform="translate({slug_x}, {slug_y})" style="animation: slugCrawl 8s ease-in-out infinite">
-    <!-- Speech bubble -->
-    <g opacity="0.6">
-      <rect x="{bubble_x:.0f}" y="{bubble_y}" width="{bubble_w:.0f}" height="13" rx="3"
-            fill="#0e1028" stroke="#cc8844" stroke-width="0.4"/>
-      <polygon points="-1,{bubble_y + 13} 2,{bubble_y + 16} 4,{bubble_y + 13}"
-               fill="#0e1028" stroke="#cc8844" stroke-width="0.4"/>
-      <text x="{bubble_x + bubble_w / 2:.0f}" y="{bubble_y + 9}" text-anchor="middle"
-            font-family="monospace" font-size="5.5" fill="#cc8844" font-style="italic">{quote}</text>
-    </g>
+  <g transform="translate({slug_x}, {slug_y})">
+  <g transform="scale({slug_scale})" style="animation: slugCrawl 8s ease-in-out infinite">
     <!-- Slime trail -->
-    <line x1="-18" y1="5.5" x2="-2" y2="5.5" stroke="#cc8844" stroke-width="0.6" opacity="0.2"
+    <line x1="-18" y1="5.5" x2="-2" y2="5.5" stroke="#cc8844" stroke-width="0.8" opacity="0.4"
           stroke-dasharray="2 2" style="animation: slugTrail 3s linear infinite"/>
     <!-- Body -->
-    <ellipse cx="3" cy="4.5" rx="5" ry="2.2" fill="#2d4466" opacity="0.5"/>
+    <ellipse cx="3" cy="4.5" rx="5" ry="2.2" fill="#3d5577" opacity="0.85"/>
     <!-- Shell (spiral) -->
-    <circle cx="1" cy="2" r="3.8" fill="none" stroke="#cc8844" stroke-width="1" opacity="0.45"
+    <circle cx="1" cy="2" r="3.8" fill="#1a1a2e" stroke="#cc8844" stroke-width="1.2" opacity="0.9"
             style="animation: slugGlow 4s ease-in-out infinite"/>
     <path d="M 1,2 C 2.5,0.5 3.5,1.5 2.5,2.5 C 1.5,3.5 0,3 0.5,2 C 1,1 2,1.5 1.5,2.2"
-          fill="none" stroke="#cc8844" stroke-width="0.6" opacity="0.35"/>
+          fill="none" stroke="#cc8844" stroke-width="0.8" opacity="0.7"/>
     <!-- Eye stalks -->
-    <line x1="6" y1="3.5" x2="8.5" y2="1" stroke="#2d4466" stroke-width="0.5" opacity="0.5"/>
-    <line x1="6.5" y1="3" x2="9.5" y2="1.5" stroke="#2d4466" stroke-width="0.5" opacity="0.5"/>
-    <!-- Eyes (tiny glowing dots) -->
-    <circle cx="8.5" cy="1" r="0.6" fill="{primary_bright}" opacity="0.7" filter="url(#glow3)"/>
-    <circle cx="9.5" cy="1.5" r="0.6" fill="{primary_bright}" opacity="0.7" filter="url(#glow3)"/>
+    <line x1="6" y1="3.5" x2="8.5" y2="1" stroke="#4d6688" stroke-width="0.6" opacity="0.8"/>
+    <line x1="6.5" y1="3" x2="9.5" y2="1.5" stroke="#4d6688" stroke-width="0.6" opacity="0.8"/>
+    <!-- Eyes (glowing dots) -->
+    <circle cx="8.5" cy="1" r="0.7" fill="{primary_bright}" opacity="0.95" filter="url(#glow5)"/>
+    <circle cx="9.5" cy="1.5" r="0.7" fill="{primary_bright}" opacity="0.95" filter="url(#glow5)"/>
     <!-- Label -->
-    <text x="0" y="11" text-anchor="middle" font-family="monospace" font-size="5"
-          fill="#cc8844" opacity="0.35">copperslug</text>
+    <text x="1" y="8.5" text-anchor="middle" font-family="monospace" font-size="1.8"
+          fill="#cc8844" opacity="0.6">copperslug</text>
+  </g>
+  <!-- Speech bubble (outside scale group so text stays crisp) -->
+  <g opacity="0.75">
+    <rect x="{bubble_x}" y="{bubble_y}" width="{bubble_w:.0f}" height="{bubble_h}" rx="6"
+          fill="#0e1028" stroke="#cc8844" stroke-width="0.8"/>
+    <polygon points="{bubble_x + 10},{bubble_y + bubble_h} {bubble_x + 5},{bubble_y + bubble_h + 8} {bubble_x + 18},{bubble_y + bubble_h}"
+             fill="#0e1028" stroke="#cc8844" stroke-width="0.8"/>
+    <text x="{bubble_x + bubble_w / 2:.0f}" y="{bubble_y + bubble_h - 7}" text-anchor="middle"
+          font-family="monospace" font-size="12" fill="#cc8844" font-style="italic">{quote}</text>
+  </g>
   </g>''')
 
     # ---- Popup system ----
@@ -1625,31 +1631,51 @@ def generate_svg(info: dict) -> str:
   <!-- Interactive popup -->
   <g class="svg-popup-btn" transform="translate(888, 10)" style="cursor:pointer">
     <circle cx="0" cy="0" r="6" fill="#0a0c1e" stroke="{accent}" stroke-width="0.5" opacity="0.6"/>
-    <text x="0" y="2.5" text-anchor="middle" font-family="monospace" font-size="7"
+    <text x="0" y="2.5" text-anchor="middle" font-family="monospace" font-size="14"
           fill="{accent}" opacity="0.6">?</text>
   </g>
-  <g class="svg-popup" transform="translate(450, 150)" style="opacity:0;pointer-events:none;transition:opacity 0.3s ease">
-    <rect x="-210" y="-130" width="420" height="260" rx="4"
-          fill="#0a0c1e" stroke="{accent}" stroke-width="0.5" opacity="0.95"/>
-    <rect x="-206" y="-128" width="412" height="256" rx="3"
-          fill="none" stroke="{primary}" stroke-width="0.3" opacity="0.25"/>''')
+''')
 
     popup_lines = generate_popup_text(info)
-    py = -115
+    line_h = 21  # 1.5x line spacing for font-size 14
+    # Calculate box height from content
+    content_h = 0
+    for line in popup_lines:
+        content_h += int(line_h * 0.5) if not line else line_h
+    popup_pad = 20
+    popup_w = 500
+    popup_h = content_h + popup_pad * 2 + 10
+    popup_x = -popup_w // 2
+    popup_y = -popup_h // 2
+
+    parts.append(f'''
+  <g class="svg-popup" transform="translate(450, 150)" style="opacity:0;pointer-events:none;transition:opacity 0.3s ease">
+    <rect x="{popup_x}" y="{popup_y}" width="{popup_w}" height="{popup_h}" rx="4"
+          fill="#0a0c1e" stroke="{accent}" stroke-width="0.5" opacity="0.95"/>
+    <rect x="{popup_x + 4}" y="{popup_y + 2}" width="{popup_w - 8}" height="{popup_h - 4}" rx="3"
+          fill="none" stroke="{primary}" stroke-width="0.3" opacity="0.25"/>
+    <!-- Close button -->
+    <g class="svg-popup-close" transform="translate({popup_x + popup_w - 18}, {popup_y + 18})" style="cursor:pointer">
+      <circle cx="0" cy="0" r="10" fill="#0a0c1e" stroke="{accent}" stroke-width="0.5" opacity="0.8"/>
+      <line x1="-4" y1="-4" x2="4" y2="4" stroke="{accent}" stroke-width="1.5" opacity="0.8"/>
+      <line x1="4" y1="-4" x2="-4" y2="4" stroke="{accent}" stroke-width="1.5" opacity="0.8"/>
+    </g>''')
+
+    py = popup_y + popup_pad + 14  # start text below top padding
     for line in popup_lines:
         if not line:
-            py += 6
+            py += int(line_h * 0.5)
             continue
         color = primary_bright if line.startswith('*') else '#aabbcc'
         if 'Progress' in line:
             color = accent
         if line.startswith('  '):
-            parts.append(f'    <text x="-185" y="{py}" font-family="monospace" font-size="7"'
+            parts.append(f'    <text x="{popup_x + 25}" y="{py}" font-family="monospace" font-size="14"'
                          f' fill="#8899aa">{line.strip()}</text>')
         else:
-            parts.append(f'    <text x="-190" y="{py}" font-family="sans-serif" font-size="7"'
+            parts.append(f'    <text x="{popup_x + 15}" y="{py}" font-family="sans-serif" font-size="14"'
                          f' fill="{color}">{line}</text>')
-        py += 10
+        py += line_h
 
     parts.append('  </g>')
     parts.append('\n</svg>')

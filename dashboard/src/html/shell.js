@@ -1248,7 +1248,7 @@ function renderHeaderHtml(navHtml) {
     + '</div>'
     + '</div>'
     + '<div class="pp-header-nav" style="display:flex;gap:8px;margin-left:auto;align-items:center;position:relative;flex-wrap:wrap;justify-content:flex-end">'
-    + '<canvas id="stickbug-canvas" width="420" height="120" style="position:absolute;bottom:calc(100% - 4px);right:0;pointer-events:none;z-index:10;transform:scale(1.15);transform-origin:bottom right"></canvas>'
+    + '<canvas id="stickbug-canvas" width="420" height="120" style="position:absolute;bottom:calc(100% - 4px);right:-86px;pointer-events:none;z-index:10;transform:scale(1.15);transform-origin:bottom right"></canvas>'
     + '<a href="https://adam.math.hhu.de/#/g/leanprover-community/nng4" target="_blank" rel="noopener" title="Natural Number Game \u2014 learn Lean4 interactively" class="stickbug-speech">Let\\u2019s lean into Natural Numbers!</a>'
     + '<div class="search-bar"><button class="search-bar-phone-toggle" id="search-phone-toggle" type="button">&#128269;</button><input type="text" id="searchInput" placeholder="Search Lean definitions\u2026" aria-label="Search Lean definitions"><button id="searchBtn" aria-label="Search">\u2315</button></div>'
     + navHtml + '</div>'
@@ -1649,24 +1649,7 @@ function renderStats() {
   var sep = '<span class="pp-stat-sep">|</span>';
   var html = '<div class="pp-stats">';
 
-  // 1. Progress bar + sorrys proved / open + sparkline
-  // Build sorry count trajectory from session data (sorrys_proved per session → cumulative)
-  var sorrySparkData = [];
-  var sortedSessions = (appData.sessions || []).slice().sort(function(a, b) {
-    return parseInt(a.id || a.session_id || '0', 10) - parseInt(b.id || b.session_id || '0', 10);
-  });
-  var cumProved = 0;
-  sortedSessions.forEach(function(s) {
-    cumProved += (s.sorrys_proved || 0);
-    sorrySparkData.push(cumProved);
-  });
-  // Ensure we end at the actual proved count
-  if (sorrySparkData.length > 0 && sorrySparkData[sorrySparkData.length - 1] !== provenCount) {
-    sorrySparkData.push(provenCount);
-  }
-  // Take last 30 data points for the sparkline
-  var sparkSlice = sorrySparkData.length > 30 ? sorrySparkData.slice(-30) : sorrySparkData;
-
+  // 1. Progress bar + sorrys proved / open
   html += '<div class="pp-stat" style="gap:3px">'
     + '<div class="pp-stat-value" style="color:var(--green)">' + provenCount + '</div>'
     + '<div class="pp-stat-value" style="color:var(--text3);font-size:14px">/</div>'
@@ -1676,12 +1659,6 @@ function renderStats() {
     + '<div class="pp-progress-bar"><div class="pp-progress-fill" style="width:' + pct + '%;background:var(--green)"></div></div>'
     + '<div class="pp-progress-pct">' + pct + '%</div>'
     + '</div>';
-  // Sorry count sparkline (last 30 sessions)
-  if (sparkSlice.length >= 2) {
-    html += '<div class="pp-sparkline" title="Proofs proved over last ' + sparkSlice.length + ' sessions" style="width:60px;height:16px;margin-left:4px;opacity:0.7">'
-      + sparklineSvg(sparkSlice, 60, 16, 'var(--green)')
-      + '</div>';
-  }
   html += '</div>';
   html += sep;
 
@@ -1712,24 +1689,6 @@ function renderStats() {
     extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;entropy&quot;)"><div class="pp-stat-value" style="color:var(--purple)">' + ent.entropy + '</div><div class="pp-stat-label">proof entropy</div></div>';
   }
   extraHtml += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text2)">' + sessionCount + '</div><div class="pp-stat-label">sessions</div></div>';
-
-  // Bootstrap depth: count self-referential loop stages
-  // Lean kernel -> BF computation -> gap detector -> mass gap -> QCD -> silicon -> Lean kernel
-  var bootstrapChain = ['lean_kernel', 'bf_interpreter', 'bf_gap_detector', 'ym_mass_gap', 'qcd_binding', 'silicon_substrate'];
-  var bootstrapProved = 0;
-  bootstrapChain.forEach(function(stage) {
-    var node = NODE_MAP[stage];
-    if (node && node.status === 'done' && node.sorry === 0) bootstrapProved++;
-  });
-  // Also count from actual bootstrap-related nodes
-  var bootstrapNodes = ['bf_interpreter', 'bf_turing_complete', 'bf_gap_detector', 'bf_gap_correct', 'it_from_bit', 'digital_physics'];
-  var bpTotal = 0, bpDone = 0;
-  bootstrapNodes.forEach(function(bid) {
-    var bn = NODE_MAP[bid];
-    if (bn) { bpTotal++; if (bn.status === 'done' && bn.sorry === 0) bpDone++; }
-  });
-  var bootstrapDepth = 6; // fixed: kernel -> BF -> Turing -> gap detect -> mass gap -> QCD -> silicon -> kernel
-  extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;bootstrap&quot;)"><div class="pp-stat-value" style="color:var(--purple)">' + bootstrapDepth + '</div><div class="pp-stat-label">bootstrap depth</div></div>';
 
   // 4. Last activity + build status
   var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);

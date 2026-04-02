@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-02T08:02:00.559282",
+  "generated": "2026-04-02T09:23:29.651752",
   "stats": {
-    "total": 149,
-    "total_sorry_tokens": 218,
-    "done": 446,
+    "total": 148,
+    "total_sorry_tokens": 217,
+    "done": 447,
     "vacuous": 0,
-    "ready": 149,
+    "ready": 148,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -23,10 +23,10 @@
         "done_tokens": 101
       },
       "2": {
-        "open": 14,
-        "done": 122,
-        "open_tokens": 16,
-        "done_tokens": 122
+        "open": 13,
+        "done": 123,
+        "open_tokens": 15,
+        "done_tokens": 123
       },
       "3": {
         "open": 30,
@@ -577,13 +577,13 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2291,
+      "line": 2561,
       "name": "lemma so3_pi_rotations_cover_all_traces",
       "kind": "lemma",
       "decl_name": "so3_pi_rotations_cover_all_traces",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "--   1. Extract A \u2208 N with tr(A) = -1 (a \u03c0-rotation).",
       "reference": "Artin, Algebra, Ch. 5",
@@ -601,7 +601,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T09:22:43.549968",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -616,7 +616,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2377,
+      "line": 2720,
       "name": "lemma so3_trace_doubling",
       "kind": "lemma",
       "decl_name": "so3_trace_doubling",
@@ -655,7 +655,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2410,
+      "line": 2753,
       "name": "lemma so3_iterate_to_pi_rotation",
       "kind": "lemma",
       "decl_name": "so3_iterate_to_pi_rotation",
@@ -694,7 +694,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2518,
+      "line": 2861,
       "name": "lemma so3_no_proper_normal_subgroup",
       "kind": "lemma",
       "decl_name": "so3_no_proper_normal_subgroup",
@@ -729,7 +729,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2551,
+      "line": 2894,
       "name": "instance instCompactSimpleLieGroupSU",
       "kind": "instance",
       "decl_name": "instCompactSimpleLieGroupSU",
@@ -764,7 +764,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2620,
+      "line": 2963,
       "name": "instance SOSimple",
       "kind": "instance",
       "decl_name": "SOSimple",
@@ -799,7 +799,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2727,
+      "line": 3070,
       "name": "theorem SU2_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU2_is_compact_simple",
@@ -834,7 +834,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2730,
+      "line": 3073,
       "name": "theorem SU3_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU3_is_compact_simple",
@@ -4871,7 +4871,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1398,
+      "line": 1463,
       "name": "theorem stepApprox_stepFun_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_stepFun_eq",
@@ -4911,7 +4911,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1558,
+      "line": 1623,
       "name": "theorem cauchySeq_stepApprox_fixed",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox_fixed",
@@ -4951,7 +4951,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2005,
+      "line": 2070,
       "name": "theorem cauchySeq_stepApprox",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox",
@@ -5030,7 +5030,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2116,
+      "line": 2181,
       "name": "theorem integralBounded_one",
       "kind": "theorem",
       "decl_name": "integralBounded_one",
@@ -5068,7 +5068,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2261,
+      "line": 2326,
       "name": "theorem integralBounded_comp",
       "kind": "theorem",
       "decl_name": "integralBounded_comp",
@@ -5106,7 +5106,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2313,
+      "line": 2378,
       "name": "theorem integralBounded_adjoint",
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
@@ -5144,7 +5144,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2351,
+      "line": 2416,
       "name": "def integralDomain",
       "kind": "def",
       "decl_name": "integralDomain",
@@ -5182,7 +5182,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2386,
+      "line": 2451,
       "name": "theorem integralDomain_dense",
       "kind": "theorem",
       "decl_name": "integralDomain_dense",
@@ -5220,7 +5220,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2389,
+      "line": 2454,
       "name": "theorem cauchySeq_truncIntegrals",
       "kind": "theorem",
       "decl_name": "cauchySeq_truncIntegrals",
@@ -5258,7 +5258,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2395,
+      "line": 2460,
       "name": "def integralLinearMap",
       "kind": "def",
       "decl_name": "integralLinearMap",
@@ -5296,7 +5296,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2402,
+      "line": 2467,
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
@@ -23187,7 +23187,7 @@
       ],
       "axiom_count": 10,
       "status": "blocked",
-      "sorry_count": 9
+      "sorry_count": 8
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",

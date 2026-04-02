@@ -1180,7 +1180,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-02T08:02:00-06:00 -->
+<!-- Last updated: 2026-04-02T09:23:29-06:00 -->
 
 ## Current Project State
 
@@ -1188,14 +1188,15 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 149
-- Done: 446 (genuine proofs)
+- Open: 148
+- Done: 447 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 149
+- Ready: 148
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `so3_pi_rotations_cover_all_traces` — session 128
 - `hille_yosida_reverse` — session 126
 - `so3_pi_rotations_conjugate` — session 126
 - `inclSM_quotient_injective` — session 123
@@ -1207,12 +1208,11 @@ Build completed successfully.
 - `hS_mono` — session 121
 - `hS_bdd` — session 121
 - `spectralUnitaryGroup_strong_continuity` — session 121
-- `coveringFamily_disjoint` — session 119
 
 ### Sessions Completed
-       127 sessions
+       128 sessions
 
 ### Next Priority
-1. **`stepApprox_refine_one_step`** — Still THE critical blocker. The "expand RHS" strategy is correct but needs careful term handling. Consider a completely different approach: prove at the inner-product level using scalar measures, avoiding Finset reindexing entirely.
-2. **`so3_pi_rotations_cover_all_traces`** — Complete the eigenvector → Givens chain. Most infrastructure is now proved.
-3. **`so3_trace_doubling`** and **`so3_iterate_to_pi_rotation`** — May be bypassable now that `hgivens12_in_
+1. **`stepApprox_refine_one_step` middle sum** — Try defining explicit ℝ-valued evaluation points as separate `have` bindings before the sum manipulation, avoiding push_cast entirely.
+2. **`so3_iterate_to_pi_rotation`** — Last sorry for SO(3) simplicity. With `so3_pi_rotations_cover_all_traces` proved, just need: any non-identity R ∈ N produces a π-rotation in N.
+3. **`so3_trace_doubling`** — May be needed for iterate_to_pi_rotation.

@@ -353,10 +353,11 @@ wait $PID_JOURNAL   || echo "  (journal check failed)"
 wait $PID_SORRY_DOCS || echo "  (sorry docs failed)"
 
 # 10b. Generate session SVG visualization
-LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
-if [ -n "$LATEST_J" ]; then
-    python3 scripts/generate-session-svg.py "$LATEST_J" 2>/dev/null | sed 's/^/  /' || true
-fi
+## SVG generation disabled — existing SVGs kept as archive
+# LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+# if [ -n "$LATEST_J" ]; then
+#     python3 scripts/generate-session-svg.py "$LATEST_J" 2>/dev/null | sed 's/^/  /' || true
+# fi
 
 # Report Phase B
 GUARD_OUTPUT=$(cat "$TMPDIR_END/guard-output" 2>/dev/null || echo "")

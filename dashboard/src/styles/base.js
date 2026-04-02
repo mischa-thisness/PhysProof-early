@@ -124,7 +124,7 @@ body {
 .strachey-tooltip .strachey-attr a { color: var(--text2); text-decoration: none; border-bottom: 1px solid var(--border); }
 /* === Stickbug Speech Bubble === */
 .stickbug-speech {
-  position: absolute; bottom: calc(100% + 25px); right: 132px; z-index: 11;
+  position: absolute; bottom: calc(100% + 25px); right: 240px; z-index: 11;
   background: var(--bg1); color: var(--amber); border: 1px solid var(--amber);
   border-radius: 12px; padding: 6px 12px; font-size: 10px; font-weight: 600;
   text-decoration: none; white-space: nowrap; pointer-events: auto;
