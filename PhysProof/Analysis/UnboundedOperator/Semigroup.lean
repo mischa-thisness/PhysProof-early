@@ -3314,41 +3314,6 @@ theorem hille_yosida_reverse (A : UnboundedOperator H)
       · rw [← hGzG_eq_AzA, congr_arg S.generator.toFun hzG_eq_xG]
     exact Set.Subset.antisymm hG_sub_A hA_sub_G
 
-/-- **The Hille-Yosida Theorem.**
-
-A closed, densely defined operator A on a Hilbert space generates a
-C₀-contraction semigroup if and only if:
-1. A is closed and densely defined
-2. For all real r > 0, r ∈ ρ(A) (the resolvent set)
-3. ‖R(r, A)‖ ≤ 1/r for all r > 0
-
--- @audit severity:high category:statement-bug
--- STATEMENT BUG (found session 107): The RHS of this iff is MISSING condition 3
--- (the resolvent norm bound ‖R(r)‖ ≤ 1/r). The current RHS only has conditions 1-2:
---   A.IsClosed ∧ ∀ r > 0, (r : ℂ) ∈ A.resolventSet
--- The correct RHS should be:
---   A.IsClosed ∧ ∀ r > 0, (r : ℂ) ∈ A.resolventSet ∧ ‖A.resolvent r _‖ ≤ r⁻¹
--- Without condition 3, hille_yosida_reverse cannot construct a contraction semigroup
--- because yosida_exp_contraction and yosida_exp_cauchy both need ‖R(r)‖ ≤ 1/r.
--- The forward direction (hille_yosida_forward) should also output the resolvent bound.
--- FIX: Add ‖R(r)‖ ≤ 1/r to both sides, update forward and reverse accordingly.
--/
-theorem hille_yosida :
-    ∀ (A : UnboundedOperator H),
-    (∃ (S : C0Semigroup H), S.IsContraction ∧
-      (S.generator.graph : Set (H × H)) = (A.graph : Set (H × H))) ↔
-    (A.IsClosed ∧
-     (∀ (r : ℝ), 0 < r → (r : ℂ) ∈ A.resolventSet) ∧
-     (∀ (r : ℝ), 0 < r → ‖A.resolvent (r : ℂ)
-       (by sorry)‖ ≤ r⁻¹)) := by
-  sorry
-  -- SORRY STATUS: Hille-Yosida theorem (statement now correct with condition 3)
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Forward direction needs to output resolvent bound from contraction
-  --   semigroup properties. Reverse direction uses all three conditions.
-  -- REFERENCE: Engel & Nagel, "One-Parameter Semigroups for Linear Evolution Equations",
-  --   Theorem II.3.8
-
 /-- **Dissipative lower bound.** If A is dissipative (Re⟨Ax, x⟩ ≤ 0 for all x ∈ D(A)),
 then ‖(A - rI)x‖ ≥ r‖x‖ for all r > 0 and x ∈ D(A).
 
@@ -3605,6 +3570,124 @@ theorem dissipative_resolvent_doubling
         apply mul_lt_mul_of_pos_right habs_lt (inv_pos.mpr hs)
     _ = 1 := mul_inv_cancel₀ (ne_of_gt hs)
 
+/-- **Contraction semigroup generator is dissipative.**
+
+If S is a C₀-contraction semigroup, then its generator G satisfies
+Re⟨Gx, x⟩ ≤ 0 for all x ∈ D(G). The proof uses the limit definition
+G(x) = lim_{t→0+} t⁻¹(T(t)x - x) and the contraction bound ‖T(t)‖ ≤ 1.
+
+Reference: Pazy, *Semigroups of Linear Operators*, Proposition 1.4.1. -/
+theorem contraction_semigroup_generator_dissipative
+    (S : C0Semigroup H) (hcontr : S.IsContraction) :
+    ∀ (x : S.generator.domain),
+      ((@inner ℂ H _ (S.generator.toFun x) (↑x : H)) : ℂ).re ≤ 0 := by
+  intro x
+  set v := (↑x : H) with hv_def
+  set Av := S.generator.toFun x with hAv_def
+  have hlim := x.property.choose_spec
+  have hre_cont : Continuous (fun y : H => ((@inner ℂ H _ y v) : ℂ).re) :=
+    Complex.continuous_re.comp (continuous_id.inner continuous_const)
+  have hre_lim : Tendsto
+      (fun t : ℝ => ((@inner ℂ H _
+        (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ v - v) else 0) v) : ℂ).re)
+      (nhdsWithin (0 : ℝ) (Ioi 0))
+      (nhds ((@inner ℂ H _ Av v) : ℂ).re) :=
+    (hre_cont.continuousAt.tendsto.comp hlim)
+  have hle_evt : ∀ᶠ t in nhdsWithin (0 : ℝ) (Ioi 0),
+      ((@inner ℂ H _
+        (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ v - v) else 0)
+        v) : ℂ).re ≤ 0 := by
+    apply eventually_nhdsWithin_of_forall
+    intro t ht
+    have ht_pos : 0 < t := mem_Ioi.mp ht
+    simp only [dif_pos (le_of_lt ht_pos)]
+    rw [show (t⁻¹ : ℝ) • (S.T ⟨t, le_of_lt ht_pos⟩ v - v)
+        = (↑(t⁻¹ : ℝ) : ℂ) • (S.T ⟨t, le_of_lt ht_pos⟩ v - v) from
+        (Complex.coe_smul t⁻¹ _).symm]
+    rw [inner_smul_left, Complex.conj_ofReal]
+    simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
+    rw [inner_sub_left, Complex.sub_re]
+    rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]
+    apply mul_nonpos_of_nonneg_of_nonpos (le_of_lt (inv_pos.mpr ht_pos))
+    have hcontr_t := hcontr ⟨t, le_of_lt ht_pos⟩
+    have hTv_bound : ‖S.T ⟨t, le_of_lt ht_pos⟩ v‖ ≤ ‖v‖ :=
+      calc ‖S.T ⟨t, le_of_lt ht_pos⟩ v‖
+          ≤ ‖S.T ⟨t, le_of_lt ht_pos⟩‖ * ‖v‖ := (S.T ⟨t, le_of_lt ht_pos⟩).le_opNorm v
+        _ ≤ 1 * ‖v‖ := mul_le_mul_of_nonneg_right hcontr_t (norm_nonneg _)
+        _ = ‖v‖ := one_mul _
+    have hcs : ((@inner ℂ H _ (S.T ⟨t, le_of_lt ht_pos⟩ v) v) : ℂ).re ≤ ‖v‖ ^ 2 :=
+      calc ((@inner ℂ H _ (S.T ⟨t, le_of_lt ht_pos⟩ v) v) : ℂ).re
+          ≤ ‖(@inner ℂ H _ (S.T ⟨t, le_of_lt ht_pos⟩ v) v : ℂ)‖ := Complex.re_le_norm _
+        _ ≤ ‖S.T ⟨t, le_of_lt ht_pos⟩ v‖ * ‖v‖ := norm_inner_le_norm _ _
+        _ ≤ ‖v‖ * ‖v‖ := mul_le_mul_of_nonneg_right hTv_bound (norm_nonneg _)
+        _ = ‖v‖ ^ 2 := by ring
+    apply sub_nonpos.mpr
+    calc (⟪(S.T ⟨t, le_of_lt ht_pos⟩) v, v⟫_ℂ).re
+        ≤ ‖v‖ ^ 2 := hcs
+      _ = ((↑‖v‖ : ℂ) ^ 2).re := by
+          rw [show ((↑‖v‖ : ℂ) ^ 2 : ℂ) = ((↑(‖v‖ ^ 2) : ℂ) : ℂ) from by
+            push_cast; ring]
+          exact (Complex.ofReal_re _).symm
+  exact le_of_tendsto hre_lim hle_evt
+
+/-- **Transfer dissipativity via graph equality.** If graph(A) = graph(B)
+and A is dissipative, then B is dissipative. -/
+theorem dissipative_of_graph_eq
+    (A B : UnboundedOperator H)
+    (hgraph : (A.graph : Set (H × H)) = (B.graph : Set (H × H)))
+    (hdiss_A : ∀ (x : A.domain),
+      ((@inner ℂ H _ (A.toFun x) (↑x : H)) : ℂ).re ≤ 0) :
+    ∀ (x : B.domain),
+      ((@inner ℂ H _ (B.toFun x) (↑x : H)) : ℂ).re ≤ 0 := by
+  intro x
+  have hx_in_graph : ((↑x : H), B.toFun x) ∈ (B.graph : Set (H × H)) :=
+    ⟨x, rfl⟩
+  rw [← hgraph] at hx_in_graph
+  obtain ⟨x', hx'⟩ := hx_in_graph
+  have hval_eq : (↑x' : H) = (↑x : H) := congr_arg Prod.fst hx'
+  have hfun_eq : A.toFun x' = B.toFun x := congr_arg Prod.snd hx'
+  rw [← hfun_eq, ← hval_eq]
+  exact hdiss_A x'
+
+/-- **The Hille-Yosida Theorem.**
+
+A closed, densely defined operator A on a Hilbert space generates a
+C₀-contraction semigroup if and only if:
+1. A is closed and densely defined
+2. For all real r > 0, r ∈ ρ(A) (the resolvent set)
+3. ‖R(r, A)‖ ≤ 1/r for all r > 0
+
+Conditions 2 and 3 are bundled: for each r > 0, there exists a proof
+hr_res that (r : ℂ) ∈ A.resolventSet, and ‖A.resolvent r hr_res‖ ≤ r⁻¹.
+
+Reference: Pazy, *Semigroups of Linear Operators*, Theorem 1.3.1;
+Engel & Nagel, *One-Parameter Semigroups*, Theorem II.3.8. -/
+theorem hille_yosida :
+    ∀ (A : UnboundedOperator H),
+    (∃ (S : C0Semigroup H), S.IsContraction ∧
+      (S.generator.graph : Set (H × H)) = (A.graph : Set (H × H))) ↔
+    (A.IsClosed ∧
+     ∀ (r : ℝ), 0 < r → ∃ (hr_res : (r : ℂ) ∈ A.resolventSet),
+       ‖A.resolvent (↑r : ℂ) hr_res‖ ≤ r⁻¹) := by
+  intro A
+  constructor
+  · -- Forward: contraction semigroup → closed + resolvent + bound
+    intro ⟨S, hcontr, hgraph⟩
+    have hfwd := hille_yosida_forward A S hcontr hgraph
+    refine ⟨hfwd.1, fun r hr => ?_⟩
+    have hr_res := hfwd.2 r hr
+    refine ⟨hr_res, ?_⟩
+    -- Resolvent bound via dissipativity chain:
+    -- contraction semigroup → generator dissipative → A dissipative → bound
+    have hdiss_gen := contraction_semigroup_generator_dissipative S hcontr
+    have hdiss_A := dissipative_of_graph_eq S.generator A hgraph hdiss_gen
+    exact dissipative_resolvent_norm_le A hdiss_A r hr hr_res
+  · -- Reverse: closed + resolvent + bound → contraction semigroup
+    intro ⟨hclosed, hbundle⟩
+    exact hille_yosida_reverse A hclosed
+      (fun r hr => (hbundle r hr).choose)
+      (fun r hr => (hbundle r hr).choose_spec)
+
 /-- **Lumer-Phillips Theorem.**
 
 An operator A generates a C₀-contraction semigroup if and only if:
@@ -3624,117 +3707,18 @@ theorem lumer_phillips :
   intro A
   constructor
   · -- Forward: semigroup → dissipative + surjective
-    -- Use Hille-Yosida to get A closed + (0,∞) ⊆ ρ(A), then derive dissipativity
     intro ⟨S, hcontr, hgraph⟩
+    -- Use Hille-Yosida to get A closed + (0,∞) ⊆ ρ(A)
     have hhy := (hille_yosida A).mp ⟨S, hcontr, hgraph⟩
-    refine ⟨hhy.1, ?_, ?_⟩
-    · -- Dissipativity from contraction semigroup:
-      -- For x ∈ D(A), Re⟨Ax, x⟩ = lim_{t→0+} t⁻¹(Re⟨T(t)x, x⟩ - ‖x‖²)
-      -- Since ‖T(t)‖ ≤ 1: Re⟨T(t)x, x⟩ ≤ ‖T(t)x‖·‖x‖ ≤ ‖x‖²
-      -- Therefore each term in the limit is ≤ 0, and the limit is ≤ 0.
-      -- Reference: Pazy, Proposition 1.4.1.
-      intro x
-      -- Step 1: Use graph equality to find x' in the generator domain
-      -- with ↑x' = ↑x and S.generator.toFun x' = A.toFun x
-      have hx_in_graph : ((↑x : H), A.toFun x) ∈ (A.graph : Set (H × H)) :=
-        ⟨x, rfl⟩
-      rw [← hgraph] at hx_in_graph
-      obtain ⟨x', hx'⟩ := hx_in_graph
-      -- hx' : (↑x', S.generator.toFun x') = (↑x, A.toFun x)
-      have hval_eq : (↑x' : H) = (↑x : H) := congr_arg Prod.fst hx'
-      have hfun_eq : S.generator.toFun x' = A.toFun x := congr_arg Prod.snd hx'
-      -- Step 2: Re⟨A.toFun x, ↑x⟩ = Re⟨S.generator.toFun x', ↑x'⟩
-      rw [← hfun_eq, ← hval_eq]
-      -- Step 3: The generator value is a limit:
-      -- S.generator.toFun x' = lim_{t→0+} t⁻¹ (T(t)(↑x') - ↑x')
-      have hlim := x'.property.choose_spec
-      -- hlim : Tendsto (fun t => if h : 0 ≤ t then t⁻¹ • (T(t)(↑x') - ↑x') else 0)
-      --        (nhdsWithin 0 (Ioi 0)) (nhds (S.generator.toFun x'))
-      -- Step 4: Re⟨·, ↑x'⟩ is continuous, so apply it to the limit
-      -- Re⟨y, ↑x'⟩ = (⟪y, ↑x'⟫_ℂ).re
-      set v := (↑x' : H) with hv_def
-      set Av := S.generator.toFun x' with hAv_def
-      -- The map y ↦ (⟪y, v⟫_ℂ).re is continuous (composition of continuous maps)
-      have hre_cont : Continuous (fun y : H => ((@inner ℂ H _ y v) : ℂ).re) := by
-        exact Complex.continuous_re.comp (continuous_id.inner continuous_const)
-      -- Apply this continuous function to the filter limit
-      have hre_lim : Tendsto
-          (fun t : ℝ => ((@inner ℂ H _
-            (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ v - v)
-             else 0) v) : ℂ).re)
-          (nhdsWithin (0 : ℝ) (Ioi 0))
-          (nhds ((@inner ℂ H _ Av v) : ℂ).re) :=
-        (hre_cont.continuousAt.tendsto.comp hlim)
-      -- Step 5: On Ioi 0, the dif simplifies, and each term is ≤ 0
-      -- For t > 0: t⁻¹ • (T(t)v - v) has inner product with v equal to
-      --   t⁻¹ · (Re⟨T(t)v, v⟩ - ‖v‖²)
-      -- Since ‖T(t)‖ ≤ 1: Re⟨T(t)v, v⟩ ≤ |⟨T(t)v, v⟩| ≤ ‖T(t)v‖ · ‖v‖ ≤ ‖v‖²
-      -- Therefore t⁻¹(Re⟨T(t)v, v⟩ - ‖v‖²) ≤ 0
-      have hle_evt : ∀ᶠ t in nhdsWithin (0 : ℝ) (Ioi 0),
-          ((@inner ℂ H _
-            (if h : 0 ≤ t then (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ v - v) else 0)
-            v) : ℂ).re ≤ 0 := by
-        apply eventually_nhdsWithin_of_forall
-        intro t ht
-        have ht_pos : 0 < t := Set.mem_Ioi.mp ht
-        simp only [dif_pos (le_of_lt ht_pos)]
-        -- Goal: Re⟨t⁻¹ • (T(t)v - v), v⟩ ≤ 0
-        -- = t⁻¹ · Re⟨T(t)v - v, v⟩ = t⁻¹ · (Re⟨T(t)v, v⟩ - Re⟨v, v⟩)
-        -- = t⁻¹ · (Re⟨T(t)v, v⟩ - ‖v‖²)
-        -- Convert ℝ-smul to ℂ-smul for inner_smul_left
-        rw [show (t⁻¹ : ℝ) • (S.T ⟨t, le_of_lt ht_pos⟩ v - v)
-            = (↑(t⁻¹ : ℝ) : ℂ) • (S.T ⟨t, le_of_lt ht_pos⟩ v - v) from
-            (Complex.coe_smul t⁻¹ _).symm]
-        rw [inner_smul_left, Complex.conj_ofReal]
-        -- Goal: ((↑(t⁻¹) : ℂ) * ⟪T(t)v - v, v⟫_ℂ).re ≤ 0
-        -- ((↑r : ℂ) * z).re = r * z.re
-        simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
-        -- Now: t⁻¹ * Re⟨T(t)v - v, v⟩ ≤ 0
-        -- Re⟨T(t)v - v, v⟩ = Re⟨T(t)v, v⟩ - Re⟨v, v⟩ = Re⟨T(t)v, v⟩ - ‖v‖²
-        rw [inner_sub_left, Complex.sub_re]
-        rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]
-        -- Goal: t⁻¹ * ((⟪T(t)v, v⟫_ℂ).re - ↑(‖v‖^2)) ≤ 0
-        -- Since t⁻¹ > 0, suffices to show Re⟨T(t)v, v⟩ ≤ ‖v‖²
-        apply mul_nonpos_of_nonneg_of_nonpos (le_of_lt (inv_pos.mpr ht_pos))
-        -- Goal: (⟪T(t)v, v⟫_ℂ).re - ↑(‖v‖^2) ≤ 0
-        -- Equivalently: Re⟨T(t)v, v⟩ ≤ ‖v‖²
-        -- By Cauchy-Schwarz: |⟨T(t)v, v⟩| ≤ ‖T(t)v‖ · ‖v‖ ≤ ‖T(t)‖ · ‖v‖ · ‖v‖ ≤ ‖v‖²
-        have hcontr_t := hcontr ⟨t, le_of_lt ht_pos⟩
-        -- hcontr_t : ‖S.T ⟨t, _⟩‖ ≤ 1
-        have hTv_bound : ‖S.T ⟨t, le_of_lt ht_pos⟩ v‖ ≤ ‖v‖ := by
-          calc ‖S.T ⟨t, le_of_lt ht_pos⟩ v‖
-              ≤ ‖S.T ⟨t, le_of_lt ht_pos⟩‖ * ‖v‖ :=
-                (S.T ⟨t, le_of_lt ht_pos⟩).le_opNorm v
-            _ ≤ 1 * ‖v‖ := by apply mul_le_mul_of_nonneg_right hcontr_t (norm_nonneg _)
-            _ = ‖v‖ := one_mul _
-        have hcs : ((@inner ℂ H _ (S.T ⟨t, le_of_lt ht_pos⟩ v) v) : ℂ).re ≤ ‖v‖ ^ 2 := by
-          calc ((@inner ℂ H _ (S.T ⟨t, le_of_lt ht_pos⟩ v) v) : ℂ).re
-              ≤ ‖(@inner ℂ H _ (S.T ⟨t, le_of_lt ht_pos⟩ v) v : ℂ)‖ :=
-                Complex.re_le_norm _
-            _ ≤ ‖S.T ⟨t, le_of_lt ht_pos⟩ v‖ * ‖v‖ :=
-                norm_inner_le_norm _ _
-            _ ≤ ‖v‖ * ‖v‖ := by
-                apply mul_le_mul_of_nonneg_right hTv_bound (norm_nonneg _)
-            _ = ‖v‖ ^ 2 := by ring
-        -- re_inner ≤ ‖v‖² implies re_inner - (↑‖v‖^2).re ≤ 0
-        -- We need: (↑‖v‖ ^ 2).re = ‖v‖ ^ 2
-        have hreal : ((↑‖v‖ : ℂ) ^ 2).re = ‖v‖ ^ 2 := by
-          have : ((↑‖v‖ : ℂ) ^ 2) = (↑(‖v‖ ^ 2) : ℂ) := by
-            rw [Complex.ofReal_pow]
-          rw [this, Complex.ofReal_re]
-        -- Goal: (⟪T(t)v, v⟫_ℂ).re - (↑‖v‖ ^ 2).re ≤ 0
-        -- The goal is sub_nonpos. Apply sub_nonpos.mpr and rewrite hreal.
-        apply sub_nonpos.mpr
-        calc (⟪(S.T ⟨t, le_of_lt ht_pos⟩) v, v⟫_ℂ).re
-            ≤ ‖v‖ ^ 2 := hcs
-          _ = ((↑‖v‖ : ℂ) ^ 2).re := hreal.symm
-      -- Step 6: Limit of ≤ 0 is ≤ 0
-      exact le_of_tendsto hre_lim hle_evt
+    -- Derive dissipativity of A from contraction semigroup + graph equality
+    have hdiss_gen := contraction_semigroup_generator_dissipative S hcontr
+    have hdiss_A := dissipative_of_graph_eq S.generator A hgraph hdiss_gen
+    refine ⟨hhy.1, hdiss_A, ?_⟩
     · -- Surjectivity: r ∈ ρ(A) means A - rI is bijective, hence surjective
-      obtain ⟨_, hres, _⟩ := hhy
+      obtain ⟨_, hres⟩ := hhy
       refine ⟨1, one_pos, ?_⟩
       -- 1 ∈ ρ(A) → A - 1·I is bijective → surjective
-      have h1_res := hres 1 one_pos
+      have h1_res := (hres 1 one_pos).choose
       exact h1_res.1.2
   · -- Backward: dissipative + surjective + closed → semigroup (via Hille-Yosida)
     intro ⟨hclosed, hdiss, r₀, hr₀, hsurj₀⟩
@@ -3747,7 +3731,7 @@ theorem lumer_phillips :
     -- Closedness: if rₙ ∈ ρ(A) ∩ (0,∞) and rₙ → r ∈ (0,∞), then the dissipative
     --   norm bound ensures Ran(A - rI) is closed, and density + closedness give surjectivity.
     apply (hille_yosida A).mpr
-    refine ⟨hclosed, fun r hr => ?_, fun r hr => ?_⟩
+    refine ⟨hclosed, fun r hr => ?_⟩
     -- Extend from surjectivity at r₀ to all r > 0 via the doubling argument.
     -- Step 1: r₀ ∈ ρ(A) by dissipative_surjective_resolvent
     have hr₀_res : (↑r₀ : ℂ) ∈ A.resolventSet :=
@@ -3783,10 +3767,9 @@ theorem lumer_phillips :
     -- Apply the doubling lemma to get r ∈ ρ(A)
     set s_n := r₀ * (3/2 : ℝ)^n with hs_n_def
     have hs_n_pos : 0 < s_n := mul_pos hr₀ (pow_pos (by norm_num : (0:ℝ) < 3/2) n)
-    exact dissipative_resolvent_doubling A hdiss s_n hs_n_pos (hseq n) r hr hn
-    · -- Resolvent norm bound: ‖R(r,A)‖ ≤ 1/r for dissipative operators
-      -- Follows from dissipativity via dissipative_resolvent_norm_le.
-      exact dissipative_resolvent_norm_le A hdiss r hr _
+    have hr_res := dissipative_resolvent_doubling A hdiss s_n hs_n_pos (hseq n) r hr hn
+    -- Bundle resolvent membership + resolvent bound
+    exact ⟨hr_res, dissipative_resolvent_norm_le A hdiss r hr hr_res⟩
 
 end PhysProof
 
@@ -3796,9 +3779,10 @@ namespace PhysProof
 assert_no_sorry C0Semigroup.generator
 assert_no_sorry C0Semigroup.generator_isClosed
 assert_no_sorry C0Semigroup.semigroup_integral_identity
--- assert_no_sorry hille_yosida  -- skip: proved from forward+reverse, but transitively sorry'd
--- assert_no_sorry lumer_phillips  -- skip: proved from hille_yosida, transitively sorry'd
--- Remaining sorrys: hille_yosida_forward (resolvent via Laplace), hille_yosida_reverse (Yosida approx)
+assert_no_sorry contraction_semigroup_generator_dissipative
+assert_no_sorry dissipative_of_graph_eq
+assert_no_sorry hille_yosida
+assert_no_sorry lumer_phillips
 assert_no_sorry hille_yosida_forward
 assert_no_sorry yosidaApprox_on_domain
 assert_no_sorry yosida_exp_contraction
