@@ -1,9 +1,9 @@
 {
-  "generated": "2026-04-01T18:06:32.186114",
+  "generated": "2026-04-01T18:56:20.617231",
   "stats": {
     "total": 152,
-    "total_sorry_tokens": 221,
-    "done": 440,
+    "total_sorry_tokens": 223,
+    "done": 441,
     "vacuous": 0,
     "ready": 152,
     "blocked": 0,
@@ -17,9 +17,9 @@
         "done_tokens": 29
       },
       "1": {
-        "open": 40,
+        "open": 41,
         "done": 97,
-        "open_tokens": 52,
+        "open_tokens": 55,
         "done_tokens": 97
       },
       "2": {
@@ -59,10 +59,10 @@
         "done_tokens": 18
       },
       "8": {
-        "open": 9,
-        "done": 13,
-        "open_tokens": 22,
-        "done_tokens": 13
+        "open": 8,
+        "done": 14,
+        "open_tokens": 21,
+        "done_tokens": 14
       },
       "9": {
         "open": 12,
@@ -538,14 +538,14 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1705,
+      "line": 1787,
       "name": "lemma so3_pi_rotations_conjugate",
       "kind": "lemma",
       "decl_name": "so3_pi_rotations_conjugate",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "All \u03c0-rotations in SO(3) are conjugate: any R \u2208 SO(3) with trace = -1 can be conjugated to any other \u03c0-rotation S via some g \u2208 SO(3) with gRg\u207b\u00b9 = S.  This follows from the axis-angle decomposition: R ",
+      "description": "",
       "strategy": "Find unit eigenvectors u, v for R, S (eigenvalue 1).",
       "reference": "Artin, Algebra, Ch. 5; Hall, Lie Groups, Prop. 1.19",
       "estimated_lines": 0,
@@ -577,7 +577,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1764,
+      "line": 1854,
       "name": "lemma so3_pi_rotations_cover_all_traces",
       "kind": "lemma",
       "decl_name": "so3_pi_rotations_cover_all_traces",
@@ -616,7 +616,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1817,
+      "line": 1907,
       "name": "lemma so3_trace_doubling",
       "kind": "lemma",
       "decl_name": "so3_trace_doubling",
@@ -655,7 +655,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1850,
+      "line": 1940,
       "name": "lemma so3_iterate_to_pi_rotation",
       "kind": "lemma",
       "decl_name": "so3_iterate_to_pi_rotation",
@@ -694,7 +694,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1958,
+      "line": 2048,
       "name": "lemma so3_no_proper_normal_subgroup",
       "kind": "lemma",
       "decl_name": "so3_no_proper_normal_subgroup",
@@ -729,7 +729,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1991,
+      "line": 2081,
       "name": "instance instCompactSimpleLieGroupSU",
       "kind": "instance",
       "decl_name": "instCompactSimpleLieGroupSU",
@@ -764,7 +764,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2060,
+      "line": 2150,
       "name": "instance SOSimple",
       "kind": "instance",
       "decl_name": "SOSimple",
@@ -799,7 +799,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2167,
+      "line": 2257,
       "name": "theorem SU2_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU2_is_compact_simple",
@@ -834,7 +834,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2170,
+      "line": 2260,
       "name": "theorem SU3_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU3_is_compact_simple",
@@ -4188,10 +4188,10 @@
       "decl_name": "hille_yosida_reverse",
       "status": "open",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 2,
       "description": "",
       "strategy": "Yosida approximation:",
-      "reference": "",
+      "reference": "Pazy, Theorem 1.3.1 (\u2190), step 4",
       "estimated_lines": 0,
       "blocked_by": [
         "unbounded_basic"
@@ -4215,7 +4215,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2522,
+      "line": 2737,
       "name": "theorem hille_yosida",
       "kind": "theorem",
       "decl_name": "hille_yosida",
@@ -4248,7 +4248,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2803,
+      "line": 3018,
       "name": "theorem lumer_phillips",
       "kind": "theorem",
       "decl_name": "lumer_phillips",
@@ -4793,13 +4793,51 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1066,
+      "line": 1112,
+      "name": "theorem stepApprox_stepFun_eq",
+      "kind": "theorem",
+      "decl_name": "stepApprox_stepFun_eq",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "For f bounded by C, stepFun f n is also bounded by C.",
+      "strategy": "For each level-n interval I_j, the level-m sub-partition {I_i \u2282 I_j} is",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectrum"
+      ],
+      "blocks": [
+        "bf_bridge",
+        "corr_decay",
+        "digital_physics",
+        "neural_verification",
+        "pvm_bridge",
+        "spectral_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1152,
       "name": "theorem cauchySeq_stepApprox_fixed",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox_fixed",
       "status": "open",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 2,
       "description": "For fixed N and y = E([-N,N))x, the step approximations converge as k \u2192 \u221e. This is because on the fixed compact [-N,N], f is uniformly continuous (Heine-Cantor), so the Riemann-sum-like step approxima",
       "strategy": "For k\u2081 \u2264 k\u2082, on [-N,N] the level-k\u2082 partition refines level-k\u2081.",
       "reference": "",
@@ -4831,7 +4869,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1083,
+      "line": 1390,
       "name": "theorem cauchySeq_stepApprox",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox",
@@ -4910,7 +4948,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1194,
+      "line": 1501,
       "name": "theorem integralBounded_one",
       "kind": "theorem",
       "decl_name": "integralBounded_one",
@@ -4948,7 +4986,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1339,
+      "line": 1646,
       "name": "theorem integralBounded_comp",
       "kind": "theorem",
       "decl_name": "integralBounded_comp",
@@ -4986,7 +5024,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1391,
+      "line": 1698,
       "name": "theorem integralBounded_adjoint",
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
@@ -5024,7 +5062,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1429,
+      "line": 1736,
       "name": "def integralDomain",
       "kind": "def",
       "decl_name": "integralDomain",
@@ -5062,7 +5100,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1464,
+      "line": 1771,
       "name": "theorem integralDomain_dense",
       "kind": "theorem",
       "decl_name": "integralDomain_dense",
@@ -5100,7 +5138,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1467,
+      "line": 1774,
       "name": "theorem cauchySeq_truncIntegrals",
       "kind": "theorem",
       "decl_name": "cauchySeq_truncIntegrals",
@@ -5138,7 +5176,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1473,
+      "line": 1780,
       "name": "def integralLinearMap",
       "kind": "def",
       "decl_name": "integralLinearMap",
@@ -5176,7 +5214,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1480,
+      "line": 1787,
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
@@ -15193,13 +15231,13 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 331,
+      "line": 423,
       "name": "theorem inclSM_quotient_injective",
       "kind": "theorem",
       "decl_name": "inclSM_quotient_injective",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The SM \u2192 SU(5) embedding induces an injective homomorphism from SM/Z\u2086 to SU(5).  This is the central result of the Georgi-Glashow model: the \"true\" Standard Model gauge group embeds faithfully into SU",
       "strategy": "By the first isomorphism theorem, the induced map SM/ker(inclSM) \u2192 SU(5)",
       "reference": "Baez & Huerta, Corollary 1",
@@ -15218,7 +15256,7 @@
         "gut_symmetry_breaking"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-01T18:54:38.346104",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -15233,7 +15271,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 361,
+      "line": 445,
       "name": "def fiveBarRep",
       "kind": "def",
       "decl_name": "fiveBarRep",
@@ -24053,7 +24091,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 3
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -24126,7 +24164,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 12
+      "sorry_count": 14
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -27680,7 +27718,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",

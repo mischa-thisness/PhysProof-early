@@ -1180,7 +1180,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-01T18:06:32-06:00 -->
+<!-- Last updated: 2026-04-01T18:56:20-06:00 -->
 
 ## Current Project State
 
@@ -1189,13 +1189,14 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 152
-- Done: 440 (genuine proofs)
+- Done: 441 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
 - Ready: 152
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `inclSM_quotient_injective` — session 123
 - `exp_diff_bound_of_contraction_commute` — session 122
 - `lumer_phillips` — session 122
 - `smKernel_order` — session 121
@@ -1207,13 +1208,11 @@ Build completed successfully.
 - `coveringFamily_disjoint` — session 119
 - `coveringFamily_iUnion_eq` — session 119
 - `coveringFamily_partial_sum` — session 119
-- `sum_norm_sq_proj_mono` — session 118
 
 ### Sessions Completed
-       122 sessions
+       123 sessions
 
 ### Next Priority
-1. **`cauchySeq_stepApprox_fixed`** — THE immediate blocker. Heine-Cantor on fixed compact [-N,N]. Once done, `pvmIntegralMap` falls and the entire bounded integral chain opens up.
-2. **`hille_yosida_reverse`** — now unblocked by `exp_diff_bound`. Assembly from Yosida approximation.
-3. **SO(3) axis-angle decomposition** — eigenvalue-1 eigenvector construction for same-trace conjugacy.
-4. **TuringComplete** — `processAllDispatchBlocks_dec` termination proof (deferred).
+1. **`stepApprox_stepFun_eq`** (SpectralMeasure.lean) — THE remaining blocker for cauchySeq_stepApprox_fixed. Partition refinement identity using PVM orthogonality. Strategy: proj_finite_sum to show sum of finer projections = coarser projection. Hard, ~60-80 lines.
+2. **`hille_yosida_reverse` strong continuity** (Semigroup.lean) — 3-epsilon density argument. Medium-hard, ~80-120 lines.
+3. **`so3_pi_rotations_conjugate`** (CompactSimple.lean) — eigenvector-1 extraction for SO(3) + transitivity on
