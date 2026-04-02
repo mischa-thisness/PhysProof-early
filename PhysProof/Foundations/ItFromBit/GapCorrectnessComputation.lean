@@ -1279,5 +1279,11 @@ namespace PhysProof
 assert_no_sorry bitmap_correct_nonzero_tail
 assert_no_sorry bitmap_correct_zero_tail
 -- assert_no_sorry bitmap_any_nonzero_tail_eq  -- depends on scan_loop_full_invariance (sorry'd)
+assert_no_sorry dm2_body_toggle0
+assert_no_sorry dm2_body_toggle1
+assert_no_sorry phase12_enters_scan_b1_b1
+assert_no_sorry phase12_enters_scan_b1_b2
+assert_no_sorry phase12_enters_scan_b2_b1
+assert_no_sorry phase12_enters_scan_b2_b2
 end PhysProof
 -- ============================================================

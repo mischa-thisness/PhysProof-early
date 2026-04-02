@@ -1,32 +1,32 @@
 {
-  "generated": "2026-04-02T11:03:21.113754",
+  "generated": "2026-04-02T13:00:12.521391",
   "stats": {
-    "total": 144,
-    "total_sorry_tokens": 213,
-    "done": 438,
+    "total": 131,
+    "total_sorry_tokens": 199,
+    "done": 451,
     "vacuous": 0,
-    "ready": 144,
+    "ready": 131,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 6,
-        "done": 21,
-        "open_tokens": 7,
-        "done_tokens": 21
+        "open": 5,
+        "done": 23,
+        "open_tokens": 6,
+        "done_tokens": 23
       },
       "1": {
-        "open": 36,
+        "open": 35,
         "done": 104,
-        "open_tokens": 48,
+        "open_tokens": 46,
         "done_tokens": 104
       },
       "2": {
-        "open": 14,
-        "done": 123,
-        "open_tokens": 16,
-        "done_tokens": 123
+        "open": 12,
+        "done": 125,
+        "open_tokens": 14,
+        "done_tokens": 125
       },
       "3": {
         "open": 30,
@@ -65,10 +65,10 @@
         "done_tokens": 14
       },
       "9": {
-        "open": 10,
-        "done": 26,
-        "open_tokens": 10,
-        "done_tokens": 26
+        "open": 7,
+        "done": 29,
+        "open_tokens": 7,
+        "done_tokens": 29
       }
     }
   },
@@ -577,7 +577,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2561,
+      "line": 2586,
       "name": "lemma so3_pi_rotations_cover_all_traces",
       "kind": "lemma",
       "decl_name": "so3_pi_rotations_cover_all_traces",
@@ -616,7 +616,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2720,
+      "line": 2745,
       "name": "lemma so3_trace_doubling",
       "kind": "lemma",
       "decl_name": "so3_trace_doubling",
@@ -655,13 +655,13 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2857,
+      "line": 2883,
       "name": "lemma so3_conjugate_to_givens12",
       "kind": "lemma",
       "decl_name": "so3_conjugate_to_givens12",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Use so3_transitivity_to_e0 to conjugate eigenvector to e\u2080,",
       "reference": "",
@@ -679,7 +679,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T12:58:14.394622",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -694,13 +694,13 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2869,
+      "line": 3054,
       "name": "lemma so3_iterate_to_pi_rotation",
       "kind": "lemma",
       "decl_name": "so3_iterate_to_pi_rotation",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "--   1. Extract R \u2208 N with R \u2260 1 and tr(R) \u2208 [-1, 3).",
       "reference": "",
@@ -718,7 +718,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T12:58:14.394632",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -733,7 +733,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2967,
+      "line": 3252,
       "name": "lemma so3_no_proper_normal_subgroup",
       "kind": "lemma",
       "decl_name": "so3_no_proper_normal_subgroup",
@@ -768,7 +768,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3000,
+      "line": 3285,
       "name": "instance instCompactSimpleLieGroupSU",
       "kind": "instance",
       "decl_name": "instCompactSimpleLieGroupSU",
@@ -803,7 +803,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3069,
+      "line": 3354,
       "name": "instance SOSimple",
       "kind": "instance",
       "decl_name": "SOSimple",
@@ -838,7 +838,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3176,
+      "line": 3461,
       "name": "theorem SU2_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU2_is_compact_simple",
@@ -873,7 +873,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3179,
+      "line": 3464,
       "name": "theorem SU3_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU3_is_compact_simple",
@@ -4254,13 +4254,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 3336,
+      "line": 3665,
       "name": "theorem hille_yosida",
       "kind": "theorem",
       "decl_name": "hille_yosida",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 2,
+      "sorry_count": 0,
       "description": "",
       "strategy": "--   Forward: Given semigroup T(t), show R(r,A)x = \u222b\u2080^\u221e e^{-rt} T(t)x dt",
       "reference": "[Pazy, Theorem 1.3.1](https://scholar.google.com/scholar?q=Pazy%2C%20Theorem%201.3.1)",
@@ -4272,7 +4272,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": "2026-03-21T21:02:32.513455",
+      "last_attempt": "2026-04-02T12:58:14.394946",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4287,7 +4287,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 3617,
+      "line": 3700,
       "name": "theorem lumer_phillips",
       "kind": "theorem",
       "decl_name": "lumer_phillips",
@@ -5127,7 +5127,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2473,
+      "line": 2556,
       "name": "theorem integralBounded_adjoint",
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
@@ -5165,7 +5165,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2511,
+      "line": 2648,
       "name": "def integralDomain",
       "kind": "def",
       "decl_name": "integralDomain",
@@ -5203,7 +5203,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2546,
+      "line": 2683,
       "name": "theorem integralDomain_dense",
       "kind": "theorem",
       "decl_name": "integralDomain_dense",
@@ -5241,7 +5241,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2549,
+      "line": 2686,
       "name": "theorem cauchySeq_truncIntegrals",
       "kind": "theorem",
       "decl_name": "cauchySeq_truncIntegrals",
@@ -5279,7 +5279,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2555,
+      "line": 2692,
       "name": "def integralLinearMap",
       "kind": "def",
       "decl_name": "integralLinearMap",
@@ -5317,7 +5317,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2562,
+      "line": 2699,
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
@@ -5714,7 +5714,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1635,
+      "line": 1662,
       "name": "theorem resolvent_integralBounded_agree",
       "kind": "theorem",
       "decl_name": "resolvent_integralBounded_agree",
@@ -5750,7 +5750,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1709,
+      "line": 1736,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -5786,7 +5786,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1913,
+      "line": 1940,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -5822,7 +5822,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1995,
+      "line": 2022,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
@@ -5857,60 +5857,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2022,
-      "name": "theorem spectral_theorem",
-      "kind": "theorem",
-      "decl_name": "spectral_theorem",
-      "status": "done",
-      "difficulty": "very-hard",
-      "sorry_count": 0,
-      "description": "",
-      "strategy": " Bounded transform approach:",
-      "reference": "[Schm\u00fcdgen, Unbounded Self-adjoint Operators on Hilbert Space, Theorem 5.9](https://scholar.google.com/scholar?q=Schm%C3%BCdgen%2C%20Unbounded%20Self-adjoint%20Operators%20on%20Hilbert%20Space%2C%20Theorem%205.9)",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "spectral_measure"
-      ],
-      "blocks": [
-        "digital_physics",
-        "mass_gap_def",
-        "stones_thm"
-      ],
-      "attempts": 2,
-      "last_attempt": "2026-03-21T00:00:00",
-      "last_attempt_notes": "[session 83] [success] (from journal)",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 80,
-          "strategy": "(from journal)",
-          "result": "fail",
-          "reason": "",
-          "timestamp": "2026-03-20T00:00:00",
-          "source": "backfill"
-        },
-        {
-          "session": 83,
-          "strategy": "(from journal)",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-21T00:00:00",
-          "source": "backfill"
-        }
-      ]
-    },
-    {
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2119,
+      "line": 2146,
       "name": "theorem norm_integralBounded_le",
       "kind": "theorem",
       "decl_name": "norm_integralBounded_le",
@@ -5946,7 +5893,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2134,
+      "line": 2161,
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_prodInd_eventually_eq",
@@ -5982,7 +5929,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2171,
+      "line": 2198,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -6017,7 +5964,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2371,
+      "line": 2398,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -6052,7 +5999,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2400,
+      "line": 2427,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -6452,7 +6399,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1003,
+      "line": 1021,
       "name": "theorem spectralUnitaryGroup_strong_continuity",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_strong_continuity",
@@ -6487,7 +6434,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1241,
+      "line": 1259,
       "name": "theorem spectralGenerator_extends",
       "kind": "theorem",
       "decl_name": "spectralGenerator_extends",
@@ -6522,7 +6469,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1355,
+      "line": 1373,
       "name": "theorem spectralGenerator_restriction",
       "kind": "theorem",
       "decl_name": "spectralGenerator_restriction",
@@ -6557,7 +6504,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1455,
+      "line": 1473,
       "name": "theorem stones_theorem_forward",
       "kind": "theorem",
       "decl_name": "stones_theorem_forward",
@@ -6592,7 +6539,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1482,
+      "line": 1500,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
@@ -6627,7 +6574,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1700,
+      "line": 1718,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
@@ -6672,7 +6619,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1927,
+      "line": 1945,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -8168,9 +8115,9 @@
       "name": "theorem phase12_enters_scan_b1_b1",
       "kind": "theorem",
       "decl_name": "phase12_enters_scan_b1_b1",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Phase12 step-through for b0=1, b1=1. After 20 BF steps, the program reaches the scan loop with flagA=0, flagB=1.",
       "strategy": "",
       "reference": "",
@@ -8178,7 +8125,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T12:58:14.395397",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -8193,13 +8140,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 424,
+      "line": 430,
       "name": "theorem phase12_enters_scan_b1_b2",
       "kind": "theorem",
       "decl_name": "phase12_enters_scan_b1_b2",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Phase12 step-through for b0=1, b1=1. After 20 BF steps, the program reaches the scan loop with flagA=0, flagB=1.",
       "strategy": "",
       "reference": "",
@@ -8207,7 +8154,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T12:58:14.395404",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -8222,13 +8169,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 431,
+      "line": 443,
       "name": "theorem phase12_enters_scan_b2_b1",
       "kind": "theorem",
       "decl_name": "phase12_enters_scan_b2_b1",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Phase12 step-through for b0=1, b1=2. After 35 BF steps, the program reaches the scan loop with flagA=0, flagB=0.",
       "strategy": "",
       "reference": "",
@@ -8236,7 +8183,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T12:58:14.395411",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -8251,13 +8198,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 438,
+      "line": 456,
       "name": "theorem phase12_enters_scan_b2_b2",
       "kind": "theorem",
       "decl_name": "phase12_enters_scan_b2_b2",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Phase12 step-through for b0=2, b1=1. After 35 BF steps, the program reaches the scan loop with flagA=1, flagB=1.",
       "strategy": "",
       "reference": "",
@@ -8265,7 +8212,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T12:58:14.395418",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -8280,13 +8227,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 600,
+      "line": 624,
       "name": "theorem dm2_body_toggle0",
       "kind": "theorem",
       "decl_name": "dm2_body_toggle0",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -8294,7 +8241,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T12:58:14.395425",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -8309,13 +8256,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 612,
+      "line": 639,
       "name": "theorem dm2_body_toggle1",
       "kind": "theorem",
       "decl_name": "dm2_body_toggle1",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -8323,7 +8270,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T12:58:14.395433",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -8338,7 +8285,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1069,
+      "line": 1100,
       "name": "theorem bitmap_correct_zero_tail",
       "kind": "theorem",
       "decl_name": "bitmap_correct_zero_tail",
@@ -8367,7 +8314,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1075,
+      "line": 1106,
       "name": "theorem bitmap_correct_nonzero_tail",
       "kind": "theorem",
       "decl_name": "bitmap_correct_nonzero_tail",
@@ -8396,15 +8343,15 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1192,
+      "line": 1233,
       "name": "theorem scan_loop_step_invariant",
       "kind": "theorem",
       "decl_name": "scan_loop_step_invariant",
       "status": "open",
       "difficulty": "unknown",
       "sorry_count": 1,
-      "description": "Loop invariant for the Phase 5 scan loop. It relates the current BF state during the scan phase to the logical property: cell 10 is 1 if any byte processed so far was non-zero, or if it was already 1.",
-      "strategy": "",
+      "description": "",
+      "strategy": "Fix statement to involve st and st' connected by BF execution",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [],
@@ -8425,15 +8372,15 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1199,
+      "line": 1251,
       "name": "theorem scan_loop_full_invariance",
       "kind": "theorem",
       "decl_name": "scan_loop_full_invariance",
       "status": "open",
       "difficulty": "unknown",
       "sorry_count": 1,
-      "description": "Inductive step: a single iteration of the scan loop maintains the invariant.",
-      "strategy": "",
+      "description": "By composing the scan loop invariant over all 31 bytes, the final cell 10 state is 1 if any byte in the tail is nonzero.  **Approach**: The zero-tail case is proved by `bitmap_run_zero_tail`. For nonz",
+      "strategy": "Fix invariant statement with pre/post states, prove step lemma via",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [],
@@ -8454,7 +8401,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1209,
+      "line": 1266,
       "name": "theorem bitmap_any_nonzero_tail_eq",
       "kind": "theorem",
       "decl_name": "bitmap_any_nonzero_tail_eq",
@@ -9086,9 +9033,9 @@
       "name": "theorem dispatchBlock_matching_decBranch",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_decBranch",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Executing a matching decBranch dispatch block correctly modifies the tape. The result depends on whether the register is nonzero: - If `regs[r] > 0`: `next_pc = idx + 1`, register `r` decremented - If",
       "strategy": "Same pattern as dispatchBlock_matching_inc: trace through",
       "reference": "Follows dispatchBlock_matching_inc proof pattern",
@@ -9102,7 +9049,7 @@
         "kolmogorov_complexity"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T12:58:14.395549",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9117,13 +9064,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3485,
+      "line": 3486,
       "name": "theorem processAllDispatchBlocks_dec",
       "kind": "theorem",
       "decl_name": "processAllDispatchBlocks_dec",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Process all dispatch blocks for a decBranch instruction at `decIdx`. Blocks before `decIdx` are non-matching, the block at `decIdx` is a matching decBranch, and blocks after `decIdx` are non-matching.",
       "strategy": "",
       "reference": "",
@@ -9139,7 +9086,7 @@
         "metatheory_soundness"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T12:58:14.395556",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9154,7 +9101,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3645,
+      "line": 3647,
       "name": "theorem finalization_preserves_cell0",
       "kind": "theorem",
       "decl_name": "finalization_preserves_cell0",
@@ -9199,7 +9146,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3998,
+      "line": 4006,
       "name": "theorem singleStepSimulation",
       "kind": "theorem",
       "decl_name": "singleStepSimulation",
@@ -9234,7 +9181,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4342,
+      "line": 4368,
       "name": "theorem haltSimulation_of_halt",
       "kind": "theorem",
       "decl_name": "haltSimulation_of_halt",
@@ -9279,7 +9226,44 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4535,
+      "line": 4434,
+      "name": "theorem multiStepSimulation",
+      "kind": "theorem",
+      "decl_name": "multiStepSimulation",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_syntax"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gap_undecidability",
+        "hardware_in_the_loop",
+        "kolmogorov_complexity",
+        "metatheory_soundness"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 4563,
       "name": "theorem brainfuck_simulates_register_machine",
       "kind": "theorem",
       "decl_name": "brainfuck_simulates_register_machine",
@@ -9348,13 +9332,13 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 304,
+      "line": 303,
       "name": "theorem typeCheck_rm_simulable",
       "kind": "theorem",
       "decl_name": "typeCheck_rm_simulable",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "--   1. G\u00f6del-encode VExpr, VLevel, VEnv, VConstant as natural numbers",
       "reference": "Cutland, \"Computability\" (1980), Chapter 4",
@@ -9367,7 +9351,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T12:58:14.395589",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9382,13 +9366,13 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 339,
+      "line": 347,
       "name": "theorem verified_typeCheck_bf_simulable",
       "kind": "theorem",
       "decl_name": "verified_typeCheck_bf_simulable",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "--   1. From typeCheck_rm_simulable, get RM program simulating typeCheck",
       "reference": "",
@@ -9401,7 +9385,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T12:58:14.395596",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9416,7 +9400,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
-      "line": 291,
+      "line": 292,
       "name": "def typeCheck",
       "kind": "def",
       "decl_name": "typeCheck",
@@ -9447,13 +9431,13 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
-      "line": 312,
+      "line": 320,
       "name": "def VEnv.size",
       "kind": "def",
       "decl_name": "VEnv.size",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The number of constants in a finite environment.",
       "strategy": "Switch to Finmap when importing Lean4Lean",
       "reference": "",
@@ -9463,7 +9447,7 @@
         "metatheory_soundness"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T12:58:14.395610",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9736,7 +9720,7 @@
     },
     {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 216,
+      "line": 222,
       "name": "def MLRandom",
       "kind": "def",
       "decl_name": "MLRandom",
@@ -9779,7 +9763,7 @@
     },
     {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 462,
+      "line": 507,
       "name": "theorem kraft_counting_lemma",
       "kind": "theorem",
       "decl_name": "kraft_counting_lemma",
@@ -9812,7 +9796,7 @@
     },
     {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 583,
+      "line": 620,
       "name": "theorem martin_lof_random_incompressible",
       "kind": "theorem",
       "decl_name": "martin_lof_random_incompressible",
@@ -22698,7 +22682,7 @@
       ],
       "axiom_count": 10,
       "status": "blocked",
-      "sorry_count": 9
+      "sorry_count": 7
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
@@ -23683,8 +23667,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 2
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -24936,7 +24920,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 6
+      "sorry_count": 5
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
@@ -24989,8 +24973,8 @@
         }
       ],
       "axiom_count": 6,
-      "status": "blocked",
-      "sorry_count": 2
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
@@ -25045,8 +25029,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",

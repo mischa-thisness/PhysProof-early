@@ -94,12 +94,12 @@ except: print(-1)
 BEFORE_VACUOUS="${BEFORE_VACUOUS//[!0-9-]/}"; BEFORE_VACUOUS="${BEFORE_VACUOUS:--1}"
 
 # ══════════════════════════════════════════════════════════════════════
-# PHASE A: Scan + integrity (6 parallel jobs)
+# PHASE A: Scan + integrity (9 parallel jobs)
 #
 # The core integrity checks run here — BEFORE we commit, so regressions
 # are caught and reported while the session is still active.
 # ══════════════════════════════════════════════════════════════════════
-echo "-> Phase A: Scanning + integrity (6 parallel jobs)..."
+echo "-> Phase A: Scanning + integrity (9 parallel jobs)..."
 
 # 1. Sorry scan
 (
@@ -154,6 +154,34 @@ PID_CONTAGION=$!
 ) > "$TMPDIR_END/bridge-output" &
 PID_BRIDGE=$!
 
+# 7. Structure field audit (True placeholder regression)
+(
+    python3 scripts/structure-field-audit.py --json 2>/dev/null | python3 -c "
+import json, sys
+try: print(json.load(sys.stdin).get('total', 0))
+except: print(0)
+" 2>/dev/null || echo "0"
+) > "$TMPDIR_END/struct-fields-count" &
+PID_STRUCT_FIELDS=$!
+
+# 8. Instance sorry audit (sorry'd typeclass regression)
+(
+    python3 scripts/instance-sorry-audit.py --summary 2>/dev/null || echo "(instance sorry audit failed)"
+) > "$TMPDIR_END/instance-sorrys" &
+PID_INSTANCE_SORRYS=$!
+
+# 9. Tautology audit (false-done regression)
+(
+    python3 scripts/tautology-audit.py --json 2>/dev/null | python3 -c "
+import json, sys
+try:
+    d = json.load(sys.stdin)
+    print(f\"{d.get('total', 0)}|{len(d.get('false_done', []))}\")
+except: print('0|0')
+" 2>/dev/null || echo "0|0"
+) > "$TMPDIR_END/tautology-stats" &
+PID_TAUTOLOGIES=$!
+
 # Wait for Phase A
 wait $PID_SORRY      || echo "  (sorry scan failed)"
 wait $PID_REFS       || echo "  (reference scan failed)"
@@ -161,6 +189,9 @@ wait $PID_VACUOUS    || echo "  (vacuous check failed)"
 wait $PID_SIG_DRIFT  || echo "  (signature drift failed)"
 wait $PID_CONTAGION  || echo "  (contagion check failed)"
 wait $PID_BRIDGE     || echo "  (journal bridge failed)"
+wait $PID_STRUCT_FIELDS || echo "  (structure field audit failed)"
+wait $PID_INSTANCE_SORRYS || echo "  (instance sorry audit failed)"
+wait $PID_TAUTOLOGIES || echo "  (tautology audit failed)"
 
 # Read Phase A results
 IFS='|' read -r TOTAL DONE READY < "$TMPDIR_END/sorry-stats" || { TOTAL=0; DONE=0; READY=0; }
@@ -173,6 +204,12 @@ AFTER_VACUOUS=$(cat "$TMPDIR_END/vacuous-count" 2>/dev/null || echo "0")
 AFTER_VACUOUS="${AFTER_VACUOUS//[!0-9]/}"; AFTER_VACUOUS="${AFTER_VACUOUS:-0}"
 SIG_DRIFT_OUT=$(cat "$TMPDIR_END/sig-drift" 2>/dev/null || echo "")
 CONTAGION_OUT=$(cat "$TMPDIR_END/contagion" 2>/dev/null || echo "")
+STRUCT_FIELDS_COUNT=$(cat "$TMPDIR_END/struct-fields-count" 2>/dev/null || echo "0")
+STRUCT_FIELDS_COUNT="${STRUCT_FIELDS_COUNT//[!0-9]/}"; STRUCT_FIELDS_COUNT="${STRUCT_FIELDS_COUNT:-0}"
+INSTANCE_SORRYS_OUT=$(cat "$TMPDIR_END/instance-sorrys" 2>/dev/null || echo "")
+IFS='|' read -r TAUTOLOGY_COUNT FALSE_DONE_COUNT < "$TMPDIR_END/tautology-stats" 2>/dev/null || { TAUTOLOGY_COUNT=0; FALSE_DONE_COUNT=0; }
+TAUTOLOGY_COUNT="${TAUTOLOGY_COUNT//[!0-9]/}"; TAUTOLOGY_COUNT="${TAUTOLOGY_COUNT:-0}"
+FALSE_DONE_COUNT="${FALSE_DONE_COUNT//[!0-9]/}"; FALSE_DONE_COUNT="${FALSE_DONE_COUNT:-0}"
 
 NEW_PROOFS=$((DONE - BEFORE_DONE))
 echo "  Sorry: $TOTAL open, $DONE done (+$NEW_PROOFS this session), $READY ready"
@@ -212,6 +249,24 @@ if echo "$CONTAGION_OUT" | grep -qi "milestone.*POISONED\|new.*chain"; then
     INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
 else
     echo "  Contagion: $(echo "$CONTAGION_OUT" | head -1)"
+fi
+
+# Structure field placeholders — report count
+echo "  Structure fields: $STRUCT_FIELDS_COUNT True placeholders"
+
+# Instance sorry audit — report
+if echo "$INSTANCE_SORRYS_OUT" | grep -qi "critical"; then
+    echo "  Instance sorrys: $(echo "$INSTANCE_SORRYS_OUT" | head -1)"
+else
+    echo "  Instance sorrys: $(echo "$INSTANCE_SORRYS_OUT" | head -1)"
+fi
+
+# Tautology / false-done regression
+if [ "$FALSE_DONE_COUNT" -gt 0 ] 2>/dev/null; then
+    echo "  !! FALSE-DONE: $FALSE_DONE_COUNT tautological proofs marked 'done' in sorry-db"
+    INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
+else
+    echo "  Tautologies: $TAUTOLOGY_COUNT (0 false-done)"
 fi
 
 if [ "$INTEGRITY_WARNINGS" -gt 0 ]; then

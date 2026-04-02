@@ -861,7 +861,7 @@ function buildNodes(apiNodes, sorrys) {
   AUDIT_NODES = {};
   NODES.forEach(function(n) { if (n.audit) AUDIT_NODES[n.id] = true; });
 
-  // Merge audit data (integrity, findings, contagion, auditDate) into nodes
+  // Merge audit data (integrity, findings, contagion, auditDate, split scores) into nodes
   if (appData && appData.state && appData.state.audit && appData.state.audit.nodes) {
     appData.state.audit.nodes.forEach(function(an) {
       var target = NODE_MAP[an.id];
@@ -870,12 +870,25 @@ function buildNodes(apiNodes, sorrys) {
         if (typeof an.findings === 'number') target.auditFindings = an.findings;
         if (typeof an.contagion === 'number') target.contagion = an.contagion;
         if (an.auditDate) target.auditDate = an.auditDate;
+        // New: split integrity scores from automated checks
+        if (typeof an.proof_integrity === 'number') target.proof_integrity = an.proof_integrity;
+        if (typeof an.axiom_health === 'number') target.axiom_health = an.axiom_health;
+        if (an.tainted) target.tainted = true;
+        if (typeof an.struct_fields === 'number') target.struct_fields = an.struct_fields;
+        if (typeof an.tautologies === 'number') target.tautologies = an.tautologies;
+        if (typeof an.instance_sorrys === 'number') target.instance_sorrys = an.instance_sorrys;
+        if (typeof an.instance_sorry_fields === 'number') target.instance_sorry_fields = an.instance_sorry_fields;
+        if (typeof an.false_done === 'number') target.false_done = an.false_done;
       }
     });
   }
   // Also merge audit findings list for detail panel
   if (appData && appData.state && appData.state.audit && appData.state.audit.findings) {
     appData.state._auditFindings = appData.state.audit.findings;
+  }
+  // Store auto check summary
+  if (appData && appData.state && appData.state.audit && appData.state.audit.auto_checks) {
+    appData.state._autoChecks = appData.state.audit.auto_checks;
   }
 }
 
@@ -2674,6 +2687,28 @@ function _renderGraphInner(graphEl) {
     }
   });
 
+  // ── Contagion edges ──
+  // Draw dashed red edges from nodes with sorry'd instances to nodes they poison
+  // Always visible (not toggled) — these represent silent axiom contamination
+  if (appData && appData.state && appData.state.audit && appData.state.audit.nodes) {
+    var taintedNodeIds = {};
+    appData.state.audit.nodes.forEach(function(an) {
+      if (an.tainted && an.id) taintedNodeIds[an.id] = an;
+    });
+    // Draw contagion edges: from tainted source to nodes it blocks
+    EDGES.forEach(function(e) {
+      if (!taintedNodeIds[e.from]) return;
+      var srcAudit = taintedNodeIds[e.from];
+      if (!srcAudit.instance_sorrys && !srcAudit.struct_fields) return;
+      var d = edgePath(e);
+      if (!d) return;
+      var dataAttr = ' data-from="'+e.from+'" data-to="'+e.to+'"';
+      svg += '<path d="'+d+'" fill="none" stroke-dasharray="3 5"'
+        + ' style="stroke:var(--red);stroke-width:1.5;opacity:0.45;animation:edgeFlow 2s linear infinite"'
+        + dataAttr+'/>';
+    });
+  }
+
   // ── Sorry-level dependency edges ──
   // Draw thin dashed lines between nodes showing which sorrys block which other sorrys
   // These are hidden by default and toggled via the "Show deps" button in the legend
@@ -3100,11 +3135,30 @@ function _renderGraphInner(graphEl) {
         + ' font-family="\\'JetBrains Mono\\', monospace">' + sessionLabel + sep + attemptLabel + '</text>';
     }
 
-    // Audit integrity label (top-right corner)
-    if (typeof n.integrity === 'number' && n.integrity < 100) {
+    // Audit integrity labels (top-right corner) — split into proof + axiom
+    if (typeof n.proof_integrity === 'number' && typeof n.axiom_health === 'number') {
+      // Show split scores when available
+      var piColor = n.proof_integrity < 26 ? 'var(--red)' : n.proof_integrity < 51 ? 'var(--warning-text)' : n.proof_integrity < 76 ? 'var(--amber)' : n.proof_integrity < 91 ? 'var(--cyan)' : 'var(--text3)';
+      var ahColor = n.axiom_health < 26 ? 'var(--red)' : n.axiom_health < 51 ? 'var(--warning-text)' : n.axiom_health < 76 ? 'var(--amber)' : n.axiom_health < 91 ? 'var(--cyan)' : 'var(--text3)';
+      if (n.proof_integrity < 100) {
+        svg += '<text x="'+(px+nodeW/2-4)+'" y="'+(py-nodeH/2+10)+'" font-size="6.5" font-weight="600" style="fill:'+piColor+'" text-anchor="end"'
+          + ' font-family="\\'JetBrains Mono\\', monospace">prf ' + n.proof_integrity + '%</text>';
+      }
+      if (n.axiom_health < 100) {
+        svg += '<text x="'+(px+nodeW/2-4)+'" y="'+(py-nodeH/2+18)+'" font-size="6.5" font-weight="600" style="fill:'+ahColor+'" text-anchor="end"'
+          + ' font-family="\\'JetBrains Mono\\', monospace">axm ' + n.axiom_health + '%</text>';
+      }
+    } else if (typeof n.integrity === 'number' && n.integrity < 100) {
+      // Fallback: single integrity score
       var intColor = n.integrity < 26 ? 'var(--red)' : n.integrity < 51 ? 'var(--warning-text)' : n.integrity < 76 ? 'var(--amber)' : n.integrity < 91 ? 'var(--cyan)' : 'var(--text3)';
       svg += '<text x="'+(px+nodeW/2-4)+'" y="'+(py-nodeH/2+10)+'" font-size="7" font-weight="600" style="fill:'+intColor+'" text-anchor="end"'
         + ' font-family="\\'JetBrains Mono\\', monospace">int ' + n.integrity + '%</text>';
+    }
+
+    // Tainted badge — warning triangle on nodes with false-done or True placeholders
+    if (n.tainted) {
+      svg += '<text x="'+(px-nodeW/2+6)+'" y="'+(py-nodeH/2+10)+'" font-size="9" style="fill:var(--warning-text)" text-anchor="start"'
+        + ' font-family="\\'JetBrains Mono\\', monospace">\u26A0</text>';
     }
 
     // Grounding mode: override node appearance when graphColorMode === 'grounding'
@@ -3478,14 +3532,51 @@ function renderDetail() {
     }
   }
 
-  // 4. Integrity bar (compact)
-  if (typeof n.integrity === 'number') {
-    var intColor = n.integrity < 26 ? 'var(--red)' : n.integrity < 51 ? 'var(--warning-text)' : n.integrity < 76 ? 'var(--amber)' : n.integrity < 91 ? 'var(--diff-easy)' : 'var(--success-text)';
-    html += '<div style="display:flex;align-items:center;gap:6px;margin:6px 0 2px">';
-    html += '<span class="detail-section-title" style="margin:0;white-space:nowrap">Integrity '+n.integrity+'%</span>';
-    html += '<div class="detail-integrity" style="flex:1;max-width:120px">';
-    html += '<div class="detail-integrity-fill" style="width:'+n.integrity+'%;background:'+intColor+'"></div>';
-    html += '</div>';
+  // 4. Integrity breakdown (split: proof + axiom + fields)
+  if (typeof n.proof_integrity === 'number' || typeof n.axiom_health === 'number' || typeof n.integrity === 'number') {
+    html += '<div class="detail-section" style="margin:6px 0 2px">';
+
+    // Tainted warning banner
+    if (n.tainted) {
+      html += '<div style="background:color-mix(in srgb, var(--warning-text) 12%, var(--bg2));border:1px solid var(--warning-text);border-radius:4px;padding:4px 8px;margin-bottom:6px;font-size:9px;color:var(--warning-text)">';
+      html += '\u26A0 <b>Tainted</b> — ';
+      var reasons = [];
+      if (n.struct_fields > 0) reasons.push(n.struct_fields + ' True placeholder field' + (n.struct_fields > 1 ? 's' : ''));
+      if (n.false_done > 0) reasons.push(n.false_done + ' false-done proof' + (n.false_done > 1 ? 's' : ''));
+      if (n.instance_sorrys > 0) reasons.push(n.instance_sorrys + ' sorry\\u0027d instance' + (n.instance_sorrys > 1 ? 's' : '') + ' (' + (n.instance_sorry_fields || 0) + ' fields)');
+      html += reasons.join(', ') || 'has integrity issues';
+      html += '</div>';
+    }
+
+    function intBar(label, value) {
+      if (typeof value !== 'number') return '';
+      var c = value < 26 ? 'var(--red)' : value < 51 ? 'var(--warning-text)' : value < 76 ? 'var(--amber)' : value < 91 ? 'var(--diff-easy)' : 'var(--success-text)';
+      var r = '<div style="display:flex;align-items:center;gap:6px;margin:2px 0">';
+      r += '<span style="font-size:9px;color:var(--text2);width:36px;text-align:right;flex-shrink:0">' + label + '</span>';
+      r += '<div class="detail-integrity" style="flex:1;max-width:100px">';
+      r += '<div class="detail-integrity-fill" style="width:'+value+'%;background:'+c+'"></div>';
+      r += '</div>';
+      r += '<span style="font-size:9px;color:'+c+';width:28px;font-weight:600">' + value + '%</span>';
+      r += '</div>';
+      return r;
+    }
+
+    if (typeof n.proof_integrity === 'number' || typeof n.axiom_health === 'number') {
+      // Split view
+      html += intBar('Proof', n.proof_integrity);
+      html += intBar('Axiom', n.axiom_health);
+      // Detail breakdown
+      var details = [];
+      if (n.struct_fields > 0) details.push(n.struct_fields + ' True field' + (n.struct_fields > 1 ? 's' : ''));
+      if (n.tautologies > 0) details.push(n.tautologies + ' tautolog' + (n.tautologies > 1 ? 'ies' : 'y'));
+      if (n.instance_sorry_fields > 0) details.push(n.instance_sorry_fields + ' sorry\\u0027d instance field' + (n.instance_sorry_fields > 1 ? 's' : ''));
+      if (details.length > 0) {
+        html += '<div style="font-size:8px;color:var(--text3);margin-top:2px">' + details.join(' \u00b7 ') + '</div>';
+      }
+    } else if (typeof n.integrity === 'number') {
+      // Fallback: single bar
+      html += intBar('Int', n.integrity);
+    }
     html += '</div>';
   }
 
@@ -4322,7 +4413,10 @@ function renderLegend() {
   html += '<div class="legend-item"><span style="color:var(--node-stroke-axiom)">\u26A1</span> axiomatized</div>';
   html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:1.5px;background:var(--amber);border-radius:1px;vertical-align:middle"></span> selected</div>';
   html += '<div class="legend-item" style="margin-left:8px"><span style="display:inline-block;width:18px;height:2px;background:var(--edge-critical);border-radius:1px;vertical-align:middle"></span> critical path</div>';
-  html += '<div class="legend-item"><span style="color:var(--amber);font-size:9px;font-weight:600">int 87%</span> integrity</div>';
+  html += '<div class="legend-item"><span style="color:var(--amber);font-size:8px;font-weight:600">prf 87%</span> proof integrity</div>';
+  html += '<div class="legend-item"><span style="color:var(--cyan);font-size:8px;font-weight:600">axm 92%</span> axiom health</div>';
+  html += '<div class="legend-item"><span style="color:var(--warning-text);font-size:9px">\u26A0</span> tainted</div>';
+  html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:0;border-top:1.5px dashed var(--red);vertical-align:middle;opacity:0.5"></span> contagion</div>';
   html += '<div class="legend-item"><span style="color:var(--coral);font-size:9px;font-weight:600">\\u2192 YM</span> unblocks milestone</div>';
   html += '<div class="legend-item"><span style="color:var(--text2);font-size:9px;font-weight:600">S115</span> last session</div>';
   html += '<div class="legend-item"><span style="color:var(--cyan);font-size:9px">\\u2714</span> experimental evidence</div>';

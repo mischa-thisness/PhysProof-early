@@ -2,7 +2,7 @@
 #
 # Usage: make help
 
-.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill
+.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives diagrams latex vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index build-dashboard validate-statements mathlib-gaps
 
@@ -32,11 +32,12 @@ help:
 	@echo ""
 	@echo "  Integrity"
 	@echo "  ─────────────────────────────────────────────────────────────"
-	@echo "  make integrity         Run ALL 13 standalone checks"
+	@echo "  make integrity         Run ALL 16 standalone checks"
 	@echo "  make vacuous           Detect vacuous declarations (UPDATE=1 to tag DB)"
 	@echo "  make lint              Run env_linters + compile custom linter"
 	@echo "    Individual: audit contagion deps sig-drift sorry-docs csimp"
 	@echo "                imports axioms envcheck proof-metrics noncomputable"
+	@echo "                struct-fields tautologies instance-sorrys"
 	@echo "  make validate-statements  Validate theorem statements for plausibility"
 	@echo "  make mathlib-gaps         Track Mathlib features blocking PhysProof"
 	@echo ""
@@ -174,9 +175,9 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-integrity: audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable
+integrity: audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys
 	@echo ""
-	@echo "Full integrity suite complete (13 standalone checks)."
+	@echo "Full integrity suite complete (16 standalone checks)."
 
 vacuous:
 ifdef UPDATE
@@ -224,6 +225,15 @@ proof-metrics:
 
 noncomputable:
 	@python3 scripts/noncomputable-audit.py || true
+
+struct-fields:
+	@python3 scripts/structure-field-audit.py || true
+
+tautologies:
+	@python3 scripts/tautology-audit.py || true
+
+instance-sorrys:
+	@python3 scripts/instance-sorry-audit.py || true
 
 validate-statements:
 	@python3 scripts/validate-statements.py

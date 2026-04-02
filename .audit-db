@@ -1,15 +1,15 @@
 {
-  "generated": "2026-04-02T09:34:43.112857",
+  "generated": "2026-04-02T13:00:03.941374",
   "stats": {
-    "total_findings": 27,
+    "total_findings": 26,
     "critical": 0,
     "high": 0,
     "medium": 5,
     "weak": 0,
     "low": 0,
     "files_audited": 128,
-    "files_with_findings": 15,
-    "files_clean": 113,
+    "files_with_findings": 14,
+    "files_clean": 114,
     "integrity_avg": 91
   },
   "findings": [
@@ -33,13 +33,6 @@
     },
     {
       "severity": "high",
-      "category": "statement-bug",
-      "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 3325,
-      "declaration": "hille_yosida_reverse"
-    },
-    {
-      "severity": "high",
       "type": "statement-bug",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "line": 210,
@@ -49,7 +42,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2361,
+      "line": 2443,
       "declaration": "functionalCalculus_polynomial"
     },
     {

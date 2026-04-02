@@ -62,7 +62,7 @@ CLEANUP_FILES="$PAYLOAD_FILE"
 trap 'rm -f $CLEANUP_FILES' EXIT
 
 PAYLOAD_FILE="$PAYLOAD_FILE" BUILD_STATUS="$BUILD_STATUS" GIT_HASH="$GIT_HASH" python3 -c "
-import json, sys, os
+import json, sys, os, subprocess
 
 sorry_db = {'stats': {}, 'sorrys': []}
 if os.path.isfile('.sorry-db'):
@@ -73,6 +73,164 @@ audit_db = {}
 if os.path.isfile('.audit-db'):
     with open('.audit-db') as f:
         audit_db = json.load(f)
+
+# ── Enrich audit_db with automated check findings ──
+# Run 3 automated audits (--json) and merge into audit_db.
+# This makes the dashboard integrity score reflect REAL automated findings,
+# not just manually-placed @audit tags.
+
+auto_checks = {
+    'struct_fields': ['python3', 'scripts/structure-field-audit.py', '--json'],
+    'tautologies': ['python3', 'scripts/tautology-audit.py', '--json'],
+    'instance_sorrys': ['python3', 'scripts/instance-sorry-audit.py', '--json'],
+}
+
+auto_findings = {}
+for check_name, cmd in auto_checks.items():
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+        auto_findings[check_name] = json.loads(result.stdout)
+    except:
+        auto_findings[check_name] = {}
+
+# Build per-file automated finding lists for the dashboard
+auto_findings_list = []  # flat list of {file, severity, type, reason, line}
+per_file_scores = {}     # file -> {proof_integrity, axiom_health, struct_fields, tainted, false_done}
+
+# Structure field findings → per-file
+sf = auto_findings.get('struct_fields', {})
+for f in sf.get('findings', []):
+    auto_findings_list.append({
+        'file': f.get('file', ''),
+        'severity': f.get('severity', 'medium'),
+        'type': 'true-placeholder-field',
+        'reason': f.get('struct_name', '') + '.' + f.get('field_name', '') + ': ' + f.get('field_text', ''),
+        'line': f.get('line', 0),
+    })
+    fkey = f.get('file', '')
+    if fkey not in per_file_scores:
+        per_file_scores[fkey] = {'struct_fields': 0, 'tautologies': 0, 'instance_sorrys': 0, 'instance_sorry_fields': 0, 'false_done': 0, 'tainted': False}
+    per_file_scores[fkey]['struct_fields'] += 1
+    per_file_scores[fkey]['tainted'] = True
+
+# Tautology findings → per-file
+taut = auto_findings.get('tautologies', {})
+for f in taut.get('findings', []):
+    auto_findings_list.append({
+        'file': f.get('file', ''),
+        'severity': f.get('severity', 'medium'),
+        'type': 'tautology-' + f.get('pattern', ''),
+        'reason': f.get('decl_name', '') + ': ' + f.get('detail', ''),
+        'line': f.get('line', 0),
+    })
+    fkey = f.get('file', '')
+    if fkey not in per_file_scores:
+        per_file_scores[fkey] = {'struct_fields': 0, 'tautologies': 0, 'instance_sorrys': 0, 'instance_sorry_fields': 0, 'false_done': 0, 'tainted': False}
+    per_file_scores[fkey]['tautologies'] += 1
+
+for fd in taut.get('false_done', []):
+    fkey = fd.get('file', '')
+    if fkey in per_file_scores:
+        per_file_scores[fkey]['false_done'] += 1
+        per_file_scores[fkey]['tainted'] = True
+
+# Instance sorry findings → per-file
+inst = auto_findings.get('instance_sorrys', {})
+for f in inst.get('findings', []):
+    auto_findings_list.append({
+        'file': f.get('file', ''),
+        'severity': f.get('severity', 'medium'),
+        'type': 'instance-sorry',
+        'reason': f.get('instance_name', '') + ' [' + f.get('typeclass', '') + '] — ' + str(f.get('sorry_count', 0)) + ' sorry fields',
+        'line': f.get('line', 0),
+    })
+    fkey = f.get('file', '')
+    if fkey not in per_file_scores:
+        per_file_scores[fkey] = {'struct_fields': 0, 'tautologies': 0, 'instance_sorrys': 0, 'instance_sorry_fields': 0, 'false_done': 0, 'tainted': False}
+    per_file_scores[fkey]['instance_sorrys'] += 1
+    per_file_scores[fkey]['instance_sorry_fields'] += f.get('sorry_count', 0)
+    per_file_scores[fkey]['tainted'] = True
+
+# Merge auto_findings_list into audit_db.findings
+if 'findings' not in audit_db:
+    audit_db['findings'] = []
+audit_db['findings'].extend(auto_findings_list)
+
+# Merge per_file_scores into audit_db.nodes (for dashboard integrity display)
+if 'nodes' not in audit_db:
+    audit_db['nodes'] = []
+existing_nodes = {n.get('id', ''): n for n in audit_db['nodes']}
+
+# Map file paths to sorry-db node IDs
+file_to_node_id = {}
+for node in sorry_db.get('nodes', []):
+    if isinstance(node, dict) and node.get('file'):
+        file_to_node_id[node['file']] = node.get('id', '')
+
+for fpath, scores in per_file_scores.items():
+    node_id = file_to_node_id.get(fpath, '')
+    if not node_id:
+        continue
+    if node_id in existing_nodes:
+        existing_nodes[node_id].update({
+            'struct_fields': scores['struct_fields'],
+            'tautologies': scores['tautologies'],
+            'instance_sorrys': scores['instance_sorrys'],
+            'instance_sorry_fields': scores['instance_sorry_fields'],
+            'false_done': scores['false_done'],
+            'tainted': scores['tainted'],
+        })
+    else:
+        audit_db['nodes'].append({
+            'id': node_id,
+            'struct_fields': scores['struct_fields'],
+            'tautologies': scores['tautologies'],
+            'instance_sorrys': scores['instance_sorrys'],
+            'instance_sorry_fields': scores['instance_sorry_fields'],
+            'false_done': scores['false_done'],
+            'tainted': scores['tainted'],
+        })
+
+# Compute split integrity scores per node:
+#   proof_integrity: penalized by tautologies + false-done + struct_fields
+#   axiom_health: penalized by instance sorrys (sorry'd fields)
+for node in audit_db['nodes']:
+    nid = node.get('id', '')
+    # Get total declarations from sorry-db for this node
+    total_decls = 0
+    for sn in sorry_db.get('nodes', []):
+        if isinstance(sn, dict) and sn.get('id') == nid:
+            total_decls = sn.get('sorry_count', 0)
+            # Rough: use sorry_count as proxy; real count is from audit-scan
+            # Use a higher estimate to avoid division issues
+            total_decls = max(total_decls, 10)
+            break
+    total_decls = max(total_decls, 1)
+
+    WEIGHTS = {'critical': 10, 'high': 5, 'medium': 2, 'low': 0.5}
+    # Proof integrity: struct_fields + tautologies penalize
+    proof_penalty = node.get('struct_fields', 0) * 10 + node.get('tautologies', 0) * 5 + node.get('false_done', 0) * 10
+    node['proof_integrity'] = max(0, round(100 * (1 - proof_penalty / max(total_decls, 1))))
+
+    # Axiom health: instance sorrys penalize
+    axiom_penalty = node.get('instance_sorry_fields', 0) * 5
+    node['axiom_health'] = max(0, round(100 * (1 - axiom_penalty / max(total_decls, 1))))
+
+    # Combined integrity (weighted: 60% proof, 40% axiom — or just min if either is bad)
+    if 'integrity' not in node:
+        p = node.get('proof_integrity', 100)
+        a = node.get('axiom_health', 100)
+        node['integrity'] = min(p, a) if min(p, a) < 50 else round(0.6 * p + 0.4 * a)
+
+# Add auto check summary stats
+audit_db['auto_checks'] = {
+    'struct_fields': sf.get('total', 0),
+    'tautologies': taut.get('total', 0),
+    'false_done': len(taut.get('false_done', [])),
+    'instance_sorrys': inst.get('total_instances', 0),
+    'instance_sorry_fields': inst.get('total_sorry_fields', 0),
+    'tainted_files': sum(1 for s in per_file_scores.values() if s.get('tainted')),
+}
 
 claude_md = ''
 if os.path.isfile('CLAUDE.md'):

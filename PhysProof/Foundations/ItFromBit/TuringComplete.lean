@@ -4592,5 +4592,7 @@ assert_no_sorry haltSimulation_of_halt
 assert_no_sorry processAllDispatchBlocks
 assert_no_sorry postHaltBlocks
 assert_no_sorry mkBFState_isInterDispatchState
+assert_no_sorry dispatchBlock_matching_decBranch
+assert_no_sorry processAllDispatchBlocks_dec
 end PhysProof
 -- ============================================================

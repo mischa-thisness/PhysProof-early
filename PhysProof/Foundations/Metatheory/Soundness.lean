@@ -64,6 +64,7 @@ a concrete proof strategy.
 import PhysProof.Foundations.Metatheory.VExpr
 import PhysProof.Foundations.ItFromBit.TuringComplete
 import PhysProof.Foundations.ItFromBit.GapDetector
+import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
 PAPER: Carneiro 2024
@@ -421,3 +422,11 @@ theorem self_verification_chain
   exact ⟨prog, inp, bfFuel, output, hrun⟩
 
 end PhysProof.Metatheory
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Metatheory
+assert_no_sorry typeCheck_rm_simulable
+assert_no_sorry verified_typeCheck_bf_simulable
+end PhysProof.Metatheory
+-- ============================================================

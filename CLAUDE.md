@@ -67,7 +67,7 @@ lake build PhysProof.Test
 # Session lifecycle
 make session               # prepare new Claude Code session (build + scan + integrity + briefing)
 make end                   # wrap up session (scan + commit + push)
-make superend              # EVERYTHING: end + full 14-dim integrity + calibrate + regen + deploy + verify
+make superend              # EVERYTHING: end + full 17-dim integrity + calibrate + regen + deploy + verify
 make parallel              # parallel session (default: 12 agents; AGENTS=6 to override)
 make quick                 # quick session: build + scan + commit + push (no full audit)
 make status                # project status at a glance (~2 seconds)
@@ -81,8 +81,8 @@ make targets               # show top proof targets (runs scan first)
 make stats                 # project statistics
 make sorry                 # list ready sorrys (ALL=1 for all)
 
-# Integrity (13 standalone — axiom trace is session-only, making 14 total)
-make integrity             # run ALL 13 standalone checks
+# Integrity (16 standalone — axiom trace is session-only, making 17 total)
+make integrity             # run ALL 16 standalone checks
 make vacuous               # detect vacuous declarations (UPDATE=1 to tag DB)
 make lint                  # run env_linters + compile custom linter
 # Individual checks also available: audit contagion deps sig-drift sorry-docs
@@ -113,8 +113,8 @@ python3 scripts/attempt-log.py <name> --suggest     # show what NOT to try
 1. **Build** — `lake build` with caching (skips if no `.lean` files changed)
 2. **Sorry scan** — updates `.sorry-db` with dependency-aware `blocks/blocked_by` fields
 3. **Stats** — sorry counts from `.sorry-db`
-4. **14 integrity checks** — run in parallel waves:
-   - Wave 1 (9 checks, parallel): audit scan, vacuous, contagion, deps, sig-drift, sorry-docs, csimp, imports, noncomputable
+4. **17 integrity checks** — run in parallel waves:
+   - Wave 1 (12 checks, parallel): audit scan, vacuous, contagion, deps, sig-drift, sorry-docs, csimp, imports, noncomputable, struct-fields, tautologies, instance-sorrys
    - Wave 2 (4 checks, parallel, build-dependent): axiom trace, axiom audit, envcheck, proof metrics
    - Wave 3 (overlapped): #lint
    - Steps 5-8 (targets, git context, hypothesis, history) run concurrently with Wave 1
@@ -131,7 +131,7 @@ python3 scripts/attempt-log.py <name> --suggest     # show what NOT to try
 
 **`make end MSG="session NNN: what was done"`** — Wraps up the session. Pipeline:
 
-- **Phase A (parallel scans):** sorry scan, reference scan, vacuous regression check, signature drift snapshot, axiom contagion check, journal bridge
+- **Phase A (parallel scans):** sorry scan, reference scan, vacuous regression check, signature drift snapshot, axiom contagion check, journal bridge, structure field audit, instance sorry audit, tautology/false-done audit
 - **Phase B (parallel artifacts):** sorry regression guards (`assert_no_sorry`), CLAUDE.md + README.md update, journal completeness validation (checks for all 12 required sections), sorry documentation coverage report
 - **Phase C (cleanup):** stale worktree removal + orphan branch cleanup
 - **Phase D (commit):** `git add` all project files (including `.references-db`, `.contagion-db`, `.signature-registry`) + `git commit` + `git push origin main`
@@ -183,7 +183,7 @@ Session NNN Close-Out:
 | Phase | What | Added over `make end` |
 |-------|------|----------------------|
 | 0. Build gate | `lake build` — hard gate, 2 retries | `make end` skips build verification |
-| A. Full integrity | All 14 dimensions (both waves) | `make end` only runs 6 |
+| A. Full integrity | All 17 dimensions (both waves) | `make end` only runs 9 |
 | B. Calibration | `calibrate-difficulty.py` + `attempt-log.py --deadends` + `validate-deps.py --fix` | Not in `make end` |
 | C. Documentation | Guards, CLAUDE.md, journal validation, sorry-docs, session SVG | Same as `make end` Phase B |
 | D. Cleanup | Worktree + branch cleanup, journal stub | Same as `make end` Phase C |
@@ -1000,9 +1000,9 @@ Setup: `cd tests && npm install`
 
 Every session MUST begin by reingesting Lean source context and running the audit protocol below. This is the **prime directive** — it ensures Continuous Learning and prevents regression.
 
-### Automated Integrity System (14 Dimensions)
+### Automated Integrity System (17 Dimensions)
 
-The session briefing (`make session`) automatically runs 14 integrity checks in step 4 (13 standalone + axiom trace which is session-only). Results appear in the briefing under "Integrity check (14 dimensions)". Run 13 standalone checks manually with `make integrity`.
+The session briefing (`make session`) automatically runs 17 integrity checks in step 4 (16 standalone + axiom trace which is session-only). Results appear in the briefing under "Integrity check (17 dimensions)". Run 16 standalone checks manually with `make integrity`.
 
 | Check | Script | What it catches | Standalone |
 |-------|--------|-----------------|------------|
@@ -1020,6 +1020,9 @@ The session briefing (`make session`) automatically runs 14 integrity checks in 
 | **Environment replay** | `envcheck.sh` | Replays all `.olean` files through `lean4checker` to detect environment hacking via metaprogramming. Auto-installs lean4checker matching project toolchain. | `make envcheck` |
 | **Proof metrics** | `proof-metrics.sh` | Tracks proof term depth/complexity across sessions in `.proof-metrics-db`; detects proof bloat or suspicious shrinkage | `make proof-metrics` |
 | **Noncomputable audit** | `noncomputable-audit.py` | Classifies all `noncomputable` declarations by layer (Computation/Bridge/Physics), flags Layer 1 violations, identifies constructive opportunities in Layer 2 | `make noncomputable` |
+| **Structure field audit** | `structure-field-audit.py` | Detects `True` placeholder fields in structures (e.g., `smooth : True := trivial`). These are invisible to sorry scanning and silently weaken all downstream theorems using the structure. Also counts "tainted done" proofs in affected files | `make struct-fields` |
+| **Tautology audit** | `tautology-audit.py` | Detects proofs that typecheck with no sorry but prove nothing meaningful: definitional `rfl` tautologies, hypothesis-restating proofs, `True`-placeholder-dependent proofs, trivial existences `⟨x, rfl⟩`. Cross-references with sorry-db to flag false-done entries | `make tautologies` |
+| **Instance sorry audit** | `instance-sorry-audit.py` | Detects sorry'd typeclass instances where Lean's resolution silently brings in unproved axioms. Different from axiom-contagion (which tracks sorry'd `def` values): this tracks sorry'd `instance` fields that propagate via typeclass resolution | `make instance-sorrys` |
 
 #### Axiom Contagion (`axiom-contagion.py`)
 
@@ -1128,6 +1131,69 @@ Classifies every `noncomputable` declaration by **layer** and **reason**, enforc
 
 **Exit code:** Nonzero if any Layer 1 violations detected (blocks session if computation track is polluted).
 
+#### Structure Field Audit (`structure-field-audit.py`)
+
+Detects `True` placeholder fields in Lean structures — the gap discovered in the session-130 deep audit. Unlike `sorry` (which is tracked by sorry-scan) or `True` conclusions (which are tagged with `@[nolint vacuousDecl]`), `True` structure fields are **invisible to all other integrity checks** and silently weaken every theorem that uses the structure.
+
+**What it catches:**
+- `smooth : True := trivial` — smoothness conditions on connections, curvature, representations
+- `is_horizontal : True := trivial` — geometric constraints reduced to tautology
+- `charFunction : ∀ (ξ : H), True` — defining properties weakened to vacuity
+- `kraft_inequality : True` — information-theoretic bounds not enforced
+
+**Severity classification:**
+- `critical` — smoothness conditions (`smooth`, `is_horizontal`, `is_smooth`), characteristic/defining properties
+- `high` — inequality constraints, conservation laws
+- `medium` — generic placeholders with limited downstream impact
+
+**Tainted-done tracking:** Cross-references with `.sorry-db` to count how many "done" proofs exist in files containing `True`-field structures. These proofs may be vacuously valid.
+
+**Exit code:** Nonzero if any critical or high findings.
+
+#### Tautology Audit (`tautology-audit.py`)
+
+Detects proofs that typecheck with no `sorry` but prove nothing meaningful. These inflate the "done" count without contributing mathematical progress.
+
+**Four detection patterns:**
+1. **`definitional_rfl`** — `def x := val; theorem : x = val := rfl` — unfolds a definition to itself
+2. **`tautology`** — Conclusion restates one or more hypotheses (e.g., "if normalized then normalized")
+3. **`placeholder_dep`** — Proof closes a `True` placeholder field with `trivial` (e.g., `horizontalLift_exists`)
+4. **`trivial_existence`** — `∃ x, x = f(y)` proved by `⟨f(y), rfl⟩` — constructs what was asked for
+
+**False-done detection:** Cross-references findings with `.sorry-db` to identify tautological proofs marked "done". These are the most actionable findings — they should be reclassified or the underlying theorems strengthened.
+
+**Exit code:** Nonzero if any critical or high findings.
+
+#### Instance Sorry Audit (`instance-sorry-audit.py`)
+
+Detects sorry'd typeclass instances — the most dangerous form of axiom contagion. When Lean resolves `[InnerProductSpace ℂ X]` implicitly, it silently brings in sorry'd fields. Downstream code shows NO `sorry` but depends on unproved axioms.
+
+**Different from `axiom-contagion.py`:**
+- `axiom-contagion.py` tracks sorry'd `def` **values** that propagate downstream
+- `instance-sorry-audit.py` tracks sorry'd `instance` **fields** that propagate via typeclass resolution
+
+**What it catches:**
+- `instance : InnerProductSpace ℂ X where inner := sorry; ...` — 6+ sorry'd fields
+- `instance : CompleteSpace X := sorry` — entire instance sorry'd
+- `instance : CompactSimpleLieGroup G where simple := sorry; ...`
+
+**Severity classification:**
+- `critical` — 3+ sorry'd fields, or fundamental typeclasses (InnerProductSpace, NormedAddCommGroup, CompleteSpace, MeasurableSpace)
+- `high` — 1-2 sorry'd fields in important typeclasses
+
+**Contagion path example:**
+```
+BosonNParticleSpace.instInnerProductSpace (inner := sorry, 5 more)
+  ↓ [silent typeclass resolution]
+BoseFockSpace instances (inferred)
+  ↓
+creation/annihilation operators (depend on inner product)
+  ↓
+freeScalarField → all Wightman axiom verifications → mass gap theorem
+```
+
+**Exit code:** Nonzero if any critical or high findings.
+
 ### Manual Audit Dimensions
 
 Beyond the automated checks, every session should mentally audit:
@@ -1175,7 +1241,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 1. **Goal** — what was targeted and why
 2. **What we proved** — per agent for parallel sessions, with strategy summaries
 3. **What we advanced but didn't complete** — partial progress, blockers
-4. **Session audit (14 dimensions)** — report ALL integrity check results: audit scan, vacuous, axiom trace, axiom contagion, dependency graph, signature drift, sorry docs, @[csimp] scan, #lint, import hygiene, full axiom audit, environment replay, proof metrics, noncomputable audit. Include counts and any CRITICAL/WARNING findings.
+4. **Session audit (17 dimensions)** — report ALL integrity check results: audit scan, vacuous, axiom trace, axiom contagion, dependency graph, signature drift, sorry docs, @[csimp] scan, #lint, import hygiene, full axiom audit, environment replay, proof metrics, noncomputable audit, structure field audit, tautology audit, instance sorry audit. Include counts and any CRITICAL/WARNING findings.
 5. **Sorry status changes** — with scanner count (open/done)
 6. **What should happen next** — prioritized, with specific strategies
 7. **What worked / what didn't** — approaches that succeeded vs failed
@@ -1188,7 +1254,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-02T11:03:21-06:00 -->
+<!-- Last updated: 2026-04-02T13:00:12-06:00 -->
 
 ## Current Project State
 
@@ -1196,32 +1262,31 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 144
-- Done: 438 (genuine proofs)
+- Open: 131
+- Done: 451 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 144
+- Ready: 131
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
-- `stepApprox_refine_one_step` — session 129
-- `ib_indep` — session 129
-- `stepApprox_product_eq_h` — session 129
-- `typeCheck` — session 129
-- `godelEncode` — session 129
-- `so3_pi_rotations_cover_all_traces` — session 128
-- `hille_yosida_reverse` — session 126
-- `so3_pi_rotations_conjugate` — session 126
-- `inclSM_quotient_injective` — session 123
-- `exp_diff_bound_of_contraction_commute` — session 122
-- `lumer_phillips` — session 122
-- `smKernel_order` — session 121
+- `hille_yosida` — session 130
+- `so3_conjugate_to_givens12` — session 130
+- `so3_iterate_to_pi_rotation` — session 130
+- `processAllDispatchBlocks_dec` — session 130
+- `phase12_enters_scan_b1_b1` — session 130
+- `phase12_enters_scan_b1_b2` — session 130
+- `phase12_enters_scan_b2_b1` — session 130
+- `phase12_enters_scan_b2_b2` — session 130
+- `dm2_body_toggle0` — session 130
+- `dm2_body_toggle1` — session 130
+- `typeCheck_rm_simulable` — session 130
+- `verified_typeCheck_bf_simulable` — session 130
 
 ### Sessions Completed
-       129 sessions
+       130 sessions
 
 ### Next Priority
-1. **`pvmIntegralMap` file restructuring** — Move cauchySeq_stepApprox before pvmIntegralMap def. This unblocks 6 downstream sorrys.
-2. **`so3_iterate_to_pi_rotation` cos > 0 case** — Chebyshev doubling: cos(2θ) = 2cos²(θ)-1, iterate until cos ≤ 0. Then apply so3_pi_from_half_turn.
-3. **`norm_sq_stepApprox_diff_le`** — With stepApprox_refine_one_step done, this might now be approachable.
-4. **`hille_yosida` main theorem** — The forward and reverse are proved; need to assemble them with the resol
+1. **SpectralMeasure architecture fix** — The pvmIntegralMap uses limUnder with convergence that requires Continuous f, but is invoked with discontinuous truncated functions. Fix: either (a) restructure via Riesz representation with scalar PVM measure, or (b) define integralBounded directly for continuous f and extend by density.
+2. **Make SpectralMeasure private API public** — norm_pvmIntegralMap_le, integralBounded_eq_pvmIntegralOp block SpectralTheorem proofs.
+3. **StonesTheorem TendstoLocall

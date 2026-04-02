@@ -97,7 +97,7 @@ IFS='|' read -r TOTAL DONE READY BLOCKED STUCK <<< "$STATS"
 # STEPS 4-8: PARALLEL INTEGRITY CHECKS + DATA GATHERING
 #
 # 13 integrity checks are grouped into 3 waves by dependency:
-#   Wave 1 (8 checks): read-only on .lean/.sorry-db — fully parallel
+#   Wave 1 (12 checks): read-only on .lean/.sorry-db — fully parallel
 #   Wave 2 (4 checks): require clean build — parallel after Wave 1
 #   Wave 3 (1 check):  #lint compiles a .lean file — started early, overlaps Wave 2
 #
@@ -106,7 +106,7 @@ IFS='|' read -r TOTAL DONE READY BLOCKED STUCK <<< "$STATS"
 #
 # All jobs write output to $TMPDIR_SESSION/<name> temp files.
 # ══════════════════════════════════════════════════════════════════════
-echo "-> [4-8] Running integrity checks (13) + data gathering in parallel..."
+echo "-> [4-8] Running integrity checks (16) + data gathering in parallel..."
 
 # ── Wave 1 (no build dependency) + Steps 5-8 — all launched together ──
 
@@ -163,6 +163,24 @@ PID_IMPORTS=$!
     python3 scripts/noncomputable-audit.py --summary 2>/dev/null || echo "(noncomputable audit failed)"
 ) > "$TMPDIR_SESSION/noncomputable.out" &
 PID_NONCOMPUTABLE=$!
+
+# 4l. Structure field audit (True placeholder fields in structures)
+(
+    python3 scripts/structure-field-audit.py --summary 2>/dev/null || echo "(structure field audit failed)"
+) > "$TMPDIR_SESSION/struct-fields.out" &
+PID_STRUCT_FIELDS=$!
+
+# 4m. Tautology audit (proofs that prove nothing meaningful)
+(
+    python3 scripts/tautology-audit.py --summary 2>/dev/null || echo "(tautology audit failed)"
+) > "$TMPDIR_SESSION/tautologies.out" &
+PID_TAUTOLOGIES=$!
+
+# 4n. Instance sorry audit (sorry'd typeclass instances — silent contagion)
+(
+    python3 scripts/instance-sorry-audit.py --summary 2>/dev/null || echo "(instance sorry audit failed)"
+) > "$TMPDIR_SESSION/instance-sorrys.out" &
+PID_INSTANCE_SORRYS=$!
 
 # 4i. #lint (Wave 3 — slowest check, start early so it overlaps everything)
 (
@@ -226,8 +244,11 @@ wait $PID_SORRY_DOCS  || { echo "   (sorry docs failed)";    PARALLEL_FAILURES=$
 wait $PID_NONCOMPUTABLE || { echo "   (noncomputable audit failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_CSIMP       || { echo "   (csimp failed)";         PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_IMPORTS     || { echo "   (imports failed)";       PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_STRUCT_FIELDS || { echo "   (struct fields failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_TAUTOLOGIES || { echo "   (tautologies failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_INSTANCE_SORRYS || { echo "   (instance sorrys failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 
-echo "   Wave 1 complete (9 checks)"
+echo "   Wave 1 complete (12 checks)"
 
 # Read Wave 1 results into variables
 AUDIT_SUMMARY=$(cat "$TMPDIR_SESSION/audit.out")
@@ -245,6 +266,9 @@ SORRY_DOC_OUT=$(cat "$TMPDIR_SESSION/sorry-docs.out")
 CSIMP_OUT=$(cat "$TMPDIR_SESSION/csimp.out")
 IMPORTS_OUT=$(cat "$TMPDIR_SESSION/imports.out")
 NONCOMPUTABLE_OUT=$(cat "$TMPDIR_SESSION/noncomputable.out")
+STRUCT_FIELDS_OUT=$(cat "$TMPDIR_SESSION/struct-fields.out")
+TAUTOLOGIES_OUT=$(cat "$TMPDIR_SESSION/tautologies.out")
+INSTANCE_SORRYS_OUT=$(cat "$TMPDIR_SESSION/instance-sorrys.out")
 
 # Steps 5-8 data gathering
 wait $PID_TARGETS     || { echo "   (targets failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
@@ -360,7 +384,7 @@ echo "   Waiting for #lint..."
 wait $PID_LINT || { echo "   (lint failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 LINT_OUT=$(cat "$TMPDIR_SESSION/lint.out")
 
-echo "   Integrity checks complete (14/14, $PARALLEL_FAILURES failures)"
+echo "   Integrity checks complete (17/17, $PARALLEL_FAILURES failures)"
 
 # ══════════════════════════════════════════════════════════════════════
 # STEP 9: LEAN SOURCE SNAPSHOT (full codebase — critical for context)
@@ -449,7 +473,7 @@ $([ -n "$BUILD_ERRORS" ] && echo "" && echo '```' && echo "$BUILD_ERRORS" && ech
 | Stuck | $STUCK |
 | Raw sorry tokens | $SORRY_COUNT |
 
-## Integrity check (14 dimensions)
+## Integrity check (17 dimensions)
 
 ### Audit scan (@audit tags)
 $AUDIT_SUMMARY
@@ -492,6 +516,15 @@ $PROOF_METRICS_OUT
 
 ### Noncomputable audit (constructive computability)
 $NONCOMPUTABLE_OUT
+
+### Structure field audit (True placeholder fields)
+$STRUCT_FIELDS_OUT
+
+### Tautology audit (proofs that prove nothing meaningful)
+$TAUTOLOGIES_OUT
+
+### Instance sorry audit (sorry'd typeclass instances)
+$INSTANCE_SORRYS_OUT
 
 ## Top proof targets (ranked by impact)
 $TARGETS
