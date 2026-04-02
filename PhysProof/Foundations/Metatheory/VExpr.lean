@@ -73,6 +73,7 @@ verified kernel. This file makes the connection explicit and formal.
 -/
 
 import PhysProof.Linter
+import Mathlib.Data.Set.Card
 
 /- REFERENCES
 PAPER: Carneiro 2024
@@ -308,10 +309,15 @@ theorem typeCheck_total (env : VEnv) (decl : VConstant) (fuel : Nat) :
     ∃ result : TypeCheckResult, typeCheck env decl fuel = result :=
   ⟨typeCheck env decl fuel, rfl⟩
 
-/-- The number of constants in a finite environment. -/
-noncomputable def VEnv.size (_env : VEnv) : Nat := sorry
-  -- SORRY STATUS: Counts constants in the environment
-  -- DIFFICULTY: Easy once VEnv is made finite (currently uses Name → Option ...)
-  -- STRATEGY: Switch to Finmap when importing Lean4Lean
+/-- The number of constants in a finite environment.
+
+Uses `Set.ncard` (natural-number cardinality) of the set of names where
+`constants` returns `some`. For a finite environment this is the count of
+declared names; for an infinite one, `ncard` returns 0 by convention.
+
+When Lean4Lean is imported directly, `VEnv` will use a `Finmap` and this
+can be replaced with `.toFinset.card`. -/
+noncomputable def VEnv.size (env : VEnv) : Nat :=
+  Set.ncard {n : Lean.Name | (env.constants n).isSome}
 
 end PhysProof.Metatheory
