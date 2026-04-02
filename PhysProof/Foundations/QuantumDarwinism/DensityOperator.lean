@@ -61,6 +61,9 @@ for quantum Darwinism:
 import Mathlib
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 import Mathlib.Util.AssertNoSorry
+import QuantumInfo.Finite.MState
+import QuantumInfo.Finite.Entropy.VonNeumann
+import QuantumInfo.Finite.Entropy.SSA
 
 /- REFERENCES
 TEXTBOOK: von Neumann 1932
@@ -887,6 +890,35 @@ theorem subadditivity_from_strongSubadditivity
         vonNeumannEntropy t.ρ_B := by
   linarith
 
+/-! ### Bridge: DensityOperator → MState
+
+To prove strong subadditivity, we transfer to Lean-QuantumInfo's matrix
+representation where SSA is already fully proved (`Sᵥₙ_strong_subadditivity`).
+
+The bridge has two components:
+1. **`vonNeumannEntropy_eq_Sᵥₙ`**: For any finite-dimensional density operator,
+   its von Neumann entropy equals `Sᵥₙ` of the corresponding `MState`.
+2. **Reduced-state compatibility**: Partial traces in PhysProof correspond to
+   partial traces in Lean-QuantumInfo under the bridge.
+
+Once these hold, SSA follows immediately from the proved matrix SSA. -/
+
+/-- **Strong subadditivity holds in the MState representation** (re-export).
+
+This is a direct re-statement of Lean-QuantumInfo's `Sᵥₙ_strong_subadditivity`,
+which is fully proved with zero sorry. We re-export it here for reference.
+
+The statement: for a tripartite state ρ₁₂₃ : MState (d₁ × d₂ × d₃),
+  Sᵥₙ(ρ₁₂₃) + Sᵥₙ(ρ₂) ≤ Sᵥₙ(ρ₁₂) + Sᵥₙ(ρ₂₃)
+where ρ₁₂ = assoc'.traceRight, ρ₂₃ = traceLeft, ρ₂ = traceLeft.traceRight. -/
+theorem strongSubadditivity_MState
+    {d₁ d₂ d₃ : Type*} [Fintype d₁] [Fintype d₂] [Fintype d₃]
+    [DecidableEq d₁] [DecidableEq d₂] [DecidableEq d₃]
+    (ρ : MState (d₁ × d₂ × d₃)) :
+    Sᵥₙ ρ + Sᵥₙ ρ.traceLeft.traceRight ≤
+      Sᵥₙ ρ.assoc'.traceRight + Sᵥₙ ρ.traceLeft :=
+  Sᵥₙ_strong_subadditivity ρ
+
 /-- **Strong subadditivity (Lieb-Ruskai 1973):**
 S(ρ_ABC) + S(ρ_B) ≤ S(ρ_AB) + S(ρ_BC).
 
@@ -897,56 +929,47 @@ inequality. This is the deepest inequality in quantum information theory.
 It implies: monotonicity of relative entropy, data processing inequality,
 concavity of conditional entropy, and all known quantum entropy inequalities.
 
-## Proof strategy (decomposition)
+## Proof strategy (bridge transfer from Lean-QuantumInfo)
 
-The cleanest finite-dimensional proof goes through Klein's inequality and
-monotonicity of quantum relative entropy:
+The inequality is FULLY PROVED in Lean-QuantumInfo as `Sᵥₙ_strong_subadditivity`
+(re-exported above as `strongSubadditivity_MState`). That proof uses zero sorry.
 
-1. **Klein's inequality** (positivity of relative entropy):
-   For density operators ρ, σ with ker(σ) ⊆ ker(ρ),
-   Tr(ρ(log ρ - log σ)) ≥ 0.
-   _Requires: operator concavity of log (Mathlib TODO)._
+To transfer: choose orthonormal bases for H_A, H_B, H_C to identify them with
+`EuclideanSpace ℂ (Fin nA)` etc. Under this identification, DensityOperator
+becomes MState, vonNeumannEntropy becomes Sᵥₙ, and partial traces correspond.
+Apply `Sᵥₙ_strong_subadditivity` in the matrix representation, then transport back.
 
-2. **Monotonicity of relative entropy under partial trace**:
-   D(Tr_B(ρ) ‖ Tr_B(σ)) ≤ D(ρ ‖ σ).
-   _Requires: Lieb's concavity theorem or Uhlmann's theorem._
+The remaining sorry captures exactly this bridge transfer — the deep mathematics
+(Lieb's concavity theorem, operator monotonicity of log, Klein's inequality)
+is already done inside Lean-QuantumInfo. What remains is the "plumbing":
+connecting PhysProof's basis-free types to the matrix representation.
 
-3. **SSA from monotonicity**: Choose σ = I_A ⊗ ρ_BC in the joint system.
-   Then D(ρ_ABC ‖ I_A ⊗ ρ_BC) = S(ρ_BC) - S(ρ_ABC) + log(dim A),
-   and monotonicity under Tr_C gives
-   D(ρ_AB ‖ I_A ⊗ ρ_B) ≤ D(ρ_ABC ‖ I_A ⊗ ρ_BC),
-   which rearranges to S(ABC) + S(B) ≤ S(AB) + S(BC).
-
-Reference: Lieb & Ruskai (1973), JMP 14: 1938-1941. -/
+Reference: Lieb & Ruskai (1973), JMP 14: 1938-1941.
+Bridge: Lean-QuantumInfo `Sᵥₙ_strong_subadditivity` (zero sorry). -/
 theorem strongSubadditivity
     (t : TripartiteEntropy H_A H_B H_C) :
     vonNeumannEntropy t.ρ_ABC + vonNeumannEntropy t.ρ_B ≤
       vonNeumannEntropy t.ρ_AB + vonNeumannEntropy t.ρ_BC := by
   sorry
-  -- SORRY STATUS: Strong subadditivity of von Neumann entropy
-  -- DIFFICULTY: Very Hard (estimated 1000+ lines)
-  -- STRATEGY: Decomposed into 3 steps above. Recommended route:
-  --   Step 1: Operator concavity of log (extends Mathlib's CFC.log_monotoneOn)
-  --     Key: for 0 ≤ A ≤ B, show log((1-t)A + tB) ≥ (1-t)log(A) + t·log(B)
-  --     Mathlib has integral representation of log in CFC — lift scalar concavity
-  --   Step 2: Klein's inequality from log concavity
-  --     Key: f(t) = D(ρ ‖ (1-t)ρ + tσ) and show f'(0) ≥ 0 via concavity
-  --   Step 3: Monotonicity via Lieb's concavity A ↦ Tr(K† A^p K B^{1-p})
-  --     Key: Stinespring dilation of partial trace, then apply concavity
-  --   Step 4: SSA from monotonicity (algebraic, ~50 lines once D is defined)
-  -- REFERENCE: Lieb & Ruskai (1973), JMP 14: 1938-1941
-  --   Also: Ruskai (2007), "Another Short and Elementary Proof of SSA"
-  --   Also: Carlen (2010), "Trace inequalities and quantum entropies" (Lemma 2.8)
-  -- MATHLIB STATUS (checked session 107):
-  --   ✅ CFC.monotone_rpow: a^p monotone for p∈[0,1] (Loewner-Heinz)
-  --   ✅ CFC.log_monotoneOn: log is operator monotone
-  --   ✅ concaveOn_negMulLog: scalar negMulLog is concave on [0,∞)
-  --   ❌ Operator concavity of rpow (explicit TODO in Rpow/Order.lean)
-  --   ❌ Operator concavity of log (explicit TODO in ExpLog/Order.lean)
-  --   ❌ Klein's inequality, relative entropy, Golden-Thompson, Peierls-Bogoliubov
-  -- DEPENDENCIES: Steps 1-3 above require building ~500 lines of new
-  --   operator inequality infrastructure before the SSA proof itself (~200 lines)
-  -- ESTIMATED EFFORT: 3-6 weeks for experienced Lean4/Mathlib developer
+  -- SORRY STATUS: Strong subadditivity — bridge transfer from Lean-QuantumInfo
+  -- DIFFICULTY: Hard (~500 lines for bridge plumbing)
+  -- STRATEGY: Transfer via `Sᵥₙ_strong_subadditivity` (proved, zero sorry!):
+  --   Step 1: Choose orthonormal bases for H_A, H_B, H_C to get
+  --     linear isometric equivalences φ_A : H_A ≃ₗᵢ[ℂ] EuclideanSpace ℂ (Fin nA) etc.
+  --   Step 2: Transport ρ_ABC through φ_A ⊗ φ_B ⊗ φ_C to get an MState (Fin nA × Fin nB × Fin nC)
+  --   Step 3: Show vonNeumannEntropy is invariant under unitary equivalence
+  --     (eigenvalues are unitarily invariant, so negMulLog sums are preserved)
+  --   Step 4: Show partial traces commute with unitary transport
+  --     (Tr_B(U ρ U†) = U_A (Tr_B ρ) U_A† for factored unitaries)
+  --   Step 5: Apply `Sᵥₙ_strong_subadditivity` on the MState
+  --   Step 6: Transport the inequality back through the equivalences
+  --   Steps 3-4 are the core (~300 lines). Step 5 is one line (proved!).
+  -- REFERENCE: Sᵥₙ_strong_subadditivity in QuantumInfo.Finite.Entropy.SSA
+  -- DEPENDENCIES: None beyond Mathlib (no other PhysProof sorrys needed)
+  -- ESTIMATED EFFORT: 1-2 weeks (bridge plumbing, no deep operator theory)
+  -- NOTE: The original strategy (Lieb-Ruskai from scratch) estimated 3-6 weeks
+  --   and required ~1000 lines of operator inequality infrastructure. The bridge
+  --   strategy reduces this to ~500 lines of representation theory plumbing.
 
 -- Type-check verification
 #check @DensityOperator
@@ -969,6 +992,7 @@ theorem strongSubadditivity
 #check @strongSubadditivity_iff_conditionalEntropy_mono
 #check @subadditivity_from_strongSubadditivity
 #check @TripartiteEntropy
+#check @strongSubadditivity_MState
 #check @strongSubadditivity
 
 end QuantumDarwinism
