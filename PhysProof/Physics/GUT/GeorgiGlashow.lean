@@ -324,6 +324,98 @@ theorem smKernel_le_inclSM_ker : SMKernel ≤ inclSM.ker := by
   rw [SMKernel, Subgroup.zpowers_le, MonoidHom.mem_ker]
   exact inclSM_smKernelGenerator_eq_one
 
+/-- Key extraction: if (h,g,α) ∈ inclSM.ker, then α⁶=1 in ℂ and h,g are determined by α. -/
+private theorem inclSM_ker_extract (h : Matrix.specialUnitaryGroup (Fin 3) ℂ)
+    (g : Matrix.specialUnitaryGroup (Fin 2) ℂ) (α : Circle)
+    (hmem : (⟨h, g, α⟩ : StandardModelGroup) ∈ inclSM.ker) :
+    (α : ℂ) ^ (6 : ℤ) = 1 ∧
+    (h : Matrix (Fin 3) (Fin 3) ℂ) = (α : ℂ) ^ (2 : ℤ) • 1 ∧
+    (g : Matrix (Fin 2) (Fin 2) ℂ) = (α : ℂ) ^ (-(3 : ℤ)) • 1 := by
+  have hmem' : inclSM_SU5 h g α = (1 : Matrix (Fin 5) (Fin 5) ℂ) := by
+    have := MonoidHom.mem_ker.mp hmem
+    exact congr_arg Subtype.val this
+  -- Extract block structure: reindex is injective, so fromBlocks = fromBlocks(I₃,0,0,I₂)
+  set A := (α : ℂ) ^ (-(2 : ℤ)) • (h : Matrix (Fin 3) (Fin 3) ℂ) with hA_def
+  set D := (α : ℂ) ^ (3 : ℤ) • (g : Matrix (Fin 2) (Fin 2) ℂ) with hD_def
+  have hblocks : Matrix.fromBlocks A 0 0 D =
+      (Matrix.fromBlocks 1 0 0 1 : Matrix (Fin 3 ⊕ Fin 2) (Fin 3 ⊕ Fin 2) ℂ) := by
+    have : (Matrix.reindex finSumFinEquiv finSumFinEquiv)
+        (Matrix.fromBlocks A 0 0 D) = inclSM_SU5 h g α := rfl
+    have hinj : Function.Injective
+        (Matrix.reindex finSumFinEquiv finSumFinEquiv :
+          Matrix (Fin 3 ⊕ Fin 2) (Fin 3 ⊕ Fin 2) ℂ →
+          Matrix (Fin 5) (Fin 5) ℂ) :=
+      (Matrix.reindex finSumFinEquiv finSumFinEquiv).injective
+    apply hinj
+    rw [this, hmem']
+    simp [Matrix.fromBlocks_one, Matrix.submatrix_one_equiv]
+  have hblock1 : A = (1 : Matrix (Fin 3) (Fin 3) ℂ) :=
+    ((Matrix.fromBlocks_inj (n := Fin 3) (l := Fin 3) (o := Fin 2) (m := Fin 2)).mp hblocks).1
+  have hblock2 : D = (1 : Matrix (Fin 2) (Fin 2) ℂ) :=
+    ((Matrix.fromBlocks_inj (n := Fin 3) (l := Fin 3) (o := Fin 2) (m := Fin 2)).mp hblocks).2.2.2
+  rw [hA_def] at hblock1; rw [hD_def] at hblock2
+  -- From α⁻² • h = I₃, get h = α² • I₃ (multiply both sides by α²)
+  have hh : (h : Matrix (Fin 3) (Fin 3) ℂ) = (α : ℂ) ^ (2 : ℤ) • 1 := by
+    have := congr_arg (HSMul.hSMul ((α : ℂ) ^ (2 : ℤ))) hblock1
+    rw [smul_smul] at this
+    have cancel : (↑α : ℂ) ^ (2 : ℤ) * (↑α : ℂ) ^ (-(2 : ℤ)) = 1 := by
+      rw [zpow_neg, mul_inv_cancel₀ (zpow_ne_zero _ (Circle.coe_ne_zero α))]
+    rw [cancel, one_smul] at this
+    exact this
+  -- From α³ • g = I₂, get g = α⁻³ • I₂
+  have hg : (g : Matrix (Fin 2) (Fin 2) ℂ) = (α : ℂ) ^ (-(3 : ℤ)) • 1 := by
+    have := congr_arg (HSMul.hSMul ((α : ℂ) ^ (-(3 : ℤ)))) hblock2
+    rw [smul_smul] at this
+    have cancel : (↑α : ℂ) ^ (-(3 : ℤ)) * (↑α : ℂ) ^ (3 : ℤ) = 1 := by
+      rw [zpow_neg, inv_mul_cancel₀ (zpow_ne_zero _ (Circle.coe_ne_zero α))]
+    rw [cancel, one_smul] at this
+    exact this
+  -- det(h) = 1 gives (α²)³ = α⁶ = 1
+  have hdet : h.val.det = 1 := h.prop.2
+  rw [hh, Matrix.det_smul, Matrix.det_one, mul_one, Fintype.card_fin] at hdet
+  rw [← zpow_natCast, ← zpow_mul, show (2 : ℤ) * (3 : ℕ) = (6 : ℤ) from by norm_num] at hdet
+  exact ⟨hdet, hh, hg⟩
+
+/-- The kernel of the SM → SU(5) embedding is exactly the Z₆ subgroup SMKernel.
+
+    The proof uses a cardinality argument: SMKernel ≤ inclSM.ker with |SMKernel| = 6,
+    and inclSM.ker injects into rootsOfUnity 6 ℂ which has exactly 6 elements.
+    So |inclSM.ker| ≤ 6 = |SMKernel|, giving equality by eq_of_le_of_card_ge. -/
+private theorem inclSM_ker_eq_smKernel : inclSM.ker = SMKernel := by
+  -- Step 1: Construct injection inclSM.ker → rootsOfUnity 6 ℂ
+  -- The map sends (h,g,α) to α viewed as a unit of ℂ.
+  -- This is injective because h and g are determined by α (from key extraction).
+  -- The image lands in rootsOfUnity because α⁶ = 1.
+  set f : inclSM.ker → rootsOfUnity 6 ℂ := fun ⟨⟨h, g, α⟩, hmem⟩ =>
+    ⟨Units.mk0 (α : ℂ) (Circle.coe_ne_zero α),
+     by rw [mem_rootsOfUnity]; ext; simp [Units.val_pow_eq_pow_val, ← zpow_natCast,
+        (inclSM_ker_extract h g α hmem).1]⟩ with hf_def
+  have hf_inj : Function.Injective f := by
+    intro ⟨⟨h₁, g₁, α₁⟩, hm1⟩ ⟨⟨h₂, g₂, α₂⟩, hm2⟩ heq
+    -- Extract α₁ = α₂ from f(x₁) = f(x₂)
+    have hαℂ : (α₁ : ℂ) = (α₂ : ℂ) := by
+      have : (f ⟨⟨h₁, g₁, α₁⟩, hm1⟩ : ℂˣ) = (f ⟨⟨h₂, g₂, α₂⟩, hm2⟩ : ℂˣ) :=
+        congr_arg Subtype.val heq
+      exact congr_arg Units.val this
+    have hα : α₁ = α₂ := Subtype.ext hαℂ
+    have hk1 := inclSM_ker_extract h₁ g₁ α₁ hm1
+    have hk2 := inclSM_ker_extract h₂ g₂ α₂ hm2
+    exact Subtype.ext (show (⟨h₁, g₁, α₁⟩ : StandardModelGroup) = ⟨h₂, g₂, α₂⟩ from
+      Prod.ext (Subtype.ext (by rw [hk1.2.1, hk2.2.1, hα]))
+               (Prod.ext (Subtype.ext (by rw [hk1.2.2, hk2.2.2, hα])) hα))
+  -- Step 2: Finiteness and cardinality bound
+  have hfin_ker : Finite inclSM.ker := Finite.of_injective f hf_inj
+  have hcard : Nat.card inclSM.ker ≤ 6 := by
+    have h1 : Nat.card inclSM.ker ≤ Nat.card (rootsOfUnity 6 ℂ) :=
+      Nat.card_le_card_of_injective f hf_inj
+    have h2 : Nat.card (rootsOfUnity 6 ℂ) = 6 := by
+      rw [@Nat.card_eq_fintype_card (rootsOfUnity 6 ℂ)]
+      exact Complex.card_rootsOfUnity 6
+    linarith
+  -- Step 3: SMKernel ≤ inclSM.ker and |inclSM.ker| ≤ 6 = |SMKernel|
+  exact (Subgroup.eq_of_le_of_card_ge smKernel_le_inclSM_ker
+    (smKernel_order ▸ hcard)).symm
+
 /-- The SM → SU(5) embedding induces an injective homomorphism from SM/Z₆ to SU(5).
 
     This is the central result of the Georgi-Glashow model: the "true" Standard
@@ -331,16 +423,8 @@ theorem smKernel_le_inclSM_ker : SMKernel ≤ inclSM.ker := by
 theorem inclSM_quotient_injective :
     Function.Injective (QuotientGroup.lift SMKernel inclSM smKernel_le_inclSM_ker) := by
   rw [← MonoidHom.ker_eq_bot_iff, QuotientGroup.ker_lift]
-  sorry
-  -- SORRY STATUS: ker(inclSM) mapped to quotient is trivial
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Need inclSM.ker ≤ SMKernel (the reverse inclusion).
-  --   If inclSM(h,g,α) = 1, then α⁻²·h = I₃ and α³·g = I₂ (by fromBlocks_inj).
-  --   So h = α²·I₃ and g = α⁻³·I₂, with α⁶ = 1.
-  --   This means (h,g,α) is a power of smKernelGenerator, i.e., in SMKernel.
-  --   Combined with smKernel_le_inclSM_ker, gives inclSM.ker = SMKernel,
-  --   so map (mk' SMKernel) (inclSM.ker) = map (mk' SMKernel) SMKernel = ⊥.
-  -- REFERENCE: Baez & Huerta, Corollary 1
+  rw [inclSM_ker_eq_smKernel]
+  rw [Subgroup.map_eq_bot_iff, QuotientGroup.ker_mk']
 
 /-!
 ### Fermion representations of SU(5)
@@ -487,5 +571,6 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry inclSM_SU5_mem
+assert_no_sorry inclSM_quotient_injective
 end PhysProof
 -- ============================================================
