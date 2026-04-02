@@ -1432,28 +1432,123 @@ private theorem stepApprox_refine_one_step (E : ProjectionValuedMeasure H)
   -- Zero boundary sums. Work in norm_cast-normalized form throughout.
   push_cast at hlo hhi ⊢
   rw [Finset.sum_eq_zero hlo, zero_add, Finset.sum_eq_zero hhi, add_zero]
-  -- Now goal is the middle sum equality, with norm_cast-normalized casts.
-  -- Middle sum: pair (k+1)-level terms via sum_range_pair.
-  -- Each pair (even, odd) matches one k-level term by:
-  -- 1. Coefficient equality: hg_const gives g(val_even) = g(val_odd) = g(val_k)
-  -- 2. PVM splitting: E(full_k) = E(left) + E(right) via proj_finite_sum
-  -- Cast normalization (push_cast at ⊢ changed Nat.cast to ℝ-native forms)
-  -- prevents direct use of the pre-written hcoeff/hpvm proofs.
-  sorry
-  -- SORRY STATUS: Middle sum pairing after push_cast normalization
-  -- DIFFICULTY: Medium (boundary vanishing proved above; the math for the middle
-  --   is correct — sum_range_pair + coefficient equality + PVM splitting)
-  -- STRATEGY: Write coefficient/PVM proofs using the push_cast-normalized goal forms
-  --   (ℝ-native -(↑k:ℝ)*2^k+↑j rather than ℤ-casted ((-↑k*↑(2^k)+↑j:ℤ):ℝ))
-  -- DEPENDENCIES: sum_range_pair, proj_finite_sum, hg_const — all available
-  -- REFERENCE: Standard Riemann sum refinement, one-step version
-  -- SORRY STATUS: Middle sum pairing — cast normalization incomplete
-  -- DIFFICULTY: Medium (the math is done; cast normalization is the remaining obstacle)
-  -- STRATEGY: After norm_cast, goal uses ℝ-native casts. Need to normalize hcoeff_even,
-  --   hcoeff_odd, hpvm_split to match. Use push_cast/norm_cast inside each sub-proof.
-  --   The boundary vanishing (lo=0, hi=0) IS proved above.
-  -- DEPENDENCIES: sum_range_pair, proj_finite_sum, hg_const — all available
-  -- REFERENCE: Standard Riemann sum refinement, one-step version
+  -- Middle sum: pair (k+1)-level terms via sum_range_pair, then show each pair
+  -- matches the corresponding k-level term.
+  -- The LHS middle sum has 2*(2*k*2^k) terms at level k+1.
+  -- The RHS has 2*k*2^k terms at level k.
+  -- After pairing, each pair of (k+1)-level terms combines to one k-level term.
+  rw [show 2 * (2 * k * 2 ^ k) = 2 * (2 * k * 2 ^ k) from rfl,
+      sum_range_pair _ (2 * k * 2 ^ k)]
+  -- Now both sides are sums over range(2*k*2^k). Match term by term.
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [Finset.mem_range] at hj
+  -- Normalize the Nat.cast expressions introduced by sum_range_pair
+  -- (2 * j : ℕ) cast to ℤ becomes ↑(2 * j), need to normalize to 2 * ↑j
+  push_cast
+  -- Define the integer index for level k
+  set ik_k : ℤ := -(k : ℤ) * (2 : ℤ)^k + (j : ℤ) with hik_k_def
+  -- Define the ℝ evaluation point for level k
+  set val_k : ℝ := (ik_k : ℝ) / (2 : ℝ)^k with hval_k_def
+  -- The even (k+1)-level evaluation point:
+  -- -(k+1)*2^(k+1) + (2*2^k + 2*j) = 2*(-k*2^k + j) = 2*ik_k
+  -- val_even = 2*ik_k / 2^(k+1) = ik_k / 2^k = val_k
+  have hval_even : ((-(↑k + 1 : ℝ)) * 2 ^ (k + 1) + (2 * 2 ^ k + 2 * ↑j)) /
+      2 ^ (k + 1) = val_k := by
+    rw [hval_k_def, hik_k_def]; push_cast; rw [h2k_eq]; field_simp; ring
+  -- The odd (k+1)-level evaluation point
+  set val_odd : ℝ := ((-(↑k + 1 : ℝ)) * 2 ^ (k + 1) +
+      (2 * 2 ^ k + (2 * ↑j + 1))) / 2 ^ (k + 1) with hval_odd_def
+  -- val_odd = val_k + 1/2^(k+1), which lies in [val_k, (val_k + 1/2^k))
+  have hval_odd_eq : val_odd = val_k + 1 / (2 : ℝ)^(k+1) := by
+    rw [hval_odd_def, hval_k_def, hik_k_def]; push_cast; rw [h2k_eq]; field_simp; ring
+  -- val_odd is in the k-level interval [ik_k/2^k, (ik_k+1)/2^k)
+  have h2k1_pos : (0 : ℝ) < 2^(k+1) := pow_pos (show (0:ℝ) < 2 by norm_num) (k+1)
+  have half_step : (1 : ℝ) / (2 : ℝ)^(k+1) < 1 / (2 : ℝ)^k := by
+    rw [div_lt_div_iff₀ h2k1_pos h2k]
+    simp only [one_mul, h2k_eq]; linarith
+  have hval_odd_in_k : val_odd ∈ Ico ((ik_k : ℝ) / (2 : ℝ)^k)
+      (((ik_k : ℤ) + 1 : ℝ) / (2 : ℝ)^k) := by
+    rw [hval_odd_eq, hval_k_def]
+    constructor
+    · linarith [one_div_pos.mpr h2k1_pos]
+    · -- Need: ik_k/2^k + 1/2^(k+1) < (ik_k+1)/2^k
+      -- i.e. 1/2^(k+1) < 1/2^k, which is half_step
+      have : ((ik_k : ℝ) + 1) / (2 : ℝ)^k = (ik_k : ℝ) / (2 : ℝ)^k + 1 / (2 : ℝ)^k := by
+        field_simp
+      linarith
+  -- Coefficient equality: g(val_odd) = g(val_k)
+  have hcoeff_odd : g val_odd = g val_k := by
+    rw [hg_const ik_k val_odd hval_odd_in_k, hval_k_def]
+  -- val_odd + 1/2^(k+1) = val_k + 1/2^k
+  have hval_odd_end : val_odd + 1 / (2 : ℝ)^(k+1) = val_k + 1 / (2 : ℝ)^k := by
+    rw [hval_odd_eq, h2k_eq]; field_simp; ring
+  -- The odd interval in the goal: Ico val_odd (val_odd + 1/2^(k+1))
+  -- = Ico (val_k + 1/2^(k+1)) (val_k + 1/2^k)
+  have hodd_interval : Ico val_odd (val_odd + 1 / (2 : ℝ)^(k+1)) =
+      Ico (val_k + 1 / (2 : ℝ)^(k+1)) (val_k + 1 / (2 : ℝ)^k) :=
+    congr_arg₂ Ico hval_odd_eq hval_odd_end
+  -- PVM splitting: the two (k+1)-level intervals union to the k-level interval
+  have hmid_le : val_k + 1 / (2 : ℝ)^(k+1) ≤ val_k + 1 / (2 : ℝ)^k :=
+    le_of_lt (by linarith [half_step])
+  have hdisj_intervals : Disjoint (Ico val_k (val_k + 1 / (2 : ℝ)^(k+1)))
+      (Ico (val_k + 1 / (2 : ℝ)^(k+1)) (val_k + 1 / (2 : ℝ)^k)) := by
+    apply Set.disjoint_left.mpr
+    intro t ht1 ht2; simp only [Set.mem_Ico] at ht1 ht2; linarith [ht1.2, ht2.1]
+  have hunion_intervals : Ico val_k (val_k + 1 / (2 : ℝ)^(k+1)) ∪
+      Ico (val_k + 1 / (2 : ℝ)^(k+1)) (val_k + 1 / (2 : ℝ)^k) =
+      Ico val_k (val_k + 1 / (2 : ℝ)^k) :=
+    Set.Ico_union_Ico_eq_Ico (le_add_of_nonneg_right (by positivity)) hmid_le
+  have hpvm_split :
+      (E.proj (Ico val_k (val_k + 1 / (2 : ℝ)^(k+1)))).toClm y +
+      (E.proj (Ico (val_k + 1 / (2 : ℝ)^(k+1)) (val_k + 1 / (2 : ℝ)^k))).toClm y =
+      (E.proj (Ico val_k (val_k + 1 / (2 : ℝ)^k))).toClm y := by
+    set fam : ℕ → Set ℝ := fun i => match i with
+      | 0 => Ico val_k (val_k + 1 / (2 : ℝ)^(k+1))
+      | 1 => Ico (val_k + 1 / (2 : ℝ)^(k+1)) (val_k + 1 / (2 : ℝ)^k)
+      | _ => ∅
+    have hfam_disj : Pairwise (Disjoint on fam) := by
+      intro i j hij; simp only [Function.onFun, fam]
+      match i, j, hij with
+      | 0, 1, _ => exact hdisj_intervals
+      | 1, 0, _ => exact hdisj_intervals.symm
+      | 0, _+2, _ => exact disjoint_bot_right
+      | _+2, 0, _ => exact disjoint_bot_left
+      | 1, _+2, _ => exact disjoint_bot_right
+      | _+2, 1, _ => exact disjoint_bot_left
+      | _+2, _+2, _ => exact disjoint_bot_right
+    have hfam_tail : ∀ n, 2 ≤ n → fam n = ∅ := by
+      intro n hn; simp only [fam]; match n, hn with | _+2, _ => rfl
+    have hfam_union : (⋃ i, fam i) = Ico val_k (val_k + 1 / (2 : ℝ)^k) := by
+      ext x; simp only [Set.mem_iUnion, fam]; constructor
+      · rintro ⟨i, hi⟩
+        match i with
+        | 0 => rw [← hunion_intervals]; exact Or.inl hi
+        | 1 => rw [← hunion_intervals]; exact Or.inr hi
+        | _+2 => exact ((Set.mem_empty_iff_false x).mp hi).elim
+      · intro hx; rw [← hunion_intervals] at hx
+        rcases hx with hx | hx
+        · exact ⟨0, hx⟩
+        · exact ⟨1, hx⟩
+    rw [← hfam_union, ← proj_finite_sum E 2 fam hfam_disj hfam_tail y]
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, fam]
+  -- Rewrite even coefficient (val_even = val_k) and odd coefficient (hg_const)
+  rw [hval_even, hcoeff_odd]
+  -- Factor out g(val_k): g(val_k) • v₁ + g(val_k) • v₂ = g(val_k) • (v₁ + v₂)
+  rw [← smul_add]
+  -- Rewrite odd interval to canonical form
+  rw [hodd_interval]
+  -- Now: g(val_k) • (E(left) y + E(right) y) = g(raw_val_k) • E(full) y
+  -- Use PVM split to reduce left to E(full) y
+  rw [hpvm_split]
+  -- Now: g val_k • E(Ico val_k (val_k+1/2^k)) y = g(raw) • E(Ico raw (raw+1/2^k)) y
+  -- val_k and raw differ only by ℤ↦ℝ cast normalization
+  -- Both sides are c • v where c and v need cast normalization
+  congr 1
+  · -- g val_k = g ((-↑k * 2^k + ↑j) / 2^k)
+    simp only [hval_k_def, hik_k_def]; push_cast; ring_nf
+  · -- Ico val_k (val_k + 1/2^k) = Ico (raw) (raw + 1/2^k)
+    congr 1 <;> (simp only [hval_k_def, hik_k_def]; push_cast; ring)
 
 /-- stepApprox evaluates f at left endpoints of level-k dyadic intervals.
 Since stepFun f n is constant on level-n intervals (taking f's value at left endpoints),
