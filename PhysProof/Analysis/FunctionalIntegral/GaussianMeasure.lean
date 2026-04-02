@@ -56,7 +56,9 @@ continuity -- essential for understanding symmetries of the path integral.
 -/
 
 import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Probability.ProbabilityMassFunction.Basic
 import Mathlib.MeasureTheory.Group.Arithmetic
 import PhysProof.Linter
@@ -193,6 +195,97 @@ theorem smul_mem_cameronMartinSpace {H : Type*} [NormedAddCommGroup H]
   obtain ⟨k, rfl⟩ := hh
   exact ⟨c • k, map_smul μ.covariance c k⟩
 
+/-- The Cameron-Martin density (Radon-Nikodym derivative) for translating
+    a Gaussian measure by h = C k in the Cameron-Martin space.
+
+    For a Gaussian measure μ with covariance C, translating by h = Ck gives
+    a measure absolutely continuous with respect to μ, with density:
+
+      ρ_k(x) = exp(⟨k, x⟩_ℝ - ½⟨k, Ck⟩_ℝ)
+
+    This is the exponential martingale / Girsanov density. The term ⟨k, x⟩
+    is the "linear functional" part and ⟨k, Ck⟩ = ‖C^{1/2}k‖² is the
+    normalizing constant ensuring ∫ ρ_k dμ = 1.
+
+    In QFT, this density appears when computing the effect of external
+    sources on the path integral: adding a source term J·φ to the action
+    shifts the mean of the Gaussian by CJ, giving a density exp(⟨J,φ⟩ - ½⟨J,CJ⟩). -/
+def cameronMartinDensity {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
+    (μ : GaussianMeasure H) (k : H) : H → ENNReal :=
+  fun x => ENNReal.ofReal
+    (Real.exp (@inner ℝ H _ k x -
+      (1 / 2) * @inner ℝ H _ k (μ.covariance k)))
+
+/-- The Cameron-Martin density is measurable.
+
+    This follows from the measurability of the inner product (which is
+    continuous, hence measurable) composed with the exponential function. -/
+theorem cameronMartinDensity_measurable {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
+    [BorelSpace H]
+    (μ : GaussianMeasure H) (k : H) :
+    Measurable (cameronMartinDensity μ k) := by
+  sorry
+  -- SORRY STATUS: Measurability of Cameron-Martin density
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Compose measurability of inner product (continuous → measurable
+  --   via BorelSpace) with measurability of exp and ENNReal.ofReal.
+  --   Key lemmas: Measurable.inner, Real.measurable_exp, ENNReal.measurable_ofReal.
+  --   Requires [BorelSpace H] to connect topological and measurable structure.
+  -- REFERENCE: Standard measurability argument
+
+/-- The Cameron-Martin density integrates to 1 against the Gaussian measure.
+
+    This is the key integrability/normalization property: the translated
+    measure μ_h is still a probability measure, so the density must
+    integrate to 1. Equivalently, E_μ[exp(⟨k,·⟩ - ½⟨k,Ck⟩)] = 1,
+    which follows from the characteristic function identity:
+      E_μ[exp(⟨k,·⟩)] = exp(⟨k,m⟩ + ½⟨k,Ck⟩)
+    (for mean-zero μ, the ⟨k,m⟩ term vanishes). -/
+theorem cameronMartinDensity_integral_one {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
+    [BorelSpace H]
+    (μ : GaussianMeasure H) (k : H) :
+    ∫⁻ x, cameronMartinDensity μ k x ∂μ.measure = 1 := by
+  sorry
+  -- SORRY STATUS: Cameron-Martin density integrates to 1
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Use the characteristic function identity (charFunction field)
+  --   evaluated at ξ = -ik (analytically continued). For mean-zero Gaussian:
+  --   E[exp(⟨k,x⟩)] = exp(½⟨k,Ck⟩), so E[exp(⟨k,x⟩-½⟨k,Ck⟩)] = 1.
+  --   Requires: (1) charFunction to be a real statement, not True placeholder,
+  --   (2) analytic continuation / moment generating function identity.
+  -- REFERENCE: Bogachev, Gaussian Measures, Thm 2.4.1
+
+/-- The translated Gaussian measure equals the original with Cameron-Martin density.
+
+    For h = Ck in the Cameron-Martin space, the translated measure satisfies:
+      μ(· + h) = μ.withDensity(ρ_k)
+    where ρ_k(x) = exp(⟨k,x⟩ - ½⟨k,Ck⟩).
+
+    This is the precise form of the Cameron-Martin theorem. The absolute
+    continuity result (cameron_martin below) is an immediate corollary. -/
+theorem cameron_martin_withDensity {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
+    [BorelSpace H] [MeasurableAdd H]
+    (μ : GaussianMeasure H) (k : H) :
+    μ.measure.map (· + μ.covariance k) = μ.measure.withDensity (cameronMartinDensity μ k) := by
+  sorry
+  -- SORRY STATUS: Cameron-Martin density identity
+  -- DIFFICULTY: Very hard (the core of the Cameron-Martin theorem)
+  -- STRATEGY: Prove equality of measures by showing they have the same
+  --   characteristic function. For any ξ ∈ H:
+  --   ∫ exp(i⟨ξ,x⟩) d(μ∘T_h) = ∫ exp(i⟨ξ,x-h⟩) dμ = exp(-i⟨ξ,h⟩) · ∫ exp(i⟨ξ,x⟩) dμ
+  --   and ∫ exp(i⟨ξ,x⟩) · ρ_k(x) dμ should give the same result.
+  --   Alternative: finite-dimensional approximation argument — prove for
+  --   ℝⁿ first (where the density is explicit), then extend via
+  --   projective limit / Kolmogorov extension.
+  -- DEPENDENCIES: Requires charFunction to be a real identity (not True),
+  --   OR a direct finite-dimensional argument with limiting procedure.
+  -- REFERENCE: Bogachev, Gaussian Measures, Thm 2.6.1
+  --   Cameron & Martin (1944), Ann. of Math.
+
 /-- Cameron-Martin theorem: translation by h ∈ H_CM gives an
     absolutely continuous measure with explicit Radon-Nikodym derivative.
 
@@ -215,27 +308,21 @@ theorem smul_mem_cameronMartinSpace {H : Type*} [NormedAddCommGroup H]
     Cameron-Martin space of the free-field covariance. -/
 theorem cameron_martin {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
-    [MeasurableAdd H]
+    [BorelSpace H] [MeasurableAdd H]
     (μ : GaussianMeasure H) (h : H) (hh : h ∈ CameronMartinSpace μ) :
     μ.measure.map (· + h) ≪ μ.measure := by
-  sorry
-  -- SORRY STATUS: Cameron-Martin theorem
-  -- DIFFICULTY: Very hard (estimated 500+ lines with full infrastructure)
-  -- STRATEGY: The proof requires several components not yet in Mathlib:
-  --   1. Show translated Gaussian is still Gaussian (with shifted mean)
-  --   2. Compute the Radon-Nikodym derivative via characteristic functions
-  --   3. Apply Feldman-Hajek equivalence criterion:
-  --      μ_h ~ μ iff h ∈ Range(C^{1/2}), i.e. h ∈ H_CM
-  --   Alternative: use the explicit density exp(⟨C⁻¹h, x⟩ - ½‖C^{-1/2}h‖²)
-  --   and verify it is integrable and gives the correct measure.
-  -- DEPENDENCIES: Requires either:
-  --   (a) Complex-valued integration + characteristic function manipulation, or
-  --   (b) Direct density computation via Radon-Nikodym theorem
-  --   Both require trace-class operator theory not yet in Mathlib.
+  -- Unfold h ∈ CameronMartinSpace to get the witness k with h = C k
+  obtain ⟨k, rfl⟩ := hh
+  -- The translated measure equals μ.withDensity of the Cameron-Martin density
+  rw [cameron_martin_withDensity μ k]
+  -- withDensity is always absolutely continuous w.r.t. the base measure
+  exact withDensity_absolutelyContinuous μ.measure (cameronMartinDensity μ k)
+  -- SORRY STATUS: Proved modulo cameron_martin_withDensity
+  -- The remaining sorry (cameron_martin_withDensity) is the core density
+  -- identity: μ.map(·+Ck) = μ.withDensity(exp(⟨k,·⟩ - ½⟨k,Ck⟩)).
+  -- Once that identity is established, absolute continuity follows immediately
+  -- from Mathlib's withDensity_absolutelyContinuous.
   -- REFERENCE: Bogachev, Gaussian Measures, Thm 2.6.1
-  --   https://bookstore.ams.org/surv-62
-  -- RELATED: Mathlib's IsGaussian (Degenne) covers finite-dimensional
-  --   Gaussian distributions but not the Cameron-Martin theorem.
 
 end PhysProof
 
