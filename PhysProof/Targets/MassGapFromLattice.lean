@@ -378,28 +378,33 @@ noncomputable def transferMatrix {G : Type*}
     This is well-defined when T is strictly positive (all eigenvalues > 0),
     which holds for the transfer matrix since exp(-S) > 0 everywhere.
 
+    In Mathlib, `CFC.log` provides the continuous functional calculus logarithm
+    (`cfc Real.log a`) for elements of C*-algebras. Using it here would require
+    expressing `transferMatrix` as an element of a normed algebra
+    (e.g., `ContinuousLinearMap` on a Hilbert space with `InnerProductSpace`
+    structure on `TimesliceHilbert`), which is not yet available.
+
     **Reference:** Reed & Simon, Methods of Modern Mathematical Physics,
     Vol. I, Section VII.3 (functional calculus for bounded operators) -/
 noncomputable def operatorLogTransferMatrix {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [CompactSimpleLieGroup G]
-    {N : ℕ} (β : ℝ) :
+    {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ) :
     TimesliceHilbert G N → TimesliceHilbert G N :=
   sorry
   -- SORRY STATUS: Operator logarithm of the transfer matrix
   -- DIFFICULTY: Hard
-  -- STRATEGY: Use functional calculus for bounded positive operators.
-  --   The transfer matrix T is positive and bounded (compact, even),
-  --   so log T is defined via the spectral decomposition:
-  --     T = Σ_n λ_n |e_n⟩⟨e_n|  ⟹  log T = Σ_n (log λ_n) |e_n⟩⟨e_n|
-  --   Requires:
-  --   1. TimesliceHilbert as an actual Hilbert space (inner product from Haar)
-  --   2. T as a compact self-adjoint operator on that space
-  --   3. Spectral theorem for compact self-adjoint operators
-  --   4. Functional calculus: f(T) for continuous f on spectrum(T)
-  -- DEPENDENCIES: transferMatrix must be defined (sorry'd in this file)
+  -- STRATEGY: Use CFC.log (Mathlib's continuous functional calculus logarithm,
+  --   defined in Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic)
+  --   once TimesliceHilbert has InnerProductSpace structure and transferMatrix
+  --   is expressed as a ContinuousLinearMap. Specifically:
+  --   1. Equip TimesliceHilbert G N with InnerProductSpace ℂ (via Haar measure on G^{3N³})
+  --   2. Show transferMatrix β trace n is a ContinuousLinearMap (bounded operator)
+  --   3. Show transferMatrix is IsStrictlyPositive (kernel exp(-S) > 0)
+  --   4. Apply CFC.log to get the operator logarithm
+  -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert, transferMatrix as ContinuousLinearMap
   -- REFERENCE: Reed & Simon, Vol. I, Thm VII.1 (functional calculus);
-  --   Dunford & Schwartz, Part II, Ch. X (operational calculus)
+  --   Mathlib: CFC.log, CFC.exp_log
 
 /-! ### Lattice Hamiltonian and mass gap -/
 
@@ -425,70 +430,94 @@ noncomputable def operatorLogTransferMatrix {G : Type*}
 noncomputable def latticeHamiltonian {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [CompactSimpleLieGroup G]
-    {N : ℕ} (_β _a : ℝ) :
+    {N : ℕ} (_β _a : ℝ) (trace : G → ℝ) (n : ℕ) :
     TimesliceHilbert G N → TimesliceHilbert G N :=
   -- H = -(1/a) log T
   -- The operator logarithm log T is factored into operatorLogTransferMatrix.
   -- We scale pointwise by -(1/a).
-  fun ψ cfg => -(1 / (_a : ℂ)) * operatorLogTransferMatrix (N := N) _β ψ cfg
+  fun ψ cfg => -(1 / (_a : ℂ)) * operatorLogTransferMatrix (N := N) _β trace n ψ cfg
 
-/-! ### Transfer matrix eigenvalues (sub-sorrys for lattice mass gap) -/
+/-! ### Transfer matrix eigenvalues -/
+
+/-- The set of eigenvalues of the transfer matrix.
+
+    An eigenvalue of T is a real number λ such that there exists a nonzero
+    function ψ : TimesliceHilbert G N with T ψ = λ • ψ (pointwise).
+    For the Wilson transfer matrix, which is self-adjoint with respect to
+    the Haar measure inner product, all eigenvalues are real.
+
+    **Note:** This set is well-defined even without InnerProductSpace
+    structure on TimesliceHilbert, since it only requires the linear
+    action of T. The eigenvalue equation is checked pointwise:
+    ∀ cfg, (T ψ) cfg = (λ : ℂ) * ψ cfg. -/
+noncomputable def transferMatrix_eigenvalues {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [CompactSimpleLieGroup G]
+    {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ) : Set ℝ :=
+  {r : ℝ | ∃ ψ : TimesliceHilbert G N,
+    (ψ ≠ (0 : SpatialGaugeConfig G N → ℂ)) ∧
+    transferMatrix (N := N) β trace n ψ = fun cfg => (r : ℂ) * ψ cfg}
 
 /-- The largest eigenvalue λ₀ of the transfer matrix T.
 
-    For a compact positive self-adjoint operator T on L²(G^{3N³}, Haar),
-    the spectral theorem guarantees T has a largest eigenvalue λ₀ > 0
-    (the operator norm). For the Wilson transfer matrix, λ₀ > 0 because
-    the kernel exp(-S) is strictly positive everywhere on the compact
-    configuration space.
+    Defined as the supremum of the eigenvalue set. For a compact positive
+    self-adjoint operator T on L²(G^{3N³}, Haar), the spectral theorem
+    guarantees T has a largest eigenvalue λ₀ > 0 (the operator norm).
+    For the Wilson transfer matrix, λ₀ > 0 because the kernel exp(-S)
+    is strictly positive everywhere on the compact configuration space.
 
     The Perron-Frobenius theorem further guarantees that λ₀ is simple
     (non-degenerate) because the kernel is strictly positive, making T
     a positivity-improving operator.
+
+    **Note:** The definition via `sSup` is correct for compact self-adjoint
+    operators where the eigenvalue set is nonempty and bounded above
+    (by the operator norm). The proof that these conditions hold requires
+    the InnerProductSpace structure on TimesliceHilbert.
 
     **Reference:** Seiler (1982), Theorem 2.1;
     Reed & Simon, Vol. IV, Theorem XIII.43 -/
 noncomputable def transferMatrix_largestEigenvalue {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [CompactSimpleLieGroup G]
-    {N : ℕ} (β : ℝ) : ℝ :=
-  sorry
-  -- SORRY STATUS: Largest eigenvalue of transfer matrix
-  -- DIFFICULTY: Medium-Hard
-  -- STRATEGY: For a compact self-adjoint operator T on a Hilbert space,
-  --   the largest eigenvalue equals the operator norm: λ₀ = ‖T‖.
-  --   Requires: TimesliceHilbert as a Hilbert space with T as a bounded
-  --   self-adjoint operator on it.
-  -- DEPENDENCIES: transferMatrix, Hilbert space structure on TimesliceHilbert
-  -- REFERENCE: Reed & Simon, Vol. I, Thm VI.16
+    {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ) : ℝ :=
+  sSup (transferMatrix_eigenvalues (N := N) β trace n)
+  -- The supremum is well-defined when:
+  --   1. The eigenvalue set is nonempty (T is a nonzero compact operator
+  --      on a separable Hilbert space, so it has eigenvalues)
+  --   2. The eigenvalue set is bounded above (bounded by ‖T‖_op)
+  -- Both require InnerProductSpace on TimesliceHilbert (not yet available).
+  -- When BddAbove fails, sSup returns 0 by convention (sSup ∅ = 0, sSup
+  -- of unbounded set = 0 in ℝ), which is a "safe" junk value.
 
 /-- The second-largest eigenvalue λ₁ of the transfer matrix T.
 
-    For a compact self-adjoint operator T with simple largest eigenvalue λ₀
-    (guaranteed by Perron-Frobenius), the second-largest eigenvalue λ₁ < λ₀
-    is the supremum of ⟨ψ, Tψ⟩/⟨ψ,ψ⟩ over ψ orthogonal to the ground state.
-    Equivalently, λ₁ = sup{|λ| : λ ∈ σ(T) ∖ {λ₀}}.
+    Defined as the supremum of the eigenvalue set with the largest
+    eigenvalue removed. For a compact self-adjoint operator T with simple
+    largest eigenvalue λ₀ (guaranteed by Perron-Frobenius for positivity-
+    improving operators), λ₁ < λ₀ and the ratio λ₁/λ₀ < 1 controls
+    the exponential decay rate of correlations.
 
-    The ratio λ₁/λ₀ < 1 controls the exponential decay rate of correlations
-    and determines the mass gap via Δ = -(1/a) log(λ₁/λ₀).
+    The mass gap is determined by this ratio: Δ = -(1/a) log(λ₁/λ₀).
+
+    **Note:** The Courant-Fischer min-max characterization gives an
+    alternative definition:
+      λ₁ = sup_{ψ ⊥ e₀} ⟨ψ, Tψ⟩/⟨ψ,ψ⟩
+    which requires the inner product structure. The definition here
+    via `sSup` of the eigenvalue set minus {λ₀} is equivalent.
 
     **Reference:** Seiler (1982), Theorem 2.1;
     Reed & Simon, Vol. I, Thm VI.15-16 -/
 noncomputable def transferMatrix_secondEigenvalue {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [CompactSimpleLieGroup G]
-    {N : ℕ} (β : ℝ) : ℝ :=
-  sorry
-  -- SORRY STATUS: Second-largest eigenvalue of transfer matrix
-  -- DIFFICULTY: Medium-Hard
-  -- STRATEGY: Use the min-max characterization (Courant-Fischer):
-  --   λ₁ = sup_{ψ ⊥ e₀} ⟨ψ, Tψ⟩/⟨ψ,ψ⟩
-  --   where e₀ is the ground-state eigenvector of T.
-  --   Requires: Spectral theory for compact self-adjoint operators,
-  --   existence and isolation of eigenvalues.
-  -- DEPENDENCIES: transferMatrix, transferMatrix_largestEigenvalue,
-  --   Hilbert space structure on TimesliceHilbert
-  -- REFERENCE: Reed & Simon, Vol. I, Thm VI.15 (Courant-Fischer)
+    {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ) : ℝ :=
+  sSup (transferMatrix_eigenvalues (N := N) β trace n \
+        {transferMatrix_largestEigenvalue (N := N) β trace n})
+  -- The second eigenvalue is the supremum of all eigenvalues strictly
+  -- below the largest. For the Wilson transfer matrix (positivity-
+  -- improving compact operator), Perron-Frobenius guarantees λ₀ is
+  -- simple, so this set is nonempty and λ₁ < λ₀ strictly.
 
 /-- The lattice mass gap: the energy difference between the ground
     state and the first excited state of the lattice Hamiltonian.
@@ -508,14 +537,14 @@ noncomputable def transferMatrix_secondEigenvalue {G : Type*}
     largest eigenvalues of the transfer matrix, using the standard
     formula Δ = -(1/a) log(λ₁/λ₀). The eigenvalues are extracted
     via `transferMatrix_largestEigenvalue` and
-    `transferMatrix_secondEigenvalue` (both sorry'd pending spectral
-    theory for compact operators on L²(G^{3N³}, Haar)). -/
+    `transferMatrix_secondEigenvalue` (both defined via `sSup` on
+    the `transferMatrix_eigenvalues` set — sorry-free). -/
 noncomputable def latticeMassGap {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [CompactSimpleLieGroup G]
-    {N : ℕ} (_β _a : ℝ) : ℝ :=
-  -(1 / _a) * Real.log (transferMatrix_secondEigenvalue (G := G) (N := N) _β /
-                         transferMatrix_largestEigenvalue (G := G) (N := N) _β)
+    {N : ℕ} (_β _a : ℝ) (trace : G → ℝ) (n : ℕ) : ℝ :=
+  -(1 / _a) * Real.log (transferMatrix_secondEigenvalue (G := G) (N := N) _β trace n /
+                         transferMatrix_largestEigenvalue (G := G) (N := N) _β trace n)
 
 /-! ### Key theorems (all sorry'd) -/
 
@@ -568,20 +597,28 @@ theorem transferMatrix_bounded (G : Type*)
 theorem lattice_massGap_pos {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [CompactSimpleLieGroup G]
-    (_N : ℕ) (_hN : 0 < _N) (_β _a : ℝ)
+    (_N : ℕ) (_hN : 0 < _N) (_β _a : ℝ) (trace : G → ℝ) (n : ℕ)
     (_hβ : 0 < _β) (_ha : 0 < _a) :
-    0 < latticeMassGap (G := G) (N := _N) _β _a := by
+    0 < latticeMassGap (G := G) (N := _N) _β _a trace n := by
   sorry
   -- SORRY STATUS: Lattice mass gap positivity
   -- DIFFICULTY: Hard
   -- STRATEGY: The transfer matrix is a positivity-improving compact
   --   operator. By Perron-Frobenius, the largest eigenvalue is
-  --   simple, giving lambda_0 > lambda_1.
-  --   The mass gap is -(1/a) log(lambda_1/lambda_0) > 0.
-  --   Requires: compact operator spectral theory, Perron-Frobenius
-  --   for integral operators with strictly positive kernels on
-  --   compact spaces.
-  -- DEPENDENCIES: transferMatrix must be defined (sorry'd above)
+  --   simple, giving lambda_0 > lambda_1. The mass gap
+  --   -(1/a) log(lambda_1/lambda_0) > 0 because:
+  --   (1) a > 0 so -(1/a) < 0
+  --   (2) 0 < lambda_1 < lambda_0 so lambda_1/lambda_0 < 1
+  --   (3) log(x) < 0 for 0 < x < 1
+  --   (4) negative * negative = positive
+  --   The hard part is establishing (2): lambda_1 < lambda_0.
+  --   This requires Perron-Frobenius for positivity-improving
+  --   operators on L²(G^{3N³}, Haar), which needs:
+  --   - InnerProductSpace structure on TimesliceHilbert
+  --   - transferMatrix as a compact self-adjoint ContinuousLinearMap
+  --   - Strictly positive kernel (exp(-S) > 0) implies positivity-improving
+  -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert,
+  --   transferMatrix as ContinuousLinearMap, Perron-Frobenius
   -- REFERENCE: Seiler (1982), Theorem 2.1
 
 /-- The lattice mass gap is uniform in the lattice spacing a.
@@ -607,9 +644,9 @@ theorem lattice_massGap_pos {G : Type*}
 theorem lattice_massGap_uniform {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [CompactSimpleLieGroup G]
-    (_N : ℕ) (_β : ℝ) :
+    (_N : ℕ) (_β : ℝ) (trace : G → ℝ) (n : ℕ) :
     ∃ Δ₀ : ℝ, 0 < Δ₀ ∧ ∀ a : ℝ, 0 < a →
-      latticeMassGap (G := G) (N := _N) _β a ≥ Δ₀ := by
+      latticeMassGap (G := G) (N := _N) _β a trace n ≥ Δ₀ := by
   sorry
   -- SORRY STATUS: Uniform lattice mass gap -- KEY UNSOLVED PART
   -- DIFFICULTY: Very hard (this is essentially the millennium
@@ -694,7 +731,14 @@ assert_no_sorry temporalPlaquetteHolonomy
 assert_no_sorry temporalPlaquetteHolonomy_one
 assert_no_sorry plaquetteHolonomy_one
 assert_no_sorry temporalPlaquetteAction
+assert_no_sorry transferMatrix
+assert_no_sorry transferMatrix_eigenvalues
+assert_no_sorry transferMatrix_largestEigenvalue
+assert_no_sorry transferMatrix_secondEigenvalue
+assert_no_sorry latticeMassGap
 -- transferMatrix is a genuine Bochner integral (temporalPlaquetteAction now sorry-free)
--- latticeHamiltonian and latticeMassGap transitively depend on sorry'd infrastructure
+-- transferMatrix_eigenvalues, _largestEigenvalue, _secondEigenvalue defined via sSup (sorry-free)
+-- latticeMassGap is sorry-free (arithmetic on sSup-defined eigenvalues + Real.log)
+-- latticeHamiltonian transitively depends on sorry'd operatorLogTransferMatrix
 end PhysProof
 -- ============================================================
