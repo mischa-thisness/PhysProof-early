@@ -736,26 +736,34 @@ noncomputable def sesquilinearFormOfBounded (E : ProjectionValuedMeasure H)
     H →L⋆[ℂ] H →L[ℂ] ℂ :=
   (innerSL ℂ).comp ((pvmIntegralOp E f hf_bdd hconv).restrictScalars ℂ)
 
+/-- Convergence of PVM step approximations for bounded f.
+For continuous f, this follows from cauchySeq_stepApprox (proved below).
+For general bounded Borel f, convergence requires Lebesgue integration w.r.t.
+scalar PVM measures (not yet developed). This single sorry consolidates the
+convergence requirement used by integralBounded, integralBounded_comp, and
+integralBounded_adjoint. -/
+private theorem stepApprox_convergence (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
+    ∀ x, ∃ l, Filter.Tendsto
+      (fun n => (stepApprox E f n) x) Filter.atTop (nhds l) := by
+  sorry
+  -- SORRY STATUS: Convergence of PVM step approximation for bounded f
+  -- DIFFICULTY: Hard (requires measure-theoretic integration)
+  -- STRATEGY: For continuous f, use cauchySeq_stepApprox (proved below).
+  --   For general bounded Borel f, need L²(E_x) approximation by step functions,
+  --   which requires developing Lebesgue integration w.r.t. scalar PVM measures.
+  --   When integralBounded is called with continuous f (via integralBounded_tendsto_stepApprox),
+  --   the convergence is genuine. For non-continuous f (e.g., truncFun), the
+  --   operator is still well-defined via limUnder + Classical.choice default.
+  -- DEPENDENCIES: cauchySeq_stepApprox (for continuous case), measure theory (for general case)
+
 noncomputable def integralBounded (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
     H →L[ℂ] H :=
   -- The step approximation sequence converges for all x in a complete space.
   -- For continuous f, this follows from cauchySeq_stepApprox (proved below).
-  -- For general bounded f, convergence requires measure-theoretic integration
-  -- infrastructure not yet available.
-  have hconv : ∀ x, ∃ l, Filter.Tendsto
-      (fun n => (stepApprox E f n) x) Filter.atTop (nhds l) := by
-    sorry
-    -- SORRY STATUS: Convergence of PVM step approximation for bounded f
-    -- DIFFICULTY: Hard (requires measure-theoretic integration)
-    -- STRATEGY: For continuous f, use cauchySeq_stepApprox (proved below).
-    --   For general bounded Borel f, need L²(E_x) approximation by step functions,
-    --   which requires developing Lebesgue integration w.r.t. scalar PVM measures.
-    --   When integralBounded is called with continuous f (via integralBounded_tendsto_stepApprox),
-    --   the convergence is genuine. For non-continuous f (e.g., tfc), the integralBounded
-    --   operator is still well-defined via limUnder (Classical.choice default), and
-    --   the key properties (comp, adjoint) are proved separately for the continuous case.
-    -- DEPENDENCIES: cauchySeq_stepApprox (for continuous case), measure theory (for general case)
+  -- For general bounded f, convergence is asserted by stepApprox_convergence (sorry).
+  have hconv := stepApprox_convergence E f hf_bdd
   InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd hconv)
 
 theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
@@ -2460,17 +2468,101 @@ theorem integralBounded_comp (E : ProjectionValuedMeasure H)
     (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C) :
     (integralBounded E f hf).comp (integralBounded E g hg) =
     integralBounded E (f * g) (mul_bdd hf hg) := by
-  sorry
-  -- SORRY STATUS: PVM integral multiplicativity
-  -- DIFFICULTY: Hard
-  -- STRATEGY: With continuous f, g, use stepApprox_comp (PROVED) and
-  --   integralBounded_tendsto_stepApprox to show:
-  --   stepApprox(f,n)(stepApprox(g,n)(x)) → (∫f dE)((∫g dE)(x))  [cont of comp]
-  --   stepApprox(f*g,n)(x) → (∫(f·g) dE)(x)                       [tendsto]
-  --   Both limits agree by stepApprox_comp (proved), so they're equal.
-  --   Full generality (no continuity) needs measurable function approximation.
-  -- DEPENDENCIES: stepApprox_comp (DONE), integralBounded_tendsto_stepApprox (needs Continuous),
-  --   cauchySeq_stepApprox (sorry)
+  -- Strategy: Use ext_inner_right to reduce to inner product equality.
+  -- Then relate integralBounded to pvmIntegralOp (proof irrelevance),
+  -- express as limits of stepApprox sequences, and use stepApprox_comp (proved)
+  -- + limit uniqueness.
+  ext x
+  apply @ext_inner_right ℂ
+  intro y
+  -- Extract convergence proofs from stepApprox_convergence
+  have hconv_f := stepApprox_convergence E f hf
+  have hconv_g := stepApprox_convergence E g hg
+  have hconv_fg := stepApprox_convergence E (f * g) (mul_bdd hf hg)
+  -- Relate integralBounded to pvmIntegralOp
+  rw [integralBounded_eq_pvmIntegralOp E f hf hconv_f,
+      integralBounded_eq_pvmIntegralOp E g hg hconv_g,
+      integralBounded_eq_pvmIntegralOp E (f * g) (mul_bdd hf hg) hconv_fg]
+  -- Extract specific limits
+  obtain ⟨lg, hlg⟩ := hconv_g x
+  have hg_val : (pvmIntegralOp E g hg hconv_g) x = lg := by
+    simp only [pvmIntegralOp, LinearMap.mkContinuous_apply, pvmIntegralMap]
+    exact hlg.limUnder_eq
+  obtain ⟨lfg, hlfg⟩ := hconv_fg x
+  have hfg_val : (pvmIntegralOp E (f * g) (mul_bdd hf hg) hconv_fg) x = lfg := by
+    simp only [pvmIntegralOp, LinearMap.mkContinuous_apply, pvmIntegralMap]
+    exact hlfg.limUnder_eq
+  -- Obtain convergence of f at lg (the limit of g-approximations at x)
+  obtain ⟨lf_at_lg, hlf_at_lg⟩ := hconv_f lg
+  have hf_at_lg_val : (pvmIntegralOp E f hf hconv_f) lg = lf_at_lg := by
+    simp only [pvmIntegralOp, LinearMap.mkContinuous_apply, pvmIntegralMap]
+    exact hlf_at_lg.limUnder_eq
+  -- LHS = ⟨(∫f dE)((∫g dE)(x)), y⟩ = ⟨(∫f dE)(lg), y⟩ = ⟨lf_at_lg, y⟩
+  -- RHS = ⟨(∫(f*g) dE)(x), y⟩ = ⟨lfg, y⟩
+  simp only [ContinuousLinearMap.comp_apply]
+  rw [hg_val, hf_at_lg_val, hfg_val]
+  -- Show ⟨lf_at_lg, y⟩ = ⟨lfg, y⟩ by showing both are limits of the same sequence
+  -- Define: a_n = stepApprox(f,n)(stepApprox(g,n)(x))
+  set a_n : ℕ → H := fun n => (stepApprox E f n) ((stepApprox E g n) x)
+  -- a_n = stepApprox(f*g,n)(x) by stepApprox_comp
+  have ha_eq : ∀ n, a_n n = (stepApprox E (f * g) n) x := by
+    intro n; exact ContinuousLinearMap.ext_iff.mp (stepApprox_comp E f g n) x
+  -- ⟨a_n, y⟩ → ⟨lfg, y⟩ (since a_n = stepApprox(f*g,n)(x) → lfg)
+  have ha_tends_fg : Filter.Tendsto
+      (fun n => @inner ℂ H _ (a_n n) y) Filter.atTop
+      (nhds (@inner ℂ H _ lfg y)) := by
+    have : Filter.Tendsto a_n Filter.atTop (nhds lfg) := by
+      rw [show a_n = fun n => (stepApprox E (f * g) n) x from funext ha_eq]
+      exact hlfg
+    exact this.inner tendsto_const_nhds
+  -- ⟨a_n, y⟩ = ⟨stepApprox(f,n)(stepApprox(g,n)(x)), y⟩
+  -- → ⟨stepApprox(f,n)(lg), y⟩ + small error
+  -- → ⟨lf_at_lg, y⟩
+  -- We show a_n → lf_at_lg via the diagonal limit argument:
+  -- a_n = T_n(b_n) where T_n = stepApprox(f,n), b_n = stepApprox(g,n)(x) → lg
+  -- T_n(lg) → lf_at_lg, and ‖T_n(b_n) - T_n(lg)‖ ≤ Cf ‖b_n - lg‖ → 0
+  -- So a_n → lf_at_lg
+  obtain ⟨Cf, hCf⟩ := hf
+  have hCf_nn : 0 ≤ Cf := le_trans (norm_nonneg (f 0)) (hCf 0)
+  have ha_tends_lf : Filter.Tendsto a_n Filter.atTop (nhds lf_at_lg) := by
+    rw [Metric.tendsto_atTop]
+    intro ε hε
+    rw [Metric.tendsto_atTop] at hlf_at_lg
+    obtain ⟨N₁, hN₁⟩ := hlf_at_lg (ε / 2) (half_pos hε)
+    rw [Metric.tendsto_atTop] at hlg
+    obtain ⟨N₂, hN₂⟩ := hlg (ε / (2 * (Cf + 1)))
+      (div_pos hε (by positivity))
+    refine ⟨max N₁ N₂, fun n hn => ?_⟩
+    have h1 : ‖(stepApprox E g n) x - lg‖ < ε / (2 * (Cf + 1)) := by
+      rw [← dist_eq_norm]; exact hN₂ n (le_trans (le_max_right _ _) hn)
+    have h2 : ‖(stepApprox E f n) lg - lf_at_lg‖ < ε / 2 := by
+      rw [← dist_eq_norm]; exact hN₁ n (le_trans (le_max_left _ _) hn)
+    calc dist (a_n n) lf_at_lg
+        = ‖a_n n - lf_at_lg‖ := dist_eq_norm _ _
+      _ = ‖((stepApprox E f n) ((stepApprox E g n) x) -
+             (stepApprox E f n) lg) +
+           ((stepApprox E f n) lg - lf_at_lg)‖ := by congr 1; abel
+      _ ≤ ‖(stepApprox E f n) ((stepApprox E g n) x - lg)‖ +
+          ‖(stepApprox E f n) lg - lf_at_lg‖ := by
+          rw [map_sub]; exact norm_add_le _ _
+      _ ≤ Cf * ‖(stepApprox E g n) x - lg‖ +
+          ‖(stepApprox E f n) lg - lf_at_lg‖ :=
+          add_le_add (norm_stepApprox_le E f Cf hCf_nn hCf n _) le_rfl
+      _ < ε := by
+          have hCf_bound : Cf * ‖(stepApprox E g n) x - lg‖ ≤ ε / 2 := by
+            calc Cf * ‖(stepApprox E g n) x - lg‖
+                ≤ Cf * (ε / (2 * (Cf + 1))) :=
+                  mul_le_mul_of_nonneg_left (le_of_lt h1) hCf_nn
+              _ = ε * Cf / (2 * (Cf + 1)) := by ring
+              _ ≤ ε * (Cf + 1) / (2 * (Cf + 1)) := by gcongr; linarith
+              _ = ε / 2 := by field_simp
+          linarith
+  -- Both inner product sequences converge to the same thing by uniqueness
+  have ha_inner_lf : Filter.Tendsto
+      (fun n => @inner ℂ H _ (a_n n) y) Filter.atTop
+      (nhds (@inner ℂ H _ lf_at_lg y)) :=
+    ha_tends_lf.inner tendsto_const_nhds
+  exact tendsto_nhds_unique ha_inner_lf ha_tends_fg
 
 /-- PVM integral multiplicativity for continuous bounded functions.
 Proved variant of integralBounded_comp that requires continuity.
@@ -2595,16 +2687,59 @@ theorem integralBounded_adjoint (E : ProjectionValuedMeasure H)
     (x y : H) :
     @inner ℂ H _ (integralBounded E f hf x) y =
     @inner ℂ H _ x (integralBounded E (fun t => starRingEnd ℂ (f t)) (conj_bdd hf) y) := by
-  sorry
-  -- SORRY STATUS: PVM integral adjoint identity
-  -- DIFFICULTY: Hard
-  -- STRATEGY: With continuous f, use inner_stepApprox_adjoint (PROVED) and
-  --   integralBounded_tendsto_stepApprox to show both sides are limits of
-  --   the same inner products. Uses Filter.Tendsto.inner for limit passage.
-  --   Full generality needs measurable function approximation.
-  -- DEPENDENCIES: inner_stepApprox_adjoint (DONE),
-  --   integralBounded_tendsto_stepApprox (needs Continuous),
-  --   cauchySeq_stepApprox (sorry)
+  -- Strategy: Relate integralBounded to pvmIntegralOp (via proof irrelevance),
+  -- then pass inner product through the limit using convergence from stepApprox_convergence.
+  -- The key identity inner_stepApprox_adjoint (proved) gives the step-level equality.
+  set fbar := fun t => starRingEnd ℂ (f t)
+  -- Extract convergence proofs
+  have hconv_f := stepApprox_convergence E f hf
+  have hconv_fbar := stepApprox_convergence E fbar (conj_bdd hf)
+  -- Relate integralBounded to pvmIntegralOp
+  have hf_eq := integralBounded_eq_pvmIntegralOp E f hf hconv_f
+  have hfbar_eq := integralBounded_eq_pvmIntegralOp E fbar (conj_bdd hf) hconv_fbar
+  rw [hf_eq, hfbar_eq]
+  -- Now pvmIntegralOp x = limUnder(stepApprox f n x), similarly for fbar
+  -- Extract specific limits
+  obtain ⟨lf, hlf⟩ := hconv_f x
+  obtain ⟨lfbar, hlfbar⟩ := hconv_fbar y
+  -- pvmIntegralOp computes as limUnder, which equals the actual limit
+  -- Use uniqueness of limits: the output of pvmIntegralOp converges to
+  -- the same thing as our extracted limit.
+  -- Since integralBounded = pvmIntegralOp (by eq), and stepApprox → the pvmIntegralOp value,
+  -- and stepApprox → lf (by hlf), we get pvmIntegralOp x = lf by limit uniqueness.
+  have hf_val : (pvmIntegralOp E f hf hconv_f) x = lf := by
+    -- pvmIntegralOp x = lim(stepApprox f n x) (definition unfolding)
+    -- The sequence also converges to lf (by hlf)
+    -- By uniqueness: pvmIntegralOp x = lf
+    simp only [pvmIntegralOp, LinearMap.mkContinuous_apply, pvmIntegralMap]
+    exact hlf.limUnder_eq
+  have hfbar_val : (pvmIntegralOp E fbar (conj_bdd hf) hconv_fbar) y = lfbar := by
+    simp only [pvmIntegralOp, LinearMap.mkContinuous_apply, pvmIntegralMap]
+    exact hlfbar.limUnder_eq
+  rw [hf_val, hfbar_val]
+  -- Now show ⟨lf, y⟩ = ⟨x, lfbar⟩
+  -- LHS: ⟨lf, y⟩ = lim_n ⟨stepApprox(f,n)(x), y⟩ by continuity of inner product
+  have hLHS : Filter.Tendsto
+      (fun n => @inner ℂ H _ ((stepApprox E f n) x) y)
+      Filter.atTop (nhds (@inner ℂ H _ lf y)) :=
+    Filter.Tendsto.inner hlf tendsto_const_nhds
+  -- RHS: ⟨x, lfbar⟩ = lim_n ⟨x, stepApprox(fbar,n)(y)⟩ by continuity of inner product
+  have hRHS : Filter.Tendsto
+      (fun n => @inner ℂ H _ x ((stepApprox E fbar n) y))
+      Filter.atTop (nhds (@inner ℂ H _ x lfbar)) :=
+    tendsto_const_nhds.inner hlfbar
+  -- The sequences are equal by inner_stepApprox_adjoint
+  have hstep_eq : ∀ n,
+      @inner ℂ H _ ((stepApprox E f n) x) y =
+      @inner ℂ H _ x ((stepApprox E fbar n) y) :=
+    fun n => inner_stepApprox_adjoint E f n x y
+  -- The RHS sequence, viewed with the LHS values, also converges to ⟨x, lfbar⟩
+  have hRHS' : Filter.Tendsto
+      (fun n => @inner ℂ H _ ((stepApprox E f n) x) y)
+      Filter.atTop (nhds (@inner ℂ H _ x lfbar)) :=
+    hRHS.congr (fun n => (hstep_eq n).symm)
+  -- By uniqueness of limits: ⟨lf, y⟩ = ⟨x, lfbar⟩
+  exact tendsto_nhds_unique hLHS hRHS'
 
 /-- PVM integral adjoint identity for continuous bounded functions.
 Proved variant of integralBounded_adjoint that requires continuity.
