@@ -2053,5 +2053,6 @@ assert_no_sorry ProjectionValuedMeasure.coveringFamily_disjoint
 assert_no_sorry ProjectionValuedMeasure.coveringFamily_iUnion_eq
 assert_no_sorry ProjectionValuedMeasure.coveringFamily_partial_sum
 -- assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox  -- skip: transitive sorry via stepApprox_stepFun_eq
+assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox_fixed
 end PhysProof
 -- ============================================================

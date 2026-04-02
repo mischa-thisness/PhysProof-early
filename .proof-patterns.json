@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-01T15:27:44.547586",
+  "generated": "2026-04-01T19:07:15.373079",
   "pattern_count": 15,
   "patterns": [
     {
@@ -91,9 +91,9 @@
         "rw/simp",
         "use/exact ⟨...⟩"
       ],
-      "frequency": 12,
+      "frequency": 13,
       "type_heads": {
-        "forall": 12
+        "forall": 13
       },
       "key_constants": [
         "NormedAddCommGroup",
@@ -114,6 +114,7 @@
         "PhysProof.Algebra.LieGroup.Representations",
         "PhysProof.Analysis.SpectralTheory.PVMBridge",
         "PhysProof.Analysis.UnboundedOperator.Semigroup",
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
         "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
         "PhysProof.Foundations.QuantumDarwinism.Envariance",
         "PhysProof.Foundations.QuantumDarwinism.Redundancy",
@@ -287,6 +288,37 @@
       "description": "Use [use/exact ⟨...⟩] for goals of type [forall]"
     },
     {
+      "name": "forall_ext+rw/simp",
+      "tactics": [
+        "ext",
+        "rw/simp"
+      ],
+      "frequency": 4,
+      "type_heads": {
+        "forall": 3,
+        "other": 1
+      },
+      "key_constants": [
+        "Matrix.specialUnitaryGroup",
+        "PhysProof.RatHermitian",
+        "IsHermitian",
+        "PhysProof.gutBreakingVEV",
+        "Circle"
+      ],
+      "examples": [
+        "RatHermitian.isHermitian",
+        "gutBreakingVEV_traceless",
+        "inclSM_SU5_mem",
+        "inclSM_quotient_injective"
+      ],
+      "modules": [
+        "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+        "PhysProof.Physics.GUT.GeorgiGlashow",
+        "PhysProof.Physics.GUT.SymmetryBreaking"
+      ],
+      "description": "Use [ext, rw/simp] for goals of type [forall, other]"
+    },
+    {
       "name": "forall_ext+rw/simp+use/exact ⟨...⟩",
       "tactics": [
         "ext",
@@ -315,35 +347,6 @@
         "PhysProof.Physics.QFT.FreeField.ScalarField"
       ],
       "description": "Use [ext, rw/simp, use/exact ⟨...⟩] for goals of type [forall]"
-    },
-    {
-      "name": "forall_ext+rw/simp",
-      "tactics": [
-        "ext",
-        "rw/simp"
-      ],
-      "frequency": 3,
-      "type_heads": {
-        "forall": 3
-      },
-      "key_constants": [
-        "Matrix.specialUnitaryGroup",
-        "PhysProof.RatHermitian",
-        "IsHermitian",
-        "PhysProof.gutBreakingVEV",
-        "Circle"
-      ],
-      "examples": [
-        "RatHermitian.isHermitian",
-        "gutBreakingVEV_traceless",
-        "inclSM_SU5_mem"
-      ],
-      "modules": [
-        "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
-        "PhysProof.Physics.GUT.GeorgiGlashow",
-        "PhysProof.Physics.GUT.SymmetryBreaking"
-      ],
-      "description": "Use [ext, rw/simp] for goals of type [forall]"
     },
     {
       "name": "forall_omega+rw/simp",

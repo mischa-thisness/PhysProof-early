@@ -10,7 +10,7 @@ body {
   display: flex; flex-direction: column;
 }
 #app-shell { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
-#header { flex-shrink: 0; padding: 12px 20px 8px; }
+#header { flex-shrink: 0; padding: 12px 20px 8px; overflow: hidden; }
 #content { flex: 1; min-height: 0; overflow: hidden; padding: 0 20px; }
 #footer { flex-shrink: 0; padding: 3px 20px 7px; margin-top: -2px; }
 .nav-link {
@@ -23,7 +23,7 @@ body {
 .nav-link:hover { color: var(--amber); border-color: var(--amber); }
 .nav-link.active { color: var(--amber); border-color: var(--amber); background: color-mix(in srgb, var(--amber) 7%, transparent); }
 .search-bar { display: flex; gap: 4px; align-items: center; }
-.search-bar input { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; color: var(--text); font-family: inherit; font-size: 10px; padding: 4px 10px; width: 220px; outline: none; transition: border-color 0.2s; }
+.search-bar input { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; color: var(--text); font-family: inherit; font-size: 10px; padding: 4px 10px; width: 220px; min-width: 100px; outline: none; transition: border-color 0.2s; }
 .search-bar input:focus { border-color: var(--amber); }
 .search-bar input::placeholder { color: var(--text3); font-style: italic; }
 .search-bar button { font-size: 16px; color: var(--text4); background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 2px 10px; cursor: pointer; font-family: inherit; line-height: 1; }
@@ -48,7 +48,7 @@ body {
 .logo-spark-active .logo-spark:nth-child(2) { animation-delay: 0.15s; }
 .logo-spark-active .logo-spark:nth-child(3) { animation-delay: 0.3s; }
 .logo-spark-active .logo-spark:nth-child(4) { animation-delay: 0.45s; }
-.pp-header { display: flex; align-items: flex-end; margin-bottom: 16px; }
+.pp-header { display: flex; align-items: flex-end; margin-bottom: 16px; flex-wrap: wrap; gap: 8px 16px; }
 .pp-header h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spacing: -0.03em; }
 .pp-subtitle { font-size: 11px; color: var(--text4); margin-top: 0px; }
 .pp-sync { font-size: 9px; color: var(--text3); }
@@ -124,7 +124,7 @@ body {
 .strachey-tooltip .strachey-attr a { color: var(--text2); text-decoration: none; border-bottom: 1px solid var(--border); }
 /* === Stickbug Speech Bubble === */
 .stickbug-speech {
-  position: absolute; bottom: calc(100% + 25px); right: 228px; z-index: 11;
+  position: absolute; bottom: calc(100% + 25px); right: 132px; z-index: 11;
   background: var(--bg1); color: var(--amber); border: 1px solid var(--amber);
   border-radius: 12px; padding: 6px 12px; font-size: 10px; font-weight: 600;
   text-decoration: none; white-space: nowrap; pointer-events: auto;

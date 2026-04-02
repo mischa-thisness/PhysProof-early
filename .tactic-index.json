@@ -1,7 +1,7 @@
 {
-  "generated": "2026-04-01T15:27:44.544271",
-  "invocation_count": 203,
-  "pattern_count": 174,
+  "generated": "2026-04-01T19:07:15.369695",
+  "invocation_count": 205,
+  "pattern_count": 176,
   "entries": [
     {
       "pattern": "{G : Type u} → [inst : Group G] → [inst : TopologicalSpace G] → [inst : IsTopologicalGroup G] → {P : Type u} → {M : Type u} → [inst : TopologicalSpace P] → [inst : MulAction G P] → [inst : Topological",
@@ -6240,6 +6240,104 @@
       ],
       "files": [
         "PhysProof.Physics.QFT.Axioms.Reconstruction"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (E : PhysProof.ProjectionValuedMeasure H) (f : ℝ → ℂ) (C : ℝ), 0 ≤ C → (∀ (t : ℝ), ‖f t‖ ≤ C) → Con",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.ProjectionValuedMeasure",
+          "count": 1
+        },
+        {
+          "name": "Continuous",
+          "count": 1
+        },
+        {
+          "name": "CauchySeq",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "cauchySeq_stepApprox"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+      ]
+    },
+    {
+      "pattern": "Function.Injective ⇑(QuotientGroup.lift PhysProof.SMKernel PhysProof.inclSM PhysProof.smKernel_le_inclSM_ker)",
+      "head": "other",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "Function.Injective",
+          "count": 1
+        },
+        {
+          "name": "QuotientGroup.lift",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.SMKernel",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.inclSM",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.smKernel_le_inclSM_ker",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "inclSM_quotient_injective"
+      ],
+      "files": [
+        "PhysProof.Physics.GUT.GeorgiGlashow"
       ]
     }
   ]

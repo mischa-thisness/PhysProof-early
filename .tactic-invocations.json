@@ -3585,5 +3585,45 @@
       "column": 41,
       "line": 1079
     }
+  },
+  {
+    "name": "cauchySeq_stepApprox",
+    "fqn": "PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox",
+    "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (E : PhysProof.ProjectionValuedMeasure H) (f : ℝ → ℂ) (C : ℝ),\n  0 ≤ C → (∀ (t : ℝ), ‖f t‖ ≤ C) → Continuous f → ∀ (x : H), CauchySeq fun n => (E.stepApprox f n) x",
+    "value_snippet": "fun {H} [⋯] [⋯] [⋯] E f C hC hf hfc x =>\n  Eq.mpr (id (congrArg (fun _a => _a) (propext Metric.cauchySeq_iff))) fun ε hε =>\n    have h_proj_tend := PhysProof.ProjectionValuedMeasure.tendsto_proj_Ico_to_id E x;\n    have h_outer :=\n      have h0 :=\n        Eq.mpr\n          (id\n            (congrArg\n              (fun _a => Filter.Tendsto (fun n => x - (E.proj (Set.Ico (-↑n) ↑n)).toClm x) Filter.atTop (nhds _a))\n              (have this := Eq.symm (sub_self x);\n              this)))\n          (Filt",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1390
+    },
+    "source_end": {
+      "column": 17,
+      "line": 1480
+    }
+  },
+  {
+    "name": "inclSM_quotient_injective",
+    "fqn": "PhysProof.inclSM_quotient_injective",
+    "module": "PhysProof.Physics.GUT.GeorgiGlashow",
+    "type": "Function.Injective ⇑(QuotientGroup.lift PhysProof.SMKernel PhysProof.inclSM PhysProof.smKernel_le_inclSM_ker)",
+    "value_snippet": "Eq.mpr\n  (id\n    (congrArg (fun _a => _a)\n      (Eq.symm\n        (propext\n          (MonoidHom.ker_eq_bot_iff\n            (QuotientGroup.lift PhysProof.SMKernel PhysProof.inclSM PhysProof.smKernel_le_inclSM_ker))))))\n  (Eq.mpr\n    (id\n      (congrArg (fun _a => _a = ⊥)\n        (QuotientGroup.ker_lift PhysProof.SMKernel PhysProof.inclSM PhysProof.smKernel_le_inclSM_ker)))\n    (Eq.mpr\n      (id\n        (congrArg (fun _a => Subgroup.map (QuotientGroup.mk' PhysProof.SMKernel) _a = ⊥)\n          PhysP",
+    "tactics": [
+      "rw/simp",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 419
+    },
+    "source_end": {
+      "column": 53,
+      "line": 427
+    }
   }
 ]
