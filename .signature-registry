@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-01T21:50:43.833567",
+  "generated": "2026-04-02T08:02:00.190545",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -596,79 +596,86 @@
       "signature": "private lemma so3_pi_product_trace (alpha : \u211d) : Matrix.trace (piRotX * (givensRotation12 alpha * piRotX * (givensRotation12 alpha)\u207b\u00b9)).val = 1 + 2 * Real.cos (2 * alpha)",
       "hash": "af05e74e54a14e02"
     },
+    "so3_pi_product_is_rotation": {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 2268,
+      "kind": "lemma",
+      "signature": "private lemma so3_pi_product_is_rotation (alpha : \u211d) : (piRotX * (givensRotation12 alpha * piRotX * (givensRotation12 alpha)\u207b\u00b9)).val = givensRotation (0 : Fin 3) (1 : Fin 3) (-(2 * alpha))",
+      "hash": "1891cbc50f7ffe3e"
+    },
     "so3_pi_rotations_cover_all_traces": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2263,
+      "line": 2291,
       "kind": "lemma",
       "signature": "private lemma so3_pi_rotations_cover_all_traces (N : Subgroup (SpecialOrthogonalGroup 3)) (hN : N.Normal) (hpi : \u2203 R \u2208 N, Matrix.trace R.val = -1) : N = \u22a4",
       "hash": "1944e7d15b751889"
     },
     "so3_trace_doubling": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2316,
+      "line": 2377,
       "kind": "lemma",
       "signature": "private lemma so3_trace_doubling (N : Subgroup (SpecialOrthogonalGroup 3)) (hN : N.Normal) (t : \u211d) (ht_range : -1 \u2264 t \u2227 t < 3) (hR : \u2203 R \u2208 N, Matrix.trace R.val = t) : \u2200 s : \u211d, t ^ 2 - 2 * t \u2264 s \u2192 s \u2264 3 \u2192 \u2203 S \u2208 N, Matrix.trace S.val = s",
       "hash": "bc04bda80f56af08"
     },
     "so3_iterate_to_pi_rotation": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2349,
+      "line": 2410,
       "kind": "lemma",
       "signature": "private lemma so3_iterate_to_pi_rotation (N : Subgroup (SpecialOrthogonalGroup 3)) (hN : N.Normal) (hne : \u2203 R \u2208 N, R \u2260 1) : \u2203 R \u2208 N, Matrix.trace R.val = -1",
       "hash": "491494e26bef5a27"
     },
     "connected_group_no_proper_finite_index": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2414,
+      "line": 2475,
       "kind": "lemma",
       "signature": "private lemma connected_group_no_proper_finite_index {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [ConnectedSpace G] (H : Subgroup G) [H.FiniteIndex] (hclosed : IsClosed (H : Set G)) : H = \u22a4",
       "hash": "3bbe8352069f92c0"
     },
     "so3_no_proper_normal_subgroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2457,
+      "line": 2518,
       "kind": "lemma",
       "signature": "private lemma so3_no_proper_normal_subgroup (N : Subgroup (SpecialOrthogonalGroup 3)) (hN : N.Normal) (hne : N \u2260 \u22a5) : N = \u22a4",
       "hash": "840157865535bda0"
     },
     "instIsTopologicalGroupSU": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2481,
+      "line": 2542,
       "kind": "instance",
       "signature": "instance instIsTopologicalGroupSU (n : \u2115) : IsTopologicalGroup (SpecialUnitaryGroup n) where continuous_mul",
       "hash": "534b7a40f7cdf83e"
     },
     "instCompactSimpleLieGroupSU": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2490,
+      "line": 2551,
       "kind": "instance",
       "signature": "instance instCompactSimpleLieGroupSU (n : \u2115) (hn : 2 \u2264 n) : CompactSimpleLieGroup (SpecialUnitaryGroup n) where topGroup",
       "hash": "7a3cf59d1527d159"
     },
     "instIsTopologicalGroupSO": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2550,
+      "line": 2611,
       "kind": "instance",
       "signature": "instance instIsTopologicalGroupSO (n : \u2115) : IsTopologicalGroup (SpecialOrthogonalGroup n) where continuous_mul",
       "hash": "10ead8092d8e9031"
     },
     "SOSimple": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2559,
+      "line": 2620,
       "kind": "instance",
       "signature": "instance SOSimple (n : \u2115) (hn : 3 \u2264 n) (h4 : n \u2260 4) : CompactSimpleLieGroup (SpecialOrthogonalGroup n) where topGroup",
       "hash": "6beac9c932f6bcc5"
     },
     "SU2_is_compact_simple": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2666,
+      "line": 2727,
       "kind": "theorem",
       "signature": "theorem SU2_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 2) := instCompactSimpleLieGroupSU 2 (by omega) theorem SU3_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 3)",
       "hash": "f734b4c36f680c11"
     },
     "SU3_is_compact_simple": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2669,
+      "line": 2730,
       "kind": "theorem",
       "signature": "theorem SU3_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 3) := instCompactSimpleLieGroupSU 3 (by omega)",
       "hash": "6c964f88d48e6109"

@@ -1180,7 +1180,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-01T21:50:44-06:00 -->
+<!-- Last updated: 2026-04-02T08:02:00-06:00 -->
 
 ## Current Project State
 
@@ -1210,10 +1210,9 @@ Build completed successfully.
 - `coveringFamily_disjoint` — session 119
 
 ### Sessions Completed
-       126 sessions
+       127 sessions
 
 ### Next Priority
-1. **`stepApprox_refine_one_step`** (SpectralMeasure) — THE last blocker for cauchySeq chain. Finset sum manipulation with convert + push_cast.
-2. **`so3_trace_doubling`** (CompactSimple) — product trace range, needed for SO(3) simplicity.
-3. **`so3_iterate_to_pi_rotation`** (CompactSimple) — iterate products to reach π-rotation.
-4. **`hille_yosida` iff theorem** (Semigroup) — wraps forward + reverse. Statement has a sorry in the resolvent membership proof.
+1. **`stepApprox_refine_one_step`** — Still THE critical blocker. The "expand RHS" strategy is correct but needs careful term handling. Consider a completely different approach: prove at the inner-product level using scalar measures, avoiding Finset reindexing entirely.
+2. **`so3_pi_rotations_cover_all_traces`** — Complete the eigenvector → Givens chain. Most infrastructure is now proved.
+3. **`so3_trace_doubling`** and **`so3_iterate_to_pi_rotation`** — May be bypassable now that `hgivens12_in_

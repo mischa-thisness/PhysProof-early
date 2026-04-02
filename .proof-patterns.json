@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-01T21:02:09.733903",
+  "generated": "2026-04-01T22:01:46.360247",
   "pattern_count": 15,
   "patterns": [
     {
@@ -47,6 +47,45 @@
       "description": "Use [rw/simp] for goals of type [forall, other]"
     },
     {
+      "name": "forall_ext+rfl+rw/simp",
+      "tactics": [
+        "ext",
+        "rfl",
+        "rw/simp",
+        "use/exact ⟨...⟩"
+      ],
+      "frequency": 14,
+      "type_heads": {
+        "forall": 14
+      },
+      "key_constants": [
+        "NormedAddCommGroup",
+        "InnerProductSpace",
+        "CompleteSpace",
+        "TopologicalSpace",
+        "PhysProof.UnboundedOperator"
+      ],
+      "examples": [
+        "center_finite",
+        "schurs_lemma_endo",
+        "gramSqrt_maps_to_domain",
+        "semigroup_integral_identity",
+        "generator_isClosed"
+      ],
+      "modules": [
+        "PhysProof.Algebra.LieGroup.CompactSimple",
+        "PhysProof.Algebra.LieGroup.Representations",
+        "PhysProof.Analysis.SpectralTheory.PVMBridge",
+        "PhysProof.Analysis.UnboundedOperator.Semigroup",
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+        "PhysProof.Foundations.QuantumDarwinism.Envariance",
+        "PhysProof.Foundations.QuantumDarwinism.Redundancy",
+        "PhysProof.Geometry.FiberBundle.Connection"
+      ],
+      "description": "Use [ext, rfl, rw/simp, use/exact ⟨...⟩] for goals of type [forall]"
+    },
+    {
       "name": "forall_rfl+rw/simp",
       "tactics": [
         "rfl",
@@ -82,45 +121,6 @@
         "PhysProof.Targets.ItFromBitBridge"
       ],
       "description": "Use [rfl, rw/simp] for goals of type [forall]"
-    },
-    {
-      "name": "forall_ext+rfl+rw/simp",
-      "tactics": [
-        "ext",
-        "rfl",
-        "rw/simp",
-        "use/exact ⟨...⟩"
-      ],
-      "frequency": 13,
-      "type_heads": {
-        "forall": 13
-      },
-      "key_constants": [
-        "NormedAddCommGroup",
-        "InnerProductSpace",
-        "CompleteSpace",
-        "TopologicalSpace",
-        "H_S"
-      ],
-      "examples": [
-        "center_finite",
-        "schurs_lemma_endo",
-        "gramSqrt_maps_to_domain",
-        "semigroup_integral_identity",
-        "generator_isClosed"
-      ],
-      "modules": [
-        "PhysProof.Algebra.LieGroup.CompactSimple",
-        "PhysProof.Algebra.LieGroup.Representations",
-        "PhysProof.Analysis.SpectralTheory.PVMBridge",
-        "PhysProof.Analysis.UnboundedOperator.Semigroup",
-        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
-        "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
-        "PhysProof.Foundations.QuantumDarwinism.Envariance",
-        "PhysProof.Foundations.QuantumDarwinism.Redundancy",
-        "PhysProof.Geometry.FiberBundle.Connection"
-      ],
-      "description": "Use [ext, rfl, rw/simp, use/exact ⟨...⟩] for goals of type [forall]"
     },
     {
       "name": "forall_rfl+rw/simp+use/exact ⟨...⟩",

@@ -1,7 +1,7 @@
 {
-  "generated": "2026-04-01T21:02:09.730524",
-  "invocation_count": 205,
-  "pattern_count": 176,
+  "generated": "2026-04-01T22:01:46.356931",
+  "invocation_count": 206,
+  "pattern_count": 177,
   "entries": [
     {
       "pattern": "{G : Type u} → [inst : Group G] → [inst : TopologicalSpace G] → [inst : IsTopologicalGroup G] → {P : Type u} → {M : Type u} → [inst : TopologicalSpace P] → [inst : MulAction G P] → [inst : Topological",
@@ -6338,6 +6338,61 @@
       ],
       "files": [
         "PhysProof.Physics.GUT.GeorgiGlashow"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] (A : PhysProof.UnboundedOperator H), A.IsClosed → ∀ (hres : ∀ (r : ℝ), 0 < r → ↑r ∈ A.resolventSet)",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "rw/simp",
+          "count": 1
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 1
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 1
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 1
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 1
+        },
+        {
+          "name": "IsClosed",
+          "count": 1
+        },
+        {
+          "name": "IsContraction",
+          "count": 1
+        }
+      ],
+      "example_count": 1,
+      "examples": [
+        "hille_yosida_reverse"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.Semigroup"
       ]
     }
   ]

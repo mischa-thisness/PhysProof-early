@@ -3625,5 +3625,26 @@
       "column": 53,
       "line": 427
     }
+  },
+  {
+    "name": "hille_yosida_reverse",
+    "fqn": "PhysProof.hille_yosida_reverse",
+    "module": "PhysProof.Analysis.UnboundedOperator.Semigroup",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  (A : PhysProof.UnboundedOperator H),\n  A.IsClosed →\n    ∀ (hres : ∀ (r : ℝ), 0 < r → ↑r ∈ A.resolventSet),\n      (∀ (r : ℝ) (hr : 0 < r), ‖A.resolvent ↑r ⋯‖ ≤ r⁻¹) → ∃ S, S.IsContraction ∧ ↑S.generator.graph = ↑A.graph",
+    "value_snippet": "fun {H} [⋯] [⋯] [⋯] A hclosed hres hres_bound =>\n  let YA := fun n =>\n    PhysProof.yosidaApprox A (↑n + 1)\n      (Right.add_pos_of_nonneg_of_pos (Nat.cast_nonneg' n)\n        (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)\n          (Eq.refl (Nat.ble 1 1))))\n      (hres (↑n + 1)\n        (Right.add_pos_of_nonneg_of_pos (Nat.cast_nonneg' n)\n          (Mathlib.Meta.Positivity.pos_of_isNat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)\n            (Eq.refl ",
+    "tactics": [
+      "rfl",
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 2450
+    },
+    "source_end": {
+      "column": 47,
+      "line": 3315
+    }
   }
 ]
