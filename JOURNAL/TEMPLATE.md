@@ -59,7 +59,11 @@ Concrete next steps with specific proof strategies. For each target:
 4. Expected difficulty (easy/medium/hard) and estimated lines
 
 ## What worked / what didn't
-Approaches that succeeded vs failed — technical details future sessions need
+Approaches that succeeded vs failed — technical details future sessions need.
+Also fold in error patterns: what did the errors REVEAL about the mathematics?
+"Every type mismatch this session came from confusing Set and Submodule — Lean
+is telling us the category of subspaces isn't the same as subsets, even though
+physicists treat them interchangeably."
 
 ## Proof patterns discovered
 Reusable proof strategies extracted from this session. Name the pattern, state
@@ -69,28 +73,92 @@ Example: "The orthogonal complement trick: to show X is closed, rewrite as Y⊥ 
 orthogonal complements are always closed in Hilbert spaces. Key lemma:
 Submodule.isClosed_orthogonal."
 
-## Mathlib lemmas discovered
-Exact names and module paths of Mathlib lemmas that were hard to find. Future
-sessions should not have to re-discover these. Format:
-- `Dense.eq_of_inner_left` — Mathlib.Analysis.InnerProductSpace.Dual — inner product extensionality on dense sets
-- `Submodule.isClosed_orthogonal` — Mathlib.Analysis.InnerProductSpace.Orthogonal — orthogonal complements are closed
-
 ## Difficulty calibration
 Expected vs actual difficulty for each sorry touched. This feeds back into
 sorry-db ratings. Format:
 - `theorem_name`: rated TRIVIAL, actually MEDIUM — needed explicit basis construction
 - `other_theorem`: rated HARD, actually EASY — Mathlib had it as `exact?` one-liner
 
-## Error patterns
-Not a list of errors, but what the errors REVEALED about the mathematics.
-"Every type mismatch this session came from confusing Set and Submodule — Lean
-is telling us the category of subspaces isn't the same as subsets, even though
-physicists treat them interchangeably." Classify the pattern, not the instance.
+## Literature
+Citations for each theorem proved or attempted. For each:
+1. **Original source** — who proved it, when, which paper/book, theorem number
+2. **Our proof vs. standard** — how does the Lean proof differ from the textbook proof?
+   Different strategy? Different hypotheses? Simpler or harder?
+3. **What formalization revealed** — anything the type system forced that textbooks hide
 
-## Axiom health
-Output of `#print axioms` on any theorem proved this session. Note any
-new sorry dependencies introduced or removed. Flag anything beyond the
-expected set (propext, Quot.sound, Classical.choice, sorryAx).
+Use WebSearch to find relevant citations. Include DOIs or URLs when available.
+Format:
+
+**Hille-Yosida theorem** — Hille (1948, *Functional Analysis and Semi-Groups*) and
+Yosida (1948, *J. Math. Soc. Japan*), independently. Our formalization follows Engel
+& Nagel, *One-Parameter Semigroups* (2000), Thm II.3.8. Standard statement bundles
+all three conditions in prose; our Lean statement had to existentially bundle the
+resolvent bound with its membership proof — a dependent-type constraint invisible
+in English. Lumer-Phillips follows Lumer & Phillips, *Pacific J. Math.* 11(2):679-698, 1961.
+
+**SO(3) simplicity** — Standard proofs use Lie algebra (Brocker & tom Dieck,
+*Representations of Compact Lie Groups*, Prop. I.3.11). Our proof is purely
+group-theoretic via Chebyshev angle doubling — appears novel. Closest reference:
+[geometric proof](https://chiasme.wordpress.com/2014/03/27/so3-is-a-simple-group-a-geometric-proof/).
+
+## Formalization vs. textbook
+What does Lean force us to be more precise about than any textbook? This is where
+the project generates genuinely new mathematical insight.
+
+Types of findings:
+- **Dependent-type constraints** — conditions that must be bundled because one
+  is needed to even STATE another (e.g., resolvent membership before norm bound)
+- **Definitional gaps** — textbooks that say "let X be..." without specifying
+  which mathematical object X actually is (e.g., "the spectral measure" is
+  actually 4 separate objects)
+- **Hidden hypotheses** — conditions that textbooks assume silently but Lean
+  demands explicitly (e.g., continuity for limUnder, separability for ONB)
+- **False generalizations** — statements that are "well-known" but actually wrong
+  at the stated generality (e.g., MLRandom being vacuously false without c.e.)
+
+Example: "The MLRandom vacuity exposes a gap no textbook mentions: Martin-Lof's
+definition works because c.e. open sets can't contain arbitrary singletons. In
+Lean with classical logic, every set is 'decidable' via Classical.dec, so the
+c.e. requirement must be stated explicitly. Our MLTest had only a measure bound,
+making every sequence non-random via the singleton test {s}."
+
+## Formalization insights
+What was surprising, counterintuitive, or deeply revealing about this session?
+The best entries show why formalization isn't what people think — why a "trivial"
+fact takes 100 lines, why two things that sound the same are secretly different,
+why physics turns on getting one definition's types right. When applicable, note
+the computational/information-theoretic angle (Wheeler's "It from Bit").
+
+Examples from past sessions:
+- "Symmetric ≠ self-adjoint for unbounded operators. In finite dimensions they're
+  the same. In infinite dimensions, the domain of T* can be strictly larger than
+  the domain of T, even when T is symmetric. This is why quantum mechanics needs
+  von Neumann's deficiency theory — not all observables are what they seem."
+- "SU(2) simplicity follows from SO(3) simplicity via a purely topological
+  argument — no representation theory needed. The double cover with Z₂ kernel
+  means any proper normal subgroup is either finite (contradicts connected) or
+  has finite index (contradicts connected). Three lines of algebra + topology
+  replace pages of Lie theory."
+
+## How this connects to the mass gap
+One paragraph: how does today's work pull the thread toward the Yang-Mills
+millennium problem? Even tiny steps connect. Draw the line from today's proofs
+to the million dollars. Not "this is important" but HOW it connects — through
+which intermediary theorems, which mathematical structures, which physical
+phenomena. When applicable, note the "It from Bit" angle: what is the
+computational/information-theoretic kernel hiding inside the physics?
+
+## Predictions
+Concrete predictions for the next session's targets. Tracked across sessions
+for calibration — honest wrong predictions are more valuable than vague hedging.
+
+Format:
+- `target_name` (file): DIFFICULTY — predicted approach, predicted lines, key risk
+- `other_target`: DIFFICULTY — why I think this will/won't work
+
+Previous predictions (from session N-1) — how did they hold up?
+- `predicted_target`: predicted MEDIUM, actual HARD — missed the cast normalization issue
+- `other_target`: predicted EASY, actual EASY — Mathlib had it
 
 ## Open questions
 Things you noticed but couldn't resolve. Honest uncertainty is intelligence.
@@ -108,40 +176,3 @@ section for demonstrating intelligence — it shows you understood multiple path
 and exercised judgment. Example: "Considered Trotter product formula for Stone's
 theorem but rejected: requires uniform operator topology convergence which we
 can't get from spectral measures. Chose Bochner integral approach instead."
-
-## Hypothesis annotations
-Which Hypothesis annotations (if any) were relevant to this session's work.
-How they informed your approach — references, strategies, corrections from papers.
-
-## Files modified
-List of files changed with brief description
-
-## The strange thing we learned
-Something surprising or counterintuitive from this session, explained so a
-curious person could follow it. The best entries reveal why formalization isn't
-what people think it is — why a "trivial" fact takes 100 lines, why two things
-that sound the same are secretly different, why a field of physics turns on a
-single definition getting its types right.
-
-Examples from past sessions:
-- "Symmetric ≠ self-adjoint for unbounded operators. In finite dimensions they're
-  the same. In infinite dimensions, the domain of T* can be strictly larger than
-  the domain of T, even when T is symmetric. This is why quantum mechanics needs
-  von Neumann's deficiency theory — not all observables are what they seem."
-- "The Hodge star ★ applied twice gives (-1)^{k(n-k)} times identity — but only
-  on PURE k-forms. On mixed-grade forms it's meaningless. We had a theorem that
-  claimed it held for all forms. Lean caught us: the type signature literally
-  cannot express the statement without restricting to a fixed grade."
-
-## How this connects to the mass gap
-One paragraph: how does today's work pull the thread toward the Yang-Mills
-millennium problem? Even tiny steps connect. Draw the line from today's proofs
-to the million dollars. Not "this is important" but HOW it connects — through
-which intermediary theorems, which mathematical structures, which physical
-phenomena.
-
-## It from Bit
-Wheeler's question: does every physical quantity derive from yes-no questions?
-What is the "bit" (the discrete, computational, information-theoretic kernel)
-hiding inside today's "it" (the continuous physics we formalized)? Not every
-session will have one — but when it does, name it.

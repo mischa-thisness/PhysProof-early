@@ -327,9 +327,9 @@ REQUIRED = [
     'What worked',
     'Proof patterns discovered',
     'Difficulty calibration',
-    'Files modified',
-    'How this connects to the mass gap',
-    'What was strange',
+    'Literature',
+    'Formalization vs. textbook',
+    'Formalization insights',
 ]
 
 with open('$LATEST') as f:
@@ -350,9 +350,10 @@ for section in REQUIRED:
             'Session audit': ['Session audit (17 dimensions)', 'Session audit (14 dimensions)', 'Session audit (13 dimensions)', 'Integrity'],
             'What should happen next': ['Next session should', 'Next session'],
             'What worked': [\"What worked / what didn't\", \"What didn't work\"],
-            'How this connects to the mass gap': ['Mass gap'],
             'Sorry status changes': ['Sorry status'],
-            'What was strange': ['What was strange or interesting', 'The strange thing', 'What was interesting'],
+            'Literature': ['References', 'Citations'],
+            'Formalization vs. textbook': ['Formalization vs textbook', 'Formalization versus textbook', 'Lean vs textbook'],
+            'Formalization insights': ['What was strange', 'What was strange or interesting', 'The strange thing', 'What was interesting', 'It from Bit'],
         }
         matched = False
         for v in variants.get(section, []):

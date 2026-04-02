@@ -1251,7 +1251,7 @@ The ancillary purpose of PhysProof is to demonstrate **Continuous Learning** —
 
 ### Session Journal Requirements
 
-Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JOURNAL/TEMPLATE.md` (20 sections). The **required minimum** (always include these):
+Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JOURNAL/TEMPLATE.md` (17 sections: 12 required + 5 optional). The **required minimum** (always include these):
 
 1. **Goal** — what was targeted and why
 2. **What we proved** — per agent for parallel sessions, with strategy summaries
@@ -1259,14 +1259,14 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 4. **Session audit (17 dimensions)** — report ALL integrity check results: audit scan, vacuous, axiom trace, axiom contagion, dependency graph, signature drift, sorry docs, @[csimp] scan, #lint, import hygiene, full axiom audit, environment replay, proof metrics, noncomputable audit, structure field audit, tautology audit, instance sorry audit. Include counts and any CRITICAL/WARNING findings.
 5. **Sorry status changes** — with scanner count (open/done)
 6. **What should happen next** — prioritized, with specific strategies
-7. **What worked / what didn't** — approaches that succeeded vs failed
+7. **What worked / what didn't** — approaches that succeeded vs failed, including error patterns
 8. **Proof patterns discovered** — reusable strategies, name + when to apply + key lemma
 9. **Difficulty calibration** — expected vs actual for each sorry touched
-10. **Files modified** — with line counts
-11. **How this connects to the mass gap** — one paragraph linking today's work to YM
-12. **What was strange or interesting** — one paragraph of what was found to strange or interesting, something that exhbits intelligence 
+10. **Literature** — citations for each theorem proved/attempted: original source, our proof vs standard, what formalization revealed. Use WebSearch for citations.
+11. **Formalization vs. textbook** — what does Lean force us to be more precise about? Dependent-type constraints, hidden hypotheses, false generalizations, definitional gaps
+12. **Formalization insights** — what was surprising, counterintuitive, or deeply revealing. The computational/information angle when applicable (Wheeler's "It from Bit")
 
-**When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
+**When insights allow**, also include: How this connects to the mass gap, Predictions (tracked for calibration), Open questions, Cross-session threads, Decisions not taken. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
 <!-- Last updated: 2026-04-02T14:13:48-06:00 -->
