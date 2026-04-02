@@ -518,6 +518,27 @@ private lemma bosonGramSym_right_of_tprod_apply (h : Type u) [NormedAddCommGroup
   simp only [LinearMap.toAddMonoidHom_coe, bosonGramOnPiTensor_right,
              PiTensorProduct.lift.tprod, bosonGramMultilinear_right, MultilinearMap.coe_mk]
 
+/-- The Gram permanent is conjugation-symmetric:
+    `conj(gramPerm f g) = gramPerm g f`. This follows from conjugate symmetry of the
+    inner product: `conj(⟨f_i, g_{σ(i)}⟩) = ⟨g_{σ(i)}, f_i⟩` and reindexing σ ↦ σ⁻¹.
+
+    This is the key identity that enables the first-argument lift of the inner product
+    through the symmetric power quotient: since `conj(gramPerm f g) = gramPerm g f` is
+    MULTILINEAR in `f` (unlike `gramPerm f g` which is CONJUGATE-multilinear in `f`),
+    the conjugated version can be lifted through `PiTensorProduct.lift`. -/
+private lemma bosonGramPerm_conj (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] {n : ℕ} (f g : Fin n → h) :
+    starRingEnd ℂ (bosonGramPerm h f g) = bosonGramPerm h g f := by
+  simp only [bosonGramPerm, map_sum, map_prod]
+  simp_rw [inner_conj_symm]
+  -- LHS: ∑ σ, ∏ i, ⟨g (σ i), f i⟩
+  -- Reindex product: ∏ i, ⟨g (σ i), f i⟩ = ∏ j, ⟨g j, f (σ⁻¹ j)⟩
+  conv_lhs => arg 2; ext σ; rw [Fintype.prod_equiv σ (fun i => @inner ℂ h _ (g (σ i)) (f i))
+    (fun j => @inner ℂ h _ (g j) (f (σ⁻¹ j))) (fun i => by simp)]
+  -- LHS: ∑ σ, ∏ j, ⟨g j, f (σ⁻¹ j)⟩. RHS: ∑ σ, ∏ j, ⟨g j, f (σ j)⟩
+  -- Reindex sum: σ ↦ σ⁻¹ via inv_bijective (inversion is an involution on Perm)
+  exact Fintype.sum_bijective Inv.inv inv_bijective _ _ (fun σ => by simp)
+
 /-- The full inner product on `Sym[ℂ]^n h` for n ≥ 1, defined via the Gram permanent.
     On generators: `⟨⨂ₛ f, ⨂ₛ g⟩ = ∑_{σ ∈ Sₙ} ∏_i ⟨f_i, g_{σ(i)}⟩`.
 
@@ -541,19 +562,26 @@ private noncomputable def bosonSymInner (h : Type u) [NormedAddCommGroup h]
   sorry
   -- SORRY STATUS: Inner product on Sym[ℂ]^n h via Gram permanent
   -- DIFFICULTY: Hard
-  -- STRATEGY: For each fixed f : Fin n → h, the second-argument map is CONCRETE:
-  --   bosonGramSym_right_of_tprod f : Sym[ℂ]^n h →+ ℂ.
-  --   The first argument lift requires extending f ↦ bosonGramSym_right_of_tprod f
-  --   from pure tensors to the quotient. This is a conjugate-multilinear lift.
-  --   Possible approach: define a "conjugate PiTensorProduct" structure, or use
-  --   the trick conj(gramPerm f g) = gramPerm g f to work with the linear version.
+  -- STRATEGY: Use the conjugation trick (bosonGramPerm_conj, PROVED):
+  --   conj(gramPerm f g) = gramPerm g f. This converts the conjugate-multilinear
+  --   first argument into a multilinear one. Full construction:
+  --   1. For fixed y ∈ Sym, define Ψ_y(g) = conj(bosonGramSym_right_of_tprod g y),
+  --      which is MULTILINEAR in g (because conj(gramPerm g p) = gramPerm p g
+  --      = bosonGramMultilinear_right p applied to g, for y = tprod p).
+  --      The multilinearity extends to all y by PiTensorProduct induction.
+  --   2. Lift Ψ_y through PiTensorProduct via PiTensorProduct.lift.
+  --   3. Lift through Sym quotient via AddCon.lift (using bosonGramPerm_perm_left).
+  --   4. inner(x, y) = conj(lifted_Ψ_y(x)).
+  --   The remaining work is proving map_update_add/smul for step 1, which requires
+  --   PiTensorProduct.induction_on for each y representative.
   -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
   -- KEY HELPERS (all proved):
-  --   bosonGramPerm: the Gram permanent formula
+  --   bosonGramPerm_conj: conj(gramPerm f g) = gramPerm g f (THE key identity)
   --   bosonGramPerm_perm_left/right: permutation invariance
   --   bosonGramMultilinear_right: multilinearity in second argument
   --   bosonGramOnPiTensor_right: lift to PiTensorProduct (second argument)
   --   bosonGramSym_right_of_tprod: lift to SymmetricPower quotient (second argument)
+  --   bosonGramSym_right_of_tprod_apply: evaluation on generators
 
 /-- The inner product on the n-particle bosonic sector.
     For n = 0: concrete via `bosonZeroInner` (the standard ℂ inner product on `Sym[ℂ]^0 h ≅ ℂ`).
@@ -695,56 +723,20 @@ noncomputable instance BosonNParticleSpace.instNormedAddCommGroup
     This is positive-definite, conjugate-symmetric, and sesquilinear. -/
 noncomputable instance BosonNParticleSpace.instInnerProductSpace
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
-    InnerProductSpace ℂ (BosonNParticleSpace h n) := by
-  -- Construct InnerProductSpace using mk constructor so that it reuses the
-  -- NormedAddCommGroup from instNormedAddCommGroup (which preserves concrete algebraic ops).
-  -- The inner product and norm compatibility are sorry'd (Mathlib blocker).
-  letI _acg : AddCommGroup (BosonNParticleSpace h n) := AddCon.addCommGroup _
-  letI _mod : @Module ℂ (BosonNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
+    InnerProductSpace ℂ (BosonNParticleSpace h n) :=
+  -- Build InnerProductSpace from the SAME Core used for instNormedAddCommGroup.
+  -- InnerProductSpace.ofCore internally uses Core.toNormedAddCommGroup (which is
+  -- definitionally our instNormedAddCommGroup), so all fields are consistent.
+  -- For n = 0: all Core fields are sorry-free (bosonZeroCore).
+  -- For n ≥ 1: Core fields are sorry'd (bosonSectorCore uses bosonSymInner := sorry).
+  -- Either way, this eliminates the 6 sorrys in the old manual construction,
+  -- replacing them with the single sorry in bosonSectorCore.
+  let _acg : AddCommGroup (BosonNParticleSpace h n) :=
+    AddCon.addCommGroup (addConGen (SymmetricPower.Rel ℂ (Fin n) h))
+  let _mod : @Module ℂ (BosonNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
     @SymmetricPower.module ℂ (Fin n) _ h _ _
-  letI _nacg := BosonNParticleSpace.instNormedAddCommGroup h n
-  exact {
-    inner := sorry
-    -- SORRY STATUS: Inner product on symmetric tensor power (same as instNormedAddCommGroup)
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    norm_sq_eq_re_inner := sorry
-    -- SORRY STATUS: Norm-inner product compatibility for bosonic sector
-    -- DIFFICULTY: Hard (Mathlib blocker)
-    -- STRATEGY: ‖x‖² = Re⟨x, x⟩ follows from the construction: the norm is
-    --   defined FROM the inner product via InnerProductSpace.Core, so this is
-    --   definitional once the inner product is defined.
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    -- DEPENDENCIES: inner (sorry'd in instNormedAddCommGroup)
-    conj_inner_symm := sorry
-    -- SORRY STATUS: Conjugate symmetry for bosonic InnerProductSpace
-    -- DIFFICULTY: Hard (Mathlib blocker)
-    -- STRATEGY: Same as instNormedAddCommGroup.conj_inner_symm — the inner product
-    --   must be the SAME function. Currently sorry'd because the Core inner product
-    --   in instNormedAddCommGroup is also sorry'd.
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    -- DEPENDENCIES: inner (sorry'd in instNormedAddCommGroup)
-    add_left := sorry
-    -- SORRY STATUS: Left additivity for bosonic InnerProductSpace
-    -- DIFFICULTY: Hard (Mathlib blocker)
-    -- STRATEGY: Same inner product as instNormedAddCommGroup; additivity follows
-    --   from multilinearity of the permanent formula.
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    -- DEPENDENCIES: inner (sorry'd in instNormedAddCommGroup)
-    smul_left := sorry
-    -- SORRY STATUS: Scalar multiplication for bosonic InnerProductSpace
-    -- DIFFICULTY: Hard (Mathlib blocker)
-    -- STRATEGY: Same inner product as instNormedAddCommGroup; sesquilinearity
-    --   follows from the permanent formula.
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    -- DEPENDENCIES: inner (sorry'd in instNormedAddCommGroup)
-    norm_smul_le := sorry
-    -- SORRY STATUS: Norm-smul bound for bosonic InnerProductSpace
-    -- DIFFICULTY: Hard (Mathlib blocker)
-    -- STRATEGY: ‖c • x‖ ≤ ‖c‖ * ‖x‖ follows from the inner product definition:
-    --   ‖c • x‖² = |c|² ‖x‖² by sesquilinearity, hence ‖c • x‖ = |c| ‖x‖ ≤ ‖c‖ ‖x‖.
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    -- DEPENDENCIES: inner, norm_sq_eq_re_inner (sorry'd above)
-  }
+  @InnerProductSpace.ofCore ℂ (BosonNParticleSpace h n) _ _acg _mod
+    (bosonSectorCore h n).toCore
 
 /-- The n-particle bosonic space is complete (a Hilbert space).
 
@@ -784,6 +776,39 @@ def FermionNParticleSpace (h : Type u) [NormedAddCommGroup h] [InnerProductSpace
     (n : ℕ) : Type u :=
   ↥(⋀[ℂ]^n h)
 
+/-- The `InnerProductSpace.Core` for the n-particle fermionic sector `Λ^n h`.
+    The inner product is sorry'd (Mathlib blocker — no InnerProductSpace on exteriorPower).
+    On pure tensors: ⟨f₁∧...∧fₙ, g₁∧...∧gₙ⟩ = det(⟨fᵢ,gⱼ⟩) (Gram determinant). -/
+private noncomputable def fermionSectorCore (h : Type u) [NormedAddCommGroup h]
+    [InnerProductSpace ℂ h] (n : ℕ) :
+    let _acg : AddCommGroup (FermionNParticleSpace h n) :=
+      show AddCommGroup ↥(⋀[ℂ]^n h) from inferInstance
+    let _mod : @Module ℂ (FermionNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
+      show @Module ℂ ↥(⋀[ℂ]^n h) Complex.instSemiring _acg.toAddCommMonoid from Submodule.module _
+    @InnerProductSpace.Core ℂ (FermionNParticleSpace h n) _ _acg _mod :=
+  let _acg : AddCommGroup (FermionNParticleSpace h n) :=
+    show AddCommGroup ↥(⋀[ℂ]^n h) from inferInstance
+  let _mod : @Module ℂ (FermionNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
+    show @Module ℂ ↥(⋀[ℂ]^n h) Complex.instSemiring _acg.toAddCommMonoid from Submodule.module _
+  {
+  inner := sorry
+  -- SORRY STATUS: Inner product on exterior power via Gram determinant
+  -- DIFFICULTY: hard (Mathlib blocker — no InnerProductSpace on exteriorPower)
+  -- STRATEGY: On pure tensors ⟨f₁∧...∧fₙ, g₁∧...∧gₙ⟩ = det(⟨fᵢ,gⱼ⟩)
+  --   (Matrix.det in Mathlib). Analogous to bosonGramPerm but with determinant not permanent.
+  -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+  conj_inner_symm := sorry
+  -- SORRY STATUS: Conjugate symmetry via det(conj(G)) = det(Gᵀ) = det(G)
+  re_inner_nonneg := sorry
+  -- SORRY STATUS: Non-negativity: Gram matrix is PSD, det ≥ 0
+  definite := sorry
+  -- SORRY STATUS: det(Gram) = 0 implies linear dependence, hence wedge = 0
+  add_left := sorry
+  -- SORRY STATUS: Multilinearity of determinant extends from pure wedge products
+  smul_left := sorry
+  -- SORRY STATUS: Sesquilinearity of determinant formula
+  }
+
 /-- Norm on the n-particle fermionic space, induced from h. -/
 noncomputable instance FermionNParticleSpace.instNormedAddCommGroup
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
@@ -796,102 +821,21 @@ noncomputable instance FermionNParticleSpace.instNormedAddCommGroup
     show AddCommGroup ↥(⋀[ℂ]^n h) from inferInstance
   let _mod : @Module ℂ (FermionNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
     show @Module ℂ ↥(⋀[ℂ]^n h) Complex.instSemiring _acg.toAddCommMonoid from Submodule.module _
-  @InnerProductSpace.Core.toNormedAddCommGroup ℂ (FermionNParticleSpace h n) _ _acg _mod {
-    inner := sorry
-    -- SORRY STATUS: Inner product on exterior power
-    -- DIFFICULTY: hard (Mathlib blocker — no InnerProductSpace on exteriorPower)
-    -- STRATEGY: On pure tensors ⟨f₁∧...∧fₙ, g₁∧...∧gₙ⟩ = det(⟨fᵢ,gⱼ⟩)
-    --   (Matrix.det in Mathlib). Use InnerProductSpace.Core approach.
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    conj_inner_symm := sorry
-    -- SORRY STATUS: Conjugate symmetry of exterior power inner product
-    -- DIFFICULTY: Hard (Mathlib blocker — no InnerProductSpace on exteriorPower)
-    -- STRATEGY: Follows from conjugate symmetry of h's inner product applied to
-    --   the determinant formula: conj(det(⟨f_i, g_j⟩)) = det(conj(⟨f_i, g_j⟩))
-    --   = det(⟨g_j, f_i⟩) = det(⟨g_i, f_j⟩)^T = det(⟨g_i, f_j⟩) by transpose.
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    -- DEPENDENCIES: inner (sorry'd above in this Core block)
-    re_inner_nonneg := sorry
-    -- SORRY STATUS: Non-negativity of exterior power inner product
-    -- DIFFICULTY: Hard (Mathlib blocker)
-    -- STRATEGY: ⟨x, x⟩ = det(⟨f_i, f_j⟩) for pure antisymmetric tensors.
-    --   The Gram matrix (⟨f_i, f_j⟩) is positive semidefinite, and det of a
-    --   positive semidefinite matrix is ≥ 0.
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    -- DEPENDENCIES: inner (sorry'd above)
-    definite := sorry
-    -- SORRY STATUS: Definiteness of exterior power inner product
-    -- DIFFICULTY: Hard (Mathlib blocker)
-    -- STRATEGY: If ⟨x, x⟩ = 0 then x = 0. For pure tensors, det(Gram) = 0
-    --   implies the vectors are linearly dependent, hence the wedge product is 0.
-    --   Extend to linear combinations by positive definiteness.
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    -- DEPENDENCIES: inner, re_inner_nonneg (sorry'd above)
-    add_left := sorry
-    -- SORRY STATUS: Additivity of exterior power inner product
-    -- DIFFICULTY: Hard (Mathlib blocker)
-    -- STRATEGY: ⟨x + y, z⟩ = ⟨x, z⟩ + ⟨y, z⟩ by multilinearity of the determinant
-    --   formula, extended from pure wedge products to all of ⋀^n h.
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    -- DEPENDENCIES: inner (sorry'd above)
-    smul_left := sorry
-    -- SORRY STATUS: Scalar multiplication for exterior power inner product
-    -- DIFFICULTY: Hard (Mathlib blocker)
-    -- STRATEGY: ⟨c • x, y⟩ = starRingEnd c * ⟨x, y⟩ by sesquilinearity of the
-    --   determinant formula on pure wedge products.
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    -- DEPENDENCIES: inner (sorry'd above)
-  }
+  @InnerProductSpace.Core.toNormedAddCommGroup ℂ (FermionNParticleSpace h n) _ _acg _mod
+    (fermionSectorCore h n)
 
-/-- Inner product on the n-particle fermionic space. -/
+/-- Inner product on the n-particle fermionic space.
+    Built from the SAME Core as instNormedAddCommGroup using InnerProductSpace.ofCore.
+    This eliminates 6 redundant sorrys: all fields come from the single fermionSectorCore. -/
 noncomputable instance FermionNParticleSpace.instInnerProductSpace
     (h : Type u) [NormedAddCommGroup h] [InnerProductSpace ℂ h] (n : ℕ) :
-    InnerProductSpace ℂ (FermionNParticleSpace h n) := by
-  -- Construct InnerProductSpace reusing the NormedAddCommGroup from instNormedAddCommGroup.
-  letI _acg : AddCommGroup (FermionNParticleSpace h n) :=
+    InnerProductSpace ℂ (FermionNParticleSpace h n) :=
+  let _acg : AddCommGroup (FermionNParticleSpace h n) :=
     show AddCommGroup ↥(⋀[ℂ]^n h) from inferInstance
-  letI _mod : @Module ℂ (FermionNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
+  let _mod : @Module ℂ (FermionNParticleSpace h n) Complex.instSemiring _acg.toAddCommMonoid :=
     show @Module ℂ ↥(⋀[ℂ]^n h) Complex.instSemiring _acg.toAddCommMonoid from Submodule.module _
-  letI _nacg := FermionNParticleSpace.instNormedAddCommGroup h n
-  exact {
-    inner := sorry
-    -- SORRY STATUS: Inner product on exterior power (same as instNormedAddCommGroup)
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    norm_sq_eq_re_inner := sorry
-    -- SORRY STATUS: Norm-inner product compatibility for fermionic sector
-    -- DIFFICULTY: Hard (Mathlib blocker)
-    -- STRATEGY: ‖x‖² = Re⟨x, x⟩ is definitional once the inner product is
-    --   available, since the norm is built FROM the inner product via Core.
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    -- DEPENDENCIES: inner (sorry'd in FermionNParticleSpace.instNormedAddCommGroup)
-    conj_inner_symm := sorry
-    -- SORRY STATUS: Conjugate symmetry for fermionic InnerProductSpace
-    -- DIFFICULTY: Hard (Mathlib blocker)
-    -- STRATEGY: Same inner product as instNormedAddCommGroup; conjugate symmetry
-    --   follows from the determinant formula (see instNormedAddCommGroup docs).
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    -- DEPENDENCIES: inner (sorry'd in instNormedAddCommGroup)
-    add_left := sorry
-    -- SORRY STATUS: Left additivity for fermionic InnerProductSpace
-    -- DIFFICULTY: Hard (Mathlib blocker)
-    -- STRATEGY: Same inner product as instNormedAddCommGroup; multilinearity
-    --   of the determinant formula.
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    -- DEPENDENCIES: inner (sorry'd in instNormedAddCommGroup)
-    smul_left := sorry
-    -- SORRY STATUS: Scalar multiplication for fermionic InnerProductSpace
-    -- DIFFICULTY: Hard (Mathlib blocker)
-    -- STRATEGY: Same inner product as instNormedAddCommGroup; sesquilinearity
-    --   of the determinant formula.
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    -- DEPENDENCIES: inner (sorry'd in instNormedAddCommGroup)
-    norm_smul_le := sorry
-    -- SORRY STATUS: Norm-smul bound for fermionic InnerProductSpace
-    -- DIFFICULTY: Hard (Mathlib blocker)
-    -- STRATEGY: ‖c • x‖ ≤ ‖c‖ * ‖x‖ by sesquilinearity: ‖c • x‖² = |c|² ‖x‖².
-    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
-    -- DEPENDENCIES: inner, norm_sq_eq_re_inner (sorry'd above)
-  }
+  @InnerProductSpace.ofCore ℂ (FermionNParticleSpace h n) _ _acg _mod
+    (fermionSectorCore h n).toCore
 
 /-- The n-particle fermionic space is complete. -/
 noncomputable instance FermionNParticleSpace.instCompleteSpace
