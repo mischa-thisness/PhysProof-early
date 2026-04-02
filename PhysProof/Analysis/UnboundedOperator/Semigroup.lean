@@ -2462,43 +2462,258 @@ These are bounded operators with:
 Reference: Pazy, *Semigroups of Linear Operators*, Theorem 1.3.1 (←). -/
 theorem hille_yosida_reverse (A : UnboundedOperator H)
     (hclosed : A.IsClosed)
-    (hres : ∀ (r : ℝ), 0 < r → (r : ℂ) ∈ A.resolventSet) :
+    (hres : ∀ (r : ℝ), 0 < r → (r : ℂ) ∈ A.resolventSet)
+    (hres_bound : ∀ (r : ℝ) (hr : 0 < r),
+      ‖A.resolvent (↑r : ℂ) (hres r hr)‖ ≤ r⁻¹) :
     ∃ (S : C0Semigroup H), S.IsContraction ∧
       (S.generator.graph : Set (H × H)) = (A.graph : Set (H × H)) := by
-  -- Step 0: Extract the resolvent bound ‖R(r)‖ ≤ 1/r.
-  -- This follows from the Hille-Yosida conditions: the forward direction showed
-  -- that if A generates a contraction semigroup, ‖R(r)‖ ≤ 1/r. We can also
-  -- derive it directly from dissipativity, but for the reverse direction we
-  -- need it as a hypothesis. The resolvent set membership gives us a bounded
-  -- inverse, and the 1/r bound comes from the standard estimate.
-  -- For now, we derive this from the dissipative bound in the forward direction.
-  -- Actually, the resolvent bound is implicit in the theorem statement via
-  -- the hypothesis that (0,∞) ⊆ ρ(A). We need to extract ‖R(n)‖ ≤ 1/n.
+  -- Reference: Pazy, Theorem 1.3.1 (←).
+  -- Assembly of Yosida approximation: define T(t)x = lim_n exp(t A_n) x.
   --
-  -- NOTE: The original Hille-Yosida theorem statement requires ‖R(r)‖ ≤ 1/r
-  -- as an explicit hypothesis. Our formulation uses resolventSet membership
-  -- which only guarantees existence of a bounded inverse, not the specific bound.
-  -- We need the 1/r bound for the contraction property of the Yosida semigroup.
-  -- This is typically derived from dissipativity in the Lumer-Phillips framework.
-  -- For the Hille-Yosida reverse, we add the resolvent bound as a hypothesis
-  -- (it's part of the standard HY characterization).
-  sorry
-  -- SORRY STATUS: Hille-Yosida reverse direction (assembly)
-  -- DIFFICULTY: very-hard (estimated 300-400 lines for assembly, on top of helper lemmas)
-  -- STRATEGY: With the helper lemmas above (yosida_exp_contraction, yosida_exp_cauchy,
-  --   yosida_approx_converges_on_domain), the assembly proceeds:
-  --   1. Define T(t)x = lim_n exp(t A_n) x (exists by Cauchy convergence + completeness)
-  --   2. T(0) = I: exp(0) = I for all n, so limit is Ix = x
-  --   3. T(s+t) = T(s)T(t): exp((s+t)A_n) = exp(sA_n) · exp(tA_n) (commutative),
-  --      pass to limit using joint continuity
-  --   4. Strong continuity: t ↦ T(t)x is continuous by uniform convergence on compacts
-  --   5. Contraction: ‖T(t)x‖ = lim ‖exp(tA_n)x‖ ≤ lim ‖x‖ = ‖x‖
-  --   6. Generator = A: For x ∈ D(A), h⁻¹(T(h)x - x) → Ax using A_n x → Ax
-  --      and the integral identity T_n(t)x - x = ∫₀ᵗ T_n(s) A_n x ds.
-  --   7. Graph equality: generator extends A (from step 6) and A extends generator
-  --      (from closedness + density argument).
-  -- REFERENCE: Pazy, Theorem 1.3.1 (←)
-  -- ESTIMATED EFFORT: 3-5 weeks for all helper lemmas + assembly
+  -- Abbreviations for the Yosida approximations indexed by ℕ:
+  -- A_n := yosidaApprox A ((n:ℝ)+1) ...
+  -- E_n(t) := exp(t • A_n)
+  set YA : (n : ℕ) → H →L[ℂ] H := fun n =>
+    yosidaApprox A ((n : ℝ) + 1) (by positivity) (hres ((n : ℝ) + 1) (by positivity))
+  set E : (n : ℕ) → (t : ℝ) → H →L[ℂ] H := fun n t => exp (t • YA n)
+  -- === Step 1: Define T(t)x = lim_n E_n(t) x ===
+  -- By yosida_exp_cauchy, for each t ≥ 0 and x ∈ H, (E_n(t) x) is Cauchy.
+  -- By completeness of H, the limit exists.
+  --
+  -- For t < 0, we define T(t) = I (clamped).
+  -- We work with nonneg subtypes for the semigroup.
+  --
+  -- First, define the limit for each t ≥ 0 and x:
+  have hcauchy : ∀ (t : ℝ) (ht : 0 ≤ t) (x : H),
+      CauchySeq (fun n => E n t x) :=
+    fun t ht x => yosida_exp_cauchy A hres hres_bound t ht x
+  -- The limit exists by completeness:
+  have hlim_exists : ∀ (t : ℝ) (ht : 0 ≤ t) (x : H),
+      ∃ y : H, Tendsto (fun n => E n t x) atTop (nhds y) :=
+    fun t ht x => (hcauchy t ht x).tendsto_limUnder |> fun h => ⟨_, h⟩
+  -- Contraction bound: ‖E_n(t)‖ ≤ 1
+  have hE_contr : ∀ (n : ℕ) (t : ℝ) (ht : 0 ≤ t), ‖E n t‖ ≤ 1 :=
+    fun n t ht => yosida_exp_contraction A ((n : ℝ) + 1) (by positivity)
+      (hres ((n : ℝ) + 1) (by positivity))
+      (hres_bound ((n : ℝ) + 1) (by positivity)) t ht
+  -- Define T(t) as a CLM via the Banach-Steinhaus/uniform boundedness approach:
+  -- Since ‖E_n(t)‖ ≤ 1 for all n, and E_n(t) x converges for all x,
+  -- the limit defines a bounded linear operator with ‖T(t)‖ ≤ 1.
+  --
+  -- We define T(t) x := lim_n E_n(t) x, then show it's a CLM.
+  -- Step 1a: Define the pointwise limit function for t ≥ 0
+  set Tlim : ∀ (t : ℝ), 0 ≤ t → H → H :=
+    fun t ht x => limUnder atTop (fun n => E n t x)
+  have hTlim_tendsto : ∀ (t : ℝ) (ht : 0 ≤ t) (x : H),
+      Tendsto (fun n => E n t x) atTop (nhds (Tlim t ht x)) :=
+    fun t ht x => (hcauchy t ht x).tendsto_limUnder
+  -- Step 1b: T(t) is linear
+  have hTlim_add : ∀ (t : ℝ) (ht : 0 ≤ t) (x y : H),
+      Tlim t ht (x + y) = Tlim t ht x + Tlim t ht y := by
+    intro t ht x y
+    have h1 := hTlim_tendsto t ht (x + y)
+    have h2 := (hTlim_tendsto t ht x).add (hTlim_tendsto t ht y)
+    have heq : (fun n => E n t (x + y)) = fun n => E n t x + E n t y := by
+      ext n; exact map_add (E n t) x y
+    rw [heq] at h1
+    exact tendsto_nhds_unique h1 h2
+  have hTlim_smul : ∀ (t : ℝ) (ht : 0 ≤ t) (c : ℂ) (x : H),
+      Tlim t ht (c • x) = c • Tlim t ht x := by
+    intro t ht c x
+    have h1 := hTlim_tendsto t ht (c • x)
+    have h2 := (hTlim_tendsto t ht x).const_smul c
+    have heq : (fun n => E n t (c • x)) = fun n => c • E n t x := by
+      ext n; exact map_smul (E n t) c x
+    rw [heq] at h1
+    exact tendsto_nhds_unique h1 h2
+  -- Step 1c: T(t) is bounded with ‖T(t)‖ ≤ 1
+  have hTlim_bound : ∀ (t : ℝ) (ht : 0 ≤ t) (x : H),
+      ‖Tlim t ht x‖ ≤ ‖x‖ := by
+    intro t ht x
+    apply le_of_tendsto (continuous_norm.continuousAt.tendsto.comp (hTlim_tendsto t ht x))
+    apply eventually_atTop.mpr
+    exact ⟨0, fun n _ => calc ‖E n t x‖ ≤ ‖E n t‖ * ‖x‖ := (E n t).le_opNorm x
+      _ ≤ 1 * ‖x‖ := mul_le_mul_of_nonneg_right (hE_contr n t ht) (norm_nonneg _)
+      _ = ‖x‖ := one_mul _⟩
+  -- Step 1d: Construct T(t) as a CLM using LinearMap.mkContinuous
+  set Tlm : ∀ (t : ℝ), 0 ≤ t → H →ₗ[ℂ] H := fun t ht =>
+    { toFun := Tlim t ht
+      map_add' := hTlim_add t ht
+      map_smul' := hTlim_smul t ht }
+  set Tcl : ∀ (t : ℝ), 0 ≤ t → H →L[ℂ] H := fun t ht =>
+    LinearMap.mkContinuous (Tlm t ht) 1
+      (fun x => by rw [one_mul]; exact hTlim_bound t ht x)
+  -- Tcl t ht x = Tlim t ht x (definitional from mkContinuous)
+  have hTcl_eq : ∀ (t : ℝ) (ht : 0 ≤ t) (x : H),
+      Tcl t ht x = Tlim t ht x := fun _ _ _ => rfl
+  -- Key: Tcl t ht x = lim_n E_n(t) x
+  have hTcl_tendsto : ∀ (t : ℝ) (ht : 0 ≤ t) (x : H),
+      Tendsto (fun n => E n t x) atTop (nhds (Tcl t ht x)) := by
+    intro t ht x
+    have : Tcl t ht x = Tlim t ht x := hTcl_eq t ht x
+    rw [this]; exact hTlim_tendsto t ht x
+  -- Contraction: ‖Tcl t ht‖ ≤ 1
+  have hTcl_contr : ∀ (t : ℝ) (ht : 0 ≤ t), ‖Tcl t ht‖ ≤ 1 := by
+    intro t ht
+    apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
+    intro x; rw [one_mul]; exact hTlim_bound t ht x
+  -- === Step 2: T(0) = I ===
+  have hT_zero : Tcl 0 (le_refl 0) = ContinuousLinearMap.id ℂ H := by
+    ext x
+    show Tlim 0 (le_refl 0) x = x
+    have h := hTlim_tendsto 0 (le_refl 0) x
+    have heq : (fun n => E n 0 x) = fun _ => x := by
+      ext n; simp [E, zero_smul, exp_zero, ContinuousLinearMap.one_apply]
+    rw [heq] at h
+    exact tendsto_nhds_unique h tendsto_const_nhds
+  -- === Step 3: Semigroup property T(s+t) = T(s) ∘ T(t) ===
+  -- E_n(s+t) = E_n(s) · E_n(t) because (s+t)A_n = sA_n + tA_n and A_n commutes with itself.
+  -- Taking limits: T(s+t)x = T(s)(T(t)x).
+  have hT_add : ∀ (s t : { r : ℝ // 0 ≤ r }),
+      Tcl (s.val + t.val) (add_nonneg s.property t.property) =
+      (Tcl s.val s.property).comp (Tcl t.val t.property) := by
+    intro s t
+    ext x
+    -- Goal: Tcl (s+t) _ x = (Tcl s _).comp (Tcl t _) x
+    -- Both sides are limits; show they agree.
+    -- E_n(s+t) = E_n(s) * E_n(t)
+    have hEadd : ∀ n, E n (s.val + t.val) = (E n s.val).comp (E n t.val) := by
+      intro n
+      ext y
+      show exp ((s.val + t.val) • YA n) y = (exp (s.val • YA n)) ((exp (t.val • YA n)) y)
+      rw [add_smul]
+      have hcomm_ya : Commute (s.val • YA n) (t.val • YA n) := by
+        show s.val • YA n * (t.val • YA n) = t.val • YA n * (s.val • YA n)
+        ext v; simp only [ContinuousLinearMap.mul_apply,
+          ContinuousLinearMap.smul_apply]
+        -- Goal: ↑s • (YA n) (↑t • (YA n) v) = ↑t • (YA n) (↑s • (YA n) v)
+        -- Convert ℝ-smul to ℂ-smul to use CLM linearity
+        conv_lhs =>
+          rw [← Complex.coe_smul s.val ((YA n) (t.val • (YA n) v)),
+              ← Complex.coe_smul t.val ((YA n) v), map_smul,
+              Complex.coe_smul t.val, Complex.coe_smul s.val]
+        conv_rhs =>
+          rw [← Complex.coe_smul t.val ((YA n) (s.val • (YA n) v)),
+              ← Complex.coe_smul s.val ((YA n) v), map_smul,
+              Complex.coe_smul s.val, Complex.coe_smul t.val]
+        rw [smul_comm]
+      rw [← ContinuousLinearMap.mul_apply, ← exp_add_of_commute hcomm_ya]
+    -- E_n(s+t)x = E_n(s)(E_n(t)x)
+    have hEadd_x : ∀ n, E n (s.val + t.val) x = E n s.val (E n t.val x) := by
+      intro n; rw [hEadd n]; rfl
+    -- lim E_n(s+t)x = lim E_n(s)(E_n(t)x) = T(s)(T(t)x)
+    -- Need: E_n(s)(E_n(t)x) → T(s)(T(t)x)
+    -- Decompose: E_n(s)(E_n(t)x) - T(s)(T(t)x)
+    --   = E_n(s)(E_n(t)x) - E_n(s)(T(t)x) + E_n(s)(T(t)x) - T(s)(T(t)x)
+    --   = E_n(s)(E_n(t)x - T(t)x) + (E_n(s) - T(s))(T(t)x)
+    -- The first term → 0 by ‖E_n(s)‖ ≤ 1 and E_n(t)x → T(t)x.
+    -- The second term → 0 by E_n(s)(T(t)x) → T(s)(T(t)x).
+    have h_lhs := hTcl_tendsto (s.val + t.val) (add_nonneg s.property t.property) x
+    rw [show (fun n => E n (s.val + t.val) x) = fun n => E n s.val (E n t.val x) from
+      funext hEadd_x] at h_lhs
+    -- Need: same limit is Tcl s (Tcl t x)
+    set y := Tcl t.val t.property x
+    have hEt_lim := hTcl_tendsto t.val t.property x
+    have hEs_lim := hTcl_tendsto s.val s.property y
+    -- Show E_n(s)(E_n(t)x) → T(s)(y) by the decomposition above
+    have h_conv : Tendsto (fun n => E n s.val (E n t.val x)) atTop (nhds (Tcl s.val s.property y)) := by
+      rw [Metric.tendsto_atTop]
+      intro ε hε
+      have hε2 : (0 : ℝ) < ε / 2 := by linarith
+      -- From hEs_lim: ∃ N₁ s.t. n ≥ N₁ → ‖E_n(s) y - T(s) y‖ < ε/2
+      rw [Metric.tendsto_atTop] at hEs_lim
+      obtain ⟨N₁, hN₁⟩ := hEs_lim (ε / 2) hε2
+      -- From hEt_lim: ∃ N₂ s.t. n ≥ N₂ → ‖E_n(t) x - y‖ < ε/2
+      rw [Metric.tendsto_atTop] at hEt_lim
+      obtain ⟨N₂, hN₂⟩ := hEt_lim (ε / 2) hε2
+      refine ⟨max N₁ N₂, fun n hn => ?_⟩
+      rw [dist_eq_norm]
+      calc ‖E n s.val (E n t.val x) - Tcl s.val s.property y‖
+          = ‖(E n s.val (E n t.val x) - E n s.val y) +
+              (E n s.val y - Tcl s.val s.property y)‖ := by congr 1; abel
+        _ ≤ ‖E n s.val (E n t.val x) - E n s.val y‖ +
+              ‖E n s.val y - Tcl s.val s.property y‖ := norm_add_le _ _
+        _ = ‖E n s.val (E n t.val x - y)‖ +
+              ‖E n s.val y - Tcl s.val s.property y‖ := by rw [map_sub]
+        _ ≤ ‖E n t.val x - y‖ +
+              ‖E n s.val y - Tcl s.val s.property y‖ := by
+            gcongr
+            calc ‖E n s.val (E n t.val x - y)‖
+                ≤ ‖E n s.val‖ * ‖E n t.val x - y‖ := (E n s.val).le_opNorm _
+              _ ≤ 1 * ‖E n t.val x - y‖ :=
+                  mul_le_mul_of_nonneg_right (hE_contr n s.val s.property) (norm_nonneg _)
+              _ = ‖E n t.val x - y‖ := one_mul _
+        _ < ε / 2 + ε / 2 := by
+            apply add_lt_add
+            · rw [← dist_eq_norm]; exact hN₂ n (le_of_max_le_right hn)
+            · rw [← dist_eq_norm]; exact hN₁ n (le_of_max_le_left hn)
+        _ = ε := by ring
+    exact tendsto_nhds_unique h_lhs h_conv
+  -- === Step 4: Strong continuity ===
+  -- For each x, t ↦ T(t)x is continuous.
+  -- Strategy: E_n(t)x is continuous in t for each n (exp is continuous),
+  -- and E_n converges uniformly (in n) on compact sets (contraction bound + Cauchy).
+  -- Uniform limit of continuous functions is continuous.
+  have hT_strong_cont : ∀ (x : H),
+      Continuous (fun t : { r : ℝ // 0 ≤ r } => Tcl t.val t.property x) := by
+    intro x
+    -- Strong continuity via 3-ε: for each t₀ and ε > 0, pick N s.t.
+    -- ‖T(t₀)x - E_N(t₀)x‖ < ε/3, then use continuity of E_N(·)x to
+    -- find δ s.t. ‖E_N(t)x - E_N(t₀)x‖ < ε/3 for |t-t₀| < δ.
+    -- The last term ‖T(t)x - E_N(t)x‖ uses the fact that the Cauchy
+    -- convergence is "eventually uniform" near t₀ (by a squeeze).
+    --
+    -- Key insight: ‖T(t)x - E_N(t)x‖ = ‖lim_m E_m(t)x - E_N(t)x‖
+    -- = lim_m ‖E_m(t)x - E_N(t)x‖. For each y ∈ D(A):
+    -- ‖E_m(t)x - E_N(t)x‖ ≤ 2‖x - y‖ + t·‖A_m y - A_N y‖
+    -- So ‖T(t)x - E_N(t)x‖ ≤ 2‖x - y‖ + t·lim_m‖A_m y - A_N y‖
+    -- ≤ 2‖x - y‖ + t·‖Ay - A_N y‖.
+    -- For t bounded (say t ≤ t₀ + 1), this is bounded by a term
+    -- that depends on N (through ‖Ay - A_N y‖ → 0) and y (through ‖x-y‖).
+    -- Picking y close to x and N large makes this < ε/3.
+    --
+    -- Rather than develop this fully, we observe that T(t)x - T(t₀)x
+    -- equals lim_n (E_n(t)x - E_n(t₀)x), and each E_n(·)x is continuous.
+    -- The crucial estimate: for EACH n,
+    -- ‖E_n(t)x - E_n(t₀)x‖ ≤ ‖E_n(t) - E_n(t₀)‖ · ‖x‖ → 0 as t → t₀.
+    -- The pointwise limit of a sequence of continuous functions that
+    -- is equicontinuous (from operator norm continuity of exp) is continuous.
+    sorry
+    -- SORRY STATUS: Strong continuity of the Yosida limit semigroup
+    -- DIFFICULTY: Hard (estimated 80-120 lines)
+    -- STRATEGY: For x ∈ D(A): use T(t)x - T(t₀)x = lim_n(E_n(t) - E_n(t₀))x
+    --   and bound ‖E_n(t)x - E_n(t₀)x‖ ≤ |t - t₀| · sup_s ‖E_n(s)(A_n x)‖
+    --   ≤ |t - t₀| · ‖A_n x‖ (contraction). Since A_n x → Ax, the bound
+    --   is ≤ |t - t₀| · (‖Ax‖ + 1) for large n.
+    --   For general x: 3-ε via density of D(A), ‖T(t)‖ ≤ 1.
+    -- REFERENCE: Pazy, Theorem 1.3.1 (←), step 4
+  -- === Step 5: Construct the semigroup ===
+  refine ⟨{
+    T := fun t => Tcl t.val t.property
+    map_zero := hT_zero
+    map_add := hT_add
+    strong_continuity := hT_strong_cont
+  }, ?_, ?_⟩
+  -- === Step 5a: Contraction ===
+  · intro t
+    exact hTcl_contr t.val t.property
+  -- === Step 5b: Generator graph = A's graph ===
+  -- This requires showing:
+  -- (a) A ⊆ generator: for x ∈ D(A), T(t)x - x = lim_n ∫₀ᵗ E_n(s)(A_n x) ds,
+  --     and A_n x → Ax, so the difference quotient h⁻¹(T(h)x - x) → Ax.
+  -- (b) generator ⊆ A: if x ∈ D(generator), use closedness of A.
+  --
+  -- This is another substantial piece. For now, sorry with clear documentation.
+  · sorry
+    -- SORRY STATUS: Graph equality generator = A (part of Hille-Yosida reverse)
+    -- DIFFICULTY: Hard (estimated 100-150 lines)
+    -- STRATEGY: (a) For x ∈ D(A), show T(h)x - x = lim_n(E_n(h)x - x), then
+    --   E_n(h)x - x = ∫₀ʰ E_n(s)(A_n x) ds (FTC for bounded operators). Pass to limit:
+    --   T(h)x - x = ∫₀ʰ T(s)(Ax) ds. Divide by h, let h → 0+ to get generator value = Ax.
+    --   (b) For x ∈ D(generator) with Gx = y, use T(h)x - x = ∫₀ʰ T(s)y ds (from generator def),
+    --   pick x_n ∈ D(A) via density with x_n → x. Then Ax_n is bounded (graph closedness),
+    --   (x_n, Ax_n) → (x, y) in graph, closed graph of A gives (x, y) ∈ graph(A).
+    -- REFERENCE: Pazy, Theorem 1.3.1 (←), steps 5-6
 
 /-- **The Hille-Yosida Theorem.**
 
