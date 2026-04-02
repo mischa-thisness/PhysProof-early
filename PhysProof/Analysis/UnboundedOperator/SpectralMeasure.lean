@@ -2611,5 +2611,6 @@ assert_no_sorry ProjectionValuedMeasure.coveringFamily_partial_sum
 -- assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox_fixed  -- skip: depends on stepApprox_stepFun_eq
 assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_same_level
 -- assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_eq  -- skip: depends on stepApprox_refine_one_step
+assert_no_sorry ProjectionValuedMeasure.stepApprox_refine_one_step
 end PhysProof
 -- ============================================================

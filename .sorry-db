@@ -1,31 +1,31 @@
 {
-  "generated": "2026-04-02T10:07:40.171627",
+  "generated": "2026-04-02T11:03:21.113754",
   "stats": {
-    "total": 149,
-    "total_sorry_tokens": 217,
-    "done": 446,
+    "total": 144,
+    "total_sorry_tokens": 213,
+    "done": 438,
     "vacuous": 0,
-    "ready": 149,
+    "ready": 144,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
     "phases": {
       "0": {
         "open": 6,
-        "done": 29,
+        "done": 21,
         "open_tokens": 7,
-        "done_tokens": 29
+        "done_tokens": 21
       },
       "1": {
-        "open": 39,
-        "done": 101,
-        "open_tokens": 51,
-        "done_tokens": 101
+        "open": 36,
+        "done": 104,
+        "open_tokens": 48,
+        "done_tokens": 104
       },
       "2": {
-        "open": 13,
+        "open": 14,
         "done": 123,
-        "open_tokens": 15,
+        "open_tokens": 16,
         "done_tokens": 123
       },
       "3": {
@@ -65,10 +65,10 @@
         "done_tokens": 14
       },
       "9": {
-        "open": 12,
-        "done": 24,
-        "open_tokens": 12,
-        "done_tokens": 24
+        "open": 10,
+        "done": 26,
+        "open_tokens": 10,
+        "done_tokens": 26
       }
     }
   },
@@ -655,14 +655,53 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2753,
+      "line": 2857,
+      "name": "lemma so3_conjugate_to_givens12",
+      "kind": "lemma",
+      "decl_name": "so3_conjugate_to_givens12",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Use so3_transitivity_to_e0 to conjugate eigenvector to e\u2080,",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "matrix_lie"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gut_georgi_glashow",
+        "gut_pati_salam",
+        "gut_spin10",
+        "principal_bundle",
+        "sm_gauge_group",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 2869,
       "name": "lemma so3_iterate_to_pi_rotation",
       "kind": "lemma",
       "decl_name": "so3_iterate_to_pi_rotation",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "Starting from any trace t \u2208 [-1, 3), iterating the doubling map f(t) = t\u00b2 - 2t eventually reaches the interval containing -1. Specifically, after enough iterations, the minimum of {f^k(t)} is \u2264 -1. Si",
+      "description": "",
       "strategy": "--   1. Extract R \u2208 N with R \u2260 1 and tr(R) \u2208 [-1, 3).",
       "reference": "",
       "estimated_lines": 0,
@@ -694,7 +733,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2861,
+      "line": 2967,
       "name": "lemma so3_no_proper_normal_subgroup",
       "kind": "lemma",
       "decl_name": "so3_no_proper_normal_subgroup",
@@ -729,7 +768,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2894,
+      "line": 3000,
       "name": "instance instCompactSimpleLieGroupSU",
       "kind": "instance",
       "decl_name": "instCompactSimpleLieGroupSU",
@@ -764,7 +803,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2963,
+      "line": 3069,
       "name": "instance SOSimple",
       "kind": "instance",
       "decl_name": "SOSimple",
@@ -799,7 +838,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3070,
+      "line": 3176,
       "name": "theorem SU2_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU2_is_compact_simple",
@@ -834,7 +873,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3073,
+      "line": 3179,
       "name": "theorem SU3_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU3_is_compact_simple",
@@ -4252,7 +4291,7 @@
       "name": "theorem lumer_phillips",
       "kind": "theorem",
       "decl_name": "lumer_phillips",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
       "sorry_count": 0,
       "description": "**Lumer-Phillips Theorem.**  An operator A generates a C\u2080-contraction semigroup if and only if: 1. A is closed and densely defined 2. A is dissipative: Re\u27e8Ax, x\u27e9 \u2264 0 for all x \u2208 D(A) 3. Ran(A - rI) = ",
@@ -4266,7 +4305,7 @@
         "digital_physics"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-02T10:07:54.596881",
+      "last_attempt": "2026-04-02T11:03:21.053638",
       "last_attempt_notes": "transitively sorry'd via hille_yosida (line 3343)",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4830,9 +4869,9 @@
       "name": "theorem stepApprox_refine_one_step",
       "kind": "theorem",
       "decl_name": "stepApprox_refine_one_step",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "One-step refinement: stepApprox at level k+1 equals stepApprox at level k for a function g that is constant on level-k dyadic intervals, applied to y = E([-N,N))y with N \u2264 k.  The key idea: each level",
       "strategy": "Split (k+1)-sum into boundary + inside via Finset.sum_range_add.",
       "reference": "Standard Riemann sum refinement, one-step version",
@@ -4864,7 +4903,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1463,
+      "line": 1558,
       "name": "theorem stepApprox_stepFun_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_stepFun_eq",
@@ -4903,7 +4942,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1623,
+      "line": 1718,
       "name": "theorem cauchySeq_stepApprox_fixed",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox_fixed",
@@ -4942,7 +4981,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2070,
+      "line": 2165,
       "name": "theorem cauchySeq_stepApprox",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox",
@@ -5012,7 +5051,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2181,
+      "line": 2276,
       "name": "theorem integralBounded_one",
       "kind": "theorem",
       "decl_name": "integralBounded_one",
@@ -5050,7 +5089,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2326,
+      "line": 2421,
       "name": "theorem integralBounded_comp",
       "kind": "theorem",
       "decl_name": "integralBounded_comp",
@@ -5088,7 +5127,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2378,
+      "line": 2473,
       "name": "theorem integralBounded_adjoint",
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
@@ -5126,7 +5165,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2416,
+      "line": 2511,
       "name": "def integralDomain",
       "kind": "def",
       "decl_name": "integralDomain",
@@ -5164,7 +5203,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2451,
+      "line": 2546,
       "name": "theorem integralDomain_dense",
       "kind": "theorem",
       "decl_name": "integralDomain_dense",
@@ -5202,7 +5241,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2454,
+      "line": 2549,
       "name": "theorem cauchySeq_truncIntegrals",
       "kind": "theorem",
       "decl_name": "cauchySeq_truncIntegrals",
@@ -5240,7 +5279,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2460,
+      "line": 2555,
       "name": "def integralLinearMap",
       "kind": "def",
       "decl_name": "integralLinearMap",
@@ -5278,7 +5317,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2467,
+      "line": 2562,
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
@@ -5531,13 +5570,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 957,
+      "line": 961,
       "name": "theorem ib_indep",
       "kind": "theorem",
       "decl_name": "ib_indep",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Witness independence for `integralBounded`: the result depends only on the function f, not on the specific boundedness witness.  The proof uses `integralBounded_tendsto_stepApprox` (convergence from s",
       "strategy": "Show pvmIntegralMap.toFun is independent of C by unfolding",
       "reference": "",
@@ -5567,13 +5606,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1155,
+      "line": 1166,
       "name": "theorem stepApprox_product_eq_h",
       "kind": "theorem",
       "decl_name": "stepApprox_product_eq_h",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "For N \u2264 n, the step approximations of (rz * tfc id\u2102 n) and h = 1 + z*rz agree: stepApprox(rz * tfc id\u2102 n, N) = stepApprox(h, N)  because all sample points j \u2208 {-N, ..., N-1} satisfy |j| \u2264 N \u2264 n, and r",
       "strategy": "",
       "reference": "",
@@ -5603,7 +5642,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1177,
+      "line": 1221,
       "name": "theorem stepApprox_succ",
       "kind": "theorem",
       "decl_name": "stepApprox_succ",
@@ -5639,7 +5678,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1211,
+      "line": 1266,
       "name": "theorem ib_resolvent_left_inverse",
       "kind": "theorem",
       "decl_name": "ib_resolvent_left_inverse",
@@ -5675,7 +5714,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1580,
+      "line": 1635,
       "name": "theorem resolvent_integralBounded_agree",
       "kind": "theorem",
       "decl_name": "resolvent_integralBounded_agree",
@@ -5711,7 +5750,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1654,
+      "line": 1709,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -5747,7 +5786,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1858,
+      "line": 1913,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -5783,7 +5822,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1940,
+      "line": 1995,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
@@ -5818,7 +5857,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1967,
+      "line": 2022,
       "name": "theorem spectral_theorem",
       "kind": "theorem",
       "decl_name": "spectral_theorem",
@@ -5871,7 +5910,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2064,
+      "line": 2119,
       "name": "theorem norm_integralBounded_le",
       "kind": "theorem",
       "decl_name": "norm_integralBounded_le",
@@ -5907,7 +5946,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2079,
+      "line": 2134,
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_prodInd_eventually_eq",
@@ -5943,7 +5982,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2116,
+      "line": 2171,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -5978,7 +6017,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2316,
+      "line": 2371,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -6013,7 +6052,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2345,
+      "line": 2400,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -9275,13 +9314,13 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 242,
+      "line": 281,
       "name": "def godelEncode",
       "kind": "def",
       "decl_name": "godelEncode",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Define recursively on VExpr constructors using prime powers",
       "reference": "",
@@ -9309,7 +9348,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 262,
+      "line": 304,
       "name": "theorem typeCheck_rm_simulable",
       "kind": "theorem",
       "decl_name": "typeCheck_rm_simulable",
@@ -9343,7 +9382,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 297,
+      "line": 339,
       "name": "theorem verified_typeCheck_bf_simulable",
       "kind": "theorem",
       "decl_name": "verified_typeCheck_bf_simulable",
@@ -9377,13 +9416,13 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
-      "line": 300,
+      "line": 291,
       "name": "def typeCheck",
       "kind": "def",
       "decl_name": "typeCheck",
-      "status": "open",
+      "status": "done",
       "difficulty": "trivial",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Import from Lean4Lean when toolchains align (v4.26.0 \u2192 v4.29.0)",
       "reference": "Lean4Lean addDecl (arXiv:2403.14064, Section 7)",
@@ -9408,7 +9447,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
-      "line": 322,
+      "line": 312,
       "name": "def VEnv.size",
       "kind": "def",
       "decl_name": "VEnv.size",
@@ -22659,7 +22698,7 @@
       ],
       "axiom_count": 10,
       "status": "blocked",
-      "sorry_count": 8
+      "sorry_count": 9
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
@@ -23718,7 +23757,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 12
+      "sorry_count": 11
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -23798,7 +23837,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 24
+      "sorry_count": 22
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
@@ -24951,7 +24990,7 @@
       ],
       "axiom_count": 6,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
@@ -25007,7 +25046,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/PhysicalConstants.lean",
@@ -30485,5 +30524,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 450
+  }
 }

@@ -2435,5 +2435,7 @@ namespace PhysProof
 -- skip: transitive sorry (bounded_integrals_agree_of_represents)
 -- assert_no_sorry resolvent_integralBounded_agree  -- skip: still contains sorry (session 107)
 -- assert_no_sorry ib_resolvent_left_inverse  -- skip: sorry from PVM discretization fix (session 117)
+assert_no_sorry ib_indep
+assert_no_sorry stepApprox_product_eq_h
 end PhysProof
 -- ============================================================

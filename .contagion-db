@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-02T10:09:22.601907",
+  "generated": "2026-04-02T11:03:21.288018",
   "stats": {
-    "sorry_definitions": 35,
-    "total_downstream_poisoned": 42,
+    "sorry_definitions": 36,
+    "total_downstream_poisoned": 40,
     "critical": 1,
     "high": 0,
-    "medium": 18,
+    "medium": 19,
     "low": 16
   },
   "chains": [
@@ -31,21 +31,6 @@
       ]
     },
     {
-      "name": "typeCheck",
-      "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
-      "line": 300,
-      "kind": "def",
-      "direct_users": 4,
-      "downstream_poisoned": 4,
-      "severity": "medium",
-      "direct_user_names": [
-        "HasType",
-        "self_verification_chain",
-        "typeCheck_total",
-        "verified_digital_physics_bootstrap"
-      ]
-    },
-    {
       "name": "freeScalarField",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
       "line": 676,
@@ -63,7 +48,7 @@
     {
       "name": "instCompactSimpleLieGroupSU",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2894,
+      "line": 3000,
       "kind": "instance",
       "direct_users": 2,
       "downstream_poisoned": 2,
@@ -102,7 +87,7 @@
     {
       "name": "integralLinearMap",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2459,
+      "line": 2554,
       "kind": "def",
       "direct_users": 2,
       "downstream_poisoned": 2,
@@ -110,6 +95,32 @@
       "direct_user_names": [
         "integralBounded_adjoint",
         "integralUnbounded"
+      ]
+    },
+    {
+      "name": "encodeName",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 252,
+      "kind": "def",
+      "direct_users": 2,
+      "downstream_poisoned": 2,
+      "severity": "medium",
+      "direct_user_names": [
+        "HasType",
+        "godelEncode"
+      ]
+    },
+    {
+      "name": "encodeVLevel",
+      "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
+      "line": 259,
+      "kind": "def",
+      "direct_users": 2,
+      "downstream_poisoned": 2,
+      "severity": "medium",
+      "direct_user_names": [
+        "HasType",
+        "godelEncode"
       ]
     },
     {
@@ -260,7 +271,7 @@
     {
       "name": "SOSimple",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2963,
+      "line": 3069,
       "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -280,7 +291,7 @@
     {
       "name": "godelEncode",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 242,
+      "line": 281,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -290,7 +301,7 @@
     {
       "name": "VEnv.size",
       "file": "PhysProof/Foundations/Metatheory/VExpr.lean",
-      "line": 322,
+      "line": 312,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,

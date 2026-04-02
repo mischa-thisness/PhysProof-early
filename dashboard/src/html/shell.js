@@ -3041,13 +3041,13 @@ function _renderGraphInner(graphEl) {
         if (evName.length > evMaxChars) evName = evName.substring(0, evMaxChars - 1) + '\\u2026';
         var evStatus = g.entry.status;
         var evIcon = evStatus === 'proved' ? '\\u2713' : evStatus === 'validated' ? '\\u2714' : evStatus === 'formalized' ? '\\u2611' : '\\u25cb';
-        var evFill = evStatus === 'proved' ? 'var(--green)' : evStatus === 'validated' ? 'var(--cyan)' : 'var(--text3)';
-        svg += '<text x="'+evTextX+'" y="'+(evStartY + gi * 11)+'" font-size="7" style="fill:'+evFill+'"'
+        var evFill = evStatus === 'proved' ? 'var(--success-text)' : evStatus === 'validated' ? 'var(--cyan)' : 'var(--text-dim)';
+        svg += '<text x="'+evTextX+'" y="'+(evStartY + gi * 11)+'" font-size="8" font-weight="500" style="fill:'+evFill+'"'
           + ' font-family="\\'JetBrains Mono\\', monospace">'
           + evIcon + ' ' + esc(evName) + '</text>';
       });
       if (gLines.length > evMaxLines) {
-        svg += '<text x="'+evTextX+'" y="'+(evStartY + evMaxLines * 11)+'" font-size="6.5" style="fill:var(--text3);opacity:0.6"'
+        svg += '<text x="'+evTextX+'" y="'+(evStartY + evMaxLines * 11)+'" font-size="7" style="fill:var(--text2);opacity:0.7"'
           + ' font-family="\\'JetBrains Mono\\', monospace">+' + (gLines.length - evMaxLines) + ' more</text>';
       }
     }

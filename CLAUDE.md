@@ -1188,7 +1188,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-02T10:11:32-06:00 -->
+<!-- Last updated: 2026-04-02T11:03:21-06:00 -->
 
 ## Current Project State
 
@@ -1196,14 +1196,19 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 149
-- Done: 446 (genuine proofs)
+- Open: 144
+- Done: 438 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 149
+- Ready: 144
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `stepApprox_refine_one_step` — session 129
+- `ib_indep` — session 129
+- `stepApprox_product_eq_h` — session 129
+- `typeCheck` — session 129
+- `godelEncode` — session 129
 - `so3_pi_rotations_cover_all_traces` — session 128
 - `hille_yosida_reverse` — session 126
 - `so3_pi_rotations_conjugate` — session 126
@@ -1211,16 +1216,12 @@ Build completed successfully.
 - `exp_diff_bound_of_contraction_commute` — session 122
 - `lumer_phillips` — session 122
 - `smKernel_order` — session 121
-- `SMKernel.Normal` — session 121
-- `hF_cont` — session 121
-- `hS_mono` — session 121
-- `hS_bdd` — session 121
-- `spectralUnitaryGroup_strong_continuity` — session 121
 
 ### Sessions Completed
-       128 sessions
+       129 sessions
 
 ### Next Priority
-1. **`stepApprox_refine_one_step` middle sum** — Try defining explicit ℝ-valued evaluation points as separate `have` bindings before the sum manipulation, avoiding push_cast entirely.
-2. **`so3_iterate_to_pi_rotation`** — Last sorry for SO(3) simplicity. With `so3_pi_rotations_cover_all_traces` proved, just need: any non-identity R ∈ N produces a π-rotation in N.
-3. **`so3_trace_doubling`** — May be needed for iterate_to_pi_rotation.
+1. **`pvmIntegralMap` file restructuring** — Move cauchySeq_stepApprox before pvmIntegralMap def. This unblocks 6 downstream sorrys.
+2. **`so3_iterate_to_pi_rotation` cos > 0 case** — Chebyshev doubling: cos(2θ) = 2cos²(θ)-1, iterate until cos ≤ 0. Then apply so3_pi_from_half_turn.
+3. **`norm_sq_stepApprox_diff_le`** — With stepApprox_refine_one_step done, this might now be approachable.
+4. **`hille_yosida` main theorem** — The forward and reverse are proved; need to assemble them with the resol
