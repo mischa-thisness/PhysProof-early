@@ -208,13 +208,58 @@ def fails_test (s : InfSequence) (T : MLTest) : Prop :=
 /-- **Martin-Löf randomness**: a sequence is ML-random if it passes
 every Martin-Löf test.
 
-Equivalently: no computable statistical test can distinguish the
-sequence from a truly random one. The sequence has no exploitable
-patterns.
+**WARNING:** This definition is vacuously false — see `mlrandom_false` below.
+The `MLTest` structure does not require computably enumerable levels,
+so the singleton test `{s}` is a valid test that catches any s.
+
+In the standard mathematical theory, ML tests are required to have
+computably enumerable (Σ⁰₁) levels. Our `EffectiveMLRandom` captures
+the correct notion by requiring a coding bound on prefix elements.
+
+For the mathematically meaningful formulation, use `EffectiveMLRandom`.
 
 Reference: Martin-Löf (1966), Definition 2. -/
 def MLRandom (s : InfSequence) : Prop :=
   ∀ T : MLTest, passes_test s T
+
+/-- The **singleton test**: for any sequence s, the test with levels
+`{s}` is a valid `MLTest`. The cover bound holds trivially because
+`prefixesAt {s} n` has at most 1 element (all elements equal `seqPrefix s n`).
+
+This demonstrates that `MLTest` is too permissive: it allows non-computable
+tests like `{s}` where s may be non-c.e. In the standard theory, ML tests
+must have computably enumerable levels, which prevents this construction. -/
+noncomputable def singletonTest (s : InfSequence) : MLTest where
+  level _ := {s}
+  nested _ _ h := h
+  coverBound _ n _ := by
+    have hsub : prefixesAt {s} n ⊆ {seqPrefix s n} := by
+      intro w hw
+      obtain ⟨_, s', hs', rfl⟩ := hw
+      simp only [Set.mem_singleton_iff] at hs' ⊢
+      rw [hs']
+    calc (prefixesAt {s} n).ncard
+        ≤ ({seqPrefix s n} : Set (List Bool)).ncard :=
+          Set.ncard_le_ncard hsub
+      _ = 1 := Set.ncard_singleton _
+      _ ≤ 2 ^ _ := Nat.one_le_two_pow
+
+/-- `MLRandom` is vacuously false: every sequence fails the singleton test.
+
+This is NOT a bug in the mathematical content — it reflects a missing
+computability condition on `MLTest`. The standard definition of ML tests
+requires computably enumerable levels. Our `MLTest` structure only enforces
+the measure bound (cover bound), which is necessary but not sufficient.
+
+The correct (non-vacuous) notion is `EffectiveMLRandom`, which restricts
+to tests carrying a coding witness. The meaningful Schnorr equivalence is:
+  `EffectiveMLRandom U s ↔ isIncompressible U s`
+See `incompressible_implies_effective_random` for the (←) direction. -/
+theorem mlrandom_false (s : InfSequence) : ¬ MLRandom s := by
+  intro h
+  have := h (singletonTest s)
+  obtain ⟨m, hm⟩ := this
+  exact hm rfl
 
 /-! ## Part III: Schnorr's Theorem — Randomness = Incompressibility -/
 
@@ -553,23 +598,15 @@ noncomputable def compressibilityTest (U : UniversalInterpreter) :
 
 /-- **Theorem 13: Martin-Löf random ↔ incompressible (Schnorr's theorem).**
 
-A sequence is Martin-Löf random if and only if its initial segments
-are incompressible (have Kolmogorov complexity close to their length).
+**STATUS: VACUOUSLY TRUE on the left side.** `MLRandom s` is false for all s
+(see `mlrandom_false`), so the ↔ is vacuously true in the → direction and
+false in the ← direction. This theorem is kept for historical/structural
+reasons, but the meaningful Schnorr equivalence is:
 
-This is one of the deepest theorems in algorithmic information theory:
-it equates a STATISTICAL definition (passes all tests) with an
-INFORMATION-THEORETIC definition (cannot be compressed).
+  `EffectiveMLRandom U s ↔ isIncompressible U s`
 
-**Forward direction (random → incompressible):** PROVED.
-If s is compressible, the compressibility test `compressibilityTest U`
-rejects it (s lies in every level). But s is MLRandom, so it passes
-every test — contradiction.
-
-**Backward direction (incompressible → random):** sorry'd.
-If s fails some test T, the cover bound implies `seqPrefix s n` is
-one of ≤ 2^{n-m} strings at level m, giving a short encoding of length
-≈ n - m. For m > c this contradicts incompressibility. Formalizing
-"short encoding → low K" requires more `UniversalInterpreter` infra.
+For the (←) direction, see `incompressible_implies_effective_random` (proved).
+For the (→) direction, see the sorry'd forward case below.
 
 **"It from Bit" connection:**
 - COMPRESSIBLE information = the "it" that can be extracted as "bits"
@@ -781,20 +818,34 @@ The full chain of implications:
        │
        └──────→ EffectiveMLRandom U s    (trivially proved)
 
+**CRITICAL DISCOVERY (session 130):** `MLRandom` is VACUOUSLY FALSE for ALL
+sequences. The singleton test `singletonTest s` (with levels `{s}`) is a valid
+`MLTest` for any `s`. The cover bound holds trivially (1 ≤ 2^(n-m)). Since
+`s ∈ {s}` for all levels, `s` fails the test, so `MLRandom s` is false.
+
+Root cause: `MLTest` only requires a measure bound (cover bound), not
+computably enumerable levels. The standard ML test definition includes
+effectiveness as part of the definition.
+
+**Consequence:** `martin_lof_random_incompressible` is vacuously true in the →
+direction (LHS is always false) and false in the ← direction (isIncompressible
+is satisfiable but MLRandom is not).
+
 Proved (no sorry):
-- `MLRandom → isIncompressible` (forward direction of original, lines 587-604)
+- `singletonTest` — valid MLTest with levels `{s}` (demonstrates vacuity)
+- `mlrandom_false` — `¬ MLRandom s` for all s
 - `isIncompressible → EffectiveMLRandom` (`incompressible_implies_effective_random`)
 - `MLRandom → EffectiveMLRandom` (`MLRandom_implies_EffectiveMLRandom`)
 
 Remaining sorrys (both have documented blockers):
-- `isIncompressible → MLRandom` (backward direction, needs effectivity on all tests)
-- `EffectiveMLRandom → isIncompressible` (needs effective compressibility test,
-  which requires fixing `kraft_counting_lemma` — currently false with index-based K)
+- `kraft_counting_lemma` — statement is FALSE with current defs (counterexample
+  documented). The cross-length ∃ in `compressibilityLevel` breaks the 2^{n-m} bound.
+- `martin_lof_random_incompressible` backward direction — vacuously false
+  (since `MLRandom` is always false). Kept for structural completeness.
 
-Both remaining sorrys share the same root cause: the compressibility test
-construction depends on `kraft_counting_lemma`, whose statement is false
-with the current index-based `kolmogorovComplexity` definition. Fixing this
-requires switching to length-based or prefix-free K. -/
+The CORRECT Schnorr equivalence is `EffectiveMLRandom ↔ isIncompressible`:
+  (←): proved via `incompressible_implies_effective_random`
+  (→): needs effective compressibility test, blocked by `kraft_counting_lemma`. -/
 
 /-! ## Part IV: Bridge to It from Bit — Compressible vs Incompressible -/
 
@@ -826,6 +877,8 @@ theorem spectral_gap_is_compressible (spec : FiniteSpectrum) :
 #check @MLRandom
 #check @MLTest
 #check @isIncompressible
+#check @singletonTest
+#check @mlrandom_false
 #check @martin_lof_random_incompressible
 #check @spectral_gap_is_compressible
 #check @compressibilityTest
@@ -847,7 +900,7 @@ theorem spectral_gap_is_compressible (spec : FiniteSpectrum) :
 #check @test_singleton_prefix
 #check @test_prefix_unique
 #check @test_failure_prefix_bound
--- New: Effective ML tests
+-- Effective ML tests
 #check @EffectiveMLTest
 #check @EffectiveMLRandom
 #check @MLRandom_implies_EffectiveMLRandom
