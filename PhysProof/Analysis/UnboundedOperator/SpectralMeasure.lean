@@ -1104,32 +1104,6 @@ private theorem norm_stepFun_le {f : ℝ → ℂ} {C : ℝ} (hf : ∀ t, ‖f t�
     ‖stepFun f n t‖ ≤ C := by
   simp only [stepFun]; exact hf _
 
-/-- stepApprox evaluates f at left endpoints of level-k dyadic intervals.
-Since stepFun f n is constant on level-n intervals (taking f's value at left endpoints),
-stepApprox of stepFun f n at level k ≥ n equals stepApprox of f at level n,
-when applied to y = E([-N,N))y with n ≥ N.
-This is the key refinement identity. -/
-private theorem stepApprox_stepFun_eq (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (n m N : ℕ) (hnN : N ≤ n) (hnm : n ≤ m) (y : H)
-    (hy : y = (E.proj (Ico (-(N : ℝ)) N)).toClm y) :
-    (stepApprox E (stepFun f n) m) y = (stepApprox E f n) y := by
-  -- The proof uses two key facts:
-  -- 1. stepFun f n is constant on level-n intervals, so stepApprox(stepFun f n, m)
-  --    gives the same value f(val_j^n) on all level-m subintervals within I_j^n.
-  -- 2. The sum of E(I_i^m) over level-m subintervals within I_j^n equals E(I_j^n)
-  --    by proj_finite_sum (PVM additivity).
-  -- Combined: stepApprox(stepFun f n, m)y = Σ_j f(val_j^n) E(I_j^n)y = stepApprox(f,n)y.
-  sorry
-  -- SORRY STATUS: Partition refinement identity for PVM step approximation
-  -- DIFFICULTY: Hard (index bookkeeping between levels n and m)
-  -- STRATEGY: For each level-n interval I_j, the level-m sub-partition {I_i ⊂ I_j} is
-  --   a finite disjoint covering. By proj_finite_sum, Σ E(I_i) = E(I_j).
-  --   stepFun f n is constant (= f(left(I_j))) on each I_i ⊂ I_j.
-  --   So stepApprox(stepFun f n, m)y = Σ_j f(left(I_j)) * E(I_j)y = stepApprox(f,n)y.
-  -- DEPENDENCIES: proj_finite_sum (DONE), stepFun_const_on_interval (DONE)
-  -- NOTE: The main obstacle is the index arithmetic relating level-m and level-n indices.
-  --   Each level-n index j maps to a contiguous block of 2^(m-n) level-m indices.
-
 /-- stepApprox is linear in f: stepApprox(f,k) - stepApprox(g,k) = stepApprox(f-g,k). -/
 private theorem stepApprox_sub (E : ProjectionValuedMeasure H)
     (f g : ℝ → ℂ) (k : ℕ) :
@@ -1140,6 +1114,43 @@ private theorem stepApprox_sub (E : ProjectionValuedMeasure H)
   apply Finset.sum_congr rfl
   intro j _
   rw [← sub_smul]
+
+private theorem stepApprox_stepFun_same_level (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (n : ℕ) :
+    stepApprox E (stepFun f n) n = stepApprox E f n := by
+  sorry
+  -- SORRY STATUS: stepApprox E (stepFun f n) n = stepApprox E f n
+  -- DIFFICULTY: Trivial mathematically (stepFun_at_left), blocked by Lean performance
+  -- STRATEGY: stepApprox_sub gives diff = stepApprox E (stepFun f n - f) n.
+  --   Each summand coefficient is (stepFun f n - f)(val_k) = 0 by stepFun_at_left.
+  --   So the sum is 0 and the two CLMs are equal.
+  --   BLOCKED: simp only [stepApprox, ...] times out at 1.6M heartbeats due to
+  --   let-binding reduction in stepApprox definition. Needs refactoring of stepApprox
+  --   to use explicit functions instead of nested lets, or a Lean4 kernel fix.
+
+/-- stepApprox evaluates f at left endpoints of level-k dyadic intervals.
+Since stepFun f n is constant on level-n intervals (taking f's value at left endpoints),
+stepApprox of stepFun f n at level k ≥ n equals stepApprox of f at level n,
+when applied to y = E([-N,N))y with n ≥ N.
+This is the key refinement identity. -/
+private theorem stepApprox_stepFun_eq (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (n m N : ℕ) (hnN : N ≤ n) (hnm : n ≤ m) (y : H)
+    (hy : y = (E.proj (Ico (-(N : ℝ)) N)).toClm y) :
+    (stepApprox E (stepFun f n) m) y = (stepApprox E f n) y := by
+  -- Part (a): stepApprox E (stepFun f n) n = stepApprox E f n
+  rw [← stepApprox_stepFun_same_level E f n]
+  -- Now need: stepApprox E (stepFun f n) m y = stepApprox E (stepFun f n) n y
+  -- (partition refinement for a level-n step function at level m ≥ n)
+  sorry
+  -- SORRY STATUS: Partition refinement identity for PVM step approximation
+  -- DIFFICULTY: Hard (index bookkeeping between levels n and m)
+  -- STRATEGY: For g = stepFun f n (constant on level-n intervals):
+  --   stepApprox E g m y = stepApprox E g n y when y = E([-N,N))y, N ≤ n ≤ m.
+  --   Terms outside [-n,n) vanish (E(I_i^m)y = 0 since y = E([-N,N))y, N ≤ n).
+  --   Terms inside [-n,n) regroup by PVM additivity:
+  --     Σ_{I_i^m ⊂ I_j^n} g(val_i^m) • E(I_i^m) = g(val_j^n) • E(I_j^n)
+  --   because g is constant on level-n intervals (stepFun_const_on_interval).
+  -- DEPENDENCIES: proj_finite_sum (DONE), stepFun_const_on_interval (DONE)
 
 /-- For fixed N and y = E([-N,N))x, the step approximations converge as k → ∞.
 This is because on the fixed compact [-N,N], f is uniformly continuous (Heine-Cantor),
@@ -1190,9 +1201,186 @@ private theorem cauchySeq_stepApprox_fixed (E : ProjectionValuedMeasure H)
     rw [show (stepApprox E f n) y - (stepApprox E f m) y =
         (stepApprox E (f - stepFun f m) n) y from by
       rw [← hrefine', ← ContinuousLinearMap.sub_apply, stepApprox_sub]]
-    -- Now need ‖stepApprox(f - stepFun f m, n)y‖ < ε
-    -- Same Pythagorean bound, but with m playing the coarser role and hmK₀ for the mesh bound
-    sorry
+    -- Same Pythagorean bound as main case, with m/n roles swapped.
+    -- Here: sum at level n (fine), stepFun at level m (coarse), mesh 1/2^m < δ.
+    set g' := f - stepFun f m
+    have happly' : (stepApprox E g' n) y =
+        Finset.sum (Finset.range (2 * n * 2^n)) (fun k =>
+          let ik := (-(n : ℤ) * (2 : ℤ)^n + k : ℤ)
+          let val := (ik : ℝ) / (2 : ℝ)^n
+          g' val • (E.proj (Ico val (val + 1/(2 : ℝ)^n))).toClm y) := by
+      simp only [stepApprox, ContinuousLinearMap.sum_apply,
+        ContinuousLinearMap.smul_apply]
+      congr 1; ext k; push_cast; ring_nf
+    rw [happly']
+    set S' := Finset.range (2 * n * 2^n)
+    set pv' : ℕ → H := fun k =>
+      let ik := (-(n : ℤ) * (2 : ℤ)^n + k : ℤ)
+      let val := (ik : ℝ) / (2 : ℝ)^n
+      (E.proj (Ico val (val + 1/(2 : ℝ)^n))).toClm y
+    set coeff' : ℕ → ℂ := fun k =>
+      let ik := (-(n : ℤ) * (2 : ℤ)^n + k : ℤ)
+      let val := (ik : ℝ) / (2 : ℝ)^n
+      g' val
+    have hsum_eq' : Finset.sum S' (fun k =>
+        let ik := (-(n : ℤ) * (2 : ℤ)^n + k : ℤ)
+        let val := (ik : ℝ) / (2 : ℝ)^n
+        g' val • (E.proj (Ico val (val + 1/(2 : ℝ)^n))).toClm y) =
+      Finset.sum S' (fun k => coeff' k • pv' k) := by rfl
+    rw [hsum_eq']
+    have hortho' : ∀ i ∈ S', ∀ j ∈ S', i ≠ j →
+        @inner ℂ H _ (pv' i) (pv' j) = 0 := by
+      intro i _ j _ hij; simp only [pv']
+      rw [ico_interval_eq, ico_interval_eq]
+      exact E.inner_proj_disjoint _ _ (ico_dyadic_disjoint n _ _ (by omega)) y y
+    have hortho_scaled' : ∀ i ∈ S', ∀ j ∈ S', i ≠ j →
+        @inner ℂ H _ (coeff' i • pv' i) (coeff' j • pv' j) = 0 := by
+      intro i hi j hj hij
+      simp only [inner_smul_left, inner_smul_right, hortho' i hi j hj hij, mul_zero]
+    have hpyth' := norm_sq_sum_orthogonal S' (fun k => coeff' k • pv' k)
+      hortho_scaled'
+    have hpyth2' : ‖Finset.sum S' (fun k => coeff' k • pv' k)‖ *
+        ‖Finset.sum S' (fun k => coeff' k • pv' k)‖ =
+      Finset.sum S' (fun k => ‖coeff' k‖^2 * (‖pv' k‖ * ‖pv' k‖)) := by
+      rw [hpyth']; apply Finset.sum_congr rfl; intro k _
+      rw [norm_smul, sq]; ring
+    have hbessel' : Finset.sum S' (fun k => ‖pv' k‖ * ‖pv' k‖) ≤
+        ‖y‖ * ‖y‖ := by
+      have h := sum_norm_sq_proj_le E n y
+      convert h using 1
+      apply Finset.sum_congr rfl; intro k _
+      simp only [pv']; rw [ico_interval_eq]
+    -- Coefficient bound: same argument but with m as the coarse level.
+    -- ‖g'(val)‖ = ‖f(val) - f(⌊val*2^m⌋/2^m)‖ < ε/(‖y‖+1) when E(I_k^n) y ≠ 0.
+    -- dist between val and ⌊val*2^m⌋/2^m < 1/2^m < δ (using hmK₀).
+    have hmK₀' : K₀ ≤ m := le_trans (le_max_left K₀ N) hm
+    have h12m_lt_delta : 1 / (2 : ℝ)^m < δ :=
+      calc 1 / (2 : ℝ)^m ≤ 1 / (2 : ℝ)^K₀ := by
+            apply div_le_div_of_nonneg_left (by positivity) (pow_pos two_pos K₀)
+            exact_mod_cast Nat.pow_le_pow_right (by norm_num : 1 ≤ 2) hmK₀'
+        _ < δ := hK₀
+    have hcoeff_small' : ∀ k ∈ S', pv' k ≠ 0 →
+        ‖coeff' k‖ < ε / (‖y‖ + 1) := by
+      intro k _ hpv_ne
+      simp only [coeff', g', Pi.sub_apply, stepFun]
+      set ik := (-(n : ℤ) * (2 : ℤ)^n + k : ℤ)
+      set val := (ik : ℝ) / (2 : ℝ)^n
+      set val2 := ↑⌊val * (2 : ℝ)^m⌋ / (2 : ℝ)^m
+      have h2n' : (0 : ℝ) < (2 : ℝ)^n := pow_pos two_pos n
+      have h2m' : (0 : ℝ) < (2 : ℝ)^m := pow_pos two_pos m
+      have hclose' : dist val val2 < 1 / (2 : ℝ)^m := by
+        rw [Real.dist_eq]
+        have hfl := Int.floor_le (val * (2 : ℝ)^m)
+        have hfl1 := Int.lt_floor_add_one (val * (2 : ℝ)^m)
+        rw [abs_lt]; constructor
+        · simp only [val2]
+          have : ↑⌊val * (2 : ℝ)^m⌋ / (2 : ℝ)^m ≤ val := by
+            rwa [div_le_iff₀ h2m']
+          linarith [div_pos one_pos h2m']
+        · simp only [val2]
+          have hlt' : val * (2 : ℝ)^m < ↑⌊val * (2 : ℝ)^m⌋ + 1 := hfl1
+          have : val < (↑⌊val * (2 : ℝ)^m⌋ + 1) / (2 : ℝ)^m :=
+            (lt_div_iff₀ h2m').mpr hlt'
+          have : (↑⌊val * (2 : ℝ)^m⌋ + 1) / (2 : ℝ)^m =
+            ↑⌊val * (2 : ℝ)^m⌋ / (2 : ℝ)^m + 1 / (2 : ℝ)^m := by ring
+          linarith
+      -- val ∈ Icc (-N) N: same argument as main case but with n-level intervals
+      have hval_lo' : -(N : ℝ) ≤ val := by
+        by_contra hlt'
+        push_neg at hlt'
+        have hval_up' : val + 1 / (2 : ℝ)^n ≤ -(N : ℝ) := by
+          have : ik < -(N : ℤ) * (2 : ℤ)^n := by
+            have : (ik : ℝ) / (2 : ℝ)^n < -(N : ℝ) := hlt'
+            have : (ik : ℝ) < -(N : ℝ) * (2 : ℝ)^n := by
+              rwa [div_lt_iff₀ h2n'] at this
+            exact_mod_cast this
+          have : (ik : ℝ) + 1 ≤ -(N : ℝ) * (2 : ℝ)^n := by exact_mod_cast this
+          calc val + 1 / (2 : ℝ)^n = ((ik : ℝ) + 1) / (2 : ℝ)^n := by
+                simp only [val]; ring
+            _ ≤ (-(N : ℝ) * (2 : ℝ)^n) / (2 : ℝ)^n := by
+                apply div_le_div_of_nonneg_right this h2n'.le
+            _ = -(N : ℝ) := by field_simp
+        have hdisj' : Disjoint (Ico val (val + 1 / (2 : ℝ)^n))
+            (Ico (-(N : ℝ)) N) := by
+          rw [Set.Ico_disjoint_Ico]
+          calc min (val + 1 / (2 : ℝ)^n) (N : ℝ)
+              ≤ val + 1 / (2 : ℝ)^n := min_le_left _ _
+            _ ≤ -(N : ℝ) := hval_up'
+            _ ≤ max val (-(N : ℝ)) := le_max_right _ _
+        have : (E.proj (Ico val (val + 1 / (2 : ℝ)^n))).toClm y = 0 := by
+          conv_lhs => rw [hy]
+          rw [← ContinuousLinearMap.comp_apply, ← E.proj_inter,
+              Set.disjoint_iff_inter_eq_empty.mp hdisj', E.proj_empty]
+          simp [OrthogonalProjection.zero]
+        exact hpv_ne (by convert this using 1 <;> push_cast <;> ring_nf)
+      have hval_hi' : val < (N : ℝ) := by
+        by_contra hge'
+        push_neg at hge'
+        have hdisj' : Disjoint (Ico val (val + 1 / (2 : ℝ)^n))
+            (Ico (-(N : ℝ)) N) := by
+          rw [Set.Ico_disjoint_Ico]
+          calc min (val + 1 / (2 : ℝ)^n) (N : ℝ)
+              ≤ (N : ℝ) := min_le_right _ _
+            _ ≤ val := hge'
+            _ ≤ max val (-(N : ℝ)) := le_max_left _ _
+        have : (E.proj (Ico val (val + 1 / (2 : ℝ)^n))).toClm y = 0 := by
+          conv_lhs => rw [hy]
+          rw [← ContinuousLinearMap.comp_apply, ← E.proj_inter,
+              Set.disjoint_iff_inter_eq_empty.mp hdisj', E.proj_empty]
+          simp [OrthogonalProjection.zero]
+        exact hpv_ne (by convert this using 1 <;> push_cast <;> ring_nf)
+      have hval_icc' : val ∈ Icc (-(N : ℝ)) N := ⟨hval_lo', le_of_lt hval_hi'⟩
+      have hval2_lo' : -(N : ℝ) ≤ val2 := by
+        simp only [val2]
+        rw [le_div_iff₀ h2m']
+        have : -(N : ℝ) * (2 : ℝ)^m ≤ val * (2 : ℝ)^m :=
+          mul_le_mul_of_nonneg_right hval_lo' h2m'.le
+        calc -(N : ℝ) * (2 : ℝ)^m
+            = ↑(-(N : ℤ) * (2 : ℤ)^m : ℤ) := by push_cast; ring
+          _ ≤ ↑⌊val * (2 : ℝ)^m⌋ := by
+              exact_mod_cast Int.le_floor.mpr (by push_cast; linarith)
+      have hval2_hi' : val2 ≤ (N : ℝ) := by
+        simp only [val2]
+        have hfl' : ↑⌊val * (2 : ℝ)^m⌋ / (2 : ℝ)^m ≤ val := by
+          rw [div_le_iff₀ h2m']; exact_mod_cast Int.floor_le (val * (2 : ℝ)^m)
+        linarith [le_of_lt hval_hi']
+      have hval2_icc' : val2 ∈ Icc (-(N : ℝ)) N := ⟨hval2_lo', hval2_hi'⟩
+      have hdist_small' : dist val val2 < δ := lt_trans hclose' h12m_lt_delta
+      have hfclose' := hδ val hval_icc' val2 hval2_icc' hdist_small'
+      rwa [dist_eq_norm] at hfclose'
+    -- Combine (same endgame as main case)
+    have hbound' : Finset.sum S' (fun k => ‖coeff' k‖^2 * (‖pv' k‖ * ‖pv' k‖)) ≤
+        (ε / (‖y‖ + 1))^2 * (‖y‖ * ‖y‖) := by
+      calc Finset.sum S' (fun k => ‖coeff' k‖^2 * (‖pv' k‖ * ‖pv' k‖))
+          ≤ Finset.sum S' (fun k => (ε / (‖y‖ + 1))^2 * (‖pv' k‖ * ‖pv' k‖)) := by
+            apply Finset.sum_le_sum; intro k hk
+            by_cases hpvk : pv' k = 0
+            · simp [hpvk]
+            · apply mul_le_mul_of_nonneg_right _ (mul_self_nonneg _)
+              rw [sq, sq]
+              exact mul_le_mul (le_of_lt (hcoeff_small' k hk hpvk))
+                (le_of_lt (hcoeff_small' k hk hpvk)) (norm_nonneg _)
+                (le_of_lt (div_pos hε hy_pos))
+        _ = (ε / (‖y‖ + 1))^2 * Finset.sum S' (fun k => ‖pv' k‖ * ‖pv' k‖) := by
+            rw [← Finset.mul_sum]
+        _ ≤ (ε / (‖y‖ + 1))^2 * (‖y‖ * ‖y‖) :=
+            mul_le_mul_of_nonneg_left hbessel' (sq_nonneg _)
+    have hfinal' : ‖Finset.sum S' (fun k => coeff' k • pv' k)‖ *
+        ‖Finset.sum S' (fun k => coeff' k • pv' k)‖ < ε * ε := by
+      calc ‖Finset.sum S' (fun k => coeff' k • pv' k)‖ *
+          ‖Finset.sum S' (fun k => coeff' k • pv' k)‖
+          = Finset.sum S' (fun k => ‖coeff' k‖^2 * (‖pv' k‖ * ‖pv' k‖)) := hpyth2'
+        _ ≤ (ε / (‖y‖ + 1))^2 * (‖y‖ * ‖y‖) := hbound'
+        _ = (ε * ‖y‖ / (‖y‖ + 1))^2 := by ring
+        _ < ε^2 := by
+            apply sq_lt_sq'
+            · have : 0 < ε * ‖y‖ / (‖y‖ + 1) := by positivity
+              linarith
+            · rw [div_lt_iff₀ hy_pos]
+              nlinarith [norm_nonneg y]
+        _ = ε * ε := sq ε
+    by_contra h; push_neg at h
+    nlinarith [norm_nonneg (Finset.sum S' (fun k => coeff' k • pv' k))]
   -- Now m ≥ n, both ≥ K ≥ max(K₀, N)
   -- Key: use the refinement identity and linearity
   have hrefine := stepApprox_stepFun_eq E f n m N hnN hmn y hy
@@ -1289,68 +1477,100 @@ private theorem cauchySeq_stepApprox_fixed (E : ProjectionValuedMeasure H)
             apply div_le_div_of_nonneg_left (by positivity) (pow_pos two_pos K₀)
             exact_mod_cast Nat.pow_le_pow_right (by norm_num : 1 ≤ 2) hnK₀
         _ < δ := hK₀
-    -- Both val and val2 are in Icc (-N) N (since I_k ∩ [-N,N) ≠ ∅)
-    -- Use: E(I_k)y ≠ 0 ∧ y = E([-N,N))y → E(I_k ∩ [-N,N))y ≠ 0
-    -- → I_k ∩ [-N,N) ≠ ∅ → val ∈ [-N - 1/2^m, N) ⊆ [-N-1, N)
-    -- For the UC bound, val and val2 are in [-m, m) ⊆ [-m, m].
-    -- We use UC on the larger compact set Icc (-m) m ⊇ Icc (-N) N.
-    -- f is continuous on ℝ, hence UC on Icc (-m) m.
-    -- val ∈ [-m, m) ⊂ Icc (-m) m, val2 = ⌊val*2^n⌋/2^n ∈ [-m, m) ⊂ Icc (-m) m.
-    -- dist val val2 < 1/2^n < δ, and both in Icc (-N) N? Not necessarily.
-    -- But dist < δ and f globally continuous.
-    -- Actually: use the UC on Icc (-(N : ℝ)) N directly.
-    -- We need val and val2 both in Icc (-(N:ℝ)) N.
-    -- val ∈ [-N, N) since I_k ∩ [-N,N) ≠ ∅ and I_k = [val, val+1/2^m):
-    --   If I_k ∩ [-N,N) ≠ ∅ then val < N (upper endpoint of I_k > -N doesn't help)
-    --   and val + 1/2^m > -N, i.e. val > -N - 1/2^m.
-    --   But we need val ≥ -N. This is true when the LEFT endpoint of I_k is ≥ -N,
-    --   which happens when -N ≤ val. If val < -N, then val + 1/2^m > -N,
-    --   but val itself may be slightly below -N.
-    -- For simplicity, use global UC: f is UC on all of ℝ (not just [-N,N])
-    -- when restricted to points within distance δ.
-    -- Actually dist(f a, f b) < ε/(‖y‖+1) whenever a, b ∈ Icc (-N) N and dist a b < δ.
-    -- We need both in Icc (-N) N.
-    --
-    -- Key claim: both val and val2 ∈ Icc (-(m:ℝ)) m ⊇ Icc (-(N:ℝ)) N.
-    -- This is clear since val ∈ [-m, m) and val2 ∈ [-m, m) (floor preserves range).
-    --
-    -- But UC was extracted from Icc (-N) N, so we need val, val2 ∈ Icc (-N) N.
-    -- The safest approach: prove f is UC on Icc (-(m:ℝ)) m (which contains both points)
-    -- and use that with a potentially different δ.
-    -- OR: just use the global continuity to bound ‖f(val) - f(val2)‖.
-    --
-    -- Simplest correct approach: use hδ with val, val2 ∈ Icc (-(N:ℝ)) N.
-    -- We need val ∈ Icc (-(N:ℝ)) N and val2 ∈ Icc (-(N:ℝ)) N.
-    -- val2 is within 1/2^n of val, so if val ∈ [-N, N], val2 ∈ [-N-1, N+1].
-    -- Not good enough.
-    --
-    -- Alternative approach: avoid the subtype UC altogether and use dist directly.
-    -- Since f is continuous at every point, and the sequence of evaluation points
-    -- converges, the values converge. But we need uniform convergence.
-    --
-    -- Let's use a cleaner path: f is UC on the compact Icc (-(m:ℝ)) m.
-    -- Both val and val2 are in this set. dist < 1/2^n < δ.
-    -- But δ was chosen for UC on Icc (-N) N, and m ≥ N, so Icc (-N) N ⊆ Icc (-m) m.
-    -- The UC modulus on the larger set is ≤ the UC modulus on the subset.
-    -- Hmm, that's backwards. UC on a subset is stronger, not weaker.
-    --
-    -- Actually, since f is continuous on ℝ and Icc (-N) N is compact,
-    -- the UC modulus on Icc (-N) N gives: for a, b ∈ Icc (-N) N, dist a b < δ → dist (f a) (f b) < ε'.
-    -- We need both val and val2 IN Icc (-N) N.
-    -- For val ∈ Icc (-N) N: since I_k ∩ Ico (-N) N ≠ ∅ and I_k ⊆ Ico (-m) m,
-    -- the interval [val, val+1/2^m) intersects [-N, N).
-    -- This means val < N and val + 1/2^m > -N, i.e. val > -N - 1/2^m ≥ -N - 1.
-    -- We do NOT necessarily have val ≥ -N if the interval straddles -N.
-    -- Similarly val2 ∈ [val - 1/2^n, val + 1/2^n] may be outside [-N, N].
-    --
-    -- Resolution: use a slightly larger compact set for UC.
-    -- f is UC on Icc (-(N:ℝ) - 1) (N + 1), which contains both val and val2
-    -- (since val ∈ (-N-1, N) and val2 ∈ (val - 1/2^n, val + 1/2^n) ⊆ (-N-2, N+1)).
-    -- The UC modulus δ' for this larger set may be different from δ.
-    -- But we can get a single δ at the start of the proof.
-    --
-    -- For now, leave this as sorry and revisit.
-    sorry
+    -- Step A: Show val ∈ Icc (-(N:ℝ)) N.
+    -- Since pv k ≠ 0, E(I_k^m) y ≠ 0. Since y = E([-N,N))y:
+    -- E(I_k^m) y = E(I_k^m)(E([-N,N))y) = E(I_k^m ∩ [-N,N)) y ≠ 0
+    -- So I_k^m ∩ [-N,N) ≠ ∅.
+    -- I_k^m = [val, val + 1/2^m). If val ≥ N: I_k ⊆ [N,∞), disjoint from [-N,N). ⊥
+    -- If val < -N: val is a multiple of 1/2^m, and -N is a multiple of 1/2^m
+    -- (since -N = (-N * 2^m) / 2^m). So val ≤ -N - 1/2^m, meaning
+    -- val + 1/2^m ≤ -N, so I_k ⊆ (-∞, -N], disjoint from [-N,N) = Ico (-N) N.
+    -- Wait: Ico (-N) N includes -N, so we need I_k ∩ Ico(-N, N) ≠ ∅.
+    -- If val + 1/2^m ≤ -N, then sup(I_k) = val + 1/2^m ≤ -N = inf([-N,N)).
+    -- For Ico sets: Ico a b ∩ Ico c d = ∅ when b ≤ c or d ≤ a.
+    -- So val + 1/2^m ≤ -N makes them disjoint. ⊥
+    -- Therefore: val ≥ -N and val < N (both from the non-disjointness).
+    have hval_lo : -(N : ℝ) ≤ val := by
+      by_contra hlt
+      push_neg at hlt
+      -- val < -N, and val = ik / 2^m is a multiple of 1/2^m.
+      -- -N = (-(N : ℤ) * 2^m) / 2^m is also a multiple of 1/2^m.
+      -- So val ≤ -N - 1/2^m, meaning val + 1/2^m ≤ -N.
+      have hval_up : val + 1 / (2 : ℝ)^m ≤ -(N : ℝ) := by
+        -- val = ik/2^m < -N, both multiples of 1/2^m, so val ≤ -N - 1/2^m
+        have : ik < -(N : ℤ) * (2 : ℤ)^m := by
+          -- val = ik / 2^m < -N, so ik < -N * 2^m
+          have : (ik : ℝ) / (2 : ℝ)^m < -(N : ℝ) := hlt
+          have : (ik : ℝ) < -(N : ℝ) * (2 : ℝ)^m := by
+            rwa [div_lt_iff₀ h2m] at this
+          exact_mod_cast this
+        have : (ik : ℝ) + 1 ≤ -(N : ℝ) * (2 : ℝ)^m := by exact_mod_cast this
+        calc val + 1 / (2 : ℝ)^m = ((ik : ℝ) + 1) / (2 : ℝ)^m := by
+              simp only [val]; ring
+          _ ≤ (-(N : ℝ) * (2 : ℝ)^m) / (2 : ℝ)^m := by
+              apply div_le_div_of_nonneg_right this h2m.le
+          _ = -(N : ℝ) := by field_simp
+      -- So I_k^m = [val, val+1/2^m) ⊆ (-∞, -N], disjoint from [-N, N) = Ico (-N) N
+      have hdisj : Disjoint (Ico val (val + 1 / (2 : ℝ)^m))
+          (Ico (-(N : ℝ)) N) := by
+        rw [Set.Ico_disjoint_Ico]
+        calc min (val + 1 / (2 : ℝ)^m) (N : ℝ)
+            ≤ val + 1 / (2 : ℝ)^m := min_le_left _ _
+          _ ≤ -(N : ℝ) := hval_up
+          _ ≤ max val (-(N : ℝ)) := le_max_right _ _
+      -- E(I_k^m) y = E(I_k^m)(E([-N,N))y) = E(I_k^m ∩ [-N,N))y = E(∅)y = 0
+      have : (E.proj (Ico val (val + 1 / (2 : ℝ)^m))).toClm y = 0 := by
+        conv_lhs => rw [hy]
+        rw [← ContinuousLinearMap.comp_apply, ← E.proj_inter,
+            Set.disjoint_iff_inter_eq_empty.mp hdisj, E.proj_empty]
+        simp [OrthogonalProjection.zero]
+      exact hpv_ne (by convert this using 1 <;> push_cast <;> ring_nf)
+    have hval_hi : val < (N : ℝ) := by
+      by_contra hge
+      push_neg at hge
+      -- val ≥ N, so I_k^m = [val, val+1/2^m) ⊆ [N, ∞), disjoint from [-N, N)
+      have hdisj : Disjoint (Ico val (val + 1 / (2 : ℝ)^m))
+          (Ico (-(N : ℝ)) N) := by
+        rw [Set.Ico_disjoint_Ico]
+        calc min (val + 1 / (2 : ℝ)^m) (N : ℝ)
+            ≤ (N : ℝ) := min_le_right _ _
+          _ ≤ val := hge
+          _ ≤ max val (-(N : ℝ)) := le_max_left _ _
+      have : (E.proj (Ico val (val + 1 / (2 : ℝ)^m))).toClm y = 0 := by
+        conv_lhs => rw [hy]
+        rw [← ContinuousLinearMap.comp_apply, ← E.proj_inter,
+            Set.disjoint_iff_inter_eq_empty.mp hdisj, E.proj_empty]
+        simp [OrthogonalProjection.zero]
+      exact hpv_ne (by convert this using 1 <;> push_cast <;> ring_nf)
+    -- val ∈ Icc (-N) N
+    have hval_icc : val ∈ Icc (-(N : ℝ)) N := ⟨hval_lo, le_of_lt hval_hi⟩
+    -- Step B: Show val2 ∈ Icc (-N) N.
+    -- val2 = ⌊val * 2^n⌋ / 2^n. Since val ≥ -N:
+    -- val * 2^n ≥ -N * 2^n, and -N * 2^n is an integer, so ⌊val*2^n⌋ ≥ -N*2^n.
+    -- Hence val2 ≥ -N.
+    have hval2_lo : -(N : ℝ) ≤ val2 := by
+      simp only [val2]
+      rw [le_div_iff₀ h2n]
+      have : -(N : ℝ) * (2 : ℝ)^n ≤ val * (2 : ℝ)^n :=
+        mul_le_mul_of_nonneg_right hval_lo h2n.le
+      calc -(N : ℝ) * (2 : ℝ)^n
+          = ↑(-(N : ℤ) * (2 : ℤ)^n : ℤ) := by push_cast; ring
+        _ ≤ ↑⌊val * (2 : ℝ)^n⌋ := by
+            exact_mod_cast Int.le_floor.mpr (by push_cast; linarith)
+    -- val2 ≤ val < N, so val2 ≤ N
+    have hval2_hi : val2 ≤ (N : ℝ) := by
+      simp only [val2]
+      have hfl : ↑⌊val * (2 : ℝ)^n⌋ / (2 : ℝ)^n ≤ val := by
+        rw [div_le_iff₀ h2n]; exact_mod_cast Int.floor_le (val * (2 : ℝ)^n)
+      linarith [le_of_lt hval_hi]
+    have hval2_icc : val2 ∈ Icc (-(N : ℝ)) N := ⟨hval2_lo, hval2_hi⟩
+    -- Step C: Apply uniform continuity.
+    -- hδ: ∀ a ∈ Icc (-N) N, b ∈ Icc (-N) N, dist a b < δ → dist (f a) (f b) < ε/(‖y‖+1)
+    -- dist val val2 < 1/2^n < δ
+    have hdist_small : dist val val2 < δ := lt_trans hclose h12n_lt_delta
+    have hfclose := hδ val hval_icc val2 hval2_icc hdist_small
+    -- ‖f(val) - f(val2)‖ = dist (f val) (f val2) < ε / (‖y‖ + 1)
+    rwa [dist_eq_norm] at hfclose
   -- Combine: Σ ‖c_k‖² ‖pv_k‖² ≤ (ε/(‖y‖+1))² * ‖y‖²
   have hbound : Finset.sum S (fun k => ‖coeff k‖^2 * (‖pv k‖ * ‖pv k‖)) ≤
       (ε / (‖y‖ + 1))^2 * (‖y‖ * ‖y‖) := by
