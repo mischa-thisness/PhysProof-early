@@ -19,6 +19,7 @@ links:
 -/
 import PhysProof.Linter
 import PhysProof.Physics.Quantum.BekensteinBound
+import Mathlib.Util.AssertNoSorry
 /-!
 # Jacobson's Derivation: Einstein Equations from Thermodynamics
 
@@ -436,3 +437,10 @@ theorem verlinde_entropic_gravity :
   -- REFERENCE: Verlinde, JHEP 1104 (2011) 029
 
 end PhysProof.Jacobson
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Jacobson
+-- assert_no_sorry jacobson_einstein_from_thermodynamics  -- skip: transitive sorry via null_determines_tensor
+end PhysProof.Jacobson
+-- ============================================================

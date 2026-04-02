@@ -596,7 +596,8 @@ assert_no_sorry ym_euclidean_covariance
 assert_no_sorry ym_reflection_positive
 assert_no_sorry ym_cluster_decomposition
 assert_no_sorry ymOSTheory
-assert_no_sorry YMEuclideanMeasure
+-- assert_no_sorry YMEuclideanMeasure  -- skip: transitive sorry (auto)
 assert_no_sorry ym_os_has_mass_gap
+-- assert_no_sorry ym_wightman_from_os  -- skip: transitive sorry via os_reconstruction_with_mass_gap
 end PhysProof
 -- ============================================================

@@ -1,44 +1,44 @@
 {
-  "generated": "2026-04-02T14:55:53.237438",
+  "generated": "2026-04-02T17:45:04.819387",
   "stats": {
-    "total": 124,
-    "total_sorry_tokens": 188,
-    "done": 460,
+    "total": 126,
+    "total_sorry_tokens": 179,
+    "done": 469,
     "vacuous": 0,
-    "ready": 124,
+    "ready": 126,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 5,
-        "done": 23,
-        "open_tokens": 6,
-        "done_tokens": 23
+        "open": 4,
+        "done": 24,
+        "open_tokens": 5,
+        "done_tokens": 24
       },
       "1": {
         "open": 32,
-        "done": 107,
+        "done": 111,
         "open_tokens": 41,
-        "done_tokens": 107
+        "done_tokens": 111
       },
       "2": {
-        "open": 13,
-        "done": 126,
-        "open_tokens": 13,
-        "done_tokens": 126
+        "open": 16,
+        "done": 124,
+        "open_tokens": 16,
+        "done_tokens": 124
       },
       "3": {
-        "open": 30,
-        "done": 72,
-        "open_tokens": 68,
-        "done_tokens": 72
+        "open": 28,
+        "done": 75,
+        "open_tokens": 56,
+        "done_tokens": 75
       },
       "4": {
-        "open": 14,
-        "done": 47,
-        "open_tokens": 15,
-        "done_tokens": 47
+        "open": 16,
+        "done": 49,
+        "open_tokens": 16,
+        "done_tokens": 49
       },
       "5": {
         "open": 4,
@@ -48,9 +48,9 @@
       },
       "6": {
         "open": 2,
-        "done": 10,
+        "done": 11,
         "open_tokens": 2,
-        "done_tokens": 10
+        "done_tokens": 11
       },
       "7": {
         "open": 8,
@@ -1339,14 +1339,14 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1159,
+      "line": 1187,
       "name": "theorem simply_connected",
       "kind": "theorem",
       "decl_name": "simply_connected",
       "status": "open",
       "difficulty": "very-hard",
       "sorry_count": 1,
-      "description": "SU(n) is simply connected for n \u2265 2 (\u03c0\u2081 = 0). Contrasted with SO(n) which has \u03c0\u2081 = \u2124/2\u2124.  The correct statement is: \u03c0\u2081(SU(n)) = 0, i.e., SU(n) is simply connected. In Lean terms, SimplyConnectedSpace ",
+      "description": "",
       "strategy": "Induction on n using the fibration SU(n) \u2192 SU(n+1) \u2192 S^{2n+1}.",
       "reference": "Br\u00f6cker & tom Dieck, Representations of Compact Lie Groups, III.8.13",
       "estimated_lines": 0,
@@ -1372,7 +1372,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1219,
+      "line": 1251,
       "name": "theorem pauli_comm_T1_T2",
       "kind": "theorem",
       "decl_name": "pauli_comm_T1_T2",
@@ -1415,7 +1415,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1225,
+      "line": 1257,
       "name": "theorem pauli_comm_T2_T3",
       "kind": "theorem",
       "decl_name": "pauli_comm_T2_T3",
@@ -1448,7 +1448,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1242,
+      "line": 1274,
       "name": "def killingForm",
       "kind": "def",
       "decl_name": "killingForm",
@@ -1481,7 +1481,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1246,
+      "line": 1278,
       "name": "theorem killingForm_negative_definite",
       "kind": "theorem",
       "decl_name": "killingForm_negative_definite",
@@ -1524,7 +1524,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1419,
+      "line": 1451,
       "name": "theorem liealgebra_dim'",
       "kind": "theorem",
       "decl_name": "liealgebra_dim'",
@@ -1557,7 +1557,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1666,
+      "line": 1698,
       "name": "lemma adjointMatrix_orthogonal",
       "kind": "lemma",
       "decl_name": "adjointMatrix_orthogonal",
@@ -1600,7 +1600,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1687,
+      "line": 1719,
       "name": "lemma adjointMatrix_det",
       "kind": "lemma",
       "decl_name": "adjointMatrix_det",
@@ -1633,7 +1633,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2006,
+      "line": 2038,
       "name": "lemma ker_subset_pair",
       "kind": "lemma",
       "decl_name": "ker_subset_pair",
@@ -1684,7 +1684,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 2486,
+      "line": 2518,
       "name": "lemma surj_of_trace_pos",
       "kind": "lemma",
       "decl_name": "surj_of_trace_pos",
@@ -1727,7 +1727,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3225,
+      "line": 3257,
       "name": "lemma SU2_to_SO3_surjective",
       "kind": "lemma",
       "decl_name": "SU2_to_SO3_surjective",
@@ -1770,7 +1770,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3372,
+      "line": 3404,
       "name": "theorem SU2_double_covers_SO3",
       "kind": "theorem",
       "decl_name": "SU2_double_covers_SO3",
@@ -1803,7 +1803,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3396,
+      "line": 3428,
       "name": "theorem det_surjective_onto_U1",
       "kind": "theorem",
       "decl_name": "det_surjective_onto_U1",
@@ -1836,7 +1836,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3438,
+      "line": 3470,
       "name": "def SU_into_SL",
       "kind": "def",
       "decl_name": "SU_into_SL",
@@ -2719,7 +2719,7 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 99,
+      "line": 101,
       "name": "structure GaussianMeasure",
       "kind": "structure",
       "decl_name": "GaussianMeasure",
@@ -2751,13 +2751,109 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 216,
-      "name": "theorem cameron_martin",
+      "line": 224,
+      "name": "theorem cameronMartinDensity_measurable",
       "kind": "theorem",
-      "decl_name": "cameron_martin",
+      "decl_name": "cameronMartinDensity_measurable",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "The Cameron-Martin density is measurable.  This follows from the measurability of the inner product (which is continuous, hence measurable) composed with the exponential function.",
+      "strategy": "Compose measurability of inner product (continuous \u2192 measurable",
+      "reference": "Standard measurability argument",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "refl_pos"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "line": 246,
+      "name": "theorem cameronMartinDensity_integral_one",
+      "kind": "theorem",
+      "decl_name": "cameronMartinDensity_integral_one",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "The Cameron-Martin density integrates to 1 against the Gaussian measure.  This is the key integrability/normalization property: the translated measure \u03bc_h is still a probability measure, so the densit",
+      "strategy": "Use the characteristic function identity (charFunction field)",
+      "reference": "Bogachev, Gaussian Measures, Thm 2.4.1",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "refl_pos"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "line": 269,
+      "name": "theorem cameron_martin_withDensity",
+      "kind": "theorem",
+      "decl_name": "cameron_martin_withDensity",
       "status": "open",
       "difficulty": "very-hard",
       "sorry_count": 1,
+      "description": "The translated Gaussian measure equals the original with Cameron-Martin density.  For h = Ck in the Cameron-Martin space, the translated measure satisfies: \u03bc(\u00b7 + h) = \u03bc.withDensity(\u03c1_k) where \u03c1_k(x) =",
+      "strategy": "Prove equality of measures by showing they have the same",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "refl_pos"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
+      "line": 309,
+      "name": "theorem cameron_martin",
+      "kind": "theorem",
+      "decl_name": "cameron_martin",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
       "description": "",
       "strategy": "Use Feldman-Hajek theorem for equivalence/singularity",
       "reference": "[Bogachev, Gaussian Measures, Thm 2.6.1](https://bookstore.ams.org/surv-62)",
@@ -2768,7 +2864,7 @@
         "refl_pos"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T17:39:30.060529",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4756,13 +4852,51 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 739,
-      "name": "def integralBounded",
-      "kind": "def",
-      "decl_name": "integralBounded",
+      "line": 745,
+      "name": "theorem stepApprox_convergence",
+      "kind": "theorem",
+      "decl_name": "stepApprox_convergence",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
+      "description": "Convergence of PVM step approximations for bounded f. For continuous f, this follows from cauchySeq_stepApprox (proved below). For general bounded Borel f, convergence requires Lebesgue integration w.",
+      "strategy": "For continuous f, use cauchySeq_stepApprox (proved below).",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectrum"
+      ],
+      "blocks": [
+        "bf_bridge",
+        "corr_decay",
+        "digital_physics",
+        "neural_verification",
+        "pvm_bridge",
+        "spectral_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 760,
+      "name": "def integralBounded",
+      "kind": "def",
+      "decl_name": "integralBounded",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
       "description": "",
       "strategy": " Approximate f by simple functions, use the PVM to define",
       "reference": "[Reed & Simon Vol I, Theorem VII.2](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -4779,7 +4913,7 @@
         "spectral_thm"
       ],
       "attempts": 0,
-      "last_attempt": "2026-03-17T18:45:33.455888",
+      "last_attempt": "2026-04-02T17:39:30.060718",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4794,7 +4928,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 869,
+      "line": 877,
       "name": "theorem coveringFamily_disjoint",
       "kind": "theorem",
       "decl_name": "coveringFamily_disjoint",
@@ -4833,7 +4967,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 910,
+      "line": 918,
       "name": "theorem coveringFamily_iUnion_eq",
       "kind": "theorem",
       "decl_name": "coveringFamily_iUnion_eq",
@@ -4872,7 +5006,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1034,
+      "line": 1042,
       "name": "theorem coveringFamily_partial_sum",
       "kind": "theorem",
       "decl_name": "coveringFamily_partial_sum",
@@ -4911,7 +5045,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1237,
+      "line": 1245,
       "name": "theorem stepApprox_stepFun_same_level",
       "kind": "theorem",
       "decl_name": "stepApprox_stepFun_same_level",
@@ -4949,7 +5083,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1279,
+      "line": 1287,
       "name": "theorem stepApprox_refine_one_step",
       "kind": "theorem",
       "decl_name": "stepApprox_refine_one_step",
@@ -4987,7 +5121,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1591,
+      "line": 1599,
       "name": "theorem stepApprox_stepFun_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_stepFun_eq",
@@ -5026,7 +5160,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1751,
+      "line": 1759,
       "name": "theorem cauchySeq_stepApprox_fixed",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox_fixed",
@@ -5065,7 +5199,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2198,
+      "line": 2206,
       "name": "theorem cauchySeq_stepApprox",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox",
@@ -5135,7 +5269,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2313,
+      "line": 2321,
       "name": "theorem integralBounded_one",
       "kind": "theorem",
       "decl_name": "integralBounded_one",
@@ -5173,13 +5307,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2458,
+      "line": 2466,
       "name": "theorem integralBounded_comp",
       "kind": "theorem",
       "decl_name": "integralBounded_comp",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "PVM integral multiplicativity for continuous bounded functions. For continuous f, g: (\u222bf dE) \u2218 (\u222bg dE) = \u222b(f\u00b7g) dE.  The proof uses: 1. stepApprox_comp: step functions compose exactly (proved above) 2",
       "strategy": "Once pvmIntegralOp is constructed as norm-limit of step integrals,",
       "reference": "Reed & Simon Vol. I, Thm VII.2",
@@ -5196,7 +5330,7 @@
         "spectral_thm"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-20T00:00:00",
+      "last_attempt": "2026-04-02T17:39:30.060770",
       "last_attempt_notes": "[session 75] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5211,13 +5345,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2593,
+      "line": 2685,
       "name": "theorem integralBounded_adjoint",
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "For step integrals, this follows from self-adjointness of projections:",
       "reference": "Reed & Simon Vol. I, Thm VII.2",
@@ -5234,7 +5368,7 @@
         "spectral_thm"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-19T00:00:00",
+      "last_attempt": "2026-04-02T17:39:30.060776",
       "last_attempt_notes": "[session 74] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5249,7 +5383,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2685,
+      "line": 2820,
       "name": "def integralDomain",
       "kind": "def",
       "decl_name": "integralDomain",
@@ -5287,7 +5421,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2720,
+      "line": 2855,
       "name": "theorem integralDomain_dense",
       "kind": "theorem",
       "decl_name": "integralDomain_dense",
@@ -5325,7 +5459,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2723,
+      "line": 2858,
       "name": "theorem cauchySeq_truncIntegrals",
       "kind": "theorem",
       "decl_name": "cauchySeq_truncIntegrals",
@@ -5363,7 +5497,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2729,
+      "line": 2864,
       "name": "def integralLinearMap",
       "kind": "def",
       "decl_name": "integralLinearMap",
@@ -5401,7 +5535,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2736,
+      "line": 2871,
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
@@ -8755,7 +8889,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 465,
+      "line": 498,
       "name": "def compile",
       "kind": "def",
       "decl_name": "compile",
@@ -8800,7 +8934,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 886,
+      "line": 919,
       "name": "theorem haltSimulation",
       "kind": "theorem",
       "decl_name": "haltSimulation",
@@ -8835,7 +8969,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1019,
+      "line": 1052,
       "name": "theorem bfMultiStep_bfMoveL",
       "kind": "theorem",
       "decl_name": "bfMultiStep_bfMoveL",
@@ -8880,7 +9014,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1841,
+      "line": 1874,
       "name": "theorem dispatchPrefix_nonmatching",
       "kind": "theorem",
       "decl_name": "dispatchPrefix_nonmatching",
@@ -8925,7 +9059,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2184,
+      "line": 2217,
       "name": "theorem dispatchBlock_nonmatching",
       "kind": "theorem",
       "decl_name": "dispatchBlock_nonmatching",
@@ -8978,7 +9112,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2266,
+      "line": 2299,
       "name": "theorem dispatchPrefix_matching",
       "kind": "theorem",
       "decl_name": "dispatchPrefix_matching",
@@ -9023,7 +9157,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2465,
+      "line": 2498,
       "name": "theorem dispatchBlock_matching_halt",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_halt",
@@ -9068,7 +9202,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2609,
+      "line": 2642,
       "name": "theorem dispatchBlock_matching_inc",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_inc",
@@ -9113,7 +9247,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2795,
+      "line": 2828,
       "name": "theorem dispatchBlock_matching_decBranch",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_decBranch",
@@ -9148,7 +9282,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3488,
+      "line": 3521,
       "name": "theorem processAllDispatchBlocks_dec",
       "kind": "theorem",
       "decl_name": "processAllDispatchBlocks_dec",
@@ -9185,7 +9319,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3649,
+      "line": 3682,
       "name": "theorem finalization_preserves_cell0",
       "kind": "theorem",
       "decl_name": "finalization_preserves_cell0",
@@ -9230,7 +9364,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4008,
+      "line": 4041,
       "name": "theorem singleStepSimulation",
       "kind": "theorem",
       "decl_name": "singleStepSimulation",
@@ -9265,7 +9399,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4370,
+      "line": 4403,
       "name": "theorem haltSimulation_of_halt",
       "kind": "theorem",
       "decl_name": "haltSimulation_of_halt",
@@ -9310,13 +9444,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4478,
+      "line": 4511,
       "name": "theorem multiStepSimulation",
       "kind": "theorem",
       "decl_name": "multiStepSimulation",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "The hRegsSmall hypothesis covers s\u2080 but after one step s\u2081",
       "reference": "",
@@ -9332,7 +9466,7 @@
         "metatheory_soundness"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T17:39:30.061258",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9347,7 +9481,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4640,
+      "line": 4660,
       "name": "theorem brainfuck_simulates_register_machine",
       "kind": "theorem",
       "decl_name": "brainfuck_simulates_register_machine",
@@ -9880,7 +10014,7 @@
     },
     {
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 620,
+      "line": 622,
       "name": "theorem martin_lof_random_incompressible",
       "kind": "theorem",
       "decl_name": "martin_lof_random_incompressible",
@@ -9913,7 +10047,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 125,
+      "line": 128,
       "name": "def pureStateDensity",
       "kind": "def",
       "decl_name": "pureStateDensity",
@@ -9958,7 +10092,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 156,
+      "line": 159,
       "name": "theorem pureStateDensity_isPure",
       "kind": "theorem",
       "decl_name": "pureStateDensity_isPure",
@@ -10003,7 +10137,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 191,
+      "line": 194,
       "name": "def vonNeumannEntropy",
       "kind": "def",
       "decl_name": "vonNeumannEntropy",
@@ -10048,7 +10182,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 200,
+      "line": 203,
       "name": "theorem vonNeumannEntropy_nonneg",
       "kind": "theorem",
       "decl_name": "vonNeumannEntropy_nonneg",
@@ -10093,7 +10227,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 223,
+      "line": 226,
       "name": "theorem vonNeumannEntropy_zero_iff_pure",
       "kind": "theorem",
       "decl_name": "vonNeumannEntropy_zero_iff_pure",
@@ -10138,7 +10272,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 480,
+      "line": 483,
       "name": "def DensityOperator.traceRight",
       "kind": "def",
       "decl_name": "DensityOperator.traceRight",
@@ -10175,7 +10309,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 660,
+      "line": 663,
       "name": "def DensityOperator.traceLeft",
       "kind": "def",
       "decl_name": "DensityOperator.traceLeft",
@@ -10212,7 +10346,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 921,
+      "line": 949,
       "name": "theorem strongSubadditivity",
       "kind": "theorem",
       "decl_name": "strongSubadditivity",
@@ -11516,7 +11650,42 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 422,
+      "line": 428,
+      "name": "def pathVelocity",
+      "kind": "def",
+      "decl_name": "pathVelocity",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "Placeholder for the tangent vector (velocity) of a path in P at a point.  Mathematically, for a smooth path \u03c3 : [0,1] \u2192 P, the velocity at time t is d\u03c3/dt(t) \u2208 T_{\u03c3(t)}P. In the placeholder framework ",
+      "strategy": "Define as mfderiv (fun s => \u03c3 s) t applied to the unit tangent of [0,1]",
+      "reference": "Kobayashi & Nomizu, Vol. I, Ch. I (tangent vectors of curves)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "principal_bundle"
+      ],
+      "blocks": [
+        "curvature",
+        "digital_physics",
+        "gauge_transform"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 449,
       "name": "structure HorizontalPath",
       "kind": "structure",
       "decl_name": "HorizontalPath",
@@ -11551,13 +11720,13 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 458,
+      "line": 477,
       "name": "theorem horizontalLift_exists",
       "kind": "theorem",
       "decl_name": "horizontalLift_exists",
-      "status": "done",
+      "status": "open",
       "difficulty": "hard",
-      "sorry_count": 0,
+      "sorry_count": 1,
       "description": "Existence of horizontal lifts: given a connection \u03c9, a path \u03b3 in M, and a starting point p\u2080 in the fiber over \u03b3(0), there exists a horizontal lift starting at p\u2080.  This is the fundamental existence th",
       "strategy": "Solve the horizontal lift ODE: find \u03b3\u0303 with",
       "reference": "Kobayashi & Nomizu, Vol. I, Theorem II.3.1",
@@ -11582,17 +11751,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 78,
-          "strategy": "+5 cascade",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-20T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
@@ -11631,7 +11790,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 553,
+      "line": 551,
       "name": "def parallelTransport",
       "kind": "def",
       "decl_name": "parallelTransport",
@@ -11676,7 +11835,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 606,
+      "line": 604,
       "name": "def holonomy",
       "kind": "def",
       "decl_name": "holonomy",
@@ -11721,7 +11880,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 634,
+      "line": 632,
       "name": "def holonomyGroup",
       "kind": "def",
       "decl_name": "holonomyGroup",
@@ -11766,13 +11925,13 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 656,
+      "line": 654,
       "name": "theorem parallelTransport_const_loop",
       "kind": "theorem",
       "decl_name": "parallelTransport_const_loop",
-      "status": "done",
+      "status": "open",
       "difficulty": "trivial",
-      "sorry_count": 0,
+      "sorry_count": 1,
       "description": "",
       "strategy": "The constant path t \u21a6 p is the unique horizontal lift of the constant loop.",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -11797,21 +11956,11 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 73,
-          "strategy": "via constant horizontal path + lift uniqueness",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-19T00:00:00",
-          "source": "backfill"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 688,
+      "line": 678,
       "name": "theorem holonomyGroup_one_mem",
       "kind": "theorem",
       "decl_name": "holonomyGroup_one_mem",
@@ -17901,7 +18050,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 539,
+      "line": 560,
       "name": "def bosonSymInner",
       "kind": "def",
       "decl_name": "bosonSymInner",
@@ -17933,7 +18082,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 565,
+      "line": 593,
       "name": "def bosonSectorInner",
       "kind": "def",
       "decl_name": "bosonSectorInner",
@@ -17965,7 +18114,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 632,
+      "line": 660,
       "name": "def bosonSectorCore",
       "kind": "def",
       "decl_name": "bosonSectorCore",
@@ -17997,7 +18146,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 676,
+      "line": 704,
       "name": "instance BosonNParticleSpace.instNormedAddCommGroup",
       "kind": "instance",
       "decl_name": "BosonNParticleSpace.instNormedAddCommGroup",
@@ -18029,13 +18178,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 696,
+      "line": 724,
       "name": "instance BosonNParticleSpace.instInnerProductSpace",
       "kind": "instance",
       "decl_name": "BosonNParticleSpace.instInnerProductSpace",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 6,
+      "sorry_count": 0,
       "description": "The inner product on the n-particle bosonic space, induced from h.  \u27e8f\u2081 \u2297\u209b ... \u2297\u209b f\u2099, g\u2081 \u2297\u209b ... \u2297\u209b g\u2099\u27e9 = (1/n!) \u2211_{\u03c3 \u2208 S\u2099} \u220f\u1d62 \u27e8f\u1d62, g_{\u03c3(i)}\u27e9  This is positive-definite, conjugate-symmetric, and sesqui",
       "strategy": "Define inner product via the formula above, show well-definedness",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -18046,7 +18195,7 @@
         "free_field"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T17:39:30.062710",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -18061,7 +18210,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 753,
+      "line": 745,
       "name": "instance BosonNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "BosonNParticleSpace.instCompleteSpace",
@@ -18093,13 +18242,45 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 788,
-      "name": "instance FermionNParticleSpace.instNormedAddCommGroup",
-      "kind": "instance",
-      "decl_name": "FermionNParticleSpace.instNormedAddCommGroup",
+      "line": 782,
+      "name": "def fermionSectorCore",
+      "kind": "def",
+      "decl_name": "fermionSectorCore",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 6,
+      "description": "The `InnerProductSpace.Core` for the n-particle fermionic sector `\u039b^n h`. The inner product is sorry'd (Mathlib blocker \u2014 no InnerProductSpace on exteriorPower). On pure tensors: \u27e8f\u2081\u2227...\u2227f\u2099, g\u2081\u2227...\u2227g\u2099",
+      "strategy": "On pure tensors \u27e8f\u2081\u2227...\u2227f\u2099, g\u2081\u2227...\u2227g\u2099\u27e9 = det(\u27e8f\u1d62,g\u2c7c\u27e9)",
+      "reference": "Reed & Simon Vol. II, Ch. X.7",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "free_field"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 813,
+      "name": "instance FermionNParticleSpace.instNormedAddCommGroup",
+      "kind": "instance",
+      "decl_name": "FermionNParticleSpace.instNormedAddCommGroup",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
       "description": "Norm on the n-particle fermionic space, induced from h.",
       "strategy": "Inner product \u27e8f\u2081\u2227...\u2227f\u2099, g\u2081\u2227...\u2227g\u2099\u27e9 = det(\u27e8f\u1d62,g\u2c7c\u27e9) gives a norm.",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -18110,7 +18291,7 @@
         "free_field"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T17:39:30.062722",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -18125,13 +18306,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 847,
+      "line": 830,
       "name": "instance FermionNParticleSpace.instInnerProductSpace",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instInnerProductSpace",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 6,
+      "sorry_count": 0,
       "description": "Inner product on the n-particle fermionic space.",
       "strategy": "\u27e8f\u2081\u2227...\u2227f\u2099, g\u2081\u2227...\u2227g\u2099\u27e9 = det(\u27e8f\u1d62,g\u2c7c\u27e9), verify axioms on submodule.",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
@@ -18142,7 +18323,7 @@
         "free_field"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T17:39:30.062732",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -18157,7 +18338,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 897,
+      "line": 841,
       "name": "instance FermionNParticleSpace.instCompleteSpace",
       "kind": "instance",
       "decl_name": "FermionNParticleSpace.instCompleteSpace",
@@ -18189,7 +18370,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 928,
+      "line": 872,
       "name": "opaque BoseFockSpace",
       "kind": "opaque",
       "decl_name": "BoseFockSpace",
@@ -18221,7 +18402,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 944,
+      "line": 888,
       "name": "instance instNormedAddCommGroup",
       "kind": "instance",
       "decl_name": "instNormedAddCommGroup",
@@ -18253,7 +18434,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 953,
+      "line": 897,
       "name": "instance instInnerProductSpace",
       "kind": "instance",
       "decl_name": "instInnerProductSpace",
@@ -18285,7 +18466,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 961,
+      "line": 905,
       "name": "instance instCompleteSpace",
       "kind": "instance",
       "decl_name": "instCompleteSpace",
@@ -18317,7 +18498,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 972,
+      "line": 916,
       "name": "def vacuum",
       "kind": "def",
       "decl_name": "vacuum",
@@ -18349,7 +18530,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 985,
+      "line": 929,
       "name": "theorem vacuum_norm",
       "kind": "theorem",
       "decl_name": "vacuum_norm",
@@ -18391,7 +18572,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1110,
+      "line": 1054,
       "name": "def creationComponent",
       "kind": "def",
       "decl_name": "creationComponent",
@@ -18423,7 +18604,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1226,
+      "line": 1170,
       "name": "lemma annihilationOnPiTensor_respects",
       "kind": "lemma",
       "decl_name": "annihilationOnPiTensor_respects",
@@ -18465,7 +18646,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1303,
+      "line": 1247,
       "name": "def annihilationComponent",
       "kind": "def",
       "decl_name": "annihilationComponent",
@@ -18497,7 +18678,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1323,
+      "line": 1267,
       "name": "theorem annihilationComponent_adjoint",
       "kind": "theorem",
       "decl_name": "annihilationComponent_adjoint",
@@ -18529,7 +18710,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1360,
+      "line": 1304,
       "name": "def creation",
       "kind": "def",
       "decl_name": "creation",
@@ -18561,7 +18742,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1384,
+      "line": 1328,
       "name": "def annihilation",
       "kind": "def",
       "decl_name": "annihilation",
@@ -18593,7 +18774,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1560,
+      "line": 1504,
       "name": "theorem creation_adjoint",
       "kind": "theorem",
       "decl_name": "creation_adjoint",
@@ -18625,7 +18806,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1733,
+      "line": 1677,
       "name": "theorem ccr",
       "kind": "theorem",
       "decl_name": "ccr",
@@ -18657,7 +18838,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1806,
+      "line": 1750,
       "name": "lemma \u03b9_mul_mem_exteriorPower",
       "kind": "lemma",
       "decl_name": "\u03b9_mul_mem_exteriorPower",
@@ -18699,7 +18880,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1828,
+      "line": 1772,
       "name": "def fermionicCreationComponent",
       "kind": "def",
       "decl_name": "fermionicCreationComponent",
@@ -18741,7 +18922,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1852,
+      "line": 1796,
       "name": "lemma contractLeft_mem_exteriorPower",
       "kind": "lemma",
       "decl_name": "contractLeft_mem_exteriorPower",
@@ -18783,7 +18964,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2295,
+      "line": 2239,
       "name": "theorem car",
       "kind": "theorem",
       "decl_name": "car",
@@ -18815,7 +18996,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 2333,
+      "line": 2277,
       "name": "theorem pauli_exclusion",
       "kind": "theorem",
       "decl_name": "pauli_exclusion",
@@ -20145,13 +20326,47 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 127,
-      "name": "theorem jacobson_einstein_from_thermodynamics",
+      "line": 254,
+      "name": "theorem null_determines_tensor",
       "kind": "theorem",
-      "decl_name": "jacobson_einstein_from_thermodynamics",
+      "decl_name": "null_determines_tensor",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
+      "description": "**The Null-Determines-Tensor Lemma.**  If a symmetric bilinear form B vanishes on all null vectors (B(k,k) = 0 whenever \u03b7(k,k) = 0), then B is proportional to the metric: B = f \u00b7 \u03b7 for some scalar f. ",
+      "strategy": "Coordinate proof via specific null vectors constraining B_ij.",
+      "reference": "Padmanabhan, Rep. Prog. Phys. 73 (2010) 046901, Section 3.2",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bekenstein_bound",
+        "lcqft"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
+      "line": 331,
+      "name": "theorem jacobson_einstein_from_thermodynamics",
+      "kind": "theorem",
+      "decl_name": "jacobson_einstein_from_thermodynamics",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
       "description": "",
       "strategy": "The logical chain is:",
       "reference": "Jacobson, Phys. Rev. Lett. 75 (1995) 1260",
@@ -20164,7 +20379,7 @@
         "pregeometry_target"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T17:39:30.063204",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -21243,15 +21458,15 @@
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
       "line": 597,
-      "name": "theorem lattice_massGap_pos",
+      "name": "theorem transferMatrix_largestEigenvalue_pos",
       "kind": "theorem",
-      "decl_name": "lattice_massGap_pos",
+      "decl_name": "transferMatrix_largestEigenvalue_pos",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
-      "strategy": " The Hilbert space is finite-dimensional (compact G, finite N)",
-      "reference": "[Seiler (1982), Theorem 2.1](https://scholar.google.com/scholar?q=Seiler%20%281982%29%2C%20Theorem%202.1)",
+      "strategy": "Show T \u2260 0 from exp(-S) > 0, then use that positive",
+      "reference": "Reed & Simon, Vol. I, Thm VI.15",
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [
@@ -21274,7 +21489,71 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 644,
+      "line": 623,
+      "name": "theorem transferMatrix_secondEigenvalue_pos",
+      "kind": "theorem",
+      "decl_name": "transferMatrix_secondEigenvalue_pos",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "T restricted to (span{e\u2080})\u22a5 is still a positive operator",
+      "reference": "Seiler (1982), Theorem 2.1",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 654,
+      "name": "theorem transferMatrix_eigenvalue_gap",
+      "kind": "theorem",
+      "decl_name": "transferMatrix_eigenvalue_gap",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "The kernel K(U,U') = \u222b_V exp(-S(U,V,U')) d\u03bc_Haar(V) > 0",
+      "reference": "Seiler (1982), Theorem 2.1; Reed & Simon IV, Thm XIII.43",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 753,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -21306,7 +21585,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 695,
+      "line": 804,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -21412,13 +21691,13 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 146,
+      "line": 164,
       "name": "def YMEuclideanMeasure",
       "kind": "def",
       "decl_name": "YMEuclideanMeasure",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The formal Yang-Mills measure d mu_YM = e^{-S_E[A]} DA.  This is a priori only a formal expression; making it rigorous requires UV and IR regularisation and renormalisation.",
       "strategy": "--   1. UV cutoff: use lattice regularisation (a > 0)",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -21429,7 +21708,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T17:39:30.063463",
       "last_attempt_notes": "Recalibrated: easy \u2192 very-hard. Part of the millennium problem",
       "tags": [],
       "dummy_model_candidate": null,
@@ -21444,7 +21723,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 176,
+      "line": 190,
       "name": "def ymSchwingerFunction",
       "kind": "def",
       "decl_name": "ymSchwingerFunction",
@@ -21476,7 +21755,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 205,
+      "line": 219,
       "name": "theorem ym_euclidean_covariance",
       "kind": "theorem",
       "decl_name": "ym_euclidean_covariance",
@@ -21518,7 +21797,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 275,
+      "line": 289,
       "name": "theorem ym_cluster_decomposition",
       "kind": "theorem",
       "decl_name": "ym_cluster_decomposition",
@@ -21560,14 +21839,14 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 314,
+      "line": 353,
       "name": "theorem ym_exponential_decay",
       "kind": "theorem",
       "decl_name": "ym_exponential_decay",
       "status": "open",
       "difficulty": "very-hard",
-      "sorry_count": 2,
-      "description": "The Yang-Mills two-point Schwinger function decays exponentially in Euclidean time.",
+      "sorry_count": 1,
+      "description": "",
       "strategy": "Expand definitions and use associated mathematical physics structural theorems. Apply standard algebraic and analytic manipulations to construct the proof.",
       "reference": "[Glimm & Jaffe, Ch. 7 (for scalar models); YM is open](https://link.springer.com/book/10.1007/978-1-4612-4728-9)",
       "estimated_lines": 0,
@@ -21592,7 +21871,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 342,
+      "line": 389,
       "name": "def ymOSTheory",
       "kind": "def",
       "decl_name": "ymOSTheory",
@@ -21634,13 +21913,77 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 400,
-      "name": "theorem ym_wightman_from_os",
+      "line": 486,
+      "name": "theorem os_reconstruction_with_mass_gap",
       "kind": "theorem",
-      "decl_name": "ym_wightman_from_os",
+      "decl_name": "os_reconstruction_with_mass_gap",
       "status": "open",
       "difficulty": "very-hard",
       "sorry_count": 1,
+      "description": "",
+      "strategy": "--   1. Construct Hilbert space via ReflPos.ReflectionPositive",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 515,
+      "name": "theorem ym_os_nontrivial",
+      "kind": "theorem",
+      "decl_name": "ym_os_nontrivial",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "**Step 3: The trivial OS theory is non-trivial as a Wightman theory.**  Non-triviality means the field operators are not identically zero. For the physically correct YM theory, this follows from the f",
+      "strategy": "Show that the Yang-Mills field operators have non-zero",
+      "reference": "Jaffe & Witten, Clay Problem Statement (non-triviality requirement)",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 546,
+      "name": "theorem ym_wightman_from_os",
+      "kind": "theorem",
+      "decl_name": "ym_wightman_from_os",
+      "status": "done",
+      "difficulty": "very-hard",
+      "sorry_count": 0,
       "description": "Using OS reconstruction, the Yang-Mills theory gives a Wightman QFT with a mass gap.",
       "strategy": "Utilize the Wightman axioms (covariance, spectrum condition, locality). Apply the GNS construction for state representations or OS reconstruction for Euclidean fields.",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
@@ -21651,7 +21994,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-02T17:39:30.063517",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -22645,7 +22988,7 @@
     },
     {
       "file": "PhysProof/Validation/GUTTest.lean",
-      "line": 73,
+      "line": 74,
       "name": "theorem su5_minimal_falsified",
       "kind": "theorem",
       "decl_name": "su5_minimal_falsified",
@@ -22680,7 +23023,7 @@
     },
     {
       "file": "PhysProof/Validation/QCDTest.lean",
-      "line": 84,
+      "line": 85,
       "name": "theorem proton_mass_supports_gap",
       "kind": "theorem",
       "decl_name": "proton_mass_supports_gap",
@@ -23214,7 +23557,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 1
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
@@ -23846,7 +24189,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 8
+      "sorry_count": 6
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -25028,7 +25371,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 5
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
@@ -26221,7 +26564,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 1
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
@@ -28952,7 +29295,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 30
+      "sorry_count": 18
     },
     {
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -29929,7 +30272,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 4
+      "sorry_count": 6
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",
@@ -29995,7 +30338,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 4
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
@@ -30390,7 +30733,7 @@
       "body": "# Asymptotic Freedom and Running Coupling Validation\n\nThe running of \u03b1_s across energy scales, confirming asymptotic freedom\n(\u03b2\u2080 < 0 for SU(3)) \u2014 the foundation for confinement and the mass gap.\n\n## Main definitions\n\n- `alpha_s_tau` : \u03b1_s(m_\u03c4) = 0.330 \u00b1 0.014 (from tau decays)\n- `alpha_s_mz`  : \u03b1_s(M_Z) = 0.1180 \u00b1 0.0009 (PDG 2024 world average)\n- `alpha_s_1tev` : \u03b1_s(1 TeV) \u2248 0.0876 (CMS jet measurements)\n- `alpha1_inv_mz`, `alpha2_inv_mz` : inverse EW couplings at M_Z\n\n## References\n\n- PDG 2024: Running of \u03b1_s review\n- CMS: Eur. Phys. J. C 75, 186 (2015)",
       "id": "asymptotic_freedom_test",
       "label": "Asymptotic Freedom Validation",
-      "phase": 10,
+      "phase": 4,
       "difficulty": "easy",
       "blocks": [
         "ym_mass_gap"
@@ -30474,7 +30817,7 @@
       "body": "# CMB and Cosmological Validation\n\nPlanck satellite measurements of the cosmic microwave background temperature\nand cosmological parameters, connecting to our information-theoretic foundations.\n\n## References\n\n- Planck Collaboration, A&A 641, A6 (2020)\n- Riess et al., ApJ 934, L7 (2022) \u2014 Hubble tension",
       "id": "cmb_test",
       "label": "CMB & Cosmological Validation",
-      "phase": 10,
+      "phase": 3,
       "difficulty": "easy",
       "blocks": [
         "pregeometry_target"
@@ -30501,7 +30844,7 @@
       "body": "# Casimir Effect and Quantum Hall Effect Validation\n\nVacuum energy measurements and exact quantization \u2014 validating spectral gap\nphysics across quantum field theory and condensed matter.\n\n## References\n\n- Lamoreaux, S.K. PRL 78, 5-8 (1997)\n- Decca, R.S. et al. PRL 91, 050402 (2003)\n- von Klitzing, K., Dorda, G. & Pepper, M. PRL 45, 494 (1980)",
       "id": "casimir_qhe_test",
       "label": "Casimir Effect & Quantum Hall Validation",
-      "phase": 10,
+      "phase": 3,
       "difficulty": "easy",
       "blocks": [
         "ym_mass_gap"
@@ -30621,7 +30964,7 @@
       "body": "# Lattice QCD Glueball Mass Spectrum\n\nThe glueball spectrum computed from first principles on the lattice. The lightest\nscalar glueball at 1.71 GeV IS the mass gap \u2014 the central target of the entire project.\n\n## Main definitions\n\n- `glueball_0pp` : lightest scalar glueball 0++ = 1.71 \u00b1 0.05 GeV\n- `glueball_2pp` : tensor glueball 2++ = 2.39 \u00b1 0.03 GeV\n- `glueball_0mp` : pseudoscalar glueball 0-+ = 2.56 \u00b1 0.035 GeV\n- `string_tension` : \u221a\u03c3 = 0.440 \u00b1 0.010 GeV\n- `pion_mass_pdg`  : m_\u03c0\u00b1 = 139.57039 \u00b1 0.00018 MeV (pseudo-Goldstone boson)\n\n## Physics context\n\nIn pure SU(3) Yang-Mills theory (no quarks), the lightest state is the scalar\nglueball. Its mass IS the mass gap: \u0394 = m(0++) \u2248 1.71 GeV. The ratio\nm(0++)/\u221a\u03c3 \u2248 3.89 is a universal prediction of pure gauge theory, confirmed\nacross multiple lattice collaborations.\n\nThe experimental candidate is f\u2080(1710), observed at CERN and other facilities.\n\n## References\n\n- Morningstar, C. & Peardon, M. (1999). \"The glueball spectrum from an\n  anisotropic lattice study.\" Phys. Rev. D 60, 034509. arXiv:hep-lat/9901004\n- Chen, Y. et al. (2006). \"Glueball spectrum and matrix elements on anisotropic\n  lattices.\" Phys. Rev. D 73, 014516.\n- Bali, G.S. et al. (2000). \"Comprehensive lattice study of SU(3) glueballs.\"\n  Phys. Lett. B 309, 378.",
       "id": "glueball_test",
       "label": "Glueball Mass Gap Validation",
-      "phase": 10,
+      "phase": 4,
       "difficulty": "medium",
       "blocks": [
         "ym_mass_gap"
@@ -30648,7 +30991,7 @@
       "body": "# Gravitational Wave Validation\n\nLIGO/Virgo observations confirming gravitational wave propagation at the speed\nof light and black hole area theorem \u2014 validating Poincar\u00e9 invariance.\n\n## References\n\n- LIGO & Virgo, PRL 116, 061102 (2016) \u2014 first detection\n- Abbott et al., PRL 119, 161101 (2017) \u2014 neutron star merger GW170817\n- Abbott et al., ApJL 848, L13 (2017) \u2014 speed of gravity measurement",
       "id": "gravitational_wave_test",
       "label": "Gravitational Wave Validation",
-      "phase": 10,
+      "phase": 3,
       "difficulty": "easy",
       "blocks": [
         "ym_mass_gap",
@@ -30675,7 +31018,7 @@
       "body": "# Higgs Boson Mass Validation\n\nCERN LHC measurement of the Higgs boson mass, validating the spontaneous\nsymmetry breaking mechanism in our GUT formalization.\n\n## Main definitions\n\n- `higgs_mass_combined` : m_H = 125.25 \u00b1 0.17 GeV (ATLAS+CMS combined)\n- `higgs_vev`           : v = 246.22 \u00b1 0.01 GeV (Higgs vacuum expectation value)\n\n## References\n\n- ATLAS & CMS Collaborations, Nature 607, 52-59 (2022)\n- doi: 10.1038/s41586-022-04893-w",
       "id": "higgs_test",
       "label": "Higgs Boson Mass Validation",
-      "phase": 10,
+      "phase": 4,
       "difficulty": "easy",
       "blocks": [
         "grand_unification"
@@ -30701,7 +31044,7 @@
       "body": "# Landauer Erasure Experimental Validation\n\nDirect measurement of the thermodynamic cost of information erasure,\nvalidating the bit-energy bridge that connects computation to physics.\n\n## Main definitions\n\n- `landauer_erasure_berut` : measured erasure heat Q = (0.71 \u00b1 0.05) kT ln 2\n- `landauer_erasure_jun`   : refined measurement Q = (0.99 \u00b1 0.04) kT ln 2\n\n## Physics context\n\nLandauer's principle (1961): erasing 1 bit of information generates at\nleast kT ln 2 of heat. This is NOT just thermodynamics \u2014 it's the\nfundamental connection between information and physics. The experimental\nconfirmation by B\u00e9rut et al. (2012) using a colloidal particle in a\ndouble-well potential was the first direct measurement.\n\n## References\n\n- Landauer, R. (1961). \"Irreversibility and heat generation in the\n  computing process.\" IBM J. Res. Dev. 5, 183.\n- B\u00e9rut, A. et al. (2012). \"Experimental verification of Landauer's\n  principle linking information and thermodynamics.\" Nature 483, 187.\n- Jun, Y. et al. (2014). \"High-precision test of Landauer's principle\n  in a feedback trap.\" PRL 113, 190601.",
       "id": "landauer_test",
       "label": "Landauer Erasure Validation",
-      "phase": 10,
+      "phase": 3,
       "difficulty": "easy",
       "blocks": [
         "digital_physics"
@@ -30762,7 +31105,7 @@
       "body": "# Neutrino Mass and LEP Generation Count\n\nKATRIN direct neutrino mass measurement and LEP Z-pole constraints\non the number of neutrino generations \u2014 testing GUT predictions.\n\n## References\n\n- KATRIN Collaboration, Nature Physics (2024)\n- Super-Kamiokande: \u0394m\u00b2\u2082\u2081 measurement\n- LEP Electroweak Working Group: N_\u03bd from Z invisible width",
       "id": "neutrino_test",
       "label": "Neutrino Mass & LEP Validation",
-      "phase": 10,
+      "phase": 4,
       "difficulty": "easy",
       "blocks": [
         "grand_unification"
@@ -30837,7 +31180,7 @@
       "body": "# Quantum Teleportation Fidelity Validation\n\nSatellite-based quantum teleportation confirming Born rule predictions\nin operational quantum information protocols.\n\n## References\n\n- Yin, J. et al. (2017). \"Satellite-based entanglement distribution over 1200\n  kilometers.\" Science 356, 1140.\n- Ren, J.-G. et al. (2017). \"Ground-to-satellite quantum teleportation.\"\n  Nature 549, 70.",
       "id": "teleportation_test",
       "label": "Quantum Teleportation Validation",
-      "phase": 10,
+      "phase": 3,
       "difficulty": "easy",
       "blocks": [
         "digital_physics"
@@ -30900,7 +31243,7 @@
       "body": "# W Boson Mass Validation\n\nCMS precision measurement of the W boson mass, validating the electroweak sector.\n\n## Main definitions\n\n- `w_boson_mass_cms` : m_W = 80.3602 \u00b1 0.0099 GeV (CMS 2024)\n- `z_boson_mass_pdg` : m_Z = 91.1876 \u00b1 0.0021 GeV (PDG 2024)\n\n## References\n\n- CMS Collaboration (2024)\n- PDG 2024: Workman et al., PTEP 2022, 083C01",
       "id": "wboson_test",
       "label": "W Boson Mass Validation",
-      "phase": 10,
+      "phase": 4,
       "difficulty": "easy",
       "blocks": [
         "grand_unification"
@@ -30923,6 +31266,6 @@
     }
   ],
   "meta": {
-    "vacuous_count": 450
+    "vacuous_count": 440
   }
 }

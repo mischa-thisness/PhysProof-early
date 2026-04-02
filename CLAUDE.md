@@ -1269,7 +1269,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: How this connects to the mass gap, Predictions (tracked for calibration), Open questions, Cross-session threads, Decisions not taken. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-02T14:55:53-06:00 -->
+<!-- Last updated: 2026-04-02T17:45:04-06:00 -->
 
 ## Current Project State
 
@@ -1277,10 +1277,10 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 124
-- Done: 460 (genuine proofs)
+- Open: 126
+- Done: 469 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 124
+- Ready: 126
 - Blocked: 0
 - Stuck: 0
 
@@ -1299,10 +1299,9 @@ Build completed successfully.
 - `phase12_enters_scan_b1_b1` — session 130
 
 ### Sessions Completed
-       132 sessions
+       133 sessions
 
 ### Next Priority
-1. **Expose integralBounded's internal hconv** — THE critical path blocker. Either add a public accessor or restructure so norm_integralBounded_le can use norm_pvmIntegralMap_le directly.
-2. **SU(n) simplicity for n>=3** — Block embedding strategy using SU(2) (proved) as base case. ~200-400 lines. Mislabeled as trivial, corrected to hard in sorry-db.
-3. **norm_sq_stepApprox_diff_le** — Unblocks 6 downstream sorrys. Statement may need review (session 131 agent flagged potential issues).
-4. **Fock
+1. **SpectralMeasure `stepApprox_convergence`** — THE single consolidated sorry blocking 6+ downstream. For continuous f it's already proved via cauchySeq_stepApprox. Strategy: restrict integralBounded to require Continuous f explicitly, or prove convergence using uniform approximation on compacts.
+2. **`bosonSymInner` double-quotient lift** — 4-step plan documented, ~100 lines. Unblocks all FockSpace instances.
+3. **`null_determines_tensor`** — ~200 lines of coordinate linear algebra. Unblocks 

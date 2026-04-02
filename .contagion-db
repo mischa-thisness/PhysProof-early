@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-02T14:55:53.292554",
+  "generated": "2026-04-02T17:45:04.833243",
   "stats": {
-    "sorry_definitions": 28,
-    "total_downstream_poisoned": 45,
-    "critical": 2,
+    "sorry_definitions": 25,
+    "total_downstream_poisoned": 38,
+    "critical": 1,
     "high": 0,
     "medium": 14,
-    "low": 12
+    "low": 10
   },
   "chains": [
     {
@@ -31,27 +31,6 @@
       ]
     },
     {
-      "name": "integralBounded",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 738,
-      "kind": "def",
-      "direct_users": 12,
-      "downstream_poisoned": 12,
-      "severity": "critical",
-      "direct_user_names": [
-        "integralBounded_eq_pvmIntegralOp",
-        "integralBounded_tendsto_stepApprox",
-        "integralBounded_one",
-        "integralBounded_comp",
-        "integralBounded_comp_continuous",
-        "integralBounded_adjoint",
-        "integralBounded_adjoint_continuous",
-        "for",
-        "borelFunctionalCalculus",
-        "spectralUnitaryOp"
-      ]
-    },
-    {
       "name": "freeScalarField",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
       "line": 676,
@@ -64,6 +43,34 @@
         "freeScalarField_massGap",
         "freeScalarField_twoPoint",
         "free_scalar_has_mass_gap"
+      ]
+    },
+    {
+      "name": "bosonSectorCore",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 660,
+      "kind": "def",
+      "direct_users": 3,
+      "downstream_poisoned": 3,
+      "severity": "medium",
+      "direct_user_names": [
+        "BosonNParticleSpace",
+        "BosonNParticleSpace.instNormedAddCommGroup",
+        "BosonNParticleSpace.instInnerProductSpace"
+      ]
+    },
+    {
+      "name": "fermionSectorCore",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 782,
+      "kind": "def",
+      "direct_users": 3,
+      "downstream_poisoned": 3,
+      "severity": "medium",
+      "direct_user_names": [
+        "FermionNParticleSpace",
+        "FermionNParticleSpace.instNormedAddCommGroup",
+        "FermionNParticleSpace.instInnerProductSpace"
       ]
     },
     {
@@ -95,7 +102,7 @@
     {
       "name": "integralLinearMap",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2728,
+      "line": 2863,
       "kind": "def",
       "direct_users": 2,
       "downstream_poisoned": 2,
@@ -103,19 +110,6 @@
       "direct_user_names": [
         "integralBounded_adjoint_continuous",
         "integralUnbounded"
-      ]
-    },
-    {
-      "name": "bosonSectorCore",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 632,
-      "kind": "def",
-      "direct_users": 2,
-      "downstream_poisoned": 2,
-      "severity": "medium",
-      "direct_user_names": [
-        "BosonNParticleSpace",
-        "BosonNParticleSpace.instNormedAddCommGroup"
       ]
     },
     {
@@ -155,6 +149,18 @@
       ]
     },
     {
+      "name": "pathVelocity",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 428,
+      "kind": "def",
+      "direct_users": 1,
+      "downstream_poisoned": 1,
+      "severity": "medium",
+      "direct_user_names": [
+        "HorizontalPath"
+      ]
+    },
+    {
       "name": "schwingerDysonCondition",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
       "line": 604,
@@ -181,37 +187,13 @@
     {
       "name": "bosonSymInner",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 539,
+      "line": 560,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
       "severity": "medium",
       "direct_user_names": [
         "BosonNParticleSpace"
-      ]
-    },
-    {
-      "name": "BosonNParticleSpace.instInnerProductSpace",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 696,
-      "kind": "instance",
-      "direct_users": 1,
-      "downstream_poisoned": 1,
-      "severity": "medium",
-      "direct_user_names": [
-        "annihilationComponent_adjoint"
-      ]
-    },
-    {
-      "name": "FermionNParticleSpace.instNormedAddCommGroup",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 788,
-      "kind": "instance",
-      "direct_users": 1,
-      "downstream_poisoned": 1,
-      "severity": "medium",
-      "direct_user_names": [
-        "FermionNParticleSpace.instInnerProductSpace"
       ]
     },
     {
@@ -279,17 +261,7 @@
     {
       "name": "BosonNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 753,
-      "kind": "instance",
-      "direct_users": 0,
-      "downstream_poisoned": 0,
-      "severity": "low",
-      "direct_user_names": []
-    },
-    {
-      "name": "FermionNParticleSpace.instInnerProductSpace",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 847,
+      "line": 745,
       "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -299,7 +271,7 @@
     {
       "name": "FermionNParticleSpace.instCompleteSpace",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 897,
+      "line": 841,
       "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -331,16 +303,6 @@
       "file": "PhysProof/Targets/GrandUnification.lean",
       "line": 105,
       "kind": "instance",
-      "direct_users": 0,
-      "downstream_poisoned": 0,
-      "severity": "low",
-      "direct_user_names": []
-    },
-    {
-      "name": "YMEuclideanMeasure",
-      "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 145,
-      "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,
       "severity": "low",

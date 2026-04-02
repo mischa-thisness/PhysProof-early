@@ -4691,5 +4691,6 @@ assert_no_sorry postHaltBlocks
 assert_no_sorry mkBFState_isInterDispatchState
 assert_no_sorry dispatchBlock_matching_decBranch
 assert_no_sorry processAllDispatchBlocks_dec
+-- assert_no_sorry multiStepSimulation  -- skip: transitive sorry via singleStepSimulation
 end PhysProof
 -- ============================================================

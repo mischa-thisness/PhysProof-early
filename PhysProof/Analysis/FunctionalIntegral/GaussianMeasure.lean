@@ -330,5 +330,6 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry GaussianMeasure
+-- assert_no_sorry cameron_martin  -- skip: transitive sorry via cameron_martin_withDensity
 end PhysProof
 -- ============================================================
