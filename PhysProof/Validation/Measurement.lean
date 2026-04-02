@@ -1,9 +1,9 @@
 /- @dashboard
 id: measurement
 label: Measurement
-phase: 1
+phase: 10
 difficulty: easy
-blocks: bell_test, bekenstein_test, spectral_test
+blocks: bell_test, bekenstein_test, spectral_test, higgs_test, wboson_test, glueball_test, asymptotic_freedom_test, cmb_test, gravitational_wave_test, neutrino_test, landauer_test, teleportation_test, casimir_qhe_test
 blockedBy:
 desc: Experimental measurement with uncertainty, citation, and interval containment
 relevance: Every experimental physics claim in PhysProof begins as a Measurement. This structure carries a rational value with uncertainty, full citation metadata, and dimensional information. The interval construction maps to Set.Icc over R, enabling formal consistency proofs against theoretical bounds. The Lean file IS the database — every number is traceable to a published paper.

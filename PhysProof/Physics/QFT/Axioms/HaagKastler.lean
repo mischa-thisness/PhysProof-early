@@ -3,8 +3,8 @@ id: haag_kastler
 label: Haag-Kastler AQFT
 phase: 3
 difficulty: hard
-blocks:
-blockedBy:
+blocks: ym_mass_gap
+blockedBy: wightman
 desc: Algebraic QFT: local net of C*-algebras indexed by spacetime regions
 relevance: Alternative axiomatic framework emphasizing observables rather than fields. Has advantages for gauge theories where fields are not observable. Connects to the mass gap via the split property and nuclearity conditions.
 diffRationale: Mathlib has C*-algebras and von Neumann algebras. Need to formalize: net of local algebras, Haag-Kastler axioms, and connection to Wightman framework.

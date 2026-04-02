@@ -1269,7 +1269,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: How this connects to the mass gap, Predictions (tracked for calibration), Open questions, Cross-session threads, Decisions not taken. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-02T14:13:48-06:00 -->
+<!-- Last updated: 2026-04-02T14:55:53-06:00 -->
 
 ## Current Project State
 
@@ -1277,10 +1277,10 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 126
-- Done: 458 (genuine proofs)
+- Open: 124
+- Done: 460 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 126
+- Ready: 124
 - Blocked: 0
 - Stuck: 0
 
@@ -1299,11 +1299,10 @@ Build completed successfully.
 - `phase12_enters_scan_b1_b1` — session 130
 
 ### Sessions Completed
-       131 sessions
+       132 sessions
 
 ### Next Priority
-1. **Expose integralBounded's internal hconv** — Either add a public accessor or restructure so norm_integralBounded_le can use norm_pvmIntegralMap_le directly.
-2. **SU(n) simplicity for n≥3** — Block embedding strategy using SU(2) (now proved) as base case.
-3. **character_orthogonality** — Bochner integral construction for averaged intertwiner (~150-250 lines).
-4. **TuringComplete frame clauses** — Add tape preservation to 7 dispatch block theorems.
-5. **SpectralMeasure convergence** — Prove co
+1. **Expose integralBounded's internal hconv** — THE critical path blocker. Either add a public accessor or restructure so norm_integralBounded_le can use norm_pvmIntegralMap_le directly.
+2. **SU(n) simplicity for n>=3** — Block embedding strategy using SU(2) (proved) as base case. ~200-400 lines. Mislabeled as trivial, corrected to hard in sorry-db.
+3. **norm_sq_stepApprox_diff_le** — Unblocks 6 downstream sorrys. Statement may need review (session 131 agent flagged potential issues).
+4. **Fock

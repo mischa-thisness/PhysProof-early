@@ -1,7 +1,7 @@
 /- @dashboard
 id: falsifiability
 label: Falsifiability Pattern
-phase: 1
+phase: 10
 difficulty: easy
 blocks: bell_test, bekenstein_test
 blockedBy: consistency

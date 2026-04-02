@@ -1,7 +1,7 @@
 /- @dashboard
 id: qcd_test
 label: QCD & Mass Gap Validation
-phase: 4
+phase: 10
 difficulty: medium
 blocks: ym_mass_gap
 blockedBy: measurement, consistency, testable_prediction
@@ -33,6 +33,7 @@ then bound states like the proton must have mass ≥ Δ.
 -/
 
 import PhysProof.Validation.TestablePrediction
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -83,9 +84,20 @@ noncomputable instance : TestablePrediction MassGapScaleTest where
     bound `(0, ∞)`), supporting a positive mass gap. -/
 theorem proton_mass_supports_gap :
     TestablePrediction.isConsistent (alpha := MassGapScaleTest) := by
-  -- SORRY STATUS: Consistency proof — need to show [v-u, v+u] ⊂ (0, ∞)
-  -- DIFFICULTY: Easy — just ℚ→ℝ coercion arithmetic
-  -- STRATEGY: Unfold consistentWith, show lower bound v-u > 0
-  sorry
+  -- Need: [v-u, v+u] ⊆ (0, ∞), i.e., 0 < v - u
+  change proton_mass_pdg.consistentWith (Set.Ioi 0)
+  intro x hx
+  simp only [Measurement.interval, Set.mem_Icc] at hx
+  simp only [Set.mem_Ioi]
+  calc (0 : ℝ) < (proton_mass_pdg.value : ℝ) - proton_mass_pdg.uncertainty := by
+        simp [proton_mass_pdg]; norm_num
+    _ ≤ x := hx.1
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry proton_mass_supports_gap
+end PhysProof
+-- ============================================================

@@ -4539,11 +4539,14 @@ theorem multiStepSimulation
       -- We would need: registers never reach 255 before being incremented.
       -- For now, pass hRegsSmall through sorry for the intermediate state.
       have hsmall_s₁ : ∀ i, s₁.regs i < 256 := by
-        -- TODO: This requires a register-bound invariant for the RM execution.
-        -- The UInt8 encoding means registers must stay < 256 throughout.
-        -- For concrete programs, this can be verified. For the general case,
-        -- this needs to be an additional hypothesis on the RM program.
         sorry
+        -- SORRY STATUS: Register bound invariant for intermediate RM state
+        -- DIFFICULTY: Medium
+        -- STRATEGY: The hRegsSmall hypothesis covers s₀ but after one step s₁
+        --   may have a register incremented. Need an invariant: if all regs < 255
+        --   (not just < 256) then inc preserves < 256. Or add hRegsSmall as an
+        --   induction hypothesis propagated through the execution trace.
+        -- DEPENDENCIES: singleStepSimulation, processAllDispatchBlocks_dec
       obtain ⟨nRest, bfFinalRest, hRest⟩ := ih s₁ hrun hsmall_s₁
       obtain ⟨nStep, _, hStep⟩ := singleStepSimulation rm s₀ s₁ hstep hSmall
         (fun r hr => hWfInc s₀.pc r hr) hRegsSmall

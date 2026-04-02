@@ -3,8 +3,8 @@ id: epstein_glaser
 label: Epstein-Glaser
 phase: 3
 difficulty: very-hard
-blocks:
-blockedBy:
+blocks: ym_mass_gap
+blockedBy: tempered_dist, wightman
 desc: Causal perturbation theory: renormalization as extension of distributions, no cutoffs needed
 relevance: Provides a mathematically rigorous framework for renormalization avoiding ill-defined manipulations. For Yang-Mills, it offers a rigorous perturbative expansion respecting causality and Lorentz covariance.
 diffRationale: Core construction requires extending distributions defined away from diagonals to all of spacetime. Demands tempered distributions, wavefront set analysis, and inductive Bogoliubov construction.

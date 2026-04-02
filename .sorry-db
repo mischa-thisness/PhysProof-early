@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-02T14:13:48.283631",
+  "generated": "2026-04-02T14:55:53.237438",
   "stats": {
-    "total": 126,
-    "total_sorry_tokens": 190,
-    "done": 458,
+    "total": 124,
+    "total_sorry_tokens": 188,
+    "done": 460,
     "vacuous": 0,
-    "ready": 126,
+    "ready": 124,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -35,9 +35,9 @@
         "done_tokens": 72
       },
       "4": {
-        "open": 16,
+        "open": 14,
         "done": 47,
-        "open_tokens": 17,
+        "open_tokens": 15,
         "done_tokens": 47
       },
       "5": {
@@ -69,6 +69,12 @@
         "done": 30,
         "open_tokens": 6,
         "done_tokens": 30
+      },
+      "10": {
+        "open": 0,
+        "done": 2,
+        "open_tokens": 0,
+        "done_tokens": 2
       }
     }
   },
@@ -773,12 +779,12 @@
       "kind": "lemma",
       "decl_name": "sun_simple",
       "status": "open",
-      "difficulty": "trivial",
+      "difficulty": "hard",
       "sorry_count": 1,
       "description": "SU(n) simplicity for n \u2265 3 via block embedding of SU(2).  **Proof sketch:** Any connected closed normal subgroup N of SU(n) with N \u2260 \u22a5 contains a non-identity element. Conjugating by elements of SU(n)",
-      "strategy": "The key ingredient is the block embedding SU(2) \u21aa SU(n)",
+      "strategy": "Block embedding SU(2) into SU(n) at positions (i,j). Each SU(2) block is simple (proved). N \u2229 SU(2)_{ij} is trivial or all of SU(2)_{ij}. SU(2) blocks generate SU(n).",
       "reference": "",
-      "estimated_lines": 0,
+      "estimated_lines": "200-400",
       "blocked_by": [
         "matrix_lie"
       ],
@@ -5620,7 +5626,7 @@
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "If two PVMs have the same projections on all integer-aligned intervals Ico(k, k+1), their step approximations at every level n agree.  The step approximation `stepApprox E f n x` is `\u03a3_{j=-n}^{n-1} f(",
-      "strategy": "",
+      "strategy": "stepApprox now uses 2*n*2^n dyadic intervals. Need to show integer Ico",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -5648,7 +5654,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 961,
+      "line": 965,
       "name": "theorem ib_indep",
       "kind": "theorem",
       "decl_name": "ib_indep",
@@ -5684,7 +5690,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1166,
+      "line": 1170,
       "name": "theorem stepApprox_product_eq_h",
       "kind": "theorem",
       "decl_name": "stepApprox_product_eq_h",
@@ -5720,7 +5726,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1221,
+      "line": 1225,
       "name": "theorem stepApprox_succ",
       "kind": "theorem",
       "decl_name": "stepApprox_succ",
@@ -5756,7 +5762,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1266,
+      "line": 1270,
       "name": "theorem ib_resolvent_left_inverse",
       "kind": "theorem",
       "decl_name": "ib_resolvent_left_inverse",
@@ -5792,7 +5798,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1662,
+      "line": 1666,
       "name": "theorem resolvent_integralBounded_agree",
       "kind": "theorem",
       "decl_name": "resolvent_integralBounded_agree",
@@ -5828,7 +5834,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1736,
+      "line": 1740,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -5864,7 +5870,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1940,
+      "line": 1944,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -5900,7 +5906,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2022,
+      "line": 2026,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
@@ -5935,7 +5941,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2146,
+      "line": 2150,
       "name": "theorem norm_integralBounded_le",
       "kind": "theorem",
       "decl_name": "norm_integralBounded_le",
@@ -5971,7 +5977,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2169,
+      "line": 2173,
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_prodInd_eventually_eq",
@@ -6007,7 +6013,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2214,
+      "line": 2218,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -6042,7 +6048,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2414,
+      "line": 2423,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -6077,7 +6083,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2443,
+      "line": 2452,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -9312,7 +9318,7 @@
       "difficulty": "unknown",
       "sorry_count": 1,
       "description": "",
-      "strategy": "",
+      "strategy": "The hRegsSmall hypothesis covers s\u2080 but after one step s\u2081",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -9341,7 +9347,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4637,
+      "line": 4640,
       "name": "theorem brainfuck_simulates_register_machine",
       "kind": "theorem",
       "decl_name": "brainfuck_simulates_register_machine",
@@ -10465,10 +10471,10 @@
       "kind": "theorem",
       "decl_name": "tensorToLinearMap_basis_indep",
       "status": "open",
-      "difficulty": "medium",
+      "difficulty": "N/A",
       "sorry_count": 1,
       "description": "",
-      "strategy": "Use ext to reduce to showing agreement on all vectors e.",
+      "strategy": "FALSE AS STATED. Bypassed by gram_eq_reducedDensity. Not needed downstream.",
       "reference": "Linear algebra standard result",
       "estimated_lines": 0,
       "blocked_by": [
@@ -15456,7 +15462,9 @@
       "strategy": "Utilize the Wightman axioms (covariance, spectrum condition, locality). Apply the GNS construction for state representations or OS reconstruction for Euclidean fields.",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
       "estimated_lines": 0,
-      "blocked_by": [],
+      "blocked_by": [
+        "wightman"
+      ],
       "blocks": [
         "digital_physics"
       ],
@@ -15497,7 +15505,9 @@
       "strategy": "Utilize the Wightman axioms (covariance, spectrum condition, locality). Apply the GNS construction for state representations or OS reconstruction for Euclidean fields.",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
       "estimated_lines": 0,
-      "blocked_by": [],
+      "blocked_by": [
+        "wightman"
+      ],
       "blocks": [
         "digital_physics"
       ],
@@ -15538,7 +15548,9 @@
       "strategy": "",
       "reference": "",
       "estimated_lines": 0,
-      "blocked_by": [],
+      "blocked_by": [
+        "wightman"
+      ],
       "blocks": [
         "digital_physics"
       ],
@@ -15569,7 +15581,9 @@
       "strategy": "Quotient \ud835\udc9c by the left ideal {a : \u03c9(a*a) = 0}, complete",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
       "estimated_lines": 0,
-      "blocked_by": [],
+      "blocked_by": [
+        "wightman"
+      ],
       "blocks": [
         "digital_physics"
       ],
@@ -15600,7 +15614,9 @@
       "strategy": "Same as Wightman mass gap, applied to the GNS Hilbert space",
       "reference": "[Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
       "estimated_lines": 0,
-      "blocked_by": [],
+      "blocked_by": [
+        "wightman"
+      ],
       "blocks": [
         "digital_physics"
       ],
@@ -15631,7 +15647,9 @@
       "strategy": " \ud835\udc9c(O) = C*-algebra generated by {\u03c6(f) : supp f \u2286 O}",
       "reference": "[Haag, *Local Quantum Physics*, Ch. III](https://link.springer.com/book/10.1007/978-3-642-61458-3)",
       "estimated_lines": 0,
-      "blocked_by": [],
+      "blocked_by": [
+        "wightman"
+      ],
       "blocks": [
         "digital_physics"
       ],
@@ -17708,7 +17726,7 @@
       "kind": "theorem",
       "decl_name": "transferMatrix_positive",
       "status": "open",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
       "strategy": "T = A\u2020A where A = exp(-a\u00b7V/2)\u00b7exp(-a\u00b7K/2),",
@@ -19220,7 +19238,10 @@
       "strategy": "sd(T) = inf {\u03c9 | lim_{\u03bb\u21920} \u03bb^\u03c9 T(\u03bb\u00b7) = 0 in S'}.",
       "reference": "[Epstein & Glaser (1973), Def. 4](https://scholar.google.com/scholar?q=Epstein%20%26%20Glaser%20%281973%29%2C%20Def.%204)",
       "estimated_lines": 0,
-      "blocked_by": [],
+      "blocked_by": [
+        "tempered_dist",
+        "wightman"
+      ],
       "blocks": [
         "digital_physics"
       ],
@@ -19251,7 +19272,10 @@
       "strategy": "Use Hormander's scaling degree to control the singularity,",
       "reference": "[Epstein & Glaser (1973), Thm 5](https://scholar.google.com/scholar?q=Epstein%20%26%20Glaser%20%281973%29%2C%20Thm%205)",
       "estimated_lines": 0,
-      "blocked_by": [],
+      "blocked_by": [
+        "tempered_dist",
+        "wightman"
+      ],
       "blocks": [
         "digital_physics"
       ],
@@ -19292,7 +19316,10 @@
       "strategy": "Bogoliubov's inductive definition using causal factorization:",
       "reference": "[Scharf, Finite QED, Ch. 3](https://scholar.google.com/scholar?q=Scharf%2C%20Finite%20QED%2C%20Ch.%203)",
       "estimated_lines": 0,
-      "blocked_by": [],
+      "blocked_by": [
+        "tempered_dist",
+        "wightman"
+      ],
       "blocks": [
         "digital_physics"
       ],
@@ -22622,9 +22649,9 @@
       "name": "theorem su5_minimal_falsified",
       "kind": "theorem",
       "decl_name": "su5_minimal_falsified",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Minimal SU(5) is falsified by proton decay experiments.  Minimal SU(5) predicts \u03c4(p \u2192 e\u207a\u03c0\u2070) ~ 10\u00b3\u00b9 years (Georgi-Glashow 1974). Super-Kamiokande measures \u03c4 > 2.4 \u00d7 10\u00b3\u2074 years. The prediction is incons",
       "strategy": "",
       "reference": "",
@@ -22657,9 +22684,9 @@
       "name": "theorem proton_mass_supports_gap",
       "kind": "theorem",
       "decl_name": "proton_mass_supports_gap",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "TestablePrediction for the proton mass: theory predicts it is strictly positive.",
       "strategy": "",
       "reference": "",
@@ -24537,7 +24564,10 @@
       "label": "Conventions",
       "phase": 1,
       "difficulty": "easy",
-      "blocks": [],
+      "blocks": [
+        "wightman",
+        "ym_action"
+      ],
       "blockedBy": [],
       "desc": "Metric signature, index conventions, and Levi-Civita symbol for spacetime",
       "relevance": "Consistent conventions (mostly-minus vs mostly-plus metric) affect every formula. The Yang-Mills action requires a specific metric signature choice.",
@@ -27577,8 +27607,12 @@
       "label": "Haag-Kastler AQFT",
       "phase": 3,
       "difficulty": "hard",
-      "blocks": [],
-      "blockedBy": [],
+      "blocks": [
+        "ym_mass_gap"
+      ],
+      "blockedBy": [
+        "wightman"
+      ],
       "desc": "Algebraic QFT: local net of C*-algebras indexed by spacetime regions",
       "relevance": "Alternative axiomatic framework emphasizing observables rather than fields. Has advantages for gauge theories where fields are not observable. Connects to the mass gap via the split property and nuclearity conditions.",
       "diffRationale": "Mathlib has C*-algebras and von Neumann algebras. Need to formalize: net of local algebras, Haag-Kastler axioms, and connection to Wightman framework.",
@@ -27641,7 +27675,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 6
     },
     {
@@ -28999,8 +29033,13 @@
       "label": "Epstein-Glaser",
       "phase": 3,
       "difficulty": "very-hard",
-      "blocks": [],
-      "blockedBy": [],
+      "blocks": [
+        "ym_mass_gap"
+      ],
+      "blockedBy": [
+        "tempered_dist",
+        "wightman"
+      ],
       "desc": "Causal perturbation theory: renormalization as extension of distributions, no cutoffs needed",
       "relevance": "Provides a mathematically rigorous framework for renormalization avoiding ill-defined manipulations. For Yang-Mills, it offers a rigorous perturbative expansion respecting causality and Lorentz covariance.",
       "diffRationale": "Core construction requires extending distributions defined away from diagonals to all of spacetime. Demands tempered distributions, wavefront set analysis, and inductive Bogoliubov construction.",
@@ -29063,7 +29102,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 1
     },
     {
@@ -30351,7 +30390,7 @@
       "body": "# Asymptotic Freedom and Running Coupling Validation\n\nThe running of \u03b1_s across energy scales, confirming asymptotic freedom\n(\u03b2\u2080 < 0 for SU(3)) \u2014 the foundation for confinement and the mass gap.\n\n## Main definitions\n\n- `alpha_s_tau` : \u03b1_s(m_\u03c4) = 0.330 \u00b1 0.014 (from tau decays)\n- `alpha_s_mz`  : \u03b1_s(M_Z) = 0.1180 \u00b1 0.0009 (PDG 2024 world average)\n- `alpha_s_1tev` : \u03b1_s(1 TeV) \u2248 0.0876 (CMS jet measurements)\n- `alpha1_inv_mz`, `alpha2_inv_mz` : inverse EW couplings at M_Z\n\n## References\n\n- PDG 2024: Running of \u03b1_s review\n- CMS: Eur. Phys. J. C 75, 186 (2015)",
       "id": "asymptotic_freedom_test",
       "label": "Asymptotic Freedom Validation",
-      "phase": 4,
+      "phase": 10,
       "difficulty": "easy",
       "blocks": [
         "ym_mass_gap"
@@ -30378,9 +30417,12 @@
       "body": "# Bekenstein Bound Validation: Black Hole Entropy\n\nThis file connects the Bekenstein bound from `BekensteinBound.lean` to real astrophysical\nobservations from the Event Horizon Telescope (EHT). It proves that Schwarzschild black\nholes *exactly saturate* the Bekenstein bound -- they are the most information-dense\nobjects allowed by physics.\n\n## Main definitions\n\n- `bekensteinHawkingEntropy`          : S_BH = 4*pi*M^2 (Bekenstein-Hawking entropy in Planck units)\n- `schwarzschildRadius`               : R_s = 2*M (Schwarzschild radius in Planck units, G=c=1)\n- `sgrA_mass`                         : Sgr A* mass measurement from EHT 2022\n- `m87_mass`                          : M87* mass measurement from EHT 2019\n\n## Main results\n\n- `bekenstein_saturation`             : bekensteinBound(2M, M) = 4*pi*M^2 (pure algebra)\n- `bh_entropy_le_bekenstein`          : S_BH <= bekensteinBound(2M, M) (from equality)\n- `bh_entropy_saturates_bekenstein`   : S_BH = bekensteinBound(R_s, M) (via named helpers)\n- `sgrA_entropy_saturates`            : Sgr A* specific saturation instance\n- `m87_entropy_saturates`             : M87* specific saturation instance\n- `bekenstein_falsifies_supersaturation` : any theory claiming entropy > bound is falsified\n\n## Key technique\n\nThe saturation proof is pure algebra: `bekensteinBound (2*M) M = 2*pi*(2*M)*M = 4*pi*M^2`.\nAfter unfolding `bekensteinBound`, this is exactly `ring`. No pi bounds, no norm_num on\nirrational quantities -- pi cancels on both sides of the equality.\n\n## Physics context\n\nThe Bekenstein-Hawking entropy S_BH = A/(4*l_P^2) = 4*pi*M^2 (in Planck units) tells us\nthat a black hole of mass M stores exactly 4*pi*M^2 nats of information on its horizon.\nThe Bekenstein bound S <= 2*pi*R*E gives the maximum entropy for ANY object of radius R\nand energy E. For a Schwarzschild black hole, R = 2*M (Schwarzschild radius) and E = M\n(total mass-energy), so the bound gives S <= 2*pi*(2*M)*M = 4*pi*M^2 = S_BH. The bound\nis exactly saturated: black holes are maximally entropic.\n\n## Connection to Yang-Mills\n\nThe Bekenstein bound constrains the information content of any physical region. In the\ncontext of Yang-Mills theory, the mass gap determines the minimum energy of excitations.\nCombined with the Bekenstein bound, this constrains the maximum number of distinguishable\nstates (and hence spectrum levels) in a bounded region -- connecting to the spectral gap\nhierarchy in `SpectralGapHierarchy.lean`.\n\n## References\n\n- Bekenstein, J.D. (1973). \"Black holes and entropy.\" Phys. Rev. D 7: 2333.\n- Hawking, S.W. (1975). \"Particle creation by black holes.\" Comm. Math. Phys. 43: 199.\n- EHT Collaboration (2019). \"First M87 Event Horizon Telescope Results.\" ApJL 875, L1.\n- EHT Collaboration (2022). \"First Sagittarius A* Event Horizon Telescope Results.\" ApJL 930, L12.",
       "id": "bekenstein_test",
       "label": "Bekenstein Test",
-      "phase": 3,
+      "phase": 10,
       "difficulty": "easy",
-      "blocks": [],
+      "blocks": [
+        "pregeometry_target",
+        "digital_physics"
+      ],
       "blockedBy": [
         "measurement",
         "consistency",
@@ -30404,9 +30446,11 @@
       "body": "# Experimental Bell Test Validation\n\nThis file connects real published experimental data from four Bell test experiments\nto PhysProof's formally proved bounds on the CHSH S-parameter. Each experiment is\nencoded as a `Measurement` with full citation metadata and is formally proved:\n\n1. **Consistent with quantum mechanics:** the measurement interval lies within\n   the Tsirelson bound [0, 2*sqrt(2)].\n2. **Inconsistent with local hidden variables:** the measurement interval exceeds\n   the classical CHSH bound [0, 2].\n\nThe four experiments span 33 years of progressively closing experimental loopholes:\n\n- **Aspect et al. (1982):** First convincing CHSH violation (not loophole-free)\n- **Hensen et al. (2015):** First loophole-free Bell test (nitrogen-vacancy centers, 1.3 km)\n- **Giustina et al. (2015):** Loophole-free, photonic (Vienna)\n- **Shalm et al. (2015):** Loophole-free, photonic (NIST)\n\n## Main definitions\n\n- `hensen2015`, `aspect1982`, `giustina2015`, `shalm2015` : experimental `Measurement` definitions\n- `violates_lhv_of_lower_gt_two` : generic lemma for LHV violation\n- `consistent_qm_of_sq_le` : generic lemma for QM consistency via the squaring trick\n\n## Main results\n\n- `hensen_violates_lhv` (and analogues) : each experiment violates the CHSH bound\n- `hensen_consistent_with_qm` (and analogues) : each experiment satisfies the Tsirelson bound\n- `lhv_falsified_by_hensen` : LHV theories are falsified by Hensen 2015 data\n\n## Key technique\n\nComparing rational measurement values against the irrational Tsirelson bound 2*sqrt(2)\nuses the **squaring trick**: `q <= 2*sqrt(2)` iff `q^2 <= 8`. The identity\n`2*sqrt(2) = sqrt(8)` is reused from `tsirelson_bound.1` in BellTheorem.lean,\nand `Real.le_sqrt_of_sq_le` converts the squared inequality to the original.\n\n## Connection to Yang-Mills\n\nThe mass gap claim will ultimately be validated against lattice QCD measurements.\nThe Bell test showcase establishes the pattern: encode experimental data as\n`Measurement`, prove consistency with theoretical bounds, prove violation of\nalternative theories. The same architecture applies to glueball mass measurements.",
       "id": "bell_test",
       "label": "Bell Test Showcase",
-      "phase": 2,
+      "phase": 10,
       "difficulty": "easy",
-      "blocks": [],
+      "blocks": [
+        "digital_physics"
+      ],
       "blockedBy": [
         "measurement",
         "consistency",
@@ -30430,9 +30474,11 @@
       "body": "# CMB and Cosmological Validation\n\nPlanck satellite measurements of the cosmic microwave background temperature\nand cosmological parameters, connecting to our information-theoretic foundations.\n\n## References\n\n- Planck Collaboration, A&A 641, A6 (2020)\n- Riess et al., ApJ 934, L7 (2022) \u2014 Hubble tension",
       "id": "cmb_test",
       "label": "CMB & Cosmological Validation",
-      "phase": 3,
+      "phase": 10,
       "difficulty": "easy",
-      "blocks": [],
+      "blocks": [
+        "pregeometry_target"
+      ],
       "blockedBy": [
         "measurement",
         "consistency",
@@ -30455,9 +30501,11 @@
       "body": "# Casimir Effect and Quantum Hall Effect Validation\n\nVacuum energy measurements and exact quantization \u2014 validating spectral gap\nphysics across quantum field theory and condensed matter.\n\n## References\n\n- Lamoreaux, S.K. PRL 78, 5-8 (1997)\n- Decca, R.S. et al. PRL 91, 050402 (2003)\n- von Klitzing, K., Dorda, G. & Pepper, M. PRL 45, 494 (1980)",
       "id": "casimir_qhe_test",
       "label": "Casimir Effect & Quantum Hall Validation",
-      "phase": 3,
+      "phase": 10,
       "difficulty": "easy",
-      "blocks": [],
+      "blocks": [
+        "ym_mass_gap"
+      ],
       "blockedBy": [
         "measurement",
         "consistency",
@@ -30479,7 +30527,7 @@
       "body": "Consistency Predicate for Measurement Validation\n\nThis file defines the `consistentWith` predicate for stating that a measurement's\nuncertainty interval is entirely contained within a theoretical bound.\n\nMain definitions\n\n- `Measurement.consistentWith`       : predicate stating m.interval \u2286 bound\n- `Measurement.consistentWith_Icc_iff` : decomposes Icc-bound consistency into two scalar inequalities\n- `Measurement.consistentWith_Icc`   : direct construction from two scalar inequalities\n\nPhysics context\n\nIf theory T predicts that observable X lies in bound B, and we measure\nX = v +- u, then the measurement is consistent with T iff [v-u, v+u] \u2286 B.\nThis is the formal statement of \"experiment agrees with theory.\"\n\nThe key workhorse is `consistentWith_Icc_iff`: for interval bounds [lo, hi],\nconsistency reduces to just proving `lo <= v-u` and `v+u <= hi` -- two scalar\ncomparisons typically closed by `push_cast; norm_num` or `linarith`.\n\nDesign decisions\n\n- D-06: consistentWith is `m.interval \u2286 bound` (not an alternative formulation)\n- Uses `Set.Icc_subset_Icc_iff` from Mathlib (not hand-rolled)",
       "id": "consistency",
       "label": "Consistency Predicate",
-      "phase": 1,
+      "phase": 10,
       "difficulty": "easy",
       "blocks": [
         "bell_test",
@@ -30505,7 +30553,7 @@
       "body": "# Digital Physics & Spacetime Noise Validation\n\n## Main definitions\n\n- `planck_length_codata` : l_P = 1.616255 \u00d7 10\u207b\u00b3\u2075 m (CODATA 2018)\n- `holometer_null_result` : null result for holographic noise (Chou et al. 2016)\n\n## Physics context\n\nWheeler's \"It from Bit\" suggests spacetime emerges from information processing.\nSome models (e.g., holographic noise models) predict measurable fluctuations\nat the Planck scale. The Fermilab Holometer, a pair of 40-meter interferometers,\nsearched for such correlations and found none \u2014 the null result constrains the\n\"graininess\" of spacetime and bounds the digital clock rate.\n\n## References\n\n- CODATA 2018: Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)\n- Holometer: Chou et al., Phys. Rev. Lett. 117, 111102 (2016)",
       "id": "digital_test",
       "label": "Digital Physics & Spacetime Noise",
-      "phase": 4,
+      "phase": 10,
       "difficulty": "medium",
       "blocks": [
         "pregeometry_target"
@@ -30526,7 +30574,7 @@
       "body": "Falsifiability Pattern for Measurement Validation\n\nThis file defines the `falsifies` theorem, a named wrapper around modus tollens\n(`mt`) that gives a physics-meaningful name to the contrapositive: if a theory\npredicts consistency with a bound, and the measurement violates the bound,\nthen the theory is false.\n\nMain definitions\n\n- `Measurement.falsifies`   : named modus tollens for physics falsification\n- `Measurement.falsifies'`  : convenience variant using interval directly\n\nPhysics context\n\nPopper's falsifiability criterion: a theory is scientific iff it makes\npredictions that could be shown wrong by experiment. This theorem IS\nthat criterion, formalized in Lean. Given a theory T that predicts\nm.consistentWith bound, if we observe not (m.consistentWith bound),\nwe conclude not T.\n\nDesign decisions\n\n- D-07: falsifies is a named wrapper around mt (not a manual proof)\n- D-09: Phase 1 stays independent from BellTheorem.lean",
       "id": "falsifiability",
       "label": "Falsifiability Pattern",
-      "phase": 1,
+      "phase": 10,
       "difficulty": "easy",
       "blocks": [
         "bell_test",
@@ -30552,7 +30600,7 @@
       "body": "# GUT Experimental Validation\n\n## Main definitions\n\n- `proton_lifetime_limit` : \u03c4(p \u2192 e\u207a\u03c0\u2070) > 2.4 \u00d7 10\u00b3\u2074 years (Super-K 2020)\n- `weak_mixing_angle_pdg` : sin\u00b2\u03b8_W(M_Z) = 0.23121 \u00b1 0.00004 (PDG 2024)\n\n## Physics context\n\nThe Super-Kamiokande experiment sets the strongest lower bound on proton\nlifetime for the p \u2192 e\u207a\u03c0\u2070 channel. Minimal SU(5) (Georgi-Glashow 1974)\npredicted \u03c4 ~ 10\u00b3\u00b9 years, which was ruled out in the 1980s. This file\nformalizes both the experimental bound and the falsification of minimal SU(5).\n\n## References\n\n- Super-K: Takenaka et al., Phys. Rev. D 102, 112011 (2020)\n- PDG 2024: Workman et al., PTEP 2022, 083C01",
       "id": "gut_test",
       "label": "GUT & Symmetry Breaking Validation",
-      "phase": 4,
+      "phase": 10,
       "difficulty": "medium",
       "blocks": [
         "grand_unification"
@@ -30565,15 +30613,15 @@
       "desc": "Validates GUT candidates against proton decay limits and the weak mixing angle.",
       "relevance": "Any Grand Unified Theory (SU(5), SO(10), etc.) must explain why the proton",
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Validation/GlueballTest.lean",
       "body": "# Lattice QCD Glueball Mass Spectrum\n\nThe glueball spectrum computed from first principles on the lattice. The lightest\nscalar glueball at 1.71 GeV IS the mass gap \u2014 the central target of the entire project.\n\n## Main definitions\n\n- `glueball_0pp` : lightest scalar glueball 0++ = 1.71 \u00b1 0.05 GeV\n- `glueball_2pp` : tensor glueball 2++ = 2.39 \u00b1 0.03 GeV\n- `glueball_0mp` : pseudoscalar glueball 0-+ = 2.56 \u00b1 0.035 GeV\n- `string_tension` : \u221a\u03c3 = 0.440 \u00b1 0.010 GeV\n- `pion_mass_pdg`  : m_\u03c0\u00b1 = 139.57039 \u00b1 0.00018 MeV (pseudo-Goldstone boson)\n\n## Physics context\n\nIn pure SU(3) Yang-Mills theory (no quarks), the lightest state is the scalar\nglueball. Its mass IS the mass gap: \u0394 = m(0++) \u2248 1.71 GeV. The ratio\nm(0++)/\u221a\u03c3 \u2248 3.89 is a universal prediction of pure gauge theory, confirmed\nacross multiple lattice collaborations.\n\nThe experimental candidate is f\u2080(1710), observed at CERN and other facilities.\n\n## References\n\n- Morningstar, C. & Peardon, M. (1999). \"The glueball spectrum from an\n  anisotropic lattice study.\" Phys. Rev. D 60, 034509. arXiv:hep-lat/9901004\n- Chen, Y. et al. (2006). \"Glueball spectrum and matrix elements on anisotropic\n  lattices.\" Phys. Rev. D 73, 014516.\n- Bali, G.S. et al. (2000). \"Comprehensive lattice study of SU(3) glueballs.\"\n  Phys. Lett. B 309, 378.",
       "id": "glueball_test",
       "label": "Glueball Mass Gap Validation",
-      "phase": 4,
+      "phase": 10,
       "difficulty": "medium",
       "blocks": [
         "ym_mass_gap"
@@ -30600,9 +30648,12 @@
       "body": "# Gravitational Wave Validation\n\nLIGO/Virgo observations confirming gravitational wave propagation at the speed\nof light and black hole area theorem \u2014 validating Poincar\u00e9 invariance.\n\n## References\n\n- LIGO & Virgo, PRL 116, 061102 (2016) \u2014 first detection\n- Abbott et al., PRL 119, 161101 (2017) \u2014 neutron star merger GW170817\n- Abbott et al., ApJL 848, L13 (2017) \u2014 speed of gravity measurement",
       "id": "gravitational_wave_test",
       "label": "Gravitational Wave Validation",
-      "phase": 3,
+      "phase": 10,
       "difficulty": "easy",
-      "blocks": [],
+      "blocks": [
+        "ym_mass_gap",
+        "pregeometry_target"
+      ],
       "blockedBy": [
         "measurement",
         "consistency",
@@ -30624,7 +30675,7 @@
       "body": "# Higgs Boson Mass Validation\n\nCERN LHC measurement of the Higgs boson mass, validating the spontaneous\nsymmetry breaking mechanism in our GUT formalization.\n\n## Main definitions\n\n- `higgs_mass_combined` : m_H = 125.25 \u00b1 0.17 GeV (ATLAS+CMS combined)\n- `higgs_vev`           : v = 246.22 \u00b1 0.01 GeV (Higgs vacuum expectation value)\n\n## References\n\n- ATLAS & CMS Collaborations, Nature 607, 52-59 (2022)\n- doi: 10.1038/s41586-022-04893-w",
       "id": "higgs_test",
       "label": "Higgs Boson Mass Validation",
-      "phase": 4,
+      "phase": 10,
       "difficulty": "easy",
       "blocks": [
         "grand_unification"
@@ -30650,9 +30701,11 @@
       "body": "# Landauer Erasure Experimental Validation\n\nDirect measurement of the thermodynamic cost of information erasure,\nvalidating the bit-energy bridge that connects computation to physics.\n\n## Main definitions\n\n- `landauer_erasure_berut` : measured erasure heat Q = (0.71 \u00b1 0.05) kT ln 2\n- `landauer_erasure_jun`   : refined measurement Q = (0.99 \u00b1 0.04) kT ln 2\n\n## Physics context\n\nLandauer's principle (1961): erasing 1 bit of information generates at\nleast kT ln 2 of heat. This is NOT just thermodynamics \u2014 it's the\nfundamental connection between information and physics. The experimental\nconfirmation by B\u00e9rut et al. (2012) using a colloidal particle in a\ndouble-well potential was the first direct measurement.\n\n## References\n\n- Landauer, R. (1961). \"Irreversibility and heat generation in the\n  computing process.\" IBM J. Res. Dev. 5, 183.\n- B\u00e9rut, A. et al. (2012). \"Experimental verification of Landauer's\n  principle linking information and thermodynamics.\" Nature 483, 187.\n- Jun, Y. et al. (2014). \"High-precision test of Landauer's principle\n  in a feedback trap.\" PRL 113, 190601.",
       "id": "landauer_test",
       "label": "Landauer Erasure Validation",
-      "phase": 3,
+      "phase": 10,
       "difficulty": "easy",
-      "blocks": [],
+      "blocks": [
+        "digital_physics"
+      ],
       "blockedBy": [
         "measurement",
         "consistency",
@@ -30674,12 +30727,22 @@
       "body": "# Experimental Measurement with Uncertainty\n\nThis file defines the core `Measurement` structure for encoding experimental\nphysics data with uncertainty, citation metadata, and dimensional information.\n\n## Main definitions\n\n- `Measurement`                     : structure with rational value, uncertainty, citation, dimension\n- `Measurement.interval`            : maps to `Set.Icc` over `R` via `Q`-to-`R` coercion\n- `Measurement.interval_nonempty`   : proves lower <= upper (well-formedness for `Icc_subset_Icc_iff`)\n- `Measurement.addValues`           : uncertainty propagation for addition (uncertainties add)\n- `Measurement.scaleValue`          : uncertainty propagation for scalar multiplication (|q| * uncertainty)\n- `Measurement.subValues`           : uncertainty propagation for subtraction (uncertainties add)\n\n## Physics context\n\nEvery measurement in physics has uncertainty. A reading of \"2.42 +- 0.20\"\nmeans the true value lies in [2.22, 2.62] with high confidence. The central\nvalue is what the instrument reads; the uncertainty quantifies how much the\ntrue value might differ. Both are always rational numbers (finite precision\ninstruments produce finite decimal outputs).\n\n## Citation metadata\n\nThe Lean file IS the database. Every number is traceable to a published paper\nvia `experimentName`, `source`, `doi`, and `year` fields. This eliminates the\nneed for a separate data store \u2014 the formal proof carries its own evidence.\n\n## Connection to Yang-Mills\n\nThe mass gap claim will ultimately be validated against lattice QCD measurements\n(e.g., glueball mass from lattice simulations). Each such measurement will be\nencoded as a `Measurement` and checked against the formally proved bound.\n\n## Design decisions\n\n- **D-01:** Use `Q` for all values (exact arithmetic, `norm_num`-friendly)\n- **D-02:** Citation metadata as structure fields (Lean file = database)\n- **D-03:** `dimension : Dimension` as plain field (not type parameter)\n- **D-08:** Follows `CertifiedApprox.lean` patterns for error propagation",
       "id": "measurement",
       "label": "Measurement",
-      "phase": 1,
+      "phase": 10,
       "difficulty": "easy",
       "blocks": [
         "bell_test",
         "bekenstein_test",
-        "spectral_test"
+        "spectral_test",
+        "higgs_test",
+        "wboson_test",
+        "glueball_test",
+        "asymptotic_freedom_test",
+        "cmb_test",
+        "gravitational_wave_test",
+        "neutrino_test",
+        "landauer_test",
+        "teleportation_test",
+        "casimir_qhe_test"
       ],
       "blockedBy": [],
       "desc": "Experimental measurement with uncertainty, citation, and interval containment",
@@ -30699,7 +30762,7 @@
       "body": "# Neutrino Mass and LEP Generation Count\n\nKATRIN direct neutrino mass measurement and LEP Z-pole constraints\non the number of neutrino generations \u2014 testing GUT predictions.\n\n## References\n\n- KATRIN Collaboration, Nature Physics (2024)\n- Super-Kamiokande: \u0394m\u00b2\u2082\u2081 measurement\n- LEP Electroweak Working Group: N_\u03bd from Z invisible width",
       "id": "neutrino_test",
       "label": "Neutrino Mass & LEP Validation",
-      "phase": 4,
+      "phase": 10,
       "difficulty": "easy",
       "blocks": [
         "grand_unification"
@@ -30726,7 +30789,7 @@
       "body": "# QCD and Mass Gap Experimental Validation\n\nThis file connects PDG data on the strong force to the Yang-Mills mass gap track.\n\n## Main definitions\n\n- `strong_coupling_mz` : alpha_s(M_Z) = 0.1180 \u00b1 0.0009 (PDG 2024)\n- `proton_mass_pdg`   : m_p = 938.272088 \u00b1 0.000006 MeV (PDG 2024)\n\n## Physics context\n\nThe proton mass is the \"smoking gun\" for the Yang-Mills mass gap. In QCD, 99%\nof the proton's mass comes from the binding energy of quarks and gluons \u2014 this\nIS the mass gap manifesting as physical mass. If \u0394 > 0 for SU(3) Yang-Mills,\nthen bound states like the proton must have mass \u2265 \u0394.\n\n## References\n\n- PDG 2024: Workman et al., PTEP 2022, 083C01\n- doi: 10.1093/ptep/ptac097",
       "id": "qcd_test",
       "label": "QCD & Mass Gap Validation",
-      "phase": 4,
+      "phase": 10,
       "difficulty": "medium",
       "blocks": [
         "ym_mass_gap"
@@ -30739,17 +30802,19 @@
       "desc": "Validates the strong coupling constant and proton mass against theoretical predictions.",
       "relevance": "The proton mass is the physical manifestation of the Yang-Mills mass gap \u2014 99%",
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Validation/SpectralTest.lean",
       "body": "# Experimental Hydrogen Spectral Line Validation\n\nThis file connects real published spectral data to PhysProof's Rydberg formula\npredictions. The hydrogen 1S-2S transition is the most precisely measured atomic\ntransition in physics (15 significant figures). We encode both the Rydberg\nconstant (as a frequency) and the 1S-2S measurement, then prove:\n\n1. **Structural prediction:** E_2/E_1 = 1/4 (pure rational arithmetic from E_n = -R_inf/n^2)\n2. **Transition formula:** f_{1S->2S} = R_inf_freq * 3/4 (algebraic consequence of Rydberg)\n3. **Measurement consistency:** The Rydberg prediction interval contains the measured value\n4. **Falsification chain:** Any theory predicting a ratio other than 1/4 is falsifiable\n\n## Main definitions\n\n- `rydbergFrequency`         : R_inf * c = 3289841960250800 +- 2400 Hz (CODATA 2018)\n- `hydrogen_1s_2s`           : nu = 2466061413187018 +- 11 Hz (Parthey 2011)\n- `rydbergTransition`        : transition frequency formula R * (1/n1^2 - 1/n2^2)\n- `energy_ratio`             : generic energy level ratio (n1/n2)^2\n\n## Main results\n\n- `energy_ratio_1s_2s`       : E_2/E_1 = 1/4 (norm_num)\n- `transition_1s_2s_fraction` : f_{1S->2S} = R_inf_freq * 3/4 (ring)\n- `hydrogen_1s_2s_consistent_with_rydberg` : measurement is consistent with prediction\n- `wrong_ratio_falsified`    : theories predicting wrong energy ratios are falsified\n\n## Physics context\n\nThe Rydberg formula E_n = -R_inf/n^2 predicts hydrogen energy levels using a single\nconstant R_inf (the Rydberg constant). The 1S-2S transition frequency is:\n\n  f_{1S->2S} = R_inf * c * (1/1^2 - 1/2^2) = R_inf * c * 3/4\n\nThe simple formula gives R_inf * c * 3/4 = 2467381470188100 Hz, while the measured\nvalue is 2466061413187018 Hz. The ~1.3 THz difference is the well-known finite nuclear\nmass correction: the reduced mass of the electron-proton system differs from the\nelectron mass by a factor of (1 - m_e/m_p), giving R_H = R_inf * (1 - m_e/m_p).\nThis is NOT a failure of quantum mechanics -- it is a correction that was understood\nfrom the beginning and is precisely calculable.\n\n## Connection to Yang-Mills\n\nSpectral validation establishes the experimental validation pattern for PhysProof:\nencode data as Measurement, derive predictions from formal theory, prove consistency.\nThe same architecture applies to lattice QCD measurements of the glueball mass spectrum,\nwhich will ultimately validate the Yang-Mills mass gap.",
       "id": "spectral_test",
       "label": "Spectral Test",
-      "phase": 3,
+      "phase": 10,
       "difficulty": "easy",
-      "blocks": [],
+      "blocks": [
+        "ym_mass_gap"
+      ],
       "blockedBy": [
         "measurement",
         "consistency",
@@ -30772,9 +30837,11 @@
       "body": "# Quantum Teleportation Fidelity Validation\n\nSatellite-based quantum teleportation confirming Born rule predictions\nin operational quantum information protocols.\n\n## References\n\n- Yin, J. et al. (2017). \"Satellite-based entanglement distribution over 1200\n  kilometers.\" Science 356, 1140.\n- Ren, J.-G. et al. (2017). \"Ground-to-satellite quantum teleportation.\"\n  Nature 549, 70.",
       "id": "teleportation_test",
       "label": "Quantum Teleportation Validation",
-      "phase": 3,
+      "phase": 10,
       "difficulty": "easy",
-      "blocks": [],
+      "blocks": [
+        "digital_physics"
+      ],
       "blockedBy": [
         "measurement",
         "consistency",
@@ -30796,9 +30863,23 @@
       "body": "# TestablePrediction: Generic Theory-vs-Experiment Pattern\n\nThis file defines the `TestablePrediction` typeclass that abstracts the common pattern\nfrom BellTest, BekensteinTest, and SpectralTest into a reusable structure.\n\n## Main definitions\n\n- `TestablePrediction`            : typeclass pairing a theoretical bound with a measurement\n- `TestablePrediction.isConsistent` : derived predicate -- measurement interval within bound\n- `TestablePrediction.falsify`    : generic falsification theorem via modus tollens\n\n## Physics context\n\nEvery scientific theory makes predictions about observable quantities. A testable\nprediction encodes two pieces of data:\n1. The **theoretical bound** on the observable (a set of reals)\n2. The **experimental measurement** of that observable (with uncertainty)\n\nConsistency means the measurement's uncertainty interval lies entirely within the\ntheoretical bound. Falsification is the contrapositive: if the measurement violates\nthe bound, the theory is false. This is Popper's falsifiability criterion formalized\nin Lean.\n\n## Design decisions\n\n- D-01: `isConsistent` is a derived def (not a field), using `Measurement.consistentWith`\n- D-02: Minimal fields only -- no `experimentName` or citation (those are in `Measurement`)\n- D-04: Generic `falsify` uses `mt` once, works for all instances\n- D-05: Typeclass defined here; instances in existing test files\n\n## Connection to Yang-Mills\n\nThe mass gap claim will ultimately be a `TestablePrediction` instance: the theoretical\nbound is the mass gap region (0, infinity), and the measurement will come from lattice\nQCD glueball mass simulations. The same `falsify` theorem will apply.",
       "id": "testable_prediction",
       "label": "TestablePrediction Typeclass",
-      "phase": 4,
+      "phase": 10,
       "difficulty": "easy",
-      "blocks": [],
+      "blocks": [
+        "higgs_test",
+        "wboson_test",
+        "glueball_test",
+        "asymptotic_freedom_test",
+        "cmb_test",
+        "gravitational_wave_test",
+        "neutrino_test",
+        "landauer_test",
+        "teleportation_test",
+        "casimir_qhe_test",
+        "qcd_test",
+        "gut_test",
+        "digital_test"
+      ],
       "blockedBy": [
         "consistency"
       ],
@@ -30819,7 +30900,7 @@
       "body": "# W Boson Mass Validation\n\nCMS precision measurement of the W boson mass, validating the electroweak sector.\n\n## Main definitions\n\n- `w_boson_mass_cms` : m_W = 80.3602 \u00b1 0.0099 GeV (CMS 2024)\n- `z_boson_mass_pdg` : m_Z = 91.1876 \u00b1 0.0021 GeV (PDG 2024)\n\n## References\n\n- CMS Collaboration (2024)\n- PDG 2024: Workman et al., PTEP 2022, 083C01",
       "id": "wboson_test",
       "label": "W Boson Mass Validation",
-      "phase": 4,
+      "phase": 10,
       "difficulty": "easy",
       "blocks": [
         "grand_unification"

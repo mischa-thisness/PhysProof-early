@@ -1,9 +1,9 @@
 /- @dashboard
 id: spectral_test
 label: Spectral Test
-phase: 3
+phase: 10
 difficulty: easy
-blocks:
+blocks: ym_mass_gap
 blockedBy: measurement, consistency, falsifiability
 desc: Hydrogen spectral line validation -- Rydberg formula predictions vs CODATA measurements
 relevance: The hydrogen atom is the simplest quantum system and the Rydberg formula E_n = -R_inf/n^2 is the oldest successful quantum prediction (Bohr 1913). The 1S-2S transition frequency, measured to 15 significant figures by Parthey et al. (2011), is the most precisely measured physical constant. This file encodes the Rydberg frequency and the 1S-2S measurement as formal Measurement definitions, proves the structural prediction E_2/E_1 = 1/4 as pure rational arithmetic, proves that the 1S-2S transition formula gives exactly 3/4 of the Rydberg frequency, and demonstrates consistency between the Rydberg prediction and the experimental measurement. The finite-mass correction (R_H vs R_inf) accounts for the ~1.3 THz residual.

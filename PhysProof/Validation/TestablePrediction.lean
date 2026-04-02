@@ -1,9 +1,9 @@
 /- @dashboard
 id: testable_prediction
 label: TestablePrediction Typeclass
-phase: 4
+phase: 10
 difficulty: easy
-blocks:
+blocks: higgs_test, wboson_test, glueball_test, asymptotic_freedom_test, cmb_test, gravitational_wave_test, neutrino_test, landauer_test, teleportation_test, casimir_qhe_test, qcd_test, gut_test, digital_test
 blockedBy: consistency
 desc: Generic typeclass abstracting theory-vs-experiment validation pattern
 relevance: Every testable prediction in PhysProof pairs a theoretical bound with an experimental measurement. This typeclass captures the common pattern from BellTest, BekensteinTest, and SpectralTest, enabling a single generic falsify theorem via modus tollens that works for all instances. Eliminates per-experiment falsification boilerplate and establishes a uniform pattern for all future theory-vs-experiment validations.

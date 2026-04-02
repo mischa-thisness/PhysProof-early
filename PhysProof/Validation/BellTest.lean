@@ -1,9 +1,9 @@
 /- @dashboard
 id: bell_test
 label: Bell Test Showcase
-phase: 2
+phase: 10
 difficulty: easy
-blocks:
+blocks: digital_physics
 blockedBy: measurement, consistency, falsifiability, bell_theorem
 desc: Four Bell test experiments formally proved consistent with QM and violating LHV
 relevance: The first connection between PhysProof's formal proofs and real experimental data. Four loophole-free Bell test experiments (Hensen 2015, Aspect 1982, Giustina 2015, Shalm 2015) are encoded as Measurement definitions and formally proved consistent with quantum mechanics (Tsirelson bound S <= 2*sqrt(2)) while violating local hidden variable models (CHSH bound S <= 2). This validates that nature obeys the Tsirelson bound and violates classical hidden variable theories -- the foundational experimental fact for Wheeler's "It from Bit" thesis.

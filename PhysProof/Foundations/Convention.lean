@@ -3,7 +3,7 @@ id: convention
 label: Conventions
 phase: 1
 difficulty: easy
-blocks:
+blocks: wightman, ym_action
 blockedBy:
 desc: Metric signature, index conventions, and Levi-Civita symbol for spacetime
 relevance: Consistent conventions (mostly-minus vs mostly-plus metric) affect every formula. The Yang-Mills action requires a specific metric signature choice.

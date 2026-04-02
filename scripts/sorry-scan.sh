@@ -425,7 +425,7 @@ for n in all_nodes:
         file_to_phase[f] = n['phase']
 
 phase_stats = {}
-for p in range(10):
+for p in range(11):
     phase_stats[str(p)] = {'open': 0, 'done': 0, 'open_tokens': 0, 'done_tokens': 0}
 
 for s in entries:

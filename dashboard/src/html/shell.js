@@ -389,8 +389,8 @@ var STATUS_COLORS = {
   blocked: "var(--status-blocked)", stuck: "var(--status-stuck)", "in-progress": "var(--status-in-progress)",
   planned: "var(--status-planned)",
 };
-var PHASE_COLORS = { 0: "var(--phase-0)", 1: "var(--phase-1)", 2: "var(--phase-2)", 3: "var(--phase-3)", 4: "var(--phase-4)", 5: "var(--phase-5)", 6: "var(--phase-6)", 7: "var(--phase-7)", 8: "var(--phase-8)", 9: "var(--phase-9)" };
-var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Pregeometry", 7: "Computable Physics", 8: "Grand Unified Proof", 9: "Simulation" };
+var PHASE_COLORS = { 0: "var(--phase-0)", 1: "var(--phase-1)", 2: "var(--phase-2)", 3: "var(--phase-3)", 4: "var(--phase-4)", 5: "var(--phase-5)", 6: "var(--phase-6)", 7: "var(--phase-7)", 8: "var(--phase-8)", 9: "var(--phase-9)", 10: "var(--amber)" };
+var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Pregeometry", 7: "Computable Physics", 8: "Grand Unified Proof", 9: "Simulation", 10: "Experimental Grounding" };
 var PHASE_SUBTITLES = {
   0: "BF interpreter, Turing completeness, gap detector, It from Bit",
   1: "Unbounded operators, spectral theory, PVMs, Stone\\'s theorem",
@@ -401,9 +401,10 @@ var PHASE_SUBTITLES = {
   6: "Causal sets, tensor networks, holography, LCQFT, Wheeler-DeWitt",
   7: "Computable reals, certified approximation, neural verification",
   8: "SM group, SU(5), Pati-Salam, Spin(10), anomaly cancellation",
-  9: "The Lean kernel IS a computation whose physics IT proves"
+  9: "The Lean kernel IS a computation whose physics IT proves",
+  10: "CERN, LIGO, Planck, Super-K, KATRIN — reality anchors for every proof track"
 };
-var PHASE_DISPLAY = { 9: "PHASE X" }; // Override phase number display for Phase 9 (Simulation)
+var PHASE_DISPLAY = { 9: "PHASE X", 10: "GROUNDING" }; // Override phase number display
 var PHASE_NARRATIVES = {
   0: {
     title: "Primordial Computation",
@@ -2187,7 +2188,7 @@ function _renderGraphInner(graphEl) {
   });
 
   // Re-flow phases whose nodes lack grid coordinates (all at 0,0)
-  [0,1,2,3,4,5,6,7,8,9].forEach(function(p) {
+  [0,1,2,3,4,5,6,7,8,9,10].forEach(function(p) {
     var pn = phaseNodes[p];
     if (!pn) return;
     var needsReflow = (maxCols < origMaxX + 1) || pn.every(function(ln) { return ln.ox === 0 && ln.oy === 0; });
@@ -2235,7 +2236,7 @@ function _renderGraphInner(graphEl) {
   var phaseGap = compact ? 16 : 24;
   var phaseYStart = {};
   var cumY = 0;
-  [0,1,2,3,4,5,6,7,8,9].forEach(function(p) {
+  [0,1,2,3,4,5,6,7,8,9,10].forEach(function(p) {
     var m = phaseMeta[p];
     if (!m) return;
     phaseYStart[p] = cumY;
@@ -2258,7 +2259,7 @@ function _renderGraphInner(graphEl) {
   var W = offX * 2 + (maxLX + 1) * colW;
   var svgH = cumY - phaseGap + 10;
 
-  var phaseBgs = [0,1,2,3,4,5,6,7,8,9].map(function(p) {
+  var phaseBgs = [0,1,2,3,4,5,6,7,8,9,10].map(function(p) {
     var m = phaseMeta[p];
     if (!m) return null;
     var rows = m.maxY - m.minY;
@@ -2267,11 +2268,11 @@ function _renderGraphInner(graphEl) {
 
   // Phase progress: read from sorry_db.stats.phases (authoritative, computed by sorry-scan.sh)
   var phaseStats = {};
-  for (var pp = 0; pp <= 9; pp++) phaseStats[pp] = { total: 0, done: 0 };
+  for (var pp = 0; pp <= 10; pp++) phaseStats[pp] = { total: 0, done: 0 };
   var _db = (appData && appData.state && appData.state.sorry_db) || {};
   var apiPhases = ((_db.stats || {}).phases) || {};
   if (Object.keys(apiPhases).length > 0) {
-    for (var pp = 0; pp <= 9; pp++) {
+    for (var pp = 0; pp <= 10; pp++) {
       var ap = apiPhases[String(pp)] || {};
       phaseStats[pp].done = ap.done_tokens || 0;
       phaseStats[pp].total = (ap.open_tokens || 0) + (ap.done_tokens || 0);
@@ -2479,7 +2480,7 @@ function _renderGraphInner(graphEl) {
   // Phase tinted backgrounds (drawn first, behind everything)
   phaseBgs.forEach(function(b) {
     var phC = PHASE_COLORS[b.p];
-    var bandOpacity = b.p === 9 ? '0.92' : b.p === 8 ? '0.25' : '0.12';
+    var bandOpacity = b.p === 9 ? '0.92' : b.p === 10 ? '0.08' : b.p === 8 ? '0.25' : '0.12';
     svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" style="fill:'+phC+';opacity:'+bandOpacity+'"/>';
   });
 
@@ -2918,7 +2919,7 @@ function _renderGraphInner(graphEl) {
     if (isActive) {
       var aft = activeFiles[n.file];
       var glowColor = aft === 'proved' ? 'var(--glow-proved)' : aft === 'stuck' || aft === 'error' ? 'var(--glow-error)' : 'var(--glow-working)';
-      svg += '<rect x="'+(px-nodeW/2-4)+'" y="'+(py-nodeH/2-4)+'" width="'+(nodeW+8)+'" height="'+(nodeH+8)+'" rx="8"'
+      svg += '<rect x="'+(px-nw/2-4)+'" y="'+(py-nh/2-4)+'" width="'+(nw+8)+'" height="'+(nh+8)+'" rx="'+(nrx+3)+'"'
         + ' fill="none" style="stroke:'+glowColor+';stroke-width:2;animation:node-pulse 2s ease-in-out infinite"/>';
     }
 
@@ -2930,7 +2931,7 @@ function _renderGraphInner(graphEl) {
 
     // Session heat overlay: amber glow for nodes modified in current session
     if (isActive && n.phase !== 9) {
-      svg += '<rect x="'+(px-nodeW/2-3)+'" y="'+(py-nodeH/2-3)+'" width="'+(nodeW+6)+'" height="'+(nodeH+6)+'" rx="7"'
+      svg += '<rect x="'+(px-nw/2-3)+'" y="'+(py-nh/2-3)+'" width="'+(nw+6)+'" height="'+(nh+6)+'" rx="'+(nrx+2)+'"'
         + ' fill="none" stroke="var(--heat-glow)" stroke-width="2" filter="url(#proven-glow-filter)"'
         + ' style="opacity:0.6;animation:heatPulse 3s ease-in-out infinite"/>';
     }
@@ -2984,11 +2985,11 @@ function _renderGraphInner(graphEl) {
         + ' style="display:'+(dpSelected ? 'inline' : 'none')+';animation:rainbow-flow 3s ease-in-out infinite"/>';
     }
 
-    // Status indicator: beaker for validation, diamond for audit, spinner for active, glyph for normal
-    var dotCx = px-nw/2+(ns.isValidation ? 8 : 10), dotCy = py-nh/2+(ns.isValidation ? 8 : 10);
-    var dotSize = ns.isValidation ? 8 : 10;
+    // Status indicator: skip for validation, diamond for audit, spinner for active, glyph for normal
+    var dotCx = px-nw/2+10, dotCy = py-nh/2+10;
+    var dotSize = 10;
     if (ns.isValidation) {
-      svg += '<text x="'+dotCx+'" y="'+(dotCy+3)+'" text-anchor="middle" font-size="'+dotSize+'" style="fill:var(--amber);opacity:0.8">\u2B22</text>';
+      // no status icon for validation nodes — clean pill
     } else if (isActive && !isAudit) {
       svg += '<text x="'+dotCx+'" y="'+(dotCy+4)+'" text-anchor="middle" font-size="'+dotSize+'" class="node-spinner"'
         + ' style="opacity:0.7;animation:node-spin-color 3s linear infinite"'
@@ -3026,18 +3027,45 @@ function _renderGraphInner(graphEl) {
         line1 = trunc(fullLabel, maxLineChars);
       }
     }
-    var textX = px - nw/2 + (ns.isValidation ? 14 : 19);
-    var textY1 = line2 ? py - nh/2 + (ns.isValidation ? 16 : 20) : py - nh/2 + (ns.isValidation ? 20 : 24);
-    var textY2 = py - nh/2 + (ns.isValidation ? 27 : 31);
-    var fontW = n.milestone ? 600 : 400;
+    var textAnchor = ns.isValidation ? 'middle' : 'start';
+    var textX = ns.isValidation ? px : px - nw/2 + 19;
+    var textY1 = ns.isValidation ? (line2 ? py - 5 : py + 1) : (line2 ? py - nh/2 + 20 : py - nh/2 + 24);
+    var textY2 = ns.isValidation ? py + 7 : py - nh/2 + 31;
+    var fontW = n.milestone ? 600 : (ns.isValidation ? 500 : 400);
     var nodeFontSize = ns.isValidation ? (compact ? 7.5 : 9) : fontSize;
     svg += '<text x="'+textX+'" y="'+textY1+'" font-size="'+nodeFontSize+'" style="fill:'+textFill+'"'
+      + ' text-anchor="'+textAnchor+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="'+fontW+'">'
       + esc(line1) + '</text>';
     if (line2) {
       svg += '<text x="'+textX+'" y="'+textY2+'" font-size="'+nodeFontSize+'" style="fill:'+textFill+';opacity:0.85"'
+        + ' text-anchor="'+textAnchor+'"'
         + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="'+fontW+'">'
         + esc(line2) + '</text>';
+    }
+
+    // Validation nodes: skip sorry count, stars, evidence, session info — render clean pill
+    if (ns.isValidation) {
+      // Centered dependency info at bottom of pill
+      var depBlocks = n.blocks || [];
+      var depBlockedBy = n.blockedBy || [];
+      if (depBlocks.length > 0 || depBlockedBy.length > 0) {
+        var depParts = [];
+        var cpMilestones = {ym_mass_gap:'YM', digital_physics:'DP', grand_unification:'GU', pregeometry_target:'PG'};
+        if (depBlocks.length > 0) {
+          var unblocksMilestone = null;
+          depBlocks.forEach(function(bid) { if (cpMilestones[bid]) unblocksMilestone = cpMilestones[bid]; });
+          depParts.push(unblocksMilestone ? '\u2192 ' + unblocksMilestone : '\u2192 ' + depBlocks.length);
+        }
+        if (depBlockedBy.length > 0) depParts.push(depBlockedBy.length + ' \u2192');
+        var depText = depParts.join('  ');
+        var depColor = depBlocks.some(function(bid) { return !!cpMilestones[bid]; }) ? 'var(--coral)' : 'color-mix(in srgb, var(--amber) 60%, transparent)';
+        svg += '<text x="'+px+'" y="'+(py+nh/2-6)+'" font-size="7" font-weight="600" style="fill:'+depColor+'" text-anchor="middle"'
+          + ' font-family="\\'JetBrains Mono\\', monospace">' + depText + '</text>';
+      }
+      // Skip grounding overlay for validation nodes (they ARE grounding)
+      svg += '</g>';
+      return; // early return — skip all proof-node decorations below
     }
 
     // Bottom-right label: audit gap/done vs sorry count

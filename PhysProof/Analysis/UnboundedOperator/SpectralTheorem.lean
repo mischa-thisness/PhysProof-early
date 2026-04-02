@@ -777,9 +777,13 @@ private theorem stepApprox_eq_of_proj_Ico_eq
                            E₂.proj (Ico (k : ℝ) ((k : ℝ) + 1)))
     (f : ℝ → ℂ) (n : ℕ) (x : H) :
     (E₁.stepApprox f n) x = (E₂.stepApprox f n) x := by
-  -- TODO: adapt to dyadic PVM discretization (session 117)
-  -- stepApprox now uses 2*n*2^n dyadic intervals, need to relate to integer Ico hypothesis
   sorry
+  -- SORRY STATUS: Needs adaptation to dyadic PVM discretization (session 117 refactor)
+  -- DIFFICULTY: Medium
+  -- STRATEGY: stepApprox now uses 2*n*2^n dyadic intervals. Need to show integer Ico
+  --   projections determine dyadic Ico projections (PVM additivity: E([k/2^n, (k+1)/2^n))
+  --   are sums of sub-interval projections). Then each term in the dyadic sum agrees.
+  -- DEPENDENCIES: stepApprox definition (SpectralMeasure.lean)
 
 /-- If step approximations agree at every level, integralBounded values agree.
 
@@ -2300,8 +2304,13 @@ private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ �
   have h_uniform_cauchy : ∀ (h : ℝ → ℂ), (∀ t, ‖h t‖ ≤ 1) →
       ∀ (p q : ℕ), p ≥ K_chi → q ≥ K_chi →
         dist ((E.stepApprox h p) L) ((E.stepApprox h q) L) ≤ ε / 4 := by
-    -- TODO: adapt to dyadic PVM discretization (session 117)
     sorry
+    -- SORRY STATUS: Uniform Cauchy bound for step approximations of bounded functions
+    -- DIFFICULTY: Medium
+    -- STRATEGY: Use norm_sq_stepApprox_diff_le to bound ‖stepApprox(h,p) - stepApprox(h,q)‖²
+    --   by S(q) - S(p) where S is the partial sum of PVM norms. The Cauchy rate of S gives
+    --   the uniform bound. Needs adaptation to dyadic discretization (session 117).
+    -- DEPENDENCIES: norm_sq_stepApprox_diff_le (SpectralMeasure.lean)
     /-
     intro h hh p q hp hq
     rw [dist_eq_norm]

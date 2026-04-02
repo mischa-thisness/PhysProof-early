@@ -1,7 +1,7 @@
 /- @dashboard
 id: gut_test
 label: GUT & Symmetry Breaking Validation
-phase: 4
+phase: 10
 difficulty: medium
 blocks: grand_unification
 blockedBy: measurement, consistency, testable_prediction
@@ -31,6 +31,7 @@ formalizes both the experimental bound and the falsification of minimal SU(5).
 -/
 
 import PhysProof.Validation.TestablePrediction
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -72,10 +73,8 @@ This is one of the earliest and most dramatic falsifications in particle
 physics — it killed minimal SU(5) but left room for SUSY SU(5) and SO(10). -/
 theorem su5_minimal_falsified :
     ¬ ((10 : ℝ)^31 ≥ (proton_lifetime_limit.value : ℝ) - proton_lifetime_limit.uncertainty) := by
-  -- SORRY STATUS: Arithmetic comparison between 10^31 and 2.4×10^34
-  -- DIFFICULTY: Easy — pure ℚ→ℝ norm_num
-  -- STRATEGY: Unfold proton_lifetime_limit, reduce to 10^31 < 24*10^33
-  sorry
+  simp [proton_lifetime_limit]
+  norm_num
 
 /-- TestablePrediction: any valid GUT must predict τ_p > experimental bound. -/
 inductive ProtonStabilityTest : Type
@@ -85,3 +84,10 @@ noncomputable instance : TestablePrediction ProtonStabilityTest where
   measurement := proton_lifetime_limit
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry su5_minimal_falsified
+end PhysProof
+-- ============================================================

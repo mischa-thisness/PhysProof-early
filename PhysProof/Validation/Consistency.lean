@@ -1,7 +1,7 @@
 /- @dashboard
 id: consistency
 label: Consistency Predicate
-phase: 1
+phase: 10
 difficulty: easy
 blocks: bell_test, bekenstein_test
 blockedBy: measurement

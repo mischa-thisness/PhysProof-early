@@ -1,9 +1,9 @@
 /- @dashboard
 id: bekenstein_test
 label: Bekenstein Test
-phase: 3
+phase: 10
 difficulty: easy
-blocks:
+blocks: pregeometry_target, digital_physics
 blockedBy: measurement, consistency, falsifiability, bekenstein_bound
 desc: Bekenstein bound validation with Sgr A* and M87* black hole entropy data
 relevance: Black holes are the most information-dense objects in nature -- they exactly saturate the Bekenstein bound S = 2*pi*R*E. This file encodes EHT mass measurements for Sgr A* and M87*, defines the Bekenstein-Hawking entropy formula S_BH = 4*pi*M^2, and proves that Schwarzschild black holes saturate the bound (equality, not just inequality). The saturation proof is pure algebra: bekensteinBound(2M, M) = 2*pi*(2M)*M = 4*pi*M^2 = S_BH. Pi cancels on both sides, so `unfold; ring` suffices.

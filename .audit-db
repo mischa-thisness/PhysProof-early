@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-02T13:09:14.503968",
+  "generated": "2026-04-02T14:43:59.211728",
   "stats": {
     "total_findings": 26,
     "critical": 0,
@@ -7,10 +7,10 @@
     "medium": 5,
     "weak": 0,
     "low": 0,
-    "files_audited": 128,
+    "files_audited": 138,
     "files_with_findings": 14,
-    "files_clean": 114,
-    "integrity_avg": 91
+    "files_clean": 124,
+    "integrity_avg": 92
   },
   "findings": [
     {
@@ -42,7 +42,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2443,
+      "line": 2459,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -151,7 +151,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 679,
+      "line": 716,
       "declaration": "lattice_to_wightman"
     },
     {
@@ -1394,10 +1394,19 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",
+      "id": "asymptotic_freedom_test",
+      "label": "Asymptotic Freedom Validation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/BekensteinTest.lean",
       "id": "bekenstein_test",
       "label": "Bekenstein Test",
-      "phase": 3,
+      "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1406,7 +1415,25 @@
       "file": "PhysProof/Validation/BellTest.lean",
       "id": "bell_test",
       "label": "Bell Test Showcase",
-      "phase": 2,
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CMBTest.lean",
+      "id": "cmb_test",
+      "label": "CMB & Cosmological Validation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CasimirQHETest.lean",
+      "id": "casimir_qhe_test",
+      "label": "Casimir Effect & Quantum Hall Validation",
+      "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1415,7 +1442,7 @@
       "file": "PhysProof/Validation/Consistency.lean",
       "id": "consistency",
       "label": "Consistency Predicate",
-      "phase": 1,
+      "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1424,7 +1451,7 @@
       "file": "PhysProof/Validation/DigitalTest.lean",
       "id": "digital_test",
       "label": "Digital Physics & Spacetime Noise",
-      "phase": 4,
+      "phase": 10,
       "integrity": 100,
       "findings": 0
     },
@@ -1432,7 +1459,7 @@
       "file": "PhysProof/Validation/Falsifiability.lean",
       "id": "falsifiability",
       "label": "Falsifiability Pattern",
-      "phase": 1,
+      "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1441,15 +1468,60 @@
       "file": "PhysProof/Validation/GUTTest.lean",
       "id": "gut_test",
       "label": "GUT & Symmetry Breaking Validation",
-      "phase": 4,
+      "phase": 10,
       "integrity": 100,
       "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/GlueballTest.lean",
+      "id": "glueball_test",
+      "label": "Glueball Mass Gap Validation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/GravitationalWaveTest.lean",
+      "id": "gravitational_wave_test",
+      "label": "Gravitational Wave Validation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/HiggsTest.lean",
+      "id": "higgs_test",
+      "label": "Higgs Boson Mass Validation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/LandauerTest.lean",
+      "id": "landauer_test",
+      "label": "Landauer Erasure Validation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Validation/Measurement.lean",
       "id": "measurement",
       "label": "Measurement",
-      "phase": 1,
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/NeutrinoTest.lean",
+      "id": "neutrino_test",
+      "label": "Neutrino Mass & LEP Validation",
+      "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1458,7 +1530,7 @@
       "file": "PhysProof/Validation/QCDTest.lean",
       "id": "qcd_test",
       "label": "QCD & Mass Gap Validation",
-      "phase": 4,
+      "phase": 10,
       "integrity": 100,
       "findings": 0
     },
@@ -1466,7 +1538,16 @@
       "file": "PhysProof/Validation/SpectralTest.lean",
       "id": "spectral_test",
       "label": "Spectral Test",
-      "phase": 3,
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/TeleportationTest.lean",
+      "id": "teleportation_test",
+      "label": "Quantum Teleportation Validation",
+      "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1475,7 +1556,16 @@
       "file": "PhysProof/Validation/TestablePrediction.lean",
       "id": "testable_prediction",
       "label": "TestablePrediction Typeclass",
-      "phase": 4,
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/WBosonTest.lean",
+      "id": "wboson_test",
+      "label": "W Boson Mass Validation",
+      "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0

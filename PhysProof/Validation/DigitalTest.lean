@@ -1,7 +1,7 @@
 /- @dashboard
 id: digital_test
 label: Digital Physics & Spacetime Noise
-phase: 4
+phase: 10
 difficulty: medium
 blocks: pregeometry_target
 blockedBy: measurement, consistency, testable_prediction
