@@ -119,6 +119,16 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
 noncomputable instance instNormedAlgebraRatCLM : NormedAlgebra ℚ (H →L[ℂ] H) :=
   NormedAlgebra.restrictScalars ℚ ℂ (H →L[ℂ] H)
 
+/-- IsScalarTower ℝ ℂ for H, needed for HasFDerivAt.restrictScalars on evaluation map. -/
+noncomputable instance instIsScalarTowerRealComplexH :
+    IsScalarTower ℝ ℂ H :=
+  IsScalarTower.complexToReal
+
+/-- IsScalarTower ℝ ℂ instance for (H →L[ℂ] H), needed for HasFDerivAt.restrictScalars. -/
+noncomputable instance instIsScalarTowerRealComplexCLM :
+    IsScalarTower ℝ ℂ (H →L[ℂ] H) :=
+  IsScalarTower.complexToReal
+
 /-- A strongly continuous one-parameter semigroup (C₀-semigroup) of bounded
 linear operators on a Hilbert space.
 
@@ -2011,8 +2021,7 @@ private theorem exp_diff_bound_of_contraction_commute
   -- FTC + norm bound gives the result.
   -- Step 0: Handle t = 0 trivially.
   rcases eq_or_lt_of_le ht with rfl | ht_pos
-  · simp [zero_smul, exp_zero, ContinuousLinearMap.one_apply, sub_self, norm_zero,
-      mul_comm]
+  · simp [zero_smul, exp_zero, ContinuousLinearMap.one_apply, sub_self, norm_zero]
   -- Step 1: Define g as an H-valued function of s.
   -- G(s) = exp((t-s)•B) * exp(s•C) as an operator
   -- g(s) = G(s) x
@@ -2048,17 +2057,136 @@ private theorem exp_diff_bound_of_contraction_commute
     --       = exp((t-s)•B)(exp(s•C)(Cx) - exp(s•C)(Bx))  [since B commutes with exp(s•C)]
     --       = exp((t-s)•B)(exp(s•C)((C-B)x))
     --
-    -- SORRY STATUS: Differentiability of g(s) = exp((t-s)B)(exp(sC)x)
-    -- DIFFICULTY: Medium-hard (40-60 lines)
-    -- STRATEGY: Product rule (HasDerivAt.clm_apply) + chain rule (scomp) +
-    --   hasDerivAt_exp_smul_const + commutativity (Commute.exp_right).
-    --   Key algebra: g'(s) = exp((t-s)B)*exp(sC)*(C-B)x.
-    -- BLOCKER: Mathlib's HasDerivAt.clm_apply requires CLM scalar = derivative
-    --   scalar (both 𝕜). Our CLMs are over ℂ but we differentiate over ℝ.
-    --   Fix: use isBoundedBilinearMap_apply.hasFDerivAt with restrict_scalars,
-    --   or view exp as ℝ-differentiable via NormedAlgebra ℝ (H →L[ℂ] H).
-    -- REFERENCE: Pazy, Theorem 1.3.1 (←), step 3
-    sorry
+    -- Strategy: Work in the normed ℝ-algebra (H →L[ℂ] H) using HasDerivAt.mul,
+    -- then transfer to the vector level via the continuous evaluation map.
+    -- Step A: Define the OPERATOR-valued function F(s) = exp((t-s)•B) * exp(s•C).
+    -- In the CLM algebra, * = comp, and g(s) = F(s)(x).
+    set F : ℝ → H →L[ℂ] H := fun s => (exp ((t - s) • B)) * (exp (s • C)) with hF_def
+    -- g(s) = F(s)(x)
+    have hgF : ∀ u, g u = F u x := by
+      intro u; simp [g, G, F, ContinuousLinearMap.comp_apply, ContinuousLinearMap.mul_apply]
+    -- Step B: Derivative of s ↦ exp(s • C) at s, in the normed algebra over ℝ.
+    -- hasDerivAt_exp_smul_const : HasDerivAt (fun u => exp (u • C)) (exp (s • C) * C) s
+    have hQ : HasDerivAt (fun u => exp (u • C)) (exp (s • C) * C) s :=
+      hasDerivAt_exp_smul_const C s
+    -- Step C: Derivative of s ↦ exp((t-s) • B) at s, via chain rule.
+    -- Inner: hasDerivAt_exp_smul_const gives d/du exp(u•B) = exp(u•B) * B at u = t-s.
+    -- Outer: s ↦ (t - s) has derivative -1.
+    have hP_inner : HasDerivAt (fun u => exp (u • B)) (exp ((t - s) • B) * B) (t - s) :=
+      hasDerivAt_exp_smul_const B (t - s)
+    have hts_deriv : HasDerivAt (fun u : ℝ => t - u) (-1) s := by
+      have : HasDerivAt (fun u : ℝ => t - u) (0 - 1) s :=
+        hasDerivAt_const s t |>.sub (hasDerivAt_id s)
+      simp at this; exact this
+    have hP : HasDerivAt (fun u => exp ((t - u) • B)) ((-1 : ℝ) • (exp ((t - s) • B) * B)) s :=
+      hP_inner.scomp s hts_deriv
+    simp only [neg_one_smul, neg_mul] at hP
+    -- hP : HasDerivAt (fun u => exp ((t - u) • B)) (-(exp ((t - s) • B) * B)) s
+    -- Step D: Product rule in the normed algebra (H →L[ℂ] H) over ℝ.
+    -- HasDerivAt.mul: d/ds [P(s) * Q(s)] = P'(s) * Q(s) + P(s) * Q'(s)
+    have hF_deriv : HasDerivAt F
+        (-(exp ((t - s) • B) * B) * exp (s • C) + exp ((t - s) • B) * (exp (s • C) * C)) s :=
+      hP.mul hQ
+    -- Step E: Simplify the derivative using commutativity.
+    -- -(exp((t-s)•B) * B) * exp(s•C) + exp((t-s)•B) * (exp(s•C) * C)
+    -- = exp((t-s)•B) * (-B * exp(s•C) + exp(s•C) * C)
+    -- = exp((t-s)•B) * (exp(s•C) * C - B * exp(s•C))
+    -- Since B commutes with C, B commutes with exp(s•C):
+    --   B * exp(s•C) = exp(s•C) * B  (by Commute.exp_right)
+    -- So: = exp((t-s)•B) * (exp(s•C) * C - exp(s•C) * B)
+    --     = exp((t-s)•B) * exp(s•C) * (C - B)
+    have hBexpC : Commute B (exp (s • C)) := (hcomm.smul_right s).exp_right
+    -- The desired derivative value as an operator:
+    set F_deriv_target : H →L[ℂ] H :=
+      exp ((t - s) • B) * exp (s • C) * (C - B) with hFdt_def
+    have hF_deriv_eq : -(exp ((t - s) • B) * B) * exp (s • C) +
+        exp ((t - s) • B) * (exp (s • C) * C) = F_deriv_target := by
+      simp only [F_deriv_target]
+      -- Use commutativity: B * exp(s•C) = exp(s•C) * B
+      have hBexpC_eq : B * exp (s • C) = exp (s • C) * B :=
+        hBexpC.eq
+      -- LHS = -(exp((t-s)•B) * B) * exp(s•C) + exp((t-s)•B) * (exp(s•C) * C)
+      -- Rewrite -(a * b) * c = -(a * b * c) using neg_mul
+      -- First, expand using associativity and commutativity
+      have lhs1 : -(exp ((t - s) • B) * B) * exp (s • C) =
+          -(exp ((t - s) • B) * (exp (s • C) * B)) := by
+        rw [neg_mul]
+        congr 1
+        rw [mul_assoc, hBexpC_eq]
+      rw [lhs1]
+      -- Now: -(exp((t-s)•B) * (exp(s•C) * B)) + exp((t-s)•B) * (exp(s•C) * C)
+      --    = exp((t-s)•B) * exp(s•C) * (C - B)
+      rw [← mul_assoc (exp ((t - s) • B)) (exp (s • C)) B]
+      rw [← mul_assoc (exp ((t - s) • B)) (exp (s • C)) C]
+      -- Goal: -(P * B) + P * C = P * (C - B) where P = exp((t-s)•B) * exp(s•C)
+      -- Use ring identity in a non-commutative ring: -(ab) + ac = a(c - b)
+      -- which is a(c - b) = ac - ab = ac + (-(ab))
+      rw [mul_sub]
+      abel
+    rw [hF_deriv_eq] at hF_deriv
+    -- hF_deriv : HasDerivAt F F_deriv_target s
+    -- Step F: Transfer from operator to vector level.
+    -- g(s) = F(s)(x), so g'(s) = F'(s)(x) = F_deriv_target(x).
+    -- The evaluation map evalx : T ↦ T(x) is a continuous ℝ-linear map
+    -- from (H →L[ℂ] H) to H. Composing preserves HasDerivAt.
+    -- Use HasDerivAt.scomp where the outer function is the CLM evalx.
+    -- Actually, we use that the map T ↦ T x is continuous linear, so
+    -- if HasDerivAt F F' s in (H →L[ℂ] H), then HasDerivAt (F · x) (F' x) s.
+    -- This follows from HasFDerivAt for CLMs.
+    have hg_eq : g = fun u => F u x := funext hgF
+    -- Show g' s = F_deriv_target x (definitional in CLM algebra)
+    have hg'_eq : g' s = F_deriv_target x := by
+      simp only [g', F_deriv_target, ContinuousLinearMap.comp_apply,
+        ContinuousLinearMap.mul_apply]
+    rw [hg_eq, hg'_eq]
+    -- Need: HasDerivAt (fun u => F u x) (F_deriv_target x) s
+    -- The evaluation map T ↦ T x is continuous linear (as an ℝ-map).
+    -- If HasDerivAt F F' s, then for any continuous linear L,
+    -- HasDerivAt (L ∘ F) (L F') s.
+    -- Use: (HasDerivAt F F_deriv_target s).hasFDerivAt composed with evalx.hasFDerivAt
+    have heval : HasDerivAt (fun u => F u x) (F_deriv_target x) s := by
+      -- HasDerivAt f f' s means (f t - f s - (t - s) • f') = o(t - s)
+      -- If L is continuous linear, L(f t - f s - (t-s) • f') = L(f t) - L(f s) - (t-s) • L(f')
+      -- and ‖L(y)‖ ≤ ‖L‖ · ‖y‖, so L preserves o(·).
+      have := hF_deriv.hasFDerivAt
+      -- this : HasFDerivAt F (ContinuousLinearMap.smulRight 1 F_deriv_target) s
+      -- We need to compose with eval_x : (H →L[ℂ] H) → H.
+      -- eval_x is a CLM over ℝ: T ↦ T x
+      -- Construct the CLM:
+      -- Transfer operator-level HasDerivAt to vector-level using
+      -- HasFDerivAt.comp_hasDerivAt with evalx : (H →L[ℂ] H) →L[ℂ] H.
+      -- The ℂ-CLM (ContinuousLinearMap.apply ℂ H x) has ℂ-HasFDerivAt,
+      -- which implies ℝ-HasFDerivAt by RCLike.hasFDerivAt_of_complex.
+      -- Actually, simpler: ℂ-differentiable implies ℝ-differentiable.
+      -- Use: HasFDerivAt L L (F s) where L = ContinuousLinearMap.apply ℂ H x
+      -- then comp_hasDerivAt gives HasDerivAt (L ∘ F) (L F_deriv_target) s.
+      -- L F_deriv_target = F_deriv_target x. ✓
+      --
+      -- But comp_hasDerivAt needs matching scalar field!
+      -- HasFDerivAt is over 𝕜, and HasDerivAt is over 𝕜.
+      -- Our HasDerivAt F is over ℝ, so we need HasFDerivAt over ℝ.
+      -- ContinuousLinearMap.hasFDerivAt gives HasFDerivAt L L x (over ℂ for ℂ-CLM).
+      -- ℂ-HasFDerivAt ⟹ ℝ-HasFDerivAt via HasFDerivAt.restrictScalars ℝ.
+      have heval_ℂ : HasFDerivAt (ContinuousLinearMap.apply ℂ H x)
+          (ContinuousLinearMap.apply ℂ H x) (F s) :=
+        (ContinuousLinearMap.apply ℂ H x).hasFDerivAt
+      have heval_ℝ := heval_ℂ.restrictScalars ℝ
+      -- heval_ℝ : HasFDerivAt (fun T => T x) (L.restrictScalars ℝ) (F s) over ℝ
+      have hcomp := heval_ℝ.comp_hasDerivAt s hF_deriv
+      -- hcomp : HasDerivAt ((fun T => T x) ∘ F)
+      --   ((ContinuousLinearMap.apply ℂ H x).restrictScalars ℝ F_deriv_target) s
+      -- Simplify the value:
+      -- (ContinuousLinearMap.apply ℂ H x).restrictScalars ℝ F_deriv_target
+      --   = (ContinuousLinearMap.apply ℂ H x) F_deriv_target
+      --   = F_deriv_target x
+      -- hcomp has type HasDerivAt ((fun T => T x) ∘ F) (... F_deriv_target) s
+      -- We need HasDerivAt (fun u => F u x) (F_deriv_target x) s
+      -- The functions are definitionally equal, just need to match the derivative.
+      -- (ContinuousLinearMap.apply ℂ H x).restrictScalars ℝ T = T x by coe_restrictScalars'
+      simp only [ContinuousLinearMap.coe_restrictScalars',
+        ContinuousLinearMap.apply_apply] at hcomp
+      exact hcomp
+    exact heval
   -- Step 4: g' is continuous (for integrability).
   have hg'_cont : Continuous g' := by
     -- g'(s) = exp((t-s)•B)(exp(s•C)((C-B)x))
@@ -2791,8 +2919,9 @@ theorem lumer_phillips :
     · -- Surjectivity: r ∈ ρ(A) means A - rI is bijective, hence surjective
       obtain ⟨_, hres, _⟩ := hhy
       refine ⟨1, one_pos, ?_⟩
-      -- r ∈ resolventSet → Ran(A - rI) = H (bijectivity implies surjectivity)
-      sorry
+      -- 1 ∈ ρ(A) → A - 1·I is bijective → surjective
+      have h1_res := hres 1 one_pos
+      exact h1_res.1.2
   · -- Backward: dissipative + surjective + closed → semigroup (via Hille-Yosida)
     intro ⟨hclosed, hdiss, r₀, hr₀, hsurj₀⟩
     -- Need to show (0,∞) ⊆ ρ(A) from the Lumer-Phillips conditions.
@@ -2842,11 +2971,8 @@ theorem lumer_phillips :
     have hs_n_pos : 0 < s_n := mul_pos hr₀ (pow_pos (by norm_num : (0:ℝ) < 3/2) n)
     exact dissipative_resolvent_doubling A hdiss s_n hs_n_pos (hseq n) r hr hn
     · -- Resolvent norm bound: ‖R(r,A)‖ ≤ 1/r for dissipative operators
-      -- Follows from dissipativity: ‖(A-rI)x‖ ≥ r‖x‖ implies ‖R(r,A)‖ ≤ 1/r
-      sorry
-      -- SORRY STATUS: Resolvent norm bound from dissipativity (new condition in Hille-Yosida)
-      -- DIFFICULTY: Medium — follows directly from dissipative_lower_bound
-      -- STRATEGY: Use ‖R(r)‖ = sup{‖R(r)x‖/‖x‖} ≤ sup{‖x‖/(r‖x‖)} = 1/r
+      -- Follows from dissipativity via dissipative_resolvent_norm_le.
+      exact dissipative_resolvent_norm_le A hdiss r hr _
 
 end PhysProof
 
