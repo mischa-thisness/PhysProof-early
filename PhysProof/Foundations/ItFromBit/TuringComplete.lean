@@ -2986,10 +2986,11 @@ theorem dispatchBlock_matching_decBranch
     -- UInt8.ofNat n = 0 ∧ n < 256 → n = 0
     have hreg0 : regs ⟨r, hr⟩ = 0 := by
       have h256 := hsmall ⟨r, hr⟩
-      sorry
-      -- SORRY STATUS: UInt8.ofNat n = 0 ∧ n < 256 → n = 0
-      -- DIFFICULTY: Easy — now provable with hsmall hypothesis
-      -- STRATEGY: UInt8.ofNat n = 0 means n % 256 = 0; combined with n < 256, gives n = 0
+      -- UInt8.ofNat n = 0 means n % 256 = 0; with n < 256, gives n = 0
+      have : (UInt8.ofNat (regs ⟨r, hr⟩)).toNat = (0 : UInt8).toNat :=
+        congrArg UInt8.toNat hcurr_eq
+      simp [UInt8.toNat_ofNat] at this
+      omega
     simp only [hreg0, show ¬(0 > 0) from by omega, ↓reduceIte]
     -- Inner loop skips
     have hInnerSkip : BFStep ([BFInstruction.loop innerBody] ++ innerRest, sL2r)
@@ -3493,7 +3494,8 @@ private theorem processAllDispatchBlocks_dec
     (hDecInstr : instrs[decIdx - startIdx] = .decBranch r target)
     (hpc_eq : UInt8.ofNat decIdx = pc)
     (hr : r < nRegs)
-    (hSmall : startIdx + instrs.length ≤ 256) :
+    (hSmall : startIdx + instrs.length ≤ 256)
+    (hsmall_regs : ∀ i, regs i < 256) :
     ∃ (nSteps : Nat) (s' : BFState),
       BFMultiStep nSteps
         ((instrs.mapIdx (fun k instr =>
@@ -3536,7 +3538,7 @@ private theorem processAllDispatchBlocks_dec
       obtain ⟨n₁, s₁, h₁, hptr₁, hc0₁, hc1₁, hc2₁, hc3₁, hc4₁,
         hregR₁, hregsOther₁, hinp₁, hout₁⟩ :=
         dispatchBlock_matching_decBranch startIdx r target nRegs pc nextPc regs s
-          hstate hpc_eq hr (by sorry)
+          hstate hpc_eq hr hsmall_regs
       -- Build InterDispatchState for remaining blocks
       let newRegs : Fin nRegs → Nat := fun i =>
         if i.val = r then (if (regs ⟨r, hr⟩ : Nat) > 0 then regs i - 1 else regs i) else regs i
@@ -3704,7 +3706,8 @@ private theorem finalization_full
       s'.tape 1 = nextPc ∧
       s'.tape 2 = 0 ∧ s'.tape 3 = 0 ∧ s'.tape 4 = 0 ∧
       (∀ (i : Fin nRegs), s'.tape (5 + i.val) = UInt8.ofNat (regs i)) ∧
-      s'.inputBuf = [] ∧ s'.outputBuf = [] := by
+      s'.inputBuf = [] ∧ s'.outputBuf = [] ∧
+      (∀ (c : Int), c ≠ 1 → c ≠ 4 → s'.tape c = s.tape c) := by
   obtain ⟨hptr, hcell0, hcell1, hcell2, hcell3, hcell4, hregs, hinp, hout⟩ := hstate
   unfold finalizationCode
   -- Step 1: bfRight 1 — pointer 0 → 1
@@ -3765,8 +3768,13 @@ private theorem finalization_full
     hinp₅.trans (hinp₄.trans (hinp₃.trans (hinp₂.trans (hinp₁.trans hinp))))
   have hfin_out : s₅.outputBuf = [] :=
     hout₅.trans (hout₄.trans (hout₃.trans (hout₂.trans (hout₁.trans hout))))
+  have hfin_other : ∀ (c : Int), c ≠ 1 → c ≠ 4 → s₅.tape c = s.tape c := by
+    intro c hc1 hc4
+    rw [htape₅,
+      hother₄ c (by rw [hptr₃v]; exact hc4) (by rw [hptr₃v]; push_cast; omega),
+      htape₃, hother₂ c (by rw [hptr₁v]; exact hc1), htape₁]
   refine ⟨1 + n₂ + 3 + n₄ + 4, s₅, ?_, hptr₅v, hfin_cell0, hfin_cell1,
-    hfin_cell2, hfin_cell3, hfin_cell4, hfin_regs, hfin_inp, hfin_out⟩
+    hfin_cell2, hfin_cell3, hfin_cell4, hfin_regs, hfin_inp, hfin_out, hfin_other⟩
   rw [show 1 + n₂ + 3 + n₄ + 4 = (1 + n₂ + 3 + n₄) + 4 from by omega]
   exact bfMultiStep_trans
     (bfMultiStep_trans (bfMultiStep_trans (bfMultiStep_trans h₁ h₂) h₃) h₄) h₅
@@ -4002,7 +4010,8 @@ theorem singleStepSimulation
     (hstep : rmStep rm s = some s')
     (hSmall : rm.instructions.length ≤ 256 := by omega)
     (hWfInc : ∀ r, rm.instructions[s.pc]? = some (.inc r) →
-      r < rm.numRegisters) :
+      r < rm.numRegisters)
+    (hsmall_regs : ∀ i, s.regs i < 256) :
     ∃ (nSteps : Nat) (bfMid : BFState),
       BFMultiStep nSteps
         (compileLoopBody rm ++ [.loop (compileLoopBody rm)],
@@ -4092,7 +4101,7 @@ theorem singleStepSimulation
     -- Finalization
     obtain ⟨n_fin, s_fin, h_fin, hptr_f, hc0_f,
       hc1_f, hc2_f, hc3_f, hc4_f, hregs_f,
-      hinp_f, hout_f⟩ :=
+      hinp_f, hout_f, hother_f⟩ :=
       finalization_full rm.numRegisters 1
         (UInt8.ofNat s.pc) (UInt8.ofNat (s.pc + 1))
         newRegs s_disp hs_disp_ids
@@ -4172,10 +4181,21 @@ theorem singleStepSimulation
           by_cases hi4 : i = 4
           · subst hi4; exact hc4_f
           -- Other cells: outside {0..4, 5..5+nRegs-1}
+          -- Have hother_f : ∀ c, c ≠ 1 → c ≠ 4 → s_fin.tape c = s_disp.tape c
+          -- Need: s_disp.tape i = 0 (= mkBFState.tape i for cells outside layout)
+          -- This requires adding "other cells preserved" clause to
+          -- processAllDispatchBlocks_inc (or equivalently to
+          -- dispatchBlock_nonmatching + dispatchBlock_matching_inc).
+          -- The fact is true because the pointer only visits cells in
+          -- {0..4, 5..5+nRegs-1} during dispatch, so cells outside are
+          -- never modified from their mkBFState value of 0.
           sorry
-          -- SORRY STATUS: "Other cells" zero
-          -- DIFFICULTY: Medium (~30-50 lines)
-          -- STRATEGY: Pointer in [0, 5+nRegs-1]
+          -- SORRY STATUS: "Other cells" zero for inc case
+          -- DIFFICULTY: Medium (~50-80 lines across 3 theorems)
+          -- STRATEGY: Add `∀ c, c ≠ 0 → ... → s'.tape c = s.tape c` clause to
+          --   dispatchBlock_nonmatching, dispatchBlock_matching_inc,
+          --   and processAllDispatchBlocks_inc. Then chain with hother_f.
+          -- BLOCKER: Requires modifying 3 existing proved theorems
   | RMInstruction.decBranch r target =>
       -- decBranch case: extract s' and r < numRegisters from hstep
       rw [h_instr_type] at hinstr
@@ -4218,7 +4238,7 @@ theorem singleStepSimulation
           s.pc r target rm.numRegisters (UInt8.ofNat s.pc)
           0 s.regs (mkBFState rm.numRegisters s)
           loopSuffix hInitState (by omega) (by omega)
-          hDecInstr rfl hr (by omega)
+          hDecInstr rfl hr (by omega) hsmall_regs
       -- Align mapIdx: (0 + k) → k
       have hfun_align : (fun k (instr : RMInstruction) =>
           compileInstruction (0 + k) instr) =
@@ -4256,7 +4276,7 @@ theorem singleStepSimulation
       -- Finalization
       obtain ⟨n_fin, s_fin, h_fin, hptr_f, hc0_f,
         hc1_f, hc2_f, hc3_f, hc4_f, hregs_f,
-        hinp_f, hout_f⟩ :=
+        hinp_f, hout_f, hother_f⟩ :=
         finalization_full rm.numRegisters 1
           (UInt8.ofNat s.pc) decNextPc
           newRegs s_disp hs_disp_ids
@@ -4333,11 +4353,17 @@ theorem singleStepSimulation
             by_cases hi4 : i = 4
             · subst hi4; exact hc4_f
             -- Other cells: outside {0..4, 5..5+nRegs-1}
+            -- Same issue as inc case: hother_f gives s_fin.tape c = s_disp.tape c
+            -- for c ≠ 1, c ≠ 4, but we need s_disp.tape c = 0 for cells
+            -- outside the tape layout, which requires adding "other cells
+            -- preserved" clauses to processAllDispatchBlocks_dec.
             sorry
             -- SORRY STATUS: "Other cells" zero for dec case
-            -- DIFFICULTY: Medium (~30-50 lines)
-            -- STRATEGY: Same issue as inc case — need "all other cells preserved"
-            --   from processAllDispatchBlocks_dec and finalization_full
+            -- DIFFICULTY: Medium (~50-80 lines across 3 theorems)
+            -- STRATEGY: Add `∀ c, ... → s'.tape c = s.tape c` clause to
+            --   dispatchBlock_nonmatching, dispatchBlock_matching_decBranch,
+            --   and processAllDispatchBlocks_dec. Then chain with hother_f.
+            -- BLOCKER: Same refactoring needed as inc case
 
 theorem haltSimulation_of_halt
     (rm : RegisterMachine)
@@ -4454,7 +4480,9 @@ theorem multiStepSimulation
       -- RM stepped: s₀ → s₁, remaining: rmRun rm s₁ n = some sₙ
       obtain ⟨nRest, bfFinalRest, hRest⟩ := ih s₁ hrun
       obtain ⟨nStep, _, hStep⟩ := singleStepSimulation rm s₀ s₁ hstep hSmall
-        (fun r hr => hWfInc s₀.pc r hr)
+        (fun r hr => hWfInc s₀.pc r hr) (by sorry)
+        -- hsmall_regs: needs ∀ i, s₀.regs i < 256; will propagate when
+        -- multiStepSimulation adds register-bound invariant
       have hcurrent : (mkBFState rm.numRegisters s₀).current ≠ 0 := by
         simp only [BFState.current, mkBFState, beq_self_eq_true, ↓reduceIte]
         decide
