@@ -1821,6 +1821,8 @@ private lemma so3_trace_neg1_isHermitian (R : SpecialOrthogonalGroup 3)
   rw [Matrix.conjTranspose_eq_transpose_of_trivial]
   exact (so3_trace_neg1_symmetric R htr).symm
 
+-- Givens elimination + Fin 3 case analysis needs extra heartbeats
+set_option maxHeartbeats 1200000 in
 /-- For R ∈ SO(3) with tr(R) = -1, R = 2uuᵀ - I where u is a unit vector
     in ker(R - I). Equivalently, gRgᵀ = 2(gu)(gu)ᵀ - I for any g ∈ SO(3).
     This means two π-rotations are conjugate iff there exists a rotation
@@ -1933,13 +1935,36 @@ private lemma so3_pi_rotations_conjugate (R S : SpecialOrthogonalGroup 3)
   set w := MI.mulVec (Pi.single j₀ 1)
   have hMw : M.val.mulVec w = w := hMI_ev _
   have hw_ne : w ≠ 0 := hj₀
-  have hw_pos : (0 : ℝ) < ‖w‖ := norm_pos_iff.mpr hw_ne
-  set u := ‖w‖⁻¹ • w
-  have hu_norm : ‖u‖ = 1 := by
-    show ‖‖w‖⁻¹ • w‖ = 1
-    rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (ne_of_gt hw_pos)]
+  -- Normalize u using the Euclidean norm (dotProduct) rather than the sup norm,
+  -- so that dotProduct u u = 1. This is essential for the SO(3) transitivity step.
+  have hw_dot_pos : (0 : ℝ) < dotProduct w w := by
+    simp only [dotProduct, Fin.sum_univ_three]
+    have : w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2 > 0 := by
+      by_contra h; push_neg at h
+      have h0 : w 0 = 0 := by nlinarith [sq_nonneg (w 0), sq_nonneg (w 1), sq_nonneg (w 2)]
+      have h1 : w 1 = 0 := by nlinarith [sq_nonneg (w 0), sq_nonneg (w 1), sq_nonneg (w 2)]
+      have h2 : w 2 = 0 := by nlinarith [sq_nonneg (w 0), sq_nonneg (w 1), sq_nonneg (w 2)]
+      exact hw_ne (funext fun i => by fin_cases i <;> assumption)
+    nlinarith [sq_nonneg (w 0), sq_nonneg (w 1), sq_nonneg (w 2)]
+  have hw_sqrt_pos : (0 : ℝ) < Real.sqrt (dotProduct w w) :=
+    Real.sqrt_pos_of_pos hw_dot_pos
+  set u := (Real.sqrt (dotProduct w w))⁻¹ • w
+  have hu_dot : dotProduct u u = 1 := by
+    -- u = s⁻¹ • w where s = √(dotProduct w w). So dotProduct u u = s⁻² * dot(w,w) = 1.
+    have hs_ne : Real.sqrt (dotProduct w w) ≠ 0 := ne_of_gt hw_sqrt_pos
+    have hfactor : dotProduct ((Real.sqrt (dotProduct w w))⁻¹ • w)
+        ((Real.sqrt (dotProduct w w))⁻¹ • w) =
+      (Real.sqrt (dotProduct w w))⁻¹ ^ 2 * dotProduct w w := by
+      simp only [dotProduct, Pi.smul_apply, smul_eq_mul, Fin.sum_univ_three]; ring
+    rw [hfactor]
+    have hsq : Real.sqrt (dotProduct w w) ^ 2 = dotProduct w w :=
+      Real.sq_sqrt (le_of_lt hw_dot_pos)
+    rw [show (Real.sqrt (dotProduct w w))⁻¹ ^ 2 * dotProduct w w =
+      dotProduct w w / Real.sqrt (dotProduct w w) ^ 2 from by ring]
+    rw [hsq, div_self (ne_of_gt hw_dot_pos)]
   have hMu : M.val.mulVec u = u := by
-    show M.val.mulVec (‖w‖⁻¹ • w) = ‖w‖⁻¹ • w
+    show M.val.mulVec ((Real.sqrt (dotProduct w w))⁻¹ • w) =
+      (Real.sqrt (dotProduct w w))⁻¹ • w
     rw [Matrix.mulVec_smul, hMw]
 
   -- Main claim: if g ∈ SO(3) maps u to e₁, then gMg⁻¹ = piRotX
@@ -2049,30 +2074,144 @@ private lemma so3_pi_rotations_conjugate (R S : SpecialOrthogonalGroup 3)
       | exact hB10 | exact hB11 | exact hB12
       | exact hB20 | exact hB21_eq.symm ▸ hB12 | exact hB22
 
-  -- Remaining: SO(3) acts transitively on unit vectors in ℝ³
-  -- Construct g ∈ SO(3) with g.val.mulVec u = e₁.
+  -- ══════════════════════════════════════════════════════════════
+  -- SO(3) acts transitively on Euclidean unit vectors in ℝ³.
+  -- Construct g ∈ SO(3) with g.val.mulVec u = e₀ using Givens rotations.
   --
-  -- Strategy: use the spectral theorem. The eigenvectorUnitary U has
-  -- M = U * diag(evals) * U^T, and U^T maps eigenvectors to standard basis.
-  -- Since u is a +1 eigenvector, the column of U corresponding to eigenvalue 1
-  -- maps to e_k under U^T. We then compose with a permutation/sign.
-  --
-  -- Alternatively: extend u to an orthonormal basis using Mathlib's
-  -- Orthonormal.exists_orthonormalBasis_extension_of_card_eq, then build
-  -- the change-of-basis matrix as an SO(3) element.
-  sorry
-  -- SORRY STATUS: SO(3) transitivity on unit vectors in ℝ³
-  -- DIFFICULTY: Medium (40-60 lines)
-  -- STRATEGY: Use Orthonormal.exists_orthonormalBasis_extension_of_card_eq to extend
-  --   {u} to an ONB of EuclideanSpace ℝ (Fin 3). The change-of-basis matrix is
-  --   orthogonal. If det = 1, it's in SO(3). If det = -1, negate one basis vector.
-  --   KEY SUBTLETY: Bridging Fin 3 → ℝ (raw vectors) and EuclideanSpace ℝ (Fin 3)
-  --   (PiLp 2) — norms differ (sup vs L2), mulVec operates on raw vectors.
-  -- REFERENCE: Standard linear algebra (Artin, Ch. 5)
-  -- PROVEN IN THIS SESSION:
-  --   • The surrounding proof (entries B00..B22 = piRotX entries) is COMPLETE
-  --   • The suffices goal structure is verified: if g maps u to e₁, B = piRotX
-  --   • This is the ONLY remaining sorry in so3_pi_rotations_conjugate
+  -- Strategy: Two Givens rotations.
+  --   Step 1: G(0,2,-θ₁) zeros out u₂, giving u' with u'₂ = 0.
+  --   Step 2: G(0,1,-θ₂) zeros out u'₁, giving u'' = (1,0,0) = e₀.
+  -- Each Givens rotation is in SO(3), so g = G₂ * G₁ ∈ SO(3).
+  -- ══════════════════════════════════════════════════════════════
+  set u0 := u 0; set u1 := u 1; set u2 := u 2
+  have hu_sq : u0 ^ 2 + u1 ^ 2 + u2 ^ 2 = 1 := by
+    have := hu_dot; simp [dotProduct, Fin.sum_univ_three] at this; nlinarith
+  -- Helper: Pi.single evaluation
+  have e0_0 : (Pi.single (0 : Fin 3) (1 : ℝ) : Fin 3 → ℝ) 0 = 1 := by
+    simp [Pi.single]
+  have e0_1 : (Pi.single (0 : Fin 3) (1 : ℝ) : Fin 3 → ℝ) 1 = 0 := by
+    simp [Pi.single, Function.update, show (1 : Fin 3) ≠ 0 from by decide]
+  have e0_2 : (Pi.single (0 : Fin 3) (1 : ℝ) : Fin 3 → ℝ) 2 = 0 := by
+    simp [Pi.single, Function.update, show (2 : Fin 3) ≠ 0 from by decide]
+  -- Tactic macro: expand (givensRotation p q θ).mulVec v at Fin 3
+  -- The givensRotation p q θ is a 3x3 matrix with entries determined
+  -- by if-then-else on index comparisons, expanded via Fin.sum_univ_three.
+  by_cases h02 : u0 ^ 2 + u2 ^ 2 = 0
+  · -- u₀ = u₂ = 0, so u₁² = 1, u = (0, ±1, 0)
+    have hu0 : u0 = 0 := by nlinarith [sq_nonneg u0, sq_nonneg u2]
+    have hu2 : u2 = 0 := by nlinarith [sq_nonneg u0, sq_nonneg u2]
+    have hu1_sq : u1 ^ 2 = 1 := by linarith
+    -- Single Givens G(0,1,-θ₂) suffices
+    have h01_pos : (0 : ℝ) < u0 ^ 2 + u1 ^ 2 := by
+      nlinarith [sq_nonneg u1]
+    obtain ⟨θ₂, hcos₂, hsin₂⟩ := givens_zero_entry u0 u1 h01_pos
+    -- hcos₂: cos θ₂ * u0 + sin θ₂ * u1 = √(u0² + u1²)
+    -- hsin₂: -sin θ₂ * u0 + cos θ₂ * u1 = 0
+    -- With u0 = 0: cos becomes sin θ₂ * u1 = √(u1²) and sin becomes cos θ₂ * u1 = 0
+    -- √(u0² + u1²) = √(0 + u1²) = √(u1²) = |u1| = 1 (from u1² = 1)
+    have hsqrt_val : Real.sqrt (u0 ^ 2 + u1 ^ 2) = 1 := by
+      rw [hu0, zero_pow (by norm_num : 2 ≠ 0), zero_add]
+      rw [Real.sqrt_eq_one]; exact hu1_sq
+    -- So: cos θ₂ * u0 + sin θ₂ * u1 = 1 and -sin θ₂ * u0 + cos θ₂ * u1 = 0
+    rw [hsqrt_val] at hcos₂
+    set G₂ := givensRotationSO (0 : Fin 3) (1 : Fin 3)
+      (show (0 : Fin 3) ≠ 1 from by decide) (-θ₂)
+    refine ⟨G₂, ?_⟩
+    -- Change goal to use u0, u1, u2 instead of u 0, u 1, u 2
+    -- so that linarith can match hypotheses directly.
+    suffices h : G₂.val.mulVec u = (Pi.single (0 : Fin 3) (1 : ℝ) :
+        Fin 3 → ℝ) from h
+    have hu_expand : u = ![u0, u1, u2] := by
+      ext k; fin_cases k <;> rfl
+    rw [hu_expand]
+    ext i; fin_cases i <;>
+      simp only [G₂, givensRotationSO, Matrix.mulVec, dotProduct,
+        Fin.sum_univ_three, givensRotation, Pi.single, Function.update,
+        Real.cos_neg, Real.sin_neg, Fin.isValue, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.head_cons, Matrix.head_fin_const] <;>
+      simp (config := { decide := true }) <;>
+      linarith [hcos₂, hsin₂, hu0, hu2]
+  · -- u₀² + u₂² > 0
+    have h02_pos : (0 : ℝ) < u0 ^ 2 + u2 ^ 2 :=
+      lt_of_le_of_ne (by positivity) (Ne.symm h02)
+    obtain ⟨θ₁, hcos₁, hsin₁⟩ := givens_zero_entry u0 u2 h02_pos
+    set r₁ := Real.sqrt (u0 ^ 2 + u2 ^ 2)
+    set G₁ := givensRotationSO (0 : Fin 3) (2 : Fin 3)
+      (show (0 : Fin 3) ≠ 2 from by decide) (-θ₁)
+    have hr1_sq : r₁ ^ 2 = u0 ^ 2 + u2 ^ 2 :=
+      Real.sq_sqrt (le_of_lt h02_pos)
+    have h_r1u1_sq : r₁ ^ 2 + u1 ^ 2 = 1 := by linarith
+    have h_r1u1_pos : (0 : ℝ) < r₁ ^ 2 + u1 ^ 2 := by linarith
+    obtain ⟨θ₂, hcos₂, hsin₂⟩ := givens_zero_entry r₁ u1 h_r1u1_pos
+    set G₂ := givensRotationSO (0 : Fin 3) (1 : Fin 3)
+      (show (0 : Fin 3) ≠ 1 from by decide) (-θ₂)
+    refine ⟨G₂ * G₁, ?_⟩
+    -- (G₂ * G₁).val.mulVec u = G₂.val.mulVec (G₁.val.mulVec u)
+    have hfact : (G₂ * G₁).val.mulVec u =
+        G₂.val.mulVec (G₁.val.mulVec u) := by
+      show (G₂.val * G₁.val).mulVec u = _; rw [Matrix.mulVec_mulVec]
+    rw [hfact]
+    -- Compute G₁.val.mulVec u componentwise
+    have hu'0 : (G₁.val.mulVec u) 0 = r₁ := by
+      simp only [G₁, givensRotationSO, Matrix.mulVec, dotProduct,
+        Fin.sum_univ_three, givensRotation, Real.cos_neg, Real.sin_neg,
+        Fin.isValue]
+      simp (config := { decide := true })
+      nlinarith [hcos₁, (show u 0 = u0 from rfl), (show u 2 = u2 from rfl)]
+    have hu'1 : (G₁.val.mulVec u) 1 = u1 := by
+      simp only [G₁, givensRotationSO, Matrix.mulVec, dotProduct,
+        Fin.sum_univ_three, givensRotation, Real.cos_neg, Real.sin_neg,
+        Fin.isValue]
+      simp (config := { decide := true })
+      exact (show u 1 = u1 from rfl)
+    have hu'2 : (G₁.val.mulVec u) 2 = 0 := by
+      simp only [G₁, givensRotationSO, Matrix.mulVec, dotProduct,
+        Fin.sum_univ_three, givensRotation, Real.cos_neg, Real.sin_neg,
+        Fin.isValue]
+      simp (config := { decide := true })
+      nlinarith [hsin₁, (show u 0 = u0 from rfl), (show u 2 = u2 from rfl)]
+    -- Compute G₂.val.mulVec (G₁.val.mulVec u) and show it equals e₀
+    -- Key facts for nlinarith:
+    have hcos₂' := hcos₂  -- cos θ₂ * r₁ + sin θ₂ * u₁ = √(r₁² + u₁²)
+    rw [h_r1u1_sq, Real.sqrt_one] at hcos₂'
+    -- Use hu' lemmas to rewrite G₁.val.mulVec u before expanding G₂
+    -- This avoids double-expansion of Givens matrices (prevents timeout).
+    have hv_eq : G₁.val.mulVec u = ![r₁, u1, 0] := by
+      ext k; fin_cases k
+      · exact hu'0
+      · exact hu'1
+      · exact hu'2
+    -- Instead of expanding both G₁ and G₂, substitute the known u' values
+    -- directly. After hv_eq, the expression is G₂ applied to ![r₁, u1, 0].
+    rw [hv_eq]
+    -- Now manually compute each component of G₂ * ![r₁, u1, 0]
+    ext i; fin_cases i
+    · -- Component 0: cos θ₂ * r₁ + sin θ₂ * u1 = 1
+      change (G₂.val.mulVec ![r₁, u1, 0]) 0 = _
+      simp only [G₂, givensRotationSO, Matrix.mulVec, dotProduct,
+        Fin.sum_univ_three, givensRotation, Real.cos_neg, Real.sin_neg,
+        Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.head_cons, Matrix.head_fin_const, Pi.single,
+        Function.update]
+      simp (config := { decide := true })
+      linarith [hcos₂']
+    · -- Component 1: -sin θ₂ * r₁ + cos θ₂ * u1 = 0
+      change (G₂.val.mulVec ![r₁, u1, 0]) 1 = _
+      simp only [G₂, givensRotationSO, Matrix.mulVec, dotProduct,
+        Fin.sum_univ_three, givensRotation, Real.cos_neg, Real.sin_neg,
+        Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.head_cons, Matrix.head_fin_const, Pi.single,
+        Function.update]
+      simp (config := { decide := true })
+      linarith [hsin₂]
+    · -- Component 2: 0 = 0
+      change (G₂.val.mulVec ![r₁, u1, 0]) 2 = _
+      simp only [G₂, givensRotationSO, Matrix.mulVec, dotProduct,
+        Fin.sum_univ_three, givensRotation, Real.cos_neg, Real.sin_neg,
+        Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
+        Matrix.head_cons, Matrix.head_fin_const, Pi.single,
+        Function.update]
+      simp (config := { decide := true })
 
 /-- The inverse of givensRotation12(alpha) is givensRotation12(-alpha). -/
 private lemma givensRotation12_inv (alpha : ℝ) :
