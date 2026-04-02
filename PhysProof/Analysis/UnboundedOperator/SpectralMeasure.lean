@@ -658,7 +658,7 @@ theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
 -- cauchySeq_stepApprox_fixed and cauchySeq_stepApprox are defined after
 -- tendsto_proj_Ico_to_id (which they depend on). See below.
 
-private def pvmIntegralMap (E : ProjectionValuedMeasure H)
+def pvmIntegralMap (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hf : ∀ t, ‖f t‖ ≤ C) : H →ₗ[ℂ] H where
   toFun x := limUnder Filter.atTop (fun n => (stepApprox E f n) x)
@@ -705,12 +705,12 @@ private def pvmIntegralMap (E : ProjectionValuedMeasure H)
     rw [hconv_smul.limUnder_eq, hlx.limUnder_eq]
     rfl
 
-private theorem norm_pvmIntegralMap_le (E : ProjectionValuedMeasure H)
+theorem norm_pvmIntegralMap_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hf : ∀ t, ‖f t‖ ≤ C) (x : H) :
     ‖(pvmIntegralMap E f C hC hf) x‖ ≤ C * ‖x‖ := by sorry
 
-private noncomputable def pvmIntegralOp (E : ProjectionValuedMeasure H)
+noncomputable def pvmIntegralOp (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
     H →L[ℂ] H :=
   let C := hf_bdd.choose
@@ -719,7 +719,7 @@ private noncomputable def pvmIntegralOp (E : ProjectionValuedMeasure H)
   (pvmIntegralMap E f C hC_nn hC).mkContinuous C
     (norm_pvmIntegralMap_le E f C hC_nn hC)
 
-private noncomputable def sesquilinearFormOfBounded (E : ProjectionValuedMeasure H)
+noncomputable def sesquilinearFormOfBounded (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
     H →L⋆[ℂ] H →L[ℂ] ℂ :=
   (innerSL ℂ).comp ((pvmIntegralOp E f hf_bdd).restrictScalars ℂ)
@@ -729,7 +729,7 @@ noncomputable def integralBounded (E : ProjectionValuedMeasure H)
     H →L[ℂ] H :=
   InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd)
 
-private theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
+theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
     integralBounded E f hf_bdd = pvmIntegralOp E f hf_bdd := by
   ext x
