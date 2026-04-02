@@ -2435,6 +2435,89 @@ theorem integralBounded_comp (E : ProjectionValuedMeasure H)
   -- DEPENDENCIES: stepApprox_comp (DONE), integralBounded_tendsto_stepApprox (needs Continuous),
   --   cauchySeq_stepApprox (sorry)
 
+/-- PVM integral multiplicativity for continuous bounded functions.
+Proved variant of integralBounded_comp that requires continuity.
+
+The proof uses the diagonal limit argument: define a_n = stepApprox(f,n)(stepApprox(g,n)(x)).
+By stepApprox_comp, a_n = stepApprox(f*g,n)(x), so a_n → integralBounded(f*g)(x).
+By norm_stepApprox_le and convergence of stepApprox(g,n)(x) → integralBounded(g)(x),
+a_n also → integralBounded(f)(integralBounded(g)(x)). By uniqueness, the two limits agree. -/
+theorem integralBounded_comp_continuous (E : ProjectionValuedMeasure H)
+    (f g : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hg : ∃ (C : ℝ), ∀ (t : ℝ), ‖g t‖ ≤ C)
+    (hfc : Continuous f) (hgc : Continuous g) :
+    (integralBounded E f hf).comp (integralBounded E g hg) =
+    integralBounded E (f * g) (mul_bdd hf hg) := by
+  ext x
+  -- Define: b = (∫g dE)(x), b_n = stepApprox(g,n)(x), a_n = stepApprox(f,n)(b_n)
+  set b := (integralBounded E g hg) x
+  set b_n : ℕ → H := fun n => (stepApprox E g n) x
+  set a_n : ℕ → H := fun n => (stepApprox E f n) (b_n n)
+  -- a_n = stepApprox(f*g,n)(x) by stepApprox_comp
+  have ha_eq : ∀ n, a_n n = (stepApprox E (f * g) n) x := by
+    intro n; exact ContinuousLinearMap.ext_iff.mp (stepApprox_comp E f g n) x
+  -- stepApprox(f*g,n)(x) → (∫(f*g) dE)(x) = RHS
+  have ha_tends_rhs : Filter.Tendsto a_n Filter.atTop
+      (nhds ((integralBounded E (f * g) (mul_bdd hf hg)) x)) := by
+    rw [show a_n = fun n => (stepApprox E (f * g) n) x from funext ha_eq]
+    exact integralBounded_tendsto_stepApprox E (f * g) (mul_bdd hf hg)
+      (hfc.mul hgc) x
+  -- Convergence of b_n → b
+  have hg_conv := integralBounded_tendsto_stepApprox E g hg hgc x
+  -- a_n → (∫f dE)(b) = LHS, via diagonal limit argument
+  -- Extract bound constant for f
+  have hf_bdd := hf
+  obtain ⟨Cf, hCf⟩ := hf_bdd
+  have hCf_nn : 0 ≤ Cf := le_trans (norm_nonneg (f 0)) (hCf 0)
+  have hf_conv := integralBounded_tendsto_stepApprox E f hf hfc b
+  have ha_tends_lhs : Filter.Tendsto a_n Filter.atTop
+      (nhds ((integralBounded E f hf) b)) := by
+    rw [Metric.tendsto_atTop]
+    intro ε hε
+    rw [Metric.tendsto_atTop] at hf_conv
+    obtain ⟨N₁, hN₁⟩ := hf_conv (ε / 2) (half_pos hε)
+    rw [Metric.tendsto_atTop] at hg_conv
+    obtain ⟨N₂, hN₂⟩ := hg_conv (ε / (2 * (Cf + 1)))
+      (div_pos hε (by positivity))
+    refine ⟨max N₁ N₂, fun n hn => ?_⟩
+    have h1 : ‖b_n n - b‖ < ε / (2 * (Cf + 1)) := by
+      rw [← dist_eq_norm]
+      exact hN₂ n (le_trans (le_max_right _ _) hn)
+    have h2 : ‖(stepApprox E f n) b -
+        (integralBounded E f hf) b‖ < ε / 2 := by
+      rw [← dist_eq_norm]
+      exact hN₁ n (le_trans (le_max_left _ _) hn)
+    calc dist (a_n n) ((integralBounded E f hf) b)
+        = ‖a_n n - (integralBounded E f hf) b‖ :=
+          dist_eq_norm _ _
+      _ = ‖((stepApprox E f n) (b_n n) -
+             (stepApprox E f n) b) +
+           ((stepApprox E f n) b -
+            (integralBounded E f hf) b)‖ := by
+          congr 1; abel
+      _ ≤ ‖(stepApprox E f n) (b_n n - b)‖ +
+          ‖(stepApprox E f n) b -
+            (integralBounded E f hf) b‖ := by
+          rw [map_sub]; exact norm_add_le _ _
+      _ ≤ Cf * ‖b_n n - b‖ +
+          ‖(stepApprox E f n) b -
+            (integralBounded E f hf) b‖ :=
+          add_le_add
+            (norm_stepApprox_le E f Cf hCf_nn hCf n _)
+            le_rfl
+      _ < ε := by
+          have hCf_bound : Cf * ‖b_n n - b‖ ≤ ε / 2 := by
+            calc Cf * ‖b_n n - b‖
+                ≤ Cf * (ε / (2 * (Cf + 1))) :=
+                  mul_le_mul_of_nonneg_left (le_of_lt h1) hCf_nn
+              _ = ε * Cf / (2 * (Cf + 1)) := by ring
+              _ ≤ ε * (Cf + 1) / (2 * (Cf + 1)) := by
+                  gcongr; linarith
+              _ = ε / 2 := by field_simp
+          linarith
+  -- Both limits agree by uniqueness of limits in Hausdorff spaces
+  exact tendsto_nhds_unique ha_tends_lhs ha_tends_rhs
+
 theorem conj_bdd {f : ℝ → ℂ}
     (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
     ∃ (C : ℝ), ∀ (t : ℝ), ‖starRingEnd ℂ (f t)‖ ≤ C := by
@@ -2485,6 +2568,60 @@ theorem integralBounded_adjoint (E : ProjectionValuedMeasure H)
   -- DEPENDENCIES: inner_stepApprox_adjoint (DONE),
   --   integralBounded_tendsto_stepApprox (needs Continuous),
   --   cauchySeq_stepApprox (sorry)
+
+/-- PVM integral adjoint identity for continuous bounded functions.
+Proved variant of integralBounded_adjoint that requires continuity.
+
+The proof passes to limits from inner_stepApprox_adjoint (proved):
+  ⟨stepApprox(f,n)(x), y⟩ = ⟨x, stepApprox(conj f, n)(y)⟩
+Using integralBounded_tendsto_stepApprox and continuity of inner product,
+both sides converge to the desired identity. -/
+theorem integralBounded_adjoint_continuous (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (hf : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hfc : Continuous f)
+    (x y : H) :
+    @inner ℂ H _ (integralBounded E f hf x) y =
+    @inner ℂ H _ x
+      (integralBounded E (fun t => starRingEnd ℂ (f t))
+        (conj_bdd hf) y) := by
+  -- Step approximations converge to integralBounded
+  have hf_conv :=
+    integralBounded_tendsto_stepApprox E f hf hfc x
+  have hfc_conj : Continuous (fun t => starRingEnd ℂ (f t)) :=
+    continuous_star.comp hfc
+  have hfbar_conv :=
+    integralBounded_tendsto_stepApprox E
+      (fun t => starRingEnd ℂ (f t)) (conj_bdd hf) hfc_conj y
+  -- LHS: ⟨stepApprox(f,n)(x), y⟩ → ⟨integralBounded(f)(x), y⟩
+  have hLHS : Filter.Tendsto
+      (fun n => @inner ℂ H _ ((stepApprox E f n) x) y)
+      Filter.atTop
+      (nhds (@inner ℂ H _ (integralBounded E f hf x) y)) :=
+    Filter.Tendsto.inner hf_conv tendsto_const_nhds
+  -- RHS: ⟨x, stepApprox(conj f, n)(y)⟩ → ⟨x, integralBounded(conj f)(y)⟩
+  have hRHS : Filter.Tendsto
+      (fun n => @inner ℂ H _ x
+        ((stepApprox E (fun t => starRingEnd ℂ (f t)) n) y))
+      Filter.atTop
+      (nhds (@inner ℂ H _ x
+        (integralBounded E (fun t => starRingEnd ℂ (f t))
+          (conj_bdd hf) y))) :=
+    tendsto_const_nhds.inner hfbar_conv
+  -- Both sequences are equal by inner_stepApprox_adjoint
+  have hstep_eq : ∀ n,
+      @inner ℂ H _ ((stepApprox E f n) x) y =
+      @inner ℂ H _ x
+        ((stepApprox E (fun t => starRingEnd ℂ (f t)) n) y) :=
+    fun n => inner_stepApprox_adjoint E f n x y
+  -- Both limits agree
+  have hRHS' : Filter.Tendsto
+      (fun n => @inner ℂ H _ ((stepApprox E f n) x) y)
+      Filter.atTop
+      (nhds (@inner ℂ H _ x
+        (integralBounded E (fun t => starRingEnd ℂ (f t))
+          (conj_bdd hf) y))) :=
+    hRHS.congr (fun n => (hstep_eq n).symm)
+  exact tendsto_nhds_unique hLHS hRHS'
 
 private def truncFun (f : ℝ → ℂ) (n : ℕ) : ℝ → ℂ :=
   fun t => if ‖f t‖ ≤ (n : ℝ) then f t else 0
