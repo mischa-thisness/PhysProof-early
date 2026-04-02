@@ -1104,6 +1104,92 @@ private theorem norm_stepFun_le {f : ℝ → ℂ} {C : ℝ} (hf : ∀ t, ‖f t�
     ‖stepFun f n t‖ ≤ C := by
   simp only [stepFun]; exact hf _
 
+/-- stepFun is stable: stepping at a finer level doesn't change a step function.
+For n ≤ m, stepFun (stepFun f n) m = stepFun f n pointwise.
+Uses floor_div_natCast: ⌊a / ↑n⌋ = ⌊a⌋ / ↑n. -/
+private theorem stepFun_stable (f : ℝ → ℂ) (n m : ℕ) (hnm : n ≤ m) (t : ℝ) :
+    stepFun (stepFun f n) m t = stepFun f n t := by
+  -- stepFun (stepFun f n) m t = (stepFun f n)(t') where t' = ⌊t*2^m⌋/2^m
+  -- t' is in the same level-n interval as t, so stepFun f n t' = stepFun f n t.
+  -- Unfold the outer stepFun to get (stepFun f n)(t')
+  unfold stepFun
+  -- Now goal: f(⌊(⌊t*2^m⌋/2^m)*2^n⌋/2^n) = f(⌊t*2^n⌋/2^n)
+  -- Set j = ⌊t*2^n⌋, t' = ⌊t*2^m⌋/2^m. Show ⌊t'*2^n⌋ = j.
+  -- Then both sides are f(j/2^n).
+  set t' := (↑⌊t * (2 : ℝ)^m⌋ : ℝ) / (2 : ℝ)^m with ht'_def
+  have h2n : (0 : ℝ) < (2 : ℝ)^n := pow_pos two_pos n
+  have h2m : (0 : ℝ) < (2 : ℝ)^m := pow_pos two_pos m
+  set j := ⌊t * (2 : ℝ)^n⌋ with hj_def
+  -- Both t and t' lie in [j/2^n, (j+1)/2^n)
+  -- stepFun_const_on_interval needs Ico ((j:ℝ)/2^n) (((j:ℤ)+1:ℝ)/2^n)
+  -- The key bounds: j ≤ t*2^n < j+1 (from j = ⌊t*2^n⌋)
+  have hj_le : (j : ℝ) ≤ t * (2 : ℝ)^n := Int.floor_le _
+  have hj_lt : t * (2 : ℝ)^n < (j : ℝ) + 1 := Int.lt_floor_add_one _
+  -- For t' = ⌊t*2^m⌋/2^m: need j*2^(m-n) ≤ ⌊t*2^m⌋ < (j+1)*2^(m-n)
+  have hd : n + (m - n) = m := Nat.add_sub_cancel' hnm
+  have hpow_eq : (2 : ℝ)^m = (2 : ℝ)^n * (2 : ℝ)^(m-n) := by rw [← pow_add, hd]
+  have hj_le_fl : j * (2 : ℤ)^(m-n) ≤ ⌊t * (2 : ℝ)^m⌋ := by
+    rw [Int.le_floor]
+    calc ((j * (2 : ℤ)^(m-n) : ℤ) : ℝ)
+        = (j : ℝ) * (2 : ℝ)^(m-n) := by push_cast; ring
+      _ ≤ t * (2 : ℝ)^n * (2 : ℝ)^(m-n) := by
+          nlinarith [pow_pos (show (0:ℝ) < 2 by norm_num) (m-n)]
+      _ = t * (2 : ℝ)^m := by rw [mul_assoc, ← pow_add, hd]
+  have hfl_lt_j1 : ⌊t * (2 : ℝ)^m⌋ < (j + 1) * (2 : ℤ)^(m-n) := by
+    rw [Int.floor_lt]
+    calc t * (2 : ℝ)^m
+        = t * (2 : ℝ)^n * (2 : ℝ)^(m-n) := by rw [mul_assoc, ← pow_add, hd]
+      _ < ((j : ℝ) + 1) * (2 : ℝ)^(m-n) := by
+          nlinarith [pow_pos (show (0:ℝ) < 2 by norm_num) (m-n)]
+      _ = (((j + 1) * (2 : ℤ)^(m-n) : ℤ) : ℝ) := by push_cast; ring
+  -- t ∈ [j/2^n, (j+1)/2^n)
+  have ht_in : t ∈ Ico ((j : ℝ) / (2 : ℝ)^n) (((j : ℤ) + 1 : ℝ) / (2 : ℝ)^n) := by
+    refine ⟨(div_le_iff₀ h2n).mpr hj_le, (lt_div_iff₀ h2n).mpr ?_⟩
+    push_cast; linarith
+  -- t' ∈ [j/2^n, (j+1)/2^n)
+  have ht'_in : t' ∈ Ico ((j : ℝ) / (2 : ℝ)^n) (((j : ℤ) + 1 : ℝ) / (2 : ℝ)^n) := by
+    refine ⟨?_, ?_⟩
+    · -- j/2^n ≤ t' = ⌊t*2^m⌋/2^m
+      -- Equivalent: j * 2^m ≤ ⌊t*2^m⌋ * 2^n (cross-multiply positives)
+      rw [div_le_div_iff₀ h2n h2m]
+      -- j * 2^(m-n) ≤ ⌊t*2^m⌋, so j * 2^(m-n) * 2^n ≤ ⌊t*2^m⌋ * 2^n
+      -- and j * 2^(m-n) * 2^n = j * 2^m
+      have hle : (j : ℝ) * (2 : ℝ)^(m-n) ≤ (↑⌊t * (2 : ℝ)^m⌋ : ℝ) := by exact_mod_cast hj_le_fl
+      -- Goal: j * 2^m ≤ ⌊t*2^m⌋ * 2^n
+      -- j * 2^m = j * 2^(m-n) * 2^n [by hpow_eq] ≤ ⌊t*2^m⌋ * 2^n [by hle]
+      calc (j : ℝ) * (2 : ℝ)^m
+          = (j : ℝ) * ((2 : ℝ)^n * (2 : ℝ)^(m-n)) := by rw [← hpow_eq]
+        _ = (j : ℝ) * (2 : ℝ)^(m-n) * (2 : ℝ)^n := by ring
+        _ ≤ (↑⌊t * (2 : ℝ)^m⌋ : ℝ) * (2 : ℝ)^n :=
+            mul_le_mul_of_nonneg_right hle h2n.le
+    · -- t' < (j+1)/2^n
+      rw [div_lt_div_iff₀ h2m h2n]
+      -- Goal: ⌊t*2^m⌋ * 2^n < ((j:ℤ)+1) * 2^m
+      have hlt : (↑⌊t * (2 : ℝ)^m⌋ : ℝ) < ((j : ℝ) + 1) * (2 : ℝ)^(m-n) := by
+        exact_mod_cast hfl_lt_j1
+      calc (↑⌊t * (2 : ℝ)^m⌋ : ℝ) * (2 : ℝ)^n
+          < ((j : ℝ) + 1) * (2 : ℝ)^(m-n) * (2 : ℝ)^n :=
+            mul_lt_mul_of_pos_right hlt h2n
+        _ = ((j : ℝ) + 1) * ((2 : ℝ)^n * (2 : ℝ)^(m-n)) := by ring
+        _ = ((j : ℝ) + 1) * (2 : ℝ)^m := by rw [← hpow_eq]
+  -- After unfold stepFun, goal is: f(↑⌊t'*2^n⌋/2^n) = f(↑⌊t*2^n⌋/2^n) = f(↑j/2^n)
+  -- Show ⌊t'*2^n⌋ = j, then both sides are f(↑j/2^n).
+  -- t' ∈ [j/2^n, (j+1)/2^n), so by Int.floor_eq_iff:
+  have hfloor_t' : ⌊t' * (2 : ℝ)^n⌋ = j := by
+    apply Int.floor_eq_iff.mpr
+    constructor
+    · -- j ≤ t'*2^n
+      have : (j : ℝ) / (2 : ℝ)^n ≤ t' := ht'_in.1
+      linarith [mul_le_mul_of_nonneg_right this h2n.le, div_mul_cancel₀ (j : ℝ) h2n.ne']
+    · -- t'*2^n < j + 1
+      have : t' < ((j : ℤ) + 1 : ℝ) / (2 : ℝ)^n := ht'_in.2
+      calc t' * (2 : ℝ)^n < (((j : ℤ) + 1 : ℝ) / (2 : ℝ)^n) * (2 : ℝ)^n :=
+            mul_lt_mul_of_pos_right this h2n
+        _ = (j : ℝ) + 1 := by field_simp
+  -- Goal after unfold: f(↑⌊t'*2^n⌋/2^n) = f(↑j/2^n), i.e. f applied to the same argument.
+  -- Since ⌊t'*2^n⌋ = j, the arguments are literally equal.
+  simp only [hfloor_t']
+
 /-- stepApprox is linear in f: stepApprox(f,k) - stepApprox(g,k) = stepApprox(f-g,k). -/
 private theorem stepApprox_sub (E : ProjectionValuedMeasure H)
     (f g : ℝ → ℂ) (k : ℕ) :
@@ -1118,15 +1204,26 @@ private theorem stepApprox_sub (E : ProjectionValuedMeasure H)
 private theorem stepApprox_stepFun_same_level (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (n : ℕ) :
     stepApprox E (stepFun f n) n = stepApprox E f n := by
-  sorry
-  -- SORRY STATUS: stepApprox E (stepFun f n) n = stepApprox E f n
-  -- DIFFICULTY: Trivial mathematically (stepFun_at_left), blocked by Lean performance
-  -- STRATEGY: stepApprox_sub gives diff = stepApprox E (stepFun f n - f) n.
-  --   Each summand coefficient is (stepFun f n - f)(val_k) = 0 by stepFun_at_left.
-  --   So the sum is 0 and the two CLMs are equal.
-  --   BLOCKED: simp only [stepApprox, ...] times out at 1.6M heartbeats due to
-  --   let-binding reduction in stepApprox definition. Needs refactoring of stepApprox
-  --   to use explicit functions instead of nested lets, or a Lean4 kernel fix.
+  -- Use ext + simp to unfold at the applied level, then show coefficients match
+  ext x
+  -- Unfold stepApprox applied to x (this works because we're at the value level, not CLM level)
+  simp only [stepApprox, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
+  apply Finset.sum_congr rfl
+  intro k _
+  -- The smul coefficient on LHS is: stepFun f n ((-(n:ℤ) * 2^n + k) / 2^n)
+  -- The smul coefficient on RHS is: f ((-(n:ℤ) * 2^n + k) / 2^n)
+  -- These are equal by stepFun_at_left with j = -(n:ℤ) * 2^n + k
+  -- But after simp, let-bindings get expanded and the form may differ.
+  -- Use congrArg to match on the projection part, then focus on the coefficient.
+  -- After simp, the term has form: c • (E.proj I).toClm x
+  -- So congr 1 should give: c_lhs = c_rhs (the ℂ scalars)
+  congr 1
+  -- Now the goal should be stepFun f n (some_expr) = f (some_expr)
+  -- where some_expr = (-(n:ℤ) * 2^n + k) / 2^n after let-expansion
+  -- stepFun_at_left says: stepFun f n ((j:ℝ) / (2:ℝ)^n) = f ((j:ℝ) / (2:ℝ)^n)
+  -- The challenge is matching the expanded form. Let's use convert.
+  have := stepFun_at_left f n (-(n : ℤ) * (2 : ℤ)^n + (k : ℤ))
+  convert this using 2 <;> push_cast <;> ring
 
 /-- stepApprox evaluates f at left endpoints of level-k dyadic intervals.
 Since stepFun f n is constant on level-n intervals (taking f's value at left endpoints),
@@ -1140,17 +1237,25 @@ private theorem stepApprox_stepFun_eq (E : ProjectionValuedMeasure H)
   -- Part (a): stepApprox E (stepFun f n) n = stepApprox E f n
   rw [← stepApprox_stepFun_same_level E f n]
   -- Now need: stepApprox E (stepFun f n) m y = stepApprox E (stepFun f n) n y
-  -- (partition refinement for a level-n step function at level m ≥ n)
+  -- n = m case: trivial
+  rcases eq_or_lt_of_le hnm with rfl | hnm_lt
+  · rfl
+  -- n < m: use stepFun_stable to reduce coefficients.
+  -- stepFun (stepFun f n) m = stepFun f n (by stepFun_stable), so:
+  -- stepApprox E (stepFun f n) m = stepApprox E (stepFun (stepFun f n) m) m
+  --   (since the functions are equal pointwise)
+  -- = stepApprox E (stepFun f n) m (by stepApprox_stepFun_same_level with f := stepFun f n)
+  -- This is circular. The cross-level bridge requires Finset sum regrouping + PVM additivity.
   sorry
-  -- SORRY STATUS: Partition refinement identity for PVM step approximation
-  -- DIFFICULTY: Hard (index bookkeeping between levels n and m)
-  -- STRATEGY: For g = stepFun f n (constant on level-n intervals):
-  --   stepApprox E g m y = stepApprox E g n y when y = E([-N,N))y, N ≤ n ≤ m.
-  --   Terms outside [-n,n) vanish (E(I_i^m)y = 0 since y = E([-N,N))y, N ≤ n).
-  --   Terms inside [-n,n) regroup by PVM additivity:
-  --     Σ_{I_i^m ⊂ I_j^n} g(val_i^m) • E(I_i^m) = g(val_j^n) • E(I_j^n)
-  --   because g is constant on level-n intervals (stepFun_const_on_interval).
-  -- DEPENDENCIES: proj_finite_sum (DONE), stepFun_const_on_interval (DONE)
+  -- SORRY STATUS: Partition refinement identity (n < m case only; n = m is done)
+  -- DIFFICULTY: Hard (Finset sum regrouping between levels)
+  -- STRATEGY: Expand both sums, use stepFun_const_on_interval to show level-m coefficients
+  --   equal level-n coefficients, use proj_finite_sum for PVM additivity.
+  --   Terms outside [-n,n) vanish on y = E([-N,N))y with N ≤ n.
+  --   stepFun_stable (DONE) ensures the function values match.
+  --   Concrete approach: use Finset.sum_biUnion to regroup the level-m sum by level-n bins.
+  -- DEPENDENCIES: stepFun_stable (DONE), proj_finite_sum (DONE), stepFun_const_on_interval (DONE)
+  -- REFERENCE: Standard partition refinement for Riemann-Stieltjes integrals
 
 /-- For fixed N and y = E([-N,N))x, the step approximations converge as k → ∞.
 This is because on the fixed compact [-N,N], f is uniformly continuous (Heine-Cantor),
