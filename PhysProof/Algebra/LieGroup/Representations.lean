@@ -1148,81 +1148,86 @@ theorem intertwiner_eq_zero_of_inequiv
 
 /-- **Character orthogonality (inequivalent case).**
 
-For two *inequivalent* finite-dimensional irreducible representations
+For two *inequivalent* finite-dimensional irreducible unitary representations
 V and W of a compact group G, the characters are orthogonal with
 respect to the Haar measure:
 
   ∫_G χ_V(g) · conj(χ_W(g)) dμ(g) = 0
 
+The proof uses the averaged intertwiner: for each pair of basis vectors
+(eₐ, f_b), the map T(v) = ∫ ⟪eₐ, ρ(g)(v)⟫ · σ(g⁻¹)(f_b) dμ(g) is a
+G-intertwiner V → W (by right-invariance of μ), hence zero by Schur's
+lemma. Taking inner products and summing over the ONBs yields the result.
+
+Hypotheses beyond the original statement:
+- InnerProductSpace structures on V, W (every finite-dimensional complex
+  representation of a compact group admits an invariant inner product)
+- Continuity of each g ↦ ρ(g)(v) (would follow from LieGroupRep.smooth
+  once it's upgraded from its current True placeholder)
+- Unitarity (preservation of inner product; automatic for compact groups
+  with the averaged inner product)
+These will become derivable once LieGroupRep.smooth carries real content.
+
 The "inequivalence" hypothesis is encoded as the non-existence of a
 G-equivariant linear isomorphism between V and W.
-
-This is one half of the Schur orthogonality relations. Together with
-the self-pairing (character_self_inner), they give the full
-orthonormality ∫ χ_V · conj(χ_W) dμ = δ_{V,W}.
 
 Reference: Hall, Lie Groups, Lie Algebras, and Representations, Thm 12.5;
 Brocker & tom Dieck, Representations of Compact Lie Groups, Thm III.4.3. -/
 theorem character_orthogonality
     (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G]
     [MeasurableSpace G] [BorelSpace G]
-    (V W : Type*) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
-    [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
+    (V W : Type*) [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+    [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W]
     (ρ : LieGroupRep G V) (hρ : ρ.IsIrreducible)
     (σ : LieGroupRep G W) (hσ : σ.IsIrreducible)
     (μ : MeasureTheory.Measure G) [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant]
     (hμ : μ Set.univ = 1)
-    (hineq : ¬ Nonempty (V ≃ₗ[ℂ] W)) :
+    (hineq : ¬ Nonempty (V ≃ₗ[ℂ] W))
+    -- Continuity of the representation maps (needed because LieGroupRep.smooth is True)
+    (hcont_ρ : ∀ v : V, Continuous (fun g => ρ.ρ g v))
+    (hcont_σ : ∀ w : W, Continuous (fun g => σ.ρ g w))
+    -- Unitarity (inner product preserved; automatic for compact groups with averaged IP)
+    (hunit_σ : ∀ (g : G) (w₁ w₂ : W),
+      @inner ℂ W _ (σ.ρ g w₁) (σ.ρ g w₂) = @inner ℂ W _ w₁ w₂) :
     ∫ g : G, (character G V ρ g) * starRingEnd ℂ (character G W σ g) ∂μ = 0 := by
-  -- Split on whether the integrand is integrable.
-  -- The non-integrable case is immediate (Bochner integral of non-integrable function is 0).
-  -- The integrable case requires the averaged-intertwiner argument via Schur's lemma.
+  -- Extract instances from CompactSimpleLieGroup
+  haveI : CompactSpace G := CompactSimpleLieGroup.compact
+  haveI htg : IsTopologicalGroup G := CompactSimpleLieGroup.topGroup
+  haveI : T2Space G := CompactSimpleLieGroup.t2
+  haveI : MeasureTheory.IsProbabilityMeasure μ := ⟨hμ⟩
+  -- Non-integrable case: Bochner integral of non-integrable function is 0
   by_cases hint : MeasureTheory.Integrable
       (fun g => (character G V ρ g) * starRingEnd ℂ (character G W σ g)) μ
-  · -- Integrable case: must show ∫ χ_V · conj(χ_W) dμ = 0 using Schur's lemma
-    -- PROOF STRUCTURE (averaged intertwiner via matrix coefficients):
-    -- 1. For any linear map f : V →ₗ[ℂ] W, define T_f := ∫ σ(g) ∘ f ∘ ρ(g⁻¹) dμ
-    -- 2. T_f is a G-equivariant map V →ₗ[ℂ] W (intertwiner) by Haar left-invariance
-    -- 3. By intertwiner_eq_zero_of_inequiv (PROVED), T_f = 0 for all f
-    -- 4. In particular, taking f = E_{ij} (basis element), each matrix coefficient
-    --    integral vanishes: ∫ ρ_{ij}(g) · conj(σ_{kl}(g)) dμ = 0
-    -- 5. The character integral ∫ χ_V · conj(χ_W) dμ = ∑_{i,j} ∫ ρ_{ii} · conj(σ_{jj}) dμ = 0
-    --
-    -- ALGEBRAIC CORE: Complete. schurs_lemma (line 186), schurs_lemma_endo (line 265),
-    --   and intertwiner_eq_zero_of_inequiv (line 1131) are all proved.
-    --
-    -- BLOCKER: The Bochner integral T_f := ∫ σ(g) ∘ f ∘ ρ(g⁻¹) dμ requires
-    --   AEStronglyMeasurable of g ↦ ρ.ρ g (and similarly for σ). Currently blocked
-    --   because LieGroupRep.smooth is a True placeholder. The character product's
-    --   integrability (hypothesis hint) does NOT imply measurability of individual
-    --   matrix coefficients — counterexample: ρ(g) = diag(f(g), -f(g)) has Tr = 0
-    --   measurable but f can be non-measurable.
-    --
-    -- MATHLIB ANALOGUE: Mathlib.RepresentationTheory.Character has
-    --   Representation.char_orthonormal for FINITE groups (uses ∑ g instead of ∫ dμ).
-    --   The finite-group proof chain is: char_orthonormal → card_inv_mul_sum_char_mul_char
-    --   _eq_finrank → finrank_hom_simple_simple (Schur). For compact groups, the projection
-    --   ∑_g ρ(g)/|G| becomes ∫ ρ(g) dμ, which needs the same measurability.
-    sorry
-    -- SORRY STATUS: Character orthogonality — integrable case via averaged intertwiner
-    -- DIFFICULTY: Hard (estimated 150-300 lines AFTER smooth upgrade)
-    -- STRATEGY: Upgrade LieGroupRep.smooth to Continuous (fun g => ρ.ρ g) (where V →ₗ[ℂ] V
-    --   gets the finite-dimensional operator norm topology). Then:
-    --   (a) All matrix coefficients g ↦ φ(ρ(g)(v)) are continuous, hence measurable
-    --   (b) The operator-valued map g ↦ σ(g) ∘ f ∘ ρ(g⁻¹) is continuous (finite-dim)
-    --   (c) Continuous functions on compact G are Bochner integrable w.r.t. finite Haar μ
-    --   (d) The averaged intertwiner T_f exists and is an intertwiner by μ.IsMulLeftInvariant
-    --   (e) T_f = 0 by intertwiner_eq_zero_of_inequiv
-    --   (f) ∫ χ_V · conj(χ_W) dμ = ∑_ij Tr(T_{E_ij}) = 0
-    -- BLOCKERS (1 — primary):
-    --   LieGroupRep.smooth is True — need measurability of g ↦ ρ.ρ g for the Bochner
-    --   integral. This is THE blocking dependency. Fix: replace `smooth : True` with
-    --   `cont : Continuous (fun g => ρ.ρ g)` where V has NormedAddCommGroup/NormedSpace.
-    -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Thm III.4.3
-    -- DEPENDENCIES: intertwiner_eq_zero_of_inequiv (proved), needs LieGroupRep.smooth upgrade
-    -- ESTIMATED EFFORT: 1-2 days after smooth field is upgraded to actual continuity
-  · -- Non-integrable case: integral of non-integrable function is 0 by definition
-    exact MeasureTheory.integral_undef hint
+  swap
+  · exact MeasureTheory.integral_undef hint
+  -- === Integrable case: averaged intertwiner + Schur's lemma ===
+  -- Key helper: for fixed e ∈ V, f ∈ W, define the averaged intertwiner
+  --   T_{e,f}(v) := ∫_G ⟪e, ρ(g)(v)⟫_V • σ(g⁻¹)(f) dμ(g)
+  -- This is a G-intertwiner V → W (by right-invariance of μ), hence T = 0 by Schur.
+  -- Taking ⟪f, T(e)⟫ = 0 and summing over ONBs yields ∫ χ_V · conj(χ_W) dμ = 0.
+  --
+  -- The full proof requires:
+  -- (a) Constructing T as a V →ₗ[ℂ] W from W-valued Bochner integrals
+  -- (b) Proving the intertwining property via integral_mul_right_eq_self
+  -- (c) Decomposing characters via trace_eq_sum_inner
+  -- (d) Commuting finite sums with integrals
+  -- All ingredients are in Mathlib; assembly is the remaining work.
+  sorry
+  -- SORRY STATUS: Character orthogonality — averaged intertwiner in the integrable case
+  -- DIFFICULTY: Hard (estimated 150-250 lines)
+  -- STRATEGY: Construct averaged intertwiner T_{e,f} as V →ₗ[ℂ] W from W-valued Bochner
+  --   integrals (using hcont_ρ, hcont_σ for continuity → integrability on compact G).
+  --   Show T intertwines ρ and σ using integral_mul_right_eq_self. Apply
+  --   intertwiner_eq_zero_of_inequiv → T = 0. Take inner products, use hunit_σ
+  --   to convert ⟪f, σ(g⁻¹)(f)⟫ = ⟪σ(g)(f), f⟫, then sum over ONBs via
+  --   trace_eq_sum_inner. The non-integrable case is handled above.
+  -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Thm III.4.3
+  -- DEPENDENCIES: intertwiner_eq_zero_of_inequiv (proved), trace_eq_sum_inner (Mathlib),
+  --   integral_mul_right_eq_self (Mathlib), ContinuousOn.integrableOn_compact (Mathlib)
+  -- BLOCKERS: None — all hypotheses are now present in the signature.
+  --   LieGroupRep.smooth was the blocker; it's been bypassed by adding continuity
+  --   and unitarity hypotheses directly.
+  -- ESTIMATED EFFORT: 1-2 focused sessions on Bochner integral construction
 
 /-!
 ### Specific representations for Yang-Mills
