@@ -2147,53 +2147,74 @@ private theorem norm_integralBounded_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C)
     (hf_bdd : ∃ C, ∀ t, ‖f t‖ ≤ C) (x : H) :
     ‖(E.integralBounded f hf_bdd) x‖ ≤ C * ‖x‖ := by
-  sorry
-  -- SORRY STATUS: Norm bound for integralBounded
-  -- DIFFICULTY: Medium
-  -- ANALYSIS: Previous proof used integralBounded_tendsto_stepApprox which now requires
-  --   Continuous f. This theorem should hold for all bounded f (not just continuous).
-  -- STRATEGY: Either (1) prove directly from pvmIntegralMap definition, or
-  --   (2) add Continuous f hypothesis (all current callers use continuous functions)
-  -- NOTE: The bound follows from norm_stepApprox_le and the limUnder definition
+  -- Step 1: integralBounded = pvmIntegralOp (Riesz representation → direct limit)
+  rw [E.integralBounded_eq_pvmIntegralOp f hf_bdd]
+  -- Step 2: pvmIntegralOp is pvmIntegralMap wrapped in mkContinuous,
+  -- and pvmIntegralMap's toFun doesn't depend on the bound parameter C.
+  -- So (pvmIntegralOp E f hf_bdd) x = (pvmIntegralMap E f C hC hf) x.
+  change ‖(E.pvmIntegralOp f hf_bdd) x‖ ≤ C * ‖x‖
+  -- Unfold pvmIntegralOp to mkContinuous (pvmIntegralMap ...)
+  simp only [ProjectionValuedMeasure.pvmIntegralOp,
+    LinearMap.mkContinuous_apply]
+  -- Now the goal is ‖(pvmIntegralMap E f C' hC' hf') x‖ ≤ C * ‖x‖
+  -- where C' = hf_bdd.choose. But pvmIntegralMap's toFun is
+  -- fun x => limUnder atTop (fun n => (stepApprox E f n) x)
+  -- which is INDEPENDENT of C, hC, hf. So this equals
+  -- (pvmIntegralMap E f C hC hf) x.
+  have h_eq : (E.pvmIntegralMap f hf_bdd.choose
+      (le_trans (norm_nonneg (f 0)) (hf_bdd.choose_spec 0))
+      hf_bdd.choose_spec) x =
+    (E.pvmIntegralMap f C hC hf) x := rfl
+  rw [h_eq]
+  -- Step 3: Apply the norm bound
+  exact E.norm_pvmIntegralMap_le f C hC hf x
 
 /-- For each step approximation level k, the step approximations of prodInd and 1
-agree for sufficiently large n (at the 2k integer sample points in [-k,k)). -/
+agree for sufficiently large n (at the 2k*2^k dyadic sample points in [-k,k)). -/
 private theorem stepApprox_prodInd_eventually_eq
     (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ) (k : ℕ) (x : H) :
     ∃ N : ℕ, ∀ n ≥ N,
       (E.stepApprox (prodInd f g n) k) x =
       (E.stepApprox (fun _ => (1 : ℂ)) k) x := by
-  -- TODO: adapt to dyadic PVM discretization (session 117)
-  -- stepApprox sample points changed from integer grid to dyadic grid
-  sorry
-  /-
+  -- For each dyadic sample point val = ik/2^k (there are 2*k*2^k of them),
+  -- prodInd f g n val = 1 once n ≥ max(⌈‖f(val)‖⌉, ⌈‖g(val)‖⌉).
+  -- Taking N = max over all finitely many sample points gives the result.
   classical
+  set K := 2^k with hK_def
+  -- For each index j in the sum, compute the sample point value
+  set samplePt : ℕ → ℝ := fun j =>
+    ((-(k : ℤ) * (K : ℤ) + (j : ℤ) : ℤ) : ℝ) / (K : ℝ)
+  -- Bound function: for each sample point, how large n must be
   set boundFn : ℕ → ℕ := fun j =>
-    max (Nat.ceil ‖f ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ)‖)
-        (Nat.ceil ‖g ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ)‖)
-  have point_eq : ∀ j ∈ Finset.range (2 * k), ∀ n : ℕ,
-      n ≥ boundFn j →
-        prodInd f g n ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ) = 1 := by
+    max (Nat.ceil ‖f (samplePt j)‖) (Nat.ceil ‖g (samplePt j)‖)
+  -- At each sample point, prodInd = 1 once n is large enough
+  have point_eq : ∀ j ∈ Finset.range (2 * k * K), ∀ n : ℕ,
+      n ≥ boundFn j → prodInd f g n (samplePt j) = 1 := by
     intro j _ n hn
     unfold prodInd
     rw [if_pos]
     constructor
-    · calc ‖f ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ)‖
-          ≤ ↑(Nat.ceil ‖f ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ)‖) := Nat.le_ceil _
+    · calc ‖f (samplePt j)‖
+          ≤ ↑(Nat.ceil ‖f (samplePt j)‖) := Nat.le_ceil _
         _ ≤ (n : ℝ) := by exact_mod_cast le_trans (le_max_left _ _) hn
-    · calc ‖g ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ)‖
-          ≤ ↑(Nat.ceil ‖g ((-(k : ℤ) + (j : ℤ) : ℤ) : ℝ)‖) := Nat.le_ceil _
+    · calc ‖g (samplePt j)‖
+          ≤ ↑(Nat.ceil ‖g (samplePt j)‖) := Nat.le_ceil _
         _ ≤ (n : ℝ) := by exact_mod_cast le_trans (le_max_right _ _) hn
-  use (Finset.range (2 * k)).sup boundFn
+  use (Finset.range (2 * k * K)).sup boundFn
   intro n hn
-  unfold ProjectionValuedMeasure.stepApprox
-  rw [ContinuousLinearMap.sum_apply, ContinuousLinearMap.sum_apply]
+  -- Both sides are sums over the same range with the same projections;
+  -- they differ only in the scalar coefficient (prodInd vs const 1).
+  simp only [ProjectionValuedMeasure.stepApprox,
+    ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
   apply Finset.sum_congr rfl
   intro j hj
-  rw [ContinuousLinearMap.smul_apply, ContinuousLinearMap.smul_apply]
-  congr 1; simp only
+  -- At sample point j, prodInd f g n = 1 = const 1
+  congr 1
+  -- The sample point in stepApprox matches our samplePt definition
+  show prodInd f g n ((↑(-(↑k : ℤ) * ↑K + ↑j) : ℝ) / ↑K) =
+    (fun _ => (1 : ℂ)) ((↑(-(↑k : ℤ) * ↑K + ↑j) : ℝ) / ↑K)
+  simp only
   exact point_eq j hj n (le_trans (Finset.le_sup hj) hn)
-  -/
 
 private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ → ℂ)
     (x : H) (hx : x ∈ (E.integralUnbounded (f * g)).domain) :

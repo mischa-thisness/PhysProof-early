@@ -658,7 +658,7 @@ theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
 -- cauchySeq_stepApprox_fixed and cauchySeq_stepApprox are defined after
 -- tendsto_proj_Ico_to_id (which they depend on). See below.
 
-private def pvmIntegralMap (E : ProjectionValuedMeasure H)
+def pvmIntegralMap (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hf : ∀ t, ‖f t‖ ≤ C)
     (hconv : ∀ x, ∃ l, Filter.Tendsto
@@ -695,7 +695,7 @@ private def pvmIntegralMap (E : ProjectionValuedMeasure H)
     rw [hconv_smul.limUnder_eq, hlx.limUnder_eq]
     rfl
 
-private theorem norm_pvmIntegralMap_le (E : ProjectionValuedMeasure H)
+theorem norm_pvmIntegralMap_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hf : ∀ t, ‖f t‖ ≤ C)
     (hconv : ∀ x, ∃ l, Filter.Tendsto
@@ -718,7 +718,7 @@ private theorem norm_pvmIntegralMap_le (E : ProjectionValuedMeasure H)
       Filter.atTop (nhds ‖l‖) := hl.norm
   exact le_of_tendsto' hnorm_tends hbnd
 
-private noncomputable def pvmIntegralOp (E : ProjectionValuedMeasure H)
+noncomputable def pvmIntegralOp (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
     (hconv : ∀ x, ∃ l, Filter.Tendsto
         (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) :
@@ -729,7 +729,7 @@ private noncomputable def pvmIntegralOp (E : ProjectionValuedMeasure H)
   (pvmIntegralMap E f C hC_nn hC hconv).mkContinuous C
     (norm_pvmIntegralMap_le E f C hC_nn hC hconv)
 
-private noncomputable def sesquilinearFormOfBounded (E : ProjectionValuedMeasure H)
+noncomputable def sesquilinearFormOfBounded (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
     (hconv : ∀ x, ∃ l, Filter.Tendsto
         (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) :
@@ -758,7 +758,7 @@ noncomputable def integralBounded (E : ProjectionValuedMeasure H)
     -- DEPENDENCIES: cauchySeq_stepApprox (for continuous case), measure theory (for general case)
   InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd hconv)
 
-private theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
+theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
     (hconv : ∀ x, ∃ l, Filter.Tendsto
         (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) :
