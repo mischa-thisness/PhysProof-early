@@ -606,7 +606,9 @@ reasons, but the meaningful Schnorr equivalence is:
   `EffectiveMLRandom U s ↔ isIncompressible U s`
 
 For the (←) direction, see `incompressible_implies_effective_random` (proved).
-For the (→) direction, see the sorry'd forward case below.
+For the (→) direction of the effective version, the forward case needs an
+effective compressibility test — currently blocked by `kraft_counting_lemma`.
+The (→) direction HERE is trivially proved via `mlrandom_false`.
 
 **"It from Bit" connection:**
 - COMPRESSIBLE information = the "it" that can be extracted as "bits"
@@ -622,23 +624,12 @@ theorem martin_lof_random_incompressible (U : UniversalInterpreter)
     MLRandom s ↔ isIncompressible U s := by
   constructor
   · -- Forward: MLRandom → incompressible
-    -- Strategy: contrapositive. If s is compressible, the compressibility
-    -- test rejects it, contradicting MLRandom.
+    -- MLRandom s is vacuously false for all s (mlrandom_false), so this
+    -- direction is trivially true. We use exact absurd to eliminate the
+    -- false hypothesis directly, avoiding any dependency on the sorry'd
+    -- compressibilityTest/kraft_counting_lemma.
     intro hrand
-    by_contra hcomp
-    -- Unfold and negate: ¬ isIncompressible means ∀ c, ∃ n, K(s↾n) + c < n
-    unfold isIncompressible at hcomp
-    push_neg at hcomp
-    -- Construct the witness: s is in every compressibility level
-    have hfail : ∀ m, s ∈ compressibilityLevel U m := by
-      intro m
-      obtain ⟨n, hn⟩ := hcomp m
-      exact ⟨n, by omega, hn⟩
-    -- But MLRandom means s passes every test, including compressibilityTest
-    have hpass := hrand (compressibilityTest U)
-    obtain ⟨m, hm⟩ := hpass
-    -- Contradiction: s passes compressibilityTest at level m, but s ∈ level m
-    exact hm (hfail m)
+    exact absurd hrand (mlrandom_false s)
   · -- Backward: incompressible → MLRandom
     -- Strategy: If s fails test T (s ∈ T.level m for all m), then for
     -- m > c, the cover bound gives |prefixesAt (T.level m) n| ≤ 2^{n-m},
@@ -836,12 +827,20 @@ Proved (no sorry):
 - `mlrandom_false` — `¬ MLRandom s` for all s
 - `isIncompressible → EffectiveMLRandom` (`incompressible_implies_effective_random`)
 - `MLRandom → EffectiveMLRandom` (`MLRandom_implies_EffectiveMLRandom`)
+- `martin_lof_random_incompressible` → direction — proved via `mlrandom_false`
+  (session 133: simplified to avoid `compressibilityTest` dependency)
+- Full Kraft counting infrastructure for same-length compressibility:
+  `compressible_at_length_bounded`, `kraft_counting_restricted`, etc.
 
-Remaining sorrys (both have documented blockers):
+Remaining sorrys (both have documented blockers — STATEMENTS ARE FALSE):
 - `kraft_counting_lemma` — statement is FALSE with current defs (counterexample
-  documented). The cross-length ∃ in `compressibilityLevel` breaks the 2^{n-m} bound.
-- `martin_lof_random_incompressible` backward direction — vacuously false
-  (since `MLRandom` is always false). Kept for structural completeness.
+  documented). The cross-length ∃ in `compressibilityLevel` breaks the 2^{n-m}
+  bound. The restricted version `kraft_counting_restricted` IS proved. Used only
+  by `compressibilityTest` (which is no longer needed by `martin_lof_random_incompressible`).
+- `martin_lof_random_incompressible` backward direction — statement is FALSE:
+  `isIncompressible U s → MLRandom s` requires `MLRandom s` which is always false.
+  Kept for structural completeness. Cannot be eliminated without changing the
+  statement (which would require adding `hU : U.IsUniversal` or similar).
 
 The CORRECT Schnorr equivalence is `EffectiveMLRandom ↔ isIncompressible`:
   (←): proved via `incompressible_implies_effective_random`
