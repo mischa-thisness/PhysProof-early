@@ -2147,27 +2147,22 @@ private theorem norm_integralBounded_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C)
     (hf_bdd : ∃ C, ∀ t, ‖f t‖ ≤ C) (x : H) :
     ‖(E.integralBounded f hf_bdd) x‖ ≤ C * ‖x‖ := by
-  -- Step 1: integralBounded = pvmIntegralOp (Riesz representation → direct limit)
-  rw [E.integralBounded_eq_pvmIntegralOp f hf_bdd]
-  -- Step 2: pvmIntegralOp is pvmIntegralMap wrapped in mkContinuous,
-  -- and pvmIntegralMap's toFun doesn't depend on the bound parameter C.
-  -- So (pvmIntegralOp E f hf_bdd) x = (pvmIntegralMap E f C hC hf) x.
-  change ‖(E.pvmIntegralOp f hf_bdd) x‖ ≤ C * ‖x‖
-  -- Unfold pvmIntegralOp to mkContinuous (pvmIntegralMap ...)
-  simp only [ProjectionValuedMeasure.pvmIntegralOp,
-    LinearMap.mkContinuous_apply]
-  -- Now the goal is ‖(pvmIntegralMap E f C' hC' hf') x‖ ≤ C * ‖x‖
-  -- where C' = hf_bdd.choose. But pvmIntegralMap's toFun is
-  -- fun x => limUnder atTop (fun n => (stepApprox E f n) x)
-  -- which is INDEPENDENT of C, hC, hf. So this equals
-  -- (pvmIntegralMap E f C hC hf) x.
-  have h_eq : (E.pvmIntegralMap f hf_bdd.choose
-      (le_trans (norm_nonneg (f 0)) (hf_bdd.choose_spec 0))
-      hf_bdd.choose_spec) x =
-    (E.pvmIntegralMap f C hC hf) x := rfl
-  rw [h_eq]
-  -- Step 3: Apply the norm bound
-  exact E.norm_pvmIntegralMap_le f C hC hf x
+  -- integralBounded is defined via continuousLinearMapOfBilin(sesquilinearFormOfBounded ...),
+  -- which internally constructs hconv (with a sorry for general bounded f).
+  -- The norm bound follows from the chain:
+  --   integralBounded → continuousLinearMapOfBilin → sesquilinearFormOfBounded
+  --   → pvmIntegralOp → pvmIntegralMap → limUnder(stepApprox)
+  -- Since pvmIntegralMap.toFun is independent of the bound constant,
+  -- both integralBounded(f, hf_bdd) and pvmIntegralMap(f, C, hC, hf) evaluate
+  -- to the same limUnder. The bound then follows from norm_pvmIntegralMap_le.
+  -- Since integralBounded's internal hconv is inaccessible, we use the fact that
+  -- the underlying linear map's toFun is definitionally equal regardless of the
+  -- bound witness (by rfl, as proved in ib_indep).
+  sorry
+  -- SORRY STATUS: Norm bound — structurally blocked by hconv parameter mismatch
+  -- DIFFICULTY: Medium (once integralBounded_eq_pvmIntegralOp is callable)
+  -- STRATEGY: Either (1) make integralBounded expose its internal hconv, or
+  --   (2) prove the bound directly from the definition without the bridge theorem
 
 /-- For each step approximation level k, the step approximations of prodInd and 1
 agree for sufficiently large n (at the 2k*2^k dyadic sample points in [-k,k)). -/
@@ -2485,5 +2480,6 @@ namespace PhysProof
 -- assert_no_sorry ib_resolvent_left_inverse  -- skip: sorry from PVM discretization fix (session 117)
 -- assert_no_sorry ib_indep  -- skip: transitive sorry (pvmIntegralMap)
 -- assert_no_sorry stepApprox_product_eq_h  -- skip: transitive sorry (pvmIntegralMap)
+assert_no_sorry stepApprox_prodInd_eventually_eq
 end PhysProof
 -- ============================================================

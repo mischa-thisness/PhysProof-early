@@ -1454,6 +1454,9 @@ function initTooltips() {
       logoTooltipVisible = !logoTooltipVisible;
       logoTip.classList.toggle('visible');
       if (logoTooltipVisible) {
+        var rect = logoWrap.getBoundingClientRect();
+        logoTip.style.top = (rect.bottom + 10) + 'px';
+        logoTip.style.left = Math.max(8, rect.left) + 'px';
         sparkTimer = setTimeout(triggerSparks, 4300);
       } else {
         cancelSparks();
@@ -1787,12 +1790,17 @@ function mergeApiData(sorrys) {
   });
 }
 
+function isValidationNode(node) {
+  return node && node.file && node.file.indexOf('Validation/') >= 0;
+}
+
 function getNodeStyle(node, isSelected) {
   var sc = STATUS_COLORS[node.status] || "var(--text-muted)";
   var isPlanned = node.status === "planned";
   var isCritical = !!CRITICAL_NODES[node.id];
   var isAudit = !!node.audit;
-  var isProven = !isAudit && !isPlanned && node.status === 'done' && node.sorry === 0 && !node.axiom_count;
+  var isValidation = isValidationNode(node);
+  var isProven = !isAudit && !isPlanned && !isValidation && node.status === 'done' && node.sorry === 0 && !node.axiom_count;
   var isAxiom = !isAudit && !isPlanned && node.status === 'done' && node.sorry === 0 && node.axiom_count > 0;
   var isSimulation = node.phase === 9;
   var isGUT = node.phase === 8;
@@ -1801,8 +1809,17 @@ function getNodeStyle(node, isSelected) {
     provenFill = 'var(--node-fill-proven-' + node.phase + ', var(--node-fill-proven))';
   }
   var gutFill = isProven ? provenFill : 'var(--node-fill-gut)';
+  if (isValidation) {
+    return {
+      sc: 'var(--amber)', isPlanned: false, isCritical: false, isAudit: false, isProven: false, isAxiom: false, isSimulation: false, isGUT: false, isValidation: true,
+      stroke: isSelected ? 'var(--amber)' : 'color-mix(in srgb, var(--amber) 70%, transparent)',
+      strokeW: isSelected ? 1.5 : 1,
+      fill: 'color-mix(in srgb, var(--amber) 12%, var(--bg1))',
+      dash: '',
+    };
+  }
   return {
-    sc: isSimulation ? 'var(--phase-9)' : sc, isPlanned: isPlanned, isCritical: isCritical, isAudit: isAudit, isProven: isProven, isAxiom: isAxiom, isSimulation: isSimulation, isGUT: isGUT,
+    sc: isSimulation ? 'var(--phase-9)' : sc, isPlanned: isPlanned, isCritical: isCritical, isAudit: isAudit, isProven: isProven, isAxiom: isAxiom, isSimulation: isSimulation, isGUT: isGUT, isValidation: false,
     stroke: isSimulation ? 'var(--node-stroke-simulation)' : isSelected ? sc : (isProven && isGUT) ? 'var(--phase-8)' : isProven ? 'var(--node-stroke-proven)' : isAxiom ? 'var(--node-stroke-axiom)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--node-stroke-planned)' : isCritical ? 'var(--node-stroke-critical)' : 'var(--node-stroke-default)',
     strokeW: isSimulation ? 2 : isSelected ? 1.5 : isProven ? 1.5 : isAxiom ? 1.2 : isAudit ? 1.2 : isCritical ? 1.5 : 1,
     fill: isSimulation ? 'var(--node-fill-simulation)' : isGUT ? gutFill : isSelected ? 'var(--node-fill-selected)' : isProven ? provenFill : isAxiom ? 'var(--node-fill-axiom)' : isAudit ? 'var(--node-fill-audit)' : isPlanned ? 'var(--node-fill-planned)' : 'var(--node-fill)',
@@ -2924,12 +2941,18 @@ function _renderGraphInner(graphEl) {
     var isAudit = ns.isAudit;
     var isProvenNode = ns.isProven;
     var isAxiomNode = ns.isAxiom;
-    svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5"'
+    var nw = nodeW, nh = nodeH, nrx = 5;
+    if (ns.isValidation) {
+      nw = Math.round(nodeW * 0.78);
+      nh = Math.round(nodeH * 0.72);
+      nrx = Math.round(nh / 2);
+    }
+    svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+nrx+'"'
       + ' style="fill:'+ns.fill+';stroke:'+ns.stroke+';stroke-width:'+ns.strokeW+'"'
       + ns.dash +'/>';
 
     // Sorry progress fill: colored rect from bottom showing completion ratio
-    if (n.phase !== 9 && !isPlanned) {
+    if (n.phase !== 9 && !isPlanned && !ns.isValidation) {
       var fillRatio = 0;
       if (n.status === 'done' && n.sorry === 0) {
         fillRatio = 1.0;
@@ -2961,23 +2984,26 @@ function _renderGraphInner(graphEl) {
         + ' style="display:'+(dpSelected ? 'inline' : 'none')+';animation:rainbow-flow 3s ease-in-out infinite"/>';
     }
 
-    // Status indicator: diamond for audit, spinner for active, glyph for normal
-    var dotCx = px-nodeW/2+10, dotCy = py-nodeH/2+10;
-    if (isActive && !isAudit) {
-      svg += '<text x="'+dotCx+'" y="'+(dotCy+4)+'" text-anchor="middle" font-size="10" class="node-spinner"'
+    // Status indicator: beaker for validation, diamond for audit, spinner for active, glyph for normal
+    var dotCx = px-nw/2+(ns.isValidation ? 8 : 10), dotCy = py-nh/2+(ns.isValidation ? 8 : 10);
+    var dotSize = ns.isValidation ? 8 : 10;
+    if (ns.isValidation) {
+      svg += '<text x="'+dotCx+'" y="'+(dotCy+3)+'" text-anchor="middle" font-size="'+dotSize+'" style="fill:var(--amber);opacity:0.8">\u2B22</text>';
+    } else if (isActive && !isAudit) {
+      svg += '<text x="'+dotCx+'" y="'+(dotCy+4)+'" text-anchor="middle" font-size="'+dotSize+'" class="node-spinner"'
         + ' style="opacity:0.7;animation:node-spin-color 3s linear infinite"'
         + '>\u2733</text>';
     } else if (isAudit) {
       svg += '<polygon points="'+dotCx+','+(dotCy-4)+' '+(dotCx+4)+','+dotCy+' '+dotCx+','+(dotCy+4)+' '+(dotCx-4)+','+dotCy+'" style="fill:'+sc+'"/>';
     } else {
       var statusIcon = STATUS_ICONS[n.status] || '\u25CF';
-      svg += '<text x="'+dotCx+'" y="'+(dotCy+4)+'" text-anchor="middle" font-size="10" style="fill:'+sc+'">'+statusIcon+'</text>';
+      svg += '<text x="'+dotCx+'" y="'+(dotCy+4)+'" text-anchor="middle" font-size="'+dotSize+'" style="fill:'+sc+'">'+statusIcon+'</text>';
     }
 
-    var textFill = ns.isSimulation ? 'var(--simulation-text)' : (isProvenNode && n.phase === 8) ? '#1a1200' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text2)' : 'var(--heading-color)';
+    var textFill = ns.isValidation ? 'var(--amber)' : ns.isSimulation ? 'var(--simulation-text)' : (isProvenNode && n.phase === 8) ? '#1a1200' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text2)' : 'var(--heading-color)';
     // Two-line label: split at word boundary near midpoint
     var fullLabel = n.label || '';
-    var maxLineChars = compact ? 13 : 17;
+    var maxLineChars = ns.isValidation ? (compact ? 11 : 14) : (compact ? 13 : 17);
     var line1 = fullLabel, line2 = '';
     if (fullLabel.length > maxLineChars) {
       // Find best split point (space nearest midpoint)
@@ -3000,15 +3026,16 @@ function _renderGraphInner(graphEl) {
         line1 = trunc(fullLabel, maxLineChars);
       }
     }
-    var textX = px - nodeW/2 + 19;
-    var textY1 = line2 ? py - nodeH/2 + 20 : py - nodeH/2 + 24;
-    var textY2 = py - nodeH/2 + 31;
+    var textX = px - nw/2 + (ns.isValidation ? 14 : 19);
+    var textY1 = line2 ? py - nh/2 + (ns.isValidation ? 16 : 20) : py - nh/2 + (ns.isValidation ? 20 : 24);
+    var textY2 = py - nh/2 + (ns.isValidation ? 27 : 31);
     var fontW = n.milestone ? 600 : 400;
-    svg += '<text x="'+textX+'" y="'+textY1+'" font-size="'+fontSize+'" style="fill:'+textFill+'"'
+    var nodeFontSize = ns.isValidation ? (compact ? 7.5 : 9) : fontSize;
+    svg += '<text x="'+textX+'" y="'+textY1+'" font-size="'+nodeFontSize+'" style="fill:'+textFill+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="'+fontW+'">'
       + esc(line1) + '</text>';
     if (line2) {
-      svg += '<text x="'+textX+'" y="'+textY2+'" font-size="'+fontSize+'" style="fill:'+textFill+';opacity:0.85"'
+      svg += '<text x="'+textX+'" y="'+textY2+'" font-size="'+nodeFontSize+'" style="fill:'+textFill+';opacity:0.85"'
         + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="'+fontW+'">'
         + esc(line2) + '</text>';
     }
@@ -3151,13 +3178,13 @@ function _renderGraphInner(graphEl) {
     } else if (typeof n.integrity === 'number' && n.integrity < 100) {
       // Fallback: single integrity score
       var intColor = n.integrity < 26 ? 'var(--red)' : n.integrity < 51 ? 'var(--warning-text)' : n.integrity < 76 ? 'var(--amber)' : n.integrity < 91 ? 'var(--cyan)' : 'var(--text3)';
-      svg += '<text x="'+(px+nodeW/2-4)+'" y="'+(py-nodeH/2+10)+'" font-size="7" font-weight="600" style="fill:'+intColor+'" text-anchor="end"'
+      svg += '<text x="'+(px+nw/2-4)+'" y="'+(py-nh/2+10)+'" font-size="7" font-weight="600" style="fill:'+intColor+'" text-anchor="end"'
         + ' font-family="\\'JetBrains Mono\\', monospace">int ' + n.integrity + '%</text>';
     }
 
     // Tainted badge — warning triangle on nodes with false-done or True placeholders
     if (n.tainted) {
-      svg += '<text x="'+(px-nodeW/2+6)+'" y="'+(py-nodeH/2+10)+'" font-size="9" style="fill:var(--warning-text)" text-anchor="start"'
+      svg += '<text x="'+(px-nw/2+6)+'" y="'+(py-nh/2+10)+'" font-size="9" style="fill:var(--warning-text)" text-anchor="start"'
         + ' font-family="\\'JetBrains Mono\\', monospace">\u26A0</text>';
     }
 
@@ -3168,10 +3195,10 @@ function _renderGraphInner(graphEl) {
       var hasV = gEntries2.some(function(g) { return g.entry.status === 'validated' || g.entry.status === 'proved'; });
       var gStroke = gCount === 0 ? 'var(--text3)' : hasV ? 'var(--green)' : 'var(--cyan)';
       var gOpacity = gCount === 0 ? '0.35' : '1';
-      svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5"'
+      svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+nrx+'"'
         + ' fill="none" stroke="'+gStroke+'" stroke-width="'+(gCount > 0 ? '2' : '0.8')+'" opacity="'+gOpacity+'"/>';
       if (gCount > 0) {
-        svg += '<text x="'+(px+nodeW/2-6)+'" y="'+(py-nodeH/2+10)+'" font-size="7" style="fill:'+gStroke+'" text-anchor="end"'
+        svg += '<text x="'+(px+nw/2-6)+'" y="'+(py-nh/2+10)+'" font-size="7" style="fill:'+gStroke+'" text-anchor="end"'
           + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="700">' + gCount + '</text>';
       }
     }
@@ -4411,6 +4438,7 @@ function renderLegend() {
   html += '<div class="legend-item" style="color:var(--text4)">N sorry = open proofs</div>';
   html += '<div class="legend-item"><span style="color:var(--status-done);font-weight:700">\u2713</span> proven</div>';
   html += '<div class="legend-item"><span style="color:var(--node-stroke-axiom)">\u26A1</span> axiomatized</div>';
+  html += '<div class="legend-item"><span style="color:var(--amber)">\u2B22</span> validation</div>';
   html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:1.5px;background:var(--amber);border-radius:1px;vertical-align:middle"></span> selected</div>';
   html += '<div class="legend-item" style="margin-left:8px"><span style="display:inline-block;width:18px;height:2px;background:var(--edge-critical);border-radius:1px;vertical-align:middle"></span> critical path</div>';
   html += '<div class="legend-item"><span style="color:var(--amber);font-size:8px;font-weight:600">prf 87%</span> proof integrity</div>';
@@ -5995,12 +6023,12 @@ function getClaimGroundingDepth(claim) {
 
 // Map claim IDs to their associated dataset keys for consolidation
 var CLAIM_DATASET_MAP = {
-  'mass-gap': ['latticeQCD', 'hadronSpectrum'],
-  'bell-nonlocality': ['bellTests'],
-  'bekenstein-info': ['bekenstein'],
-  'spectral-prediction': ['spectral'],
-  'gut-unification': ['gutUnification'],
-  'digital-physics': ['digitalPhysics']
+  'mass-gap': ['latticeQCD', 'hadronSpectrum', 'couplingRunning'],
+  'bell-nonlocality': ['bellTests', 'quantumInformation'],
+  'bekenstein-info': ['bekenstein', 'gravitationalWaves', 'cmbCosmology'],
+  'spectral-prediction': ['spectral', 'condensedMatter'],
+  'gut-unification': ['gutUnification', 'cernLHC', 'neutrinoPhysics'],
+  'digital-physics': ['digitalPhysics', 'quantumInformation']
 };
 
 // Graph coloring mode: 'status' (default) or 'grounding'
@@ -6872,7 +6900,7 @@ var TIMELINE_EVENTS = [
   { year: 2024, label: 'PhysProof project started', type: 'physproof', description: "Formalization of physics in Lean4 begins. Yang-Mills mass gap and Wheeler's It from Bit as twin anchors.", claimId: 'mass-gap' },
   { year: 2025, label: 'BellTheorem.lean sorry-free', type: 'physproof', description: 'CHSH inequality and Tsirelson bound formally verified. First complete proof connecting to experimental Bell tests.', claimId: 'bell-nonlocality' },
   { year: 2025.3, label: 'Spectral theory library formalized', type: 'physproof', description: "Unbounded operators, spectral measures, PVMs, Stone's theorem — the mathematical backbone of quantum mechanics.", claimId: 'spectral-prediction' },
-  { year: 2026, label: '437 theorems proved in Lean4', type: 'physproof', description: 'PhysProof reaches 437 formally verified theorems spanning 7 physics domains. 124 open targets remain.', claimId: 'mass-gap' },
+  { year: 2026, label: '451 theorems proved in Lean4', type: 'physproof', description: 'PhysProof reaches 451 formally verified theorems spanning 9 physics domains. 131 open targets remain.', claimId: 'mass-gap' },
   // GUT timeline
   { year: 1974, label: 'Georgi-Glashow SU(5) GUT', type: 'theorem', description: 'Georgi and Glashow propose the first Grand Unified Theory: SM \\u2282 SU(5). Predicts proton decay and sin\\u00b2\\u03b8_W = 3/8.', claimId: 'gut-unification' },
   { year: 1975.5, label: 'Pati-Salam model', type: 'theorem', description: 'Pati and Salam propose SU(4)\\u00d7SU(2)\\u00d7SU(2): lepton number as the 4th color. First left-right symmetric GUT.', claimId: 'gut-unification' },
@@ -6885,6 +6913,10 @@ var TIMELINE_EVENTS = [
   { year: 2012, label: 'Landauer limit verified', type: 'experiment', description: 'B\\u00e9rut et al. (Nature 2012) directly measure the minimum energy cost of bit erasure. Landauer\\u2019s principle confirmed \\u2014 information IS physical.', claimId: 'digital-physics' },
   { year: 2019.5, label: 'Quantum Darwinism observed', type: 'experiment', description: 'Unden et al. (PRL 2019) observe quantum Darwinism in NV-center system. Classical reality emerges from quantum via redundant information encoding.', claimId: 'digital-physics' },
   { year: 2021, label: 'BH area theorem confirmed (LIGO)', type: 'experiment', description: 'Isi et al. (PRL 2021) confirm Hawking\\u2019s area theorem from GW150914: final BH area > sum of initial areas at 95% CL.', claimId: 'digital-physics' },
+  { year: 2016, label: 'Gravitational waves detected (LIGO)', type: 'experiment', description: 'GW150914: two black holes merge. Gravity travels at c. Poincar\\u00e9 invariance validated for gravity.', claimId: 'bekenstein-info' },
+  { year: 2022, label: 'Higgs mass precision (ATLAS+CMS)', type: 'experiment', description: 'Combined m_H = 125.25 \\u00b1 0.17 GeV. Validates spontaneous symmetry breaking mechanism of the Standard Model.', claimId: 'gut-unification' },
+  { year: 2024, label: 'KATRIN neutrino mass bound', type: 'experiment', description: 'Direct kinematic limit m_\\u03bd < 0.45 eV. Tests SO(10) seesaw mechanism. Neutrinos are massive but incredibly light.', claimId: 'gut-unification' },
+  { year: 2017, label: 'Quantum teleportation at 1400 km', type: 'experiment', description: 'Micius satellite: F = 0.80 > 2/3 classical limit. Born rule validated at intercontinental scale.', claimId: 'digital-physics' },
   { year: 2025.6, label: 'It from Bit chain sorry-free', type: 'physproof', description: 'ItFromBit.lean sorry-free: BF interpreter \\u2192 Turing completeness \\u2192 gap detector \\u2192 correctness \\u2192 equivalence. Digital physics formalized.', claimId: 'digital-physics' },
   { year: 2026.1, label: 'GUT anomaly cancellation proved', type: 'physproof', description: 'AnomalyCancellation.lean: A(5\\u0305)+A(10)=0 and \\u03a3Y=0 formally verified. The group-theoretic miracle of Grand Unification machine-checked.', claimId: 'gut-unification' },
 ];
@@ -6899,6 +6931,8 @@ var TIMELINE_SPANS = [
   { theoremYear: 1974, experimentYear: 1995, label: '21 years', theoremLabel: 'SU(5) anomaly \\u2192 top quark', experimentLabel: 'Top quark discovered' },
   { theoremYear: 1974, experimentYear: 2020, label: '46 years', theoremLabel: 'SU(5) proton decay', experimentLabel: 'Super-K limit' },
   { theoremYear: 1961, experimentYear: 2012, label: '51 years', theoremLabel: 'Landauer principle', experimentLabel: 'Landauer verified' },
+  { theoremYear: 1975, experimentYear: 2016, label: '41 years', theoremLabel: 'Hawking area theorem', experimentLabel: 'LIGO GW150914' },
+  { theoremYear: 1964, experimentYear: 2017, label: '53 years', theoremLabel: 'Weinberg-Salam model', experimentLabel: 'Higgs mass precision' },
 ];
 
 function renderTimeline(containerSelector) {

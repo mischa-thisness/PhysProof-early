@@ -20,6 +20,16 @@ import PhysProof.Validation.SpectralTest
 import PhysProof.Validation.QCDTest
 import PhysProof.Validation.GUTTest
 import PhysProof.Validation.DigitalTest
+import PhysProof.Validation.HiggsTest
+import PhysProof.Validation.WBosonTest
+import PhysProof.Validation.GlueballTest
+import PhysProof.Validation.AsymptoticFreedomTest
+import PhysProof.Validation.CMBTest
+import PhysProof.Validation.GravitationalWaveTest
+import PhysProof.Validation.NeutrinoTest
+import PhysProof.Validation.LandauerTest
+import PhysProof.Validation.TeleportationTest
+import PhysProof.Validation.CasimirQHETest
 
 -- Algebra: Lie Groups & Representation Theory
 import PhysProof.Algebra.LieGroup.MatrixLieGroup

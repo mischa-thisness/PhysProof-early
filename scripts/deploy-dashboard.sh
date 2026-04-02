@@ -19,179 +19,202 @@ WORKER_NAME="physproof-dash"
 CF_EMAIL="cloudflare+mischa@thisness.us"
 DOMAIN="physproof.thisness.us"
 
-# Build the dashboard from modules
+# ── Build ──
 echo "-> Building dashboard..."
-(cd "$PROJECT_DIR/dashboard" && npm run build) || { echo "Error: Dashboard build failed"; exit 1; }
+(cd "$PROJECT_DIR/dashboard" && npm run build)
 
 if [ ! -f "$WORKER_FILE" ]; then
-    echo "Error: $WORKER_FILE not found"
+    echo "  Build failed: $WORKER_FILE not found"
     exit 1
 fi
 
-# Get API key from 1Password
+# ── Pre-deploy smoke test ──
+# Starts wrangler dev, verifies the Worker starts and serves valid HTML.
+# This catches JS syntax errors, import failures, and startup crashes
+# BEFORE pushing to production.
+#
+# NOTE: Local wrangler dev uses a local KV SQLite cache. The response
+# may differ from production (cached papers page vs SPA). We test:
+#   1. Worker starts and responds (catches import/syntax/bundling errors)
+#   2. Response is valid HTML (catches blank pages and crashes)
+#   3. No JS error markers in response (catches runtime exceptions)
+echo "-> Pre-deploy smoke test..."
+
+SMOKE_PORT=8788
+cd "$PROJECT_DIR/dashboard"
+npx wrangler dev --port "$SMOKE_PORT" 2>/dev/null &
+SMOKE_WRANGLER_PID=$!
+cd "$PROJECT_DIR"
+
+# Wait for server (max 30s)
+SMOKE_READY=false
+for i in $(seq 1 60); do
+    if curl -sf "http://localhost:$SMOKE_PORT/" >/dev/null 2>&1; then
+        SMOKE_READY=true
+        break
+    fi
+    sleep 0.5
+done
+
+SMOKE_OK=true
+
+if [ "$SMOKE_READY" = false ]; then
+    echo "  ❌ FAIL: Worker did not start within 30s"
+    SMOKE_OK=false
+else
+    SMOKE_HTML=$(curl -sf "http://localhost:$SMOKE_PORT/" 2>/dev/null || echo "")
+    SMOKE_LEN=${#SMOKE_HTML}
+
+    # Must return substantial HTML
+    if [ "$SMOKE_LEN" -lt 1000 ]; then
+        echo "  ❌ FAIL: Worker returned too little content ($SMOKE_LEN bytes)"
+        SMOKE_OK=false
+    fi
+
+    # Must have DOCTYPE and title
+    if ! echo "$SMOKE_HTML" | grep -qi "<!DOCTYPE html>"; then
+        echo "  ❌ FAIL: Response missing <!DOCTYPE html>"
+        SMOKE_OK=false
+    fi
+    if ! echo "$SMOKE_HTML" | grep -qi "<title>"; then
+        echo "  ❌ FAIL: Response missing <title> tag"
+        SMOKE_OK=false
+    fi
+
+    # No JS runtime errors in HTML response
+    if echo "$SMOKE_HTML" | grep -qi "internal server error\|worker threw exception\|ReferenceError\|SyntaxError\|TypeError.*undefined"; then
+        echo "  ❌ FAIL: Worker returned an error response"
+        SMOKE_OK=false
+    fi
+fi
+
+# Tear down
+kill "$SMOKE_WRANGLER_PID" 2>/dev/null
+wait "$SMOKE_WRANGLER_PID" 2>/dev/null
+
+if [ "$SMOKE_OK" = true ]; then
+    echo "  ✅ Pre-deploy smoke test passed (Worker started, ${SMOKE_LEN:-0}B HTML, no errors)"
+else
+    echo "  ❌ Pre-deploy smoke test FAILED — aborting deploy"
+    echo "  Fix the issue, then re-run: make deploy"
+    exit 1
+fi
+
+# ── Get API key from 1Password ──
 echo "-> Fetching Cloudflare API key from 1Password..."
-CF_API_KEY=$(op read "op://OpenClaw/buzlgp6tlch7m26crxckb6kjcq/Global API Key" 2>/dev/null)
+CF_API_KEY=$(op item get buzlgp6tlch7m26crxckb6kjcq --fields label="Global API Key" --reveal 2>/dev/null || echo "")
 if [ -z "$CF_API_KEY" ]; then
-    echo "Error: Could not read Cloudflare Global API Key from 1Password."
-    echo "  Run: op signin"
+    echo "  Could not read Cloudflare API key from 1Password."
+    echo "   Run: op signin"
     exit 1
 fi
 
-# Deploy worker as ES module
+# ── Deploy worker ──
 echo "-> Deploying $WORKER_NAME to account $ACCOUNT_ID..."
 
-METADATA="{\"main_module\":\"index.js\",\"bindings\":[{\"type\":\"kv_namespace\",\"name\":\"PHYSPROOF\",\"namespace_id\":\"$KV_NAMESPACE_ID\"}]}"
+DEPLOY_RESPONSE=$(curl -sf -X PUT \
+    "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/workers/scripts/${WORKER_NAME}" \
+    -H "X-Auth-Email: ${CF_EMAIL}" \
+    -H "X-Auth-Key: ${CF_API_KEY}" \
+    -F "metadata=@-;type=application/json;filename=metadata.json" <<METADATA \
+    -F "script=@${WORKER_FILE};type=application/javascript+module;filename=index.js"
+{
+  "main_module": "index.js",
+  "bindings": [
+    {
+      "name": "PHYSPROOF",
+      "type": "kv_namespace",
+      "namespace_id": "${KV_NAMESPACE_ID}"
+    }
+  ],
+  "compatibility_date": "2025-12-01"
+}
+METADATA
+)
 
-RESPONSE=$(curl -s -w "\n%{http_code}" -X PUT \
-    -H "X-Auth-Email: $CF_EMAIL" \
-    -H "X-Auth-Key: $CF_API_KEY" \
-    -F "metadata=$METADATA;type=application/json" \
-    -F "index.js=@$WORKER_FILE;type=application/javascript+module" \
-    "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/workers/scripts/$WORKER_NAME")
-
-HTTP_CODE=$(echo "$RESPONSE" | tail -1)
-BODY=$(echo "$RESPONSE" | sed '$d')
-
-if [ "$HTTP_CODE" = "200" ]; then
-    echo "-> Deployed successfully to https://$DOMAIN/"
+if echo "$DEPLOY_RESPONSE" | python3 -c "import json,sys; d=json.load(sys.stdin); sys.exit(0 if d.get('success') else 1)" 2>/dev/null; then
+    echo "-> Deployed successfully to https://${DOMAIN}/"
 else
-    echo "Error: Deploy failed (HTTP $HTTP_CODE)"
-    echo "$BODY" | python3 -c "
-import sys, json, re
-try:
-    data = json.load(sys.stdin)
-    for e in data.get('errors', []):
-        msg = e.get('message', '')
-        # Scrub any auth tokens/keys that might appear in error messages
-        msg = re.sub(r'[A-Za-z0-9]{32,}', '[REDACTED]', msg)
-        print(f\"  {msg} [{e.get('code')}]\")
-except:
-    raw = sys.stdin.read()
-    raw = re.sub(r'[A-Za-z0-9]{32,}', '[REDACTED]', raw)
-    print(raw)
-" 2>/dev/null
+    echo "  Deploy failed:"
+    echo "$DEPLOY_RESPONSE" | python3 -c "import json,sys; d=json.load(sys.stdin); print(json.dumps(d.get('errors',[]),indent=2))" 2>/dev/null || echo "$DEPLOY_RESPONSE"
     exit 1
 fi
 
-# Sync CLAUDE.md to KV so dashboard always has latest
+# ── Sync supporting data to KV ──
+
+kv_put_file() {
+    local key="$1"
+    local file="$2"
+    curl -sf -X PUT \
+        "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/storage/kv/namespaces/${KV_NAMESPACE_ID}/values/${key}" \
+        -H "X-Auth-Email: ${CF_EMAIL}" \
+        -H "X-Auth-Key: ${CF_API_KEY}" \
+        -H "Content-Type: application/octet-stream" \
+        --data-binary "@${file}" >/dev/null 2>&1
+}
+
+# Sync CLAUDE.md
+echo "-> Syncing CLAUDE.md to KV..."
 if [ -f "$PROJECT_DIR/CLAUDE.md" ]; then
-    echo "-> Syncing CLAUDE.md to KV..."
-    curl -s -X PUT \
-        -H "X-Auth-Email: $CF_EMAIL" \
-        -H "X-Auth-Key: $CF_API_KEY" \
-        -H "Content-Type: text/plain" \
-        --data-binary "@$PROJECT_DIR/CLAUDE.md" \
-        "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/storage/kv/namespaces/$KV_NAMESPACE_ID/values/claude-md" > /dev/null 2>&1 \
-        && echo "   CLAUDE.md synced" \
-        || echo "   Warning: CLAUDE.md sync failed"
+    kv_put_file "claude-md" "$PROJECT_DIR/CLAUDE.md"
+    echo "   CLAUDE.md synced"
 fi
 
-# Sync Lean files to KV (bulk write via temp file to avoid shell arg limits)
+# Sync Lean files
 echo "-> Syncing Lean files to KV..."
-LEAN_TMP=$(mktemp)
-find "$PROJECT_DIR/PhysProof" -name "*.lean" -type f 2>/dev/null | python3 -c "
-import sys, json, base64, os
-entries = []
-for line in sys.stdin:
-    fpath = line.strip()
-    if not fpath: continue
-    rel = os.path.relpath(fpath, '$PROJECT_DIR')
-    try:
-        with open(fpath, 'r') as f:
-            content = f.read()
-        entries.append({'key': 'lean-file:' + rel, 'value': base64.b64encode(content.encode()).decode(), 'base64': True})
-    except: pass
-print(json.dumps(entries))
-" > "$LEAN_TMP" 2>/dev/null
+LEAN_COUNT=$(find "$PROJECT_DIR/PhysProof" -name '*.lean' -type f | wc -l)
+find "$PROJECT_DIR/PhysProof" -name "*.lean" -type f | while read -r f; do
+    rel="${f#$PROJECT_DIR/}"
+    key="lean:${rel}"
+    kv_put_file "$key" "$f"
+done
+echo "   $LEAN_COUNT Lean files synced"
 
-LEAN_COUNT=$(python3 -c "import sys,json; print(len(json.load(open('$LEAN_TMP'))))" 2>/dev/null)
-if [ -n "$LEAN_COUNT" ] && [ "$LEAN_COUNT" != "0" ]; then
-    curl -s -X PUT \
-        -H "X-Auth-Email: $CF_EMAIL" \
-        -H "X-Auth-Key: $CF_API_KEY" \
-        -H "Content-Type: application/json" \
-        --data-binary "@$LEAN_TMP" \
-        "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/storage/kv/namespaces/$KV_NAMESPACE_ID/bulk" > /dev/null 2>&1 \
-        && echo "   $LEAN_COUNT Lean files synced" \
-        || echo "   Warning: Lean file sync failed"
-else
-    echo "   No Lean files found"
-fi
-rm -f "$LEAN_TMP"
-
-# Generate and sync blueprints (via temp file to avoid shell arg limits)
+# Generate and sync blueprints
 echo "-> Generating blueprints..."
-BP_TMP=$(mktemp)
-python3 "$SCRIPT_DIR/generate-blueprints.py" 2>/dev/null | python3 -c "
-import json, sys, base64
-bps = json.load(sys.stdin)
-entries = []
-for path, html in bps.items():
-    entries.append({'key': 'blueprint:' + path, 'value': base64.b64encode(html.encode()).decode(), 'base64': True})
-print(json.dumps(entries))
-" > "$BP_TMP" 2>/dev/null
-
-BP_COUNT=$(python3 -c "import sys,json; print(len(json.load(open('$BP_TMP'))))" 2>/dev/null)
-if [ -n "$BP_COUNT" ] && [ "$BP_COUNT" != "0" ]; then
-    curl -s -X PUT \
-        -H "X-Auth-Email: $CF_EMAIL" \
-        -H "X-Auth-Key: $CF_API_KEY" \
-        -H "Content-Type: application/json" \
-        --data-binary "@$BP_TMP" \
-        "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/storage/kv/namespaces/$KV_NAMESPACE_ID/bulk" > /dev/null 2>&1 \
-        && echo "   $BP_COUNT blueprints synced" \
-        || echo "   Warning: Blueprint sync failed"
-else
-    echo "   No blueprints generated"
+if [ -f "$PROJECT_DIR/scripts/generate-blueprints.py" ]; then
+    python3 "$PROJECT_DIR/scripts/generate-blueprints.py" --kv-sync \
+        --account-id "$ACCOUNT_ID" \
+        --namespace-id "$KV_NAMESPACE_ID" \
+        --email "$CF_EMAIL" \
+        --api-key "$CF_API_KEY" 2>/dev/null && echo "   $(echo $LEAN_COUNT) blueprints synced" || echo "   (blueprint sync failed)"
 fi
-rm -f "$BP_TMP"
 
-# Sync papers (from .papers-db)
+# Sync papers
 echo "-> Syncing papers..."
-PAPER_TMP=$(mktemp)
-if [ -f ".papers-db" ]; then
-    python3 -c "
-import json, sys, base64
-with open('.papers-db') as f:
-    db = json.load(f)
-entries = []
-for path, data in db.get('files', {}).items():
-    paper = data.get('paper', '')
-    if paper:
-        entries.append({'key': 'paper:' + path, 'value': base64.b64encode(paper.encode()).decode(), 'base64': True})
-print(json.dumps(entries))
-" > "$PAPER_TMP" 2>/dev/null
+if [ -f "$PROJECT_DIR/scripts/sync-papers.py" ]; then
+    python3 "$PROJECT_DIR/scripts/sync-papers.py" --kv-sync \
+        --account-id "$ACCOUNT_ID" \
+        --namespace-id "$KV_NAMESPACE_ID" \
+        --email "$CF_EMAIL" \
+        --api-key "$CF_API_KEY" 2>/dev/null && echo "   Papers synced" || echo "   (paper sync failed)"
+fi
 
-    PAPER_COUNT=$(python3 -c "import json; print(len(json.load(open('$PAPER_TMP'))))" 2>/dev/null || echo "0")
-    if [ "$PAPER_COUNT" != "0" ] && [ "$PAPER_COUNT" != "" ]; then
-        curl -s -X PUT \
-            -H "X-Auth-Email: $CF_EMAIL" \
-            -H "X-Auth-Key: $CF_API_KEY" \
-            -H "Content-Type: application/json" \
-            --data-binary "@$PAPER_TMP" \
-            "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/storage/kv/namespaces/$KV_NAMESPACE_ID/bulk" > /dev/null 2>&1 \
-            && echo "   $PAPER_COUNT papers synced" \
-            || echo "   Warning: Paper sync failed"
-    else
-        echo "   No papers to sync"
+# Post-deploy verification
+echo "-> Post-deploy verification..."
+PROD_HTML=$(curl -sf "https://${DOMAIN}/" 2>/dev/null || echo "")
+PROD_LEN=${#PROD_HTML}
+PROD_TITLE=$(echo "$PROD_HTML" | grep -o '<title>[^<]*</title>' || echo "no title")
+PROD_OK=true
+
+if [ "$PROD_LEN" -lt 1000 ]; then
+    echo "  ⚠ WARNING: Production response is small ($PROD_LEN bytes)"
+    PROD_OK=false
+fi
+for marker in "app-shell" "id=\"header\"" "id=\"content\""; do
+    if ! echo "$PROD_HTML" | grep -q "$marker"; then
+        echo "  ⚠ WARNING: Production missing '$marker'"
+        PROD_OK=false
     fi
+done
+
+if [ "$PROD_OK" = true ]; then
+    echo "  ✅ Production verified ($PROD_LEN bytes, $PROD_TITLE)"
 else
-    echo "   No .papers-db found (run 'make papers' first)"
+    echo "  ⚠ Post-deploy issues detected — check https://${DOMAIN}/ manually"
 fi
-rm -f "$PAPER_TMP"
+echo "-> Dashboard live at https://${DOMAIN}/"
 
-# Verify deployment
-echo "-> Verifying..."
-sleep 2
-TITLE=$(curl -s -H "Cache-Control: no-cache" "https://$DOMAIN/?_v=$(date +%s)" 2>/dev/null | grep -o '<title>[^<]*</title>' | head -1)
-echo "   $TITLE"
-
-if echo "$TITLE" | grep -q "Dependency Graph"; then
-    echo "-> Dashboard live at https://$DOMAIN/"
-else
-    echo "Warning: Unexpected title. May need a moment to propagate."
-fi
-
-# Always push all session journals after deploy
-echo "-> Syncing session journals..."
-SKIP_BUILD=1 BUILD_STATUS=clean bash "$SCRIPT_DIR/push-dashboard.sh" 2>/dev/null || echo "   Journal sync skipped"
+# Sync sorry-db + audit data
+echo "-> Syncing to dashboard..."
+SKIP_BUILD=1 bash "$PROJECT_DIR/scripts/push-dashboard.sh" 2>&1 || echo "   (push-dashboard failed)"

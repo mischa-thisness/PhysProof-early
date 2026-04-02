@@ -2786,5 +2786,6 @@ assert_no_sorry ProjectionValuedMeasure.coveringFamily_partial_sum
 assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_same_level
 -- assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_eq  -- skip: depends on stepApprox_refine_one_step
 assert_no_sorry ProjectionValuedMeasure.stepApprox_refine_one_step
+assert_no_sorry ProjectionValuedMeasure.norm_pvmIntegralMap_le
 end PhysProof
 -- ============================================================

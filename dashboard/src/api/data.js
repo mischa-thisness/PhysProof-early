@@ -12,13 +12,16 @@ var TTLS = {
   pdg: 30 * 86400,      // 30 days
   codata: 90 * 86400,   // 90 days
   hepdata: 7 * 86400,   // 7 days
+  cern: 90 * 86400,     // 90 days (curated from publications)
+  ligo: 90 * 86400,     // 90 days (curated from publications)
+  neutrino: 90 * 86400, // 90 days (curated from publications)
 };
 
 // Cache version for cache-busting (D-04)
 var DATA_VERSION = 'v1';
 
 // Valid dataset names
-var VALID_DATASETS = ['pdg', 'codata', 'hepdata'];
+var VALID_DATASETS = ['pdg', 'codata', 'hepdata', 'cern', 'ligo', 'neutrino'];
 
 // PDG API endpoint IDs for particle data
 var PDG_IDS = {
@@ -168,7 +171,8 @@ async function resolveData(env, dataset, forceRefresh) {
     };
   } catch (err) {
     // Tier 3: Bundled fallback (D-06)
-    var fallbackKey = dataset === 'codata' ? 'pdg' : dataset === 'hepdata' ? 'bellTests' : dataset;
+    var fallbackMap = { codata: 'pdg', hepdata: 'bellTests', cern: 'cernLHC', ligo: 'gravitationalWaves', neutrino: 'neutrinoPhysics' };
+    var fallbackKey = fallbackMap[dataset] || dataset;
     var bundled = BUNDLED_DATA[fallbackKey];
     if (bundled) {
       return {
@@ -223,6 +227,9 @@ var FETCHERS = {
   pdg: fetchPDG,
   codata: fetchCODATA,
   hepdata: fetchHEPData,
+  cern: fetchBundled.bind(null, 'cernLHC'),
+  ligo: fetchBundled.bind(null, 'gravitationalWaves'),
+  neutrino: fetchBundled.bind(null, 'neutrinoPhysics'),
 };
 
 // Fetch particle data from PDG REST API (D-01)
@@ -406,6 +413,13 @@ async function fetchHEPData() {
 // ============================================================
 // Helpers
 // ============================================================
+
+// Fetch from bundled data (for curated datasets without live APIs)
+async function fetchBundled(bundledKey) {
+  var data = BUNDLED_DATA[bundledKey];
+  if (!data) throw new Error('No bundled data for key: ' + bundledKey);
+  return data;
+}
 
 function findBundledEntry(dataset, name) {
   if (!dataset || !dataset.entries) return null;

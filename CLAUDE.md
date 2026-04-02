@@ -141,6 +141,8 @@ Integrity gates in Phase A catch regressions BEFORE commit:
 - `!! VACUOUS REGRESSION` — new True-typed declarations
 - `!! SIGNATURE DRIFT DETECTED` — type signatures weakened
 - `!! NEW CONTAGION` — sorry'd definitions poisoning milestone theorems
+- `!! FALSE-DONE` — tautological proofs marked 'done' in sorry-db
+- `!! TRUE PLACEHOLDER FIELDS` — structure fields weakened to `True`
 
 ### Autonomous Close-Out Protocol
 
@@ -1223,6 +1225,19 @@ Run `make integrity` for the full automated suite. Run `make vacuous` for vacuou
 - `hasClassicalLimit` is too weak — doesn't connect to actual YM equations
 - W6 covariance and W3 spectral condition are `True` placeholders
 
+**True placeholder fields (session 131, tracked by `structure-field-audit.py`):**
+- 4 CRITICAL: `LieGroupRep.smooth`, `LieAlgValued1Form.smooth`, `HorizontalPath.is_horizontal`, `LieAlgValued2Form.smooth` — all smoothness/geometric conditions reduced to `True`
+- 1 HIGH: `PrefixFreeSet.kraft_inequality` — information-theoretic bound not enforced
+- 43 "done" proofs tainted by True-field structures
+
+**Tautological proofs (session 131, tracked by `tautology-audit.py`):**
+- 2 false-done: `gluonRep_dim` (definitional rfl), `horizontalLift_exists` (True placeholder dep)
+- `quantum_classical_without_LHV` restates hypotheses as conclusion
+
+**Instance sorry contagion (session 131, tracked by `instance-sorry-audit.py`):**
+- 7 CRITICAL sorry'd instances: 5 in FockSpace (Boson/Fermion InnerProductSpace, CompleteSpace), 2 in GrandUnification (SU(3), SU(5))
+- These poison downstream code via silent typeclass resolution — no `sorry` visible at use sites
+
 ### Physical Realism Principle
 
 Always keep in mind: **physical realism vs mathematical abstraction**. A definition that typechecks but doesn't match the physics is worse than a sorry with the right type signature. When in doubt:
@@ -1254,7 +1269,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-02T13:00:12-06:00 -->
+<!-- Last updated: 2026-04-02T14:13:48-06:00 -->
 
 ## Current Project State
 
@@ -1262,31 +1277,33 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 131
-- Done: 451 (genuine proofs)
+- Open: 126
+- Done: 458 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 131
+- Ready: 126
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `instCompactSimpleLieGroupSU.simple` — session 131
+- `SOSimple.simple` — session 131
+- `norm_pvmIntegralMap_le` — session 131
+- `stepApprox_prodInd_eventually_eq` — session 131
+- `densityOperator_equiv_MState` — session 131
+- `transferMatrix_largestEigenvalue` — session 131
+- `transferMatrix_secondEigenvalue` — session 131
 - `hille_yosida` — session 130
 - `so3_conjugate_to_givens12` — session 130
 - `so3_iterate_to_pi_rotation` — session 130
 - `processAllDispatchBlocks_dec` — session 130
 - `phase12_enters_scan_b1_b1` — session 130
-- `phase12_enters_scan_b1_b2` — session 130
-- `phase12_enters_scan_b2_b1` — session 130
-- `phase12_enters_scan_b2_b2` — session 130
-- `dm2_body_toggle0` — session 130
-- `dm2_body_toggle1` — session 130
-- `typeCheck_rm_simulable` — session 130
-- `verified_typeCheck_bf_simulable` — session 130
 
 ### Sessions Completed
-       130 sessions
+       131 sessions
 
 ### Next Priority
-1. **SpectralMeasure architecture fix** — The pvmIntegralMap uses limUnder with convergence that requires Continuous f, but is invoked with discontinuous truncated functions. Fix: either (a) restructure via Riesz representation with scalar PVM measure, or (b) define integralBounded directly for continuous f and extend by density.
-2. **Make SpectralMeasure private API public** — norm_pvmIntegralMap_le, integralBounded_eq_pvmIntegralOp block SpectralTheorem proofs.
-3. **StonesTheorem TendstoLocall
+1. **Expose integralBounded's internal hconv** — Either add a public accessor or restructure so norm_integralBounded_le can use norm_pvmIntegralMap_le directly.
+2. **SU(n) simplicity for n≥3** — Block embedding strategy using SU(2) (now proved) as base case.
+3. **character_orthogonality** — Bochner integral construction for averaged intertwiner (~150-250 lines).
+4. **TuringComplete frame clauses** — Add tape preservation to 7 dispatch block theorems.
+5. **SpectralMeasure convergence** — Prove co
