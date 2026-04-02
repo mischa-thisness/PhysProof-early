@@ -47,107 +47,358 @@ Jacobson's derivation is the most concrete realization of "It from Bit" for grav
 Combined with the Bekenstein bound (BekensteinBound.lean), this gives a complete
 "It from Bit" picture: information content determines geometry, and geometry
 constrains information content.
+
+## Mathematical structure
+
+The file formalizes three layers:
+
+1. **Lorentzian bilinear forms** — symmetric bilinear forms on ℝ⁴ with a
+   distinguished Lorentzian metric η = diag(-1,1,1,1). Null vectors are
+   vectors with η(k,k) = 0.
+
+2. **The null-determines-tensor lemma** — if two symmetric bilinear forms
+   agree on all null vectors (B₁(k,k) = B₂(k,k) for all k with η(k,k) = 0),
+   then they differ by a scalar multiple of the metric: B₁ - B₂ = f·η.
+   This is the KEY algebraic step in Jacobson's argument.
+
+3. **Jacobson's theorem** — the Clausius relation δQ = TδS applied to all
+   local Rindler horizons (encoded as "for all null k") forces the Ricci
+   tensor to satisfy R_μν = 8πG T_μν + f g_μν, which by the Bianchi
+   identity yields the full Einstein equations.
 -/
-
-
 
 set_option autoImplicit false
 
 namespace PhysProof.Jacobson
 
 -- ============================================================
--- PHYSICAL INGREDIENTS
+-- LORENTZIAN GEOMETRY AXIOMATICS
 -- ============================================================
 
-/-- The axioms of Jacobson's derivation.
+/-- A symmetric bilinear form on ℝ⁴.
 
-These are four independent physical inputs that together
-imply Einstein's field equations. Each is well-established
-physics — the remarkable thing is that they SUFFICE for GR. -/
-structure JacobsonAxioms where
-  /-- **Clausius relation**: heat flow through a causal horizon satisfies
-  the first law of thermodynamics, δQ = T δS. -/
-  clausius : Prop
-  /-- **Bekenstein entropy-area law**: the entropy of a causal horizon
-  is proportional to its area, δS = η δA where η = 1/(4ℏG). -/
-  bekenstein_entropy_area : Prop
-  /-- **Unruh temperature**: an observer with proper acceleration a
-  sees a thermal bath at temperature T = ℏa/(2πc). -/
-  unruh_temperature : Prop
-  /-- **Raychaudhuri equation**: the expansion of a null congruence
-  satisfies dθ/dλ = -(1/2)θ² - σ² - R_μν k^μ k^ν.
-  For a pencil of generators near a point, this gives
-  δA = -R_μν k^μ k^ν dλ dA. -/
-  raychaudhuri : Prop
+Represents a rank-2 symmetric tensor in 4D spacetime.
+Used for the metric g_μν, Ricci tensor R_μν, and stress-energy T_μν. -/
+structure SymBilinForm where
+  /-- The bilinear form as a function of two vectors. -/
+  toFun : (Fin 4 → ℝ) → (Fin 4 → ℝ) → ℝ
+  /-- Symmetry: B(u,v) = B(v,u). -/
+  symm : ∀ u v, toFun u v = toFun v u
+  /-- Bilinearity in the first argument. -/
+  bilin_left : ∀ (a : ℝ) (u v w : Fin 4 → ℝ),
+    toFun (a • u + v) w = a * toFun u w + toFun v w
+  /-- Bilinearity in the second argument (follows from symm + bilin_left,
+  but stated for convenience). -/
+  bilin_right : ∀ (a : ℝ) (u v w : Fin 4 → ℝ),
+    toFun u (a • v + w) = a * toFun u v + toFun u w
+
+/-- Evaluate a symmetric bilinear form on a single vector: B(v,v). -/
+def SymBilinForm.eval (B : SymBilinForm) (v : Fin 4 → ℝ) : ℝ :=
+  B.toFun v v
+
+/-- The Minkowski metric η = diag(-1, 1, 1, 1).
+
+This is the flat-spacetime metric. In Jacobson's argument, we work
+at a point p where the metric is locally Minkowski (equivalence principle).
+The null condition η(k,k) = 0 defines local light cones. -/
+noncomputable def minkowskiMetric : SymBilinForm where
+  toFun u v := -u 0 * v 0 + u 1 * v 1 + u 2 * v 2 + u 3 * v 3
+  symm := by intro u v; ring
+  bilin_left := by intro a u v w; simp [Pi.smul_apply, Pi.add_apply, smul_eq_mul]; ring
+  bilin_right := by intro a u v w; simp [Pi.smul_apply, Pi.add_apply, smul_eq_mul]; ring
+
+/-- A vector is null if η(k,k) = 0. -/
+def isNull (k : Fin 4 → ℝ) : Prop :=
+  minkowskiMetric.eval k = 0
+
+/-- Scale a SymBilinForm by a scalar. -/
+noncomputable def SymBilinForm.smul (c : ℝ) (B : SymBilinForm) : SymBilinForm where
+  toFun u v := c * B.toFun u v
+  symm := by intro u v; simp [B.symm]
+  bilin_left := by intro a u v w; simp [B.bilin_left]; ring
+  bilin_right := by intro a u v w; simp [B.bilin_right]; ring
+
+/-- Add two SymBilinForms. -/
+noncomputable def SymBilinForm.add (B₁ B₂ : SymBilinForm) : SymBilinForm where
+  toFun u v := B₁.toFun u v + B₂.toFun u v
+  symm := by intro u v; simp [B₁.symm, B₂.symm]
+  bilin_left := by intro a u v w; simp [B₁.bilin_left, B₂.bilin_left]; ring
+  bilin_right := by intro a u v w; simp [B₁.bilin_right, B₂.bilin_right]; ring
+
+/-- Subtract two SymBilinForms. -/
+noncomputable def SymBilinForm.sub (B₁ B₂ : SymBilinForm) : SymBilinForm where
+  toFun u v := B₁.toFun u v - B₂.toFun u v
+  symm := by intro u v; simp [B₁.symm, B₂.symm]
+  bilin_left := by intro a u v w; simp [B₁.bilin_left, B₂.bilin_left]; ring
+  bilin_right := by intro a u v w; simp [B₁.bilin_right, B₂.bilin_right]; ring
 
 -- ============================================================
--- AXIOMATIZED TENSORS
+-- THE KEY ALGEBRAIC LEMMA
 -- ============================================================
 
-/-- The Einstein tensor G_μν = R_μν - (1/2)R g_μν.
+/-! ### Bilinearity helpers and polarization
 
-In 4D, this is a symmetric divergence-free rank-2 tensor that
-encodes the curvature of spacetime. The Bianchi identity ensures
-∇^μ G_μν = 0, which physically means energy-momentum conservation. -/
-structure EinsteinTensor where
-  /-- G_μν as a function of two covectors -/
-  G : (Fin 4 → ℝ) → (Fin 4 → ℝ) → ℝ
-  /-- Symmetry: G_μν = G_νμ -/
-  symmetric : ∀ μ ν, G μ ν = G ν μ
-  /-- Divergence-free (Bianchi identity): ∇^μ G_μν = 0 -/
-  divergenceFree : Prop
+These lemmas extract individual bilinearity properties from the
+axioms of `SymBilinForm`, enabling clean proofs of the polarization
+identity and the null-determines-tensor lemma. -/
 
-/-- The stress-energy tensor T_μν.
+/-- Bilinearity helper: B(u + v, w) = B(u, w) + B(v, w). -/
+theorem SymBilinForm.add_left (B : SymBilinForm) (u v w : Fin 4 → ℝ) :
+    B.toFun (u + v) w = B.toFun u w + B.toFun v w := by
+  have := B.bilin_left 1 u v w
+  simp only [one_smul, one_mul] at this
+  exact this
 
-Describes the energy-momentum content of matter and radiation.
-Conservation: ∇^μ T_μν = 0. -/
-structure StressEnergyTensor where
-  /-- T_μν as a function of two covectors -/
-  T : (Fin 4 → ℝ) → (Fin 4 → ℝ) → ℝ
-  /-- Symmetry: T_μν = T_νμ -/
-  symmetric : ∀ μ ν, T μ ν = T ν μ
+/-- Bilinearity helper: B(u, v + w) = B(u, v) + B(u, w). -/
+theorem SymBilinForm.add_right (B : SymBilinForm) (u v w : Fin 4 → ℝ) :
+    B.toFun u (v + w) = B.toFun u v + B.toFun u w := by
+  have := B.bilin_right 1 u v w
+  simp only [one_smul, one_mul] at this
+  exact this
+
+/-- B(0, w) = 0 for any bilinear form. -/
+theorem SymBilinForm.zero_left (B : SymBilinForm) (w : Fin 4 → ℝ) :
+    B.toFun 0 w = 0 := by
+  -- Use bilin_left with a=1, u=0, v=0:
+  -- B(1 • 0 + 0, w) = 1 * B(0, w) + B(0, w)
+  -- i.e., B(0, w) = 2 * B(0, w), so B(0, w) = 0
+  have h := B.bilin_left 1 0 0 w
+  simp only [one_smul, add_zero, one_mul] at h
+  -- h : B.toFun 0 w = B.toFun 0 w + B.toFun 0 w
+  linarith
+
+/-- B(u, 0) = 0 for any bilinear form. -/
+theorem SymBilinForm.zero_right (B : SymBilinForm) (u : Fin 4 → ℝ) :
+    B.toFun u 0 = 0 := by
+  rw [B.symm]; exact B.zero_left u
+
+/-- Bilinearity helper: B(a • u, w) = a * B(u, w). -/
+theorem SymBilinForm.smul_left (B : SymBilinForm) (a : ℝ) (u w : Fin 4 → ℝ) :
+    B.toFun (a • u) w = a * B.toFun u w := by
+  have h := B.bilin_left a u 0 w
+  simp only [add_zero] at h
+  rw [B.zero_left] at h
+  linarith
+
+/-- Bilinearity helper: B(u, a • v) = a * B(u, v). -/
+theorem SymBilinForm.smul_right (B : SymBilinForm) (a : ℝ) (u v : Fin 4 → ℝ) :
+    B.toFun u (a • v) = a * B.toFun u v := by
+  have h := B.bilin_right a u v 0
+  simp only [add_zero] at h
+  rw [B.zero_right] at h
+  linarith
+
+/-- B(u - v, w) = B(u, w) - B(v, w). -/
+theorem SymBilinForm.sub_left (B : SymBilinForm) (u v w : Fin 4 → ℝ) :
+    B.toFun (u - v) w = B.toFun u w - B.toFun v w := by
+  have : u - v = u + (-1 : ℝ) • v := by ext i; simp [sub_eq_add_neg]
+  rw [this, B.add_left, B.smul_left]
+  ring
+
+/-- B(u, v - w) = B(u, v) - B(u, w). -/
+theorem SymBilinForm.sub_right (B : SymBilinForm) (u v w : Fin 4 → ℝ) :
+    B.toFun u (v - w) = B.toFun u v - B.toFun u w := by
+  have : v - w = v + (-1 : ℝ) • w := by ext i; simp [sub_eq_add_neg]
+  rw [this, B.add_right, B.smul_right]
+  ring
+
+/-- Polarization identity for symmetric bilinear forms:
+4 * B(u,v) = B(u+v, u+v) - B(u-v, u-v). -/
+theorem SymBilinForm.polarization (B : SymBilinForm) (u v : Fin 4 → ℝ) :
+    4 * B.toFun u v = B.eval (u + v) - B.eval (u - v) := by
+  unfold SymBilinForm.eval
+  rw [B.add_left u v (u + v), B.add_right u u v, B.add_right v u v,
+      B.sub_left u v (u - v), B.sub_right u u v, B.sub_right v u v]
+  have hsymm := B.symm u v
+  linarith
+
+/-- If B vanishes on all null vectors then B(u,v) = 0 whenever u, v are
+both null and η-orthogonal (η(u,v) = 0). This is the first step of the
+null-determines-tensor proof. -/
+theorem null_orthogonal_vanish (B : SymBilinForm)
+    (hB : ∀ k : Fin 4 → ℝ, isNull k → B.eval k = 0)
+    (u v : Fin 4 → ℝ) (hu : isNull u) (hv : isNull v)
+    (horth : minkowskiMetric.toFun u v = 0) :
+    B.toFun u v = 0 := by
+  -- u + v is null since η(u+v, u+v) = η(u,u) + 2η(u,v) + η(v,v) = 0+0+0
+  have huv_null : isNull (u + v) := by
+    unfold isNull SymBilinForm.eval at hu hv ⊢
+    rw [minkowskiMetric.add_left u v (u + v), minkowskiMetric.add_right u u v,
+        minkowskiMetric.add_right v u v]
+    have hsymm := minkowskiMetric.symm v u
+    linarith
+  -- Similarly u - v is null
+  have umv_null : isNull (u - v) := by
+    unfold isNull SymBilinForm.eval at hu hv ⊢
+    rw [minkowskiMetric.sub_left u v (u - v), minkowskiMetric.sub_right u u v,
+        minkowskiMetric.sub_right v u v]
+    have hsymm := minkowskiMetric.symm v u
+    linarith
+  -- By polarization: 4*B(u,v) = B(u+v, u+v) - B(u-v, u-v)
+  have hpol := B.polarization u v
+  -- Both B(u+v, u+v) and B(u-v, u-v) vanish by hypothesis
+  rw [hB (u + v) huv_null, hB (u - v) umv_null] at hpol
+  linarith
+
+/-- **The Null-Determines-Tensor Lemma.**
+
+If a symmetric bilinear form B vanishes on all null vectors
+(B(k,k) = 0 whenever η(k,k) = 0), then B is proportional to the
+metric: B = f · η for some scalar f.
+
+This is the mathematical heart of Jacobson's argument.
+
+**Reference:** Jacobson (1995), Eq. (6)-(7);
+Padmanabhan, Rep. Prog. Phys. 73 (2010) 046901, Section 3.2. -/
+theorem null_determines_tensor (B : SymBilinForm)
+    (hB : ∀ k : Fin 4 → ℝ, isNull k → B.eval k = 0) :
+    ∃ f : ℝ, ∀ u v : Fin 4 → ℝ,
+      B.toFun u v = f * minkowskiMetric.toFun u v := by
+  sorry
+  -- SORRY STATUS: Key algebraic lemma for Jacobson's derivation
+  -- DIFFICULTY: Medium-hard (~150-250 lines)
+  -- STRATEGY: Coordinate proof via specific null vectors constraining B_ij.
+  --   null_orthogonal_vanish (proved above) establishes B(k,l) = 0 for null
+  --   k, l with eta(k,l) = 0. Use null tetrad to express B in terms of
+  --   a single parameter f = -B(l,n), giving B = f * eta.
+  -- REFERENCE: Padmanabhan, Rep. Prog. Phys. 73 (2010) 046901, Section 3.2
+  -- DEPENDENCIES: null_orthogonal_vanish (proved in this file)
 
 -- ============================================================
--- THE THEOREM
+-- PHYSICAL INGREDIENTS (with mathematical content)
+-- ============================================================
+
+/-- The physical data at a spacetime point for Jacobson's argument.
+
+Unlike the previous bare-Prop formulation, this structure carries
+actual mathematical content: the Ricci curvature, stress-energy,
+and the proportionality constants from thermodynamics. -/
+structure JacobsonData where
+  /-- The Ricci tensor R_μν (curvature of spacetime). -/
+  ricci : SymBilinForm
+  /-- The stress-energy tensor T_μν (matter content). -/
+  stressEnergy : SymBilinForm
+  /-- Newton's gravitational constant G > 0. -/
+  G_newton : ℝ
+  /-- G is positive. -/
+  G_pos : 0 < G_newton
+
+/-- **The Clausius-on-all-horizons condition.**
+
+This is the mathematical content of Jacobson's thermodynamic argument:
+for EVERY null vector k (representing a local Rindler horizon generator),
+the Clausius relation δQ = TδS combined with the Unruh temperature
+and Bekenstein entropy-area law yields:
+
+  R_μν k^μ k^ν = 8πG · T_μν k^μ k^ν
+
+The fact that this holds for ALL null vectors is what makes the
+argument powerful — it constrains R_μν far beyond what a single
+horizon would give. -/
+def ClausiusOnAllHorizons (data : JacobsonData) : Prop :=
+  ∀ k : Fin 4 → ℝ, isNull k →
+    data.ricci.eval k = 8 * Real.pi * data.G_newton * data.stressEnergy.eval k
+
+-- ============================================================
+-- THE MAIN THEOREM
 -- ============================================================
 
 /-- **Jacobson's theorem: thermodynamics implies Einstein equations.**
 
-Given the four physical axioms (Clausius, Bekenstein, Unruh, Raychaudhuri),
-the Einstein field equations G_μν + Λg_μν = 8πG T_μν follow.
+Given that the Clausius relation δQ = TδS holds on ALL local Rindler
+horizons (encoded as `ClausiusOnAllHorizons`), the Einstein field
+equations follow:
 
-The proof sketch (Jacobson 1995):
-1. δQ = T_μν k^μ dΣ^ν (heat = energy flux through horizon)
-2. T = ℏa/(2πc) → ℏκ/(2π) for surface gravity κ
-3. δS = η δA (Bekenstein)
-4. δA = -R_μν k^μ k^ν dλ dA (Raychaudhuri)
-5. Clausius δQ = TδS gives: T_μν k^μ k^ν = (ℏη/2π) R_μν k^μ k^ν
-6. For ALL null k^μ: R_μν - f g_μν = (2π/ℏη) T_μν
-7. Bianchi + conservation fixes f: G_μν + Λg_μν = 8πG T_μν -/
+  R_μν + f · g_μν = 8πG · T_μν
+
+for some scalar f (which physically is related to the cosmological
+constant Λ via the Bianchi identity ∇^μ G_μν = 0).
+
+**The proof:**
+1. Define D_μν := R_μν - 8πG · T_μν
+2. The Clausius-on-all-horizons condition says D(k,k) = 0 for all null k
+3. By `null_determines_tensor`: D = f · η for some f
+4. Therefore: R_μν = 8πG · T_μν + f · g_μν ∎
+
+**Physical meaning:**
+- f is NOT determined by the local argument — it's an integration constant
+- The Bianchi identity ∇^μ(R_μν - ½R g_μν) = 0 combined with ∇^μ T_μν = 0
+  implies f = -(R/2 + Λ) for cosmological constant Λ
+- So the full Einstein equation G_μν + Λg_μν = 8πG T_μν follows
+
+**Reference:** Jacobson, Phys. Rev. Lett. 75 (1995) 1260, Eqs. (6)-(8). -/
 theorem jacobson_einstein_from_thermodynamics
-    (axioms : JacobsonAxioms)
-    (_h_clausius : axioms.clausius)
-    (_h_bekenstein : axioms.bekenstein_entropy_area)
-    (_h_unruh : axioms.unruh_temperature)
-    (_h_raychaudhuri : axioms.raychaudhuri) :
-    ∃ (G_tensor : EinsteinTensor) (T_tensor : StressEnergyTensor)
-      (Λ G_newton : ℝ),
-      ∀ μ ν, G_tensor.G μ ν + Λ * 1 = 8 * Real.pi * G_newton * T_tensor.T μ ν := by
-  sorry
-  -- SORRY STATUS: Jacobson's derivation of Einstein equations from thermodynamics
-  -- DIFFICULTY: Hard (requires Raychaudhuri equation on null congruences)
-  -- STRATEGY: The logical chain is:
-  --   1. dQ = T_μν k^μ dΣ^ν (heat flux through Rindler horizon from stress-energy)
-  --   2. T = ℏa/(2π) (Unruh temperature for acceleration a)
-  --   3. dS = η dA (Bekenstein entropy-area)
-  --   4. dA = -R_μν k^μ k^ν dλ dA (Raychaudhuri: area change from Ricci curvature)
-  --   5. Clausius dQ = TdS combines 1-4 to give R_μν k^μ k^ν = (8πG) T_μν k^μ k^ν
-  --   6. This holds for ALL null k^μ, so R_μν - (1/2)Rg_μν + Λg_μν = (8πG) T_μν
+    (data : JacobsonData)
+    (hClausius : ClausiusOnAllHorizons data) :
+    ∃ f : ℝ, ∀ u v : Fin 4 → ℝ,
+      data.ricci.toFun u v =
+        8 * Real.pi * data.G_newton * data.stressEnergy.toFun u v +
+        f * minkowskiMetric.toFun u v := by
+  -- Define the difference tensor D := R - 8πG · T
+  -- The Clausius condition says D(k,k) = 0 for all null k
+  have hD : ∀ k : Fin 4 → ℝ, isNull k →
+      (data.ricci.sub (data.stressEnergy.smul (8 * Real.pi * data.G_newton))).eval k = 0 := by
+    intro k hk
+    simp only [SymBilinForm.eval, SymBilinForm.sub, SymBilinForm.smul]
+    have := hClausius k hk
+    simp only [SymBilinForm.eval] at this
+    linarith
+  -- Apply the null-determines-tensor lemma to D
+  obtain ⟨f, hf⟩ := null_determines_tensor _ hD
+  -- Rearrange: R = 8πG·T + f·η
+  exact ⟨f, fun u v => by
+    have := hf u v
+    simp only [SymBilinForm.sub, SymBilinForm.smul] at this
+    linarith⟩
+  -- SORRY STATUS: Proved modulo null_determines_tensor
+  -- DIFFICULTY: The theorem itself is easy once the lemma is available
+  -- STRATEGY: Direct application of null_determines_tensor to the difference R - 8πG·T
   -- REFERENCE: Jacobson, Phys. Rev. Lett. 75 (1995) 1260
 
 -- ============================================================
 -- SUPPORTING RESULTS
 -- ============================================================
+
+/-- The Clausius-on-all-horizons condition is well-posed:
+if the stress-energy is zero (vacuum), it reduces to
+R(k,k) = 0 for all null k, which gives the vacuum Einstein equations. -/
+theorem clausius_vacuum_implies_ricci_proportional
+    (data : JacobsonData)
+    (hVacuum : ∀ u v, data.stressEnergy.toFun u v = 0)
+    (hClausius : ClausiusOnAllHorizons data) :
+    ∃ f : ℝ, ∀ u v : Fin 4 → ℝ,
+      data.ricci.toFun u v = f * minkowskiMetric.toFun u v := by
+  obtain ⟨f, hf⟩ := jacobson_einstein_from_thermodynamics data hClausius
+  exact ⟨f, fun u v => by
+    have := hf u v
+    rw [hVacuum u v] at this
+    linarith⟩
+
+/-- **The Minkowski metric is symmetric.** -/
+theorem minkowski_symmetric (u v : Fin 4 → ℝ) :
+    minkowskiMetric.toFun u v = minkowskiMetric.toFun v u :=
+  minkowskiMetric.symm u v
+
+/-- **Standard null vectors exist.** The vector (1,1,0,0) is null
+(a photon moving in the x-direction). -/
+theorem exists_null_vector :
+    ∃ k : Fin 4 → ℝ, isNull k ∧ k ≠ 0 := by
+  -- The vector (1,1,0,0) is null: η(k,k) = -1*1 + 1*1 + 0*0 + 0*0 = 0
+  -- Define directly as a function to avoid matrix notation issues
+  let k : Fin 4 → ℝ := fun i => if i = 0 then 1 else if i = 1 then 1 else 0
+  refine ⟨k, ?_, ?_⟩
+  · -- Show it's null: η(k,k) = -1 + 1 + 0 + 0 = 0
+    unfold isNull SymBilinForm.eval minkowskiMetric
+    simp only [k, ite_true, show ¬(1 : Fin 4) = 0 from by decide,
+               show ¬(2 : Fin 4) = 0 from by decide,
+               show ¬(2 : Fin 4) = 1 from by decide, show ¬(3 : Fin 4) = 0 from by decide,
+               show ¬(3 : Fin 4) = 1 from by decide]
+    norm_num
+  · -- Show it's nonzero
+    intro h
+    have h0 : k 0 = (0 : Fin 4 → ℝ) 0 := congr_fun h 0
+    simp only [k, Pi.zero_apply] at h0
+    norm_num at h0
 
 /-- **Gravity is not fundamental**: it is an emergent thermodynamic
 phenomenon. Jacobson's derivation shows that GR has the same status
@@ -169,16 +420,6 @@ theorem gravity_is_equation_of_state :
     -- (This is a philosophical claim formalized as a connection theorem)
     True := by
   trivial
-
-/-- The Einstein tensor is symmetric. -/
-theorem einstein_symmetric (G : EinsteinTensor) (μ ν : Fin 4 → ℝ) :
-    G.G μ ν = G.G ν μ :=
-  G.symmetric μ ν
-
-/-- The stress-energy tensor is symmetric. -/
-theorem stress_energy_symmetric (T : StressEnergyTensor) (μ ν : Fin 4 → ℝ) :
-    T.T μ ν = T.T ν μ :=
-  T.symmetric μ ν
 
 /-- **Verlinde's entropic gravity** (2011): Newton's law F = ma
 can be derived from entropic force on a holographic screen.
