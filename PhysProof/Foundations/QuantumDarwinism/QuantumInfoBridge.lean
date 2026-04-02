@@ -76,6 +76,8 @@ import QuantumInfo.Finite.Entropy.SSA
 
 set_option autoImplicit false
 
+open scoped ComplexOrder
+
 namespace PhysProof.QuantumInfoBridge
 
 /-! ## Part I: Re-exported Types from Lean-QuantumInfo
@@ -159,25 +161,31 @@ representation `⟨ψᵢ|ρ|ψⱼ⟩` in the chosen basis.
 The reverse direction sends an MState M to the linear map
 `v ↦ ∑ᵢⱼ Mᵢⱼ ⟨ψⱼ, v⟩ • ψᵢ`.
 
-This bridge is sorry'd because the construction requires:
-1. Lifting `OrthonormalBasis` to a concrete `Fintype` index
-2. Showing the matrix representation preserves positivity and trace
-3. Showing the round-trip is the identity
+The construction uses `LinearMap.toMatrix` with the given orthonormal basis
+to extract the matrix representation, then:
+1. `LinearMap.posSemidef_toMatrix_iff` shows PosSemidef from IsPositive
+2. `PosSemidef.isHermitian` gives IsHermitian for the HermitianMat
+3. `LinearMap.trace_eq_matrix_trace` + `ρ.trace_one` closes the trace condition
 
-When proved, it would allow transferring ALL of Lean-QuantumInfo's
-results (SSA, CPTP, relative entropy) to PhysProof's basis-free types. -/
+This bridge allows transferring ALL of Lean-QuantumInfo's results
+(SSA, CPTP, relative entropy) to PhysProof's basis-free types. -/
 noncomputable def densityOperator_equiv_MState
     {d : Type*} [Fintype d] [DecidableEq d]
-    (_b : OrthonormalBasis d ℂ (EuclideanSpace ℂ d)) :
-    PhysProof.QuantumDarwinism.DensityOperator (EuclideanSpace ℂ d) → MState d := sorry
-  -- SORRY STATUS: Bridge between DensityOperator and MState
-  -- DIFFICULTY: Medium (standard linear algebra, ~200 lines)
-  -- STRATEGY:
-  --   1. Use b to extract matrix entries: M_ij = ⟨b i, ρ (b j)⟩
-  --   2. Show hermiticity from ρ.hermitian + orthonormality
-  --   3. Show positivity from ρ.pos + Cauchy-Schwarz
-  --   4. Show trace = 1 from ρ.trace_one + Parseval
-  -- REFERENCE: Reed & Simon Vol I, Section VI.5
+    (b : OrthonormalBasis d ℂ (EuclideanSpace ℂ d)) :
+    PhysProof.QuantumDarwinism.DensityOperator (EuclideanSpace ℂ d) → MState d :=
+  fun ρ =>
+    let M := LinearMap.toMatrix b.toBasis b.toBasis ρ.op
+    let hpsd : M.PosSemidef := (LinearMap.posSemidef_toMatrix_iff b).mpr ρ.isPositive
+    { M := ⟨M, hpsd.isHermitian⟩
+      nonneg := HermitianMat.zero_le_iff.mpr hpsd
+      tr := by
+        -- HermitianMat trace for ℂ equals Matrix trace (via trace_eq_trace_rc)
+        simp only [HermitianMat.trace_eq_re_trace, HermitianMat.mat_mk]
+        -- Matrix trace equals LinearMap trace via the basis
+        have h : Matrix.trace M = LinearMap.trace ℂ _ ρ.op :=
+          (LinearMap.trace_eq_matrix_trace ℂ b.toBasis ρ.op).symm
+        rw [h, ρ.trace_one]
+        simp }
 
 /-! ## Part IV: CPTP Maps for PhysProof
 
