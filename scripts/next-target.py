@@ -30,6 +30,7 @@ import sys
 import argparse
 import os
 import subprocess
+import time
 
 DIFFICULTY_SCORES = {
     'trivial': 1, 'easy': 2, 'medium': 3,
@@ -45,8 +46,61 @@ def load_db():
         return json.load(f)
 
 
+AUDIT_CACHE = '.audit-cache.json'
+AUDIT_CACHE_MAX_AGE = 600  # 10 minutes
+
+
+def _load_cached_audit():
+    """Load audit cache if it exists and is fresh (< 10 min old)."""
+    if not os.path.exists(AUDIT_CACHE):
+        return None
+    try:
+        age = time.time() - os.path.getmtime(AUDIT_CACHE)
+        if age > AUDIT_CACHE_MAX_AGE:
+            return None
+        with open(AUDIT_CACHE) as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def _save_audit_cache(raw):
+    """Persist raw audit results for reuse."""
+    try:
+        with open(AUDIT_CACHE, 'w') as f:
+            json.dump(raw, f)
+    except Exception:
+        pass
+
+
+def _run_audit_script(script, cache_key, raw_cache):
+    """Run an audit script with --json, or return cached result."""
+    if cache_key in raw_cache:
+        return raw_cache[cache_key]
+    try:
+        result = subprocess.run(
+            ['python3', script, '--json'],
+            capture_output=True, text=True, timeout=30
+        )
+        if result.stdout:
+            data = json.loads(result.stdout)
+            raw_cache[cache_key] = data
+            return data
+    except Exception:
+        pass
+    return {}
+
+
 def load_audit_data():
-    """Load all available audit data for cross-referencing."""
+    """Load all available audit data for cross-referencing.
+
+    Results are cached to .audit-cache.json for 10 minutes to avoid
+    re-running audit scripts on every invocation.
+    """
+    cached = _load_cached_audit()
+    raw_cache = cached if cached else {}
+    wrote_new = cached is None
+
     audit = {
         'contagion_chains': {},     # name -> chain info
         'contagion_milestones': [], # milestone poisoning
@@ -56,7 +110,7 @@ def load_audit_data():
         'false_done': set(),        # names marked false-done
     }
 
-    # Contagion DB
+    # Contagion DB (already persisted as .contagion-db)
     if os.path.exists('.contagion-db'):
         try:
             cdb = json.load(open('.contagion-db'))
@@ -67,48 +121,28 @@ def load_audit_data():
             pass
 
     # Structure field audit
-    try:
-        result = subprocess.run(
-            ['python3', 'scripts/structure-field-audit.py', '--json'],
-            capture_output=True, text=True, timeout=30
-        )
-        if result.stdout:
-            data = json.loads(result.stdout)
-            for f in data.get('findings', []):
-                filepath = f.get('file', '')
-                audit['struct_fields'].setdefault(filepath, []).append(f)
-    except Exception:
-        pass
+    data = _run_audit_script('scripts/structure-field-audit.py', 'struct_fields', raw_cache)
+    for f in data.get('findings', []):
+        filepath = f.get('file', '')
+        audit['struct_fields'].setdefault(filepath, []).append(f)
 
     # Instance sorry audit
-    try:
-        result = subprocess.run(
-            ['python3', 'scripts/instance-sorry-audit.py', '--json'],
-            capture_output=True, text=True, timeout=30
-        )
-        if result.stdout:
-            data = json.loads(result.stdout)
-            for f in data.get('findings', []):
-                filepath = f.get('file', '')
-                audit['instance_sorrys'].setdefault(filepath, []).append(f)
-    except Exception:
-        pass
+    data = _run_audit_script('scripts/instance-sorry-audit.py', 'instance_sorrys', raw_cache)
+    for f in data.get('findings', []):
+        filepath = f.get('file', '')
+        audit['instance_sorrys'].setdefault(filepath, []).append(f)
 
     # Tautology audit
-    try:
-        result = subprocess.run(
-            ['python3', 'scripts/tautology-audit.py', '--json'],
-            capture_output=True, text=True, timeout=30
-        )
-        if result.stdout:
-            data = json.loads(result.stdout)
-            for f in data.get('findings', []):
-                filepath = f.get('file', '')
-                audit['tautologies'].setdefault(filepath, []).append(f)
-            for fd in data.get('false_done', []):
-                audit['false_done'].add(fd.get('name', ''))
-    except Exception:
-        pass
+    data = _run_audit_script('scripts/tautology-audit.py', 'tautologies', raw_cache)
+    for f in data.get('findings', []):
+        filepath = f.get('file', '')
+        audit['tautologies'].setdefault(filepath, []).append(f)
+    for fd in data.get('false_done', []):
+        audit['false_done'].add(fd.get('name', ''))
+
+    # Save cache if we computed new results
+    if wrote_new:
+        _save_audit_cache(raw_cache)
 
     return audit
 
