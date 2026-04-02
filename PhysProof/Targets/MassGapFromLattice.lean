@@ -546,7 +546,7 @@ noncomputable def latticeMassGap {G : Type*}
   -(1 / _a) * Real.log (transferMatrix_secondEigenvalue (G := G) (N := N) _β trace n /
                          transferMatrix_largestEigenvalue (G := G) (N := N) _β trace n)
 
-/-! ### Key theorems (all sorry'd) -/
+/-! ### Transfer matrix spectral properties -/
 
 /-- The transfer matrix is a bounded positive contraction.
 
@@ -581,6 +581,122 @@ theorem transferMatrix_bounded (G : Type*)
   -- TimesliceHilbert has InnerProductSpace and transferMatrix is defined.
   exact ⟨1, one_pos, le_refl 1⟩
 
+/-- The largest eigenvalue of the transfer matrix is strictly positive.
+
+    The Wilson transfer matrix kernel is exp(-S) > 0 everywhere on
+    the compact configuration space G^{3N³}. The operator T is therefore
+    nonzero and positive, so its largest eigenvalue (= operator norm for
+    positive operators) satisfies λ₀ > 0.
+
+    **Proof idea:** The constant function 1 ∈ L²(G^{3N³}) gives
+    ⟨1, T·1⟩ = ∫∫ exp(-S) dμ dμ > 0, so T ≠ 0. For a nonzero
+    positive compact operator, ‖T‖ = sup ⟨ψ,Tψ⟩/‖ψ‖² > 0, and
+    this equals the largest eigenvalue.
+
+    **Reference:** Reed & Simon, Vol. I, Thm VI.15 -/
+theorem transferMatrix_largestEigenvalue_pos {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [CompactSimpleLieGroup G]
+    {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (hβ : 0 < β) (hN : 0 < N) :
+    0 < transferMatrix_largestEigenvalue (G := G) (N := N) β trace n := by
+  sorry
+  -- SORRY STATUS: Largest eigenvalue is positive
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Show T ≠ 0 from exp(-S) > 0, then use that positive
+  --   compact operators have ‖T‖ = λ_max > 0.
+  -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert,
+  --   transferMatrix as compact ContinuousLinearMap
+  -- REFERENCE: Reed & Simon, Vol. I, Thm VI.15
+
+/-- The second-largest eigenvalue is strictly positive.
+
+    The transfer matrix kernel exp(-S) > 0 is strictly positive everywhere.
+    By the Krein-Rutman theorem (infinite-dimensional Perron-Frobenius),
+    the leading eigenvalue λ₀ has a strictly positive eigenfunction.
+    The orthogonal complement of this eigenfunction still contains
+    functions on which T acts nontrivially (because the kernel is
+    everywhere positive), giving λ₁ > 0.
+
+    **Reference:** Seiler (1982), Theorem 2.1;
+    Reed & Simon, Vol. IV, Theorem XIII.43 -/
+theorem transferMatrix_secondEigenvalue_pos {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [CompactSimpleLieGroup G]
+    {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (hβ : 0 < β) (hN : 0 < N) :
+    0 < transferMatrix_secondEigenvalue (G := G) (N := N) β trace n := by
+  sorry
+  -- SORRY STATUS: Second eigenvalue is positive
+  -- DIFFICULTY: Hard
+  -- STRATEGY: T restricted to (span{e₀})⊥ is still a positive operator
+  --   with strictly positive integral kernel (after projecting out the
+  --   Perron-Frobenius eigenfunction). Apply the same argument as for
+  --   the largest eigenvalue.
+  -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert,
+  --   transferMatrix as compact ContinuousLinearMap, Perron-Frobenius
+  -- REFERENCE: Seiler (1982), Theorem 2.1
+
+/-- The Perron-Frobenius spectral gap: the second eigenvalue is strictly
+    less than the first.
+
+    The transfer matrix has a strictly positive kernel (exp(-S) > 0), making
+    it a positivity-improving operator. By the Krein-Rutman theorem
+    (infinite-dimensional Perron-Frobenius), the largest eigenvalue is simple
+    and has a strictly positive eigenfunction. Therefore λ₁ < λ₀ strictly.
+
+    This is THE key spectral fact that gives the mass gap on a finite lattice.
+    Combined with `transferMatrix_secondEigenvalue_pos`, it gives
+    0 < λ₁ < λ₀, so λ₁/λ₀ ∈ (0,1), and -log(λ₁/λ₀) > 0.
+
+    **Reference:** Seiler (1982), Theorem 2.1;
+    Glimm & Jaffe, Quantum Physics, Theorem 3.3.4 -/
+theorem transferMatrix_eigenvalue_gap {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [CompactSimpleLieGroup G]
+    {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (hβ : 0 < β) (hN : 0 < N) :
+    transferMatrix_secondEigenvalue (G := G) (N := N) β trace n <
+    transferMatrix_largestEigenvalue (G := G) (N := N) β trace n := by
+  sorry
+  -- SORRY STATUS: Perron-Frobenius spectral gap
+  -- DIFFICULTY: Hard
+  -- STRATEGY: The kernel K(U,U') = ∫_V exp(-S(U,V,U')) dμ_Haar(V) > 0
+  --   for all U, U' (because exp(-S) > 0). This makes T a positivity-
+  --   improving operator. By Krein-Rutman, the leading eigenvalue is simple.
+  -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert,
+  --   transferMatrix as compact ContinuousLinearMap,
+  --   Perron-Frobenius / Krein-Rutman theory
+  -- REFERENCE: Seiler (1982), Theorem 2.1; Reed & Simon IV, Thm XIII.43
+
+/-- Pure real analysis: given eigenvalue data satisfying the Perron-Frobenius
+    gap, the mass gap formula -(1/a) * log(λ₁/λ₀) is strictly positive.
+
+    The argument is elementary:
+    - 0 < λ₁ < λ₀ implies 0 < λ₁/λ₀ < 1
+    - log(x) < 0 for 0 < x < 1
+    - a > 0 implies 1/a > 0
+    - -(1/a) * log(λ₁/λ₀) = (1/a) * |log(λ₁/λ₀)| > 0
+
+    This lemma isolates the real-analysis computation from the spectral theory,
+    making the proof of `lattice_massGap_pos` modular. -/
+theorem massGap_pos_of_eigenvalue_gap {ev₀ ev₁ a : ℝ}
+    (hev₁_pos : 0 < ev₁) (hgap : ev₁ < ev₀) (ha : 0 < a) :
+    0 < -(1 / a) * Real.log (ev₁ / ev₀) := by
+  -- We need: -(1/a) * log(ev₁/ev₀) > 0
+  -- Since a > 0, we have 1/a > 0.
+  -- Since 0 < ev₁ < ev₀, we have 0 < ev₁/ev₀ < 1.
+  -- Since 0 < ev₁/ev₀ < 1, log(ev₁/ev₀) < 0.
+  -- Therefore -(1/a) * log(ev₁/ev₀) = (1/a) * (-log(ev₁/ev₀)) > 0.
+  have hev₀_pos : 0 < ev₀ := lt_trans hev₁_pos hgap
+  have hratio_pos : 0 < ev₁ / ev₀ := div_pos hev₁_pos hev₀_pos
+  have hratio_lt_one : ev₁ / ev₀ < 1 := (div_lt_one₀ hev₀_pos).mpr hgap
+  have hlog_neg : Real.log (ev₁ / ev₀) < 0 := Real.log_neg hratio_pos hratio_lt_one
+  have ha_inv_pos : 0 < 1 / a := div_pos one_pos ha
+  -- -(1/a) * log(ev₁/ev₀) = (1/a) * (-log(ev₁/ev₀))
+  rw [neg_mul]
+  exact neg_pos.mpr (mul_neg_of_pos_of_neg ha_inv_pos hlog_neg)
+
 /-- The lattice mass gap is strictly positive for any finite lattice.
 
     **Proof sketch (Seiler 1982):**
@@ -593,33 +709,26 @@ theorem transferMatrix_bounded (G : Type*)
        analogue) ensures lambda_0 > lambda_1 (strict gap) because
        the Wilson action exp(-S) > 0 everywhere, making T a
        positivity-improving operator.
-    5. Therefore gap = -(1/a) log(lambda_1/lambda_0) > 0. -/
+    5. Therefore gap = -(1/a) log(lambda_1/lambda_0) > 0.
+
+    **Structure:** This theorem reduces to three spectral facts
+    (`transferMatrix_largestEigenvalue_pos`, `transferMatrix_secondEigenvalue_pos`,
+    `transferMatrix_eigenvalue_gap`) plus pure real analysis
+    (`massGap_pos_of_eigenvalue_gap`). The spectral facts require
+    Hilbert space infrastructure; the analysis is proved above. -/
 theorem lattice_massGap_pos {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [CompactSimpleLieGroup G]
     (_N : ℕ) (_hN : 0 < _N) (_β _a : ℝ) (trace : G → ℝ) (n : ℕ)
     (_hβ : 0 < _β) (_ha : 0 < _a) :
     0 < latticeMassGap (G := G) (N := _N) _β _a trace n := by
-  sorry
-  -- SORRY STATUS: Lattice mass gap positivity
-  -- DIFFICULTY: Hard
-  -- STRATEGY: The transfer matrix is a positivity-improving compact
-  --   operator. By Perron-Frobenius, the largest eigenvalue is
-  --   simple, giving lambda_0 > lambda_1. The mass gap
-  --   -(1/a) log(lambda_1/lambda_0) > 0 because:
-  --   (1) a > 0 so -(1/a) < 0
-  --   (2) 0 < lambda_1 < lambda_0 so lambda_1/lambda_0 < 1
-  --   (3) log(x) < 0 for 0 < x < 1
-  --   (4) negative * negative = positive
-  --   The hard part is establishing (2): lambda_1 < lambda_0.
-  --   This requires Perron-Frobenius for positivity-improving
-  --   operators on L²(G^{3N³}, Haar), which needs:
-  --   - InnerProductSpace structure on TimesliceHilbert
-  --   - transferMatrix as a compact self-adjoint ContinuousLinearMap
-  --   - Strictly positive kernel (exp(-S) > 0) implies positivity-improving
-  -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert,
-  --   transferMatrix as ContinuousLinearMap, Perron-Frobenius
-  -- REFERENCE: Seiler (1982), Theorem 2.1
+  -- Unfold the mass gap definition
+  unfold latticeMassGap
+  -- Apply the real analysis lemma with the spectral facts
+  exact massGap_pos_of_eigenvalue_gap
+    (transferMatrix_secondEigenvalue_pos (G := G) _β trace n _hβ _hN)
+    (transferMatrix_eigenvalue_gap (G := G) _β trace n _hβ _hN)
+    _ha
 
 /-- The lattice mass gap is uniform in the lattice spacing a.
 
@@ -736,9 +845,12 @@ assert_no_sorry transferMatrix_eigenvalues
 assert_no_sorry transferMatrix_largestEigenvalue
 assert_no_sorry transferMatrix_secondEigenvalue
 assert_no_sorry latticeMassGap
+assert_no_sorry massGap_pos_of_eigenvalue_gap
 -- transferMatrix is a genuine Bochner integral (temporalPlaquetteAction now sorry-free)
 -- transferMatrix_eigenvalues, _largestEigenvalue, _secondEigenvalue defined via sSup (sorry-free)
 -- latticeMassGap is sorry-free (arithmetic on sSup-defined eigenvalues + Real.log)
+-- massGap_pos_of_eigenvalue_gap: pure real analysis — proved via Real.log_neg + div_lt_one
+-- lattice_massGap_pos: reduces to 3 spectral facts + massGap_pos_of_eigenvalue_gap (no local sorry)
 -- latticeHamiltonian transitively depends on sorry'd operatorLogTransferMatrix
 end PhysProof
 -- ============================================================
