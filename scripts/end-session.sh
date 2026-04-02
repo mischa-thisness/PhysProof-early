@@ -606,6 +606,19 @@ if echo "$DASH_OUTPUT" | grep -q "Dashboard synced"; then
 else
     echo "  Dashboard: $(echo "$DASH_OUTPUT" | grep -E '✅|❌' | head -1 || echo 'check failed')"
 fi
+# Report journal push status separately (journals are critical — don't silently swallow failures)
+if echo "$DASH_OUTPUT" | grep -q "Pushed.*session journals"; then
+    JOURNAL_LINE=$(echo "$DASH_OUTPUT" | grep "Pushed.*session journals")
+    echo "  Journals: $JOURNAL_LINE"
+elif echo "$DASH_OUTPUT" | grep -q "Skipping journal push"; then
+    echo "  Journals: ⚠ SKIPPED (SKIP_JOURNALS was set — should not happen in make end)"
+elif echo "$DASH_OUTPUT" | grep -q "DASH_URL.*not set\|SYNC_KEY.*not set"; then
+    echo "  Journals: ❌ SKIPPED (missing PHYSPROOF_DASH_URL or PHYSPROOF_SYNC_KEY in .env)"
+elif echo "$DASH_OUTPUT" | grep -q "journal.*failed\|Chunk.*failed"; then
+    echo "  Journals: ❌ PUSH FAILED — $(echo "$DASH_OUTPUT" | grep -i 'fail' | head -1)"
+else
+    echo "  Journals: ⚠ status unknown (check: bash scripts/push-dashboard.sh)"
+fi
 
 SRHT_OUTPUT=$(cat "$TMPDIR_END/sourcehut-sync" 2>/dev/null || echo "")
 if echo "$SRHT_OUTPUT" | grep -q "synced\|up to date"; then

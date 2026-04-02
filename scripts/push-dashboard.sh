@@ -284,3 +284,26 @@ else:
     print(f'  ⚠ Pushed {total_pushed}/{total_pushed+total_failed} journals ({total_failed} failed)')
 PUSH_PY
 python3 "$PUSH_SCRIPT" || echo "  Session journal push failed"
+
+# Verify: check that the latest session journal made it to the dashboard
+LATEST_SESSION=$(ls -1 JOURNAL/session-*.md 2>/dev/null | sort -V | tail -1 | grep -oP 'session-\K\d+')
+if [ -n "$LATEST_SESSION" ]; then
+    VERIFY=$(curl -s -w "\n%{http_code}" "${DASH_URL}/api/session/${LATEST_SESSION}" \
+        -H "X-Sync-Key: ${SYNC_KEY}" 2>/dev/null || echo -e "\n000")
+    VERIFY_CODE=$(echo "$VERIFY" | tail -1)
+    if [ "$VERIFY_CODE" = "200" ]; then
+        echo "  ✅ Verified: session $LATEST_SESSION present on dashboard"
+    else
+        echo "  ⚠ Verification failed for session $LATEST_SESSION (HTTP $VERIFY_CODE) — retrying..."
+        # Single retry
+        sleep 2
+        VERIFY2=$(curl -s -w "\n%{http_code}" "${DASH_URL}/api/session/${LATEST_SESSION}" \
+            -H "X-Sync-Key: ${SYNC_KEY}" 2>/dev/null || echo -e "\n000")
+        VERIFY2_CODE=$(echo "$VERIFY2" | tail -1)
+        if [ "$VERIFY2_CODE" = "200" ]; then
+            echo "  ✅ Verified on retry: session $LATEST_SESSION present on dashboard"
+        else
+            echo "  ❌ Session $LATEST_SESSION NOT on dashboard after retry (HTTP $VERIFY2_CODE)"
+        fi
+    fi
+fi

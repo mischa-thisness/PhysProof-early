@@ -257,6 +257,28 @@ export async function handleApiRequest(request, env, path, url) {
         return Response.json({ ok: true, count: entries.length }, { headers: apiHeaders });
       }
 
+      // GET /api/sessions — list all session journals (id, goal, sorrys_proved)
+      // GET /api/session/:id — check if a specific session exists
+      if (path === "/api/sessions" && request.method === "GET") {
+        const sessions = await env.PHYSPROOF.get("sessions", "json") || [];
+        const summary = sessions.map(function(s) {
+          return { id: s.id, goal: s.goal || "", sorrys_proved: s.sorrys_proved || 0 };
+        });
+        return Response.json({ sessions: summary, count: summary.length }, { headers: apiHeaders });
+      }
+
+      if (path.startsWith("/api/session/") && request.method === "GET") {
+        const sid = path.replace("/api/session/", "");
+        const sessions = await env.PHYSPROOF.get("sessions", "json") || [];
+        const match = sessions.find(function(s) {
+          return String(s.id) === sid || String(parseInt(s.id, 10)) === sid;
+        });
+        if (match) {
+          return Response.json({ ok: true, id: match.id, goal: match.goal || "", has_markdown: !!match.markdown, has_svg: !!match.svg }, { headers: apiHeaders });
+        }
+        return new Response(JSON.stringify({ ok: false, error: "Session not found" }), { status: 404, headers: apiHeaders });
+      }
+
       if (path === "/api/claude-md") {
         const claudeMd = await env.PHYSPROOF.get("claude-md") || "No CLAUDE.md synced yet.";
         return new Response(claudeMd, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
