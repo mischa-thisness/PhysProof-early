@@ -1180,7 +1180,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-01T19:57:13-06:00 -->
+<!-- Last updated: 2026-04-01T20:49:58-06:00 -->
 
 ## Current Project State
 
@@ -1188,10 +1188,10 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 152
-- Done: 442 (genuine proofs)
+- Open: 151
+- Done: 443 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 152
+- Ready: 151
 - Blocked: 0
 - Stuck: 0
 
@@ -1210,10 +1210,10 @@ Build completed successfully.
 - `coveringFamily_partial_sum` — session 119
 
 ### Sessions Completed
-       124 sessions
+       125 sessions
 
 ### Next Priority
-1. **`stepApprox_stepFun_eq` partition refinement** (SpectralMeasure) — THE key blocker. Try refactoring stepApprox to avoid nested let-reduction issues, OR prove refinement identity directly at inner product level.
-2. **Generator = A graph** (Semigroup) — Last sorry in hille_yosida_reverse. Integral identity + closedness.
-3. **SO(3) spectral → SO(3) element** (CompactSimple) — Extract rotation matrix from eigenvectorUnitary.
-4. **`stepApprox_stepFun_same_level`** (SpectralMeasure) — Lean perfor
+1. **`stepApprox_stepFun_eq` Finset sum regrouping** — use `Finset.sum_biUnion` to split level-m sum into level-n bins. All helpers ready.
+2. **SO(3) transitivity on unit vectors** — Gram-Schmidt extension via `Orthonormal.exists_orthonormalBasis_extension`.
+3. **Bounded operator derivative** — `HasDerivAt` for `t ↦ exp(tB)v` at t=0. Standard Mathlib.
+4. **`hille_yosida_reverse` gen⊆A** — dissipativity argument.
