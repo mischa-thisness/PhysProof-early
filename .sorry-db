@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-02T09:23:29.651752",
+  "generated": "2026-04-02T09:26:03.720133",
   "stats": {
-    "total": 148,
+    "total": 149,
     "total_sorry_tokens": 217,
-    "done": 447,
+    "done": 446,
     "vacuous": 0,
-    "ready": 148,
+    "ready": 149,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -651,7 +651,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "key_symbols": []
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -690,7 +691,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "key_symbols": []
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -4211,9 +4213,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  (A : PhysProof.UnboundedOperator H),\n  A.IsClosed \u2192\n    \u2200 (hres : \u2200 (r : \u211d), 0 < r \u2192 \u2191r \u2208 A.resolventSet),\n      (\u2200 (r : \u211d) (hr : 0 < r), \u2016A.resolvent \u2191r \u22ef\u2016 \u2264 r\u207b\u00b9) \u2192 \u2203 S, S.IsContraction \u2227 \u2191S.generator.graph = \u2191A.graph",
-      "pantograph_fqn": "PhysProof.hille_yosida_reverse"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
@@ -4254,7 +4254,7 @@
       "name": "theorem lumer_phillips",
       "kind": "theorem",
       "decl_name": "lumer_phillips",
-      "status": "done",
+      "status": "open",
       "difficulty": "hard",
       "sorry_count": 0,
       "description": "**Lumer-Phillips Theorem.**  An operator A generates a C\u2080-contraction semigroup if and only if: 1. A is closed and densely defined 2. A is dissipative: Re\u27e8Ax, x\u27e9 \u2264 0 for all x \u2208 D(A) 3. Ran(A - rI) = ",
@@ -4279,9 +4279,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  (A : PhysProof.UnboundedOperator H),\n  (\u2203 S, S.IsContraction \u2227 \u2191S.generator.graph = \u2191A.graph) \u2194\n    A.IsClosed \u2227\n      (\u2200 (x : \u21a5A.domain), (inner \u2102 (A.toFun x) \u2191x).re \u2264 0) \u2227 \u2203 r, 0 < r \u2227 Function.Surjective \u21d1(A.shiftByScalar \u2191r)",
-      "pantograph_fqn": "PhysProof.lumer_phillips"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -4471,7 +4469,44 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "key_symbols": [
+        {
+          "name": "CompleteSpace",
+          "module": "Mathlib.Topology.UniformSpace.Cauchy",
+          "type_preview": "(\u03b1 : Type u) \u2192 [UniformSpace \u03b1] \u2192 Prop"
+        },
+        {
+          "name": "Continuous",
+          "module": "Mathlib.Topology.Defs.Basic",
+          "type_preview": "{X : Type u} \u2192 {Y : Type v} \u2192 [TopologicalSpace X] \u2192 [TopologicalSpace Y] \u2192 (X \u2192 Y) \u2192 Prop"
+        },
+        {
+          "name": "InnerProductSpace",
+          "module": "Mathlib.Analysis.InnerProductSpace.Defs",
+          "type_preview": "(\ud835\udd5c : Type u_4) \u2192 (E : Type u_5) \u2192 [RCLike \ud835\udd5c] \u2192 [SeminormedAddCommGroup E] \u2192 Type (max u_4 u_5)"
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "module": "Mathlib.Analysis.Normed.Group.Defs",
+          "type_preview": "Type u_8 \u2192 Type u_8"
+        },
+        {
+          "name": "PhysProof.ProjectionValuedMeasure",
+          "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+          "type_preview": "(H : Type u_2) \u2192 [inst : NormedAddCommGroup H] \u2192 [InnerProductSpace \u2102 H] \u2192 [CompleteSpace H] \u2192 Type "
+        },
+        {
+          "name": "Set",
+          "module": "Mathlib.Data.Set.Defs",
+          "type_preview": "Type u \u2192 Type u"
+        },
+        {
+          "name": "Set.Ico",
+          "module": "Mathlib.Order.Interval.Set.Defs",
+          "type_preview": "{\u03b1 : Type u_1} \u2192 [Preorder \u03b1] \u2192 \u03b1 \u2192 \u03b1 \u2192 Set \u03b1"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -4710,8 +4745,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "key_symbols": [],
-      "suggested_imports": []
+      "key_symbols": []
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -4750,8 +4784,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "key_symbols": [],
-      "suggested_imports": []
+      "key_symbols": []
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -4790,8 +4823,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "key_symbols": [],
-      "suggested_imports": []
+      "key_symbols": []
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -4867,7 +4899,14 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "key_symbols": [
+        {
+          "name": "One",
+          "module": "Init.Prelude",
+          "type_preview": "Type u \u2192 Type u"
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -4906,8 +4945,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "key_symbols": [],
-      "suggested_imports": []
+      "key_symbols": []
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -4946,8 +4984,7 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "key_symbols": [],
-      "suggested_imports": []
+      "key_symbols": []
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -4986,8 +5023,6 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  (E : PhysProof.ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d),\n  0 \u2264 C \u2192 (\u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) \u2192 Continuous f \u2192 \u2200 (x : H), CauchySeq fun n => (E.stepApprox f n) x",
-      "pantograph_fqn": "PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox",
       "key_symbols": [
         {
           "name": "CauchySeq",
@@ -5019,13 +5054,6 @@
           "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
           "type_preview": "(H : Type u_2) \u2192 [inst : NormedAddCommGroup H] \u2192 [InnerProductSpace \u2102 H] \u2192 [CompleteSpace H] \u2192 Type "
         }
-      ],
-      "suggested_imports": [
-        "import Mathlib.Analysis.InnerProductSpace.Defs",
-        "import Mathlib.Analysis.Normed.Group.Defs",
-        "import Mathlib.Topology.Defs.Basic",
-        "import Mathlib.Topology.UniformSpace.Cauchy",
-        "import PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
       ]
     },
     {
@@ -5102,7 +5130,29 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "key_symbols": [
+        {
+          "name": "CompleteSpace",
+          "module": "Mathlib.Topology.UniformSpace.Cauchy",
+          "type_preview": "(\u03b1 : Type u) \u2192 [UniformSpace \u03b1] \u2192 Prop"
+        },
+        {
+          "name": "InnerProductSpace",
+          "module": "Mathlib.Analysis.InnerProductSpace.Defs",
+          "type_preview": "(\ud835\udd5c : Type u_4) \u2192 (E : Type u_5) \u2192 [RCLike \ud835\udd5c] \u2192 [SeminormedAddCommGroup E] \u2192 Type (max u_4 u_5)"
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "module": "Mathlib.Analysis.Normed.Group.Defs",
+          "type_preview": "Type u_8 \u2192 Type u_8"
+        },
+        {
+          "name": "PhysProof.ProjectionValuedMeasure",
+          "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+          "type_preview": "(H : Type u_2) \u2192 [inst : NormedAddCommGroup H] \u2192 [InnerProductSpace \u2102 H] \u2192 [CompleteSpace H] \u2192 Type "
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5140,7 +5190,29 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "key_symbols": [
+        {
+          "name": "CompleteSpace",
+          "module": "Mathlib.Topology.UniformSpace.Cauchy",
+          "type_preview": "(\u03b1 : Type u) \u2192 [UniformSpace \u03b1] \u2192 Prop"
+        },
+        {
+          "name": "InnerProductSpace",
+          "module": "Mathlib.Analysis.InnerProductSpace.Defs",
+          "type_preview": "(\ud835\udd5c : Type u_4) \u2192 (E : Type u_5) \u2192 [RCLike \ud835\udd5c] \u2192 [SeminormedAddCommGroup E] \u2192 Type (max u_4 u_5)"
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "module": "Mathlib.Analysis.Normed.Group.Defs",
+          "type_preview": "Type u_8 \u2192 Type u_8"
+        },
+        {
+          "name": "PhysProof.ProjectionValuedMeasure",
+          "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+          "type_preview": "(H : Type u_2) \u2192 [inst : NormedAddCommGroup H] \u2192 [InnerProductSpace \u2102 H] \u2192 [CompleteSpace H] \u2192 Type "
+        }
+      ]
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5366,7 +5438,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "key_symbols": []
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -5545,7 +5618,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "key_symbols": []
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -6462,9 +6536,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  {A : PhysProof.UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : PhysProof.SpectralMeasure A hsa) (x : H),\n  Continuous fun t => (PhysProof.spectralUnitaryGroup E t).toClm x",
-      "pantograph_fqn": "PhysProof.spectralUnitaryGroup_strong_continuity"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
@@ -9637,7 +9709,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "key_symbols": []
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
@@ -15721,9 +15794,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "goal_state": "Nat.card \u21a5PhysProof.SMKernel = 6",
-      "pantograph_fqn": "PhysProof.smKernel_order"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
@@ -17123,7 +17194,34 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "key_symbols": [
+        {
+          "name": "CompleteSpace",
+          "module": "Mathlib.Topology.UniformSpace.Cauchy",
+          "type_preview": "(\u03b1 : Type u) \u2192 [UniformSpace \u03b1] \u2192 Prop"
+        },
+        {
+          "name": "DecidableEq",
+          "module": "Init.Prelude",
+          "type_preview": "Sort u \u2192 Sort (max 1 u)"
+        },
+        {
+          "name": "Fintype",
+          "module": "Mathlib.Data.Fintype.Defs",
+          "type_preview": "Type u_4 \u2192 Type u_4"
+        },
+        {
+          "name": "InnerProductSpace",
+          "module": "Mathlib.Analysis.InnerProductSpace.Defs",
+          "type_preview": "(\ud835\udd5c : Type u_4) \u2192 (E : Type u_5) \u2192 [RCLike \ud835\udd5c] \u2192 [SeminormedAddCommGroup E] \u2192 Type (max u_4 u_5)"
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "module": "Mathlib.Analysis.Normed.Group.Defs",
+          "type_preview": "Type u_8 \u2192 Type u_8"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -17165,7 +17263,44 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "key_symbols": [
+        {
+          "name": "CompleteSpace",
+          "module": "Mathlib.Topology.UniformSpace.Cauchy",
+          "type_preview": "(\u03b1 : Type u) \u2192 [UniformSpace \u03b1] \u2192 Prop"
+        },
+        {
+          "name": "DecidableEq",
+          "module": "Init.Prelude",
+          "type_preview": "Sort u \u2192 Sort (max 1 u)"
+        },
+        {
+          "name": "Fintype",
+          "module": "Mathlib.Data.Fintype.Defs",
+          "type_preview": "Type u_4 \u2192 Type u_4"
+        },
+        {
+          "name": "InnerProductSpace",
+          "module": "Mathlib.Analysis.InnerProductSpace.Defs",
+          "type_preview": "(\ud835\udd5c : Type u_4) \u2192 (E : Type u_5) \u2192 [RCLike \ud835\udd5c] \u2192 [SeminormedAddCommGroup E] \u2192 Type (max u_4 u_5)"
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "module": "Mathlib.Analysis.Normed.Group.Defs",
+          "type_preview": "Type u_8 \u2192 Type u_8"
+        },
+        {
+          "name": "PhysProof.MinkowskiSpace",
+          "module": "PhysProof.Physics.QFT.Axioms.PoincareGroup",
+          "type_preview": "Type"
+        },
+        {
+          "name": "PhysProof.WightmanTheory",
+          "module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+          "type_preview": "(FieldIndex : Type u_1) \u2192\n  [Fintype FieldIndex] \u2192\n    [DecidableEq FieldIndex] \u2192\n      (H : Type u_"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -17259,7 +17394,44 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "key_symbols": [
+        {
+          "name": "CompleteSpace",
+          "module": "Mathlib.Topology.UniformSpace.Cauchy",
+          "type_preview": "(\u03b1 : Type u) \u2192 [UniformSpace \u03b1] \u2192 Prop"
+        },
+        {
+          "name": "DecidableEq",
+          "module": "Init.Prelude",
+          "type_preview": "Sort u \u2192 Sort (max 1 u)"
+        },
+        {
+          "name": "Fintype",
+          "module": "Mathlib.Data.Fintype.Defs",
+          "type_preview": "Type u_4 \u2192 Type u_4"
+        },
+        {
+          "name": "InnerProductSpace",
+          "module": "Mathlib.Analysis.InnerProductSpace.Defs",
+          "type_preview": "(\ud835\udd5c : Type u_4) \u2192 (E : Type u_5) \u2192 [RCLike \ud835\udd5c] \u2192 [SeminormedAddCommGroup E] \u2192 Type (max u_4 u_5)"
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "module": "Mathlib.Analysis.Normed.Group.Defs",
+          "type_preview": "Type u_8 \u2192 Type u_8"
+        },
+        {
+          "name": "PhysProof.MinkowskiSpace",
+          "module": "PhysProof.Physics.QFT.Axioms.PoincareGroup",
+          "type_preview": "Type"
+        },
+        {
+          "name": "PhysProof.WightmanTheory",
+          "module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+          "type_preview": "(FieldIndex : Type u_1) \u2192\n  [Fintype FieldIndex] \u2192\n    [DecidableEq FieldIndex] \u2192\n      (H : Type u_"
+        }
+      ]
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
@@ -31013,8 +31185,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 450
-  }
+  ]
 }

@@ -6,7 +6,7 @@ PhysProof is a [Lean 4](https://lean-lang.org/) + [Mathlib](https://leanprover-c
 
 Every definition typechecks. Every `sorry` is a precisely typed hole documenting exactly what remains to be proven.
 
-**Dashboard:** [physproof.thisness.us](https://physproof.thisness.us/) | **[CLAUDE.md](CLAUDE.md)** | **[The First 100 Proofs](FUN-100-DONE.md)** | **[Proofs 101-200](CRAZY-200-DONE.md)** | **[Proofs 201-302](CURIOUS-300-DONE.md)**
+**Dashboard:** [physproof.thisness.us](https://physproof.thisness.us/) | **[CLAUDE.md](CLAUDE.md)** | **[The First 100 Proofs](FUN-100-DONE.md)** | **[Proofs 101-200](CRAZY-200-DONE.md)** | **[Proofs 201-302](CURIOUS-300-DONE.md)** | **[Proofs 303-400](DEEP-400-DONE.md)**
 
 ---
 
@@ -129,11 +129,11 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 |--------|-------|
 | Lean source files | 128 |
 | Lines of Lean | 77791 |
-| External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (83 files, CPTP + SSA + entropy) |
-| Open sorrys | 148 (precisely typed) |
-| Proven (sorry -> done) | 371 |
+| External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
+| Open sorrys | 149 (precisely typed) |
+| Proven (sorry -> done) | 446 |
 | Declarations | 2037 (+3497 auto-generated) |
-| Dashboard nodes | 99 (across 7 phases) |
+| Dashboard nodes | 136 (across 10 phases) |
 | Development sessions | 128 |
 | Integrity checks | 14 dimensions (automated) |
 | Build status | Clean (`lake build` passes) |
@@ -177,7 +177,7 @@ Wheeler-DeWitt equation ──→ Problem of time ──→ Dimensional emergenc
 
 ## Build order
 
-Three parallel tracks converge at the Wightman axioms, then diverge into physics and information theory. Track F builds pregeometry independently, connecting to both Tracks B and E:
+Eight parallel tracks converge at the Wightman axioms, then diverge into physics and information theory. Track F builds computable analysis, Track G builds pregeometry, and Track H builds grand unification:
 
 ```
 Track A (Analysis):       Unbounded Ops → Spectrum → PVM → Spectral Theorem → Stone's → Hilbert-Schmidt → Perron-Frobenius
@@ -194,9 +194,10 @@ Track E (Information):    Kolmogorov → Solomonoff → Bekenstein → Construct
 Track F (Computable):     ComputableReal → CertifiedApprox → FiniteDimSpectral → Phase 7: Neural Verification
 Track G (Pregeometry):    Causal Sets → Faithful Embedding → Regge → Tensor Networks → LCQFT
                           Jacobson → Wheeler-DeWitt → Dimensional Emergence → Phase 8: Pregeometry Capstone
+Track H (GUT):            SM Group → SU(5) → Pati-Salam → Spin(10) → Anomaly → Breaking → Coupling → Grand Unification
 ```
 
-Tracks A-C build the physics. Track D builds computation. Track E bridges information. Track F verifies computability. Track G builds pregeometry (spacetime from bits).
+Tracks A-C build the physics. Track D builds computation. Track E bridges information. Track F verifies computability. Track G builds pregeometry (spacetime from bits). Track H builds grand unification (SM embeds into simple Lie group).
 
 ## Source tree
 
@@ -243,6 +244,12 @@ PhysProof/
       ReggeCalculus.lean                Simplicial geometry, deficit angles, Regge action
       TensorNetwork.lean                MERA structure, bond dimension, HaPPY code
       DimensionalEmergence.lean         Graph dimension, law without law, dimensional emergence
+    ComputableAnalysis/                  Verified computation meets physical prediction
+      ComputableReal.lean               Computable real numbers, arithmetic, error bounds
+      CertifiedApproximation.lean       Certified approximation framework
+      FiniteDimSpectral.lean            Computable eigenvalues for rational Hermitian matrices
+      NeuralApproximation.lean          Universal approximation with certified error
+      PredictionEquivalence.lean        Physical predictions are computable
 
   Analysis/                             Functional analysis infrastructure
     UnboundedOperator/                  The backbone of quantum mechanics
@@ -283,6 +290,14 @@ PhysProof/
       JacobsonDerivation.lean           Einstein equations from thermodynamics (Clausius + Bekenstein + Raychaudhuri)
       WheelerDeWitt.lean                Minisuperspace Wheeler-DeWitt equation HΨ=0, problem of time
     CondensedMatter/                    Crystals, tight-binding, Bloch theory, band gap
+    GUT/                                Grand Unified Theory
+      StandardModelGroup.lean           SM gauge group (SU(3)×SU(2)×U(1))/Z₆
+      GeorgiGlashow.lean                SU(5) GUT: SM ↪ SU(5) embedding
+      PatiSalam.lean                    Pati-Salam: SU(4)×SU(2)×SU(2)
+      Spin10Model.lean                  Spin(10) GUT: one spinor = one generation
+      AnomalyCancellation.lean          Gauge anomaly cancellation (proved!)
+      SymmetryBreaking.lean             Higgs mechanism, VEV stabilizer, FMS
+      CouplingUnification.lean          Running couplings, β-functions, unification
     QFT/
       Axioms/                           THE 7 WIGHTMAN AXIOMS, OS, Haag-Kastler, Poincare, LCQFT
         LCQFT.lean                      Locally covariant QFT functor Loc → Obs (Brunetti-Fredenhagen-Verch)
@@ -307,11 +322,12 @@ PhysProof/
     NeuralVerification.lean             Verified neural nets as gap detectors
     HolographicEntropy.lean             Ryu-Takayanagi, covariant entropy bound, Casini's proof
     PregeometryTarget.lean              Capstone: spacetime emerges from information (typed sorry)
+    GrandUnification.lean               THE Grand Unified Proof capstone
 ```
 
 ## Selected proven results
 
-371 of 491 declarations have been proved. Highlights:
+446 of 595 declarations have been proved. Highlights:
 
 **Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `functionalCalculus_comp` (f(T)g(T) = (fg)(T)), `spectralUnitaryGroup_inner_continuous` (Stone's forward continuity), `hille_yosida_forward` (contraction semigroup → resolvent bound, sorry-free)
 
@@ -361,7 +377,7 @@ No proof assistant has ever formalized:
 
 PhysProof is developed through [Claude Code](https://claude.com/claude-code) sessions, often with parallel sub-agents working on independent proof targets in isolated git worktrees.
 
-**`make session`** prepares a comprehensive briefing: builds the project, runs 13 integrity checks in parallel, scans sorrys with dependency-aware scoring, fetches Hypothesis annotations, synthesizes journal history, and captures all 74 Lean source files for context. The briefing guides which targets to work on based on what blocks the most downstream progress.
+**`make session`** prepares a comprehensive briefing: builds the project, runs 13 integrity checks in parallel, scans sorrys with dependency-aware scoring, fetches Hypothesis annotations, synthesizes journal history, and captures all 128 Lean source files for context. The briefing guides which targets to work on based on what blocks the most downstream progress.
 
 **`make end MSG="..."`** wraps up: scans sorrys, checks for vacuous/signature/contagion regressions (catching problems BEFORE commit), generates `assert_no_sorry` regression guards, updates CLAUDE.md and README.md, validates journal completeness (9 required sections), commits and pushes to Forgejo, syncs the dashboard and SourceHut mirror, and emits a rich session recap to the [live feed](https://physproof.thisness.us/live) naming each theorem proved.
 
@@ -369,7 +385,7 @@ PhysProof is developed through [Claude Code](https://claude.com/claude-code) ses
 
 The [live dashboard](https://physproof.thisness.us/live) shows real-time activity — proof attempts, Mathlib discoveries, strategy pivots, and milestone completions. Infrastructure events (CPU/memory metrics) are filtered by default.
 
-101 sessions have been completed, producing 101 detailed journals documenting proof strategies, difficulty calibrations, Mathlib lemma discoveries, and connections to the mass gap.
+128 sessions have been completed, producing 128 detailed journals documenting proof strategies, difficulty calibrations, Mathlib lemma discoveries, and connections to the mass gap.
 
 **Additional workflow commands:**
 
@@ -425,9 +441,10 @@ Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`,
 | 3 | Fock space + free field mass gap | Partially blocked by Tier 2 |
 | 4 | Free scalar field satisfies all 7 Wightman axioms | Future |
 | 5 | Yang-Mills mass gap | Beyond current mathematical knowledge |
-| 6 | Information foundations + digital physics | In progress -- 17 nodes, Bell's theorem proved |
+| 6 | Information foundations + digital physics | In progress -- 21 nodes, Bell's theorem proved |
 | 7 | Computable physics + neural verification | In progress -- 6 nodes |
 | 8 | Pregeometry: spacetime from information | Scaffolded -- 10 nodes, definitions + typed sorrys |
+| 9 | Grand Unified Theory (SM → SU(5) → Spin(10)) | In progress -- 8 nodes, anomaly cancellation proved |
 
 ## License
 

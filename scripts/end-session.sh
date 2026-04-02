@@ -154,24 +154,6 @@ PID_CONTAGION=$!
 ) > "$TMPDIR_END/bridge-output" &
 PID_BRIDGE=$!
 
-# 7. Pantograph trace analysis (proof search trees → journal sections + patterns)
-PANTOGRAPH_BIN="/home/mischa/projects/Pantograph/.lake/build/bin/repl"
-if [ -x "$PANTOGRAPH_BIN" ]; then
-    (
-        python3 scripts/pantograph-trace.py --markdown --update-patterns 2>/dev/null || echo "(trace analysis skipped)"
-    ) > "$TMPDIR_END/pantograph-trace" &
-    PID_PANTO_TRACE=$!
-
-    # 8. Pantograph calibration (empirical difficulty measurement)
-    (
-        python3 scripts/pantograph-calibrate.py --update 2>/dev/null || echo "(calibration skipped)"
-    ) > "$TMPDIR_END/pantograph-calibrate" &
-    PID_PANTO_CALIBRATE=$!
-else
-    PID_PANTO_TRACE=""
-    PID_PANTO_CALIBRATE=""
-fi
-
 # Wait for Phase A
 wait $PID_SORRY      || echo "  (sorry scan failed)"
 wait $PID_REFS       || echo "  (reference scan failed)"
@@ -179,16 +161,6 @@ wait $PID_VACUOUS    || echo "  (vacuous check failed)"
 wait $PID_SIG_DRIFT  || echo "  (signature drift failed)"
 wait $PID_CONTAGION  || echo "  (contagion check failed)"
 wait $PID_BRIDGE     || echo "  (journal bridge failed)"
-
-# Wait for Pantograph jobs (if running)
-if [ -n "${PID_PANTO_TRACE:-}" ]; then
-    wait $PID_PANTO_TRACE     || echo "  (pantograph trace failed)"
-    wait $PID_PANTO_CALIBRATE || echo "  (pantograph calibration failed)"
-    PANTO_TRACE_OUT=$(cat "$TMPDIR_END/pantograph-trace" 2>/dev/null || echo "")
-    PANTO_CALIBRATE_OUT=$(cat "$TMPDIR_END/pantograph-calibrate" 2>/dev/null || echo "")
-    echo "  Pantograph trace: $(echo "$PANTO_TRACE_OUT" | head -1)"
-    echo "  Pantograph calibration: $(echo "$PANTO_CALIBRATE_OUT" | tail -1)"
-fi
 
 # Read Phase A results
 IFS='|' read -r TOTAL DONE READY < "$TMPDIR_END/sorry-stats" || { TOTAL=0; DONE=0; READY=0; }
@@ -411,14 +383,6 @@ if [ -f "$ACTIVITY_LOG" ]; then
     fi
 fi
 
-# Pantograph checkpoint pruning (remove checkpoints older than 5 sessions)
-if [ -d .proof-checkpoints ] && [ -x "$PANTOGRAPH_BIN" ]; then
-    PRUNE_OUT=$(bash scripts/pantograph-pickle.sh prune --max-age 5 2>/dev/null || echo "")
-    if [ -n "$PRUNE_OUT" ]; then
-        echo "  Checkpoints: $PRUNE_OUT"
-    fi
-fi
-
 # Worktree cleanup
 WORKTREE_COUNT=0
 while IFS= read -r wt_path; do
@@ -465,7 +429,6 @@ echo "-> Phase D: Committing + pushing..."
 git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db .audit-db .references-db .contagion-db \
     .signature-registry .proof-metrics-db JOURNAL/ JOURNAL/session-*.md scripts/ \
     dashboard/ dashboard-v2/ \
-    .tactic-index.json .proof-patterns.json .tactic-invocations.json \
     Makefile lakefile.toml lean-toolchain PhysProof.lean README.md .gitignore \
     .claude/sessions/ docs/ .devlog/ Linter.lean tests/ 2>/dev/null || true
 

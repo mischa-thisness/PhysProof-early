@@ -132,7 +132,7 @@ python3 scripts/attempt-log.py <name> --suggest     # show what NOT to try
 **`make end MSG="session NNN: what was done"`** — Wraps up the session. Pipeline:
 
 - **Phase A (parallel scans):** sorry scan, reference scan, vacuous regression check, signature drift snapshot, axiom contagion check, journal bridge
-- **Phase B (parallel artifacts):** sorry regression guards (`assert_no_sorry`), CLAUDE.md + README.md update, journal completeness validation (checks for all 9 required sections), sorry documentation coverage report
+- **Phase B (parallel artifacts):** sorry regression guards (`assert_no_sorry`), CLAUDE.md + README.md update, journal completeness validation (checks for all 12 required sections), sorry documentation coverage report
 - **Phase C (cleanup):** stale worktree removal + orphan branch cleanup
 - **Phase D (commit):** `git add` all project files (including `.references-db`, `.contagion-db`, `.signature-registry`) + `git commit` + `git push origin main`
 - **Phase E (parallel sync + emit):** dashboard sync, SourceHut sync, rich session recap emit (auto-generated from journal sorry status changes — names each proved theorem), individual `proved` events for the live feed, usage limit refresh
@@ -198,7 +198,7 @@ Session NNN Close-Out:
 ### Dashboard
 
 Live at **https://physproof.thisness.us/** — 2 views: graph (`/`), live feed (`/live`).
-Graph shows 88 nodes across 7 phases. Clicking a node shows its sorry details inline. Critical path edges render in blue. Nodes with `status:"planned"` render with dashed borders.
+Graph shows 136 nodes across 10 phases (phases 0-9). Clicking a node shows its sorry details inline. Critical path edges render in blue. Nodes with `status:"planned"` render with dashed borders.
 
 - **Code**: `dashboard/src/index.js` (single Cloudflare Worker, all views inline)
 - **Smoke test**: Before making any dashboard changes, ensure `tests/dashboard-smoke.js` exists (create it if not — see Dashboard Smoke Test below). After every dashboard edit, run the smoke test. If it fails, diagnose and fix before moving on. Never commit a failing state.
@@ -313,6 +313,7 @@ PhysProof/
 │   │   │   ├── GapDetector.lean                # BF programs for spectral gap detection
 │   │   │   ├── TuringComplete.lean             # BF Turing completeness (RM simulation)
 │   │   │   ├── GapCorrectness.lean             # BF programs compute hasGap correctly
+│   │   │   ├── GapCorrectnessComputation.lean  # Certified gap computation (Phase 7)
 │   │   │   ├── ItFromBit.lean                  # Wheeler's "It from Bit" capstone
 │   │   │   └── HardwareInTheLoop.lean         # Bridge: BF computation ↔ physical hardware (Phase 6)
 │   │   ├── Metatheory/                          # Lean4Lean: verified kernel types (Phase 9)
@@ -334,7 +335,14 @@ PhysProof/
 │   │   │   ├── Redundancy.lean                 # Redundancy R_δ, QD condition, info plateau (Phase 6D)
 │   │   │   ├── SpectrumBroadcast.lean          # Spectrum broadcast structure, strong QD (Phase 6D)
 │   │   │   ├── Envariance.lean                 # Environment-assisted invariance, Born rule derivation (Phase 6D)
-│   │   │   └── NonlocalRealism.lean            # Bell + QD → "It from Bit" ≠ LHV (Phase 6D)
+│   │   │   ├── NonlocalRealism.lean            # Bell + QD → "It from Bit" ≠ LHV (Phase 6D)
+│   │   │   └── QuantumInfoBridge.lean          # Bridge to Lean-QuantumInfo: CPTP, SSA (Phase 6D)
+│   │   ├── ComputableAnalysis/
+│   │   │   ├── ComputableReal.lean             # Computable real numbers, arithmetic (Phase 7)
+│   │   │   ├── CertifiedApproximation.lean     # Certified approximation framework (Phase 7)
+│   │   │   ├── FiniteDimSpectral.lean          # Computable eigenvalues for Hermitian matrices (Phase 7)
+│   │   │   ├── NeuralApproximation.lean        # Universal approximation with certified error (Phase 7)
+│   │   │   └── PredictionEquivalence.lean      # Physical predictions are computable (Phase 7)
 │   │   └── Pregeometry/
 │   │       ├── CausalSet.lean                  # Causal sets as LocallyFiniteOrder (Phase 6F)
 │   │       ├── FaithfulEmbedding.lean          # Embedding causets in Lorentzian manifolds (Phase 6F)
@@ -515,24 +523,24 @@ Track F (Computable):      ComputableReal → CertifiedApprox ──────
 Track G (Pregeometry):     Causal Sets → Faithful Embedding → Regge ───→ Phase 8 (Pregeometry Capstone) │
                            Tensor Networks → Holographic Entropy ──────→                                 │
                            LCQFT → Jacobson → Wheeler-DeWitt ─────────→                                 │
-Track H (GUT):             SM Group → SU(5) → PS → Spin(10) ──────────→ Phase 8 (Grand Unification) ←──┘
+Track H (GUT):             SM Group → SU(5) → PS → Spin(10) ──────────→ Phase 9 (Grand Unification) ←──┘
                            Anomaly → Symmetry Breaking → Coupling ─────→
 ```
 
 **Key dependency facts:**
 - Phase 4 (free field) does NOT depend on Phase 2 (geometry). The free field uses: one-particle Hilbert space → Fock space → field operators → Wightman. No bundles or connections needed.
 - Phase 2 feeds only into Phase 5 (the Yang-Mills theorem statement).
-- Tracks A-H can be developed independently and in parallel (except Phase 8 capstone depends on Phase 5).
+- Tracks A-H can be developed independently and in parallel (except Phase 9 capstone depends on Phase 5).
 - Phase 6 depends on Track D (It from Bit) but NOT on Tracks A-C.
 - Phase 7 (Computable Physics) depends on Phase 6 (certified approximation needs Bekenstein/Landauer).
 - Phase 8 (Pregeometry) depends on Phase 6 (Bekenstein, Bell) but NOT on Phase 7.
-- Phase 8 (Grand Unification) depends on Phase 2 (Lie groups) and Phase 5 (mass gap theorem), but Track H can be developed independently up to the capstone.
+- Phase 9 (Grand Unification) depends on Phase 2 (Lie groups) and Phase 5 (mass gap theorem), but Track H can be developed independently up to the capstone.
 
 Each phase must `lake build` successfully before starting the next phase in its track.
 
 ### Phase 0: Project Skeleton (COMPLETE)
 
-All 103 files exist with correct imports and type signatures. `lake build` succeeds.
+All 128 files exist with correct imports and type signatures. `lake build` succeeds.
 
 ### Phases 1-5: Read the Source Files
 
@@ -566,7 +574,7 @@ Key concepts: `UnboundedOperator` structure, adjoint/self-adjoint (symmetric ≠
 
 **File:** `Targets/YangMillsMassGap.lean` — `yang_mills_existence_and_mass_gap`. Read the source for current statement.
 
-### Phase 6: Information Foundations (17 nodes)
+### Phase 6: Information Foundations (21 nodes)
 
 The information-theoretic bridge between computation and physics.
 
@@ -627,7 +635,7 @@ Wheeler's full program: spacetime itself emerges from bits.
 - `Targets/HolographicEntropy.lean` — Ryu-Takayanagi formula, Bousso bound, Casini's proof
 - `Targets/PregeometryTarget.lean` — The full thesis: spacetime emerges from information
 
-### Phase 8: Grand Unified Theory (8 nodes) — THE GRAND UNIFIED PROOF
+### Phase 9: Grand Unified Theory (8 nodes) — THE GRAND UNIFIED PROOF
 
 The Standard Model embeds into a simple Lie group. Three levels of unification.
 
@@ -1051,7 +1059,7 @@ Every sorry should have a `-- SORRY STATUS:` block (see Sorry Documentation sect
 
 #### @[csimp] / Compiler Trust Scan (`csimp-scan.sh`)
 
-The `@[csimp]` attribute can **smuggle axioms into proofs** without `#print axioms` detecting them ([lean4#7463](https://github.com/leanprover/lean4/issues/7463)). A `@[csimp]` theorem depending on `sorry` or a false axiom silently pollutes `native_decide` proofs. This scan also checks `@[implemented_by]` and `@[extern]` (same attack surface) and counts `native_decide` usage. Currently PhysProof has 0 compiler-trust declarations but 51 `native_decide` uses.
+The `@[csimp]` attribute can **smuggle axioms into proofs** without `#print axioms` detecting them ([lean4#7463](https://github.com/leanprover/lean4/issues/7463)). A `@[csimp]` theorem depending on `sorry` or a false axiom silently pollutes `native_decide` proofs. This scan also checks `@[implemented_by]` and `@[extern]` (same attack surface) and counts `native_decide` usage. Currently PhysProof has 0 compiler-trust declarations but 71 `native_decide` uses.
 
 #### #lint — All Env Linters (`run-lint.sh`)
 
@@ -1083,7 +1091,7 @@ Checks for import anti-patterns:
 - **Heavy imports**: files with >8 import statements
 - **Duplicate imports**: same import appearing twice in a file
 
-Currently 34 files use `import Mathlib` — these should be progressively narrowed.
+Currently 42 files use `import Mathlib` — these should be progressively narrowed.
 
 #### Full Axiom Audit (`axiom-audit.sh`)
 

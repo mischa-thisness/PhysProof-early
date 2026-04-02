@@ -3556,7 +3556,7 @@ function renderDetail() {
     }
   }
 
-  // -- Pantograph intelligence sections --
+  // -- Sorry intelligence sections (proof replay, attempt history, dead ends, difficulty) --
   var allSorrysPI = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
   var nodePathPI = n.file ? n.file.replace(/\.lean$/, '') : '';
   var nodeSorrysPI = nodePathPI ? allSorrysPI.filter(function(s) {
