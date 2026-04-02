@@ -20,7 +20,7 @@
 #   Phase B: Documentation + artifacts
 #     7. Auto-generate sorry regression guards
 #     8. Update CLAUDE.md dynamic section
-#     9. Validate journal completeness (11 required sections)
+#     9. Validate journal completeness (12 required sections)
 #    10. Sorry documentation coverage report
 #
 #   Phase C: Cleanup
@@ -320,6 +320,8 @@ import re, sys
 REQUIRED = [
     'Goal',
     'What we proved',
+    'What we advanced',
+    'Session audit',
     'Sorry status changes',
     'What should happen next',
     'What worked',
@@ -327,6 +329,7 @@ REQUIRED = [
     'Difficulty calibration',
     'Files modified',
     'How this connects to the mass gap',
+    'What was strange',
 ]
 
 with open('$LATEST') as f:
@@ -343,10 +346,13 @@ for section in REQUIRED:
         # Try common variants
         variants = {
             'What we proved': ['What I proved', 'Progress'],
+            'What we advanced': ['What we advanced but didn', 'What I advanced'],
+            'Session audit': ['Session audit (17 dimensions)', 'Session audit (14 dimensions)', 'Session audit (13 dimensions)', 'Integrity'],
             'What should happen next': ['Next session should', 'Next session'],
             'What worked': [\"What worked / what didn't\", \"What didn't work\"],
             'How this connects to the mass gap': ['Mass gap'],
             'Sorry status changes': ['Sorry status'],
+            'What was strange': ['What was strange or interesting', 'The strange thing', 'What was interesting'],
         }
         matched = False
         for v in variants.get(section, []):

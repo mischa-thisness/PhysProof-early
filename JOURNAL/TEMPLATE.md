@@ -17,26 +17,30 @@ But: "- `hermiteFunction_orthonormal` — Hermite functions form an orthonormal 
 ## What we advanced but didn't complete
 Partial progress with SPECIFIC blockers. Not "stuck on X" but "X needs Y which needs Z because..."
 
-## Session audit (13 dimensions)
+## Session audit (17 dimensions)
 Report results from ALL integrity checks. Copy the summary lines from the session
 briefing's "Integrity check" section, plus note any manual audit observations.
 Format:
 
-| Check | Result |
-|-------|--------|
-| Audit scan | N findings (0 critical, 0 high, N medium) |
-| Vacuous | N findings |
-| Axiom trace | milestone_name: sorryAx/no sorryAx, CLEAN/UNEXPECTED |
-| Axiom contagion | N sorry'd defs, M downstream poisoned |
-| Dependency graph | N issues |
-| Signature drift | CLEAN / N drifts detected |
-| Sorry docs | N% coverage |
-| @[csimp] scan | N compiler-trust decls, M native_decide uses |
-| #lint | Found N errors in M declarations with K linters |
-| Import hygiene | N files, M nuclear imports, K heavy |
-| Full axiom audit | N declarations, M with sorry, K false-done |
-| Environment replay | CLEAN / N errors / SKIPPED |
-| Proof metrics | N proved, avg depth M, max depth K |
+| # | Check | Result |
+|---|-------|--------|
+| 1 | Audit scan | N findings (0 critical, 0 high, N medium) |
+| 2 | Vacuous | N findings |
+| 3 | Axiom trace | milestone_name: sorryAx/no sorryAx, CLEAN/UNEXPECTED |
+| 4 | Axiom contagion | N sorry'd defs, M downstream poisoned, K critical |
+| 5 | Dependency graph | N issues |
+| 6 | Signature drift | CLEAN / N drifts detected |
+| 7 | Sorry docs | N% coverage |
+| 8 | @[csimp] scan | N compiler-trust decls, M native_decide uses |
+| 9 | #lint | Found N errors in M declarations with K linters |
+| 10 | Import hygiene | N files, M nuclear imports, K heavy |
+| 11 | Full axiom audit | N declarations, M with sorry, K false-done |
+| 12 | Environment replay | CLEAN / N errors / SKIPPED |
+| 13 | Proof metrics | N proved, avg depth M, max depth K |
+| 14 | Noncomputable | N declarations, L1=K violations |
+| 15 | Structure fields | N True placeholders (K critical), M tainted done |
+| 16 | Tautology | N findings (K high, M medium), J false-done |
+| 17 | Instance sorrys | N instances, M sorry'd fields (K critical) |
 
 Manual observations: translation fidelity, simp health, typeclass diamonds.
 

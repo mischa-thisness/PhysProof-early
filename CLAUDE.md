@@ -1251,7 +1251,7 @@ The ancillary purpose of PhysProof is to demonstrate **Continuous Learning** —
 
 ### Session Journal Requirements
 
-Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JOURNAL/TEMPLATE.md` (16 sections). The **required minimum** (always include these):
+Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JOURNAL/TEMPLATE.md` (20 sections). The **required minimum** (always include these):
 
 1. **Goal** — what was targeted and why
 2. **What we proved** — per agent for parallel sessions, with strategy summaries
