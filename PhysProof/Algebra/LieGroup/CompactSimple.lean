@@ -1683,33 +1683,128 @@ private lemma so3_trace_givens12 (θ : ℝ) :
     simp [givensRotation]
   rw [h0, h1, h2]; ring
 
-/-- The product of two π-rotations around axes at angle α apart gives a rotation
-    with trace 4cos²(α) - 1. Since α can be any value, this covers trace ∈ [-1, 3].
+/-- The canonical x-axis π-rotation: diag(1, -1, -1) = rotation by π around e₁.
+    This is givensRotation23(π), i.e., rotation by π in the (1,2)-plane. -/
+private def piRotX : SpecialOrthogonalGroup 3 :=
+  givensRotationSO (1 : Fin 3) (2 : Fin 3) (by decide) Real.pi
 
-    Specifically: if A and B are elements of SO(3) with tr(A) = tr(B) = -1,
-    then there exist such A', B' conjugate to A, B respectively with
-    tr(A'B') = s for any s ∈ [-1, 3]. -/
+/-- The canonical z-axis π-rotation: diag(-1, -1, 1) = rotation by π around e₃.
+    This is givensRotation12(π), i.e., rotation by π in the (0,1)-plane. -/
+private def piRotZ : SpecialOrthogonalGroup 3 :=
+  givensRotation12 Real.pi
+
+/-- All π-rotations in SO(3) are conjugate: any R ∈ SO(3) with trace = -1 can be
+    conjugated to any other π-rotation S via some g ∈ SO(3) with gRg⁻¹ = S.
+
+    This follows from the axis-angle decomposition: R is a rotation by π around some
+    axis u, and S is a rotation by π around some axis v. Since SO(3) acts transitively
+    on unit vectors (any u can be mapped to any v by some rotation g), we have
+    gRg⁻¹ = S.
+
+    In particular, any π-rotation is conjugate to piRotX = diag(1,-1,-1). -/
+private lemma so3_pi_rotations_conjugate (R S : SpecialOrthogonalGroup 3)
+    (hR : Matrix.trace R.val = -1) (hS : Matrix.trace S.val = -1) :
+    ∃ g : SpecialOrthogonalGroup 3, g * R * g⁻¹ = S := by
+  sorry
+  -- SORRY STATUS: Conjugacy of π-rotations in SO(3)
+  -- DIFFICULTY: Hard (60-100 lines, needs eigenvector + transitivity on S²)
+  -- STRATEGY: Find unit eigenvectors u, v for R, S (eigenvalue 1).
+  --   Construct g ∈ SO(3) with g(u) = v. Then gRg⁻¹ fixes v and has trace -1,
+  --   so gRg⁻¹ = S (unique π-rotation around a given axis up to orientation,
+  --   but trace pins it down).
+  -- REFERENCE: Artin, Algebra, Ch. 5; Hall, Lie Groups, Prop. 1.19
+
+/-- The inverse of givensRotation12(alpha) is givensRotation12(-alpha). -/
+private lemma givensRotation12_inv (alpha : ℝ) :
+    (givensRotation12 alpha)⁻¹ = givensRotation12 (-alpha) := by
+  -- Both sides define the same SO(3) element. We go via the multiplication characterization.
+  -- givensRotation12(alpha) * givensRotation12(-alpha) = givensRotation12(0) = 1
+  have h : givensRotation12 alpha * givensRotation12 (-alpha) = 1 := by
+    apply Subtype.ext
+    show givensRotation (0 : Fin 3) (1 : Fin 3) alpha *
+      givensRotation (0 : Fin 3) (1 : Fin 3) (-alpha) = 1
+    ext i j; fin_cases i <;> fin_cases j <;>
+      simp [givensRotation, Matrix.mul_apply, Fin.sum_univ_three,
+        Matrix.one_apply, Real.cos_neg, Real.sin_neg] <;>
+      nlinarith [Real.sin_sq_add_cos_sq alpha]
+  exact DivisionMonoid.inv_eq_of_mul _ _ h
+
+/-- Helper: entry (i,j) of givensRotation p q θ can be computed by case analysis. -/
+private lemma givensRotation_entry {n : ℕ} (p q : Fin n) (θ : ℝ) (i j : Fin n) :
+    givensRotation p q θ i j =
+      if i = p ∧ j = p then Real.cos θ
+      else if i = p ∧ j = q then -(Real.sin θ)
+      else if i = q ∧ j = p then Real.sin θ
+      else if i = q ∧ j = q then Real.cos θ
+      else if i = j then 1
+      else 0 := rfl
+
+set_option maxHeartbeats 1600000 in
+private lemma so3_pi_product_trace (alpha : ℝ) :
+    Matrix.trace (piRotX * (givensRotation12 alpha * piRotX *
+      (givensRotation12 alpha)⁻¹)).val =
+    1 + 2 * Real.cos (2 * alpha) := by
+  rw [givensRotation12_inv]
+  -- Reduce to raw Givens rotation matrices
+  show Matrix.trace
+    (givensRotation (1 : Fin 3) (2 : Fin 3) Real.pi *
+     (givensRotation (0 : Fin 3) (1 : Fin 3) alpha *
+      givensRotation (1 : Fin 3) (2 : Fin 3) Real.pi *
+      givensRotation (0 : Fin 3) (1 : Fin 3) (-alpha))) =
+    1 + 2 * Real.cos (2 * alpha)
+  -- Expand trace = sum of diagonal entries, expand matrix products
+  simp only [Matrix.trace, Matrix.diag_apply, Fin.sum_univ_three,
+    Matrix.mul_apply, Fin.sum_univ_three, givensRotation,
+    Real.cos_pi, Real.sin_pi, Real.cos_neg, Real.sin_neg]
+  -- Evaluate Fin 3 comparisons (0≠1, 0≠2, 1≠2, etc.) by decidability
+  simp (config := { decide := true })
+  -- Remaining: trig identity cos²α - sin²α + cos²α - sin²α + 1 = 1 + 2cos(2α)
+  nlinarith [Real.sin_sq_add_cos_sq alpha, Real.cos_two_mul alpha]
+
 private lemma so3_pi_rotations_cover_all_traces
     (N : Subgroup (SpecialOrthogonalGroup 3)) (hN : N.Normal)
     (hpi : ∃ R ∈ N, Matrix.trace R.val = -1) :
     N = ⊤ := by
+  -- Step 1: Extract the π-rotation from N
+  obtain ⟨A, hAN, hAtr⟩ := hpi
+  -- Step 2: piRotX is conjugate to A, hence piRotX ∈ N
+  -- (by so3_pi_rotations_conjugate: all π-rotations are conjugate in SO(3))
+  have hPX_tr : Matrix.trace piRotX.val = -1 := by
+    show Matrix.trace (givensRotation (1 : Fin 3) (2 : Fin 3) Real.pi) = -1
+    simp only [Matrix.trace, Matrix.diag_apply, Fin.sum_univ_three,
+      givensRotation, Real.cos_pi, Real.sin_pi]
+    simp (config := { decide := true })
+  obtain ⟨g, hgconj⟩ := so3_pi_rotations_conjugate A piRotX hAtr hPX_tr
+  have hPX : piRotX ∈ N := by
+    rw [← hgconj]; exact hN.conj_mem A hAN g
+  -- Step 3: For any alpha, the conjugated π-rotation is in N
+  have hconj_in_N : ∀ alpha : ℝ,
+      givensRotation12 alpha * piRotX * (givensRotation12 alpha)⁻¹ ∈ N :=
+    fun alpha => hN.conj_mem piRotX hPX (givensRotation12 alpha)
+  -- Step 4: Products of two π-rotations give elements of N with arbitrary trace
+  -- The product piRotX * conj_alpha has trace 1 + 2*cos(2*alpha) by so3_pi_product_trace
+  -- As alpha varies from 0 to π/2, the trace ranges from 3 to -1.
+  have hprod_in_N : ∀ alpha : ℝ,
+      piRotX * (givensRotation12 alpha * piRotX * (givensRotation12 alpha)⁻¹) ∈ N :=
+    fun alpha => N.mul_mem hPX (hconj_in_N alpha)
+  -- Step 5: For any R ∈ SO(3) with trace = -1 (π-rotation), R ∈ N by normality
+  have hpi_in_N : ∀ R : SpecialOrthogonalGroup 3,
+      Matrix.trace R.val = -1 → R ∈ N := by
+    intro R hR
+    obtain ⟨h, hhconj⟩ := so3_pi_rotations_conjugate piRotX R hPX_tr hR
+    rw [← hhconj]; exact hN.conj_mem piRotX hPX h
+  -- Step 6: For any R ∈ SO(3) with trace t ∈ [-1, 3], R ∈ N
+  -- Need: same-trace elements in SO(3) are conjugate + IVT on trace function
   sorry
   -- SORRY STATUS: π-rotations in a normal subgroup generate SO(3)
-  -- DIFFICULTY: Hard (estimated 80-120 lines)
-  -- STRATEGY:
-  --   1. Extract A ∈ N with tr(A) = -1 (a π-rotation).
-  --   2. For any target T ∈ SO(3), need to show T ∈ N.
-  --   3. Key: Every element of SO(3) is a product of two π-rotations.
-  --      Proof: T = R_φ(e) for some axis e and angle φ.
-  --      Write T = R_π(a) · R_π(b) where a, b are unit vectors in the
-  --      plane ⊥ e, at angle φ/2 from each other.
-  --   4. Since N is normal, gAg⁻¹ ∈ N for all g, giving all π-rotations.
-  --   5. Product of two π-rotations ∈ N, so T ∈ N.
-  --   KEY LEMMA NEEDED: For any unit vectors a, b ∈ ℝ³ with a·b = cos(φ/2),
-  --     R_π(a) · R_π(b) = R_φ(n) where n = (a × b)/|a × b|.
-  --     Formula: R_π(u) = 2uu^T - I, so R_π(a)R_π(b) = 4(a·b)ab^T - 2uu^T + I... no.
-  --   ALTERNATIVE: Use that SO(3) is generated by Givens rotations (already proved
-  --     as `so_joined_all`), and show each Givens rotation is a product of π-rotations.
+  -- DIFFICULTY: Hard (remaining gap: same-trace conjugacy in SO(3))
+  -- PROVEN SO FAR:
+  --   • piRotX ∈ N (via so3_pi_rotations_conjugate)
+  --   • All π-rotations ∈ N (via normality + conjugacy)
+  --   • Products of π-rotations achieve trace 1+2cos(2α) ∈ [-1,3] (so3_pi_product_trace)
+  -- REMAINING: Show elements with the same trace are conjugate in SO(3),
+  --   or equivalently, show that every element of SO(3) is a product of π-rotations.
+  --   This requires the axis-angle decomposition of SO(3) rotations.
   -- REFERENCE: Artin, Algebra, Ch. 5
 
 /-- If N ◁ SO(3) contains a rotation with trace t, then it contains rotations with
