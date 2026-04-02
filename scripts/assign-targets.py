@@ -3,7 +3,9 @@
 assign-targets.py — Partition proof targets into file-disjoint batches for parallel agents.
 
 Each batch contains sorrys from the same file so agents never conflict.
-Batches are ranked by total impact score (sum of individual sorry scores).
+Batches are ranked by total impact score (sum of individual sorry scores),
+with audit-informed bonuses for contagion chains, True placeholder fields,
+and sorry'd instances.
 
 Usage:
   python3 scripts/assign-targets.py                  # default: up to 12 batches
@@ -17,48 +19,23 @@ import sys
 import argparse
 import os
 
-DIFFICULTY_SCORES = {
-    'trivial': 1, 'easy': 2, 'medium': 3,
-    'hard': 5, 'very-hard': 8, 'unknown': 4,
-}
+# Import shared scoring from next-target.py
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from importlib import import_module
 
-def load_db():
-    if not os.path.exists('.sorry-db'):
-        print("No .sorry-db found. Run: ./scripts/sorry-scan.sh", file=sys.stderr)
-        sys.exit(1)
-    with open('.sorry-db') as f:
-        return json.load(f)
+def _import_next_target():
+    """Import scoring functions from next-target.py."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "next_target",
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "next-target.py")
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
-def score_sorry(s):
-    blocks = len(s.get('blocks', []))
-    diff = DIFFICULTY_SCORES.get(s.get('difficulty', 'unknown'), 4)
-    attempts = s.get('attempts', 0)
-    stuck = 5 if s.get('status') == 'stuck' else 0
-    has_strategy = 2 if s.get('strategy') else 0
-    is_def = s.get('kind', '') in ('def', 'structure', 'class', 'instance')
-    def_bonus = 5 if is_def else 0
-    return blocks * 10 - diff * 3 - attempts * 2 - stuck + has_strategy + def_bonus
+nt = _import_next_target()
 
-def check_unblocked(sorry, all_sorrys, node_status=None):
-    """Check if all blockers are resolved.
-
-    blocked_by may contain sorry names OR dashboard node IDs.
-    """
-    blocked_by = sorry.get('blocked_by', [])
-    if not blocked_by:
-        return True
-    for blocker in blocked_by:
-        blocker_entries = [s for s in all_sorrys if s['name'] == blocker]
-        if blocker_entries:
-            if blocker_entries[0].get('status') != 'done':
-                return False
-            continue
-        if node_status and blocker in node_status:
-            if node_status[blocker] != 'done':
-                return False
-            continue
-        return False
-    return True
 
 def main():
     parser = argparse.ArgumentParser(description='Partition proof targets for parallel agents')
@@ -67,12 +44,16 @@ def main():
     parser.add_argument('--json', action='store_true', help='Machine-readable JSON output')
     parser.add_argument('--difficulty', nargs='+', default=None,
                         help='Filter by difficulty (e.g. --difficulty trivial easy medium)')
+    parser.add_argument('--no-audit', action='store_true', help='Skip audit cross-referencing')
     args = parser.parse_args()
 
-    db = load_db()
+    db = nt.load_db()
     all_sorrys = db.get('sorrys', [])
 
-    # Build node status map for resolving dashboard node ID blockers
+    # Load audit data
+    audit = None if args.no_audit else nt.load_audit_data()
+
+    # Build node status map
     node_status = {}
     for n in db.get('nodes', []):
         nid = n.get('id', '')
@@ -87,7 +68,7 @@ def main():
             continue
         if status not in {'ready', 'open'}:
             continue
-        if not check_unblocked(s, all_sorrys, node_status):
+        if not nt.check_unblocked(s, all_sorrys, node_status):
             continue
         if args.difficulty and s.get('difficulty', 'unknown') not in args.difficulty:
             continue
@@ -99,12 +80,12 @@ def main():
         f = s.get('file', '')
         by_file.setdefault(f, []).append(s)
 
-    # Score each file-group by sum of sorry scores, sort descending
+    # Score each file-group
     batches = []
     for filepath, sorrys in by_file.items():
-        scored = sorted(sorrys, key=lambda s: score_sorry(s), reverse=True)
-        scored = scored[:args.max_per_agent]  # cap per agent
-        total_score = sum(score_sorry(s) for s in scored)
+        scored = sorted(sorrys, key=lambda s: nt.score_sorry(s, audit)[0], reverse=True)
+        scored = scored[:args.max_per_agent]
+        total_score = sum(nt.score_sorry(s, audit)[0] for s in scored)
         module = filepath.replace('/', '.').replace('.lean', '')
         batches.append({
             'file': filepath,
@@ -114,14 +95,15 @@ def main():
                 'name': s['name'],
                 'line': s.get('line', 0),
                 'difficulty': s.get('difficulty', 'unknown'),
-                'score': score_sorry(s),
+                'score': nt.score_sorry(s, audit)[0],
+                'audit_tags': nt.score_sorry(s, audit)[1],
                 'strategy': s.get('strategy', ''),
                 'reference': s.get('reference', ''),
                 'kind': s.get('kind', ''),
             } for s in scored],
         })
 
-    # Sort batches by total score, take top N
+    # Sort batches by total score
     batches.sort(key=lambda b: b['total_score'], reverse=True)
     batches = batches[:args.agents]
 
@@ -145,7 +127,8 @@ def main():
         print(f"    Targets ({len(b['targets'])}):")
         for t in b['targets']:
             diff = t['difficulty']
-            print(f"      - {t['name']} (L{t['line']}, {diff}, score={t['score']})")
+            tags = f"  [{', '.join(t['audit_tags'])}]" if t['audit_tags'] else ""
+            print(f"      - {t['name']} (L{t['line']}, {diff}, score={t['score']}){tags}")
             if t['strategy']:
                 s = t['strategy'][:80] + ('...' if len(t['strategy']) > 80 else '')
                 print(f"        Strategy: {s}")
