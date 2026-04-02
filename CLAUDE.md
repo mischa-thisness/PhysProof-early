@@ -1180,7 +1180,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-01T20:49:58-06:00 -->
+<!-- Last updated: 2026-04-01T21:50:44-06:00 -->
 
 ## Current Project State
 
@@ -1188,14 +1188,16 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 151
-- Done: 443 (genuine proofs)
+- Open: 149
+- Done: 446 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 151
+- Ready: 149
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `hille_yosida_reverse` — session 126
+- `so3_pi_rotations_conjugate` — session 126
 - `inclSM_quotient_injective` — session 123
 - `exp_diff_bound_of_contraction_commute` — session 122
 - `lumer_phillips` — session 122
@@ -1206,14 +1208,12 @@ Build completed successfully.
 - `hS_bdd` — session 121
 - `spectralUnitaryGroup_strong_continuity` — session 121
 - `coveringFamily_disjoint` — session 119
-- `coveringFamily_iUnion_eq` — session 119
-- `coveringFamily_partial_sum` — session 119
 
 ### Sessions Completed
-       125 sessions
+       126 sessions
 
 ### Next Priority
-1. **`stepApprox_stepFun_eq` Finset sum regrouping** — use `Finset.sum_biUnion` to split level-m sum into level-n bins. All helpers ready.
-2. **SO(3) transitivity on unit vectors** — Gram-Schmidt extension via `Orthonormal.exists_orthonormalBasis_extension`.
-3. **Bounded operator derivative** — `HasDerivAt` for `t ↦ exp(tB)v` at t=0. Standard Mathlib.
-4. **`hille_yosida_reverse` gen⊆A** — dissipativity argument.
+1. **`stepApprox_refine_one_step`** (SpectralMeasure) — THE last blocker for cauchySeq chain. Finset sum manipulation with convert + push_cast.
+2. **`so3_trace_doubling`** (CompactSimple) — product trace range, needed for SO(3) simplicity.
+3. **`so3_iterate_to_pi_rotation`** (CompactSimple) — iterate products to reach π-rotation.
+4. **`hille_yosida` iff theorem** (Semigroup) — wraps forward + reverse. Statement has a sorry in the resolvent membership proof.

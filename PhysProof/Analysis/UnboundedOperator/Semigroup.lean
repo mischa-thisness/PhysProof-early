@@ -3807,5 +3807,6 @@ assert_no_sorry yosida_exp_contraction
 assert_no_sorry yosida_approx_converges_on_domain
 assert_no_sorry yosida_approx_identity
 assert_no_sorry exp_diff_bound_of_contraction_commute
+assert_no_sorry hille_yosida_reverse
 end PhysProof
 -- ============================================================

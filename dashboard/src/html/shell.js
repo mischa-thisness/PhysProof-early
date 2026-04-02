@@ -8735,7 +8735,12 @@ async function fetchData(retries) {
       || (newEvts.length > 0 && oldEvts.length > 0
           && (newEvts[newEvts.length - 1].timestamp || newEvts[newEvts.length - 1].received_at)
               !== (oldEvts[oldEvts.length - 1].timestamp || oldEvts[oldEvts.length - 1].received_at));
-    var sessionsChanged = !appData || (appData.sessions || []).length !== (newData.sessions || []).length;
+    var oldSess = appData ? (appData.sessions || []) : [];
+    var newSess = newData.sessions || [];
+    var sessionsChanged = !appData || oldSess.length !== newSess.length
+      || (newSess.length > 0 && oldSess.length > 0
+          && (newSess[newSess.length - 1].pushed_at || newSess[newSess.length - 1].timestamp || '')
+              !== (oldSess[oldSess.length - 1].pushed_at || oldSess[oldSess.length - 1].timestamp || ''));
 
     // Always update gauge data in-place (cheap, no DOM rebuild)
     if (appData) {

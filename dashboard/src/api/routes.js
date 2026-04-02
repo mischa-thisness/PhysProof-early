@@ -237,6 +237,7 @@ export async function handleApiRequest(request, env, path, url) {
             svg: item.svg || (existing ? existing.svg || "" : ""),
             sorrys_proved: item.sorrys_proved || 0,
             timestamp: existing ? existing.timestamp : new Date().toISOString(),
+            pushed_at: new Date().toISOString(),
           };
           if (idx >= 0) { sessions[idx] = entry; } else { sessions.push(entry); }
         }
