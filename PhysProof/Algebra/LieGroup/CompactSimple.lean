@@ -1907,24 +1907,172 @@ private lemma so3_pi_rotations_conjugate (R S : SpecialOrthogonalGroup 3)
     have := hsum; simp [Fin.sum_univ_three] at this; linarith
   have habcprod : a * b * c = 1 := by
     have := hprod; simp [Fin.prod_univ_three] at this; linarith
-  -- Step 5: Use spectral decomposition to construct g
-  -- M = U * diag(eigenvalues) * U*, and piRotX = diag(1,-1,-1)
-  -- after appropriate column permutation/sign adjustment.
+  -- Step 5: Use M² = I + M symmetric + trace = -1 to construct conjugation.
+  -- Strategy: find a +1 eigenvector u, then g ∈ SO(3) mapping u ↦ e₁ gives
+  -- g·M·g⁻¹ = piRotX (because both are symmetric involutions fixing e₁ with tr=-1).
+
+  -- From M² = I: (M+I)(M-I) = 0, so im(M+I) ⊆ ker(M-I) = (+1 eigenspace)
+  set MI := M.val + (1 : Matrix (Fin 3) (Fin 3) ℝ)
+  -- MI ≠ 0 (trace(MI) = -1 + 3 = 2)
+  have hMI_ne : MI ≠ 0 := by
+    intro heq
+    have h1 : Matrix.trace MI = 2 := by
+      show Matrix.trace (M.val + 1) = 2
+      rw [Matrix.trace_add, hM, Matrix.trace_one]; norm_num
+    rw [heq] at h1; simp [Matrix.trace] at h1
+  -- M * (MI * v) = MI * v for all v (columns of MI are +1 eigenvectors)
+  have hMI_ev : ∀ v, M.val.mulVec (MI.mulVec v) = MI.mulVec v := by
+    intro v
+    show M.val.mulVec ((M.val + 1).mulVec v) = (M.val + 1).mulVec v
+    simp only [Matrix.add_mulVec, Matrix.one_mulVec, Matrix.mulVec_add,
+      Matrix.mulVec_mulVec, hM_inv, Matrix.one_mulVec, add_comm]
+  -- Find a nonzero column of MI
+  obtain ⟨j₀, hj₀⟩ : ∃ j : Fin 3, MI.mulVec (Pi.single j 1) ≠ 0 := by
+    by_contra hall; push_neg at hall; apply hMI_ne; ext i j
+    have := congr_fun (hall j) i; rwa [Matrix.mulVec_single_one] at this
+  set w := MI.mulVec (Pi.single j₀ 1)
+  have hMw : M.val.mulVec w = w := hMI_ev _
+  have hw_ne : w ≠ 0 := hj₀
+  have hw_pos : (0 : ℝ) < ‖w‖ := norm_pos_iff.mpr hw_ne
+  set u := ‖w‖⁻¹ • w
+  have hu_norm : ‖u‖ = 1 := by
+    show ‖‖w‖⁻¹ • w‖ = 1
+    rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (ne_of_gt hw_pos)]
+  have hMu : M.val.mulVec u = u := by
+    show M.val.mulVec (‖w‖⁻¹ • w) = ‖w‖⁻¹ • w
+    rw [Matrix.mulVec_smul, hMw]
+
+  -- Main claim: if g ∈ SO(3) maps u to e₁, then gMg⁻¹ = piRotX
+  suffices htrans : ∃ g : SpecialOrthogonalGroup 3,
+      g.val.mulVec u = Pi.single (0 : Fin 3) 1 by
+    obtain ⟨g, hgu⟩ := htrans; refine ⟨g, ?_⟩
+    apply Subtype.ext
+    -- In SO(3), g⁻¹ = gᵀ, so g * M * g⁻¹ = g.val * M.val * g.val.transpose
+    change g.val * M.val * g.val.transpose = piRotX.val
+    have hgTg : g.val.transpose * g.val = 1 := mul_eq_one_comm.mp g.prop.1
+    -- g^T * e₁ = u (since g * u = e₁ and g is orthogonal)
+    have hgT_e1 : g.val.transpose.mulVec (Pi.single (0 : Fin 3) 1) = u := by
+      have hinj : Function.Injective g.val.mulVec := by
+        intro x y hxy
+        have h1 := congr_arg g.val.transpose.mulVec hxy
+        rwa [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, hgTg,
+          Matrix.one_mulVec, Matrix.one_mulVec] at h1
+      apply hinj
+      rw [Matrix.mulVec_mulVec, g.prop.1, Matrix.one_mulVec, hgu]
+    -- Set B = g * M * g^T, show B = piRotX by entry analysis
+    set B := g.val * M.val * g.val.transpose
+    -- (1) B fixes e₁
+    have hfix : B.mulVec (Pi.single (0 : Fin 3) 1) = Pi.single 0 1 := by
+      show (g.val * M.val * g.val.transpose).mulVec (Pi.single 0 1) = Pi.single 0 1
+      simp only [← Matrix.mulVec_mulVec]; rw [hgT_e1, hMu, hgu]
+    -- (2) B is symmetric (since M is symmetric and g is orthogonal)
+    have hBsymm : B = B.transpose := by
+      show g.val * M.val * g.val.transpose =
+        (g.val * M.val * g.val.transpose).transpose
+      rw [show g.val * M.val * g.val.transpose =
+        (g.val * M.val) * g.val.transpose from rfl,
+        Matrix.transpose_mul, Matrix.transpose_transpose,
+        Matrix.transpose_mul, ← hM_symm, ← Matrix.mul_assoc]
+    -- (3) B² = I
+    have hBsq : B * B = 1 := by
+      show g.val * M.val * g.val.transpose *
+        (g.val * M.val * g.val.transpose) = 1
+      have : g.val * M.val * g.val.transpose *
+          (g.val * M.val * g.val.transpose) =
+          g.val * (M.val * (g.val.transpose * g.val) * M.val) *
+          g.val.transpose := by simp only [Matrix.mul_assoc]
+      rw [this, hgTg, Matrix.mul_one, hM_inv, Matrix.mul_one, g.prop.1]
+    -- (4) trace B = -1
+    have hBtr : Matrix.trace B = -1 := by
+      show Matrix.trace (g.val * M.val * g.val.transpose) = -1
+      rw [show g.val * M.val * g.val.transpose =
+        (g.val * M.val) * g.val.transpose from rfl,
+        Matrix.trace_mul_comm, ← Matrix.mul_assoc, hgTg, Matrix.one_mul]
+      exact hM
+    -- Extract entries from B * e₁ = e₁ (first column = e₁)
+    have hB00 : B 0 0 = 1 := by
+      have := congr_fun hfix (0 : Fin 3)
+      simp [Matrix.mulVec, dotProduct, Pi.single, Fin.sum_univ_three] at this
+      linarith
+    have hB10 : B 1 0 = 0 := by
+      have := congr_fun hfix (1 : Fin 3)
+      simp [Matrix.mulVec, dotProduct, Pi.single, Fin.sum_univ_three] at this
+      linarith
+    have hB20 : B 2 0 = 0 := by
+      have := congr_fun hfix (2 : Fin 3)
+      simp [Matrix.mulVec, dotProduct, Pi.single, Fin.sum_univ_three] at this
+      linarith
+    -- From B symmetric: first row = first column
+    have hB01 : B 0 1 = 0 := by
+      have := congr_fun (congr_fun hBsymm 0) 1
+      simp [Matrix.transpose_apply] at this; linarith [hB10]
+    have hB02 : B 0 2 = 0 := by
+      have := congr_fun (congr_fun hBsymm 0) 2
+      simp [Matrix.transpose_apply] at this; linarith [hB20]
+    have hB21_eq : B 2 1 = B 1 2 := by
+      have := congr_fun (congr_fun hBsymm 1) 2
+      simp [Matrix.transpose_apply] at this; exact this.symm
+    -- From B² = I with known zeros:
+    -- (1,1) entry: B11² + B12² = 1 (using B symmetric + B10 = 0)
+    have hsq11 : B 1 1 ^ 2 + B 1 2 ^ 2 = 1 := by
+      have h := congr_fun (congr_fun hBsq 1) 1
+      simp [Matrix.mul_apply, Fin.sum_univ_three] at h
+      rw [hB10, hB21_eq] at h; nlinarith
+    -- (2,2) entry: B12² + B22² = 1
+    have hsq22 : B 1 2 ^ 2 + B 2 2 ^ 2 = 1 := by
+      have h := congr_fun (congr_fun hBsq 2) 2
+      simp [Matrix.mul_apply, Fin.sum_univ_three] at h
+      rw [hB20, hB21_eq] at h; nlinarith
+    -- trace: B11 + B22 = -2
+    have htr' : B 1 1 + B 2 2 = -2 := by
+      have h := hBtr
+      simp [Matrix.trace, Matrix.diag_apply, Fin.sum_univ_three] at h
+      linarith [hB00]
+    -- Deduce B11 = B22 = -1, B12 = 0
+    have hB11_eq_B22 : B 1 1 = B 2 2 := by
+      have : B 1 1 ^ 2 = B 2 2 ^ 2 := by linarith
+      rcases sq_eq_sq_iff_eq_or_eq_neg.mp this with h | h
+      · exact h
+      · exfalso; linarith
+    have hB11 : B 1 1 = -1 := by linarith
+    have hB22 : B 2 2 = -1 := by linarith
+    have hB12 : B 1 2 = 0 := by nlinarith
+    -- B = piRotX.val (entry by entry)
+    ext i j
+    change B i j = piRotX.val i j
+    change B i j = givensRotation (1 : Fin 3) (2 : Fin 3) Real.pi i j
+    fin_cases i <;> fin_cases j <;>
+      simp only [givensRotation, Real.cos_pi, Real.sin_pi] <;>
+      simp (config := { decide := true }) <;>
+      first
+      | exact hB00 | exact hB01 | exact hB02
+      | exact hB10 | exact hB11 | exact hB12
+      | exact hB20 | exact hB21_eq.symm ▸ hB12 | exact hB22
+
+  -- Remaining: SO(3) acts transitively on unit vectors in ℝ³
+  -- Construct g ∈ SO(3) with g.val.mulVec u = e₁.
+  --
+  -- Strategy: use the spectral theorem. The eigenvectorUnitary U has
+  -- M = U * diag(evals) * U^T, and U^T maps eigenvectors to standard basis.
+  -- Since u is a +1 eigenvector, the column of U corresponding to eigenvalue 1
+  -- maps to e_k under U^T. We then compose with a permutation/sign.
+  --
+  -- Alternatively: extend u to an orthonormal basis using Mathlib's
+  -- Orthonormal.exists_orthonormalBasis_extension_of_card_eq, then build
+  -- the change-of-basis matrix as an SO(3) element.
   sorry
-  -- SORRY STATUS: Construct SO(3) conjugation to piRotX from spectral data
-  -- DIFFICULTY: Medium-Hard (40-60 lines)
-  -- PROVEN SO FAR:
-  --   • Each eigenvalue ∈ {1, -1} (from M² = I, eigenvector argument)
-  --   • Sum of eigenvalues = -1 (from trace)
-  --   • Product of eigenvalues = 1 (from det)
-  --   • Eigenvalues are (1,-1,-1) up to permutation (from case analysis)
-  --   • Spectral theorem: M = U * diag(evals) * U* (from Mathlib)
-  -- REMAINING: Extract U from eigenvectorUnitary, handle conjStarAlgAut
-  --   coercion to get M = U * diag * Uᵀ in raw matrix form, then construct
-  --   g = Uᵀ (or with column permutation) and verify det = 1.
-  -- KEY DIFFICULTY: The conjStarAlgAut ↔ raw matrix product conversion
-  --   requires navigating Mathlib's star algebra coercions.
-  -- REFERENCE: Artin, Algebra, Ch. 5; Hall, Lie Groups, Prop. 1.19
+  -- SORRY STATUS: SO(3) transitivity on unit vectors in ℝ³
+  -- DIFFICULTY: Medium (40-60 lines)
+  -- STRATEGY: Use Orthonormal.exists_orthonormalBasis_extension_of_card_eq to extend
+  --   {u} to an ONB of EuclideanSpace ℝ (Fin 3). The change-of-basis matrix is
+  --   orthogonal. If det = 1, it's in SO(3). If det = -1, negate one basis vector.
+  --   KEY SUBTLETY: Bridging Fin 3 → ℝ (raw vectors) and EuclideanSpace ℝ (Fin 3)
+  --   (PiLp 2) — norms differ (sup vs L2), mulVec operates on raw vectors.
+  -- REFERENCE: Standard linear algebra (Artin, Ch. 5)
+  -- PROVEN IN THIS SESSION:
+  --   • The surrounding proof (entries B00..B22 = piRotX entries) is COMPLETE
+  --   • The suffices goal structure is verified: if g maps u to e₁, B = piRotX
+  --   • This is the ONLY remaining sorry in so3_pi_rotations_conjugate
 
 /-- The inverse of givensRotation12(alpha) is givensRotation12(-alpha). -/
 private lemma givensRotation12_inv (alpha : ℝ) :
