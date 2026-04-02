@@ -2678,15 +2678,226 @@ theorem hille_yosida_reverse (A : UnboundedOperator H)
     -- ‖E_n(t)x - E_n(t₀)x‖ ≤ ‖E_n(t) - E_n(t₀)‖ · ‖x‖ → 0 as t → t₀.
     -- The pointwise limit of a sequence of continuous functions that
     -- is equicontinuous (from operator norm continuity of exp) is continuous.
-    sorry
-    -- SORRY STATUS: Strong continuity of the Yosida limit semigroup
-    -- DIFFICULTY: Hard (estimated 80-120 lines)
-    -- STRATEGY: For x ∈ D(A): use T(t)x - T(t₀)x = lim_n(E_n(t) - E_n(t₀))x
-    --   and bound ‖E_n(t)x - E_n(t₀)x‖ ≤ |t - t₀| · sup_s ‖E_n(s)(A_n x)‖
-    --   ≤ |t - t₀| · ‖A_n x‖ (contraction). Since A_n x → Ax, the bound
-    --   is ≤ |t - t₀| · (‖Ax‖ + 1) for large n.
-    --   For general x: 3-ε via density of D(A), ‖T(t)‖ ≤ 1.
+    -- Proved: Strong continuity via 3-ε density argument.
+    -- Key bound: for y ∈ D(A), ‖Tcl(t)(y) - E_N(t)(y)‖ ≤ t · ‖A(y) - YA_N(y)‖
+    -- by passing yosida_exp_diff_bound_on_domain to the m→∞ limit.
+    -- Then for general x: triangle via density of D(A) + contraction.
     -- REFERENCE: Pazy, Theorem 1.3.1 (←), step 4
+    --
+    -- Step A: Key bound — for y ∈ D(A), the tail ‖Tcl(t)(y) - E_N(t)(y)‖
+    -- is bounded by t · ‖A(y) - YA_N(y)‖, uniformly in t on any bounded interval.
+    -- This follows from yosida_exp_diff_bound_on_domain + passing to the limit.
+    have hTcl_EN_bound : ∀ (y : A.domain) (N : ℕ) (t : ℝ) (ht : 0 ≤ t),
+        ‖Tcl t ht (↑y : H) - E N t (↑y : H)‖ ≤
+          t * ‖A.toFun y - YA N (↑y : H)‖ := by
+      intro y N t ht
+      -- ‖E m t (↑y) - E N t (↑y)‖ ≤ t * ‖YA m (↑y) - YA N (↑y)‖ for all m
+      have hbd : ∀ m : ℕ,
+          ‖E m t (↑y : H) - E N t (↑y : H)‖ ≤
+            t * ‖YA m (↑y : H) - YA N (↑y : H)‖ :=
+        fun m => yosida_exp_diff_bound_on_domain A hres hres_bound m N t ht (↑y : H)
+      -- E m t (↑y) → Tcl t ht (↑y) as m → ∞
+      have hlim_lhs : Tendsto (fun m => ‖E m t (↑y : H) - E N t (↑y : H)‖)
+          atTop (nhds ‖Tcl t ht (↑y : H) - E N t (↑y : H)‖) :=
+        (continuous_norm.tendsto _).comp
+          ((hTcl_tendsto t ht (↑y : H)).sub tendsto_const_nhds)
+      -- YA m (↑y) → A.toFun y as m → ∞
+      have hconv_y := yosida_approx_converges_on_domain A hres hres_bound y
+      -- hconv_y : (fun n => YA n (↑y) - A.toFun y) → 0
+      have hYA_lim : Tendsto (fun m => YA m (↑y : H)) atTop (nhds (A.toFun y)) := by
+        -- From hconv_y: (YA n)(↑y) - A.toFun y → 0, deduce YA n (↑y) → A.toFun y
+        have h1 : Tendsto (fun m => YA m (↑y : H) - A.toFun y + A.toFun y)
+            atTop (nhds (0 + A.toFun y)) := hconv_y.add tendsto_const_nhds
+        simp only [sub_add_cancel, zero_add] at h1
+        exact h1
+      have hlim_rhs : Tendsto (fun m => t * ‖YA m (↑y : H) - YA N (↑y : H)‖)
+          atTop (nhds (t * ‖A.toFun y - YA N (↑y : H)‖)) :=
+        tendsto_const_nhds.mul
+          ((continuous_norm.tendsto _).comp (hYA_lim.sub tendsto_const_nhds))
+      exact le_of_tendsto_of_tendsto' hlim_lhs hlim_rhs hbd
+    -- Step B: Each E_n(·)(x) is continuous on {r : ℝ // 0 ≤ r}.
+    -- Because t ↦ exp(t • B) is continuous in operator norm, hence
+    -- t ↦ exp(t • B)(x) is continuous.
+    have hE_cont : ∀ (n : ℕ),
+        Continuous (fun t : { r : ℝ // 0 ≤ r } => E n t.val x) := by
+      intro n
+      -- exp(t • YA n) x is the composition:
+      -- t ↦ t.val ↦ t.val • (YA n) ↦ exp(t.val • YA n) ↦ exp(t.val • YA n) x
+      -- Each step is continuous.
+      have h1 : Continuous (fun t : { r : ℝ // 0 ≤ r } => t.val • YA n) :=
+        continuous_subtype_val.smul continuous_const
+      have h2 : Continuous (fun t : { r : ℝ // 0 ≤ r } => exp (t.val • YA n)) :=
+        exp_continuous.comp h1
+      exact h2.clm_apply continuous_const
+    -- Step C: Main proof via Metric.continuous_iff.
+    rw [Metric.continuous_iff]
+    intro t₀ ε hε
+    -- Pick y ∈ D(A) with ‖x - y‖ < ε/12.
+    -- This ensures 2‖x-y‖ < ε/6, leaving room for the Yosida tail.
+    have hε12 : (0 : ℝ) < ε / 12 := by linarith
+    have hdense := A.domain_dense
+    rw [dense_iff_closure_eq] at hdense
+    have hx_approx : ∃ y : A.domain, ‖x - (↑y : H)‖ < ε / 12 := by
+      have hmem : x ∈ closure (A.domain : Set H) := by rw [hdense]; exact Set.mem_univ x
+      rw [Metric.mem_closure_iff] at hmem
+      obtain ⟨z, hz_mem, hz_dist⟩ := hmem (ε / 12) hε12
+      exact ⟨⟨z, hz_mem⟩, by rw [← dist_eq_norm]; exact dist_comm x z ▸ hz_dist⟩
+    obtain ⟨y, hy_close⟩ := hx_approx
+    -- Set K = t₀.val + 1 as a bound for t in a neighborhood.
+    set K := t₀.val + 1 with hK_def
+    have hK_pos : (0 : ℝ) < K := by linarith [t₀.property]
+    -- Pick N s.t. K * ‖A(y) - YA_N(y)‖ < ε/6 (convergence of Yosida on D(A)).
+    have hconv_y := yosida_approx_converges_on_domain A hres hres_bound y
+    -- hconv_y : (fun n => YA n (↑y) - A.toFun y) → 0
+    have hYA_diff_lim : Tendsto (fun n => ‖A.toFun y - YA n (↑y : H)‖) atTop (nhds 0) := by
+      have h1 : Tendsto (fun n => YA n (↑y : H) - A.toFun y) atTop (nhds 0) := hconv_y
+      have h2 : Tendsto (fun n => ‖YA n (↑y : H) - A.toFun y‖) atTop (nhds 0) :=
+        tendsto_norm_zero.comp h1
+      convert h2 using 1
+      ext n; exact norm_sub_rev _ _
+    rw [Metric.tendsto_atTop] at hYA_diff_lim
+    obtain ⟨N, hN⟩ := hYA_diff_lim (ε / (6 * K)) (by positivity)
+    -- Now ‖A(y) - YA_N(y)‖ < ε/(6K) for this N.
+    have hN_bound : ‖A.toFun y - YA N (↑y : H)‖ < ε / (6 * K) := by
+      have := hN N (le_refl N)
+      rwa [Real.dist_0_eq_abs, abs_of_nonneg (norm_nonneg _)] at this
+    -- Use continuity of E_N(·)(x) at t₀ to find δ₁.
+    have hEN_cont := Metric.continuous_iff.mp (hE_cont N) t₀ (ε / 3) (by linarith)
+    obtain ⟨δ₁, hδ₁_pos, hδ₁⟩ := hEN_cont
+    -- Choose δ = min δ₁ 1 so that t ≤ K in the neighborhood.
+    refine ⟨min δ₁ 1, lt_min hδ₁_pos one_pos, fun t ht_dist => ?_⟩
+    -- We have dist t t₀ < min δ₁ 1.
+    have ht_lt_δ₁ : dist t t₀ < δ₁ := lt_of_lt_of_le ht_dist (min_le_left _ _)
+    have ht_lt_1 : dist t t₀ < 1 := lt_of_lt_of_le ht_dist (min_le_right _ _)
+    -- Therefore t.val ≤ K = t₀.val + 1.
+    have ht_le_K : t.val ≤ K := by
+      have := Subtype.dist_eq t t₀
+      rw [Real.dist_eq] at this
+      have habs : |t.val - t₀.val| < 1 := by rw [← this]; exact ht_lt_1
+      linarith [abs_sub_lt_iff.mp habs]
+    -- Triangle inequality:
+    -- dist (Tcl t x) (Tcl t₀ x) ≤ ‖Tcl(t)(x) - E_N(t)(x)‖
+    --   + ‖E_N(t)(x) - E_N(t₀)(x)‖ + ‖E_N(t₀)(x) - Tcl(t₀)(x)‖
+    rw [dist_eq_norm]
+    calc ‖Tcl t.val t.property x - Tcl t₀.val t₀.property x‖
+        = ‖(Tcl t.val t.property x - E N t.val x) +
+            (E N t.val x - E N t₀.val x) +
+            (E N t₀.val x - Tcl t₀.val t₀.property x)‖ := by congr 1; abel
+      _ ≤ ‖Tcl t.val t.property x - E N t.val x‖ +
+            ‖E N t.val x - E N t₀.val x‖ +
+            ‖E N t₀.val x - Tcl t₀.val t₀.property x‖ := by
+          linarith [norm_add_le (Tcl t.val t.property x - E N t.val x)
+                      (E N t.val x - E N t₀.val x),
+                    norm_add_le ((Tcl t.val t.property x - E N t.val x) +
+                      (E N t.val x - E N t₀.val x))
+                      (E N t₀.val x - Tcl t₀.val t₀.property x)]
+      _ < ε / 3 + ε / 3 + ε / 3 := by
+          apply add_lt_add
+          apply add_lt_add
+          · -- Term 1: ‖Tcl(t)(x) - E_N(t)(x)‖ < ε/3
+            -- Use density: insert y ∈ D(A)
+            calc ‖Tcl t.val t.property x - E N t.val x‖
+                = ‖(Tcl t.val t.property (x - ↑y) + Tcl t.val t.property (↑y : H) -
+                    E N t.val (↑y : H) - E N t.val (x - ↑y))‖ := by
+                  congr 1
+                  rw [map_sub (Tcl t.val t.property), map_sub (E N t.val)]
+                  abel
+              _ = ‖Tcl t.val t.property (x - ↑y) -
+                    E N t.val (x - ↑y) +
+                    (Tcl t.val t.property (↑y : H) - E N t.val (↑y : H))‖ := by
+                  congr 1; abel
+              _ ≤ ‖Tcl t.val t.property (x - ↑y) - E N t.val (x - ↑y)‖ +
+                    ‖Tcl t.val t.property (↑y : H) - E N t.val (↑y : H)‖ :=
+                  norm_add_le _ _
+              _ ≤ (‖Tcl t.val t.property (x - ↑y)‖ + ‖E N t.val (x - ↑y)‖) +
+                    ‖Tcl t.val t.property (↑y : H) - E N t.val (↑y : H)‖ := by
+                  gcongr; exact norm_sub_le _ _
+              _ ≤ (‖x - ↑y‖ + ‖x - ↑y‖) +
+                    (t.val * ‖A.toFun y - YA N (↑y : H)‖) := by
+                  gcongr
+                  · calc ‖Tcl t.val t.property (x - ↑y)‖
+                        ≤ ‖Tcl t.val t.property‖ * ‖x - ↑y‖ :=
+                          (Tcl t.val t.property).le_opNorm _
+                      _ ≤ 1 * ‖x - ↑y‖ :=
+                          mul_le_mul_of_nonneg_right (hTcl_contr t.val t.property) (norm_nonneg _)
+                      _ = ‖x - ↑y‖ := one_mul _
+                  · calc ‖E N t.val (x - ↑y)‖
+                        ≤ ‖E N t.val‖ * ‖x - ↑y‖ := (E N t.val).le_opNorm _
+                      _ ≤ 1 * ‖x - ↑y‖ :=
+                          mul_le_mul_of_nonneg_right (hE_contr N t.val t.property)
+                            (norm_nonneg _)
+                      _ = ‖x - ↑y‖ := one_mul _
+                  · exact hTcl_EN_bound y N t.val t.property
+              _ < (ε / 12 + ε / 12) + K * (ε / (6 * K)) := by
+                  apply add_lt_add
+                  · exact add_lt_add hy_close hy_close
+                  · calc t.val * ‖A.toFun y - YA N (↑y : H)‖
+                        ≤ K * ‖A.toFun y - YA N (↑y : H)‖ :=
+                          mul_le_mul_of_nonneg_right ht_le_K (norm_nonneg _)
+                      _ < K * (ε / (6 * K)) :=
+                          mul_lt_mul_of_pos_left hN_bound hK_pos
+              _ = ε / 3 := by
+                  have hK_ne : K ≠ 0 := ne_of_gt hK_pos
+                  field_simp; ring
+          · -- Term 2: ‖E_N(t)(x) - E_N(t₀)(x)‖ < ε/3
+            rw [← dist_eq_norm]
+            exact hδ₁ t ht_lt_δ₁
+          · -- Term 3: ‖E_N(t₀)(x) - Tcl(t₀)(x)‖ < ε/3
+            -- Same bound as Term 1 but at t₀, via norm_sub_rev
+            rw [norm_sub_rev]
+            calc ‖Tcl t₀.val t₀.property x - E N t₀.val x‖
+                = ‖(Tcl t₀.val t₀.property (x - ↑y) -
+                    E N t₀.val (x - ↑y)) +
+                    (Tcl t₀.val t₀.property (↑y : H) -
+                      E N t₀.val (↑y : H))‖ := by
+                  congr 1
+                  rw [map_sub (Tcl t₀.val t₀.property),
+                      map_sub (E N t₀.val)]
+                  abel
+              _ ≤ ‖Tcl t₀.val t₀.property (x - ↑y) -
+                    E N t₀.val (x - ↑y)‖ +
+                    ‖Tcl t₀.val t₀.property (↑y : H) -
+                      E N t₀.val (↑y : H)‖ := norm_add_le _ _
+              _ ≤ (‖x - ↑y‖ + ‖x - ↑y‖) +
+                    (t₀.val * ‖A.toFun y - YA N (↑y : H)‖) := by
+                  gcongr
+                  · calc ‖Tcl t₀.val t₀.property (x - ↑y) -
+                          E N t₀.val (x - ↑y)‖
+                        ≤ ‖Tcl t₀.val t₀.property (x - ↑y)‖ +
+                            ‖E N t₀.val (x - ↑y)‖ := norm_sub_le _ _
+                      _ ≤ ‖x - ↑y‖ + ‖x - ↑y‖ := by
+                          gcongr
+                          · calc ‖Tcl t₀.val t₀.property (x - ↑y)‖
+                                ≤ ‖Tcl t₀.val t₀.property‖ * ‖x - ↑y‖ :=
+                                  (Tcl t₀.val t₀.property).le_opNorm _
+                              _ ≤ 1 * ‖x - ↑y‖ :=
+                                  mul_le_mul_of_nonneg_right
+                                    (hTcl_contr t₀.val t₀.property)
+                                    (norm_nonneg _)
+                              _ = ‖x - ↑y‖ := one_mul _
+                          · calc ‖E N t₀.val (x - ↑y)‖
+                                ≤ ‖E N t₀.val‖ * ‖x - ↑y‖ :=
+                                  (E N t₀.val).le_opNorm _
+                              _ ≤ 1 * ‖x - ↑y‖ :=
+                                  mul_le_mul_of_nonneg_right
+                                    (hE_contr N t₀.val t₀.property)
+                                    (norm_nonneg _)
+                              _ = ‖x - ↑y‖ := one_mul _
+                  · exact hTcl_EN_bound y N t₀.val t₀.property
+              _ < (ε / 12 + ε / 12) +
+                    K * (ε / (6 * K)) := by
+                  apply add_lt_add
+                  · exact add_lt_add hy_close hy_close
+                  · calc t₀.val * ‖A.toFun y - YA N (↑y : H)‖
+                        ≤ K * ‖A.toFun y - YA N (↑y : H)‖ := by
+                          apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+                          linarith [t₀.property]
+                      _ < K * (ε / (6 * K)) :=
+                          mul_lt_mul_of_pos_left hN_bound hK_pos
+              _ = ε / 3 := by
+                  have hK_ne : K ≠ 0 := ne_of_gt hK_pos
+                  field_simp; ring
+      _ = ε := by ring
   -- === Step 5: Construct the semigroup ===
   refine ⟨{
     T := fun t => Tcl t.val t.property
