@@ -1693,6 +1693,86 @@ private def piRotX : SpecialOrthogonalGroup 3 :=
 private def piRotZ : SpecialOrthogonalGroup 3 :=
   givensRotation12 Real.pi
 
+/-- adj(M) = Mᵀ for orthogonal M with det 1: both are right inverses of the
+    invertible M, hence equal. -/
+private lemma adjugate_eq_transpose_of_so' {n : ℕ} (M : Matrix (Fin n) (Fin n) ℝ)
+    (hort : M * M.transpose = 1) (hdet : M.det = 1) :
+    M.adjugate = M.transpose := by
+  have h1 : M * M.adjugate = 1 := by rw [Matrix.mul_adjugate, hdet, one_smul]
+  have hort' : M.transpose * M = 1 :=
+    (mul_eq_one_comm (M := Matrix (Fin n) (Fin n) ℝ)).mp hort
+  calc M.adjugate
+    _ = 1 * M.adjugate := by rw [Matrix.one_mul]
+    _ = (M.transpose * M) * M.adjugate := by rw [hort']
+    _ = M.transpose * (M * M.adjugate) := by rw [Matrix.mul_assoc]
+    _ = M.transpose * 1 := by rw [h1]
+    _ = M.transpose := by rw [Matrix.mul_one]
+
+/-- Sum of real squares = 0 implies all terms are 0. -/
+private lemma sum_sq_zero_implies_all_zero' {ι : Type*} [Fintype ι]
+    (f : ι → ℝ) (h : ∑ i, f i ^ 2 = 0) : ∀ i, f i = 0 := by
+  intro i
+  have hi : f i ^ 2 ≤ ∑ j, f j ^ 2 :=
+    Finset.single_le_sum (fun j _ => sq_nonneg (f j)) (Finset.mem_univ i)
+  have : f i ^ 2 = 0 := le_antisymm (by linarith) (sq_nonneg _)
+  exact pow_eq_zero_iff (by norm_num : 2 ≠ 0) |>.mp this
+
+set_option maxHeartbeats 800000 in
+/-- For R ∈ SO(3) with trace(R) = -1, R² = I.
+
+    **Proof:** A π-rotation is a symmetric matrix. Indeed:
+    1. Newton's identity for 3×3 gives trace(M²) = trace(M)² - 2·trace(adj M).
+    2. For SO(3): adj(M) = Mᵀ (both are right inverses), so trace(adj M) = trace(M) = -1.
+    3. Hence trace(M²) = 1 - 2·(-1) = 3.
+    4. The Frobenius norm ||M - Mᵀ||² = 2·∑M_{ij}² - 2·trace(M²) = 6 - 6 = 0.
+    5. So M = Mᵀ (symmetric), and M² = M·Mᵀ = I. -/
+private lemma so3_trace_neg1_sq_eq_one (R : SpecialOrthogonalGroup 3)
+    (htr : Matrix.trace R.val = -1) :
+    R.val * R.val = 1 := by
+  set M := R.val with hM_def
+  have hort : M * M.transpose = 1 := R.prop.1
+  have hdet : M.det = 1 := R.prop.2
+  -- Suffices to show M is symmetric (M = Mᵀ): then M*M = M*Mᵀ = I
+  suffices hsymm : M = M.transpose by
+    rw [show M * M = M * M.transpose from by rw [← hsymm]]; exact hort
+  -- adj(M) = Mᵀ
+  have hadj := adjugate_eq_transpose_of_so' M hort hdet
+  have htr_adj : Matrix.trace M.adjugate = -1 := by
+    rw [hadj, Matrix.trace_transpose, htr]
+  -- Newton identity for 3×3: trace(M²) = trace(M)² - 2·trace(adj M)
+  have newton : Matrix.trace (M * M) =
+      Matrix.trace M ^ 2 - 2 * Matrix.trace M.adjugate := by
+    have hadj3 := Matrix.adjugate_fin_three M
+    simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Fin.sum_univ_three]
+    have ha00 : M.adjugate 0 0 = M 1 1 * M 2 2 - M 1 2 * M 2 1 := by rw [hadj3]; simp
+    have ha11 : M.adjugate 1 1 = M 0 0 * M 2 2 - M 0 2 * M 2 0 := by rw [hadj3]; simp
+    have ha22 : M.adjugate 2 2 = M 0 0 * M 1 1 - M 0 1 * M 1 0 := by rw [hadj3]; simp
+    rw [ha00, ha11, ha22]; ring
+  -- trace(M²) = 3
+  have htr_sq : Matrix.trace (M * M) = 3 := by rw [newton, htr, htr_adj]; ring
+  -- ∑_{ij} M(i,j)² = 3 (from row orthonormality)
+  have hfrob_sq : ∑ i : Fin 3, ∑ j : Fin 3, M i j ^ 2 = 3 := by
+    have : ∀ i : Fin 3, (∑ j : Fin 3, M i j ^ 2 : ℝ) = 1 := by
+      intro i
+      have h := congr_fun (congr_fun hort i) i
+      simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply, ite_true] at h
+      convert h using 1; congr 1; ext j; ring
+    simp only [Fin.sum_univ_three] at this ⊢; linarith [this 0, this 1, this 2]
+  -- ||M - Mᵀ||² = 2·∑M_{ij}² - 2·trace(M²) = 6 - 6 = 0
+  have hfrob_diff : ∑ i : Fin 3, ∑ j : Fin 3, (M i j - M j i) ^ 2 = 0 := by
+    have hexp : ∑ i : Fin 3, ∑ j : Fin 3, (M i j - M j i) ^ 2 =
+        2 * (∑ i, ∑ j, M i j ^ 2) - 2 * Matrix.trace (M * M) := by
+      simp only [Matrix.trace, Matrix.diag_apply, Matrix.mul_apply, Fin.sum_univ_three]; ring
+    rw [hexp, hfrob_sq, htr_sq]; ring
+  -- Extract: M(i,j) = M(j,i) for all i,j
+  ext i j; simp only [Matrix.transpose_apply]
+  have hnn : ∀ i' : Fin 3, 0 ≤ ∑ j' : Fin 3, (M i' j' - M j' i') ^ 2 :=
+    fun i' => Finset.sum_nonneg fun k _ => sq_nonneg _
+  have h3 : ∑ j' : Fin 3, (M i j' - M j' i) ^ 2 = 0 := by
+    have h_le := Finset.single_le_sum (fun k _ => hnn k) (Finset.mem_univ i)
+    linarith [hnn i]
+  exact sub_eq_zero.mp (sum_sq_zero_implies_all_zero' _ h3 j)
+
 /-- All π-rotations in SO(3) are conjugate: any R ∈ SO(3) with trace = -1 can be
     conjugated to any other π-rotation S via some g ∈ SO(3) with gRg⁻¹ = S.
 
@@ -1701,17 +1781,27 @@ private def piRotZ : SpecialOrthogonalGroup 3 :=
     on unit vectors (any u can be mapped to any v by some rotation g), we have
     gRg⁻¹ = S.
 
-    In particular, any π-rotation is conjugate to piRotX = diag(1,-1,-1). -/
+    The key building block `so3_trace_neg1_sq_eq_one` proves R² = I for any
+    π-rotation (trace = -1 in SO(3)), establishing that R is an involution.
+    Combined with SO(3) transitivity on axes, this gives the conjugacy. -/
 private lemma so3_pi_rotations_conjugate (R S : SpecialOrthogonalGroup 3)
     (hR : Matrix.trace R.val = -1) (hS : Matrix.trace S.val = -1) :
     ∃ g : SpecialOrthogonalGroup 3, g * R * g⁻¹ = S := by
+  -- Both R and S are involutions (R² = I, S² = I) from so3_trace_neg1_sq_eq_one
+  have hR_inv := so3_trace_neg1_sq_eq_one R hR
+  have hS_inv := so3_trace_neg1_sq_eq_one S hS
+  -- Both are symmetric (R = Rᵀ, S = Sᵀ) — this was proved as part of the involution proof
   sorry
   -- SORRY STATUS: Conjugacy of π-rotations in SO(3)
-  -- DIFFICULTY: Hard (60-100 lines, needs eigenvector + transitivity on S²)
-  -- STRATEGY: Find unit eigenvectors u, v for R, S (eigenvalue 1).
-  --   Construct g ∈ SO(3) with g(u) = v. Then gRg⁻¹ fixes v and has trace -1,
-  --   so gRg⁻¹ = S (unique π-rotation around a given axis up to orientation,
-  --   but trace pins it down).
+  -- DIFFICULTY: Hard (60-100 lines, needs SO(3) transitivity on S²)
+  -- STRATEGY: Now that R²=I is proved, the remaining step is:
+  --   (A) Extract unit eigenvector u of R for eigenvalue 1 (from det(R-I)=0).
+  --   (B) Show R = 2uuᵀ - I (from R²=I, symmetric, trace=-1).
+  --   (C) Construct g ∈ SO(3) mapping axis of R to axis of S.
+  --   (D) Compute gRg⁻¹ = g(2uuᵀ-I)gᵀ = 2(gu)(gu)ᵀ - I = S.
+  -- KEY ADVANCE: so3_trace_neg1_sq_eq_one is now PROVED (R²=I from symmetry argument).
+  --   This was previously the main blocker. The remaining eigenvector extraction
+  --   and SO(3) transitivity are standard constructions.
   -- REFERENCE: Artin, Algebra, Ch. 5; Hall, Lie Groups, Prop. 1.19
 
 /-- The inverse of givensRotation12(alpha) is givensRotation12(-alpha). -/
