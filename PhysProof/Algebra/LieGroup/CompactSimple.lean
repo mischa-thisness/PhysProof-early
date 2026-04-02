@@ -2228,6 +2228,31 @@ private lemma givensRotation12_inv (alpha : ℝ) :
       nlinarith [Real.sin_sq_add_cos_sq alpha]
   exact DivisionMonoid.inv_eq_of_mul _ _ h
 
+/-- givensRotation12 is a group homomorphism: G₁₂(θ) · G₁₂(φ) = G₁₂(θ + φ).
+    This is the angle addition formula for rotation matrices. -/
+private lemma givensRotation12_mul (θ φ : ℝ) :
+    givensRotation12 θ * givensRotation12 φ = givensRotation12 (θ + φ) := by
+  apply Subtype.ext
+  show givensRotation (0 : Fin 3) (1 : Fin 3) θ *
+    givensRotation (0 : Fin 3) (1 : Fin 3) φ =
+    givensRotation (0 : Fin 3) (1 : Fin 3) (θ + φ)
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [givensRotation, Matrix.mul_apply, Fin.sum_univ_three,
+      Real.cos_add, Real.sin_add] <;>
+    ring
+
+/-- givensRotation12(n · θ) = (givensRotation12 θ)^n by induction. -/
+private lemma givensRotation12_pow (θ : ℝ) (n : ℕ) :
+    givensRotation12 (n * θ) = (givensRotation12 θ) ^ n := by
+  induction n with
+  | zero =>
+    simp only [Nat.zero_eq, Nat.cast_zero, zero_mul, pow_zero]
+    show givensRotationSO (0 : Fin 3) (1 : Fin 3) (by decide) 0 = 1
+    exact Subtype.ext (givensRotation_zero _ _)
+  | succ k ih =>
+    have : (↑(k + 1) : ℝ) * θ = ↑k * θ + θ := by push_cast; ring
+    rw [this, ← givensRotation12_mul, ih, pow_succ]
+
 /-- Helper: entry (i,j) of givensRotation p q θ can be computed by case analysis. -/
 private lemma givensRotation_entry {n : ℕ} (p q : Fin n) (θ : ℝ) (i j : Fin n) :
     givensRotation p q θ i j =
@@ -2854,18 +2879,178 @@ private lemma so3_pi_from_half_turn
 
 -- Every non-identity R ∈ SO(3) is conjugate to givensRotation12(θ) for some θ
 -- with cos(θ) = (trace(R) - 1) / 2
+set_option maxHeartbeats 3200000 in
 private lemma so3_conjugate_to_givens12
     (R : SpecialOrthogonalGroup 3) (hR : R ≠ 1) :
     ∃ θ : ℝ, ∃ g : SpecialOrthogonalGroup 3,
       g * R * g⁻¹ = givensRotation12 θ ∧
       Matrix.trace R.val = 1 + 2 * Real.cos θ := by
-  sorry
-  -- SORRY STATUS: Conjugacy to standard Givens form
-  -- DIFFICULTY: Medium (the machinery exists in so3_pi_rotations_cover_all_traces step 7)
-  -- STRATEGY: Use so3_transitivity_to_e0 to conjugate eigenvector to e₀,
-  --   then so3_fixes_e0_mem_of_givens12 shows the result is a (1,2)-Givens,
-  --   then conj_givens12_by_cycle converts to (0,1)-Givens.
+  -- Step 1: R has eigenvalue 1 (det(R-I) = 0 for SO(3))
+  have hdet := so3_det_sub_one_eq_zero R
+  obtain ⟨v, hv_ne, hv_zero⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hdet
+  -- v ≠ 0 and (R-I)*v = 0, i.e., R*v = v
+  have hRv : R.val.mulVec v = v := by
+    have h : (R.val - 1).mulVec v = 0 := hv_zero
+    rw [Matrix.sub_mulVec, Matrix.one_mulVec] at h
+    exact sub_eq_zero.mp h
+  -- Step 2: Normalize v to unit vector u
+  have hv_dot_pos : (0 : ℝ) < dotProduct v v := by
+    simp only [dotProduct, Fin.sum_univ_three]
+    have : v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2 > 0 := by
+      by_contra h; push_neg at h
+      have h0 : v 0 = 0 := by nlinarith [sq_nonneg (v 0), sq_nonneg (v 1), sq_nonneg (v 2)]
+      have h1 : v 1 = 0 := by nlinarith [sq_nonneg (v 0), sq_nonneg (v 1), sq_nonneg (v 2)]
+      have h2 : v 2 = 0 := by nlinarith [sq_nonneg (v 0), sq_nonneg (v 1), sq_nonneg (v 2)]
+      exact hv_ne (funext fun i => by fin_cases i <;> assumption)
+    nlinarith [sq_nonneg (v 0), sq_nonneg (v 1), sq_nonneg (v 2)]
+  have hv_sqrt_pos : (0 : ℝ) < Real.sqrt (dotProduct v v) :=
+    Real.sqrt_pos_of_pos hv_dot_pos
+  set u := (Real.sqrt (dotProduct v v))⁻¹ • v
+  have hu_dot : dotProduct u u = 1 := by
+    have hs_ne : Real.sqrt (dotProduct v v) ≠ 0 := ne_of_gt hv_sqrt_pos
+    have hfactor : dotProduct ((Real.sqrt (dotProduct v v))⁻¹ • v)
+        ((Real.sqrt (dotProduct v v))⁻¹ • v) =
+        (Real.sqrt (dotProduct v v))⁻¹ ^ 2 * dotProduct v v := by
+      simp only [dotProduct, Pi.smul_apply, smul_eq_mul, Fin.sum_univ_three]; ring
+    rw [hfactor]
+    have hsq : Real.sqrt (dotProduct v v) ^ 2 = dotProduct v v :=
+      Real.sq_sqrt (le_of_lt hv_dot_pos)
+    rw [show (Real.sqrt (dotProduct v v))⁻¹ ^ 2 * dotProduct v v =
+      dotProduct v v / Real.sqrt (dotProduct v v) ^ 2 from by ring]
+    rw [hsq, div_self (ne_of_gt hv_dot_pos)]
+  have hRu : R.val.mulVec u = u := by
+    change R.val.mulVec ((Real.sqrt (dotProduct v v))⁻¹ • v) =
+      (Real.sqrt (dotProduct v v))⁻¹ • v
+    rw [Matrix.mulVec_smul, hRv]
+  -- Step 3: Find g₀ ∈ SO(3) mapping u to e₀
+  obtain ⟨g₀, hg₀u⟩ := so3_transitivity_to_e0 u hu_dot
+  -- g₀⁻¹ = g₀ᵀ in SO(3)
+  have hg₀inv : (g₀⁻¹ : SpecialOrthogonalGroup 3).val = g₀.val.transpose := by
+    change star g₀.val = g₀.val.transpose
+    exact Matrix.conjTranspose_eq_transpose_of_trivial g₀.val
+  have hg₀Tg₀ : g₀.val.transpose * g₀.val = 1 := mul_eq_one_comm.mp g₀.prop.1
+  -- g₀ᵀ · e₀ = u
+  have hg₀T_e0 : g₀.val.transpose.mulVec (Pi.single (0 : Fin 3) 1) = u := by
+    have hinj : Function.Injective g₀.val.mulVec := by
+      intro x y hxy
+      have h1 := congr_arg g₀.val.transpose.mulVec hxy
+      rwa [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, hg₀Tg₀,
+        Matrix.one_mulVec, Matrix.one_mulVec] at h1
+    apply hinj
+    rw [Matrix.mulVec_mulVec, g₀.prop.1, Matrix.one_mulVec, hg₀u]
+  -- Step 4: B = g₀ * R * g₀⁻¹ fixes e₀
+  set B := g₀ * R * g₀⁻¹
+  have hBval : B.val = g₀.val * R.val * g₀.val.transpose := by
+    show g₀.val * R.val * (g₀⁻¹ : SpecialOrthogonalGroup 3).val =
+      g₀.val * R.val * g₀.val.transpose
+    rw [hg₀inv]
+  have hBfix : B.val.mulVec (Pi.single (0 : Fin 3) 1) = Pi.single (0 : Fin 3) 1 := by
+    rw [hBval]
+    show (g₀.val * R.val * g₀.val.transpose).mulVec (Pi.single 0 1) = Pi.single 0 1
+    simp only [← Matrix.mulVec_mulVec]
+    rw [hg₀T_e0, hRu, hg₀u]
+  -- Step 5: B fixes e₀ ⟹ B = givensRotationSO(1,2,θ) for some θ
+  -- (extract from so3_fixes_e0_mem_of_givens12 proof)
+  have hB00 : B.val 0 0 = 1 := by
+    have := congr_fun hBfix (0 : Fin 3)
+    simp [Matrix.mulVec, dotProduct, Pi.single, Fin.sum_univ_three, Function.update] at this
+    linarith
+  have hB10 : B.val 1 0 = 0 := by
+    have := congr_fun hBfix (1 : Fin 3)
+    simp [Matrix.mulVec, dotProduct, Pi.single, Fin.sum_univ_three, Function.update] at this
+    linarith
+  have hB20 : B.val 2 0 = 0 := by
+    have := congr_fun hBfix (2 : Fin 3)
+    simp [Matrix.mulVec, dotProduct, Pi.single, Fin.sum_univ_three, Function.update] at this
+    linarith
+  have hort : B.val * B.val.transpose = 1 := B.prop.1
+  have hB01 : B.val 0 1 = 0 := by
+    have h := congr_fun (congr_fun hort 0) 1
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,
+      Matrix.one_apply] at h
+    have h00 := congr_fun (congr_fun hort 0) 0
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,
+      Matrix.one_apply, ite_true] at h00
+    nlinarith [sq_nonneg (B.val 0 1), sq_nonneg (B.val 0 2)]
+  have hB02 : B.val 0 2 = 0 := by
+    have h00 := congr_fun (congr_fun hort 0) 0
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,
+      Matrix.one_apply, ite_true] at h00
+    nlinarith [sq_nonneg (B.val 0 1), sq_nonneg (B.val 0 2)]
+  have hrow1 : B.val 1 1 ^ 2 + B.val 1 2 ^ 2 = 1 := by
+    have h := congr_fun (congr_fun hort 1) 1
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,
+      Matrix.one_apply, ite_true] at h
+    nlinarith [sq_nonneg (B.val 1 0)]
+  have hrow2 : B.val 2 1 ^ 2 + B.val 2 2 ^ 2 = 1 := by
+    have h := congr_fun (congr_fun hort 2) 2
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,
+      Matrix.one_apply, ite_true] at h
+    nlinarith [sq_nonneg (B.val 2 0)]
+  have horth12 : B.val 1 1 * B.val 2 1 + B.val 1 2 * B.val 2 2 = 0 := by
+    have h := congr_fun (congr_fun hort 1) 2
+    simp only [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three,
+      Matrix.one_apply, Fin.isValue] at h
+    simp (config := { decide := true }) at h
+    nlinarith
+  have hdet_B : B.val 1 1 * B.val 2 2 - B.val 1 2 * B.val 2 1 = 1 := by
+    have h := B.prop.2
+    simp only [Matrix.det_fin_three, Fin.isValue] at h
+    rw [hB00, hB01, hB02, hB10, hB20] at h
+    linarith
+  have hsumsq : (B.val 2 2 - B.val 1 1) ^ 2 + (B.val 2 1 + B.val 1 2) ^ 2 = 0 := by
+    nlinarith
+  have hB22_eq : B.val 2 2 = B.val 1 1 := by
+    nlinarith [sq_nonneg (B.val 2 2 - B.val 1 1), sq_nonneg (B.val 2 1 + B.val 1 2)]
+  have hB21_eq : B.val 2 1 = -(B.val 1 2) := by
+    nlinarith [sq_nonneg (B.val 2 2 - B.val 1 1), sq_nonneg (B.val 2 1 + B.val 1 2)]
+  -- Find θ with cos θ = B11, sin θ = -B12
+  have hunit : B.val 1 1 ^ 2 + (-(B.val 1 2)) ^ 2 = 1 := by nlinarith [hrow1]
+  obtain ⟨θ, hcos, hsin⟩ := exists_angle_of_unit_circle (B.val 1 1) (-(B.val 1 2)) hunit
+  -- B = givensRotationSO(1,2,θ)
+  have hBeq : B = givensRotationSO (1 : Fin 3) (2 : Fin 3)
+      (show (1 : Fin 3) ≠ 2 from by decide) θ := by
+    apply Subtype.ext
+    ext i j
+    change B.val i j = givensRotation (1 : Fin 3) (2 : Fin 3) θ i j
+    fin_cases i <;> fin_cases j <;>
+      simp only [givensRotation, Fin.isValue] <;>
+      simp (config := { decide := true })
+    · exact hB00
+    · exact hB01
+    · exact hB02
+    · exact hB10
+    · linarith
+    · linarith
+    · exact hB20
+    · linarith [hB21_eq]
+    · linarith [hB22_eq]
+  -- Step 6: B = cyclePerm3 * givensRotation12(θ) * cyclePerm3⁻¹
+  -- So givensRotation12(θ) = cyclePerm3⁻¹ * B * cyclePerm3
+  have hB_eq_conj : B = cyclePerm3 * givensRotation12 θ * cyclePerm3⁻¹ := by
+    rw [hBeq, ← conj_givens12_by_cycle θ]
+  -- g₀ * R * g₀⁻¹ = cyclePerm3 * givensRotation12(θ) * cyclePerm3⁻¹
+  -- So (cyclePerm3⁻¹ * g₀) * R * (cyclePerm3⁻¹ * g₀)⁻¹ = givensRotation12(θ)
+  set h := cyclePerm3⁻¹ * g₀
+  refine ⟨θ, h, ?_, ?_⟩
+  · -- h * R * h⁻¹ = givensRotation12(θ)
+    show cyclePerm3⁻¹ * g₀ * R * (cyclePerm3⁻¹ * g₀)⁻¹ = givensRotation12 θ
+    rw [mul_inv_rev, inv_inv]
+    -- cyclePerm3⁻¹ * g₀ * R * (g₀⁻¹ * cyclePerm3)
+    -- = cyclePerm3⁻¹ * (g₀ * R * g₀⁻¹) * cyclePerm3
+    have : cyclePerm3⁻¹ * g₀ * R * (g₀⁻¹ * cyclePerm3) =
+        cyclePerm3⁻¹ * (g₀ * R * g₀⁻¹) * cyclePerm3 := by group
+    rw [this, show g₀ * R * g₀⁻¹ = B from rfl, hB_eq_conj]
+    group
+  · -- trace R = 1 + 2 cos θ
+    calc Matrix.trace R.val
+      _ = Matrix.trace (g₀ * R * g₀⁻¹).val := (so3_trace_conj R g₀).symm
+      _ = Matrix.trace B.val := rfl
+      _ = Matrix.trace (givensRotation12 θ).val := by
+            rw [hB_eq_conj]; exact so3_trace_conj (givensRotation12 θ) cyclePerm3
+      _ = 1 + 2 * Real.cos θ := so3_trace_givens12 θ
 
+set_option maxHeartbeats 3200000 in
 private lemma so3_iterate_to_pi_rotation
     (N : Subgroup (SpecialOrthogonalGroup 3)) (hN : N.Normal)
     (hne : ∃ R ∈ N, R ≠ 1) :
@@ -2890,22 +3075,122 @@ private lemma so3_iterate_to_pi_rotation
         rw [htrace_eq, h.1]; ring
       exact htr this
     exact so3_pi_from_half_turn N hN θ hg12_in_N hc hc_ne_cond
-  · -- cos(θ) > 0: need to use powers to reduce to cos ≤ 0
+  · -- cos(θ) > 0: use Chebyshev doubling to reach cos ≤ 0
     push_neg at hc
-    -- R^2 is in N (N is a subgroup)
-    -- givensRotation12(2θ) is conjugate to givensRotation12(θ)^2
-    -- trace(R^2) = 4cos²θ - 1, with cos(2θ) = 2cos²θ - 1
-    -- We use so3_trace_doubling to get an element with trace ≤ 1,
-    -- then apply so3_pi_from_half_turn.
-    -- For now, delegate to so3_trace_doubling
-    sorry
-    -- SORRY STATUS: Reduce trace > 1 case to trace ≤ 1 via powers
-    -- DIFFICULTY: Medium
-    -- STRATEGY: Show R^(2^k) ∈ N has cos(2^k θ) ≤ 0 for large enough k.
-    --   The Chebyshev doubling c → 2c²-1 starting from c ∈ (0,1) reaches
-    --   c ≤ 0 in finitely many steps. Then apply so3_pi_from_half_turn.
-    --   Alternatively, use Archimedean property: ∃ n with nθ ∈ [π/2, 3π/2].
-    -- DEPENDENCIES: so3_conjugate_to_givens12 (for standard form of R^n)
+    -- Key fact: cos θ < 1 (otherwise givensRotation12(θ) = I, R = I)
+    have hc_lt : Real.cos θ < 1 := by
+      by_contra h; push_neg at h
+      have hcos1 : Real.cos θ = 1 := le_antisymm (Real.cos_le_one θ) h
+      -- sin θ = 0 from sin²+cos²=1 with cos=1
+      have hsin0 : Real.sin θ = 0 := by
+        have := Real.sin_sq_add_cos_sq θ
+        nlinarith [sq_nonneg (Real.sin θ)]
+      -- givensRotation12(θ) = I
+      have hg12_id : givensRotation12 θ = 1 := by
+        apply Subtype.ext
+        change givensRotation (0 : Fin 3) (1 : Fin 3) θ = 1
+        ext i j; fin_cases i <;> fin_cases j <;>
+          simp [givensRotation, hcos1, hsin0, Matrix.one_apply]
+      -- R = g⁻¹ * I * g = I
+      have hconj1 : g * R * g⁻¹ = 1 := by rw [hconj, hg12_id]
+      have hR1 : R = 1 := by
+        have h1 : g⁻¹ * (g * R * g⁻¹) * g = R := by group
+        rw [hconj1] at h1
+        simp only [mul_one, inv_mul_cancel] at h1
+        exact h1.symm
+      exact hR_ne hR1
+    -- sin θ ≠ 0 (since cos²θ + sin²θ = 1 and cos θ ∈ (0,1))
+    have hsin_ne : Real.sin θ ≠ 0 := by
+      intro hsin
+      have hsq := Real.sin_sq_add_cos_sq θ
+      rw [hsin, zero_pow (Nat.succ_ne_zero 1), zero_add] at hsq
+      -- cos²θ = 1 and cos θ ∈ (0, 1), contradiction
+      have : Real.cos θ = 1 := by nlinarith [sq_nonneg (Real.cos θ - 1)]
+      linarith
+    -- Define the doubling sequence: c_k = cos(2^k · θ)
+    -- Claim: ∃ k, cos(2^k · θ) ≤ 0
+    -- Proof: by contradiction. If ∀ k, cos(2^k θ) > 0, then
+    --   1 - cos(2^(k+1) θ) = 2(1 - cos(2^k θ))(1 + cos(2^k θ)) ≥ 2(1 - cos(2^k θ))
+    --   By induction: 1 - cos(2^k θ) ≥ 2^k(1 - cos θ)
+    --   For large k: 2^k(1 - cos θ) > 1, contradicting cos(2^k θ) > 0 (⟹ 1 - cos < 1)
+    have hexists : ∃ k : ℕ, Real.cos (2 ^ k * θ) ≤ 0 := by
+      by_contra hall
+      push_neg at hall
+      -- All iterates have cos > 0
+      -- Show by induction: 1 - cos(2^k θ) ≥ 2^k * (1 - cos θ)
+      have hbound : ∀ k : ℕ, 1 - Real.cos (2 ^ k * θ) ≥
+          (2 : ℝ) ^ k * (1 - Real.cos θ) := by
+        intro k
+        induction k with
+        | zero => simp
+        | succ n ih =>
+          have hpos_n := hall n
+          -- cos(2^(n+1) θ) = 2 cos²(2^n θ) - 1
+          have hdouble : Real.cos (2 ^ (n + 1) * θ) =
+              2 * (Real.cos (2 ^ n * θ)) ^ 2 - 1 := by
+            have : 2 ^ (n + 1) * θ = 2 * (2 ^ n * θ) := by ring
+            rw [this, Real.cos_two_mul]
+          rw [hdouble]
+          -- 1 - (2c² - 1) = 2(1 - c²) = 2(1-c)(1+c)
+          have h1mc : 1 - (2 * (Real.cos (2 ^ n * θ)) ^ 2 - 1) =
+              2 * (1 - Real.cos (2 ^ n * θ)) *
+                (1 + Real.cos (2 ^ n * θ)) := by ring
+          rw [h1mc]
+          -- Since cos > 0: 1 + cos > 1, so 2(1-c)(1+c) ≥ 2(1-c)
+          have hge : 2 * (1 - Real.cos (2 ^ n * θ)) *
+              (1 + Real.cos (2 ^ n * θ)) ≥
+              2 * (1 - Real.cos (2 ^ n * θ)) := by
+            have : 1 + Real.cos (2 ^ n * θ) ≥ 1 := by linarith
+            nlinarith [Real.cos_le_one (2 ^ n * θ)]
+          calc 2 * (1 - Real.cos (2 ^ n * θ)) *
+                (1 + Real.cos (2 ^ n * θ))
+              ≥ 2 * (1 - Real.cos (2 ^ n * θ)) := hge
+            _ ≥ 2 * ((2 : ℝ) ^ n * (1 - Real.cos θ)) := by
+                nlinarith
+            _ = (2 : ℝ) ^ (n + 1) * (1 - Real.cos θ) := by
+                rw [pow_succ]; ring
+      -- For k large enough, 2^k (1 - cos θ) > 1
+      have h1mc_pos : (0 : ℝ) < 1 - Real.cos θ := by linarith
+      -- (1/2)^k → 0, so ∃ k with (1/2)^k < 1 - cos θ
+      obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one h1mc_pos
+        (show (1 : ℝ) / 2 < 1 from by norm_num)
+      -- (1/2)^k < 1 - cos θ ⟹ 2^k (1 - cos θ) > 1
+      have h2k_pos : (0 : ℝ) < (2 : ℝ) ^ k := by positivity
+      have hgt1 : (2 : ℝ) ^ k * (1 - Real.cos θ) > 1 := by
+        have hinv : ((1 : ℝ) / 2) ^ k = ((2 : ℝ) ^ k)⁻¹ := by
+          rw [one_div, inv_pow]
+        rw [hinv] at hk
+        -- (2^k)⁻¹ < 1 - cos θ and 2^k > 0
+        -- multiply both sides by 2^k
+        calc (1 : ℝ) = (2 : ℝ) ^ k * ((2 : ℝ) ^ k)⁻¹ :=
+              (mul_inv_cancel₀ (ne_of_gt h2k_pos)).symm
+          _ < (2 : ℝ) ^ k * (1 - Real.cos θ) :=
+              mul_lt_mul_of_pos_left hk h2k_pos
+      -- But 1 - cos(2^k θ) ≥ 2^k(1-cosθ) > 1,
+      -- so cos(2^k θ) < 0, contradicting hall k
+      have := hbound k
+      linarith [hall k]
+    -- Extract the k and the element
+    obtain ⟨k, hk_cos⟩ := hexists
+    -- Convert: (2:ℝ)^k = ↑((2:ℕ)^k) for consistency with givensRotation12_pow
+    set n := (2 : ℕ) ^ k with hn_def
+    have hcast : (2 : ℝ) ^ k = (↑n : ℝ) := by
+      simp [hn_def, Nat.cast_pow]
+    rw [hcast] at hk_cos
+    -- givensRotation12(n * θ) = (givensRotation12 θ)^n ∈ N
+    have hpow_in_N : givensRotation12 (↑n * θ) ∈ N := by
+      rw [givensRotation12_pow]
+      exact Subgroup.pow_mem N hg12_in_N n
+    -- Split: either trace is already -1, or cos ≠ -1 and we apply so3_pi_from_half_turn
+    set ψ := (↑n : ℝ) * θ with hψ_def
+    by_cases hcos_m1 : Real.cos ψ = -1
+    · -- trace = 1 + 2*(-1) = -1, done
+      have htr : Matrix.trace (givensRotation12 ψ).val = -1 := by
+        rw [so3_trace_givens12, hcos_m1]; ring
+      exact ⟨givensRotation12 ψ, hpow_in_N, htr⟩
+    · -- cos ≠ -1: apply so3_pi_from_half_turn
+      exact so3_pi_from_half_turn N hN ψ
+        hpow_in_N hk_cos (Or.inl hcos_m1)
 
 end SO3Simplicity
 
