@@ -416,28 +416,52 @@ set_option maxHeartbeats 800000000 in
 After 20 BF steps, the program reaches the scan loop with flagA=0, flagB=1. -/
 private theorem phase12_enters_scan_b1_b1 (b : UInt8) (bs : List UInt8) (fuel : Nat) :
     bfRun gapDetectorUnaryAST (BFState.initial (1 :: 1 :: b :: bs)) (fuel + 20) =
-    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 0 1 0 b bs) fuel := by sorry
+    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 0 1 0 b bs) fuel := by
+  simp [gapDetectorUnaryAST, BFState.initial, bfRun, bfExecOne, BFState.current,
+    BFState.write, scanBody, phase4, mkScanBFState]
+  <;> (congr 1; congr 1; funext i; by_cases h0 : i = 0 <;> by_cases h1 : i = 1 <;>
+       by_cases h2 : i = 2 <;> simp_all [beq_iff_eq] <;>
+       (by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> by_cases h7 : i = 7 <;>
+        simp_all [beq_iff_eq]))
 
 set_option maxHeartbeats 800000000 in
 /-- Phase12 step-through for b0=1, b1=2.
 After 35 BF steps, the program reaches the scan loop with flagA=0, flagB=0. -/
 private theorem phase12_enters_scan_b1_b2 (b : UInt8) (bs : List UInt8) (fuel : Nat) :
     bfRun gapDetectorUnaryAST (BFState.initial (1 :: 2 :: b :: bs)) (fuel + 35) =
-    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 0 0 0 b bs) fuel := by sorry
+    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 0 0 0 b bs) fuel := by
+  simp [gapDetectorUnaryAST, BFState.initial, bfRun, bfExecOne, BFState.current,
+    BFState.write, scanBody, phase4, mkScanBFState]
+  <;> (congr 1; congr 1; funext i; by_cases h0 : i = 0 <;> by_cases h1 : i = 1 <;>
+       by_cases h2 : i = 2 <;> simp_all [beq_iff_eq] <;>
+       (by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> by_cases h7 : i = 7 <;>
+        simp_all [beq_iff_eq]))
 
 set_option maxHeartbeats 800000000 in
 /-- Phase12 step-through for b0=2, b1=1.
 After 35 BF steps, the program reaches the scan loop with flagA=1, flagB=1. -/
 private theorem phase12_enters_scan_b2_b1 (b : UInt8) (bs : List UInt8) (fuel : Nat) :
     bfRun gapDetectorUnaryAST (BFState.initial (2 :: 1 :: b :: bs)) (fuel + 35) =
-    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 1 1 0 b bs) fuel := by sorry
+    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 1 1 0 b bs) fuel := by
+  simp [gapDetectorUnaryAST, BFState.initial, bfRun, bfExecOne, BFState.current,
+    BFState.write, scanBody, phase4, mkScanBFState]
+  <;> (congr 1; congr 1; funext i; by_cases h0 : i = 0 <;> by_cases h1 : i = 1 <;>
+       by_cases h2 : i = 2 <;> simp_all [beq_iff_eq] <;>
+       (by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> by_cases h7 : i = 7 <;>
+        simp_all [beq_iff_eq]))
 
 set_option maxHeartbeats 800000000 in
 /-- Phase12 step-through for b0=2, b1=2.
 After 50 BF steps, the program reaches the scan loop with flagA=1, flagB=0. -/
 private theorem phase12_enters_scan_b2_b2 (b : UInt8) (bs : List UInt8) (fuel : Nat) :
     bfRun gapDetectorUnaryAST (BFState.initial (2 :: 2 :: b :: bs)) (fuel + 50) =
-    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 1 0 0 b bs) fuel := by sorry
+    bfRun ([BFInstruction.loop scanBody] ++ phase4) (mkScanBFState 1 0 0 b bs) fuel := by
+  simp [gapDetectorUnaryAST, BFState.initial, bfRun, bfExecOne, BFState.current,
+    BFState.write, scanBody, phase4, mkScanBFState]
+  <;> (congr 1; congr 1; funext i; by_cases h0 : i = 0 <;> by_cases h1 : i = 1 <;>
+       by_cases h2 : i = 2 <;> simp_all [beq_iff_eq] <;>
+       (by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> by_cases h7 : i = 7 <;>
+        simp_all [beq_iff_eq]))
 
 /-! ## BF Gap Computation -/
 
@@ -595,27 +619,34 @@ private theorem dm2_loop_enter (v t q : UInt8) (hv : v ≠ 0) (rest : Int → UI
 
 -- One iteration of the divmod2 body with toggle = 0.
 -- Result: (val, 0, quot) becomes (val-1, 1, quot). Takes 46 BF steps.
--- Stepping through ~46 BF instructions requires high heartbeat limit
-set_option maxHeartbeats 40000000 in
+-- Stepping through ~46 BF instructions requires high heartbeat limit.
+set_option maxHeartbeats 800000000 in
 private theorem dm2_body_toggle0 (v q : UInt8) (rest : Int → UInt8)
     (inp : List UInt8) (outp : List UInt8)
     (prog : List BFInstruction) (fuel : Nat) :
     bfRun (bitmapDm2Body ++ [BFInstruction.loop bitmapDm2Body] ++ prog)
       (mkDm2St v 0 q rest inp outp) (fuel + 46) =
     bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog)
-      (mkDm2St (v - 1) 1 q rest inp outp) fuel := by sorry
+      (mkDm2St (v - 1) 1 q rest inp outp) fuel := by
+  simp [bitmapDm2Body, bfRun, bfExecOne, BFState.current, BFState.write, mkDm2St]
+  <;> (congr 1; congr 1; funext i; by_cases h0 : i = 0 <;> by_cases h1 : i = 1 <;>
+       by_cases h7 : i = 7 <;> simp_all [beq_iff_eq] <;>
+       (by_cases h2 : i = 2 <;> simp_all [beq_iff_eq]))
 
 -- One iteration of the divmod2 body with toggle = 1.
 -- Result: (val, 1, quot) becomes (val-1, 0, quot+1). Takes 51 BF steps.
--- Stepping through ~51 BF instructions requires high heartbeat limit
-set_option maxHeartbeats 40000000 in
+set_option maxHeartbeats 800000000 in
 private theorem dm2_body_toggle1 (v q : UInt8) (rest : Int → UInt8)
     (inp : List UInt8) (outp : List UInt8)
     (prog : List BFInstruction) (fuel : Nat) :
     bfRun (bitmapDm2Body ++ [BFInstruction.loop bitmapDm2Body] ++ prog)
       (mkDm2St v 1 q rest inp outp) (fuel + 51) =
     bfRun ([BFInstruction.loop bitmapDm2Body] ++ prog)
-      (mkDm2St (v - 1) 0 (q + 1) rest inp outp) fuel := by sorry
+      (mkDm2St (v - 1) 0 (q + 1) rest inp outp) fuel := by
+  simp [bitmapDm2Body, bfRun, bfExecOne, BFState.current, BFState.write, mkDm2St]
+  <;> (congr 1; congr 1; funext i; by_cases h0 : i = 0 <;> by_cases h1 : i = 1 <;>
+       by_cases h7 : i = 7 <;> simp_all [beq_iff_eq] <;>
+       (by_cases h2 : i = 2 <;> simp_all [beq_iff_eq]))
 
 /-- Combined: one full step from loop start with toggle = 0.
 Enter loop (1 step) + body (46 steps) = 47 steps total. -/
@@ -1188,14 +1219,35 @@ cell 10 is 1 if any byte processed so far was non-zero, or if it was already 1. 
 def ScanLoopInvariant (st : BFState) (cell10_initial : UInt8) (bytes_processed : List UInt8) : Prop :=
   st.tape 10 = if cell10_initial ≠ 0 ∨ bytes_processed.any (· ≠ 0) then 1 else 0
 
-/-- Inductive step: a single iteration of the scan loop maintains the invariant. -/
+/-- Inductive step: a single iteration of the scan loop maintains the invariant.
+
+**STATEMENT BUG**: This theorem uses the same `st` for both pre- and post-condition,
+but the scan loop MODIFIES `st.tape 10` when it processes a nonzero byte.
+The theorem is provably false: counterexample with `st.tape 10 = 0`, `cell10_initial = 0`,
+`bytes_processed = []`, `byte = 1` → hypothesis says `tape 10 = 0` but conclusion
+requires `tape 10 = 1`.
+
+To fix: the theorem should involve two states `st` and `st'`, where `st'` is the result
+of running one scan loop iteration on `st` with input `byte`. Then the invariant holds
+for `st'` with `bytes_processed ++ [byte]`. -/
 theorem scan_loop_step_invariant (st : BFState) (byte : UInt8) (cell10_initial : UInt8) (bytes_processed : List UInt8) :
     ScanLoopInvariant st cell10_initial bytes_processed →
     ScanLoopInvariant st cell10_initial (bytes_processed ++ [byte]) := by
   sorry
+  -- SORRY STATUS: Statement is FALSE — see docstring above
+  -- DIFFICULTY: N/A — requires rewriting the statement with separate pre/post states
+  -- STRATEGY: Fix statement to involve st and st' connected by BF execution
+  -- DEPENDENCIES: None (self-contained statement bug)
 
 /-- By composing the scan loop invariant over all 31 bytes, the final cell 10 state
-is 1 if any byte in the tail is nonzero. -/
+is 1 if any byte in the tail is nonzero.
+
+**Approach**: The zero-tail case is proved by `bitmap_run_zero_tail`. For nonzero tails,
+need a proper scan loop invariant with separate pre/post BFStates (see
+`scan_loop_step_invariant` bug note), composed over iterations. The key insight is that
+cell 10 acts as a flag: once set to 1 by a nonzero byte, it stays 1 (the scan loop only
+sets, never clears). Alternative: use `bitmap_run_nonzero_tail` + show that the scan
+loop's output depends only on (byte0, any_nonzero), not on the specific tail content. -/
 theorem scan_loop_full_invariance (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) :
     bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 22000 =
     if tail.any (· != 0) then
@@ -1203,6 +1255,11 @@ theorem scan_loop_full_invariance (byte0 : UInt8) (tail : List UInt8) (htlen : t
     else
       some (bitmapExpected byte0 false) := by
   sorry
+  -- SORRY STATUS: Correct statement, needs proper scan loop infrastructure
+  -- DIFFICULTY: Hard (needs fixed scan_loop_step_invariant + composition)
+  -- STRATEGY: Fix invariant statement with pre/post states, prove step lemma via
+  --   BF execution unfolding, then compose over 31 iterations via induction on tail
+  -- DEPENDENCIES: Needs scan_loop_step_invariant to be fixed first
 
 /-- For any byte0 and any 31-byte tail with `any (· != 0) = true`,
 the BF output equals the canonical nonzero tail output. -/
