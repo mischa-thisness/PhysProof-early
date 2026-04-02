@@ -227,22 +227,64 @@ axiom typeCheck_sound (env : VEnv) (decl : VConstant) (fuel : Nat) :
 The key construction connecting the verified typechecker to the
 Digital Physics Bootstrap. -/
 
+/-- Cantor pairing function: ℕ × ℕ → ℕ, injective.
+
+Standard pairing used to encode pairs of naturals as a single natural.
+Note: this is NOT Nat.pair from Mathlib (which is in a separate import
+not available here). -/
+private def cantorPair (a b : Nat) : Nat := (a + b) * (a + b + 1) / 2 + b
+
+/-- Encode a list of Nats as a single Nat by iterated pairing.
+Uses a shift-by-1 trick: empty list maps to 0, and non-empty lists
+use cantorPair(n+1, rest) so that [0] ≠ []. -/
+private def encodeNatList : List Nat → Nat
+  | [] => 0
+  | n :: ns => cantorPair (n + 1) (encodeNatList ns)
+
+/-- Encode a String as a Nat via its UTF-8 byte representation. -/
+private def encodeString (s : String) : Nat :=
+  encodeNatList (s.toUTF8.toList.map UInt8.toNat)
+
+/-- Encode a Lean.Name as a natural number.
+- `anonymous` ↦ 0
+- `str parent s` ↦ pair(1, pair(encode parent, encode s))
+- `num parent n` ↦ pair(2, pair(encode parent, n)) -/
+private def encodeName : Lean.Name → Nat
+  | .anonymous => 0
+  | .str parent s => cantorPair 1 (cantorPair (encodeName parent) (encodeString s))
+  | .num parent n => cantorPair 2 (cantorPair (encodeName parent) n)
+
+/-- Encode a VLevel as a natural number.
+Tags: zero=0, succ=1, max=2, imax=3, param=4. -/
+private def encodeVLevel : VLevel → Nat
+  | .zero => cantorPair 0 0
+  | .succ l => cantorPair 1 (encodeVLevel l)
+  | .max l₁ l₂ => cantorPair 2 (cantorPair (encodeVLevel l₁) (encodeVLevel l₂))
+  | .imax l₁ l₂ => cantorPair 3 (cantorPair (encodeVLevel l₁) (encodeVLevel l₂))
+  | .param i => cantorPair 4 i
+
 /-- **Gödel encoding of VExpr as a natural number.**
 
 Any finite VExpr can be encoded as a natural number via standard
-Gödel numbering. This is the first step in compiling the typechecker
-to a register machine.
+Gödel numbering. The encoding uses the Cantor pairing function with
+constructor tags:
 
-The encoding is injective: distinct expressions map to distinct numbers.
-It uses the standard prime-power encoding of inductive types:
-- `bvar i` ↦ ⟨0, i⟩ ↦ 2^0 · 3^i
-- `sort u` ↦ ⟨1, encode(u)⟩ ↦ 2^1 · 3^(encode u)
-- `const n us` ↦ ⟨2, encode(n), encode(us)⟩ ↦ 2^2 · 3^... · 5^...
-- etc. -/
-noncomputable def godelEncode : VExpr → Nat := sorry
-  -- SORRY STATUS: Standard Gödel encoding — routine but tedious
-  -- DIFFICULTY: Easy (mechanical recursive definition)
-  -- STRATEGY: Define recursively on VExpr constructors using prime powers
+- `bvar i` ↦ pair(0, i)
+- `sort u` ↦ pair(1, encode(u))
+- `const n us` ↦ pair(2, pair(encode(n), encode(us)))
+- `app f a` ↦ pair(3, pair(encode(f), encode(a)))
+- `lam A e` ↦ pair(4, pair(encode(A), encode(e)))
+- `forallE A B` ↦ pair(5, pair(encode(A), encode(B)))
+
+This is the first step in compiling the typechecker to a register machine:
+Gödel-encode all data, then simulate pattern matching as arithmetic. -/
+def godelEncode : VExpr → Nat
+  | .bvar i => cantorPair 0 i
+  | .sort u => cantorPair 1 (encodeVLevel u)
+  | .const n us => cantorPair 2 (cantorPair (encodeName n) (encodeNatList (us.map encodeVLevel)))
+  | .app f a => cantorPair 3 (cantorPair (godelEncode f) (godelEncode a))
+  | .lam A e => cantorPair 4 (cantorPair (godelEncode A) (godelEncode e))
+  | .forallE A B => cantorPair 5 (cantorPair (godelEncode A) (godelEncode B))
 
 /-- **The typechecker can be encoded as a register machine.**
 
