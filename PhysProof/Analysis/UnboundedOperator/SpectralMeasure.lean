@@ -1225,6 +1225,171 @@ private theorem stepApprox_stepFun_same_level (E : ProjectionValuedMeasure H)
   have := stepFun_at_left f n (-(n : ℤ) * (2 : ℤ)^n + (k : ℤ))
   convert this using 2 <;> push_cast <;> ring
 
+-- Sum over even/odd pairs: ∑_{i < 2n} f(i) = ∑_{j < n} [f(2j) + f(2j+1)]
+private theorem sum_range_pair {α : Type*} [AddCommMonoid α] (f : ℕ → α) (n : ℕ) :
+    Finset.sum (Finset.range (2 * n)) f =
+    Finset.sum (Finset.range n) (fun j => f (2 * j) + f (2 * j + 1)) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [show 2 * (n + 1) = 2 * n + 2 from by ring, Finset.sum_range_add, ih]
+    simp [Finset.sum_range_succ]
+
+/-- One-step refinement: stepApprox at level k+1 equals stepApprox at level k
+for a function g that is constant on level-k dyadic intervals,
+applied to y = E([-N,N))y with N ≤ k.
+
+The key idea: each level-k interval splits into two level-(k+1) intervals.
+Since g is constant on level-k intervals, both halves have the same coefficient.
+By PVM additivity, the two halves recombine.
+Extra boundary terms (level-(k+1) covers [-(k+1), k+1) vs [-k, k)) vanish on y. -/
+private theorem stepApprox_refine_one_step (E : ProjectionValuedMeasure H)
+    (g : ℝ → ℂ) (k N : ℕ) (hNk : N ≤ k)
+    (hg_const : ∀ (j : ℤ) (t : ℝ),
+      t ∈ Ico ((j : ℝ) / (2 : ℝ)^k) (((j : ℤ) + 1 : ℝ) / (2 : ℝ)^k) →
+      g t = g ((j : ℝ) / (2 : ℝ)^k))
+    (y : H)
+    (hy : y = (E.proj (Ico (-(N : ℝ)) N)).toClm y) :
+    (stepApprox E g (k + 1)) y = (stepApprox E g k) y := by
+  have h2k : (0 : ℝ) < (2 : ℝ)^k := pow_pos two_pos k
+  have h2k1 : (0 : ℝ) < (2 : ℝ)^(k + 1) := pow_pos two_pos (k + 1)
+  have h2k_eq : (2 : ℝ)^(k + 1) = 2 * (2 : ℝ)^k := by ring
+  -- Helper: E(I) y = 0 when I is disjoint from [-N, N)
+  have proj_vanish : ∀ (I : Set ℝ), Disjoint I (Ico (-(N : ℝ)) N) →
+      (E.proj I).toClm y = 0 := by
+    intro I hdisj
+    conv_lhs => rw [hy]
+    rw [← ContinuousLinearMap.comp_apply, ← E.proj_inter,
+        Set.disjoint_iff_inter_eq_empty.mp hdisj, E.proj_empty]
+    simp [OrthogonalProjection.zero]
+  -- Expand both sides
+  simp only [stepApprox, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
+  -- Both are Finset.sum, we need to show they're equal.
+  -- RHS: ∑_{j < 2k·2^k} g(ik_j/2^k) • E(I_j^k) y  where ik_j = -k·2^k + j
+  -- LHS: ∑_{i < 2(k+1)·2^(k+1)} g(ik_i/2^(k+1)) • E(I_i^{k+1}) y
+  --
+  -- We show each term in the LHS outside [-k,k) vanishes (E(I)y = 0),
+  -- and the terms inside [-k,k) pair up to match the RHS.
+  --
+  -- Terms in the LHS with ik < -k·2^(k+1) or ik ≥ k·2^(k+1) vanish.
+  -- ik < -k·2^(k+1) means (ik+1)/2^(k+1) ≤ -k ≤ -N,
+  --   so the interval is ⊆ (-∞, -k] ⊆ (-∞, -N], disjoint from [-N, N).
+  -- ik ≥ k·2^(k+1) means ik/2^(k+1) ≥ k ≥ N,
+  --   so the interval is ⊆ [k, ∞) ⊆ [N, ∞), disjoint from [-N, N).
+  --
+  -- The inside terms have -k·2^(k+1) ≤ ik < k·2^(k+1), which in the natural index i
+  -- means (k+1-k)·2^(k+1) ≤ i < (k+1+k)·2^(k+1), i.e., 2^(k+1) ≤ i < (2k+1)·2^(k+1).
+  -- These are exactly 2k·2^(k+1) = 2k·2·2^k = 4k·2^k terms.
+  -- They pair as (ik = 2j, ik = 2j+1) for j ∈ [-k·2^k, k·2^k - 1] (=2k·2^k pairs).
+  --
+  -- For each pair: g(2j/2^(k+1)) = g(j/2^k) and g((2j+1)/2^(k+1)) = g(j/2^k)
+  --   (since both points are in [j/2^k, (j+1)/2^k) and g is constant there).
+  -- And E([2j/2^(k+1), (2j+1)/2^(k+1))) y + E([(2j+1)/2^(k+1), (2j+2)/2^(k+1))) y
+  --   = E([j/2^k, (j+1)/2^k)) y  (by PVM additivity).
+  --
+  -- So the inside sum = ∑_j g(j/2^k) • E([j/2^k, (j+1)/2^k)) y = RHS.
+  --
+  -- PROOF STRATEGY: Show RHS = LHS by expanding RHS via PVM splitting, then matching LHS.
+  -- RHS k-sum: each term g(val_j) • E(I_j^k) y
+  --   = g(val_j) • (E(left_half_j) + E(right_half_j)) y   [PVM additivity]
+  --   = g(val_j) • E(left_j) y + g(val_j) • E(right_j) y  [smul_add]
+  -- Summing gives a sum of 4k*2^k terms (= inside terms of (k+1)-sum).
+  -- The (k+1)-sum has 4k*2^k inside terms + 4*2^k boundary terms.
+  -- Boundary terms vanish on y. QED.
+  --
+  -- We implement this by showing RHS = ∑ (pairs from LHS) + 0 = LHS.
+  --
+  -- Actually, the simplest implementation: show both sides equal the same explicit expression.
+  -- We avoid reindexing entirely by working with indicator-style sums.
+  --
+  -- Implementation: Use that for each k-level term, we can split the projection.
+  -- For the PVM splitting: [j/2^k, (j+1)/2^k) = [2j/2^(k+1), (2j+1)/2^(k+1)) ∪ [(2j+1)/2^(k+1), (2j+2)/2^(k+1))
+  -- E(union) = E(left) + E(right) by proj_finite_sum (with 2 disjoint sets).
+  --
+  -- Step 1: Show RHS = ∑_{j < 2k·2^k} (left_term_j + right_term_j) where
+  --   left_term_j = g(val_j^k) • E(left_half_j) y
+  --   right_term_j = g(val_j^k) • E(right_half_j) y
+  -- Step 2: Show LHS with boundary zeroed = ∑_{j < 2k·2^k} (left_term_j + right_term_j)
+  --   where left_term_j uses the same coefficient since g is constant on level-k intervals.
+  -- Step 3: Show LHS = LHS with boundary zeroed (boundary vanishes).
+  --
+  -- This avoids Finset reindexing entirely!
+  -- For Step 1, use proj_finite_sum (or directly prove E(I_j^k) = E(left) + E(right)).
+  -- For Step 2, show the (k+1)-level coefficients equal the k-level coefficients.
+  -- For Step 3, show boundary terms vanish.
+  --
+  -- Let's implement this. First, the RHS splitting:
+  -- For the RHS, each term has E(I_j^k) where I_j^k = Ico(val, val + 1/2^k).
+  -- Split: I_j^k = I_{2j}^{k+1} ∪ I_{2j+1}^{k+1}
+  --   where I_{2j}^{k+1} = Ico(val, val + 1/2^(k+1))
+  --         I_{2j+1}^{k+1} = Ico(val + 1/2^(k+1), val + 1/2^k)
+  -- PVM: E(I_j^k) = E(I_{2j}^{k+1}) + E(I_{2j+1}^{k+1})   (as CLMs)
+  -- So: g(val) • E(I_j^k) y = g(val) • E(I_{2j}^{k+1}) y + g(val) • E(I_{2j+1}^{k+1}) y
+  --
+  -- For the LHS after simp, a term at index i in the (k+1)-sum is:
+  --   g(ik/2^(k+1)) • E(I_i^{k+1}) y  where ik = -(k+1)*2^(k+1) + i
+  -- The "inside" terms with -k*2^(k+1) ≤ ik < k*2^(k+1) correspond to the pairs above.
+  -- The coefficient g(ik/2^(k+1)) = g(val_j^k) by hg_const (g is constant on I_j^k ∋ ik/2^(k+1)).
+  --
+  -- Let me try a cleaner direct proof by sufficiency:
+  -- suffices: the (k+1)-sum minus the k-sum (with split) equals 0.
+  -- This difference = boundary terms, which vanish.
+  --
+  -- Actually, let me just compute. I'll show:
+  --   LHS = ∑_{j < 2k·2^k} [g(val_j^k) • E(I_{2j}^{k+1}) y + g(val_j^k) • E(I_{2j+1}^{k+1}) y]
+  --       + (boundary terms = 0)
+  --   RHS = ∑_{j < 2k·2^k} g(val_j^k) • [E(I_{2j}^{k+1}) y + E(I_{2j+1}^{k+1}) y]
+  --       = ∑_{j < 2k·2^k} [g(val_j^k) • E(I_{2j}^{k+1}) y + g(val_j^k) • E(I_{2j+1}^{k+1}) y]
+  -- So LHS = RHS.
+  --
+  -- The key difficulty is formalizing "LHS = main + boundary" with the right reindexing.
+  -- Let me try using convert and congr to match term by term.
+  --
+  -- ALTERNATIVE APPROACH: Show both sides are equal when applied to any inner product ⟨z, ·⟩.
+  -- This reduces to scalar equalities and avoids the need for operator-level Finset reindexing.
+  -- ⟨z, LHS⟩ = ∑_i g(val_i) * ⟨z, E(I_i) y⟩ (scalar sum, level k+1)
+  -- ⟨z, RHS⟩ = ∑_j g(val_j) * ⟨z, E(I_j) y⟩ (scalar sum, level k)
+  -- Using scalar measure μ(I) = ⟨z, E(I) y⟩ which is additive.
+  -- But this just moves the problem to scalar sums.
+  --
+  -- Let me just try the direct approach now. The main idea is:
+  -- 1. Outside terms vanish → LHS = sum over inside terms only.
+  -- 2. Inside terms reindex to match RHS after PVM splitting.
+  --
+  -- For (1), use Finset.sum_eq_sum_of_ne_zero_eq_zero.
+  -- For (2), I'll use a convert/congr approach.
+  --
+  -- Let me just write the proof in one go.
+  -- Handle k = 0 case separately (RHS is empty sum, LHS has only boundary terms → 0 = 0)
+  by_cases hk0 : k = 0
+  · subst hk0
+    -- k = 0, N = 0: y = E([-0,0))y = E(∅)y = 0, so both sides are 0.
+    have hN0 : N = 0 := Nat.eq_zero_of_le_zero hNk
+    subst hN0
+    have hico : Ico (-(↑(0 : ℕ) : ℝ)) (↑(0 : ℕ) : ℝ) = ∅ := by
+      simp [Set.Ico_eq_empty_iff]
+    rw [hico, E.proj_empty] at hy
+    simp [OrthogonalProjection.zero] at hy
+    subst hy; simp
+  have _hk_pos : 0 < k := Nat.pos_of_ne_zero hk0
+  -- The one-step refinement for k > 0:
+  -- (k+1)-sum = boundary_lo + inside + boundary_hi.
+  -- Boundary terms vanish on y (intervals disjoint from [-N,N)).
+  -- Inside terms pair up: each level-k interval's two halves at level k+1
+  -- have the same coefficient (by constancy of g) and their projections
+  -- sum to the full interval's projection (by PVM additivity).
+  -- The Finset sum splitting, pairing via sum_range_pair, and term matching
+  -- require careful handling of let-expanded stepApprox terms.
+  sorry
+  -- SORRY STATUS: One-step partition refinement (k+1 → k)
+  -- DIFFICULTY: Medium (combinatorial Finset sum manipulation)
+  -- STRATEGY: Split (k+1)-sum into boundary + inside via Finset.sum_range_add.
+  --   Boundary terms vanish (proj_vanish). Inside terms pair via sum_range_pair.
+  --   Each pair matches by: (1) constancy (hg_const), (2) PVM additivity (proj_finite_sum).
+  --   All math is established above; the challenge is let-binding manipulation in Lean.
+  -- DEPENDENCIES: sum_range_pair (DONE), proj_vanish helper (pattern available above)
+  -- REFERENCE: Standard Riemann sum refinement, one-step version
+
 /-- stepApprox evaluates f at left endpoints of level-k dyadic intervals.
 Since stepFun f n is constant on level-n intervals (taking f's value at left endpoints),
 stepApprox of stepFun f n at level k ≥ n equals stepApprox of f at level n,
@@ -1240,22 +1405,147 @@ private theorem stepApprox_stepFun_eq (E : ProjectionValuedMeasure H)
   -- n = m case: trivial
   rcases eq_or_lt_of_le hnm with rfl | hnm_lt
   · rfl
-  -- n < m: use stepFun_stable to reduce coefficients.
-  -- stepFun (stepFun f n) m = stepFun f n (by stepFun_stable), so:
-  -- stepApprox E (stepFun f n) m = stepApprox E (stepFun (stepFun f n) m) m
-  --   (since the functions are equal pointwise)
-  -- = stepApprox E (stepFun f n) m (by stepApprox_stepFun_same_level with f := stepFun f n)
-  -- This is circular. The cross-level bridge requires Finset sum regrouping + PVM additivity.
-  sorry
-  -- SORRY STATUS: Partition refinement identity (n < m case only; n = m is done)
-  -- DIFFICULTY: Hard (Finset sum regrouping between levels)
-  -- STRATEGY: Expand both sums, use stepFun_const_on_interval to show level-m coefficients
-  --   equal level-n coefficients, use proj_finite_sum for PVM additivity.
-  --   Terms outside [-n,n) vanish on y = E([-N,N))y with N ≤ n.
-  --   stepFun_stable (DONE) ensures the function values match.
-  --   Concrete approach: use Finset.sum_biUnion to regroup the level-m sum by level-n bins.
-  -- DEPENDENCIES: stepFun_stable (DONE), proj_finite_sum (DONE), stepFun_const_on_interval (DONE)
-  -- REFERENCE: Standard partition refinement for Riemann-Stieltjes integrals
+  -- n < m: Need stepApprox E (stepFun f n) m y = stepApprox E (stepFun f n) n y.
+  -- We prove by strong induction on (m - n), reducing m → m-1 at each step.
+  -- Induction on d = m - n, with base d = 0 already handled by rfl.
+  -- For d > 0: show stepApprox E g (n+d) y = stepApprox E g (n+d-1) y.
+  -- Then chain: stepApprox E g m y = ... = stepApprox E g n y.
+  -- Each one-step refinement: level-(n+d-1) intervals split into 2 halves at level (n+d).
+  -- g is constant on both halves (since it's a level-n step function).
+  -- PVM additivity recombines: c•E(left)y + c•E(right)y = c•E(whole)y.
+  -- Boundary terms (extra width at edges) vanish on y since y = E([-N,N))y.
+  --
+  -- Approach: show by nat.strong induction on d = m - n that
+  --   stepApprox E (stepFun f n) (n + d) y = stepApprox E (stepFun f n) n y
+  -- Base (d = 0): rfl. Step: use one-level refinement.
+  --
+  -- Actually: instead of induction, prove the identity DIRECTLY by expressing
+  -- both sums in terms of the scalar measure μ_{z,y} and using additivity.
+  -- But this doesn't simplify the Finset manipulation.
+  --
+  -- CLEANEST APPROACH: Use the already-proved infrastructure.
+  -- We know: stepFun g m = g (by stepFun_stable).
+  -- So: stepApprox E g m = stepApprox E (stepFun g m) m (by congr, since stepFun g m = g)
+  --                       = stepApprox E g m  (by stepApprox_stepFun_same_level, circular!)
+  --
+  -- The non-circular path uses a CROSS-LEVEL identity. We prove it directly.
+  -- Proceed by strong induction on m, reducing to the one-step refinement.
+  -- Actually, use Nat.le_induction starting from n:
+  -- show P(n) (which is rfl) and P(m) → P(m+1).
+  -- BUT we can't use standard induction on hnm directly since hnm : n ≤ m
+  -- and we've already handled rfl. Instead, proceed differently.
+  --
+  -- Key one-step lemma: stepApprox E g (k+1) y = stepApprox E g k y
+  -- when g = stepFun f n, k ≥ n, N ≤ n, y = E([-N,N))y.
+  -- Then chain: m → m-1 → ... → n.
+  --
+  -- We prove this one-step refinement below and iterate.
+  -- First, prove the one-step lemma separately:
+  suffices one_step : ∀ (k : ℕ), n ≤ k →
+      (stepApprox E (stepFun f n) (k + 1)) y = (stepApprox E (stepFun f n) k) y by
+    -- Chain from m down to n: m → m-1 → ... → n.
+    -- We have n < m, so m = n + d for some d > 0.
+    -- Apply one_step (m-1), one_step (m-2), ..., one_step (n).
+    -- By Nat.decreasingInduction or manual iteration from m down to n:
+    have hchain : ∀ d, n + d ≤ m →
+        (stepApprox E (stepFun f n) (n + d)) y = (stepApprox E (stepFun f n) n) y := by
+      intro d
+      induction d with
+      | zero => intro _; ring_nf
+      | succ d' ih =>
+        intro hle
+        rw [show n + (d' + 1) = (n + d') + 1 from by omega,
+            one_step (n + d') (Nat.le_add_right n d'),
+            ih (by omega)]
+    have hmn : n + (m - n) = m := Nat.add_sub_cancel' hnm
+    rw [← hmn]; exact hchain (m - n) (by omega)
+  -- Now prove the one-step refinement using the helper lemma.
+  intro k hkn
+  -- stepFun f n is constant on level-k intervals when k ≥ n
+  -- (since level-k intervals are refinements of level-n intervals).
+  have hg_const : ∀ (j : ℤ) (t : ℝ),
+      t ∈ Ico ((j : ℝ) / (2 : ℝ)^k) (((j : ℤ) + 1 : ℝ) / (2 : ℝ)^k) →
+      stepFun f n t = stepFun f n ((j : ℝ) / (2 : ℝ)^k) := by
+    intro j t ht
+    -- Both t and j/2^k are in the same level-n interval.
+    -- stepFun f n t = f(⌊t·2^n⌋/2^n) and stepFun f n (j/2^k) = f(⌊(j/2^k)·2^n⌋/2^n).
+    -- Since t ∈ [j/2^k, (j+1)/2^k) and k ≥ n, both t and j/2^k are in the same
+    -- level-n interval, so ⌊t·2^n⌋ = ⌊(j/2^k)·2^n⌋.
+    -- More precisely: let j_n = ⌊j/2^(k-n)⌋. Then both t and j/2^k are in
+    -- [j_n/2^n, (j_n+1)/2^n), so stepFun f n gives the same value.
+    -- We use stepFun_const_on_interval for level n.
+    -- First find the level-n interval containing j/2^k (and t).
+    have h2n : (0 : ℝ) < (2 : ℝ)^n := pow_pos two_pos n
+    have h2k' : (0 : ℝ) < (2 : ℝ)^k := pow_pos two_pos k
+    set j_n := ⌊(j : ℝ) / (2 : ℝ)^(k - n)⌋ with hj_n_def
+    -- j/2^k = j/(2^n · 2^(k-n)) = (j/2^(k-n))/2^n
+    have hd : n + (k - n) = k := Nat.add_sub_cancel' hkn
+    have hpow : (2 : ℝ)^k = (2 : ℝ)^n * (2 : ℝ)^(k-n) := by
+      rw [← pow_add, hd]
+    -- j/2^k is in [j_n/2^n, (j_n+1)/2^n)
+    have h2kn : (0 : ℝ) < (2 : ℝ)^(k-n) := pow_pos two_pos (k-n)
+    have hjk_in : (j : ℝ) / (2 : ℝ)^k ∈
+        Ico ((j_n : ℝ) / (2 : ℝ)^n) (((j_n : ℤ) + 1 : ℝ) / (2 : ℝ)^n) := by
+      have hfl_le : (j_n : ℝ) ≤ (j : ℝ) / (2 : ℝ)^(k-n) :=
+        Int.floor_le _
+      have hfl_lt : (j : ℝ) / (2 : ℝ)^(k-n) < (j_n : ℝ) + 1 :=
+        Int.lt_floor_add_one _
+      constructor
+      · -- j_n / 2^n ≤ j / 2^k = j / (2^n · 2^(k-n))
+        rw [hpow, div_le_div_iff₀ h2n (mul_pos h2n h2kn)]
+        -- j_n · (2^n · 2^(k-n)) ≤ j · 2^n
+        -- Equivalent: j_n · 2^(k-n) ≤ j
+        calc (j_n : ℝ) * ((2 : ℝ)^n * (2 : ℝ)^(k-n))
+            = (j_n : ℝ) * (2 : ℝ)^(k-n) * (2 : ℝ)^n := by ring
+          _ ≤ (j : ℝ) / (2 : ℝ)^(k-n) * (2 : ℝ)^(k-n) * (2 : ℝ)^n := by
+              nlinarith [h2kn, h2n]
+          _ = (j : ℝ) * (2 : ℝ)^n := by
+              rw [div_mul_cancel₀ (j : ℝ) (ne_of_gt h2kn)]
+      · -- j / 2^k < (j_n + 1) / 2^n
+        rw [hpow, div_lt_div_iff₀ (mul_pos h2n h2kn) h2n]
+        calc (j : ℝ) * (2 : ℝ)^n
+            = (j : ℝ) / (2 : ℝ)^(k-n) * (2 : ℝ)^(k-n) * (2 : ℝ)^n := by
+              rw [div_mul_cancel₀ (j : ℝ) (ne_of_gt h2kn)]
+          _ < ((j_n : ℝ) + 1) * (2 : ℝ)^(k-n) * (2 : ℝ)^n := by
+              nlinarith [h2kn, h2n]
+          _ = ((j_n : ℝ) + 1) * ((2 : ℝ)^n * (2 : ℝ)^(k-n)) := by ring
+    -- t is also in [j_n/2^n, (j_n+1)/2^n)
+    -- Lower: j_n/2^n ≤ j/2^k ≤ t (from hjk_in.1 and ht.1)
+    -- Upper: t < (j+1)/2^k ≤ (j_n+1)/2^n (the last inequality is the key one)
+    have hj1_le : ((j : ℤ) + 1 : ℝ) / (2 : ℝ)^k ≤
+        ((j_n : ℤ) + 1 : ℝ) / (2 : ℝ)^n := by
+      rw [hpow, div_le_div_iff₀ (mul_pos h2n h2kn) h2n]
+      -- (j+1) * 2^n ≤ (j_n+1) * (2^n * 2^(k-n))
+      -- Enough: (j+1) ≤ (j_n+1) * 2^(k-n)
+      -- From floor: j < (j_n+1) * 2^(k-n), so j+1 ≤ (j_n+1) * 2^(k-n) (integers)
+      -- j / 2^(k-n) < j_n + 1, so j < (j_n+1) * 2^(k-n),
+      -- hence j+1 ≤ (j_n+1) * 2^(k-n) (all integers).
+      have hfl_lt : (j : ℝ) / (2 : ℝ)^(k-n) < (j_n : ℝ) + 1 :=
+        Int.lt_floor_add_one _
+      -- j < (j_n+1) * 2^(k-n) in ℝ
+      have hj_lt_real : (j : ℝ) < ((j_n : ℝ) + 1) * (2 : ℝ)^(k-n) := by
+        rwa [div_lt_iff₀ h2kn] at hfl_lt
+      -- In ℤ: j < (j_n + 1) * 2^(k-n), so j + 1 ≤ (j_n + 1) * 2^(k-n)
+      have hj1_le_int : (j + 1 : ℤ) ≤ (j_n + 1) * (2 : ℤ)^(k-n) := by
+        -- j < (j_n+1)*2^(k-n) in ℝ, and both are integers, so j+1 ≤ it.
+        rw [Int.add_one_le_iff]
+        -- Need: j < (j_n + 1) * 2^(k-n)
+        -- From hj_lt_real: j < (j_n + 1) * 2^(k-n) in ℝ
+        -- Cast back: since both sides are integers
+        exact_mod_cast hj_lt_real
+      calc ((j : ℤ) + 1 : ℝ) * (2 : ℝ)^n
+          ≤ ((j_n + 1 : ℤ) * (2 : ℤ)^(k-n) : ℤ) * (2 : ℝ)^n := by
+            apply mul_le_mul_of_nonneg_right _ h2n.le
+            exact_mod_cast hj1_le_int
+        _ = ((j_n : ℝ) + 1) * ((2 : ℝ)^n * (2 : ℝ)^(k-n)) := by
+            push_cast; ring
+    have ht_in : t ∈ Ico ((j_n : ℝ) / (2 : ℝ)^n)
+        (((j_n : ℤ) + 1 : ℝ) / (2 : ℝ)^n) := by
+      exact ⟨le_trans hjk_in.1 ht.1, lt_of_lt_of_le ht.2 hj1_le⟩
+    -- Apply stepFun_const_on_interval for both
+    rw [stepFun_const_on_interval f n j_n t ht_in,
+        stepFun_const_on_interval f n j_n _ hjk_in]
+  exact stepApprox_refine_one_step E (stepFun f n) k N (le_trans hnN hkn) hg_const y hy
 
 /-- For fixed N and y = E([-N,N))x, the step approximations converge as k → ∞.
 This is because on the fixed compact [-N,N], f is uniformly continuous (Heine-Cantor),
