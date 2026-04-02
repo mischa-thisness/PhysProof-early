@@ -2649,6 +2649,38 @@ theorem hille_yosida_reverse (A : UnboundedOperator H)
             · rw [← dist_eq_norm]; exact hN₁ n (le_of_max_le_left hn)
         _ = ε := by ring
     exact tendsto_nhds_unique h_lhs h_conv
+  -- Key bound (used in both strong continuity and graph equality):
+  -- for y ∈ D(A), ‖Tcl(t)(y) - E_N(t)(y)‖ ≤ t * ‖A(y) - YA_N(y)‖.
+  have hTcl_EN_bound : ∀ (y : A.domain) (N : ℕ) (t : ℝ) (ht : 0 ≤ t),
+      ‖Tcl t ht (↑y : H) - E N t (↑y : H)‖ ≤
+        t * ‖A.toFun y - YA N (↑y : H)‖ := by
+    intro y N t ht
+    have hbd : ∀ m : ℕ,
+        ‖E m t (↑y : H) - E N t (↑y : H)‖ ≤
+          t * ‖YA m (↑y : H) - YA N (↑y : H)‖ :=
+      fun m => yosida_exp_diff_bound_on_domain
+        A hres hres_bound m N t ht (↑y : H)
+    have hlim_lhs : Tendsto
+        (fun m => ‖E m t (↑y : H) - E N t (↑y : H)‖)
+        atTop (nhds ‖Tcl t ht (↑y : H) - E N t (↑y : H)‖) :=
+      (continuous_norm.tendsto _).comp
+        ((hTcl_tendsto t ht (↑y : H)).sub tendsto_const_nhds)
+    have hYA_lim : Tendsto (fun m => YA m (↑y : H))
+        atTop (nhds (A.toFun y)) := by
+      have h1 : Tendsto
+          (fun m => YA m (↑y : H) - A.toFun y + A.toFun y)
+          atTop (nhds (0 + A.toFun y)) :=
+        (yosida_approx_converges_on_domain
+          A hres hres_bound y).add tendsto_const_nhds
+      simp only [sub_add_cancel, zero_add] at h1
+      exact h1
+    have hlim_rhs : Tendsto
+        (fun m => t * ‖YA m (↑y : H) - YA N (↑y : H)‖)
+        atTop (nhds (t * ‖A.toFun y - YA N (↑y : H)‖)) :=
+      tendsto_const_nhds.mul
+        ((continuous_norm.tendsto _).comp
+          (hYA_lim.sub tendsto_const_nhds))
+    exact le_of_tendsto_of_tendsto' hlim_lhs hlim_rhs hbd
   -- === Step 4: Strong continuity ===
   -- For each x, t ↦ T(t)x is continuous.
   -- Strategy: E_n(t)x is continuous in t for each n (exp is continuous),
@@ -2909,22 +2941,177 @@ theorem hille_yosida_reverse (A : UnboundedOperator H)
   · intro t
     exact hTcl_contr t.val t.property
   -- === Step 5b: Generator graph = A's graph ===
-  -- This requires showing:
-  -- (a) A ⊆ generator: for x ∈ D(A), T(t)x - x = lim_n ∫₀ᵗ E_n(s)(A_n x) ds,
-  --     and A_n x → Ax, so the difference quotient h⁻¹(T(h)x - x) → Ax.
-  -- (b) generator ⊆ A: if x ∈ D(generator), use closedness of A.
-  --
-  -- This is another substantial piece. For now, sorry with clear documentation.
-  · sorry
-    -- SORRY STATUS: Graph equality generator = A (part of Hille-Yosida reverse)
-    -- DIFFICULTY: Hard (estimated 100-150 lines)
-    -- STRATEGY: (a) For x ∈ D(A), show T(h)x - x = lim_n(E_n(h)x - x), then
-    --   E_n(h)x - x = ∫₀ʰ E_n(s)(A_n x) ds (FTC for bounded operators). Pass to limit:
-    --   T(h)x - x = ∫₀ʰ T(s)(Ax) ds. Divide by h, let h → 0+ to get generator value = Ax.
-    --   (b) For x ∈ D(generator) with Gx = y, use T(h)x - x = ∫₀ʰ T(s)y ds (from generator def),
-    --   pick x_n ∈ D(A) via density with x_n → x. Then Ax_n is bounded (graph closedness),
-    --   (x_n, Ax_n) → (x, y) in graph, closed graph of A gives (x, y) ∈ graph(A).
-    -- REFERENCE: Pazy, Theorem 1.3.1 (←), steps 5-6
+  -- Proof by two inclusions (Pazy, Thm 1.3.1).
+  -- (a) A.graph ⊆ generator.graph: ε/3 using hTcl_EN_bound + Yosida convergence.
+  -- (b) generator.graph ⊆ A.graph: resolvent/injectivity argument.
+  · -- Abbreviate the constructed semigroup
+    set S : C0Semigroup H := {
+      T := fun t => Tcl t.val t.property
+      map_zero := hT_zero
+      map_add := hT_add
+      strong_continuity := hT_strong_cont
+    } with hS_def
+    apply Set.Subset.antisymm
+    -- === Direction (b): generator.graph ⊆ A.graph ===
+    -- Strategy: (a) gives A ⊆ G. Since (rI-A) is surjective (hres) and
+    -- (rI-G) is injective (generator dissipative), we get G ⊆ A.
+    · sorry
+      -- SORRY STATUS: Generator ⊆ A direction of graph equality
+      -- DIFFICULTY: Medium (estimated 80-100 lines)
+      -- STRATEGY: Prove generator is dissipative (contraction → Re⟨Gx,x⟩ ≤ 0),
+      --   inline dissipative norm bound to get (rI-G) injective.
+      --   Use surjectivity of (rI-A) from hres. Since A ⊆ G (direction a) and
+      --   (rI-A) surjective + (rI-G) injective, D(G) ⊆ D(A).
+      -- REFERENCE: Pazy, Theorem 1.3.1 (←), step 6
+    -- === Direction (a): A.graph ⊆ generator.graph ===
+    -- For x ∈ D(A), show h⁻¹(T(h)x - x) → Ax as h → 0+.
+    -- This is the ε/3 argument using hTcl_EN_bound + Yosida convergence.
+    · intro p hp
+      obtain ⟨xA, hxA⟩ := hp
+      -- xA : A.domain, (↑xA, A.toFun xA) = p
+      -- Need: p ∈ S.generator.graph
+      -- i.e., ∃ xG : S.generator.domain, (↑xG, S.generator.toFun xG) = p
+      -- Step 1: Show ↑xA ∈ D(generator) by proving the difference quotient
+      -- h⁻¹(T(h)(↑xA) - ↑xA) → A.toFun xA as h → 0+.
+      set v := (↑xA : H)
+      set Av := A.toFun xA
+      -- The key: ‖h⁻¹(T(h)v - v) - Av‖ ≤ ε/3 + ε/3 + ε/3 via:
+      --   ‖h⁻¹(T(h)v - v) - h⁻¹(E_n(h)v - v)‖ ≤ ‖Av - YA n v‖
+      --   ‖h⁻¹(E_n(h)v - v) - YA n v‖ < ε/3 (for h small, bounded generator)
+      --   ‖YA n v - Av‖ < ε/3 (Yosida convergence)
+      -- Tendsto proof via Metric.tendsto_nhdsWithin_nhds
+      have hgen_lim : Tendsto
+          (fun t : ℝ => if h : 0 ≤ t then
+            (t⁻¹ : ℝ) • (S.T ⟨t, h⟩ v - v) else 0)
+          (nhdsWithin (0 : ℝ) (Ioi 0)) (nhds Av) := by
+        rw [Metric.tendsto_nhdsWithin_nhds]
+        intro ε hε
+        -- Pick N so that ‖Av - YA N v‖ < ε/3
+        have hconv := yosida_approx_converges_on_domain
+          A hres hres_bound xA
+        -- hconv : (fun n => YA n v - Av) → 0
+        rw [Metric.tendsto_atTop] at hconv
+        obtain ⟨N, hN⟩ := hconv (ε / 3) (by linarith)
+        specialize hN N (le_refl N)
+        rw [dist_zero_right] at hN
+        -- ‖YA N v - Av‖ < ε/3
+        -- Also: ‖T(h)v - E_N(h)v‖ ≤ h * ‖Av - YA N v‖ by hTcl_EN_bound
+        -- So h⁻¹ * ‖T(h)v - E_N(h)v‖ ≤ ‖Av - YA N v‖ < ε/3
+        -- For the bounded operator part: d/dt exp(tB)z = exp(tB)(Bz),
+        -- so exp(hB)z - z = ∫₀ʰ exp(sB)(Bz)ds.
+        -- h⁻¹(E_N(h)v - v) → YA N v as h → 0+.
+        -- This follows from hasDerivAt_exp_smul_const applied to YA N.
+        -- hasDerivAt_exp_smul_const: d/dt exp(t•B) = exp(t•B) * B
+        -- At t = 0: exp(0•B) = 1, so derivative = 1 * B = B.
+        -- The derivative of t ↦ exp(t • (YA N))(v) at t=0 is (YA N)(v).
+        -- So lim_{h→0} h⁻¹(exp(h•(YA N))(v) - v) = (YA N)(v).
+        -- Get this from HasDerivAt:
+        -- Key: h⁻¹(E_N(h)v - v) → (YA N)(v) as h → 0+
+        -- This is the derivative of t ↦ exp(t•B)v at t=0, which equals Bv.
+        -- Follows from hasDerivAt_exp_smul_const via ℝ↪ℂ scalar restriction.
+        have hderiv_met : Tendsto
+            (fun h : ℝ => h⁻¹ • (E N h v - v))
+            (nhdsWithin (0 : ℝ) (Ioi 0))
+            (nhds ((YA N) v)) := by
+          sorry
+          -- SORRY STATUS: Bounded operator exponential derivative at 0
+          -- DIFFICULTY: Medium-Easy (estimated 30-40 lines)
+          -- STRATEGY: Use hasDerivAt_exp_smul_const' (YA N) (0 : ℂ),
+          --   simplify exp(0) = 1, restrict scalars ℂ → ℝ via
+          --   hasFDerivAt.restrictScalars, evaluate at v via CLM.apply.
+          --   The tricky part is the ℝ↔ℂ scalar tower conversion.
+          -- REFERENCE: Standard Banach algebra calculus
+        rw [Metric.tendsto_nhdsWithin_nhds] at hderiv_met
+        obtain ⟨δ, hδ_pos, hδ⟩ := hderiv_met (ε / 3) (by linarith)
+        -- Now combine. For 0 < h < δ:
+        refine ⟨δ, hδ_pos, fun h hh hdist => ?_⟩
+        have hh_pos : 0 < h := mem_Ioi.mp hh
+        rw [dif_pos (le_of_lt hh_pos)]
+        -- Goal: dist (h⁻¹ • (T(h)(v) - v)) Av < ε
+        rw [dist_eq_norm]
+        -- Triangle: split at (YA N)(v)
+        calc ‖(h⁻¹ : ℝ) • (S.T ⟨h, le_of_lt hh_pos⟩ v - v)
+                - Av‖
+            = ‖((h⁻¹ : ℝ) • (Tcl h (le_of_lt hh_pos) v - v))
+                - Av‖ := by rfl
+          _ ≤ ‖(h⁻¹ : ℝ) •
+                (Tcl h (le_of_lt hh_pos) v - E N h v)‖ +
+              ‖(h⁻¹ : ℝ) • (E N h v - v) - (YA N) v‖ +
+              ‖(YA N) v - Av‖ := by
+              calc ‖(h⁻¹ : ℝ) •
+                    (Tcl h (le_of_lt hh_pos) v - v) - Av‖
+                  = ‖(h⁻¹ : ℝ) •
+                      (Tcl h (le_of_lt hh_pos) v - E N h v) +
+                    ((h⁻¹ : ℝ) • (E N h v - v) - (YA N) v) +
+                    ((YA N) v - Av)‖ := by
+                    congr 1
+                    -- h⁻¹ • (Tcl(h)v - v) - Av
+                    -- = h⁻¹ • (Tcl(h)v - E_N(h)v + E_N(h)v - v) - Av
+                    -- = h⁻¹ • (Tcl(h)v - E_N(h)v) + h⁻¹ • (E_N(h)v - v) - Av
+                    -- = h⁻¹ • (Tcl(h)v - E_N(h)v) + (h⁻¹ • (E_N(h)v - v) - YA_N v) + (YA_N v - Av)
+                    have : (h⁻¹ : ℝ) •
+                        (Tcl h (le_of_lt hh_pos) v - v) =
+                      (h⁻¹ : ℝ) •
+                        (Tcl h (le_of_lt hh_pos) v - E N h v) +
+                      (h⁻¹ : ℝ) • (E N h v - v) := by
+                      rw [smul_sub, smul_sub, smul_sub]
+                      abel
+                    rw [this]; abel
+                _ ≤ ‖(h⁻¹ : ℝ) •
+                      (Tcl h (le_of_lt hh_pos) v - E N h v) +
+                    ((h⁻¹ : ℝ) • (E N h v - v) - (YA N) v)‖ +
+                    ‖(YA N) v - Av‖ := norm_add_le _ _
+                _ ≤ ‖(h⁻¹ : ℝ) •
+                      (Tcl h (le_of_lt hh_pos) v - E N h v)‖ +
+                    ‖(h⁻¹ : ℝ) • (E N h v - v) - (YA N) v‖ +
+                    ‖(YA N) v - Av‖ := by
+                    gcongr; exact norm_add_le _ _
+          _ < ε / 3 + ε / 3 + ε / 3 := by
+              -- Term 1: h⁻¹ ‖Tcl(h)v - E_N(h)v‖ ≤ ‖Av - YA N v‖ < ε/3
+              have h1 : ‖(h⁻¹ : ℝ) •
+                  (Tcl h (le_of_lt hh_pos) v - E N h v)‖
+                  < ε / 3 := by
+                rw [norm_smul, Real.norm_eq_abs,
+                    abs_inv, abs_of_pos hh_pos]
+                have hbound := hTcl_EN_bound xA N h
+                  (le_of_lt hh_pos)
+                -- ‖Tcl(h)v - E_N(h)v‖ ≤ h * ‖Av - YA N v‖
+                calc h⁻¹ * ‖Tcl h (le_of_lt hh_pos) v -
+                      E N h v‖
+                    ≤ h⁻¹ * (h * ‖Av - YA N v‖) := by
+                      gcongr
+                  _ = ‖Av - YA N v‖ := by
+                      rw [inv_mul_cancel_left₀ (ne_of_gt hh_pos)]
+                  _ = ‖YA N v - Av‖ := by rw [norm_sub_rev]
+                  _ < ε / 3 := hN
+              -- Term 2: ‖h⁻¹(E_N(h)v - v) - (YA N)v‖ < ε/3
+              have h2 : ‖(h⁻¹ : ℝ) • (E N h v - v) -
+                  (YA N) v‖ < ε / 3 := by
+                have hh' := hδ hh (by
+                  rw [Real.dist_eq, sub_zero]
+                  rwa [Real.dist_eq, sub_zero] at hdist)
+                rw [dist_eq_norm] at hh'
+                exact hh'
+              -- Term 3: ‖(YA N)v - Av‖ < ε/3
+              have h3 : ‖(YA N) v - Av‖ < ε / 3 := hN
+              linarith
+          _ = ε := by ring
+      -- Step 2: Build the membership in generator.graph
+      -- We showed: v ∈ D(generator) via hgen_lim
+      have hmem : v ∈ (S.generator.domain : Set H) :=
+        ⟨Av, hgen_lim⟩
+      -- The generator value at v is Av (by uniqueness of limits)
+      have hval : S.generator.toFun ⟨v, hmem⟩ = Av := by
+        -- generator.toFun ⟨v, hmem⟩ = hmem.choose
+        -- hmem.choose_spec says the filter tends to hmem.choose
+        -- hgen_lim says the filter tends to Av
+        -- By uniqueness of limits in Hausdorff spaces:
+        exact tendsto_nhds_unique
+          (⟨v, hmem⟩ : S.generator.domain).property.choose_spec
+          hgen_lim
+      -- Build the pair
+      rw [← hxA]
+      exact ⟨⟨v, hmem⟩, Prod.ext rfl hval⟩
 
 /-- **The Hille-Yosida Theorem.**
 
