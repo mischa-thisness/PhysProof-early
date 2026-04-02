@@ -55,7 +55,7 @@ def find_sorry_definitions(lean_dir):
     # Match def/instance/structure that contain sorry in their body
     # We look for: `def NAME ... := by?\n  sorry` or `:= sorry`
     decl_re = re.compile(
-        r'^\s*(noncomputable\s+)?(def|instance|abbrev)\s+'
+        r'^\s*(?:private\s+|protected\s+)?(noncomputable\s+)?(def|instance|abbrev)\s+'
         r'([^\s:({]+)',
         re.MULTILINE
     )
@@ -84,7 +84,7 @@ def find_sorry_definitions(lean_dir):
 
             # Find the end of this declaration (next top-level def/theorem/etc.)
             next_decl = re.search(
-                r'\n(?:theorem|lemma|def|noncomputable def|structure|class|instance|section|namespace|end)\s',
+                r'\n(?:(?:private|protected)\s+)?(?:theorem|lemma|def|noncomputable (?:def|instance)|structure|class|instance|section|namespace|end)\s',
                 content[body_start + 2:]
             )
             body_end = body_start + 2 + next_decl.start() if next_decl else len(content)

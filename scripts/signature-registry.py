@@ -72,12 +72,26 @@ def extract_signatures(lean_dir):
         # Use a simpler line-by-line approach for reliability
         lines = content.split('\n')
         i = 0
+        in_block_comment = False
         while i < len(lines):
             line = lines[i]
             stripped = line.strip()
 
-            # Skip comments and empty lines
-            if stripped.startswith('--') or stripped.startswith('/-') or not stripped:
+            # Track block comments (/-...-/) across lines
+            if in_block_comment:
+                if '-/' in line:
+                    in_block_comment = False
+                i += 1
+                continue
+            if '/-' in stripped:
+                # Check if comment closes on same line
+                if '-/' not in stripped[stripped.index('/-') + 2:]:
+                    in_block_comment = True
+                i += 1
+                continue
+
+            # Skip line comments and empty lines
+            if stripped.startswith('--') or not stripped:
                 i += 1
                 continue
 

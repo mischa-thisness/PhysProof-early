@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-02T09:34:42.807696",
+  "generated": "2026-04-02T10:10:45.087371",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -1373,13 +1373,6 @@
       "signature": "private theorem lieAlgJ_coords {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (X : LieAlgebraOf G) (n : \u2115) : (lieAlgJ X).coords n = if n % 2 = 0 then -X.coords (n + 1) else X.coords (n - 1)",
       "hash": "d48c9cc05a1adc89"
     },
-    "`J`": {
-      "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 428,
-      "kind": "structure",
-      "signature": "structure `J` that pairs even/odd coordinate indices. For `z : \u2102` and `X : LieAlgebraOf G`: (z \u2022 X).coords n = z.re * X.coords n + z.im * (J X).coords n This is the standard complexification formula. -/",
-      "hash": "6857b538a21a1f74"
-    },
     "lieAlgebraOfSMulC": {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
       "line": 434,
@@ -1393,13 +1386,6 @@
       "kind": "theorem",
       "signature": "private theorem lieAlg_smulC_coords {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (z : \u2102) (X : LieAlgebraOf G) (n : \u2115) : (z \u2022 X).coords n = z.re * X.coords n + z.im * (lieAlgJ X).coords n",
       "hash": "26a937184a930b4e"
-    },
-    "on": {
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 830,
-      "kind": "structure",
-      "signature": "structure on positiveTimeTestFunctions, which provides Mathlib's `inner_mul_inner_self_le` (proved via the discriminant of a quadratic form). This lemma is the key ingredient for the contraction iteration: combined with `OS_contraction_key_reduction`, it gives osForm(T_\u03c4 f, T_\u03c4 f)\u00b2 \u2264 osForm(f, f) * osForm(T_{2\u03c4} f, T_{2\u03c4} f) Reference: Glimm & Jaffe, Quantum Physics, Ch. 6, proof of Thm 6.2.1. -/",
-      "hash": "ed6a2057a300d18e"
     },
     "lieAlgebraOfModuleC": {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
@@ -2682,13 +2668,6 @@
       "signature": "noncomputable def boundedTransform (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) : BoundedSelfAdjoint H where toClm",
       "hash": "de834245ccf9fd6c"
     },
-    "does": {
-      "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
-      "line": 66,
-      "kind": "theorem",
-      "signature": "theorem does not apply, Stone's theorem does not give unitary time evolution, and the mass gap cannot be defined. Proving self-adjointness of interacting quantum field theory Hamiltonians is one of the major open challenges in constructive QFT. -/ import PhysProof.Analysis.UnboundedOperator.Basic import Mathlib.Analysis.InnerProductSpace.Dual import Mathlib.Analysis.InnerProductSpace.ProdL2 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule import Mathlib.Analysis.Normed.Operator.Ban",
-      "hash": "5d390347f023688f"
-    },
     "adjointDomain": {
       "file": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
       "line": 119,
@@ -2926,13 +2905,6 @@
       "kind": "def",
       "signature": "def generator : UnboundedOperator H where domain",
       "hash": "d3fe8bfd0eaaf5c4"
-    },
-    "of": {
-      "file": "PhysProof/Targets/SpectralGapUndecidability.lean",
-      "line": 87,
-      "kind": "structure",
-      "signature": "structure of Yang-Mills (gauge symmetry, asymptotic freedom) may well allow a proof. This is the deepest tension in the project: the general problem is undecidable, but specific instances can be resolved. -/ import PhysProof.Analysis.UnboundedOperator.SpectralMeasure import PhysProof.Foundations.ItFromBit.TuringComplete import PhysProof.Foundations.ItFromBit.ItFromBit import Mathlib.Computability.Halting import Mathlib.Util.AssertNoSorry import Mathlib.Analysis.Matrix.Spectrum import Mathlib.Alg",
-      "hash": "1a31d71279270a30"
     },
     "semigroup_integral_identity": {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
@@ -3711,13 +3683,6 @@
       "signature": "private def invBoundedTransformFun : \u211d \u2192 \u211d := fun t => t / Real.sqrt (1 + t ^ 2) /",
       "hash": "a01ccba871622ffa"
     },
-    "for": {
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2333,
-      "kind": "theorem",
-      "signature": "theorem for general p using `polyFun p` on the FC side and a sorry'd algebraic evaluation on the operator side. The correct general statement (to be filled in when operator powers are available): For all x \u2208 D(T\u207f) where n = natDegree(p), and all y \u2208 H, \u27ea(\u222b p(t) dE(t)) x, y\u27eb = \u27ea\u03a3\u1d62 a\u1d62 T\u2071 x, y\u27eb For now we state and sorry the concrete identity polynomial case, which is the most important one for applications. Reference: Reed & Simon Vol. I, Thm VIII.5(d). -/",
-      "hash": "a2c5ce343f1457f0"
-    },
     "constructSpectralPVM": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "line": 200,
@@ -4018,13 +3983,6 @@
       "kind": "theorem",
       "signature": "private theorem proj_eq_of_represents (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E\u2081 E\u2082 : ProjectionValuedMeasure H) (hE\u2081 : (SpectralMeasure.mk E\u2081).Represents T hsa) (hE\u2082 : (SpectralMeasure.mk E\u2082).Represents T hsa) (S : Set \u211d) : E\u2081.proj S = E\u2082.proj S",
       "hash": "c256fdf91bd8a8ca"
-    },
-    "extensionality,": {
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1935,
-      "kind": "structure",
-      "signature": "structure extensionality, then applies `proj_eq_of_represents` for the deep measure-theoretic uniqueness step. Reference: Reed & Simon Vol. I, Thm VIII.6 (uniqueness); Schm\u00fcdgen, *Unbounded Self-adjoint Operators*, Thm 5.8 (uniqueness part). -/ private theorem spectralMeasure_unique (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E\u2081 E\u2082 : SpectralMeasure T hsa) (h\u2081 : E\u2081.Represents T hsa) (h\u2082 : E\u2082.Represents T hsa) : E\u2081 = E\u2082",
-      "hash": "88d874332098c6cb"
     },
     "spectralMeasure_unique": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -6707,12 +6665,12 @@
       "signature": "private theorem processAllDispatchBlocks (instrs : List RMInstruction) (startIdx haltIdx nRegs : Nat) (pc : UInt8) (nextPc : UInt8) (regs : Fin nRegs \u2192 Nat) (s : BFState) (rest : List BFInstruction) (hstate : InterDispatchState nRegs 1 pc nextPc regs s) (hHaltPos : haltIdx - startIdx < instrs.length) (hHaltGe : haltIdx \u2265 startIdx) (hHaltInstr : instrs[haltIdx - startIdx] = .halt) (hpc_eq : UInt8.ofNat haltIdx = pc) (hSmall : startIdx + instrs.length \u2264 256) : \u2203 (nSteps : Nat) (s' : BFState), BFMu",
       "hash": "83a4589d1640e79a"
     },
-    "extensionality.": {
+    "bfState_ext_iff": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3972,
-      "kind": "structure",
-      "signature": "structure extensionality. -/ private theorem bfState_ext_iff (s\u2081 s\u2082 : BFState) : s\u2081 = s\u2082 \u2194 (s\u2081.tape = s\u2082.tape \u2227 s\u2081.pointer = s\u2082.pointer \u2227 s\u2081.inputBuf = s\u2082.inputBuf \u2227 s\u2081.outputBuf = s\u2082.outputBuf)",
-      "hash": "41c93805c8cb3a2f"
+      "line": 3973,
+      "kind": "theorem",
+      "signature": "private theorem bfState_ext_iff (s\u2081 s\u2082 : BFState) : s\u2081 = s\u2082 \u2194 (s\u2081.tape = s\u2082.tape \u2227 s\u2081.pointer = s\u2082.pointer \u2227 s\u2081.inputBuf = s\u2082.inputBuf \u2227 s\u2081.outputBuf = s\u2082.outputBuf)",
+      "hash": "b3c45b8309c2cb1b"
     },
     "mkBFState_tape": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
@@ -9997,13 +9955,6 @@
       "signature": "theorem u1Bracket_eq_zero (a b : \u211d) : u1Bracket a b = 0 := by simp [u1Bracket, Bracket.bracket] ring /",
       "hash": "d11343819ba76594"
     },
-    "establishes": {
-      "file": "PhysProof/Physics/Classical/Maxwell.lean",
-      "line": 131,
-      "kind": "theorem",
-      "signature": "theorem establishes that Maxwell's electromagnetism is literally U(1) Yang-Mills theory at the level of field strengths. Reference: Baez & Muniain, Gauge Fields, Knots and Gravity, Ch. I.5. -/",
-      "hash": "01c2601c01b97101"
-    },
     "electromagneticTensor_eq_fieldStrength": {
       "file": "PhysProof/Physics/Classical/Maxwell.lean",
       "line": 135,
@@ -11117,13 +11068,6 @@
       "signature": "theorem baez_huerta_commutative : inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS",
       "hash": "3f08963ba1869809"
     },
-    "applies": {
-      "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 241,
-      "kind": "theorem",
-      "signature": "theorem applies directly: yang_mills_existence_and_mass_gap Spin10 This is one of the deepest consequences of PhysProof's architecture: the SAME theorem that proves the mass gap for QCD (SU(3)) also proves it for the GUT gauge group. -/",
-      "hash": "56a380557235f2bd"
-    },
     "SMNaiveGroup": {
       "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
       "line": 85,
@@ -11326,13 +11270,6 @@
       "kind": "theorem",
       "signature": "theorem hierarchy_ratio : (16 : \u2115) - 2 = 14 := by norm_num",
       "hash": "0c5a662247f765e1"
-    },
-    "and": {
-      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 41,
-      "kind": "structure",
-      "signature": "structure and the quantum nature of the theory. This framework has several advantages over the Wightman approach: - **Gauge invariance** is built in: only gauge-invariant observables appear. - **Superselection sectors** emerge naturally from inequivalent representations of the net (the DHR theory of Doplicher, Haag, and Roberts). - **Haag's theorem** shows that the interaction picture fails for relativistic QFT",
-      "hash": "2b42d557c3dab35e"
     },
     "DoubleCone": {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
@@ -11950,13 +11887,6 @@
       "signature": "private theorem timeReflection_eq_euclideanTimeReflection (x : EuclideanSpace \u211d (Fin 4)) : timeReflection x = ReflPos.euclideanTimeReflection x",
       "hash": "47d4a206ff93df09"
     },
-    "carries": {
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 119,
-      "kind": "structure",
-      "signature": "structure carries a bilinear form S\u2082 on test functions \u211d\u2074 \u2192 \u211d. We extract the latter from the former by restricting the distributional 2-point function to the product form: S\u2082(f, g)",
-      "hash": "bfa8f05a2514a301"
-    },
     "schwinger2_swap": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
       "line": 126,
@@ -12159,13 +12089,6 @@
       "kind": "theorem",
       "signature": "theorem Wightman_massGap_implies_OS_massGap {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (\u0394 : \u211d) (h\u0394 : 0 < \u0394) (hqft : qft.hasMassGap \u0394) : \u2203 os : OSTheory, os.hasMassGap \u0394",
       "hash": "3c115a96d58c1191"
-    },
-    "`OS_reconstruction`": {
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1459,
-      "kind": "theorem",
-      "signature": "theorem `OS_reconstruction` provides the reverse. Reference: Streater & Wightman, PCT, Spin and Statistics, section 2.4. -/",
-      "hash": "3565df781b3e7a5e"
     },
     "Wightman_to_OS": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",

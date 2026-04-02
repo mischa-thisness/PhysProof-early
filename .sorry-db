@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-02T09:26:03.720133",
+  "generated": "2026-04-02T10:07:40.171627",
   "stats": {
     "total": 149,
     "total_sorry_tokens": 217,
@@ -651,8 +651,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "key_symbols": []
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -691,8 +690,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "key_symbols": []
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -4268,8 +4266,8 @@
         "digital_physics"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-01T19:55:45.509951",
-      "last_attempt_notes": "Proof complete but transitively sorry'd via hille_yosida \u2192 hille_yosida_reverse",
+      "last_attempt": "2026-04-02T10:07:54.596881",
+      "last_attempt_notes": "transitively sorry'd via hille_yosida (line 3343)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -4469,44 +4467,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "key_symbols": [
-        {
-          "name": "CompleteSpace",
-          "module": "Mathlib.Topology.UniformSpace.Cauchy",
-          "type_preview": "(\u03b1 : Type u) \u2192 [UniformSpace \u03b1] \u2192 Prop"
-        },
-        {
-          "name": "Continuous",
-          "module": "Mathlib.Topology.Defs.Basic",
-          "type_preview": "{X : Type u} \u2192 {Y : Type v} \u2192 [TopologicalSpace X] \u2192 [TopologicalSpace Y] \u2192 (X \u2192 Y) \u2192 Prop"
-        },
-        {
-          "name": "InnerProductSpace",
-          "module": "Mathlib.Analysis.InnerProductSpace.Defs",
-          "type_preview": "(\ud835\udd5c : Type u_4) \u2192 (E : Type u_5) \u2192 [RCLike \ud835\udd5c] \u2192 [SeminormedAddCommGroup E] \u2192 Type (max u_4 u_5)"
-        },
-        {
-          "name": "NormedAddCommGroup",
-          "module": "Mathlib.Analysis.Normed.Group.Defs",
-          "type_preview": "Type u_8 \u2192 Type u_8"
-        },
-        {
-          "name": "PhysProof.ProjectionValuedMeasure",
-          "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
-          "type_preview": "(H : Type u_2) \u2192 [inst : NormedAddCommGroup H] \u2192 [InnerProductSpace \u2102 H] \u2192 [CompleteSpace H] \u2192 Type "
-        },
-        {
-          "name": "Set",
-          "module": "Mathlib.Data.Set.Defs",
-          "type_preview": "Type u \u2192 Type u"
-        },
-        {
-          "name": "Set.Ico",
-          "module": "Mathlib.Order.Interval.Set.Defs",
-          "type_preview": "{\u03b1 : Type u_1} \u2192 [Preorder \u03b1] \u2192 \u03b1 \u2192 \u03b1 \u2192 Set \u03b1"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -4899,14 +4860,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "key_symbols": [
-        {
-          "name": "One",
-          "module": "Init.Prelude",
-          "type_preview": "Type u \u2192 Type u"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5130,29 +5084,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "key_symbols": [
-        {
-          "name": "CompleteSpace",
-          "module": "Mathlib.Topology.UniformSpace.Cauchy",
-          "type_preview": "(\u03b1 : Type u) \u2192 [UniformSpace \u03b1] \u2192 Prop"
-        },
-        {
-          "name": "InnerProductSpace",
-          "module": "Mathlib.Analysis.InnerProductSpace.Defs",
-          "type_preview": "(\ud835\udd5c : Type u_4) \u2192 (E : Type u_5) \u2192 [RCLike \ud835\udd5c] \u2192 [SeminormedAddCommGroup E] \u2192 Type (max u_4 u_5)"
-        },
-        {
-          "name": "NormedAddCommGroup",
-          "module": "Mathlib.Analysis.Normed.Group.Defs",
-          "type_preview": "Type u_8 \u2192 Type u_8"
-        },
-        {
-          "name": "PhysProof.ProjectionValuedMeasure",
-          "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
-          "type_preview": "(H : Type u_2) \u2192 [inst : NormedAddCommGroup H] \u2192 [InnerProductSpace \u2102 H] \u2192 [CompleteSpace H] \u2192 Type "
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5190,29 +5122,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "key_symbols": [
-        {
-          "name": "CompleteSpace",
-          "module": "Mathlib.Topology.UniformSpace.Cauchy",
-          "type_preview": "(\u03b1 : Type u) \u2192 [UniformSpace \u03b1] \u2192 Prop"
-        },
-        {
-          "name": "InnerProductSpace",
-          "module": "Mathlib.Analysis.InnerProductSpace.Defs",
-          "type_preview": "(\ud835\udd5c : Type u_4) \u2192 (E : Type u_5) \u2192 [RCLike \ud835\udd5c] \u2192 [SeminormedAddCommGroup E] \u2192 Type (max u_4 u_5)"
-        },
-        {
-          "name": "NormedAddCommGroup",
-          "module": "Mathlib.Analysis.Normed.Group.Defs",
-          "type_preview": "Type u_8 \u2192 Type u_8"
-        },
-        {
-          "name": "PhysProof.ProjectionValuedMeasure",
-          "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
-          "type_preview": "(H : Type u_2) \u2192 [inst : NormedAddCommGroup H] \u2192 [InnerProductSpace \u2102 H] \u2192 [CompleteSpace H] \u2192 Type "
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -5438,8 +5348,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "key_symbols": []
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -5618,8 +5527,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "key_symbols": []
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -8173,40 +8081,6 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 506,
-      "name": "theorem scanAndOutput_output",
-      "kind": "theorem",
-      "decl_name": "scanAndOutput_output",
-      "status": "done",
-      "difficulty": "unknown",
-      "sorry_count": 0,
-      "description": "The scan loop + phase 4 correctly computes the output from a ScanState. We only care about the `outputBuf` of the final state.  The proof is by strong induction on `ss.remaining.length`. For the base ",
-      "strategy": "",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "bf_gap_detector"
-      ],
-      "blocks": [
-        "bf_it_from_bit",
-        "digital_physics"
-      ],
-      "attempts": 0,
-      "last_attempt": "2026-03-17T23:23:58.054852",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
       "line": 595,
       "name": "theorem unary_bitmap_agree",
       "kind": "theorem",
@@ -8248,304 +8122,6 @@
           "source": "backfill"
         }
       ]
-    },
-    {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 678,
-      "name": "theorem bfGap_on_bytes",
-      "kind": "theorem",
-      "decl_name": "bfGap_on_bytes",
-      "status": "done",
-      "difficulty": "hard",
-      "sorry_count": 0,
-      "description": "`gapDetectorUnaryAST = phase12 ++ phase34`. Verified by native_decide.",
-      "strategy": "",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "bf_gap_detector"
-      ],
-      "blocks": [
-        "bf_it_from_bit",
-        "digital_physics"
-      ],
-      "attempts": 1,
-      "last_attempt": "2026-03-20T00:00:00",
-      "last_attempt_notes": "[session 75] [success] (from journal)",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 75,
-          "strategy": "(from journal)",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-20T00:00:00",
-          "source": "backfill"
-        }
-      ]
-    },
-    {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1036,
-      "name": "theorem dm2_loop_correct",
-      "kind": "theorem",
-      "decl_name": "dm2_loop_correct",
-      "status": "done",
-      "difficulty": "medium",
-      "sorry_count": 0,
-      "description": "",
-      "strategy": "Strong induction on n with three cases:",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "bf_gap_detector"
-      ],
-      "blocks": [
-        "bf_it_from_bit",
-        "digital_physics"
-      ],
-      "attempts": 1,
-      "last_attempt": "2026-03-25T00:00:00",
-      "last_attempt_notes": "[session 95] [success] strong induction + statement fix",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 95,
-          "strategy": "strong induction + statement fix",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-25T00:00:00",
-          "source": "backfill"
-        }
-      ]
-    },
-    {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1349,
-      "name": "theorem encodeBitmap_byte0_bit0",
-      "kind": "theorem",
-      "decl_name": "encodeBitmap_byte0_bit0",
-      "status": "done",
-      "difficulty": "unknown",
-      "sorry_count": 0,
-      "description": "The bitmap encoding always has length 32.",
-      "strategy": "Prove foldl invariant by induction on spec:",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "bf_gap_detector"
-      ],
-      "blocks": [
-        "bf_it_from_bit",
-        "digital_physics"
-      ],
-      "attempts": 1,
-      "last_attempt": "2026-03-25T00:00:00",
-      "last_attempt_notes": "[session 100] [success] Foldl invariant for bit 0 extraction.",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 100,
-          "strategy": "Foldl invariant for bit 0 extraction.",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-25T00:00:00",
-          "source": "backfill"
-        }
-      ]
-    },
-    {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1359,
-      "name": "theorem encodeBitmap_byte0_bit1",
-      "kind": "theorem",
-      "decl_name": "encodeBitmap_byte0_bit1",
-      "status": "done",
-      "difficulty": "unknown",
-      "sorry_count": 0,
-      "description": "Bit 1 of byte 0 corresponds to level 1 in the spectrum.",
-      "strategy": "Similar foldl invariant as bit0 but for bit 1:",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "bf_gap_detector"
-      ],
-      "blocks": [
-        "bf_it_from_bit",
-        "digital_physics"
-      ],
-      "attempts": 1,
-      "last_attempt": "2026-03-25T00:00:00",
-      "last_attempt_notes": "[session 100] [success] Shift-right + AND for bit 1.",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 100,
-          "strategy": "Shift-right + AND for bit 1.",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-25T00:00:00",
-          "source": "backfill"
-        }
-      ]
-    },
-    {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1370,
-      "name": "theorem encodeBitmap_byte0_div4_pos",
-      "kind": "theorem",
-      "decl_name": "encodeBitmap_byte0_div4_pos",
-      "status": "done",
-      "difficulty": "unknown",
-      "sorry_count": 0,
-      "description": "byte0 / 4 > 0 iff some level in {2,...,7} is in the spectrum.",
-      "strategy": "Show byte0 >>> 2 \u2260 0 iff some bit in positions 2-7 is set.",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "bf_gap_detector"
-      ],
-      "blocks": [
-        "bf_it_from_bit",
-        "digital_physics"
-      ],
-      "attempts": 1,
-      "last_attempt": "2026-03-25T00:00:00",
-      "last_attempt_notes": "[session 100] [success] Higher bits detect levels 2-7.",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 100,
-          "strategy": "Higher bits detect levels 2-7.",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-25T00:00:00",
-          "source": "backfill"
-        }
-      ]
-    },
-    {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1386,
-      "name": "theorem encodeBitmap_tail_nonzero",
-      "kind": "theorem",
-      "decl_name": "encodeBitmap_tail_nonzero",
-      "status": "done",
-      "difficulty": "unknown",
-      "sorry_count": 0,
-      "description": "Some tail byte (bytes 1-31) is nonzero iff some level \u2265 8 is in the spectrum.",
-      "strategy": "Show (encodeBitmap spec).drop 1 has a nonzero byte iff some level \u2265 8.",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "bf_gap_detector"
-      ],
-      "blocks": [
-        "bf_it_from_bit",
-        "digital_physics"
-      ],
-      "attempts": 1,
-      "last_attempt": "2026-03-25T00:00:00",
-      "last_attempt_notes": "[session 100] [success] Tail bytes detect levels \u2265 8.",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true,
-      "attempt_history": [
-        {
-          "session": 100,
-          "strategy": "Tail bytes detect levels \u2265 8.",
-          "result": "success",
-          "reason": "",
-          "timestamp": "2026-03-25T00:00:00",
-          "source": "backfill"
-        }
-      ]
-    },
-    {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 1816,
-      "name": "theorem bitmap_any_nonzero_tail_eq",
-      "kind": "theorem",
-      "decl_name": "bitmap_any_nonzero_tail_eq",
-      "status": "done",
-      "difficulty": "hard",
-      "sorry_count": 0,
-      "description": "",
-      "strategy": "The computational infrastructure is now in place:",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "bf_gap_detector"
-      ],
-      "blocks": [
-        "bf_it_from_bit",
-        "digital_physics"
-      ],
-      "attempts": 0,
-      "last_attempt": "2026-03-27T16:14:25.290623",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
@@ -8854,180 +8430,6 @@
       "blocks": [],
       "attempts": 0,
       "last_attempt": "2026-03-29T12:54:51.385064",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1249,
-      "name": "theorem bitmap_position_invariance",
-      "kind": "theorem",
-      "decl_name": "bitmap_position_invariance",
-      "status": "done",
-      "difficulty": "trivial",
-      "sorry_count": 0,
-      "description": "For all 256 byte0 values and all 31 nonzero-byte positions, the BF output matches the canonical nonzero tail output.",
-      "strategy": "Same toolchain regression",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-03-27T19:45:48.107285",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1292,
-      "name": "theorem bitmap_double_nonzero_check",
-      "kind": "theorem",
-      "decl_name": "bitmap_double_nonzero_check",
-      "status": "done",
-      "difficulty": "trivial",
-      "sorry_count": 0,
-      "description": "Verification: double-nonzero tail gives same output as single.",
-      "strategy": "Same toolchain regression",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-03-27T19:45:48.107290",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1331,
-      "name": "theorem bitmap_suffix_irrelevance_check",
-      "kind": "theorem",
-      "decl_name": "bitmap_suffix_irrelevance_check",
-      "status": "done",
-      "difficulty": "trivial",
-      "sorry_count": 0,
-      "description": "Verified: for all 256 byte0 \u00d7 30 positions, suffix irrelevance holds.",
-      "strategy": "Same toolchain regression",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-03-27T19:45:48.107296",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1367,
-      "name": "theorem bitmap_value_eq_at",
-      "kind": "theorem",
-      "decl_name": "bitmap_value_eq_at",
-      "status": "done",
-      "difficulty": "trivial",
-      "sorry_count": 0,
-      "description": "Verified: for all byte0 and v \u2208 1..255, single byte v at position k gives the same BF output as single byte 1 at position k.",
-      "strategy": "THE primary build bottleneck. Was `fin_cases k <;> native_decide`.",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-03-27T19:45:48.107302",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1381,
-      "name": "theorem bitmap_value_eq",
-      "kind": "theorem",
-      "decl_name": "bitmap_value_eq",
-      "status": "done",
-      "difficulty": "unknown",
-      "sorry_count": 0,
-      "description": "Extract: for any byte0, position k < 31, and nonzero value v, a single nonzero byte v at position k gives the same BF output as value 1 at position k (with everything else zero).",
-      "strategy": "",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-03-27T19:45:48.107307",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1443,
-      "name": "theorem bitmap_suffix_abs_check",
-      "kind": "theorem",
-      "decl_name": "bitmap_suffix_abs_check",
-      "status": "done",
-      "difficulty": "trivial",
-      "sorry_count": 0,
-      "description": "Verified: for all 256 byte0 \u00d7 30 positions \u00d7 256 byte values, the byte immediately after a nonzero byte has no effect on the BF output (cell10 is already set).",
-      "strategy": "Second-heaviest computation. Same toolchain regression.",
-      "reference": "",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [],
-      "attempts": 0,
-      "last_attempt": "2026-03-27T19:45:48.107313",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9709,8 +9111,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "key_symbols": []
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
@@ -17194,34 +16595,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "key_symbols": [
-        {
-          "name": "CompleteSpace",
-          "module": "Mathlib.Topology.UniformSpace.Cauchy",
-          "type_preview": "(\u03b1 : Type u) \u2192 [UniformSpace \u03b1] \u2192 Prop"
-        },
-        {
-          "name": "DecidableEq",
-          "module": "Init.Prelude",
-          "type_preview": "Sort u \u2192 Sort (max 1 u)"
-        },
-        {
-          "name": "Fintype",
-          "module": "Mathlib.Data.Fintype.Defs",
-          "type_preview": "Type u_4 \u2192 Type u_4"
-        },
-        {
-          "name": "InnerProductSpace",
-          "module": "Mathlib.Analysis.InnerProductSpace.Defs",
-          "type_preview": "(\ud835\udd5c : Type u_4) \u2192 (E : Type u_5) \u2192 [RCLike \ud835\udd5c] \u2192 [SeminormedAddCommGroup E] \u2192 Type (max u_4 u_5)"
-        },
-        {
-          "name": "NormedAddCommGroup",
-          "module": "Mathlib.Analysis.Normed.Group.Defs",
-          "type_preview": "Type u_8 \u2192 Type u_8"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -17263,44 +16637,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "key_symbols": [
-        {
-          "name": "CompleteSpace",
-          "module": "Mathlib.Topology.UniformSpace.Cauchy",
-          "type_preview": "(\u03b1 : Type u) \u2192 [UniformSpace \u03b1] \u2192 Prop"
-        },
-        {
-          "name": "DecidableEq",
-          "module": "Init.Prelude",
-          "type_preview": "Sort u \u2192 Sort (max 1 u)"
-        },
-        {
-          "name": "Fintype",
-          "module": "Mathlib.Data.Fintype.Defs",
-          "type_preview": "Type u_4 \u2192 Type u_4"
-        },
-        {
-          "name": "InnerProductSpace",
-          "module": "Mathlib.Analysis.InnerProductSpace.Defs",
-          "type_preview": "(\ud835\udd5c : Type u_4) \u2192 (E : Type u_5) \u2192 [RCLike \ud835\udd5c] \u2192 [SeminormedAddCommGroup E] \u2192 Type (max u_4 u_5)"
-        },
-        {
-          "name": "NormedAddCommGroup",
-          "module": "Mathlib.Analysis.Normed.Group.Defs",
-          "type_preview": "Type u_8 \u2192 Type u_8"
-        },
-        {
-          "name": "PhysProof.MinkowskiSpace",
-          "module": "PhysProof.Physics.QFT.Axioms.PoincareGroup",
-          "type_preview": "Type"
-        },
-        {
-          "name": "PhysProof.WightmanTheory",
-          "module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
-          "type_preview": "(FieldIndex : Type u_1) \u2192\n  [Fintype FieldIndex] \u2192\n    [DecidableEq FieldIndex] \u2192\n      (H : Type u_"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -17394,44 +16731,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "key_symbols": [
-        {
-          "name": "CompleteSpace",
-          "module": "Mathlib.Topology.UniformSpace.Cauchy",
-          "type_preview": "(\u03b1 : Type u) \u2192 [UniformSpace \u03b1] \u2192 Prop"
-        },
-        {
-          "name": "DecidableEq",
-          "module": "Init.Prelude",
-          "type_preview": "Sort u \u2192 Sort (max 1 u)"
-        },
-        {
-          "name": "Fintype",
-          "module": "Mathlib.Data.Fintype.Defs",
-          "type_preview": "Type u_4 \u2192 Type u_4"
-        },
-        {
-          "name": "InnerProductSpace",
-          "module": "Mathlib.Analysis.InnerProductSpace.Defs",
-          "type_preview": "(\ud835\udd5c : Type u_4) \u2192 (E : Type u_5) \u2192 [RCLike \ud835\udd5c] \u2192 [SeminormedAddCommGroup E] \u2192 Type (max u_4 u_5)"
-        },
-        {
-          "name": "NormedAddCommGroup",
-          "module": "Mathlib.Analysis.Normed.Group.Defs",
-          "type_preview": "Type u_8 \u2192 Type u_8"
-        },
-        {
-          "name": "PhysProof.MinkowskiSpace",
-          "module": "PhysProof.Physics.QFT.Axioms.PoincareGroup",
-          "type_preview": "Type"
-        },
-        {
-          "name": "PhysProof.WightmanTheory",
-          "module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
-          "type_preview": "(FieldIndex : Type u_1) \u2192\n  [Fintype FieldIndex] \u2192\n    [DecidableEq FieldIndex] \u2192\n      (H : Type u_"
-        }
-      ]
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",

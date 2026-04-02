@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-02T09:34:43.331947",
+  "generated": "2026-04-02T10:09:22.601907",
   "stats": {
-    "sorry_definitions": 34,
-    "total_downstream_poisoned": 59,
-    "critical": 3,
+    "sorry_definitions": 35,
+    "total_downstream_poisoned": 42,
+    "critical": 1,
     "high": 0,
-    "medium": 16,
-    "low": 15
+    "medium": 18,
+    "low": 16
   },
   "chains": [
     {
@@ -28,48 +28,6 @@
         "inner_gram_eigenvectors",
         "gram_eigenvalue_sum_eq_norm_sq",
         "normalized_T_images_orthonormal"
-      ]
-    },
-    {
-      "name": "FermionNParticleSpace",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 783,
-      "kind": "def",
-      "direct_users": 15,
-      "downstream_poisoned": 15,
-      "severity": "critical",
-      "direct_user_names": [
-        "FermionNParticleSpace.instNormedAddCommGroup",
-        "FermionNParticleSpace.instInnerProductSpace",
-        "FermionNParticleSpace.instCompleteSpace",
-        "FermiFockSpace",
-        "fermionicCreationComponent",
-        "fermionicAnnihilationComponent",
-        "creation",
-        "annihilation",
-        "annihilation_zero",
-        "creation_zero"
-      ]
-    },
-    {
-      "name": "BosonNParticleSpace",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 272,
-      "kind": "def",
-      "direct_users": 13,
-      "downstream_poisoned": 13,
-      "severity": "critical",
-      "direct_user_names": [
-        "BosonNParticleSpace.instNormedAddCommGroup",
-        "BosonNParticleSpace.instInnerProductSpace",
-        "BosonNParticleSpace.instCompleteSpace",
-        "BoseFockSpace",
-        "creationComponent",
-        "annihilationComponent",
-        "annihilationComponent_adjoint",
-        "creation",
-        "annihilation",
-        "annihilation_zero"
       ]
     },
     {
@@ -129,28 +87,42 @@
       ]
     },
     {
-      "name": "borelFunctionalCalculus",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1984,
+      "name": "pvmIntegralMap",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 660,
       "kind": "def",
       "direct_users": 2,
       "downstream_poisoned": 2,
       "severity": "medium",
       "direct_user_names": [
-        "functionalCalculus_comp",
-        "functionalCalculus_polynomial"
+        "norm_sq_stepApprox_diff_le",
+        "integralBounded_tendsto_stepApprox"
       ]
     },
     {
-      "name": "BosonNParticleSpace.instNormedAddCommGroup",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 676,
-      "kind": "instance",
-      "direct_users": 1,
+      "name": "integralLinearMap",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 2459,
+      "kind": "def",
+      "direct_users": 2,
       "downstream_poisoned": 2,
       "severity": "medium",
       "direct_user_names": [
-        "BosonNParticleSpace.instInnerProductSpace"
+        "integralBounded_adjoint",
+        "integralUnbounded"
+      ]
+    },
+    {
+      "name": "bosonSectorCore",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 632,
+      "kind": "def",
+      "direct_users": 2,
+      "downstream_poisoned": 2,
+      "severity": "medium",
+      "direct_user_names": [
+        "BosonNParticleSpace",
+        "BosonNParticleSpace.instNormedAddCommGroup"
       ]
     },
     {
@@ -211,6 +183,18 @@
       "severity": "medium",
       "direct_user_names": [
         "WightmanTheory.applyFieldOps_cons"
+      ]
+    },
+    {
+      "name": "bosonSymInner",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "line": 539,
+      "kind": "def",
+      "direct_users": 1,
+      "downstream_poisoned": 1,
+      "severity": "medium",
+      "direct_user_names": [
+        "BosonNParticleSpace"
       ]
     },
     {
@@ -327,6 +311,16 @@
       "name": "GaugeTransformation.inv'",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
       "line": 133,
+      "kind": "def",
+      "direct_users": 0,
+      "downstream_poisoned": 0,
+      "severity": "low",
+      "direct_user_names": []
+    },
+    {
+      "name": "checkVacuousConclusion",
+      "file": "PhysProof/Linter.lean",
+      "line": 43,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,
