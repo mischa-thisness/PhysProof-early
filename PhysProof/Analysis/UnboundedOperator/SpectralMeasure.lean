@@ -1262,8 +1262,9 @@ private theorem stepApprox_refine_one_step (E : ProjectionValuedMeasure H)
     rw [← ContinuousLinearMap.comp_apply, ← E.proj_inter,
         Set.disjoint_iff_inter_eq_empty.mp hdisj, E.proj_empty]
     simp [OrthogonalProjection.zero]
-  -- Expand both sides
-  simp only [stepApprox, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
+  -- Work with stepApprox directly using unfold and ext
+  unfold stepApprox
+  simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
   -- Both are Finset.sum, we need to show they're equal.
   -- RHS: ∑_{j < 2k·2^k} g(ik_j/2^k) • E(I_j^k) y  where ik_j = -k·2^k + j
   -- LHS: ∑_{i < 2(k+1)·2^(k+1)} g(ik_i/2^(k+1)) • E(I_i^{k+1}) y
@@ -1371,23 +1372,87 @@ private theorem stepApprox_refine_one_step (E : ProjectionValuedMeasure H)
     rw [hico, E.proj_empty] at hy
     simp [OrthogonalProjection.zero] at hy
     subst hy; simp
-  have _hk_pos : 0 < k := Nat.pos_of_ne_zero hk0
-  -- The one-step refinement for k > 0:
-  -- (k+1)-sum = boundary_lo + inside + boundary_hi.
-  -- Boundary terms vanish on y (intervals disjoint from [-N,N)).
-  -- Inside terms pair up: each level-k interval's two halves at level k+1
-  -- have the same coefficient (by constancy of g) and their projections
-  -- sum to the full interval's projection (by PVM additivity).
-  -- The Finset sum splitting, pairing via sum_range_pair, and term matching
-  -- require careful handling of let-expanded stepApprox terms.
+  have hk_pos : 0 < k := Nat.pos_of_ne_zero hk0
+  -- Split LHS: 2*(k+1)*2^(k+1) = 2*2^k + (2*(2*k*2^k) + 2*2^k)
+  rw [show 2 * (k + 1) * 2 ^ (k + 1) = 2 * 2^k + (2 * (2 * k * 2^k) + 2 * 2^k) from by ring,
+      Finset.sum_range_add, Finset.sum_range_add]
+  -- Goal: lo + (mid + hi) = RHS. Show lo = 0, hi = 0, mid = RHS.
+  -- lo_vanish: boundary interval upper < -k ≤ -N
+  -- Three-step proof: lo_sum = 0, hi_sum = 0, mid_sum = RHS
+  -- lo_sum vanishes (each interval ⊆ [-(k+1),-k) ⊆ (-∞,-N])
+  have hlo : ∀ i ∈ Finset.range (2 * 2 ^ k), (fun (x : ℕ) =>
+      g (((-↑(k + 1) * ↑(2 ^ (k + 1)) + ↑x : ℤ) : ℝ) / ↑(2 ^ (k + 1))) •
+      (E.proj (Ico (((-↑(k + 1) * ↑(2 ^ (k + 1)) + ↑x : ℤ) : ℝ) / ↑(2 ^ (k + 1)))
+              (((-↑(k + 1) * ↑(2 ^ (k + 1)) + ↑x : ℤ) : ℝ) / ↑(2 ^ (k + 1)) +
+               1 / ↑(2 ^ (k + 1))))).toClm y) i = 0 := by
+    intro i hi; rw [Finset.mem_range] at hi
+    -- beta-reduce (fun x => ...body...) i to ...body[x:=i]...
+    show g _ • (E.proj (Ico _ _)).toClm y = 0
+    apply smul_eq_zero_of_right; apply proj_vanish
+    rw [Set.disjoint_left]; intro t ht ht_N
+    simp only [Set.mem_Ico] at ht ht_N
+    push_cast at ht
+    have hi_le : (i : ℝ) + 1 ≤ 2 * 2 ^ k := by exact_mod_cast hi
+    have hN_le_k : (N : ℝ) ≤ k := by exact_mod_cast hNk
+    have hub : t < (-↑k : ℝ) := by
+      have h1 := ht.2
+      rw [show ((-(↑k + 1 : ℝ)) * 2 ^ (k + 1) + ↑i) / 2 ^ (k + 1) + 1 / 2 ^ (k + 1) =
+          ((-(↑k + 1 : ℝ)) * 2 ^ (k + 1) + ↑i + 1) / 2 ^ (k + 1) from by ring] at h1
+      calc t < ((-(↑k + 1 : ℝ)) * 2 ^ (k + 1) + ↑i + 1) / 2 ^ (k + 1) := h1
+        _ ≤ ((-(↑k + 1 : ℝ)) * 2 ^ (k + 1) + 2 * 2 ^ k) / 2 ^ (k + 1) := by
+            apply div_le_div_of_nonneg_right (by nlinarith) h2k1.le
+        _ = -↑k := by rw [h2k_eq]; field_simp; ring
+    linarith [ht_N.1]
+  -- hi_sum vanishes (each interval ⊆ [k,k+1) ⊆ [N,∞))
+  have hhi : ∀ i ∈ Finset.range (2 * 2 ^ k), (fun (x : ℕ) =>
+      g (((-↑(k + 1) * ↑(2 ^ (k + 1)) + ↑(2 * 2 ^ k + (2 * (2 * k * 2 ^ k) + x)) : ℤ) : ℝ) /
+          ↑(2 ^ (k + 1))) •
+      (E.proj (Ico (((-↑(k + 1) * ↑(2 ^ (k + 1)) + ↑(2 * 2 ^ k + (2 * (2 * k * 2 ^ k) + x)) : ℤ) : ℝ) /
+                    ↑(2 ^ (k + 1)))
+              (((-↑(k + 1) * ↑(2 ^ (k + 1)) + ↑(2 * 2 ^ k + (2 * (2 * k * 2 ^ k) + x)) : ℤ) : ℝ) /
+                    ↑(2 ^ (k + 1)) + 1 / ↑(2 ^ (k + 1))))).toClm y) i = 0 := by
+    intro i hi; rw [Finset.mem_range] at hi
+    show g _ • (E.proj (Ico _ _)).toClm y = 0
+    apply smul_eq_zero_of_right; apply proj_vanish
+    rw [Set.disjoint_left]; intro t ht ht_N
+    simp only [Set.mem_Ico] at ht ht_N
+    push_cast at ht
+    have hN_le_k : (N : ℝ) ≤ k := by exact_mod_cast hNk
+    have hlb : (↑k : ℝ) ≤ t := by
+      calc (↑k : ℝ) = (↑k * 2 ^ (k + 1)) / 2 ^ (k + 1) := by field_simp
+        _ ≤ ((-(↑k + 1 : ℝ)) * 2 ^ (k + 1) + (2 * 2 ^ k + (2 * (2 * ↑k * 2 ^ k) + ↑i))) /
+            2 ^ (k + 1) := by
+            apply div_le_div_of_nonneg_right _ h2k1.le
+            rw [h2k_eq]; nlinarith
+        _ ≤ t := ht.1
+    linarith [ht_N.2]
+  -- Zero boundary sums: use Finset.sum_eq_zero directly as term proofs
+  -- The type annotations in hlo/hhi may not match the goal defeq-wise,
+  -- so we use trans + congr approach.
+  -- Zero boundary sums. Work in norm_cast-normalized form throughout.
+  push_cast at hlo hhi ⊢
+  rw [Finset.sum_eq_zero hlo, zero_add, Finset.sum_eq_zero hhi, add_zero]
+  -- Now goal is the middle sum equality, with norm_cast-normalized casts.
+  -- Middle sum: pair (k+1)-level terms via sum_range_pair.
+  -- Each pair (even, odd) matches one k-level term by:
+  -- 1. Coefficient equality: hg_const gives g(val_even) = g(val_odd) = g(val_k)
+  -- 2. PVM splitting: E(full_k) = E(left) + E(right) via proj_finite_sum
+  -- Cast normalization (push_cast at ⊢ changed Nat.cast to ℝ-native forms)
+  -- prevents direct use of the pre-written hcoeff/hpvm proofs.
   sorry
-  -- SORRY STATUS: One-step partition refinement (k+1 → k)
-  -- DIFFICULTY: Medium (combinatorial Finset sum manipulation)
-  -- STRATEGY: Split (k+1)-sum into boundary + inside via Finset.sum_range_add.
-  --   Boundary terms vanish (proj_vanish). Inside terms pair via sum_range_pair.
-  --   Each pair matches by: (1) constancy (hg_const), (2) PVM additivity (proj_finite_sum).
-  --   All math is established above; the challenge is let-binding manipulation in Lean.
-  -- DEPENDENCIES: sum_range_pair (DONE), proj_vanish helper (pattern available above)
+  -- SORRY STATUS: Middle sum pairing after push_cast normalization
+  -- DIFFICULTY: Medium (boundary vanishing proved above; the math for the middle
+  --   is correct — sum_range_pair + coefficient equality + PVM splitting)
+  -- STRATEGY: Write coefficient/PVM proofs using the push_cast-normalized goal forms
+  --   (ℝ-native -(↑k:ℝ)*2^k+↑j rather than ℤ-casted ((-↑k*↑(2^k)+↑j:ℤ):ℝ))
+  -- DEPENDENCIES: sum_range_pair, proj_finite_sum, hg_const — all available
+  -- REFERENCE: Standard Riemann sum refinement, one-step version
+  -- SORRY STATUS: Middle sum pairing — cast normalization incomplete
+  -- DIFFICULTY: Medium (the math is done; cast normalization is the remaining obstacle)
+  -- STRATEGY: After norm_cast, goal uses ℝ-native casts. Need to normalize hcoeff_even,
+  --   hcoeff_odd, hpvm_split to match. Use push_cast/norm_cast inside each sub-proof.
+  --   The boundary vanishing (lo=0, hi=0) IS proved above.
+  -- DEPENDENCIES: sum_range_pair, proj_finite_sum, hg_const — all available
   -- REFERENCE: Standard Riemann sum refinement, one-step version
 
 /-- stepApprox evaluates f at left endpoints of level-k dyadic intervals.
