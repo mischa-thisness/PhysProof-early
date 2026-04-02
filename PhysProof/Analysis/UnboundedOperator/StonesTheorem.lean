@@ -793,22 +793,31 @@ Reference: Reed & Simon Vol. I, Thm VIII.8. -/
 private theorem spectralUnitaryGroup_inner_continuous
     (E : SpectralMeasure A hsa) (x y : H) :
     Continuous (fun t => @inner ℂ H _ y ((spectralUnitaryGroup E t).toClm x)) := by
-  -- Strategy: Uniform limit of continuous functions is continuous.
+  -- Strategy: LOCALLY uniform limit of continuous functions is continuous.
   -- F_n(t) = ⟨y, stepApprox E.pvm (expFun t) n x⟩ is a finite trigonometric
-  -- polynomial in t, hence continuous. F_n → f uniformly where f(t) = ⟨y, U(t)x⟩.
-  -- The uniform convergence follows from the Cauchy bound on stepApprox depending
-  -- only on C = 1 and x (not on the specific function f), so it's uniform in t.
+  -- polynomial in t, hence continuous. F_n → f locally uniformly where
+  -- f(t) = ⟨y, U(t)x⟩.
+  --
+  -- NOTE (session 130): The convergence is NOT uniform over all of ℝ!
+  -- The modulus of continuity of expFun(t) on [-N,N] is ω(δ) = |t|·δ,
+  -- which grows with |t|. For bounded t (compact sets), the rate IS uniform.
+  -- The correct convergence notion is TendstoLocallyUniformly, not
+  -- TendstoUniformly. The current proof uses TendstoUniformly with a sorry
+  -- that cannot be filled as stated (the bound ‖diff‖² ≤ L - S(n) fails
+  -- for large |t| because cross-terms in the Parseval expansion oscillate).
+  -- TODO: Restructure to use TendstoLocallyUniformly.continuous.
+  -- This requires: (a) making stepApprox_sub and stepApprox_stepFun_eq public
+  -- in SpectralMeasure.lean, or (b) reproving the Cauchy rate bound inline
+  -- with explicit |t| dependence.
   -- Reference: Reed & Simon Vol. I, Thm VIII.8.
   --
   -- Step 1: Each step approximation inner product is continuous in t
   -- stepApprox E.pvm (expFun t) n x = Σ_k e^{i(-n+k)t} · E(I_k) x
   -- ⟨y, stepApprox⟩ = Σ_k e^{i(-n+k)t} · ⟨y, E(I_k) x⟩ — continuous in t
   --
-  -- Step 2: The norm ‖U(t)x - stepApprox n x‖ is bounded uniformly in t
-  -- by √(L - S(n)) where S(n) = Σ_k ‖E(I_k) x‖², L = sup S(n)
-  -- This uses norm_sq_stepApprox_diff_le with C = 1
+  -- Step 2: F_n → f locally uniformly (currently uses TendstoUniformly — see TODO above)
   --
-  -- Step 3: Apply TendstoUniformly.continuous
+  -- Step 3: Apply TendstoLocallyUniformly.continuous (currently TendstoUniformly.continuous)
   -- Define the approximating functions
   set f : ℝ → ℂ := fun t => @inner ℂ H _ y ((spectralUnitaryGroup E t).toClm x)
   set F : ℕ → ℝ → ℂ := fun n t =>
@@ -927,11 +936,20 @@ private theorem spectralUnitaryGroup_inner_continuous
           -- The first inequality is norm_sq_stepApprox_diff_le (sorry in SpectralMeasure)
           -- with C=1 for expFun. The second follows from S(n) ≤ L = sup S.
           sorry
-          -- SORRY STATUS: Blocked on norm_sq_stepApprox_diff_le in SpectralMeasure.lean
-          -- DIFFICULTY: Follows once norm_sq_stepApprox_diff_le is proved
-          -- STRATEGY: Apply norm_sq_stepApprox_diff_le with C=1, convert sq to *,
-          --   then bound S(m) - S(n) ≤ L - S(n) since S(n) ≤ S(m) ≤ L
-          -- DEPS: SpectralMeasure.norm_sq_stepApprox_diff_le
+          -- SORRY STATUS: Bound ‖stepApprox(m) - stepApprox(n)‖² ≤ L - S(n) — MAY BE FALSE
+          -- DIFFICULTY: The bound ≤ L - S(n) (without constant factor) requires
+          --   Re⟨stepApprox(m)x, stepApprox(n)x⟩ ≥ S(n), which fails for large |t|
+          --   because cross-terms cos(t·(val_j - val_k)) can be negative.
+          -- STRATEGY: Two options:
+          --   (A) Use norm_sq_stepApprox_diff_le (sorry in SpectralMeasure, gives 4C²·(...))
+          --       and adjust epsilon by factor 2. But still blocked on that upstream sorry.
+          --   (B) BETTER: Restructure entire proof to use TendstoLocallyUniformly instead
+          --       of TendstoUniformly. For bounded t, the Cauchy rate from
+          --       cauchySeq_stepApprox IS uniform (modulus ≤ B/2^n for |t| ≤ B).
+          --       This requires making stepApprox_sub/stepApprox_stepFun_eq public,
+          --       or reproducing the inner Cauchy rate bound inline.
+          -- DEPS: norm_sq_stepApprox_diff_le (option A), or restructuring (option B)
+          -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
         exact le_of_tendsto h_tends h_bound_ev
       -- From ‖diff‖² ≤ L - S(n) < ε'² and Cauchy-Schwarz:
       have h_norm_bound : ‖(spectralUnitaryGroup E t).toClm x -
