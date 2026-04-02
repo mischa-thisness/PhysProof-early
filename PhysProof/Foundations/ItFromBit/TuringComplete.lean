@@ -11,8 +11,9 @@ relevance: Turing completeness means BF can simulate any computation -- \
   including, in principle, the full Yang-Mills mass gap calculation.
 diffRationale: Hard. The register machine model is easy. The compilation \
   and simulation theorem require detailed tape-region encoding proofs. \
-  3 real sorrys: 2 "other cells" frame clauses in singleStepSimulation, \
-  1 register-bound invariant in multiStepSimulation. \
+  2 real sorrys: 2 "other cells" frame clauses in singleStepSimulation. \
+  multiStepSimulation proved via rmTraceSmall invariant (register bound \
+  propagated through execution trace). \
   2 deprecated FALSE theorems (haltSimulation, brainfuck_simulates_register_machine).
 ref: Boehm (1964); Mueller (1993), BF Turing completeness
 url: https://en.wikipedia.org/wiki/Turing_completeness
@@ -194,6 +195,38 @@ def rmRun (rm : RegisterMachine) (s : RMState rm.numRegisters) :
     match rmStep rm s with
     | none => some s
     | some s' => rmRun rm s' fuel
+
+/-- Every state on the execution trace of `rmRun rm s fuel` has all
+registers < 256. This is the correct invariant for BF simulation:
+the compiler stores register values as UInt8 cells, so overflow
+breaks the encoding.
+
+Defined recursively on fuel:
+- fuel = 0: just requires `∀ i, s.regs i < 256`
+- fuel + 1: requires `∀ i, s.regs i < 256` AND, if the machine steps
+  to `s'`, then `rmTraceSmall rm s' fuel` -/
+def rmTraceSmall (rm : RegisterMachine) (s : RMState rm.numRegisters) : Nat → Prop
+  | 0 => ∀ i, s.regs i < 256
+  | fuel + 1 => (∀ i, s.regs i < 256) ∧
+    match rmStep rm s with
+    | none => True
+    | some s' => rmTraceSmall rm s' fuel
+
+/-- Extract the register bound for the current state from `rmTraceSmall`. -/
+theorem rmTraceSmall_head (rm : RegisterMachine) (s : RMState rm.numRegisters)
+    (fuel : Nat) (h : rmTraceSmall rm s fuel) : ∀ i, s.regs i < 256 := by
+  cases fuel with
+  | zero => exact h
+  | succ n => exact h.1
+
+/-- If the machine steps to `s'` and we have `rmTraceSmall rm s (n+1)`,
+then `rmTraceSmall rm s' n`. -/
+theorem rmTraceSmall_tail (rm : RegisterMachine) (s s' : RMState rm.numRegisters)
+    (fuel : Nat) (hts : rmTraceSmall rm s (fuel + 1))
+    (hstep : rmStep rm s = some s') : rmTraceSmall rm s' fuel := by
+  have := hts.2
+  simp only [rmTraceSmall, hstep] at this
+  exact this
 
 /-! ## 6. BF Code Generation Primitives
 
@@ -4490,7 +4523,7 @@ theorem multiStepSimulation
     (hWfDec : ∀ (idx : Nat) (r target : Nat),
       rm.instructions[idx]? = some (RMInstruction.decBranch r target) →
       r < rm.numRegisters)
-    (hRegsSmall : ∀ i, s₀.regs i < 256) :
+    (hRegsSmall : rmTraceSmall rm s₀ fuel) :
     ∃ (nSteps : Nat) (bfFinal : BFState),
       BFMultiStep nSteps
         ([.loop (compileLoopBody rm)], mkBFState rm.numRegisters s₀)
@@ -4501,6 +4534,8 @@ theorem multiStepSimulation
     simp [rmRun] at hrun
   | succ n ih =>
     unfold rmRun at hrun
+    -- Extract the register bound for the current state
+    have hRegsSmall₀ : ∀ i, s₀.regs i < 256 := rmTraceSmall_head rm s₀ (n + 1) hRegsSmall
     match hstep : rmStep rm s₀ with
     | none =>
       -- RM halted immediately
@@ -4530,26 +4565,12 @@ theorem multiStepSimulation
         hHalt'
     | some s₁ =>
       rw [hstep] at hrun
-      -- RM stepped: s₀ → s₁, remaining: rmRun rm s₁ n = some sₙ
-      -- Need: ∀ i, s₁.regs i < 256 for the IH.
-      -- rmStep can inc/dec registers. If s₀.regs i < 256 and the step is:
-      -- - inc r: s₁.regs ⟨r,_⟩ = s₀.regs ⟨r,_⟩ + 1, could be 256
-      -- - dec r: s₁.regs ⟨r,_⟩ = s₀.regs ⟨r,_⟩ - 1, still < 256
-      -- So the invariant doesn't propagate through inc in general.
-      -- We would need: registers never reach 255 before being incremented.
-      -- For now, pass hRegsSmall through sorry for the intermediate state.
-      have hsmall_s₁ : ∀ i, s₁.regs i < 256 := by
-        sorry
-        -- SORRY STATUS: Register bound invariant for intermediate RM state
-        -- DIFFICULTY: Medium
-        -- STRATEGY: The hRegsSmall hypothesis covers s₀ but after one step s₁
-        --   may have a register incremented. Need an invariant: if all regs < 255
-        --   (not just < 256) then inc preserves < 256. Or add hRegsSmall as an
-        --   induction hypothesis propagated through the execution trace.
-        -- DEPENDENCIES: singleStepSimulation, processAllDispatchBlocks_dec
+      -- Extract the trace invariant for s₁ from the trace invariant for s₀
+      have hsmall_s₁ : rmTraceSmall rm s₁ n :=
+        rmTraceSmall_tail rm s₀ s₁ n hRegsSmall hstep
       obtain ⟨nRest, bfFinalRest, hRest⟩ := ih s₁ hrun hsmall_s₁
       obtain ⟨nStep, _, hStep⟩ := singleStepSimulation rm s₀ s₁ hstep hSmall
-        (fun r hr => hWfInc s₀.pc r hr) hRegsSmall
+        (fun r hr => hWfInc s₀.pc r hr) hRegsSmall₀
       have hcurrent : (mkBFState rm.numRegisters s₀).current ≠ 0 := by
         simp only [BFState.current, mkBFState, beq_self_eq_true, ↓reduceIte]
         decide
@@ -4597,7 +4618,8 @@ theorem brainfuck_simulates_register_machine_from_zero
       rmStep rm s = none → s.pc < rm.instructions.length)
     (hWfDec : ∀ (idx : Nat) (r target : Nat),
       rm.instructions[idx]? = some (RMInstruction.decBranch r target) →
-      r < rm.numRegisters) :
+      r < rm.numRegisters)
+    (hTraceSmall : rmTraceSmall rm (rmInitialState rm.numRegisters) fuel) :
     ∃ (n : Nat) (bfFinal : BFState),
       BFMultiStep n (compile rm, BFState.initial []) ([], bfFinal) := by
   rw [compile_eq]
@@ -4610,11 +4632,9 @@ theorem brainfuck_simulates_register_machine_from_zero
   -- The post-increment state equals mkBFState for the zero RM state
   have hstateEq := initialBFState_eq_mkBFState_zero rm.numRegisters
   -- Apply multiStepSimulation for the main loop
-  have hRegsSmall : ∀ i, (rmInitialState rm.numRegisters).regs i < 256 := by
-    intro i; simp [rmInitialState]
   obtain ⟨nLoop, bfF, hLoop⟩ :=
     multiStepSimulation rm (rmInitialState rm.numRegisters) fuel sₙ hrun hSmall
-      hWfInc hWfPC hWfDec hRegsSmall
+      hWfInc hWfPC hWfDec hTraceSmall
   refine ⟨1 + nLoop, bfF, ?_⟩
   exact bfMultiStep_trans
     (BFMultiStep.step 0 _ _ _ hincStep (BFMultiStep.refl _))
