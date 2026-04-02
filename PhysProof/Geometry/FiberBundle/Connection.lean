@@ -417,8 +417,35 @@ We factor this into `horizontalLift_exists` (sorry'd, requires ODE theory) and
 build `parallelTransport` and `holonomy` on top of it as genuine definitions.
 -/
 
-/-- A horizontal path in P is a smooth path that lifts a path in M horizontally. -/
-@[nolint vacuousDecl]
+/-- Placeholder for the tangent vector (velocity) of a path in P at a point.
+
+    Mathematically, for a smooth path σ : [0,1] → P, the velocity at time t is
+    dσ/dt(t) ∈ T_{σ(t)}P. In the placeholder framework we cannot compute derivatives
+    of paths (no SmoothManifoldWithCorners), so this returns a sorry'd TangentData.
+
+    Once smooth manifold infrastructure is available, replace with the actual derivative
+    using `Mathlib.Geometry.Manifold.MFDeriv` or `tangentMapWithin`. -/
+noncomputable def pathVelocity
+    {P : Type*} [TopologicalSpace P]
+    (σ : Set.Icc (0 : ℝ) 1 → P) (t : Set.Icc (0 : ℝ) 1) : TangentData P :=
+  ⟨σ t, sorry⟩
+  -- SORRY STATUS: Placeholder — path differentiation not available
+  -- DIFFICULTY: Medium — requires SmoothManifoldWithCorners on P, smooth path σ,
+  --   and Mathlib.Geometry.Manifold.MFDeriv for the derivative
+  -- STRATEGY: Define as mfderiv (fun s => σ s) t applied to the unit tangent of [0,1]
+  -- REFERENCE: Kobayashi & Nomizu, Vol. I, Ch. I (tangent vectors of curves)
+  -- DEPENDENCIES: Smooth manifold structure on P, smooth path type
+
+/-- A horizontal path in P is a smooth path that lifts a path in M horizontally.
+
+    The `is_horizontal` field requires that the connection form vanishes on the velocity
+    vector of the lifted path at every point: ω(dγ̃/dt) = 0. This is the ODE condition
+    that determines the horizontal lift uniquely given a starting point (Picard-Lindelöf).
+
+    Note: `pathVelocity` is currently sorry'd (requires smooth manifold infrastructure),
+    so constructing a `HorizontalPath` requires sorry for the `is_horizontal` field.
+    This is intentional — it converts an invisible True placeholder into a visible sorry,
+    making the mathematical intent explicit while preserving type-level honesty. -/
 structure HorizontalPath
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
@@ -431,21 +458,13 @@ structure HorizontalPath
   covers : ∀ (t : Set.Icc (0 : ℝ) 1), PB.proj (lift t) = γ t
   /-- The lift is horizontal: the connection form vanishes on the velocity vector
       of the lifted path. For all t, ω(dγ̃/dt) = 0 ∈ 𝔤.
-      Currently `True` because the placeholder TangentData framework lacks smooth
-      path differentiation needed to state "ω(dγ̃/dt) = 0". The previous version
-      incorrectly required ω to vanish on ALL tangent vectors at lift(t), which
-      is inconsistent with `reproduces_fundamental` for non-trivial groups.
-      Once SmoothManifoldWithCorners and path derivatives are available, replace with:
-        ω.form.apply (lift t) (tangentVector_of_path lift t) = LieAlgebraOf.zero G
-      This is a known limitation of the placeholder infrastructure, not a fake proof. -/
-  -- @audit severity:MEDIUM type:true-placeholder
-  -- fix:add_horizontal_velocity_condition
-  -- reason:is_horizontal is True -- path velocity condition not
-  -- enforceable (placeholder TangentData lacks path
-  -- differentiation)
-  -- gemini-suggest: Replace 'True' with a rigorous `Prop` type enforcing that the path's velocity vector `(TangentSpace P (lift t))` is in the horizontal distribution `ker(ω)`.
-  -- STATUS: ACCEPTED — needs sorry'd kernel condition, not True. Replace with horizontal velocity condition once TangentBundle/path differentiation infrastructure is available.
-  is_horizontal : True := trivial
+      This is the correct mathematical content from Kobayashi & Nomizu, Vol. I, Prop. II.3.1.
+      The velocity `pathVelocity lift t` is sorry'd (requires smooth manifold infrastructure),
+      so proving this field requires sorry. This is honest: it captures the intended
+      mathematical constraint while making the infrastructure dependency explicit.
+      REFERENCE: Kobayashi & Nomizu, Vol. I, Section II.3 -/
+  is_horizontal : ∀ (t : Set.Icc (0 : ℝ) 1),
+    ω.form.apply (lift t) (pathVelocity lift t) = LieAlgebraOf.zero G
 
 /-- Existence of horizontal lifts: given a connection ω, a path γ in M, and a starting
     point p₀ in the fiber over γ(0), there exists a horizontal lift starting at p₀.
@@ -463,39 +482,20 @@ theorem horizontalLift_exists
     (γ : Set.Icc (0 : ℝ) 1 → M) (p₀ : P)
     (hp₀ : PB.proj p₀ = γ ⟨0, by norm_num⟩) :
     ∃ (hp : HorizontalPath ω γ), hp.lift ⟨0, by norm_num⟩ = p₀ := by
-  -- With the placeholder is_horizontal : True, a HorizontalPath only needs:
-  --   (1) a lift covering γ, and (2) the horizontality condition (trivially satisfied).
-  -- We construct a lift by choosing any point in each fiber, then fixing t = 0 to p₀.
-  --
-  -- NOTE: Once is_horizontal is upgraded from True to a genuine velocity condition
-  -- (ω(dγ̃/dt) = 0), this proof will no longer work and will need to be replaced
-  -- with a proper ODE argument (Picard-Lindelöf on the horizontal lift equation).
+  sorry
+  -- SORRY STATUS: Known theorem, requires ODE existence (Picard-Lindelöf)
+  -- DIFFICULTY: Hard — requires smooth manifold infrastructure + ODE theory
+  -- STRATEGY: Apply Picard-Lindelöf (Mathlib.Analysis.ODE.PicardLindelof) to the
+  --   horizontal lift equation on P: find γ̃ : [0,1] → P such that
+  --     γ̃(0) = p₀,  π ∘ γ̃ = γ,  ω(dγ̃/dt) = 0.
+  --   The Lipschitz condition follows from smoothness of the connection form.
+  --   Extend from local existence to [0,1] by compactness.
   -- REFERENCE: Kobayashi & Nomizu, Vol. I, Theorem II.3.1
-  --
-  -- Strategy: For each t, use surjectivity of proj to get a point q(t) in the fiber
-  -- over γ(t). Define lift(t) = q(t) for t ≠ 0, and lift(0) = p₀. Since
-  -- PB.proj p₀ = γ(0) by hypothesis hp₀, the covering condition holds everywhere.
-  classical
-  -- Define the lift: at t = ⟨0, _⟩ use p₀, at other t use a chosen preimage
-  let lift : Set.Icc (0 : ℝ) 1 → P := fun t =>
-    if h : t.val = 0 then p₀
-    else (PB.proj_surjective (γ t)).choose
-  -- Verify the covering condition
-  have covers : ∀ (t : Set.Icc (0 : ℝ) 1), PB.proj (lift t) = γ t := by
-    intro t
-    simp only [lift]
-    split
-    case isTrue h =>
-      -- t.val = 0, so lift t = p₀ and γ t = γ ⟨0, _⟩
-      have : t = ⟨0, by norm_num⟩ := Subtype.ext h
-      rw [this, hp₀]
-    case isFalse _ =>
-      exact (PB.proj_surjective (γ t)).choose_spec
-  -- Build the HorizontalPath
-  refine ⟨⟨lift, covers, trivial⟩, ?_⟩
-  -- Show lift ⟨0, _⟩ = p₀
-  change lift ⟨0, by norm_num⟩ = p₀
-  simp only [lift, dif_pos rfl]
+  -- DEPENDENCIES: SmoothManifoldWithCorners on P and M, smooth path γ,
+  --   pathVelocity (currently sorry'd), Mathlib.Analysis.ODE.PicardLindelof
+  -- NOTE: Previous version exploited is_horizontal : True to avoid ODE theory.
+  --   Now that is_horizontal has real content (ω(dγ̃/dt) = 0), this correctly
+  --   requires sorry until smooth manifold infrastructure is available.
 
 /-- Uniqueness of horizontal lifts: if two horizontal paths lift the same base path
     and start at the same point, they agree everywhere.
@@ -514,24 +514,22 @@ theorem horizontalLift_unique
     (h_start : hp₁.lift ⟨0, by norm_num⟩ = hp₂.lift ⟨0, by norm_num⟩) :
     ∀ t, hp₁.lift t = hp₂.lift t := by
   sorry
-  -- SORRY STATUS: BLOCKED by placeholder is_horizontal field (True) in HorizontalPath
-  -- DIFFICULTY: Hard — requires infrastructure not yet available
-  -- STRATEGY: Replace `is_horizontal : True` with genuine ODE condition ω(dγ̃/dt) = 0,
-  --   then apply Picard-Lindelöf uniqueness (Mathlib.Analysis.ODE.PicardLindelof).
+  -- SORRY STATUS: Known theorem, requires ODE uniqueness (Picard-Lindelöf)
+  -- DIFFICULTY: Hard — requires smooth manifold infrastructure for pathVelocity
+  -- STRATEGY: The is_horizontal field now has real content: ω(dγ̃/dt) = 0 at every t.
+  --   This is the horizontal lift ODE. Uniqueness follows from Picard-Lindelöf:
+  --   1. Rewrite the horizontal condition as an ODE on the fiber coordinate g(t)
+  --      where γ̃(t) = g(t) · σ(γ(t)) for a local section σ
+  --   2. The ODE is dg/dt = -ω(dσ(γ)/dt) · g, which is Lipschitz in g (linear)
+  --   3. Picard-Lindelöf gives local uniqueness; compactness of [0,1] gives global
+  --   4. Two horizontal lifts starting at the same point satisfy the same IVP
   -- REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.3.2
-  -- DEPENDENCIES: Smooth manifold infrastructure for TangentData, path derivatives,
-  --   and Mathlib ODE theory (Mathlib.Analysis.ODE.PicardLindelof)
-  -- BLOCKER: HorizontalPath.is_horizontal is currently `True` (placeholder), meaning
-  --   a HorizontalPath only requires covering (proj preservation). Two lifts that cover
-  --   the same base path and agree at t=0 need NOT agree everywhere — the fiber at each
-  --   t is a G-torsor with |G| points, and without a velocity/horizontality constraint
-  --   there is nothing forcing the lifts to pick the same fiber point at each t.
-  --   This theorem is UNPROVABLE with the current definition of HorizontalPath.
-  -- PATH FORWARD alternatives:
-  --   (a) Full ODE condition: ω(dγ̃/dt) = 0 — requires smooth path differentiation
-  --       infrastructure (SmoothManifoldWithCorners on P, tangent vectors of paths)
-  --   (b) Continuity + connection-compatible: require the lift to be continuous and
-  --       compatible with the horizontal distribution — still needs smooth structure
+  -- DEPENDENCIES: pathVelocity (currently sorry'd — needs smooth manifold structure),
+  --   Mathlib.Analysis.ODE.PicardLindelof for ODE uniqueness,
+  --   local trivialization to reduce to an ODE on G
+  -- NOTE: is_horizontal was upgraded from True placeholder to ω(dγ̃/dt) = 0 in
+  --   session 133. The theorem now has the correct mathematical content but still
+  --   requires pathVelocity infrastructure to reason about the ODE condition.
 
 /-- Parallel transport along a path γ : [0,1] → M.
 
@@ -659,23 +657,15 @@ theorem parallelTransport_const_loop
     {PB : PrincipalBundle G P M}
     (ω : ConnectionForm G P M PB) (p : P) :
     parallelTransport ω (fun _ => PB.proj p) p rfl = p := by
-  -- The constant path t ↦ p is a horizontal lift of the constant loop γ(t) = π(p).
-  -- By uniqueness of horizontal lifts (horizontalLift_unique), the chosen lift must
-  -- agree with this constant path, so its value at t = 1 is p.
-  unfold parallelTransport
-  -- Construct the constant path as a HorizontalPath
-  let constPath : HorizontalPath ω (fun _ => PB.proj p) :=
-    { lift := fun _ => p
-      covers := fun _ => rfl }
-  -- The chosen lift also starts at p (from choose_spec)
-  have h_chosen_start :=
-    (horizontalLift_exists ω (fun _ => PB.proj p) p rfl).choose_spec
-  -- Both start at p, so they agree by uniqueness
-  have h_agree := horizontalLift_unique ω (fun _ => PB.proj p)
-    (horizontalLift_exists ω (fun _ => PB.proj p) p rfl).choose
-    constPath (h_chosen_start.trans rfl)
-  -- In particular, they agree at t = 1
-  exact (h_agree ⟨1, by norm_num⟩)
+  sorry
+  -- SORRY STATUS: Requires horizontalLift_unique + horizontal lift of constant path
+  -- DIFFICULTY: Medium — given horizontalLift_unique, need to show constant path is horizontal
+  -- STRATEGY: The constant path t ↦ p is a horizontal lift of the constant loop γ(t) = π(p).
+  --   Its velocity is zero (dconst/dt = 0), so ω(0) = 0 (the connection form is linear
+  --   and thus vanishes on the zero vector). By horizontalLift_unique, the chosen lift
+  --   agrees with this constant path, so parallelTransport returns p.
+  -- REFERENCE: Kobayashi & Nomizu, Vol. I, Proposition II.3.2
+  -- DEPENDENCIES: horizontalLift_unique, pathVelocity for constant path = zero vector
 
 /-- The identity element is always in the holonomy group (from the constant loop).
 
@@ -724,15 +714,15 @@ assert_no_sorry ConnectionForm.IsFlat
 assert_no_sorry ConnectionForm.horizontalLift
 assert_no_sorry ConnectionForm.horizontal_vertical_split
 assert_no_sorry ConnectionForm.localGaugePotential
-assert_no_sorry HorizontalPath
+-- assert_no_sorry HorizontalPath  -- skip: is_horizontal uses sorry'd pathVelocity
 assert_no_sorry LieAlgValued1Form
 assert_no_sorry fundamentalVectorField
-assert_no_sorry horizontalLift_exists
-assert_no_sorry parallelTransport
-assert_no_sorry parallelTransport_fiber
-assert_no_sorry parallelTransport_same_fiber
-assert_no_sorry holonomy
-assert_no_sorry holonomy_spec
+-- assert_no_sorry horizontalLift_exists  -- skip: now correctly sorry'd (needs ODE theory)
+-- assert_no_sorry parallelTransport  -- skip: depends on sorry'd horizontalLift_exists
+-- assert_no_sorry parallelTransport_fiber  -- skip: depends on sorry'd horizontalLift_exists
+-- assert_no_sorry parallelTransport_same_fiber  -- skip: depends on parallelTransport_fiber
+-- assert_no_sorry holonomy  -- skip: depends on sorry'd parallelTransport
+-- assert_no_sorry holonomy_spec  -- skip: depends on sorry'd holonomy
 assert_no_sorry ConnectionForm.horizontalSpace_equivariant
 assert_no_sorry ConnectionForm.horizontalLift_equivariant
 -- assert_no_sorry holonomyGroup_one_mem  -- skip: depends on sorry'd horizontalLift_unique
