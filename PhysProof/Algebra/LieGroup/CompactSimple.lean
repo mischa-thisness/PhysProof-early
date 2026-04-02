@@ -2735,35 +2735,9 @@ private lemma so3_pi_rotations_cover_all_traces
   rw [hR_eq]
   exact hN.conj_mem B hBN g⁻¹
 
-/-- If N ◁ SO(3) contains a rotation with trace t, then it contains rotations with
-    ALL traces in [f(t), 3] where f(t) = t² - 2t. This is because the product of
-    two rotations by the same angle θ (trace t = 1 + 2cos(θ)) around axes at angle
-    α apart has trace 4(cos²(θ/2) - sin²(θ/2)cos(α))² - 1, which ranges from
-    4cos²(θ) - 1 = t² - 2t to 3 as α varies from 0 to π.
-
-    More precisely: for any s ∈ [t² - 2t, 3], N contains an element with trace s. -/
-private lemma so3_trace_doubling
-    (N : Subgroup (SpecialOrthogonalGroup 3)) (hN : N.Normal)
-    (t : ℝ) (ht_range : -1 ≤ t ∧ t < 3)
-    (hR : ∃ R ∈ N, Matrix.trace R.val = t) :
-    ∀ s : ℝ, t ^ 2 - 2 * t ≤ s → s ≤ 3 →
-      ∃ S ∈ N, Matrix.trace S.val = s := by
-  sorry
-  -- SORRY STATUS: Product trace range for same-angle rotations
-  -- DIFFICULTY: Hard (estimated 100-150 lines)
-  -- STRATEGY:
-  --   1. Extract R ∈ N with tr(R) = t.
-  --   2. For any g ∈ SO(3), S = gRg⁻¹ ∈ N with tr(S) = t.
-  --   3. Product R · S ∈ N with tr(R · S) depending on the axis relationship.
-  --   4. Using quaternion formula: cos(φ/2) = cos²(θ/2) - sin²(θ/2)·(a·b)
-  --      where a·b is the dot product of axes.
-  --   5. As a·b varies over [-1, 1], cos(φ/2) varies linearly, hence
-  --      tr = 4cos²(φ/2) - 1 varies continuously over [t²-2t, 3].
-  --   6. By IVT (or explicit construction of axes with prescribed dot product),
-  --      every intermediate trace is achieved.
-  --   KEY DIFFICULTY: Formalizing the quaternion-to-matrix correspondence,
-  --     or alternatively, doing the computation directly in 3×3 matrices.
-  -- REFERENCE: Standard rotation composition formula
+-- NOTE (session 130): so3_trace_doubling was dead code — the simplicity proof
+-- took a different path through so3_iterate_to_pi_rotation + so3_pi_rotations_cover_all_traces.
+-- Removed in session 130 cleanup.
 
 -- Trace identity for product of rotation with its axis-conjugate
 set_option maxHeartbeats 6400000 in
@@ -3268,6 +3242,136 @@ private lemma so3_no_proper_normal_subgroup
   exact so3_pi_rotations_cover_all_traces N hN hpi
 
 /-!
+### SU(2) simplicity via the double cover to SO(3)
+-/
+
+/-- SU(2) has no proper non-trivial connected closed normal subgroups.
+
+    **Proof:** Let N be a connected closed normal subgroup of SU(2).
+    Using the double cover ρ : SU(2) → SO(3):
+    - ρ(N) is normal in SO(3) (image of normal under surjective homomorphism)
+    - By SO(3) simplicity: ρ(N) = ⊥ or ρ(N) = ⊤
+
+    Case ρ(N) = ⊥: N ≤ ker(ρ) = {±I}. Since ker(ρ) is finite and SU(2) is T1,
+    a connected subspace of a finite T1 space is a subsingleton. So N = ⊥.
+
+    Case ρ(N) = ⊤: For every g ∈ SU(2), there exists n ∈ N with ρ(n) = ρ(g),
+    so g = n · k for some k ∈ ker(ρ). Since ker(ρ) = {1, -I}, there are at
+    most 2 cosets of N, giving [SU(2):N] ≤ 2. If N ≠ SU(2), the index is 2,
+    but SU(2) is connected, contradicting `connected_group_no_proper_finite_index`.
+
+    Reference: Adams, Lectures on Lie Groups, p.5 -/
+private lemma su2_simple
+    (N : Subgroup (SpecialUnitaryGroup 2)) (hN : N.Normal)
+    (hcl : IsClosed (N : Set (SpecialUnitaryGroup 2)))
+    (hconn : ConnectedSpace N) :
+    N = ⊥ ∨ N = ⊤ := by
+  -- Get the double cover ρ : SU(2) →* SO(3)
+  obtain ⟨ρ, hρ_surj, hker_card⟩ := SpecialOrthogonalGroup.SU2_double_covers_SO3
+  -- ρ(N) is normal in SO(3)
+  have hρN_normal : (N.map ρ).Normal := hN.map ρ hρ_surj
+  -- ker(ρ) is finite (has 2 elements)
+  have hker_fin : Set.Finite (ρ.ker : Set (SpecialUnitaryGroup 2)) :=
+    Set.finite_of_ncard_ne_zero (by rw [hker_card]; omega)
+  -- Apply SO(3) simplicity: ρ(N) = ⊥ or ρ(N) = ⊤
+  by_cases hbot : N.map ρ = ⊥
+  · -- Case 1: ρ(N) = ⊥, so N ≤ ker(ρ)
+    left
+    rw [Subgroup.map_eq_bot_iff] at hbot
+    -- N ≤ ker(ρ), and ker(ρ) is finite, so N is finite
+    have hN_fin : Set.Finite (N : Set (SpecialUnitaryGroup 2)) :=
+      hker_fin.subset hbot
+    -- N is connected ⟹ preconnected; finite + preconnected + T1 ⟹ subsingleton
+    rw [eq_bot_iff]
+    intro x hx
+    rw [Subgroup.mem_bot]
+    by_contra hne
+    -- x ∈ N, x ≠ 1, so N has ≥ 2 elements (nontrivial)
+    have hnt : Set.Nontrivial (N : Set (SpecialUnitaryGroup 2)) :=
+      ⟨1, N.one_mem, x, hx, fun h => hne h.symm⟩
+    -- Connected subtype ⟹ preconnected set
+    have hpc : IsPreconnected (N : Set (SpecialUnitaryGroup 2)) :=
+      isPreconnected_iff_preconnectedSpace.mpr hconn.toPreconnectedSpace
+    -- Preconnected + nontrivial + T1 ⟹ infinite — contradicts finite
+    haveI : T2Space (SpecialUnitaryGroup 2) := instT2SpaceSubtype
+    exact (hpc.infinite_of_nontrivial hnt).not_finite hN_fin
+  · -- Case 2: ρ(N) ≠ ⊥, so by SO(3) simplicity, ρ(N) = ⊤
+    right
+    have hρN_top : N.map ρ = ⊤ :=
+      so3_no_proper_normal_subgroup (N.map ρ) hρN_normal hbot
+    -- Show N has finite index: the quotient SU(2)/N is finite
+    -- Map ker(ρ) → SU(2)/N is surjective (for any g, ∃ n ∈ N with ρ(n) = ρ(g),
+    -- so n⁻¹g ∈ ker(ρ) and gN = (n⁻¹g)N)
+    have hfin_quot : Finite (SpecialUnitaryGroup 2 ⧸ N) := by
+      haveI : Finite ρ.ker := hker_fin.to_subtype
+      apply Finite.of_surjective
+        (fun (k : ρ.ker) =>
+          QuotientGroup.mk' N (k : SpecialUnitaryGroup 2))
+      intro q
+      -- For any coset q, find k ∈ ker(ρ) representing it
+      obtain ⟨g, rfl⟩ := QuotientGroup.mk'_surjective N q
+      -- Since ρ(N) = SO(3), ∃ n ∈ N with ρ(n) = ρ(g)
+      have hg_in : ρ g ∈ N.map ρ := by
+        rw [hρN_top]; exact Subgroup.mem_top _
+      obtain ⟨n, hn_mem, hn_eq⟩ := Subgroup.mem_map.mp hg_in
+      -- k = n⁻¹ * g ∈ ker(ρ)
+      refine ⟨⟨n⁻¹ * g, MonoidHom.mem_ker.mpr ?_⟩, ?_⟩
+      · rw [map_mul, map_inv, hn_eq, inv_mul_cancel]
+      · -- mk' N (n⁻¹ * g) = mk' N g
+        -- mk'_eq_mk': mk' N x = mk' N y ↔ ∃ z ∈ N, x * z = y
+        rw [QuotientGroup.mk'_eq_mk']
+        -- z = g⁻¹ * n * g ∈ N by normality
+        have hmem : g⁻¹ * n * g ∈ N := by
+          have := hN.conj_mem n hn_mem g⁻¹
+          rwa [inv_inv] at this
+        exact ⟨g⁻¹ * n * g, hmem, by group⟩
+    -- N has finite index
+    haveI : N.FiniteIndex := ⟨Subgroup.index_ne_zero_of_finite⟩
+    -- SU(2) is connected and topological group
+    haveI : IsTopologicalGroup (SpecialUnitaryGroup 2) :=
+      { continuous_mul := by
+          apply Continuous.subtype_mk
+          exact continuous_subtype_val.fst'.matrix_mul
+            continuous_subtype_val.snd'
+        continuous_inv := by
+          apply Continuous.subtype_mk
+          exact continuous_subtype_val.matrix_conjTranspose }
+    haveI : ConnectedSpace (SpecialUnitaryGroup 2) :=
+      SpecialUnitaryGroup.connected 2 (by omega)
+    exact connected_group_no_proper_finite_index N hcl
+
+/-- SU(n) simplicity for n ≥ 3 via block embedding of SU(2).
+
+    **Proof sketch:** Any connected closed normal subgroup N of SU(n) with N ≠ ⊥
+    contains a non-identity element. Conjugating by elements of SU(n), N contains
+    elements in every SU(2) block (via the embedding SU(2) ↪ SU(n) in positions
+    (i,j)). Since each such SU(2) is simple (su2_simple), N ∩ SU(2)_{ij} is either
+    trivial or all of SU(2)_{ij}. If it's ever nontrivial, N contains all of
+    SU(2)_{ij}, and these generate SU(n). -/
+private lemma sun_simple (n : ℕ) (hn : 3 ≤ n) :
+    ∀ (N : Subgroup (SpecialUnitaryGroup n)), N.Normal →
+      IsClosed (N : Set (SpecialUnitaryGroup n)) →
+      ConnectedSpace N → N = ⊥ ∨ N = ⊤ := by
+  sorry
+  -- SORRY STATUS: SU(n) simplicity for n ≥ 3 via block embedding
+  -- DIFFICULTY: Hard (estimated 200-300 lines)
+  -- STRATEGY: The key ingredient is the block embedding SU(2) ↪ SU(n)
+  --   for each pair (i,j) with i < j, placing SU(2) in the (i,j) submatrix.
+  --   1. Show each block SU(2)_{ij} ↪ SU(n) is a closed subgroup
+  --   2. If N ∩ SU(2)_{ij} is nontrivial for some (i,j), then by su2_simple
+  --      (restricted to the block), N contains all of SU(2)_{ij}
+  --   3. Show the SU(2)_{ij} blocks generate SU(n) (standard fact: SU(n) is
+  --      generated by its SU(2) subgroups corresponding to simple roots)
+  --   4. If N ∩ SU(2)_{ij} = ⊥ for all (i,j), then N is in the center Z(SU(n)),
+  --      which is finite (Z(SU(n)) ≅ ℤ/nℤ), and by the same
+  --      connected+finite+T1 argument, N = ⊥
+  --   KEY MISSING INFRASTRUCTURE:
+  --     - Block embedding SU(2) ↪ SU(n) as a continuous group homomorphism
+  --     - SU(n) is generated by its SU(2) subgroups (root subgroup generation)
+  --   These are substantial pieces that need their own development.
+  -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Thm IV.8
+
+/-!
 ### Simplicity of the classical groups
 -/
 
@@ -3289,28 +3393,15 @@ instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
   connected := SpecialUnitaryGroup.connected n (by omega)
   t2 := instT2SpaceSubtype
   non_abelian := su_non_abelian n hn
-  simple := by sorry
-  -- SORRY STATUS: SU(n) has no proper non-trivial connected closed normal
-  --   subgroups for n ≥ 2
-  -- DIFFICULTY: Hard (estimated 200-400 lines)
-  -- STRATEGY (refined session 107):
-  --   The proof factors into 3 independent components:
-  --   (A) so3_no_proper_normal_subgroup — SO(3) is simple as an abstract group
-  --       (sorry, ~200 lines, pure rotation argument, no Lie theory needed)
-  --   (B) su2_simple — SU(2) simplicity via the double cover SU(2) → SO(3)
-  --       (~100 lines, mostly proved above modulo (A) and index argument)
-  --   (C) Induction from SU(2) to SU(n) — uses block diagonal embedding
-  --       (~100 lines, needs: if N ◁ SU(n) contains non-central element,
-  --       then N ∩ SU(2) is non-trivial, where SU(2) ↪ SU(n) via embedding)
-  --   KEY INFRASTRUCTURE ALREADY PROVED:
-  --     - SU2_double_covers_SO3: ∃ ρ : SU(2) →* SO(3), surjective, |ker| = 2
-  --     - connected_group_no_proper_finite_index: connected ⟹ no finite index
-  --     - Subgroup.Normal.map: image of normal under surjection is normal
-  --     - IsClopen.eq_univ: clopen + nonempty + connected = univ
-  --   BLOCKING SORRY: so3_no_proper_normal_subgroup (self-contained,
-  --     ~200 lines of matrix/rotation arguments, no Lie algebra needed)
-  -- REFERENCE: Adams, Lectures on Lie Groups, p.5 (SU(2) via double cover)
-  -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Thm IV.8
+  simple := by
+    intro N hN_normal hN_closed hN_conn
+    -- Case split: n = 2 or n ≥ 3
+    rcases eq_or_lt_of_le hn with h2 | h3
+    · -- n = 2: use su2_simple (via double cover to SO(3))
+      subst h2
+      exact su2_simple N hN_normal hN_closed hN_conn
+    · -- n ≥ 3: use sun_simple
+      exact sun_simple n h3 N hN_normal hN_closed hN_conn
   noSmallSubgroups := by
     -- gemini-suggest: To resolve the topology mismatch, define a Homeomorph between the
     -- product topology and the operator norm topology (via finite-dim norm equivalence)
@@ -3340,6 +3431,19 @@ instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
     -- ATTEMPTS: Session 106 — IFT proof compiles in standalone file with
     --   `open scoped Matrix.Norms.Operator`, blocked by topology transfer to SU(n)
 
+/-- SO(n) simplicity for n ≥ 5 via block embedding of SO(3). -/
+private lemma son_simple (n : ℕ) (hn : 5 ≤ n) :
+    ∀ (N : Subgroup (SpecialOrthogonalGroup n)), N.Normal →
+      IsClosed (N : Set (SpecialOrthogonalGroup n)) →
+      ConnectedSpace N → N = ⊥ ∨ N = ⊤ := by
+  sorry
+  -- SORRY STATUS: SO(n) simplicity for n ≥ 5 via block embedding
+  -- DIFFICULTY: Hard (estimated 300-500 lines)
+  -- STRATEGY: Same as sun_simple but using SO(3) blocks in SO(n).
+  --   The key is that SO(3) ↪ SO(n) via block embedding, SO(3) is simple
+  --   (so3_no_proper_normal_subgroup), and the SO(3) blocks generate SO(n).
+  -- REFERENCE: Hall, Lie Groups, Cor. 3.47
+
 /-- SO(n) is a topological group: matrix multiplication and transpose
     inversion are continuous in the subspace topology. -/
 instance instIsTopologicalGroupSO (n : ℕ) : IsTopologicalGroup (SpecialOrthogonalGroup n) where
@@ -3358,24 +3462,20 @@ instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
   t2 := instT2SpaceSubtype
   connected := so_connected n (by omega)
   non_abelian := so_non_abelian n hn
-  simple := by sorry
-  -- SORRY STATUS: SO(n) has no proper non-trivial connected closed normal subgroups, n ≥ 3, n ≠ 4
-  -- DIFFICULTY: Hard (estimated 500+ lines)
-  -- STRATEGY: Same two-step approach as SU(n):
-  --   Step 1. Show the Lie algebra so(n) is simple for n ≥ 3, n ≠ 4.
-  --     - so(n) = real skew-symmetric n×n matrices, with bracket [X,Y] = XY - YX
-  --     - For n = 4: so(4) ≅ so(3) ⊕ so(3) is NOT simple (hence the n ≠ 4 condition)
-  --     - For n ≥ 3, n ≠ 4: any nonzero ideal generates all of so(n) via commutators
-  --     - Key: the Cartan decomposition and root space analysis of type B_l / D_l
-  --   Step 2. Lift simplicity from so(n) to SO(n) (same as SU(n) case).
-  --   NOTE (session 076): The `simple` field now requires N to be connected,
-  --     matching the standard Lie group definition. SO(n) for odd n has trivial center,
-  --     and for even n has center {I, -I} (finite, discrete, not connected).
-  --   DEPENDENCIES: Same as instCompactSimpleLieGroupSU.simple
-  -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Thm IV.8
-  --   (https://doi.org/10.1007/978-1-4757-2453-0)
-  -- REFERENCE: Hall, Lie Groups, Cor. 3.47
-  --   (https://doi.org/10.1007/978-3-319-13467-3)
+  simple := by
+    intro N hN_normal hN_closed hN_conn
+    -- Case split: n = 3, or n ≥ 5 (n = 4 excluded by hypothesis h4)
+    rcases eq_or_lt_of_le hn with h3 | h4plus
+    · -- n = 3: use so3_no_proper_normal_subgroup (fully proved!)
+      subst h3
+      -- so3_no_proper_normal_subgroup gives: N.Normal → N ≠ ⊥ → N = ⊤
+      -- (doesn't even need ConnectedSpace N — SO(3) simplicity is absolute)
+      by_cases hbot : N = ⊥
+      · exact Or.inl hbot
+      · exact Or.inr (so3_no_proper_normal_subgroup N hN_normal hbot)
+    · -- n ≥ 5 (since n ≥ 4 and n ≠ 4): use son_simple
+      have h5 : 5 ≤ n := by omega
+      exact son_simple n h5 N hN_normal hN_closed hN_conn
   noSmallSubgroups := by
     sorry
     -- SORRY STATUS: No small subgroups for SO(n) (matrix groups)
@@ -3481,7 +3581,7 @@ assert_no_sorry so_joined_all
 -- assert_no_sorry SU3_is_compact_simple  -- skip: transitive sorry
 -- assert_no_sorry lieDim_pos  -- skip: transitive sorry
 assert_no_sorry CompactSimpleLieGroup.center_finite
--- assert_no_sorry so3_no_proper_normal_subgroup  -- skip: sorry in so3_iterate_to_pi_rotation
+assert_no_sorry so3_no_proper_normal_subgroup
 assert_no_sorry so3_pi_rotations_cover_all_traces
 assert_no_sorry so3_trace_givens12
 assert_no_sorry so3_pi_rotations_conjugate
