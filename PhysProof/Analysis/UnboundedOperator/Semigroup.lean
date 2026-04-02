@@ -2951,22 +2951,13 @@ theorem hille_yosida_reverse (A : UnboundedOperator H)
       map_add := hT_add
       strong_continuity := hT_strong_cont
     } with hS_def
-    apply Set.Subset.antisymm
-    -- === Direction (b): generator.graph ⊆ A.graph ===
-    -- Strategy: (a) gives A ⊆ G. Since (rI-A) is surjective (hres) and
-    -- (rI-G) is injective (generator dissipative), we get G ⊆ A.
-    · sorry
-      -- SORRY STATUS: Generator ⊆ A direction of graph equality
-      -- DIFFICULTY: Medium (estimated 80-100 lines)
-      -- STRATEGY: Prove generator is dissipative (contraction → Re⟨Gx,x⟩ ≤ 0),
-      --   inline dissipative norm bound to get (rI-G) injective.
-      --   Use surjectivity of (rI-A) from hres. Since A ⊆ G (direction a) and
-      --   (rI-A) surjective + (rI-G) injective, D(G) ⊆ D(A).
-      -- REFERENCE: Pazy, Theorem 1.3.1 (←), step 6
     -- === Direction (a): A.graph ⊆ generator.graph ===
     -- For x ∈ D(A), show h⁻¹(T(h)x - x) → Ax as h → 0+.
     -- This is the ε/3 argument using hTcl_EN_bound + Yosida convergence.
-    · intro p hp
+    -- Proved first because direction (b) references it.
+    have hA_sub_G :
+        (A.graph : Set (H × H)) ⊆ (S.generator.graph : Set (H × H)) := by
+      intro p hp
       obtain ⟨xA, hxA⟩ := hp
       -- xA : A.domain, (↑xA, A.toFun xA) = p
       -- Need: p ∈ S.generator.graph
@@ -3013,14 +3004,33 @@ theorem hille_yosida_reverse (A : UnboundedOperator H)
             (fun h : ℝ => h⁻¹ • (E N h v - v))
             (nhdsWithin (0 : ℝ) (Ioi 0))
             (nhds ((YA N) v)) := by
-          sorry
-          -- SORRY STATUS: Bounded operator exponential derivative at 0
-          -- DIFFICULTY: Medium-Easy (estimated 30-40 lines)
-          -- STRATEGY: Use hasDerivAt_exp_smul_const' (YA N) (0 : ℂ),
-          --   simplify exp(0) = 1, restrict scalars ℂ → ℝ via
-          --   hasFDerivAt.restrictScalars, evaluate at v via CLM.apply.
-          --   The tricky part is the ℝ↔ℂ scalar tower conversion.
-          -- REFERENCE: Standard Banach algebra calculus
+          -- Step 1: HasDerivAt for the CLM-valued function t ↦ exp(t • B).
+          -- hasDerivAt_exp_smul_const gives derivative = exp(0•B) * B = 1 * B = B
+          -- over ℝ (using NormedAlgebra.complexToReal to view H →L[ℂ] H as ℝ-algebra).
+          have hd : HasDerivAt (fun u : ℝ => exp (u • YA N))
+              (exp ((0 : ℝ) • YA N) * YA N) (0 : ℝ) :=
+            hasDerivAt_exp_smul_const (YA N) (0 : ℝ)
+          -- Simplify: exp(0 • B) = exp(0) = 1, so derivative = 1 * B = B.
+          rw [zero_smul, exp_zero, one_mul] at hd
+          -- Step 2: Extract slope convergence on the right.
+          -- tendsto_slope_zero_right: t⁻¹ • (f(0+t) - f(0)) → f'  as t → 0+
+          have hslope := hd.tendsto_slope_zero_right
+          -- hslope : Tendsto (fun t => t⁻¹ • (exp((0+t) • YA N) - exp(0 • YA N)))
+          --   (nhdsWithin 0 (Ioi 0)) (nhds (YA N))
+          -- Simplify 0+t = t and exp(0•B) = 1:
+          simp only [zero_add, zero_smul, exp_zero] at hslope
+          -- hslope : Tendsto (fun t => t⁻¹ • (exp(t • YA N) - 1))
+          --   (nhdsWithin 0 (Ioi 0)) (nhds (YA N))    in (H →L[ℂ] H)
+          -- Step 3: Apply continuous evaluation at v to push limit through.
+          -- eval_v : (H →L[ℂ] H) →L[ℂ] H is continuous, so preserves limits.
+          have eval_cont : Continuous (fun (f : H →L[ℂ] H) => f v) :=
+            (ContinuousLinearMap.apply ℂ H v).continuous
+          have hslope_v := (eval_cont.continuousAt).tendsto.comp hslope
+          -- hslope_v : Tendsto (fun t => (t⁻¹ • (exp(t • YA N) - 1)) v)
+          --   (nhdsWithin 0 (Ioi 0)) (nhds ((YA N) v))
+          -- Step 4: Show the evaluation commutes with ℝ-smul and sub:
+          -- (c • (f - g)) v = c • (f v - g v) for c : ℝ, f g : H →L[ℂ] H
+          convert hslope_v using 1
         rw [Metric.tendsto_nhdsWithin_nhds] at hderiv_met
         obtain ⟨δ, hδ_pos, hδ⟩ := hderiv_met (ε / 3) (by linarith)
         -- Now combine. For 0 < h < δ:
@@ -3112,6 +3122,197 @@ theorem hille_yosida_reverse (A : UnboundedOperator H)
       -- Build the pair
       rw [← hxA]
       exact ⟨⟨v, hmem⟩, Prod.ext rfl hval⟩
+    -- === Direction (b): generator.graph ⊆ A.graph ===
+    -- Strategy: Since A ⊆ G (direction a) and (rI-A) is surjective (hres)
+    -- and (rI-G) is injective (generator of contraction is dissipative),
+    -- we get G ⊆ A by: for x ∈ D(G), (rI-G)x = y, find z ∈ D(A) with
+    -- (rI-A)z = y. Since A ⊆ G: (rI-G)z = y. By injectivity: x = z ∈ D(A).
+    -- Reference: Pazy, Theorem 1.3.1 (←), step 6.
+    have hG_sub_A :
+        (S.generator.graph : Set (H × H)) ⊆ (A.graph : Set (H × H)) := by
+      -- Step 1: Generator of contraction semigroup is dissipative.
+      -- Re⟨Gx, x⟩ ≤ 0 for all x ∈ D(G).
+      have hG_diss : ∀ (x : S.generator.domain),
+          ((@inner ℂ H _ (S.generator.toFun x) (↑x : H)) : ℂ).re ≤ 0 := by
+        intro ⟨x, hx_mem⟩
+        -- hx_mem : ∃ y, Tendsto (diff quotient) ... (nhds y)
+        -- generator.toFun ⟨x, hx_mem⟩ = hx_mem.choose
+        -- hx_mem.choose_spec: diff quotient → hx_mem.choose
+        -- Each quotient satisfies Re⟨h⁻¹(T(h)x - x), x⟩ ≤ 0 because
+        -- Re⟨T(h)x, x⟩ ≤ ‖T(h)x‖ · ‖x‖ ≤ ‖x‖² (contraction).
+        -- Limits preserve ≤ (le of tendsto).
+        -- The diff quotient tends to Gx = hx_mem.choose:
+        -- Re⟨h⁻¹(T(h)x - x), x⟩ ≤ 0 for each h > 0
+        have hquot_le : ∀ (h : ℝ) (hh : 0 < h),
+            ((@inner ℂ H _
+              ((h⁻¹ : ℝ) • (S.T ⟨h, le_of_lt hh⟩ x - x))
+              x) : ℂ).re ≤ 0 := by
+          intro h hh
+          -- Re⟨h⁻¹ • (T(h)x - x), x⟩ = h⁻¹ * Re⟨T(h)x - x, x⟩ ≤ 0
+          -- because h⁻¹ ≥ 0 and Re⟨T(h)x - x, x⟩ ≤ 0.
+          -- Strategy: multiply out ⟨c•v, w⟩.re = c * ⟨v, w⟩.re for c : ℝ.
+          have hval := S.T ⟨h, le_of_lt hh⟩ x - x
+          -- Re⟨r • v, w⟩ for r : ℝ = r * Re⟨v, w⟩
+          -- This uses inner_smul_real_left: ⟨(r : 𝕜) • v, w⟩ = r • ⟨v, w⟩
+          -- but the smul is (h⁻¹ : ℝ) not (↑h⁻¹ : ℂ).
+          -- We use: for ℂ inner product, (h⁻¹ : ℝ) • v = (↑h⁻¹ : ℂ) • v
+          -- Direct approach using Cauchy-Schwarz on the product
+          -- Suffices: h⁻¹ * Re⟨T(h)x - x, x⟩ ≤ 0, then convert.
+          suffices hsuff : h⁻¹ * ((@inner ℂ H _
+              (S.T ⟨h, le_of_lt hh⟩ x - x) x) : ℂ).re ≤ 0 by
+            -- Re⟨r•v, w⟩ = r * Re⟨v, w⟩ for real r (via scalar tower)
+            convert hsuff using 1
+            -- Convert ℝ-smul to ℂ-smul via IsScalarTower
+            set w := S.T ⟨h, le_of_lt hh⟩ x - x
+            -- (h⁻¹ : ℝ) • w = (↑h⁻¹ : ℂ) • w = ((↑h)⁻¹ : ℂ) • w
+            have hsmul_eq : (h⁻¹ : ℝ) • w =
+                ((↑h : ℂ))⁻¹ • w := by
+              rw [← Complex.ofReal_inv]
+              exact (algebraMap_smul ℂ (h⁻¹ : ℝ) w).symm
+            rw [hsmul_eq, inner_smul_left, map_inv₀, Complex.conj_ofReal,
+                ← Complex.ofReal_inv, Complex.mul_re, Complex.ofReal_re,
+                Complex.ofReal_im, zero_mul, sub_zero]
+          apply mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr (le_of_lt hh))
+          -- Re⟨T(h)x - x, x⟩ = Re⟨T(h)x, x⟩ - Re⟨x, x⟩ = Re⟨T(h)x, x⟩ - ‖x‖²
+          rw [inner_sub_left, Complex.sub_re]
+          -- Re⟨T(h)x, x⟩ ≤ |⟨T(h)x, x⟩| ≤ ‖T(h)x‖ · ‖x‖ ≤ 1 · ‖x‖ · ‖x‖ = ‖x‖²
+          have hcs := norm_inner_le_norm (𝕜 := ℂ) (S.T ⟨h, le_of_lt hh⟩ x) x
+          have hcontr := hTcl_contr h (le_of_lt hh)
+          -- ‖T(h)x‖ ≤ ‖T(h)‖ · ‖x‖ ≤ 1 · ‖x‖
+          have hTx_norm : ‖S.T ⟨h, le_of_lt hh⟩ x‖ ≤ ‖x‖ :=
+            calc ‖S.T ⟨h, le_of_lt hh⟩ x‖
+                ≤ ‖S.T ⟨h, le_of_lt hh⟩‖ * ‖x‖ :=
+                  (S.T ⟨h, le_of_lt hh⟩).le_opNorm x
+              _ ≤ 1 * ‖x‖ := by gcongr
+              _ = ‖x‖ := one_mul _
+          -- Re⟨T(h)x, x⟩ ≤ |⟨T(h)x, x⟩| ≤ ‖T(h)x‖ · ‖x‖ ≤ ‖x‖²
+          have hre_le : ((@inner ℂ H _
+              (S.T ⟨h, le_of_lt hh⟩ x) x) : ℂ).re
+              ≤ ‖x‖ * ‖x‖ := by
+            calc ((@inner ℂ H _
+                  (S.T ⟨h, le_of_lt hh⟩ x) x) : ℂ).re
+                ≤ ‖(@inner ℂ H _
+                    (S.T ⟨h, le_of_lt hh⟩ x) x)‖ :=
+                  Complex.re_le_norm _
+              _ ≤ ‖S.T ⟨h, le_of_lt hh⟩ x‖ * ‖x‖ :=
+                  norm_inner_le_norm _ _
+              _ ≤ ‖x‖ * ‖x‖ := by gcongr
+          -- Re⟨x, x⟩ = ‖x‖²
+          have hxx : ((@inner ℂ H _ x x) : ℂ).re = ‖x‖ * ‖x‖ := by
+            rw [inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]
+            simp [Complex.ofReal_re, sq]
+          linarith
+        -- Take limit: Re⟨Gx, x⟩ = lim Re⟨h⁻¹(T(h)x - x), x⟩ ≤ 0
+        -- inner is continuous, so Re⟨ · , x⟩ is continuous.
+        -- The difference quotient tends to Gx = hx_mem.choose.
+        -- So Re⟨Gx, x⟩ = lim Re⟨quotient, x⟩ ≤ 0.
+        have inner_x_cont : Continuous (fun w : H =>
+            ((@inner ℂ H _ w x) : ℂ).re) := by
+          exact Complex.continuous_re.comp (continuous_id.inner continuous_const)
+        -- The quotient tends to Gx (which is hx_mem.choose)
+        have hGx_eq : S.generator.toFun ⟨x, hx_mem⟩ = hx_mem.choose := rfl
+        -- Apply the filter limit: if f_n → L and g is continuous, then g(f_n) → g(L).
+        -- We need: Re⟨hx_mem.choose, x⟩ ≤ 0
+        suffices h : ((@inner ℂ H _ hx_mem.choose x) : ℂ).re ≤ 0 by
+          convert h using 1
+        -- The function t ↦ Re⟨h⁻¹(T(h)x - x), x⟩ for h > 0 is ≤ 0, and tends to
+        -- Re⟨Gx, x⟩. By le_of_tendsto, Re⟨Gx, x⟩ ≤ 0.
+        apply le_of_tendsto
+          (inner_x_cont.continuousAt.tendsto.comp hx_mem.choose_spec)
+        rw [Filter.eventually_iff_exists_mem]
+        exact ⟨Ioi 0, self_mem_nhdsWithin, fun h hh => by
+          simp only [Function.comp_def, dif_pos (le_of_lt (mem_Ioi.mp hh))]
+          exact hquot_le h (mem_Ioi.mp hh)⟩
+      -- Step 2: (G - rI) is injective (from dissipativity).
+      -- Inline proof: dissipative ⇒ ‖(G-rI)x‖ ≥ r‖x‖ ⇒ (G-rI) injective.
+      have hG_inj : ∀ (r : ℝ) (hr : 0 < r),
+          Function.Injective (S.generator.shiftByScalar (↑r : ℂ)) := by
+        intro r hr x y hxy
+        -- (G - rI)(x - y) = 0
+        have hdiff : S.generator.shiftByScalar (↑r : ℂ) (x - y) = 0 := by
+          rw [map_sub]; exact sub_eq_zero.mpr hxy
+        -- Need: r * ‖↑(x-y)‖ ≤ ‖(G-rI)(x-y)‖ = 0, hence x = y.
+        -- From dissipativity: Re⟨G(x-y), ↑(x-y)⟩ ≤ 0
+        -- ⇒ Re⟨(G-rI)(x-y), ↑(x-y)⟩ ≤ -r‖↑(x-y)‖²
+        -- ⇒ |⟨(G-rI)(x-y), ↑(x-y)⟩| ≥ r‖↑(x-y)‖²
+        -- ⇒ ‖(G-rI)(x-y)‖·‖↑(x-y)‖ ≥ r‖↑(x-y)‖²
+        -- ⇒ ‖(G-rI)(x-y)‖ ≥ r‖↑(x-y)‖ (divide by ‖↑(x-y)‖)
+        -- But ‖(G-rI)(x-y)‖ = 0, so ‖↑(x-y)‖ = 0.
+        by_cases hne : (↑(x - y) : H) = 0
+        · exact Subtype.ext (sub_eq_zero.mp (by
+            rw [S.generator.domain.coe_sub] at hne; exact hne))
+        · exfalso
+          have hshift : S.generator.shiftByScalar (↑r : ℂ) (x - y)
+              = S.generator.toFun (x - y) - (↑r : ℂ) • (↑(x - y) : H) := rfl
+          have hre : ((@inner ℂ H _
+              (S.generator.shiftByScalar (↑r : ℂ) (x - y))
+              (↑(x - y) : H)) : ℂ).re
+              = ((@inner ℂ H _ (S.generator.toFun (x - y))
+                  (↑(x - y) : H)) : ℂ).re
+                - r * ‖(↑(x - y) : H)‖ ^ 2 := by
+            rw [hshift, inner_sub_left, Complex.sub_re]
+            congr 1
+            rw [inner_smul_left, Complex.conj_ofReal,
+                inner_self_eq_norm_sq_to_K (𝕜 := ℂ)]
+            change ((↑r : ℂ) * (↑(‖(↑(x - y) : H)‖) : ℂ) ^ 2).re
+                = r * ‖(↑(x - y) : H)‖ ^ 2
+            have h1 : ((↑(‖(↑(x - y) : H)‖) : ℂ) ^ 2 : ℂ) =
+                ((↑(‖(↑(x - y) : H)‖ ^ 2) : ℂ) : ℂ) := by push_cast; ring
+            rw [h1, ← Complex.ofReal_mul, Complex.ofReal_re]
+          have hle : ((@inner ℂ H _
+              (S.generator.shiftByScalar (↑r : ℂ) (x - y))
+              (↑(x - y) : H)) : ℂ).re
+              ≤ -(r * ‖(↑(x - y) : H)‖ ^ 2) := by
+            rw [hre]; linarith [hG_diss (x - y)]
+          rw [hdiff] at hle
+          simp only [inner_zero_left, Complex.zero_re] at hle
+          have hpos : 0 < r * ‖(↑(x - y) : H)‖ ^ 2 := by
+            exact mul_pos hr (sq_pos_of_pos (norm_pos_iff.mpr hne))
+          linarith
+      -- Step 3: (A - rI) is surjective (from hres)
+      -- hres gives r ∈ resolventSet, which means (A - rI) is bijective.
+      have hA_surj : ∀ (r : ℝ) (hr : 0 < r),
+          Function.Surjective (A.shiftByScalar (↑r : ℂ)) :=
+        fun r hr => (hres r hr).1.2
+      -- Step 4: For x ∈ D(G), show (x, Gx) ∈ A.graph.
+      -- Fix r = 1 > 0.
+      intro p hp
+      obtain ⟨xG, hxG⟩ := hp
+      -- xG : S.generator.domain, (↑xG, S.generator.toFun xG) = p
+      -- Let y = (G - I)xG = shiftByScalar 1 xG
+      set r : ℝ := 1 with hr_def
+      have hr_pos : (0 : ℝ) < r := by norm_num
+      set y := S.generator.shiftByScalar (↑r : ℂ) xG
+      -- By surjectivity of (A - rI), there exists zA ∈ D(A) with (A - rI)zA = y.
+      obtain ⟨zA, hzA⟩ := hA_surj r hr_pos y
+      -- Since A ⊆ G (direction a), zA ∈ D(G) and GzA = AzA.
+      -- To show zA ∈ D(G): (↑zA, A.toFun zA) ∈ A.graph ⊆ G.graph
+      have hzA_in_A_graph : ((↑zA : H), A.toFun zA) ∈
+          (A.graph : Set (H × H)) :=
+        ⟨zA, rfl⟩
+      have hzA_in_G_graph := hA_sub_G hzA_in_A_graph
+      obtain ⟨zG, hzG_eq⟩ := hzA_in_G_graph
+      -- zG : S.generator.domain with (↑zG, G.toFun zG) = (↑zA, A.toFun zA)
+      have hzG_coe : (↑zG : H) = (↑zA : H) :=
+        congr_arg Prod.fst hzG_eq
+      have hGzG_eq_AzA : S.generator.toFun zG = A.toFun zA :=
+        congr_arg Prod.snd hzG_eq
+      -- (G - rI)zG = G(zG) - r·↑zG = A(zA) - r·↑zA = (A - rI)(zA) = y
+      have hG_shift_zG : S.generator.shiftByScalar (↑r : ℂ) zG = y := by
+        show S.generator.toFun zG - (↑r : ℂ) • (↑zG : H) = y
+        rw [hGzG_eq_AzA, hzG_coe]
+        exact hzA
+      -- By injectivity: zG = xG (as elements of D(G))
+      -- hG_shift_zG : (G - rI) zG = y = (G - rI) xG
+      have hzG_eq_xG : zG = xG :=
+        hG_inj r hr_pos hG_shift_zG
+      -- Therefore ↑xG = ↑zG = ↑zA, and Gx = GzG = AzA
+      -- So (↑xG, G(xG)) = (↑zA, A(zA)) ∈ A.graph
+      rw [← hxG]
+      refine ⟨zA, Prod.ext ?_ ?_⟩
+      · exact hzG_coe.symm.trans (congr_arg Subtype.val hzG_eq_xG)
+      · rw [← hGzG_eq_AzA, congr_arg S.generator.toFun hzG_eq_xG]
+    exact Set.Subset.antisymm hG_sub_A hA_sub_G
 
 /-- **The Hille-Yosida Theorem.**
 
