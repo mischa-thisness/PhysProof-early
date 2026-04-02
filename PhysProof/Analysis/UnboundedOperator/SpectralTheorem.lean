@@ -919,19 +919,23 @@ private theorem one_plus_z_resolvent_bdd {z : ℂ} (hz : z.im ≠ 0) :
   This identity is THE key algebraic fact for proving ib_resolvent_left_inverse:
   it shows that the step approximations of rz·tfc(id,n) agree with those of
   h(t) = 1 + z·rz(t) at all integer points |k| ≤ n. -/
+private theorem resolventFun_mul_tfc_eq_at_real {z : ℂ} (hz : z.im ≠ 0) (n : ℕ)
+    (t : ℝ) (ht : ‖(t : ℂ)‖ ≤ (n : ℝ)) :
+    (resolventFun z * tfc idℂ n) t = 1 + z * resolventFun z t := by
+  simp only [Pi.mul_apply, resolventFun, tfc, idℂ, ht, ite_true]
+  have htz : (t : ℂ) - z ≠ 0 := by
+    intro heq; have hcim := congr_arg Complex.im heq
+    simp [Complex.sub_im, Complex.ofReal_im] at hcim
+    exact hz hcim
+  field_simp [htz]; ring
+
 private theorem resolventFun_mul_tfc_eq_at_int {z : ℂ} (hz : z.im ≠ 0) (n : ℕ)
     (k : ℤ) (hk : |k| ≤ (n : ℤ)) :
     (resolventFun z * tfc idℂ n) (k : ℝ) = 1 + z * resolventFun z (k : ℝ) := by
-  simp only [Pi.mul_apply, resolventFun, tfc, idℂ]
-  have hk_norm : ‖(k : ℂ)‖ ≤ (n : ℝ) := by rw [Complex.norm_intCast]; exact_mod_cast hk
-  split_ifs with h
-  · -- ‖(k : ℂ)‖ ≤ n, so tfc didn't clip
-    have hkz : (k : ℂ) - z ≠ 0 := by
-      intro heq; have := congr_arg Complex.im heq
-      simp [Complex.sub_im, Complex.ofReal_im, Complex.intCast_im] at this
-      exact hz this
-    field_simp [hkz]; ring
-  · exact absurd hk_norm h
+  apply resolventFun_mul_tfc_eq_at_real hz n
+  -- ‖(↑(↑k) : ℂ)‖ = ‖(↑k : ℝ)‖ = |↑k| = |(k : ℤ)| ≤ n
+  rw [Complex.norm_real, Real.norm_eq_abs]
+  exact_mod_cast hk
 
 /-- The integralUnbounded operator's value on a domain element equals
 the `limUnder` of bounded integrals of truncations.
@@ -960,15 +964,22 @@ private theorem ib_indep (E : ProjectionValuedMeasure H) (f : ℝ → ℂ)
   -- The integralBounded value depends only on f and E, not on the bound witness.
   -- Both paths go through pvmIntegralMap whose toFun is
   -- fun x => limUnder atTop (fun n => stepApprox E f n x),
-  -- which is independent of C. The proof via integralBounded_tendsto_stepApprox
-  -- would require Continuous f; instead we use the structural independence directly.
-  sorry
-  -- SORRY STATUS: Witness independence for integralBounded
-  -- DIFFICULTY: Medium — the underlying limUnder is the same expression
-  -- STRATEGY: Show pvmIntegralMap.toFun is independent of C by unfolding
-  --   through InnerProductSpace.continuousLinearMapOfBilin
-  -- NOTE: Previous proof used integralBounded_tendsto_stepApprox which now
-  --   requires Continuous f. This theorem should hold for all bounded f.
+  -- which is independent of C.
+  -- Strategy: ext → ext_inner_right → unfold through continuousLinearMapOfBilin →
+  --   reduce to pvmIntegralOp → reduce to pvmIntegralMap.toFun → rfl
+  ext x; apply @ext_inner_right ℂ; intro y
+  -- Both sides unfold to:
+  --   ⟨InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_i) x, y⟩
+  -- which by continuousLinearMapOfBilin_apply equals:
+  --   sesquilinearFormOfBounded E f hf_i x y
+  -- which unfolds to:
+  --   ⟨pvmIntegralOp E f hf_i x, y⟩
+  -- which unfolds to:
+  --   ⟨(pvmIntegralMap E f C_i hC_i_nn hC_i).mkContinuous ... x, y⟩
+  -- which = ⟨pvmIntegralMap E f C_i hC_i_nn hC_i x, y⟩
+  -- where pvmIntegralMap.toFun x = limUnder atTop (fun n => stepApprox E f n x)
+  -- This last expression is independent of C_i, so both sides are definitionally equal.
+  rfl
 
 /-- Extensional version: if f₁ = f₂ pointwise, their bounded integrals are
 equal regardless of the specific boundedness witnesses. -/
@@ -1162,10 +1173,43 @@ private theorem stepApprox_product_eq_h (E : ProjectionValuedMeasure H)
   intro k hk
   rw [ContinuousLinearMap.smul_apply, ContinuousLinearMap.smul_apply]
   congr 1
-  -- Need: (rz * tfc idℂ n)(j) = h(j) where j = -(N : ℤ) + k
-  -- TODO: adapt to dyadic PVM discretization (session 117)
-  -- stepApprox now uses 2*n*2^n dyadic intervals; bound |j| ≤ n no longer applies directly
-  sorry
+  -- Need: (rz * tfc idℂ n)(val) = h(val) where val = ik / 2^N, ik = -(N)*2^N + k
+  -- Since k ∈ range(2*N*2^N), we have -(N)*2^N ≤ ik ≤ N*2^N - 1, so |val| < N ≤ n.
+  -- Use resolventFun_mul_tfc_eq_at_real: need ‖(val : ℂ)‖ ≤ n.
+  -- Need: the two functions agree at the sample point val.
+  -- The sample point val = ik/2^N lies in [-N, N), so |val| < N ≤ n.
+  have hk_range : k < 2 * N * 2 ^ N := Finset.mem_range.mp hk
+  -- Beta-reduce the RHS (fun t => ...) to get a bare expression
+  simp only []
+  -- Now both sides are evaluated at the same real point val.
+  -- Use resolventFun_mul_tfc_eq_at_real which needs ‖(val : ℂ)‖ ≤ n.
+  apply resolventFun_mul_tfc_eq_at_real hz n
+  -- Goal: ‖(val : ℂ)‖ ≤ n where val = ik/2^N
+  rw [Complex.norm_real, Real.norm_eq_abs]
+  -- |val| ≤ n where val = ik/(2^N : ℕ) and ik = -N*2^N + k
+  -- Direct approach: bound |ik| ≤ N * 2^N, then |ik/(2^N)| ≤ N ≤ n
+  rw [abs_le]
+  have h2N_pos' : (0 : ℝ) < ((2 ^ N : ℕ) : ℝ) := by positivity
+  -- Lower and upper bounds on ik as integers
+  -- Key: ik = -N*2^N + k where 0 ≤ k < 2*N*2^N, so -N*2^N ≤ ik < N*2^N
+  have h2N_nonneg : (0 : ℤ) ≤ (2 : ℤ) ^ N := by positivity
+  have hNn_z : (N : ℤ) ≤ (n : ℤ) := Int.ofNat_le.mpr hNn
+  have hk_z : (k : ℤ) < 2 * (N : ℤ) * (2 : ℤ) ^ N := by exact_mod_cast hk_range
+  constructor
+  · -- -n ≤ ik/(2^N)
+    rw [le_div_iff₀ h2N_pos']
+    -- Need: -n * (2^N : ℕ) ≤ ik  (as reals)
+    -- In ℤ: -n * 2^N ≤ -N * 2^N + k (since -n ≤ -N and k ≥ 0)
+    have hint : -(n : ℤ) * (2 : ℤ) ^ N ≤ -(↑N : ℤ) * (2 : ℤ) ^ N + (↑k : ℤ) := by
+      nlinarith [hNn_z, h2N_nonneg]
+    exact_mod_cast hint
+  · -- ik/(2^N) ≤ n
+    rw [div_le_iff₀ h2N_pos']
+    -- Need: ik ≤ n * (2^N : ℕ)  (as reals)
+    -- In ℤ: -N*2^N + k < N*2^N ≤ n*2^N
+    have hint : -(↑N : ℤ) * (2 : ℤ) ^ N + (↑k : ℤ) ≤ (n : ℤ) * (2 : ℤ) ^ N := by
+      nlinarith [hNn_z, h2N_nonneg, hk_z]
+    exact_mod_cast hint
 
 /-- stepApprox at level K+1 equals stepApprox at level K plus two boundary terms:
   the contributions at j = -(K+1) and j = K.
@@ -1180,9 +1224,20 @@ private theorem stepApprox_succ (E : ProjectionValuedMeasure H)
     (E.stepApprox f K) x +
       f ((-(K + 1 : ℤ) : ℤ) : ℝ) • (E.proj (Ico ((-(K + 1 : ℤ) : ℤ) : ℝ) ((-(K + 1 : ℤ) : ℤ) + 1 : ℝ))).toClm x +
       f ((K : ℤ) : ℝ) • (E.proj (Ico ((K : ℤ) : ℝ) ((K : ℤ) + 1 : ℝ))).toClm x := by
-  -- TODO: adapt to dyadic PVM discretization (session 117)
-  -- stepApprox now uses 2*n*2^n dyadic intervals; the recurrence structure is different
   sorry
+  -- SORRY STATUS: Statement is FALSE for the dyadic stepApprox definition
+  -- DIFFICULTY: N/A — needs reformulation, not a proof attempt
+  -- ANALYSIS: The current stepApprox uses 2*K*2^K dyadic intervals of width 1/2^K.
+  --   Going from K to K+1 involves BOTH:
+  --   (a) refining every existing interval into two halves (changing sample points), AND
+  --   (b) extending the domain from [-K,K) to [-(K+1), K+1).
+  --   The stated recurrence (add two boundary terms) is only correct for the
+  --   old integer-grid stepApprox which had unit intervals and integer sample points.
+  --   For the dyadic version, the correct recurrence uses stepApprox_refine_one_step
+  --   (which handles the refinement part) plus boundary extension.
+  -- FIX: This theorem is used in ib_resolvent_left_inverse to prove stabilization
+  --   of step approximations for compactly-supported functions. The stabilization
+  --   argument should be restructured to use stepApprox_refine_one_step instead.
 
 /-- Helper: for self-adjoint T and z with Im(z) ≠ 0, the bounded integral
 E.ib(resolventFun z) acts as a left inverse of (T-z) on D(T).
