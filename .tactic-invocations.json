@@ -3565,5 +3565,25 @@
       "column": 48,
       "line": 1259
     }
+  },
+  {
+    "name": "spectralUnitaryGroup_strong_continuity",
+    "fqn": "PhysProof.spectralUnitaryGroup_strong_continuity",
+    "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+    "type": "∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]\n  {A : PhysProof.UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : PhysProof.SpectralMeasure A hsa) (x : H),\n  Continuous fun t => (PhysProof.spectralUnitaryGroup E t).toClm x",
+    "value_snippet": "fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] {A} {hsa} E x =>\n  have h_re_conv :=\n    have h_inner_tend := Continuous.continuousAt (PhysProof.spectralUnitaryGroup_inner_continuous✝ E x x);\n    have h_at_zero_inner :=\n      Eq.mpr\n        (id (congrArg (fun _a => inner ℂ x (_a.toClm x) = inner ℂ x x) (PhysProof.spectralUnitaryGroup_map_zero E)))\n        (Eq.refl (inner ℂ x (PhysProof.UnitaryOp.one.toClm x)));\n    have h_at_zero_val := inner_self_eq_norm_sq_to_K x;\n    ",
+    "tactics": [
+      "rw/simp",
+      "use/exact ⟨...⟩",
+      "ext"
+    ],
+    "source_start": {
+      "column": 0,
+      "line": 1003
+    },
+    "source_end": {
+      "column": 41,
+      "line": 1079
+    }
   }
 ]

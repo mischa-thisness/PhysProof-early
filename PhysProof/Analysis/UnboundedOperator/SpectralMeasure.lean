@@ -1525,5 +1525,6 @@ assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_mono
 assert_no_sorry ProjectionValuedMeasure.coveringFamily_disjoint
 assert_no_sorry ProjectionValuedMeasure.coveringFamily_iUnion_eq
 assert_no_sorry ProjectionValuedMeasure.coveringFamily_partial_sum
+assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox
 end PhysProof
 -- ============================================================

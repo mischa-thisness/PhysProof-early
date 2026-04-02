@@ -2992,5 +2992,6 @@ assert_no_sorry yosida_exp_contraction
 -- assert_no_sorry yosida_exp_diff_bound_on_domain  -- skip: depends on exp_diff_bound_of_contraction_commute (session 109)
 assert_no_sorry yosida_approx_converges_on_domain
 assert_no_sorry yosida_approx_identity
+assert_no_sorry exp_diff_bound_of_contraction_commute
 end PhysProof
 -- ============================================================

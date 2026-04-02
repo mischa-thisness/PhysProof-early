@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-01T14:36:38.240010",
+  "generated": "2026-04-01T18:06:32.186114",
   "stats": {
-    "total": 153,
-    "total_sorry_tokens": 223,
-    "done": 437,
+    "total": 152,
+    "total_sorry_tokens": 221,
+    "done": 440,
     "vacuous": 0,
-    "ready": 153,
+    "ready": 152,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -17,15 +17,15 @@
         "done_tokens": 29
       },
       "1": {
-        "open": 42,
-        "done": 94,
-        "open_tokens": 55,
-        "done_tokens": 94
+        "open": 40,
+        "done": 97,
+        "open_tokens": 52,
+        "done_tokens": 97
       },
       "2": {
-        "open": 14,
+        "open": 15,
         "done": 121,
-        "open_tokens": 16,
+        "open_tokens": 17,
         "done_tokens": 121
       },
       "3": {
@@ -538,16 +538,16 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1692,
-      "name": "lemma so3_pi_rotations_cover_all_traces",
+      "line": 1705,
+      "name": "lemma so3_pi_rotations_conjugate",
       "kind": "lemma",
-      "decl_name": "so3_pi_rotations_cover_all_traces",
+      "decl_name": "so3_pi_rotations_conjugate",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "The product of two \u03c0-rotations around axes at angle \u03b1 apart gives a rotation with trace 4cos\u00b2(\u03b1) - 1. Since \u03b1 can be any value, this covers trace \u2208 [-1, 3].  Specifically: if A and B are elements of S",
-      "strategy": "--   1. Extract A \u2208 N with tr(A) = -1 (a \u03c0-rotation).",
-      "reference": "",
+      "description": "All \u03c0-rotations in SO(3) are conjugate: any R \u2208 SO(3) with trace = -1 can be conjugated to any other \u03c0-rotation S via some g \u2208 SO(3) with gRg\u207b\u00b9 = S.  This follows from the axis-angle decomposition: R ",
+      "strategy": "Find unit eigenvectors u, v for R, S (eigenvalue 1).",
+      "reference": "Artin, Algebra, Ch. 5; Hall, Lie Groups, Prop. 1.19",
       "estimated_lines": 0,
       "blocked_by": [
         "matrix_lie"
@@ -577,7 +577,46 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1722,
+      "line": 1764,
+      "name": "lemma so3_pi_rotations_cover_all_traces",
+      "kind": "lemma",
+      "decl_name": "so3_pi_rotations_cover_all_traces",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "--   1. Extract A \u2208 N with tr(A) = -1 (a \u03c0-rotation).",
+      "reference": "Artin, Algebra, Ch. 5",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "matrix_lie"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gut_georgi_glashow",
+        "gut_pati_salam",
+        "gut_spin10",
+        "principal_bundle",
+        "sm_gauge_group",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 1817,
       "name": "lemma so3_trace_doubling",
       "kind": "lemma",
       "decl_name": "so3_trace_doubling",
@@ -616,7 +655,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1755,
+      "line": 1850,
       "name": "lemma so3_iterate_to_pi_rotation",
       "kind": "lemma",
       "decl_name": "so3_iterate_to_pi_rotation",
@@ -655,7 +694,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1863,
+      "line": 1958,
       "name": "lemma so3_no_proper_normal_subgroup",
       "kind": "lemma",
       "decl_name": "so3_no_proper_normal_subgroup",
@@ -690,7 +729,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1896,
+      "line": 1991,
       "name": "instance instCompactSimpleLieGroupSU",
       "kind": "instance",
       "decl_name": "instCompactSimpleLieGroupSU",
@@ -725,7 +764,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1965,
+      "line": 2060,
       "name": "instance SOSimple",
       "kind": "instance",
       "decl_name": "SOSimple",
@@ -760,7 +799,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2072,
+      "line": 2167,
       "name": "theorem SU2_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU2_is_compact_simple",
@@ -795,7 +834,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2075,
+      "line": 2170,
       "name": "theorem SU3_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU3_is_compact_simple",
@@ -3734,7 +3773,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 240,
+      "line": 250,
       "name": "def generator",
       "kind": "def",
       "decl_name": "generator",
@@ -3767,7 +3806,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 549,
+      "line": 559,
       "name": "theorem semigroup_integral_identity",
       "kind": "theorem",
       "decl_name": "semigroup_integral_identity",
@@ -3810,7 +3849,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 690,
+      "line": 700,
       "name": "theorem generator_isClosed",
       "kind": "theorem",
       "decl_name": "generator_isClosed",
@@ -3853,7 +3892,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1056,
+      "line": 1066,
       "name": "theorem hille_yosida_forward",
       "kind": "theorem",
       "decl_name": "hille_yosida_forward",
@@ -3912,7 +3951,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1658,
+      "line": 1668,
       "name": "theorem yosidaApprox_on_domain",
       "kind": "theorem",
       "decl_name": "yosidaApprox_on_domain",
@@ -3945,7 +3984,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1707,
+      "line": 1717,
       "name": "theorem yosida_approx_identity",
       "kind": "theorem",
       "decl_name": "yosida_approx_identity",
@@ -3978,7 +4017,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1818,
+      "line": 1828,
       "name": "theorem yosida_approx_converges_on_domain",
       "kind": "theorem",
       "decl_name": "yosida_approx_converges_on_domain",
@@ -4011,7 +4050,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 1907,
+      "line": 1917,
       "name": "theorem yosida_exp_contraction",
       "kind": "theorem",
       "decl_name": "yosida_exp_contraction",
@@ -4044,13 +4083,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2001,
+      "line": 2011,
       "name": "theorem exp_diff_bound_of_contraction_commute",
       "kind": "theorem",
       "decl_name": "exp_diff_bound_of_contraction_commute",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "For contraction-type bounded operators B, C (with \u2016exp(sB)\u2016 \u2264 1 and \u2016exp(sC)\u2016 \u2264 1), \u2016exp(tB)x - exp(tC)x\u2016 \u2264 t \u00b7 \u2016(B-C)x\u2016 when B and C commute.  Uses the fundamental theorem of calculus: define g(s) = ",
       "strategy": "FTC for g(s) = exp((t-s)B)(exp(sC)x) on [0,t].",
       "reference": "",
@@ -4062,7 +4101,7 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-01T18:04:19.516015",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4077,7 +4116,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2127,
+      "line": 2255,
       "name": "theorem yosida_exp_diff_bound_on_domain",
       "kind": "theorem",
       "decl_name": "yosida_exp_diff_bound_on_domain",
@@ -4110,7 +4149,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2203,
+      "line": 2331,
       "name": "theorem yosida_exp_cauchy",
       "kind": "theorem",
       "decl_name": "yosida_exp_cauchy",
@@ -4143,7 +4182,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2335,
+      "line": 2463,
       "name": "theorem hille_yosida_reverse",
       "kind": "theorem",
       "decl_name": "hille_yosida_reverse",
@@ -4176,7 +4215,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2394,
+      "line": 2522,
       "name": "theorem hille_yosida",
       "kind": "theorem",
       "decl_name": "hille_yosida",
@@ -4209,13 +4248,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 2675,
+      "line": 2803,
       "name": "theorem lumer_phillips",
       "kind": "theorem",
       "decl_name": "lumer_phillips",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 2,
+      "sorry_count": 0,
       "description": "**Lumer-Phillips Theorem.**  An operator A generates a C\u2080-contraction semigroup if and only if: 1. A is closed and densely defined 2. A is dissipative: Re\u27e8Ax, x\u27e9 \u2264 0 for all x \u2208 D(A) 3. Ran(A - rI) = ",
       "strategy": " Derive from Hille-Yosida using the equivalence of dissipativity",
       "reference": "[Pazy, Theorem 1.4.3](https://scholar.google.com/scholar?q=Pazy%2C%20Theorem%201.4.3)",
@@ -4227,7 +4266,7 @@
         "digital_physics"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-20T00:00:00",
+      "last_attempt": "2026-04-01T18:04:19.516041",
       "last_attempt_notes": "[session 79] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4238,7 +4277,9 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  (A : PhysProof.UnboundedOperator H),\n  (\u2203 S, S.IsContraction \u2227 \u2191S.generator.graph = \u2191A.graph) \u2194\n    A.IsClosed \u2227\n      (\u2200 (x : \u21a5A.domain), (inner \u2102 (A.toFun x) \u2191x).re \u2264 0) \u2227 \u2203 r, 0 < r \u2227 Function.Surjective \u21d1(A.shiftByScalar \u2191r)",
+      "pantograph_fqn": "PhysProof.lumer_phillips"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
@@ -4394,7 +4435,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 584,
+      "line": 640,
       "name": "theorem norm_sq_stepApprox_diff_le",
       "kind": "theorem",
       "decl_name": "norm_sq_stepApprox_diff_le",
@@ -4432,45 +4473,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 602,
-      "name": "theorem cauchySeq_stepApprox",
-      "kind": "theorem",
-      "decl_name": "cauchySeq_stepApprox",
-      "status": "open",
-      "difficulty": "hard",
-      "sorry_count": 1,
-      "description": "",
-      "strategy": "For m > n, stepApprox m x - stepApprox n x involves projections",
-      "reference": "Reed & Simon Vol. I, Sec. VII.2",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "spectrum"
-      ],
-      "blocks": [
-        "bf_bridge",
-        "corr_decay",
-        "digital_physics",
-        "neural_verification",
-        "pvm_bridge",
-        "spectral_thm"
-      ],
-      "attempts": 1,
-      "last_attempt": "2026-03-19T00:00:00",
-      "last_attempt_notes": "[session 74] [success] CRITICAL PATH",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 616,
+      "line": 661,
       "name": "def pvmIntegralMap",
       "kind": "def",
       "decl_name": "pvmIntegralMap",
@@ -4508,7 +4511,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 663,
+      "line": 708,
       "name": "theorem norm_pvmIntegralMap_le",
       "kind": "theorem",
       "decl_name": "norm_pvmIntegralMap_le",
@@ -4546,7 +4549,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 668,
+      "line": 713,
       "name": "def pvmIntegralOp",
       "kind": "def",
       "decl_name": "pvmIntegralOp",
@@ -4584,7 +4587,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 677,
+      "line": 722,
       "name": "def sesquilinearFormOfBounded",
       "kind": "def",
       "decl_name": "sesquilinearFormOfBounded",
@@ -4632,7 +4635,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 682,
+      "line": 727,
       "name": "def integralBounded",
       "kind": "def",
       "decl_name": "integralBounded",
@@ -4670,7 +4673,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 807,
+      "line": 836,
       "name": "theorem coveringFamily_disjoint",
       "kind": "theorem",
       "decl_name": "coveringFamily_disjoint",
@@ -4710,7 +4713,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 848,
+      "line": 877,
       "name": "theorem coveringFamily_iUnion_eq",
       "kind": "theorem",
       "decl_name": "coveringFamily_iUnion_eq",
@@ -4750,7 +4753,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 972,
+      "line": 1001,
       "name": "theorem coveringFamily_partial_sum",
       "kind": "theorem",
       "decl_name": "coveringFamily_partial_sum",
@@ -4790,7 +4793,124 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1034,
+      "line": 1066,
+      "name": "theorem cauchySeq_stepApprox_fixed",
+      "kind": "theorem",
+      "decl_name": "cauchySeq_stepApprox_fixed",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "For fixed N and y = E([-N,N))x, the step approximations converge as k \u2192 \u221e. This is because on the fixed compact [-N,N], f is uniformly continuous (Heine-Cantor), so the Riemann-sum-like step approxima",
+      "strategy": "For k\u2081 \u2264 k\u2082, on [-N,N] the level-k\u2082 partition refines level-k\u2081.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectrum"
+      ],
+      "blocks": [
+        "bf_bridge",
+        "corr_decay",
+        "digital_physics",
+        "neural_verification",
+        "pvm_bridge",
+        "spectral_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1083,
+      "name": "theorem cauchySeq_stepApprox",
+      "kind": "theorem",
+      "decl_name": "cauchySeq_stepApprox",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "For m > n, stepApprox m x - stepApprox n x involves projections",
+      "reference": "Reed & Simon Vol. I, Sec. VII.2",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectrum"
+      ],
+      "blocks": [
+        "bf_bridge",
+        "corr_decay",
+        "digital_physics",
+        "neural_verification",
+        "pvm_bridge",
+        "spectral_thm"
+      ],
+      "attempts": 1,
+      "last_attempt": "2026-04-01T18:04:19.516069",
+      "last_attempt_notes": "[session 74] [success] CRITICAL PATH",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true,
+      "goal_state": "\u2200 {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace \u2102 H] [inst_2 : CompleteSpace H]\n  (E : PhysProof.ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d),\n  0 \u2264 C \u2192 (\u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) \u2192 Continuous f \u2192 \u2200 (x : H), CauchySeq fun n => (E.stepApprox f n) x",
+      "pantograph_fqn": "PhysProof.ProjectionValuedMeasure.cauchySeq_stepApprox",
+      "key_symbols": [
+        {
+          "name": "CauchySeq",
+          "module": "Mathlib.Topology.UniformSpace.Cauchy",
+          "type_preview": "{\u03b1 : Type u} \u2192 {\u03b2 : Type v} \u2192 [uniformSpace : UniformSpace \u03b1] \u2192 [Preorder \u03b2] \u2192 (\u03b2 \u2192 \u03b1) \u2192 Prop"
+        },
+        {
+          "name": "CompleteSpace",
+          "module": "Mathlib.Topology.UniformSpace.Cauchy",
+          "type_preview": "(\u03b1 : Type u) \u2192 [UniformSpace \u03b1] \u2192 Prop"
+        },
+        {
+          "name": "Continuous",
+          "module": "Mathlib.Topology.Defs.Basic",
+          "type_preview": "{X : Type u} \u2192 {Y : Type v} \u2192 [TopologicalSpace X] \u2192 [TopologicalSpace Y] \u2192 (X \u2192 Y) \u2192 Prop"
+        },
+        {
+          "name": "InnerProductSpace",
+          "module": "Mathlib.Analysis.InnerProductSpace.Defs",
+          "type_preview": "(\ud835\udd5c : Type u_4) \u2192 (E : Type u_5) \u2192 [RCLike \ud835\udd5c] \u2192 [SeminormedAddCommGroup E] \u2192 Type (max u_4 u_5)"
+        },
+        {
+          "name": "NormedAddCommGroup",
+          "module": "Mathlib.Analysis.Normed.Group.Defs",
+          "type_preview": "Type u_8 \u2192 Type u_8"
+        },
+        {
+          "name": "PhysProof.ProjectionValuedMeasure",
+          "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+          "type_preview": "(H : Type u_2) \u2192 [inst : NormedAddCommGroup H] \u2192 [InnerProductSpace \u2102 H] \u2192 [CompleteSpace H] \u2192 Type "
+        }
+      ],
+      "suggested_imports": [
+        "import Mathlib.Analysis.InnerProductSpace.Defs",
+        "import Mathlib.Analysis.Normed.Group.Defs",
+        "import Mathlib.Topology.Defs.Basic",
+        "import Mathlib.Topology.UniformSpace.Cauchy",
+        "import PhysProof.Analysis.UnboundedOperator.SpectralMeasure"
+      ]
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 1194,
       "name": "theorem integralBounded_one",
       "kind": "theorem",
       "decl_name": "integralBounded_one",
@@ -4828,7 +4948,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1179,
+      "line": 1339,
       "name": "theorem integralBounded_comp",
       "kind": "theorem",
       "decl_name": "integralBounded_comp",
@@ -4866,7 +4986,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1231,
+      "line": 1391,
       "name": "theorem integralBounded_adjoint",
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
@@ -4904,7 +5024,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1269,
+      "line": 1429,
       "name": "def integralDomain",
       "kind": "def",
       "decl_name": "integralDomain",
@@ -4942,7 +5062,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1304,
+      "line": 1464,
       "name": "theorem integralDomain_dense",
       "kind": "theorem",
       "decl_name": "integralDomain_dense",
@@ -4980,7 +5100,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1307,
+      "line": 1467,
       "name": "theorem cauchySeq_truncIntegrals",
       "kind": "theorem",
       "decl_name": "cauchySeq_truncIntegrals",
@@ -5018,7 +5138,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1313,
+      "line": 1473,
       "name": "def integralLinearMap",
       "kind": "def",
       "decl_name": "integralLinearMap",
@@ -5056,7 +5176,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1320,
+      "line": 1480,
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
@@ -15371,7 +15491,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
-      "line": 135,
+      "line": 136,
       "name": "def smKernelGenerator",
       "kind": "def",
       "decl_name": "smKernelGenerator",
@@ -22947,7 +23067,7 @@
       ],
       "axiom_count": 10,
       "status": "blocked",
-      "sorry_count": 9
+      "sorry_count": 10
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
@@ -23933,7 +24053,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 6
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",

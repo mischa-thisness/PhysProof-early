@@ -1180,7 +1180,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: Mathlib lemmas discovered, error patterns, axiom health, open questions, cross-session threads, decisions not taken, the strange thing, It from Bit. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-01T14:36:38-06:00 -->
+<!-- Last updated: 2026-04-01T18:06:32-06:00 -->
 
 ## Current Project State
 
@@ -1188,14 +1188,16 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 153
-- Done: 437 (genuine proofs)
+- Open: 152
+- Done: 440 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 153
+- Ready: 152
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `exp_diff_bound_of_contraction_commute` — session 122
+- `lumer_phillips` — session 122
 - `smKernel_order` — session 121
 - `SMKernel.Normal` — session 121
 - `hF_cont` — session 121
@@ -1206,12 +1208,12 @@ Build completed successfully.
 - `coveringFamily_iUnion_eq` — session 119
 - `coveringFamily_partial_sum` — session 119
 - `sum_norm_sq_proj_mono` — session 118
-- `integralDomain.zero_mem'` — session 118
-- `integralDomain.add_mem'` — session 118
 
 ### Sessions Completed
-       121 sessions
+       122 sessions
 
 ### Next Priority
-1. **norm_sq_stepApprox_diff_le → cauchySeq_stepApprox**: THE critical path blocker. Everything downstream (integralBounded_comp/adjoint, pvmIntegralMap linearity, spectralGenerator_extends) is gated on this chain. Strategy: split into inner (uniform continuity on compacts) and outer (annular norm decay) contributions.
-2. **Add Continuous f to pvmIntegralMap**: The private def lacks this hypothesis but needs it for convergence. Adding it propagates cleanly (pvmIntegralOp and integralBounded don'
+1. **`cauchySeq_stepApprox_fixed`** — THE immediate blocker. Heine-Cantor on fixed compact [-N,N]. Once done, `pvmIntegralMap` falls and the entire bounded integral chain opens up.
+2. **`hille_yosida_reverse`** — now unblocked by `exp_diff_bound`. Assembly from Yosida approximation.
+3. **SO(3) axis-angle decomposition** — eigenvalue-1 eigenvector construction for same-trace conjugacy.
+4. **TuringComplete** — `processAllDispatchBlocks_dec` termination proof (deferred).

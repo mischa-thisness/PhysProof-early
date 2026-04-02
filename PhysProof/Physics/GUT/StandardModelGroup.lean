@@ -211,13 +211,12 @@ private theorem smKernelGenerator_comm (g : StandardModelGroup) :
       exact (Algebra.commutes _ _).symm
     · exact mul_comm _ _
 
-/-- Circle.exp(-π/3) raised to the 6th power is 1: exp(-2π) = 1. -/
-private theorem circle_exp_neg_pi_third_pow_six : Circle.exp (-(Real.pi / 3)) ^ 6 = 1 := by
-  rw [show Circle.exp (-(Real.pi / 3)) ^ 6 =
-      Circle.exp ((6 : ℕ) * (-(Real.pi / 3))) from by rw [← Circle.exp_natCast_mul]]
-  push_cast; rw [show (6 : ℝ) * -(Real.pi / 3) = -(2 * Real.pi) from by ring, Circle.exp_neg]
-  have : Circle.exp (2 * Real.pi) = 1 := by apply Subtype.ext; simp
-  rw [this, inv_one]
+/-- Circle.exp(π/3) raised to the 6th power is 1: exp(2π) = 1. -/
+private theorem circle_exp_pi_third_pow_six : Circle.exp (Real.pi / 3) ^ 6 = 1 := by
+  rw [show Circle.exp (Real.pi / 3) ^ 6 =
+      Circle.exp ((6 : ℕ) * (Real.pi / 3)) from by rw [← Circle.exp_natCast_mul]]
+  push_cast; rw [show (6 : ℝ) * (Real.pi / 3) = 2 * Real.pi from by ring]
+  apply Subtype.ext; simp
 
 /-- The kernel generator has order exactly 6: gen^6 = 1 in StandardModelGroup.
 
@@ -243,15 +242,15 @@ private theorem smKernelGenerator_pow_six : smKernelGenerator ^ 6 = 1 := by
       rw [show (smKernelGenerator.2.1 : Matrix (Fin 2) (Fin 2) ℂ) =
           -(1 : Matrix (Fin 2) (Fin 2) ℂ) from by simp [smKernelGenerator]]
       norm_num
-    · exact circle_exp_neg_pi_third_pow_six
+    · exact circle_exp_pi_third_pow_six
 
 /-- gen^3 ≠ 1: the Circle component is exp(-π) ≠ 1. -/
 private theorem smKernelGenerator_pow_three_ne : smKernelGenerator ^ 3 ≠ 1 := by
   intro h
   have h2 : smKernelGenerator.2.2 ^ 3 = 1 := congr_arg (fun x => x.2.2) h
-  change Circle.exp (-(Real.pi / 3)) ^ 3 = 1 at h2
+  change Circle.exp (Real.pi / 3) ^ 3 = 1 at h2
   rw [← Circle.exp_natCast_mul] at h2; push_cast at h2
-  rw [show (3 : ℝ) * -(Real.pi / 3) = -Real.pi from by ring, Circle.exp_neg, inv_eq_one] at h2
+  rw [show (3 : ℝ) * (Real.pi / 3) = Real.pi from by ring] at h2
   exact Circle.exp_pi_ne_one h2
 
 /-- gen^2 ≠ 1: the SU(3) component is exp(4πi/3)·I₃ ≠ I₃ since 2/3 is not an integer. -/

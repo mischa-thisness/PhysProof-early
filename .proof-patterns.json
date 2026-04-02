@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-01T08:40:29.769640",
+  "generated": "2026-04-01T15:27:44.547586",
   "pattern_count": 15,
   "patterns": [
     {
@@ -287,6 +287,36 @@
       "description": "Use [use/exact ⟨...⟩] for goals of type [forall]"
     },
     {
+      "name": "forall_ext+rw/simp+use/exact ⟨...⟩",
+      "tactics": [
+        "ext",
+        "rw/simp",
+        "use/exact ⟨...⟩"
+      ],
+      "frequency": 3,
+      "type_heads": {
+        "forall": 3
+      },
+      "key_constants": [
+        "NormedAddCommGroup",
+        "InnerProductSpace",
+        "CompleteSpace",
+        "IsCompactOperator",
+        "PhysProof.massShellRestriction"
+      ],
+      "examples": [
+        "positiveSelfAdjoint_sqrtExists",
+        "massShellRestriction_nonzero",
+        "spectralUnitaryGroup_strong_continuity"
+      ],
+      "modules": [
+        "PhysProof.Analysis.HilbertSchmidt",
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+        "PhysProof.Physics.QFT.FreeField.ScalarField"
+      ],
+      "description": "Use [ext, rw/simp, use/exact ⟨...⟩] for goals of type [forall]"
+    },
+    {
       "name": "forall_ext+rw/simp",
       "tactics": [
         "ext",
@@ -314,34 +344,6 @@
         "PhysProof.Physics.GUT.SymmetryBreaking"
       ],
       "description": "Use [ext, rw/simp] for goals of type [forall]"
-    },
-    {
-      "name": "forall_ext+rw/simp+use/exact ⟨...⟩",
-      "tactics": [
-        "ext",
-        "rw/simp",
-        "use/exact ⟨...⟩"
-      ],
-      "frequency": 2,
-      "type_heads": {
-        "forall": 2
-      },
-      "key_constants": [
-        "NormedAddCommGroup",
-        "InnerProductSpace",
-        "CompleteSpace",
-        "IsCompactOperator",
-        "PhysProof.massShellRestriction"
-      ],
-      "examples": [
-        "positiveSelfAdjoint_sqrtExists",
-        "massShellRestriction_nonzero"
-      ],
-      "modules": [
-        "PhysProof.Analysis.HilbertSchmidt",
-        "PhysProof.Physics.QFT.FreeField.ScalarField"
-      ],
-      "description": "Use [ext, rw/simp, use/exact ⟨...⟩] for goals of type [forall]"
     },
     {
       "name": "forall_omega+rw/simp",

@@ -1,6 +1,6 @@
 {
-  "generated": "2026-04-01T08:40:29.766048",
-  "invocation_count": 202,
+  "generated": "2026-04-01T15:27:44.544271",
+  "invocation_count": 203,
   "pattern_count": 174,
   "entries": [
     {
@@ -136,6 +136,80 @@
       "files": [
         "PhysProof.Geometry.FiberBundle.Connection",
         "PhysProof.Geometry.FiberBundle.GaugeTransformation"
+      ]
+    },
+    {
+      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] {A : PhysProof.UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : PhysProof.SpectralMeasure A hsa) (",
+      "head": "forall",
+      "tactics": [
+        {
+          "name": "rw/simp",
+          "count": 4
+        },
+        {
+          "name": "use/exact ⟨...⟩",
+          "count": 2
+        },
+        {
+          "name": "rfl",
+          "count": 1
+        },
+        {
+          "name": "ext",
+          "count": 1
+        }
+      ],
+      "key_constants": [
+        {
+          "name": "NormedAddCommGroup",
+          "count": 4
+        },
+        {
+          "name": "InnerProductSpace",
+          "count": 4
+        },
+        {
+          "name": "CompleteSpace",
+          "count": 4
+        },
+        {
+          "name": "PhysProof.UnboundedOperator",
+          "count": 4
+        },
+        {
+          "name": "IsSelfAdjoint",
+          "count": 4
+        },
+        {
+          "name": "PhysProof.SpectralMeasure",
+          "count": 4
+        },
+        {
+          "name": "PhysProof.spectralUnitaryGroup",
+          "count": 4
+        },
+        {
+          "name": "PhysProof.spectralUnitaryOp",
+          "count": 3
+        },
+        {
+          "name": "Function.Surjective",
+          "count": 1
+        },
+        {
+          "name": "Continuous",
+          "count": 1
+        }
+      ],
+      "example_count": 4,
+      "examples": [
+        "spectralUnitaryOp_inner_preserving",
+        "spectralUnitaryOp_surjective",
+        "spectralUnitaryGroup_map_add",
+        "spectralUnitaryGroup_strong_continuity"
+      ],
+      "files": [
+        "PhysProof.Analysis.UnboundedOperator.StonesTheorem"
       ]
     },
     {
@@ -279,71 +353,6 @@
       ],
       "files": [
         "PhysProof.Analysis.UnboundedOperator.Semigroup"
-      ]
-    },
-    {
-      "pattern": "∀ {H : Type u} [inst : NormedAddCommGroup H] [inst : InnerProductSpace ℂ H] [inst : CompleteSpace H] {A : PhysProof.UnboundedOperator H} {hsa : A.IsSelfAdjoint} (E : PhysProof.SpectralMeasure A hsa) (",
-      "head": "forall",
-      "tactics": [
-        {
-          "name": "rw/simp",
-          "count": 3
-        },
-        {
-          "name": "rfl",
-          "count": 1
-        },
-        {
-          "name": "use/exact ⟨...⟩",
-          "count": 1
-        }
-      ],
-      "key_constants": [
-        {
-          "name": "NormedAddCommGroup",
-          "count": 3
-        },
-        {
-          "name": "InnerProductSpace",
-          "count": 3
-        },
-        {
-          "name": "CompleteSpace",
-          "count": 3
-        },
-        {
-          "name": "PhysProof.UnboundedOperator",
-          "count": 3
-        },
-        {
-          "name": "IsSelfAdjoint",
-          "count": 3
-        },
-        {
-          "name": "PhysProof.SpectralMeasure",
-          "count": 3
-        },
-        {
-          "name": "PhysProof.spectralUnitaryOp",
-          "count": 3
-        },
-        {
-          "name": "PhysProof.spectralUnitaryGroup",
-          "count": 3
-        },
-        {
-          "name": "Function.Surjective",
-          "count": 1
-        }
-      ],
-      "example_count": 3,
-      "examples": [
-        "spectralUnitaryOp_inner_preserving",
-        "spectralUnitaryOp_surjective",
-        "spectralUnitaryGroup_map_add"
-      ],
-      "files": [
-        "PhysProof.Analysis.UnboundedOperator.StonesTheorem"
       ]
     },
     {
