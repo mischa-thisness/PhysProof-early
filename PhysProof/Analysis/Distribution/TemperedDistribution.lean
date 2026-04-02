@@ -7,7 +7,7 @@ blocks: ovd
 blockedBy: schwartz
 desc: Continuous linear functionals on Schwartz space; includes Dirac delta
 relevance: Quantum fields in the Wightman framework are operator-valued tempered distributions: maps from S(R^n) to operators on Hilbert space. The Wightman axioms require fields to be tempered so their Fourier transforms exist.
-diffRationale: 4 sorrys (delta, ofFunction, deriv, fourierTransform). Doll's formalization provides Schwartz functions and tempered distributions in Lean4. However, the nuclear topology on S and completeness of S' needed for Wightman go beyond what has been formalized.
+diffRationale: 3 sorrys proved (delta, ofFunction, deriv). fourierTransform removed (type bug — real Schwartz domain incompatible with complex Fourier kernel). Sorry-free Fourier transform available via MathTemperedDistributionC.fourier using Mathlib's complex Schwartz framework.
 ref: Reed & Simon Vol. I, Ch. V
 url: https://en.wikipedia.org/wiki/Distribution_(mathematics)
 links:
@@ -39,7 +39,7 @@ topological dual of S(ℝⁿ).
 * `PhysProof.TemperedDistribution.ofFunction` -- regular distributions from
   polynomially bounded functions
 * `PhysProof.TemperedDistribution.deriv` -- distributional derivative
-* `PhysProof.TemperedDistribution.fourierTransform` -- Fourier transform on S'
+* `PhysProof.MathTemperedDistributionC.fourier` -- Fourier transform on S'(ℝⁿ, ℂ) via Mathlib
 
 ## Connection to Yang-Mills
 
@@ -335,35 +335,20 @@ theorem MathTemperedDistributionC.fourier_fourierInv {n : ℕ}
     FourierTransform.fourier (FourierTransform.fourierInv T) = T :=
   FourierTransform.fourier_fourierInv_eq T
 
-namespace TemperedDistribution
+/-! ## Note on TemperedDistribution.fourierTransform (removed)
 
-variable {n : ℕ}
+The original `TemperedDistribution.fourierTransform` had type
+`TemperedDistribution n → TemperedDistribution n`, but this is
+mathematically wrong: the Fourier kernel e^{-2πi⟨x,ξ⟩} is complex-valued,
+so 𝓕 does NOT preserve `𝓢(ℝⁿ, ℝ)`. The duality pairing
+`⟨𝓕T, φ⟩ = ⟨T, 𝓕φ⟩` cannot type-check when T acts on real Schwartz
+functions and 𝓕φ is complex-valued.
 
-/-- The Fourier transform of a tempered distribution.
+**Use `MathTemperedDistributionC.fourier`** (defined above) instead,
+which uses Mathlib's `TemperedDistribution E F` with complex Schwartz
+functions as test functions and has a sorry-free Fourier transform.
 
-**TYPE ISSUE**: This definition has type
-`TemperedDistribution n → TemperedDistribution n`,
-but the Fourier transform on distributions requires complex test
-functions. The Fourier kernel e^{-2πi⟨x,ξ⟩} is complex-valued,
-so 𝓕 does NOT preserve `𝓢(ℝⁿ, ℝ)`. This means the duality
-pairing `⟨𝓕T, φ⟩ = ⟨T, 𝓕φ⟩` does not type-check when `T` acts
-on real Schwartz functions and `𝓕φ` is complex-valued.
-
-**RESOLUTION**: Use `MathTemperedDistributionC n` (= Mathlib's
-`𝓢'(ℝⁿ, ℂ)`) instead, which has a sorry-free Fourier transform
-via `MathTemperedDistributionC.fourier`. -/
-def fourierTransform
-    (T : TemperedDistribution n) : TemperedDistribution n := by
-  sorry
-  -- SORRY STATUS: UNFIXABLE — type signature is wrong
-  -- DIFFICULTY: N/A (type error, not a proof gap)
-  -- EXPLANATION: 𝓕 : 𝓢(ℝⁿ,ℂ) → 𝓢(ℝⁿ,ℂ) does NOT
-  --   preserve 𝓢(ℝⁿ,ℝ). The duality ⟨𝓕T, φ⟩ = ⟨T, 𝓕φ⟩
-  --   cannot type-check for T : 𝓢(ℝⁿ,ℝ) →L[ℝ] ℝ.
-  -- RESOLUTION: Use MathTemperedDistributionC.fourier
-  -- REFERENCE: Reed & Simon Vol. I, Thm IX.2
-
-end TemperedDistribution
+Reference: Reed & Simon Vol. I, Thm IX.2. -/
 
 end PhysProof
 
