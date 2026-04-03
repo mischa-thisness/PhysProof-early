@@ -17,7 +17,7 @@ But: "- `hermiteFunction_orthonormal` — Hermite functions form an orthonormal 
 ## What we advanced but didn't complete
 Partial progress with SPECIFIC blockers. Not "stuck on X" but "X needs Y which needs Z because..."
 
-## Session audit (17 dimensions)
+## Session audit (18 dimensions)
 Report results from ALL integrity checks. Copy the summary lines from the session
 briefing's "Integrity check" section, plus note any manual audit observations.
 Format:
@@ -41,6 +41,7 @@ Format:
 | 15 | Structure fields | N True placeholders (K critical), M tainted done |
 | 16 | Tautology | N findings (K high, M medium), J false-done |
 | 17 | Instance sorrys | N instances, M sorry'd fields (K critical) |
+| 18 | Vacuous axioms | N structures, M bare Prop fields (K critical) |
 
 Manual observations: translation fidelity, simp health, typeclass diamonds.
 

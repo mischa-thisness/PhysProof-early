@@ -2,7 +2,7 @@
 #
 # Usage: make help
 
-.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys
+.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives diagrams latex vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index build-dashboard validate-statements mathlib-gaps
 
@@ -37,7 +37,7 @@ help:
 	@echo "  make lint              Run env_linters + compile custom linter"
 	@echo "    Individual: audit contagion deps sig-drift sorry-docs csimp"
 	@echo "                imports axioms envcheck proof-metrics noncomputable"
-	@echo "                struct-fields tautologies instance-sorrys"
+	@echo "                struct-fields tautologies instance-sorrys vacuous-axioms"
 	@echo "  make validate-statements  Validate theorem statements for plausibility"
 	@echo "  make mathlib-gaps         Track Mathlib features blocking PhysProof"
 	@echo ""
@@ -175,9 +175,9 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-integrity: audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys
+integrity: audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms
 	@echo ""
-	@echo "Full integrity suite complete (16 standalone checks)."
+	@echo "Full integrity suite complete (17 standalone checks)."
 
 vacuous:
 ifdef UPDATE
@@ -234,6 +234,9 @@ tautologies:
 
 instance-sorrys:
 	@python3 scripts/instance-sorry-audit.py || true
+
+vacuous-axioms:
+	@python3 scripts/vacuous-axiom-audit.py || true
 
 validate-statements:
 	@python3 scripts/validate-statements.py

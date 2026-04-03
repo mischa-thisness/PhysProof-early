@@ -182,6 +182,12 @@ PID_TAUTOLOGIES=$!
 ) > "$TMPDIR_SESSION/instance-sorrys.out" &
 PID_INSTANCE_SORRYS=$!
 
+# 4o. Vacuous axiom audit (bare Prop fields in structures — no mathematical content)
+(
+    python3 scripts/vacuous-axiom-audit.py --summary 2>/dev/null || echo "(vacuous axiom audit failed)"
+) > "$TMPDIR_SESSION/vacuous-axioms.out" &
+PID_VACUOUS_AXIOMS=$!
+
 # 4i. #lint (Wave 3 — slowest check, start early so it overlaps everything)
 (
     bash scripts/run-lint.sh --summary 2>/dev/null || echo "(lint check failed)"
@@ -247,8 +253,9 @@ wait $PID_IMPORTS     || { echo "   (imports failed)";       PARALLEL_FAILURES=$
 wait $PID_STRUCT_FIELDS || { echo "   (struct fields failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_TAUTOLOGIES || { echo "   (tautologies failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_INSTANCE_SORRYS || { echo "   (instance sorrys failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_VACUOUS_AXIOMS || { echo "   (vacuous axioms failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 
-echo "   Wave 1 complete (12 checks)"
+echo "   Wave 1 complete (13 checks)"
 
 # Read Wave 1 results into variables
 AUDIT_SUMMARY=$(cat "$TMPDIR_SESSION/audit.out")
@@ -269,6 +276,7 @@ NONCOMPUTABLE_OUT=$(cat "$TMPDIR_SESSION/noncomputable.out")
 STRUCT_FIELDS_OUT=$(cat "$TMPDIR_SESSION/struct-fields.out")
 TAUTOLOGIES_OUT=$(cat "$TMPDIR_SESSION/tautologies.out")
 INSTANCE_SORRYS_OUT=$(cat "$TMPDIR_SESSION/instance-sorrys.out")
+VACUOUS_AXIOMS_OUT=$(cat "$TMPDIR_SESSION/vacuous-axioms.out")
 
 # Steps 5-8 data gathering
 wait $PID_TARGETS     || { echo "   (targets failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
@@ -525,6 +533,9 @@ $TAUTOLOGIES_OUT
 
 ### Instance sorry audit (sorry'd typeclass instances)
 $INSTANCE_SORRYS_OUT
+
+### Vacuous axiom audit (bare Prop fields in structures)
+$VACUOUS_AXIOMS_OUT
 
 ## Top proof targets (ranked by impact)
 $TARGETS

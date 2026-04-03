@@ -182,6 +182,19 @@ except: print('0|0')
 ) > "$TMPDIR_END/tautology-stats" &
 PID_TAUTOLOGIES=$!
 
+# 10. Vacuous axiom audit (bare Prop fields — no mathematical content)
+(
+    python3 scripts/vacuous-axiom-audit.py --summary 2>/dev/null | python3 -c "
+import sys
+line = sys.stdin.read().strip()
+# Extract count of bare Prop fields
+import re
+m = re.search(r'(\d+) bare Prop fields', line)
+print(m.group(1) if m else '0')
+" 2>/dev/null || echo "0"
+) > "$TMPDIR_END/vacuous-axioms-count" &
+PID_VACUOUS_AXIOMS=$!
+
 # Wait for Phase A
 wait $PID_SORRY      || echo "  (sorry scan failed)"
 wait $PID_REFS       || echo "  (reference scan failed)"
@@ -192,6 +205,7 @@ wait $PID_BRIDGE     || echo "  (journal bridge failed)"
 wait $PID_STRUCT_FIELDS || echo "  (structure field audit failed)"
 wait $PID_INSTANCE_SORRYS || echo "  (instance sorry audit failed)"
 wait $PID_TAUTOLOGIES || echo "  (tautology audit failed)"
+wait $PID_VACUOUS_AXIOMS || echo "  (vacuous axiom audit failed)"
 
 # Read Phase A results
 IFS='|' read -r TOTAL DONE READY < "$TMPDIR_END/sorry-stats" || { TOTAL=0; DONE=0; READY=0; }
@@ -208,6 +222,8 @@ STRUCT_FIELDS_COUNT=$(cat "$TMPDIR_END/struct-fields-count" 2>/dev/null || echo 
 STRUCT_FIELDS_COUNT="${STRUCT_FIELDS_COUNT//[!0-9]/}"; STRUCT_FIELDS_COUNT="${STRUCT_FIELDS_COUNT:-0}"
 INSTANCE_SORRYS_OUT=$(cat "$TMPDIR_END/instance-sorrys" 2>/dev/null || echo "")
 IFS='|' read -r TAUTOLOGY_COUNT FALSE_DONE_COUNT < "$TMPDIR_END/tautology-stats" 2>/dev/null || { TAUTOLOGY_COUNT=0; FALSE_DONE_COUNT=0; }
+VACUOUS_AXIOMS_COUNT=$(cat "$TMPDIR_END/vacuous-axioms-count" 2>/dev/null || echo "0")
+VACUOUS_AXIOMS_COUNT="${VACUOUS_AXIOMS_COUNT//[!0-9]/}"; VACUOUS_AXIOMS_COUNT="${VACUOUS_AXIOMS_COUNT:-0}"
 TAUTOLOGY_COUNT="${TAUTOLOGY_COUNT//[!0-9]/}"; TAUTOLOGY_COUNT="${TAUTOLOGY_COUNT:-0}"
 FALSE_DONE_COUNT="${FALSE_DONE_COUNT//[!0-9]/}"; FALSE_DONE_COUNT="${FALSE_DONE_COUNT:-0}"
 
@@ -259,6 +275,11 @@ if echo "$INSTANCE_SORRYS_OUT" | grep -qi "critical"; then
     echo "  Instance sorrys: $(echo "$INSTANCE_SORRYS_OUT" | head -1)"
 else
     echo "  Instance sorrys: $(echo "$INSTANCE_SORRYS_OUT" | head -1)"
+fi
+
+# Vacuous axioms — bare Prop fields
+if [ "$VACUOUS_AXIOMS_COUNT" -gt 0 ] 2>/dev/null; then
+    echo "  Vacuous axioms: $VACUOUS_AXIOMS_COUNT bare Prop fields"
 fi
 
 # Tautology / false-done regression

@@ -67,7 +67,7 @@ lake build PhysProof.Test
 # Session lifecycle
 make session               # prepare new Claude Code session (build + scan + integrity + briefing)
 make end                   # wrap up session (scan + commit + push)
-make superend              # EVERYTHING: end + full 17-dim integrity + calibrate + regen + deploy + verify
+make superend              # EVERYTHING: end + full 18-dim integrity + calibrate + regen + deploy + verify
 make parallel              # parallel session (default: 12 agents; AGENTS=6 to override)
 make quick                 # quick session: build + scan + commit + push (no full audit)
 make status                # project status at a glance (~2 seconds)
@@ -113,8 +113,8 @@ python3 scripts/attempt-log.py <name> --suggest     # show what NOT to try
 1. **Build** — `lake build` with caching (skips if no `.lean` files changed)
 2. **Sorry scan** — updates `.sorry-db` with dependency-aware `blocks/blocked_by` fields
 3. **Stats** — sorry counts from `.sorry-db`
-4. **17 integrity checks** — run in parallel waves:
-   - Wave 1 (12 checks, parallel): audit scan, vacuous, contagion, deps, sig-drift, sorry-docs, csimp, imports, noncomputable, struct-fields, tautologies, instance-sorrys
+4. **18 integrity checks** — run in parallel waves:
+   - Wave 1 (13 checks, parallel): audit scan, vacuous, contagion, deps, sig-drift, sorry-docs, csimp, imports, noncomputable, struct-fields, tautologies, instance-sorrys, vacuous-axioms
    - Wave 2 (4 checks, parallel, build-dependent): axiom trace, axiom audit, envcheck, proof metrics
    - Wave 3 (overlapped): #lint
    - Steps 5-8 (targets, git context, hypothesis, history) run concurrently with Wave 1
@@ -185,7 +185,7 @@ Session NNN Close-Out:
 | Phase | What | Added over `make end` |
 |-------|------|----------------------|
 | 0. Build gate | `lake build` — hard gate, 2 retries | `make end` skips build verification |
-| A. Full integrity | All 17 dimensions (both waves) | `make end` only runs 9 |
+| A. Full integrity | All 18 dimensions (both waves) | `make end` only runs 9 |
 | B. Calibration | `calibrate-difficulty.py` + `attempt-log.py --deadends` + `validate-deps.py --fix` | Not in `make end` |
 | C. Documentation | Guards, CLAUDE.md, journal validation, sorry-docs, session SVG | Same as `make end` Phase B |
 | D. Cleanup | Worktree + branch cleanup, journal stub | Same as `make end` Phase C |
@@ -1006,7 +1006,7 @@ Every session MUST begin by reingesting Lean source context and running the audi
 
 ### Automated Integrity System (17 Dimensions)
 
-The session briefing (`make session`) automatically runs 17 integrity checks in step 4 (16 standalone + axiom trace which is session-only). Results appear in the briefing under "Integrity check (17 dimensions)". Run 16 standalone checks manually with `make integrity`.
+The session briefing (`make session`) automatically runs 18 integrity checks in step 4 (17 standalone + axiom trace which is session-only). Results appear in the briefing under "Integrity check (18 dimensions)". Run 17 standalone checks manually with `make integrity`.
 
 | Check | Script | What it catches | Standalone |
 |-------|--------|-----------------|------------|
@@ -1027,6 +1027,7 @@ The session briefing (`make session`) automatically runs 17 integrity checks in 
 | **Structure field audit** | `structure-field-audit.py` | Detects `True` placeholder fields in structures (e.g., `smooth : True := trivial`). These are invisible to sorry scanning and silently weaken all downstream theorems using the structure. Also counts "tainted done" proofs in affected files | `make struct-fields` |
 | **Tautology audit** | `tautology-audit.py` | Detects proofs that typecheck with no sorry but prove nothing meaningful: definitional `rfl` tautologies, hypothesis-restating proofs, `True`-placeholder-dependent proofs, trivial existences `⟨x, rfl⟩`. Cross-references with sorry-db to flag false-done entries | `make tautologies` |
 | **Instance sorry audit** | `instance-sorry-audit.py` | Detects sorry'd typeclass instances where Lean's resolution silently brings in unproved axioms. Different from axiom-contagion (which tracks sorry'd `def` values): this tracks sorry'd `instance` fields that propagate via typeclass resolution | `make instance-sorrys` |
+| **Vacuous axiom audit** | `vacuous-axiom-audit.py` | Detects structures/classes with bare `Prop` fields that carry no mathematical content. Unlike True-placeholders (caught by struct-field-audit) or sorry (caught by sorry scan), bare Props are unrestricted — the structure can be instantiated with `True` for every field, making dependent theorems trivially satisfiable. Flags critical (all fields bare Prop), high (2+), medium (1) | `make vacuous-axioms` |
 
 #### Axiom Contagion (`axiom-contagion.py`)
 
@@ -1272,7 +1273,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 1. **Goal** — what was targeted and why
 2. **What we proved** — per agent for parallel sessions, with strategy summaries
 3. **What we advanced but didn't complete** — partial progress, blockers
-4. **Session audit (17 dimensions)** — report ALL integrity check results: audit scan, vacuous, axiom trace, axiom contagion, dependency graph, signature drift, sorry docs, @[csimp] scan, #lint, import hygiene, full axiom audit, environment replay, proof metrics, noncomputable audit, structure field audit, tautology audit, instance sorry audit. Include counts and any CRITICAL/WARNING findings.
+4. **Session audit (18 dimensions)** — report ALL integrity check results: audit scan, vacuous, axiom trace, axiom contagion, dependency graph, signature drift, sorry docs, @[csimp] scan, #lint, import hygiene, full axiom audit, environment replay, proof metrics, noncomputable audit, structure field audit, tautology audit, instance sorry audit, vacuous axiom audit. Include counts and any CRITICAL/WARNING findings.
 5. **Sorry status changes** — with scanner count (open/done)
 6. **What should happen next** — prioritized, with specific strategies
 7. **What worked / what didn't** — approaches that succeeded vs failed, including error patterns
