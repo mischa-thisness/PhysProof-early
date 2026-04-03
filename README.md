@@ -128,13 +128,13 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 | Metric | Value |
 |--------|-------|
 | Lean source files | 142 |
-| Lines of Lean | 85500 |
+| Lines of Lean | 85511 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | 130 (precisely typed) |
 | Proven (sorry -> done) | 501 |
 | Declarations | 3202 (+5557 auto-generated) |
 | Dashboard nodes | 148 (across 10 phases) |
-| Development sessions | 142 |
+| Development sessions | 143 |
 | Integrity checks | 21 dimensions (automated) |
 | Build status | Clean (`lake build` passes, 8319 jobs) |
 | Lean / Mathlib | 4.29.0-rc6 |
@@ -391,13 +391,13 @@ PhysProof is developed through [Claude Code](https://claude.com/claude-code) ses
 
 **`make session`** prepares a comprehensive briefing: builds the project, runs 21 integrity checks in parallel waves, scans sorrys with dependency-aware scoring, fetches Hypothesis annotations, synthesizes journal history, and captures all 145 Lean source files for context. The briefing guides which targets to work on based on what blocks the most downstream progress.
 
-**`make end MSG="..."`** wraps up: scans sorrys, checks for vacuous/signature/contagion regressions (catching problems BEFORE commit), generates `assert_no_sorry` regression guards, updates CLAUDE.md and README.md, validates journal completeness (9 required sections), commits and pushes to Forgejo, syncs the dashboard and SourceHut mirror, and emits a rich session recap to the [live feed](https://physproof.thisness.us/live) naming each theorem proved.
+**`make end MSG="..."`** wraps up: scans sorrys (with backup + post-write validation), checks for vacuous/signature/contagion regressions (catching problems BEFORE commit), tracks core integrity step failures (exits 1 if any fail), generates `assert_no_sorry` regression guards, updates CLAUDE.md and README.md, validates journal completeness (9 required sections), commits and pushes to Forgejo, syncs the dashboard and SourceHut mirror, and emits a rich session recap to the [live feed](https://physproof.thisness.us/live) naming each theorem proved.
 
 **`make parallel AGENTS=N`** spawns N sub-agents, each in an isolated git worktree targeting sorrys in a single `.lean` file. Agents emit live events (`proved`, `discovery`, `pivot`, `stuck`) to the dashboard as they work. The orchestrator merges results, writes one journal, and runs `make end`.
 
-The [live dashboard](https://physproof.thisness.us/live) shows real-time activity — proof attempts, Mathlib discoveries, strategy pivots, and milestone completions. Infrastructure events (CPU/memory metrics) are filtered by default.
+The [live dashboard](https://physproof.thisness.us/live) shows real-time activity — proof attempts, Mathlib discoveries, strategy pivots, and milestone completions. Infrastructure events (CPU/memory metrics) are filtered by default. Write endpoints enforce rate limiting (30 req/min); all template variables are HTML-escaped; blueprint/paper paths are validated against traversal attacks.
 
-140 sessions have been completed, producing 140 detailed journals documenting proof strategies, difficulty calibrations, Mathlib lemma discoveries, and connections to the mass gap.
+143 sessions have been completed, producing 143 detailed journals documenting proof strategies, difficulty calibrations, Mathlib lemma discoveries, and connections to the mass gap.
 
 **Additional workflow commands:**
 
@@ -446,6 +446,10 @@ git clone https://github.com/Timeroot/Lean-QuantumInfo ../Lean-QuantumInfo
 lake exe cache get   # download pre-built Mathlib (~5 GB)
 lake build           # build everything (~8300 jobs)
 make integrity       # run all 20 standalone proof integrity checks
+
+# For dashboard/live feed development (optional):
+cp .env.example .env  # then fill in your API keys
+cd dashboard && npm install && npm run build
 ```
 
 Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`, `make deps`, `make audit`, `make sorry-docs`, `make csimp`, `make lint`, `make imports`, `make axioms`, `make envcheck`, `make proof-metrics`, `make noncomputable`, `make struct-fields`, `make tautologies`, `make instance-sorrys`, `make vacuous-axioms`, `make citation-lint`, `make dashboard-yaml-lint`, `make proof-chain-lint`.

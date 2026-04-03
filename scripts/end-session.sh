@@ -35,6 +35,10 @@
 #    15. Emit rich session recap (achievements, proofs, narrative)
 #    16. Emit usage limits
 #
+# Core integrity steps (1-5) track failures via PHASE_FAILURES counter.
+# If any core step fails, the script exits 1 after completing all phases.
+# Non-critical steps (6-10) log warnings but don't block.
+#
 # Usage: make end MSG="session 010: prove spectrum_real"
 #        bash scripts/end-session.sh "session 010: prove spectrum_real"
 
@@ -51,6 +55,7 @@ fi
 
 MSG=${1:-"session update"}
 START_TIME=$(date +%s)
+PHASE_FAILURES=0
 
 # Ensure session_end event is always emitted, even if a step fails
 cleanup_on_exit() {
@@ -195,12 +200,12 @@ print(m.group(1) if m else '0')
 ) > "$TMPDIR_END/vacuous-axioms-count" &
 PID_VACUOUS_AXIOMS=$!
 
-# Wait for Phase A
-wait $PID_SORRY      || echo "  (sorry scan failed)"
-wait $PID_REFS       || echo "  (reference scan failed)"
-wait $PID_VACUOUS    || echo "  (vacuous check failed)"
-wait $PID_SIG_DRIFT  || echo "  (signature drift failed)"
-wait $PID_CONTAGION  || echo "  (contagion check failed)"
+# Wait for Phase A — core integrity steps count failures; non-critical steps just warn
+wait $PID_SORRY      || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: sorry scan failed"; }
+wait $PID_REFS       || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: reference scan failed"; }
+wait $PID_VACUOUS    || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: vacuous check failed"; }
+wait $PID_SIG_DRIFT  || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: signature drift failed"; }
+wait $PID_CONTAGION  || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: contagion check failed"; }
 wait $PID_BRIDGE     || echo "  (journal bridge failed)"
 wait $PID_STRUCT_FIELDS || echo "  (structure field audit failed)"
 wait $PID_INSTANCE_SORRYS || echo "  (instance sorry audit failed)"
@@ -702,5 +707,14 @@ if [ "$INTEGRITY_WARNINGS" -gt 0 ]; then
 echo "|                                          |"
 echo "|   ⚠ $INTEGRITY_WARNINGS integrity warning(s)               |"
 fi
+if [ "$PHASE_FAILURES" -gt 0 ]; then
+echo "|                                          |"
+echo "|   !! $PHASE_FAILURES core integrity step(s) failed      |"
+fi
 echo "|                                          |"
 echo "+==========================================+"
+
+# Exit with failure if core integrity steps failed
+if [ "$PHASE_FAILURES" -gt 0 ]; then
+    exit 1
+fi

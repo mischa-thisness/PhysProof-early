@@ -4,7 +4,7 @@
 
 .PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint
 # Aliases (backward compat)
-.PHONY: sorry-list sorry-ready scan-references narratives diagrams latex vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index build-dashboard validate-statements mathlib-gaps
+.PHONY: sorry-list sorry-ready scan-references narratives papers diagrams latex vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index monitor build-dashboard validate-statements mathlib-gaps
 
 help:
 	@echo "PhysProof Commands"
@@ -178,7 +178,7 @@ endif
 
 integrity: audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint
 	@echo ""
-	@echo "Full integrity suite complete (19 standalone checks)."
+	@echo "Full integrity suite complete (20 standalone checks)."
 
 vacuous:
 ifdef UPDATE

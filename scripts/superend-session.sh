@@ -6,7 +6,7 @@
 #
 # What this adds over make end:
 #   - Phase 0: Build gate (lake build MUST pass before anything else)
-#   - Phase A: Full 14-dimension integrity (not just 6)
+#   - Phase A: Full 20-dimension integrity (not just Phase A's ~10)
 #   - Phase B: Calibration (difficulty + deadends + dep graph fix)
 #   - Phase F: Full regeneration (narratives + blueprints + diagrams + search index)
 #   - Phase G: Deploy + health check (deploy dashboard + curl verify)
@@ -129,21 +129,29 @@ retry_cmd() {
 
 # Capture before-counts for diff summary
 BEFORE_DONE=$(python3 -c "
-import json
+import json, sys
 try:
     with open('.sorry-db') as f:
         print(json.load(f).get('stats',{}).get('done', 0))
-except: print(0)
+except FileNotFoundError:
+    print(0)
+except json.JSONDecodeError as e:
+    print(f'sorry-db JSON corrupt: {e}', file=sys.stderr)
+    sys.exit(1)
 " 2>/dev/null || echo 0)
 BEFORE_DONE="${BEFORE_DONE//[!0-9]/}"; BEFORE_DONE="${BEFORE_DONE:-0}"
 
 BEFORE_VACUOUS=$(python3 -c "
-import json
+import json, sys
 try:
     with open('.sorry-db') as f:
         db = json.load(f)
     print(db.get('meta', {}).get('vacuous_count', -1))
-except: print(-1)
+except FileNotFoundError:
+    print(-1)
+except json.JSONDecodeError as e:
+    print(f'sorry-db JSON corrupt: {e}', file=sys.stderr)
+    sys.exit(1)
 " 2>/dev/null || echo "-1")
 BEFORE_VACUOUS="${BEFORE_VACUOUS//[!0-9-]/}"; BEFORE_VACUOUS="${BEFORE_VACUOUS:--1}"
 
@@ -218,12 +226,15 @@ PID_SORRY=$!
 # 2. Reference scan
 (
     python3 scripts/scan-references.py 2>/dev/null && python3 -c "
-import json
+import json, sys
 try:
     with open('.references-db') as f:
         s = json.load(f).get('stats', {})
     print(f\"{s.get('files_with_references',0)} files, {s.get('total_entries',0)} entries\")
-except: print('unknown')
+except FileNotFoundError: print('unknown')
+except json.JSONDecodeError as e:
+    print(f'references-db corrupt: {e}', file=sys.stderr)
+    print('unknown')
 " 2>/dev/null || echo "(reference scan skipped)"
 ) > "$TMPDIR_END/ref-stats" &
 PID_REFS=$!
@@ -233,7 +244,8 @@ PID_REFS=$!
     python3 scripts/detect-vacuous.py --json 2>/dev/null | python3 -c "
 import json, sys
 try: print(json.load(sys.stdin).get('total', 0))
-except: print(0)
+except json.JSONDecodeError: print(0)
+except (ValueError, KeyError): print(0)
 " 2>/dev/null || echo "0"
 ) > "$TMPDIR_END/vacuous-count" &
 PID_VACUOUS=$!
@@ -451,7 +463,10 @@ try:
     db['meta']['vacuous_count'] = $AFTER_VACUOUS
     with open('.sorry-db', 'w') as f:
         json.dump(db, f, indent=2)
-except: pass
+except FileNotFoundError: pass
+except json.JSONDecodeError as e:
+    import sys
+    print(f'sorry-db corrupt during vacuous write: {e}', file=sys.stderr)
 " 2>/dev/null || true
 
 mark_phase "A_integrity" "PASS" "14 checks, $INTEGRITY_WARNINGS warnings"

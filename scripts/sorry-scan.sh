@@ -1,6 +1,7 @@
 #!/bin/bash
 # sorry-scan.sh — Scans all .lean files and generates/updates .sorry-db
 # Groups sorrys by parent declaration (theorem/def/lemma/etc.)
+# Writes with backup + post-write JSON validation (restores .sorry-db.bak on corruption)
 # Usage: ./scripts/sorry-scan.sh
 
 set -euo pipefail
@@ -599,9 +600,30 @@ db = {
 }
 
 tmp_file = db_file + '.tmp'
+backup_file = db_file + '.bak'
+
+# Create backup of current db before writing
+if os.path.exists(db_file):
+    import shutil
+    shutil.copy2(db_file, backup_file)
+
 with open(tmp_file, 'w') as f:
     json.dump(db, f, indent=2)
 os.replace(tmp_file, db_file)
+
+# Post-write validation: verify the committed file is parseable JSON
+try:
+    with open(db_file) as f:
+        validated = json.load(f)
+    # Sanity check: must have the expected structure
+    if 'sorrys' not in validated or 'stats' not in validated:
+        raise ValueError("sorry-db missing required keys ('sorrys', 'stats')")
+except (json.JSONDecodeError, ValueError) as e:
+    print(f"  !! CORRUPTION DETECTED after write: {e}", file=sys.stderr)
+    if os.path.exists(backup_file):
+        os.replace(backup_file, db_file)
+        print(f"  !! Restored from backup {backup_file}", file=sys.stderr)
+    sys.exit(1)
 
 print(f"Sorry database updated: {len(open_entries)} open, {total_sorry_tokens} sorry tokens, {len(genuine_done_entries)} done, {len(vacuous_entries)} vacuous, {len(all_nodes)} dashboard nodes")
 if done_entries:

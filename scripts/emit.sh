@@ -31,11 +31,10 @@
 
 set -uo pipefail
 
-# Load env
+# Load env — extract only the keys we need (avoid leaking secrets into env)
 if [ -f .env ]; then
-    set -a
-    source .env 2>/dev/null
-    set +a
+    PHYSPROOF_DASH_URL="${PHYSPROOF_DASH_URL:-$(grep PHYSPROOF_DASH_URL .env 2>/dev/null | cut -d= -f2-)}"
+    PHYSPROOF_SYNC_KEY="${PHYSPROOF_SYNC_KEY:-$(grep PHYSPROOF_SYNC_KEY .env 2>/dev/null | cut -d= -f2-)}"
 fi
 
 DASH_URL="${PHYSPROOF_DASH_URL:-}"

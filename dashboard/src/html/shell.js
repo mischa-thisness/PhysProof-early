@@ -103,7 +103,7 @@ const HTML_BODY = `
 </div>
 
 <div id="phase-narrative-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content" style="position:relative;max-width:640px">
+  <div class="modal-content" style="position:relative;max-width:min(90vw, 640px)">
     <button class="modal-close" aria-label="Close" onclick="closeModal('phase-narrative-modal')">&times;</button>
     <div class="modal-body" id="phase-narrative-body" style="white-space:normal;line-height:1.7;font-size:12px"></div>
   </div>
@@ -1306,6 +1306,12 @@ function initStickbug() {
   var T = Math.PI * 2, _t = 0, SP = 0.25, _lean = 0, _leanTarget = 0;
   var BC = { b:'#8DB553', bl:'#A4C964', bd:'#6B8F3A', j:'#C8D8A0', jd:'#7A9944', l:'#92B84E', ll:'#AAD060', lt:'#6B8F3A', e:'#2E1A00' };
   if (window._sbAnim) cancelAnimationFrame(window._sbAnim);
+  // NOTE: This file has ~80 addEventListener calls but only ~4 removeEventListener calls.
+  // Most listeners are attached to long-lived elements (document, window) and persist for the
+  // lifetime of the SPA, so they don't leak in practice. However, listeners added inside
+  // functions that can be called repeatedly (e.g. modal open, tab switch) should use
+  // { once: true }, AbortController, or explicit cleanup to prevent accumulation.
+
   // Track mouse for feeler pivot
   var _mouseX = 0, _mouseY = 0;
   document.addEventListener('mousemove', function(e) { _mouseX = e.clientX; _mouseY = e.clientY; });
@@ -2175,7 +2181,7 @@ function renderGraph() {
   if (!graphEl) return;
   try { return _renderGraphInner(graphEl); } catch(err) {
     console.error('renderGraph crashed:', err);
-    graphEl.innerHTML = '<div style="color:#f66;padding:20px;font-family:monospace">Graph render error: ' + err.message + '</div>';
+    graphEl.innerHTML = '<div style="color:#f66;padding:20px;font-family:monospace">Graph render error: ' + esc(err.message) + '</div>';
   }
 }
 function _renderGraphInner(graphEl) {
@@ -4354,7 +4360,12 @@ function openBlueprint(filePath) {
       return r.text();
     })
     .then(function(bpHtml) {
-      body.innerHTML = (typeof DOMPurify !== 'undefined') ? DOMPurify.sanitize(bpHtml) : bpHtml;
+      if (typeof DOMPurify !== 'undefined') {
+        body.innerHTML = DOMPurify.sanitize(bpHtml);
+      } else {
+        body.textContent = 'Blueprint rendering requires DOMPurify (failed to load).';
+        return;
+      }
       // Render KaTeX math in $...$ spans
       if (!window.katex) {
         var s = document.createElement('script');

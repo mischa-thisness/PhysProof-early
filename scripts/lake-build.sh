@@ -10,6 +10,7 @@
 # only one `lake build` runs at a time. If another build is already running,
 # this script waits for it to finish and reuses its exit code + log output,
 # avoiding redundant CPU/RAM usage from duplicate compilations.
+# Target-aware caching: cached output is only reused if the build target matches.
 #
 # Usage:
 #   bash scripts/lake-build.sh                          # full project build
@@ -58,11 +59,17 @@ if [ "${LAKE_NO_LOCK:-}" != "1" ]; then
             echo "lake-build.sh: lock acquired after ${WAIT_ELAPSED}s wait." >&2
 
             # If the log file was updated recently (within last 30s), the previous
-            # build just finished — reuse its result instead of rebuilding
+            # build just finished — reuse its result instead of rebuilding.
+            # Also verify the target argument matches to avoid reusing output
+            # from a different module build.
+            TARGET_FILE="${LOG_FILE}.target"
+            CURRENT_TARGET="$*"
             if [ -f "$LOG_FILE" ]; then
                 LOG_AGE=$(( $(date +%s) - $(stat -c %Y "$LOG_FILE" 2>/dev/null || echo 0) ))
-                if [ "$LOG_AGE" -lt 30 ]; then
-                    echo "lake-build.sh: reusing output from build that just finished (${LOG_AGE}s ago)." >&2
+                PREV_TARGET=""
+                [ -f "$TARGET_FILE" ] && PREV_TARGET=$(cat "$TARGET_FILE" 2>/dev/null || echo "")
+                if [ "$LOG_AGE" -lt 30 ] && [ "$CURRENT_TARGET" = "$PREV_TARGET" ]; then
+                    echo "lake-build.sh: reusing output from build that just finished (${LOG_AGE}s ago, target='${CURRENT_TARGET:-full}')." >&2
                     cat "$LOG_FILE"
                     # Infer exit code from log content
                     if grep -q "error:" "$LOG_FILE" 2>/dev/null; then
@@ -74,6 +81,8 @@ if [ "${LAKE_NO_LOCK:-}" != "1" ]; then
                     exec 9>&-
                     # Jump past the build step
                     SKIP_BUILD=true
+                elif [ "$LOG_AGE" -lt 30 ]; then
+                    echo "lake-build.sh: previous build was for '${PREV_TARGET:-full}', current target is '${CURRENT_TARGET:-full}' — rebuilding." >&2
                 fi
             fi
         fi
@@ -82,6 +91,8 @@ fi
 
 # Run lake build (unless we're reusing a previous result)
 if [ "${SKIP_BUILD:-}" != "true" ]; then
+    # Record the target argument so cached output can be matched
+    printf '%s' "$*" > "${LOG_FILE}.target"
     lake build ${VERBOSE_FLAG:+"$VERBOSE_FLAG"} "$@" 2>&1 | tee "$LOG_FILE"
     BUILD_EXIT=${PIPESTATUS[0]}
 

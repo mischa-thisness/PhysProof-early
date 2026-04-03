@@ -9,6 +9,8 @@ Skip list is computed automatically from .contagion-db — no manual
 maintenance needed. Declarations poisoned by transitive sorry chains
 are skipped until their upstream dependencies are resolved.
 
+HARD ERROR if .contagion-db is older than .sorry-db — run `make contagion` first.
+
 Usage:
   python3 scripts/generate-guards.py              # insert guards into .lean files
   python3 scripts/generate-guards.py --dry-run     # show what would be inserted
@@ -641,9 +643,9 @@ def audit():
         db = load_sorry_db()
         sorry_time = db.get("generated", "")
         if contagion_time and sorry_time and contagion_time < sorry_time:
-            issues.append(("WARNING",
-                           f".contagion-db ({contagion_time}) is older than "
-                           f".sorry-db ({sorry_time}) — run `make contagion`"))
+            print(f"ERROR: .contagion-db ({contagion_time}) is older than "
+                  f".sorry-db ({sorry_time}) — run `make contagion` first")
+            sys.exit(1)
 
     # Print report
     severity_order = {"CRITICAL": 0, "MISSING": 1, "WARNING": 2, "INFO": 3}

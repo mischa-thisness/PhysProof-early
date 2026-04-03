@@ -61,7 +61,8 @@ PAYLOAD_FILE=$(mktemp /tmp/physproof-sync-XXXXXX.json)
 CLEANUP_FILES="$PAYLOAD_FILE"
 trap 'rm -f $CLEANUP_FILES' EXIT
 
-PAYLOAD_FILE="$PAYLOAD_FILE" BUILD_STATUS="$BUILD_STATUS" GIT_HASH="$GIT_HASH" python3 -c "
+export PAYLOAD_FILE BUILD_STATUS GIT_HASH
+python3 <<'PYSCRIPT'
 import json, sys, os, subprocess
 
 sorry_db = {'stats': {}, 'sorrys': []}
@@ -331,7 +332,7 @@ payload = {
 }
 with open(os.environ['PAYLOAD_FILE'], 'w') as f:
     json.dump(payload, f)
-" 2>/dev/null
+PYSCRIPT
 
 if [ ! -s "$PAYLOAD_FILE" ]; then
     echo "  Failed to build payload. Skipping."

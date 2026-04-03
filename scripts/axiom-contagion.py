@@ -8,10 +8,11 @@ on the *value* (not just the type) inherits a silent axiom.
 
 This script:
   1. Finds all sorry'd definitions (def, instance, structure fields)
-  2. Traces which other declarations USE these definitions as values
+  2. Traces which other declarations USE these definitions as values (with cycle detection)
   3. Builds a "poison graph" showing contagion chains
   4. Flags milestone theorems that are transitively poisoned
-  5. Outputs .contagion-db (JSON) for the session briefing
+  5. Warns on circular contagion chains (up to 5 reported)
+  6. Outputs .contagion-db (JSON) for the session briefing
 
 Usage:
   python3 scripts/axiom-contagion.py               # full report
@@ -186,8 +187,9 @@ def build_poison_graph(sorry_defs, uses):
             graph[sname].add(u['user_name'])
             all_names.add(u['user_name'])
 
-    # Transitive closure via BFS
+    # Transitive closure via BFS (with cycle detection)
     poisoned_by = defaultdict(set)  # declaration -> set of sorry'd defs that poison it
+    cycles_detected = []
     for sd in sorry_defs:
         # BFS from this sorry'd def
         visited = set()
@@ -195,12 +197,21 @@ def build_poison_graph(sorry_defs, uses):
         while queue:
             current = queue.pop(0)
             if current in visited:
+                # Cycle detected — skip to prevent infinite traversal
+                if current != sd['name']:
+                    cycles_detected.append((sd['name'], current))
                 continue
             visited.add(current)
             for neighbor in graph.get(current, set()):
                 if neighbor not in visited:
                     poisoned_by[neighbor].add(sd['name'])
                     queue.append(neighbor)
+
+    if cycles_detected:
+        print(f"  WARNING: {len(cycles_detected)} circular dependency(ies) detected in contagion graph:",
+              file=sys.stderr)
+        for src, node in cycles_detected[:5]:
+            print(f"    {src} -> ... -> {node} (cycle)", file=sys.stderr)
 
     return graph, poisoned_by
 

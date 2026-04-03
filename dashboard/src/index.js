@@ -7,6 +7,10 @@ import { corsHeaders } from './api/cors.js';
 import { FONTS } from './fonts/fonts.js';
 import { MASCOT_SVG } from './assets/mascot.js';
 
+function escapeHtml(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
 const securityHeaders = {
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "DENY",
@@ -101,9 +105,13 @@ export default {
       if (path === "/paper") {
         const filePath = url.searchParams.get("path");
         if (!filePath) return new Response("Missing path parameter", { status: 400 });
+        if (!/^[a-zA-Z0-9\/_.\-]+$/.test(filePath) || filePath.includes("..")) {
+          return new Response("Invalid path", { status: 400 });
+        }
         const content = await env.PHYSPROOF.get("paper:" + filePath);
         if (!content) return new Response("Paper not found", { status: 404 });
-        const shortName = filePath.split("/").pop().replace(".lean", "");
+        const rawName = filePath.split("/").pop().replace(".lean", "");
+        const shortName = escapeHtml(rawName);
         const paperHtml = `<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

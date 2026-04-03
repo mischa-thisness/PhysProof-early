@@ -5,6 +5,23 @@ import { handleDataRequest } from './data.js';
 
 var apiHeaders = { ...corsHeaders, "Cache-Control": "no-cache, no-store" };
 
+// Simple in-memory rate limiter: 30 requests per minute per endpoint.
+// Uses a Map of endpoint -> { timestamps[] }. Entries older than 60s are pruned on each check.
+var _rateBuckets = new Map();
+function checkRateLimit(endpoint) {
+  var now = Date.now();
+  var cutoff = now - 60000;
+  var bucket = _rateBuckets.get(endpoint);
+  if (!bucket) { bucket = []; _rateBuckets.set(endpoint, bucket); }
+  // Prune old entries
+  while (bucket.length > 0 && bucket[0] < cutoff) bucket.shift();
+  if (bucket.length >= 30) {
+    return new Response(JSON.stringify({ error: "Rate limit exceeded" }), { status: 429, headers: apiHeaders });
+  }
+  bucket.push(now);
+  return null;
+}
+
 export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/state") {
         const include = url.searchParams.get("include") || "";
@@ -69,6 +86,8 @@ export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/event" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
+        const rlErr = checkRateLimit("/api/event");
+        if (rlErr) return rlErr;
         const eventBody = await request.text();
         if (eventBody.length > 100 * 1024) {
           return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
@@ -179,6 +198,8 @@ export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/sync" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
+        const rlErr = checkRateLimit("/api/sync");
+        if (rlErr) return rlErr;
         const rawBody = await request.text();
         if (rawBody.length > 5 * 1024 * 1024) {
           return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
@@ -192,19 +213,20 @@ export async function handleApiRequest(request, env, path, url) {
           lessons: body.lessons || "",
           synced_at: new Date().toISOString(),
         };
-        await env.PHYSPROOF.put("current-state", JSON.stringify(state));
-        if (body.audit) await env.PHYSPROOF.put("audit-db", JSON.stringify(body.audit));
-        if (body.claude_md) await env.PHYSPROOF.put("claude-md", body.claude_md);
-        if (body.readme) await env.PHYSPROOF.put("readme", body.readme);
-        if (body.fun100) await env.PHYSPROOF.put("fun100-done", body.fun100);
-        if (body.crazy200) await env.PHYSPROOF.put("crazy200-done", body.crazy200);
-        if (body.curious300) await env.PHYSPROOF.put("curious300-done", body.curious300);
-        if (body.deep400) await env.PHYSPROOF.put("deep400-done", body.deep400);
-        if (body.honest500) await env.PHYSPROOF.put("honest500-done", body.honest500);
-        if (body.references) await env.PHYSPROOF.put("references", JSON.stringify(body.references));
-        if (body.narratives) await env.PHYSPROOF.put("narratives", JSON.stringify(body.narratives));
-        if (body.mathlib_imports) await env.PHYSPROOF.put("mathlib-imports", JSON.stringify(body.mathlib_imports));
-        await env.PHYSPROOF.put("last-sync", new Date().toISOString());
+        var kvWrites = [env.PHYSPROOF.put("current-state", JSON.stringify(state))];
+        if (body.audit) kvWrites.push(env.PHYSPROOF.put("audit-db", JSON.stringify(body.audit)));
+        if (body.claude_md) kvWrites.push(env.PHYSPROOF.put("claude-md", body.claude_md));
+        if (body.readme) kvWrites.push(env.PHYSPROOF.put("readme", body.readme));
+        if (body.fun100) kvWrites.push(env.PHYSPROOF.put("fun100-done", body.fun100));
+        if (body.crazy200) kvWrites.push(env.PHYSPROOF.put("crazy200-done", body.crazy200));
+        if (body.curious300) kvWrites.push(env.PHYSPROOF.put("curious300-done", body.curious300));
+        if (body.deep400) kvWrites.push(env.PHYSPROOF.put("deep400-done", body.deep400));
+        if (body.honest500) kvWrites.push(env.PHYSPROOF.put("honest500-done", body.honest500));
+        if (body.references) kvWrites.push(env.PHYSPROOF.put("references", JSON.stringify(body.references)));
+        if (body.narratives) kvWrites.push(env.PHYSPROOF.put("narratives", JSON.stringify(body.narratives)));
+        if (body.mathlib_imports) kvWrites.push(env.PHYSPROOF.put("mathlib-imports", JSON.stringify(body.mathlib_imports)));
+        kvWrites.push(env.PHYSPROOF.put("last-sync", new Date().toISOString()));
+        await Promise.all(kvWrites);
         const history = await env.PHYSPROOF.get("history", "json") || [];
         const stats = body.sorry_db?.stats || {};
         history.push({
@@ -220,6 +242,8 @@ export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/session" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
+        const rlErr = checkRateLimit("/api/session");
+        if (rlErr) return rlErr;
         const rawBody = await request.text();
         if (rawBody.length > 2 * 1024 * 1024) {
           return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
@@ -337,6 +361,9 @@ export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/blueprint") {
         const filePath = url.searchParams.get("path");
         if (!filePath) return new Response("Missing path", { status: 400, headers: apiHeaders });
+        if (!/^[a-zA-Z0-9\/_.\-]+$/.test(filePath) || filePath.includes("..")) {
+          return new Response("Invalid path", { status: 400, headers: apiHeaders });
+        }
         const content = await env.PHYSPROOF.get("blueprint:" + filePath);
         if (!content) return new Response("Blueprint not found", { status: 404, headers: apiHeaders });
         return new Response(content, { headers: { ...apiHeaders, "Content-Type": "text/html; charset=utf-8" } });
@@ -345,6 +372,9 @@ export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/paper") {
         const filePath = url.searchParams.get("path");
         if (!filePath) return new Response("Missing path", { status: 400, headers: apiHeaders });
+        if (!/^[a-zA-Z0-9\/_.\-]+$/.test(filePath) || filePath.includes("..")) {
+          return new Response("Invalid path", { status: 400, headers: apiHeaders });
+        }
         const content = await env.PHYSPROOF.get("paper:" + filePath);
         if (!content) return new Response("Paper not found", { status: 404, headers: apiHeaders });
         return new Response(content, { headers: { ...apiHeaders, "Content-Type": "text/html; charset=utf-8" } });
@@ -475,7 +505,16 @@ ${items}
       if (path === "/api/reports" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
-        const body = JSON.parse(await request.text());
+        const rlErr = checkRateLimit("/api/reports");
+        if (rlErr) return rlErr;
+        var reportsRawBody;
+        try { reportsRawBody = await request.text(); } catch (e) {
+          return Response.json({ error: "Failed to read request body" }, { status: 400, headers: apiHeaders });
+        }
+        var body;
+        try { body = JSON.parse(reportsRawBody); } catch (e) {
+          return Response.json({ error: "Invalid JSON" }, { status: 400, headers: apiHeaders });
+        }
         const reports = body.reports || [];
         // replace: true → replace entire index with only these reports (removes deleted ones)
         const replace = body.replace === true;
@@ -527,7 +566,16 @@ ${items}
       if (path === "/api/diagrams" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
-        const body = JSON.parse(await request.text());
+        const rlErr = checkRateLimit("/api/diagrams");
+        if (rlErr) return rlErr;
+        var diagramsRawBody;
+        try { diagramsRawBody = await request.text(); } catch (e) {
+          return Response.json({ error: "Failed to read request body" }, { status: 400, headers: apiHeaders });
+        }
+        var body;
+        try { body = JSON.parse(diagramsRawBody); } catch (e) {
+          return Response.json({ error: "Invalid JSON" }, { status: 400, headers: apiHeaders });
+        }
         const diagrams = body.diagrams || [];
         const existing = await env.PHYSPROOF.get("diagram-index", "json") || [];
         const names = new Set(existing);

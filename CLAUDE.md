@@ -144,6 +144,8 @@ Integrity gates in Phase A catch regressions BEFORE commit:
 - `!! FALSE-DONE` — tautological proofs marked 'done' in sorry-db
 - `!! TRUE PLACEHOLDER FIELDS` — structure fields weakened to `True`
 
+**Phase A failure tracking (session 143+):** Core integrity steps (sorry-scan, reference-scan, vacuous, sig-drift, contagion) now increment a `PHASE_FAILURES` counter on failure instead of silently continuing. If any core step fails, `make end` exits with code 1 after completing all phases. Non-critical steps (bridge, struct-fields, instance-sorrys, tautologies, vacuous-axioms) still log warnings but don't block.
+
 ### Autonomous Close-Out Protocol
 
 The session close-out runs autonomously. For each step, **verify success before proceeding** and **retry up to 2 times on failure**. This protocol wraps around `make end` with additional pre- and post-checks.
@@ -203,12 +205,13 @@ Live at **https://physproof.thisness.us/** — 2 views: graph (`/`), live feed (
 Graph shows ~150 nodes across 11 phases (phases 0-10). Clicking a node shows its sorry details inline. Critical path edges render in blue. Nodes with `status:"planned"` render with dashed borders.
 
 - **Code**: `dashboard/src/index.js` (single Cloudflare Worker, all views inline)
+- **Security (session 143+):** All HTML template variables are escaped via `escapeHtml()`. Write endpoints (`/api/event`, `/api/sync`, `/api/session`, `/api/reports`, `/api/diagrams`) enforce 30 req/min rate limiting. Blueprint/paper path params validated with regex + `..` traversal check. DOMPurify fallback shows error text instead of raw HTML.
 - **Smoke test**: Run `node tests/dashboard-smoke.js` before and after every dashboard edit (see **Dashboard Smoke Test** section below for full spec). Never commit a failing state.
-- **Deploy**: `make deploy` — uses Cloudflare API via 1Password (NOT `wrangler deploy`)
+- **Deploy**: `make deploy` — uses Cloudflare API via 1Password (NOT `wrangler deploy`). API key is passed via temp file (not CLI args) to avoid exposure in `ps aux`.
 - **Live feed**: `/live` shows substantive events only by default (sysmetrics/limits/context filtered). Toggle "infra" checkbox to show infrastructure events. The feed is the primary way observers follow session progress — emit engaging events (see Live Feed Emit Protocol below).
 - **Data sync**: `push-dashboard.sh` syncs sorry-db (graph nodes with dependency-weighted scores) + session journals (full markdown) + build status. `emit.sh` pushes live events. Both run automatically via `make end`.
 - **Diagnostics tools**: Use `lean-oracle.sh` for rich build feedback on specific modules (e.g. `make check F=Analysis.UnboundedOperator.Basic`).
-- **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration (not raw tokens), propagates `blockedBy` from `@dashboard` YAML into sorry-level `blocks/blocked_by` fields, and derives node status from the dependency graph. `update-sorry.py` allows command-line manipulation (via `make sorry-list`/`sorry-ready`).
+- **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration (not raw tokens), propagates `blockedBy` from `@dashboard` YAML into sorry-level `blocks/blocked_by` fields, and derives node status from the dependency graph. Database writes are validated (backup + post-write JSON parse; restores from `.sorry-db.bak` on corruption). `update-sorry.py` allows command-line manipulation (via `make sorry-list`/`sorry-ready`) with circular dependency detection on `--blocked-by`/`--blocks`.
 - **Session journals**: `push-dashboard.sh` bulk-POSTs all `JOURNAL/session-*.md` with full markdown. Proved count extracted from `## Sorry status changes` section. Sessions in `.claude/sessions/` are auto-bridged to `JOURNAL/` format.
 - **Hypothesis annotations**: `make session` fetches annotations tagged `phys` from Hypothesis (hypothes.is) via `scripts/fetch-hypothesis.py` and includes them in the session briefing under `## Hypothesis annotations`. After ingestion, annotations are retagged `phys-ingested`. During the session, emit `insight` events prefixed with `[hypothesis]` when an annotation informs your work. Include a `## Hypothesis annotations` section in the session journal documenting which annotations were used and how. Raw annotation data is saved to `.hypothesis-inbox.json` for programmatic access.
 
@@ -496,7 +499,7 @@ PhysProof/
 │   ├── Reference/
 │   │   └── PhysicsLeanDictionary.lean          # 40-entry physics↔Lean translation guide
 │   │
-│   └── Linter.lean                              # Compile-time vacuous declaration linter
+│   └── Linter.lean                              # Compile-time linters: vacuousDecl (active), sorryInDef + barePropField (defined, need @[nolint] before activation)
 ```
 
 ## Conceptual Architecture
@@ -943,7 +946,7 @@ After all sub-agents return, the orchestrator runs this sequence:
 2. **Rebase and conflict check:** For each agent that built successfully, rebase its branch onto current main. If merge conflicts arise, attempt auto-resolution (agents are file-disjoint so conflicts should be rare — typically only in auto-generated files). If unresolvable, skip that branch and note it in the journal.
 3. **Sequential merge:** Merge all successful branches into main one at a time. After each merge, verify the cumulative build still passes.
 4. **Full project build:** Run `lake build` on the fully merged main. Fix any downstream type errors (e.g., a proved sorry in file A changes a type that file B depends on).
-5. **Stale guard check:** If `assert_no_sorry` guards break the build (referencing sorrys that were just proved), regenerate with `python3 scripts/generate-guards.py`.
+5. **Stale guard check:** If `assert_no_sorry` guards break the build (referencing sorrys that were just proved), regenerate with `python3 scripts/generate-guards.py`. Note: `generate-guards.py` enforces that `.contagion-db` is not older than `.sorry-db` — run `make contagion` first if needed.
 6. **Summary table:** Generate a results table:
 
    | Agent | File | Targets | Proved | Failed | Skipped |
@@ -1066,7 +1069,7 @@ The session briefing (`make session`) automatically runs 21 integrity checks in 
 
 A sorry in a **theorem proof** is honest. A sorry in a **definition body** is dangerous: downstream code that uses the sorry'd *value* inherits a silent axiom dependency invisible to sorry counting. This script:
 1. Finds all sorry'd `def`/`instance`/`abbrev` declarations
-2. Traces which other declarations reference them
+2. Traces which other declarations reference them (with cycle detection — warns on circular contagion chains)
 3. Builds a transitive "poison graph" showing contagion chains
 4. Flags milestone theorems that are transitively poisoned
 5. Outputs `.contagion-db` (JSON) for programmatic access
@@ -1296,6 +1299,7 @@ Run `make integrity` for the full automated suite. Detailed prioritized actions 
 - **Session 133 — JacobsonAxioms:** restructured from 4 bare `Prop` fields to genuine `SymBilinForm` + `ClausiusOnAllHorizons`
 - **Session 133 — horizontalLift_exists:** correctly re-sorry'd after True placeholder fix
 - **Session 134 — ym_exponential_decay:** proved (was malformed in session 133, fixed and proved)
+- **Session 143 — Full project security audit:** 22 fixes across dashboard (XSS sanitization, rate limiting, path validation, `Promise.all()` for KV writes, responsive modals), scripts (API key exposure in `ps aux`, sorry-db corruption prevention with backup/restore, silent pipeline failure tracking, build cache race condition, stale guard enforcement, circular dep detection, shell injection in `push-dashboard.sh`, targeted env extraction in `emit.sh`), Lean (documented linter activation path for `sorryInDef`/`barePropField`), and infrastructure (`.env.example`, esbuild minification, Makefile `.PHONY` aliases)
 
 ### Physical Realism Principle
 
@@ -1328,7 +1332,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: How this connects to the mass gap, Predictions (tracked for calibration), Open questions, Cross-session threads, Decisions not taken. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-03T10:42:28-06:00 -->
+<!-- Last updated: 2026-04-03T11:13:50-06:00 -->
 
 ## Current Project State
 
@@ -1358,9 +1362,10 @@ Build completed successfully.
 - `SOSimple.simple` — session 131
 
 ### Sessions Completed
-       142 sessions
+       143 sessions
 
 ### Next Priority
-1. **SpectralMeasure targets** (top 4, each unblocks 6): `norm_sq_stepApprox_diff_le` (statement bug — needs correct RHS), `integralDomain_dense`, `stepApprox_convergence`, `cauchySeq_truncIntegrals`. These are the highest-impact sorrys by dependency score.
-2. **C5 True smoothness placeholders**: `LieGroupRep.smooth`, `LieAlgValued1Form.smooth`, `LieAlgValued2Form.smooth` — explore NSS replacement pattern (weakest non-vacuous axiom).
-3. **C2/C3 FockSpace**: Wait for Mathlib SymmetricPower InnerP
+1. **Activate sorryInDef + barePropField linters**: Add `@[nolint sorryInDef]` to ~21 known sorry'd definitions and `@[nolint barePropField]` to ~5 known bare-Prop structures, then uncomment the `#lint` line in PhysProof.lean
+2. **SpectralMeasure top targets**: norm_sq_stepApprox_diff_le, integralDomain_dense, stepApprox_convergence, cauchySeq_truncIntegrals (each unblocks 6)
+3. **True smoothness placeholders**: LieGroupRep.smooth, LieAlgValued1Form.smooth, LieAlgValued2Form.smooth
+4. **Dashboar

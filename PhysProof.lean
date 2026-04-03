@@ -194,7 +194,15 @@ import PhysProof.Targets.PregeometryTarget
 import PhysProof.Targets.GrandUnification
 import PhysProof.Targets.ConstructiveProofChain
 
--- Run PhysProof vacuous declaration linter across all imported modules.
--- This catches True conclusions, exists-True bodies, and True structure fields.
+-- Run PhysProof linters across all imported modules.
+-- vacuousDecl: catches True conclusions, exists-True bodies, and True structure fields.
 -- Known exceptions are suppressed with @[nolint vacuousDecl] at their definition site.
 #lint only vacuousDecl in PhysProof
+-- NOTE: sorryInDef and barePropField linters are defined in PhysProof/Linter.lean
+-- but cannot be enabled here yet. #lint treats all findings as build-breaking errors,
+-- and there is no warning-only variant. Currently 26 findings across the codebase:
+--   sorryInDef: ~21 sorry'd definitions (axiom contagion sources)
+--   barePropField: ~5 structures with bare Prop fields
+-- To enable: add @[nolint sorryInDef] / @[nolint barePropField] to each known case
+-- in the source files, then uncomment:
+-- #lint only sorryInDef barePropField in PhysProof

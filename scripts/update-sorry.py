@@ -2,6 +2,7 @@
 """
 update-sorry.py — Update a sorry entry in .sorry-db
 Used by Claude Code at end of session to record progress.
+Self-cycle and existence checks on --blocked-by/--blocks (prevents circular deps).
 
 Usage:
   python3 scripts/update-sorry.py <name> --status done
@@ -147,10 +148,26 @@ def main():
         sorry['last_attempt'] = datetime.now().isoformat()
 
     if args.blocks:
-        sorry['blocks'] = [b.strip() for b in args.blocks.split(',')]
+        blocks_list = [b.strip() for b in args.blocks.split(',')]
+        if sorry['name'] in blocks_list:
+            print(f"ERROR: Self-cycle detected: '{sorry['name']}' cannot block itself")
+            sys.exit(1)
+        all_names = {s['name'] for s in sorrys}
+        for b in blocks_list:
+            if b not in all_names:
+                print(f"WARNING: blocks target '{b}' not found in sorry-db")
+        sorry['blocks'] = blocks_list
 
     if args.blocked_by:
-        sorry['blocked_by'] = [b.strip() for b in args.blocked_by.split(',')]
+        blocked_by_list = [b.strip() for b in args.blocked_by.split(',')]
+        if sorry['name'] in blocked_by_list:
+            print(f"ERROR: Self-cycle detected: '{sorry['name']}' cannot be blocked by itself")
+            sys.exit(1)
+        all_names = {s['name'] for s in sorrys}
+        for b in blocked_by_list:
+            if b not in all_names:
+                print(f"WARNING: blocked_by target '{b}' not found in sorry-db")
+        sorry['blocked_by'] = blocked_by_list
         if sorry['status'] == 'open':
             sorry['status'] = 'blocked'
 

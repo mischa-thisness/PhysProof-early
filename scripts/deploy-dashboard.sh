@@ -3,6 +3,7 @@
 #
 # Uses the Cloudflare Global API Key (from 1Password) to deploy to the
 # thisness.us zone account where physproof.thisness.us is routed.
+# API key is passed via temp file (not CLI args) to avoid exposure in `ps aux`.
 #
 # Usage: ./scripts/deploy-dashboard.sh
 #        make deploy
@@ -112,10 +113,15 @@ fi
 # ── Deploy worker ──
 echo "-> Deploying $WORKER_NAME to account $ACCOUNT_ID..."
 
+# Write auth headers to temp file to avoid exposing API key in ps aux
+CF_HEADERS_FILE=$(mktemp /tmp/cf-headers-XXXXXX)
+trap 'rm -f "$CF_HEADERS_FILE"' EXIT
+chmod 600 "$CF_HEADERS_FILE"
+printf 'X-Auth-Email: %s\nX-Auth-Key: %s\n' "$CF_EMAIL" "$CF_API_KEY" > "$CF_HEADERS_FILE"
+
 DEPLOY_RESPONSE=$(curl -sf -X PUT \
     "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/workers/scripts/${WORKER_NAME}" \
-    -H "X-Auth-Email: ${CF_EMAIL}" \
-    -H "X-Auth-Key: ${CF_API_KEY}" \
+    -H @"$CF_HEADERS_FILE" \
     -F "metadata=@-;type=application/json;filename=metadata.json" <<METADATA \
     -F "script=@${WORKER_FILE};type=application/javascript+module;filename=index.js"
 {
@@ -147,8 +153,7 @@ kv_put_file() {
     local file="$2"
     curl -sf -X PUT \
         "https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/storage/kv/namespaces/${KV_NAMESPACE_ID}/values/${key}" \
-        -H "X-Auth-Email: ${CF_EMAIL}" \
-        -H "X-Auth-Key: ${CF_API_KEY}" \
+        -H @"$CF_HEADERS_FILE" \
         -H "Content-Type: application/octet-stream" \
         --data-binary "@${file}" >/dev/null 2>&1
 }
@@ -173,21 +178,19 @@ echo "   $LEAN_COUNT Lean files synced"
 # Generate and sync blueprints
 echo "-> Generating blueprints..."
 if [ -f "$PROJECT_DIR/scripts/generate-blueprints.py" ]; then
-    python3 "$PROJECT_DIR/scripts/generate-blueprints.py" --kv-sync \
+    CF_API_KEY="$CF_API_KEY" python3 "$PROJECT_DIR/scripts/generate-blueprints.py" --kv-sync \
         --account-id "$ACCOUNT_ID" \
         --namespace-id "$KV_NAMESPACE_ID" \
-        --email "$CF_EMAIL" \
-        --api-key "$CF_API_KEY" 2>/dev/null && echo "   $(echo $LEAN_COUNT) blueprints synced" || echo "   (blueprint sync failed)"
+        --email "$CF_EMAIL" 2>/dev/null && echo "   $(echo $LEAN_COUNT) blueprints synced" || echo "   (blueprint sync failed)"
 fi
 
 # Sync papers
 echo "-> Syncing papers..."
 if [ -f "$PROJECT_DIR/scripts/sync-papers.py" ]; then
-    python3 "$PROJECT_DIR/scripts/sync-papers.py" --kv-sync \
+    CF_API_KEY="$CF_API_KEY" python3 "$PROJECT_DIR/scripts/sync-papers.py" --kv-sync \
         --account-id "$ACCOUNT_ID" \
         --namespace-id "$KV_NAMESPACE_ID" \
-        --email "$CF_EMAIL" \
-        --api-key "$CF_API_KEY" 2>/dev/null && echo "   Papers synced" || echo "   (paper sync failed)"
+        --email "$CF_EMAIL" 2>/dev/null && echo "   Papers synced" || echo "   (paper sync failed)"
 fi
 
 # Post-deploy verification
