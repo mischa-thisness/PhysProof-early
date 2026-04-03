@@ -9,6 +9,7 @@ import { COMPONENT_CSS } from '../styles/components.js';
 import { ANIMATION_CSS } from '../styles/animations.js';
 import { PAPER_CSS } from '../styles/paper.js';
 import { DATA_CSS } from '../styles/data.js';
+import { PARADIGM_CSS } from '../styles/paradigm.js';
 import { LOGO_SVG, ALFFA_SVG } from '../lib/svg-assets.js';
 import { BUNDLED_DATA, MASSGAP_PIPELINE } from '../lib/bundled-data.js';
 import { ICON_MASS_GAP, ICON_NONLOCALITY, ICON_BEKENSTEIN, ICON_SPECTRAL, ICON_GUT, ICON_DIGITAL } from '../assets/claim-icons.js';
@@ -703,6 +704,7 @@ function syncAPP() { APP.data = appData; APP.view = currentView; APP.selectedNod
 var appData = null;
 var refData = null;
 var narrativeData = null;
+var paradigmData = null;
 var currentView = 'graph';
 var isSessionLive = false;
 var lastSeenSessionStart = null;
@@ -6234,11 +6236,113 @@ function renderLiveView() {
 function renderParadigmView() {
   var content = document.getElementById('content');
   if (!content) return;
-  content.innerHTML = '<div style="max-width:800px;margin:40px auto;padding:0 20px;color:var(--text)">'
-    + '<h2 style="color:var(--heading-color);margin-bottom:8px">Paradigm</h2>'
-    + '<p style="color:var(--text2)">Empirically-certified formal physics.</p>'
-    + '<div style="margin-top:24px;padding:16px;border-radius:8px;background:var(--card-bg);border:1px solid var(--border)">'
-    + '<p style="color:var(--text2);margin:0">Loading paradigm data...</p>'
+
+  // If data already cached, render directly (no skeleton flicker on re-render)
+  if (paradigmData) {
+    renderParadigmContent(content, paradigmData);
+    return;
+  }
+
+  // Render skeleton immediately
+  content.innerHTML = buildParadigmSkeleton();
+
+  // Fetch data, then swap skeleton for content
+  fetch('/api/paradigm')
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      if (data && !data.error) {
+        paradigmData = data;
+        renderParadigmContent(content, data);
+      }
+    })
+    .catch(function(err) {
+      console.error('Paradigm fetch error:', err);
+    });
+}
+
+function buildSectionSkeleton(title, trustClass) {
+  return '<div class="paradigm-section">'
+    + '<div class="paradigm-section-header">'
+    + '<span class="paradigm-section-indicator ' + trustClass + '-indicator"></span>'
+    + '<span class="paradigm-section-title">' + title + '</span>'
+    + '</div>'
+    + '<div class="paradigm-section-skeleton">'
+    + '<div class="paradigm-skeleton-bar paradigm-skeleton-card"></div>'
+    + '<div class="paradigm-skeleton-bar paradigm-skeleton-text"></div>'
+    + '<div class="paradigm-skeleton-bar paradigm-skeleton-text-short"></div>'
+    + '</div>'
+    + '<div class="paradigm-section-content"></div>'
+    + '</div>';
+}
+
+function buildParadigmSkeleton() {
+  return '<div class="paradigm-view">'
+    + '<div class="paradigm-narrative">'
+    + '<h1 class="paradigm-hero-title">Empirically-Certified Formal Physics</h1>'
+    + '<p class="paradigm-hero-subtitle">Every claim backed by live data from the PhysProof codebase. '
+    + 'Formal proofs checked by Lean\u0027s kernel, validated against experimental measurements.</p>'
+    + '<div class="paradigm-skeleton-bar paradigm-skeleton-text"></div>'
+    + '<div class="paradigm-skeleton-bar paradigm-skeleton-text"></div>'
+    + '<div class="paradigm-skeleton-bar paradigm-skeleton-text-short"></div>'
+    + '</div>'
+    + '<div class="paradigm-data-panels">'
+    + buildSectionSkeleton('Validation Results', 'trust-proved')
+    + buildSectionSkeleton('Trust Hierarchy', 'trust-kernel')
+    + buildSectionSkeleton('Empirical Coverage', 'trust-mathlib')
+    + buildSectionSkeleton('Axiom Health', 'trust-sorry')
+    + '</div>'
+    + '</div>';
+}
+
+function renderParadigmContent(content, data) {
+  var doneCount = 0;
+  var openCount = 0;
+  var validationCount = 0;
+  var generatedAt = '';
+
+  if (data.validation && data.validation.summary) {
+    validationCount = data.validation.summary.total_tests || 0;
+  }
+  if (data.axiom_health && data.axiom_health.summary) {
+    doneCount = data.axiom_health.summary.done || 0;
+    openCount = data.axiom_health.summary.open || 0;
+  }
+  if (data.generated_at) {
+    generatedAt = data.generated_at;
+  }
+
+  var subtitleText = (doneCount > 0 ? doneCount + ' proved theorems. ' : '')
+    + (validationCount > 0 ? validationCount + ' experimental validations. ' : '')
+    + 'Every claim backed by live data from the PhysProof codebase.';
+
+  var freshness = generatedAt
+    ? '<div class="paradigm-freshness">Data generated: ' + generatedAt + '</div>'
+    : '';
+
+  content.innerHTML = '<div class="paradigm-view">'
+    + '<div class="paradigm-narrative">'
+    + '<h1 class="paradigm-hero-title">Empirically-Certified Formal Physics</h1>'
+    + '<p class="paradigm-hero-subtitle">' + subtitleText + '</p>'
+    + freshness
+    + '</div>'
+    + '<div class="paradigm-data-panels">'
+    + buildContentSection('Validation Results', 'trust-proved', 'Loaded \u2014 Phase 4 renders trust levels here')
+    + buildContentSection('Trust Hierarchy', 'trust-kernel', 'Loaded \u2014 Phase 5 renders trust pyramid here')
+    + buildContentSection('Empirical Coverage', 'trust-mathlib', 'Loaded \u2014 Phase 7 renders coverage map here')
+    + buildContentSection('Axiom Health', 'trust-sorry', 'Loaded \u2014 Phase 8 renders axiom health here')
+    + '</div>'
+    + '</div>';
+}
+
+function buildContentSection(title, trustClass, placeholder) {
+  return '<div class="paradigm-section">'
+    + '<div class="paradigm-section-header">'
+    + '<span class="paradigm-section-indicator ' + trustClass + '-indicator"></span>'
+    + '<span class="paradigm-section-title">' + title + '</span>'
+    + '</div>'
+    + '<div class="paradigm-section-skeleton hidden"></div>'
+    + '<div class="paradigm-section-content visible">'
+    + '<p style="color:var(--text2);margin:0;font-size:14px">' + placeholder + '</p>'
     + '</div>'
     + '</div>';
 }
@@ -10255,6 +10359,7 @@ export function buildSpaHtml(opts) {
     + LEARN_CSS + '\n'
     + PAPER_CSS + '\n'
     + DATA_CSS + '\n'
+    + PARADIGM_CSS + '\n'
     + '</style>\n'
     + '</head>\n'
     + HTML_BODY;
