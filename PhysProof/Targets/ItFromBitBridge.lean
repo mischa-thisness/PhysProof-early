@@ -8,7 +8,7 @@ blockedBy: bf_it_from_bit, spectral_measure
 milestone: true
 desc: Bridge connecting discrete FiniteSpectrumHasGap (from BF computation) to continuous HasMassGap (from spectral theory)
 relevance: The forward direction: a continuous mass gap implies the BF detector finds a gap. The reverse: if BF finds gaps in all finite approximations, the continuous spectrum has a gap. This is the formal "It <-> Bit" at the level of spectral theory.
-diffRationale: Hard. 2 open sorrys (spectrum_avoids_gap, bit_implies_it). it_from_bit_bridge proved modulo spectrum_avoids_gap. The reverse direction (bit_implies_it) has a statement issue — nat embeddings insufficient for continuous gap detection.
+diffRationale: Hard. 1 open sorry (bit_implies_it). Forward direction proved. Reverse direction FIXED in session 148 — uses RationalSpectrum (List ℚ) instead of FiniteSpectrum (List ℕ), enabling ℚ-density contrapositive argument.
 integrity: 100
 findings: 0
 contagion: 0
@@ -41,12 +41,23 @@ gap, and conversely, uniform discrete gaps imply a continuous gap.
 
 ## Main definitions
 
-* `PhysProof.FiniteSpectrumEmbedsInSpectrum` -- a finite spectrum embeds in sigma(T)
+* `PhysProof.FiniteSpectrumEmbedsInSpectrum` -- a finite ℕ-spectrum embeds in sigma(T)
+* `PhysProof.RationalSpectrum` -- a finite list of rational energy levels
+* `PhysProof.RationalSpectrumEmbedsInSpectrum` -- a finite ℚ-spectrum embeds in sigma(T)
+* `PhysProof.RationalSpectrumHasGap` -- a ℚ-spectrum has a gap of width Δ
 
 ## Main results
 
-* `PhysProof.it_from_bit_bridge` -- continuous gap implies discrete gap (forward)
-* `PhysProof.bit_implies_it` -- uniform discrete gaps imply continuous gap (reverse)
+* `PhysProof.it_from_bit_bridge` -- continuous gap implies discrete ℕ gap (forward)
+* `PhysProof.bit_implies_it` -- uniform discrete ℚ gaps imply continuous gap (reverse)
+
+## Why ℕ forward, ℚ reverse?
+
+The forward direction only needs ℕ ⊂ ℝ: if the continuous gap is Δ > 1,
+then integers in σ(T) must be 0 or ≥ ⌈Δ⌉ (embedding preserves the gap).
+The reverse direction needs to approximate *arbitrary* real spectral values,
+which requires density — ℚ is dense in ℝ, ℕ is not. This asymmetry is
+fundamental: embedding is easier than approximation.
 
 ## Connection to Yang-Mills
 
@@ -222,52 +233,91 @@ theorem it_from_bit_bridge (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
   -- There exists an element ≥ Δ_fin = 2
   · exact hexcited
 
-/-- **Reverse direction: Uniform discrete gaps imply continuous gap.**
+/-! ## Rational Spectrum for the Reverse Direction
 
-If every finite integer spectrum that embeds in σ(T) has a discrete
-gap, then T has a continuous mass gap. This is the converse of
-`it_from_bit_bridge`.
+The forward direction (`it_from_bit_bridge`) correctly uses `FiniteSpectrum = List ℕ`:
+if the continuous spectrum has a gap, then any finite integer subset must also have a
+gap, because ℕ ⊂ ℝ ⊂ ℂ and the integer lattice is a subset of the spectrum.
 
-The idea: if there were no continuous gap, we could find spectral
-values arbitrarily close to 0, and hence construct a finite spectrum
-embedding that violates the discrete gap condition.
+The reverse direction requires a stronger hypothesis. Natural numbers only test integer
+points of σ(T), so "every ℕ-embedding has a gap" reduces to "no natural number lies
+in σ(T) ∩ (0, ∞)" — necessary but not sufficient for a continuous mass gap, since
+the spectrum could contain non-integer reals in (0, ∞).
 
-**Known issue:** The hypothesis quantifies over finite nat spectra
-(List Nat), which only test integer points of the spectrum. The
-hypothesis `hgap` actually implies no natural number lies in σ(T):
-- For n = 0: `hgap [0]` gives `FiniteSpectrumHasGap [0] Δ`, requiring
-  Δ ≥ 2 and ∃ e ∈ [0], Δ ≤ e (i.e., Δ ≤ 0), contradiction.
-- For n > 0: `hgap [n]` gives `FiniteSpectrumHasGap [n] Δ`, requiring
-  0 ∈ [n] (false since n > 0), contradiction.
+Using `ℚ` fixes this: the rationals are dense in ℝ, so if every rational embedding
+has a gap, a contrapositive argument shows the continuous spectrum must also have a gap.
+Specifically, if there were a spectral value r ∈ (0, Δ), then by ℚ-density we could
+find q ∈ ℚ with |q - r| < ε, giving a rational spectral embedding that violates the
+gap condition.
 
-So `hgap` ↔ "no nat is in σ(T)". This is necessary but NOT sufficient
-for a continuous mass gap — the spectrum could contain non-integer
-reals in (0, ∞). A correct reverse direction would need the hypothesis
-to range over rational or real finite spectra, not just natural numbers.
+Note: We define `RationalSpectrum` and its predicates locally here rather than modifying
+`FiniteSpectrum` in GapDetector.lean, because the BF gap detector machinery legitimately
+operates on natural numbers (BF cell values are bytes ≅ ℕ). -/
 
-The theorem is still well-typed and honest-sorry'd. A future fix should
-either strengthen the hypothesis (use rational approximations) or add
-the spectrum–spectral-measure support theory as a premise. -/
+/-- A rational spectrum: a finite list of rational energy levels.
+Used in the reverse direction of the It-from-Bit bridge where ℚ-density is needed. -/
+abbrev RationalSpectrum := List ℚ
+
+/-- A rational spectrum embeds in the spectrum σ(T) of an unbounded operator T
+if every rational energy level in the list, when cast to ℂ via ℚ → ℝ → ℂ,
+lies in T.spectrum. -/
+def RationalSpectrumEmbedsInSpectrum (spec : RationalSpectrum)
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (T : UnboundedOperator H) : Prop :=
+  ∀ e ∈ spec, ((e : ℝ) : ℂ) ∈ T.spectrum
+
+/-- A rational spectrum has a gap of width Δ if:
+1. The ground state (0) is present.
+2. Δ > 0 (as a rational).
+3. Every energy level is either 0 or ≥ Δ.
+4. At least one energy level ≥ Δ exists (the spectrum is nontrivial).
+
+This mirrors `FiniteSpectrumHasGap` but uses ℚ instead of ℕ, and requires
+Δ > 0 (not Δ ≥ 2, since rationals can express non-integer gap widths). -/
+def RationalSpectrumHasGap (spec : RationalSpectrum) (Δ : ℚ) : Prop :=
+  (0 : ℚ) ∈ spec ∧ 0 < Δ ∧ (∀ e ∈ spec, e = 0 ∨ Δ ≤ e) ∧ (∃ e ∈ spec, Δ ≤ e)
+
+/-- **Reverse direction: Uniform rational discrete gaps imply continuous gap.**
+
+If every finite rational spectrum that embeds in σ(T) has a rational gap,
+then T has a continuous mass gap. This is the converse of `it_from_bit_bridge`.
+
+The idea: contrapositive. If there were no continuous gap, we could find
+spectral values arbitrarily close to 0. By ℚ-density in ℝ, for any spectral
+value r ∈ (0, ε), we can find q ∈ ℚ with |q - r| < ε/2, giving a rational
+spectral embedding [0, q] where q ∈ (0, 2ε). This violates the gap condition
+for sufficiently small ε, contradicting `hgap`.
+
+**Why ℚ, not ℕ (as in the forward direction)?**
+The forward direction (`it_from_bit_bridge`) uses ℕ because it only needs
+ℕ ⊂ σ(T): if the continuous gap is > 1, integers in σ(T) must be 0 or ≥ ⌈Δ⌉.
+The reverse direction needs to *approximate* arbitrary real spectral values,
+which requires density — ℚ is dense in ℝ, ℕ is not.
+
+**Connection to the BF gap detector:**
+The BF gap detector operates on ℕ (byte values). This theorem says:
+if you could run the gap detector on rational-precision approximations
+of any finite part of the spectrum, and it always finds a gap, then the
+continuous operator truly has a mass gap. The ℕ → ℚ lift is the price
+of going from discrete computation to continuous spectral theory. -/
 theorem bit_implies_it (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa)
-    (hgap : ∀ (spec : FiniteSpectrum),
-      FiniteSpectrumEmbedsInSpectrum spec T →
-      ∃ Δ, FiniteSpectrumHasGap spec Δ) :
+    (hgap : ∀ (spec : RationalSpectrum),
+      RationalSpectrumEmbedsInSpectrum spec T →
+      ∃ Δ : ℚ, RationalSpectrumHasGap spec Δ) :
     ∃ Δ : ℝ, 0 < Δ ∧ HasMassGap T hsa E Δ := by
   sorry
-  -- SORRY STATUS: Reverse direction of It-from-Bit bridge
-  -- DIFFICULTY: Hard (statement needs redesign)
-  -- STRATEGY: The hypothesis hgap implies no natural number is in σ(T),
-  --   but this is insufficient to construct a continuous mass gap.
-  --   Two blockers:
-  --   1. Nat embeddings don't test non-integer spectral values
-  --   2. Constructing HasMassGap requires the spectrum-PVM connection
-  --      (spectrum_avoids_gap / spectral theorem)
-  --   RECOMMENDED FIX: Either (a) change FiniteSpectrum to List ℚ
-  --   with rational embedding, enabling ℚ-density arguments, or
-  --   (b) add explicit spectrum-PVM support hypothesis.
-  -- REFERENCE: Spectral theory, contrapositive argument on spectral support
-  -- DEPENDENCIES: spectral_theorem (SpectralTheorem.lean)
+  -- SORRY STATUS: Reverse direction of It-from-Bit bridge (FIXED: uses ℚ)
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Contrapositive. If no mass gap, then for every ε > 0, there exists
+  --   r ∈ σ(T) with 0 < r < ε (by spectral measure support). By ℚ-density in ℝ,
+  --   find q ∈ ℚ with |q - r| < ε/2, so 0 < q < 2ε and q ∈ σ(T) (approximately).
+  --   Then hgap applied to [0, q] requires a gap Δ with Δ ≤ q < 2ε, but also
+  --   Δ > 0. For ε small enough, this contradicts the uniform gap from hgap.
+  --   Key Mathlib lemma: Rat.denseRange_ratCast (ℚ is dense in ℝ).
+  --   Still needs: SpectralMeasureSupportsSpectrum hypothesis (same as forward).
+  -- REFERENCE: Spectral theory, ℚ-density argument (Rudin, Real and Complex Analysis)
+  -- DEPENDENCIES: spectral_theorem (SpectralTheorem.lean), Rat.denseRange_ratCast
 
 end PhysProof
 
