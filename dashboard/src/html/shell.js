@@ -3600,27 +3600,6 @@ function renderDetail() {
     html += '</div>';
   }
 
-  // 2b. Mathlib imports
-  if (n.file && appData && appData.mathlibImports) {
-    var mImports = appData.mathlibImports[n.file] || [];
-    if (mImports.length > 0) {
-      html += '<div class="detail-section">';
-      html += '<div class="detail-section-title">Mathlib imports (' + mImports.length + ')</div>';
-      mImports.forEach(function(imp) {
-        var isNuclear = imp === 'Mathlib (nuclear)';
-        var display = imp.replace(/^Mathlib\./, '');
-        html += '<div style="font-size:9px;padding:1px 0;color:' + (isNuclear ? 'var(--amber)' : 'var(--text2)') + '">';
-        if (isNuclear) {
-          html += '<span style="font-weight:600">\u26A0 Mathlib</span> <span style="color:var(--text3)">(nuclear \u2014 should narrow)</span>';
-        } else {
-          html += '<code style="font-size:9px;color:var(--cyan)">' + esc(display) + '</code>';
-        }
-        html += '</div>';
-      });
-      html += '</div>';
-    }
-  }
-
   // 3. Kolmogorov density (top, right below meta)
   if (n.file && appData && appData.universeMetrics && appData.universeMetrics.kolmogorov) {
     var kolModName = n.file.replace(/\\.lean$/, '').replace(/\\//g, '.');
@@ -3916,6 +3895,28 @@ function renderDetail() {
       html += '<span style="color:' + vc + ';font-weight:600">' + vt + '</span></div>';
     });
     html += '</div>';
+  }
+
+  // Mathlib imports
+  if (n.file && appData && appData.mathlibImports) {
+    var mImports = appData.mathlibImports[n.file] || [];
+    if (mImports.length > 0) {
+      html += '<div class="detail-section">';
+      html += '<div class="detail-section-title">Mathlib imports (' + mImports.length + ')</div>';
+      mImports.forEach(function(imp) {
+        var isNuclear = imp === 'Mathlib (nuclear)';
+        html += '<div style="font-size:9px;padding:1px 0">';
+        if (isNuclear) {
+          html += '<span style="font-weight:600;color:var(--amber)">\u26A0 Mathlib</span> <span style="color:var(--text3)">(nuclear \u2014 should narrow)</span>';
+        } else {
+          var docUrl = 'https://leanprover-community.github.io/mathlib4_docs/' + imp.replace(/\\./g, '/') + '.html';
+          var display = imp.replace(/^Mathlib\\./, '');
+          html += '<a href="' + docUrl + '" target="_blank" rel="noopener" style="font-size:9px;color:var(--cyan);text-decoration:none" title="' + esc(imp) + '">' + esc(display) + '</a>';
+        }
+        html += '</div>';
+      });
+      html += '</div>';
+    }
   }
 
   // 6. Combined prose: narrative + description + documentation in one block
