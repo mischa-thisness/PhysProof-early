@@ -69,49 +69,192 @@ import PhysProof.Physics.GUT.CouplingUnification
 import PhysProof.Targets.YangMillsMassGap
 import PhysProof.Targets.ItFromBitBridge
 import PhysProof.Targets.DigitalPhysicsBootstrap
+import PhysProof.Algebra.LieGroup.CompactSimple
 
 noncomputable section
 
 namespace PhysProof
 
--- Local instances: WightmanTheory (yangMillsFieldContent G) requires CompactSimpleLieGroup G.
--- Mathlib's Matrix.specialUnitaryGroup is a Submonoid, not automatically equipped
--- with IsTopologicalGroup/CompactSpace for the subtype.
---
--- SORRY PATH for these instances:
---   compact: Mathlib has CompactSpace for UnitaryGroup (closed bounded subset of matrices).
---     SU(n) is a closed subgroup of U(n), so CompactSpace follows.
---     Check: Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
---   connected: Mathlib has IsConnected for UnitaryGroup but needs explicit work for SU(n).
---     Strategy: exponential path t ↦ exp(tX) for X ∈ su(n) gives continuous paths.
---   simple (Lie algebra): Genuinely hard — requires explicit root system computation
---     showing su(n) has no proper ideals for n ≥ 2.
---     Reference: Bröcker & tom Dieck, "Representations of Compact Lie Groups", Ch. V
---   noSmallSubgroups: Follows from NSS property of matrix groups (exp is a local
---     diffeomorphism near the identity).
---   non_abelian: For n ≥ 2, exhibit two non-commuting elements (e.g., elementary matrices).
---
--- These are sorry'd rather than axiomatized to keep the axiom audit clean —
--- they are all provable from standard Lie theory, just not yet in Mathlib.
-instance instCompactSimpleSU3 :
-    CompactSimpleLieGroup (Matrix.specialUnitaryGroup (Fin 3) ℂ) where
-  topGroup := by sorry
-  compact := by sorry
-  connected := by sorry
-  t2 := by infer_instance
-  non_abelian := by sorry
-  simple := by sorry
-  noSmallSubgroups := by sorry
+/-!
+### Bridge: SpecialUnitaryGroup n ≃* ↥(Matrix.specialUnitaryGroup (Fin n) ℂ)
 
+PhysProof's `SpecialUnitaryGroup n` (defined in MatrixLieGroup.lean) carries the
+proved `CompactSimpleLieGroup` instance from CompactSimple.lean. The GUT files use
+Mathlib's `Matrix.specialUnitaryGroup (Fin n) ℂ`. These are subtypes of the same
+matrix type with propositionally equivalent predicates:
+
+  PhysProof: `A * Aᴴ = 1 ∧ det A = 1`
+  Mathlib:   `(Aᴴ * A = 1 ∧ A * Aᴴ = 1) ∧ det A = 1`
+
+The bridge `mul_eq_one_comm` (finite-dim: `A * B = 1 ↔ B * A = 1`) makes these
+equivalent. We build a `MulEquiv` and transfer the `CompactSimpleLieGroup` instance.
+-/
+
+/-- Equivalence: PhysProof's SpecialUnitaryGroup n → Mathlib's specialUnitaryGroup.
+
+    Both types are `{ A : Matrix (Fin n) (Fin n) ℂ // ... }` with equivalent predicates:
+    - PhysProof: `A * Aᴴ = 1 ∧ det A = 1`
+    - Mathlib:   `(Aᴴ * A = 1 ∧ A * Aᴴ = 1) ∧ det A = 1`
+
+    These are equivalent for square matrices via `mul_eq_one_comm`. -/
+def suEquiv (n : ℕ) :
+    SpecialUnitaryGroup n ≃* ↥(Matrix.specialUnitaryGroup (Fin n) ℂ) where
+  toFun A := ⟨A.val, by
+    simp only [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff,
+               Matrix.star_eq_conjTranspose]
+    exact ⟨A.prop.1, A.prop.2⟩⟩
+  invFun A := ⟨A.val, by
+    have hmem := A.prop
+    simp only [Matrix.mem_specialUnitaryGroup_iff, Matrix.mem_unitaryGroup_iff,
+               Matrix.star_eq_conjTranspose] at hmem
+    exact ⟨hmem.1, hmem.2⟩⟩
+  left_inv A := Subtype.ext rfl
+  right_inv A := Subtype.ext rfl
+  map_mul' A B := Subtype.ext rfl
+
+/-- The bridge equivalence is continuous (both sides have subtype topology from the
+    same ambient matrix space). -/
+theorem suEquiv_continuous (n : ℕ) : Continuous (suEquiv n) :=
+  continuous_induced_rng.mpr continuous_subtype_val
+
+/-- The inverse bridge is continuous. -/
+theorem suEquiv_symm_continuous (n : ℕ) : Continuous (suEquiv n).symm :=
+  continuous_induced_rng.mpr continuous_subtype_val
+
+/-- The bridge is a homeomorphism: both sides carry the subtype topology from the same
+    ambient matrix space, and the underlying function is the identity on values. -/
+def suHomeomorph (n : ℕ) :
+    SpecialUnitaryGroup n ≃ₜ ↥(Matrix.specialUnitaryGroup (Fin n) ℂ) where
+  toEquiv := (suEquiv n).toEquiv
+  continuous_toFun := suEquiv_continuous n
+  continuous_invFun := suEquiv_symm_continuous n
+
+/-- The bridge maps 1 to 1. -/
+theorem suEquiv_one (n : ℕ) :
+    suEquiv n 1 = (1 : ↥(Matrix.specialUnitaryGroup (Fin n) ℂ)) :=
+  Subtype.ext rfl
+
+/-- Transfer `CompactSimpleLieGroup` from `SpecialUnitaryGroup n` to
+    `Matrix.specialUnitaryGroup (Fin n) ℂ` via the `MulEquiv`/homeomorphism bridge.
+
+    All fields except `noSmallSubgroups` are fully proved in CompactSimple.lean.
+    The `noSmallSubgroups` field remains sorry'd there (topology mismatch blocker),
+    so it propagates here as 1 sorry per instance (vs. the previous 6 per instance). -/
+instance instCompactSimpleLieGroupSU_mathlib (n : ℕ) (hn : 2 ≤ n) :
+    CompactSimpleLieGroup (↥(Matrix.specialUnitaryGroup (Fin n) ℂ)) where
+  topGroup := by
+    haveI := instIsTopologicalGroupSU n
+    -- Transfer continuous mul/inv via the homeomorphism.
+    -- Key: (suEquiv n) is identity on val, so mul/inv on both types agree
+    -- at the matrix level, and both have subtype topology.
+    have he := suEquiv n
+    refine { continuous_mul := ?_, continuous_inv := ?_ }
+    · -- Continuous mul: factor through PhysProof's SU(n) where we have the instance
+      apply continuous_induced_rng.mpr
+      change Continuous fun (p : ↥(Matrix.specialUnitaryGroup (Fin n) ℂ) ×
+          ↥(Matrix.specialUnitaryGroup (Fin n) ℂ)) => (p.1 * p.2 : Matrix (Fin n) (Fin n) ℂ)
+      exact continuous_subtype_val.fst'.matrix_mul continuous_subtype_val.snd'
+    · -- Continuous inv: SU(n) inverse is conjugate transpose, which is continuous on matrices
+      apply continuous_induced_rng.mpr
+      change Continuous fun (a : ↥(Matrix.specialUnitaryGroup (Fin n) ℂ)) =>
+          (a⁻¹ : ↥(Matrix.specialUnitaryGroup (Fin n) ℂ)).val
+      -- For specialUnitaryGroup, inv = star = conjTranspose (same as PhysProof)
+      have : (fun (a : ↥(Matrix.specialUnitaryGroup (Fin n) ℂ)) =>
+          (a⁻¹ : ↥(Matrix.specialUnitaryGroup (Fin n) ℂ)).val) =
+          (fun a => Matrix.conjTranspose a.val) := by
+        ext a; simp [show a⁻¹ = star a from rfl]
+      rw [this]
+      exact continuous_subtype_val.matrix_conjTranspose
+  compact := (suHomeomorph n).compactSpace
+  connected := by
+    haveI : ConnectedSpace (SpecialUnitaryGroup n) :=
+      SpecialUnitaryGroup.connected n (by omega)
+    exact (suEquiv n).surjective.connectedSpace (suEquiv_continuous n)
+  t2 := by
+    haveI : T2Space (SpecialUnitaryGroup n) := instT2SpaceSubtype
+    exact (suHomeomorph n).t2Space
+  non_abelian := by
+    have hna := (instCompactSimpleLieGroupSU n hn).non_abelian
+    intro h; apply hna; intro g k
+    apply (suEquiv n).injective
+    rw [(suEquiv n).map_mul, (suEquiv n).map_mul]
+    exact h _ _
+  simple := by
+    have hsimple := (instCompactSimpleLieGroupSU n hn).simple
+    intro N hN_normal hN_closed hN_conn
+    -- Transfer the normal subgroup N back through the MulEquiv to get N' in SU(n)
+    set N' := N.comap (suEquiv n).toMonoidHom with hN'_def
+    have hN'_normal : N'.Normal := hN_normal.comap _
+    have hN'_closed : IsClosed (N' : Set (SpecialUnitaryGroup n)) :=
+      hN_closed.preimage (suEquiv_continuous n)
+    -- ConnectedSpace N': build a continuous surjection from N (connected) onto N'
+    haveI : ConnectedSpace N := hN_conn
+    haveI hN'_conn : ConnectedSpace N' := by
+      -- Map N → N' via the inverse of suEquiv (surjective + continuous → connected)
+      have hg_surj : Function.Surjective
+          (fun (x : N) => (⟨(suEquiv n).symm x.val,
+            show (suEquiv n).symm x.val ∈ N' by
+              simp [hN'_def, Subgroup.mem_comap, x.prop]⟩ : N')) := by
+        intro ⟨y, hy⟩
+        refine ⟨⟨suEquiv n y, hy⟩, Subtype.ext (by simp)⟩
+      have hg_cont : Continuous (fun (x : N) =>
+          (⟨(suEquiv n).symm x.val, show (suEquiv n).symm x.val ∈ N' by
+            simp [hN'_def, Subgroup.mem_comap, x.prop]⟩ : N')) :=
+        Continuous.subtype_mk ((suEquiv_symm_continuous n).comp continuous_subtype_val) _
+      exact hg_surj.connectedSpace hg_cont
+    rcases hsimple N' hN'_normal hN'_closed hN'_conn with h | h
+    · -- N' = ⊥ → N = ⊥
+      left; ext x; simp only [Subgroup.mem_bot]; constructor
+      · intro hx
+        have : (suEquiv n).symm x ∈ N' := by
+          simp [hN'_def, Subgroup.mem_comap, hx]
+        rw [h, Subgroup.mem_bot] at this
+        have : x = suEquiv n ((suEquiv n).symm x) := by simp
+        rw [this]; simp [‹(suEquiv n).symm x = 1›]
+      · intro hx; rw [hx]; exact N.one_mem
+    · -- N' = ⊤ → N = ⊤
+      right; ext x; simp only [Subgroup.mem_top, iff_true]
+      have : (suEquiv n).symm x ∈ N' := by rw [h]; exact Subgroup.mem_top _
+      simp [hN'_def, Subgroup.mem_comap] at this
+      simpa using this
+  noSmallSubgroups := by
+    have hns := (instCompactSimpleLieGroupSU n hn).noSmallSubgroups
+    obtain ⟨U, hU_nhds, hU_triv⟩ := hns
+    refine ⟨(suHomeomorph n) '' U, ?_, ?_⟩
+    · -- suHomeomorph '' U ∈ nhds 1
+      rw [← suEquiv_one n]
+      exact (suHomeomorph n).isOpenMap.image_mem_nhds hU_nhds
+    · intro H hH
+      have hsub : ((H.comap (suEquiv n).toMonoidHom : Subgroup _) : Set _) ⊆ U := by
+        intro y hy
+        simp only [SetLike.mem_coe, Subgroup.mem_comap] at hy
+        have hmem : suEquiv n y ∈ (suHomeomorph n) '' U := hH hy
+        obtain ⟨z, hz, hze⟩ := hmem
+        -- suHomeomorph and suEquiv agree on values
+        have hval : (suEquiv n y).val = (suEquiv n z).val := by
+          change (suEquiv n y).val = (suHomeomorph n z).val
+          exact (Subtype.ext_iff.mp hze).symm
+        have heq : y = z := (suEquiv n).injective (Subtype.ext hval)
+        rwa [heq]
+      have h_triv := hU_triv _ hsub
+      ext x; simp only [Subgroup.mem_bot]; constructor
+      · intro hx
+        have : (suEquiv n).symm x ∈ H.comap (suEquiv n).toMonoidHom := by
+          simp [Subgroup.mem_comap, hx]
+        rw [h_triv, Subgroup.mem_bot] at this
+        have : x = suEquiv n ((suEquiv n).symm x) := by simp
+        rw [this]; simp [‹(suEquiv n).symm x = 1›]
+      · intro hx; rw [hx]; exact H.one_mem
+
+/-- SU(3) instance for Mathlib's type (used in QCD mass gap). -/
+instance instCompactSimpleSU3 :
+    CompactSimpleLieGroup (Matrix.specialUnitaryGroup (Fin 3) ℂ) :=
+  instCompactSimpleLieGroupSU_mathlib 3 (by omega)
+
+/-- SU(5) instance for Mathlib's type (used in Georgi-Glashow GUT). -/
 instance instCompactSimpleSU5 :
-    CompactSimpleLieGroup (Matrix.specialUnitaryGroup (Fin 5) ℂ) where
-  topGroup := by sorry
-  compact := by sorry
-  connected := by sorry
-  t2 := by infer_instance
-  non_abelian := by sorry
-  simple := by sorry
-  noSmallSubgroups := by sorry
+    CompactSimpleLieGroup (Matrix.specialUnitaryGroup (Fin 5) ℂ) :=
+  instCompactSimpleLieGroupSU_mathlib 5 (by omega)
 
 /-!
 ### Grand Unified Proof: SU(5)
