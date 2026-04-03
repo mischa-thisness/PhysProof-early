@@ -11,10 +11,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **DATA-01**: Python extraction script produces a single `paradigm-data.json` from sorry-db, contagion-db, validation files, and axiom traces
 - [x] **DATA-02**: Extraction script computes trust hierarchy (L0-L5 declaration counts, per-level breakdowns)
-- [ ] **DATA-03**: Extraction script computes empirical coverage (physics nodes with/without TestablePrediction paths, coverage percentage)
-- [ ] **DATA-04**: Extraction script extracts validation results (experiment name, theoretical bound, measured value, uncertainty, pass/fail, reference)
+- [x] **DATA-03**: Extraction script computes empirical coverage (physics nodes with/without TestablePrediction paths, coverage percentage)
+- [x] **DATA-04**: Extraction script extracts validation results (experiment name, theoretical bound, measured value, uncertainty, pass/fail, reference)
 - [x] **DATA-05**: Extraction script computes axiom health (sorry counts, contagion chain count, True placeholder count, sorry'd instance count, per-declaration details)
-- [ ] **DATA-06**: Extraction script extracts sorry-count-over-time from session journals for sparkline
+- [x] **DATA-06**: Extraction script extracts sorry-count-over-time from session journals for sparkline
 - [ ] **DATA-07**: Pre-computed JSON pushed to single `paradigm-data` KV key (~50-80KB) during `make end` via push-dashboard.sh
 - [x] **DATA-08**: Data freshness timestamp included in JSON and displayed prominently on page
 
@@ -103,10 +103,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 |-------------|-------|--------|
 | DATA-01 | Phase 1 | Complete |
 | DATA-02 | Phase 1 | Complete |
-| DATA-03 | Phase 1 | Pending |
-| DATA-04 | Phase 1 | Pending |
+| DATA-03 | Phase 1 | Complete |
+| DATA-04 | Phase 1 | Complete |
 | DATA-05 | Phase 1 | Complete |
-| DATA-06 | Phase 1 | Pending |
+| DATA-06 | Phase 1 | Complete |
 | DATA-07 | Phase 2 | Pending |
 | DATA-08 | Phase 1 | Complete |
 | TRUST-01 | Phase 4 | Pending |
