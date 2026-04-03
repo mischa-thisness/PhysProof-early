@@ -505,7 +505,7 @@ $([ -n "$BUILD_ERRORS" ] && echo "" && echo '```' && echo "$BUILD_ERRORS" && ech
 | Stuck | $STUCK |
 | Raw sorry tokens | $SORRY_COUNT |
 
-## Integrity check (20 dimensions)
+## Integrity check (21 dimensions)
 
 ### Audit scan (@audit tags)
 $AUDIT_SUMMARY

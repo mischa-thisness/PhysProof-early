@@ -193,13 +193,13 @@ fi
 if [ "$SKIP_REMAINING" = false ]; then
 
 # ══════════════════════════════════════════════════════════════════════
-# PHASE A: Full integrity (14 dimensions)
+# PHASE A: Full integrity (21 dimensions)
 #
-# Unlike make end (6 checks), we run ALL 14 integrity dimensions.
+# Unlike make end (~10 checks), we run ALL 21 integrity dimensions.
 # Wave 1: fast checks in parallel
 # Wave 2: build-dependent checks in parallel
 # ══════════════════════════════════════════════════════════════════════
-echo "-> Phase A: Full integrity (14 dimensions)..."
+echo "-> Phase A: Full integrity (21 dimensions)..."
 
 # ── Wave 1 (10 parallel) ──
 

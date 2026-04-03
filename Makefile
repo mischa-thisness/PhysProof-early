@@ -32,7 +32,7 @@ help:
 	@echo ""
 	@echo "  Integrity"
 	@echo "  ─────────────────────────────────────────────────────────────"
-	@echo "  make integrity         Run ALL 19 standalone checks"
+	@echo "  make integrity         Run ALL 20 standalone checks"
 	@echo "  make vacuous           Detect vacuous declarations (UPDATE=1 to tag DB)"
 	@echo "  make lint              Run env_linters + compile custom linter"
 	@echo "    Individual: audit contagion deps sig-drift sorry-docs csimp"
@@ -73,7 +73,7 @@ supersession:
 	@echo "Phase 1/5: Difficulty calibration from journals..."
 	@python3 scripts/calibrate-difficulty.py --apply 2>&1 | sed 's/^/  /'
 	@echo ""
-	@echo "Phase 2/5: Core session (build + scan + 14 integrity + briefing)..."
+	@echo "Phase 2/5: Core session (build + scan + 21 integrity + briefing)..."
 	@bash scripts/start-session.sh
 	@echo ""
 	@echo "Phase 3/5: Guards + deadend analysis..."
@@ -98,7 +98,7 @@ supersession:
 	@echo ""
 	@echo "╔══════════════════════════════════════════════════════════════╗"
 	@echo "║  SUPER SESSION READY                                       ║"
-	@echo "║  Ran: build, scan, 14 integrity checks, calibration,       ║"
+	@echo "║  Ran: build, scan, 21 integrity checks, calibration,       ║"
 	@echo "║       guards, references, narratives, papers,              ║"
 	@echo "║       universe metrics,                                    ║"
 	@echo "║       diagrams, dashboard sync, blueprints                 ║"

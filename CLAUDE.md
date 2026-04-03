@@ -81,8 +81,8 @@ make targets               # show top proof targets (runs scan first)
 make stats                 # project statistics
 make sorry                 # list ready sorrys (ALL=1 for all)
 
-# Integrity (19 standalone — axiom trace is session-only, making 20 total)
-make integrity             # run ALL 16 standalone checks
+# Integrity (20 standalone — axiom trace is session-only, making 21 total)
+make integrity             # run ALL 20 standalone checks
 make vacuous               # detect vacuous declarations (UPDATE=1 to tag DB)
 make lint                  # run env_linters + compile custom linter
 # Individual checks also available: audit contagion deps sig-drift sorry-docs
@@ -113,7 +113,7 @@ python3 scripts/attempt-log.py <name> --suggest     # show what NOT to try
 1. **Build** — `lake build` with caching (skips if no `.lean` files changed)
 2. **Sorry scan** — updates `.sorry-db` with dependency-aware `blocks/blocked_by` fields
 3. **Stats** — sorry counts from `.sorry-db`
-4. **18 integrity checks** — run in parallel waves:
+4. **21 integrity checks** — run in parallel waves:
    - Wave 1 (16 checks, parallel): audit scan, vacuous, contagion, deps, sig-drift, sorry-docs, csimp, imports, noncomputable, struct-fields, tautologies, instance-sorrys, vacuous-axioms, citation-lint, dashboard-yaml-lint, proof-chain-lint
    - Wave 2 (4 checks, parallel, build-dependent): axiom trace, axiom audit, envcheck, proof metrics
    - Wave 3 (overlapped): #lint
@@ -131,7 +131,7 @@ python3 scripts/attempt-log.py <name> --suggest     # show what NOT to try
 
 **`make end MSG="session NNN: what was done"`** — Wraps up the session. Pipeline:
 
-- **Phase A (parallel scans):** sorry scan, reference scan, vacuous regression check, signature drift snapshot, axiom contagion check, journal bridge, structure field audit, instance sorry audit, tautology/false-done audit
+- **Phase A (10 parallel integrity jobs):** sorry scan, reference scan, vacuous regression check, signature drift snapshot, axiom contagion check, journal bridge, structure field audit, instance sorry audit, tautology/false-done audit, vacuous axiom audit
 - **Phase B (parallel artifacts):** sorry regression guards (`assert_no_sorry`), CLAUDE.md + README.md update, journal completeness validation (checks for all 12 required sections), sorry documentation coverage report
 - **Phase C (cleanup):** stale worktree removal + orphan branch cleanup
 - **Phase D (commit):** `git add` all project files (including `.references-db`, `.contagion-db`, `.signature-registry`) + `git commit` + `git push origin main`
@@ -185,7 +185,7 @@ Session NNN Close-Out:
 | Phase | What | Added over `make end` |
 |-------|------|----------------------|
 | 0. Build gate | `lake build` — hard gate, 2 retries | `make end` skips build verification |
-| A. Full integrity | All 21 dimensions (both waves) | `make end` only runs 9 |
+| A. Full integrity | All 21 dimensions (both waves) | `make end` runs ~10 (Phase A) |
 | B. Calibration | `calibrate-difficulty.py` + `attempt-log.py --deadends` + `validate-deps.py --fix` | Not in `make end` |
 | C. Documentation | Guards, CLAUDE.md, journal validation, sorry-docs, session SVG | Same as `make end` Phase B |
 | D. Cleanup | Worktree + branch cleanup, journal stub | Same as `make end` Phase C |
@@ -200,10 +200,10 @@ Session NNN Close-Out:
 ### Dashboard
 
 Live at **https://physproof.thisness.us/** — 2 views: graph (`/`), live feed (`/live`).
-Graph shows 136 nodes across 10 phases (phases 0-9). Clicking a node shows its sorry details inline. Critical path edges render in blue. Nodes with `status:"planned"` render with dashed borders.
+Graph shows ~150 nodes across 11 phases (phases 0-10). Clicking a node shows its sorry details inline. Critical path edges render in blue. Nodes with `status:"planned"` render with dashed borders.
 
 - **Code**: `dashboard/src/index.js` (single Cloudflare Worker, all views inline)
-- **Smoke test**: Before making any dashboard changes, ensure `tests/dashboard-smoke.js` exists (create it if not — see Dashboard Smoke Test below). After every dashboard edit, run the smoke test. If it fails, diagnose and fix before moving on. Never commit a failing state.
+- **Smoke test**: Run `node tests/dashboard-smoke.js` before and after every dashboard edit (see **Dashboard Smoke Test** section below for full spec). Never commit a failing state.
 - **Deploy**: `make deploy` — uses Cloudflare API via 1Password (NOT `wrangler deploy`)
 - **Live feed**: `/live` shows substantive events only by default (sysmetrics/limits/context filtered). Toggle "infra" checkbox to show infrastructure events. The feed is the primary way observers follow session progress — emit engaging events (see Live Feed Emit Protocol below).
 - **Data sync**: `push-dashboard.sh` syncs sorry-db (graph nodes with dependency-weighted scores) + session journals (full markdown) + build status. `emit.sh` pushes live events. Both run automatically via `make end`.
@@ -416,13 +416,13 @@ PhysProof/
 │   │   │   ├── JacobsonDerivation.lean         # Einstein equations from thermodynamics (Phase 6J)
 │   │   │   └── WheelerDeWitt.lean              # Minisuperspace HΨ=0, problem of time (Phase 6J)
 │   │   ├── GUT/
-│   │   │   ├── StandardModelGroup.lean         # SM gauge group (SU(3)×SU(2)×U(1))/Z₆ (Phase 8)
-│   │   │   ├── GeorgiGlashow.lean              # SU(5) GUT: SM ↪ SU(5) embedding (Phase 8)
-│   │   │   ├── PatiSalam.lean                  # Pati-Salam: SU(4)×SU(2)×SU(2) (Phase 8)
-│   │   │   ├── Spin10Model.lean                # Spin(10) GUT: one spinor = one generation (Phase 8)
-│   │   │   ├── AnomalyCancellation.lean        # Gauge anomaly cancellation: A(5̄)+A(10)=0 (Phase 8)
-│   │   │   ├── SymmetryBreaking.lean           # Higgs mechanism, FMS, GUT → SM breaking (Phase 8)
-│   │   │   ├── CouplingUnification.lean        # Running couplings, β-functions, unification (Phase 8)
+│   │   │   ├── StandardModelGroup.lean         # SM gauge group (SU(3)×SU(2)×U(1))/Z₆ (Phase 9)
+│   │   │   ├── GeorgiGlashow.lean              # SU(5) GUT: SM ↪ SU(5) embedding (Phase 9)
+│   │   │   ├── PatiSalam.lean                  # Pati-Salam: SU(4)×SU(2)×SU(2) (Phase 9)
+│   │   │   ├── Spin10Model.lean                # Spin(10) GUT: one spinor = one generation (Phase 9)
+│   │   │   ├── AnomalyCancellation.lean        # Gauge anomaly cancellation: A(5̄)+A(10)=0 (Phase 9)
+│   │   │   ├── SymmetryBreaking.lean           # Higgs mechanism, FMS, GUT → SM breaking (Phase 9)
+│   │   │   ├── CouplingUnification.lean        # Running couplings, β-functions, unification (Phase 9)
 │   │   │   └── AnomalyMatching.lean            # 't Hooft UV/IR anomaly matching (Phase 9)
 │   │   └── QFT/
 │   │       ├── Axioms/
@@ -433,10 +433,10 @@ PhysProof/
 │   │       │   ├── PoincareGroup.lean          # 4D Poincaré group representation
 │   │       │   ├── LCQFT.lean                  # Locally covariant QFT functor (Phase 6I)
 │   │       │   ├── CPTTheorem.lean             # CPT theorem: Jost 1957 antiunitary involution
-│   │       │   ├── SpinStatistics.lean         # Spin-statistics: integer↔bose, half-integer↔fermi
-│   │       │   ├── HaagsTheorem.lean           # No interaction picture — justifies constructive QFT
-│   │       │   ├── ReehSchlieder.lean          # Vacuum cyclic for any local algebra
-│   │       │   └── CounterexampleMuseum.lean   # What breaks when each axiom is dropped
+│   │       │   ├── SpinStatistics.lean         # (PLANNED) Spin-statistics: integer↔bose, half-integer↔fermi
+│   │       │   ├── HaagsTheorem.lean           # (PLANNED) No interaction picture — justifies constructive QFT
+│   │       │   ├── ReehSchlieder.lean          # (PLANNED) Vacuum cyclic for any local algebra
+│   │       │   └── CounterexampleMuseum.lean   # (PLANNED) What breaks when each axiom is dropped
 │   │       ├── TwoDimensional/
 │   │       │   └── YangMills2D.lean            # 2D YM exact solution: closed-form mass gap
 │   │       ├── FreeField/
@@ -467,7 +467,8 @@ PhysProof/
 │       ├── NeuralVerification.lean              # Verified neural networks as universal gap detectors
 │       ├── HolographicEntropy.lean              # Ryu-Takayanagi, Bousso bound, Casini proof (Phase 6H)
 │       ├── PregeometryTarget.lean               # Wheeler's thesis: spacetime from information (Phase 6K)
-│       └── GrandUnification.lean                # THE Grand Unified Proof capstone (Phase 8)
+│       ├── ConstructiveProofChain.lean          # DAG tracking constructive QFT pipeline status
+│       └── GrandUnification.lean                # THE Grand Unified Proof capstone (Phase 9)
 │
 │   ├── Validation/
 │   │   ├── Measurement.lean                    # Measurement structure (value ± uncertainty)
@@ -479,7 +480,18 @@ PhysProof/
 │   │   ├── SpectralTest.lean                   # Hydrogen 1S-2S spectral test
 │   │   ├── QCDTest.lean                        # Strong coupling + proton mass (PDG 2024)
 │   │   ├── GUTTest.lean                        # Proton decay limits (Super-K 2020)
-│   │   └── DigitalTest.lean                    # Holometer null result (spacetime noise)
+│   │   ├── DigitalTest.lean                    # Holometer null result (spacetime noise)
+│   │   ├── AsymptoticFreedomTest.lean          # QCD asymptotic freedom predictions
+│   │   ├── CMBTest.lean                        # Cosmic microwave background predictions
+│   │   ├── CasimirQHETest.lean                 # Casimir effect + quantum Hall effect
+│   │   ├── ConstructiveQFTTest.lean            # Constructive QFT pipeline validation
+│   │   ├── GlueballTest.lean                   # Glueball mass predictions (lattice QCD)
+│   │   ├── GravitationalWaveTest.lean          # Gravitational wave predictions (LIGO)
+│   │   ├── HiggsTest.lean                      # Higgs boson mass + couplings (LHC)
+│   │   ├── LandauerTest.lean                   # Landauer's principle experimental tests
+│   │   ├── NeutrinoTest.lean                   # Neutrino oscillation predictions
+│   │   ├── TeleportationTest.lean              # Quantum teleportation fidelity
+│   │   └── WBosonTest.lean                     # W boson mass + width (CDF/LEP)
 │   │
 │   ├── Reference/
 │   │   └── PhysicsLeanDictionary.lean          # 40-entry physics↔Lean translation guide
@@ -557,7 +569,7 @@ Each phase must `lake build` successfully before starting the next phase in its 
 
 ### Phase 0: Project Skeleton (COMPLETE)
 
-All 128 files exist with correct imports and type signatures. `lake build` succeeds.
+All 142 files exist with correct imports and type signatures (4 more planned but not yet created — see PLANNED in directory tree). `lake build` succeeds.
 
 ### Phases 1-5: Read the Source Files
 
@@ -770,7 +782,7 @@ When editing HTML/JS template literals, never use regex-based string replacement
 
 When the user specifies exact CSS properties for an element (color, opacity, z-index, position, size), apply them precisely. After making changes, show the computed CSS for the element to confirm the values match the spec.
 
-For dashboard changes specifically: run `node tests/dashboard-smoke.js` after every edit (see Dashboard Smoke Test section). If the smoke test doesn't exist yet, create it first before making any changes. Never commit a failing state.
+For dashboard changes specifically: run `node tests/dashboard-smoke.js` before and after every edit (see **Dashboard Smoke Test** section for full spec).
 
 ## SVG & Visual Assets
 
@@ -947,7 +959,7 @@ After all sub-agents return, the orchestrator runs this sequence:
 
 1. **Universe issues:** Physics uses ℝ and ℂ which live in `Type`. Mathlib's category theory uses universe-polymorphic types. You'll hit `universe mismatch` errors when connecting physics to categorical structures. Solution: use `ULift` or keep physics in `Type` and category theory in `Type u`.
 
-2. **Dependent types and `sorry`:** A `sorry` in a type can cause downstream cascade failures. If `def Foo : Bar := sorry` and something depends on the *value* of `Foo`, not just its type, you'll get mysterious errors. Use `opaque` or `axiom` for definitions whose values matter.
+2. **Sorry in definitions vs. theorems:** A `sorry` in a **theorem proof** is honest — it only affects that theorem. A `sorry` in a **definition body** (`def Foo : Bar := sorry`) is dangerous: downstream code that uses the sorry'd *value* inherits a silent axiom dependency invisible to sorry counting. This is the #1 integrity risk — tracked by `axiom-contagion.py`. Use `opaque` or `axiom` for definitions whose values matter to downstream code.
 
 3. **Noncomputable:** Almost everything in analysis is `noncomputable` because it depends on choice (for limits, integrals, etc.). Mark definitions `noncomputable` proactively rather than waiting for errors.
 
@@ -955,7 +967,17 @@ After all sub-agents return, the orchestrator runs this sequence:
 
 5. **Import order:** Mathlib files have complex import dependencies. If you get "unknown identifier" for something you know exists, you probably need an additional import. Use `import Mathlib` as a nuclear option for debugging, then narrow down.
 
-6. **Mathlib blockers:** Some theorems require Mathlib infrastructure that doesn't exist yet (e.g., `SimplyConnectedSpace` for non-contractible spaces, π₁(Sⁿ)=0, fibration long exact sequence). Before investing time, search Mathlib for the key typeclasses/lemmas. If they're missing, classify the sorry as `mathlib-blocker` rather than `very-hard` — no amount of proof effort within PhysProof can overcome missing upstream infrastructure.
+6. **Mathlib blockers:** Some theorems require Mathlib infrastructure that doesn't exist yet. Before investing time, search Mathlib for the key typeclasses/lemmas. If they're missing, classify the sorry as `mathlib-blocker` rather than `very-hard`. Known blockers: `SymmetricPower` lacks `InnerProductSpace` (blocks FockSpace), `SimplyConnectedSpace` missing for non-contractible spaces, fibration long exact sequence missing.
+
+### PhysProof-Specific
+
+1. **Sorry'd typeclass instances are the most dangerous sorrys.** When Lean resolves `[InnerProductSpace ℂ X]` implicitly, it silently brings in sorry'd fields. Downstream code shows NO `sorry` but depends on unproved axioms. Tracked by `instance-sorry-audit.py`.
+
+2. **True placeholder fields in structures are invisible to sorry scanning.** A structure with `smooth : True := trivial` passes all standard checks — no sorry token, no vacuous conclusion. But every theorem using the structure is vacuously valid. Tracked by `structure-field-audit.py`.
+
+3. **Bare `Prop` fields in structures are invisible to ALL checks.** Unlike `True` placeholders (which the struct-field audit catches), a field of type `Prop` with no constraints is unrestricted — it can be instantiated with `True` for every field. Tracked by `vacuous-axiom-audit.py`. When reviewing axiomatic structures, verify fields have mathematical content, not just types.
+
+4. **FockSpace is the critical path blocker.** The Boson/Fermion n-particle spaces depend on `SymmetricPower`/`ExteriorPower` having `InnerProductSpace` instances, which Mathlib v4.29 doesn't provide. 11+ sorrys are blocked by this.
 
 ### Physics-Specific
 
@@ -1004,24 +1026,17 @@ python3 scripts/attempt-log.py --deadends  # flag repeatedly-failed strategies
 
 This pipeline runs automatically in `make supersession` (Phase 1) and `make superend` (Phase B).
 
-### Dashboard Smoke Test
+### Dashboard Smoke Test (Workflow)
 
-Before any dashboard changes, run `node tests/dashboard-smoke.js` (see Dashboard Smoke Test section above). The test:
-1. Starts `wrangler dev`
-2. Loads the page in headless Puppeteer
-3. Waits 3s for rendering
-4. Screenshots to `tests/dashboard-screenshot.png`
-5. Asserts: non-blank body, `#app-shell`/`#header`/`#content` visible
-
-Setup: `cd tests && npm install`
+Run `node tests/dashboard-smoke.js` before and after any dashboard edit. Full spec is in the **Dashboard Smoke Test** section above. Setup: `cd tests && npm install`.
 
 ## Session Audit Protocol
 
 Every session MUST begin by reingesting Lean source context and running the audit protocol below. This is the **prime directive** — it ensures Continuous Learning and prevents regression.
 
-### Automated Integrity System (17 Dimensions)
+### Automated Integrity System (21 Dimensions)
 
-The session briefing (`make session`) automatically runs 21 integrity checks in step 4 (20 standalone + axiom trace which is session-only). Results appear in the briefing under "Integrity check (21 dimensions)". Run 19 standalone checks manually with `make integrity`.
+The session briefing (`make session`) automatically runs 21 integrity checks in step 4 (20 standalone + axiom trace which is session-only). Results appear in the briefing under "Integrity check (21 dimensions)". Run 20 standalone checks manually with `make integrity`.
 
 | Check | Script | What it catches | Standalone |
 |-------|--------|-----------------|------------|
@@ -1236,42 +1251,51 @@ Beyond the automated checks, every session should mentally audit:
 
 ### Known Audit Findings
 
-Run `make integrity` for the full automated suite. Run `make vacuous` for vacuous declarations. Run `make contagion` for axiom chain analysis.
+Run `make integrity` for the full automated suite. Detailed prioritized actions are in `AUDIT-ACTIONS.md` (generated by `make session`).
 
-**Systemic issue (Session 051):** 11 declarations were found marked "done" that were actually vacuous `True` proofs — type signatures weakened to `True` and "proved" with `trivial`. See Core Principle #5. The `signature-registry.py` drift detector now prevents this class of regression automatically.
+#### Open Issues
 
-**Structural issues (from session 049, tracked by `axiom-contagion.py`):**
+**Axiom contagion (tracked by `axiom-contagion.py`):**
 - `sl2c_to_lorentz` sorry poisons PoincareCover group law (PoincareGroup.lean)
 - `YMConfigSpace` is sorry'd TYPE with sorry'd MeasurableSpace instance (MassGapFromOS.lean)
 - `hasClassicalLimit` is too weak — doesn't connect to actual YM equations
 - W6 covariance and W3 spectral condition are `True` placeholders
+- `adjoint` definition sorry poisons 34 downstream declarations — single largest contagion source (C1 in AUDIT-ACTIONS.md)
+- `freeScalarField` definition sorry → `free_scalar_has_mass_gap` milestone poisoned (C2)
 
-**True placeholder fields (session 133 update, tracked by `structure-field-audit.py`):**
+**True placeholder fields (tracked by `structure-field-audit.py`):**
 - 3 CRITICAL: `LieGroupRep.smooth`, `LieAlgValued1Form.smooth`, `LieAlgValued2Form.smooth` — smoothness conditions reduced to `True`
 - 1 HIGH: `PrefixFreeSet.kraft_inequality` — information-theoretic bound not enforced
-- `HorizontalPath.is_horizontal` upgraded to real ODE condition ω(dγ̃/dt) = 0 in session 133 (was CRITICAL True placeholder)
 - 41 "done" proofs tainted by True-field structures
 
-**Tautological proofs (session 131, tracked by `tautology-audit.py`):**
-- 2 false-done: `gluonRep_dim` (definitional rfl), `horizontalLift_exists` (True placeholder dep → now correctly sorry'd after session 133 fix)
+**Tautological proofs (tracked by `tautology-audit.py`):**
+- `gluonRep_dim` — definitional rfl false-done
 - `quantum_classical_without_LHV` restates hypotheses as conclusion
 
-**Instance sorry contagion (session 133 update, tracked by `instance-sorry-audit.py`):**
-- 5 CRITICAL sorry'd instances: 3 in FockSpace (BosonNParticleSpace.instCompleteSpace, FermionNParticleSpace.instNormedAddCommGroup not yet resolved), 2 in GrandUnification (SU(3), SU(5))
-- Session 133: Boson/Fermion instInnerProductSpace sorrys eliminated via InnerProductSpace.ofCore (12 sorry tokens removed)
+**Instance sorry contagion (tracked by `instance-sorry-audit.py`):**
+- 5 CRITICAL sorry'd instances: 3 in FockSpace (BosonNParticleSpace.instCompleteSpace, FermionNParticleSpace.instNormedAddCommGroup), 2 in GrandUnification (SU(3), SU(5))
 - These poison downstream code via silent typeclass resolution — no `sorry` visible at use sites
 
-**False/deprecated statements (accumulated, sessions 130-133):**
-- `haltSimulation`: includes invalid-PC case where BF loop never terminates. Use `haltSimulation_of_halt` instead.
-- `brainfuck_simulates_register_machine`: uses arbitrary s₀ but BF starts from initial. Use `brainfuck_simulates_register_machine_from_zero` instead.
-- `kraft_counting_lemma`: cross-length existential in compressibilityLevel allows overcounting. Restricted same-length version `kraft_counting_restricted` IS proved.
-- `martin_lof_random_incompressible` backward: MLRandom s is vacuously false for ALL sequences (singletonTest construction), so biconditional can't hold. Forward direction simplified.
-- `ym_exponential_decay`: had `sorry` in test function argument (statement itself was malformed). Fixed session 133.
-- `stepApprox_succ`: legacy from integer-grid era. Needs reformulation.
-
-**Vacuous axiomatizations (session 133, NOT caught by automated tools):**
-- `JacobsonAxioms` had 4 bare `Prop` fields with no mathematical content — no sorry, no True, just unrestricted Props. The theorem was existentially quantified over arbitrary tensors, making it trivially satisfiable. Restructured to genuine SymBilinForm + ClausiusOnAllHorizons in session 133.
+**Vacuous axiomatizations (tracked by `vacuous-axiom-audit.py`):**
+- 5 structures with all-bare-Prop fields: `QuantumToClassicalChain`, `LocCovQFTTheory`, `LatticeSymmetryStatus`, `WheelerDeWittEquation`, `DigitalPhysicsDefense`
+- These can be instantiated with `True` for every field, making dependent theorems trivially satisfiable
 - **Lesson**: Sorry scanners catch `sorry`, vacuous scan catches `True`, but bare `Prop` fields with no constraints are invisible to all automated checks. When reviewing axiomatic structures, verify fields have mathematical content, not just types.
+
+**False/deprecated statements (use replacements instead):**
+- `haltSimulation` → use `haltSimulation_of_halt` (invalid-PC case where BF loop never terminates)
+- `brainfuck_simulates_register_machine` → use `brainfuck_simulates_register_machine_from_zero` (arbitrary s₀ vs. initial)
+- `kraft_counting_lemma` → use `kraft_counting_restricted` (cross-length overcounting fixed)
+- `martin_lof_random_incompressible` backward direction: MLRandom s is vacuously false for ALL sequences (singletonTest construction)
+- `stepApprox_succ`: legacy from integer-grid era, needs reformulation
+
+#### Resolved Issues (historical context)
+
+- **Session 051 — vacuous True attack:** 11 declarations were marked "done" that were actually `True` proofs. Now prevented by `signature-registry.py` drift detector.
+- **Session 133 — HorizontalPath.is_horizontal:** upgraded from `True` placeholder to real ODE condition ω(dγ̃/dt) = 0
+- **Session 133 — Boson/Fermion instInnerProductSpace:** eliminated via `InnerProductSpace.ofCore` (12 sorry tokens removed)
+- **Session 133 — JacobsonAxioms:** restructured from 4 bare `Prop` fields to genuine `SymBilinForm` + `ClausiusOnAllHorizons`
+- **Session 133 — horizontalLift_exists:** correctly re-sorry'd after True placeholder fix
+- **Session 134 — ym_exponential_decay:** proved (was malformed in session 133, fixed and proved)
 
 ### Physical Realism Principle
 
@@ -1338,3 +1362,37 @@ Build completed successfully.
 
 ### Next Priority
 Focus on AUDIT-ACTIONS.md critical items (C1-C6).
+
+## Project Maturity & Strategic Priorities
+
+### Where We Are (Session 140+)
+
+At **501 done / 634 total (79%)**, the project has shifted from skeleton-building to **gap-closing and hard-proof work**. The easy sorrys are gone. What remains is either blocked by upstream infrastructure, requires deep mathematical reasoning, or needs structural fixes to vacuous axiomatizations.
+
+**Phase maturity by track:**
+- **Phase 0 (Skeleton):** COMPLETE — all 142 files exist and typecheck
+- **Phases 1-2 (Analysis + Geometry):** Core definitions in place, many hard proofs remain (spectral theorem, Fock space instances, fiber bundle smoothness). The analysis track (Track A) is the critical path for the mass gap.
+- **Phase 3 (Wightman Axioms):** Structure exists, but W3 spectral condition and W6 covariance are True placeholders
+- **Phase 4 (Constructive QFT):** Lattice-to-continuum pipeline structured. Transfer matrix + cluster expansion partially proved. FockSpace blocked by Mathlib `SymmetricPower` gap for InnerProductSpace
+- **Phase 5 (Mass Gap Statement):** Exists but depends on Phase 4 (freeScalarField definition)
+- **Phase 6 (Information Foundations):** Most sub-phases well-populated. BellTheorem and NonlocalRealism are SORRY-FREE. Quantum Darwinism chain largely complete
+- **Phases 7-8 (Computable + Pregeometry):** Skeleton with many sorrys, lower priority until upstream tracks resolve
+- **Phase 9 (GUT):** Anomaly cancellation proved, SU/SO simplicity proved. SU(3)/SU(5) instances need porting from CompactSimple infrastructure
+
+### Current Critical Path
+
+From `AUDIT-ACTIONS.md` (generated by `make session` integrity suite):
+
+1. **C1: `adjoint` definition sorry** — poisons 34 downstream declarations. Single highest-impact sorry in the project.
+2. **C2: `freeScalarField` sorry** — blocks `free_scalar_has_mass_gap` milestone. Requires Fock space infrastructure.
+3. **C3: FockSpace `CompleteSpace` instances** — silent axiom injection via typeclass resolution. Requires `bosonSectorCore`/`fermionSectorCore` definitions first. Partially blocked by Mathlib `SymmetricPower` gap.
+4. **C4: GrandUnification SU(3)/SU(5) instances** — 6/7 fields sorry'd. Port from `CompactSimple.lean` where SU/SO simplicity was proved in session 131.
+5. **C5: Three True placeholder smoothness fields** — `LieGroupRep.smooth`, `LieAlgValued1Form.smooth`, `LieAlgValued2Form.smooth` weaken all geometry/gauge theory downstream.
+6. **C6: Five vacuous axiom structures** — all-bare-Prop fields that can be instantiated with `True`. Prioritize `LocCovQFTTheory` and `LatticeSymmetryStatus`.
+
+### Known Mathlib Upstream Blockers
+
+- **`SymmetricPower` has no `InnerProductSpace` instance** — blocks FockSpace Boson n-particle space construction (11 sorrys). No workaround within PhysProof.
+- **`SimplyConnectedSpace` infrastructure missing** — blocks fundamental group arguments for non-contractible spaces.
+- **Fibration long exact sequence missing** — blocks homotopy-theoretic arguments.
+- **Smooth manifold + Lie group interaction** — Mathlib's `SmoothManifoldWithCorners` doesn't directly give smoothness conditions for Lie group representations in the form we need.

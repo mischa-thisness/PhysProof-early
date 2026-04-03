@@ -1,0 +1,132 @@
+/- @dashboard
+id: neutrino_test
+label: Neutrino Mass & LEP Validation
+phase: 4
+difficulty: easy
+blocks: grand_unification
+blockedBy: measurement, consistency, testable_prediction, gut_test
+desc: KATRIN neutrino mass bound and LEP generation count — GUT constraints
+relevance: The KATRIN upper bound m_ν < 0.45 eV (Nature Physics, 2024) constrains the
+  seesaw mechanism in SO(10) and Pati-Salam models formalized in Spin10Model.lean and
+  PatiSalam.lean. The LEP measurement N_ν = 2.9840 ± 0.0082 (from Z invisible width)
+  confirms exactly 3 generations — anomaly cancellation REQUIRES complete generations,
+  validating AnomalyCancellation.lean.
+ref: KATRIN, Nature Physics (2024); LEP EWWG
+url: https://www.katrin.kit.edu/
+integrity: 100
+findings: 0
+contagion: 0
+---
+# Neutrino Mass and LEP Generation Count
+
+KATRIN direct neutrino mass measurement and LEP Z-pole constraints
+on the number of neutrino generations — testing GUT predictions.
+
+## References
+
+- KATRIN Collaboration, Nature Physics (2024)
+- Super-Kamiokande: Δm²₂₁ measurement
+- LEP Electroweak Working Group: N_ν from Z invisible width
+-/
+
+import PhysProof.Validation.TestablePrediction
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+namespace PhysProof
+
+/-- KATRIN direct kinematic neutrino mass upper bound.
+    m_ν < 0.45 eV at 90% CL from tritium β-decay endpoint.
+    Reference: KATRIN Collaboration, Nature Physics (2024). -/
+def neutrino_mass_katrin : Measurement where
+  experimentName := "Neutrino mass upper bound (KATRIN 2024)"
+  source := "KATRIN Collaboration, Nature Physics (2024)"
+  doi := "10.1038/s41567-024-02436-w"
+  year := 2024
+  value := 45 / 100 -- 0.45 eV (upper bound)
+  uncertainty := 0 -- This is an upper bound, not a central value
+  uncertainty_nonneg := le_refl 0
+  dimension := Dimension.energy
+
+/-- Neutrino mass-squared difference Δm²₂₁ (solar neutrinos).
+    Δm²₂₁ = 7.53 ± 0.18 × 10⁻⁵ eV².
+    Reference: Super-Kamiokande + SNO combined analysis. -/
+def delta_m21_squared : Measurement where
+  experimentName := "Neutrino Δm²₂₁ (solar)"
+  source := "Super-Kamiokande + SNO, PDG 2024"
+  doi := "10.1093/ptep/ptac097"
+  year := 2024
+  value := 753 / 100 -- 7.53 (in units of 10⁻⁵ eV²)
+  uncertainty := 18 / 100 -- ± 0.18
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Number of light neutrino generations from LEP Z invisible width.
+    N_ν = 2.9840 ± 0.0082 — exactly 3 (within measurement uncertainty).
+    Reference: LEP Electroweak Working Group (2006). -/
+def neutrino_generations_lep : Measurement where
+  experimentName := "Number of neutrino generations N_ν (LEP)"
+  source := "LEP EWWG, Phys. Rept. 427, 257 (2006)"
+  doi := "10.1016/j.physrep.2005.12.006"
+  year := 2006
+  value := 29840 / 10000 -- 2.9840
+  uncertainty := 82 / 10000 -- ± 0.0082
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## Key results -/
+
+/-- The neutrino mass bound is very small relative to the electron mass (0.511 MeV).
+    This smallness is a key prediction of the seesaw mechanism in SO(10) GUTs. -/
+theorem neutrino_mass_tiny :
+    (neutrino_mass_katrin.value : ℝ) < 1 := by
+  simp [neutrino_mass_katrin]; norm_num
+
+/-- Neutrino mass splitting is non-zero: neutrinos are massive.
+    This was the breakthrough discovery of Super-Kamiokande (Nobel 2015). -/
+theorem neutrino_mass_splitting_positive :
+    (0 : ℝ) < (delta_m21_squared.value : ℝ) := by
+  simp [delta_m21_squared]
+
+/-- Exactly 3 neutrino generations: N_ν is consistent with 3.
+    The measurement [2.976, 2.992] lies within [2.9, 3.1]. -/
+theorem three_generations :
+    neutrino_generations_lep.consistentWith (Set.Icc (29/10) (31/10)) := by
+  apply Measurement.consistentWith_Icc
+  · simp [neutrino_generations_lep]; norm_num
+  · simp [neutrino_generations_lep]; norm_num
+
+/-- N_ν is NOT consistent with 4 generations.
+    Any 4th light neutrino is ruled out: the measurement is far from 4.0. -/
+theorem not_four_generations :
+    ¬ (neutrino_generations_lep.consistentWith (Set.Icc (39/10) (41/10))) := by
+  intro h
+  have := (Measurement.consistentWith_Icc_iff _ _ _).mp h
+  simp [neutrino_generations_lep] at this
+  linarith [this.2]
+
+/-! ## TestablePrediction instances -/
+
+inductive NeutrinoGenerationTest : Type
+
+/-- Test: the SM has exactly 3 generations. Bound: [2.9, 3.1]. -/
+noncomputable instance : TestablePrediction NeutrinoGenerationTest where
+  theoreticalBound := Set.Icc (29/10) (31/10)
+  measurement := neutrino_generations_lep
+
+theorem neutrinoGenerationTest_consistent :
+    TestablePrediction.isConsistent (alpha := NeutrinoGenerationTest) :=
+  three_generations
+
+#check neutrino_mass_katrin
+#check delta_m21_squared
+#check neutrino_generations_lep
+#check neutrino_mass_tiny
+#check neutrino_mass_splitting_positive
+#check three_generations
+#check not_four_generations
+#check NeutrinoGenerationTest
+#check neutrinoGenerationTest_consistent
+
+end PhysProof

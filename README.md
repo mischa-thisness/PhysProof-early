@@ -445,7 +445,7 @@ git clone https://git.sr.ht/~thisness-us/PhysProof-alpha && cd PhysProof-alpha
 git clone https://github.com/Timeroot/Lean-QuantumInfo ../Lean-QuantumInfo
 lake exe cache get   # download pre-built Mathlib (~5 GB)
 lake build           # build everything (~8300 jobs)
-make integrity       # run all 19 standalone proof integrity checks
+make integrity       # run all 20 standalone proof integrity checks
 ```
 
 Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`, `make deps`, `make audit`, `make sorry-docs`, `make csimp`, `make lint`, `make imports`, `make axioms`, `make envcheck`, `make proof-metrics`, `make noncomputable`, `make struct-fields`, `make tautologies`, `make instance-sorrys`, `make vacuous-axioms`, `make citation-lint`, `make dashboard-yaml-lint`, `make proof-chain-lint`.

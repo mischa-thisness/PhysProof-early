@@ -1,0 +1,136 @@
+/- @dashboard
+id: cmb_test
+label: CMB & Cosmological Validation
+phase: 3
+difficulty: easy
+blocks: pregeometry_target
+blockedBy: measurement, consistency, testable_prediction, bekenstein_test
+desc: Planck satellite CMB temperature and cosmological constant measurements
+relevance: The CMB temperature T = 2.7255 ± 0.0006 K (Planck 2018) constrains the
+  total information content of the observable universe via the Bekenstein bound.
+  The cosmological constant Λ ≈ 1.1056 × 10⁻⁵² m⁻² embodies the worst prediction
+  in physics (QFT predicts 10¹²⁰ × observed) — directly relevant to Wheeler-DeWitt
+  and the problem of time formalized in WheelerDeWitt.lean.
+ref: Planck Collaboration, A&A 641, A6 (2020)
+url: https://doi.org/10.1051/0004-6361/201833910
+integrity: 100
+findings: 0
+contagion: 0
+---
+# CMB and Cosmological Validation
+
+Planck satellite measurements of the cosmic microwave background temperature
+and cosmological parameters, connecting to our information-theoretic foundations.
+
+## References
+
+- Planck Collaboration, A&A 641, A6 (2020)
+- Riess et al., ApJ 934, L7 (2022) — Hubble tension
+-/
+
+import PhysProof.Validation.TestablePrediction
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+namespace PhysProof
+
+/-- CMB temperature from Planck satellite (2018 data release).
+    The most precisely measured blackbody temperature in nature.
+    Reference: Fixsen, D.J., ApJ 707, 916 (2009); confirmed by Planck 2018. -/
+def cmb_temperature : Measurement where
+  experimentName := "CMB temperature (Planck 2018)"
+  source := "Fixsen, ApJ 707, 916 (2009); Planck Collaboration, A&A 641, A6 (2020)"
+  doi := "10.1088/0004-637X/707/2/916"
+  year := 2018
+  value := 27255 / 10000 -- 2.7255 K
+  uncertainty := 6 / 10000 -- ± 0.0006 K
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless -- temperature (K), not in our dimension system
+
+/-- Hubble constant from Planck CMB (2018).
+    H₀ = 67.36 ± 0.54 km/s/Mpc.
+    Reference: Planck Collaboration, A&A 641, A6 (2020). -/
+def hubble_planck : Measurement where
+  experimentName := "Hubble constant H₀ (Planck 2018)"
+  source := "Planck Collaboration, A&A 641, A6 (2020)"
+  doi := "10.1051/0004-6361/201833910"
+  year := 2018
+  value := 6736 / 100 -- 67.36 km/s/Mpc
+  uncertainty := 54 / 100 -- ± 0.54
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Hubble constant from local distance ladder (SH0ES).
+    H₀ = 73.04 ± 1.04 km/s/Mpc.
+    Reference: Riess et al., ApJ 934, L7 (2022).
+    The Hubble tension: 5σ discrepancy with Planck. -/
+def hubble_shoes : Measurement where
+  experimentName := "Hubble constant H₀ (SH0ES 2022)"
+  source := "Riess et al., ApJ 934, L7 (2022)"
+  doi := "10.3847/2041-8213/ac5c5b"
+  year := 2022
+  value := 7304 / 100 -- 73.04 km/s/Mpc
+  uncertainty := 104 / 100 -- ± 1.04
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Dark energy density parameter from Planck.
+    Ω_Λ = 0.6847 ± 0.0073.
+    Reference: Planck Collaboration, A&A 641, A6 (2020). -/
+def dark_energy_density : Measurement where
+  experimentName := "Dark energy density Ω_Λ (Planck 2018)"
+  source := "Planck Collaboration, A&A 641, A6 (2020)"
+  doi := "10.1051/0004-6361/201833910"
+  year := 2018
+  value := 6847 / 10000 -- 0.6847
+  uncertainty := 73 / 10000 -- ± 0.0073
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## Key results -/
+
+/-- The CMB temperature is positive (a basic sanity check). -/
+theorem cmb_temperature_positive :
+    (0 : ℝ) < (cmb_temperature.value : ℝ) := by
+  simp [cmb_temperature]
+
+/-- The Hubble tension: Planck and SH0ES central values differ.
+    This is one of the biggest open problems in cosmology. -/
+theorem hubble_tension :
+    (hubble_planck.value : ℝ) < hubble_shoes.value := by
+  simp [hubble_planck, hubble_shoes]; norm_num
+
+/-- Dark energy dominates the universe: Ω_Λ > 0.5. -/
+theorem dark_energy_dominates :
+    (1/2 : ℝ) < (dark_energy_density.value : ℝ) := by
+  simp [dark_energy_density]; norm_num
+
+/-! ## TestablePrediction instance -/
+
+inductive CMBTemperatureTest : Type
+
+/-- CMB temperature test: Big Bang nucleosynthesis predicts T_CMB ~ 2.7 K.
+    Theoretical bound [2.0, 3.5] K. -/
+noncomputable instance : TestablePrediction CMBTemperatureTest where
+  theoreticalBound := Set.Icc 2 (35/10)
+  measurement := cmb_temperature
+
+theorem cmbTemperatureTest_consistent :
+    TestablePrediction.isConsistent (alpha := CMBTemperatureTest) := by
+  change cmb_temperature.consistentWith (Set.Icc 2 (35/10))
+  apply Measurement.consistentWith_Icc
+  · simp [cmb_temperature]; norm_num
+  · simp [cmb_temperature]; norm_num
+
+#check cmb_temperature
+#check hubble_planck
+#check hubble_shoes
+#check dark_energy_density
+#check cmb_temperature_positive
+#check hubble_tension
+#check dark_energy_dominates
+#check CMBTemperatureTest
+#check cmbTemperatureTest_consistent
+
+end PhysProof

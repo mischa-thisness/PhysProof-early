@@ -1,0 +1,169 @@
+/- @dashboard
+id: asymptotic_freedom_test
+label: Asymptotic Freedom Validation
+phase: 4
+difficulty: easy
+blocks: ym_mass_gap
+blockedBy: measurement, consistency, testable_prediction, qcd_test
+desc: Running of α_s from 1.78 GeV to 1 TeV — asymptotic freedom confirmed by LHC
+relevance: Asymptotic freedom (α_s → 0 at high energy) is the defining property of
+  non-abelian gauge theories formalized in RenormalizationGroup.lean. The running of
+  α_s measured at 10+ energy scales by CMS and ATLAS confirms β₀ < 0 for SU(3),
+  which is essential for the Yang-Mills mass gap — confinement at low energies
+  requires the coupling to grow, which is the flip side of asymptotic freedom.
+ref: CMS Collaboration, Eur. Phys. J. C 75, 186 (2015); ATLAS (2024)
+url: https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf
+integrity: 100
+findings: 0
+contagion: 0
+---
+# Asymptotic Freedom and Running Coupling Validation
+
+The running of α_s across energy scales, confirming asymptotic freedom
+(β₀ < 0 for SU(3)) — the foundation for confinement and the mass gap.
+
+## Main definitions
+
+- `alpha_s_tau` : α_s(m_τ) = 0.330 ± 0.014 (from tau decays)
+- `alpha_s_mz`  : α_s(M_Z) = 0.1180 ± 0.0009 (PDG 2024 world average)
+- `alpha_s_1tev` : α_s(1 TeV) ≈ 0.0876 (CMS jet measurements)
+- `alpha1_inv_mz`, `alpha2_inv_mz` : inverse EW couplings at M_Z
+
+## References
+
+- PDG 2024: Running of α_s review
+- CMS: Eur. Phys. J. C 75, 186 (2015)
+-/
+
+import PhysProof.Validation.TestablePrediction
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+namespace PhysProof
+
+/-! ## α_s at multiple energy scales -/
+
+/-- Strong coupling at the tau mass scale.
+    Reference: PDG 2024, from hadronic tau decays. -/
+def alpha_s_tau : Measurement where
+  experimentName := "Strong coupling α_s(m_τ)"
+  source := "PDG 2024, from tau hadronic width"
+  doi := "10.1093/ptep/ptac097"
+  year := 2024
+  value := 330 / 1000 -- 0.330
+  uncertainty := 14 / 1000 -- ± 0.014
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Strong coupling at the Z mass scale (world average).
+    Reference: PDG 2024. -/
+def alpha_s_mz : Measurement where
+  experimentName := "Strong coupling α_s(M_Z) world average"
+  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi := "10.1093/ptep/ptac097"
+  year := 2024
+  value := 1180 / 10000 -- 0.1180
+  uncertainty := 9 / 10000 -- ± 0.0009
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Strong coupling at 1 TeV from CMS jet cross-section measurements.
+    Reference: CMS, Eur. Phys. J. C 75, 186 (2015). -/
+def alpha_s_1tev : Measurement where
+  experimentName := "Strong coupling α_s(1 TeV) from CMS jets"
+  source := "CMS Collaboration, Eur. Phys. J. C 75, 186 (2015)"
+  doi := "10.1140/epjc/s10052-015-3376-y"
+  year := 2015
+  value := 876 / 10000 -- 0.0876
+  uncertainty := 47 / 10000 -- ± 0.0047
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## Electroweak inverse couplings at M_Z (for unification) -/
+
+/-- Inverse U(1)_Y coupling at M_Z in GUT normalization.
+    α₁⁻¹(M_Z) = 59.00 ± 0.02. Reference: PDG 2024, LEP EWWG. -/
+def alpha1_inv_mz : Measurement where
+  experimentName := "Inverse U(1) coupling α₁⁻¹(M_Z)"
+  source := "PDG 2024, LEP Electroweak Working Group"
+  doi := "10.1093/ptep/ptac097"
+  year := 2024
+  value := 5900 / 100 -- 59.00
+  uncertainty := 2 / 100 -- ± 0.02
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Inverse SU(2)_L coupling at M_Z.
+    α₂⁻¹(M_Z) = 29.57 ± 0.02. Reference: PDG 2024. -/
+def alpha2_inv_mz : Measurement where
+  experimentName := "Inverse SU(2) coupling α₂⁻¹(M_Z)"
+  source := "PDG 2024, LEP Electroweak Working Group"
+  doi := "10.1093/ptep/ptac097"
+  year := 2024
+  value := 2957 / 100 -- 29.57
+  uncertainty := 2 / 100 -- ± 0.02
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## Asymptotic freedom: α_s decreases with energy -/
+
+/-- Asymptotic freedom: α_s(m_τ) > α_s(M_Z).
+    The coupling gets WEAKER at higher energies. -/
+theorem asymptotic_freedom_tau_to_z :
+    (alpha_s_mz.value : ℝ) < alpha_s_tau.value := by
+  simp [alpha_s_mz, alpha_s_tau]; norm_num
+
+/-- Asymptotic freedom: α_s(M_Z) > α_s(1 TeV).
+    Continues to decrease at even higher energies. -/
+theorem asymptotic_freedom_z_to_tev :
+    (alpha_s_1tev.value : ℝ) < alpha_s_mz.value := by
+  simp [alpha_s_1tev, alpha_s_mz]; norm_num
+
+/-- Full running: α_s(m_τ) > α_s(M_Z) > α_s(1 TeV).
+    Monotone decrease confirms β₀ < 0 for SU(3). -/
+theorem asymptotic_freedom_full :
+    (alpha_s_1tev.value : ℝ) < alpha_s_mz.value ∧
+    (alpha_s_mz.value : ℝ) < alpha_s_tau.value := by
+  constructor
+  · exact asymptotic_freedom_z_to_tev
+  · exact asymptotic_freedom_tau_to_z
+
+/-! ## GUT coupling convergence check -/
+
+/-- The three inverse couplings are ordered α₂⁻¹ < α₁⁻¹ at M_Z,
+    consistent with their convergence at a high-energy unification scale. -/
+theorem coupling_ordering_at_mz :
+    (alpha2_inv_mz.value : ℝ) < alpha1_inv_mz.value := by
+  simp [alpha2_inv_mz, alpha1_inv_mz]; norm_num
+
+/-! ## TestablePrediction instance -/
+
+inductive AsymptoticFreedomTest : Type
+
+/-- Test: α_s(M_Z) should be in the perturbative regime (0, 0.5).
+    If α_s ≥ 0.5 at M_Z, perturbative QCD would break down. -/
+noncomputable instance : TestablePrediction AsymptoticFreedomTest where
+  theoreticalBound := Set.Icc 0 (1/2)
+  measurement := alpha_s_mz
+
+theorem asymptoticFreedomTest_consistent :
+    TestablePrediction.isConsistent (alpha := AsymptoticFreedomTest) := by
+  change alpha_s_mz.consistentWith (Set.Icc 0 (1/2))
+  apply Measurement.consistentWith_Icc
+  · simp [alpha_s_mz]; norm_num
+  · simp [alpha_s_mz]; norm_num
+
+#check alpha_s_tau
+#check alpha_s_mz
+#check alpha_s_1tev
+#check alpha1_inv_mz
+#check alpha2_inv_mz
+#check asymptotic_freedom_tau_to_z
+#check asymptotic_freedom_z_to_tev
+#check asymptotic_freedom_full
+#check coupling_ordering_at_mz
+#check AsymptoticFreedomTest
+#check asymptoticFreedomTest_consistent
+
+end PhysProof

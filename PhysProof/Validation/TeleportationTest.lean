@@ -1,0 +1,117 @@
+/- @dashboard
+id: teleportation_test
+label: Quantum Teleportation Validation
+phase: 3
+difficulty: easy
+blocks: digital_physics
+blockedBy: measurement, consistency, testable_prediction
+desc: Pan group 1400km teleportation — Born rule probabilities validated operationally
+relevance: Yin et al. (Science 356, 2017) demonstrated quantum teleportation with
+  fidelity F = 0.80 ± 0.01 over 1400 km via the Micius satellite. This exceeds the
+  classical limit of 2/3, confirming that quantum mechanics (and the Born rule we
+  derive from algorithmic probability in BornRuleFromBits.lean) correctly predicts
+  operational probabilities in quantum communication protocols.
+ref: Yin et al., Science 356, 1140-1144 (2017); Ren et al. (2017)
+url: https://doi.org/10.1126/science.aan3211
+integrity: 100
+findings: 0
+contagion: 0
+---
+# Quantum Teleportation Fidelity Validation
+
+Satellite-based quantum teleportation confirming Born rule predictions
+in operational quantum information protocols.
+
+## References
+
+- Yin, J. et al. (2017). "Satellite-based entanglement distribution over 1200
+  kilometers." Science 356, 1140.
+- Ren, J.-G. et al. (2017). "Ground-to-satellite quantum teleportation."
+  Nature 549, 70.
+-/
+
+import PhysProof.Validation.TestablePrediction
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+namespace PhysProof
+
+/-- Satellite quantum teleportation fidelity (Micius, 2017).
+    F = 0.80 ± 0.01 over 1400 km ground-to-satellite distance.
+    The classical fidelity limit is 2/3 ≈ 0.667.
+    Reference: Ren et al., Nature 549, 70-73 (2017). -/
+def teleportation_fidelity : Measurement where
+  experimentName := "Quantum teleportation fidelity (Micius 2017)"
+  source := "Ren et al., Nature 549, 70-73 (2017)"
+  doi := "10.1038/nature23675"
+  year := 2017
+  value := 80 / 100 -- 0.80
+  uncertainty := 1 / 100 -- ± 0.01
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Entanglement distribution distance via Micius satellite.
+    Reference: Yin et al., Science 356, 1140 (2017). -/
+def entanglement_distance : Measurement where
+  experimentName := "Entanglement distribution distance (Micius 2017)"
+  source := "Yin et al., Science 356, 1140-1144 (2017)"
+  doi := "10.1126/science.aan3211"
+  year := 2017
+  value := 1400 -- 1400 km
+  uncertainty := 0
+  uncertainty_nonneg := le_refl 0
+  dimension := Dimension.length_
+
+/-- Google Sycamore quantum supremacy: random circuit sampling fidelity.
+    XEB fidelity 0.002 ± 0.0001 (but this is expected to be small for 53 qubits).
+    Reference: Arute et al., Nature 574, 505 (2019). -/
+def sycamore_xeb : Measurement where
+  experimentName := "Sycamore random circuit XEB fidelity (2019)"
+  source := "Arute et al., Nature 574, 505-510 (2019)"
+  doi := "10.1038/s41586-019-1666-5"
+  year := 2019
+  value := 2 / 1000 -- 0.002
+  uncertainty := 1 / 10000 -- ± 0.0001
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## Key results -/
+
+/-- Teleportation fidelity exceeds the classical limit of 2/3.
+    This is the operational signature of quantum entanglement. -/
+theorem exceeds_classical_limit :
+    (2/3 : ℝ) < (teleportation_fidelity.value : ℝ) - teleportation_fidelity.uncertainty := by
+  simp [teleportation_fidelity]; norm_num
+
+/-- Teleportation fidelity is below 1 (imperfect due to channel noise). -/
+theorem fidelity_below_one :
+    (teleportation_fidelity.value : ℝ) + teleportation_fidelity.uncertainty < 1 := by
+  simp [teleportation_fidelity]; norm_num
+
+/-! ## TestablePrediction instance -/
+
+inductive TeleportationTest : Type
+
+/-- Test: QM predicts teleportation fidelity > 2/3 (classical limit).
+    Theoretical bound: (2/3, 1]. -/
+noncomputable instance : TestablePrediction TeleportationTest where
+  theoreticalBound := Set.Icc (2/3) 1
+  measurement := teleportation_fidelity
+
+theorem teleportationTest_consistent :
+    TestablePrediction.isConsistent (alpha := TeleportationTest) := by
+  change teleportation_fidelity.consistentWith (Set.Icc (2/3) 1)
+  apply Measurement.consistentWith_Icc
+  · simp [teleportation_fidelity]; norm_num
+  · simp [teleportation_fidelity]; norm_num
+
+#check teleportation_fidelity
+#check entanglement_distance
+#check sycamore_xeb
+#check exceeds_classical_limit
+#check fidelity_below_one
+#check TeleportationTest
+#check teleportationTest_consistent
+
+end PhysProof
