@@ -707,8 +707,9 @@ var VIEW_TITLES = {
   live: 'PhysProof \\u2014 Live Activity',
   learn: 'PhysProof \\u2014 Learn',
   data: 'PhysProof \\u2014 Experimental Data',
+  paradigm: 'PhysProof \\u2014 Paradigm',
 };
-var VIEW_IDS = { '/': 'graph', '/live': 'live', '/learn': 'learn', '/data': 'data' };
+var VIEW_IDS = { '/': 'graph', '/live': 'live', '/learn': 'learn', '/data': 'data', '/paradigm': 'paradigm' };
 
 // ============================================================
 // Graph data — layout, fallbacks & node builder
@@ -1144,6 +1145,7 @@ function renderHeader() {
   if (logoTooltipVisible || stracheyVisible) return;
   var navLinks = [
     { href: '/', label: 'Graph', id: 'graph', tip: 'Dependency graph of all proof targets' },
+    { href: '/paradigm', label: 'Paradigm', id: 'paradigm', tip: 'Empirically-certified formal physics methodology' },
     { href: '/live', label: 'Live', id: 'live', tip: 'Real-time session activity feed' },
     { href: '/data', label: 'Data', id: 'data', tip: 'Experimental physics data vs formal predictions' },
     { href: '/learn', label: 'Learn', id: 'learn', tip: 'Diagrams and documents about the project' },
@@ -1194,6 +1196,8 @@ function renderHeader() {
   }
   tabBar.innerHTML = '<a href="/" class="bottom-tab-item' + (currentView === 'graph' ? ' active' : '') + '" data-nav="graph">'
     + '<span class="bottom-tab-icon">&#9638;</span><span>Graph</span></a>'
+    + '<a href="/paradigm" class="bottom-tab-item' + (currentView === 'paradigm' ? ' active' : '') + '" data-nav="paradigm">'
+    + '<span class="bottom-tab-icon">&#9672;</span><span>Paradigm</span></a>'
     + '<a href="/live" class="bottom-tab-item' + (currentView === 'live' ? ' active' : '') + '" data-nav="live">'
     + '<span class="bottom-tab-icon">&#9656;</span><span>Live</span></a>'
     + '<a class="bottom-tab-item' + (currentView === 'journals' ? ' active' : '') + '" data-nav="journals">'
@@ -6075,6 +6079,22 @@ function renderLiveView() {
 }
 
 // ============================================================
+// Paradigm View (stub -- Phase 3 implements full rendering)
+// ============================================================
+
+function renderParadigmView() {
+  var content = document.getElementById('content');
+  if (!content) return;
+  content.innerHTML = '<div style="max-width:800px;margin:40px auto;padding:0 20px;color:var(--text)">'
+    + '<h2 style="color:var(--heading-color);margin-bottom:8px">Paradigm</h2>'
+    + '<p style="color:var(--text2)">Empirically-certified formal physics.</p>'
+    + '<div style="margin-top:24px;padding:16px;border-radius:8px;background:var(--card-bg);border:1px solid var(--border)">'
+    + '<p style="color:var(--text2);margin:0">Loading paradigm data...</p>'
+    + '</div>'
+    + '</div>';
+}
+
+// ============================================================
 // Router & Navigation
 // ============================================================
 
@@ -6107,7 +6127,7 @@ function navigateTo(viewId) {
   }
   currentView = viewId;
   syncAPP();
-  var pathMap = { graph: '/', live: '/live', learn: '/learn', data: '/data' };
+  var pathMap = { graph: '/', live: '/live', learn: '/learn', data: '/data', paradigm: '/paradigm' };
   history.pushState({ view: viewId }, '', pathMap[viewId]);
   document.title = VIEW_TITLES[viewId] || 'PhysProof';
   resetPollInterval();
@@ -9259,8 +9279,8 @@ function refreshFromAPI(apiKey) {
 function renderCurrentView() {
   var content = document.getElementById('content');
   if (content) {
-    content.style.overflow = (currentView === 'learn' || currentView === 'data') ? 'auto' : 'hidden';
-    content.style.padding = (currentView === 'learn' || currentView === 'data') ? '0' : '0 20px';
+    content.style.overflow = (currentView === 'learn' || currentView === 'data' || currentView === 'paradigm') ? 'auto' : 'hidden';
+    content.style.padding = (currentView === 'learn' || currentView === 'data' || currentView === 'paradigm') ? '0' : '0 20px';
   }
   if (currentView === 'graph') {
     renderGraphView();
@@ -9270,6 +9290,8 @@ function renderCurrentView() {
     renderLearnView();
   } else if (currentView === 'data') {
     renderDataView();
+  } else if (currentView === 'paradigm') {
+    renderParadigmView();
   }
 }
 
@@ -9822,6 +9844,8 @@ if (currentView === 'learn') {
   renderLearnView();
 } else if (currentView === 'data') {
   renderDataView();
+} else if (currentView === 'paradigm') {
+  renderParadigmView();
 } else {
   document.getElementById('content').innerHTML = '<div class="loading">Loading PhysProof state...</div>';
 }
