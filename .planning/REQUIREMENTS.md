@@ -1,172 +1,146 @@
-# Requirements: PhysProof Data Verifier
+# Requirements: PhysProof Paradigm Page
 
-**Defined:** 2026-03-26
-**Core Value:** Prove that formal mathematics predicts reality -- every theorem linked to real experimental data, accessible to anyone with curiosity.
+**Defined:** 2026-04-03
+**Core Value:** Every claim on the page must be backed by live codebase data — the page IS the evidence for the methodology it describes.
 
 ## v1 Requirements
 
-### Lean Validation Module
+Requirements for initial release. Each maps to roadmap phases.
 
-- [x] **LEAN-01**: `Measurement` structure encoding rational value +/- uncertainty with `Set.Icc` interval
-- [x] **LEAN-02**: `consistentWith` predicate proving measurement interval is subset of theoretical bound
-- [x] **LEAN-03**: Uncertainty propagation for addition, subtraction, and scalar multiplication
-- [x] **LEAN-04**: Falsifiability pattern -- if measurement violates bound, theory is falsified (contrapositive)
-- [x] **LEAN-05**: Bell/CHSH experimental data encoded (Hensen 2015, Aspect 1982, Giustina 2015, Shalm 2015)
-- [x] **LEAN-06**: `hensen_consistent_with_qm` -- Hensen 2015 S=2.42+/-0.20 is consistent with Tsirelson bound 2*sqrt(2)
-- [x] **LEAN-07**: `hensen_violates_lhv` -- Hensen 2015 S=2.42+/-0.20 violates classical bound S<=2
-- [ ] **LEAN-08**: Bekenstein bound validation with black hole entropy data (Sgr A*, M87*)
-- [x] **LEAN-09**: Spectral theory validation -- hydrogen transition predictions vs CODATA measurements
-- [x] **LEAN-10**: `TestablePrediction` typeclass for reusable theory-vs-experiment pattern
+### Data Pipeline
 
-### Data Pipeline (Cloudflare Worker + KV)
+- [ ] **DATA-01**: Python extraction script produces a single `paradigm-data.json` from sorry-db, contagion-db, validation files, and axiom traces
+- [ ] **DATA-02**: Extraction script computes trust hierarchy (L0-L5 declaration counts, per-level breakdowns)
+- [ ] **DATA-03**: Extraction script computes empirical coverage (physics nodes with/without TestablePrediction paths, coverage percentage)
+- [ ] **DATA-04**: Extraction script extracts validation results (experiment name, theoretical bound, measured value, uncertainty, pass/fail, reference)
+- [ ] **DATA-05**: Extraction script computes axiom health (sorry counts, contagion chain count, True placeholder count, sorry'd instance count, per-declaration details)
+- [ ] **DATA-06**: Extraction script extracts sorry-count-over-time from session journals for sparkline
+- [ ] **DATA-07**: Pre-computed JSON pushed to single `paradigm-data` KV key (~50-80KB) during `make end` via push-dashboard.sh
+- [ ] **DATA-08**: Data freshness timestamp included in JSON and displayed prominently on page
 
-- [x] **DATA-01**: Server-side fetching from PDG API for particle masses and coupling constants
-- [x] **DATA-02**: Server-side fetching from NIST/CODATA for fundamental constants
-- [x] **DATA-03**: KV caching with tiered TTLs (30d PDG, 90d CODATA, 7d HEPData)
-- [x] **DATA-04**: Client-triggered refresh for specific datasets with loading states
-- [x] **DATA-05**: Fallback to bundled data when APIs are unavailable
-- [x] **DATA-06**: `/api/data/:dataset` endpoint returning structured JSON for each dataset
+### Trust Hierarchy
 
-### Narrative Journey (Guided Experience)
+- [ ] **TRUST-01**: Visual L0-L5 trust hierarchy showing Lean kernel, Mathlib, physics hypotheses, theorems, experimental data, validation levels
+- [ ] **TRUST-02**: Each trust level shows declaration count and can be drilled down to list actual declarations
+- [ ] **TRUST-03**: Scrollytelling sticky pyramid that builds layer-by-layer as reader scrolls through each level's narrative explanation
+- [ ] **TRUST-04**: Confidence gradient color system (kernel-verified green, Mathlib-backed blue-green, sorry'd-with-strategy amber, sorry'd-no-strategy red, contagion-poisoned dark red) applied consistently across all sections
 
-- [x] **NAR-01**: 4+ claim cards (mass gap, Bell nonlocality, Bekenstein, spectral theory) each with theorem -> proof -> prediction -> experiment -> verdict flow
-- [x] **NAR-02**: Scrollytelling progression through each claim using Scrollama.js
-- [x] **NAR-03**: Expandable Lean proof snippets with KaTeX-rendered mathematics
-- [x] **NAR-04**: Experimental data points appearing with animated transitions as user scrolls
-- [x] **NAR-05**: Verdict display -- green checkmark with "Nature obeys the bound. Lean proved it. Experiments confirm it."
-- [x] **NAR-06**: Accessible to a curious non-physicist -- plain language explanations alongside formal statements
+### Empirical Coverage
 
-### Data Explorer (Drill-Down)
+- [ ] **EMP-01**: Validation results table showing all 20+ experiment-vs-theory comparisons with pass/fail status, theoretical bounds, measured values, uncertainty ranges
+- [ ] **EMP-02**: Every data point links to its source — .lean file (GitHub URL), experimental paper reference, or database
+- [ ] **EMP-03**: Empirical coverage map showing which physics nodes connect to TestablePrediction instances and which are UNGROUNDED
+- [ ] **EMP-04**: Clickable coverage map nodes — connected nodes trace axiom-to-experiment path, ungrounded nodes show what's needed
+- [ ] **EMP-05**: "Place your bets" prediction widget — reader guesses how many of N predictions pass before validation results are revealed
+- [ ] **EMP-06**: Coverage percentage displayed prominently (X% of physics nodes empirically grounded)
 
-- [x] **EXP-01**: Dataset browser -- click any dataset (PDG, Bell, Lattice QCD, etc.) to see all measurements
-- [x] **EXP-02**: Each measurement links to its Lean proof module and shows formal status
-- [x] **EXP-03**: Cross-reference panel showing which theorems a measurement validates
-- [x] **EXP-04**: Live API refresh button per dataset with visual loading/success/error states
-- [x] **EXP-05**: Toggle between narrative mode and explorer mode
+### Axiom Health
 
-### Live Computation
+- [ ] **HEALTH-01**: Dashboard showing live counts — sorry count, contagion chain count, True placeholder count, sorry'd instance count
+- [ ] **HEALTH-02**: Each count expandable to show the actual declarations with their status and context
+- [ ] **HEALTH-03**: Contagion chain explorer — click a sorry'd definition and watch the "poison" spread through an animated mini dependency graph
+- [ ] **HEALTH-04**: Sorry-count sparkline showing elimination trajectory over time from session journal data, hover for session details
 
-- [x] **LIVE-01**: Fetch latest PDG values and compute whether they fall within Lean-proved bounds in real time
-- [x] **LIVE-02**: Visual comparison: formal bound (from Lean) vs live measurement (from API) with pass/fail indicator
-- [x] **LIVE-03**: Timestamp showing when data was last fetched and from which source
+### Narrative
 
-### Contradiction Detector
+- [ ] **NAR-01**: Scroll-driven narrative flow explaining "empirically-certified formal physics" woven through the data sections
+- [ ] **NAR-02**: Research traditions comparison table — 6 traditions (Popper, van Fraassen, Wightman, de Bruijn, blinded analysis, bootstrap) showing what each contributes and how PhysProof synthesizes them
+- [ ] **NAR-03**: Each tradition row links to live data on the page proving PhysProof implements that tradition
+- [ ] **NAR-04**: Progressive disclosure — expand/collapse on all data sections, hover for context, details-on-demand
+- [ ] **NAR-05**: Inline annotated Lean code snippets — 3-5 representative examples showing what formally verified physics actually looks like (proved theorem, sorry'd theorem with docs, validation file)
 
-- [x] **CTR-01**: "What if this measurement violated the bound?" -- show cascading theorem failures
-- [x] **CTR-02**: D3.js dependency graph visualization with progressive BFS ripple animation (100-200ms per hop)
-- [x] **CTR-03**: Human-impact summary at end of cascade ("the mass of your body depends on this gap existing")
-- [x] **CTR-04**: Interactive -- user can hypothetically adjust a measurement value and see what breaks
+### Infrastructure
 
-### Historical Timeline
-
-- [x] **TIME-01**: Timeline showing when each theorem was mathematically proved vs when experiment confirmed it
-- [x] **TIME-02**: Highlight predictions that came decades before confirmation (e.g., Dirac 1928 -> positron 1932)
-- [x] **TIME-03**: PhysProof formalization dates overlaid -- "and now it's formally verified in Lean4"
-
-### Scientific Visualizations
-
-- [x] **VIZ-01**: D3.js force-directed subgraph for theorem dependencies within each claim
-- [x] **VIZ-02**: Animated proof-to-data pipeline flow (4-stage: Theorem -> Prediction -> Measurement -> Verdict)
-- [x] **VIZ-03**: Uncertainty visualization -- error bars, confidence intervals on measurement points
-- [x] **VIZ-04**: Mass gap pipeline visualization (7-step lattice QCD -> continuum flow) with interactive steps
-
-### Accessibility & Polish
-
-- [ ] **A11Y-01**: Semantic HTML with ARIA roles for all interactive elements
-- [ ] **A11Y-02**: Keyboard navigation for all interactive features
-- [ ] **A11Y-03**: Data table fallbacks for screen readers
-- [ ] **A11Y-04**: `prefers-reduced-motion` support for all animations
-- [ ] **A11Y-05**: Mobile responsive layout (3-col -> 2-col -> 1-col)
+- [ ] **INFRA-01**: `/paradigm` route in Cloudflare Worker serving the page
+- [ ] **INFRA-02**: `/api/paradigm` endpoint returning paradigm-data JSON from KV
+- [ ] **INFRA-03**: Navigation link in main dashboard nav (5th tab: graph, live, journals, data, paradigm)
+- [ ] **INFRA-04**: Loading skeleton shown during KV fetch
+- [ ] **INFRA-05**: Responsive layout — mobile-first, degrades gracefully (scrollytelling to static on small screens)
+- [ ] **INFRA-06**: Dark/light theme matching using existing CSS custom properties
+- [ ] **INFRA-07**: Page integrated into push-dashboard.sh sync pipeline
 
 ## v2 Requirements
 
-### Advanced Lean Validation
+Deferred to future release. Tracked but not in current roadmap.
 
-- **LEAN-V2-01**: Prediction derivation -- derive Rydberg constant from hydrogen Hamiltonian formal structure
-- **LEAN-V2-02**: Multiplication uncertainty propagation (delta(a*b) = |a|*delta(b) + |b|*delta(a) + delta(a)*delta(b))
-- **LEAN-V2-03**: Connection to `CertifiedApproximation.lean` -- bridge computed predictions to experimental data
-- **LEAN-V2-04**: Lattice QCD mass gap data validation (glueball mass ~ 1.71 GeV)
+### Enhanced Interactivity
 
-### Advanced Visualization
+- **V2-01**: Animated page-level transitions between paradigm sections
+- **V2-02**: Keyboard navigation for all interactive elements
+- **V2-03**: URL deep-linking to specific sections/declarations
 
-- **VIZ-V2-01**: Feynman diagram rendering for QFT claims
-- **VIZ-V2-02**: Lattice grid visualization showing Wilson loops and confinement
-- **VIZ-V2-03**: 3D Bloch sphere for quantum state visualization
+### Data Enrichment
 
-### Advanced Data
+- **V2-04**: Automated data ingestion from PDG/NIST databases (replace hardcoded validation data)
+- **V2-05**: LLM adversarial review reports displayed inline
+- **V2-06**: Hypothesis tracking — which validations support which physics hypotheses, confidence accumulation
 
-- **DATA-V2-01**: INSPIRE-HEP integration for literature cross-references with citation counts
-- **DATA-V2-02**: GWOSC gravitational wave event data integration
-- **DATA-V2-03**: Automated data freshness alerts when APIs publish updates
+### Accessibility
+
+- **V2-07**: Full WCAG AAA compliance audit
+- **V2-08**: Screen reader optimized interactive elements
 
 ## Out of Scope
 
 | Feature | Reason |
 |---------|--------|
-| Statistical hypothesis testing (p-values) | Orthogonal to formal verification; would add complexity without mathematical certainty |
-| Floating-point arithmetic in Lean | Unsound; violates PhysProof's correctness guarantee. Use rational throughout |
-| `Decidable` for real comparisons | Impossible in Mathlib; use Prop-valued statements proved by tactics |
-| Automatic unit conversion framework | Premature abstraction; manually convert to natural units |
-| `native_decide` for real comparisons | Requires external ComputableReal dependency; use squaring trick instead |
-| General numerical integration in Lean | Far beyond scope; use `CertifiedApprox` for specific values |
-| Live Lean server for proof interaction | Requires server-side Lean process; use pre-computed proof states in KV instead |
+| Tutorial mode / guided walkthrough | Page explains paradigm, doesn't teach Lean. 10x maintenance cost |
+| Gamification (badges, points) | Signals lack of confidence in content. One exception: prediction widget |
+| 3D / WebGL visualizations | Breaks mobile, excludes screen readers, wrong for 2D data |
+| Real-time WebSocket updates | Data changes per session (4-8hr), not per second. Over-engineering |
+| Social sharing / commenting | Hypothesis annotation layer exists for team. GitHub for discussion |
+| Per-user personalization | All readers need the same explanation. No accounts needed |
+| Full sandbox simulation | Can't meaningfully "play with" Lean proofs without type theory knowledge |
+| PDF export | Page is interactive; PDF loses the value |
+| Observable Plot / heavy chart libraries | ESM incompatible, wrong abstraction, D3 covers everything |
+| Editable data | Breaks "page IS evidence" principle. Read-only from pipeline |
 
 ## Traceability
 
+Which phases cover which requirements. Updated during roadmap creation.
+
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| LEAN-01 | Phase 1 | Complete |
-| LEAN-02 | Phase 1 | Complete |
-| LEAN-03 | Phase 1 | Complete |
-| LEAN-04 | Phase 1 | Complete |
-| LEAN-05 | Phase 2 | Complete |
-| LEAN-06 | Phase 2 | Complete |
-| LEAN-07 | Phase 2 | Complete |
-| LEAN-08 | Phase 3 | Pending |
-| LEAN-09 | Phase 3 | Complete |
-| LEAN-10 | Phase 4 | Complete |
-| DATA-01 | Phase 5, Plan 1 | Complete |
-| DATA-02 | Phase 5, Plan 1 | Complete |
-| DATA-03 | Phase 5, Plan 1 | Complete |
-| DATA-04 | Phase 5 | Complete |
-| DATA-05 | Phase 5, Plan 1 | Complete |
-| DATA-06 | Phase 5, Plan 1 | Complete |
-| NAR-01 | Phase 6 | Complete |
-| NAR-02 | Phase 6 | Complete |
-| NAR-03 | Phase 6 | Complete |
-| NAR-04 | Phase 6 | Complete |
-| NAR-05 | Phase 6 | Complete |
-| NAR-06 | Phase 6 | Complete |
-| VIZ-01 | Phase 7 | Complete |
-| VIZ-02 | Phase 7 | Complete |
-| VIZ-03 | Phase 7 | Complete |
-| EXP-01 | Phase 8 | Complete |
-| EXP-02 | Phase 8 | Complete |
-| EXP-03 | Phase 8 | Complete |
-| EXP-04 | Phase 8 | Complete |
-| EXP-05 | Phase 8 | Complete |
-| LIVE-01 | Phase 9 | Complete |
-| LIVE-02 | Phase 9 | Complete |
-| LIVE-03 | Phase 9 | Complete |
-| CTR-01 | Phase 10 | Complete |
-| CTR-02 | Phase 10 | Complete |
-| CTR-03 | Phase 10 | Complete |
-| CTR-04 | Phase 10 | Complete |
-| TIME-01 | Phase 11 | Complete |
-| TIME-02 | Phase 11 | Complete |
-| TIME-03 | Phase 11 | Complete |
-| VIZ-04 | Phase 12 | Complete |
-| A11Y-01 | Phase 13 | Pending |
-| A11Y-02 | Phase 13 | Pending |
-| A11Y-03 | Phase 13 | Pending |
-| A11Y-04 | Phase 13 | Pending |
-| A11Y-05 | Phase 13 | Pending |
+| DATA-01 | TBD | Pending |
+| DATA-02 | TBD | Pending |
+| DATA-03 | TBD | Pending |
+| DATA-04 | TBD | Pending |
+| DATA-05 | TBD | Pending |
+| DATA-06 | TBD | Pending |
+| DATA-07 | TBD | Pending |
+| DATA-08 | TBD | Pending |
+| TRUST-01 | TBD | Pending |
+| TRUST-02 | TBD | Pending |
+| TRUST-03 | TBD | Pending |
+| TRUST-04 | TBD | Pending |
+| EMP-01 | TBD | Pending |
+| EMP-02 | TBD | Pending |
+| EMP-03 | TBD | Pending |
+| EMP-04 | TBD | Pending |
+| EMP-05 | TBD | Pending |
+| EMP-06 | TBD | Pending |
+| HEALTH-01 | TBD | Pending |
+| HEALTH-02 | TBD | Pending |
+| HEALTH-03 | TBD | Pending |
+| HEALTH-04 | TBD | Pending |
+| NAR-01 | TBD | Pending |
+| NAR-02 | TBD | Pending |
+| NAR-03 | TBD | Pending |
+| NAR-04 | TBD | Pending |
+| NAR-05 | TBD | Pending |
+| INFRA-01 | TBD | Pending |
+| INFRA-02 | TBD | Pending |
+| INFRA-03 | TBD | Pending |
+| INFRA-04 | TBD | Pending |
+| INFRA-05 | TBD | Pending |
+| INFRA-06 | TBD | Pending |
+| INFRA-07 | TBD | Pending |
 
 **Coverage:**
-- v1 requirements: 46 total
-- Mapped to phases: 46
-- Unmapped: 0
+- v1 requirements: 34 total
+- Mapped to phases: 0
+- Unmapped: 34
 
 ---
-*Requirements defined: 2026-03-26*
-*Last updated: 2026-03-26 after roadmap creation (13 phases)*
+*Requirements defined: 2026-04-03*
+*Last updated: 2026-04-03 after initial definition*
