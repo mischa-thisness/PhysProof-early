@@ -93,6 +93,9 @@ except: print('?|?|?|?|?')
 " 2>/dev/null || echo "?|?|?|?|?")
 IFS='|' read -r TOTAL DONE READY BLOCKED STUCK <<< "$STATS"
 
+# Count weak axioms (bare Prop fields suppressed via @[nolint barePropField])
+WEAK_AXIOMS=$(grep -rc '@\[nolint.*barePropField' PhysProof/ --include="*.lean" 2>/dev/null | grep -v ':0$' | cut -d: -f2 | paste -sd+ | bc 2>/dev/null || echo "0")
+
 # ══════════════════════════════════════════════════════════════════════
 # STEPS 4-8: PARALLEL INTEGRITY CHECKS + DATA GATHERING
 #
@@ -206,6 +209,12 @@ PID_DASHBOARD_YAML=$!
 ) > "$TMPDIR_SESSION/proof-chain-lint.out" &
 PID_PROOF_CHAIN=$!
 
+# 4s. @[nolint] suppression audit (detect new suppressions)
+(
+    bash scripts/nolint-audit.sh --check 2>/dev/null || echo "(nolint audit failed)"
+) > "$TMPDIR_SESSION/nolint-audit.out" &
+PID_NOLINT=$!
+
 # 4i. #lint (Wave 3 — slowest check, start early so it overlaps everything)
 (
     bash scripts/run-lint.sh --summary 2>/dev/null || echo "(lint check failed)"
@@ -275,8 +284,9 @@ wait $PID_VACUOUS_AXIOMS || { echo "   (vacuous axioms failed)"; PARALLEL_FAILUR
 wait $PID_CITATION_LINT  || { echo "   (citation lint failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_DASHBOARD_YAML || { echo "   (dashboard yaml lint failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_PROOF_CHAIN    || { echo "   (proof chain lint failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_NOLINT         || { echo "   (nolint audit failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 
-echo "   Wave 1 complete (16 checks)"
+echo "   Wave 1 complete (17 checks)"
 
 # Read Wave 1 results into variables
 AUDIT_SUMMARY=$(cat "$TMPDIR_SESSION/audit.out")
@@ -301,6 +311,7 @@ VACUOUS_AXIOMS_OUT=$(cat "$TMPDIR_SESSION/vacuous-axioms.out")
 CITATION_LINT_OUT=$(cat "$TMPDIR_SESSION/citation-lint.out")
 DASHBOARD_YAML_OUT=$(cat "$TMPDIR_SESSION/dashboard-yaml-lint.out")
 PROOF_CHAIN_OUT=$(cat "$TMPDIR_SESSION/proof-chain-lint.out")
+NOLINT_AUDIT_OUT=$(cat "$TMPDIR_SESSION/nolint-audit.out")
 
 # Steps 5-8 data gathering
 wait $PID_TARGETS     || { echo "   (targets failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
@@ -504,6 +515,7 @@ $([ -n "$BUILD_ERRORS" ] && echo "" && echo '```' && echo "$BUILD_ERRORS" && ech
 | Blocked | $BLOCKED |
 | Stuck | $STUCK |
 | Raw sorry tokens | $SORRY_COUNT |
+| Weak axioms (bare Prop) | $WEAK_AXIOMS |
 
 ## Integrity check (21 dimensions)
 
@@ -569,6 +581,9 @@ $DASHBOARD_YAML_OUT
 
 ### Proof chain lint (DAG vs sorry-db consistency)
 $PROOF_CHAIN_OUT
+
+### @[nolint] suppression audit
+$NOLINT_AUDIT_OUT
 
 ## Top proof targets (ranked by impact)
 $TARGETS
@@ -743,6 +758,7 @@ echo "  | Session $SESSION_ID ready    (${ELAPSED}s)          |"
 echo "  +-----------------------------------------+"
 echo "  Build:    $([ "$ERRORS" -eq 0 ] && echo "clean$([ "$BUILD_CACHED" = true ] && echo ' (cached)')" || echo "$ERRORS errors — FIX FIRST")"
 echo "  Sorry's:  $TOTAL open, $DONE done, $READY ready"
+echo "  Weak:     $WEAK_AXIOMS bare-Prop structures (not sorrys, but vacuously satisfiable)"
 echo "  Briefing: .session-briefing.md (${BRIEFING_KB}KB)"
 echo "  Journal:  $SESSION_FILE"
 echo ""

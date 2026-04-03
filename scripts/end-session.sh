@@ -200,6 +200,12 @@ print(m.group(1) if m else '0')
 ) > "$TMPDIR_END/vacuous-axioms-count" &
 PID_VACUOUS_AXIOMS=$!
 
+# 11. @[nolint] suppression audit (detect new suppressions)
+(
+    bash scripts/nolint-audit.sh --check 2>/dev/null || echo "(nolint audit failed)"
+) > "$TMPDIR_END/nolint-audit" &
+PID_NOLINT=$!
+
 # Wait for Phase A — core integrity steps count failures; non-critical steps just warn
 wait $PID_SORRY      || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: sorry scan failed"; }
 wait $PID_REFS       || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: reference scan failed"; }
@@ -211,6 +217,7 @@ wait $PID_STRUCT_FIELDS || echo "  (structure field audit failed)"
 wait $PID_INSTANCE_SORRYS || echo "  (instance sorry audit failed)"
 wait $PID_TAUTOLOGIES || echo "  (tautology audit failed)"
 wait $PID_VACUOUS_AXIOMS || echo "  (vacuous axiom audit failed)"
+wait $PID_NOLINT         || echo "  (nolint audit failed)"
 
 # Read Phase A results
 IFS='|' read -r TOTAL DONE READY < "$TMPDIR_END/sorry-stats" || { TOTAL=0; DONE=0; READY=0; }
@@ -231,6 +238,7 @@ VACUOUS_AXIOMS_COUNT=$(cat "$TMPDIR_END/vacuous-axioms-count" 2>/dev/null || ech
 VACUOUS_AXIOMS_COUNT="${VACUOUS_AXIOMS_COUNT//[!0-9]/}"; VACUOUS_AXIOMS_COUNT="${VACUOUS_AXIOMS_COUNT:-0}"
 TAUTOLOGY_COUNT="${TAUTOLOGY_COUNT//[!0-9]/}"; TAUTOLOGY_COUNT="${TAUTOLOGY_COUNT:-0}"
 FALSE_DONE_COUNT="${FALSE_DONE_COUNT//[!0-9]/}"; FALSE_DONE_COUNT="${FALSE_DONE_COUNT:-0}"
+NOLINT_AUDIT_OUT=$(cat "$TMPDIR_END/nolint-audit" 2>/dev/null || echo "")
 
 NEW_PROOFS=$((DONE - BEFORE_DONE))
 echo "  Sorry: $TOTAL open, $DONE done (+$NEW_PROOFS this session), $READY ready"
@@ -293,6 +301,15 @@ if [ "$FALSE_DONE_COUNT" -gt 0 ] 2>/dev/null; then
     INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
 else
     echo "  Tautologies: $TAUTOLOGY_COUNT (0 false-done)"
+fi
+
+# @[nolint] suppression regression
+if echo "$NOLINT_AUDIT_OUT" | grep -q "NEW @\[nolint\]" 2>/dev/null; then
+    echo "  !! NEW @[nolint] SUPPRESSIONS — someone bypassed a linter"
+    echo "$NOLINT_AUDIT_OUT" | grep "^  +" | head -5
+    INTEGRITY_WARNINGS=$((INTEGRITY_WARNINGS + 1))
+else
+    echo "  Nolint: no new suppressions"
 fi
 
 if [ "$INTEGRITY_WARNINGS" -gt 0 ]; then
@@ -703,6 +720,8 @@ fi
 echo "|   Done:   $(printf '%-30s' "$DONE (of $((TOTAL + DONE)))")|"
 echo "|   Open:   $(printf '%-30s' "$TOTAL remaining")|"
 echo "|   Ready:  $(printf '%-30s' "$READY for next session")|"
+WEAK_AXIOMS=$(grep -rc '@\[nolint.*barePropField' PhysProof/ --include="*.lean" 2>/dev/null | grep -v ':0$' | cut -d: -f2 | paste -sd+ | bc 2>/dev/null || echo "0")
+echo "|   Weak:   $(printf '%-30s' "$WEAK_AXIOMS bare-Prop structures")|"
 if [ "$INTEGRITY_WARNINGS" -gt 0 ]; then
 echo "|                                          |"
 echo "|   ⚠ $INTEGRITY_WARNINGS integrity warning(s)               |"

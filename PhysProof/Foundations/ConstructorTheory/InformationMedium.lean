@@ -68,6 +68,7 @@ import Mathlib.Data.Set.Prod
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.ProdL2
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Linter
 
 /- REFERENCES
 PAPER: Deutsch & Marletto 2015
@@ -110,6 +111,7 @@ A substrate satisfying all three is a CLASSICAL information medium.
 A substrate satisfying only 1 and 2 is a QUANTUM information medium.
 
 Reference: Deutsch & Marletto (2015), Definition 4.1. -/
+@[nolint barePropField]
 structure InformationMedium (S : Type*) where
   /-- The set of "sharp" attributes (distinguishable states). -/
   attributes : Set (Attribute S)

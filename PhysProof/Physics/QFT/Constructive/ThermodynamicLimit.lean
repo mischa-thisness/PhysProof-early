@@ -62,6 +62,7 @@ import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Linter
 
 noncomputable section
 
@@ -371,6 +372,7 @@ once the proof infrastructure is available. The construction requires:
 4. Transfer of the exponential decay bound to the limit
 
 Reference: Glimm & Jaffe, Quantum Physics, Thm 18.1.1, 18.2.2, 18.2.3. -/
+@[nolint sorryInDef]
 noncomputable def thermodynamic_limit_full (d : ℕ) (hd : 2 ≤ d)
     (Δ₀ : ℝ) (hΔ₀ : 0 < Δ₀)
     (family : FiniteVolumeSchwingerFamily d)

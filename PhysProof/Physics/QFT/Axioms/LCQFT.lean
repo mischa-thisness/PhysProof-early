@@ -19,6 +19,7 @@ import Mathlib.CategoryTheory.Functor.Basic
 import Mathlib.CategoryTheory.NatTrans
 import PhysProof.Physics.QFT.Axioms.HaagKastler
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Linter
 /-!
 # Locally Covariant Quantum Field Theory
 
@@ -72,6 +73,7 @@ causality), and (2) causal intervals J⁺(p) ∩ J⁻(q) are compact.
 Equivalent characterization (Bernal-Sanchez 2003): M admits a Cauchy
 surface — a spacelike hypersurface that every inextendible causal curve
 crosses exactly once. -/
+@[nolint barePropField]
 structure GlobHypSpacetime where
   /-- The underlying set of spacetime points -/
   carrier : Type*
@@ -88,6 +90,7 @@ For LCQFT to work, morphisms must preserve:
 1. The causal structure (order-preserving)
 2. The metric (isometric)
 3. Causal convexity (no "shortcuts" through the complement) -/
+@[nolint barePropField]
 structure LocMorphism (M N : GlobHypSpacetime) where
   /-- The embedding map -/
   map : M.carrier → N.carrier
@@ -143,6 +146,7 @@ structure LocCovQFT where
 if their images have no causal relation in N. This is axiomatized as a
 predicate on morphism pairs — filling it with a real causal structure
 definition requires a Lorentzian metric on N.carrier. -/
+@[nolint sorryInDef]
 def SpacelikeSeparated (_M₁ _M₂ N : GlobHypSpacetime)
     (_f₁ : LocMorphism _M₁ N) (_f₂ : LocMorphism _M₂ N) : Prop := sorry
   -- SORRY STATUS: Requires causal structure (future/past cones) on GlobHypSpacetime
@@ -152,6 +156,7 @@ def SpacelikeSeparated (_M₁ _M₂ N : GlobHypSpacetime)
 /-- A Loc morphism f : M → N is a **Cauchy morphism** if the image f(M)
 contains a Cauchy surface of N. Cauchy morphisms capture the idea that
 the sub-spacetime M is "large enough" to determine all of N. -/
+@[nolint sorryInDef]
 def IsCauchyMorphism (_M N : GlobHypSpacetime) (_f : LocMorphism _M N) : Prop := sorry
   -- SORRY STATUS: Requires Cauchy surface formalization
   -- DIFFICULTY: Hard (needs spacelike hypersurface definition)
@@ -287,4 +292,7 @@ end PhysProof.LCQFT
 -- relative_cauchy_evolution depend transitively on sorry'd SpacelikeSeparated
 -- and IsCauchyMorphism definitions (added in C6 restructuring of LocCovQFTTheory).
 -- Guards can be restored once those definitions are proved.
+assert_no_sorry haagKastler_is_lcqft_on_minkowski
+assert_no_sorry minkowski_recovers_poincare
+assert_no_sorry relative_cauchy_evolution
 -- ============================================================

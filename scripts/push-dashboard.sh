@@ -224,6 +224,16 @@ for node in audit_db['nodes']:
         node['integrity'] = min(p, a) if min(p, a) < 50 else round(0.6 * p + 0.4 * a)
 
 # Add auto check summary stats
+import subprocess
+weak_axiom_count = 0
+try:
+    result = subprocess.run(
+        ['grep', '-rc', '@[nolint.*barePropField', 'PhysProof/', '--include=*.lean'],
+        capture_output=True, text=True)
+    weak_axiom_count = sum(int(l.split(':')[1]) for l in result.stdout.strip().split('\n') if ':' in l and not l.endswith(':0'))
+except Exception:
+    pass
+
 audit_db['auto_checks'] = {
     'struct_fields': sf.get('total', 0),
     'tautologies': taut.get('total', 0),
@@ -231,12 +241,13 @@ audit_db['auto_checks'] = {
     'instance_sorrys': inst.get('total_instances', 0),
     'instance_sorry_fields': inst.get('total_sorry_fields', 0),
     'tainted_files': sum(1 for s in per_file_scores.values() if s.get('tainted')),
+    'weak_axioms': weak_axiom_count,
 }
 
 claude_md = ''
 if os.path.isfile('CLAUDE.md'):
     with open('CLAUDE.md') as f:
-        claude_md = f.read()[:50000]
+        claude_md = f.read()[:130000]
 
 readme = ''
 if os.path.isfile('README.md'):

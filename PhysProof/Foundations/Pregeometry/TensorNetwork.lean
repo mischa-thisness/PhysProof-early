@@ -126,6 +126,7 @@ geometry determines boundary entanglement via minimal cuts.
 
 The HaPPY code proves the discrete Ryu-Takayanagi formula exactly:
 S(A) = |minimal cut separating A from Ā| × log(χ) -/
+@[nolint barePropField]
 structure HaPPYCode where
   /-- Number of bulk vertices -/
   numBulk : ℕ

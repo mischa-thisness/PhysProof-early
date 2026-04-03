@@ -213,6 +213,7 @@ with additional metadata for the elaborator).
 - `defeqs d`: asserts definitional equality `d` holds in this environment
 
 Reference: arXiv:2403.14064, Section 5 (VEnv) -/
+@[nolint barePropField]
 structure VEnv where
   /-- Map from names to their declarations -/
   constants : Lean.Name → Option (Option VConstant)

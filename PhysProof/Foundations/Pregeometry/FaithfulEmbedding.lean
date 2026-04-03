@@ -55,6 +55,7 @@ properties needed for causal set embedding. This structure captures:
 - A dimension
 - A causal order (from the Lorentzian metric)
 - A volume measure (from the metric determinant) -/
+@[nolint barePropField]
 structure LorentzianManifold where
   /-- The underlying set of spacetime points -/
   carrier : Type*

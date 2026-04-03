@@ -111,8 +111,8 @@ body {
 .strachey-dots { color: var(--text3); letter-spacing: 2px; }
 .strachey-dots:hover { color: var(--text2); }
 .strachey-tooltip {
-  display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); z-index: 1000;
-  margin-top: 10px; width: 520px;
+  display: none; position: fixed; z-index: 1000;
+  width: 520px;
   background: var(--bg1); border: 3px solid var(--amber); border-radius: 10px;
   padding: 20px 24px; font-size: 11.5px; line-height: 1.65; color: var(--text);
   box-shadow: var(--modal-shadow);

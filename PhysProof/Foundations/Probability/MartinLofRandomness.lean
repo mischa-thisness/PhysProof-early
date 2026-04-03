@@ -77,6 +77,7 @@ import Mathlib.Data.Set.Card
 import Mathlib.Data.Set.Finite.Range
 import Mathlib.Data.List.Basic
 import Mathlib.Order.Interval.Set.Nat
+import PhysProof.Linter
 
 /- REFERENCES
 PAPER: Martin-Loef 1966
@@ -181,6 +182,7 @@ measure at most 2^{n-m} · 2^{-n} = 2^{-m}.
 
 Reference: Martin-Löf (1966), Definition 1;
            Li & Vitanyi (2019), Definition 2.4.1. -/
+@[nolint barePropField]
 structure MLTest where
   /-- The m-th level of the test: a set of "suspicious" sequences. -/
   level : ℕ → Set InfSequence

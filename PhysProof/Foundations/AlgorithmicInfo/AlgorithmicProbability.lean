@@ -111,7 +111,7 @@ This is required for the Solomonoff prior to be a valid probability
 distribution (i.e., to sum to at most 1).
 
 Reference: Kraft's inequality; Li & Vitanyi (2019), Section 1.11. -/
-@[nolint vacuousDecl]
+@[nolint vacuousDecl barePropField]
 structure PrefixFreeSet where
   /-- The set of valid program codes (as natural numbers encoding bitstrings). -/
   programs : Set ℕ

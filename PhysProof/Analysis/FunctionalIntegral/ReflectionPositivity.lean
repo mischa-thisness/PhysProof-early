@@ -64,6 +64,7 @@ import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Linter
 
 /- REFERENCES
 PAPER: Osterwalder & Schrader, Axioms for Euclidean Green's Functions, Comm. Math. Phys. 31 (1973) 83-112
@@ -369,6 +370,7 @@ def timeTranslateTestFn (t : ℝ) (f : EuclideanSpace ℝ (Fin 4) → ℝ) :
 
     Reference: Glimm & Jaffe, *Quantum Physics*, Ch. 6.1
       https://doi.org/10.1007/978-1-4612-4728-9 -/
+@[nolint sorryInDef]
 noncomputable def OSHamiltonian (rp : ReflectionPositive) :
     OSHilbertSpace rp → OSHilbertSpace rp := by
   -- gemini-suggest: use the `infinitesimalGenerator` from `PhysProof.Analysis.UnboundedOperator.Semigroup` to define the Hamiltonian as the generator of the time-translation contraction semigroup on the OS Hilbert space.

@@ -135,7 +135,7 @@ definition upstream.
 
 Use `@[nolint sorryInDef]` to suppress for known cases (e.g., placeholder
 definitions awaiting upstream infrastructure). -/
-@[env_linter disabled] public def sorryInDef : Batteries.Tactic.Lint.Linter where
+@[env_linter] public def sorryInDef : Batteries.Tactic.Lint.Linter where
   test := checkSorryInDef
   noErrorsFound := "No sorry'd definitions found in PhysProof."
   errorsFound := "SORRY IN DEFINITIONS FOUND. These definitions have sorry in \
@@ -194,7 +194,7 @@ Examples NOT caught (these are specific propositions, which is fine):
 - `inst : Fintype α` — typeclass constraint
 
 Use `@[nolint barePropField]` to suppress for intentional cases. -/
-@[env_linter disabled] public def barePropField : Batteries.Tactic.Lint.Linter where
+@[env_linter] public def barePropField : Batteries.Tactic.Lint.Linter where
   test := checkBarePropField
   noErrorsFound := "No structures with bare Prop fields found in PhysProof."
   errorsFound := "BARE PROP FIELDS FOUND. These structure fields have type `Prop` \

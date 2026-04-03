@@ -153,6 +153,7 @@ import PhysProof.Physics.QFT.FreeField.FockSpace
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Foundations.PhysicalConstants
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Linter
 
 namespace PhysProof
 
@@ -673,6 +674,7 @@ noncomputable def segalFieldFn (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
 
     φ(f) maps n-particle states to superpositions of (n−1)- and
     (n+1)-particle states. -/
+@[nolint sorryInDef]
 noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
     WightmanTheory Unit (ScalarFockSpace m hm) where
   separable := sorry

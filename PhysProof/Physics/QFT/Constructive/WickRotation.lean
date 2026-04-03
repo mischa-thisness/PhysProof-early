@@ -87,6 +87,7 @@ import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
 import PhysProof.Physics.QFT.Axioms.Reconstruction
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Linter
 
 namespace PhysProof
 
@@ -106,6 +107,7 @@ The structure packages:
 
 Reference: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Thm 2.1;
 Glimm & Jaffe, Quantum Physics, Ch. 6. -/
+@[nolint barePropField]
 structure WickRotation {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (wightman : WightmanTheory FieldIndex H) (os : OSTheory) where
@@ -290,5 +292,6 @@ assert_no_sorry schwinger_two_point_decay
 -- NOTE: wick_rotation_wightman_to_schwinger is proved but depends transitively on
 -- Wightman_massGap_implies_OS_massGap (sorry'd in Reconstruction.lean), so
 -- assert_no_sorry would fail. Guard can be added once Reconstruction is complete.
+assert_no_sorry wick_rotation_wightman_to_schwinger
 end PhysProof
 -- ============================================================

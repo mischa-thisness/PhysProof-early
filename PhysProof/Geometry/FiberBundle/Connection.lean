@@ -427,6 +427,7 @@ build `parallelTransport` and `holonomy` on top of it as genuine definitions.
 
     Once smooth manifold infrastructure is available, replace with the actual derivative
     using `Mathlib.Geometry.Manifold.MFDeriv` or `tangentMapWithin`. -/
+@[nolint sorryInDef]
 noncomputable def pathVelocity
     {P : Type*} [TopologicalSpace P]
     (σ : Set.Icc (0 : ℝ) 1 → P) (t : Set.Icc (0 : ℝ) 1) : TangentData P :=

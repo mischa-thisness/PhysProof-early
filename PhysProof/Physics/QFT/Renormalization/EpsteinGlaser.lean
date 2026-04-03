@@ -90,6 +90,7 @@ PAPER: Hormander 1971
 import Mathlib.Analysis.Distribution.SchwartzSpace.Deriv
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Linter
 
 open Filter Set Topology
 
@@ -175,6 +176,7 @@ theorem distribution_extension_exists
     on test functions f : R^{4n} -> R. The inductive Bogoliubov construction
     builds T_n from T_1, ..., T_{n-1} via causal factorization, with
     renormalization as the extension to coincident points. -/
+@[nolint sorryInDef]
 noncomputable def timeOrderedProduct (n : ℕ) :
     (EuclideanSpace ℝ (Fin (4 * n)) → ℝ) → ℝ :=
   sorry

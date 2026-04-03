@@ -517,6 +517,7 @@ theorem DynkinType.dim_pos : ∀ τ : DynkinType, 0 < τ.dim := by
 /-- A compact simple Lie group has Dynkin type τ if its root system is isomorphic
     to the root system of τ. This is a sorry'd Prop -- the classification itself
     is the content, not its definition. -/
+@[nolint sorryInDef]
 def HasDynkinType (G : Type*) [TopologicalSpace G] [Group G]
     [CompactSimpleLieGroup G] (τ : DynkinType) : Prop := sorry
   -- gemini-suggest: Use `Mathlib.Algebra.Lie.Weights.RootSystem` for a more rigorous definition.

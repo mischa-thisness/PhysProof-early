@@ -1518,6 +1518,11 @@ function initTooltips() {
     stracheyWrap.addEventListener('click', function() {
       stracheyVisible = !stracheyVisible;
       stracheyTip.classList.toggle('visible');
+      if (stracheyVisible) {
+        var rect = stracheyWrap.getBoundingClientRect();
+        stracheyTip.style.top = (rect.bottom + 10) + 'px';
+        stracheyTip.style.left = Math.max(8, rect.left - 200) + 'px';
+      }
     });
   }
   if (stracheyClose) {

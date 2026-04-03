@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-03T11:13:50.671961",
+  "generated": "2026-04-03T12:02:51.342632",
   "stats": {
-    "sorry_definitions": 27,
-    "total_downstream_poisoned": 41,
+    "sorry_definitions": 36,
+    "total_downstream_poisoned": 65,
     "critical": 1,
-    "high": 0,
-    "medium": 18,
-    "low": 8
+    "high": 3,
+    "medium": 22,
+    "low": 10
   },
   "chains": [
     {
@@ -31,9 +31,75 @@
       ]
     },
     {
+      "name": "timeTranslateTestFn",
+      "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
+      "line": 351,
+      "kind": "def",
+      "direct_users": 8,
+      "downstream_poisoned": 8,
+      "severity": "high",
+      "direct_user_names": [
+        "timeTranslateTestFn_preserves_positiveTime",
+        "timeTranslateOnPositiveTime",
+        "timeTranslateTestFn_zero",
+        "timeTranslateTestFn_comp",
+        "timeTranslate_comp_theta",
+        "OS_S2_timeTranslation_invariance",
+        "OS_contraction_key_reduction",
+        "OS_contraction_property"
+      ]
+    },
+    {
+      "name": "smearedWightmanFunction",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 690,
+      "kind": "def",
+      "direct_users": 6,
+      "downstream_poisoned": 6,
+      "severity": "high",
+      "direct_user_names": [
+        "smearedWightmanFunction_nil",
+        "WightmanTheory.applyFieldOps_cons",
+        "WightmanTheory.isNonGaussian",
+        "WightmanTheory.isNonGaussian_implies_isNontrivial",
+        "WightmanTheory.isNonGaussian_implies_field_nonzero",
+        "freeScalarField_twoPoint"
+      ]
+    },
+    {
+      "name": "segalFieldFn",
+      "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+      "line": 666,
+      "kind": "def",
+      "direct_users": 4,
+      "downstream_poisoned": 6,
+      "severity": "high",
+      "direct_user_names": [
+        "freeScalarField",
+        "segalFieldFn_vacuum",
+        "freeScalarField_isWightman",
+        "freeScalarField_twoPoint"
+      ]
+    },
+    {
+      "name": "WightmanTheory.applyFieldOps",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 672,
+      "kind": "def",
+      "direct_users": 4,
+      "downstream_poisoned": 4,
+      "severity": "medium",
+      "direct_user_names": [
+        "smearedWightmanFunction_nil",
+        "WightmanTheory.applyFieldOps_nil",
+        "WightmanTheory.applyFieldOps_cons",
+        "freeScalarField_twoPoint"
+      ]
+    },
+    {
       "name": "freeScalarField",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 676,
+      "line": 678,
       "kind": "def",
       "direct_users": 4,
       "downstream_poisoned": 4,
@@ -46,9 +112,23 @@
       ]
     },
     {
+      "name": "DynkinType.dim",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 489,
+      "kind": "def",
+      "direct_users": 3,
+      "downstream_poisoned": 3,
+      "severity": "medium",
+      "direct_user_names": [
+        "DynkinType.dim_pos",
+        "lieDim_pos",
+        "gluonRep_dim"
+      ]
+    },
+    {
       "name": "instCompactSimpleLieGroupSU",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3389,
+      "line": 3390,
       "kind": "instance",
       "direct_users": 3,
       "downstream_poisoned": 3,
@@ -57,6 +137,20 @@
         "SU2_is_compact_simple",
         "SU3_is_compact_simple",
         "instCompactSimpleLieGroupSU_mathlib"
+      ]
+    },
+    {
+      "name": "creutzRatio",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "line": 536,
+      "kind": "def",
+      "direct_users": 3,
+      "downstream_poisoned": 3,
+      "severity": "medium",
+      "direct_user_names": [
+        "creutzRatio_areaLaw",
+        "areaLaw_implies_confinement",
+        "perimeterLaw_creutzRatio_zero"
       ]
     },
     {
@@ -88,9 +182,23 @@
       ]
     },
     {
+      "name": "transferMatrix",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 338,
+      "kind": "def",
+      "direct_users": 3,
+      "downstream_poisoned": 3,
+      "severity": "medium",
+      "direct_user_names": [
+        "transferMatrix_positive",
+        "transferMatrix_eigenvalues",
+        "lattice_to_wightman"
+      ]
+    },
+    {
       "name": "spectralPVM",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
-      "line": 283,
+      "line": 285,
       "kind": "def",
       "direct_users": 2,
       "downstream_poisoned": 2,
@@ -116,7 +224,7 @@
     {
       "name": "HasDynkinType",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 520,
+      "line": 521,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -128,7 +236,7 @@
     {
       "name": "OSHamiltonian",
       "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
-      "line": 372,
+      "line": 374,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -152,7 +260,7 @@
     {
       "name": "pathVelocity",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 430,
+      "line": 431,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -188,7 +296,7 @@
     {
       "name": "SpacelikeSeparated",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 146,
+      "line": 150,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -200,7 +308,7 @@
     {
       "name": "IsCauchyMorphism",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 155,
+      "line": 160,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -212,7 +320,7 @@
     {
       "name": "schwingerDysonCondition",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 607,
+      "line": 609,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -224,7 +332,7 @@
     {
       "name": "wightmanFunction",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 711,
+      "line": 714,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -248,7 +356,7 @@
     {
       "name": "operatorLogTransferMatrix",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 389,
+      "line": 391,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -258,9 +366,19 @@
       ]
     },
     {
+      "name": "DynkinType.rank",
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 471,
+      "kind": "def",
+      "direct_users": 0,
+      "downstream_poisoned": 0,
+      "severity": "low",
+      "direct_user_names": []
+    },
+    {
       "name": "SOSimple",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3458,
+      "line": 3459,
       "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -280,7 +398,17 @@
     {
       "name": "OS_timeSemigroup",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1260,
+      "line": 1263,
+      "kind": "def",
+      "direct_users": 0,
+      "downstream_poisoned": 0,
+      "severity": "low",
+      "direct_user_names": []
+    },
+    {
+      "name": "WightmanTheory.isNontrivial",
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 585,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -290,7 +418,7 @@
     {
       "name": "stringTension",
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 553,
+      "line": 555,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -300,7 +428,7 @@
     {
       "name": "thermodynamic_limit_full",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 374,
+      "line": 376,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -330,7 +458,7 @@
     {
       "name": "timeOrderedProduct",
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
-      "line": 178,
+      "line": 180,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -347,7 +475,8 @@
     {
       "milestone": "free_scalar_has_mass_gap",
       "poisoned_by": [
-        "freeScalarField"
+        "freeScalarField",
+        "segalFieldFn"
       ],
       "severity": "high"
     },
@@ -368,8 +497,10 @@
     },
     {
       "milestone": "lattice_to_wightman",
-      "poisoned_by": [],
-      "severity": "clean"
+      "poisoned_by": [
+        "transferMatrix"
+      ],
+      "severity": "high"
     },
     {
       "milestone": "ym_wightman_from_os",

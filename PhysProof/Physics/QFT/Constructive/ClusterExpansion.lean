@@ -99,6 +99,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Data.Finset.Basic
 import Mathlib.Order.Filter.Basic
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Linter
 
 set_option autoImplicit false
 
@@ -154,6 +155,7 @@ The cluster expansion gives log Z as a convergent sum over "clusters"
 (connected components of the incompatibility graph).
 
 Reference: Kotecký & Preiss, *Commun. Math. Phys.* 103 (1986), Sec. 2. -/
+@[nolint barePropField]
 structure PolymerModel (γ : Type*) [PolymerType γ] where
   /-- Two polymers are incompatible if they interact (share links/plaquettes).
   Symmetric: if γ₁ is incompatible with γ₂, then γ₂ is incompatible with γ₁.

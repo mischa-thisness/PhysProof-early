@@ -66,6 +66,7 @@ import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Linter
 
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972
@@ -280,6 +281,7 @@ end BoundedSelfAdjoint
 
     Given a bounded self-adjoint T, there exists a unique PVM E on ℝ
     supported on σ(T) ⊆ [-‖T‖, ‖T‖] such that T = ∫ λ dE(λ). -/
+@[nolint sorryInDef]
 def spectralPVM (T : BoundedSelfAdjoint H) :
     ProjectionValuedMeasure H := by
   -- gemini-suggest: construct this PVM by applying the Continuous Functional Calculus to indicator functions of Borel sets (extended via the Riesz-Markov-Kakutani representation theorem) to bridge Mathlib's CFC with PVMs.

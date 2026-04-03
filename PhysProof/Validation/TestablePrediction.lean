@@ -52,6 +52,7 @@ QCD glueball mass simulations. The same `falsify` theorem will apply.
 -/
 
 import PhysProof.Validation.Consistency
+import PhysProof.Linter
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -76,6 +77,7 @@ namespace PhysProof
       theoreticalBound := Set.Icc 0 (2 * Real.sqrt 2)
       measurement := myMeasurement
     ``` -/
+@[nolint barePropField]
 class TestablePrediction (alpha : Type*) where
   /-- The theoretical bound on the observable quantity (as a set of reals) -/
   theoreticalBound : Set ℝ
