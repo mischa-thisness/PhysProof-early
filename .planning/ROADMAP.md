@@ -1,10 +1,8 @@
-# Roadmap: PhysProof Data Verifier
+# Roadmap: PhysProof Paradigm Page
 
 ## Overview
 
-This roadmap delivers a full-stack experimental physics validation module for PhysProof. It starts with Lean4 formal infrastructure (Measurement types, consistency proofs, falsifiability patterns), builds the Bell test showcase as the first dramatic demonstration, extends to Bekenstein and spectral theory, then constructs the data pipeline and interactive dashboard layer-by-layer: narrative journey first (the default experience), then data explorer, live computation, contradiction detector, historical timeline, and scientific visualizations. Accessibility is woven throughout with a dedicated polish phase at the end.
-
-The Lean validation module must exist before the dashboard can reference it. The data pipeline must exist before live computation works. The narrative journey is the default view and comes before the explorer. Bell test comes before Bekenstein (algebraic bounds before pi bounds). The contradiction detector and timeline can run in parallel.
+Build a data-driven explanatory page at `physproof.thisness.us/paradigm` that demonstrates "empirically-certified formal physics" using live codebase data. The page pulls from sorry-db, contagion-db, validation files, and axiom traces to render an interactive trust hierarchy, empirical coverage map, validation results, and axiom health dashboard -- all woven through a narrative explaining six research traditions. Data pipeline first, then Worker plumbing, then rendering in order of complexity: static sections, interactive enrichment, high-complexity visualizations.
 
 ## Phases
 
@@ -14,225 +12,184 @@ The Lean validation module must exist before the dashboard can reference it. The
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Lean Core Infrastructure** - Measurement structure, consistency predicates, uncertainty propagation, falsifiability patterns
-- [ ] **Phase 2: Bell Test Showcase** - Encode 4 loophole-free Bell experiments and prove QM consistency + LHV violation
-- [ ] **Phase 3: Bekenstein & Spectral Validation** - Black hole entropy and hydrogen spectral line validation against formal bounds
-- [ ] **Phase 4: TestablePrediction Generalization** - Typeclass abstracting the theory-vs-experiment pattern from concrete examples
-- [ ] **Phase 5: Data Pipeline** - Server-side API fetching, KV caching, client-triggered refresh, fallback to bundled data (1/2 plans complete)
-- [ ] **Phase 6: Narrative Journey** - Guided scrollytelling through 4+ physics claims with proof sketches, data, and verdicts
-- [ ] **Phase 7: Core Scientific Visualizations** - D3.js theorem dependency graphs, animated proof-to-data flow, uncertainty error bars
-- [ ] **Phase 8: Data Explorer** - Drill-down dataset browser with Lean proof links, cross-references, and mode toggle
-- [ ] **Phase 9: Live Computation** - Real-time PDG value fetching with Lean-proved bound comparison and pass/fail indicators
-- [x] **Phase 10: Contradiction Detector** - "What if this violated the bound?" cascading failure visualization with D3.js ripple (completed 2026-03-28)
-- [x] **Phase 11: Historical Timeline** - When theorems were proved vs when experiments confirmed them, with PhysProof overlay (completed 2026-03-28)
-- [x] **Phase 12: Mass Gap Pipeline Visualization** - Interactive 7-step lattice QCD to continuum flow with drill-down steps (completed 2026-03-28)
-- [x] **Phase 13: Accessibility & Polish** - Semantic HTML, ARIA roles, keyboard navigation, reduced motion, responsive layout (completed 2026-03-28)
+- [ ] **Phase 1: Data Extraction Pipeline** - Python script mining codebase into paradigm-data.json
+- [ ] **Phase 2: Worker Integration** - Route, API endpoint, KV sync, navigation link
+- [ ] **Phase 3: Page Skeleton and Design System** - Loading skeleton, responsive layout, dark/light theme, prose/data CSS distinction
+- [ ] **Phase 4: Trust Hierarchy** - L0-L5 visual breakdown with declaration counts and drill-down
+- [ ] **Phase 5: Validation Results** - Experiment-vs-theory table with pass/fail, values, sources
+- [ ] **Phase 6: Narrative Thread** - Scroll-driven explanation, traditions table, inline code snippets
+- [ ] **Phase 7: Axiom Health Dashboard** - Live counts, expandable declarations, sorry sparkline
+- [ ] **Phase 8: Empirical Coverage Map** - Physics node grid with grounding status, coverage percentage
+- [ ] **Phase 9: Interactive Enrichment** - Prediction widget, contagion explorer, scrollytelling pyramid
+- [ ] **Phase 10: Pipeline Integration and Polish** - Makefile targets, push-dashboard.sh integration, mobile QA, freshness indicators
 
 ## Phase Details
 
-### Phase 1: Lean Core Infrastructure
-**Goal**: Users can define experimental measurements with uncertainties and formally prove whether they are consistent with theoretical bounds
+### Phase 1: Data Extraction Pipeline
+**Goal**: A single Python script produces a complete, correct paradigm-data.json from the live codebase
 **Depends on**: Nothing (first phase)
-**Requirements**: LEAN-01, LEAN-02, LEAN-03, LEAN-04
+**Requirements**: DATA-01, DATA-02, DATA-03, DATA-04, DATA-05, DATA-06, DATA-08
 **Success Criteria** (what must be TRUE):
-  1. `lake build PhysProof.Validation.Measurement` succeeds with zero errors
-  2. A `Measurement` structure exists with rational value, uncertainty, and a proof that uncertainty is nonneg
-  3. `consistentWith` predicate can be used to state "measurement interval is contained in theoretical bound" and a simple example compiles
-  4. Uncertainty propagation for addition and scalar multiplication produces correct wider intervals (verified by `example` proofs)
-  5. `Falsifiable` pattern exists: given a consistency theorem, the contrapositive "violation implies theory is wrong" can be stated and proved
-**Plans:** 2 plans
-Plans:
-- [x] 01-01-PLAN.md -- Measurement structure with interval construction and uncertainty propagation (LEAN-01, LEAN-03)
-- [x] 01-02-PLAN.md -- Consistency predicate, falsifiability pattern, and file registration (LEAN-02, LEAN-04)
+  1. Running `python3 scripts/extract-paradigm-data.py` produces a `.paradigm-data.json` file that validates against the documented schema
+  2. The JSON contains trust hierarchy with L0-L5 declaration counts that match sorry-db stats
+  3. The JSON contains validation results extracted from all Validation/*.lean files with experiment names, values, uncertainties, and pass/fail status
+  4. The JSON contains axiom health data (contagion chains, sorry counts, instance sorry counts, True placeholder counts) matching contagion-db
+  5. The JSON contains a `generated_at` timestamp and `git_hash` for freshness tracking
+**Plans**: TBD
 
-### Phase 2: Bell Test Showcase
-**Goal**: The first dramatic demonstration -- four real Bell test experiments are encoded in Lean and formally proved consistent with quantum mechanics while violating local hidden variables
+Plans:
+- [ ] 01-01: Trust hierarchy and axiom health extraction
+- [ ] 01-02: Validation results and empirical coverage extraction
+
+### Phase 2: Worker Integration
+**Goal**: The /paradigm route exists, serves data from KV, and is reachable from dashboard navigation
 **Depends on**: Phase 1
-**Requirements**: LEAN-05, LEAN-06, LEAN-07
+**Requirements**: INFRA-01, INFRA-02, INFRA-03, DATA-07
 **Success Criteria** (what must be TRUE):
-  1. `lake build PhysProof.Validation.BellTest` succeeds with zero errors
-  2. Hensen 2015 (S=2.42 +/- 0.20), Aspect 1982, Giustina 2015, and Shalm 2015 measurements exist as `Measurement` definitions with cited docstrings
-  3. `hensen_consistent_with_qm` theorem compiles: Hensen measurement interval is subset of [0, 2*sqrt(2)] using the squaring trick
-  4. `hensen_violates_lhv` theorem compiles: Hensen measurement lower bound exceeds 2 (pure rational arithmetic)
-  5. At least one additional experiment (Aspect or Giustina) has both consistency and violation proofs
-**Plans:** 1 plan
-Plans:
-- [x] 02-01-PLAN.md -- Generic lemmas, four experiment definitions, per-experiment proofs, falsification chain (LEAN-05, LEAN-06, LEAN-07)
-
-### Phase 3: Bekenstein & Spectral Validation
-**Goal**: Extend experimental validation beyond Bell tests to black hole entropy bounds and hydrogen spectral line predictions
-**Depends on**: Phase 1
-**Requirements**: LEAN-08, LEAN-09
-**Success Criteria** (what must be TRUE):
-  1. `lake build PhysProof.Validation.BekensteinTest` succeeds with zero errors
-  2. Sgr A* and/or M87* black hole entropy measurements are encoded as `Measurement` values (in natural units)
-  3. A theorem proves the encoded entropy measurements are consistent with the Bekenstein bound S <= 2*pi*R*E using pi comparison infrastructure
-  4. Hydrogen transition frequency data from CODATA is encoded and compared against spectral theory predictions
-  5. The pi bounds used are tight (using `pi_gt_three` / tighter bounds), not weakened approximations
-**Plans:** 2 plans
-Plans:
-- [ ] 03-01-PLAN.md -- BekensteinTest.lean: black hole saturation proofs with Sgr A* and M87* EHT data (LEAN-08)
-- [x] 03-02-PLAN.md -- SpectralTest.lean: Rydberg formula, energy ratio E_2/E_1 = 1/4, 1S-2S consistency (LEAN-09)
-
-### Phase 4: TestablePrediction Generalization
-**Goal**: A reusable typeclass pattern emerges from the concrete Bell and Bekenstein examples, enabling any future theory-vs-experiment validation to follow the same structure
-**Depends on**: Phase 2, Phase 3
-**Requirements**: LEAN-10
-**Success Criteria** (what must be TRUE):
-  1. `TestablePrediction` typeclass exists with `theoreticalBound`, `measurement`, and `isConsistent` fields
-  2. Both `BellTest` and `BekensteinTest` instantiate `TestablePrediction` and the instances compile
-  3. A generic `falsify` theorem works across all `TestablePrediction` instances (proved once, used everywhere)
-**Plans:** 1 plan
-Plans:
-- [x] 04-01-PLAN.md -- TestablePrediction typeclass, instances in BellTest/BekensteinTest/SpectralTest, generic falsify (LEAN-10)
-
-### Phase 5: Data Pipeline
-**Goal**: The Cloudflare Worker can fetch live physics data from external APIs, cache it in KV with tiered TTLs, and serve structured JSON to the dashboard client
-**Depends on**: Nothing (parallel with Lean phases, but must complete before Phase 9)
-**Requirements**: DATA-01, DATA-02, DATA-03, DATA-04, DATA-05, DATA-06
-**Success Criteria** (what must be TRUE):
-  1. `/api/data/pdg` endpoint returns structured JSON with particle masses and coupling constants from the PDG API
-  2. `/api/data/codata` endpoint returns fundamental constants from NIST/CODATA
-  3. Cached responses are served from KV on subsequent requests (observable via response headers or timing)
-  4. When external APIs are unreachable, bundled fallback data is returned (testable by blocking the upstream URL)
-  5. Client can trigger a refresh for a specific dataset and see loading/success/error states
-**Plans**: 2 (1 complete, 1 pending)
+  1. Navigating to `physproof.thisness.us/paradigm` returns a valid HTML page (not 404)
+  2. `curl physproof.thisness.us/api/paradigm` returns the paradigm-data JSON from KV
+  3. The paradigm nav link appears in the dashboard header alongside graph, live, journals, and data tabs
+  4. Running push-dashboard.sh with a .paradigm-data.json file syncs it to the `paradigm-data` KV key
+**Plans**: TBD
 **UI hint**: yes
 
-### Phase 6: Narrative Journey
-**Goal**: A curious non-physicist can walk through 4+ physics claims and understand why formal math predicts reality, seeing theorem to proof sketch to prediction to experiment to verdict for each claim
-**Depends on**: Phase 2 (Bell test Lean proofs must exist to reference), Phase 5 (data pipeline for live data)
-**Requirements**: NAR-01, NAR-02, NAR-03, NAR-04, NAR-05, NAR-06
-**Success Criteria** (what must be TRUE):
-  1. Loading `/data` shows a guided narrative with at least 4 claim cards (mass gap, Bell nonlocality, Bekenstein, spectral theory)
-  2. Scrolling through a claim progresses through 5 stages: theorem statement, proof sketch, testable prediction, experimental data, verdict
-  3. Lean proof snippets expand on click and render math with KaTeX
-  4. Experimental data points appear with animated transitions as the user scrolls into the experiment section
-  5. Each verdict displays a clear pass/fail indicator with a plain-language explanation accessible to non-physicists
-**Plans:** 1/2 plans executed
 Plans:
-- [x] 06-01-PLAN.md -- Narrative CSS + HTML structure + Scrollama init + interactive behavior (NAR-01, NAR-02, NAR-03, NAR-04, NAR-05, NAR-06)
-- [x] 06-02-PLAN.md -- Smoke test extension + visual verification checkpoint (NAR-01, NAR-02, NAR-03, NAR-04, NAR-05, NAR-06)
+- [ ] 02-01: Worker route, API endpoint, KV sync, navigation link
+
+### Phase 3: Page Skeleton and Design System
+**Goal**: The paradigm page renders a structured, themed, responsive skeleton that matches the dashboard aesthetic
+**Depends on**: Phase 2
+**Requirements**: INFRA-04, INFRA-05, INFRA-06, TRUST-04
+**Success Criteria** (what must be TRUE):
+  1. The page shows a loading skeleton with placeholder bars while KV data loads, then swaps in real content
+  2. The page renders correctly in a 375px-wide mobile viewport (single column, no horizontal scroll)
+  3. The page respects dark/light theme toggle using existing CSS custom properties
+  4. A confidence gradient color system is defined (kernel-green, Mathlib blue-green, sorry-amber, no-strategy red, contagion dark-red) and applied via CSS classes usable by all subsequent phases
+**Plans**: TBD
 **UI hint**: yes
 
-### Phase 7: Core Scientific Visualizations
-**Goal**: Interactive D3.js visualizations bring the formal structure to life -- theorem dependency graphs, animated proof-to-data pipelines, and proper uncertainty visualization with error bars
-**Depends on**: Phase 6 (visualizations embed within the narrative)
-**Requirements**: VIZ-01, VIZ-02, VIZ-03
-**Success Criteria** (what must be TRUE):
-  1. Each claim card contains a force-directed D3.js subgraph showing which theorems support the claim
-  2. An animated 4-stage pipeline (Theorem -> Prediction -> Measurement -> Verdict) plays when the user scrolls to the proof-to-data section
-  3. Measurement data points render with proper error bars showing the uncertainty interval
-  4. All visualizations are interactive (hoverable nodes, clickable for detail) not static images
-**Plans:** 2 plans
 Plans:
-- [x] 07-01-PLAN.md -- D3 CDN integration + force-directed theorem dependency subgraphs (VIZ-01)
-- [x] 07-02-PLAN.md -- Pipeline animation + uncertainty error bars + smoke test extension (VIZ-02, VIZ-03)
+- [ ] 03-01: Loading skeleton, responsive grid, theme integration, confidence color system
+
+### Phase 4: Trust Hierarchy
+**Goal**: Users can see and explore the L0-L5 trust hierarchy with live declaration counts
+**Depends on**: Phase 3
+**Requirements**: TRUST-01, TRUST-02
+**Success Criteria** (what must be TRUE):
+  1. All 6 trust levels (L0 Lean kernel through L5 Validation proofs) render as a vertical stack with declaration counts and confidence badges
+  2. Clicking a trust level expands it to show a list of actual declarations at that level, grouped by phase or file
+  3. Declaration counts match the live paradigm-data.json values (not hardcoded)
+**Plans**: TBD
 **UI hint**: yes
 
-### Phase 8: Data Explorer
-**Goal**: Users who want to go deeper can toggle from narrative mode to a full dataset browser, seeing every measurement linked to its Lean proof and cross-referenced with related theorems
-**Depends on**: Phase 5 (data pipeline), Phase 6 (narrative as default, explorer as alternate)
-**Requirements**: EXP-01, EXP-02, EXP-03, EXP-04, EXP-05
-**Success Criteria** (what must be TRUE):
-  1. A visible toggle switches between narrative mode and explorer mode
-  2. Explorer mode shows a browsable list of all datasets (PDG, Bell experiments, Lattice QCD, CODATA)
-  3. Clicking a dataset shows all measurements, each linking to its Lean proof module with formal status (proved/sorry)
-  4. A cross-reference panel shows which theorems a selected measurement validates
-  5. Each dataset has a refresh button that triggers a live API fetch with visual loading/success/error feedback
-**Plans:** 1 plan
 Plans:
-- [x] 08-01-PLAN.md -- Mode toggle, explorer layout with collapsible datasets, cross-reference panel, Lean proof links (EXP-01, EXP-02, EXP-03, EXP-04, EXP-05)
+- [ ] 04-01: Trust hierarchy section renderer with drill-down
+
+### Phase 5: Validation Results
+**Goal**: Users can see every experiment-vs-theory comparison with pass/fail status, values, and source links
+**Depends on**: Phase 3
+**Requirements**: EMP-01, EMP-02, EMP-06
+**Success Criteria** (what must be TRUE):
+  1. A table or card list shows all 20+ validation files with experiment count, pass/fail badge, and sorry-free indicator
+  2. Clicking a validation row expands to show individual experiments with measured values, theoretical bounds, and uncertainty ranges
+  3. Every data point links to its source: .lean file (GitHub URL) and experimental paper reference
+  4. The empirical coverage percentage is displayed prominently at the top of the section
+**Plans**: TBD
 **UI hint**: yes
 
-### Phase 9: Live Computation
-**Goal**: The dashboard fetches the latest PDG values in real time, computes whether they fall within Lean-proved bounds, and shows the result with a clear pass/fail indicator and data provenance
-**Depends on**: Phase 5 (data pipeline must serve live data), Phase 4 (Lean bounds must be defined)
-**Requirements**: LIVE-01, LIVE-02, LIVE-03
-**Success Criteria** (what must be TRUE):
-  1. The dashboard fetches current PDG values and displays them alongside Lean-proved theoretical bounds
-  2. A visual comparison shows formal bound (from Lean) vs live measurement (from API) with a green/red pass/fail indicator
-  3. A timestamp shows when data was last fetched and from which source (PDG, CODATA, or bundled fallback)
-**Plans:** 1 plan
 Plans:
-- [x] 09-01-PLAN.md -- Formal bounds definition, client-side validation logic, live validation panel with pass/fail indicators and provenance timestamps (LIVE-01, LIVE-02, LIVE-03)
+- [ ] 05-01: Validation results table with expandable experiment details and source links
+
+### Phase 6: Narrative Thread
+**Goal**: A scroll-driven narrative explains "empirically-certified formal physics" woven through the data sections
+**Depends on**: Phase 4, Phase 5
+**Requirements**: NAR-01, NAR-02, NAR-03, NAR-04, NAR-05
+**Success Criteria** (what must be TRUE):
+  1. A coherent narrative flows between data sections explaining what each section means and why it matters
+  2. The six research traditions table (Popper, van Fraassen, Wightman, de Bruijn, blinded analysis, bootstrap) renders with each tradition's contribution and PhysProof's synthesis
+  3. Each traditions table row links to the live data on the page that proves PhysProof implements that tradition
+  4. 3-5 inline annotated Lean code snippets show what formally verified physics looks like (proved theorem, sorry'd theorem, validation file)
+  5. All data sections support expand/collapse with progressive disclosure -- details on demand, not front-loaded
+**Plans**: TBD
 **UI hint**: yes
 
-### Phase 10: Contradiction Detector
-**Goal**: Users can ask "what if this measurement violated the bound?" and see a cascading ripple of theorem failures, ending with a human-impact summary
-**Depends on**: Phase 7 (D3.js visualization infrastructure), Phase 6 (narrative context)
-**Requirements**: CTR-01, CTR-02, CTR-03, CTR-04
-**Success Criteria** (what must be TRUE):
-  1. Clicking "What if this violated the bound?" on any claim launches the contradiction detector
-  2. A D3.js dependency graph shows theorems lighting up in BFS order with 100-200ms delay between hops
-  3. After the cascade completes, a human-impact summary appears ("the mass of your body depends on this gap existing")
-  4. Users can interactively adjust a measurement value with a slider and see the cascade update in response
-**Plans:** 1/1 plans complete
 Plans:
-- [x] 10-01-PLAN.md -- Contradiction detector engine, D3 BFS cascade visualization, interactive slider, human-impact summaries, smoke test (CTR-01, CTR-02, CTR-03, CTR-04)
+- [ ] 06-01: Narrative text, traditions table, progressive disclosure
+- [ ] 06-02: Inline Lean code snippets with annotations
+
+### Phase 7: Axiom Health Dashboard
+**Goal**: Users can see live integrity metrics and trace the sorry elimination trajectory over time
+**Depends on**: Phase 3
+**Requirements**: HEALTH-01, HEALTH-02, HEALTH-04
+**Success Criteria** (what must be TRUE):
+  1. A card grid shows live counts: sorry count, contagion chain count, True placeholder count, sorry'd instance count
+  2. Each count card is expandable to show the actual declarations with their status and context
+  3. A sorry-count sparkline shows elimination trajectory over time from session journal data, with hover to see session details
+**Plans**: TBD
 **UI hint**: yes
 
-### Phase 11: Historical Timeline
-**Goal**: Users see when each theorem was mathematically proved vs when experiment confirmed it, revealing that some predictions came decades before confirmation
-**Depends on**: Phase 6 (narrative context for timeline placement)
-**Requirements**: TIME-01, TIME-02, TIME-03
-**Success Criteria** (what must be TRUE):
-  1. A horizontal timeline shows theorem-proved dates and experiment-confirmed dates as distinct markers
-  2. Predictions that preceded confirmation by decades are visually highlighted (e.g., Dirac 1928 -> positron 1932)
-  3. PhysProof formalization dates are overlaid on the timeline with a distinct marker style
-**Plans:** 1/1 plans complete
 Plans:
-- [x] 11-01-PLAN.md -- Timeline data, D3 horizontal visualization with theorem/experiment/PhysProof markers, decade-spanning prediction connectors, smoke test (TIME-01, TIME-02, TIME-03)
+- [ ] 07-01: Axiom health cards with expandable declarations and sorry sparkline
+
+### Phase 8: Empirical Coverage Map
+**Goal**: Users can see which physics nodes are empirically grounded and trace the path from axiom to experiment
+**Depends on**: Phase 5
+**Requirements**: EMP-03, EMP-04
+**Success Criteria** (what must be TRUE):
+  1. A grid of physics nodes renders, colored by grounding status: green (validated), amber (formalized but ungrounded), grey (planned)
+  2. Clicking a grounded node traces and displays the axiom-to-experiment path as a horizontal chain
+  3. Clicking an ungrounded node shows what would be needed to ground it
+**Plans**: TBD
 **UI hint**: yes
 
-### Phase 12: Mass Gap Pipeline Visualization
-**Goal**: The 7-step lattice QCD to continuum limit pipeline is interactively visualized, letting users click through each step to understand how the mass gap is established
-**Depends on**: Phase 7 (visualization infrastructure)
-**Requirements**: VIZ-04
-**Success Criteria** (what must be TRUE):
-  1. The mass gap pipeline visualization shows all 7 steps from lattice gauge theory to continuum limit
-  2. Each step is clickable, expanding to show the Lean module, sorry status, and a plain-language explanation
-  3. The flow animates forward, showing how each step feeds the next
-**Plans:** 1/1 plans complete
 Plans:
-- [x] 12-01-PLAN.md -- Interactive pipeline with expand/collapse, D3 flow animation, sorry status, smoke test (VIZ-04)
+- [ ] 08-01: Coverage map grid with clickable node paths
+
+### Phase 9: Interactive Enrichment
+**Goal**: Flagship interactive features that make the page genuinely novel -- prediction widget, contagion explorer, scrollytelling
+**Depends on**: Phase 6, Phase 7, Phase 8
+**Requirements**: EMP-05, HEALTH-03, TRUST-03
+**Success Criteria** (what must be TRUE):
+  1. The "Place your bets" widget lets readers guess how many predictions pass before validation results are revealed, with a reveal animation showing the actual vs. guessed count
+  2. The contagion chain explorer lets users click a sorry'd definition and see an animated mini dependency graph showing the "poison" spreading downstream
+  3. The trust hierarchy upgrades to a scrollytelling sticky pyramid that builds layer-by-layer as the reader scrolls through each level's explanation (degrades to static on mobile)
+**Plans**: TBD
 **UI hint**: yes
 
-### Phase 13: Accessibility & Polish
-**Goal**: Every interactive element is accessible via keyboard, screen reader, and mobile device, with reduced-motion support for all animations
-**Depends on**: All previous phases (polish pass over completed features)
-**Requirements**: A11Y-01, A11Y-02, A11Y-03, A11Y-04, A11Y-05
-**Success Criteria** (what must be TRUE):
-  1. All interactive elements have ARIA roles and labels (verifiable by running an accessibility audit tool)
-  2. Every feature is operable via keyboard alone -- Tab to navigate, Enter to activate, Escape to close
-  3. Screen readers receive data table fallbacks for all visualizations (D3 graphs, timelines, pipeline)
-  4. All animations respect `prefers-reduced-motion` -- setting the OS preference disables transitions
-  5. Layout adapts from 3-column to 2-column to 1-column at standard breakpoints (1200px, 768px)
-**Plans:** 0/2 plans complete
 Plans:
-- [ ] 13-01-PLAN.md -- ARIA roles, labels, keyboard navigation for all data view interactive elements (A11Y-01, A11Y-02)
-- [ ] 13-02-PLAN.md -- Screen reader data table fallbacks, prefers-reduced-motion enforcement, responsive breakpoints (A11Y-03, A11Y-04, A11Y-05)
-**UI hint**: yes
+- [ ] 09-01: Prediction widget and contagion chain explorer
+- [ ] 09-02: Scrollytelling trust hierarchy with Scrollama
+
+### Phase 10: Pipeline Integration and Polish
+**Goal**: The paradigm page is fully integrated into the session lifecycle and polished for production
+**Depends on**: All previous phases
+**Requirements**: INFRA-07
+**Success Criteria** (what must be TRUE):
+  1. Running `make end` automatically extracts paradigm data and syncs it to the dashboard
+  2. A `make paradigm-data` Makefile target runs the extraction independently
+  3. Data freshness indicators appear on every data panel (timestamp + relative age with color coding)
+  4. The page passes a mobile QA check at 375px width with no horizontal scroll, all tap targets >= 44px, and all interactive elements usable via touch
+**Plans**: TBD
+
+Plans:
+- [ ] 10-01: Makefile integration, freshness indicators, mobile QA pass
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 11 -> 12 -> 13
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4/5/7 (parallel) -> 6 -> 8 -> 9 -> 10
 
-Note: Phase 5 (Data Pipeline) can execute in parallel with Phases 1-4 (Lean work). Phases 10 and 11 can execute in parallel.
+Note: Phases 4, 5, and 7 all depend on Phase 3 but not on each other -- they can be executed in parallel or any order. Phase 6 depends on 4 and 5. Phase 8 depends on 5. Phase 9 depends on 6, 7, and 8.
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Lean Core Infrastructure | 0/2 | Planning complete | - |
-| 2. Bell Test Showcase | 0/1 | Planning complete | - |
-| 3. Bekenstein & Spectral Validation | 0/2 | Planning complete | - |
-| 4. TestablePrediction Generalization | 0/0 | Not started | - |
-| 5. Data Pipeline | 0/0 | Not started | - |
-| 6. Narrative Journey | 1/2 | In Progress|  |
-| 7. Core Scientific Visualizations | 0/2 | Planning complete | - |
-| 8. Data Explorer | 0/1 | Planning complete | - |
-| 9. Live Computation | 0/1 | Planning complete | - |
-| 10. Contradiction Detector | 1/1 | Complete    | 2026-03-28 |
-| 11. Historical Timeline | 1/1 | Complete    | 2026-03-28 |
-| 12. Mass Gap Pipeline Visualization | 1/1 | Complete    | 2026-03-28 |
-| 13. Accessibility & Polish | 0/2 | Complete    | 2026-03-28 |
+| 1. Data Extraction Pipeline | 0/2 | Not started | - |
+| 2. Worker Integration | 0/1 | Not started | - |
+| 3. Page Skeleton and Design System | 0/1 | Not started | - |
+| 4. Trust Hierarchy | 0/1 | Not started | - |
+| 5. Validation Results | 0/1 | Not started | - |
+| 6. Narrative Thread | 0/2 | Not started | - |
+| 7. Axiom Health Dashboard | 0/1 | Not started | - |
+| 8. Empirical Coverage Map | 0/1 | Not started | - |
+| 9. Interactive Enrichment | 0/2 | Not started | - |
+| 10. Pipeline Integration and Polish | 0/1 | Not started | - |

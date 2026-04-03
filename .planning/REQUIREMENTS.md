@@ -1,7 +1,7 @@
 # Requirements: PhysProof Paradigm Page
 
 **Defined:** 2026-04-03
-**Core Value:** Every claim on the page must be backed by live codebase data — the page IS the evidence for the methodology it describes.
+**Core Value:** Every claim on the page must be backed by live codebase data -- the page IS the evidence for the methodology it describes.
 
 ## v1 Requirements
 
@@ -28,26 +28,26 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Empirical Coverage
 
 - [ ] **EMP-01**: Validation results table showing all 20+ experiment-vs-theory comparisons with pass/fail status, theoretical bounds, measured values, uncertainty ranges
-- [ ] **EMP-02**: Every data point links to its source — .lean file (GitHub URL), experimental paper reference, or database
+- [ ] **EMP-02**: Every data point links to its source -- .lean file (GitHub URL), experimental paper reference, or database
 - [ ] **EMP-03**: Empirical coverage map showing which physics nodes connect to TestablePrediction instances and which are UNGROUNDED
-- [ ] **EMP-04**: Clickable coverage map nodes — connected nodes trace axiom-to-experiment path, ungrounded nodes show what's needed
-- [ ] **EMP-05**: "Place your bets" prediction widget — reader guesses how many of N predictions pass before validation results are revealed
+- [ ] **EMP-04**: Clickable coverage map nodes -- connected nodes trace axiom-to-experiment path, ungrounded nodes show what's needed
+- [ ] **EMP-05**: "Place your bets" prediction widget -- reader guesses how many of N predictions pass before validation results are revealed
 - [ ] **EMP-06**: Coverage percentage displayed prominently (X% of physics nodes empirically grounded)
 
 ### Axiom Health
 
-- [ ] **HEALTH-01**: Dashboard showing live counts — sorry count, contagion chain count, True placeholder count, sorry'd instance count
+- [ ] **HEALTH-01**: Dashboard showing live counts -- sorry count, contagion chain count, True placeholder count, sorry'd instance count
 - [ ] **HEALTH-02**: Each count expandable to show the actual declarations with their status and context
-- [ ] **HEALTH-03**: Contagion chain explorer — click a sorry'd definition and watch the "poison" spread through an animated mini dependency graph
+- [ ] **HEALTH-03**: Contagion chain explorer -- click a sorry'd definition and watch the "poison" spread through an animated mini dependency graph
 - [ ] **HEALTH-04**: Sorry-count sparkline showing elimination trajectory over time from session journal data, hover for session details
 
 ### Narrative
 
 - [ ] **NAR-01**: Scroll-driven narrative flow explaining "empirically-certified formal physics" woven through the data sections
-- [ ] **NAR-02**: Research traditions comparison table — 6 traditions (Popper, van Fraassen, Wightman, de Bruijn, blinded analysis, bootstrap) showing what each contributes and how PhysProof synthesizes them
+- [ ] **NAR-02**: Research traditions comparison table -- 6 traditions (Popper, van Fraassen, Wightman, de Bruijn, blinded analysis, bootstrap) showing what each contributes and how PhysProof synthesizes them
 - [ ] **NAR-03**: Each tradition row links to live data on the page proving PhysProof implements that tradition
-- [ ] **NAR-04**: Progressive disclosure — expand/collapse on all data sections, hover for context, details-on-demand
-- [ ] **NAR-05**: Inline annotated Lean code snippets — 3-5 representative examples showing what formally verified physics actually looks like (proved theorem, sorry'd theorem with docs, validation file)
+- [ ] **NAR-04**: Progressive disclosure -- expand/collapse on all data sections, hover for context, details-on-demand
+- [ ] **NAR-05**: Inline annotated Lean code snippets -- 3-5 representative examples showing what formally verified physics actually looks like (proved theorem, sorry'd theorem with docs, validation file)
 
 ### Infrastructure
 
@@ -55,7 +55,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **INFRA-02**: `/api/paradigm` endpoint returning paradigm-data JSON from KV
 - [ ] **INFRA-03**: Navigation link in main dashboard nav (5th tab: graph, live, journals, data, paradigm)
 - [ ] **INFRA-04**: Loading skeleton shown during KV fetch
-- [ ] **INFRA-05**: Responsive layout — mobile-first, degrades gracefully (scrollytelling to static on small screens)
+- [ ] **INFRA-05**: Responsive layout -- mobile-first, degrades gracefully (scrollytelling to static on small screens)
 - [ ] **INFRA-06**: Dark/light theme matching using existing CSS custom properties
 - [ ] **INFRA-07**: Page integrated into push-dashboard.sh sync pipeline
 
@@ -73,7 +73,7 @@ Deferred to future release. Tracked but not in current roadmap.
 
 - **V2-04**: Automated data ingestion from PDG/NIST databases (replace hardcoded validation data)
 - **V2-05**: LLM adversarial review reports displayed inline
-- **V2-06**: Hypothesis tracking — which validations support which physics hypotheses, confidence accumulation
+- **V2-06**: Hypothesis tracking -- which validations support which physics hypotheses, confidence accumulation
 
 ### Accessibility
 
@@ -101,46 +101,46 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DATA-01 | TBD | Pending |
-| DATA-02 | TBD | Pending |
-| DATA-03 | TBD | Pending |
-| DATA-04 | TBD | Pending |
-| DATA-05 | TBD | Pending |
-| DATA-06 | TBD | Pending |
-| DATA-07 | TBD | Pending |
-| DATA-08 | TBD | Pending |
-| TRUST-01 | TBD | Pending |
-| TRUST-02 | TBD | Pending |
-| TRUST-03 | TBD | Pending |
-| TRUST-04 | TBD | Pending |
-| EMP-01 | TBD | Pending |
-| EMP-02 | TBD | Pending |
-| EMP-03 | TBD | Pending |
-| EMP-04 | TBD | Pending |
-| EMP-05 | TBD | Pending |
-| EMP-06 | TBD | Pending |
-| HEALTH-01 | TBD | Pending |
-| HEALTH-02 | TBD | Pending |
-| HEALTH-03 | TBD | Pending |
-| HEALTH-04 | TBD | Pending |
-| NAR-01 | TBD | Pending |
-| NAR-02 | TBD | Pending |
-| NAR-03 | TBD | Pending |
-| NAR-04 | TBD | Pending |
-| NAR-05 | TBD | Pending |
-| INFRA-01 | TBD | Pending |
-| INFRA-02 | TBD | Pending |
-| INFRA-03 | TBD | Pending |
-| INFRA-04 | TBD | Pending |
-| INFRA-05 | TBD | Pending |
-| INFRA-06 | TBD | Pending |
-| INFRA-07 | TBD | Pending |
+| DATA-01 | Phase 1 | Pending |
+| DATA-02 | Phase 1 | Pending |
+| DATA-03 | Phase 1 | Pending |
+| DATA-04 | Phase 1 | Pending |
+| DATA-05 | Phase 1 | Pending |
+| DATA-06 | Phase 1 | Pending |
+| DATA-07 | Phase 2 | Pending |
+| DATA-08 | Phase 1 | Pending |
+| TRUST-01 | Phase 4 | Pending |
+| TRUST-02 | Phase 4 | Pending |
+| TRUST-03 | Phase 9 | Pending |
+| TRUST-04 | Phase 3 | Pending |
+| EMP-01 | Phase 5 | Pending |
+| EMP-02 | Phase 5 | Pending |
+| EMP-03 | Phase 8 | Pending |
+| EMP-04 | Phase 8 | Pending |
+| EMP-05 | Phase 9 | Pending |
+| EMP-06 | Phase 5 | Pending |
+| HEALTH-01 | Phase 7 | Pending |
+| HEALTH-02 | Phase 7 | Pending |
+| HEALTH-03 | Phase 9 | Pending |
+| HEALTH-04 | Phase 7 | Pending |
+| NAR-01 | Phase 6 | Pending |
+| NAR-02 | Phase 6 | Pending |
+| NAR-03 | Phase 6 | Pending |
+| NAR-04 | Phase 6 | Pending |
+| NAR-05 | Phase 6 | Pending |
+| INFRA-01 | Phase 2 | Pending |
+| INFRA-02 | Phase 2 | Pending |
+| INFRA-03 | Phase 2 | Pending |
+| INFRA-04 | Phase 3 | Pending |
+| INFRA-05 | Phase 3 | Pending |
+| INFRA-06 | Phase 3 | Pending |
+| INFRA-07 | Phase 10 | Pending |
 
 **Coverage:**
 - v1 requirements: 34 total
-- Mapped to phases: 0
-- Unmapped: 34
+- Mapped to phases: 34
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-04-03*
-*Last updated: 2026-04-03 after initial definition*
+*Last updated: 2026-04-03 after roadmap creation*
