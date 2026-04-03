@@ -140,6 +140,7 @@ theorem suEquiv_one (n : ℕ) :
     All fields except `noSmallSubgroups` are fully proved in CompactSimple.lean.
     The `noSmallSubgroups` field remains sorry'd there (topology mismatch blocker),
     so it propagates here as 1 sorry per instance (vs. the previous 6 per instance). -/
+@[nolint impossibleInstance] -- hn : 2 ≤ n not inferrable; applied explicitly via instCompactSimpleSU3/SU5
 instance instCompactSimpleLieGroupSU_mathlib (n : ℕ) (hn : 2 ≤ n) :
     CompactSimpleLieGroup (↥(Matrix.specialUnitaryGroup (Fin n) ℂ)) where
   topGroup := by

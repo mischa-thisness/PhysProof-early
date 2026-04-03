@@ -3387,6 +3387,7 @@ instance instIsTopologicalGroupSU (n : ℕ) : IsTopologicalGroup (SpecialUnitary
     exact continuous_subtype_val.matrix_conjTranspose
 
 /-- SU(n) is a compact simple Lie group for n >= 2. -/
+@[nolint impossibleInstance] -- hn : 2 ≤ n not inferrable from return type; applied explicitly
 instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
     CompactSimpleLieGroup (SpecialUnitaryGroup n) where
   topGroup := instIsTopologicalGroupSU n
@@ -3456,6 +3457,7 @@ instance instIsTopologicalGroupSO (n : ℕ) : IsTopologicalGroup (SpecialOrthogo
     exact continuous_subtype_val.matrix_transpose
 
 /-- SO(n) is a compact simple Lie group for n >= 3 (and n /= 4). -/
+@[nolint impossibleInstance] -- hn, h4 not inferrable from return type; applied explicitly
 instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
     CompactSimpleLieGroup (SpecialOrthogonalGroup n) where
   topGroup := instIsTopologicalGroupSO n

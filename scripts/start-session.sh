@@ -109,7 +109,7 @@ WEAK_AXIOMS=$(grep -rc '@\[nolint.*barePropField' PhysProof/ --include="*.lean" 
 #
 # All jobs write output to $TMPDIR_SESSION/<name> temp files.
 # ══════════════════════════════════════════════════════════════════════
-echo "-> [4-8] Running integrity checks (19) + data gathering in parallel..."
+echo "-> [4-8] Running integrity checks (21) + data gathering in parallel..."
 
 # ── Wave 1 (no build dependency) + Steps 5-8 — all launched together ──
 
@@ -286,7 +286,7 @@ wait $PID_DASHBOARD_YAML || { echo "   (dashboard yaml lint failed)"; PARALLEL_F
 wait $PID_PROOF_CHAIN    || { echo "   (proof chain lint failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_NOLINT         || { echo "   (nolint audit failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 
-echo "   Wave 1 complete (17 checks)"
+echo "   Wave 1 complete (${PARALLEL_FAILURES:-0} failures)"
 
 # Read Wave 1 results into variables
 AUDIT_SUMMARY=$(cat "$TMPDIR_SESSION/audit.out")
@@ -427,7 +427,7 @@ echo "   Waiting for #lint..."
 wait $PID_LINT || { echo "   (lint failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 LINT_OUT=$(cat "$TMPDIR_SESSION/lint.out")
 
-echo "   Integrity checks complete (17/17, $PARALLEL_FAILURES failures)"
+echo "   Integrity checks complete ($PARALLEL_FAILURES failures)"
 
 # ══════════════════════════════════════════════════════════════════════
 # STEP 9: LEAN SOURCE SNAPSHOT (full codebase — critical for context)
@@ -517,7 +517,7 @@ $([ -n "$BUILD_ERRORS" ] && echo "" && echo '```' && echo "$BUILD_ERRORS" && ech
 | Raw sorry tokens | $SORRY_COUNT |
 | Weak axioms (bare Prop) | $WEAK_AXIOMS |
 
-## Integrity check (21 dimensions)
+## Integrity check (22 dimensions)
 
 ### Audit scan (@audit tags)
 $AUDIT_SUMMARY

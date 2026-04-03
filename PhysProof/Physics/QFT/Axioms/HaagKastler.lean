@@ -169,6 +169,7 @@ carries the global structure of the theory.
 This is the fundamental data of algebraic quantum field theory (AQFT).
 
 Reference: Haag, Local Quantum Physics, Ch. III.1. -/
+@[nolint checkUnivs] -- w, x only appear together (algebra : Type w, representation : Type x)
 structure LocalAlgebraNet.{w, x} where
   /-- The C*-algebra associated to each open region. -/
   algebra : Set MinkowskiSpace → Type w
@@ -228,6 +229,7 @@ appear) and superselection sectors (via inequivalent representations of
 the net, studied by Doplicher-Haag-Roberts).
 
 Reference: Haag, Local Quantum Physics, Ch. III. -/
+@[nolint checkUnivs] -- inherits universe structure from LocalAlgebraNet
 structure HKTheory.{w, x} where
   /-- The local algebra net. -/
   net : LocalAlgebraNet.{w, x}

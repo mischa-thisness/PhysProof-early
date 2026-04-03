@@ -1,12 +1,12 @@
 #!/bin/bash
 # run-lint.sh — Run ALL Batteries/Mathlib env_linters on PhysProof
 #
-# Linters included:
-#   Batteries: dupNamespace, unusedArguments, docBlame, defLemma, checkType,
-#              checkUnivs, synTaut, unusedHavesSuffices, impossibleInstance,
-#              nonClassInstance, simpNF, simpVarHead, simpComm
-#   Mathlib:   structureInType, deprecatedNoSince, tacticDocs
-#   PhysProof: vacuousDecl (custom)
+# 19 linters total. 6 also gate the build (via #lint only ... in PhysProof.lean):
+#   Build-gated: vacuousDecl, sorryInDef, barePropField (PhysProof custom)
+#                impossibleInstance, synTaut, checkUnivs (Batteries)
+#   Informational: dupNamespace, unusedArguments, docBlame, defLemma, checkType,
+#                  unusedHavesSuffices, nonClassInstance, simpNF, simpVarHead,
+#                  simpComm, structureInType, deprecatedNoSince, tacticDocs
 #
 # Note: `unusedArguments` already skips sorry'd declarations.
 # The `mathlibStandardSet` in lakefile.toml handles syntax linters at build time;

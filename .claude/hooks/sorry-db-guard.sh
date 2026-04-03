@@ -11,7 +11,9 @@ case "$cmd" in
         # Check if lake build succeeded recently (within last 10 minutes)
         cd "$(git rev-parse --show-toplevel)" 2>/dev/null || exit 0
 
-        BUILD_LOG=".lake/build/lib/PhysProof.olean"
+        # Lean v4.29+ uses .lake/build/lib/lean/; older versions use .lake/build/lib/
+        BUILD_LOG=".lake/build/lib/lean/PhysProof.olean"
+        [ -f "$BUILD_LOG" ] || BUILD_LOG=".lake/build/lib/PhysProof.olean"
         if [ -f "$BUILD_LOG" ]; then
             build_age=$(( $(date +%s) - $(stat -c%Y "$BUILD_LOG" 2>/dev/null || echo 0) ))
             if [ "$build_age" -gt 600 ]; then

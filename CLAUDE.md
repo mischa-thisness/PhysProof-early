@@ -67,7 +67,7 @@ lake build PhysProof.Test
 # Session lifecycle
 make session               # prepare new Claude Code session (build + scan + integrity + briefing)
 make end                   # wrap up session (scan + commit + push)
-make superend              # EVERYTHING: end + full 21-dim integrity + calibrate + regen + deploy + verify
+make superend              # EVERYTHING: end + full 22-dim integrity + calibrate + regen + deploy + verify
 make parallel              # parallel session (default: 12 agents; AGENTS=6 to override)
 make quick                 # quick session: build + scan + commit + push (no full audit)
 make status                # project status at a glance (~2 seconds)
@@ -187,7 +187,7 @@ Session NNN Close-Out:
 | Phase | What | Added over `make end` |
 |-------|------|----------------------|
 | 0. Build gate | `lake build` — hard gate, 2 retries | `make end` skips build verification |
-| A. Full integrity | All 21 dimensions (both waves) | `make end` runs ~10 (Phase A) |
+| A. Full integrity | All 22 dimensions (both waves) | `make end` runs ~10 (Phase A) |
 | B. Calibration | `calibrate-difficulty.py` + `attempt-log.py --deadends` + `validate-deps.py --fix` | Not in `make end` |
 | C. Documentation | Guards, CLAUDE.md, journal validation, sorry-docs, session SVG | Same as `make end` Phase B |
 | D. Cleanup | Worktree + branch cleanup, journal stub | Same as `make end` Phase C |
@@ -499,7 +499,7 @@ PhysProof/
 │   ├── Reference/
 │   │   └── PhysicsLeanDictionary.lean          # 40-entry physics↔Lean translation guide
 │   │
-│   └── Linter.lean                              # Compile-time linters: vacuousDecl + sorryInDef + barePropField (all active since session 144)
+│   └── Linter.lean                              # Custom compile-time linters: vacuousDecl + sorryInDef + barePropField (session 144). Build also gates impossibleInstance + synTaut + checkUnivs (session 146)
 ```
 
 ## Conceptual Architecture
@@ -1039,7 +1039,7 @@ Every session MUST begin by reingesting Lean source context and running the audi
 
 ### Automated Integrity System (21 Dimensions)
 
-The session briefing (`make session`) automatically runs 21 integrity checks in step 4 (20 standalone + axiom trace which is session-only). Results appear in the briefing under "Integrity check (21 dimensions)". Run 20 standalone checks manually with `make integrity`.
+The session briefing (`make session`) automatically runs 22 integrity checks in step 4 (21 standalone + axiom trace which is session-only). Results appear in the briefing under "Integrity check (22 dimensions)". Run 21 standalone checks manually with `make integrity`.
 
 | Check | Script | What it catches | Standalone |
 |-------|--------|-----------------|------------|
@@ -1051,7 +1051,7 @@ The session briefing (`make session`) automatically runs 21 integrity checks in 
 | **Signature drift** | `signature-registry.py` | Type signatures weakened across sessions (True injection, condition removal) | `make sig-drift` |
 | **Sorry docs + noncomputable** | `sorry-doc-audit.py` | Missing SORRY STATUS blocks, noncomputable creep in ItFromBit files | `make sorry-docs` |
 | **@[csimp] scan** | `csimp-scan.sh` | `@[csimp]`, `@[implemented_by]`, `@[extern]` that can smuggle axioms ([lean4#7463](https://github.com/leanprover/lean4/issues/7463)) | `make csimp` |
-| **#lint (all env_linters)** | `run-lint.sh` | Runs ALL Batteries+Mathlib `@[env_linter]` checks: simpNF, unusedArguments, dupNamespace, checkUnivs, synTaut, impossibleInstance, etc. | `make lint` |
+| **#lint (all env_linters)** | `run-lint.sh` | Runs ALL 19 Batteries+Mathlib `@[env_linter]` checks. **6 also gate the build** (vacuousDecl, sorryInDef, barePropField, impossibleInstance, synTaut, checkUnivs). Remaining 13 are informational (~231 findings: 156 unusedArguments + 75 docBlame). | `make lint` |
 | **Import hygiene** | `check-imports.sh` | Nuclear `import Mathlib` (should be narrowed), heavy imports (>8), duplicates | `make imports` |
 | **Full axiom audit** | `axiom-audit.sh` | Checks ALL PhysProof declarations for sorry in proof terms; cross-references with sorry-db to detect **false-done** entries (DB says done, kernel says sorry) | `make axioms` |
 | **Environment replay** | `envcheck.sh` | Replays all `.olean` files through `lean4checker` to detect environment hacking via metaprogramming. Auto-installs lean4checker matching project toolchain. | `make envcheck` |
@@ -1107,26 +1107,33 @@ The `@[csimp]` attribute can **smuggle axioms into proofs** without `#print axio
 
 #### #lint — All Env Linters (`run-lint.sh`)
 
-Runs `#lint in PhysProof` which invokes ALL registered `@[env_linter]` checks from Batteries and Mathlib:
-- **simpNF**: simp LHS simplified by another lemma (loops/redundancy)
-- **simpVarHead**: simp lemma with variable as head symbol (never fires)
-- **simpComm**: commutativity simp lemmas without proper handling
-- **unusedArguments**: arguments never used in the body (skips sorry'd decls)
-- **dupNamespace**: `Foo.Foo.bar` double namespaces
-- **checkUnivs**: bad `max u v` universe levels
-- **defLemma**: wrong declaration kind (def vs theorem)
-- **synTaut**: syntactic tautologies (`∀ x, e = e`)
-- **unusedHavesSuffices**: dead `have` bindings in proof terms
-- **impossibleInstance**: instances with uninferrable arguments
-- **docBlame**: missing docstrings
-- **structureInType**: structures incorrectly in `Type` instead of `Prop`
-- **vacuousDecl**: PhysProof custom linter (True conclusions)
-- **checkType**: type-checking validation (Batteries)
-- **nonClassInstance**: non-class instance detection (Batteries)
-- **deprecatedNoSince**: deprecated items missing since version (Mathlib)
-- **tacticDocs**: tactic documentation coverage (Mathlib)
+Runs `#lint in PhysProof` which invokes ALL registered `@[env_linter]` checks from Batteries and Mathlib. **6 of these also gate the build** via `#lint only ... in PhysProof` in `PhysProof.lean`:
 
-Note: `mathlibStandardSet` in `lakefile.toml` already handles **syntax** linters at build time; `#lint` runs the **semantic** `@[env_linter]` checks which are separate.
+**Build-gated (session 146+):** These 6 linters block compilation if any unsuppressed errors exist.
+
+| Linter | Source | What it catches | Suppressed |
+|--------|--------|----------------|-----------|
+| `vacuousDecl` | PhysProof Linter.lean | True conclusions, ∃ x True, True struct fields | 47 |
+| `sorryInDef` | PhysProof Linter.lean | sorry in def/instance/abbrev bodies | 13 |
+| `barePropField` | PhysProof Linter.lean | bare Prop structure fields | 12 |
+| `impossibleInstance` | Batteries | instances with uninferrable arguments | 3 |
+| `synTaut` | Batteries | syntactic tautologies (`a = a`) | 3 |
+| `checkUnivs` | Batteries | bad `max u v` universe levels | 3 |
+
+All 79 suppressed cases are tracked in `.nolint-registry` via `scripts/nolint-audit.sh`.
+
+**Informational only (via `make lint`):** These 13 linters run but don't block the build.
+- **unusedArguments** (~156): arguments unused in body. Skips sorry'd decls — the 156 are in non-sorry code.
+- **docBlame** (~75): missing docstrings on public definitions.
+- **simpNF/simpVarHead/simpComm**: simp lemma issues (all clean).
+- **dupNamespace**: `Foo.Foo.bar` double namespaces (clean).
+- **defLemma**: wrong declaration kind — def vs theorem (clean since session 146).
+- **unusedHavesSuffices**: dead `have` bindings (clean).
+- **structureInType**: structures in `Type` instead of `Prop` (clean).
+- **checkType/nonClassInstance**: type-checking + instance validation (clean).
+- **deprecatedNoSince/tacticDocs**: Mathlib metadata (clean).
+
+Note: `mathlibStandardSet` in `lakefile.toml` handles **syntax** linters at build time (whitespace, style, etc.); the above are **semantic** `@[env_linter]` checks.
 
 #### Import Hygiene (`check-imports.sh`)
 
@@ -1300,6 +1307,7 @@ Run `make integrity` for the full automated suite. Detailed prioritized actions 
 - **Session 133 — horizontalLift_exists:** correctly re-sorry'd after True placeholder fix
 - **Session 134 — ym_exponential_decay:** proved (was malformed in session 133, fixed and proved)
 - **Session 143 — Full project security audit:** 22 fixes across dashboard (XSS sanitization, rate limiting, path validation, `Promise.all()` for KV writes, responsive modals), scripts (API key exposure in `ps aux`, sorry-db corruption prevention with backup/restore, silent pipeline failure tracking, build cache race condition, stale guard enforcement, circular dep detection, shell injection in `push-dashboard.sh`, targeted env extraction in `emit.sh`), Lean (documented linter activation path for `sorryInDef`/`barePropField`), and infrastructure (`.env.example`, esbuild minification, Makefile `.PHONY` aliases)
+- **Session 146 — Lint audit + build gate expansion:** Cataloged all 4 linting layers (mathlibStandardSet syntax, 6 build-gated semantic, 13 informational semantic, 21 integrity scripts). Expanded build gate from 3→6 linters (added impossibleInstance, synTaut, checkUnivs). Fixed 10 lint errors: 3 impossibleInstance (nolint), 3 synTaut (nolint), 3 checkUnivs (nolint), 1 defLemma (def→theorem). Fixed sorry-db guard path for Lean v4.29+. 79 `@[nolint]` suppressions tracked.
 
 ### Physical Realism Principle
 
@@ -1319,7 +1327,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 1. **Goal** — what was targeted and why
 2. **What we proved** — per agent for parallel sessions, with strategy summaries
 3. **What we advanced but didn't complete** — partial progress, blockers
-4. **Session audit (21 dimensions)** — report ALL integrity check results: audit scan, vacuous, axiom trace, axiom contagion, dependency graph, signature drift, sorry docs, @[csimp] scan, #lint, import hygiene, full axiom audit, environment replay, proof metrics, noncomputable audit, structure field audit, tautology audit, instance sorry audit, vacuous axiom audit, citation lint, dashboard YAML lint, proof chain lint. Include counts and any CRITICAL/WARNING findings.
+4. **Session audit (22 dimensions)** — report ALL integrity check results: audit scan, vacuous, axiom trace, axiom contagion, dependency graph, signature drift, sorry docs, @[csimp] scan, #lint (6 build-gated + 13 informational), import hygiene, full axiom audit, environment replay, proof metrics, noncomputable audit, structure field audit, tautology audit, instance sorry audit, vacuous axiom audit, citation lint, dashboard YAML lint, proof chain lint, nolint suppression audit. Include counts and any CRITICAL/WARNING findings.
 5. **Sorry status changes** — with scanner count (open/done)
 6. **What should happen next** — prioritized, with specific strategies
 7. **What worked / what didn't** — approaches that succeeded vs failed, including error patterns
@@ -1332,7 +1340,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: How this connects to the mass gap, Predictions (tracked for calibration), Open questions, Cross-session threads, Decisions not taken. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-03T15:00:57-06:00 -->
+<!-- Last updated: 2026-04-03T15:41:11-06:00 -->
 
 ## Current Project State
 
@@ -1362,9 +1370,9 @@ Build completed successfully.
 - `integralLinearMap.map_add'` — session 134
 
 ### Sessions Completed
-       145 sessions
+       146 sessions
 
 ### Next Priority
-1. **Parallel proof session on SpectralMeasure.lean** — top 4 targets (norm_sq_stepApprox_diff_le, integralDomain_dense, stepApprox_convergence, cauchySeq_truncIntegrals) each unblock 6. These are the highest-impact targets remaining.
-2. **SU(n)/SO(n) simplicity** — sun_simple and son_simple block 7 each. Need block embedding infrastructure (SU(2) ↪ SU(n)). Substantial development (~300 lines each).
-3. **Fix sorry-db guard path** — The guard checks `.lake/build/lib/PhysProof.olean` but the actua
+1. **Parallel proof session on SpectralMeasure.lean** — top 4 targets each unblock 6
+2. **SU(n)/SO(n) simplicity** — sun_simple and son_simple block 7 each
+3. **Add docstrings to SpectralMeasure.lean** — 21 missing, including HasMassGap

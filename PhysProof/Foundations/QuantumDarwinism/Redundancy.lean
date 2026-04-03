@@ -121,6 +121,7 @@ system-fragment composites, respectively. These are the physical
 observables that determine the mutual information plateau.
 
 Reference: Zurek (2009), §1, Fig. 1. -/
+@[nolint checkUnivs] -- H_S and H_E universes only appear together in max
 structure QDarwinismSetup (N : ℕ) where
   /-- The system Hilbert space. -/
   H_S : Type*

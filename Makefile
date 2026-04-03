@@ -178,7 +178,7 @@ endif
 
 integrity: audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint nolint-audit
 	@echo ""
-	@echo "Full integrity suite complete (21 standalone checks)."
+	@echo "Full integrity suite complete (21 standalone checks + axiom trace in session)."
 
 nolint-audit:
 	@bash scripts/nolint-audit.sh --check

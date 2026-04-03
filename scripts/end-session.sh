@@ -423,6 +423,9 @@ PID_JOURNAL=$!
 ) > "$TMPDIR_END/sorry-docs" &
 PID_SORRY_DOCS=$!
 
+# 10a. Sync @[nolint] registry (auto-snapshot so make end doesn't warn on next session)
+bash scripts/nolint-audit.sh --snapshot 2>/dev/null || true
+
 # Wait for Phase B
 wait $PID_GUARDS    || echo "  (guard generation failed)"
 wait $PID_CLAUDE    || echo "  (CLAUDE.md update failed)"

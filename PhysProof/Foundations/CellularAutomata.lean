@@ -138,6 +138,7 @@ in the computational substrate.
 
 Reference: Wolfram (2002), "A New Kind of Science", p. 436:
 "The rules of a cellular automaton completely determine its behavior." -/
+@[nolint synTaut] -- Syntactic tautology by design: determinism is by construction (rfl)
 theorem CA_deterministic {S : Type*} [Fintype S] [DecidableEq S]
     (ca : CellularAutomaton S) (config : Configuration S) (n : ℕ) :
     ca.evolve config n = ca.evolve config n :=
@@ -222,6 +223,7 @@ lattice Hamiltonian is the mass gap in the continuum limit.
 
 This theorem states that BF's tape has the same structure as a CA
 configuration: both are functions from ℤ to a finite state set. -/
+@[nolint synTaut] -- Type-level identity: BF tape IS a CA configuration (definitional equality)
 theorem bf_tape_is_CA_configuration :
     -- A BF state's tape IS a Configuration UInt8
     -- (both are functions ℤ → UInt8)

@@ -485,7 +485,7 @@ def fiveBarRep : LieGroupRep SU5 (Fin 5 → ℂ) where
     dim(∧²ℂ⁵) = C(5,2) = 10.
 
     Reference: Georgi & Glashow (1974), Baez & Huerta §3.3 -/
-def tenRep_dim : Nat.choose 5 2 = 10 := by native_decide
+theorem tenRep_dim : Nat.choose 5 2 = 10 := by native_decide
 
 /-!
 ### Adjoint representation decomposition

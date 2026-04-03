@@ -197,8 +197,11 @@ import PhysProof.Targets.ConstructiveProofChain
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):
 --   vacuousDecl: catches True conclusions, exists-True bodies, True structure fields
---   sorryInDef: catches sorry in def bodies (silent axiom contagion) — 14 known cases suppressed
---   barePropField: catches bare Prop fields in structures — 13 known cases suppressed
+--   sorryInDef: catches sorry in def bodies (silent axiom contagion) — 13 known cases suppressed
+--   barePropField: catches bare Prop fields in structures — 12 known cases suppressed
+--   impossibleInstance: instances with uninferrable arguments — 3 known cases suppressed
+--   synTaut: syntactic tautologies (a = a) — 3 known cases suppressed
+--   checkUnivs: bad universe levels in types — 3 known cases suppressed
 -- Known exceptions are suppressed with @[nolint linterName] at their definition site.
 -- Files using @[nolint sorryInDef/barePropField] must import PhysProof.Linter.
-#lint only vacuousDecl sorryInDef barePropField in PhysProof
+#lint only vacuousDecl sorryInDef barePropField impossibleInstance synTaut checkUnivs in PhysProof

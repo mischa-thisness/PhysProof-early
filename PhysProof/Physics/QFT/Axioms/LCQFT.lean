@@ -199,6 +199,10 @@ structure LocCovQFTTheory extends LocCovQFT where
       IsCauchyMorphism M N f →
       Function.Surjective (push f)
 
+-- einsteinCausality is a synTaut placeholder: `push f₁ a₁ = push f₁ a₁` pending
+-- algebra multiplication (real condition is commutativity: push f₁ a₁ * push f₂ a₂ = ...)
+attribute [nolint synTaut] LocCovQFTTheory.einsteinCausality
+
 -- ============================================================
 -- KEY THEOREMS
 -- ============================================================
