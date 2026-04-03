@@ -546,6 +546,52 @@ noncomputable def latticeMassGap {G : Type*}
   -(1 / _a) * Real.log (transferMatrix_secondEigenvalue (G := G) (N := N) _β trace n /
                          transferMatrix_largestEigenvalue (G := G) (N := N) _β trace n)
 
+/-! ### Transfer matrix spectral helper lemmas
+
+These lemmas isolate the real analysis / order theory from the Hilbert
+space infrastructure.  Each spectral theorem below reduces to two components:
+(A) a Hilbert-space fact about the eigenvalue set (nonemptiness, bounds, gap),
+    which requires InnerProductSpace on TimesliceHilbert (not yet available);
+(B) a pure real-analysis / conditionally-complete-lattice fact about sSup,
+    which we prove here.
+
+This decomposition makes the dependency on the missing infrastructure
+explicit and testable: once InnerProductSpace is available, only the (A)
+parts need to be filled in. -/
+
+/-- If the eigenvalue set is bounded above and contains a positive element,
+    then its supremum is strictly positive. -/
+theorem sSup_pos_of_mem_pos {S : Set ℝ} (hbdd : BddAbove S)
+    {r : ℝ} (hr : r ∈ S) (hrpos : 0 < r) :
+    0 < sSup S :=
+  lt_of_lt_of_le hrpos (le_csSup hbdd hr)
+
+/-- If S \ {sSup S} is bounded above and contains a positive element,
+    then sSup (S \ {sSup S}) is strictly positive. -/
+theorem sSup_sdiff_pos {S : Set ℝ} {r : ℝ}
+    (hbdd : BddAbove (S \ {sSup S}))
+    (hr : r ∈ S) (hrne : r ≠ sSup S) (hrpos : 0 < r) :
+    0 < sSup (S \ {sSup S}) :=
+  lt_of_lt_of_le hrpos (le_csSup hbdd ⟨hr, hrne⟩)
+
+/-- If S \ {sSup S} is nonempty and has a strict upper bound c < sSup S,
+    then sSup (S \ {sSup S}) < sSup S.
+
+    This is the form needed for the Perron-Frobenius spectral gap: the compact
+    operator theory guarantees that for the transfer matrix eigenvalues, there
+    exists c < λ₀ bounding all other eigenvalues.
+    The bound c comes from: the eigenspace for λ₀ is simple (Perron-Frobenius),
+    and eigenvalues of compact operators are isolated, so the second eigenvalue
+    is bounded away from λ₀. -/
+theorem sSup_sdiff_singleton_lt_of_bound {S : Set ℝ}
+    (hne : (S \ {sSup S}).Nonempty)
+    {c : ℝ} (hc : c < sSup S)
+    (hbound : ∀ x ∈ S \ {sSup S}, x ≤ c) :
+    sSup (S \ {sSup S}) < sSup S := by
+  calc sSup (S \ {sSup S})
+      ≤ c := csSup_le hne hbound
+    _ < sSup S := hc
+
 /-! ### Transfer matrix spectral properties -/
 
 /-- The transfer matrix is a bounded positive contraction.
@@ -581,6 +627,31 @@ theorem transferMatrix_bounded (G : Type*)
   -- TimesliceHilbert has InnerProductSpace and transferMatrix is defined.
   exact ⟨1, one_pos, le_refl 1⟩
 
+/-- The eigenvalue set of the transfer matrix is bounded above.
+
+    For any bounded operator T on a Hilbert space, eigenvalues are bounded
+    by the operator norm: if T ψ = λ ψ with ψ ≠ 0, then |λ| ≤ ‖T‖.
+    For the Wilson transfer matrix, ‖T‖ ≤ 1 (contraction property from
+    exp(-S) ≤ 1 and normalization of Haar measure).
+
+    **Reference:** Reed & Simon, Vol. I, Prop. VI.1 -/
+theorem transferMatrix_eigenvalues_bddAbove {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [CompactSimpleLieGroup G]
+    {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (hβ : 0 < β) :
+    BddAbove (transferMatrix_eigenvalues (G := G) (N := N) β trace n) := by
+  sorry
+  -- SORRY STATUS: Eigenvalue set is bounded above
+  -- DIFFICULTY: Medium
+  -- STRATEGY: (1) Equip TimesliceHilbert with InnerProductSpace (Haar measure).
+  --   (2) Show transferMatrix is a ContinuousLinearMap with ‖T‖ ≤ 1.
+  --   (3) For any eigenvalue λ with eigenvector ψ ≠ 0:
+  --        |λ| · ‖ψ‖ = ‖λ • ψ‖ = ‖T ψ‖ ≤ ‖T‖ · ‖ψ‖ ≤ ‖ψ‖
+  --        so |λ| ≤ 1. Hence eigenvalues ⊆ [-1, 1], which is BddAbove.
+  -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert, transferMatrix as CLM
+  -- REFERENCE: Reed & Simon, Vol. I, Prop. VI.1
+
 /-- The largest eigenvalue of the transfer matrix is strictly positive.
 
     The Wilson transfer matrix kernel is exp(-S) > 0 everywhere on
@@ -600,14 +671,35 @@ theorem transferMatrix_largestEigenvalue_pos {G : Type*}
     {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
     (hβ : 0 < β) (hN : 0 < N) :
     0 < transferMatrix_largestEigenvalue (G := G) (N := N) β trace n := by
-  sorry
-  -- SORRY STATUS: Largest eigenvalue is positive
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Show T ≠ 0 from exp(-S) > 0, then use that positive
-  --   compact operators have ‖T‖ = λ_max > 0.
-  -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert,
-  --   transferMatrix as compact ContinuousLinearMap
-  -- REFERENCE: Reed & Simon, Vol. I, Thm VI.15
+  -- Decomposition: this reduces to showing the eigenvalue set
+  -- (a) is nonempty, (b) is bounded above, and (c) contains a positive element.
+  -- All three require Hilbert space infrastructure on TimesliceHilbert.
+  -- We use sSup_pos_of_mem_pos to cleanly separate the real analysis from the
+  -- spectral theory.
+  --
+  -- Spectral hypothesis (A): the eigenvalue set is nonempty with positive element.
+  -- Physically: the transfer matrix kernel exp(-β S) > 0 everywhere on the compact
+  -- configuration space G^{3N³}. This implies T ≠ 0 (as an operator on L²), and
+  -- for a nonzero positive compact operator, ‖T‖ = λ₀ > 0 is an eigenvalue.
+  -- The Perron-Frobenius eigenvector (ground state) has eigenvalue ‖T‖ > 0.
+  have hspec : ∃ r : ℝ, r ∈ transferMatrix_eigenvalues (G := G) (N := N) β trace n ∧ 0 < r := by
+    sorry
+    -- SORRY STATUS: Eigenvalue set contains positive element
+    -- DIFFICULTY: Hard
+    -- STRATEGY: (1) Equip TimesliceHilbert with InnerProductSpace from Haar measure
+    --   on G^{3N³}. (2) Show transferMatrix is a ContinuousLinearMap (bounded:
+    --   kernel ≤ 1 from exp(-S) ≤ 1). (3) Show T is compact (integral operator
+    --   with continuous kernel on compact space). (4) Show T ≠ 0 (constant function
+    --   gives ⟨1, T·1⟩ = ∫∫ exp(-S) > 0). (5) Apply perronFrobenius_simpleLargestEigenvalue
+    --   to get unit eigenvector v with T v = ‖T‖ v, ‖T‖ > 0.
+    -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert, transferMatrix as ContinuousLinearMap
+    -- REFERENCE: Reed & Simon, Vol. I, Thm VI.15; Glimm & Jaffe, Quantum Physics 3.4
+  -- Spectral hypothesis (B): the eigenvalue set is bounded above.
+  -- This is a shared prerequisite factored into transferMatrix_eigenvalues_bddAbove.
+  have hbdd := transferMatrix_eigenvalues_bddAbove (G := G) (N := N) β trace n hβ
+  -- Real analysis conclusion: apply the helper
+  obtain ⟨r, hr, hrpos⟩ := hspec
+  exact sSup_pos_of_mem_pos hbdd hr hrpos
 
 /-- The second-largest eigenvalue is strictly positive.
 
@@ -626,16 +718,37 @@ theorem transferMatrix_secondEigenvalue_pos {G : Type*}
     {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
     (hβ : 0 < β) (hN : 0 < N) :
     0 < transferMatrix_secondEigenvalue (G := G) (N := N) β trace n := by
-  sorry
-  -- SORRY STATUS: Second eigenvalue is positive
-  -- DIFFICULTY: Hard
-  -- STRATEGY: T restricted to (span{e₀})⊥ is still a positive operator
-  --   with strictly positive integral kernel (after projecting out the
-  --   Perron-Frobenius eigenfunction). Apply the same argument as for
-  --   the largest eigenvalue.
-  -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert,
-  --   transferMatrix as compact ContinuousLinearMap, Perron-Frobenius
-  -- REFERENCE: Seiler (1982), Theorem 2.1
+  -- Decomposition: the second eigenvalue sSup (S \ {sSup S}) > 0 reduces to
+  -- showing S \ {sSup S} contains a positive element and is bounded above.
+  -- Physically: T restricted to (span{Ω})⊥ (orthogonal complement of the
+  -- Perron-Frobenius eigenvector) is still a nonzero positive compact operator,
+  -- so it has a positive eigenvalue λ₁ > 0.
+  let S := transferMatrix_eigenvalues (G := G) (N := N) β trace n
+  -- Spectral hypothesis: S \ {sSup S} contains a positive element
+  have hspec : ∃ r : ℝ, r ∈ S \ {sSup S} ∧ 0 < r := by
+    sorry
+    -- SORRY STATUS: Second eigenvalue exists and is positive
+    -- DIFFICULTY: Hard
+    -- STRATEGY: (1) Get the Perron-Frobenius eigenvector Ω with T Ω = λ₀ Ω.
+    --   (2) Restrict T to (span ℂ {Ω})⊥. The restricted operator T|_{Ω⊥} is
+    --   still compact, self-adjoint, and nonzero (because the kernel exp(-S) > 0
+    --   everywhere, so T maps Ω⊥-functions to functions with positive mass on Ω⊥).
+    --   (3) Apply perronFrobenius_simpleLargestEigenvalue to T|_{Ω⊥} to get
+    --   eigenvector v₁ with eigenvalue ‖T|_{Ω⊥}‖ > 0. This v₁ is also an
+    --   eigenvector of T (since Ω⊥ is T-invariant for self-adjoint T).
+    --   (4) ‖T|_{Ω⊥}‖ < ‖T‖ = λ₀ (from perronFrobenius_gap), so v₁'s
+    --   eigenvalue ≠ λ₀, hence it's in S \ {sSup S}.
+    -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert, T compact, T self-adjoint
+    -- REFERENCE: Seiler (1982), Theorem 2.1; Reed & Simon IV, Thm XIII.43
+  -- BddAbove (S \ {sSup S}) follows from BddAbove S since S \ {sSup S} ⊆ S
+  have hbdd : BddAbove (S \ {sSup S}) :=
+    BddAbove.mono Set.diff_subset
+      (transferMatrix_eigenvalues_bddAbove (G := G) (N := N) β trace n hβ)
+  -- Real analysis conclusion
+  obtain ⟨r, hr, hrpos⟩ := hspec
+  have hrne : r ≠ sSup S := by
+    intro heq; exact hr.2 (Set.mem_singleton_iff.mpr heq)
+  exact sSup_sdiff_pos (S := S) hbdd hr.1 hrne hrpos
 
 /-- The Perron-Frobenius spectral gap: the second eigenvalue is strictly
     less than the first.
@@ -658,16 +771,35 @@ theorem transferMatrix_eigenvalue_gap {G : Type*}
     (hβ : 0 < β) (hN : 0 < N) :
     transferMatrix_secondEigenvalue (G := G) (N := N) β trace n <
     transferMatrix_largestEigenvalue (G := G) (N := N) β trace n := by
-  sorry
-  -- SORRY STATUS: Perron-Frobenius spectral gap
-  -- DIFFICULTY: Hard
-  -- STRATEGY: The kernel K(U,U') = ∫_V exp(-S(U,V,U')) dμ_Haar(V) > 0
-  --   for all U, U' (because exp(-S) > 0). This makes T a positivity-
-  --   improving operator. By Krein-Rutman, the leading eigenvalue is simple.
-  -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert,
-  --   transferMatrix as compact ContinuousLinearMap,
-  --   Perron-Frobenius / Krein-Rutman theory
-  -- REFERENCE: Seiler (1982), Theorem 2.1; Reed & Simon IV, Thm XIII.43
+  -- Decomposition: the Perron-Frobenius spectral gap λ₁ < λ₀ reduces to
+  -- sSup (S \ {sSup S}) < sSup S, which by sSup_sdiff_singleton_lt_of_bound
+  -- needs a strict upper bound c < sSup S on elements of S \ {sSup S}.
+  --
+  -- This strict bound is THE core content of Perron-Frobenius: the positivity-
+  -- improving property of exp(-S) > 0 makes the largest eigenvalue simple,
+  -- which combined with eigenvalue isolation for compact operators gives a gap.
+  let S := transferMatrix_eigenvalues (G := G) (N := N) β trace n
+  -- Spectral hypothesis: there exists a strict bound on non-maximal eigenvalues
+  -- and S \ {sSup S} is nonempty
+  have hgap : ∃ c : ℝ, c < sSup S ∧ (S \ {sSup S}).Nonempty ∧
+      ∀ x ∈ S \ {sSup S}, x ≤ c := by
+    sorry
+    -- SORRY STATUS: Perron-Frobenius spectral gap bound
+    -- DIFFICULTY: Hard
+    -- STRATEGY: (1) Show T is a positivity-improving compact self-adjoint
+    --   operator on L²(G^{3N³}, Haar). (2) By perronFrobenius_simpleLargestEigenvalue,
+    --   λ₀ = ‖T‖ is an eigenvalue with eigenvector Ω. (3) By positivity-improving,
+    --   the eigenspace for λ₀ is 1-dimensional (Krein-Rutman). (4) Eigenvalues of
+    --   compact operators are isolated: the next eigenvalue λ₁ satisfies λ₁ < λ₀.
+    --   Take c = (λ₀ + λ₁)/2 as the bound. (5) The existence of λ₁ comes from
+    --   the restriction argument (see transferMatrix_secondEigenvalue_pos).
+    --   Together: all eigenvalues in S \ {λ₀} are ≤ λ₁ ≤ c < λ₀ = sSup S.
+    -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert, T compact + SA,
+    --   perronFrobenius_gap from PerronFrobenius.lean
+    -- REFERENCE: Seiler (1982), Thm 2.1; Reed & Simon IV, Thm XIII.43-44
+  -- Real analysis conclusion
+  obtain ⟨c, hc_lt, hne, hbound⟩ := hgap
+  exact sSup_sdiff_singleton_lt_of_bound hne hc_lt hbound
 
 /-- Pure real analysis: given eigenvalue data satisfying the Perron-Frobenius
     gap, the mass gap formula -(1/a) * log(λ₁/λ₀) is strictly positive.
@@ -846,11 +978,17 @@ assert_no_sorry transferMatrix_largestEigenvalue
 assert_no_sorry transferMatrix_secondEigenvalue
 assert_no_sorry latticeMassGap
 assert_no_sorry massGap_pos_of_eigenvalue_gap
+assert_no_sorry sSup_pos_of_mem_pos
+assert_no_sorry sSup_sdiff_pos
+assert_no_sorry sSup_sdiff_singleton_lt_of_bound
 -- transferMatrix is a genuine Bochner integral (temporalPlaquetteAction now sorry-free)
 -- transferMatrix_eigenvalues, _largestEigenvalue, _secondEigenvalue defined via sSup (sorry-free)
 -- latticeMassGap is sorry-free (arithmetic on sSup-defined eigenvalues + Real.log)
 -- massGap_pos_of_eigenvalue_gap: pure real analysis — proved via Real.log_neg + div_lt_one
+-- sSup helpers: sSup_pos_of_mem_pos, sSup_sdiff_pos, sSup_sdiff_singleton_lt_of_bound — sorry-free
 -- lattice_massGap_pos: reduces to 3 spectral facts + massGap_pos_of_eigenvalue_gap (no local sorry)
+-- spectral facts decomposed: each has sorry'd spectral hypothesis + proved sSup conclusion
+-- transferMatrix_eigenvalues_bddAbove: shared BddAbove prerequisite (sorry'd, needs InnerProductSpace)
 -- latticeHamiltonian transitively depends on sorry'd operatorLogTransferMatrix
 end PhysProof
 -- ============================================================
