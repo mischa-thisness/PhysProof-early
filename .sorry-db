@@ -5,9 +5,9 @@
     "total_sorry_tokens": 182,
     "done": 504,
     "vacuous": 0,
-    "ready": 130,
+    "ready": 129,
     "blocked": 0,
-    "stuck": 0,
+    "stuck": 1,
     "in_progress": 0,
     "phases": {
       "0": {
@@ -2376,9 +2376,12 @@
         "digital_physics"
       ],
       "attempts": 0,
-      "last_attempt": "2026-03-17T20:47:25.414164",
-      "last_attempt_notes": "Genuine proof: DynkinType.dim (.A 2) = 8 by rfl",
-      "tags": [],
+      "last_attempt": "2026-04-03T10:22:33.271108",
+      "last_attempt_notes": "TAUTOLOGICAL: definitional rfl \u2014 DynkinType.dim (.A 2) unfolds to 2*(2+2)=8 by definition. When LieAlgebraOf gets tangent space structure, replace with Module.finrank R (LieAlgebraOf SU(3)) = 8.",
+      "tags": [
+        "tautological",
+        "definitional-rfl"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -12100,7 +12103,7 @@
       "kind": "theorem",
       "decl_name": "parallelTransport_const_loop",
       "status": "open",
-      "difficulty": "trivial",
+      "difficulty": "medium",
       "sorry_count": 1,
       "description": "",
       "strategy": "The constant path t \u21a6 p is the unique horizontal lift of the constant loop.",
@@ -12115,8 +12118,8 @@
         "gauge_transform"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-19T00:00:00",
-      "last_attempt_notes": "[session 73] [success] via constant horizontal path + lift uniqueness",
+      "last_attempt": "2026-04-03T10:21:36.451655",
+      "last_attempt_notes": "Depends on sorry'd horizontalLift_unique \u2014 not trivial. Requires ODE theory for horizontal lift of constant path.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -17645,7 +17648,7 @@
       "name": "theorem WightmanTheory.isNonGaussian_implies_isNontrivial",
       "kind": "theorem",
       "decl_name": "WightmanTheory.isNonGaussian_implies_isNontrivial",
-      "status": "open",
+      "status": "stuck",
       "difficulty": "trivial",
       "sorry_count": 1,
       "description": "",
@@ -17672,9 +17675,11 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
-      "tags": [],
+      "last_attempt": "2026-04-03T10:21:58.382601",
+      "last_attempt_notes": "STATEMENT BUG: theorem is FALSE as stated. A 1-dim Hilbert space with fieldMap=scalar multiplication is not isNontrivial but IS isNonGaussian. Session 141 added replacement isNonGaussian_implies_field_nonzero. See WightmanAxioms.lean:826-854 for full analysis.",
+      "tags": [
+        "statement-bug"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -24144,7 +24149,7 @@
       "kind": "theorem",
       "decl_name": "finite_lattice_gap_decidable",
       "status": "open",
-      "difficulty": "easy",
+      "difficulty": "very-hard",
       "sorry_count": 1,
       "description": "",
       "strategy": "The finite-volume Hamiltonian H_L is a Hermitian matrix of",
@@ -24159,9 +24164,11 @@
         "spectral_hierarchy"
       ],
       "attempts": 2,
-      "last_attempt": "2026-03-25T00:00:00",
-      "last_attempt_notes": "[session 98] [fail] Labeled easy but actually hard: `ComputablePred` requires Sturm sequences for rational polynomial root isolation, not in Mathlib. Blocked by `computableEigenvalues`. Documentation enriched. Difficulty recalibrated: easy \u2192 hard.",
-      "tags": [],
+      "last_attempt": "2026-04-03T10:22:07.945034",
+      "last_attempt_notes": "5 Mathlib v4.29 blockers: no Primcodable for Polynomial Q, no Computable Matrix ops, Matrix.charpoly is noncomputable, no Sturm chain, no Computable polynomial GCD. Effectively a mathlib-blocker.",
+      "tags": [
+        "mathlib-blocker"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",

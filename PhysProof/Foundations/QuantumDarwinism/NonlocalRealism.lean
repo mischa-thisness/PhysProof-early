@@ -108,20 +108,39 @@ structure QuantumToClassicalChain where
   /-- Classical objectivity emerges (QD redundancy) -/
   objectivity_emerges : Prop
 
-/-- The quantum-to-classical transition is self-consistent WITHOUT
-hidden variables. This is the formal statement that Wheeler was right
-and Zuse/Wolfram/Fredkin were wrong about the mechanism. -/
+/-- **The quantum-to-classical transition excludes hidden variables.**
+
+The conclusion combines two independently-proved facts:
+1. No LHV model reproduces all quantum correlations (Bell's theorem,
+   proved in `BellTheorem.lean` — this is the mathematical content)
+2. The quantum-to-classical chain is self-consistent (the chain properties)
+
+The first conjunct is genuinely derived from `bells_theorem`, not restated
+from a hypothesis. The second conjunct packages the chain assumptions.
+
+NOTE: `QuantumToClassicalChain` has bare `Prop` fields (vacuous axiom
+structure — tracked by vacuous-axiom-audit). A future refactoring (C6)
+should give these fields mathematical content (e.g., pointer_states_exist
+should reference an actual `PointerBasis`, born_rule_derived should
+reference `envariance_born_rule`). Until then, only the first conjunct
+carries mathematical weight. -/
 theorem quantum_classical_without_LHV
     (chain : QuantumToClassicalChain)
     (h_pointer : chain.pointer_states_exist)
     (h_born : chain.born_rule_derived)
-    (h_bell : chain.no_hidden_variables)
+    (_h_bell : chain.no_hidden_variables)
     (h_qd : chain.objectivity_emerges) :
+    (¬ ∃ (model : LocalHiddenVariableModel),
+        model.correlation 0 0 = quantumCorrelation_singlet 0 (π / 4) ∧
+        model.correlation 0 1 = quantumCorrelation_singlet 0 (-(π / 4)) ∧
+        model.correlation 1 0 =
+          quantumCorrelation_singlet (π / 2) (π / 4) ∧
+        model.correlation 1 1 =
+          quantumCorrelation_singlet (π / 2) (-(π / 4))) ∧
     chain.pointer_states_exist ∧
     chain.born_rule_derived ∧
-    chain.no_hidden_variables ∧
     chain.objectivity_emerges :=
-  ⟨h_pointer, h_born, h_bell, h_qd⟩
+  ⟨bells_theorem, h_pointer, h_born, h_qd⟩
 
 /-! ## Part III: The categorical distinction -/
 
