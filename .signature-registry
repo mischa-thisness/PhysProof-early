@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-03T00:18:14.162486",
+  "generated": "2026-04-03T00:36:42.748654",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -10013,24 +10013,38 @@
     },
     "isTrueExpr": {
       "file": "PhysProof/Linter.lean",
-      "line": 26,
+      "line": 39,
       "kind": "def",
       "signature": "private def isTrueExpr (e : Expr) : MetaM Bool := do let e \u2190 whnf e return e.isConstOf ``True /",
       "hash": "5b017521583d713c"
     },
     "isNolintedFieldProjection": {
       "file": "PhysProof/Linter.lean",
-      "line": 32,
+      "line": 45,
       "kind": "def",
       "signature": "private def isNolintedFieldProjection (declName : Name) : MetaM Bool := do let env \u2190 getEnv",
       "hash": "9abb3f7e0bb5c86d"
     },
     "checkVacuousConclusion": {
       "file": "PhysProof/Linter.lean",
-      "line": 43,
+      "line": 56,
       "kind": "def",
       "signature": "private def checkVacuousConclusion (declName : Name) : MetaM (Option MessageData) := do",
       "hash": "6cc726becd4bb82e"
+    },
+    "checkSorryInDef": {
+      "file": "PhysProof/Linter.lean",
+      "line": 111,
+      "kind": "def",
+      "signature": "private def checkSorryInDef (declName : Name) : MetaM (Option MessageData) := do unless declName.getRoot == `PhysProof do return none if \u2190 Batteries.Tactic.Lint.isAutoDecl declName then return none let info \u2190 getConstInfo declName match info with | .defnInfo val => if val.value.hasSorry then return some m!\"definition body contains `sorry` \u2014 this creates silent \\ axiom contagion. Downstream code inheriting this value gets an \\ invisible sorry dependency. Consider using `axiom` or `opaque` instead",
+      "hash": "d716c72b599bc2d4"
+    },
+    "checkBarePropField": {
+      "file": "PhysProof/Linter.lean",
+      "line": 154,
+      "kind": "def",
+      "signature": "private def checkBarePropField (declName : Name) : MetaM (Option MessageData) := do unless declName.getRoot == `PhysProof do return none if \u2190 Batteries.Tactic.Lint.isAutoDecl declName then return none let env \u2190 getEnv unless isStructure env declName do return none let some structInfo",
+      "hash": "f2c6470ea5510d4b"
     },
     "legendreTransform": {
       "file": "PhysProof/Physics/Classical/Hamiltonian.lean",

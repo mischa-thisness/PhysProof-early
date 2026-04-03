@@ -3660,7 +3660,7 @@ function renderDetail() {
     function intBar(label, value) {
       if (typeof value !== 'number') return '';
       var c = value < 26 ? 'var(--red)' : value < 51 ? 'var(--warning-text)' : value < 76 ? 'var(--amber)' : value < 91 ? 'var(--diff-easy)' : 'var(--success-text)';
-      var r = '<div style="display:flex;align-items:center;gap:6px;margin:2px 0">';
+      var r = '<div style="display:flex;align-items:center;gap:6px;margin:2px 0;flex:1;min-width:0">';
       r += '<span style="font-size:9px;color:var(--text2);width:36px;text-align:right;flex-shrink:0">' + label + '</span>';
       r += '<div class="detail-integrity" style="flex:1;max-width:100px">';
       r += '<div class="detail-integrity-fill" style="width:'+value+'%;background:'+c+'"></div>';
@@ -3671,9 +3671,11 @@ function renderDetail() {
     }
 
     if (typeof n.proof_integrity === 'number' || typeof n.axiom_health === 'number') {
-      // Split view
+      // Split view — side by side
+      html += '<div style="display:flex;gap:12px">';
       html += intBar('Proof', n.proof_integrity);
       html += intBar('Axiom', n.axiom_health);
+      html += '</div>';
       // Detail breakdown
       var details = [];
       if (n.struct_fields > 0) details.push(n.struct_fields + ' True field' + (n.struct_fields > 1 ? 's' : ''));

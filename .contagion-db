@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-03T00:18:14.617766",
+  "generated": "2026-04-03T00:36:43.220163",
   "stats": {
-    "sorry_definitions": 27,
-    "total_downstream_poisoned": 53,
+    "sorry_definitions": 28,
+    "total_downstream_poisoned": 55,
     "critical": 2,
     "high": 0,
-    "medium": 14,
-    "low": 11
+    "medium": 16,
+    "low": 10
   },
   "chains": [
     {
@@ -182,6 +182,30 @@
       ]
     },
     {
+      "name": "checkVacuousConclusion",
+      "file": "PhysProof/Linter.lean",
+      "line": 56,
+      "kind": "def",
+      "direct_users": 1,
+      "downstream_poisoned": 1,
+      "severity": "medium",
+      "direct_user_names": [
+        "value"
+      ]
+    },
+    {
+      "name": "checkSorryInDef",
+      "file": "PhysProof/Linter.lean",
+      "line": 111,
+      "kind": "def",
+      "direct_users": 1,
+      "downstream_poisoned": 1,
+      "severity": "medium",
+      "direct_user_names": [
+        "proof"
+      ]
+    },
+    {
       "name": "schwingerDysonCondition",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
       "line": 607,
@@ -243,16 +267,6 @@
       "name": "GaugeTransformation.inv'",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
       "line": 133,
-      "kind": "def",
-      "direct_users": 0,
-      "downstream_poisoned": 0,
-      "severity": "low",
-      "direct_user_names": []
-    },
-    {
-      "name": "checkVacuousConclusion",
-      "file": "PhysProof/Linter.lean",
-      "line": 43,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,

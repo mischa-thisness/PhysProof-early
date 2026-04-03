@@ -67,7 +67,7 @@ export const THEME_CSS = `
   --node-fill-audit: light-dark(#fef9ee, #15120d);
   --node-fill-planned: light-dark(#f0f0f8, #131318);
   --node-fill-gut: light-dark(#fdf6e3, #1a1608);
-  --node-fill-simulation: light-dark(#111111, #000000);
+  --node-fill-simulation: light-dark(#f5f5f5, #000000);
 
   /* Per-phase proven fills (mostly phase color, dimmed) */
   --node-fill-proven-0: light-dark(#d8dadc, #3a3a3a);   /* grey */
@@ -79,7 +79,7 @@ export const THEME_CSS = `
   --node-fill-proven-6: light-dark(#e8ccdb, #6b1844);   /* pink */
   --node-fill-proven-7: light-dark(#c0e0dc, #0a4e48);   /* teal */
   --node-fill-proven-8: light-dark(#f5ebc8, #b8930a);    /* gold — grand unified proof */
-  --node-fill-proven-9: light-dark(#111111, #000000);    /* simulation */
+  --node-fill-proven-9: light-dark(#e8e8e8, #000000);    /* simulation */
 
   /* Graph node strokes (darken for light bg contrast) */
   --node-stroke-default: light-dark(#adb5bd, #4a4a4a);
@@ -88,7 +88,7 @@ export const THEME_CSS = `
   --node-stroke-audit: light-dark(#b86406, #D97706);
   --node-stroke-planned: light-dark(#adb5bd, #3a3a50);
   --node-stroke-critical: light-dark(#a28de8, #a28de8);
-  --node-stroke-simulation: light-dark(#333333, #000000);
+  --node-stroke-simulation: light-dark(#cccccc, #333333);
 
   /* Phase X text colors (medium grey readable on both white and black backgrounds) */
   --simulation-text: light-dark(#333333, #cccccc);
