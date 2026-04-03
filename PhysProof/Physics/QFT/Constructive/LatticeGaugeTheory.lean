@@ -453,6 +453,212 @@ theorem wilsonLoop_foldl_append {L : ℕ}
         (γ₁.foldl (fun acc l => acc * config l) 1) := by
   rw [List.foldl_append]
 
+/-! ## Confinement Diagnostics
+
+Three observables that diagnose confinement in lattice gauge theory:
+1. The Polyakov loop — order parameter for the deconfinement transition
+2. The Creutz ratio — extracts string tension from rectangular Wilson loops
+3. The string tension — positive iff the theory confines
+
+These are NOT part of the mass gap proof per se, but they provide the
+physical interpretation: mass gap ↔ confinement ↔ area law ↔ σ > 0.
+
+Reference: Creutz, Quarks, Gluons and Lattices (1983);
+Wilson, Phys. Rev. D 10 (1974);
+Eriksson, Master Map audit, Section 13. -/
+
+/-- The Polyakov loop: trace of the path-ordered product of temporal link
+    variables wrapping the lattice in the time direction.
+
+    P(x) = Tr(∏_{t=0}^{N_t-1} U_{(t,x),0})
+
+    where U_{(t,x),0} is the temporal link variable at spatial position x
+    and time slice t. The Polyakov loop is the order parameter for the
+    deconfinement phase transition:
+    - Confined phase: ⟨P⟩ = 0 (center symmetry unbroken)
+    - Deconfined phase: ⟨P⟩ ≠ 0 (center symmetry broken)
+
+    For SU(N), the center symmetry is Z_N, and the Polyakov loop transforms
+    as P → z·P under z ∈ Z_N. In the confined phase, this symmetry is
+    unbroken, forcing ⟨P⟩ = 0.
+
+    ## Implementation
+
+    The Polyakov loop is defined as a `wilsonLoop` over the list of temporal
+    links at fixed spatial position `spatialPos`, with temporal coordinates
+    running from 0 to `Nt - 1`. The `temporalDir` parameter specifies which
+    lattice direction is the Euclidean time direction.
+
+    Reference: Polyakov, Phys. Lett. B 72 (1978);
+    Susskind, Phys. Rev. D 20 (1979). -/
+noncomputable def polyakovLoop {L : ℕ}
+    (Nt : ℕ)
+    (tr : G → ℂ)
+    (config : GaugeConfig d L G)
+    (spatialPos : Fin d → ℤ)
+    (temporalDir : Fin d) : ℂ :=
+  -- Construct the list of temporal links at the given spatial position
+  let temporalLinks : List (LatticeLinkVar d L) :=
+    (List.range Nt).map fun t =>
+      { site := fun _ dim => if dim = temporalDir then (t : ℤ) else spatialPos dim
+        direction := temporalDir }
+  wilsonLoop d G tr config temporalLinks
+
+/-- The Polyakov loop of the trivial configuration is Nt copies of tr(1).
+
+For the identity gauge configuration, each temporal link variable is 1,
+so the path-ordered product is 1^{N_t} = 1, and P = tr(1). -/
+theorem polyakovLoop_trivialConfig {L : ℕ}
+    (Nt : ℕ) (tr : G → ℂ)
+    (spatialPos : Fin d → ℤ) (temporalDir : Fin d) :
+    polyakovLoop d G Nt tr
+      (fun (_ : LatticeLinkVar d L) => (1 : G))
+      spatialPos temporalDir = tr 1 := by
+  simp [polyakovLoop, wilsonLoop]
+
+/-- The Creutz ratio extracts the string tension from rectangular Wilson loops.
+
+    χ(I,J) = -log(W(I,J) · W(I-1,J-1) / (W(I,J-1) · W(I-1,J)))
+
+    where W(I,J) is the expectation value of a rectangular I×J Wilson loop.
+    In the confined phase with area law W ~ exp(-σ·I·J):
+      χ(I,J) = -log(exp(-σ·IJ) · exp(-σ·(I-1)(J-1)) / (exp(-σ·I(J-1)) · exp(-σ·(I-1)J)))
+             = -log(exp(-σ·[IJ + (I-1)(J-1) - I(J-1) - (I-1)J]))
+             = -log(exp(-σ))
+             = σ
+
+    So the Creutz ratio converges to the string tension in the confined phase.
+    The algebraic identity IJ + (I-1)(J-1) - I(J-1) - (I-1)J = 1 is the key.
+
+    Reference: Creutz, Phys. Rev. D 21 (1980);
+    Eriksson, Master Map audit, Section 13.3. -/
+noncomputable def creutzRatio (W : ℕ → ℕ → ℝ) (I J : ℕ) : ℝ :=
+  -Real.log (W I J * W (I - 1) (J - 1) / (W I (J - 1) * W (I - 1) J))
+
+/-- The string tension σ: the asymptotic value of the Creutz ratio.
+
+    σ = lim_{I,J → ∞} χ(I,J) = lim -log(W(I,J)·W(I-1,J-1) / W(I,J-1)·W(I-1,J))
+
+    Properties:
+    - σ > 0 ↔ confinement (area law: ⟨W(C)⟩ ~ exp(-σ·Area))
+    - σ = 0 ↔ deconfinement (perimeter law: ⟨W(C)⟩ ~ exp(-μ·Perim))
+
+    For SU(N) Yang-Mills in d=4, σ > 0 at strong coupling (large g, small β).
+    The mass gap Δ and string tension σ are related but distinct:
+    Δ is the lightest glueball mass, while σ is the energy per unit length
+    of the confining flux tube. Both are consequences of confinement.
+
+    Here we define it via `Filter.Tendsto` along the diagonal I = J → ∞,
+    which is the standard convention. -/
+noncomputable def stringTension (W : ℕ → ℕ → ℝ) : ℝ :=
+  sorry
+  -- SORRY STATUS: Needs limit infrastructure
+  -- DIFFICULTY: Medium (definition via Filter.Tendsto)
+  -- STRATEGY: Define as limUnder of creutzRatio along Filter.atTop
+  -- REFERENCE: Creutz, Quarks, Gluons and Lattices (1983), Ch. 5
+  -- DEPENDENCIES: None (pure analysis)
+
+/-- The expectation value of rectangular Wilson loops on the lattice.
+
+    In the strong-coupling expansion (large g, small β = 2N/g²):
+    ⟨W(I×J)⟩ ≈ (β/2N)^{IJ} for SU(N) in d=4
+
+    This gives an area law with σ ≈ -log(β/2N), confirming confinement
+    at strong coupling. The Wilson loop expectation must be positive
+    (it's a trace of a unitary operator averaged over a positive measure)
+    and bounded by 1 (normalized trace of a unitary).
+
+    Reference: Wilson, Phys. Rev. D 10 (1974), eq. (6);
+    Creutz, Quarks, Gluons and Lattices, Ch. 5. -/
+structure WilsonLoopExpectation where
+  /-- The expectation value W(I,J) = ⟨Tr U(C_{I×J})⟩ / dim(rep) of the
+      rectangular I×J Wilson loop, normalized to [0,1]. -/
+  expectation : ℕ → ℕ → ℝ
+  /-- Wilson loop expectations are strictly positive: the integrand is
+      continuous and the measure (product Haar) is strictly positive on opens. -/
+  expectation_pos : ∀ I J, 0 < expectation I J
+  /-- Wilson loop expectations are bounded by 1 (normalized trace of
+      unitary matrices satisfies |Tr(U)/N| ≤ 1). -/
+  expectation_le_one : ∀ I J, expectation I J ≤ 1
+
+/-- Creutz ratio for exact area law: W(I,J) = exp(-σ·I·J) gives χ = σ.
+
+This is the key algebraic identity underlying the Creutz ratio method.
+The identity IJ + (I-1)(J-1) - I(J-1) - (I-1)J = 1 ensures exact
+cancellation in the log, leaving χ = σ regardless of I, J (as long as
+both are ≥ 1).
+
+Reference: Creutz, Phys. Rev. D 21 (1980). -/
+theorem creutzRatio_areaLaw (σ : ℝ) (I J : ℕ)
+    (hI : 1 ≤ I) (hJ : 1 ≤ J) :
+    creutzRatio (fun i j => Real.exp (-σ * ↑i * ↑j)) I J = σ := by
+  unfold creutzRatio
+  -- Beta-reduce the lambda applications so rewrite tactics can match
+  dsimp only []
+  -- All exp values are nonzero
+  have he1 : Real.exp (-σ * ↑I * ↑J) ≠ 0 := ne_of_gt (Real.exp_pos _)
+  have he2 : Real.exp (-σ * ↑(I - 1) * ↑(J - 1)) ≠ 0 :=
+    ne_of_gt (Real.exp_pos _)
+  have he3 : Real.exp (-σ * ↑I * ↑(J - 1)) ≠ 0 := ne_of_gt (Real.exp_pos _)
+  have he4 : Real.exp (-σ * ↑(I - 1) * ↑J) ≠ 0 :=
+    ne_of_gt (Real.exp_pos _)
+  rw [Real.log_div (mul_ne_zero he1 he2) (mul_ne_zero he3 he4)]
+  rw [Real.log_mul he1 he2, Real.log_mul he3 he4]
+  simp only [Real.log_exp]
+  -- Goal has ↑(I-1) and ↑(J-1) as ℕ→ℝ casts. Convert to ↑I - 1.
+  have hIR : (↑(I - 1) : ℝ) = (↑I : ℝ) - 1 := by
+    rw [Nat.cast_sub hI]; simp
+  have hJR : (↑(J - 1) : ℝ) = (↑J : ℝ) - 1 := by
+    rw [Nat.cast_sub hJ]; simp
+  rw [hIR, hJR]
+  ring
+
+/-- Area law implies positive Creutz ratio (confinement diagnostic).
+
+If Wilson loops obey an area law W(I,J) = exp(-σ·I·J) with σ > 0,
+then the Creutz ratio is positive for all I ≥ 1, J ≥ 1. This is
+the basic confinement criterion: positive string tension.
+
+Reference: Wilson, Phys. Rev. D 10 (1974). -/
+theorem areaLaw_implies_confinement (σ : ℝ) (hσ : 0 < σ)
+    (I J : ℕ) (hI : 1 ≤ I) (hJ : 1 ≤ J) :
+    0 < creutzRatio (fun i j => Real.exp (-σ * ↑i * ↑j)) I J := by
+  rw [creutzRatio_areaLaw σ I J hI hJ]
+  exact hσ
+
+/-- Perimeter law gives zero Creutz ratio (deconfinement diagnostic).
+
+If Wilson loops obey a perimeter law W(I,J) = exp(-μ·(2I+2J)) with μ > 0,
+then the Creutz ratio vanishes. This is because the perimeter law encodes
+Coulombic (not confining) behavior — free quarks, σ = 0.
+
+The algebraic reason: 2I+2J + 2(I-1)+2(J-1) - (2I+2(J-1)) - (2(I-1)+2J)
+= 2I+2J + 2I+2J-4 - 2I-2J+2 - 2I-2J+2 = 0.
+
+Reference: Creutz, Quarks, Gluons and Lattices (1983), Ch. 5.3. -/
+theorem perimeterLaw_creutzRatio_zero (μ : ℝ) (I J : ℕ)
+    (hI : 1 ≤ I) (hJ : 1 ≤ J) :
+    creutzRatio (fun i j => Real.exp (-μ * (2 * ↑i + 2 * ↑j))) I J = 0 := by
+  unfold creutzRatio
+  dsimp only []
+  have he1 : Real.exp (-μ * (2 * ↑I + 2 * ↑J)) ≠ 0 :=
+    ne_of_gt (Real.exp_pos _)
+  have he2 : Real.exp (-μ * (2 * ↑(I - 1) + 2 * ↑(J - 1))) ≠ 0 :=
+    ne_of_gt (Real.exp_pos _)
+  have he3 : Real.exp (-μ * (2 * ↑I + 2 * ↑(J - 1))) ≠ 0 :=
+    ne_of_gt (Real.exp_pos _)
+  have he4 : Real.exp (-μ * (2 * ↑(I - 1) + 2 * ↑J)) ≠ 0 :=
+    ne_of_gt (Real.exp_pos _)
+  rw [Real.log_div (mul_ne_zero he1 he2) (mul_ne_zero he3 he4)]
+  rw [Real.log_mul he1 he2, Real.log_mul he3 he4]
+  simp only [Real.log_exp]
+  have hIR : (↑(I - 1) : ℝ) = (↑I : ℝ) - 1 := by
+    rw [Nat.cast_sub hI]; simp
+  have hJR : (↑(J - 1) : ℝ) = (↑J : ℝ) - 1 := by
+    rw [Nat.cast_sub hJ]; simp
+  rw [hIR, hJR]
+  ring
+
 end PhysProof.Constructive
 
 -- ============================================================
@@ -464,5 +670,11 @@ assert_no_sorry plaquetteVariable_gauge_transform
 assert_no_sorry wilsonAction
 assert_no_sorry wilsonAction_gauge_invariant
 assert_no_sorry wilsonLoop
+assert_no_sorry creutzRatio
+assert_no_sorry polyakovLoop
+assert_no_sorry polyakovLoop_trivialConfig
+assert_no_sorry creutzRatio_areaLaw
+assert_no_sorry areaLaw_implies_confinement
+assert_no_sorry perimeterLaw_creutzRatio_zero
 end PhysProof.Constructive
 -- ============================================================
