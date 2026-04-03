@@ -195,6 +195,11 @@ export async function handleApiRequest(request, env, path, url) {
         return Response.json(history, { headers: apiHeaders });
       }
 
+      if (path === "/api/paradigm") {
+        const data = await env.PHYSPROOF.get("paradigm-data", "json") || null;
+        return Response.json(data || { error: "No paradigm data synced yet" }, { headers: apiHeaders });
+      }
+
       if (path === "/api/sync" && request.method === "POST") {
         const authErr = checkAuth(request, env);
         if (authErr) return authErr;
@@ -225,6 +230,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (body.references) kvWrites.push(env.PHYSPROOF.put("references", JSON.stringify(body.references)));
         if (body.narratives) kvWrites.push(env.PHYSPROOF.put("narratives", JSON.stringify(body.narratives)));
         if (body.mathlib_imports) kvWrites.push(env.PHYSPROOF.put("mathlib-imports", JSON.stringify(body.mathlib_imports)));
+        if (body.paradigm_data) kvWrites.push(env.PHYSPROOF.put("paradigm-data", JSON.stringify(body.paradigm_data)));
         kvWrites.push(env.PHYSPROOF.put("last-sync", new Date().toISOString()));
         await Promise.all(kvWrites);
         const history = await env.PHYSPROOF.get("history", "json") || [];

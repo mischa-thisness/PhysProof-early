@@ -325,6 +325,11 @@ for lf in _glob.glob('PhysProof/**/*.lean', recursive=True):
         rel = lf[len('PhysProof/'):]
         mathlib_imports[rel] = file_imports
 
+paradigm_data = None
+if os.path.isfile('.paradigm-data.json'):
+    with open('.paradigm-data.json') as f:
+        paradigm_data = json.load(f)
+
 payload = {
     'sorry_db': sorry_db,
     'audit': audit_db,
@@ -340,6 +345,7 @@ payload = {
     'references': references,
     'narratives': narratives,
     'mathlib_imports': mathlib_imports,
+    'paradigm_data': paradigm_data,
 }
 with open(os.environ['PAYLOAD_FILE'], 'w') as f:
     json.dump(payload, f)
