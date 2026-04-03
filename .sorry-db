@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-02T22:46:29.815616",
+  "generated": "2026-04-02T23:19:32.734316",
   "stats": {
-    "total": 129,
-    "total_sorry_tokens": 181,
+    "total": 130,
+    "total_sorry_tokens": 182,
     "done": 501,
     "vacuous": 0,
-    "ready": 129,
+    "ready": 130,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -29,9 +29,9 @@
         "done_tokens": 124
       },
       "3": {
-        "open": 30,
+        "open": 31,
         "done": 75,
-        "open_tokens": 58,
+        "open_tokens": 59,
         "done_tokens": 75
       },
       "4": {
@@ -15940,7 +15940,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 187,
+      "line": 186,
       "name": "theorem CPTOperator.preserves_norm",
       "kind": "theorem",
       "decl_name": "CPTOperator.preserves_norm",
@@ -15973,7 +15973,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 248,
+      "line": 245,
       "name": "theorem cpt_theorem",
       "kind": "theorem",
       "decl_name": "cpt_theorem",
@@ -15983,6 +15983,39 @@
       "description": "",
       "strategy": "Jost's proof via complexified Lorentz group:",
       "reference": "Jost (1957), Streater & Wightman Ch. 4, Thm 4-3",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "wightman"
+      ],
+      "blocks": [
+        "spin_statistics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 286,
+      "name": "theorem cpt_implies_equal_masses",
+      "kind": "theorem",
+      "decl_name": "cpt_implies_equal_masses",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Show [M\u00b2, \u0398] = 0 using \u0398's intertwining with translations.",
+      "reference": "Streater & Wightman, Thm 4-4",
       "estimated_lines": 0,
       "blocked_by": [
         "wightman"
@@ -29188,7 +29221,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
@@ -32208,7 +32241,7 @@
     },
     {
       "file": "PhysProof/Validation/GlueballTest.lean",
-      "body": "# Lattice QCD Glueball Mass Spectrum\n\nThe glueball spectrum computed from first principles on the lattice. The lightest\nscalar glueball at 1.71 GeV IS the mass gap \u2014 the central target of the entire project.\n\n## Main definitions\n\n- `glueball_0pp` : lightest scalar glueball 0++ = 1.71 \u00b1 0.05 GeV\n- `glueball_2pp` : tensor glueball 2++ = 2.39 \u00b1 0.03 GeV\n- `glueball_0mp` : pseudoscalar glueball 0-+ = 2.56 \u00b1 0.035 GeV\n- `string_tension` : \u221a\u03c3 = 0.440 \u00b1 0.010 GeV\n- `pion_mass_pdg`  : m_\u03c0\u00b1 = 139.57039 \u00b1 0.00018 MeV (pseudo-Goldstone boson)\n\n## Physics context\n\nIn pure SU(3) Yang-Mills theory (no quarks), the lightest state is the scalar\nglueball. Its mass IS the mass gap: \u0394 = m(0++) \u2248 1.71 GeV. The ratio\nm(0++)/\u221a\u03c3 \u2248 3.89 is a universal prediction of pure gauge theory, confirmed\nacross multiple lattice collaborations.\n\nThe experimental candidate is f\u2080(1710), observed at CERN and other facilities.\n\n## References\n\n- Morningstar, C. & Peardon, M. (1999). \"The glueball spectrum from an\n  anisotropic lattice study.\" Phys. Rev. D 60, 034509. arXiv:hep-lat/9901004\n- Chen, Y. et al. (2006). \"Glueball spectrum and matrix elements on anisotropic\n  lattices.\" Phys. Rev. D 73, 014516.\n- Bali, G.S. et al. (2000). \"Comprehensive lattice study of SU(3) glueballs.\"\n  Phys. Lett. B 309, 378.",
+      "body": "# Lattice QCD Glueball Mass Spectrum\n\nThe glueball spectrum computed from first principles on the lattice. The lightest\nscalar glueball at 1.71 GeV IS the mass gap \u2014 the central target of the entire project.\n\n## Main definitions\n\n- `glueball_0pp` : lightest scalar glueball 0++ = 1.71 \u00b1 0.05 GeV\n- `glueball_2pp` : tensor glueball 2++ = 2.39 \u00b1 0.03 GeV\n- `glueball_0mp` : pseudoscalar glueball 0-+ = 2.56 \u00b1 0.035 GeV\n- `string_tension` : \u221a\u03c3 = 0.440 \u00b1 0.010 GeV\n- `pion_mass_pdg`  : m_\u03c0\u00b1 = 139.57039 \u00b1 0.00018 MeV (pseudo-Goldstone boson)\n\n## Physics context\n\nIn pure SU(3) Yang-Mills theory (no quarks), the lightest state is the scalar\nglueball. Its mass IS the mass gap: \u0394 = m(0++) \u2248 1.71 GeV. The ratio\nm(0++)/\u221a\u03c3 \u2248 3.89 is a universal prediction of pure gauge theory, confirmed\nacross multiple lattice collaborations.\n\nThe experimental candidate is f\u2080(1710), observed at CERN and other facilities.\n\n## References\n\n- Morningstar, C. & Peardon, M. (1999). \"The glueball spectrum from an\n  anisotropic lattice study.\" Phys. Rev. D 60, 034509. arXiv:hep-lat/9901004\n- Chen, Y. et al. (2006). \"Glueball spectrum and matrix elements on anisotropic\n  lattices.\" Phys. Rev. D 73, 014516.\n- Bali, G.S. (2000). \"QCD forces and heavy quark bound states.\"\n  Phys. Rev. D 62, 054503.",
       "id": "glueball_test",
       "label": "Glueball Mass Gap Validation",
       "phase": 4,
@@ -32224,7 +32257,7 @@
       ],
       "desc": "Lattice QCD glueball mass spectrum \u2014 the mass gap made physical",
       "relevance": "The lightest glueball at 1.71 GeV IS the mass gap our theorem predicts exists.",
-      "ref": "Morningstar & Peardon (1999), Chen et al. (2006), Bali et al. (2000)",
+      "ref": "Morningstar & Peardon (1999), Chen et al. (2006), Bali (2000)",
       "url": "https://arxiv.org/abs/hep-lat/9901004",
       "integrity": "100",
       "findings": "0",
@@ -32487,7 +32520,7 @@
     },
     {
       "file": "PhysProof/Validation/WBosonTest.lean",
-      "body": "# W Boson Mass Validation\n\nCMS precision measurement of the W boson mass, validating the electroweak sector.\n\n## Main definitions\n\n- `w_boson_mass_cms` : m_W = 80.3602 \u00b1 0.0099 GeV (CMS 2024)\n- `z_boson_mass_pdg` : m_Z = 91.1876 \u00b1 0.0021 GeV (PDG 2024)\n\n## References\n\n- CMS Collaboration (2024)\n- PDG 2024: Workman et al., PTEP 2022, 083C01",
+      "body": "# W Boson Mass Validation\n\nCMS precision measurement of the W boson mass, validating the electroweak sector.\n\n## Main definitions\n\n- `w_boson_mass_cms` : m_W = 80.3602 \u00b1 0.0099 GeV (CMS 2024)\n- `z_boson_mass_pdg` : m_Z = 91.1876 \u00b1 0.0021 GeV (PDG 2024)\n\n## References\n\n- CMS Collaboration, arXiv:2412.13872 (2024)\n- PDG 2024: Workman et al., PTEP 2022, 083C01",
       "id": "wboson_test",
       "label": "W Boson Mass Validation",
       "phase": 4,
@@ -32502,8 +32535,8 @@
       ],
       "desc": "CMS W boson mass measurement \u2014 electroweak precision test",
       "relevance": "The W boson mass m_W = 80.3602 \u00b1 0.0099 GeV (CMS 2024) is a precision",
-      "ref": "CMS Collaboration, arXiv:2412.xxxxx (2024)",
-      "url": "https://cms.cern/",
+      "ref": "CMS Collaboration, arXiv:2412.13872 (2024), submitted to Nature",
+      "url": "https://arxiv.org/abs/2412.13872",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
@@ -32513,6 +32546,6 @@
     }
   ],
   "meta": {
-    "vacuous_count": 460
+    "vacuous_count": 440
   }
 }

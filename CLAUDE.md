@@ -1301,7 +1301,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: How this connects to the mass gap, Predictions (tracked for calibration), Open questions, Cross-session threads, Decisions not taken. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-02T22:46:29-06:00 -->
+<!-- Last updated: 2026-04-02T23:19:32-06:00 -->
 
 ## Current Project State
 
@@ -1309,10 +1309,10 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 129
+- Open: 130
 - Done: 501 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 129
+- Ready: 130
 - Blocked: 0
 - Stuck: 0
 
@@ -1331,11 +1331,10 @@ Build completed successfully.
 - `hille_yosida` — session 130
 
 ### Sessions Completed
-       135 sessions
+       136 sessions
 
 ### Next Priority
-1. **Prove `geometric_cauchy_bound`** — pure real analysis, ~50 lines, uses `tsum_geometric_of_lt_one`
-2. **Prove `schwinger_cauchy`** and `schwinger_limit_tendsto` — complete the Cauchy construction chain
-3. **TransferMatrix `transferMatrix_positive`** — with OS decomposition now proved at kernel level, the remaining gap is L²(G^N, Haar) Hilbert space structure (Mathlib gap)
-4. **`logSobolev_implies_spectral_gap`** — the hypercontractivity route, ~300 lines
-5. Top targets from briefing: `stepAp
+1. **`CPTOperator.preserves_norm`** (CPTTheorem.lean:188) — easy, ~10 lines. Use `Θ.antiunitary x x` to get `⟨Θx, Θx⟩ = ⟨x, x⟩`, then `inner_self_eq_norm_sq` on both sides, extract Re, take sqrt. Unblocks: downstream CPT norm arguments.
+2. **`norm_sq_stepApprox_diff_le`** (SpectralMeasure.lean:640) — unknown difficulty, unblocks 6. Key blocker for PVM integration.
+3. **`integralDomain_dense`** (SpectralMeasure.lean:2855) — medium, unblocks 6. Reed & Simon Vol. I, Thm VIII.5.
+4. **Continue valida

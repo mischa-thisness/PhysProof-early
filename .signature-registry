@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-02T22:46:29.405588",
+  "generated": "2026-04-02T23:19:32.284499",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -11504,59 +11504,52 @@
     },
     "CPTOperator": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 172,
+      "line": 171,
       "kind": "structure",
       "signature": "structure CPTOperator (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] where /",
       "hash": "1af059d418e3798a"
     },
     "CPTOperator.preserves_norm": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 187,
+      "line": 186,
       "kind": "theorem",
       "signature": "theorem CPTOperator.preserves_norm {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) (x : H) : \u2016\u0398.toFun x\u2016 = \u2016x\u2016",
       "hash": "62fd1142b60732a8"
     },
     "cpt_theorem": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 248,
+      "line": 245,
       "kind": "theorem",
       "signature": "theorem cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : \u2203 (\u0398 : CPTOperator H), /- 1. Vacuum invariance: \u0398\u03a9 = \u03a9 -/ \u0398.toFun qft.vacuum = qft.vacuum \u2227 /- 2. Domain preservation: \u0398(D) \u2286 D -/ (\u2200 (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun v \u2208 qft.commonDomain)",
       "hash": "d272735a5d0aeecf"
     },
     "cpt_implies_equal_masses": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 282,
+      "line": 286,
       "kind": "theorem",
-      "signature": "theorem cpt_implies_equal_masses {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0398 : CPTOperator H) (h\u0398_vacuum : \u0398.toFun qft.vacuum = qft.vacuum) : /- The mass-squared operator commutes with CPT -/ True",
-      "hash": "f38ddd803ce1c9a9"
-    },
-    "cp_violation_implies_t_violation": {
-      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 308,
-      "kind": "theorem",
-      "signature": "theorem cp_violation_implies_t_violation (cpt_conserved : Prop) (cp_violated : Prop) (h_cpt : cpt_conserved) (h_cp : cp_violated) : /- T must be violated to preserve CPT while CP is broken -/ True",
-      "hash": "d62b2a1b0abaa6c5"
+      "signature": "theorem cpt_implies_equal_masses {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0398 : CPTOperator H) (h\u0398_vacuum : \u0398.toFun qft.vacuum = qft.vacuum) (h\u0398_domain : \u2200 v, v \u2208 qft.commonDomain \u2192 \u0398.toFun v \u2208 qft.commonDomain) : /- \u0398 intertwines translations: U(-a) \u2218 \u0398 = \u0398 \u2218 U(a) on D. This implies [M\u00b2, \u0398] = 0, hence equal masses. -/ \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.c",
+      "hash": "b96b26bf60268f49"
     },
     "cplear_mass_test_bound": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 327,
+      "line": 334,
       "kind": "def",
       "signature": "noncomputable def cplear_mass_test_bound : \u211d := 6e-19 /",
       "hash": "f029b1e1e0682f20"
     },
     "cplear_mass_test_bound_pos": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 330,
+      "line": 337,
       "kind": "theorem",
       "signature": "theorem cplear_mass_test_bound_pos : 0 < cplear_mass_test_bound := by unfold cplear_mass_test_bound; positivity /-! ### Connection to other PhysProof modules -/ /",
       "hash": "f8d42d2f5a38df11"
     },
     "cpt_preserves_mass_gap": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 346,
+      "line": 362,
       "kind": "theorem",
-      "signature": "theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) (h\u0398_vacuum : \u0398.toFun qft.vacuum = qft.vacuum) : /- The mass gap is CPT-invariant -/ qft.hasMassGap \u0394",
-      "hash": "d78f86eb2b702aeb"
+      "signature": "theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (hgap : qft.hasMassGap \u0394) (_\u0398 : CPTOperator H) (_h\u0398_vacuum : _\u0398.toFun qft.vacuum = qft.vacuum) : qft.hasMassGap \u0394",
+      "hash": "ef08c44f70dbc6db"
     },
     "DoubleCone": {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
@@ -16684,21 +16677,21 @@
     },
     "energy_was_radiated": {
       "file": "PhysProof/Validation/GravitationalWaveTest.lean",
-      "line": 103,
+      "line": 105,
       "kind": "theorem",
-      "signature": "theorem energy_was_radiated : (gw150914_final_mass.value : \u211d) + gw150914_energy_radiated.value > gw150914_final_mass.value",
-      "hash": "4a5bc99478037ef6"
+      "signature": "theorem energy_was_radiated : (0 : \u211d) < (gw150914_energy_radiated.value : \u211d) - gw150914_energy_radiated.uncertainty",
+      "hash": "2547e595f7d755e3"
     },
     "gw150914_mass_positive": {
       "file": "PhysProof/Validation/GravitationalWaveTest.lean",
-      "line": 108,
+      "line": 110,
       "kind": "theorem",
       "signature": "theorem gw150914_mass_positive : (0 : \u211d) < (gw150914_final_mass.value : \u211d) - gw150914_final_mass.uncertainty",
       "hash": "41b360d702bed316"
     },
     "gravitySpeedTest_consistent": {
       "file": "PhysProof/Validation/GravitationalWaveTest.lean",
-      "line": 122,
+      "line": 124,
       "kind": "theorem",
       "signature": "theorem gravitySpeedTest_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "4254016d0bfc00fc"
