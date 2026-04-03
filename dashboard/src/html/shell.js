@@ -102,6 +102,20 @@ const HTML_BODY = `
   </div>
 </div>
 
+<div id="statement-audit-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('statement-audit-modal')">&times;</button>
+    <div class="modal-body" id="statement-audit-body" style="white-space:normal;line-height:1.7;font-size:12px">Loading Statement Audit...</div>
+  </div>
+</div>
+
+<div id="telescope-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('telescope-modal')">&times;</button>
+    <div class="modal-body" id="telescope-body" style="white-space:normal;line-height:1.7;font-size:12px">Loading The Formalization Telescope...</div>
+  </div>
+</div>
+
 <div id="phase-narrative-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content" style="position:relative;max-width:min(90vw, 640px)">
     <button class="modal-close" aria-label="Close" onclick="closeModal('phase-narrative-modal')">&times;</button>
@@ -1108,6 +1122,89 @@ function inlineMd(s) {
 function trunc(s, n) { return s.length > n ? s.slice(0, n-1) + "\\u2026" : s; }
 
 // ============================================================
+// @experiment block parser + renderer for node inspection panel
+// ============================================================
+function parseExperimentBlock(bodyText) {
+  // Extract /- @experiment ... -/ block from body text
+  var match = bodyText.match(/\\/- @experiment\\s*\\n([\\s\\S]*?)(?:-\\/|$)/);
+  if (!match) return [];
+  var raw = match[1];
+  var experiments = [];
+  var current = null;
+  raw.split('\\n').forEach(function(line) {
+    var entryMatch = line.match(/^- (\\w+):\\s*(.*)/);
+    if (entryMatch) {
+      current = {};
+      current[entryMatch[1]] = entryMatch[2].replace(/^"(.*)"$/, '$1');
+      experiments.push(current);
+      return;
+    }
+    if (current) {
+      var fieldMatch = line.match(/^\\s+(\\w+):\\s*(.*)/);
+      if (fieldMatch) {
+        var val = fieldMatch[2].replace(/^"(.*)"$/, '$1');
+        if (fieldMatch[1] === 'pass') val = val === 'true';
+        else if (fieldMatch[1] === 'value' || fieldMatch[1] === 'uncertainty' || fieldMatch[1] === 'year') {
+          var num = parseFloat(val);
+          if (!isNaN(num)) val = num;
+        }
+        current[fieldMatch[1]] = val;
+      }
+    }
+  });
+  return experiments;
+}
+
+function renderExperimentCards(experiments) {
+  if (!experiments || experiments.length === 0) return '';
+  var html = '<div class="detail-section">';
+  html += '<div class="detail-section-title">Experimental validation (' + experiments.length + ')</div>';
+  experiments.forEach(function(e) {
+    var passed = e.pass === true;
+    var borderColor = passed ? 'var(--green)' : 'var(--amber)';
+    var icon = passed ? '\\u2714' : '\\u25cb';
+    var valueStr = e.value != null ? String(e.value) : '\\u2014';
+    var uncStr = e.uncertainty != null && e.uncertainty > 0 ? ' \\u00b1 ' + e.uncertainty : '';
+    html += '<div style="border-left:3px solid ' + borderColor + ';padding:4px 8px;margin-bottom:4px;border-radius:0 4px 4px 0;background:color-mix(in srgb, var(--bg2) 60%, transparent)">';
+    // Header: icon + display name
+    html += '<div style="display:flex;align-items:center;gap:6px">';
+    html += '<span style="color:' + borderColor + ';font-size:10px">' + icon + '</span>';
+    html += '<span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(e.display_name || e.name || '') + '</span>';
+    html += '</div>';
+    // Value line
+    html += '<div style="display:flex;align-items:baseline;gap:6px;margin-top:2px;font-size:10px">';
+    html += '<span style="color:var(--cyan);font-weight:600">' + esc(valueStr + uncStr) + '</span>';
+    if (e.unit && e.unit !== 'dimensionless') html += '<span style="color:var(--text3);font-size:9px">' + esc(e.unit) + '</span>';
+    html += '</div>';
+    // Theory bound
+    if (e.theory_bound) {
+      html += '<div style="font-size:9px;color:var(--text2);margin-top:1px">';
+      html += '<span style="color:var(--text3)">bound:</span> ' + esc(e.theory_bound);
+      if (e.theory_bound_name) html += ' <span style="color:var(--text3)">(' + esc(e.theory_bound_name) + ')</span>';
+      html += '</div>';
+    }
+    // Reference + DOI
+    if (e.reference || e.doi) {
+      html += '<div style="font-size:8px;color:var(--text3);margin-top:2px;line-height:1.3">';
+      if (e.reference) html += esc(e.reference);
+      if (e.doi) {
+        html += (e.reference ? ' ' : '') + '<a href="https://doi.org/' + esc(e.doi) + '" target="_blank" rel="noopener" style="color:var(--amber);text-decoration:none;font-size:8px">doi</a>';
+      }
+      if (e.year) html += ' (' + e.year + ')';
+      if (e.lab) html += ' \\u2014 ' + esc(e.lab);
+      html += '</div>';
+    }
+    html += '</div>';
+  });
+  html += '</div>';
+  return html;
+}
+
+function stripExperimentBlock(bodyText) {
+  return bodyText.replace(/\\/- @experiment[\\s\\S]*?(?:-\\/|$)/, '').trim();
+}
+
+// ============================================================
 // Target → source file resolution (shared by graph + live views)
 // ============================================================
 var _sorryFileMap = {};
@@ -1292,6 +1389,7 @@ function renderHeaderHtml(navHtml) {
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(\\u0027PhysProof.lean\\u0027);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <a href="#" onclick="loadFun100();openModal(\\u0027fun100-modal\\u0027,this);return false" title="First 100 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;margin-left:6px;align-self:center">Fun\u2011100\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCrazy200();openModal(\\u0027crazy200-modal\\u0027,this);return false" title="First 200 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Crazy\u2011200\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCurious300();openModal(\\u0027curious300-modal\\u0027,this);return false" title="First 300 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Curious\u2011300\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadDeep400();openModal(\\u0027deep400-modal\\u0027,this);return false" title="First 400 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Deep\u2011400\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadHonest500();openModal(\\u0027honest500-modal\\u0027,this);return false" title="First 500 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Honest\u2011500\u2011Done</a></h1>'
     + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(\\u0027wheeler-essay-modal\\u0027,this);return false" title="Wheeler\\u0027s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank">Christopher Strachey</a></div></div></span> toward a tractable, constructive \\u201cit from bit\\u201d</div>'
+    + '<div style="display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap"><a href="#" onclick="loadStatementAudit();openModal(\\u0027statement-audit-modal\\u0027,this);return false" title="Statement Audit: 15 false/imprecise statements found across 125 open sorrys" style="font-size:9px;font-weight:600;text-decoration:none;padding:1px 7px;border-radius:3px;border:1px solid var(--coral);color:var(--coral);letter-spacing:0.3px">Statement\u2011Audit</a><a href="#" onclick="loadTelescope();openModal(\\u0027telescope-modal\\u0027,this);return false" title="The Formalization Telescope: what 145 sessions of formal verification reveal about physics" style="font-size:9px;font-weight:600;text-decoration:none;padding:1px 7px;border-radius:3px;border:1px solid var(--cyan);color:var(--cyan);letter-spacing:0.3px">Formalization\u2011Telescope</a></div>'
     + '<div id="stats-inline"></div>'
     + '</div>'
     + '</div>'
@@ -3966,17 +4064,26 @@ function renderDetail() {
     var narrEntry = narrativeData.files['PhysProof/' + n.file];
     if (narrEntry && narrEntry.narrative) narrative = narrEntry.narrative;
   }
-  var hasProseContent = narrative || (nref && nref.desc) || (nref && nref.body);
+  // Parse @experiment block from body before rendering prose
+  var bodyExperiments = [];
+  var cleanBody = '';
+  if (nref && nref.body) {
+    bodyExperiments = parseExperimentBlock(nref.body);
+    cleanBody = stripExperimentBlock(nref.body);
+    // Strip ## References section — refs are shown as badges below
+    cleanBody = cleanBody.replace(/##\\s*References[\\s\\S]*$/, '').trim();
+  }
+  var hasProseContent = narrative || (nref && nref.desc) || cleanBody;
   if (hasProseContent) {
     html += '<div class="detail-narrative">';
     if (narrative) html += '<p>' + esc(narrative) + '</p>';
     if (nref && nref.desc) html += '<p>' + renderInline(nref.desc) + '</p>';
-    if (nref && nref.body) {
-      // Strip ## References section from body — refs are shown as badges below
-      var bodyText = nref.body.replace(/##\s*References[\s\S]*$/, '').trim();
-      if (bodyText) html += renderMd(bodyText);
-    }
+    if (cleanBody) html += renderMd(cleanBody);
     html += '</div>';
+  }
+  // Render parsed @experiment data as formatted cards
+  if (bodyExperiments.length > 0) {
+    html += renderExperimentCards(bodyExperiments);
   }
 
   // 8. References (small tags + links)
@@ -9613,6 +9720,26 @@ function loadHonest500() {
   honest500Loaded = true;
   fetch("/api/honest500").then(function(r){return r.text();}).then(function(txt){
     var el = document.getElementById("honest500-body");
+    if (el) el.innerHTML = renderMd(txt);
+  }).catch(function(){});
+}
+
+var statementAuditLoaded = false;
+function loadStatementAudit() {
+  if (statementAuditLoaded) return;
+  statementAuditLoaded = true;
+  fetch("/api/statement-audit").then(function(r){return r.text();}).then(function(txt){
+    var el = document.getElementById("statement-audit-body");
+    if (el) el.innerHTML = renderMd(txt);
+  }).catch(function(){});
+}
+
+var telescopeLoaded = false;
+function loadTelescope() {
+  if (telescopeLoaded) return;
+  telescopeLoaded = true;
+  fetch("/api/telescope").then(function(r){return r.text();}).then(function(txt){
+    var el = document.getElementById("telescope-body");
     if (el) el.innerHTML = renderMd(txt);
   }).catch(function(){});
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-03T15:41:11.024341",
+  "generated": "2026-04-03T16:04:05.687432",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -6247,28 +6247,28 @@
     },
     "ScanLoopInvariant": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1219,
+      "line": 1235,
       "kind": "def",
-      "signature": "def ScanLoopInvariant (st : BFState) (cell10_initial : UInt8) (bytes_processed : List UInt8) : Prop := st.tape 10 = if cell10_initial \u2260 0 \u2228 bytes_processed.any (\u00b7 \u2260 0) then 1 else 0 /",
-      "hash": "160424c0b0743e74"
+      "signature": "def ScanLoopInvariant (st : BFState) (cell10_initial : UInt8) (bytes_processed : List UInt8) : Prop",
+      "hash": "c935f7d8c5d2e81d"
     },
     "scan_loop_step_invariant": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1233,
+      "line": 1252,
       "kind": "theorem",
-      "signature": "theorem scan_loop_step_invariant (st : BFState) (byte : UInt8) (cell10_initial : UInt8) (bytes_processed : List UInt8) : ScanLoopInvariant st cell10_initial bytes_processed \u2192 ScanLoopInvariant st cell10_initial (bytes_processed ++ [byte])",
-      "hash": "eabf5ca41ba20b5b"
+      "signature": "theorem scan_loop_step_invariant (st st' : BFState) (byte : UInt8) (cell10_initial : UInt8) (bytes_processed : List UInt8) (hpre : ScanLoopInvariant st cell10_initial bytes_processed) (hpost_tape10 : st'.tape 10 = if st.tape 10 \u2260 0 \u2228 byte \u2260 0 then 1 else 0) : ScanLoopInvariant st' cell10_initial (bytes_processed ++ [byte])",
+      "hash": "493a25591fbc9cc4"
     },
     "scan_loop_full_invariance": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1251,
+      "line": 1310,
       "kind": "theorem",
       "signature": "theorem scan_loop_full_invariance (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) : bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 22000 = if tail.any (\u00b7 != 0) then some (bitmapExpected byte0 true) else some (bitmapExpected byte0 false)",
       "hash": "e7da70177332370f"
     },
     "bitmap_any_nonzero_tail_eq": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1266,
+      "line": 1345,
       "kind": "theorem",
       "signature": "theorem bitmap_any_nonzero_tail_eq (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) (htany : tail.any (\u00b7 != 0) = true) : bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 22000 = some (bitmapExpected byte0 true)",
       "hash": "daa8f5328d7dc73b"

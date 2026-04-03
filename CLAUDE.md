@@ -1340,7 +1340,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: How this connects to the mass gap, Predictions (tracked for calibration), Open questions, Cross-session threads, Decisions not taken. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-03T15:41:11-06:00 -->
+<!-- Last updated: 2026-04-03T16:04:06-06:00 -->
 
 ## Current Project State
 
@@ -1348,14 +1348,15 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 125
-- Done: 512 (genuine proofs)
+- Open: 124
+- Done: 513 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 124
+- Ready: 123
 - Blocked: 0
 - Stuck: 1
 
 ### Recently Proven
+- `scan_loop_step_invariant` — session 147
 - `partitionFunction_SU2_summable` — session 145
 - `schwinger_cauchy` — session 145
 - `schwinger_limit_tendsto` — session 145
@@ -1367,12 +1368,12 @@ Build completed successfully.
 - `CPTOperator.preserves_norm` — session 141
 - `wick_rotation_wightman_to_schwinger` — session 141
 - `geometric_cauchy_bound` — session 141
-- `integralLinearMap.map_add'` — session 134
 
 ### Sessions Completed
-       146 sessions
+       147 sessions
 
 ### Next Priority
-1. **Parallel proof session on SpectralMeasure.lean** — top 4 targets each unblock 6
-2. **SU(n)/SO(n) simplicity** — sun_simple and son_simple block 7 each
-3. **Add docstrings to SpectralMeasure.lean** — 21 missing, including HasMassGap
+1. **Scalar PVM measure infrastructure** — the #1 blocker identified by the statement audit. Unblocks 6+ spectral theorems.
+2. **Fix `constructSpectralPVM_domain_eq`** — confirmed FALSE in statement audit. The bounded transform approach needs restructured integralBounded/integralUnbounded.
+3. **Fix `bit_implies_it`** — ℕ embedding insufficient for continuous mass gap. Change to ℚ or add spectrum-PVM hypothesis.
+4. **Prove nonzero-tail case** of `scan_loop_full_invariance` — makes entire GapCorre

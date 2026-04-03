@@ -279,6 +279,16 @@ if os.path.isfile('HONEST-500-DONE.md'):
     with open('HONEST-500-DONE.md') as f:
         honest500 = f.read()
 
+statement_audit = ''
+if os.path.isfile('JOURNAL/statement-audit-147.md'):
+    with open('JOURNAL/statement-audit-147.md') as f:
+        statement_audit = f.read()
+
+formalization_telescope = ''
+if os.path.isfile('JOURNAL/formalization-telescope.md'):
+    with open('JOURNAL/formalization-telescope.md') as f:
+        formalization_telescope = f.read()
+
 references = {}
 if os.path.isfile('.references-db'):
     with open('.references-db') as f:
@@ -342,6 +352,8 @@ payload = {
     'curious300': curious300,
     'deep400': deep400,
     'honest500': honest500,
+    'statement_audit': statement_audit,
+    'formalization_telescope': formalization_telescope,
     'references': references,
     'narratives': narratives,
     'mathlib_imports': mathlib_imports,

@@ -227,6 +227,8 @@ export async function handleApiRequest(request, env, path, url) {
         if (body.curious300) kvWrites.push(env.PHYSPROOF.put("curious300-done", body.curious300));
         if (body.deep400) kvWrites.push(env.PHYSPROOF.put("deep400-done", body.deep400));
         if (body.honest500) kvWrites.push(env.PHYSPROOF.put("honest500-done", body.honest500));
+        if (body.statement_audit) kvWrites.push(env.PHYSPROOF.put("statement-audit", body.statement_audit));
+        if (body.formalization_telescope) kvWrites.push(env.PHYSPROOF.put("formalization-telescope", body.formalization_telescope));
         if (body.references) kvWrites.push(env.PHYSPROOF.put("references", JSON.stringify(body.references)));
         if (body.narratives) kvWrites.push(env.PHYSPROOF.put("narratives", JSON.stringify(body.narratives)));
         if (body.mathlib_imports) kvWrites.push(env.PHYSPROOF.put("mathlib-imports", JSON.stringify(body.mathlib_imports)));
@@ -352,6 +354,18 @@ export async function handleApiRequest(request, env, path, url) {
         const honest500 = await env.PHYSPROOF.get("honest500-done");
         if (!honest500) return new Response("Essay not found", { status: 404, headers: apiHeaders });
         return new Response(honest500, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+      }
+
+      if (path === "/api/statement-audit") {
+        const audit = await env.PHYSPROOF.get("statement-audit");
+        if (!audit) return new Response("Document not found", { status: 404, headers: apiHeaders });
+        return new Response(audit, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+      }
+
+      if (path === "/api/telescope") {
+        const telescope = await env.PHYSPROOF.get("formalization-telescope");
+        if (!telescope) return new Response("Document not found", { status: 404, headers: apiHeaders });
+        return new Response(telescope, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
       }
 
       if (path === "/api/file") {
