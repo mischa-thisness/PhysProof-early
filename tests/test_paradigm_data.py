@@ -207,34 +207,101 @@ class TestParadigmDataIntegrity(unittest.TestCase):
         self.assertGreater(th['total_declarations'], 0)
 
 
-class TestParadigmDataPlan02Placeholders(unittest.TestCase):
-    """Placeholder tests for data that Plan 02 will fill. Skipped until then."""
+class TestParadigmDataPlan02(unittest.TestCase):
+    """Tests for Plan 02 data: validation, sparkline, nodes, coverage."""
 
     @classmethod
     def setUpClass(cls):
         cls.data = _load_paradigm_data()
 
-    @unittest.skip("Implemented in Plan 02")
     def test_validation_results_non_empty(self):
-        """validation_results should have entries after Plan 02."""
-        self.assertGreater(len(self.data['validation_results']), 0)
+        """validation_results has >= 15 file entries."""
+        vr = self.data['validation_results']
+        self.assertGreaterEqual(len(vr), 15,
+                                f"Expected >= 15 validation file entries, got {len(vr)}")
 
-    @unittest.skip("Implemented in Plan 02")
+    def test_validation_results_have_experiments(self):
+        """Each validation result has experiments list with required keys."""
+        for v in self.data['validation_results']:
+            self.assertIn('experiments', v, f"Missing 'experiments' in {v.get('file', '?')}")
+            self.assertIn('file', v)
+            self.assertIn('experiment_count', v)
+            self.assertIn('sorry_free', v)
+            for exp in v['experiments']:
+                self.assertIn('name', exp, f"Missing 'name' in experiment")
+                self.assertIn('value', exp, f"Missing 'value' in experiment {exp.get('name', '?')}")
+                self.assertIn('reference', exp, f"Missing 'reference' in {exp.get('name', '?')}")
+                self.assertIn('pass', exp, f"Missing 'pass' in {exp.get('name', '?')}")
+
+    def test_validation_total_experiments(self):
+        """Total experiments across all files >= 40."""
+        total = sum(len(v['experiments']) for v in self.data['validation_results'])
+        self.assertGreaterEqual(total, 40,
+                                f"Expected >= 40 total experiments, got {total}")
+
+    def test_bell_test_has_4_experiments(self):
+        """BellTest.lean result has 4 experiments."""
+        bell = [v for v in self.data['validation_results']
+                if 'BellTest' in v.get('file', '')]
+        self.assertEqual(len(bell), 1, "BellTest.lean not found in validation_results")
+        self.assertEqual(bell[0]['experiment_count'], 4,
+                         f"BellTest should have 4 experiments, got {bell[0]['experiment_count']}")
+
     def test_sparkline_data_points(self):
-        """sparkline should have data points after Plan 02."""
-        self.assertGreater(len(self.data['sparkline']), 0)
+        """sparkline has >= 60 data points sorted by session."""
+        sp = self.data['sparkline']
+        self.assertGreaterEqual(len(sp), 60,
+                                f"Expected >= 60 sparkline points, got {len(sp)}")
+        # Sorted by session
+        sessions = [p['session'] for p in sp]
+        self.assertEqual(sessions, sorted(sessions), "Sparkline not sorted by session")
+        # Each entry has session, open, done
+        for p in sp:
+            self.assertIn('session', p)
+            self.assertIn('open', p)
+            self.assertIn('done', p)
+            self.assertIsInstance(p['session'], int)
+            self.assertIsInstance(p['open'], int)
+            self.assertIsInstance(p['done'], int)
 
-    @unittest.skip("Implemented in Plan 02")
+    def test_sparkline_last_entry(self):
+        """Last sparkline entry has done > open."""
+        sp = self.data['sparkline']
+        if sp:
+            self.assertGreater(sp[-1]['done'], sp[-1]['open'],
+                               f"Last entry: done={sp[-1]['done']} should exceed open={sp[-1]['open']}")
+
     def test_nodes_array_non_empty(self):
-        """nodes should have entries after Plan 02."""
-        self.assertGreater(len(self.data['nodes']), 0)
+        """nodes has >= 100 entries with required fields."""
+        nodes = self.data['nodes']
+        self.assertGreaterEqual(len(nodes), 100,
+                                f"Expected >= 100 nodes, got {len(nodes)}")
+        for n in nodes:
+            self.assertIn('id', n, f"Missing 'id' in node")
+            self.assertIn('label', n, f"Missing 'label' in node {n.get('id', '?')}")
+            self.assertIn('phase', n, f"Missing 'phase' in node {n.get('id', '?')}")
+            self.assertIn('status', n, f"Missing 'status' in node {n.get('id', '?')}")
 
-    @unittest.skip("Implemented in Plan 02")
     def test_coverage_percentage_range(self):
-        """coverage_pct should be 0-100 after Plan 02."""
-        pct = self.data['empirical_coverage']['coverage_pct']
-        self.assertGreaterEqual(pct, 0)
-        self.assertLessEqual(pct, 100)
+        """coverage_pct is between 0 and 100."""
+        cov = self.data['empirical_coverage']
+        pct = cov['coverage_pct']
+        self.assertGreaterEqual(pct, 0, f"coverage_pct {pct} < 0")
+        self.assertLessEqual(pct, 100, f"coverage_pct {pct} > 100")
+
+    def test_coverage_has_node_lists(self):
+        """empirical_coverage has directly_validated and other fields."""
+        cov = self.data['empirical_coverage']
+        self.assertIn('total_nodes', cov)
+        self.assertIn('directly_validated', cov)
+        self.assertIn('directly_validated_count', cov)
+        self.assertIsInstance(cov['directly_validated'], list)
+
+    def test_total_json_size(self):
+        """JSON file size < 200KB."""
+        size = os.path.getsize(PARADIGM_DATA_PATH)
+        self.assertLess(size, 200_000,
+                        f"JSON too large: {size} bytes (limit 200KB)")
 
 
 if __name__ == '__main__':
