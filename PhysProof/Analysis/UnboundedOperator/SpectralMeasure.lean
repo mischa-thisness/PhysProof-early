@@ -7,7 +7,7 @@ blocks: pvm_bridge
 blockedBy: spectrum
 desc: Projection-valued measures for self-adjoint operators; the mathematical foundation for quantum measurement
 relevance: The spectral measure E of the Hamiltonian H defines quantum measurement: E(S) projects onto states with energy in S. The mass gap condition E((0,Δ)) = 0 is stated directly in terms of spectral measures. Without PVMs, the mass gap has no precise definition.
-diffRationale: Mathlib has no projection-valued measure infrastructure. Requires: σ-additive multiplicative orthogonal-projection-valued set functions, integration with respect to PVMs, and the link to unbounded operators via ⟨Tx,y⟩ = ∫λ d⟨E(λ)x,y⟩. Roughly 500-1000 lines of new infrastructure. integralBounded and integralUnbounded are now structurally defined (via Riesz representation and domain/map decomposition), with 4 leaf sorrys remaining (sesquilinearFormOfBounded, integralDomain, integralDomain_dense, integralLinearMap).
+diffRationale: Mathlib has no projection-valued measure infrastructure. Requires: σ-additive multiplicative orthogonal-projection-valued set functions, integration with respect to PVMs, and the link to unbounded operators via ⟨Tx,y⟩ = ∫λ d⟨E(λ)x,y⟩. Roughly 500-1000 lines of new infrastructure. integralBounded and integralUnbounded are now structurally defined (via Riesz representation and domain/map decomposition). 4 leaf sorrys remaining: stepApprox_convergence (needs Borel measure integration), norm_sq_stepApprox_diff_le (hard bound), integralDomain_dense (needs scalar PVM measure), cauchySeq_truncIntegrals (needs scalar PVM measure). integralLinearMap map_add/map_smul are proved.
 integrity: 100
 findings: 0
 contagion: 0
@@ -2854,19 +2854,84 @@ private noncomputable def integralDomain (E : ProjectionValuedMeasure H)
 
 private theorem integralDomain_dense (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) : Dense ((integralDomain E f : Submodule ℂ H) : Set H) := by sorry
+  -- SORRY STATUS: Dense domain for unbounded PVM integral
+  -- DIFFICULTY: Hard (requires scalar PVM measure theory)
+  -- STRATEGY: For any x and ε > 0, show E({t : |f(t)| ≤ N})x is in the domain for each N,
+  --   and E({t : |f(t)| ≤ N})x → x as N → ∞ (by tendsto_proj_Ico_to_id on {t : |f(t)| ≤ N}).
+  --   Domain membership: ‖integralBounded(truncFun f n)(y)‖ ≤ N · ‖y‖ for all n when
+  --   y = E({|f| ≤ N})x, since on the spectral support of y, |truncFun(f,n)| ≤ N for all n.
+  --   BLOCKER: requires constructing the scalar measure μ_x(S) = ‖E(S)x‖² as a
+  --   MeasureTheory.Measure ℝ and Lebesgue integration against it. Without this, we cannot
+  --   reason about the spectral support of PVM-projected vectors.
+  -- REFERENCE: Reed & Simon Vol. I, Thm VIII.4 (domain density for spectral integrals)
+  -- DEPENDENCIES: stepApprox_convergence (for integralBounded to be non-junk)
 
 private theorem cauchySeq_truncIntegrals (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (x : H)
     (hx : x ∈ (integralDomain E f : Set H)) :
     CauchySeq (fun n =>
       (integralBounded E (truncFun f n) (truncFun_bdd f n)) x) := by sorry
+  -- SORRY STATUS: Cauchy sequence of truncated integrals for domain elements
+  -- DIFFICULTY: Hard (requires scalar PVM measure theory)
+  -- STRATEGY: For n ≤ m, ‖T_m x - T_n x‖² = ∫_{n<|f|≤m} |f|² dμ_x where μ_x is the
+  --   scalar spectral measure. Domain membership gives ∫_{|f|≤n} |f|² dμ_x ≤ B² for all n.
+  --   This is a bounded monotone sequence, so its tail ∫_{n<|f|≤m} |f|² dμ_x → 0.
+  --   BLOCKER: same as integralDomain_dense — needs scalar PVM measure + L² integration.
+  -- REFERENCE: Reed & Simon Vol. I, proof of Thm VIII.4
+  -- DEPENDENCIES: stepApprox_convergence, scalar PVM measure construction
 
 private noncomputable def integralLinearMap (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) : (integralDomain E f) →ₗ[ℂ] H where
   toFun x := limUnder Filter.atTop (fun n =>
     (integralBounded E (truncFun f n) (truncFun_bdd f n)) (x : H))
-  map_add' x y := by sorry
-  map_smul' c x := by sorry
+  map_add' x y := by
+    -- Step 1: Extract Cauchy sequences from domain membership
+    have hx_cauchy := cauchySeq_truncIntegrals E f (x : H) x.property
+    have hy_cauchy := cauchySeq_truncIntegrals E f (y : H) y.property
+    have hxy_mem : (↑(x + y) : H) ∈ (integralDomain E f : Set H) := (x + y).property
+    have hxy_cauchy := cauchySeq_truncIntegrals E f (↑(x + y) : H) hxy_mem
+    -- Step 2: Extract limits from Cauchy sequences in complete space
+    obtain ⟨lx, hlx⟩ := cauchySeq_tendsto_of_complete hx_cauchy
+    obtain ⟨ly, hly⟩ := cauchySeq_tendsto_of_complete hy_cauchy
+    obtain ⟨lxy, hlxy⟩ := cauchySeq_tendsto_of_complete hxy_cauchy
+    -- Step 3: integralBounded is linear, so T_n(x+y) = T_n(x) + T_n(y)
+    have hlin : ∀ n, (integralBounded E (truncFun f n) (truncFun_bdd f n)) (↑(x + y) : H) =
+        (integralBounded E (truncFun f n) (truncFun_bdd f n)) (x : H) +
+        (integralBounded E (truncFun f n) (truncFun_bdd f n)) (y : H) := by
+      intro n; show _ = _ + _
+      rw [show (↑(x + y) : H) = (x : H) + (y : H) from rfl, map_add]
+    -- Step 4: The sum sequence converges to lx + ly
+    have hconv_sum : Filter.Tendsto
+        (fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n)) (↑(x + y) : H))
+        Filter.atTop (nhds (lx + ly)) := by
+      simp_rw [hlin]; exact hlx.add hly
+    -- Step 5: By uniqueness of limits, lxy = lx + ly
+    have hlxy_eq : lxy = lx + ly := tendsto_nhds_unique hlxy hconv_sum
+    -- Step 6: Rewrite limUnder using the computed limits
+    rw [hlx.limUnder_eq, hly.limUnder_eq, hlxy.limUnder_eq, hlxy_eq]
+  map_smul' c x := by
+    -- Step 1: Extract Cauchy sequences from domain membership
+    have hx_cauchy := cauchySeq_truncIntegrals E f (x : H) x.property
+    have hcx_mem : (↑(c • x) : H) ∈ (integralDomain E f : Set H) := (c • x).property
+    have hcx_cauchy := cauchySeq_truncIntegrals E f (↑(c • x) : H) hcx_mem
+    -- Step 2: Extract limits
+    obtain ⟨lx, hlx⟩ := cauchySeq_tendsto_of_complete hx_cauchy
+    obtain ⟨lcx, hlcx⟩ := cauchySeq_tendsto_of_complete hcx_cauchy
+    -- Step 3: integralBounded is linear, so T_n(c•x) = c • T_n(x)
+    have hlin : ∀ n, (integralBounded E (truncFun f n) (truncFun_bdd f n)) (↑(c • x) : H) =
+        c • (integralBounded E (truncFun f n) (truncFun_bdd f n)) (x : H) := by
+      intro n; show _ = c • _
+      rw [show (↑(c • x) : H) = c • (x : H) from rfl, map_smul]
+    -- Step 4: The scaled sequence converges to c • lx
+    have hconv_smul : Filter.Tendsto
+        (fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n)) (↑(c • x) : H))
+        Filter.atTop (nhds (c • lx)) := by
+      simp_rw [hlin]; exact hlx.const_smul c
+    -- Step 5: By uniqueness of limits, lcx = c • lx
+    have hlcx_eq : lcx = c • lx := tendsto_nhds_unique hlcx hconv_smul
+    -- Step 6: Rewrite limUnder using computed limits
+    rw [hlx.limUnder_eq, hlcx.limUnder_eq, hlcx_eq]
+    rfl
 
 noncomputable def integralUnbounded (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) : UnboundedOperator H where
