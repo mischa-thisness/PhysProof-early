@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-02T23:51:10.607471",
+  "generated": "2026-04-03T00:18:14.575449",
   "stats": {
-    "total": 132,
-    "total_sorry_tokens": 184,
+    "total": 133,
+    "total_sorry_tokens": 185,
     "done": 501,
     "vacuous": 0,
-    "ready": 132,
+    "ready": 133,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -35,9 +35,9 @@
         "done_tokens": 75
       },
       "4": {
-        "open": 19,
+        "open": 20,
         "done": 57,
-        "open_tokens": 19,
+        "open_tokens": 20,
         "done_tokens": 57
       },
       "5": {
@@ -18227,6 +18227,48 @@
       ]
     },
     {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "line": 553,
+      "name": "def stringTension",
+      "kind": "def",
+      "decl_name": "stringTension",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Define as limUnder of creutzRatio along Filter.atTop",
+      "reference": "Creutz, Quarks, Gluons and Lattices (1983), Ch. 5",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "corr_decay",
+        "lattice",
+        "transfer"
+      ],
+      "blocks": [
+        "cluster_expansion",
+        "constructive_proof_chain",
+        "continuum",
+        "digital_physics",
+        "lattice_limit",
+        "symmetry_recovery",
+        "transfer",
+        "wilson"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
       "line": 189,
       "name": "theorem asymptotic_freedom_SUN",
@@ -30084,8 +30126,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "ready",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
@@ -30136,7 +30178,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
+      "status": "blocked",
       "sorry_count": 0
     },
     {
@@ -30205,7 +30247,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
+      "status": "blocked",
       "sorry_count": 0
     },
     {
@@ -30511,7 +30553,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 1
     },
     {
@@ -31302,6 +31344,71 @@
         {
           "title": "Hartle-Hawking no-boundary proposal (1983)",
           "url": "https://doi.org/10.1103/PhysRevD.28.2960",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "body": "# Constructive Proof Chain: Lattice to Mass Gap\n\nThis file formalizes the constructive QFT proof chain as a machine-readable DAG.\nThe chain encodes the 10 steps from lattice gauge theory to the Yang-Mills mass gap,\ntracking which steps are proved, sorry'd, or partial.\n\nInspired by Eriksson's \"Master Map\" (viXra:2602.0117v2, Section 7.6), which records\ncross-paper dependency tables showing which results feed into downstream claims.\n\n## The 10-Step Chain\n\n```\nStep 0: Lattice Gauge Theory   \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\nStep 1: Transfer Matrix         \u2190 Step 0     \u2502\nStep 2: Cluster Expansion       \u2190 Step 0     \u2502\nStep 3: Thermodynamic Limit     \u2190 Steps 1,2  \u2502\u2500\u2500 CORE PIPELINE\nStep 4: Renormalization Group   \u2190 Steps 2,3  \u2502\nStep 5: Continuum Limit         \u2190 Steps 3,4  \u2502\nStep 6: Wick Rotation           \u2190 OS axioms  \u2502\nStep 7: OS Reconstruction       \u2190 Steps 5,6  \u2502\nStep 8: Non-Triviality          \u2190 (def only) \u2502\nStep 9: Mass Gap (THE PRIZE)    \u2190 Steps 5,7,8\u2518\n\nStep V: 2D Yang-Mills           \u2190 Steps 0,1  (toy model validation)\nStep B: Bakry-Emery              (infrastructure: LSI seed)\nStep K: KP Margin                (infrastructure: resilience)\nStep D: 2^{4k} Cancellation     (infrastructure: d=4 structural reason)\nStep I: Split Property + Petz   (information bridge: 1-F <= Ce^{-2mr})\n```\n\n## Where Difficulty Concentrates\n\nSteps 0-2 are substantially proved in PhysProof. Steps 3-4 are partially proved.\nSteps 5-7 represent the MILLENNIUM CORE: controlling the continuum limit while\npreserving the mass gap and recovering the Wightman axioms. No one has done this\nfor 4D Yang-Mills. Balaban's 500-page program (1984-1989) established UV stability\nbut did not close the gap.\n\n## References\n\n* Eriksson, Master Map, viXra:2602.0117v2, Section 7.6\n* Wilson, *Phys. Rev. D* 10 (1974) \u2014 Lattice gauge theory\n* Kotecky & Preiss, *Commun. Math. Phys.* 103 (1986) \u2014 KP convergence\n* Balaban, *Commun. Math. Phys.* (1984-1989) \u2014 Rigorous RG for YM\n* Osterwalder & Schrader, *Commun. Math. Phys.* 31 (1973) \u2014 OS axioms\n* Jaffe & Witten, Clay Millennium Problem Statement \u2014 THE target",
+      "id": "constructive_proof_chain",
+      "label": "Constructive Proof Chain",
+      "phase": 4,
+      "difficulty": "medium",
+      "blocks": [
+        "ym_mass_gap"
+      ],
+      "blockedBy": [
+        "wilson",
+        "cluster_expansion",
+        "renormalization_group",
+        "thermo_limit",
+        "continuum",
+        "wick_rotation",
+        "os_recon",
+        "yangmills_2d"
+      ],
+      "desc": "Formal DAG encoding the 10-step constructive QFT proof chain from lattice to mass gap. Each step tracks proved/sorry'd status and dependencies. Inspired by Eriksson's Master Map Section 7.6.",
+      "relevance": "Makes the proof architecture machine-readable. Each ProofStep carries the module, status, and what connects it to adjacent steps. The chain shows exactly where the millennium prize difficulty concentrates (steps 6-8: RG + continuum limit + reconstruction).",
+      "ref": "Eriksson, viXra:2602.0117v2, Section 7.6",
+      "url": "https://vixra.org/abs/2602.0117v2",
+      "links": [
+        {
+          "title": "Eriksson Master Map viXra",
+          "url": "https://vixra.org/abs/2602.0117v2",
+          "type": "paper"
+        },
+        {
+          "title": "Jaffe & Witten, Clay Problem Statement",
+          "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
+          "type": "paper"
+        },
+        {
+          "title": "Glimm & Jaffe, Quantum Physics",
+          "url": "https://doi.org/10.1007/978-1-4612-4728-9",
+          "type": "paper"
+        },
+        {
+          "title": "Balaban, RG approach I (1984)",
+          "url": "https://doi.org/10.1007/BF01215223",
+          "type": "paper"
+        },
+        {
+          "title": "Osterwalder & Schrader (1973)",
+          "url": "https://doi.org/10.1007/BF01645738",
+          "type": "paper"
+        },
+        {
+          "title": "Wilson (1974)",
+          "url": "https://doi.org/10.1103/PhysRevD.10.2445",
+          "type": "paper"
+        },
+        {
+          "title": "Kotecky & Preiss (1986)",
+          "url": "https://doi.org/10.1007/BF01596529",
           "type": "paper"
         }
       ],
@@ -32299,6 +32406,26 @@
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/ConstructiveQFTTest.lean",
+      "body": "# Constructive QFT Validation: Eriksson Benchmarks\n\nThis file provides compile-time validation of the constructive QFT pipeline\nagainst known numerical values. Unlike other validation files (BellTest, QCDTest)\nwhich compare theory vs experiment using `TestablePrediction`, this file checks\nINTERNAL consistency: do our abstract definitions produce the correct values\nwhen instantiated on physical parameters?\n\n## What this validates\n\n1. **Beta coefficient**: \u03b2\u2080(SU(N)) = 11N/(48\u03c0\u00b2) matches the standard values\n2. **2D Yang-Mills mass gap**: \u0394 = g\u00b2N/2 with correct SU(2) and SU(3) specializations\n3. **Bakry-\u00c9mery curvature**: \u03c1 = N/4 for SU(N), the curvature of the heat kernel on G\n4. **Killing form coefficient**: B = 2N for SU(N)\n5. **Fourth Haar moment**: \u03bc\u2084 = 2 for all SU(N), N \u2265 2\n6. **KP margin**: \u03ba - log(C_anim) > 0 for physical parameters\n7. **2^{4k} cancellation**: link-decay product is k-independent\n\nEvery `example` that compiles without `sorry` is a certified check. Sorrys are\nused only where Mathlib's `Real.log` or `Real.pi` bounds are needed for\nnumerical comparisons.\n\n## References\n\n* Eriksson, \"Master Map audit paper\", viXra:2602.0117v2\n* Gross & Wilczek, Phys. Rev. Lett. 30 (1973) \u2014 asymptotic freedom\n* Migdal, Phys. Lett. B 69 (1975) \u2014 2D YM exact solution\n* Koteck\u00fd & Preiss, Commun. Math. Phys. 103 (1986) \u2014 cluster expansion criterion\n* Balaban, Commun. Math. Phys. 109 (1987) \u2014 coupling control",
+      "id": "constructive_qft_test",
+      "label": "Constructive QFT Validation",
+      "phase": 4,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "cluster_expansion",
+        "renormalization_group",
+        "yangmills_2d"
+      ],
+      "desc": "Compile-time validation of constructive QFT pipeline against known values from Eriksson's Master Map audit (viXra:2602.0117v2). Verifies that abstract theorems instantiated on physical parameters produce correct results.",
+      "relevance": "The Eriksson programme mechanically verifies 29 sub-claims of a constructive 4D SU(N) Yang-Mills proof chain using Python numerical tests. This file does the equivalent in Lean \u2014 compile-time verified internal consistency checks. Every example that compiles is a certified check.",
+      "ref": "Eriksson, viXra:2602.0117v2",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0

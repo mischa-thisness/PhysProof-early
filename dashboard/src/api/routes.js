@@ -23,8 +23,9 @@ export async function handleApiRequest(request, env, path, url) {
           wantSysmetrics ? env.PHYSPROOF.get("sysmetrics", "json") : Promise.resolve(null),
           env.PHYSPROOF.get("universe-metrics", "json"),
           env.PHYSPROOF.get("session-vitals", "json"),
+          env.PHYSPROOF.get("mathlib-imports", "json"),
         ];
-        const [state, sessions, history, events, lastSync, lastActivity, contextUsage, usageLimits, sysmetrics, universeMetrics, sessionVitals] = await Promise.all(fetches);
+        const [state, sessions, history, events, lastSync, lastActivity, contextUsage, usageLimits, sysmetrics, universeMetrics, sessionVitals, mathlibImports] = await Promise.all(fetches);
         const safeSessions = sessions || [];
         const safeHistory = history || [];
         const safeEvents = events || [];
@@ -42,6 +43,7 @@ export async function handleApiRequest(request, env, path, url) {
           sysmetrics: sysmetrics || null,
           universeMetrics: universeMetrics || null,
           sessionVitals: sessionVitals || null,
+          mathlibImports: mathlibImports || null,
         }, { headers: apiHeaders });
       }
 
@@ -201,6 +203,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (body.honest500) await env.PHYSPROOF.put("honest500-done", body.honest500);
         if (body.references) await env.PHYSPROOF.put("references", JSON.stringify(body.references));
         if (body.narratives) await env.PHYSPROOF.put("narratives", JSON.stringify(body.narratives));
+        if (body.mathlib_imports) await env.PHYSPROOF.put("mathlib-imports", JSON.stringify(body.mathlib_imports));
         await env.PHYSPROOF.put("last-sync", new Date().toISOString());
         const history = await env.PHYSPROOF.get("history", "json") || [];
         const stats = body.sorry_db?.stats || {};

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-02T23:23:06.751314",
+  "generated": "2026-04-03T00:00:02.681161",
   "stats": {
     "total_findings": 25,
     "critical": 0,
@@ -7,10 +7,10 @@
     "medium": 4,
     "weak": 0,
     "low": 0,
-    "files_audited": 139,
+    "files_audited": 140,
     "files_with_findings": 14,
-    "files_clean": 125,
-    "integrity_avg": 92
+    "files_clean": 126,
+    "integrity_avg": 91
   },
   "findings": [
     {
@@ -73,18 +73,18 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 180,
+      "line": 181,
       "declaration": "gauge_invariance_is_exact"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 213,
+      "line": 214,
       "declaration": "wilsonAction_classical_limit"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 250,
-      "declaration": "continuum_limit_implies_poincare"
+      "line": 367,
+      "declaration": "os1VanishingRate_tendsto_zero"
     },
     {
       "type": "axiom-trace",
@@ -1216,6 +1216,15 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "id": "yangmills_2d",
+      "label": "2D Yang-Mills",
+      "phase": 4,
+      "integrity": 0,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
       "id": "bekenstein_bound",
       "label": "Bekenstein Bound",
@@ -1297,7 +1306,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-04-02"
+      "auditDate": "2026-04-03"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1382,7 +1391,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-04-02"
+      "auditDate": "2026-04-03"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

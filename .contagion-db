@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-02T23:51:10.615715",
+  "generated": "2026-04-03T00:18:14.617766",
   "stats": {
-    "sorry_definitions": 24,
-    "total_downstream_poisoned": 36,
-    "critical": 1,
+    "sorry_definitions": 27,
+    "total_downstream_poisoned": 53,
+    "critical": 2,
     "high": 0,
-    "medium": 13,
-    "low": 10
+    "medium": 14,
+    "low": 11
   },
   "chains": [
     {
@@ -14,8 +14,8 @@
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
       "line": 224,
       "kind": "def",
-      "direct_users": 17,
-      "downstream_poisoned": 17,
+      "direct_users": 18,
+      "downstream_poisoned": 34,
       "severity": "critical",
       "direct_user_names": [
         "hilbertSchmidtNormSq_basis_independent",
@@ -28,6 +28,27 @@
         "inner_gram_eigenvectors",
         "gram_eigenvalue_sum_eq_norm_sq",
         "normalized_T_images_orthonormal"
+      ]
+    },
+    {
+      "name": "constructiveProofChain",
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 205,
+      "kind": "def",
+      "direct_users": 14,
+      "downstream_poisoned": 16,
+      "severity": "critical",
+      "direct_user_names": [
+        "chainLength",
+        "provedStepCount",
+        "sorryStepCount",
+        "partialStepCount",
+        "chain_has_ten_steps",
+        "deps_in_range",
+        "chain_acyclic",
+        "getStep",
+        "getDependencies",
+        "getDependents"
       ]
     },
     {
@@ -97,6 +118,19 @@
       "direct_user_names": [
         "bounded_spectral_theorem",
         "for"
+      ]
+    },
+    {
+      "name": "sorryStepCount",
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 432,
+      "kind": "def",
+      "direct_users": 2,
+      "downstream_poisoned": 2,
+      "severity": "medium",
+      "direct_user_names": [
+        "three_steps_sorry",
+        "millennium_concentration"
       ]
     },
     {
@@ -229,6 +263,16 @@
       "name": "OS_timeSemigroup",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
       "line": 1260,
+      "kind": "def",
+      "direct_users": 0,
+      "downstream_poisoned": 0,
+      "severity": "low",
+      "direct_user_names": []
+    },
+    {
+      "name": "stringTension",
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "line": 553,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,

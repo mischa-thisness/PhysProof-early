@@ -3600,6 +3600,27 @@ function renderDetail() {
     html += '</div>';
   }
 
+  // 2b. Mathlib imports
+  if (n.file && appData && appData.mathlibImports) {
+    var mImports = appData.mathlibImports[n.file] || [];
+    if (mImports.length > 0) {
+      html += '<div class="detail-section">';
+      html += '<div class="detail-section-title">Mathlib imports (' + mImports.length + ')</div>';
+      mImports.forEach(function(imp) {
+        var isNuclear = imp === 'Mathlib (nuclear)';
+        var display = imp.replace(/^Mathlib\./, '');
+        html += '<div style="font-size:9px;padding:1px 0;color:' + (isNuclear ? 'var(--amber)' : 'var(--text2)') + '">';
+        if (isNuclear) {
+          html += '<span style="font-weight:600">\u26A0 Mathlib</span> <span style="color:var(--text3)">(nuclear \u2014 should narrow)</span>';
+        } else {
+          html += '<code style="font-size:9px;color:var(--cyan)">' + esc(display) + '</code>';
+        }
+        html += '</div>';
+      });
+      html += '</div>';
+    }
+  }
+
   // 3. Kolmogorov density (top, right below meta)
   if (n.file && appData && appData.universeMetrics && appData.universeMetrics.kolmogorov) {
     var kolModName = n.file.replace(/\\.lean$/, '').replace(/\\//g, '.');

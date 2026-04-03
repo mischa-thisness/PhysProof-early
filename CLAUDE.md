@@ -1301,7 +1301,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: How this connects to the mass gap, Predictions (tracked for calibration), Open questions, Cross-session threads, Decisions not taken. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-02T23:51:10-06:00 -->
+<!-- Last updated: 2026-04-03T00:18:14-06:00 -->
 
 ## Current Project State
 
@@ -1309,10 +1309,10 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 132
+- Open: 133
 - Done: 501 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 132
+- Ready: 133
 - Blocked: 0
 - Stuck: 0
 
@@ -1331,11 +1331,10 @@ Build completed successfully.
 - `hille_yosida` — session 130
 
 ### Sessions Completed
-       137 sessions
+       138 sessions
 
 ### Next Priority
-1. **Prove `os1VanishingRate_tendsto_zero`** — Find the right Mathlib lemma for x²·log(1/x) → 0
-2. **Prove `isNonGaussian_implies_isNontrivial`** — Medium, follows from triviality ⟹ all W_n = 0
-3. **Connect Petz recovery to ConstructorTheory/MassGapAsImpossibility** — mass gap as information constraint
-4. **Use 2D YM as validation benchmark** — compare transfer matrix eigenvalues against known values
-5. **Continue SpectralMeasure targets** — the top priority from the briefing
+1. Prove `creutzRatio_areaLaw` — expand Real.log_exp, algebraic simplification
+2. Implement `polyakovLoop` body — enumerate temporal links
+3. Continue SpectralMeasure targets from briefing top priorities
+4. Consider adding Eriksson's gauge proxy tests (Bessel function plaquette expansion)

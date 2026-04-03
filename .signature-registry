@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-02T23:51:10.174590",
+  "generated": "2026-04-03T00:18:14.162486",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -1276,18 +1276,18 @@
       "hash": "cd2f486fbc067810"
     },
     "bakryEmeryCurvature_SUN": {
-      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3504,
+      "file": "PhysProof/Validation/ConstructiveQFTTest.lean",
+      "line": 178,
       "kind": "def",
-      "signature": "def bakryEmeryCurvature_SUN (N : \u2115) : \u211d := N / 4 /",
-      "hash": "f7eb03b0e872eb75"
+      "signature": "def bakryEmeryCurvature_SUN (N : \u2115) : \u211d := (N : \u211d) / 4 /",
+      "hash": "5c9acd41fcb5b380"
     },
     "bakryEmeryCurvature_SUN_pos": {
-      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3507,
+      "file": "PhysProof/Validation/ConstructiveQFTTest.lean",
+      "line": 189,
       "kind": "theorem",
-      "signature": "theorem bakryEmeryCurvature_SUN_pos (N : \u2115) (hN : 1 \u2264 N) : 0 < bakryEmeryCurvature_SUN N",
-      "hash": "260d1ca6f460c250"
+      "signature": "theorem bakryEmeryCurvature_SUN_pos {N : \u2115} (hN : 0 < N) : 0 < bakryEmeryCurvature_SUN N",
+      "hash": "be2219af9cc44b69"
     },
     "logSobolevConstant_SUN": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
@@ -1311,25 +1311,25 @@
       "hash": "910a260f4649ded3"
     },
     "bakryEmeryCurvature_SU2": {
-      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3526,
+      "file": "PhysProof/Validation/ConstructiveQFTTest.lean",
+      "line": 181,
       "kind": "theorem",
-      "signature": "theorem bakryEmeryCurvature_SU2 : bakryEmeryCurvature_SUN 2 = 1 / 2",
-      "hash": "9422a5fa8c420a42"
+      "signature": "theorem bakryEmeryCurvature_SU2 : bakryEmeryCurvature_SUN 2 = 1 / 2 := by unfold bakryEmeryCurvature_SUN; norm_num /",
+      "hash": "05c492500b82d6e9"
     },
     "bakryEmeryCurvature_SU3": {
-      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3531,
+      "file": "PhysProof/Validation/ConstructiveQFTTest.lean",
+      "line": 185,
       "kind": "theorem",
-      "signature": "theorem bakryEmeryCurvature_SU3 : bakryEmeryCurvature_SUN 3 = 3 / 4",
-      "hash": "0d864f9a29726ad4"
+      "signature": "theorem bakryEmeryCurvature_SU3 : bakryEmeryCurvature_SUN 3 = 3 / 4 := by unfold bakryEmeryCurvature_SUN; norm_num /",
+      "hash": "e0ab6266d69bca92"
     },
     "killingFormCoefficient_SUN": {
-      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3537,
+      "file": "PhysProof/Validation/ConstructiveQFTTest.lean",
+      "line": 206,
       "kind": "def",
-      "signature": "def killingFormCoefficient_SUN (N : \u2115) : \u211d := 2 * N",
-      "hash": "95e7b6d2a9b694cb"
+      "signature": "def killingFormCoefficient_SUN (N : \u2115) : \u211d := 2 * (N : \u211d) example : killingFormCoefficient_SUN 2 = 4",
+      "hash": "e93f5060a9127b5c"
     },
     "LieGroupRep": {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
@@ -12602,18 +12602,18 @@
       "hash": "acbf6cd8745c58e6"
     },
     "fourthHaarMoment_SUN": {
-      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 863,
+      "file": "PhysProof/Validation/ConstructiveQFTTest.lean",
+      "line": 238,
       "kind": "def",
-      "signature": "def fourthHaarMoment_SUN (_N : \u2115) : \u211d := 2",
-      "hash": "2de2293f0d4678fd"
+      "signature": "def fourthHaarMoment_SUN (_N : \u2115) : \u2115 := 2",
+      "hash": "342cd648c2c427c3"
     },
     "fourthHaarMoment_pos": {
-      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 866,
+      "file": "PhysProof/Validation/ConstructiveQFTTest.lean",
+      "line": 240,
       "kind": "theorem",
-      "signature": "theorem fourthHaarMoment_pos (N : \u2115) (_hN : 2 \u2264 N) : 0 < fourthHaarMoment_SUN N",
-      "hash": "0fcbf9270e7a1113"
+      "signature": "theorem fourthHaarMoment_pos (N : \u2115) (_hN : 0 < N) : 0 < fourthHaarMoment_SUN N",
+      "hash": "4bdafd86b6ba32b1"
     },
     "fourthHaarMoment_ne_zero": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -12971,6 +12971,62 @@
       "kind": "theorem",
       "signature": "theorem wilsonLoop_foldl_append {L : \u2115} (config : GaugeConfig d L G) (\u03b3\u2081 \u03b3\u2082 : List (LatticeLinkVar d L)) : (\u03b3\u2081 ++ \u03b3\u2082).foldl (fun acc l => acc * config l) (1 : G) = \u03b3\u2082.foldl (fun acc l => acc * config l) (\u03b3\u2081.foldl (fun acc l => acc * config l) 1)",
       "hash": "2d63e835e69dd1f0"
+    },
+    "polyakovLoop": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "line": 494,
+      "kind": "def",
+      "signature": "noncomputable def polyakovLoop {L : \u2115} (Nt : \u2115) (tr : G \u2192 \u2102) (config : GaugeConfig d L G) (spatialPos : Fin d \u2192 \u2124) (temporalDir : Fin d) : \u2102",
+      "hash": "5ca06eb4a14ce2a0"
+    },
+    "polyakovLoop_trivialConfig": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "line": 511,
+      "kind": "theorem",
+      "signature": "theorem polyakovLoop_trivialConfig {L : \u2115} (Nt : \u2115) (tr : G \u2192 \u2102) (spatialPos : Fin d \u2192 \u2124) (temporalDir : Fin d) : polyakovLoop d G Nt tr (fun (_ : LatticeLinkVar d L) => (1 : G)) spatialPos temporalDir = tr 1",
+      "hash": "4c7e2c635e27c6a6"
+    },
+    "creutzRatio": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "line": 535,
+      "kind": "def",
+      "signature": "noncomputable def creutzRatio (W : \u2115 \u2192 \u2115 \u2192 \u211d) (I J : \u2115) : \u211d := -Real.log (W I J * W (I - 1) (J - 1) / (W I (J - 1) * W (I - 1) J)) /",
+      "hash": "52d9695234878d91"
+    },
+    "stringTension": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "line": 553,
+      "kind": "def",
+      "signature": "noncomputable def stringTension (W : \u2115 \u2192 \u2115 \u2192 \u211d) : \u211d := sorry",
+      "hash": "867b48fa679b3baa"
+    },
+    "WilsonLoopExpectation": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "line": 573,
+      "kind": "structure",
+      "signature": "structure WilsonLoopExpectation where /",
+      "hash": "a174c5ded15fcc5e"
+    },
+    "creutzRatio_areaLaw": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "line": 592,
+      "kind": "theorem",
+      "signature": "theorem creutzRatio_areaLaw (\u03c3 : \u211d) (I J : \u2115) (hI : 1 \u2264 I) (hJ : 1 \u2264 J) : creutzRatio (fun i j => Real.exp (-\u03c3 * \u2191i * \u2191j)) I J = \u03c3",
+      "hash": "44dd75bb389a0f22"
+    },
+    "areaLaw_implies_confinement": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "line": 623,
+      "kind": "theorem",
+      "signature": "theorem areaLaw_implies_confinement (\u03c3 : \u211d) (h\u03c3 : 0 < \u03c3) (I J : \u2115) (hI : 1 \u2264 I) (hJ : 1 \u2264 J) : 0 < creutzRatio (fun i j => Real.exp (-\u03c3 * \u2191i * \u2191j)) I J",
+      "hash": "ea5f8706d5a7af3b"
+    },
+    "perimeterLaw_creutzRatio_zero": {
+      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+      "line": 639,
+      "kind": "theorem",
+      "signature": "theorem perimeterLaw_creutzRatio_zero (\u03bc : \u211d) (I J : \u2115) (hI : 1 \u2264 I) (hJ : 1 \u2264 J) : creutzRatio (fun i j => Real.exp (-\u03bc * (2 * \u2191i + 2 * \u2191j))) I J = 0",
+      "hash": "cb2ca46e6dc10816"
     },
     "latticeGapSurvivesContinuumLimit": {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeLimit.lean",
@@ -15526,6 +15582,195 @@
       "kind": "theorem",
       "signature": "theorem deSitter_turning_point (\u039b : \u211d) (h\u039b : 0 < \u039b) : deSitterPotential \u039b (Real.sqrt (3 / \u039b)) = 0",
       "hash": "d454ecae05dbcd4b"
+    },
+    "ProofStep": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 147,
+      "kind": "structure",
+      "signature": "structure ProofStep where /",
+      "hash": "5f3715dc488f5670"
+    },
+    "constructiveProofChain": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 205,
+      "kind": "def",
+      "signature": "def constructiveProofChain : List ProofStep := [",
+      "hash": "932b96b74ad34946"
+    },
+    "toyModelValidation": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 341,
+      "kind": "def",
+      "signature": "def toyModelValidation : ProofStep := { name",
+      "hash": "5fdb4d890535af33"
+    },
+    "bakryEmeryStep": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 368,
+      "kind": "def",
+      "signature": "def bakryEmeryStep : ProofStep := { name",
+      "hash": "c1b215b4bada09b1"
+    },
+    "kpMarginStep": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 389,
+      "kind": "def",
+      "signature": "def kpMarginStep : ProofStep := { name",
+      "hash": "9e73f9373c213d13"
+    },
+    "informationBridgeStep": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 410,
+      "kind": "def",
+      "signature": "def informationBridgeStep : ProofStep := { name",
+      "hash": "a58df6aa1f56179f"
+    },
+    "chainLength": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 425,
+      "kind": "def",
+      "signature": "def chainLength : \u2115 := constructiveProofChain.length /",
+      "hash": "3ca5681138d6bbb9"
+    },
+    "provedStepCount": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 428,
+      "kind": "def",
+      "signature": "def provedStepCount : \u2115 := (constructiveProofChain.filter (\u00b7.status == .proved)).length /",
+      "hash": "25d0b0e47c242531"
+    },
+    "sorryStepCount": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 432,
+      "kind": "def",
+      "signature": "def sorryStepCount : \u2115 := (constructiveProofChain.filter (fun s => s.status == .sorryD || s.status == .millennium)).length /",
+      "hash": "68314aa17c5656e4"
+    },
+    "partialStepCount": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 437,
+      "kind": "def",
+      "signature": "def partialStepCount : \u2115 := (constructiveProofChain.filter (\u00b7.status == .partiallyDone)).length /",
+      "hash": "6240cb9cb87f9587"
+    },
+    "chain_has_ten_steps": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 441,
+      "kind": "theorem",
+      "signature": "theorem chain_has_ten_steps : constructiveProofChain.length = 10",
+      "hash": "bf6cd765c07ccede"
+    },
+    "three_steps_proved": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 447,
+      "kind": "theorem",
+      "signature": "theorem three_steps_proved : provedStepCount = 3 := by rfl /",
+      "hash": "877ceb759cafbd47"
+    },
+    "three_steps_sorry": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 452,
+      "kind": "theorem",
+      "signature": "theorem three_steps_sorry : sorryStepCount = 3 := by rfl /",
+      "hash": "750d6fb27da90962"
+    },
+    "four_steps_partial": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 457,
+      "kind": "theorem",
+      "signature": "theorem four_steps_partial : partialStepCount = 4 := by rfl /",
+      "hash": "d08e489bf966d91a"
+    },
+    "deps_in_range": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 462,
+      "kind": "theorem",
+      "signature": "theorem deps_in_range : \u2200 step \u2208 constructiveProofChain, \u2200 i \u2208 step.dependsOn, i < constructiveProofChain.length",
+      "hash": "7052a3800521ca12"
+    },
+    "chain_acyclic": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 475,
+      "kind": "theorem",
+      "signature": "theorem chain_acyclic : \u2200 (n : \u2115) (hn : n < constructiveProofChain.length), \u2200 i \u2208 (constructiveProofChain[n]'hn).dependsOn, i < n",
+      "hash": "b937dcfb24396370"
+    },
+    "millennium_concentration": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 485,
+      "kind": "theorem",
+      "signature": "theorem millennium_concentration : sorryStepCount \u2264 4",
+      "hash": "58be5421175adf6c"
+    },
+    "toyModel_proved": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 490,
+      "kind": "theorem",
+      "signature": "theorem toyModel_proved : toyModelValidation.status = .proved",
+      "hash": "7ea78b7f493064ca"
+    },
+    "bakryEmery_proved": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 495,
+      "kind": "theorem",
+      "signature": "theorem bakryEmery_proved : bakryEmeryStep.status = .proved",
+      "hash": "e0eb8f27492b374c"
+    },
+    "getStep": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 502,
+      "kind": "def",
+      "signature": "def getStep (n : \u2115) : Option ProofStep := constructiveProofChain[n]? /",
+      "hash": "3834c91fa8392a94"
+    },
+    "getDependencies": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 506,
+      "kind": "def",
+      "signature": "def getDependencies (n : \u2115) : List ProofStep",
+      "hash": "097a118b836559af"
+    },
+    "getDependents": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 515,
+      "kind": "def",
+      "signature": "def getDependents (n : \u2115) : List (ProofStep \u00d7 \u2115)",
+      "hash": "cce71e812186a2be"
+    },
+    "isReady": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 522,
+      "kind": "def",
+      "signature": "def isReady (n : \u2115) : Bool := match constructiveProofChain[n]? with | some step => step.dependsOn.all (fun i => match constructiveProofChain[i]? with | some dep => dep.status == .proved | none => false) | none => false /",
+      "hash": "3b163348aa5aba6a"
+    },
+    "actionableSteps": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 533,
+      "kind": "def",
+      "signature": "def actionableSteps : List (ProofStep \u00d7 \u2115)",
+      "hash": "15569e6cb3b76676"
+    },
+    "fullChain": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 544,
+      "kind": "def",
+      "signature": "def fullChain : List ProofStep := constructiveProofChain ++ [toyModelValidation, bakryEmeryStep, kpMarginStep, informationBridgeStep] /",
+      "hash": "1b62db2dba6822f8"
+    },
+    "totalProved": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 550,
+      "kind": "def",
+      "signature": "def totalProved : \u2115 := (fullChain.filter (\u00b7.status == .proved)).length /",
+      "hash": "68bd2ebe9f49883e"
+    },
+    "total_proved_count": {
+      "file": "PhysProof/Targets/ConstructiveProofChain.lean",
+      "line": 554,
+      "kind": "theorem",
+      "signature": "theorem total_proved_count : totalProved = 6 := by rfl /-! ## Type-checking verification -/",
+      "hash": "21c77f028436f3a3"
     },
     "KernelComputation": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",

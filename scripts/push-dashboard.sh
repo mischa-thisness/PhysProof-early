@@ -277,6 +277,42 @@ if os.path.isfile('.narratives-db'):
     with open('.narratives-db') as f:
         narratives = json.load(f)
 
+# Extract Mathlib imports per Lean source file
+import glob as _glob, re as _re
+mathlib_imports = {}
+for lf in _glob.glob('PhysProof/**/*.lean', recursive=True):
+    file_imports = []
+    try:
+        with open(lf) as _f:
+            in_block = False
+            past_imports = False
+            for line in _f:
+                stripped = line.strip()
+                if in_block:
+                    if '-/' in stripped:
+                        in_block = False
+                    continue
+                if stripped.startswith('/-'):
+                    if '-/' not in stripped[2:]:
+                        in_block = True
+                    continue
+                if stripped.startswith('--') or stripped == '':
+                    continue
+                if stripped.startswith('import '):
+                    if stripped.startswith('import Mathlib'):
+                        mod = stripped.split('import ', 1)[1].strip()
+                        if mod == 'Mathlib':
+                            file_imports.append('Mathlib (nuclear)')
+                        elif mod != 'Mathlib.Util.AssertNoSorry':
+                            file_imports.append(mod)
+                    continue
+                break
+    except:
+        pass
+    if file_imports:
+        rel = lf[len('PhysProof/'):]
+        mathlib_imports[rel] = file_imports
+
 payload = {
     'sorry_db': sorry_db,
     'audit': audit_db,
@@ -291,6 +327,7 @@ payload = {
     'honest500': honest500,
     'references': references,
     'narratives': narratives,
+    'mathlib_imports': mathlib_imports,
 }
 with open(os.environ['PAYLOAD_FILE'], 'w') as f:
     json.dump(payload, f)
