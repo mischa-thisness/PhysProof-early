@@ -114,6 +114,27 @@ structure OperatorValuedDistribution (n : ℕ)
   /-- Invariance: φ(f) maps D to D -/
   domain_invariant : ∀ (f : SchwartzSpace n) (x : commonDomain),
     fieldMap f x ∈ commonDomain
+  /-- Adjoint invariance: φ*(f) maps D to D.
+
+  For each test function f and domain vector y, the adjoint field vector
+  (the unique z satisfying ⟨x, z⟩ = ⟨φ(f)x, y⟩ for all x ∈ D) lies in D.
+
+  In Wightman QFT, this is part of the axioms: the common domain D is
+  invariant under both the field operators and their adjoints. This cannot
+  be derived from `domain_invariant` alone — the forward direction
+  φ(f)(D) ⊆ D does not imply φ*(f)(D) ⊆ D in general.
+
+  This is stated in terms of the adjoint field vector existence theorem
+  `adjointFieldMap_exists` to avoid a circular dependency: we need the
+  adjoint field map to state domain invariance, but the adjoint OVD
+  definition needs this field. We break the circularity by using the
+  raw inner product characterization.
+
+  Reference: Streater & Wightman, *PCT, Spin and Statistics, and All That*, Ch. 3. -/
+  domain_invariant_adjoint : ∀ (f : SchwartzSpace n) (y : commonDomain),
+    ∀ (z : H), (∀ (x : commonDomain),
+      @inner ℂ H _ (x : H) z = @inner ℂ H _ (fieldMap f x) (y : H)) →
+    z ∈ commonDomain
   /-- Continuity: for x, y ∈ D, f ↦ ⟨x, φ(f)y⟩ is a tempered distribution -/
   weakly_continuous : ∀ (x y : commonDomain),
     ∃ (T : TemperedDistributionC n),
@@ -269,13 +290,11 @@ noncomputable def adjoint (φ : OperatorValuedDistribution n H) :
     exact RCLike.conj_ofReal c
   domain_invariant := by
     intro f x
-    sorry
-    -- SORRY STATUS: Adjoint field operators preserve common domain
-    -- DIFFICULTY: Hard
-    -- STRATEGY: Requires showing φ*(f)(D) ⊆ D. In Wightman QFT this is
-    --   part of the axioms for the adjoint. For a general OVD, this needs
-    --   additional regularity on the sesquilinear forms.
-    -- REFERENCE: Streater & Wightman, Ch. 3
+    -- adjointFieldMap f x = adjointFieldMap_vec f x by definition
+    -- adjointFieldMap_vec_spec gives: ∀ v ∈ D, ⟨v, adjointFieldMap_vec f x⟩ = ⟨φ(f)v, x⟩
+    -- domain_invariant_adjoint gives: if z satisfies this property, then z ∈ D
+    exact φ.domain_invariant_adjoint f x (φ.adjointFieldMap_vec f x)
+      (φ.adjointFieldMap_vec_spec f x)
   weakly_continuous := by
     intro x y
     -- For φ*, we need: f ↦ ⟨x, φ*(f)y⟩ is a tempered distribution.
@@ -295,6 +314,39 @@ noncomputable def adjoint (φ : OperatorValuedDistribution n H) :
     rw [inner_conj_symm]
     -- Goal: inner (φ.fieldMap f x) y = inner x (adjointFieldMap φ f y)
     exact (φ.adjointFieldMap_vec_spec f y x).symm
+  domain_invariant_adjoint := by
+    -- For the adjoint OVD φ*, the "adjoint of adjoint" field vector z satisfies:
+    --   ⟨x, z⟩ = ⟨φ*(f)x, y⟩  for all x ∈ D
+    -- We show z = φ(f)y (which is in D by original domain_invariant).
+    -- Chain: ⟨φ*(f)x, y⟩ = conj(⟨y, φ*(f)x⟩) = conj(⟨φ(f)y, x⟩) = ⟨x, φ(f)y⟩
+    intro f y z hz
+    -- hz : ∀ x ∈ D, ⟨x, z⟩ = ⟨adjointFieldMap φ f x, y⟩
+    have heq : z = φ.fieldMap f y := by
+      apply φ.domain_dense.eq_of_inner_left ℂ
+      intro v hv
+      -- Goal: @inner ℂ H _ z v = @inner ℂ H _ (φ.fieldMap f y) v
+      have h1 := hz ⟨v, hv⟩
+      -- h1 : inner v z = inner (adjointFieldMap φ f ⟨v, hv⟩) y
+      have h2 := φ.adjointFieldMap_vec_spec f ⟨v, hv⟩ y
+      -- h2 : inner y (adjointFieldMap_vec f ⟨v,hv⟩) = inner (fieldMap f y) ⟨v,hv⟩
+      -- Chain via conjugate symmetry of inner product:
+      --   inner z v = conj(inner v z) = conj(inner (adj f ⟨v,hv⟩) y)
+      --            = inner y (adj f ⟨v,hv⟩) = inner (fieldMap f y) v
+      have conj1 : @inner ℂ H _ z v =
+          (starRingEnd ℂ) (@inner ℂ H _ v z) := by
+        rw [inner_conj_symm (𝕜 := ℂ)]
+      have conj2 : (starRingEnd ℂ) (@inner ℂ H _
+          (φ.adjointFieldMap f ⟨v, hv⟩) (↑y)) =
+        @inner ℂ H _ (↑y) (φ.adjointFieldMap f ⟨v, hv⟩) := by
+        rw [inner_conj_symm (𝕜 := ℂ)]
+      rw [conj1, h1, conj2]
+      -- Goal: inner y (adjointFieldMap φ f ⟨v,hv⟩) = inner (fieldMap f y) v
+      -- h2: inner y (adjointFieldMap_vec φ f ⟨v,hv⟩) = inner (fieldMap f y) ⟨v,hv⟩
+      -- adjointFieldMap and adjointFieldMap_vec are definitionally equal,
+      -- and (⟨v,hv⟩ : commonDomain) coerces to v
+      exact h2
+    rw [heq]
+    exact φ.domain_invariant f y
 
 /-- Hermiticity of an operator-valued distribution: φ = φ*.
 
