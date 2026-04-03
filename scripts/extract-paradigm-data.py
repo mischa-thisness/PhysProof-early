@@ -284,10 +284,15 @@ def extract_trust_hierarchy(sources, verbose=False):
         if desc and len(desc) > 80:
             desc = desc[:77] + '...'
 
+        difficulty = entry.get('difficulty', 'unknown')
+        phase = _guess_phase(entry.get('file', ''))
+
         level_entries[lvl].append({
             'name': name,
             'status': status,
             'description': desc,
+            'difficulty': difficulty,
+            'phase': phase,
         })
 
         # Group by phase from sorry-db nodes (use phase from entry if available)
@@ -296,6 +301,12 @@ def extract_trust_hierarchy(sources, verbose=False):
         level_by_phase[lvl][phase] += 1
         level_by_status[lvl][status] += 1
 
+    # Normalize L0 axioms into declarations schema for consistent drill-down
+    l0_declarations = [
+        {"name": ax, "status": "kernel", "description": "Trusted by type checker"}
+        for ax in kernel_axioms
+    ]
+
     levels = [
         {
             "level": 0,
@@ -303,6 +314,7 @@ def extract_trust_hierarchy(sources, verbose=False):
             "description": "Axioms trusted by the type checker",
             "count": len(kernel_axioms),
             "axioms": kernel_axioms,
+            "declarations": l0_declarations,
         },
         {
             "level": 1,
@@ -318,6 +330,7 @@ def extract_trust_hierarchy(sources, verbose=False):
             "count": len(level_entries[2]),
             "by_phase": dict(level_by_phase[2]),
             "by_status": dict(level_by_status[2]),
+            "declarations": level_entries[2],
         },
         {
             "level": 3,
@@ -333,12 +346,18 @@ def extract_trust_hierarchy(sources, verbose=False):
             "name": "Experimental Data",
             "description": "Measurement definitions from validation files",
             "count": len(level_entries[4]),
+            "by_phase": dict(level_by_phase[4]),
+            "by_status": dict(level_by_status[4]),
+            "declarations": level_entries[4],
         },
         {
             "level": 5,
             "name": "Validation Proofs",
             "description": "Theorems proving consistency of experiments with theory",
             "count": len(level_entries[5]),
+            "by_phase": dict(level_by_phase[5]),
+            "by_status": dict(level_by_status[5]),
+            "declarations": level_entries[5],
         },
     ]
 

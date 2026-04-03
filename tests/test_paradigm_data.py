@@ -207,6 +207,80 @@ class TestParadigmDataIntegrity(unittest.TestCase):
         self.assertGreater(th['total_declarations'], 0)
 
 
+class TestParadigmDataDeclarations(unittest.TestCase):
+    """Tests for trust hierarchy declarations (Plan 04-01)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.data = _load_paradigm_data()
+
+    def test_l0_has_declarations(self):
+        """L0 has declarations key (normalized from axioms)."""
+        l0 = self.data['trust_hierarchy']['levels'][0]
+        self.assertIn('declarations', l0)
+        self.assertIsInstance(l0['declarations'], list)
+        self.assertGreaterEqual(len(l0['declarations']), 3,
+                                f"L0 should have >= 3 declarations, got {len(l0['declarations'])}")
+
+    def test_l0_declarations_schema(self):
+        """L0 declarations have name, status, description."""
+        l0 = self.data['trust_hierarchy']['levels'][0]
+        for d in l0['declarations']:
+            self.assertIn('name', d, f"L0 declaration missing 'name'")
+            self.assertIn('status', d, f"L0 declaration missing 'status'")
+            self.assertIn('description', d, f"L0 declaration missing 'description'")
+            self.assertEqual(d['status'], 'kernel',
+                             f"L0 declaration status should be 'kernel', got {d['status']}")
+
+    def test_l2_has_declarations(self):
+        """L2 has declarations array matching its count."""
+        l2 = self.data['trust_hierarchy']['levels'][2]
+        self.assertIn('declarations', l2)
+        self.assertIsInstance(l2['declarations'], list)
+        self.assertEqual(len(l2['declarations']), l2['count'],
+                         f"L2 declarations length {len(l2['declarations'])} != count {l2['count']}")
+
+    def test_l2_declarations_have_difficulty_and_phase(self):
+        """L2 declarations include difficulty and phase fields."""
+        l2 = self.data['trust_hierarchy']['levels'][2]
+        for d in l2['declarations'][:10]:  # Check first 10
+            self.assertIn('difficulty', d, f"L2 declaration missing 'difficulty': {d.get('name', '?')}")
+            self.assertIn('phase', d, f"L2 declaration missing 'phase': {d.get('name', '?')}")
+
+    def test_l4_has_declarations(self):
+        """L4 has declarations key (may be empty if count is 0)."""
+        l4 = self.data['trust_hierarchy']['levels'][4]
+        self.assertIn('declarations', l4)
+        self.assertIsInstance(l4['declarations'], list)
+        self.assertEqual(len(l4['declarations']), l4['count'])
+
+    def test_l5_has_declarations(self):
+        """L5 has declarations key."""
+        l5 = self.data['trust_hierarchy']['levels'][5]
+        self.assertIn('declarations', l5)
+        self.assertIsInstance(l5['declarations'], list)
+        self.assertEqual(len(l5['declarations']), l5['count'])
+
+    def test_declaration_schema_all_levels(self):
+        """Every declaration across all levels has name, status, description."""
+        levels = self.data['trust_hierarchy']['levels']
+        for lvl in levels:
+            decls = lvl.get('declarations', [])
+            for d in decls:
+                self.assertIn('name', d,
+                              f"L{lvl['level']} declaration missing 'name'")
+                self.assertIsInstance(d['name'], str,
+                                     f"L{lvl['level']} name should be str")
+                self.assertIn('status', d,
+                              f"L{lvl['level']} declaration missing 'status'")
+                self.assertIsInstance(d['status'], str,
+                                     f"L{lvl['level']} status should be str")
+                self.assertIn('description', d,
+                              f"L{lvl['level']} declaration missing 'description'")
+                self.assertIsInstance(d['description'], str,
+                                     f"L{lvl['level']} description should be str")
+
+
 class TestParadigmDataPlan02(unittest.TestCase):
     """Tests for Plan 02 data: validation, sparkline, nodes, coverage."""
 
@@ -298,10 +372,10 @@ class TestParadigmDataPlan02(unittest.TestCase):
         self.assertIsInstance(cov['directly_validated'], list)
 
     def test_total_json_size(self):
-        """JSON file size < 200KB."""
+        """JSON file size < 300KB (increased after adding declarations for all levels)."""
         size = os.path.getsize(PARADIGM_DATA_PATH)
-        self.assertLess(size, 200_000,
-                        f"JSON too large: {size} bytes (limit 200KB)")
+        self.assertLess(size, 300_000,
+                        f"JSON too large: {size} bytes (limit 300KB)")
 
 
 if __name__ == '__main__':
