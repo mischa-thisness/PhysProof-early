@@ -30,6 +30,7 @@ import PhysProof.Validation.NeutrinoTest
 import PhysProof.Validation.LandauerTest
 import PhysProof.Validation.TeleportationTest
 import PhysProof.Validation.CasimirQHETest
+import PhysProof.Validation.ConstructiveQFTTest
 
 -- Algebra: Lie Groups & Representation Theory
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
