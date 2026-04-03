@@ -230,18 +230,35 @@ theorem geometric_cauchy_bound (m C : ℝ) (hm : 0 < m) (hC : 0 < C)
       rw [Real.exp_lt_one_iff]; linarith
     have hexp_pos : 0 < Real.exp (-m) := Real.exp_pos _
     have hdenom_pos : 0 < 1 - Real.exp (-m) := by linarith
-    -- The key bound: Σ_{k=L}^{L'-1} C exp(-mk) ≤ C exp(-mL) / (1 - exp(-m))
-    -- For now we use the simpler bound:
-    -- |a(L) - a(L')| ≤ Σ_{k=L}^{L'-1} |a(k) - a(k+1)| ≤ Σ_{k=L}^∞ C exp(-mk)
-    -- = C exp(-mL) · Σ_{j=0}^∞ exp(-mj) = C exp(-mL) / (1 - exp(-m))
-    sorry
-    -- SORRY STATUS: Geometric series Cauchy bound
-    -- DIFFICULTY: Medium (~50 lines of real analysis)
-    -- STRATEGY: Induction on L' - L, telescoping with triangle inequality,
-    --   bound the geometric sum by C·exp(-mL)/(1-exp(-m)).
-    --   Key Mathlib lemmas: `dist_le_range_sum_dist` for telescoping,
-    --   `tsum_geometric_of_lt_one` for the series bound.
-    -- REFERENCE: Standard analysis, see e.g. Rudin, Principles, Ch. 3
+    -- Step 1: Telescope |a(L) - a(L')| and bound each term
+    -- Step 2: Factor out C * exp(-mL) and bound finite geometric sum
+    calc |a L - a L'|
+        = dist (a L) (a L') := (Real.dist_eq _ _).symm
+      _ ≤ ∑ k ∈ Finset.Ico L L', dist (a k) (a (k + 1)) :=
+          dist_le_Ico_sum_dist a hLL'
+      _ ≤ ∑ k ∈ Finset.Ico L L', C * Real.exp (-m * ↑k) := by
+          apply Finset.sum_le_sum; intro k _; rw [Real.dist_eq]; exact hdiff k
+      _ = C * ∑ k ∈ Finset.Ico L L', Real.exp (-m * ↑k) := by
+          rw [← Finset.mul_sum]
+      _ ≤ C * (∑ k ∈ Finset.Ico L L', Real.exp (-m) ^ k) := by
+          -- Each term: C * exp(-mk) ≤ C * exp(-m)^k
+          apply mul_le_mul_of_nonneg_left _ hC.le
+          apply Finset.sum_le_sum; intro k _
+          -- exp(-mk) = exp(-m)^k: rewrite via exp_nsmul
+          have : Real.exp (-m * ↑k) = Real.exp (-m) ^ k := by
+            rw [show -m * (↑k : ℝ) = ↑k * (-m) by ring]
+            rw [show (↑k : ℝ) * (-m) = ↑k • (-m) from (nsmul_eq_mul k (-m)).symm]
+            exact Real.exp_nsmul (-m) k
+          rw [this]
+      _ ≤ C * (Real.exp (-m) ^ L / (1 - Real.exp (-m))) := by
+          apply mul_le_mul_of_nonneg_left _ hC.le
+          exact geom_sum_Ico_le_of_lt_one (Real.exp_pos _).le hexp_lt
+      _ = C / (1 - Real.exp (-m)) * Real.exp (-m) ^ L := by ring
+      _ = C / (1 - Real.exp (-m)) * Real.exp (-m * ↑L) := by
+          congr 1
+          rw [show -m * (↑L : ℝ) = ↑L * (-m) by ring,
+              show (↑L : ℝ) * (-m) = ↑L • (-m) from (nsmul_eq_mul L (-m)).symm,
+              Real.exp_nsmul]
 
 /-- **The finite-volume Schwinger functions form a Cauchy sequence.**
 
