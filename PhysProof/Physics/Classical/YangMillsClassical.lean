@@ -298,19 +298,36 @@ theorem fieldStrength_gauge_covariant
     (gaugeDeriv : (Fin 4 → ℝ) → Fin 4 → gAlg)
     (A : GaugeField gAlg)
     (hgd : ContDiff ℝ ⊤ (fun x : Fin 4 → ℝ =>
-      fun μ : Fin 4 => Ad.toFun (gauge x) (A.toFun x μ) + gaugeDeriv x μ))
+      fun μ : Fin 4 =>
+        Ad.toFun (gauge x) (A.toFun x μ) + gaugeDeriv x μ))
+    -- Maurer-Cartan equation for gaugeDeriv:
+    -- ∂_μ ω_ν - ∂_ν ω_μ + [ω_μ, ω_ν] = 0
+    -- This relates gaugeDeriv to the gauge function and is
+    -- essential for the cancellation that yields F' = Ad(g)F.
+    (hMC : ∀ (x : Fin 4 → ℝ) (μ ν : Fin 4),
+      fderiv ℝ (fun y => gaugeDeriv y ν) x (Pi.single μ 1) -
+      fderiv ℝ (fun y => gaugeDeriv y μ) x (Pi.single ν 1) +
+      bracket (gaugeDeriv x μ) (gaugeDeriv x ν) = 0)
+    -- Ad-derivative compatibility: the derivative of Ad(g(x))
+    -- acting on A satisfies the product rule with gaugeDeriv.
+    -- This encodes: ∂_μ(Ad(g)·v) = Ad(g)(∂_μ v) + [ω_μ, Ad(g)v]
+    (hAdDeriv : ∀ (x : Fin 4 → ℝ) (μ : Fin 4) (v : gAlg),
+      fderiv ℝ (fun y => Ad.toFun (gauge y) v) x (Pi.single μ 1) =
+      bracket (gaugeDeriv x μ) (Ad.toFun (gauge x) v))
     (x : Fin 4 → ℝ) (mu nu : Fin 4) :
-    fieldStrength bracket (gaugeTransform Ad gauge gaugeDeriv A hgd) x mu nu =
+    fieldStrength bracket
+      (gaugeTransform Ad gauge gaugeDeriv A hgd) x mu nu =
       Ad.toFun (gauge x) (fieldStrength bracket A x mu nu) := by
   sorry
   -- SORRY STATUS: Covariant transformation of field strength
-  -- DIFFICULTY: Hard (requires expanding fderiv of gauge-transformed A, using
-  --   chain rule for Ad(g(x)), Maurer-Cartan structure equation for gaugeDeriv,
-  --   and bracket equivariance of Ad)
+  -- DIFFICULTY: Hard (requires expanding fderiv of gauge-transformed
+  --   A, using chain rule for Ad(g(x)), Maurer-Cartan structure
+  --   equation for gaugeDeriv, and bracket equivariance of Ad)
   -- STRATEGY: Expand F'_{μν} = ∂_μ A'_ν - ∂_ν A'_μ + [A'_μ, A'_ν],
-  --   substitute A'_μ = Ad(g)(A_μ) + ω_μ, use product rule for fderiv,
-  --   Maurer-Cartan equation ∂_μ ω_ν - ∂_ν ω_μ + [ω_μ, ω_ν] = 0,
-  --   and Ad-equivariance of bracket to collect terms as Ad(g)(F_{μν})
+  --   substitute A'_μ = Ad(g)(A_μ) + ω_μ, use product rule for
+  --   fderiv (via hAdDeriv), Maurer-Cartan equation hMC for the
+  --   ω_μ cross terms, and Ad.bracket_equivariant for the [A,A]
+  --   terms. The 9 cross-terms reduce to Ad(g)(F_{μν}).
   -- REFERENCE: Bleecker, Ch. 3 Thm 3.3.1; Nakahara, Eq. (11.21)
 
 /-- The Yang-Mills action is gauge-invariant:
@@ -323,39 +340,44 @@ theorem fieldStrength_gauge_covariant
 
     REFERENCE: Bleecker, Gauge Theory and Variational Principles, Ch. 3 Thm 3.3.1;
     Peskin & Schroeder, QFT, Eq. (15.81) -/
-theorem yangMillsAction_gauge_invariant {gAlg : Type*} [NormedAddCommGroup gAlg]
-    [NormedSpace ℝ gAlg]
+theorem yangMillsAction_gauge_invariant {gAlg : Type*}
+    [NormedAddCommGroup gAlg] [NormedSpace ℝ gAlg]
     {G : Type*} [TopologicalSpace G] [Group G]
     (Ad : AdjointRep G gAlg)
     (bracket : gAlg → gAlg → gAlg)
     (killingForm : gAlg →ₗ[ℝ] gAlg →ₗ[ℝ] ℝ)
     (hKilling_inv : ∀ (g₀ : G) (X Y : gAlg),
-      (killingForm (Ad.toFun g₀ X)) (Ad.toFun g₀ Y) = (killingForm X) Y)
+      (killingForm (Ad.toFun g₀ X)) (Ad.toFun g₀ Y) =
+        (killingForm X) Y)
     (g_coupling : ℝ)
     (hg : 0 < g_coupling)
     (gauge : (Fin 4 → ℝ) → G)
     (gaugeDeriv : (Fin 4 → ℝ) → Fin 4 → gAlg)
     (A : GaugeField gAlg)
     (hgd : ContDiff ℝ ⊤ (fun x : Fin 4 → ℝ =>
-      fun μ : Fin 4 => Ad.toFun (gauge x) (A.toFun x μ) + gaugeDeriv x μ)) :
+      fun μ : Fin 4 =>
+        Ad.toFun (gauge x) (A.toFun x μ) + gaugeDeriv x μ))
+    (hMC : ∀ (x : Fin 4 → ℝ) (μ ν : Fin 4),
+      fderiv ℝ (fun y => gaugeDeriv y ν) x (Pi.single μ 1) -
+      fderiv ℝ (fun y => gaugeDeriv y μ) x (Pi.single ν 1) +
+      bracket (gaugeDeriv x μ) (gaugeDeriv x ν) = 0)
+    (hAdDeriv : ∀ (x : Fin 4 → ℝ) (μ : Fin 4) (v : gAlg),
+      fderiv ℝ (fun y => Ad.toFun (gauge y) v) x
+        (Pi.single μ 1) =
+      bracket (gaugeDeriv x μ) (Ad.toFun (gauge x) v)) :
     yangMillsAction bracket killingForm g_coupling hg
       (gaugeTransform Ad gauge gaugeDeriv A hgd) =
     yangMillsAction bracket killingForm g_coupling hg A := by
-  -- Proof strategy: show the integrand is pointwise equal using
-  -- fieldStrength_gauge_covariant and Ad-invariance of the Killing form.
-  -- The action is -(1/2g²) * ∫ Tr(F^{μν} F_{μν}), so it suffices to show
-  -- the integrand is the same at each spacetime point.
+  -- Uses fieldStrength_gauge_covariant + Ad-invariance of κ.
   simp only [yangMillsAction]
   congr 1
-  -- Reduce to pointwise equality of the integrand
   apply MeasureTheory.integral_congr_ae
   filter_upwards with x
-  -- At each spacetime point, the index sums agree
   congr 1; ext μ; congr 1; ext ν; congr 1; ext α; congr 1; ext β
-  -- Rewrite field strengths using covariant transformation
-  rw [fieldStrength_gauge_covariant Ad bracket killingForm gauge gaugeDeriv A hgd x α β]
-  rw [fieldStrength_gauge_covariant Ad bracket killingForm gauge gaugeDeriv A hgd x μ ν]
-  -- Apply Ad-invariance of the Killing form
+  rw [fieldStrength_gauge_covariant Ad bracket killingForm
+    gauge gaugeDeriv A hgd hMC hAdDeriv x α β]
+  rw [fieldStrength_gauge_covariant Ad bracket killingForm
+    gauge gaugeDeriv A hgd hMC hAdDeriv x μ ν]
   rw [hKilling_inv (gauge x)]
 
 /-! ### Yang-Mills equations (Euler-Lagrange) -/
