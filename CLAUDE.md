@@ -317,7 +317,10 @@ PhysProof/
 │   │   │   ├── GapCorrectness.lean             # BF programs compute hasGap correctly
 │   │   │   ├── GapCorrectnessComputation.lean  # Certified gap computation (Phase 7)
 │   │   │   ├── ItFromBit.lean                  # Wheeler's "It from Bit" capstone
-│   │   │   └── HardwareInTheLoop.lean         # Bridge: BF computation ↔ physical hardware (Phase 6)
+│   │   │   ├── HardwareInTheLoop.lean         # Bridge: BF computation ↔ physical hardware (Phase 6)
+│   │   │   ├── ProofThermodynamics.lean        # Landauer energy cost of type-checking proofs
+│   │   │   ├── InfoMassGapBound.lean           # Bekenstein + mass gap = info constraints
+│   │   │   └── UndecidabilityEscape.lean       # Why YM escapes spectral gap undecidability
 │   │   ├── Metatheory/                          # Lean4Lean: verified kernel types (Phase 9)
 │   │   │   ├── VExpr.lean                       # VLevel, VExpr, VEnv — the kernel's actual types
 │   │   │   └── Soundness.lean                   # Type uniqueness, soundness, kernel-BF bridge
@@ -419,7 +422,8 @@ PhysProof/
 │   │   │   ├── Spin10Model.lean                # Spin(10) GUT: one spinor = one generation (Phase 8)
 │   │   │   ├── AnomalyCancellation.lean        # Gauge anomaly cancellation: A(5̄)+A(10)=0 (Phase 8)
 │   │   │   ├── SymmetryBreaking.lean           # Higgs mechanism, FMS, GUT → SM breaking (Phase 8)
-│   │   │   └── CouplingUnification.lean        # Running couplings, β-functions, unification (Phase 8)
+│   │   │   ├── CouplingUnification.lean        # Running couplings, β-functions, unification (Phase 8)
+│   │   │   └── AnomalyMatching.lean            # 't Hooft UV/IR anomaly matching (Phase 9)
 │   │   └── QFT/
 │   │       ├── Axioms/
 │   │       │   ├── WightmanAxioms.lean         # THE 7 AXIOMS
@@ -427,7 +431,14 @@ PhysProof/
 │   │       │   ├── HaagKastler.lean            # Algebraic QFT
 │   │       │   ├── Reconstruction.lean         # OS → Wightman
 │   │       │   ├── PoincareGroup.lean          # 4D Poincaré group representation
-│   │       │   └── LCQFT.lean                  # Locally covariant QFT functor (Phase 6I)
+│   │       │   ├── LCQFT.lean                  # Locally covariant QFT functor (Phase 6I)
+│   │       │   ├── CPTTheorem.lean             # CPT theorem: Jost 1957 antiunitary involution
+│   │       │   ├── SpinStatistics.lean         # Spin-statistics: integer↔bose, half-integer↔fermi
+│   │       │   ├── HaagsTheorem.lean           # No interaction picture — justifies constructive QFT
+│   │       │   ├── ReehSchlieder.lean          # Vacuum cyclic for any local algebra
+│   │       │   └── CounterexampleMuseum.lean   # What breaks when each axiom is dropped
+│   │       ├── TwoDimensional/
+│   │       │   └── YangMills2D.lean            # 2D YM exact solution: closed-form mass gap
 │   │       ├── FreeField/
 │   │       │   ├── ScalarField.lean            # Free massive scalar
 │   │       │   └── FockSpace.lean              # Bosonic/fermionic Fock space
@@ -440,7 +451,8 @@ PhysProof/
 │   │       │   ├── ThermodynamicLimit.lean     # Infinite volume limit, mass gap survival
 │   │       │   ├── RenormalizationGroup.lean   # Block-spin RG, asymptotic freedom
 │   │       │   ├── SymmetryRecovery.lean       # Lattice → continuum symmetry recovery (Phase 4)
-│   │       │   └── LatticeLimit.lean          # Mass gap survives continuum limit a→0 (Phase 4)
+│   │       │   ├── LatticeLimit.lean          # Mass gap survives continuum limit a→0 (Phase 4)
+│   │       │   └── WilsonLoop.lean            # Wilson loops, area law, confinement criteria
 │   │       └── Renormalization/
 │   │           └── EpsteinGlaser.lean          # Causal perturbation theory
 │   │
@@ -468,6 +480,9 @@ PhysProof/
 │   │   ├── QCDTest.lean                        # Strong coupling + proton mass (PDG 2024)
 │   │   ├── GUTTest.lean                        # Proton decay limits (Super-K 2020)
 │   │   └── DigitalTest.lean                    # Holometer null result (spacetime noise)
+│   │
+│   ├── Reference/
+│   │   └── PhysicsLeanDictionary.lean          # 40-entry physics↔Lean translation guide
 │   │
 │   └── Linter.lean                              # Compile-time vacuous declaration linter
 ```
@@ -1286,7 +1301,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: How this connects to the mass gap, Predictions (tracked for calibration), Open questions, Cross-session threads, Decisions not taken. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-02T18:37:02-06:00 -->
+<!-- Last updated: 2026-04-02T22:46:29-06:00 -->
 
 ## Current Project State
 
@@ -1294,10 +1309,10 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 151
-- Done: 473 (genuine proofs)
+- Open: 129
+- Done: 501 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 151
+- Ready: 129
 - Blocked: 0
 - Stuck: 0
 
@@ -1316,10 +1331,11 @@ Build completed successfully.
 - `hille_yosida` — session 130
 
 ### Sessions Completed
-       134 sessions
+       135 sessions
 
 ### Next Priority
-1. **Scalar PVM measure construction** — THE root cause blocking all SpectralMeasure progress. Construct μ_{x,y}(S) = ⟨x, E(S)y⟩ as MeasureTheory.Measure.
-2. **bosonSymInner double-quotient lift** — 4-step plan documented, ~100 lines
-3. **null_determines_tensor** — ~200 lines coordinate linear algebra, unblocks Jacobson completely
-4. **Retry rate-limited agents** in next session (5 agents lost to 429s)
+1. **Prove `geometric_cauchy_bound`** — pure real analysis, ~50 lines, uses `tsum_geometric_of_lt_one`
+2. **Prove `schwinger_cauchy`** and `schwinger_limit_tendsto` — complete the Cauchy construction chain
+3. **TransferMatrix `transferMatrix_positive`** — with OS decomposition now proved at kernel level, the remaining gap is L²(G^N, Haar) Hilbert space structure (Mathlib gap)
+4. **`logSobolev_implies_spectral_gap`** — the hypercontractivity route, ~300 lines
+5. Top targets from briefing: `stepAp

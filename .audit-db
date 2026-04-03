@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-02T17:49:52.037206",
+  "generated": "2026-04-02T22:44:40.937712",
   "stats": {
     "total_findings": 25,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 4,
     "weak": 0,
     "low": 0,
-    "files_audited": 138,
+    "files_audited": 139,
     "files_with_findings": 14,
-    "files_clean": 124,
+    "files_clean": 125,
     "integrity_avg": 92
   },
   "findings": [
@@ -28,7 +28,7 @@
       "type": "true-placeholder",
       "fix": "add_characteristic_function_identity",
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 137,
+      "line": 139,
       "declaration": "GaussianMeasure"
     },
     {
@@ -144,14 +144,14 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 825,
+      "line": 957,
       "declaration": "lattice_to_wightman"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 582,
+      "line": 558,
       "declaration": "ym_wightman_from_os"
     },
     {
@@ -960,6 +960,14 @@
       "id": "gut_symmetry_breaking",
       "label": "GUT Symmetry Breaking",
       "phase": 8,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "id": "cpt_theorem",
+      "label": "CPT Theorem",
+      "phase": 3,
       "integrity": 100,
       "findings": 0
     },

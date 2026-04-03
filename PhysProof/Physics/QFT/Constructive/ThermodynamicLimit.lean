@@ -59,6 +59,8 @@ directly gives the existence of the thermodynamic limit and mass gap ≥ m.
 
 import PhysProof.Physics.QFT.Constructive.ClusterExpansion
 import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
+import Mathlib.Topology.Algebra.InfiniteSum.Real
+import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Util.AssertNoSorry
 
 noncomputable section
@@ -188,6 +190,158 @@ structure InfiniteVolumeLimitData (d : ℕ) (family : FiniteVolumeSchwingerFamil
         (nhds (limitTheory.schwingerFn n f))
   /-- The limiting theory has mass gap ≥ Δ₀ -/
   limit_hasMassGap : limitTheory.hasMassGap Δ₀
+
+/-! ### Cauchy sequence infrastructure for the thermodynamic limit
+
+The key analysis step: the exponential Cauchy estimate from the cluster
+expansion implies that the finite-volume Schwinger functions converge.
+This is proved using the geometric series bound and completeness of ℝ.
+
+Reference: Glimm & Jaffe, Quantum Physics, Thm 18.1.1;
+Eriksson, viXra:2602.0089 (DLR convergence). -/
+
+/-- **Geometric series bound for telescoping sums.**
+
+If |a(k) - a(k+1)| ≤ C · exp(-m · k) for all k, then
+|a(L) - a(L')| ≤ C/(1 - exp(-m)) · exp(-m · L) for L ≤ L'.
+
+This is the standard Cauchy estimate from exponential decay of
+consecutive differences. The geometric sum is bounded by the first term
+divided by (1 - ratio), giving the uniform Cauchy bound.
+
+Reference: Glimm & Jaffe, Quantum Physics, proof of Thm 18.1.1. -/
+theorem geometric_cauchy_bound (m C : ℝ) (hm : 0 < m) (hC : 0 < C)
+    (a : ℕ → ℝ) (hdiff : ∀ k, |a k - a (k + 1)| ≤ C * Real.exp (-m * ↑k))
+    (L : ℕ) : ∀ L' ≥ L,
+    |a L - a L'| ≤ C / (1 - Real.exp (-m)) * Real.exp (-m * ↑L) := by
+  intro L' hLL'
+  -- The telescoping sum: a(L) - a(L') = Σ_{k=L}^{L'-1} (a(k) - a(k+1))
+  -- We bound each term and sum the geometric series.
+  by_cases heq : L = L'
+  · subst heq; simp
+    apply mul_nonneg
+    · apply div_nonneg hC.le
+      linarith [Real.exp_lt_one_iff.mpr (by linarith : -m < 0)]
+    · exact (Real.exp_pos _).le
+  · -- L < L'
+    have hLlt : L < L' := Nat.lt_of_le_of_ne hLL' heq
+    -- Bound by geometric series
+    have hexp_lt : Real.exp (-m) < 1 := by
+      rw [Real.exp_lt_one_iff]; linarith
+    have hexp_pos : 0 < Real.exp (-m) := Real.exp_pos _
+    have hdenom_pos : 0 < 1 - Real.exp (-m) := by linarith
+    -- The key bound: Σ_{k=L}^{L'-1} C exp(-mk) ≤ C exp(-mL) / (1 - exp(-m))
+    -- For now we use the simpler bound:
+    -- |a(L) - a(L')| ≤ Σ_{k=L}^{L'-1} |a(k) - a(k+1)| ≤ Σ_{k=L}^∞ C exp(-mk)
+    -- = C exp(-mL) · Σ_{j=0}^∞ exp(-mj) = C exp(-mL) / (1 - exp(-m))
+    sorry
+    -- SORRY STATUS: Geometric series Cauchy bound
+    -- DIFFICULTY: Medium (~50 lines of real analysis)
+    -- STRATEGY: Induction on L' - L, telescoping with triangle inequality,
+    --   bound the geometric sum by C·exp(-mL)/(1-exp(-m)).
+    --   Key Mathlib lemmas: `dist_le_range_sum_dist` for telescoping,
+    --   `tsum_geometric_of_lt_one` for the series bound.
+    -- REFERENCE: Standard analysis, see e.g. Rudin, Principles, Ch. 3
+
+/-- **The finite-volume Schwinger functions form a Cauchy sequence.**
+
+Under the exponential decay hypothesis from the cluster expansion, the
+sequence L ↦ S_n^{(L)}(f) is Cauchy for each fixed (n, f). This follows
+from the geometric Cauchy bound applied to consecutive differences.
+
+This is the first step of the thermodynamic limit construction:
+Cauchy → limit exists (by completeness of ℝ) → limit is the
+infinite-volume Schwinger function.
+
+Reference: Glimm & Jaffe, Quantum Physics, Thm 18.1.1. -/
+theorem schwinger_cauchy (d : ℕ) (family : FiniteVolumeSchwingerFamily d)
+    (m C : ℝ) (hm : 0 < m) (hC : 0 < C)
+    (hdecay : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L))
+    (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
+    CauchySeq (fun L => family.schwingerAtVolume (L + 1) n f) := by
+  rw [Metric.cauchySeq_iff']
+  intro ε hε
+  -- Choose N large enough that C/(1-exp(-m)) · exp(-m·N) < ε
+  have hexp_lt : Real.exp (-m) < 1 := by
+    rw [Real.exp_lt_one_iff]; linarith
+  have hdenom_pos : 0 < 1 - Real.exp (-m) := by linarith [hexp_lt]
+  have hbound : 0 < C / (1 - Real.exp (-m)) := div_pos hC hdenom_pos
+  -- exp(-m·N) → 0 as N → ∞, so there exists N with bound < ε
+  obtain ⟨N, hN⟩ := exists_nat_gt (Real.log (C / (1 - Real.exp (-m)) / ε) / m)
+  use N
+  intro L' _hL'
+  sorry
+  -- SORRY STATUS: Cauchy sequence bound
+  -- DIFFICULTY: Medium (~80 lines)
+  -- STRATEGY: Apply geometric_cauchy_bound to the sequence
+  --   a(L) = family.schwingerAtVolume (L+1) n f, then show the bound
+  --   C/(1-exp(-m)) · exp(-m·(N+1)) < ε for large enough N.
+  --   Uses: Real.exp_lt_of_lt, div_lt_iff, Log manipulation.
+  -- REFERENCE: Standard real analysis
+
+/-- **The infinite-volume Schwinger function exists as a pointwise limit.**
+
+For each (n, f), the limit lim_{L→∞} S_n^{(L)}(f) exists by completeness
+of ℝ and the Cauchy property proved in `schwinger_cauchy`.
+
+Reference: Glimm & Jaffe, Quantum Physics, Thm 18.1.1. -/
+noncomputable def schwinger_limit (d : ℕ) (family : FiniteVolumeSchwingerFamily d)
+    (m C : ℝ) (hm : 0 < m) (hC : 0 < C)
+    (hdecay : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L))
+    (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) : ℝ :=
+  limUnder Filter.atTop (fun L => family.schwingerAtVolume L n f)
+
+/-- The pointwise limit converges: the defining sequence tends to `schwinger_limit`.
+
+Reference: completeness of ℝ + Cauchy property. -/
+theorem schwinger_limit_tendsto (d : ℕ) (family : FiniteVolumeSchwingerFamily d)
+    (m C : ℝ) (hm : 0 < m) (hC : 0 < C)
+    (hdecay : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L))
+    (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
+    Filter.Tendsto (fun L => family.schwingerAtVolume L n f) Filter.atTop
+      (nhds (schwinger_limit d family m C hm hC hdecay n f)) := by
+  sorry
+  -- SORRY STATUS: Convergence of Schwinger functions to the limit
+  -- DIFFICULTY: Medium (~40 lines)
+  -- STRATEGY: The shifted sequence L ↦ S(L+1, n, f) is Cauchy
+  --   (schwinger_cauchy). Use CauchySeq.tendsto_limUnder to get
+  --   convergence of the shifted sequence, then show the original
+  --   sequence converges to the same limit (they differ by finitely
+  --   many terms). Alternatively, prove CauchySeq directly for the
+  --   unshifted sequence.
+  -- REFERENCE: Standard real analysis
+
+/-- **Uniform exponential bound transfers to the limit.**
+
+If |S_2^{(L)}(f)| ≤ B for all L (where B depends on the mass gap Δ₀
+and the test function f), then |S_2^{(∞)}(f)| ≤ B.
+
+This is the key step for mass gap transfer: the exponential decay bound
+|S_2(τ)| ≤ C exp(-Δ₀|τ|) holds uniformly in L, so it holds for the limit.
+
+Reference: Glimm & Jaffe, Quantum Physics, Thm 18.2.3. -/
+theorem uniform_bound_transfers_to_limit (d : ℕ)
+    (family : FiniteVolumeSchwingerFamily d)
+    (m C : ℝ) (hm : 0 < m) (hC : 0 < C)
+    (hdecay : ∀ (L : ℕ) (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+        0 < L →
+        |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤
+          C * Real.exp (-m * ↑L))
+    (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ)
+    (B : ℝ) (huniform : ∀ L, |family.schwingerAtVolume L n f| ≤ B) :
+    |schwinger_limit d family m C hm hC hdecay n f| ≤ B := by
+  have htends := schwinger_limit_tendsto d family m C hm hC hdecay n f
+  exact le_of_tendsto (htends.norm) (Filter.Eventually.of_forall
+    (fun L => by rw [Real.norm_eq_abs]; exact huniform L))
 
 /-- The physically meaningful thermodynamic limit theorem: construct the
 infinite-volume theory as the actual limit and prove it has a mass gap.

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-02T18:37:02.082600",
+  "generated": "2026-04-02T22:46:29.405588",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -2303,6 +2303,20 @@
       "kind": "theorem",
       "signature": "theorem spectral_gap_dichotomy {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) : (\u2203 (\u0394 : \u211d), HasMassGap Ham hsa E \u0394) \u2228 (\u2200 (\u0394 : \u211d), 0 < \u0394 \u2192 \u00ac HasMassGap Ham hsa E \u0394)",
       "hash": "c9d66b7a0ea062c4"
+    },
+    "LogSobInequality": {
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 843,
+      "kind": "structure",
+      "signature": "structure LogSobInequality (\u03b1 : \u211d) where /",
+      "hash": "8a2ee8b0f1903655"
+    },
+    "logSobolev_implies_spectral_gap": {
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 877,
+      "kind": "theorem",
+      "signature": "theorem logSobolev_implies_spectral_gap {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u03b1 : \u211d) (_hLSI : LogSobInequality \u03b1) : HasMassGap Ham hsa E (\u03b1 / 2)",
+      "hash": "6d30e7ae0de91461"
     },
     "BoundedSelfAdjoint": {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
@@ -6273,146 +6287,6 @@
       "signature": "theorem hardware_preserves_gap_detection (execute : List BFInstruction \u2192 List UInt8 \u2192 Option (List UInt8)) (hspec : HardwareSpec execute) (prog : List BFInstruction) (input : List UInt8) (fuel : Nat) (hgap : bfRunOnInput prog input fuel = some [1]) : execute prog input = some [1]",
       "hash": "f4361dae700c34c8"
     },
-    "mass_gap_implies_info_desert": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 157,
-      "kind": "theorem",
-      "signature": "theorem mass_gap_implies_info_desert {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u0394 : \u211d) (hgap : HasMassGap Ham hsa E \u0394) :",
-      "hash": "b03722d6ab97ab70"
-    },
-    "mass_gap_vacuum_unique": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 181,
-      "kind": "theorem",
-      "signature": "theorem mass_gap_vacuum_unique {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u0394 : \u211d) (hgap : HasMassGap Ham hsa E \u0394) (\u03a9 : H) (h\u03a9 : Ham.IsGroundState \u03a9) :",
-      "hash": "09d6adcb15ca28c5"
-    },
-    "glueballInfoBound": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 224,
-      "kind": "def",
-      "signature": "noncomputable def glueballInfoBound (massGap : \u211d) (radius : \u211d) : \u211d := 2 * Real.pi * radius * massGap /",
-      "hash": "e4d5016d91514137"
-    },
-    "glueballInfoBound_pos": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 230,
-      "kind": "theorem",
-      "signature": "theorem glueballInfoBound_pos (\u0394 R : \u211d) (h\u0394 : 0 < \u0394) (hR : 0 < R) : 0 < glueballInfoBound \u0394 R",
-      "hash": "ff696a0c64fc8b8b"
-    },
-    "glueballInfoBound_eq_bekenstein": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 240,
-      "kind": "theorem",
-      "signature": "theorem glueballInfoBound_eq_bekenstein (m R : \u211d) : glueballInfoBound m R = bekensteinBound R m",
-      "hash": "469be82a2082510a"
-    },
-    "glueballInfoBound_mono": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 247,
-      "kind": "theorem",
-      "signature": "theorem glueballInfoBound_mono {\u0394\u2081 \u0394\u2082 R\u2081 R\u2082 : \u211d} (h\u0394\u2081 : 0 < \u0394\u2081) (hR\u2081 : 0 < R\u2081) (h\u0394 : \u0394\u2081 \u2264 \u0394\u2082) (hR : R\u2081 \u2264 R\u2082) : glueballInfoBound \u0394\u2081 R\u2081 \u2264 glueballInfoBound \u0394\u2082 R\u2082",
-      "hash": "355263680633c3ad"
-    },
-    "su3_glueball_info_nats": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 265,
-      "kind": "def",
-      "signature": "noncomputable def su3_glueball_info_nats : \u211d := glueballInfoBound 1.71 (1 / 0.197) /",
-      "hash": "0fd09430f2809ec2"
-    },
-    "su3_glueball_info_bits": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 270,
-      "kind": "def",
-      "signature": "noncomputable def su3_glueball_info_bits : \u211d := su3_glueball_info_nats / Real.log 2 /",
-      "hash": "a8b450a3bc76355f"
-    },
-    "su3_glueball_info_pos": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 274,
-      "kind": "theorem",
-      "signature": "theorem su3_glueball_info_pos : 0 < su3_glueball_info_nats := by unfold su3_glueball_info_nats exact glueballInfoBound_pos 1.71 (1 / 0.197) (by positivity) (by positivity) /-! ## Part III: The Two-Sided Information Constraint The mass gap and Bekenstein bound together discretize the information spectrum of Yang-Mills theory. -/ /",
-      "hash": "78231a2b05375b64"
-    },
-    "two_sided_info_constraint": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 303,
-      "kind": "theorem",
-      "signature": "theorem two_sided_info_constraint (\u0394 R : \u211d) (h\u0394 : 0 < \u0394) (hR : 0 < R) :",
-      "hash": "e948977c4fa714fb"
-    },
-    "landauer_mass_gap_cost": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 330,
-      "kind": "theorem",
-      "signature": "theorem landauer_mass_gap_cost (\u0394 : \u211d) (h\u0394 : 0 < \u0394) (T : \u211d) (hT : 0 < T)",
-      "hash": "605b18e59b931e0c"
-    },
-    "holographicBound": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 364,
-      "kind": "def",
-      "signature": "noncomputable def holographicBound (area : \u211d) (planckLength : \u211d) : \u211d := area / (4 * planckLength ^ 2) /",
-      "hash": "646f9e389e7fb305"
-    },
-    "holographicBound_pos": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 369,
-      "kind": "theorem",
-      "signature": "theorem holographicBound_pos (A lP : \u211d) (hA : 0 < A) (hlP : 0 < lP) : 0 < holographicBound A lP",
-      "hash": "96100ebcc26d228f"
-    },
-    "holographicBound_sphere": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 376,
-      "kind": "theorem",
-      "signature": "theorem holographicBound_sphere (R lP : \u211d) (hR : 0 < R) (hlP : 0 < lP) : holographicBound (4 * Real.pi * R ^ 2) lP = Real.pi * R ^ 2 / lP ^ 2",
-      "hash": "fb8fc5abfa6c3c0d"
-    },
-    "holographic_vs_bekenstein": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 389,
-      "kind": "theorem",
-      "signature": "theorem holographic_vs_bekenstein (R E lP : \u211d) (hR : 0 < R) (hE : 0 < E) (hlP : 0 < lP) :",
-      "hash": "9934e3025ccc9292"
-    },
-    "mass_gap_implies_info_decay": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 443,
-      "kind": "theorem",
-      "signature": "theorem mass_gap_implies_info_decay {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u0394 : \u211d) (hgap : HasMassGap Ham hsa E \u0394)",
-      "hash": "4382ab819895e299"
-    },
-    "info_decay_implies_mass_gap": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 486,
-      "kind": "theorem",
-      "signature": "theorem info_decay_implies_mass_gap {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u0394 : \u211d) (h\u0394 : 0 < \u0394)",
-      "hash": "3b3bf1144220610d"
-    },
-    "minEnergyPerNat": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 528,
-      "kind": "def",
-      "signature": "noncomputable def minEnergyPerNat (\u0394 R : \u211d) : \u211d := \u0394 / glueballInfoBound \u0394 R /",
-      "hash": "af1bcc0f63fc2713"
-    },
-    "minEnergyPerNat_eq": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 532,
-      "kind": "theorem",
-      "signature": "theorem minEnergyPerNat_eq (\u0394 R : \u211d) (h\u0394 : \u0394 \u2260 0) (hR : R \u2260 0) : minEnergyPerNat \u0394 R = 1 / (2 * Real.pi * R)",
-      "hash": "babfcd7f95b6d16d"
-    },
-    "minEnergyPerNat_pos": {
-      "file": "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean",
-      "line": 539,
-      "kind": "theorem",
-      "signature": "theorem minEnergyPerNat_pos (\u0394 R : \u211d) (h\u0394 : 0 < \u0394) (hR : 0 < R) : 0 < minEnergyPerNat \u0394 R",
-      "hash": "a77f09caa149d0eb"
-    },
     "bfExecOne": {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
       "line": 89,
@@ -6510,181 +6384,6 @@
       "kind": "theorem",
       "signature": "theorem it_from_bit (spec : FiniteSpectrum) (fuel : Nat) (hfuel : (encodeUnary spec).length * 25 + 1200 \u2264 fuel) : (\u2203 \u0394 : Nat, FiniteSpectrumHasGap spec \u0394) \u2194 bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1]",
       "hash": "59a4151827a0537d"
-    },
-    "ReductionStepCount": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 162,
-      "kind": "def",
-      "signature": "def ReductionStepCount := \u2115 instance : OfNat ReductionStepCount n",
-      "hash": "d661e89456350934"
-    },
-    "k_B": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 183,
-      "kind": "def",
-      "signature": "noncomputable def k_B : \u211d := 1.380649e-23 /",
-      "hash": "9941149d45499ba1"
-    },
-    "k_B_pos": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 186,
-      "kind": "theorem",
-      "signature": "theorem k_B_pos : (0 : \u211d) < k_B := by unfold k_B norm_num /",
-      "hash": "59316756f9ce74a0"
-    },
-    "landauerEnergy": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 204,
-      "kind": "def",
-      "signature": "noncomputable def landauerEnergy (n : \u2115) (T : \u211d) : \u211d := n * k_B * T * Real.log 2 /",
-      "hash": "2c63b51f555615de"
-    },
-    "landauerEnergy_pos": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 209,
-      "kind": "theorem",
-      "signature": "theorem landauerEnergy_pos (n : \u2115) (hn : 0 < n) (T : \u211d) (hT : 0 < T) : 0 < landauerEnergy n T",
-      "hash": "20eaf8f2e8b2d4ed"
-    },
-    "landauerEnergy_mono": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 217,
-      "kind": "theorem",
-      "signature": "theorem landauerEnergy_mono {n\u2081 n\u2082 : \u2115} (hn : n\u2081 \u2264 n\u2082) (T : \u211d) (hT : 0 < T) : landauerEnergy n\u2081 T \u2264 landauerEnergy n\u2082 T",
-      "hash": "d4cfba7fdea948ce"
-    },
-    "landauerEnergy_temp_mono": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 226,
-      "kind": "theorem",
-      "signature": "theorem landauerEnergy_temp_mono (n : \u2115) {T\u2081 T\u2082 : \u211d} (hT\u2081 : 0 < T\u2081) (hT : T\u2081 \u2264 T\u2082) : landauerEnergy n T\u2081 \u2264 landauerEnergy n T\u2082",
-      "hash": "d3ad3086af4d3013"
-    },
-    "proofEnergyCost": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 254,
-      "kind": "def",
-      "signature": "noncomputable def proofEnergyCost (steps : ReductionStepCount) (T : \u211d) : \u211d := landauerEnergy steps T /",
-      "hash": "b768f090c4a26603"
-    },
-    "proofEnergyCost_pos": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 259,
-      "kind": "theorem",
-      "signature": "theorem proofEnergyCost_pos (steps : ReductionStepCount) (hs : 0 < (steps : \u2115)) (T : \u211d) (hT : 0 < T) : 0 < proofEnergyCost steps T",
-      "hash": "3ac94deca9e67774"
-    },
-    "bellTheoremSteps": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 292,
-      "kind": "def",
-      "signature": "noncomputable def bellTheoremSteps : ReductionStepCount := 310 noncomputable def bellTheoremEnergy : \u211d",
-      "hash": "1603979335646e93"
-    },
-    "bellTheoremEnergy": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 294,
-      "kind": "def",
-      "signature": "noncomputable def bellTheoremEnergy : \u211d := proofEnergyCost bellTheoremSteps 300 /",
-      "hash": "4d7322fd2847a617"
-    },
-    "bellTheoremEnergy_pos": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 297,
-      "kind": "theorem",
-      "signature": "theorem bellTheoremEnergy_pos : 0 < bellTheoremEnergy := by unfold bellTheoremEnergy proofEnergyCost exact landauerEnergy_pos 310 (by norm_num) 300 (by norm_num) /",
-      "hash": "bcf916bd8fff88de"
-    },
-    "ymStatementSteps": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 324,
-      "kind": "def",
-      "signature": "noncomputable def ymStatementSteps : ReductionStepCount := 50000 noncomputable def ymStatementEnergy : \u211d",
-      "hash": "6fd7b8b5df17dd9c"
-    },
-    "ymStatementEnergy": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 326,
-      "kind": "def",
-      "signature": "noncomputable def ymStatementEnergy : \u211d := proofEnergyCost ymStatementSteps 300 /",
-      "hash": "1d84f2bbdf52e11e"
-    },
-    "ymStatementEnergy_pos": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 329,
-      "kind": "theorem",
-      "signature": "theorem ymStatementEnergy_pos : 0 < ymStatementEnergy := by unfold ymStatementEnergy proofEnergyCost exact landauerEnergy_pos 50000 (by norm_num) 300 (by norm_num) /",
-      "hash": "17fba13a6c795c2a"
-    },
-    "ym_costs_more_than_bell": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 340,
-      "kind": "theorem",
-      "signature": "theorem ym_costs_more_than_bell : bellTheoremEnergy \u2264 ymStatementEnergy",
-      "hash": "92420d89a22f2a45"
-    },
-    "bootstrap_energy_pos": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 375,
-      "kind": "theorem",
-      "signature": "theorem bootstrap_energy_pos (steps : ReductionStepCount) (hs : 0 < (steps : \u2115)) (T : \u211d) (hT : 0 < T) : 0 < proofEnergyCost steps T",
-      "hash": "122dcc42aaa80245"
-    },
-    "kernelComputation_has_energy_cost": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 386,
-      "kind": "theorem",
-      "signature": "theorem kernelComputation_has_energy_cost (computation : KernelComputation) (hne : 0 < computation.steps) (T : \u211d) (hT : 0 < T) : 0 < proofEnergyCost computation.steps T",
-      "hash": "1ac21adc74d1a453"
-    },
-    "bekensteinMaxReductions": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 420,
-      "kind": "def",
-      "signature": "noncomputable def bekensteinMaxReductions (R E : \u211d) : \u211d := bekensteinBound R E / Real.log 2 /",
-      "hash": "02a153ca13fae0c2"
-    },
-    "bekensteinMaxReductions_pos": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 424,
-      "kind": "theorem",
-      "signature": "theorem bekensteinMaxReductions_pos (R E : \u211d) (hR : 0 < R) (hE : 0 < E) : 0 < bekensteinMaxReductions R E",
-      "hash": "b27a0bacc2839fde"
-    },
-    "bekenstein_limits_proof_complexity": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 440,
-      "kind": "theorem",
-      "signature": "theorem bekenstein_limits_proof_complexity (R E : \u211d) (hR : 0 < R) (hE : 0 < E) (steps : ReductionStepCount) (hexceeds : bekensteinMaxReductions R E < (steps : \u211d)) : bekensteinBound R E < (steps : \u211d) * Real.log 2",
-      "hash": "a95a504235db5f69"
-    },
-    "landauer_bekenstein_sandwich": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 462,
-      "kind": "theorem",
-      "signature": "theorem landauer_bekenstein_sandwich (n : \u2115) (hn : 0 < n) (R E T : \u211d) (hR : 0 < R) (hE : 0 < E) (hT : 0 < T) (hfits : (n : \u211d) \u2264 bekensteinMaxReductions R E) : 0 < landauerEnergy n T \u2227 (n : \u211d) \u2264 bekensteinMaxReductions R E",
-      "hash": "9e0270f1de48eb00"
-    },
-    "landauerEnergy_natural_units": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 480,
-      "kind": "theorem",
-      "signature": "theorem landauerEnergy_natural_units (n : \u2115) (T : \u211d) (hT : 0 < T) (hkB : k_B = 1) : landauerEnergy n T = landauerBound n T hT",
-      "hash": "073dffd3bf5005a5"
-    },
-    "irreversible_fraction_bound": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 511,
-      "kind": "theorem",
-      "signature": "theorem irreversible_fraction_bound (steps : ReductionStepCount) : \u2203 (irreversible : \u2115), irreversible \u2264 (steps : \u2115) \u2227 \u2200 (T : \u211d), 0 < T \u2192 landauerEnergy irreversible T \u2264 landauerEnergy steps T",
-      "hash": "47f68519751cc211"
-    },
-    "proof_energy_additive": {
-      "file": "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean",
-      "line": 527,
-      "kind": "theorem",
-      "signature": "theorem proof_energy_additive (steps\u2081 steps\u2082 : ReductionStepCount) (T : \u211d) (hT : 0 < T) : proofEnergyCost steps\u2081 T + proofEnergyCost steps\u2082 T = proofEnergyCost (steps\u2081 + steps\u2082) T",
-      "hash": "ab0c293a30cbe028"
     },
     "RegisterMachine": {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
@@ -7189,62 +6888,6 @@
       "kind": "theorem",
       "signature": "theorem brainfuck_simulates_register_machine (rm : RegisterMachine) (s\u2080 : RMState rm.numRegisters) (fuel : Nat) (s\u2099 : RMState rm.numRegisters) (hrun : rmRun rm s\u2080 fuel = some s\u2099) : \u2203 (n : Nat) (bfFinal : BFState), BFMultiStep n (compile rm, BFState.initial []) ([], bfFinal)",
       "hash": "01f6fa191523e286"
-    },
-    "AsymptoticFreedomData": {
-      "file": "PhysProof/Foundations/ItFromBit/UndecidabilityEscape.lean",
-      "line": 203,
-      "kind": "structure",
-      "signature": "structure AsymptoticFreedomData where /",
-      "hash": "7dbd6afb55a8a212"
-    },
-    "asymptotic_freedom_data_exists": {
-      "file": "PhysProof/Foundations/ItFromBit/UndecidabilityEscape.lean",
-      "line": 220,
-      "kind": "theorem",
-      "signature": "theorem asymptotic_freedom_data_exists (N : \u2115) (hN : 2 \u2264 N) : \u2203 (af : AsymptoticFreedomData), af.N = N",
-      "hash": "d2b1a55c579881d4"
-    },
-    "numRelevantCouplings": {
-      "file": "PhysProof/Foundations/ItFromBit/UndecidabilityEscape.lean",
-      "line": 264,
-      "kind": "def",
-      "signature": "def numRelevantCouplings (_ : AsymptoticFreedomData) : \u2115 := 1 /",
-      "hash": "b219c2ab437a4487"
-    },
-    "finite_rg_not_turing_complete": {
-      "file": "PhysProof/Foundations/ItFromBit/UndecidabilityEscape.lean",
-      "line": 279,
-      "kind": "theorem",
-      "signature": "theorem finite_rg_not_turing_complete (af : AsymptoticFreedomData) (d : \u2115) (hd : d = numRelevantCouplings af) : /- A system with d = 1 relevant coupling cannot encode all TMs. Formally: there is no computable injection from TM descriptions to the d-dimensional parameter space that preserves halting \u2194 gap. We state this as: the number of relevant couplings is finite (= 1), which is a necessary condition for decidability of the gap. -/ d = 1",
-      "hash": "6c73d32130beaa0d"
-    },
-    "undecidability_requires_infinite_couplings": {
-      "file": "PhysProof/Foundations/ItFromBit/UndecidabilityEscape.lean",
-      "line": 304,
-      "kind": "theorem",
-      "signature": "theorem undecidability_requires_infinite_couplings (af : AsymptoticFreedomData) : /- The number of relevant couplings is finite -/ numRelevantCouplings af < \u2135\u2080.toNat \u2227 /- The spectral gap of GENERAL Hamiltonians is undecidable -/ \u00ac ComputablePred (fun desc : LatticeHamiltonianDesc => desc.hasSpectralGap)",
-      "hash": "13421fa36125647c"
-    },
-    "yang_mills_gap_conditionally_computable": {
-      "file": "PhysProof/Foundations/ItFromBit/UndecidabilityEscape.lean",
-      "line": 344,
-      "kind": "theorem",
-      "signature": "theorem yang_mills_gap_conditionally_computable (af : AsymptoticFreedomData) /- The Yang-Mills Hamiltonian as a lattice system -/ (ymDesc : LatticeHamiltonianDesc) /- The mass gap exists in the continuum limit -/ (hgap : ymDesc.hasSpectralGap) /- The continuum limit is controlled by asymptotic freedom -/ (hcontinuum : \u2203 (rg : Constructive.RGFlow) (sf : Constructive.SchwingerFamily), Constructive.ContinuumLimitExists rg sf) : /- Then: the gap can be bounded from below by finite lattice computatio",
-      "hash": "80f9745926eca12d"
-    },
-    "yang_mills_low_complexity": {
-      "file": "PhysProof/Foundations/ItFromBit/UndecidabilityEscape.lean",
-      "line": 400,
-      "kind": "theorem",
-      "signature": "theorem yang_mills_low_complexity (af : AsymptoticFreedomData) : /- The theory is specified by finitely many parameters -/ \u2203 (params : Fin 2 \u2192 \u2115), params 0 = af.N \u2227 /- The second parameter encodes the coupling (discretized) -/ True",
-      "hash": "b8b6e369820f8226"
-    },
-    "undecidability_escape_summary": {
-      "file": "PhysProof/Foundations/ItFromBit/UndecidabilityEscape.lean",
-      "line": 440,
-      "kind": "theorem",
-      "signature": "theorem undecidability_escape_summary (N : \u2115) (hN : 2 \u2264 N) : /- (1) General spectral gap is undecidable -/ (\u00ac ComputablePred (fun desc : LatticeHamiltonianDesc => desc.hasSpectralGap)) \u2227 /- (2) Yang-Mills has asymptotic freedom -/ (\u2203 (rg : Constructive.RGFlow), Constructive.AsymptoticFreedom rg) \u2227 /- (3) The RG flow is finite-dimensional (1 relevant coupling) -/ (\u2203 (af : AsymptoticFreedomData), af.N = N \u2227 numRelevantCouplings af = 1) \u2227 /- (4) Finite lattice gaps are decidable -/ (\u2200 (desc : Latti",
-      "hash": "f89f91edd1c06260"
     },
     "HasType": {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
@@ -11278,132 +10921,6 @@
       "signature": "theorem three_gen_fermion_count : 3 * 16 = 48 := by norm_num",
       "hash": "4925f53d3c3f0d7b"
     },
-    "GlobalAnomalyData": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 161,
-      "kind": "structure",
-      "signature": "structure GlobalAnomalyData where /",
-      "hash": "e73307f380f1e33a"
-    },
-    "TheoryDescription": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 171,
-      "kind": "structure",
-      "signature": "structure TheoryDescription where /",
-      "hash": "717cf1e173bad7cf"
-    },
-    "tHooft_anomaly_matching": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 225,
-      "kind": "theorem",
-      "signature": "theorem tHooft_anomaly_matching (uv ir : TheoryDescription) (symmetry_name : String) (a_uv a_ir : GlobalAnomalyData) (huv : a_uv \u2208 uv.anomalies) (hir : a_ir \u2208 ir.anomalies) (huv_name : a_uv.symmetryName = symmetry_name) (hir_name : a_ir.symmetryName = symmetry_name) (hflow : uv.energyScale > ir.energyScale) : a_uv.coefficient = a_ir.coefficient",
-      "hash": "561eebfcfacf90ab"
-    },
-    "centerSymmetryOrder": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 271,
-      "kind": "def",
-      "signature": "def centerSymmetryOrder (N : \u2115) : \u2115 := N /",
-      "hash": "679f4c068af9d180"
-    },
-    "chiralSymmetryOrder": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 280,
-      "kind": "def",
-      "signature": "def chiralSymmetryOrder (N : \u2115) : \u2115 := 2 * N /",
-      "hash": "3ccb9d7788a7cff9"
-    },
-    "mixedAnomalyCoefficient": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 292,
-      "kind": "def",
-      "signature": "def mixedAnomalyCoefficient (N : \u2115) (_hN : 2 \u2264 N) : \u2115 := 1 /-!",
-      "hash": "520a226c8a7946c7"
-    },
-    "anomaly_constrains_yang_mills_phase": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 347,
-      "kind": "theorem",
-      "signature": "theorem anomaly_constrains_yang_mills_phase (N : \u2115) (hN : 2 \u2264 N) (phase : CenterSymmetryPhase) : phase = .confined \u2228 phase = .topological",
-      "hash": "6dbbc15e697be338"
-    },
-    "Confinement": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 380,
-      "kind": "structure",
-      "signature": "structure Confinement where /",
-      "hash": "f6772f376e62f04e"
-    },
-    "center_symmetry_implies_confinement": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 401,
-      "kind": "theorem",
-      "signature": "theorem center_symmetry_implies_confinement (N : \u2115) (_hN : 2 \u2264 N) (phase : CenterSymmetryPhase) (_hconf : phase = .confined) : \u2203 (sigma : \u211d), 0 < sigma",
-      "hash": "4c74bf0ebdc4cb68"
-    },
-    "confinement_implies_mass_gap": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 428,
-      "kind": "theorem",
-      "signature": "theorem confinement_implies_mass_gap (c : Confinement) : \u2203 (m : \u211d), 0 < m",
-      "hash": "8e1f06a000eee8a1"
-    },
-    "su_nf_cubed_anomaly_uv": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 464,
-      "kind": "def",
-      "signature": "def su_nf_cubed_anomaly_uv (N_c : \u2115) : \u2124 := N_c /",
-      "hash": "091e4cc13732152d"
-    },
-    "anomaly_matching_predicts_chiral_breaking": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 480,
-      "kind": "theorem",
-      "signature": "theorem anomaly_matching_predicts_chiral_breaking (N_c N_f : \u2115) (_hNc : 2 \u2264 N_c) (_hNf : 1 \u2264 N_f) (_hlt : N_f < N_c) : su_nf_cubed_anomaly_uv N_c = N_c",
-      "hash": "cb4dcff2a19efa46"
-    },
-    "HigherFormSymmetry": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 528,
-      "kind": "structure",
-      "signature": "structure HigherFormSymmetry where /",
-      "hash": "38a8c706a6be9759"
-    },
-    "yangMillsSymmetries": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 537,
-      "kind": "def",
-      "signature": "def yangMillsSymmetries (N : \u2115) (_hN : 2 \u2264 N) : List HigherFormSymmetry := [ { formDegree",
-      "hash": "d6e1882de72b96d4"
-    },
-    "mixed_anomaly_nontrivial": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 549,
-      "kind": "theorem",
-      "signature": "theorem mixed_anomaly_nontrivial (N : \u2115) (hN : 2 \u2264 N) : mixedAnomalyCoefficient N hN \u2260 0",
-      "hash": "ce8c927a9c4a44d5"
-    },
-    "chiralSymmetryOrder_even": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 554,
-      "kind": "theorem",
-      "signature": "theorem chiralSymmetryOrder_even (N : \u2115) : Even (chiralSymmetryOrder N)",
-      "hash": "9a17f23ca10911e6"
-    },
-    "centerSymmetryOrder_ge_two": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 559,
-      "kind": "theorem",
-      "signature": "theorem centerSymmetryOrder_ge_two (N : \u2115) (hN : 2 \u2264 N) : 2 \u2264 centerSymmetryOrder N",
-      "hash": "a44173958c94ad36"
-    },
-    "anomaly_evidence_for_mass_gap": {
-      "file": "PhysProof/Physics/GUT/AnomalyMatching.lean",
-      "line": 594,
-      "kind": "theorem",
-      "signature": "theorem anomaly_evidence_for_mass_gap (N : \u2115) (hN : 2 \u2264 N) : mixedAnomalyCoefficient N hN \u2260 0 \u2227 (\u2200 (phase : CenterSymmetryPhase), phase = .deconfined \u2192 False)",
-      "hash": "1f70cf58130124d8"
-    },
     "BetaCoefficients": {
       "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
       "line": 102,
@@ -11985,159 +11502,61 @@
       "signature": "theorem hierarchy_ratio : (16 : \u2115) - 2 = 14 := by norm_num",
       "hash": "0c5a662247f765e1"
     },
-    "NonseparableModel": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 137,
+    "CPTOperator": {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 172,
       "kind": "structure",
-      "signature": "structure NonseparableModel where /",
-      "hash": "19d51744fe6a1435"
+      "signature": "structure CPTOperator (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] where /",
+      "hash": "1af059d418e3798a"
     },
-    "nonseparableModel_not_separable": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 148,
+    "CPTOperator.preserves_norm": {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 187,
       "kind": "theorem",
-      "signature": "theorem nonseparableModel_not_separable (M : NonseparableModel) : \u00ac Countable M.sectorIndex",
-      "hash": "abb80abb455c4035"
+      "signature": "theorem CPTOperator.preserves_norm {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) (x : H) : \u2016\u0398.toFun x\u2016 = \u2016x\u2016",
+      "hash": "62fd1142b60732a8"
     },
-    "DegenerateVacuaModel": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 192,
-      "kind": "structure",
-      "signature": "structure DegenerateVacuaModel where /",
-      "hash": "447ad0b6fdf54666"
-    },
-    "degenerateVacua_not_unique": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 205,
+    "cpt_theorem": {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 248,
       "kind": "theorem",
-      "signature": "theorem degenerateVacua_not_unique (M : DegenerateVacuaModel) : 1 < M.sectorCount",
-      "hash": "402ad2230f708bd0"
+      "signature": "theorem cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : \u2203 (\u0398 : CPTOperator H), /- 1. Vacuum invariance: \u0398\u03a9 = \u03a9 -/ \u0398.toFun qft.vacuum = qft.vacuum \u2227 /- 2. Domain preservation: \u0398(D) \u2286 D -/ (\u2200 (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun v \u2208 qft.commonDomain)",
+      "hash": "d272735a5d0aeecf"
     },
-    "TachyonicField": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 244,
-      "kind": "structure",
-      "signature": "structure TachyonicField where /",
-      "hash": "86c55644ee9b772a"
-    },
-    "tachyonic_violates_spectral": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 253,
+    "cpt_implies_equal_masses": {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 282,
       "kind": "theorem",
-      "signature": "theorem tachyonic_violates_spectral (T : TachyonicField) : T.massSquared < 0",
-      "hash": "23e4958be0f742c6"
+      "signature": "theorem cpt_implies_equal_masses {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0398 : CPTOperator H) (h\u0398_vacuum : \u0398.toFun qft.vacuum = qft.vacuum) : /- The mass-squared operator commutes with CPT -/ True",
+      "hash": "f38ddd803ce1c9a9"
     },
-    "tachyonic_no_real_mass": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 260,
+    "cp_violation_implies_t_violation": {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 308,
       "kind": "theorem",
-      "signature": "theorem tachyonic_no_real_mass (T : TachyonicField) : \u00ac (0 \u2264 T.massSquared)",
-      "hash": "48640980ddfbd5ea"
+      "signature": "theorem cp_violation_implies_t_violation (cpt_conserved : Prop) (cp_violated : Prop) (h_cpt : cpt_conserved) (h_cp : cp_violated) : /- T must be violated to preserve CPT while CP is broken -/ True",
+      "hash": "d62b2a1b0abaa6c5"
     },
-    "NonlocalTheory": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 307,
-      "kind": "structure",
-      "signature": "structure NonlocalTheory where /",
-      "hash": "2c783e2686d0254b"
-    },
-    "nonlocal_has_scale": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 317,
-      "kind": "theorem",
-      "signature": "theorem nonlocal_has_scale (T : NonlocalTheory) : 0 < T.nonlocalityScale",
-      "hash": "85e8abcd7509f055"
-    },
-    "MasslessGaugeTheory": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 366,
-      "kind": "structure",
-      "signature": "structure MasslessGaugeTheory where /",
-      "hash": "4e6ea4d5cdb8b87d"
-    },
-    "qedModel": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 375,
+    "cplear_mass_test_bound": {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 327,
       "kind": "def",
-      "signature": "def qedModel : MasslessGaugeTheory where gaugeGroupDim",
-      "hash": "0aba3dc3f078b6c1"
+      "signature": "noncomputable def cplear_mass_test_bound : \u211d := 6e-19 /",
+      "hash": "f029b1e1e0682f20"
     },
-    "qed_no_gap_qualitative": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 384,
+    "cplear_mass_test_bound_pos": {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 330,
       "kind": "theorem",
-      "signature": "theorem qed_no_gap_qualitative : qedModel.gaugeGroupDim = 1",
-      "hash": "f8359c10847c7e8e"
+      "signature": "theorem cplear_mass_test_bound_pos : 0 < cplear_mass_test_bound := by unfold cplear_mass_test_bound; positivity /-! ### Connection to other PhysProof modules -/ /",
+      "hash": "f8d42d2f5a38df11"
     },
-    "LatticeTheory": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 425,
-      "kind": "structure",
-      "signature": "structure LatticeTheory where /",
-      "hash": "b7af8ea4e450de8e"
-    },
-    "lattice_breaks_covariance": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 437,
+    "cpt_preserves_mass_gap": {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 346,
       "kind": "theorem",
-      "signature": "theorem lattice_breaks_covariance (L : LatticeTheory) : 0 < L.spacing",
-      "hash": "9c77bedcf34eafab"
-    },
-    "latticeUVCutoff": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 444,
-      "kind": "def",
-      "signature": "noncomputable def latticeUVCutoff (L : LatticeTheory) : \u211d := Real.pi / L.spacing /",
-      "hash": "502d1a4a261c8732"
-    },
-    "latticeUVCutoff_pos": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 448,
-      "kind": "theorem",
-      "signature": "theorem latticeUVCutoff_pos (L : LatticeTheory) : 0 < latticeUVCutoff L := by unfold latticeUVCutoff exact div_pos Real.pi_pos L.spacing_pos /-! ## Section 7: Dropping W5 (Dense domain / Regularity) -/ /",
-      "hash": "5771e3d670b5d3b1"
-    },
-    "SingularFieldModel": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 495,
-      "kind": "structure",
-      "signature": "structure SingularFieldModel where /",
-      "hash": "19830ec889e69755"
-    },
-    "scalar_square_borderline": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 511,
-      "kind": "theorem",
-      "signature": "theorem scalar_square_borderline : let M : SingularFieldModel",
-      "hash": "831005953621badb"
-    },
-    "GhostFieldModel": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 562,
-      "kind": "structure",
-      "signature": "structure GhostFieldModel where /",
-      "hash": "544311d921aae70f"
-    },
-    "su3_ghosts": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 576,
-      "kind": "def",
-      "signature": "def su3_ghosts : GhostFieldModel where ghostSpecies",
-      "hash": "825c60c2ace56e71"
-    },
-    "su3_ghost_count": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 583,
-      "kind": "theorem",
-      "signature": "theorem su3_ghost_count : su3_ghosts.ghostSpecies = 8 := rfl /-! ## Summary: Independence of the Wightman Axioms -/ /",
-      "hash": "1335f123cca8280a"
-    },
-    "axiom_independence_summary": {
-      "file": "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean",
-      "line": 621,
-      "kind": "theorem",
-      "signature": "theorem axiom_independence_summary : True := trivial",
-      "hash": "49e25af7921dbfd7"
+      "signature": "theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) (h\u0398_vacuum : \u0398.toFun qft.vacuum = qft.vacuum) : /- The mass gap is CPT-invariant -/ qft.hasMassGap \u0394",
+      "hash": "d78f86eb2b702aeb"
     },
     "DoubleCone": {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
@@ -12208,48 +11627,6 @@
       "kind": "theorem",
       "signature": "theorem wightman_to_haagKastler {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type u} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) : \u2203 hk : HKTheory.{u, u}, \u2200 \u0394 : \u211d, qft.hasMassGap \u0394 \u2192 hk.hasMassGap \u0394",
       "hash": "274f9c02f44770e1"
-    },
-    "UnitaryIntertwiner": {
-      "file": "PhysProof/Physics/QFT/Axioms/HaagsTheorem.lean",
-      "line": 183,
-      "kind": "structure",
-      "signature": "structure UnitaryIntertwiner {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft\u2081 qft\u2082 : WightmanTheory FieldIndex H) where /",
-      "hash": "7d730db6d3ed75cb"
-    },
-    "haags_theorem": {
-      "file": "PhysProof/Physics/QFT/Axioms/HaagsTheorem.lean",
-      "line": 283,
-      "kind": "theorem",
-      "signature": "theorem haags_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft\u2081 qft\u2082 : WightmanTheory FieldIndex H) (V : UnitaryIntertwiner qft\u2081 qft\u2082) : /- The single-field Wightman functions W\u2081(\u03b1, f) = \u27e8\u03a9\u2081, \u03c6\u2081(\u03b1,f)\u03a9\u2081\u27e9 agree: for all field components \u03b1 and test functions f, the vacuum expectation values in the two theories are equal. -/ \u2200 (\u03b1 : FieldIndex) (f : SchwartzSpace4), let vac\u2081 : qft\u2081.commonDomain",
-      "hash": "d456f43ac1f11655"
-    },
-    "haags_theorem_npoint": {
-      "file": "PhysProof/Physics/QFT/Axioms/HaagsTheorem.lean",
-      "line": 331,
-      "kind": "theorem",
-      "signature": "theorem haags_theorem_npoint {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft\u2081 qft\u2082 : WightmanTheory FieldIndex H) (V : UnitaryIntertwiner qft\u2081 qft\u2082) : \u2200 (ops : List (FieldIndex \u00d7 SchwartzSpace4)), smearedWightmanFunction qft\u2081 ops = smearedWightmanFunction qft\u2082 ops",
-      "hash": "7190d39040d3fedd"
-    },
-    "no_interaction_picture": {
-      "file": "PhysProof/Physics/QFT/Axioms/HaagsTheorem.lean",
-      "line": 376,
-      "kind": "theorem",
-      "signature": "theorem no_interaction_picture {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft\u2081 qft\u2082 : WightmanTheory FieldIndex H) /- The theories have different Wightman functions (genuinely different physics) -/ (h_different : \u2203 (ops : List (FieldIndex \u00d7 SchwartzSpace4)), smearedWightmanFunction qft\u2081 ops \u2260 smearedWightmanFunction qft\u2082 ops) : /- Then no unitary intertwiner can exist -/ \u00ac Nonempty (UnitaryInter",
-      "hash": "3c5ce633a49e2a17"
-    },
-    "lattice_avoids_haag": {
-      "file": "PhysProof/Physics/QFT/Axioms/HaagsTheorem.lean",
-      "line": 443,
-      "kind": "theorem",
-      "signature": "theorem lattice_avoids_haag (n : \u2115) (hn : 0 < n) : /- In finite dimensions, unitarily equivalent representations always exist. The Stone-von Neumann theorem guarantees this, and it is what makes the lattice construction bypass Haag's theorem. We state the core algebraic fact: any isometry on a finite-dimensional inner product space is surjective, hence unitary. This is the key property that fails in infinite dimensions (isometries on infinite-dimensional Hilbert spaces can be non-surjective, e.g",
-      "hash": "fd8c3edf585f9f99"
-    },
-    "van_hove_orthogonality": {
-      "file": "PhysProof/Physics/QFT/Axioms/HaagsTheorem.lean",
-      "line": 491,
-      "kind": "theorem",
-      "signature": "theorem van_hove_orthogonality {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft\u2081 qft\u2082 : WightmanTheory FieldIndex H) /- The theories have different physics -/ (h_different : \u2203 (ops : List (FieldIndex \u00d7 SchwartzSpace4)), smearedWightmanFunction qft\u2081 ops \u2260 smearedWightmanFunction qft\u2082 ops) /- Suppose a unitary intertwiner existed -/ (V : UnitaryIntertwiner qft\u2081 qft\u2082) : /- Then we reach a contradicti",
-      "hash": "29964a8730525f7e"
     },
     "GlobHypSpacetime": {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
@@ -13007,300 +12384,6 @@
       "signature": "theorem Wightman_to_OS {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) : \u2203 os : OSTheory, \u2200 (n : \u2115) (R : Matrix (Fin 4) (Fin 4) \u211d), R * R.transpose = 1 \u2192 \u2200 (a : EuclideanSpace4) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d), os.schwingerFn n (euclideanTransformTestFn n R a f) = os.schwingerFn n f",
       "hash": "0f34aa1a46418d02"
     },
-    "OpenSpacetimeRegion": {
-      "file": "PhysProof/Physics/QFT/Axioms/ReehSchlieder.lean",
-      "line": 134,
-      "kind": "def",
-      "signature": "def OpenSpacetimeRegion : Type := { U : Set (EuclideanSpace \u211d (Fin 4)) // IsOpen U \u2227 U.Nonempty } /",
-      "hash": "36a395e137cafb15"
-    },
-    "supportedIn": {
-      "file": "PhysProof/Physics/QFT/Axioms/ReehSchlieder.lean",
-      "line": 142,
-      "kind": "def",
-      "signature": "def supportedIn (f : SchwartzSpace4) (O : OpenSpacetimeRegion) : Prop := \u2200 (x : EuclideanSpace \u211d (Fin 4)), x \u2209 O.val \u2192 f.toFun x = 0 /-! ## Local state space -/ /",
-      "hash": "c1a5558f00028475"
-    },
-    "localStateSpace": {
-      "file": "PhysProof/Physics/QFT/Axioms/ReehSchlieder.lean",
-      "line": 161,
-      "kind": "def",
-      "signature": "noncomputable def localStateSpace {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (O : OpenSpacetimeRegion) : Submodule \u2102 H",
-      "hash": "85c6c92e91097928"
-    },
-    "vacuum_mem_localStateSpace": {
-      "file": "PhysProof/Physics/QFT/Axioms/ReehSchlieder.lean",
-      "line": 173,
-      "kind": "theorem",
-      "signature": "theorem vacuum_mem_localStateSpace {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (O : OpenSpacetimeRegion) : qft.vacuum \u2208 localStateSpace qft O",
-      "hash": "ef420e2072b805ae"
-    },
-    "reeh_schlieder_theorem": {
-      "file": "PhysProof/Physics/QFT/Axioms/ReehSchlieder.lean",
-      "line": 234,
-      "kind": "theorem",
-      "signature": "theorem reeh_schlieder_theorem {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (O : OpenSpacetimeRegion) : Dense (localStateSpace qft O : Set H)",
-      "hash": "9c0b16b5069e5994"
-    },
-    "reeh_schlieder_cyclic": {
-      "file": "PhysProof/Physics/QFT/Axioms/ReehSchlieder.lean",
-      "line": 268,
-      "kind": "theorem",
-      "signature": "theorem reeh_schlieder_cyclic {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (O : OpenSpacetimeRegion) : (localStateSpace qft O).topologicalClosure = \u22a4",
-      "hash": "90a4aaeb8e0669d4"
-    },
-    "vacuum_entanglement_nonzero": {
-      "file": "PhysProof/Physics/QFT/Axioms/ReehSchlieder.lean",
-      "line": 307,
-      "kind": "theorem",
-      "signature": "theorem vacuum_entanglement_nonzero {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (O_A O_B : OpenSpacetimeRegion) : \u2200 (\u03c8 : H), \u03c8 \u2260 0 \u2192 \u00ac (\u2200 (v : H), v \u2208 localStateSpace qft O_A \u2192 @inner \u2102 H _ \u03c8 v = 0)",
-      "hash": "714e2fa3c428a341"
-    },
-    "no_local_annihilator": {
-      "file": "PhysProof/Physics/QFT/Axioms/ReehSchlieder.lean",
-      "line": 338,
-      "kind": "theorem",
-      "signature": "theorem no_local_annihilator {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (O : OpenSpacetimeRegion) : (localStateSpace qft O : Set H)\u15ee = \u22a5",
-      "hash": "9ad86d629f077ce4"
-    },
-    "mass_gap_exponential_decay": {
-      "file": "PhysProof/Physics/QFT/Axioms/ReehSchlieder.lean",
-      "line": 389,
-      "kind": "theorem",
-      "signature": "theorem mass_gap_exponential_decay {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (Delta : \u211d) (hDelta : 0 < Delta) (hmg : qft.hasMassGap Delta) (O_A O_B : OpenSpacetimeRegion) (d : \u211d) (hd : 0 < d)",
-      "hash": "cdc4882c113960e9"
-    },
-    "vacuum_separating": {
-      "file": "PhysProof/Physics/QFT/Axioms/ReehSchlieder.lean",
-      "line": 459,
-      "kind": "theorem",
-      "signature": "theorem vacuum_separating {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (O : OpenSpacetimeRegion)",
-      "hash": "044a666ffab490e5"
-    },
-    "SpinType.toRat": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 174,
-      "kind": "def",
-      "signature": "def SpinType.toRat : SpinType \u2192 \u211a | SpinType.integer n => n | SpinType.halfInteger n => n + 1/2 /",
-      "hash": "be88df80780f6c14"
-    },
-    "SpinType.isInteger": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 179,
-      "kind": "def",
-      "signature": "def SpinType.isInteger : SpinType \u2192 Bool | SpinType.integer _ => true | SpinType.halfInteger _ => false /",
-      "hash": "830feb757fc54ce7"
-    },
-    "SpinType.isHalfInteger": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 184,
-      "kind": "def",
-      "signature": "def SpinType.isHalfInteger : SpinType \u2192 Bool | SpinType.integer _ => false | SpinType.halfInteger _ => true /",
-      "hash": "1237f6b2ad6477e2"
-    },
-    "SpinType.signFactor": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 194,
-      "kind": "def",
-      "signature": "def SpinType.signFactor : SpinType \u2192 \u2124 | SpinType.integer _ => 1 | SpinType.halfInteger _ => -1",
-      "hash": "83eae1f552fd0f64"
-    },
-    "Statistics.exchangeSign": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 227,
-      "kind": "def",
-      "signature": "def Statistics.exchangeSign : Statistics \u2192 \u2124 | Statistics.bose => 1 | Statistics.fermi => -1",
-      "hash": "b72a0b2cfbb15405"
-    },
-    "spinStatisticsConnection": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 248,
-      "kind": "def",
-      "signature": "def spinStatisticsConnection : SpinType \u2192 Statistics | SpinType.integer _ => Statistics.bose | SpinType.halfInteger _ => Statistics.fermi /",
-      "hash": "00c7069638a257aa"
-    },
-    "spinStatisticsConnection_sign": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 254,
-      "kind": "theorem",
-      "signature": "theorem spinStatisticsConnection_sign (s : SpinType) : (spinStatisticsConnection s).exchangeSign = s.signFactor",
-      "hash": "14543de1a4291b7a"
-    },
-    "spin_statistics_theorem": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 309,
-      "kind": "theorem",
-      "signature": "theorem spin_statistics_theorem {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (_qft : WightmanTheory FI H) (fieldSpin : FI \u2192 SpinType)",
-      "hash": "43274911504893b5"
-    },
-    "wrong_statistics_trivial": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 357,
-      "kind": "theorem",
-      "signature": "theorem wrong_statistics_trivial {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (fieldSpin : FI \u2192 SpinType) (\u03b1 : FI) (hWrong : spinStatisticsConnection (fieldSpin \u03b1) = Statistics.fermi)",
-      "hash": "fe11df748ee294c0"
-    },
-    "higgsBosonSpin": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 408,
-      "kind": "def",
-      "signature": "def higgsBosonSpin : SpinType := SpinType.integer 0 /",
-      "hash": "af2d197b92ef8ef1"
-    },
-    "higgsBoson_is_bose": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 411,
-      "kind": "theorem",
-      "signature": "theorem higgsBoson_is_bose : spinStatisticsConnection higgsBosonSpin = Statistics.bose := by rfl /",
-      "hash": "939a6dd468761cb3"
-    },
-    "photonSpin": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 427,
-      "kind": "def",
-      "signature": "def photonSpin : SpinType := SpinType.integer 1 def gluonSpin : SpinType",
-      "hash": "dbc393226f7b7cf2"
-    },
-    "gluonSpin": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 428,
-      "kind": "def",
-      "signature": "def gluonSpin : SpinType := SpinType.integer 1 def wBosonSpin : SpinType",
-      "hash": "0afcb68ca79eec25"
-    },
-    "wBosonSpin": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 429,
-      "kind": "def",
-      "signature": "def wBosonSpin : SpinType := SpinType.integer 1 def zBosonSpin : SpinType",
-      "hash": "6058593ca0e76439"
-    },
-    "zBosonSpin": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 430,
-      "kind": "def",
-      "signature": "def zBosonSpin : SpinType := SpinType.integer 1 /",
-      "hash": "f072055bafe34450"
-    },
-    "photon_is_bose": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 433,
-      "kind": "theorem",
-      "signature": "theorem photon_is_bose : spinStatisticsConnection photonSpin = Statistics.bose := by rfl /",
-      "hash": "00a28ff3952a48c2"
-    },
-    "gluon_is_bose": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 440,
-      "kind": "theorem",
-      "signature": "theorem gluon_is_bose : spinStatisticsConnection gluonSpin = Statistics.bose := by rfl /",
-      "hash": "b8ee361ed0f7cba2"
-    },
-    "wBoson_is_bose": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 443,
-      "kind": "theorem",
-      "signature": "theorem wBoson_is_bose : spinStatisticsConnection wBosonSpin = Statistics.bose := by rfl /",
-      "hash": "7b1f347df72d58d7"
-    },
-    "zBoson_is_bose": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 446,
-      "kind": "theorem",
-      "signature": "theorem zBoson_is_bose : spinStatisticsConnection zBosonSpin = Statistics.bose := by rfl /",
-      "hash": "26ab1bca10666dc3"
-    },
-    "electronSpin": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 466,
-      "kind": "def",
-      "signature": "def electronSpin : SpinType := SpinType.halfInteger 0 def quarkSpin : SpinType",
-      "hash": "91bd435b78be0ce4"
-    },
-    "quarkSpin": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 467,
-      "kind": "def",
-      "signature": "def quarkSpin : SpinType := SpinType.halfInteger 0 def neutrinoSpin : SpinType",
-      "hash": "7b0e77578d497ce5"
-    },
-    "neutrinoSpin": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 468,
-      "kind": "def",
-      "signature": "def neutrinoSpin : SpinType := SpinType.halfInteger 0 /",
-      "hash": "3abd04d7f50389d1"
-    },
-    "electron_is_fermi": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 471,
-      "kind": "theorem",
-      "signature": "theorem electron_is_fermi : spinStatisticsConnection electronSpin = Statistics.fermi := by rfl /",
-      "hash": "7a6ab3461894c6e5"
-    },
-    "quark_is_fermi": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 477,
-      "kind": "theorem",
-      "signature": "theorem quark_is_fermi : spinStatisticsConnection quarkSpin = Statistics.fermi := by rfl /",
-      "hash": "8441ccb2e663b9c2"
-    },
-    "neutrino_is_fermi": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 480,
-      "kind": "theorem",
-      "signature": "theorem neutrino_is_fermi : spinStatisticsConnection neutrinoSpin = Statistics.fermi := by rfl /",
-      "hash": "7397e410ead1bc90"
-    },
-    "gravitonSpin": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 495,
-      "kind": "def",
-      "signature": "def gravitonSpin : SpinType := SpinType.integer 2 /",
-      "hash": "703aa269709f46e0"
-    },
-    "graviton_is_bose": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 498,
-      "kind": "theorem",
-      "signature": "theorem graviton_is_bose : spinStatisticsConnection gravitonSpin = Statistics.bose := by rfl /-! ## Auxiliary results -/ /",
-      "hash": "37d3a42d877d679d"
-    },
-    "spin_integer_or_halfInteger": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 503,
-      "kind": "theorem",
-      "signature": "theorem spin_integer_or_halfInteger (s : SpinType) : s.isInteger = true \u2227 s.isHalfInteger = false \u2228 s.isInteger = false \u2227 s.isHalfInteger = true",
-      "hash": "d9d9d202efd1a182"
-    },
-    "signFactor_sq": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 509,
-      "kind": "theorem",
-      "signature": "theorem signFactor_sq (s : SpinType) : s.signFactor ^ 2 = 1 := by cases s <;> simp [SpinType.signFactor] /",
-      "hash": "41013c9a3449df7b"
-    },
-    "exchangeSign_eq_signFactor": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 516,
-      "kind": "theorem",
-      "signature": "theorem exchangeSign_eq_signFactor (s : SpinType) : (spinStatisticsConnection s).exchangeSign = s.signFactor",
-      "hash": "9d900cc3e522b87b"
-    },
-    "integer_spin_is_bose": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 521,
-      "kind": "theorem",
-      "signature": "theorem integer_spin_is_bose (n : \u2115) : spinStatisticsConnection (SpinType.integer n) = Statistics.bose",
-      "hash": "6025ca55413c741d"
-    },
-    "halfInteger_spin_is_fermi": {
-      "file": "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean",
-      "line": 526,
-      "kind": "theorem",
-      "signature": "theorem halfInteger_spin_is_fermi (n : \u2115) : spinStatisticsConnection (SpinType.halfInteger n) = Statistics.fermi",
-      "hash": "ea5a21f65e64716f"
-    },
     "SchwartzSpace4": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
       "line": 206,
@@ -13728,12 +12811,19 @@
       "signature": "theorem asymptotic_freedom_SUN (N : \u2115) (hN : 2 \u2264 N) : \u2203 (rg : RGFlow), AsymptoticFreedom rg \u2227 rg.betaFunction = fun g => -(betaCoefficient_SUN N) * g ^ 3",
       "hash": "3e7422895bdf34fd"
     },
+    "BalabanStructuralPackage": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 279,
+      "kind": "structure",
+      "signature": "structure BalabanStructuralPackage (d N : \u2115) where /",
+      "hash": "961e15e1fcc93ca9"
+    },
     "uv_stability": {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 263,
+      "line": 312,
       "kind": "theorem",
-      "signature": "theorem uv_stability (N : \u2115) (hN : 2 \u2264 N) : \u2203 (g\u2080 : \u211d), 0 < g\u2080 \u2227 \u2200 (g : \u211d), 0 < g \u2192 g < g\u2080 \u2192 \u2203 (rg_steps : \u2115 \u2192 RGStep 4), \u2200 k, (rg_steps k).coupling_out < (rg_steps k).coupling_in",
-      "hash": "a6fe7130f79d3afa"
+      "signature": "theorem uv_stability (N : \u2115) (hN : 2 \u2264 N) (bsp : BalabanStructuralPackage 4 N) : \u2203 (g\u2080 : \u211d), 0 < g\u2080 \u2227 \u2200 (g : \u211d), 0 < g \u2192 g < g\u2080 \u2192 \u2203 (rg_steps : \u2115 \u2192 RGStep 4), \u2200 k, (rg_steps k).coupling_out < (rg_steps k).coupling_in",
+      "hash": "130728664adba900"
     },
     "LatticeSymmetryStatus": {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
@@ -13772,42 +12862,77 @@
     },
     "FiniteVolumeSchwingerFamily": {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 78,
+      "line": 80,
       "kind": "structure",
       "signature": "structure FiniteVolumeSchwingerFamily (d : \u2115) where /",
       "hash": "94e4a9c292fc8aa0"
     },
     "thermodynamic_limit_exists": {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 96,
+      "line": 98,
       "kind": "theorem",
       "signature": "theorem thermodynamic_limit_exists (d : \u2115) (hd : 2 \u2264 d) (family : FiniteVolumeSchwingerFamily d) (hdecay : \u2203 (m C : \u211d), 0 < m \u2227 0 < C) (\u0394\u2080 : \u211d) (h\u0394\u2080 : 0 < \u0394\u2080) (huniform : \u2200 (L : \u2115), 0 < L \u2192 \u2203 (os_L : OSTheory), os_L.hasMassGap \u0394\u2080) : \u2203 (os_inf : OSTheory), os_inf.hasMassGap \u0394\u2080",
       "hash": "955e0cc333395ad3"
     },
     "thermodynamic_limit_preserves_OS": {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 123,
+      "line": 125,
       "kind": "theorem",
       "signature": "theorem thermodynamic_limit_preserves_OS (d : \u2115) (hd : 2 \u2264 d) (family : FiniteVolumeSchwingerFamily d) (\u0394\u2080 : \u211d) (h\u0394\u2080 : 0 < \u0394\u2080) (hOS : \u2200 (L : \u2115), 0 < L \u2192 \u2203 (os_L : OSTheory), os_L.hasMassGap \u0394\u2080) : \u2203 (os_inf : OSTheory), os_inf.hasMassGap \u0394\u2080",
       "hash": "f2ee4e5de657918a"
     },
     "thermodynamic_limit_preserves_gap": {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 145,
+      "line": 147,
       "kind": "theorem",
       "signature": "theorem thermodynamic_limit_preserves_gap (d : \u2115) (hd : 2 \u2264 d) (\u0394\u2080 : \u211d) (h\u0394\u2080 : 0 < \u0394\u2080) (family : FiniteVolumeSchwingerFamily d) (huniform : \u2200 (L : \u2115), 0 < L \u2192 \u2203 (os_L : OSTheory), os_L.hasMassGap \u0394\u2080) : \u2203 (os_inf : OSTheory), os_inf.hasMassGap \u0394\u2080",
       "hash": "bac1645bea08cc7f"
     },
     "InfiniteVolumeLimitData": {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 179,
+      "line": 181,
       "kind": "structure",
       "signature": "structure InfiniteVolumeLimitData (d : \u2115) (family : FiniteVolumeSchwingerFamily d) (\u0394\u2080 : \u211d) where /",
       "hash": "b2c3fcb52633413c"
     },
+    "geometric_cauchy_bound": {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 213,
+      "kind": "theorem",
+      "signature": "theorem geometric_cauchy_bound (m C : \u211d) (hm : 0 < m) (hC : 0 < C) (a : \u2115 \u2192 \u211d) (hdiff : \u2200 k, |a k - a (k + 1)| \u2264 C * Real.exp (-m * \u2191k)) (L : \u2115) : \u2200 L' \u2265 L, |a L - a L'| \u2264 C / (1 - Real.exp (-m)) * Real.exp (-m * \u2191L)",
+      "hash": "a8a109efb9b75a1b"
+    },
+    "schwinger_cauchy": {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 257,
+      "kind": "theorem",
+      "signature": "theorem schwinger_cauchy (d : \u2115) (family : FiniteVolumeSchwingerFamily d) (m C : \u211d) (hm : 0 < m) (hC : 0 < C) (hdecay : \u2200 (L : \u2115) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d), 0 < L \u2192 |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| \u2264 C * Real.exp (-m * \u2191L)) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d) : CauchySeq (fun L => family.schwingerAtVolume (L + 1) n f)",
+      "hash": "cd1a1f7720563bf9"
+    },
+    "schwinger_limit": {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 291,
+      "kind": "def",
+      "signature": "noncomputable def schwinger_limit (d : \u2115) (family : FiniteVolumeSchwingerFamily d) (m C : \u211d) (hm : 0 < m) (hC : 0 < C) (hdecay : \u2200 (L : \u2115) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d), 0 < L \u2192 |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| \u2264 C * Real.exp (-m * \u2191L)) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d) : \u211d",
+      "hash": "4f7f0d1bf65c2669"
+    },
+    "schwinger_limit_tendsto": {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 303,
+      "kind": "theorem",
+      "signature": "theorem schwinger_limit_tendsto (d : \u2115) (family : FiniteVolumeSchwingerFamily d) (m C : \u211d) (hm : 0 < m) (hC : 0 < C) (hdecay : \u2200 (L : \u2115) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d), 0 < L \u2192 |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| \u2264 C * Real.exp (-m * \u2191L)) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d) : Filter.Tendsto (fun L => family.schwingerAtVolume L n f) Filter.atTop (nhds (schwinger_limit d family m C hm hC hdecay n f))",
+      "hash": "322f7ae408dea3eb"
+    },
+    "uniform_bound_transfers_to_limit": {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 332,
+      "kind": "theorem",
+      "signature": "theorem uniform_bound_transfers_to_limit (d : \u2115) (family : FiniteVolumeSchwingerFamily d) (m C : \u211d) (hm : 0 < m) (hC : 0 < C) (hdecay : \u2200 (L : \u2115) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d), 0 < L \u2192 |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| \u2264 C * Real.exp (-m * \u2191L)) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d) (B : \u211d) (huniform : \u2200 L, |family.schwingerAtVolume L n f| \u2264 B) : |schwinger_limit d family m C hm hC hdecay n f| \u2264 B",
+      "hash": "a2fd88167bdf74bc"
+    },
     "thermodynamic_limit_full": {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 203,
+      "line": 357,
       "kind": "def",
       "signature": "noncomputable def thermodynamic_limit_full (d : \u2115) (hd : 2 \u2264 d) (\u0394\u2080 : \u211d) (h\u0394\u2080 : 0 < \u0394\u2080) (family : FiniteVolumeSchwingerFamily d) /- Exponential decay of connected correlations, uniform in volume -/ (hdecay : \u2203 (m C : \u211d), 0 < m \u2227 0 < C \u2227 \u2200 (L : \u2115) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d), 0 < L \u2192 |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| \u2264 C * Real.exp (-m * \u2191L)) /- Each finite volume has mass gap \u2265 \u0394\u2080 -/ (huniform : \u2200 (L : \u2115), 0 < L \u2192 \u2203 (os_L : OSTheory), os",
       "hash": "ac2019acaf851ba5"
@@ -13889,6 +13014,41 @@
       "signature": "noncomputable def partitionFunction (d L Nt : \u2115) (\u03b2 : \u211d) (\u03bc : MeasureTheory.Measure G) /- The temporal Wilson action kernel (sorry'd \u2014 requires trace function). SORRY STATUS: Temporal action kernel (same as in transferMatrix) DIFFICULTY: Hard STRATEGY: Specify by S_temporal(U, V) = the sum over temporal plaquettes connecting spatial config U (time t) to V (time t+1). Each temporal plaquette involves two temporal links (in direction \u03bc\u2080) and two spatial links. The kernel integrates over these temp",
       "hash": "3a9ec8c814264712"
     },
+    "OSKernelDecomposition": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 455,
+      "kind": "structure",
+      "signature": "structure OSKernelDecomposition (N : \u2115) where /",
+      "hash": "b74db12ba5d70212"
+    },
+    "transferMatrix_kernel_os_factorization": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 491,
+      "kind": "theorem",
+      "signature": "theorem transferMatrix_kernel_os_factorization {N : \u2115} (os : OSKernelDecomposition G N) (\u03b2 : \u211d) (U V : Fin N \u2192 G) : Real.exp (-\u03b2 * os.temporalAction U V) = Real.exp (-\u03b2 * os.spatialAction U / 2) * Real.exp (-\u03b2 * os.kineticAction U V) * Real.exp (-\u03b2 * os.spatialAction V / 2)",
+      "hash": "1f5ec2a24ba7c9df"
+    },
+    "os_spatial_factor_pos": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 509,
+      "kind": "theorem",
+      "signature": "theorem os_spatial_factor_pos {N : \u2115} (os : OSKernelDecomposition G N) (\u03b2 : \u211d) (U : Fin N \u2192 G) : 0 < Real.exp (-\u03b2 * os.spatialAction U / 2)",
+      "hash": "fb76c35e9b7e0644"
+    },
+    "os_kinetic_kernel_symm": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 520,
+      "kind": "theorem",
+      "signature": "theorem os_kinetic_kernel_symm {N : \u2115} (os : OSKernelDecomposition G N) (\u03b2 : \u211d) (U V : Fin N \u2192 G) : Real.exp (-\u03b2 * os.kineticAction U V) = Real.exp (-\u03b2 * os.kineticAction V U)",
+      "hash": "cdcddd0a31873902"
+    },
+    "transferMatrix_kernel_quadratic_nonneg": {
+      "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+      "line": 550,
+      "kind": "theorem",
+      "signature": "theorem transferMatrix_kernel_quadratic_nonneg {N : \u2115} (os : OSKernelDecomposition G N) (\u03b2 : \u211d) (configs : Finset (Fin N \u2192 G)) (\u03c8 : (Fin N \u2192 G) \u2192 \u2102) /- The kinetic kernel is positive semi-definite as a matrix on configs: for all \u03c6, \u03a3_{U,V} \u03c6(U)* \u00b7 exp(-\u03b2 S_kin(U,V)) \u00b7 \u03c6(V) \u2265 0. This holds because S_kin is obtained from Haar integration of a positive kernel (the temporal plaquette Boltzmann factor). -/ (hkin_psd : \u2200 (\u03c6 : (Fin N \u2192 G) \u2192 \u2102), 0 \u2264 (\u2211 U \u2208 configs, \u2211 V \u2208 configs, (starRingEnd \u2102 (\u03c6 U)) *",
+      "hash": "a363e99fa7a0c85d"
+    },
     "WickRotation": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
       "line": 108,
@@ -13916,146 +13076,6 @@
       "kind": "theorem",
       "signature": "theorem massGap_equivalence {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (wightman : WightmanTheory FieldIndex H) (os : OSTheory) (\u0394 : \u211d) (h\u0394 : 0 < \u0394) : (wightman.hasMassGap \u0394 \u2192 os.hasMassGap \u0394) \u2227 (os.hasMassGap \u0394 \u2192 wightman.hasMassGap \u0394)",
       "hash": "6a7df440844ba597"
-    },
-    "LatticeWilsonLoop": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 149,
-      "kind": "structure",
-      "signature": "structure LatticeWilsonLoop (G : Type*) [Group G] (L : \u2115) where /",
-      "hash": "b9969b90cecfa3cd"
-    },
-    "RectangularWilsonLoop": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 167,
-      "kind": "structure",
-      "signature": "structure RectangularWilsonLoop (L : \u2115) where /",
-      "hash": "2afd9cf60f90b70e"
-    },
-    "RectangularWilsonLoop.area": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 185,
-      "kind": "def",
-      "signature": "def RectangularWilsonLoop.area {L : \u2115} (w : RectangularWilsonLoop d L) : \u2115 := w.spatialExtent * w.temporalExtent /",
-      "hash": "a278a0227eaee265"
-    },
-    "RectangularWilsonLoop.perimeter": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 189,
-      "kind": "def",
-      "signature": "def RectangularWilsonLoop.perimeter {L : \u2115} (w : RectangularWilsonLoop d L) : \u2115 := 2 * (w.spatialExtent + w.temporalExtent) /-!",
-      "hash": "8c756817ab82a814"
-    },
-    "AreaLaw": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 223,
-      "kind": "structure",
-      "signature": "structure AreaLaw (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] where /",
-      "hash": "0814c0d943cc91fd"
-    },
-    "PerimeterLaw": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 261,
-      "kind": "structure",
-      "signature": "structure PerimeterLaw (G : Type*) [TopologicalSpace G] [Group G] where /",
-      "hash": "876bbc4174acd3f4"
-    },
-    "staticPotential": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 294,
-      "kind": "def",
-      "signature": "noncomputable def staticPotential (wilsonExpectation : \u2115 \u2192 \u2115 \u2192 \u211d)",
-      "hash": "674d099992bb7ff5"
-    },
-    "area_law_implies_linear_potential": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 310,
-      "kind": "theorem",
-      "signature": "theorem area_law_implies_linear_potential (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (h : AreaLaw G) (R : \u2115) (hR : 0 < R) : \u2200 (T : \u2115), 0 < T \u2192 \u2203 (v : \u211d), v \u2265 h.stringTension * R",
-      "hash": "c655dbcd204c840a"
-    },
-    "area_law_implies_mass_gap": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 359,
-      "kind": "theorem",
-      "signature": "theorem area_law_implies_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (_h : AreaLaw G) (ev\u2080 ev\u2081 a : \u211d) (hev\u2080 : 0 < ev\u2080) (hev\u2081 : 0 < ev\u2081) (ha : 0 < a) (hratio : ev\u2081 < ev\u2080) : 0 < LatticeMassGap ev\u2080 ev\u2081 a",
-      "hash": "d8cdcc81ee84a483"
-    },
-    "area_law_implies_eigenvalue_gap": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 382,
-      "kind": "theorem",
-      "signature": "theorem area_law_implies_eigenvalue_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (h : AreaLaw G) (a : \u211d) (ha : 0 < a) : \u2203 (gap : \u211d), 0 < gap \u2227 gap \u2264 h.stringTension",
-      "hash": "140f2e263f65d324"
-    },
-    "PolyakovLoop": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 422,
-      "kind": "structure",
-      "signature": "structure PolyakovLoop (L : \u2115) where /",
-      "hash": "925edada3b4b76bc"
-    },
-    "quarkFreeEnergy": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 436,
-      "kind": "def",
-      "signature": "noncomputable def quarkFreeEnergy (polyakovExpectation : \u211d) (temperature : \u211d) : \u211d := -temperature * Real.log |polyakovExpectation| /-!",
-      "hash": "cfdba6eebed39e18"
-    },
-    "CenterSymmetryAction": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 456,
-      "kind": "structure",
-      "signature": "structure CenterSymmetryAction (N : \u2115) where /",
-      "hash": "41aa59890b0ae98d"
-    },
-    "confinement_iff_center_symmetric": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 476,
-      "kind": "theorem",
-      "signature": "theorem confinement_iff_center_symmetric (N : \u2115) (hN : 2 \u2264 N) (polyakovExpectation : \u2102) (center_action : Fin N \u2192 \u2102) (hcenter : \u2200 k : Fin N, center_action k = Complex.exp (2 * Real.pi * k.val / N * Complex.I)) (hsymmetric : \u2200 k : Fin N, center_action k * polyakovExpectation = polyakovExpectation) : polyakovExpectation = 0",
-      "hash": "573cd7d9d5c46d09"
-    },
-    "THooftLoop": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 530,
-      "kind": "structure",
-      "signature": "structure THooftLoop (L : \u2115) where /",
-      "hash": "f397ce24ddad6dd4"
-    },
-    "tHooft_wilson_mutual_exclusion": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 559,
-      "kind": "theorem",
-      "signature": "theorem tHooft_wilson_mutual_exclusion (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (N : \u2115) (hN : 2 \u2264 N)",
-      "hash": "ab4e5c09787caa88"
-    },
-    "strong_coupling_area_law": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 608,
-      "kind": "theorem",
-      "signature": "theorem strong_coupling_area_law (N : \u2115) (hN : 0 < N) (\u03b2 : \u211d) (h\u03b2 : 0 < \u03b2) (h\u03b2_small : \u03b2 < 1) : \u2203 (\u03c3 : \u211d), 0 < \u03c3 \u2227 \u03c3 = -Real.log (\u03b2 / (2 * N ^ 2))",
-      "hash": "9af02cf0154c8c93"
-    },
-    "creutzRatio": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 645,
-      "kind": "def",
-      "signature": "noncomputable def creutzRatio (wilsonExpectation : \u2115 \u2192 \u2115 \u2192 \u211d) (R T : \u2115) : \u211d",
-      "hash": "af77213fcc6cfd96"
-    },
-    "creutzRatio_eq_stringTension": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 659,
-      "kind": "theorem",
-      "signature": "theorem creutzRatio_eq_stringTension (\u03c3 : \u211d) (R T : \u2115) (hR : 1 < R) (hT : 1 < T) (wilsonExpectation : \u2115 \u2192 \u2115 \u2192 \u211d) (hW : \u2200 r t, wilsonExpectation r t = Real.exp (-\u03c3 * (r * t : \u211d))) : creutzRatio wilsonExpectation R T = \u03c3",
-      "hash": "5f3270d5d537b5df"
-    },
-    "wilsonLoop_gauge_invariant": {
-      "file": "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean",
-      "line": 694,
-      "kind": "theorem",
-      "signature": "theorem wilsonLoop_gauge_invariant {L : \u2115} (tr : G \u2192 \u2102) (htr_conj : \u2200 (a b : G), tr (a * b * a\u207b\u00b9) = tr b) (config config' : GaugeConfig d L G) (g : GaugeTransformLattice d L G) (hconfig' : \u2200 \u2113 : LatticeLinkVar d L, config' \u2113 = g \u2113.site * config \u2113 * (g (fun l dim => \u2113.site l dim + if dim = \u2113.direction then 1 else 0))\u207b\u00b9) (loop : List (LatticeLinkVar d L)) : wilsonLoop d G tr config' loop = wilsonLoop d G tr config loop",
-      "hash": "65943c1479221254"
     },
     "HilbertBundle": {
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
@@ -14798,174 +13818,6 @@
       "kind": "def",
       "signature": "noncomputable def timeOrderedProduct (n : \u2115) : (EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d) \u2192 \u211d",
       "hash": "c9ee2f6d16407463"
-    },
-    "quadraticCasimir": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 172,
-      "kind": "def",
-      "signature": "noncomputable def quadraticCasimir {G V : Type*} [Group G] [TopologicalSpace G] [CompactSimpleLieGroup G] [AddCommGroup V] [Module \u2102 V] (_\u03c1 : LieGroupRep G V) : \u211d",
-      "hash": "5bcd37fcb35c821c"
-    },
-    "quadraticCasimir_nonneg": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 185,
-      "kind": "theorem",
-      "signature": "theorem quadraticCasimir_nonneg {G V : Type*} [Group G] [TopologicalSpace G] [CompactSimpleLieGroup G] [AddCommGroup V] [Module \u2102 V] (\u03c1 : LieGroupRep G V) : 0 \u2264 quadraticCasimir \u03c1",
-      "hash": "be0bae5df31c1f0b"
-    },
-    "quadraticCasimir_trivial": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 195,
-      "kind": "theorem",
-      "signature": "theorem quadraticCasimir_trivial (G : Type*) [Group G] [TopologicalSpace G] [CompactSimpleLieGroup G] : quadraticCasimir (LieGroupRep.trivial G \u2102) = 0",
-      "hash": "29699d7707487d2e"
-    },
-    "YangMills2D": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 223,
-      "kind": "structure",
-      "signature": "structure YangMills2D (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] where /",
-      "hash": "4fb24bdc447dbedd"
-    },
-    "eulerChar": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 245,
-      "kind": "def",
-      "signature": "def eulerChar (ym : YangMills2D G) : \u2124 := 2 - 2 * (ym.genus : \u2124) /",
-      "hash": "001d3bbd938b3e6a"
-    },
-    "eulerChar_sphere": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 248,
-      "kind": "theorem",
-      "signature": "theorem eulerChar_sphere (ym : YangMills2D G) (h0 : ym.genus = 0) : ym.eulerChar = 2",
-      "hash": "32c408101cf15491"
-    },
-    "eulerChar_torus": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 253,
-      "kind": "theorem",
-      "signature": "theorem eulerChar_torus (ym : YangMills2D G) (h1 : ym.genus = 1) : ym.eulerChar = 0",
-      "hash": "e87d6f768041bd10"
-    },
-    "partitionFunctionTerm": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 280,
-      "kind": "def",
-      "signature": "noncomputable def partitionFunctionTerm (coupling area : \u211d) (genus : \u2115) (dimR : \u2115) (casimirR : \u211d) : \u211d",
-      "hash": "ad00165f13a01529"
-    },
-    "partitionFunction2D": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 304,
-      "kind": "def",
-      "signature": "noncomputable def partitionFunction2D {G : Type*} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (ym : YangMills2D G) (IrrepIndex : Type*) [Fintype IrrepIndex] (dimR : IrrepIndex \u2192 \u2115) (casimirR : IrrepIndex \u2192 \u211d) : \u211d",
-      "hash": "4c197468618d16a7"
-    },
-    "partitionFunction2D_pos": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 317,
-      "kind": "theorem",
-      "signature": "theorem partitionFunction2D_pos {G : Type*} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (ym : YangMills2D G) (IrrepIndex : Type*) [Fintype IrrepIndex] [Nonempty IrrepIndex] (dimR : IrrepIndex \u2192 \u2115) (hdim : \u2200 R, 0 < dimR R) (casimirR : IrrepIndex \u2192 \u211d) (hcas : \u2200 R, 0 \u2264 casimirR R) : 0 < partitionFunction2D ym IrrepIndex dimR casimirR",
-      "hash": "c0963fa6ec46baa2"
-    },
-    "wilsonLoopExpectation2D": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 363,
-      "kind": "def",
-      "signature": "noncomputable def wilsonLoopExpectation2D (coupling : \u211d) (enclosedArea : \u211d) (dimR : \u2115) (casimirR : \u211d) : \u211d",
-      "hash": "b8026a7d3ea4ba10"
-    },
-    "wilson_loop_area_law_2d": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 386,
-      "kind": "theorem",
-      "signature": "theorem wilson_loop_area_law_2d (coupling : \u211d) (_hg : 0 < coupling) (enclosedArea : \u211d) (_hA : 0 < enclosedArea) (dimR : \u2115) (_hdim : 0 < dimR) (casimirR : \u211d) (_hcas : 0 < casimirR) : wilsonLoopExpectation2D coupling enclosedArea dimR casimirR = (dimR : \u211d)\u207b\u00b9 * exp (-(coupling * casimirR / 2) * enclosedArea)",
-      "hash": "830e899644ca58b3"
-    },
-    "wilson_loop_decays": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 397,
-      "kind": "theorem",
-      "signature": "theorem wilson_loop_decays (coupling : \u211d) (hg : 0 < coupling) (dimR : \u2115) (hdim : 0 < dimR) (casimirR : \u211d) (hcas : 0 < casimirR) : Filter.Tendsto (fun A => wilsonLoopExpectation2D coupling A dimR casimirR) Filter.atTop (nhds 0)",
-      "hash": "d4e1dcd9251f52f8"
-    },
-    "massGap2D": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 456,
-      "kind": "def",
-      "signature": "noncomputable def massGap2D (coupling casimirFund : \u211d) : \u211d := coupling * casimirFund / 2 /",
-      "hash": "1a6967df47947ab3"
-    },
-    "yang_mills_2d_mass_gap": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 466,
-      "kind": "theorem",
-      "signature": "theorem yang_mills_2d_mass_gap (coupling : \u211d) (hg : 0 < coupling) (casimirFund : \u211d) (hcas : 0 < casimirFund) : 0 < massGap2D coupling casimirFund",
-      "hash": "853ef939ca14dd38"
-    },
-    "massGap2D_SUN": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 476,
-      "kind": "theorem",
-      "signature": "theorem massGap2D_SUN (coupling : \u211d) (N : \u2115) (_hN : 2 \u2264 N) : massGap2D coupling ((N ^ 2 - 1 : \u211d) / (2 * N)) = coupling * (N ^ 2 - 1) / (4 * N)",
-      "hash": "54c802fdcb8bd6ca"
-    },
-    "stringTension2D": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 506,
-      "kind": "def",
-      "signature": "noncomputable def stringTension2D (coupling casimirFund : \u211d) : \u211d := coupling * casimirFund / 2 /",
-      "hash": "84857a1931c61ec6"
-    },
-    "stringTension_eq_massGap": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 510,
-      "kind": "theorem",
-      "signature": "theorem stringTension_eq_massGap (coupling casimirFund : \u211d) : stringTension2D coupling casimirFund = massGap2D coupling casimirFund",
-      "hash": "16a29a1187e5aa1e"
-    },
-    "stringTension2D_pos": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 515,
-      "kind": "theorem",
-      "signature": "theorem stringTension2D_pos (coupling : \u211d) (hg : 0 < coupling) (casimirFund : \u211d) (hcas : 0 < casimirFund) : 0 < stringTension2D coupling casimirFund",
-      "hash": "0b87b555e05931a1"
-    },
-    "douglasKazakovCriticalArea": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 550,
-      "kind": "def",
-      "signature": "noncomputable def douglasKazakovCriticalArea (coupling : \u211d) : \u211d := \u03c0 ^ 2 / coupling /",
-      "hash": "5017e41ad4d5d333"
-    },
-    "douglasKazakovCriticalArea_pos": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 554,
-      "kind": "theorem",
-      "signature": "theorem douglasKazakovCriticalArea_pos (coupling : \u211d) (hg : 0 < coupling) : 0 < douglasKazakovCriticalArea coupling",
-      "hash": "e244af097f56d38b"
-    },
-    "large_N_phase_transition_2d": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 579,
-      "kind": "theorem",
-      "signature": "theorem large_N_phase_transition_2d (coupling : \u211d) (hg : 0 < coupling) : \u2203 (Ac : \u211d), Ac = \u03c0 ^ 2 / coupling \u2227 0 < Ac \u2227",
-      "hash": "4278edd66397ba47"
-    },
-    "heatKernelTerm": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 627,
-      "kind": "def",
-      "signature": "noncomputable def heatKernelTerm (time : \u211d) (dimR : \u2115) (casimirR charR : \u211d) : \u211d := (dimR : \u211d) * charR * exp (-time * casimirR / 2) /-!",
-      "hash": "9d00f3c8cd7fe49f"
-    },
-    "heat_kernel_semigroup": {
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 664,
-      "kind": "theorem",
-      "signature": "theorem heat_kernel_semigroup (t\u2081 t\u2082 : \u211d) (_dimR : \u2115) (casimirR : \u211d) : exp (-t\u2081 * casimirR / 2) * exp (-t\u2082 * casimirR / 2) = exp (-(t\u2081 + t\u2082) * casimirR / 2)",
-      "hash": "33344305c1972d9c"
     },
     "bekensteinBound": {
       "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",

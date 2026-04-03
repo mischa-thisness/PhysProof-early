@@ -401,8 +401,7 @@ var PHASE_SUBTITLES = {
   6: "Causal sets, tensor networks, holography, LCQFT, Wheeler-DeWitt",
   7: "Computable reals, certified approximation, neural verification",
   8: "SM group, SU(5), Pati-Salam, Spin(10), anomaly cancellation",
-  9: "The Lean kernel IS a computation whose physics IT proves",
-  10: "CERN, LIGO, Planck, Super-K, KATRIN — reality anchors for every proof track"
+  9: "The Lean kernel IS a computation whose physics IT proves"
 };
 var PHASE_DISPLAY = { 9: "PHASE X" }; // Override phase number display
 var PHASE_NARRATIVES = {
@@ -825,6 +824,23 @@ function buildNodes(apiNodes, sorrys) {
   Object.keys(nodeMap).forEach(function(id) {
     var layout = NODE_LAYOUT[id];
     if (layout) { nodeMap[id].x = layout.x; nodeMap[id].y = layout.y; }
+  });
+  // Redistribute validation nodes into their relevant physics phases
+  // instead of clustering them all in phase 10
+  var VALIDATION_PHASE_MAP = {
+    measurement: 0, consistency: 0, falsifiability: 0, testable_prediction: 0,
+    spectral_test: 1,
+    bell_test: 3, casimir_qhe_test: 3,
+    glueball_test: 4, asymptotic_freedom_test: 4,
+    qcd_test: 5, higgs_test: 5, wboson_test: 5, neutrino_test: 5,
+    bekenstein_test: 6, digital_test: 6, cmb_test: 6,
+    gravitational_wave_test: 6, landauer_test: 6, teleportation_test: 6,
+    gut_test: 8
+  };
+  Object.keys(nodeMap).forEach(function(id) {
+    if (VALIDATION_PHASE_MAP[id] !== undefined) {
+      nodeMap[id].phase = VALIDATION_PHASE_MAP[id];
+    }
   });
   NODES = [];
   Object.keys(nodeMap).forEach(function(id) { NODES.push(nodeMap[id]); });
@@ -2194,7 +2210,7 @@ function _renderGraphInner(graphEl) {
   // Re-flow phases whose nodes lack grid coordinates (all at 0,0)
   // Uses barycenter heuristic to reduce edge crossings:
   // each node's x-priority is the average x-position of its dependencies
-  [0,1,2,3,4,5,6,7,8,9,10].forEach(function(p) {
+  [0,1,2,3,4,5,6,7,8,9].forEach(function(p) {
     var pn = phaseNodes[p];
     if (!pn) return;
     var needsReflow = (maxCols < origMaxX + 1) || pn.every(function(ln) { return ln.ox === 0 && ln.oy === 0; });
@@ -2260,7 +2276,7 @@ function _renderGraphInner(graphEl) {
   var phaseGap = compact ? 16 : 24;
   var phaseYStart = {};
   var cumY = 0;
-  [0,1,2,3,4,5,6,7,8,9,10].forEach(function(p) {
+  [0,1,2,3,4,5,6,7,8,9].forEach(function(p) {
     var m = phaseMeta[p];
     if (!m) return;
     phaseYStart[p] = cumY;
@@ -2283,7 +2299,7 @@ function _renderGraphInner(graphEl) {
   var W = offX * 2 + (maxLX + 1) * colW;
   var svgH = cumY - phaseGap + 10;
 
-  var phaseBgs = [0,1,2,3,4,5,6,7,8,9,10].map(function(p) {
+  var phaseBgs = [0,1,2,3,4,5,6,7,8,9].map(function(p) {
     var m = phaseMeta[p];
     if (!m) return null;
     var rows = m.maxY - m.minY;
@@ -2292,11 +2308,11 @@ function _renderGraphInner(graphEl) {
 
   // Phase progress: read from sorry_db.stats.phases (authoritative, computed by sorry-scan.sh)
   var phaseStats = {};
-  for (var pp = 0; pp <= 10; pp++) phaseStats[pp] = { total: 0, done: 0 };
+  for (var pp = 0; pp <= 9; pp++) phaseStats[pp] = { total: 0, done: 0 };
   var _db = (appData && appData.state && appData.state.sorry_db) || {};
   var apiPhases = ((_db.stats || {}).phases) || {};
   if (Object.keys(apiPhases).length > 0) {
-    for (var pp = 0; pp <= 10; pp++) {
+    for (var pp = 0; pp <= 9; pp++) {
       var ap = apiPhases[String(pp)] || {};
       phaseStats[pp].done = ap.done_tokens || 0;
       phaseStats[pp].total = (ap.open_tokens || 0) + (ap.done_tokens || 0);
@@ -2504,7 +2520,7 @@ function _renderGraphInner(graphEl) {
   // Phase tinted backgrounds (drawn first, behind everything)
   phaseBgs.forEach(function(b) {
     var phC = PHASE_COLORS[b.p];
-    var bandOpacity = b.p === 9 ? '0.92' : b.p === 10 ? '0.08' : b.p === 8 ? '0.25' : '0.12';
+    var bandOpacity = b.p === 9 ? '0.92' : b.p === 8 ? '0.25' : '0.12';
     svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" style="fill:'+phC+';opacity:'+bandOpacity+'"/>';
   });
 

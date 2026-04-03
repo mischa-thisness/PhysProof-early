@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-02T18:37:02.530163",
+  "generated": "2026-04-02T22:46:29.791743",
   "stats": {
-    "sorry_definitions": 25,
-    "total_downstream_poisoned": 39,
+    "sorry_definitions": 24,
+    "total_downstream_poisoned": 36,
     "critical": 1,
     "high": 0,
-    "medium": 14,
+    "medium": 13,
     "low": 10
   },
   "chains": [
@@ -71,20 +71,6 @@
         "FermionNParticleSpace",
         "FermionNParticleSpace.instNormedAddCommGroup",
         "FermionNParticleSpace.instInnerProductSpace"
-      ]
-    },
-    {
-      "name": "quadraticCasimir",
-      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 172,
-      "kind": "def",
-      "direct_users": 3,
-      "downstream_poisoned": 3,
-      "severity": "medium",
-      "direct_user_names": [
-        "quadraticCasimir_nonneg",
-        "quadraticCasimir_trivial",
-        "heat_kernel_semigroup"
       ]
     },
     {
@@ -252,7 +238,7 @@
     {
       "name": "thermodynamic_limit_full",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 203,
+      "line": 357,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,

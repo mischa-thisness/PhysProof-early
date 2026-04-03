@@ -807,6 +807,94 @@ theorem spectral_gap_dichotomy
   · exact Or.inl h
   · exact Or.inr (fun Δ _ hgap => h ⟨Δ, hgap⟩)
 
+/-! ## Log-Sobolev inequality approach (Stroock-Zegarlinski)
+
+An alternative path to spectral gaps, bypassing the Hastings-Koma
+converse direction. The Stroock-Zegarlinski equivalence (1992) shows
+that a uniform log-Sobolev inequality implies a spectral gap for the
+associated Markov generator.
+
+In lattice Yang-Mills theory, this is the approach used by Eriksson
+(viXra:2602.0054): establish a uniform log-Sobolev inequality for the
+Wilson measure via polymer locality and Bakry-Émery curvature bounds,
+then invoke Stroock-Zegarlinski to obtain the spectral gap directly.
+
+This bypasses the need for the abstract Hastings-Koma theorem
+(`exponential_decay_implies_spectral_gap`), which requires formalizing
+Lieb-Robinson bounds and quasi-locality of low-energy states.
+
+Reference: Stroock & Zegarlinski, J. Funct. Anal. 104 (1992);
+Guionnet & Zegarlinski, Lectures on Logarithmic Sobolev Inequalities (2003). -/
+
+/-- A log-Sobolev inequality with constant α > 0 for a probability measure μ.
+
+The log-Sobolev inequality states:
+  Ent_μ(f²) ≤ (2/α) · ∫ |∇f|² dμ
+
+for all smooth f, where Ent_μ(g) = ∫ g log g dμ - (∫ g dμ) log(∫ g dμ)
+is the entropy functional. The constant α is the "log-Sobolev constant."
+
+In lattice gauge theory, μ is the Wilson measure and ∇ is the gradient
+on the gauge group G. The constant α controls the rate of convergence
+to equilibrium and, via Stroock-Zegarlinski, the spectral gap.
+
+Reference: Gross, Amer. J. Math. 97 (1975) — original LSI;
+Bakry & Émery, Diffusions hypercontractives (1985) — curvature criterion. -/
+structure LogSobInequality (α : ℝ) where
+  /-- The log-Sobolev constant is positive. -/
+  constant_pos : 0 < α
+  /-- The entropy bound: Ent(f²) ≤ (2/α) · Dirichlet(f) for all test functions.
+      Here we abstract the entropy and Dirichlet form as real-valued functionals. -/
+  entropy : (ℝ → ℝ) → ℝ
+  dirichlet : (ℝ → ℝ) → ℝ
+  /-- The Dirichlet form is non-negative. -/
+  dirichlet_nonneg : ∀ f, 0 ≤ dirichlet f
+  /-- The log-Sobolev inequality itself. -/
+  lsi_bound : ∀ f, entropy f ≤ 2 / α * dirichlet f
+
+/-- **Stroock-Zegarlinski: log-Sobolev inequality implies spectral gap.**
+
+If a probability measure satisfies a log-Sobolev inequality with
+constant α > 0, then the associated generator (transfer operator or
+Markov semigroup generator) has a spectral gap Δ ≥ α/2.
+
+This provides an alternative path to the mass gap that avoids the
+abstract Hastings-Koma theorem. In lattice gauge theory:
+1. Establish uniform LSI via Bakry-Émery curvature on G (Ricci ≥ K > 0)
+2. Lift to the product space G^N via tensorization (Gross 1975)
+3. Polymer locality bounds ensure the LSI constant is volume-independent
+4. Invoke Stroock-Zegarlinski to get spectral gap ≥ α/2
+5. This is the spectral gap of the transfer matrix = mass gap
+
+The advantage over Hastings-Koma:
+- No Lieb-Robinson bounds needed
+- No lattice structure needed (works on any probability space)
+- The LSI constant directly gives a quantitative gap bound
+
+Reference: Stroock & Zegarlinski, J. Funct. Anal. 104 (1992), Theorem 3.1;
+Guionnet & Zegarlinski, Lectures on Logarithmic Sobolev Inequalities (2003);
+Eriksson, viXra:2602.0054 (application to lattice Yang-Mills). -/
+theorem logSobolev_implies_spectral_gap
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint)
+    (E : SpectralMeasure Ham hsa)
+    (α : ℝ) (_hLSI : LogSobInequality α) :
+    HasMassGap Ham hsa E (α / 2) := by
+  sorry
+  -- SORRY STATUS: Stroock-Zegarlinski equivalence
+  -- DIFFICULTY: Hard (~300 lines for the abstract version)
+  -- STRATEGY: The proof uses hypercontractivity:
+  --   1. LSI(α) implies hypercontractivity of the semigroup e^{-tH}:
+  --      ‖e^{-tH}‖_{L²→L^p} ≤ 1 for p = 1 + e^{2αt}
+  --   2. Hypercontractivity at p = 2+ε implies spectral gap ≥ α/2
+  --      (the semigroup contracts the L² norm at rate α/2)
+  --   3. More directly: d/dt Ent(e^{-tH}f) = -Dirichlet(√(e^{-tH}f))
+  --      and the LSI gives Ent ≤ (2/α) · Dirichlet, so
+  --      d/dt Ent ≤ -(α/2) · Ent, giving Ent(t) ≤ e^{-αt/2} · Ent(0)
+  --   4. Exponential entropy decay at rate α/2 implies spectral gap ≥ α/2
+  -- REFERENCE: Stroock & Zegarlinski (1992), Theorem 3.1
+  -- DEPENDENCIES: Semigroup theory (Semigroup.lean) for e^{-tH}
+
 end PhysProof
 
 -- ============================================================

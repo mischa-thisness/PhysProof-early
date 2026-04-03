@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-02T22:20:57.114876",
+  "generated": "2026-04-02T22:46:29.815616",
   "stats": {
-    "total": 125,
-    "total_sorry_tokens": 177,
+    "total": 129,
+    "total_sorry_tokens": 181,
     "done": 501,
     "vacuous": 0,
-    "ready": 125,
+    "ready": 129,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -17,9 +17,9 @@
         "done_tokens": 24
       },
       "1": {
-        "open": 30,
+        "open": 31,
         "done": 113,
-        "open_tokens": 38,
+        "open_tokens": 39,
         "done_tokens": 113
       },
       "2": {
@@ -35,9 +35,9 @@
         "done_tokens": 75
       },
       "4": {
-        "open": 15,
+        "open": 18,
         "done": 51,
-        "open_tokens": 15,
+        "open_tokens": 18,
         "done_tokens": 51
       },
       "5": {
@@ -3490,6 +3490,40 @@
           "source": "backfill"
         }
       ]
+    },
+    {
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 877,
+      "name": "theorem logSobolev_implies_spectral_gap",
+      "kind": "theorem",
+      "decl_name": "logSobolev_implies_spectral_gap",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "The proof uses hypercontractivity:",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "lattice_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
@@ -18159,7 +18193,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
-      "line": 263,
+      "line": 312,
       "name": "theorem uv_stability",
       "kind": "theorem",
       "decl_name": "uv_stability",
@@ -18193,7 +18227,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 96,
+      "line": 98,
       "name": "theorem thermodynamic_limit_exists",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_exists",
@@ -18238,7 +18272,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 123,
+      "line": 125,
       "name": "theorem thermodynamic_limit_preserves_OS",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_preserves_OS",
@@ -18283,7 +18317,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 145,
+      "line": 147,
       "name": "theorem thermodynamic_limit_preserves_gap",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_preserves_gap",
@@ -18328,7 +18362,115 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 203,
+      "line": 213,
+      "name": "theorem geometric_cauchy_bound",
+      "kind": "theorem",
+      "decl_name": "geometric_cauchy_bound",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "**Geometric series bound for telescoping sums.**  If |a(k) - a(k+1)| \u2264 C \u00b7 exp(-m \u00b7 k) for all k, then |a(L) - a(L')| \u2264 C/(1 - exp(-m)) \u00b7 exp(-m \u00b7 L) for L \u2264 L'.  This is the standard Cauchy estimate ",
+      "strategy": "Induction on L' - L, telescoping with triangle inequality,",
+      "reference": "Standard analysis, see e.g. Rudin, Principles, Ch. 3",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "cluster_expansion",
+        "transfer"
+      ],
+      "blocks": [
+        "continuum",
+        "lattice_limit",
+        "renormalization_group"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 257,
+      "name": "theorem schwinger_cauchy",
+      "kind": "theorem",
+      "decl_name": "schwinger_cauchy",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Apply geometric_cauchy_bound to the sequence",
+      "reference": "Standard real analysis",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "cluster_expansion",
+        "transfer"
+      ],
+      "blocks": [
+        "continuum",
+        "lattice_limit",
+        "renormalization_group"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 303,
+      "name": "theorem schwinger_limit_tendsto",
+      "kind": "theorem",
+      "decl_name": "schwinger_limit_tendsto",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "The pointwise limit converges: the defining sequence tends to `schwinger_limit`.  Reference: completeness of \u211d + Cauchy property.",
+      "strategy": "The shifted sequence L \u21a6 S(L+1, n, f) is Cauchy",
+      "reference": "Standard real analysis",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "cluster_expansion",
+        "transfer"
+      ],
+      "blocks": [
+        "continuum",
+        "lattice_limit",
+        "renormalization_group"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
+      "line": 357,
       "name": "def thermodynamic_limit_full",
       "kind": "def",
       "decl_name": "thermodynamic_limit_full",
@@ -24878,7 +25020,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 1
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
@@ -30192,7 +30334,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 1
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
@@ -32369,5 +32511,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 460
+  }
 }
