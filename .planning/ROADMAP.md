@@ -35,7 +35,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. The JSON contains validation results extracted from all Validation/*.lean files with experiment names, values, uncertainties, and pass/fail status
   4. The JSON contains axiom health data (contagion chains, sorry counts, instance sorry counts, True placeholder counts) matching contagion-db
   5. The JSON contains a `generated_at` timestamp and `git_hash` for freshness tracking
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
 - [ ] 01-01: Trust hierarchy and axiom health extraction
