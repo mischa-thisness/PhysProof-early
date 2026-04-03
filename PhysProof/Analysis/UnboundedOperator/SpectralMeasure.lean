@@ -37,6 +37,8 @@ and the normalization E(ℝ) = I.
 
 import PhysProof.Analysis.UnboundedOperator.Spectrum
 import Mathlib.MeasureTheory.Measure.MeasureSpace
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Util.AssertNoSorry
@@ -560,6 +562,150 @@ theorem sum_norm_sq_eq_proj_norm_sq (E : ProjectionValuedMeasure H) (n : ℕ) (x
   intro k hk
   rw [Finset.mem_range] at hk
   rw [dyadicFamily_eq n k hk]
+
+/-! ## Scalar PVM Measure
+
+Given a PVM `E` and a vector `x : H`, the function `S ↦ ‖E(S)x‖²` defines a
+finite positive Borel measure on ℝ. This is the scalar spectral measure μ_x.
+
+The key property is countable additivity: for pairwise disjoint measurable sets S_i,
+  μ_x(⋃ S_i) = Σ μ_x(S_i)
+which follows from:
+1. PVM σ-additivity: E(⋃ S_i)x = Σ E(S_i)x (norm convergence)
+2. Orthogonality: E(S_i)x ⊥ E(S_j)x for i ≠ j (from PVM multiplicativity)
+3. Pythagorean theorem: ‖Σ v_i‖² = Σ ‖v_i‖² for orthogonal v_i
+-/
+
+/-- Infinite Pythagorean theorem for PVM projections: for pairwise disjoint sets S_i,
+‖E(⋃ S_i) x‖² = Σ' ‖E(S_i) x‖². Uses `HasSum` form (‖·‖*‖·‖ convention). -/
+theorem hasSum_norm_sq_proj (E : ProjectionValuedMeasure H) (f : ℕ → Set ℝ)
+    (hf_disj : Pairwise (Disjoint on f)) (x : H) :
+    HasSum (fun i => ‖(E.proj (f i)).toClm x‖ * ‖(E.proj (f i)).toClm x‖)
+      (‖(E.proj (⋃ i, f i)).toClm x‖ * ‖(E.proj (⋃ i, f i)).toClm x‖) := by
+  -- Step 1: The partial sums of E(S_i)x converge to E(⋃ S_i)x in norm (PVM σ-additivity)
+  have htend := E.proj_iUnion_disjoint f hf_disj x
+  -- Step 2: ‖·‖*‖·‖ is continuous, so ‖∑_{i<n} E(S_i)x‖² → ‖E(⋃ S_i)x‖²
+  have hcont : Continuous (fun v : H => ‖v‖ * ‖v‖) :=
+    continuous_norm.mul continuous_norm
+  have hnorm_tend : Filter.Tendsto
+      (fun n => ‖Finset.sum (Finset.range n) (fun i => (E.proj (f i)).toClm x)‖ *
+                ‖Finset.sum (Finset.range n) (fun i => (E.proj (f i)).toClm x)‖)
+      Filter.atTop
+      (nhds (‖(E.proj (⋃ i, f i)).toClm x‖ * ‖(E.proj (⋃ i, f i)).toClm x‖)) :=
+    hcont.continuousAt.tendsto.comp htend
+  -- Step 3: By the Pythagorean theorem (orthogonality of E(S_i)x for disjoint S_i),
+  -- ‖∑_{i<n} E(S_i)x‖² = ∑_{i<n} ‖E(S_i)x‖²
+  have hpyth : ∀ n, ‖Finset.sum (Finset.range n) (fun i => (E.proj (f i)).toClm x)‖ *
+      ‖Finset.sum (Finset.range n) (fun i => (E.proj (f i)).toClm x)‖ =
+      Finset.sum (Finset.range n) (fun i => ‖(E.proj (f i)).toClm x‖ * ‖(E.proj (f i)).toClm x‖) := by
+    intro n
+    apply norm_sq_sum_orthogonal
+    intro i _ j _ hij
+    exact E.inner_proj_disjoint _ _ (hf_disj hij) x x
+  -- Step 4: Combine: partial sums ∑_{i<n} ‖E(S_i)x‖² → ‖E(⋃ S_i)x‖²
+  have htend_sum : Filter.Tendsto
+      (fun n => Finset.sum (Finset.range n)
+        (fun i => ‖(E.proj (f i)).toClm x‖ * ‖(E.proj (f i)).toClm x‖))
+      Filter.atTop
+      (nhds (‖(E.proj (⋃ i, f i)).toClm x‖ * ‖(E.proj (⋃ i, f i)).toClm x‖)) := by
+    have : (fun n => Finset.sum (Finset.range n)
+        (fun i => ‖(E.proj (f i)).toClm x‖ * ‖(E.proj (f i)).toClm x‖)) =
+      (fun n => ‖Finset.sum (Finset.range n) (fun i => (E.proj (f i)).toClm x)‖ *
+                ‖Finset.sum (Finset.range n) (fun i => (E.proj (f i)).toClm x)‖) :=
+      funext (fun n => (hpyth n).symm)
+    rw [this]
+    exact hnorm_tend
+  -- Step 5: For non-negative functions, tendsto of partial sums ↔ HasSum
+  exact (hasSum_iff_tendsto_nat_of_nonneg
+    (fun i => mul_self_nonneg _) _).mpr htend_sum
+
+/-- The scalar PVM set function: `S ↦ ‖E(S)x‖² ∈ ENNReal`.
+This is the raw set function before constructing the measure. -/
+private def scalarPVMSetFn (E : ProjectionValuedMeasure H) (x : H) :
+    ∀ (S : Set ℝ), MeasurableSet S → ENNReal :=
+  fun S _ => ENNReal.ofReal (‖(E.proj S).toClm x‖ * ‖(E.proj S).toClm x‖)
+
+private theorem scalarPVMSetFn_empty (E : ProjectionValuedMeasure H) (x : H) :
+    scalarPVMSetFn E x ∅ MeasurableSet.empty = 0 := by
+  simp only [scalarPVMSetFn]
+  rw [E.proj_empty]
+  simp [OrthogonalProjection.zero, ENNReal.ofReal_eq_zero]
+
+private theorem scalarPVMSetFn_iUnion (E : ProjectionValuedMeasure H) (x : H) :
+    ∀ ⦃f : ℕ → Set ℝ⦄ (hf : ∀ i, MeasurableSet (f i)),
+      Pairwise (Disjoint on f) →
+      scalarPVMSetFn E x (⋃ i, f i) (MeasurableSet.iUnion hf) =
+      ∑' i, scalarPVMSetFn E x (f i) (hf i) := by
+  intro g hg hg_disj
+  simp only [scalarPVMSetFn]
+  -- The HasSum in ℝ gives us Summable + tsum equality
+  have hhas := hasSum_norm_sq_proj E g hg_disj x
+  set F : ℕ → ℝ := fun i =>
+    ‖(E.proj (g i)).toClm x‖ * ‖(E.proj (g i)).toClm x‖ with hF_def
+  -- hhas : HasSum F (‖E(⋃ g_i)x‖ * ‖E(⋃ g_i)x‖)
+  -- Goal: ENNReal.ofReal (‖E(⋃ g_i)x‖ * ‖E(⋃ g_i)x‖) = ∑' i, ENNReal.ofReal (F i)
+  calc ENNReal.ofReal (‖(E.proj (⋃ i, g i)).toClm x‖ *
+        ‖(E.proj (⋃ i, g i)).toClm x‖)
+      = ENNReal.ofReal (∑' i, F i) := by rw [hhas.tsum_eq]
+    _ = ∑' i, ENNReal.ofReal (F i) :=
+        ENNReal.ofReal_tsum_of_nonneg (fun n => mul_self_nonneg _) hhas.summable
+
+/-- The scalar spectral measure μ_x associated to a PVM E and vector x.
+
+Given a projection-valued measure E on a Hilbert space H and a vector x : H,
+the scalar spectral measure is the positive finite Borel measure defined by:
+  μ_x(S) = ‖E(S)x‖²
+
+This measure governs the spectral properties of x with respect to E:
+- The total mass is μ_x(ℝ) = ‖x‖² (since E(ℝ) = I)
+- For the spectral measure of a self-adjoint operator H, μ_x gives the
+  probability distribution of measurement outcomes: μ_x(S) = ⟨x, E(S)x⟩
+  when x is a unit vector (Born rule)
+
+## Key properties
+- μ_x(∅) = 0
+- Countably additive: μ_x(⋃ S_i) = Σ μ_x(S_i) for disjoint S_i
+- μ_x(ℝ) = ‖x‖² (finite measure)
+- μ_x(S) = ‖E(S)x‖² = ⟨x, E(S)x⟩ (since E(S) is an orthogonal projection)
+
+## Physics context
+For the Hamiltonian H with spectral measure E, μ_x(S) = Prob(energy ∈ S | state x).
+The mass gap condition E((0,Δ)) = 0 translates to μ_x((0,Δ)) = 0 for all x.
+-/
+noncomputable def scalarPVMMeasure (E : ProjectionValuedMeasure H) (x : H) :
+    MeasureTheory.Measure ℝ :=
+  Measure.ofMeasurable (scalarPVMSetFn E x)
+    (scalarPVMSetFn_empty E x) (scalarPVMSetFn_iUnion E x)
+
+/-- The scalar PVM measure evaluated on a measurable set equals ‖E(S)x‖². -/
+theorem scalarPVMMeasure_apply (E : ProjectionValuedMeasure H) (x : H)
+    (S : Set ℝ) (hS : MeasurableSet S) :
+    scalarPVMMeasure E x S =
+    ENNReal.ofReal (‖(E.proj S).toClm x‖ * ‖(E.proj S).toClm x‖) := by
+  unfold scalarPVMMeasure
+  rw [Measure.ofMeasurable_apply S hS]
+  rfl
+
+/-- The scalar PVM measure of ∅ is zero. -/
+theorem scalarPVMMeasure_empty (E : ProjectionValuedMeasure H) (x : H) :
+    scalarPVMMeasure E x ∅ = 0 :=
+  measure_empty
+
+/-- The total mass of the scalar PVM measure is ‖x‖². -/
+theorem scalarPVMMeasure_univ (E : ProjectionValuedMeasure H) (x : H) :
+    scalarPVMMeasure E x univ = ENNReal.ofReal (‖x‖ * ‖x‖) := by
+  rw [scalarPVMMeasure_apply E x univ MeasurableSet.univ]
+  congr 1
+  have : E.proj univ = OrthogonalProjection.id := E.proj_univ
+  rw [this]
+  simp [OrthogonalProjection.id]
+
+/-- The scalar PVM measure is a finite measure (total mass = ‖x‖² < ∞). -/
+instance scalarPVMMeasure_isFiniteMeasure (E : ProjectionValuedMeasure H) (x : H) :
+    IsFiniteMeasure (scalarPVMMeasure E x) where
+  measure_univ_lt_top := by
+    rw [scalarPVMMeasure_univ]
+    exact ENNReal.ofReal_lt_top
 
 theorem sum_norm_sq_proj_mono (E : ProjectionValuedMeasure H)
     (n m : ℕ) (hnm : n ≤ m) (x : H) :
