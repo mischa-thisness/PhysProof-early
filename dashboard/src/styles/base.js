@@ -257,15 +257,61 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .modal-close:hover { color:var(--text); border-color:var(--text2); }
 .lean-copy { font-size:12px; color:var(--text3); cursor:pointer; background:none; border:1px solid var(--border); padding:2px 6px; border-radius:3px; font-family:inherit; }
 .lean-copy:hover { color:var(--green); border-color:var(--green); }
-#lean-file-body pre { background:var(--bg2) !important; border-radius:6px; padding:16px; overflow-x:auto; color:var(--text) !important; }
+.lean-modal-content { max-width:1100px !important; }
+#lean-file-body pre { background:var(--bg2) !important; border-radius:6px; padding:0; overflow-x:auto; color:var(--text) !important; }
 #lean-file-body code { background:none !important; }
 #lean-file-body .shiki { background:var(--bg2) !important; }
 .phase-title-link:hover text { opacity:0.8; }
 .phase-title-link:hover rect { opacity:1 !important; }
-.lean-source { white-space:pre !important; overflow-x:auto; }
-.lean-source pre { white-space:pre !important; }
+.lean-source { white-space:pre-wrap !important; word-break:break-word; overflow-x:auto; }
+.lean-source pre { white-space:pre-wrap !important; word-break:break-word; }
 .lean-source .shiki .comment, .lean-source span[style*="color:#6A737D"], .lean-source span[style*="color: #6A737D"] { color:#8b949e !important; }
 .lean-file-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding-right:30px; }
+.lean-toolbar { position:sticky; top:0; z-index:3; background:var(--bg1); padding:6px 0 8px; display:flex; align-items:center; justify-content:space-between; gap:8px; border-bottom:1px solid var(--border); margin-bottom:8px; flex-wrap:wrap; }
+.lean-title { font-size:12px; color:var(--amber); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+.lean-toolbar-controls { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+.lean-search { font-size:11px; padding:3px 8px; border:1px solid var(--border); background:var(--bg2); color:var(--text); border-radius:3px; width:160px; font-family:inherit; outline:none; }
+.lean-search:focus { border-color:var(--blue); }
+.lean-search-count { font-size:10px; color:var(--text3); min-width:40px; }
+.lean-tool-btn { font-size:11px; color:var(--text3); cursor:pointer; background:none; border:1px solid var(--border); padding:2px 6px; border-radius:3px; font-family:inherit; }
+.lean-tool-btn:hover { color:var(--text); border-color:var(--text2); }
+.lean-sorry-bar { display:none; padding:6px 10px; margin-bottom:8px; border-radius:4px; background:var(--bg2); border:1px solid var(--border); font-size:10px; color:var(--text3); }
+.lean-sorry-bar.has-sorrys { display:flex; flex-wrap:wrap; gap:4px; align-items:center; }
+.lean-sorry-badge { display:inline-flex; align-items:center; gap:3px; padding:2px 7px; border-radius:10px; font-size:9px; cursor:pointer; border:1px solid; transition:opacity 0.15s; }
+.lean-sorry-badge:hover { opacity:0.8; }
+.lean-sorry-badge.status-done { color:var(--green); border-color:var(--green); background:rgba(63,185,80,0.08); }
+.lean-sorry-badge.status-open { color:var(--amber); border-color:var(--amber); background:rgba(227,179,65,0.08); }
+.lean-sorry-badge.status-ready { color:var(--blue); border-color:var(--blue); background:rgba(69,136,232,0.08); }
+.lean-sorry-badge.status-blocked { color:var(--red); border-color:var(--red); background:rgba(248,81,73,0.08); }
+.lean-sorry-badge.status-stuck { color:var(--red); border-color:var(--red); background:rgba(248,81,73,0.08); }
+.lean-line { display:flex; min-height:1.6em; }
+.lean-line:hover { background:rgba(255,255,255,0.03); }
+.lean-line-num { display:inline-block; min-width:3.5em; padding:0 8px 0 12px; text-align:right; color:var(--text3); opacity:0.4; user-select:none; flex-shrink:0; cursor:pointer; font-size:inherit; }
+.lean-line-num:hover { opacity:0.8; color:var(--amber); }
+.lean-line-content { flex:1; min-width:0; padding-right:12px; }
+.lean-line.sorry-line { background:rgba(227,179,65,0.06); border-left:2px solid var(--amber); }
+.lean-line.sorry-line-done { background:rgba(63,185,80,0.04); border-left:2px solid var(--green); }
+.lean-line.search-match { background:rgba(227,179,65,0.15); }
+.lean-line.search-current { background:rgba(69,136,232,0.2); }
+.lean-line-annotation { display:inline-flex; align-items:center; gap:4px; float:right; margin-left:8px; }
+.lean-anno-tag { font-size:8px; padding:1px 5px; border-radius:8px; font-weight:600; text-transform:uppercase; letter-spacing:0.03em; }
+.lean-anno-tag.difficulty-trivial { color:#3fb950; background:rgba(63,185,80,0.12); }
+.lean-anno-tag.difficulty-easy { color:#58a6ff; background:rgba(88,166,255,0.12); }
+.lean-anno-tag.difficulty-medium { color:var(--amber); background:rgba(227,179,65,0.12); }
+.lean-anno-tag.difficulty-hard { color:#f85149; background:rgba(248,81,73,0.12); }
+.lean-anno-tag.difficulty-very-hard { color:#f85149; background:rgba(248,81,73,0.18); }
+.lean-anno-tag.difficulty-millennium { color:#bc8cff; background:rgba(188,140,255,0.15); }
+.lean-import-link { color:var(--amber) !important; text-decoration:underline; cursor:pointer; }
+.lean-import-link:hover { color:var(--green) !important; }
+.lean-mathlib-link { color:var(--blue) !important; text-decoration:underline; cursor:pointer; }
+.lean-mathlib-link:hover { color:var(--green) !important; }
+.lean-decl-link { color:var(--green) !important; cursor:pointer; text-decoration:underline dotted; text-underline-offset:2px; }
+.lean-decl-link:hover { text-decoration:underline solid; }
+.lean-ref-link { color:var(--blue) !important; text-decoration:underline; cursor:pointer; }
+.lean-sorry-tooltip { position:absolute; z-index:10; background:var(--bg1); border:1px solid var(--border3); border-radius:6px; padding:8px 12px; font-size:10px; max-width:320px; box-shadow:0 4px 12px rgba(0,0,0,0.3); pointer-events:auto; }
+.lean-sorry-tooltip .tt-name { color:var(--amber); font-weight:600; margin-bottom:4px; }
+.lean-sorry-tooltip .tt-row { color:var(--text3); margin:2px 0; }
+.lean-sorry-tooltip .tt-row b { color:var(--text2); font-weight:600; }
 .modal-body { font-size:11px; color:var(--text-dim); line-height:1.7; white-space:pre-wrap; }
 .modal-body h1,.modal-body h2,.modal-body h3 { color:var(--heading-color); margin:12px 0 4px; }
 #wheeler-essay-modal .modal-body { white-space:normal; }

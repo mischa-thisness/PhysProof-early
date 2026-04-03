@@ -110,12 +110,19 @@ const HTML_BODY = `
 </div>
 
 <div id="lean-file-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content" style="position:relative">
-    <div style="position:sticky;top:0;float:right;display:flex;gap:6px;z-index:2">
-      <button class="lean-copy" id="lean-copy-btn" title="Copy to clipboard">Copy</button>
-      <button class="modal-close" aria-label="Close" onclick="closeModal('lean-file-modal')" style="position:static;float:none">&times;</button>
+  <div class="modal-content lean-modal-content" style="position:relative">
+    <div class="lean-toolbar">
+      <div id="lean-file-title" class="lean-title"></div>
+      <div class="lean-toolbar-controls">
+        <input type="text" id="lean-search-input" class="lean-search" placeholder="Search... (Ctrl+F)" autocomplete="off" />
+        <span id="lean-search-count" class="lean-search-count"></span>
+        <button class="lean-tool-btn" id="lean-font-minus" title="Decrease font size">A-</button>
+        <button class="lean-tool-btn" id="lean-font-plus" title="Increase font size">A+</button>
+        <button class="lean-copy" id="lean-copy-btn" title="Copy to clipboard">Copy</button>
+        <button class="modal-close" aria-label="Close" onclick="closeModal('lean-file-modal')" style="position:static;float:none">&times;</button>
+      </div>
     </div>
-    <div id="lean-file-title" style="font-size:12px;color:var(--amber);font-weight:600;margin-bottom:10px"></div>
+    <div id="lean-sorry-bar" class="lean-sorry-bar"></div>
     <div class="modal-body lean-source" id="lean-file-body" style="font-size:12px;line-height:1.6">Loading...</div>
   </div>
 </div>
@@ -4449,12 +4456,318 @@ function openPhaseNarrative(phase) {
   openModal('phase-narrative-modal');
 }
 
-function openLeanFile(filePath) {
+function focusNode(nodeId) {
+  var target = NODE_MAP[nodeId];
+  if (target) {
+    selectedNode = target;
+    renderDetail();
+    renderDetailInDrawer();
+    openDrawer();
+    renderGraph();
+  }
+}
+
+var leanViewerFontSize = 12;
+var leanViewerCurrentFile = '';
+var leanSearchMatches = [];
+var leanSearchIdx = -1;
+
+function getSorrysForFile(filePath) {
+  var sorrys = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
+  return sorrys.filter(function(s) {
+    if (!s.file) return false;
+    var sFile = s.file.replace(/^PhysProof\//, '');
+    var fp = filePath.replace(/^PhysProof\//, '');
+    return sFile === fp;
+  });
+}
+
+function getNodeForFile(filePath) {
+  var fp = filePath.replace(/^PhysProof\//, '');
+  return NODES.find(function(n) { return n.file === fp; });
+}
+
+function annotateLeanHtml(shikiHtml, rawCode, filePath) {
+  var lines = rawCode.split('\\n');
+  var fileSorrys = getSorrysForFile(filePath);
+  // Build sorry line lookup: line -> [sorry entries]
+  var sorryLineMap = {};
+  fileSorrys.forEach(function(s) {
+    if (s.line) {
+      if (!sorryLineMap[s.line]) sorryLineMap[s.line] = [];
+      sorryLineMap[s.line].push(s);
+    }
+  });
+
+  // Parse Shiki HTML to extract line spans
+  var tmp = document.createElement('div');
+  tmp.innerHTML = shikiHtml;
+  var pre = tmp.querySelector('pre');
+  var code = pre ? pre.querySelector('code') : null;
+  var shikiLines = code ? code.querySelectorAll('.line') : [];
+
+  // Build annotated HTML
+  var out = '<div class="lean-lines">';
+  var numLines = Math.max(lines.length, shikiLines.length);
+  for (var i = 0; i < numLines; i++) {
+    var lineNum = i + 1;
+    var rawLine = lines[i] || '';
+    var sorryEntries = sorryLineMap[lineNum];
+    var hasSorry = rawLine.indexOf('sorry') >= 0 && /\\bsorry\\b/.test(rawLine);
+    var isDoneSorry = hasSorry && sorryEntries && sorryEntries.some(function(s) { return s.status === 'done'; });
+
+    var lineClass = 'lean-line';
+    if (hasSorry && isDoneSorry) lineClass += ' sorry-line-done';
+    else if (hasSorry) lineClass += ' sorry-line';
+
+    var lineContent = shikiLines[i] ? shikiLines[i].innerHTML : esc(rawLine);
+
+    // Annotate imports: PhysProof imports -> open file; Mathlib imports -> docs link
+    lineContent = lineContent.replace(
+      /import\s+(PhysProof\.\S+)/g,
+      function(m, mod) {
+        var fp = mod.replace(/\\./g, '/') + '.lean';
+        return 'import <a class="lean-import-link" onclick="openLeanFile(\\'' + esc(fp) + '\\');return false" href="#" title="Open ' + esc(fp) + '">' + esc(mod) + '</a>';
+      }
+    );
+    lineContent = lineContent.replace(
+      /import\s+(Mathlib\.\S+)/g,
+      function(m, mod) {
+        var url = 'https://leanprover-community.github.io/mathlib4_docs/' + mod.replace(/\\./g, '/') + '.html';
+        return 'import <a class="lean-mathlib-link" href="' + url + '" target="_blank" rel="noopener" title="Mathlib docs: ' + esc(mod) + '">' + esc(mod) + '</a>';
+      }
+    );
+
+    // Annotate REFERENCE comments with clickable URLs
+    lineContent = lineContent.replace(
+      /(https?:\\/\\/[^\\s<"']+)/g,
+      function(url) {
+        return '<a class="lean-ref-link" href="' + url + '" target="_blank" rel="noopener">' + url + '</a>';
+      }
+    );
+
+    // Build annotation badges for sorry lines
+    var annotation = '';
+    if (sorryEntries && sorryEntries.length > 0) {
+      annotation = '<span class="lean-line-annotation">';
+      sorryEntries.forEach(function(s) {
+        var statusCls = 'status-' + (s.status || 'open');
+        var diffCls = s.difficulty ? ' difficulty-' + s.difficulty.replace(/\\s+/g, '-') : '';
+        var tooltipData = esc(JSON.stringify({
+          name: s.name || s.decl_name || '',
+          status: s.status || 'open',
+          difficulty: s.difficulty || '',
+          strategy: s.strategy || '',
+          blocks: s.blocks || [],
+          blocked_by: s.blocked_by || [],
+          description: s.description || '',
+          reference: s.reference || '',
+          attempts: s.attempts || 0
+        }));
+        annotation += '<span class="lean-anno-tag ' + statusCls + '" data-sorry-info="' + tooltipData + '" onclick="showSorryTooltip(event, this)">'
+          + (s.status || 'open') + '</span>';
+        if (s.difficulty) {
+          annotation += '<span class="lean-anno-tag' + diffCls + '">' + esc(s.difficulty) + '</span>';
+        }
+      });
+      annotation += '</span>';
+    }
+
+    out += '<div class="lean-line" data-line="' + lineNum + '">'
+      + '<span class="lean-line-num" onclick="copyLineRef(' + lineNum + ')" title="Line ' + lineNum + '">' + lineNum + '</span>'
+      + '<span class="lean-line-content">' + lineContent + annotation + '</span>'
+      + '</div>';
+  }
+  out += '</div>';
+  return out;
+}
+
+function renderSorryBar(filePath) {
+  var bar = document.getElementById('lean-sorry-bar');
+  var fileSorrys = getSorrysForFile(filePath);
+  if (fileSorrys.length === 0) {
+    bar.className = 'lean-sorry-bar';
+    bar.innerHTML = '';
+    return;
+  }
+
+  var done = fileSorrys.filter(function(s) { return s.status === 'done'; }).length;
+  var open = fileSorrys.length - done;
+  var node = getNodeForFile(filePath);
+
+  var html = '<span style="margin-right:6px;color:var(--text2);font-weight:600">'
+    + fileSorrys.length + ' sorrys</span>'
+    + '<span class="lean-sorry-badge status-done">' + done + ' done</span>'
+    + '<span class="lean-sorry-badge status-open">' + open + ' open</span>';
+
+  if (node) {
+    html += '<span style="margin-left:auto;font-size:9px">'
+      + '<a href="#" onclick="focusNode(\\'' + esc(node.id) + '\\');closeModal(\\'lean-file-modal\\');return false" '
+      + 'style="color:var(--blue);text-decoration:underline" title="Show on graph">'
+      + esc(node.label) + ' (Phase ' + node.phase + ')</a></span>';
+  }
+
+  fileSorrys.forEach(function(s) {
+    if (s.status !== 'done' && s.line) {
+      var statusCls = 'status-' + (s.status || 'open');
+      html += '<span class="lean-sorry-badge ' + statusCls + '" onclick="scrollToLeanLine(' + s.line + ')" title="' + esc(s.name || s.decl_name || '') + ' (line ' + s.line + ')">'
+        + 'L' + s.line + ' ' + esc((s.name || s.decl_name || '').split('.').pop() || ('line ' + s.line))
+        + '</span>';
+    }
+  });
+
+  bar.className = 'lean-sorry-bar has-sorrys';
+  bar.innerHTML = html;
+}
+
+function showSorryTooltip(evt, el) {
+  evt.stopPropagation();
+  // Remove existing tooltip
+  var existing = document.querySelector('.lean-sorry-tooltip');
+  if (existing) existing.remove();
+
+  var info = JSON.parse(el.getAttribute('data-sorry-info'));
+  var html = '<div class="tt-name">' + esc(info.name) + '</div>';
+  html += '<div class="tt-row"><b>Status:</b> ' + esc(info.status) + '</div>';
+  if (info.difficulty) html += '<div class="tt-row"><b>Difficulty:</b> ' + esc(info.difficulty) + '</div>';
+  if (info.description) html += '<div class="tt-row"><b>Description:</b> ' + esc(info.description) + '</div>';
+  if (info.strategy) html += '<div class="tt-row"><b>Strategy:</b> ' + esc(info.strategy) + '</div>';
+  if (info.reference) html += '<div class="tt-row"><b>Reference:</b> ' + esc(info.reference) + '</div>';
+  if (info.attempts) html += '<div class="tt-row"><b>Attempts:</b> ' + info.attempts + '</div>';
+  if (info.blocks && info.blocks.length) html += '<div class="tt-row"><b>Blocks:</b> ' + info.blocks.map(esc).join(', ') + '</div>';
+  if (info.blocked_by && info.blocked_by.length) html += '<div class="tt-row"><b>Blocked by:</b> ' + info.blocked_by.map(esc).join(', ') + '</div>';
+
+  var tip = document.createElement('div');
+  tip.className = 'lean-sorry-tooltip';
+  tip.innerHTML = html;
+  document.getElementById('lean-file-body').appendChild(tip);
+
+  var rect = el.getBoundingClientRect();
+  var bodyRect = document.getElementById('lean-file-body').getBoundingClientRect();
+  tip.style.top = (rect.bottom - bodyRect.top + 4) + 'px';
+  tip.style.left = Math.min(rect.left - bodyRect.left, bodyRect.width - 330) + 'px';
+
+  // Close on next click anywhere
+  setTimeout(function() {
+    document.addEventListener('click', function closeTip() {
+      tip.remove();
+      document.removeEventListener('click', closeTip);
+    }, { once: true });
+  }, 0);
+}
+
+function scrollToLeanLine(lineNum) {
+  var el = document.querySelector('.lean-line[data-line="' + lineNum + '"]');
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.style.transition = 'background 0.3s';
+    el.style.background = 'rgba(69,136,232,0.2)';
+    setTimeout(function() { el.style.background = ''; }, 2000);
+  }
+}
+
+function copyLineRef(lineNum) {
+  var ref = leanViewerCurrentFile + ':' + lineNum;
+  navigator.clipboard.writeText(ref).then(function() {
+    var el = document.querySelector('.lean-line[data-line="' + lineNum + '"] .lean-line-num');
+    if (el) {
+      var orig = el.textContent;
+      el.textContent = 'copied';
+      el.style.color = 'var(--green)';
+      el.style.opacity = '1';
+      setTimeout(function() { el.textContent = orig; el.style.color = ''; el.style.opacity = ''; }, 1200);
+    }
+  });
+}
+
+function leanSearchInFile(query) {
+  leanSearchMatches = [];
+  leanSearchIdx = -1;
+  var allLines = document.querySelectorAll('#lean-file-body .lean-line');
+  allLines.forEach(function(el) { el.classList.remove('search-match', 'search-current'); });
+
+  var countEl = document.getElementById('lean-search-count');
+  if (!query || query.length < 2) {
+    countEl.textContent = '';
+    return;
+  }
+
+  var lowerQ = query.toLowerCase();
+  allLines.forEach(function(el) {
+    var text = el.textContent.toLowerCase();
+    if (text.indexOf(lowerQ) >= 0) {
+      el.classList.add('search-match');
+      leanSearchMatches.push(el);
+    }
+  });
+
+  countEl.textContent = leanSearchMatches.length + ' match' + (leanSearchMatches.length !== 1 ? 'es' : '');
+  if (leanSearchMatches.length > 0) {
+    leanSearchIdx = 0;
+    leanSearchMatches[0].classList.add('search-current');
+    leanSearchMatches[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+function leanSearchNext() {
+  if (leanSearchMatches.length === 0) return;
+  leanSearchMatches[leanSearchIdx].classList.remove('search-current');
+  leanSearchIdx = (leanSearchIdx + 1) % leanSearchMatches.length;
+  leanSearchMatches[leanSearchIdx].classList.add('search-current');
+  leanSearchMatches[leanSearchIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+  document.getElementById('lean-search-count').textContent = (leanSearchIdx + 1) + '/' + leanSearchMatches.length;
+}
+
+function renderLeanFile(code, filePath) {
+  var body = document.getElementById('lean-file-body');
+  body.setAttribute('data-raw', code);
+  leanViewerCurrentFile = filePath;
+
+  function finishRender(shikiHtml) {
+    body.innerHTML = annotateLeanHtml(shikiHtml, code, filePath);
+    body.style.fontSize = leanViewerFontSize + 'px';
+    renderSorryBar(filePath);
+    // Check URL hash for line jump
+    var hashLine = parseInt(location.hash.replace('#L', ''), 10);
+    if (hashLine > 0) scrollToLeanLine(hashLine);
+  }
+
+  if (shikiHighlighter) {
+    finishRender(shikiHighlighter.codeToHtml(code, { lang: 'lean4', theme: shikiTheme() }));
+    return;
+  }
+  body.innerHTML = '<span style="color:var(--text3)">Loading syntax highlighter...</span>';
+  import('https://esm.sh/shiki@3.4.2').then(function(mod) {
+    return mod.createHighlighter({ themes: ['github-dark', 'github-light'], langs: ['lean4'] });
+  }).then(function(hl) {
+    shikiHighlighter = hl;
+    finishRender(hl.codeToHtml(code, { lang: 'lean4', theme: shikiTheme() }));
+  }).catch(function() {
+    // Fallback: plain pre with line numbers
+    var fallbackHtml = '<pre><code>' + code.split('\\n').map(function(l) { return '<span class="line">' + esc(l) + '</span>'; }).join('\\n') + '</code></pre>';
+    finishRender(fallbackHtml);
+  });
+}
+
+function openLeanFile(filePath, jumpToLine) {
   var body = document.getElementById('lean-file-body');
   var title = document.getElementById('lean-file-title');
   title.textContent = filePath;
   body.innerHTML = '<span style="color:var(--text3)">Loading...</span>';
+  document.getElementById('lean-sorry-bar').className = 'lean-sorry-bar';
+  document.getElementById('lean-sorry-bar').innerHTML = '';
+  document.getElementById('lean-search-input').value = '';
+  document.getElementById('lean-search-count').textContent = '';
+  leanSearchMatches = [];
+  leanSearchIdx = -1;
   openModal('lean-file-modal');
+
+  // Update URL hash for shareable link
+  if (history.replaceState) {
+    var hashVal = '?file=' + encodeURIComponent(filePath);
+    if (jumpToLine) hashVal += '#L' + jumpToLine;
+    history.replaceState(null, '', hashVal);
+  }
 
   fetch('/api/file?path=' + encodeURIComponent(filePath))
     .then(function(r) {
@@ -4462,24 +4775,8 @@ function openLeanFile(filePath) {
       return r.text();
     })
     .then(function(code) {
-      // Store raw code for copy button
-      body.setAttribute('data-raw', code);
-      // Try Shiki highlighting
-      if (shikiHighlighter) {
-        body.innerHTML = shikiHighlighter.codeToHtml(code, { lang: 'lean4', theme: shikiTheme() });
-        return;
-      }
-      // Load Shiki on first use (both themes for light/dark switching)
-      body.innerHTML = '<span style="color:var(--text3)">Loading syntax highlighter...</span>';
-      import('https://esm.sh/shiki@3.4.2').then(function(mod) {
-        return mod.createHighlighter({ themes: ['github-dark', 'github-light'], langs: ['lean4'] });
-      }).then(function(hl) {
-        shikiHighlighter = hl;
-        body.innerHTML = hl.codeToHtml(code, { lang: 'lean4', theme: shikiTheme() });
-      }).catch(function() {
-        // Fallback: plain pre
-        body.innerHTML = '<pre style="color:var(--text);white-space:pre-wrap">' + esc(code) + '</pre>';
-      });
+      renderLeanFile(code, filePath);
+      if (jumpToLine) setTimeout(function() { scrollToLeanLine(jumpToLine); }, 300);
     })
     .catch(function(err) {
       body.innerHTML = '<span style="color:var(--red)">' + esc(err.message) + '</span>';
@@ -4499,6 +4796,74 @@ if (leanCopyBtn) leanCopyBtn.addEventListener('click', function() {
     });
   }
 });
+
+// Font size controls
+(function() {
+  var plus = document.getElementById('lean-font-plus');
+  var minus = document.getElementById('lean-font-minus');
+  if (plus) plus.addEventListener('click', function() {
+    leanViewerFontSize = Math.min(leanViewerFontSize + 1, 20);
+    var body = document.getElementById('lean-file-body');
+    if (body) body.style.fontSize = leanViewerFontSize + 'px';
+  });
+  if (minus) minus.addEventListener('click', function() {
+    leanViewerFontSize = Math.max(leanViewerFontSize - 1, 8);
+    var body = document.getElementById('lean-file-body');
+    if (body) body.style.fontSize = leanViewerFontSize + 'px';
+  });
+})();
+
+// Search handler
+(function() {
+  var input = document.getElementById('lean-search-input');
+  if (!input) return;
+  var debounce = null;
+  input.addEventListener('input', function() {
+    clearTimeout(debounce);
+    debounce = setTimeout(function() { leanSearchInFile(input.value); }, 200);
+  });
+  input.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') { e.preventDefault(); leanSearchNext(); }
+    if (e.key === 'Escape') {
+      input.value = '';
+      leanSearchInFile('');
+      input.blur();
+    }
+  });
+})();
+
+// Ctrl+F override inside lean modal
+document.addEventListener('keydown', function(e) {
+  var modal = document.getElementById('lean-file-modal');
+  if (modal && modal.style.display === 'flex' && e.ctrlKey && e.key === 'f') {
+    e.preventDefault();
+    var input = document.getElementById('lean-search-input');
+    if (input) input.focus();
+  }
+});
+
+// URL-based file opening on page load
+(function() {
+  var params = new URLSearchParams(window.location.search);
+  var fileParam = params.get('file');
+  if (fileParam) {
+    var lineMatch = window.location.hash.match(/^#L(\\d+)$/);
+    var jumpLine = lineMatch ? parseInt(lineMatch[1], 10) : null;
+    // Delay to let app initialize
+    setTimeout(function() { openLeanFile(fileParam, jumpLine); }, 1000);
+  }
+})();
+
+// Clean up URL when closing lean modal
+var origCloseModal = typeof closeModal === 'function' ? closeModal : null;
+if (origCloseModal) {
+  closeModal = function(id) {
+    if (id === 'lean-file-modal' && history.replaceState) {
+      history.replaceState(null, '', window.location.pathname);
+    }
+    return origCloseModal(id);
+  };
+}
 
 function renderLegend() {
   var legendEl = document.getElementById("legend");

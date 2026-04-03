@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-02T23:19:32.734316",
+  "generated": "2026-04-02T23:51:10.607471",
   "stats": {
-    "total": 130,
-    "total_sorry_tokens": 182,
+    "total": 132,
+    "total_sorry_tokens": 184,
     "done": 501,
     "vacuous": 0,
-    "ready": 130,
+    "ready": 132,
     "blocked": 0,
     "stuck": 0,
     "in_progress": 0,
@@ -29,16 +29,16 @@
         "done_tokens": 124
       },
       "3": {
-        "open": 31,
+        "open": 32,
         "done": 75,
-        "open_tokens": 59,
+        "open_tokens": 60,
         "done_tokens": 75
       },
       "4": {
-        "open": 18,
-        "done": 51,
-        "open_tokens": 18,
-        "done_tokens": 51
+        "open": 19,
+        "done": 57,
+        "open_tokens": 19,
+        "done_tokens": 57
       },
       "5": {
         "open": 4,
@@ -17411,7 +17411,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 246,
+      "line": 249,
       "name": "def poincareActTestFn",
       "kind": "def",
       "decl_name": "poincareActTestFn",
@@ -17463,7 +17463,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 374,
+      "line": 377,
       "name": "structure WightmanTheory",
       "kind": "structure",
       "decl_name": "WightmanTheory",
@@ -17505,7 +17505,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 604,
+      "line": 607,
       "name": "def schwingerDysonCondition",
       "kind": "def",
       "decl_name": "schwingerDysonCondition",
@@ -17547,7 +17547,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 642,
+      "line": 645,
       "name": "def WightmanTheory.hasClassicalLimit",
       "kind": "def",
       "decl_name": "WightmanTheory.hasClassicalLimit",
@@ -17599,7 +17599,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 708,
+      "line": 711,
       "name": "def wightmanFunction",
       "kind": "def",
       "decl_name": "wightmanFunction",
@@ -17623,6 +17623,52 @@
         "mass_gap_def",
         "mass_gap_impossible",
         "os_recon",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 826,
+      "name": "theorem WightmanTheory.isNonGaussian_implies_isNontrivial",
+      "kind": "theorem",
+      "decl_name": "WightmanTheory.isNonGaussian_implies_isNontrivial",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Contrapositive. If NOT isNontrivial, then for all alpha, f,",
+      "reference": "Streater & Wightman, PCT, Ch. 3; Glimm & Jaffe Ch. 6",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "leandojo_audit",
+        "ovd",
+        "poincare",
+        "spectral_thm",
+        "wightman"
+      ],
+      "blocks": [
+        "cpt_theorem",
+        "digital_physics",
+        "epstein_glaser",
+        "free_field",
+        "haag_kastler",
+        "mass_gap_def",
+        "mass_gap_impossible",
+        "os_recon",
+        "wick_rotation",
         "ym_mass_gap"
       ],
       "attempts": 0,
@@ -20633,6 +20679,37 @@
       ],
       "attempts": 0,
       "last_attempt": "2026-04-02T22:08:43.141042",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 357,
+      "name": "theorem partitionFunction_SU2_summable",
+      "kind": "theorem",
+      "decl_name": "partitionFunction_SU2_summable",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "Each term of the partition function is nonneg.",
+      "strategy": "Compare with geometric series. For j >= 1, each term is bounded",
+      "reference": "Witten (1991), Section 2; standard comparison test",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "lattice_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -29637,7 +29714,7 @@
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 0
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -29661,7 +29738,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "body": "# Wightman Axioms\n\n## Research by Gemini\n\n**What it is:** The first major attempt to put continuum QFT on a mathematically rigorous footing in Minkowski spacetime. The fields are defined strictly as **Operator-Valued Distributions** (OVDs) acting on a Hilbert space, rather than simple functions. It dictates rules like relativistic covariance, microcausality (fields commute at spacelike separations), and the spectrum condition (energy $\\ge 0$).\n\n**Role in PhysProof:** Standard physics textbooks play fast and loose with infinities. Wightman axioms are required to formalize what a Yang-Mills field *is* in Lean without causing logical contradictions.\n\nThe Wightman axioms are the rigorous mathematical foundation for relativistic\nquantum field theory. Formulated by Arthur Wightman in the 1950s, they specify\nexactly what it means to have a mathematically well-defined QFT on Minkowski\nspacetime. The Clay Millennium Prize problem on Yang-Mills existence and mass\ngap asks for a non-trivial Wightman theory with gauge group SU(3) and a\nspectral gap above the vacuum.\n\nHistorically, physicists worked with perturbative expansions (Feynman diagrams)\nthat, while spectacularly successful for QED, lack rigorous mathematical\nfoundations. The Wightman axioms provide the target: any rigorous construction\nof a QFT must produce a structure satisfying these axioms.\n\n## The 7 Wightman axioms\n\n**W0 -- Hilbert space:** There is a separable complex Hilbert space H.\n**W1 -- Vacuum:** There is a unique unit vector Omega in H invariant under Poincare.\n**W2 -- Poincare covariance:** Strongly-continuous unitary representation on H.\n**W3 -- Spectral condition:** Energy-momentum spectrum in the forward light cone.\n**W4 -- Field operators:** Operator-valued tempered distributions phi(f).\n**W5 -- Regularity:** Fields defined on a common dense invariant domain D in H.\n**W6 -- Covariance:** Fields transform under Poincare by spin representation.\n**W7 -- Locality (microcausality):** Spacelike-separated fields commute (bosons) or anticommute (fermions).\n\n## Main definitions\n\n- `WightmanTheory`          : a structure packaging all 7 axioms + vacuum uniqueness\n- `hasMassGap`              : the Hamiltonian has a gap Delta > 0 above the vacuum\n- `isNontrivial`            : the theory is not just the Fock vacuum\n- `hasClassicalLimit`       : the theory arises from a classical action (with EL operator)\n- `schwingerDysonCondition` : EL operator connects quantum 2-point to classical field eqs\n- `smearedWightmanFunction` : the smeared n-point function (fully defined)\n- `wightmanFunction`        : the pointwise distributional kernel (sorry, needs nuclear thm)\n- `applyFieldOps`           : iterate field operators on a domain vector\n\n## Sorry status\n\nThe `WightmanTheory` structure itself is sorry-free (it is a structure, not a proof).\nThe `wightmanFunction` distributional kernel requires the Schwartz nuclear theorem.\nThe `schwingerDysonCondition` is sorry'd (distributional calculus not yet formalized).\nThe `hasClassicalLimit` 4th conjunct references `schwingerDysonCondition` (sorry'd Prop).\nThe remaining constructions (`hasMassGap`, `isNontrivial`,\n`smearedWightmanFunction`, `applyFieldOps`) are fully defined with no sorrys.",
+      "body": "# Wightman Axioms\n\n## Research by Gemini\n\n**What it is:** The first major attempt to put continuum QFT on a mathematically rigorous footing in Minkowski spacetime. The fields are defined strictly as **Operator-Valued Distributions** (OVDs) acting on a Hilbert space, rather than simple functions. It dictates rules like relativistic covariance, microcausality (fields commute at spacelike separations), and the spectrum condition (energy $\\ge 0$).\n\n**Role in PhysProof:** Standard physics textbooks play fast and loose with infinities. Wightman axioms are required to formalize what a Yang-Mills field *is* in Lean without causing logical contradictions.\n\nThe Wightman axioms are the rigorous mathematical foundation for relativistic\nquantum field theory. Formulated by Arthur Wightman in the 1950s, they specify\nexactly what it means to have a mathematically well-defined QFT on Minkowski\nspacetime. The Clay Millennium Prize problem on Yang-Mills existence and mass\ngap asks for a non-trivial Wightman theory with gauge group SU(3) and a\nspectral gap above the vacuum.\n\nHistorically, physicists worked with perturbative expansions (Feynman diagrams)\nthat, while spectacularly successful for QED, lack rigorous mathematical\nfoundations. The Wightman axioms provide the target: any rigorous construction\nof a QFT must produce a structure satisfying these axioms.\n\n## The 7 Wightman axioms\n\n**W0 -- Hilbert space:** There is a separable complex Hilbert space H.\n**W1 -- Vacuum:** There is a unique unit vector Omega in H invariant under Poincare.\n**W2 -- Poincare covariance:** Strongly-continuous unitary representation on H.\n**W3 -- Spectral condition:** Energy-momentum spectrum in the forward light cone.\n**W4 -- Field operators:** Operator-valued tempered distributions phi(f).\n**W5 -- Regularity:** Fields defined on a common dense invariant domain D in H.\n**W6 -- Covariance:** Fields transform under Poincare by spin representation.\n**W7 -- Locality (microcausality):** Spacelike-separated fields commute (bosons) or anticommute (fermions).\n\n## Main definitions\n\n- `WightmanTheory`          : a structure packaging all 7 axioms + vacuum uniqueness\n- `hasMassGap`              : the Hamiltonian has a gap Delta > 0 above the vacuum\n- `isNontrivial`            : the theory is not just the Fock vacuum\n- `isNonGaussian`           : the theory is not a free field (W_4^c /= 0)\n- `hasClassicalLimit`       : the theory arises from a classical action (with EL operator)\n- `schwingerDysonCondition` : EL operator connects quantum 2-point to classical field eqs\n- `smearedWightmanFunction` : the smeared n-point function (fully defined)\n- `wightmanFunction`        : the pointwise distributional kernel (sorry, needs nuclear thm)\n- `applyFieldOps`           : iterate field operators on a domain vector\n- `fourthHaarMoment_SUN`    : C_4(N) = <|tr U|^4>_Haar for SU(N), group-theoretic witness\n\n## Sorry status\n\nThe `WightmanTheory` structure itself is sorry-free (it is a structure, not a proof).\nThe `wightmanFunction` distributional kernel requires the Schwartz nuclear theorem.\nThe `schwingerDysonCondition` is sorry'd (distributional calculus not yet formalized).\nThe `hasClassicalLimit` 4th conjunct references `schwingerDysonCondition` (sorry'd Prop).\nThe `isNonGaussian_implies_isNontrivial` theorem is sorry'd (needs contrapositive argument).\nThe remaining constructions (`hasMassGap`, `isNontrivial`, `isNonGaussian`,\n`smearedWightmanFunction`, `applyFieldOps`, `fourthHaarMoment_*`) are fully defined.",
       "id": "wightman",
       "label": "Wightman Axioms",
       "phase": 3,
@@ -30726,6 +30803,61 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
+      "sorry_count": 1
+    },
+    {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "body": "# 2D Yang-Mills Theory: Exact Solution and Mass Gap\n\nTwo-dimensional Yang-Mills theory with gauge group SU(N) is exactly solvable.\nThis file formalizes the exact solution, providing a closed-form expression for\nthe mass gap that validates the transfer matrix infrastructure developed in\nthe constructive QFT pipeline.\n\n## Physics background\n\nIn 2D, Yang-Mills theory has no propagating degrees of freedom (no transverse\ngluons), making the theory exactly solvable. The key results are:\n\n1. **Partition function** (Migdal 1975): On a cylinder of area A = L * T,\n   Z = sum_R (dim R)^2 exp(-g^2 C_2(R) A / (2N))\n   where the sum runs over irreducible representations R of SU(N).\n\n2. **Transfer matrix eigenvalues**: The transfer matrix T propagating states\n   by one time step dt has eigenvalues\n   lambda_R = exp(-g^2 C_2(R) dt / 2)\n   labeled by irreducible representations R.\n\n3. **Mass gap** (= spectral gap of -log T):\n   Delta = g^2/2 * (C_2(adj) - C_2(trivial)) = g^2/2 * N = g^2 N / 2\n\n4. **SU(2) specialization**: For SU(2), representations are labeled by spin j,\n   with C_2(j) = j(j+1) and dim = 2j+1. The adjoint is j=1, so\n   Delta = g^2/2 * (1*2 - 0) = g^2.\n\n## Role in PhysProof\n\nThis module serves as a **validation target** for the constructive QFT pipeline:\n- The transfer matrix eigenvalues here should match the general framework in\n  `PhysProof.Constructive.TransferMatrix`\n- The mass gap formula validates that -log(lambda_1/lambda_0) correctly\n  recovers the spectral gap\n- The exact solvability means we can prove the mass gap is strictly positive\n  without any sorry -- a benchmark for the full 4D proof strategy\n\n## Main results\n\n* `quadraticCasimir_SU2` -- C_2(j) = j(j+1) for SU(2) spin-j representation\n* `transferMatrixEigenvalue_SU2` -- lambda_j = exp(-g^2 j(j+1) / 2)\n* `massGap_2D_SU2` -- Delta = g^2 for SU(2)\n* `massGap_2D_SUN` -- Delta = g^2 N / 2 for SU(N)\n* `massGap_2D_SUN_pos` -- Delta > 0 when g > 0 and N > 0\n* `transferMatrix_eigenvalue_pos` -- All eigenvalues are strictly positive\n* `transferMatrix_eigenvalue_ordered` -- lambda_0 > lambda_1 for g > 0\n* `transferMatrix_gap_eq_massGap` -- -log(lambda_1/lambda_0) = Delta\n\n## References\n\n* Migdal, \"Recursion equations in gauge field theories\", Phys. Lett. B 69 (1975)\n* Witten, \"On quantum gauge theories in two dimensions\", Commun. Math. Phys. 141 (1991)\n* Eriksson, \"Master Map audit paper\", arXiv:2602.0117v2",
+      "id": "yangmills_2d",
+      "label": "2D Yang-Mills",
+      "phase": 4,
+      "difficulty": "medium",
+      "blocks": [
+        "lattice_gap"
+      ],
+      "blockedBy": [],
+      "desc": "2D SU(N) Yang-Mills exact solution with closed-form mass gap",
+      "relevance": "2D YM is exactly solvable via the Migdal heat kernel formula. The partition function on a cylinder decomposes into a sum over irreducible representations weighted by exp(-g^2 C_2(R) A / 2N). The transfer matrix eigenvalues are exactly exp(-g^2 C_2(j) / 2), giving a closed-form mass gap Delta = g^2 N / 2. This validates the transfer matrix infrastructure and provides a benchmark for the constructive QFT pipeline.",
+      "diffRationale": "Most definitions are direct and most proofs use standard Mathlib lemmas for exp/log. The key theorems (positivity, eigenvalue ordering, gap formula) follow from monotonicity of exp and elementary algebra on quadratic Casimir values.",
+      "integrity": "0",
+      "findings": "0",
+      "contagion": "0",
+      "ref": "Eriksson (2602.0117v2), Migdal (1975), Witten (1991)",
+      "url": "https://arxiv.org/abs/2602.0117v2",
+      "links": [
+        {
+          "title": "Eriksson Master Map audit",
+          "url": "https://arxiv.org/abs/2602.0117v2",
+          "type": "paper"
+        },
+        {
+          "title": "Migdal heat kernel (1975)",
+          "url": "https://doi.org/10.1016/0370-2693(75)90448-2",
+          "type": "paper"
+        },
+        {
+          "title": "Witten, On quantum gauge theories in 2D (1991)",
+          "url": "https://doi.org/10.1007/BF02100009",
+          "type": "paper"
+        },
+        {
+          "title": "Transfer matrix method (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Transfer-matrix_method_(statistical_mechanics)",
+          "type": "wiki"
+        },
+        {
+          "title": "Real.exp (Mathlib)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Exp.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Real.log (Mathlib)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/Log/Basic.html",
+          "type": "mathlib"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "ready",
       "sorry_count": 1
     },
     {

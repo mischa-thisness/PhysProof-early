@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-02T23:19:32.284499",
+  "generated": "2026-04-02T23:51:10.174590",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -1275,6 +1275,62 @@
       "signature": "def SU_into_SL (n : \u2115) (A : SpecialUnitaryGroup n) : Matrix.SpecialLinearGroup (Fin n) \u2102",
       "hash": "cd2f486fbc067810"
     },
+    "bakryEmeryCurvature_SUN": {
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 3504,
+      "kind": "def",
+      "signature": "def bakryEmeryCurvature_SUN (N : \u2115) : \u211d := N / 4 /",
+      "hash": "f7eb03b0e872eb75"
+    },
+    "bakryEmeryCurvature_SUN_pos": {
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 3507,
+      "kind": "theorem",
+      "signature": "theorem bakryEmeryCurvature_SUN_pos (N : \u2115) (hN : 1 \u2264 N) : 0 < bakryEmeryCurvature_SUN N",
+      "hash": "260d1ca6f460c250"
+    },
+    "logSobolevConstant_SUN": {
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 3514,
+      "kind": "def",
+      "signature": "def logSobolevConstant_SUN (N : \u2115) : \u211d := bakryEmeryCurvature_SUN N /",
+      "hash": "74a89171b7c13aca"
+    },
+    "logSobolevConstant_eq_curvature": {
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 3517,
+      "kind": "theorem",
+      "signature": "theorem logSobolevConstant_eq_curvature (N : \u2115) : logSobolevConstant_SUN N = bakryEmeryCurvature_SUN N",
+      "hash": "8273bb6e196634f4"
+    },
+    "logSobolevConstant_SUN_pos": {
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 3521,
+      "kind": "theorem",
+      "signature": "theorem logSobolevConstant_SUN_pos (N : \u2115) (hN : 1 \u2264 N) : 0 < logSobolevConstant_SUN N",
+      "hash": "910a260f4649ded3"
+    },
+    "bakryEmeryCurvature_SU2": {
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 3526,
+      "kind": "theorem",
+      "signature": "theorem bakryEmeryCurvature_SU2 : bakryEmeryCurvature_SUN 2 = 1 / 2",
+      "hash": "9422a5fa8c420a42"
+    },
+    "bakryEmeryCurvature_SU3": {
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 3531,
+      "kind": "theorem",
+      "signature": "theorem bakryEmeryCurvature_SU3 : bakryEmeryCurvature_SUN 3 = 3 / 4",
+      "hash": "0d864f9a29726ad4"
+    },
+    "killingFormCoefficient_SUN": {
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 3537,
+      "kind": "def",
+      "signature": "def killingFormCoefficient_SUN (N : \u2115) : \u211d := 2 * N",
+      "hash": "95e7b6d2a9b694cb"
+    },
     "LieGroupRep": {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
       "line": 100,
@@ -1620,7 +1676,7 @@
     },
     "wightmanFunction": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 708,
+      "line": 711,
       "kind": "def",
       "signature": "noncomputable def wightmanFunction {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (n : \u2115) (_alpha : Fin n \u2192 FI) : (Fin n \u2192 MinkowskiSpace) \u2192 \u2102",
       "hash": "e2dce64a87e1d906"
@@ -11621,6 +11677,69 @@
       "signature": "theorem wightman_to_haagKastler {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type u} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) : \u2203 hk : HKTheory.{u, u}, \u2200 \u0394 : \u211d, qft.hasMassGap \u0394 \u2192 hk.hasMassGap \u0394",
       "hash": "274f9c02f44770e1"
     },
+    "ExponentialClustering": {
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 573,
+      "kind": "def",
+      "signature": "def ExponentialClustering (m : \u211d) (\u03b7 : \u211d \u2192 \u211d) : Prop := 0 < m \u2227 (\u2200 r, 0 \u2264 \u03b7 r) \u2227 \u2200 r, 0 < r \u2192 \u03b7 r \u2264 Real.exp (-m * r) /",
+      "hash": "4cf911e22d5e5f7c"
+    },
+    "SplitProperty": {
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 601,
+      "kind": "structure",
+      "signature": "structure SplitProperty (hk : HKTheory) where /",
+      "hash": "f74e1de36d09c60f"
+    },
+    "petzRecoveryBound": {
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 633,
+      "kind": "def",
+      "signature": "noncomputable def petzRecoveryBound (m C : \u211d) (r : \u211d) : \u211d := C * Real.exp (-2 * m * r) /",
+      "hash": "0bbe7d8530aaf8ba"
+    },
+    "validityThreshold": {
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 644,
+      "kind": "def",
+      "signature": "noncomputable def validityThreshold (m \u03b5 \u03b4 : \u211d) : \u211d := -(1 / m) * Real.log (Real.sqrt \u03b5 - \u03b4) /",
+      "hash": "2f76b254908acf84"
+    },
+    "petzRecoveryBound_pos": {
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 650,
+      "kind": "theorem",
+      "signature": "theorem petzRecoveryBound_pos {m C r : \u211d} (hC : 0 < C) : 0 < petzRecoveryBound m C r",
+      "hash": "e4d06b43686821db"
+    },
+    "petzRecoveryBound_antitone": {
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 664,
+      "kind": "theorem",
+      "signature": "theorem petzRecoveryBound_antitone {m C : \u211d} (hm : 0 < m) (hC : 0 < C) : Antitone (petzRecoveryBound m C)",
+      "hash": "048d78682d731de5"
+    },
+    "massGap_implies_clustering_implies_recovery": {
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 708,
+      "kind": "theorem",
+      "signature": "theorem massGap_implies_clustering_implies_recovery (_hk : HKTheory) (m C : \u211d) (\u03b7 : \u211d \u2192 \u211d) (_hclust : ExponentialClustering m \u03b7) (_hC : 0 < C) :",
+      "hash": "e6f4d7d22d827123"
+    },
+    "clustering_squared_bound": {
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 724,
+      "kind": "theorem",
+      "signature": "theorem clustering_squared_bound {m : \u211d} {\u03b7 : \u211d \u2192 \u211d} (hclust : ExponentialClustering m \u03b7) {r : \u211d} (hr : 0 < r) : \u03b7 r ^ 2 \u2264 Real.exp (-2 * m * r)",
+      "hash": "54a2dc2912745d7a"
+    },
+    "massGap_information_bridge": {
+      "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
+      "line": 768,
+      "kind": "theorem",
+      "signature": "theorem massGap_information_bridge (hk : HKTheory) (\u0394 : \u211d) (h\u0394 : hk.hasMassGap \u0394) :",
+      "hash": "0e2beb6fd4fe6fa6"
+    },
     "GlobHypSpacetime": {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
       "line": 75,
@@ -12379,94 +12498,136 @@
     },
     "SchwartzSpace4": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 206,
+      "line": 209,
       "kind": "abbrev",
       "signature": "abbrev SchwartzSpace4 : Type := SchwartzMap (EuclideanSpace \u211d (Fin 4)) \u211d /-! ### Forward light cone and Poincare action on test functions -/ /",
       "hash": "6cd036446b57df84"
     },
     "forwardLightCone": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 226,
+      "line": 229,
       "kind": "def",
       "signature": "def forwardLightCone : Set (Fin 4 \u2192 \u211d) := { p | 0 \u2264 p 0 \u2227 lorentzInner p p \u2264 0 }",
       "hash": "c462b22ed8acf0f7"
     },
     "poincareActTestFn": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 246,
+      "line": 249,
       "kind": "def",
       "signature": "noncomputable def poincareActTestFn (g : PoincareCover) (f : SchwartzSpace4) : SchwartzSpace4",
       "hash": "fcbb4cb32d66496f"
     },
     "WightmanTheory": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 374,
+      "line": 377,
       "kind": "structure",
       "signature": "structure WightmanTheory (FieldIndex : Type*) [Fintype FieldIndex] [DecidableEq FieldIndex] (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where /",
       "hash": "7e6327c96942a519"
     },
     "WightmanTheory.hasMassGap": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 558,
+      "line": 561,
       "kind": "def",
       "signature": "def WightmanTheory.hasMassGap {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (Delta : \u211d) : Prop",
       "hash": "d8de419f34caed2e"
     },
     "WightmanTheory.isNontrivial": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 581,
+      "line": 584,
       "kind": "def",
       "signature": "def WightmanTheory.isNontrivial {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) : Prop",
       "hash": "d189ef9be8729e63"
     },
     "schwingerDysonCondition": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 604,
+      "line": 607,
       "kind": "def",
       "signature": "def schwingerDysonCondition {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d) : Prop",
       "hash": "3a3ea46434d81cda"
     },
     "WightmanTheory.hasClassicalLimit": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 642,
+      "line": 645,
       "kind": "def",
       "signature": "def WightmanTheory.hasClassicalLimit {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (classicalAction : (MinkowskiSpace \u2192 \u211d) \u2192 \u211d) (eulerLagrangeOp : (MinkowskiSpace \u2192 \u211d) \u2192 MinkowskiSpace \u2192 \u211d) : Prop",
       "hash": "fc1cf2c99bb00826"
     },
     "WightmanTheory.applyFieldOps": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 667,
+      "line": 670,
       "kind": "def",
       "signature": "def WightmanTheory.applyFieldOps {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (ops : List (FI \u00d7 SchwartzSpace4)) : qft.commonDomain \u2192 qft.commonDomain | \u03c8 => ops.foldr (fun \u27e8\u03b1, f\u27e9 acc => qft.fieldMap \u03b1 f acc) \u03c8 /",
       "hash": "99a4fd18de902676"
     },
     "smearedWightmanFunction": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 685,
+      "line": 688,
       "kind": "def",
       "signature": "noncomputable def smearedWightmanFunction {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (ops : List (FI \u00d7 SchwartzSpace4)) : \u2102",
       "hash": "58af7457b41acb87"
     },
     "smearedWightmanFunction_nil": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 729,
+      "line": 732,
       "kind": "theorem",
       "signature": "theorem smearedWightmanFunction_nil {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) : smearedWightmanFunction qft [] = 1",
       "hash": "5a5d61ce7afd2389"
     },
     "WightmanTheory.applyFieldOps_nil": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 740,
+      "line": 743,
       "kind": "theorem",
       "signature": "theorem WightmanTheory.applyFieldOps_nil {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (\u03c8 : qft.commonDomain) : qft.applyFieldOps [] \u03c8 = \u03c8",
       "hash": "5e7daf2b0f410a59"
     },
     "WightmanTheory.applyFieldOps_cons": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 749,
+      "line": 752,
       "kind": "theorem",
       "signature": "theorem WightmanTheory.applyFieldOps_cons {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (\u03b1 : FI) (f : SchwartzSpace4) (ops : List (FI \u00d7 SchwartzSpace4)) (\u03c8 : qft.commonDomain) : qft.applyFieldOps ((\u03b1, f) :: ops) \u03c8 = qft.fieldMap \u03b1 f (qft.applyFieldOps ops \u03c8)",
       "hash": "ff2b26fa4b97c779"
+    },
+    "WightmanTheory.isNonGaussian": {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 798,
+      "kind": "def",
+      "signature": "noncomputable def WightmanTheory.isNonGaussian {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) : Prop",
+      "hash": "32b6f9e8efd675d4"
+    },
+    "WightmanTheory.isNonGaussian_implies_isNontrivial": {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 826,
+      "kind": "theorem",
+      "signature": "theorem WightmanTheory.isNonGaussian_implies_isNontrivial {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (hng : qft.isNonGaussian) : qft.isNontrivial",
+      "hash": "acbf6cd8745c58e6"
+    },
+    "fourthHaarMoment_SUN": {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 863,
+      "kind": "def",
+      "signature": "def fourthHaarMoment_SUN (_N : \u2115) : \u211d := 2",
+      "hash": "2de2293f0d4678fd"
+    },
+    "fourthHaarMoment_pos": {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 866,
+      "kind": "theorem",
+      "signature": "theorem fourthHaarMoment_pos (N : \u2115) (_hN : 2 \u2264 N) : 0 < fourthHaarMoment_SUN N",
+      "hash": "0fcbf9270e7a1113"
+    },
+    "fourthHaarMoment_ne_zero": {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 871,
+      "kind": "theorem",
+      "signature": "theorem fourthHaarMoment_ne_zero (N : \u2115) (_hN : 2 \u2264 N) : fourthHaarMoment_SUN N \u2260 0",
+      "hash": "3f2c2b526f1b26e0"
+    },
+    "haarKurtosis_ne_gaussian": {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 887,
+      "kind": "theorem",
+      "signature": "theorem haarKurtosis_ne_gaussian (N : \u2115) (_hN : 2 \u2264 N) : fourthHaarMoment_SUN N / (1 : \u211d) ^ 2 \u2260 3",
+      "hash": "a0d571278d6157fd"
     },
     "PolymerType": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
@@ -12586,6 +12747,55 @@
       "kind": "theorem",
       "signature": "theorem kp_implies_local_bound {\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) (kp : KoteckyPreissCondition model) (p : \u03b3) (S : Finset \u03b3) (hS : \u2200 q \u2208 S, model.incompatible p q) : \u2211 q \u2208 S, |model.activity q| * Real.exp (kp.sizeFunction q) \u2264 kp.sizeFunction p",
       "hash": "5153b408ac3d27b1"
+    },
+    "kpGeometricParameter": {
+      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "line": 610,
+      "kind": "def",
+      "signature": "noncomputable def kpGeometricParameter (C\u2080 : \u211d) (a_p : \u211d) (\u03ba : \u211d) (\u03b2 : \u211d) : \u211d := C\u2080 * Real.exp a_p * Real.exp (-\u03ba) * Real.exp (-\u03b2) /",
+      "hash": "b98988cc885dcc44"
+    },
+    "kpGeometricParameter_nonneg": {
+      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "line": 614,
+      "kind": "theorem",
+      "signature": "theorem kpGeometricParameter_nonneg {C\u2080 a_p \u03ba \u03b2 : \u211d} (hC\u2080 : 0 \u2264 C\u2080) : 0 \u2264 kpGeometricParameter C\u2080 a_p \u03ba \u03b2",
+      "hash": "991a979297333a94"
+    },
+    "kpGeometricParameter_lt_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "line": 632,
+      "kind": "theorem",
+      "signature": "theorem kpGeometricParameter_lt_one {C\u2080 a_p \u03ba \u03b2 : \u211d} (hC\u2080 : 0 < C\u2080) (_h\u03ba : 0 < \u03ba) (_h\u03b2 : 0 < \u03b2) (hbound : Real.log (C\u2080 * Real.exp a_p) < \u03ba + \u03b2) : kpGeometricParameter C\u2080 a_p \u03ba \u03b2 < 1",
+      "hash": "4e259e36f56227ad"
+    },
+    "kpMargin": {
+      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "line": 671,
+      "kind": "def",
+      "signature": "noncomputable def kpMargin (\u03ba : \u211d) (C_anim : \u211d) : \u211d := \u03ba - Real.log C_anim /",
+      "hash": "c498f890d6d999ff"
+    },
+    "kpMargin_pos": {
+      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "line": 679,
+      "kind": "theorem",
+      "signature": "theorem kpMargin_pos {\u03ba C_anim : \u211d} (_hC : 0 < C_anim) (h : Real.log C_anim < \u03ba) : 0 < kpMargin \u03ba C_anim",
+      "hash": "cc3f00212a125476"
+    },
+    "kpMargin_resilient": {
+      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "line": 697,
+      "kind": "theorem",
+      "signature": "theorem kpMargin_resilient {\u03ba C_anim \u03b5 : \u211d} (_h\u03b5 : 0 < \u03b5) (_hC : 0 < C_anim) (hbound : Real.log C_anim + \u03b5 < \u03ba) : 0 < kpMargin (\u03ba - \u03b5) C_anim",
+      "hash": "c3870249bb22bae5"
+    },
+    "kpMargin_sub": {
+      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+      "line": 706,
+      "kind": "theorem",
+      "signature": "theorem kpMargin_sub {\u03ba C_anim \u03b5 : \u211d} : kpMargin (\u03ba - \u03b5) C_anim = kpMargin \u03ba C_anim - \u03b5",
+      "hash": "c0b25ba378b07a52"
     },
     "RGFlow": {
       "file": "PhysProof/Physics/QFT/Constructive/ContinuumLimit.lean",
@@ -12818,37 +13028,107 @@
       "signature": "theorem uv_stability (N : \u2115) (hN : 2 \u2264 N) (bsp : BalabanStructuralPackage 4 N) : \u2203 (g\u2080 : \u211d), 0 < g\u2080 \u2227 \u2200 (g : \u211d), 0 < g \u2192 g < g\u2080 \u2192 \u2203 (rg_steps : \u2115 \u2192 RGStep 4), \u2200 k, (rg_steps k).coupling_out < (rg_steps k).coupling_in",
       "hash": "130728664adba900"
     },
+    "CouplingRecursion": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 360,
+      "kind": "structure",
+      "signature": "structure CouplingRecursion where /",
+      "hash": "32686ccb58ccbdba"
+    },
+    "coupling_control": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 404,
+      "kind": "theorem",
+      "signature": "theorem coupling_control (rec : CouplingRecursion) (\u03b3\u2080 : \u211d) (h\u03b3\u2080 : 0 < \u03b3\u2080) (hg\u2080 : rec.g 0 = \u03b3\u2080) (hsmall : rec.C_sf * \u03b3\u2080 ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 \u03b3\u2080) < rec.b\u2080 / 2) /- Monotonicity: if g_k \u2264 \u03b3\u2080 then the remainder bound at g_k is at most the remainder bound at \u03b3\u2080. This holds when g \u21a6 C_sf\u00b7g\u00b2 + C_lf\u00b7exp(-p\u2080(g)) is monotone on (0, \u03b3\u2080], which is true for small \u03b3\u2080. -/ (hrem_mono : \u2200 k, rec.g k \u2264 \u03b3\u2080 \u2192 rec.C_sf * (rec.g k) ^ 2 + rec.C_lf * Real.exp (-rec.p\u2080 (rec.g k)) \u2264 rec.C_sf * \u03b3\u2080 ^ 2 + rec.",
+      "hash": "b914df28aeec9459"
+    },
+    "latticeLinks_at_scale": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 498,
+      "kind": "def",
+      "signature": "def latticeLinks_at_scale (d : \u2115) (vol : \u211d) (k : \u2115) : \u211d := 4 * vol ^ (d : \u211d) * (2 : \u211d) ^ ((d : \u2124) * (k : \u2124)) /",
+      "hash": "61b3bdd7b7a3faa9"
+    },
+    "linkDecayProduct": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 509,
+      "kind": "def",
+      "signature": "def linkDecayProduct (d : \u2115) (vol : \u211d) (k : \u2115) : \u211d := latticeLinks_at_scale d vol k * (2 : \u211d) ^ (-(d : \u2124) * (k : \u2124)) /",
+      "hash": "70d69ad5d6414989"
+    },
+    "linkDecayProduct_independent_of_k": {
+      "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean",
+      "line": 524,
+      "kind": "theorem",
+      "signature": "theorem linkDecayProduct_independent_of_k (d : \u2115) (vol : \u211d) (k : \u2115) : linkDecayProduct d vol k = 4 * vol ^ (d : \u211d)",
+      "hash": "2a7cc442b751a2e9"
+    },
     "LatticeSymmetryStatus": {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 130,
+      "line": 131,
       "kind": "structure",
       "signature": "structure LatticeSymmetryStatus where /",
       "hash": "8241c520c8829f8c"
     },
     "gauge_invariance_is_exact": {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 165,
+      "line": 166,
       "kind": "theorem",
       "signature": "theorem gauge_invariance_is_exact (d : \u2115) (G : Type*) [Group G] [TopologicalSpace G] [CompactSpace G] {L : \u2115} (\u03b2 : \u211d) (tr : G \u2192 \u2102) (dimRep : \u2115) (plaquettes : Finset (Plaquette d L)) (config config' : GaugeConfig d L G) (g : GaugeTransformLattice d L G) (hconfig' : \u2200 \u2113 : LatticeLinkVar d L, config' \u2113 = g \u2113.site * config \u2113 * (g (fun l dim => \u2113.site l dim + if dim = \u2113.direction then 1 else 0))\u207b\u00b9) (htr_conj : \u2200 (a b : G), tr (a * b * a\u207b\u00b9) = tr b) : wilsonAction d G \u03b2 tr dimRep plaquettes config' = w",
       "hash": "0113e5ae300d16df"
     },
     "wilsonAction_classical_limit": {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 196,
+      "line": 197,
       "kind": "theorem",
       "signature": "theorem wilsonAction_classical_limit :",
       "hash": "c69f3379e0ed3549"
     },
     "continuum_limit_implies_poincare": {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 231,
+      "line": 232,
       "kind": "theorem",
       "signature": "theorem continuum_limit_implies_poincare :",
       "hash": "6a5ed4554d4ed210"
     },
+    "hypercubicGroupOrder": {
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 272,
+      "kind": "def",
+      "signature": "def hypercubicGroupOrder : \u2115 := 384 /",
+      "hash": "2cfd3b870db8bac5"
+    },
+    "os1VanishingRate": {
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 285,
+      "kind": "def",
+      "signature": "noncomputable def os1VanishingRate (\u03b7 : \u211d) : \u211d := \u03b7 ^ 2 * |Real.log \u03b7\u207b\u00b9| /",
+      "hash": "4d0e62653e300eba"
+    },
+    "os1VanishingRate_nonneg": {
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 289,
+      "kind": "theorem",
+      "signature": "theorem os1VanishingRate_nonneg {\u03b7 : \u211d} (_h\u03b7 : 0 < \u03b7) (_h\u03b71 : \u03b7 < 1) : 0 \u2264 os1VanishingRate \u03b7",
+      "hash": "7b46ac3733c1798e"
+    },
+    "os1VanishingRate_bound": {
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 299,
+      "kind": "theorem",
+      "signature": "theorem os1VanishingRate_bound {\u03b7 : \u211d} (h\u03b7 : 0 < \u03b7) (h\u03b71 : \u03b7 < 1) : os1VanishingRate \u03b7 < 1",
+      "hash": "8018f996c1c2d161"
+    },
+    "os1VanishingRate_tendsto_zero": {
+      "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
+      "line": 338,
+      "kind": "theorem",
+      "signature": "theorem os1VanishingRate_tendsto_zero : Filter.Tendsto os1VanishingRate (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+      "hash": "155af088fda70736"
+    },
     "it_from_bit_handles_continuous_symmetries": {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 270,
+      "line": 387,
       "kind": "theorem",
       "signature": "theorem it_from_bit_handles_continuous_symmetries :",
       "hash": "71acf765cfbd284a"
@@ -13811,6 +14091,258 @@
       "kind": "def",
       "signature": "noncomputable def timeOrderedProduct (n : \u2115) : (EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d) \u2192 \u211d",
       "hash": "c9ee2f6d16407463"
+    },
+    "quadraticCasimir_SU2": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 114,
+      "kind": "def",
+      "signature": "def quadraticCasimir_SU2 (j : \u2115) : \u211d := (j : \u211d) * ((j : \u211d) + 1) /",
+      "hash": "07f3b55bbe2d6466"
+    },
+    "quadraticCasimir_SU2_zero": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 118,
+      "kind": "theorem",
+      "signature": "theorem quadraticCasimir_SU2_zero : quadraticCasimir_SU2 0 = 0 := by simp [quadraticCasimir_SU2] /",
+      "hash": "f30ad0f7590f7cef"
+    },
+    "quadraticCasimir_SU2_one": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 123,
+      "kind": "theorem",
+      "signature": "theorem quadraticCasimir_SU2_one : quadraticCasimir_SU2 1 = 2 := by simp [quadraticCasimir_SU2] ring /",
+      "hash": "4a2b4f1f8a20ce05"
+    },
+    "quadraticCasimir_SU2_nonneg": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 128,
+      "kind": "theorem",
+      "signature": "theorem quadraticCasimir_SU2_nonneg (j : \u2115) : 0 \u2264 quadraticCasimir_SU2 j := by unfold quadraticCasimir_SU2 positivity /",
+      "hash": "045c663ed7332811"
+    },
+    "quadraticCasimir_SU2_pos": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 133,
+      "kind": "theorem",
+      "signature": "theorem quadraticCasimir_SU2_pos {j : \u2115} (hj : 0 < j) : 0 < quadraticCasimir_SU2 j := by unfold quadraticCasimir_SU2 apply mul_pos \u00b7 exact Nat.cast_pos.mpr hj \u00b7 linarith [Nat.cast_nonneg (\u03b1",
+      "hash": "6ea5eb986b2d32a2"
+    },
+    "quadraticCasimir_SU2_strictMono": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 140,
+      "kind": "theorem",
+      "signature": "theorem quadraticCasimir_SU2_strictMono : StrictMono quadraticCasimir_SU2 := by intro a b hab unfold quadraticCasimir_SU2 have ha : (a : \u211d) < (b : \u211d)",
+      "hash": "54ab6939df2bd412"
+    },
+    "casimir_gap_SU2": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 147,
+      "kind": "theorem",
+      "signature": "theorem casimir_gap_SU2 : quadraticCasimir_SU2 1 - quadraticCasimir_SU2 0 = 2 := by simp /",
+      "hash": "b9293278660d5549"
+    },
+    "repDim_SU2": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 151,
+      "kind": "def",
+      "signature": "def repDim_SU2 (j : \u2115) : \u2115 := 2 * j + 1 @[simp] theorem repDim_SU2_zero : repDim_SU2 0 = 1",
+      "hash": "f75a326617d61644"
+    },
+    "repDim_SU2_zero": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 154,
+      "kind": "theorem",
+      "signature": "theorem repDim_SU2_zero : repDim_SU2 0 = 1 := by simp [repDim_SU2] @[simp] theorem repDim_SU2_one : repDim_SU2 1 = 3",
+      "hash": "bcb89294f849c829"
+    },
+    "repDim_SU2_one": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 157,
+      "kind": "theorem",
+      "signature": "theorem repDim_SU2_one : repDim_SU2 1 = 3 := by simp [repDim_SU2] theorem repDim_SU2_pos (j : \u2115) : 0 < repDim_SU2 j",
+      "hash": "7a7cb834d097b718"
+    },
+    "repDim_SU2_pos": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 159,
+      "kind": "theorem",
+      "signature": "theorem repDim_SU2_pos (j : \u2115) : 0 < repDim_SU2 j := by unfold repDim_SU2; omega /-! ## Transfer Matrix Eigenvalues The transfer matrix for 2D SU(2) Yang-Mills has eigenvalues lambda_j = exp(-g^2 C_2(j) / 2) labeled by the spin j of the irreducible representation. The largest eigenvalue is lambda_0 = exp(0) = 1 (trivial representation), and the next is lambda_1 = exp(-g^2) (adjoint representation). -/ /",
+      "hash": "716ffd06654af89a"
+    },
+    "transferMatrixEigenvalue_SU2": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 182,
+      "kind": "def",
+      "signature": "def transferMatrixEigenvalue_SU2 (g : \u211d) (j : \u2115) : \u211d := Real.exp (-(g ^ 2) * quadraticCasimir_SU2 j / 2) /",
+      "hash": "94e83104da875ac8"
+    },
+    "transferMatrixEigenvalue_SU2_trivial": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 187,
+      "kind": "theorem",
+      "signature": "theorem transferMatrixEigenvalue_SU2_trivial (g : \u211d) : transferMatrixEigenvalue_SU2 g 0 = 1",
+      "hash": "a1ec12359089d87e"
+    },
+    "transferMatrixEigenvalue_SU2_adjoint": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 192,
+      "kind": "theorem",
+      "signature": "theorem transferMatrixEigenvalue_SU2_adjoint (g : \u211d) : transferMatrixEigenvalue_SU2 g 1 = Real.exp (-(g ^ 2))",
+      "hash": "3cd3889ce25da863"
+    },
+    "transferMatrixEigenvalue_SU2_pos": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 198,
+      "kind": "theorem",
+      "signature": "theorem transferMatrixEigenvalue_SU2_pos (g : \u211d) (j : \u2115) : 0 < transferMatrixEigenvalue_SU2 g j",
+      "hash": "7c1d3fa611001247"
+    },
+    "transferMatrixEigenvalue_SU2_le_one": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 204,
+      "kind": "theorem",
+      "signature": "theorem transferMatrixEigenvalue_SU2_le_one (g : \u211d) (j : \u2115) : transferMatrixEigenvalue_SU2 g j \u2264 1",
+      "hash": "fb683cdeb25fc479"
+    },
+    "transferMatrixEigenvalue_SU2_strictAnti": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 214,
+      "kind": "theorem",
+      "signature": "theorem transferMatrixEigenvalue_SU2_strictAnti (g : \u211d) (hg : g \u2260 0) : StrictAnti (transferMatrixEigenvalue_SU2 g)",
+      "hash": "ff4dc979c2294368"
+    },
+    "transferMatrixEigenvalue_SU2_gap": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 224,
+      "kind": "theorem",
+      "signature": "theorem transferMatrixEigenvalue_SU2_gap (g : \u211d) (hg : g \u2260 0) : transferMatrixEigenvalue_SU2 g 1 < transferMatrixEigenvalue_SU2 g 0",
+      "hash": "075b306f40bc19c9"
+    },
+    "massGap_2D_SU2": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 248,
+      "kind": "def",
+      "signature": "def massGap_2D_SU2 (g : \u211d) : \u211d := g ^ 2 /",
+      "hash": "2b88d391db4b2525"
+    },
+    "massGap_2D_SUN": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 261,
+      "kind": "def",
+      "signature": "def massGap_2D_SUN (g : \u211d) (N : \u2115) : \u211d := g ^ 2 * (N : \u211d) / 2 /",
+      "hash": "7d813f4a726c5a4b"
+    },
+    "massGap_2D_SUN_pos": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 264,
+      "kind": "theorem",
+      "signature": "theorem massGap_2D_SUN_pos {g : \u211d} {N : \u2115} (hg : 0 < g) (hN : 0 < N) : 0 < massGap_2D_SUN g N",
+      "hash": "cdb65bbc2cd85afa"
+    },
+    "massGap_2D_SU2_eq": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 272,
+      "kind": "theorem",
+      "signature": "theorem massGap_2D_SU2_eq (g : \u211d) : massGap_2D_SUN g 2 = massGap_2D_SU2 g := by simp only [massGap_2D_SUN, massGap_2D_SU2]; ring /",
+      "hash": "18a8ea6fd5a14be8"
+    },
+    "massGap_2D_SU2_pos": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 276,
+      "kind": "theorem",
+      "signature": "theorem massGap_2D_SU2_pos {g : \u211d} (hg : 0 < g) : 0 < massGap_2D_SU2 g := by rw [\u2190 massGap_2D_SU2_eq] exact massGap_2D_SUN_pos hg (by omega) /",
+      "hash": "225369db23930bb0"
+    },
+    "transferMatrix_gap_eq_massGap": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 289,
+      "kind": "theorem",
+      "signature": "theorem transferMatrix_gap_eq_massGap (g : \u211d) : -Real.log (transferMatrixEigenvalue_SU2 g 1 / transferMatrixEigenvalue_SU2 g 0) = massGap_2D_SU2 g",
+      "hash": "6365bebd6ab84eef"
+    },
+    "energy_SU2": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 299,
+      "kind": "def",
+      "signature": "def energy_SU2 (g : \u211d) (j : \u2115) : \u211d := g ^ 2 * quadraticCasimir_SU2 j / 2 /",
+      "hash": "4f71a81fd538e231"
+    },
+    "energy_SU2_vacuum": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 303,
+      "kind": "theorem",
+      "signature": "theorem energy_SU2_vacuum (g : \u211d) : energy_SU2 g 0 = 0 := by simp [energy_SU2] /",
+      "hash": "002b7dca5170f7c1"
+    },
+    "energy_SU2_adjoint": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 307,
+      "kind": "theorem",
+      "signature": "theorem energy_SU2_adjoint (g : \u211d) : energy_SU2 g 1 = g ^ 2 := by simp only [energy_SU2, quadraticCasimir_SU2_one]; ring /",
+      "hash": "d654f17b794aa654"
+    },
+    "massGap_eq_energy_diff": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 311,
+      "kind": "theorem",
+      "signature": "theorem massGap_eq_energy_diff (g : \u211d) : massGap_2D_SU2 g = energy_SU2 g 1 - energy_SU2 g 0",
+      "hash": "6d4de942e8bc7539"
+    },
+    "eigenvalue_eq_exp_neg_energy": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 316,
+      "kind": "theorem",
+      "signature": "theorem eigenvalue_eq_exp_neg_energy (g : \u211d) (j : \u2115) : transferMatrixEigenvalue_SU2 g j = Real.exp (-(energy_SU2 g j))",
+      "hash": "2d8c48f6b545da18"
+    },
+    "massGap_2D_SUN_linear_in_N": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 322,
+      "kind": "theorem",
+      "signature": "theorem massGap_2D_SUN_linear_in_N (g : \u211d) (M N : \u2115) (hMN : M < N) (hg : g \u2260 0) : massGap_2D_SUN g M < massGap_2D_SUN g N",
+      "hash": "f491afd43b275723"
+    },
+    "partitionTerm_SU2": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 340,
+      "kind": "def",
+      "signature": "def partitionTerm_SU2 (g : \u211d) (A : \u211d) (j : \u2115) : \u211d := ((repDim_SU2 j : \u211d)) ^ 2 * Real.exp (-(g ^ 2) * quadraticCasimir_SU2 j * A / 2) /",
+      "hash": "28fd58898e39b50d"
+    },
+    "partitionFunction_SU2": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 345,
+      "kind": "def",
+      "signature": "def partitionFunction_SU2 (g : \u211d) (A : \u211d) : \u211d := \u2211' j, partitionTerm_SU2 g A j /",
+      "hash": "d49d7d3037d41e2b"
+    },
+    "partitionTerm_SU2_nonneg": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 349,
+      "kind": "theorem",
+      "signature": "theorem partitionTerm_SU2_nonneg (g : \u211d) (A : \u211d) (j : \u2115) : 0 \u2264 partitionTerm_SU2 g A j",
+      "hash": "f6a5bde32b16a234"
+    },
+    "partitionFunction_SU2_summable": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 357,
+      "kind": "theorem",
+      "signature": "theorem partitionFunction_SU2_summable {g A : \u211d} (hg : 0 < g) (hA : 0 < A) : Summable (partitionTerm_SU2 g A)",
+      "hash": "0260ba5e3c5bbc16"
+    },
+    "massGap_2D_SU3": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 382,
+      "kind": "theorem",
+      "signature": "theorem massGap_2D_SU3 (g : \u211d) : massGap_2D_SUN g 3 = 3 * g ^ 2 / 2 := by simp [massGap_2D_SUN] ring /",
+      "hash": "f39f87a413102b4c"
+    },
+    "massGap_2D_SUN_scale_invariance": {
+      "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+      "line": 388,
+      "kind": "theorem",
+      "signature": "theorem massGap_2D_SUN_scale_invariance (g : \u211d) (N : \u2115) (a : \u211d) (ha : 0 < a) : massGap_2D_SUN (g / Real.sqrt a) N * a = massGap_2D_SUN g N",
+      "hash": "7698158ed3762c17"
     },
     "bekensteinBound": {
       "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
