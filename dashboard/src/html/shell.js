@@ -6228,6 +6228,328 @@ function renderLiveView() {
 }
 
 // ============================================================
+// Trust Hierarchy Pyramid (Phase 4)
+// ============================================================
+
+var _trustLevelsCache = null;
+var _trustPanelKeyHandler = null;
+
+var TRUST_COLOR_MAP = ['trust-kernel', 'trust-mathlib', 'trust-proved', 'trust-proved', 'trust-sorry', 'trust-sorry'];
+var TRUST_COLOR_VAR = ['--trust-kernel', '--trust-mathlib', '--trust-proved', '--trust-proved', '--trust-sorry', '--trust-sorry'];
+
+function buildTrustMiniBar(byStatus, total) {
+  if (!byStatus || total <= 0) return '';
+  var doneCount = byStatus.done || 0;
+  var openCount = byStatus.open || 0;
+  var donePct = (doneCount / total * 100);
+  var openPct = (openCount / total * 100);
+  var gradient = 'linear-gradient(to right,'
+    + ' var(--trust-proved) 0% ' + donePct.toFixed(1) + '%,'
+    + ' var(--trust-sorry) ' + donePct.toFixed(1) + '% ' + (donePct + openPct).toFixed(1) + '%,'
+    + ' var(--trust-unplanned) ' + (donePct + openPct).toFixed(1) + '% 100%)';
+  return '<div class="trust-mini-bar" style="background:' + gradient + '"></div>';
+}
+
+function buildPyramidLevel(level, visualIndex) {
+  var insetPct = 2 + visualIndex * 8;
+  var nextInsetPct = 2 + (visualIndex + 1) * 8;
+  // L0 is the bottom level (visualIndex 5) -- flat bottom
+  if (visualIndex === 5) {
+    nextInsetPct = insetPct;
+  }
+  var clipPath = 'polygon('
+    + insetPct + '% 0%, '
+    + (100 - insetPct) + '% 0%, '
+    + (100 - nextInsetPct) + '% 100%, '
+    + nextInsetPct + '% 100%)';
+
+  var total = level.count || 0;
+  var colorVar = TRUST_COLOR_VAR[level.level] || '--trust-sorry';
+  var bg = 'background:color-mix(in srgb, var(' + colorVar + ') 12%, transparent)';
+  var miniBar = buildTrustMiniBar(level.by_status, total);
+
+  return '<div class="trust-pyramid-level" data-level="' + level.level + '"'
+    + ' style="clip-path:' + clipPath + ';' + bg + '">'
+    + '<div class="trust-pyramid-level-inner">'
+    + '<span class="trust-pyramid-name">L' + level.level + ': ' + (level.name || '') + '</span>'
+    + '<div class="trust-pyramid-right">'
+    + miniBar
+    + '<span class="trust-pyramid-count">' + total + '</span>'
+    + '</div>'
+    + '</div>'
+    + '</div>';
+}
+
+function renderTrustHierarchy(data) {
+  if (!data || !data.trust_hierarchy || !data.trust_hierarchy.levels) return '';
+  var levels = data.trust_hierarchy.levels;
+  _trustLevelsCache = levels;
+
+  var html = '<div class="trust-pyramid" id="trust-pyramid-container">';
+  // Render in reverse: L5 (widest, top) to L0 (narrowest, bottom)
+  for (var i = levels.length - 1; i >= 0; i--) {
+    var visualIndex = (levels.length - 1) - i;
+    html += buildPyramidLevel(levels[i], visualIndex);
+  }
+  html += '</div>';
+
+  // Scrim and slide panel (initially hidden/closed)
+  html += '<div class="trust-slide-scrim" id="trust-slide-scrim"></div>';
+  html += '<div class="trust-slide-panel" id="trust-slide-panel">';
+  html += '<div class="trust-slide-panel-header">';
+  html += '<div class="trust-slide-panel-header-info" id="trust-panel-header-info"></div>';
+  html += '<button class="trust-slide-panel-close" aria-label="Close panel">\u00d7</button>';
+  html += '</div>';
+  html += '<div class="trust-slide-panel-body" id="trust-panel-body"></div>';
+  html += '</div>';
+
+  return html;
+}
+
+function buildTrustFullBar(byStatus, total) {
+  if (!byStatus || total <= 0) return '';
+  var doneCount = byStatus.done || 0;
+  var openCount = byStatus.open || 0;
+  var donePct = (doneCount / total * 100);
+  var openPct = (openCount / total * 100);
+  var gradient = 'linear-gradient(to right,'
+    + ' var(--trust-proved) 0% ' + donePct.toFixed(1) + '%,'
+    + ' var(--trust-sorry) ' + donePct.toFixed(1) + '% ' + (donePct + openPct).toFixed(1) + '%,'
+    + ' var(--trust-unplanned) ' + (donePct + openPct).toFixed(1) + '% 100%)';
+  return '<div class="trust-full-bar" style="background:' + gradient + '"></div>';
+}
+
+function buildDeclEntryHtml(decl) {
+  var badgeClass = decl.status || 'open';
+  var desc = decl.description || '';
+  var name = decl.name || '?';
+  // Build detail content
+  var detailParts = [];
+  if (decl.difficulty && decl.difficulty !== 'unknown') {
+    detailParts.push('<strong>Difficulty:</strong> ' + decl.difficulty);
+  }
+  if (decl.phase) {
+    detailParts.push('<strong>Phase:</strong> ' + decl.phase);
+  }
+  if (decl.strategy) {
+    detailParts.push('<strong>Strategy:</strong> ' + decl.strategy);
+  }
+  if (decl.reference) {
+    detailParts.push('<strong>Reference:</strong> ' + decl.reference);
+  }
+  var detailContent = detailParts.length > 0
+    ? detailParts.join('<br>')
+    : 'No additional detail available.';
+
+  return '<div class="trust-decl-entry">'
+    + '<div class="trust-decl-summary">'
+    + '<span class="trust-decl-name">' + name + '</span>'
+    + '<span class="trust-decl-badge ' + badgeClass + '">' + badgeClass + '</span>'
+    + '</div>'
+    + (desc ? '<div class="trust-decl-desc">' + desc + '</div>' : '')
+    + '<div class="trust-decl-detail">' + detailContent + '</div>'
+    + '</div>';
+}
+
+function buildPhaseGroupHtml(phaseName, declarations) {
+  var count = declarations.length;
+  // Lazy rendering: body is initially empty, rendered on first expand
+  return '<div class="trust-phase-group" data-decl-count="' + count + '">'
+    + '<div class="trust-phase-group-header">'
+    + '<span>' + phaseName + ' (' + count + ')</span>'
+    + '<span class="chevron">\u25b6</span>'
+    + '</div>'
+    + '<div class="trust-phase-group-body"></div>'
+    + '</div>';
+}
+
+var PHASE_LABELS = {
+  '0': 'Foundations',
+  '1': 'Analysis',
+  '2': 'Geometry',
+  '3': 'Wightman Axioms',
+  '4': 'Free Field / Constructive',
+  '5': 'Yang-Mills / Targets',
+  '6': 'Information Foundations',
+  '7': 'Computable Physics',
+  '8': 'Pregeometry',
+  '9': 'Grand Unification',
+  '10': 'Validation'
+};
+
+function openTrustPanel(levelNum) {
+  if (!_trustLevelsCache) return;
+  var level = null;
+  for (var i = 0; i < _trustLevelsCache.length; i++) {
+    if (_trustLevelsCache[i].level === levelNum) {
+      level = _trustLevelsCache[i];
+      break;
+    }
+  }
+  if (!level) return;
+
+  // Mark active pyramid level
+  var allLevels = document.querySelectorAll('.trust-pyramid-level');
+  for (var j = 0; j < allLevels.length; j++) {
+    if (parseInt(allLevels[j].getAttribute('data-level'), 10) === levelNum) {
+      allLevels[j].classList.add('active');
+    } else {
+      allLevels[j].classList.remove('active');
+    }
+  }
+
+  // Build panel header
+  var headerInfo = document.getElementById('trust-panel-header-info');
+  if (headerInfo) {
+    var headerHtml = '<div style="font-size:16px;font-weight:700;color:var(--heading-color)">'
+      + 'L' + level.level + ': ' + (level.name || '') + '</div>'
+      + '<div style="font-size:13px;color:var(--text2);margin-top:4px">'
+      + (level.description || '') + '</div>'
+      + '<div style="font-size:14px;font-weight:600;color:var(--text1);margin-top:8px">'
+      + (level.count || 0) + ' declarations</div>'
+      + buildTrustFullBar(level.by_status, level.count || 0);
+    headerInfo.innerHTML = headerHtml;
+  }
+
+  // Build panel body
+  var body = document.getElementById('trust-panel-body');
+  if (!body) return;
+
+  var bodyHtml = '';
+
+  // L1 special case: no declarations
+  if (level.level === 1) {
+    bodyHtml = '<p style="color:var(--text2);font-size:13px;line-height:1.6">'
+      + (level.count || 0) + ' Mathlib module imports across PhysProof source files. '
+      + 'These are trusted library dependencies \u2014 no individual drill-down.</p>';
+  }
+  // L0 special case: simple list of kernel axioms
+  else if (level.level === 0) {
+    var decls = level.declarations || [];
+    bodyHtml = '<div style="margin-top:8px">';
+    for (var k = 0; k < decls.length; k++) {
+      bodyHtml += buildDeclEntryHtml(decls[k]);
+    }
+    bodyHtml += '</div>';
+  }
+  // L2-L5: group by phase
+  else {
+    var declarations = level.declarations || [];
+    // Group declarations by phase
+    var phaseGroups = {};
+    var phaseOrder = [];
+    for (var m = 0; m < declarations.length; m++) {
+      var ph = declarations[m].phase || 'unknown';
+      if (!phaseGroups[ph]) {
+        phaseGroups[ph] = [];
+        phaseOrder.push(ph);
+      }
+      phaseGroups[ph].push(declarations[m]);
+    }
+    // Sort phase order
+    phaseOrder.sort(function(a, b) {
+      var na = parseInt(a, 10);
+      var nb = parseInt(b, 10);
+      if (isNaN(na) && isNaN(nb)) return a < b ? -1 : 1;
+      if (isNaN(na)) return 1;
+      if (isNaN(nb)) return -1;
+      return na - nb;
+    });
+
+    for (var p = 0; p < phaseOrder.length; p++) {
+      var phaseKey = phaseOrder[p];
+      var phaseLabel = PHASE_LABELS[phaseKey] || ('Phase ' + phaseKey);
+      var phaseName = 'Phase ' + phaseKey + ': ' + phaseLabel;
+      bodyHtml += buildPhaseGroupHtml(phaseName, phaseGroups[phaseKey]);
+    }
+
+    // Store declarations by phase on the body element for lazy rendering
+    if (body) {
+      body._phaseGroups = phaseGroups;
+      body._phaseOrder = phaseOrder;
+    }
+  }
+
+  body.innerHTML = bodyHtml;
+
+  // Open panel
+  var panel = document.getElementById('trust-slide-panel');
+  var scrim = document.getElementById('trust-slide-scrim');
+  if (panel) panel.classList.add('open');
+  if (scrim) scrim.classList.add('visible');
+
+  // Escape key handler
+  if (_trustPanelKeyHandler) {
+    document.removeEventListener('keydown', _trustPanelKeyHandler);
+  }
+  _trustPanelKeyHandler = function(e) {
+    if (e.key === 'Escape') {
+      closeTrustPanel();
+    }
+  };
+  document.addEventListener('keydown', _trustPanelKeyHandler);
+}
+
+function closeTrustPanel() {
+  var panel = document.getElementById('trust-slide-panel');
+  var scrim = document.getElementById('trust-slide-scrim');
+  if (panel) panel.classList.remove('open');
+  if (scrim) scrim.classList.remove('visible');
+
+  var allLevels = document.querySelectorAll('.trust-pyramid-level');
+  for (var i = 0; i < allLevels.length; i++) {
+    allLevels[i].classList.remove('active');
+  }
+
+  if (_trustPanelKeyHandler) {
+    document.removeEventListener('keydown', _trustPanelKeyHandler);
+    _trustPanelKeyHandler = null;
+  }
+}
+
+function togglePhaseGroup(headerEl) {
+  var wasExpanded = headerEl.classList.contains('expanded');
+  headerEl.classList.toggle('expanded');
+
+  var bodyEl = headerEl.nextElementSibling;
+  if (!bodyEl) return;
+  bodyEl.classList.toggle('expanded');
+
+  // Lazy render declarations on first expand
+  if (!wasExpanded && bodyEl.innerHTML === '') {
+    var panelBody = document.getElementById('trust-panel-body');
+    if (panelBody && panelBody._phaseGroups) {
+      // Find which phase group this is
+      var groupEl = headerEl.parentElement;
+      var allGroups = panelBody.querySelectorAll('.trust-phase-group');
+      var groupIndex = -1;
+      for (var i = 0; i < allGroups.length; i++) {
+        if (allGroups[i] === groupEl) {
+          groupIndex = i;
+          break;
+        }
+      }
+      if (groupIndex >= 0 && panelBody._phaseOrder && panelBody._phaseOrder[groupIndex]) {
+        var phaseKey = panelBody._phaseOrder[groupIndex];
+        var decls = panelBody._phaseGroups[phaseKey] || [];
+        var html = '';
+        for (var j = 0; j < decls.length; j++) {
+          html += buildDeclEntryHtml(decls[j]);
+        }
+        bodyEl.innerHTML = html;
+      }
+    }
+  }
+}
+
+function toggleDeclDetail(entryEl) {
+  var detail = entryEl.querySelector('.trust-decl-detail');
+  if (detail) {
+    detail.classList.toggle('expanded');
+  }
+}
+
+// ============================================================
 // Paradigm View (stub -- Phase 3 implements full rendering)
 // ============================================================
 
@@ -6278,7 +6600,7 @@ function buildParadigmSkeleton() {
     + '<div class="paradigm-narrative">'
     + '<h1 class="paradigm-hero-title">Empirically-Certified Formal Physics</h1>'
     + '<p class="paradigm-hero-subtitle">Every claim backed by live data from the PhysProof codebase. '
-    + 'Formal proofs checked by Lean\u0027s kernel, validated against experimental measurements.</p>'
+    + 'Formal proofs checked by Lean&#39;s kernel, validated against experimental measurements.</p>'
     + '<div class="paradigm-skeleton-bar paradigm-skeleton-text"></div>'
     + '<div class="paradigm-skeleton-bar paradigm-skeleton-text"></div>'
     + '<div class="paradigm-skeleton-bar paradigm-skeleton-text-short"></div>'
@@ -6325,14 +6647,48 @@ function renderParadigmContent(content, data) {
     + '</div>'
     + '<div class="paradigm-data-panels">'
     + buildContentSection('Validation Results', 'trust-proved', 'Loaded \u2014 Phase 4 renders trust levels here')
-    + buildContentSection('Trust Hierarchy', 'trust-kernel', 'Loaded \u2014 Phase 5 renders trust pyramid here')
+    + buildContentSection('Trust Hierarchy', 'trust-kernel', renderTrustHierarchy(data))
     + buildContentSection('Empirical Coverage', 'trust-mathlib', 'Loaded \u2014 Phase 7 renders coverage map here')
     + buildContentSection('Axiom Health', 'trust-sorry', 'Loaded \u2014 Phase 8 renders axiom health here')
     + '</div>'
     + '</div>';
+
+  // Event delegation for trust hierarchy interactions (single handler)
+  content.addEventListener('click', function(e) {
+    var levelEl = e.target.closest('.trust-pyramid-level');
+    if (levelEl) {
+      openTrustPanel(parseInt(levelEl.getAttribute('data-level'), 10));
+      return;
+    }
+    var closeEl = e.target.closest('.trust-slide-panel-close');
+    if (closeEl) {
+      closeTrustPanel();
+      return;
+    }
+    var scrimEl = e.target.closest('.trust-slide-scrim');
+    if (scrimEl) {
+      closeTrustPanel();
+      return;
+    }
+    var phaseHeader = e.target.closest('.trust-phase-group-header');
+    if (phaseHeader) {
+      togglePhaseGroup(phaseHeader);
+      return;
+    }
+    var declEntry = e.target.closest('.trust-decl-entry');
+    if (declEntry) {
+      toggleDeclDetail(declEntry);
+      return;
+    }
+  });
 }
 
 function buildContentSection(title, trustClass, placeholder) {
+  // If content contains HTML block elements, render directly (no <p> wrapper)
+  var isHtml = placeholder.indexOf('<div') === 0;
+  var inner = isHtml
+    ? placeholder
+    : '<p style="color:var(--text2);margin:0;font-size:14px">' + placeholder + '</p>';
   return '<div class="paradigm-section">'
     + '<div class="paradigm-section-header">'
     + '<span class="paradigm-section-indicator ' + trustClass + '-indicator"></span>'
@@ -6340,7 +6696,7 @@ function buildContentSection(title, trustClass, placeholder) {
     + '</div>'
     + '<div class="paradigm-section-skeleton hidden"></div>'
     + '<div class="paradigm-section-content visible">'
-    + '<p style="color:var(--text2);margin:0;font-size:14px">' + placeholder + '</p>'
+    + inner
     + '</div>'
     + '</div>';
 }
