@@ -15,7 +15,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **DATA-04**: Extraction script extracts validation results (experiment name, theoretical bound, measured value, uncertainty, pass/fail, reference)
 - [x] **DATA-05**: Extraction script computes axiom health (sorry counts, contagion chain count, True placeholder count, sorry'd instance count, per-declaration details)
 - [x] **DATA-06**: Extraction script extracts sorry-count-over-time from session journals for sparkline
-- [ ] **DATA-07**: Pre-computed JSON pushed to single `paradigm-data` KV key (~50-80KB) during `make end` via push-dashboard.sh
+- [x] **DATA-07**: Pre-computed JSON pushed to single `paradigm-data` KV key (~50-80KB) during `make end` via push-dashboard.sh
 - [x] **DATA-08**: Data freshness timestamp included in JSON and displayed prominently on page
 
 ### Trust Hierarchy
@@ -51,9 +51,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Infrastructure
 
-- [ ] **INFRA-01**: `/paradigm` route in Cloudflare Worker serving the page
-- [ ] **INFRA-02**: `/api/paradigm` endpoint returning paradigm-data JSON from KV
-- [ ] **INFRA-03**: Navigation link in main dashboard nav (5th tab: graph, live, journals, data, paradigm)
+- [x] **INFRA-01**: `/paradigm` route in Cloudflare Worker serving the page
+- [x] **INFRA-02**: `/api/paradigm` endpoint returning paradigm-data JSON from KV
+- [x] **INFRA-03**: Navigation link in main dashboard nav (5th tab: graph, live, journals, data, paradigm)
 - [ ] **INFRA-04**: Loading skeleton shown during KV fetch
 - [ ] **INFRA-05**: Responsive layout -- mobile-first, degrades gracefully (scrollytelling to static on small screens)
 - [ ] **INFRA-06**: Dark/light theme matching using existing CSS custom properties
@@ -107,7 +107,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DATA-04 | Phase 1 | Complete |
 | DATA-05 | Phase 1 | Complete |
 | DATA-06 | Phase 1 | Complete |
-| DATA-07 | Phase 2 | Pending |
+| DATA-07 | Phase 2 | Complete |
 | DATA-08 | Phase 1 | Complete |
 | TRUST-01 | Phase 4 | Pending |
 | TRUST-02 | Phase 4 | Pending |
@@ -128,9 +128,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | NAR-03 | Phase 6 | Pending |
 | NAR-04 | Phase 6 | Pending |
 | NAR-05 | Phase 6 | Pending |
-| INFRA-01 | Phase 2 | Pending |
-| INFRA-02 | Phase 2 | Pending |
-| INFRA-03 | Phase 2 | Pending |
+| INFRA-01 | Phase 2 | Complete |
+| INFRA-02 | Phase 2 | Complete |
+| INFRA-03 | Phase 2 | Complete |
 | INFRA-04 | Phase 3 | Pending |
 | INFRA-05 | Phase 3 | Pending |
 | INFRA-06 | Phase 3 | Pending |
