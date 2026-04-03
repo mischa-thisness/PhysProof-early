@@ -644,16 +644,23 @@ theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
     4 * C^2 * (‖(E.proj (Ico (-(m : ℝ)) m)).toClm x‖^2 -
               ‖(E.proj (Ico (-(n : ℝ)) n)).toClm x‖^2) := by
   sorry
-  -- SORRY STATUS: Bound on difference of step approximations
-  -- DIFFICULTY: Hard
-  -- ANALYSIS: For continuous f, the inner refinement diff is controlled by the modulus
-  --   of continuity ω(1/2^n)², which → 0. The outer part is bounded by C² times the
-  --   annular norm. The stated 4C² bound is correct when f is continuous (uniform
-  --   continuity on compacts via Heine-Cantor controls the inner contribution).
-  -- STRATEGY: Split into inner part ([-n,n) refinement) and outer part (annulus).
-  --   Inner: use uniform continuity of f on [-n,n] to bound refinement error.
-  --   Outer: use ‖f‖ ≤ C bound on the annular projection.
-  -- DEPENDENCIES: sum_norm_sq_proj_mono (done), ico_dyadic_disjoint (done)
+  -- SORRY STATUS: STATEMENT BUG — bound is unprovable as stated
+  -- DIFFICULTY: N/A (statement needs correction)
+  -- ANALYSIS (session 141): The RHS 4C²(‖E_m x‖² - ‖E_n x‖²) = 4C²‖annulus‖² only
+  --   measures the annular (outer) contribution. But the difference T_m x - T_n x
+  --   decomposes into:
+  --   (a) Inner refinement: T_m(f - stepFun f n)(E_n x), bounded by 2C·‖E_n x‖
+  --   (b) Outer annulus: T_m(E_m x - E_n x), bounded by C·‖E_m x - E_n x‖
+  --   The inner term (a) depends on ‖E_n x‖, NOT on the annular norm ‖E_m x - E_n x‖.
+  --   Counterexample to stated bound: take x with ‖E_n x‖ >> ‖E_m x - E_n x‖ > 0.
+  --   Then LHS ~ 4C²‖E_n x‖² >> 4C²‖annulus‖² = RHS.
+  -- CORRECT STATEMENT would be one of:
+  --   (1) ‖T_m x - T_n x‖ ≤ 2C·‖E_n x‖ + C·‖E_m x - E_n x‖  (no square, triangle ineq)
+  --   (2) ‖T_m x - T_n x‖² ≤ 4C²·‖x‖²  (crude but correct, from norm_stepApprox_le)
+  --   (3) For the Cauchy proof, the approach in cauchySeq_stepApprox works directly
+  --       without this lemma (it uses uniform continuity + Pythagorean decomposition).
+  -- NOTE: This lemma is unused in the file — cauchySeq_stepApprox uses a different strategy.
+  -- REFERENCE: Reed & Simon Vol. I, Ch. VII (spectral integral convergence)
 
 -- cauchySeq_stepApprox_fixed and cauchySeq_stepApprox are defined after
 -- tendsto_proj_Ico_to_id (which they depend on). See below.
@@ -2973,21 +2980,47 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
+assert_no_sorry OrthogonalProjection.apply_apply
+assert_no_sorry OrthogonalProjection.norm_apply_le
+assert_no_sorry OrthogonalProjection.opNorm_le_one
 assert_no_sorry ProjectionValuedMeasure.ico_dyadic_disjoint
+assert_no_sorry ProjectionValuedMeasure.inner_proj_disjoint
 assert_no_sorry ProjectionValuedMeasure.norm_stepApprox_le
 assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_le
--- assert_no_sorry ProjectionValuedMeasure.integralBounded_one  -- skip: transitive sorry via cauchySeq_stepApprox
+assert_no_sorry ProjectionValuedMeasure.proj_subset
+assert_no_sorry ProjectionValuedMeasure.norm_proj_mono
+assert_no_sorry ProjectionValuedMeasure.norm_proj_Ico_mono
+assert_no_sorry ProjectionValuedMeasure.norm_sq_proj_Ico_mono
+assert_no_sorry ProjectionValuedMeasure.proj_finite_sum
+assert_no_sorry ProjectionValuedMeasure.norm_sq_proj_eq_sum
+assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_eq_proj_norm_sq
+assert_no_sorry ProjectionValuedMeasure.stepApprox_factored
+assert_no_sorry ProjectionValuedMeasure.norm_stepApprox_outer_le
+assert_no_sorry ProjectionValuedMeasure.tendsto_proj_Ico_to_id
+assert_no_sorry ProjectionValuedMeasure.stepApprox_one
+assert_no_sorry ProjectionValuedMeasure.const_one_bdd
+-- integralBounded_one depends on integralBounded_tendsto_stepApprox, which uses
+-- cauchySeq_stepApprox (sorry-free) but also stepApprox_convergence (sorry).
+-- The sorry in stepApprox_convergence is only for general bounded f;
+-- integralBounded_tendsto_stepApprox requires continuous f and uses the sorry-free path.
+-- However, integralBounded itself calls stepApprox_convergence internally, so the
+-- kernel proof term transitively contains sorry even though the continuous path is valid.
+-- assert_no_sorry ProjectionValuedMeasure.integralBounded_one
+-- skip: transitive sorry via stepApprox_convergence in integralBounded def
 assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_proj_mono
 assert_no_sorry ProjectionValuedMeasure.coveringFamily_disjoint
 assert_no_sorry ProjectionValuedMeasure.coveringFamily_iUnion_eq
 assert_no_sorry ProjectionValuedMeasure.coveringFamily_partial_sum
--- assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox  -- skip: transitive sorry via stepApprox_stepFun_eq
--- assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox_fixed  -- skip: depends on stepApprox_stepFun_eq
+-- Reenable: stepApprox_stepFun_eq is sorry-free since stepApprox_refine_one_step was proved
+assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox
+-- cauchySeq_stepApprox_fixed is private, so assert_no_sorry cannot check it directly
 assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_same_level
--- assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_eq  -- skip: depends on stepApprox_refine_one_step
+-- stepApprox_stepFun_eq is private, so assert_no_sorry cannot check it directly
 assert_no_sorry ProjectionValuedMeasure.stepApprox_refine_one_step
 assert_no_sorry ProjectionValuedMeasure.norm_pvmIntegralMap_le
--- assert_no_sorry ProjectionValuedMeasure.integralBounded_adjoint  -- skip: transitive sorry via stepApprox_convergence
--- assert_no_sorry ProjectionValuedMeasure.integralBounded_comp  -- skip: transitive sorry via stepApprox_convergence
+-- assert_no_sorry ProjectionValuedMeasure.integralBounded_adjoint
+-- skip: transitive sorry via stepApprox_convergence
+-- assert_no_sorry ProjectionValuedMeasure.integralBounded_comp
+-- skip: transitive sorry via stepApprox_convergence
 end PhysProof
 -- ============================================================
