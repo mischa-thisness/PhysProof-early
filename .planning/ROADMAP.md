@@ -50,11 +50,11 @@ Plans:
   2. `curl physproof.thisness.us/api/paradigm` returns the paradigm-data JSON from KV
   3. The paradigm nav link appears in the dashboard header alongside graph, live, journals, and data tabs
   4. Running push-dashboard.sh with a .paradigm-data.json file syncs it to the `paradigm-data` KV key
-**Plans**: TBD
+**Plans**: 1 plan
 **UI hint**: yes
 
 Plans:
-- [ ] 02-01: Worker route, API endpoint, KV sync, navigation link
+- [ ] 02-01-PLAN.md — Worker route, API endpoint, KV sync, navigation link, stub view
 
 ### Phase 3: Page Skeleton and Design System
 **Goal**: The paradigm page renders a structured, themed, responsive skeleton that matches the dashboard aesthetic
