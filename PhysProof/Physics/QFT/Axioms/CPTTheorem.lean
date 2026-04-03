@@ -186,13 +186,14 @@ structure CPTOperator (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ 
 theorem CPTOperator.preserves_norm {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] (Θ : CPTOperator H) (x : H) :
     ‖Θ.toFun x‖ = ‖x‖ := by
-  -- From antiunitarity: ⟨Θx, Θx⟩ = ⟨x, x⟩. Both equal ‖·‖², so norms equal.
-  sorry
-  -- SORRY STATUS: Norm preservation from antiunitarity
-  -- DIFFICULTY: Easy (algebraic manipulation of inner product)
-  -- STRATEGY: Use Θ.antiunitary x x to get ⟨Θx, Θx⟩ = ⟨x, x⟩,
-  --   then inner_self_eq_norm_sq on both sides, extract Re, take sqrt
-  -- REFERENCE: Streater & Wightman Ch. 1
+  -- From antiunitarity: ⟨Θx, Θx⟩ = ⟨x, x⟩. Use inner_self_eq_norm_sq_to_K
+  -- to convert both sides to norm², then extract norm equality.
+  have h := Θ.antiunitary x x
+  rw [@inner_self_eq_norm_sq_to_K ℂ H, @inner_self_eq_norm_sq_to_K ℂ H] at h
+  -- h : (↑‖Θ.toFun x‖) ^ 2 = (↑‖x‖) ^ 2  (in ℂ)
+  have h2 : ‖Θ.toFun x‖ ^ 2 = ‖x‖ ^ 2 := by
+    exact_mod_cast h
+  exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp h2
 
 /-! ### The CPT Theorem -/
 
