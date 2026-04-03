@@ -4,8 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Tactic.Linter.Lint
 
-/-! # PhysProof Vacuous Declaration Linter
+/-! # PhysProof Compile-Time Linters
 
+Three linters for catching integrity issues at compile time:
+
+## `vacuousDecl` (enabled by default)
 Catches declarations with vacuous conclusions:
 - Conclusion is literally `True`
 - Existential with `True` body: `∃ x, True`
@@ -13,7 +16,17 @@ Catches declarations with vacuous conclusions:
 
 Matches the patterns detected by `scripts/detect-vacuous.py`.
 
-Only checks `PhysProof.*` declarations; skips auto-generated names.
+## `sorryInDef` (disabled — opt-in via `#lint- only sorryInDef`)
+Catches `sorry` in definition bodies (`def`, not `theorem`). A sorry in a
+def value creates silent axiom contagion: downstream code inherits an invisible
+sorry dependency. Matches the patterns detected by `scripts/axiom-contagion.py`.
+
+## `barePropField` (disabled — opt-in via `#lint- only barePropField`)
+Catches structure fields typed as bare `Prop` (not a specific proposition).
+These can be instantiated with `True`, making dependent theorems trivially
+satisfiable. Matches the patterns detected by `scripts/vacuous-axiom-audit.py`.
+
+All linters only check `PhysProof.*` declarations; skip auto-generated names.
 -/
 
 public meta section
@@ -87,6 +100,104 @@ Use `@[nolint vacuousDecl]` to suppress for known exceptions. -/
   test := checkVacuousConclusion
   noErrorsFound := "No vacuous declarations found in PhysProof."
   errorsFound := "VACUOUS DECLARATIONS FOUND. These declarations have conclusions \
+    with no mathematical content."
+
+/-- Check if a definition body contains `sorry`.
+
+Only flags `def`/`abbrev` (ConstantInfo.defnInfo) — not theorems. A `sorry` in a
+theorem proof is honest (visible to sorry-counting), but a `sorry` in a definition
+body creates silent axiom contagion: downstream code using the value inherits an
+invisible sorry dependency. -/
+private def checkSorryInDef (declName : Name) : MetaM (Option MessageData) := do
+  unless declName.getRoot == `PhysProof do return none
+  if ← Batteries.Tactic.Lint.isAutoDecl declName then return none
+  let info ← getConstInfo declName
+  match info with
+  | .defnInfo val =>
+    if val.value.hasSorry then
+      return some m!"definition body contains `sorry` — this creates silent \
+        axiom contagion. Downstream code inheriting this value gets an \
+        invisible sorry dependency. Consider using `axiom` or `opaque` instead, \
+        or add `@[nolint sorryInDef]` if this is a known placeholder."
+    return none
+  | _ => return none
+
+/-- Linter that flags `sorry` in definition bodies (not theorem proofs).
+
+A `sorry` in a `theorem` proof is honest — it's visible to the sorry scanner
+and doesn't affect downstream types. A `sorry` in a `def`, `instance`, or
+`abbrev` body is DANGEROUS: downstream code inherits the sorry'd VALUE,
+creating silent axiom contagion invisible to sorry counting.
+
+This is the #1 source of "false-done" entries in the sorry-db: a theorem
+that typechecks and has no `sorry` in its proof, but depends on a sorry'd
+definition upstream.
+
+Use `@[nolint sorryInDef]` to suppress for known cases (e.g., placeholder
+definitions awaiting upstream infrastructure). -/
+@[env_linter disabled] public def sorryInDef : Batteries.Tactic.Lint.Linter where
+  test := checkSorryInDef
+  noErrorsFound := "No sorry'd definitions found in PhysProof."
+  errorsFound := "SORRY IN DEFINITIONS FOUND. These definitions have sorry in \
+    their bodies, causing silent axiom contagion downstream."
+
+/-- Check if a structure has bare `Prop`-typed fields.
+
+A structure field typed as `Prop` carries no mathematical content — it can
+be instantiated with `True`, `False`, or any proposition. Unlike `True`
+fields (caught by `vacuousDecl`), bare `Prop` fields are unrestricted:
+the structure can be given instances where every field is `True`, making
+all dependent theorems trivially satisfiable.
+
+Only flags fields whose type, after stripping all ∀-binders, IS `Prop`
+(Sort 0) — not fields whose type is a specific proposition like `0 < n`. -/
+private def checkBarePropField (declName : Name) : MetaM (Option MessageData) := do
+  unless declName.getRoot == `PhysProof do return none
+  if ← Batteries.Tactic.Lint.isAutoDecl declName then return none
+  let env ← getEnv
+  unless isStructure env declName do return none
+  let some structInfo := getStructureInfo? env declName | return none
+  let mut bareFields : Array Name := #[]
+  for fieldName in structInfo.fieldNames do
+    let fullName := declName ++ fieldName
+    if let some fieldInfo := env.find? fullName then
+      -- Strip all ∀-binders to get the conclusion type of the field
+      let isPureProp ← forallTelescopeReducing fieldInfo.type fun _ ty => do
+        let ty ← whnf ty
+        -- Check if the type IS Prop (Sort 0), not just in Prop
+        -- field : Prop → ty = Sort 0 ✓ (flag it)
+        -- field : 0 < n → ty = (0 < n) which is NOT Sort 0 (don't flag)
+        return ty.isProp
+      if isPureProp then
+        bareFields := bareFields.push fieldName
+  if bareFields.isEmpty then return none
+  let fieldList := bareFields.map (fun n => m!"`{n}`") |>.toList
+  return some m!"structure has {bareFields.size} bare `Prop` field(s): \
+    {MessageData.joinSep fieldList ", "}. \
+    These carry no mathematical content and can be instantiated with `True`. \
+    Replace with specific propositions (e.g., `smooth : ContDiff ℝ ⊤ f`)."
+
+/-- Linter that flags structure fields with bare `Prop` type.
+
+A structure field typed as `Prop` carries no mathematical content — it can
+be instantiated with `True`, `False`, or any proposition. Unlike `True`
+fields (caught by `vacuousDecl`), bare `Prop` fields are unrestricted:
+the structure can be given instances where every field is `True`, making
+all dependent theorems trivially satisfiable.
+
+Examples of bare Prop fields that should be caught:
+- `smooth : Prop` — should be `smooth : ContDiff ℝ ⊤ f` or similar
+- `compatible : Prop` — should state what compatibility means
+
+Examples NOT caught (these are specific propositions, which is fine):
+- `h : 0 < n` — specific proposition about a natural number
+- `inst : Fintype α` — typeclass constraint
+
+Use `@[nolint barePropField]` to suppress for intentional cases. -/
+@[env_linter disabled] public def barePropField : Batteries.Tactic.Lint.Linter where
+  test := checkBarePropField
+  noErrorsFound := "No structures with bare Prop fields found in PhysProof."
+  errorsFound := "BARE PROP FIELDS FOUND. These structure fields have type `Prop` \
     with no mathematical content."
 
 end PhysProof.Linter
