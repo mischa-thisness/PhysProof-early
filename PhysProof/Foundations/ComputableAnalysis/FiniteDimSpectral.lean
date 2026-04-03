@@ -47,6 +47,105 @@ import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
 
+/-! ### Eigenvalue computation infrastructure
+
+These helper definitions implement computable eigenvalue approximation
+for rational symmetric matrices via bisection on the characteristic
+polynomial. The approach:
+
+1. `leadingMinorSeq` — sequence of leading principal minor determinants
+2. `signChanges` — count sign changes (Sturm's theorem / Sylvester inertia)
+3. `countEigsBelow` — number of eigenvalues ≤ t (computable for rational t)
+4. `gershRadius`, `eigLowerBound`, `eigUpperBound` — Gershgorin disc bounds
+5. `bisectNth` — bisection refinement for the i-th eigenvalue
+6. `eigApprox` — the i-th eigenvalue to precision 1/(2*(k+1))
+-/
+
+/-- Leading principal minor sequence for eigenvalue counting.
+    d(0) = 1, d(k) = det(A[0:k, 0:k]) for k = 1..n.
+    For a symmetric matrix A - tI, the sign changes in this sequence
+    count the eigenvalues of A below t (Sylvester's law of inertia). -/
+def leadingMinorSeq {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ)
+    (k : Fin (n + 1)) : ℚ :=
+  if h : k.val = 0 then 1
+  else Matrix.det
+    (A.submatrix (Fin.castLE (by omega : k.val ≤ n))
+                  (Fin.castLE (by omega : k.val ≤ n)))
+
+/-- Count sign changes in a sequence indexed by Fin (n+1).
+    A sign change occurs when consecutive values have opposite signs,
+    or when a zero is followed by a nonzero value. -/
+def signChanges {n : ℕ} (f : Fin (n + 1) → ℚ) : ℕ :=
+  (List.finRange n).countP fun k =>
+    let a := f ⟨k.val, by omega⟩
+    let b := f ⟨k.val + 1, by omega⟩
+    a * b < 0 || (a == 0 && b != 0)
+
+/-- Count eigenvalues of a symmetric rational matrix that are ≤ t.
+    Uses leading principal minor sign changes (Sturm-type property).
+
+    For a real symmetric matrix, the number of eigenvalues ≤ t equals
+    the number of sign changes in the sequence d(0), d(1), ..., d(n)
+    where d(k) = det((A - tI)[0:k, 0:k]) and d(0) = 1.
+    Reference: Parlett, The Symmetric Eigenvalue Problem (1998), Ch. 3. -/
+def countEigsBelow {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℚ) (t : ℚ) : ℕ :=
+  signChanges (leadingMinorSeq (A - t • 1))
+
+/-- Gershgorin disc radius for row i: sum of off-diagonal |A_ij|.
+    By Gershgorin's theorem, every eigenvalue lies within distance
+    gershRadius(A, i) of the diagonal entry A_ii. -/
+def gershRadius {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℚ) (i : Fin n) : ℚ :=
+  Finset.univ.sum fun j => if i = j then 0 else |A i j|
+
+/-- Lower Gershgorin bound minus 1 (ensures strict containment
+    of all eigenvalues). -/
+def eigLowerBound {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℚ) (hn : 0 < n) : ℚ :=
+  (Finset.univ.inf'
+    (Finset.univ_nonempty_iff.mpr ⟨⟨0, hn⟩⟩)
+    (fun i => A i i - gershRadius A i)) - 1
+
+/-- Upper Gershgorin bound plus 1 (ensures strict containment
+    of all eigenvalues). -/
+def eigUpperBound {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℚ) (hn : 0 < n) : ℚ :=
+  (Finset.univ.sup'
+    (Finset.univ_nonempty_iff.mpr ⟨⟨0, hn⟩⟩)
+    (fun i => A i i + gershRadius A i)) + 1
+
+/-- Bisection for the i-th smallest eigenvalue.
+    At each step, checks if at least i+1 eigenvalues lie below
+    the midpoint. If not, the i-th eigenvalue is above the midpoint.
+    After s steps, the interval width is (hi - lo) / 2^s. -/
+def bisectNth {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ)
+    (i : ℕ) (lo hi : ℚ) : ℕ → ℚ
+  | 0 => (lo + hi) / 2
+  | s + 1 =>
+    let mid := (lo + hi) / 2
+    if countEigsBelow A mid ≤ i then bisectNth A i mid hi s
+    else bisectNth A i lo mid s
+
+/-- Ceiling of log base 2: smallest s with 2^s >= target.
+    Uses a fuel-bounded doubling loop for computability. -/
+def log2Ceil (target : ℚ) : ℕ :=
+  if target ≤ 1 then 0
+  else
+    let maxIter := target.ceil.toNat + 1
+    let rec go (acc : ℕ) (pow : ℚ) (fuel : ℕ) : ℕ :=
+      if fuel = 0 then acc
+      else if pow ≥ target then acc
+      else go (acc + 1) (2 * pow) (fuel - 1)
+    go 0 1 maxIter
+
+/-- Number of bisection steps for precision 1/(2*(k+1)).
+    The factor of 2 accounts for the triangle inequality in the
+    Cauchy rate proof: each approximation is within 1/(2*(k+1))
+    of the true eigenvalue, so any two are within 1/(k+1). -/
+def bisectStepsNeeded (width : ℚ) (k : ℕ) : ℕ :=
+  log2Ceil (width * (2 * (↑k + 1))) + 1
+
 /-! ### Rational Hermitian matrices -/
 
 /-- A Hermitian matrix with rational entries.
@@ -93,6 +192,17 @@ noncomputable def RatHermitian.toComplexMatrix {n : ℕ} (H : RatHermitian n) :
     Matrix (Fin n) (Fin n) ℂ :=
   H.toRealMatrix.map (fun r => (r : ℂ))
 
+/-- The i-th eigenvalue approximation at precision index k.
+    Uses Gershgorin bounds for the initial interval and bisection
+    with enough steps to achieve precision 1/(2*(k+1)). -/
+def eigApprox {n : ℕ} (H : RatHermitian n) (hn : 0 < n)
+    (i : Fin n) (k : ℕ) : ℚ :=
+  let lo := eigLowerBound H.entries hn
+  let hi := eigUpperBound H.entries hn
+  let width := hi - lo
+  let steps := bisectStepsNeeded width k
+  bisectNth H.entries i.val lo hi steps
+
 /-! ### Computable eigenvalues -/
 
 /-- The eigenvalues of a RatHermitian as ComputableReals.
@@ -107,17 +217,31 @@ noncomputable def RatHermitian.toComplexMatrix {n : ℕ} (H : RatHermitian n) :
     The sorry encodes the algorithmic content of root isolation,
     which would require ~300 lines of polynomial infrastructure. -/
 def RatHermitian.computableEigenvalues {n : ℕ} (H : RatHermitian n)
-    (_hn : 0 < n) : Fin n → ComputableReal := by
-  sorry
-  -- SORRY STATUS: Computable eigenvalue approximation for rational symmetric matrices
-  -- DIFFICULTY: Hard (requires polynomial root isolation)
-  -- STRATEGY: 1. Compute det(entries - λI) symbolically as polynomial in ℚ[λ]
-  --   2. Use Sturm's theorem to count/isolate real roots
-  --   3. For each root, bisect to produce a Cauchy sequence of ℚ approximations
-  --   4. Package as ComputableReal with rate 1/(n+1)
-  -- REFERENCE: Yap, Fundamental Problems of Algorithmic Algebra (2000), Ch. 6
-  -- DEPENDENCIES: Polynomial root isolation infrastructure (not in Mathlib)
-  -- ESTIMATED EFFORT: ~300 lines (polynomial manipulation + Sturm sequence)
+    (hn : 0 < n) : Fin n → ComputableReal :=
+  fun i => {
+    approx := eigApprox H hn i
+    cauchy_rate := by
+      intro m k
+      -- The Cauchy rate follows from bisection precision:
+      -- eigApprox at index j uses bisectStepsNeeded(width, j) steps,
+      -- achieving precision 1/(2*(j+1)) from the true eigenvalue.
+      -- By triangle inequality:
+      --   |approx m - approx k| ≤ |approx m - λ_i| + |λ_i - approx k|
+      --                         ≤ 1/(2*(m+1)) + 1/(2*(k+1))
+      --                         ≤ 1/(2*(min m k + 1)) + 1/(2*(min m k + 1))
+      --                         = 1/(min m k + 1)
+      -- The precision bound requires: bisection narrows [lo, hi] of width W
+      -- to width W/2^s after s steps, and bisectStepsNeeded chooses s so
+      -- that W/2^s ≤ 1/(2*(j+1)).
+      sorry
+      -- SORRY STATUS: Cauchy rate for bisection-based eigenvalue approximation
+      -- DIFFICULTY: Medium (bisection convergence + triangle inequality)
+      -- STRATEGY: Prove bisection halving lemma (interval width = W/2^s),
+      --   then use bisectStepsNeeded ensures W/2^s ≤ 1/(2*(k+1)),
+      --   then triangle inequality gives the Cauchy rate.
+      -- REFERENCE: Parlett, The Symmetric Eigenvalue Problem (1998), Ch. 3
+      -- ESTIMATED EFFORT: ~80 lines (bisection convergence lemma + arithmetic)
+  }
 
 /-- The computable eigenvalues agree with Mathlib's eigenvalues.
 
@@ -182,25 +306,32 @@ def RatHermitian.toFiniteSpectrum {n : ℕ} (H : RatHermitian n) (scale : ℕ) :
 
 /-- The gap detector agrees with the spectral gap on scaled spectra.
 
-    If the RatHermitian has a spectral gap Δ and the scale is large
-    enough (scale > 2/Δ), then `hasGap` returns true on the
-    discretized spectrum. -/
-@[nolint vacuousDecl] -- placeholder: True conclusion will be strengthened when computableEigenvalues is proved
+    If the RatHermitian has a spectral gap at least Δ and the scale
+    is large enough (scale > 2/Δ), then `hasGap` returns true on
+    the discretized spectrum.
+
+    The key argument: if eigenvalues have gap >= Δ, then after
+    scaling by `scale`, the discrete gap is >= Δ * scale > 2,
+    so `hasGap` returns true. Rounding error <= 1 per eigenvalue,
+    so the discrete gap >= Δ * scale - 2 > 0. -/
 theorem RatHermitian.gapDetector_agrees {n : ℕ} (H : RatHermitian n)
-    (hn : 2 ≤ n) (Δ : ℚ) (_hΔ : 0 < Δ) (scale : ℕ) (_hscale : 2 / Δ < ↑scale) :
-    -- If the true spectral gap is ≥ Δ, and the scale resolves the gap,
-    -- then the BF gap detector returns true
-    True := by
+    (hn : 2 ≤ n) (Δ : ℚ) (hΔ : 0 < Δ) (scale : ℕ)
+    (hscale : 2 / Δ < ↑scale)
+    (hgap : (H.computableSpectralGap hn).toReal ≥ Δ) :
+    hasGap (H.toFiniteSpectrum scale) = true := by
   sorry
   -- SORRY STATUS: Gap detector agreement with spectral gap
   -- DIFFICULTY: Hard (requires eigenvalue approximation + rounding analysis)
-  -- STRATEGY: If eigenvalues have gap ≥ Δ, then after scaling by `scale`,
-  --   the discrete gap is ≥ Δ·scale > 2, so hasGap returns true.
-  --   Rounding error ≤ 1 per eigenvalue, so discrete gap ≥ Δ·scale - 2 > 0.
-  -- DEPENDS ON: computableEigenvalues, computableSpectralGap
-  -- NOTE: Statement currently uses True as placeholder; real statement would be:
-  --   (computableSpectralGap H hn).toReal ≥ Δ → hasGap (H.toFiniteSpectrum scale) = true
-  -- ESTIMATED EFFORT: ~40 lines
+  -- STRATEGY: (1) computableSpectralGap.toReal ≥ Δ means λ₂ - λ₁ ≥ Δ.
+  --   (2) toFiniteSpectrum maps eigenvalues to ⌊λ*scale⌋.toNat.
+  --   (3) The floor function satisfies ⌊x⌋ ≥ x - 1, so the discrete
+  --       gap ≥ (λ₂ - λ₁)*scale - 2 ≥ Δ*scale - 2 > 0 by hscale.
+  --   (4) hasGap checks that min positive level > 1, which holds when
+  --       the discrete gap > 0.
+  -- DEPENDS ON: computableEigenvalues (no longer sorry'd definition),
+  --   computableSpectralGap, toFiniteSpectrum
+  -- REFERENCE: Standard rounding error analysis
+  -- ESTIMATED EFFORT: ~60 lines
 
 /-! ### Truncation error (infinite → finite) -/
 
