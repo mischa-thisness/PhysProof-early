@@ -198,6 +198,7 @@ export async function handleApiRequest(request, env, path, url) {
         if (body.crazy200) await env.PHYSPROOF.put("crazy200-done", body.crazy200);
         if (body.curious300) await env.PHYSPROOF.put("curious300-done", body.curious300);
         if (body.deep400) await env.PHYSPROOF.put("deep400-done", body.deep400);
+        if (body.honest500) await env.PHYSPROOF.put("honest500-done", body.honest500);
         if (body.references) await env.PHYSPROOF.put("references", JSON.stringify(body.references));
         if (body.narratives) await env.PHYSPROOF.put("narratives", JSON.stringify(body.narratives));
         await env.PHYSPROOF.put("last-sync", new Date().toISOString());
@@ -312,6 +313,12 @@ export async function handleApiRequest(request, env, path, url) {
         const deep400 = await env.PHYSPROOF.get("deep400-done");
         if (!deep400) return new Response("Essay not found", { status: 404, headers: apiHeaders });
         return new Response(deep400, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+      }
+
+      if (path === "/api/honest500") {
+        const honest500 = await env.PHYSPROOF.get("honest500-done");
+        if (!honest500) return new Response("Essay not found", { status: 404, headers: apiHeaders });
+        return new Response(honest500, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
       }
 
       if (path === "/api/file") {
