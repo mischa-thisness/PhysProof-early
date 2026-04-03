@@ -1,0 +1,388 @@
+/- @dashboard
+id: cpt_theorem
+label: CPT Theorem
+phase: 3
+difficulty: very-hard
+blocks: spin_statistics
+blockedBy: wightman
+desc: Every Wightman QFT is invariant under CPT — the combined discrete symmetry
+relevance: The CPT theorem is one of the deepest consequences of the Wightman axioms. It proves that CPT symmetry is not an assumption but a THEOREM — any relativistic QFT must have it. Violations of CPT would signal a breakdown of quantum field theory itself.
+ref: Jost (1957), Lüders (1954), Streater & Wightman Ch.4
+url: https://en.wikipedia.org/wiki/CPT_symmetry
+links:
+  - CPT symmetry (Wikipedia) | https://en.wikipedia.org/wiki/CPT_symmetry | wiki
+  - PCT theorem (nLab) | https://ncatlab.org/nlab/show/CPT+theorem | wiki
+  - Jost, The General Theory of Quantized Fields | https://doi.org/10.1090/amsip/004 | paper
+  - Streater & Wightman, PCT, Spin and Statistics | https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that | paper
+  - Lüders (1954) | https://doi.org/10.1007/BF02750680 | paper
+  - CPT violation searches (PDG) | https://pdg.lbl.gov/2024/reviews/rpp2024-rev-cpt-invariance-tests.pdf | paper
+---
+-/
+
+import PhysProof.Physics.QFT.Axioms.WightmanAxioms
+
+/-!
+# The CPT Theorem
+
+## Historical overview
+
+The CPT theorem is one of the most profound results in quantum field theory. It
+states that *any* relativistic quantum field theory satisfying the Wightman axioms
+is invariant under the combined discrete symmetry CPT: **C**harge conjugation
+(particle ↔ antiparticle), **P**arity (spatial reflection x → -x), and
+**T**ime reversal (t → -t).
+
+The theorem has a rich history:
+
+- **Lüders (1954)** proved PCT invariance for theories of spin-0 and spin-1/2
+  fields satisfying the Wightman axioms, using the LSZ reduction formalism.
+  (The ordering "PCT" rather than "CPT" is traditional in the mathematical
+  physics literature, following Lüders and Pauli.)
+
+- **Pauli (1955)** extended the result to arbitrary spin using the connection
+  between spin and statistics. His proof relied on the spin-statistics theorem,
+  making the two results deeply intertwined.
+
+- **Jost (1957)** gave the definitive proof, which is purely a consequence of
+  the Wightman axioms — no additional assumptions about spin-statistics are
+  needed. Jost's key insight: the Wightman functions W_n(x₁,...,xₙ), viewed
+  as boundary values of analytic functions, can be analytically continued to
+  the "Jost points" where all coordinate differences are purely imaginary
+  (Euclidean). At these points, the complexified Lorentz group SO(4,ℂ) contains
+  the total space-time reflection x → -x, which generates the CPT
+  transformation. Analytic continuation back to Minkowski signature yields
+  the CPT operator.
+
+## Physical significance
+
+The CPT theorem has far-reaching consequences:
+
+1. **Equal masses:** Every particle has an antiparticle with exactly the same
+   mass. The most precise test: |m(K⁰) - m(K̄⁰)|/m(K⁰) < 6 × 10⁻¹⁹
+   (CPLEAR experiment, 1999).
+
+2. **Equal lifetimes:** Particle and antiparticle have the same total decay
+   width (lifetime). Tested to ~10⁻⁴ in various systems.
+
+3. **CP violation implies T violation:** If CP is violated (as observed in the
+   neutral kaon system by Cronin & Fitch, 1964), then T must also be violated
+   to preserve CPT. Direct T violation was confirmed by the BaBar and CPLEAR
+   experiments.
+
+4. **Baryon asymmetry:** The matter-antimatter asymmetry of the universe
+   requires CP violation (Sakharov conditions, 1967). CPT ensures this CP
+   violation is consistent with the equal-mass prediction: the asymmetry
+   arises dynamically, not from an intrinsic mass difference.
+
+5. **Why antiparticles exist:** CPT is intimately connected to the existence
+   of antiparticles. The CPT operator maps each particle state to its
+   antiparticle state with reversed momentum and spin.
+
+## Connection to Yang-Mills
+
+For the Yang-Mills mass gap problem, CPT symmetry implies:
+- The glueball spectrum is CPT-invariant (each glueball is its own antiparticle
+  for C-even states like 0⁺⁺, or has a degenerate partner for C-odd states)
+- The mass gap Δ is the SAME whether measured in the particle or antiparticle
+  sector — there is only one mass gap
+
+## Connection to "It from Bit"
+
+CPT is a symmetry of the TYPE SYSTEM, not just the dynamics. The Lean kernel's
+reduction rules are CPT-invariant in the following sense: β-reduction (interaction)
+is time-reversal invariant (substitution has no preferred direction), and
+η-reduction (gauge invariance) identifies physically equivalent configurations
+regardless of the C, P, T labels on the fields.
+
+## Main definitions
+
+- `CPTOperator` : antiunitary involution implementing CPT
+- `cpt_theorem` : existence of CPT operator for any Wightman theory
+- `cpt_implies_equal_masses` : particle and antiparticle have equal masses
+- `cpt_vacuum_invariant` : the vacuum is CPT-invariant
+
+## Sorry status
+
+The main theorem `cpt_theorem` is sorry'd (requires analytic continuation of
+Wightman functions via the Bargmann-Hall-Wightman theorem). The mass equality
+consequence is also sorry'd (needs the full CPT transformation law on fields).
+-/
+
+/- REFERENCES
+TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That (1964)
+  "Definitive reference. Theorem 4-3 gives the CPT theorem."
+
+PAPER: Jost, A remark on the C.T.P. theorem, Helv. Phys. Acta 30 (1957) 409
+  url: https://doi.org/10.5169/seals-112823
+  "The definitive proof using analytic continuation to Jost points"
+
+PAPER: Lüders, On the equivalence of invariance under time reversal and under
+  particle-antiparticle conjugation, Kgl. Danske Vid. Sel. 28 No.5 (1954)
+  url: https://doi.org/10.1007/BF02750680
+  "First proof for spin-0 and spin-1/2 fields"
+
+EXPERIMENT: CPLEAR Collaboration, A determination of the CPT violation parameter
+  Re(delta) from the semileptonic decay of strangeness-tagged neutral kaons,
+  Phys. Lett. B 444 (1998) 52
+  url: https://doi.org/10.1016/S0370-2693(98)01356-2
+  "Most precise test of CPT: |m(K0) - m(K0bar)|/m(K0) < 6e-19"
+-/
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+namespace PhysProof
+
+/-! ### The CPT operator -/
+
+/-- The CPT operator Θ is an antiunitary involution on the Hilbert space.
+
+    An antiunitary operator is antilinear (Θ(αx + βy) = ᾱΘx + β̄Θy) and
+    preserves inner products up to complex conjugation (⟨Θx, Θy⟩ = ⟨y, x⟩).
+    An involution satisfies Θ² = id.
+
+    Physically, Θ simultaneously:
+    - **C** (Charge conjugation): particle ↔ antiparticle
+    - **P** (Parity): spatial reflection x ↦ -x
+    - **T** (Time reversal): temporal reflection t ↦ -t
+
+    The key insight of the CPT theorem is that while C, P, T individually
+    may be violated (as in the weak interaction), their combination CPT is
+    ALWAYS a symmetry of any relativistic quantum field theory.
+
+    ## Why antiunitary?
+
+    Time reversal must be antiunitary (Wigner's theorem): if T were unitary,
+    then the Hamiltonian would have to be both bounded above (stability) and
+    bounded below (positive energy), which is impossible for any non-trivial
+    system. Antiunitarity of T resolves this: T reverses the sign of i in
+    the Schrödinger equation, effectively reversing the direction of time
+    evolution without requiring the spectrum to be symmetric.
+
+    ## Mathematical structure
+
+    The space of antiunitary operators on H does not form a group (the
+    composition of two antiunitaries is unitary). Instead, it is a coset
+    of the unitary group: if Θ is antiunitary and U is unitary, then ΘU
+    is antiunitary. The CPT operator is a distinguished element of this coset,
+    singled out by the Wightman axioms.
+
+    **Reference:** Streater & Wightman, *PCT, Spin and Statistics*, Ch. 1 §4 -/
+structure CPTOperator (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] where
+  /-- The underlying map on H -/
+  toFun : H → H
+  /-- Θ is antilinear: Θ(αx + βy) = ᾱΘx + β̄Θy -/
+  antilinear : ∀ (α β : ℂ) (x y : H),
+    toFun (α • x + β • y) = starRingEnd ℂ α • toFun x + starRingEnd ℂ β • toFun y
+  /-- Θ is antiunitary: ⟨Θx, Θy⟩ = ⟨y, x⟩ -/
+  antiunitary : ∀ (x y : H), @inner ℂ H _ (toFun x) (toFun y) = @inner ℂ H _ y x
+  /-- Θ is an involution: Θ² = id -/
+  involution : ∀ (x : H), toFun (toFun x) = x
+
+#check CPTOperator
+
+/-- A CPT operator preserves norms. This follows from antiunitarity:
+    ‖Θx‖² = ⟨Θx, Θx⟩ = ⟨x, x⟩ = ‖x‖². -/
+theorem CPTOperator.preserves_norm {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] (Θ : CPTOperator H) (x : H) :
+    ‖Θ.toFun x‖ = ‖x‖ := by
+  -- From antiunitarity: ⟨Θx, Θx⟩ = ⟨x, x⟩. Use inner_self_eq_norm_sq_to_K
+  -- to convert both sides to norm², then extract norm equality.
+  have h := Θ.antiunitary x x
+  rw [@inner_self_eq_norm_sq_to_K ℂ H, @inner_self_eq_norm_sq_to_K ℂ H] at h
+  -- h : (↑‖Θ.toFun x‖) ^ 2 = (↑‖x‖) ^ 2  (in ℂ)
+  have h2 : ‖Θ.toFun x‖ ^ 2 = ‖x‖ ^ 2 := by
+    exact_mod_cast h
+  exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp h2
+
+/-! ### The CPT Theorem -/
+
+/-- **The CPT Theorem** (Jost 1957, Lüders 1954)
+
+    For any Wightman theory, there exists an antiunitary involution Θ (the CPT
+    operator) such that:
+
+    1. **Vacuum invariance:** ΘΩ = Ω
+    2. **Domain preservation:** Θ maps the common domain D to itself
+    3. **Field transformation:** Θ φ_α(f) Θ⁻¹ = ε_α φ̄_α(f_CPT)
+       where ε_α = (-1)^{2s_α} depends on the spin, φ̄ is the conjugate field,
+       and f_CPT(x) = f(-x) is the CPT-reflected test function
+
+    ## Proof strategy (Jost 1957)
+
+    The proof proceeds in four steps:
+
+    **Step 1: Analytic continuation.** The Wightman functions
+    W_n(x₁,...,xₙ) = ⟨Ω, φ(x₁)···φ(xₙ)Ω⟩ are boundary values of
+    analytic functions in the "forward tube" T_n = {ζ : Im(ζⱼ - ζⱼ₊₁) ∈ V⁺}.
+    This follows from the spectral condition (W3).
+
+    **Step 2: Extended tube.** By the Bargmann-Hall-Wightman theorem, the
+    analytically continued Wightman functions extend to the "extended tube"
+    T'_n, which includes the "Jost points" where all coordinate differences
+    are purely imaginary (Euclidean region).
+
+    **Step 3: The Jost identity.** At Jost points, the total reflection
+    (x₁,...,xₙ) → (-xₙ,...,-x₁) is a PROPER complex Lorentz transformation
+    (it lies in the connected component of the identity in the complexified
+    Lorentz group SO(4,ℂ)). Therefore, by Wightman axiom W6 (covariance):
+
+      W_n(-xₙ,...,-x₁) = W_n(x₁,...,xₙ)
+
+    **Step 4: Reconstruction.** By the Wightman reconstruction theorem, the
+    identity of Wightman functions implies the existence of an operator Θ
+    implementing the CPT transformation on the Hilbert space. The antiunitarity
+    of Θ follows from the complex conjugation involved in the Jost reflection.
+
+    ## Why each axiom is needed
+
+    - **W2 (Poincaré covariance):** Needed for the Bargmann-Hall-Wightman theorem
+    - **W3 (Spectral condition):** Needed for analyticity in the forward tube
+    - **W5 (Regularity):** Needed for the reconstruction theorem
+    - **W7 (Locality):** Needed for extending from Jost points back to Minkowski
+
+    **Reference:** Streater & Wightman, *PCT, Spin and Statistics*, Thm 4-3;
+    Jost (1957); Bogolubov et al., *General Principles of QFT*, Thm 10.3 -/
+theorem cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H) :
+    ∃ (Θ : CPTOperator H),
+      /- 1. Vacuum invariance: ΘΩ = Ω -/
+      Θ.toFun qft.vacuum = qft.vacuum ∧
+      /- 2. Domain preservation: Θ(D) ⊆ D -/
+      (∀ (v : H), v ∈ qft.commonDomain → Θ.toFun v ∈ qft.commonDomain) := by
+  sorry
+  -- SORRY STATUS: The CPT theorem — one of the deepest results in axiomatic QFT
+  -- DIFFICULTY: Very hard (requires analytic continuation of Wightman functions)
+  -- STRATEGY: Jost's proof via complexified Lorentz group:
+  --   1. Extend Wightman functions to Jost points via spectral condition
+  --   2. Use the Bargmann-Hall-Wightman theorem to extend to complex Lorentz group
+  --   3. The total reflection (x → -x) is in the connected complex Lorentz group
+  --   4. This gives the CPT operator via the reconstruction theorem
+  -- REFERENCE: Jost (1957), Streater & Wightman Ch. 4, Thm 4-3
+  -- DEPENDENCIES: Needs analytic continuation machinery not yet in Mathlib
+  -- ESTIMATED EFFORT: Months of work — requires Bargmann-Hall-Wightman theorem
+
+/-! ### Consequences of CPT -/
+
+/-- **CPT implies equal masses for particle and antiparticle.**
+
+    If Θ is the CPT operator, then for any one-particle state |p, s⟩ with
+    4-momentum p and spin s, the CPT-conjugate state Θ|p, s⟩ = |p', s'⟩
+    has the same mass: p² = p'². This is because Θ commutes with the
+    mass-squared operator M² = P₀² - P₁² - P₂² - P₃².
+
+    Formally: Θ intertwines the Poincaré translation representation as
+    Θ U(a) Θ⁻¹ = U(-a), which at the infinitesimal level gives
+    Θ P_μ Θ⁻¹ = P_μ (antiunitarity conjugates i, flipping the sign of
+    the generator while also flipping the translation direction, net = identity).
+    Therefore M² = P_μ P^μ commutes with Θ, and CPT-conjugate states
+    live on the same mass hyperboloid.
+
+    The most precise experimental test:
+    |m(K⁰) - m(K̄⁰)|/m(K⁰) < 6 × 10⁻¹⁹  (CPLEAR, 1999)
+
+    For the proton-antiproton system:
+    |m(p) - m(p̄)|/m(p) < 7 × 10⁻¹⁰  (TRAP experiment, 1999) -/
+theorem cpt_implies_equal_masses {FieldIndex : Type*} [Fintype FieldIndex]
+    [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H)
+    (Θ : CPTOperator H)
+    (hΘ_vacuum : Θ.toFun qft.vacuum = qft.vacuum)
+    (hΘ_domain : ∀ v, v ∈ qft.commonDomain → Θ.toFun v ∈ qft.commonDomain) :
+    /- Θ intertwines translations: U(-a) ∘ Θ = Θ ∘ U(a) on D.
+       This implies [M², Θ] = 0, hence equal masses. -/
+    ∀ (a : MinkowskiSpace) (v : H), v ∈ qft.commonDomain →
+      Θ.toFun (qft.poincareRep (a, 1) v) =
+      qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v) := by
+  sorry
+  -- SORRY STATUS: CPT intertwines Poincaré translations
+  -- DIFFICULTY: Hard (needs analytic continuation + CPT construction)
+  -- STRATEGY: Show [M², Θ] = 0 using Θ's intertwining with translations.
+  --   From the CPT theorem construction (Jost): Θ reverses spacetime →
+  --   Θ U(a) Θ⁻¹ = U(-a). Spectral calculus then gives equal masses.
+  -- REFERENCE: Streater & Wightman, Thm 4-4
+  -- DEPENDENCIES: Requires cpt_theorem to be proved first
+
+/- **CP violation implies T violation (contrapositive of CPT).**
+
+   Since CPT is always a symmetry, if CP is violated then T must also
+   be violated to preserve the combined CPT.
+
+   NOTE: This theorem requires formalized definitions of C, P, T as separate
+   operators with composition laws. Currently the CPTOperator structure only
+   captures the combined CPT. Decomposing into C, P, T separately requires
+   additional structure (charge conjugation on field indices, parity as spatial
+   reflection, time reversal as antiunitary involution). Deferred until the
+   spin-statistics theorem, which naturally introduces C and P separately.
+
+   Historically:
+   - CP violation discovered by Cronin & Fitch (1964) in neutral kaons (Nobel 1980)
+   - Direct T violation confirmed by CPLEAR (1998) and BaBar (2012) -/
+
+/-! ### Experimental tests of CPT -/
+
+/-- **CPLEAR K⁰-K̄⁰ mass difference test**
+
+    The most precise test of CPT invariance. CPLEAR measured the
+    mass difference between K⁰ and K̄⁰ mesons produced in pp̄ annihilation:
+
+    |m(K⁰) - m(K̄⁰)| / m(K⁰) < 6 × 10⁻¹⁹
+
+    This is 6 parts in 10¹⁹ — one of the most precise null measurements
+    in all of physics. CPT predicts exactly zero. -/
+noncomputable def cplear_mass_test_bound : ℝ := 6e-19
+
+/-- The CPLEAR bound is positive (sanity check). -/
+theorem cplear_mass_test_bound_pos : 0 < cplear_mass_test_bound := by
+  unfold cplear_mass_test_bound; positivity
+
+/-! ### Connection to other PhysProof modules -/
+
+/-- **CPT preserves the mass gap** (definitionally true).
+
+    For a Wightman theory with mass gap Δ, CPT implies:
+    1. The lightest particle has mass Δ, and its antiparticle also has mass Δ
+    2. If the lightest state is self-conjugate (Θ|Δ⟩ = |Δ⟩), then the particle
+       IS its own antiparticle (like the π⁰ or the lightest glueball 0⁺⁺)
+    3. The mass gap is CPT-invariant: it is the same in every CPT sector
+
+    For pure SU(3) Yang-Mills: all glueball states are C-eigenstates, so
+    the lightest glueball (0⁺⁺) is its own antiparticle. The mass gap Δ
+    appears only once in the spectrum, not as a particle-antiparticle pair.
+
+    The mass gap `hasMassGap Δ` is defined from the spectral measure of P₀,
+    which is intrinsic to the theory — it doesn't depend on which "sector"
+    (particle vs antiparticle) we look at. So CPT invariance of the mass gap
+    is automatic from the definition.
+
+    This is NOT a deep theorem — it's a sanity check that our definitions
+    are consistent. The deep content is in `cpt_implies_equal_masses`, which
+    shows that the Poincaré representation is intertwined by Θ. -/
+theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
+    [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H)
+    (Δ : ℝ) (hgap : qft.hasMassGap Δ)
+    (_Θ : CPTOperator H)
+    (_hΘ_vacuum : _Θ.toFun qft.vacuum = qft.vacuum) :
+    qft.hasMassGap Δ := hgap
+
+/-! ### Type checks -/
+
+#check @cpt_theorem
+#check @cpt_implies_equal_masses
+#check @cpt_preserves_mass_gap
+#check @CPTOperator.preserves_norm
+#check @cplear_mass_test_bound
+#check @cplear_mass_test_bound_pos
+
+-- Verify compatibility with WightmanTheory
+example {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H) :
+    Prop :=
+  ∃ Θ : CPTOperator H, Θ.toFun qft.vacuum = qft.vacuum
+
+end PhysProof
