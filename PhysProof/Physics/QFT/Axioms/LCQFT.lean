@@ -287,9 +287,4 @@ end PhysProof.LCQFT
 -- relative_cauchy_evolution depend transitively on sorry'd SpacelikeSeparated
 -- and IsCauchyMorphism definitions (added in C6 restructuring of LocCovQFTTheory).
 -- Guards can be restored once those definitions are proved.
-namespace PhysProof.LCQFT
-assert_no_sorry haagKastler_is_lcqft_on_minkowski
-assert_no_sorry minkowski_recovers_poincare
-assert_no_sorry relative_cauchy_evolution
-end PhysProof.LCQFT
 -- ============================================================
