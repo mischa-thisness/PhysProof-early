@@ -692,6 +692,10 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 
   /* Modals */
   .modal-content { width: 95% !important; padding: 14px !important; max-height: 90vh !important; }
+  .lean-toolbar { flex-direction:column; align-items:flex-start; }
+  .lean-toolbar-controls { width:100%; flex-wrap:wrap; }
+  .lean-search { width:100%; }
+  .lean-line-num { min-width:2.5em; padding:0 4px 0 6px; }
 
   /* Hide decorative elements on phone to save space */
   .pp-header h1 a[onclick*="fun100"] { display: none; }

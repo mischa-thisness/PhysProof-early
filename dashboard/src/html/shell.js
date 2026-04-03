@@ -1286,7 +1286,7 @@ function renderHeaderHtml(navHtml) {
     + '<a href="#" onclick="loadReadme();openModal(\\u0027readme-modal\\u0027,this);return false" title="View project README" style="position:absolute;top:2px;left:116px;text-decoration:none;font-size:9px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">README</a>'
     + '</div>'
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch">'
-    + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(\\u0027PhysProof.lean\\u0027);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <a href="#" onclick="loadFun100();openModal(\\u0027fun100-modal\\u0027,this);return false" title="First 100 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;margin-left:6px;align-self:center">Fun\u2011100\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCrazy200();openModal(\\u0027crazy200-modal\\u0027,this);return false" title="First 200 proofs completed" style="font-size:10px;font-weight:600;color:var(--coral);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Crazy\u2011200\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCurious300();openModal(\\u0027curious300-modal\\u0027,this);return false" title="First 300 proofs completed" style="font-size:10px;font-weight:600;color:var(--green);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Curious\u2011300\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadDeep400();openModal(\\u0027deep400-modal\\u0027,this);return false" title="First 400 proofs completed" style="font-size:10px;font-weight:600;color:var(--blue);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Deep\u2011400\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadHonest500();openModal(\\u0027honest500-modal\\u0027,this);return false" title="First 500 proofs completed" style="font-size:10px;font-weight:600;color:var(--purple);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Honest\u2011500\u2011Done</a></h1>'
+    + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(\\u0027PhysProof.lean\\u0027);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <a href="#" onclick="loadFun100();openModal(\\u0027fun100-modal\\u0027,this);return false" title="First 100 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;margin-left:6px;align-self:center">Fun\u2011100\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCrazy200();openModal(\\u0027crazy200-modal\\u0027,this);return false" title="First 200 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Crazy\u2011200\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCurious300();openModal(\\u0027curious300-modal\\u0027,this);return false" title="First 300 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Curious\u2011300\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadDeep400();openModal(\\u0027deep400-modal\\u0027,this);return false" title="First 400 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Deep\u2011400\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadHonest500();openModal(\\u0027honest500-modal\\u0027,this);return false" title="First 500 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Honest\u2011500\u2011Done</a></h1>'
     + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(\\u0027wheeler-essay-modal\\u0027,this);return false" title="Wheeler\\u0027s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank">Christopher Strachey</a></div></div></span> toward a tractable, constructive \\u201cit from bit\\u201d</div>'
     + '<div id="stats-inline"></div>'
     + '</div>'
@@ -4522,29 +4522,38 @@ function annotateLeanHtml(shikiHtml, rawCode, filePath) {
 
     var lineContent = shikiLines[i] ? shikiLines[i].innerHTML : esc(rawLine);
 
-    // Annotate imports: PhysProof imports -> open file; Mathlib imports -> docs link
-    lineContent = lineContent.replace(
-      /import\s+(PhysProof\.\S+)/g,
-      function(m, mod) {
-        var fp = mod.replace(/\\./g, '/') + '.lean';
-        return 'import <a class="lean-import-link" onclick="openLeanFile(\\'' + esc(fp) + '\\');return false" href="#" title="Open ' + esc(fp) + '">' + esc(mod) + '</a>';
-      }
-    );
-    lineContent = lineContent.replace(
-      /import\s+(Mathlib\.\S+)/g,
-      function(m, mod) {
-        var url = 'https://leanprover-community.github.io/mathlib4_docs/' + mod.replace(/\\./g, '/') + '.html';
-        return 'import <a class="lean-mathlib-link" href="' + url + '" target="_blank" rel="noopener" title="Mathlib docs: ' + esc(mod) + '">' + esc(mod) + '</a>';
-      }
-    );
+    // Annotate imports by matching raw line, then replacing module name text in the HTML
+    var importMatch = rawLine.match(/^\\s*import\\s+(PhysProof\\.[\\w.]+)/);
+    if (importMatch) {
+      var mod = importMatch[1];
+      var fp = mod.replace(/\\./g, '/') + '.lean';
+      // Replace the module text wherever it appears in the highlighted HTML
+      lineContent = lineContent.replace(mod, '<a class="lean-import-link" onclick="openLeanFile(\\'' + esc(fp) + '\\');return false" href="#" title="Open ' + esc(fp) + '">' + mod + '</a>');
+    }
+    var mathlibMatch = rawLine.match(/^\\s*import\\s+(Mathlib\\.[\\w.]+)/);
+    if (mathlibMatch) {
+      var mmod = mathlibMatch[1];
+      var murl = 'https://leanprover-community.github.io/mathlib4_docs/' + mmod.replace(/\\./g, '/') + '.html';
+      lineContent = lineContent.replace(mmod, '<a class="lean-mathlib-link" href="' + murl + '" target="_blank" rel="noopener" title="Mathlib docs: ' + esc(mmod) + '">' + mmod + '</a>');
+    }
 
-    // Annotate REFERENCE comments with clickable URLs
-    lineContent = lineContent.replace(
-      /(https?:\\/\\/[^\\s<"']+)/g,
-      function(url) {
-        return '<a class="lean-ref-link" href="' + url + '" target="_blank" rel="noopener">' + url + '</a>';
-      }
-    );
+    // Annotate URLs in comments (match raw line first to avoid HTML tag URLs)
+    var urlMatches = rawLine.match(/https?:\\/\\/[^\\s<"']+/g);
+    if (urlMatches) {
+      urlMatches.forEach(function(url) {
+        // Only replace the first occurrence of the URL text in HTML (avoid matching inside href attrs)
+        var idx = lineContent.indexOf(url);
+        if (idx >= 0) {
+          // Check it's not already inside an href attribute
+          var before = lineContent.substring(Math.max(0, idx - 10), idx);
+          if (before.indexOf('href="') < 0 && before.indexOf("href='") < 0) {
+            lineContent = lineContent.substring(0, idx)
+              + '<a class="lean-ref-link" href="' + url + '" target="_blank" rel="noopener">' + url + '</a>'
+              + lineContent.substring(idx + url.length);
+          }
+        }
+      });
+    }
 
     // Build annotation badges for sorry lines
     var annotation = '';
@@ -4854,16 +4863,21 @@ document.addEventListener('keydown', function(e) {
   }
 })();
 
-// Clean up URL when closing lean modal
-var origCloseModal = typeof closeModal === 'function' ? closeModal : null;
-if (origCloseModal) {
-  closeModal = function(id) {
-    if (id === 'lean-file-modal' && history.replaceState) {
-      history.replaceState(null, '', window.location.pathname);
-    }
-    return origCloseModal(id);
-  };
-}
+// Clean up URL when lean modal closes
+(function() {
+  var leanModal = document.getElementById('lean-file-modal');
+  if (!leanModal) return;
+  var obs = new MutationObserver(function(mutations) {
+    mutations.forEach(function(m) {
+      if (m.attributeName === 'style' && leanModal.style.display === 'none') {
+        if (history.replaceState && window.location.search.indexOf('file=') >= 0) {
+          history.replaceState(null, '', window.location.pathname);
+        }
+      }
+    });
+  });
+  obs.observe(leanModal, { attributes: true, attributeFilter: ['style'] });
+})();
 
 function renderLegend() {
   var legendEl = document.getElementById("legend");
@@ -9085,17 +9099,7 @@ function toggleDataset(key) {
 }
 
 function showLeanFile(path) {
-  // Reuse existing lean file modal if available
-  var modal = document.getElementById('lean-file-modal');
-  if (modal) {
-    var bodyEl = modal.querySelector('.modal-body') || modal.querySelector('.lean-file-content');
-    if (bodyEl) bodyEl.innerHTML = '<div class="loading">Loading ' + esc(path) + '...</div>';
-    modal.style.display = 'flex';
-    fetch('/api/file?path=' + encodeURIComponent(path))
-      .then(function(r) { return r.ok ? r.text() : Promise.reject('Not found'); })
-      .then(function(code) { if (bodyEl) bodyEl.innerHTML = '<pre style="white-space:pre-wrap;font-size:13px;color:var(--text);padding:16px">' + escHtml(code) + '</pre>'; })
-      .catch(function() { if (bodyEl) bodyEl.innerHTML = '<p style="color:var(--text-muted);padding:16px">Source file not yet synced to dashboard.</p>'; });
-  }
+  openLeanFile(path);
 }
 
 function showPaperFile(path) {
