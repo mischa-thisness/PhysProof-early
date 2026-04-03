@@ -4476,14 +4476,14 @@ function getSorrysForFile(filePath) {
   var sorrys = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
   return sorrys.filter(function(s) {
     if (!s.file) return false;
-    var sFile = s.file.replace(/^PhysProof\//, '');
-    var fp = filePath.replace(/^PhysProof\//, '');
+    var sFile = s.file.replace(/^PhysProof\\//, '');
+    var fp = filePath.replace(/^PhysProof\\//, '');
     return sFile === fp;
   });
 }
 
 function getNodeForFile(filePath) {
-  var fp = filePath.replace(/^PhysProof\//, '');
+  var fp = filePath.replace(/^PhysProof\\//, '');
   return NODES.find(function(n) { return n.file === fp; });
 }
 
