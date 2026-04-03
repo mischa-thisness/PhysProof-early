@@ -65,11 +65,11 @@ Plans:
   2. The page renders correctly in a 375px-wide mobile viewport (single column, no horizontal scroll)
   3. The page respects dark/light theme toggle using existing CSS custom properties
   4. A confidence gradient color system is defined (kernel-green, Mathlib blue-green, sorry-amber, no-strategy red, contagion dark-red) and applied via CSS classes usable by all subsequent phases
-**Plans**: TBD
+**Plans**: 1 plan
 **UI hint**: yes
 
 Plans:
-- [ ] 03-01: Loading skeleton, responsive grid, theme integration, confidence color system
+- [ ] 03-01-PLAN.md — Loading skeleton, responsive two-column grid, theme-integrated confidence colors, shimmer animation
 
 ### Phase 4: Trust Hierarchy
 **Goal**: Users can see and explore the L0-L5 trust hierarchy with live declaration counts
