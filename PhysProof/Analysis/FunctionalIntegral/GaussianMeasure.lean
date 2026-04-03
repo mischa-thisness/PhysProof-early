@@ -61,6 +61,8 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Probability.ProbabilityMassFunction.Basic
 import Mathlib.MeasureTheory.Group.Arithmetic
+import Mathlib.MeasureTheory.Function.SpecialFunctions.Inner
+import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
 
@@ -223,17 +225,13 @@ def cameronMartinDensity {H : Type*} [NormedAddCommGroup H]
     continuous, hence measurable) composed with the exponential function. -/
 theorem cameronMartinDensity_measurable {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
-    [BorelSpace H]
+    [BorelSpace H] [SecondCountableTopology H]
     (μ : GaussianMeasure H) (k : H) :
     Measurable (cameronMartinDensity μ k) := by
-  sorry
-  -- SORRY STATUS: Measurability of Cameron-Martin density
-  -- DIFFICULTY: Medium
-  -- STRATEGY: Compose measurability of inner product (continuous → measurable
-  --   via BorelSpace) with measurability of exp and ENNReal.ofReal.
-  --   Key lemmas: Measurable.inner, Real.measurable_exp, ENNReal.measurable_ofReal.
-  --   Requires [BorelSpace H] to connect topological and measurable structure.
-  -- REFERENCE: Standard measurability argument
+  unfold cameronMartinDensity
+  apply Measurable.ennreal_ofReal
+  apply Measurable.comp (g := Real.exp) Real.measurable_exp
+  exact (measurable_const.inner measurable_id).sub measurable_const
 
 /-- The Cameron-Martin density integrates to 1 against the Gaussian measure.
 
