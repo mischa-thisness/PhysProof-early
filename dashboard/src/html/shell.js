@@ -2588,8 +2588,8 @@ function _renderGraphInner(graphEl) {
     var lblCharW = compact ? 6.5 : 8.5;
     var lblW = phLabel.length * lblCharW + 16;
     var lblH = compact ? 22 : 26;
-    var titleBgFill = b.p === 9 ? 'var(--node-fill-simulation)' : 'var(--bg3)';
-    var titleColor = b.p === 9 ? 'var(--simulation-text)' : phC;
+    var titleBgFill = b.p === 9 ? 'var(--simulation-stripe-bg)' : 'var(--bg3)';
+    var titleColor = b.p === 9 ? 'var(--simulation-stripe-text)' : phC;
 
     // Phase status: complete / active / blocked
     var phaseStatus = pct === 100 ? 'complete' : (ps.done > 0 ? 'active' : 'planned');

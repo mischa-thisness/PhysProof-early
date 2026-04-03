@@ -131,12 +131,12 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 | Lines of Lean | 84818 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | 133 (precisely typed) |
-| Proven (sorry -> done) | 446 |
-| Declarations | 2037 (+3497 auto-generated) |
-| Dashboard nodes | 136 (across 10 phases) |
+| Proven (sorry -> done) | 501 |
+| Declarations | 3202 (+5557 auto-generated) |
+| Dashboard nodes | 148 (across 10 phases) |
 | Development sessions | 140 |
-| Integrity checks | 14 dimensions (automated) |
-| Build status | Clean (`lake build` passes) |
+| Integrity checks | 21 dimensions (automated) |
+| Build status | Clean (`lake build` passes, 8319 jobs) |
 | Lean / Mathlib | 4.29.0-rc6 |
 
 ## Conceptual architecture
@@ -302,19 +302,27 @@ PhysProof/
       Axioms/                           THE 7 WIGHTMAN AXIOMS, OS, Haag-Kastler, Poincare, LCQFT
         LCQFT.lean                      Locally covariant QFT functor Loc → Obs (Brunetti-Fredenhagen-Verch)
       FreeField/                        Fock space, free massive scalar
+      TwoDimensional/
+        YangMills2D.lean                  2D SU(N) exact solution: mass gap = g²N/2 (toy-model validation)
       Constructive/                     Lattice gauge theory, transfer matrix, continuum limit
+        LatticeGaugeTheory.lean           Wilson action, gauge invariance, confinement diagnostics
         LatticeLimit.lean                 Mass gap survives continuum limit a→0
-        SymmetryRecovery.lean             Lattice → continuum symmetry recovery
-        ClusterExpansion.lean             Cluster (Mayer) expansion, polymer models
+        SymmetryRecovery.lean             Symmetry recovery + OS1 vanishing rate η²|log η⁻¹|→0
+        ClusterExpansion.lean             Cluster expansion, KP criterion, margin resilience
         WickRotation.lean                 Wick rotation, Minkowski ↔ Euclidean bridge
         ThermodynamicLimit.lean           Infinite volume limit, gap survival
-        RenormalizationGroup.lean         Block-spin RG, asymptotic freedom
+        RenormalizationGroup.lean         Block-spin RG, asymptotic freedom, coupling recursion, 2^{4k} cancellation
       Renormalization/EpsteinGlaser     Causal perturbation theory
+
+  Validation/                           Experimental + internal validation
+    ConstructiveQFTTest.lean            Compile-time pipeline validation (Eriksson benchmarks)
+    ...                                 14 test files (Bell, Bekenstein, QCD, GUT, etc.)
 
   Targets/                              The summit
     YangMillsMassGap.lean               THE MILLENNIUM PROBLEM
     MassGapFromLattice.lean             Lattice strategy
     MassGapFromOS.lean                  Euclidean strategy
+    ConstructiveProofChain.lean         Formal 10-step proof chain DAG (lattice → mass gap)
     ItFromBitBridge.lean                BF gap detection ↔ HasMassGap
     SpectralGapUndecidability.lean      Cubitt-Perez-Garcia-Wolf (2015)
     SpectralGapHierarchy.lean           QCD gap → crystal band gap (proved!)
@@ -327,13 +335,15 @@ PhysProof/
 
 ## Selected proven results
 
-446 of 595 declarations have been proved. Highlights:
+501 of 634 declarations have been proved. Highlights:
 
 **Spectral theory:** `spectrum_real`, `resolvent_identity`, `spectrum_eq_union`, `pvmIntegralOp` (PVM integral as norm-limit), `functionalCalculus_comp` (f(T)g(T) = (fg)(T)), `spectralUnitaryGroup_inner_continuous` (Stone's forward continuity), `hille_yosida_forward` (contraction semigroup → resolvent bound, sorry-free)
 
 **Geometry:** `bianchi_identity`, `killingForm_negative_definite`, `gaugeActionOnConnection.equivariant`, `unitary_diag` (spectral theorem for unitaries → expMap_surjective cascade)
 
-**QFT:** `OSTheory.toReflectionPositive`, `spectral_gap_hierarchy` (QCD gap = crystal band gap), `vonNeumannEntropy_zero_iff_pure`, `creation_annihilation_L2_adjoint` (L2 adjointness of ladder operators)
+**QFT:** `OSTheory.toReflectionPositive`, `spectral_gap_hierarchy` (QCD gap = crystal band gap), `vonNeumannEntropy_zero_iff_pure`, `creation_annihilation_L2_adjoint` (L2 adjointness of ladder operators), `massGap_2D_SUN_pos` (exact 2D YM mass gap), `creutzRatio_areaLaw` (area law gives string tension)
+
+**Constructive QFT (from Eriksson audit):** `coupling_control` (Balaban recursion by induction), `linkDecayProduct_independent_of_k` (2^{4k} cancellation -- why d=4 works), `kpMargin_resilient` (KP convergence margin survives degradation), `bakryEmeryCurvature_SUN_pos` (Ric = N/4 log-Sobolev seed), `petzRecoveryBound_antitone` (Petz recovery from mass gap), `os1VanishingRate_tendsto_zero` (lattice symmetry restoration rate), `fourthHaarMoment_pos` (non-Gaussianity: kurtosis != 3)
 
 **It from Bit (zero sorrys):** BF syntax/semantics/parser, interpreter faithfulness, `hasGap_iff_finiteSpectrumHasGap`, `universe_is_typechecker`, `digital_physics_bootstrap`, `dispatchBlock_nonmatching` (BF→RM dispatch)
 
@@ -363,7 +373,9 @@ No proof assistant has ever formalized:
 | **Bekenstein bound formalized** | First formalization of the information capacity of physical regions |
 | **Mass gap as impossible task** | First constructor-theoretic reformulation of a Millennium Problem |
 | **Self-referential bootstrap** | First proof that its own verification is a BF-computable physical process (now verified via Lean4Lean) |
-| **Constructive QFT pipeline in Lean** | Full lattice → cluster expansion → thermodynamic limit → Wick rotation → RG → continuum limit pipeline |
+| **Constructive QFT pipeline in Lean** | Full lattice → cluster expansion → thermodynamic limit → Wick rotation → RG → continuum limit pipeline, with formal 10-step proof chain DAG and compile-time validation against [Eriksson's Master Map](https://github.com/lluiseriksson/ym-audit) audit benchmarks |
+| **2D Yang-Mills exact solution** | First formalization of the exact 2D SU(N) mass gap (Δ = g²N/2) via transfer matrix eigenvalues -- validates the constructive QFT pipeline on a solved model |
+| **Confinement diagnostics in Lean** | Polyakov loop (deconfinement order parameter), Creutz ratio (string tension extractor), area law ↔ confinement equivalence |
 | **Bell's theorem in Lean 4** | First formalization of CHSH inequality + quantum violation + Tsirelson bound + no-LHV (all proved, zero sorrys) |
 | **Formal defense of "It from Bit"** | First formal proof that Wheeler's thesis ≠ local hidden variables (`bells_theorem`, `wheeler_bit_not_hidden_variable`) |
 | **Causal sets in Lean 4** | First formalization of causal set theory using Mathlib's `LocallyFiniteOrder` |
@@ -377,7 +389,7 @@ No proof assistant has ever formalized:
 
 PhysProof is developed through [Claude Code](https://claude.com/claude-code) sessions, often with parallel sub-agents working on independent proof targets in isolated git worktrees.
 
-**`make session`** prepares a comprehensive briefing: builds the project, runs 13 integrity checks in parallel, scans sorrys with dependency-aware scoring, fetches Hypothesis annotations, synthesizes journal history, and captures all 128 Lean source files for context. The briefing guides which targets to work on based on what blocks the most downstream progress.
+**`make session`** prepares a comprehensive briefing: builds the project, runs 21 integrity checks in parallel waves, scans sorrys with dependency-aware scoring, fetches Hypothesis annotations, synthesizes journal history, and captures all 145 Lean source files for context. The briefing guides which targets to work on based on what blocks the most downstream progress.
 
 **`make end MSG="..."`** wraps up: scans sorrys, checks for vacuous/signature/contagion regressions (catching problems BEFORE commit), generates `assert_no_sorry` regression guards, updates CLAUDE.md and README.md, validates journal completeness (9 required sections), commits and pushes to Forgejo, syncs the dashboard and SourceHut mirror, and emits a rich session recap to the [live feed](https://physproof.thisness.us/live) naming each theorem proved.
 
@@ -385,11 +397,11 @@ PhysProof is developed through [Claude Code](https://claude.com/claude-code) ses
 
 The [live dashboard](https://physproof.thisness.us/live) shows real-time activity — proof attempts, Mathlib discoveries, strategy pivots, and milestone completions. Infrastructure events (CPU/memory metrics) are filtered by default.
 
-128 sessions have been completed, producing 128 detailed journals documenting proof strategies, difficulty calibrations, Mathlib lemma discoveries, and connections to the mass gap.
+140 sessions have been completed, producing 140 detailed journals documenting proof strategies, difficulty calibrations, Mathlib lemma discoveries, and connections to the mass gap.
 
 **Additional workflow commands:**
 
-- **`make superend MSG="..."`** — comprehensive close-out: full 14-dimension integrity audit, difficulty recalibration from journal evidence, AI narrative regeneration, blueprint refresh, dashboard deploy + health check, final pass/fail checklist.
+- **`make superend MSG="..."`** — comprehensive close-out: full 21-dimension integrity audit, difficulty recalibration from journal evidence, AI narrative regeneration, blueprint refresh, dashboard deploy + health check, final pass/fail checklist.
 - **`make supersession`** — comprehensive session start: full session + difficulty calibration + guard generation + dashboard regeneration (narratives, diagrams, metrics) + blueprint rebuild.
 - **`make status`** — 2-second project overview: branch, build freshness, sorry counts, journal age, worktree count, dashboard sync age.
 - **`make quick MSG="..."`** — minimal cycle for small fixes: build + scan + commit + push (~30s).
@@ -399,7 +411,7 @@ The [live dashboard](https://physproof.thisness.us/live) shows real-time activit
 
 ## Proof integrity
 
-PhysProof uses a 14-dimension automated integrity system (`make integrity`). All 14 checks run at session start (`make session`) and key checks run again at session end (`make end`) to catch regressions before commit.
+PhysProof uses a 21-dimension automated integrity system (`make integrity`). All 21 checks run at session start (`make session`) in parallel waves, and key checks run again at session end (`make end`) to catch regressions before commit.
 
 | Check | What it catches |
 |-------|-----------------|
@@ -411,12 +423,19 @@ PhysProof uses a 14-dimension automated integrity system (`make integrity`). All
 | **Axiom trace** | `#print axioms` on milestone theorems |
 | **Sorry docs** | Missing documentation + noncomputable creep |
 | **@[csimp] scan** | `@[csimp]`/`@[implemented_by]`/`@[extern]` that can [smuggle axioms](https://github.com/leanprover/lean4/issues/7463) past `#print axioms` |
-| **#lint (17 linters)** | All Batteries+Mathlib `@[env_linter]` checks: simpNF, unusedArguments, dupNamespace, checkUnivs, synTaut, impossibleInstance, etc. |
+| **#lint (19 linters)** | All Batteries+Mathlib `@[env_linter]` checks + PhysProof custom linters: `vacuousDecl`, `sorryInDef` (sorry in definitions), `barePropField` (bare Prop structure fields) |
 | **Import hygiene** | Nuclear `import Mathlib` (should be narrowed), heavy imports (>8), duplicates |
-| **Full axiom audit** | `Expr.hasSorry` on ALL 4000+ declarations; cross-references sorry-db to detect **false-done** entries |
+| **Full axiom audit** | `Expr.hasSorry` on ALL 8000+ declarations; cross-references sorry-db to detect **false-done** entries |
 | **Noncomputable audit** | Classifies all `noncomputable` declarations by layer (Computation/Bridge/Physics); flags Layer 1 violations |
 | **Environment replay** | [lean4checker](https://github.com/leanprover/lean4checker) ([Lean4Lean](https://arxiv.org/abs/2403.14064)'s executable) replays all `.olean` files through the verified kernel |
 | **Proof metrics** | Proof term depth/complexity tracking across sessions; detects proof bloat or suspicious shrinkage |
+| **Structure field audit** | `True` placeholder fields in structures that silently weaken downstream theorems |
+| **Tautology audit** | Proofs that typecheck but prove nothing: `rfl` tautologies, hypothesis-restating, trivial existences |
+| **Instance sorry audit** | Sorry'd typeclass instances that inject unproved axioms via silent resolution |
+| **Vacuous axiom audit** | Bare `Prop` fields in structures -- can be instantiated with `True`, making theorems trivially satisfiable |
+| **Citation lint** | Sorry'd theorems without `-- REFERENCE:` documentation pointing to the mathematical source |
+| **Dashboard YAML lint** | Validates `@dashboard` headers for required fields, valid values, and consistent formatting |
+| **Proof chain lint** | Cross-references the `ConstructiveProofChain` DAG against `.sorry-db` reality; flags stale status entries |
 
 ## Building
 
@@ -425,11 +444,11 @@ git clone https://git.sr.ht/~thisness-us/PhysProof-alpha && cd PhysProof-alpha
 # Lean-QuantumInfo must be adjacent (local path dependency)
 git clone https://github.com/Timeroot/Lean-QuantumInfo ../Lean-QuantumInfo
 lake exe cache get   # download pre-built Mathlib (~5 GB)
-lake build           # build everything (~8200 jobs)
-make integrity       # run all 14 proof integrity checks
+lake build           # build everything (~8300 jobs)
+make integrity       # run all 19 standalone proof integrity checks
 ```
 
-Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`, `make deps`, `make audit`, `make sorry-docs`, `make csimp`, `make lint`, `make imports`, `make axioms`, `make envcheck`, `make proof-metrics`, `make noncomputable`.
+Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`, `make deps`, `make audit`, `make sorry-docs`, `make csimp`, `make lint`, `make imports`, `make axioms`, `make envcheck`, `make proof-metrics`, `make noncomputable`, `make struct-fields`, `make tautologies`, `make instance-sorrys`, `make vacuous-axioms`, `make citation-lint`, `make dashboard-yaml-lint`, `make proof-chain-lint`.
 
 ## Feasibility
 
@@ -437,7 +456,7 @@ Individual integrity checks: `make vacuous`, `make contagion`, `make sig-drift`,
 |------|--------|--------|
 | 1 | Typed skeleton, all imports, `lake build` passes | Done |
 | 2 | Unbounded spectral theory + PVM bridge | In progress |
-| 2.5 | Constructive QFT pipeline (cluster expansion, Perron-Frobenius, thermodynamic limit) | Scaffolded |
+| 2.5 | Constructive QFT pipeline (cluster expansion, RG, transfer matrix, 2D YM validation) | Active -- 2D toy model proved, coupling control proved, proof chain formalized |
 | 3 | Fock space + free field mass gap | Partially blocked by Tier 2 |
 | 4 | Free scalar field satisfies all 7 Wightman axioms | Future |
 | 5 | Yang-Mills mass gap | Beyond current mathematical knowledge |

@@ -1304,7 +1304,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: How this connects to the mass gap, Predictions (tracked for calibration), Open questions, Cross-session threads, Decisions not taken. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-03T00:49:44-06:00 -->
+<!-- Last updated: 2026-04-03T00:58:16-06:00 -->
 
 ## Current Project State
 
@@ -1337,4 +1337,4 @@ Build completed successfully.
        140 sessions
 
 ### Next Priority
-Focus on AUDIT-ACTIONS.md critical items (C1-C6) now that the integrity pipeline is complete.
+Focus on AUDIT-ACTIONS.md critical items (C1-C6).
