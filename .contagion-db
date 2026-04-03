@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-03T12:02:51.342632",
+  "generated": "2026-04-03T15:00:57.347278",
   "stats": {
-    "sorry_definitions": 36,
-    "total_downstream_poisoned": 65,
+    "sorry_definitions": 34,
+    "total_downstream_poisoned": 61,
     "critical": 1,
     "high": 3,
-    "medium": 22,
-    "low": 10
+    "medium": 21,
+    "low": 9
   },
   "chains": [
     {
@@ -140,20 +140,6 @@
       ]
     },
     {
-      "name": "creutzRatio",
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 536,
-      "kind": "def",
-      "direct_users": 3,
-      "downstream_poisoned": 3,
-      "severity": "medium",
-      "direct_user_names": [
-        "creutzRatio_areaLaw",
-        "areaLaw_implies_confinement",
-        "perimeterLaw_creutzRatio_zero"
-      ]
-    },
-    {
       "name": "bosonSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 660,
@@ -182,20 +168,6 @@
       ]
     },
     {
-      "name": "transferMatrix",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 338,
-      "kind": "def",
-      "direct_users": 3,
-      "downstream_poisoned": 3,
-      "severity": "medium",
-      "direct_user_names": [
-        "transferMatrix_positive",
-        "transferMatrix_eigenvalues",
-        "lattice_to_wightman"
-      ]
-    },
-    {
       "name": "spectralPVM",
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
       "line": 285,
@@ -219,6 +191,19 @@
       "direct_user_names": [
         "three_steps_sorry",
         "millennium_concentration"
+      ]
+    },
+    {
+      "name": "transferMatrix",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 338,
+      "kind": "def",
+      "direct_users": 2,
+      "downstream_poisoned": 2,
+      "severity": "medium",
+      "direct_user_names": [
+        "transferMatrix_positive",
+        "transferMatrix_eigenvalues"
       ]
     },
     {
@@ -416,19 +401,9 @@
       "direct_user_names": []
     },
     {
-      "name": "stringTension",
-      "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 555,
-      "kind": "def",
-      "direct_users": 0,
-      "downstream_poisoned": 0,
-      "severity": "low",
-      "direct_user_names": []
-    },
-    {
       "name": "thermodynamic_limit_full",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 376,
+      "line": 434,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -497,10 +472,8 @@
     },
     {
       "milestone": "lattice_to_wightman",
-      "poisoned_by": [
-        "transferMatrix"
-      ],
-      "severity": "high"
+      "poisoned_by": [],
+      "severity": "clean"
     },
     {
       "milestone": "ym_wightman_from_os",

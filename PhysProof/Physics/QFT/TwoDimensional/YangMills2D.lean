@@ -81,6 +81,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -353,18 +354,53 @@ theorem partitionTerm_SU2_nonneg (g : ℝ) (A : ℝ) (j : ℕ) :
   · positivity
   · exact (Real.exp_pos _).le
 
+/-- Each partition term is bounded by the comparison function.
+The bound uses (2j+1)² ≤ 4(j+1)² and j(j+1) ≥ j. -/
+private theorem partitionTerm_SU2_le {g A : ℝ} (hg : 0 < g) (hA : 0 < A) (j : ℕ) :
+    ‖partitionTerm_SU2 g A j‖ ≤
+      4 * Real.exp (g ^ 2 * A / 2) *
+      (((j : ℝ) + 1) ^ 2 * Real.exp (-(g ^ 2 * A / 2) * ((j : ℝ) + 1))) := by
+  rw [Real.norm_of_nonneg (partitionTerm_SU2_nonneg g A j)]
+  unfold partitionTerm_SU2
+  have hj := Nat.cast_nonneg (α := ℝ) j
+  set c := g ^ 2 * A / 2 with hc_def
+  have hc : 0 < c := by positivity
+  -- (2j+1)^2 ≤ 4(j+1)^2: trivially 2j+1 ≤ 2j+2 = 2(j+1)
+  have hdim : ((repDim_SU2 j : ℝ)) ^ 2 ≤ 4 * ((j : ℝ) + 1) ^ 2 := by
+    simp only [repDim_SU2, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one]
+    nlinarith
+  -- exp(-c*j(j+1)) ≤ exp(c)*exp(-c*(j+1)) since j(j+1) ≥ j iff -cj(j+1) ≤ -cj = c-c(j+1)
+  have hexp_eq : -(g ^ 2) * quadraticCasimir_SU2 j * A / 2 =
+      -c * quadraticCasimir_SU2 j := by simp only [hc_def]; ring
+  have hexp : Real.exp (-c * quadraticCasimir_SU2 j) ≤
+      Real.exp c * Real.exp (-c * ((j : ℝ) + 1)) := by
+    rw [← Real.exp_add]
+    apply Real.exp_le_exp_of_le
+    unfold quadraticCasimir_SU2
+    -- Goal: -c*(j*(j+1)) ≤ c + -c*(j+1) = -c*j, i.e., -c*j^2 ≤ 0
+    nlinarith [sq_nonneg (j : ℝ)]
+  rw [hexp_eq]
+  calc ((repDim_SU2 j : ℝ)) ^ 2 * Real.exp (-c * quadraticCasimir_SU2 j)
+      ≤ 4 * ((j : ℝ) + 1) ^ 2 * (Real.exp c * Real.exp (-c * ((j : ℝ) + 1))) :=
+        mul_le_mul hdim hexp (Real.exp_pos _).le (by positivity)
+    _ = 4 * Real.exp c * (((j : ℝ) + 1) ^ 2 * Real.exp (-c * ((j : ℝ) + 1))) := by ring
+
 /-- The partition function series converges absolutely for g > 0, A > 0. -/
 theorem partitionFunction_SU2_summable {g A : ℝ} (hg : 0 < g) (hA : 0 < A) :
     Summable (partitionTerm_SU2 g A) := by
-  sorry
-  -- SORRY STATUS: Known result, not yet formalized
-  -- DIFFICULTY: Medium (~50 lines)
-  -- STRATEGY: Compare with geometric series. For j >= 1, each term is bounded
-  --   by (2j+1)^2 exp(-g^2 j A / 2). The polynomial factor (2j+1)^2 is dominated
-  --   by the exponential decay. Use Summable.of_norm_bounded with comparison
-  --   to C * r^j for some 0 < r < 1 (where r = exp(-g^2 A / 2)).
-  -- REFERENCE: Witten (1991), Section 2; standard comparison test
-  -- DEPENDENCIES: None beyond Mathlib's summability infrastructure
+  set c := g ^ 2 * A / 2 with hc_def
+  have hc : 0 < c := by positivity
+  -- ∑ k^2 * exp(-c*k) is summable by Mathlib
+  have hbase := Real.summable_pow_mul_exp_neg_nat_mul 2 hc
+  -- Reindex: ∑_j (j+1)^2 * exp(-c*(j+1)) = ∑_j f(j+1) where f(k)=k^2*exp(-ck)
+  -- This is summable as a subseries via comp_injective
+  have hshift : Summable (fun j : ℕ => ((j : ℝ) + 1) ^ 2 *
+      Real.exp (-c * ((j : ℝ) + 1))) := by
+    have hinj : Function.Injective (· + 1 : ℕ → ℕ) := fun a b h => Nat.succ_injective h
+    convert hbase.comp_injective hinj using 1
+    ext j; simp [Nat.cast_succ]
+  -- Scale by constant 4 * exp(c) and apply the norm bound
+  exact (hshift.mul_left (4 * Real.exp c)).of_norm_bounded (partitionTerm_SU2_le hg hA)
 
 /-! ## Connection to General Transfer Matrix Framework
 
@@ -424,3 +460,10 @@ example (g : ℝ) : massGap_2D_SUN g 3 = 3 * g ^ 2 / 2 := massGap_2D_SU3 g
 example (g : ℝ) : transferMatrixEigenvalue_SU2 g 0 = 1 := by simp
 
 end PhysProof.TwoDimensional
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.TwoDimensional
+assert_no_sorry partitionFunction_SU2_summable
+end PhysProof.TwoDimensional
+-- ============================================================

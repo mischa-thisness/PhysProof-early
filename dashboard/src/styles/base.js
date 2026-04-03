@@ -55,7 +55,7 @@ body {
 .srht-link { color: var(--text4); text-decoration: none; transition: color 0.2s; }
 .srht-link:hover { color: var(--amber); }
 .claude-spinner { display: inline-block; width: 13px; text-align: center; font-weight: bold; line-height: 13px; vertical-align: middle; }
-.pp-stats { display: flex; gap: 18px; margin-top: 8px; align-items: baseline; flex-wrap: nowrap; margin-left: 18px; overflow-x: auto; }
+.pp-stats { display: flex; gap: 12px 18px; margin-top: 8px; align-items: baseline; flex-wrap: wrap; margin-left: 18px; }
 .pp-stat { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; flex-shrink: 0; }
 .pp-stat-clickable { cursor: pointer; border-bottom: 1px dotted var(--border); padding-bottom: 1px; }
 .pp-stat-clickable:hover .pp-stat-value { filter: brightness(1.3); }

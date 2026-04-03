@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-03T12:02:51.161017",
+  "generated": "2026-04-03T15:00:57.209250",
   "stats": {
-    "total": 130,
-    "total_sorry_tokens": 172,
-    "done": 507,
+    "total": 125,
+    "total_sorry_tokens": 167,
+    "done": 512,
     "vacuous": 0,
-    "ready": 129,
+    "ready": 124,
     "blocked": 0,
     "stuck": 1,
     "in_progress": 0,
@@ -29,16 +29,16 @@
         "done_tokens": 124
       },
       "3": {
-        "open": 31,
-        "done": 77,
-        "open_tokens": 59,
-        "done_tokens": 77
+        "open": 30,
+        "done": 78,
+        "open_tokens": 58,
+        "done_tokens": 78
       },
       "4": {
-        "open": 19,
-        "done": 58,
-        "open_tokens": 19,
-        "done_tokens": 58
+        "open": 15,
+        "done": 62,
+        "open_tokens": 15,
+        "done_tokens": 62
       },
       "5": {
         "open": 4,
@@ -16046,9 +16046,9 @@
       "name": "theorem cpt_preserves_mass_gap",
       "kind": "theorem",
       "decl_name": "cpt_preserves_mass_gap",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "CPT intertwines translations \u2192 maps D to itself",
       "reference": "Streater & Wightman, Thm 4-3, property (2)",
@@ -16060,7 +16060,7 @@
         "spin_statistics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-03T14:36:30.117473",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -17750,7 +17750,7 @@
       "kind": "theorem",
       "decl_name": "WightmanTheory.isNonGaussian_implies_isNontrivial",
       "status": "stuck",
-      "difficulty": "trivial",
+      "difficulty": "very-hard",
       "sorry_count": 1,
       "description": "",
       "strategy": "Contrapositive. If NOT isNontrivial, then for all alpha, f,",
@@ -17776,8 +17776,8 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": "2026-04-03T10:21:58.382601",
-      "last_attempt_notes": "STATEMENT BUG: theorem is FALSE as stated. A 1-dim Hilbert space with fieldMap=scalar multiplication is not isNontrivial but IS isNonGaussian. Session 141 added replacement isNonGaussian_implies_field_nonzero. See WightmanAxioms.lean:826-854 for full analysis.",
+      "last_attempt": "2026-04-03T12:19:52.716372",
+      "last_attempt_notes": "FALSE STATEMENT: counterexample in 1-dim H. Correct version is isNonGaussian_implies_field_nonzero (proved). Permanently stuck.",
       "tags": [
         "statement-bug"
       ],
@@ -18334,13 +18334,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
-      "line": 555,
+      "line": 554,
       "name": "def stringTension",
       "kind": "def",
       "decl_name": "stringTension",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Define as limUnder of creutzRatio along Filter.atTop",
       "reference": "Creutz, Quarks, Gluons and Lattices (1983), Ch. 5",
@@ -18361,7 +18361,7 @@
         "wilson"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-03T14:52:35.071398",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -18454,7 +18454,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 99,
+      "line": 100,
       "name": "theorem thermodynamic_limit_exists",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_exists",
@@ -18499,7 +18499,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 126,
+      "line": 127,
       "name": "theorem thermodynamic_limit_preserves_OS",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_preserves_OS",
@@ -18544,7 +18544,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 148,
+      "line": 149,
       "name": "theorem thermodynamic_limit_preserves_gap",
       "kind": "theorem",
       "decl_name": "thermodynamic_limit_preserves_gap",
@@ -18589,7 +18589,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 214,
+      "line": 215,
       "name": "theorem geometric_cauchy_bound",
       "kind": "theorem",
       "decl_name": "geometric_cauchy_bound",
@@ -18625,13 +18625,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 275,
+      "line": 276,
       "name": "theorem schwinger_cauchy",
       "kind": "theorem",
       "decl_name": "schwinger_cauchy",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Apply geometric_cauchy_bound to the sequence",
       "reference": "Standard real analysis",
@@ -18646,7 +18646,7 @@
         "renormalization_group"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-03T14:36:29.997953",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -18661,13 +18661,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 321,
+      "line": 372,
       "name": "theorem schwinger_limit_tendsto",
       "kind": "theorem",
       "decl_name": "schwinger_limit_tendsto",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The pointwise limit converges: the defining sequence tends to `schwinger_limit`.  Reference: completeness of \u211d + Cauchy property.",
       "strategy": "The shifted sequence L \u21a6 S(L+1, n, f) is Cauchy",
       "reference": "Standard real analysis",
@@ -18682,7 +18682,7 @@
         "renormalization_group"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-03T14:36:30.058421",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -18697,7 +18697,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 376,
+      "line": 434,
       "name": "def thermodynamic_limit_full",
       "kind": "def",
       "decl_name": "thermodynamic_limit_full",
@@ -20841,13 +20841,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
-      "line": 357,
+      "line": 388,
       "name": "theorem partitionFunction_SU2_summable",
       "kind": "theorem",
       "decl_name": "partitionFunction_SU2_summable",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Each term of the partition function is nonneg.",
       "strategy": "Compare with geometric series. For j >= 1, each term is bounded",
       "reference": "Witten (1991), Section 2; standard comparison test",
@@ -20857,7 +20857,7 @@
         "lattice_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-03T14:14:20.763591",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -29448,7 +29448,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
@@ -30234,8 +30234,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
@@ -30286,7 +30286,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "done",
       "sorry_count": 0
     },
     {
@@ -30355,7 +30355,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "done",
       "sorry_count": 0
     },
     {
@@ -30594,7 +30594,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
@@ -30661,7 +30661,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 1
     },
     {
@@ -31007,8 +31007,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
