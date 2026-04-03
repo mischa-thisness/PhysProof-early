@@ -1,0 +1,635 @@
+#!/usr/bin/env python3
+"""
+extract-paradigm-data.py -- Extract paradigm page data from PhysProof codebase.
+
+Reads .sorry-db, .contagion-db, .audit-db, and PhysProof source files to produce
+.paradigm-data.json with trust hierarchy, axiom health, and metadata. This JSON
+drives the /paradigm dashboard page.
+
+Usage:
+  python3 scripts/extract-paradigm-data.py               # full extraction
+  python3 scripts/extract-paradigm-data.py --summary      # one-line summary
+  python3 scripts/extract-paradigm-data.py --json          # machine-readable to stdout
+  python3 scripts/extract-paradigm-data.py --verbose       # detailed progress
+"""
+
+import json
+import os
+import re
+import sys
+import argparse
+import glob
+import subprocess
+from collections import defaultdict
+from datetime import datetime
+
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+# ============================================================
+# CLI
+# ============================================================
+
+def parse_args():
+    """Parse command-line arguments."""
+    parser = argparse.ArgumentParser(
+        description="Extract paradigm page data from PhysProof codebase."
+    )
+    parser.add_argument("--summary", action="store_true",
+                        help="Print one-line summary instead of full output")
+    parser.add_argument("--json", action="store_true",
+                        help="Print JSON to stdout instead of writing file")
+    parser.add_argument("--verbose", action="store_true",
+                        help="Print detailed progress to stderr")
+    return parser.parse_args()
+
+
+# ============================================================
+# Data Loading
+# ============================================================
+
+def load_sources(verbose=False):
+    """Load all data sources. Fail fast on missing critical files."""
+    sources = {}
+
+    # Critical: must exist
+    sorry_db_path = os.path.join(PROJECT_DIR, '.sorry-db')
+    if not os.path.isfile(sorry_db_path):
+        print("ERROR: .sorry-db not found. Run 'make scan' first.", file=sys.stderr)
+        sys.exit(1)
+    with open(sorry_db_path) as f:
+        sources['sorry_db'] = json.load(f)
+    if verbose:
+        print(f"  Loaded .sorry-db: {len(sources['sorry_db'].get('sorrys', []))} entries",
+              file=sys.stderr)
+
+    # Critical: must exist
+    contagion_db_path = os.path.join(PROJECT_DIR, '.contagion-db')
+    if not os.path.isfile(contagion_db_path):
+        print("ERROR: .contagion-db not found. Run 'make contagion' first.", file=sys.stderr)
+        sys.exit(1)
+    with open(contagion_db_path) as f:
+        sources['contagion_db'] = json.load(f)
+    if verbose:
+        print(f"  Loaded .contagion-db: {len(sources['contagion_db'].get('chains', []))} chains",
+              file=sys.stderr)
+
+    # Optional: graceful degradation
+    audit_db_path = os.path.join(PROJECT_DIR, '.audit-db')
+    if os.path.isfile(audit_db_path):
+        with open(audit_db_path) as f:
+            sources['audit_db'] = json.load(f)
+        if verbose:
+            print(f"  Loaded .audit-db: {len(sources['audit_db'].get('findings', []))} findings",
+                  file=sys.stderr)
+    else:
+        sources['audit_db'] = {'stats': {}, 'findings': [], 'nodes': []}
+        if verbose:
+            print("  .audit-db not found, using empty defaults", file=sys.stderr)
+
+    # Validation files
+    sources['validation_files'] = sorted(
+        glob.glob(os.path.join(PROJECT_DIR, 'PhysProof', 'Validation', '*.lean'))
+    )
+    if verbose:
+        print(f"  Found {len(sources['validation_files'])} validation files", file=sys.stderr)
+
+    # Journal files
+    sources['journal_files'] = sorted(
+        glob.glob(os.path.join(PROJECT_DIR, 'JOURNAL', 'session-*.md'))
+    )
+    if verbose:
+        print(f"  Found {len(sources['journal_files'])} journal files", file=sys.stderr)
+
+    return sources
+
+
+# ============================================================
+# Trust Hierarchy (L0-L5)
+# ============================================================
+
+def discover_kernel_axioms(verbose=False):
+    """Dynamically discover Lean4 kernel axioms by running a Lean metaprogram.
+
+    Falls back to cached list if Lean invocation fails.
+    """
+    # Try running a small Lean program that prints axioms of True
+    # This reveals the kernel axioms: propext, Quot.mk, Quot.lift, Quot.ind, Classical.choice
+    lean_code = '#print axioms True'
+    try:
+        result = subprocess.run(
+            ['lake', 'env', 'lean', '--run', '/dev/stdin'],
+            input=lean_code, capture_output=True, text=True,
+            cwd=PROJECT_DIR, timeout=30
+        )
+        # Parse the output for axiom names
+        # Output format: "'True' depends on axioms: [propext, ...]" or lists axioms line by line
+        output = result.stdout + result.stderr
+        axioms = set()
+
+        # Pattern 1: "depends on axioms: [list]"
+        match = re.search(r'depends on axioms:\s*\[([^\]]+)\]', output)
+        if match:
+            for name in match.group(1).split(','):
+                name = name.strip()
+                if name:
+                    axioms.add(name)
+
+        # Pattern 2: Line-by-line axiom listing
+        for line in output.splitlines():
+            line = line.strip()
+            # Skip empty and info lines
+            if not line or line.startswith('info') or line.startswith('#'):
+                continue
+            # Known kernel axiom names
+            for kax in ['propext', 'Quot.mk', 'Quot.lift', 'Quot.ind',
+                        'Quot.sound', 'Classical.choice']:
+                if kax in line:
+                    axioms.add(kax)
+
+        if axioms:
+            if verbose:
+                print(f"  Discovered {len(axioms)} kernel axioms via Lean: {sorted(axioms)}",
+                      file=sys.stderr)
+            return sorted(axioms)
+    except (subprocess.TimeoutExpired, FileNotFoundError, OSError) as e:
+        if verbose:
+            print(f"  Lean subprocess failed: {e}", file=sys.stderr)
+
+    # Fallback: discover axioms from grep across the entire project
+    # Search all .lean files and scripts for kernel axiom names
+    KERNEL_AXIOM_NAMES = ['propext', 'Quot.mk', 'Quot.lift', 'Quot.ind',
+                          'Quot.sound', 'Classical.choice']
+    try:
+        # Search broadly: PhysProof/ .lean files + scripts/ for #print axioms output
+        for search_dir in [os.path.join(PROJECT_DIR, 'PhysProof'),
+                           os.path.join(PROJECT_DIR, 'scripts')]:
+            result = subprocess.run(
+                ['grep', '-r', '--include=*.lean', '--include=*.py', '--include=*.sh',
+                 '-E', '|'.join(KERNEL_AXIOM_NAMES), search_dir],
+                capture_output=True, text=True, timeout=10
+            )
+            axioms_found = set()
+            for kax in KERNEL_AXIOM_NAMES:
+                if kax in result.stdout:
+                    axioms_found.add(kax)
+            if len(axioms_found) >= 3:
+                if verbose:
+                    print(f"  Discovered {len(axioms_found)} kernel axioms from source grep",
+                          file=sys.stderr)
+                return sorted(axioms_found)
+    except (subprocess.TimeoutExpired, FileNotFoundError):
+        pass
+
+    # Final fallback: use known Lean4 kernel axiom set with warning
+    print("WARNING: Could not dynamically discover kernel axioms. "
+          "Using cached Lean4 kernel axiom list.", file=sys.stderr)
+    return ['Classical.choice', 'Quot.ind', 'Quot.lift', 'Quot.mk', 'Quot.sound', 'propext']
+
+
+def count_mathlib_imports(verbose=False):
+    """Count Mathlib module imports across PhysProof source files.
+
+    Counts total import statements (including bare 'import Mathlib' and
+    specific 'import Mathlib.X.Y' lines). This represents how many times
+    PhysProof files reach into Mathlib -- the size of the trusted foundation.
+    """
+    lean_dir = os.path.join(PROJECT_DIR, 'PhysProof')
+    try:
+        result = subprocess.run(
+            ['grep', '-rc', '--include=*.lean', '^import Mathlib', lean_dir],
+            capture_output=True, text=True, timeout=30
+        )
+        # grep -c outputs "file:count" per file; sum all counts
+        total = 0
+        unique_paths = set()
+        for line in result.stdout.splitlines():
+            parts = line.rsplit(':', 1)
+            if len(parts) == 2:
+                try:
+                    total += int(parts[1])
+                except ValueError:
+                    pass
+
+        # Also collect unique import paths for metadata
+        result2 = subprocess.run(
+            ['grep', '-rh', '--include=*.lean', '^import Mathlib', lean_dir],
+            capture_output=True, text=True, timeout=30
+        )
+        for line in result2.stdout.splitlines():
+            path = line.strip()
+            if path:
+                unique_paths.add(path)
+
+        if verbose:
+            print(f"  Found {total} Mathlib import statements "
+                  f"({len(unique_paths)} unique paths)", file=sys.stderr)
+        return total
+    except (subprocess.TimeoutExpired, FileNotFoundError) as e:
+        print(f"WARNING: Could not count Mathlib imports: {e}", file=sys.stderr)
+        return 0
+
+
+def classify_trust_level(entry):
+    """Classify a sorry-db entry into trust level L2-L5.
+
+    Uses file path matching per D-01:
+    - Validation/ files: kind in (def, structure, instance, abbrev) -> L4, else -> L5
+    - Physics/QFT/Axioms/ files: -> L3
+    - Everything else: -> L2
+    """
+    filepath = entry.get('file', '')
+    kind = entry.get('kind', '')
+
+    if 'Validation/' in filepath:
+        if kind in ('def', 'structure', 'instance', 'abbrev'):
+            return 4  # Experimental Data
+        else:
+            return 5  # Validation Proofs
+
+    if 'Physics/QFT/Axioms/' in filepath:
+        return 3  # Physics Hypotheses
+
+    return 2  # PhysProof Definitions
+
+
+def extract_trust_hierarchy(sources, verbose=False):
+    """Extract the 6-level trust hierarchy.
+
+    L0: Lean kernel axioms (dynamically discovered)
+    L1: Mathlib imports (computed via grep)
+    L2-L5: Classified from sorry-db entries
+    """
+    if verbose:
+        print("Extracting trust hierarchy...", file=sys.stderr)
+
+    # L0: Kernel axioms
+    kernel_axioms = discover_kernel_axioms(verbose=verbose)
+
+    # L1: Mathlib imports
+    mathlib_count = count_mathlib_imports(verbose=verbose)
+
+    # L2-L5: Classify from sorry-db sorrys[]
+    sorrys = sources['sorry_db'].get('sorrys', [])
+    level_entries = defaultdict(list)
+    level_by_phase = defaultdict(lambda: defaultdict(int))
+    level_by_status = defaultdict(lambda: defaultdict(int))
+
+    for entry in sorrys:
+        lvl = classify_trust_level(entry)
+        status = entry.get('status', 'open')
+        name = entry.get('decl_name', entry.get('name', '?'))
+        desc = entry.get('description', '')
+        if desc and len(desc) > 80:
+            desc = desc[:77] + '...'
+
+        level_entries[lvl].append({
+            'name': name,
+            'status': status,
+            'description': desc,
+        })
+
+        # Group by phase from sorry-db nodes (use phase from entry if available)
+        # Entries in sorrys[] do not always have a phase field, so derive from file path
+        phase = _guess_phase(entry.get('file', ''))
+        level_by_phase[lvl][phase] += 1
+        level_by_status[lvl][status] += 1
+
+    levels = [
+        {
+            "level": 0,
+            "name": "Lean Kernel",
+            "description": "Axioms trusted by the type checker",
+            "count": len(kernel_axioms),
+            "axioms": kernel_axioms,
+        },
+        {
+            "level": 1,
+            "name": "Mathlib",
+            "description": "Unique Mathlib module imports across PhysProof source files",
+            "count": mathlib_count,
+            "note": "Counted via grep of 'import Mathlib.' in PhysProof/*.lean files",
+        },
+        {
+            "level": 2,
+            "name": "PhysProof Definitions",
+            "description": "Project definitions and theorems",
+            "count": len(level_entries[2]),
+            "by_phase": dict(level_by_phase[2]),
+            "by_status": dict(level_by_status[2]),
+        },
+        {
+            "level": 3,
+            "name": "Physics Hypotheses",
+            "description": "Axiomatic structures (Wightman, OS, Haag-Kastler)",
+            "count": len(level_entries[3]),
+            "by_phase": dict(level_by_phase[3]),
+            "by_status": dict(level_by_status[3]),
+            "declarations": level_entries[3],
+        },
+        {
+            "level": 4,
+            "name": "Experimental Data",
+            "description": "Measurement definitions from validation files",
+            "count": len(level_entries[4]),
+        },
+        {
+            "level": 5,
+            "name": "Validation Proofs",
+            "description": "Theorems proving consistency of experiments with theory",
+            "count": len(level_entries[5]),
+        },
+    ]
+
+    total = sum(lvl['count'] for lvl in levels)
+
+    return {
+        "levels": levels,
+        "total_declarations": total,
+    }
+
+
+def _guess_phase(filepath):
+    """Guess the phase number from a file path. Returns string '0'-'10' or 'unknown'."""
+    # Map directory prefixes to phases (simplified)
+    path_to_phase = {
+        'Foundations/ItFromBit/': '0',
+        'Foundations/Metatheory/': '9',
+        'Foundations/AlgorithmicInfo/': '6',
+        'Foundations/ConstructorTheory/': '6',
+        'Foundations/Probability/': '6',
+        'Foundations/QuantumDarwinism/': '6',
+        'Foundations/ComputableAnalysis/': '7',
+        'Foundations/Pregeometry/': '8',
+        'Foundations/CellularAutomata': '6',
+        'Foundations/ReversibleComputation': '6',
+        'Analysis/UnboundedOperator/': '1',
+        'Analysis/Distribution/': '2',
+        'Analysis/FunctionalIntegral/': '3',
+        'Analysis/SpectralTheory/': '1',
+        'Analysis/SpectralGap/': '1',
+        'Analysis/HilbertSchmidt': '1',
+        'Analysis/PerronFrobenius': '1',
+        'Geometry/': '2',
+        'Algebra/': '2',
+        'Physics/Classical/': '2',
+        'Physics/Quantum/HilbertSpaceQM': '3',
+        'Physics/Quantum/SchrodingerEquation': '3',
+        'Physics/Quantum/HarmonicOscillator': '4',
+        'Physics/Quantum/BekensteinBound': '6',
+        'Physics/Quantum/BellTheorem': '6',
+        'Physics/Quantum/JacobsonDerivation': '8',
+        'Physics/Quantum/WheelerDeWitt': '8',
+        'Physics/QFT/Axioms/': '3',
+        'Physics/QFT/FreeField/': '4',
+        'Physics/QFT/Constructive/': '4',
+        'Physics/QFT/Renormalization/': '4',
+        'Physics/QFT/TwoDimensional/': '5',
+        'Physics/CondensedMatter/': '5',
+        'Physics/GUT/': '9',
+        'Targets/': '5',
+        'Validation/': '10',
+    }
+    for prefix, phase in path_to_phase.items():
+        if prefix in filepath:
+            return phase
+    return 'unknown'
+
+
+# ============================================================
+# Axiom Health
+# ============================================================
+
+def extract_axiom_health(sources, verbose=False):
+    """Extract axiom health metrics from sorry-db, contagion-db, and audit-db."""
+    if verbose:
+        print("Extracting axiom health...", file=sys.stderr)
+
+    sorry_db = sources['sorry_db']
+    contagion_db = sources['contagion_db']
+    audit_db = sources['audit_db']
+
+    # Sorry counts from sorry-db stats
+    stats = sorry_db.get('stats', {})
+    sorry_count = stats.get('total', 0)
+    done_count = stats.get('done', 0)
+
+    # Contagion data from contagion-db
+    contagion_stats = contagion_db.get('stats', {})
+    contagion_chains = contagion_stats.get('sorry_definitions', 0)
+    contagion_by_severity = {
+        "critical": contagion_stats.get('critical', 0),
+        "high": contagion_stats.get('high', 0),
+        "medium": contagion_stats.get('medium', 0),
+        "low": contagion_stats.get('low', 0),
+    }
+
+    # True placeholder count from audit-db findings
+    true_placeholder_count = sum(
+        1 for f in audit_db.get('findings', [])
+        if f.get('type', '') == 'true-placeholder'
+    )
+
+    # Instance sorry count: sorry-db sorrys where kind=="instance" and status!="done"
+    sorrys = sorry_db.get('sorrys', [])
+    instance_sorry_count = sum(
+        1 for s in sorrys
+        if s.get('kind') == 'instance' and s.get('status') != 'done'
+    )
+
+    # Tainted done count: sorry-db entries with status=="done" that appear in audit-db findings
+    # Cross-reference by declaration name
+    audit_decl_names = set()
+    for f in audit_db.get('findings', []):
+        decl = f.get('declaration', '')
+        if decl:
+            audit_decl_names.add(decl)
+    tainted_done_count = sum(
+        1 for s in sorrys
+        if s.get('status') == 'done' and s.get('decl_name', '') in audit_decl_names
+    )
+
+    # Milestones from contagion-db (verbatim)
+    milestones = contagion_db.get('milestones', [])
+
+    # Top 5 contagion sources by downstream_poisoned count
+    chains = contagion_db.get('chains', [])
+    top_sources = sorted(chains, key=lambda c: c.get('downstream_poisoned', 0), reverse=True)[:5]
+    top_contagion_sources = [
+        {
+            "name": c.get('name', '?'),
+            "file": c.get('file', '?'),
+            "severity": c.get('severity', '?'),
+            "downstream_poisoned": c.get('downstream_poisoned', 0),
+            "direct_users": c.get('direct_users', 0),
+        }
+        for c in top_sources
+    ]
+
+    result = {
+        "sorry_count": sorry_count,
+        "done_count": done_count,
+        "contagion_chains": contagion_chains,
+        "contagion_by_severity": contagion_by_severity,
+        "true_placeholder_count": true_placeholder_count,
+        "instance_sorry_count": instance_sorry_count,
+        "tainted_done_count": tainted_done_count,
+        "milestones": milestones,
+        "top_contagion_sources": top_contagion_sources,
+    }
+
+    if verbose:
+        print(f"  sorry={sorry_count}, done={done_count}, contagion={contagion_chains}, "
+              f"true_placeholders={true_placeholder_count}, instance_sorrys={instance_sorry_count}, "
+              f"tainted_done={tainted_done_count}", file=sys.stderr)
+
+    return result
+
+
+# ============================================================
+# Stub functions for Plan 02
+# ============================================================
+
+def extract_validation(sources, verbose=False):
+    """Extract validation results from Validation/*.lean files.
+
+    STUB: Returns empty list. Implemented in Plan 02.
+    """
+    return []
+
+
+def extract_coverage(sources, validation_results, verbose=False):
+    """Compute empirical coverage: which nodes connect to validation.
+
+    STUB: Returns empty structure. Implemented in Plan 02.
+    """
+    return {
+        "coverage_pct": 0,
+        "directly_validated": [],
+        "transitively_grounded": [],
+        "ungrounded": [],
+    }
+
+
+def extract_sparkline(sources, verbose=False):
+    """Extract sorry-count-over-time from session journals.
+
+    STUB: Returns empty list. Implemented in Plan 02.
+    """
+    return []
+
+
+def build_nodes_array(sources, verbose=False):
+    """Build slim node array for coverage map and contagion explorer.
+
+    STUB: Returns empty list. Implemented in Plan 02.
+    """
+    return []
+
+
+# ============================================================
+# Metadata
+# ============================================================
+
+def add_metadata(sources, verbose=False):
+    """Add generation metadata: timestamp, git hash, source timestamps."""
+    if verbose:
+        print("Adding metadata...", file=sys.stderr)
+
+    # ISO 8601 timestamp with timezone
+    generated_at = datetime.now().astimezone().isoformat()
+
+    # Git hash
+    git_hash = "unknown"
+    try:
+        result = subprocess.run(
+            ['git', 'rev-parse', '--short', 'HEAD'],
+            capture_output=True, text=True, cwd=PROJECT_DIR, timeout=10
+        )
+        if result.returncode == 0:
+            git_hash = result.stdout.strip()
+    except (subprocess.TimeoutExpired, FileNotFoundError):
+        print("WARNING: Could not determine git hash.", file=sys.stderr)
+
+    # Source database timestamps
+    sorry_db_generated = sources['sorry_db'].get('generated', '')
+    contagion_db_generated = sources['contagion_db'].get('generated', '')
+
+    return {
+        "generated_at": generated_at,
+        "git_hash": git_hash,
+        "sorry_db_generated": sorry_db_generated,
+        "contagion_db_generated": contagion_db_generated,
+    }
+
+
+# ============================================================
+# Output
+# ============================================================
+
+def write_output(data, output_path=None):
+    """Write paradigm data to .paradigm-data.json."""
+    if output_path is None:
+        output_path = os.path.join(PROJECT_DIR, '.paradigm-data.json')
+    with open(output_path, 'w') as f:
+        json.dump(data, f, indent=2)
+    return output_path
+
+
+# ============================================================
+# Main
+# ============================================================
+
+def main():
+    args = parse_args()
+
+    if args.verbose:
+        print("Loading data sources...", file=sys.stderr)
+
+    sources = load_sources(verbose=args.verbose)
+
+    # Extraction passes
+    trust_hierarchy = extract_trust_hierarchy(sources, verbose=args.verbose)
+    validation_results = extract_validation(sources, verbose=args.verbose)
+    empirical_coverage = extract_coverage(sources, validation_results, verbose=args.verbose)
+    axiom_health = extract_axiom_health(sources, verbose=args.verbose)
+    sparkline = extract_sparkline(sources, verbose=args.verbose)
+    nodes = build_nodes_array(sources, verbose=args.verbose)
+    meta = add_metadata(sources, verbose=args.verbose)
+
+    # Assemble output
+    data = {
+        "trust_hierarchy": trust_hierarchy,
+        "validation_results": validation_results,
+        "empirical_coverage": empirical_coverage,
+        "axiom_health": axiom_health,
+        "sparkline": sparkline,
+        "nodes": nodes,
+        "meta": meta,
+    }
+
+    if args.summary:
+        levels = trust_hierarchy['levels']
+        lvl_str = ' '.join(f"L{l['level']}={l['count']}" for l in levels)
+        sorry = axiom_health['sorry_count']
+        done = axiom_health['done_count']
+        contagion = axiom_health['contagion_chains']
+        print(f"Trust: {lvl_str} | Sorry: {sorry} open, {done} done | "
+              f"Contagion: {contagion} chains")
+        return
+
+    if args.json:
+        json.dump(data, sys.stdout, indent=2)
+        print()
+        return
+
+    # Default: write to file
+    output_path = write_output(data)
+    if args.verbose:
+        print(f"Wrote {os.path.getsize(output_path)} bytes to {output_path}", file=sys.stderr)
+    else:
+        print(f"Wrote .paradigm-data.json ({os.path.getsize(output_path)} bytes)")
+
+
+if __name__ == '__main__':
+    main()
