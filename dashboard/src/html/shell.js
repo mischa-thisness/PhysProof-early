@@ -389,8 +389,8 @@ var STATUS_COLORS = {
   blocked: "var(--status-blocked)", stuck: "var(--status-stuck)", "in-progress": "var(--status-in-progress)",
   planned: "var(--status-planned)",
 };
-var PHASE_COLORS = { 0: "var(--phase-0)", 1: "var(--phase-1)", 2: "var(--phase-2)", 3: "var(--phase-3)", 4: "var(--phase-4)", 5: "var(--phase-5)", 6: "var(--phase-6)", 7: "var(--phase-7)", 8: "var(--phase-8)", 9: "var(--phase-9)", 10: "var(--amber)" };
-var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Pregeometry", 7: "Computable Physics", 8: "Grand Unified Proof", 9: "Simulation", 10: "Experimental Grounding" };
+var PHASE_COLORS = { 0: "var(--phase-0)", 1: "var(--phase-1)", 2: "var(--phase-2)", 3: "var(--phase-3)", 4: "var(--phase-4)", 5: "var(--phase-5)", 6: "var(--phase-6)", 7: "var(--phase-7)", 8: "var(--phase-8)", 9: "var(--phase-9)" };
+var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Pregeometry", 7: "Computable Physics", 8: "Grand Unified Proof", 9: "Simulation" };
 var PHASE_SUBTITLES = {
   0: "BF interpreter, Turing completeness, gap detector, It from Bit",
   1: "Unbounded operators, spectral theory, PVMs, Stone\\'s theorem",
@@ -404,7 +404,7 @@ var PHASE_SUBTITLES = {
   9: "The Lean kernel IS a computation whose physics IT proves",
   10: "CERN, LIGO, Planck, Super-K, KATRIN — reality anchors for every proof track"
 };
-var PHASE_DISPLAY = { 9: "PHASE X", 10: "GROUNDING" }; // Override phase number display
+var PHASE_DISPLAY = { 9: "PHASE X" }; // Override phase number display
 var PHASE_NARRATIVES = {
   0: {
     title: "Primordial Computation",
@@ -2187,13 +2187,39 @@ function _renderGraphInner(graphEl) {
     phaseNodes[ln.phase].push(ln);
   });
 
+  // Build layout lookup early so barycenter can reference already-placed nodes
+  var layoutMap = {};
+  layoutNodes.forEach(function(ln) { layoutMap[ln.id] = ln; });
+
   // Re-flow phases whose nodes lack grid coordinates (all at 0,0)
+  // Uses barycenter heuristic to reduce edge crossings:
+  // each node's x-priority is the average x-position of its dependencies
   [0,1,2,3,4,5,6,7,8,9,10].forEach(function(p) {
     var pn = phaseNodes[p];
     if (!pn) return;
     var needsReflow = (maxCols < origMaxX + 1) || pn.every(function(ln) { return ln.ox === 0 && ln.oy === 0; });
     if (!needsReflow) return;
-    pn.sort(function(a, b) { return a.oy - b.oy || a.ox - b.ox; });
+
+    // Barycenter: compute average x of each node's already-placed dependencies
+    var bary = {};
+    pn.forEach(function(ln) {
+      var node = NODE_MAP[ln.id];
+      if (!node) { bary[ln.id] = ln.ox; return; }
+      var deps = (node.blockedBy || []).concat(node.blocks || []);
+      var sumX = 0, cnt = 0;
+      deps.forEach(function(did) {
+        var dl = layoutMap[did];
+        if (dl && typeof dl.lx === 'number') { sumX += dl.lx; cnt++; }
+      });
+      bary[ln.id] = cnt > 0 ? sumX / cnt : ln.ox;
+    });
+
+    pn.sort(function(a, b) {
+      // Primary: row (original y), Secondary: barycenter of dependencies
+      var rowA = a.oy, rowB = b.oy;
+      if (rowA !== rowB) return rowA - rowB;
+      return bary[a.id] - bary[b.id];
+    });
     pn.forEach(function(ln, i) {
       ln.lx = i % maxCols;
       ln.ly = Math.floor(i / maxCols);
@@ -2219,9 +2245,7 @@ function _renderGraphInner(graphEl) {
     }
   });
 
-  // Build a lookup from node id to layout position
-  var layoutMap = {};
-  layoutNodes.forEach(function(ln) { layoutMap[ln.id] = ln; });
+  // Refresh layout lookup after reflow (layoutMap was built early for barycenter)
 
   // Auto-compute phase bounds from layout positions
   var phaseMeta = {};
@@ -4456,37 +4480,27 @@ if (leanCopyBtn) leanCopyBtn.addEventListener('click', function() {
 function renderLegend() {
   var legendEl = document.getElementById("legend");
   if (!legendEl) return;
-  var html = '<div class="legend">';
+  var html = '<div class="legend" style="align-items:center">';
+  // Status legend
   Object.keys(STATUS_COLORS).forEach(function(s) {
     var icon = STATUS_ICONS[s] || '\u25CF';
     html += '<div class="legend-item"><span style="color:'+STATUS_COLORS[s]+';font-size:11px">' + icon + '</span>'+s+'</div>';
   });
-  html += '<div class="legend-item"><span style="color:var(--pink);font-size:9px;letter-spacing:-2px">\u25A1\u25A1</span>milestone</div>';
-  html += '<div class="legend-item" style="margin-left:8px;color:var(--text4)">\\u2605 = difficulty</div>';
-  html += '<div class="legend-item" style="color:var(--text4)">N sorry = open proofs</div>';
   html += '<div class="legend-item"><span style="color:var(--status-done);font-weight:700">\u2713</span> proven</div>';
-  html += '<div class="legend-item"><span style="color:var(--node-stroke-axiom)">\u26A1</span> axiomatized</div>';
-  html += '<div class="legend-item"><span style="color:var(--amber)">\u2B22</span> validation</div>';
-  html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:1.5px;background:var(--amber);border-radius:1px;vertical-align:middle"></span> selected</div>';
-  html += '<div class="legend-item" style="margin-left:8px"><span style="display:inline-block;width:18px;height:2px;background:var(--edge-critical);border-radius:1px;vertical-align:middle"></span> critical path</div>';
-  html += '<div class="legend-item"><span style="color:var(--amber);font-size:8px;font-weight:600">prf 87%</span> proof integrity</div>';
-  html += '<div class="legend-item"><span style="color:var(--cyan);font-size:8px;font-weight:600">axm 92%</span> axiom health</div>';
+  html += '<div class="legend-item"><span style="color:var(--pink);font-size:9px;letter-spacing:-2px">\u25A1\u25A1</span>milestone</div>';
+  html += '<div class="legend-item"><span style="display:inline-block;width:14px;height:2px;background:var(--edge-critical);border-radius:1px;vertical-align:middle"></span> critical</div>';
   html += '<div class="legend-item"><span style="color:var(--warning-text);font-size:9px">\u26A0</span> tainted</div>';
-  html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:0;border-top:1.5px dashed var(--red);vertical-align:middle;opacity:0.5"></span> contagion</div>';
-  html += '<div class="legend-item"><span style="color:var(--coral);font-size:9px;font-weight:600">\\u2192 YM</span> unblocks milestone</div>';
-  html += '<div class="legend-item"><span style="color:var(--text2);font-size:9px;font-weight:600">S115</span> last session</div>';
-  html += '<div class="legend-item"><span style="color:var(--cyan);font-size:9px">\\u2714</span> experimental evidence</div>';
-  // Dependency edge legend items (only shown when deps are active)
   if (showSorryDeps) {
-    html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:0;border-top:1px dashed var(--red);vertical-align:middle"></span> high impact (5+)</div>';
-    html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:0;border-top:1px dashed var(--amber);vertical-align:middle"></span> medium (2-4)</div>';
-    html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:0;border-top:1px dashed var(--text3);vertical-align:middle"></span> low (0-1)</div>';
-    html += '<div class="legend-item"><span style="display:inline-block;width:18px;height:0;border-top:2px dashed var(--purple);vertical-align:middle"></span> critical chain</div>';
+    html += '<div class="legend-item"><span style="display:inline-block;width:14px;height:0;border-top:1px dashed var(--red);vertical-align:middle"></span> high (5+)</div>';
+    html += '<div class="legend-item"><span style="display:inline-block;width:14px;height:0;border-top:1px dashed var(--amber);vertical-align:middle"></span> med (2-4)</div>';
+    html += '<div class="legend-item"><span style="display:inline-block;width:14px;height:0;border-top:2px dashed var(--purple);vertical-align:middle"></span> critical chain</div>';
   }
+  // Toggle buttons
   html += '<div class="legend-item" style="margin-left:auto;display:flex;gap:4px">';
-  html += '<button class="legend-toggle-btn" onclick="toggleSorryDeps()" style="font-size:8px;padding:2px 6px;border:1px solid ' + (showSorryDeps ? 'var(--purple)' : 'var(--border)') + ';border-radius:3px;background:' + (showSorryDeps ? 'color-mix(in srgb, var(--purple) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showSorryDeps ? 'var(--purple)' : 'var(--text2)') + ';cursor:pointer;font-family:inherit">' + (showSorryDeps ? 'Hide deps' : 'Show deps') + '</button>';
-  html += '<button class="legend-toggle-btn" onclick="toggleTimeline()" style="font-size:8px;padding:2px 6px;border:1px solid ' + (showTimeline ? 'var(--green)' : 'var(--border)') + ';border-radius:3px;background:' + (showTimeline ? 'color-mix(in srgb, var(--green) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showTimeline ? 'var(--green)' : 'var(--text2)') + ';cursor:pointer;font-family:inherit">' + (showTimeline ? 'Hide timeline' : 'Timeline') + '</button>';
-  html += '<button class="legend-toggle-btn" onclick="toggleGraphColorMode()" style="font-size:8px;padding:2px 6px;border:1px solid var(--border);border-radius:3px;background:var(--bg2);color:var(--text2);cursor:pointer;font-family:inherit">' + (graphColorMode === 'grounding' ? 'Show status' : 'Show grounding') + '</button>';
+  var btnStyle = 'font-size:8px;padding:2px 6px;border-radius:3px;cursor:pointer;font-family:inherit;';
+  html += '<button onclick="toggleSorryDeps()" style="' + btnStyle + 'border:1px solid ' + (showSorryDeps ? 'var(--purple)' : 'var(--border)') + ';background:' + (showSorryDeps ? 'color-mix(in srgb, var(--purple) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showSorryDeps ? 'var(--purple)' : 'var(--text2)') + '">' + (showSorryDeps ? 'Hide deps' : 'Deps') + '</button>';
+  html += '<button onclick="toggleTimeline()" style="' + btnStyle + 'border:1px solid ' + (showTimeline ? 'var(--green)' : 'var(--border)') + ';background:' + (showTimeline ? 'color-mix(in srgb, var(--green) 15%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showTimeline ? 'var(--green)' : 'var(--text2)') + '">' + (showTimeline ? 'Hide timeline' : 'Timeline') + '</button>';
+  html += '<button onclick="toggleGraphColorMode()" style="' + btnStyle + 'border:1px solid var(--border);background:var(--bg2);color:var(--text2)">' + (graphColorMode === 'grounding' ? 'Status' : 'Grounding') + '</button>';
   html += '</div>';
   html += '</div>';
   legendEl.innerHTML = html;

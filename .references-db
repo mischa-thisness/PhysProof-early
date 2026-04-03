@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-02T17:45:04.335720",
+  "generated": "2026-04-02T18:37:01.996817",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -1006,6 +1006,64 @@
         }
       ]
     },
+    "PhysProof/Foundations/ItFromBit/InfoMassGapBound.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Bekenstein 1981",
+          "url": "https://doi.org/10.1103/PhysRevD.23.287",
+          "description": "Universal upper bound on the entropy-to-energy ratio for bounded systems \u2014 the original Bekenstein bound S <= 2piRE",
+          "urls": [
+            "https://doi.org/10.1103/PhysRevD.23.287"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Bousso 1999",
+          "url": "https://arxiv.org/abs/hep-th/9905177",
+          "description": "A covariant entropy conjecture \u2014 the Bousso bound generalizing Bekenstein to curved spacetimes",
+          "urls": [
+            "https://arxiv.org/abs/hep-th/9905177"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Casini 2008",
+          "url": "https://arxiv.org/abs/0903.0319",
+          "description": "Relative entropy and the Bekenstein bound \u2014 proof from positivity of relative entropy",
+          "urls": [
+            "https://arxiv.org/abs/0903.0319"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Preskill 1992",
+          "url": "https://arxiv.org/abs/hep-th/9209058",
+          "description": "Do black holes destroy information? \u2014 foundational treatment of information in quantum gravity",
+          "urls": [
+            "https://arxiv.org/abs/hep-th/9209058"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Nachtergaele & Sims 2006",
+          "url": "https://arxiv.org/abs/math-ph/0506030",
+          "description": "Lieb-Robinson bounds and the exponential clustering theorem \u2014 spectral gap implies exponential decay of correlations",
+          "urls": [
+            "https://arxiv.org/abs/math-ph/0506030"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Bekenstein-Hawking 1973",
+          "url": "https://doi.org/10.1103/PhysRevD.7.2333",
+          "description": "Black holes and entropy \u2014 S_BH = A/(4 l_P^2), the holographic bound",
+          "urls": [
+            "https://doi.org/10.1103/PhysRevD.7.2333"
+          ]
+        }
+      ]
+    },
     "PhysProof/Foundations/ItFromBit/Interpreter.lean": {
       "references": [
         {
@@ -1059,6 +1117,55 @@
         }
       ]
     },
+    "PhysProof/Foundations/ItFromBit/ProofThermodynamics.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Landauer 1961",
+          "url": "https://doi.org/10.1147/rd.53.0183",
+          "description": "Irreversibility and Heat Generation in the Computing Process. IBM J. Res. Dev. 5(3): 183-191. Establishes kT ln 2 as the minimum energy dissipated per irreversible bit erasure \u2014 the foundational result connecting information to thermodynamics.",
+          "urls": [
+            "https://doi.org/10.1147/rd.53.0183"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Bennett 1973",
+          "url": "https://doi.org/10.1147/rd.176.0525",
+          "description": "Logical Reversibility of Computation. IBM J. Res. Dev. 17(6): 525-532. Proves any computation can be made reversible; the Landauer cost applies specifically to irreversible steps (information erasure), not computation per se.",
+          "urls": [
+            "https://doi.org/10.1147/rd.176.0525"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "B\u00e9rut et al. 2012",
+          "url": "https://doi.org/10.1038/nature10872",
+          "description": "Experimental verification of Landauer's principle linking information and thermodynamics. Nature 483: 187-189. First direct experimental confirmation of the kT ln 2 bound using a colloidal particle in a double-well potential.",
+          "urls": [
+            "https://doi.org/10.1038/nature10872"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Bekenstein 1981",
+          "url": "https://doi.org/10.1103/PhysRevD.23.287",
+          "description": "Universal upper bound on the entropy-to-energy ratio for bounded systems. Phys. Rev. D 23: 287-298. The Bekenstein bound S <= 2piRE limits the complexity of any computation (and hence any proof verification) in a bounded spacetime region.",
+          "urls": [
+            "https://doi.org/10.1103/PhysRevD.23.287"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Carneiro 2024",
+          "url": "https://arxiv.org/abs/2403.14064",
+          "description": "Type Checking in Lean 4 (Lean4Lean). Formalizes the 5 kernel reduction rules (beta, delta, iota, zeta, eta) whose thermodynamic cost we compute here.",
+          "urls": [
+            "https://arxiv.org/abs/2403.14064"
+          ]
+        }
+      ]
+    },
     "PhysProof/Foundations/ItFromBit/TuringComplete.lean": {
       "references": [
         {
@@ -1086,6 +1193,73 @@
           "description": "On Computable Numbers, with an Application to the \\ undecidability that makes Turing completeness meaningful.",
           "urls": [
             "https://doi.org/10.1112/plms/s2-42.1.230"
+          ]
+        }
+      ]
+    },
+    "PhysProof/Foundations/ItFromBit/UndecidabilityEscape.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Cubitt, Perez-Garcia & Wolf 2015",
+          "url": "https://doi.org/10.1038/nature16059",
+          "description": "Undecidability of the Spectral Gap. Nature 528: 207-211. The general spectral gap problem for 2D translation-invariant lattice Hamiltonians is equivalent to the Halting Problem.",
+          "urls": [
+            "https://doi.org/10.1038/nature16059"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Cubitt, Perez-Garcia & Wolf 2015 (full version)",
+          "url": "https://arxiv.org/abs/1502.04573",
+          "description": "Undecidability of the Spectral Gap (arXiv, 146 pages). The full construction: aperiodic Wang tilings + quantum phase estimation encode universal computation into ground state energy.",
+          "urls": [
+            "https://arxiv.org/abs/1502.04573"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Gross & Wilczek 1973",
+          "url": "https://doi.org/10.1103/PhysRevLett.30.1343",
+          "description": "Ultraviolet Behavior of Non-Abelian Gauge Theories. Phys. Rev. Lett. 30: 1343. Discovery of asymptotic freedom in SU(N) Yang-Mills: beta(g) = -(11N/48pi^2)g^3 + O(g^5).",
+          "urls": [
+            "https://doi.org/10.1103/PhysRevLett.30.1343"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Politzer 1973",
+          "url": "https://doi.org/10.1103/PhysRevLett.30.1346",
+          "description": "Reliable Perturbative Results for Strong Interactions? Phys. Rev. Lett. 30: 1346. Independent discovery of asymptotic freedom.",
+          "urls": [
+            "https://doi.org/10.1103/PhysRevLett.30.1346"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Wilson 1974",
+          "url": "https://doi.org/10.1103/PhysRevD.10.2445",
+          "description": "Confinement of Quarks. Phys. Rev. D 10: 2445. Lattice gauge theory and the classification of relevant vs irrelevant operators \u2014 the foundation of the finite RG flow argument.",
+          "urls": [
+            "https://doi.org/10.1103/PhysRevD.10.2445"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Bauerschmidt, Brydges & Slade 2019",
+          "url": "https://arxiv.org/abs/1907.05474",
+          "description": "Introduction to a Renormalisation Group Method. Lecture Notes in Mathematics 2242. Rigorous RG methods as finite-dimensional dynamical systems.",
+          "urls": [
+            "https://arxiv.org/abs/1907.05474"
+          ]
+        },
+        {
+          "type": "OPEN",
+          "citation": "Jaffe & Witten 2000",
+          "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
+          "description": "Quantum Yang-Mills Theory. Clay Millennium Problem. The specific structure of YM (asymptotic freedom, gauge invariance) may escape the generic undecidability barrier.",
+          "urls": [
+            "https://www.claymath.org/millennium/yang-mills-the-maths-gap/"
           ]
         }
       ]
@@ -1980,6 +2154,107 @@
         }
       ]
     },
+    "PhysProof/Physics/GUT/AnomalyMatching.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "'t Hooft, Naturalness, chiral symmetry, and spontaneous chiral symmetry breaking, 1980",
+          "url": "https://doi.org/10.1007/978-1-4684-7571-5_9",
+          "description": "The anomaly matching condition: UV and IR anomaly coefficients must agree",
+          "urls": [
+            "https://doi.org/10.1007/978-1-4684-7571-5_9"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Callan & Harvey, Anomalies and fermion zero modes on strings and domain walls, 1985",
+          "url": "https://doi.org/10.1016/0550-3213(85)90489-4",
+          "description": "Anomaly inflow: bulk anomaly = boundary fermion zero modes",
+          "urls": [
+            "https://doi.org/10.1016/0550-3213(85)90489-4"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Gaiotto, Kapustin, Seiberg, Willett, Generalized global symmetries, 2015",
+          "url": "https://arxiv.org/abs/1412.5148",
+          "description": "Higher-form symmetries: center symmetry is a 1-form symmetry",
+          "urls": [
+            "https://arxiv.org/abs/1412.5148"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Cordova, Dumitrescu, Intriligator, Exploring 2-group global symmetries, 2019",
+          "url": "https://arxiv.org/abs/1802.04790",
+          "description": "Mixed anomalies between 0-form and 1-form symmetries in Yang-Mills",
+          "urls": [
+            "https://arxiv.org/abs/1802.04790"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Wen, Classifying gauge anomalies through SPT orders, 2013",
+          "url": "https://arxiv.org/abs/1303.1803",
+          "description": "Anomalies = boundary of SPT phases, classified by cobordism",
+          "urls": [
+            "https://arxiv.org/abs/1303.1803"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Kapustin & Thorngren, Higher symmetry and gapped phases, 2014",
+          "url": "https://arxiv.org/abs/1404.3230",
+          "description": "Anomalies of discrete symmetries classified by cobordism groups",
+          "urls": [
+            "https://arxiv.org/abs/1404.3230"
+          ]
+        }
+      ]
+    },
+    "PhysProof/Physics/QFT/Axioms/CounterexampleMuseum.lean": {
+      "references": [
+        {
+          "type": "TEXTBOOK",
+          "citation": "Streater & Wightman, PCT, Spin and Statistics, and All That (1964)",
+          "url": null,
+          "description": "Canonical reference for Wightman axioms and their physical motivation",
+          "urls": []
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Bogolubov, Logunov, Oksak & Todorov, General Principles of QFT (1990)",
+          "url": null,
+          "description": "Encyclopedic treatment including counterexamples and independence results",
+          "urls": []
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Haag, Local Quantum Physics (1996, 2nd ed.)",
+          "url": null,
+          "description": "Algebraic QFT perspective showing why each axiom carries physical content",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "Wightman, Quantum Field Theory in Terms of Vacuum Expectation Values, Phys. Rev. 101 (1956)",
+          "url": "https://doi.org/10.1103/PhysRev.101.860",
+          "description": "Original formulation; independence of axioms was a design goal",
+          "urls": [
+            "https://doi.org/10.1103/PhysRev.101.860"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Borchers, On Structure of the Algebra of Field Operators, Nuovo Cimento 24 (1962)",
+          "url": "https://doi.org/10.1007/BF02745645",
+          "description": "Algebraic consequences of the Wightman axioms \u2014 each axiom's removal has distinct algebraic effects",
+          "urls": [
+            "https://doi.org/10.1007/BF02745645"
+          ]
+        }
+      ]
+    },
     "PhysProof/Physics/QFT/Axioms/HaagKastler.lean": {
       "references": [
         {
@@ -2099,6 +2374,104 @@
           "description": "Construction of quantum fields from Markoff fields \u2014 Euclidean approach to constructive QFT",
           "urls": [
             "https://doi.org/10.1063/1.1666011"
+          ]
+        }
+      ]
+    },
+    "PhysProof/Physics/QFT/Axioms/ReehSchlieder.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Reeh & Schlieder (1961), Bemerkungen zur Unitaequivalenz von Lorentzinvarianten Feldern",
+          "url": "https://doi.org/10.1007/BF02731765",
+          "description": "The original paper proving the vacuum is cyclic for any local algebra",
+          "urls": [
+            "https://doi.org/10.1007/BF02731765"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Streater & Wightman, PCT, Spin and Statistics, and All That, Ch. 3",
+          "url": "https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that",
+          "description": "Standard reference for axiomatic QFT, includes the Reeh-Schlieder proof",
+          "urls": [
+            "https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Haag, Local Quantum Physics, 2nd ed., Ch. III",
+          "url": "https://doi.org/10.1007/978-3-642-61458-3",
+          "description": "Modern treatment in the algebraic QFT framework",
+          "urls": [
+            "https://doi.org/10.1007/978-3-642-61458-3"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Witten, Notes on Some Entanglement Properties of Quantum Field Theory",
+          "url": "https://arxiv.org/abs/1803.04993",
+          "description": "Modern perspective connecting Reeh-Schlieder to entanglement and quantum information",
+          "urls": [
+            "https://arxiv.org/abs/1803.04993"
+          ]
+        }
+      ]
+    },
+    "PhysProof/Physics/QFT/Axioms/SpinStatistics.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Fierz, Uber die relativistische Theorie kraftefreier Teilchen mit beliebigem Spin, Helvetica Physica Acta 12 (1939)",
+          "url": "https://doi.org/10.1007/BF01391200",
+          "description": "First proof that relativistic wave equations for free particles require Bose/Fermi statistics depending on integer/half-integer spin",
+          "urls": [
+            "https://doi.org/10.1007/BF01391200"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Pauli, The Connection Between Spin and Statistics, Phys. Rev. 58 (1940)",
+          "url": "https://doi.org/10.1103/PhysRev.58.716",
+          "description": "Pauli's classic proof using the requirement of positive-definite energy and microcausality",
+          "urls": [
+            "https://doi.org/10.1103/PhysRev.58.716"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Luders & Zumino, Connection between Spin and Statistics, Phys. Rev. 110 (1958)",
+          "url": "https://doi.org/10.1103/PhysRev.110.1450",
+          "description": "Rigorous proof within Wightman axiomatics using CPT theorem and analytic continuation",
+          "urls": [
+            "https://doi.org/10.1103/PhysRev.110.1450"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Streater & Wightman, PCT, Spin and Statistics, and All That, Princeton (1964)",
+          "url": "https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that",
+          "description": "Definitive treatment of spin-statistics within axiomatic QFT; Chapter 4 is dedicated to this theorem",
+          "urls": [
+            "https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Duck & Sudarshan, Pauli and the Spin-Statistics Theorem, World Scientific (1997)",
+          "url": "https://doi.org/10.1142/3457",
+          "description": "Comprehensive history and analysis of all known proofs of the spin-statistics connection",
+          "urls": [
+            "https://doi.org/10.1142/3457"
+          ]
+        },
+        {
+          "type": "EXPERIMENT",
+          "citation": "Ramberg & Snow, Experimental limit on a small violation of the Pauli principle, Phys. Lett. B 238 (1990)",
+          "url": "https://doi.org/10.1016/0370-2693(90)91598-5",
+          "description": "Experimental upper bound on Pauli-principle violations: probability < 1.7 x 10^-26",
+          "urls": [
+            "https://doi.org/10.1016/0370-2693(90)91598-5"
           ]
         }
       ]
@@ -2371,6 +2744,64 @@
         }
       ]
     },
+    "PhysProof/Physics/QFT/Constructive/WilsonLoop.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Wilson 1974",
+          "url": "https://doi.org/10.1103/PhysRevD.10.2445",
+          "description": "Confinement of quarks \u2014 introduction of lattice gauge theory, Wilson action, and the area law criterion for confinement via Wilson loops",
+          "urls": [
+            "https://doi.org/10.1103/PhysRevD.10.2445"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "'t Hooft 1978",
+          "url": "https://doi.org/10.1016/0550-3213(78)90153-0",
+          "description": "On the phase transition towards permanent quark confinement \u2014 't Hooft loop as magnetic dual of Wilson loop, mutual exclusion of area laws",
+          "urls": [
+            "https://doi.org/10.1016/0550-3213(78)90153-0"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Polyakov 1978",
+          "url": "https://doi.org/10.1016/0370-2693(78)90418-1",
+          "description": "Thermal properties of gauge fields and quark liberation \u2014 Polyakov loop as order parameter for the deconfinement phase transition",
+          "urls": [
+            "https://doi.org/10.1016/0370-2693(78)90418-1"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Creutz 1980",
+          "url": "https://doi.org/10.1103/PhysRevD.21.2308",
+          "description": "Monte Carlo study of quantized SU(2) gauge theory \u2014 first numerical confirmation of the area law and extraction of string tension",
+          "urls": [
+            "https://doi.org/10.1103/PhysRevD.21.2308"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Montvay & Munster, Quantum Fields on a Lattice",
+          "url": "https://doi.org/10.1017/CBO9780511470783",
+          "description": "Ch. 5: Wilson loops, Creutz ratios, string tension, confinement criteria",
+          "urls": [
+            "https://doi.org/10.1017/CBO9780511470783"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Greensite, An Introduction to the Confinement Problem",
+          "url": "https://doi.org/10.1007/978-3-642-14382-3",
+          "description": "Comprehensive treatment of Wilson loops, center symmetry, 't Hooft loops, and the confinement mechanism",
+          "urls": [
+            "https://doi.org/10.1007/978-3-642-14382-3"
+          ]
+        }
+      ]
+    },
     "PhysProof/Physics/QFT/FreeField/ScalarField.lean": {
       "references": [
         {
@@ -2461,6 +2892,64 @@
           "description": "Fourier integral operators I \u2014 the distribution extension theorem underlying Epstein-Glaser renormalization",
           "urls": [
             "https://doi.org/10.1007/BF02392052"
+          ]
+        }
+      ]
+    },
+    "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Migdal, Recursion equations in gauge field theories, Zh. Eksp. Teor. Fiz. 69:810 (1975)",
+          "url": "https://doi.org/10.1007/BF01037785",
+          "description": "Exact solution of 2D lattice gauge theory via heat kernel factorization",
+          "urls": [
+            "https://doi.org/10.1007/BF01037785"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Witten, On quantum gauge theories in two dimensions, Commun. Math. Phys. 141:153 (1991)",
+          "url": "https://doi.org/10.1007/BF02100009",
+          "description": "Topological interpretation: Z depends only on area and genus; connection to BF theory",
+          "urls": [
+            "https://doi.org/10.1007/BF02100009"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Witten, Two-dimensional gauge theories revisited, J. Geom. Phys. 9:303 (1992)",
+          "url": "https://doi.org/10.1016/0393-0440(92)90034-X",
+          "description": "Intersection theory on moduli space of flat connections; Verlinde formula",
+          "urls": [
+            "https://doi.org/10.1016/0393-0440(92)90034-X"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Sengupta, Gauge theory on compact surfaces, Mem. Amer. Math. Soc. 126(600) (1997)",
+          "url": "https://doi.org/10.1090/memo/0600",
+          "description": "Rigorous construction of YM measure on surfaces using stochastic analysis",
+          "urls": [
+            "https://doi.org/10.1090/memo/0600"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Douglas-Kazakov, Large N phase transition in continuum QCD2, Phys. Lett. B 319:219 (1993)",
+          "url": "https://doi.org/10.1016/0370-2693(93)90806-S",
+          "description": "Third-order phase transition at critical area A_c = pi^2/g^2 in the large-N limit",
+          "urls": [
+            "https://doi.org/10.1016/0370-2693(93)90806-S"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Cordes-Moore-Ramgoolam, Lectures on 2D YM theory, hep-th/9411210 (1994)",
+          "url": "https://arxiv.org/abs/hep-th/9411210",
+          "description": "Comprehensive review: partition function, Wilson loops, large-N limit, topological aspects",
+          "urls": [
+            "https://arxiv.org/abs/hep-th/9411210"
           ]
         }
       ]
@@ -2882,13 +3371,13 @@
     }
   },
   "stats": {
-    "files_with_references": 76,
-    "total_entries": 299,
+    "files_with_references": 85,
+    "total_entries": 350,
     "by_type": {
-      "PAPER": 145,
-      "TEXTBOOK": 145,
-      "EXPERIMENT": 2,
-      "OPEN": 7
+      "PAPER": 184,
+      "TEXTBOOK": 155,
+      "EXPERIMENT": 3,
+      "OPEN": 8
     }
   }
 }

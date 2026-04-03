@@ -1286,7 +1286,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: How this connects to the mass gap, Predictions (tracked for calibration), Open questions, Cross-session threads, Decisions not taken. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-02T17:45:04-06:00 -->
+<!-- Last updated: 2026-04-02T18:37:02-06:00 -->
 
 ## Current Project State
 
@@ -1294,14 +1294,18 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 126
-- Done: 469 (genuine proofs)
+- Open: 151
+- Done: 473 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 126
+- Ready: 151
 - Blocked: 0
 - Stuck: 0
 
 ### Recently Proven
+- `integralLinearMap.map_add'` — session 134
+- `integralLinearMap.map_smul'` — session 134
+- `cameronMartinDensity_measurable` — session 134
+- `ym_exponential_decay` — session 134
 - `instCompactSimpleLieGroupSU.simple` — session 131
 - `SOSimple.simple` — session 131
 - `norm_pvmIntegralMap_le` — session 131
@@ -1310,15 +1314,12 @@ Build completed successfully.
 - `transferMatrix_largestEigenvalue` — session 131
 - `transferMatrix_secondEigenvalue` — session 131
 - `hille_yosida` — session 130
-- `so3_conjugate_to_givens12` — session 130
-- `so3_iterate_to_pi_rotation` — session 130
-- `processAllDispatchBlocks_dec` — session 130
-- `phase12_enters_scan_b1_b1` — session 130
 
 ### Sessions Completed
-       133 sessions
+       134 sessions
 
 ### Next Priority
-1. **SpectralMeasure `stepApprox_convergence`** — THE single consolidated sorry blocking 6+ downstream. For continuous f it's already proved via cauchySeq_stepApprox. Strategy: restrict integralBounded to require Continuous f explicitly, or prove convergence using uniform approximation on compacts.
-2. **`bosonSymInner` double-quotient lift** — 4-step plan documented, ~100 lines. Unblocks all FockSpace instances.
-3. **`null_determines_tensor`** — ~200 lines of coordinate linear algebra. Unblocks 
+1. **Scalar PVM measure construction** — THE root cause blocking all SpectralMeasure progress. Construct μ_{x,y}(S) = ⟨x, E(S)y⟩ as MeasureTheory.Measure.
+2. **bosonSymInner double-quotient lift** — 4-step plan documented, ~100 lines
+3. **null_determines_tensor** — ~200 lines coordinate linear algebra, unblocks Jacobson completely
+4. **Retry rate-limited agents** in next session (5 agents lost to 429s)

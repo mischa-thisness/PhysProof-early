@@ -1,10 +1,10 @@
 {
-  "generated": "2026-04-02T14:43:59.211728",
+  "generated": "2026-04-02T17:49:52.037206",
   "stats": {
-    "total_findings": 26,
+    "total_findings": 25,
     "critical": 0,
     "high": 0,
-    "medium": 5,
+    "medium": 4,
     "weak": 0,
     "low": 0,
     "files_audited": 138,
@@ -28,7 +28,7 @@
       "type": "true-placeholder",
       "fix": "add_characteristic_function_identity",
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 135,
+      "line": 137,
       "declaration": "GaussianMeasure"
     },
     {
@@ -42,7 +42,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2459,
+      "line": 2468,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -61,13 +61,6 @@
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "line": 128,
       "declaration": "LieAlgValued1Form"
-    },
-    {
-      "severity": "MEDIUM",
-      "type": "true-placeholder",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 441,
-      "declaration": "HorizontalPath"
     },
     {
       "reason": "smooth field is True -- smoothness of 2-form not enforced (placeholder TangentData lacks manifold structure)",
@@ -151,14 +144,14 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 716,
+      "line": 825,
       "declaration": "lattice_to_wightman"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 434,
+      "line": 582,
       "declaration": "ym_wightman_from_os"
     },
     {
@@ -1397,7 +1390,7 @@
       "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",
       "id": "asymptotic_freedom_test",
       "label": "Asymptotic Freedom Validation",
-      "phase": 10,
+      "phase": 4,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1424,7 +1417,7 @@
       "file": "PhysProof/Validation/CMBTest.lean",
       "id": "cmb_test",
       "label": "CMB & Cosmological Validation",
-      "phase": 10,
+      "phase": 3,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1433,7 +1426,7 @@
       "file": "PhysProof/Validation/CasimirQHETest.lean",
       "id": "casimir_qhe_test",
       "label": "Casimir Effect & Quantum Hall Validation",
-      "phase": 10,
+      "phase": 3,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1476,7 +1469,7 @@
       "file": "PhysProof/Validation/GlueballTest.lean",
       "id": "glueball_test",
       "label": "Glueball Mass Gap Validation",
-      "phase": 10,
+      "phase": 4,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1485,7 +1478,7 @@
       "file": "PhysProof/Validation/GravitationalWaveTest.lean",
       "id": "gravitational_wave_test",
       "label": "Gravitational Wave Validation",
-      "phase": 10,
+      "phase": 3,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1494,7 +1487,7 @@
       "file": "PhysProof/Validation/HiggsTest.lean",
       "id": "higgs_test",
       "label": "Higgs Boson Mass Validation",
-      "phase": 10,
+      "phase": 4,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1503,7 +1496,7 @@
       "file": "PhysProof/Validation/LandauerTest.lean",
       "id": "landauer_test",
       "label": "Landauer Erasure Validation",
-      "phase": 10,
+      "phase": 3,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1521,7 +1514,7 @@
       "file": "PhysProof/Validation/NeutrinoTest.lean",
       "id": "neutrino_test",
       "label": "Neutrino Mass & LEP Validation",
-      "phase": 10,
+      "phase": 4,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1547,7 +1540,7 @@
       "file": "PhysProof/Validation/TeleportationTest.lean",
       "id": "teleportation_test",
       "label": "Quantum Teleportation Validation",
-      "phase": 10,
+      "phase": 3,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1565,7 +1558,7 @@
       "file": "PhysProof/Validation/WBosonTest.lean",
       "id": "wboson_test",
       "label": "W Boson Mass Validation",
-      "phase": 10,
+      "phase": 4,
       "integrity": 100,
       "findings": 0,
       "contagion": 0

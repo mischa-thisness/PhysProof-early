@@ -329,5 +329,6 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry GaussianMeasure
 -- assert_no_sorry cameron_martin  -- skip: transitive sorry via cameron_martin_withDensity
+assert_no_sorry cameronMartinDensity_measurable
 end PhysProof
 -- ============================================================
