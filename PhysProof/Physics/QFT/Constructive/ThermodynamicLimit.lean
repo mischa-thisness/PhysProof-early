@@ -412,5 +412,6 @@ namespace PhysProof.Constructive
 assert_no_sorry thermodynamic_limit_exists
 assert_no_sorry thermodynamic_limit_preserves_OS
 assert_no_sorry thermodynamic_limit_preserves_gap
+assert_no_sorry geometric_cauchy_bound
 end PhysProof.Constructive
 -- ============================================================

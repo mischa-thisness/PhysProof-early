@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-03T01:03:50.263908",
+  "generated": "2026-04-03T10:05:26.327512",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -3503,350 +3503,350 @@
     },
     "pvmIntegralMap": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 661,
+      "line": 668,
       "kind": "def",
       "signature": "def pvmIntegralMap (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hconv : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) : H \u2192\u2097[\u2102] H where toFun x",
       "hash": "0fb9c2ab279c7814"
     },
     "norm_pvmIntegralMap_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 698,
+      "line": 705,
       "kind": "theorem",
       "signature": "theorem norm_pvmIntegralMap_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hconv : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) (x : H) : \u2016(pvmIntegralMap E f C hC hf hconv) x\u2016 \u2264 C * \u2016x\u2016",
       "hash": "60b852d77bcc5034"
     },
     "pvmIntegralOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 721,
+      "line": 728,
       "kind": "def",
       "signature": "noncomputable def pvmIntegralOp (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hconv : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) : H \u2192L[\u2102] H",
       "hash": "37df3c0bb81b2b3a"
     },
     "sesquilinearFormOfBounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 732,
+      "line": 739,
       "kind": "def",
       "signature": "noncomputable def sesquilinearFormOfBounded (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hconv : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) : H \u2192L\u22c6[\u2102] H \u2192L[\u2102] \u2102",
       "hash": "d82f39370101095f"
     },
     "stepApprox_convergence": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 745,
+      "line": 752,
       "kind": "theorem",
       "signature": "private theorem stepApprox_convergence (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)",
       "hash": "ee8589847a6f3a6c"
     },
     "integralBounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 760,
+      "line": 767,
       "kind": "def",
       "signature": "noncomputable def integralBounded (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) : H \u2192L[\u2102] H",
       "hash": "46bbebb65acf1f0b"
     },
     "integralBounded_eq_pvmIntegralOp": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 769,
+      "line": 776,
       "kind": "theorem",
       "signature": "theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hconv : \u2200 x, \u2203 l, Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds l)) : integralBounded E f hf_bdd = pvmIntegralOp E f hf_bdd hconv",
       "hash": "0acea9c4a3401469"
     },
     "const_one_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 787,
+      "line": 794,
       "kind": "theorem",
       "signature": "theorem const_one_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(1 : \u2102)\u2016 \u2264 C := \u27e81, fun _ => by simp [norm_one]\u27e9 /",
       "hash": "4d593453f48f5577"
     },
     "coveringFamily": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 825,
+      "line": 832,
       "kind": "def",
       "signature": "private def coveringFamily : \u2115 \u2192 Set \u211d := fun k => let half : \u211d",
       "hash": "f00a7ac869c2229c"
     },
     "unit_Ico_disjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 833,
+      "line": 840,
       "kind": "theorem",
       "signature": "private theorem unit_Ico_disjoint {a b : \u211d} (h : a + 1 \u2264 b \u2228 b + 1 \u2264 a) : Disjoint (Ico a (a + 1)) (Ico b (b + 1))",
       "hash": "a1347d95a3b31877"
     },
     "coveringLeftR": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 845,
+      "line": 852,
       "kind": "def",
       "signature": "private def coveringLeftR (k : \u2115) : \u211d := if k % 2 = 0 then \u2191(k / 2 : \u2115) else -(\u2191(k / 2 : \u2115) : \u211d) - 1 private theorem coveringFamily_eq (k : \u2115) : coveringFamily k = Ico (coveringLeftR k) (coveringLeftR k + 1)",
       "hash": "7e265ca27f15bbbf"
     },
     "coveringLeftR_injective": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 855,
+      "line": 862,
       "kind": "theorem",
       "signature": "private theorem coveringLeftR_injective : Function.Injective coveringLeftR := by intro i j hij simp only [coveringLeftR] at hij split_ifs at hij with hi hj hj \u00b7",
       "hash": "b3507e1420a200b8"
     },
     "coveringFamily_disjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 877,
+      "line": 884,
       "kind": "theorem",
       "signature": "private theorem coveringFamily_disjoint : Pairwise (Disjoint on coveringFamily)",
       "hash": "152500c2761daa8b"
     },
     "coveringFamily_iUnion_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 918,
+      "line": 925,
       "kind": "theorem",
       "signature": "private theorem coveringFamily_iUnion_eq : \u22c3 k, coveringFamily k = Set.univ",
       "hash": "479073d71dfc6f87"
     },
     "coveringFamily_partial_union": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 966,
+      "line": 973,
       "kind": "theorem",
       "signature": "private theorem coveringFamily_partial_union (n : \u2115) : \u22c3 k \u2208 Finset.range (2 * n), coveringFamily k = Ico (-(n : \u211d)) n",
       "hash": "35014d21fd67901b"
     },
     "coveringFamily_partial_sum": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1042,
+      "line": 1049,
       "kind": "theorem",
       "signature": "private theorem coveringFamily_partial_sum (E : ProjectionValuedMeasure H) (n : \u2115) (x : H) : Finset.sum (Finset.range (2 * n)) (fun k => (E.proj (coveringFamily k)).toClm x) = (E.proj (Ico (-(n : \u211d)) n)).toClm x",
       "hash": "97ff47da46ddc2be"
     },
     "tendsto_proj_Ico_to_id": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1080,
+      "line": 1087,
       "kind": "theorem",
       "signature": "theorem tendsto_proj_Ico_to_id (E : ProjectionValuedMeasure H) (x : H) : Filter.Tendsto (fun (n : \u2115) => (E.proj (Ico (-(n : \u211d)) n)).toClm x) Filter.atTop (nhds x)",
       "hash": "ae25794a3dd51371"
     },
     "stepFun_at_left": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1110,
+      "line": 1117,
       "kind": "theorem",
       "signature": "private theorem stepFun_at_left (f : \u211d \u2192 \u2102) (n : \u2115) (j : \u2124) : stepFun f n ((j : \u211d) / (2 : \u211d)^n) = f ((j : \u211d) / (2 : \u211d)^n)",
       "hash": "1596c12fa98ae753"
     },
     "stepFun_const_on_interval": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1120,
+      "line": 1127,
       "kind": "theorem",
       "signature": "private theorem stepFun_const_on_interval (f : \u211d \u2192 \u2102) (n : \u2115) (j : \u2124) (t : \u211d) (ht : t \u2208 Ico ((j : \u211d) / (2 : \u211d)^n) (((j : \u2124) + 1 : \u211d) / (2 : \u211d)^n)) : stepFun f n t = f ((j : \u211d) / (2 : \u211d)^n)",
       "hash": "dab54a94da0424c9"
     },
     "dist_stepFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1139,
+      "line": 1146,
       "kind": "theorem",
       "signature": "private theorem dist_stepFun (f : \u211d \u2192 \u2102) (n : \u2115) (t : \u211d) : dist (f t) (stepFun f n t) \u2264 dist (f t) (f (\u2191\u230at * (2 : \u211d)^n\u230b / (2 : \u211d)^n))",
       "hash": "7e770e13d14206ea"
     },
     "norm_stepFun_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1144,
+      "line": 1151,
       "kind": "theorem",
       "signature": "private theorem norm_stepFun_le {f : \u211d \u2192 \u2102} {C : \u211d} (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (n : \u2115) (t : \u211d) : \u2016stepFun f n t\u2016 \u2264 C",
       "hash": "5438ea445c1f4ae7"
     },
     "stepFun_stable": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1151,
+      "line": 1158,
       "kind": "theorem",
       "signature": "private theorem stepFun_stable (f : \u211d \u2192 \u2102) (n m : \u2115) (hnm : n \u2264 m) (t : \u211d) : stepFun (stepFun f n) m t = stepFun f n t",
       "hash": "6d5041f9e004be12"
     },
     "stepApprox_sub": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1235,
+      "line": 1242,
       "kind": "theorem",
       "signature": "private theorem stepApprox_sub (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (k : \u2115) : stepApprox E f k - stepApprox E g k = stepApprox E (f - g) k",
       "hash": "81623d3a50003767"
     },
     "stepApprox_stepFun_same_level": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1245,
+      "line": 1252,
       "kind": "theorem",
       "signature": "private theorem stepApprox_stepFun_same_level (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n : \u2115) : stepApprox E (stepFun f n) n = stepApprox E f n",
       "hash": "7e203a0c6f342999"
     },
     "sum_range_pair": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1270,
+      "line": 1277,
       "kind": "theorem",
       "signature": "private theorem sum_range_pair {\u03b1 : Type*} [AddCommMonoid \u03b1] (f : \u2115 \u2192 \u03b1) (n : \u2115) : Finset.sum (Finset.range (2 * n)) f = Finset.sum (Finset.range n) (fun j => f (2 * j) + f (2 * j + 1))",
       "hash": "bea322f134dddbbc"
     },
     "stepApprox_refine_one_step": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1287,
+      "line": 1294,
       "kind": "theorem",
       "signature": "private theorem stepApprox_refine_one_step (E : ProjectionValuedMeasure H) (g : \u211d \u2192 \u2102) (k N : \u2115) (hNk : N \u2264 k) (hg_const : \u2200 (j : \u2124) (t : \u211d), t \u2208 Ico ((j : \u211d) / (2 : \u211d)^k) (((j : \u2124) + 1 : \u211d) / (2 : \u211d)^k) \u2192 g t = g ((j : \u211d) / (2 : \u211d)^k)) (y : H) (hy : y = (E.proj (Ico (-(N : \u211d)) N)).toClm y) : (stepApprox E g (k + 1)) y = (stepApprox E g k) y",
       "hash": "a963b295fa1feaeb"
     },
     "stepApprox_stepFun_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1599,
+      "line": 1606,
       "kind": "theorem",
       "signature": "private theorem stepApprox_stepFun_eq (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n m N : \u2115) (hnN : N \u2264 n) (hnm : n \u2264 m) (y : H) (hy : y = (E.proj (Ico (-(N : \u211d)) N)).toClm y) : (stepApprox E (stepFun f n) m) y = (stepApprox E f n) y",
       "hash": "ebaffe1774156f0e"
     },
     "cauchySeq_stepApprox_fixed": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1759,
+      "line": 1766,
       "kind": "theorem",
       "signature": "private theorem cauchySeq_stepApprox_fixed (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (N : \u2115) (y : H) (hy : y = (E.proj (Ico (-(N : \u211d)) N)).toClm y) : CauchySeq (fun k => (stepApprox E f k) y)",
       "hash": "109aa43b3d665ff8"
     },
     "cauchySeq_stepApprox": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2206,
+      "line": 2213,
       "kind": "theorem",
       "signature": "theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x : H) : CauchySeq (fun n => (stepApprox E f n) x)",
       "hash": "95d5bbae06eac97e"
     },
     "integralBounded_tendsto_stepApprox": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2298,
+      "line": 2305,
       "kind": "theorem",
       "signature": "theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x : H) : Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds ((integralBounded E f hf_bdd) x))",
       "hash": "0cb0d1fb9e228b28"
     },
     "integralBounded_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2321,
+      "line": 2328,
       "kind": "theorem",
       "signature": "theorem integralBounded_one (E : ProjectionValuedMeasure H) : integralBounded E (fun _ => (1 : \u2102)) const_one_bdd = ContinuousLinearMap.id \u2102 H",
       "hash": "499ab8d912a8b433"
     },
     "mul_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2339,
+      "line": 2346,
       "kind": "theorem",
       "signature": "theorem mul_bdd {f g : \u211d \u2192 \u2102} (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(f * g) t\u2016 \u2264 C",
       "hash": "03223ce0c764870e"
     },
     "proj_dyadic_comp_eq_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2351,
+      "line": 2358,
       "kind": "theorem",
       "signature": "private theorem proj_dyadic_comp_eq_zero (E : ProjectionValuedMeasure H) (n : \u2115) (k j : \u2115) (hkj : k \u2260 j) : \u2200 (x : H), let NN",
       "hash": "706901c78ad8ac2b"
     },
     "stepApprox_comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2381,
+      "line": 2388,
       "kind": "theorem",
       "signature": "private theorem stepApprox_comp (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (n : \u2115) : (stepApprox E f n).comp (stepApprox E g n) = stepApprox E (f * g) n",
       "hash": "de87937125180092"
     },
     "inner_stepApprox_comp_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2453,
+      "line": 2460,
       "kind": "theorem",
       "signature": "private theorem inner_stepApprox_comp_eq (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (n : \u2115) (x y : H) : @inner \u2102 H _ ((stepApprox E f n) ((stepApprox E g n) x)) y = @inner \u2102 H _ ((stepApprox E (f * g) n) x) y",
       "hash": "da758e8cbd1db4eb"
     },
     "integralBounded_comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2466,
+      "line": 2473,
       "kind": "theorem",
       "signature": "theorem integralBounded_comp (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) : (integralBounded E f hf).comp (integralBounded E g hg) = integralBounded E (f * g) (mul_bdd hf hg)",
       "hash": "7ad5d2cb6a31f251"
     },
     "integralBounded_comp_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2574,
+      "line": 2581,
       "kind": "theorem",
       "signature": "theorem integralBounded_comp_continuous (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) (hfc : Continuous f) (hgc : Continuous g) : (integralBounded E f hf).comp (integralBounded E g hg) = integralBounded E (f * g) (mul_bdd hf hg)",
       "hash": "f6262fdec429cb0f"
     },
     "conj_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2650,
+      "line": 2657,
       "kind": "theorem",
       "signature": "theorem conj_bdd {f : \u211d \u2192 \u2102} (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016starRingEnd \u2102 (f t)\u2016 \u2264 C",
       "hash": "0a1ad698e97a65bd"
     },
     "inner_stepApprox_adjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2663,
+      "line": 2670,
       "kind": "theorem",
       "signature": "private theorem inner_stepApprox_adjoint (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n : \u2115) (x y : H) : @inner \u2102 H _ ((stepApprox E f n) x) y = @inner \u2102 H _ x ((stepApprox E (fun t => starRingEnd \u2102 (f t)) n) y)",
       "hash": "9050a216fe8ad661"
     },
     "integralBounded_adjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2685,
+      "line": 2692,
       "kind": "theorem",
       "signature": "theorem integralBounded_adjoint (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (x y : H) : @inner \u2102 H _ (integralBounded E f hf x) y = @inner \u2102 H _ x (integralBounded E (fun t => starRingEnd \u2102 (f t)) (conj_bdd hf) y)",
       "hash": "6cb8e70f050889d4"
     },
     "integralBounded_adjoint_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2751,
+      "line": 2758,
       "kind": "theorem",
       "signature": "theorem integralBounded_adjoint_continuous (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x y : H) : @inner \u2102 H _ (integralBounded E f hf x) y = @inner \u2102 H _ x (integralBounded E (fun t => starRingEnd \u2102 (f t)) (conj_bdd hf) y)",
       "hash": "ddc33a9a434db0c9"
     },
     "truncFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2798,
+      "line": 2805,
       "kind": "def",
       "signature": "private def truncFun (f : \u211d \u2192 \u2102) (n : \u2115) : \u211d \u2192 \u2102 := fun t => if \u2016f t\u2016 \u2264 (n : \u211d) then f t else 0 private theorem truncFun_bdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016truncFun f n t\u2016 \u2264 C",
       "hash": "8b8403e1091e2922"
     },
     "indicatorBdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2809,
+      "line": 2816,
       "kind": "def",
       "signature": "private def indicatorBdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u211d \u2192 \u2102 := fun t => if \u2016f t\u2016 \u2264 (n : \u211d) then 1 else 0 private theorem indicatorBdd_bdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016indicatorBdd f n t\u2016 \u2264 C",
       "hash": "a2b1e6a255c3f760"
     },
     "integralDomain_dense": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2855,
+      "line": 2862,
       "kind": "theorem",
       "signature": "private theorem integralDomain_dense (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) : Dense ((integralDomain E f : Submodule \u2102 H) : Set H)",
       "hash": "04f8cbedb1eacbb8"
     },
     "cauchySeq_truncIntegrals": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2869,
+      "line": 2876,
       "kind": "theorem",
       "signature": "private theorem cauchySeq_truncIntegrals (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : H) (hx : x \u2208 (integralDomain E f : Set H)) : CauchySeq (fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n)) x)",
       "hash": "aca00f80a91c609b"
     },
     "integralUnbounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2936,
+      "line": 2943,
       "kind": "def",
       "signature": "noncomputable def integralUnbounded (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) : UnboundedOperator H where domain",
       "hash": "43b5dc5041fed7cb"
     },
     "SpectralMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2944,
+      "line": 2951,
       "kind": "structure",
       "signature": "structure SpectralMeasure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where pvm : ProjectionValuedMeasure H",
       "hash": "b44a6697b61a5127"
     },
     "HasMassGap": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2947,
+      "line": 2954,
       "kind": "def",
       "signature": "def HasMassGap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (\u0394 : \u211d) : Prop",
       "hash": "1b9cf4c749dee36e"
     },
     "ProjectionValuedMeasure4": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2953,
+      "line": 2960,
       "kind": "structure",
       "signature": "structure ProjectionValuedMeasure4 (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where proj : Set (Fin 4 \u2192 \u211d) \u2192 OrthogonalProjection H proj_empty : proj \u2205 = OrthogonalProjection.zero proj_univ : proj Set.univ = OrthogonalProjection.id proj_inter : \u2200 (S T : Set (Fin 4 \u2192 \u211d)), (proj (S \u2229 T)).toClm = (proj S).toClm.comp (proj T).toClm proj_iUnion_disjoint : \u2200 (f : \u2115 \u2192 Set (Fin 4 \u2192 \u211d)), Pairwise (Disjoint on f) \u2192 \u2200 (x : H), Filter.Tendsto (fun n => Finset.sum (Finset.ra",
       "hash": "31eb8dd33aeeba9e"
     },
     "JointSpectralMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2965,
+      "line": 2972,
       "kind": "structure",
       "signature": "structure JointSpectralMeasure {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (P : Fin 4 \u2192 UnboundedOperator H) (hsa : \u2200 \u03bc, (P \u03bc).IsSelfAdjoint) where pvm : ProjectionValuedMeasure4 H",
       "hash": "4abc9babaa17591a"
@@ -5048,72 +5048,142 @@
       "signature": "theorem ComputableReal.toReal_pos_of_eventually_positive (x : ComputableReal) (h : x.isEventuallyPositive) : 0 < x.toReal",
       "hash": "0107f0b5a68534e6"
     },
+    "leadingMinorSeq": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 68,
+      "kind": "def",
+      "signature": "def leadingMinorSeq {n : \u2115} (A : Matrix (Fin n) (Fin n) \u211a) (k : Fin (n + 1)) : \u211a",
+      "hash": "0ad955162ca78687"
+    },
+    "signChanges": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 78,
+      "kind": "def",
+      "signature": "def signChanges {n : \u2115} (f : Fin (n + 1) \u2192 \u211a) : \u2115 := (List.finRange n).countP fun k => let a",
+      "hash": "ed365380bfab36c4"
+    },
+    "countEigsBelow": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 91,
+      "kind": "def",
+      "signature": "def countEigsBelow {n : \u2115} (A : Matrix (Fin n) (Fin n) \u211a) (t : \u211a) : \u2115",
+      "hash": "35358edc80e54d09"
+    },
+    "gershRadius": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 98,
+      "kind": "def",
+      "signature": "def gershRadius {n : \u2115} (A : Matrix (Fin n) (Fin n) \u211a) (i : Fin n) : \u211a",
+      "hash": "1668586fb9e2b5a7"
+    },
+    "eigLowerBound": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 104,
+      "kind": "def",
+      "signature": "def eigLowerBound {n : \u2115} (A : Matrix (Fin n) (Fin n) \u211a) (hn : 0 < n) : \u211a",
+      "hash": "9d52b2424e84ecb6"
+    },
+    "eigUpperBound": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 112,
+      "kind": "def",
+      "signature": "def eigUpperBound {n : \u2115} (A : Matrix (Fin n) (Fin n) \u211a) (hn : 0 < n) : \u211a",
+      "hash": "2423e13b36cfff11"
+    },
+    "bisectNth": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 122,
+      "kind": "def",
+      "signature": "def bisectNth {n : \u2115} (A : Matrix (Fin n) (Fin n) \u211a) (i : \u2115) (lo hi : \u211a) : \u2115 \u2192 \u211a | 0 => (lo + hi) / 2 | s + 1 => let mid",
+      "hash": "5887ccde39db33c6"
+    },
+    "log2Ceil": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 132,
+      "kind": "def",
+      "signature": "def log2Ceil (target : \u211a) : \u2115 := if target \u2264 1 then 0 else let maxIter",
+      "hash": "7008441ffc27099b"
+    },
+    "bisectStepsNeeded": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 146,
+      "kind": "def",
+      "signature": "def bisectStepsNeeded (width : \u211a) (k : \u2115) : \u2115 := log2Ceil (width * (2 * (\u2191k + 1))) + 1 /-! ### Rational Hermitian matrices -/ /",
+      "hash": "018135d8dbdab2dc"
+    },
     "RatHermitian": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 61,
+      "line": 160,
       "kind": "structure",
       "signature": "structure RatHermitian (n : \u2115) where /",
       "hash": "4775e072c43905ca"
     },
     "RatHermitian.toRealMatrix": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 70,
+      "line": 169,
       "kind": "def",
       "signature": "noncomputable def RatHermitian.toRealMatrix {n : \u2115} (H : RatHermitian n) : Matrix (Fin n) (Fin n) \u211d",
       "hash": "1132be60cfc05af0"
     },
     "RatHermitian.isHermitian": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 78,
+      "line": 177,
       "kind": "theorem",
       "signature": "theorem RatHermitian.isHermitian {n : \u2115} (H : RatHermitian n) : (Matrix.IsHermitian (H.toRealMatrix.map (fun r => (r : \u2102))))",
       "hash": "7712bae990bd9ffe"
     },
     "RatHermitian.toComplexMatrix": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 92,
+      "line": 191,
       "kind": "def",
       "signature": "noncomputable def RatHermitian.toComplexMatrix {n : \u2115} (H : RatHermitian n) : Matrix (Fin n) (Fin n) \u2102",
       "hash": "eee6a60da502597d"
     },
+    "eigApprox": {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 198,
+      "kind": "def",
+      "signature": "def eigApprox {n : \u2115} (H : RatHermitian n) (hn : 0 < n) (i : Fin n) (k : \u2115) : \u211a",
+      "hash": "6ab388d2da92235d"
+    },
     "RatHermitian.computableEigenvalues": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 109,
+      "line": 219,
       "kind": "def",
-      "signature": "def RatHermitian.computableEigenvalues {n : \u2115} (H : RatHermitian n) (_hn : 0 < n) : Fin n \u2192 ComputableReal",
-      "hash": "9f3b31dcdb5b64a5"
+      "signature": "def RatHermitian.computableEigenvalues {n : \u2115} (H : RatHermitian n) (hn : 0 < n) : Fin n \u2192 ComputableReal",
+      "hash": "230abf35aa37d45d"
     },
     "RatHermitian.computableEigenvalues_agree": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 128,
+      "line": 252,
       "kind": "theorem",
       "signature": "theorem RatHermitian.computableEigenvalues_agree {n : \u2115} [Fintype (Fin n)] [DecidableEq (Fin n)] (H : RatHermitian n) (hn : 0 < n) : \u2200 i : Fin n, (H.computableEigenvalues hn i).toReal = H.isHermitian.eigenvalues i",
       "hash": "73285cd362fb51e3"
     },
     "RatHermitian.computableSpectralGap": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 150,
+      "line": 274,
       "kind": "def",
       "signature": "def RatHermitian.computableSpectralGap {n : \u2115} (H : RatHermitian n) (hn : 2 \u2264 n) : ComputableReal",
       "hash": "94436bcd96ce735d"
     },
     "RatHermitian.toFiniteSpectrum": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 174,
+      "line": 298,
       "kind": "def",
       "signature": "def RatHermitian.toFiniteSpectrum {n : \u2115} (H : RatHermitian n) (scale : \u2115) : FiniteSpectrum",
       "hash": "45ea10cddefbf672"
     },
     "RatHermitian.gapDetector_agrees": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 189,
+      "line": 317,
       "kind": "theorem",
-      "signature": "theorem RatHermitian.gapDetector_agrees {n : \u2115} (H : RatHermitian n) (hn : 2 \u2264 n) (\u0394 : \u211a) (_h\u0394 : 0 < \u0394) (scale : \u2115) (_hscale : 2 / \u0394 < \u2191scale) :",
-      "hash": "c44e8f1fd1c09b81"
+      "signature": "theorem RatHermitian.gapDetector_agrees {n : \u2115} (H : RatHermitian n) (hn : 2 \u2264 n) (\u0394 : \u211a) (h\u0394 : 0 < \u0394) (scale : \u2115) (hscale : 2 / \u0394 < \u2191scale) (hgap : (H.computableSpectralGap hn).toReal \u2265 \u0394) : hasGap (H.toFiniteSpectrum scale) = true",
+      "hash": "cf514f0f5da902bd"
     },
     "truncation_eigenvalue_upper_bound": {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 220,
+      "line": 351,
       "kind": "theorem",
       "signature": "theorem truncation_eigenvalue_upper_bound {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (_T : H \u2192L[\u2102] H) (_hsa : IsSelfAdjoint _T) (_N : \u2115) (_hN : 2 \u2264 _N) :",
       "hash": "bafd73b72a3f8db2"
@@ -11588,35 +11658,35 @@
     },
     "cpt_theorem": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 245,
+      "line": 246,
       "kind": "theorem",
       "signature": "theorem cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : \u2203 (\u0398 : CPTOperator H), /- 1. Vacuum invariance: \u0398\u03a9 = \u03a9 -/ \u0398.toFun qft.vacuum = qft.vacuum \u2227 /- 2. Domain preservation: \u0398(D) \u2286 D -/ (\u2200 (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun v \u2208 qft.commonDomain)",
       "hash": "d272735a5d0aeecf"
     },
     "cpt_implies_equal_masses": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 286,
+      "line": 287,
       "kind": "theorem",
       "signature": "theorem cpt_implies_equal_masses {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0398 : CPTOperator H) (h\u0398_vacuum : \u0398.toFun qft.vacuum = qft.vacuum) (h\u0398_domain : \u2200 v, v \u2208 qft.commonDomain \u2192 \u0398.toFun v \u2208 qft.commonDomain) : /- \u0398 intertwines translations: U(-a) \u2218 \u0398 = \u0398 \u2218 U(a) on D. This implies [M\u00b2, \u0398] = 0, hence equal masses. -/ \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.c",
       "hash": "b96b26bf60268f49"
     },
     "cplear_mass_test_bound": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 334,
+      "line": 335,
       "kind": "def",
       "signature": "noncomputable def cplear_mass_test_bound : \u211d := 6e-19 /",
       "hash": "f029b1e1e0682f20"
     },
     "cplear_mass_test_bound_pos": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 337,
+      "line": 338,
       "kind": "theorem",
       "signature": "theorem cplear_mass_test_bound_pos : 0 < cplear_mass_test_bound := by unfold cplear_mass_test_bound; positivity /-! ### Connection to other PhysProof modules -/ /",
       "hash": "f8d42d2f5a38df11"
     },
     "cpt_preserves_mass_gap": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 362,
+      "line": 363,
       "kind": "theorem",
       "signature": "theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (hgap : qft.hasMassGap \u0394) (_\u0398 : CPTOperator H) (_h\u0398_vacuum : _\u0398.toFun qft.vacuum = qft.vacuum) : qft.hasMassGap \u0394",
       "hash": "ef08c44f70dbc6db"
@@ -12615,6 +12685,27 @@
       "signature": "theorem WightmanTheory.isNonGaussian_implies_isNontrivial {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (hng : qft.isNonGaussian) : qft.isNontrivial",
       "hash": "acbf6cd8745c58e6"
     },
+    "applyFieldOps_vacuum_zero": {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 862,
+      "kind": "theorem",
+      "signature": "private theorem applyFieldOps_vacuum_zero {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (htrivial : \u2200 (\u03b1 : FI) (f : SchwartzSpace4), (qft.fieldMap \u03b1 f \u27e8qft.vacuum, qft.vacuum_in_domain\u27e9 : H) = 0) (ops : List (FI \u00d7 SchwartzSpace4)) (h_ne : ops \u2260 []) : (qft.applyFieldOps ops \u27e8qft.vacuum, qft.vacuum_in_domain\u27e9 : H) = 0",
+      "hash": "5f42db6f1e44b327"
+    },
+    "smearedWightman_vanishes_of_fields_annihilate": {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 901,
+      "kind": "theorem",
+      "signature": "private theorem smearedWightman_vanishes_of_fields_annihilate {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (htrivial : \u2200 (\u03b1 : FI) (f : SchwartzSpace4), (qft.fieldMap \u03b1 f \u27e8qft.vacuum, qft.vacuum_in_domain\u27e9 : H) = 0) (ops : List (FI \u00d7 SchwartzSpace4)) (h_ne : ops \u2260 []) : smearedWightmanFunction qft ops = 0",
+      "hash": "fbcd6783972b7d5a"
+    },
+    "WightmanTheory.isNonGaussian_implies_field_nonzero": {
+      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+      "line": 929,
+      "kind": "theorem",
+      "signature": "theorem WightmanTheory.isNonGaussian_implies_field_nonzero {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) (hng : qft.isNonGaussian) : \u2203 (\u03b1 : FI) (f : SchwartzSpace4), (qft.fieldMap \u03b1 f \u27e8qft.vacuum, qft.vacuum_in_domain\u27e9 : H) \u2260 0",
+      "hash": "7e9562b970fcf17b"
+    },
     "fourthHaarMoment_SUN": {
       "file": "PhysProof/Validation/ConstructiveQFTTest.lean",
       "line": 238,
@@ -12631,14 +12722,14 @@
     },
     "fourthHaarMoment_ne_zero": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 871,
+      "line": 990,
       "kind": "theorem",
       "signature": "theorem fourthHaarMoment_ne_zero (N : \u2115) (_hN : 2 \u2264 N) : fourthHaarMoment_SUN N \u2260 0",
       "hash": "3f2c2b526f1b26e0"
     },
     "haarKurtosis_ne_gaussian": {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 887,
+      "line": 1006,
       "kind": "theorem",
       "signature": "theorem haarKurtosis_ne_gaussian (N : \u2115) (_hN : 2 \u2264 N) : fourthHaarMoment_SUN N / (1 : \u211d) ^ 2 \u2260 3",
       "hash": "a0d571278d6157fd"
@@ -13247,35 +13338,35 @@
     },
     "schwinger_cauchy": {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 257,
+      "line": 274,
       "kind": "theorem",
       "signature": "theorem schwinger_cauchy (d : \u2115) (family : FiniteVolumeSchwingerFamily d) (m C : \u211d) (hm : 0 < m) (hC : 0 < C) (hdecay : \u2200 (L : \u2115) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d), 0 < L \u2192 |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| \u2264 C * Real.exp (-m * \u2191L)) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d) : CauchySeq (fun L => family.schwingerAtVolume (L + 1) n f)",
       "hash": "cd1a1f7720563bf9"
     },
     "schwinger_limit": {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 291,
+      "line": 308,
       "kind": "def",
       "signature": "noncomputable def schwinger_limit (d : \u2115) (family : FiniteVolumeSchwingerFamily d) (m C : \u211d) (hm : 0 < m) (hC : 0 < C) (hdecay : \u2200 (L : \u2115) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d), 0 < L \u2192 |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| \u2264 C * Real.exp (-m * \u2191L)) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d) : \u211d",
       "hash": "4f7f0d1bf65c2669"
     },
     "schwinger_limit_tendsto": {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 303,
+      "line": 320,
       "kind": "theorem",
       "signature": "theorem schwinger_limit_tendsto (d : \u2115) (family : FiniteVolumeSchwingerFamily d) (m C : \u211d) (hm : 0 < m) (hC : 0 < C) (hdecay : \u2200 (L : \u2115) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d), 0 < L \u2192 |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| \u2264 C * Real.exp (-m * \u2191L)) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d) : Filter.Tendsto (fun L => family.schwingerAtVolume L n f) Filter.atTop (nhds (schwinger_limit d family m C hm hC hdecay n f))",
       "hash": "322f7ae408dea3eb"
     },
     "uniform_bound_transfers_to_limit": {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 332,
+      "line": 349,
       "kind": "theorem",
       "signature": "theorem uniform_bound_transfers_to_limit (d : \u2115) (family : FiniteVolumeSchwingerFamily d) (m C : \u211d) (hm : 0 < m) (hC : 0 < C) (hdecay : \u2200 (L : \u2115) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d), 0 < L \u2192 |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| \u2264 C * Real.exp (-m * \u2191L)) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d) (B : \u211d) (huniform : \u2200 L, |family.schwingerAtVolume L n f| \u2264 B) : |schwinger_limit d family m C hm hC hdecay n f| \u2264 B",
       "hash": "a2fd88167bdf74bc"
     },
     "thermodynamic_limit_full": {
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 357,
+      "line": 374,
       "kind": "def",
       "signature": "noncomputable def thermodynamic_limit_full (d : \u2115) (hd : 2 \u2264 d) (\u0394\u2080 : \u211d) (h\u0394\u2080 : 0 < \u0394\u2080) (family : FiniteVolumeSchwingerFamily d) /- Exponential decay of connected correlations, uniform in volume -/ (hdecay : \u2203 (m C : \u211d), 0 < m \u2227 0 < C \u2227 \u2200 (L : \u2115) (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d), 0 < L \u2192 |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| \u2264 C * Real.exp (-m * \u2191L)) /- Each finite volume has mass gap \u2265 \u0394\u2080 -/ (huniform : \u2200 (L : \u2115), 0 < L \u2192 \u2203 (os_L : OSTheory), os",
       "hash": "ac2019acaf851ba5"
@@ -13394,28 +13485,28 @@
     },
     "WickRotation": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 108,
+      "line": 109,
       "kind": "structure",
       "signature": "structure WickRotation {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (wightman : WightmanTheory FieldIndex H) (os : OSTheory) where /",
       "hash": "91c7fd5310c847d6"
     },
     "wick_rotation_wightman_to_schwinger": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 148,
+      "line": 149,
       "kind": "theorem",
       "signature": "theorem wick_rotation_wightman_to_schwinger {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (wightman : WightmanTheory FieldIndex H) (hgap : \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 wightman.hasMassGap \u0394) : \u2203 (os : OSTheory), \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 os.hasMassGap \u0394",
       "hash": "a8df517b5eaa86e5"
     },
     "schwinger_two_point_decay": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 191,
+      "line": 187,
       "kind": "theorem",
       "signature": "theorem schwinger_two_point_decay (os : OSTheory) (\u0394 : \u211d) (h\u0394 : 0 < \u0394) (hgap : os.hasMassGap \u0394) : \u2203 (C : \u211d), 0 < C \u2227 \u2200 (\u03c4 : \u211d), 1 \u2264 \u03c4 \u2192 \u2203 (S\u2082_value : \u211d), |S\u2082_value| \u2264 C * Real.exp (-\u0394 * \u03c4)",
       "hash": "ea61947269077f75"
     },
     "massGap_equivalence": {
       "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 252,
+      "line": 248,
       "kind": "theorem",
       "signature": "theorem massGap_equivalence {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (wightman : WightmanTheory FieldIndex H) (os : OSTheory) (\u0394 : \u211d) (h\u0394 : 0 < \u0394) : (wightman.hasMassGap \u0394 \u2192 os.hasMassGap \u0394) \u2227 (os.hasMassGap \u0394 \u2192 wightman.hasMassGap \u0394)",
       "hash": "6a7df440844ba597"

@@ -20,6 +20,7 @@ links:
 -/
 
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
+import Mathlib.Util.AssertNoSorry
 
 /-!
 # The CPT Theorem
@@ -386,3 +387,10 @@ example {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
   ∃ Θ : CPTOperator H, Θ.toFun qft.vacuum = qft.vacuum
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry CPTOperator.preserves_norm
+end PhysProof
+-- ============================================================
