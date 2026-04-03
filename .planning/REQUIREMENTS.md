@@ -20,8 +20,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Trust Hierarchy
 
-- [ ] **TRUST-01**: Visual L0-L5 trust hierarchy showing Lean kernel, Mathlib, physics hypotheses, theorems, experimental data, validation levels
-- [ ] **TRUST-02**: Each trust level shows declaration count and can be drilled down to list actual declarations
+- [x] **TRUST-01**: Visual L0-L5 trust hierarchy showing Lean kernel, Mathlib, physics hypotheses, theorems, experimental data, validation levels
+- [x] **TRUST-02**: Each trust level shows declaration count and can be drilled down to list actual declarations
 - [ ] **TRUST-03**: Scrollytelling sticky pyramid that builds layer-by-layer as reader scrolls through each level's narrative explanation
 - [x] **TRUST-04**: Confidence gradient color system (kernel-verified green, Mathlib-backed blue-green, sorry'd-with-strategy amber, sorry'd-no-strategy red, contagion-poisoned dark red) applied consistently across all sections
 
@@ -109,8 +109,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DATA-06 | Phase 1 | Complete |
 | DATA-07 | Phase 2 | Complete |
 | DATA-08 | Phase 1 | Complete |
-| TRUST-01 | Phase 4 | Pending |
-| TRUST-02 | Phase 4 | Pending |
+| TRUST-01 | Phase 4 | Complete |
+| TRUST-02 | Phase 4 | Complete |
 | TRUST-03 | Phase 9 | Pending |
 | TRUST-04 | Phase 3 | Complete |
 | EMP-01 | Phase 5 | Pending |

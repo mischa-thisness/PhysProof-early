@@ -83,7 +83,7 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 04-01-PLAN.md — Data extension (declarations for all levels) + pyramid visualization with slide panel drill-down
+- [x] 04-01-PLAN.md — Data extension (declarations for all levels) + pyramid visualization with slide panel drill-down
 
 ### Phase 5: Validation Results
 **Goal**: Users can see every experiment-vs-theory comparison with pass/fail status, values, and source links
