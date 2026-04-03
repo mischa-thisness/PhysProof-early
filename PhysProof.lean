@@ -98,7 +98,6 @@ import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
 import PhysProof.Physics.QFT.Axioms.HaagKastler
 import PhysProof.Physics.QFT.Axioms.Reconstruction
-
 -- Physics: QFT Constructive Methods & Renormalization
 import PhysProof.Physics.QFT.Renormalization.EpsteinGlaser
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
@@ -110,7 +109,6 @@ import PhysProof.Physics.QFT.Constructive.ThermodynamicLimit
 import PhysProof.Physics.QFT.Constructive.RenormalizationGroup
 import PhysProof.Physics.QFT.Constructive.SymmetryRecovery
 import PhysProof.Physics.QFT.Constructive.LatticeLimit
-
 -- Foundations: It from Bit / Computation
 import PhysProof.Foundations.ItFromBit.Brainfuck
 import PhysProof.Foundations.ItFromBit.Interpreter
@@ -120,7 +118,6 @@ import PhysProof.Foundations.ItFromBit.GapCorrectnessComputation
 import PhysProof.Foundations.ItFromBit.GapCorrectness
 import PhysProof.Foundations.ItFromBit.ItFromBit
 import PhysProof.Foundations.ItFromBit.HardwareInTheLoop
-
 -- Foundations: Metatheory (Lean4Lean — verified kernel types)
 import PhysProof.Foundations.Metatheory.VExpr
 import PhysProof.Foundations.Metatheory.Soundness
