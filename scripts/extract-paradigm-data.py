@@ -20,6 +20,7 @@ import sys
 import argparse
 import glob
 import subprocess
+import yaml
 from collections import defaultdict
 from datetime import datetime
 
@@ -487,44 +488,321 @@ def extract_axiom_health(sources, verbose=False):
 
 
 # ============================================================
-# Stub functions for Plan 02
+# Validation Results Extraction (Plan 02)
 # ============================================================
+
+def parse_experiment_blocks(filepath):
+    """Parse @experiment YAML blocks from a Lean validation file.
+
+    Returns list of experiment dicts. On parse error, prints warning
+    and returns empty list (graceful degradation).
+    """
+    try:
+        content = open(filepath).read()
+    except OSError:
+        return []
+
+    experiments = []
+    for m in re.finditer(r'/- @experiment\s*\n(.*?)-/', content, re.DOTALL):
+        try:
+            parsed = yaml.safe_load(m.group(1))
+            if isinstance(parsed, list):
+                experiments.extend(parsed)
+        except yaml.YAMLError as e:
+            print(f"WARNING: YAML parse error in {filepath}: {e}", file=sys.stderr)
+    return experiments
+
+
+def parse_dashboard_block(filepath):
+    """Parse @dashboard YAML block from a Lean file. Returns dict or {}."""
+    try:
+        content = open(filepath).read()
+    except OSError:
+        return {}
+
+    # The @dashboard block is terminated by either "---" (separator) or "-/"
+    m = re.search(r'/- @dashboard\s*\n(.*?)(?:\n---|\n-/)', content, re.DOTALL)
+    if not m:
+        return {}
+    try:
+        parsed = yaml.safe_load(m.group(1))
+        return parsed if isinstance(parsed, dict) else {}
+    except yaml.YAMLError:
+        return {}
+
 
 def extract_validation(sources, verbose=False):
     """Extract validation results from Validation/*.lean files.
 
-    STUB: Returns empty list. Implemented in Plan 02.
+    Parses @experiment YAML blocks and @dashboard metadata from each file.
+    Checks sorry-free status by looking up the file in sorry-db sorrys[].
     """
-    return []
+    if verbose:
+        print("Extracting validation results...", file=sys.stderr)
 
+    sorry_db = sources['sorry_db']
+    sorrys = sorry_db.get('sorrys', [])
+
+    # Build a set of files with open sorrys
+    files_with_open_sorrys = set()
+    for s in sorrys:
+        if s.get('status') != 'done':
+            f = s.get('file', '')
+            files_with_open_sorrys.add(f)
+
+    results = []
+    for filepath in sources['validation_files']:
+        experiments = parse_experiment_blocks(filepath)
+        if not experiments:
+            continue  # Skip files with no @experiment block
+
+        dashboard = parse_dashboard_block(filepath)
+        basename = os.path.basename(filepath)
+
+        # Check sorry-free: no open sorrys referencing this file
+        rel_path = os.path.relpath(filepath, PROJECT_DIR)
+        sorry_free = rel_path not in files_with_open_sorrys
+        # Also check by partial match (sorry-db may use different path format)
+        if sorry_free:
+            for f in files_with_open_sorrys:
+                if basename in f:
+                    sorry_free = False
+                    break
+
+        results.append({
+            "file": basename,
+            "file_path": rel_path,
+            "dashboard_id": dashboard.get('id', ''),
+            "label": dashboard.get('label', ''),
+            "experiment_count": len(experiments),
+            "sorry_free": sorry_free,
+            "experiments": experiments,
+        })
+
+    if verbose:
+        total_exp = sum(r['experiment_count'] for r in results)
+        print(f"  {len(results)} validation files, {total_exp} total experiments",
+              file=sys.stderr)
+
+    return results
+
+
+# ============================================================
+# Empirical Coverage (Plan 02)
+# ============================================================
 
 def extract_coverage(sources, validation_results, verbose=False):
-    """Compute empirical coverage: which nodes connect to validation.
+    """Compute empirical coverage via BFS on the dependency graph.
 
-    STUB: Returns empty structure. Implemented in Plan 02.
+    Identifies directly_validated nodes (in Validation/ files with experiments),
+    then traces backward through blocks/blockedBy edges to find transitively
+    grounded nodes.
     """
+    if verbose:
+        print("Computing empirical coverage...", file=sys.stderr)
+
+    sorry_db = sources['sorry_db']
+    nodes = sorry_db.get('nodes', [])
+
+    if not nodes:
+        return {
+            "coverage_pct": 0,
+            "total_nodes": 0,
+            "directly_validated": [],
+            "directly_validated_count": 0,
+            "transitively_grounded": [],
+            "transitively_grounded_count": 0,
+            "ungrounded": [],
+            "ungrounded_count": 0,
+            "edges": [],
+        }
+
+    # Build node ID set and adjacency
+    node_ids = {n['id'] for n in nodes}
+    # blocks[A] = [B, C] means A blocks B and C
+    # For BFS backward from validated: if A blocks B, then B being validated
+    # grounds A. So we need reverse edges: blocked_by[B] = [A] means B depends on A.
+    # To find what a validated node grounds, we follow who depends ON the validated node.
+    # blocks_adj: node_id -> list of nodes it blocks (forward)
+    # blocked_by_adj: node_id -> list of nodes that block it (backward)
+    blocks_adj = defaultdict(set)  # A -> set of nodes A blocks
+    blocked_by_adj = defaultdict(set)  # A -> set of nodes that A is blocked by
+    edges = []
+
+    for n in nodes:
+        nid = n['id']
+        for b in n.get('blocks', []):
+            if b in node_ids:
+                blocks_adj[nid].add(b)
+                blocked_by_adj[b].add(nid)
+                edges.append({"from": nid, "to": b})
+        for b in n.get('blockedBy', []):
+            if b in node_ids:
+                blocked_by_adj[nid].add(b)
+                blocks_adj[b].add(nid)
+
+    # Identify directly validated node IDs
+    # A node is directly validated if its file contains "Validation/" AND
+    # it appears in a validation_results file that has experiments
+    validation_files_with_experiments = set()
+    for vr in validation_results:
+        dash_id = vr.get('dashboard_id', '')
+        if dash_id:
+            validation_files_with_experiments.add(dash_id)
+
+    directly_validated = set()
+    for n in nodes:
+        nid = n['id']
+        filepath = n.get('file', '')
+        if 'Validation/' in filepath:
+            # Check if this node's dashboard_id matches a validation result
+            if nid in validation_files_with_experiments:
+                directly_validated.add(nid)
+            # Also include any Validation/ node that has experiments nearby
+            elif any(vr.get('dashboard_id') == nid for vr in validation_results):
+                directly_validated.add(nid)
+
+    # BFS backward: from directly validated nodes, follow blockedBy edges
+    # to find transitively grounded nodes
+    # A node X is transitively grounded if there exists a path from X
+    # through blocks edges to a directly validated node
+    # i.e., X blocks Y blocks ... blocks V where V is directly validated
+    # Equivalently: BFS from validated nodes following blocks_adj backward
+    # (who does V depend on? those are grounded too)
+    visited = set(directly_validated)
+    queue = list(directly_validated)
+    transitively_grounded = set()
+
+    while queue:
+        current = queue.pop(0)
+        # Follow blocked_by edges: nodes that the current depends on
+        for dep in blocked_by_adj.get(current, set()):
+            if dep not in visited:
+                visited.add(dep)
+                transitively_grounded.add(dep)
+                queue.append(dep)
+        # Also follow blocks reverse: nodes that block the current node
+        # (i.e., the current node depends on them)
+
+    # Remove directly validated from transitively grounded (no double-counting)
+    transitively_grounded -= directly_validated
+
+    # Ungrounded = everything else
+    all_ids = {n['id'] for n in nodes}
+    ungrounded = all_ids - directly_validated - transitively_grounded
+
+    total = len(all_ids)
+    grounded_count = len(directly_validated) + len(transitively_grounded)
+    coverage_pct = round(grounded_count / total * 100, 1) if total > 0 else 0
+
+    if verbose:
+        print(f"  Coverage: {coverage_pct}% ({grounded_count}/{total} grounded, "
+              f"{len(directly_validated)} direct, {len(transitively_grounded)} transitive)",
+              file=sys.stderr)
+
     return {
-        "coverage_pct": 0,
-        "directly_validated": [],
-        "transitively_grounded": [],
-        "ungrounded": [],
+        "coverage_pct": coverage_pct,
+        "total_nodes": total,
+        "directly_validated": sorted(directly_validated),
+        "directly_validated_count": len(directly_validated),
+        "transitively_grounded": sorted(transitively_grounded),
+        "transitively_grounded_count": len(transitively_grounded),
+        "ungrounded": sorted(ungrounded),
+        "ungrounded_count": len(ungrounded),
+        "edges": edges,
     }
 
+
+# ============================================================
+# Sparkline Extraction (Plan 02)
+# ============================================================
+
+SCANNER_RE = re.compile(r'Scanner:\s*~?(\d+)\s*open.*?(\d+)\s*done')
 
 def extract_sparkline(sources, verbose=False):
     """Extract sorry-count-over-time from session journals.
 
-    STUB: Returns empty list. Implemented in Plan 02.
+    Scans JOURNAL/session-*.md files for lines matching:
+      Scanner: NNN open, NNN done
+    Returns sorted list of {session, open, done} dicts.
     """
-    return []
+    if verbose:
+        print("Extracting sparkline data...", file=sys.stderr)
 
+    session_re = re.compile(r'session-(\d+)')
+    data_points = []
+
+    for filepath in sources['journal_files']:
+        basename = os.path.basename(filepath)
+        m = session_re.search(basename)
+        if not m:
+            continue
+        session_num = int(m.group(1))
+
+        try:
+            content = open(filepath).read()
+        except OSError:
+            continue
+
+        # Find Scanner line
+        sm = SCANNER_RE.search(content)
+        if sm:
+            data_points.append({
+                "session": session_num,
+                "open": int(sm.group(1)),
+                "done": int(sm.group(2)),
+            })
+
+    # Sort by session number
+    data_points.sort(key=lambda x: x['session'])
+
+    if verbose:
+        print(f"  {len(data_points)} sparkline data points "
+              f"(sessions {data_points[0]['session']}-{data_points[-1]['session']})"
+              if data_points else "  0 sparkline data points",
+              file=sys.stderr)
+
+    return data_points
+
+
+# ============================================================
+# Nodes Array (Plan 02)
+# ============================================================
 
 def build_nodes_array(sources, verbose=False):
     """Build slim node array for coverage map and contagion explorer.
 
-    STUB: Returns empty list. Implemented in Plan 02.
+    Includes ALL nodes from sorry-db (dynamically). Excludes heavy fields:
+    body, desc, diffRationale, relevance. Normalizes dependency field names
+    to always use 'blocks' and 'blockedBy'.
     """
-    return []
+    if verbose:
+        print("Building nodes array...", file=sys.stderr)
+
+    sorry_db = sources['sorry_db']
+    raw_nodes = sorry_db.get('nodes', [])
+
+    # Only include essential fields for the coverage map + contagion explorer
+    KEEP_FIELDS = {
+        'id', 'label', 'phase', 'status', 'difficulty', 'file',
+        'blocks', 'blockedBy', 'sorry_count', 'integrity', 'contagion',
+    }
+
+    slim_nodes = []
+    for n in raw_nodes:
+        slim = {}
+        for k in KEEP_FIELDS:
+            if k in n:
+                slim[k] = n[k]
+        # Also check for snake_case variant
+        if 'blockedBy' not in slim and 'blocked_by' in n:
+            slim['blockedBy'] = n['blocked_by']
+        slim_nodes.append(slim)
+
+    if verbose:
+        print(f"  {len(slim_nodes)} nodes in array", file=sys.stderr)
+
+    return slim_nodes
 
 
 # ============================================================
