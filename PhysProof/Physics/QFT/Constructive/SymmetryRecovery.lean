@@ -128,19 +128,39 @@ are restored in the continuum limit a → 0.
 
 Reference: Wilson, Phys. Rev. D 10 (1974);
 Montvay & Munster, Quantum Fields on a Lattice, Ch. 3 and 6. -/
-structure LatticeSymmetryStatus where
+structure LatticeSymmetryStatus (d : ℕ) (G : Type*) [Group G]
+    [TopologicalSpace G] [CompactSpace G] where
   /-- Gauge invariance: EXACT on lattice (Wilson's key insight).
+      Witnessed by the invariance theorem for the Wilson action under
+      arbitrary local gauge transformations.
       Proved in LatticeGaugeTheory.wilsonAction_gauge_invariant. -/
-  gauge_invariance_exact : Prop
+  gauge_invariance_exact :
+    ∀ {L : ℕ} (β : ℝ) (tr : G → ℂ) (dimRep : ℕ)
+      (plaquettes : Finset (Plaquette d L))
+      (config config' : GaugeConfig d L G) (g : GaugeTransformLattice d L G),
+      (∀ ℓ : LatticeLinkVar d L,
+        config' ℓ = g ℓ.site * config ℓ *
+          (g (fun l dim => ℓ.site l dim + if dim = ℓ.direction then 1 else 0))⁻¹) →
+      (∀ a b : G, tr (a * b * a⁻¹) = tr b) →
+      wilsonAction d G β tr dimRep plaquettes config' =
+        wilsonAction d G β tr dimRep plaquettes config
   /-- Rotational symmetry: BROKEN to hypercubic group.
-      ℤ^d has only 90° rotations, not continuous SO(d). -/
-  rotation_broken_to_hypercubic : Prop
+      ℤ^d has only 90° rotations, not continuous SO(d).
+      Witnessed by the order of the residual symmetry group (2^d · d!). -/
+  rotation_residual_order : ℕ
+  rotation_residual_order_eq : rotation_residual_order = 2 ^ d * d.factorial
   /-- Translational symmetry: BROKEN to lattice translations.
-      ℤ^d has only integer shifts, not continuous ℝ^d. -/
-  translation_broken_to_discrete : Prop
+      ℤ^d has only integer shifts, not continuous ℝ^d.
+      Witnessed by the lattice spacing parameter. -/
+  lattice_spacing : ℝ
+  lattice_spacing_pos : 0 < lattice_spacing
   /-- Continuum limit RECOVERS all broken symmetries.
-      As a → 0, hypercubic → SO(d) and lattice translations → ℝ^d. -/
-  continuum_recovers_full_poincare : Prop
+      As a → 0, the symmetry-breaking rate η² |log η⁻¹| → 0 confirms
+      restoration of full Euclidean rotation invariance.
+      Reference: Eriksson, Paper 88, Thm 4.2. -/
+  continuum_rate_vanishes :
+    Filter.Tendsto (fun η => η ^ 2 * |Real.log η⁻¹|)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
 
 /-! ## Part II: Gauge invariance is exact -/
 

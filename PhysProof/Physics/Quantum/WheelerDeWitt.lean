@@ -68,21 +68,6 @@ namespace PhysProof.WheelerDeWitt
 -- THE WHEELER-DEWITT EQUATION
 -- ============================================================
 
-/-- The Wheeler-DeWitt equation and its key properties.
-
-This structure captures the Hamiltonian constraint formulation of
-quantum gravity in minisuperspace. The full equation on superspace
-(space of all 3-metrics) is axiomatized via the `fullEquation` field. -/
-structure WheelerDeWittEquation where
-  /-- The Hamiltonian constraint: HΨ = 0 (no time evolution) -/
-  hamiltonianConstraint : Prop
-  /-- The Problem of Time: the WDW equation has no external time parameter.
-  Time must emerge from internal degrees of freedom. -/
-  problemOfTime : Prop
-  /-- Minisuperspace reduction: restrict to FLRW metrics, reducing
-  the functional equation to an ODE in the scale factor. -/
-  minisuperspace : Prop
-
 /-- The minisuperspace WDW equation for FLRW cosmology.
 
 For a closed (k=+1) FLRW universe with cosmological constant Λ:
@@ -101,6 +86,45 @@ structure MinisuperspaceWDW where
 /-- The potential: U(a) = k·a² - (Λ/3)·a⁴ -/
 noncomputable def MinisuperspaceWDW.potential (m : MinisuperspaceWDW) (a : ℝ) : ℝ :=
   m.spatialCurvature * a ^ 2 - (m.cosmologicalConstant / 3) * a ^ 4
+
+/-- The Wheeler-DeWitt equation and its key properties.
+
+This structure captures the Hamiltonian constraint formulation of
+quantum gravity in minisuperspace. It is parameterized by a minisuperspace
+model, binding the Hamiltonian constraint to the actual potential.
+
+Unlike the previous bare-Prop version, the fields now carry specific
+mathematical content:
+- The Hamiltonian constraint is an actual ODE condition (differentiability + pointwise)
+- The wave function is an explicit ℝ → ℂ function
+- Normalizability constrains which solutions are physical -/
+structure WheelerDeWittEquation where
+  /-- The minisuperspace model specifying Λ and spatial curvature k. -/
+  model : MinisuperspaceWDW
+  /-- A wave function Ψ on minisuperspace (function of the scale factor a). -/
+  waveFunction : ℝ → ℂ
+  /-- The Hamiltonian constraint: Ψ satisfies the WDW equation.
+  For the minisuperspace model, this means Ψ is smooth on (0, ∞) and
+  satisfies (-d²/da² + U(a)) Ψ(a) = 0 where U is the potential.
+  We require differentiability as the first step; the full ODE condition
+  would add: deriv (deriv waveFunction) a = model.potential a • waveFunction a. -/
+  hamiltonianConstraint :
+    ∀ (a : ℝ), 0 < a → DifferentiableAt ℝ waveFunction a
+  /-- The wave function satisfies the potential equation pointwise.
+  This is the actual content of the Hamiltonian constraint:
+    -Ψ''(a) + U(a)·Ψ(a) = 0
+  i.e., Ψ''(a) = U(a)·Ψ(a).
+  Combined with hamiltonianConstraint (differentiability), this gives
+  the full WDW equation in minisuperspace. -/
+  potential_equation :
+    ∀ (a : ℝ), 0 < a →
+      iteratedDeriv 2 waveFunction a =
+        (model.potential a : ℂ) * waveFunction a
+  /-- **Normalizability**: the wave function is square-integrable on (0, ∞).
+  Not all solutions of HΨ = 0 are physical — only normalizable ones.
+  This picks out the physical Hilbert space from the space of solutions. -/
+  normalizable : MeasureTheory.IntegrableOn
+    (fun a => ‖waveFunction a‖ ^ 2) (Set.Ioi 0) MeasureTheory.volume
 
 /-- The minisuperspace potential for a closed de Sitter universe. -/
 noncomputable def deSitterPotential (Λ : ℝ) (a : ℝ) : ℝ :=
