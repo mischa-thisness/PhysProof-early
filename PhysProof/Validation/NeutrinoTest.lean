@@ -17,6 +17,47 @@ integrity: 100
 findings: 0
 contagion: 0
 ---
+/- @experiment
+- name: neutrino_mass_katrin
+  display_name: "Neutrino mass upper bound (KATRIN 2024)"
+  lean_def: neutrino_mass_katrin
+  value: 0.45
+  uncertainty: 0
+  unit: "eV"
+  theory_bound: "[0, 2]"
+  theory_bound_name: "Seesaw mechanism prediction"
+  pass: true
+  reference: "KATRIN Collaboration, Nature Physics (2024)"
+  doi: "10.1038/s41567-024-02436-w"
+  year: 2024
+  lab: "KATRIN"
+- name: delta_m21_squared
+  display_name: "Neutrino mass-squared difference (solar)"
+  lean_def: delta_m21_squared
+  value: 7.53
+  uncertainty: 0.18
+  unit: "1e-5 eV^2"
+  theory_bound: "[6, 9]"
+  theory_bound_name: "Solar neutrino oscillation"
+  pass: true
+  reference: "Super-Kamiokande + SNO, PDG 2024"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "Super-Kamiokande"
+- name: neutrino_generations_lep
+  display_name: "Number of neutrino generations N_nu (LEP)"
+  lean_def: neutrino_generations_lep
+  value: 2.9840
+  uncertainty: 0.0082
+  unit: "dimensionless"
+  theory_bound: "[2.9, 3.1]"
+  theory_bound_name: "SM 3-generation prediction"
+  pass: true
+  reference: "LEP EWWG, Phys. Rept. 427, 257 (2006)"
+  doi: "10.1016/j.physrep.2005.12.006"
+  year: 2006
+  lab: "LEP"
+-/
 # Neutrino Mass and LEP Generation Count
 
 KATRIN direct neutrino mass measurement and LEP Z-pole constraints

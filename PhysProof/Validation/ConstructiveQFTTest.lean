@@ -9,6 +9,47 @@ desc: Compile-time validation of constructive QFT pipeline against known values 
 relevance: The Eriksson programme mechanically verifies 29 sub-claims of a constructive 4D SU(N) Yang-Mills proof chain using Python numerical tests. This file does the equivalent in Lean — compile-time verified internal consistency checks. Every example that compiles is a certified check.
 ref: Eriksson, viXra:2602.0117v2
 ---
+/- @experiment
+- name: beta_coefficient_su2
+  display_name: "Beta coefficient SU(2) (Gross-Wilczek 1973)"
+  lean_def: betaCoefficient_SUN
+  value: 0.04647
+  uncertainty: 0
+  unit: "dimensionless"
+  theory_bound: "(0, inf)"
+  theory_bound_name: "Asymptotic freedom"
+  pass: true
+  reference: "Gross & Wilczek, Phys. Rev. Lett. 30 (1973)"
+  doi: "10.1103/PhysRevLett.30.1343"
+  year: 1973
+  lab: "N/A"
+- name: mass_gap_2d_su2_g1
+  display_name: "2D YM mass gap SU(2) g=1 (Migdal 1975)"
+  lean_def: massGap_2D_SUN
+  value: 1.0
+  uncertainty: 0
+  unit: "dimensionless"
+  theory_bound: "(0, inf)"
+  theory_bound_name: "Exact 2D solution"
+  pass: true
+  reference: "Migdal, Phys. Lett. B 69 (1975)"
+  doi: "10.1016/0370-2693(75)90587-6"
+  year: 1975
+  lab: "N/A"
+- name: mass_gap_2d_su3_g1
+  display_name: "2D YM mass gap SU(3) g=1 (Migdal 1975)"
+  lean_def: massGap_2D_SUN
+  value: 1.5
+  uncertainty: 0
+  unit: "dimensionless"
+  theory_bound: "(0, inf)"
+  theory_bound_name: "Exact 2D solution"
+  pass: true
+  reference: "Migdal, Phys. Lett. B 69 (1975)"
+  doi: "10.1016/0370-2693(75)90587-6"
+  year: 1975
+  lab: "N/A"
+-/
 # Constructive QFT Validation: Eriksson Benchmarks
 
 This file provides compile-time validation of the constructive QFT pipeline

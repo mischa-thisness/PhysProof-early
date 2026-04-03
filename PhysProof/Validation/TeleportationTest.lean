@@ -17,6 +17,47 @@ integrity: 100
 findings: 0
 contagion: 0
 ---
+/- @experiment
+- name: teleportation_fidelity
+  display_name: "Quantum teleportation fidelity (Micius 2017)"
+  lean_def: teleportation_fidelity
+  value: 0.80
+  uncertainty: 0.01
+  unit: "dimensionless"
+  theory_bound: "[2/3, 1]"
+  theory_bound_name: "QM fidelity > classical limit"
+  pass: true
+  reference: "Ren et al., Nature 549, 70-73 (2017)"
+  doi: "10.1038/nature23675"
+  year: 2017
+  lab: "USTC/Micius"
+- name: entanglement_distance
+  display_name: "Entanglement distribution distance (Micius 2017)"
+  lean_def: entanglement_distance
+  value: 1400
+  uncertainty: 0
+  unit: "km"
+  theory_bound: "[0, inf)"
+  theory_bound_name: "No distance limit in QM"
+  pass: true
+  reference: "Yin et al., Science 356, 1140-1144 (2017)"
+  doi: "10.1126/science.aan3211"
+  year: 2017
+  lab: "USTC/Micius"
+- name: sycamore_xeb
+  display_name: "Sycamore random circuit XEB fidelity (2019)"
+  lean_def: sycamore_xeb
+  value: 0.002
+  uncertainty: 0.0001
+  unit: "dimensionless"
+  theory_bound: "(0, 1)"
+  theory_bound_name: "XEB fidelity bound"
+  pass: true
+  reference: "Arute et al., Nature 574, 505-510 (2019)"
+  doi: "10.1038/s41586-019-1666-5"
+  year: 2019
+  lab: "Google"
+-/
 # Quantum Teleportation Fidelity Validation
 
 Satellite-based quantum teleportation confirming Born rule predictions

@@ -14,6 +14,34 @@ integrity: 100
 findings: 0
 contagion: 0
 ---
+/- @experiment
+- name: rydbergFrequency
+  display_name: "Rydberg frequency R_inf * c (CODATA 2018)"
+  lean_def: rydbergFrequency
+  value: 3289841960250800
+  uncertainty: 2400
+  unit: "Hz"
+  theory_bound: "[3289841957000000, 3289841963000000]"
+  theory_bound_name: "CODATA Rydberg constant"
+  pass: true
+  reference: "CODATA 2018, Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)"
+  doi: "10.1103/RevModPhys.93.025010"
+  year: 2018
+  lab: "CODATA"
+- name: hydrogen_1s_2s
+  display_name: "Hydrogen 1S-2S transition (Parthey 2011)"
+  lean_def: hydrogen_1s_2s
+  value: 2466061413187018
+  uncertainty: 11
+  unit: "Hz"
+  theory_bound: "[2465000000000000, 2468000000000000]"
+  theory_bound_name: "Rydberg prediction interval"
+  pass: true
+  reference: "Parthey et al., Phys. Rev. Lett. 107, 203001 (2011)"
+  doi: "10.1103/PhysRevLett.107.203001"
+  year: 2011
+  lab: "MPQ Garching"
+-/
 # Experimental Hydrogen Spectral Line Validation
 
 This file connects real published spectral data to PhysProof's Rydberg formula

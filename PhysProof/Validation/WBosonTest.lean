@@ -16,6 +16,34 @@ integrity: 100
 findings: 0
 contagion: 0
 ---
+/- @experiment
+- name: w_boson_mass_cms
+  display_name: "W boson mass (CMS 2024)"
+  lean_def: w_boson_mass_cms
+  value: 80.3602
+  uncertainty: 0.0099
+  unit: "GeV"
+  theory_bound: "[80.2, 80.5]"
+  theory_bound_name: "SM prediction"
+  pass: true
+  reference: "CMS Collaboration, arXiv:2412.13872 (2024), submitted to Nature"
+  doi: "10.48550/arXiv.2412.13872"
+  year: 2024
+  lab: "CERN CMS"
+- name: z_boson_mass_pdg
+  display_name: "Z boson mass (PDG 2024)"
+  lean_def: z_boson_mass_pdg
+  value: 91.1876
+  uncertainty: 0.0021
+  unit: "GeV"
+  theory_bound: "[91.0, 91.3]"
+  theory_bound_name: "LEP precision"
+  pass: true
+  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "LEP/PDG"
+-/
 # W Boson Mass Validation
 
 CMS precision measurement of the W boson mass, validating the electroweak sector.

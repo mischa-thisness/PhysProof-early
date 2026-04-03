@@ -14,6 +14,60 @@ integrity: 100
 findings: 0
 contagion: 0
 ---
+/- @experiment
+- name: hensen2015
+  display_name: "Hensen et al. 2015 (loophole-free Bell test)"
+  lean_def: hensen2015
+  value: 2.42
+  uncertainty: 0.20
+  unit: "dimensionless"
+  theory_bound: "[0, 2*sqrt(2)]"
+  theory_bound_name: "Tsirelson bound"
+  pass: true
+  reference: "Hensen et al., Nature 526, 682-686 (2015)"
+  doi: "10.1038/nature15759"
+  year: 2015
+  lab: "TU Delft"
+- name: aspect1982
+  display_name: "Aspect et al. 1982 (first CHSH violation)"
+  lean_def: aspect1982
+  value: 2.70
+  uncertainty: 0.015
+  unit: "dimensionless"
+  theory_bound: "[0, 2*sqrt(2)]"
+  theory_bound_name: "Tsirelson bound"
+  pass: true
+  reference: "Aspect et al., Phys. Rev. Lett. 49, 1804 (1982)"
+  doi: "10.1103/PhysRevLett.49.1804"
+  year: 1982
+  lab: "Orsay"
+- name: giustina2015
+  display_name: "Giustina et al. 2015 (loophole-free Bell test, photonic)"
+  lean_def: giustina2015
+  value: 2.36
+  uncertainty: 0.10
+  unit: "dimensionless"
+  theory_bound: "[0, 2*sqrt(2)]"
+  theory_bound_name: "Tsirelson bound"
+  pass: true
+  reference: "Giustina et al., Phys. Rev. Lett. 115, 250401 (2015)"
+  doi: "10.1103/PhysRevLett.115.250401"
+  year: 2015
+  lab: "Vienna"
+- name: shalm2015
+  display_name: "Shalm et al. 2015 (loophole-free Bell test, NIST)"
+  lean_def: shalm2015
+  value: 2.37
+  uncertainty: 0.09
+  unit: "dimensionless"
+  theory_bound: "[0, 2*sqrt(2)]"
+  theory_bound_name: "Tsirelson bound"
+  pass: true
+  reference: "Shalm et al., Phys. Rev. Lett. 115, 250402 (2015)"
+  doi: "10.1103/PhysRevLett.115.250402"
+  year: 2015
+  lab: "NIST"
+-/
 # Experimental Bell Test Validation
 
 This file connects real published experimental data from four Bell test experiments

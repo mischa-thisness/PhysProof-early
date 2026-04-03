@@ -10,6 +10,34 @@ relevance: The proton mass is the physical manifestation of the Yang-Mills mass 
   of its mass comes from QCD binding energy (the gap), not quark masses. This file
   formalizes PDG 2024 measurements and their consistency with a positive spectral gap.
 ---
+/- @experiment
+- name: strong_coupling_mz
+  display_name: "Strong coupling alpha_s(M_Z) (PDG 2024)"
+  lean_def: strong_coupling_mz
+  value: 0.1180
+  uncertainty: 0.0009
+  unit: "dimensionless"
+  theory_bound: "(0, 0.5)"
+  theory_bound_name: "Perturbative QCD regime"
+  pass: true
+  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "PDG"
+- name: proton_mass_pdg
+  display_name: "Proton mass m_p (PDG 2024)"
+  lean_def: proton_mass_pdg
+  value: 938.272088
+  uncertainty: 0.000006
+  unit: "MeV"
+  theory_bound: "(0, inf)"
+  theory_bound_name: "Positive mass gap"
+  pass: true
+  reference: "PDG 2024 world average"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "PDG"
+-/
 # QCD and Mass Gap Experimental Validation
 
 This file connects PDG data on the strong force to the Yang-Mills mass gap track.

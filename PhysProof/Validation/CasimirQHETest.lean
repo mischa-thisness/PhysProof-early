@@ -17,6 +17,60 @@ integrity: 100
 findings: 0
 contagion: 0
 ---
+/- @experiment
+- name: casimir_force_lamoreaux
+  display_name: "Casimir force ratio (Lamoreaux 1997)"
+  lean_def: casimir_force_lamoreaux
+  value: 1.01
+  uncertainty: 0.05
+  unit: "dimensionless"
+  theory_bound: "[0.9, 1.1]"
+  theory_bound_name: "QFT Casimir prediction"
+  pass: true
+  reference: "Lamoreaux, PRL 78, 5-8 (1997)"
+  doi: "10.1103/PhysRevLett.78.5"
+  year: 1997
+  lab: "Los Alamos"
+- name: casimir_force_decca
+  display_name: "Casimir force ratio (Decca 2003)"
+  lean_def: casimir_force_decca
+  value: 1.000
+  uncertainty: 0.005
+  unit: "dimensionless"
+  theory_bound: "[0.99, 1.01]"
+  theory_bound_name: "QFT Casimir prediction (precision)"
+  pass: true
+  reference: "Decca et al., PRL 91, 050402 (2003)"
+  doi: "10.1103/PhysRevLett.91.050402"
+  year: 2003
+  lab: "IUPUI"
+- name: qhe_resistance
+  display_name: "Quantum Hall resistance quantization (NIST)"
+  lean_def: qhe_resistance
+  value: 1
+  uncertainty: 0
+  unit: "dimensionless"
+  theory_bound: "[0.999, 1.001]"
+  theory_bound_name: "Exact quantization"
+  pass: true
+  reference: "NIST QHE standard; von Klitzing, PRL 45, 494 (1980)"
+  doi: "10.1103/PhysRevLett.45.494"
+  year: 2019
+  lab: "NIST"
+- name: qhe_alpha_inverse
+  display_name: "Fine structure constant alpha^-1 (QHE + CODATA)"
+  lean_def: qhe_alpha_inverse
+  value: 137.035999084
+  uncertainty: 0.000000021
+  unit: "dimensionless"
+  theory_bound: "[137.03, 137.04]"
+  theory_bound_name: "QED prediction"
+  pass: true
+  reference: "CODATA 2018, Morel et al., Nature 588, 61 (2020)"
+  doi: "10.1038/s41586-020-2964-7"
+  year: 2020
+  lab: "LKB Paris"
+-/
 # Casimir Effect and Quantum Hall Effect Validation
 
 Vacuum energy measurements and exact quantization — validating spectral gap

@@ -17,6 +17,60 @@ integrity: 100
 findings: 0
 contagion: 0
 ---
+/- @experiment
+- name: gw150914_final_mass
+  display_name: "GW150914 final BH mass (LIGO 2016)"
+  lean_def: gw150914_final_mass
+  value: 62.2
+  uncertainty: 3.7
+  unit: "M_sun"
+  theory_bound: "[50, 80]"
+  theory_bound_name: "GR BBH merger prediction"
+  pass: true
+  reference: "LIGO & Virgo Collaborations, PRL 116, 061102 (2016)"
+  doi: "10.1103/PhysRevLett.116.061102"
+  year: 2016
+  lab: "LIGO"
+- name: gw150914_energy_radiated
+  display_name: "GW150914 energy radiated (LIGO 2016)"
+  lean_def: gw150914_energy_radiated
+  value: 3.0
+  uncertainty: 0.5
+  unit: "M_sun c^2"
+  theory_bound: "(0, 10)"
+  theory_bound_name: "GR energy emission"
+  pass: true
+  reference: "LIGO & Virgo Collaborations, PRL 116, 061102 (2016)"
+  doi: "10.1103/PhysRevLett.116.061102"
+  year: 2016
+  lab: "LIGO"
+- name: speed_of_gravity
+  display_name: "Speed of gravity c_g/c (GW170817)"
+  lean_def: speed_of_gravity
+  value: 1.00
+  uncertainty: 0
+  unit: "dimensionless"
+  theory_bound: "[0.999, 1.001]"
+  theory_bound_name: "GR prediction c_g = c"
+  pass: true
+  reference: "Abbott et al., ApJL 848, L13 (2017)"
+  doi: "10.3847/2041-8213/aa920c"
+  year: 2017
+  lab: "LIGO/Virgo"
+- name: ligo_bbh_count
+  display_name: "LIGO/Virgo BBH merger count (O1-O3)"
+  lean_def: ligo_bbh_count
+  value: 90
+  uncertainty: 5
+  unit: "events"
+  theory_bound: "[10, 500]"
+  theory_bound_name: "GR merger rate prediction"
+  pass: true
+  reference: "GWTC-3, Abbott et al. (2023)"
+  doi: "10.1103/PhysRevX.13.041039"
+  year: 2023
+  lab: "LIGO/Virgo"
+-/
 # Gravitational Wave Validation
 
 LIGO/Virgo observations confirming gravitational wave propagation at the speed

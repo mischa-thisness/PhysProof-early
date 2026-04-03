@@ -17,6 +17,60 @@ integrity: 100
 findings: 0
 contagion: 0
 ---
+/- @experiment
+- name: cmb_temperature
+  display_name: "CMB temperature (Planck 2018)"
+  lean_def: cmb_temperature
+  value: 2.7255
+  uncertainty: 0.0006
+  unit: "K"
+  theory_bound: "[2.0, 3.5]"
+  theory_bound_name: "Big Bang nucleosynthesis"
+  pass: true
+  reference: "Fixsen, ApJ 707, 916 (2009); Planck Collaboration, A&A 641, A6 (2020)"
+  doi: "10.1088/0004-637X/707/2/916"
+  year: 2018
+  lab: "Planck/COBE"
+- name: hubble_planck
+  display_name: "Hubble constant H0 (Planck 2018)"
+  lean_def: hubble_planck
+  value: 67.36
+  uncertainty: 0.54
+  unit: "km/s/Mpc"
+  theory_bound: "[60, 80]"
+  theory_bound_name: "Concordance cosmology"
+  pass: true
+  reference: "Planck Collaboration, A&A 641, A6 (2020)"
+  doi: "10.1051/0004-6361/201833910"
+  year: 2018
+  lab: "Planck"
+- name: hubble_shoes
+  display_name: "Hubble constant H0 (SH0ES 2022)"
+  lean_def: hubble_shoes
+  value: 73.04
+  uncertainty: 1.04
+  unit: "km/s/Mpc"
+  theory_bound: "[60, 80]"
+  theory_bound_name: "Concordance cosmology"
+  pass: true
+  reference: "Riess et al., ApJ 934, L7 (2022)"
+  doi: "10.3847/2041-8213/ac5c5b"
+  year: 2022
+  lab: "SH0ES"
+- name: dark_energy_density
+  display_name: "Dark energy density Omega_Lambda (Planck 2018)"
+  lean_def: dark_energy_density
+  value: 0.6847
+  uncertainty: 0.0073
+  unit: "dimensionless"
+  theory_bound: "[0.5, 0.8]"
+  theory_bound_name: "Lambda-CDM prediction"
+  pass: true
+  reference: "Planck Collaboration, A&A 641, A6 (2020)"
+  doi: "10.1051/0004-6361/201833910"
+  year: 2018
+  lab: "Planck"
+-/
 # CMB and Cosmological Validation
 
 Planck satellite measurements of the cosmic microwave background temperature

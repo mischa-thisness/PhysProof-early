@@ -10,6 +10,34 @@ relevance: If spacetime is emergent from bits (Wheeler's "It from Bit"), it migh
   noise at the Planck scale. The Fermilab Holometer measured no such noise, constraining
   models where digital spacetime has observable holographic fluctuations.
 ---
+/- @experiment
+- name: planck_length_codata
+  display_name: "Planck length l_P (CODATA 2018)"
+  lean_def: planck_length_codata
+  value: 1616255
+  uncertainty: 18
+  unit: "1e-40 m"
+  theory_bound: "[1600000, 1700000]"
+  theory_bound_name: "Planck scale"
+  pass: true
+  reference: "CODATA 2018, Tiesinga et al."
+  doi: "10.1103/RevModPhys.93.025010"
+  year: 2018
+  lab: "CODATA"
+- name: holometer_null_result
+  display_name: "Fermilab Holometer null result (2016)"
+  lean_def: holometer_null_result
+  value: 0
+  uncertainty: 1
+  unit: "dimensionless"
+  theory_bound: "[-1, 1]"
+  theory_bound_name: "Holographic noise sensitivity"
+  pass: true
+  reference: "Chou et al., Phys. Rev. Lett. 117, 111102 (2016)"
+  doi: "10.1103/PhysRevLett.117.111102"
+  year: 2016
+  lab: "Fermilab"
+-/
 # Digital Physics & Spacetime Noise Validation
 
 ## Main definitions

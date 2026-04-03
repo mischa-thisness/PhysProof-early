@@ -17,6 +17,34 @@ integrity: 100
 findings: 0
 contagion: 0
 ---
+/- @experiment
+- name: higgs_mass_combined
+  display_name: "Higgs boson mass (ATLAS+CMS combined)"
+  lean_def: higgs_mass_combined
+  value: 125.25
+  uncertainty: 0.17
+  unit: "GeV"
+  theory_bound: "[100, 200]"
+  theory_bound_name: "SM perturbative + LEP exclusion"
+  pass: true
+  reference: "ATLAS & CMS Collaborations, Nature 607, 52-59 (2022)"
+  doi: "10.1038/s41586-022-04893-w"
+  year: 2022
+  lab: "CERN"
+- name: higgs_vev
+  display_name: "Higgs vacuum expectation value"
+  lean_def: higgs_vev
+  value: 246.22
+  uncertainty: 0.01
+  unit: "GeV"
+  theory_bound: "[200, 300]"
+  theory_bound_name: "Electroweak scale"
+  pass: true
+  reference: "PDG 2024, derived from G_F"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "PDG"
+-/
 # Higgs Boson Mass Validation
 
 CERN LHC measurement of the Higgs boson mass, validating the spontaneous

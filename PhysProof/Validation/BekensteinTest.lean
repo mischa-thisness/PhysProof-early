@@ -14,6 +14,34 @@ integrity: 100
 findings: 0
 contagion: 0
 ---
+/- @experiment
+- name: sgrA_mass
+  display_name: "Sgr A* mass (EHT 2022)"
+  lean_def: sgrA_mass
+  value: 4.15
+  uncertainty: 0.13
+  unit: "1e6 M_sun"
+  theory_bound: "[0, 100]"
+  theory_bound_name: "Positive mass range"
+  pass: true
+  reference: "EHT Collaboration, ApJL 930, L12 (2022)"
+  doi: "10.3847/2041-8213/ac6674"
+  year: 2022
+  lab: "EHT"
+- name: m87_mass
+  display_name: "M87* mass (EHT 2019)"
+  lean_def: m87_mass
+  value: 6.5
+  uncertainty: 0.7
+  unit: "1e9 M_sun"
+  theory_bound: "[0, 100]"
+  theory_bound_name: "Positive mass range"
+  pass: true
+  reference: "EHT Collaboration, ApJL 875, L1 (2019)"
+  doi: "10.3847/2041-8213/ab0ec7"
+  year: 2019
+  lab: "EHT"
+-/
 # Bekenstein Bound Validation: Black Hole Entropy
 
 This file connects the Bekenstein bound from `BekensteinBound.lean` to real astrophysical

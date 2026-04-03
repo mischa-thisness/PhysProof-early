@@ -17,6 +17,73 @@ integrity: 100
 findings: 0
 contagion: 0
 ---
+/- @experiment
+- name: glueball_0pp
+  display_name: "Lightest scalar glueball 0++ (lattice QCD)"
+  lean_def: glueball_0pp
+  value: 1.710
+  uncertainty: 0.050
+  unit: "GeV"
+  theory_bound: "(0, inf)"
+  theory_bound_name: "Positive mass gap"
+  pass: true
+  reference: "Morningstar & Peardon, Phys. Rev. D 60, 034509 (1999)"
+  doi: "10.1103/PhysRevD.60.034509"
+  year: 1999
+  lab: "Lattice QCD"
+- name: glueball_2pp
+  display_name: "Tensor glueball 2++ (lattice QCD)"
+  lean_def: glueball_2pp
+  value: 2.390
+  uncertainty: 0.030
+  unit: "GeV"
+  theory_bound: "(0, inf)"
+  theory_bound_name: "Positive mass"
+  pass: true
+  reference: "Morningstar & Peardon, Phys. Rev. D 60, 034509 (1999)"
+  doi: "10.1103/PhysRevD.60.034509"
+  year: 1999
+  lab: "Lattice QCD"
+- name: glueball_0mp
+  display_name: "Pseudoscalar glueball 0-+ (lattice QCD)"
+  lean_def: glueball_0mp
+  value: 2.560
+  uncertainty: 0.035
+  unit: "GeV"
+  theory_bound: "(0, inf)"
+  theory_bound_name: "Positive mass"
+  pass: true
+  reference: "Chen et al., Phys. Rev. D 73, 014516 (2006)"
+  doi: "10.1103/PhysRevD.73.014516"
+  year: 2006
+  lab: "Lattice QCD"
+- name: string_tension
+  display_name: "QCD string tension sqrt(sigma) (lattice)"
+  lean_def: string_tension
+  value: 0.440
+  uncertainty: 0.010
+  unit: "GeV"
+  theory_bound: "(0, 1)"
+  theory_bound_name: "Confinement scale"
+  pass: true
+  reference: "Bali et al., Phys. Rev. D 62, 054503 (2000)"
+  doi: "10.1103/PhysRevD.62.054503"
+  year: 2000
+  lab: "Lattice QCD"
+- name: pion_mass_pdg
+  display_name: "Charged pion mass m_pi (PDG 2024)"
+  lean_def: pion_mass_pdg
+  value: 139.57039
+  uncertainty: 0.00018
+  unit: "MeV"
+  theory_bound: "[100, 200]"
+  theory_bound_name: "Chiral perturbation theory"
+  pass: true
+  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "PDG"
+-/
 # Lattice QCD Glueball Mass Spectrum
 
 The glueball spectrum computed from first principles on the lattice. The lightest

@@ -17,6 +17,73 @@ integrity: 100
 findings: 0
 contagion: 0
 ---
+/- @experiment
+- name: alpha_s_tau
+  display_name: "Strong coupling alpha_s(m_tau) (PDG 2024)"
+  lean_def: alpha_s_tau
+  value: 0.330
+  uncertainty: 0.014
+  unit: "dimensionless"
+  theory_bound: "(0, 1)"
+  theory_bound_name: "Perturbative QCD regime"
+  pass: true
+  reference: "PDG 2024, from tau hadronic width"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "PDG"
+- name: alpha_s_mz
+  display_name: "Strong coupling alpha_s(M_Z) world average (PDG 2024)"
+  lean_def: alpha_s_mz
+  value: 0.1180
+  uncertainty: 0.0009
+  unit: "dimensionless"
+  theory_bound: "[0, 0.5]"
+  theory_bound_name: "Perturbative QCD at Z pole"
+  pass: true
+  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "PDG"
+- name: alpha_s_1tev
+  display_name: "Strong coupling alpha_s(1 TeV) (CMS 2015)"
+  lean_def: alpha_s_1tev
+  value: 0.0876
+  uncertainty: 0.0047
+  unit: "dimensionless"
+  theory_bound: "[0, 0.5]"
+  theory_bound_name: "Perturbative QCD at TeV"
+  pass: true
+  reference: "CMS Collaboration, Eur. Phys. J. C 75, 186 (2015)"
+  doi: "10.1140/epjc/s10052-015-3376-y"
+  year: 2015
+  lab: "CERN CMS"
+- name: alpha1_inv_mz
+  display_name: "Inverse U(1) coupling alpha1^-1(M_Z) (PDG 2024)"
+  lean_def: alpha1_inv_mz
+  value: 59.00
+  uncertainty: 0.02
+  unit: "dimensionless"
+  theory_bound: "[55, 65]"
+  theory_bound_name: "GUT normalization"
+  pass: true
+  reference: "PDG 2024, LEP Electroweak Working Group"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "LEP/PDG"
+- name: alpha2_inv_mz
+  display_name: "Inverse SU(2) coupling alpha2^-1(M_Z) (PDG 2024)"
+  lean_def: alpha2_inv_mz
+  value: 29.57
+  uncertainty: 0.02
+  unit: "dimensionless"
+  theory_bound: "[27, 32]"
+  theory_bound_name: "Electroweak fit"
+  pass: true
+  reference: "PDG 2024, LEP Electroweak Working Group"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "LEP/PDG"
+-/
 # Asymptotic Freedom and Running Coupling Validation
 
 The running of α_s across energy scales, confirming asymptotic freedom

@@ -10,6 +10,34 @@ relevance: Any Grand Unified Theory (SU(5), SO(10), etc.) must explain why the p
   hasn't decayed yet. This file encodes the Super-Kamiokande lower bound on proton
   lifetime as a formal constraint that any valid GUT must satisfy.
 ---
+/- @experiment
+- name: proton_lifetime_limit
+  display_name: "Proton lifetime p -> e+ pi0 (Super-K 2020)"
+  lean_def: proton_lifetime_limit
+  value: 2.4e34
+  uncertainty: 0
+  unit: "years"
+  theory_bound: "[1e34, inf)"
+  theory_bound_name: "GUT proton stability"
+  pass: true
+  reference: "Takenaka et al., Phys. Rev. D 102, 112011 (2020)"
+  doi: "10.1103/PhysRevD.102.112011"
+  year: 2020
+  lab: "Super-Kamiokande"
+- name: weak_mixing_angle_pdg
+  display_name: "Weak mixing angle sin^2 theta_W(M_Z) (PDG 2024)"
+  lean_def: weak_mixing_angle_pdg
+  value: 0.23121
+  uncertainty: 0.00004
+  unit: "dimensionless"
+  theory_bound: "[0.22, 0.24]"
+  theory_bound_name: "SM electroweak fit"
+  pass: true
+  reference: "PDG 2024 MS-bar scheme"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "PDG"
+-/
 # GUT Experimental Validation
 
 ## Main definitions

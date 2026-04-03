@@ -17,6 +17,34 @@ integrity: 100
 findings: 0
 contagion: 0
 ---
+/- @experiment
+- name: landauer_erasure_berut
+  display_name: "Landauer erasure heat (Berut 2012)"
+  lean_def: landauer_erasure_berut
+  value: 0.71
+  uncertainty: 0.05
+  unit: "kT ln 2"
+  theory_bound: "[0, 2]"
+  theory_bound_name: "Landauer principle"
+  pass: true
+  reference: "Berut et al., Nature 483, 187-189 (2012)"
+  doi: "10.1038/nature10872"
+  year: 2012
+  lab: "Lyon"
+- name: landauer_erasure_jun
+  display_name: "Landauer erasure heat (Jun 2014)"
+  lean_def: landauer_erasure_jun
+  value: 0.99
+  uncertainty: 0.04
+  unit: "kT ln 2"
+  theory_bound: "[0, 2]"
+  theory_bound_name: "Landauer principle"
+  pass: true
+  reference: "Jun et al., PRL 113, 190601 (2014)"
+  doi: "10.1103/PhysRevLett.113.190601"
+  year: 2014
+  lab: "Maryland"
+-/
 # Landauer Erasure Experimental Validation
 
 Direct measurement of the thermodynamic cost of information erasure,
