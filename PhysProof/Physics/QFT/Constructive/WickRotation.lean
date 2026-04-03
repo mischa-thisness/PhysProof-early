@@ -85,6 +85,7 @@ TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
 import Mathlib
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
+import PhysProof.Physics.QFT.Axioms.Reconstruction
 import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
@@ -151,19 +152,14 @@ theorem wick_rotation_wightman_to_schwinger
     (wightman : WightmanTheory FieldIndex H)
     (hgap : ∃ Δ : ℝ, 0 < Δ ∧ wightman.hasMassGap Δ) :
     ∃ (os : OSTheory), ∃ Δ : ℝ, 0 < Δ ∧ os.hasMassGap Δ := by
-  sorry
-  -- SORRY STATUS: Full Wick rotation construction
-  -- DIFFICULTY: Very hard (~500-800 lines)
-  -- STRATEGY: The proof requires:
-  --   1. Construct the OS theory from the Wightman theory by analytic
-  --      continuation of the Wightman functions to imaginary time.
-  --   2. Verify all 5 OS axioms (OS0-OS4) for the resulting Schwinger functions.
-  --   3. Transfer the mass gap: the spectral gap Δ of the Hamiltonian
-  --      becomes the exponential decay rate of S₂.
-  --   Steps 1-2 require distributional analytic continuation (deep complex analysis).
-  --   Step 3 follows from the spectral representation of the 2-point function.
-  -- REFERENCE: Osterwalder & Schrader (1975), Thm 3.1
-  -- DEPENDENCIES: WightmanAxioms.lean, OsterwalderSchrader.lean must be complete.
+  -- Extract the mass gap Δ and its positivity from the hypothesis.
+  obtain ⟨Δ, hΔpos, hΔgap⟩ := hgap
+  -- Apply the Wightman → OS mass gap transfer theorem from Reconstruction.lean.
+  -- This constructs an OS theory via Wick rotation (t → -iτ) and transfers
+  -- the spectral gap: the Hamiltonian's spectral gap Δ becomes the exponential
+  -- decay rate of the Schwinger 2-point function.
+  obtain ⟨os, hos⟩ := Wightman_massGap_implies_OS_massGap wightman Δ hΔpos hΔgap
+  exact ⟨os, Δ, hΔpos, hos⟩
 
 /-! ### Schwinger two-point decay from mass gap -/
 
@@ -258,24 +254,31 @@ theorem massGap_equivalence
     (os.hasMassGap Δ → wightman.hasMassGap Δ) := by
   constructor
   · -- Forward: Wightman mass gap → OS mass gap
-    -- This requires the full Wick rotation construction (very hard)
+    -- NOTE: This direction requires a connection between the given wightman
+    -- and os theories (e.g., that os is the Wick rotation of wightman).
+    -- The current statement takes them as unrelated parameters.
+    -- For the existential version, see `wick_rotation_wightman_to_schwinger` above.
     sorry
     -- SORRY STATUS: Forward direction of mass gap equivalence
-    -- DIFFICULTY: Very hard
-    -- STRATEGY: Use the spectral representation of the 2-point Wightman
-    --   function and Wick-rotate to get the Schwinger function with the
-    --   correct exponential decay. Requires analytic continuation and
-    --   spectral theory for unbounded operators.
+    -- DIFFICULTY: Very hard (also: statement needs WickRotation hypothesis)
+    -- STRATEGY: Requires `WickRotation wightman os` or similar hypothesis
+    --   linking the two theories. Without it, the statement is too strong:
+    --   knowing wightman has a mass gap tells you nothing about an arbitrary os.
+    --   With the link, use spectral representation + Wick rotation t → -iτ
+    --   to transfer the spectral gap to exponential decay.
     -- REFERENCE: Osterwalder & Schrader (1975), Thm 3.1
   · -- Reverse: OS mass gap → Wightman mass gap
-    -- This requires the OS reconstruction theorem (very hard)
+    -- NOTE: This direction similarly requires a connection between os and
+    -- wightman (e.g., that wightman is the OS reconstruction of os).
     sorry
     -- SORRY STATUS: Reverse direction of mass gap equivalence
-    -- DIFFICULTY: Very hard
-    -- STRATEGY: Use the OS reconstruction theorem to recover a Wightman
-    --   theory from the Schwinger functions. The exponential decay of S₂
-    --   implies the reconstructed Hamiltonian has a spectral gap.
-    --   Requires the full reconstruction theorem (Reconstruction.lean).
+    -- DIFFICULTY: Very hard (also: statement needs WickRotation hypothesis)
+    -- STRATEGY: Requires `WickRotation wightman os` or similar hypothesis.
+    --   Without it, knowing os has a mass gap tells you nothing about an
+    --   arbitrary wightman theory. With the link, use the OS reconstruction
+    --   theorem to transfer exponential decay to spectral gap.
+    --   See `OS_massGap_implies_Wightman_massGap` in Reconstruction.lean
+    --   for the existential version.
     -- REFERENCE: Osterwalder & Schrader (1975), Thm 3.2; Glimm & Jaffe Ch. 6
 
 end PhysProof
@@ -284,5 +287,8 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry schwinger_two_point_decay
+-- NOTE: wick_rotation_wightman_to_schwinger is proved but depends transitively on
+-- Wightman_massGap_implies_OS_massGap (sorry'd in Reconstruction.lean), so
+-- assert_no_sorry would fail. Guard can be added once Reconstruction is complete.
 end PhysProof
 -- ============================================================
