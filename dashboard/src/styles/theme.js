@@ -155,6 +155,14 @@ export const THEME_CSS = `
   --particle-color: light-dark(#177a5b, #1D9E75);
   --heat-glow: light-dark(#cc8800, #ffaa00);
 
+  /* Trust / confidence gradient (viridis-inspired) — per D-04 */
+  --trust-kernel:    light-dark(#30305a, #5c5cb8);   /* deep indigo -- L0 verified kernel */
+  --trust-mathlib:   light-dark(#1a6e6e, #2aa198);   /* teal -- L1 Mathlib-derived */
+  --trust-proved:    light-dark(#4a8c3f, #73c055);   /* yellow-green -- L2-L5 proved */
+  --trust-sorry:     light-dark(#b8860b, #daa520);   /* goldenrod/amber -- sorry with strategy */
+  --trust-unplanned: light-dark(#b33a3a, #e05252);   /* crimson -- sorry no strategy */
+  --trust-poisoned:  light-dark(#6b1a1a, #8b2252);   /* dark red/maroon -- contagion */
+
   /* Non-color theme-dependent values */
   --modal-shadow: 0 8px 32px rgba(0,0,0,0.6);
   --overlay-bg: rgba(0,0,0,0.6);
