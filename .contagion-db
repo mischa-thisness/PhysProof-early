@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-03T16:04:06.438465",
+  "generated": "2026-04-03T16:59:15.549773",
   "stats": {
-    "sorry_definitions": 34,
-    "total_downstream_poisoned": 61,
+    "sorry_definitions": 29,
+    "total_downstream_poisoned": 56,
     "critical": 1,
     "high": 3,
-    "medium": 21,
-    "low": 9
+    "medium": 18,
+    "low": 7
   },
   "chains": [
     {
@@ -52,7 +52,7 @@
     {
       "name": "smearedWightmanFunction",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 690,
+      "line": 709,
       "kind": "def",
       "direct_users": 6,
       "downstream_poisoned": 6,
@@ -84,7 +84,7 @@
     {
       "name": "WightmanTheory.applyFieldOps",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 672,
+      "line": 691,
       "kind": "def",
       "direct_users": 4,
       "downstream_poisoned": 4,
@@ -112,23 +112,9 @@
       ]
     },
     {
-      "name": "DynkinType.dim",
-      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 489,
-      "kind": "def",
-      "direct_users": 3,
-      "downstream_poisoned": 3,
-      "severity": "medium",
-      "direct_user_names": [
-        "DynkinType.dim_pos",
-        "lieDim_pos",
-        "gluonRep_dim"
-      ]
-    },
-    {
       "name": "instCompactSimpleLieGroupSU",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3391,
+      "line": 3413,
       "kind": "instance",
       "direct_users": 3,
       "downstream_poisoned": 3,
@@ -204,18 +190,6 @@
       "direct_user_names": [
         "transferMatrix_positive",
         "transferMatrix_eigenvalues"
-      ]
-    },
-    {
-      "name": "HasDynkinType",
-      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 521,
-      "kind": "def",
-      "direct_users": 1,
-      "downstream_poisoned": 1,
-      "severity": "medium",
-      "direct_user_names": [
-        "compact_simple_classification"
       ]
     },
     {
@@ -303,21 +277,9 @@
       ]
     },
     {
-      "name": "schwingerDysonCondition",
-      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 609,
-      "kind": "def",
-      "direct_users": 1,
-      "downstream_poisoned": 1,
-      "severity": "medium",
-      "direct_user_names": [
-        "WightmanTheory.hasClassicalLimit"
-      ]
-    },
-    {
       "name": "wightmanFunction",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 714,
+      "line": 733,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -351,19 +313,9 @@
       ]
     },
     {
-      "name": "DynkinType.rank",
-      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 471,
-      "kind": "def",
-      "direct_users": 0,
-      "downstream_poisoned": 0,
-      "severity": "low",
-      "direct_user_names": []
-    },
-    {
       "name": "SOSimple",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3461,
+      "line": 3483,
       "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -384,16 +336,6 @@
       "name": "OS_timeSemigroup",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
       "line": 1263,
-      "kind": "def",
-      "direct_users": 0,
-      "downstream_poisoned": 0,
-      "severity": "low",
-      "direct_user_names": []
-    },
-    {
-      "name": "WightmanTheory.isNontrivial",
-      "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 585,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,

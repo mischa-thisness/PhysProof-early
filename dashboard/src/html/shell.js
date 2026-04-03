@@ -1402,7 +1402,6 @@ function renderHeaderHtml(navHtml) {
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(\\u0027PhysProof.lean\\u0027);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <a href="#" onclick="loadFun100();openModal(\\u0027fun100-modal\\u0027,this);return false" title="First 100 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;margin-left:6px;align-self:center">Fun\u2011100\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCrazy200();openModal(\\u0027crazy200-modal\\u0027,this);return false" title="First 200 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Crazy\u2011200\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCurious300();openModal(\\u0027curious300-modal\\u0027,this);return false" title="First 300 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Curious\u2011300\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadDeep400();openModal(\\u0027deep400-modal\\u0027,this);return false" title="First 400 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Deep\u2011400\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadHonest500();openModal(\\u0027honest500-modal\\u0027,this);return false" title="First 500 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Honest\u2011500\u2011Done</a></h1>'
     + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(\\u0027wheeler-essay-modal\\u0027,this);return false" title="Wheeler\\u0027s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank">Christopher Strachey</a></div></div></span> toward a tractable, constructive \\u201cit from bit\\u201d</div>'
-    + '<div style="display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap"><a href="#" onclick="switchView(\\u0027live\\u0027);setTimeout(function(){var e=document.getElementById(\\u0027je-1001\\u0027);if(e){e.classList.add(\\u0027open\\u0027);e.scrollIntoView({behavior:\\u0027smooth\\u0027,block:\\u0027center\\u0027})}},300);return false" title="Statement Audit: 15 false/imprecise statements found across 125 open sorrys" style="font-size:9px;font-weight:600;text-decoration:none;padding:1px 7px;border-radius:3px;border:1px solid var(--coral);color:var(--coral);letter-spacing:0.3px">Statement\u2011Audit</a><a href="#" onclick="switchView(\\u0027live\\u0027);setTimeout(function(){var e=document.getElementById(\\u0027je-1002\\u0027);if(e){e.classList.add(\\u0027open\\u0027);e.scrollIntoView({behavior:\\u0027smooth\\u0027,block:\\u0027center\\u0027})}},300);return false" title="The Formalization Telescope: what 145 sessions of formal verification reveal about physics" style="font-size:9px;font-weight:600;text-decoration:none;padding:1px 7px;border-radius:3px;border:1px solid var(--cyan);color:var(--cyan);letter-spacing:0.3px">Formalization\u2011Telescope</a></div>'
     + '<div id="stats-inline"></div>'
     + '</div>'
     + '</div>'
@@ -3179,9 +3178,12 @@ function _renderGraphInner(graphEl) {
     }
 
     // Status indicator: skip for validation, diamond for audit, spinner for active, glyph for normal
+    // Tainted nodes show warning icon instead of status icon (to avoid overlap)
     var dotCx = px-nw/2+10, dotCy = py-nh/2+10;
     var dotSize = 10;
-    if (ns.isValidation) {
+    if (n.tainted) {
+      svg += '<text x="'+dotCx+'" y="'+(dotCy+4)+'" text-anchor="middle" font-size="'+(dotSize)+'" style="fill:var(--warning-text)">\u26A0</text>';
+    } else if (ns.isValidation) {
       // Flask/erlenmeyer glyph for validation nodes
       svg += '<text x="'+dotCx+'" y="'+(dotCy+4)+'" text-anchor="middle" font-size="'+(dotSize+1)+'" style="fill:var(--amber);opacity:0.8">\u2697</text>';
     } else if (isActive && !isAudit) {
@@ -3444,11 +3446,7 @@ function _renderGraphInner(graphEl) {
         + ' font-family="\\'JetBrains Mono\\', monospace">int ' + n.integrity + '%</text>';
     }
 
-    // Tainted badge — warning triangle on nodes with false-done or True placeholders
-    if (n.tainted) {
-      svg += '<text x="'+(px-nw/2+6)+'" y="'+(py-nh/2+10)+'" font-size="9" style="fill:var(--warning-text)" text-anchor="start"'
-        + ' font-family="\\'JetBrains Mono\\', monospace">\u26A0</text>';
-    }
+    // Tainted badge rendered above as status icon (replaces normal status dot)
 
     // Grounding mode: override node appearance when graphColorMode === 'grounding'
     if (graphColorMode === 'grounding') {

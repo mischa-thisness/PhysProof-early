@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-03T16:04:06.261733",
+  "generated": "2026-04-03T16:59:15.484430",
   "stats": {
-    "total": 124,
-    "total_sorry_tokens": 166,
-    "done": 513,
+    "total": 123,
+    "total_sorry_tokens": 164,
+    "done": 515,
     "vacuous": 0,
-    "ready": 123,
+    "ready": 122,
     "blocked": 0,
     "stuck": 1,
     "in_progress": 0,
@@ -17,22 +17,22 @@
         "done_tokens": 24
       },
       "1": {
-        "open": 30,
+        "open": 31,
         "done": 114,
         "open_tokens": 38,
         "done_tokens": 114
       },
       "2": {
-        "open": 16,
-        "done": 124,
-        "open_tokens": 16,
-        "done_tokens": 124
+        "open": 15,
+        "done": 125,
+        "open_tokens": 15,
+        "done_tokens": 125
       },
       "3": {
-        "open": 30,
-        "done": 78,
-        "open_tokens": 58,
-        "done_tokens": 78
+        "open": 29,
+        "done": 79,
+        "open_tokens": 57,
+        "done_tokens": 79
       },
       "4": {
         "open": 15,
@@ -275,13 +275,13 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 521,
+      "line": 535,
       "name": "def HasDynkinType",
       "kind": "def",
       "decl_name": "HasDynkinType",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "A compact simple Lie group has Dynkin type \u03c4 if its root system is isomorphic to the root system of \u03c4. This is a sorry'd Prop -- the classification itself is the content, not its definition.",
       "strategy": "Build root system of G from maximal torus, classify",
       "reference": "Knapp, Lie Groups Beyond an Introduction, Ch. VI",
@@ -295,8 +295,8 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "last_attempt": "2026-04-03T16:57:11.590812",
+      "last_attempt_notes": "encoding fix: replaced sorry Prop with root system count match (session 148)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -310,7 +310,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 538,
+      "line": 560,
       "name": "theorem compact_simple_classification",
       "kind": "theorem",
       "decl_name": "compact_simple_classification",
@@ -345,7 +345,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 579,
+      "line": 601,
       "name": "theorem lieDim_pos",
       "kind": "theorem",
       "decl_name": "lieDim_pos",
@@ -380,7 +380,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 869,
+      "line": 891,
       "name": "theorem givensRotation_orthogonal",
       "kind": "theorem",
       "decl_name": "givensRotation_orthogonal",
@@ -425,7 +425,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 912,
+      "line": 934,
       "name": "theorem givensRotation_det",
       "kind": "theorem",
       "decl_name": "givensRotation_det",
@@ -470,7 +470,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1370,
+      "line": 1392,
       "name": "lemma so_joined_all",
       "kind": "lemma",
       "decl_name": "so_joined_all",
@@ -505,7 +505,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1672,
+      "line": 1694,
       "name": "lemma so3_trace_givens12",
       "kind": "lemma",
       "decl_name": "so3_trace_givens12",
@@ -544,7 +544,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 1841,
+      "line": 1863,
       "name": "lemma so3_pi_rotations_conjugate",
       "kind": "lemma",
       "decl_name": "so3_pi_rotations_conjugate",
@@ -583,7 +583,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2587,
+      "line": 2609,
       "name": "lemma so3_pi_rotations_cover_all_traces",
       "kind": "lemma",
       "decl_name": "so3_pi_rotations_cover_all_traces",
@@ -661,7 +661,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 2858,
+      "line": 2880,
       "name": "lemma so3_conjugate_to_givens12",
       "kind": "lemma",
       "decl_name": "so3_conjugate_to_givens12",
@@ -700,7 +700,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3029,
+      "line": 3051,
       "name": "lemma so3_iterate_to_pi_rotation",
       "kind": "lemma",
       "decl_name": "so3_iterate_to_pi_rotation",
@@ -739,7 +739,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3227,
+      "line": 3249,
       "name": "lemma so3_no_proper_normal_subgroup",
       "kind": "lemma",
       "decl_name": "so3_no_proper_normal_subgroup",
@@ -774,7 +774,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3352,
+      "line": 3374,
       "name": "lemma sun_simple",
       "kind": "lemma",
       "decl_name": "sun_simple",
@@ -813,7 +813,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3391,
+      "line": 3413,
       "name": "instance instCompactSimpleLieGroupSU",
       "kind": "instance",
       "decl_name": "instCompactSimpleLieGroupSU",
@@ -848,7 +848,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3437,
+      "line": 3459,
       "name": "lemma son_simple",
       "kind": "lemma",
       "decl_name": "son_simple",
@@ -887,7 +887,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3461,
+      "line": 3483,
       "name": "instance SOSimple",
       "kind": "instance",
       "decl_name": "SOSimple",
@@ -922,7 +922,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3564,
+      "line": 3586,
       "name": "theorem SU2_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU2_is_compact_simple",
@@ -957,7 +957,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3567,
+      "line": 3589,
       "name": "theorem SU3_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU3_is_compact_simple",
@@ -4537,7 +4537,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 156,
+      "line": 158,
       "name": "theorem ico_dyadic_disjoint",
       "kind": "theorem",
       "decl_name": "ico_dyadic_disjoint",
@@ -4575,7 +4575,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 181,
+      "line": 183,
       "name": "theorem sum_norm_sq_proj_le",
       "kind": "theorem",
       "decl_name": "sum_norm_sq_proj_le",
@@ -4613,7 +4613,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 255,
+      "line": 257,
       "name": "theorem norm_stepApprox_le",
       "kind": "theorem",
       "decl_name": "norm_stepApprox_le",
@@ -4651,7 +4651,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 564,
+      "line": 710,
       "name": "theorem sum_norm_sq_proj_mono",
       "kind": "theorem",
       "decl_name": "sum_norm_sq_proj_mono",
@@ -4689,7 +4689,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 640,
+      "line": 786,
       "name": "theorem norm_sq_stepApprox_diff_le",
       "kind": "theorem",
       "decl_name": "norm_sq_stepApprox_diff_le",
@@ -4727,7 +4727,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 668,
+      "line": 814,
       "name": "def pvmIntegralMap",
       "kind": "def",
       "decl_name": "pvmIntegralMap",
@@ -4765,7 +4765,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 705,
+      "line": 851,
       "name": "theorem norm_pvmIntegralMap_le",
       "kind": "theorem",
       "decl_name": "norm_pvmIntegralMap_le",
@@ -4803,7 +4803,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 728,
+      "line": 874,
       "name": "def pvmIntegralOp",
       "kind": "def",
       "decl_name": "pvmIntegralOp",
@@ -4841,7 +4841,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 739,
+      "line": 885,
       "name": "def sesquilinearFormOfBounded",
       "kind": "def",
       "decl_name": "sesquilinearFormOfBounded",
@@ -4889,7 +4889,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 752,
+      "line": 898,
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
@@ -4927,7 +4927,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 767,
+      "line": 913,
       "name": "def integralBounded",
       "kind": "def",
       "decl_name": "integralBounded",
@@ -4965,7 +4965,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 884,
+      "line": 1030,
       "name": "theorem coveringFamily_disjoint",
       "kind": "theorem",
       "decl_name": "coveringFamily_disjoint",
@@ -5004,7 +5004,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 925,
+      "line": 1071,
       "name": "theorem coveringFamily_iUnion_eq",
       "kind": "theorem",
       "decl_name": "coveringFamily_iUnion_eq",
@@ -5043,7 +5043,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1049,
+      "line": 1195,
       "name": "theorem coveringFamily_partial_sum",
       "kind": "theorem",
       "decl_name": "coveringFamily_partial_sum",
@@ -5082,7 +5082,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1252,
+      "line": 1398,
       "name": "theorem stepApprox_stepFun_same_level",
       "kind": "theorem",
       "decl_name": "stepApprox_stepFun_same_level",
@@ -5120,7 +5120,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1294,
+      "line": 1440,
       "name": "theorem stepApprox_refine_one_step",
       "kind": "theorem",
       "decl_name": "stepApprox_refine_one_step",
@@ -5158,7 +5158,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1606,
+      "line": 1752,
       "name": "theorem stepApprox_stepFun_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_stepFun_eq",
@@ -5197,7 +5197,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1766,
+      "line": 1912,
       "name": "theorem cauchySeq_stepApprox_fixed",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox_fixed",
@@ -5236,7 +5236,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2213,
+      "line": 2359,
       "name": "theorem cauchySeq_stepApprox",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox",
@@ -5306,7 +5306,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2328,
+      "line": 2474,
       "name": "theorem integralBounded_one",
       "kind": "theorem",
       "decl_name": "integralBounded_one",
@@ -5344,7 +5344,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2473,
+      "line": 2619,
       "name": "theorem integralBounded_comp",
       "kind": "theorem",
       "decl_name": "integralBounded_comp",
@@ -5382,7 +5382,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2692,
+      "line": 2838,
       "name": "theorem integralBounded_adjoint",
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
@@ -5420,7 +5420,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2827,
+      "line": 2973,
       "name": "def integralDomain",
       "kind": "def",
       "decl_name": "integralDomain",
@@ -5458,7 +5458,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2862,
+      "line": 3008,
       "name": "theorem integralDomain_dense",
       "kind": "theorem",
       "decl_name": "integralDomain_dense",
@@ -5496,7 +5496,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2876,
+      "line": 3022,
       "name": "theorem cauchySeq_truncIntegrals",
       "kind": "theorem",
       "decl_name": "cauchySeq_truncIntegrals",
@@ -5534,7 +5534,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2890,
+      "line": 3036,
       "name": "def integralLinearMap",
       "kind": "def",
       "decl_name": "integralLinearMap",
@@ -5572,7 +5572,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2943,
+      "line": 3089,
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
@@ -5610,7 +5610,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 550,
+      "line": 555,
       "name": "theorem pushforward_stepApprox_unfold",
       "kind": "theorem",
       "decl_name": "pushforward_stepApprox_unfold",
@@ -5646,7 +5646,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 569,
+      "line": 574,
       "name": "theorem pushforward_integralBounded_eq",
       "kind": "theorem",
       "decl_name": "pushforward_integralBounded_eq",
@@ -5682,13 +5682,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 611,
+      "line": 648,
       "name": "theorem constructSpectralPVM_domain_eq",
       "kind": "theorem",
       "decl_name": "constructSpectralPVM_domain_eq",
       "status": "open",
       "difficulty": "very-hard",
-      "sorry_count": 2,
+      "sorry_count": 1,
       "description": "",
       "strategy": "Show both domains are characterized by finiteness of",
       "reference": "Reed & Simon Vol I, proof of Thm VIII.4",
@@ -5718,7 +5718,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 678,
+      "line": 695,
       "name": "theorem constructSpectralPVM_inner_eq",
       "kind": "theorem",
       "decl_name": "constructSpectralPVM_inner_eq",
@@ -5754,7 +5754,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 720,
+      "line": 738,
       "name": "theorem constructSpectralPVM_represents",
       "kind": "theorem",
       "decl_name": "constructSpectralPVM_represents",
@@ -5789,7 +5789,43 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 774,
+      "line": 801,
+      "name": "theorem constructSpectralPVM_domain_scalarMeasure",
+      "kind": "theorem",
+      "decl_name": "constructSpectralPVM_domain_scalarMeasure",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "Forward: x \u2208 D(T) \u27f9 \u2016Tx\u2016\u00b2 = \u222b \u03bb\u00b2 d\u03bc_x via bounded",
+      "reference": "Reed & Simon Vol I, Thm VIII.4; Schm\u00fcdgen, Thm 5.8",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "digital_physics",
+        "hilbert_schmidt",
+        "mass_gap_def",
+        "stones_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 871,
       "name": "theorem stepApprox_eq_of_proj_Ico_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_eq_of_proj_Ico_eq",
@@ -5825,7 +5861,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 965,
+      "line": 1062,
       "name": "theorem ib_indep",
       "kind": "theorem",
       "decl_name": "ib_indep",
@@ -5861,7 +5897,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1170,
+      "line": 1267,
       "name": "theorem stepApprox_product_eq_h",
       "kind": "theorem",
       "decl_name": "stepApprox_product_eq_h",
@@ -5897,7 +5933,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1225,
+      "line": 1322,
       "name": "theorem stepApprox_succ",
       "kind": "theorem",
       "decl_name": "stepApprox_succ",
@@ -5933,7 +5969,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1270,
+      "line": 1367,
       "name": "theorem ib_resolvent_left_inverse",
       "kind": "theorem",
       "decl_name": "ib_resolvent_left_inverse",
@@ -5969,7 +6005,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1666,
+      "line": 1763,
       "name": "theorem resolvent_integralBounded_agree",
       "kind": "theorem",
       "decl_name": "resolvent_integralBounded_agree",
@@ -6005,7 +6041,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1740,
+      "line": 1837,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -6041,7 +6077,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1944,
+      "line": 2041,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -6077,7 +6113,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2026,
+      "line": 2123,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
@@ -6112,7 +6148,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2150,
+      "line": 2247,
       "name": "theorem norm_integralBounded_le",
       "kind": "theorem",
       "decl_name": "norm_integralBounded_le",
@@ -6148,7 +6184,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2173,
+      "line": 2270,
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_prodInd_eventually_eq",
@@ -6184,7 +6220,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2218,
+      "line": 2315,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -6219,7 +6255,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2423,
+      "line": 2520,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -6254,7 +6290,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2452,
+      "line": 2549,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -14342,7 +14378,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 326,
+      "line": 343,
       "name": "theorem yangMillsAction_gauge_invariant",
       "kind": "theorem",
       "decl_name": "yangMillsAction_gauge_invariant",
@@ -14391,7 +14427,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 472,
+      "line": 494,
       "name": "theorem bianchi_identity",
       "kind": "theorem",
       "decl_name": "bianchi_identity",
@@ -17609,13 +17645,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 609,
+      "line": 608,
       "name": "def schwingerDysonCondition",
       "kind": "def",
       "decl_name": "schwingerDysonCondition",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "The full statement is: for all f, g in S(R^4),",
       "reference": "",
@@ -17636,8 +17672,8 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "last_attempt": "2026-04-03T16:57:11.532902",
+      "last_attempt_notes": "encoding fix: replaced sorry Prop with structured SD condition (session 148)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -17651,7 +17687,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 647,
+      "line": 666,
       "name": "def WightmanTheory.hasClassicalLimit",
       "kind": "def",
       "decl_name": "WightmanTheory.hasClassicalLimit",
@@ -17703,7 +17739,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 714,
+      "line": 733,
       "name": "def wightmanFunction",
       "kind": "def",
       "decl_name": "wightmanFunction",
@@ -17745,7 +17781,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 829,
+      "line": 848,
       "name": "theorem WightmanTheory.isNonGaussian_implies_isNontrivial",
       "kind": "theorem",
       "decl_name": "WightmanTheory.isNonGaussian_implies_isNontrivial",
@@ -22295,7 +22331,7 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 133,
+      "line": 144,
       "name": "theorem spectrum_avoids_gap",
       "kind": "theorem",
       "decl_name": "spectrum_avoids_gap",
@@ -22341,7 +22377,7 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 187,
+      "line": 198,
       "name": "theorem it_from_bit_bridge",
       "kind": "theorem",
       "decl_name": "it_from_bit_bridge",
@@ -22387,7 +22423,7 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 251,
+      "line": 303,
       "name": "theorem bit_implies_it",
       "kind": "theorem",
       "decl_name": "bit_implies_it",
@@ -24584,7 +24620,7 @@
       ],
       "axiom_count": 10,
       "status": "blocked",
-      "sorry_count": 6
+      "sorry_count": 5
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
@@ -29864,7 +29900,7 @@
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
       "axiom_count": 0,
       "status": "stuck",
-      "sorry_count": 1
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
@@ -31772,7 +31808,7 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "body": "# It from Bit Bridge: Discrete <-> Continuous Mass Gap\n\nThis file bridges the discrete `FiniteSpectrumHasGap` predicate from the\n\"[It from Bit](https://en.wikipedia.org/wiki/It_from_bit)\" module to the\ncontinuous `HasMassGap` definition from the\n[spectral measure](https://en.wikipedia.org/wiki/Projection-valued_measure)\nmodule.\n\nThe key insight: a finite integer spectrum can be embedded into the\n[spectrum](https://en.wikipedia.org/wiki/Spectrum_(functional_analysis))\nsigma(T) of a self-adjoint operator T (viewed as a subset of C via the\ninclusion N -> Z -> C). When such an embedding exists, a continuous\n[mass gap](https://en.wikipedia.org/wiki/Mass_gap) implies a discrete\ngap, and conversely, uniform discrete gaps imply a continuous gap.\n\n## Main definitions\n\n* `PhysProof.FiniteSpectrumEmbedsInSpectrum` -- a finite spectrum embeds in sigma(T)\n\n## Main results\n\n* `PhysProof.it_from_bit_bridge` -- continuous gap implies discrete gap (forward)\n* `PhysProof.bit_implies_it` -- uniform discrete gaps imply continuous gap (reverse)\n\n## Connection to Yang-Mills\n\nThis is the critical link between the computational \"It from Bit\" module\nand the analytical [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\nproblem. If the Yang-Mills Hamiltonian has `HasMassGap`, then any finite\ninteger approximation of its spectrum satisfies `FiniteSpectrumHasGap`,\nwhich (by `it_from_bit`) means the BF gap detector outputs 1.\n\nThe reverse direction is equally powerful: if a BF program finds a gap in\n*every* finite approximation, the continuous operator must have a mass gap.\nThis is Wheeler's thesis made rigorous at the level of\n[spectral theory](https://en.wikipedia.org/wiki/Spectral_theorem).",
+      "body": "# It from Bit Bridge: Discrete <-> Continuous Mass Gap\n\nThis file bridges the discrete `FiniteSpectrumHasGap` predicate from the\n\"[It from Bit](https://en.wikipedia.org/wiki/It_from_bit)\" module to the\ncontinuous `HasMassGap` definition from the\n[spectral measure](https://en.wikipedia.org/wiki/Projection-valued_measure)\nmodule.\n\nThe key insight: a finite integer spectrum can be embedded into the\n[spectrum](https://en.wikipedia.org/wiki/Spectrum_(functional_analysis))\nsigma(T) of a self-adjoint operator T (viewed as a subset of C via the\ninclusion N -> Z -> C). When such an embedding exists, a continuous\n[mass gap](https://en.wikipedia.org/wiki/Mass_gap) implies a discrete\ngap, and conversely, uniform discrete gaps imply a continuous gap.\n\n## Main definitions\n\n* `PhysProof.FiniteSpectrumEmbedsInSpectrum` -- a finite \u2115-spectrum embeds in sigma(T)\n* `PhysProof.RationalSpectrum` -- a finite list of rational energy levels\n* `PhysProof.RationalSpectrumEmbedsInSpectrum` -- a finite \u211a-spectrum embeds in sigma(T)\n* `PhysProof.RationalSpectrumHasGap` -- a \u211a-spectrum has a gap of width \u0394\n\n## Main results\n\n* `PhysProof.it_from_bit_bridge` -- continuous gap implies discrete \u2115 gap (forward)\n* `PhysProof.bit_implies_it` -- uniform discrete \u211a gaps imply continuous gap (reverse)\n\n## Why \u2115 forward, \u211a reverse?\n\nThe forward direction only needs \u2115 \u2282 \u211d: if the continuous gap is \u0394 > 1,\nthen integers in \u03c3(T) must be 0 or \u2265 \u2308\u0394\u2309 (embedding preserves the gap).\nThe reverse direction needs to approximate *arbitrary* real spectral values,\nwhich requires density \u2014 \u211a is dense in \u211d, \u2115 is not. This asymmetry is\nfundamental: embedding is easier than approximation.\n\n## Connection to Yang-Mills\n\nThis is the critical link between the computational \"It from Bit\" module\nand the analytical [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\nproblem. If the Yang-Mills Hamiltonian has `HasMassGap`, then any finite\ninteger approximation of its spectrum satisfies `FiniteSpectrumHasGap`,\nwhich (by `it_from_bit`) means the BF gap detector outputs 1.\n\nThe reverse direction is equally powerful: if a BF program finds a gap in\n*every* finite approximation, the continuous operator must have a mass gap.\nThis is Wheeler's thesis made rigorous at the level of\n[spectral theory](https://en.wikipedia.org/wiki/Spectral_theorem).",
       "id": "bf_bridge",
       "label": "It<->Bit Bridge",
       "phase": 0,
@@ -31787,7 +31823,7 @@
       "milestone": true,
       "desc": "Bridge connecting discrete FiniteSpectrumHasGap (from BF computation) to continuous HasMassGap (from spectral theory)",
       "relevance": "The forward direction: a continuous mass gap implies the BF detector finds a gap. The reverse: if BF finds gaps in all finite approximations, the continuous spectrum has a gap. This is the formal \"It <-> Bit\" at the level of spectral theory.",
-      "diffRationale": "Hard. 2 open sorrys (spectrum_avoids_gap, bit_implies_it). it_from_bit_bridge proved modulo spectrum_avoids_gap. The reverse direction (bit_implies_it) has a statement issue \u2014 nat embeddings insufficient for continuous gap detection.",
+      "diffRationale": "Hard. 1 open sorry (bit_implies_it). Forward direction proved. Reverse direction FIXED in session 148 \u2014 uses RationalSpectrum (List \u211a) instead of FiniteSpectrum (List \u2115), enabling \u211a-density contrapositive argument.",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",

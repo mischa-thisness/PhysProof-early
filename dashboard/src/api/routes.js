@@ -277,19 +277,27 @@ export async function handleApiRequest(request, env, path, url) {
           };
           if (idx >= 0) { sessions[idx] = entry; } else { sessions.push(entry); }
         }
-        // Deduplicate: if both padded and unpadded IDs exist (e.g. "079" and "79"), keep only the padded one
+        // Deduplicate: only collapse purely numeric IDs (e.g. "079" and "79").
+        // IDs with non-numeric suffixes (e.g. "147a", "147b") are kept as distinct entries.
         const seen = new Map();
         for (const s of sessions) {
-          const numKey = String(parseInt(s.id, 10));
-          const existing = seen.get(numKey);
-          if (!existing || String(s.id).length >= String(existing.id).length) {
-            seen.set(numKey, s);
+          const sid = String(s.id);
+          const isPureNum = /^\d+$/.test(sid);
+          const dedupKey = isPureNum ? String(parseInt(sid, 10)) : sid;
+          const existing = seen.get(dedupKey);
+          if (!existing || (isPureNum && sid.length >= String(existing.id).length)) {
+            seen.set(dedupKey, s);
           }
         }
         const deduped = Array.from(seen.values());
         sessions.length = 0;
         sessions.push(...deduped);
-        sessions.sort(function(a, b) { return parseInt(a.id, 10) - parseInt(b.id, 10); });
+        sessions.sort(function(a, b) {
+          var na = parseFloat(a.id) || parseInt(a.id, 10) || 0;
+          var nb = parseFloat(b.id) || parseInt(b.id, 10) || 0;
+          if (na !== nb) return na - nb;
+          return String(a.id).localeCompare(String(b.id));
+        });
         await env.PHYSPROOF.put("sessions", JSON.stringify(sessions.slice(-100)));
         return Response.json({ ok: true, count: entries.length }, { headers: apiHeaders });
       }

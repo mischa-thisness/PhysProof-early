@@ -1340,7 +1340,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: How this connects to the mass gap, Predictions (tracked for calibration), Open questions, Cross-session threads, Decisions not taken. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-03T16:04:06-06:00 -->
+<!-- Last updated: 2026-04-03T16:59:15-06:00 -->
 
 ## Current Project State
 
@@ -1348,14 +1348,16 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 124
-- Done: 513 (genuine proofs)
+- Open: 123
+- Done: 515 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 123
+- Ready: 122
 - Blocked: 0
 - Stuck: 1
 
 ### Recently Proven
+- `schwingerDysonCondition` — session 148
+- `HasDynkinType` — session 148
 - `scan_loop_step_invariant` — session 147
 - `partitionFunction_SU2_summable` — session 145
 - `schwinger_cauchy` — session 145
@@ -1366,14 +1368,11 @@ Build completed successfully.
 - `instCompactSimpleSU3` — session 142
 - `instCompactSimpleSU5` — session 142
 - `CPTOperator.preserves_norm` — session 141
-- `wick_rotation_wightman_to_schwinger` — session 141
-- `geometric_cauchy_bound` — session 141
 
 ### Sessions Completed
-       147 sessions
+       148 sessions
 
 ### Next Priority
-1. **Scalar PVM measure infrastructure** — the #1 blocker identified by the statement audit. Unblocks 6+ spectral theorems.
-2. **Fix `constructSpectralPVM_domain_eq`** — confirmed FALSE in statement audit. The bounded transform approach needs restructured integralBounded/integralUnbounded.
-3. **Fix `bit_implies_it`** — ℕ embedding insufficient for continuous mass gap. Change to ℚ or add spectrum-PVM hypothesis.
-4. **Prove nonzero-tail case** of `scan_loop_full_invariance` — makes entire GapCorre
+1. **Use `scalarPVMMeasure` to prove `integralDomain_dense`** (SpectralMeasure.lean:2862) — now that μ_x exists as a Measure, the truncation argument E({|f|≤N})x → x becomes standard measure theory. Medium difficulty, ~50 lines.
+2. **Prove `cauchySeq_truncIntegrals`** (SpectralMeasure.lean:2876) — similarly unblocked by scalar measure. The Cauchy sequence argument becomes ‖T_m x - T_n x‖² = ∫_{n<|f|≤m} |f|² dμ_x → 0 by monotone convergence.
+3. **Prove `bit_implies_it`** (ItFromBitBridge.lean:295
