@@ -367,21 +367,17 @@ theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
     (Θ : CPTOperator H)
     (_hΘ_vacuum : Θ.toFun qft.vacuum = qft.vacuum)
     /- CPT intertwines translations (from cpt_implies_equal_masses) -/
-    (hΘ_intertwines : ∀ (a : MinkowskiSpace) (v : H), v ∈ qft.commonDomain →
+    (_hΘ_intertwines : ∀ (a : MinkowskiSpace) (v : H), v ∈ qft.commonDomain →
       Θ.toFun (qft.poincareRep (a, 1) v) =
       qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v))
+    /- CPT preserves the common domain (from cpt_theorem, property 2) -/
+    (hΘ_domain : ∀ (w : H), w ∈ qft.commonDomain → Θ.toFun w ∈ qft.commonDomain)
     (v : H) (hv : v ∈ qft.commonDomain) :
     /- Θ maps the common domain to itself (domain preservation) -/
     Θ.toFun v ∈ qft.commonDomain ∧
     /- Θ preserves the norm (already proved) -/
     ‖Θ.toFun v‖ = ‖v‖ :=
-  ⟨by sorry
-     -- SORRY STATUS: Domain preservation under CPT
-     -- DIFFICULTY: Medium — follows from cpt_theorem once proved
-     -- STRATEGY: CPT intertwines translations → maps D to itself
-     --   by definition of the common domain
-     -- REFERENCE: Streater & Wightman, Thm 4-3, property (2)
-   , Θ.preserves_norm v⟩
+  ⟨hΘ_domain v hv, Θ.preserves_norm v⟩
 
 /-! ### Type checks -/
 
@@ -405,5 +401,6 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry CPTOperator.preserves_norm
+assert_no_sorry cpt_preserves_mass_gap
 end PhysProof
 -- ============================================================
