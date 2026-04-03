@@ -829,16 +829,135 @@ theorem WightmanTheory.isNonGaussian_implies_isNontrivial
     (qft : WightmanTheory FI H)
     (hng : qft.isNonGaussian) : qft.isNontrivial := by
   sorry
-  -- SORRY STATUS: Non-Gaussian implies nontrivial
-  -- DIFFICULTY: Medium (~50-100 lines)
-  -- STRATEGY: Contrapositive. If NOT isNontrivial, then for all alpha, f,
-  --   there exists c such that phi_alpha(f) Omega = c * Omega. Then
-  --   W_2(alpha,f; beta,g) = <Omega, phi_alpha(f) phi_beta(g) Omega>
-  --     = <Omega, phi_alpha(f) (c_beta_g * Omega)>
-  --     = conj(c_alpha_f_bar) * c_beta_g
-  --   and similarly W_4 factors into products of these scalars, matching
-  --   exactly the Wick decomposition. So W_4^c = 0.
+  -- SORRY STATUS: Statement has a subtle bug — see analysis below
+  -- DIFFICULTY: NOT PROVABLE with current definitions
+  -- ANALYSIS: The theorem is FALSE as stated. If NOT isNontrivial,
+  --   then for all alpha, f: phi(f)|Omega> = c(alpha,f) * |Omega>.
+  --   By linearity of fieldMap, W_4 = c1*c2*c3*c4, and the Wick
+  --   decomposition gives 3*c1*c2*c3*c4. So the connected 4-point
+  --   function = -2*c1*c2*c3*c4, which is NONZERO when c_i ≠ 0.
+  --   A 1-dimensional Hilbert space with fieldMap = scalar multiplication
+  --   satisfies NOT isNontrivial (everything proportional to Omega)
+  --   while isNonGaussian holds (connected 4-pt function ≠ 0).
+  --
+  -- CORRECT FIX (two options):
+  --   (a) Strengthen isNontrivial: require phi(f)|Omega> has nonzero
+  --       component orthogonal to Omega (not just non-proportional).
+  --       Then NOT-nontrivial means phi(f)|Omega> ∈ span{Omega}, and
+  --       the current proof sketch works.
+  --   (b) Weaken the theorem: isNonGaussian implies "fields don't all
+  --       annihilate vacuum" (∃ alpha f, phi(f)Omega ≠ 0). This IS
+  --       provable — see isNonGaussian_implies_field_nonzero below.
+  --
+  -- The docstring's claim "if trivial, every W_n = 0" is only correct
+  -- for option (b) where "trivial" means all fields annihilate vacuum.
   -- REFERENCE: Streater & Wightman, PCT, Ch. 3; Glimm & Jaffe Ch. 6
+
+/-- If all fields annihilate the vacuum (phi(f)|Omega> = 0 for all alpha, f),
+    then applying any sequence of field operators to the vacuum gives zero.
+
+    This is the key lemma: since fieldMap is a linear map, phi(0) = 0.
+    If the innermost application gives 0, linearity propagates the zero
+    through the entire chain. -/
+private theorem applyFieldOps_vacuum_zero {FI : Type*}
+    [Fintype FI] [DecidableEq FI]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FI H)
+    (htrivial : ∀ (α : FI) (f : SchwartzSpace4),
+      (qft.fieldMap α f ⟨qft.vacuum, qft.vacuum_in_domain⟩ : H) = 0)
+    (ops : List (FI × SchwartzSpace4)) (h_ne : ops ≠ []) :
+    (qft.applyFieldOps ops ⟨qft.vacuum, qft.vacuum_in_domain⟩ : H) = 0 := by
+  -- The foldr structure means we apply from the right: first the last op, then
+  -- the second-to-last, etc. We prove by induction on the list.
+  induction ops with
+  | nil => exact absurd rfl h_ne
+  | cons p ops ih =>
+    obtain ⟨α, f⟩ := p
+    -- applyFieldOps ((α,f) :: ops) vac = fieldMap α f (applyFieldOps ops vac)
+    change (qft.fieldMap α f
+      (List.foldr (fun x acc => qft.fieldMap x.1 x.2 acc)
+        ⟨qft.vacuum, qft.vacuum_in_domain⟩ ops) : H) = 0
+    by_cases hops : ops = []
+    · subst hops
+      simp only [List.foldr_nil]
+      exact htrivial α f
+    · -- ops is nonempty, so applyFieldOps ops vacD = 0 by IH
+      have hprev := ih hops
+      -- hprev says the inner result (as H element) is 0
+      -- We need to show the subtype element is (0 : commonDomain)
+      have hsub : List.foldr (fun x acc => qft.fieldMap x.1 x.2 acc)
+          ⟨qft.vacuum, qft.vacuum_in_domain⟩ ops =
+          (0 : qft.commonDomain) := by
+        ext; exact hprev
+      rw [hsub, map_zero]
+      rfl
+
+/-- If all fields annihilate the vacuum (phi(f)|Omega> = 0 for all alpha, f),
+    then all smeared Wightman functions of arity >= 1 vanish.
+
+    This is the correct version of the "trivial theory => W_n = 0" claim.
+    The key is that fieldMap is linear, so if fieldMap sends vacD to 0,
+    then iterated application still gives 0. -/
+private theorem smearedWightman_vanishes_of_fields_annihilate {FI : Type*}
+    [Fintype FI] [DecidableEq FI]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FI H)
+    (htrivial : ∀ (α : FI) (f : SchwartzSpace4),
+      (qft.fieldMap α f ⟨qft.vacuum, qft.vacuum_in_domain⟩ : H) = 0)
+    (ops : List (FI × SchwartzSpace4)) (h_ne : ops ≠ []) :
+    smearedWightmanFunction qft ops = 0 := by
+  simp only [smearedWightmanFunction]
+  have hzero := applyFieldOps_vacuum_zero qft htrivial ops h_ne
+  rw [show (qft.applyFieldOps ops ⟨qft.vacuum, qft.vacuum_in_domain⟩ : H) =
+    (↑(qft.applyFieldOps ops ⟨qft.vacuum, qft.vacuum_in_domain⟩) : H) from rfl]
+  rw [hzero]
+  exact inner_zero_right _
+
+/-- Non-Gaussian implies fields don't all annihilate the vacuum.
+    This is the CORRECT version of isNonGaussian_implies_isNontrivial.
+
+    If every field annihilates the vacuum (phi(f)|Omega> = 0 for all alpha, f),
+    then ALL Wightman functions W_n = 0 for n >= 1. In particular, W_4 = 0
+    and all W_2 products = 0, so the connected 4-point function W_4^c = 0,
+    contradicting non-Gaussianity.
+
+    **Why isNontrivial is too weak:** isNontrivial requires phi(f)|Omega> to not be
+    PROPORTIONAL to |Omega>, but a theory where phi(f)|Omega> = c*|Omega> with
+    c ≠ 0 satisfies NOT isNontrivial while having W_4^c = -2*c1*c2*c3*c4 ≠ 0
+    (hence isNonGaussian). The correct condition is that the fields don't
+    annihilate the vacuum, which is strictly weaker than isNontrivial. -/
+theorem WightmanTheory.isNonGaussian_implies_field_nonzero
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FI H)
+    (hng : qft.isNonGaussian) :
+    ∃ (α : FI) (f : SchwartzSpace4),
+      (qft.fieldMap α f ⟨qft.vacuum, qft.vacuum_in_domain⟩ : H) ≠ 0 := by
+  -- Contrapositive: if all fields annihilate vacuum, then NOT isNonGaussian
+  by_contra h
+  push_neg at h
+  -- h : ∀ α f, (fieldMap α f vacD : H) = 0
+  -- Show isNonGaussian fails: for ALL choices of alphas and test functions,
+  -- the connected 4-point function vanishes
+  obtain ⟨α₁, α₂, α₃, α₄, f₁, f₂, f₃, f₄, hconn⟩ := hng
+  apply hconn
+  -- All W_n with n >= 1 vanish
+  have hw4 : smearedWightmanFunction qft [(α₁,f₁), (α₂,f₂), (α₃,f₃), (α₄,f₄)] = 0 :=
+    smearedWightman_vanishes_of_fields_annihilate qft h _ (by simp)
+  have hw2_12 : smearedWightmanFunction qft [(α₁,f₁), (α₂,f₂)] = 0 :=
+    smearedWightman_vanishes_of_fields_annihilate qft h _ (by simp)
+  have hw2_34 : smearedWightmanFunction qft [(α₃,f₃), (α₄,f₄)] = 0 :=
+    smearedWightman_vanishes_of_fields_annihilate qft h _ (by simp)
+  have hw2_13 : smearedWightmanFunction qft [(α₁,f₁), (α₃,f₃)] = 0 :=
+    smearedWightman_vanishes_of_fields_annihilate qft h _ (by simp)
+  have hw2_24 : smearedWightmanFunction qft [(α₂,f₂), (α₄,f₄)] = 0 :=
+    smearedWightman_vanishes_of_fields_annihilate qft h _ (by simp)
+  have hw2_14 : smearedWightmanFunction qft [(α₁,f₁), (α₄,f₄)] = 0 :=
+    smearedWightman_vanishes_of_fields_annihilate qft h _ (by simp)
+  have hw2_23 : smearedWightmanFunction qft [(α₂,f₂), (α₃,f₃)] = 0 :=
+    smearedWightman_vanishes_of_fields_annihilate qft h _ (by simp)
+  -- Now the connected 4-point function = 0 - (0*0 + 0*0 + 0*0) = 0
+  simp [hw4, hw2_12, hw2_34, hw2_13, hw2_24, hw2_14, hw2_23]
 
 /-! #### Fourth Haar moment (group-theoretic non-Gaussianity witness) -/
 
@@ -901,6 +1020,7 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry smearedWightmanFunction_nil
 assert_no_sorry WightmanTheory.applyFieldOps_nil
+assert_no_sorry WightmanTheory.isNonGaussian_implies_field_nonzero
 -- assert_no_sorry WightmanTheory.applyFieldOps_cons  -- skip: transitive sorry (auto)
 end PhysProof
 -- ============================================================
