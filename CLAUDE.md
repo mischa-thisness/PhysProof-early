@@ -1328,7 +1328,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: How this connects to the mass gap, Predictions (tracked for calibration), Open questions, Cross-session threads, Decisions not taken. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-03T10:05:26-06:00 -->
+<!-- Last updated: 2026-04-03T10:42:28-06:00 -->
 
 ## Current Project State
 
@@ -1337,13 +1337,16 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 130
-- Done: 504 (genuine proofs)
+- Done: 507 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 130
+- Ready: 129
 - Blocked: 0
-- Stuck: 0
+- Stuck: 1
 
 ### Recently Proven
+- `adjoint.domain_invariant` — session 142
+- `instCompactSimpleSU3` — session 142
+- `instCompactSimpleSU5` — session 142
 - `CPTOperator.preserves_norm` — session 141
 - `wick_rotation_wightman_to_schwinger` — session 141
 - `geometric_cauchy_bound` — session 141
@@ -1353,14 +1356,11 @@ Build completed successfully.
 - `ym_exponential_decay` — session 134
 - `instCompactSimpleLieGroupSU.simple` — session 131
 - `SOSimple.simple` — session 131
-- `norm_pvmIntegralMap_le` — session 131
-- `stepApprox_prodInd_eventually_eq` — session 131
-- `densityOperator_equiv_MState` — session 131
 
 ### Sessions Completed
-       141 sessions
+       142 sessions
 
 ### Next Priority
-1. **Fix the 3 statement bugs**: isNonGaussian_implies_isNontrivial needs replacement (done — new theorem added), massGap_equivalence needs WickRotation link hypothesis, norm_sq_stepApprox_diff_le needs correct RHS formulation
-2. **AUDIT-ACTIONS C1-C6 remain critical**: adjoint contagion (34 downstream), freeScalarField milestone, FockSpace CompleteSpace instances, SU(3)/SU(5) instances, True placeholder smoothness fields, vacuous axiom structures
-3. **SpectralMeasure top priority**: integralDom
+1. **SpectralMeasure targets** (top 4, each unblocks 6): `norm_sq_stepApprox_diff_le` (statement bug — needs correct RHS), `integralDomain_dense`, `stepApprox_convergence`, `cauchySeq_truncIntegrals`. These are the highest-impact sorrys by dependency score.
+2. **C5 True smoothness placeholders**: `LieGroupRep.smooth`, `LieAlgValued1Form.smooth`, `LieAlgValued2Form.smooth` — explore NSS replacement pattern (weakest non-vacuous axiom).
+3. **C2/C3 FockSpace**: Wait for Mathlib SymmetricPower InnerP

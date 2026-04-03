@@ -1,9 +1,9 @@
 {
-  "generated": "2026-04-03T10:05:26.746217",
+  "generated": "2026-04-03T10:42:27.931481",
   "stats": {
     "total": 130,
-    "total_sorry_tokens": 182,
-    "done": 504,
+    "total_sorry_tokens": 172,
+    "done": 507,
     "vacuous": 0,
     "ready": 129,
     "blocked": 0,
@@ -17,10 +17,10 @@
         "done_tokens": 24
       },
       "1": {
-        "open": 31,
-        "done": 113,
-        "open_tokens": 39,
-        "done_tokens": 113
+        "open": 30,
+        "done": 114,
+        "open_tokens": 38,
+        "done_tokens": 114
       },
       "2": {
         "open": 16,
@@ -29,9 +29,9 @@
         "done_tokens": 124
       },
       "3": {
-        "open": 30,
+        "open": 31,
         "done": 77,
-        "open_tokens": 58,
+        "open_tokens": 59,
         "done_tokens": 77
       },
       "4": {
@@ -47,9 +47,9 @@
         "done_tokens": 2
       },
       "6": {
-        "open": 2,
+        "open": 4,
         "done": 11,
-        "open_tokens": 2,
+        "open_tokens": 4,
         "done_tokens": 11
       },
       "7": {
@@ -59,10 +59,10 @@
         "done_tokens": 18
       },
       "8": {
-        "open": 8,
-        "done": 14,
-        "open_tokens": 21,
-        "done_tokens": 14
+        "open": 6,
+        "done": 16,
+        "open_tokens": 9,
+        "done_tokens": 16
       },
       "9": {
         "open": 6,
@@ -2395,7 +2395,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 144,
+      "line": 165,
       "name": "def wightmanFunction",
       "kind": "def",
       "decl_name": "wightmanFunction",
@@ -2430,7 +2430,7 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 155,
+      "line": 176,
       "name": "theorem adjointFieldMap_exists",
       "kind": "theorem",
       "decl_name": "adjointFieldMap_exists",
@@ -2465,13 +2465,13 @@
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 224,
+      "line": 245,
       "name": "def adjoint",
       "kind": "def",
       "decl_name": "adjoint",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The adjoint of an OVD: \u03c6*(f) is defined by \u27e8x, \u03c6*(f)y\u27e9 = \u27e8\u03c6(f)x, y\u27e9 for all x, y \u2208 D. For real-valued test functions (SchwartzSpace n \u2192 \u211d), complex conjugation f\u0304 = f is trivial.  The adjoint OVD shar",
       "strategy": "Define \u03c6*(f) on D using the inner product identity.",
       "reference": "[Streater & Wightman, Ch. 3](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)",
@@ -2485,7 +2485,7 @@
         "wightman"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-03T10:40:09.154156",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -15943,7 +15943,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 186,
+      "line": 187,
       "name": "theorem CPTOperator.preserves_norm",
       "kind": "theorem",
       "decl_name": "CPTOperator.preserves_norm",
@@ -15976,7 +15976,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 246,
+      "line": 247,
       "name": "theorem cpt_theorem",
       "kind": "theorem",
       "decl_name": "cpt_theorem",
@@ -16009,7 +16009,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 287,
+      "line": 288,
       "name": "theorem cpt_implies_equal_masses",
       "kind": "theorem",
       "decl_name": "cpt_implies_equal_masses",
@@ -16019,6 +16019,39 @@
       "description": "",
       "strategy": "Show [M\u00b2, \u0398] = 0 using \u0398's intertwining with translations.",
       "reference": "Streater & Wightman, Thm 4-4",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "wightman"
+      ],
+      "blocks": [
+        "spin_statistics"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 362,
+      "name": "theorem cpt_preserves_mass_gap",
+      "kind": "theorem",
+      "decl_name": "cpt_preserves_mass_gap",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "CPT intertwines translations \u2192 maps D to itself",
+      "reference": "Streater & Wightman, Thm 4-3, property (2)",
       "estimated_lines": 0,
       "blocked_by": [
         "wightman"
@@ -16370,7 +16403,75 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 184,
+      "line": 146,
+      "name": "def SpacelikeSeparated",
+      "kind": "def",
+      "decl_name": "SpacelikeSeparated",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "A pair of Loc morphisms into a common target are spacelike separated if their images have no causal relation in N. This is axiomatized as a predicate on morphism pairs \u2014 filling it with a real causal ",
+      "strategy": "",
+      "reference": "Brunetti-Fredenhagen-Verch (2003), Def 2.1",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "haag_kastler"
+      ],
+      "blocks": [
+        "jacobson_derivation",
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 155,
+      "name": "def IsCauchyMorphism",
+      "kind": "def",
+      "decl_name": "IsCauchyMorphism",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "A Loc morphism f : M \u2192 N is a **Cauchy morphism** if the image f(M) contains a Cauchy surface of N. Cauchy morphisms capture the idea that the sub-spacetime M is \"large enough\" to determine all of N.",
+      "strategy": "",
+      "reference": "Brunetti-Fredenhagen-Verch (2003), Def 2.4",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "haag_kastler"
+      ],
+      "blocks": [
+        "jacobson_derivation",
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 224,
       "name": "theorem haagKastler_is_lcqft_on_minkowski",
       "kind": "theorem",
       "decl_name": "haagKastler_is_lcqft_on_minkowski",
@@ -16404,7 +16505,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 207,
+      "line": 247,
       "name": "theorem relative_cauchy_evolution",
       "kind": "theorem",
       "decl_name": "relative_cauchy_evolution",
@@ -16438,7 +16539,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 223,
+      "line": 263,
       "name": "theorem minkowski_recovers_poincare",
       "kind": "theorem",
       "decl_name": "minkowski_recovers_poincare",
@@ -21913,7 +22014,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 195,
+      "line": 219,
       "name": "theorem deSitter_turning_point",
       "kind": "theorem",
       "decl_name": "deSitter_turning_point",
@@ -22043,13 +22144,13 @@
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 96,
+      "line": 250,
       "name": "instance instCompactSimpleSU3",
       "kind": "instance",
       "decl_name": "instCompactSimpleSU3",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 6,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -22065,7 +22166,7 @@
       ],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-03T10:40:09.157327",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -22080,13 +22181,13 @@
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 106,
+      "line": 255,
       "name": "instance instCompactSimpleSU5",
       "kind": "instance",
       "decl_name": "instCompactSimpleSU5",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 6,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -22102,7 +22203,7 @@
       ],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-03T10:40:09.157340",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -22117,7 +22218,7 @@
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 150,
+      "line": 293,
       "name": "theorem grand_unified_proof_su5",
       "kind": "theorem",
       "decl_name": "grand_unified_proof_su5",
@@ -22156,7 +22257,7 @@
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 210,
+      "line": 353,
       "name": "theorem grand_unified_proof_spin10",
       "kind": "theorem",
       "decl_name": "grand_unified_proof_spin10",
@@ -24695,7 +24796,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Analysis/Distribution/SchwartzSpace.lean",
@@ -29347,7 +29448,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
@@ -29463,8 +29564,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "blocked",
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
@@ -29702,7 +29803,7 @@
       "ref": "Wilson (1969)",
       "url": "https://en.wikipedia.org/wiki/Operator_product_expansion",
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "stuck",
       "sorry_count": 1
     },
     {
@@ -29722,7 +29823,7 @@
       "ref": "Jaffe & Witten",
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "stuck",
       "sorry_count": 1
     },
     {
@@ -29742,7 +29843,7 @@
       "ref": "Jaffe & Witten",
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "stuck",
       "sorry_count": 1
     },
     {
@@ -29762,7 +29863,7 @@
       "ref": "Jaffe & Witten",
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "stuck",
       "sorry_count": 1
     },
     {
@@ -29782,7 +29883,7 @@
       "ref": "Jaffe & Witten",
       "url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "stuck",
       "sorry_count": 0
     },
     {
@@ -29860,7 +29961,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "stuck",
       "sorry_count": 0
     },
     {
@@ -29923,7 +30024,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "stuck",
       "sorry_count": 0
     },
     {
@@ -31240,7 +31341,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 1
     },
     {
@@ -31617,7 +31718,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 17
+      "sorry_count": 5
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",

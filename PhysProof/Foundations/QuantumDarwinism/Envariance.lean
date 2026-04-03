@@ -1029,5 +1029,6 @@ assert_no_sorry QuantumDarwinism.schmidt_decomposition_exists
 -- quantum_darwinism_implies_born_rule: transitively sorry'd via born_rule_from_envariance
 -- assert_no_sorry QuantumDarwinism.quantum_darwinism_implies_born_rule
 -- skip: transitive sorry (born_rule_from_envariance)
+assert_no_sorry QuantumDarwinism.gram_eigenvalue_sum_eq_norm_sq
 end PhysProof
 -- ============================================================

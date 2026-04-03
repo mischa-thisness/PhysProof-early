@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-03T10:05:26.327512",
+  "generated": "2026-04-03T10:42:27.495900",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -1669,7 +1669,7 @@
     },
     "applyFields": {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 134,
+      "line": 155,
       "kind": "def",
       "signature": "noncomputable def applyFields (\u03c6 : OperatorValuedDistribution n H) (fs : List (SchwartzSpace n)) (\u03c8 : \u03c6.commonDomain) : \u03c6.commonDomain",
       "hash": "143a770056576528"
@@ -1683,28 +1683,28 @@
     },
     "adjointFieldMap_exists": {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 155,
+      "line": 176,
       "kind": "theorem",
       "signature": "theorem adjointFieldMap_exists (\u03c6 : OperatorValuedDistribution n H) (f : SchwartzSpace n) (y : \u03c6.commonDomain) : \u2203 (z : H), \u2200 (x : \u03c6.commonDomain), @inner \u2102 H _ (x : H) z = @inner \u2102 H _ (\u03c6.fieldMap f x) (y : H)",
       "hash": "5b90abc8ac76313f"
     },
     "adjointFieldMap_vec": {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 169,
+      "line": 190,
       "kind": "def",
       "signature": "noncomputable def adjointFieldMap_vec (\u03c6 : OperatorValuedDistribution n H) (f : SchwartzSpace n) (y : \u03c6.commonDomain) : H",
       "hash": "65b5e5719580c84c"
     },
     "adjointFieldMap_vec_spec": {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 182,
+      "line": 203,
       "kind": "theorem",
       "signature": "theorem adjointFieldMap_vec_spec (\u03c6 : OperatorValuedDistribution n H) (f : SchwartzSpace n) (y : \u03c6.commonDomain) : \u2200 (x : \u03c6.commonDomain), @inner \u2102 H _ (x : H) (\u03c6.adjointFieldMap_vec f y) = @inner \u2102 H _ (\u03c6.fieldMap f x) (y : H)",
       "hash": "c8cd6c763ea42a42"
     },
     "adjointFieldMap": {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 196,
+      "line": 217,
       "kind": "def",
       "signature": "noncomputable def adjointFieldMap (\u03c6 : OperatorValuedDistribution n H) (f : SchwartzSpace n) : \u03c6.commonDomain \u2192\u2097[\u2102] H where toFun",
       "hash": "ffcb5b48d0a087b9"
@@ -1718,7 +1718,7 @@
     },
     "IsHermitian": {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
-      "line": 313,
+      "line": 365,
       "kind": "def",
       "signature": "def IsHermitian (\u03c6 : OperatorValuedDistribution n H) : Prop := \u2200 (f : SchwartzSpace n) (x y : \u03c6.commonDomain), @inner \u2102 H _ (x : H) (\u03c6.fieldMap f y) = @inner \u2102 H _ (\u03c6.fieldMap f x) (y : H)",
       "hash": "ce5b55fd1319e01a"
@@ -8578,21 +8578,21 @@
     },
     "QuantumToClassicalChain": {
       "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
-      "line": 101,
+      "line": 104,
       "kind": "structure",
-      "signature": "structure QuantumToClassicalChain where /",
-      "hash": "52a1989821648561"
+      "signature": "structure QuantumToClassicalChain (d : \u2115) (H_S H_E : Type*) [NormedAddCommGroup H_S] [InnerProductSpace \u2102 H_S] [FiniteDimensional \u2102 H_S] [NormedAddCommGroup H_E] [InnerProductSpace \u2102 H_E] [FiniteDimensional \u2102 H_E] where /",
+      "hash": "959421045bad210d"
     },
     "quantum_classical_without_LHV": {
       "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
-      "line": 114,
+      "line": 137,
       "kind": "theorem",
-      "signature": "theorem quantum_classical_without_LHV (chain : QuantumToClassicalChain) (h_pointer : chain.pointer_states_exist) (h_born : chain.born_rule_derived) (h_bell : chain.no_hidden_variables) (h_qd : chain.objectivity_emerges) : chain.pointer_states_exist \u2227 chain.born_rule_derived \u2227 chain.no_hidden_variables \u2227 chain.objectivity_emerges",
-      "hash": "4df424535f54a197"
+      "signature": "theorem quantum_classical_without_LHV {d : \u2115} {H_S H_E : Type*} [NormedAddCommGroup H_S] [InnerProductSpace \u2102 H_S] [FiniteDimensional \u2102 H_S] [NormedAddCommGroup H_E] [InnerProductSpace \u2102 H_E] [FiniteDimensional \u2102 H_E] (chain : QuantumToClassicalChain d H_S H_E) :",
+      "hash": "d4b83e1203d63b5b"
     },
     "wheeler_survives_bell": {
       "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
-      "line": 143,
+      "line": 168,
       "kind": "theorem",
       "signature": "theorem wheeler_survives_bell : \u00ac \u2203 (model : LocalHiddenVariableModel), model.correlation 0 0 = quantumCorrelation_singlet 0 (\u03c0 / 4) \u2227 model.correlation 0 1 = quantumCorrelation_singlet 0 (-(\u03c0 / 4)) \u2227 model.correlation 1 0 = quantumCorrelation_singlet (\u03c0 / 2) (\u03c0 / 4) \u2227 model.correlation 1 1 = quantumCorrelation_singlet (\u03c0 / 2) (-(\u03c0 / 4))",
       "hash": "482622623b596e19"
@@ -11644,52 +11644,52 @@
     },
     "CPTOperator": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 171,
+      "line": 172,
       "kind": "structure",
       "signature": "structure CPTOperator (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] where /",
       "hash": "1af059d418e3798a"
     },
     "CPTOperator.preserves_norm": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 186,
+      "line": 187,
       "kind": "theorem",
       "signature": "theorem CPTOperator.preserves_norm {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (\u0398 : CPTOperator H) (x : H) : \u2016\u0398.toFun x\u2016 = \u2016x\u2016",
       "hash": "62fd1142b60732a8"
     },
     "cpt_theorem": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 246,
+      "line": 247,
       "kind": "theorem",
       "signature": "theorem cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) : \u2203 (\u0398 : CPTOperator H), /- 1. Vacuum invariance: \u0398\u03a9 = \u03a9 -/ \u0398.toFun qft.vacuum = qft.vacuum \u2227 /- 2. Domain preservation: \u0398(D) \u2286 D -/ (\u2200 (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun v \u2208 qft.commonDomain)",
       "hash": "d272735a5d0aeecf"
     },
     "cpt_implies_equal_masses": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 287,
+      "line": 288,
       "kind": "theorem",
       "signature": "theorem cpt_implies_equal_masses {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0398 : CPTOperator H) (h\u0398_vacuum : \u0398.toFun qft.vacuum = qft.vacuum) (h\u0398_domain : \u2200 v, v \u2208 qft.commonDomain \u2192 \u0398.toFun v \u2208 qft.commonDomain) : /- \u0398 intertwines translations: U(-a) \u2218 \u0398 = \u0398 \u2218 U(a) on D. This implies [M\u00b2, \u0398] = 0, hence equal masses. -/ \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.c",
       "hash": "b96b26bf60268f49"
     },
     "cplear_mass_test_bound": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 335,
+      "line": 336,
       "kind": "def",
       "signature": "noncomputable def cplear_mass_test_bound : \u211d := 6e-19 /",
       "hash": "f029b1e1e0682f20"
     },
     "cplear_mass_test_bound_pos": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 338,
+      "line": 339,
       "kind": "theorem",
       "signature": "theorem cplear_mass_test_bound_pos : 0 < cplear_mass_test_bound := by unfold cplear_mass_test_bound; positivity /-! ### Connection to other PhysProof modules -/ /",
       "hash": "f8d42d2f5a38df11"
     },
     "cpt_preserves_mass_gap": {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 363,
+      "line": 362,
       "kind": "theorem",
-      "signature": "theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (hgap : qft.hasMassGap \u0394) (_\u0398 : CPTOperator H) (_h\u0398_vacuum : _\u0398.toFun qft.vacuum = qft.vacuum) : qft.hasMassGap \u0394",
-      "hash": "ef08c44f70dbc6db"
+      "signature": "theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FieldIndex H) (\u0394 : \u211d) (_hgap : qft.hasMassGap \u0394) (\u0398 : CPTOperator H) (_h\u0398_vacuum : \u0398.toFun qft.vacuum = qft.vacuum) /- CPT intertwines translations (from cpt_implies_equal_masses) -/ (h\u0398_intertwines : \u2200 (a : MinkowskiSpace) (v : H), v \u2208 qft.commonDomain \u2192 \u0398.toFun (qft.poincareRep (a, 1) v) = qft.poinca",
+      "hash": "cccaca12d099c0fe"
     },
     "DoubleCone": {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
@@ -11859,44 +11859,58 @@
       "signature": "structure LocCovQFT where /",
       "hash": "5b265357edfd4240"
     },
+    "SpacelikeSeparated": {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 146,
+      "kind": "def",
+      "signature": "def SpacelikeSeparated (_M\u2081 _M\u2082 N : GlobHypSpacetime) (_f\u2081 : LocMorphism _M\u2081 N) (_f\u2082 : LocMorphism _M\u2082 N) : Prop",
+      "hash": "103552270ec65c83"
+    },
+    "IsCauchyMorphism": {
+      "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
+      "line": 155,
+      "kind": "def",
+      "signature": "def IsCauchyMorphism (_M N : GlobHypSpacetime) (_f : LocMorphism _M N) : Prop := sorry",
+      "hash": "7d025f27716b9580"
+    },
     "LocCovQFTTheory": {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 143,
+      "line": 165,
       "kind": "structure",
       "signature": "structure LocCovQFTTheory extends LocCovQFT where /",
       "hash": "cb89e00e28fd248b"
     },
     "push_id_eq": {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 162,
+      "line": 202,
       "kind": "theorem",
       "signature": "theorem push_id_eq {A : LocCovQFT} {M : GlobHypSpacetime} (a : A.algebra M) : A.push (LocMorphism.id M) a = a",
       "hash": "c9140295de1032e2"
     },
     "push_comp_eq": {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 167,
+      "line": 207,
       "kind": "theorem",
       "signature": "theorem push_comp_eq {A : LocCovQFT} {M N P : GlobHypSpacetime} (f : LocMorphism N P) (g : LocMorphism M N) (a : A.algebra M) : A.push (LocMorphism.comp f g) a = A.push f (A.push g a)",
       "hash": "a8ae995343e04568"
     },
     "haagKastler_is_lcqft_on_minkowski": {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 184,
+      "line": 224,
       "kind": "theorem",
       "signature": "theorem haagKastler_is_lcqft_on_minkowski :",
       "hash": "7b294de0cc1ff127"
     },
     "relative_cauchy_evolution": {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 207,
+      "line": 247,
       "kind": "theorem",
       "signature": "theorem relative_cauchy_evolution (A : LocCovQFTTheory) (M : GlobHypSpacetime) :",
       "hash": "f6207746a9680d93"
     },
     "minkowski_recovers_poincare": {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 223,
+      "line": 263,
       "kind": "theorem",
       "signature": "theorem minkowski_recovers_poincare (A : LocCovQFTTheory) (M : GlobHypSpacetime) (f : LocMorphism M M) :",
       "hash": "d7cdff1195141eba"
@@ -13228,68 +13242,68 @@
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
       "line": 131,
       "kind": "structure",
-      "signature": "structure LatticeSymmetryStatus where /",
-      "hash": "8241c520c8829f8c"
+      "signature": "structure LatticeSymmetryStatus (d : \u2115) (G : Type*) [Group G] [TopologicalSpace G] [CompactSpace G] where /",
+      "hash": "709896c2deecd719"
     },
     "gauge_invariance_is_exact": {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 166,
+      "line": 186,
       "kind": "theorem",
       "signature": "theorem gauge_invariance_is_exact (d : \u2115) (G : Type*) [Group G] [TopologicalSpace G] [CompactSpace G] {L : \u2115} (\u03b2 : \u211d) (tr : G \u2192 \u2102) (dimRep : \u2115) (plaquettes : Finset (Plaquette d L)) (config config' : GaugeConfig d L G) (g : GaugeTransformLattice d L G) (hconfig' : \u2200 \u2113 : LatticeLinkVar d L, config' \u2113 = g \u2113.site * config \u2113 * (g (fun l dim => \u2113.site l dim + if dim = \u2113.direction then 1 else 0))\u207b\u00b9) (htr_conj : \u2200 (a b : G), tr (a * b * a\u207b\u00b9) = tr b) : wilsonAction d G \u03b2 tr dimRep plaquettes config' = w",
       "hash": "0113e5ae300d16df"
     },
     "wilsonAction_classical_limit": {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 197,
+      "line": 217,
       "kind": "theorem",
       "signature": "theorem wilsonAction_classical_limit :",
       "hash": "c69f3379e0ed3549"
     },
     "continuum_limit_implies_poincare": {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 232,
+      "line": 252,
       "kind": "theorem",
       "signature": "theorem continuum_limit_implies_poincare :",
       "hash": "6a5ed4554d4ed210"
     },
     "hypercubicGroupOrder": {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 272,
+      "line": 292,
       "kind": "def",
       "signature": "def hypercubicGroupOrder : \u2115 := 384 /",
       "hash": "2cfd3b870db8bac5"
     },
     "os1VanishingRate": {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 285,
+      "line": 305,
       "kind": "def",
       "signature": "noncomputable def os1VanishingRate (\u03b7 : \u211d) : \u211d := \u03b7 ^ 2 * |Real.log \u03b7\u207b\u00b9| /",
       "hash": "4d0e62653e300eba"
     },
     "os1VanishingRate_nonneg": {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 289,
+      "line": 309,
       "kind": "theorem",
       "signature": "theorem os1VanishingRate_nonneg {\u03b7 : \u211d} (_h\u03b7 : 0 < \u03b7) (_h\u03b71 : \u03b7 < 1) : 0 \u2264 os1VanishingRate \u03b7",
       "hash": "7b46ac3733c1798e"
     },
     "os1VanishingRate_bound": {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 299,
+      "line": 319,
       "kind": "theorem",
       "signature": "theorem os1VanishingRate_bound {\u03b7 : \u211d} (h\u03b7 : 0 < \u03b7) (h\u03b71 : \u03b7 < 1) : os1VanishingRate \u03b7 < 1",
       "hash": "8018f996c1c2d161"
     },
     "os1VanishingRate_tendsto_zero": {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 338,
+      "line": 358,
       "kind": "theorem",
       "signature": "theorem os1VanishingRate_tendsto_zero : Filter.Tendsto os1VanishingRate (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
       "hash": "155af088fda70736"
     },
     "it_from_bit_handles_continuous_symmetries": {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 387,
+      "line": 407,
       "kind": "theorem",
       "signature": "theorem it_from_bit_handles_continuous_symmetries :",
       "hash": "71acf765cfbd284a"
@@ -15618,72 +15632,72 @@
       "signature": "theorem hydrogen_hamiltonian_selfadjoint (e_sq : \u211d) (he : 0 < e_sq) : \u2203 (H_hilb : Type) (_ : NormedAddCommGroup H_hilb) (_ : InnerProductSpace \u2102 H_hilb) (_ : CompleteSpace H_hilb) (T : UnboundedOperator H_hilb), T.IsSelfAdjoint",
       "hash": "d6fe866302c9c338"
     },
-    "WheelerDeWittEquation": {
-      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 76,
-      "kind": "structure",
-      "signature": "structure WheelerDeWittEquation where /",
-      "hash": "454eb947cdbe3e99"
-    },
     "MinisuperspaceWDW": {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 95,
+      "line": 80,
       "kind": "structure",
       "signature": "structure MinisuperspaceWDW where /",
       "hash": "66752efca07d08ae"
     },
     "MinisuperspaceWDW.potential": {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 102,
+      "line": 87,
       "kind": "def",
       "signature": "noncomputable def MinisuperspaceWDW.potential (m : MinisuperspaceWDW) (a : \u211d) : \u211d := m.spatialCurvature * a ^ 2 - (m.cosmologicalConstant / 3) * a ^ 4 /",
       "hash": "e65003fe79ee8cb9"
     },
+    "WheelerDeWittEquation": {
+      "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
+      "line": 101,
+      "kind": "structure",
+      "signature": "structure WheelerDeWittEquation where /",
+      "hash": "454eb947cdbe3e99"
+    },
     "deSitterPotential": {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 106,
+      "line": 130,
       "kind": "def",
       "signature": "noncomputable def deSitterPotential (\u039b : \u211d) (a : \u211d) : \u211d := a ^ 2 - (\u039b / 3) * a ^ 4",
       "hash": "9945f02f270123d0"
     },
     "wdw_vs_stone": {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 128,
+      "line": 152,
       "kind": "theorem",
       "signature": "theorem wdw_vs_stone :",
       "hash": "37bf34d4b4875071"
     },
     "page_wootters_mechanism": {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 150,
+      "line": 174,
       "kind": "theorem",
       "signature": "theorem page_wootters_mechanism :",
       "hash": "49db40caaee05e3f"
     },
     "hartle_hawking_no_boundary": {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 172,
+      "line": 196,
       "kind": "theorem",
       "signature": "theorem hartle_hawking_no_boundary :",
       "hash": "c8e391d34906e630"
     },
     "flat_potential_eq": {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 185,
+      "line": 209,
       "kind": "theorem",
       "signature": "theorem flat_potential_eq (m : MinisuperspaceWDW) (hk : m.spatialCurvature = 0) (a : \u211d) : m.potential a = -(m.cosmologicalConstant / 3) * a ^ 4",
       "hash": "9ca5d8bacb9c2002"
     },
     "potential_at_zero": {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 190,
+      "line": 214,
       "kind": "theorem",
       "signature": "theorem potential_at_zero (m : MinisuperspaceWDW) : m.potential 0 = 0",
       "hash": "7a133019aa6ed604"
     },
     "deSitter_turning_point": {
       "file": "PhysProof/Physics/Quantum/WheelerDeWitt.lean",
-      "line": 195,
+      "line": 219,
       "kind": "theorem",
       "signature": "theorem deSitter_turning_point (\u039b : \u211d) (h\u039b : 0 < \u039b) : deSitterPotential \u039b (Real.sqrt (3 / \u039b)) = 0",
       "hash": "d454ecae05dbcd4b"
@@ -15956,84 +15970,126 @@
     },
     "DigitalPhysicsDefense": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 678,
+      "line": 683,
       "kind": "structure",
       "signature": "structure DigitalPhysicsDefense where /",
       "hash": "05cb74adc2b1804d"
     },
     "kernelToVerifiedReduction": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 703,
+      "line": 747,
       "kind": "def",
       "signature": "def kernelToVerifiedReduction : KernelReduction \u2192 Reduction | .beta => .beta | .delta => .delta | .iota => .iota | .zeta => .zeta | .eta => .eta open Metatheory in /",
       "hash": "c2bf234d54804cfc"
     },
     "verifiedToKernelReduction": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 712,
+      "line": 756,
       "kind": "def",
       "signature": "def verifiedToKernelReduction : Reduction \u2192 KernelReduction | .beta => .beta | .delta => .delta | .iota => .iota | .zeta => .zeta | .eta => .eta",
       "hash": "041036fc45fdcbf1"
     },
     "kernel_verified_roundtrip": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 719,
+      "line": 763,
       "kind": "theorem",
       "signature": "theorem kernel_verified_roundtrip (r : KernelReduction) : verifiedToKernelReduction (kernelToVerifiedReduction r) = r",
       "hash": "f04a49c686302db1"
     },
     "verified_kernel_roundtrip": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 724,
+      "line": 768,
       "kind": "theorem",
       "signature": "theorem verified_kernel_roundtrip (r : Reduction) : kernelToVerifiedReduction (verifiedToKernelReduction r) = r",
       "hash": "527279e7e09f1f1a"
     },
     "verified_digital_physics_bootstrap": {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 744,
+      "line": 788,
       "kind": "theorem",
       "signature": "theorem verified_digital_physics_bootstrap",
       "hash": "a117ecca582fec6e"
     },
+    "suEquiv": {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 100,
+      "kind": "def",
+      "signature": "def suEquiv (n : \u2115) : SpecialUnitaryGroup n \u2243* \u21a5(Matrix.specialUnitaryGroup (Fin n) \u2102) where toFun A",
+      "hash": "93257a3f9fa15111"
+    },
+    "suEquiv_continuous": {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 117,
+      "kind": "theorem",
+      "signature": "theorem suEquiv_continuous (n : \u2115) : Continuous (suEquiv n) := continuous_induced_rng.mpr continuous_subtype_val /",
+      "hash": "4cc0f753126a86cf"
+    },
+    "suEquiv_symm_continuous": {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 121,
+      "kind": "theorem",
+      "signature": "theorem suEquiv_symm_continuous (n : \u2115) : Continuous (suEquiv n).symm := continuous_induced_rng.mpr continuous_subtype_val /",
+      "hash": "99491975f750a06e"
+    },
+    "suHomeomorph": {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 126,
+      "kind": "def",
+      "signature": "def suHomeomorph (n : \u2115) : SpecialUnitaryGroup n \u2243\u209c \u21a5(Matrix.specialUnitaryGroup (Fin n) \u2102) where toEquiv",
+      "hash": "4512eb9c4c84d1a3"
+    },
+    "suEquiv_one": {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 133,
+      "kind": "theorem",
+      "signature": "theorem suEquiv_one (n : \u2115) : suEquiv n 1 = (1 : \u21a5(Matrix.specialUnitaryGroup (Fin n) \u2102))",
+      "hash": "1b5906e5aadb433b"
+    },
+    "instCompactSimpleLieGroupSU_mathlib": {
+      "file": "PhysProof/Targets/GrandUnification.lean",
+      "line": 143,
+      "kind": "instance",
+      "signature": "instance instCompactSimpleLieGroupSU_mathlib (n : \u2115) (hn : 2 \u2264 n) : CompactSimpleLieGroup (\u21a5(Matrix.specialUnitaryGroup (Fin n) \u2102)) where topGroup",
+      "hash": "98c2e8c9c7596aeb"
+    },
     "instCompactSimpleSU3": {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 96,
+      "line": 250,
       "kind": "instance",
-      "signature": "instance instCompactSimpleSU3 : CompactSimpleLieGroup (Matrix.specialUnitaryGroup (Fin 3) \u2102) where topGroup",
-      "hash": "07a842c06b0d39a8"
+      "signature": "instance instCompactSimpleSU3 : CompactSimpleLieGroup (Matrix.specialUnitaryGroup (Fin 3) \u2102)",
+      "hash": "54fb4b6ca7aa9c32"
     },
     "instCompactSimpleSU5": {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 106,
+      "line": 255,
       "kind": "instance",
-      "signature": "instance instCompactSimpleSU5 : CompactSimpleLieGroup (Matrix.specialUnitaryGroup (Fin 5) \u2102) where topGroup",
-      "hash": "075775633c20917b"
+      "signature": "instance instCompactSimpleSU5 : CompactSimpleLieGroup (Matrix.specialUnitaryGroup (Fin 5) \u2102)",
+      "hash": "a525e6129ee86323"
     },
     "grand_unified_proof_su5": {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 150,
+      "line": 293,
       "kind": "theorem",
       "signature": "theorem grand_unified_proof_su5 : /- 1. Embedding -/ (\u2203 (\u03b9 : StandardModelGroup \u2192* SU5), Function.Injective (QuotientGroup.lift SMKernel \u03b9 (by sorry))) \u2227 /- 2. Anomaly cancellation -/ (anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0) \u2227 /- 3. Mass gap (THE Millennium Prize Problem) -/ (\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent SU5) H_space), qft.isNontrivial \u2227 \u2203",
       "hash": "95ac66b80babf65b"
     },
     "grand_unified_proof_spin10": {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 210,
+      "line": 353,
       "kind": "theorem",
       "signature": "theorem grand_unified_proof_spin10 : /- 1. Baez-Huerta commutative diagram -/ (inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS) \u2227 /- 2. Spinor dimension -/ (2 ^ (10 / 2 - 1) = 16) \u2227 /- 3. Anomaly cancellation (automatic for Spin(10) spinor) -/ (\u2203 (A_16 : \u2124), A_16 = 0) \u2227 /- 4. Mass gap (Millennium Prize Problem for Spin(10)) -/ (\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent S",
       "hash": "de83611d50e7fd0b"
     },
     "mass_gap_universality": {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 255,
+      "line": 398,
       "kind": "theorem",
       "signature": "theorem mass_gap_universality : (\u2200 G : Type, \u2200 [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G], \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2192 /- Then all of these hold: -/ /- QCD mass gap -/ (\u2203 (H3 : Type) (_ : NormedAddCommGroup H3) (_ : InnerProductSpace \u2102 H3) (_ : CompleteSpace H3) (qft3 : WightmanTheory ",
       "hash": "082bd11ebc8e4ee6"
     },
     "grand_unified_bootstrap": {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 320,
+      "line": 463,
       "kind": "theorem",
       "signature": "theorem grand_unified_bootstrap : /- If the mass gap exists for all compact simple G... -/ (\u2200 G : Type, \u2200 [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G], \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394) \u2192 /- ...then the grand unified framework holds -/ /- 1. QCD confinement (the Lean kernel's chip is made of had",
       "hash": "637772c861426371"
