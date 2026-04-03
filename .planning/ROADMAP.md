@@ -79,11 +79,11 @@ Plans:
   1. All 6 trust levels (L0 Lean kernel through L5 Validation proofs) render as a vertical stack with declaration counts and confidence badges
   2. Clicking a trust level expands it to show a list of actual declarations at that level, grouped by phase or file
   3. Declaration counts match the live paradigm-data.json values (not hardcoded)
-**Plans**: TBD
+**Plans**: 1 plan
 **UI hint**: yes
 
 Plans:
-- [ ] 04-01: Trust hierarchy section renderer with drill-down
+- [ ] 04-01-PLAN.md — Data extension (declarations for all levels) + pyramid visualization with slide panel drill-down
 
 ### Phase 5: Validation Results
 **Goal**: Users can see every experiment-vs-theory comparison with pass/fail status, values, and source links
