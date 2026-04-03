@@ -191,6 +191,7 @@ import PhysProof.Targets.NeuralVerification
 import PhysProof.Targets.HolographicEntropy
 import PhysProof.Targets.PregeometryTarget
 import PhysProof.Targets.GrandUnification
+import PhysProof.Targets.ConstructiveProofChain
 
 -- Run PhysProof vacuous declaration linter across all imported modules.
 -- This catches True conclusions, exists-True bodies, and True structure fields.
