@@ -109,6 +109,8 @@ import PhysProof.Physics.QFT.Constructive.ThermodynamicLimit
 import PhysProof.Physics.QFT.Constructive.RenormalizationGroup
 import PhysProof.Physics.QFT.Constructive.SymmetryRecovery
 import PhysProof.Physics.QFT.Constructive.LatticeLimit
+-- Physics: QFT 2D Exact Solutions
+import PhysProof.Physics.QFT.TwoDimensional.YangMills2D
 -- Foundations: It from Bit / Computation
 import PhysProof.Foundations.ItFromBit.Brainfuck
 import PhysProof.Foundations.ItFromBit.Interpreter
