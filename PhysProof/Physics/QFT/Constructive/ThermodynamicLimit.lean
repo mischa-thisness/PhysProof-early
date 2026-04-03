@@ -61,6 +61,7 @@ import PhysProof.Physics.QFT.Constructive.ClusterExpansion
 import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Linter
 
@@ -290,15 +291,65 @@ theorem schwinger_cauchy (d : ℕ) (family : FiniteVolumeSchwingerFamily d)
   -- exp(-m·N) → 0 as N → ∞, so there exists N with bound < ε
   obtain ⟨N, hN⟩ := exists_nat_gt (Real.log (C / (1 - Real.exp (-m)) / ε) / m)
   use N
-  intro L' _hL'
-  sorry
-  -- SORRY STATUS: Cauchy sequence bound
-  -- DIFFICULTY: Medium (~80 lines)
-  -- STRATEGY: Apply geometric_cauchy_bound to the sequence
-  --   a(L) = family.schwingerAtVolume (L+1) n f, then show the bound
-  --   C/(1-exp(-m)) · exp(-m·(N+1)) < ε for large enough N.
-  --   Uses: Real.exp_lt_of_lt, div_lt_iff, Log manipulation.
-  -- REFERENCE: Standard real analysis
+  intro L' hL'
+  -- Goal: dist (S(L'+1) n f) (S(N+1) n f) < ε
+  -- Step 1: rewrite dist as |·| and apply geometric_cauchy_bound
+  rw [Real.dist_eq]
+  have hdiff : ∀ k, |family.schwingerAtVolume (k + 1) n f -
+      family.schwingerAtVolume (k + 1 + 1) n f| ≤ C * Real.exp (-m * ↑k) := by
+    intro k
+    rw [show (k + 1 + 1 : ℕ) = (k + 1) + 1 from rfl]
+    -- hdecay gives bound C * exp(-m * (k+1)), which is ≤ C * exp(-m * k)
+    calc |family.schwingerAtVolume (k + 1) n f -
+          family.schwingerAtVolume ((k + 1) + 1) n f|
+        ≤ C * Real.exp (-m * ↑(k + 1)) := hdecay (k + 1) n f (Nat.succ_pos k)
+      _ ≤ C * Real.exp (-m * ↑k) := by
+          apply mul_le_mul_of_nonneg_left _ hC.le
+          apply Real.exp_le_exp_of_le
+          have : (↑(k + 1) : ℝ) = ↑k + 1 := by push_cast; ring
+          nlinarith
+  have hgcb := geometric_cauchy_bound m C hm hC
+    (fun k => family.schwingerAtVolume (k + 1) n f) hdiff N L' hL'
+  -- Step 2: show C/(1-exp(-m)) · exp(-m·N) < ε
+  calc |family.schwingerAtVolume (L' + 1) n f -
+        family.schwingerAtVolume (N + 1) n f|
+      = |family.schwingerAtVolume (N + 1) n f -
+        family.schwingerAtVolume (L' + 1) n f| := abs_sub_comm _ _
+    _ ≤ C / (1 - Real.exp (-m)) * Real.exp (-m * ↑N) := hgcb
+    _ < ε := by
+        -- From hN: N > log(C/(1-exp(-m))/ε) / m
+        -- So m * N > log(C/(1-exp(-m))/ε)
+        -- So exp(m * N) > C/(1-exp(-m))/ε (by log_lt_iff_lt_exp)
+        -- So C/(1-exp(-m)) * exp(-m * N) < ε
+        have hK : 0 < C / (1 - Real.exp (-m)) := div_pos hC hdenom_pos
+        have hKε : 0 < C / (1 - Real.exp (-m)) / ε := div_pos hK hε
+        -- Step 1: m * N > log(bound/ε)
+        have hmN : Real.log (C / (1 - Real.exp (-m)) / ε) < m * ↑N := by
+          have hN' : Real.log (C / (1 - Real.exp (-m)) / ε) / m < (↑N : ℝ) := by
+            exact_mod_cast hN
+          rw [mul_comm]; exact (div_lt_iff₀ hm).mp hN'
+        -- Step 2: exp(m*N) > bound/ε
+        have hexp_bound : C / (1 - Real.exp (-m)) / ε < Real.exp (m * ↑N) :=
+          (Real.log_lt_iff_lt_exp hKε).mp hmN
+        -- Step 3: bound / exp(m*N) < ε
+        -- exp(-m*N) = 1 / exp(m*N), so bound * exp(-m*N) = bound / exp(m*N)
+        -- bound * exp(-m*N) < ε ⟵ bound/ε < exp(m*N) ⟵ log(bound/ε) < m*N
+        -- Strategy: multiply both sides of hexp_bound by ε, then use exp(-x) = 1/exp(x)
+        have hexpN_pos : (0 : ℝ) < Real.exp (m * ↑N) := Real.exp_pos _
+        -- From hexp_bound: bound / ε < exp(m*N)
+        -- Multiply by ε: bound < exp(m*N) * ε
+        have h1 : C / (1 - Real.exp (-m)) < Real.exp (m * ↑N) * ε :=
+          (div_lt_iff₀ hε).mp hexp_bound
+        -- Divide by exp(m*N): bound / exp(m*N) < ε
+        have h2 : C / (1 - Real.exp (-m)) / Real.exp (m * ↑N) < ε :=
+          (div_lt_iff₀ hexpN_pos).mpr (by linarith)
+        -- bound * exp(-m*N) = bound / exp(m*N)
+        calc C / (1 - Real.exp (-m)) * Real.exp (-m * ↑N)
+            = C / (1 - Real.exp (-m)) * (Real.exp (m * ↑N))⁻¹ := by
+                congr 1; rw [show -m * (↑N : ℝ) = -(m * ↑N) by ring]; exact Real.exp_neg _
+          _ = C / (1 - Real.exp (-m)) / Real.exp (m * ↑N) := by
+                simp only [div_eq_mul_inv]
+          _ < ε := h2
 
 /-- **The infinite-volume Schwinger function exists as a pointwise limit.**
 
@@ -327,16 +378,23 @@ theorem schwinger_limit_tendsto (d : ℕ) (family : FiniteVolumeSchwingerFamily 
     (n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ) :
     Filter.Tendsto (fun L => family.schwingerAtVolume L n f) Filter.atTop
       (nhds (schwinger_limit d family m C hm hC hdecay n f)) := by
-  sorry
-  -- SORRY STATUS: Convergence of Schwinger functions to the limit
-  -- DIFFICULTY: Medium (~40 lines)
-  -- STRATEGY: The shifted sequence L ↦ S(L+1, n, f) is Cauchy
-  --   (schwinger_cauchy). Use CauchySeq.tendsto_limUnder to get
-  --   convergence of the shifted sequence, then show the original
-  --   sequence converges to the same limit (they differ by finitely
-  --   many terms). Alternatively, prove CauchySeq directly for the
-  --   unshifted sequence.
-  -- REFERENCE: Standard real analysis
+  -- The shifted sequence L ↦ S(L+1, n, f) is Cauchy by schwinger_cauchy.
+  -- Use cauchySeq_tendsto_of_complete to get convergence of the shifted sequence,
+  -- then tendsto_add_atTop_iff_nat transfers to the unshifted sequence.
+  -- tendsto_nhds_limUnder picks the canonical limit.
+  have hcauchy := schwinger_cauchy d family m C hm hC hdecay n f
+  -- The shifted sequence converges to its limit
+  have hshift_tends := hcauchy.tendsto_limUnder
+  -- Transfer: (fun L => S (L+1) n f) converges implies (fun L => S L n f) converges
+  -- We explicitly state the reindexing
+  set g := fun L => family.schwingerAtVolume L n f with hg_def
+  have hg_shift : (fun L => g (L + 1)) = fun L => family.schwingerAtVolume (L + 1) n f := rfl
+  have hunshift : Filter.Tendsto g Filter.atTop
+      (nhds (limUnder Filter.atTop (fun L => g (L + 1)))) := by
+    exact (Filter.tendsto_add_atTop_iff_nat 1).mp (hg_shift ▸ hshift_tends)
+  -- schwinger_limit = limUnder atTop g, and g converges (so limUnder is the limit)
+  unfold schwinger_limit
+  exact tendsto_nhds_limUnder ⟨_, hunshift⟩
 
 /-- **Uniform exponential bound transfers to the limit.**
 
