@@ -69,7 +69,7 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 03-01-PLAN.md — Loading skeleton, responsive two-column grid, theme-integrated confidence colors, shimmer animation
+- [x] 03-01-PLAN.md — Loading skeleton, responsive two-column grid, theme-integrated confidence colors, shimmer animation
 
 ### Phase 4: Trust Hierarchy
 **Goal**: Users can see and explore the L0-L5 trust hierarchy with live declaration counts

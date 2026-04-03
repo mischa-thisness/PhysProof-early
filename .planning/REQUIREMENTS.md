@@ -23,7 +23,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **TRUST-01**: Visual L0-L5 trust hierarchy showing Lean kernel, Mathlib, physics hypotheses, theorems, experimental data, validation levels
 - [ ] **TRUST-02**: Each trust level shows declaration count and can be drilled down to list actual declarations
 - [ ] **TRUST-03**: Scrollytelling sticky pyramid that builds layer-by-layer as reader scrolls through each level's narrative explanation
-- [ ] **TRUST-04**: Confidence gradient color system (kernel-verified green, Mathlib-backed blue-green, sorry'd-with-strategy amber, sorry'd-no-strategy red, contagion-poisoned dark red) applied consistently across all sections
+- [x] **TRUST-04**: Confidence gradient color system (kernel-verified green, Mathlib-backed blue-green, sorry'd-with-strategy amber, sorry'd-no-strategy red, contagion-poisoned dark red) applied consistently across all sections
 
 ### Empirical Coverage
 
@@ -54,9 +54,9 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **INFRA-01**: `/paradigm` route in Cloudflare Worker serving the page
 - [x] **INFRA-02**: `/api/paradigm` endpoint returning paradigm-data JSON from KV
 - [x] **INFRA-03**: Navigation link in main dashboard nav (5th tab: graph, live, journals, data, paradigm)
-- [ ] **INFRA-04**: Loading skeleton shown during KV fetch
-- [ ] **INFRA-05**: Responsive layout -- mobile-first, degrades gracefully (scrollytelling to static on small screens)
-- [ ] **INFRA-06**: Dark/light theme matching using existing CSS custom properties
+- [x] **INFRA-04**: Loading skeleton shown during KV fetch
+- [x] **INFRA-05**: Responsive layout -- mobile-first, degrades gracefully (scrollytelling to static on small screens)
+- [x] **INFRA-06**: Dark/light theme matching using existing CSS custom properties
 - [ ] **INFRA-07**: Page integrated into push-dashboard.sh sync pipeline
 
 ## v2 Requirements
@@ -112,7 +112,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TRUST-01 | Phase 4 | Pending |
 | TRUST-02 | Phase 4 | Pending |
 | TRUST-03 | Phase 9 | Pending |
-| TRUST-04 | Phase 3 | Pending |
+| TRUST-04 | Phase 3 | Complete |
 | EMP-01 | Phase 5 | Pending |
 | EMP-02 | Phase 5 | Pending |
 | EMP-03 | Phase 8 | Pending |
@@ -131,9 +131,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INFRA-01 | Phase 2 | Complete |
 | INFRA-02 | Phase 2 | Complete |
 | INFRA-03 | Phase 2 | Complete |
-| INFRA-04 | Phase 3 | Pending |
-| INFRA-05 | Phase 3 | Pending |
-| INFRA-06 | Phase 3 | Pending |
+| INFRA-04 | Phase 3 | Complete |
+| INFRA-05 | Phase 3 | Complete |
+| INFRA-06 | Phase 3 | Complete |
 | INFRA-07 | Phase 10 | Pending |
 
 **Coverage:**
