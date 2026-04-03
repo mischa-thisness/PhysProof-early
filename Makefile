@@ -2,7 +2,7 @@
 #
 # Usage: make help
 
-.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms
+.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives diagrams latex vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index build-dashboard validate-statements mathlib-gaps
 
@@ -32,12 +32,13 @@ help:
 	@echo ""
 	@echo "  Integrity"
 	@echo "  ─────────────────────────────────────────────────────────────"
-	@echo "  make integrity         Run ALL 16 standalone checks"
+	@echo "  make integrity         Run ALL 19 standalone checks"
 	@echo "  make vacuous           Detect vacuous declarations (UPDATE=1 to tag DB)"
 	@echo "  make lint              Run env_linters + compile custom linter"
 	@echo "    Individual: audit contagion deps sig-drift sorry-docs csimp"
 	@echo "                imports axioms envcheck proof-metrics noncomputable"
 	@echo "                struct-fields tautologies instance-sorrys vacuous-axioms"
+	@echo "                citation-lint dashboard-yaml-lint proof-chain-lint"
 	@echo "  make validate-statements  Validate theorem statements for plausibility"
 	@echo "  make mathlib-gaps         Track Mathlib features blocking PhysProof"
 	@echo ""
@@ -175,9 +176,9 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-integrity: audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms
+integrity: audit vacuous-update contagion deps sig-drift sorry-docs csimp lint imports axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint
 	@echo ""
-	@echo "Full integrity suite complete (17 standalone checks)."
+	@echo "Full integrity suite complete (19 standalone checks)."
 
 vacuous:
 ifdef UPDATE
@@ -237,6 +238,15 @@ instance-sorrys:
 
 vacuous-axioms:
 	@python3 scripts/vacuous-axiom-audit.py || true
+
+citation-lint:
+	@bash scripts/citation-lint.sh || true
+
+dashboard-yaml-lint:
+	@bash scripts/dashboard-yaml-lint.sh || true
+
+proof-chain-lint:
+	@python3 scripts/proof-chain-lint.py || true
 
 validate-statements:
 	@python3 scripts/validate-statements.py

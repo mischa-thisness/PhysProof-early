@@ -96,8 +96,8 @@ IFS='|' read -r TOTAL DONE READY BLOCKED STUCK <<< "$STATS"
 # ══════════════════════════════════════════════════════════════════════
 # STEPS 4-8: PARALLEL INTEGRITY CHECKS + DATA GATHERING
 #
-# 13 integrity checks are grouped into 3 waves by dependency:
-#   Wave 1 (12 checks): read-only on .lean/.sorry-db — fully parallel
+# 16 integrity checks are grouped into 3 waves by dependency:
+#   Wave 1 (15 checks): read-only on .lean/.sorry-db — fully parallel
 #   Wave 2 (4 checks): require clean build — parallel after Wave 1
 #   Wave 3 (1 check):  #lint compiles a .lean file — started early, overlaps Wave 2
 #
@@ -106,7 +106,7 @@ IFS='|' read -r TOTAL DONE READY BLOCKED STUCK <<< "$STATS"
 #
 # All jobs write output to $TMPDIR_SESSION/<name> temp files.
 # ══════════════════════════════════════════════════════════════════════
-echo "-> [4-8] Running integrity checks (16) + data gathering in parallel..."
+echo "-> [4-8] Running integrity checks (19) + data gathering in parallel..."
 
 # ── Wave 1 (no build dependency) + Steps 5-8 — all launched together ──
 
@@ -188,6 +188,24 @@ PID_INSTANCE_SORRYS=$!
 ) > "$TMPDIR_SESSION/vacuous-axioms.out" &
 PID_VACUOUS_AXIOMS=$!
 
+# 4p. Citation lint (sorry REFERENCE documentation coverage)
+(
+    bash scripts/citation-lint.sh --summary 2>/dev/null || echo "(citation lint failed)"
+) > "$TMPDIR_SESSION/citation-lint.out" &
+PID_CITATION_LINT=$!
+
+# 4q. Dashboard YAML lint (validate @dashboard headers)
+(
+    bash scripts/dashboard-yaml-lint.sh --summary 2>/dev/null || echo "(dashboard yaml lint failed)"
+) > "$TMPDIR_SESSION/dashboard-yaml-lint.out" &
+PID_DASHBOARD_YAML=$!
+
+# 4r. Proof chain lint (verify DAG matches sorry-db)
+(
+    python3 scripts/proof-chain-lint.py --summary 2>/dev/null || echo "(proof chain lint failed)"
+) > "$TMPDIR_SESSION/proof-chain-lint.out" &
+PID_PROOF_CHAIN=$!
+
 # 4i. #lint (Wave 3 — slowest check, start early so it overlaps everything)
 (
     bash scripts/run-lint.sh --summary 2>/dev/null || echo "(lint check failed)"
@@ -254,8 +272,11 @@ wait $PID_STRUCT_FIELDS || { echo "   (struct fields failed)"; PARALLEL_FAILURES
 wait $PID_TAUTOLOGIES || { echo "   (tautologies failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_INSTANCE_SORRYS || { echo "   (instance sorrys failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 wait $PID_VACUOUS_AXIOMS || { echo "   (vacuous axioms failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_CITATION_LINT  || { echo "   (citation lint failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_DASHBOARD_YAML || { echo "   (dashboard yaml lint failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
+wait $PID_PROOF_CHAIN    || { echo "   (proof chain lint failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 
-echo "   Wave 1 complete (13 checks)"
+echo "   Wave 1 complete (16 checks)"
 
 # Read Wave 1 results into variables
 AUDIT_SUMMARY=$(cat "$TMPDIR_SESSION/audit.out")
@@ -277,6 +298,9 @@ STRUCT_FIELDS_OUT=$(cat "$TMPDIR_SESSION/struct-fields.out")
 TAUTOLOGIES_OUT=$(cat "$TMPDIR_SESSION/tautologies.out")
 INSTANCE_SORRYS_OUT=$(cat "$TMPDIR_SESSION/instance-sorrys.out")
 VACUOUS_AXIOMS_OUT=$(cat "$TMPDIR_SESSION/vacuous-axioms.out")
+CITATION_LINT_OUT=$(cat "$TMPDIR_SESSION/citation-lint.out")
+DASHBOARD_YAML_OUT=$(cat "$TMPDIR_SESSION/dashboard-yaml-lint.out")
+PROOF_CHAIN_OUT=$(cat "$TMPDIR_SESSION/proof-chain-lint.out")
 
 # Steps 5-8 data gathering
 wait $PID_TARGETS     || { echo "   (targets failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
@@ -481,7 +505,7 @@ $([ -n "$BUILD_ERRORS" ] && echo "" && echo '```' && echo "$BUILD_ERRORS" && ech
 | Stuck | $STUCK |
 | Raw sorry tokens | $SORRY_COUNT |
 
-## Integrity check (17 dimensions)
+## Integrity check (20 dimensions)
 
 ### Audit scan (@audit tags)
 $AUDIT_SUMMARY
@@ -536,6 +560,15 @@ $INSTANCE_SORRYS_OUT
 
 ### Vacuous axiom audit (bare Prop fields in structures)
 $VACUOUS_AXIOMS_OUT
+
+### Citation lint (sorry REFERENCE coverage)
+$CITATION_LINT_OUT
+
+### Dashboard YAML lint (node header validation)
+$DASHBOARD_YAML_OUT
+
+### Proof chain lint (DAG vs sorry-db consistency)
+$PROOF_CHAIN_OUT
 
 ## Top proof targets (ranked by impact)
 $TARGETS

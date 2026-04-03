@@ -2438,6 +2438,14 @@ function _renderGraphInner(graphEl) {
     + '<feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>'
     + '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>'
     + '</filter>'
+    // Inner glow for validation nodes
+    + '<filter id="validation-inner-glow" x="-10%" y="-10%" width="120%" height="120%">'
+    + '<feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/>'
+    + '<feComponentTransfer in="blur" result="glow"><feFuncA type="linear" slope="0.4"/></feComponentTransfer>'
+    + '<feFlood flood-color="var(--amber)" result="color"/>'
+    + '<feComposite in="color" in2="glow" operator="in" result="colorGlow"/>'
+    + '<feComposite in="SourceGraphic" in2="colorGlow" operator="over"/>'
+    + '</filter>'
     // Phase background patterns (physics motifs)
     // Phase 0 - Primordial: binary digits
     + '<pattern id="phase-bg-0" patternUnits="userSpaceOnUse" width="60" height="40">'
@@ -2998,16 +3006,19 @@ function _renderGraphInner(graphEl) {
     var isAxiomNode = ns.isAxiom;
     var nw = nodeW, nh = nodeH, nrx = 5;
     if (ns.isValidation) {
-      nw = Math.round(nodeW * 0.78);
-      nh = Math.round(nodeH * 0.72);
-      nrx = Math.round(nh / 2);
+      nrx = 20;
     }
     svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+nrx+'"'
       + ' style="fill:'+ns.fill+';stroke:'+ns.stroke+';stroke-width:'+ns.strokeW+'"'
       + ns.dash +'/>';
+    // Validation inner glow overlay
+    if (ns.isValidation) {
+      svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+nrx+'"'
+        + ' style="fill:none;stroke:var(--amber);stroke-width:0.5;opacity:0.3" filter="url(#validation-inner-glow)"/>';
+    }
 
     // Sorry progress fill: colored rect from bottom showing completion ratio
-    if (n.phase !== 9 && !isPlanned && !ns.isValidation) {
+    if (n.phase !== 9 && !isPlanned) {
       var fillRatio = 0;
       if (n.status === 'done' && n.sorry === 0) {
         fillRatio = 1.0;
@@ -3024,8 +3035,10 @@ function _renderGraphInner(graphEl) {
       if (fillRatio > 0 && fillRatio < 1) {
         var fillH = Math.round(fillRatio * nodeH);
         var fillY = py - nodeH/2 + (nodeH - fillH);
-        svg += '<rect x="'+(px-nodeW/2+1)+'" y="'+fillY+'" width="'+(nodeW-2)+'" height="'+fillH+'" rx="4"'
-          + ' style="fill:'+phColor+';opacity:0.15"/>';
+        var fillRx = ns.isValidation ? 16 : 4;
+        var fillColor = ns.isValidation ? 'var(--amber)' : phColor;
+        svg += '<rect x="'+(px-nodeW/2+1)+'" y="'+fillY+'" width="'+(nodeW-2)+'" height="'+fillH+'" rx="'+fillRx+'"'
+          + ' style="fill:'+fillColor+';opacity:0.15"/>';
       }
     }
 
@@ -3043,7 +3056,8 @@ function _renderGraphInner(graphEl) {
     var dotCx = px-nw/2+10, dotCy = py-nh/2+10;
     var dotSize = 10;
     if (ns.isValidation) {
-      // no status icon for validation nodes — clean pill
+      // Flask/erlenmeyer glyph for validation nodes
+      svg += '<text x="'+dotCx+'" y="'+(dotCy+4)+'" text-anchor="middle" font-size="'+(dotSize+1)+'" style="fill:var(--amber);opacity:0.8">\u2697</text>';
     } else if (isActive && !isAudit) {
       svg += '<text x="'+dotCx+'" y="'+(dotCy+4)+'" text-anchor="middle" font-size="'+dotSize+'" class="node-spinner"'
         + ' style="opacity:0.7;animation:node-spin-color 3s linear infinite"'
@@ -3058,7 +3072,7 @@ function _renderGraphInner(graphEl) {
     var textFill = ns.isValidation ? 'var(--amber)' : ns.isSimulation ? 'var(--simulation-text)' : (isProvenNode && n.phase === 8) ? '#1a1200' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text2)' : 'var(--heading-color)';
     // Two-line label: split at word boundary near midpoint
     var fullLabel = n.label || '';
-    var maxLineChars = ns.isValidation ? (compact ? 11 : 14) : (compact ? 13 : 17);
+    var maxLineChars = compact ? 13 : 17;
     var line1 = fullLabel, line2 = '';
     if (fullLabel.length > maxLineChars) {
       // Find best split point (space nearest midpoint)
@@ -3081,12 +3095,12 @@ function _renderGraphInner(graphEl) {
         line1 = trunc(fullLabel, maxLineChars);
       }
     }
-    var textAnchor = ns.isValidation ? 'middle' : 'start';
-    var textX = ns.isValidation ? px : px - nw/2 + 19;
-    var textY1 = ns.isValidation ? (line2 ? py - 5 : py + 1) : (line2 ? py - nh/2 + 20 : py - nh/2 + 24);
-    var textY2 = ns.isValidation ? py + 7 : py - nh/2 + 31;
-    var fontW = n.milestone ? 600 : (ns.isValidation ? 500 : 400);
-    var nodeFontSize = ns.isValidation ? (compact ? 7.5 : 9) : fontSize;
+    var textAnchor = 'start';
+    var textX = px - nw/2 + 19;
+    var textY1 = line2 ? py - nh/2 + 20 : py - nh/2 + 24;
+    var textY2 = py - nh/2 + 31;
+    var fontW = n.milestone ? 600 : 400;
+    var nodeFontSize = fontSize;
     svg += '<text x="'+textX+'" y="'+textY1+'" font-size="'+nodeFontSize+'" style="fill:'+textFill+'"'
       + ' text-anchor="'+textAnchor+'"'
       + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="'+fontW+'">'
@@ -3098,28 +3112,38 @@ function _renderGraphInner(graphEl) {
         + esc(line2) + '</text>';
     }
 
-    // Validation nodes: skip sorry count, stars, evidence, session info — render clean pill
+    // Validation nodes: render full status like regular nodes but with validation style
     if (ns.isValidation) {
-      // Centered dependency info at bottom of pill
+      // Bottom-right: sorry count or status
+      var vBottomRight = (n.status === 'done' && n.sorry === 0) ? '\u2713 validated' : n.sorry + ' sorry';
+      var vBottomColor = (n.status === 'done' && n.sorry === 0) ? 'var(--amber)' : 'var(--text4)';
+      svg += '<text x="'+(px+nw/2-10)+'" y="'+(py+nh/2-5)+'" font-size="7" style="fill:'+vBottomColor+'" text-anchor="end"'
+        + ' font-weight="'+((n.status === 'done' && n.sorry === 0) ? '700' : '400')+'"'
+        + ' font-family="\\'JetBrains Mono\\', monospace">'+vBottomRight+'</text>';
+      // Bottom-left: difficulty stars
+      var vDiffLabel = {millennium:"\u2605\u2605\u2605\u2605\u2605", "very-hard":"\u2605\u2605\u2605\u2605", hard:"\u2605\u2605\u2605", medium:"\u2605\u2605", easy:"\u2605"};
+      svg += '<text x="'+(px-nw/2+10)+'" y="'+(py+nh/2-5)+'" font-size="6.5" style="fill:color-mix(in srgb, var(--amber) 50%, transparent)"'
+        + ' font-family="\\'JetBrains Mono\\', monospace">'+(vDiffLabel[n.difficulty] || "\u2605")+'</text>';
+      // Dependency info
       var depBlocks = n.blocks || [];
       var depBlockedBy = n.blockedBy || [];
-      if (depBlocks.length > 0 || depBlockedBy.length > 0) {
-        var depParts = [];
-        var cpMilestones = {ym_mass_gap:'YM', digital_physics:'DP', grand_unification:'GU', pregeometry_target:'PG'};
-        if (depBlocks.length > 0) {
-          var unblocksMilestone = null;
-          depBlocks.forEach(function(bid) { if (cpMilestones[bid]) unblocksMilestone = cpMilestones[bid]; });
-          depParts.push(unblocksMilestone ? '\u2192 ' + unblocksMilestone : '\u2192 ' + depBlocks.length);
-        }
-        if (depBlockedBy.length > 0) depParts.push(depBlockedBy.length + ' \u2192');
-        var depText = depParts.join('  ');
-        var depColor = depBlocks.some(function(bid) { return !!cpMilestones[bid]; }) ? 'var(--coral)' : 'color-mix(in srgb, var(--amber) 60%, transparent)';
-        svg += '<text x="'+px+'" y="'+(py+nh/2-6)+'" font-size="7" font-weight="600" style="fill:'+depColor+'" text-anchor="middle"'
-          + ' font-family="\\'JetBrains Mono\\', monospace">' + depText + '</text>';
+      var cpMilestones = {ym_mass_gap:'YM', digital_physics:'DP', grand_unification:'GU', pregeometry_target:'PG'};
+      var vDepInfoY = py + nh/2 - 16;
+      if (depBlockedBy.length > 0) {
+        var bLabel = depBlockedBy.length + ' \u2192';
+        svg += '<text x="'+(px-nw/2+10)+'" y="'+vDepInfoY+'" font-size="8" font-weight="600" style="fill:color-mix(in srgb, var(--amber) 60%, transparent)"'
+          + ' font-family="\\'JetBrains Mono\\', monospace">'+bLabel+'</text>';
       }
-      // Skip grounding overlay for validation nodes (they ARE grounding)
+      if (depBlocks.length > 0) {
+        var unblocksMilestone = null;
+        depBlocks.forEach(function(bid) { if (cpMilestones[bid]) unblocksMilestone = cpMilestones[bid]; });
+        var uLabel = unblocksMilestone ? '\u2192 ' + unblocksMilestone : '\u2192 ' + depBlocks.length;
+        var uColor = unblocksMilestone ? 'var(--coral)' : 'var(--text2)';
+        svg += '<text x="'+(px+nw/2-10)+'" y="'+vDepInfoY+'" font-size="8" font-weight="600" style="fill:'+uColor+'" text-anchor="end"'
+          + ' font-family="\\'JetBrains Mono\\', monospace">'+uLabel+'</text>';
+      }
       svg += '</g>';
-      return; // early return — skip all proof-node decorations below
+      return;
     }
 
     // Bottom-right label: audit gap/done vs sorry count

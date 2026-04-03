@@ -2998,3 +2998,352 @@
   "session_elapsed_min": 129,
   "ts": "2026-04-03T00:36:33"
 }
+[00:36:51] session_end | 139 | Comprehensive linting overhaul: implement 8 new linters (2 compile-time Lean + 4 new scripts + 2 enhanced), run full project audit, create prioritized action tracking.. 0 open, 0 done
+[00:36:52] context |  | 924182/7000000
+[00:36:52] limits |  | 5h:18/100/8588,7d:16/100/577388
+[00:36:53] vitals |  | {
+  "active_agents": 6,
+  "total_agents": 15,
+  "session_proofs": 2,
+  "sorrys_open": 133,
+  "sorrys_done": 501,
+  "build_status": "clean",
+  "build_age_s": 115,
+  "tokens_per_proof": 145955,
+  "proof_velocity_h": 0.9,
+  "max_agent_ctx_pct": 14,
+  "max_agent_name": "ae53e0986e4f",
+  "compressions": 0,
+  "contagion_count": 28,
+  "sorry_trajectory": [
+    131,
+    126,
+    124,
+    2,
+    126,
+    140,
+    129,
+    132,
+    134,
+    134
+  ],
+  "session_elapsed_min": 129,
+  "ts": "2026-04-03T00:36:52"
+}
+[00:40:46] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[00:40:47] lakebuild | full | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[00:40:47] context |  | 808501/6000000
+[00:40:48] limits |  | 5h:18/100/8353,7d:16/100/577153
+[00:40:48] vitals |  | {
+  "active_agents": 5,
+  "total_agents": 15,
+  "session_proofs": 2,
+  "sorrys_open": 133,
+  "sorrys_done": 501,
+  "build_status": "clean",
+  "build_age_s": 350,
+  "tokens_per_proof": 146368,
+  "proof_velocity_h": 0.9,
+  "max_agent_ctx_pct": 14,
+  "max_agent_name": "ae53e0986e4f",
+  "compressions": 0,
+  "contagion_count": 28,
+  "sorry_trajectory": [
+    131,
+    126,
+    124,
+    2,
+    126,
+    140,
+    129,
+    132,
+    134,
+    134
+  ],
+  "session_elapsed_min": 133,
+  "ts": "2026-04-03T00:40:48"
+}
+[00:41:32] context |  | 0/1000000
+[00:41:33] context |  | 64530/1000000
+[00:41:34] limits |  | 5h:18/100/8307,7d:16/100/577107
+[00:41:34] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 2,
+  "sorrys_open": 133,
+  "sorrys_done": 501,
+  "build_status": "clean",
+  "build_age_s": 396,
+  "tokens_per_proof": 1661,
+  "proof_velocity_h": 5.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 28,
+  "sorry_trajectory": [
+    131,
+    126,
+    124,
+    2,
+    126,
+    140,
+    129,
+    132,
+    134,
+    134
+  ],
+  "session_elapsed_min": 24,
+  "ts": "2026-04-03T00:41:34"
+}
+[00:41:35] build | 140 | session start: build clean
+[00:41:37] context |  | 682127/5000000
+[00:41:37] limits |  | 5h:18/100/8303,7d:16/100/577103
+[00:41:38] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 15,
+  "session_proofs": 2,
+  "sorrys_open": 133,
+  "sorrys_done": 501,
+  "build_status": "clean",
+  "build_age_s": 399,
+  "tokens_per_proof": 146368,
+  "proof_velocity_h": 0.9,
+  "max_agent_ctx_pct": 14,
+  "max_agent_name": "ae53e0986e4f",
+  "compressions": 0,
+  "contagion_count": 28,
+  "sorry_trajectory": [
+    131,
+    126,
+    124,
+    2,
+    126,
+    140,
+    129,
+    132,
+    134,
+    134
+  ],
+  "session_elapsed_min": 134,
+  "ts": "2026-04-03T00:41:37"
+}
+[00:41:53] session_start | Session 140 | Lint suite integration: wire 3 new checks into session integrity pipeline (Makefile, start-session.sh, CLAUDE.md), update all docs to reflect 20-dimension system
+[00:41:54] context |  | 682419/5000000
+[00:41:55] limits |  | 5h:18/100/8286,7d:16/100/577086
+[00:41:55] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 15,
+  "session_proofs": 0,
+  "sorrys_open": 133,
+  "sorrys_done": 501,
+  "build_status": "clean",
+  "build_age_s": 417,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 14,
+  "max_agent_name": "ae53e0986e4f",
+  "compressions": 0,
+  "contagion_count": 28,
+  "sorry_trajectory": [
+    131,
+    126,
+    124,
+    2,
+    126,
+    140,
+    129,
+    132,
+    134,
+    134
+  ],
+  "session_elapsed_min": 134,
+  "ts": "2026-04-03T00:41:55"
+}
+[00:42:51] context |  | 686140/5000000
+[00:42:51] limits |  | 5h:18/100/8229,7d:16/100/577029
+[00:42:52] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 15,
+  "session_proofs": 0,
+  "sorrys_open": 133,
+  "sorrys_done": 501,
+  "build_status": "clean",
+  "build_age_s": 473,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 14,
+  "max_agent_name": "ae53e0986e4f",
+  "compressions": 0,
+  "contagion_count": 28,
+  "sorry_trajectory": [
+    131,
+    126,
+    124,
+    2,
+    126,
+    140,
+    129,
+    132,
+    134,
+    134
+  ],
+  "session_elapsed_min": 135,
+  "ts": "2026-04-03T00:42:51"
+}
+[00:44:05] context |  | 693918/5000000
+[00:44:05] limits |  | 5h:18/100/8155,7d:16/100/576955
+[00:44:06] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 15,
+  "session_proofs": 0,
+  "sorrys_open": 133,
+  "sorrys_done": 501,
+  "build_status": "clean",
+  "build_age_s": 547,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 14,
+  "max_agent_name": "ae53e0986e4f",
+  "compressions": 0,
+  "contagion_count": 28,
+  "sorry_trajectory": [
+    131,
+    126,
+    124,
+    2,
+    126,
+    140,
+    129,
+    132,
+    134,
+    134
+  ],
+  "session_elapsed_min": 136,
+  "ts": "2026-04-03T00:44:05"
+}
+[00:45:19] context |  | 68872/1000000
+[00:45:20] limits |  | 5h:18/100/8081,7d:16/100/576881
+[00:45:20] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 133,
+  "sorrys_done": 501,
+  "build_status": "clean",
+  "build_age_s": 622,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 28,
+  "sorry_trajectory": [
+    131,
+    126,
+    124,
+    2,
+    126,
+    140,
+    129,
+    132,
+    134,
+    134
+  ],
+  "session_elapsed_min": 27,
+  "ts": "2026-04-03T00:45:20"
+}
+[00:46:33] context |  | 81045/1000000
+[00:46:34] limits |  | 5h:18/100/8007,7d:16/100/576807
+[00:46:35] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 133,
+  "sorrys_done": 501,
+  "build_status": "clean",
+  "build_age_s": 696,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 28,
+  "sorry_trajectory": [
+    131,
+    126,
+    124,
+    2,
+    126,
+    140,
+    129,
+    132,
+    134,
+    134
+  ],
+  "session_elapsed_min": 29,
+  "ts": "2026-04-03T00:46:34"
+}
+[00:47:48] context |  | 549583/4000000
+[00:47:49] limits |  | 5h:18/100/7932,7d:16/100/576732
+[00:47:50] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 15,
+  "session_proofs": 0,
+  "sorrys_open": 133,
+  "sorrys_done": 501,
+  "build_status": "clean",
+  "build_age_s": 771,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 14,
+  "max_agent_name": "ae53e0986e4f",
+  "compressions": 0,
+  "contagion_count": 28,
+  "sorry_trajectory": [
+    131,
+    126,
+    124,
+    2,
+    126,
+    140,
+    129,
+    132,
+    134,
+    134
+  ],
+  "session_elapsed_min": 140,
+  "ts": "2026-04-03T00:47:49"
+}
+[00:49:03] context |  | 552965/4000000
+[00:49:03] limits |  | 5h:18/100/7857,7d:16/100/576657
+[00:49:04] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 133,
+  "sorrys_done": 501,
+  "build_status": "clean",
+  "build_age_s": 845,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 28,
+  "sorry_trajectory": [
+    131,
+    126,
+    124,
+    2,
+    126,
+    140,
+    129,
+    132,
+    134,
+    134
+  ],
+  "session_elapsed_min": 19,
+  "ts": "2026-04-03T00:49:03"
+}
