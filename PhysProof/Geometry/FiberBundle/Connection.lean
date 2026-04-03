@@ -129,8 +129,10 @@ structure LieAlgValued1Form
   -- fix:add_smooth_1form_condition
   -- reason:smooth field is True -- smoothness of 1-form not enforced
   -- (placeholder TangentData lacks manifold structure)
-  -- gemini-suggest: Replace 'True' with a rigorous `Smooth` condition using `Mathlib.Geometry.Manifold.ContMDiff` and `TangentBundle`.
-  -- STATUS: ACCEPTED — needs sorry'd real smoothness type, not True. Mathlib path: Mathlib.Geometry.Manifold.ContMDiff
+  -- gemini-suggest: Replace 'True' with a rigorous `Smooth` condition
+  --   using `Mathlib.Geometry.Manifold.ContMDiff` and `TangentBundle`.
+  -- STATUS: ACCEPTED — needs sorry'd real smoothness type, not True.
+  --   Mathlib path: Mathlib.Geometry.Manifold.ContMDiff
   smooth : True := trivial
 
 /-- The adjoint action Ad : G → Aut(𝔤) as a placeholder function.
@@ -152,7 +154,7 @@ def adjointAction
 def fundamentalVectorField
     {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
-    (PB : PrincipalBundle G P M)
+    (_PB : PrincipalBundle G P M)
     (ξ : LieAlgebraOf G) (p : P) : TangentData P :=
   -- In the placeholder framework, TangentData and LieAlgebraOf both carry
   -- `coords : ℕ → ℝ`.  The fundamental vector field ξ_P(p) = d/dt|₀ (exp(tξ) · p)
