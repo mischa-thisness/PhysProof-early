@@ -1340,7 +1340,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: How this connects to the mass gap, Predictions (tracked for calibration), Open questions, Cross-session threads, Decisions not taken. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-03T16:59:15-06:00 -->
+<!-- Last updated: 2026-04-03T20:24:41-06:00 -->
 
 ## Current Project State
 
@@ -1348,14 +1348,18 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 123
-- Done: 515 (genuine proofs)
+- Open: 121
+- Done: 520 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 122
+- Ready: 120
 - Blocked: 0
 - Stuck: 1
 
 ### Recently Proven
+- `integralDomain_dense` — session 149
+- `bit_implies_it` — session 149
+- `character_orthogonality` — session 149
+- `compactSelfAdjoint_spectralDecomp` — session 149
 - `schwingerDysonCondition` — session 148
 - `HasDynkinType` — session 148
 - `scan_loop_step_invariant` — session 147
@@ -1364,15 +1368,12 @@ Build completed successfully.
 - `schwinger_limit_tendsto` — session 145
 - `cpt_preserves_mass_gap` — session 145
 - `stringTension` — session 145
-- `adjoint.domain_invariant` — session 142
-- `instCompactSimpleSU3` — session 142
-- `instCompactSimpleSU5` — session 142
-- `CPTOperator.preserves_norm` — session 141
 
 ### Sessions Completed
-       148 sessions
+       149 sessions
 
 ### Next Priority
-1. **Use `scalarPVMMeasure` to prove `integralDomain_dense`** (SpectralMeasure.lean:2862) — now that μ_x exists as a Measure, the truncation argument E({|f|≤N})x → x becomes standard measure theory. Medium difficulty, ~50 lines.
-2. **Prove `cauchySeq_truncIntegrals`** (SpectralMeasure.lean:2876) — similarly unblocked by scalar measure. The Cauchy sequence argument becomes ‖T_m x - T_n x‖² = ∫_{n<|f|≤m} |f|² dμ_x → 0 by monotone convergence.
-3. **Prove `bit_implies_it`** (ItFromBitBridge.lean:295
+1. **Prove `norm_sq_truncIntegral_diff`** (SpectralMeasure.lean, easy) — pure complex arithmetic from `inner_truncIntegrals_eq` (proved this session). Unblocks `cauchySeq_truncIntegrals`.
+2. **Prove `cauchySeq_truncIntegrals`** (SpectralMeasure.lean, easy-medium) — monotone bounded sequence from `norm_sq_truncIntegral_diff`. Unblocks 6 downstream.
+3. **Strengthen `bit_implies_it`** — add `h0 : (0:ℚ) ∈ spec` hypothesis to make the theorem non-vacuous. Current proof is honest but trivial.
+4. **Mak

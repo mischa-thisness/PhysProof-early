@@ -9876,16 +9876,22 @@ async function fetchData(retries) {
     var newVitals = newData.sessionVitals;
     if (newVitals) {
       var existingVitals = document.querySelector('.session-vitals-widget');
-      if (existingVitals) {
-        var savedVitals = appData ? appData.sessionVitals : null;
-        if (appData) appData.sessionVitals = newVitals;
-        var newVitalsHtml = renderSessionVitals();
-        if (newVitalsHtml) {
-          var vtmp = document.createElement('div');
-          vtmp.innerHTML = newVitalsHtml;
+      var savedVitals = appData ? appData.sessionVitals : null;
+      if (appData) appData.sessionVitals = newVitals;
+      var newVitalsHtml = renderSessionVitals();
+      if (appData) appData.sessionVitals = savedVitals || newVitals;
+      if (newVitalsHtml) {
+        var vtmp = document.createElement('div');
+        vtmp.innerHTML = newVitalsHtml;
+        if (existingVitals) {
           existingVitals.replaceWith(vtmp.firstChild);
+        } else {
+          // Widget didn't exist on initial render — insert before sysmetrics or event filters
+          var anchor = document.querySelector('.sysmetrics-widget') || document.getElementById('event-filters');
+          if (anchor) {
+            anchor.parentNode.insertBefore(vtmp.firstChild, anchor);
+          }
         }
-        if (appData) appData.sessionVitals = savedVitals || newVitals;
       }
     }
 
@@ -9896,17 +9902,22 @@ async function fetchData(retries) {
         || (newSm.length && oldSm.length && newSm[newSm.length-1].ts !== oldSm[oldSm.length-1].ts))) {
       if (appData) appData.sysmetrics = newSm;
       var existingWidget = document.querySelector('.sysmetrics-widget');
-      if (existingWidget) {
-        // Temporarily set appData.sysmetrics for the render function
-        var savedSm = appData ? appData.sysmetrics : null;
-        if (appData) appData.sysmetrics = newSm;
-        var newHtml = renderSysmetricsWidget();
-        if (newHtml) {
-          var tmp = document.createElement('div');
-          tmp.innerHTML = newHtml;
+      var savedSm = appData ? appData.sysmetrics : null;
+      if (appData) appData.sysmetrics = newSm;
+      var newHtml = renderSysmetricsWidget();
+      if (appData) appData.sysmetrics = savedSm || newSm;
+      if (newHtml) {
+        var tmp = document.createElement('div');
+        tmp.innerHTML = newHtml;
+        if (existingWidget) {
           existingWidget.replaceWith(tmp.firstChild);
+        } else {
+          // Widget didn't exist on initial render — insert before event filters
+          var filtersEl = document.getElementById('event-filters');
+          if (filtersEl) {
+            filtersEl.parentNode.insertBefore(tmp.firstChild, filtersEl);
+          }
         }
-        if (appData) appData.sysmetrics = savedSm || newSm;
       }
     }
 

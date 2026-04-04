@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-03T19:08:57.819852",
+  "generated": "2026-04-03T20:24:40.858646",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -1641,21 +1641,21 @@
     },
     "quarkColorRep": {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1251,
+      "line": 1403,
       "kind": "def",
       "signature": "def quarkColorRep : LieGroupRep (SpecialUnitaryGroup 3) (EuclideanSpace \u2102 (Fin 3)) := fundamentalRepSU 3 /",
       "hash": "6fe8b331437c677a"
     },
     "gluonRep": {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1263,
+      "line": 1415,
       "kind": "def",
       "signature": "def gluonRep : LieGroupRep (SpecialUnitaryGroup 3) (LieAlgebraOf (SpecialUnitaryGroup 3))",
       "hash": "af5447ec2af66aa2"
     },
     "gluonRep_dim": {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1286,
+      "line": 1438,
       "kind": "theorem",
       "signature": "theorem gluonRep_dim : DynkinType.dim (.A 2 (by omega)) = 8",
       "hash": "e7ecd972cac203dc"
@@ -2061,28 +2061,28 @@
     },
     "CompactSpectralDecomp": {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 191,
+      "line": 198,
       "kind": "structure",
-      "signature": "structure CompactSpectralDecomp (T : H \u2192L[\u2102] H) where /",
-      "hash": "37587f711a4be60c"
+      "signature": "structure CompactSpectralDecomp (n : \u2115) (T : H \u2192L[\u2102] H) where /",
+      "hash": "3208587f81bba4bb"
     },
     "compactSelfAdjoint_spectralDecomp": {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 206,
+      "line": 216,
       "kind": "theorem",
-      "signature": "theorem compactSelfAdjoint_spectralDecomp (T : H \u2192L[\u2102] H) (hcompact : IsCompactOperator T) (hsa : \u2200 x y : H, @inner \u2102 H _ (T x) y = @inner \u2102 H _ x (T y)) : Nonempty (CompactSpectralDecomp T)",
-      "hash": "48abf39a2b4a6331"
+      "signature": "theorem compactSelfAdjoint_spectralDecomp (T : H \u2192L[\u2102] H) (hcompact : IsCompactOperator T) (hsa : \u2200 x y : H, @inner \u2102 H _ (T x) y = @inner \u2102 H _ x (T y)) [FiniteDimensional \u2102 H] : Nonempty (CompactSpectralDecomp (Module.finrank \u2102 H) T)",
+      "hash": "35bb618d94e90e54"
     },
     "positiveSelfAdjoint_sqrtExists": {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 241,
+      "line": 249,
       "kind": "theorem",
       "signature": "theorem positiveSelfAdjoint_sqrtExists (T : H \u2192L[\u2102] H) (hcompact : IsCompactOperator T) (hsa : \u2200 x y : H, @inner \u2102 H _ (T x) y = @inner \u2102 H _ x (T y)) (hpos : \u2200 x : H, 0 \u2264 (@inner \u2102 H _ (T x) x : \u2102).re) : \u2203 A : H \u2192L[\u2102] H, (\u2200 x y : H, @inner \u2102 H _ (A x) y = @inner \u2102 H _ x (A y)) \u2227",
       "hash": "7abd5e64e063e24d"
     },
     "continuousKernel_hilbertSchmidtNorm_finite": {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 289,
+      "line": 297,
       "kind": "theorem",
       "signature": "theorem continuousKernel_hilbertSchmidtNorm_finite {X : Type*} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X] (\u03bc : MeasureTheory.Measure X) [MeasureTheory.IsFiniteMeasure \u03bc] (K : X \u2192 X \u2192 \u2102) (hK : Continuous (fun p : X \u00d7 X => K p.1 p.2)) : \u2203 (C : \u211d), 0 \u2264 C \u2227 \u2200 (x : X), \u222b (y : X), \u2016K x y\u2016 ^ 2 \u2202\u03bc \u2264 C",
       "hash": "a07fe7d88a1c6855"
@@ -3865,51 +3865,107 @@
       "signature": "private def indicatorBdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u211d \u2192 \u2102 := fun t => if \u2016f t\u2016 \u2264 (n : \u211d) then 1 else 0 private theorem indicatorBdd_bdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016indicatorBdd f n t\u2016 \u2264 C",
       "hash": "a2b1e6a255c3f760"
     },
+    "integralBounded_proof_irrel": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 3012,
+      "kind": "theorem",
+      "signature": "private theorem integralBounded_proof_irrel (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (h\u2081 h\u2082 : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) : integralBounded E f h\u2081 = integralBounded E f h\u2082",
+      "hash": "18e156b98b45b8c5"
+    },
+    "truncFun_mul_indicatorBdd_bdd": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 3024,
+      "kind": "theorem",
+      "signature": "private theorem truncFun_mul_indicatorBdd_bdd (f : \u211d \u2192 \u2102) (N : \u2115) (n : \u2115) (t : \u211d) : \u2016(truncFun f n * indicatorBdd f N) t\u2016 \u2264 (N : \u211d)",
+      "hash": "80d7e8a89c40787a"
+    },
+    "truncFun_mul_indicatorBdd_bdd'": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 3037,
+      "kind": "theorem",
+      "signature": "private theorem truncFun_mul_indicatorBdd_bdd' (f : \u211d \u2192 \u2102) (N : \u2115) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(truncFun f n * indicatorBdd f N) t\u2016 \u2264 C",
+      "hash": "6cf95469bf1727a4"
+    },
+    "integralBounded_indicatorBdd_in_domain": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 3047,
+      "kind": "theorem",
+      "signature": "private theorem integralBounded_indicatorBdd_in_domain (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (N : \u2115) (x : H) : (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N)) x \u2208 (integralDomain E f : Set H)",
+      "hash": "fd8407dd38dd677d"
+    },
+    "integralBounded_indicatorBdd_tendsto": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 3090,
+      "kind": "theorem",
+      "signature": "private theorem integralBounded_indicatorBdd_tendsto (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : H) : Filter.Tendsto (fun N : \u2115 => (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N)) x) Filter.atTop (nhds x)",
+      "hash": "8da91d3c6ea8ac3d"
+    },
     "integralDomain_dense": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3008,
+      "line": 3119,
       "kind": "theorem",
       "signature": "private theorem integralDomain_dense (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) : Dense ((integralDomain E f : Submodule \u2102 H) : Set H)",
       "hash": "04f8cbedb1eacbb8"
     },
+    "conj_truncFun_mul_eq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 3142,
+      "kind": "theorem",
+      "signature": "private theorem conj_truncFun_mul_eq (f : \u211d \u2192 \u2102) (n m : \u2115) (hnm : n \u2264 m) (t : \u211d) : starRingEnd \u2102 (truncFun f n t) * truncFun f m t = starRingEnd \u2102 (truncFun f n t) * truncFun f n t",
+      "hash": "28ee67a4151415d0"
+    },
+    "inner_truncIntegrals_eq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 3167,
+      "kind": "theorem",
+      "signature": "private theorem inner_truncIntegrals_eq (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : H) (n m : \u2115) (hnm : n \u2264 m) : @inner \u2102 H _ ((integralBounded E (truncFun f n) (truncFun_bdd f n)) x) ((integralBounded E (truncFun f m) (truncFun_bdd f m)) x) = (\u2016(integralBounded E (truncFun f n) (truncFun_bdd f n)) x\u2016 : \u2102) * \u2016(integralBounded E (truncFun f n) (truncFun_bdd f n)) x\u2016",
+      "hash": "117bdb33c7015cd3"
+    },
+    "norm_sq_truncIntegral_diff": {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 3221,
+      "kind": "theorem",
+      "signature": "private theorem norm_sq_truncIntegral_diff (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : H) (n m : \u2115) (hnm : n \u2264 m) : \u2016(integralBounded E (truncFun f m) (truncFun_bdd f m)) x - (integralBounded E (truncFun f n) (truncFun_bdd f n)) x\u2016 ^ 2 = \u2016(integralBounded E (truncFun f m) (truncFun_bdd f m)) x\u2016 ^ 2 - \u2016(integralBounded E (truncFun f n) (truncFun_bdd f n)) x\u2016 ^ 2",
+      "hash": "5c26f7a418a6f239"
+    },
     "cauchySeq_truncIntegrals": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3022,
+      "line": 3243,
       "kind": "theorem",
       "signature": "private theorem cauchySeq_truncIntegrals (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : H) (hx : x \u2208 (integralDomain E f : Set H)) : CauchySeq (fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n)) x)",
       "hash": "aca00f80a91c609b"
     },
     "integralUnbounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3089,
+      "line": 3318,
       "kind": "def",
       "signature": "noncomputable def integralUnbounded (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) : UnboundedOperator H where domain",
       "hash": "43b5dc5041fed7cb"
     },
     "SpectralMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3097,
+      "line": 3326,
       "kind": "structure",
       "signature": "structure SpectralMeasure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where pvm : ProjectionValuedMeasure H",
       "hash": "b44a6697b61a5127"
     },
     "HasMassGap": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3100,
+      "line": 3329,
       "kind": "def",
       "signature": "def HasMassGap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (\u0394 : \u211d) : Prop",
       "hash": "1b9cf4c749dee36e"
     },
     "ProjectionValuedMeasure4": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3106,
+      "line": 3335,
       "kind": "structure",
       "signature": "structure ProjectionValuedMeasure4 (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where proj : Set (Fin 4 \u2192 \u211d) \u2192 OrthogonalProjection H proj_empty : proj \u2205 = OrthogonalProjection.zero proj_univ : proj Set.univ = OrthogonalProjection.id proj_inter : \u2200 (S T : Set (Fin 4 \u2192 \u211d)), (proj (S \u2229 T)).toClm = (proj S).toClm.comp (proj T).toClm proj_iUnion_disjoint : \u2200 (f : \u2115 \u2192 Set (Fin 4 \u2192 \u211d)), Pairwise (Disjoint on f) \u2192 \u2200 (x : H), Filter.Tendsto (fun n => Finset.sum (Finset.ra",
       "hash": "31eb8dd33aeeba9e"
     },
     "JointSpectralMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3118,
+      "line": 3347,
       "kind": "structure",
       "signature": "structure JointSpectralMeasure {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (P : Fin 4 \u2192 UnboundedOperator H) (hsa : \u2200 \u03bc, (P \u03bc).IsSelfAdjoint) where pvm : ProjectionValuedMeasure4 H",
       "hash": "4abc9babaa17591a"
@@ -4637,91 +4693,91 @@
     },
     "norm_sq_unitaryOp_sub": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 988,
+      "line": 919,
       "kind": "theorem",
       "signature": "private theorem norm_sq_unitaryOp_sub (E : SpectralMeasure A hsa) (h : \u211d) (x : H) : \u2016(spectralUnitaryGroup E h).toClm x - x\u2016 ^ 2 = 2 * \u2016x\u2016 ^ 2 - 2 * RCLike.re (@inner \u2102 H _ x ((spectralUnitaryGroup E h).toClm x))",
       "hash": "ee59ec6414a6599a"
     },
     "spectralUnitaryGroup_strong_continuity": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1021,
+      "line": 952,
       "kind": "theorem",
       "signature": "theorem spectralUnitaryGroup_strong_continuity (E : SpectralMeasure A hsa) (x : H) : Continuous (fun t => (spectralUnitaryGroup E t).toClm x)",
       "hash": "1f1752bb602448f5"
     },
     "StronglyContUnitaryGroup.generator_isSymmetric": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1111,
+      "line": 1042,
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_isSymmetric (G : StronglyContUnitaryGroup H) : (StronglyContUnitaryGroup.generator G).IsSymmetric",
       "hash": "aa18de609c277772"
     },
     "exp_diff_quot_tendsto": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1172,
+      "line": 1103,
       "kind": "theorem",
       "signature": "private theorem exp_diff_quot_tendsto (\u03b1 : \u211d) : Filter.Tendsto (fun t : \u211d => (Complex.exp (Complex.I * (t : \u2102) * (\u03b1 : \u2102)) - 1) / (Complex.I * (t : \u2102))) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds (\u03b1 : \u2102))",
       "hash": "50e6dec2c4c5282f"
     },
     "exp_diff_quot_norm_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1230,
+      "line": 1161,
       "kind": "theorem",
       "signature": "private theorem exp_diff_quot_norm_le (\u03b1 : \u211d) (t : \u211d) (ht : t \u2260 0) : \u2016(Complex.exp (Complex.I * (t : \u2102) * (\u03b1 : \u2102)) - 1) / (Complex.I * (t : \u2102))\u2016 \u2264 |\u03b1|",
       "hash": "409400663f20142b"
     },
     "spectralGenerator_extends": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1259,
+      "line": 1190,
       "kind": "theorem",
       "signature": "theorem spectralGenerator_extends (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) : G.generator.IsExtensionOf A",
       "hash": "f7071447733d95ad"
     },
     "adjointDomain_antitone_of_extension": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1331,
+      "line": 1262,
       "kind": "theorem",
       "signature": "theorem adjointDomain_antitone_of_extension {S T : UnboundedOperator H} (hext : T.IsExtensionOf S) : (T.adjointDomain : Set H) \u2286 (S.adjointDomain : Set H)",
       "hash": "f90a4ac84d12d224"
     },
     "spectralGenerator_restriction": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1373,
+      "line": 1304,
       "kind": "theorem",
       "signature": "theorem spectralGenerator_restriction (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) : A.IsExtensionOf G.generator",
       "hash": "2584aadd9ed4a9bf"
     },
     "stones_theorem_forward": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1473,
+      "line": 1404,
       "kind": "theorem",
       "signature": "theorem stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint) (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) : \u2203 (G : StronglyContUnitaryGroup H), G.generator.IsExtensionOf A \u2227 A.IsExtensionOf G.generator",
       "hash": "fbc3523893c0189c"
     },
     "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1500,
+      "line": 1431,
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective (G : StronglyContUnitaryGroup H) : Function.Surjective ((G.generator).shiftByScalar (-Complex.I))",
       "hash": "6bf8275528ace274"
     },
     "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1718,
+      "line": 1649,
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective (G : StronglyContUnitaryGroup H) : Function.Surjective ((G.generator).shiftByScalar Complex.I)",
       "hash": "aaff76e027b8ba5f"
     },
     "stones_theorem_reverse": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1830,
+      "line": 1761,
       "kind": "theorem",
       "signature": "theorem stones_theorem_reverse (G : StronglyContUnitaryGroup H) : (StronglyContUnitaryGroup.generator G).IsSelfAdjoint",
       "hash": "00a9ce49285fd4e9"
     },
     "stones_theorem": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1945,
+      "line": 1876,
       "kind": "theorem",
       "signature": "theorem stones_theorem : \u2203 (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H),",
       "hash": "f52cf4ed0bef1352"
@@ -16472,58 +16528,65 @@
       "signature": "theorem transferMatrix_bounded (G : Type*) [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [CompactSimpleLieGroup G] (N : \u2115) (\u03b2 : \u211d) (h\u03b2 : 0 < \u03b2) : \u2203 (C : \u211d), 0 < C \u2227 C \u2264 1",
       "hash": "921cb32df254af8d"
     },
+    "transferMatrix_eigenvalue_le_one": {
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 645,
+      "kind": "theorem",
+      "signature": "theorem transferMatrix_eigenvalue_le_one {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (h\u03b2 : 0 < \u03b2) (r : \u211d) (hr : r \u2208 transferMatrix_eigenvalues (G",
+      "hash": "b9025419f3e8641c"
+    },
     "transferMatrix_eigenvalues_bddAbove": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 640,
+      "line": 678,
       "kind": "theorem",
       "signature": "theorem transferMatrix_eigenvalues_bddAbove {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (h\u03b2 : 0 < \u03b2) : BddAbove (transferMatrix_eigenvalues (G",
       "hash": "c94a8bb4f177d683"
     },
     "transferMatrix_largestEigenvalue_pos": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 670,
+      "line": 706,
       "kind": "theorem",
       "signature": "theorem transferMatrix_largestEigenvalue_pos {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (h\u03b2 : 0 < \u03b2) (hN : 0 < N) : 0 < transferMatrix_largestEigenvalue (G",
       "hash": "a3baa7c879ab465b"
     },
     "transferMatrix_secondEigenvalue_pos": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 717,
+      "line": 753,
       "kind": "theorem",
       "signature": "theorem transferMatrix_secondEigenvalue_pos {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (h\u03b2 : 0 < \u03b2) (hN : 0 < N) : 0 < transferMatrix_secondEigenvalue (G",
       "hash": "04c224370b784b8b"
     },
     "transferMatrix_eigenvalue_gap": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 769,
+      "line": 805,
       "kind": "theorem",
       "signature": "theorem transferMatrix_eigenvalue_gap {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (h\u03b2 : 0 < \u03b2) (hN : 0 < N) : transferMatrix_secondEigenvalue (G",
       "hash": "b8d8a89152aea6d9"
     },
     "massGap_pos_of_eigenvalue_gap": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 817,
+      "line": 853,
       "kind": "theorem",
       "signature": "theorem massGap_pos_of_eigenvalue_gap {ev\u2080 ev\u2081 a : \u211d} (hev\u2081_pos : 0 < ev\u2081) (hgap : ev\u2081 < ev\u2080) (ha : 0 < a) : 0 < -(1 / a) * Real.log (ev\u2081 / ev\u2080)",
       "hash": "5e423e688aee5196"
     },
     "lattice_massGap_pos": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 853,
+      "line": 889,
       "kind": "theorem",
       "signature": "theorem lattice_massGap_pos {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [CompactSimpleLieGroup G] (_N : \u2115) (_hN : 0 < _N) (_\u03b2 _a : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (_h\u03b2 : 0 < _\u03b2) (_ha : 0 < _a) : 0 < latticeMassGap (G",
       "hash": "d3a7ac79d801f1ee"
     },
     "lattice_massGap_uniform": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 887,
+      "line": 923,
       "kind": "theorem",
       "signature": "theorem lattice_massGap_uniform {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [CompactSimpleLieGroup G] (_N : \u2115) (_\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) : \u2203 \u0394\u2080 : \u211d, 0 < \u0394\u2080 \u2227 \u2200 a : \u211d, 0 < a \u2192 latticeMassGap (G",
       "hash": "f560f37ae96be124"
     },
     "lattice_to_wightman": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 938,
+      "line": 974,
       "kind": "theorem",
       "signature": "theorem lattice_to_wightman {G : Type*} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394",
       "hash": "8b3d2f99e3e78c06"

@@ -1461,5 +1461,6 @@ assert_no_sorry character_at_one
 assert_no_sorry character_conj_class
 assert_no_sorry character_trivial
 -- mkRotationSU is private, cannot be referenced by assert_no_sorry
+assert_no_sorry character_orthogonality
 end PhysProof
 -- ============================================================

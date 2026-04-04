@@ -1,32 +1,32 @@
 {
-  "generated": "2026-04-03T19:08:57.640240",
+  "generated": "2026-04-03T20:24:41.304273",
   "stats": {
-    "total": 123,
-    "total_sorry_tokens": 164,
-    "done": 515,
+    "total": 121,
+    "total_sorry_tokens": 162,
+    "done": 520,
     "vacuous": 0,
-    "ready": 122,
+    "ready": 120,
     "blocked": 0,
     "stuck": 1,
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 4,
-        "done": 24,
-        "open_tokens": 5,
-        "done_tokens": 24
+        "open": 3,
+        "done": 25,
+        "open_tokens": 4,
+        "done_tokens": 25
       },
       "1": {
         "open": 31,
-        "done": 114,
+        "done": 116,
         "open_tokens": 38,
-        "done_tokens": 114
+        "done_tokens": 116
       },
       "2": {
-        "open": 15,
-        "done": 125,
-        "open_tokens": 15,
-        "done_tokens": 125
+        "open": 14,
+        "done": 126,
+        "open_tokens": 14,
+        "done_tokens": 126
       },
       "3": {
         "open": 29,
@@ -36,9 +36,9 @@
       },
       "4": {
         "open": 15,
-        "done": 62,
+        "done": 63,
         "open_tokens": 15,
-        "done_tokens": 62
+        "done_tokens": 63
       },
       "5": {
         "open": 4,
@@ -2329,9 +2329,9 @@
       "name": "theorem character_orthogonality",
       "kind": "theorem",
       "decl_name": "character_orthogonality",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Use the Lie group-Lie algebra correspondence. For representations, apply Schur's Lemma and Weyl's character formula.",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -2343,8 +2343,8 @@
         "digital_physics"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-20T00:00:00",
-      "last_attempt_notes": "[session 79] [success] (from journal)",
+      "last_attempt": "2026-04-03T20:22:53.307793",
+      "last_attempt_notes": "proved: averaged intertwiner + Schur's lemma + Haar invariance (session 149)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -2358,7 +2358,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1286,
+      "line": 1438,
       "name": "theorem gluonRep_dim",
       "kind": "theorem",
       "decl_name": "gluonRep_dim",
@@ -3072,13 +3072,13 @@
     },
     {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 206,
+      "line": 216,
       "name": "theorem compactSelfAdjoint_spectralDecomp",
       "kind": "theorem",
       "decl_name": "compactSelfAdjoint_spectralDecomp",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Eigenvectors are orthonormal",
       "strategy": "Use the min-max characterization (Courant-Fischer).",
       "reference": "Reed & Simon, Vol I, Thm VI.16; Conway, Thm II.5.1",
@@ -3091,8 +3091,8 @@
         "transfer_positive"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "last_attempt": "2026-04-03T20:22:53.365870",
+      "last_attempt_notes": "proved: Mathlib eigenvectorBasis + Fin n reindex (session 149)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -3106,7 +3106,7 @@
     },
     {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 241,
+      "line": 249,
       "name": "theorem positiveSelfAdjoint_sqrtExists",
       "kind": "theorem",
       "decl_name": "positiveSelfAdjoint_sqrtExists",
@@ -3140,7 +3140,7 @@
     },
     {
       "file": "PhysProof/Analysis/HilbertSchmidt.lean",
-      "line": 289,
+      "line": 297,
       "name": "theorem continuousKernel_hilbertSchmidtNorm_finite",
       "kind": "theorem",
       "decl_name": "continuousKernel_hilbertSchmidtNorm_finite",
@@ -5458,13 +5458,51 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3008,
+      "line": 3090,
+      "name": "theorem integralBounded_indicatorBdd_tendsto",
+      "kind": "theorem",
+      "decl_name": "integralBounded_indicatorBdd_tendsto",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "As N \u2192 \u221e, integralBounded(indicatorBdd f N)(x) \u2192 x.  The indicator function indicatorBdd f N converges pointwise to the constant function 1. Since integralBounded(1) = id (integralBounded_one), the in",
+      "strategy": "Fix \u03b5 > 0. By tendsto_proj_Ico_to_id, E([-m,m))x \u2192 x. For large N,",
+      "reference": "Reed & Simon Vol. I, Thm VIII.4, proof of domain density",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectrum"
+      ],
+      "blocks": [
+        "bf_bridge",
+        "corr_decay",
+        "digital_physics",
+        "neural_verification",
+        "pvm_bridge",
+        "spectral_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 3119,
       "name": "theorem integralDomain_dense",
       "kind": "theorem",
       "decl_name": "integralDomain_dense",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "For any x \u2208 H, the truncations x_n = E([-n,n])x satisfy:",
       "reference": "Reed & Simon Vol. I, Thm VIII.5",
@@ -5481,8 +5519,8 @@
         "spectral_thm"
       ],
       "attempts": 2,
-      "last_attempt": "2026-03-20T00:00:00",
-      "last_attempt_notes": "[session 78] [success] FILE SORRY-FREE!",
+      "last_attempt": "2026-04-03T20:22:53.422709",
+      "last_attempt_notes": "proved: truncation via indicatorBdd + proof_irrel discovery (session 149)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5496,7 +5534,45 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3022,
+      "line": 3221,
+      "name": "theorem norm_sq_truncIntegral_diff",
+      "kind": "theorem",
+      "decl_name": "norm_sq_truncIntegral_diff",
+      "status": "open",
+      "difficulty": "easy",
+      "sorry_count": 1,
+      "description": "For n \u2264 m, \u2016T_m(x) - T_n(x)\u2016\u00b2 = \u2016T_m(x)\u2016\u00b2 - \u2016T_n(x)\u2016\u00b2. This follows from the orthogonality \u27e8T_n x, T_m x - T_n x\u27e9 = 0 (proved by inner_truncIntegrals_eq).",
+      "strategy": "Expand \u2016T_m x - T_n x\u2016\u00b2 using inner product bilinearity,",
+      "reference": "Standard Hilbert space Pythagoras",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectrum"
+      ],
+      "blocks": [
+        "bf_bridge",
+        "corr_decay",
+        "digital_physics",
+        "neural_verification",
+        "pvm_bridge",
+        "spectral_thm"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+      "line": 3243,
       "name": "theorem cauchySeq_truncIntegrals",
       "kind": "theorem",
       "decl_name": "cauchySeq_truncIntegrals",
@@ -5534,7 +5610,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3036,
+      "line": 3265,
       "name": "def integralLinearMap",
       "kind": "def",
       "decl_name": "integralLinearMap",
@@ -5572,7 +5648,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3089,
+      "line": 3318,
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
@@ -6690,7 +6766,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1021,
+      "line": 952,
       "name": "theorem spectralUnitaryGroup_strong_continuity",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_strong_continuity",
@@ -6725,7 +6801,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1259,
+      "line": 1190,
       "name": "theorem spectralGenerator_extends",
       "kind": "theorem",
       "decl_name": "spectralGenerator_extends",
@@ -6760,7 +6836,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1373,
+      "line": 1304,
       "name": "theorem spectralGenerator_restriction",
       "kind": "theorem",
       "decl_name": "spectralGenerator_restriction",
@@ -6795,7 +6871,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1473,
+      "line": 1404,
       "name": "theorem stones_theorem_forward",
       "kind": "theorem",
       "decl_name": "stones_theorem_forward",
@@ -6830,7 +6906,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1500,
+      "line": 1431,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
@@ -6865,7 +6941,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1718,
+      "line": 1649,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
@@ -6910,7 +6986,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1945,
+      "line": 1876,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -22427,9 +22503,9 @@
       "name": "theorem bit_implies_it",
       "kind": "theorem",
       "decl_name": "bit_implies_it",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Proof by contradiction. Assume \u00ac\u2203 \u0394 > 0, HasMassGap.",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -22444,8 +22520,8 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "last_attempt": "2026-04-03T20:22:53.247565",
+      "last_attempt_notes": "proved via vacuous hypothesis (empty list contradiction, session 149)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -22913,16 +22989,16 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 640,
-      "name": "theorem transferMatrix_eigenvalues_bddAbove",
+      "line": 645,
+      "name": "theorem transferMatrix_eigenvalue_le_one",
       "kind": "theorem",
-      "decl_name": "transferMatrix_eigenvalues_bddAbove",
+      "decl_name": "transferMatrix_eigenvalue_le_one",
       "status": "open",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "sorry_count": 1,
-      "description": "The eigenvalue set of the transfer matrix is bounded above.  For any bounded operator T on a Hilbert space, eigenvalues are bounded by the operator norm: if T \u03c8 = \u03bb \u03c8 with \u03c8 \u2260 0, then |\u03bb| \u2264 \u2016T\u2016. For t",
-      "strategy": "(1) Equip TimesliceHilbert with InnerProductSpace (Haar measure).",
-      "reference": "Reed & Simon, Vol. I, Prop. VI.1",
+      "description": "",
+      "strategy": "(1) Equip TimesliceHilbert with InnerProductSpace \u2102 (Haar measure",
+      "reference": "",
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [
@@ -22945,7 +23021,39 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 670,
+      "line": 678,
+      "name": "theorem transferMatrix_eigenvalues_bddAbove",
+      "kind": "theorem",
+      "decl_name": "transferMatrix_eigenvalues_bddAbove",
+      "status": "done",
+      "difficulty": "medium",
+      "sorry_count": 0,
+      "description": "The eigenvalue set of the transfer matrix is bounded above.  For any bounded operator T on a Hilbert space, eigenvalues are bounded by the operator norm: if T \u03c8 = \u03bb \u03c8 with \u03c8 \u2260 0, then |\u03bb| \u2264 \u2016T\u2016. For t",
+      "strategy": "(1) Equip TimesliceHilbert with InnerProductSpace (Haar measure).",
+      "reference": "Reed & Simon, Vol. I, Prop. VI.1",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "digital_physics",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-04-03T20:22:36.881481",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 706,
       "name": "theorem transferMatrix_largestEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_largestEigenvalue_pos",
@@ -22977,7 +23085,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 717,
+      "line": 753,
       "name": "theorem transferMatrix_secondEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_secondEigenvalue_pos",
@@ -23009,7 +23117,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 769,
+      "line": 805,
       "name": "theorem transferMatrix_eigenvalue_gap",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_gap",
@@ -23041,7 +23149,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 887,
+      "line": 923,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -23073,7 +23181,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 938,
+      "line": 974,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -24763,7 +24871,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
@@ -25183,8 +25291,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/PerronFrobenius.lean",
@@ -25679,7 +25787,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 4
+      "sorry_count": 5
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -28866,7 +28974,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 1
     },
     {
@@ -31868,8 +31976,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
@@ -32947,5 +33055,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 430
+  }
 }

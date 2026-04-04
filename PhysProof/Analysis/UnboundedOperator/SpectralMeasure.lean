@@ -3399,5 +3399,6 @@ assert_no_sorry ProjectionValuedMeasure.norm_pvmIntegralMap_le
 -- skip: transitive sorry via stepApprox_convergence
 assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox_fixed
 assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_eq
+assert_no_sorry ProjectionValuedMeasure.integralDomain_dense
 end PhysProof
 -- ============================================================

@@ -1029,5 +1029,6 @@ assert_no_sorry sSup_sdiff_singleton_lt_of_bound
 -- transferMatrix_eigenvalues_bddAbove: proved via transferMatrix_eigenvalue_le_one
 -- transferMatrix_eigenvalue_le_one: sorry'd (needs InnerProductSpace)
 -- latticeHamiltonian transitively depends on sorry'd operatorLogTransferMatrix
+assert_no_sorry transferMatrix_eigenvalues_bddAbove
 end PhysProof
 -- ============================================================

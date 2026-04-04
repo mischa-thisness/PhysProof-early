@@ -79,7 +79,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/mid-session-checkpoint.sh",
+            "command": "bash \"$(git rev-parse --show-toplevel)/.claude/hooks/mid-session-checkpoint.sh\"",
             "timeout": 10,
             "statusMessage": "Session checkpoint..."
           }
