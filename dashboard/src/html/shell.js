@@ -6346,7 +6346,8 @@ function renderValidationResults(data) {
 }
 
 // ==============================================// Prediction Widget (EMP-05) — "Place your bets"
-// =======================================function computeExperimentCounts(data) {
+// =======================================
+function computeExperimentCounts(data) {
   var vr = data.validation_results || [];
   var totalExperiments = 0;
   var passingExperiments = 0;
@@ -6860,10 +6861,10 @@ function renderContagionExplorer(data) {
   }
   return '<div class="contagion-explorer">'
     + '<h3 class="contagion-title">Contagion Explorer</h3>'
-    + '<p class="contagion-subtitle">Click any sorry\u0027d node to see the poison spread downstream</p>'
+    + '<p class="contagion-subtitle">Click any sorry\\u0027d node to see the poison spread downstream</p>'
     + '<div class="contagion-graph-container"></div>'
     + '<div class="contagion-info-panel">'
-    + '<span class="contagion-info-hint">' + sorryCount + ' sorry\u0027d nodes. Click one to trace the cascade.</span>'
+    + '<span class="contagion-info-hint">' + sorryCount + ' sorry\\u0027d nodes. Click one to trace the cascade.</span>'
     + '</div>'
     + '</div>';
 }
@@ -7357,7 +7358,6 @@ function buildHealthExpandContent(metric, data) {
 
   return '<div class="health-expand-row" style="color:var(--text3)">No details available.</div>';
 }
-<<<<<<< Updated upstream
 
 // =====================================================// Empirical Coverage Map (Phase 8, Plan 01, EMP-03/EMP-04)
 
@@ -7700,7 +7700,8 @@ function resetCoverageHighlight(node, link, labels, groundingColor) {
 }
 
 // ==============================================// Trust Hierarchy Pyramid (restored from dcd16b36)
-// ==============================================var _trustLevelsCache = null;
+// ==============================================
+var _trustLevelsCache = null;
 var _trustPanelKeyHandler = null;
 
 var TRUST_COLOR_MAP = ['trust-kernel', 'trust-mathlib', 'trust-proved', 'trust-proved', 'trust-sorry', 'trust-sorry'];
@@ -8000,74 +8001,10 @@ function toggleDeclDetail(entryEl) {
   }
 }
 
-// ==============================================// Paradigm Content Renderer
-// =======================================function renderTrustHierarchy(data) {
-  if (!data || !data.trust_hierarchy || !data.trust_hierarchy.levels) {
-    return '<p style="color:var(--text2);margin:0;font-size:14px">Trust hierarchy data not available</p>';
-  }
+// ==============================================
+// Paradigm Content Renderer (freshness + layout)
+// ==============================================
 
-  var levels = data.trust_hierarchy.levels;
-  var total = data.trust_hierarchy.total_declarations || 0;
-
-  // Level narratives explaining each trust layer (from L5 at top to L0 at bottom)
-  var narratives = {
-    5: "Experimental validation \u2014 where theory meets measured reality. Each prediction checked against published data with DOIs.",
-    4: "Raw experimental data \u2014 measurements from real labs encoded as Lean definitions with uncertainty bounds.",
-    3: "Physics hypotheses \u2014 axiomatic structures like Wightman, Osterwalder-Schrader, and Haag-Kastler. The assumptions that make physics possible.",
-    2: "PhysProof definitions \u2014 the theorems, lemmas, and structures that formalize mathematical physics in Lean4.",
-    1: "Mathlib \u2014 thousands of proven lemmas from the mathematical community. Each import is a dependency on verified mathematics.",
-    0: "The Lean kernel \u2014 6000 lines of C++ that form the Trusted Computing Base. Everything above rests on this foundation."
-  };
-
-  // Trust level colors (mapped to CSS custom properties)
-  var trustColors = {
-    5: 'var(--trust-proved)',
-    4: 'var(--amber)',
-    3: 'var(--purple)',
-    2: 'var(--trust-sorry)',
-    1: 'var(--trust-mathlib)',
-    0: 'var(--trust-kernel)'
-  };
-
-  var html = '<div class="trust-pyramid-hero">'
-    + '<span class="trust-pyramid-total">' + total + '</span>'
-    + '<span class="trust-pyramid-total-label">declarations across 6 trust levels</span>'
-    + '</div>'
-    + '<div class="trust-pyramid" role="list" aria-label="Trust hierarchy levels">';
-
-  // Render levels from L5 (top) down to L0 (bottom) for scroll solidification order
-  for (var i = levels.length - 1; i >= 0; i--) {
-    var lvl = levels[i];
-    var L = lvl.level;
-    var doneCount = 0;
-    var openCount = 0;
-    if (lvl.by_status) {
-      doneCount = lvl.by_status.done || 0;
-      openCount = lvl.by_status.open || 0;
-    }
-    var barPct = lvl.count > 0 && doneCount > 0 ? Math.round((doneCount / lvl.count) * 100) : (L <= 1 ? 100 : 0);
-    var narrative = narratives[L] || '';
-
-    html += '<div class="trust-pyramid-level trust-pyramid-scrollstep" data-level="' + L + '" role="listitem"'
-      + ' style="border-left:3px solid ' + trustColors[L] + '">'
-      + '<div class="trust-pyramid-level-inner">'
-      + '<div class="trust-pyramid-left">'
-      + '<span class="trust-pyramid-badge" style="background:' + trustColors[L] + '">L' + L + '</span>'
-      + '<span class="trust-pyramid-name">' + esc(lvl.name) + '</span>'
-      + '</div>'
-      + '<div class="trust-pyramid-right">'
-      + '<div class="trust-mini-bar" style="background:linear-gradient(90deg,' + trustColors[L] + ' ' + barPct + '%,var(--bg2) ' + barPct + '%)"></div>'
-      + '<span class="trust-pyramid-count">' + lvl.count + '</span>'
-      + '</div>'
-      + '</div>'
-      + '<div class="trust-pyramid-narrative">'
-      + '<p class="trust-pyramid-narrative-text">' + narrative + '</p>'
-      + '</div>'
-      + '</div>';
-  }
-
-  html += '</div>';
-  return html;
 function computeFreshness(isoTimestamp) {
   if (!isoTimestamp) return null;
   var genDate = new Date(isoTimestamp);
