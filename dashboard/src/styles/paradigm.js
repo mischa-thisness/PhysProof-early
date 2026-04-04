@@ -154,6 +154,56 @@ export const PARADIGM_CSS = `
   color: var(--text3);
   margin-top: 16px;
 }
+.paradigm-narrative-heading {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin: 0 0 10px;
+  line-height: 1.3;
+}
+.paradigm-narrative-body {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.65;
+}
+.paradigm-narrative-body p {
+  margin: 0 0 12px;
+}
+.paradigm-narrative-body p:last-child {
+  margin-bottom: 0;
+}
+.paradigm-narrative-lead {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--heading-color);
+  line-height: 1.3;
+  margin: 0 0 14px;
+}
+.paradigm-narrative-stats {
+  font-size: 14px;
+  color: var(--text1);
+  padding: 10px 14px;
+  background: var(--bg2);
+  border-radius: 6px;
+  border-left: 3px solid var(--trust-proved);
+  line-height: 1.6;
+}
+.paradigm-narrative-stats code {
+  font-family: monospace;
+  font-size: 12px;
+  padding: 1px 5px;
+  background: var(--bg3);
+  border-radius: 3px;
+  color: var(--trust-sorry);
+}
+.paradigm-narrative-body code {
+  font-family: monospace;
+  font-size: 12px;
+  padding: 1px 5px;
+  background: var(--bg3);
+  border-radius: 3px;
+  color: var(--trust-sorry);
+}
 
 /* ==========================================================
    G. Trust color utility classes (TRUST-04)

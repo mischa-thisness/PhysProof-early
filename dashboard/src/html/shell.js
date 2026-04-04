@@ -6544,21 +6544,163 @@ function buildParadigmSkeleton() {
     + '</div>';
 }
 
+// ============================================================
+// Narrative helpers (Phase 6, Plan 02)
+// ============================================================
+
+function buildNarrativeSection(id, heading, bodyHtml) {
+  return '<div class="paradigm-narrative-section" id="nar-' + id + '">'
+    + (heading
+      ? '<h2 class="paradigm-narrative-heading">' + heading + '</h2>'
+      : '')
+    + '<div class="paradigm-narrative-body">' + bodyHtml + '</div>'
+    + '</div>';
+}
+
+function buildNarrativeContent(data) {
+  var doneCount = data.axiom_health ? (data.axiom_health.done_count || 0) : 0;
+  var openCount = data.axiom_health ? (data.axiom_health.sorry_count || 0) : 0;
+  var validationCount = data.validation_results
+    ? data.validation_results.length : 0;
+  var coveragePct = data.empirical_coverage
+    ? (data.empirical_coverage.coverage_percent || 0) : 0;
+  var contagionCount = data.axiom_health
+    ? (data.axiom_health.contagion_chains || 0) : 0;
+
+  // --- Section 1: Opening Manifesto ---
+  var manifesto = ''
+    + '<p class="paradigm-narrative-lead">'
+    + 'Physics has a trust problem.'
+    + '</p>'
+    + '<p>'
+    + 'Physicists derive. Experimentalists measure. '
+    + 'But nobody formally <em>verifies</em> the chain from '
+    + 'axiom to prediction to experiment. '
+    + 'Between the blackboard and the detector, there is a gap '
+    + 'where errors hide and assumptions go unexamined.'
+    + '</p>'
+    + '<p>'
+    + 'PhysProof closes that gap. It is the first project to '
+    + 'formally verify physics from foundations to experiment '
+    + 'using the Lean theorem prover \u2014 a tool that refuses '
+    + 'to accept anything it cannot prove from axioms.'
+    + '</p>'
+    + '<p>'
+    + 'Wheeler\u0027s "It from Bit" thesis holds that physical '
+    + 'reality emerges from information. PhysProof is the '
+    + 'computational realization of that dream: '
+    + 'every theorem exists as a machine-checked proof, '
+    + 'every claim on this page is backed by live codebase data, '
+    + 'and the verification itself is a physical computation '
+    + 'subject to the very laws it formalizes.'
+    + '</p>'
+    + '<p class="paradigm-narrative-stats">'
+    + '<strong>' + doneCount + '</strong> theorems formally verified. '
+    + '<strong>' + validationCount + '</strong> experimental '
+    + 'validations checked. '
+    + '<strong>' + openCount + '</strong> open conjectures '
+    + 'honestly tracked as <code>sorry</code>.'
+    + '</p>';
+
+  var sec1 = buildNarrativeSection(
+    'manifesto', '', manifesto
+  );
+
+  // --- Section 2: Trust Hierarchy Transition ---
+  var trustTransition = ''
+    + '<p>'
+    + 'Not all mathematical claims are created equal. '
+    + 'A theorem proved by the Lean kernel is more trustworthy '
+    + 'than a physicist\u0027s hypothesis, which is more trustworthy '
+    + 'than an unverified conjecture.'
+    + '</p>'
+    + '<p>'
+    + 'The pyramid on the right organizes every declaration in '
+    + 'PhysProof by its trust level \u2014 from kernel-verified '
+    + 'axioms at the base to experimental validations at the apex. '
+    + 'Click any level to drill into the declarations it contains.'
+    + '</p>';
+
+  var sec2 = buildNarrativeSection(
+    'trust-transition', 'Trust Is a Spectrum', trustTransition
+  );
+
+  // --- Section 3: Traditions Header ---
+  var traditionsIntro = ''
+    + '<p>'
+    + 'This isn\u0027t invented from scratch. Six research traditions '
+    + 'converge in PhysProof\u0027s methodology \u2014 each contributing '
+    + 'a principle that no single tradition could provide alone.'
+    + '</p>';
+
+  var sec3 = buildNarrativeSection(
+    'traditions', 'Standing on Shoulders', traditionsIntro
+  );
+
+  // --- Section 4: Validation Transition ---
+  var validationTransition = ''
+    + '<p>'
+    + 'Formal verification alone isn\u0027t enough. '
+    + 'A proof is only as good as its axioms. '
+    + 'We test our axioms against experimental reality \u2014 '
+    + 'real measurements from real labs, encoded as Lean definitions '
+    + 'with DOIs pointing to the original papers.'
+    + '</p>'
+    + '<p>'
+    + 'Each validation file takes a theoretical prediction and '
+    + 'checks it against published experimental data. '
+    + 'If the measurement falls within the predicted range, '
+    + 'the Lean kernel proves consistency. '
+    + 'If not, we know our axioms need revision.'
+    + '</p>';
+
+  var sec4 = buildNarrativeSection(
+    'validation-transition',
+    'Axioms Meet Reality',
+    validationTransition
+  );
+
+  // --- Section 5: Axiom Health Transition ---
+  var axiomHealthTransition = ''
+    + '<p>'
+    + 'Honesty is the methodology. '
+    + 'Every <code>sorry</code> \u2014 every unproved claim \u2014 '
+    + 'is tracked, traced, and displayed. '
+    + 'When a sorry\u0027d definition poisons downstream theorems, '
+    + 'the contagion chain is mapped automatically.'
+    + '</p>'
+    + '<p>'
+    + 'This isn\u0027t a weakness. It\u0027s the entire point. '
+    + 'A project that hides its gaps is a project you can\u0027t trust. '
+    + 'PhysProof shows you exactly what is proved, '
+    + 'what is assumed, and what the dependency chain looks like '
+    + 'between them.'
+    + '</p>';
+
+  var sec5 = buildNarrativeSection(
+    'axiom-health-transition',
+    'Radical Transparency',
+    axiomHealthTransition
+  );
+
+  return sec1 + sec2 + sec3 + sec4 + sec5;
+}
+
 function renderParadigmContent(content, data) {
   var doneCount = 0;
   var openCount = 0;
   var validationCount = 0;
   var generatedAt = '';
 
-  if (data.validation && data.validation.summary) {
-    validationCount = data.validation.summary.total_tests || 0;
+  if (data.validation_results) {
+    validationCount = data.validation_results.length || 0;
   }
-  if (data.axiom_health && data.axiom_health.summary) {
-    doneCount = data.axiom_health.summary.done || 0;
-    openCount = data.axiom_health.summary.open || 0;
+  if (data.axiom_health) {
+    doneCount = data.axiom_health.done_count || 0;
+    openCount = data.axiom_health.sorry_count || 0;
   }
-  if (data.generated_at) {
-    generatedAt = data.generated_at;
+  if (data.meta && data.meta.generated_at) {
+    generatedAt = data.meta.generated_at;
   }
 
   var subtitleText = (doneCount > 0 ? doneCount + ' proved theorems. ' : '')
@@ -6574,6 +6716,7 @@ function renderParadigmContent(content, data) {
     + '<h1 class="paradigm-hero-title">Empirically-Certified Formal Physics</h1>'
     + '<p class="paradigm-hero-subtitle">' + subtitleText + '</p>'
     + freshness
+    + buildNarrativeContent(data)
     + '</div>'
     + '<div class="paradigm-data-panels">'
     + buildContentSection('Validation Results', 'trust-proved', renderValidationResults(data))
