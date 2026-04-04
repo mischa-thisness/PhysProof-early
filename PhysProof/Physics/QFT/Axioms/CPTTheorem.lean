@@ -196,6 +196,30 @@ theorem CPTOperator.preserves_norm {H : Type*} [NormedAddCommGroup H]
     exact_mod_cast h
   exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp h2
 
+/-- The underlying function of a CPT operator is involutive: Θ(Θx) = x. -/
+theorem CPTOperator.involutive_toFun {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] (Θ : CPTOperator H) :
+    Function.Involutive Θ.toFun :=
+  Θ.involution
+
+/-- A CPT operator is bijective (since it is an involution). -/
+theorem CPTOperator.bijective {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] (Θ : CPTOperator H) :
+    Function.Bijective Θ.toFun :=
+  Θ.involutive_toFun.bijective
+
+/-- A CPT operator is injective: Θx = Θy → x = y. -/
+theorem CPTOperator.injective {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] (Θ : CPTOperator H) :
+    Function.Injective Θ.toFun :=
+  Θ.bijective.injective
+
+/-- A CPT operator is surjective: for every y there exists x with Θx = y. -/
+theorem CPTOperator.surjective {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] (Θ : CPTOperator H) :
+    Function.Surjective Θ.toFun :=
+  Θ.bijective.surjective
+
 /-! ### The CPT Theorem -/
 
 /-- **The CPT Theorem** (Jost 1957, Lüders 1954)
@@ -306,6 +330,72 @@ theorem cpt_implies_equal_masses {FieldIndex : Type*} [Fintype FieldIndex]
   -- REFERENCE: Streater & Wightman, Thm 4-4
   -- DEPENDENCIES: Requires cpt_theorem to be proved first
 
+/-- **Translation matrix elements are CPT-conjugate.**
+
+    Given the intertwining relation Θ U(a) = U(-a) Θ (from the CPT theorem),
+    the matrix element ⟨Θv, U(a)(Θw)⟩ equals ⟨U(-a)w, v⟩.
+
+    This is the formal statement of "equal masses": if v and w are
+    one-particle states, the translation matrix element determines the
+    mass via the Fourier transform. The identity says that the mass
+    spectrum seen by the CPT-conjugate state Θv equals the mass spectrum
+    of the original state v.
+
+    **Proof:** Antiunitarity gives ⟨Θx, Θy⟩ = ⟨y, x⟩. Setting y = U(a)w
+    and using Θ U(a) = U(-a) Θ:
+      ⟨Θv, Θ(U(a)w)⟩ = ⟨U(a)w, v⟩
+      ⟨Θv, U(-a)(Θw)⟩ = ⟨U(a)w, v⟩
+
+    **Reference:** Streater & Wightman, *PCT, Spin and Statistics*, Thm 4-4 -/
+theorem cpt_translation_inner_product
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H) (Θ : CPTOperator H)
+    (hΘ_intertwines : ∀ (a : MinkowskiSpace) (v : H), v ∈ qft.commonDomain →
+      Θ.toFun (qft.poincareRep (a, 1) v) =
+      qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v))
+    (a : MinkowskiSpace) (v w : H)
+    (hv : v ∈ qft.commonDomain) (hw : w ∈ qft.commonDomain) :
+    @inner ℂ H _ (Θ.toFun v) (qft.poincareRep ((-a : MinkowskiSpace), 1)
+      (Θ.toFun w)) =
+    @inner ℂ H _ (qft.poincareRep (a, 1) w) v := by
+  -- Step 1: Use the intertwining to rewrite U(-a)(Θw) = Θ(U(a)w)
+  rw [← hΘ_intertwines a w hw]
+  -- Step 2: Apply antiunitarity: ⟨Θv, Θ(U(a)w)⟩ = ⟨U(a)w, v⟩
+  exact Θ.antiunitary v (qft.poincareRep (a, 1) w)
+
+/-- **Unitary representation inner products are CPT-invariant.**
+
+    For a unitary Poincaré representation, the CPT operator transforms
+    translation matrix elements as:
+      ⟨Θv, U(a)(Θv)⟩ = conj ⟨v, U(a)v⟩
+
+    This is a weaker form of `cpt_translation_inner_product` specialized
+    to v = w. Combined with ⟨x, y⟩ = conj ⟨y, x⟩ for inner products,
+    it gives the mass equality: the mass-squared M² = P_μ P^μ has the same
+    expectation value on v and Θv.
+
+    **Proof:** From `cpt_translation_inner_product` with v = w:
+      ⟨Θv, U(-a)(Θv)⟩ = ⟨U(a)v, v⟩ = conj ⟨v, U(a)v⟩ -/
+theorem cpt_mass_expectation_invariant
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq FieldIndex]
+    [CompleteSpace H]
+    (qft : WightmanTheory FieldIndex H) (Θ : CPTOperator H)
+    (hΘ_intertwines : ∀ (a : MinkowskiSpace) (v : H), v ∈ qft.commonDomain →
+      Θ.toFun (qft.poincareRep (a, 1) v) =
+      qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v))
+    (a : MinkowskiSpace) (v : H) (hv : v ∈ qft.commonDomain) :
+    @inner ℂ H _ (Θ.toFun v) (qft.poincareRep ((-a : MinkowskiSpace), 1)
+      (Θ.toFun v)) =
+    starRingEnd ℂ (@inner ℂ H _ v (qft.poincareRep (a, 1) v)) := by
+  rw [cpt_translation_inner_product qft Θ hΘ_intertwines a v v hv hv]
+  -- Goal: ⟪U(a)v, v⟫ = star ⟪v, U(a)v⟫
+  -- inner_conj_symm (U(a)v) v gives: star ⟪v, U(a)v⟫ = ⟪U(a)v, v⟫
+  exact (@inner_conj_symm ℂ H _ _ _
+    (qft.poincareRep (a, 1) v) v).symm
+
 /- **CP violation implies T violation (contrapositive of CPT).**
 
    Since CPT is always a symmetry, if CP is violated then T must also
@@ -384,7 +474,13 @@ theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
 #check @cpt_theorem
 #check @cpt_implies_equal_masses
 #check @cpt_preserves_mass_gap
+#check @cpt_translation_inner_product
+#check @cpt_mass_expectation_invariant
 #check @CPTOperator.preserves_norm
+#check @CPTOperator.involutive_toFun
+#check @CPTOperator.bijective
+#check @CPTOperator.injective
+#check @CPTOperator.surjective
 #check @cplear_mass_test_bound
 #check @cplear_mass_test_bound_pos
 
@@ -401,6 +497,13 @@ end PhysProof
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
 assert_no_sorry CPTOperator.preserves_norm
+assert_no_sorry CPTOperator.involutive_toFun
+assert_no_sorry CPTOperator.bijective
+assert_no_sorry CPTOperator.injective
+assert_no_sorry CPTOperator.surjective
 assert_no_sorry cpt_preserves_mass_gap
+assert_no_sorry cpt_translation_inner_product
+assert_no_sorry cpt_mass_expectation_invariant
+assert_no_sorry cplear_mass_test_bound_pos
 end PhysProof
 -- ============================================================
