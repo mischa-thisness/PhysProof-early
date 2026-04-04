@@ -972,4 +972,199 @@ export const PARADIGM_CSS = `
     min-height: 280px;
   }
 }
+
+/* ===================================================   S. Prediction Widget (Phase 9, Plan 01, EMP-05)
+   ========================================================== */
+.prediction-widget {
+  background: var(--bg1);
+  border: 2px solid var(--trust-proved);
+  border-radius: 10px;
+  padding: 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.prediction-widget::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--trust-proved), var(--trust-kernel), var(--trust-mathlib));
+}
+.prediction-heading {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin-bottom: 8px;
+}
+.prediction-subtext {
+  font-size: 14px;
+  color: var(--text2);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+.prediction-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.prediction-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 80%;
+  max-width: 400px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--trust-sorry), var(--trust-proved));
+  outline: none;
+  cursor: pointer;
+}
+.prediction-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--trust-proved);
+  border: 2px solid var(--bg1);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: transform 100ms ease;
+}
+.prediction-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+.prediction-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--trust-proved);
+  border: 2px solid var(--bg1);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  cursor: pointer;
+}
+.prediction-value {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--heading-color);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.prediction-submit {
+  background: var(--trust-proved);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 150ms ease, transform 100ms ease;
+}
+.prediction-submit:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+.prediction-submit:active {
+  transform: translateY(0);
+}
+
+/* Animated counter state */
+.prediction-animating {
+  border-color: var(--trust-kernel);
+}
+.prediction-counter {
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--trust-proved);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  margin: 16px 0 8px;
+}
+.prediction-counter-label {
+  font-size: 14px;
+  color: var(--text2);
+}
+
+/* Revealed result state */
+.prediction-revealed {
+  border-color: var(--border);
+}
+.prediction-result {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin: 16px 0;
+}
+.prediction-result-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.prediction-result-label {
+  font-size: 12px;
+  color: var(--text3);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.prediction-result-number {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--heading-color);
+  font-variant-numeric: tabular-nums;
+}
+.prediction-actual {
+  color: var(--trust-proved);
+}
+.prediction-delta-exact {
+  color: var(--trust-proved);
+}
+.prediction-delta-close {
+  color: var(--amber);
+}
+.prediction-delta-off {
+  color: var(--text2);
+}
+.prediction-message {
+  font-size: 15px;
+  color: var(--text2);
+  margin-top: 4px;
+  font-style: italic;
+}
+
+/* S2. Prediction widget mobile overrides */
+@media (max-width: 768px) {
+  .prediction-widget {
+    padding: 20px 16px;
+  }
+  .prediction-heading {
+    font-size: 18px;
+  }
+  .prediction-slider {
+    width: 90%;
+  }
+  .prediction-value {
+    font-size: 28px;
+  }
+  .prediction-counter {
+    font-size: 48px;
+  }
+  .prediction-result {
+    gap: 20px;
+  }
+  .prediction-result-number {
+    font-size: 24px;
+  }
+}
+
+/* S3. Reduced motion: skip counter animation */
+@media (prefers-reduced-motion: reduce) {
+  .prediction-counter {
+    transition: none;
+  }
+}
 `;

@@ -6345,6 +6345,141 @@ function renderValidationResults(data) {
   return html;
 }
 
+// =====================================================
+// Prediction Widget (EMP-05) — "Place your bets"
+// =====================================================
+
+function computeExperimentCounts(data) {
+  var vr = data.validation_results || [];
+  var totalExperiments = 0;
+  var passingExperiments = 0;
+  for (var i = 0; i < vr.length; i++) {
+    var exps = vr[i].experiments || [];
+    for (var j = 0; j < exps.length; j++) {
+      totalExperiments++;
+      if (exps[j].pass) passingExperiments++;
+    }
+  }
+  return { total: totalExperiments || 51, passing: passingExperiments };
+}
+
+function buildPredictionWidget(data) {
+  var counts = computeExperimentCounts(data);
+  var totalExperiments = counts.total;
+  var actualPassing = counts.passing;
+
+  // Check if user already guessed this session
+  var savedRaw = null;
+  try { savedRaw = sessionStorage.getItem('paradigm-prediction-guess'); } catch(e) { /* private browsing */ }
+
+  if (savedRaw) {
+    // Already guessed — show saved result directly (D-03)
+    try {
+      var saved = JSON.parse(savedRaw);
+      return buildPredictionResult(saved.guess, saved.actual, saved.total);
+    } catch(e) {
+      // Corrupt data, clear and show form
+      try { sessionStorage.removeItem('paradigm-prediction-guess'); } catch(e2) { /* ignore */ }
+    }
+  }
+
+  // Show the guess form
+  var halfVal = Math.floor(totalExperiments / 2);
+  return '<div class="prediction-widget" id="prediction-widget">'
+    + '<div class="prediction-heading">Before you scroll further\u2026</div>'
+    + '<div class="prediction-subtext">How many of our ' + totalExperiments
+    + ' experimental predictions do you think pass?</div>'
+    + '<div class="prediction-slider-wrap">'
+    + '<input type="range" class="prediction-slider" id="prediction-slider"'
+    + ' min="0" max="' + totalExperiments + '" value="' + halfVal + '" step="1">'
+    + '<div class="prediction-value" id="prediction-value">' + halfVal + '</div>'
+    + '</div>'
+    + '<button class="prediction-submit" id="prediction-submit"'
+    + ' data-total="' + totalExperiments + '" data-actual="' + actualPassing + '">'
+    + 'Lock in my guess</button>'
+    + '</div>';
+}
+
+function buildPredictionResult(guess, actual, total) {
+  var delta = actual - guess;
+  var deltaStr = delta > 0 ? ('+' + delta) : String(delta);
+  var deltaClass = delta === 0 ? 'prediction-delta-exact'
+    : (Math.abs(delta) <= 3 ? 'prediction-delta-close' : 'prediction-delta-off');
+
+  var message = '';
+  if (delta === 0) {
+    message = 'Exactly right. You called it.';
+  } else if (Math.abs(delta) <= 3) {
+    message = 'Close! Only ' + Math.abs(delta) + ' off.';
+  } else if (actual >= total) {
+    message = 'Every single one passes. All ' + total + '.';
+  } else {
+    message = actual + ' of ' + total + ' pass.';
+  }
+
+  return '<div class="prediction-widget prediction-revealed">'
+    + '<div class="prediction-heading">Your prediction</div>'
+    + '<div class="prediction-result">'
+    + '<div class="prediction-result-row">'
+    + '<span class="prediction-result-label">You guessed</span>'
+    + '<span class="prediction-result-number">' + guess + '</span>'
+    + '</div>'
+    + '<div class="prediction-result-row">'
+    + '<span class="prediction-result-label">Actual</span>'
+    + '<span class="prediction-result-number prediction-actual">' + actual + '</span>'
+    + '</div>'
+    + '<div class="prediction-result-row">'
+    + '<span class="prediction-result-label">Delta</span>'
+    + '<span class="prediction-result-number ' + deltaClass + '">' + deltaStr + '</span>'
+    + '</div>'
+    + '</div>'
+    + '<div class="prediction-message">' + message + '</div>'
+    + '</div>';
+}
+
+function animatePredictionReveal(containerEl, guess, actual, total) {
+  // Check for reduced motion preference
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reducedMotion) {
+    // Skip animation, show result immediately
+    containerEl.innerHTML = buildPredictionResult(guess, actual, total);
+    return;
+  }
+
+  // Animated counter from 0 to actual
+  var counterHtml = '<div class="prediction-widget prediction-animating">'
+    + '<div class="prediction-heading">Counting\u2026</div>'
+    + '<div class="prediction-counter" id="prediction-counter">0</div>'
+    + '<div class="prediction-counter-label">of ' + total + ' predictions passing</div>'
+    + '</div>';
+  containerEl.innerHTML = counterHtml;
+
+  var counterEl = document.getElementById('prediction-counter');
+  if (!counterEl) return;
+
+  var duration = 1500;
+  var startTime = null;
+
+  function step(timestamp) {
+    if (!startTime) startTime = timestamp;
+    var progress = Math.min((timestamp - startTime) / duration, 1);
+    // Ease-out cubic for satisfying deceleration
+    var eased = 1 - Math.pow(1 - progress, 3);
+    var current = Math.round(eased * actual);
+    counterEl.textContent = current;
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    } else {
+      // Animation complete — show full result
+      setTimeout(function() {
+        containerEl.innerHTML = buildPredictionResult(guess, actual, total);
+      }, 400);
+    }
+  }
+  requestAnimationFrame(step);
+}
+
 function toggleValidationCard(headerEl, data) {
   var wasExpanded = headerEl.classList.contains('expanded');
   headerEl.classList.toggle('expanded');
@@ -7637,6 +7772,7 @@ function renderParadigmContent(content, data) {
     + snippetsHtml
     + '</div>'
     + '<div class="paradigm-data-panels">'
+    + buildPredictionWidget(data)
     + buildContentSection('Validation Results', 'trust-proved', renderValidationResults(data), 'validation-results')
     + buildContentSection('Trust Hierarchy', 'trust-kernel', renderTrustHierarchy(data), 'trust-hierarchy')
     + buildContentSection('Empirical Coverage', 'trust-mathlib', renderCoverageMap(data), 'empirical-coverage')
@@ -7700,6 +7836,34 @@ function renderParadigmContent(content, data) {
     if (healthHeader) {
       toggleHealthCard(healthHeader, data);
       return;
+    }
+    // Prediction widget submit button
+    var submitBtn = e.target.closest('.prediction-submit');
+    if (submitBtn) {
+      var slider = content.querySelector('#prediction-slider');
+      var guess = slider ? parseInt(slider.value, 10) : 0;
+      var total = parseInt(submitBtn.getAttribute('data-total'), 10) || 51;
+      var actual = parseInt(submitBtn.getAttribute('data-actual'), 10) || 0;
+      // Save to sessionStorage
+      try {
+        sessionStorage.setItem('paradigm-prediction-guess', JSON.stringify({
+          guess: guess, actual: actual, total: total
+        }));
+      } catch(e2) { /* private browsing */ }
+      // Animate the reveal
+      var widgetEl = content.querySelector('#prediction-widget');
+      if (widgetEl) {
+        animatePredictionReveal(widgetEl, guess, actual, total);
+      }
+      return;
+    }
+  });
+
+  // Prediction slider live value update
+  content.addEventListener('input', function(e) {
+    if (e.target.id === 'prediction-slider') {
+      var valueEl = content.querySelector('#prediction-value');
+      if (valueEl) valueEl.textContent = e.target.value;
     }
   });
 
