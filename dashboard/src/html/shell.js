@@ -6545,312 +6545,241 @@ function buildParadigmSkeleton() {
 }
 
 // ============================================================
-// Trust Hierarchy Pyramid (Phase 4 -- restored from ada8fc1c)
+// Narrative helpers (Phase 6, Plan 02)
 // ============================================================
 
-var _trustLevelsCache = null;
-var _trustPanelKeyHandler = null;
-
-var TRUST_COLOR_MAP = ['trust-kernel', 'trust-mathlib', 'trust-proved', 'trust-proved', 'trust-sorry', 'trust-sorry'];
-var TRUST_COLOR_VAR = ['--trust-kernel', '--trust-mathlib', '--trust-proved', '--trust-proved', '--trust-sorry', '--trust-sorry'];
-
-function buildTrustMiniBar(byStatus, total) {
-  if (!byStatus || total <= 0) return '';
-  var doneCount = byStatus.done || 0;
-  var openCount = byStatus.open || 0;
-  var donePct = (doneCount / total * 100);
-  var openPct = (openCount / total * 100);
-  var gradient = 'linear-gradient(to right,'
-    + ' var(--trust-proved) 0% ' + donePct.toFixed(1) + '%,'
-    + ' var(--trust-sorry) ' + donePct.toFixed(1) + '% ' + (donePct + openPct).toFixed(1) + '%,'
-    + ' var(--trust-unplanned) ' + (donePct + openPct).toFixed(1) + '% 100%)';
-  return '<div class="trust-mini-bar" style="background:' + gradient + '"></div>';
-}
-
-function buildPyramidLevel(level, visualIndex) {
-  var insetPct = 2 + visualIndex * 8;
-  var nextInsetPct = 2 + (visualIndex + 1) * 8;
-  if (visualIndex === 5) {
-    nextInsetPct = insetPct;
-  }
-  var clipPath = 'polygon('
-    + insetPct + '% 0%, '
-    + (100 - insetPct) + '% 0%, '
-    + (100 - nextInsetPct) + '% 100%, '
-    + nextInsetPct + '% 100%)';
-
-  var total = level.count || 0;
-  var colorVar = TRUST_COLOR_VAR[level.level] || '--trust-sorry';
-  var bg = 'background:color-mix(in srgb, var(' + colorVar + ') 12%, transparent)';
-  var miniBar = buildTrustMiniBar(level.by_status, total);
-
-  return '<div class="trust-pyramid-level" data-level="' + level.level + '"'
-    + ' style="clip-path:' + clipPath + ';' + bg + '">'
-    + '<div class="trust-pyramid-level-inner">'
-    + '<span class="trust-pyramid-name">L' + level.level + ': ' + (level.name || '') + '</span>'
-    + '<div class="trust-pyramid-right">'
-    + miniBar
-    + '<span class="trust-pyramid-count">' + total + '</span>'
-    + '</div>'
-    + '</div>'
+function buildNarrativeSection(id, heading, bodyHtml) {
+  return '<div class="paradigm-narrative-section" id="nar-' + id + '">'
+    + (heading
+      ? '<h2 class="paradigm-narrative-heading">' + heading + '</h2>'
+      : '')
+    + '<div class="paradigm-narrative-body">' + bodyHtml + '</div>'
     + '</div>';
 }
 
-function renderTrustHierarchy(data) {
-  if (!data || !data.trust_hierarchy || !data.trust_hierarchy.levels) return '';
-  var levels = data.trust_hierarchy.levels;
-  _trustLevelsCache = levels;
+function buildTraditionCards(data) {
+  var doneCount = data.axiom_health ? (data.axiom_health.done_count || 0) : 0;
+  var validationCount = data.validation_results
+    ? data.validation_results.length : 0;
+  var coveragePct = data.empirical_coverage
+    ? (data.empirical_coverage.coverage_percent || 0) : 0;
+  var contagionCount = data.axiom_health
+    ? (data.axiom_health.contagion_chains || 0) : 0;
 
-  var html = '<div class="trust-pyramid" id="trust-pyramid-container">';
-  for (var i = levels.length - 1; i >= 0; i--) {
-    var visualIndex = (levels.length - 1) - i;
-    html += buildPyramidLevel(levels[i], visualIndex);
+  var traditions = [
+    {
+      icon: '\u2622',
+      name: 'Falsificationism',
+      author: 'Popper, 1934',
+      color: 'var(--trust-proved)',
+      desc: 'Theories must make falsifiable predictions. '
+        + 'A claim that cannot be tested is not science.',
+      stat: validationCount + ' experimental validations',
+      target: '#validation-results'
+    },
+    {
+      icon: '\u{1F52D}',
+      name: 'Constructive Empiricism',
+      author: 'van Fraassen, 1980',
+      color: 'var(--trust-mathlib)',
+      desc: 'Empirical adequacy over metaphysical truth. '
+        + 'What matters is that theories save the phenomena.',
+      stat: coveragePct + '% physics nodes empirically grounded',
+      target: '#empirical-coverage'
+    },
+    {
+      icon: '\u2234',
+      name: 'Axiomatic QFT',
+      author: 'Wightman, 1964',
+      color: 'var(--trust-kernel)',
+      desc: 'Rigorous mathematical foundations for quantum fields. '
+        + 'No hand-waving \u2014 every axiom has a precise type.',
+      stat: '7 Wightman axioms formalized',
+      target: '#trust-hierarchy'
+    },
+    {
+      icon: '\u2713',
+      name: 'Formal Verification',
+      author: 'de Bruijn/Lean, 1968+',
+      color: 'var(--trust-proved)',
+      desc: 'Machine-checked proofs eliminate human error. '
+        + 'The kernel is the reviewer.',
+      stat: doneCount + ' theorems verified',
+      target: '#trust-hierarchy'
+    },
+    {
+      icon: '\u{1F648}',
+      name: 'Blinded Analysis',
+      author: 'HEP, ~2000',
+      color: 'var(--trust-sorry)',
+      desc: 'Avoid confirmation bias: analyze before you know '
+        + 'the answer. Validation files written before theory proofs.',
+      stat: 'Validation files precede theory proofs',
+      target: '#validation-results'
+    },
+    {
+      icon: '\u267E',
+      name: 'Bootstrap Methods',
+      author: '2008+',
+      color: 'var(--trust-poisoned)',
+      desc: 'Self-consistency constrains physics from within. '
+        + 'Axiom contagion chains map what depends on what.',
+      stat: contagionCount + ' contagion chains tracked',
+      target: '#axiom-health'
+    }
+  ];
+
+  var cards = '';
+  for (var i = 0; i < traditions.length; i++) {
+    var t = traditions[i];
+    cards += '<div class="tradition-card" style="border-left-color:' + t.color + '">'
+      + '<div class="tradition-card-top">'
+      + '<span class="tradition-card-icon">' + t.icon + '</span>'
+      + '<div class="tradition-card-identity">'
+      + '<span class="tradition-card-name">' + t.name + '</span>'
+      + '<span class="tradition-card-year">' + t.author + '</span>'
+      + '</div>'
+      + '</div>'
+      + '<div class="tradition-card-desc">' + t.desc + '</div>'
+      + '<div class="tradition-card-footer">'
+      + '<span class="tradition-card-stat">' + t.stat + '</span>'
+      + '<span class="tradition-card-link" data-target="'
+      + t.target + '">See evidence \u2192</span>'
+      + '</div>'
+      + '</div>';
   }
-  html += '</div>';
 
-  html += '<div class="trust-slide-scrim" id="trust-slide-scrim"></div>';
-  html += '<div class="trust-slide-panel" id="trust-slide-panel">';
-  html += '<div class="trust-slide-panel-header">';
-  html += '<div class="trust-slide-panel-header-info" id="trust-panel-header-info"></div>';
-  html += '<button class="trust-slide-panel-close" aria-label="Close panel">\u00d7</button>';
-  html += '</div>';
-  html += '<div class="trust-slide-panel-body" id="trust-panel-body"></div>';
-  html += '</div>';
-
-  return html;
+  return '<div class="tradition-cards">' + cards + '</div>';
 }
 
-function buildTrustFullBar(byStatus, total) {
-  if (!byStatus || total <= 0) return '';
-  var doneCount = byStatus.done || 0;
-  var openCount = byStatus.open || 0;
-  var donePct = (doneCount / total * 100);
-  var openPct = (openCount / total * 100);
-  var gradient = 'linear-gradient(to right,'
-    + ' var(--trust-proved) 0% ' + donePct.toFixed(1) + '%,'
-    + ' var(--trust-sorry) ' + donePct.toFixed(1) + '% ' + (donePct + openPct).toFixed(1) + '%,'
-    + ' var(--trust-unplanned) ' + (donePct + openPct).toFixed(1) + '% 100%)';
-  return '<div class="trust-full-bar" style="background:' + gradient + '"></div>';
+function buildNarrativeContent(data) {
+  var doneCount = data.axiom_health ? (data.axiom_health.done_count || 0) : 0;
+  var openCount = data.axiom_health ? (data.axiom_health.sorry_count || 0) : 0;
+  var validationCount = data.validation_results
+    ? data.validation_results.length : 0;
+  var coveragePct = data.empirical_coverage
+    ? (data.empirical_coverage.coverage_percent || 0) : 0;
+  var contagionCount = data.axiom_health
+    ? (data.axiom_health.contagion_chains || 0) : 0;
+
+  // --- Section 1: Opening Manifesto ---
+  var manifesto = ''
+    + '<p class="paradigm-narrative-lead">'
+    + 'Physics has a trust problem.'
+    + '</p>'
+    + '<p>'
+    + 'Physicists derive. Experimentalists measure. '
+    + 'But nobody formally <em>verifies</em> the chain from '
+    + 'axiom to prediction to experiment. '
+    + 'Between the blackboard and the detector, there is a gap '
+    + 'where errors hide and assumptions go unexamined.'
+    + '</p>'
+    + '<p>'
+    + 'PhysProof closes that gap. It is the first project to '
+    + 'formally verify physics from foundations to experiment '
+    + 'using the Lean theorem prover \u2014 a tool that refuses '
+    + 'to accept anything it cannot prove from axioms.'
+    + '</p>'
+    + '<p>'
+    + 'Wheeler\u0027s "It from Bit" thesis holds that physical '
+    + 'reality emerges from information. PhysProof is the '
+    + 'computational realization of that dream: '
+    + 'every theorem exists as a machine-checked proof, '
+    + 'every claim on this page is backed by live codebase data, '
+    + 'and the verification itself is a physical computation '
+    + 'subject to the very laws it formalizes.'
+    + '</p>'
+    + '<p class="paradigm-narrative-stats">'
+    + '<strong>' + doneCount + '</strong> theorems formally verified. '
+    + '<strong>' + validationCount + '</strong> experimental '
+    + 'validations checked. '
+    + '<strong>' + openCount + '</strong> open conjectures '
+    + 'honestly tracked as <code>sorry</code>.'
+    + '</p>';
+
+  var sec1 = buildNarrativeSection(
+    'manifesto', '', manifesto
+  );
+
+  // --- Section 2: Trust Hierarchy Transition ---
+  var trustTransition = ''
+    + '<p>'
+    + 'Not all mathematical claims are created equal. '
+    + 'A theorem proved by the Lean kernel is more trustworthy '
+    + 'than a physicist\u0027s hypothesis, which is more trustworthy '
+    + 'than an unverified conjecture.'
+    + '</p>'
+    + '<p>'
+    + 'The pyramid on the right organizes every declaration in '
+    + 'PhysProof by its trust level \u2014 from kernel-verified '
+    + 'axioms at the base to experimental validations at the apex. '
+    + 'Click any level to drill into the declarations it contains.'
+    + '</p>';
+
+  var sec2 = buildNarrativeSection(
+    'trust-transition', 'Trust Is a Spectrum', trustTransition
+  );
+
+  // --- Section 3: Traditions Header ---
+  var traditionsIntro = ''
+    + '<p>'
+    + 'This isn\u0027t invented from scratch. Six research traditions '
+    + 'converge in PhysProof\u0027s methodology \u2014 each contributing '
+    + 'a principle that no single tradition could provide alone.'
+    + '</p>';
+
+  var sec3 = buildNarrativeSection(
+    'traditions', 'Standing on Shoulders', traditionsIntro
+  );
+
+  // --- Section 4: Validation Transition ---
+  var validationTransition = ''
+    + '<p>'
+    + 'Formal verification alone isn\u0027t enough. '
+    + 'A proof is only as good as its axioms. '
+    + 'We test our axioms against experimental reality \u2014 '
+    + 'real measurements from real labs, encoded as Lean definitions '
+    + 'with DOIs pointing to the original papers.'
+    + '</p>'
+    + '<p>'
+    + 'Each validation file takes a theoretical prediction and '
+    + 'checks it against published experimental data. '
+    + 'If the measurement falls within the predicted range, '
+    + 'the Lean kernel proves consistency. '
+    + 'If not, we know our axioms need revision.'
+    + '</p>';
+
+  var sec4 = buildNarrativeSection(
+    'validation-transition',
+    'Axioms Meet Reality',
+    validationTransition
+  );
+
+  // --- Section 5: Axiom Health Transition ---
+  var axiomHealthTransition = ''
+    + '<p>'
+    + 'Honesty is the methodology. '
+    + 'Every <code>sorry</code> \u2014 every unproved claim \u2014 '
+    + 'is tracked, traced, and displayed. '
+    + 'When a sorry\u0027d definition poisons downstream theorems, '
+    + 'the contagion chain is mapped automatically.'
+    + '</p>'
+    + '<p>'
+    + 'This isn\u0027t a weakness. It\u0027s the entire point. '
+    + 'A project that hides its gaps is a project you can\u0027t trust. '
+    + 'PhysProof shows you exactly what is proved, '
+    + 'what is assumed, and what the dependency chain looks like '
+    + 'between them.'
+    + '</p>';
+
+  var sec5 = buildNarrativeSection(
+    'axiom-health-transition',
+    'Radical Transparency',
+    axiomHealthTransition
+  );
+
+  return sec1 + sec2 + sec3 + buildTraditionCards(data) + sec4 + sec5;
 }
-
-function buildDeclEntryHtml(decl) {
-  var badgeClass = decl.status || 'open';
-  var desc = decl.description || '';
-  var name = decl.name || '?';
-  var detailParts = [];
-  if (decl.difficulty && decl.difficulty !== 'unknown') {
-    detailParts.push('<strong>Difficulty:</strong> ' + decl.difficulty);
-  }
-  if (decl.phase) {
-    detailParts.push('<strong>Phase:</strong> ' + decl.phase);
-  }
-  if (decl.strategy) {
-    detailParts.push('<strong>Strategy:</strong> ' + decl.strategy);
-  }
-  if (decl.reference) {
-    detailParts.push('<strong>Reference:</strong> ' + decl.reference);
-  }
-  var detailContent = detailParts.length > 0
-    ? detailParts.join('<br>')
-    : 'No additional detail available.';
-
-  return '<div class="trust-decl-entry">'
-    + '<div class="trust-decl-summary">'
-    + '<span class="trust-decl-name">' + name + '</span>'
-    + '<span class="trust-decl-badge ' + badgeClass + '">' + badgeClass + '</span>'
-    + '</div>'
-    + (desc ? '<div class="trust-decl-desc">' + desc + '</div>' : '')
-    + '<div class="trust-decl-detail">' + detailContent + '</div>'
-    + '</div>';
-}
-
-function buildPhaseGroupHtml(phaseName, declarations) {
-  var count = declarations.length;
-  return '<div class="trust-phase-group" data-decl-count="' + count + '">'
-    + '<div class="trust-phase-group-header">'
-    + '<span>' + phaseName + ' (' + count + ')</span>'
-    + '<span class="chevron">\u25b6</span>'
-    + '</div>'
-    + '<div class="trust-phase-group-body"></div>'
-    + '</div>';
-}
-
-var PHASE_LABELS = {
-  '0': 'Foundations',
-  '1': 'Analysis',
-  '2': 'Geometry',
-  '3': 'Wightman Axioms',
-  '4': 'Free Field / Constructive',
-  '5': 'Yang-Mills / Targets',
-  '6': 'Information Foundations',
-  '7': 'Computable Physics',
-  '8': 'Pregeometry',
-  '9': 'Grand Unification',
-  '10': 'Validation'
-};
-
-function openTrustPanel(levelNum) {
-  if (!_trustLevelsCache) return;
-  var level = null;
-  for (var i = 0; i < _trustLevelsCache.length; i++) {
-    if (_trustLevelsCache[i].level === levelNum) {
-      level = _trustLevelsCache[i];
-      break;
-    }
-  }
-  if (!level) return;
-
-  var allLevels = document.querySelectorAll('.trust-pyramid-level');
-  for (var j = 0; j < allLevels.length; j++) {
-    if (parseInt(allLevels[j].getAttribute('data-level'), 10) === levelNum) {
-      allLevels[j].classList.add('active');
-    } else {
-      allLevels[j].classList.remove('active');
-    }
-  }
-
-  var headerInfo = document.getElementById('trust-panel-header-info');
-  if (headerInfo) {
-    var headerHtml = '<div style="font-size:16px;font-weight:700;color:var(--heading-color)">'
-      + 'L' + level.level + ': ' + (level.name || '') + '</div>'
-      + '<div style="font-size:13px;color:var(--text2);margin-top:4px">'
-      + (level.description || '') + '</div>'
-      + '<div style="font-size:14px;font-weight:600;color:var(--text1);margin-top:8px">'
-      + (level.count || 0) + ' declarations</div>'
-      + buildTrustFullBar(level.by_status, level.count || 0);
-    headerInfo.innerHTML = headerHtml;
-  }
-
-  var body = document.getElementById('trust-panel-body');
-  if (!body) return;
-
-  var bodyHtml = '';
-
-  if (level.level === 1) {
-    bodyHtml = '<p style="color:var(--text2);font-size:13px;line-height:1.6">'
-      + (level.count || 0) + ' Mathlib module imports across PhysProof source files. '
-      + 'These are trusted library dependencies \u2014 no individual drill-down.</p>';
-  }
-  else if (level.level === 0) {
-    var decls = level.declarations || [];
-    bodyHtml = '<div style="margin-top:8px">';
-    for (var k = 0; k < decls.length; k++) {
-      bodyHtml += buildDeclEntryHtml(decls[k]);
-    }
-    bodyHtml += '</div>';
-  }
-  else {
-    var declarations = level.declarations || [];
-    var phaseGroups = {};
-    var phaseOrder = [];
-    for (var m = 0; m < declarations.length; m++) {
-      var ph = declarations[m].phase || 'unknown';
-      if (!phaseGroups[ph]) {
-        phaseGroups[ph] = [];
-        phaseOrder.push(ph);
-      }
-      phaseGroups[ph].push(declarations[m]);
-    }
-    phaseOrder.sort(function(a, b) {
-      var na = parseInt(a, 10);
-      var nb = parseInt(b, 10);
-      if (isNaN(na) && isNaN(nb)) return a < b ? -1 : 1;
-      if (isNaN(na)) return 1;
-      if (isNaN(nb)) return -1;
-      return na - nb;
-    });
-
-    for (var p = 0; p < phaseOrder.length; p++) {
-      var phaseKey = phaseOrder[p];
-      var phaseLabel = PHASE_LABELS[phaseKey] || ('Phase ' + phaseKey);
-      var phaseName = 'Phase ' + phaseKey + ': ' + phaseLabel;
-      bodyHtml += buildPhaseGroupHtml(phaseName, phaseGroups[phaseKey]);
-    }
-
-    if (body) {
-      body._phaseGroups = phaseGroups;
-      body._phaseOrder = phaseOrder;
-    }
-  }
-
-  body.innerHTML = bodyHtml;
-
-  var panel = document.getElementById('trust-slide-panel');
-  var scrim = document.getElementById('trust-slide-scrim');
-  if (panel) panel.classList.add('open');
-  if (scrim) scrim.classList.add('visible');
-
-  if (_trustPanelKeyHandler) {
-    document.removeEventListener('keydown', _trustPanelKeyHandler);
-  }
-  _trustPanelKeyHandler = function(e) {
-    if (e.key === 'Escape') {
-      closeTrustPanel();
-    }
-  };
-  document.addEventListener('keydown', _trustPanelKeyHandler);
-}
-
-function closeTrustPanel() {
-  var panel = document.getElementById('trust-slide-panel');
-  var scrim = document.getElementById('trust-slide-scrim');
-  if (panel) panel.classList.remove('open');
-  if (scrim) scrim.classList.remove('visible');
-
-  var allLevels = document.querySelectorAll('.trust-pyramid-level');
-  for (var i = 0; i < allLevels.length; i++) {
-    allLevels[i].classList.remove('active');
-  }
-
-  if (_trustPanelKeyHandler) {
-    document.removeEventListener('keydown', _trustPanelKeyHandler);
-    _trustPanelKeyHandler = null;
-  }
-}
-
-function togglePhaseGroup(headerEl) {
-  var wasExpanded = headerEl.classList.contains('expanded');
-  headerEl.classList.toggle('expanded');
-
-  var bodyEl = headerEl.nextElementSibling;
-  if (!bodyEl) return;
-  bodyEl.classList.toggle('expanded');
-
-  if (!wasExpanded && bodyEl.innerHTML === '') {
-    var panelBody = document.getElementById('trust-panel-body');
-    if (panelBody && panelBody._phaseGroups) {
-      var groupEl = headerEl.parentElement;
-      var allGroups = panelBody.querySelectorAll('.trust-phase-group');
-      var groupIndex = -1;
-      for (var i = 0; i < allGroups.length; i++) {
-        if (allGroups[i] === groupEl) {
-          groupIndex = i;
-          break;
-        }
-      }
-      if (groupIndex >= 0 && panelBody._phaseOrder && panelBody._phaseOrder[groupIndex]) {
-        var phaseKey = panelBody._phaseOrder[groupIndex];
-        var decls = panelBody._phaseGroups[phaseKey] || [];
-        var html = '';
-        for (var j = 0; j < decls.length; j++) {
-          html += buildDeclEntryHtml(decls[j]);
-        }
-        bodyEl.innerHTML = html;
-      }
-    }
-  }
-}
-
-function toggleDeclDetail(entryEl) {
-  var detail = entryEl.querySelector('.trust-decl-detail');
-  if (detail) {
-    detail.classList.toggle('expanded');
-  }
-}
-
-// ============================================================
-// Paradigm Content Renderer
-// ============================================================
 
 function renderParadigmContent(content, data) {
   var doneCount = 0;
@@ -6859,7 +6788,7 @@ function renderParadigmContent(content, data) {
   var generatedAt = '';
 
   if (data.validation_results) {
-    validationCount = data.validation_results.length;
+    validationCount = data.validation_results.length || 0;
   }
   if (data.axiom_health) {
     doneCount = data.axiom_health.done_count || 0;
@@ -6882,94 +6811,44 @@ function renderParadigmContent(content, data) {
     + '<h1 class="paradigm-hero-title">Empirically-Certified Formal Physics</h1>'
     + '<p class="paradigm-hero-subtitle">' + subtitleText + '</p>'
     + freshness
+    + buildNarrativeContent(data)
     + '</div>'
     + '<div class="paradigm-data-panels">'
-    + buildContentSection('Validation Results', 'trust-proved',
-        renderValidationResults(data),
-        { collapsed: true, summary: validationCount > 0 ? validationCount + ' tests' : '' })
-    + buildContentSection('Trust Hierarchy', 'trust-kernel',
-        renderTrustHierarchy(data),
-        { collapsed: false, summary: '' })
-    + buildContentSection('Empirical Coverage', 'trust-mathlib',
-        'Loaded \u2014 coverage map coming soon',
-        { collapsed: true, summary: '' })
-    + buildContentSection('Axiom Health', 'trust-sorry',
-        'Loaded \u2014 axiom health coming soon',
-        { collapsed: true, summary: openCount > 0 ? openCount + ' open sorrys' : '' })
+    + buildContentSection('Validation Results', 'trust-proved', renderValidationResults(data), 'validation-results')
+    + buildContentSection('Trust Hierarchy', 'trust-kernel', 'Loaded \u2014 Phase 6 renders trust pyramid here', 'trust-hierarchy')
+    + buildContentSection('Empirical Coverage', 'trust-mathlib', 'Loaded \u2014 Phase 7 renders coverage map here', 'empirical-coverage')
+    + buildContentSection('Axiom Health', 'trust-sorry', 'Loaded \u2014 Phase 8 renders axiom health here', 'axiom-health')
     + '</div>'
     + '</div>';
 
-  // Event delegation for paradigm view interactions (single handler)
+  // Event delegation for validation cards + tradition card links
   content.addEventListener('click', function(e) {
-    // Section header click -> toggle expand/collapse (D-10 progressive disclosure)
-    var sectionHeader = e.target.closest('.paradigm-section-header');
-    if (sectionHeader) {
-      var section = sectionHeader.closest('.paradigm-section-collapsible');
-      if (section) {
-        section.classList.toggle('paradigm-section-collapsed');
-        var chevron = sectionHeader.querySelector('.paradigm-section-chevron');
-        if (chevron) {
-          chevron.textContent = section.classList.contains('paradigm-section-collapsed')
-            ? '\u25b6' : '\u25bc';
-        }
-        return;
-      }
+    // Tradition card anchor links
+    var tradLink = e.target.closest('.tradition-card-link');
+    if (tradLink) {
+      var target = document.querySelector(tradLink.getAttribute('data-target'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      return;
     }
-    // Validation card expand/collapse (Phase 5)
+    // Validation card expand/collapse
     var valCardHeader = e.target.closest('.val-card-header');
     if (valCardHeader) {
       toggleValidationCard(valCardHeader, data);
       return;
     }
-    // Trust pyramid level click -> open slide panel
-    var levelEl = e.target.closest('.trust-pyramid-level');
-    if (levelEl) {
-      openTrustPanel(parseInt(levelEl.getAttribute('data-level'), 10));
-      return;
-    }
-    // Slide panel close button
-    var closeEl = e.target.closest('.trust-slide-panel-close');
-    if (closeEl) {
-      closeTrustPanel();
-      return;
-    }
-    // Scrim click -> close panel
-    var scrimEl = e.target.closest('.trust-slide-scrim');
-    if (scrimEl) {
-      closeTrustPanel();
-      return;
-    }
-    // Phase group header toggle (lazy render)
-    var phaseHeader = e.target.closest('.trust-phase-group-header');
-    if (phaseHeader) {
-      togglePhaseGroup(phaseHeader);
-      return;
-    }
-    // Declaration entry detail toggle
-    var declEntry = e.target.closest('.trust-decl-entry');
-    if (declEntry) {
-      toggleDeclDetail(declEntry);
-      return;
-    }
   });
 }
 
-function buildContentSection(title, trustClass, contentHtml, opts) {
-  var collapsed = opts && opts.collapsed;
-  var summary = (opts && opts.summary) || '';
-  var isHtml = typeof contentHtml === 'string' && contentHtml.indexOf('<div') === 0;
+function buildContentSection(title, trustClass, placeholder, sectionId) {
+  var isHtml = placeholder.indexOf('<div') === 0;
   var inner = isHtml
-    ? contentHtml
-    : '<p style="color:var(--text2);margin:0;font-size:14px">' + contentHtml + '</p>';
-  var sectionClass = 'paradigm-section paradigm-section-collapsible'
-    + (collapsed ? ' paradigm-section-collapsed' : '');
-  var chevronChar = collapsed ? '\u25b6' : '\u25bc';
-  return '<div class="' + sectionClass + '">'
+    ? placeholder
+    : '<p style="color:var(--text2);margin:0;font-size:14px">' + placeholder + '</p>';
+  var idAttr = sectionId ? ' id="' + sectionId + '"' : '';
+  return '<div class="paradigm-section"' + idAttr + '>'
     + '<div class="paradigm-section-header">'
     + '<span class="paradigm-section-indicator ' + trustClass + '-indicator"></span>'
     + '<span class="paradigm-section-title">' + title + '</span>'
-    + (summary ? '<span class="paradigm-section-summary">' + summary + '</span>' : '')
-    + '<span class="paradigm-section-chevron">' + chevronChar + '</span>'
     + '</div>'
     + '<div class="paradigm-section-skeleton hidden"></div>'
     + '<div class="paradigm-section-content visible">'

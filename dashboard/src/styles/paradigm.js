@@ -189,6 +189,56 @@ export const PARADIGM_CSS = `
   color: var(--text3);
   margin-top: 16px;
 }
+.paradigm-narrative-heading {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin: 0 0 10px;
+  line-height: 1.3;
+}
+.paradigm-narrative-body {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.65;
+}
+.paradigm-narrative-body p {
+  margin: 0 0 12px;
+}
+.paradigm-narrative-body p:last-child {
+  margin-bottom: 0;
+}
+.paradigm-narrative-lead {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--heading-color);
+  line-height: 1.3;
+  margin: 0 0 14px;
+}
+.paradigm-narrative-stats {
+  font-size: 14px;
+  color: var(--text1);
+  padding: 10px 14px;
+  background: var(--bg2);
+  border-radius: 6px;
+  border-left: 3px solid var(--trust-proved);
+  line-height: 1.6;
+}
+.paradigm-narrative-stats code {
+  font-family: monospace;
+  font-size: 12px;
+  padding: 1px 5px;
+  background: var(--bg3);
+  border-radius: 3px;
+  color: var(--trust-sorry);
+}
+.paradigm-narrative-body code {
+  font-family: monospace;
+  font-size: 12px;
+  padding: 1px 5px;
+  background: var(--bg3);
+  border-radius: 3px;
+  color: var(--trust-sorry);
+}
 
 /* ==========================================================
    G. Trust color utility classes (TRUST-04)
@@ -224,6 +274,79 @@ export const PARADIGM_CSS = `
 .trust-sorry-indicator     { background: var(--trust-sorry); }
 .trust-unplanned-indicator { background: var(--trust-unplanned); }
 .trust-poisoned-indicator  { background: var(--trust-poisoned); }
+
+/* ==========================================================
+   G2. Tradition cards (Phase 6, Plan 02, D-05)
+   ========================================================== */
+.tradition-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.tradition-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--text3);
+  border-radius: 8px;
+  padding: 12px 14px;
+  transition: background 0.15s ease;
+}
+.tradition-card:hover {
+  background: var(--bg3);
+}
+.tradition-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.tradition-card-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  width: 28px;
+  text-align: center;
+}
+.tradition-card-identity {
+  display: flex;
+  flex-direction: column;
+}
+.tradition-card-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--heading-color);
+  line-height: 1.2;
+}
+.tradition-card-year {
+  font-size: 13px;
+  color: var(--text3);
+  line-height: 1.3;
+}
+.tradition-card-desc {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.tradition-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tradition-card-stat {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--trust-proved);
+}
+.tradition-card-link {
+  font-size: 12px;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: none;
+}
+.tradition-card-link:hover {
+  text-decoration: underline;
+}
 
 /* ==========================================================
    H. Mobile collapse (D-01, INFRA-05)
