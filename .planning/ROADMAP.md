@@ -126,11 +126,11 @@ Plans:
   1. A card grid shows live counts: sorry count, contagion chain count, True placeholder count, sorry'd instance count
   2. Each count card is expandable to show the actual declarations with their status and context
   3. A sorry-count sparkline shows elimination trajectory over time from session journal data, with hover to see session details
-**Plans**: TBD
+**Plans**: 1 plan
 **UI hint**: yes
 
 Plans:
-- [ ] 07-01: Axiom health cards with expandable declarations and sorry sparkline
+- [ ] 07-01-PLAN.md — Axiom health cards with expandable declarations and dual-line sorry sparkline with hover tooltip
 
 ### Phase 8: Empirical Coverage Map
 **Goal**: Users can see which physics nodes are empirically grounded and trace the path from axiom to experiment
