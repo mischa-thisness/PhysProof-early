@@ -8053,28 +8053,17 @@ function renderParadigmContent(content, data) {
     ? '<span class="paradigm-freshness-badge ' + fr.cssClass + '" title="' + fr.absolute + '">' + fr.relative + '</span>'
     : '';
 
-  var snippetsHtml = renderCodeSnippets(data);
-
   content.innerHTML = '<div class="paradigm-view">'
     + '<div class="paradigm-narrative">'
     + '<h1 class="paradigm-hero-title">Empirically-Certified Formal Physics</h1>'
     + '<p class="paradigm-hero-subtitle">' + subtitleText + '</p>'
     + buildNarrativeContent(data)
-    + snippetsHtml
     + '</div>'
     + '<div class="paradigm-data-panels">'
-    + buildPredictionWidget(data)
-    + buildContentSection('Validation Results', 'trust-proved', renderValidationResults(data), 'validation-results')
-    + buildContentSection('Trust Hierarchy', 'trust-kernel', renderTrustHierarchy(data), 'trust-hierarchy')
-    + buildContentSection('Empirical Coverage', 'trust-mathlib', renderCoverageMap(data), 'empirical-coverage')
-    + buildContentSection('Axiom Health', 'trust-sorry', renderAxiomHealth(data), 'axiom-health')
-    + buildContentSection('Axiom Health', 'trust-sorry', renderAxiomHealth(data) + renderContagionExplorer(data), 'axiom-health')
     + buildContentSection('Validation Results', 'trust-proved', renderValidationResults(data), 'validation-results', freshBadge)
-    + buildContentSection('Trust Hierarchy', 'trust-kernel', 'Loaded \u2014 Phase 6 renders trust pyramid here', 'trust-hierarchy', freshBadge)
-    + buildContentSection('Empirical Coverage', 'trust-mathlib', 'Loaded \u2014 Phase 7 renders coverage map here', 'empirical-coverage', freshBadge)
-    + buildContentSection('Axiom Health', 'trust-sorry', renderAxiomHealth(data), 'axiom-health', freshBadge)
+    + buildContentSection('Trust Hierarchy', 'trust-kernel', renderTrustHierarchy(data), 'trust-hierarchy', freshBadge)
     + buildContentSection('Empirical Coverage', 'trust-mathlib', renderCoverageMap(data), 'empirical-coverage', freshBadge)
-    + buildContentSection('Axiom Health', 'trust-sorry', 'Loaded \u2014 Phase 8 renders axiom health here', 'axiom-health', freshBadge)
+    + buildContentSection('Axiom Health', 'trust-sorry', renderAxiomHealth(data) + renderContagionExplorer(data), 'axiom-health', freshBadge)
     + '</div>'
     + '</div>';
 
@@ -8140,34 +8129,6 @@ function renderParadigmContent(content, data) {
     if (healthHeader) {
       toggleHealthCard(healthHeader, data);
       return;
-    }
-    // Prediction widget submit button
-    var submitBtn = e.target.closest('.prediction-submit');
-    if (submitBtn) {
-      var slider = content.querySelector('#prediction-slider');
-      var guess = slider ? parseInt(slider.value, 10) : 0;
-      var total = parseInt(submitBtn.getAttribute('data-total'), 10) || 51;
-      var actual = parseInt(submitBtn.getAttribute('data-actual'), 10) || 0;
-      // Save to sessionStorage
-      try {
-        sessionStorage.setItem('paradigm-prediction-guess', JSON.stringify({
-          guess: guess, actual: actual, total: total
-        }));
-      } catch(e2) { /* private browsing */ }
-      // Animate the reveal
-      var widgetEl = content.querySelector('#prediction-widget');
-      if (widgetEl) {
-        animatePredictionReveal(widgetEl, guess, actual, total);
-      }
-      return;
-    }
-  });
-
-  // Prediction slider live value update
-  content.addEventListener('input', function(e) {
-    if (e.target.id === 'prediction-slider') {
-      var valueEl = content.querySelector('#prediction-value');
-      if (valueEl) valueEl.textContent = e.target.value;
     }
   });
 
