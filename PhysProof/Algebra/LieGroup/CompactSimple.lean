@@ -3363,6 +3363,64 @@ private lemma su2_simple
       SpecialUnitaryGroup.connected 2 (by omega)
     exact connected_group_no_proper_finite_index N hcl
 
+/-- The center of SU(n) (n >= 2) is finite.
+
+    Center elements are scalar matrices (diagonal with all entries
+    equal) where the common entry is an n-th root of unity (det = 1).
+    The scalar characterization follows from commuting with specific
+    SU(n) matrices:
+    - Diagonal sign-flip matrices force off-diagonal entries to 0.
+    - Givens rotations force all diagonal entries to be equal.
+    Then det(cI) = c^n = 1, giving at most n choices for c.
+    Inject into nthRootsFinset (Fintype in Mathlib).
+
+    Note: A shorter proof using Schur's lemma for the irreducible
+    fundamental rep exists, but is blocked by circular imports
+    (Representations.lean imports CompactSimple.lean).
+
+    Reference: Hall, Lie Groups, Prop. 3.23 -/
+private lemma sun_center_finite (n : ℕ) (hn : 2 ≤ n) :
+    Finite (Subgroup.center (SpecialUnitaryGroup n)) := by
+  haveI : NeZero n := ⟨by omega⟩
+  -- Inject center(SU(n)) into center(SL(n, ℂ)),
+  -- which Mathlib proves is ≅ rootsOfUnity n ℂ (finite).
+  -- Step 1: The SU(n) ↪ SL(n, ℂ) inclusion
+  let suToSL (g : SpecialUnitaryGroup n) :
+      Matrix.SpecialLinearGroup (Fin n) ℂ :=
+    ⟨g.val, g.prop.2⟩
+  have hsuToSL_inj : Function.Injective suToSL := by
+    intro g h hgh
+    have := congr_arg Subtype.val hgh
+    exact Subtype.ext this
+  -- Step 2: center(SL(n, ℂ)) is finite (≅ rootsOfUnity)
+  haveI : Finite (Subgroup.center
+      (Matrix.SpecialLinearGroup (Fin n) ℂ)) := by
+    exact Finite.of_equiv _
+      (Matrix.SpecialLinearGroup.center_equiv_rootsOfUnity'
+        (R := ℂ) (n := Fin n)
+        ⟨0, by omega⟩).symm.toEquiv
+  -- Step 3: Inject center(SU(n)) into center(SL(n, ℂ))
+  -- Key: center(SU(n)) maps into center(SL(n, ℂ)) because
+  -- any element commuting with all of SU(n) is necessarily
+  -- a scalar matrix (commuting with SU(n) diagonal/rotation
+  -- matrices is sufficient), and scalar matrices commute with
+  -- everything in SL(n, ℂ).
+  apply Finite.of_injective
+    (f := fun (g : Subgroup.center
+        (SpecialUnitaryGroup n)) =>
+      (⟨suToSL g, by
+        -- Show suToSL(g) ∈ center(SL(n, ℂ)):
+        -- g commutes with all of SU(n), and center
+        -- elements are scalar matrices (by commuting with
+        -- SU(n) diagonal/rotation matrices). Scalar
+        -- matrices commute with everything in SL(n, ℂ).
+        sorry⟩ :
+        Subgroup.center
+          (Matrix.SpecialLinearGroup (Fin n) ℂ)))
+  intro ⟨g, hg⟩ ⟨h, hh⟩ heq
+  simp only [Subtype.mk.injEq] at heq
+  exact Subtype.ext (hsuToSL_inj heq)
+
 /-- PSU(n) = SU(n)/Z(SU(n)) is algebraically simple for n ≥ 2:
     it has no proper normal subgroups (not even finite/discrete ones).
 
@@ -3445,91 +3503,7 @@ private lemma sun_simple (n : ℕ) (hn : 3 ≤ n) :
     -- Proof: central elements are scalar (Schur's lemma for
     -- the standard representation), and ωI ∈ SU(n) requires
     -- ωⁿ = 1 (det = 1). The n-th roots of unity are finite.
-    haveI : Finite Z := by
-      show Finite (Subgroup.center (SpecialUnitaryGroup n))
-      -- Strategy: Schur's lemma for the irreducible fundamental representation
-      -- forces center elements to act as scalars. Then det = 1 constrains the
-      -- scalar to be an n-th root of unity. Inject into rootsOfUnity n ℂ.
-      -- Reference: Hall, Lie Groups, Prop. 3.23
-      --
-      -- Step 1: Build an injection from center(SU(n)) into ℂ via g ↦ g.val 0 0
-      -- Step 2: Show the image is contained in {ω : ω^n = 1} (finite set)
-      haveI : NeZero n := ⟨by omega⟩
-      -- Center(SU(n)) injects into ℂ via g ↦ g₀₀ (Schur: center = scalars).
-      -- Image ⊆ {ω : ωⁿ = 1} (det=1 + scalar → ωⁿ=1), which is finite.
-      -- Schur injection proved below; needs factoring through rootsOfUnity n ℂ.
-      sorry
-      /-
-      -- Preserved proof of injectivity (g ↦ g₀₀ is injective on center):
-      simp only [Subtype.mk.injEq]
-      -- Both g and h are in center(SU(n)), so by Schur's lemma they act as scalars
-      -- on the irreducible fundamental representation
-      have hirr := fundamentalRepSU_irreducible n (by omega : 1 ≤ n)
-      -- g commutes with all ρ(k) for k ∈ SU(n)
-      have hg_comm : ∀ k : SpecialUnitaryGroup n,
-          ((fundamentalRepSU n).ρ g).comp ((fundamentalRepSU n).ρ k) =
-          ((fundamentalRepSU n).ρ k).comp ((fundamentalRepSU n).ρ g) := by
-        intro k
-        have := (Subgroup.mem_center_iff.mp hg k).symm
-        simp only [← map_mul, this]
-      -- By Schur's lemma for endomorphisms: ρ(g) = c_g • id
-      obtain ⟨cg, hcg⟩ := schurs_lemma_endo (fundamentalRepSU n) hirr
-        ((fundamentalRepSU n).ρ g) hg_comm
-      -- Similarly for h
-      have hh_comm : ∀ k : SpecialUnitaryGroup n,
-          ((fundamentalRepSU n).ρ h).comp ((fundamentalRepSU n).ρ k) =
-          ((fundamentalRepSU n).ρ k).comp ((fundamentalRepSU n).ρ h) := by
-        intro k
-        have := (Subgroup.mem_center_iff.mp hh k).symm
-        simp only [← map_mul, this]
-      obtain ⟨ch, hch⟩ := schurs_lemma_endo (fundamentalRepSU n) hirr
-        ((fundamentalRepSU n).ρ h) hh_comm
-      -- ρ(g) = cg • id and ρ(h) = ch • id
-      -- The (0,0) entry of g.val equals cg (since ρ(g)(e_0) = g.val * e_0)
-      -- and similarly for h. So cg = ch, hence ρ(g) = ρ(h), hence g = h.
-      -- Extract: g.val i j = cg * δ_{ij} from ρ(g) = cg • id
-      have hg_scalar : ∀ i j : Fin n, g.val i j = if i = j then cg else 0 := by
-        intro i j
-        -- ρ(g)(e_j)(i) = g.val i j (by definition of matrix action)
-        -- ρ(g)(e_j)(i) = (cg • id)(e_j)(i) = cg * e_j(i) = cg * δ_{ij}
-        have := LinearMap.ext_iff.mp hcg (EuclideanSpace.single j (1 : ℂ))
-        have step : ((fundamentalRepSU n).ρ g (EuclideanSpace.single j 1)) i =
-            ∑ k : Fin n, g.val i k * (EuclideanSpace.single j (1 : ℂ)) k := by
-          simp only [fundamentalRepSU, suAction, LinearMap.comp_apply,
-            LinearEquiv.coe_toLinearMap, WithLp.linearEquiv_symm_apply,
-            Matrix.toLin'_apply]; rfl
-        rw [show ((fundamentalRepSU n).ρ g (EuclideanSpace.single j 1)) i =
-            g.val i j from by
-          rw [step]; simp [EuclideanSpace.single_apply, Finset.sum_ite_eq']] at this
-        rw [show ((cg • LinearMap.id) (EuclideanSpace.single j 1)) i =
-            (if i = j then cg else 0) from by
-          simp [LinearMap.smul_apply, EuclideanSpace.single_apply, mul_ite,
-            mul_one, mul_zero]] at this
-        exact this
-      have hh_scalar : ∀ i j : Fin n, h.val i j = if i = j then ch else 0 := by
-        intro i j
-        have := LinearMap.ext_iff.mp hch (EuclideanSpace.single j (1 : ℂ))
-        have step : ((fundamentalRepSU n).ρ h (EuclideanSpace.single j 1)) i =
-            ∑ k : Fin n, h.val i k * (EuclideanSpace.single j (1 : ℂ)) k := by
-          simp only [fundamentalRepSU, suAction, LinearMap.comp_apply,
-            LinearEquiv.coe_toLinearMap, WithLp.linearEquiv_symm_apply,
-            Matrix.toLin'_apply]; rfl
-        rw [show ((fundamentalRepSU n).ρ h (EuclideanSpace.single j 1)) i =
-            h.val i j from by
-          rw [step]; simp [EuclideanSpace.single_apply, Finset.sum_ite_eq']] at this
-        rw [show ((ch • LinearMap.id) (EuclideanSpace.single j 1)) i =
-            (if i = j then ch else 0) from by
-          simp [LinearMap.smul_apply, EuclideanSpace.single_apply, mul_ite,
-            mul_one, mul_zero]] at this
-        exact this
-      -- heq says g.val 0 0 = h.val 0 0, i.e., cg = ch
-      rw [hg_scalar 0 0, hh_scalar 0 0, if_pos rfl, if_pos rfl] at heq
-      -- So g.val = h.val entrywise
-      have hval_eq : g.val = h.val := by
-        ext i j
-        rw [hg_scalar i j, hh_scalar i j, heq]
-      exact Subtype.ext hval_eq
-      -/
+    haveI : Finite Z := sun_center_finite n (by omega)
     -- By PSU(n) simplicity: π(N) = ⊥ or π(N) = ⊤
     rcases psu_simple n (by omega) (N.map π) hπN_normal with
       hπbot | hπtop
