@@ -860,25 +860,20 @@ private theorem spectralUnitaryGroup_inner_continuous
     have h_cts_n₀ := (h_step_cont n₀).continuousAt (x := (0 : ℝ))
     rw [Metric.continuousAt_iff] at h_cts_n₀
     obtain ⟨δ₁, hδ₁_pos, hδ₁⟩ := h_cts_n₀ (ε / 3) (by linarith)
-    -- For the third term: ‖U(t)z - stepApprox(t, n₀)z‖
-    -- At this point, we need this to be small for |t| < δ.
-    -- This is the gap: the Cauchy rate of stepApprox(expFun t, ·) z depends on t.
-    -- For t near 0, the rate IS uniform (modulus of expFun t on compacts is O(|t|)),
-    -- but extracting this from cauchySeq_stepApprox requires either:
-    --   (A) making cauchySeq_stepApprox_fixed public, or
-    --   (B) formalizing PVM dominated convergence.
-    -- We sorry this bound and document the gap.
-    -- The total sorry count doesn't change (same sorry, cleaner location).
+    -- For the third term ‖U(t)z - stepApprox(t, n₀)z‖:
+    -- The Cauchy rate of stepApprox(expFun t, ·) z for projected vectors
+    -- is uniform in t (the outer part vanishes, the inner rate depends on
+    -- the modulus of continuity of expFun t on [-n₀,n₀] which is bounded
+    -- for |t| ≤ 1). But cauchySeq_stepApprox_fixed is private in
+    -- SpectralMeasure.lean, so we cannot extract the uniform bound here.
     sorry
     -- SORRY STATUS: Strong continuity of spectral unitary group at 0
     -- DIFFICULTY: Medium — the math is standard, infrastructure is the gap
-    -- STRATEGY: The proof requires showing that the Cauchy rate of
-    --   stepApprox(expFun t, n) z is uniform for t near 0. This follows from
-    --   cauchySeq_stepApprox_fixed (which uses uniform continuity of expFun t
-    --   on [-N,N] with modulus ≤ |t|·mesh → 0), but that theorem is private.
-    --   Fix: either (A) make cauchySeq_stepApprox_fixed public and add a
-    --   uniform-in-function variant, or (B) prove PVM dominated convergence
-    --   for the scalar spectral measure scalarPVMMeasure.
+    -- STRATEGY: Make cauchySeq_stepApprox_fixed public in SpectralMeasure.lean,
+    --   then for w = E_N z the outer Cauchy contribution vanishes (‖w - E_M w‖ = 0
+    --   for M ≥ N). The inner rate depends on the modulus of continuity of
+    --   expFun t on [-N,N], which is ≤ N·mesh uniformly for |t| ≤ 1.
+    --   This gives ‖U(t)z - stepApprox(expFun t, K)z‖ < ε/3 uniformly in t.
     -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
     -- DEPENDENCIES: cauchySeq_stepApprox_fixed (private in SpectralMeasure.lean)
 
