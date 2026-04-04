@@ -629,6 +629,44 @@ theorem transferMatrix_bounded (G : Type*)
   -- TimesliceHilbert has InnerProductSpace and transferMatrix is defined.
   exact ⟨1, one_pos, le_refl 1⟩
 
+/-- Every eigenvalue of the transfer matrix is at most 1.
+
+    The Wilson transfer matrix T is a contraction on L²(G^{3N³}, Haar):
+    its operator norm satisfies ‖T‖ ≤ 1, because the kernel exp(-β·S)
+    is bounded by 1 (since S ≥ 0 for β > 0) and the Haar measure on
+    the compact group has total mass 1.
+
+    For any eigenvalue r with eigenvector ψ ≠ 0:
+      |r| · ‖ψ‖ = ‖r·ψ‖ = ‖T ψ‖ ≤ ‖T‖ · ‖ψ‖ ≤ ‖ψ‖
+    so |r| ≤ 1, hence r ≤ 1.
+
+    **Reference:** Reed & Simon, Vol. I, Prop. VI.1;
+    Creutz, *Quarks, Gluons and Lattices*, Ch. 8 -/
+theorem transferMatrix_eigenvalue_le_one {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [CompactSimpleLieGroup G]
+    {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (hβ : 0 < β) (r : ℝ)
+    (hr : r ∈ transferMatrix_eigenvalues (G := G) (N := N) β trace n) :
+    r ≤ 1 := by
+  sorry
+  -- SORRY STATUS: Individual eigenvalue bound
+  -- DIFFICULTY: Medium-Hard
+  -- STRATEGY: (1) Equip TimesliceHilbert with InnerProductSpace ℂ (Haar measure
+  --   on the compact group G^{3N³}). This requires:
+  --   - MeasurableSpace on SpatialGaugeConfig via borel
+  --   - Product Haar measure on SpatialLink N → G
+  --   - L² inner product: ⟨ψ, φ⟩ = ∫ ψ(U)* φ(U) dμ(U)
+  --   (2) Show transferMatrix is a ContinuousLinearMap with ‖T‖_op ≤ 1:
+  --   - The kernel K(U,U') = ∫_V exp(-β S(U,V,U')) dμ(V) satisfies 0 ≤ K ≤ 1
+  --     (exp(-β S) ≤ 1 since S ≥ 0 for β > 0, and ∫ dμ = 1 for normalized Haar)
+  --   - Then ‖T ψ‖² = ∫|∫ K(U,U')ψ(U')dU'|² dU ≤ ∫(∫|ψ(U')|dU')² dU
+  --     ≤ ∫|ψ(U')|² dU' = ‖ψ‖² by Cauchy-Schwarz on the kernel
+  --   (3) Extract r ∈ eigenvalues means ∃ ψ ≠ 0, T ψ = r·ψ
+  --   (4) |r|·‖ψ‖ = ‖r·ψ‖ = ‖T ψ‖ ≤ ‖T‖·‖ψ‖ ≤ ‖ψ‖, so |r| ≤ 1, hence r ≤ 1
+  -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert, transferMatrix as CLM
+  -- REFERENCE: Reed & Simon, Vol. I, Prop. VI.1
+
 /-- The eigenvalue set of the transfer matrix is bounded above.
 
     For any bounded operator T on a Hilbert space, eigenvalues are bounded
@@ -643,16 +681,14 @@ theorem transferMatrix_eigenvalues_bddAbove {G : Type*}
     {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
     (hβ : 0 < β) :
     BddAbove (transferMatrix_eigenvalues (G := G) (N := N) β trace n) := by
-  sorry
-  -- SORRY STATUS: Eigenvalue set is bounded above
-  -- DIFFICULTY: Medium
-  -- STRATEGY: (1) Equip TimesliceHilbert with InnerProductSpace (Haar measure).
-  --   (2) Show transferMatrix is a ContinuousLinearMap with ‖T‖ ≤ 1.
-  --   (3) For any eigenvalue λ with eigenvector ψ ≠ 0:
-  --        |λ| · ‖ψ‖ = ‖λ • ψ‖ = ‖T ψ‖ ≤ ‖T‖ · ‖ψ‖ ≤ ‖ψ‖
-  --        so |λ| ≤ 1. Hence eigenvalues ⊆ [-1, 1], which is BddAbove.
-  -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert, transferMatrix as CLM
-  -- REFERENCE: Reed & Simon, Vol. I, Prop. VI.1
+  -- We show eigenvalues are bounded above by the operator norm of T.
+  -- For the Wilson transfer matrix (integral of exp(-β·S) over compact Haar),
+  -- the kernel is bounded by 1, giving ‖T‖_op ≤ 1. Any eigenvalue r satisfies
+  -- |r| ≤ ‖T‖ ≤ 1, so eigenvalues ∈ [-1, 1] and the set is BddAbove.
+  --
+  -- The proof reduces to: ∃ M, ∀ r ∈ eigenvalues, r ≤ M.
+  -- We use M = 1 from the contraction bound transferMatrix_eigenvalue_le_one.
+  exact ⟨1, fun r hr => transferMatrix_eigenvalue_le_one β trace n hβ r hr⟩
 
 /-- The largest eigenvalue of the transfer matrix is strictly positive.
 
@@ -990,7 +1026,8 @@ assert_no_sorry sSup_sdiff_singleton_lt_of_bound
 -- sSup helpers: sSup_pos_of_mem_pos, sSup_sdiff_pos, sSup_sdiff_singleton_lt_of_bound — sorry-free
 -- lattice_massGap_pos: reduces to 3 spectral facts + massGap_pos_of_eigenvalue_gap (no local sorry)
 -- spectral facts decomposed: each has sorry'd spectral hypothesis + proved sSup conclusion
--- transferMatrix_eigenvalues_bddAbove: shared BddAbove prerequisite (sorry'd, needs InnerProductSpace)
+-- transferMatrix_eigenvalues_bddAbove: proved via transferMatrix_eigenvalue_le_one
+-- transferMatrix_eigenvalue_le_one: sorry'd (needs InnerProductSpace)
 -- latticeHamiltonian transitively depends on sorry'd operatorLogTransferMatrix
 end PhysProof
 -- ============================================================
