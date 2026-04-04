@@ -1067,4 +1067,78 @@ export const PARADIGM_CSS = `
     gap: 4px;
   }
 }
+
+/* ===================================================   T. Trust Pyramid Scrollytelling (Phase 9, Plan 02, TRUST-03)
+   ========================================================== */
+.trust-pyramid-hero {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.trust-pyramid-total {
+  display: block;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--trust-kernel);
+  line-height: 1.1;
+}
+.trust-pyramid-total-label {
+  display: block;
+  font-size: 16px;
+  color: var(--text2);
+  margin-top: 4px;
+}
+.trust-pyramid-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trust-pyramid-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 20px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--bg1);
+  flex-shrink: 0;
+}
+.trust-pyramid-narrative {
+  padding: 4px 24px 4px 60px;
+}
+.trust-pyramid-narrative-text {
+  font-size: 13px;
+  color: var(--text3);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Scrollytelling transitions */
+.trust-pyramid-scrollstep {
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+.trust-pyramid-scrollstep.trust-level-active {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Mobile: opacity-only transitions (no blur) */
+@media (max-width: 767px) {
+  .trust-pyramid-scrollstep {
+    transition: opacity 0.4s ease;
+    filter: none !important;
+  }
+  .trust-pyramid-level-inner { padding: 0 16px; }
+  .trust-pyramid-narrative { padding: 4px 16px 4px 48px; }
+}
+
+/* Reduced motion: show all levels immediately */
+@media (prefers-reduced-motion: reduce) {
+  .trust-pyramid-scrollstep {
+    opacity: 1 !important;
+    filter: none !important;
+    transition: none;
+  }
+}
 `;
