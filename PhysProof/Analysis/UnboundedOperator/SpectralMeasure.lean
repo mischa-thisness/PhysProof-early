@@ -3225,42 +3225,83 @@ private theorem norm_sq_truncIntegral_diff
      (integralBounded E (truncFun f n) (truncFun_bdd f n)) x‖ ^ 2 =
     ‖(integralBounded E (truncFun f m) (truncFun_bdd f m)) x‖ ^ 2 -
     ‖(integralBounded E (truncFun f n) (truncFun_bdd f n)) x‖ ^ 2 := by
-  -- The proof follows from inner_truncIntegrals_eq (which gives
-  -- orthogonality of T_n x and T_m x - T_n x) + Pythagoras.
-  -- Specifically: ⟨T_n x, T_m x⟩ = ‖T_n x‖² implies
-  -- ⟨T_n x, T_m x - T_n x⟩ = 0, so ‖T_m x‖² = ‖T_n x‖² + ‖T_m x - T_n x‖².
-  sorry
-  -- SORRY STATUS: Pythagoras from orthogonality of truncated integrals
-  -- DIFFICULTY: Easy (pure arithmetic, all ingredients proved)
-  -- STRATEGY: Expand ‖T_m x - T_n x‖² using inner product bilinearity,
-  --   substitute inner_truncIntegrals_eq values, simplify. The mathematical
-  --   content is proved by inner_truncIntegrals_eq above; this is just
-  --   complex number arithmetic (re of ‖Tm‖² - 2‖Tn‖² + ‖Tn‖² = ‖Tm‖² - ‖Tn‖²).
-  --   The simp recursion issue can be avoided by using field_simp or norm_num.
-  -- REFERENCE: Standard Hilbert space Pythagoras
-  -- DEPENDENCIES: inner_truncIntegrals_eq (proved above)
+  -- Abbreviate T_n x and T_m x
+  set Tn_x := (integralBounded E (truncFun f n) (truncFun_bdd f n)) x
+  set Tm_x := (integralBounded E (truncFun f m) (truncFun_bdd f m)) x
+  -- Step 1: Expand ‖T_m x - T_n x‖² = ‖T_m x‖² - 2·Re⟨T_m x, T_n x⟩ + ‖T_n x‖²
+  rw [norm_sub_sq (𝕜 := ℂ)]
+  -- Step 2: Re⟨T_m x, T_n x⟩ = Re⟨T_n x, T_m x⟩ = ‖T_n x‖²
+  -- inner_truncIntegrals_eq gives ⟨T_n x, T_m x⟩ = ‖T_n x‖ * ‖T_n x‖
+  have hinner := inner_truncIntegrals_eq E f x n m hnm
+  -- Re⟨T_m x, T_n x⟩ = Re⟨T_n x, T_m x⟩ by inner_re_symm
+  rw [inner_re_symm]
+  -- Now Re⟨T_n x, T_m x⟩ = Re(‖T_n x‖ * ‖T_n x‖)
+  rw [hinner]
+  -- Re((‖T_n x‖ : ℂ) * (‖T_n x‖ : ℂ)) = ‖T_n x‖ * ‖T_n x‖ since norms are real
+  have hre : RCLike.re ((‖Tn_x‖ : ℂ) * (‖Tn_x‖ : ℂ)) = ‖Tn_x‖ * ‖Tn_x‖ := by
+    simp
+  rw [hre]
+  -- Now: ‖T_m x‖² - 2 * (‖T_n x‖ * ‖T_n x‖) + ‖T_n x‖² = ‖T_m x‖² - ‖T_n x‖²
+  ring
 
 private theorem cauchySeq_truncIntegrals (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (x : H)
     (hx : x ∈ (integralDomain E f : Set H)) :
     CauchySeq (fun n =>
       (integralBounded E (truncFun f n) (truncFun_bdd f n)) x) := by
-  sorry
-  -- SORRY STATUS: Cauchy sequence from bounded monotone ‖T_n x‖²
-  -- DIFFICULTY: Easy-Medium (arithmetic, all key lemmas proved)
-  -- STRATEGY: All the hard mathematical content is proved:
-  --   (1) inner_truncIntegrals_eq: ⟨T_n x, T_m x⟩ = ‖T_n x‖² for n ≤ m
-  --   (2) norm_sq_truncIntegral_diff (sorry'd but follows from (1)):
-  --       ‖T_m x - T_n x‖² = ‖T_m x‖² - ‖T_n x‖²
-  --   (3) Domain membership: ‖T_n x‖ ≤ B for all n
-  --   From (2): ‖T_n x‖² is monotone. From (3): bounded.
-  --   Monotone bounded → convergent (tendsto_atTop_ciSup).
-  --   ‖T_m x - T_n x‖² = |a_m - a_n| → 0 → Cauchy.
-  --   The remaining gap is pure real arithmetic (sq_le_sq', etc.)
-  --   and connecting the Metric.cauchySeq_iff' interface.
-  -- REFERENCE: Reed & Simon Vol. I, proof of Thm VIII.4
-  -- DEPENDENCIES: inner_truncIntegrals_eq (proved),
-  --   norm_sq_truncIntegral_diff (sorry'd, easy given (1))
+  -- Define a_n = ‖T_n x‖² and show it's monotone bounded → Cauchy in ℝ
+  -- Then ‖T_m x - T_n x‖² = a_m - a_n → 0, so T_n x is Cauchy in H.
+  set T := fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n)) x
+  set a := fun n => ‖T n‖ ^ 2  -- the norm-squared sequence
+  -- Step 1: a is monotone (from norm_sq_truncIntegral_diff)
+  have ha_mono : Monotone a := by
+    intro n m hnm
+    -- ‖T m - T n‖² = a m - a n ≥ 0
+    have hdiff := norm_sq_truncIntegral_diff E f x n m hnm
+    -- ‖T m - T n‖² ≥ 0, so a m - a n ≥ 0
+    linarith [sq_nonneg ‖T m - T n‖]
+  -- Step 2: a is bounded above (from domain membership)
+  have ha_bdd : BddAbove (Set.range a) := by
+    -- hx gives BddAbove (range (fun n => ‖T n‖))
+    obtain ⟨B, hB⟩ := hx
+    refine ⟨B ^ 2, ?_⟩
+    rintro _ ⟨n, rfl⟩
+    exact pow_le_pow_left₀ (norm_nonneg _) (hB ⟨n, rfl⟩) 2
+  -- Step 3: monotone + bounded → convergent in ℝ
+  have hL := tendsto_atTop_ciSup ha_mono ha_bdd
+  -- Step 4: convergent → Cauchy in ℝ
+  have ha_cauchy : CauchySeq a := hL.cauchySeq
+  -- Step 5: Cauchy of ‖T_n x‖² implies Cauchy of T_n x in H
+  rw [Metric.cauchySeq_iff]
+  intro ε hε
+  -- Get N such that |a m - a n| < ε² for m, n ≥ N
+  rw [Metric.cauchySeq_iff] at ha_cauchy
+  obtain ⟨N, hN⟩ := ha_cauchy (ε ^ 2) (sq_pos_of_pos hε)
+  refine ⟨N, fun m hm n hn => ?_⟩
+  -- dist(T m, T n) = ‖T m - T n‖; show this < ε
+  rw [dist_eq_norm]
+  -- Case split on m ≤ n vs n ≤ m to use norm_sq_truncIntegral_diff
+  rcases le_total n m with hnm | hmn
+  · -- n ≤ m: ‖T m - T n‖² = a m - a n
+    have hdiff := norm_sq_truncIntegral_diff E f x n m hnm
+    -- |a m - a n| < ε²
+    have hab := hN m hm n hn
+    rw [Real.dist_eq] at hab
+    -- a m - a n = ‖T m - T n‖² ≥ 0
+    have hge : 0 ≤ a m - a n := by linarith [ha_mono hnm]
+    -- ‖T m - T n‖² < ε²
+    have hsq_lt : ‖T m - T n‖ ^ 2 < ε ^ 2 := by
+      rw [hdiff]; linarith [abs_of_nonneg hge]
+    exact lt_of_pow_lt_pow_left₀ 2 hε.le hsq_lt
+  · -- m ≤ n: ‖T m - T n‖ = ‖T n - T m‖
+    rw [norm_sub_rev]
+    have hdiff := norm_sq_truncIntegral_diff E f x m n hmn
+    have hab := hN n hn m hm
+    rw [Real.dist_eq] at hab
+    have hge : 0 ≤ a n - a m := by linarith [ha_mono hmn]
+    have hsq_lt : ‖T n - T m‖ ^ 2 < ε ^ 2 := by
+      rw [hdiff]; linarith [abs_of_nonneg hge]
+    exact lt_of_pow_lt_pow_left₀ 2 hε.le hsq_lt
 
 private noncomputable def integralLinearMap (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) : (integralDomain E f) →ₗ[ℂ] H where
