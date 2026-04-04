@@ -6273,6 +6273,258 @@ function buildSectionSkeleton(title, trustClass) {
     + '</div>';
 }
 
+// ============================================================
+// Validation Results Section (Phase 5)
+// ============================================================
+
+var VAL_SYMBOLIC_BOUNDS = {'2*sqrt(2)': 2.828427, '2/3': 0.666667, 'sqrt(2)': 1.414214};
+
+function calcBarPositions(value, uncertainty, lowStr, highStr) {
+  var isInfLow = false;
+  var isInfHigh = false;
+  var low = lowStr;
+  var high = highStr;
+
+  // Resolve symbolic bounds
+  if (VAL_SYMBOLIC_BOUNDS[low] !== undefined) low = VAL_SYMBOLIC_BOUNDS[low];
+  if (VAL_SYMBOLIC_BOUNDS[high] !== undefined) high = VAL_SYMBOLIC_BOUNDS[high];
+
+  low = parseFloat(low);
+  high = parseFloat(high);
+
+  // Handle infinite bounds
+  if (isNaN(low) || !isFinite(low)) {
+    isInfLow = true;
+    low = value - 3 * (uncertainty || Math.abs(value * 0.1) || 1);
+  }
+  if (isNaN(high) || !isFinite(high)) {
+    isInfHigh = true;
+    high = value + 3 * (uncertainty || Math.abs(value * 0.1) || 1);
+  }
+
+  // Add padding for visual clarity when bounds are tight
+  var range = high - low;
+  if (range <= 0) range = 1;
+
+  var valuePct = ((value - low) / range) * 100;
+  var uncLowPct = ((value - uncertainty - low) / range) * 100;
+  var uncHighPct = ((value + uncertainty - low) / range) * 100;
+
+  return {
+    valuePct: Math.max(0, Math.min(100, valuePct)),
+    uncLowPct: Math.max(0, Math.min(100, uncLowPct)),
+    uncHighPct: Math.max(0, Math.min(100, uncHighPct)),
+    isInfLow: isInfLow,
+    isInfHigh: isInfHigh,
+    lowBound: low,
+    highBound: high
+  };
+}
+
+function buildConfidenceBar(experiment) {
+  // Parse theory_bound string: "[0, 2*sqrt(2)]" or "(0, inf)"
+  var boundMatch = (experiment.theory_bound || '').match(/[[(](.*?),\s*(.*?)[\])]/) ;
+  if (!boundMatch) {
+    return '<div class="val-ci-bar" style="background:var(--bg3)">'
+      + '<div style="padding:2px 8px;font-size:11px;color:var(--text3)">Bound: ' + escHtml(experiment.theory_bound || 'N/A') + '</div>'
+      + '</div>';
+  }
+
+  var lowStr = boundMatch[1].trim();
+  var highStr = boundMatch[2].trim();
+  var pos = calcBarPositions(experiment.value, experiment.uncertainty, lowStr, highStr);
+
+  var passColor = experiment.pass ? 'var(--trust-proved)' : 'var(--trust-sorry)';
+  var rangeBg = experiment.pass
+    ? 'color-mix(in srgb, var(--trust-proved) 15%, var(--bg3))'
+    : 'color-mix(in srgb, var(--trust-sorry) 15%, var(--bg3))';
+  var uncBg = experiment.pass
+    ? 'color-mix(in srgb, var(--trust-proved) 30%, transparent)'
+    : 'color-mix(in srgb, var(--trust-sorry) 30%, transparent)';
+
+  var uncWidth = pos.uncHighPct - pos.uncLowPct;
+  if (uncWidth < 1) uncWidth = 1;
+
+  var html = '<div class="val-ci-bar">'
+    + '<div class="val-ci-range" style="background:' + rangeBg + '"></div>'
+    + '<div class="val-ci-uncertainty" style="left:' + pos.uncLowPct + '%;width:' + uncWidth + '%;background:' + uncBg + '"></div>'
+    + '<div class="val-ci-marker" style="left:' + pos.valuePct + '%;background:' + passColor + '"></div>';
+
+  // Arrow indicators for infinite bounds
+  if (pos.isInfLow) {
+    html += '<div class="val-ci-arrow" style="left:2px">\u2190</div>';
+  }
+  if (pos.isInfHigh) {
+    html += '<div class="val-ci-arrow" style="right:2px">\u2192</div>';
+  }
+
+  html += '</div>';
+
+  // Labels below the bar
+  var lowLabel = pos.isInfLow ? '-\u221e' : lowStr;
+  var highLabel = pos.isInfHigh ? '+\u221e' : highStr;
+  html += '<div class="val-ci-labels">'
+    + '<span>' + escHtml(String(lowLabel)) + '</span>'
+    + '<span>' + escHtml(String(highLabel)) + '</span>'
+    + '</div>';
+
+  return html;
+}
+
+function buildExperimentRow(experiment, parentFilePath) {
+  var passIcon = experiment.pass
+    ? '<span class="val-pass-icon">\u2714</span>'
+    : '<span class="val-fail-icon">\u2718</span>';
+
+  var valueStr = experiment.value;
+  if (experiment.uncertainty) {
+    valueStr += ' \u00b1 ' + experiment.uncertainty;
+  }
+  if (experiment.unit && experiment.unit !== 'dimensionless') {
+    valueStr += ' ' + experiment.unit;
+  }
+
+  // GitHub link to the Lean definition
+  var ghBase = 'https://github.com/mischa-robots/PhysProof/blob/main/';
+  var ghUrl = ghBase + (parentFilePath || '');
+
+  // DOI link
+  var doiUrl = experiment.doi ? 'https://doi.org/' + experiment.doi : '';
+
+  var html = '<div class="val-experiment">'
+    + '<div class="val-experiment-header">'
+    + passIcon
+    + '<span class="val-experiment-name">' + escHtml(experiment.display_name || experiment.name) + '</span>'
+    + '</div>'
+    + '<div class="val-experiment-meta">'
+    + '<span>' + escHtml(String(valueStr)) + '</span>'
+    + (experiment.theory_bound_name ? ' &mdash; ' + escHtml(experiment.theory_bound_name) : '')
+    + '</div>';
+
+  // Confidence interval bar
+  html += buildConfidenceBar(experiment);
+
+  // Dual inline links
+  html += '<div class="val-experiment-links">';
+  html += '<a href="' + escHtml(ghUrl) + '" target="_blank" rel="noopener">\u{1F4C4} Lean source</a>';
+  if (doiUrl) {
+    html += '<a href="' + escHtml(doiUrl) + '" target="_blank" rel="noopener">\u{1F4D1} Paper (DOI)</a>';
+  }
+  html += '</div>';
+
+  // Reference + metadata
+  html += '<div style="font-size:11px;color:var(--text3);margin-top:4px">'
+    + escHtml(experiment.reference || '')
+    + (experiment.lab ? ' \u2014 ' + escHtml(experiment.lab) : '')
+    + (experiment.year ? ' (' + experiment.year + ')' : '')
+    + '</div>';
+
+  html += '</div>';
+  return html;
+}
+
+function buildValidationFileCard(fileResult, idx) {
+  var allPass = true;
+  var exps = fileResult.experiments || [];
+  for (var i = 0; i < exps.length; i++) {
+    if (!exps[i].pass) { allPass = false; break; }
+  }
+
+  var passIcon = allPass
+    ? '<span class="val-pass-icon">\u2714</span>'
+    : '<span class="val-fail-icon">\u2718</span>';
+
+  var sorryFreeTag = fileResult.sorry_free
+    ? '<span class="val-sorry-free">sorry-free</span>'
+    : '';
+
+  var ghBase = 'https://github.com/mischa-robots/PhysProof/blob/main/';
+  var ghUrl = ghBase + (fileResult.file_path || '');
+
+  var html = '<div class="val-file-card" data-file-idx="' + idx + '">'
+    + '<div class="val-card-header">'
+    + passIcon
+    + '<span style="flex:1;font-weight:600;font-size:13px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + escHtml(fileResult.label || fileResult.file) + '</span>'
+    + '<span class="val-count-badge">' + (fileResult.experiment_count || 0) + ' exp</span>'
+    + sorryFreeTag
+    + '<a href="' + escHtml(ghUrl) + '" target="_blank" rel="noopener" title="View source on GitHub" style="color:var(--text3);text-decoration:none;font-size:14px" onclick="event.stopPropagation()">\u{1F517}</a>'
+    + '<span class="val-chevron">\u25BC</span>'
+    + '</div>'
+    + '<div class="val-card-body"></div>'
+    + '</div>';
+
+  return html;
+}
+
+function buildValidationHero(data) {
+  var ec = data.empirical_coverage || {};
+  var coveragePct = ec.coverage_pct || 0;
+  var directCount = ec.directly_validated_count || 0;
+  var transitiveCount = ec.transitively_grounded_count || 0;
+
+  // Sum total experiments across all validation files
+  var totalExperiments = 0;
+  var vr = data.validation_results || [];
+  for (var i = 0; i < vr.length; i++) {
+    totalExperiments += (vr[i].experiment_count || 0);
+  }
+  var fileCount = vr.length;
+
+  return '<div class="val-hero">'
+    + '<span class="val-hero-number">' + coveragePct + '%</span>'
+    + '<span class="val-hero-label">of physics nodes empirically grounded</span>'
+    + '<div class="val-hero-breakdown">'
+    + totalExperiments + ' experiments across ' + fileCount + ' files'
+    + ' | ' + directCount + ' directly validated'
+    + ' | ' + transitiveCount + ' transitively grounded'
+    + '</div>'
+    + '</div>';
+}
+
+function renderValidationResults(data) {
+  if (!data || !data.validation_results) return '';
+
+  var vr = data.validation_results.slice();
+  // Sort by experiment_count descending
+  vr.sort(function(a, b) { return (b.experiment_count || 0) - (a.experiment_count || 0); });
+
+  var html = '<div class="val-section">';
+  html += buildValidationHero(data);
+
+  html += '<div class="val-card-grid">';
+  for (var i = 0; i < vr.length; i++) {
+    html += buildValidationFileCard(vr[i], i);
+  }
+  html += '</div>';
+  html += '</div>';
+
+  return html;
+}
+
+function toggleValidationCard(headerEl, data) {
+  var wasExpanded = headerEl.classList.contains('expanded');
+  headerEl.classList.toggle('expanded');
+  var bodyEl = headerEl.nextElementSibling;
+  if (!bodyEl) return;
+  bodyEl.classList.toggle('expanded');
+
+  // Lazy render on first expand
+  if (!wasExpanded && bodyEl.innerHTML.trim() === '') {
+    var cardEl = headerEl.parentElement;
+    var fileIdx = parseInt(cardEl.getAttribute('data-file-idx'), 10);
+    var vr = (data && data.validation_results) ? data.validation_results.slice() : [];
+    vr.sort(function(a, b) { return (b.experiment_count || 0) - (a.experiment_count || 0); });
+    var fileData = vr[fileIdx];
+    if (fileData && fileData.experiments) {
+      var expHtml = '';
+      for (var i = 0; i < fileData.experiments.length; i++) {
+        expHtml += buildExperimentRow(fileData.experiments[i], fileData.file_path);
+      }
+      bodyEl.innerHTML = expHtml;
+    }
+  }
+}
+
 function buildParadigmSkeleton() {
   return '<div class="paradigm-view">'
     + '<div class="paradigm-narrative">'
@@ -6324,15 +6576,28 @@ function renderParadigmContent(content, data) {
     + freshness
     + '</div>'
     + '<div class="paradigm-data-panels">'
-    + buildContentSection('Validation Results', 'trust-proved', 'Loaded \u2014 Phase 4 renders trust levels here')
-    + buildContentSection('Trust Hierarchy', 'trust-kernel', 'Loaded \u2014 Phase 5 renders trust pyramid here')
+    + buildContentSection('Validation Results', 'trust-proved', renderValidationResults(data))
+    + buildContentSection('Trust Hierarchy', 'trust-kernel', 'Loaded \u2014 Phase 6 renders trust pyramid here')
     + buildContentSection('Empirical Coverage', 'trust-mathlib', 'Loaded \u2014 Phase 7 renders coverage map here')
     + buildContentSection('Axiom Health', 'trust-sorry', 'Loaded \u2014 Phase 8 renders axiom health here')
     + '</div>'
     + '</div>';
+
+  // Event delegation for validation card expand/collapse
+  content.addEventListener('click', function(e) {
+    var valCardHeader = e.target.closest('.val-card-header');
+    if (valCardHeader) {
+      toggleValidationCard(valCardHeader, data);
+      return;
+    }
+  });
 }
 
 function buildContentSection(title, trustClass, placeholder) {
+  var isHtml = placeholder.indexOf('<div') === 0;
+  var inner = isHtml
+    ? placeholder
+    : '<p style="color:var(--text2);margin:0;font-size:14px">' + placeholder + '</p>';
   return '<div class="paradigm-section">'
     + '<div class="paradigm-section-header">'
     + '<span class="paradigm-section-indicator ' + trustClass + '-indicator"></span>'
@@ -6340,7 +6605,7 @@ function buildContentSection(title, trustClass, placeholder) {
     + '</div>'
     + '<div class="paradigm-section-skeleton hidden"></div>'
     + '<div class="paradigm-section-content visible">'
-    + '<p style="color:var(--text2);margin:0;font-size:14px">' + placeholder + '</p>'
+    + inner
     + '</div>'
     + '</div>';
 }

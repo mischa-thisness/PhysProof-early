@@ -212,4 +212,201 @@ export const PARADIGM_CSS = `
     font-size: 22px;
   }
 }
+
+/* ==========================================================
+   I. Validation hero (Phase 5, EMP-06)
+   ========================================================== */
+.val-hero {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.val-hero-number {
+  display: block;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--trust-proved);
+  line-height: 1.1;
+}
+.val-hero-label {
+  display: block;
+  font-size: 16px;
+  color: var(--text2);
+  margin-top: 4px;
+}
+.val-hero-breakdown {
+  font-size: 13px;
+  color: var(--text3);
+  margin-top: 8px;
+}
+
+/* ==========================================================
+   J. Validation card grid (Phase 5, D-01)
+   ========================================================== */
+.val-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* ==========================================================
+   K. Validation file card (Phase 5, D-01, D-03)
+   ========================================================== */
+.val-file-card {
+  background: var(--bg2);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.val-card-header {
+  padding: 12px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.15s;
+}
+.val-card-header:hover {
+  background: var(--bg3);
+}
+.val-card-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.val-card-body.expanded {
+  max-height: 4000px;
+  padding: 0 16px 16px;
+}
+
+/* ==========================================================
+   L. Validation badges (Phase 5, D-03, D-06)
+   ========================================================== */
+.val-pass-icon {
+  color: var(--trust-proved);
+  flex-shrink: 0;
+}
+.val-fail-icon {
+  color: var(--trust-sorry);
+  flex-shrink: 0;
+}
+.val-sorry-free {
+  background: var(--trust-proved);
+  color: white;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.val-count-badge {
+  font-size: 13px;
+  color: var(--text2);
+  flex-shrink: 0;
+}
+.val-chevron {
+  margin-left: auto;
+  transition: transform 0.2s;
+  font-size: 10px;
+  color: var(--text3);
+  flex-shrink: 0;
+}
+.val-card-header.expanded .val-chevron {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================
+   M. Experiment row (Phase 5, EMP-02)
+   ========================================================== */
+.val-experiment {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.val-experiment-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.val-experiment-name {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text);
+}
+.val-experiment-meta {
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 4px;
+}
+.val-experiment-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.val-experiment-links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.val-experiment-links a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================
+   N. Confidence interval bar (Phase 5, D-04)
+   ========================================================== */
+.val-ci-bar {
+  position: relative;
+  height: 20px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 8px 0;
+  background: var(--bg3);
+}
+.val-ci-range {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 4px;
+}
+.val-ci-uncertainty {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border-radius: 3px;
+}
+.val-ci-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-1px);
+}
+.val-ci-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  color: var(--text3);
+}
+.val-ci-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+
+/* ==========================================================
+   O. Validation mobile overrides (Phase 5)
+   ========================================================== */
+@media (max-width: 700px) {
+  .val-card-grid {
+    grid-template-columns: 1fr;
+  }
+  .val-hero-number {
+    font-size: 32px;
+  }
+}
 `;
