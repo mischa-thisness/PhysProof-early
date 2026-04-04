@@ -1,9 +1,9 @@
 {
-  "generated": "2026-04-04T10:06:12.816718",
+  "generated": "2026-04-04T10:55:49.921672",
   "stats": {
     "total": 120,
-    "total_sorry_tokens": 161,
-    "done": 522,
+    "total_sorry_tokens": 160,
+    "done": 523,
     "vacuous": 0,
     "ready": 118,
     "blocked": 0,
@@ -11,15 +11,15 @@
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 4,
-        "done": 24,
+        "open": 5,
+        "done": 25,
         "open_tokens": 5,
-        "done_tokens": 24
+        "done_tokens": 25
       },
       "1": {
-        "open": 29,
+        "open": 28,
         "done": 118,
-        "open_tokens": 36,
+        "open_tokens": 35,
         "done_tokens": 118
       },
       "2": {
@@ -41,10 +41,10 @@
         "done_tokens": 63
       },
       "5": {
-        "open": 4,
-        "done": 2,
-        "open_tokens": 6,
-        "done_tokens": 2
+        "open": 3,
+        "done": 3,
+        "open_tokens": 5,
+        "done_tokens": 3
       },
       "6": {
         "open": 4,
@@ -2761,7 +2761,7 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 103,
+      "line": 104,
       "name": "structure GaussianMeasure",
       "kind": "structure",
       "decl_name": "GaussianMeasure",
@@ -2793,7 +2793,7 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 226,
+      "line": 246,
       "name": "theorem cameronMartinDensity_measurable",
       "kind": "theorem",
       "decl_name": "cameronMartinDensity_measurable",
@@ -2825,13 +2825,13 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 244,
+      "line": 265,
       "name": "theorem cameronMartinDensity_integral_one",
       "kind": "theorem",
       "decl_name": "cameronMartinDensity_integral_one",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The Cameron-Martin density integrates to 1 against the Gaussian measure.  This is the key integrability/normalization property: the translated measure \u03bc_h is still a probability measure, so the densit",
       "strategy": "Use the characteristic function identity (charFunction field)",
       "reference": "Bogachev, Gaussian Measures, Thm 2.4.1",
@@ -2842,8 +2842,8 @@
         "refl_pos"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "last_attempt": "2026-04-04T10:54:16.214565",
+      "last_attempt_notes": "proved session 151: mgf field + mean correction + factored density (30 lines)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -2857,7 +2857,7 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 267,
+      "line": 316,
       "name": "theorem cameron_martin_withDensity",
       "kind": "theorem",
       "decl_name": "cameron_martin_withDensity",
@@ -2889,7 +2889,7 @@
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 307,
+      "line": 356,
       "name": "theorem cameron_martin",
       "kind": "theorem",
       "decl_name": "cameron_martin",
@@ -4652,7 +4652,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 257,
+      "line": 272,
       "name": "theorem norm_stepApprox_le",
       "kind": "theorem",
       "decl_name": "norm_stepApprox_le",
@@ -4690,7 +4690,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 710,
+      "line": 725,
       "name": "theorem sum_norm_sq_proj_mono",
       "kind": "theorem",
       "decl_name": "sum_norm_sq_proj_mono",
@@ -4728,7 +4728,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 786,
+      "line": 801,
       "name": "theorem norm_sq_stepApprox_diff_le",
       "kind": "theorem",
       "decl_name": "norm_sq_stepApprox_diff_le",
@@ -4766,7 +4766,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 814,
+      "line": 829,
       "name": "def pvmIntegralMap",
       "kind": "def",
       "decl_name": "pvmIntegralMap",
@@ -4804,7 +4804,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 851,
+      "line": 866,
       "name": "theorem norm_pvmIntegralMap_le",
       "kind": "theorem",
       "decl_name": "norm_pvmIntegralMap_le",
@@ -4842,7 +4842,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 874,
+      "line": 889,
       "name": "def pvmIntegralOp",
       "kind": "def",
       "decl_name": "pvmIntegralOp",
@@ -4880,7 +4880,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 885,
+      "line": 900,
       "name": "def sesquilinearFormOfBounded",
       "kind": "def",
       "decl_name": "sesquilinearFormOfBounded",
@@ -4928,7 +4928,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 898,
+      "line": 913,
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
@@ -4966,45 +4966,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 913,
-      "name": "def integralBounded",
-      "kind": "def",
-      "decl_name": "integralBounded",
-      "status": "done",
-      "difficulty": "hard",
-      "sorry_count": 0,
-      "description": "",
-      "strategy": " Approximate f by simple functions, use the PVM to define",
-      "reference": "[Reed & Simon Vol I, Theorem VII.2](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "spectrum"
-      ],
-      "blocks": [
-        "bf_bridge",
-        "corr_decay",
-        "digital_physics",
-        "neural_verification",
-        "pvm_bridge",
-        "spectral_thm"
-      ],
-      "attempts": 0,
-      "last_attempt": "2026-04-02T17:39:30.060718",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1030,
+      "line": 1045,
       "name": "theorem coveringFamily_disjoint",
       "kind": "theorem",
       "decl_name": "coveringFamily_disjoint",
@@ -5043,7 +5005,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1071,
+      "line": 1086,
       "name": "theorem coveringFamily_iUnion_eq",
       "kind": "theorem",
       "decl_name": "coveringFamily_iUnion_eq",
@@ -5082,7 +5044,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1195,
+      "line": 1210,
       "name": "theorem coveringFamily_partial_sum",
       "kind": "theorem",
       "decl_name": "coveringFamily_partial_sum",
@@ -5121,7 +5083,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1398,
+      "line": 1413,
       "name": "theorem stepApprox_stepFun_same_level",
       "kind": "theorem",
       "decl_name": "stepApprox_stepFun_same_level",
@@ -5159,7 +5121,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1440,
+      "line": 1455,
       "name": "theorem stepApprox_refine_one_step",
       "kind": "theorem",
       "decl_name": "stepApprox_refine_one_step",
@@ -5197,7 +5159,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1752,
+      "line": 1767,
       "name": "theorem stepApprox_stepFun_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_stepFun_eq",
@@ -5236,7 +5198,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1912,
+      "line": 1927,
       "name": "theorem cauchySeq_stepApprox_fixed",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox_fixed",
@@ -5275,7 +5237,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2359,
+      "line": 2374,
       "name": "theorem cauchySeq_stepApprox",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox",
@@ -5345,7 +5307,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2474,
+      "line": 2489,
       "name": "theorem integralBounded_one",
       "kind": "theorem",
       "decl_name": "integralBounded_one",
@@ -5383,7 +5345,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2619,
+      "line": 2634,
       "name": "theorem integralBounded_comp",
       "kind": "theorem",
       "decl_name": "integralBounded_comp",
@@ -5421,7 +5383,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2838,
+      "line": 2853,
       "name": "theorem integralBounded_adjoint",
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
@@ -5459,7 +5421,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2973,
+      "line": 2988,
       "name": "def integralDomain",
       "kind": "def",
       "decl_name": "integralDomain",
@@ -5497,7 +5459,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3090,
+      "line": 3168,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -5535,7 +5497,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3119,
+      "line": 3187,
       "name": "theorem integralDomain_dense",
       "kind": "theorem",
       "decl_name": "integralDomain_dense",
@@ -5573,7 +5535,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3221,
+      "line": 3289,
       "name": "theorem norm_sq_truncIntegral_diff",
       "kind": "theorem",
       "decl_name": "norm_sq_truncIntegral_diff",
@@ -5611,7 +5573,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3247,
+      "line": 3315,
       "name": "theorem cauchySeq_truncIntegrals",
       "kind": "theorem",
       "decl_name": "cauchySeq_truncIntegrals",
@@ -5649,7 +5611,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3306,
+      "line": 3374,
       "name": "def integralLinearMap",
       "kind": "def",
       "decl_name": "integralLinearMap",
@@ -5687,7 +5649,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3359,
+      "line": 3427,
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
@@ -6267,7 +6229,7 @@
       "name": "theorem norm_integralBounded_le",
       "kind": "theorem",
       "decl_name": "norm_integralBounded_le",
-      "status": "done",
+      "status": "open",
       "difficulty": "medium",
       "sorry_count": 1,
       "description": "Norm bound for integralBounded: \u2016(\u222b f dE) x\u2016 \u2264 C * \u2016x\u2016 where C bounds f. Derived from step approximation convergence and norm_stepApprox_le.",
@@ -6805,7 +6767,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 947,
+      "line": 1057,
       "name": "theorem spectralUnitaryGroup_strong_continuity",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_strong_continuity",
@@ -6840,7 +6802,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1185,
+      "line": 1295,
       "name": "theorem spectralGenerator_extends",
       "kind": "theorem",
       "decl_name": "spectralGenerator_extends",
@@ -6875,7 +6837,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1299,
+      "line": 1409,
       "name": "theorem spectralGenerator_restriction",
       "kind": "theorem",
       "decl_name": "spectralGenerator_restriction",
@@ -6910,7 +6872,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1399,
+      "line": 1509,
       "name": "theorem stones_theorem_forward",
       "kind": "theorem",
       "decl_name": "stones_theorem_forward",
@@ -6945,7 +6907,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1426,
+      "line": 1536,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
@@ -6980,7 +6942,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1644,
+      "line": 1754,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
@@ -7025,7 +6987,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1871,
+      "line": 1981,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -9383,7 +9345,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2217,
+      "line": 2242,
       "name": "theorem dispatchBlock_nonmatching",
       "kind": "theorem",
       "decl_name": "dispatchBlock_nonmatching",
@@ -9436,7 +9398,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2299,
+      "line": 2328,
       "name": "theorem dispatchPrefix_matching",
       "kind": "theorem",
       "decl_name": "dispatchPrefix_matching",
@@ -9481,7 +9443,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2498,
+      "line": 2527,
       "name": "theorem dispatchBlock_matching_halt",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_halt",
@@ -9526,7 +9488,81 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2642,
+      "line": 2674,
+      "name": "theorem dispatchBlock_matching_inc_otherCells",
+      "kind": "theorem",
+      "decl_name": "dispatchBlock_matching_inc_otherCells",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "Matching inc dispatch block preserves cells outside {0,1,2,3,4,5+r}. The pointer during dispatch+inc only visits cells 0-4 and 5+r, so all other cells are untouched. This is the \"other cells\" companio",
+      "strategy": "Same chain as dispatchPrefix_nonmatching other cells proof.",
+      "reference": "Standard BF tape preservation argument",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_syntax"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gap_undecidability",
+        "hardware_in_the_loop",
+        "kolmogorov_complexity",
+        "metatheory_soundness"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 2696,
+      "name": "theorem dispatchBlock_matching_decBranch_otherCells",
+      "kind": "theorem",
+      "decl_name": "dispatchBlock_matching_decBranch_otherCells",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "Matching decBranch dispatch block preserves cells outside {0,1,2,3,4,5+r}. Companion to `dispatchBlock_matching_decBranch`.",
+      "strategy": "Same approach as inc version. The dec block also only touches",
+      "reference": "Standard BF tape preservation argument",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_syntax"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gap_undecidability",
+        "hardware_in_the_loop",
+        "kolmogorov_complexity",
+        "metatheory_soundness"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 2716,
       "name": "theorem dispatchBlock_matching_inc",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_inc",
@@ -9571,7 +9607,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2828,
+      "line": 2902,
       "name": "theorem dispatchBlock_matching_decBranch",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_decBranch",
@@ -9606,7 +9642,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3521,
+      "line": 3609,
       "name": "theorem processAllDispatchBlocks_dec",
       "kind": "theorem",
       "decl_name": "processAllDispatchBlocks_dec",
@@ -9643,7 +9679,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3682,
+      "line": 3782,
       "name": "theorem finalization_preserves_cell0",
       "kind": "theorem",
       "decl_name": "finalization_preserves_cell0",
@@ -9688,13 +9724,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4041,
+      "line": 4141,
       "name": "theorem singleStepSimulation",
       "kind": "theorem",
       "decl_name": "singleStepSimulation",
-      "status": "open",
+      "status": "done",
       "difficulty": "very-hard",
-      "sorry_count": 2,
+      "sorry_count": 0,
       "description": "Key simulation lemma: one RM step corresponds to executing the main loop body once. Placed here (after helper lemmas) so it can reference `processAllDispatchBlocks_inc`, `finalization_full`, etc.",
       "strategy": "Case split on the RM instruction at s.pc. For each case",
       "reference": "Standard compiler correctness via simulation",
@@ -9708,7 +9744,7 @@
         "kolmogorov_complexity"
       ],
       "attempts": 2,
-      "last_attempt": "2026-03-25T00:00:00",
+      "last_attempt": "2026-04-04T10:55:49.848025",
       "last_attempt_notes": "[session 102] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9723,7 +9759,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4403,
+      "line": 4495,
       "name": "theorem haltSimulation_of_halt",
       "kind": "theorem",
       "decl_name": "haltSimulation_of_halt",
@@ -9768,7 +9804,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4511,
+      "line": 4603,
       "name": "theorem multiStepSimulation",
       "kind": "theorem",
       "decl_name": "multiStepSimulation",
@@ -9805,7 +9841,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4660,
+      "line": 4752,
       "name": "theorem brainfuck_simulates_register_machine",
       "kind": "theorem",
       "decl_name": "brainfuck_simulates_register_machine",
@@ -16127,7 +16163,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 247,
+      "line": 271,
       "name": "theorem cpt_theorem",
       "kind": "theorem",
       "decl_name": "cpt_theorem",
@@ -16160,7 +16196,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 288,
+      "line": 312,
       "name": "theorem cpt_implies_equal_masses",
       "kind": "theorem",
       "decl_name": "cpt_implies_equal_masses",
@@ -16193,7 +16229,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 362,
+      "line": 452,
       "name": "theorem cpt_preserves_mass_gap",
       "kind": "theorem",
       "decl_name": "cpt_preserves_mass_gap",
@@ -24589,9 +24625,9 @@
       "name": "theorem yang_mills_it_from_bit",
       "kind": "theorem",
       "decl_name": "yang_mills_it_from_bit",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -24610,8 +24646,8 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "last_attempt": "2026-04-04T10:54:16.271025",
+      "last_attempt_notes": "proved session 151: exact it_from_bit_bridge with explicit SpectralMeasureSupportsSpectrum hypothesis",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -25194,7 +25230,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
@@ -32536,7 +32572,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",
@@ -33094,5 +33130,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 430
+  }
 }

@@ -593,13 +593,6 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .ev-eureka-card { border-left: 4px solid #FFD700; background: color-mix(in srgb, #FFD700 5%, transparent); }
 .ev-eureka-card .event-message { font-style: italic; }
 .ev-goal_state { border-left: 2px solid var(--cyan); }
-.ev-infra { opacity: 0.5; }
-.ev-infra:hover { opacity: 0.8; }
-.infra-toggle { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; user-select: none; }
-.infra-toggle input[type="checkbox"] { appearance: none; -webkit-appearance: none; width: 12px; height: 12px; border: 1px solid var(--border); border-radius: 2px; background: var(--bg); cursor: pointer; position: relative; flex-shrink: 0; }
-.infra-toggle input[type="checkbox"]:checked { background: var(--text3); border-color: var(--text3); }
-.infra-toggle input[type="checkbox"]:checked::after { content: ''; position: absolute; left: 3px; top: 1px; width: 4px; height: 7px; border: solid var(--bg); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
-.infra-toggle-label { font-size: 8px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.04em; }
 .hypothesis-badge { display: inline-block; background: color-mix(in srgb, var(--warning-text) 13%, transparent); color: var(--warning-text); border: 1px solid color-mix(in srgb, var(--warning-text) 27%, transparent); border-radius: 3px; padding: 0 5px; font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin: 0 6px 2px 0; vertical-align: middle; }
 
 /* === Gauge Shared === */

@@ -306,7 +306,8 @@ const HTML_BODY = `
 
 <script>
 // =====================================================// Focus trap and modal management (accessibility)
-// ==============================================function trapFocus(modalEl, triggerEl) {
+// ==============================================
+function trapFocus(modalEl, triggerEl) {
   var FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
   function getFocusable() { return modalEl.querySelectorAll(FOCUSABLE); }
   var els = getFocusable();
@@ -361,7 +362,8 @@ function closeModal(modalId) {
 }
 
 // =====================================================// Theme toggle: 3-state cycle (dark -> light -> auto)
-// ==============================================function cycleTheme() {
+// ==============================================
+function cycleTheme() {
   var html = document.documentElement;
   var current = html.getAttribute('data-theme');
   if (current === 'dark') {
@@ -404,7 +406,8 @@ function applyThemeTransition() {
 }
 
 // =====================================================// Shared constants and helpers
-// ==============================================var STATUS_COLORS = {
+// ==============================================
+var STATUS_COLORS = {
   done: "var(--status-done)", ready: "var(--status-ready)", open: "var(--status-open)",
   blocked: "var(--status-blocked)", stuck: "var(--status-stuck)", "in-progress": "var(--status-in-progress)",
   planned: "var(--status-planned)",
@@ -687,7 +690,8 @@ var STATUS_ICONS = {
 };
 
 // =====================================================// Global state
-// ==============================================var APP = { data: null, view: 'graph', selectedNode: null, searchMode: false };
+// ==============================================
+var APP = { data: null, view: 'graph', selectedNode: null, searchMode: false };
 function syncAPP() { APP.data = appData; APP.view = currentView; APP.selectedNode = selectedNode; APP.searchMode = _searchMode; }
 var appData = null;
 var refData = null;
@@ -950,7 +954,8 @@ var DIFF_STARS = {
 };
 
 // =====================================================// Markdown renderer (for CLAUDE.md modal and lessons)
-// ==============================================function renderMd(src) {
+// ==============================================
+function renderMd(src) {
   var lines = (src||"").split("\\n"), out = [], inCode = false, inList = false, listTag = "", paraLines = [];
   function flushPara() {
     if (paraLines.length > 0) {
@@ -1225,7 +1230,8 @@ function resolveTargetFile(target) {
 }
 
 // =====================================================// Header & Stats rendering (static shell — rendered once, updated on data refresh)
-// ==============================================function renderHeader() {
+// ==============================================
+function renderHeader() {
   // Skip re-render while popups are visible to avoid nuking them mid-use
   if (logoTooltipVisible || stracheyVisible) return;
   var navLinks = [
@@ -1875,7 +1881,8 @@ function renderStats() {
 }
 
 // =====================================================// Graph View
-// ==============================================function mergeApiData(sorrys) {
+// ==============================================
+function mergeApiData(sorrys) {
   if (!sorrys || !sorrys.length) return;
   var fileMap = {};
   sorrys.forEach(function(s) {
@@ -5288,7 +5295,8 @@ function showInGraph(physproofRef) {
 
 
 // =====================================================// Live View
-// ==============================================var ICONS = {
+// ==============================================
+var ICONS = {
   attempt:'\\u25b6', error:'\\u2717', insight:'\\u2726', proved:'\\u2713', stuck:'\\u23f8',
   code:'{ }', strategy:'\\u25ce', milestone:'\\u2605', build:'\\u2699', lakebuild:'\\u2692',
   session_start:'\\u2192', session_end:'\\u25a1', note:'\\u00b7', hypothesis:'\\u2690',
@@ -5953,16 +5961,11 @@ function renderLiveView() {
     + '<button class="nav-link event-filter-btn" data-filter="build" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['error'] || 'var(--text3)') + '44">' + '\u2692 build</button>'
     + '<button class="nav-link event-filter-btn" data-filter="milestone" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['milestone'] || 'var(--text3)') + '44">' + '\u2691 sessions</button>'
     + '<span style="flex:1"></span>'
-    + '<label class="infra-toggle" title="Show infrastructure events (sysmetrics, limits, context)">'
-    + '<input type="checkbox" id="infra-toggle-cb">'
-    + '<span class="infra-toggle-label">infra</span>'
-    + '</label>'
     + '</div>'
     + '<div id="new-events-badge" style="display:none;position:sticky;top:0;z-index:2;text-align:center;padding:4px;cursor:pointer;font-size:9px;font-weight:600;color:var(--green);background:color-mix(in srgb, var(--green) 8%, var(--bg1));border-bottom:1px solid var(--green)" onclick="document.getElementById(&#39;event-list&#39;).scrollTop=0;this.style.display=&#39;none&#39;"></div>'
     + '<div id="event-list">'
     + (evts.length === 0 ? '<div class="empty">No activity yet. Start a Claude Code session and use <code>emit.sh</code> to push events.</div>' : '')
     + evts.slice(0, 1000).map(function(e, idx) {
-        var isInfra = e.type === 'sysmetrics' || e.type === 'context' || e.type === 'limits' || e.type === 'vitals';
         var isRawBuild = e.type === 'lakebuild' && e.target && e.target.indexOf('raw:') === 0;
         // Session separator: insert a divider before session_end events (they mark the boundary)
         var separator = '';
@@ -5972,7 +5975,7 @@ function renderLiveView() {
         }
         var displayTarget = isRawBuild ? e.target.slice(4) : e.target;
         var isEureka = e.type === 'eureka';
-        return separator + '<div class="event ev-' + esc(e.type) + (isInfra ? ' ev-infra' : '') + (isRawBuild ? ' ev-lakebuild-raw' : '') + (isEureka ? ' ev-eureka-card' : '') + '" style="' + (isInfra ? 'display:none' : '') + '">'
+        return separator + '<div class="event ev-' + esc(e.type) + (isRawBuild ? ' ev-lakebuild-raw' : '') + (isEureka ? ' ev-eureka-card' : '') + '">'
           + '<div class="event-top">'
           + '<div class="event-icon">' + (ICONS[e.type] || '\\u00b7') + '</div>'
           + '<div class="event-type" style="color:' + (TYPE_COLORS[e.type] || 'var(--text3)') + '">' + esc(TYPE_LABELS[e.type] || e.type) + (isRawBuild ? ' <span style="opacity:0.5;font-weight:400">raw</span>' : '') + '</div>'
@@ -6005,7 +6008,6 @@ function renderLiveView() {
 
   // Bind event filter buttons
   var filterBtns = document.querySelectorAll('.event-filter-btn');
-  var infraToggle = document.getElementById('infra-toggle-cb');
   var FILTER_GROUPS = {
     proofs: ['proved','eureka','discovery','insight','loogle_hit','leansearch_hit'],
     process: ['strategy','pivot','stuck','attempt','pattern','difficulty_revision','counterexample','translation'],
@@ -6015,13 +6017,10 @@ function renderLiveView() {
   function applyEventFilters() {
     var activeBtn = document.querySelector('.event-filter-btn.active');
     var filter = activeBtn ? activeBtn.getAttribute('data-filter') : 'all';
-    var showInfra = infraToggle && infraToggle.checked;
     var groupTypes = FILTER_GROUPS[filter];
     var eventEls = document.querySelectorAll('#event-list .event');
     eventEls.forEach(function(el) {
       var cls = el.className || '';
-      var isInfra = cls.indexOf('ev-infra') >= 0;
-      if (isInfra && !showInfra) { el.style.display = 'none'; return; }
       if (filter === 'all') { el.style.display = ''; return; }
       var match = false;
       if (groupTypes) {
@@ -6039,9 +6038,6 @@ function renderLiveView() {
       applyEventFilters();
     });
   });
-  if (infraToggle) {
-    infraToggle.addEventListener('change', applyEventFilters);
-  }
   // Expose filter function for incremental event updates
   window._applyEventFilters = applyEventFilters;
 
@@ -6080,7 +6076,8 @@ function renderLiveView() {
 }
 
 // =====================================================// Paradigm View (stub -- Phase 3 implements full rendering)
-// ==============================================function renderParadigmView() {
+// ==============================================
+function renderParadigmView() {
   var content = document.getElementById('content');
   if (!content) return;
 
@@ -6123,7 +6120,8 @@ function buildSectionSkeleton(title, trustClass) {
 }
 
 // =====================================================// Validation Results Section (Phase 5)
-// ==============================================var VAL_SYMBOLIC_BOUNDS = {'2*sqrt(2)': 2.828427, '2/3': 0.666667, 'sqrt(2)': 1.414214};
+// ==============================================
+var VAL_SYMBOLIC_BOUNDS = {'2*sqrt(2)': 2.828427, '2/3': 0.666667, 'sqrt(2)': 1.414214};
 
 function calcBarPositions(value, uncertainty, lowStr, highStr) {
   var isInfLow = false;
@@ -6391,7 +6389,8 @@ function buildParadigmSkeleton() {
 }
 
 // =====================================================// Narrative helpers (Phase 6, Plan 02)
-// ==============================================function buildNarrativeSection(id, heading, bodyHtml) {
+// ==============================================
+function buildNarrativeSection(id, heading, bodyHtml) {
   return '<div class="paradigm-narrative-section" id="nar-' + id + '">'
     + (heading
       ? '<h2 class="paradigm-narrative-heading">' + heading + '</h2>'
@@ -6625,7 +6624,8 @@ function buildNarrativeContent(data) {
 }
 
 // Code Snippet Renderer (Phase 6, Plan 03)
-// ==============================================function renderCodeSnippets(data) {
+// ==============================================
+function renderCodeSnippets(data) {
   var snippets = data.code_snippets;
   if (!snippets || snippets.length === 0) return '';
 
@@ -6943,7 +6943,7 @@ function buildHealthExpandContent(metric, data) {
 
   if (metric === 'instances') {
     return '<div class="health-expand-row" style="line-height:1.5">'
-      + 'Sorry\u0027d typeclass instances propagate via Lean\u0027s implicit resolution. '
+      + "Sorry'd typeclass instances propagate via Lean's implicit resolution. "
       + 'Downstream code shows no <code style="font-family:monospace;font-size:12px;'
       + 'background:var(--bg3);padding:1px 5px;border-radius:3px">sorry</code> '
       + 'but depends on unproved axioms. Currently <span style="color:var(--trust-poisoned);'
@@ -6953,7 +6953,8 @@ function buildHealthExpandContent(metric, data) {
 
   return '<div class="health-expand-row" style="color:var(--text3)">No details available.</div>';
 // =====================================================// Empirical Coverage Map (Phase 8, Plan 01, EMP-03/EMP-04)
-// ==============================================function renderCoverageMap(data) {
+// ==============================================
+function renderCoverageMap(data) {
   var ec = data.empirical_coverage || {};
   var pct = ec.coverage_pct || 0;
   var directCount = ec.directly_validated_count || 0;
@@ -7410,7 +7411,8 @@ function buildContentSection(title, trustClass, placeholder, sectionId) {
 }
 
 // =====================================================// Router & Navigation
-// ==============================================function navigateTo(viewId) {
+// ==============================================
+function navigateTo(viewId) {
   // "journals" is a phone-only sub-view of live — show only journal panel
   var mobileSubView = null;
   if (viewId === 'journals') {
@@ -7450,7 +7452,8 @@ function buildContentSection(title, trustClass, placeholder, sectionId) {
 }
 
 // =====================================================// Learn View
-// ==============================================var LEARN_DIAGRAMS = [
+// ==============================================
+var LEARN_DIAGRAMS = [
   {name:"yang-mills-overview",title:"Yang-Mills Mass Gap",desc:"The Clay Millennium Prize Problem: two attack strategies, three requirements, and why it matters for the universe.",tags:["target","physics"]},
   {name:"spectral-theory-tower",title:"Spectral Theory Tower",desc:"The hierarchy from unbounded operators to Stone\u2019s theorem \u2014 the critical path to defining the mass gap.",tags:["analysis"]},
   {name:"fiber-bundle-anatomy",title:"Fiber Bundle Anatomy",desc:"Principal G-bundles, connections, curvature, and gauge transformations \u2014 the geometric language of forces.",tags:["geometry"]},
@@ -9471,7 +9474,8 @@ function renderErrorBars(containerEl, evidence) {
 }
 
 // =====================================================// Contradiction Detector — "What if this violated the bound?"
-// ==============================================var HUMAN_IMPACT_SUMMARIES = {
+// ==============================================
+var HUMAN_IMPACT_SUMMARIES = {
   'mass-gap': 'The mass of your body depends on this gap existing. Without it, protons would have no mass, atoms could not form, and you would not exist.',
   'bell-nonlocality': "Quantum encryption, MRI scanners, and transistors all depend on quantum correlations being real. If Bell's theorem failed, the technology you're reading this on might not work.",
   'bekenstein-info': 'If information had no physical limits, black holes could destroy information forever. The consistency of physics itself -- past predicting future -- depends on this bound.',
@@ -10223,7 +10227,8 @@ function initMassGapAnimation(containerEl) {
 }
 
 // =====================================================// Explorer Mode — Full Dataset Browser
-// ==============================================function renderExplorerView(sorryDb) {
+// ==============================================
+function renderExplorerView(sorryDb) {
   var html = '<div class="explorer-layout">'
     + '<div style="margin-bottom:20px">'
     + '<h2 class="data-section-title">Dataset Explorer</h2>'
@@ -10731,13 +10736,11 @@ window.addEventListener('hashchange', function() {
           appData.sysmetrics = newSm || oldSm;
           var frag = document.createDocumentFragment();
           newOnly.forEach(function(e) {
-            var isInfra = e.type === 'sysmetrics' || e.type === 'context' || e.type === 'limits' || e.type === 'vitals';
             var isRawBuild = e.type === 'lakebuild' && e.target && e.target.indexOf('raw:') === 0;
             var displayTarget = isRawBuild ? e.target.slice(4) : e.target;
             var isEureka = e.type === 'eureka';
             var div = document.createElement('div');
-            div.className = 'event ev-' + (e.type || '') + (isInfra ? ' ev-infra' : '') + (isRawBuild ? ' ev-lakebuild-raw' : '') + (isEureka ? ' ev-eureka-card' : '');
-            if (isInfra) div.style.display = 'none';
+            div.className = 'event ev-' + (e.type || '') + (isRawBuild ? ' ev-lakebuild-raw' : '') + (isEureka ? ' ev-eureka-card' : '');
             div.innerHTML = '<div class="event-top">'
               + '<div class="event-icon">' + (ICONS[e.type] || '\u00b7') + '</div>'
               + '<div class="event-type" style="color:' + (TYPE_COLORS[e.type] || 'var(--text3)') + '">' + esc(TYPE_LABELS[e.type] || e.type) + '</div>'

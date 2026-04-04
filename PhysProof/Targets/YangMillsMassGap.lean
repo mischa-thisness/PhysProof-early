@@ -137,6 +137,7 @@ import PhysProof.Physics.Classical.YangMillsClassical
 import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Physics.QFT.FreeField.ScalarField
 import PhysProof.Targets.ItFromBitBridge
+import Mathlib.Util.AssertNoSorry
 
 namespace PhysProof
 
@@ -364,3 +365,10 @@ theorem yang_mills_it_from_bit
 #print axioms yang_mills_lattice_mass_gap
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry yang_mills_it_from_bit
+end PhysProof
+-- ============================================================
