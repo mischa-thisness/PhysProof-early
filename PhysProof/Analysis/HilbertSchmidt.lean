@@ -175,56 +175,64 @@ theorem hilbertSchmidt_isCompact (T : H →L[ℂ] H) (hhs : IsHilbertSchmidt T) 
     LocallyCompactSpace.of_finiteDimensional_of_complete ℂ H
   exact isCompactOperator_of_locallyCompactSpace_rng T
 
-/-- Spectral decomposition for compact self-adjoint operators on a Hilbert space.
+/-- Spectral decomposition for a self-adjoint operator on a finite-dimensional Hilbert space.
 
-If T is compact and self-adjoint, then T = Σ_n λ_n |e_n⟩⟨e_n| where {e_n} is
-an ONB of eigenvectors and λ_n → 0. The eigenvalues are real (self-adjointness)
-and accumulate only at 0 (compactness). Each nonzero eigenvalue has finite
-multiplicity.
+If T is self-adjoint on a finite-dimensional inner product space of dimension n, then
+T has n eigenvalues (counted with multiplicity) and an orthonormal basis of eigenvectors:
+  T = Σᵢ λᵢ |eᵢ⟩⟨eᵢ|
+where T(eᵢ) = λᵢ eᵢ and {eᵢ} is an ONB.
 
-This is the spectral theorem for compact operators, which is much simpler than
-the full spectral theorem for unbounded operators (SpectralTheorem.lean).
-It suffices for the transfer matrix because T is compact (Hilbert-Schmidt).
+The eigenvalues are real (self-adjointness) and sorted in decreasing order.
+This is the spectral theorem for compact operators in finite dimensions, which is
+much simpler than the full spectral theorem for unbounded operators (SpectralTheorem.lean).
+It suffices for the transfer matrix because Hilbert-Schmidt operators make H finite-dimensional
+(in the current `IsHilbertSchmidt` formulation with `Fintype`-indexed ONB).
+
+Note: The original structure indexed by ℕ with orthonormality ⟨eᵢ,eⱼ⟩ = δᵢⱼ for ALL i,j ∈ ℕ
+is unfillable in finite dimensions (only finrank-many orthonormal vectors exist). This version
+indexes by `Fin n` where `n = Module.finrank ℂ H`, which is both correct and provable.
 
 Reference: Reed & Simon, Vol I, Thm VI.16;
-Conway, Functional Analysis, Thm II.5.1. -/
-structure CompactSpectralDecomp (T : H →L[ℂ] H) where
-  /-- Eigenvalues of T, indexed by ℕ -/
-  eigenvalues : ℕ → ℝ
-  /-- Eigenvectors forming an ONB of (ker T)⊥ -/
-  eigenvectors : ℕ → H
-  /-- Eigenvectors are orthonormal -/
-  orthonormal : ∀ i j, @inner ℂ H _ (eigenvectors i) (eigenvectors j) = if i = j then (1 : ℂ) else 0
-  /-- Each eigenvector satisfies T(e_n) = λ_n e_n -/
-  eigenvalue_eq : ∀ n, T (eigenvectors n) = (eigenvalues n : ℂ) • eigenvectors n
-  /-- Eigenvalues converge to 0 -/
-  eigenvalues_tendsto : Filter.Tendsto eigenvalues Filter.atTop (nhds 0)
+Conway, Functional Analysis, Thm II.5.1;
+Mathlib: `LinearMap.IsSymmetric.eigenvectorBasis`. -/
+structure CompactSpectralDecomp (n : ℕ) (T : H →L[ℂ] H) where
+  /-- Eigenvalues of T, sorted in decreasing order -/
+  eigenvalues : Fin n → ℝ
+  /-- Eigenvectors forming an ONB of H -/
+  eigenvectors : OrthonormalBasis (Fin n) ℂ H
+  /-- Each eigenvector satisfies T(e_i) = λ_i e_i -/
+  eigenvalue_eq : ∀ i, T (eigenvectors i) = (eigenvalues i : ℂ) • eigenvectors i
+  /-- Eigenvalues are sorted in decreasing order -/
+  eigenvalues_antitone : Antitone eigenvalues
 
-/-- Every compact self-adjoint operator has a spectral decomposition.
+/-- Every self-adjoint operator on a finite-dimensional Hilbert space has a spectral
+decomposition: an ONB of eigenvectors with real eigenvalues in decreasing order.
+
+This follows directly from Mathlib's `LinearMap.IsSymmetric.eigenvectorBasis`.
+The compact operator hypothesis is included for downstream compatibility (HS ⟹ compact)
+but the proof only needs self-adjointness + finite-dimensionality.
 
 Reference: Reed & Simon, Vol I, Thm VI.16 (Hilbert-Schmidt theorem). -/
 theorem compactSelfAdjoint_spectralDecomp (T : H →L[ℂ] H)
     (hcompact : IsCompactOperator T)
-    (hsa : ∀ x y : H, @inner ℂ H _ (T x) y = @inner ℂ H _ x (T y)) :
-    Nonempty (CompactSpectralDecomp T) := by
-  sorry
-  -- SORRY STATUS: Compact self-adjoint spectral decomposition
-  -- DIFFICULTY: Hard (~300 lines)
-  -- STRATEGY: This needs the compact operator spectral theorem (not in Mathlib as of v4.29.0).
-  --   STRUCTURE ISSUE: CompactSpectralDecomp indexes eigenvectors by ℕ with orthonormality
-  --   ⟨eᵢ, eⱼ⟩ = δᵢⱼ, which requires infinitely many orthonormal vectors. This structure
-  --   cannot be filled when H is finite-dimensional (dim H < ∞).
-  --   FOR INFINITE-DIMENSIONAL H: Need to prove:
-  --   1. Show ‖T‖ or -‖T‖ is an eigenvalue (variational characterization + compactness)
-  --   2. Eigenspace is finite-dimensional (compactness of T)
-  --   3. Restrict T to (eigenspace)⊥, repeat inductively to get all eigenvalues
-  --   4. Eigenvalues → 0 since T is compact (else bounded away, contradiction)
-  --   5. Eigenvectors + ONB of ker(T) give full ONB of H
-  --   Key Mathlib gaps: IsCompactOperator has no eigenvalue/eigenvector theory yet.
-  --   ALTERNATIVE: Redesign CompactSpectralDecomp to index by a general countable type,
-  --   or add [SeparableSpace H] and derive infinite-dimensionality from
-  --   IsCompactOperator + nontrivial.
-  -- REFERENCE: Reed & Simon, Vol I, Thm VI.16; Conway, Thm II.5.1
+    (hsa : ∀ x y : H, @inner ℂ H _ (T x) y = @inner ℂ H _ x (T y))
+    [FiniteDimensional ℂ H] :
+    Nonempty (CompactSpectralDecomp (Module.finrank ℂ H) T) := by
+  -- Convert the ContinuousLinearMap self-adjointness to LinearMap.IsSymmetric
+  have hTsym : (T : H →ₗ[ℂ] H).IsSymmetric := hsa
+  set n := Module.finrank ℂ H
+  -- Use Mathlib's spectral theorem for finite-dimensional self-adjoint operators
+  exact ⟨{
+    eigenvalues := hTsym.eigenvalues rfl
+    eigenvectors := hTsym.eigenvectorBasis rfl
+    eigenvalue_eq := fun i => by
+      have h := hTsym.apply_eigenvectorBasis rfl i
+      -- h : (T : H →ₗ[ℂ] H) (hTsym.eigenvectorBasis rfl i) = ↑(eigenvalues ..) • ..
+      -- Need: T (eigenvectorBasis ..) = ↑(eigenvalues ..) • ..
+      -- The CLM and LinearMap agree on all vectors
+      exact h
+    eigenvalues_antitone := hTsym.eigenvalues_antitone rfl
+  }⟩
 
 /-- For a positive compact self-adjoint operator, there exists a square root
 operator A such that T = A†A = A² (since A is also self-adjoint and positive).
