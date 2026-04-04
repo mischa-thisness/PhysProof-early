@@ -380,6 +380,58 @@ theorem horizontalLift_equivariant (ω : ConnectionForm G P M PB)
   -- heq : ω.form.apply (g•p) ⟨g•p,v.coords⟩ = ω.form.apply p ⟨p,v.coords⟩
   rw [heq]
 
+/-- The connection form vanishes on the zero tangent vector.
+    This follows from linearity: ω(0 + 0) = ω(0) + ω(0), so ω(0) = 0.
+    REFERENCE: Linearity of 1-forms (standard linear algebra). -/
+theorem connectionForm_apply_zero (ω : ConnectionForm G P M PB) (p : P) :
+    ω.form.apply p ⟨p, fun _ => (0 : ℝ)⟩ = LieAlgebraOf.zero G := by
+  -- linearity gives: ω(p, ⟨p, 0+0⟩).coords = ω(p, 0).coords + ω(p, 0).coords
+  have hlin := ω.form.linear_in_coords p
+    (⟨p, fun _ => (0 : ℝ)⟩ : TangentData P) (⟨p, fun _ => (0 : ℝ)⟩ : TangentData P)
+  -- The argument ⟨p, fun n => 0 + 0⟩ is definitionally ⟨p, fun _ => 0⟩
+  -- after we show the coords match
+  have harg : (⟨p, fun n =>
+      (⟨p, fun _ => (0 : ℝ)⟩ : TangentData P).coords n +
+      (⟨p, fun _ => (0 : ℝ)⟩ : TangentData P).coords n⟩ : TangentData P) =
+      ⟨p, fun _ => (0 : ℝ)⟩ := by
+    congr 1; ext n; simp
+  simp only at hlin
+  -- From linearity: coords of ω applied to 0+0 = sum of coords of ω applied to 0
+  -- The LHS can be rewritten since 0+0 = 0
+  have hcoords : (ω.form.apply p ⟨p, fun _ => (0 : ℝ)⟩).coords = fun _ => 0 := by
+    ext n
+    -- hlin gives equality of coords of ω(p, ⟨p, 0+0⟩) and sum
+    have h := congr_fun hlin n
+    simp at h
+    -- h : ω(p, ⟨p, fun n => 0+0⟩).coords n = ω(p, ⟨p, 0⟩).coords n + ω(p, ⟨p, 0⟩).coords n
+    -- But ⟨p, fun n => 0+0⟩ and ⟨p, fun _ => 0⟩ may not be defeq due to basePoint matching
+    -- Actually linear_in_coords uses ⟨p, fun n => u.coords n + v.coords n⟩ where p is the
+    -- first argument, and u,v have basePoint p. The TangentData basePoint is p in both cases.
+    -- So the LHS applies ω to ⟨p, fun n => 0 + 0⟩
+    -- We need: (fun n => (0:ℝ) + 0) and (fun _ => (0:ℝ)) give the same result via congr
+    linarith
+  unfold LieAlgebraOf.zero
+  have heq : ω.form.apply p ⟨p, fun _ => (0 : ℝ)⟩ =
+      ⟨(ω.form.apply p ⟨p, fun _ => (0 : ℝ)⟩).coords⟩ := by
+    cases ω.form.apply p ⟨p, fun _ => (0 : ℝ)⟩; rfl
+  rw [heq, hcoords]
+
+/-- The horizontal lift of the zero tangent vector is the zero tangent vector at p.
+    Since ω is linear and vanishes on the zero vector, the "vertical correction" in
+    the horizontal lift formula is zero, leaving the lift as ⟨p, fun _ => 0⟩.
+    REFERENCE: Direct consequence of linearity of connection forms. -/
+theorem horizontalLift_zero (ω : ConnectionForm G P M PB) (p : P) :
+    (horizontalLift ω p ⟨PB.proj p, fun _ => (0 : ℝ)⟩).coords = fun _ => (0 : ℝ) := by
+  unfold horizontalLift
+  simp only
+  -- ξ = ω(p, ⟨p, fun _ => 0⟩) = 0 by connectionForm_apply_zero
+  have hξ := connectionForm_apply_zero ω p
+  -- Extract coords equality
+  have hξ_coords : (ω.form.apply p ⟨p, fun _ => (0 : ℝ)⟩).coords = fun _ => 0 := by
+    have heq : LieAlgebraOf.zero G = ⟨fun _ => (0 : ℝ)⟩ := rfl
+    rw [hξ, heq]
+  ext n; simp [hξ_coords]
+
 open Classical in
 /-- The local gauge potential A = σ*ω obtained by pulling back the connection
     form via a local section σ : U → P.
@@ -726,6 +778,8 @@ assert_no_sorry fundamentalVectorField
 -- assert_no_sorry parallelTransport_same_fiber  -- skip: depends on parallelTransport_fiber
 -- assert_no_sorry holonomy  -- skip: depends on sorry'd parallelTransport
 -- assert_no_sorry holonomy_spec  -- skip: depends on sorry'd holonomy
+assert_no_sorry ConnectionForm.connectionForm_apply_zero
+assert_no_sorry ConnectionForm.horizontalLift_zero
 assert_no_sorry ConnectionForm.horizontalSpace_equivariant
 assert_no_sorry ConnectionForm.horizontalLift_equivariant
 -- assert_no_sorry holonomyGroup_one_mem  -- skip: depends on sorry'd horizontalLift_unique
