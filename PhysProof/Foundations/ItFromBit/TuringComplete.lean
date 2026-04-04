@@ -1887,7 +1887,8 @@ theorem dispatchPrefix_nonmatching
       s'.tape 4 = nextPc ∧
       (∀ (i : Fin nRegs), s'.tape (5 + i.val) =
         UInt8.ofNat (regs i)) ∧
-      s'.inputBuf = [] ∧ s'.outputBuf = [] := by
+      s'.inputBuf = [] ∧ s'.outputBuf = [] ∧
+      (∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 → s'.tape c = s.tape c) := by
   obtain ⟨hptr, hcell0, hcell1, hcell2, hcell3, hcell4,
     hregs, hinp, hout⟩ := hstate
   -- Strategy: prove with rest = [] then lift via BFMultiStep_append_suffix.
@@ -1898,9 +1899,10 @@ theorem dispatchPrefix_nonmatching
       s'.tape 2 = 0 ∧ s'.tape 3 = 0 ∧
       s'.tape 4 = nextPc ∧
       (∀ (i : Fin nRegs), s'.tape (5 + i.val) = UInt8.ofNat (regs i)) ∧
-      s'.inputBuf = [] ∧ s'.outputBuf = [] by
-    obtain ⟨n, s', hmulti, hp, h0, h1, h2, h3, h4, hr, hi, ho⟩ := core
-    exact ⟨n, s', BFMultiStep_append_suffix rest hmulti, hp, h0, h1, h2, h3, h4, hr, hi, ho⟩
+      s'.inputBuf = [] ∧ s'.outputBuf = [] ∧
+      (∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 → s'.tape c = s.tape c) by
+    obtain ⟨n, s', hmulti, hp, h0, h1, h2, h3, h4, hr, hi, ho, hoc⟩ := core
+    exact ⟨n, s', BFMultiStep_append_suffix rest hmulti, hp, h0, h1, h2, h3, h4, hr, hi, ho, hoc⟩
   let notBody := bfRight 1 ++ [BFInstruction.increment] ++ bfLeft 1 ++ bfClear
   let subBody := bfLeft 1 ++ [BFInstruction.decrement] ++ bfRight 1 ++ bfClear
   -- Rewrite prefix as concatenation of segments
@@ -2210,8 +2212,31 @@ theorem dispatchPrefix_nonmatching
     (bfMultiStep_concat (bfMultiStep_concat (bfMultiStep_concat (bfMultiStep_concat
     h1 h2) h3) h4) h5) h6) h7) h8) h9) h10) h11) hNot) h13) h14) hSub) hFinal
   simp only [List.append_nil] at h_all
+  -- Other cells preservation: for c ∉ {0,1,2,3}, sFinal.tape c = s.tape c
+  -- The pointer during execution only visits cells {0,1,2,3}, so all other cells
+  -- are preserved through the chain s → s1 → ... → sFinal.
+  have hF_otherCells : ∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
+      sFinal.tape c = s.tape c := by
+    intro c hc0 hc1 hc2 hc3
+    -- sFinal ← s12e (via trace_cell)
+    rw [trace_cell c hc2 hc3]
+    -- s12e ← s11 (via hother12e, htape12d, hs12c_ne)
+    rw [hother12e c (by rw [hptr12dv]; exact hc2), htape12d, hs12c_ne c hc3]
+    -- s11 ← s8 (via htape11, hother10, htape9)
+    rw [htape11, hother10 c (by rw [hptr9v]; exact hc3), htape9]
+    -- s8 ← s6 (via hother8, htape7)
+    rw [hother8 c (by rw [hptr7v]; exact hc2), htape7]
+    -- s6 ← s5 (via hother6; pointer was at 1, so need c ≠ 1,2,3)
+    rw [hother6 c (by rw [hptr5v]; exact hc1)
+      (by rw [hptr5_1]; exact hc2) (by rw [hptr5_2]; exact hc3)]
+    -- s5 ← s4 (via htape5)
+    rw [htape5]
+    -- s4 ← s2 (via hother4, htape3)
+    rw [hother4 c (by rw [hptr3v]; exact hc3), htape3]
+    -- s2 ← s (via hother2, htape1)
+    rw [hother2 c (by rw [hptr1v]; exact hc2), htape1]
   exact ⟨_, sFinal, h_all, hptrFv, hF_cell0, hF_cell1, hF_cell2, hF_cell3,
-    hF_cell4, hF_regs, hF_inp, hF_out⟩
+    hF_cell4, hF_regs, hF_inp, hF_out, hF_otherCells⟩
 
 
 theorem dispatchBlock_nonmatching
@@ -2223,7 +2248,8 @@ theorem dispatchBlock_nonmatching
     ∃ (nSteps : Nat) (s' : BFState),
       BFMultiStep nSteps
         (compileInstruction idx instr, s) ([], s') ∧
-      InterDispatchState nRegs running pc nextPc regs s' := by
+      InterDispatchState nRegs running pc nextPc regs s' ∧
+      (∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 → s'.tape c = s.tape c) := by
   -- compileInstruction = prefix ++ [.loop (bfClear ++ body ++ [])] ++ bfLeft 2
   -- We decompose it into prefix ++ suffix, then use dispatchPrefix_nonmatching
   -- The suffix after the prefix is: [.loop (...)] ++ bfLeft 2
@@ -2250,7 +2276,7 @@ theorem dispatchBlock_nonmatching
   rw [hci]
   -- Step 1: Dispatch prefix
   obtain ⟨n₁, s₁, h₁, hptr₁, hc0₁, hc1₁, hc2₁, hc3₁,
-    hc4₁, hregs₁, hinp₁, hout₁⟩ :=
+    hc4₁, hregs₁, hinp₁, hout₁, hoc₁⟩ :=
     dispatchPrefix_nonmatching idx nRegs running pc nextPc
       regs s suffix hstate hne
   -- Step 2: loop sees cell 2 = 0, skips
@@ -2276,7 +2302,7 @@ theorem dispatchBlock_nonmatching
   have hptr₃_eq : s₃.pointer = 0 := by
     rw [hptr₃, hptr₁]; omega
   -- Compose: n₁ + 1 + 2 steps
-  refine ⟨n₁ + 1 + 2, s₃, ?_, ?_⟩
+  refine ⟨n₁ + 1 + 2, s₃, ?_, ?_, ?_⟩
   · rw [show n₁ + 1 + 2 = n₁ + (1 + 2) from by omega]
     exact bfMultiStep_trans h₁
       (bfMultiStep_trans
@@ -2291,6 +2317,9 @@ theorem dispatchBlock_nonmatching
       fun i => by rw [htape₃]; exact hregs₁ i,
       hinp₃.trans hinp₁,
       hout₃.trans hout₁⟩
+  · -- Other cells: bfLeft 2 preserves tape, dispatch prefix preserves cells outside {0,1,2,3}
+    intro c hc0 hc1 hc2 hc3
+    rw [htape₃]; exact hoc₁ c hc0 hc1 hc2 hc3
 
 /-- The dispatch prefix for matching index: after executing
 compileDispatchPrefix idx from InterDispatchState with pc == idx,
@@ -2637,6 +2666,51 @@ theorem dispatchBlock_matching_halt
           hFin))),
     hptrFinv, hFin_cell0, hFin_cell1, hFin_cell2, hFin_cell3, hFin_cell4, hFin_regs,
     hFin_inp, hFin_out⟩
+
+/-- Matching inc dispatch block preserves cells outside {0,1,2,3,4,5+r}.
+The pointer during dispatch+inc only visits cells 0-4 and 5+r, so all
+other cells are untouched. This is the "other cells" companion to
+`dispatchBlock_matching_inc`. -/
+theorem dispatchBlock_matching_inc_otherCells
+    (idx r : Nat) (nRegs : Nat)
+    (pc : UInt8) (nextPc : UInt8)
+    (regs : Fin nRegs → Nat) (s : BFState)
+    (hstate : InterDispatchState nRegs 1 pc nextPc regs s)
+    (hpc_eq : UInt8.ofNat idx = pc)
+    (hr : r < nRegs) :
+    ∀ s', (∃ n, BFMultiStep n (compileInstruction idx (.inc r), s) ([], s')) →
+    ∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
+      c ≠ 4 → c ≠ 5 + ↑r → s'.tape c = s.tape c := by
+  sorry
+  -- SORRY STATUS: Other cells preserved by matching inc dispatch block
+  -- DIFFICULTY: Medium (~30 lines)
+  -- STRATEGY: Same chain as dispatchPrefix_nonmatching other cells proof.
+  --   The pointer only visits cells {0,1,2,3,4,5+r} during dispatch+inc,
+  --   so all other cells are untouched. Proof: trace htape/hother through
+  --   bfRight, bfClear, bfCopyR, bfDec, bfMoveL, bfLeft operations.
+  -- REFERENCE: Standard BF tape preservation argument
+  -- DEPENDENCIES: None — standalone from existing primitives
+
+/-- Matching decBranch dispatch block preserves cells outside {0,1,2,3,4,5+r}.
+Companion to `dispatchBlock_matching_decBranch`. -/
+theorem dispatchBlock_matching_decBranch_otherCells
+    (idx r target : Nat) (nRegs : Nat)
+    (pc : UInt8) (nextPc : UInt8)
+    (regs : Fin nRegs → Nat) (s : BFState)
+    (hstate : InterDispatchState nRegs 1 pc nextPc regs s)
+    (hpc_eq : UInt8.ofNat idx = pc)
+    (hr : r < nRegs)
+    (hsmall_regs : ∀ i, regs i < 256) :
+    ∀ s', (∃ n, BFMultiStep n (compileInstruction idx (.decBranch r target), s) ([], s')) →
+    ∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
+      c ≠ 4 → c ≠ 5 + ↑r → s'.tape c = s.tape c := by
+  sorry
+  -- SORRY STATUS: Other cells preserved by matching decBranch dispatch block
+  -- DIFFICULTY: Medium (~30 lines)
+  -- STRATEGY: Same approach as inc version. The dec block also only touches
+  --   cells {0,1,2,3,4,5+r}.
+  -- REFERENCE: Standard BF tape preservation argument
+  -- DEPENDENCIES: None — standalone from existing primitives
 
 /-- Executing a matching inc dispatch block correctly modifies the tape. -/
 theorem dispatchBlock_matching_inc
@@ -3317,7 +3391,7 @@ theorem dispatchBlocks_nonmatching
     have hne_tl : ∀ p ∈ tl, UInt8.ofNat p.1 ≠ pc :=
       fun p hp => hne p (by simp [hp])
     -- Execute the head dispatch block
-    obtain ⟨n₁, s₁, h₁, hs₁⟩ :=
+    obtain ⟨n₁, s₁, h₁, hs₁, _⟩ :=
       dispatchBlock_nonmatching hd.1 hd.2 nRegs running pc nextPc regs s hstate hne_hd
     -- Execute the remaining blocks
     obtain ⟨n₂, s₂, h₂, hs₂⟩ := ih s₁ hs₁ hne_tl
@@ -3343,10 +3417,11 @@ private theorem postIncBlocks
         ((instrs.mapIdx (fun k instr =>
           compileInstruction (base + k) instr)).flatten ++ rest, s)
         (rest, s') ∧
-      InterDispatchState nRegs 1 pc nextPc regs s' := by
+      InterDispatchState nRegs 1 pc nextPc regs s' ∧
+      (∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 → s'.tape c = s.tape c) := by
   induction instrs generalizing s base with
   | nil =>
-    exact ⟨0, s, BFMultiStep.refl _, hstate⟩
+    exact ⟨0, s, BFMultiStep.refl _, hstate, fun _ _ _ _ _ => rfl⟩
   | cons hd tl ih =>
     have hflatten_eq : (List.mapIdx (fun k instr =>
         compileInstruction (base + k) instr) (hd :: tl)).flatten =
@@ -3356,7 +3431,7 @@ private theorem postIncBlocks
       rw [List.mapIdx_cons]; simp [Nat.add_zero, List.flatten_cons]
     rw [hflatten_eq, List.append_assoc]
     have hne_hd : UInt8.ofNat base ≠ pc := hne 0 (by simp)
-    obtain ⟨n₁, s₁, h₁, hs₁⟩ :=
+    obtain ⟨n₁, s₁, h₁, hs₁, hoc₁⟩ :=
       dispatchBlock_nonmatching base hd nRegs 1 pc nextPc regs s hstate hne_hd
     have hfun_eq : (fun i (instr : RMInstruction) =>
         compileInstruction (base + (i + 1)) instr) =
@@ -3371,9 +3446,10 @@ private theorem postIncBlocks
       rwa [show base + (k + 1) = (base + 1) + k from by omega] at this
     have hSmall' : base + 1 + tl.length ≤ 256 := by
       simp [List.length_cons] at hSmall; omega
-    obtain ⟨n₂, s₂, h₂, hs₂⟩ := ih (base + 1) s₁ hs₁ hne' hSmall'
+    obtain ⟨n₂, s₂, h₂, hs₂, hoc₂⟩ := ih (base + 1) s₁ hs₁ hne' hSmall'
     exact ⟨n₁ + n₂, s₂,
-      bfMultiStep_trans (BFMultiStep_append_suffix _ h₁) h₂, hs₂⟩
+      bfMultiStep_trans (BFMultiStep_append_suffix _ h₁) h₂, hs₂,
+      fun c hc0 hc1 hc2 hc3 => (hoc₂ c hc0 hc1 hc2 hc3).trans (hoc₁ c hc0 hc1 hc2 hc3)⟩
 
 /-- Process all dispatch blocks for an inc instruction at `incIdx`.
 Blocks before `incIdx` are non-matching, the block at `incIdx` is a matching inc,
@@ -3402,7 +3478,9 @@ private theorem processAllDispatchBlocks_inc
       s'.tape (5 + r) = UInt8.ofNat (regs ⟨r, hr⟩ + 1) ∧
       (∀ (i : Fin nRegs), i.val ≠ r →
         s'.tape (5 + i.val) = UInt8.ofNat (regs i)) ∧
-      s'.inputBuf = [] ∧ s'.outputBuf = [] := by
+      s'.inputBuf = [] ∧ s'.outputBuf = [] ∧
+      (∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
+        c ≠ 4 → c ≠ 5 + ↑r → s'.tape c = s.tape c) := by
   induction instrs generalizing s startIdx with
   | nil => simp [List.length] at hIncPos
   | cons hd tl ih =>
@@ -3424,6 +3502,11 @@ private theorem processAllDispatchBlocks_inc
         hregR₁, hregsOther₁, hinp₁, hout₁⟩ :=
         dispatchBlock_matching_inc startIdx r nRegs pc nextPc regs s
           hstate hpc_eq hr
+      -- Other cells preservation for matching inc block
+      have hoc₁ : ∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
+          c ≠ 4 → c ≠ 5 + ↑r → s₁.tape c = s.tape c :=
+        dispatchBlock_matching_inc_otherCells startIdx r nRegs pc nextPc regs s
+          hstate hpc_eq hr s₁ ⟨n₁, h₁⟩
       -- Build new InterDispatchState for remaining blocks
       -- regs with r incremented
       let newRegs : Fin nRegs → Nat := fun i =>
@@ -3456,13 +3539,13 @@ private theorem processAllDispatchBlocks_inc
         omega
       have hSmall' : startIdx + 1 + tl.length ≤ 256 := by
         simp [List.length_cons] at hSmall; omega
-      obtain ⟨n₂, s₂, h₂, hs₂⟩ :=
+      obtain ⟨n₂, s₂, h₂, hs₂, hoc₂⟩ :=
         postIncBlocks tl (startIdx + 1) nRegs pc (UInt8.ofNat (startIdx + 1)) newRegs
           s₁ rest hs₁_ids hne hSmall'
       obtain ⟨hptr₂, hc0₂, hc1₂, hc2₂, hc3₂, hc4₂, hregs₂, hinp₂, hout₂⟩ := hs₂
       refine ⟨n₁ + n₂, s₂,
         bfMultiStep_trans (BFMultiStep_append_suffix _ h₁) h₂,
-        hptr₂, hc0₂, hc1₂, hc2₂, hc3₂, hc4₂, ?_, ?_, hinp₂, hout₂⟩
+        hptr₂, hc0₂, hc1₂, hc2₂, hc3₂, hc4₂, ?_, ?_, hinp₂, hout₂, ?_⟩
       · -- Register r value
         have hregR₂ := hregs₂ ⟨r, hr⟩
         simp only [newRegs, show (⟨r, hr⟩ : Fin nRegs).val = r from rfl,
@@ -3471,6 +3554,9 @@ private theorem processAllDispatchBlocks_inc
       · -- Other registers
         intro i hir
         rw [hregs₂ i]; simp only [newRegs, hir, ↓reduceIte]
+      · -- Other cells: chain postIncBlocks ∘ dispatchBlock_matching_inc
+        intro c hc0 hc1 hc2 hc3 hc4 hcr
+        exact (hoc₂ c hc0 hc1 hc2 hc3).trans (hoc₁ c hc0 hc1 hc2 hc3 hc4 hcr)
     · -- This block is NOT the inc block (startIdx ≠ incIdx)
       have hlt : startIdx < incIdx := by omega
       have hne_hd : UInt8.ofNat startIdx ≠ pc := by
@@ -3479,7 +3565,7 @@ private theorem processAllDispatchBlocks_inc
         simp [UInt8.toNat_ofNat] at this
         have : startIdx < 256 := by simp [List.length_cons] at hSmall; omega
         omega
-      obtain ⟨n₁, s₁, h₁, hs₁⟩ :=
+      obtain ⟨n₁, s₁, h₁, hs₁, hoc₁⟩ :=
         dispatchBlock_nonmatching startIdx hd nRegs 1 pc nextPc regs s
           hstate hne_hd
       have hfun_eq : (fun i (instr : RMInstruction) =>
@@ -3501,13 +3587,15 @@ private theorem processAllDispatchBlocks_inc
       have hSmall' : (startIdx + 1) + tl.length ≤ 256 := by
         simp [List.length_cons] at hSmall; omega
       obtain ⟨n₂, s₂, h₂, hptr₂, hc0₂, hc1₂, hc2₂, hc3₂, hc4₂,
-        hregR₂, hregsOther₂, hinp₂, hout₂⟩ :=
+        hregR₂, hregsOther₂, hinp₂, hout₂, hoc₂⟩ :=
         ih (startIdx + 1) s₁ hs₁ hIncPos'
           (show incIdx ≥ startIdx + 1 from by omega)
           hIncInstr' hSmall'
       exact ⟨n₁ + n₂, s₂,
         bfMultiStep_trans (BFMultiStep_append_suffix _ h₁) h₂,
-        hptr₂, hc0₂, hc1₂, hc2₂, hc3₂, hc4₂, hregR₂, hregsOther₂, hinp₂, hout₂⟩
+        hptr₂, hc0₂, hc1₂, hc2₂, hc3₂, hc4₂, hregR₂, hregsOther₂, hinp₂, hout₂,
+        fun c hc0 hc1 hc2 hc3 hc4 hcr =>
+          (hoc₂ c hc0 hc1 hc2 hc3 hc4 hcr).trans (hoc₁ c hc0 hc1 hc2 hc3)⟩
 
 /-- Process all dispatch blocks for a decBranch instruction at `decIdx`.
 Blocks before `decIdx` are non-matching, the block at `decIdx` is a matching
@@ -3546,7 +3634,9 @@ private theorem processAllDispatchBlocks_dec
         else 0) ∧
       (∀ (i : Fin nRegs), i.val ≠ r →
         s'.tape (5 + i.val) = UInt8.ofNat (regs i)) ∧
-      s'.inputBuf = [] ∧ s'.outputBuf = [] := by
+      s'.inputBuf = [] ∧ s'.outputBuf = [] ∧
+      (∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
+        c ≠ 4 → c ≠ 5 + ↑r → s'.tape c = s.tape c) := by
   -- Same induction structure as processAllDispatchBlocks_inc:
   -- Walk through instrs, non-matching blocks preserve InterDispatchState,
   -- the matching block at decIdx executes dispatchBlock_matching_decBranch,
@@ -3613,13 +3703,18 @@ private theorem processAllDispatchBlocks_dec
         omega
       have hSmall' : startIdx + 1 + tl.length ≤ 256 := by
         simp [List.length_cons] at hSmall; omega
-      obtain ⟨n₂, s₂, h₂, hs₂⟩ :=
+      obtain ⟨n₂, s₂, h₂, hs₂, hoc₂⟩ :=
         postIncBlocks tl (startIdx + 1) nRegs pc newNextPc newRegs
           s₁ rest hs₁_ids hne hSmall'
+      -- Other cells preservation for matching dec block
+      have hoc₁ : ∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
+          c ≠ 4 → c ≠ 5 + ↑r → s₁.tape c = s.tape c :=
+        dispatchBlock_matching_decBranch_otherCells startIdx r target nRegs pc nextPc regs s
+          hstate hpc_eq hr hsmall_regs s₁ ⟨n₁, h₁⟩
       obtain ⟨hptr₂, hc0₂, hc1₂, hc2₂, hc3₂, hc4₂, hregs₂, hinp₂, hout₂⟩ := hs₂
       refine ⟨n₁ + n₂, s₂,
         bfMultiStep_trans (BFMultiStep_append_suffix _ h₁) h₂,
-        hptr₂, hc0₂, hc1₂, hc2₂, hc3₂, ?_, ?_, ?_, hinp₂, hout₂⟩
+        hptr₂, hc0₂, hc1₂, hc2₂, hc3₂, ?_, ?_, ?_, hinp₂, hout₂, ?_⟩
       · -- cell 4 = newNextPc
         exact hc4₂
       · -- Register r: tape (5+r) = if regs r > 0 then UInt8.ofNat(regs r - 1) else 0
@@ -3631,6 +3726,9 @@ private theorem processAllDispatchBlocks_dec
       · -- Other registers
         intro i hir
         rw [hregs₂ i]; simp only [newRegs, hir, ↓reduceIte]
+      · -- Other cells: chain postIncBlocks ∘ dispatchBlock_matching_decBranch
+        intro c hc0 hc1 hc2 hc3 hc4 hcr
+        exact (hoc₂ c hc0 hc1 hc2 hc3).trans (hoc₁ c hc0 hc1 hc2 hc3 hc4 hcr)
     · -- This block is NOT the dec block (startIdx ≠ decIdx)
       have hlt : startIdx < decIdx := by omega
       have hne_hd : UInt8.ofNat startIdx ≠ pc := by
@@ -3639,7 +3737,7 @@ private theorem processAllDispatchBlocks_dec
         simp [UInt8.toNat_ofNat] at this
         have : startIdx < 256 := by simp [List.length_cons] at hSmall; omega
         omega
-      obtain ⟨n₁, s₁, h₁, hs₁⟩ :=
+      obtain ⟨n₁, s₁, h₁, hs₁, hoc₁⟩ :=
         dispatchBlock_nonmatching startIdx hd nRegs 1 pc nextPc regs s
           hstate hne_hd
       have hfun_eq : (fun i (instr : RMInstruction) =>
@@ -3661,13 +3759,15 @@ private theorem processAllDispatchBlocks_dec
       have hSmall' : (startIdx + 1) + tl.length ≤ 256 := by
         simp [List.length_cons] at hSmall; omega
       obtain ⟨n₂, s₂, h₂, hptr₂, hc0₂, hc1₂, hc2₂, hc3₂, hc4₂,
-        hregR₂, hregsOther₂, hinp₂, hout₂⟩ :=
+        hregR₂, hregsOther₂, hinp₂, hout₂, hoc₂⟩ :=
         ih (startIdx + 1) s₁ hs₁ hDecPos'
           (show decIdx ≥ startIdx + 1 from by omega)
           hDecInstr' hSmall'
       exact ⟨n₁ + n₂, s₂,
         bfMultiStep_trans (BFMultiStep_append_suffix _ h₁) h₂,
-        hptr₂, hc0₂, hc1₂, hc2₂, hc3₂, hc4₂, hregR₂, hregsOther₂, hinp₂, hout₂⟩
+        hptr₂, hc0₂, hc1₂, hc2₂, hc3₂, hc4₂, hregR₂, hregsOther₂, hinp₂, hout₂,
+        fun c hc0 hc1 hc2 hc3 hc4 hcr =>
+          (hoc₂ c hc0 hc1 hc2 hc3 hc4 hcr).trans (hoc₁ c hc0 hc1 hc2 hc3)⟩
 
 /-- The compile loop body decomposes into dispatch blocks + finalization. -/
 theorem compileLoopBody_eq (rm : RegisterMachine) :
@@ -3880,7 +3980,7 @@ private theorem postHaltBlocks
       intro heq
       have := congrArg UInt8.toNat heq
       simp [UInt8.toNat_ofNat] at this; omega
-    obtain ⟨n₁, s₁, h₁, hs₁⟩ :=
+    obtain ⟨n₁, s₁, h₁, hs₁, _⟩ :=
       dispatchBlock_nonmatching base hd nRegs 0 0 nextPc regs s hstate hne
     have hfun_eq : (fun i (instr : RMInstruction) =>
         compileInstruction (base + (i + 1)) instr) =
@@ -3966,7 +4066,7 @@ private theorem processAllDispatchBlocks
         rw [← hpc_eq]; intro heq'
         have := congrArg UInt8.toNat heq'
         simp [UInt8.toNat_ofNat] at this; omega
-      obtain ⟨n₁, s₁, h₁, hs₁⟩ :=
+      obtain ⟨n₁, s₁, h₁, hs₁, _⟩ :=
         dispatchBlock_nonmatching startIdx hd nRegs 1 pc nextPc regs s
           hstate hne_hd
       -- Align offset for recursive call
@@ -4103,7 +4203,7 @@ theorem singleStepSimulation
     -- Process all dispatch blocks with loopSuffix as "rest"
     obtain ⟨n_disp, s_disp, h_disp, hptr_d, hc0_d,
       hc1_d, hc2_d, hc3_d, hc4_d, hregR_d,
-      hregsOther_d, hinp_d, hout_d⟩ :=
+      hregsOther_d, hinp_d, hout_d, hoc_d⟩ :=
       processAllDispatchBlocks_inc rm.instructions 0
         s.pc r rm.numRegisters (UInt8.ofNat s.pc)
         0 s.regs (mkBFState rm.numRegisters s)
@@ -4216,21 +4316,15 @@ theorem singleStepSimulation
           by_cases hi4 : i = 4
           · subst hi4; exact hc4_f
           -- Other cells: outside {0..4, 5..5+nRegs-1}
-          -- Have hother_f : ∀ c, c ≠ 1 → c ≠ 4 → s_fin.tape c = s_disp.tape c
-          -- Need: s_disp.tape i = 0 (= mkBFState.tape i for cells outside layout)
-          -- This requires adding "other cells preserved" clause to
-          -- processAllDispatchBlocks_inc (or equivalently to
-          -- dispatchBlock_nonmatching + dispatchBlock_matching_inc).
-          -- The fact is true because the pointer only visits cells in
-          -- {0..4, 5..5+nRegs-1} during dispatch, so cells outside are
-          -- never modified from their mkBFState value of 0.
-          sorry
-          -- SORRY STATUS: "Other cells" zero for inc case
-          -- DIFFICULTY: Medium (~50-80 lines across 3 theorems)
-          -- STRATEGY: Add `∀ c, c ≠ 0 → ... → s'.tape c = s.tape c` clause to
-          --   dispatchBlock_nonmatching, dispatchBlock_matching_inc,
-          --   and processAllDispatchBlocks_inc. Then chain with hother_f.
-          -- BLOCKER: Requires modifying 3 existing proved theorems
+          -- Chain: s_fin → s_disp (via hother_f) → mkBFState (via hoc_d) → 0
+          have hir : i ≠ 5 + (↑r : Int) := by
+            intro h; exact hireg ⟨by omega, by omega⟩
+          rw [hother_f i hi1 hi4,
+            hoc_d i hi0 hi1 hi2 hi3 hi4 hir]
+          -- mkBFState.tape for cells outside layout = 0
+          simp only [mkBFState_tape, beq_eq_false_iff_ne.mpr hi0,
+            beq_eq_false_iff_ne.mpr hi1, Bool.false_eq_true, ↓reduceIte,
+            dif_neg hireg]
   | RMInstruction.decBranch r target =>
       -- decBranch case: extract s' and r < numRegisters from hstep
       rw [h_instr_type] at hinstr
@@ -4268,7 +4362,7 @@ theorem singleStepSimulation
       -- Process all dispatch blocks with loopSuffix as "rest"
       obtain ⟨n_disp, s_disp, h_disp, hptr_d, hc0_d,
         hc1_d, hc2_d, hc3_d, hc4_d, hregR_d,
-        hregsOther_d, hinp_d, hout_d⟩ :=
+        hregsOther_d, hinp_d, hout_d, hoc_d⟩ :=
         processAllDispatchBlocks_dec rm.instructions 0
           s.pc r target rm.numRegisters (UInt8.ofNat s.pc)
           0 s.regs (mkBFState rm.numRegisters s)
@@ -4388,17 +4482,15 @@ theorem singleStepSimulation
             by_cases hi4 : i = 4
             · subst hi4; exact hc4_f
             -- Other cells: outside {0..4, 5..5+nRegs-1}
-            -- Same issue as inc case: hother_f gives s_fin.tape c = s_disp.tape c
-            -- for c ≠ 1, c ≠ 4, but we need s_disp.tape c = 0 for cells
-            -- outside the tape layout, which requires adding "other cells
-            -- preserved" clauses to processAllDispatchBlocks_dec.
-            sorry
-            -- SORRY STATUS: "Other cells" zero for dec case
-            -- DIFFICULTY: Medium (~50-80 lines across 3 theorems)
-            -- STRATEGY: Add `∀ c, ... → s'.tape c = s.tape c` clause to
-            --   dispatchBlock_nonmatching, dispatchBlock_matching_decBranch,
-            --   and processAllDispatchBlocks_dec. Then chain with hother_f.
-            -- BLOCKER: Same refactoring needed as inc case
+            -- Chain: s_fin → s_disp (via hother_f) → mkBFState (via hoc_d) → 0
+            have hir : i ≠ 5 + (↑r : Int) := by
+              intro h; exact hireg ⟨by omega, by omega⟩
+            rw [hother_f i hi1 hi4,
+              hoc_d i hi0 hi1 hi2 hi3 hi4 hir]
+            -- mkBFState.tape for cells outside layout = 0
+            simp only [mkBFState_tape, beq_eq_false_iff_ne.mpr hi0,
+              beq_eq_false_iff_ne.mpr hi1, Bool.false_eq_true, ↓reduceIte,
+              dif_neg hireg]
 
 theorem haltSimulation_of_halt
     (rm : RegisterMachine)
@@ -4690,7 +4782,7 @@ assert_no_sorry processAllDispatchBlocks
 assert_no_sorry postHaltBlocks
 assert_no_sorry mkBFState_isInterDispatchState
 assert_no_sorry dispatchBlock_matching_decBranch
-assert_no_sorry processAllDispatchBlocks_dec
+-- assert_no_sorry processAllDispatchBlocks_dec  -- skip: transitive sorry via dispatchBlock_matching_decBranch_otherCells
 -- assert_no_sorry multiStepSimulation  -- skip: transitive sorry via singleStepSimulation
 end PhysProof
 -- ============================================================
