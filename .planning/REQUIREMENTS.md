@@ -29,8 +29,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **EMP-01**: Validation results table showing all 20+ experiment-vs-theory comparisons with pass/fail status, theoretical bounds, measured values, uncertainty ranges
 - [x] **EMP-02**: Every data point links to its source -- .lean file (GitHub URL), experimental paper reference, or database
-- [ ] **EMP-03**: Empirical coverage map showing which physics nodes connect to TestablePrediction instances and which are UNGROUNDED
-- [ ] **EMP-04**: Clickable coverage map nodes -- connected nodes trace axiom-to-experiment path, ungrounded nodes show what's needed
+- [x] **EMP-03**: Empirical coverage map showing which physics nodes connect to TestablePrediction instances and which are UNGROUNDED
+- [x] **EMP-04**: Clickable coverage map nodes -- connected nodes trace axiom-to-experiment path, ungrounded nodes show what's needed
 - [ ] **EMP-05**: "Place your bets" prediction widget -- reader guesses how many of N predictions pass before validation results are revealed
 - [x] **EMP-06**: Coverage percentage displayed prominently (X% of physics nodes empirically grounded)
 
@@ -115,8 +115,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TRUST-04 | Phase 3 | Complete |
 | EMP-01 | Phase 5 | Complete |
 | EMP-02 | Phase 5 | Complete |
-| EMP-03 | Phase 8 | Pending |
-| EMP-04 | Phase 8 | Pending |
+| EMP-03 | Phase 8 | Complete |
+| EMP-04 | Phase 8 | Complete |
 | EMP-05 | Phase 9 | Pending |
 | EMP-06 | Phase 5 | Complete |
 | HEALTH-01 | Phase 7 | Pending |

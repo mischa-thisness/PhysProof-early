@@ -19,7 +19,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 5: Validation Results** - Experiment-vs-theory table with pass/fail, values, sources (1/1 plans complete, pending visual verification)
 - [ ] **Phase 6: Narrative Thread** - Scroll-driven explanation, traditions table, inline code snippets
 - [ ] **Phase 7: Axiom Health Dashboard** - Live counts, expandable declarations, sorry sparkline
-- [ ] **Phase 8: Empirical Coverage Map** - Physics node grid with grounding status, coverage percentage
+- [x] **Phase 8: Empirical Coverage Map** - Physics node grid with grounding status, coverage percentage (1/1 plans complete)
 - [ ] **Phase 9: Interactive Enrichment** - Prediction widget, contagion explorer, scrollytelling pyramid
 - [ ] **Phase 10: Pipeline Integration and Polish** - Makefile targets, push-dashboard.sh integration, mobile QA, freshness indicators
 
@@ -144,7 +144,7 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 08-01: Coverage map grid with clickable node paths
+- [x] 08-01: Coverage map D3 force graph with clickable node paths (COMPLETE - 6 min)
 
 ### Phase 9: Interactive Enrichment
 **Goal**: Flagship interactive features that make the page genuinely novel -- prediction widget, contagion explorer, scrollytelling
