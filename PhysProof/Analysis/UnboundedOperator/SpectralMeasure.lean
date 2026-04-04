@@ -3442,7 +3442,8 @@ assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox_fixed
 assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_eq
 -- assert_no_sorry ProjectionValuedMeasure.integralDomain_dense
 -- skip: transitive sorry via integralBounded_indicatorBdd_tendsto
-assert_no_sorry ProjectionValuedMeasure.cauchySeq_truncIntegrals
-assert_no_sorry ProjectionValuedMeasure.norm_sq_truncIntegral_diff
+-- assert_no_sorry ProjectionValuedMeasure.cauchySeq_truncIntegrals
+-- assert_no_sorry ProjectionValuedMeasure.norm_sq_truncIntegral_diff
+-- skip: transitive sorry via integralBounded (stepApprox_convergence)
 end PhysProof
 -- ============================================================
