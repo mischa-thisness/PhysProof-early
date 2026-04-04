@@ -110,12 +110,13 @@ Plans:
   3. Each traditions table row links to the live data on the page that proves PhysProof implements that tradition
   4. 3-5 inline annotated Lean code snippets show what formally verified physics looks like (proved theorem, sorry'd theorem, validation file)
   5. All data sections support expand/collapse with progressive disclosure -- details on demand, not front-loaded
-**Plans**: TBD
+**Plans**: 3 plans
 **UI hint**: yes
 
 Plans:
-- [ ] 06-01: Narrative text, traditions table, progressive disclosure
-- [ ] 06-02: Inline Lean code snippets with annotations
+- [ ] 06-01-PLAN.md — Restore Phase 4 trust hierarchy regression, fix data access paths, add progressive disclosure
+- [ ] 06-02-PLAN.md — Manifesto narrative text, section transitions, six traditions cards with live stats and anchor links
+- [ ] 06-03-PLAN.md — Lean code snippet extraction pipeline and CSS-only syntax highlighted rendering
 
 ### Phase 7: Axiom Health Dashboard
 **Goal**: Users can see live integrity metrics and trace the sorry elimination trajectory over time
@@ -188,7 +189,7 @@ Note: Phases 4, 5, and 7 all depend on Phase 3 but not on each other -- they can
 | 3. Page Skeleton and Design System | 0/1 | Not started | - |
 | 4. Trust Hierarchy | 0/1 | Not started | - |
 | 5. Validation Results | 0/1 | Not started | - |
-| 6. Narrative Thread | 0/2 | Not started | - |
+| 6. Narrative Thread | 0/3 | Not started | - |
 | 7. Axiom Health Dashboard | 0/1 | Not started | - |
 | 8. Empirical Coverage Map | 0/1 | Not started | - |
 | 9. Interactive Enrichment | 0/2 | Not started | - |
