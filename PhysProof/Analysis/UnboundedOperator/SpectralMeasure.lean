@@ -7,11 +7,11 @@ blocks: pvm_bridge
 blockedBy: spectrum
 desc: Projection-valued measures for self-adjoint operators; the mathematical foundation for quantum measurement
 relevance: The spectral measure E of the Hamiltonian H defines quantum measurement: E(S) projects onto states with energy in S. The mass gap condition E((0,Δ)) = 0 is stated directly in terms of spectral measures. Without PVMs, the mass gap has no precise definition.
-diffRationale: Mathlib has no projection-valued measure infrastructure. Requires: σ-additive multiplicative orthogonal-projection-valued set functions, integration with respect to PVMs, and the link to unbounded operators via ⟨Tx,y⟩ = ∫λ d⟨E(λ)x,y⟩. Roughly 500-1000 lines of new infrastructure. integralBounded and integralUnbounded are now structurally defined (via Riesz representation and domain/map decomposition). 4 leaf sorrys remaining: stepApprox_convergence (needs Borel measure integration), norm_sq_stepApprox_diff_le (hard bound), integralDomain_dense (needs scalar PVM measure), cauchySeq_truncIntegrals (needs scalar PVM measure). integralLinearMap map_add/map_smul are proved.
+diffRationale: Mathlib has no projection-valued measure infrastructure. Requires: σ-additive multiplicative orthogonal-projection-valued set functions, integration with respect to PVMs, and the link to unbounded operators via ⟨Tx,y⟩ = ∫λ d⟨E(λ)x,y⟩. Roughly 500-1000 lines of new infrastructure. integralBounded and integralUnbounded are now structurally defined (via Riesz representation and domain/map decomposition). 3 sorrys remaining: stepApprox_convergence (THE bottleneck: needs L^2 integration w.r.t. scalar PVM measures for general bounded f; continuous case is sorry-free via cauchySeq_stepApprox), norm_sq_stepApprox_diff_le (STATEMENT BUG — false as stated, unused), integralBounded_indicatorBdd_tendsto (blocked by stepApprox_convergence). integralDomain_dense proved (session 149), cauchySeq_truncIntegrals proved (session 150).
 integrity: 100
-findings: 0
+findings: 1
 contagion: 0
-auditDate: 2026-03-17
+auditDate: 2026-04-04
 ref: Reed & Simon Vol. I, Ch. VII
 url: https://en.wikipedia.org/wiki/Projection-valued_measure
 links:
@@ -798,6 +798,12 @@ theorem norm_stepApprox_outer_le (E : ProjectionValuedMeasure H)
   rw [← map_sub]
   exact norm_stepApprox_le E f C hC hf m _
 
+-- @audit severity:high tag:statement-bug
+-- norm_sq_stepApprox_diff_le: FALSE as stated. The RHS 4C²(‖E_m x‖² - ‖E_n x‖²)
+-- bounds only the annular contribution, but the LHS includes an inner refinement
+-- term proportional to ‖E_n x‖². Counterexample: x with ‖E_n x‖ >> ‖E_m x - E_n x‖.
+-- UNUSED in file — cauchySeq_stepApprox uses a different (correct) strategy.
+-- Sessions 141, 152 confirmed. Can be removed without affecting any downstream code.
 theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hf : ∀ t, ‖f t‖ ≤ C) (hfc : Continuous f) (n m : ℕ) (hnm : n ≤ m) (x : H) :
@@ -806,10 +812,10 @@ theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
               ‖(E.proj (Ico (-(n : ℝ)) n)).toClm x‖^2) := by
   sorry
   -- SORRY STATUS: STATEMENT BUG — bound is unprovable as stated
-  -- DIFFICULTY: N/A (statement needs correction)
-  -- ANALYSIS (session 141): The RHS 4C²(‖E_m x‖² - ‖E_n x‖²) = 4C²‖annulus‖² only
-  --   measures the annular (outer) contribution. But the difference T_m x - T_n x
-  --   decomposes into:
+  -- DIFFICULTY: N/A (statement needs correction — FALSE as stated)
+  -- ANALYSIS (session 141, confirmed session 152): The RHS 4C²(‖E_m x‖² - ‖E_n x‖²)
+  --   = 4C²‖annulus‖² only measures the annular (outer) contribution. But the
+  --   difference T_m x - T_n x decomposes into:
   --   (a) Inner refinement: T_m(f - stepFun f n)(E_n x), bounded by 2C·‖E_n x‖
   --   (b) Outer annulus: T_m(E_m x - E_n x), bounded by C·‖E_m x - E_n x‖
   --   The inner term (a) depends on ‖E_n x‖, NOT on the annular norm ‖E_m x - E_n x‖.
@@ -820,7 +826,8 @@ theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
   --   (2) ‖T_m x - T_n x‖² ≤ 4C²·‖x‖²  (crude but correct, from norm_stepApprox_le)
   --   (3) For the Cauchy proof, the approach in cauchySeq_stepApprox works directly
   --       without this lemma (it uses uniform continuity + Pythagorean decomposition).
-  -- NOTE: This lemma is unused in the file — cauchySeq_stepApprox uses a different strategy.
+  -- NOTE: This lemma is UNUSED in the file — cauchySeq_stepApprox uses a different strategy.
+  --   Can be safely removed without affecting any downstream code.
   -- REFERENCE: Reed & Simon Vol. I, Ch. VII (spectral integral convergence)
 
 -- cauchySeq_stepApprox_fixed and cauchySeq_stepApprox are defined after
@@ -905,25 +912,48 @@ noncomputable def sesquilinearFormOfBounded (E : ProjectionValuedMeasure H)
   (innerSL ℂ).comp ((pvmIntegralOp E f hf_bdd hconv).restrictScalars ℂ)
 
 /-- Convergence of PVM step approximations for bounded f.
-For continuous f, this follows from cauchySeq_stepApprox (proved below).
-For general bounded Borel f, convergence requires Lebesgue integration w.r.t.
-scalar PVM measures (not yet developed). This single sorry consolidates the
-convergence requirement used by integralBounded, integralBounded_comp, and
-integralBounded_adjoint. -/
+
+**Continuous f:** Proved sorry-free via `cauchySeq_stepApprox` below.
+The convergence follows from uniform continuity on compacts (Heine-Cantor)
+plus Pythagorean orthogonality of dyadic projections.
+
+**General bounded f (the sorry):** Requires L^2 convergence of step functions
+w.r.t. the scalar PVM measure `scalarPVMMeasure E x`. For bounded Borel-measurable f,
+this follows from dominated convergence in L^2(mu_x), but the current type signature
+does not require measurability. The sorry enables `integralBounded` to be defined for
+all bounded f, providing a uniform API. The continuous-f consumers
+(`integralBounded_tendsto_stepApprox`, `integralBounded_comp_continuous`,
+`integralBounded_adjoint_continuous`) access genuine proofs through the sorry-free path.
+
+**Downstream impact:** This single sorry transitively infects integralBounded,
+integralBounded_comp, integralBounded_adjoint, integralBounded_indicatorBdd_tendsto,
+and integralDomain_dense. All 5 have `_continuous` variants or alternative sorry-free
+paths for the continuous case.
+
+**Resolution strategies (in order of feasibility):**
+  1. Add `Measurable f` hypothesis and prove via L^2(mu_x) dominated convergence.
+     Requires: scalarPVMMeasure already has IsFiniteMeasure instance (proved).
+     Blocked by: need MeasureTheory.Integral for complex measures on R.
+  2. Restructure integralBounded to require Continuous f, and provide a separate
+     `integralBounded_measurable` for the Borel case. This eliminates the sorry
+     for the main use case but requires refactoring ~15 call sites.
+  3. Prove the full version for arbitrary bounded f using a compactness argument
+     on the bounded sequence {stepApprox f n x} in the Hilbert space.
+     This is likely the hardest path and may require weak convergence theory. -/
 private theorem stepApprox_convergence (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
     ∀ x, ∃ l, Filter.Tendsto
       (fun n => (stepApprox E f n) x) Filter.atTop (nhds l) := by
   sorry
   -- SORRY STATUS: Convergence of PVM step approximation for bounded f
-  -- DIFFICULTY: Hard (requires measure-theoretic integration)
-  -- STRATEGY: For continuous f, use cauchySeq_stepApprox (proved below).
-  --   For general bounded Borel f, need L²(E_x) approximation by step functions,
-  --   which requires developing Lebesgue integration w.r.t. scalar PVM measures.
-  --   When integralBounded is called with continuous f (via integralBounded_tendsto_stepApprox),
-  --   the convergence is genuine. For non-continuous f (e.g., truncFun), the
-  --   operator is still well-defined via limUnder + Classical.choice default.
-  -- DEPENDENCIES: cauchySeq_stepApprox (for continuous case), measure theory (for general case)
+  -- DIFFICULTY: Hard (requires measure-theoretic L^2 integration or API restructuring)
+  -- STRATEGY: See docstring above for 3 resolution paths.
+  --   For continuous f, cauchySeq_stepApprox (proved below) gives a sorry-free path.
+  --   For non-continuous f (truncFun, indicatorBdd), convergence is genuine but
+  --   requires L^2(scalarPVMMeasure E x) infrastructure not yet available.
+  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2 (spectral integral convergence)
+  -- DEPENDENCIES: cauchySeq_stepApprox (continuous case, proved);
+  --   MeasureTheory.Integral for complex measures (general case, not yet available)
 
 noncomputable def integralBounded (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
@@ -3172,15 +3202,22 @@ private theorem integralBounded_indicatorBdd_tendsto (E : ProjectionValuedMeasur
       Filter.atTop (nhds x) := by
   sorry
   -- SORRY STATUS: Convergence of integralBounded(indicatorBdd f N)(x) → x
-  -- DIFFICULTY: Hard (blocked by stepApprox_convergence sorry for non-continuous f)
-  -- STRATEGY: The step-level identity is proved: for each m, there exists N₀ such
+  -- DIFFICULTY: Hard (blocked by stepApprox_convergence for non-continuous f)
+  -- ANALYSIS (session 152): The blocking dependency is stepApprox_convergence.
+  --   The step-level identity is proved: for each m, there exists N₀ such
   --   that for N ≥ N₀, stepApprox(indicatorBdd f N, m) = stepApprox(1, m) = E([-m,m)).
   --   (See stepApprox_indicatorBdd_eq_one and exists_stepApprox_indicatorBdd_eq_one.)
-  --   The diagonal argument requires: for fixed ε, choose m with ‖E([-m,m))x - x‖ < ε/2
-  --   (by tendsto_proj_Ico_to_id), then choose N large enough that at level m the
-  --   step approx equals E([-m,m))x AND the limit is close to the step approx at level m.
-  --   The second condition requires controlling the convergence rate of
-  --   stepApprox_convergence for indicatorBdd (non-continuous), which is sorry'd.
+  --   The diagonal argument requires:
+  --   (a) Choose m with ‖E([-m,m))x - x‖ < ε/2 (by tendsto_proj_Ico_to_id) -- PROVED
+  --   (b) Choose N ≥ N₀(m) so stepApprox(indicatorBdd f N, m) = E([-m,m)) -- PROVED
+  --   (c) Show integralBounded(indicatorBdd f N)(x) ≈ stepApprox(indicatorBdd f N, m)(x)
+  --       This requires stepApprox_convergence for indicatorBdd (non-continuous) -- SORRY'd
+  --   So this sorry is transitively blocked by stepApprox_convergence.
+  --   If stepApprox_convergence is proved, this follows by a ~20-line diagonal argument.
+  -- ALTERNATIVE: Could bypass entirely by defining integralDomain via a direct
+  --   characterization (e.g., x ∈ dom iff ∫|f|² d⟨E(·)x,x⟩ < ∞) rather than
+  --   through indicator approximation. This would avoid the convergence issue
+  --   but requires more measure-theoretic infrastructure.
   -- REFERENCE: Reed & Simon Vol. I, Thm VIII.4, proof of domain density
   -- DEPENDENCIES: stepApprox_convergence (for non-continuous bounded functions)
 
