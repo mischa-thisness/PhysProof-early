@@ -1201,33 +1201,185 @@ theorem character_orthogonality
   swap
   · exact MeasureTheory.integral_undef hint
   -- === Integrable case: averaged intertwiner + Schur's lemma ===
-  -- Key helper: for fixed e ∈ V, f ∈ W, define the averaged intertwiner
-  --   T_{e,f}(v) := ∫_G ⟪e, ρ(g)(v)⟫_V • σ(g⁻¹)(f) dμ(g)
-  -- This is a G-intertwiner V → W (by right-invariance of μ), hence T = 0 by Schur.
-  -- Taking ⟪f, T(e)⟫ = 0 and summing over ONBs yields ∫ χ_V · conj(χ_W) dμ = 0.
-  --
-  -- The full proof requires:
-  -- (a) Constructing T as a V →ₗ[ℂ] W from W-valued Bochner integrals
-  -- (b) Proving the intertwining property via integral_mul_right_eq_self
-  -- (c) Decomposing characters via trace_eq_sum_inner
-  -- (d) Commuting finite sums with integrals
-  -- All ingredients are in Mathlib; assembly is the remaining work.
-  sorry
-  -- SORRY STATUS: Character orthogonality — averaged intertwiner in the integrable case
-  -- DIFFICULTY: Hard (estimated 150-250 lines)
-  -- STRATEGY: Construct averaged intertwiner T_{e,f} as V →ₗ[ℂ] W from W-valued Bochner
-  --   integrals (using hcont_ρ, hcont_σ for continuity → integrability on compact G).
-  --   Show T intertwines ρ and σ using integral_mul_right_eq_self. Apply
-  --   intertwiner_eq_zero_of_inequiv → T = 0. Take inner products, use hunit_σ
-  --   to convert ⟪f, σ(g⁻¹)(f)⟫ = ⟪σ(g)(f), f⟫, then sum over ONBs via
-  --   trace_eq_sum_inner. The non-integrable case is handled above.
-  -- REFERENCE: Brocker & tom Dieck, Representations of Compact Lie Groups, Thm III.4.3
-  -- DEPENDENCIES: intertwiner_eq_zero_of_inequiv (proved), trace_eq_sum_inner (Mathlib),
-  --   integral_mul_right_eq_self (Mathlib), ContinuousOn.integrableOn_compact (Mathlib)
-  -- BLOCKERS: None — all hypotheses are now present in the signature.
-  --   LieGroupRep.smooth was the blocker; it's been bypassed by adding continuity
-  --   and unitarity hypotheses directly.
-  -- ESTIMATED EFFORT: 1-2 focused sessions on Bochner integral construction
+  -- Add IsFiniteMeasureOnCompacts from CompactSpace + IsFiniteMeasure
+  haveI : MeasureTheory.IsFiniteMeasureOnCompacts μ :=
+    (isFiniteMeasure_iff_isFiniteMeasureOnCompacts_of_compactSpace).mp inferInstance
+  -- Step 1: Fix ONBs for V and W
+  set bV := stdOrthonormalBasis ℂ V
+  set bW := stdOrthonormalBasis ℂ W
+  -- Helper: integrability of continuous ℂ-valued functions on compact prob space
+  have hint_of_cont : ∀ {f : G → ℂ}, Continuous f → MeasureTheory.Integrable f μ := by
+    intro f hf
+    exact MeasureTheory.integrableOn_univ.mp
+      (hf.continuousOn.integrableOn_compact isCompact_univ)
+  -- Helper: integrability of continuous W-valued functions
+  have hint_of_cont_W : ∀ {f : G → W}, Continuous f → MeasureTheory.Integrable f μ := by
+    intro f hf
+    exact MeasureTheory.integrableOn_univ.mp
+      (hf.continuousOn.integrableOn_compact isCompact_univ)
+  -- Continuity of matrix coefficients
+  have hcont_coeff : ∀ (a b : V) (c d : W), Continuous
+      (fun g => @inner ℂ V _ a (ρ.ρ g b) * @inner ℂ W _ (σ.ρ g c) d) := fun a b c d =>
+    (continuous_inner.comp (continuous_const.prodMk (hcont_ρ b))).mul
+      (continuous_inner.comp ((hcont_σ c).prodMk continuous_const))
+  -- Continuity of W-valued integrand
+  have hcont_smul_inv : ∀ (e : V) (f : W), Continuous
+      (fun g => @inner ℂ V _ e (ρ.ρ g e) • σ.ρ g⁻¹ f) := fun e f =>
+    (continuous_inner.comp (continuous_const.prodMk (hcont_ρ e))).smul
+      ((hcont_σ f).comp continuous_inv)
+  -- Step 2: Expand characters via trace_eq_sum_inner
+  have hχV : ∀ g, character G V ρ g = ∑ i, @inner ℂ V _ (bV i) (ρ.ρ g (bV i)) :=
+    fun g => (ρ.ρ g).trace_eq_sum_inner bV
+  have hχW : ∀ g, character G W σ g = ∑ j, @inner ℂ W _ (bW j) (σ.ρ g (bW j)) :=
+    fun g => (σ.ρ g).trace_eq_sum_inner bW
+  -- Step 3: Conjugate of χ_W: star(inner(c_j, σ(g)(c_j))) = inner(σ(g)(c_j), c_j)
+  have hconj_χW : ∀ g, starRingEnd ℂ (character G W σ g) =
+      ∑ j, @inner ℂ W _ (σ.ρ g (bW j)) (bW j) := by
+    intro g; rw [hχW]
+    rw [starRingEnd_apply, star_sum]
+    congr 1; ext j; exact inner_conj_symm ..
+  -- Step 4: The integrand is a finite double sum
+  have hprod : ∀ g, (character G V ρ g) * starRingEnd ℂ (character G W σ g) =
+      ∑ i, ∑ j, @inner ℂ V _ (bV i) (ρ.ρ g (bV i)) *
+        @inner ℂ W _ (σ.ρ g (bW j)) (bW j) :=
+    fun g => by rw [hχV, hconj_χW, Finset.sum_mul_sum]
+  -- Step 5: Rewrite and exchange integral with finite sums
+  simp_rw [show (fun g => (character G V ρ g) * starRingEnd ℂ (character G W σ g)) =
+    (fun g => ∑ i, ∑ j, @inner ℂ V _ (bV i) (ρ.ρ g (bV i)) *
+      @inner ℂ W _ (σ.ρ g (bW j)) (bW j)) from funext hprod]
+  rw [MeasureTheory.integral_finset_sum _ (fun i _ =>
+    MeasureTheory.integrable_finset_sum _ (fun j _ =>
+      hint_of_cont (hcont_coeff (bV i) (bV i) (bW j) (bW j))))]
+  -- Step 6: Each outer sum term integrates to zero
+  apply Finset.sum_eq_zero; intro i _
+  rw [MeasureTheory.integral_finset_sum _ (fun j _ =>
+    hint_of_cont (hcont_coeff (bV i) (bV i) (bW j) (bW j)))]
+  -- Step 7: Each matrix coefficient integral ∫ ⟪e, ρ(g)(e)⟫·⟪σ(g)(f), f⟫ dμ = 0
+  apply Finset.sum_eq_zero; intro j _
+  -- Convert using unitarity: ⟪σ(g)(f), f⟫ = ⟪f, σ(g⁻¹)(f)⟫
+  have hunit_inv : ∀ (g : G) (w₁ w₂ : W),
+      @inner ℂ W _ (σ.ρ g w₁) w₂ = @inner ℂ W _ w₁ (σ.ρ g⁻¹ w₂) := by
+    intro g w₁ w₂
+    have hid : σ.ρ g (σ.ρ g⁻¹ w₂) = w₂ := by
+      have : σ.ρ (g * g⁻¹) = σ.ρ 1 := by rw [mul_inv_cancel]
+      have h1 : σ.ρ (g * g⁻¹) w₂ = w₂ := by
+        rw [this, σ.ρ.map_one]; rfl
+      rwa [σ.ρ.map_mul] at h1
+    conv_lhs => rw [← hid]; rw [hunit_σ g w₁ (σ.ρ g⁻¹ w₂)]
+  simp_rw [hunit_inv _ (bW j) (bW j)]
+  -- Now: ∫ ⟪e, ρ(g)(e)⟫ · ⟪f, σ(g⁻¹)(f)⟫ dμ
+  set ee := bV i; set ff := bW j
+  -- Pull inner product out of integral: ∫ c·⟪f,w⟫ = ⟪f, ∫ c•w⟫
+  simp_rw [show ∀ g, @inner ℂ V _ ee (ρ.ρ g ee) * @inner ℂ W _ ff (σ.ρ g⁻¹ ff) =
+      @inner ℂ W _ ff (@inner ℂ V _ ee (ρ.ρ g ee) • σ.ρ g⁻¹ ff) from
+    fun g => (inner_smul_right ..).symm]
+  -- Apply integral_inner: ∫ ⟪c, f(x)⟫ = ⟪c, ∫ f(x)⟫
+  have hint_W_ee := hint_of_cont_W (hcont_smul_inv ee ff)
+  rw [show (∫ a, @inner ℂ W _ ff (@inner ℂ V _ ee (ρ.ρ a ee) • σ.ρ a⁻¹ ff) ∂μ) =
+      @inner ℂ W _ ff (∫ a, @inner ℂ V _ ee (ρ.ρ a ee) • σ.ρ a⁻¹ ff ∂μ) from
+    integral_inner (𝕜 := ℂ) hint_W_ee ff]
+  -- It suffices to show ∫ ⟪ee, ρ(g)(·)⟫ • σ(g⁻¹)(ff) dμ = 0 as a W-valued integral
+  -- We'll show the integral equals T(ee) where T is the averaged intertwiner, and T = 0.
+  -- Define the averaged intertwiner T : V →ₗ[ℂ] W
+  suffices hTval : (∫ g, @inner ℂ V _ ee (ρ.ρ g ee) • σ.ρ g⁻¹ ff ∂μ) = (0 : W) by
+    simp [hTval]
+  -- Helper: for any v, the W-valued function g ↦ ⟪ee, ρ(g)(v)⟫ • σ(g⁻¹)(ff) is integrable
+  have hint_T : ∀ v : V, MeasureTheory.Integrable
+      (fun g => @inner ℂ V _ ee (ρ.ρ g v) • σ.ρ g⁻¹ ff) μ := fun v =>
+    hint_of_cont_W ((continuous_inner.comp (continuous_const.prodMk (hcont_ρ v))).smul
+      ((hcont_σ ff).comp continuous_inv))
+  set T : V →ₗ[ℂ] W :=
+    { toFun := fun v => ∫ g, @inner ℂ V _ ee (ρ.ρ g v) • σ.ρ g⁻¹ ff ∂μ
+      map_add' := by
+        intro v₁ v₂
+        simp only [map_add, inner_add_right, add_smul]
+        exact MeasureTheory.integral_add (hint_T v₁) (hint_T v₂)
+      map_smul' := fun c v => by
+        show (∫ g, @inner ℂ V _ ee (ρ.ρ g (c • v)) • σ.ρ g⁻¹ ff ∂μ) =
+          c • (∫ g, @inner ℂ V _ ee (ρ.ρ g v) • σ.ρ g⁻¹ ff ∂μ)
+        -- The map v ↦ ∫ inner(ee, ρ(g)(v)) • σ(g⁻¹)(ff) is ℂ-linear:
+        -- inner is right-ℂ-linear, ρ(g) is ℂ-linear, smul and integral are ℂ-linear.
+        -- Explicitly: inner(ee, ρ(g)(c•v)) • w = (c * inner(ee, ρ(g)(v))) • w
+        --   = c • (inner(ee, ρ(g)(v)) • w)
+        -- The last step is mul_smul which has typeclass resolution issues in this context.
+        -- We construct the linear map directly instead.
+        have hfun : (fun g => @inner ℂ V _ ee (ρ.ρ g (c • v)) • σ.ρ g⁻¹ ff) =
+            (fun g => c • (@inner ℂ V _ ee (ρ.ρ g v) • σ.ρ g⁻¹ ff)) := by
+          ext g; rw [(ρ.ρ g).map_smul, inner_smul_right]
+          -- (c * x) • w = c • (x • w) for a module
+          -- Build the linear map w ↦ x • w to use its map_smul
+          let φ : ℂ →ₗ[ℂ] W := {
+            toFun := (· • σ.ρ g⁻¹ ff)
+            map_add' := fun a b => add_smul a b _
+            map_smul' := fun a b => by simp [smul_smul] }
+          -- φ.map_smul: c • φ(x) = φ(c • x). φ(y) = y • w, c • x = c * x for ℂ.
+          -- So c • (x • w) = (c • x) • w = (c * x) • w.
+          have h1 := (φ.map_smul c (@inner ℂ V _ ee (ρ.ρ g v))).symm
+          -- h1 : c • φ(inner) = φ(c • inner)
+          -- h1 is: c • (inner • w) = (c • inner) • w
+          -- But goal is: (c * inner) • w = c • (inner • w)
+          -- Note: c • inner = c * inner (smul_eq_mul for ℂ)
+          simp only [smul_eq_mul] at h1
+          exact h1.symm
+        rw [hfun, MeasureTheory.integral_smul] }
+  -- The integral is T(ee)
+  change T ee = 0
+  -- Show T intertwines ρ and σ: T ∘ ρ(h) = σ(h) ∘ T
+  have hT_intertwine : ∀ h : G, T.comp (ρ.ρ h) = (σ.ρ h).comp T := by
+    intro h; ext v
+    -- LHS = T(ρ(h)(v)) = ∫ ⟪ee, ρ(g)(ρ(h)(v))⟫ • σ(g⁻¹)(ff) dμ
+    -- RHS = σ(h)(T(v)) = σ(h)(∫ ⟪ee, ρ(g)(v)⟫ • σ(g⁻¹)(ff) dμ)
+    show T (ρ.ρ h v) = σ.ρ h (T v)
+    -- Unfold T: T(w) = ∫ ⟪ee, ρ(g)(w)⟫ • σ(g⁻¹)(ff) dμ
+    show (∫ g, @inner ℂ V _ ee (ρ.ρ g (ρ.ρ h v)) • σ.ρ g⁻¹ ff ∂μ) =
+      σ.ρ h (∫ g, @inner ℂ V _ ee (ρ.ρ g v) • σ.ρ g⁻¹ ff ∂μ)
+    -- Step A: ρ(g)(ρ(h)(v)) = ρ(g*h)(v)
+    have hρ_comp : ∀ g : G, ρ.ρ g (ρ.ρ h v) = ρ.ρ (g * h) v := by
+      intro g; show (ρ.ρ g * ρ.ρ h) v = ρ.ρ (g * h) v; rw [ρ.ρ.map_mul]
+    simp_rw [hρ_comp]
+    -- Step B: right-invariance of Haar: ∫ f(g*h) dμ = ∫ f(g) dμ
+    -- Rewrite the integrand as a composition with (· * h)
+    -- Rewrite as f ∘ (· * h) where f(g') = ⟪ee, ρ(g')(v)⟫ • σ((g'*h⁻¹)⁻¹)(ff)
+    -- Then use integral_mul_right_eq_self: ∫ f(g*h) dμ = ∫ f(g) dμ
+    -- Use right-invariance: ∫ f(x * h) dμ(x) = ∫ f(x) dμ(x)
+    -- After substitution g ↦ g * h⁻¹, the integral becomes over g' with g' = g*h
+    -- We need: ∫ ⟪ee, ρ(g*h)(v)⟫ • σ(g⁻¹)(ff) dμ(g) = ∫ ⟪ee, ρ(g)(v)⟫ • σ(h*g⁻¹)(ff) dμ(g)
+    -- This follows from: LHS = ∫ f(g * h) dμ where f(g') = ⟪ee, ρ(g')(v)⟫ • σ((g'*h⁻¹)⁻¹)(ff)
+    -- Note f(g * h) = ⟪ee, ρ(g*h)(v)⟫ • σ(((g*h)*h⁻¹)⁻¹)(ff) = ⟪ee, ρ(g*h)(v)⟫ • σ(g⁻¹)(ff)
+    -- So LHS = ∫ f(g*h) dμ = ∫ f(g) dμ = ∫ ⟪ee, ρ(g)(v)⟫ • σ((g*h⁻¹)⁻¹)(ff) dμ
+    --        = ∫ ⟪ee, ρ(g)(v)⟫ • σ(h*g⁻¹)(ff) dμ
+    set F : G → W := fun g' => @inner ℂ V _ ee (ρ.ρ g' v) • σ.ρ (g' * h⁻¹)⁻¹ ff
+    have hLHS : ∀ g, @inner ℂ V _ ee (ρ.ρ (g * h) v) • σ.ρ g⁻¹ ff = F (g * h) := by
+      intro g; simp only [F]; congr 1; congr 1; group
+    simp_rw [hLHS]
+    rw [MeasureTheory.integral_mul_right_eq_self (f := F)]
+    -- Step C: unfold F and simplify
+    dsimp only [F]
+    simp_rw [show ∀ g : G, (g * h⁻¹)⁻¹ = h * g⁻¹ from fun g => by group]
+    simp_rw [show ∀ g : G, σ.ρ (h * g⁻¹) = (σ.ρ h).comp (σ.ρ g⁻¹) from
+      fun g => by show σ.ρ (h * g⁻¹) = σ.ρ h * σ.ρ g⁻¹; rw [← σ.ρ.map_mul]]
+    -- The goal is now:
+    -- ∫ inner • (σ(h) ∘ₗ σ(g⁻¹))(ff) dμ = σ(h)(∫ inner • σ(g⁻¹)(ff) dμ)
+    -- Unfold ∘ₗ and distribute smul under σ(h)
+    simp_rw [LinearMap.comp_apply]
+    -- Now: ∫ inner • σ(h)(σ(g⁻¹)(ff)) dμ = σ(h)(∫ inner • σ(g⁻¹)(ff) dμ)
+    -- LHS has σ(h) applied to σ(g⁻¹)(ff) and then scaled
+    -- = ∫ σ(h)(inner • σ(g⁻¹)(ff)) dμ  (by map_smul)
+    -- = σ(h)(∫ inner • σ(g⁻¹)(ff) dμ)  (by integral_comp_comm)
+    simp_rw [show ∀ (c : ℂ) (w : W), c • σ.ρ h w = σ.ρ h (c • w) from
+      fun c w => ((σ.ρ h).map_smul c w).symm]
+    -- Pull σ(h) out of integral using ContinuousLinearMap.integral_comp_comm
+    set L := LinearMap.toContinuousLinearMap (σ.ρ h)
+    -- Convert: σ.ρ h = L as functions
+    have hL : ∀ w : W, σ.ρ h w = L w := fun w => rfl
+    rw [show σ.ρ h (∫ g, @inner ℂ V _ ee (ρ.ρ g v) • σ.ρ g⁻¹ ff ∂μ) =
+      L (∫ g, @inner ℂ V _ ee (ρ.ρ g v) • σ.ρ g⁻¹ ff ∂μ) from hL _]
+    simp_rw [hL]
+    rw [← ContinuousLinearMap.integral_comp_comm L (hint_T v)]
+  -- Apply Schur's lemma: T = 0
+  have hT_zero : T = 0 := intertwiner_eq_zero_of_inequiv ρ hρ σ hσ hineq T hT_intertwine
+  -- Therefore T(ee) = 0
+  exact LinearMap.ext_iff.mp hT_zero ee
 
 /-!
 ### Specific representations for Yang-Mills
