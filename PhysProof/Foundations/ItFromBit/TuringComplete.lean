@@ -2341,16 +2341,20 @@ theorem dispatchPrefix_matching
       s'.tape 4 = nextPc ∧
       (∀ (i : Fin nRegs), s'.tape (5 + i.val) =
         UInt8.ofNat (regs i)) ∧
-      s'.inputBuf = [] ∧ s'.outputBuf = [] := by
+      s'.inputBuf = [] ∧ s'.outputBuf = [] ∧
+      (∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
+        s'.tape c = s.tape c) := by
   obtain ⟨hptr, hcell0, hcell1, hcell2, hcell3, hcell4, hregs, hinp, hout⟩ := hstate
   suffices core : ∃ (nSteps : Nat) (s' : BFState),
       BFMultiStep nSteps (compileDispatchPrefix idx, s) ([], s') ∧
       s'.pointer = 2 ∧ s'.tape 0 = running ∧ s'.tape 1 = pc ∧
       s'.tape 2 = 1 ∧ s'.tape 3 = 0 ∧ s'.tape 4 = nextPc ∧
       (∀ (i : Fin nRegs), s'.tape (5 + i.val) = UInt8.ofNat (regs i)) ∧
-      s'.inputBuf = [] ∧ s'.outputBuf = [] by
-    obtain ⟨n, s', hmulti, hp, h0, h1, h2, h3, h4, hr, hi, ho⟩ := core
-    exact ⟨n, s', BFMultiStep_append_suffix rest hmulti, hp, h0, h1, h2, h3, h4, hr, hi, ho⟩
+      s'.inputBuf = [] ∧ s'.outputBuf = [] ∧
+      (∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
+        s'.tape c = s.tape c) by
+    obtain ⟨n, s', hmulti, hp, h0, h1, h2, h3, h4, hr, hi, ho, hoc⟩ := core
+    exact ⟨n, s', BFMultiStep_append_suffix rest hmulti, hp, h0, h1, h2, h3, h4, hr, hi, ho, hoc⟩
   let notBody := bfRight 1 ++ [BFInstruction.increment] ++ bfLeft 1 ++ bfClear
   let subBody := bfLeft 1 ++ [BFInstruction.decrement] ++ bfRight 1 ++ bfClear
   have hprefix : compileDispatchPrefix idx =
@@ -2518,8 +2522,28 @@ theorem dispatchPrefix_matching
     (bfMultiStep_concat (bfMultiStep_concat (bfMultiStep_concat (bfMultiStep_concat
     h1 h2) h3) h4) h5) h6) h7) h8) h9) h10) h11) hNot) h13) h14) hSub) hFinal
   simp only [List.append_nil] at h_all
+  -- Other cells preservation: for c ∉ {0,1,2,3}, sFinal.tape c = s.tape c
+  -- The pointer during the dispatch prefix only visits cells {0,1,2,3}.
+  have hF_otherCells : ∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
+      sFinal.tape c = s.tape c := by
+    intro c hc0 hc1 hc2 hc3
+    -- sFinal ← s14 ← s13 (via trace_cell)
+    rw [trace_cell c hc2 hc3]
+    -- s11 ← s10 ← s9 ← s8 (via htape11, hother10, htape9)
+    rw [htape11, hother10 c (by rw [hptr9v]; exact hc3), htape9]
+    -- s8 ← s7 ← s6 (via hother8, htape7)
+    rw [hother8 c (by rw [hptr7v]; exact hc2), htape7]
+    -- s6 ← s5 (via hother6; pointer was at 1, so need c ≠ 1,2,3)
+    rw [hother6 c (by rw [hptr5v]; exact hc1)
+      (by rw [hptr5_1]; exact hc2) (by rw [hptr5_2]; exact hc3)]
+    -- s5 ← s4 (via htape5)
+    rw [htape5]
+    -- s4 ← s3 ← s2 (via hother4, htape3)
+    rw [hother4 c (by rw [hptr3v]; exact hc3), htape3]
+    -- s2 ← s1 ← s (via hother2, htape1)
+    rw [hother2 c (by rw [hptr1v]; exact hc2), htape1]
   exact ⟨_, sFinal, h_all, hptrFv, hF_cell0, hF_cell1, hF_cell2, hF_cell3,
-    hF_cell4, hF_regs, hF_inp, hF_out⟩
+    hF_cell4, hF_regs, hF_inp, hF_out, hF_otherCells⟩
 
 /-- Executing a matching halt dispatch block (idx = pc, instr = halt)
 clears cell 0 (running = 0) and cell 1 (pc = 0), while preserving
@@ -2547,7 +2571,7 @@ theorem dispatchBlock_matching_halt
   rw [hci]
   -- Step 1: Dispatch prefix → cell 2 = 1 (matching)
   obtain ⟨n₁, s₁, h₁, hptr₁, hc0₁, hc1₁, hc2₁, hc3₁,
-    hc4₁, hregs₁, hinp₁, hout₁⟩ :=
+    hc4₁, hregs₁, hinp₁, hout₁, _hoc₁⟩ :=
     dispatchPrefix_matching idx nRegs 1 pc nextPc
       regs s suffix hstate hpc_eq
   -- Step 2: Loop enters (cell 2 = 1 ≠ 0)
@@ -2667,50 +2691,56 @@ theorem dispatchBlock_matching_halt
     hptrFinv, hFin_cell0, hFin_cell1, hFin_cell2, hFin_cell3, hFin_cell4, hFin_regs,
     hFin_inp, hFin_out⟩
 
-/-- Matching inc dispatch block preserves cells outside {0,1,2,3,4,5+r}.
-The pointer during dispatch+inc only visits cells 0-4 and 5+r, so all
-other cells are untouched. This is the "other cells" companion to
-`dispatchBlock_matching_inc`. -/
-theorem dispatchBlock_matching_inc_otherCells
-    (idx r : Nat) (nRegs : Nat)
-    (pc : UInt8) (nextPc : UInt8)
-    (regs : Fin nRegs → Nat) (s : BFState)
-    (hstate : InterDispatchState nRegs 1 pc nextPc regs s)
-    (hpc_eq : UInt8.ofNat idx = pc)
-    (hr : r < nRegs) :
-    ∀ s', (∃ n, BFMultiStep n (compileInstruction idx (.inc r), s) ([], s')) →
-    ∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
-      c ≠ 4 → c ≠ 5 + ↑r → s'.tape c = s.tape c := by
-  sorry
-  -- SORRY STATUS: Other cells preserved by matching inc dispatch block
-  -- DIFFICULTY: Medium (~30 lines)
-  -- STRATEGY: Same chain as dispatchPrefix_nonmatching other cells proof.
-  --   The pointer only visits cells {0,1,2,3,4,5+r} during dispatch+inc,
-  --   so all other cells are untouched. Proof: trace htape/hother through
-  --   bfRight, bfClear, bfCopyR, bfDec, bfMoveL, bfLeft operations.
-  -- REFERENCE: Standard BF tape preservation argument
-  -- DEPENDENCIES: None — standalone from existing primitives
+/-- No BFStep can fire on an empty instruction list. -/
+private theorem bfStep_nil_impossible (s : BFState) (c : BFConfig) :
+    ¬BFStep ([], s) c := by
+  intro h; cases h
 
-/-- Matching decBranch dispatch block preserves cells outside {0,1,2,3,4,5+r}.
-Companion to `dispatchBlock_matching_decBranch`. -/
-theorem dispatchBlock_matching_decBranch_otherCells
-    (idx r target : Nat) (nRegs : Nat)
-    (pc : UInt8) (nextPc : UInt8)
-    (regs : Fin nRegs → Nat) (s : BFState)
-    (hstate : InterDispatchState nRegs 1 pc nextPc regs s)
-    (hpc_eq : UInt8.ofNat idx = pc)
-    (hr : r < nRegs)
-    (hsmall_regs : ∀ i, regs i < 256) :
-    ∀ s', (∃ n, BFMultiStep n (compileInstruction idx (.decBranch r target), s) ([], s')) →
-    ∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
-      c ≠ 4 → c ≠ 5 + ↑r → s'.tape c = s.tape c := by
-  sorry
-  -- SORRY STATUS: Other cells preserved by matching decBranch dispatch block
-  -- DIFFICULTY: Medium (~30 lines)
-  -- STRATEGY: Same approach as inc version. The dec block also only touches
-  --   cells {0,1,2,3,4,5+r}.
-  -- REFERENCE: Standard BF tape preservation argument
-  -- DEPENDENCIES: None — standalone from existing primitives
+/-- Multi-step BF execution to a terminal state ([], s') is deterministic:
+if two multi-step executions from the same starting configuration both
+reach terminal states, those states are identical.
+
+This is the key lemma that lets us prove "other cells" properties:
+once we know a dispatch block produces a specific final state (from the
+main theorem), any other execution reaching terminal must give the same state. -/
+private theorem bfMultiStep_terminal_eq {n₁ n₂ : Nat}
+    {prog : List BFInstruction} {s s₁ s₂ : BFState}
+    (h₁ : BFMultiStep n₁ (prog, s) ([], s₁))
+    (h₂ : BFMultiStep n₂ (prog, s) ([], s₂)) :
+    s₁ = s₂ := by
+  -- Generalize to work with arbitrary BFConfig
+  suffices ∀ (n₁ n₂ : Nat) (c₀ : BFConfig) (s₁ s₂ : BFState),
+      BFMultiStep n₁ c₀ ([], s₁) → BFMultiStep n₂ c₀ ([], s₂) → s₁ = s₂ by
+    exact this n₁ n₂ (prog, s) s₁ s₂ h₁ h₂
+  intro n₁'
+  induction n₁' with
+  | zero =>
+    intro n₂' c₀ s₁' s₂' h₁' h₂'
+    cases h₁' with
+    | refl =>
+      -- c₀ = ([], s₁'), h₂': BFMultiStep n₂' ([], s₁') ([], s₂')
+      induction n₂' with
+      | zero => cases h₂' with | refl => rfl
+      | succ n₂' _ =>
+        cases h₂' with
+        | step _ _ c₂ _ hstep _ =>
+          exact absurd hstep (bfStep_nil_impossible s₁' c₂)
+  | succ n₁' ih =>
+    intro n₂' c₀ s₁' s₂' h₁' h₂'
+    cases h₁' with
+    | step _ _ c₂ _ hstep₁ hrest₁ =>
+      cases n₂' with
+      | zero =>
+        cases h₂' with
+        | refl =>
+          -- c₀ = ([], s₂'), but hstep₁ fires on c₀
+          exact absurd hstep₁ (bfStep_nil_impossible s₂' c₂)
+      | succ n₂' =>
+        cases h₂' with
+        | step _ _ c₂' _ hstep₂ hrest₂ =>
+          have heq := bfStep_deterministic hstep₁ hstep₂
+          rw [heq] at hrest₁
+          exact ih n₂' c₂' s₁' s₂' hrest₁ hrest₂
 
 /-- Executing a matching inc dispatch block correctly modifies the tape. -/
 theorem dispatchBlock_matching_inc
@@ -2729,7 +2759,9 @@ theorem dispatchBlock_matching_inc
       s'.tape (5 + r) = UInt8.ofNat (regs ⟨r, hr⟩ + 1) ∧
       (∀ (i : Fin nRegs), i.val ≠ r →
         s'.tape (5 + i.val) = UInt8.ofNat (regs i)) ∧
-      s'.inputBuf = [] ∧ s'.outputBuf = [] := by
+      s'.inputBuf = [] ∧ s'.outputBuf = [] ∧
+      (∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
+        c ≠ 4 → c ≠ 5 + ↑r → s'.tape c = s.tape c) := by
   -- Same pattern: prefix + loop body + bfLeft 2
   let suffix : List BFInstruction :=
     [BFInstruction.loop (bfClear ++ compileInc idx r ++ [])] ++
@@ -2739,7 +2771,7 @@ theorem dispatchBlock_matching_inc
     simp [compileInstruction, suffix, List.append_assoc]
   rw [hci]
   obtain ⟨n₁, s₁, h₁, hptr₁, hc0₁, hc1₁, hc2₁, hc3₁,
-    hc4₁, hregs₁, hinp₁, hout₁⟩ :=
+    hc4₁, hregs₁, hinp₁, hout₁, hoc₁⟩ :=
     dispatchPrefix_matching idx nRegs 1 pc nextPc
       regs s suffix hstate hpc_eq
   -- Loop enters (cell 2 = 1)
@@ -2889,7 +2921,32 @@ theorem dispatchBlock_matching_inc
         (bfMultiStep_trans (BFMultiStep.step 0 _ _ _ hloopExit (BFMultiStep.refl _))
           hFin))),
     hptrFinv, hFin_cell0, hFin_cell1, hFin_cell2, hFin_cell3, hFin_cell4,
-    hFin_regR, hFin_regsOther, hFin_inp, hFin_out⟩
+    hFin_regR, hFin_regsOther, hFin_inp, hFin_out,
+    fun c hc0 hc1 hc2 hc3 hc4 hcr =>
+      (trace_ne c hc2 hc4 hcr).trans (hoc₁ c hc0 hc1 hc2 hc3)⟩
+
+/-- Matching inc dispatch block preserves cells outside {0,1,2,3,4,5+r}.
+The pointer during dispatch+inc only visits cells 0-4 and 5+r, so all
+other cells are untouched. This is the "other cells" companion to
+`dispatchBlock_matching_inc`. -/
+theorem dispatchBlock_matching_inc_otherCells
+    (idx r : Nat) (nRegs : Nat)
+    (pc : UInt8) (nextPc : UInt8)
+    (regs : Fin nRegs → Nat) (s : BFState)
+    (hstate : InterDispatchState nRegs 1 pc nextPc regs s)
+    (hpc_eq : UInt8.ofNat idx = pc)
+    (hr : r < nRegs) :
+    ∀ s', (∃ n, BFMultiStep n (compileInstruction idx (.inc r), s) ([], s')) →
+    ∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
+      c ≠ 4 → c ≠ 5 + ↑r → s'.tape c = s.tape c := by
+  intro s' ⟨n, hn⟩ c hc0 hc1 hc2 hc3 hc4 hcr
+  -- dispatchBlock_matching_inc now returns the other-cells property directly.
+  -- Use determinism to transfer it to the given s'.
+  obtain ⟨_, s_star, h_star, _, _, _, _, _, _, _, _, _, _, hoc⟩ :=
+    dispatchBlock_matching_inc idx r nRegs pc nextPc regs s hstate hpc_eq hr
+  have heq : s' = s_star := bfMultiStep_terminal_eq hn h_star
+  subst heq
+  exact hoc c hc0 hc1 hc2 hc3 hc4 hcr
 
 /-- Executing a matching decBranch dispatch block correctly modifies the tape.
 The result depends on whether the register is nonzero:
@@ -2930,7 +2987,7 @@ theorem dispatchBlock_matching_decBranch
     simp [compileInstruction, suffix, List.append_assoc]
   rw [hci]
   obtain ⟨n₁, s₁, h₁, hptr₁, hc0₁, hc1₁, hc2₁, hc3₁,
-    hc4₁, hregs₁, hinp₁, hout₁⟩ :=
+    hc4₁, hregs₁, hinp₁, hout₁, hoc₁⟩ :=
     dispatchPrefix_matching idx nRegs 1 pc nextPc
       regs s suffix hstate hpc_eq
   -- Loop enters (cell 2 = 1)
@@ -3499,14 +3556,9 @@ private theorem processAllDispatchBlocks_inc
       rw [hIncInstr']
       -- Execute matching inc block
       obtain ⟨n₁, s₁, h₁, hptr₁, hc0₁, hc1₁, hc2₁, hc3₁, hc4₁,
-        hregR₁, hregsOther₁, hinp₁, hout₁⟩ :=
+        hregR₁, hregsOther₁, hinp₁, hout₁, hoc₁⟩ :=
         dispatchBlock_matching_inc startIdx r nRegs pc nextPc regs s
           hstate hpc_eq hr
-      -- Other cells preservation for matching inc block
-      have hoc₁ : ∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
-          c ≠ 4 → c ≠ 5 + ↑r → s₁.tape c = s.tape c :=
-        dispatchBlock_matching_inc_otherCells startIdx r nRegs pc nextPc regs s
-          hstate hpc_eq hr s₁ ⟨n₁, h₁⟩
       -- Build new InterDispatchState for remaining blocks
       -- regs with r incremented
       let newRegs : Fin nRegs → Nat := fun i =>
@@ -3596,6 +3648,30 @@ private theorem processAllDispatchBlocks_inc
         hptr₂, hc0₂, hc1₂, hc2₂, hc3₂, hc4₂, hregR₂, hregsOther₂, hinp₂, hout₂,
         fun c hc0 hc1 hc2 hc3 hc4 hcr =>
           (hoc₂ c hc0 hc1 hc2 hc3 hc4 hcr).trans (hoc₁ c hc0 hc1 hc2 hc3)⟩
+
+/-- Matching decBranch dispatch block preserves cells outside {0,1,2,3,4,5+r}.
+Companion to `dispatchBlock_matching_decBranch`. -/
+theorem dispatchBlock_matching_decBranch_otherCells
+    (idx r target : Nat) (nRegs : Nat)
+    (pc : UInt8) (nextPc : UInt8)
+    (regs : Fin nRegs → Nat) (s : BFState)
+    (hstate : InterDispatchState nRegs 1 pc nextPc regs s)
+    (hpc_eq : UInt8.ofNat idx = pc)
+    (hr : r < nRegs)
+    (hsmall_regs : ∀ i, regs i < 256) :
+    ∀ s', (∃ n, BFMultiStep n (compileInstruction idx (.decBranch r target), s) ([], s')) →
+    ∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
+      c ≠ 4 → c ≠ 5 + ↑r → s'.tape c = s.tape c := by
+  sorry
+  -- SORRY STATUS: Other cells preserved by matching decBranch dispatch block
+  -- DIFFICULTY: Medium (~60 lines)
+  -- STRATEGY: Same approach as dispatchBlock_matching_inc_otherCells: augment
+  --   dispatchBlock_matching_decBranch with other-cells property (using trace_ne +
+  --   hoc₁ from dispatch prefix), then use bfMultiStep_terminal_eq for determinism.
+  --   The dec body has a conditional inner loop that writes to cells {3,4,5+r} only.
+  --   Requires case split on register value (0 vs >0).
+  -- REFERENCE: Standard BF tape preservation argument
+  -- DEPENDENCIES: dispatchBlock_matching_decBranch, bfMultiStep_terminal_eq
 
 /-- Process all dispatch blocks for a decBranch instruction at `decIdx`.
 Blocks before `decIdx` are non-matching, the block at `decIdx` is a matching
