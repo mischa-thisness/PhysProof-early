@@ -425,8 +425,8 @@ export const PARADIGM_CSS = `
    ========================================================== */
 .val-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
   margin-top: 16px;
 }
 
@@ -439,15 +439,25 @@ export const PARADIGM_CSS = `
   border: 1px solid var(--border);
 }
 .val-card-header {
-  padding: 12px 16px;
+  padding: 14px 18px;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   transition: background 0.15s;
+  font-size: 14px;
 }
 .val-card-header:hover {
   background: var(--bg3);
+}
+.val-card-header .val-chevron {
+  transition: transform 0.2s;
+  color: var(--text3);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+.val-card-header.expanded .val-chevron {
+  transform: rotate(180deg);
 }
 .val-card-body {
   max-height: 0;
@@ -489,9 +499,6 @@ export const PARADIGM_CSS = `
   font-size: 10px;
   color: var(--text3);
   flex-shrink: 0;
-}
-.val-card-header.expanded .val-chevron {
-  transform: rotate(180deg);
 }
 
 /* ===================================================   M. Experiment row (Phase 5, EMP-02)

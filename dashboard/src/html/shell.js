@@ -6288,7 +6288,7 @@ function buildValidationFileCard(fileResult, idx) {
   var html = '<div class="val-file-card" data-file-idx="' + idx + '">'
     + '<div class="val-card-header">'
     + passIcon
-    + '<span style="flex:1;font-weight:600;font-size:13px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + escHtml(fileResult.label || fileResult.file) + '</span>'
+    + '<span style="flex:1;font-weight:600;font-size:15px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + escHtml(fileResult.label || fileResult.file) + '</span>'
     + '<span class="val-count-badge">' + (fileResult.experiment_count || 0) + ' exp</span>'
     + sorryFreeTag
     + '<a href="' + escHtml(ghUrl) + '" target="_blank" rel="noopener" title="View source on GitHub" style="color:var(--text3);text-decoration:none;font-size:14px" onclick="event.stopPropagation()">\u{1F517}</a>'
