@@ -158,7 +158,7 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 09-01: Prediction widget and contagion chain explorer
+- [x] 09-01: Trust hierarchy pyramid restoration + prediction widget (COMPLETE - 8 min)
 - [ ] 09-02: Scrollytelling trust hierarchy with Scrollama
 
 ### Phase 10: Pipeline Integration and Polish
@@ -192,5 +192,5 @@ Note: Phases 4, 5, and 7 all depend on Phase 3 but not on each other -- they can
 | 6. Narrative Thread | 0/3 | Not started | - |
 | 7. Axiom Health Dashboard | 0/1 | Not started | - |
 | 8. Empirical Coverage Map | 0/1 | Not started | - |
-| 9. Interactive Enrichment | 0/2 | Not started | - |
+| 9. Interactive Enrichment | 1/2 | In progress | - |
 | 10. Pipeline Integration and Polish | 0/1 | Not started | - |
