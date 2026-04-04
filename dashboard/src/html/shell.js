@@ -7007,7 +7007,7 @@ function renderParadigmContent(content, data) {
     + buildContentSection('Validation Results', 'trust-proved', renderValidationResults(data), 'validation-results')
     + buildContentSection('Trust Hierarchy', 'trust-kernel', 'Loaded \u2014 Phase 6 renders trust pyramid here', 'trust-hierarchy')
     + buildContentSection('Empirical Coverage', 'trust-mathlib', 'Loaded \u2014 Phase 7 renders coverage map here', 'empirical-coverage')
-    + buildContentSection('Axiom Health', 'trust-sorry', 'Loaded \u2014 Phase 8 renders axiom health here', 'axiom-health')
+    + buildContentSection('Axiom Health', 'trust-sorry', renderAxiomHealth(data), 'axiom-health')
     + '</div>'
     + '</div>';
 
@@ -7026,7 +7026,38 @@ function renderParadigmContent(content, data) {
       toggleValidationCard(valCardHeader, data);
       return;
     }
+    // Health card expand/collapse
+    var healthHeader = e.target.closest('.health-card-header');
+    if (healthHeader) {
+      toggleHealthCard(healthHeader, data);
+      return;
+    }
   });
+
+  // Sparkline tooltip — per D-04
+  var sparkSvg = content.querySelector('.health-sparkline');
+  var tooltipEl = content.querySelector('.health-tooltip');
+  if (sparkSvg && tooltipEl && data.sparkline) {
+    var pts = data.sparkline;
+    var padLFrac = 44 / 800;
+    var plotFrac = 1 - padLFrac - padLFrac;
+    sparkSvg.addEventListener('mousemove', function(e) {
+      var rect = sparkSvg.getBoundingClientRect();
+      var mouseX = e.clientX - rect.left;
+      var svgW = rect.width;
+      var normX = (mouseX / svgW - padLFrac) / plotFrac;
+      var idx = Math.round(normX * (pts.length - 1));
+      idx = Math.max(0, Math.min(pts.length - 1, idx));
+      var p = pts[idx];
+      tooltipEl.textContent = 'Session ' + p.session + ': ' + p.open + ' open, ' + p.done + ' done';
+      tooltipEl.style.display = 'block';
+      tooltipEl.style.left = mouseX + 'px';
+      tooltipEl.style.bottom = '100%';
+    });
+    sparkSvg.addEventListener('mouseleave', function() {
+      tooltipEl.style.display = 'none';
+    });
+  }
 }
 
 function buildContentSection(title, trustClass, placeholder, sectionId) {
