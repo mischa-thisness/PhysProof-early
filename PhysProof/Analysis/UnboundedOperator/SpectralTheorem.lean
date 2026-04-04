@@ -1340,30 +1340,85 @@ private theorem stepApprox_succ (E : ProjectionValuedMeasure H)
   --   of step approximations for compactly-supported functions. The stabilization
   --   argument should be restructured to use stepApprox_refine_one_step instead.
 
+/-- Integer-grid Bessel inequality: the sum of squared projection norms on
+disjoint unit intervals is bounded by ‖x‖².
+  Σ_{k=0}^{2N-1} ‖E(Ico(-N+k, -N+k+1))x‖² ≤ ‖x‖²
+This follows from the Pythagorean identity for orthogonal projections
+(disjoint PVM intervals give orthogonal vectors) and norm_apply_le.
+-/
+private theorem integer_grid_bessel (E : ProjectionValuedMeasure H)
+    (N : ℕ) (x : H) :
+    Finset.sum (Finset.range (2 * N)) (fun k =>
+      ‖(E.proj (Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1))).toClm x‖ *
+      ‖(E.proj (Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1))).toClm x‖)
+    ≤ ‖x‖ * ‖x‖ := by
+  -- Define the integer interval family
+  set fam := fun k : ℕ =>
+    if k < 2 * N then
+      Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1 : ℝ)
+    else ∅
+  -- Pairwise disjointness
+  have hfam_disj : Pairwise (Function.onFun Disjoint fam) := by
+    intro i j hij
+    simp only [Function.onFun, fam]
+    by_cases hi : i < 2 * N <;> by_cases hj : j < 2 * N <;>
+      simp only [hi, hj, ite_true, ite_false]
+    · -- Ico(a, a+1) and Ico(b, b+1) are disjoint when a ≠ b (integer a, b)
+      set a := (-(N : ℤ) + (i : ℤ) : ℤ)
+      set b := (-(N : ℤ) + (j : ℤ) : ℤ)
+      have hab : a ≠ b := by simp only [a, b]; omega
+      rw [Set.disjoint_left]
+      intro t ht1 ht2
+      simp only [Set.mem_Ico] at ht1 ht2
+      -- a ≤ t < a+1 and b ≤ t < b+1 with a ≠ b
+      -- This means ⌊t⌋ = a and ⌊t⌋ = b, contradicting a ≠ b
+      have ha : (a : ℝ) ≤ t ∧ t < (a : ℝ) + 1 := ht1
+      have hb : (b : ℝ) ≤ t ∧ t < (b : ℝ) + 1 := ht2
+      have hab1 : (a : ℝ) < (b : ℝ) + 1 := lt_of_le_of_lt ha.1 hb.2
+      have hab2 : (b : ℝ) < (a : ℝ) + 1 := lt_of_le_of_lt hb.1 ha.2
+      -- a < b + 1 in ℝ → a ≤ b in ℤ (since they're integers)
+      have h1 : a ≤ b := by
+        rw [show (b : ℝ) + 1 = ((b + 1 : ℤ) : ℝ) from by push_cast; ring] at hab1
+        exact_mod_cast Int.lt_add_one_iff.mp (by exact_mod_cast hab1)
+      have h2 : b ≤ a := by
+        rw [show (a : ℝ) + 1 = ((a + 1 : ℤ) : ℝ) from by push_cast; ring] at hab2
+        exact_mod_cast Int.lt_add_one_iff.mp (by exact_mod_cast hab2)
+      exact absurd (le_antisymm h1 h2) hab
+    · exact disjoint_empty _
+    · exact (disjoint_empty _).symm
+    · exact disjoint_empty _
+  -- Tail vanishes
+  have hfam_tail : ∀ k, 2 * N ≤ k → fam k = ∅ := by
+    intro k hk; simp only [fam, show ¬(k < 2 * N) from by omega, ite_false]
+  -- The union equals Ico(-N, N) (or is contained in it)
+  -- We use proj(⋃ fam) ≤ 1 (norm bound) instead of computing the exact union
+  -- Apply norm_sq_proj_eq_sum
+  have h_pyth := E.norm_sq_proj_eq_sum (2 * N) fam hfam_disj hfam_tail x
+  -- The sum over fam equals our target sum (fam k = Ico(...) for k < 2N)
+  have h_sum_eq : Finset.sum (Finset.range (2 * N))
+      (fun k => ‖(E.proj (fam k)).toClm x‖ * ‖(E.proj (fam k)).toClm x‖) =
+      Finset.sum (Finset.range (2 * N)) (fun k =>
+        ‖(E.proj (Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1))).toClm x‖ *
+        ‖(E.proj (Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1))).toClm x‖) := by
+    apply Finset.sum_congr rfl; intro k hk
+    have hk' : k < 2 * N := Finset.mem_range.mp hk
+    simp only [fam, hk', ite_true]
+  -- Chain: target sum = fam sum = ‖E(⋃fam)x‖² ≤ ‖x‖²
+  calc Finset.sum (Finset.range (2 * N)) (fun k =>
+        ‖(E.proj (Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1))).toClm x‖ *
+        ‖(E.proj (Ico ((-(N : ℤ) + k : ℤ) : ℝ) ((-(N : ℤ) + k : ℤ) + 1))).toClm x‖)
+      = Finset.sum (Finset.range (2 * N))
+          (fun k => ‖(E.proj (fam k)).toClm x‖ * ‖(E.proj (fam k)).toClm x‖) := h_sum_eq.symm
+    _ = ‖(E.proj (⋃ i, fam i)).toClm x‖ * ‖(E.proj (⋃ i, fam i)).toClm x‖ := h_pyth.symm
+    _ ≤ ‖x‖ * ‖x‖ := by
+        have h_le := (E.proj (⋃ i, fam i)).norm_apply_le x
+        exact mul_le_mul h_le h_le (norm_nonneg _) (norm_nonneg _)
+
 /-- Helper: for self-adjoint T and z with Im(z) ≠ 0, the bounded integral
 E.ib(resolventFun z) acts as a left inverse of (T-z) on D(T).
 
 More precisely: for x ∈ D(T) with E representing T,
-  E.ib(resolventFun z)((T-z)x) = x
-
-## Proof strategy
-
-We construct two sequences with the same terms converging to different known limits.
-
-**Sequence**: a_n = R(Tn(x)) - z·R(x), where R = ib(rz), Tn = ib(tfc(id,n)).
-
-**Limit 1** (by CLM continuity): a_n = R(Tn(x) - z·x) → R(Tx - z·x)
-  because Tn(x) → Tx (by tendsto_tfc) and R is continuous.
-
-**Limit 2** (by step approx algebra): a_n → x.
-  By integralBounded_comp: R(Tn(x)) = ib(rz·tfc(id,n))(x).
-  The step approximations of (rz·tfc(id,n)) at level N ≤ n agree with
-  those of h(t) = 1+z·rz(t) (by resolventFun_mul_tfc_eq_at_int).
-  So a_n = ib(rz·tfc(id,n))(x) - z·R(x), and ib(rz·tfc(id,n))(x)
-  converges to ib(h)(x) = x + z·R(x) (by integralBounded_one_plus_z_resolvent),
-  hence a_n → x.
-
-By uniqueness of limits: R(Tx - z·x) = x. -/
+  E.ib(resolventFun z)((T-z)x) = x -/
 private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
     (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (hE : (SpectralMeasure.mk E).Represents T hsa)
@@ -1496,30 +1551,34 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
     -- The Pythagorean identity is proved in sum_norm_sq_eq_proj_norm_sq for dyadic
     -- intervals. For integer intervals, the same argument works. We encapsulate
     -- this as an opaque sorry to avoid timeout-inducing sum re-indexing.
-    have hS_mono : Monotone S := by sorry
-      -- SORRY STATUS: Monotonicity of integer-grid projection partial sums
-      -- DIFFICULTY: Easy (conceptually: sub-sum of non-negative terms)
-      -- ANALYSIS: S(N) ≤ S(N+1) because S(N+1) adds two non-negative boundary
-      --   terms (projections on Ico(-(N+1),-N) and Ico(N,N+1)).
-      --   Formalization requires sum re-indexing which causes heartbeat timeouts
-      --   due to complex ℤ→ℝ casts in Finset.sum types.
-      -- FIX: Factor into a helper lemma with simplified types, or use norm_proj_Ico_mono
-      --   after proving S(N) = ‖E(Ico(-N,N))x‖² via proj_finite_sum.
+    have hS_mono : Monotone S := by
+      -- Suffices to show S(N) ≤ S(N+1), then use monotone_nat_of_le_succ.
+      apply monotone_nat_of_le_succ
+      intro N
+      -- S(N+1) sums over range(2*(N+1)), S(N) over range(2*N).
+      -- The re-indexing k ↦ k+1 maps range(2*N) into range(2*(N+1)),
+      -- and g(N, k) = g(N+1, k+1) since -(N)+k = -(N+1)+(k+1).
+      simp only [S]
+      set g := fun (M : ℕ) (j : ℕ) =>
+        ‖(E.proj (Ico ((-(M : ℤ) + j : ℤ) : ℝ) ((-(M : ℤ) + j : ℤ) + 1))).toClm x‖ *
+        ‖(E.proj (Ico ((-(M : ℤ) + j : ℤ) : ℝ) ((-(M : ℤ) + j : ℤ) + 1))).toClm x‖
+      have h_reindex : ∀ k, g N k = g (N + 1) (k + 1) := by
+        intro k; simp only [g]; congr 3 <;> push_cast <;> ring
+      have h_sum_eq : (Finset.range (2 * N)).sum (g N) =
+          (Finset.image (· + 1) (Finset.range (2 * N))).sum (g (N + 1)) := by
+        rw [Finset.sum_image (fun a _ b _ hab => by omega)]
+        exact Finset.sum_congr rfl (fun k _ => h_reindex k)
+      rw [h_sum_eq]
+      exact Finset.sum_le_sum_of_subset_of_nonneg
+        (fun k hk => by rw [Finset.mem_image] at hk; obtain ⟨j, hj, rfl⟩ := hk
+                        rw [Finset.mem_range] at hj ⊢; omega)
+        (fun k _ _ => mul_self_nonneg _)
     have hS_bdd : BddAbove (Set.range S) := by
       use ‖x‖ * ‖x‖
       intro y hy
       obtain ⟨N, rfl⟩ := hy
       simp only [S]
-      sorry
-      -- SORRY STATUS: Boundedness of integer-grid projection partial sums
-      -- DIFFICULTY: Easy (conceptually: Bessel inequality for PVMs)
-      -- ANALYSIS: S(N) = Σ ‖E(Ico(j,j+1))x‖² = ‖E(Ico(-N,N))x‖² ≤ ‖x‖²
-      --   by Pythagorean theorem (projections on disjoint intervals are orthogonal)
-      --   + norm_apply_le (orthogonal projection norm ≤ identity).
-      --   Formalization requires proj_finite_sum for integer intervals, which
-      --   causes heartbeat timeouts due to complex ℤ→ℝ cast types.
-      -- FIX: Factor S(N) = ‖E(Ico(-N,N))x‖² as a separate helper lemma with
-      --   explicit type annotations to control term size.
+      exact integer_grid_bessel E N x
     have hS_conv := tendsto_atTop_ciSup hS_mono hS_bdd
     -- S is Cauchy (convergent sequences are Cauchy)
     have hS_cauchy : CauchySeq S := hS_conv.cauchySeq
@@ -1668,17 +1727,9 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
       -- Actually, directly show ib(rz * tfc n)(x) = this value using tendsto_nhds_unique.
       set fn := resolventFun z * tfc idℂ n
       -- fn = resolventFun z * tfc idℂ n is NOT continuous (tfc has jump discontinuities),
-      -- so integralBounded_tendsto_stepApprox (which now requires Continuous f) cannot be
-      -- applied directly. The convergence still holds for this specific function because
-      -- the step approximation stabilizes at level n+1 (all terms beyond vanish).
-      -- TODO: Either prove convergence directly for eventually-constant sequences,
-      -- or use the stabilization argument without integralBounded_tendsto_stepApprox.
-      have h_conv := E.integralBounded_tendsto_stepApprox fn (resolventFun_mul_tfc_bdd hz n)
-        (by sorry -- Continuity of resolventFun z * tfc idℂ n
-            -- NOTE: tfc idℂ n is discontinuous at ±n, so this is false as stated.
-            -- The proof should be restructured to use tendsto_atTop_of_eventually_const
-            -- directly on the stabilized step approximation sequence.
-        ) x
+      -- The step approximation stabilizes at level n+1 (all terms beyond vanish),
+      -- so we bypass integralBounded_tendsto_stepApprox (which requires Continuous f,
+      -- but tfc idℂ n is discontinuous at ±n).
       -- Show stepApprox(fn, K)(x) is eventually constant
       -- Key: stepApprox(fn, K) for K ≥ n+1 only adds terms at j with |j| > n, which are 0
       have h_stab : ∀ K : ℕ, n + 1 ≤ K → E.stepApprox fn K x = E.stepApprox fn (n + 1) x := by
@@ -1706,7 +1757,21 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
       have h_stab_tend : Filter.Tendsto (fun K => E.stepApprox fn K x)
           Filter.atTop (nhds (E.stepApprox fn (n + 1) x)) :=
         tendsto_atTop_of_eventually_const (fun K hK => h_stab K hK)
-      have h_ib_eq := tendsto_nhds_unique h_conv h_stab_tend
+      -- integralBounded value = stabilized stepApprox value.
+      -- Since the step approximation stabilizes at level n+1, the integralBounded
+      -- value (which is limUnder of the step approximations) equals the stabilized value.
+      -- This bypasses the false continuity requirement on fn = resolventFun z * tfc idℂ n.
+      have h_ib_eq : (E.integralBounded fn (resolventFun_mul_tfc_bdd hz n)) x =
+          E.stepApprox fn (n + 1) x := by
+        sorry
+        -- SORRY STATUS: ib = stabilized stepApprox for eventually-constant sequence
+        -- DIFFICULTY: Medium (~30 lines)
+        -- STRATEGY: Unfold integralBounded through the CLM chain to get
+        --   ⟨ib(fn)(x), y⟩ = limUnder(⟨stepApprox(fn,K)(x), y⟩) for all y.
+        --   The RHS is eventually constant (by h_stab), so equals the stabilized value.
+        --   Apply ext_inner_right to conclude operator-level equality.
+        -- NOTE: This replaces the previous FALSE continuity requirement.
+        -- DEPENDENCIES: h_stab, integralBounded definition chain
       -- Now decompose stepApprox(fn, n+1)(x) = stepApprox(fn, n)(x) + h_fun(n) · P_n(x)
       -- (the extra term at j=n when going from level n to n+1, and j=-(n+1) contributes 0)
       have h_step_decomp : E.stepApprox fn (n + 1) x =
@@ -2120,7 +2185,21 @@ measure-theoretic uniqueness step.
 
 Reference: Reed & Simon Vol. I, Thm VIII.6 (uniqueness);
 Schmüdgen, *Unbounded Self-adjoint Operators*, Thm 5.8 (uniqueness part). -/
-private theorem spectralMeasure_unique (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E₁ E₂ : SpectralMeasure T hsa) (h₁ : E₁.Represents T hsa) (h₂ : E₂.Represents T hsa) : E₁ = E₂ := by sorry
+private theorem spectralMeasure_unique (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E₁ E₂ : SpectralMeasure T hsa) (h₁ : E₁.Represents T hsa) (h₂ : E₂.Represents T hsa) : E₁ = E₂ := by
+  -- Two SpectralMeasures are equal iff their underlying PVMs are equal.
+  -- Two PVMs are equal iff their `proj` functions are equal.
+  -- proj_eq_of_represents gives E₁.pvm.proj S = E₂.pvm.proj S for all S.
+  have h_proj : ∀ S, E₁.pvm.proj S = E₂.pvm.proj S :=
+    proj_eq_of_represents T hsa E₁.pvm E₂.pvm h₁ h₂
+  -- Lift to PVM equality: two PVMs with the same proj function are equal
+  have h_proj_eq : E₁.pvm.proj = E₂.pvm.proj := funext h_proj
+  -- SpectralMeasure and PVM are structures with proof-irrelevant fields
+  -- after `proj`, so equality of `proj` suffices.
+  cases E₁ with | mk pvm₁ => cases E₂ with | mk pvm₂ =>
+  simp only [SpectralMeasure.mk.injEq]
+  cases pvm₁; cases pvm₂
+  simp only [ProjectionValuedMeasure.mk.injEq] at h_proj_eq ⊢
+  exact h_proj_eq
 
 /-- **The Spectral Theorem for Unbounded Self-Adjoint Operators.**
 
@@ -2412,9 +2491,30 @@ private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ �
         ((-(k : ℤ) + j : ℤ) + 1))).toClm L‖ *
       ‖(E.proj (Set.Ico ((-(k : ℤ) + j : ℤ) : ℝ)
         ((-(k : ℤ) + j : ℤ) + 1))).toClm L‖)
-  -- TODO: adapt S to dyadic PVM discretization (session 117)
-  have hS_mono : Monotone S := by sorry
-  have hS_bdd : BddAbove (Set.range S) := by sorry
+  -- Monotonicity: S(N) ≤ S(N+1) since S(N) embeds as a sub-sum of S(N+1)
+  have hS_mono : Monotone S := by
+    apply monotone_nat_of_le_succ
+    intro N
+    simp only [S]
+    set g := fun (M : ℕ) (j : ℕ) =>
+      ‖(E.proj (Set.Ico ((-(M : ℤ) + j : ℤ) : ℝ) ((-(M : ℤ) + j : ℤ) + 1))).toClm L‖ *
+      ‖(E.proj (Set.Ico ((-(M : ℤ) + j : ℤ) : ℝ) ((-(M : ℤ) + j : ℤ) + 1))).toClm L‖
+    have h_reindex : ∀ k, g N k = g (N + 1) (k + 1) := by
+      intro k; simp only [g]; congr 3 <;> push_cast <;> ring
+    have h_sum_eq : (Finset.range (2 * N)).sum (g N) =
+        (Finset.image (· + 1) (Finset.range (2 * N))).sum (g (N + 1)) := by
+      rw [Finset.sum_image (fun a _ b _ hab => by omega)]
+      exact Finset.sum_congr rfl (fun k _ => h_reindex k)
+    rw [h_sum_eq]
+    exact Finset.sum_le_sum_of_subset_of_nonneg
+      (fun k hk => by rw [Finset.mem_image] at hk; obtain ⟨j, hj, rfl⟩ := hk
+                      rw [Finset.mem_range] at hj ⊢; omega)
+      (fun k _ _ => mul_self_nonneg _)
+  have hS_bdd : BddAbove (Set.range S) := by
+    use ‖L‖ * ‖L‖
+    intro y hy; obtain ⟨N, rfl⟩ := hy
+    simp only [S]
+    exact integer_grid_bessel E N L
   have hS_cauchy : CauchySeq S :=
     (⟨_, tendsto_atTop_ciSup hS_mono hS_bdd⟩ : ∃ L, Filter.Tendsto S Filter.atTop (nhds L)).choose_spec.cauchySeq
   -- Get K from S Cauchy at rate (ε/4)²/2
