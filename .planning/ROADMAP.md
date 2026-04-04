@@ -140,11 +140,11 @@ Plans:
   1. A grid of physics nodes renders, colored by grounding status: green (validated), amber (formalized but ungrounded), grey (planned)
   2. Clicking a grounded node traces and displays the axiom-to-experiment path as a horizontal chain
   3. Clicking an ungrounded node shows what would be needed to ground it
-**Plans**: TBD
+**Plans**: 1 plan
 **UI hint**: yes
 
 Plans:
-- [ ] 08-01: Coverage map grid with clickable node paths
+- [ ] 08-01-PLAN.md — D3 force-directed coverage map with grounding colors and click-to-highlight BFS path tracing
 
 ### Phase 9: Interactive Enrichment
 **Goal**: Flagship interactive features that make the page genuinely novel -- prediction widget, contagion explorer, scrollytelling
