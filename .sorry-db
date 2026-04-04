@@ -1,31 +1,31 @@
 {
-  "generated": "2026-04-03T20:24:41.304273",
+  "generated": "2026-04-03T21:29:59.109834",
   "stats": {
     "total": 121,
     "total_sorry_tokens": 162,
-    "done": 520,
+    "done": 521,
     "vacuous": 0,
-    "ready": 120,
+    "ready": 119,
     "blocked": 0,
-    "stuck": 1,
+    "stuck": 2,
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 3,
-        "done": 25,
-        "open_tokens": 4,
-        "done_tokens": 25
+        "open": 4,
+        "done": 24,
+        "open_tokens": 5,
+        "done_tokens": 24
       },
       "1": {
-        "open": 31,
-        "done": 116,
-        "open_tokens": 38,
-        "done_tokens": 116
+        "open": 29,
+        "done": 118,
+        "open_tokens": 36,
+        "done_tokens": 118
       },
       "2": {
-        "open": 14,
+        "open": 15,
         "done": 126,
-        "open_tokens": 14,
+        "open_tokens": 15,
         "done_tokens": 126
       },
       "3": {
@@ -775,15 +775,54 @@
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
       "line": 3374,
+      "name": "lemma psu_simple",
+      "kind": "lemma",
+      "decl_name": "psu_simple",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "PSU(n) = SU(n)/Z(SU(n)) is algebraically simple for n \u2265 2: it has no proper normal subgroups (not even finite/discrete ones).  This is a purely algebraic result (no topology). It follows from su(n) be",
+      "strategy": "Two approaches:",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "matrix_lie"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gut_georgi_glashow",
+        "gut_pati_salam",
+        "gut_spin10",
+        "principal_bundle",
+        "sm_gauge_group",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 3404,
       "name": "lemma sun_simple",
       "kind": "lemma",
       "decl_name": "sun_simple",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
-      "description": "SU(n) simplicity for n \u2265 3 via block embedding of SU(2).  **Proof sketch:** Any connected closed normal subgroup N of SU(n) with N \u2260 \u22a5 contains a non-identity element. Conjugating by elements of SU(n)",
+      "description": "SU(n) simplicity for n \u2265 3: every connected closed normal subgroup is \u22a5 or \u22a4. Reduces to `psu_simple` (algebraic simplicity of PSU(n) = SU(n)/Z) via the center quotient: - If \u03c0(N) = \u22a5 in PSU(n), then ",
       "strategy": "Block embedding SU(2) into SU(n) at positions (i,j). Each SU(2) block is simple (proved). N \u2229 SU(2)_{ij} is trivial or all of SU(2)_{ij}. SU(2) blocks generate SU(n).",
-      "reference": "",
+      "reference": "Hall, Lie Groups, Prop. 3.23",
       "estimated_lines": "200-400",
       "blocked_by": [
         "matrix_lie"
@@ -813,7 +852,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3413,
+      "line": 3523,
       "name": "instance instCompactSimpleLieGroupSU",
       "kind": "instance",
       "decl_name": "instCompactSimpleLieGroupSU",
@@ -848,7 +887,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3459,
+      "line": 3569,
       "name": "lemma son_simple",
       "kind": "lemma",
       "decl_name": "son_simple",
@@ -887,7 +926,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3483,
+      "line": 3593,
       "name": "instance SOSimple",
       "kind": "instance",
       "decl_name": "SOSimple",
@@ -922,7 +961,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3586,
+      "line": 3696,
       "name": "theorem SU2_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU2_is_compact_simple",
@@ -957,7 +996,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3589,
+      "line": 3699,
       "name": "theorem SU3_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU3_is_compact_simple",
@@ -5538,9 +5577,9 @@
       "name": "theorem norm_sq_truncIntegral_diff",
       "kind": "theorem",
       "decl_name": "norm_sq_truncIntegral_diff",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "For n \u2264 m, \u2016T_m(x) - T_n(x)\u2016\u00b2 = \u2016T_m(x)\u2016\u00b2 - \u2016T_n(x)\u2016\u00b2. This follows from the orthogonality \u27e8T_n x, T_m x - T_n x\u27e9 = 0 (proved by inner_truncIntegrals_eq).",
       "strategy": "Expand \u2016T_m x - T_n x\u2016\u00b2 using inner product bilinearity,",
       "reference": "Standard Hilbert space Pythagoras",
@@ -5557,8 +5596,8 @@
         "spectral_thm"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "last_attempt": "2026-04-03T21:28:24.615055",
+      "last_attempt_notes": "proved: norm_sub_sq + inner_truncIntegrals_eq + ring (session 150)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5572,13 +5611,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3243,
+      "line": 3247,
       "name": "theorem cauchySeq_truncIntegrals",
       "kind": "theorem",
       "decl_name": "cauchySeq_truncIntegrals",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "The sequence of norms \u2016T_{f_n} x\u2016\u00b2 is monotone and bounded",
       "reference": "Reed & Simon Vol. I, proof of Thm VIII.4",
@@ -5595,8 +5634,8 @@
         "spectral_thm"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-20T00:00:00",
-      "last_attempt_notes": "[session 78] [success] FILE SORRY-FREE!",
+      "last_attempt": "2026-04-03T21:28:24.672841",
+      "last_attempt_notes": "proved: monotone+bounded \u2016T_n x\u2016\u00b2 \u2192 Cauchy via norm_sq_truncIntegral_diff (session 150)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -5610,7 +5649,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3265,
+      "line": 3306,
       "name": "def integralLinearMap",
       "kind": "def",
       "decl_name": "integralLinearMap",
@@ -5648,7 +5687,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3318,
+      "line": 3359,
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
@@ -6245,8 +6284,8 @@
         "stones_thm"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "last_attempt": "2026-04-03T21:28:24.727816",
+      "last_attempt_notes": "proved: pvmIntegralMap def equality + norm_pvmIntegralMap_le (session 150)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -6260,7 +6299,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2270,
+      "line": 2300,
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_prodInd_eventually_eq",
@@ -6296,7 +6335,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2315,
+      "line": 2345,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -6331,7 +6370,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2520,
+      "line": 2550,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -6366,7 +6405,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2549,
+      "line": 2579,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -6766,7 +6805,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 952,
+      "line": 947,
       "name": "theorem spectralUnitaryGroup_strong_continuity",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_strong_continuity",
@@ -6801,7 +6840,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1190,
+      "line": 1185,
       "name": "theorem spectralGenerator_extends",
       "kind": "theorem",
       "decl_name": "spectralGenerator_extends",
@@ -6836,7 +6875,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1304,
+      "line": 1299,
       "name": "theorem spectralGenerator_restriction",
       "kind": "theorem",
       "decl_name": "spectralGenerator_restriction",
@@ -6871,7 +6910,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1404,
+      "line": 1399,
       "name": "theorem stones_theorem_forward",
       "kind": "theorem",
       "decl_name": "stones_theorem_forward",
@@ -6906,7 +6945,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1431,
+      "line": 1426,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
@@ -6941,7 +6980,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1649,
+      "line": 1644,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
@@ -6986,7 +7025,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1876,
+      "line": 1871,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -10303,12 +10342,12 @@
       "name": "theorem martin_lof_random_incompressible",
       "kind": "theorem",
       "decl_name": "martin_lof_random_incompressible",
-      "status": "open",
+      "status": "stuck",
       "difficulty": "medium",
       "sorry_count": 1,
       "description": "",
       "strategy": "--   Forward (random \u2192 incompressible):",
-      "reference": "",
+      "reference": "Li & Vitanyi (2019), Theorem 2.3.1 (\u2190 direction)",
       "estimated_lines": 0,
       "blocked_by": [
         "kolmogorov_complexity"
@@ -10317,8 +10356,8 @@
         "born_rule_from_bits"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-24T00:00:00",
-      "last_attempt_notes": "[session 94] [success] compressibilityTest",
+      "last_attempt": "2026-04-03T21:28:24.783212",
+      "last_attempt_notes": "backward direction is FALSE \u2014 MLRandom always false but isIncompressible satisfiable (session 150)",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -22499,13 +22538,13 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 303,
+      "line": 312,
       "name": "theorem bit_implies_it",
       "kind": "theorem",
       "decl_name": "bit_implies_it",
-      "status": "done",
+      "status": "open",
       "difficulty": "hard",
-      "sorry_count": 0,
+      "sorry_count": 1,
       "description": "",
       "strategy": "Proof by contradiction. Assume \u00ac\u2203 \u0394 > 0, HasMassGap.",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -24728,7 +24767,7 @@
       ],
       "axiom_count": 10,
       "status": "blocked",
-      "sorry_count": 5
+      "sorry_count": 6
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
@@ -25787,7 +25826,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 5
+      "sorry_count": 3
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -27487,7 +27526,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
+      "status": "stuck",
       "sorry_count": 2
     },
     {
@@ -28974,7 +29013,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
+      "status": "blocked",
       "sorry_count": 1
     },
     {
@@ -31976,8 +32015,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "blocked",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",

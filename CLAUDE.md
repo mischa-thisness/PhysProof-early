@@ -1340,7 +1340,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: How this connects to the mass gap, Predictions (tracked for calibration), Open questions, Cross-session threads, Decisions not taken. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-03T20:24:41-06:00 -->
+<!-- Last updated: 2026-04-03T21:29:59-06:00 -->
 
 ## Current Project State
 
@@ -1349,13 +1349,16 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 121
-- Done: 520 (genuine proofs)
+- Done: 521 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 120
+- Ready: 119
 - Blocked: 0
-- Stuck: 1
+- Stuck: 2
 
 ### Recently Proven
+- `norm_sq_truncIntegral_diff` — session 150
+- `cauchySeq_truncIntegrals` — session 150
+- `norm_integralBounded_le` — session 150
 - `integralDomain_dense` — session 149
 - `bit_implies_it` — session 149
 - `character_orthogonality` — session 149
@@ -1365,15 +1368,12 @@ Build completed successfully.
 - `scan_loop_step_invariant` — session 147
 - `partitionFunction_SU2_summable` — session 145
 - `schwinger_cauchy` — session 145
-- `schwinger_limit_tendsto` — session 145
-- `cpt_preserves_mass_gap` — session 145
-- `stringTension` — session 145
 
 ### Sessions Completed
-       149 sessions
+       150 sessions
 
 ### Next Priority
-1. **Prove `norm_sq_truncIntegral_diff`** (SpectralMeasure.lean, easy) — pure complex arithmetic from `inner_truncIntegrals_eq` (proved this session). Unblocks `cauchySeq_truncIntegrals`.
-2. **Prove `cauchySeq_truncIntegrals`** (SpectralMeasure.lean, easy-medium) — monotone bounded sequence from `norm_sq_truncIntegral_diff`. Unblocks 6 downstream.
-3. **Strengthen `bit_implies_it`** — add `h0 : (0:ℚ) ∈ spec` hypothesis to make the theorem non-vacuous. Current proof is honest but trivial.
-4. **Mak
+1. **Make `cauchySeq_stepApprox_fixed` public** in SpectralMeasure.lean — unblocks `spectralUnitaryGroup_inner_continuous` in StonesTheorem
+2. **Prove `integralBounded_indicatorBdd_tendsto`** (SpectralMeasure.lean) — unblocks `integralDomain_dense` guard
+3. **Fix `martin_lof_random_incompressible`** backward direction — change statement to use `EffectiveMLRandom` instead of `MLRandom`
+4. **Prove `bit_implies_it`** with strengthened hypothesis — needs spectral measure support theory

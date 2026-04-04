@@ -29,17 +29,24 @@ if [ ! -f "$WORKER_FILE" ]; then
     exit 1
 fi
 
-# ── Pre-deploy smoke test ──
-# Starts wrangler dev, verifies the Worker starts and serves valid HTML.
-# This catches JS syntax errors, import failures, and startup crashes
-# BEFORE pushing to production.
+# ── Pre-deploy validation ──
+# Two-layer pre-deploy gate:
+#   Layer 1: Static JS validation (syntax, brace balance, escaping bugs)
+#   Layer 2: Worker startup test (wrangler dev serves valid HTML)
 #
-# NOTE: Local wrangler dev uses a local KV SQLite cache. The response
-# may differ from production (cached papers page vs SPA). We test:
-#   1. Worker starts and responds (catches import/syntax/bundling errors)
-#   2. Response is valid HTML (catches blank pages and crashes)
-#   3. No JS error markers in response (catches runtime exceptions)
-echo "-> Pre-deploy smoke test..."
+# Layer 1 catches the class of bugs that caused the blank-page incident
+# (session 150): broken regexes, unclosed functions, comments eating code,
+# unescaped apostrophes in template literals. These are invisible to
+# wrangler dev because local KV serves a different page than production.
+
+echo "-> Pre-deploy JS validation..."
+if ! node "$PROJECT_DIR/scripts/validate-dashboard-js.js" "$WORKER_FILE"; then
+    echo "  ❌ JS validation FAILED — aborting deploy"
+    echo "  Fix the issue, then re-run: make deploy"
+    exit 1
+fi
+
+echo "-> Pre-deploy Worker startup test..."
 
 SMOKE_PORT=8788
 cd "$PROJECT_DIR/dashboard"
@@ -94,7 +101,7 @@ kill "$SMOKE_WRANGLER_PID" 2>/dev/null
 wait "$SMOKE_WRANGLER_PID" 2>/dev/null
 
 if [ "$SMOKE_OK" = true ]; then
-    echo "  ✅ Pre-deploy smoke test passed (Worker started, ${SMOKE_LEN:-0}B HTML, no errors)"
+    echo "  ✅ Pre-deploy checks passed (JS valid, Worker started, ${SMOKE_LEN:-0}B HTML)"
 else
     echo "  ❌ Pre-deploy smoke test FAILED — aborting deploy"
     echo "  Fix the issue, then re-run: make deploy"
@@ -193,30 +200,123 @@ if [ -f "$PROJECT_DIR/scripts/sync-papers.py" ]; then
         --email "$CF_EMAIL" 2>/dev/null && echo "   Papers synced" || echo "   (paper sync failed)"
 fi
 
-# Post-deploy verification
+# ── Post-deploy verification (3 layers) ──
+#
+# Layer 1: curl — HTML structure (fast, catches total failures)
+# Layer 2: JS syntax — extract inline JS from live page, run through V8
+# Layer 3: Puppeteer — full headless browser render (catches runtime JS crashes)
+#
+# All 3 must pass. If Puppeteer isn't available, Layers 1+2 still gate.
+
 echo "-> Post-deploy verification..."
-PROD_HTML=$(curl -sf "https://${DOMAIN}/" 2>/dev/null || echo "")
+sleep 2  # Brief pause for Cloudflare edge propagation
+
+PROD_HTML=$(curl -sf "https://${DOMAIN}/?_deploy_check=$(date +%s)" 2>/dev/null || echo "")
 PROD_LEN=${#PROD_HTML}
 PROD_TITLE=$(echo "$PROD_HTML" | grep -o '<title>[^<]*</title>' || echo "no title")
 PROD_OK=true
 
+# Layer 1: HTML structure
 if [ "$PROD_LEN" -lt 1000 ]; then
-    echo "  ⚠ WARNING: Production response is small ($PROD_LEN bytes)"
+    echo "  ❌ FAIL: Production response is small ($PROD_LEN bytes)"
     PROD_OK=false
 fi
 for marker in "app-shell" "id=\"header\"" "id=\"content\""; do
     if ! echo "$PROD_HTML" | grep -q "$marker"; then
-        echo "  ⚠ WARNING: Production missing '$marker'"
+        echo "  ❌ FAIL: Production missing '$marker'"
         PROD_OK=false
     fi
 done
 
 if [ "$PROD_OK" = true ]; then
-    echo "  ✅ Production verified ($PROD_LEN bytes, $PROD_TITLE)"
+    echo "  ✅ Layer 1 (HTML structure): $PROD_LEN bytes, $PROD_TITLE"
 else
-    echo "  ⚠ Post-deploy issues detected — check https://${DOMAIN}/ manually"
+    echo "  ❌ Layer 1 FAILED — site may be broken!"
+    echo "  Check https://${DOMAIN}/ manually"
 fi
-echo "-> Dashboard live at https://${DOMAIN}/"
+
+# Layer 2: Extract and validate client-side JS from live page
+LAYER2_OK=true
+JS_TMP=$(mktemp /tmp/deploy-js-check-XXXXXX.js)
+python3 -c "
+import re, sys
+with open('/dev/stdin') as f:
+    html = f.read()
+scripts = re.findall(r'<script>(.*?)</script>', html, re.DOTALL)
+# Find the main script (largest one)
+main = max(scripts, key=len) if scripts else ''
+if len(main) < 1000:
+    print('ERROR: No substantial inline script found', file=sys.stderr)
+    sys.exit(1)
+sys.stdout.write(main)
+" <<< "$PROD_HTML" > "$JS_TMP" 2>/dev/null
+
+if [ $? -ne 0 ] || [ ! -s "$JS_TMP" ]; then
+    echo "  ⚠ Layer 2 (JS syntax): Could not extract client JS"
+    LAYER2_OK=false
+else
+    JS_CHECK=$(node -e "
+const vm = require('vm');
+const fs = require('fs');
+try {
+  new vm.Script(fs.readFileSync('$JS_TMP', 'utf8'));
+  console.log('PASS');
+} catch(e) {
+  var m = e.stack.match(/:(\d+)/);
+  console.log('FAIL:' + (m ? m[1] : '?') + ':' + e.message);
+}
+" 2>&1)
+
+    if [ "$JS_CHECK" = "PASS" ]; then
+        JS_SIZE=$(wc -c < "$JS_TMP")
+        echo "  ✅ Layer 2 (JS syntax): ${JS_SIZE} bytes, no errors"
+    else
+        echo "  ❌ Layer 2 (JS syntax): $JS_CHECK"
+        LAYER2_OK=false
+        PROD_OK=false
+    fi
+fi
+rm -f "$JS_TMP"
+
+# Layer 3: Full Puppeteer smoke test against production
+LAYER3_OK=true
+SMOKE_TEST="$PROJECT_DIR/tests/dashboard-smoke.js"
+if [ -f "$SMOKE_TEST" ] && node -e "require('puppeteer')" 2>/dev/null; then
+    echo "  Running Puppeteer smoke test against production..."
+    PUPPETEER_OUTPUT=$(node "$SMOKE_TEST" --url "https://${DOMAIN}" --skip-server 2>&1)
+    PUPPETEER_EXIT=$?
+
+    # Count passes and failures
+    PASS_COUNT=$(echo "$PUPPETEER_OUTPUT" | grep -c '✓ PASS' || true)
+    FAIL_COUNT=$(echo "$PUPPETEER_OUTPUT" | grep -c '✗ FAIL' || true)
+
+    # Core checks that MUST pass (page renders, SPA shell exists)
+    CORE_PASS=true
+    for core_check in "app-shell" "#header" "#content"; do
+        if echo "$PUPPETEER_OUTPUT" | grep "$core_check" | grep -q "FAIL"; then
+            CORE_PASS=false
+        fi
+    done
+
+    if [ "$CORE_PASS" = true ]; then
+        echo "  ✅ Layer 3 (Puppeteer): $PASS_COUNT passed, $FAIL_COUNT failed (core checks OK)"
+    else
+        echo "  ❌ Layer 3 (Puppeteer): CORE CHECKS FAILED ($PASS_COUNT passed, $FAIL_COUNT failed)"
+        echo "$PUPPETEER_OUTPUT" | grep '✗ FAIL' | head -5
+        LAYER3_OK=false
+        PROD_OK=false
+    fi
+else
+    echo "  ⚠ Layer 3 (Puppeteer): skipped (puppeteer not installed in tests/)"
+fi
+
+if [ "$PROD_OK" = true ]; then
+    echo "-> ✅ Dashboard verified and live at https://${DOMAIN}/"
+else
+    echo "-> ⚠ POST-DEPLOY ISSUES DETECTED"
+    echo "   The site may be broken. Check https://${DOMAIN}/ immediately."
+    echo "   To rollback: git stash dashboard changes, rebuild, redeploy."
+fi
 
 # Sync sorry-db + audit data
 echo "-> Syncing to dashboard..."

@@ -1111,8 +1111,8 @@ function inlineMd(s) {
 
 function trunc(s, n) { return s.length > n ? s.slice(0, n-1) + "\\u2026" : s; }
 
-// =====================================================// @experiment block parser + renderer for node inspection panel
-// =====================================================function parseExperimentBlock(bodyText) {
+// @experiment block parser + renderer for node inspection panel
+function parseExperimentBlock(bodyText) {
   // Extract /- @experiment ... -/ block from body text
   var match = bodyText.match(/\\/- @experiment\\s*\\n([\\s\\S]*?)(?:-\\/|$)/);
   if (!match) return [];
@@ -1203,8 +1203,8 @@ function getNodeExperiments(node) {
   return result;
 }
 
-// =====================================================// Target → source file resolution (shared by graph + live views)
-// =====================================================var _sorryFileMap = {};
+// Target -> source file resolution (shared by graph + live views)
+var _sorryFileMap = {};
 var _nodeIdFileMap = {};
 function rebuildTargetFileMaps(allSorrys) {
   _sorryFileMap = {};
@@ -5238,7 +5238,8 @@ function renderProofTimeline() {
         + 'font-size:8px;color:' + dc + ';background:color-mix(in srgb, ' + dc + ' 8%, var(--bg2));'
         + 'border:1px solid color-mix(in srgb, ' + dc + ' 25%, transparent);cursor:default;'
         + 'transition:background 150ms ease'
-        + '">'
+        + '" onmouseenter="this.style.background=\\u0027color-mix(in srgb, ' + dc + ' 18%, var(--bg2))\\u0027"'
+        + ' onmouseleave="this.style.background=\\u0027color-mix(in srgb, ' + dc + ' 8%, var(--bg2))\\u0027">'
         + '<span style="width:4px;height:4px;border-radius:50%;background:' + dc + '"></span>'
         + esc(shortName) + '</span>';
     });
@@ -5840,125 +5841,7 @@ function renderSysmetricsWidget() {
 }
 
 function renderSessionVitals() {
-  var v = appData && appData.sessionVitals;
-  if (!v) return '';
-  var ageMs = v.received_at ? Date.now() - new Date(v.received_at).getTime() : 999999;
-  var stale = ageMs > 300000;
-  if (stale && ageMs > 1800000) return ''; // hide after 30 min
-  var staleClass = stale ? ' gauge-stale' : '';
-
-  var V = '#5ba37a'; // green family for vitals
-  var A = '#c4a35a'; // amber for alerts
-  var P = '#a08be4'; // purple to match sysmetrics
-
-  function sev(val, warn, crit, base) {
-    if (val >= crit) return 'var(--red)';
-    if (val >= warn) return 'var(--amber)';
-    return base;
-  }
-
-  var html = '<div class="session-vitals-widget' + staleClass + '" style="padding:6px 16px;border-bottom:1px solid var(--border);background:var(--bg1);font-size:9px">';
-
-  // ── ROW 1: Proofs & Velocity ───────────────────────────
-  html += '<div class="sysmetrics-row">';
-
-  // Session proofs
-  var proofColor = v.session_proofs > 0 ? V : 'var(--text3)';
-  html += '<div class="sysmetrics-cell">'
-    + '<span class="sysmetrics-label" style="color:' + V + '">SESSION</span>'
-    + '<span class="sysmetrics-val" style="color:' + proofColor + ';font-size:11px;font-weight:700">' + (v.session_proofs || 0) + ' proved</span>'
-    + '</div>';
-
-  // Proof velocity
-  var vel = v.proof_velocity_h || 0;
-  var velColor = vel > 3 ? V : vel > 0 ? A : 'var(--text3)';
-  html += '<div class="sysmetrics-cell">'
-    + '<span class="sysmetrics-label" style="color:' + V + '">VELOCITY</span>'
-    + '<span class="sysmetrics-val" style="color:' + velColor + '">' + vel.toFixed(1) + '/hr</span>'
-    + '</div>';
-
-  // Tokens per proof
-  if (v.session_proofs > 0 && v.tokens_per_proof > 0) {
-    var tpp = v.tokens_per_proof;
-    var tppStr = tpp >= 1000 ? Math.round(tpp / 1000) + 'K' : tpp;
-    var tppColor = sev(tpp, 100000, 200000, P);
-    html += '<div class="sysmetrics-cell">'
-      + '<span class="sysmetrics-label" style="color:' + P + '">TOK/PROOF</span>'
-      + '<span class="sysmetrics-val" style="color:' + tppColor + '">' + tppStr + '</span>'
-      + '</div>';
-  }
-
-  // Build status
-  var buildColor = v.build_status === 'clean' ? V : 'var(--red)';
-  var buildAge = v.build_age_s || 0;
-  var buildAgeStr = buildAge < 60 ? buildAge + 's' : buildAge < 3600 ? Math.round(buildAge / 60) + 'm' : Math.round(buildAge / 3600) + 'h';
-  html += '<div class="sysmetrics-cell">'
-    + '<span class="sysmetrics-label" style="color:' + V + '">BUILD</span>'
-    + '<span class="sysmetrics-val" style="color:' + buildColor + '">' + (v.build_status || '?') + ' <span style="opacity:0.5">' + buildAgeStr + ' ago</span></span>'
-    + '</div>';
-
-  // Session elapsed
-  var elapsed = v.session_elapsed_min || 0;
-  var elapsedStr = elapsed < 60 ? elapsed + 'm' : Math.floor(elapsed / 60) + 'h ' + (elapsed % 60) + 'm';
-  html += '<span class="sysm-right">'
-    + '<span style="color:var(--text3)">' + elapsedStr + ' elapsed</span>'
-    + '</span>';
-
-  html += '</div>';
-
-  // ── ROW 2: Agents & Context ────────────────────────────
-  html += '<div class="sysmetrics-row">';
-
-  // Active agents
-  var agentColor = (v.active_agents || 0) > 0 ? P : 'var(--text3)';
-  html += '<div class="sysmetrics-cell">'
-    + '<span class="sysmetrics-label" style="color:' + P + '">AGENTS</span>'
-    + '<span class="sysmetrics-val" style="color:' + agentColor + '">' + (v.active_agents || 0) + '/' + (v.total_agents || 0) + ' active</span>'
-    + '</div>';
-
-  // Max agent context
-  if (v.max_agent_ctx_pct > 0) {
-    var maxCtxColor = sev(v.max_agent_ctx_pct, 60, 85, P);
-    html += '<div class="sysmetrics-cell">'
-      + '<span class="sysmetrics-label" style="color:' + P + '">HOTTEST</span>'
-      + '<div class="sysmetrics-bar" style="max-width:60px"><div class="context-meter-fill" style="width:' + v.max_agent_ctx_pct + '%;background:' + maxCtxColor + '"></div></div>'
-      + '<span class="sysmetrics-val" style="color:' + maxCtxColor + '">' + v.max_agent_ctx_pct + '% <span style="opacity:0.5">' + esc(v.max_agent_name || '') + '</span></span>'
-      + '</div>';
-  }
-
-  // Compressions
-  if (v.compressions > 0) {
-    html += '<div class="sysmetrics-cell">'
-      + '<span class="sysmetrics-label" style="color:' + A + '">COMPRESS</span>'
-      + '<span class="sysmetrics-val" style="color:' + A + '">' + v.compressions + '</span>'
-      + '</div>';
-  }
-
-  // Contagion
-  if (v.contagion_count > 0) {
-    var contColor = sev(v.contagion_count, 3, 10, A);
-    html += '<div class="sysmetrics-cell">'
-      + '<span class="sysmetrics-label" style="color:' + A + '">CONTAGION</span>'
-      + '<span class="sysmetrics-val" style="color:' + contColor + '">' + v.contagion_count + ' chains</span>'
-      + '</div>';
-  }
-
-  // Sorry counts + trajectory sparkline
-  var open = v.sorrys_open || 0;
-  var done = v.sorrys_done || 0;
-  var traj = v.sorry_trajectory || [];
-  var sorryColor = V;
-  html += '<span class="sysm-right" style="gap:8px">';
-  if (traj.length > 1) {
-    html += sparklineSvg(traj, 60, 14, V);
-  }
-  html += '<span style="color:' + sorryColor + '">' + open + ' open</span>'
-    + '<span style="color:var(--text3)">' + done + ' done</span>';
-  html += '</span>';
-
-  html += '</div>';
-  html += '</div>';
-  return html;
+  return '';
 }
 
 function renderLiveView() {
@@ -6297,7 +6180,7 @@ function calcBarPositions(value, uncertainty, lowStr, highStr) {
 
 function buildConfidenceBar(experiment) {
   // Parse theory_bound string: "[0, 2*sqrt(2)]" or "(0, inf)"
-  var boundMatch = (experiment.theory_bound || '').match(/[[(](.*?),\s*(.*?)[\])]/) ;
+  var boundMatch = (experiment.theory_bound || '').match(/[[(](.*?),\\s*(.*?)[\\])]/) ;
   if (!boundMatch) {
     return '<div class="val-ci-bar" style="background:var(--bg3)">'
       + '<div style="padding:2px 8px;font-size:11px;color:var(--text3)">Bound: ' + escHtml(experiment.theory_bound || 'N/A') + '</div>'
@@ -6504,7 +6387,7 @@ function buildParadigmSkeleton() {
     + '<div class="paradigm-narrative">'
     + '<h1 class="paradigm-hero-title">Empirically-Certified Formal Physics</h1>'
     + '<p class="paradigm-hero-subtitle">Every claim backed by live data from the PhysProof codebase. '
-    + 'Formal proofs checked by Lean\u0027s kernel, validated against experimental measurements.</p>'
+    + 'Formal proofs checked by Lean&#39;s kernel, validated against experimental measurements.</p>'
     + '<div class="paradigm-skeleton-bar paradigm-skeleton-text"></div>'
     + '<div class="paradigm-skeleton-bar paradigm-skeleton-text"></div>'
     + '<div class="paradigm-skeleton-bar paradigm-skeleton-text-short"></div>'
@@ -6653,7 +6536,7 @@ function buildNarrativeContent(data) {
     + 'to accept anything it cannot prove from axioms.'
     + '</p>'
     + '<p>'
-    + 'Wheeler\u0027s "It from Bit" thesis holds that physical '
+    + 'Wheeler&#39;s "It from Bit" thesis holds that physical '
     + 'reality emerges from information. PhysProof is the '
     + 'computational realization of that dream: '
     + 'every theorem exists as a machine-checked proof, '
@@ -6678,7 +6561,7 @@ function buildNarrativeContent(data) {
     + '<p>'
     + 'Not all mathematical claims are created equal. '
     + 'A theorem proved by the Lean kernel is more trustworthy '
-    + 'than a physicist\u0027s hypothesis, which is more trustworthy '
+    + 'than a physicist&#39;s hypothesis, which is more trustworthy '
     + 'than an unverified conjecture.'
     + '</p>'
     + '<p>'
@@ -6695,8 +6578,8 @@ function buildNarrativeContent(data) {
   // --- Section 3: Traditions Header ---
   var traditionsIntro = ''
     + '<p>'
-    + 'This isn\u0027t invented from scratch. Six research traditions '
-    + 'converge in PhysProof\u0027s methodology \u2014 each contributing '
+    + 'This isn&#39;t invented from scratch. Six research traditions '
+    + 'converge in PhysProof&#39;s methodology \u2014 each contributing '
     + 'a principle that no single tradition could provide alone.'
     + '</p>';
 
@@ -6707,7 +6590,7 @@ function buildNarrativeContent(data) {
   // --- Section 4: Validation Transition ---
   var validationTransition = ''
     + '<p>'
-    + 'Formal verification alone isn\u0027t enough. '
+    + 'Formal verification alone isn&#39;t enough. '
     + 'A proof is only as good as its axioms. '
     + 'We test our axioms against experimental reality \u2014 '
     + 'real measurements from real labs, encoded as Lean definitions '
@@ -6733,12 +6616,12 @@ function buildNarrativeContent(data) {
     + 'Honesty is the methodology. '
     + 'Every <code>sorry</code> \u2014 every unproved claim \u2014 '
     + 'is tracked, traced, and displayed. '
-    + 'When a sorry\u0027d definition poisons downstream theorems, '
+    + 'When a sorry&#39;d definition poisons downstream theorems, '
     + 'the contagion chain is mapped automatically.'
     + '</p>'
     + '<p>'
-    + 'This isn\u0027t a weakness. It\u0027s the entire point. '
-    + 'A project that hides its gaps is a project you can\u0027t trust. '
+    + 'This isn&#39;t a weakness. It&#39;s the entire point. '
+    + 'A project that hides its gaps is a project you can&#39;t trust. '
     + 'PhysProof shows you exactly what is proved, '
     + 'what is assumed, and what the dependency chain looks like '
     + 'between them.'
@@ -6751,6 +6634,8 @@ function buildNarrativeContent(data) {
   );
 
   return sec1 + sec2 + sec3 + buildTraditionCards(data) + sec4 + sec5;
+}
+
 // Code Snippet Renderer (Phase 6, Plan 03)
 // =====================================================
 function renderCodeSnippets(data) {
@@ -6808,8 +6693,6 @@ function renderParadigmContent(content, data) {
   var validationCount = 0;
   var generatedAt = '';
 
-  if (data.validation_results) {
-    validationCount = data.validation_results.length || 0;
   if (data.validation_results && data.validation_results.length) {
     validationCount = data.validation_results.length;
   }
@@ -10444,8 +10327,8 @@ function loadReadme() {
   }).catch(function(){});
 }
 
-// =====================================================// Analytics modal
-// =====================================================var analyticsCache = {};
+// Analytics modal
+var analyticsCache = {};
 
 function showAnalytics() {
   openModal('analytics-modal');
