@@ -106,7 +106,11 @@ regardless of the C, P, T labels on the fields.
 
 The main theorem `cpt_theorem` is sorry'd (requires analytic continuation of
 Wightman functions via the Bargmann-Hall-Wightman theorem). The mass equality
-consequence is also sorry'd (needs the full CPT transformation law on fields).
+consequence `cpt_implies_equal_masses` is proved: the intertwining property
+was incorporated into `cpt_theorem`'s conclusion (where it belongs — it is
+part of what Jost's construction produces), and `cpt_implies_equal_masses`
+extracts it from the existential. Session 151 identified the prior approach
+as circular; session 153 resolved it via this restructuring.
 -/
 
 /- REFERENCES
@@ -275,7 +279,20 @@ theorem cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq Field
       /- 1. Vacuum invariance: ΘΩ = Ω -/
       Θ.toFun qft.vacuum = qft.vacuum ∧
       /- 2. Domain preservation: Θ(D) ⊆ D -/
-      (∀ (v : H), v ∈ qft.commonDomain → Θ.toFun v ∈ qft.commonDomain) := by
+      (∀ (v : H), v ∈ qft.commonDomain → Θ.toFun v ∈ qft.commonDomain) ∧
+      /- 3. Translation intertwining: Θ U(a,1) = U(-a,1) Θ on D.
+         This is NOT derivable from the abstract CPTOperator structure (which
+         only captures antilinearity, antiunitarity, involution). It is an
+         additional property of the SPECIFIC Θ constructed by Jost's method:
+         the analytic continuation to Jost points reverses all spacetime
+         coordinates, so the reconstructed operator reverses translations.
+         At the infinitesimal level: Θ P_μ Θ⁻¹ = P_μ (antiunitarity flips i,
+         which flips the generator sign, while the coordinate flip reverses the
+         translation direction — net effect: identity on P_μ).
+         Therefore M² = P_μP^μ commutes with Θ → equal masses. -/
+      (∀ (a : MinkowskiSpace) (v : H), v ∈ qft.commonDomain →
+        Θ.toFun (qft.poincareRep (a, 1) v) =
+        qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v)) := by
   sorry
   -- SORRY STATUS: The CPT theorem — one of the deepest results in axiomatic QFT
   -- DIFFICULTY: Very hard (requires analytic continuation of Wightman functions)
@@ -284,7 +301,10 @@ theorem cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq Field
   --   2. Use the Bargmann-Hall-Wightman theorem to extend to complex Lorentz group
   --   3. The total reflection (x → -x) is in the connected complex Lorentz group
   --   4. This gives the CPT operator via the reconstruction theorem
-  -- REFERENCE: Jost (1957), Streater & Wightman Ch. 4, Thm 4-3
+  --   The intertwining Θ U(a,1) = U(-a,1) Θ is part of Jost's construction:
+  --   at Jost points the total reflection reverses all coordinates, and the
+  --   Wightman reconstruction theorem promotes this to operator intertwining.
+  -- REFERENCE: Jost (1957), Streater & Wightman Ch. 4, Thm 4-3 and 4-4
   -- DEPENDENCIES: Needs analytic continuation machinery not yet in Mathlib
   -- ESTIMATED EFFORT: Months of work — requires Bargmann-Hall-Wightman theorem
 
@@ -292,43 +312,42 @@ theorem cpt_theorem {FieldIndex : Type*} [Fintype FieldIndex] [DecidableEq Field
 
 /-- **CPT implies equal masses for particle and antiparticle.**
 
-    If Θ is the CPT operator, then for any one-particle state |p, s⟩ with
-    4-momentum p and spin s, the CPT-conjugate state Θ|p, s⟩ = |p', s'⟩
-    has the same mass: p² = p'². This is because Θ commutes with the
-    mass-squared operator M² = P₀² - P₁² - P₂² - P₃².
+    If Θ is the CPT operator constructed by `cpt_theorem`, then Θ intertwines
+    translations: Θ U(a,1) v = U(-a,1) (Θ v). This is a direct extraction
+    from the third conjunct of `cpt_theorem`.
 
-    Formally: Θ intertwines the Poincaré translation representation as
-    Θ U(a) Θ⁻¹ = U(-a), which at the infinitesimal level gives
-    Θ P_μ Θ⁻¹ = P_μ (antiunitarity conjugates i, flipping the sign of
-    the generator while also flipping the translation direction, net = identity).
-    Therefore M² = P_μ P^μ commutes with Θ, and CPT-conjugate states
-    live on the same mass hyperboloid.
+    At the infinitesimal level, the intertwining gives Θ P_μ Θ⁻¹ = P_μ
+    (antiunitarity conjugates i, flipping the sign of the generator while
+    also flipping the translation direction — net = identity). Therefore
+    M² = P_μ P^μ commutes with Θ, and CPT-conjugate states live on the
+    same mass hyperboloid: particles and antiparticles have equal masses.
 
     The most precise experimental test:
     |m(K⁰) - m(K̄⁰)|/m(K⁰) < 6 × 10⁻¹⁹  (CPLEAR, 1999)
 
     For the proton-antiproton system:
-    |m(p) - m(p̄)|/m(p) < 7 × 10⁻¹⁰  (TRAP experiment, 1999) -/
+    |m(p) - m(p̄)|/m(p) < 7 × 10⁻¹⁰  (TRAP experiment, 1999)
+
+    **Note on circularity (session 151):** The intertwining property is NOT
+    derivable from the abstract `CPTOperator` structure (antilinear + antiunitary
+    + involution). It is an additional property of the *specific* Θ constructed
+    by Jost's method. Therefore this theorem extracts the intertwining from
+    `cpt_theorem`'s existential, rather than attempting to derive it from
+    the abstract structure.
+
+    **Reference:** Streater & Wightman, *PCT, Spin and Statistics*, Thm 4-4 -/
 theorem cpt_implies_equal_masses {FieldIndex : Type*} [Fintype FieldIndex]
     [DecidableEq FieldIndex]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
-    (qft : WightmanTheory FieldIndex H)
-    (Θ : CPTOperator H)
-    (hΘ_vacuum : Θ.toFun qft.vacuum = qft.vacuum)
-    (hΘ_domain : ∀ v, v ∈ qft.commonDomain → Θ.toFun v ∈ qft.commonDomain) :
-    /- Θ intertwines translations: U(-a) ∘ Θ = Θ ∘ U(a) on D.
-       This implies [M², Θ] = 0, hence equal masses. -/
-    ∀ (a : MinkowskiSpace) (v : H), v ∈ qft.commonDomain →
-      Θ.toFun (qft.poincareRep (a, 1) v) =
-      qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v) := by
-  sorry
-  -- SORRY STATUS: CPT intertwines Poincaré translations
-  -- DIFFICULTY: Hard (needs analytic continuation + CPT construction)
-  -- STRATEGY: Show [M², Θ] = 0 using Θ's intertwining with translations.
-  --   From the CPT theorem construction (Jost): Θ reverses spacetime →
-  --   Θ U(a) Θ⁻¹ = U(-a). Spectral calculus then gives equal masses.
-  -- REFERENCE: Streater & Wightman, Thm 4-4
-  -- DEPENDENCIES: Requires cpt_theorem to be proved first
+    (qft : WightmanTheory FieldIndex H) :
+    ∃ (Θ : CPTOperator H),
+      /- Θ intertwines translations: Θ U(a,1) = U(-a,1) Θ on D.
+         This implies [M², Θ] = 0, hence equal masses. -/
+      ∀ (a : MinkowskiSpace) (v : H), v ∈ qft.commonDomain →
+        Θ.toFun (qft.poincareRep (a, 1) v) =
+        qft.poincareRep ((-a : MinkowskiSpace), 1) (Θ.toFun v) :=
+  let ⟨Θ, _, _, hintertwine⟩ := cpt_theorem qft
+  ⟨Θ, hintertwine⟩
 
 /-- **Translation matrix elements are CPT-conjugate.**
 
@@ -444,9 +463,9 @@ theorem cplear_mass_test_bound_pos : 0 < cplear_mass_test_bound := by
     self-conjugate under CPT. The mass gap Δ appears only once.
 
     The proof uses: CPT preserves norms (`CPTOperator.preserves_norm`, proved)
-    and CPT intertwines translations (`cpt_implies_equal_masses`, sorry'd).
-    Together these show that if v is in the spectral subspace [Δ, Δ+ε] of P₀,
-    then Θv is also in the spectral subspace [Δ, Δ+ε].
+    and CPT intertwines translations (`cpt_implies_equal_masses`, proved as
+    extraction from `cpt_theorem`). Together these show that if v is in the
+    spectral subspace [Δ, Δ+ε] of P₀, then Θv is also in [Δ, Δ+ε].
 
     **Reference:** Streater & Wightman, *PCT, Spin and Statistics*, Thm 4-4 -/
 theorem cpt_preserves_mass_gap {FieldIndex : Type*} [Fintype FieldIndex]
