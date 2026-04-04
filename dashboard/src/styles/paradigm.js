@@ -972,4 +972,99 @@ export const PARADIGM_CSS = `
     min-height: 280px;
   }
 }
+
+/* ===================================================   S. Contagion Explorer (Phase 9, Plan 02, HEALTH-03)
+   ========================================================== */
+.contagion-explorer {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.contagion-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin: 0 0 4px;
+}
+.contagion-subtitle {
+  font-size: 13px;
+  color: var(--text3);
+  margin: 0 0 12px;
+}
+.contagion-graph-container {
+  width: 100%;
+  min-height: 400px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg1) 95%, var(--text1) 5%);
+  position: relative;
+}
+.contagion-graph {
+  display: block;
+}
+.contagion-info-panel {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: color-mix(in srgb, var(--bg1) 90%, var(--text1) 10%);
+  border-radius: 6px;
+  min-height: 40px;
+}
+.contagion-info-hint {
+  font-size: 13px;
+  color: var(--text3);
+  font-style: italic;
+}
+.contagion-info-active {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.contagion-info-name {
+  font-size: 14px;
+  font-family: monospace;
+  color: var(--trust-poisoned);
+}
+.contagion-info-stats {
+  display: flex;
+  gap: 20px;
+  font-size: 13px;
+  color: var(--text2);
+}
+.contagion-stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.contagion-stat-num {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text1);
+}
+.contagion-stat-num.trust-poisoned {
+  color: var(--trust-poisoned);
+}
+
+/* Pulse animation for sorry nodes */
+@keyframes contagion-pulse {
+  0%, 100% { r: 5; }
+  50% { r: 7; }
+}
+.contagion-sorry-node {
+  animation: contagion-pulse 2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contagion-sorry-node {
+    animation: none;
+  }
+}
+
+/* S2. Contagion explorer mobile overrides */
+@media (max-width: 768px) {
+  .contagion-graph-container {
+    min-height: 300px;
+  }
+  .contagion-info-stats {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
 `;

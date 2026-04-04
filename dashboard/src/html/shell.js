@@ -6720,6 +6720,278 @@ function renderAxiomHealth(data) {
   return html;
 }
 
+function renderContagionExplorer(data) {
+  if (!data || !data.nodes) return '';
+  var sorryCount = 0;
+  for (var i = 0; i < data.nodes.length; i++) {
+    if (data.nodes[i].status === 'open' || data.nodes[i].status === 'stuck') sorryCount++;
+  }
+  return '<div class="contagion-explorer">'
+    + '<h3 class="contagion-title">Contagion Explorer</h3>'
+    + '<p class="contagion-subtitle">Click any sorry\u0027d node to see the poison spread downstream</p>'
+    + '<div class="contagion-graph-container"></div>'
+    + '<div class="contagion-info-panel">'
+    + '<span class="contagion-info-hint">' + sorryCount + ' sorry\u0027d nodes. Click one to trace the cascade.</span>'
+    + '</div>'
+    + '</div>';
+}
+
+function initContagionGraph(containerEl, data) {
+  if (!data || !data.nodes) return null;
+
+  // Shallow-copy nodes to avoid D3 mutation corrupting original data
+  var simNodes = data.nodes.map(function(n) {
+    return {
+      id: n.id,
+      label: n.label,
+      status: n.status,
+      blocks: n.blocks || [],
+      blockedBy: n.blockedBy || []
+    };
+  });
+
+  // Build adjacency from blocks arrays (forward = downstream poison direction)
+  var adjForward = {};
+  var simLinks = [];
+  var linkSet = {};
+  for (var i = 0; i < simNodes.length; i++) {
+    var n = simNodes[i];
+    if (!adjForward[n.id]) adjForward[n.id] = [];
+    for (var j = 0; j < n.blocks.length; j++) {
+      var target = n.blocks[j];
+      adjForward[n.id].push(target);
+      var linkKey = n.id + '->' + target;
+      if (!linkSet[linkKey]) {
+        linkSet[linkKey] = true;
+        simLinks.push({ source: n.id, target: target });
+      }
+    }
+  }
+
+  // Contagion coloring
+  function contagionColor(status) {
+    if (status === 'open' || status === 'stuck') return 'var(--trust-sorry)';
+    if (status === 'done') return 'var(--trust-proved)';
+    return 'var(--text3)';
+  }
+
+  // SVG setup
+  var w = containerEl.clientWidth || 600;
+  var h = 400;
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var svg = d3.select(containerEl).append('svg')
+    .attr('class', 'contagion-graph')
+    .attr('viewBox', '0 0 ' + w + ' ' + h)
+    .attr('role', 'img')
+    .attr('aria-label', 'Contagion graph: click sorry nodes to see poison spread downstream')
+    .attr('preserveAspectRatio', 'xMidYMid meet')
+    .style('width', '100%')
+    .style('max-height', h + 'px');
+
+  // Glow filter for ripple source
+  var defs = svg.append('defs');
+  var glowFilter = defs.append('filter').attr('id', 'contagion-glow');
+  glowFilter.append('feGaussianBlur').attr('stdDeviation', '4').attr('result', 'glow');
+  glowFilter.append('feMerge')
+    .selectAll('feMergeNode')
+    .data(['glow', 'SourceGraphic'])
+    .join('feMergeNode')
+    .attr('in', function(d) { return d; });
+
+  // Force simulation
+  var simulation = d3.forceSimulation(simNodes)
+    .force('link', d3.forceLink(simLinks).id(function(d) { return d.id; }).distance(45))
+    .force('charge', d3.forceManyBody().strength(-80))
+    .force('center', d3.forceCenter(w / 2, h / 2))
+    .force('collide', d3.forceCollide(14));
+
+  // Draw links
+  var link = svg.append('g')
+    .attr('class', 'contagion-links')
+    .selectAll('line')
+    .data(simLinks)
+    .join('line')
+    .attr('stroke', 'var(--edge-default)')
+    .attr('stroke-width', 1)
+    .attr('stroke-opacity', 0.25);
+
+  // Draw nodes
+  var node = svg.append('g')
+    .attr('class', 'contagion-nodes')
+    .selectAll('circle')
+    .data(simNodes)
+    .join('circle')
+    .attr('r', 5)
+    .attr('fill', function(d) { return contagionColor(d.status); })
+    .attr('stroke', function(d) { return contagionColor(d.status); })
+    .attr('stroke-width', 1)
+    .attr('stroke-opacity', 0.6);
+
+  // Sorry nodes are clickable with pulse hint
+  node.filter(function(d) { return d.status === 'open' || d.status === 'stuck'; })
+    .style('cursor', 'pointer')
+    .classed('contagion-sorry-node', true);
+
+  // Tick update function
+  function tickUpdate() {
+    link
+      .attr('x1', function(d) { return d.source.x; })
+      .attr('y1', function(d) { return d.source.y; })
+      .attr('x2', function(d) { return d.target.x; })
+      .attr('y2', function(d) { return d.target.y; });
+    node
+      .attr('cx', function(d) { return d.x; })
+      .attr('cy', function(d) { return d.y; });
+  }
+
+  // Reduced motion handling
+  if (reducedMotion) {
+    for (var k = 0; k < 200; k++) simulation.tick();
+    simulation.stop();
+    tickUpdate();
+  } else {
+    simulation.on('tick', tickUpdate);
+  }
+
+  // Hover tooltip
+  var tip = ensureTooltip();
+  node.on('mouseover', function(event, d) {
+    var sLabel = d.status === 'open' || d.status === 'stuck' ? "Sorry'd" : d.status === 'done' ? 'Proved' : 'Planned';
+    tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
+      + 'Status: ' + sLabel + '<br>'
+      + 'Blocks: ' + d.blocks.length + ' downstream';
+    tip.style.left = (event.clientX + 12) + 'px';
+    tip.style.top = (event.clientY - 10) + 'px';
+    tip.style.opacity = '1';
+  });
+  node.on('mouseout', function() { tip.style.opacity = '0'; });
+  node.on('mousemove', function(event) {
+    tip.style.left = (event.clientX + 12) + 'px';
+    tip.style.top = (event.clientY - 10) + 'px';
+  });
+
+  // Info panel reference
+  var infoPanel = containerEl.parentElement.querySelector('.contagion-info-panel');
+
+  // Click handler: sorry nodes trigger ripple
+  node.on('click', function(event, d) {
+    event.stopPropagation();
+    if (d.status !== 'open' && d.status !== 'stuck') return;
+    rippleContagion(d.id, adjForward, node, link, infoPanel, contagionColor, reducedMotion);
+  });
+
+  // Click-away reset
+  svg.on('click', function(event) {
+    if (event.target.tagName === 'circle') return;
+    resetContagionHighlight(node, link, contagionColor);
+    if (infoPanel) {
+      var sorryCount = 0;
+      for (var m = 0; m < simNodes.length; m++) {
+        if (simNodes[m].status === 'open' || simNodes[m].status === 'stuck') sorryCount++;
+      }
+      infoPanel.innerHTML = '<span class="contagion-info-hint">' + sorryCount + " sorry'd nodes. Click one to trace the cascade.</span>";
+    }
+  });
+
+  narrativeSimulations.push(simulation);
+  return simulation;
+}
+
+function rippleContagion(startId, adjForward, nodeSelection, linkSelection, infoPanel, contagionColor, reducedMotion) {
+  // BFS to collect all reachable nodes with depth
+  var visited = {};
+  var queue = [{ id: startId, depth: 0 }];
+  visited[startId] = true;
+  var hops = [];
+  var maxDepth = 0;
+
+  while (queue.length > 0) {
+    var current = queue.shift();
+    hops.push(current);
+    if (current.depth > maxDepth) maxDepth = current.depth;
+    var neighbors = adjForward[current.id] || [];
+    for (var i = 0; i < neighbors.length; i++) {
+      if (!visited[neighbors[i]]) {
+        visited[neighbors[i]] = true;
+        queue.push({ id: neighbors[i], depth: current.depth + 1 });
+      }
+    }
+  }
+
+  // Reset all nodes to original color first
+  resetContagionHighlight(nodeSelection, linkSelection, contagionColor);
+
+  var msPerHop = reducedMotion ? 0 : 200;
+  var hopDuration = reducedMotion ? 0 : 300;
+
+  // Build visited set for link highlighting
+  var visitedSet = {};
+  hops.forEach(function(h) { visitedSet[h.id] = h.depth; });
+
+  // Animate each depth level with staggered delay
+  hops.forEach(function(h) {
+    var isSource = h.depth === 0;
+    nodeSelection.filter(function(d) { return d.id === h.id; })
+      .transition()
+      .delay(h.depth * msPerHop)
+      .duration(hopDuration)
+      .attr('fill', isSource ? 'var(--red)' : 'var(--trust-poisoned)')
+      .attr('r', isSource ? 10 : 7)
+      .attr('stroke', isSource ? 'var(--red)' : 'var(--trust-poisoned)')
+      .attr('stroke-width', isSource ? 3 : 2)
+      .attr('stroke-opacity', 1)
+      .attr('filter', isSource ? 'url(#contagion-glow)' : null);
+  });
+
+  // Highlight edges connecting rippled nodes
+  linkSelection.filter(function(d) {
+    var sId = typeof d.source === 'object' ? d.source.id : d.source;
+    var tId = typeof d.target === 'object' ? d.target.id : d.target;
+    return visitedSet[sId] !== undefined && visitedSet[tId] !== undefined;
+  })
+    .transition()
+    .delay(function(d) {
+      var sId = typeof d.source === 'object' ? d.source.id : d.source;
+      return (visitedSet[sId] || 0) * msPerHop;
+    })
+    .duration(hopDuration)
+    .attr('stroke', 'var(--trust-poisoned)')
+    .attr('stroke-width', 2)
+    .attr('stroke-opacity', 0.7);
+
+  // Update info panel
+  if (infoPanel) {
+    var sourceNode = null;
+    nodeSelection.each(function(d) {
+      if (d.id === startId) sourceNode = d;
+    });
+    var name = sourceNode ? sourceNode.label : startId;
+    var downstream = hops.length - 1;
+    infoPanel.innerHTML = '<div class="contagion-info-active">'
+      + '<strong class="contagion-info-name">' + esc(name) + '</strong>'
+      + '<div class="contagion-info-stats">'
+      + '<span class="contagion-stat"><span class="contagion-stat-num trust-poisoned">' + downstream + '</span> downstream poisoned</span>'
+      + '<span class="contagion-stat"><span class="contagion-stat-num">' + maxDepth + '</span> cascade depth</span>'
+      + '</div>'
+      + '</div>';
+  }
+}
+
+function resetContagionHighlight(nodeSelection, linkSelection, contagionColor) {
+  nodeSelection.transition().duration(200)
+    .attr('r', 5)
+    .attr('fill', function(d) { return contagionColor(d.status); })
+    .attr('stroke', function(d) { return contagionColor(d.status); })
+    .attr('stroke-width', 1)
+    .attr('stroke-opacity', 0.6)
+    .attr('filter', null);
+  linkSelection.transition().duration(200)
+    .attr('stroke', 'var(--edge-default)')
+    .attr('stroke-width', 1)
+    .attr('stroke-opacity', 0.25);
+}
+
 function renderSparkline(data) {
   var points = data.sparkline;
   if (!points || points.length < 2) return '';
@@ -7330,10 +7602,8 @@ function renderParadigmContent(content, data) {
     + '<div class="paradigm-data-panels">'
     + buildContentSection('Validation Results', 'trust-proved', renderValidationResults(data), 'validation-results')
     + buildContentSection('Trust Hierarchy', 'trust-kernel', 'Loaded \u2014 Phase 6 renders trust pyramid here', 'trust-hierarchy')
-    + buildContentSection('Empirical Coverage', 'trust-mathlib', 'Loaded \u2014 Phase 7 renders coverage map here', 'empirical-coverage')
-    + buildContentSection('Axiom Health', 'trust-sorry', renderAxiomHealth(data), 'axiom-health')
     + buildContentSection('Empirical Coverage', 'trust-mathlib', renderCoverageMap(data), 'empirical-coverage')
-    + buildContentSection('Axiom Health', 'trust-sorry', 'Loaded \u2014 Phase 8 renders axiom health here', 'axiom-health')
+    + buildContentSection('Axiom Health', 'trust-sorry', renderAxiomHealth(data) + renderContagionExplorer(data), 'axiom-health')
     + '</div>'
     + '</div>';
 
@@ -7341,6 +7611,12 @@ function renderParadigmContent(content, data) {
   var coverageContainer = content.querySelector('#empirical-coverage .coverage-graph-container');
   if (coverageContainer && data.empirical_coverage && data.nodes) {
     initCoverageGraph(coverageContainer, data);
+  }
+
+  // Mount D3 contagion graph after innerHTML is set (Phase 9, HEALTH-03)
+  var contagionContainer = content.querySelector('.contagion-graph-container');
+  if (contagionContainer && data.nodes) {
+    initContagionGraph(contagionContainer, data);
   }
 
   // Event delegation for validation cards + tradition card links
