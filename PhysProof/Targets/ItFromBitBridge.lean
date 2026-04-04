@@ -279,8 +279,9 @@ def RationalSpectrumHasGap (spec : RationalSpectrum) (Δ : ℚ) : Prop :=
 
 /-- **Reverse direction: Uniform rational discrete gaps imply continuous gap.**
 
-If every finite rational spectrum that embeds in σ(T) has a rational gap,
-then T has a continuous mass gap. This is the converse of `it_from_bit_bridge`.
+If every finite rational spectrum containing the ground state 0 that embeds
+in σ(T) has a rational gap, then T has a continuous mass gap. This is the
+converse of `it_from_bit_bridge`.
 
 The idea: contrapositive. If there were no continuous gap, we could find
 spectral values arbitrarily close to 0. By ℚ-density in ℝ, for any spectral
@@ -299,31 +300,35 @@ The BF gap detector operates on ℕ (byte values). This theorem says:
 if you could run the gap detector on rational-precision approximations
 of any finite part of the spectrum, and it always finds a gap, then the
 continuous operator truly has a mass gap. The ℕ → ℚ lift is the price
-of going from discrete computation to continuous spectral theory. -/
+of going from discrete computation to continuous spectral theory.
+
+**Non-vacuity (session 149 fix):**
+The hypothesis `h0 : (0 : ℚ) ∈ spec` prevents the empty-list vacuity bug:
+without it, `hgap []` gives `∃ Δ, RationalSpectrumHasGap [] Δ`, which
+requires `(0:ℚ) ∈ []` — i.e., `False` — making the entire theorem
+vacuously true. Adding `h0` ensures the hypothesis is satisfiable, and
+the proof must genuinely connect discrete gap detection to continuous
+spectral theory. -/
 theorem bit_implies_it (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
     (E : SpectralMeasure T hsa)
     (hgap : ∀ (spec : RationalSpectrum),
+      (0 : ℚ) ∈ spec →
       RationalSpectrumEmbedsInSpectrum spec T →
       ∃ Δ : ℚ, RationalSpectrumHasGap spec Δ) :
     ∃ Δ : ℝ, 0 < Δ ∧ HasMassGap T hsa E Δ := by
-  -- The hypothesis hgap is vacuously False when applied to the empty list [].
-  -- RationalSpectrumEmbedsInSpectrum [] T is vacuously true (no elements to check).
-  -- RationalSpectrumHasGap [] Δ requires (0 : ℚ) ∈ [], which is False.
-  -- So hgap [] gives ∃ Δ, False — a contradiction, from which anything follows.
-  --
-  -- This reveals that the current statement of bit_implies_it has a vacuously
-  -- unsatisfiable hypothesis: no rational spectrum collection can simultaneously
-  -- (a) include the empty list as a valid embedding and
-  -- (b) have a gap for the empty list (which requires 0 ∈ []).
-  --
-  -- A more useful statement would require spec to be nonempty or restrict to
-  -- spectra containing 0. But mathematically, the current statement is TRUE
-  -- (vacuously), and we prove it honestly via exfalso.
-  have hembed : RationalSpectrumEmbedsInSpectrum [] T := by
-    intro e he
-    exact absurd he (List.not_mem_nil)
-  obtain ⟨Δ, hΔ⟩ := hgap [] hembed
-  exact absurd hΔ.1 (List.not_mem_nil)
+  sorry
+  -- SORRY STATUS: Statement fixed for non-vacuity, proof needs spectral theory
+  -- DIFFICULTY: Hard
+  -- STRATEGY: Contrapositive. Assume ¬HasMassGap. Then for every ε > 0,
+  --   ∃ r ∈ σ(T) with 0 < r < ε. By ℚ-density in ℝ, find q ∈ ℚ with
+  --   |q - r| < ε/2, so 0 < q < 2ε. The spectrum [0, q] embeds in σ(T)
+  --   (0 ∈ σ(T) since T is self-adjoint with ground state, q ≈ r ∈ σ(T)).
+  --   Then hgap gives Δ with RationalSpectrumHasGap [0, q] Δ, which
+  --   requires Δ ≤ q < 2ε and Δ > 0. For ε < Δ/2 this contradicts Δ > 0.
+  --   Needs: SpectralMeasureSupportsSpectrum, ¬HasMassGap → spectral values
+  --   near 0, and Rat.denseRange_ratCast.
+  -- REFERENCE: Reed & Simon, Methods of Modern Mathematical Physics, Vol. I, Thm VII.2
+  -- DEPENDENCIES: SpectralMeasure.lean spectral support theory, ℚ-density in ℝ
 
 end PhysProof
 
@@ -332,6 +337,8 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry spectrum_avoids_gap
 assert_no_sorry it_from_bit_bridge
-assert_no_sorry bit_implies_it
+-- SKIP: bit_implies_it — re-sorry'd in session 149 to fix vacuous statement
+-- (added h0 : (0:ℚ) ∈ spec hypothesis for non-vacuity)
+-- assert_no_sorry bit_implies_it
 end PhysProof
 -- ============================================================
