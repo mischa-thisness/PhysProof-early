@@ -6687,6 +6687,332 @@ function renderCodeSnippets(data) {
   return html;
 }
 
+// =====================================================// Empirical Coverage Map (Phase 8, Plan 01, EMP-03/EMP-04)
+// =====================================================
+function renderCoverageMap(data) {
+  var ec = data.empirical_coverage || {};
+  var pct = ec.coverage_pct || 0;
+  var directCount = ec.directly_validated_count || 0;
+  var transitiveCount = ec.transitively_grounded_count || 0;
+  var ungroundedCount = ec.ungrounded_count || 0;
+
+  return '<div class="coverage-hero">'
+    + '<span class="coverage-hero-number">' + pct.toFixed(1) + '%</span>'
+    + '<span class="coverage-hero-label">Empirical Coverage</span>'
+    + '<span class="coverage-hero-breakdown">'
+    + directCount + ' directly validated \u00B7 '
+    + transitiveCount + ' transitively grounded \u00B7 '
+    + ungroundedCount + ' ungrounded'
+    + '</span>'
+    + '</div>'
+    + '<div class="coverage-legend">'
+    + '<span class="coverage-legend-item"><span class="coverage-legend-dot" style="background:var(--trust-proved)"></span>Directly Validated</span>'
+    + '<span class="coverage-legend-item"><span class="coverage-legend-dot" style="background:var(--amber)"></span>Transitively Grounded</span>'
+    + '<span class="coverage-legend-item"><span class="coverage-legend-dot" style="background:var(--text-muted)"></span>Ungrounded</span>'
+    + '</div>'
+    + '<div class="coverage-graph-container"></div>';
+}
+
+function initCoverageGraph(containerEl, data) {
+  var ec = data.empirical_coverage;
+  if (!ec || !data.nodes) return null;
+
+  // Build grounding lookup sets
+  var directSet = {};
+  var transitiveSet = {};
+  (ec.directly_validated || []).forEach(function(id) { directSet[id] = true; });
+  (ec.transitively_grounded || []).forEach(function(id) { transitiveSet[id] = true; });
+
+  function groundingColor(nodeId) {
+    if (directSet[nodeId]) return 'var(--trust-proved)';
+    if (transitiveSet[nodeId]) return 'var(--amber)';
+    return 'var(--text-muted)';
+  }
+
+  // Shallow-copy nodes to avoid D3 mutation corrupting original data
+  var simNodes = data.nodes.map(function(n) {
+    return {
+      id: n.id,
+      label: n.label,
+      phase: n.phase,
+      status: n.status,
+      file: n.file,
+      blocks: n.blocks,
+      blockedBy: n.blockedBy,
+      sorry_count: n.sorry_count
+    };
+  });
+
+  // Build link data from edges
+  var simLinks = (ec.edges || []).map(function(e) {
+    return { source: e.from, target: e.to };
+  });
+
+  // Build adjacency lists for BFS path tracing
+  var adjForward = {};
+  var adjReverse = {};
+  (ec.edges || []).forEach(function(e) {
+    if (!adjForward[e.from]) adjForward[e.from] = [];
+    adjForward[e.from].push(e.to);
+    if (!adjReverse[e.to]) adjReverse[e.to] = [];
+    adjReverse[e.to].push(e.from);
+  });
+
+  // SVG setup
+  var w = containerEl.clientWidth || 600;
+  var h = 450;
+
+  var svg = d3.select(containerEl).append('svg')
+    .attr('class', 'coverage-graph')
+    .attr('viewBox', '0 0 ' + w + ' ' + h)
+    .attr('role', 'img')
+    .attr('aria-label', 'Empirical coverage map: physics nodes colored by experimental grounding')
+    .attr('preserveAspectRatio', 'xMidYMid meet')
+    .style('width', '100%')
+    .style('max-height', h + 'px');
+
+  // Force simulation
+  var simulation = d3.forceSimulation(simNodes)
+    .force('link', d3.forceLink(simLinks).id(function(d) { return d.id; }).distance(45))
+    .force('charge', d3.forceManyBody().strength(-80))
+    .force('center', d3.forceCenter(w / 2, h / 2))
+    .force('collide', d3.forceCollide(14));
+
+  // Draw links
+  var link = svg.append('g')
+    .attr('class', 'coverage-links')
+    .selectAll('line')
+    .data(simLinks)
+    .join('line')
+    .attr('stroke', 'var(--edge-default)')
+    .attr('stroke-width', 1)
+    .attr('stroke-opacity', 0.3);
+
+  // Draw nodes
+  var node = svg.append('g')
+    .attr('class', 'coverage-nodes')
+    .selectAll('circle')
+    .data(simNodes)
+    .join('circle')
+    .attr('r', 5)
+    .attr('fill', function(d) { return groundingColor(d.id); })
+    .attr('stroke', function(d) { return groundingColor(d.id); })
+    .attr('stroke-width', 1)
+    .attr('stroke-opacity', 0.6)
+    .style('cursor', 'pointer');
+
+  // Draw labels only for grounded nodes (avoid clutter from 112 grey nodes)
+  var labelNodes = simNodes.filter(function(d) {
+    return directSet[d.id] || transitiveSet[d.id];
+  });
+  var labels = svg.append('g')
+    .attr('class', 'coverage-labels')
+    .selectAll('text')
+    .data(labelNodes)
+    .join('text')
+    .text(function(d) { return truncateLabel(d.label, 10); })
+    .attr('font-size', '7px')
+    .attr('fill', 'var(--text-dim)')
+    .attr('text-anchor', 'middle')
+    .attr('dy', 12)
+    .attr('pointer-events', 'none')
+    .attr('opacity', 0.7);
+
+  // Tick update function
+  function tickUpdate() {
+    link
+      .attr('x1', function(d) { return d.source.x; })
+      .attr('y1', function(d) { return d.source.y; })
+      .attr('x2', function(d) { return d.target.x; })
+      .attr('y2', function(d) { return d.target.y; });
+    node
+      .attr('cx', function(d) { return d.x; })
+      .attr('cy', function(d) { return d.y; });
+    labels
+      .attr('x', function(d) { return d.x; })
+      .attr('y', function(d) { return d.y; });
+  }
+
+  // Reduced motion handling
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) {
+    for (var i = 0; i < 200; i++) simulation.tick();
+    simulation.stop();
+    tickUpdate();
+  } else {
+    simulation.on('tick', tickUpdate);
+  }
+
+  // Hover tooltip for all nodes
+  var tip = ensureTooltip();
+  node.on('mouseover', (function(dSet, tSet) {
+    return function(event, d) {
+      var status = dSet[d.id] ? 'Directly Validated' : tSet[d.id] ? 'Transitively Grounded' : 'Ungrounded';
+      tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
+        + 'Grounding: ' + status + '<br>'
+        + 'Phase: ' + d.phase + '<br>'
+        + 'Sorrys: ' + (d.sorry_count || 0);
+      tip.style.left = (event.clientX + 12) + 'px';
+      tip.style.top = (event.clientY - 10) + 'px';
+      tip.style.opacity = '1';
+    };
+  })(directSet, transitiveSet));
+
+  node.on('mouseout', function() {
+    tip.style.opacity = '0';
+  });
+
+  node.on('mousemove', function(event) {
+    tip.style.left = (event.clientX + 12) + 'px';
+    tip.style.top = (event.clientY - 10) + 'px';
+  });
+
+  // Click handler for path highlighting (Task 2 wires this up)
+  node.on('click', (function(dSet, tSet, adjR, adjF) {
+    return function(event, d) {
+      event.stopPropagation();
+      if (dSet[d.id]) {
+        // Directly validated: just highlight this node
+        resetCoverageHighlight(node, link, labels, groundingColor);
+        node.filter(function(n) { return n.id === d.id; })
+          .transition().duration(300)
+          .attr('r', 8)
+          .attr('stroke-width', 3)
+          .attr('stroke', 'var(--trust-proved)')
+          .attr('stroke-opacity', 1);
+        tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
+          + '<span style="color:var(--trust-proved)">Directly Validated</span><br>'
+          + 'File: ' + esc(d.file || 'N/A') + '<br>'
+          + 'Sorrys: ' + (d.sorry_count || 0);
+        tip.style.left = (event.clientX + 12) + 'px';
+        tip.style.top = (event.clientY - 10) + 'px';
+        tip.style.opacity = '1';
+      } else if (tSet[d.id]) {
+        // Transitively grounded: BFS to nearest directly validated node
+        var pathIds = bfsCoveragePath(d.id, dSet, adjR);
+        if (pathIds) {
+          highlightCoveragePath(pathIds, node, link, labels, groundingColor);
+          tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
+            + '<span style="color:var(--amber)">Transitively Grounded</span><br>'
+            + 'Path length: ' + pathIds.length + ' nodes to experiment';
+        } else {
+          tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
+            + '<span style="color:var(--amber)">Transitively Grounded</span><br>'
+            + 'No direct path to experiment found';
+        }
+        tip.style.left = (event.clientX + 12) + 'px';
+        tip.style.top = (event.clientY - 10) + 'px';
+        tip.style.opacity = '1';
+      } else {
+        // Ungrounded: show what is needed
+        var blockedBy = (d.blockedBy || []);
+        var blockerText = blockedBy.length > 0
+          ? '<br>Blocked by: ' + blockedBy.slice(0, 5).map(function(b) { return esc(b); }).join(', ')
+            + (blockedBy.length > 5 ? ' (+' + (blockedBy.length - 5) + ' more)' : '')
+          : '';
+        tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
+          + '<span style="color:var(--text-muted)">Ungrounded</span><br>'
+          + 'Needs: TestablePrediction instance connecting to experimental data'
+          + blockerText;
+        tip.style.left = (event.clientX + 12) + 'px';
+        tip.style.top = (event.clientY - 10) + 'px';
+        tip.style.opacity = '1';
+      }
+    };
+  })(directSet, transitiveSet, adjReverse, adjForward));
+
+  // Click-away reset: clicking SVG background resets all
+  svg.on('click', function(event) {
+    if (event.target.tagName === 'circle') return;
+    resetCoverageHighlight(node, link, labels, groundingColor);
+    tip.style.opacity = '0';
+  });
+
+  return simulation;
+}
+
+function bfsCoveragePath(startId, targetSet, adj) {
+  var visited = {};
+  var parent = {};
+  var queue = [startId];
+  visited[startId] = true;
+
+  while (queue.length > 0) {
+    var current = queue.shift();
+    if (current !== startId && targetSet[current]) {
+      // Reconstruct path
+      var path = [];
+      var c = current;
+      while (c) { path.push(c); c = parent[c]; }
+      return path.reverse();
+    }
+    var neighbors = adj[current] || [];
+    for (var i = 0; i < neighbors.length; i++) {
+      var neighbor = neighbors[i];
+      if (!visited[neighbor]) {
+        visited[neighbor] = true;
+        parent[neighbor] = current;
+        queue.push(neighbor);
+      }
+    }
+  }
+  return null;
+}
+
+function highlightCoveragePath(pathIds, node, link, labels, groundingColor) {
+  var pathSet = {};
+  pathIds.forEach(function(id) { pathSet[id] = true; });
+
+  // Dim everything
+  node.transition().duration(200)
+    .attr('opacity', 0.15)
+    .attr('r', 5);
+  link.transition().duration(200)
+    .attr('stroke-opacity', 0.05);
+  labels.transition().duration(200)
+    .attr('opacity', 0.1);
+
+  // Highlight path nodes
+  node.filter(function(d) { return pathSet[d.id]; })
+    .transition().duration(300)
+    .attr('opacity', 1)
+    .attr('r', 8)
+    .attr('fill', 'var(--trust-proved)')
+    .attr('stroke', 'var(--trust-proved)')
+    .attr('stroke-width', 2)
+    .attr('stroke-opacity', 1);
+
+  // Highlight path links
+  link.filter(function(d) {
+    var sId = typeof d.source === 'object' ? d.source.id : d.source;
+    var tId = typeof d.target === 'object' ? d.target.id : d.target;
+    return pathSet[sId] && pathSet[tId];
+  })
+    .transition().duration(300)
+    .attr('stroke-opacity', 0.8)
+    .attr('stroke', 'var(--trust-proved)');
+
+  // Show labels for path nodes
+  labels.filter(function(d) { return pathSet[d.id]; })
+    .transition().duration(300)
+    .attr('opacity', 1);
+}
+
+function resetCoverageHighlight(node, link, labels, groundingColor) {
+  node.transition().duration(200)
+    .attr('opacity', 1)
+    .attr('r', 5)
+    .attr('fill', function(d) { return groundingColor(d.id); })
+    .attr('stroke', function(d) { return groundingColor(d.id); })
+    .attr('stroke-width', 1)
+    .attr('stroke-opacity', 0.6);
+  link.transition().duration(200)
+    .attr('stroke-opacity', 0.3)
+    .attr('stroke', 'var(--edge-default)');
+  labels.transition().duration(200)
+    .attr('opacity', 0.7);
+}
+
 function renderParadigmContent(content, data) {
   var doneCount = 0;
   var openCount = 0;
@@ -6725,10 +7051,16 @@ function renderParadigmContent(content, data) {
     + '<div class="paradigm-data-panels">'
     + buildContentSection('Validation Results', 'trust-proved', renderValidationResults(data), 'validation-results')
     + buildContentSection('Trust Hierarchy', 'trust-kernel', 'Loaded \u2014 Phase 6 renders trust pyramid here', 'trust-hierarchy')
-    + buildContentSection('Empirical Coverage', 'trust-mathlib', 'Loaded \u2014 Phase 7 renders coverage map here', 'empirical-coverage')
+    + buildContentSection('Empirical Coverage', 'trust-mathlib', renderCoverageMap(data), 'empirical-coverage')
     + buildContentSection('Axiom Health', 'trust-sorry', 'Loaded \u2014 Phase 8 renders axiom health here', 'axiom-health')
     + '</div>'
     + '</div>';
+
+  // Mount D3 coverage graph after innerHTML is set (Phase 8, EMP-03)
+  var coverageContainer = content.querySelector('#empirical-coverage .coverage-graph-container');
+  if (coverageContainer && data.empirical_coverage && data.nodes) {
+    initCoverageGraph(coverageContainer, data);
+  }
 
   // Event delegation for validation cards + tradition card links
   content.addEventListener('click', function(e) {
