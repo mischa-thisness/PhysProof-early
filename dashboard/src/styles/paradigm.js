@@ -241,6 +241,79 @@ export const PARADIGM_CSS = `
 .trust-poisoned-indicator  { background: var(--trust-poisoned); }
 
 /* ==========================================================
+   G2. Tradition cards (Phase 6, Plan 02, D-05)
+   ========================================================== */
+.tradition-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.tradition-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--text3);
+  border-radius: 8px;
+  padding: 12px 14px;
+  transition: background 0.15s ease;
+}
+.tradition-card:hover {
+  background: var(--bg3);
+}
+.tradition-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.tradition-card-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  width: 28px;
+  text-align: center;
+}
+.tradition-card-identity {
+  display: flex;
+  flex-direction: column;
+}
+.tradition-card-name {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--heading-color);
+  line-height: 1.2;
+}
+.tradition-card-year {
+  font-size: 13px;
+  color: var(--text3);
+  line-height: 1.3;
+}
+.tradition-card-desc {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.tradition-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tradition-card-stat {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--trust-proved);
+}
+.tradition-card-link {
+  font-size: 12px;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: none;
+}
+.tradition-card-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================
    H. Mobile collapse (D-01, INFRA-05)
    ========================================================== */
 @media (max-width: 768px) {

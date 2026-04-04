@@ -6557,6 +6557,101 @@ function buildNarrativeSection(id, heading, bodyHtml) {
     + '</div>';
 }
 
+function buildTraditionCards(data) {
+  var doneCount = data.axiom_health ? (data.axiom_health.done_count || 0) : 0;
+  var validationCount = data.validation_results
+    ? data.validation_results.length : 0;
+  var coveragePct = data.empirical_coverage
+    ? (data.empirical_coverage.coverage_percent || 0) : 0;
+  var contagionCount = data.axiom_health
+    ? (data.axiom_health.contagion_chains || 0) : 0;
+
+  var traditions = [
+    {
+      icon: '\u2622',
+      name: 'Falsificationism',
+      author: 'Popper, 1934',
+      color: 'var(--trust-proved)',
+      desc: 'Theories must make falsifiable predictions. '
+        + 'A claim that cannot be tested is not science.',
+      stat: validationCount + ' experimental validations',
+      target: '#validation-results'
+    },
+    {
+      icon: '\u{1F52D}',
+      name: 'Constructive Empiricism',
+      author: 'van Fraassen, 1980',
+      color: 'var(--trust-mathlib)',
+      desc: 'Empirical adequacy over metaphysical truth. '
+        + 'What matters is that theories save the phenomena.',
+      stat: coveragePct + '% physics nodes empirically grounded',
+      target: '#empirical-coverage'
+    },
+    {
+      icon: '\u2234',
+      name: 'Axiomatic QFT',
+      author: 'Wightman, 1964',
+      color: 'var(--trust-kernel)',
+      desc: 'Rigorous mathematical foundations for quantum fields. '
+        + 'No hand-waving \u2014 every axiom has a precise type.',
+      stat: '7 Wightman axioms formalized',
+      target: '#trust-hierarchy'
+    },
+    {
+      icon: '\u2713',
+      name: 'Formal Verification',
+      author: 'de Bruijn/Lean, 1968+',
+      color: 'var(--trust-proved)',
+      desc: 'Machine-checked proofs eliminate human error. '
+        + 'The kernel is the reviewer.',
+      stat: doneCount + ' theorems verified',
+      target: '#trust-hierarchy'
+    },
+    {
+      icon: '\u{1F648}',
+      name: 'Blinded Analysis',
+      author: 'HEP, ~2000',
+      color: 'var(--trust-sorry)',
+      desc: 'Avoid confirmation bias: analyze before you know '
+        + 'the answer. Validation files written before theory proofs.',
+      stat: 'Validation files precede theory proofs',
+      target: '#validation-results'
+    },
+    {
+      icon: '\u267E',
+      name: 'Bootstrap Methods',
+      author: '2008+',
+      color: 'var(--trust-poisoned)',
+      desc: 'Self-consistency constrains physics from within. '
+        + 'Axiom contagion chains map what depends on what.',
+      stat: contagionCount + ' contagion chains tracked',
+      target: '#axiom-health'
+    }
+  ];
+
+  var cards = '';
+  for (var i = 0; i < traditions.length; i++) {
+    var t = traditions[i];
+    cards += '<div class="tradition-card" style="border-left-color:' + t.color + '">'
+      + '<div class="tradition-card-top">'
+      + '<span class="tradition-card-icon">' + t.icon + '</span>'
+      + '<div class="tradition-card-identity">'
+      + '<span class="tradition-card-name">' + t.name + '</span>'
+      + '<span class="tradition-card-year">' + t.author + '</span>'
+      + '</div>'
+      + '</div>'
+      + '<div class="tradition-card-desc">' + t.desc + '</div>'
+      + '<div class="tradition-card-footer">'
+      + '<span class="tradition-card-stat">' + t.stat + '</span>'
+      + '<span class="tradition-card-link" data-target="'
+      + t.target + '">See evidence \u2192</span>'
+      + '</div>'
+      + '</div>';
+  }
+
+  return '<div class="tradition-cards">' + cards + '</div>';
+}
+
 function buildNarrativeContent(data) {
   var doneCount = data.axiom_health ? (data.axiom_health.done_count || 0) : 0;
   var openCount = data.axiom_health ? (data.axiom_health.sorry_count || 0) : 0;
@@ -6683,7 +6778,7 @@ function buildNarrativeContent(data) {
     axiomHealthTransition
   );
 
-  return sec1 + sec2 + sec3 + sec4 + sec5;
+  return sec1 + sec2 + sec3 + buildTraditionCards(data) + sec4 + sec5;
 }
 
 function renderParadigmContent(content, data) {
@@ -6719,15 +6814,23 @@ function renderParadigmContent(content, data) {
     + buildNarrativeContent(data)
     + '</div>'
     + '<div class="paradigm-data-panels">'
-    + buildContentSection('Validation Results', 'trust-proved', renderValidationResults(data))
-    + buildContentSection('Trust Hierarchy', 'trust-kernel', 'Loaded \u2014 Phase 6 renders trust pyramid here')
-    + buildContentSection('Empirical Coverage', 'trust-mathlib', 'Loaded \u2014 Phase 7 renders coverage map here')
-    + buildContentSection('Axiom Health', 'trust-sorry', 'Loaded \u2014 Phase 8 renders axiom health here')
+    + buildContentSection('Validation Results', 'trust-proved', renderValidationResults(data), 'validation-results')
+    + buildContentSection('Trust Hierarchy', 'trust-kernel', 'Loaded \u2014 Phase 6 renders trust pyramid here', 'trust-hierarchy')
+    + buildContentSection('Empirical Coverage', 'trust-mathlib', 'Loaded \u2014 Phase 7 renders coverage map here', 'empirical-coverage')
+    + buildContentSection('Axiom Health', 'trust-sorry', 'Loaded \u2014 Phase 8 renders axiom health here', 'axiom-health')
     + '</div>'
     + '</div>';
 
-  // Event delegation for validation card expand/collapse
+  // Event delegation for validation cards + tradition card links
   content.addEventListener('click', function(e) {
+    // Tradition card anchor links
+    var tradLink = e.target.closest('.tradition-card-link');
+    if (tradLink) {
+      var target = document.querySelector(tradLink.getAttribute('data-target'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    // Validation card expand/collapse
     var valCardHeader = e.target.closest('.val-card-header');
     if (valCardHeader) {
       toggleValidationCard(valCardHeader, data);
@@ -6736,12 +6839,13 @@ function renderParadigmContent(content, data) {
   });
 }
 
-function buildContentSection(title, trustClass, placeholder) {
+function buildContentSection(title, trustClass, placeholder, sectionId) {
   var isHtml = placeholder.indexOf('<div') === 0;
   var inner = isHtml
     ? placeholder
     : '<p style="color:var(--text2);margin:0;font-size:14px">' + placeholder + '</p>';
-  return '<div class="paradigm-section">'
+  var idAttr = sectionId ? ' id="' + sectionId + '"' : '';
+  return '<div class="paradigm-section"' + idAttr + '>'
     + '<div class="paradigm-section-header">'
     + '<span class="paradigm-section-indicator ' + trustClass + '-indicator"></span>'
     + '<span class="paradigm-section-title">' + title + '</span>'
