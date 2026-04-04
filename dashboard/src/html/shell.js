@@ -8077,20 +8077,31 @@ function renderParadigmContent(content, data) {
     + '</div>'
     + '</div>';
 
-  // Mount D3 coverage graph after innerHTML is set (Phase 8, EMP-03)
-  var coverageContainer = content.querySelector('#empirical-coverage .coverage-graph-container');
-  if (coverageContainer && data.empirical_coverage && data.nodes) {
-    initCoverageGraph(coverageContainer, data);
-  }
+  // Mount D3 graphs after innerHTML is set — wrapped in try-catch so errors
+  // don't prevent event handlers below from being attached
+  try {
+    var coverageContainer = content.querySelector('#empirical-coverage .coverage-graph-container');
+    if (coverageContainer && data.empirical_coverage && data.nodes) {
+      initCoverageGraph(coverageContainer, data);
+    }
+  } catch (e) { console.error('Coverage graph init failed:', e); }
 
-  // Mount D3 contagion graph after innerHTML is set (Phase 9, HEALTH-03)
-  var contagionContainer = content.querySelector('.contagion-graph-container');
-  if (contagionContainer && data.nodes) {
-    initContagionGraph(contagionContainer, data);
-  }
+  try {
+    var contagionContainer = content.querySelector('.contagion-graph-container');
+    if (contagionContainer && data.nodes) {
+      initContagionGraph(contagionContainer, data);
+    }
+  } catch (e) { console.error('Contagion graph init failed:', e); }
+
+  // Store data on element so click handler always has current data
+  content._paradigmData = data;
 
   // Event delegation for validation cards + tradition card links
+  // Only attach once — guard against duplicate handlers from re-renders
+  if (!content._paradigmClickAttached) {
+  content._paradigmClickAttached = true;
   content.addEventListener('click', function(e) {
+    var data = content._paradigmData;
     // Tradition card anchor links
     var tradLink = e.target.closest('.tradition-card-link');
     if (tradLink) {
@@ -8141,6 +8152,7 @@ function renderParadigmContent(content, data) {
       return;
     }
   });
+  } // end _paradigmClickAttached guard
 
   // Sparkline tooltip — per D-04
   var sparkSvg = content.querySelector('.health-sparkline');
