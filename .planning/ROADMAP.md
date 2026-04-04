@@ -154,12 +154,12 @@ Plans:
   1. The "Place your bets" widget lets readers guess how many predictions pass before validation results are revealed, with a reveal animation showing the actual vs. guessed count
   2. The contagion chain explorer lets users click a sorry'd definition and see an animated mini dependency graph showing the "poison" spreading downstream
   3. The trust hierarchy upgrades to a scrollytelling sticky pyramid that builds layer-by-layer as the reader scrolls through each level's explanation (degrades to static on mobile)
-**Plans**: 2 plans
+**Plans**: TBD
 **UI hint**: yes
 
 Plans:
-- [ ] 09-01-PLAN.md — Restore trust hierarchy, clean duplicate sections, prediction widget with slider and animated reveal
-- [ ] 09-02-PLAN.md — Contagion chain explorer with BFS ripple and scrollytelling trust pyramid with Scrollama
+- [x] 09-01: Trust hierarchy pyramid restoration + prediction widget (COMPLETE - 8 min)
+- [ ] 09-02: Scrollytelling trust hierarchy with Scrollama
 
 ### Phase 10: Pipeline Integration and Polish
 **Goal**: The paradigm page is fully integrated into the session lifecycle and polished for production
@@ -192,5 +192,5 @@ Note: Phases 4, 5, and 7 all depend on Phase 3 but not on each other -- they can
 | 6. Narrative Thread | 0/3 | Not started | - |
 | 7. Axiom Health Dashboard | 0/1 | Not started | - |
 | 8. Empirical Coverage Map | 0/1 | Not started | - |
-| 9. Interactive Enrichment | 0/2 | Not started | - |
+| 9. Interactive Enrichment | 1/2 | In progress | - |
 | 10. Pipeline Integration and Polish | 0/1 | Not started | - |

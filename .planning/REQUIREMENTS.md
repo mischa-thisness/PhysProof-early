@@ -22,7 +22,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **TRUST-01**: Visual L0-L5 trust hierarchy showing Lean kernel, Mathlib, physics hypotheses, theorems, experimental data, validation levels
 - [x] **TRUST-02**: Each trust level shows declaration count and can be drilled down to list actual declarations
-- [ ] **TRUST-03**: Scrollytelling sticky pyramid that builds layer-by-layer as reader scrolls through each level's narrative explanation
+- [x] **TRUST-03**: Scrollytelling sticky pyramid that builds layer-by-layer as reader scrolls through each level's narrative explanation
 - [x] **TRUST-04**: Confidence gradient color system (kernel-verified green, Mathlib-backed blue-green, sorry'd-with-strategy amber, sorry'd-no-strategy red, contagion-poisoned dark red) applied consistently across all sections
 
 ### Empirical Coverage
@@ -31,7 +31,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **EMP-02**: Every data point links to its source -- .lean file (GitHub URL), experimental paper reference, or database
 - [x] **EMP-03**: Empirical coverage map showing which physics nodes connect to TestablePrediction instances and which are UNGROUNDED
 - [x] **EMP-04**: Clickable coverage map nodes -- connected nodes trace axiom-to-experiment path, ungrounded nodes show what's needed
-- [ ] **EMP-05**: "Place your bets" prediction widget -- reader guesses how many of N predictions pass before validation results are revealed
+- [x] **EMP-05**: "Place your bets" prediction widget -- reader guesses how many of N predictions pass before validation results are revealed
 - [x] **EMP-06**: Coverage percentage displayed prominently (X% of physics nodes empirically grounded)
 
 ### Axiom Health
@@ -111,13 +111,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DATA-08 | Phase 1 | Complete |
 | TRUST-01 | Phase 4 | Complete |
 | TRUST-02 | Phase 4 | Complete |
-| TRUST-03 | Phase 9 | Pending |
+| TRUST-03 | Phase 9 | Complete |
 | TRUST-04 | Phase 3 | Complete |
 | EMP-01 | Phase 5 | Complete |
 | EMP-02 | Phase 5 | Complete |
 | EMP-03 | Phase 8 | Complete |
 | EMP-04 | Phase 8 | Complete |
-| EMP-05 | Phase 9 | Pending |
+| EMP-05 | Phase 9 | Complete |
 | EMP-06 | Phase 5 | Complete |
 | HEALTH-01 | Phase 7 | Complete |
 | HEALTH-02 | Phase 7 | Complete |
