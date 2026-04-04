@@ -36,10 +36,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Axiom Health
 
-- [ ] **HEALTH-01**: Dashboard showing live counts -- sorry count, contagion chain count, True placeholder count, sorry'd instance count
-- [ ] **HEALTH-02**: Each count expandable to show the actual declarations with their status and context
+- [x] **HEALTH-01**: Dashboard showing live counts -- sorry count, contagion chain count, True placeholder count, sorry'd instance count
+- [x] **HEALTH-02**: Each count expandable to show the actual declarations with their status and context
 - [ ] **HEALTH-03**: Contagion chain explorer -- click a sorry'd definition and watch the "poison" spread through an animated mini dependency graph
-- [ ] **HEALTH-04**: Sorry-count sparkline showing elimination trajectory over time from session journal data, hover for session details
+- [x] **HEALTH-04**: Sorry-count sparkline showing elimination trajectory over time from session journal data, hover for session details
 
 ### Narrative
 
@@ -119,10 +119,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | EMP-04 | Phase 8 | Pending |
 | EMP-05 | Phase 9 | Pending |
 | EMP-06 | Phase 5 | Complete |
-| HEALTH-01 | Phase 7 | Pending |
-| HEALTH-02 | Phase 7 | Pending |
+| HEALTH-01 | Phase 7 | Complete |
+| HEALTH-02 | Phase 7 | Complete |
 | HEALTH-03 | Phase 9 | Pending |
-| HEALTH-04 | Phase 7 | Pending |
+| HEALTH-04 | Phase 7 | Complete |
 | NAR-01 | Phase 6 | Complete |
 | NAR-02 | Phase 6 | Complete |
 | NAR-03 | Phase 6 | Complete |
