@@ -4861,5 +4861,6 @@ assert_no_sorry dispatchBlock_matching_decBranch
 -- assert_no_sorry processAllDispatchBlocks_dec  -- skip: transitive sorry via dispatchBlock_matching_decBranch_otherCells
 -- assert_no_sorry multiStepSimulation  -- skip: transitive sorry via singleStepSimulation
 -- assert_no_sorry singleStepSimulation  -- skip: 2 "other cells" frame sorrys remain
+assert_no_sorry dispatchBlock_matching_inc_otherCells
 end PhysProof
 -- ============================================================

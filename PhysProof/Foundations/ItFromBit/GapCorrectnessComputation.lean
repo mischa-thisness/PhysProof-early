@@ -1513,5 +1513,6 @@ assert_no_sorry phase12_enters_scan_b1_b2
 assert_no_sorry phase12_enters_scan_b2_b1
 assert_no_sorry phase12_enters_scan_b2_b2
 assert_no_sorry scan_loop_step_invariant
+assert_no_sorry scan_loop_full_invariance
 end PhysProof
 -- ============================================================

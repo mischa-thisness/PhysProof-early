@@ -1361,7 +1361,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: How this connects to the mass gap, Predictions (tracked for calibration), Open questions, Cross-session threads, Decisions not taken. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-04T10:55:50-06:00 -->
+<!-- Last updated: 2026-04-04T13:33:54-06:00 -->
 
 ## Current Project State
 
@@ -1369,14 +1369,15 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 120
-- Done: 523 (genuine proofs)
+- Open: 119
+- Done: 525 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 118
+- Ready: 117
 - Blocked: 0
 - Stuck: 2
 
 ### Recently Proven
+- `dispatchBlock_matching_inc_otherCells` — session 152
 - `cameronMartinDensity_integral_one` — session 151
 - `yang_mills_it_from_bit` — session 151
 - `norm_sq_truncIntegral_diff` — session 150
@@ -1388,12 +1389,11 @@ Build completed successfully.
 - `compactSelfAdjoint_spectralDecomp` — session 149
 - `schwingerDysonCondition` — session 148
 - `HasDynkinType` — session 148
-- `scan_loop_step_invariant` — session 147
 
 ### Sessions Completed
-       151 sessions
+       152 sessions
 
 ### Next Priority
-1. **Prove `stepApprox_convergence`** (SpectralMeasure.lean) — THE remaining bottleneck. For continuous f, use cauchySeq_stepApprox. For general bounded f, this is the hard case. Unblocks `integralBounded_indicatorBdd_tendsto` and everything downstream.
-2. **Close `spectralUnitaryGroup_inner_continuous`** — the 50-line Pythagorean bound on projected vectors is now tractable with public `cauchySeq_stepApprox_fixed`.
-3. **Fix `cpt_implies_equal_masses` strategy** — add Jost's intertwining as expli
+1. **`stepApprox_convergence` L² infrastructure**: Build Bochner integral connection between stepApprox and L²(scalarPVMMeasure). The measure is proved finite (IsFiniteMeasure). Need dominated convergence for step functions converging a.e. to bounded f. This unblocks `integralBounded_indicatorBdd_tendsto` (~20 lines once available) and 6 downstream sorrys.
+
+2. **`dispatchBlock_matching_decBranch_otherCells`**: Infrastructure from Agent 2 is ready (determinism + augmented dispatch). Need to augme
