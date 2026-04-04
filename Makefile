@@ -2,7 +2,7 @@
 #
 # Usage: make help
 
-.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint
+.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint paradigm-data
 # Aliases (backward compat)
 .PHONY: sorry-list sorry-ready scan-references narratives papers diagrams latex vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index monitor build-dashboard validate-statements mathlib-gaps nolint-audit papers monitor
 
@@ -54,6 +54,7 @@ help:
 	@echo "  make blueprints        Generate blueprints (FORMAT=latex for LaTeX)"
 	@echo "  make docs              Fetch Hypothesis annotations + push reports"
 	@echo "  make emit              Emit stats (STREAM=1 for continuous monitoring)"
+	@echo "  make paradigm-data     Extract paradigm page data from codebase"
 	@echo "  make sync-srht         Sync to SourceHut"
 	@echo ""
 	@echo "  Housekeeping"
@@ -291,6 +292,11 @@ regenerate:
 
 deploy:
 	@bash scripts/deploy-dashboard.sh
+
+paradigm-data:
+	@echo "Extracting paradigm data..."
+	@python3 scripts/extract-paradigm-data.py
+	@echo "  -> .paradigm-data.json written"
 
 blueprints:
 ifdef FORMAT
