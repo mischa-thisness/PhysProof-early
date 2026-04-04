@@ -7,9 +7,9 @@ blocks: pvm_bridge
 blockedBy: spectrum
 desc: Projection-valued measures for self-adjoint operators; the mathematical foundation for quantum measurement
 relevance: The spectral measure E of the Hamiltonian H defines quantum measurement: E(S) projects onto states with energy in S. The mass gap condition E((0,Δ)) = 0 is stated directly in terms of spectral measures. Without PVMs, the mass gap has no precise definition.
-diffRationale: Mathlib has no projection-valued measure infrastructure. Requires: σ-additive multiplicative orthogonal-projection-valued set functions, integration with respect to PVMs, and the link to unbounded operators via ⟨Tx,y⟩ = ∫λ d⟨E(λ)x,y⟩. Roughly 500-1000 lines of new infrastructure. integralBounded and integralUnbounded are now structurally defined (via Riesz representation and domain/map decomposition). 3 sorrys remaining: stepApprox_convergence (THE bottleneck: needs L^2 integration w.r.t. scalar PVM measures for general bounded f; continuous case is sorry-free via cauchySeq_stepApprox), norm_sq_stepApprox_diff_le (STATEMENT BUG — false as stated, unused), integralBounded_indicatorBdd_tendsto (blocked by stepApprox_convergence). integralDomain_dense proved (session 149), cauchySeq_truncIntegrals proved (session 150).
+diffRationale: Mathlib has no projection-valued measure infrastructure. Requires: σ-additive multiplicative orthogonal-projection-valued set functions, integration with respect to PVMs, and the link to unbounded operators via ⟨Tx,y⟩ = ∫λ d⟨E(λ)x,y⟩. Roughly 500-1000 lines of new infrastructure. integralBounded and integralUnbounded are now structurally defined (via Riesz representation and domain/map decomposition). 2 sorrys remaining: stepApprox_convergence (THE bottleneck: needs L^2 integration w.r.t. scalar PVM measures for general bounded f; continuous case is sorry-free via cauchySeq_stepApprox), integralBounded_indicatorBdd_tendsto (blocked by stepApprox_convergence). norm_sq_stepApprox_diff_le FIXED (session 153: false squared bound replaced with correct triangle inequality decomposition norm_stepApprox_diff_le). integralDomain_dense proved (session 149), cauchySeq_truncIntegrals proved (session 150).
 integrity: 100
-findings: 1
+findings: 0
 contagion: 0
 auditDate: 2026-04-04
 ref: Reed & Simon Vol. I, Ch. VII
@@ -798,37 +798,47 @@ theorem norm_stepApprox_outer_le (E : ProjectionValuedMeasure H)
   rw [← map_sub]
   exact norm_stepApprox_le E f C hC hf m _
 
--- @audit severity:high tag:statement-bug
--- norm_sq_stepApprox_diff_le: FALSE as stated. The RHS 4C²(‖E_m x‖² - ‖E_n x‖²)
--- bounds only the annular contribution, but the LHS includes an inner refinement
--- term proportional to ‖E_n x‖². Counterexample: x with ‖E_n x‖ >> ‖E_m x - E_n x‖.
--- UNUSED in file — cauchySeq_stepApprox uses a different (correct) strategy.
--- Sessions 141, 152 confirmed. Can be removed without affecting any downstream code.
-theorem norm_sq_stepApprox_diff_le (E : ProjectionValuedMeasure H)
+/-- Decomposition of the step approximation difference into outer and inner parts.
+
+For n ≤ m, the difference T_m x - T_n x decomposes as:
+  (outer part) T_m(x) - T_m(E_n x)  — contribution from outside [-n,n)
+  (inner part) T_m(E_n x) - T_n(x) — refinement within [-n,n)
+
+The outer part is bounded by C * ‖x - E_n x‖ (via norm_stepApprox_outer_le).
+The inner part depends on how much f changes at finer resolution within [-n,n).
+For continuous f, the inner part → 0 by uniform continuity (used by cauchySeq_stepApprox).
+
+## History
+The original `norm_sq_stepApprox_diff_le` (sessions 141, 152) claimed:
+  ‖T_m x - T_n x‖² ≤ 4C²(‖E_m x‖² - ‖E_n x‖²)
+This was FALSE: the RHS only bounds the annular (outer) contribution, but the
+LHS includes the inner refinement term proportional to ‖E_n x‖².
+Replaced in session 153 with the correct outer+inner triangle inequality decomposition. -/
+theorem norm_stepApprox_diff_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
-    (hf : ∀ t, ‖f t‖ ≤ C) (hfc : Continuous f) (n m : ℕ) (hnm : n ≤ m) (x : H) :
-    ‖(stepApprox E f m) x - (stepApprox E f n) x‖^2 ≤
-    4 * C^2 * (‖(E.proj (Ico (-(m : ℝ)) m)).toClm x‖^2 -
-              ‖(E.proj (Ico (-(n : ℝ)) n)).toClm x‖^2) := by
-  sorry
-  -- SORRY STATUS: STATEMENT BUG — bound is unprovable as stated
-  -- DIFFICULTY: N/A (statement needs correction — FALSE as stated)
-  -- ANALYSIS (session 141, confirmed session 152): The RHS 4C²(‖E_m x‖² - ‖E_n x‖²)
-  --   = 4C²‖annulus‖² only measures the annular (outer) contribution. But the
-  --   difference T_m x - T_n x decomposes into:
-  --   (a) Inner refinement: T_m(f - stepFun f n)(E_n x), bounded by 2C·‖E_n x‖
-  --   (b) Outer annulus: T_m(E_m x - E_n x), bounded by C·‖E_m x - E_n x‖
-  --   The inner term (a) depends on ‖E_n x‖, NOT on the annular norm ‖E_m x - E_n x‖.
-  --   Counterexample to stated bound: take x with ‖E_n x‖ >> ‖E_m x - E_n x‖ > 0.
-  --   Then LHS ~ 4C²‖E_n x‖² >> 4C²‖annulus‖² = RHS.
-  -- CORRECT STATEMENT would be one of:
-  --   (1) ‖T_m x - T_n x‖ ≤ 2C·‖E_n x‖ + C·‖E_m x - E_n x‖  (no square, triangle ineq)
-  --   (2) ‖T_m x - T_n x‖² ≤ 4C²·‖x‖²  (crude but correct, from norm_stepApprox_le)
-  --   (3) For the Cauchy proof, the approach in cauchySeq_stepApprox works directly
-  --       without this lemma (it uses uniform continuity + Pythagorean decomposition).
-  -- NOTE: This lemma is UNUSED in the file — cauchySeq_stepApprox uses a different strategy.
-  --   Can be safely removed without affecting any downstream code.
-  -- REFERENCE: Reed & Simon Vol. I, Ch. VII (spectral integral convergence)
+    (hf : ∀ t, ‖f t‖ ≤ C) (n m : ℕ) (x : H) :
+    ‖(stepApprox E f m) x - (stepApprox E f n) x‖ ≤
+    C * ‖x - (E.proj (Ico (-(n : ℝ)) n)).toClm x‖ +
+    ‖(stepApprox E f m) ((E.proj (Ico (-(n : ℝ)) n)).toClm x) -
+     (stepApprox E f n) x‖ := by
+  -- Decompose: T_m x - T_n x = (T_m x - T_m(E_n x)) + (T_m(E_n x) - T_n x)
+  have hdecomp : (stepApprox E f m) x - (stepApprox E f n) x =
+      ((stepApprox E f m) x -
+       (stepApprox E f m) ((E.proj (Ico (-(n : ℝ)) n)).toClm x)) +
+      ((stepApprox E f m) ((E.proj (Ico (-(n : ℝ)) n)).toClm x) -
+       (stepApprox E f n) x) := by
+    abel
+  rw [hdecomp]
+  calc ‖_ + _‖
+      ≤ ‖(stepApprox E f m) x -
+         (stepApprox E f m) ((E.proj (Ico (-(n : ℝ)) n)).toClm x)‖ +
+        ‖(stepApprox E f m) ((E.proj (Ico (-(n : ℝ)) n)).toClm x) -
+         (stepApprox E f n) x‖ := norm_add_le _ _
+    _ ≤ C * ‖x - (E.proj (Ico (-(n : ℝ)) n)).toClm x‖ +
+        ‖(stepApprox E f m) ((E.proj (Ico (-(n : ℝ)) n)).toClm x) -
+         (stepApprox E f n) x‖ := by
+      gcongr
+      exact norm_stepApprox_outer_le E f C hC hf n m x
 
 -- cauchySeq_stepApprox_fixed and cauchySeq_stepApprox are defined after
 -- tendsto_proj_Ico_to_id (which they depend on). See below.
@@ -3517,6 +3527,7 @@ assert_no_sorry ProjectionValuedMeasure.norm_sq_proj_eq_sum
 assert_no_sorry ProjectionValuedMeasure.sum_norm_sq_eq_proj_norm_sq
 assert_no_sorry ProjectionValuedMeasure.stepApprox_factored
 assert_no_sorry ProjectionValuedMeasure.norm_stepApprox_outer_le
+assert_no_sorry ProjectionValuedMeasure.norm_stepApprox_diff_le
 assert_no_sorry ProjectionValuedMeasure.tendsto_proj_Ico_to_id
 assert_no_sorry ProjectionValuedMeasure.stepApprox_one
 assert_no_sorry ProjectionValuedMeasure.const_one_bdd

@@ -8,7 +8,7 @@ blockedBy: spectral_thm
 milestone: true
 desc: Bijection between self-adjoint operators and strongly continuous unitary groups: U(t) = e^{-iHt}
 relevance: Stone's theorem is the mathematical reason quantum mechanics works: self-adjoint Hamiltonians generate unitary time evolution. For Yang-Mills, the Hamiltonian generates the QFT dynamics, and the mass gap controls the decay rate of correlations.
-diffRationale: Forward direction uses the spectral theorem to define e^{itA} = ∫ e^{itλ} dE(λ). Reverse direction (generator is self-adjoint) is SORRY-FREE via symmetry + Ran(A±i)=H (Bochner integral). 3 sorry tokens remain: (1) h_bound_ev in inner_continuous blocked on SpectralMeasure.norm_sq_stepApprox_diff_le, (2) spectralGenerator_extends needs PVM dominated convergence, (3) stones_theorem full bijection needs spectral theorem. Strong continuity of spectral unitary group is proved (weak→strong lifting via ‖U(h)x-x‖²=2‖x‖²-2Re⟨x,U(h)x⟩). Step approx inner product continuity proved (finite trig polynomial). Dyadic partition monotonicity/boundedness proved from sum_norm_sq_proj_mono.
+diffRationale: Forward direction uses the spectral theorem to define e^{itA} = ∫ e^{itλ} dE(λ). Reverse direction (generator is self-adjoint) is SORRY-FREE via symmetry + Ran(A±i)=H (Bochner integral). 3 sorry tokens remain: (1) h_bound_ev in inner_continuous blocked on SpectralMeasure.norm_stepApprox_diff_le, (2) spectralGenerator_extends needs PVM dominated convergence, (3) stones_theorem full bijection needs spectral theorem. Strong continuity of spectral unitary group is proved (weak→strong lifting via ‖U(h)x-x‖²=2‖x‖²-2Re⟨x,U(h)x⟩). Step approx inner product continuity proved (finite trig polynomial). Dyadic partition monotonicity/boundedness proved from sum_norm_sq_proj_mono.
 integrity: 100
 findings: 0
 contagion: 0
@@ -1996,7 +1996,7 @@ namespace PhysProof
 assert_no_sorry StronglyContUnitaryGroup.generator
 assert_no_sorry StronglyContUnitaryGroup.generator_isSymmetric
 -- assert_no_sorry spectralUnitaryGroup_inner_continuous  -- skip: 1 sorry (h_bound_ev),
--- blocked on SpectralMeasure.norm_sq_stepApprox_diff_le. All other proof logic is sorry-free.
+-- blocked on SpectralMeasure.norm_stepApprox_diff_le. All other proof logic is sorry-free.
 -- assert_no_sorry spectralUnitaryGroup_map_add  -- skip: transitive via integralBounded_comp
 -- assert_no_sorry spectralUnitaryGroup_map_zero  -- skip: transitive via integralBounded_one
 -- assert_no_sorry spectralUnitaryGroup_strong_continuity  -- skip: transitive via inner_continuous
@@ -2008,7 +2008,7 @@ assert_no_sorry adjointDomain_antitone_of_extension
 assert_no_sorry stones_theorem_reverse  -- SORRY-FREE: symmetry + Ran(A±i)=H
 -- assert_no_sorry stones_theorem  -- skip: needs stones_theorem_forward (spectral calculus)
 -- Remaining sorrys (3 tokens):
---   1. h_bound_ev in inner_continuous: blocked on norm_sq_stepApprox_diff_le
+--   1. h_bound_ev in inner_continuous: blocked on norm_stepApprox_diff_le
 --   2. spectralGenerator_extends: PVM dominated convergence for Stone quotient
 --   3. stones_theorem: full bijection (needs spectral theorem)
 assert_no_sorry StronglyContUnitaryGroup.generator_shiftByScalarI_surjective
