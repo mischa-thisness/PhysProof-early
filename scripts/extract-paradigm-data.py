@@ -861,6 +861,307 @@ def add_metadata(sources, verbose=False):
 
 
 # ============================================================
+# Code Snippet Extraction (Plan 03)
+# ============================================================
+
+# Lean keyword sets for syntax highlighting
+LEAN_KEYWORDS = {
+    'theorem', 'def', 'structure', 'where', 'by', 'import', 'noncomputable',
+    'instance', 'class', 'variable', 'sorry', 'example', 'have', 'let',
+    'show', 'calc', 'match', 'if', 'then', 'else', 'do', 'return', 'fun',
+    'open', 'section', 'namespace', 'end', 'set_option', 'axiom', 'opaque',
+    'private', 'protected', 'abbrev', 'inductive', 'with', 'deriving',
+}
+
+LEAN_TACTICS = {
+    'constructor', 'rw', 'linarith', 'norm_num', 'exact', 'apply', 'simp',
+    'ring', 'omega', 'intro', 'cases', 'induction', 'ext', 'refine',
+    'sorry', 'push_cast', 'norm_cast', 'positivity', 'decide', 'trivial',
+}
+
+LEAN_TYPES = {
+    'Type', 'Prop', 'Nat', 'Int', 'Real', 'Set', 'Measurement',
+    'WightmanTheory', 'PoincareCover', 'CompleteSpace', 'InnerProductSpace',
+    'SeparableSpace', 'Dense', 'Submodule', 'LocalHiddenVariableModel',
+}
+
+
+def _html_escape(text):
+    """Escape HTML entities."""
+    return text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+def lean_to_html(code):
+    """Convert Lean code to HTML with syntax highlighting spans.
+
+    Simple regex-based tokenizer. Handles the 5 specific snippets well enough.
+    Processes line by line to handle comments correctly.
+    """
+    lines = code.split('\n')
+    result_lines = []
+
+    for line in lines:
+        # Check for line comment
+        comment_idx = line.find('--')
+        if comment_idx >= 0:
+            code_part = line[:comment_idx]
+            comment_part = line[comment_idx:]
+            highlighted = _highlight_code_part(_html_escape(code_part))
+            highlighted += '<span class="lean-comment">' + _html_escape(comment_part) + '</span>'
+        else:
+            highlighted = _highlight_code_part(_html_escape(line))
+        result_lines.append(highlighted)
+
+    return '\n'.join(result_lines)
+
+
+def _highlight_code_part(escaped_line):
+    """Apply syntax highlighting to a code segment (no comments)."""
+    # Track whether we just saw a declaration keyword (for naming next identifier)
+    result = []
+    i = 0
+    chars = escaped_line
+    saw_decl_keyword = False
+
+    while i < len(chars):
+        # String literals
+        if chars[i] == '"':
+            j = i + 1
+            while j < len(chars) and chars[j] != '"':
+                if chars[j] == '\\' and j + 1 < len(chars):
+                    j += 1
+                j += 1
+            if j < len(chars):
+                j += 1
+            result.append('<span class="lean-string">' + chars[i:j] + '</span>')
+            i = j
+            saw_decl_keyword = False
+            continue
+
+        # Numbers (standalone digits, possibly with /)
+        if chars[i].isdigit():
+            j = i
+            while j < len(chars) and (chars[j].isdigit() or chars[j] in '.'):
+                j += 1
+            result.append('<span class="lean-num">' + chars[i:j] + '</span>')
+            i = j
+            saw_decl_keyword = False
+            continue
+
+        # Identifiers and keywords
+        if chars[i].isalpha() or chars[i] == '_' or chars[i] == '#':
+            j = i
+            while j < len(chars) and (chars[j].isalnum() or chars[j] in '_.' or chars[j] == '#'):
+                j += 1
+            word = chars[i:j]
+            # Check the base word (before any dot-suffix) for keyword matching
+            base = word.split('.')[0] if '.' in word else word
+
+            if saw_decl_keyword and base not in LEAN_KEYWORDS:
+                result.append('<span class="lean-name">' + word + '</span>')
+                saw_decl_keyword = False
+            elif base in ('theorem', 'def', 'structure', 'class', 'instance', 'abbrev'):
+                result.append('<span class="lean-kw">' + word + '</span>')
+                saw_decl_keyword = True
+            elif base in LEAN_KEYWORDS:
+                result.append('<span class="lean-kw">' + word + '</span>')
+                saw_decl_keyword = False
+            elif base in LEAN_TACTICS:
+                result.append('<span class="lean-tactic">' + word + '</span>')
+                saw_decl_keyword = False
+            elif base in LEAN_TYPES:
+                result.append('<span class="lean-type">' + word + '</span>')
+                saw_decl_keyword = False
+            else:
+                result.append(word)
+                saw_decl_keyword = False
+            i = j
+            continue
+
+        # HTML entity (already escaped)
+        if chars[i] == '&':
+            j = chars.find(';', i)
+            if j >= 0:
+                result.append(chars[i:j+1])
+                i = j + 1
+                continue
+
+        # Operators
+        if chars[i] in '/\\|&lt;&gt;=+-*^':
+            result.append('<span class="lean-op">' + chars[i] + '</span>')
+            i += 1
+            saw_decl_keyword = False
+            continue
+
+        # Everything else (whitespace, parens, etc.)
+        result.append(chars[i])
+        i += 1
+
+    return ''.join(result)
+
+
+def extract_code_snippets(verbose=False):
+    """Extract 5 Lean code snippets, one per trust level, with syntax highlighting.
+
+    Each snippet maps to a trust level from the pyramid (L0-L5):
+    - L0 Kernel: conceptual #check snippet (hardcoded)
+    - L1 Mathlib: Consistency.lean consistentWith_Icc_iff
+    - L2-L3 Physics: WightmanAxioms.lean WightmanTheory structure
+    - L3 Proved: BellTheorem.lean tsirelson_bound
+    - L5 Validation: BellTest.lean hensen2015 + hensen_violates_lhv
+
+    Syntax highlighting is applied at extraction time via lean_to_html().
+    """
+    if verbose:
+        print("Extracting code snippets...", file=sys.stderr)
+
+    SNIPPET_CONFIGS = [
+        {
+            "id": "kernel_check",
+            "trust_level": 0,
+            "trust_label": "Kernel Trust",
+            "source_file": "conceptual",
+            "hardcoded": (
+                "-- The Lean kernel type-checks every declaration.\n"
+                "-- No sorry. No escape. The proof is VERIFIED.\n"
+                "#check @inner_self_nonneg\n"
+                "-- : 0 \\u2264 inner x x"
+            ),
+            "annotations": [
+                {"line": 1, "text": "The kernel verifies every type. This is not a runtime check "
+                 "-- the compiler refuses to accept anything it cannot prove."}
+            ],
+        },
+        {
+            "id": "mathlib_consistency",
+            "trust_level": 1,
+            "trust_label": "Mathlib Foundation",
+            "source_file": "PhysProof/Validation/Consistency.lean",
+            "search": "theorem Measurement.consistentWith_Icc_iff",
+            "num_lines": 4,
+            "annotations": [
+                {"line": 1, "text": "Mathlib provides 300,000+ proved theorems. We import "
+                 "what we need and Lean type-checks the connection."}
+            ],
+        },
+        {
+            "id": "wightman_axioms",
+            "trust_level": 2,
+            "trust_label": "Physics Hypothesis",
+            "source_file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
+            "search": "structure WightmanTheory",
+            "num_lines": 10,
+            "annotations": [
+                {"line": 1, "text": "Every axiom has a precise type. sorry means "
+                 "not yet proved -- the type checker tracks exactly what is missing."}
+            ],
+        },
+        {
+            "id": "tsirelson_bound",
+            "trust_level": 3,
+            "trust_label": "Proved Theorem",
+            "source_file": "PhysProof/Physics/Quantum/BellTheorem.lean",
+            "search": "theorem tsirelson_bound",
+            "num_lines": 12,
+            "annotations": [
+                {"line": 1, "text": "{done_count} theorems like this. Each one type-checked "
+                 "from axioms to conclusion. The kernel IS the reviewer."}
+            ],
+        },
+        {
+            "id": "bell_validation",
+            "trust_level": 5,
+            "trust_label": "Experimental Validation",
+            "source_file": "PhysProof/Validation/BellTest.lean",
+            "search": "def hensen2015",
+            "num_lines": 9,
+            "extra_search": "theorem hensen_violates_lhv",
+            "extra_lines": 2,
+            "annotations": [
+                {"line": 1, "text": "The measurement data IS Lean code. The proof that it "
+                 "violates classical bounds IS type-checked. Every number traces to a DOI."}
+            ],
+        },
+    ]
+
+    snippets = []
+
+    for config in SNIPPET_CONFIGS:
+        snippet = {
+            "id": config["id"],
+            "trust_level": config["trust_level"],
+            "trust_label": config["trust_label"],
+            "source_file": config["source_file"],
+        }
+
+        if "hardcoded" in config:
+            # L0: conceptual snippet
+            raw_code = config["hardcoded"]
+            snippet["code"] = lean_to_html(raw_code)
+            snippet["annotations"] = config["annotations"]
+            snippets.append(snippet)
+            if verbose:
+                print(f"  L{config['trust_level']}: {config['id']} (hardcoded)", file=sys.stderr)
+            continue
+
+        # Read source file and search for the pattern
+        filepath = os.path.join(PROJECT_DIR, config["source_file"])
+        try:
+            with open(filepath) as f:
+                lines = f.readlines()
+        except OSError as e:
+            if verbose:
+                print(f"  WARNING: Could not read {filepath}: {e}", file=sys.stderr)
+            continue
+
+        # Find the search pattern
+        start_line = None
+        for idx, line in enumerate(lines):
+            if config["search"] in line:
+                start_line = idx
+                break
+
+        if start_line is None:
+            if verbose:
+                print(f"  WARNING: Pattern '{config['search']}' not found in {config['source_file']}",
+                      file=sys.stderr)
+            continue
+
+        # Extract primary code block
+        end_line = min(start_line + config["num_lines"], len(lines))
+        code_lines = [l.rstrip('\n') for l in lines[start_line:end_line]]
+
+        # Extract extra block if specified (for L5 which has def + theorem)
+        if "extra_search" in config:
+            extra_start = None
+            for idx, line in enumerate(lines):
+                if config["extra_search"] in line:
+                    extra_start = idx
+                    break
+            if extra_start is not None:
+                extra_end = min(extra_start + config.get("extra_lines", 3), len(lines))
+                extra_code = [l.rstrip('\n') for l in lines[extra_start:extra_end]]
+                code_lines.append('')  # blank separator
+                code_lines.extend(extra_code)
+
+        raw_code = '\n'.join(code_lines)
+        snippet["code"] = lean_to_html(raw_code)
+        snippet["line_start"] = start_line + 1  # 1-indexed
+        snippet["annotations"] = config["annotations"]
+        snippets.append(snippet)
+
+        if verbose:
+            print(f"  L{config['trust_level']}: {config['id']} "
+                  f"(line {start_line + 1}, {len(code_lines)} lines)",
+                  file=sys.stderr)
+
+    if verbose:
+        print(f"  {len(snippets)} code snippets extracted", file=sys.stderr)
+
+    return snippets
+
+
+# ============================================================
 # Output
 # ============================================================
 
@@ -892,6 +1193,7 @@ def main():
     axiom_health = extract_axiom_health(sources, verbose=args.verbose)
     sparkline = extract_sparkline(sources, verbose=args.verbose)
     nodes = build_nodes_array(sources, verbose=args.verbose)
+    code_snippets = extract_code_snippets(verbose=args.verbose)
     meta = add_metadata(sources, verbose=args.verbose)
 
     # Assemble output
@@ -902,6 +1204,7 @@ def main():
         "axiom_health": axiom_health,
         "sparkline": sparkline,
         "nodes": nodes,
+        "code_snippets": code_snippets,
         "meta": meta,
     }
 
