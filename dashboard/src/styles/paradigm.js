@@ -1164,6 +1164,171 @@ export const PARADIGM_CSS = `
 /* S3. Reduced motion: skip counter animation */
 @media (prefers-reduced-motion: reduce) {
   .prediction-counter {
+/* ===================================================   S. Contagion Explorer (Phase 9, Plan 02, HEALTH-03)
+   ========================================================== */
+.contagion-explorer {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.contagion-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin: 0 0 4px;
+}
+.contagion-subtitle {
+  font-size: 13px;
+  color: var(--text3);
+  margin: 0 0 12px;
+}
+.contagion-graph-container {
+  width: 100%;
+  min-height: 400px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg1) 95%, var(--text1) 5%);
+  position: relative;
+}
+.contagion-graph {
+  display: block;
+}
+.contagion-info-panel {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: color-mix(in srgb, var(--bg1) 90%, var(--text1) 10%);
+  border-radius: 6px;
+  min-height: 40px;
+}
+.contagion-info-hint {
+  font-size: 13px;
+  color: var(--text3);
+  font-style: italic;
+}
+.contagion-info-active {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.contagion-info-name {
+  font-size: 14px;
+  font-family: monospace;
+  color: var(--trust-poisoned);
+}
+.contagion-info-stats {
+  display: flex;
+  gap: 20px;
+  font-size: 13px;
+  color: var(--text2);
+}
+.contagion-stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.contagion-stat-num {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text1);
+}
+.contagion-stat-num.trust-poisoned {
+  color: var(--trust-poisoned);
+}
+
+/* Pulse animation for sorry nodes */
+@keyframes contagion-pulse {
+  0%, 100% { r: 5; }
+  50% { r: 7; }
+}
+.contagion-sorry-node {
+  animation: contagion-pulse 2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .contagion-sorry-node {
+    animation: none;
+  }
+}
+
+/* S2. Contagion explorer mobile overrides */
+@media (max-width: 768px) {
+  .contagion-graph-container {
+    min-height: 300px;
+  }
+  .contagion-info-stats {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* ===================================================   T. Trust Pyramid Scrollytelling (Phase 9, Plan 02, TRUST-03)
+   ========================================================== */
+.trust-pyramid-hero {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.trust-pyramid-total {
+  display: block;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--trust-kernel);
+  line-height: 1.1;
+}
+.trust-pyramid-total-label {
+  display: block;
+  font-size: 16px;
+  color: var(--text2);
+  margin-top: 4px;
+}
+.trust-pyramid-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trust-pyramid-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 20px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--bg1);
+  flex-shrink: 0;
+}
+.trust-pyramid-narrative {
+  padding: 4px 24px 4px 60px;
+}
+.trust-pyramid-narrative-text {
+  font-size: 13px;
+  color: var(--text3);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Scrollytelling transitions */
+.trust-pyramid-scrollstep {
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+.trust-pyramid-scrollstep.trust-level-active {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* Mobile: opacity-only transitions (no blur) */
+@media (max-width: 767px) {
+  .trust-pyramid-scrollstep {
+    transition: opacity 0.4s ease;
+    filter: none !important;
+  }
+  .trust-pyramid-level-inner { padding: 0 16px; }
+  .trust-pyramid-narrative { padding: 4px 16px 4px 48px; }
+}
+
+/* Reduced motion: show all levels immediately */
+@media (prefers-reduced-motion: reduce) {
+  .trust-pyramid-scrollstep {
+    opacity: 1 !important;
+    filter: none !important;
     transition: none;
   }
 }
