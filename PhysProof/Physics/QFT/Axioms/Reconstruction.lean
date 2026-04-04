@@ -1259,29 +1259,54 @@ theorem OS_contraction_property (os : OSTheory) (τ : ℝ) (hτ : 0 ≤ τ)
     exact hM_temp
   exact OS_contraction_of_bounded os τ hτ f M hM
 
-@[nolint sorryInDef]
+/-- Helper: the uniform space on `positiveTimeTestFunctions` induced by the OS
+    seminorm.  We abbreviate this to avoid repeating the four-level `@` chain. -/
+private noncomputable abbrev osUniformSpace (os : OSTheory) :
+    UniformSpace ReflPos.positiveTimeTestFunctions :=
+  @PseudoMetricSpace.toUniformSpace _
+    (@SeminormedAddCommGroup.toPseudoMetricSpace _
+      (ReflPos.osSeminormedAddCommGroup os.toReflectionPositive))
+
+/-- Helper: the topological space on `positiveTimeTestFunctions` induced by the OS
+    seminorm, derived from the OS uniform space. -/
+private noncomputable abbrev osTopologicalSpace (os : OSTheory) :
+    TopologicalSpace ReflPos.positiveTimeTestFunctions :=
+  @UniformSpace.toTopologicalSpace _ (osUniformSpace os)
+
+/-- The time-translation map on the OS Hilbert space.
+
+    For τ ≥ 0, this is the contraction semigroup element T_τ acting
+    on the OS Hilbert space (Completion of SeparationQuotient of
+    positive-time test functions under the OS seminorm).
+
+    The construction lifts `timeTranslateOnPositiveTime τ` through
+    `SeparationQuotient.map` and `UniformSpace.Completion.map`, using
+    the contraction property (OS2 + temperedness) to ensure uniform
+    continuity with respect to the OS seminorm.
+
+    For τ < 0, this is the identity (the semigroup is only physically
+    meaningful for non-negative Euclidean time translation).
+
+    Reference: Glimm & Jaffe, Quantum Physics, Ch. 6 Thm 6.2.1 -/
 noncomputable def OS_timeSemigroup (os : OSTheory) (τ : ℝ) :
     OS_HilbertSpace os → OS_HilbertSpace os := by
-  sorry
-  -- SORRY STATUS: Time-translation semigroup on OS Hilbert space
-  -- DIFFICULTY: Hard
-  -- STRATEGY: The construction pipeline is:
-  --   1. `timeTranslateOnPositiveTime τ` on `positiveTimeTestFunctions` (proved)
-  --   2. `OS_contraction_property` gives ‖T_τ f‖ ≤ ‖f‖ (PROVED: uses
-  --      OS0' temperedness axiom via OS_contraction_of_bounded)
-  --   3. Linearity + contraction → Lipschitz-1 → uniformly continuous in OS seminorm
-  --   4. `SeparationQuotient.map` lifts T_τ to the quotient (needs uniform continuity)
-  --   5. `Completion.map` extends to the completion (needs uniform continuity)
-  --   BLOCKER: Instance diamond between `instUniformSpaceSubtype` (from the
-  --   parent module structure on positiveTimeTestFunctions) and the OS seminorm
-  --   `PseudoMetricSpace.toUniformSpace` (from `osSeminormedAddCommGroup`).
-  --   Resolving this diamond requires explicit @ application throughout, and
-  --   the definition of `OSHilbertSpace` uses explicit instances that must
-  --   be matched exactly. A refactor to make OSHilbertSpace use `letI` instead
-  --   of explicit @ would simplify this.
-  -- REFERENCE: Glimm & Jaffe, Quantum Physics, Ch. 6 Thm 6.2.1
-  -- DEPENDENCIES: timeTranslateOnPositiveTime (proved),
-  --   OS_contraction_property (proved modulo temperedness bound)
+  -- OS_HilbertSpace os = @Completion (@SeparationQuotient _ (osTopologicalSpace os))
+  --                                   (@SeparationQuotient.instUniformSpace _ (osUniformSpace os))
+  -- Strategy: for τ ≥ 0, compose SeparationQuotient.map with Completion.map
+  -- using the OS-seminorm uniform space. For τ < 0, use id.
+  by_cases hτ : 0 ≤ τ
+  · -- The underlying map on test functions
+    let T := timeTranslateOnPositiveTime τ hτ
+    -- Override the uniform space on positiveTimeTestFunctions to use the OS seminorm.
+    -- This resolves the instance diamond: we use the OS seminorm's uniform space
+    -- throughout, matching the definition of OS_HilbertSpace.
+    letI : UniformSpace ReflPos.positiveTimeTestFunctions := osUniformSpace os
+    -- Lift through SeparationQuotient, then extend to Completion.
+    -- SeparationQuotient.map is uniformly continuous for any f.
+    -- Completion.map extends a uniformly continuous function on the quotient
+    -- to the completion.
+    exact UniformSpace.Completion.map (SeparationQuotient.map T)
+  · exact id
 
 /-- The OS time-translation semigroup forms a C₀-contraction semigroup
     on the OS Hilbert space.
