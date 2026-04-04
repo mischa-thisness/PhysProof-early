@@ -115,8 +115,8 @@ Plans:
 
 Plans:
 - [x] 06-01-PLAN.md — Restore Phase 4 trust hierarchy regression, fix data access paths, add progressive disclosure
-- [x] 06-02-PLAN.md — Manifesto narrative text, section transitions, six traditions cards with live stats and anchor links
-- [ ] 06-03-PLAN.md — Lean code snippet extraction pipeline and CSS-only syntax highlighted rendering
+- [ ] 06-02-PLAN.md — Manifesto narrative text, section transitions, six traditions cards with live stats and anchor links
+- [x] 06-03-PLAN.md — Lean code snippet extraction pipeline and CSS-only syntax highlighted rendering
 
 ### Phase 7: Axiom Health Dashboard
 **Goal**: Users can see live integrity metrics and trace the sorry elimination trajectory over time
