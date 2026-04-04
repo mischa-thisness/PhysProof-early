@@ -5384,14 +5384,18 @@ function renderInlineLimit(label, used, total, resetsAt) {
   var resetHtml = '';
   if (resetsAt) {
     var remainMs = new Date(resetsAt).getTime() - Date.now();
-    if (remainMs > 0) resetHtml = ' <span class="gauge-reset" data-resets-at="' + esc(resetsAt) + '">(resets ' + fmtDuration(remainMs) + ')</span>';
+    if (remainMs > 0) {
+      resetHtml = ' <span class="gauge-reset" data-resets-at="' + esc(resetsAt) + '">(resets ' + fmtDuration(remainMs) + ')</span>';
+    } else {
+      remainPct = 100;
+    }
   }
   return '<span class="gauge-group gauge-group-bar">'
     + '<span class="feed-ctx-title">' + esc(label) + '</span>'
     + resetHtml
     + '<span class="feed-ctx">'
     + '<span class="feed-ctx-bar" id="bar-' + esc(label).replace(/\s/g,'').toLowerCase() + '"><span class="context-meter-fill" style="width:' + remainPct + '%;background:' + color + ';margin-left:auto"></span></span>'
-    + '<span class="feed-ctx-pct">' + remainPct + '%</span>'
+    + '<span class="feed-ctx-pct">' + remainPct + '% remaining</span>'
     + '</span>'
     + '</span>';
 }
@@ -5454,11 +5458,15 @@ function renderJournalHeaderLimits() {
     var d7Reset = '';
     if (lim.d7.resets_at) {
       var d7Ms = new Date(lim.d7.resets_at).getTime() - Date.now();
-      if (d7Ms > 0) d7Reset = ' <span class="gauge-reset" data-resets-at="' + esc(lim.d7.resets_at) + '">(resets ' + fmtDuration(d7Ms) + ')</span>';
+      if (d7Ms > 0) {
+        d7Reset = ' <span class="gauge-reset" data-resets-at="' + esc(lim.d7.resets_at) + '">(resets ' + fmtDuration(d7Ms) + ')</span>';
+      } else {
+        d7Pct = 100;
+      }
     }
     html += '<span class="gauge-group">'
       + '<span class="feed-ctx-title">7-day</span>'
-      + '<span class="feed-ctx-pct">' + d7Pct + '%</span>'
+      + '<span class="feed-ctx-pct">' + d7Pct + '% remaining</span>'
       + d7Reset
       + '</span>';
   } else {
@@ -5510,23 +5518,25 @@ function updateGaugeAgeLabels() {
   var lim = appData && appData.usageLimits;
   if (lim && lim.h5 && lim.h5.total > 0) {
     var h5RemainPct = 100 - Math.round(lim.h5.used / lim.h5.total * 100);
+    if (lim.h5.resets_at && new Date(lim.h5.resets_at).getTime() < Date.now()) h5RemainPct = 100;
     var h5Fill = document.querySelector('#bar-5-hour .context-meter-fill');
     if (h5Fill) h5Fill.style.width = h5RemainPct + '%';
     var h5Bar = document.getElementById('bar-5-hour');
     if (h5Bar) {
       var h5Pct = h5Bar.parentElement && h5Bar.parentElement.querySelector('.feed-ctx-pct');
-      if (h5Pct) h5Pct.textContent = h5RemainPct + '%';
+      if (h5Pct) h5Pct.textContent = h5RemainPct + '% remaining';
     }
   }
   // Update 7-day limit percentage text (no bar, text-only gauge)
   if (lim && lim.d7 && lim.d7.total > 0) {
     var d7RemainPct = 100 - Math.round(lim.d7.used / lim.d7.total * 100);
+    if (lim.d7.resets_at && new Date(lim.d7.resets_at).getTime() < Date.now()) d7RemainPct = 100;
     var d7Groups = document.querySelectorAll('.gauge-group');
     d7Groups.forEach(function(g) {
       var title = g.querySelector('.feed-ctx-title');
       if (title && title.textContent === '7-day') {
         var pct = g.querySelector('.feed-ctx-pct');
-        if (pct) { pct.textContent = d7RemainPct + '%'; pct.classList.remove('gauge-stale'); }
+        if (pct) { pct.textContent = d7RemainPct + '% remaining'; pct.classList.remove('gauge-stale'); }
       }
     });
   }
@@ -6288,7 +6298,7 @@ function buildValidationFileCard(fileResult, idx) {
   var html = '<div class="val-file-card" data-file-idx="' + idx + '">'
     + '<div class="val-card-header">'
     + passIcon
-    + '<span style="flex:1;font-weight:600;font-size:15px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + escHtml(fileResult.label || fileResult.file) + '</span>'
+    + '<span style="flex:1;font-weight:600;font-size:15px;color:var(--text)">' + escHtml(fileResult.label || fileResult.file) + '</span>'
     + '<span class="val-count-badge">' + (fileResult.experiment_count || 0) + ' exp</span>'
     + sorryFreeTag
     + '<a href="' + escHtml(ghUrl) + '" target="_blank" rel="noopener" title="View source on GitHub" style="color:var(--text3);text-decoration:none;font-size:14px" onclick="event.stopPropagation()">\u{1F517}</a>'

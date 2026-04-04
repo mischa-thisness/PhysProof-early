@@ -424,9 +424,9 @@ export const PARADIGM_CSS = `
 /* ===================================================   J. Validation card grid (Phase 5, D-01)
    ========================================================== */
 .val-card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   margin-top: 16px;
 }
 
@@ -446,15 +446,20 @@ export const PARADIGM_CSS = `
   gap: 10px;
   transition: background 0.15s;
   font-size: 14px;
+  user-select: none;
 }
 .val-card-header:hover {
   background: var(--bg3);
+}
+.val-card-header:active {
+  background: var(--bg);
 }
 .val-card-header .val-chevron {
   transition: transform 0.2s;
   color: var(--text3);
   font-size: 10px;
   flex-shrink: 0;
+  margin-left: auto;
 }
 .val-card-header.expanded .val-chevron {
   transform: rotate(180deg);
@@ -586,7 +591,7 @@ export const PARADIGM_CSS = `
    ========================================================== */
 @media (max-width: 700px) {
   .val-card-grid {
-    grid-template-columns: 1fr;
+    gap: 8px;
   }
   .val-hero-number {
     font-size: 32px;
