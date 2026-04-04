@@ -306,8 +306,7 @@ const HTML_BODY = `
 
 <script>
 // =====================================================// Focus trap and modal management (accessibility)
-// =====================================================
-function trapFocus(modalEl, triggerEl) {
+// ==============================================function trapFocus(modalEl, triggerEl) {
   var FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
   function getFocusable() { return modalEl.querySelectorAll(FOCUSABLE); }
   var els = getFocusable();
@@ -362,8 +361,7 @@ function closeModal(modalId) {
 }
 
 // =====================================================// Theme toggle: 3-state cycle (dark -> light -> auto)
-// =====================================================
-function cycleTheme() {
+// ==============================================function cycleTheme() {
   var html = document.documentElement;
   var current = html.getAttribute('data-theme');
   if (current === 'dark') {
@@ -406,8 +404,7 @@ function applyThemeTransition() {
 }
 
 // =====================================================// Shared constants and helpers
-// =====================================================
-var STATUS_COLORS = {
+// ==============================================var STATUS_COLORS = {
   done: "var(--status-done)", ready: "var(--status-ready)", open: "var(--status-open)",
   blocked: "var(--status-blocked)", stuck: "var(--status-stuck)", "in-progress": "var(--status-in-progress)",
   planned: "var(--status-planned)",
@@ -690,8 +687,7 @@ var STATUS_ICONS = {
 };
 
 // =====================================================// Global state
-// =====================================================
-var APP = { data: null, view: 'graph', selectedNode: null, searchMode: false };
+// ==============================================var APP = { data: null, view: 'graph', selectedNode: null, searchMode: false };
 function syncAPP() { APP.data = appData; APP.view = currentView; APP.selectedNode = selectedNode; APP.searchMode = _searchMode; }
 var appData = null;
 var refData = null;
@@ -720,8 +716,7 @@ var VIEW_TITLES = {
 var VIEW_IDS = { '/': 'graph', '/live': 'live', '/learn': 'learn', '/data': 'data', '/paradigm': 'paradigm' };
 
 // =====================================================// Graph data — layout, fallbacks & node builder
-// =====================================================
-// Layout coordinates (rendering concern only — kept in dashboard)
+// ==============================================// Layout coordinates (rendering concern only — kept in dashboard)
 var NODE_LAYOUT = {
   bf_syntax:{x:0,y:-3.5}, bf_interpreter:{x:1,y:-3.5}, bf_gap_detector:{x:2,y:-3.5},
   bf_turing_complete:{x:1,y:-2.9}, bf_gap_correctness:{x:3,y:-3.5}, bf_it_from_bit:{x:4,y:-3.5},
@@ -955,8 +950,7 @@ var DIFF_STARS = {
 };
 
 // =====================================================// Markdown renderer (for CLAUDE.md modal and lessons)
-// =====================================================
-function renderMd(src) {
+// ==============================================function renderMd(src) {
   var lines = (src||"").split("\\n"), out = [], inCode = false, inList = false, listTag = "", paraLines = [];
   function flushPara() {
     if (paraLines.length > 0) {
@@ -1231,8 +1225,7 @@ function resolveTargetFile(target) {
 }
 
 // =====================================================// Header & Stats rendering (static shell — rendered once, updated on data refresh)
-// =====================================================
-function renderHeader() {
+// ==============================================function renderHeader() {
   // Skip re-render while popups are visible to avoid nuking them mid-use
   if (logoTooltipVisible || stracheyVisible) return;
   var navLinks = [
@@ -1882,8 +1875,7 @@ function renderStats() {
 }
 
 // =====================================================// Graph View
-// =====================================================
-function mergeApiData(sorrys) {
+// ==============================================function mergeApiData(sorrys) {
   if (!sorrys || !sorrys.length) return;
   var fileMap = {};
   sorrys.forEach(function(s) {
@@ -5296,8 +5288,7 @@ function showInGraph(physproofRef) {
 
 
 // =====================================================// Live View
-// =====================================================
-var ICONS = {
+// ==============================================var ICONS = {
   attempt:'\\u25b6', error:'\\u2717', insight:'\\u2726', proved:'\\u2713', stuck:'\\u23f8',
   code:'{ }', strategy:'\\u25ce', milestone:'\\u2605', build:'\\u2699', lakebuild:'\\u2692',
   session_start:'\\u2192', session_end:'\\u25a1', note:'\\u00b7', hypothesis:'\\u2690',
@@ -6089,8 +6080,7 @@ function renderLiveView() {
 }
 
 // =====================================================// Paradigm View (stub -- Phase 3 implements full rendering)
-// =====================================================
-function renderParadigmView() {
+// ==============================================function renderParadigmView() {
   var content = document.getElementById('content');
   if (!content) return;
 
@@ -6133,8 +6123,7 @@ function buildSectionSkeleton(title, trustClass) {
 }
 
 // =====================================================// Validation Results Section (Phase 5)
-// =====================================================
-var VAL_SYMBOLIC_BOUNDS = {'2*sqrt(2)': 2.828427, '2/3': 0.666667, 'sqrt(2)': 1.414214};
+// ==============================================var VAL_SYMBOLIC_BOUNDS = {'2*sqrt(2)': 2.828427, '2/3': 0.666667, 'sqrt(2)': 1.414214};
 
 function calcBarPositions(value, uncertainty, lowStr, highStr) {
   var isInfLow = false;
@@ -6402,8 +6391,7 @@ function buildParadigmSkeleton() {
 }
 
 // =====================================================// Narrative helpers (Phase 6, Plan 02)
-// =====================================================
-function buildNarrativeSection(id, heading, bodyHtml) {
+// ==============================================function buildNarrativeSection(id, heading, bodyHtml) {
   return '<div class="paradigm-narrative-section" id="nar-' + id + '">'
     + (heading
       ? '<h2 class="paradigm-narrative-heading">' + heading + '</h2>'
@@ -6637,8 +6625,7 @@ function buildNarrativeContent(data) {
 }
 
 // Code Snippet Renderer (Phase 6, Plan 03)
-// =====================================================
-function renderCodeSnippets(data) {
+// ==============================================function renderCodeSnippets(data) {
   var snippets = data.code_snippets;
   if (!snippets || snippets.length === 0) return '';
 
@@ -6688,8 +6675,7 @@ function renderCodeSnippets(data) {
 }
 
 // =====================================================// Axiom Health — Phase 7 (07-01)
-// =====================================================
-
+// ==============================================
 function renderAxiomHealth(data) {
   if (!data || !data.axiom_health) return '';
   var ah = data.axiom_health;
@@ -6966,6 +6952,343 @@ function buildHealthExpandContent(metric, data) {
   }
 
   return '<div class="health-expand-row" style="color:var(--text3)">No details available.</div>';
+// =====================================================// Empirical Coverage Map (Phase 8, Plan 01, EMP-03/EMP-04)
+// ==============================================function renderCoverageMap(data) {
+  var ec = data.empirical_coverage || {};
+  var pct = ec.coverage_pct || 0;
+  var directCount = ec.directly_validated_count || 0;
+  var transitiveCount = ec.transitively_grounded_count || 0;
+  var ungroundedCount = ec.ungrounded_count || 0;
+
+  return '<div class="coverage-hero">'
+    + '<span class="coverage-hero-number">' + pct.toFixed(1) + '%</span>'
+    + '<span class="coverage-hero-label">Empirical Coverage</span>'
+    + '<span class="coverage-hero-breakdown">'
+    + directCount + ' directly validated \u00B7 '
+    + transitiveCount + ' transitively grounded \u00B7 '
+    + ungroundedCount + ' ungrounded'
+    + '</span>'
+    + '</div>'
+    + '<div class="coverage-legend">'
+    + '<span class="coverage-legend-item"><span class="coverage-legend-dot" style="background:var(--trust-proved)"></span>Directly Validated</span>'
+    + '<span class="coverage-legend-item"><span class="coverage-legend-dot" style="background:var(--amber)"></span>Transitively Grounded</span>'
+    + '<span class="coverage-legend-item"><span class="coverage-legend-dot" style="background:var(--text-muted)"></span>Ungrounded</span>'
+    + '</div>'
+    + '<div class="coverage-graph-container"></div>';
+}
+
+function initCoverageGraph(containerEl, data) {
+  var ec = data.empirical_coverage;
+  if (!ec || !data.nodes) return null;
+
+  // Build grounding lookup sets
+  var directSet = {};
+  var transitiveSet = {};
+  (ec.directly_validated || []).forEach(function(id) { directSet[id] = true; });
+  (ec.transitively_grounded || []).forEach(function(id) { transitiveSet[id] = true; });
+
+  function groundingColor(nodeId) {
+    if (directSet[nodeId]) return 'var(--trust-proved)';
+    if (transitiveSet[nodeId]) return 'var(--amber)';
+    return 'var(--text-muted)';
+  }
+
+  // Shallow-copy nodes to avoid D3 mutation corrupting original data
+  var simNodes = data.nodes.map(function(n) {
+    return {
+      id: n.id,
+      label: n.label,
+      phase: n.phase,
+      status: n.status,
+      file: n.file,
+      blocks: n.blocks,
+      blockedBy: n.blockedBy,
+      sorry_count: n.sorry_count
+    };
+  });
+
+  // Build link data from edges
+  var simLinks = (ec.edges || []).map(function(e) {
+    return { source: e.from, target: e.to };
+  });
+
+  // Build adjacency lists for BFS path tracing
+  var adjForward = {};
+  var adjReverse = {};
+  (ec.edges || []).forEach(function(e) {
+    if (!adjForward[e.from]) adjForward[e.from] = [];
+    adjForward[e.from].push(e.to);
+    if (!adjReverse[e.to]) adjReverse[e.to] = [];
+    adjReverse[e.to].push(e.from);
+  });
+
+  // SVG setup
+  var w = containerEl.clientWidth || 600;
+  var h = 450;
+
+  var svg = d3.select(containerEl).append('svg')
+    .attr('class', 'coverage-graph')
+    .attr('viewBox', '0 0 ' + w + ' ' + h)
+    .attr('role', 'img')
+    .attr('aria-label', 'Empirical coverage map: physics nodes colored by experimental grounding')
+    .attr('preserveAspectRatio', 'xMidYMid meet')
+    .style('width', '100%')
+    .style('max-height', h + 'px');
+
+  // SVG glow filter for highlighted path nodes (D-03)
+  var defs = svg.append('defs');
+  var glowFilter = defs.append('filter').attr('id', 'coverage-glow');
+  glowFilter.append('feGaussianBlur').attr('stdDeviation', '3').attr('result', 'glow');
+  glowFilter.append('feMerge')
+    .selectAll('feMergeNode')
+    .data(['glow', 'SourceGraphic'])
+    .join('feMergeNode')
+    .attr('in', function(d) { return d; });
+
+  // Force simulation
+  var simulation = d3.forceSimulation(simNodes)
+    .force('link', d3.forceLink(simLinks).id(function(d) { return d.id; }).distance(45))
+    .force('charge', d3.forceManyBody().strength(-80))
+    .force('center', d3.forceCenter(w / 2, h / 2))
+    .force('collide', d3.forceCollide(14));
+
+  // Draw links
+  var link = svg.append('g')
+    .attr('class', 'coverage-links')
+    .selectAll('line')
+    .data(simLinks)
+    .join('line')
+    .attr('stroke', 'var(--edge-default)')
+    .attr('stroke-width', 1)
+    .attr('stroke-opacity', 0.3);
+
+  // Draw nodes
+  var node = svg.append('g')
+    .attr('class', 'coverage-nodes')
+    .selectAll('circle')
+    .data(simNodes)
+    .join('circle')
+    .attr('r', 5)
+    .attr('fill', function(d) { return groundingColor(d.id); })
+    .attr('stroke', function(d) { return groundingColor(d.id); })
+    .attr('stroke-width', 1)
+    .attr('stroke-opacity', 0.6)
+    .style('cursor', 'pointer');
+
+  // Draw labels only for grounded nodes (avoid clutter from 112 grey nodes)
+  var labelNodes = simNodes.filter(function(d) {
+    return directSet[d.id] || transitiveSet[d.id];
+  });
+  var labels = svg.append('g')
+    .attr('class', 'coverage-labels')
+    .selectAll('text')
+    .data(labelNodes)
+    .join('text')
+    .text(function(d) { return truncateLabel(d.label, 10); })
+    .attr('font-size', '7px')
+    .attr('fill', 'var(--text-dim)')
+    .attr('text-anchor', 'middle')
+    .attr('dy', 12)
+    .attr('pointer-events', 'none')
+    .attr('opacity', 0.7);
+
+  // Tick update function
+  function tickUpdate() {
+    link
+      .attr('x1', function(d) { return d.source.x; })
+      .attr('y1', function(d) { return d.source.y; })
+      .attr('x2', function(d) { return d.target.x; })
+      .attr('y2', function(d) { return d.target.y; });
+    node
+      .attr('cx', function(d) { return d.x; })
+      .attr('cy', function(d) { return d.y; });
+    labels
+      .attr('x', function(d) { return d.x; })
+      .attr('y', function(d) { return d.y; });
+  }
+
+  // Reduced motion handling
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) {
+    for (var i = 0; i < 200; i++) simulation.tick();
+    simulation.stop();
+    tickUpdate();
+  } else {
+    simulation.on('tick', tickUpdate);
+  }
+
+  // Hover tooltip for all nodes
+  var tip = ensureTooltip();
+  node.on('mouseover', (function(dSet, tSet) {
+    return function(event, d) {
+      var status = dSet[d.id] ? 'Directly Validated' : tSet[d.id] ? 'Transitively Grounded' : 'Ungrounded';
+      tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
+        + 'Grounding: ' + status + '<br>'
+        + 'Phase: ' + d.phase + '<br>'
+        + 'Sorrys: ' + (d.sorry_count || 0);
+      tip.style.left = (event.clientX + 12) + 'px';
+      tip.style.top = (event.clientY - 10) + 'px';
+      tip.style.opacity = '1';
+    };
+  })(directSet, transitiveSet));
+
+  node.on('mouseout', function() {
+    tip.style.opacity = '0';
+  });
+
+  node.on('mousemove', function(event) {
+    tip.style.left = (event.clientX + 12) + 'px';
+    tip.style.top = (event.clientY - 10) + 'px';
+  });
+
+  // Click handler for path highlighting (Task 2 wires this up)
+  node.on('click', (function(dSet, tSet, adjR, adjF) {
+    return function(event, d) {
+      event.stopPropagation();
+      if (dSet[d.id]) {
+        // Directly validated: just highlight this node with glow
+        resetCoverageHighlight(node, link, labels, groundingColor);
+        node.filter(function(n) { return n.id === d.id; })
+          .transition().duration(300)
+          .attr('r', 8)
+          .attr('stroke-width', 3)
+          .attr('stroke', 'var(--trust-proved)')
+          .attr('stroke-opacity', 1)
+          .attr('filter', 'url(#coverage-glow)');
+        tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
+          + '<span style="color:var(--trust-proved)">Directly Validated</span><br>'
+          + 'File: ' + esc(d.file || 'N/A') + '<br>'
+          + 'Sorrys: ' + (d.sorry_count || 0);
+        tip.style.left = (event.clientX + 12) + 'px';
+        tip.style.top = (event.clientY - 10) + 'px';
+        tip.style.opacity = '1';
+      } else if (tSet[d.id]) {
+        // Transitively grounded: BFS to nearest directly validated node
+        var pathIds = bfsCoveragePath(d.id, dSet, adjR);
+        if (pathIds) {
+          highlightCoveragePath(pathIds, node, link, labels, groundingColor);
+          tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
+            + '<span style="color:var(--amber)">Transitively Grounded</span><br>'
+            + 'Path length: ' + pathIds.length + ' nodes to experiment';
+        } else {
+          tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
+            + '<span style="color:var(--amber)">Transitively Grounded</span><br>'
+            + 'No direct path to experiment found';
+        }
+        tip.style.left = (event.clientX + 12) + 'px';
+        tip.style.top = (event.clientY - 10) + 'px';
+        tip.style.opacity = '1';
+      } else {
+        // Ungrounded: show what is needed
+        var blockedBy = (d.blockedBy || []);
+        var blockerText = blockedBy.length > 0
+          ? '<br>Blocked by: ' + blockedBy.slice(0, 5).map(function(b) { return esc(b); }).join(', ')
+            + (blockedBy.length > 5 ? ' (+' + (blockedBy.length - 5) + ' more)' : '')
+          : '';
+        tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
+          + '<span style="color:var(--text-muted)">Ungrounded</span><br>'
+          + 'Needs: TestablePrediction instance connecting to experimental data'
+          + blockerText;
+        tip.style.left = (event.clientX + 12) + 'px';
+        tip.style.top = (event.clientY - 10) + 'px';
+        tip.style.opacity = '1';
+      }
+    };
+  })(directSet, transitiveSet, adjReverse, adjForward));
+
+  // Click-away reset: clicking SVG background resets all
+  svg.on('click', function(event) {
+    if (event.target.tagName === 'circle') return;
+    resetCoverageHighlight(node, link, labels, groundingColor);
+    tip.style.opacity = '0';
+  });
+
+  return simulation;
+}
+
+function bfsCoveragePath(startId, targetSet, adj) {
+  var visited = {};
+  var parent = {};
+  var queue = [startId];
+  visited[startId] = true;
+
+  while (queue.length > 0) {
+    var current = queue.shift();
+    if (current !== startId && targetSet[current]) {
+      // Reconstruct path
+      var path = [];
+      var c = current;
+      while (c) { path.push(c); c = parent[c]; }
+      return path.reverse();
+    }
+    var neighbors = adj[current] || [];
+    for (var i = 0; i < neighbors.length; i++) {
+      var neighbor = neighbors[i];
+      if (!visited[neighbor]) {
+        visited[neighbor] = true;
+        parent[neighbor] = current;
+        queue.push(neighbor);
+      }
+    }
+  }
+  return null;
+}
+
+function highlightCoveragePath(pathIds, node, link, labels, groundingColor) {
+  var pathSet = {};
+  pathIds.forEach(function(id) { pathSet[id] = true; });
+
+  // Dim everything
+  node.transition().duration(200)
+    .attr('opacity', 0.15)
+    .attr('r', 5)
+    .attr('filter', null);
+  link.transition().duration(200)
+    .attr('stroke-opacity', 0.05);
+  labels.transition().duration(200)
+    .attr('opacity', 0.1);
+
+  // Highlight path nodes with glow (D-03)
+  node.filter(function(d) { return pathSet[d.id]; })
+    .transition().duration(300)
+    .attr('opacity', 1)
+    .attr('r', 8)
+    .attr('fill', 'var(--trust-proved)')
+    .attr('stroke', 'var(--trust-proved)')
+    .attr('stroke-width', 2)
+    .attr('stroke-opacity', 1)
+    .attr('filter', 'url(#coverage-glow)');
+
+  // Highlight path links
+  link.filter(function(d) {
+    var sId = typeof d.source === 'object' ? d.source.id : d.source;
+    var tId = typeof d.target === 'object' ? d.target.id : d.target;
+    return pathSet[sId] && pathSet[tId];
+  })
+    .transition().duration(300)
+    .attr('stroke-opacity', 0.8)
+    .attr('stroke', 'var(--trust-proved)');
+
+  // Show labels for path nodes
+  labels.filter(function(d) { return pathSet[d.id]; })
+    .transition().duration(300)
+    .attr('opacity', 1);
+}
+
+function resetCoverageHighlight(node, link, labels, groundingColor) {
+  node.transition().duration(200)
+    .attr('opacity', 1)
+    .attr('r', 5)
+    .attr('fill', function(d) { return groundingColor(d.id); })
+    .attr('stroke', function(d) { return groundingColor(d.id); })
+    .attr('stroke-width', 1)
+    .attr('stroke-opacity', 0.6)
+    .attr('filter', null);
+  link.transition().duration(200)
+    .attr('stroke-opacity', 0.3)
+    .attr('stroke', 'var(--edge-default)');
+  labels.transition().duration(200)
+    .attr('opacity', 0.7);
 }
 
 function renderParadigmContent(content, data) {
@@ -7008,8 +7331,16 @@ function renderParadigmContent(content, data) {
     + buildContentSection('Trust Hierarchy', 'trust-kernel', 'Loaded \u2014 Phase 6 renders trust pyramid here', 'trust-hierarchy')
     + buildContentSection('Empirical Coverage', 'trust-mathlib', 'Loaded \u2014 Phase 7 renders coverage map here', 'empirical-coverage')
     + buildContentSection('Axiom Health', 'trust-sorry', renderAxiomHealth(data), 'axiom-health')
+    + buildContentSection('Empirical Coverage', 'trust-mathlib', renderCoverageMap(data), 'empirical-coverage')
+    + buildContentSection('Axiom Health', 'trust-sorry', 'Loaded \u2014 Phase 8 renders axiom health here', 'axiom-health')
     + '</div>'
     + '</div>';
+
+  // Mount D3 coverage graph after innerHTML is set (Phase 8, EMP-03)
+  var coverageContainer = content.querySelector('#empirical-coverage .coverage-graph-container');
+  if (coverageContainer && data.empirical_coverage && data.nodes) {
+    initCoverageGraph(coverageContainer, data);
+  }
 
   // Event delegation for validation cards + tradition card links
   content.addEventListener('click', function(e) {
@@ -7079,8 +7410,7 @@ function buildContentSection(title, trustClass, placeholder, sectionId) {
 }
 
 // =====================================================// Router & Navigation
-// =====================================================
-function navigateTo(viewId) {
+// ==============================================function navigateTo(viewId) {
   // "journals" is a phone-only sub-view of live — show only journal panel
   var mobileSubView = null;
   if (viewId === 'journals') {
@@ -7120,8 +7450,7 @@ function navigateTo(viewId) {
 }
 
 // =====================================================// Learn View
-// =====================================================
-var LEARN_DIAGRAMS = [
+// ==============================================var LEARN_DIAGRAMS = [
   {name:"yang-mills-overview",title:"Yang-Mills Mass Gap",desc:"The Clay Millennium Prize Problem: two attack strategies, three requirements, and why it matters for the universe.",tags:["target","physics"]},
   {name:"spectral-theory-tower",title:"Spectral Theory Tower",desc:"The hierarchy from unbounded operators to Stone\u2019s theorem \u2014 the critical path to defining the mass gap.",tags:["analysis"]},
   {name:"fiber-bundle-anatomy",title:"Fiber Bundle Anatomy",desc:"Principal G-bundles, connections, curvature, and gauge transformations \u2014 the geometric language of forces.",tags:["geometry"]},
@@ -7438,8 +7767,7 @@ function escHtml(s) {
 }
 
 // =====================================================// Data View — Experimental Physics Validation Suite
-// =====================================================
-// Bundled reference datasets -- injected from server-side bundled-data.js module
+// ==============================================// Bundled reference datasets -- injected from server-side bundled-data.js module
 // Avoids duplication: single source of truth in dashboard/src/lib/bundled-data.js
 var PHYS_DATASETS = ${JSON.stringify(BUNDLED_DATA)};
 
@@ -9143,8 +9471,7 @@ function renderErrorBars(containerEl, evidence) {
 }
 
 // =====================================================// Contradiction Detector — "What if this violated the bound?"
-// =====================================================
-var HUMAN_IMPACT_SUMMARIES = {
+// ==============================================var HUMAN_IMPACT_SUMMARIES = {
   'mass-gap': 'The mass of your body depends on this gap existing. Without it, protons would have no mass, atoms could not form, and you would not exist.',
   'bell-nonlocality': "Quantum encryption, MRI scanners, and transistors all depend on quantum correlations being real. If Bell's theorem failed, the technology you're reading this on might not work.",
   'bekenstein-info': 'If information had no physical limits, black holes could destroy information forever. The consistency of physics itself -- past predicting future -- depends on this bound.',
@@ -9896,8 +10223,7 @@ function initMassGapAnimation(containerEl) {
 }
 
 // =====================================================// Explorer Mode — Full Dataset Browser
-// =====================================================
-function renderExplorerView(sorryDb) {
+// ==============================================function renderExplorerView(sorryDb) {
   var html = '<div class="explorer-layout">'
     + '<div style="margin-bottom:20px">'
     + '<h2 class="data-section-title">Dataset Explorer</h2>'
@@ -10291,8 +10617,7 @@ window.addEventListener('hashchange', function() {
 });
 
 // =====================================================// Data fetching & initialization
-// =====================================================
-async function fetchData(retries) {
+// ==============================================async function fetchData(retries) {
   if (retries === undefined) retries = 2;
   try {
     var [resp, refResp, narrResp] = await Promise.all([

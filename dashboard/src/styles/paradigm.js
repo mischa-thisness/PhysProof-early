@@ -912,6 +912,64 @@ export const PARADIGM_CSS = `
   }
   .health-card-label {
     font-size: 13px;
+/* ===================================================   R. Empirical coverage map (Phase 8, Plan 01, EMP-03)
+   ========================================================== */
+.coverage-hero {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.coverage-hero-number {
+  display: block;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--trust-proved);
+  line-height: 1.1;
+}
+.coverage-hero-label {
+  display: block;
+  font-size: 16px;
+  color: var(--text2);
+  margin-top: 4px;
+}
+.coverage-hero-breakdown {
+  font-size: 13px;
+  color: var(--text3);
+  margin-top: 8px;
+}
+.coverage-legend {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 12px;
+  font-size: 12px;
+  color: var(--text3);
+}
+.coverage-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.coverage-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.coverage-graph-container {
+  min-height: 350px;
+  position: relative;
+}
+.coverage-graph {
+  display: block;
+}
+
+/* R2. Coverage map mobile overrides (Phase 8, Plan 01) */
+@media (max-width: 768px) {
+  .coverage-hero-number {
+    font-size: 32px;
+  }
+  .coverage-graph-container {
+    min-height: 280px;
   }
 }
 `;
