@@ -1,15 +1,13 @@
 // Paradigm view styles — confidence gradient, shimmer skeleton, two-column layout
 export const PARADIGM_CSS = `
-/* ==========================================================
-   A. Shimmer keyframe animation (D-07, D-08)
+/* ===================================================   A. Shimmer keyframe animation (D-07, D-08)
    ========================================================== */
 @keyframes paradigm-shimmer {
   0%   { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
 
-/* ==========================================================
-   B. Skeleton bar classes (D-07)
+/* ===================================================   B. Skeleton bar classes (D-07)
    ========================================================== */
 .paradigm-skeleton-bar {
   background: linear-gradient(
@@ -51,8 +49,7 @@ export const PARADIGM_CSS = `
   border-radius: 12px;
 }
 
-/* ==========================================================
-   C. Skeleton-to-content fade transition (D-09)
+/* ===================================================   C. Skeleton-to-content fade transition (D-09)
    ========================================================== */
 .paradigm-section {
   position: relative;
@@ -76,8 +73,7 @@ export const PARADIGM_CSS = `
   opacity: 1;
 }
 
-/* ==========================================================
-   D. Two-column grid layout (D-01)
+/* ===================================================   D. Two-column grid layout (D-01)
    ========================================================== */
 .paradigm-view {
   display: grid;
@@ -102,8 +98,7 @@ export const PARADIGM_CSS = `
   gap: 24px;
 }
 
-/* ==========================================================
-   E. Section containers (D-03)
+/* ===================================================   E. Section containers (D-03)
    ========================================================== */
 .paradigm-section {
   background: var(--bg1);
@@ -165,8 +160,7 @@ export const PARADIGM_CSS = `
   margin-bottom: 0;
 }
 
-/* ==========================================================
-   F. Hero/narrative styling
+/* ===================================================   F. Hero/narrative styling
    ========================================================== */
 .paradigm-hero-title {
   font-size: 28px;
@@ -240,8 +234,7 @@ export const PARADIGM_CSS = `
   color: var(--trust-sorry);
 }
 
-/* ==========================================================
-   G. Trust color utility classes (TRUST-04)
+/* ===================================================   G. Trust color utility classes (TRUST-04)
    ========================================================== */
 /* Text */
 .trust-kernel    { color: var(--trust-kernel); }
@@ -275,8 +268,7 @@ export const PARADIGM_CSS = `
 .trust-unplanned-indicator { background: var(--trust-unplanned); }
 .trust-poisoned-indicator  { background: var(--trust-poisoned); }
 
-/* ==========================================================
-   G2. Tradition cards (Phase 6, Plan 02, D-05)
+/* ===================================================   G2. Tradition cards (Phase 6, Plan 02, D-05)
    ========================================================== */
 .tradition-cards {
   display: flex;
@@ -348,8 +340,7 @@ export const PARADIGM_CSS = `
   text-decoration: underline;
 }
 
-/* ==========================================================
-   H. Mobile collapse (D-01, INFRA-05)
+/* ===================================================   H. Mobile collapse (D-01, INFRA-05)
    ========================================================== */
 @media (max-width: 768px) {
   .paradigm-view {
@@ -371,8 +362,7 @@ export const PARADIGM_CSS = `
   }
 }
 
-/* ==========================================================
-   I. Validation hero (Phase 5, EMP-06)
+/* ===================================================   I. Validation hero (Phase 5, EMP-06)
    ========================================================== */
 .val-hero {
   text-align: center;
@@ -397,8 +387,7 @@ export const PARADIGM_CSS = `
   margin-top: 8px;
 }
 
-/* ==========================================================
-   J. Validation card grid (Phase 5, D-01)
+/* ===================================================   J. Validation card grid (Phase 5, D-01)
    ========================================================== */
 .val-card-grid {
   display: grid;
@@ -407,8 +396,7 @@ export const PARADIGM_CSS = `
   margin-top: 16px;
 }
 
-/* ==========================================================
-   K. Validation file card (Phase 5, D-01, D-03)
+/* ===================================================   K. Validation file card (Phase 5, D-01, D-03)
    ========================================================== */
 .val-file-card {
   background: var(--bg2);
@@ -437,8 +425,7 @@ export const PARADIGM_CSS = `
   padding: 0 16px 16px;
 }
 
-/* ==========================================================
-   L. Validation badges (Phase 5, D-03, D-06)
+/* ===================================================   L. Validation badges (Phase 5, D-03, D-06)
    ========================================================== */
 .val-pass-icon {
   color: var(--trust-proved);
@@ -473,8 +460,7 @@ export const PARADIGM_CSS = `
   transform: rotate(180deg);
 }
 
-/* ==========================================================
-   M. Experiment row (Phase 5, EMP-02)
+/* ===================================================   M. Experiment row (Phase 5, EMP-02)
    ========================================================== */
 .val-experiment {
   padding: 12px 0;
@@ -509,8 +495,7 @@ export const PARADIGM_CSS = `
   text-decoration: underline;
 }
 
-/* ==========================================================
-   N. Confidence interval bar (Phase 5, D-04)
+/* ===================================================   N. Confidence interval bar (Phase 5, D-04)
    ========================================================== */
 .val-ci-bar {
   position: relative;
@@ -556,8 +541,7 @@ export const PARADIGM_CSS = `
   margin-top: 2px;
 }
 
-/* ==========================================================
-   O. Validation mobile overrides (Phase 5)
+/* ===================================================   O. Validation mobile overrides (Phase 5)
    ========================================================== */
 @media (max-width: 700px) {
   .val-card-grid {
@@ -568,8 +552,7 @@ export const PARADIGM_CSS = `
   }
 }
 
-/* ==========================================================
-   P. Trust Pyramid (04-01 -- restored from ada8fc1c)
+/* ===================================================   P. Trust Pyramid (04-01 -- restored from ada8fc1c)
    ========================================================== */
 .trust-pyramid {
   max-width: 600px;
@@ -737,5 +720,85 @@ export const PARADIGM_CSS = `
 @media (max-width: 599px) {
   .trust-slide-panel { bottom: 52px; }
   .trust-slide-scrim.visible { bottom: 52px; }
+   P. Lean syntax highlighting (Phase 6, Plan 03, D-08)
+   ========================================================== */
+.lean-code {
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  white-space: pre;
+  margin: 8px 0;
+  color: var(--text);
+}
+.lean-code code {
+  font-family: inherit;
+  font-size: inherit;
+}
+.lean-kw      { color: light-dark(#7b3294, #b48ead); }
+.lean-type    { color: light-dark(#1a6e6e, #2aa198); }
+.lean-name    { color: var(--heading-color); font-weight: 600; }
+.lean-comment { color: var(--text3); font-style: italic; }
+.lean-string  { color: light-dark(#4a8c3f, #73c055); }
+.lean-num     { color: light-dark(#b8860b, #daa520); }
+.lean-tactic  { color: light-dark(#7b3294, #b48ead); opacity: 0.85; }
+.lean-op      { color: var(--text2); }
+
+/* Annotation callouts */
+.lean-annotation {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text2);
+  border-left: 2px solid var(--trust-mathlib);
+  padding: 4px 0 4px 12px;
+  margin: 4px 0 16px;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+/* Snippet header (trust badge + source file) */
+.lean-snippet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.lean-snippet-trust {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.lean-snippet-trust[data-level="0"] { background: color-mix(in srgb, var(--trust-kernel) 15%, transparent); color: var(--trust-kernel); }
+.lean-snippet-trust[data-level="1"] { background: color-mix(in srgb, var(--trust-mathlib) 15%, transparent); color: var(--trust-mathlib); }
+.lean-snippet-trust[data-level="2"] { background: color-mix(in srgb, var(--trust-sorry) 15%, transparent); color: var(--trust-sorry); }
+.lean-snippet-trust[data-level="3"] { background: color-mix(in srgb, var(--trust-proved) 15%, transparent); color: var(--trust-proved); }
+.lean-snippet-trust[data-level="5"] { background: color-mix(in srgb, var(--trust-kernel) 15%, transparent); color: var(--trust-kernel); }
+.lean-snippet-source {
+  font-size: 11px;
+  color: var(--text3);
+}
+
+/* Snippet wrapper */
+.lean-snippet {
+  margin-bottom: 20px;
+}
+
+/* ===================================================   Q. Lean snippet mobile overrides (Phase 6, Plan 03)
+   ========================================================== */
+@media (max-width: 768px) {
+  .lean-code {
+    font-size: 11px;
+    padding: 8px 12px;
+  }
+  .lean-snippet-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
 }
 `;

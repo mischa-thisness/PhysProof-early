@@ -305,10 +305,8 @@ const HTML_BODY = `
 </div>
 
 <script>
-// ============================================================
-// Focus trap and modal management (accessibility)
-// ============================================================
-
+// =====================================================// Focus trap and modal management (accessibility)
+// =====================================================
 function trapFocus(modalEl, triggerEl) {
   var FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
   function getFocusable() { return modalEl.querySelectorAll(FOCUSABLE); }
@@ -363,10 +361,8 @@ function closeModal(modalId) {
   releaseFocusTrap(modal);
 }
 
-// ============================================================
-// Theme toggle: 3-state cycle (dark -> light -> auto)
-// ============================================================
-
+// =====================================================// Theme toggle: 3-state cycle (dark -> light -> auto)
+// =====================================================
 function cycleTheme() {
   var html = document.documentElement;
   var current = html.getAttribute('data-theme');
@@ -409,10 +405,8 @@ function applyThemeTransition() {
   }, 300);
 }
 
-// ============================================================
-// Shared constants and helpers
-// ============================================================
-
+// =====================================================// Shared constants and helpers
+// =====================================================
 var STATUS_COLORS = {
   done: "var(--status-done)", ready: "var(--status-ready)", open: "var(--status-open)",
   blocked: "var(--status-blocked)", stuck: "var(--status-stuck)", "in-progress": "var(--status-in-progress)",
@@ -695,10 +689,8 @@ var STATUS_ICONS = {
   planned: "\\u25A1",
 };
 
-// ============================================================
-// Global state
-// ============================================================
-
+// =====================================================// Global state
+// =====================================================
 var APP = { data: null, view: 'graph', selectedNode: null, searchMode: false };
 function syncAPP() { APP.data = appData; APP.view = currentView; APP.selectedNode = selectedNode; APP.searchMode = _searchMode; }
 var appData = null;
@@ -727,10 +719,8 @@ var VIEW_TITLES = {
 };
 var VIEW_IDS = { '/': 'graph', '/live': 'live', '/learn': 'learn', '/data': 'data', '/paradigm': 'paradigm' };
 
-// ============================================================
-// Graph data — layout, fallbacks & node builder
-// ============================================================
-
+// =====================================================// Graph data — layout, fallbacks & node builder
+// =====================================================
 // Layout coordinates (rendering concern only — kept in dashboard)
 var NODE_LAYOUT = {
   bf_syntax:{x:0,y:-3.5}, bf_interpreter:{x:1,y:-3.5}, bf_gap_detector:{x:2,y:-3.5},
@@ -964,10 +954,8 @@ var DIFF_STARS = {
   easy: "\u2605",
 };
 
-// ============================================================
-// Markdown renderer (for CLAUDE.md modal and lessons)
-// ============================================================
-
+// =====================================================// Markdown renderer (for CLAUDE.md modal and lessons)
+// =====================================================
 function renderMd(src) {
   var lines = (src||"").split("\\n"), out = [], inCode = false, inList = false, listTag = "", paraLines = [];
   function flushPara() {
@@ -1123,10 +1111,8 @@ function inlineMd(s) {
 
 function trunc(s, n) { return s.length > n ? s.slice(0, n-1) + "\\u2026" : s; }
 
-// ============================================================
-// @experiment block parser + renderer for node inspection panel
-// ============================================================
-function parseExperimentBlock(bodyText) {
+// =====================================================// @experiment block parser + renderer for node inspection panel
+// =====================================================function parseExperimentBlock(bodyText) {
   // Extract /- @experiment ... -/ block from body text
   var match = bodyText.match(/\\/- @experiment\\s*\\n([\\s\\S]*?)(?:-\\/|$)/);
   if (!match) return [];
@@ -1217,10 +1203,8 @@ function getNodeExperiments(node) {
   return result;
 }
 
-// ============================================================
-// Target → source file resolution (shared by graph + live views)
-// ============================================================
-var _sorryFileMap = {};
+// =====================================================// Target → source file resolution (shared by graph + live views)
+// =====================================================var _sorryFileMap = {};
 var _nodeIdFileMap = {};
 function rebuildTargetFileMaps(allSorrys) {
   _sorryFileMap = {};
@@ -1246,10 +1230,8 @@ function resolveTargetFile(target) {
   return null;
 }
 
-// ============================================================
-// Header & Stats rendering (static shell — rendered once, updated on data refresh)
-// ============================================================
-
+// =====================================================// Header & Stats rendering (static shell — rendered once, updated on data refresh)
+// =====================================================
 function renderHeader() {
   // Skip re-render while popups are visible to avoid nuking them mid-use
   if (logoTooltipVisible || stracheyVisible) return;
@@ -1899,10 +1881,8 @@ function renderStats() {
   }
 }
 
-// ============================================================
-// Graph View
-// ============================================================
-
+// =====================================================// Graph View
+// =====================================================
 function mergeApiData(sorrys) {
   if (!sorrys || !sorrys.length) return;
   var fileMap = {};
@@ -5314,10 +5294,8 @@ function showInGraph(physproofRef) {
 }
 
 
-// ============================================================
-// Live View
-// ============================================================
-
+// =====================================================// Live View
+// =====================================================
 var ICONS = {
   attempt:'\\u25b6', error:'\\u2717', insight:'\\u2726', proved:'\\u2713', stuck:'\\u23f8',
   code:'{ }', strategy:'\\u25ce', milestone:'\\u2605', build:'\\u2699', lakebuild:'\\u2692',
@@ -6227,10 +6205,8 @@ function renderLiveView() {
 
 }
 
-// ============================================================
-// Paradigm View (stub -- Phase 3 implements full rendering)
-// ============================================================
-
+// =====================================================// Paradigm View (stub -- Phase 3 implements full rendering)
+// =====================================================
 function renderParadigmView() {
   var content = document.getElementById('content');
   if (!content) return;
@@ -6273,10 +6249,8 @@ function buildSectionSkeleton(title, trustClass) {
     + '</div>';
 }
 
-// ============================================================
-// Validation Results Section (Phase 5)
-// ============================================================
-
+// =====================================================// Validation Results Section (Phase 5)
+// =====================================================
 var VAL_SYMBOLIC_BOUNDS = {'2*sqrt(2)': 2.828427, '2/3': 0.666667, 'sqrt(2)': 1.414214};
 
 function calcBarPositions(value, uncertainty, lowStr, highStr) {
@@ -6544,10 +6518,8 @@ function buildParadigmSkeleton() {
     + '</div>';
 }
 
-// ============================================================
-// Narrative helpers (Phase 6, Plan 02)
-// ============================================================
-
+// =====================================================// Narrative helpers (Phase 6, Plan 02)
+// =====================================================
 function buildNarrativeSection(id, heading, bodyHtml) {
   return '<div class="paradigm-narrative-section" id="nar-' + id + '">'
     + (heading
@@ -6779,6 +6751,55 @@ function buildNarrativeContent(data) {
   );
 
   return sec1 + sec2 + sec3 + buildTraditionCards(data) + sec4 + sec5;
+// Code Snippet Renderer (Phase 6, Plan 03)
+// =====================================================
+function renderCodeSnippets(data) {
+  var snippets = data.code_snippets;
+  if (!snippets || snippets.length === 0) return '';
+
+  var doneCount = data.axiom_health ? data.axiom_health.done_count || 0 : 0;
+  var html = '<div class="paradigm-narrative-section" id="nar-snippets">'
+    + '<h2 class="paradigm-narrative-heading" style="font-size:18px;font-weight:700;'
+    + 'color:var(--heading-color);margin:0 0 12px">What Verified Physics Looks Like</h2>'
+    + '<p style="font-size:14px;color:var(--text2);margin:0 0 16px;line-height:1.6">'
+    + 'Each snippet below is real code from the PhysProof codebase. '
+    + 'The syntax highlighting shows the structure: '
+    + '<span style="color:light-dark(#7b3294,#b48ead)">keywords</span>, '
+    + '<span style="color:light-dark(#1a6e6e,#2aa198)">types</span>, '
+    + '<span style="font-weight:600">declaration names</span>. '
+    + 'The annotations explain what each snippet does for a non-Lean audience.'
+    + '</p>';
+
+  for (var i = 0; i < snippets.length; i++) {
+    var s = snippets[i];
+    var sourceLabel = s.source_file === 'conceptual'
+      ? 'Lean kernel'
+      : s.source_file.replace('PhysProof/', '');
+
+    html += '<div class="lean-snippet">'
+      + '<div class="lean-snippet-header">'
+      + '<span class="lean-snippet-trust" data-level="' + s.trust_level + '">'
+      + 'L' + s.trust_level + ' \u2014 ' + s.trust_label + '</span>'
+      + '<span class="lean-snippet-source">' + sourceLabel + '</span>'
+      + '</div>'
+      + '<pre class="lean-code"><code>' + s.code + '</code></pre>';
+
+    // Render annotations
+    if (s.annotations) {
+      for (var j = 0; j < s.annotations.length; j++) {
+        var ann = s.annotations[j];
+        var text = ann.text;
+        // Replace {done_count} placeholder with live data
+        text = text.replace(/\{done_count\}/g, String(doneCount));
+        html += '<div class="lean-annotation">' + text + '</div>';
+      }
+    }
+
+    html += '</div>';
+  }
+
+  html += '</div>';
+  return html;
 }
 
 function renderParadigmContent(content, data) {
@@ -6789,6 +6810,8 @@ function renderParadigmContent(content, data) {
 
   if (data.validation_results) {
     validationCount = data.validation_results.length || 0;
+  if (data.validation_results && data.validation_results.length) {
+    validationCount = data.validation_results.length;
   }
   if (data.axiom_health) {
     doneCount = data.axiom_health.done_count || 0;
@@ -6806,12 +6829,15 @@ function renderParadigmContent(content, data) {
     ? '<div class="paradigm-freshness">Data generated: ' + generatedAt + '</div>'
     : '';
 
+  var snippetsHtml = renderCodeSnippets(data);
+
   content.innerHTML = '<div class="paradigm-view">'
     + '<div class="paradigm-narrative">'
     + '<h1 class="paradigm-hero-title">Empirically-Certified Formal Physics</h1>'
     + '<p class="paradigm-hero-subtitle">' + subtitleText + '</p>'
     + freshness
     + buildNarrativeContent(data)
+    + snippetsHtml
     + '</div>'
     + '<div class="paradigm-data-panels">'
     + buildContentSection('Validation Results', 'trust-proved', renderValidationResults(data), 'validation-results')
@@ -6857,10 +6883,8 @@ function buildContentSection(title, trustClass, placeholder, sectionId) {
     + '</div>';
 }
 
-// ============================================================
-// Router & Navigation
-// ============================================================
-
+// =====================================================// Router & Navigation
+// =====================================================
 function navigateTo(viewId) {
   // "journals" is a phone-only sub-view of live — show only journal panel
   var mobileSubView = null;
@@ -6900,10 +6924,8 @@ function navigateTo(viewId) {
   renderCurrentView();
 }
 
-// ============================================================
-// Learn View
-// ============================================================
-
+// =====================================================// Learn View
+// =====================================================
 var LEARN_DIAGRAMS = [
   {name:"yang-mills-overview",title:"Yang-Mills Mass Gap",desc:"The Clay Millennium Prize Problem: two attack strategies, three requirements, and why it matters for the universe.",tags:["target","physics"]},
   {name:"spectral-theory-tower",title:"Spectral Theory Tower",desc:"The hierarchy from unbounded operators to Stone\u2019s theorem \u2014 the critical path to defining the mass gap.",tags:["analysis"]},
@@ -7220,10 +7242,8 @@ function escHtml(s) {
   return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-// ============================================================
-// Data View — Experimental Physics Validation Suite
-// ============================================================
-
+// =====================================================// Data View — Experimental Physics Validation Suite
+// =====================================================
 // Bundled reference datasets -- injected from server-side bundled-data.js module
 // Avoids duplication: single source of truth in dashboard/src/lib/bundled-data.js
 var PHYS_DATASETS = ${JSON.stringify(BUNDLED_DATA)};
@@ -8927,10 +8947,8 @@ function renderErrorBars(containerEl, evidence) {
     .text(function(d) { return d.label.length > 20 ? d.label.slice(0, 18) + '\u2026' : d.label; });
 }
 
-// ============================================================
-// Contradiction Detector — "What if this violated the bound?"
-// ============================================================
-
+// =====================================================// Contradiction Detector — "What if this violated the bound?"
+// =====================================================
 var HUMAN_IMPACT_SUMMARIES = {
   'mass-gap': 'The mass of your body depends on this gap existing. Without it, protons would have no mass, atoms could not form, and you would not exist.',
   'bell-nonlocality': "Quantum encryption, MRI scanners, and transistors all depend on quantum correlations being real. If Bell's theorem failed, the technology you're reading this on might not work.",
@@ -9682,10 +9700,8 @@ function initMassGapAnimation(containerEl) {
   }
 }
 
-// ============================================================
-// Explorer Mode — Full Dataset Browser
-// ============================================================
-
+// =====================================================// Explorer Mode — Full Dataset Browser
+// =====================================================
 function renderExplorerView(sorryDb) {
   var html = '<div class="explorer-layout">'
     + '<div style="margin-bottom:20px">'
@@ -10079,10 +10095,8 @@ window.addEventListener('hashchange', function() {
   // Data view no longer has narrative/explorer toggle
 });
 
-// ============================================================
-// Data fetching & initialization
-// ============================================================
-
+// =====================================================// Data fetching & initialization
+// =====================================================
 async function fetchData(retries) {
   if (retries === undefined) retries = 2;
   try {
@@ -10430,10 +10444,8 @@ function loadReadme() {
   }).catch(function(){});
 }
 
-// ============================================================
-// Analytics modal
-// ============================================================
-var analyticsCache = {};
+// =====================================================// Analytics modal
+// =====================================================var analyticsCache = {};
 
 function showAnalytics() {
   openModal('analytics-modal');
