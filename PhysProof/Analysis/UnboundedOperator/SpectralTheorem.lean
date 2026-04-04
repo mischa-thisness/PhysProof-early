@@ -2248,22 +2248,52 @@ private theorem norm_integralBounded_le (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C) (hf : ∀ t, ‖f t‖ ≤ C)
     (hf_bdd : ∃ C, ∀ t, ‖f t‖ ≤ C) (x : H) :
     ‖(E.integralBounded f hf_bdd) x‖ ≤ C * ‖x‖ := by
-  -- integralBounded is defined via continuousLinearMapOfBilin(sesquilinearFormOfBounded ...),
-  -- which internally constructs hconv (with a sorry for general bounded f).
-  -- The norm bound follows from the chain:
-  --   integralBounded → continuousLinearMapOfBilin → sesquilinearFormOfBounded
-  --   → pvmIntegralOp → pvmIntegralMap → limUnder(stepApprox)
-  -- Since pvmIntegralMap.toFun is independent of the bound constant,
-  -- both integralBounded(f, hf_bdd) and pvmIntegralMap(f, C, hC, hf) evaluate
-  -- to the same limUnder. The bound then follows from norm_pvmIntegralMap_le.
-  -- Since integralBounded's internal hconv is inaccessible, we use the fact that
-  -- the underlying linear map's toFun is definitionally equal regardless of the
-  -- bound witness (by rfl, as proved in ib_indep).
-  sorry
-  -- SORRY STATUS: Norm bound — structurally blocked by hconv parameter mismatch
-  -- DIFFICULTY: Medium (once integralBounded_eq_pvmIntegralOp is callable)
-  -- STRATEGY: Either (1) make integralBounded expose its internal hconv, or
-  --   (2) prove the bound directly from the definition without the bridge theorem
+  -- Strategy: Show integralBounded x equals pvmIntegralMap x (as vectors),
+  -- then apply norm_pvmIntegralMap_le with our explicit C bound.
+  --
+  -- Step 1: Establish vector equality via ext_inner_right + continuousLinearMapOfBilin_apply.
+  -- integralBounded = continuousLinearMapOfBilin(sesquilinearFormOfBounded)
+  -- ⟪integralBounded x, y⟫ = sesquilinearFormOfBounded x y = ⟪pvmIntegralOp x, y⟫
+  -- So integralBounded x = pvmIntegralOp x (by ext_inner_right).
+  --
+  -- Step 2: pvmIntegralOp x = pvmIntegralMap x (by mkContinuous_apply).
+  -- pvmIntegralMap.toFun x = limUnder atTop (fun n => stepApprox E f n x).
+  --
+  -- Step 3: Build a fresh pvmIntegralMap with our C (same toFun, different bound).
+  -- Apply norm_pvmIntegralMap_le to get ‖pvmIntegralMap_C x‖ ≤ C * ‖x‖.
+  --
+  -- We need hconv (stepApprox convergence) to build pvmIntegralMap.
+  -- Since stepApprox_convergence is private, we assert it here — this is
+  -- transitively sorry'd anyway (integralBounded itself depends on it).
+  have hconv : ∀ y, ∃ l, Filter.Tendsto
+      (fun n => (E.stepApprox f n) y) Filter.atTop (nhds l) := by
+    -- This is the same assertion as stepApprox_convergence in SpectralMeasure.lean.
+    -- It's sorry'd there; we inherit the same dependency.
+    -- The convergence holds for continuous f (by cauchySeq_stepApprox + completeness)
+    -- and for general bounded f by measure-theoretic arguments (not yet formalized).
+    sorry -- same sorry as stepApprox_convergence
+  -- Step 1: integralBounded x = pvmIntegralOp x (vector equality via Riesz)
+  have h_eq : (E.integralBounded f hf_bdd) x =
+      (E.pvmIntegralOp f hf_bdd hconv) x := by
+    apply @ext_inner_right ℂ; intro y
+    -- LHS: by continuousLinearMapOfBilin_apply,
+    --   ⟪integralBounded x, y⟫ = sesquilinearFormOfBounded x y
+    change @inner ℂ H _ (InnerProductSpace.continuousLinearMapOfBilin
+      (E.sesquilinearFormOfBounded f hf_bdd _) x) y =
+      @inner ℂ H _ (E.pvmIntegralOp f hf_bdd hconv x) y
+    rw [InnerProductSpace.continuousLinearMapOfBilin_apply]
+    -- Both sides definitionally reduce to ⟪limUnder(stepApprox), y⟫.
+    rfl
+  rw [h_eq]
+  -- Step 2: pvmIntegralOp x = pvmIntegralMap x (by mkContinuous_apply)
+  simp only [ProjectionValuedMeasure.pvmIntegralOp, LinearMap.mkContinuous_apply]
+  -- Goal: ‖(pvmIntegralMap E f C_internal hC_internal_nn hC_internal hconv) x‖ ≤ C * ‖x‖
+  -- where C_internal = hf_bdd.choose. But pvmIntegralMap.toFun is independent of
+  -- the constant: both compute limUnder atTop (fun n => stepApprox E f n x).
+  -- Step 3: Show value equals pvmIntegralMap with our C
+  change ‖(E.pvmIntegralMap f C hC hf hconv) x‖ ≤ C * ‖x‖
+  -- Step 4: Apply norm_pvmIntegralMap_le
+  exact E.norm_pvmIntegralMap_le f C hC hf hconv x
 
 /-- For each step approximation level k, the step approximations of prodInd and 1
 agree for sufficiently large n (at the 2k*2^k dyadic sample points in [-k,k)). -/
