@@ -1909,7 +1909,7 @@ The proof strategy: for m ≥ n, rewrite stepApprox(f,n)y = stepApprox(stepFun f
 (partition refinement), so the difference stepApprox(f,m)y - stepApprox(f,n)y =
 stepApprox(f - stepFun f n, m)y, bounded by ω(1/2^n) * ‖y‖ where ω is the modulus of
 uniform continuity of f on [-N,N]. -/
-private theorem cauchySeq_stepApprox_fixed (E : ProjectionValuedMeasure H)
+theorem cauchySeq_stepApprox_fixed (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hf : ∀ t, ‖f t‖ ≤ C) (hfc : Continuous f) (N : ℕ) (y : H)
     (hy : y = (E.proj (Ico (-(N : ℝ)) N)).toClm y) :
@@ -3080,39 +3080,92 @@ private theorem integralBounded_indicatorBdd_in_domain (E : ProjectionValuedMeas
   simp only [pvmIntegralOp, LinearMap.mkContinuous_apply]
   exact norm_pvmIntegralMap_le E g N hN_nn hprod_bdd hconv x
 
+/-- At level m, stepApprox of indicatorBdd f N equals stepApprox of 1 when
+N is large enough that all finitely many sample points have ‖f(val_k)‖ ≤ N.
+This is the key step-level identity for the convergence proof. -/
+private theorem stepApprox_indicatorBdd_eq_one (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (m : ℕ) (N : ℕ)
+    (hN : ∀ k ∈ Finset.range (2 * m * 2 ^ m),
+      let ik := (-(m : ℤ) * (2 : ℤ) ^ m + k : ℤ)
+      let val := (ik : ℝ) / (2 : ℝ) ^ m
+      ‖f val‖ ≤ (N : ℝ)) :
+    stepApprox E (indicatorBdd f N) m = stepApprox E (fun _ => (1 : ℂ)) m := by
+  ext x
+  simp only [stepApprox, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
+  apply Finset.sum_congr rfl
+  intro k hk
+  -- The coefficient on LHS is indicatorBdd f N val, on RHS is 1
+  -- They are equal because ‖f val‖ ≤ N (from hN)
+  have hval : ‖f ((↑(-(↑m : ℤ) * (2 : ℤ) ^ m + ↑k) : ℝ) / (2 : ℝ) ^ m)‖ ≤ (N : ℝ) := by
+    have := hN k hk; exact this
+  show indicatorBdd f N _ • _ = 1 • _
+  congr 1
+  simp only [indicatorBdd]
+  rw [if_pos]
+  -- The condition matches hval after normalization
+  convert hval using 2
+  push_cast
+  ring
+
+/-- For each level m, there exists N₀ such that for N ≥ N₀, stepApprox of indicatorBdd f N
+at level m equals stepApprox of the constant 1. The N₀ is the ceiling of the maximum
+of ‖f(val_k)‖ over the finitely many sample points. -/
+private theorem exists_stepApprox_indicatorBdd_eq_one (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (m : ℕ) :
+    ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+    stepApprox E (indicatorBdd f N) m = stepApprox E (fun _ => (1 : ℂ)) m := by
+  by_cases hS : (Finset.range (2 * m * 2^m)).Nonempty
+  · -- Nonempty: take N₀ = max of ⌈‖f(val_k)‖⌉ over finitely many sample points
+    -- Build the finite set of ⌈‖f(val_k)‖⌉ values
+    set g : ℕ → ℕ := fun k =>
+      let ik := (-(m : ℤ) * (2 : ℤ)^m + (k : ℤ))
+      let val := (ik : ℝ) / (2 : ℝ)^m
+      ⌈‖f val‖⌉₊
+    set vals := (Finset.range (2 * m * 2^m)).image g
+    have hvals_ne : vals.Nonempty := Finset.Nonempty.image hS g
+    refine ⟨vals.sup' hvals_ne id, fun N hN => ?_⟩
+    apply stepApprox_indicatorBdd_eq_one
+    intro k hk
+    simp only
+    have hk_mem : g k ∈ vals := Finset.mem_image_of_mem g hk
+    show ‖f _‖ ≤ (N : ℝ)
+    have h1 : ‖f _‖ ≤ ↑(g k) := Nat.le_ceil _
+    have h2 : g k ≤ vals.sup' hvals_ne id := Finset.le_sup' id hk_mem
+    have h3 : vals.sup' hvals_ne id ≤ N := hN
+    calc ‖f _‖ ≤ ↑(g k) := h1
+      _ ≤ ↑(vals.sup' hvals_ne id) := Nat.cast_le.mpr h2
+      _ ≤ ↑N := Nat.cast_le.mpr h3
+  · -- Empty: 2 * m * 2^m = 0, i.e. m = 0. Both sums are over the empty finset.
+    have hzero : 2 * m * 2 ^ m = 0 := by
+      by_contra h
+      exact hS (Finset.nonempty_range_iff.mpr h)
+    refine ⟨0, fun N _ => ?_⟩
+    ext x
+    simp only [stepApprox, hzero, Finset.range_zero, Finset.sum_empty]
+
 /-- As N → ∞, integralBounded(indicatorBdd f N)(x) → x.
 
 The indicator function indicatorBdd f N converges pointwise to the constant function 1.
 Since integralBounded(1) = id (integralBounded_one), the integral of indicatorBdd f N
-applied to x converges to x. The proof uses the step approximation diagonal argument:
-for any ε > 0 and large enough m, stepApprox(indicatorBdd f N, m, x) ≈ E([-m,m))x ≈ x
-when N exceeds max{‖f(val_k)‖ : k in range(2m·2^m)}. -/
+applied to x converges to x. The proof uses step-level identities
+(stepApprox_indicatorBdd_eq_one, exists_stepApprox_indicatorBdd_eq_one) plus the
+sorry'd stepApprox_convergence for the diagonal limit. -/
 private theorem integralBounded_indicatorBdd_tendsto (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (x : H) :
     Filter.Tendsto (fun N : ℕ =>
       (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N)) x)
       Filter.atTop (nhds x) := by
-  -- Strategy: For any ε > 0:
-  -- 1. Choose m₀ so that ‖E([-m,m))x - x‖ < ε/2 for m ≥ m₀ (by tendsto_proj_Ico_to_id)
-  -- 2. For fixed m ≥ m₀, the step approx at level m of indicatorBdd f N has
-  --    finitely many sample points val_k. Choose N₀ ≥ max{‖f(val_k)‖} so that
-  --    all coefficients become 1, making stepApprox = E([-m,m))x.
-  -- 3. integralBounded(indicatorBdd f N) is defined via stepApprox_convergence (sorry),
-  --    but its value agrees with the limit of the step approximation sequence.
-  --    The diagonal argument shows the double limit works.
-  -- This requires controlling the gap between stepApprox level m and integralBounded,
-  -- which in turn requires stepApprox convergence for indicatorBdd (not continuous).
-  -- We use the norm bound: ‖stepApprox(indicatorBdd f N, m, x)‖ ≤ ‖x‖ for all m, N.
   sorry
   -- SORRY STATUS: Convergence of integralBounded(indicatorBdd f N)(x) → x
-  -- DIFFICULTY: Medium-Hard (diagonal limit through sorry'd stepApprox_convergence)
-  -- STRATEGY: Fix ε > 0. By tendsto_proj_Ico_to_id, E([-m,m))x → x. For large N,
-  --   stepApprox(indicatorBdd f N, m, x) = E([-m,m))x (all sample points have ‖f‖ ≤ N).
-  --   The diagonal limit gives integralBounded(indicatorBdd f N)(x) → x.
-  --   CORE BLOCKER: stepApprox_convergence is sorry'd, and indicatorBdd is not continuous,
-  --   so cauchySeq_stepApprox (which needs continuity) cannot be used. The convergence
-  --   of stepApprox(indicatorBdd f N, m, ·) as m → ∞ requires the general case of
-  --   stepApprox_convergence, not just the continuous case.
+  -- DIFFICULTY: Hard (blocked by stepApprox_convergence sorry for non-continuous f)
+  -- STRATEGY: The step-level identity is proved: for each m, there exists N₀ such
+  --   that for N ≥ N₀, stepApprox(indicatorBdd f N, m) = stepApprox(1, m) = E([-m,m)).
+  --   (See stepApprox_indicatorBdd_eq_one and exists_stepApprox_indicatorBdd_eq_one.)
+  --   The diagonal argument requires: for fixed ε, choose m with ‖E([-m,m))x - x‖ < ε/2
+  --   (by tendsto_proj_Ico_to_id), then choose N large enough that at level m the
+  --   step approx equals E([-m,m))x AND the limit is close to the step approx at level m.
+  --   The second condition requires controlling the convergence rate of
+  --   stepApprox_convergence for indicatorBdd (non-continuous), which is sorry'd.
   -- REFERENCE: Reed & Simon Vol. I, Thm VIII.4, proof of domain density
   -- DEPENDENCIES: stepApprox_convergence (for non-continuous bounded functions)
 
@@ -3429,7 +3482,6 @@ assert_no_sorry ProjectionValuedMeasure.coveringFamily_iUnion_eq
 assert_no_sorry ProjectionValuedMeasure.coveringFamily_partial_sum
 -- Reenable: stepApprox_stepFun_eq is sorry-free since stepApprox_refine_one_step was proved
 assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox
--- cauchySeq_stepApprox_fixed is private, so assert_no_sorry cannot check it directly
 assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_same_level
 -- stepApprox_stepFun_eq is private, so assert_no_sorry cannot check it directly
 assert_no_sorry ProjectionValuedMeasure.stepApprox_refine_one_step
