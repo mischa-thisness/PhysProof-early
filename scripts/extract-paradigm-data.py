@@ -533,7 +533,11 @@ def parse_experiment_blocks(filepath):
 
 
 def parse_dashboard_block(filepath):
-    """Parse @dashboard YAML block from a Lean file. Returns dict or {}."""
+    """Parse @dashboard YAML block from a Lean file. Returns dict or {}.
+
+    Falls back to regex extraction for id/label if YAML parsing fails
+    (common when desc/relevance fields contain unquoted colons).
+    """
     try:
         content = open(filepath).read()
     except OSError:
@@ -543,11 +547,26 @@ def parse_dashboard_block(filepath):
     m = re.search(r'/- @dashboard\s*\n(.*?)(?:\n---|\n-/)', content, re.DOTALL)
     if not m:
         return {}
+    block = m.group(1)
     try:
-        parsed = yaml.safe_load(m.group(1))
-        return parsed if isinstance(parsed, dict) else {}
+        parsed = yaml.safe_load(block)
+        if isinstance(parsed, dict):
+            return parsed
     except yaml.YAMLError:
-        return {}
+        pass
+    # Fallback: extract key fields via regex (handles unquoted colons in long fields)
+    result = {}
+    for key in ('id', 'label', 'phase', 'difficulty'):
+        km = re.search(r'^' + key + r':\s*(.+)$', block, re.MULTILINE)
+        if km:
+            val = km.group(1).strip()
+            if key == 'phase':
+                try:
+                    val = int(val)
+                except ValueError:
+                    pass
+            result[key] = val
+    return result
 
 
 def extract_validation(sources, verbose=False):
@@ -1195,6 +1214,18 @@ def main():
     nodes = build_nodes_array(sources, verbose=args.verbose)
     code_snippets = extract_code_snippets(verbose=args.verbose)
     meta = add_metadata(sources, verbose=args.verbose)
+
+    # Stamp grounding status on each node from coverage data
+    direct_set = set(empirical_coverage.get('directly_validated', []))
+    transitive_set = set(empirical_coverage.get('transitively_grounded', []))
+    for n in nodes:
+        nid = n.get('id', '')
+        if nid in direct_set:
+            n['grounding'] = 'direct'
+        elif nid in transitive_set:
+            n['grounding'] = 'transitive'
+        else:
+            n['grounding'] = 'ungrounded'
 
     # Assemble output
     data = {
