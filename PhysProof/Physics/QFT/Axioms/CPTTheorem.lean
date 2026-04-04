@@ -524,5 +524,6 @@ assert_no_sorry cpt_preserves_mass_gap
 assert_no_sorry cpt_translation_inner_product
 assert_no_sorry cpt_mass_expectation_invariant
 assert_no_sorry cplear_mass_test_bound_pos
+assert_no_sorry cpt_implies_equal_masses
 end PhysProof
 -- ============================================================

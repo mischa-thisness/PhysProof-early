@@ -3766,5 +3766,6 @@ assert_no_sorry so3_trace_givens12
 assert_no_sorry so3_pi_rotations_conjugate
 assert_no_sorry so3_conjugate_to_givens12
 assert_no_sorry so3_iterate_to_pi_rotation
+assert_no_sorry sun_simple
 end PhysProof
 -- ============================================================

@@ -2187,6 +2187,20 @@ function renderGraphView() {
   initDrawer();
   bindListViewHandlers();
 
+  // Lazy-fetch paradigm data for graph overlays (validation badges, trust bars, health grades)
+  if (!paradigmData) {
+    fetch('/api/paradigm').then(function(r) { return r.json(); }).then(function(data) {
+      if (data && !data.error) {
+        paradigmData = data;
+        // Re-render graph to overlay paradigm info on phase bands
+        if (currentView === 'graph') {
+          renderGraph();
+          renderDetail();
+        }
+      }
+    }).catch(function() { /* paradigm data optional */ });
+  }
+
   // Load mascot SVG inline (preserves animations, no white background)
   var mascotEl = document.getElementById('sidebar-mascot');
   if (mascotEl) {
@@ -2804,6 +2818,7 @@ function _renderGraphInner(graphEl) {
       });
       phaseLabelsHtml += '</text>';
     }
+
   });
 
   // Helper to compute edge path
@@ -3849,6 +3864,85 @@ function renderDetail() {
     }
     html += '</div>';
   }
+
+  // 4a. Health grade (A-F) + contagion trace from paradigm data
+  (function() {
+    // Compute health grade from all available metrics
+    var scores = [];
+    if (typeof n.proof_integrity === 'number') scores.push(n.proof_integrity);
+    if (typeof n.axiom_health === 'number') scores.push(n.axiom_health);
+    if (typeof n.integrity === 'number') scores.push(n.integrity);
+    // Penalty for taint indicators
+    var penalty = 0;
+    if (n.struct_fields > 0) penalty += n.struct_fields * 8;
+    if (n.false_done > 0) penalty += n.false_done * 10;
+    if (n.instance_sorrys > 0) penalty += n.instance_sorrys * 12;
+    if (n.tautologies > 0) penalty += n.tautologies * 5;
+
+    var avgScore = scores.length > 0
+      ? scores.reduce(function(a, b) { return a + b; }, 0) / scores.length
+      : (n.status === 'done' && n.sorry === 0 ? 95 : 50);
+    avgScore = Math.max(0, avgScore - penalty);
+
+    var grade, gradeColor;
+    if (avgScore >= 90) { grade = 'A'; gradeColor = 'var(--green)'; }
+    else if (avgScore >= 75) { grade = 'B'; gradeColor = 'var(--diff-easy)'; }
+    else if (avgScore >= 60) { grade = 'C'; gradeColor = 'var(--amber)'; }
+    else if (avgScore >= 40) { grade = 'D'; gradeColor = 'var(--warning-text)'; }
+    else { grade = 'F'; gradeColor = 'var(--red)'; }
+
+    // Only show if we have some data to base it on
+    if (scores.length > 0 || n.status === 'done') {
+      html += '<div class="detail-section" style="margin:4px 0 2px">';
+      html += '<div style="display:flex;align-items:center;gap:8px">';
+      html += '<div style="width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:'+gradeColor+';background:color-mix(in srgb,'+gradeColor+' 12%,transparent);border:1px solid color-mix(in srgb,'+gradeColor+' 25%,transparent)">' + grade + '</div>';
+      html += '<div>';
+      html += '<div style="font-size:10px;font-weight:600;color:var(--text)">Health Grade</div>';
+      html += '<div style="font-size:8px;color:var(--text3)">Score: ' + Math.round(avgScore) + '/100';
+      if (penalty > 0) html += ' (penalty: -' + penalty + ')';
+      html += '</div>';
+      html += '</div>';
+      html += '</div>';
+
+      // Contagion trace: show upstream sorry'd definitions that poison this node
+      if (paradigmData && paradigmData.nodes) {
+        var nodeContagionSources = [];
+        var nodeId = n.id;
+        // Walk blockedBy chain looking for sorry'd nodes (open/stuck)
+        var visited = {};
+        var queue = (n.blockedBy || []).slice();
+        while (queue.length > 0 && nodeContagionSources.length < 6) {
+          var bid = queue.shift();
+          if (visited[bid]) continue;
+          visited[bid] = true;
+          var bn = NODE_MAP[bid];
+          if (!bn) continue;
+          if (bn.sorry > 0 || bn.status === 'open' || bn.status === 'stuck') {
+            nodeContagionSources.push(bn);
+          }
+          // Also trace upstream
+          (bn.blockedBy || []).forEach(function(ubid) {
+            if (!visited[ubid]) queue.push(ubid);
+          });
+        }
+
+        if (nodeContagionSources.length > 0) {
+          html += '<div style="margin-top:6px;padding:4px 6px;background:color-mix(in srgb,var(--red) 6%,var(--bg2));border-radius:4px;border:1px solid color-mix(in srgb,var(--red) 15%,transparent)">';
+          html += '<div style="font-size:9px;font-weight:600;color:var(--red);margin-bottom:3px">\u2620 Upstream contagion (' + nodeContagionSources.length + ')</div>';
+          nodeContagionSources.forEach(function(cn) {
+            html += '<div style="display:flex;align-items:center;gap:4px;padding:1px 0;font-size:9px">';
+            html += '<span style="color:var(--red)">\u25CF</span>';
+            html += '<a href="#" class="dep-nav-link" data-node-id="'+esc(cn.id)+'" style="color:var(--text2);text-decoration:none">'+esc(cn.label)+'</a>';
+            html += '<span style="color:var(--text3);font-size:8px">' + cn.sorry + ' sorry' + (cn.sorry !== 1 ? 's' : '') + '</span>';
+            html += '</div>';
+          });
+          html += '</div>';
+        }
+      }
+
+      html += '</div>';
+    }
+  })();
 
   // 4b. Audit findings (right after integrity)
   if (n.file && n.auditFindings > 0 && appData && appData.state && appData.state._auditFindings) {

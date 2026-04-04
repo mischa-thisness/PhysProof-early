@@ -1361,7 +1361,7 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 **When insights allow**, also include: How this connects to the mass gap, Predictions (tracked for calibration), Open questions, Cross-session threads, Decisions not taken. These are especially valuable for narrative (non-parallel) sessions.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-04T13:33:54-06:00 -->
+<!-- Last updated: 2026-04-04T15:59:34-06:00 -->
 
 ## Current Project State
 
@@ -1369,31 +1369,33 @@ Every session MUST produce `JOURNAL/session-NNN.md`. The full template is in `JO
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 119
-- Done: 525 (genuine proofs)
+- Open: 114
+- Done: 531 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 117
+- Ready: 112
 - Blocked: 0
 - Stuck: 2
 
 ### Recently Proven
+- `dispatchBlock_matching_decBranch_otherCells` — session 153
+- `processAllDispatchBlocks_dec` — session 153
+- `singleStepSimulation` — session 153
+- `multiStepSimulation` — session 153
+- `brainfuck_simulates_register_machine_from_zero` — session 153
+- `spectralMeasure_unique` — session 153
+- `hS_mono` — session 153
+- `hS_bdd` — session 153
+- `logSobolev_implies_spectral_gap` — session 153
+- `cpt_implies_equal_masses` — session 153
+- `action_compatible` — session 153
 - `dispatchBlock_matching_inc_otherCells` — session 152
-- `cameronMartinDensity_integral_one` — session 151
-- `yang_mills_it_from_bit` — session 151
-- `norm_sq_truncIntegral_diff` — session 150
-- `cauchySeq_truncIntegrals` — session 150
-- `norm_integralBounded_le` — session 150
-- `integralDomain_dense` — session 149
-- `bit_implies_it` — session 149
-- `character_orthogonality` — session 149
-- `compactSelfAdjoint_spectralDecomp` — session 149
-- `schwingerDysonCondition` — session 148
-- `HasDynkinType` — session 148
 
 ### Sessions Completed
-       152 sessions
+       153 sessions
 
 ### Next Priority
-1. **`stepApprox_convergence` L² infrastructure**: Build Bochner integral connection between stepApprox and L²(scalarPVMMeasure). The measure is proved finite (IsFiniteMeasure). Need dominated convergence for step functions converging a.e. to bounded f. This unblocks `integralBounded_indicatorBdd_tendsto` (~20 lines once available) and 6 downstream sorrys.
+1. **`stepApprox_convergence`** (SpectralMeasure.lean) — THE critical path bottleneck. Build the L²(scalarPVMMeasure) bridge: sesquilinear identity + dominated convergence + Riesz lift. ~200 lines. Unblocks `integralBounded_indicatorBdd_tendsto` and 6 downstream. Hard.
 
-2. **`dispatchBlock_matching_decBranch_otherCells`**: Infrastructure from Agent 2 is ready (determinism + augmented dispatch). Need to augme
+2. **`bitmap_nonzero_any_tail`** (GapCorrectnessComputation.lean) — BF frame condition: prove scan loop body pointer stays in {10,12,13}. Last sorry blocking `scan_loop_full_invariance`. Medium.
+
+3. **Extract SchurLemma.lean** — 

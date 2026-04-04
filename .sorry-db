@@ -1,38 +1,38 @@
 {
-  "generated": "2026-04-04T13:33:54.742744",
+  "generated": "2026-04-04T15:59:34.587197",
   "stats": {
-    "total": 119,
-    "total_sorry_tokens": 159,
-    "done": 525,
+    "total": 114,
+    "total_sorry_tokens": 149,
+    "done": 531,
     "vacuous": 0,
-    "ready": 117,
+    "ready": 112,
     "blocked": 0,
     "stuck": 2,
     "in_progress": 0,
     "phases": {
       "0": {
-        "open": 4,
-        "done": 26,
-        "open_tokens": 4,
-        "done_tokens": 26
+        "open": 3,
+        "done": 27,
+        "open_tokens": 3,
+        "done_tokens": 27
       },
       "1": {
-        "open": 28,
-        "done": 118,
-        "open_tokens": 35,
-        "done_tokens": 118
+        "open": 25,
+        "done": 121,
+        "open_tokens": 28,
+        "done_tokens": 121
       },
       "2": {
         "open": 15,
-        "done": 126,
+        "done": 127,
         "open_tokens": 15,
-        "done_tokens": 126
+        "done_tokens": 127
       },
       "3": {
-        "open": 29,
-        "done": 79,
-        "open_tokens": 57,
-        "done_tokens": 79
+        "open": 28,
+        "done": 80,
+        "open_tokens": 55,
+        "done_tokens": 80
       },
       "4": {
         "open": 15,
@@ -774,7 +774,46 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3374,
+      "line": 3382,
+      "name": "lemma sun_center_finite",
+      "kind": "lemma",
+      "decl_name": "sun_center_finite",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "matrix_lie"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gut_georgi_glashow",
+        "gut_pati_salam",
+        "gut_spin10",
+        "principal_bundle",
+        "sm_gauge_group",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
+      "line": 3432,
       "name": "lemma psu_simple",
       "kind": "lemma",
       "decl_name": "psu_simple",
@@ -813,13 +852,13 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3404,
+      "line": 3462,
       "name": "lemma sun_simple",
       "kind": "lemma",
       "decl_name": "sun_simple",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "SU(n) simplicity for n \u2265 3: every connected closed normal subgroup is \u22a5 or \u22a4. Reduces to `psu_simple` (algebraic simplicity of PSU(n) = SU(n)/Z) via the center quotient: - If \u03c0(N) = \u22a5 in PSU(n), then ",
       "strategy": "Block embedding SU(2) into SU(n) at positions (i,j). Each SU(2) block is simple (proved). N \u2229 SU(2)_{ij} is trivial or all of SU(2)_{ij}. SU(2) blocks generate SU(n).",
       "reference": "Hall, Lie Groups, Prop. 3.23",
@@ -837,7 +876,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-04T15:54:17.864704",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -852,7 +891,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3593,
+      "line": 3567,
       "name": "instance instCompactSimpleLieGroupSU",
       "kind": "instance",
       "decl_name": "instCompactSimpleLieGroupSU",
@@ -887,7 +926,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3639,
+      "line": 3613,
       "name": "lemma son_simple",
       "kind": "lemma",
       "decl_name": "son_simple",
@@ -926,7 +965,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3663,
+      "line": 3637,
       "name": "instance SOSimple",
       "kind": "instance",
       "decl_name": "SOSimple",
@@ -961,7 +1000,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3766,
+      "line": 3740,
       "name": "theorem SU2_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU2_is_compact_simple",
@@ -996,7 +1035,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3769,
+      "line": 3743,
       "name": "theorem SU3_is_compact_simple",
       "kind": "theorem",
       "decl_name": "SU3_is_compact_simple",
@@ -3457,7 +3496,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 767,
+      "line": 777,
       "name": "theorem exponential_decay_implies_spectral_gap",
       "kind": "theorem",
       "decl_name": "exponential_decay_implies_spectral_gap",
@@ -3491,7 +3530,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 806,
+      "line": 821,
       "name": "theorem spectral_gap_dichotomy",
       "kind": "theorem",
       "decl_name": "spectral_gap_dichotomy",
@@ -3535,13 +3574,13 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 915,
+      "line": 969,
       "name": "theorem logSobolev_implies_spectral_gap",
       "kind": "theorem",
       "decl_name": "logSobolev_implies_spectral_gap",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "The proof uses hypercontractivity:",
       "reference": "",
@@ -3554,7 +3593,7 @@
         "lattice_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-04T15:54:17.865264",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4732,9 +4771,9 @@
       "name": "theorem norm_sq_stepApprox_diff_le",
       "kind": "theorem",
       "decl_name": "norm_sq_stepApprox_diff_le",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Write difference as sum over (level-m intervals in [-m,m] \\ [-n,n])",
       "reference": "",
@@ -4751,7 +4790,7 @@
         "spectral_thm"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-04T15:54:17.865563",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -4766,7 +4805,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 836,
+      "line": 846,
       "name": "def pvmIntegralMap",
       "kind": "def",
       "decl_name": "pvmIntegralMap",
@@ -4804,7 +4843,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 873,
+      "line": 883,
       "name": "theorem norm_pvmIntegralMap_le",
       "kind": "theorem",
       "decl_name": "norm_pvmIntegralMap_le",
@@ -4842,7 +4881,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 896,
+      "line": 906,
       "name": "def pvmIntegralOp",
       "kind": "def",
       "decl_name": "pvmIntegralOp",
@@ -4880,7 +4919,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 907,
+      "line": 917,
       "name": "def sesquilinearFormOfBounded",
       "kind": "def",
       "decl_name": "sesquilinearFormOfBounded",
@@ -4928,7 +4967,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 943,
+      "line": 953,
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
@@ -4966,7 +5005,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1075,
+      "line": 1085,
       "name": "theorem coveringFamily_disjoint",
       "kind": "theorem",
       "decl_name": "coveringFamily_disjoint",
@@ -5005,7 +5044,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1116,
+      "line": 1126,
       "name": "theorem coveringFamily_iUnion_eq",
       "kind": "theorem",
       "decl_name": "coveringFamily_iUnion_eq",
@@ -5044,7 +5083,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1240,
+      "line": 1250,
       "name": "theorem coveringFamily_partial_sum",
       "kind": "theorem",
       "decl_name": "coveringFamily_partial_sum",
@@ -5083,7 +5122,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1443,
+      "line": 1453,
       "name": "theorem stepApprox_stepFun_same_level",
       "kind": "theorem",
       "decl_name": "stepApprox_stepFun_same_level",
@@ -5121,7 +5160,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1485,
+      "line": 1495,
       "name": "theorem stepApprox_refine_one_step",
       "kind": "theorem",
       "decl_name": "stepApprox_refine_one_step",
@@ -5159,7 +5198,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1797,
+      "line": 1807,
       "name": "theorem stepApprox_stepFun_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_stepFun_eq",
@@ -5198,7 +5237,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 1957,
+      "line": 1967,
       "name": "theorem cauchySeq_stepApprox_fixed",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox_fixed",
@@ -5237,7 +5276,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2404,
+      "line": 2414,
       "name": "theorem cauchySeq_stepApprox",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox",
@@ -5307,7 +5346,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2519,
+      "line": 2529,
       "name": "theorem integralBounded_one",
       "kind": "theorem",
       "decl_name": "integralBounded_one",
@@ -5345,7 +5384,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2664,
+      "line": 2674,
       "name": "theorem integralBounded_comp",
       "kind": "theorem",
       "decl_name": "integralBounded_comp",
@@ -5383,7 +5422,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 2883,
+      "line": 2893,
       "name": "theorem integralBounded_adjoint",
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
@@ -5421,7 +5460,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3018,
+      "line": 3028,
       "name": "def integralDomain",
       "kind": "def",
       "decl_name": "integralDomain",
@@ -5459,7 +5498,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3198,
+      "line": 3208,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -5497,7 +5536,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3224,
+      "line": 3234,
       "name": "theorem integralDomain_dense",
       "kind": "theorem",
       "decl_name": "integralDomain_dense",
@@ -5535,7 +5574,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3326,
+      "line": 3336,
       "name": "theorem norm_sq_truncIntegral_diff",
       "kind": "theorem",
       "decl_name": "norm_sq_truncIntegral_diff",
@@ -5573,7 +5612,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3352,
+      "line": 3362,
       "name": "theorem cauchySeq_truncIntegrals",
       "kind": "theorem",
       "decl_name": "cauchySeq_truncIntegrals",
@@ -5611,7 +5650,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3411,
+      "line": 3421,
       "name": "def integralLinearMap",
       "kind": "def",
       "decl_name": "integralLinearMap",
@@ -5649,7 +5688,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3464,
+      "line": 3474,
       "name": "def integralUnbounded",
       "kind": "def",
       "decl_name": "integralUnbounded",
@@ -6046,15 +6085,15 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1367,
+      "line": 1422,
       "name": "theorem ib_resolvent_left_inverse",
       "kind": "theorem",
       "decl_name": "ib_resolvent_left_inverse",
       "status": "open",
       "difficulty": "hard",
-      "sorry_count": 3,
-      "description": "",
-      "strategy": "",
+      "sorry_count": 1,
+      "description": "Helper: for self-adjoint T and z with Im(z) \u2260 0, the bounded integral E.ib(resolventFun z) acts as a left inverse of (T-z) on D(T).  More precisely: for x \u2208 D(T) with E representing T, E.ib(resolventF",
+      "strategy": "Unfold integralBounded through the CLM chain to get",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -6082,7 +6121,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1763,
+      "line": 1828,
       "name": "theorem resolvent_integralBounded_agree",
       "kind": "theorem",
       "decl_name": "resolvent_integralBounded_agree",
@@ -6118,7 +6157,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1837,
+      "line": 1902,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -6154,7 +6193,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2041,
+      "line": 2106,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -6190,13 +6229,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2123,
+      "line": 2188,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Uniqueness of the spectral measure: any two PVMs representing T must agree.  If E\u2081 and E\u2082 both satisfy T = \u222b \u03bb dE\u1d62(\u03bb), then E\u2081 = E\u2082. The proof reduces `SpectralMeasure` equality to pointwise `Orthogon",
       "strategy": "Show E\u2081.pvm = E\u2082.pvm by proving the scalar measures agree.",
       "reference": "Reed & Simon Vol I, Theorem VIII.6",
@@ -6210,7 +6249,7 @@
         "stones_thm"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-21T00:00:00",
+      "last_attempt": "2026-04-04T15:54:17.865919",
       "last_attempt_notes": "[session 85] [success] extensionality + decomposition",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6225,7 +6264,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2247,
+      "line": 2326,
       "name": "theorem norm_integralBounded_le",
       "kind": "theorem",
       "decl_name": "norm_integralBounded_le",
@@ -6261,7 +6300,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2300,
+      "line": 2379,
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_prodInd_eventually_eq",
@@ -6297,13 +6336,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2345,
+      "line": 2424,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
       "status": "open",
       "difficulty": "hard",
-      "sorry_count": 4,
+      "sorry_count": 2,
       "description": "",
       "strategy": "Show tfc f n \u00b7 tfc g n and tfc (f*g) n give the same limit:",
       "reference": "",
@@ -6332,7 +6371,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2550,
+      "line": 2630,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -6367,7 +6406,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2579,
+      "line": 2659,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -6732,48 +6771,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 793,
-      "name": "theorem spectralUnitaryGroup_inner_continuous",
-      "kind": "theorem",
-      "decl_name": "spectralUnitaryGroup_inner_continuous",
-      "status": "open",
-      "difficulty": "medium",
-      "sorry_count": 1,
-      "description": "",
-      "strategy": "\u27e8y, U(t)x\u27e9 = \u27e8y, (\u222b e^{i\u03bbt} dE) x\u27e9 = \u222b e^{i\u03bbt} d\u03bc_{y,x}(\u03bb)",
-      "reference": "Reed & Simon Vol. I, Thm VII.2 + VIII.8",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "spectral_thm"
-      ],
-      "blocks": [
-        "digital_physics",
-        "ovd",
-        "schrodinger"
-      ],
-      "attempts": 1,
-      "last_attempt": "2026-03-20T00:00:00",
-      "last_attempt_notes": "[session 75] [success] (from journal)",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1045,
+      "line": 825,
       "name": "theorem spectralUnitaryGroup_strong_continuity",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_strong_continuity",
-      "status": "done",
+      "status": "open",
       "difficulty": "hard",
-      "sorry_count": 0,
+      "sorry_count": 1,
       "description": "",
       "strategy": "Show \u2016U(t)x - U(s)x\u2016\u00b2 = \u222b |e^{i\u03bbt} - e^{i\u03bbs}|\u00b2 d\u03bc_x(\u03bb)",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -6802,7 +6806,42 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1283,
+      "line": 918,
+      "name": "theorem spectralUnitaryGroup_inner_continuous",
+      "kind": "theorem",
+      "decl_name": "spectralUnitaryGroup_inner_continuous",
+      "status": "done",
+      "difficulty": "medium",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "\u27e8y, U(t)x\u27e9 = \u27e8y, (\u222b e^{i\u03bbt} dE) x\u27e9 = \u222b e^{i\u03bbt} d\u03bc_{y,x}(\u03bb)",
+      "reference": "Reed & Simon Vol. I, Thm VII.2 + VIII.8",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_thm"
+      ],
+      "blocks": [
+        "digital_physics",
+        "ovd",
+        "schrodinger"
+      ],
+      "attempts": 1,
+      "last_attempt": "2026-04-04T15:54:17.866058",
+      "last_attempt_notes": "[session 75] [success] (from journal)",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 1083,
       "name": "theorem spectralGenerator_extends",
       "kind": "theorem",
       "decl_name": "spectralGenerator_extends",
@@ -6837,7 +6876,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1397,
+      "line": 1197,
       "name": "theorem spectralGenerator_restriction",
       "kind": "theorem",
       "decl_name": "spectralGenerator_restriction",
@@ -6872,7 +6911,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1497,
+      "line": 1297,
       "name": "theorem stones_theorem_forward",
       "kind": "theorem",
       "decl_name": "stones_theorem_forward",
@@ -6907,7 +6946,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1524,
+      "line": 1324,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
@@ -6942,7 +6981,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1742,
+      "line": 1542,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
@@ -6987,7 +7026,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1969,
+      "line": 1769,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -9634,13 +9673,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3654,
+      "line": 3660,
       "name": "theorem dispatchBlock_matching_decBranch_otherCells",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_decBranch_otherCells",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Matching decBranch dispatch block preserves cells outside {0,1,2,3,4,5+r}. Companion to `dispatchBlock_matching_decBranch`.",
       "strategy": "Same approach as inc version. The dec block also only touches",
       "reference": "Standard BF tape preservation argument",
@@ -9656,7 +9695,7 @@
         "metatheory_soundness"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-04T15:54:17.866492",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9671,7 +9710,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3685,
+      "line": 3689,
       "name": "theorem processAllDispatchBlocks_dec",
       "kind": "theorem",
       "decl_name": "processAllDispatchBlocks_dec",
@@ -9708,7 +9747,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3858,
+      "line": 3862,
       "name": "theorem finalization_preserves_cell0",
       "kind": "theorem",
       "decl_name": "finalization_preserves_cell0",
@@ -9753,7 +9792,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4217,
+      "line": 4221,
       "name": "theorem singleStepSimulation",
       "kind": "theorem",
       "decl_name": "singleStepSimulation",
@@ -9788,7 +9827,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4571,
+      "line": 4575,
       "name": "theorem haltSimulation_of_halt",
       "kind": "theorem",
       "decl_name": "haltSimulation_of_halt",
@@ -9833,7 +9872,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4679,
+      "line": 4683,
       "name": "theorem multiStepSimulation",
       "kind": "theorem",
       "decl_name": "multiStepSimulation",
@@ -9870,7 +9909,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4828,
+      "line": 4832,
       "name": "theorem brainfuck_simulates_register_machine",
       "kind": "theorem",
       "decl_name": "brainfuck_simulates_register_machine",
@@ -16159,7 +16198,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 187,
+      "line": 191,
       "name": "theorem CPTOperator.preserves_norm",
       "kind": "theorem",
       "decl_name": "CPTOperator.preserves_norm",
@@ -16192,7 +16231,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 271,
+      "line": 275,
       "name": "theorem cpt_theorem",
       "kind": "theorem",
       "decl_name": "cpt_theorem",
@@ -16225,13 +16264,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 312,
+      "line": 339,
       "name": "theorem cpt_implies_equal_masses",
       "kind": "theorem",
       "decl_name": "cpt_implies_equal_masses",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Show [M\u00b2, \u0398] = 0 using \u0398's intertwining with translations.",
       "reference": "Streater & Wightman, Thm 4-4",
@@ -16243,7 +16282,7 @@
         "spin_statistics"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-04T15:54:17.867532",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -16258,7 +16297,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 452,
+      "line": 471,
       "name": "theorem cpt_preserves_mass_gap",
       "kind": "theorem",
       "decl_name": "cpt_preserves_mass_gap",
@@ -16291,7 +16330,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 131,
+      "line": 139,
       "name": "def DoubleCone",
       "kind": "def",
       "decl_name": "DoubleCone",
@@ -16334,7 +16373,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 149,
+      "line": 157,
       "name": "def causalComplement",
       "kind": "def",
       "decl_name": "causalComplement",
@@ -16410,7 +16449,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 346,
+      "line": 354,
       "name": "def GNS_Hilbert",
       "kind": "def",
       "decl_name": "GNS_Hilbert",
@@ -16443,7 +16482,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 369,
+      "line": 377,
       "name": "def HKTheory.hasMassGap",
       "kind": "def",
       "decl_name": "HKTheory.hasMassGap",
@@ -16476,13 +16515,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 453,
+      "line": 461,
       "name": "theorem wightman_to_haagKastler",
       "kind": "theorem",
       "decl_name": "wightman_to_haagKastler",
       "status": "open",
       "difficulty": "hard",
-      "sorry_count": 6,
+      "sorry_count": 5,
       "description": "",
       "strategy": " \ud835\udc9c(O) = C*-algebra generated by {\u03c6(f) : supp f \u2286 O}",
       "reference": "[Haag, *Local Quantum Physics*, Ch. III](https://link.springer.com/book/10.1007/978-3-642-61458-3)",
@@ -25528,7 +25567,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
@@ -25835,9 +25874,9 @@
       ],
       "desc": "Projection-valued measures for self-adjoint operators; the mathematical foundation for quantum measurement",
       "relevance": "The spectral measure E of the Hamiltonian H defines quantum measurement: E(S) projects onto states with energy in S. The mass gap condition E((0,\u0394)) = 0 is stated directly in terms of spectral measures. Without PVMs, the mass gap has no precise definition.",
-      "diffRationale": "Mathlib has no projection-valued measure infrastructure. Requires: \u03c3-additive multiplicative orthogonal-projection-valued set functions, integration with respect to PVMs, and the link to unbounded operators via \u27e8Tx,y\u27e9 = \u222b\u03bb d\u27e8E(\u03bb)x,y\u27e9. Roughly 500-1000 lines of new infrastructure. integralBounded and integralUnbounded are now structurally defined (via Riesz representation and domain/map decomposition). 3 sorrys remaining: stepApprox_convergence (THE bottleneck: needs L^2 integration w.r.t. scalar PVM measures for general bounded f; continuous case is sorry-free via cauchySeq_stepApprox), norm_sq_stepApprox_diff_le (STATEMENT BUG \u2014 false as stated, unused), integralBounded_indicatorBdd_tendsto (blocked by stepApprox_convergence). integralDomain_dense proved (session 149), cauchySeq_truncIntegrals proved (session 150).",
+      "diffRationale": "Mathlib has no projection-valued measure infrastructure. Requires: \u03c3-additive multiplicative orthogonal-projection-valued set functions, integration with respect to PVMs, and the link to unbounded operators via \u27e8Tx,y\u27e9 = \u222b\u03bb d\u27e8E(\u03bb)x,y\u27e9. Roughly 500-1000 lines of new infrastructure. integralBounded and integralUnbounded are now structurally defined (via Riesz representation and domain/map decomposition). 2 sorrys remaining: stepApprox_convergence (THE bottleneck: needs L^2 integration w.r.t. scalar PVM measures for general bounded f; continuous case is sorry-free via cauchySeq_stepApprox), integralBounded_indicatorBdd_tendsto (blocked by stepApprox_convergence). norm_sq_stepApprox_diff_le FIXED (session 153: false squared bound replaced with correct triangle inequality decomposition norm_stepApprox_diff_le). integralDomain_dense proved (session 149), cauchySeq_truncIntegrals proved (session 150).",
       "integrity": "100",
-      "findings": "1",
+      "findings": "0",
       "contagion": "0",
       "auditDate": "2026-04-04",
       "ref": "Reed & Simon Vol. I, Ch. VII",
@@ -25891,7 +25930,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -25971,7 +26010,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 21
+      "sorry_count": 16
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
@@ -26063,7 +26102,7 @@
       "milestone": true,
       "desc": "Bijection between self-adjoint operators and strongly continuous unitary groups: U(t) = e^{-iHt}",
       "relevance": "Stone's theorem is the mathematical reason quantum mechanics works: self-adjoint Hamiltonians generate unitary time evolution. For Yang-Mills, the Hamiltonian generates the QFT dynamics, and the mass gap controls the decay rate of correlations.",
-      "diffRationale": "Forward direction uses the spectral theorem to define e^{itA} = \u222b e^{it\u03bb} dE(\u03bb). Reverse direction (generator is self-adjoint) is SORRY-FREE via symmetry + Ran(A\u00b1i)=H (Bochner integral). 3 sorry tokens remain: (1) h_bound_ev in inner_continuous blocked on SpectralMeasure.norm_sq_stepApprox_diff_le, (2) spectralGenerator_extends needs PVM dominated convergence, (3) stones_theorem full bijection needs spectral theorem. Strong continuity of spectral unitary group is proved (weak\u2192strong lifting via \u2016U(h)x-x\u2016\u00b2=2\u2016x\u2016\u00b2-2Re\u27e8x,U(h)x\u27e9). Step approx inner product continuity proved (finite trig polynomial). Dyadic partition monotonicity/boundedness proved from sum_norm_sq_proj_mono.",
+      "diffRationale": "Forward direction uses the spectral theorem to define e^{itA} = \u222b e^{it\u03bb} dE(\u03bb). Reverse direction (generator is self-adjoint) is SORRY-FREE via symmetry + Ran(A\u00b1i)=H (Bochner integral). 3 sorry tokens remain: (1) h_bound_ev in inner_continuous blocked on SpectralMeasure.norm_stepApprox_diff_le, (2) spectralGenerator_extends needs PVM dominated convergence, (3) stones_theorem full bijection needs spectral theorem. Strong continuity of spectral unitary group is proved (weak\u2192strong lifting via \u2016U(h)x-x\u2016\u00b2=2\u2016x\u2016\u00b2-2Re\u27e8x,U(h)x\u27e9). Step approx inner product continuity proved (finite trig polynomial). Dyadic partition monotonicity/boundedness proved from sum_norm_sq_proj_mono.",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
@@ -27073,7 +27112,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
@@ -29696,11 +29735,11 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "body": "# Haag-Kastler Axioms (Algebraic Quantum Field Theory)\n\n## Research by Gemini\n\n**What it is:** Focuses entirely on the *algebras* of local observables assigned to different regions of spacetime, bypassing operator-valued distributions altogether.\n\n**Role in PhysProof:** While Wightman takes an analytic approach, Haag-Kastler takes an algebraic category-theory approach. Lean 4's strong algebraic systems (like nets of von Neumann algebras) might make aspects of Haag-Kastler easier to formulate.\n\nThe Haag-Kastler axioms (also called AQFT) reformulate quantum field theory\nin purely algebraic terms: instead of field operators phi(x) acting on a\nHilbert space, one assigns a C*-algebra A(O) of observables to each open\nregion O of Minkowski spacetime. The net O -> A(O) encodes both the causal\nstructure and the quantum nature of the theory.\n\nThis framework has several advantages over the Wightman approach:\n- **Gauge invariance** is built in: only gauge-invariant observables appear.\n- **Superselection sectors** emerge naturally from inequivalent representations\n  of the net (the DHR theory of Doplicher, Haag, and Roberts).\n- **Haag's theorem** shows that the interaction picture fails for relativistic\n  QFT -- AQFT avoids this by never relying on a fixed Fock representation.\n\nThe Haag-Kastler and Wightman frameworks are related but not equivalent:\nunder suitable regularity conditions (Wightman -> Borchers -> Haag-Kastler),\na Wightman theory gives rise to a local net, and conversely a net with\nsufficiently nice properties yields Wightman fields.\n\n## The Haag-Kastler axioms\n\n**HK1 -- Isotony:** If O_1 c O_2 then A(O_1) embeds into A(O_2).\n**HK2 -- Locality (Einstein causality):** Spacelike-separated algebras commute.\n**HK3 -- Covariance:** The Poincare group acts by automorphisms on the net.\n**HK4 -- Vacuum:** A Poincare-invariant state omega on the quasilocal algebra.\n**HK5 -- Spectrum condition:** Positive energy in the GNS representation of omega.\n\n## Main definitions\n\n- `LocalAlgebraNet`    : a net of C*-algebras indexed by open regions, with\n                         embeddings into a global quasilocal algebra\n- `HKTheory`           : structure packaging all 5 HK axioms with real types\n- `GNS_Hilbert`        : GNS Hilbert space from Mathlib's `PositiveLinearMap.GNS`\n- `HKTheory.hasMassGap`: mass gap as exponential decay of vacuum correlations\n\n## Sorry status\n\n- `GNS_Hilbert`: no sorry (delegates to Mathlib's GNS construction)\n- `hasMassGap`: fully defined, no sorry\n- `wightman_to_haagKastler`: sorry (hard open construction, real conclusion type\n    asserting mass gap preservation)\n- `HKTheory` fields: all have real types (no `True` placeholders)",
+      "body": "# Haag-Kastler Axioms (Algebraic Quantum Field Theory)\n\n## Research by Gemini\n\n**What it is:** Focuses entirely on the *algebras* of local observables assigned to different regions of spacetime, bypassing operator-valued distributions altogether.\n\n**Role in PhysProof:** While Wightman takes an analytic approach, Haag-Kastler takes an algebraic category-theory approach. Lean 4's strong algebraic systems (like nets of von Neumann algebras) might make aspects of Haag-Kastler easier to formulate.\n\nThe Haag-Kastler axioms (also called AQFT) reformulate quantum field theory\nin purely algebraic terms: instead of field operators phi(x) acting on a\nHilbert space, one assigns a C*-algebra A(O) of observables to each open\nregion O of Minkowski spacetime. The net O -> A(O) encodes both the causal\nstructure and the quantum nature of the theory.\n\nThis framework has several advantages over the Wightman approach:\n- **Gauge invariance** is built in: only gauge-invariant observables appear.\n- **Superselection sectors** emerge naturally from inequivalent representations\n  of the net (the DHR theory of Doplicher, Haag, and Roberts).\n- **Haag's theorem** shows that the interaction picture fails for relativistic\n  QFT -- AQFT avoids this by never relying on a fixed Fock representation.\n\nThe Haag-Kastler and Wightman frameworks are related but not equivalent:\nunder suitable regularity conditions (Wightman -> Borchers -> Haag-Kastler),\na Wightman theory gives rise to a local net, and conversely a net with\nsufficiently nice properties yields Wightman fields.\n\n## The Haag-Kastler axioms\n\n**HK1 -- Isotony:** If O_1 c O_2 then A(O_1) embeds into A(O_2).\n**HK2 -- Locality (Einstein causality):** Spacelike-separated algebras commute.\n**HK3 -- Covariance:** The Poincare group acts by automorphisms on the net.\n**HK4 -- Vacuum:** A Poincare-invariant state omega on the quasilocal algebra.\n**HK5 -- Spectrum condition:** Positive energy in the GNS representation of omega.\n\n## Main definitions\n\n- `LocalAlgebraNet`    : a net of C*-algebras indexed by open regions, with\n                         embeddings into a global quasilocal algebra\n- `HKTheory`           : structure packaging all 5 HK axioms with real types\n- `GNS_Hilbert`        : GNS Hilbert space from Mathlib's `PositiveLinearMap.GNS`\n- `HKTheory.hasMassGap`: mass gap as exponential decay of vacuum correlations\n\n## Sorry status\n\n- `GNS_Hilbert`: no sorry (delegates to Mathlib's GNS construction)\n- `hasMassGap`: fully defined, no sorry\n- `wightman_to_haagKastler`: 5 sorry tokens remaining (down from 6):\n  - `locality`: Hard \u2014 B(H) net overestimate; needs sub-C*-algebras\n  - `poincareAction`: Medium \u2014 BLOCKER for 2 downstream sorrys. Needs group\n    homomorphism property on WightmanTheory.poincareRep (surjectivity)\n  - `vacuum_invariant`: Medium \u2014 blocked by poincareAction\n  - `spectralCondition`: Easy \u2014 blocked by poincareAction \u2192 vacuum_invariant\n  - mass gap preservation: Hard \u2014 needs Kallen-Lehmann representation\n  - `action_compatible`: PROVED (trivial for B(H) net with id embeddings)\n- `HKTheory` fields: all have real types (no `True` placeholders)\n- All other theorems (petzRecoveryBound_*, clustering_squared_bound,\n  massGap_information_bridge): fully proved",
       "id": "haag_kastler",
       "label": "Haag-Kastler AQFT",
       "phase": 3,
@@ -29774,7 +29813,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 6
+      "sorry_count": 5
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
