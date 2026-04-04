@@ -11,7 +11,7 @@ relevance: Turing completeness means BF can simulate any computation -- \
   including, in principle, the full Yang-Mills mass gap calculation.
 diffRationale: Hard. The register machine model is easy. The compilation \
   and simulation theorem require detailed tape-region encoding proofs. \
-  2 real sorrys: 2 "other cells" frame clauses in singleStepSimulation. \
+  0 real sorrys: all frame conditions proved (session 153). \
   multiStepSimulation proved via rmTraceSmall invariant (register bound \
   propagated through execution trace). \
   2 deprecated FALSE theorems (haltSimulation, brainfuck_simulates_register_machine).
@@ -2977,7 +2977,9 @@ theorem dispatchBlock_matching_decBranch
         else 0) ∧
       (∀ (i : Fin nRegs), i.val ≠ r →
         s'.tape (5 + i.val) = UInt8.ofNat (regs i)) ∧
-      s'.inputBuf = [] ∧ s'.outputBuf = [] := by
+      s'.inputBuf = [] ∧ s'.outputBuf = [] ∧
+      (∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
+        c ≠ 4 → c ≠ 5 + ↑r → s'.tape c = s.tape c) := by
   -- Same pattern as dispatchBlock_matching_inc: prefix + loop body + bfLeft 2
   let suffix : List BFInstruction :=
     [BFInstruction.loop (bfClear ++ compileDecBranch idx r target ++ [])] ++
@@ -3242,7 +3244,9 @@ theorem dispatchBlock_matching_decBranch
           (bfMultiStep_trans (BFMultiStep.step 0 _ _ _ hOuterExit (BFMultiStep.refl _))
             hFin))),
       hptrFinv, hFin_cell0, hFin_cell1, hFin_cell2, hFin_cell3, hFin_cell4,
-      hFin_regR, hFin_regsOther, hFin_inp, hFin_out⟩
+      hFin_regR, hFin_regsOther, hFin_inp, hFin_out,
+      fun c hc0 hc1 hc2 hc3 hc4 hcr =>
+        (trace_ne c hc2 hc3 hc4 hcr).trans (hoc₁ c hc0 hc1 hc2 hc3)⟩
   · -- BF inner loop FIRES (cell 3 ≠ 0 as UInt8)
     -- hcurr : ¬(sL2r.current = 0), i.e., sL2r.current ≠ 0
     -- UInt8.ofNat (regs r) ≠ 0 implies regs r > 0
@@ -3422,7 +3426,9 @@ theorem dispatchBlock_matching_decBranch
           (bfMultiStep_trans (BFMultiStep.step 0 _ _ _ hOuterExit (BFMultiStep.refl _))
             hFin))),
       hptrFinv, hFin_cell0, hFin_cell1, hFin_cell2, hFin_cell3, hFin_cell4,
-      hFin_regR, hFin_regsOther, hFin_inp, hFin_out⟩
+      hFin_regR, hFin_regsOther, hFin_inp, hFin_out,
+      fun c hc0 hc1 hc2 hc3 hc4 hcr =>
+        (trace_ne c hc2 hc3 hc4 hcr).trans (hoc₁ c hc0 hc1 hc2 hc3)⟩
 
 /-- Process a list of non-matching dispatch blocks: each preserves the
 inter-dispatch state.
@@ -3662,16 +3668,14 @@ theorem dispatchBlock_matching_decBranch_otherCells
     ∀ s', (∃ n, BFMultiStep n (compileInstruction idx (.decBranch r target), s) ([], s')) →
     ∀ (c : Int), c ≠ 0 → c ≠ 1 → c ≠ 2 → c ≠ 3 →
       c ≠ 4 → c ≠ 5 + ↑r → s'.tape c = s.tape c := by
-  sorry
-  -- SORRY STATUS: Other cells preserved by matching decBranch dispatch block
-  -- DIFFICULTY: Medium (~60 lines)
-  -- STRATEGY: Same approach as dispatchBlock_matching_inc_otherCells: augment
-  --   dispatchBlock_matching_decBranch with other-cells property (using trace_ne +
-  --   hoc₁ from dispatch prefix), then use bfMultiStep_terminal_eq for determinism.
-  --   The dec body has a conditional inner loop that writes to cells {3,4,5+r} only.
-  --   Requires case split on register value (0 vs >0).
-  -- REFERENCE: Standard BF tape preservation argument
-  -- DEPENDENCIES: dispatchBlock_matching_decBranch, bfMultiStep_terminal_eq
+  intro s' ⟨n, hn⟩ c hc0 hc1 hc2 hc3 hc4 hcr
+  -- dispatchBlock_matching_decBranch now returns the other-cells property directly.
+  -- Use determinism to transfer it to the given s'.
+  obtain ⟨_, s_star, h_star, _, _, _, _, _, _, _, _, _, _, hoc⟩ :=
+    dispatchBlock_matching_decBranch idx r target nRegs pc nextPc regs s hstate hpc_eq hr hsmall_regs
+  have heq : s' = s_star := bfMultiStep_terminal_eq hn h_star
+  subst heq
+  exact hoc c hc0 hc1 hc2 hc3 hc4 hcr
 
 /-- Process all dispatch blocks for a decBranch instruction at `decIdx`.
 Blocks before `decIdx` are non-matching, the block at `decIdx` is a matching
@@ -3735,9 +3739,9 @@ private theorem processAllDispatchBlocks_dec
       have hDecInstr' : hd = .decBranch r target := by
         simp [Nat.sub_self] at hDecInstr; exact hDecInstr
       rw [hDecInstr']
-      -- Execute matching dec block
+      -- Execute matching dec block (augmented return includes other-cells)
       obtain ⟨n₁, s₁, h₁, hptr₁, hc0₁, hc1₁, hc2₁, hc3₁, hc4₁,
-        hregR₁, hregsOther₁, hinp₁, hout₁⟩ :=
+        hregR₁, hregsOther₁, hinp₁, hout₁, _hoc_dec₁⟩ :=
         dispatchBlock_matching_decBranch startIdx r target nRegs pc nextPc regs s
           hstate hpc_eq hr hsmall_regs
       -- Build InterDispatchState for remaining blocks
@@ -4848,7 +4852,7 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry bfMultiStep_bfMoveL
 assert_no_sorry finalization_preserves_cell0
--- assert_no_sorry dispatchBlock_nonmatching  -- skip: transitive sorry (dispatchPrefix_nonmatching)
+assert_no_sorry dispatchBlock_nonmatching
 assert_no_sorry dispatchBlock_matching_halt
 assert_no_sorry dispatchBlock_matching_inc
 assert_no_sorry dispatchPrefix_matching
@@ -4858,9 +4862,11 @@ assert_no_sorry processAllDispatchBlocks
 assert_no_sorry postHaltBlocks
 assert_no_sorry mkBFState_isInterDispatchState
 assert_no_sorry dispatchBlock_matching_decBranch
--- assert_no_sorry processAllDispatchBlocks_dec  -- skip: transitive sorry via dispatchBlock_matching_decBranch_otherCells
--- assert_no_sorry multiStepSimulation  -- skip: transitive sorry via singleStepSimulation
--- assert_no_sorry singleStepSimulation  -- skip: 2 "other cells" frame sorrys remain
+assert_no_sorry processAllDispatchBlocks_dec
+assert_no_sorry singleStepSimulation
+assert_no_sorry multiStepSimulation
 assert_no_sorry dispatchBlock_matching_inc_otherCells
+assert_no_sorry dispatchBlock_matching_decBranch_otherCells
+assert_no_sorry brainfuck_simulates_register_machine_from_zero
 end PhysProof
 -- ============================================================
