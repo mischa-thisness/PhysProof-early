@@ -214,261 +214,199 @@ export const PARADIGM_CSS = `
 }
 
 /* ==========================================================
-   I. Trust Pyramid (04-01, D-01)
+   I. Validation hero (Phase 5, EMP-06)
    ========================================================== */
-.trust-pyramid {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 8px 0;
+.val-hero {
+  text-align: center;
+  margin-bottom: 24px;
 }
-.trust-pyramid-level {
+.val-hero-number {
+  display: block;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--trust-proved);
+  line-height: 1.1;
+}
+.val-hero-label {
+  display: block;
+  font-size: 16px;
+  color: var(--text2);
+  margin-top: 4px;
+}
+.val-hero-breakdown {
+  font-size: 13px;
+  color: var(--text3);
+  margin-top: 8px;
+}
+
+/* ==========================================================
+   J. Validation card grid (Phase 5, D-01)
+   ========================================================== */
+.val-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* ==========================================================
+   K. Validation file card (Phase 5, D-01, D-03)
+   ========================================================== */
+.val-file-card {
+  background: var(--bg2);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.val-card-header {
+  padding: 12px 16px;
   cursor: pointer;
-  padding: 14px 0;
-  position: relative;
-  transition: background 200ms ease;
-}
-.trust-pyramid-level:hover {
-  filter: brightness(1.08);
-}
-.trust-pyramid-level.active {
-  filter: brightness(1.15);
-  border-left: 3px solid currentColor;
-}
-.trust-pyramid-level-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 24px;
+  gap: 8px;
+  transition: background 0.15s;
 }
-.trust-pyramid-name {
-  font-size: 13px;
+.val-card-header:hover {
+  background: var(--bg3);
+}
+.val-card-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.val-card-body.expanded {
+  max-height: 4000px;
+  padding: 0 16px 16px;
+}
+
+/* ==========================================================
+   L. Validation badges (Phase 5, D-03, D-06)
+   ========================================================== */
+.val-pass-icon {
+  color: var(--trust-proved);
+  flex-shrink: 0;
+}
+.val-fail-icon {
+  color: var(--trust-sorry);
+  flex-shrink: 0;
+}
+.val-sorry-free {
+  background: var(--trust-proved);
+  color: white;
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
   font-weight: 600;
-  color: var(--heading-color);
+  flex-shrink: 0;
 }
-.trust-pyramid-count {
+.val-count-badge {
   font-size: 13px;
-  font-weight: 700;
-  color: var(--text1);
-  min-width: 40px;
-  text-align: right;
+  color: var(--text2);
+  flex-shrink: 0;
 }
-.trust-pyramid-right {
+.val-chevron {
+  margin-left: auto;
+  transition: transform 0.2s;
+  font-size: 10px;
+  color: var(--text3);
+  flex-shrink: 0;
+}
+.val-card-header.expanded .val-chevron {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================
+   M. Experiment row (Phase 5, EMP-02)
+   ========================================================== */
+.val-experiment {
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.val-experiment-header {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-
-/* ==========================================================
-   J. Mini health bar (04-01, D-02)
-   ========================================================== */
-.trust-mini-bar {
-  width: 80px;
-  height: 6px;
-  border-radius: 3px;
-  flex-shrink: 0;
+.val-experiment-name {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text);
+}
+.val-experiment-meta {
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 4px;
+}
+.val-experiment-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+.val-experiment-links a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.val-experiment-links a:hover {
+  text-decoration: underline;
 }
 
 /* ==========================================================
-   K. Slide panel (04-01, D-04)
+   N. Confidence interval bar (Phase 5, D-04)
    ========================================================== */
-.trust-slide-scrim {
-  display: none;
-  position: fixed;
+.val-ci-bar {
+  position: relative;
+  height: 20px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 8px 0;
+  background: var(--bg3);
+}
+.val-ci-range {
+  position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0,0,0,0.15);
-  z-index: 200;
+  border-radius: 4px;
 }
-.trust-slide-scrim.visible {
-  display: block;
-}
-.trust-slide-panel {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 55%;
-  background: var(--bg1);
-  border-left: 1px solid var(--border);
-  z-index: 210;
-  transform: translateX(100%);
-  transition: transform 300ms ease;
-  overflow-y: auto;
-  box-shadow: -4px 0 20px rgba(0,0,0,0.2);
-}
-.trust-slide-panel.open {
-  transform: translateX(0);
-}
-.trust-slide-panel-header {
-  padding: 20px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  position: sticky;
-  top: 0;
-  background: var(--bg1);
-  z-index: 1;
-}
-.trust-slide-panel-header-info {
-  flex: 1;
-}
-.trust-slide-panel-close {
-  cursor: pointer;
-  font-size: 20px;
-  color: var(--text2);
-  background: none;
-  border: none;
-  padding: 4px 8px;
-  min-width: 44px;
-  min-height: 44px;
-  line-height: 1;
-}
-.trust-slide-panel-close:hover {
-  color: var(--text1);
-}
-.trust-slide-panel-body {
-  padding: 16px 20px;
-}
-
-/* ==========================================================
-   L. Full-width bar (panel header health bar)
-   ========================================================== */
-.trust-full-bar {
-  width: 100%;
-  height: 10px;
-  border-radius: 5px;
-  margin: 12px 0 0;
-}
-
-/* ==========================================================
-   M. Phase group accordion (04-01, D-05)
-   ========================================================== */
-.trust-phase-group {
-  margin-bottom: 8px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-}
-.trust-phase-group-header {
-  padding: 10px 12px;
-  cursor: pointer;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: color-mix(in srgb, var(--bg1) 95%, var(--text1) 5%);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--heading-color);
-  user-select: none;
-}
-.trust-phase-group-header:hover {
-  background: color-mix(in srgb, var(--bg1) 90%, var(--text1) 10%);
-}
-.trust-phase-group-header .chevron {
-  transition: transform 200ms ease;
-  font-size: 12px;
-  color: var(--text2);
-}
-.trust-phase-group-header.expanded .chevron {
-  transform: rotate(90deg);
-}
-.trust-phase-group-body {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 300ms ease;
-}
-.trust-phase-group-body.expanded {
-  max-height: 5000px;
-}
-
-/* ==========================================================
-   N. Declaration entries (04-01, D-06)
-   ========================================================== */
-.trust-decl-entry {
-  padding: 8px 12px;
-  border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
-  cursor: pointer;
-}
-.trust-decl-entry:last-child {
-  border-bottom: none;
-}
-.trust-decl-summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.trust-decl-name {
-  font-family: monospace;
-  font-size: 12px;
-  color: var(--text1);
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.trust-decl-badge {
-  font-size: 10px;
-  padding: 2px 6px;
+.val-ci-uncertainty {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
   border-radius: 3px;
-  font-weight: 600;
-  text-transform: uppercase;
-  flex-shrink: 0;
 }
-.trust-decl-badge.done {
-  background: color-mix(in srgb, var(--trust-proved) 15%, transparent);
-  color: var(--trust-proved);
+.val-ci-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-1px);
 }
-.trust-decl-badge.open {
-  background: color-mix(in srgb, var(--trust-sorry) 15%, transparent);
-  color: var(--trust-sorry);
+.val-ci-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  color: var(--text3);
 }
-.trust-decl-badge.stuck {
-  background: color-mix(in srgb, var(--trust-poisoned) 15%, transparent);
-  color: var(--trust-poisoned);
-}
-.trust-decl-badge.kernel {
-  background: color-mix(in srgb, var(--trust-kernel) 15%, transparent);
-  color: var(--trust-kernel);
-}
-.trust-decl-desc {
+.val-ci-labels {
+  display: flex;
+  justify-content: space-between;
   font-size: 11px;
-  color: var(--text2);
+  color: var(--text3);
   margin-top: 2px;
 }
-.trust-decl-detail {
-  display: none;
-  margin-top: 8px;
-  padding: 8px;
-  background: color-mix(in srgb, var(--bg1) 90%, var(--text1) 10%);
-  border-radius: 4px;
-  font-size: 11px;
-  color: var(--text2);
-  line-height: 1.5;
-}
-.trust-decl-detail.expanded {
-  display: block;
-}
 
 /* ==========================================================
-   O. Slide panel mobile overrides (04-01)
+   O. Validation mobile overrides (Phase 5)
    ========================================================== */
-@media (max-width: 768px) {
-  .trust-slide-panel {
-    width: 100%;
+@media (max-width: 700px) {
+  .val-card-grid {
+    grid-template-columns: 1fr;
   }
-  .trust-pyramid-level-inner {
-    padding: 0 16px;
-  }
-}
-@media (max-width: 599px) {
-  .trust-slide-panel {
-    bottom: 52px;
-  }
-  .trust-slide-scrim.visible {
-    bottom: 52px;
+  .val-hero-number {
+    font-size: 32px;
   }
 }
 `;

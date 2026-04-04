@@ -16,7 +16,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 2: Worker Integration** - Route, API endpoint, KV sync, navigation link
 - [ ] **Phase 3: Page Skeleton and Design System** - Loading skeleton, responsive layout, dark/light theme, prose/data CSS distinction
 - [ ] **Phase 4: Trust Hierarchy** - L0-L5 visual breakdown with declaration counts and drill-down
-- [ ] **Phase 5: Validation Results** - Experiment-vs-theory table with pass/fail, values, sources
+- [x] **Phase 5: Validation Results** - Experiment-vs-theory table with pass/fail, values, sources (1/1 plans complete, pending visual verification)
 - [ ] **Phase 6: Narrative Thread** - Scroll-driven explanation, traditions table, inline code snippets
 - [ ] **Phase 7: Axiom Health Dashboard** - Live counts, expandable declarations, sorry sparkline
 - [ ] **Phase 8: Empirical Coverage Map** - Physics node grid with grounding status, coverage percentage
