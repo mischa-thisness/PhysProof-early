@@ -43,9 +43,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Narrative
 
-- [ ] **NAR-01**: Scroll-driven narrative flow explaining "empirically-certified formal physics" woven through the data sections
-- [ ] **NAR-02**: Research traditions comparison table -- 6 traditions (Popper, van Fraassen, Wightman, de Bruijn, blinded analysis, bootstrap) showing what each contributes and how PhysProof synthesizes them
-- [ ] **NAR-03**: Each tradition row links to live data on the page proving PhysProof implements that tradition
+- [x] **NAR-01**: Scroll-driven narrative flow explaining "empirically-certified formal physics" woven through the data sections
+- [x] **NAR-02**: Research traditions comparison table -- 6 traditions (Popper, van Fraassen, Wightman, de Bruijn, blinded analysis, bootstrap) showing what each contributes and how PhysProof synthesizes them
+- [x] **NAR-03**: Each tradition row links to live data on the page proving PhysProof implements that tradition
 - [x] **NAR-04**: Progressive disclosure -- expand/collapse on all data sections, hover for context, details-on-demand
 - [ ] **NAR-05**: Inline annotated Lean code snippets -- 3-5 representative examples showing what formally verified physics actually looks like (proved theorem, sorry'd theorem with docs, validation file)
 
@@ -123,9 +123,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | HEALTH-02 | Phase 7 | Pending |
 | HEALTH-03 | Phase 9 | Pending |
 | HEALTH-04 | Phase 7 | Pending |
-| NAR-01 | Phase 6 | Pending |
-| NAR-02 | Phase 6 | Pending |
-| NAR-03 | Phase 6 | Pending |
+| NAR-01 | Phase 6 | Complete |
+| NAR-02 | Phase 6 | Complete |
+| NAR-03 | Phase 6 | Complete |
 | NAR-04 | Phase 6 | Complete |
 | NAR-05 | Phase 6 | Pending |
 | INFRA-01 | Phase 2 | Complete |
