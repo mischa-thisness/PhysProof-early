@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-04-03)
 
 ## Current Position
 
-Phase: 4
-Plan: Not started
-Status: Phase complete — ready for verification
-Last activity: 2026-04-03
+Phase: 05 (validation-results) -- CHECKPOINT
+Plan: 1 of 1 (awaiting visual verification)
+Status: Task 1 complete, Task 2 checkpoint:human-verify pending
+Last activity: 2026-04-04 -- Phase 05 Plan 01 Task 1 complete
 
-Progress: [----------] 0%
+Progress: [=====-----] 50%
 
 ## Performance Metrics
 
@@ -55,6 +55,7 @@ Progress: [----------] 0%
 | Phase 01 P02 | 16m | 2 tasks | 19 files |
 | Phase 02-worker-integration P01 | 6m | 2 tasks | 4 files |
 | Phase 03 P01 | 5m | 3 tasks | 3 files |
+| Phase 05-validation-results P01 | 5m | 1 task (checkpoint pending) | 2 files |
 
 ## Accumulated Context
 
@@ -63,6 +64,9 @@ Progress: [----------] 0%
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
+- [Phase 05]: buildContentSection updated to detect HTML block content, skip p wrapper
+- [Phase 05]: Validation cards sorted by experiment_count descending
+- [Phase 05]: Infinite bounds clamped to value +/- 3*uncertainty with arrow indicators
 - [Roadmap]: Data pipeline first -- everything depends on paradigm-data.json existing
 - [Roadmap]: Single KV key (paradigm-data) not per-section keys -- avoids latency cascade and consistency issues
 - [Roadmap]: Pre-compute ~50-80KB summary, never ship full sorry-db (1.4MB) to client
@@ -87,6 +91,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-03T22:53:14.542Z
-Stopped at: Phase 4 context gathered
-Resume file: .planning/phases/04-trust-hierarchy/04-CONTEXT.md
+Last session: 2026-04-04T01:15:47Z
+Stopped at: Phase 05-01 Task 2 checkpoint:human-verify
+Resume file: .planning/phases/05-validation-results/05-01-SUMMARY.md
