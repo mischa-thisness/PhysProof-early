@@ -72,9 +72,17 @@ sufficiently nice properties yields Wightman fields.
 
 - `GNS_Hilbert`: no sorry (delegates to Mathlib's GNS construction)
 - `hasMassGap`: fully defined, no sorry
-- `wightman_to_haagKastler`: sorry (hard open construction, real conclusion type
-    asserting mass gap preservation)
+- `wightman_to_haagKastler`: 5 sorry tokens remaining (down from 6):
+  - `locality`: Hard — B(H) net overestimate; needs sub-C*-algebras
+  - `poincareAction`: Medium — BLOCKER for 2 downstream sorrys. Needs group
+    homomorphism property on WightmanTheory.poincareRep (surjectivity)
+  - `vacuum_invariant`: Medium — blocked by poincareAction
+  - `spectralCondition`: Easy — blocked by poincareAction → vacuum_invariant
+  - mass gap preservation: Hard — needs Kallen-Lehmann representation
+  - `action_compatible`: PROVED (trivial for B(H) net with id embeddings)
 - `HKTheory` fields: all have real types (no `True` placeholders)
+- All other theorems (petzRecoveryBound_*, clustering_squared_bound,
+  massGap_information_bridge): fully proved
 -/
 
 /- REFERENCES
@@ -461,8 +469,10 @@ theorem wightman_to_haagKastler {FI : Type*} [Fintype FI] [DecidableEq FI]
   -- The construction decomposes the original sorry into:
   -- - A concrete LocalAlgebraNet (no sorry)
   -- - A concrete vacuum functional (no sorry)
-  -- - 3 concrete proofs for vacuum properties
-  -- - 4 sorrys for: locality, Poincare action, covariance, spectral condition
+  -- - 4 concrete proofs: vacuum_positive, vacuum_normalized, action_compatible,
+  --   plus 3 proved facts from wightmanLocalAlgebraNet (isotony, embed, compat)
+  -- - 3 sorrys for: locality, Poincare action (→ blocks vacuum_invariant +
+  --   spectralCondition since they reference poincareAction)
   -- - 1 sorry for mass gap preservation
   refine ⟨{
     net := wightmanLocalAlgebraNet (H := H)
@@ -487,18 +497,25 @@ theorem wightman_to_haagKastler {FI : Type*} [Fintype FI] [DecidableEq FI]
       -- SORRY STATUS: Poincare action as *-automorphism of B(H)
       -- DIFFICULTY: Medium — need to show conjugation by a unitary is a
       --   *-algebra homomorphism. Each property (multiplicativity, star-preservation,
-      --   etc.) follows from unitarity. Requires constructing the adjoint/inverse
-      --   of qft.poincareRep g as a ContinuousLinearMap.
-      -- STRATEGY: Define α_g(A) = U(g) ∘L A ∘L U(g)*, where U(g)* is the
-      --   adjoint of the unitary U(g). Use ContinuousLinearMap.adjoint.
+      --   etc.) follows from unitarity. Requires U ∘ U† = 1 (surjectivity), but
+      --   WightmanTheory only guarantees U† ∘ U = 1 (inner product preservation).
+      --   Either the Wightman axioms need the group homomorphism property
+      --   (poincareRep (g₁ * g₂) = poincareRep g₁ ∘ poincareRep g₂), or an
+      --   explicit surjectivity condition, to complete this construction.
+      -- STRATEGY: Add group homomorphism property to WightmanTheory, then
+      --   U(g)⁻¹ = U(g⁻¹), giving surjectivity. Then use Unitary.conjStarAlgAut.
       -- REFERENCE: Haag, Local Quantum Physics, Ch. III.2
-    -- HK3 (Covariance compatibility): α_g maps A(O) into A(gO)
-    action_compatible := by sorry
-      -- SORRY STATUS: Covariance compatibility
-      -- DIFFICULTY: Medium — follows from Wightman W6 (field covariance)
-      -- STRATEGY: U(g)φ(f)U(g)⁻¹ = Σ S(Λ)_{αβ} φ_β(g·f), and
-      --   supp(g·f) = g·supp(f), so the transformed operator lies in A(gO).
-      -- REFERENCE: Haag, Local Quantum Physics, Ch. III.2
+    -- HK3 (Covariance compatibility): α_g maps A(O) into A(gO).
+    -- Since both local algebras are B(H) with the identity embedding,
+    -- the condition ∃ b, embed(gO)(b) = α_g(embed(O)(a)) is trivially
+    -- satisfiable: both embeds are id, so take b := α_g(a).
+    action_compatible := by
+      intro g O a
+      -- The net is wightmanLocalAlgebraNet, where embed is StarAlgHom.id.
+      -- So embed O a = a and embed (poincareActOnRegion g O) b = b.
+      -- We need: ∃ b, poincareAction g (id a) = id b
+      -- i.e., ∃ b, poincareAction g a = b, which is trivially true.
+      exact ⟨_, rfl⟩
     -- HK4 (Vacuum functional): ω(A) = ⟨Ω, AΩ⟩
     vacuum := vacuumFunctional qft.vacuum
     -- HK4 (Positivity): ω(A*A) ≥ 0
@@ -519,17 +536,26 @@ theorem wightman_to_haagKastler {FI : Type*} [Fintype FI] [DecidableEq FI]
       simp
     -- HK4 (Invariance): ω(α_g(A)) = ω(A)
     vacuum_invariant := by sorry
-      -- SORRY STATUS: Vacuum Poincare invariance
-      -- DIFFICULTY: Medium — uses U(g)Ω = Ω (Wightman W1) and unitarity
-      --   ω(α_g(A)) = ⟨Ω, U(g)AU(g)⁻¹Ω⟩ = ⟨U(g)⁻¹Ω, AU(g)⁻¹Ω⟩ = ⟨Ω, AΩ⟩
-      -- DEPENDS ON: poincareAction construction
+      -- SORRY STATUS: Vacuum Poincare invariance — BLOCKED by poincareAction
+      -- DIFFICULTY: Medium (once poincareAction is defined)
+      -- BLOCKER: The conclusion references `poincareAction g a` which is sorry'd.
+      --   Cannot prove anything about a sorry'd value. Once poincareAction is
+      --   constructed as A ↦ U(g)AU(g)†, the proof follows from:
+      --   ω(α_g(A)) = ⟨Ω, U(g)AU(g)†Ω⟩ = ⟨U(g)†Ω, AU(g)†Ω⟩
+      --   and U(g)†Ω = Ω (from WightmanTheory.vacuum_invariant + adjoint).
+      -- DEPENDS ON: poincareAction (sorry'd definition)
       -- REFERENCE: Haag, Local Quantum Physics, Ch. III.2
     -- HK5 (Spectral condition): simplified to time-translation invariance
     spectralCondition := by sorry
-      -- SORRY STATUS: Spectral condition (time-translation invariance)
-      -- DIFFICULTY: Medium — for pure translations, vacuum invariance gives
-      --   ω(α_{(t,0,0,0), 1}(A)) = ω(A) directly from W1 (vacuum_invariant).
-      -- DEPENDS ON: poincareAction construction
+      -- SORRY STATUS: Spectral condition — BLOCKED by poincareAction
+      -- DIFFICULTY: Easy (once poincareAction is defined, follows from
+      --   vacuum_invariant for the specific case g = (t,0,0,0), 1)
+      -- BLOCKER: The conclusion references `poincareAction` which is sorry'd.
+      --   This is strictly weaker than vacuum_invariant — it's a special case
+      --   for time translations. Once poincareAction and vacuum_invariant are
+      --   proved, this follows immediately.
+      -- DEPENDS ON: poincareAction (sorry'd definition) →
+      --   vacuum_invariant (sorry'd theorem)
       -- REFERENCE: Haag, Local Quantum Physics, Ch. III.2
   }, ?_⟩
   -- Mass gap preservation: Wightman mass gap → HK mass gap
