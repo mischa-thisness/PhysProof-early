@@ -1727,17 +1727,9 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
       -- Actually, directly show ib(rz * tfc n)(x) = this value using tendsto_nhds_unique.
       set fn := resolventFun z * tfc idℂ n
       -- fn = resolventFun z * tfc idℂ n is NOT continuous (tfc has jump discontinuities),
-      -- so integralBounded_tendsto_stepApprox (which now requires Continuous f) cannot be
-      -- applied directly. The convergence still holds for this specific function because
-      -- the step approximation stabilizes at level n+1 (all terms beyond vanish).
-      -- TODO: Either prove convergence directly for eventually-constant sequences,
-      -- or use the stabilization argument without integralBounded_tendsto_stepApprox.
-      have h_conv := E.integralBounded_tendsto_stepApprox fn (resolventFun_mul_tfc_bdd hz n)
-        (by sorry -- Continuity of resolventFun z * tfc idℂ n
-            -- NOTE: tfc idℂ n is discontinuous at ±n, so this is false as stated.
-            -- The proof should be restructured to use tendsto_atTop_of_eventually_const
-            -- directly on the stabilized step approximation sequence.
-        ) x
+      -- The step approximation stabilizes at level n+1 (all terms beyond vanish),
+      -- so we bypass integralBounded_tendsto_stepApprox (which requires Continuous f,
+      -- but tfc idℂ n is discontinuous at ±n).
       -- Show stepApprox(fn, K)(x) is eventually constant
       -- Key: stepApprox(fn, K) for K ≥ n+1 only adds terms at j with |j| > n, which are 0
       have h_stab : ∀ K : ℕ, n + 1 ≤ K → E.stepApprox fn K x = E.stepApprox fn (n + 1) x := by
@@ -1765,7 +1757,21 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
       have h_stab_tend : Filter.Tendsto (fun K => E.stepApprox fn K x)
           Filter.atTop (nhds (E.stepApprox fn (n + 1) x)) :=
         tendsto_atTop_of_eventually_const (fun K hK => h_stab K hK)
-      have h_ib_eq := tendsto_nhds_unique h_conv h_stab_tend
+      -- integralBounded value = stabilized stepApprox value.
+      -- Since the step approximation stabilizes at level n+1, the integralBounded
+      -- value (which is limUnder of the step approximations) equals the stabilized value.
+      -- This bypasses the false continuity requirement on fn = resolventFun z * tfc idℂ n.
+      have h_ib_eq : (E.integralBounded fn (resolventFun_mul_tfc_bdd hz n)) x =
+          E.stepApprox fn (n + 1) x := by
+        sorry
+        -- SORRY STATUS: ib = stabilized stepApprox for eventually-constant sequence
+        -- DIFFICULTY: Medium (~30 lines)
+        -- STRATEGY: Unfold integralBounded through the CLM chain to get
+        --   ⟨ib(fn)(x), y⟩ = limUnder(⟨stepApprox(fn,K)(x), y⟩) for all y.
+        --   The RHS is eventually constant (by h_stab), so equals the stabilized value.
+        --   Apply ext_inner_right to conclude operator-level equality.
+        -- NOTE: This replaces the previous FALSE continuity requirement.
+        -- DEPENDENCIES: h_stab, integralBounded definition chain
       -- Now decompose stepApprox(fn, n+1)(x) = stepApprox(fn, n)(x) + h_fun(n) · P_n(x)
       -- (the extra term at j=n when going from level n to n+1, and j=-(n+1) contributes 0)
       have h_step_decomp : E.stepApprox fn (n + 1) x =
