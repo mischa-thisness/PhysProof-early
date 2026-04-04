@@ -2434,43 +2434,23 @@ private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ �
     sorry
     -- SORRY STATUS: Uniform Cauchy bound for step approximations of bounded functions
     -- DIFFICULTY: Medium
-    -- STRATEGY: Use norm_sq_stepApprox_diff_le to bound ‖stepApprox(h,p) - stepApprox(h,q)‖²
-    --   by S(q) - S(p) where S is the partial sum of PVM norms. The Cauchy rate of S gives
-    --   the uniform bound. Needs adaptation to dyadic discretization (session 117).
-    -- DEPENDENCIES: norm_sq_stepApprox_diff_le (SpectralMeasure.lean)
+    -- STRATEGY: Use norm_stepApprox_diff_le (session 153: replaces the false
+    --   norm_sq_stepApprox_diff_le — old squared bound was unprovable).
+    --   New lemma gives ‖T_m x - T_n x‖ ≤ C*‖x - E_n x‖ + ‖inner refinement‖.
+    --   For continuous h with Cauchy outer bound, combine with cauchySeq_stepApprox_fixed
+    --   on the inner part to get uniform Cauchy.
+    -- DEPENDENCIES: norm_stepApprox_diff_le (SpectralMeasure.lean, proved session 153)
     /-
     intro h hh p q hp hq
     rw [dist_eq_norm]
     rcases le_total p q with hpq | hqp
-    · have h_sq := E.norm_sq_stepApprox_diff_le h 1 (by norm_num) hh p q hpq L
-      have h_Sdiff : S q - S p < (ε / 4) * (ε / 4) / 2 := by
-        have hd := hK_chi q hq p hp
-        rw [Real.dist_eq] at hd
-        linarith [abs_nonneg (S q - S p),
-                  abs_of_nonneg (sub_nonneg.mpr (hS_mono hpq))]
-      have h_norm_sq : ‖(E.stepApprox h q) L - (E.stepApprox h p) L‖ *
-          ‖(E.stepApprox h q) L - (E.stepApprox h p) L‖ < ε / 4 * (ε / 4) := by
-        calc ‖(E.stepApprox h q) L - (E.stepApprox h p) L‖ *
-              ‖(E.stepApprox h q) L - (E.stepApprox h p) L‖
-            ≤ 1 * 1 * (S q - S p) := by linarith
-          _ < (ε / 4) * (ε / 4) := by nlinarith
-      rw [← norm_neg, neg_sub]
-      by_contra h_not; push_neg at h_not
-      nlinarith [norm_nonneg ((E.stepApprox h q) L - (E.stepApprox h p) L)]
-    · have h_sq := E.norm_sq_stepApprox_diff_le h 1 (by norm_num) hh q p hqp L
-      have h_Sdiff : S p - S q < (ε / 4) * (ε / 4) / 2 := by
-        have hd := hK_chi p hp q hq
-        rw [Real.dist_eq] at hd
-        linarith [abs_nonneg (S p - S q),
-                  abs_of_nonneg (sub_nonneg.mpr (hS_mono hqp))]
-      have h_norm_sq : ‖(E.stepApprox h p) L - (E.stepApprox h q) L‖ *
-          ‖(E.stepApprox h p) L - (E.stepApprox h q) L‖ < ε / 4 * (ε / 4) := by
-        calc ‖(E.stepApprox h p) L - (E.stepApprox h q) L‖ *
-              ‖(E.stepApprox h p) L - (E.stepApprox h q) L‖
-            ≤ 1 * 1 * (S p - S q) := by linarith
-          _ < (ε / 4) * (ε / 4) := by nlinarith
-      by_contra h_not; push_neg at h_not
-      nlinarith [norm_nonneg ((E.stepApprox h p) L - (E.stepApprox h q) L)]
+    -- NOTE (session 153): norm_sq_stepApprox_diff_le was FALSE and has been replaced by
+    -- norm_stepApprox_diff_le (non-squared triangle inequality). The strategy below
+    -- needs reworking to use the new lemma + cauchySeq_stepApprox_fixed.
+    · have h_sq := E.norm_stepApprox_diff_le h 1 (by norm_num) hh p q L
+      sorry -- TODO: adapt proof to use non-squared bound
+    · have h_sq := E.norm_stepApprox_diff_le h 1 (by norm_num) hh q p L
+      sorry -- TODO: adapt proof to use non-squared bound
   -/
   -- Show ‖F_n(L) - L‖ < ε/2 for n ≥ N_chi
   have h_Fn_close : ∀ n ≥ N_chi,
