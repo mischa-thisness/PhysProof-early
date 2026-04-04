@@ -94,11 +94,11 @@ Plans:
   2. Clicking a validation row expands to show individual experiments with measured values, theoretical bounds, and uncertainty ranges
   3. Every data point links to its source: .lean file (GitHub URL) and experimental paper reference
   4. The empirical coverage percentage is displayed prominently at the top of the section
-**Plans**: TBD
+**Plans**: 1 plan
 **UI hint**: yes
 
 Plans:
-- [ ] 05-01: Validation results table with expandable experiment details and source links
+- [ ] 05-01-PLAN.md — Validation file cards with expandable experiments, confidence interval bars, dual source links, coverage hero
 
 ### Phase 6: Narrative Thread
 **Goal**: A scroll-driven narrative explains "empirically-certified formal physics" woven through the data sections
