@@ -921,6 +921,77 @@ noncomputable def sesquilinearFormOfBounded (E : ProjectionValuedMeasure H)
     H →L⋆[ℂ] H →L[ℂ] ℂ :=
   (innerSL ℂ).comp ((pvmIntegralOp E f hf_bdd hconv).restrictScalars ℂ)
 
+/-- Bounded operators that are Cauchy on a dense set are Cauchy everywhere.
+
+If T_n : H →L[ℂ] H with ‖T_n‖ ≤ C for all n, and T_n(d) is Cauchy for all d in a
+dense set D ⊆ H, then T_n(x) is Cauchy for all x ∈ H.
+
+This is the standard ε/3 density argument. The key estimate is:
+  ‖T_m(x) - T_n(x)‖ ≤ ‖T_m(x-d)‖ + ‖T_m(d) - T_n(d)‖ + ‖T_n(d-x)‖
+                     ≤ 2C·‖x-d‖ + ‖T_m(d) - T_n(d)‖
+
+This lemma is a building block for stepApprox_convergence: once convergence is
+established on the range of projections E([-N,N)) (which is dense by
+tendsto_proj_Ico_to_id), it extends to all of H. -/
+private theorem cauchySeq_of_bounded_dense
+    (T : ℕ → H →L[ℂ] H) (C : ℝ) (hC : 0 ≤ C)
+    (hbdd : ∀ n, ‖T n‖ ≤ C)
+    (D : Set H) (hD : Dense D)
+    (hcauchy_D : ∀ d ∈ D, CauchySeq (fun n => T n d))
+    (x : H) : CauchySeq (fun n => T n x) := by
+  -- Standard ε/3 argument: for any ε > 0, choose d ∈ D close to x,
+  -- then use Cauchy at d and operator bound for outer terms.
+  rw [Metric.cauchySeq_iff]; intro ε hε
+  have hC1 : (0 : ℝ) < C + 1 := by linarith
+  -- Choose d ∈ D with ‖x - d‖ < ε/(4(C+1))
+  obtain ⟨d, hd_mem, hd_close⟩ : ∃ d ∈ D, ‖x - d‖ < ε / (4 * (C + 1)) := by
+    rw [dense_iff_closure_eq] at hD
+    have hx_closure : x ∈ closure D := by rw [hD]; trivial
+    rw [Metric.mem_closure_iff] at hx_closure
+    obtain ⟨d, hd_mem, hd_dist⟩ :=
+      hx_closure (ε / (4 * (C + 1))) (div_pos hε (by positivity))
+    exact ⟨d, hd_mem, by rwa [dist_eq_norm] at hd_dist⟩
+  -- Choose K for Cauchy at d
+  obtain ⟨K, hK⟩ := (Metric.cauchySeq_iff.mp
+    (hcauchy_D d hd_mem)) (ε / 2) (half_pos hε)
+  -- For m, n ≥ K: ‖T_m x - T_n x‖ < ε
+  refine ⟨K, fun m hm n hn => ?_⟩
+  rw [dist_eq_norm]
+  -- Decompose and bound
+  have hTm_bdd : ‖T m (x - d)‖ ≤ C * ‖x - d‖ :=
+    ((T m).le_opNorm _).trans (by gcongr; exact hbdd m)
+  have hTn_bdd : ‖T n (x - d)‖ ≤ C * ‖x - d‖ :=
+    ((T n).le_opNorm _).trans (by gcongr; exact hbdd n)
+  have hmn_bdd : ‖T m d - T n d‖ < ε / 2 := by
+    rw [← dist_eq_norm]; exact hK m hm n hn
+  calc ‖T m x - T n x‖
+      = ‖(T m x - T m d) + (T m d - T n d) + (T n d - T n x)‖ := by
+        congr 1; abel
+    _ ≤ ‖T m x - T m d‖ + ‖T m d - T n d‖ + ‖T n d - T n x‖ := by
+        have h1 := norm_add_le (T m x - T m d + (T m d - T n d))
+          (T n d - T n x)
+        have h2 := norm_add_le (T m x - T m d) (T m d - T n d)
+        linarith
+    _ ≤ C * ‖x - d‖ + ‖T m d - T n d‖ + C * ‖x - d‖ := by
+        gcongr
+        · rw [← map_sub]; exact hTm_bdd
+        · rw [← map_sub, show d - x = -(x - d) from by abel,
+              map_neg, norm_neg]; exact hTn_bdd
+    _ = 2 * C * ‖x - d‖ + ‖T m d - T n d‖ := by ring
+    _ < 2 * C * (ε / (4 * (C + 1))) + ε / 2 := by nlinarith
+    _ ≤ ε := by
+        -- 2C·ε/(4(C+1)) ≤ ε/2 since C/(2(C+1)) ≤ 1/2
+        have h4C1 : (0:ℝ) < 4 * (C + 1) := by positivity
+        have key : 2 * C * (ε / (4 * (C + 1))) ≤ ε / 2 := by
+          -- 2C/(4(C+1)) = C/(2(C+1)) ≤ 1/2 since C ≤ C+1
+          rw [show 2 * C * (ε / (4 * (C + 1))) =
+              ε * C / (2 * (C + 1)) from by
+                field_simp; ring]
+          rw [div_le_div_iff₀
+            (show (0:ℝ) < 2 * (C + 1) from by positivity) two_pos]
+          nlinarith
+        linarith
+
 /-- Convergence of PVM step approximations for bounded f.
 
 **Continuous f:** Proved sorry-free via `cauchySeq_stepApprox` below.
@@ -940,30 +1011,54 @@ integralBounded_comp, integralBounded_adjoint, integralBounded_indicatorBdd_tend
 and integralDomain_dense. All 5 have `_continuous` variants or alternative sorry-free
 paths for the continuous case.
 
-**Resolution strategies (in order of feasibility):**
-  1. Add `Measurable f` hypothesis and prove via L^2(mu_x) dominated convergence.
-     Requires: scalarPVMMeasure already has IsFiniteMeasure instance (proved).
-     Blocked by: need MeasureTheory.Integral for complex measures on R.
-  2. Restructure integralBounded to require Continuous f, and provide a separate
-     `integralBounded_measurable` for the Borel case. This eliminates the sorry
+**Key identity (session 153):** For m ≥ n ≥ N and y = E([-N,N))y, using
+stepApprox_stepFun_eq and the Pythagorean orthogonality:
+  ‖stepApprox f m y - stepApprox f n y‖² = Σ_k |f(val_k^m) - f(floor_n(val_k^m))|² · μ_y(I_k^m)
+This is the L²(μ_y) norm of stepFun(f,m) - stepFun(f,n), where μ_y = scalarPVMMeasure E y.
+For continuous f, this → 0 by uniform continuity (cauchySeq_stepApprox_fixed).
+For non-continuous f, it does NOT go to 0 without a.e. convergence of step functions.
+
+**Resolution strategies (updated session 153, in order of feasibility):**
+  1. **Martingale approach (recommended):** The scalar sequence
+     ⟨y, stepApprox f n x⟩ = Σ_k f(val_k) · ⟨y, E(I_k) x⟩ is a bounded martingale
+     w.r.t. the dyadic filtration on (ℝ, Borel(ℝ), μ_x). By bounded martingale
+     convergence (Mathlib: `Submartingale.exists_ae_tendsto_of_bdd`), it converges for
+     μ_x-a.e. y. Combined with the norm bound ‖stepApprox f n x‖ ≤ C · ‖x‖ and
+     Radon-Riesz (weak convergence + norm convergence ⟹ strong convergence), this
+     gives strong convergence. Requires: setting up the dyadic filtration and verifying
+     the martingale property, then Radon-Riesz. **Add Measurable f** for a.e. statements.
+  2. **L²(μ_x) dominated convergence:** Add `Measurable f` hypothesis. Then
+     stepFun(f,n) → f in L²(μ_x) by dominated convergence (bounded by C², μ_x finite,
+     a.e. convergence from Lebesgue differentiation). The L² → Hilbert space norm
+     connection is the Pythagorean identity above. Requires:
+     scalarPVMMeasure IsFiniteMeasure (proved), Bochner integral infrastructure,
+     Lebesgue differentiation theorem (Mathlib: `VitaliFamily.ae_tendsto_average`).
+  3. **Restructure API:** Require `Continuous f` for `integralBounded`, provide
+     separate `integralBounded_measurable` for the Borel case. Eliminates the sorry
      for the main use case but requires refactoring ~15 call sites.
-  3. Prove the full version for arbitrary bounded f using a compactness argument
-     on the bounded sequence {stepApprox f n x} in the Hilbert space.
-     This is likely the hardest path and may require weak convergence theory. -/
+  4. ~~Compactness argument for arbitrary bounded f~~ — analysis in session 153 shows
+     this is likely **false** without measurability. Riemann sums of non-measurable
+     bounded functions do not converge in general. The stepApprox_congr trick
+     (choosing a continuous g agreeing at sample points) fails because the modulus
+     of continuity of the interpolant does not improve with n. -/
 private theorem stepApprox_convergence (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
     ∀ x, ∃ l, Filter.Tendsto
       (fun n => (stepApprox E f n) x) Filter.atTop (nhds l) := by
   sorry
   -- SORRY STATUS: Convergence of PVM step approximation for bounded f
-  -- DIFFICULTY: Hard (requires measure-theoretic L^2 integration or API restructuring)
-  -- STRATEGY: See docstring above for 3 resolution paths.
-  --   For continuous f, cauchySeq_stepApprox (proved below) gives a sorry-free path.
-  --   For non-continuous f (truncFun, indicatorBdd), convergence is genuine but
-  --   requires L^2(scalarPVMMeasure E x) infrastructure not yet available.
+  -- DIFFICULTY: Very hard (requires martingale convergence or L^2 infrastructure)
+  -- STRATEGY: (1) Add Measurable f, prove via bounded martingale convergence on dyadic
+  --   filtration (Mathlib: Submartingale.exists_ae_tendsto_of_bdd) + Radon-Riesz.
+  --   (2) Add Measurable f, use L^2(scalarPVMMeasure) dominated convergence.
+  --   (3) Restructure API to require Continuous f for integralBounded. See docstring.
+  --   Session 153 analysis: strategy (4) "arbitrary bounded f" is likely FALSE without
+  --   measurability — Riemann sums of non-measurable bounded functions don't converge.
+  --   The key identity ‖T_m y - T_n y‖² = ∫ |stepFun(f,m) - stepFun(f,n)|² dμ_y
+  --   reduces the problem to L²(μ_y) convergence of step functions.
   -- REFERENCE: Reed & Simon Vol. I, Thm VII.2 (spectral integral convergence)
   -- DEPENDENCIES: cauchySeq_stepApprox (continuous case, proved);
-  --   MeasureTheory.Integral for complex measures (general case, not yet available)
+  --   For Measurable f: Mathlib martingale convergence or dominated convergence
 
 noncomputable def integralBounded (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
@@ -3213,7 +3308,7 @@ private theorem integralBounded_indicatorBdd_tendsto (E : ProjectionValuedMeasur
   sorry
   -- SORRY STATUS: Convergence of integralBounded(indicatorBdd f N)(x) → x
   -- DIFFICULTY: Hard (blocked by stepApprox_convergence for non-continuous f)
-  -- ANALYSIS (session 152): The blocking dependency is stepApprox_convergence.
+  -- ANALYSIS (sessions 152-153): The blocking dependency is stepApprox_convergence.
   --   The step-level identity is proved: for each m, there exists N₀ such
   --   that for N ≥ N₀, stepApprox(indicatorBdd f N, m) = stepApprox(1, m) = E([-m,m)).
   --   (See stepApprox_indicatorBdd_eq_one and exists_stepApprox_indicatorBdd_eq_one.)
@@ -3224,6 +3319,9 @@ private theorem integralBounded_indicatorBdd_tendsto (E : ProjectionValuedMeasur
   --       This requires stepApprox_convergence for indicatorBdd (non-continuous) -- SORRY'd
   --   So this sorry is transitively blocked by stepApprox_convergence.
   --   If stepApprox_convergence is proved, this follows by a ~20-line diagonal argument.
+  -- SESSION 153 INSIGHT: stepApprox_convergence for non-measurable f is likely FALSE.
+  --   For Measurable f, indicatorBdd f N IS measurable, so the martingale/L² approach
+  --   works. Add Measurable f to stepApprox_convergence, prove it, then this follows.
   -- ALTERNATIVE: Could bypass entirely by defining integralDomain via a direct
   --   characterization (e.g., x ∈ dom iff ∫|f|² d⟨E(·)x,x⟩ < ∞) rather than
   --   through indicator approximation. This would avoid the convergence issue
