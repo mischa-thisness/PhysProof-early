@@ -57,6 +57,7 @@ continuity -- essential for understanding symmetries of the path integral.
 
 import Mathlib.MeasureTheory.Measure.MeasureSpace
 import Mathlib.MeasureTheory.Measure.WithDensity
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Probability.ProbabilityMassFunction.Basic
@@ -147,6 +148,24 @@ structure GaussianMeasure (H : Type*) [NormedAddCommGroup H]
     --   to ℝ, which is equivalent but uses a different formalism.
     -- REFERENCE: Bogachev, Gaussian Measures, Ch. 2
     --   https://bookstore.ams.org/surv-62
+  /-- Moment generating function identity (real-valued version of the
+  characteristic function): for every k ∈ H, exp(⟨k, ·⟩) is integrable
+  against the Gaussian measure and its integral satisfies
+    E[exp(⟨k, x⟩)] = exp(⟨k, m⟩ + ½⟨k, Ck⟩)
+
+  This is the real-valued analogue of the characteristic function identity,
+  obtained by evaluating at ξ = -ik (or equivalently, by direct computation
+  with the Gaussian density). It is the key identity for the Cameron-Martin
+  theorem: the density exp(⟨k,x⟩ - ½⟨k,Ck⟩) integrates to 1 because
+  E[exp(⟨k,x⟩)] = exp(⟨k,m⟩ + ½⟨k,Ck⟩), so factoring out exp(-½⟨k,Ck⟩)
+  gives exp(⟨k,m⟩) (which equals 1 for mean-zero measures). -/
+  mgf : ∀ (k : H),
+    (MeasureTheory.Integrable
+      (fun x => Real.exp (@inner ℝ H _ k x)) measure) ∧
+    (MeasureTheory.integral measure (fun x =>
+      Real.exp (@inner ℝ H _ k x)) =
+      Real.exp (@inner ℝ H _ k mean +
+        (1 / 2) * @inner ℝ H _ k (covariance k)))
 
 /-- The Cameron-Martin space of a Gaussian measure:
     the set of translations that preserve absolute continuity.
@@ -200,23 +219,24 @@ theorem smul_mem_cameronMartinSpace {H : Type*} [NormedAddCommGroup H]
 /-- The Cameron-Martin density (Radon-Nikodym derivative) for translating
     a Gaussian measure by h = C k in the Cameron-Martin space.
 
-    For a Gaussian measure μ with covariance C, translating by h = Ck gives
-    a measure absolutely continuous with respect to μ, with density:
+    For a Gaussian measure μ with mean m and covariance C, translating by
+    h = Ck gives a measure absolutely continuous with respect to μ, with
+    density:
 
-      ρ_k(x) = exp(⟨k, x⟩_ℝ - ½⟨k, Ck⟩_ℝ)
+      ρ_k(x) = exp(⟨k, x⟩ - ⟨k, m⟩ - ½⟨k, Ck⟩)
 
-    This is the exponential martingale / Girsanov density. The term ⟨k, x⟩
-    is the "linear functional" part and ⟨k, Ck⟩ = ‖C^{1/2}k‖² is the
-    normalizing constant ensuring ∫ ρ_k dμ = 1.
+    The term ⟨k, x⟩ - ⟨k, m⟩ is the centered linear functional, and
+    ⟨k, Ck⟩ = ‖C^{1/2}k‖² is the normalizing constant ensuring ∫ ρ_k dμ = 1.
+    For mean-zero measures (m = 0), this reduces to exp(⟨k,x⟩ - ½⟨k,Ck⟩).
 
     In QFT, this density appears when computing the effect of external
     sources on the path integral: adding a source term J·φ to the action
-    shifts the mean of the Gaussian by CJ, giving a density exp(⟨J,φ⟩ - ½⟨J,CJ⟩). -/
+    shifts the mean of the Gaussian by CJ. -/
 def cameronMartinDensity {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
     (μ : GaussianMeasure H) (k : H) : H → ENNReal :=
   fun x => ENNReal.ofReal
-    (Real.exp (@inner ℝ H _ k x -
+    (Real.exp (@inner ℝ H _ k x - @inner ℝ H _ k μ.mean -
       (1 / 2) * @inner ℝ H _ k (μ.covariance k)))
 
 /-- The Cameron-Martin density is measurable.
@@ -231,7 +251,8 @@ theorem cameronMartinDensity_measurable {H : Type*} [NormedAddCommGroup H]
   unfold cameronMartinDensity
   apply Measurable.ennreal_ofReal
   apply Measurable.comp (g := Real.exp) Real.measurable_exp
-  exact (measurable_const.inner measurable_id).sub measurable_const
+  exact ((measurable_const.inner measurable_id).sub
+    measurable_const).sub measurable_const
 
 /-- The Cameron-Martin density integrates to 1 against the Gaussian measure.
 
@@ -246,21 +267,49 @@ theorem cameronMartinDensity_integral_one {H : Type*} [NormedAddCommGroup H]
     [BorelSpace H]
     (μ : GaussianMeasure H) (k : H) :
     ∫⁻ x, cameronMartinDensity μ k x ∂μ.measure = 1 := by
-  sorry
-  -- SORRY STATUS: Cameron-Martin density integrates to 1
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Use the characteristic function identity (charFunction field)
-  --   evaluated at ξ = -ik (analytically continued). For mean-zero Gaussian:
-  --   E[exp(⟨k,x⟩)] = exp(½⟨k,Ck⟩), so E[exp(⟨k,x⟩-½⟨k,Ck⟩)] = 1.
-  --   Requires: (1) charFunction to be a real statement, not True placeholder,
-  --   (2) analytic continuation / moment generating function identity.
+  -- Step 1: Unfold the density and decompose the exponent
+  -- The density is exp(<k,x> - <k,m> - 1/2<k,Ck>)
+  --         = exp(c) * exp(<k,x>)
+  -- where c = -<k,m> - 1/2<k,Ck>
+  set c := -@inner ℝ H _ k μ.mean -
+    (1 / 2) * @inner ℝ H _ k (μ.covariance k) with hc_def
+  -- Step 2: Rewrite density as constant * MGF integrand
+  have hexp_split : ∀ x : H, cameronMartinDensity μ k x =
+      ENNReal.ofReal (Real.exp c) *
+      ENNReal.ofReal (Real.exp (@inner ℝ H _ k x)) := by
+    intro x
+    simp only [cameronMartinDensity]
+    rw [← ENNReal.ofReal_mul (Real.exp_nonneg _)]
+    congr 1
+    rw [← Real.exp_add]
+    congr 1
+    simp [hc_def]; ring
+  -- Step 3: Factor the constant out of the integral
+  rw [show (fun x => cameronMartinDensity μ k x) =
+    fun x => ENNReal.ofReal (Real.exp c) *
+      ENNReal.ofReal (Real.exp (@inner ℝ H _ k x))
+    from funext hexp_split]
+  rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  -- Step 4: Convert lintegral to Bochner integral via MGF
+  have hint := (μ.mgf k).1  -- integrability
+  have hmgf := (μ.mgf k).2  -- MGF identity
+  rw [← ofReal_integral_eq_lintegral_ofReal hint
+    (ae_of_all _ (fun x => le_of_lt (Real.exp_pos _)))]
+  rw [hmgf]
+  -- Step 5: Simplify exp(c) * exp(<k,m> + 1/2<k,Ck>) = exp(0) = 1
+  rw [← ENNReal.ofReal_mul (Real.exp_nonneg _), ← Real.exp_add]
+  -- c + (<k,m> + 1/2<k,Ck>) = 0
+  have hcancel : c + (@inner ℝ H _ k μ.mean +
+      (1 / 2) * @inner ℝ H _ k (μ.covariance k)) = 0 := by
+    simp [hc_def]
+  rw [hcancel, Real.exp_zero, ENNReal.ofReal_one]
   -- REFERENCE: Bogachev, Gaussian Measures, Thm 2.4.1
 
 /-- The translated Gaussian measure equals the original with Cameron-Martin density.
 
     For h = Ck in the Cameron-Martin space, the translated measure satisfies:
       μ(· + h) = μ.withDensity(ρ_k)
-    where ρ_k(x) = exp(⟨k,x⟩ - ½⟨k,Ck⟩).
+    where ρ_k(x) = exp(⟨k,x⟩ - ⟨k,m⟩ - ½⟨k,Ck⟩).
 
     This is the precise form of the Cameron-Martin theorem. The absolute
     continuity result (cameron_martin below) is an immediate corollary. -/
@@ -291,7 +340,7 @@ theorem cameron_martin_withDensity {H : Type*} [NormedAddCommGroup H]
     to μ when h lies in the Cameron-Martin space. More precisely, the
     Radon-Nikodym derivative is:
 
-      dμ_h/dμ (x) = exp(⟨C⁻¹h, x⟩ - ½⟨C⁻¹h, h⟩)
+      dμ_h/dμ (x) = exp(⟨C⁻¹h, x⟩ - ⟨C⁻¹h, m⟩ - ½⟨C⁻¹h, h⟩)
 
     where μ_h = μ(· + h) is the translated measure.
 
@@ -330,5 +379,6 @@ namespace PhysProof
 assert_no_sorry GaussianMeasure
 -- assert_no_sorry cameron_martin  -- skip: transitive sorry via cameron_martin_withDensity
 assert_no_sorry cameronMartinDensity_measurable
+assert_no_sorry cameronMartinDensity_integral_one
 end PhysProof
 -- ============================================================
