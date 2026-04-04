@@ -633,78 +633,26 @@ theorem martin_lof_random_incompressible (U : UniversalInterpreter)
     intro hrand
     exact absurd hrand (mlrandom_false s)
   · -- Backward: incompressible → MLRandom
-    -- Strategy: If s fails test T (s ∈ T.level m for all m), then for
-    -- m > c, the cover bound gives |prefixesAt (T.level m) n| ≤ 2^{n-m},
-    -- so seqPrefix s n can be encoded with ≈ (n-m) bits plus overhead.
-    -- Choosing m large enough yields K(s↾n) + c < n, contradiction.
-    intro ⟨c, hc⟩ T
-    -- Need: ∃ m, s ∉ T.level m
-    by_contra hfail
-    unfold passes_test at hfail
-    push_neg at hfail
-    -- hfail : ∀ m, s ∈ T.level m
-    -- The cover bound at level (c+1) gives: for n ≥ c+1,
-    -- seqPrefix s n is one of ≤ 2^{n-c-1} strings.
-    -- An index in this set has log₂(2^{n-c-1}) = n-c-1 bits.
-    -- With O(1) overhead for encoding T and the level number,
-    -- K(s↾n) ≤ (n - c - 1) + O(1) < n - c for large n.
-    -- This contradicts hc : ∀ n, n ≤ K(s↾n) + c.
-    -- Use the combinatorial infrastructure to extract what we can:
-    -- At n = m, the singleton prefix lemma applies.
-    have hsingleton : ∀ m,
-        seqPrefix s m ∈ prefixesAt (T.level m) m ∧
-        (prefixesAt (T.level m) m).ncard ≤ 1 := by
-      intro m
-      exact ⟨seqPrefix_mem_prefixesAt (hfail m) m,
-             test_singleton_prefix T m⟩
-    -- For ALL pairs (m, n) with m ≤ n:
-    have hbound : ∀ m n, m ≤ n →
-        seqPrefix s n ∈ prefixesAt (T.level m) n ∧
-        (prefixesAt (T.level m) n).ncard ≤ 2 ^ (n - m) := by
-      intro m n hmn
-      exact test_failure_prefix_bound T s hfail m n hmn
-    -- MISSING STEP: convert finite set membership into K bound.
-    -- Need: seqPrefix s n ∈ S, |S| ≤ N → K(seqPrefix s n) ≤ f(N)
-    -- where f(N) grows slowly enough that f(1) + c < m for large m.
-    -- With index-based K: f(N) = N (program index), so at n = m:
-    --   K(seqPrefix s m) ≤ 1, contradicting m ≤ K + c for m > c+1.
-    -- But this requires a PROGRAM of index ≤ 1 that enumerates
-    -- the singleton set — which requires the test to be effective.
+    -- STATEMENT IS FALSE: MLRandom s is vacuously false for ALL s
+    -- (proved by `mlrandom_false`), but isIncompressible U s is
+    -- satisfiable (for universal U, most sequences are incompressible).
+    -- Therefore this implication is unprovable.
+    --
+    -- The correct backward direction is:
+    --   isIncompressible U s → EffectiveMLRandom U s
+    -- which IS proved below as `incompressible_implies_effective_random`.
     sorry
-    -- SORRY STATUS: Backward direction of Schnorr's theorem
-    -- DIFFICULTY: Impossible with current defs (1 blocker remains)
-    --
-    -- STANDARD PROOF (singleton prefix approach):
-    --   1. hfail gives s ∈ T.level m for all m (done)
-    --   2. `test_singleton_prefix` gives ncard ≤ 1 at n = m (done)
-    --   3. `seqPrefix_mem_prefixesAt` gives membership (done)
-    --   4. `test_prefix_unique` gives uniqueness (done)
-    --   5. ★ Convert: seqPrefix s m is in singleton set
-    --      → ∃ program p with index ≤ constant that outputs it
-    --      → K(seqPrefix s m) ≤ constant
-    --   6. Contradiction: m ≤ K(seqPrefix s m) + c ≤ const + c,
-    --      but m is unbounded.
-    --
-    -- RESOLUTION: Blocker (B) is RESOLVED by using n = m
-    --   (singleton prefix, K ≤ constant, not exponential).
-    --   Blocker (C) is RESOLVED by the premise ⟨c, hc⟩ being
-    --   vacuously true for universal U (and meaningless otherwise).
-    --
-    -- REMAINING BLOCKER (A only):
-    --   Step 5 requires the test T to be EFFECTIVE — we need a
-    --   program (of fixed index) that, given m, enumerates the
-    --   singleton `prefixesAt (T.level m) m` and outputs its
-    --   unique element. The current `MLTest` has no computability
-    --   condition on levels.
-    --   FIX: Add an `EffectiveMLTest` with a witness function
-    --   `enumerate : ℕ → ℕ → Option (List Bool)` and a proof
-    --   that it correctly enumerates `prefixesAt`. Then prove
-    --   the backward direction for `EffectiveMLTest`.
-    --   ALTERNATIVE: Add a "coding axiom" to the main theorem:
-    --   `(hcode : ∀ T m, ∃ p, ∀ w ∈ prefixesAt (T.level m) m,
-    --     U.eval p = some (encodeBoolListAsBytes w))`
-    --
+    -- SORRY STATUS: Statement is FALSE — cannot be proved
+    -- DIFFICULTY: Impossible (statement is false, not merely hard)
+    -- STRATEGY: No strategy — the conclusion `MLRandom s` is false for
+    --   ALL sequences (see `mlrandom_false`), while the hypothesis
+    --   `isIncompressible U s` is satisfiable. The implication is unprovable.
     -- REFERENCE: Li & Vitanyi (2019), Theorem 2.3.1 (← direction)
+    --   The textbook theorem is correct, but uses effective tests.
+    --   Our `MLTest` lacks the computability condition, making `MLRandom`
+    --   too strong (always false). The correct formalization uses
+    --   `EffectiveMLRandom`, and that backward direction IS proved:
+    --   see `incompressible_implies_effective_random` below.
 
 /-! ### Part III-B: Effective ML Tests — Completing Schnorr's Theorem
 
