@@ -6771,6 +6771,16 @@ function initCoverageGraph(containerEl, data) {
     .style('width', '100%')
     .style('max-height', h + 'px');
 
+  // SVG glow filter for highlighted path nodes (D-03)
+  var defs = svg.append('defs');
+  var glowFilter = defs.append('filter').attr('id', 'coverage-glow');
+  glowFilter.append('feGaussianBlur').attr('stdDeviation', '3').attr('result', 'glow');
+  glowFilter.append('feMerge')
+    .selectAll('feMergeNode')
+    .data(['glow', 'SourceGraphic'])
+    .join('feMergeNode')
+    .attr('in', function(d) { return d; });
+
   // Force simulation
   var simulation = d3.forceSimulation(simNodes)
     .force('link', d3.forceLink(simLinks).id(function(d) { return d.id; }).distance(45))
@@ -6872,14 +6882,15 @@ function initCoverageGraph(containerEl, data) {
     return function(event, d) {
       event.stopPropagation();
       if (dSet[d.id]) {
-        // Directly validated: just highlight this node
+        // Directly validated: just highlight this node with glow
         resetCoverageHighlight(node, link, labels, groundingColor);
         node.filter(function(n) { return n.id === d.id; })
           .transition().duration(300)
           .attr('r', 8)
           .attr('stroke-width', 3)
           .attr('stroke', 'var(--trust-proved)')
-          .attr('stroke-opacity', 1);
+          .attr('stroke-opacity', 1)
+          .attr('filter', 'url(#coverage-glow)');
         tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
           + '<span style="color:var(--trust-proved)">Directly Validated</span><br>'
           + 'File: ' + esc(d.file || 'N/A') + '<br>'
@@ -6966,13 +6977,14 @@ function highlightCoveragePath(pathIds, node, link, labels, groundingColor) {
   // Dim everything
   node.transition().duration(200)
     .attr('opacity', 0.15)
-    .attr('r', 5);
+    .attr('r', 5)
+    .attr('filter', null);
   link.transition().duration(200)
     .attr('stroke-opacity', 0.05);
   labels.transition().duration(200)
     .attr('opacity', 0.1);
 
-  // Highlight path nodes
+  // Highlight path nodes with glow (D-03)
   node.filter(function(d) { return pathSet[d.id]; })
     .transition().duration(300)
     .attr('opacity', 1)
@@ -6980,7 +6992,8 @@ function highlightCoveragePath(pathIds, node, link, labels, groundingColor) {
     .attr('fill', 'var(--trust-proved)')
     .attr('stroke', 'var(--trust-proved)')
     .attr('stroke-width', 2)
-    .attr('stroke-opacity', 1);
+    .attr('stroke-opacity', 1)
+    .attr('filter', 'url(#coverage-glow)');
 
   // Highlight path links
   link.filter(function(d) {
@@ -7005,7 +7018,8 @@ function resetCoverageHighlight(node, link, labels, groundingColor) {
     .attr('fill', function(d) { return groundingColor(d.id); })
     .attr('stroke', function(d) { return groundingColor(d.id); })
     .attr('stroke-width', 1)
-    .attr('stroke-opacity', 0.6);
+    .attr('stroke-opacity', 0.6)
+    .attr('filter', null);
   link.transition().duration(200)
     .attr('stroke-opacity', 0.3)
     .attr('stroke', 'var(--edge-default)');
