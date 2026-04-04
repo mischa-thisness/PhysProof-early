@@ -101,8 +101,14 @@ async function waitForServer(url, timeoutMs = 30000) {
     // 2. Launch Puppeteer
     console.log('Launching headless browser ...');
     browser = await puppeteer.launch({
-      headless: 'new',
-      args: ['--no-sandbox', '--disable-setuid-sandbox'],
+      headless: true,
+      args: [
+        '--no-sandbox',
+        '--disable-setuid-sandbox',
+        '--disable-dev-shm-usage',
+        '--disable-gpu',
+        '--use-gl=swiftshader',
+      ],
     });
     const page = await browser.newPage();
     await page.setViewport({ width: 1280, height: 900 });

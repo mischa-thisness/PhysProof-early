@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-04T10:55:49.479980",
+  "generated": "2026-04-04T11:25:21.900080",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -17146,56 +17146,56 @@
     },
     "yangMillsFieldContent": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 155,
+      "line": 156,
       "kind": "def",
       "signature": "def yangMillsFieldContent (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : Type",
       "hash": "cbb44c4123148162"
     },
     "yangMillsFieldContent_fintype": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 160,
+      "line": 161,
       "kind": "instance",
       "signature": "noncomputable instance yangMillsFieldContent_fintype (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : Fintype (yangMillsFieldContent G)",
       "hash": "c041c3c0c3ba1123"
     },
     "yangMillsFieldContent_decidableEq": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 165,
+      "line": 166,
       "kind": "instance",
       "signature": "noncomputable instance yangMillsFieldContent_decidableEq (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : DecidableEq (yangMillsFieldContent G)",
       "hash": "5da52da35cbee0a6"
     },
     "yang_mills_existence_and_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 199,
+      "line": 200,
       "kind": "theorem",
       "signature": "theorem yang_mills_existence_and_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), /- Axioms W0-W7 are encoded in the WightmanTheory structure -/ /- Non-triviality: -/ qft.isNontrivial \u2227 /- Mass gap: there exists Delta > 0 such that H has no spectrum in (0,Delta): -/ (\u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassG",
       "hash": "d2c4caa937cdbe13"
     },
     "yang_mills_lattice_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 263,
+      "line": 264,
       "kind": "theorem",
       "signature": "theorem yang_mills_lattice_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (L : \u2115) (hL : 0 < L) : \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 \u2200 (\u03b2 : \u211d) (_ : 0 < \u03b2), \u2203 (gap : \u211d), gap \u2265 \u0394",
       "hash": "9c99691ff302ab83"
     },
     "yang_mills_3d_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 283,
+      "line": 284,
       "kind": "theorem",
       "signature": "theorem yang_mills_3d_mass_gap (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394",
       "hash": "f0280982cc254775"
     },
     "free_scalar_has_mass_gap": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 304,
+      "line": 305,
       "kind": "theorem",
       "signature": "theorem free_scalar_has_mass_gap (m : \u211d) (hm : 0 < m) : (freeScalarField m hm).hasMassGap m",
       "hash": "b34c7b9addac386d"
     },
     "yang_mills_it_from_bit": {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 328,
+      "line": 329,
       "kind": "theorem",
       "signature": "theorem yang_mills_it_from_bit (G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (H_space : Type*) [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_space) (Ham : UnboundedOperator H_space) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u0394 : \u211d) (hgap : HasMassGap Ham hsa E \u0394) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec Ham) (h0 : (0 : Nat) \u2208 spec) (hexcited : \u2203",
       "hash": "2f0333761dad83d9"

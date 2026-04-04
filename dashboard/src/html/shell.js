@@ -306,7 +306,7 @@ const HTML_BODY = `
 
 <script>
 // =====================================================// Focus trap and modal management (accessibility)
-// ==============================================
+
 function trapFocus(modalEl, triggerEl) {
   var FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
   function getFocusable() { return modalEl.querySelectorAll(FOCUSABLE); }
@@ -362,7 +362,7 @@ function closeModal(modalId) {
 }
 
 // =====================================================// Theme toggle: 3-state cycle (dark -> light -> auto)
-// ==============================================
+
 function cycleTheme() {
   var html = document.documentElement;
   var current = html.getAttribute('data-theme');
@@ -406,7 +406,7 @@ function applyThemeTransition() {
 }
 
 // =====================================================// Shared constants and helpers
-// ==============================================
+
 var STATUS_COLORS = {
   done: "var(--status-done)", ready: "var(--status-ready)", open: "var(--status-open)",
   blocked: "var(--status-blocked)", stuck: "var(--status-stuck)", "in-progress": "var(--status-in-progress)",
@@ -690,7 +690,7 @@ var STATUS_ICONS = {
 };
 
 // =====================================================// Global state
-// ==============================================
+
 var APP = { data: null, view: 'graph', selectedNode: null, searchMode: false };
 function syncAPP() { APP.data = appData; APP.view = currentView; APP.selectedNode = selectedNode; APP.searchMode = _searchMode; }
 var appData = null;
@@ -720,7 +720,7 @@ var VIEW_TITLES = {
 var VIEW_IDS = { '/': 'graph', '/live': 'live', '/learn': 'learn', '/data': 'data', '/paradigm': 'paradigm' };
 
 // =====================================================// Graph data — layout, fallbacks & node builder
-// ==============================================// Layout coordinates (rendering concern only — kept in dashboard)
+// Layout coordinates (rendering concern only — kept in dashboard)
 var NODE_LAYOUT = {
   bf_syntax:{x:0,y:-3.5}, bf_interpreter:{x:1,y:-3.5}, bf_gap_detector:{x:2,y:-3.5},
   bf_turing_complete:{x:1,y:-2.9}, bf_gap_correctness:{x:3,y:-3.5}, bf_it_from_bit:{x:4,y:-3.5},
@@ -954,7 +954,7 @@ var DIFF_STARS = {
 };
 
 // =====================================================// Markdown renderer (for CLAUDE.md modal and lessons)
-// ==============================================
+
 function renderMd(src) {
   var lines = (src||"").split("\\n"), out = [], inCode = false, inList = false, listTag = "", paraLines = [];
   function flushPara() {
@@ -1230,7 +1230,7 @@ function resolveTargetFile(target) {
 }
 
 // =====================================================// Header & Stats rendering (static shell — rendered once, updated on data refresh)
-// ==============================================
+
 function renderHeader() {
   // Skip re-render while popups are visible to avoid nuking them mid-use
   if (logoTooltipVisible || stracheyVisible) return;
@@ -1881,7 +1881,7 @@ function renderStats() {
 }
 
 // =====================================================// Graph View
-// ==============================================
+
 function mergeApiData(sorrys) {
   if (!sorrys || !sorrys.length) return;
   var fileMap = {};
@@ -5295,7 +5295,7 @@ function showInGraph(physproofRef) {
 
 
 // =====================================================// Live View
-// ==============================================
+
 var ICONS = {
   attempt:'\\u25b6', error:'\\u2717', insight:'\\u2726', proved:'\\u2713', stuck:'\\u23f8',
   code:'{ }', strategy:'\\u25ce', milestone:'\\u2605', build:'\\u2699', lakebuild:'\\u2692',
@@ -6076,7 +6076,7 @@ function renderLiveView() {
 }
 
 // =====================================================// Paradigm View (stub -- Phase 3 implements full rendering)
-// ==============================================
+
 function renderParadigmView() {
   var content = document.getElementById('content');
   if (!content) return;
@@ -6120,7 +6120,7 @@ function buildSectionSkeleton(title, trustClass) {
 }
 
 // =====================================================// Validation Results Section (Phase 5)
-// ==============================================
+
 var VAL_SYMBOLIC_BOUNDS = {'2*sqrt(2)': 2.828427, '2/3': 0.666667, 'sqrt(2)': 1.414214};
 
 function calcBarPositions(value, uncertainty, lowStr, highStr) {
@@ -6345,10 +6345,8 @@ function renderValidationResults(data) {
   return html;
 }
 
-// =====================================================
-// Prediction Widget (EMP-05) — "Place your bets"
-// =====================================================
-
+// ==============================================// Prediction Widget (EMP-05) — "Place your bets"
+// ==============================================
 function computeExperimentCounts(data) {
   var vr = data.validation_results || [];
   var totalExperiments = 0;
@@ -6524,7 +6522,7 @@ function buildParadigmSkeleton() {
 }
 
 // =====================================================// Narrative helpers (Phase 6, Plan 02)
-// ==============================================
+
 function buildNarrativeSection(id, heading, bodyHtml) {
   return '<div class="paradigm-narrative-section" id="nar-' + id + '">'
     + (heading
@@ -6759,7 +6757,7 @@ function buildNarrativeContent(data) {
 }
 
 // Code Snippet Renderer (Phase 6, Plan 03)
-// ==============================================
+
 function renderCodeSnippets(data) {
   var snippets = data.code_snippets;
   if (!snippets || snippets.length === 0) return '';
@@ -6810,7 +6808,7 @@ function renderCodeSnippets(data) {
 }
 
 // =====================================================// Axiom Health — Phase 7 (07-01)
-// ==============================================
+
 function renderAxiomHealth(data) {
   if (!data || !data.axiom_health) return '';
   var ah = data.axiom_health;
@@ -6824,13 +6822,13 @@ function renderAxiomHealth(data) {
       desc: 'Machine-checked proofs verified by the Lean kernel' },
     { key: 'contagion', count: ah.contagion_chains || 0,
       label: 'Contagion Chains', trustClass: 'trust-poisoned',
-      desc: 'Sorry\u0027d definitions whose values silently poison downstream theorems' },
+      desc: "Sorry'd definitions whose values silently poison downstream theorems" },
     { key: 'placeholders', count: ah.true_placeholder_count || 0,
       label: 'True Placeholders', trustClass: 'trust-unplanned',
       desc: 'Structure fields weakened to True \u2014 invisible to sorry scanning' },
     { key: 'instances', count: ah.instance_sorry_count || 0,
       label: 'Instance Sorrys', trustClass: 'trust-poisoned',
-      desc: 'Sorry\u0027d typeclass instances that propagate via silent resolution' }
+      desc: "Sorry'd typeclass instances that propagate via silent resolution" }
   ];
 
   var html = '<div class="health-cards">';
@@ -7088,9 +7086,10 @@ function buildHealthExpandContent(metric, data) {
 
   return '<div class="health-expand-row" style="color:var(--text3)">No details available.</div>';
 }
+<<<<<<< Updated upstream
 
 // =====================================================// Empirical Coverage Map (Phase 8, Plan 01, EMP-03/EMP-04)
-// ==============================================
+
 function renderCoverageMap(data) {
   var ec = data.empirical_coverage || {};
   var pct = ec.coverage_pct || 0;
@@ -7429,10 +7428,8 @@ function resetCoverageHighlight(node, link, labels, groundingColor) {
     .attr('opacity', 0.7);
 }
 
-// =====================================================
-// Trust Hierarchy Pyramid (restored from dcd16b36)
-// =====================================================
-var _trustLevelsCache = null;
+// ==============================================// Trust Hierarchy Pyramid (restored from dcd16b36)
+// ==============================================var _trustLevelsCache = null;
 var _trustPanelKeyHandler = null;
 
 var TRUST_COLOR_MAP = ['trust-kernel', 'trust-mathlib', 'trust-proved', 'trust-proved', 'trust-sorry', 'trust-sorry'];
@@ -7732,10 +7729,8 @@ function toggleDeclDetail(entryEl) {
   }
 }
 
-// =====================================================
-// Paradigm Content Renderer
-// =====================================================
-
+// ==============================================// Paradigm Content Renderer
+// ==============================================
 function renderParadigmContent(content, data) {
   var doneCount = 0;
   var openCount = 0;
@@ -7912,7 +7907,7 @@ function buildContentSection(title, trustClass, placeholder, sectionId) {
 }
 
 // =====================================================// Router & Navigation
-// ==============================================
+
 function navigateTo(viewId) {
   // "journals" is a phone-only sub-view of live — show only journal panel
   var mobileSubView = null;
@@ -7953,7 +7948,7 @@ function navigateTo(viewId) {
 }
 
 // =====================================================// Learn View
-// ==============================================
+
 var LEARN_DIAGRAMS = [
   {name:"yang-mills-overview",title:"Yang-Mills Mass Gap",desc:"The Clay Millennium Prize Problem: two attack strategies, three requirements, and why it matters for the universe.",tags:["target","physics"]},
   {name:"spectral-theory-tower",title:"Spectral Theory Tower",desc:"The hierarchy from unbounded operators to Stone\u2019s theorem \u2014 the critical path to defining the mass gap.",tags:["analysis"]},
@@ -8271,7 +8266,7 @@ function escHtml(s) {
 }
 
 // =====================================================// Data View — Experimental Physics Validation Suite
-// ==============================================// Bundled reference datasets -- injected from server-side bundled-data.js module
+// Bundled reference datasets -- injected from server-side bundled-data.js module
 // Avoids duplication: single source of truth in dashboard/src/lib/bundled-data.js
 var PHYS_DATASETS = ${JSON.stringify(BUNDLED_DATA)};
 
@@ -9975,7 +9970,7 @@ function renderErrorBars(containerEl, evidence) {
 }
 
 // =====================================================// Contradiction Detector — "What if this violated the bound?"
-// ==============================================
+
 var HUMAN_IMPACT_SUMMARIES = {
   'mass-gap': 'The mass of your body depends on this gap existing. Without it, protons would have no mass, atoms could not form, and you would not exist.',
   'bell-nonlocality': "Quantum encryption, MRI scanners, and transistors all depend on quantum correlations being real. If Bell's theorem failed, the technology you're reading this on might not work.",
@@ -10728,7 +10723,7 @@ function initMassGapAnimation(containerEl) {
 }
 
 // =====================================================// Explorer Mode — Full Dataset Browser
-// ==============================================
+
 function renderExplorerView(sorryDb) {
   var html = '<div class="explorer-layout">'
     + '<div style="margin-bottom:20px">'
@@ -11123,7 +11118,7 @@ window.addEventListener('hashchange', function() {
 });
 
 // =====================================================// Data fetching & initialization
-// ==============================================async function fetchData(retries) {
+async function fetchData(retries) {
   if (retries === undefined) retries = 2;
   try {
     var [resp, refResp, narrResp] = await Promise.all([

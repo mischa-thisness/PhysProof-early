@@ -151,12 +151,13 @@ function setupRequestInterception(page) {
     // ------------------------------------------------------------------
     console.log('Launching headless browser ...');
     browser = await puppeteer.launch({
-      headless: 'new',
+      headless: true,
       args: [
         '--no-sandbox',
         '--disable-setuid-sandbox',
         '--disable-dev-shm-usage',
         '--disable-gpu',
+        '--use-gl=swiftshader',
       ],
     });
     const page = await browser.newPage();

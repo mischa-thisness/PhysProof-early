@@ -209,7 +209,7 @@ Graph shows ~150 nodes across 11 phases (phases 0-10). Clicking a node shows its
   - **Layer 1:** `validate-dashboard-js.js` — source-level checks (comment-eating-code, apostrophe escaping, regex escapes, brace balance)
   - **Layer 1.5 (session 151+):** Inline JS syntax gate — renders actual HTML, extracts `<script>`, runs through V8 parser. Catches esbuild minification bugs invisible to source-level checks.
   - **Layer 2:** Worker startup test — wrangler dev serves valid HTML (note: local wrangler has caching bugs, so Layer 1.5 is the real gate)
-- **Live feed**: `/live` shows substantive events only by default (sysmetrics/limits/context filtered). Toggle "infra" checkbox to show infrastructure events. The feed is the primary way observers follow session progress — emit engaging events (see Live Feed Emit Protocol below).
+- **Live feed**: `/live` shows substantive events. The feed is the primary way observers follow session progress — emit engaging events (see Live Feed Emit Protocol below).
 - **Data sync**: `push-dashboard.sh` syncs sorry-db (graph nodes with dependency-weighted scores) + session journals (full markdown) + build status. `emit.sh` pushes live events. Both run automatically via `make end`.
 - **Diagnostics tools**: Use `lean-oracle.sh` for rich build feedback on specific modules (e.g. `make check F=Analysis.UnboundedOperator.Basic`).
 - **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration (not raw tokens), propagates `blockedBy` from `@dashboard` YAML into sorry-level `blocks/blocked_by` fields, and derives node status from the dependency graph. Database writes are validated (backup + post-write JSON parse; restores from `.sorry-db.bak` on corruption). `update-sorry.py` allows command-line manipulation (via `make sorry-list`/`sorry-ready`) with circular dependency detection on `--blocked-by`/`--blocks`.
@@ -278,6 +278,18 @@ Before making any dashboard changes, ensure a smoke test exists at `tests/dashbo
 5. Assert `document.body.innerText.length > 100` (page is not blank)
 6. Assert key selectors are visible: `#app-shell`, `#header`, `#content` (these are the actual dashboard DOM structure — the Worker renders into these elements client-side)
 7. Tear down `wrangler dev`
+
+**Puppeteer launch args** (required for Chrome 131+ on this system):
+```javascript
+puppeteer.launch({
+  headless: true,
+  args: [
+    '--no-sandbox', '--disable-setuid-sandbox',
+    '--disable-dev-shm-usage', '--disable-gpu',
+    '--use-gl=swiftshader',  // REQUIRED: Vulkan/EGL fails, SwiftShader provides software GL
+  ],
+});
+```
 
 **Setup** (one-time, run from project root):
 ```bash
@@ -785,6 +797,10 @@ example : ¬ HasMassGap (zeroOperator H) (zeroOperator_selfAdjoint) 1 := by
 When editing HTML/JS template literals, never use regex-based string replacement. Use AST-safe editing or write to separate files. Always test-render the page after edits to catch blank-page regressions.
 
 **Apostrophe escaping rule (session 151):** In `shell.js`, all JS strings containing apostrophes MUST use double quotes: `"Sorry'd"`. NEVER use `\u0027` in single-quoted strings — esbuild converts it to a literal `'` which breaks the inline `<script>`. NEVER use `&#39;` as a fix — it's an HTML entity that renders as literal `&#39;` text. The deploy script enforces this via an inline JS syntax gate (Layer 1.5).
+
+**Comment separator rule (session 152):** NEVER use standalone `// ===...` separator lines before function/var declarations in `shell.js`. esbuild strips the newline between the comment and the next line, turning `// ===\nfunction foo()` into `// ===function foo()` — which comments out the function declaration. This caused blank-page incidents in sessions 151-152. Use `// ===// Description` (double-slash at end) for section headers, which is safe because the entire line is a comment regardless of concatenation. The `validate-dashboard-js.js` gate catches this pattern.
+
+**Puppeteer launch args:** All puppeteer launch calls MUST include `--use-gl=swiftshader`. Chrome 131+ crashes on `Page.captureScreenshot` without it because Vulkan/EGL initialization fails on this system (missing `VK_KHR_surface` extension), killing the GPU process. The `--disable-gpu` flag alone is insufficient — SwiftShader provides the software GL fallback the compositor needs.
 
 When the user specifies exact CSS properties for an element (color, opacity, z-index, position, size), apply them precisely. After making changes, show the computed CSS for the element to confirm the values match the spec.
 
@@ -1312,6 +1328,7 @@ Run `make integrity` for the full automated suite. Detailed prioritized actions 
 - **Session 143 — Full project security audit:** 22 fixes across dashboard (XSS sanitization, rate limiting, path validation, `Promise.all()` for KV writes, responsive modals), scripts (API key exposure in `ps aux`, sorry-db corruption prevention with backup/restore, silent pipeline failure tracking, build cache race condition, stale guard enforcement, circular dep detection, shell injection in `push-dashboard.sh`, targeted env extraction in `emit.sh`), Lean (documented linter activation path for `sorryInDef`/`barePropField`), and infrastructure (`.env.example`, esbuild minification, Makefile `.PHONY` aliases)
 - **Session 146 — Lint audit + build gate expansion:** Cataloged all 4 linting layers (mathlibStandardSet syntax, 6 build-gated semantic, 13 informational semantic, 21 integrity scripts). Expanded build gate from 3→6 linters (added impossibleInstance, synTaut, checkUnivs). Fixed 10 lint errors: 3 impossibleInstance (nolint), 3 synTaut (nolint), 3 checkUnivs (nolint), 1 defLemma (def→theorem). Fixed sorry-db guard path for Lean v4.29+. 79 `@[nolint]` suppressions tracked.
 - **Session 151 — Dashboard apostrophe/esbuild blank-page bug:** esbuild converts `\u0027` to literal `'` during minification, breaking single-quoted JS strings inside inline `<script>`. Fixed 4 instances (lines 3814, 3842, 6705, 6711 of shell.js) by switching to double-quoted strings. Added inline JS syntax gate (Layer 1.5) to deploy pipeline — renders actual HTML, extracts inline script, runs through V8 parser. Also fixed validator (`validate-dashboard-js.js`) which incorrectly suggested `&#39;` as a fix (HTML entity, not valid in JS string context). Combined 3 redundant build emissions into 1 via `LAKE_NO_EMIT=1`.
+- **Session 152 — esbuild comment-separator blank-page bug:** esbuild strips newlines between `// ===` separator comments and the next declaration, turning `// ===\nasync function fetchData()` into `// ===async function fetchData()` — commenting out the function. The `await` inside the (now-dead) function body became top-level, causing a parse error that blanked the page. Fixed by removing all standalone `// ===` separator lines (18 instances) and adding a missing closing brace for `buildHealthExpandContent`. Also fixed 2 additional `\u0027` apostrophe instances missed in session 151. Puppeteer smoke test was broken by Chrome 131 Vulkan/EGL crash — fixed with `--use-gl=swiftshader` launch arg.
 
 ### Physical Realism Principle
 

@@ -34,10 +34,12 @@ fi
 #   Layer 1: Static JS validation (syntax, brace balance, escaping bugs)
 #   Layer 2: Worker startup test (wrangler dev serves valid HTML)
 #
-# Layer 1 catches the class of bugs that caused the blank-page incident
-# (session 150): broken regexes, unclosed functions, comments eating code,
-# unescaped apostrophes in template literals. These are invisible to
-# wrangler dev because local KV serves a different page than production.
+# Layer 1 catches the class of bugs that caused blank-page incidents:
+# - Session 151: \u0027 in single-quoted strings (esbuild converts to literal ')
+# - Session 152: // === separator + function on separate lines (esbuild strips
+#   newline, concatenating comment with declaration, commenting out the function)
+# - Unclosed functions (brace imbalance), broken regex escapes
+# These are invisible to wrangler dev because local KV serves a different page.
 
 echo "-> Pre-deploy JS validation..."
 if ! node "$PROJECT_DIR/scripts/validate-dashboard-js.js" "$WORKER_FILE"; then
@@ -281,7 +283,7 @@ rm -f "$JS_TMP"
 # Layer 3: Full Puppeteer smoke test against production
 LAYER3_OK=true
 SMOKE_TEST="$PROJECT_DIR/tests/dashboard-smoke.js"
-if [ -f "$SMOKE_TEST" ] && node -e "require('puppeteer')" 2>/dev/null; then
+if [ -f "$SMOKE_TEST" ] && node -e "require('$PROJECT_DIR/tests/node_modules/puppeteer')" 2>/dev/null; then
     echo "  Running Puppeteer smoke test against production..."
     PUPPETEER_OUTPUT=$(node "$SMOKE_TEST" --url "https://${DOMAIN}" --skip-server 2>&1)
     PUPPETEER_EXIT=$?
