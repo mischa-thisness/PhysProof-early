@@ -8,8 +8,6 @@ This is a real, long-term open-source research project. Every line of code must 
 
 ## General Principles
 
-Prioritize user intent over efficiency. If the user asks for integrity, documentation quality, or engagement — do NOT optimize for speed or token savings instead. When in doubt, ask.
-
 Before making any non-trivial changes, restate: (1) what you understand the goal to be, (2) your planned approach, (3) which files you'll touch. Wait for confirmation before proceeding.
 
 Before marking any task complete, show validation output: for HTML/JS, open the page in a browser or run syntax validation; for Lean, run `lake build` and confirm zero errors. Always show the validation output.

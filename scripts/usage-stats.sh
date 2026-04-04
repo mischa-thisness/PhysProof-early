@@ -13,9 +13,14 @@
 #   ./scripts/usage-stats.sh --json       # JSON output
 #   ./scripts/usage-stats.sh --oneline    # One-line for embedding in emit.sh messages
 #
-# Configuration (in .env):
-#   CLAUDE_SESSION_KEY=sk-ant-...         # From browser cookie
-#   CLAUDE_ORG_ID=...                     # From claude.ai/api/organizations
+# Configuration (in .env — multiple accounts supported):
+#   CLAUDE_SESSION_KEY_GMAIL=sk-ant-...   # From browser cookie
+#   CLAUDE_ORG_ID_GMAIL=...               # From claude.ai/api/organizations
+#   CLAUDE_SESSION_KEY_THISNESS=sk-ant-...
+#   CLAUDE_ORG_ID_THISNESS=...
+#
+# Active account is auto-detected via `claude auth status`.
+# Cookie API credentials are matched by org ID; OAuth always uses current login.
 #
 # Rate limit: Cache results for at least 60s. Do NOT poll more than 1x/min.
 
@@ -30,11 +35,52 @@ fi
 
 CREDS_FILE="$HOME/.claude/.credentials.json"
 STATS_FILE="$HOME/.claude/stats-cache.json"
-CACHE_FILE="/tmp/.physproof-usage-cache.json"
 CACHE_TTL=60  # seconds
 
 SESSION_KEY="${CLAUDE_SESSION_KEY:-}"
 ORG_ID="${CLAUDE_ORG_ID:-}"
+
+# --- Auto-detect active account and match cookie credentials ---
+ACTIVE_ORG=""
+ACTIVE_EMAIL=""
+
+detect_active_account() {
+    local auth_json
+    auth_json=$(claude auth status 2>&1) || return 1
+    ACTIVE_ORG=$(echo "$auth_json" | python3 -c "import json,sys; print(json.load(sys.stdin).get('orgId',''))" 2>/dev/null) || return 1
+    ACTIVE_EMAIL=$(echo "$auth_json" | python3 -c "import json,sys; print(json.load(sys.stdin).get('email',''))" 2>/dev/null) || true
+}
+
+# Find cookie credentials matching the active org ID.
+# Checks CLAUDE_ORG_ID (bare) and _GMAIL, _THISNESS, _1, _2 suffixes.
+find_cookie_creds_for_org() {
+    local target="$1"
+    for suffix in "" "_GMAIL" "_THISNESS" "_1" "_2"; do
+        local org_var="CLAUDE_ORG_ID${suffix}"
+        local key_var="CLAUDE_SESSION_KEY${suffix}"
+        local org_val="${!org_var:-}"
+        local key_val="${!key_var:-}"
+        if [ "$org_val" = "$target" ] && [ -n "$key_val" ]; then
+            SESSION_KEY="$key_val"
+            ORG_ID="$org_val"
+            return 0
+        fi
+    done
+    return 1
+}
+
+# Detect active account and select matching cookie credentials
+detect_active_account
+if [ -n "$ACTIVE_ORG" ]; then
+    if ! find_cookie_creds_for_org "$ACTIVE_ORG"; then
+        # No cookie creds for this account — clear them so we skip to OAuth
+        SESSION_KEY=""
+        ORG_ID=""
+    fi
+fi
+
+# Per-account cache file (so switching accounts doesn't serve stale data)
+CACHE_FILE="/tmp/.physproof-usage-cache-${ACTIVE_ORG:-default}.json"
 
 # --- Cookie-based API query (claude.ai, most accurate) ---
 query_cookie_api() {
@@ -175,19 +221,26 @@ result = {
     'seven_day_resets': seven_reset,
     'today_tokens': today_tokens,
     'elapsed_min': elapsed_min,
-    'source': sys.argv[2] if len(sys.argv) > 2 else 'unknown'
+    'source': sys.argv[2] if len(sys.argv) > 2 else 'unknown',
+    'account': sys.argv[3] if len(sys.argv) > 3 else ''
 }
 
 fmt = sys.argv[1] if len(sys.argv) > 1 else 'pretty'
+
+acct = result.get('account', '')
+acct_short = acct.split('@')[0] if acct else ''
 
 if fmt == 'json':
     print(json.dumps(result))
 elif fmt == 'oneline':
     src = '(' + result['source'] + ')'
-    print(f\"[5h: {result['five_hour_pct']:.0f}% used, {result['budget_remaining_pct']:.0f}% left {src} | 7d: {result['seven_day_pct']:.0f}% | {elapsed_min}m elapsed | {today_tokens:,} tokens today]\")
+    acct_tag = f' [{acct_short}]' if acct_short else ''
+    print(f\"[5h: {result['five_hour_pct']:.0f}% used, {result['budget_remaining_pct']:.0f}% left {src}{acct_tag} | 7d: {result['seven_day_pct']:.0f}% | {elapsed_min}m elapsed | {today_tokens:,} tokens today]\")
 else:
     print('=== PhysProof Usage Stats ===')
     src = '(' + result['source'] + ')'
+    if acct:
+        print(f\"Account:            {acct}\")
     print(f\"5-hour utilization: {result['five_hour_pct']:.1f}% {src}\")
     print(f\"Budget remaining:   {result['budget_remaining_pct']:.1f}%\")
     print(f\"7-day utilization:  {result['seven_day_pct']:.1f}%\")
@@ -195,7 +248,7 @@ else:
         print(f\"5-hour resets at:   {five_reset}\")
     print(f\"Session elapsed:    {elapsed_min} min\")
     print(f\"Today tokens:       {today_tokens:,}\")
-" "$2" "$3"
+" "$2" "$3" "$4"
 }
 
 # --- Main ---
@@ -224,12 +277,12 @@ fi
 
 case "${1:-}" in
     --json)
-        parse_usage "$API_RESULT" "json" "$SOURCE"
+        parse_usage "$API_RESULT" "json" "$SOURCE" "$ACTIVE_EMAIL"
         ;;
     --oneline)
-        parse_usage "$API_RESULT" "oneline" "$SOURCE"
+        parse_usage "$API_RESULT" "oneline" "$SOURCE" "$ACTIVE_EMAIL"
         ;;
     *)
-        parse_usage "$API_RESULT" "pretty" "$SOURCE"
+        parse_usage "$API_RESULT" "pretty" "$SOURCE" "$ACTIVE_EMAIL"
         ;;
 esac

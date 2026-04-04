@@ -50,7 +50,7 @@ if [ -f .build-clean-stamp ]; then
 fi
 
 if [ "$BUILD_CACHED" = false ]; then
-    BUILD_OUT=$(bash scripts/lake-build.sh 2>&1 || true)
+    BUILD_OUT=$(LAKE_NO_EMIT=1 bash scripts/lake-build.sh 2>&1 || true)
     ERRORS=$(echo "$BUILD_OUT" | grep -c "error:" 2>/dev/null || true)
     BUILD_ERRORS=""
     if [ "$ERRORS" -gt 0 ]; then
@@ -732,9 +732,12 @@ echo "-> Emitting stats to live dashboard..."
 bash scripts/emit-context.sh 0 1000000 2>/dev/null || true
 bash scripts/emit-stats.sh 2>/dev/null || true
 if [ "$ERRORS" -eq 0 ]; then
-    bash scripts/emit.sh build "$SESSION_ID" "session start: build clean" 2>/dev/null || true
+    BUILD_LINES=$(wc -l < .last-build-output 2>/dev/null || echo 0)
+    BUILD_SORRYS=$(grep -c "uses 'sorry'" .last-build-output 2>/dev/null || echo 0)
+    bash scripts/emit.sh build "$SESSION_ID" "session start: build clean ($BUILD_LINES lines, $BUILD_SORRYS sorry)" 2>/dev/null || true
 else
-    bash scripts/emit.sh build "$SESSION_ID" "session start: $ERRORS build errors" 2>/dev/null || true
+    ERR_SAMPLE=$(grep "error:" .last-build-output 2>/dev/null | head -3 | tr '\n' ' | ' | head -c 300)
+    bash scripts/emit.sh build "$SESSION_ID" "session start: $ERRORS build errors: $ERR_SAMPLE" 2>/dev/null || true
 fi
 
 # Start sysmetrics emitter in background (if not already running)
