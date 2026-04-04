@@ -57,7 +57,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **INFRA-04**: Loading skeleton shown during KV fetch
 - [x] **INFRA-05**: Responsive layout -- mobile-first, degrades gracefully (scrollytelling to static on small screens)
 - [x] **INFRA-06**: Dark/light theme matching using existing CSS custom properties
-- [ ] **INFRA-07**: Page integrated into push-dashboard.sh sync pipeline
+- [x] **INFRA-07**: Page integrated into push-dashboard.sh sync pipeline
 
 ## v2 Requirements
 
@@ -134,7 +134,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | INFRA-04 | Phase 3 | Complete |
 | INFRA-05 | Phase 3 | Complete |
 | INFRA-06 | Phase 3 | Complete |
-| INFRA-07 | Phase 10 | Pending |
+| INFRA-07 | Phase 10 | Complete |
 
 **Coverage:**
 - v1 requirements: 34 total
