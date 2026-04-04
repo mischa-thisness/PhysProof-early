@@ -118,16 +118,51 @@ export const PARADIGM_CSS = `
   gap: 10px;
   margin-bottom: 12px;
 }
+.paradigm-section-collapsible > .paradigm-section-header {
+  cursor: pointer;
+  user-select: none;
+}
+.paradigm-section-collapsible > .paradigm-section-header:hover {
+  opacity: 0.85;
+}
 .paradigm-section-title {
   font-size: 16px;
   font-weight: 700;
   color: var(--heading-color);
+  flex: 1;
+}
+.paradigm-section-summary {
+  font-size: 12px;
+  color: var(--text3);
+  margin-left: auto;
+}
+.paradigm-section-chevron {
+  font-size: 10px;
+  color: var(--text3);
+  transition: transform 200ms ease;
+  flex-shrink: 0;
+  width: 16px;
+  text-align: center;
 }
 .paradigm-section-indicator {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
+}
+/* Progressive disclosure (D-10): collapsed sections hide content */
+.paradigm-section-collapsible > .paradigm-section-content {
+  max-height: 5000px;
+  overflow: hidden;
+  transition: max-height 300ms ease, opacity 200ms ease;
+}
+.paradigm-section-collapsed > .paradigm-section-content {
+  max-height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.paradigm-section-collapsed > .paradigm-section-header {
+  margin-bottom: 0;
 }
 
 /* ==========================================================
@@ -408,5 +443,176 @@ export const PARADIGM_CSS = `
   .val-hero-number {
     font-size: 32px;
   }
+}
+
+/* ==========================================================
+   P. Trust Pyramid (04-01 -- restored from ada8fc1c)
+   ========================================================== */
+.trust-pyramid {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 8px 0;
+}
+.trust-pyramid-level {
+  cursor: pointer;
+  padding: 14px 0;
+  position: relative;
+  transition: background 200ms ease;
+}
+.trust-pyramid-level:hover {
+  filter: brightness(1.08);
+}
+.trust-pyramid-level.active {
+  filter: brightness(1.15);
+  border-left: 3px solid currentColor;
+}
+.trust-pyramid-level-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+.trust-pyramid-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+.trust-pyramid-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text1);
+  min-width: 40px;
+  text-align: right;
+}
+.trust-pyramid-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Q. Mini health bar */
+.trust-mini-bar {
+  width: 80px;
+  height: 6px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* R. Slide panel */
+.trust-slide-scrim {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.15);
+  z-index: 200;
+}
+.trust-slide-scrim.visible { display: block; }
+.trust-slide-panel {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: 55%;
+  background: var(--bg1);
+  border-left: 1px solid var(--border);
+  z-index: 210;
+  transform: translateX(100%);
+  transition: transform 300ms ease;
+  overflow-y: auto;
+  box-shadow: -4px 0 20px rgba(0,0,0,0.2);
+}
+.trust-slide-panel.open { transform: translateX(0); }
+.trust-slide-panel-header {
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: sticky; top: 0;
+  background: var(--bg1);
+  z-index: 1;
+}
+.trust-slide-panel-header-info { flex: 1; }
+.trust-slide-panel-close {
+  cursor: pointer; font-size: 20px; color: var(--text2);
+  background: none; border: none;
+  padding: 4px 8px; min-width: 44px; min-height: 44px; line-height: 1;
+}
+.trust-slide-panel-close:hover { color: var(--text1); }
+.trust-slide-panel-body { padding: 16px 20px; }
+
+/* S. Full-width bar */
+.trust-full-bar {
+  width: 100%; height: 10px; border-radius: 5px; margin: 12px 0 0;
+}
+
+/* T. Phase group accordion */
+.trust-phase-group {
+  margin-bottom: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.trust-phase-group-header {
+  padding: 10px 12px; cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center;
+  background: color-mix(in srgb, var(--bg1) 95%, var(--text1) 5%);
+  font-size: 13px; font-weight: 600; color: var(--heading-color);
+  user-select: none;
+}
+.trust-phase-group-header:hover {
+  background: color-mix(in srgb, var(--bg1) 90%, var(--text1) 10%);
+}
+.trust-phase-group-header .chevron {
+  transition: transform 200ms ease; font-size: 12px; color: var(--text2);
+}
+.trust-phase-group-header.expanded .chevron { transform: rotate(90deg); }
+.trust-phase-group-body {
+  max-height: 0; overflow: hidden; transition: max-height 300ms ease;
+}
+.trust-phase-group-body.expanded { max-height: 5000px; }
+
+/* U. Declaration entries */
+.trust-decl-entry {
+  padding: 8px 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+  cursor: pointer;
+}
+.trust-decl-entry:last-child { border-bottom: none; }
+.trust-decl-summary { display: flex; align-items: center; gap: 8px; }
+.trust-decl-name {
+  font-family: monospace; font-size: 12px; color: var(--text1);
+  flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.trust-decl-badge {
+  font-size: 10px; padding: 2px 6px; border-radius: 3px;
+  font-weight: 600; text-transform: uppercase; flex-shrink: 0;
+}
+.trust-decl-badge.done {
+  background: color-mix(in srgb, var(--trust-proved) 15%, transparent); color: var(--trust-proved);
+}
+.trust-decl-badge.open {
+  background: color-mix(in srgb, var(--trust-sorry) 15%, transparent); color: var(--trust-sorry);
+}
+.trust-decl-badge.stuck {
+  background: color-mix(in srgb, var(--trust-poisoned) 15%, transparent); color: var(--trust-poisoned);
+}
+.trust-decl-badge.kernel {
+  background: color-mix(in srgb, var(--trust-kernel) 15%, transparent); color: var(--trust-kernel);
+}
+.trust-decl-desc { font-size: 11px; color: var(--text2); margin-top: 2px; }
+.trust-decl-detail {
+  display: none; margin-top: 8px; padding: 8px;
+  background: color-mix(in srgb, var(--bg1) 90%, var(--text1) 10%);
+  border-radius: 4px; font-size: 11px; color: var(--text2); line-height: 1.5;
+}
+.trust-decl-detail.expanded { display: block; }
+
+/* V. Trust pyramid mobile overrides */
+@media (max-width: 768px) {
+  .trust-slide-panel { width: 100%; }
+  .trust-pyramid-level-inner { padding: 0 16px; }
+}
+@media (max-width: 599px) {
+  .trust-slide-panel { bottom: 52px; }
+  .trust-slide-scrim.visible { bottom: 52px; }
 }
 `;
