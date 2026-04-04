@@ -783,12 +783,18 @@ theorem exponential_decay_implies_spectral_gap
   --   epsilon > 0 there exist states with energy in (0, epsilon).
   --   These low-energy states create long-range correlations
   --   (power-law, not exponential), contradicting hdecay.
+  -- NOTE: POTENTIAL STATEMENT BUG — HasMassGap requires
+  --   E.pvm.proj (Ici Δ) ≠ OrthogonalProjection.zero (excited states
+  --   must exist). But a Hamiltonian with spectrum = {0} satisfies the
+  --   decay hypothesis trivially (all correlations vanish) while having
+  --   no mass gap. May need a nontriviality hypothesis on Ham or on H.
   -- REFERENCE: Hastings & Koma, Commun. Math. Phys. 265 (2006)
   --   https://arxiv.org/abs/math-ph/0507008
   -- DEPENDENCIES:
   --   1. SpectralMeasure PVM integration infrastructure
   --   2. Lattice structure with local observables (not yet formalized)
   --   3. Quasi-locality of low-energy states (Lieb-Robinson bounds)
+  --   4. Construction of "correlation-detecting" observables A_x, B_y
 
 /-- **Spectral gap dichotomy for lattice systems.**
 
@@ -852,6 +858,29 @@ structure LogSobInequality (α : ℝ) where
   /-- The log-Sobolev inequality itself. -/
   lsi_bound : ∀ f, entropy f ≤ 2 / α * dirichlet f
 
+/-- **The log-Sobolev inequality implies a Poincare inequality.**
+
+For any log-Sobolev inequality with constant α > 0, if a functional
+`variance` satisfies `variance f ≤ entropy f` for all f (i.e., the
+entropy dominates the variance), then the Poincare inequality
+`variance f ≤ (2/α) · dirichlet f` holds.
+
+This is the key step in the chain LSI → Poincare → spectral gap.
+The LSI is strictly stronger than the Poincare inequality: the
+Poincare constant is always at least α/2 where α is the LSI constant.
+
+Reference: Gross, *Logarithmic Sobolev inequalities*, Amer. J. Math.
+97 (1975), 1061--1083; Ledoux, *The concentration of measure phenomenon*
+(2001), Proposition 5.1. -/
+theorem lsi_implies_poincare (α : ℝ) (hLSI : LogSobInequality α)
+    (variance : (ℝ → ℝ) → ℝ)
+    (hvar : ∀ f, variance f ≤ hLSI.entropy f) :
+    ∀ f, variance f ≤ 2 / α * hLSI.dirichlet f := by
+  intro f
+  calc variance f
+      ≤ hLSI.entropy f := hvar f
+    _ ≤ 2 / α * hLSI.dirichlet f := hLSI.lsi_bound f
+
 /-- **Stroock-Zegarlinski: log-Sobolev inequality implies spectral gap.**
 
 If a probability measure satisfies a log-Sobolev inequality with
@@ -870,6 +899,15 @@ The advantage over Hastings-Koma:
 - No Lieb-Robinson bounds needed
 - No lattice structure needed (works on any probability space)
 - The LSI constant directly gives a quantitative gap bound
+
+**NOTE (statement gap):** The current `LogSobInequality α` structure has
+abstract `entropy` and `dirichlet` functionals on `(ℝ → ℝ) → ℝ` with
+no formal connection to the Hamiltonian `Ham` or its spectral measure `E`.
+The Stroock-Zegarlinski theorem requires the Dirichlet form to BE the
+Hamiltonian's quadratic form: `dirichlet(f) = ⟨f, Hf⟩`. This connection
+is not yet part of the hypothesis. The theorem needs a linking hypothesis
+such as a `ConnectedLSI` that ties the abstract Dirichlet form to the
+spectral measure. See `lsi_implies_poincare` for the abstract step.
 
 Reference: Stroock & Zegarlinski, J. Funct. Anal. 104 (1992), Theorem 3.1;
 Guionnet & Zegarlinski, Lectures on Logarithmic Sobolev Inequalities (2003);
@@ -892,8 +930,13 @@ theorem logSobolev_implies_spectral_gap
   --      and the LSI gives Ent ≤ (2/α) · Dirichlet, so
   --      d/dt Ent ≤ -(α/2) · Ent, giving Ent(t) ≤ e^{-αt/2} · Ent(0)
   --   4. Exponential entropy decay at rate α/2 implies spectral gap ≥ α/2
+  -- NOTE: Theorem has a STATEMENT GAP — LogSobInequality is disconnected
+  --   from the Hamiltonian Ham. Need a linking hypothesis connecting the
+  --   LSI's dirichlet form to the Hamiltonian's quadratic form ⟨f, Hf⟩.
+  --   See `lsi_implies_poincare` for the abstract functional step.
   -- REFERENCE: Stroock & Zegarlinski (1992), Theorem 3.1
-  -- DEPENDENCIES: Semigroup theory (Semigroup.lean) for e^{-tH}
+  -- DEPENDENCIES: Semigroup theory (Semigroup.lean) for e^{-tH},
+  --   linking hypothesis connecting LogSobInequality to Ham
 
 end PhysProof
 
@@ -927,5 +970,6 @@ assert_no_sorry spectral_gap_implies_exponential_decay
 assert_no_sorry excitedDecayBound_zero_left
 assert_no_sorry excitedDecayBound_zero_right
 assert_no_sorry excitedDecayBound_of_norm_le
+assert_no_sorry lsi_implies_poincare
 end PhysProof
 -- ============================================================
