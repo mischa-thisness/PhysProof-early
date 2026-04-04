@@ -154,12 +154,12 @@ Plans:
   1. The "Place your bets" widget lets readers guess how many predictions pass before validation results are revealed, with a reveal animation showing the actual vs. guessed count
   2. The contagion chain explorer lets users click a sorry'd definition and see an animated mini dependency graph showing the "poison" spreading downstream
   3. The trust hierarchy upgrades to a scrollytelling sticky pyramid that builds layer-by-layer as the reader scrolls through each level's explanation (degrades to static on mobile)
-**Plans**: TBD
+**Plans**: 2 plans
 **UI hint**: yes
 
 Plans:
-- [ ] 09-01: Prediction widget and contagion chain explorer
-- [ ] 09-02: Scrollytelling trust hierarchy with Scrollama
+- [ ] 09-01-PLAN.md — Restore trust hierarchy, clean duplicate sections, prediction widget with slider and animated reveal
+- [ ] 09-02-PLAN.md — Contagion chain explorer with BFS ripple and scrollytelling trust pyramid with Scrollama
 
 ### Phase 10: Pipeline Integration and Polish
 **Goal**: The paradigm page is fully integrated into the session lifecycle and polished for production
