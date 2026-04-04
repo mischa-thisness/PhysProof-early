@@ -3447,19 +3447,85 @@ private lemma sun_simple (n : ℕ) (hn : 3 ≤ n) :
     -- ωⁿ = 1 (det = 1). The n-th roots of unity are finite.
     haveI : Finite Z := by
       show Finite (Subgroup.center (SpecialUnitaryGroup n))
-      -- Central elements must commute with all SU(2) block
-      -- rotations. Commuting with diagonal unitaries forces
-      -- the element to be diagonal; commuting with off-diagonal
-      -- blocks forces all diagonal entries equal. So center
-      -- elements are scalar ωI, and SU(n) membership gives
-      -- ωⁿ = 1. Finite via injection into rootsOfUnity n ℂ.
-      sorry
-      -- SORRY STATUS: Z(SU(n)) is finite
-      -- DIFFICULTY: Medium (estimated 80 lines)
-      -- STRATEGY: Inject center into rootsOfUnity n ℂ via
-      --   g ↦ g.val 0 0. Injectivity needs: central implies
-      --   scalar (Schur's lemma or direct SU(2)-block argument).
-      -- REFERENCE: Hall, Lie Groups, Prop. 3.23
+      -- Strategy: Schur's lemma for the irreducible fundamental representation
+      -- forces center elements to act as scalars. Then det = 1 constrains the
+      -- scalar to be an n-th root of unity. Inject into rootsOfUnity n ℂ.
+      -- Reference: Hall, Lie Groups, Prop. 3.23
+      --
+      -- Step 1: Build an injection from center(SU(n)) into ℂ via g ↦ g.val 0 0
+      -- Step 2: Show the image is contained in {ω : ω^n = 1} (finite set)
+      apply Finite.of_injective
+        (fun (g : Subgroup.center (SpecialUnitaryGroup n)) =>
+          (g : SpecialUnitaryGroup n).val (0 : Fin n) (0 : Fin n))
+      intro ⟨g, hg⟩ ⟨h, hh⟩ heq
+      simp only [Subtype.mk.injEq]
+      -- Both g and h are in center(SU(n)), so by Schur's lemma they act as scalars
+      -- on the irreducible fundamental representation
+      have hirr := fundamentalRepSU_irreducible n (by omega : 1 ≤ n)
+      -- g commutes with all ρ(k) for k ∈ SU(n)
+      have hg_comm : ∀ k : SpecialUnitaryGroup n,
+          ((fundamentalRepSU n).ρ g).comp ((fundamentalRepSU n).ρ k) =
+          ((fundamentalRepSU n).ρ k).comp ((fundamentalRepSU n).ρ g) := by
+        intro k
+        have := (Subgroup.mem_center_iff.mp hg k).symm
+        simp only [← map_mul, this]
+      -- By Schur's lemma for endomorphisms: ρ(g) = c_g • id
+      obtain ⟨cg, hcg⟩ := schurs_lemma_endo (fundamentalRepSU n) hirr
+        ((fundamentalRepSU n).ρ g) hg_comm
+      -- Similarly for h
+      have hh_comm : ∀ k : SpecialUnitaryGroup n,
+          ((fundamentalRepSU n).ρ h).comp ((fundamentalRepSU n).ρ k) =
+          ((fundamentalRepSU n).ρ k).comp ((fundamentalRepSU n).ρ h) := by
+        intro k
+        have := (Subgroup.mem_center_iff.mp hh k).symm
+        simp only [← map_mul, this]
+      obtain ⟨ch, hch⟩ := schurs_lemma_endo (fundamentalRepSU n) hirr
+        ((fundamentalRepSU n).ρ h) hh_comm
+      -- ρ(g) = cg • id and ρ(h) = ch • id
+      -- The (0,0) entry of g.val equals cg (since ρ(g)(e_0) = g.val * e_0)
+      -- and similarly for h. So cg = ch, hence ρ(g) = ρ(h), hence g = h.
+      -- Extract: g.val i j = cg * δ_{ij} from ρ(g) = cg • id
+      have hg_scalar : ∀ i j : Fin n, g.val i j = if i = j then cg else 0 := by
+        intro i j
+        -- ρ(g)(e_j)(i) = g.val i j (by definition of matrix action)
+        -- ρ(g)(e_j)(i) = (cg • id)(e_j)(i) = cg * e_j(i) = cg * δ_{ij}
+        have := LinearMap.ext_iff.mp hcg (EuclideanSpace.single j (1 : ℂ))
+        have step : ((fundamentalRepSU n).ρ g (EuclideanSpace.single j 1)) i =
+            ∑ k : Fin n, g.val i k * (EuclideanSpace.single j (1 : ℂ)) k := by
+          simp only [fundamentalRepSU, suAction, LinearMap.comp_apply,
+            LinearEquiv.coe_toLinearMap, WithLp.linearEquiv_symm_apply,
+            Matrix.toLin'_apply]; rfl
+        rw [show ((fundamentalRepSU n).ρ g (EuclideanSpace.single j 1)) i =
+            g.val i j from by
+          rw [step]; simp [EuclideanSpace.single_apply, Finset.sum_ite_eq']] at this
+        rw [show ((cg • LinearMap.id) (EuclideanSpace.single j 1)) i =
+            (if i = j then cg else 0) from by
+          simp [LinearMap.smul_apply, EuclideanSpace.single_apply, mul_ite,
+            mul_one, mul_zero]] at this
+        exact this
+      have hh_scalar : ∀ i j : Fin n, h.val i j = if i = j then ch else 0 := by
+        intro i j
+        have := LinearMap.ext_iff.mp hch (EuclideanSpace.single j (1 : ℂ))
+        have step : ((fundamentalRepSU n).ρ h (EuclideanSpace.single j 1)) i =
+            ∑ k : Fin n, h.val i k * (EuclideanSpace.single j (1 : ℂ)) k := by
+          simp only [fundamentalRepSU, suAction, LinearMap.comp_apply,
+            LinearEquiv.coe_toLinearMap, WithLp.linearEquiv_symm_apply,
+            Matrix.toLin'_apply]; rfl
+        rw [show ((fundamentalRepSU n).ρ h (EuclideanSpace.single j 1)) i =
+            h.val i j from by
+          rw [step]; simp [EuclideanSpace.single_apply, Finset.sum_ite_eq']] at this
+        rw [show ((ch • LinearMap.id) (EuclideanSpace.single j 1)) i =
+            (if i = j then ch else 0) from by
+          simp [LinearMap.smul_apply, EuclideanSpace.single_apply, mul_ite,
+            mul_one, mul_zero]] at this
+        exact this
+      -- heq says g.val 0 0 = h.val 0 0, i.e., cg = ch
+      rw [hg_scalar 0 0, hh_scalar 0 0, if_pos rfl, if_pos rfl] at heq
+      -- So g.val = h.val entrywise
+      have hval_eq : g.val = h.val := by
+        ext i j
+        rw [hg_scalar i j, hh_scalar i j, heq]
+      exact Subtype.ext hval_eq
     -- By PSU(n) simplicity: π(N) = ⊥ or π(N) = ⊤
     rcases psu_simple n (by omega) (N.map π) hπN_normal with
       hπbot | hπtop
