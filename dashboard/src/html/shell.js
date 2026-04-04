@@ -6687,6 +6687,287 @@ function renderCodeSnippets(data) {
   return html;
 }
 
+// =====================================================// Axiom Health — Phase 7 (07-01)
+// =====================================================
+
+function renderAxiomHealth(data) {
+  if (!data || !data.axiom_health) return '';
+  var ah = data.axiom_health;
+
+  var cards = [
+    { key: 'sorry', count: ah.sorry_count || 0,
+      label: 'Open Sorrys', trustClass: 'trust-sorry',
+      desc: 'Unproved claims \u2014 honestly tracked, each with a typed signature' },
+    { key: 'done', count: ah.done_count || 0,
+      label: 'Proved Theorems', trustClass: 'trust-proved',
+      desc: 'Machine-checked proofs verified by the Lean kernel' },
+    { key: 'contagion', count: ah.contagion_chains || 0,
+      label: 'Contagion Chains', trustClass: 'trust-poisoned',
+      desc: 'Sorry\u0027d definitions whose values silently poison downstream theorems' },
+    { key: 'placeholders', count: ah.true_placeholder_count || 0,
+      label: 'True Placeholders', trustClass: 'trust-unplanned',
+      desc: 'Structure fields weakened to True \u2014 invisible to sorry scanning' },
+    { key: 'instances', count: ah.instance_sorry_count || 0,
+      label: 'Instance Sorrys', trustClass: 'trust-poisoned',
+      desc: 'Sorry\u0027d typeclass instances that propagate via silent resolution' }
+  ];
+
+  var html = '<div class="health-cards">';
+  for (var i = 0; i < cards.length; i++) {
+    var c = cards[i];
+    html += '<div class="health-card" data-metric="' + c.key + '">'
+      + '<div class="health-card-header">'
+      + '<span class="health-card-count ' + c.trustClass + '">' + c.count + '</span>'
+      + '<div class="health-card-info">'
+      + '<span class="health-card-label">' + c.label + '</span>'
+      + '<span class="health-card-desc">' + c.desc + '</span>'
+      + '</div>'
+      + '<span class="health-card-chevron">\u25BC</span>'
+      + '</div>'
+      + '<div class="health-card-body"></div>'
+      + '</div>';
+  }
+  html += '</div>';
+
+  html += renderSparkline(data);
+
+  return html;
+}
+
+function renderSparkline(data) {
+  var points = data.sparkline;
+  if (!points || points.length < 2) return '';
+
+  var n = points.length;
+  var W = 800, H = 200;
+  var PAD_L = 44, PAD_R = 44, PAD_T = 24, PAD_B = 28;
+  var plotW = W - PAD_L - PAD_R;
+  var plotH = H - PAD_T - PAD_B;
+
+  var opens = [];
+  var dones = [];
+  for (var i = 0; i < n; i++) {
+    opens.push(points[i].open);
+    dones.push(points[i].done);
+  }
+  var openMin = Math.min.apply(null, opens);
+  var openMax = Math.max.apply(null, opens);
+  var doneMin = Math.min.apply(null, dones);
+  var doneMax = Math.max.apply(null, dones);
+
+  function xOf(idx) { return PAD_L + (idx / (n - 1)) * plotW; }
+  function yOpen(v) {
+    var norm = openMax === openMin ? 0.5 : (v - openMin) / (openMax - openMin);
+    return PAD_T + (1 - norm) * plotH;
+  }
+  function yDone(v) {
+    var norm = doneMax === doneMin ? 0.5 : (v - doneMin) / (doneMax - doneMin);
+    return PAD_T + (1 - norm) * plotH;
+  }
+
+  var openPts = [];
+  var donePts = [];
+  for (var j = 0; j < n; j++) {
+    var px = xOf(j).toFixed(1);
+    openPts.push(px + ',' + yOpen(points[j].open).toFixed(1));
+    donePts.push(px + ',' + yDone(points[j].done).toFixed(1));
+  }
+  var openPolyStr = openPts.join(' ');
+  var donePolyStr = donePts.join(' ');
+
+  // Area fill polygon points (close path along bottom)
+  var firstX = xOf(0).toFixed(1);
+  var lastX = xOf(n - 1).toFixed(1);
+  var bottomY = (PAD_T + plotH).toFixed(1);
+  var doneAreaPts = firstX + ',' + bottomY + ' ' + donePolyStr + ' ' + lastX + ',' + bottomY;
+  var openAreaPts = firstX + ',' + bottomY + ' ' + openPolyStr + ' ' + lastX + ',' + bottomY;
+
+  // X-axis labels: 5 evenly spaced
+  var xLabels = '';
+  for (var k = 0; k < 5; k++) {
+    var labelIdx = Math.round(k * (n - 1) / 4);
+    var lx = xOf(labelIdx).toFixed(1);
+    xLabels += '<text x="' + lx + '" y="' + (H - 6) + '"'
+      + ' text-anchor="middle" fill="var(--text3)" font-size="10">'
+      + points[labelIdx].session + '</text>';
+  }
+
+  // Legend
+  var legendY = PAD_T - 8;
+  var legend = '<text x="' + PAD_L + '" y="' + legendY + '"'
+    + ' text-anchor="start" fill="var(--trust-proved)" font-size="10" font-weight="600">Done</text>'
+    + '<text x="' + (W - PAD_R) + '" y="' + legendY + '"'
+    + ' text-anchor="end" fill="var(--trust-sorry)" font-size="10" font-weight="600">Open</text>';
+
+  var svg = '<div class="health-sparkline-wrap" style="position:relative">'
+    + '<svg class="health-sparkline" viewBox="0 0 ' + W + ' ' + H + '"'
+    + ' preserveAspectRatio="xMidYMid meet"'
+    + ' style="width:100%;height:auto;display:block">'
+    + '<defs>'
+    + '<linearGradient id="done-area-fill" x1="0" y1="0" x2="0" y2="1">'
+    + '<stop offset="0%" stop-color="var(--trust-proved)" stop-opacity="0.15"/>'
+    + '<stop offset="100%" stop-color="var(--trust-proved)" stop-opacity="0"/>'
+    + '</linearGradient>'
+    + '<linearGradient id="open-area-fill" x1="0" y1="0" x2="0" y2="1">'
+    + '<stop offset="0%" stop-color="var(--trust-sorry)" stop-opacity="0.15"/>'
+    + '<stop offset="100%" stop-color="var(--trust-sorry)" stop-opacity="0"/>'
+    + '</linearGradient>'
+    + '</defs>'
+    // Y-axis labels: left = done (green), right = open (amber)
+    + '<text x="' + (PAD_L - 4) + '" y="' + (PAD_T + 4) + '"'
+    + ' text-anchor="end" fill="var(--trust-proved)" font-size="10">' + doneMax + '</text>'
+    + '<text x="' + (PAD_L - 4) + '" y="' + (H - PAD_B) + '"'
+    + ' text-anchor="end" fill="var(--trust-proved)" font-size="10">' + doneMin + '</text>'
+    + '<text x="' + (W - PAD_R + 4) + '" y="' + (PAD_T + 4) + '"'
+    + ' text-anchor="start" fill="var(--trust-sorry)" font-size="10">' + openMax + '</text>'
+    + '<text x="' + (W - PAD_R + 4) + '" y="' + (H - PAD_B) + '"'
+    + ' text-anchor="start" fill="var(--trust-sorry)" font-size="10">' + openMin + '</text>'
+    // Area fills
+    + '<polygon points="' + doneAreaPts + '" fill="url(#done-area-fill)"/>'
+    + '<polygon points="' + openAreaPts + '" fill="url(#open-area-fill)"/>'
+    // Polylines
+    + '<polyline points="' + donePolyStr + '"'
+    + ' fill="none" stroke="var(--trust-proved)" stroke-width="2" stroke-linejoin="round"/>'
+    + '<polyline points="' + openPolyStr + '"'
+    + ' fill="none" stroke="var(--trust-sorry)" stroke-width="2" stroke-linejoin="round"/>'
+    // X-axis labels
+    + xLabels
+    // Legend
+    + legend
+    + '</svg>'
+    + '<div class="health-tooltip" style="display:none"></div>'
+    + '</div>';
+
+  return svg;
+}
+
+function toggleHealthCard(headerEl, data) {
+  var wasExpanded = headerEl.classList.contains('expanded');
+  headerEl.classList.toggle('expanded');
+  var bodyEl = headerEl.nextElementSibling;
+  if (!bodyEl) return;
+  bodyEl.classList.toggle('expanded');
+
+  // Lazy render on first expand
+  if (!wasExpanded && bodyEl.innerHTML.trim() === '') {
+    var cardEl = headerEl.parentElement;
+    var metric = cardEl.getAttribute('data-metric');
+    bodyEl.innerHTML = buildHealthExpandContent(metric, data);
+  }
+}
+
+function buildHealthExpandContent(metric, data) {
+  var ah = data.axiom_health || {};
+  var nodes = data.nodes || [];
+
+  if (metric === 'sorry') {
+    // Filter nodes with open sorrys, sort by sorry_count descending
+    var sorryNodes = [];
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].sorry_count > 0) sorryNodes.push(nodes[i]);
+    }
+    sorryNodes.sort(function(a, b) { return b.sorry_count - a.sorry_count; });
+    var limit = Math.min(sorryNodes.length, 10);
+    var html = '';
+    for (var j = 0; j < limit; j++) {
+      var nd = sorryNodes[j];
+      html += '<div class="health-expand-row">'
+        + escHtml(nd.label) + ' <span style="color:var(--trust-sorry);font-weight:600">('
+        + nd.sorry_count + ' sorry' + (nd.sorry_count > 1 ? 's' : '') + ')</span>'
+        + ' \u2014 <span style="color:var(--text3)">' + escHtml(nd.status) + '</span>'
+        + '</div>';
+    }
+    if (sorryNodes.length > limit) {
+      html += '<div class="health-expand-row" style="color:var(--text3);font-style:italic">'
+        + 'and ' + (sorryNodes.length - limit) + ' more\u2026</div>';
+    }
+    return html;
+  }
+
+  if (metric === 'done') {
+    // Group done nodes by phase
+    var phaseMap = {};
+    for (var di = 0; di < nodes.length; di++) {
+      if (nodes[di].status === 'done') {
+        var ph = nodes[di].phase || 0;
+        phaseMap[ph] = (phaseMap[ph] || 0) + 1;
+      }
+    }
+    var phases = Object.keys(phaseMap).sort(function(a, b) { return Number(a) - Number(b); });
+    var html2 = '';
+    for (var pi = 0; pi < phases.length; pi++) {
+      html2 += '<div class="health-expand-row">'
+        + 'Phase ' + phases[pi] + ': <span style="color:var(--trust-proved);font-weight:600">'
+        + phaseMap[phases[pi]] + ' nodes</span></div>';
+    }
+    return html2;
+  }
+
+  if (metric === 'contagion') {
+    var html3 = '';
+    // Top contagion sources
+    var sources = ah.top_contagion_sources || [];
+    if (sources.length > 0) {
+      html3 += '<div style="font-weight:600;font-size:13px;color:var(--heading-color);margin-bottom:6px">Top Sources</div>';
+      for (var si = 0; si < sources.length; si++) {
+        var src = sources[si];
+        var sevColor = src.severity === 'critical' ? 'var(--trust-unplanned)'
+          : src.severity === 'high' ? 'var(--trust-sorry)' : 'var(--text3)';
+        html3 += '<div class="health-expand-row">'
+          + '<span style="font-family:monospace;font-size:12px">' + escHtml(src.name) + '</span>'
+          + ' <span class="health-severity-badge" style="background:color-mix(in srgb,' + sevColor + ' 15%,transparent);color:' + sevColor + '">'
+          + escHtml(src.severity) + '</span>'
+          + ' \u2192 ' + src.downstream_poisoned + ' downstream'
+          + '</div>';
+      }
+    }
+    // Milestones
+    var milestones = ah.milestones || [];
+    if (milestones.length > 0) {
+      html3 += '<div style="font-weight:600;font-size:13px;color:var(--heading-color);margin:10px 0 6px">Milestone Status</div>';
+      for (var mi = 0; mi < milestones.length; mi++) {
+        var ms = milestones[mi];
+        var isPoisoned = ms.poisoned_by && ms.poisoned_by.length > 0;
+        var badge = isPoisoned
+          ? '<span class="health-severity-badge" style="background:color-mix(in srgb,var(--trust-unplanned) 15%,transparent);color:var(--trust-unplanned)">poisoned</span>'
+          : '<span class="health-severity-badge" style="background:color-mix(in srgb,var(--trust-proved) 15%,transparent);color:var(--trust-proved)">clean</span>';
+        html3 += '<div class="health-expand-row">'
+          + escHtml(ms.name) + ' ' + badge;
+        if (isPoisoned) {
+          html3 += ' <span style="color:var(--text3);font-size:11px">by '
+            + ms.poisoned_by.map(function(p) { return escHtml(p); }).join(', ') + '</span>';
+        }
+        html3 += '</div>';
+      }
+    }
+    return html3;
+  }
+
+  if (metric === 'placeholders') {
+    return '<div class="health-expand-row" style="line-height:1.5">'
+      + 'True placeholder fields in structures (e.g., <code style="font-family:monospace;font-size:12px;'
+      + 'background:var(--bg3);padding:1px 5px;border-radius:3px">smooth : True := trivial</code>) '
+      + 'are invisible to sorry scanning and silently weaken all dependent theorems. '
+      + 'Currently <span style="color:var(--trust-unplanned);font-weight:600">'
+      + (ah.true_placeholder_count || 0) + '</span> detected across the codebase.'
+      + (ah.tainted_done_count ? ' <span style="color:var(--text3)">'
+        + ah.tainted_done_count + ' "done" proofs tainted.</span>' : '')
+      + '</div>';
+  }
+
+  if (metric === 'instances') {
+    return '<div class="health-expand-row" style="line-height:1.5">'
+      + 'Sorry\u0027d typeclass instances propagate via Lean\u0027s implicit resolution. '
+      + 'Downstream code shows no <code style="font-family:monospace;font-size:12px;'
+      + 'background:var(--bg3);padding:1px 5px;border-radius:3px">sorry</code> '
+      + 'but depends on unproved axioms. Currently <span style="color:var(--trust-poisoned);'
+      + 'font-weight:600">' + (ah.instance_sorry_count || 0) + '</span> critical instances detected.'
+      + '</div>';
+  }
+
+  return '<div class="health-expand-row" style="color:var(--text3)">No details available.</div>';
+}
+
 function renderParadigmContent(content, data) {
   var doneCount = 0;
   var openCount = 0;
@@ -6726,7 +7007,7 @@ function renderParadigmContent(content, data) {
     + buildContentSection('Validation Results', 'trust-proved', renderValidationResults(data), 'validation-results')
     + buildContentSection('Trust Hierarchy', 'trust-kernel', 'Loaded \u2014 Phase 6 renders trust pyramid here', 'trust-hierarchy')
     + buildContentSection('Empirical Coverage', 'trust-mathlib', 'Loaded \u2014 Phase 7 renders coverage map here', 'empirical-coverage')
-    + buildContentSection('Axiom Health', 'trust-sorry', 'Loaded \u2014 Phase 8 renders axiom health here', 'axiom-health')
+    + buildContentSection('Axiom Health', 'trust-sorry', renderAxiomHealth(data), 'axiom-health')
     + '</div>'
     + '</div>';
 
@@ -6745,7 +7026,38 @@ function renderParadigmContent(content, data) {
       toggleValidationCard(valCardHeader, data);
       return;
     }
+    // Health card expand/collapse
+    var healthHeader = e.target.closest('.health-card-header');
+    if (healthHeader) {
+      toggleHealthCard(healthHeader, data);
+      return;
+    }
   });
+
+  // Sparkline tooltip — per D-04
+  var sparkSvg = content.querySelector('.health-sparkline');
+  var tooltipEl = content.querySelector('.health-tooltip');
+  if (sparkSvg && tooltipEl && data.sparkline) {
+    var pts = data.sparkline;
+    var padLFrac = 44 / 800;
+    var plotFrac = 1 - padLFrac - padLFrac;
+    sparkSvg.addEventListener('mousemove', function(e) {
+      var rect = sparkSvg.getBoundingClientRect();
+      var mouseX = e.clientX - rect.left;
+      var svgW = rect.width;
+      var normX = (mouseX / svgW - padLFrac) / plotFrac;
+      var idx = Math.round(normX * (pts.length - 1));
+      idx = Math.max(0, Math.min(pts.length - 1, idx));
+      var p = pts[idx];
+      tooltipEl.textContent = 'Session ' + p.session + ': ' + p.open + ' open, ' + p.done + ' done';
+      tooltipEl.style.display = 'block';
+      tooltipEl.style.left = mouseX + 'px';
+      tooltipEl.style.bottom = '100%';
+    });
+    sparkSvg.addEventListener('mouseleave', function() {
+      tooltipEl.style.display = 'none';
+    });
+  }
 }
 
 function buildContentSection(title, trustClass, placeholder, sectionId) {

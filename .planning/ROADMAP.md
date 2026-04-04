@@ -18,7 +18,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [ ] **Phase 4: Trust Hierarchy** - L0-L5 visual breakdown with declaration counts and drill-down
 - [x] **Phase 5: Validation Results** - Experiment-vs-theory table with pass/fail, values, sources (1/1 plans complete, pending visual verification)
 - [ ] **Phase 6: Narrative Thread** - Scroll-driven explanation, traditions table, inline code snippets
-- [ ] **Phase 7: Axiom Health Dashboard** - Live counts, expandable declarations, sorry sparkline
+- [x] **Phase 7: Axiom Health Dashboard** - Live counts, expandable declarations, sorry sparkline (1/1 plans complete)
 - [ ] **Phase 8: Empirical Coverage Map** - Physics node grid with grounding status, coverage percentage
 - [ ] **Phase 9: Interactive Enrichment** - Prediction widget, contagion explorer, scrollytelling pyramid
 - [ ] **Phase 10: Pipeline Integration and Polish** - Makefile targets, push-dashboard.sh integration, mobile QA, freshness indicators
@@ -130,7 +130,7 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 07-01-PLAN.md — Axiom health cards with expandable declarations and dual-line sorry sparkline with hover tooltip
+- [x] 07-01-PLAN.md — Axiom health cards with expandable declarations and dual-line sorry sparkline with hover tooltip (COMPLETE - 3 min)
 
 ### Phase 8: Empirical Coverage Map
 **Goal**: Users can see which physics nodes are empirically grounded and trace the path from axiom to experiment

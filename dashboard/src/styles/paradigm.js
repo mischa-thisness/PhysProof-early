@@ -801,4 +801,117 @@ export const PARADIGM_CSS = `
     gap: 4px;
   }
 }
+
+/* ===================================================   R. Health Cards and Sparkline (Phase 7, Plan 01)
+   ========================================================== */
+.health-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.health-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.health-card-header {
+  padding: 12px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.15s;
+}
+.health-card-header:hover {
+  background: var(--bg3);
+}
+.health-card-count {
+  font-size: 24px;
+  font-weight: 700;
+  min-width: 48px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.health-card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.health-card-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+.health-card-desc {
+  font-size: 12px;
+  color: var(--text3);
+  line-height: 1.4;
+}
+.health-card-chevron {
+  font-size: 10px;
+  color: var(--text3);
+  transition: transform 200ms ease;
+  flex-shrink: 0;
+}
+.health-card-header.expanded .health-card-chevron {
+  transform: rotate(180deg);
+}
+.health-card-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.health-card-body.expanded {
+  max-height: 4000px;
+  padding: 0 16px 16px;
+}
+.health-sparkline-wrap {
+  position: relative;
+  margin-top: 12px;
+}
+.health-tooltip {
+  position: absolute;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--text);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 10;
+  transform: translateX(-50%);
+}
+.health-expand-row {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text2);
+}
+.health-expand-row:last-child {
+  border-bottom: none;
+}
+.health-severity-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* R2. Health card mobile overrides */
+@media (max-width: 768px) {
+  .health-card-count {
+    font-size: 20px;
+    min-width: 40px;
+  }
+  .health-card-label {
+    font-size: 13px;
+  }
+}
 `;
