@@ -170,10 +170,10 @@ Plans:
   2. A `make paradigm-data` Makefile target runs the extraction independently
   3. Data freshness indicators appear on every data panel (timestamp + relative age with color coding)
   4. The page passes a mobile QA check at 375px width with no horizontal scroll, all tap targets >= 44px, and all interactive elements usable via touch
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 10-01: Makefile integration, freshness indicators, mobile QA pass
+- [ ] 10-01-PLAN.md — Makefile target + end-session.sh pipeline integration, per-section freshness badges, mobile QA pass
 
 ## Progress
 
