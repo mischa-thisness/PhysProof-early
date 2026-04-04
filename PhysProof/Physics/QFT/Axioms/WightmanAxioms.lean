@@ -404,6 +404,29 @@ structure WightmanTheory (FieldIndex : Type*) [Fintype FieldIndex] [DecidableEq 
       of the Poincare group on H. Uses PoincareCover = R^4 x| SL(2,C)
       to accommodate half-integer spin fields. -/
   poincareRep : PoincareCover → (H →L[ℂ] H)
+  /-- **W2 (Group homomorphism):** The Poincare representation is a group
+      homomorphism: U(g₁ * g₂) = U(g₁) ∘ U(g₂) for all g₁, g₂ in PoincareCover.
+
+      This is essential for the representation to be a genuine group action.
+      Combined with unitarity, it ensures U(g⁻¹) = U(g)*, so each U(g) is
+      a bijection (surjective unitary). Without this property, we cannot
+      construct the *-automorphism α_g(A) = U(g) A U(g)⁻¹ needed for the
+      Haag-Kastler axioms, since U(g)⁻¹ = U(g⁻¹) requires multiplicativity.
+
+      **Reference:** Streater & Wightman, PCT, Ch. 3, Axiom W2;
+      Haag, Local Quantum Physics, Ch. III.2 -/
+  poincareRep_mul : ∀ (g₁ g₂ : PoincareCover),
+    poincareRep (g₁ * g₂) = poincareRep g₁ * poincareRep g₂
+  /-- **W2 (Identity):** The identity element of PoincareCover maps to the
+      identity operator: U(1) = id.
+
+      This follows from the group homomorphism property and unitarity
+      (U(1) = U(g * g⁻¹) = U(g) U(g⁻¹), and U(g) is invertible), but
+      we include it explicitly for convenience and to avoid requiring
+      an explicit surjectivity argument.
+
+      **Reference:** Streater & Wightman, PCT, Ch. 3 -/
+  poincareRep_one : poincareRep 1 = 1
   /-- **W2 (Unitarity):** The Poincare representation preserves inner
       products: <U(g)x, U(g)y> = <x, y> for all g and all x, y in H.
       This is the defining property of a unitary representation.
