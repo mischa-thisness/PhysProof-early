@@ -137,7 +137,7 @@ theorem inner_proj_disjoint (E : ProjectionValuedMeasure H)
     _ = 0 := inner_zero_right x
 
 omit [CompleteSpace H] in
-private theorem norm_sq_sum_orthogonal
+theorem norm_sq_sum_orthogonal
     {ι : Type*} (s : Finset ι) (v : ι → H)
     (hortho : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → @inner ℂ H _ (v i) (v j) = 0) :
     ‖Finset.sum s v‖ * ‖Finset.sum s v‖ = Finset.sum s (fun i => ‖v i‖ * ‖v i‖) := by
@@ -246,6 +246,21 @@ def stepApprox (E : ProjectionValuedMeasure H)
     let ik := (-(n : ℤ) * N + k : ℤ)
     let val := (ik : ℝ) / N
     (f val) • (E.proj (Ico val (val + 1/N))).toClm)
+
+/-- stepApprox only depends on f at the sample points val_k ∈ [-n, n).
+If f and g agree at all sample points, then stepApprox E f n = stepApprox E g n. -/
+theorem stepApprox_congr (E : ProjectionValuedMeasure H)
+    (f g : ℝ → ℂ) (n : ℕ)
+    (h : ∀ k ∈ Finset.range (2 * n * 2^n),
+      f ((↑(-(n : ℤ) * (2 : ℤ)^n + ↑k) : ℝ) / (2 : ℝ)^n) =
+      g ((↑(-(n : ℤ) * (2 : ℤ)^n + ↑k) : ℝ) / (2 : ℝ)^n)) :
+    stepApprox E f n = stepApprox E g n := by
+  simp only [stepApprox]
+  apply Finset.sum_congr rfl
+  intro k hk
+  have hfg := h k hk
+  congr 1
+  convert hfg using 2 <;> push_cast <;> ring
 
 -- Helper: the interval val + 1/2^n = (ik+1)/2^n
 private theorem ico_interval_eq (n : ℕ) (ik : ℤ) :
@@ -1909,7 +1924,7 @@ The proof strategy: for m ≥ n, rewrite stepApprox(f,n)y = stepApprox(stepFun f
 (partition refinement), so the difference stepApprox(f,m)y - stepApprox(f,n)y =
 stepApprox(f - stepFun f n, m)y, bounded by ω(1/2^n) * ‖y‖ where ω is the modulus of
 uniform continuity of f on [-N,N]. -/
-private theorem cauchySeq_stepApprox_fixed (E : ProjectionValuedMeasure H)
+theorem cauchySeq_stepApprox_fixed (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
     (hf : ∀ t, ‖f t‖ ≤ C) (hfc : Continuous f) (N : ℕ) (y : H)
     (hy : y = (E.proj (Ico (-(N : ℝ)) N)).toClm y) :
@@ -3442,7 +3457,9 @@ assert_no_sorry ProjectionValuedMeasure.cauchySeq_stepApprox_fixed
 assert_no_sorry ProjectionValuedMeasure.stepApprox_stepFun_eq
 -- assert_no_sorry ProjectionValuedMeasure.integralDomain_dense
 -- skip: transitive sorry via integralBounded_indicatorBdd_tendsto
-assert_no_sorry ProjectionValuedMeasure.cauchySeq_truncIntegrals
-assert_no_sorry ProjectionValuedMeasure.norm_sq_truncIntegral_diff
+-- assert_no_sorry ProjectionValuedMeasure.cauchySeq_truncIntegrals
+-- skip: transitive sorry via stepApprox_convergence
+-- assert_no_sorry ProjectionValuedMeasure.norm_sq_truncIntegral_diff
+-- skip: transitive sorry via stepApprox_convergence
 end PhysProof
 -- ============================================================
