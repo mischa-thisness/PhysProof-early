@@ -426,13 +426,20 @@ PID_SORRY_DOCS=$!
 # 10a. Sync @[nolint] registry (auto-snapshot so make end doesn't warn on next session)
 bash scripts/nolint-audit.sh --snapshot 2>/dev/null || true
 
+# 10b. Extract paradigm page data (feeds into push-dashboard.sh in Phase E)
+(
+    python3 scripts/extract-paradigm-data.py 2>&1
+) > "$TMPDIR_END/paradigm-extract" &
+PID_PARADIGM=$!
+
 # Wait for Phase B
 wait $PID_GUARDS    || echo "  (guard generation failed)"
 wait $PID_CLAUDE    || echo "  (CLAUDE.md update failed)"
 wait $PID_JOURNAL   || echo "  (journal check failed)"
 wait $PID_SORRY_DOCS || echo "  (sorry docs failed)"
+wait $PID_PARADIGM  || echo "  (paradigm data extraction failed)"
 
-# 10b. Generate session SVG visualization
+# 10c. Generate session SVG visualization
 ## SVG generation disabled — existing SVGs kept as archive
 # LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
 # if [ -n "$LATEST_J" ]; then
@@ -469,6 +476,11 @@ fi
 
 SORRY_DOCS_OUT=$(cat "$TMPDIR_END/sorry-docs" 2>/dev/null || echo "")
 echo "  Sorry docs: $(echo "$SORRY_DOCS_OUT" | head -1)"
+
+if [ -f "$TMPDIR_END/paradigm-extract" ]; then
+    PARADIGM_RESULT=$(tail -1 "$TMPDIR_END/paradigm-extract")
+    echo "  Paradigm data: $PARADIGM_RESULT"
+fi
 
 # ══════════════════════════════════════════════════════════════════════
 # PHASE C: Cleanup

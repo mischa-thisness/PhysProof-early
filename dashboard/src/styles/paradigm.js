@@ -178,10 +178,25 @@ export const PARADIGM_CSS = `
 .paradigm-narrative-section {
   margin-bottom: 24px;
 }
-.paradigm-freshness {
-  font-size: 12px;
-  color: var(--text3);
-  margin-top: 16px;
+.paradigm-freshness-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+  margin-left: auto;
+  cursor: default;
+}
+.paradigm-freshness-badge.fresh {
+  background: rgba(76, 175, 80, 0.15);
+  color: #4caf50;
+}
+.paradigm-freshness-badge.stale {
+  background: rgba(255, 152, 0, 0.15);
+  color: #ff9800;
+}
+.paradigm-freshness-badge.old {
+  background: rgba(244, 67, 54, 0.15);
+  color: #f44336;
 }
 .paradigm-narrative-heading {
   font-size: 18px;
@@ -347,6 +362,7 @@ export const PARADIGM_CSS = `
     grid-template-columns: 1fr;
     padding: 20px 16px 80px;
     gap: 20px;
+    overflow-x: hidden;
   }
   .paradigm-narrative {
     position: static;
@@ -359,6 +375,24 @@ export const PARADIGM_CSS = `
   }
   .paradigm-hero-title {
     font-size: 22px;
+  }
+  /* Mobile tap targets — 44px minimum (INFRA-07) */
+  .paradigm-section-header {
+    min-height: 44px;
+  }
+  .val-card-header {
+    min-height: 44px;
+  }
+  .health-card-header {
+    min-height: 44px;
+  }
+  .trust-pyramid-level {
+    min-height: 44px;
+  }
+  .tradition-card-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 }
 
@@ -1330,6 +1364,27 @@ export const PARADIGM_CSS = `
     opacity: 1 !important;
     filter: none !important;
     transition: none;
+/* R3. Small phone breakpoint (375px target, INFRA-07, Phase 10) */
+@media (max-width: 414px) {
+  .paradigm-section-header {
+    gap: 6px;
+    min-height: 44px;
+  }
+  .paradigm-freshness-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+  .paradigm-hero-title {
+    font-size: 20px;
+  }
+  .paradigm-hero-subtitle {
+    font-size: 13px;
+  }
+  .paradigm-section-title {
+    font-size: 14px;
+  }
+  .paradigm-section {
+    padding: 16px 12px;
   }
 }
 `;

@@ -8068,13 +8068,35 @@ function toggleDeclDetail(entryEl) {
 
   html += '</div>';
   return html;
+function computeFreshness(isoTimestamp) {
+  if (!isoTimestamp) return null;
+  var genDate = new Date(isoTimestamp);
+  if (isNaN(genDate.getTime())) return null;
+  var now = new Date();
+  var diffMs = now.getTime() - genDate.getTime();
+  var diffMin = Math.floor(diffMs / 60000);
+  var diffHr = Math.floor(diffMs / 3600000);
+  var diffDay = Math.floor(diffMs / 86400000);
+  var relative;
+  if (diffMin < 1) relative = "just now";
+  else if (diffMin < 60) relative = diffMin + "m ago";
+  else if (diffHr < 24) relative = diffHr + "h ago";
+  else relative = diffDay + "d ago";
+  var cssClass;
+  if (diffHr < 24) cssClass = "fresh";
+  else if (diffHr < 72) cssClass = "stale";
+  else cssClass = "old";
+  // Format absolute timestamp in UTC
+  var pad = function(n) { return n < 10 ? "0" + n : "" + n; };
+  var absolute = genDate.getUTCFullYear() + "-" + pad(genDate.getUTCMonth() + 1) + "-" + pad(genDate.getUTCDate())
+    + " " + pad(genDate.getUTCHours()) + ":" + pad(genDate.getUTCMinutes()) + " UTC";
+  return { relative: relative, absolute: absolute, cssClass: cssClass };
 }
 
 function renderParadigmContent(content, data) {
   var doneCount = 0;
   var openCount = 0;
   var validationCount = 0;
-  var generatedAt = '';
 
   if (data.validation_results && data.validation_results.length) {
     validationCount = data.validation_results.length;
@@ -8083,16 +8105,15 @@ function renderParadigmContent(content, data) {
     doneCount = data.axiom_health.done_count || 0;
     openCount = data.axiom_health.sorry_count || 0;
   }
-  if (data.meta && data.meta.generated_at) {
-    generatedAt = data.meta.generated_at;
-  }
 
   var subtitleText = (doneCount > 0 ? doneCount + ' proved theorems. ' : '')
     + (validationCount > 0 ? validationCount + ' experimental validations. ' : '')
     + 'Every claim backed by live data from the PhysProof codebase.';
 
-  var freshness = generatedAt
-    ? '<div class="paradigm-freshness">Data generated: ' + generatedAt + '</div>'
+  // Compute per-section freshness badge from meta.generated_at
+  var fr = data.meta && data.meta.generated_at ? computeFreshness(data.meta.generated_at) : null;
+  var freshBadge = fr
+    ? '<span class="paradigm-freshness-badge ' + fr.cssClass + '" title="' + fr.absolute + '">' + fr.relative + '</span>'
     : '';
 
   var snippetsHtml = renderCodeSnippets(data);
@@ -8101,7 +8122,6 @@ function renderParadigmContent(content, data) {
     + '<div class="paradigm-narrative">'
     + '<h1 class="paradigm-hero-title">Empirically-Certified Formal Physics</h1>'
     + '<p class="paradigm-hero-subtitle">' + subtitleText + '</p>'
-    + freshness
     + buildNarrativeContent(data)
     + snippetsHtml
     + '</div>'
@@ -8112,6 +8132,12 @@ function renderParadigmContent(content, data) {
     + buildContentSection('Empirical Coverage', 'trust-mathlib', renderCoverageMap(data), 'empirical-coverage')
     + buildContentSection('Axiom Health', 'trust-sorry', renderAxiomHealth(data), 'axiom-health')
     + buildContentSection('Axiom Health', 'trust-sorry', renderAxiomHealth(data) + renderContagionExplorer(data), 'axiom-health')
+    + buildContentSection('Validation Results', 'trust-proved', renderValidationResults(data), 'validation-results', freshBadge)
+    + buildContentSection('Trust Hierarchy', 'trust-kernel', 'Loaded \u2014 Phase 6 renders trust pyramid here', 'trust-hierarchy', freshBadge)
+    + buildContentSection('Empirical Coverage', 'trust-mathlib', 'Loaded \u2014 Phase 7 renders coverage map here', 'empirical-coverage', freshBadge)
+    + buildContentSection('Axiom Health', 'trust-sorry', renderAxiomHealth(data), 'axiom-health', freshBadge)
+    + buildContentSection('Empirical Coverage', 'trust-mathlib', renderCoverageMap(data), 'empirical-coverage', freshBadge)
+    + buildContentSection('Axiom Health', 'trust-sorry', 'Loaded \u2014 Phase 8 renders axiom health here', 'axiom-health', freshBadge)
     + '</div>'
     + '</div>';
 
@@ -8234,16 +8260,18 @@ function renderParadigmContent(content, data) {
   }
 }
 
-function buildContentSection(title, trustClass, placeholder, sectionId) {
+function buildContentSection(title, trustClass, placeholder, sectionId, freshnessHtml) {
   var isHtml = placeholder.indexOf('<div') === 0;
   var inner = isHtml
     ? placeholder
     : '<p style="color:var(--text2);margin:0;font-size:14px">' + placeholder + '</p>';
   var idAttr = sectionId ? ' id="' + sectionId + '"' : '';
+  var freshBadge = freshnessHtml || '';
   return '<div class="paradigm-section"' + idAttr + '>'
     + '<div class="paradigm-section-header">'
     + '<span class="paradigm-section-indicator ' + trustClass + '-indicator"></span>'
     + '<span class="paradigm-section-title">' + title + '</span>'
+    + freshBadge
     + '</div>'
     + '<div class="paradigm-section-skeleton hidden"></div>'
     + '<div class="paradigm-section-content visible">'
