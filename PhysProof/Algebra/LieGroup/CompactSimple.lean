@@ -66,6 +66,7 @@ The Yang-Mills mass gap problem requires a compact simple gauge group.
 
 import Mathlib
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
+import PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup
 import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry
