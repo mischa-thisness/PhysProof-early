@@ -70,7 +70,7 @@ spectral gap of the transfer matrix equals the mass gap, and exponential
 clustering corresponds to confinement (the Wilson area law).
 -/
 
-import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Util.AssertNoSorry
 
