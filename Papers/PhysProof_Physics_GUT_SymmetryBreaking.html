@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUT Symmetry Breaking — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Symmetry Breaking in Grand Unified Theories: Formal Foundations of the Georgi–Glashow Mechanism</h2>
+
+<h2>1. Introduction</h2>
+
+<p>
+The unification of the strong and electroweak interactions under a single gauge group is one of the deepest aspirations of particle physics. In the Georgi–Glashow model, the gauge group $\mathrm{SU}(5)$ contains the Standard Model gauge group $G_{\mathrm{SM}} = \mathrm{SU}(3)_C \times \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ as a subgroup, and the passage from the unified description at energies near $M_{\mathrm{GUT}} \sim 10^{16}$ GeV to the Standard Model at accessible energies is accomplished by the vacuum expectation value (VEV) of a scalar field $\Phi$ in the <em>adjoint</em> (24-dimensional) representation of $\mathrm{SU}(5)$. The unbroken gauge group at low energies is precisely the stabilizer of this VEV under the adjoint action—a group-theoretic fact that connects abstract algebra directly to observed particle physics.
+</p>
+
+<p>
+This paper formalizes, in Lean 4 against the Mathlib library, the core algebraic structures underlying this symmetry-breaking mechanism. We define the adjoint Higgs field and its quartic potential, construct the explicit VEV matrix $\langle \Phi \rangle = v \cdot \operatorname{diag}(-\tfrac{1}{3}, -\tfrac{1}{3}, -\tfrac{1}{3}, \tfrac{1}{2}, \tfrac{1}{2})$, and prove that it is traceless and Hermitian—necessary conditions for it to lie in the Lie algebra $\mathfrak{su}(5)$. We then define the stabilizer subgroup $\operatorname{Stab}_{\mathrm{SU}(5)}(\langle\Phi\rangle)$ and state the central theorem: this stabilizer is isomorphic to $S(U(3) \times U(2)) \cong ({\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)}) / \mathbb{Z}_6$, which is precisely the Standard Model gauge group. This last identification remains an open formalization problem.
+</p>
+
+<p>
+The physics here is remarkable in its economy. A single diagonal matrix, with entries fixed by the tracelessness constraint up to an overall scale, determines which interactions remain long-range and which become short-range at low energies. The entries $-\tfrac{1}{3}$ and $+\tfrac{1}{2}$ are not arbitrary—they are the hypercharge eigenvalues of the fundamental $\mathbf{5}$ representation, and their appearance in the VEV is what ensures that the surviving gauge symmetry is exactly the one we observe. We also discuss Elitzur's theorem and the Fröhlich–Morchio–Strocchi (FMS) mechanism, which provide the rigorous quantum field-theoretic framework in which "spontaneous breaking of a local gauge symmetry" must be reinterpreted.
+</p>
+
+<h2>2. The Adjoint Higgs Field and Its Potential</h2>
+
+<p>
+The Lie algebra $\mathfrak{su}(5)$ consists of $5 \times 5$ traceless anti-Hermitian matrices over $\mathbb{C}$, or equivalently (after multiplication by $i$) traceless Hermitian matrices. The adjoint representation of $\mathrm{SU}(5)$ acts on $\mathfrak{su}(5)$ by conjugation: $\operatorname{Ad}_g(X) = gXg^{-1}$. The Higgs field $\Phi$ of the Georgi–Glashow model is a scalar field on spacetime valued in this representation space.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Scalar Field).</span>
+Let $G$ be a Lie group and $V$ a complex $G$-module via a representation $\rho: G \to \mathrm{GL}(V)$. A <em>scalar field with gauge potential</em> is a triple $(\rho, \mathcal{V}, \mathcal{I})$ where $\mathcal{V}: V \to \mathbb{R}$ is the scalar potential and $\mathcal{I}$ is a proof that $\mathcal{V}$ is $G$-invariant:
+$$\mathcal{V}(\rho(g)\phi) = \mathcal{V}(\phi) \quad \text{for all } g \in G,\; \phi \in V.$$
+</div>
+
+<p>
+The invariance condition constrains the form of $\mathcal{V}$. For the adjoint representation of $\mathrm{SU}(5)$, acting by conjugation on traceless Hermitian $5 \times 5$ matrices, the most general renormalizable (quartic) invariant potential is:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Adjoint Higgs Potential).</span>
+For parameters $\mu^2, \lambda_1, \lambda_2 \in \mathbb{R}$ with $\mu^2 > 0$, the adjoint Higgs potential is the function $V: M_5(\mathbb{C}) \to \mathbb{R}$ defined by
+$$V(\Phi) = -\mu^2 \operatorname{Tr}(\Phi^2) + \lambda_1 \bigl(\operatorname{Tr}(\Phi^2)\bigr)^2 + \lambda_2 \operatorname{Tr}(\Phi^4).$$
+</div>
+
+<p>
+The two quartic invariants $(\operatorname{Tr}(\Phi^2))^2$ and $\operatorname{Tr}(\Phi^4)$ are the only independent degree-four $\mathrm{SU}(5)$-invariant polynomials on the adjoint representation (a consequence of the fact that the ring of invariants for the adjoint action of $\mathrm{SU}(n)$ is freely generated by $\operatorname{Tr}(\Phi^2), \operatorname{Tr}(\Phi^3), \ldots, \operatorname{Tr}(\Phi^n)$, and at degree four the only possibilities are $(\operatorname{Tr}(\Phi^2))^2$ and $\operatorname{Tr}(\Phi^4)$). The cubic invariant $\operatorname{Tr}(\Phi^3)$ is absent because one can impose a $\mathbb{Z}_2$ symmetry $\Phi \mapsto -\Phi$ to simplify the analysis; without it, the minimization is more involved but leads to the same symmetry-breaking pattern.
+</p>
+
+<p>
+The relative sign and magnitude of $\lambda_1$ and $\lambda_2$ determine the symmetry-breaking pattern. When $\lambda_2 > 0$ and $7\lambda_1 + \lambda_2 > 0$, the global minimum of $V$ is at a matrix proportional to $\operatorname{diag}(-\tfrac{1}{3}, -\tfrac{1}{3}, -\tfrac{1}{3}, \tfrac{1}{2}, \tfrac{1}{2})$, giving the desired $\mathrm{SU}(5) \to G_{\mathrm{SM}}$ breaking. Other parameter regimes yield different breaking patterns, such as $\mathrm{SU}(5) \to \mathrm{SU}(4) \times \mathrm{U}(1)$.
+</p>
+
+<h2>3. The GUT-Breaking VEV</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (GUT-Breaking VEV).</span>
+For $v \in \mathbb{R}$, the GUT-breaking vacuum expectation value is the diagonal matrix
+$$\langle \Phi \rangle_v = v \cdot \operatorname{diag}\!\left(-\tfrac{1}{3},\, -\tfrac{1}{3},\, -\tfrac{1}{3},\, \tfrac{1}{2},\, \tfrac{1}{2}\right) \;\in\; M_5(\mathbb{C}).$$
+In the Lean formalization, this is constructed as <code>Matrix.diagonal</code> with entries $-v/3$ for $i \in \{0, 1, 2\}$ and $v/2$ for $i \in \{3, 4\}$.
+</div>
+
+<p>
+For $\langle \Phi \rangle_v$ to lie in $\mathfrak{su}(5)$, it must be traceless and Hermitian. Both properties are established in the formalization.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (Tracelessness of the VEV).</span>
+For all $v \in \mathbb{R}$,
+$$\operatorname{Tr}(\langle \Phi \rangle_v) = 0.$$
+</div>
+
+<div class="thm-proof">
+<p>
+Since $\langle \Phi \rangle_v$ is diagonal, its trace is the sum of its diagonal entries:
+$$\operatorname{Tr}(\langle \Phi \rangle_v) = 3 \cdot \left(-\frac{v}{3}\right) + 2 \cdot \frac{v}{2} = -v + v = 0.$$
+In the Lean proof, after unfolding the definition of <code>gutBreakingVEV</code> and the trace of a diagonal matrix, the five-element sum is evaluated via <code>Fin.sum_univ_five</code> and closed by <code>ring</code>.
+</p>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (Hermiticity of the VEV).</span>
+For all $v \in \mathbb{R}$,
+$$\langle \Phi \rangle_v^{\dagger} = \langle \Phi \rangle_v.$$
+</div>
+
+<div class="thm-proof">
+<p>
+The conjugate transpose of a diagonal matrix $D = \operatorname{diag}(d_0, \ldots, d_4)$ is $D^\dagger = \operatorname{diag}(\overline{d_0}, \ldots, \overline{d_4})$. Since each $d_i \in \mathbb{R} \hookrightarrow \mathbb{C}$, we have $\overline{d_i} = d_i$, so $D^\dagger = D$. The off-diagonal entries are zero in both $D$ and $D^\dagger$.
+</p>
+<p>
+The formal proof splits into the diagonal case ($i = j$), where the star of a real-valued complex number equals itself, and the off-diagonal case ($i \neq j$), where both sides are zero. The symmetry of the equality $i = j$ versus $j = i$ is handled by the contrapositive: $j \neq i$ implies $i \neq j$.
+</p>
+</div>
+
+<h2>4. Stabilizer Analysis and the Standard Model Group</h2>
+
+<p>
+The physical content of the symmetry-breaking mechanism is encoded in the stabilizer (isotropy) subgroup of the VEV under the adjoint action.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (VEV Stabilizer).</span>
+For $v \in \mathbb{R}$ with $v \neq 0$, the <em>VEV stabilizer</em> is
+$$\operatorname{Stab}_{\mathrm{SU}(5)}(\langle \Phi \rangle_v) = \{ g \in \mathrm{SU}(5) : g \langle \Phi \rangle_v g^{-1} = \langle \Phi \rangle_v \}.$$
+This is a subgroup of $\mathrm{SU}(5)$: the identity stabilizes any element; if $g$ and $h$ stabilize $\langle\Phi\rangle_v$, then $gh \cdot \langle\Phi\rangle_v \cdot (gh)^{-1} = g(h\langle\Phi\rangle_v h^{-1})g^{-1} = g\langle\Phi\rangle_v g^{-1} = \langle\Phi\rangle_v$; and if $g\langle\Phi\rangle_v = \langle\Phi\rangle_v g$, then multiplying on the left by $g^{-1}$ and on the right by $g^{-1}$ yields $g^{-1}\langle\Phi\rangle_v = \langle\Phi\rangle_v g^{-1}$.
+</div>
+
+<p>
+The central claim of the Georgi–Glashow model is that this stabilizer is the Standard Model gauge group. The argument proceeds by analyzing which elements of $\mathrm{SU}(5)$ commute with the VEV.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (Stabilizer is the Standard Model Group).</span>
+Let $v \neq 0$. Then
+$$\operatorname{Stab}_{\mathrm{SU}(5)}(\langle \Phi \rangle_v) \;\cong\; S(U(3) \times U(2)) \;\cong\; \frac{\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)}{\mathbb{Z}_6}.$$
+</div>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">Hard</span>
+<p><strong>Open Problem: Stabilizer Isomorphism</strong></p>
+<p><em>Statement.</em> Prove that $\operatorname{Stab}_{\mathrm{SU}(5)}(\langle \Phi \rangle_v) \cong S(U(3) \times U(2))$ for $v \neq 0$, and establish the further isomorphism $S(U(3) \times U(2)) \cong (\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1))/\mathbb{Z}_6$.</p>
+
+<p><em>Proof sketch and known approach.</em> The argument has three parts:</p>
+
+<p><strong>Part 1: Commutant characterization.</strong> An element $g \in \mathrm{SU}(5)$ satisfies $g\langle\Phi\rangle_v g^{-1} = \langle\Phi\rangle_v$ if and only if $g$ commutes with $\langle\Phi\rangle_v$. Since $\langle\Phi\rangle_v = v \cdot \operatorname{diag}(-\tfrac{1}{3}, -\tfrac{1}{3}, -\tfrac{1}{3}, \tfrac{1}{2}, \tfrac{1}{2})$ has exactly two distinct eigenvalues, $-v/3$ with multiplicity 3 and $v/2$ with multiplicity 2, the commutant in $M_5(\mathbb{C})$ consists of all block-diagonal matrices $\operatorname{blockdiag}(A, B)$ with $A \in M_3(\mathbb{C})$ and $B \in M_2(\mathbb{C})$. Intersecting with $\mathrm{SU}(5)$ gives
+$$\operatorname{Stab}_{\mathrm{SU}(5)}(\langle\Phi\rangle_v) = \{ \operatorname{blockdiag}(h, k) : h \in U(3),\; k \in U(2),\; \det(h)\det(k) = 1 \} = S(U(3) \times U(2)).$$
+</p>
+
+<p><strong>Part 2: Identification with SM group.</strong> Define $\varphi: \mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1) \to S(U(3) \times U(2))$ by
+$$\varphi(h, k, e^{i\alpha}) = \operatorname{blockdiag}(e^{2i\alpha/3} \cdot h,\; e^{-i\alpha} \cdot k).$$
+One verifies: (i) $e^{2i\alpha/3}h \in U(3)$ and $e^{-i\alpha}k \in U(2)$; (ii) $\det(e^{2i\alpha/3}h)\det(e^{-i\alpha}k) = e^{2i\alpha} \cdot 1 \cdot e^{-2i\alpha} \cdot 1 = 1$. The map $\varphi$ is surjective, and its kernel is
+$$\ker(\varphi) = \{ (e^{-2i\alpha/3}I_3,\; e^{i\alpha}I_2,\; e^{i\alpha}) : e^{-2i\alpha/3}I_3 \in \mathrm{SU}(3),\; e^{i\alpha}I_2 \in \mathrm{SU}(2) \}.$$
+The condition $e^{-2i\alpha/3}I_3 \in \mathrm{SU}(3)$ requires $e^{-2i\alpha} = 1$, so $\alpha \in \pi\mathbb{Z}$. Combined with $e^{i\alpha}I_2 \in \mathrm{SU}(2)$ requiring $e^{2i\alpha} = 1$ (so $\alpha \in \pi\mathbb{Z}$), and the additional constraint from $e^{-2i\alpha/3} \in \{e^{2\pi i k/3} : k = 0, 1, 2\}$, the kernel is $\mathbb{Z}_6$, giving $S(U(3) \times U(2)) \cong (\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1))/\mathbb{Z}_6$.
+</p>
+
+<p><strong>Part 3: Formalization obstacles.</strong> In Lean/Mathlib, the main difficulties are: (a) establishing the block-diagonal characterization of the commutant of a matrix with distinct eigenvalue blocks, which requires careful manipulation of matrix indices and eigenspace projections; (b) constructing the group isomorphism as a <code>MulEquiv</code> between the stabilizer subgroup and $S(U(3) \times U(2))$, requiring both a map and its inverse with proof of bijectivity and homomorphism properties; (c) the quotient by $\mathbb{Z}_6$ requires identifying the kernel of $\varphi$ as a normal subgroup and applying the first isomorphism theorem in the category of topological groups. Mathlib's current API for matrix block decompositions and for quotient Lie groups makes each step individually tractable but their composition nontrivial.</p>
+</div>
+
+<h2>5. The Fröhlich–Morchio–Strocchi Mechanism</h2>
+
+<p>
+The preceding analysis is conducted at the level of classical field theory. In the full quantum theory, a fundamental subtlety arises: <em>local gauge symmetries cannot be spontaneously broken</em>.
+</p>
+
+<p>
+<strong>Elitzur's theorem (1975)</strong> states that in a lattice gauge theory with compact gauge group, the expectation value of any gauge-non-invariant local observable vanishes identically:
+$$\langle \Phi(x) \rangle = 0$$
+for any field $\Phi$ that transforms non-trivially under gauge transformations. This is not a perturbative statement—it holds non-perturbatively for any gauge-fixing procedure. The physical vacuum is a gauge-invariant state, and gauge-non-invariant operators have zero expectation value by a clustering argument that exploits the local nature of the gauge symmetry (which, unlike global symmetries, cannot have long-range order).
+</p>
+
+<p>
+This raises a conceptual puzzle: the standard textbook account of the Higgs mechanism relies crucially on $\langle \Phi \rangle \neq 0$, yet Elitzur's theorem forbids this. The resolution, provided by Fröhlich, Morchio, and Strocchi in 1980, is the <em>FMS mechanism</em>. The key insight is that all physically observable consequences of the Higgs mechanism—particle masses, scattering cross-sections, the counting of massive and massless gauge bosons—can be derived using only gauge-invariant composite operators. In particular:
+</p>
+
+<p>
+(i) The gauge-invariant order parameter is $\langle \Phi^\dagger \Phi \rangle$, not $\langle \Phi \rangle$. The former can acquire a nonzero value without violating Elitzur's theorem.
+</p>
+
+<p>
+(ii) The physical Higgs boson is identified not with the field $\Phi$ itself, but with the gauge-invariant composite operator $\Phi^\dagger \Phi - \langle \Phi^\dagger \Phi \rangle$. Its mass is computable from the two-point function of this composite.
+</p>
+
+<p>
+(iii) The massive $W$ and $Z$ bosons correspond to gauge-invariant bound-state operators of the form $\Phi^\dagger D_\mu \Phi$, not to components of the gauge field in a particular gauge.
+</p>
+
+<p>
+For the perturbative calculations familiar from textbooks, the FMS mechanism reproduces identical predictions—the standard Feynman rules in, say, unitary gauge are a convenient computational shortcut that happens to give the correct gauge-invariant answers. The difference is conceptual: the FMS framework is mathematically consistent at the non-perturbative level, while the naive "spontaneous breaking of gauge symmetry" is not.
+</p>
+
+<p>
+The formalization in PhysProof does not yet reach the quantum field-theoretic level required to state Elitzur's theorem or the FMS mechanism formally. The current module works at the algebraic level of the classical vacuum, establishing the group-theoretic facts (tracelessness, Hermiticity, stabilizer structure) that underpin the symmetry-breaking pattern. A full formalization of the FMS mechanism would require the lattice gauge theory framework and the construction of gauge-invariant operator algebras—a substantial undertaking that connects to the broader goals of the Yang–Mills existence problem.
+</p>
+
+<h2>6. The Doublet–Triplet Splitting Problem</h2>
+
+<p>
+Beyond the adjoint Higgs $\Phi \in \mathbf{24}_H$ that breaks $\mathrm{SU}(5) \to G_{\mathrm{SM}}$, the Georgi–Glashow model requires a scalar in the fundamental representation $H \in \mathbf{5}_H$ to accomplish the second stage of breaking: $\mathrm{SU}(2)_L \times \mathrm{U}(1)_Y \to \mathrm{U}(1)_{\mathrm{EM}}$ at the electroweak scale. Under the Standard Model subgroup, this $\mathbf{5}_H$ decomposes as:
+$$\mathbf{5}_H \;\to\; (\mathbf{3}, \mathbf{1}, -\tfrac{1}{3}) \;\oplus\; (\mathbf{1}, \mathbf{2}, \tfrac{1}{2}).$$
+The doublet $(\mathbf{1}, \mathbf{2}, \tfrac{1}{2})$ is identified with the Standard Model Higgs boson, observed at $m_H \approx 125$ GeV. The color-triplet $(\mathbf{3}, \mathbf{1}, -\tfrac{1}{3})$ mediates baryon-number-violating processes (dimension-5 proton decay operators of the form $QQQL$), and must therefore be extremely heavy—at or above the GUT scale $M_{\mathrm{GUT}} \sim 10^{16}$ GeV.
+</p>
+
+<p>
+This requires a mass hierarchy of $M_{\text{triplet}}/M_{\text{doublet}} \sim 10^{14}$, which is unnatural in the technical sense: the doublet and triplet masses arise from the same coupling $\lambda H^\dagger \Phi H$ of the fundamental Higgs to the adjoint VEV, and achieving the required hierarchy demands a fine-tuning of parameters to one part in $10^{14}$. This is the <em>doublet–triplet splitting problem</em>, and it remains one of the central unsolved problems in grand unified model building. Proposed solutions include the missing partner mechanism (Dimopoulos–Wilczek), the sliding singlet mechanism, orbifold GUTs in extra dimensions, and product-group unification—none of which is universally regarded as satisfactory.
+</p>
+
+<p>
+The PhysProof formalization does not address this problem directly, as it concerns the full scalar potential involving both $\Phi$ and $H$ and requires a quantitative analysis of the mass spectrum. It is noted here because it illustrates a critical gap between the elegant algebraic structure of the symmetry-breaking pattern and the detailed phenomenological viability of the theory.
+</p>
+
+<h2>7. Two-Stage Breaking and the Hierarchy of Scales</h2>
+
+<p>
+The full symmetry-breaking chain of the Georgi–Glashow model is:
+$$\mathrm{SU}(5) \;\xrightarrow{\;\langle \Phi \rangle,\; M_{\mathrm{GUT}}\;}\; \mathrm{SU}(3)_C \times \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y \;\xrightarrow{\;\langle H \rangle,\; M_{\mathrm{EW}}\;}\; \mathrm{SU}(3)_C \times \mathrm{U}(1)_{\mathrm{EM}}.$$
+At each stage, the unbroken subgroup is the stabilizer of the corresponding VEV. Goldstone's theorem guarantees that the broken generators give rise to massless scalar modes, which are then "eaten" by the corresponding gauge bosons via the Higgs mechanism, giving them mass proportional to the VEV scale.
+</p>
+
+<p>
+At the GUT scale, the 24 generators of $\mathrm{SU}(5)$ split as: 12 generators of $G_{\mathrm{SM}}$ remain unbroken (8 gluons, 3 weak bosons, 1 hypercharge boson—all massless at this scale), while the remaining 12 generators correspond to the $X$ and $Y$ gauge bosons that acquire masses $M_X \sim g_{\mathrm{GUT}} v_{\mathrm{GUT}} \sim 10^{15}$ GeV. These superheavy bosons mediate proton decay, and the non-observation of proton decay ($\tau_p > 10^{34}$ years) provides the strongest experimental constraint on the GUT scale.
+</p>
+
+<p>
+The formalization in this module establishes the algebraic prerequisites for the first stage of this breaking: the VEV is a legitimate element of $\mathfrak{su}(5)$ (traceless and Hermitian), and its stabilizer is conjectured to be the Standard Model group. A complete formal treatment of the mass spectrum would require the representation theory of the broken generators and the coupling structure, which belongs to subsequent modules.
+</p>
+
+<h2>8. Summary of Formal Results</h2>
+
+<p>
+We collect the formal content of the module. Of the four main declarations, three are fully proved and one remains open.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (<code>gutBreakingVEV</code>).</span>
+The function $v \mapsto \langle\Phi\rangle_v$ is defined as the diagonal matrix in $M_5(\mathbb{C})$ with entries $(-v/3, -v/3, -v/3, v/2, v/2)$, realized via <code>Matrix.diagonal</code> with a case split on whether $i.\mathrm{val} < 3$.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (<code>adjointHiggsPotential</code>).</span>
+The potential $V_{\mu^2, \lambda_1, \lambda_2}(\Phi) = -\mu^2 \operatorname{Re}(\operatorname{Tr}(\Phi^2)) + \lambda_1 [\operatorname{Re}(\operatorname{Tr}(\Phi^2))]^2 + \lambda_2 \operatorname{Re}(\operatorname{Tr}(\Phi^4))$, operating on arbitrary $5 \times 5$ complex matrices.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (<code>gutBreakingVEV_traceless</code>).</span>
+$\operatorname{Tr}(\langle\Phi\rangle_v) = 0$ for all $v \in \mathbb{R}$. <em>Status: proved.</em>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (<code>gutBreakingVEV_hermitian</code>).</span>
+$\langle\Phi\rangle_v^\dagger = \langle\Phi\rangle_v$ for all $v \in \mathbb{R}$. <em>Status: proved.</em>
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (<code>vevStabilizer</code>).</span>
+For $v \neq 0$, the subgroup $\{g \in \mathrm{SU}(5) : g\langle\Phi\rangle_v g^{-1} = \langle\Phi\rangle_v\} \leq \mathrm{SU}(5)$. <em>Status: constructed.</em>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (<code>stabilizer_is_standard_model</code>).</span>
+$\operatorname{Stab}_{\mathrm{SU}(5)}(\langle\Phi\rangle_v) \cong S(U(3) \times U(2)) \cong (\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1))/\mathbb{Z}_6$. <em>Status: open (see §4).</em>
+</div>
+
+<h2>References</h2>
+
+<ol>
+<li>P. W. Higgs, "Broken symmetries and the masses of gauge bosons," <em>Phys. Rev. Lett.</em> <strong>13</strong> (1964), 508–509.</li>
+<li>F. Englert and R. Brout, "Broken symmetry and the mass of gauge vector mesons," <em>Phys. Rev. Lett.</em> <strong>13</strong> (1964), 321–323.</li>
+<li>H. Georgi and S. L. Glashow, "Unity of all elementary-particle forces," <em>Phys. Rev. Lett.</em> <strong>32</strong> (1974), 438–441.</li>
+<li>S. Elitzur, "Impossibility of spontaneously breaking local symmetries," <em>Phys. Rev. D</em> <strong>12</strong> (1975), 3978–3982.</li>
+<li>J. Fröhlich, G. Morchio, and F. Strocchi, "Higgs phenomenon without a symmetry breaking order parameter," <em>Phys. Lett. B</em> <strong>97</strong> (1980), 249–252.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

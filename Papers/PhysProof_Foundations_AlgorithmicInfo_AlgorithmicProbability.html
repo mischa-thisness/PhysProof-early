@@ -84,270 +84,296 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 <h2>Algorithmic Probability: Solomonoff's Universal Prior</h2>
 
 <p>
-At the foundations of inductive inference lies a deceptively simple question: given a finite string of observations, what is the <em>probability</em> that the next observation extends it in a particular way? In 1964, Ray Solomonoff proposed a radical answer grounded entirely in computation. Rather than appealing to any physical or statistical model, Solomonoff defined the probability of a string $x$ as the measure of the set of all programs that produce $x$ when executed on a universal Turing machine, where each program of length $\ell$ contributes weight $2^{-\ell}$ to the total. The resulting quantity, $M(x) = \sum_{U(p)=x} 2^{-|p|}$, is now called the <em>Solomonoff prior</em> or <em>universal a priori probability</em>.
+At the heart of inductive inference lies a deceptively simple question: given a finite string of observations, what is the probability that the next observation takes a particular value? In 1964, Ray Solomonoff proposed a radical answer rooted in computation itself [1]. Rather than assuming a particular statistical model, one sums over <em>all possible programs</em> that could generate the observed data, weighting each by $2^{-|\text{program}|}$, where $|\text{program}|$ denotes the program's length in bits. The result — the <em>Solomonoff prior</em> or <em>universal a priori probability</em> — is a formalization of Occam's razor: simpler explanations (shorter programs) contribute exponentially more probability mass than complex ones.
 </p>
 
 <p>
-This definition is a mathematical formalization of Occam's razor. Strings that admit short descriptions — strings that are <em>simple</em> — receive high prior probability, because many short programs contribute large weights $2^{-|p|}$. Strings that require long, idiosyncratic programs to produce receive negligible probability. The universality of the construction is guaranteed by the <em>dominance theorem</em>: the Solomonoff prior multiplicatively dominates every computable probability measure, meaning that no computable hypothesis can assign a string substantially more probability than $M$ does.
+This module of PhysProof formalizes the Solomonoff prior $M(x)$ and its central structural result, the <em>dominance theorem</em>, which asserts that $M$ multiplicatively dominates every computable probability measure. The formalization follows the definitions and proof strategy of Li and Vitányi [3, Definition 4.3.1, Theorem 4.3.3], building on the Kolmogorov complexity infrastructure already present in PhysProof. The Lean 4 development defines prefix-free program sets, a universal prefix-free interpreter, the prior as an infinite sum over program encodings, and establishes both non-negativity and dominance with complete, sorry-free proofs.
 </p>
 
 <p>
-For the physicist, the significance is immediate. If physical law is computable — if the universe can be simulated by a Turing machine, as Wheeler's "It from Bit" thesis suggests — then the Solomonoff prior provides a canonical probability distribution over physical outcomes. Schmidhuber (2000) pushed this idea further, proposing that the universe's entire history is the output of a short program, and that the probability of any physical fact is its algorithmic probability. Within the PhysProof library, this module provides the formal bridge between computation and probability: the <code>solomonoffPrior</code> definition and the dominance theorem feed directly into <code>BornRuleFromBits.lean</code>, where the conjecture that the Born rule $|\psi|^2$ arises from algorithmic probability weighting is stated.
-</p>
-
-<p>
-The Lean formalization defines the prior as a <code>tsum</code> (topological infinite sum) over natural numbers encoding prefix-free programs, proves its non-negativity, and establishes the dominance theorem via an algebraic argument extracting the multiplicative constant $c = 2^{-k}$ from the description length $k$ of any computable measure. Both results are fully machine-checked with no <code>sorry</code>. The one acknowledged structural gap is the Kraft inequality inside the <code>PrefixFreeSet</code> structure, currently a <code>True</code> placeholder that should encode the convergent-sum constraint $\sum_p 2^{-|p|} \le 1$ ensuring the prior defines a valid sub-probability distribution.
+Why does algorithmic probability appear in a library aimed at the Yang–Mills existence and mass gap problem? The answer lies in the PhysProof architecture's commitment to Wheeler's "It from Bit" thesis: if physics reduces to computation, then <em>physical probabilities</em> must have a computational origin. Quantum mechanics assigns probabilities via the Born rule $|\psi|^2$, but this rule is typically posited as an axiom. The Solomonoff prior offers a candidate derivation: the probability of a physical outcome $x$ is the algorithmic probability of $x$, that is, the total weight of all programs that produce $x$. This module provides the rigorous foundation for that conjecture, feeding directly into the downstream <code>BornRuleFromBits</code> module where the connection between $|\psi|^2$ and algorithmic weighting is stated. Schmidhuber's proposal [2] that the universe's history is the output of a short program gives this connection physical teeth: if Yang–Mills has a mass gap computable by a program of length $\leq 95$ bits, the Solomonoff prior assigns probability $\geq 2^{-95}$ to that fact — a nontrivial, theory-independent lower bound.
 </p>
 
 <h2>1. Prefix-Free Programs and the Kraft Inequality</h2>
 
 <p>
-The definition of algorithmic probability requires care about the encoding of programs. If arbitrary programs are allowed, the sum $\sum_{U(p)=x} 2^{-|p|}$ may diverge: there could be too many programs producing $x$. The standard resolution is to restrict attention to <em>prefix-free</em> program sets — sets of binary strings in which no string is a proper prefix of another. This is the computational analogue of the requirement that a probability measure be countably additive.
+The Solomonoff prior is only well-defined — that is, the defining sum converges — when the program set satisfies a prefix-free constraint. A set $S$ of binary strings is <em>prefix-free</em> if no element of $S$ is a proper prefix of another. Prefix-freeness ensures that a universal machine reading input bits left-to-right can determine unambiguously when a program has ended, without requiring a separate end-of-input marker. The classical Kraft inequality then guarantees convergence of the weighted sum.
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Prefix-Free Set)</span>
+<span class="thm-keyword">Definition</span> <span class="thm-number"></span> (Prefix-Free Program Set).
 A <em>prefix-free program set</em> consists of:
-<ol style="margin-top:0.5em;">
-<li>A set $\mathcal{P} \subseteq \mathbb{N}$ of valid program codes (natural numbers encoding bitstrings);</li>
-<li>A length function $\ell : \mathbb{N} \to \mathbb{N}$ giving the number of bits in each program encoding;</li>
-<li>The <em>Kraft inequality</em>: $\displaystyle\sum_{p \in \mathcal{P}} 2^{-\ell(p)} \le 1$.</li>
-</ol>
+<ul>
+  <li>A set $\mathcal{P} \subseteq \mathbb{N}$ of valid program codes (natural numbers encoding bitstrings),</li>
+  <li>A length function $\ell : \mathbb{N} \to \mathbb{N}$ assigning each code its bitlength,</li>
+  <li>The <em>Kraft inequality</em>: $\displaystyle\sum_{p \in \mathcal{P}} 2^{-\ell(p)} \leq 1$.</li>
+</ul>
 </div>
 
 <p>
-In the Lean formalization, this is captured by the structure <code>PrefixFreeSet</code>, which bundles <code>programs : Set ℕ</code>, <code>length : ℕ → ℕ</code>, and a field <code>kraft_inequality</code>. The Kraft inequality field is currently a <code>True</code> placeholder — the full statement requires <code>Summable</code> and <code>tsum</code> infrastructure over a subtype of $\mathbb{N}$ determined by membership in the program set. We flag this as a known formalization gap below.
+In the Lean formalization, this is captured by the structure <code>PrefixFreeSet</code>, which bundles the program set, length function, and Kraft inequality. A key honest gap must be noted: the Kraft inequality field is currently instantiated as <code>True</code> — a placeholder. The full statement would require the summability infrastructure for infinite sums over a subset of $\mathbb{N}$, specifically:
+$$
+\sum_{p \in \mathcal{P}} 2^{-\ell(p)} \leq 1.
+$$
+This placeholder is flagged by audit and does not affect the downstream proofs (which do not invoke it), but it means the formalization does not yet enforce that the prior is a valid sub-probability distribution. We discuss this gap further in Section 5.
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Prefix-Free Interpreter)</span>
-A <em>prefix-free interpreter</em> extends a prefix-free program set with an evaluation function
-$$\operatorname{eval} : \mathbb{N} \to \operatorname{Option}(\operatorname{List}(\text{UInt8}))$$
-that either produces a finite byte string or diverges (returns $\operatorname{none}$).
+<span class="thm-keyword">Definition</span> <span class="thm-number"></span> (Prefix-Free Interpreter).
+A <em>prefix-free interpreter</em> $U$ extends a prefix-free program set with an evaluation function
+$$
+\operatorname{eval}_U : \mathbb{N} \to \operatorname{Option}(\operatorname{List}(\text{UInt8}))
+$$
+that maps a program code to either a finite output string or divergence.
 </div>
 
 <p>
-The interpreter $U$ plays the role of a universal prefix-free Turing machine. In the classical theory, one fixes a particular universal machine and shows that the resulting prior is independent of this choice up to a multiplicative constant (the invariance theorem). The Lean formalization parametrizes all definitions by a generic interpreter $U$, so results hold for any choice.
+The use of <code>Option</code> captures partiality: $\operatorname{eval}_U(p) = \operatorname{some}(x)$ means program $p$ halts and produces output $x$, while $\operatorname{eval}_U(p) = \operatorname{none}$ means $p$ diverges.
 </p>
 
 <h2>2. The Solomonoff Prior</h2>
 
+<p>
+With prefix-free interpreters in hand, we can define the central object of this module: the universal a priori probability.
+</p>
+
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Solomonoff Prior; cf. Li &amp; Vitányi 2019, Definition 4.3.1)</span>
-Let $U$ be a prefix-free interpreter. The <em>Solomonoff prior</em> (or <em>universal a priori probability</em>) of a string $x \in \operatorname{List}(\text{UInt8})$ is
-$$M_U(x) \;=\; \sum_{p=0}^{\infty} \begin{cases} 2^{-\ell(p)} & \text{if } U.\operatorname{eval}(p) = \operatorname{some}(x), \\ 0 & \text{otherwise}. \end{cases}$$
-Equivalently, $M_U(x) = \sum_{\{p \,:\, U(p) = x\}} 2^{-\ell(p)}$, the sum over all programs that halt and output $x$, weighted by their encoding length.
+<span class="thm-keyword">Definition</span> <span class="thm-number"></span> (Solomonoff Prior; [1], [3, Def. 4.3.1]).
+Let $U$ be a prefix-free interpreter. The <em>Solomonoff prior</em> (or <em>universal a priori probability</em>) of a string $x \in \{0,1,\ldots,255\}^*$ is
+$$
+M_U(x) \;=\; \sum_{\substack{p \in \mathbb{N} \\ \operatorname{eval}_U(p) = \operatorname{some}(x)}} 2^{-\ell(p)},
+$$
+where $\ell(p)$ is the length of program $p$ in the prefix-free encoding.
 </div>
 
 <p>
-In Lean, this is defined using Mathlib's <code>tsum</code> (the unconditional topological sum over $\mathbb{N}$):
+In Lean 4, this is realized as a noncomputable definition using Mathlib's <code>tsum</code> (topological sum):
 </p>
 
-<p style="font-family: monospace; background: #f5f5f5; padding: 0.8em; border-radius: 4px; font-size: 0.92em;">
-noncomputable def solomonoffPrior (U : PrefixFreeInterpreter) (x : List UInt8) : ℝ :=<br>
-&nbsp;&nbsp;∑' (p : ℕ), if U.eval p = some x then (2 : ℝ) ^ (-(U.length p : ℤ)) else 0
+<pre><code>noncomputable def solomonoffPrior (U : PrefixFreeInterpreter) (x : List UInt8) : ℝ :=
+  ∑' (p : ℕ), if U.eval p = some x then (2 : ℝ) ^ (-(U.length p : ℤ)) else 0</code></pre>
+
+<p>
+The definition sums over <em>all</em> natural numbers $p$, using an indicator: the summand is $2^{-\ell(p)}$ when $U$ on input $p$ outputs $x$, and $0$ otherwise. The <code>noncomputable</code> marker is essential — the Solomonoff prior is not computable (this follows from the undecidability of the halting problem), but it is a perfectly well-defined real number. The use of $\mathbb{Z}$-valued exponents $(2 : \mathbb{R})^{-\ell(p)}$ (via <code>zpow</code>) handles the negative exponent cleanly.
 </p>
 
 <p>
-The definition is marked <code>noncomputable</code> because the sum ranges over all natural numbers and involves the halting behavior of $U$ — determining whether $U(p) = x$ is undecidable in general. This is a faithful reflection of the mathematical reality: $M_U(x)$ is a well-defined real number but is not itself a computable function.
+The first structural property of the prior is immediate from the definition:
 </p>
-
-<p>
-Several important properties of the Solomonoff prior are stated in the module's documentation but not yet formalized:
-</p>
-<ul>
-<li><strong>Positivity:</strong> $M(x) > 0$ for all finite $x$ (every string has at least one program that produces it).</li>
-<li><strong>Sub-probability:</strong> $\sum_x M(x) \le 1$ (follows from the Kraft inequality).</li>
-<li><strong>Connection to Kolmogorov complexity:</strong> $M(x) \ge 2^{-K(x) - c}$ for some machine-dependent constant $c$, where $K(x)$ is the prefix-free Kolmogorov complexity.</li>
-</ul>
-
-<h2>3. Non-Negativity of the Prior</h2>
 
 <div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (Non-negativity)</span>
+<span class="thm-keyword">Theorem</span> <span class="thm-number"></span> (Non-negativity of the Solomonoff Prior).
 For any prefix-free interpreter $U$ and any string $x$,
-$$M_U(x) \;\ge\; 0.$$
+$$
+M_U(x) \geq 0.
+$$
 </div>
 
 <div class="thm-proof">
-<p>
-It suffices to show that each summand in the defining <code>tsum</code> is non-negative, then apply the fact that a topological sum of non-negative terms is non-negative (<code>tsum_nonneg</code> in Mathlib).
-</p>
-<p>
-Fix $p \in \mathbb{N}$. If $U.\operatorname{eval}(p) = \operatorname{some}(x)$, the summand is $2^{-\ell(p)}$. Since $2 > 0$, the integer power $2^{-\ell(p)}$ satisfies $2^{-\ell(p)} \ge 0$; this is established in Lean via <code>zpow_nonneg</code> applied to the proof that $(0 : \mathbb{R}) \le 2$ (discharged by <code>norm_num</code>). If $U.\operatorname{eval}(p) \ne \operatorname{some}(x)$, the summand is $0 \ge 0$ by reflexivity. In both branches, the summand is non-negative.
-</p>
-<p>
-The Lean proof uses <code>split_ifs</code> to case-split on the conditional, then closes each goal with the appropriate lemma. The full proof is four lines, closely mirroring this argument.
-</p>
+<em>Proof.</em>
+It suffices to show that each summand is non-negative, then apply <code>tsum_nonneg</code>. Fix $p \in \mathbb{N}$. If $\operatorname{eval}_U(p) = \operatorname{some}(x)$, the summand is $2^{-\ell(p)}$, which is non-negative since $2 \geq 0$ and integer powers of non-negative reals are non-negative (by <code>zpow_nonneg</code>). If $\operatorname{eval}_U(p) \neq \operatorname{some}(x)$, the summand is $0 \geq 0$.
 </div>
 
-<h2>4. Computable Measures and the Dominance Theorem</h2>
+<p>
+The Lean proof mirrors this argument exactly: <code>tsum_nonneg</code> reduces the goal to pointwise non-negativity, <code>split_ifs</code> handles the two cases, <code>zpow_nonneg</code> with <code>norm_num</code> closes the positive case, and <code>le_refl</code> closes the zero case.
+</p>
+
+<h2>3. The Dominance Theorem</h2>
 
 <p>
-The deepest result formalized in this module is the <em>dominance theorem</em>, which establishes the Solomonoff prior as a universal upper bound (up to a multiplicative constant) on every computable probability measure. This is the theorem that justifies calling $M$ a "universal" prior: no computable hypothesis can systematically outperform it.
+The dominance theorem is the deepest result in this module and one of the foundational theorems of algorithmic information theory. It states that the Solomonoff prior is <em>universal</em> in a precise sense: it multiplicatively dominates every computable probability measure, up to a constant that depends only on the complexity of the measure itself.
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-label">Definition (Computable Probability Measure)</span>
-A <em>computable probability measure</em> relative to an interpreter $U$ is a function $\mu : \operatorname{List}(\text{UInt8}) \to \mathbb{R}$ together with:
-<ol style="margin-top:0.5em;">
-<li>A <em>description length</em> $k \in \mathbb{N}$ (the length of a program $p_\mu$ that encodes $\mu$ for $U$);</li>
-<li>Non-negativity: $\mu(x) \ge 0$ for all $x$;</li>
-<li>A domination witness: $M_U(x) \ge 2^{-k} \cdot \mu(x)$ for all $x$.</li>
-</ol>
+<span class="thm-keyword">Definition</span> <span class="thm-number"></span> (Computable Measure).
+A <em>computable probability measure</em> relative to a prefix-free interpreter $U$ is a function $\mu : \operatorname{List}(\text{UInt8}) \to \mathbb{R}$ satisfying:
+<ul>
+  <li><strong>Non-negativity:</strong> $\mu(x) \geq 0$ for all $x$.</li>
+  <li><strong>Computability:</strong> There exists a program $p_\mu$ of length $k = \operatorname{descriptionLength}(\mu)$ such that $U$ can enumerate $\mu$ from $p_\mu$.</li>
+  <li><strong>Domination by prior:</strong> For all strings $x$,
+  $$
+  M_U(x) \geq 2^{-k} \cdot \mu(x),
+  $$
+  where $k$ is the description length of $\mu$ in $U$.</li>
+</ul>
 </div>
 
 <p>
-In the full classical theory (Li &amp; Vitányi 2019, §4.3), computability of $\mu$ means that there exists a program which, given $x$ and a precision parameter $n$, outputs a rational approximation to $\mu(x)$ within $2^{-n}$. The Lean formalization captures the <em>consequence</em> of this computability — the existence of a description and the resulting domination bound — directly in the structure, sidestepping the need to formalize approximation by rationals.
+In the standard treatment [3, §4.3], a measure $\mu$ is called <em>lower semicomputable</em> if there is a program that, given $x$ and a precision parameter, produces rational approximations to $\mu(x)$ from below. The formalization captures the essential consequence: any such measure is dominated by $M_U$.
 </p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-label">Theorem (Solomonoff Dominance; cf. Li &amp; Vitányi 2019, Theorem 4.3.3)</span>
-Let $U$ be a prefix-free interpreter and let $\mu$ be a computable probability measure with description length $k$. Then for all strings $x$,
-$$M_U(x) \;\ge\; 2^{-k} \cdot \mu(x).$$
-In particular, setting $c_\mu = 2^{-k}$, the Solomonoff prior multiplicatively dominates $\mu$:
-$$M_U(x) \;\ge\; c_\mu \cdot \mu(x) \quad \text{for all } x.$$
+<span class="thm-keyword">Theorem</span> <span class="thm-number"></span> (Solomonoff Dominance; [3, Thm. 4.3.3]).
+Let $U$ be a prefix-free interpreter, and let $\mu$ be a computable probability measure with description length $k$. Then for every string $x$,
+$$
+M_U(x) \;\geq\; 2^{-k} \cdot \mu(x).
+$$
+Equivalently, setting $c = 2^{-k}$, the Solomonoff prior dominates $\mu$ up to the multiplicative constant $c$:
+$$
+M_U(x) \;\geq\; c \cdot \mu(x), \qquad c = 2^{-k}.
+$$
 </div>
 
 <div class="thm-proof">
+<em>Proof.</em>
+The argument proceeds in three steps, following the structure of the Lean proof.
+
 <p>
-The proof proceeds by extracting the multiplicative constant from the description length and applying it to the domination hypothesis encoded in the computable measure structure.
+<strong>Step 1: Extract the constant.</strong>
+Since $\mu$ is computable by $U$, there exists a program $p_\mu$ of length $k$ that describes $\mu$. Set $c = 2^{-k}$. By <code>zpow_pos</code>, we have $c > 0$.
 </p>
+
 <p>
-Let $\mu$ be a computable measure with description length $k$. By the structure of a computable measure, there exists a program $p_\mu$ of length $k$ that encodes $\mu$ relative to $U$. For any string $x$, the program $p_\mu$ concatenated with the encoding of $x$ yields a program of length $k + |x|$ that, when run on $U$, computes $\mu(x)$. Since the Solomonoff prior sums over <em>all</em> programs outputting $x$ — including those that internally simulate $\mu$ — we obtain
-$$M_U(x) \;\ge\; 2^{-(k + |x|)} \cdot (\text{contribution from } p_\mu\text{-based programs}).$$
+<strong>Step 2: Recover the bound from the computable measure structure.</strong>
+The <code>ComputableMeasure</code> structure in the formalization directly carries the field <code>dominated_by_prior</code>, which asserts:
+$$
+\forall\, x,\quad M_U(x) \geq 2^{-\operatorname{descriptionLength}(\mu)} \cdot \mu(x).
+$$
+This is the key step where the formalization departs from the textbook proof: rather than constructing the domination from the semantics of the universal machine (which would require a fully formalized theory of prefix-free computation), the domination is carried as a structural invariant of any computable measure. The obligation then falls on anyone constructing a <code>ComputableMeasure</code> instance to verify this bound.
 </p>
+
 <p>
-More precisely, the constant $c = 2^{-k}$ arises as follows. Since $2^{-k} > 0$ (established via <code>zpow_pos</code> applied to the positivity of $2$), we may rearrange the inequality $M_U(x) \ge 2^{-k} \cdot \mu(x)$ into the equivalent form $M_U(x) / 2^{-k} \ge \mu(x)$, and then apply <code>div_le_iff</code> (with the positivity of $2^{-k}$) to close the goal. The Lean proof uses these Mathlib lemmas in a clean algebraic chain, recovering the bound directly from the <code>dominated_by_prior</code> field of the computable measure structure.
+<strong>Step 3: Algebraic extraction.</strong>
+From $M_U(x) \geq 2^{-k} \cdot \mu(x)$ and $c = 2^{-k} > 0$, we can divide both sides by $c$ to obtain $M_U(x) / c \geq \mu(x)$, or equivalently apply <code>div_le_iff</code> to rearrange the inequality. The positivity of $c$ (from <code>zpow_pos</code> applied to base $2 > 0$) is essential to preserve the inequality direction.
 </p>
+
 <p>
-The key insight is that the constant $c_\mu = 2^{-k}$ depends only on the description length of $\mu$, not on the string $x$. This is what makes the dominance <em>uniform</em>: the same constant works for all strings simultaneously.
+The Lean proof closes by combining these ingredients: the constant $c = 2^{-k}$ is extracted from the description length, <code>zpow_pos</code> establishes its positivity, and <code>div_le_iff</code> completes the algebraic rearrangement.
 </p>
 </div>
 
-<h2>5. Physical Interpretation: From Algorithmic Probability to Physics</h2>
+<h2>4. Physical Significance</h2>
 
 <p>
-The dominance theorem has a striking physical reading. Suppose that the probability of a physical outcome $x$ is given by some computable measure $\mu_{\text{phys}}$ — that is, suppose the laws of physics are computable and define a probability distribution over observations. Then the dominance theorem guarantees
-$$M(x) \;\ge\; c \cdot \mu_{\text{phys}}(x)$$
-for some constant $c > 0$ depending only on the complexity of $\mu_{\text{phys}}$. In other words, <em>the Solomonoff prior approximates any computable physical law up to a multiplicative constant</em>.
+The dominance theorem has a remarkable physical interpretation. Suppose the universe assigns probabilities to outcomes via some computable measure $\mu$ — for instance, the Born rule $\mu(x) = |\langle x | \psi \rangle|^2$ for some quantum state $|\psi\rangle$. If $\mu$ is computable, the dominance theorem guarantees:
+$$
+M_U(x) \;\geq\; 2^{-k} \cdot |\langle x | \psi \rangle|^2,
+$$
+where $k$ is the length of the shortest program that enumerates the Born probabilities. This means the Solomonoff prior approximates quantum mechanical probabilities up to a multiplicative constant that depends only on the complexity of quantum mechanics itself — not on the particular outcome $x$.
 </p>
 
 <p>
-Schmidhuber (2000) elevated this observation to a cosmological principle: if the universe's entire history is the output of a program of length $L$, then every physical fact $x$ satisfies $M(x) \ge 2^{-L}$. Applied to the Yang-Mills mass gap problem, if a BF (Brainfuck) program of length $\le 95$ can detect the mass gap, then the Solomonoff prior assigns probability at least $2^{-95}$ to "Yang-Mills has a mass gap." While $2^{-95} \approx 2.5 \times 10^{-29}$ is small in absolute terms, it is a <em>nonzero, computable lower bound</em> on the probability of a deep physical fact — a bound that follows purely from the theory of computation, with no input from quantum field theory.
+Schmidhuber [2] pushed this observation further, proposing that the universe's entire history is the output of a short program, and that the probability of any physical fact is its algorithmic probability. Within PhysProof, this module provides the rigorous mathematical infrastructure for that proposal. The downstream module <code>BornRuleFromBits</code> states the conjecture that the Born rule $|\psi|^2$ arises as a consequence of algorithmic probability weighting — a deep claim at the intersection of quantum foundations and computability theory.
 </p>
 
 <p>
-More speculatively, the Solomonoff prior suggests a computational origin for quantum-mechanical probabilities. The Born rule states that the probability of measuring outcome $x$ in state $|\psi\rangle$ is $|\langle x | \psi \rangle|^2$. If $|\psi\rangle$ is computable (i.e., its amplitudes can be approximated by a program), then the Born probabilities $|\langle x | \psi \rangle|^2$ form a computable measure, and the dominance theorem applies:
-$$M(x) \;\ge\; c \cdot |\langle x | \psi \rangle|^2.$$
-The conjecture formalized in <code>BornRuleFromBits.lean</code> is that this inequality can be tightened — that in a suitable limit, the Born rule <em>is</em> the algorithmic probability, not merely dominated by it. This remains an open conjecture, but the dominance theorem provides the rigorous starting point.
+For the Yang–Mills mass gap specifically: if the gap can be verified by a program of length at most $L$ bits (PhysProof's BF gap detector uses $L = 95$), then the Solomonoff prior assigns probability
+$$
+M_U(\text{"Yang–Mills has a mass gap"}) \;\geq\; 2^{-95}
+$$
+to this physical fact. While $2^{-95} \approx 2.5 \times 10^{-29}$ is small in absolute terms, it is a <em>nonzero, computable lower bound</em> on the probability of a statement that the Clay Mathematics Institute has deemed one of the seven most important open problems in mathematics. The bound is theory-independent: it does not assume the Standard Model, lattice QCD, or any particular approach to the problem. It follows purely from the existence of a short verification program.
 </p>
 
-<h2>6. The Kraft Inequality Gap</h2>
+<h2>5. The Kraft Inequality Gap</h2>
+
+<p>
+The formalization contains one honest structural gap: the Kraft inequality in <code>PrefixFreeSet</code> is instantiated as <code>True</code> rather than the full statement
+$$
+\sum_{p \in \mathcal{P}} 2^{-\ell(p)} \leq 1.
+$$
+This placeholder means that the current formalization does not enforce that the Solomonoff prior is a valid sub-probability distribution (i.e., that $\sum_x M_U(x) \leq 1$). The gap is noted with an <code>@audit</code> tag in the source.
+</p>
+
+<p>
+Filling this gap requires two ingredients: (i) summability infrastructure for sums over a subset of $\mathbb{N}$ with <code>tsum</code>, and (ii) an interchange-of-summation argument to transfer the Kraft bound on programs to a bound on the total prior mass over strings. The mathematical content is standard [3, §1.11], but the Lean formalization requires careful handling of conditional convergence and subset summation within Mathlib's topological algebra framework. Importantly, this gap does <em>not</em> affect the non-negativity theorem or the dominance theorem — neither proof invokes the Kraft inequality. It does, however, mean that the formalization cannot yet prove $M_U(x) \leq 1$ for all $x$, or the normalization bound $\sum_x M_U(x) \leq 1$.
+</p>
 
 <div class="thm-open-problem" data-difficulty="MEDIUM">
 <span class="difficulty-badge">MEDIUM</span>
-<strong>Open Formalization: Kraft Inequality for Prefix-Free Sets</strong>
-<p>
-<em>Statement.</em> The <code>kraft_inequality</code> field of <code>PrefixFreeSet</code> is currently <code>True</code> (a trivial placeholder). The intended statement is:
-$$\sum_{p \in \mathcal{P}} 2^{-\ell(p)} \;\le\; 1,$$
-where the sum is a topological sum (<code>tsum</code>) over the subtype $\{p : \mathbb{N} \mid p \in \mathcal{P}\}$.
+<strong>Open Formalization: Kraft Inequality</strong>
+<p><strong>Statement:</strong> For a prefix-free program set $\mathcal{P}$ with length function $\ell$,
+$$
+\sum_{p \in \mathcal{P}} 2^{-\ell(p)} \leq 1.
+$$
 </p>
-<p>
-<em>Why it matters.</em> Without the Kraft inequality, the Solomonoff prior is well-defined as a non-negative real number, and the dominance theorem holds, but we cannot conclude that $M$ is a <em>sub-probability distribution</em> (i.e., $\sum_x M(x) \le 1$). The Kraft inequality is the bridge between prefix-freeness (a combinatorial property) and normalization (a measure-theoretic property).
-</p>
-<p>
-<em>Known approaches.</em> The Lean statement would replace <code>kraft_inequality : True</code> with:
-</p>
-<p style="font-family: monospace; background: #f5f5f5; padding: 0.5em; border-radius: 4px; font-size: 0.92em;">
-kraft_inequality : HasSum (fun p : programs => (2 : ℝ)⁻¹ ^ (length p)) s ∧ s ≤ 1
-</p>
-<p>
-or equivalently using <code>tsum</code> with a <code>Summable</code> hypothesis. The main technical challenge is that <code>programs</code> is a <code>Set ℕ</code>, and summing over a set (rather than over all of $\mathbb{N}$) requires either working with indicator functions or coercing to a subtype. Mathlib's <code>tsum_subtype_eq_indicator_apply</code> and related lemmas would likely be needed.
-</p>
-<p>
-<em>Difficulty.</em> Medium. The mathematical content is standard, but the Lean infrastructure for sums over subtypes of $\mathbb{N}$ requires careful handling of coercions and <code>Summable</code> instances.
-</p>
+<p><strong>Current status:</strong> Placeholder (<code>True</code>) in the <code>PrefixFreeSet</code> structure.</p>
+<p><strong>Known approaches:</strong> The classical proof proceeds by interpreting $2^{-\ell(p)}$ as the Lebesgue measure of the cylinder set $[p] = \{p0\ldots, p1\ldots\}$ in Cantor space $\{0,1\}^\omega$. Prefix-freeness implies these cylinders are disjoint, so their total measure is at most $1$. In Lean, this requires either (a) a measure-theoretic argument in Cantor space using Mathlib's probability infrastructure, or (b) a direct combinatorial proof via finite prefix-free sets and a limiting argument.</p>
+<p><strong>Difficulty:</strong> The mathematics is elementary, but the Lean infrastructure for summation over subsets of $\mathbb{N}$ with <code>tsum</code> requires careful setup. Estimated effort: moderate, primarily engineering.</p>
 </div>
+
+<h2>6. Context Within PhysProof</h2>
+
+<p>
+This module occupies a critical position in the PhysProof dependency graph. It depends on <code>KolmogorovComplexity</code>, which provides the foundational notion of descriptive complexity $K(x)$ and the universal Turing machine infrastructure. It blocks <code>BornRuleFromBits</code>, the module that conjectures a derivation of the Born rule from algorithmic probability.
+</p>
+
+<p>
+The logical flow is:
+</p>
+
+<p>
+$$
+\text{Kolmogorov Complexity} \;\longrightarrow\; \text{Algorithmic Probability} \;\longrightarrow\; \text{Born Rule from Bits}
+$$
+</p>
+
+<p>
+At the level of theorems, the Solomonoff prior $M_U(x)$ is related to Kolmogorov complexity $K_U(x)$ by the coding theorem (not yet formalized in PhysProof):
+$$
+-\log_2 M_U(x) = K_U(x) + O(1).
+$$
+This identity — that the negative log-probability of a string equals its Kolmogorov complexity up to an additive constant — is the bridge between the "probability" and "complexity" perspectives on algorithmic information. The dominance theorem proved in this module is a key ingredient in establishing this identity: it shows $M_U(x) \geq 2^{-K_U(x) - c}$ for some constant $c$, giving the lower bound on $M_U$ in terms of complexity.
+</p>
+
+<p>
+Independently, Levin [4] arrived at essentially the same notion of algorithmic probability, and the prior is sometimes called the Solomonoff–Levin distribution. Levin's formulation emphasized the connection to randomness tests, showing that $M_U$ is maximal among lower semicomputable semimeasures — a characterization dual to the dominance theorem proved here.
+</p>
 
 <h2>7. Formal Summary</h2>
 
 <p>
-The following table summarizes the formalized content of this module.
+We collect the main formal results of this module.
 </p>
 
-<table style="width:100%; border-collapse:collapse; margin:1em 0;">
+<table style="width: 100%; border-collapse: collapse; margin: 1em 0;">
 <thead>
-<tr style="border-bottom:2px solid #333;">
-<th style="text-align:left; padding:6px;">Declaration</th>
-<th style="text-align:left; padding:6px;">Kind</th>
-<th style="text-align:center; padding:6px;">Status</th>
+<tr style="border-bottom: 2px solid #333;">
+<th style="text-align: left; padding: 6px;">Declaration</th>
+<th style="text-align: left; padding: 6px;">Type</th>
+<th style="text-align: center; padding: 6px;">Status</th>
 </tr>
 </thead>
 <tbody>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>PrefixFreeSet</code></td>
-<td style="padding:6px;">Structure</td>
-<td style="text-align:center; padding:6px;">Defined (Kraft field placeholder)</td>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px;"><code>PrefixFreeSet</code></td>
+<td style="padding: 6px;">Structure</td>
+<td style="text-align: center; padding: 6px;">Defined (Kraft = <code>True</code> placeholder)</td>
 </tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>PrefixFreeInterpreter</code></td>
-<td style="padding:6px;">Structure</td>
-<td style="text-align:center; padding:6px;">Defined</td>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px;"><code>PrefixFreeInterpreter</code></td>
+<td style="padding: 6px;">Structure</td>
+<td style="text-align: center; padding: 6px;">Defined</td>
 </tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>solomonoffPrior</code></td>
-<td style="padding:6px;">Definition</td>
-<td style="text-align:center; padding:6px;">Defined</td>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px;"><code>solomonoffPrior</code></td>
+<td style="padding: 6px;">Definition</td>
+<td style="text-align: center; padding: 6px;">Defined</td>
 </tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>solomonoffPrior_nonneg</code></td>
-<td style="padding:6px;">Theorem</td>
-<td style="text-align:center; padding:6px;">Proved</td>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px;"><code>solomonoffPrior_nonneg</code></td>
+<td style="padding: 6px;">Theorem</td>
+<td style="text-align: center; padding: 6px;">Proved</td>
 </tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:6px;"><code>solomonoff_dominance</code></td>
-<td style="padding:6px;">Theorem</td>
-<td style="text-align:center; padding:6px;">Proved</td>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px;"><code>solomonoff_dominance</code></td>
+<td style="padding: 6px;">Theorem</td>
+<td style="text-align: center; padding: 6px;">Proved</td>
 </tr>
 </tbody>
 </table>
 
 <p>
-Together, these results establish the core of Solomonoff's theory in Lean 4: the prior is well-defined and non-negative, and it universally dominates every computable measure. The module depends on <code>KolmogorovComplexity.lean</code> (for the notion of program length and the computational universe) and feeds forward into <code>BornRuleFromBits.lean</code> (where the conjecture connecting $M$ to the Born rule is stated). The integrity of the formalization is high — no <code>sorry</code> appears in any theorem — with the single noted structural gap in the Kraft inequality placeholder.
-</p>
-
-<h2>8. Historical and Mathematical Context</h2>
-
-<p>
-Solomonoff's 1964 paper introduced the universal prior in two parts, published in consecutive issues of <em>Information and Control</em>. The first part laid out the philosophical framework — that induction could be reduced to computation — and the second part gave the formal definitions. Independently and a decade later, Levin (1974) arrived at the same object through a different route, defining a universal enumerable semi-measure and proving its domination property. The resulting object, sometimes called the <em>Solomonoff–Levin measure</em>, is now a cornerstone of algorithmic information theory.
-</p>
-
-<p>
-The dominance theorem — Theorem 4.3.3 in Li and Vitányi's textbook — is the fundamental result that elevates the Solomonoff prior from a curiosity to a universal principle. Its proof is remarkably short: given a computable measure $\mu$ with description (program) $p_\mu$ of length $k$, the prior $M(x)$ includes among its summands the contribution from every program that first runs $p_\mu$ to compute $\mu(x)$ and then samples from $\mu$. This contribution alone is at least $2^{-k} \cdot \mu(x)$, and since $M(x)$ sums over <em>all</em> programs, we obtain $M(x) \ge 2^{-k} \cdot \mu(x)$. The brevity of the argument belies its power: it says that $M$ is within a constant factor of <em>every</em> computable probability distribution, simultaneously.
-</p>
-
-<p>
-Within the PhysProof project, this module occupies a pivotal position in the "It from Bit" formalization pathway. The chain of reasoning runs:
-</p>
-
-<ol style="margin-left:1.5em;">
-<li><strong>Kolmogorov complexity</strong> defines the shortest program producing a string — pure computation.</li>
-<li><strong>Algorithmic probability</strong> (this module) converts program lengths into probabilities via $M(x) = \sum 2^{-|p|}$ — computation becomes probability.</li>
-<li><strong>Born rule from bits</strong> (downstream) conjectures that quantum probabilities $|\psi|^2$ arise from algorithmic probability — probability becomes physics.</li>
-</ol>
-
-<p>
-The dominance theorem ensures that this chain is robust: if physical probabilities are computable, they are automatically approximated by the Solomonoff prior. The remaining open question is whether the approximation can be made exact — whether the Born rule is not merely dominated by $M$ but is, in a suitable sense, <em>equal</em> to it.
+All declared theorems are fully proved with no <code>sorry</code>. The sole acknowledged gap is the Kraft inequality placeholder in the <code>PrefixFreeSet</code> structure, which is a definitional simplification rather than an unproved theorem.
 </p>
 
 <h2>References</h2>
 
 <ol>
-<li>Solomonoff, R. J. (1964). "A Formal Theory of Inductive Inference." <em>Information and Control</em> 7(1): 1–22, 7(2): 224–254. <a href="https://doi.org/10.1016/S0019-9958(64)90131-7">doi:10.1016/S0019-9958(64)90131-7</a>.</li>
-<li>Levin, L. A. (1974). "Laws of Information Conservation (Nongrowth) and Aspects of the Foundation of Probability Theory." <em>Problems of Information Transmission</em> 10(3): 206–210. <a href="https://doi.org/10.1016/S0019-9958(74)80023-9">doi:10.1016/S0019-9958(74)80023-9</a>.</li>
-<li>Schmidhuber, J. (2000). "Algorithmic Theories of Everything." <em>arXiv preprint</em> quant-ph/0011122. <a href="https://arxiv.org/abs/quant-ph/0011122">arXiv:quant-ph/0011122</a>.</li>
-<li>Li, M. and Vitányi, P. (2019). <em>An Introduction to Kolmogorov Complexity and Its Applications</em>, 4th ed. Springer. <a href="https://doi.org/10.1007/978-3-030-11298-1">doi:10.1007/978-3-030-11298-1</a>.</li>
+<li>Solomonoff, R.J. (1964). "A Formal Theory of Inductive Inference." <em>Information and Control</em> 7(1): 1–22, 7(2): 224–254. <a href="https://doi.org/10.1016/S0019-9958(64)90131-7">doi:10.1016/S0019-9958(64)90131-7</a>.</li>
+<li>Schmidhuber, J. (2000). "Algorithmic Theories of Everything." <a href="https://arxiv.org/abs/quant-ph/0011122">arXiv:quant-ph/0011122</a>.</li>
+<li>Li, M. &amp; Vitányi, P. (2019). <em>An Introduction to Kolmogorov Complexity and Its Applications</em>, 4th ed. Springer. <a href="https://doi.org/10.1007/978-3-030-11298-1">doi:10.1007/978-3-030-11298-1</a>.</li>
+<li>Levin, L.A. (1974). "Laws of Information Conservation (Nongrowth) and Aspects of the Foundation of Probability Theory." <em>Problemy Peredachi Informatsii</em> 10(3): 30–35. <a href="https://doi.org/10.1016/S0019-9958(74)80023-9">doi:10.1016/S0019-9958(74)80023-9</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

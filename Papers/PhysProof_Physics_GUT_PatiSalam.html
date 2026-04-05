@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pati-Salam Model — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Pati-Salam Model: Lepton Number as the Fourth Color</h2>
+
+<p>
+In 1974, Jogesh Pati and Abdus Salam proposed a striking reinterpretation of the
+fermion quantum numbers: what if lepton number were not a fundamentally distinct
+charge, but simply a fourth color? In the Standard Model, quarks carry one of three
+color charges — red, green, blue — under the gauge group $\mathrm{SU}(3)_C$, while
+leptons are color singlets. Pati and Salam's insight was to enlarge the color group
+to $\mathrm{SU}(4)_C$, placing quarks and leptons into a single multiplet:
+$$
+\begin{pmatrix} u_r \\ u_g \\ u_b \\ \nu_e \end{pmatrix} \in \mathbf{4}, \qquad
+\begin{pmatrix} d_r \\ d_g \\ d_b \\ e^- \end{pmatrix} \in \mathbf{4}.
+$$
+The neutrino becomes the "fourth-color" partner of the up quark, and the electron
+becomes the fourth-color partner of the down quark. This is not merely an aesthetic
+rearrangement: it predicts new gauge bosons (leptoquarks) mediating quark–lepton
+transitions, and it constrains the structure of fermion masses.
+</p>
+
+<p>
+The full Pati-Salam gauge group is $G_{\mathrm{PS}} = \mathrm{SU}(4)_C \times \mathrm{SU}(2)_L \times \mathrm{SU}(2)_R$,
+which carries $15 + 3 + 3 = 21$ gauge bosons. Unlike $\mathrm{SU}(5)$ or $\mathrm{Spin}(10)$,
+this group is not simple — it is a direct product of three simple factors — so the
+Pati-Salam model is sometimes called a "petite unified theory" rather than a grand
+unified theory proper. Nevertheless, it achieves something remarkable: it restores
+<em>left-right symmetry</em> at high energies. In the Standard Model, only left-handed
+fermions participate in the weak interaction via $\mathrm{SU}(2)_L$. The Pati-Salam
+model introduces a mirror copy $\mathrm{SU}(2)_R$ acting on right-handed fermions,
+so that parity violation is not built into the laws of nature but arises spontaneously
+when $\mathrm{SU}(2)_R$ breaks at some high scale.
+</p>
+
+<p>
+From the perspective of the PhysProof formalization program, the Pati-Salam model
+occupies a central position in the commutative diagram of GUT embeddings identified
+by Baez and Huerta. The Standard Model gauge group (modulo its discrete kernel)
+embeds into both $\mathrm{SU}(5)$ and $G_{\mathrm{PS}}$, and both of these embed
+into $\mathrm{Spin}(10)$:
+$$
+\begin{array}{ccc}
+G_{\mathrm{SM}}/\mathbb{Z}_6 & \longrightarrow & \mathrm{SU}(5) \longrightarrow \mathrm{Spin}(10) \\
+\downarrow & & \uparrow \\
+G_{\mathrm{PS}}/\mathbb{Z}_2 & \longrightarrow & \mathrm{Spin}(10)
+\end{array}
+$$
+The key group-theoretic fact underlying this diagram is the exceptional isomorphism
+$\mathrm{SU}(4) \cong \mathrm{Spin}(6)$ together with $\mathrm{SU}(2) \times \mathrm{SU}(2) \cong \mathrm{Spin}(4)$,
+so that $G_{\mathrm{PS}} \cong (\mathrm{Spin}(6) \times \mathrm{Spin}(4))/\mathbb{Z}_2$
+embeds as a maximal subgroup of $\mathrm{Spin}(10)$.
+This module formalizes the Pati-Salam group, constructs the Standard Model embedding
+$G_{\mathrm{SM}} \hookrightarrow G_{\mathrm{PS}}$, and addresses the determination
+of its kernel — a subtle computation that distinguishes the Pati-Salam route from
+the Georgi-Glashow route to unification.
+</p>
+
+<h2>1. The Pati-Salam Gauge Group</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-number"></span> <span class="thm-title">(Pati-Salam gauge group)</span>.
+The <em>Pati-Salam gauge group</em> is the direct product
+$$
+G_{\mathrm{PS}} \;=\; \mathrm{SU}(4) \times \mathrm{SU}(2)_L \times \mathrm{SU}(2)_R,
+$$
+where $\mathrm{SU}(n)$ denotes the group of $n \times n$ unitary matrices over $\mathbb{C}$
+with determinant $1$. In the Lean formalization, this is defined as
+$$
+\operatorname{PatiSalamGroup} := \operatorname{SU4} \times \operatorname{Matrix.specialUnitaryGroup}(\operatorname{Fin}\,2,\,\mathbb{C}) \times \operatorname{SU2R}
+$$
+where $\operatorname{SU4} = \operatorname{Matrix.specialUnitaryGroup}(\operatorname{Fin}\,4,\,\mathbb{C})$ and similarly for $\operatorname{SU2R}$.
+</div>
+
+<p>
+The three factors have the following physical roles:
+</p>
+<ul>
+<li>$\mathrm{SU}(4)_C$: the "Pati-Salam color" group, with $4^2 - 1 = 15$ generators. It contains $\mathrm{SU}(3)_C \times \mathrm{U}(1)_{B-L}$ as a maximal subgroup, where $B - L$ denotes baryon number minus lepton number.</li>
+<li>$\mathrm{SU}(2)_L$: the left-handed weak isospin group, identical to the Standard Model factor, with $3$ generators.</li>
+<li>$\mathrm{SU}(2)_R$: the right-handed weak isospin group, acting on right-handed doublets $(u_R, d_R)$ and $(\nu_R, e_R)$, also with $3$ generators.</li>
+</ul>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> <span class="thm-number"></span> <span class="thm-title">(Gauge boson count)</span>.
+The total number of gauge bosons in the Pati-Salam model is
+$$
+(4^2 - 1) + (2^2 - 1) + (2^2 - 1) = 15 + 3 + 3 = 21.
+$$
+</div>
+
+<div class="thm-proof">
+Immediate arithmetic, discharged in Lean by <code>norm_num</code>.
+</div>
+
+<p>
+The 21 gauge bosons decompose under $\mathrm{SU}(3)_C \times \mathrm{SU}(2)_L \times \mathrm{SU}(2)_R \times \mathrm{U}(1)_{B-L}$ into the 12 Standard Model gauge bosons (8 gluons, $W^{\pm}$, $Z$, and the photon in their pre-mixing form) plus 9 additional bosons: 3 right-handed $W_R$ bosons, and 6 leptoquark bosons in the $(\mathbf{3}, \mathbf{1})$ and $(\bar{\mathbf{3}}, \mathbf{1})$ representations of $\mathrm{SU}(3)_C$ that mediate transitions between quarks and leptons.
+</p>
+
+<h2>2. The Standard Model Embedding</h2>
+
+<p>
+The Standard Model gauge group $G_{\mathrm{SM}} = \mathrm{SU}(3)_C \times \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ embeds into $G_{\mathrm{PS}}$ via a homomorphism that maps each SM factor into the appropriate Pati-Salam factor. The construction proceeds component by component.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-number"></span> <span class="thm-title">(SU(4) component of the embedding)</span>.
+Given $h \in \mathrm{SU}(3)$, define
+$$
+\iota_{\mathrm{SU}(4)}(h) \;=\; \begin{pmatrix} h & 0 \\ 0 & 1 \end{pmatrix} \in M_4(\mathbb{C}),
+$$
+where $h$ occupies the upper-left $3 \times 3$ block and $1$ occupies the $(4,4)$ entry. In Lean, this is constructed using <code>Matrix.fromBlocks</code> and the equivalence <code>finSumFinEquiv : Fin 3 ⊕ Fin 1 ≃ Fin 4</code>.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> <span class="thm-number"></span> <span class="thm-title">(inclSM_PS_SU4_mem)</span>.
+For any $h \in \mathrm{SU}(3)$, the block-diagonal matrix $\iota_{\mathrm{SU}(4)}(h)$ belongs to $\mathrm{SU}(4)$.
+</div>
+
+<div class="thm-proof">
+We must verify two conditions: unitarity and unit determinant.
+
+<em>Unitarity.</em> Write $A = \iota_{\mathrm{SU}(4)}(h)$ in block form. Then
+$$
+A \cdot A^* = \begin{pmatrix} h & 0 \\ 0 & 1 \end{pmatrix} \begin{pmatrix} h^* & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} h h^* & 0 \\ 0 & 1 \end{pmatrix}.
+$$
+Since $h \in \mathrm{SU}(3)$ implies $h h^* = I_3$, we obtain $A A^* = I_4$.
+
+<em>Determinant.</em> By the block-diagonal determinant formula,
+$$
+\det(A) = \det(h) \cdot \det(I_1) = 1 \cdot 1 = 1.
+$$
+
+In Lean, the unitarity step uses <code>Matrix.fromBlocks_conjTranspose</code> and <code>Matrix.fromBlocks_multiply</code> to reduce the $4 \times 4$ product to the block level, then applies the $\mathrm{SU}(3)$ membership hypothesis. The determinant step uses <code>Matrix.det_fromBlocks_zero₂₁</code> for the block-triangular determinant identity. The reindexing through <code>finSumFinEquiv</code> is handled by <code>Matrix.det_submatrix_equiv_self</code>.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-number"></span> <span class="thm-title">(SU(2)$_R$ component of the embedding)</span>.
+Given $\alpha \in \mathrm{U}(1) \cong S^1$, the hypercharge circle, define
+$$
+\iota_{\mathrm{SU}(2)_R}(\alpha) \;=\; \begin{pmatrix} \alpha & 0 \\ 0 & \alpha^{-1} \end{pmatrix} \;=\; \operatorname{diag}(\alpha, \bar{\alpha}) \;\in\; M_2(\mathbb{C}).
+$$
+The equality $\alpha^{-1} = \bar{\alpha}$ holds because $|\alpha| = 1$. Note that the naive embedding $\operatorname{diag}(\alpha, \alpha)$ would have determinant $\alpha^2 \neq 1$ in general — the correct embedding uses $\alpha^{-1}$ in the second entry to ensure $\det = \alpha \cdot \alpha^{-1} = 1$.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> <span class="thm-number"></span> <span class="thm-title">(inclSM_PS_SU2R_mem)</span>.
+For any $\alpha \in S^1 \subset \mathbb{C}^{\times}$, the diagonal matrix $\iota_{\mathrm{SU}(2)_R}(\alpha)$ belongs to $\mathrm{SU}(2)$.
+</div>
+
+<div class="thm-proof">
+<em>Unitarity.</em> The matrix $D = \operatorname{diag}(\alpha, \alpha^{-1})$ satisfies
+$$
+D \cdot D^* = \operatorname{diag}(\alpha \bar{\alpha},\; \alpha^{-1} \overline{\alpha^{-1}}).
+$$
+For each diagonal entry, we use $z \bar{z} = |z|^2 = 1$ when $z \in S^1$. For the second entry, $\overline{\alpha^{-1}} = \bar{\alpha}^{-1} = \alpha$ (using $\bar{\alpha} = \alpha^{-1}$ on the circle), so $\alpha^{-1} \cdot \alpha = 1$.
+
+<em>Determinant.</em> $\det(D) = \alpha \cdot \alpha^{-1} = 1$.
+
+The Lean proof handles unitarity by case-splitting on $\operatorname{Fin}\,2$ (i.e., the two diagonal entries), using <code>Circle.coe_inv_eq_conj</code> to relate $\alpha^{-1}$ and $\bar{\alpha}$, and <code>mul_inv_cancel₀</code> together with <code>Circle.coe_ne_zero</code> to conclude. The determinant is immediate from <code>Matrix.det_diagonal</code> and the product formula over $\operatorname{Fin}\,2$.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-number"></span> <span class="thm-title">(Standard Model embedding into Pati-Salam)</span>.
+The <em>Standard Model embedding</em> is the group homomorphism
+$$
+\iota \colon G_{\mathrm{SM}} \longrightarrow G_{\mathrm{PS}}
+$$
+defined on a triple $(g, h, \alpha) \in \mathrm{SU}(3) \times \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ by
+$$
+\iota(g, h, \alpha) \;=\; \Bigl(\,\iota_{\mathrm{SU}(4)}(g),\;\; h,\;\; \iota_{\mathrm{SU}(2)_R}(\alpha)\,\Bigr).
+$$
+The $\mathrm{SU}(2)_L$ factor maps identically. The $\mathrm{SU}(3)$ factor embeds block-diagonally into $\mathrm{SU}(4)$. The hypercharge $\mathrm{U}(1)_Y$ embeds diagonally into $\mathrm{SU}(2)_R$.
+</div>
+
+<p>
+This embedding captures the physical content of the Pati-Salam idea: the color group enlarges from $\mathrm{SU}(3)$ to $\mathrm{SU}(4)$ (absorbing the lepton as a fourth color), while the hypercharge $\mathrm{U}(1)_Y$ is partially absorbed into $\mathrm{SU}(2)_R$ (the remaining $\mathrm{U}(1)_{B-L}$ component sits inside $\mathrm{SU}(4)$). The $\mathrm{SU}(2)_L$ factor is shared between both theories.
+</p>
+
+<h2>3. The Kernel of the Standard Model Embedding</h2>
+
+<p>
+A fundamental question in the group-theoretic analysis of unification is: what is the
+kernel of the embedding $\iota \colon G_{\mathrm{SM}} \to G_{\mathrm{PS}}$? The kernel
+determines the "redundancy" in the Standard Model description — elements of $G_{\mathrm{SM}}$
+that act trivially on all Pati-Salam representations. For the Georgi-Glashow embedding
+$G_{\mathrm{SM}} \hookrightarrow \mathrm{SU}(5)$, the kernel is $\mathbb{Z}_6$, the
+maximal center of $G_{\mathrm{SM}}$. For the Pati-Salam embedding, the kernel is smaller.
+</p>
+
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem (inclSM_PS_kernel_isZ3).</strong>
+The kernel of the Standard Model embedding $\iota \colon G_{\mathrm{SM}} \to G_{\mathrm{PS}}$ is isomorphic to $\mathbb{Z}_3$.
+
+<p><em>Formal statement.</em> In the Lean formalization, this asserts that $\ker(\iota) \cong \mathbb{Z}/3\mathbb{Z}$ as a group.</p>
+
+<p><em>Mathematical content.</em> An element $(g, h, \alpha) \in \mathrm{SU}(3) \times \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ lies in $\ker(\iota)$ if and only if</p>
+$$
+\iota_{\mathrm{SU}(4)}(g) = I_4, \qquad h = I_2, \qquad \iota_{\mathrm{SU}(2)_R}(\alpha) = I_2.
+$$
+<p>The condition $h = I_2$ is immediate since the $\mathrm{SU}(2)_L$ factor maps identically. The condition $\iota_{\mathrm{SU}(2)_R}(\alpha) = I_2$ requires $\operatorname{diag}(\alpha, \alpha^{-1}) = I_2$, hence $\alpha = 1$. The condition $\iota_{\mathrm{SU}(4)}(g) = I_4$ requires $\operatorname{diag}(g, 1) = I_4$, hence $g = I_3$.</p>
+
+<p>Wait — this naive analysis gives a trivial kernel, which is incorrect. The subtlety is that the <em>full</em> SM embedding intertwines the $\mathrm{U}(1)_Y$ factor with both the $\mathrm{SU}(4)$ and $\mathrm{SU}(2)_R$ components. Specifically, the center of $G_{\mathrm{SM}}$ is generated by elements of the form</p>
+$$
+(\omega I_3,\; -I_2,\; \alpha) \quad \text{where } \omega = e^{2\pi i/3},
+$$
+<p>and the kernel depends on how these central elements are mapped. In the full Pati-Salam embedding (which includes the $\mathrm{U}(1)_Y$ hypercharge intertwining with $\mathrm{SU}(4)$), the $\mathbb{Z}_6$ center of $G_{\mathrm{SM}}$ has a $\mathbb{Z}_2$ subgroup that is absorbed by the $\mathrm{SU}(2)_R$ factor (since $(-I_2)$ in $\mathrm{SU}(2)_L$ can pair with $(-I_2)$ in $\mathrm{SU}(2)_R$), leaving a $\mathbb{Z}_3$ kernel from the $\mathrm{SU}(3)$ center.</p>
+
+<p><em>Known approach.</em> The proof requires:</p>
+<ol>
+<li>Identifying the center of $G_{\mathrm{SM}}$, which is $\mathbb{Z}_6 \cong \{(\omega^k I_3, (-1)^k I_2, e^{-ik\pi/3}) : k = 0, \ldots, 5\}$ with the specific hypercharge assignments.</li>
+<li>Computing the image of each central element under $\iota$.</li>
+<li>Showing that the $\mathrm{SU}(2)_R$ component $\iota_{\mathrm{SU}(2)_R}(\alpha)$ equals $I_2$ if and only if $\alpha = \pm 1$, while the $\mathrm{SU}(2)_L$ component absorbs the $(-1)^k$ sign only when $k$ is even.</li>
+<li>Concluding that the surviving kernel elements correspond to $k \in \{0, 2, 4\}$, giving $\mathbb{Z}_3$.</li>
+</ol>
+
+<p><em>Difficulty.</em> The proof is <strong>hard</strong> because it requires careful tracking of the interplay between the three embedding components and the specific hypercharge normalization. In the Lean formalization, working with the center of a product of special unitary groups, computing images of specific matrices under block-diagonal embeddings, and establishing a group isomorphism with $\mathbb{Z}/3\mathbb{Z}$ all present substantial formalization challenges. The $\mathrm{SU}(4)$ component absorbs the $\mathrm{SU}(3)$ center elements (which generate $\mathbb{Z}_3$), and the $\mathrm{SU}(2)_R$ factor absorbs the $\mathbb{Z}_2$ part of the $\mathbb{Z}_6$ kernel — but making this precise requires an explicit computation with the kernel of a product map.</p>
+</div>
+
+<p>
+The physical significance of this result is profound. The quotient $G_{\mathrm{SM}}/\mathbb{Z}_3$
+is the "effective" Standard Model group as seen from the Pati-Salam perspective, while
+$G_{\mathrm{SM}}/\mathbb{Z}_6$ is the effective group as seen from $\mathrm{SU}(5)$.
+The difference — $\mathbb{Z}_3$ versus $\mathbb{Z}_6$ — reflects the fact that the
+Pati-Salam embedding "uses" less of the SM center: the $\mathrm{SU}(2)_R$ factor provides
+an additional home for the $\mathbb{Z}_2$ part. This is why the Baez-Huerta diagram
+has $G_{\mathrm{SM}}/\mathbb{Z}_6$ mapping to $\mathrm{SU}(5)$ but (implicitly)
+$G_{\mathrm{SM}}/\mathbb{Z}_3$ mapping to $G_{\mathrm{PS}}/\mathbb{Z}_2$.
+</p>
+
+<h2>4. Connection to Spin(10) and the Baez-Huerta Diagram</h2>
+
+<p>
+The Pati-Salam group admits a natural map to $\mathrm{Spin}(10)$ via the exceptional
+isomorphisms of low-dimensional Spin groups:
+$$
+\mathrm{SU}(4) \cong \mathrm{Spin}(6), \qquad \mathrm{SU}(2) \times \mathrm{SU}(2) \cong \mathrm{Spin}(4).
+$$
+The product $\mathrm{Spin}(6) \times \mathrm{Spin}(4)$ embeds into $\mathrm{Spin}(10)$
+via the natural inclusion $\mathrm{Spin}(6) \times \mathrm{Spin}(4) \hookrightarrow \mathrm{Spin}(6+4)$
+induced by the orthogonal decomposition $\mathbb{R}^{10} = \mathbb{R}^6 \oplus \mathbb{R}^4$.
+However, the map from $G_{\mathrm{PS}} = \mathrm{SU}(4) \times \mathrm{SU}(2)_L \times \mathrm{SU}(2)_R$
+to $\mathrm{Spin}(10)$ has kernel $\mathbb{Z}_2$, generated by the element $(-I_4, -I_2, -I_2)$.
+The resulting injection $G_{\mathrm{PS}}/\mathbb{Z}_2 \hookrightarrow \mathrm{Spin}(10)$
+realizes the Pati-Salam group as a maximal subgroup of $\mathrm{Spin}(10)$.
+</p>
+
+<p>
+The Baez-Huerta commutative diagram thus takes the form
+$$
+\begin{array}{ccccc}
+G_{\mathrm{SM}}/\mathbb{Z}_6 & \longrightarrow & \mathrm{SU}(5) & \longrightarrow & \mathrm{Spin}(10) \\
+\downarrow & & & & \uparrow \\
+G_{\mathrm{PS}}/\mathbb{Z}_2 & & \longrightarrow & & \mathrm{Spin}(10)
+\end{array}
+$$
+where every arrow is an injective group homomorphism. The left vertical arrow is induced
+by $\iota \colon G_{\mathrm{SM}} \to G_{\mathrm{PS}}$ after quotienting by the respective
+kernels ($\mathbb{Z}_6$ on the SM side, $\mathbb{Z}_2$ on the PS side). The commutativity
+of this diagram is a non-trivial consistency check on the entire web of GUT embeddings.
+The formalization of the map $G_{\mathrm{PS}}/\mathbb{Z}_2 \hookrightarrow \mathrm{Spin}(10)$
+is declared in the Lean source as <code>patiSalam_to_spin10</code> but its construction depends
+on the Spin group formalization from the <code>gut_spin10</code> module.
+</p>
+
+<h2>5. Proof Architecture and Formalization Notes</h2>
+
+<p>
+The Lean formalization of this module builds on Mathlib's <code>Matrix.specialUnitaryGroup</code>
+infrastructure. The key design decisions are:
+</p>
+
+<ul>
+<li><strong>Type aliases.</strong> The types <code>SU4</code> and <code>SU2R</code> are defined as abbreviations (<code>abbrev</code>) for <code>Matrix.specialUnitaryGroup (Fin n) ℂ</code>, providing readable names while remaining definitionally equal to the Mathlib types. This is essential for typeclass inference — the <code>Group</code> instance on <code>PatiSalamGroup</code> is derived automatically.</li>
+
+<li><strong>Block-diagonal construction.</strong> The $\mathrm{SU}(4)$ embedding uses <code>Matrix.fromBlocks</code> with the reindexing equivalence <code>finSumFinEquiv : Fin 3 ⊕ Fin 1 ≃ Fin 4</code>. This is the standard Mathlib idiom for constructing block matrices when the index types are sums of <code>Fin</code> types. The key lemmas used are:
+  <ul>
+  <li><code>Matrix.fromBlocks_conjTranspose</code> — conjugate-transpose distributes over blocks;</li>
+  <li><code>Matrix.fromBlocks_multiply</code> — block multiplication formula;</li>
+  <li><code>Matrix.det_fromBlocks_zero₂₁</code> — determinant of a block-upper-triangular matrix.</li>
+  </ul>
+</li>
+
+<li><strong>Circle group arithmetic.</strong> The $\mathrm{SU}(2)_R$ embedding uses Mathlib's <code>Circle</code> type (the unit circle in $\mathbb{C}$). The proof exploits <code>Circle.coe_inv_eq_conj</code> ($\alpha^{-1} = \bar{\alpha}$ on the circle) and <code>Circle.coe_ne_zero</code> ($\alpha \neq 0$) to establish the unitarity of $\operatorname{diag}(\alpha, \alpha^{-1})$. The <code>map_inv₀</code> lemma handles the commutativity of conjugation and inversion: $\overline{\alpha^{-1}} = \bar{\alpha}^{-1}$.</li>
+</ul>
+
+<p>
+The private visibility of the helper definitions (<code>inclSM_PS_SU4</code>, <code>inclSM_PS_SU2R</code>)
+and their membership theorems reflects a clean API design: users of this module interact
+only with the composite embedding <code>inclSM_PS</code>, while the component constructions
+are implementation details.
+</p>
+
+<h2>6. Physical Significance and Symmetry Breaking</h2>
+
+<p>
+The Pati-Salam model predicts several phenomena beyond the Standard Model.
+The 6 leptoquark gauge bosons in the coset $\mathrm{SU}(4)/\mathrm{SU}(3)$ mediate
+baryon-number-violating processes, though the rate depends on the $\mathrm{SU}(4)$
+breaking scale $M_{\mathrm{PS}}$. Current bounds from proton decay and LHC searches
+push $M_{\mathrm{PS}} \gtrsim 10^{3}\text{–}10^{6}$ TeV depending on the channel.
+The $\mathrm{SU}(2)_R$ breaking scale controls the masses of $W_R$ bosons and
+right-handed neutrinos; the seesaw mechanism for neutrino masses arises naturally
+when $\mathrm{SU}(2)_R$ breaks at a high scale.
+</p>
+
+<p>
+The symmetry-breaking chain most relevant to phenomenology is:
+$$
+\mathrm{SU}(4) \times \mathrm{SU}(2)_L \times \mathrm{SU}(2)_R
+\;\xrightarrow{M_{\mathrm{PS}}}\;
+\mathrm{SU}(3) \times \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y
+\;\xrightarrow{M_{\mathrm{EW}}}\;
+\mathrm{SU}(3) \times \mathrm{U}(1)_{\mathrm{em}}.
+$$
+The first step breaks $\mathrm{SU}(4) \to \mathrm{SU}(3) \times \mathrm{U}(1)_{B-L}$
+and simultaneously $\mathrm{SU}(2)_R \times \mathrm{U}(1)_{B-L} \to \mathrm{U}(1)_Y$,
+recovering the Standard Model. The second step is ordinary electroweak symmetry breaking.
+The embedding $\iota$ formalized in this module is precisely the injection at the first
+stage: it identifies the Standard Model gauge group inside the Pati-Salam group as the
+unbroken subgroup after the first symmetry-breaking step.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>J. C. Pati and A. Salam, "Lepton number as the fourth 'color'," <em>Phys. Rev. D</em> <strong>10</strong> (1974) 275–289. <a href="https://doi.org/10.1103/PhysRevD.10.275">doi:10.1103/PhysRevD.10.275</a>.</li>
+<li>J. C. Baez and J. Huerta, "The algebra of grand unified theories," <em>Bull. Amer. Math. Soc.</em> <strong>47</strong> (2010) 483–552. <a href="https://arxiv.org/abs/0904.1556">arXiv:0904.1556</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

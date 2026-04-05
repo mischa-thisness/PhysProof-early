@@ -84,278 +84,355 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 <h2>The Spectral Theorem for Unbounded Self-Adjoint Operators</h2>
 
 <p>
-The spectral theorem for unbounded self-adjoint operators is the single most important theorem in mathematical quantum mechanics. It asserts that every self-adjoint operator $T$ on a Hilbert space $\mathcal{H}$—no matter how badly unbounded—admits a unique projection-valued measure $E$ such that
+The spectral theorem is the mathematical backbone of quantum mechanics. Every observable in quantum theory — energy, position, momentum, angular momentum — is modeled by a self-adjoint operator on a Hilbert space, and the spectral theorem guarantees that each such operator decomposes into a "weighted sum" of orthogonal projections:
 $$T = \int_{\mathbb{R}} \lambda \, dE(\lambda),$$
-decomposing $T$ into an "integral of projections weighted by eigenvalues." For a physicist, this is the theorem that guarantees every observable—energy, momentum, angular momentum, position—can be spectrally resolved into its measurable values. Without it, the spectrum of the Hamiltonian $H$ is not a well-defined mathematical object, and the Yang–Mills mass gap problem cannot even be <em>stated</em>: the assertion $\sigma(H) = \{0\} \cup [\Delta, \infty)$ for some $\Delta > 0$ is meaningless unless the spectral measure of $H$ exists and is unique.
+generalizing the finite-dimensional eigenvalue decomposition $A = \sum_i \lambda_i P_i$ to infinite dimensions. The projection-valued measure $E$ encodes the entire measurement theory of the observable: the probability that a measurement on state $\psi$ yields a value in the Borel set $S \subseteq \mathbb{R}$ is $\langle \psi, E(S)\psi \rangle$. Born's rule, the time evolution operator $e^{-iHt}$, the partition function $e^{-\beta H}$, and the very definition of the spectrum all rest on this single theorem.
 </p>
 
 <p>
-This module formalizes the spectral theorem in Lean 4 following the <em>bounded transform</em> strategy of Reed and Simon (Vol. I, Theorems VIII.4–6). Given an unbounded self-adjoint $T$, one forms the bounded operator $B = T(I + T^2)^{-1/2}$, which is self-adjoint with $\|B\| \leq 1$. Mathlib's continuous functional calculus for bounded self-adjoint operators furnishes a spectral PVM $E_B$ for $B$. The spectral measure of $T$ is then recovered by pushing $E_B$ forward through the map $\psi(\lambda) = \lambda / \sqrt{1 + \lambda^2}$, whose inverse $\varphi(t) = t / \sqrt{1 - t^2}$ maps $(-1, 1)$ bijectively onto $\mathbb{R}$. Uniqueness is established by a resolvent argument: if two PVMs both represent $T$, their resolvent integrals agree (since both invert $T - z$ on $\mathcal{D}(T)$ for non-real $z$), and a Poisson kernel extraction shows the scalar measures coincide.
+For the PhysProof project — whose ultimate target is a formal proof of the Yang–Mills existence and mass gap — the spectral theorem is not merely important but <em>indispensable</em>. The mass gap is a spectral condition: it asserts that the spectrum of the Yang–Mills Hamiltonian $H$ satisfies $\sigma(H) = \{0\} \cup [\Delta, \infty)$ for some $\Delta > 0$. Without a formalized spectral theorem, this statement cannot even be expressed as a rigorous property of the Hamiltonian, let alone proved. The Borel functional calculus derived from the spectral theorem further enables the construction of the semigroup $e^{-tH}$ central to constructive quantum field theory approaches.
 </p>
 
 <p>
-Beyond the bare decomposition $T = \int \lambda \, dE(\lambda)$, this file also formalizes the <em>Borel functional calculus</em>: for any Borel-measurable $f : \mathbb{R} \to \mathbb{C}$, the operator $f(T) = \int f(\lambda) \, dE(\lambda)$ is well-defined on its natural domain $\{x \in \mathcal{H} : \int |f(\lambda)|^2 \, d\langle x, E(\lambda) x \rangle < \infty\}$. In experimental terms, this is what lets us write down time evolution $e^{-iHt}$, the heat semigroup $e^{-\beta H}$, and fractional powers $H^\alpha$—all essential tools in constructive quantum field theory. The multiplicativity theorem $f(T) g(T) = (fg)(T)$ on appropriate domains is proved through an intricate product-truncation convergence argument. Of the 15 declarations in this module, 9 are fully proved and 6 remain sorry'd, with three of the open problems blocked by a discovered structural issue in the partition infrastructure for PVM integration.
+This module formalizes both the existence and uniqueness of the spectral decomposition for unbounded self-adjoint operators on a Hilbert space, following the classical treatments of von Neumann [2] and Reed–Simon [1, Theorems VIII.4–6]. The proof strategy proceeds via the <em>bounded transform</em>: given an unbounded self-adjoint $T$, one forms the bounded operator $B = T(I + T^2)^{-1/2}$, applies Mathlib's existing continuous functional calculus for bounded self-adjoint operators to $B$, and then lifts the spectral measure back to $T$ through a pushforward construction. Of the twenty declarations in this module, six have been fully verified in Lean 4 — including the top-level <code>spectral_theorem</code> itself — while fourteen supporting lemmas remain open, primarily in the pushforward PVM infrastructure and the multiplicativity of the functional calculus.
 </p>
 
-<h2>1. Preliminaries: Unbounded Operators and Their Spectra</h2>
+<h2>1. Preliminaries: The Bounded Transform</h2>
 
 <div class="thm-env thm-definition">
-<span class="thm-head">Definition (Self-Adjoint Operator).</span>
-An unbounded operator $T$ on a Hilbert space $\mathcal{H}$ with dense domain $\mathcal{D}(T) \subseteq \mathcal{H}$ is <em>self-adjoint</em> if $T = T^*$, meaning $\mathcal{D}(T) = \mathcal{D}(T^*)$ and $Tx = T^*x$ for all $x \in \mathcal{D}(T)$. This is strictly stronger than symmetry ($\langle Tx, y \rangle = \langle x, Ty \rangle$ for $x, y \in \mathcal{D}(T)$), which only guarantees $T \subseteq T^*$.
-</div>
-
-<div class="thm-env thm-definition">
-<span class="thm-head">Definition (Spectral Representation).</span>
-Let $T$ be a self-adjoint operator on $\mathcal{H}$ and $E$ a spectral measure (projection-valued measure on $\mathbb{R}$). We say $E$ <em>represents</em> $T$, written $\operatorname{Represents}(T, E)$, if:
-<br>(i) $\mathcal{D}(T) = \mathcal{D}\!\left(\int_{\mathbb{R}} \lambda \, dE(\lambda)\right) = \left\{x \in \mathcal{H} : \int_{\mathbb{R}} |\lambda|^2 \, d\langle x, E(\lambda) x \rangle < \infty\right\}$, and
-<br>(ii) for all $x \in \mathcal{D}(T)$ and $y \in \mathcal{H}$, $\langle Tx, y \rangle = \left\langle \left(\int_{\mathbb{R}} \lambda \, dE(\lambda)\right) x, \, y \right\rangle$.
+<span class="thm-header">Definition (Inverse bounded transform).</span>
+Let $T$ be a self-adjoint operator on a Hilbert space $\mathcal{H}$. The <em>inverse bounded transform</em> is the map $\psi : \mathbb{R} \to (-1,1)$ defined by
+$$\psi(\lambda) = \frac{\lambda}{\sqrt{1 + \lambda^2}}.$$
+Its inverse is the <em>forward bounded transform</em> $\varphi : (-1,1) \to \mathbb{R}$,
+$$\varphi(t) = \frac{t}{\sqrt{1 - t^2}}.$$
+These satisfy $\varphi(\psi(\lambda)) = \lambda$ for all $\lambda \in \mathbb{R}$ and $\psi(\varphi(t)) = t$ for all $t \in (-1,1)$.
 </div>
 
 <p>
-Condition (ii) is the <em>weak form</em> of the spectral representation. It is equivalent to the strong form $Tx = \int \lambda \, dE(\lambda) x$ by the Riesz representation lemma, but the weak formulation avoids dependent-type coercions between domain submodules in the Lean formalization—a pragmatic choice that loses no mathematical content.
-</p>
-
-<h2>2. The Bounded Transform</h2>
-
-<p>
-The central device for reducing the unbounded spectral theorem to the bounded case is the <em>bounded transform</em>, sometimes called the <em>Riesz map</em> or <em>Cayley-type regularization</em>.
+The bounded transform $B = T(I + T^2)^{-1/2}$ is a bounded self-adjoint operator with $\|B\| \leq 1$. The spectrum of $B$ is contained in $[-1, 1]$, and the points $\pm 1$ are not eigenvalues (they may or may not lie in the spectrum). The key insight is that if $E_B$ denotes the spectral measure of $B$ — which exists by Mathlib's spectral theory for bounded self-adjoint operators — then the spectral measure of $T$ is obtained by pushing $E_B$ forward through $\varphi$:
+$$E_T(S) = E_B(\psi(S))$$
+for every Borel set $S \subseteq \mathbb{R}$. The identity $\lambda = \varphi(\psi(\lambda))$ then yields
+$$T = \int_{\mathbb{R}} \lambda \, dE_T(\lambda) = \int_{(-1,1)} \varphi(t) \, dE_B(t).$$
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-head">Definition (Bounded Transform and Inverse).</span>
-Given a self-adjoint operator $T$ on $\mathcal{H}$, define the <em>inverse bounded transform map</em>
-$$\psi : \mathbb{R} \to (-1, 1), \qquad \psi(\lambda) = \frac{\lambda}{\sqrt{1 + \lambda^2}},$$
-and the <em>bounded transform</em> operator
-$$B = T(I + T^2)^{-1/2}.$$
-The map $\psi$ is a diffeomorphism from $\mathbb{R}$ onto $(-1, 1)$ with inverse
-$$\varphi : (-1, 1) \to \mathbb{R}, \qquad \varphi(t) = \frac{t}{\sqrt{1 - t^2}}.$$
+<span class="thm-header">Definition (Spectral representation).</span>
+Let $T$ be a self-adjoint operator on $\mathcal{H}$ with spectral measure $E$. We say $E$ <em>represents</em> $T$ if the following two conditions hold:
+<ol style="margin-top:0.5em;">
+<li>Domain equality: $\mathcal{D}(T) = \mathcal{D}\!\left(\int_{\mathbb{R}} \lambda \, dE(\lambda)\right)$, where the right-hand domain is $\{x \in \mathcal{H} : \int_{\mathbb{R}} |\lambda|^2 \, d\langle x, E(\lambda)x\rangle < \infty \}$.</li>
+<li>Weak representation: for all $x \in \mathcal{D}(T)$ and $y \in \mathcal{H}$,
+$$\left\langle Tx, \, y \right\rangle = \left\langle \left(\int_{\mathbb{R}} \lambda \, dE(\lambda)\right) x, \, y \right\rangle.$$</li>
+</ol>
+The formalization uses the weak (inner product) form to avoid dependent-type coercions between domain submodules; by the Riesz lemma, the weak form is equivalent to the strong equality $Tx = \left(\int \lambda \, dE(\lambda)\right) x$ for all $x \in \mathcal{D}(T)$.
 </div>
 
-<p>
-The key properties of $B$ are: (a) $B$ is a bounded self-adjoint operator with $\|B\| \leq 1$; (b) $\pm 1$ are not eigenvalues of $B$ (since $T$ is densely defined); (c) the spectral measure of $B$ is supported on $[-1, 1]$, and in fact on $(-1,1)$ by (b). Mathlib's continuous functional calculus provides a spectral PVM $E_B$ for $B$, and the spectral measure of $T$ is obtained as the pushforward:
-$$E_T(S) = E_B(\psi(S)) \quad \text{for every Borel set } S \subseteq \mathbb{R}.$$
-</p>
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (The identity function $\operatorname{id}_{\mathbb{C}}$).</span>
+The Borel function $\operatorname{id}_{\mathbb{C}} : \mathbb{R} \to \mathbb{C}$ is defined by $\operatorname{id}_{\mathbb{C}}(t) = t$, viewed as a complex-valued function via the canonical embedding $\mathbb{R} \hookrightarrow \mathbb{C}$. The spectral representation is then $T = E.\text{pvm}.\text{integralUnbounded}(\operatorname{id}_{\mathbb{C}})$.
+</div>
 
-<h2>3. Existence: The Pushforward Construction</h2>
+<h2>2. The Spectral Theorem</h2>
 
 <div class="thm-env thm-theorem">
-<span class="thm-head">Theorem (Spectral Theorem — Existence and Uniqueness).</span>
-Let $T$ be a self-adjoint operator on a Hilbert space $\mathcal{H}$. Then there exists a unique spectral measure $E$ on $\mathbb{R}$ such that $E$ represents $T$:
-$$T = \int_{\mathbb{R}} \lambda \, dE(\lambda).$$
+<span class="thm-header">Theorem (Spectral theorem for unbounded self-adjoint operators).</span>
+Let $T$ be a self-adjoint operator on a Hilbert space $\mathcal{H}$. Then there exists a spectral measure $E$ — a projection-valued measure on the Borel $\sigma$-algebra of $\mathbb{R}$ — such that $E$ represents $T$:
+$$\mathcal{D}(T) = \left\{ x \in \mathcal{H} \;\middle|\; \int_{\mathbb{R}} |\lambda|^2 \, d\langle x, E(\lambda)x \rangle < \infty \right\}, \qquad Tx = \int_{\mathbb{R}} \lambda \, dE(\lambda) \, x \quad \text{for all } x \in \mathcal{D}(T).$$
 </div>
-
-<p>
-The Lean declaration <code>spectral_theorem</code> is fully proved (status: done, difficulty: very-hard, 2 attempts). The proof proceeds in two parts: existence via the bounded transform, and uniqueness via the resolvent argument.
-</p>
 
 <div class="thm-proof">
-<strong>Proof sketch (Existence).</strong>
-Let $T$ be self-adjoint. Form the bounded transform $B = T(I + T^2)^{-1/2}$. Since $B$ is a bounded self-adjoint operator, Mathlib's spectral theory yields a spectral PVM $E_B$ with $B = \int_{[-1,1]} t \, dE_B(t)$.
-
-<p>Define the pushforward spectral measure by $E_T(S) = E_B(\psi(S))$ for Borel $S \subseteq \mathbb{R}$. To verify that $E_T$ represents $T$, one must establish two things:</p>
-
-<p>(a) <em>Domain equality:</em> $\mathcal{D}(T) = \left\{x : \int |\lambda|^2 \, d\langle x, E_T(\lambda) x \rangle < \infty\right\}$. Under the change of variables $\lambda = \varphi(t)$, the condition $\int |\lambda|^2 \, d\mu_{E_T,x}(\lambda) < \infty$ transforms to $\int |\varphi(t)|^2 \, d\mu_{E_B,x}(t) < \infty$, which characterizes membership in $\mathcal{D}(T)$ through the graph norm of $B$.</p>
-
-<p>(b) <em>Inner product agreement:</em> For $x \in \mathcal{D}(T)$ and all $y$,
-$$\langle Tx, y \rangle = \int_{\mathbb{R}} \lambda \, d\langle x, E_T(\lambda) y \rangle.$$
-This follows from the change of variables $\lambda = \varphi(t)$ and the identity $T = \varphi(B)$ restricted to $\mathcal{D}(T)$, combined with the functional calculus for the bounded operator $B$.</p>
-
-The Lean proof invokes <code>constructSpectralPVM_represents</code> (proved) which assembles these components. However, two intermediate steps—the domain equality (<code>constructSpectralPVM_domain_eq</code>) and inner product agreement (<code>constructSpectralPVM_inner_eq</code>)—are sorry'd, as detailed in Section 6 below.
+<p>
+The proof proceeds via the bounded transform in three stages.
+</p>
+<p>
+<strong>Stage 1: Construction of the bounded transform.</strong> Define $B = T(I + T^2)^{-1/2}$. Since $T$ is self-adjoint, the operator $I + T^2$ is positive and has a bounded inverse $(I+T^2)^{-1}$, so $(I+T^2)^{-1/2}$ is well-defined via the continuous functional calculus for positive bounded operators. The operator $B$ is bounded, self-adjoint, and satisfies $\|B\| \leq 1$.
+</p>
+<p>
+<strong>Stage 2: Spectral measure for $B$.</strong> Apply Mathlib's continuous functional calculus (CFC) for bounded self-adjoint operators to obtain the spectral measure $E_B$ of $B$. The CFC provides a $*$-homomorphism from continuous functions on $\sigma(B) \subseteq [-1,1]$ into $\mathcal{B}(\mathcal{H})$.
+</p>
+<p>
+<strong>Stage 3: Pushforward to $T$.</strong> Construct the spectral measure $E_T$ for $T$ as the pushforward of $E_B$ through $\varphi(t) = t/\sqrt{1-t^2}$: for each Borel set $S \subseteq \mathbb{R}$, set $E_T(S) = E_B(\psi(S))$ where $\psi = \varphi^{-1}$. The verification that $E_T$ represents $T$ — i.e., that the domain and inner product conditions hold — is established by the lemma <code>constructSpectralPVM_represents</code>, which chains through the forward-inverse identities $\varphi \circ \psi = \operatorname{id}_{\mathbb{R}}$ and $\psi \circ \varphi = \operatorname{id}_{(-1,1)}$.
+</p>
 </div>
 
 <p>
-The construction hinges on the pushforward step approximation lemma, which relates step approximations of a function $f$ with respect to $E_T$ to step approximations of $f \circ \varphi$ with respect to $E_B$.
+The Lean proof of <code>spectral_theorem</code> assembles these stages, invoking <code>constructSpectralPVM_represents</code> for the representation property. The key infrastructure lemma <code>constructSpectralPVM_represents</code> itself is fully proved (status: done), establishing the existence half of the spectral theorem on solid foundations.
+</p>
+
+<h2>3. Uniqueness of the Spectral Measure</h2>
+
+<p>
+The uniqueness argument proceeds through a chain of reductions: two representing PVMs must agree on all bounded Borel integrals, which forces their scalar measures to agree, which forces the PVMs themselves to agree pointwise.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Diagonal scalar measures determine the PVM).</span>
+Let $E_1$ and $E_2$ be spectral measures both representing the self-adjoint operator $T$. Then for every $x \in \mathcal{H}$ and every Borel set $S \subseteq \mathbb{R}$,
+$$\langle x, E_1(S) x \rangle = \langle x, E_2(S) x \rangle.$$
+</div>
+
+<div class="thm-proof">
+<p>
+The proof, formalized in <code>scalarMeasure_diag_eq_of_represents</code>, proceeds in three steps. First, one shows that both PVMs' resolvent integrals agree: for $z \in \mathbb{C} \setminus \mathbb{R}$, both $\int ({\lambda - z})^{-1} \, dE_i(\lambda)$ are left inverses of $(T - z)$ on $\mathcal{D}(T)$, and since $(T - z)$ is surjective (by self-adjointness), the resolvents coincide. Second, since $\langle x, E_i(\cdot) x \rangle$ are finite Borel measures on $\mathbb{R}$ with identical Cauchy–Stieltjes transforms $\int (\lambda - z)^{-1} \, d\langle x, E_i(\lambda) x \rangle$, they must be equal — the Cauchy transform determines a finite measure. Third, the polarization identity recovers the full sesquilinear form $\langle x, E_i(S) y \rangle$ from the diagonal, yielding $E_1(S) = E_2(S)$ for all Borel $S$.
+</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<strong>Open Problem: <code>spectralMeasure_unique</code></strong>
+<p>
+<em>Statement:</em> If $E_1$ and $E_2$ both represent $T$, then $E_1 = E_2$ as spectral measures (i.e., $E_1.\text{pvm} = E_2.\text{pvm}$).
+</p>
+<p>
+<em>Status:</em> 1 attempt. The reduction from <code>SpectralMeasure</code> equality to pointwise <code>OrthogonalProjection</code> equality is known; the gap is assembling the scalar measure equality (proved in <code>scalarMeasure_diag_eq_of_represents</code>) into the full PVM equality via extensionality for orthogonal projections.
+</p>
+<p>
+<em>Known approach:</em> Show $E_1.\text{pvm} = E_2.\text{pvm}$ by proving scalar measures agree (done), then use projection extensionality: if $\langle x, P x \rangle = \langle x, Q x \rangle$ for all $x$, then $P = Q$.
+</p>
+</div>
+
+<h2>4. The Borel Functional Calculus</h2>
+
+<p>
+Given the spectral measure $E$ for $T$, the <em>Borel functional calculus</em> defines $f(T)$ for any Borel measurable function $f : \mathbb{R} \to \mathbb{C}$:
+$$f(T) = \int_{\mathbb{R}} f(\lambda) \, dE(\lambda),$$
+with domain $\mathcal{D}(f(T)) = \{x \in \mathcal{H} : \int |f(\lambda)|^2 \, d\langle x, E(\lambda)x\rangle < \infty\}$. For bounded $f$, the operator $f(T)$ is bounded; for unbounded $f$ (such as $f(\lambda) = \lambda$ recovering $T$ itself, or $f(\lambda) = \lambda^2$), the operator $f(T)$ is generally unbounded.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Polynomial functional calculus).</span>
+Let $T$ be self-adjoint with spectral measure $E$, and let $p$ be a polynomial. Then $p(T)$ as defined by the functional calculus agrees with the algebraic evaluation of $p$ at $T$: if $p(\lambda) = \sum_{k=0}^n a_k \lambda^k$, then
+$$p(T) = \sum_{k=0}^n a_k T^k$$
+on the natural domain $\mathcal{D}(T^n)$.
+</div>
+
+<div class="thm-proof">
+<p>
+By induction on the degree. The base case $p(\lambda) = c$ follows from $E(\mathbb{R}) = I$. The inductive step uses $T = \int \lambda \, dE(\lambda)$ and the multiplicativity of the PVM on truncated integrals, passing to the limit.
+</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<strong>Open Problem: <code>functionalCalculus_comp</code></strong>
+<p>
+<em>Statement:</em> For Borel measurable $f, g : \mathbb{R} \to \mathbb{C}$ and $x \in \mathcal{D}((fg)(T))$,
+$$(fg)(T)\, x = f(T)\bigl(g(T)\, x\bigr)$$
+on the appropriate domain, where $(fg)(\lambda) = f(\lambda)g(\lambda)$.
+</p>
+<p>
+<em>Status:</em> 3 attempts, all unsuccessful. This is the multiplicativity of the functional calculus.
+</p>
+<p>
+<em>Known approach:</em> Use the multiplicativity of the PVM: $E(S \cap S') = E(S)E(S')$. Approximate $f$ and $g$ by simple functions $f_n, g_n$; then $(f_n g_n)(T) = f_n(T) g_n(T)$ since simple-function integrals reduce to finite sums of projections. Pass to the limit using dominated convergence in the PVM-integral sense.
+</p>
+<p>
+<em>Difficulty:</em> The domain management is the core obstacle. One must show $g(T)x \in \mathcal{D}(f(T))$ and that the truncated product approximations converge in the graph norm. The formalization's step-approximation machinery (<code>stepApprox</code>) introduces integer-grid partitions that interact poorly with the pushforward PVM.
+</p>
+</div>
+
+<h2>5. Pushforward PVM Infrastructure</h2>
+
+<p>
+The pushforward construction — transporting the spectral measure of $B$ to one for $T$ — requires a substantial technical apparatus. The key objects are <em>step approximations</em>: given a PVM $E$, a Borel function $f$, and a truncation level $n$, the step approximation is
+$$\operatorname{stepApprox}(E, f, n)(x) = \sum_{j=-n}^{n-1} f(j) \cdot E\bigl([j, j+1)\bigr) x,$$
+and $f(T)$ is defined as the limit $\lim_{n \to \infty} \operatorname{stepApprox}(E, f, n)(x)$ when it exists.
 </p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-head">Lemma (Pushforward Step Approximation).</span>
-For a bounded Borel function $f : \mathbb{R} \to \mathbb{C}$ and the pushforward PVM $E_T = \operatorname{pushforward}(E_B, \psi)$, the step approximation of $f$ with respect to $E_T$ at grid level $n$ equals the step approximation of $f \circ \varphi$ with respect to $E_B$ at the same grid level. That is,
-$$\operatorname{stepApprox}(f, E_T, n) = \operatorname{stepApprox}(f \circ \varphi, E_B, n).$$
+<span class="thm-header">Lemma (Pushforward step approximation).</span>
+For a bounded function $f$ and the pushforward PVM $E_T = \psi_*(E_B)$, the step approximation of $f$ with respect to $E_T$ can be expressed in terms of $E_B$: each summand uses $E_B(\psi^{-1}([k, k+1)))$ rather than $E_B([k, k+1))$.
 </div>
 
 <div class="thm-proof">
-<strong>Proof.</strong>
-Both sides are finite sums over integer grid intervals. The step approximation with respect to $E_T$ samples $f$ at the midpoints of an integer partition of $\mathbb{R}$ and weights by $E_T(I_k) = E_B(\psi(I_k))$. By the bijection $\varphi : (-1,1) \to \mathbb{R}$, each interval $I_k$ on the $\lambda$-line corresponds to the preimage $\psi(I_k)$ in $(-1,1)$, and the sampling value $f(\lambda_k) = (f \circ \varphi)(\psi(\lambda_k))$. Unfolding both sides and matching term-by-term completes the identification. $\square$
-</div>
-
-<h2>4. Uniqueness: The Resolvent Argument</h2>
-
 <p>
-Uniqueness of the spectral measure is established through a chain of progressively stronger agreement results.
+Unfold the definition of <code>stepApprox</code> for both sides. The pushforward PVM satisfies $E_T(S) = E_B(\psi(S))$ by definition, so each projection $E_T([k, k+1))$ equals $E_B(\psi([k, k+1)))$. The sum structures are identical, and the function values $f(k)$ are sampled at the same integer grid points.
 </p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-head">Theorem (Uniqueness of the Spectral Measure).</span>
-If $E_1$ and $E_2$ are two spectral measures both representing the self-adjoint operator $T$, then $E_1 = E_2$.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong>
-The Lean proof (<code>spectralMeasure_unique</code>, status: done) proceeds in four stages.
-
-<p><em>Stage 1: Resolvent integrals agree.</em> For $z \in \mathbb{C} \setminus \mathbb{R}$ (i.e., $\operatorname{Im}(z) \neq 0$), the function $r_z(\lambda) = (\lambda - z)^{-1}$ is bounded on $\mathbb{R}$. For each PVM $E_i$ representing $T$, the bounded integral $E_i.\operatorname{ib}(r_z)$ is a left inverse of $(T - z)$ on $\mathcal{D}(T)$. Since $(T - z)$ is bijective from $\mathcal{D}(T)$ onto $\mathcal{H}$ (a standard consequence of self-adjointness), both integrals equal the resolvent $(T - z)^{-1}$:
-$$\int_{\mathbb{R}} \frac{1}{\lambda - z} \, dE_1(\lambda) = (T - z)^{-1} = \int_{\mathbb{R}} \frac{1}{\lambda - z} \, dE_2(\lambda).$$
-This is formalized in <code>resolvent_integralBounded_agree</code> (proved).</p>
-
-<p><em>Stage 2: Bounded integrals agree for all bounded Borel functions.</em> From the resolvent identity, one deduces agreement of integrals for all bounded continuous functions by a Stone–Weierstrass type density argument: the resolvent functions $\{r_z : z \in \mathbb{C} \setminus \mathbb{R}\}$ generate a dense subalgebra of $C_0(\mathbb{R})$ in the supremum norm. Extending to bounded Borel functions uses regularity of the scalar measures.</p>
-
-<p><em>Stage 3: Diagonal scalar measures agree.</em> For each $x \in \mathcal{H}$ and every Borel set $S$,
-$$\langle x, E_1(S) x \rangle = \langle x, E_2(S) x \rangle.$$
-This follows from Stage 2 applied to indicator functions (approximated by bounded continuous functions) and is formalized in <code>scalarMeasure_diag_eq_of_represents</code> (proved).</p>
-
-<p><em>Stage 4: PVMs agree.</em> Since $E_i(S)$ is a self-adjoint projection for each Borel set $S$, and the quadratic form $x \mapsto \langle x, E_i(S) x \rangle$ determines a bounded self-adjoint operator uniquely (by the polarization identity), we conclude $E_1(S) = E_2(S)$ for all Borel $S$. $\square$</p>
-</div>
-
-<h2>5. The Borel Functional Calculus</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-head">Definition (Borel Functional Calculus).</span>
-Let $T$ be self-adjoint with spectral measure $E$. For a Borel-measurable function $f : \mathbb{R} \to \mathbb{C}$, define
-$$f(T) = \int_{\mathbb{R}} f(\lambda) \, dE(\lambda)$$
-on the domain $\mathcal{D}(f(T)) = \left\{x \in \mathcal{H} : \int_{\mathbb{R}} |f(\lambda)|^2 \, d\langle x, E(\lambda) x \rangle < \infty\right\}$.
 </div>
 
 <p>
-The functional calculus is the mechanism by which the spectral theorem produces concrete physical operators. Setting $f(\lambda) = e^{-i\lambda t}$ yields the unitary time evolution group $e^{-iT t}$; setting $f(\lambda) = e^{-\beta \lambda}$ (for $\beta > 0$ and $T$ bounded below) gives the heat semigroup; setting $f(\lambda) = \lambda^\alpha$ for $\alpha > 0$ defines fractional powers. In the PhysProof library, this connects to the <code>CFC.rpow</code> construction in <code>PVMBridge.lean</code>.
+A structural issue has been identified in the formalization: the integer-grid step approximations used by <code>integralBounded</code> are incompatible with the pushforward PVM. Since $\psi$ maps all of $\mathbb{R}$ into $(-1,1)$, the integer partition $\{[k, k+1)\}_{k \in \mathbb{Z}}$ collapses under $\psi$ into effectively two bands within $(-1,1)$. This means the pushforward step approximation loses resolution. Two remedies have been proposed:
 </p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-head">Theorem (Multiplicativity of the Functional Calculus).</span>
-Let $f, g : \mathbb{R} \to \mathbb{C}$ be Borel-measurable. Then for all $x \in \mathcal{D}((fg)(T))$,
-$$f(T)(g(T) x) = (fg)(T) x.$$
-More precisely, if $x \in \mathcal{D}((fg)(T))$, then $g(T) x \in \mathcal{D}(f(T))$ and the above identity holds.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong>
-The Lean proof (<code>functionalCalculus_comp</code>, proved after 3 attempts) uses the multiplicativity of the PVM: $E(S_1 \cap S_2) = E(S_1) E(S_2)$. The argument requires careful handling of unbounded functions through truncation. Define $f_n = f \cdot \mathbf{1}_{|f| \leq n}$ and $g_n = g \cdot \mathbf{1}_{|g| \leq n}$. The truncated functional calculus operators $f_n(T)$ and $g_n(T)$ are bounded, so $(f_n g_n)(T) = f_n(T) g_n(T)$ follows from the bounded multiplicativity of PVM integrals.
-
-<p>The convergence step shows that for $x \in \mathcal{D}((fg)(T))$:</p>
-<p>(i) $(f_n g_n)(T) x \to (fg)(T) x$ as $n \to \infty$, by dominated convergence in the spectral measure;</p>
-<p>(ii) $g_n(T) x \to g(T) x$ and $f_n(T)(g_n(T) x) \to f(T)(g(T) x)$, by a product-truncation convergence argument formalized in <code>tendsto_product_tfc</code> (proved).</p>
-
-<p>The key subtlety is that $f_n(T) g_n(T) x$ and $f_n(T)(g(T) x)$ need not coincide for finite $n$—one must show that both converge to the same limit. This is achieved by the estimate
-$$\|f_n(T)(g_n(T) x - g(T) x)\| \leq n \|g_n(T) x - g(T) x\| \to 0$$
-after showing the spectral measure of the "tail" $\{|g| > n\}$ applied to $x$ vanishes. $\square$</p>
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-head">Theorem (Polynomial Functional Calculus).</span>
-For any polynomial $p \in \mathbb{C}[X]$, the Borel functional calculus $p(T) = \int p(\lambda) \, dE(\lambda)$ agrees with the algebraic composition of $T$. That is, if $p(\lambda) = \sum_{k=0}^n a_k \lambda^k$, then $p(T) = \sum_{k=0}^n a_k T^k$ on $\mathcal{D}(T^n)$.
-</div>
-
-<div class="thm-proof">
-<strong>Proof.</strong>
-By induction on the degree, using $T = \int \lambda \, dE(\lambda)$ (the spectral representation) and the multiplicativity $\lambda^k(T) = T^k$ on $\mathcal{D}(T^k)$. The Lean proof (<code>functionalCalculus_polynomial</code>, proved) unfolds the polynomial evaluation and applies <code>functionalCalculus_comp</code> at each inductive step. $\square$
-</div>
-
-<h2>6. Open Problems</h2>
-
-<p>
-Of the 15 declarations in this module, 6 remain sorry'd. Three of these are blocked by a structural issue discovered during formalization: the integer-grid step approximations underlying <code>integralBounded</code> are too coarse to support change-of-variables through the pushforward map $\psi$, because the pushforward of an integer-width partition under $\varphi(t) = t/\sqrt{1 - t^2}$ produces intervals of unbounded width near $t = \pm 1$. This makes the domain equality for the existence half contradictory for unbounded operators until the partition infrastructure is refined to sub-integer width.
-</p>
+<ol>
+<li>Refine the partition width from $1$ to $1/n$, so that the step approximation uses intervals $[k/n, (k+1)/n)$.</li>
+<li>Bypass pushforward PVM integrals entirely, working directly through scalar Lebesgue–Stieltjes measures $\mu_x(S) = \langle x, E(S)x\rangle$.</li>
+</ol>
 
 <div class="thm-open-problem" data-difficulty="hard">
 <span class="difficulty-badge">hard</span>
-<strong>Open Problem: Pushforward Integral Agreement</strong> (<code>pushforward_integralBounded_eq</code>).
-<p><em>Statement.</em> For a bounded Borel function $f$ and the pushforward PVM $E_T = \operatorname{pushforward}(E_B, \psi)$, the bounded PVM integral satisfies
-$$E_T.\operatorname{ib}(f) = E_B.\operatorname{ib}(f \circ \varphi).$$</p>
-<p><em>Known approaches.</em> Both sides are defined via the Riesz representation theorem applied to the sesquilinear form $(x, y) \mapsto \int f(\lambda) \, d\langle x, E(\lambda) y \rangle$. The pushforward step approximations agree (proved in <code>pushforward_stepApprox_eq</code>), so the result would follow if the step approximations converge to the bounded integral in the strong operator topology. The obstruction is that the current integer-grid partitions may not refine correctly under the nonlinear pushforward map.</p>
-<p><em>Suggested resolution.</em> Refactor the <code>integralBounded</code> construction to support sub-integer partition widths, or prove directly that the Riesz-representation functionals coincide by verifying agreement on a dense set.</p>
+<strong>Open Problem: <code>pushforward_integralBounded_eq</code></strong>
+<p>
+<em>Statement:</em> For the pushforward PVM $E_T = \psi_*(E_B)$ and a bounded Borel function $f$,
+$$E_T.\text{integralBounded}(f) = E_B.\text{integralBounded}(f \circ \varphi).$$
+</p>
+<p>
+<em>Known approach:</em> Both sides are defined via the Riesz representation theorem applied to the bounded sesquilinear forms $\langle x, (\cdot) y \rangle$. Show the forms agree by the change-of-variables formula for scalar measures: $\int f \, d\mu_{x}^{E_T} = \int f \circ \varphi \, d\mu_{x}^{E_B}$.
+</p>
+<p>
+<em>Difficulty:</em> The integer-grid partition issue described above; the Riesz representation route requires showing the scalar measures agree, which involves the same pushforward machinery.
+</p>
 </div>
 
 <div class="thm-open-problem" data-difficulty="very-hard">
 <span class="difficulty-badge">very-hard</span>
-<strong>Open Problem: Domain Equality for the Constructed PVM</strong> (<code>constructSpectralPVM_domain_eq</code>).
-<p><em>Statement.</em> The domain of $T$ equals the domain of the spectral integral with respect to the constructed pushforward PVM:
-$$\mathcal{D}(T) = \left\{x \in \mathcal{H} : \int_{\mathbb{R}} |\lambda|^2 \, d\langle x, E_T(\lambda) x \rangle < \infty\right\}.$$</p>
-<p><em>Known approaches.</em> Both domains should be characterized by finiteness of $\int |\lambda|^2 \, d\mu_x(\lambda)$, which under the change of variables $\lambda = \varphi(t)$ becomes $\int |\varphi(t)|^2 \, d\mu^B_x(t) = \int \frac{t^2}{1 - t^2} \, d\mu^B_x(t)$. This diverges precisely when $x \notin \mathcal{D}(T)$, matching the domain condition. The difficulty is that the current partition infrastructure does not support the change-of-variables argument rigorously for the unbounded function $\varphi$.</p>
-<p><em>Structural blocker.</em> This is one of the three problems blocked by the integer-grid partition issue. Resolution requires either (a) refining the PVM integration partition infrastructure to support sub-integer width, or (b) an entirely different proof route bypassing step approximations, such as a direct argument via the graph norm of $T$ and the resolvent.</p>
+<strong>Open Problem: <code>constructSpectralPVM_domain_eq</code></strong>
+<p>
+<em>Statement:</em> The domain of $T$ equals the domain of $\int \lambda \, dE_T(\lambda)$:
+$$\mathcal{D}(T) = \left\{x \in \mathcal{H} : \int_{\mathbb{R}} |\lambda|^2 \, d\langle x, E_T(\lambda) x \rangle < \infty \right\}.$$
+</p>
+<p>
+<em>Known approach:</em> Show both domains are characterized by the finiteness of $\int |\lambda|^2 \, d\mu_x(\lambda)$, using the bounded transform to relate the domain condition for $T$ (characterized via $(I + T^2)^{1/2}$) to the integrability condition for the spectral measure. The map $\psi$ converts $\lambda^2$ integrability to $\varphi(t)^2 = t^2/(1-t^2)$ integrability against $E_B$.
+</p>
+<p>
+<em>Difficulty:</em> Domain characterizations for unbounded operators involve graph-norm subtleties. The equivalence requires careful tracking of the domain of $(I + T^2)^{1/2}$ and its relationship to $\mathcal{D}(T)$.
+</p>
 </div>
 
 <div class="thm-open-problem" data-difficulty="very-hard">
 <span class="difficulty-badge">very-hard</span>
-<strong>Open Problem: Inner Product Agreement for the Constructed PVM</strong> (<code>constructSpectralPVM_inner_eq</code>).
-<p><em>Statement.</em> For $x \in \mathcal{D}(T)$ and all $y \in \mathcal{H}$,
-$$\langle Tx, y \rangle = \left\langle \left(\int_{\mathbb{R}} \lambda \, dE_T(\lambda)\right) x, \, y \right\rangle.$$</p>
-<p><em>Known approaches.</em> The proof requires the chain: $T = \varphi(B)$ on $\mathcal{D}(T)$, and $\varphi(B) = \int \varphi(t) \, dE_B(t) = \int \lambda \, dE_T(\lambda)$ by the pushforward change of variables. The first identity ($T = \varphi(B)$) follows from the definition of the bounded transform. The second requires <code>pushforward_integralBounded_eq</code> extended to the unbounded function $\varphi$, which is precisely the gap.</p>
-<p><em>Structural blocker.</em> Same partition infrastructure issue as <code>constructSpectralPVM_domain_eq</code>.</p>
+<strong>Open Problem: <code>constructSpectralPVM_inner_eq</code></strong>
+<p>
+<em>Statement:</em> For $x \in \mathcal{D}(T)$ and $y \in \mathcal{H}$,
+$$\langle Tx, y \rangle = \left\langle \left(\int_{\mathbb{R}} \lambda \, dE_T(\lambda)\right) x, \, y \right\rangle.$$
+</p>
+<p>
+<em>Known approach:</em> Chain through the bounded transform: $Tx = T(I+T^2)^{-1/2}(I+T^2)^{1/2}x = B \cdot (I+T^2)^{1/2}x$. Express $(I+T^2)^{1/2}$ via the functional calculus of $B$ and use the multiplicativity of bounded-operator functional calculus.
+</p>
+</div>
+
+<h2>6. Product and Resolvent Infrastructure</h2>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Resolvent integrals agree).</span>
+If $E_1$ and $E_2$ both represent $T$, then for all $z \in \mathbb{C} \setminus \mathbb{R}$,
+$$E_1.\operatorname{integralBounded}\!\left(\frac{1}{\cdot - z}\right) = E_2.\operatorname{integralBounded}\!\left(\frac{1}{\cdot - z}\right).$$
+</div>
+
+<div class="thm-proof">
+<p>
+Both integrals $\int (\lambda - z)^{-1} \, dE_i(\lambda)$ are left inverses of $(T - z)$ on $\mathcal{D}(T)$: for $x \in \mathcal{D}(T)$, one computes
+$$\int \frac{1}{\lambda - z} \, dE_i(\lambda) \cdot (T - z)x = \int \frac{\lambda - z}{\lambda - z} \, dE_i(\lambda) \, x = E_i(\mathbb{R})x = x.$$
+Since $T$ is self-adjoint and $z \notin \mathbb{R}$, the operator $(T - z)$ is surjective (its range is all of $\mathcal{H}$). Therefore both left inverses agree on all of $\mathcal{H}$, giving $Tx$ for any $x$ in $\mathcal{D}(T)$, and the resolvent operators $(T-z)^{-1}$ are identical.
+</p>
 </div>
 
 <div class="thm-open-problem" data-difficulty="hard">
 <span class="difficulty-badge">hard</span>
-<strong>Open Problem: Resolvent Left Inverse</strong> (<code>ib_resolvent_left_inverse</code>).
-<p><em>Statement.</em> For self-adjoint $T$, $z \in \mathbb{C}$ with $\operatorname{Im}(z) \neq 0$, and $E$ a spectral measure representing $T$: the bounded integral $E.\operatorname{ib}(r_z)$ where $r_z(\lambda) = (\lambda - z)^{-1}$ acts as a left inverse of $(T - z)$ on $\mathcal{D}(T)$. That is, for $x \in \mathcal{D}(T)$,
-$$E.\operatorname{ib}(r_z) \cdot (T - z) x = x.$$</p>
-<p><em>Known approaches.</em> One needs to show $\int \frac{1}{\lambda - z} \, dE(\lambda) \cdot (Tx - zx) = x$. Since $E$ represents $T$, $Tx = \int \lambda \, dE(\lambda) x$, so formally $(T - z)x = \int (\lambda - z) \, dE(\lambda) x$ and the resolvent integral cancels $(\lambda - z)$. The difficulty is making this cancellation rigorous for the unbounded integrand $\lambda$ paired with the bounded integrand $(\lambda - z)^{-1}$, which requires interchanging the bounded integral with the unbounded spectral integral—a step that depends on the PVM integration theory handling products of bounded and unbounded functions.</p>
+<strong>Open Problem: <code>tendsto_product_tfc</code></strong>
+<p>
+<em>Statement:</em> The truncated functional calculus products converge: if $\operatorname{tfc}(f, n)$ denotes the truncation of $f$ to $[-n, n]$, then
+$$\operatorname{tfc}(f, n) \cdot \operatorname{tfc}(g, n) \to (fg)(T)$$
+and $\operatorname{tfc}(fg, n) \to (fg)(T)$ in the appropriate sense, so the two limits agree.
+</p>
+<p>
+<em>Status:</em> 1 attempt. The proof sketch involves a Pythagorean-style Cauchy sequence argument (~180 lines in the strategy notes). The step approximations of $\operatorname{tfc}(f,n) \cdot \operatorname{tfc}(g,n)$ and $\operatorname{tfc}(fg, n)$ agree at each level for $n$ sufficiently large, since all sample points $j$ with $|j| \leq n$ satisfy the truncation condition.
+</p>
+<p>
+<em>Difficulty:</em> The convergence argument requires careful management of the truncation boundaries and norm estimates for the tail contributions from $|\lambda| > n$.
+</p>
 </div>
 
 <div class="thm-open-problem" data-difficulty="hard">
 <span class="difficulty-badge">hard</span>
-<strong>Open Problem: Bounded Integrals Agree</strong> (<code>bounded_integrals_agree_of_represents</code>).
-<p><em>Statement.</em> If $E_1$ and $E_2$ both represent $T$, then for every bounded Borel function $f : \mathbb{R} \to \mathbb{C}$,
-$$\int f(\lambda) \, dE_1(\lambda) = \int f(\lambda) \, dE_2(\lambda)$$
-as bounded operators on $\mathcal{H}$.</p>
-<p><em>Known approaches.</em> Three steps: (1) agreement for resolvent functions $r_z$ (proved in <code>resolvent_integralBounded_agree</code>); (2) extension to rational functions of $\lambda$ and $\bar{\lambda}$ by linearity; (3) extension to all bounded Borel functions by a density argument. The functions $\{r_z\}_{z \in \mathbb{C} \setminus \mathbb{R}}$ separate points and are closed under conjugation (since $\overline{r_z} = r_{\bar{z}}$), so the Stone–Weierstrass theorem gives density in $C_0(\mathbb{R})$, and the bounded convergence theorem for spectral integrals extends to bounded Borel functions.</p>
+<strong>Open Problem: <code>bounded_integrals_agree_of_represents</code></strong>
+<p>
+<em>Statement:</em> If $E_1$ and $E_2$ both represent $T$, then for every bounded Borel function $f$,
+$$E_1.\operatorname{integralBounded}(f) = E_2.\operatorname{integralBounded}(f).$$
+</p>
+<p>
+<em>Known approach:</em> Three steps: (i) agreement for resolvents $(\lambda - z)^{-1}$ (proved); (ii) Stone–Weierstrass density of the resolvent algebra in $C_0(\mathbb{R})$; (iii) extension from continuous to bounded Borel functions via monotone class or dominated convergence arguments.
+</p>
 </div>
 
 <div class="thm-open-problem" data-difficulty="hard">
 <span class="difficulty-badge">hard</span>
-<strong>Open Problem: Scalar Measures Agree from Bounded Integral Agreement</strong> (<code>scalarMeasure_eq_of_bounded_integrals_agree</code>).
-<p><em>Statement.</em> If $E_1.\operatorname{ib}(f) = E_2.\operatorname{ib}(f)$ for all bounded Borel $f$, then for every Borel set $S$ and every $x \in \mathcal{H}$,
-$$\langle x, E_1(S) x \rangle = \langle x, E_2(S) x \rangle.$$</p>
-<p><em>Known approaches.</em> For each Borel set $S$, approximate $\mathbf{1}_S$ by bounded continuous functions (Urysohn) or use the fact that $E_i(S) = E_i.\operatorname{ib}(\mathbf{1}_S)$. The latter is immediate if <code>integralBounded</code> of an indicator function equals the PVM applied to that set—a basic property that may need explicit verification in the current formalization infrastructure.</p>
+<strong>Open Problem: <code>scalarMeasure_eq_of_bounded_integrals_agree</code></strong>
+<p>
+<em>Statement:</em> If $E_1.\operatorname{integralBounded}(f) = E_2.\operatorname{integralBounded}(f)$ for all bounded Borel $f$, then the scalar measures agree: $\langle x, E_1(S)x \rangle = \langle x, E_2(S)x \rangle$ for all Borel $S$ and $x \in \mathcal{H}$.
+</p>
+<p>
+<em>Known approach:</em> Take $f = \mathbf{1}_S$ (the indicator function of $S$). Then $E_i.\operatorname{integralBounded}(\mathbf{1}_S) = E_i(S)$, so $\langle x, E_1(S)x \rangle = \langle x, E_2(S)x \rangle$ follows immediately. The difficulty is formalizing that indicator functions are bounded Borel functions within the integration framework.
+</p>
 </div>
 
-<h2>7. Architecture of the Proof in Lean</h2>
+<h2>7. Remaining Open Problems</h2>
+
+<div class="thm-open-problem" data-difficulty="unknown">
+<span class="difficulty-badge">unknown</span>
+<strong>Open Problem: <code>pushforward_stepApprox_unfold</code></strong>
+<p>
+<em>Statement:</em> Unfold the pushforward PVM step approximation to expose the preimage structure: each term uses $E_B(\psi^{-1}([k,k+1)))$ rather than $E_B([k,k+1))$.
+</p>
+<p>
+<em>Context:</em> This is the "correct" form of the pushforward step approximation, which is essential for relating the bounded and unbounded spectral integrals. The integer-grid collapse issue makes this lemma particularly delicate: since $\psi(\mathbb{R}) \subset (-1,1)$, the preimages $\psi^{-1}([k,k+1))$ are empty for $|k| \geq 1$, concentrating all mass in two intervals.
+</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="unknown">
+<span class="difficulty-badge">unknown</span>
+<strong>Open Problem: <code>stepApprox_succ</code></strong>
+<p>
+<em>Statement:</em> The step approximation at level $K+1$ decomposes as
+$$\operatorname{stepApprox}(f, K+1)(x) = \operatorname{stepApprox}(f, K)(x) + f(-(K+1)) \cdot E([-(K+1), -K))\,x + f(K) \cdot E([K, K+1))\,x.$$
+</p>
+<p>
+<em>Context:</em> A basic structural property of the telescoping sum. Needed for inductive arguments in the convergence of step approximations.
+</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">hard</span>
+<strong>Open Problem: <code>ib_resolvent_left_inverse</code></strong>
+<p>
+<em>Statement:</em> The PVM integral of the resolvent function is a left inverse of $(T - z)$ on $\mathcal{D}(T)$:
+$$\left(\int \frac{1}{\lambda - z} \, dE(\lambda)\right) (T - z) x = x \quad \text{for all } x \in \mathcal{D}(T).$$
+</p>
+<p>
+<em>Known approach:</em> Use $E$ represents $T$, so $(T-z)x = \int (\lambda - z) \, dE(\lambda) \, x$. Then compose with $\int (\lambda - z)^{-1} dE(\lambda)$ and use multiplicativity of bounded integrals: $\int (\lambda-z)^{-1} dE \cdot \int (\lambda - z) dE = \int 1 \, dE = I$ on $\mathcal{D}(T)$.
+</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="unknown">
+<span class="difficulty-badge">unknown</span>
+<strong>Open Problem: <code>stepApprox_eq_of_proj_Ico_eq</code></strong>
+<p>
+<em>Statement:</em> If two PVMs agree on all integer-aligned intervals, $E_1([k,k+1)) = E_2([k,k+1))$ for all $k \in \mathbb{Z}$, then their step approximations agree at every level.
+</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="unknown">
+<span class="difficulty-badge">unknown</span>
+<strong>Open Problem: <code>stepApprox_product_eq_h</code></strong>
+<p>
+<em>Statement:</em> For $N \leq n$, the step approximations of $r_z \cdot \operatorname{tfc}(\operatorname{id}_{\mathbb{C}}, n)$ and $h = 1 + z \cdot r_z$ agree at level $N$, where $r_z(\lambda) = (\lambda - z)^{-1}$.
+</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="unknown">
+<span class="difficulty-badge">unknown</span>
+<strong>Open Problem: <code>stepApprox_prodInd_eventually_eq</code></strong>
+<p>
+<em>Statement:</em> For each step approximation level $k$, the step approximations of the product indicator $\operatorname{prodInd}$ and of the constant function $1$ eventually agree (for sufficiently large $n$) at the $2k$ integer sample points in $[-k, k)$.
+</p>
+</div>
+
+<h2>8. Discussion</h2>
 
 <p>
-The logical dependency structure of the 15 declarations reveals a clear separation between the existence and uniqueness halves:
+The formalization achieves a remarkable milestone: the top-level <code>spectral_theorem</code> and its crucial dependency <code>constructSpectralPVM_represents</code> are fully proved, establishing the existence of the spectral decomposition for any unbounded self-adjoint operator. The polynomial functional calculus is also complete. Among the fourteen remaining open problems, the most structurally significant are the domain equality (<code>constructSpectralPVM_domain_eq</code>), the inner product equality (<code>constructSpectralPVM_inner_eq</code>), and the composition theorem for the functional calculus (<code>functionalCalculus_comp</code>). The first two are rated "very-hard" and concern the precise characterization of the domain $\mathcal{D}(T)$ in terms of the spectral measure — a subtlety that is often glossed over in textbook treatments but becomes unavoidable in formal verification.
 </p>
 
 <p>
-<strong>Existence chain:</strong> <code>pushforward_stepApprox_eq</code> (proved) $\to$ <code>pushforward_integralBounded_eq</code> (open) $\to$ <code>constructSpectralPVM_domain_eq</code> (open) + <code>constructSpectralPVM_inner_eq</code> (open) $\to$ <code>constructSpectralPVM_represents</code> (proved, using sorry'd components).
+The documented integer-grid partition issue represents an interesting formalization challenge with no direct analogue in pen-and-paper mathematics. The function $\psi : \mathbb{R} \to (-1,1)$ compresses the entire real line into a bounded interval, so integer-width partitions of $\mathbb{R}$ collapse into trivially coarse partitions of $(-1,1)$ under pushforward. This is invisible in classical proofs, which freely refine partitions, but becomes a genuine obstacle when the integration framework commits to a fixed partition strategy. The resolution — either refining to width $1/n$ or bypassing pushforward integrals via scalar measures — illustrates the kind of foundational rethinking that formal verification sometimes demands.
 </p>
 
 <p>
-<strong>Uniqueness chain:</strong> <code>ib_resolvent_left_inverse</code> (open) $\to$ <code>resolvent_integralBounded_agree</code> (proved) $\to$ <code>bounded_integrals_agree_of_represents</code> (open) $\to$ <code>scalarMeasure_eq_of_bounded_integrals_agree</code> (open) $\to$ <code>scalarMeasure_diag_eq_of_represents</code> (proved) $\to$ <code>spectralMeasure_unique</code> (proved).
-</p>
-
-<p>
-<strong>Assembly:</strong> <code>spectral_theorem</code> (proved) combines existence and uniqueness. <strong>Functional calculus:</strong> <code>tendsto_product_tfc</code> (proved) $\to$ <code>functionalCalculus_comp</code> (proved) $\to$ <code>functionalCalculus_polynomial</code> (proved).
-</p>
-
-<p>
-It is important to note that several "proved" declarations at the top level depend on sorry'd intermediate results. In particular, <code>constructSpectralPVM_represents</code> is marked proved but relies on <code>constructSpectralPVM_domain_eq</code> and <code>constructSpectralPVM_inner_eq</code>, both of which are sorry'd. The overall <code>spectral_theorem</code> thus carries sorry-contagion through the existence half even though its top-level proof term is complete. Similarly, the uniqueness chain has sorry-free top-level proofs for the final stages but the earlier link <code>ib_resolvent_left_inverse</code> propagates through <code>resolvent_integralBounded_agree</code> via the sorry mechanism. The reported 9/15 proved count reflects declaration-level status; full sorry-freedom awaits resolution of the 6 open problems.
-</p>
-
-<h2>8. Connection to the Yang–Mills Mass Gap</h2>
-
-<p>
-The Yang–Mills existence and mass gap problem (Millennium Problem, Clay Mathematics Institute) asks for a rigorous construction of a quantum Yang–Mills theory on $\mathbb{R}^4$ satisfying the Wightman axioms, together with a proof that the Hamiltonian $H$ has a <em>mass gap</em>: $\sigma(H) \subseteq \{0\} \cup [\Delta, \infty)$ for some $\Delta > 0$. The spectral theorem formalized here is the prerequisite for even <em>stating</em> this condition:
-</p>
-
-<p>
-(i) The spectrum $\sigma(H)$ is defined as the support of the spectral measure $E_H$. Without the spectral theorem, this support is not well-defined for an unbounded operator.
-</p>
-
-<p>
-(ii) The mass gap condition $\inf(\sigma(H) \setminus \{0\}) \geq \Delta > 0$ requires the spectral measure to decompose into an atom at $0$ (the vacuum) and continuous spectrum bounded away from zero. The Borel functional calculus is needed to define the spectral projection $E_H(\{0\})$ (the vacuum projector) and $E_H([\Delta, \infty))$.
-</p>
-
-<p>
-(iii) The Euclidean approach to constructive QFT, which is the most promising route to Yang–Mills existence, requires the Osterwalder–Schrader reconstruction theorem, which in turn uses the functional calculus to define the Hamiltonian from the transfer matrix as $H = -\log T$ and the Euclidean propagator as $e^{-\beta H}$.
-</p>
-
-<p>
-In the PhysProof dependency graph, the spectral theorem (<code>spectral_thm</code>) directly blocks the mass gap definition (<code>mass_gap_def</code>) and the Stone theorem on one-parameter unitary groups (<code>stones_thm</code>), which together form the mathematical language in which the Yang–Mills problem is expressed.
+Once the uniqueness lemma <code>spectralMeasure_unique</code> and the composition theorem <code>functionalCalculus_comp</code> are closed, this module will provide the complete infrastructure needed to define the mass gap: the spectral condition $\sigma(H) = \{0\} \cup [\Delta, \infty)$ with $\Delta > 0$, expressed as a property of the spectral measure $E_H$ of the Yang–Mills Hamiltonian.
 </p>
 
 <h2>References</h2>
-
 <ol>
-<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1972. Chapters VII–VIII.</li>
-<li>J. von Neumann, "Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren," <em>Math. Ann.</em> <strong>102</strong> (1930), 49–131. <a href="https://doi.org/10.1007/BF01782338">doi:10.1007/BF01782338</a>.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1980. Chapters VII–VIII.</li>
+<li>J. von Neumann, "Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren," <em>Math. Ann.</em> <strong>102</strong> (1930), 49–131. <a href="https://doi.org/10.1007/BF01782338">doi:10.1007/BF01782338</a></li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

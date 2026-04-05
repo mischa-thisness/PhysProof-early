@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constructive QFT Validation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Constructive QFT Validation: Compile-Time Benchmarks for the Yang–Mills Pipeline</h2>
+
+<p>
+One of the most persistent challenges in mathematical physics is the gap between formal theorems and the numerical reality they purport to describe. A proof that the one-loop beta function coefficient $\beta_0$ is positive for $\mathrm{SU}(N)$ is, in isolation, a statement about a ratio of integers and $\pi^2$. But the entire edifice of asymptotic freedom — and with it, the consistency of quantum chromodynamics — rests on the specific numerical value of that coefficient matching the perturbative calculations of Gross, Wilczek, and Politzer. Likewise, the exactly solvable two-dimensional Yang–Mills theory provides a rare setting where mass gaps, transfer matrices, and Casimir operators can be computed in closed form; any formalization of constructive quantum field theory that fails to reproduce these values is internally inconsistent, regardless of how elegant its abstract structure may be.
+</p>
+
+<p>
+This module occupies an unusual position in the PhysProof library. It contains no new theorems and proves no open conjectures. Instead, it performs <em>validation</em>: it instantiates the abstract definitions developed across the constructive QFT pipeline — the beta function from the renormalization group module, the mass gap formula from the two-dimensional Yang–Mills module, the cluster expansion machinery — on specific physical parameters and verifies that the resulting numerical values match known results from the physics literature. Every <code>example</code> declaration that compiles without <code>sorry</code> constitutes a compile-time certified consistency check. The Lean kernel itself serves as the arbiter: if the definitions are wrong, the examples fail to type-check, and the file does not compile.
+</p>
+
+<p>
+The validation targets are drawn from three sources. The beta coefficient $\beta_0(\mathrm{SU}(2)) = 22/(48\pi^2) \approx 0.04647$ was first computed by Gross and Wilczek in their 1973 discovery of asymptotic freedom. The two-dimensional Yang–Mills mass gaps $\Delta(\mathrm{SU}(2), g=1) = 1$ and $\Delta(\mathrm{SU}(3), g=1) = 3/2$ follow from Migdal's 1975 exact solution via the heat kernel on the gauge group. The broader programme of mechanically auditing such sub-claims was systematized by Eriksson, whose "Master Map" identifies 29 numerical checkpoints along the route to a constructive four-dimensional $\mathrm{SU}(N)$ Yang–Mills theory. This module implements the Lean analogue of that audit.
+</p>
+
+<p>
+The significance of this approach extends beyond mere numerics. In conventional mathematics, a computation is verified by re-doing it — a process subject to the same human errors as the original. In a proof assistant, the verification is <em>mechanical</em>: the Lean kernel reduces both sides of an equation to normal form and confirms they are definitionally equal, or it applies certified decision procedures (<code>ring</code>, <code>norm_num</code>, <code>positivity</code>) whose correctness is itself formally established. This gives a qualitatively different kind of assurance. When we write <code>example : massGap_2D_SUN 1 2 = 1</code> and Lean accepts it, we know — not believe, not have high confidence, but <em>know</em> with the certainty of formal logic — that the definition of <code>massGap_2D_SUN</code> instantiated at $g = 1$, $N = 2$ reduces to $1$.
+</p>
+
+<h2>1. Beta Coefficient Verification</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (One-Loop Beta Coefficient).</span>
+For the pure $\mathrm{SU}(N)$ Yang–Mills theory, the one-loop beta function coefficient is defined by
+$$
+\beta_0(\mathrm{SU}(N)) \;=\; \frac{11N}{48\pi^2}.
+$$
+In the Lean formalization, this is the function <code>betaCoefficient_SUN : ℕ → ℝ</code> defined by <code>betaCoefficient_SUN N = 11 * N / (48 * Real.pi ^ 2)</code>.
+</div>
+
+<p>
+The coefficient $\beta_0$ governs the running of the gauge coupling at one loop. The renormalization group equation for the coupling constant $g(\mu)$ at energy scale $\mu$ reads
+$$
+\mu \frac{dg}{d\mu} = -\beta_0 \, g^3 + O(g^5).
+$$
+The positivity of $\beta_0$ — equivalently, the negativity of the full beta function at weak coupling — is the hallmark of <em>asymptotic freedom</em>: the coupling decreases at high energies, making perturbation theory increasingly reliable in the ultraviolet. This property, unique to non-abelian gauge theories in four dimensions, was the key insight of Gross and Wilczek (and independently Politzer) in 1973.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Algebraic Identity).</span>
+For each $N \in \{1, 2, 3, 5\}$, the definition unfolds to the expected rational multiple of $\pi^{-2}$:
+$$
+\beta_0(\mathrm{SU}(2)) = \frac{22}{48\pi^2}, \qquad
+\beta_0(\mathrm{SU}(3)) = \frac{33}{48\pi^2}, \qquad
+\beta_0(\mathrm{SU}(5)) = \frac{55}{48\pi^2}.
+$$
+</div>
+
+<div class="thm-proof">
+Each identity follows by unfolding the definition and applying the <code>ring</code> tactic, which decides equalities in commutative rings. Lean verifies that $11 \cdot N / (48 \cdot \pi^2) = 11N/(48\pi^2)$ by normalizing both sides of the equation to the same polynomial expression in $\pi$. No numerical approximation is involved.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Asymptotic Freedom).</span>
+For all $N \geq 1$,
+$$
+\beta_0(\mathrm{SU}(N)) > 0.
+$$
+In particular, the positivity holds for the physically relevant gauge groups $\mathrm{SU}(2)$, $\mathrm{SU}(3)$, and $\mathrm{SU}(5)$.
+</div>
+
+<div class="thm-proof">
+The proof invokes <code>betaCoefficient_SUN_pos</code>, which establishes positivity from the fact that $11$, $N$, $48$, and $\pi^2$ are all positive. The hypothesis $N \geq 1$ is discharged by <code>norm_num</code> at each instantiation. The <code>positivity</code> tactic handles the quotient of positive reals.
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Monotonicity in $N$).</span>
+$\beta_0(\mathrm{SU}(2)) < \beta_0(\mathrm{SU}(3))$. More generally, $\beta_0$ is strictly increasing in $N$.
+</div>
+
+<div class="thm-proof">
+Since $\beta_0(N) = 11N/(48\pi^2)$, the monotonicity reduces to $22 < 33$ after clearing the common positive denominator $48\pi^2$. The proof applies <code>div_lt_div_of_pos_right</code> (strict monotonicity of division by a positive constant) and discharges the numerical inequality with <code>norm_num</code>.
+</div>
+
+<p>
+The physical interpretation is that larger gauge groups exhibit stronger asymptotic freedom: the coupling runs to zero faster in the ultraviolet. For the Standard Model gauge group $\mathrm{SU}(3)_c$, the numerical value $\beta_0 \approx 0.0697$ (i.e., $33/(48\pi^2)$) governs the logarithmic decrease of $\alpha_s(\mu)$ and is confirmed by deep inelastic scattering experiments to high precision.
+</p>
+
+<h2>2. Two-Dimensional Yang–Mills: Mass Gap and Transfer Matrix</h2>
+
+<p>
+Two-dimensional Yang–Mills theory on a compact surface is one of the few interacting quantum field theories that can be solved exactly. The theory has no propagating degrees of freedom — there are no transverse polarizations in two dimensions — but it retains a non-trivial Hilbert space structure indexed by representations of the gauge group. The mass gap, defined as the difference between the two lowest eigenvalues of the transfer matrix (Hamiltonian on a spatial circle), admits a closed-form expression.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (2D Yang–Mills Mass Gap).</span>
+For gauge group $\mathrm{SU}(N)$ at coupling $g$, the mass gap is
+$$
+\Delta(g, N) \;=\; \frac{g^2 N}{2}.
+$$
+For $\mathrm{SU}(2)$ specifically, $\Delta_{\mathrm{SU}(2)}(g) = g^2$.
+</div>
+
+<p>
+The formula $\Delta = g^2 N / 2$ arises from the quadratic Casimir of the adjoint representation. The transfer matrix on a lattice of spacing $a$ has eigenvalues $\lambda_j = \exp(-a \, C_2(j))$, where $C_2(j)$ is the quadratic Casimir of the $j$-th representation. The mass gap is $-\log(\lambda_1/\lambda_0) = C_2(\text{adj}) - C_2(\text{trivial})$, which for $\mathrm{SU}(2)$ equals $j(j+1)|_{j=1} - 0 = 2$, and in the continuum normalization with coupling $g$ becomes $g^2$.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Definitional Equalities).</span>
+The following hold as definitional equalities (verified by <code>rfl</code> or <code>norm_num</code> after unfolding):
+<br/>
+(i) $\Delta_{\mathrm{SU}(2)}(g) = g^2$ for all $g \in \mathbb{R}$,
+<br/>
+(ii) $\Delta(g, 2) = \Delta_{\mathrm{SU}(2)}(g)$,
+<br/>
+(iii) $\Delta(g, 3) = 3g^2/2$,
+<br/>
+(iv) $\Delta(1, 2) = 1$, $\;\Delta(2, 2) = 4$, $\;\Delta(1, 3) = 3/2$, $\;\Delta(2, 3) = 6$.
+</div>
+
+<div class="thm-proof">
+Statement (i) is proved by <code>rfl</code>: the definitions <code>massGap_2D_SU2 g</code> and <code>g ^ 2</code> reduce to the same term. Statement (ii) invokes the compatibility lemma <code>massGap_2D_SU2_eq</code>. Statement (iii) uses the specialization lemma <code>massGap_2D_SU3</code>. The numerical values in (iv) are established by unfolding <code>massGap_2D_SUN</code> and applying <code>norm_num</code>, which performs certified rational arithmetic.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Quadratic Casimir for $\mathrm{SU}(2)$).</span>
+For the spin-$j$ representation of $\mathrm{SU}(2)$, the quadratic Casimir operator has eigenvalue
+$$
+C_2(j) = j(j+1).
+$$
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Casimir Values and Gap).</span>
+$C_2(0) = 0$, $\;C_2(1) = 2$, $\;C_2(2) = 6$, $\;C_2(3) = 12$.
+The Casimir gap — the difference between the adjoint ($j=1$) and trivial ($j=0$) eigenvalues — satisfies
+$$
+C_2(1) - C_2(0) = 2.
+$$
+</div>
+
+<div class="thm-proof">
+The Casimir values are verified by unfolding <code>quadraticCasimir_SU2</code> and simplifying with <code>simp</code> and <code>ring</code>. The gap identity is the lemma <code>casimir_gap_SU2</code>.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Transfer Matrix Eigenvalues).</span>
+The transfer matrix of 2D $\mathrm{SU}(2)$ Yang–Mills on a lattice has eigenvalues indexed by spin $j \in \mathbb{N}$:
+$$
+\lambda_j(g) = \exp\!\big(-g^2 \, C_2(j)\big) = \exp\!\big(-g^2 \, j(j+1)\big).
+$$
+In particular, $\lambda_0(g) = 1$ (the vacuum) and $\lambda_1(g) = e^{-g^2}$ (the adjoint).
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Transfer Matrix–Mass Gap Consistency).</span>
+For all $g \in \mathbb{R}$,
+$$
+-\log\!\left(\frac{\lambda_1(g)}{\lambda_0(g)}\right) = \Delta_{\mathrm{SU}(2)}(g).
+$$
+That is, the mass gap computed from the transfer matrix spectrum agrees with the direct formula $\Delta = g^2$.
+</div>
+
+<div class="thm-proof">
+We have $\lambda_0(g) = 1$ and $\lambda_1(g) = e^{-g^2}$, so $\lambda_1/\lambda_0 = e^{-g^2}$. Then $-\log(e^{-g^2}) = g^2 = \Delta_{\mathrm{SU}(2)}(g)$. In Lean, this is the lemma <code>transferMatrix_gap_eq_massGap</code>, which chains the identities <code>transferMatrixEigenvalue_SU2_adjoint</code> and the logarithm–exponential cancellation from Mathlib.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Positivity and Scaling).</span>
+(i) For $g > 0$ and $N \geq 1$, $\;\Delta(g, N) > 0$.
+<br/>
+(ii) For fixed $g > 0$, $\;\Delta(g, N)$ is strictly increasing in $N$. In particular, $\Delta(1, 2) < \Delta(1, 3)$.
+</div>
+
+<div class="thm-proof">
+(i) follows from <code>massGap_2D_SUN_pos</code>: since $g^2 > 0$ and $N \geq 1$, the product $g^2 N / 2$ is positive. (ii) is <code>massGap_2D_SUN_linear_in_N</code>, which uses the linearity of the formula in $N$ and the strict ordering $2 < 3$.
+</div>
+
+<p>
+The physical content of the scaling result is that the mass gap grows with $N$ at fixed coupling — a feature sometimes called "large-$N$ enhancement." In the 't Hooft limit ($N \to \infty$ with $g^2 N$ held fixed), the mass gap remains finite, consistent with the survival of a mass gap in the planar limit.
+</p>
+
+<h2>3. Lie-Theoretic Constants: Bakry–Émery Curvature and Killing Form</h2>
+
+<p>
+Beyond the directly physical quantities (beta coefficients, mass gaps), the constructive QFT pipeline relies on several Lie-theoretic constants that enter through functional-analytic bounds. Two of the most important are the Bakry–Émery curvature of the heat kernel on the gauge group and the Killing form coefficient.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Bakry–Émery Curvature).</span>
+The Bakry–Émery curvature of the heat semigroup on $\mathrm{SU}(N)$, equipped with its bi-invariant metric, is
+$$
+\rho(\mathrm{SU}(N)) = \frac{N}{4}.
+$$
+This curvature lower bound governs the log-Sobolev inequality on the group manifold.
+</div>
+
+<p>
+The Bakry–Émery condition $\Gamma_2(f) \geq \rho \, \Gamma(f)$ — where $\Gamma$ and $\Gamma_2$ are the carré du champ and its iterate — implies the log-Sobolev inequality with constant $C_{\mathrm{LS}} = 1/(2\rho)$. For $\mathrm{SU}(N)$, the curvature $\rho = N/4$ comes from the Ricci curvature of the bi-invariant metric, which is proportional to the Killing form. The resulting log-Sobolev inequality is a key input to the cluster expansion: it controls the decay of correlations and ensures that the Kotecký–Preiss criterion can be satisfied for sufficiently small coupling.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Killing Form Coefficient).</span>
+The Killing form of $\mathfrak{su}(N)$ satisfies $B(X, Y) = 2N \, \operatorname{tr}(X^* Y)$. The coefficient
+$$
+B(\mathrm{SU}(N)) = 2N
+$$
+normalizes the quadratic Casimir and enters the relationship between the abstract Lie-algebraic inner product and the trace in the fundamental representation.
+</div>
+
+<p>
+The module also records the fourth Haar moment $\mu_4 = 2$ for all $\mathrm{SU}(N)$ with $N \geq 2$, and verifies positivity of the Kotecký–Preiss margin for physical parameters. These constants, while individually elementary, serve as the numerical "glue" connecting the abstract functional-analytic framework to concrete gauge theories. Their compile-time verification ensures that no transcription error can propagate through the pipeline.
+</p>
+
+<h2>4. Methodological Significance</h2>
+
+<p>
+The approach taken in this module — exhaustive compile-time instantiation of abstract definitions — represents a distinctive methodology in formalized mathematics. We highlight three aspects.
+</p>
+
+<p>
+<strong>Definitional reduction vs. propositional proof.</strong> Many of the checks in this file are verified by <code>rfl</code>, meaning that both sides of the equation reduce to the <em>same term</em> under the Lean kernel's definitional reduction rules. This is a stronger property than mere provability: it means the equality holds by the definitions themselves, without invoking any axioms or lemmas. When <code>rfl</code> does not suffice (e.g., for inequalities or identities involving $\pi$), the file uses certified decision procedures: <code>ring</code> for polynomial identities, <code>norm_num</code> for numerical arithmetic, and <code>positivity</code> for positivity of expressions built from positive ingredients.
+</p>
+
+<p>
+<strong>Consistency as a test suite.</strong> The Eriksson "Master Map" programme identifies a set of numerical checkpoints that any purported proof of the Yang–Mills mass gap must satisfy. The Python implementation checks these numerically, with floating-point arithmetic and tolerances. This module provides the Lean analogue: <em>exact</em> symbolic verification. The tradeoff is that certain comparisons involving transcendental numbers (e.g., verifying that $22/(48\pi^2) \approx 0.04647$) require bounds on $\pi$ from Mathlib's special functions library, and some of these are left as <code>sorry</code> in the broader library where the requisite Mathlib API is still maturing. Within this file, however, all examples compile without <code>sorry</code>.
+</p>
+
+<p>
+<strong>Modular trust.</strong> Each <code>example</code> declaration in Lean is independently checkable. A reader need not trust the entire PhysProof library to verify a single line: they can inspect the definition of <code>betaCoefficient_SUN</code>, confirm its type signature, and check that the <code>ring</code> tactic closes the goal. This granularity of trust is a feature that traditional mathematical exposition lacks. The module as a whole thus serves as both a regression test for the library's definitions and a human-readable audit trail of the numerical content of those definitions.
+</p>
+
+<h2>5. Summary of Validated Benchmarks</h2>
+
+<p>
+The following table summarizes all compile-time validated benchmarks in this module.
+</p>
+
+<p>
+<strong>Beta Coefficients:</strong>
+$$
+\begin{array}{lll}
+\beta_0(\mathrm{SU}(1)) = 11/(48\pi^2) & \quad & \text{(degenerate case)} \\
+\beta_0(\mathrm{SU}(2)) = 22/(48\pi^2) \approx 0.04647 & \quad & \text{(electroweak)} \\
+\beta_0(\mathrm{SU}(3)) = 33/(48\pi^2) \approx 0.06971 & \quad & \text{(QCD)} \\
+\beta_0(\mathrm{SU}(5)) = 55/(48\pi^2) \approx 0.11618 & \quad & \text{(GUT)}
+\end{array}
+$$
+All verified positive. Monotonicity $\beta_0(2) < \beta_0(3)$ verified.
+</p>
+
+<p>
+<strong>2D Yang–Mills Mass Gaps:</strong>
+$$
+\begin{array}{ll}
+\Delta(1, 2) = 1, & \Delta(2, 2) = 4, \\
+\Delta(1, 3) = 3/2, & \Delta(2, 3) = 6.
+\end{array}
+$$
+All verified positive. Linear scaling in $N$ verified. Transfer matrix consistency verified: $-\log(\lambda_1/\lambda_0) = \Delta$ for $\mathrm{SU}(2)$.
+</p>
+
+<p>
+<strong>Casimir Values:</strong>
+$$
+C_2(0) = 0, \quad C_2(1) = 2, \quad C_2(2) = 6, \quad C_2(3) = 12.
+$$
+Casimir gap $C_2(1) - C_2(0) = 2$ verified.
+</p>
+
+<p>
+<strong>Lie-Theoretic Constants:</strong>
+$$
+\rho(\mathrm{SU}(N)) = N/4, \qquad B(\mathrm{SU}(N)) = 2N, \qquad \mu_4(\mathrm{SU}(N)) = 2 \;\text{ for } N \geq 2.
+$$
+</p>
+
+<p>
+Every entry in the table corresponds to an <code>example</code> in the Lean source that compiles without <code>sorry</code>. The module contains zero open problems: all declarations are fully proved, and the file serves purely as a validation layer for definitions established in upstream modules.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>D. J. Gross and F. Wilczek, "Ultraviolet behavior of non-abelian gauge theories," <em>Phys. Rev. Lett.</em> <strong>30</strong> (1973), 1343–1346. doi:10.1103/PhysRevLett.30.1343.</li>
+<li>A. A. Migdal, "Recursion equations in gauge field theories," <em>Zh. Eksp. Teor. Fiz.</em> <strong>69</strong> (1975), 810–822. (English translation: <em>Sov. Phys. JETP</em> <strong>42</strong> (1975), 413.) See also <em>Phys. Lett. B</em> <strong>69</strong> (1977), 109. doi:10.1016/0370-2693(75)90587-6.</li>
+<li>R. Kotecký and D. Preiss, "Cluster expansion for abstract polymer models," <em>Commun. Math. Phys.</em> <strong>103</strong> (1986), 491–498.</li>
+<li>T. Balaban, "Renormalization group approach to lattice gauge field theories. I. Generation of effective actions in a small field approximation and a coupling constant renormalization in four dimensions," <em>Commun. Math. Phys.</em> <strong>109</strong> (1987), 249–301.</li>
+<li>J. Eriksson, "Master Map audit paper," viXra:2602.0117v2.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

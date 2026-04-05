@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Physics & Spacetime Noise — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Digital Physics and Spacetime Noise: Formalizing the Holometer Null Result</h2>
+
+<p>
+John Archibald Wheeler's provocative dictum "It from Bit" — the idea that every particle, every field of force, even the spacetime continuum itself, derives its function, its meaning, its very existence from binary choices — remains one of the most radical proposals in theoretical physics. If spacetime is not a smooth continuum but instead emerges from an underlying discrete information-processing substrate, then at sufficiently small scales one might expect to observe a kind of graininess: a jitter or noise arising from the ticking of a fundamental digital clock. The natural scale for such effects is the Planck length, $l_P \approx 1.616 \times 10^{-35}$ m, where quantum gravitational effects are expected to become important.
+</p>
+
+<p>
+This is not merely philosophical speculation. A specific class of models — holographic noise models, inspired by 't Hooft's holographic principle and elaborated by Hogan and others — predicts that the holographic encoding of spatial information onto boundary surfaces should produce observable correlations in the positions of macroscopic bodies. These correlations would manifest as a characteristic noise spectrum in sufficiently sensitive interferometers, distinct from shot noise, thermal noise, and seismic backgrounds. The predicted noise power spectral density scales as $S_x(f) \sim l_P c / (2\pi)$, a quantity independent of frequency and determined entirely by fundamental constants.
+</p>
+
+<p>
+The Fermilab Holometer, designed and operated by Aaron Chou and collaborators, was purpose-built to test this prediction. It consisted of a pair of co-located, 40-meter, power-recycled Michelson interferometers whose outputs were cross-correlated to search for the predicted holographic signal. The key insight was that genuine holographic noise — arising from the fundamental structure of spacetime — should be correlated between two interferometers occupying the same spatial volume, while instrumental noise sources would be uncorrelated. After accumulating approximately 704 hours of science-quality data, the Holometer collaboration reported in 2016: <em>no evidence of holographic noise</em>. The cross-spectral density was consistent with zero at all measured frequencies, ruling out the specific holographic noise models that motivated the experiment.
+</p>
+
+<p>
+This module in the PhysProof library encodes these experimental facts and formalizes their logical consequences. It does not attempt to formalize the full quantum-gravitational theory behind holographic noise predictions — that would require the apparatus of the later pregeometry modules. Instead, it takes the empiricist's path: encode the measured values, state what consistency means in precise terms, and prove that the data are consistent with the predicted bounds. The formalization serves as a template for how PhysProof treats experimental validation of speculative physics: one defines a <code>TestablePrediction</code>, supplies a <code>Measurement</code>, and proves (or fails to prove) <code>isConsistent</code>.
+</p>
+
+<h2>1. Experimental Data as Formal Objects</h2>
+
+<p>
+The first task is to encode the relevant physical measurements as elements of the <code>Measurement</code> structure. PhysProof's <code>Measurement</code> type packages an experimental result with its metadata: a name, source, DOI, year, central value, uncertainty, a proof that the uncertainty is non-negative, and a physical dimension tag. This structure supports clean rational arithmetic and unambiguous provenance tracking.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Planck Length, CODATA 2018).</span>
+The Planck length measurement is encoded as the <code>Measurement</code> record
+$$\texttt{planck\_length\_codata} : \operatorname{Measurement}$$
+with central value $v = 1616255$ and uncertainty $u = 18$, both in units of $10^{-40}$ m. This corresponds to
+$$l_P = (1.616\,255 \pm 0.000\,018) \times 10^{-35} \; \text{m}.$$
+The choice of units — storing $l_P \times 10^{40}$ as a natural number — avoids floating-point arithmetic entirely, keeping all computations within Lean's exact rational number system.
+</div>
+
+<p>
+The CODATA 2018 recommended value is derived from the defining relation $l_P = \sqrt{\hbar G / c^3}$, where $\hbar$, $G$, and $c$ are respectively the reduced Planck constant, Newton's gravitational constant, and the speed of light. Since the 2019 SI redefinition fixes $\hbar$ and $c$ exactly, the uncertainty in $l_P$ is entirely due to the uncertainty in $G$, which remains the least precisely known fundamental constant.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Holometer Null Result).</span>
+The Fermilab Holometer result is encoded as
+$$\texttt{holometer\_null\_result} : \operatorname{Measurement}$$
+with central value $v = 0$ and uncertainty $u = 1$ (dimensionless, normalized to the experimental sensitivity). The null result means the measured cross-spectral density of holographic noise is consistent with zero. The uncertainty represents the envelope of the detector's sensitivity: any noise signal with normalized amplitude outside $[-1, 1]$ would have been detected.
+</div>
+
+<p>
+The normalization convention deserves comment. The actual Holometer sensitivity to holographic noise was approximately $S_x \lesssim 8 \times 10^{-21} \; \text{m} / \sqrt{\text{Hz}}$ in the frequency range 1–13 MHz. By normalizing the measured signal to the predicted holographic noise amplitude, we obtain a dimensionless quantity: $0$ means no noise detected, and $\pm 1$ represents the boundary of the experimental sensitivity window. This encoding is natural for the <code>TestablePrediction</code> framework, which compares a measurement interval against a theoretical bound set.
+</p>
+
+<h2>2. Positivity of the Planck Length</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Planck Length Positivity).</span>
+The CODATA value of the Planck length is strictly positive:
+$$0 < (\texttt{planck\_length\_codata}.\texttt{value} : \mathbb{R}).$$
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+Unfolding the definition, $\texttt{planck\_length\_codata}.\texttt{value} = 1616255$. The coercion from $\mathbb{Z}$ (or $\mathbb{N}$) to $\mathbb{R}$ preserves order, so it suffices to verify $0 < 1616255$, which is dispatched by <code>norm_num</code>.
+</div>
+
+<p>
+This is a sanity check, not a deep theorem. Its role in the library is defensive: if a transcription error were to assign a non-positive value to the Planck length, this theorem would fail, immediately flagging the inconsistency. Such sentinel lemmas are standard practice in formalized mathematics — they are cheap to state and prove, and they catch errors that would otherwise propagate silently through downstream modules.
+</p>
+
+<h2>3. The TestablePrediction Framework</h2>
+
+<p>
+The core abstraction in PhysProof's experimental validation pipeline is the <code>TestablePrediction</code> typeclass. A testable prediction consists of:
+</p>
+
+<p>
+(i) A <em>theoretical bound</em> — a subset of $\mathbb{R}$ representing the range of values compatible with a given theoretical model. For the holographic noise test, this is the interval $[-1, 1]$.
+</p>
+
+<p>
+(ii) A <em>measurement</em> — an instance of <code>Measurement</code> carrying the experimental result with its uncertainty.
+</p>
+
+<p>
+A prediction is <em>consistent</em> if the measurement interval $[v - u, \; v + u]$ (where $v$ is the central value and $u$ the uncertainty) is contained within the theoretical bound. In symbols, consistency means:
+$$[v - u, \; v + u] \subseteq B$$
+where $B$ is the theoretical bound set.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Holographic Noise Test).</span>
+The type <code>HolographicNoiseTest</code> is an inductive type (with no constructors — it serves purely as a type-level tag) equipped with a <code>TestablePrediction</code> instance:
+$$\operatorname{theoreticalBound} = [-1, 1] \subset \mathbb{R}, \qquad \operatorname{measurement} = \texttt{holometer\_null\_result}.$$
+The theoretical bound $[-1, 1]$ represents the sensitivity window: any digital spacetime model predicting holographic noise must produce a normalized signal within this interval to remain untested (i.e., the experiment lacks power to distinguish the prediction from zero). A signal outside $[-1, 1]$ would have been detected and either confirmed or refuted.
+</div>
+
+<p>
+The use of an empty inductive type as a tag is a standard Lean idiom. <code>HolographicNoiseTest</code> has no inhabitants — it exists solely to index the typeclass instance, allowing one to write <code>TestablePrediction.isConsistent (alpha := HolographicNoiseTest)</code> without ambiguity.
+</p>
+
+<h2>4. Consistency of the Null Result</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Holometer Consistency).</span>
+The Fermilab Holometer null result is consistent with the holographic noise test:
+$$\operatorname{TestablePrediction.isConsistent}(\alpha := \texttt{HolographicNoiseTest}).$$
+</div>
+
+<div class="thm-proof">
+<span class="proof-header">Proof.</span>
+Unfolding the <code>isConsistent</code> predicate, we must show that the measurement $\texttt{holometer\_null\_result}$ is consistent with the theoretical bound $[-1, 1]$. By the definition of <code>Measurement.consistentWith</code> for a closed interval $[a, b]$, this reduces to showing
+$$[v - u, \; v + u] \subseteq [a, b],$$
+which, by the characterization lemma <code>Measurement.consistentWith_Icc_iff</code>, is equivalent to the conjunction
+$$a \leq v - u \quad \text{and} \quad v + u \leq b.$$
+Substituting $v = 0$, $u = 1$, $a = -1$, $b = 1$:
+$$-1 \leq 0 - 1 = -1 \quad \text{and} \quad 0 + 1 = 1 \leq 1.$$
+Both inequalities hold, and Lean's <code>simp</code> tactic with the definition of <code>holometer_null_result</code> closes both goals.
+</div>
+
+<p>
+The proof is computationally trivial but conceptually significant. It establishes, within Lean's kernel, that the encoded experimental data falls within the theoretical prediction window. If someone were to modify the measurement values (say, updating to a future Holometer run that detected a signal), the proof would break — forcing an explicit reckoning with the changed empirical situation.
+</p>
+
+<h2>5. Interpretive Consequences</h2>
+
+<p>
+Two important interpretive points emerge from this formalization, and both are encoded (or encodable) as formal statements.
+</p>
+
+<p>
+<strong>The null result is consistent with noise-free spacetime.</strong> Since the measured value is $0$ and the interval $[-1, 1]$ contains $0$, the data are trivially consistent with the hypothesis that spacetime produces no holographic noise whatsoever. This is the content of <code>holometer_consistency</code>: digital spacetime models that predict zero noise at the Holometer's sensitivity scale pass the test.
+</p>
+
+<p>
+<strong>The null result does not falsify all digital spacetime models.</strong> This is a crucial logical point. The Holometer tests a <em>specific class</em> of models — those predicting holographic noise with a particular spectral character and amplitude at the Planck scale. Many other digital or discrete spacetime proposals (causal set theory, loop quantum gravity, certain spin foam models) do not predict this type of noise, or predict it at amplitudes far below the Holometer's sensitivity. The null result constrains the parameter space of holographic noise models; it does not refute Wheeler's "It from Bit" program as a whole.
+</p>
+
+<p>
+In formal terms, the statement would be: there exists a digital spacetime model $M$ such that $M$ is not falsified by the Holometer null result. This is not a deep theorem but a logical observation — the negation of a universal statement requires only a single counterexample, and models predicting noise amplitude $|\alpha| < 1$ (in our normalized units) provide such counterexamples.
+</p>
+
+<h2>6. The Broader Landscape of Planck-Scale Tests</h2>
+
+<p>
+The Holometer experiment sits within a growing program of Planck-scale phenomenology — the study of potentially observable consequences of quantum gravity. Other experimental probes include:
+</p>
+
+<p>
+<em>Gamma-ray timing from distant astrophysical sources.</em> If spacetime has a foamy structure at the Planck scale, photons of different energies traveling cosmological distances should accumulate measurable arrival-time differences. Observations by Fermi-LAT of gamma-ray bursts have placed stringent limits on Lorentz invariance violation, constraining the energy scale of any such effects to be near or above the Planck energy $E_P \approx 1.22 \times 10^{19}$ GeV.
+</p>
+
+<p>
+<em>Gravitational wave detectors.</em> Advanced LIGO and Virgo, while designed for astrophysical gravitational wave detection, also function as exquisitely sensitive probes of spacetime fluctuations. Their noise budgets at high frequencies are approaching regimes where certain quantum gravity effects might contribute.
+</p>
+
+<p>
+<em>Tabletop experiments.</em> Proposals using optomechanical systems, Bose-Einstein condensates, and entanglement-based protocols aim to probe the interface between quantum mechanics and gravity at laboratory scales, complementing the astrophysical and interferometric approaches.
+</p>
+
+<p>
+The PhysProof library's <code>TestablePrediction</code> framework is designed to accommodate all such tests. As new experimental results become available, they can be encoded as <code>Measurement</code> instances and validated against theoretical bounds, building a machine-checked record of what has been tested, what has been constrained, and what remains open.
+</p>
+
+<h2>7. Summary of Formal Content</h2>
+
+<p>
+This module is fully proved: all definitions typecheck, all theorems are closed without <code>sorry</code>, and the experimental data are verified against the theoretical bounds within Lean's trusted kernel. The table below summarizes the formal content.
+</p>
+
+<table style="width:100%; border-collapse:collapse; margin:1em 0;">
+<thead>
+<tr style="border-bottom:2px solid #333;">
+<th style="text-align:left; padding:6px;">Declaration</th>
+<th style="text-align:left; padding:6px;">Kind</th>
+<th style="text-align:left; padding:6px;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom:1px solid #ccc;">
+<td style="padding:6px;"><code>planck_length_codata</code></td>
+<td style="padding:6px;">Definition (<code>Measurement</code>)</td>
+<td style="padding:6px;">&#10003; Complete</td>
+</tr>
+<tr style="border-bottom:1px solid #ccc;">
+<td style="padding:6px;"><code>holometer_null_result</code></td>
+<td style="padding:6px;">Definition (<code>Measurement</code>)</td>
+<td style="padding:6px;">&#10003; Complete</td>
+</tr>
+<tr style="border-bottom:1px solid #ccc;">
+<td style="padding:6px;"><code>planck_length_positive</code></td>
+<td style="padding:6px;">Theorem</td>
+<td style="padding:6px;">&#10003; Proved</td>
+</tr>
+<tr style="border-bottom:1px solid #ccc;">
+<td style="padding:6px;"><code>HolographicNoiseTest</code></td>
+<td style="padding:6px;">Inductive type + instance</td>
+<td style="padding:6px;">&#10003; Complete</td>
+</tr>
+<tr>
+<td style="padding:6px;"><code>holometer_consistency</code></td>
+<td style="padding:6px;">Theorem</td>
+<td style="padding:6px;">&#10003; Proved</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+The module is deliberately lean (in both senses). It encodes two measurements, proves one sanity check and one consistency result, and stops. There are no sorry'd theorems, no conjectural claims, no aspirational stubs. This reflects a design philosophy: experimental validation modules should be tightly scoped, fully verified, and serve as trusted anchors for the more speculative theoretical modules that depend on them. When PhysProof's pregeometry modules eventually formalize digital spacetime models in full generality, this module will supply the empirical ground truth against which those models are tested.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor, "CODATA recommended values of the fundamental physical constants: 2018," <em>Rev. Mod. Phys.</em> <strong>93</strong>, 025010 (2021). DOI: 10.1103/RevModPhys.93.025010.</li>
+<li>A. S. Chou, R. Gustafson, C. Hogan, B. Kamai, O. Kwon, R. Lanza, L. McCuller, S. S. Meyer, J. Richardson, C. Stoughton, R. Tomlin, and S. Weiss (Holometer Collaboration), "First measurements of high frequency cross-spectra from a pair of large Michelson interferometers," <em>Phys. Rev. Lett.</em> <strong>117</strong>, 111102 (2016). DOI: 10.1103/PhysRevLett.117.111102.</li>
+<li>J. A. Wheeler, "Information, physics, quantum: The search for links," in <em>Complexity, Entropy, and the Physics of Information</em>, ed. W. H. Zurek (Addison-Wesley, 1990), pp. 3–28.</li>
+<li>G. 't Hooft, "Dimensional reduction in quantum gravity," in <em>Salamfestschrift</em>, eds. A. Ali, J. Ellis, and S. Randjbar-Daemi (World Scientific, 1993), gr-qc/9310026.</li>
+<li>C. J. Hogan, "Interferometers as probes of Planckian quantum geometry," <em>Phys. Rev. D</em> <strong>85</strong>, 064007 (2012). DOI: 10.1103/PhysRevD.85.064007.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

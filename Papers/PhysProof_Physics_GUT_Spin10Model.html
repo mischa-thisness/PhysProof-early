@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin(10) Model — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Spin(10) Grand Unified Theory: One Spinor, One Generation</h2>
+
+<p>
+Among the grand unified theories proposed to extend the Standard Model, the Spin(10) model stands apart for a single remarkable fact: every fermion in one generation of matter—all quarks, all leptons, and the right-handed neutrino—fits into a <em>single</em> irreducible representation. No other simple Lie group achieves this economy. The 16-dimensional chiral spinor of Spin(10) contains precisely the $2 + 2$ color triplets of quarks, plus $2 + 2$ leptons, that constitute one generation. The right-handed neutrino is not an optional addition; it is <em>required</em> to complete the representation. Spin(10) grand unification therefore <em>predicts</em> the existence of $\nu_R$.
+</p>
+
+<p>
+Physicists habitually write "SO(10)" for this theory, but the correct group is $\operatorname{Spin}(10)$, the universal double cover of $\operatorname{SO}(10)$. The distinction is not pedantic: $\operatorname{SO}(10)$ has no spinor representations at all. The chiral spinor $\mathbf{16}$ exists only for $\operatorname{Spin}(10)$. The covering map $\pi : \operatorname{Spin}(10) \to \operatorname{SO}(10)$ has kernel $\mathbb{Z}_2$, and lifting through this cover is what grants access to the spinor representations that make the theory physically viable. In our formalization, we are careful to work with $\operatorname{Spin}(10)$ throughout.
+</p>
+
+<p>
+What elevates Spin(10) beyond a mere extension of the Georgi–Glashow $\operatorname{SU}(5)$ model is its relationship to <em>all</em> the main GUT proposals simultaneously. Both $\operatorname{SU}(5)$ and the Pati–Salam group embed into $\operatorname{Spin}(10)$, and these embeddings are compatible: the diagram of inclusions from the Standard Model gauge group through either $\operatorname{SU}(5)$ or Pati–Salam into $\operatorname{Spin}(10)$ <em>commutes</em>. This is the content of the Baez–Huerta commutative diagram, which captures the algebraic statement that "all roads lead to $\operatorname{Spin}(10)$." Our formalization axiomatizes $\operatorname{Spin}(10)$ as a compact simple Lie group, constructs the embedding morphisms, and states the commutativity theorem—whose proof, requiring detailed Clifford algebra computations, remains an important open formalization challenge.
+</p>
+
+<h2>1. The Group $\operatorname{Spin}(10)$ and Its Lie Algebra</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Spin(10)).</span>
+$\operatorname{Spin}(10)$ is the connected double cover of $\operatorname{SO}(10)$, constructed via the Clifford algebra $\operatorname{Cl}(\mathbb{R}^{10})$. Concretely:
+$$
+\operatorname{Pin}(10) = \{ v_1 v_2 \cdots v_k \in \operatorname{Cl}(\mathbb{R}^{10}) : v_i \in S^9 \subset \mathbb{R}^{10} \},
+$$
+$$
+\operatorname{Spin}(10) = \operatorname{Pin}(10) \cap \operatorname{Cl}^0(\mathbb{R}^{10}),
+$$
+where $\operatorname{Cl}^0$ denotes the even subalgebra. In the formalization, $\operatorname{Spin}(10)$ is axiomatized as an opaque type carrying the structure of a compact simple Lie group.
+</div>
+
+<p>
+The Lie algebra of $\operatorname{Spin}(10)$ is $\mathfrak{so}(10)$, the algebra of $10 \times 10$ real skew-symmetric matrices. Its dimension counts the independent entries above the diagonal.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Gauge boson count).</span>
+$\dim \mathfrak{so}(10) = \frac{10 \cdot 9}{2} = 45.$
+</div>
+
+<div class="thm-proof">
+<strong>Proof.</strong>
+A skew-symmetric $10 \times 10$ matrix has $\binom{10}{2} = 45$ independent entries. In Lean, this is discharged by <code>norm_num</code>.
+</div>
+
+<p>
+These 45 generators correspond to 45 gauge bosons. Compared to the 12 of the Standard Model and 24 of $\operatorname{SU}(5)$, the additional bosons include: 12 $X, Y$ leptoquarks (already present in $\operatorname{SU}(5)$), 6 further leptoquarks from the $\operatorname{SU}(4)/\operatorname{SU}(3)$ sector, 3 right-handed $W_R$ bosons from $\operatorname{SU}(2)_R$, and 12 remaining generators.
+</p>
+
+<h2>2. The 16-Dimensional Chiral Spinor</h2>
+
+<p>
+The representation theory of $\operatorname{Spin}(n)$ for even $n$ produces two inequivalent chiral (Weyl) spinor representations, each of dimension $2^{n/2 - 1}$. For $n = 10$, this gives a fundamental dimension formula.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Spinor dimension formula).</span>
+For $\operatorname{Spin}(10)$, the chiral spinor has dimension
+$$2^{10/2 - 1} = 2^4 = 16.$$
+</div>
+
+<div class="thm-proof">
+<strong>Proof.</strong>
+Arithmetic. In Lean: <code>norm_num</code>.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Spinor space).</span>
+The spinor representation space is $\operatorname{SpinorSpace16} := \operatorname{Fin}(16) \to \mathbb{C}$, a 16-dimensional complex vector space. Its 16 components are identified with one generation of fermions:
+$$
+\underbrace{u_L^r, u_L^g, u_L^b, d_L^r, d_L^g, d_L^b}_{6 \text{ left-handed quarks}}, \quad
+\underbrace{u_R^{c,r}, u_R^{c,g}, u_R^{c,b}, d_R^{c,r}, d_R^{c,g}, d_R^{c,b}}_{6 \text{ right-handed antiquarks}}, \quad
+\underbrace{\nu_L, e_L, e_R^c, \nu_R}_{4 \text{ leptons}}.
+$$
+</div>
+
+<p>
+The placement of the right-handed neutrino $\nu_R$ in the 16th slot is not a choice but a consequence of the representation theory. The $\mathbf{16}$ is irreducible; removing any component destroys the representation. This is the mechanism by which $\operatorname{Spin}(10)$ <em>predicts</em> the existence of right-handed neutrinos—a prediction consistent with neutrino oscillation data, which requires neutrino masses and hence (in the seesaw mechanism) right-handed neutrino states.
+</p>
+
+<h2>3. Branching Rules</h2>
+
+<p>
+The physical content of the $\mathbf{16}$ becomes visible when we decompose it under the subgroups relevant to the other GUT proposals and the Standard Model.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Decomposition under $\operatorname{SU}(5)$).</span>
+Under the restriction $\operatorname{SU}(5) \hookrightarrow \operatorname{Spin}(10)$, the chiral spinor decomposes as
+$$\mathbf{16} \to \mathbf{10} \oplus \bar{\mathbf{5}} \oplus \mathbf{1},$$
+and $10 + 5 + 1 = 16$.
+</div>
+
+<div class="thm-proof">
+<strong>Proof.</strong>
+The dimension identity $10 + 5 + 1 = 16$ is verified by <code>norm_num</code>. The representation-theoretic decomposition follows from the restriction of the spinor module of $\operatorname{Cl}^0(\mathbb{R}^{10})$ to the $\operatorname{SU}(5)$ subalgebra acting on $\mathbb{C}^5 \cong \mathbb{R}^{10}$. The $\mathbf{10}$ and $\bar{\mathbf{5}}$ are precisely the representations appearing in the Georgi–Glashow model, and the $\mathbf{1}$ is the right-handed neutrino singlet.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Decomposition under Pati–Salam).</span>
+Under the restriction to the Pati–Salam group $\operatorname{SU}(4)_C \times \operatorname{SU}(2)_L \times \operatorname{SU}(2)_R$, the spinor decomposes as
+$$\mathbf{16} \to (\mathbf{4}, \mathbf{2}, \mathbf{1}) \oplus (\bar{\mathbf{4}}, \mathbf{1}, \mathbf{2}),$$
+and $4 \cdot 2 \cdot 1 + 4 \cdot 1 \cdot 2 = 8 + 8 = 16$.
+</div>
+
+<div class="thm-proof">
+<strong>Proof.</strong>
+The dimension count $4 \times 2 + 4 \times 2 = 16$ is again arithmetic (<code>norm_num</code>). The decomposition arises from the isomorphism $\operatorname{Spin}(6) \cong \operatorname{SU}(4)$ and $\operatorname{Spin}(4) \cong \operatorname{SU}(2) \times \operatorname{SU}(2)$, combined with the block embedding $\operatorname{Spin}(6) \times \operatorname{Spin}(4) \hookrightarrow \operatorname{Spin}(10)$ arising from $\operatorname{Cl}(\mathbb{R}^6) \hat{\otimes} \operatorname{Cl}(\mathbb{R}^4) \cong \operatorname{Cl}(\mathbb{R}^{10})$.
+</div>
+
+<p>
+The Pati–Salam decomposition makes manifest the lepton-as-fourth-color structure: $(\mathbf{4}, \mathbf{2}, \mathbf{1})$ contains the left-handed fermions (3 quark colors + 1 lepton) transforming as a doublet under $\operatorname{SU}(2)_L$, while $(\bar{\mathbf{4}}, \mathbf{1}, \mathbf{2})$ contains the right-handed fermions as a doublet under $\operatorname{SU}(2)_R$.
+</p>
+
+<h2>4. Embedding Morphisms</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (SU(5) embedding).</span>
+The Lie group homomorphism $\iota_3 : \operatorname{SU}(5) \hookrightarrow \operatorname{Spin}(10)$ is defined by regarding $\mathbb{C}^5$ as $\mathbb{R}^{10}$ (via the underlying real structure), which gives a map $\operatorname{SU}(5) \to \operatorname{SO}(10)$. Since $\operatorname{SU}(5)$ is simply connected ($\pi_1(\operatorname{SU}(5)) = 0$), this lifts uniquely through the double cover to a homomorphism $\operatorname{SU}(5) \to \operatorname{Spin}(10)$.
+</div>
+
+<p>
+In the formalization, this is axiomatized as <code>inclSU5_Spin10 : SU5 →* Spin10</code>, together with an injectivity axiom. The lifting argument is standard: a continuous homomorphism from a simply connected group to the base of a covering lifts uniquely to the covering group.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Pati–Salam embedding).</span>
+The embedding $\iota_4 : G_{\text{PS}} / \mathbb{Z}_2 \hookrightarrow \operatorname{Spin}(10)$ arises from the exceptional isomorphisms
+$$\operatorname{Spin}(6) \cong \operatorname{SU}(4), \qquad \operatorname{Spin}(4) \cong \operatorname{SU}(2) \times \operatorname{SU}(2),$$
+combined with the block Clifford algebra embedding $\operatorname{Cl}(\mathbb{R}^6) \hat{\otimes} \operatorname{Cl}(\mathbb{R}^4) \hookrightarrow \operatorname{Cl}(\mathbb{R}^{10})$, which induces $\operatorname{Spin}(6) \times \operatorname{Spin}(4) \to \operatorname{Spin}(10)$. After quotienting by the $\mathbb{Z}_2$ kernel, one obtains the Pati–Salam embedding.
+</div>
+
+<p>
+This is axiomatized as <code>inclPS_Spin10 : PatiSalamGroup →* Spin10</code>.
+</p>
+
+<h2>5. The Baez–Huerta Commutative Diagram</h2>
+
+<p>
+The deepest structural result about the relationship between the three GUT proposals is that they assemble into a commutative square. Let $G_{\text{SM}} = [\operatorname{SU}(3)_C \times \operatorname{SU}(2)_L \times \operatorname{U}(1)_Y] / \mathbb{Z}_6$ denote the Standard Model gauge group with the physically correct quotient. The four embedding morphisms
+</p>
+
+$$
+\iota_1 : G_{\text{SM}} \hookrightarrow \operatorname{SU}(5), \qquad
+\iota_2 : G_{\text{SM}} \hookrightarrow G_{\text{PS}} / \mathbb{Z}_2,
+$$
+$$
+\iota_3 : \operatorname{SU}(5) \hookrightarrow \operatorname{Spin}(10), \qquad
+\iota_4 : G_{\text{PS}} / \mathbb{Z}_2 \hookrightarrow \operatorname{Spin}(10),
+$$
+
+<p>
+form the diagram:
+</p>
+
+$$
+\begin{array}{ccc}
+G_{\text{SM}} & \xrightarrow{\;\iota_1\;} & \operatorname{SU}(5) \\
+{\scriptstyle \iota_2}\downarrow \phantom{\iota_2} & & \phantom{\iota_3}\downarrow{\scriptstyle \iota_3} \\
+G_{\text{PS}}/\mathbb{Z}_2 & \xrightarrow{\;\iota_4\;} & \operatorname{Spin}(10)
+\end{array}
+$$
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">Very Hard</span>
+<strong>Open Problem: Baez–Huerta Commutativity.</strong>
+
+<p><em>Statement.</em> The diagram above commutes as a diagram of Lie group homomorphisms:
+$$\iota_3 \circ \iota_1 = \iota_4 \circ \iota_2 : G_{\text{SM}} \to \operatorname{Spin}(10).$$
+</p>
+
+<p><em>Lean statement.</em> <code>theorem baez_huerta_commutative</code> asserts that <code>inclSU5_Spin10.comp inclSM_SU5 = inclPS_Spin10.comp inclSM_PS</code> (or the analogous equality of the composed monoid homomorphisms).</p>
+
+<p><em>Known approaches.</em> Both paths send a Standard Model element $(h, g, \alpha) \in \operatorname{SU}(3) \times \operatorname{SU}(2) \times \operatorname{U}(1)$ to the same element of $\operatorname{Spin}(10)$. The proof requires:</p>
+
+<ol style="margin-left:1.5em;">
+<li><strong>Explicit Clifford algebra computation.</strong> One must construct the Spin group inside $\operatorname{Cl}(\mathbb{R}^{10})$ and verify that the two composition maps, when evaluated on generators of $G_{\text{SM}}$, yield identical elements in $\operatorname{Cl}^0(\mathbb{R}^{10})$. This requires the full Pin/Spin construction, not yet available in Mathlib or PhysProof beyond the abstract <code>CliffordAlgebra</code> type.</li>
+<li><strong>Exceptional isomorphism infrastructure.</strong> The Pati–Salam path relies on $\operatorname{Spin}(6) \cong \operatorname{SU}(4)$ and $\operatorname{Spin}(4) \cong \operatorname{SU}(2) \times \operatorname{SU}(2)$, which require explicit isomorphisms (not merely the abstract fact that these groups have the same Lie algebra and topology).</li>
+<li><strong>Quotient group bookkeeping.</strong> The $\mathbb{Z}_6$ quotient for $G_{\text{SM}}$ and the $\mathbb{Z}_2$ quotients for $G_{\text{PS}}$ and $\operatorname{Spin}(10)/\operatorname{SO}(10)$ must all be tracked through the compositions. Specifically, one must verify that the $\mathbb{Z}_6$ kernel of $\operatorname{SU}(3) \times \operatorname{SU}(2) \times \operatorname{U}(1) \to G_{\text{SM}}$ maps to the identity in $\operatorname{Spin}(10)$ along both paths.</li>
+</ol>
+
+<p><em>Difficulty assessment.</em> This is a very hard formalization problem, primarily because the necessary Clifford algebra and Spin group infrastructure is not yet developed in the Lean ecosystem. The mathematical proof (given, e.g., in Baez and Huerta's account) is a concrete computation involving $32 \times 32$ matrices from $\operatorname{Cl}(\mathbb{R}^{10}) \cong \operatorname{Mat}_{32}(\mathbb{R})$, but formalizing this requires either building the Spin group API from <code>CliffordAlgebra</code> or a verified matrix computation of substantial size. A prerequisite stack includes: Spin group construction, the exceptional isomorphisms in low dimensions, and the covering space lifting theorems for Lie group homomorphisms.</p>
+</div>
+
+<h2>6. Application: Yang–Mills Mass Gap</h2>
+
+<p>
+Because $\operatorname{Spin}(10)$ is axiomatized as a compact simple Lie group (satisfying <code>CompactSimpleLieGroup Spin10</code>), it falls within the scope of the Yang–Mills existence and mass gap problem. Any theorem established for Yang–Mills theory with compact simple gauge group applies to $\operatorname{Spin}(10)$ gauge theory.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Yang–Mills applicability).</span>
+$\operatorname{Spin}(10)$ satisfies the hypotheses of the Yang–Mills existence and mass gap problem: it is a compact simple Lie group. In particular, any formal resolution of the mass gap problem for abstract compact simple gauge groups immediately applies to $\operatorname{Spin}(10)$ gauge theory.
+</div>
+
+<div class="thm-proof">
+<strong>Proof.</strong>
+By the instance declaration <code>CompactSimpleLieGroup Spin10</code>, $\operatorname{Spin}(10)$ satisfies the <code>CompactSimpleLieGroup</code> typeclass. The result follows by typeclass resolution.
+</div>
+
+<p>
+This observation situates $\operatorname{Spin}(10)$ GUT within the broader PhysProof program: the Yang–Mills mass gap problem is stated for an abstract compact simple Lie group $G$, and the formalization chain connects the Standard Model through the GUT hierarchy to this abstract setting. Establishing the mass gap for any such $G$ would, in particular, establish it for each physically relevant gauge group—$\operatorname{SU}(3)$, $\operatorname{SU}(5)$, and $\operatorname{Spin}(10)$ alike.
+</p>
+
+<h2>7. The Algebraic Hierarchy of Grand Unification</h2>
+
+<p>
+It is worth stepping back to appreciate the nested structure that the formalization captures. The chain of inclusions
+</p>
+
+$$
+G_{\text{SM}} \;\hookrightarrow\; \operatorname{SU}(5) \;\hookrightarrow\; \operatorname{Spin}(10)
+$$
+
+<p>
+corresponds physically to stages of symmetry breaking. At the highest energies, $\operatorname{Spin}(10)$ is the unbroken gauge group. As the universe cools through the GUT scale $\sim 10^{16}$ GeV, the symmetry breaks—possibly through $\operatorname{SU}(5)$, possibly through the Pati–Salam group, possibly directly—down to $G_{\text{SM}}$. The Baez–Huerta commutativity theorem tells us that these intermediate stages are algebraically consistent: the Standard Model "remembers" the same $\operatorname{Spin}(10)$ regardless of the breaking path.
+</p>
+
+<p>
+The dimension data tell the story of this unification in numbers:
+</p>
+
+<table style="margin: 1em auto; border-collapse: collapse;">
+<tr style="border-bottom: 2px solid #333;">
+<td style="padding: 4px 16px;"><strong>Group</strong></td>
+<td style="padding: 4px 16px;"><strong>dim</strong></td>
+<td style="padding: 4px 16px;"><strong>Fermion rep</strong></td>
+</tr>
+<tr>
+<td style="padding: 4px 16px;">$G_{\text{SM}}$</td>
+<td style="padding: 4px 16px;">12</td>
+<td style="padding: 4px 16px;">$(\mathbf{3},\mathbf{2})_{1/6} \oplus \cdots$ (5 irreps)</td>
+</tr>
+<tr>
+<td style="padding: 4px 16px;">$\operatorname{SU}(5)$</td>
+<td style="padding: 4px 16px;">24</td>
+<td style="padding: 4px 16px;">$\mathbf{10} \oplus \bar{\mathbf{5}}$ (2 irreps, no $\nu_R$)</td>
+</tr>
+<tr>
+<td style="padding: 4px 16px;">$G_{\text{PS}}/\mathbb{Z}_2$</td>
+<td style="padding: 4px 16px;">21</td>
+<td style="padding: 4px 16px;">$(\mathbf{4},\mathbf{2},\mathbf{1}) \oplus (\bar{\mathbf{4}},\mathbf{1},\mathbf{2})$ (2 irreps)</td>
+</tr>
+<tr>
+<td style="padding: 4px 16px;">$\operatorname{Spin}(10)$</td>
+<td style="padding: 4px 16px;">45</td>
+<td style="padding: 4px 16px;">$\mathbf{16}$ (1 irrep, includes $\nu_R$)</td>
+</tr>
+</table>
+
+<p>
+The progression from 5 irreducible representations in the Standard Model, to 2 in $\operatorname{SU}(5)$ or Pati–Salam, to a single irreducible $\mathbf{16}$ in $\operatorname{Spin}(10)$, is the quantitative expression of unification. That a single representation accounts for all known fermion quantum numbers—and predicts precisely one new particle, the right-handed neutrino—is the core aesthetic and predictive appeal of $\operatorname{Spin}(10)$ grand unification.
+</p>
+
+<h2>8. Formalization Notes</h2>
+
+<p>
+The current formalization axiomatizes $\operatorname{Spin}(10)$ rather than constructing it from the Clifford algebra $\operatorname{Cl}(\mathbb{R}^{10})$. While Mathlib provides <code>CliffordAlgebra</code> in <code>Mathlib.LinearAlgebra.CliffordAlgebra.Basic</code>, the construction of the Pin and Spin groups as subgroups of the Clifford algebra's unit group, together with their topological and Lie group structures, is not yet available. The axiomatization approach is sound for the purposes of the GUT hierarchy: the properties we require (compact, simple, Lie group) are well-established mathematical facts about $\operatorname{Spin}(10)$, and the embedding morphisms are axiomatized with appropriate injectivity conditions.
+</p>
+
+<p>
+The key open formalization task is the Baez–Huerta commutativity theorem. Its proof in the mathematical literature proceeds by explicit matrix computation in $\operatorname{Cl}(\mathbb{R}^{10}) \cong \operatorname{Mat}_{32}(\mathbb{R})$, tracing the image of Standard Model generators through both paths. A formal proof would either need to replicate this computation (feasible but requiring substantial Clifford algebra infrastructure) or find a more abstract argument using universal properties of Spin groups and covering spaces.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>H. Georgi, "The state of the art—gauge theories," in <em>Particles and Fields</em> (C. E. Carlson, ed.), AIP Conference Proceedings, 1974. [First proposal of SO(10) grand unification.]</li>
+<li>H. Fritzsch and P. Minkowski, "Unified interactions of leptons and hadrons," <em>Ann. Phys.</em> <strong>93</strong> (1975), 193–266. [Independent discovery of the SO(10) model.]</li>
+<li>J. C. Baez and J. Huerta, "The algebra of grand unified theories," <em>Bull. Amer. Math. Soc.</em> <strong>47</strong> (2010), 483–552; arXiv:0904.1556. [The commutative diagram and mathematical treatment of GUT embeddings.]</li>
+<li>H. B. Lawson and M.-L. Michelsohn, <em>Spin Geometry</em>, Princeton University Press, 1989. [Standard reference for Clifford algebras and Spin groups.]</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

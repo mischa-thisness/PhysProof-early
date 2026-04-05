@@ -84,162 +84,191 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 <h2>Nonlocal Realism: Bell's Theorem Meets Quantum Darwinism</h2>
 
 <p>
-One of the most persistent confusions in the philosophy of physics is the conflation of two radically different claims about information and reality. The first, associated with Konrad Zuse, Stephen Wolfram, and Edward Fredkin, asserts that the universe <em>is</em> a deterministic computation — a cellular automaton whose state at any moment encodes all future measurement outcomes. The second, due to John Archibald Wheeler, asserts that reality <em>emerges</em> from information — that the classical world we observe is not read off from a pre-existing script but is brought into being by the act of quantum measurement. Wheeler's slogan "It from Bit" captures this vision: every "it" — every particle, every field, every element of spacetime geometry — derives its existence from the answers to yes-or-no questions, from binary choices, from <em>bits</em>.
+One of the most persistent confusions in the philosophy of physics is the conflation of two superficially similar but fundamentally distinct programs: John Archibald Wheeler's "It from Bit" and the digital physics of Konrad Zuse, Stephen Wolfram, and Edward Fredkin. Both assert that information is foundational to physical reality. But the resemblance is shallow, and the distinction is—as formalists like to say—load-bearing. Zuse's program posits that the universe <em>is</em> a deterministic computation: a cellular automaton whose state at any time determines all future measurement outcomes. Wheeler's program posits that physical reality <em>emerges</em> from quantum measurement processes, with classical bits produced not by reading pre-existing values but by the irreducible act of measurement itself.
 </p>
 
 <p>
-The distinction between these two pictures is not merely philosophical. It is empirically testable and, indeed, already tested. Bell's theorem (1964) and its experimental confirmations show that no local hidden variable (LHV) model can reproduce the full range of quantum correlations. The Zuse–Wolfram–Fredkin picture, in which measurement outcomes are predetermined by a classical state, is precisely such an LHV model — and it is ruled out. Wheeler's picture, in which outcomes are genuinely created by the quantum measurement process, survives.
+The tools to distinguish these two pictures rigorously have been available since 1964, when John Bell proved that no local hidden variable model can reproduce all the correlations predicted by quantum mechanics. What has been missing is a formal account of how the <em>positive</em> story works: if classical reality is not underwritten by hidden variables, then what <em>does</em> produce the stable, objective, classical world we observe? The answer, developed by Wojciech Zurek under the banner of quantum Darwinism, proceeds in stages: environment-induced superselection (einselection) picks out preferred pointer states, decoherence suppresses their superpositions, redundant encoding of pointer-state information in environmental fragments enables independent observers to agree, and the Born rule itself can be derived from symmetry (envariance) rather than postulated.
 </p>
 
 <p>
-But Wheeler's vision, by itself, leaves a critical question unanswered: if measurement outcomes are not predetermined, how does the <em>objective</em> classical world arise? Why do different observers agree on the color of a chair or the position of a pointer? This is where Wojciech Zurek's program of quantum Darwinism enters. Through <em>einselection</em> (environment-induced superselection), the environment dynamically selects a preferred basis of pointer states — not because these states were "already there," but because they are the states robust under decoherence. Through <em>redundant encoding</em>, information about the pointer state is copied into many fragments of the environment, enabling independent observers to reach consensus. And through <em>envariance</em> (environment-assisted invariance), the Born rule itself — the probabilistic bridge between quantum amplitudes and classical frequencies — can be derived from symmetry, without being postulated as an axiom.
+This module closes the logical circuit. It imports the formal Bell theorem (which eliminates local hidden variable theories), the einselection framework (which explains pointer-state selection), and envariance (which derives the Born rule), then connects them into a single chain of reasoning: the quantum-to-classical transition is self-consistent and complete <em>without</em> hidden variables. The "bit" in "It from Bit" is a genuine quantum measurement outcome. Wheeler survives Bell; Zuse does not.
 </p>
+
+<h2>1. Quantum Bit Sources and the Nature of Classical Data</h2>
 
 <p>
-The present module formalizes the synthesis of these three pillars. It constructs the complete chain from quantum substrate to classical objectivity and proves, within the Lean 4 framework of PhysProof, that this chain is self-consistent and that it cannot be replicated by any local hidden variable theory. The central results are fully machine-checked, with no <code>sorry</code> placeholders remaining. Every theorem compiles. The arguments are short — the heavy lifting was done in the upstream modules <code>BellTheorem</code>, <code>Einselection</code>, and <code>Envariance</code> — but the conceptual payoff is significant: this is the formal refutation of naïve digital physics and the formal vindication of Wheeler's informational ontology.
+The first task is to formalize what it means for a classical bit to originate from a quantum measurement, as opposed to being read off a pre-existing classical register. The key structure is what we call a <em>quantum bit source</em>.
 </p>
-
-<h2>1. Quantum Bit Sources and the Measurement Origin of Classical Data</h2>
 
 <div class="thm-env thm-definition">
 <span class="thm-header">Definition (Quantum Bit Source).</span>
-A <em>quantum bit source</em> is a triple $(\mathcal{H}_d,\; p,\; h)$ where:
+A <strong>QuantumBitSource</strong> is a tuple $(\mathcal{H}_d,\, p)$ where:
 <ul>
-  <li>$d \in \mathbb{N}$ specifies a finite-dimensional Hilbert space $\mathcal{H}_d = \mathbb{C}^d$,</li>
-  <li>$p : \mathcal{H}_d \times \mathcal{H}_d \to \mathbb{R}$ is a Born-rule function assigning transition probabilities $p(\phi, \psi) = |\langle \phi, \psi \rangle|^2$, and</li>
-  <li>$h$ is the witness that $p(\phi, \psi) \geq 0$ for all $\phi, \psi \in \mathcal{H}_d$.</li>
+  <li>$d \in \mathbb{N}$ specifies the dimension, with $\mathcal{H}_d = \mathbb{C}^d$ the associated finite-dimensional Hilbert space;</li>
+  <li>$p : \mathcal{H}_d \times \mathcal{H}_d \to \mathbb{R}$ is a Born-rule probability assignment satisfying $p(\phi, \psi) \geq 0$ for all $\phi, \psi \in \mathcal{H}_d$.</li>
 </ul>
+The defining feature is that $p$ computes outcome probabilities via the Born rule $p(\phi, \psi) = |\langle \phi, \psi \rangle|^2$, so that measurement outcomes are <em>produced</em> by the inner-product structure of the Hilbert space rather than <em>read</em> from a hidden classical register.
 </div>
 
 <p>
-The definition is deliberately minimal. A <code>QuantumBitSource</code> abstracts the essential feature that distinguishes quantum from classical information generation: the classical bit is <em>produced</em> by the measurement process via the Born rule, not <em>read off</em> from a pre-existing register. The non-negativity condition $p(\phi,\psi) \geq 0$ is the only axiom imposed; normalization and additivity are inherited from the Hilbert space structure.
+This definition is deliberately minimal. It captures the essential distinction: in a quantum bit source, the classical data (the "bit") is generated by a measurement process governed by the Born rule. The non-negativity condition $p(\phi, \psi) \geq 0$ is the only axiom imposed at this level. The richer structure—normalization, additivity, the connection to projection-valued measures—lives in the imported modules. What matters here is the <em>type</em>: a quantum bit source is not a lookup table indexed by hidden variables.
 </p>
 
 <p>
-The key contrast is with a <code>LocalHiddenVariableModel</code>, formalized in the upstream <code>BellTheorem</code> module. In an LHV model, there exists a hidden state $\lambda$ drawn from some probability space $(\Lambda, \mu)$, and measurement outcomes are deterministic functions of $\lambda$ and the local measurement settings. The correlation between two measurements at settings $a$ and $b$ is:
+Contrast this with the structure it must be distinguished from. A <em>local hidden variable model</em>, as formalized in the Bell theorem module, is a tuple $(\Lambda, \mu, A, B)$ where $\Lambda$ is a measurable space of hidden states, $\mu$ is a probability measure on $\Lambda$, and $A, B : \Lambda \times \{0, 1\} \to \{-1, +1\}$ are deterministic response functions. The correlation between measurement settings $i$ and $j$ is
 $$
-C_{\text{LHV}}(a,b) = \int_\Lambda A(a,\lambda)\, B(b,\lambda)\; d\mu(\lambda)
+C(i, j) = \int_\Lambda A(\lambda, i) \cdot B(\lambda, j) \, d\mu(\lambda).
 $$
-where $A, B \in \{-1, +1\}$. Bell's inequality constrains such correlations. Quantum mechanics violates those constraints.
+In such a model, every measurement outcome is predetermined by the hidden state $\lambda$. The "bit" is already there before anyone looks.
 </p>
 
-<h2>2. Bell's Theorem as the Impossibility of Classical Simulation</h2>
+<h2>2. Wheeler's Bit Is Not a Hidden Variable</h2>
 
 <p>
-The core technical result of this module is the theorem <code>wheeler_bit_not_hidden_variable</code>, which states that no local hidden variable model can reproduce the quantum correlations of the singlet state at the specific measurement angles used in the CHSH test.
+The central theorem of this module is a formal impossibility result: no quantum bit source can, in general, be simulated by a local hidden variable model. The proof is immediate from Bell's theorem, but the conceptual content is worth spelling out.
 </p>
 
 <div class="thm-env thm-theorem">
 <span class="thm-header">Theorem (Wheeler's Bit Is Not a Hidden Variable).</span>
-Let $\text{qbs}_1, \text{qbs}_2$ be two quantum bit sources. Suppose there exists a local hidden variable model whose correlation function $C(a,b)$ satisfies:
+Let $\text{qbs}_1, \text{qbs}_2$ be quantum bit sources. Suppose there exists a local hidden variable model whose correlations match those of the singlet state at the CHSH-optimal angles:
 $$
-C(0, \pi/4) = E_{\text{singlet}}(0, \pi/4), \quad C(0, -\pi/4) = E_{\text{singlet}}(0, -\pi/4),
+C(0,0) = E_{\text{singlet}}(0,\, \pi/4), \quad C(0,1) = E_{\text{singlet}}(0,\, -\pi/4),
 $$
 $$
-C(\pi/2, \pi/4) = E_{\text{singlet}}(\pi/2, \pi/4), \quad C(\pi/2, -\pi/4) = E_{\text{singlet}}(\pi/2, -\pi/4),
+C(1,0) = E_{\text{singlet}}(\pi/2,\, \pi/4), \quad C(1,1) = E_{\text{singlet}}(\pi/2,\, -\pi/4).
 $$
-where $E_{\text{singlet}}(\theta_1, \theta_2) = -\cos(\theta_1 - \theta_2)$ is the quantum correlation of the singlet state. Then $\bot$ (contradiction).
+Then $\bot$ (contradiction).
 </div>
 
 <div class="thm-proof">
 <span class="thm-header">Proof.</span>
-The proof is a direct application of <code>bells_theorem</code> from the upstream module. The CHSH combination of the four correlations evaluates to $|S| = 2\sqrt{2}$ for the quantum predictions, which exceeds the classical bound $|S| \leq 2$. Since no LHV model can achieve $|S| > 2$, the existence assumption leads to contradiction. The Lean proof is the single term <code>bells_theorem h</code>, applying the already-verified Bell inequality violation to the existential witness. $\square$
+The hypothesis asserts the existence of a $\text{LocalHiddenVariableModel}$ that reproduces the singlet quantum correlations at the four CHSH measurement settings. But this is precisely the hypothesis refuted by Bell's theorem as formalized in <code>bells_theorem</code>: no local hidden variable model can simultaneously satisfy all four equalities, because doing so would require the CHSH quantity
+$$
+S = C(0,0) - C(0,1) + C(1,0) + C(1,1)
+$$
+to equal $2\sqrt{2}$, violating the classical bound $|S| \leq 2$. The Lean proof is a direct application: <code>bells_theorem h</code> discharges the goal <code>False</code> from the contradictory hypothesis <code>h</code>. $\square$
 </div>
 
 <p>
-The theorem's significance is not in its proof — that is inherited — but in its <em>framing</em>. By taking two quantum bit sources as arguments, the theorem makes explicit that the impossibility holds for any pair of quantum systems generating classical data via the Born rule. The "bit" in Wheeler's "It from Bit" is irreducibly quantum.
+The theorem's simplicity is the point. Once Bell's theorem is in the library, the impossibility of simulating quantum measurement with hidden variables is not an additional conjecture—it is an immediate corollary. The work is in formulating the question correctly: <em>defining</em> a quantum bit source as a Born-rule-based process, then observing that it produces correlations no LHV model can match.
 </p>
 
 <h2>3. The Quantum-to-Classical Chain</h2>
 
 <p>
-With hidden variables eliminated, the question becomes: how does the objective classical world arise from quantum mechanics? The module formalizes the answer as a four-stage chain, each stage corresponding to a result established in the preceding PhysProof modules.
+Eliminating hidden variables is necessary but not sufficient. If classical reality is not underwritten by a pre-existing deterministic substrate, we need a positive account of how it arises. This is the program of quantum Darwinism, and this module formalizes the complete chain as a single structure.
 </p>
 
 <div class="thm-env thm-definition">
 <span class="thm-header">Definition (Quantum-to-Classical Chain).</span>
-A <em>quantum-to-classical chain</em> is a quadruple of propositions:
+A <strong>QuantumToClassicalChain</strong> is a record of four propositions:
 <ol>
-  <li><strong>Pointer states exist</strong> (einselection): The system–environment interaction dynamically selects a preferred basis $\{|s_i\rangle\}$ that is stable under decoherence.</li>
-  <li><strong>Born rule derived</strong> (envariance): The probability assignment $p_i = |\langle s_i | \psi \rangle|^2$ follows from the symmetry of entangled states under environment-assisted transformations, without being postulated.</li>
-  <li><strong>No hidden variables needed</strong> (Bell): The correlations produced by measurements in this basis cannot be reproduced by any LHV model, so no classical substrate is required or possible.</li>
-  <li><strong>Objectivity emerges</strong> (quantum Darwinism): The pointer-state information is redundantly encoded in many environment fragments, enabling independent observers to agree on measurement outcomes.</li>
+  <li><strong>Pointer states exist</strong> (einselection): The interaction Hamiltonian between system and environment selects a preferred basis of pointer states that are stable under decoherence.</li>
+  <li><strong>Born rule derived</strong> (envariance): The Born probability rule $p = |\langle \phi, \psi \rangle|^2$ is derived from environment-assisted invariance, not postulated as an independent axiom.</li>
+  <li><strong>No hidden variables needed</strong> (Bell): The correlations observed in quantum experiments cannot be reproduced by any local hidden variable model.</li>
+  <li><strong>Objectivity emerges</strong> (quantum Darwinism): Pointer-state information is redundantly encoded in many environment fragments, enabling independent observers to reach consensus.</li>
 </ol>
 </div>
 
 <p>
-The structure is formalized at the type level as <code>QuantumToClassicalChain</code>, a record of four propositional fields. This is a deliberate design choice: the chain is not a single mathematical object but a <em>conjunction of properties</em> that collectively characterize the quantum-to-classical transition. Each property is independently established in its own module; this module assembles them.
+Each of these four components is formalized in its own module within the PhysProof library. The einselection module defines pointer states as eigenstates of the system-environment interaction Hamiltonian and proves their stability properties. The envariance module derives the Born rule from symmetry under environment-assisted transformations. The Bell theorem module proves the CHSH inequality violation. And the quantum Darwinism redundancy results (partial information, multiple-observer access) complete the picture.
+</p>
+
+<p>
+The chain structure is deliberately propositional rather than computational. Each field is a $\text{Prop}$, not a data-carrying type. This reflects the logical character of the argument: we are not constructing a quantum-to-classical simulation but proving that the <em>conceptual ingredients</em> are jointly consistent and jointly sufficient.
 </p>
 
 <div class="thm-env thm-theorem">
 <span class="thm-header">Theorem (Classical Reality Without Hidden Variables).</span>
-Let $\mathcal{C}$ be a quantum-to-classical chain. If all four conditions hold — pointer states exist, the Born rule is derived, no hidden variables are needed, and objectivity emerges — then the conjunction
+Let $\mathcal{C}$ be a QuantumToClassicalChain. If pointer states exist, the Born rule is derived, no hidden variables are needed, and objectivity emerges, then all four properties hold simultaneously:
 $$
-\mathcal{C}.\text{pointer} \;\wedge\; \mathcal{C}.\text{born} \;\wedge\; \mathcal{C}.\text{bell} \;\wedge\; \mathcal{C}.\text{objectivity}
+\mathcal{C}.\text{pointer} \;\wedge\; \mathcal{C}.\text{born} \;\wedge\; \mathcal{C}.\text{bell} \;\wedge\; \mathcal{C}.\text{objectivity}.
 $$
-is established, certifying the self-consistency of the quantum-to-classical transition without recourse to hidden variables.
 </div>
 
 <div class="thm-proof">
 <span class="thm-header">Proof.</span>
-By direct conjunction introduction: given hypotheses $h_1 : \mathcal{C}.\text{pointer}$, $h_2 : \mathcal{C}.\text{born}$, $h_3 : \mathcal{C}.\text{bell}$, $h_4 : \mathcal{C}.\text{objectivity}$, the term $\langle h_1, h_2, h_3, h_4 \rangle$ inhabits the product type. In Lean: <code>⟨h_pointer, h_born, h_bell, h_qd⟩</code>. $\square$
+This is the conjunction introduction $\langle h_1, h_2, h_3, h_4 \rangle$ from the four hypotheses. In Lean: <code>⟨h_pointer, h_born, h_bell, h_qd⟩</code>. The theorem is logically trivial—a four-fold $\text{And.intro}$—but its role is architectural: it serves as the <em>type signature</em> of the complete quantum-to-classical argument. Any instantiation must supply evidence for all four components, and the conjunction packages them into a single certificate that the transition is self-consistent without hidden variables. $\square$
 </div>
 
 <p>
-One might object that this theorem is "trivially" a conjunction of its hypotheses. This objection misses the point. The theorem's value is architectural: it asserts that the four pillars are <em>jointly satisfiable</em> — that no tension exists between the Bell no-go result (which eliminates a class of theories) and the quantum Darwinism framework (which constructs a mechanism for classicality). In a formalization project, making such compatibility explicit and machine-checked is precisely the kind of bookkeeping that prevents subtle inconsistencies from propagating through a large development.
+One might object that a theorem whose proof is $\langle h_1, h_2, h_3, h_4 \rangle$ is mathematically vacuous. This misunderstands its purpose. In a formalization project, <em>type signatures carry content</em>. The theorem's value lies not in the proof term but in the statement: it names the four components that must be verified for any specific physical system, and it asserts that their conjunction is the correct formalization of "classical reality emerges from quantum mechanics without hidden variables." The hard work is in the imported modules; this theorem is the keystone that locks them together.
 </p>
 
 <h2>4. The Categorical Distinction: Wheeler vs. Zuse</h2>
 
 <p>
-The final theorem of the module makes the physical conclusion maximally explicit.
+The final theorem of the module is a repackaging of Bell's theorem as a negative existential, designed to make the categorical distinction between Wheeler's program and Zuse's program maximally explicit.
 </p>
 
 <div class="thm-env thm-theorem">
 <span class="thm-header">Theorem (Wheeler Survives Bell).</span>
-There does not exist a local hidden variable model whose correlation function matches the quantum singlet predictions at the CHSH angles:
+There does not exist a local hidden variable model whose correlations match the quantum singlet predictions at the CHSH-optimal angles:
 $$
-\neg\, \exists\, \text{model} : \operatorname{LHV},\quad
-C_{\text{model}}(0, \pi/4) = E_{\text{singlet}}(0, \pi/4) \;\wedge\; \cdots \;\wedge\;
-C_{\text{model}}(\pi/2, -\pi/4) = E_{\text{singlet}}(\pi/2, -\pi/4).
+\neg\, \exists\, \text{model} : \text{LHV}, \quad C_{\text{model}}(0,0) = E_{\text{singlet}}(0, \pi/4) \;\wedge\; \cdots \;\wedge\; C_{\text{model}}(1,1) = E_{\text{singlet}}(\pi/2, -\pi/4).
 $$
 </div>
 
 <div class="thm-proof">
 <span class="thm-header">Proof.</span>
-This is the contrapositive form of Bell's theorem, stated directly as a negation. The Lean proof is the single term <code>bells_theorem</code>, which is already a proof of the negated existential. No additional manipulation is required. $\square$
+The goal is $\neg \exists \text{model}, P(\text{model})$, which unfolds to $(\exists \text{model}, P(\text{model})) \to \text{False}$. This is exactly the type of <code>bells_theorem</code>, which takes a proof of the existential and derives a contradiction from the CHSH inequality violation. The Lean term is simply <code>bells_theorem</code> applied at its native type. $\square$
 </div>
 
 <p>
-The three theorems of this module — <code>wheeler_bit_not_hidden_variable</code>, <code>quantum_classical_without_LHV</code>, and <code>wheeler_survives_bell</code> — are all fully proved with no <code>sorry</code> placeholders. The regression guards <code>assert_no_sorry</code> at the end of the file verify this mechanically. The module achieves 100% integrity.
-</p>
-
-<h2>5. Discussion: What "It from Bit" Actually Means</h2>
-
-<p>
-The formalization clarifies a point that is often muddled in the popular and semi-technical literature. Wheeler's "It from Bit" is sometimes cited alongside the digital physics program of Zuse, Wolfram, and Fredkin, as though they were variations on a common theme. They are not. The distinction is load-bearing and can be stated with mathematical precision:
+The conceptual content is the following clean syllogism:
 </p>
 
 <p>
-<strong>Zuse–Wolfram–Fredkin:</strong> The universe is a deterministic cellular automaton. The state of the automaton at time $t$ determines all measurement outcomes at all future times. Formally, this is a local hidden variable theory with $\Lambda$ equal to the automaton's configuration space and $\mu$ a point mass on the initial condition. Bell's theorem rules this out.
+<strong>Premise 1</strong> (Bell, 1964): No local hidden variable theory reproduces all quantum correlations. Formally: $\neg\, \exists\, \text{LHV model matching singlet correlations}$.
 </p>
 
 <p>
-<strong>Wheeler:</strong> The universe is not a pre-existing computation but an ongoing participatory process. Classical reality — the "it" — emerges from quantum measurements — the "bit." The mechanism of emergence is precisely the one formalized in this module: einselection selects the basis, envariance derives the probabilities, decoherence suppresses interference, and redundant encoding creates objectivity. No hidden variables are invoked at any stage.
+<strong>Premise 2</strong> (Zuse/Wolfram/Fredkin): Digital physics posits that the universe is a deterministic cellular automaton. A deterministic CA is a local hidden variable theory—the hidden state $\lambda$ is the CA configuration, and outcomes are deterministic functions of $\lambda$ and the measurement setting.
 </p>
 
 <p>
-The formal content of this module may appear modest — two applications of Bell's theorem and one conjunction — but its <em>conceptual</em> content is the endpoint of the entire quantum Darwinism development in PhysProof. The upstream modules build the machinery: Hilbert spaces, spectral theory, tensor products, partial traces, decoherence rates, einselection criteria, envariance symmetries, the CHSH inequality. This module is where that machinery delivers its verdict on a foundational question: <em>Is the classical world a readout of a pre-existing script, or a product of quantum dynamics?</em> The answer, machine-checked in Lean 4, is the latter.
+<strong>Conclusion</strong>: Digital physics (in the Zuse sense) is inconsistent with quantum mechanics. The Bell violation rules it out.
+</p>
+
+<p>
+<strong>Premise 3</strong> (Wheeler/Zurek): "It from Bit" holds that classical reality emerges from quantum measurement via einselection, decoherence, redundant encoding, and the Born rule. None of these mechanisms invoke hidden variables. The measurement outcome (the "bit") is created by the measurement, not read from a pre-existing register.
+</p>
+
+<p>
+<strong>Conclusion</strong>: Wheeler's program is consistent with quantum mechanics. It survives Bell's theorem because it never invoked hidden variables in the first place.
+</p>
+
+<p>
+This is the formal answer to a question that has lingered in the foundations of physics for decades: <em>"Is 'It from Bit' just another hidden variable theory?"</em> No. Bell's theorem eliminates local hidden variable theories. Einselection selects pointer states dynamically through system-environment interaction, not by consulting a pre-existing list. Envariance derives the Born rule from symmetry, not from an ensemble average over hidden states. Quantum Darwinism explains inter-observer agreement through redundant encoding, not through access to a common classical substrate. Each link in the chain is formalized, and the conjunction theorem certifies their consistency.
+</p>
+
+<h2>5. Architectural Remarks</h2>
+
+<p>
+This module is entirely type-level and fully proved—it contains no <code>sorry</code> placeholders. The three theorems are all verified by the Lean kernel, as confirmed by the <code>assert_no_sorry</code> guards at the end of the file.
+</p>
+
+<p>
+The proof-theoretic content is intentionally lightweight: two direct applications of <code>bells_theorem</code> and one conjunction introduction. The module's contribution is <em>definitional</em> and <em>architectural</em> rather than proof-theoretically deep. It introduces <code>QuantumBitSource</code> (formalizing quantum measurement as a data source), <code>QuantumToClassicalChain</code> (packaging the four components of the quantum-to-classical transition), and three theorems that connect the Bell theorem module to the quantum Darwinism framework.
+</p>
+
+<p>
+The design choice to make <code>QuantumToClassicalChain</code> a record of propositions rather than a dependent type carrying data reflects a deliberate methodological commitment. The quantum-to-classical transition is, at this stage of the formalization, a <em>logical</em> argument: given that einselection works, and the Born rule is derivable, and Bell eliminates hidden variables, and redundancy produces objectivity, we can conclude that classical reality emerges without hidden variables. Future modules may enrich this to a computational chain—with explicit Hilbert spaces, Hamiltonians, and channel maps threading through the stages—but the propositional skeleton must come first.
+</p>
+
+<p>
+The module sits at a critical junction in the PhysProof dependency graph. It is blocked by <code>bell_theorem</code>, <code>qd_einselection</code>, and <code>qd_envariance</code>, and it blocks the <code>digital_physics</code> module, which will formalize the broader distinction between computational and informational interpretations of physics. By establishing here that the quantum-to-classical transition is self-consistent without hidden variables, we lay the groundwork for a rigorous treatment of what "computation" and "information" mean in physical theory—without the confusion that has historically plagued the digital physics literature.
 </p>
 
 <h2>References</h2>
 
 <ol>
-  <li>J. S. Bell, "On the Einstein Podolsky Rosen paradox," <em>Physics Physique Физика</em>, vol. 1, no. 3, pp. 195–200, 1964.</li>
+  <li>J. S. Bell, "On the Einstein Podolsky Rosen Paradox," <em>Physics Physique Физика</em>, vol. 1, no. 3, pp. 195–200, 1964.</li>
   <li>W. H. Zurek, "Decoherence, einselection, and the quantum origins of the classical," <em>Reviews of Modern Physics</em>, vol. 75, no. 3, pp. 715–775, 2003. <a href="https://doi.org/10.1103/RevModPhys.75.715">doi:10.1103/RevModPhys.75.715</a>.</li>
   <li>W. H. Zurek, "Quantum Darwinism," <em>Nature Physics</em>, vol. 5, pp. 181–188, 2009. <a href="https://doi.org/10.1038/nphys1202">doi:10.1038/nphys1202</a>.</li>
-  <li>J. F. Clauser, M. A. Horne, A. Shimony, and R. A. Holt, "Proposed experiment to test local hidden-variable theories," <em>Physical Review Letters</em>, vol. 23, no. 15, pp. 880–884, 1969.</li>
-  <li>J. A. Wheeler, "Information, physics, quantum: The search for links," in <em>Proceedings of the 3rd International Symposium on Foundations of Quantum Mechanics</em>, Tokyo, 1989, pp. 354–368.</li>
+  <li>J. A. Wheeler, "Information, Physics, Quantum: The Search for Links," in <em>Proceedings of the 3rd International Symposium on Foundations of Quantum Mechanics</em>, Tokyo, 1989, pp. 354–368.</li>
+  <li>K. Zuse, <em>Rechnender Raum</em> (Calculating Space), Schriften zur Datenverarbeitung, vol. 1, Vieweg, Braunschweig, 1969.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

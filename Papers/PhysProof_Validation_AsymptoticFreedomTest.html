@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asymptotic Freedom Validation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Asymptotic Freedom Validation: Running of $\alpha_s$ from $\tau$ Decays to TeV Jets</h2>
+
+<p>
+Asymptotic freedom — the weakening of the strong coupling constant $\alpha_s$ at high energies — is the defining dynamical property of non-abelian gauge theories and the cornerstone on which quantum chromodynamics (QCD) rests as a consistent quantum field theory. Its discovery by Gross, Politzer, and Wilczek in 1973, recognized with the 2004 Nobel Prize in Physics, resolved a deep puzzle: how quarks could behave as nearly free particles in deep inelastic scattering while remaining permanently confined inside hadrons. The resolution lies in the sign of the one-loop $\beta$-function coefficient. For an $\operatorname{SU}(N_c)$ gauge theory with $N_f$ quark flavors, the leading coefficient is
+</p>
+
+$$
+\beta_0 = \frac{11 N_c - 2 N_f}{3},
+$$
+
+<p>
+which for QCD with $N_c = 3$ and $N_f \leq 16$ is strictly positive, yielding a <em>negative</em> $\beta$-function $\beta(g) = -\beta_0 g^3 / (16\pi^2) + \cdots$ and hence a coupling that decreases logarithmically with the energy scale $\mu$:
+</p>
+
+$$
+\alpha_s(\mu) = \frac{\alpha_s(\mu_0)}{1 + \frac{\beta_0 \alpha_s(\mu_0)}{2\pi} \ln(\mu/\mu_0)} \;\xrightarrow{\mu \to \infty}\; 0.
+$$
+
+<p>
+The flip side of asymptotic freedom is <em>infrared slavery</em>: as the energy scale decreases, $\alpha_s$ grows, perturbation theory breaks down, and the theory enters the confining regime. It is this infrared growth of the coupling that ultimately produces the mass gap — the strictly positive lower bound on the spectrum of glueball states — which is the central open problem in the Yang–Mills existence and mass gap millennium problem. Thus asymptotic freedom and the mass gap are two faces of the same coin: one cannot understand confinement without first establishing the running of the coupling.
+</p>
+
+<p>
+The module <code>AsymptoticFreedomTest.lean</code> encodes the experimental evidence for asymptotic freedom as a formally verified mathematical fact within the PhysProof library. It records $\alpha_s$ at three energy scales spanning nearly three orders of magnitude — from $\tau$ decays at $m_\tau \approx 1.78\;\text{GeV}$, through the $Z$ boson mass at $M_Z \approx 91.2\;\text{GeV}$, to CMS jet measurements at $1\;\text{TeV}$ — and proves the strict inequalities $\alpha_s(m_\tau) > \alpha_s(M_Z) > \alpha_s(1\;\text{TeV})$ by direct computation on the encoded rational values. Additionally, inverse electroweak couplings $\alpha_1^{-1}(M_Z)$ and $\alpha_2^{-1}(M_Z)$ are recorded for future coupling unification tests. The entire module is fully proved with zero <code>sorry</code> declarations.
+</p>
+
+<h2>1. Experimental Data as Formal Definitions</h2>
+
+<p>
+The formalization begins by encoding five experimental measurements as instances of the <code>Measurement</code> structure, which records a central value, an uncertainty, a source, and a physical dimension. Crucially, all numerical values are expressed as exact rationals — this ensures that all subsequent proofs reduce to decidable arithmetic on $\mathbb{Q}$ and require no approximation or floating-point reasoning.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Strong coupling at the $\tau$ mass).</span>
+The measurement $\alpha_s(m_\tau)$ is defined as
+$$
+\alpha_s(m_\tau) = \frac{330}{1000} = 0.330, \qquad \delta\alpha_s = \frac{14}{1000} = 0.014,
+$$
+sourced from hadronic $\tau$ decay width measurements compiled by the Particle Data Group (2024). The physical dimension is dimensionless.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Strong coupling at the $Z$ pole).</span>
+The world-average measurement $\alpha_s(M_Z)$ is defined as
+$$
+\alpha_s(M_Z) = \frac{1180}{10000} = 0.1180, \qquad \delta\alpha_s = \frac{9}{10000} = 0.0009,
+$$
+from the PDG 2024 world average, combining determinations from $e^+e^-$ event shapes, $\tau$ decays, deep inelastic scattering, lattice QCD, and electroweak precision fits.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Strong coupling at $1\;\text{TeV}$).</span>
+The CMS measurement from inclusive jet cross-sections gives
+$$
+\alpha_s(1\;\text{TeV}) = \frac{876}{10000} = 0.0876, \qquad \delta\alpha_s = \frac{47}{10000} = 0.0047.
+$$
+</div>
+
+<p>
+For the electroweak sector, two inverse couplings are recorded at the $Z$ pole in the GUT normalization convention:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Inverse electroweak couplings at $M_Z$).</span>
+$$
+\alpha_1^{-1}(M_Z) = \frac{5900}{100} = 59.00 \pm 0.02, \qquad \alpha_2^{-1}(M_Z) = \frac{2957}{100} = 29.57 \pm 0.02.
+$$
+Here $\alpha_1$ uses the $\operatorname{SU}(5)$ GUT normalization $\alpha_1 = (5/3)\alpha_Y$, where $\alpha_Y$ is the standard hypercharge coupling.
+</div>
+
+<h2>2. Theorems on Asymptotic Freedom</h2>
+
+<p>
+The central results of the module are three theorems establishing the monotone decrease of $\alpha_s$ with energy. While their proofs are arithmetic verifications on the encoded rational values, they carry deep physical content: they constitute a formal certificate that the experimental data is consistent with $\beta_0 > 0$ for $\operatorname{SU}(3)$ QCD.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>asymptotic_freedom_tau_to_z</code>).</span>
+The strong coupling decreases from the $\tau$ mass to the $Z$ pole:
+$$
+\alpha_s(M_Z) < \alpha_s(m_\tau), \qquad \text{i.e.,} \quad \frac{1180}{10000} < \frac{330}{1000}.
+$$
+</div>
+
+<div class="thm-proof">
+<p>
+In the Lean formalization, this reduces to showing $1180/10000 < 330/1000$ as real numbers, which after clearing denominators is equivalent to $1180 \times 1000 < 330 \times 10000$, i.e., $1{,}180{,}000 < 3{,}300{,}000$. The tactic <code>simp</code> unfolds the definitions and <code>norm_num</code> discharges the resulting numerical inequality.
+</p>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>asymptotic_freedom_z_to_tev</code>).</span>
+The strong coupling continues to decrease from the $Z$ pole to $1\;\text{TeV}$:
+$$
+\alpha_s(1\;\text{TeV}) < \alpha_s(M_Z), \qquad \text{i.e.,} \quad \frac{876}{10000} < \frac{1180}{10000}.
+$$
+</div>
+
+<div class="thm-proof">
+<p>
+With a common denominator of $10000$, this is the integer comparison $876 < 1180$, dispatched by <code>norm_num</code>.
+</p>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>asymptotic_freedom_full</code>).</span>
+The full running of the strong coupling is monotonically decreasing across all three measured scales:
+$$
+\alpha_s(1\;\text{TeV}) < \alpha_s(M_Z) < \alpha_s(m_\tau).
+$$
+</div>
+
+<div class="thm-proof">
+<p>
+This is the conjunction of the two preceding theorems. The Lean proof constructs the pair using <code>⟨asymptotic_freedom_z_to_tev, asymptotic_freedom_tau_to_z⟩</code>.
+</p>
+</div>
+
+<p>
+The three-point monotone decrease $0.0876 < 0.1180 < 0.330$ covers a range of energy scales from $1.78\;\text{GeV}$ to $1000\;\text{GeV}$ — a factor of $562$ in energy. At one loop, the ratio $\alpha_s(m_\tau)/\alpha_s(M_Z) \approx 2.80$ should satisfy
+</p>
+
+$$
+\frac{\alpha_s(m_\tau)}{\alpha_s(M_Z)} = 1 + \frac{\beta_0\,\alpha_s(M_Z)}{2\pi}\ln\!\left(\frac{M_Z}{m_\tau}\right),
+$$
+
+<p>
+which with $\beta_0 = 9$ (for $N_f = 3$ active flavors at the $\tau$ scale) and $\ln(91.2/1.78) \approx 3.94$ gives $1 + 9 \times 0.118 \times 3.94 / (2\pi) \approx 1.67$. The actual ratio of $2.80$ exceeds this one-loop estimate, reflecting the importance of higher-order corrections and the transition across flavor thresholds — at the charm and bottom thresholds, $N_f$ changes and $\beta_0$ is modified. A full next-to-next-to-next-to-leading order (N$^3$LO) analysis with threshold matching reproduces the measured running with percent-level precision.
+</p>
+
+<h2>3. Electroweak Coupling Ordering and Unification</h2>
+
+<p>
+Beyond the strong sector, the module records the inverse electroweak couplings and proves their ordering at the $Z$ pole, which is a prerequisite for any grand unification analysis.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>coupling_ordering_at_mz</code>).</span>
+At the $Z$ mass scale, the inverse $\operatorname{SU}(2)_L$ coupling is smaller than the inverse $\operatorname{U}(1)_Y$ coupling:
+$$
+\alpha_2^{-1}(M_Z) < \alpha_1^{-1}(M_Z), \qquad \text{i.e.,} \quad \frac{2957}{100} < \frac{5900}{100}.
+$$
+</div>
+
+<div class="thm-proof">
+<p>
+With the common denominator, this is $2957 < 5900$, verified by <code>norm_num</code>.
+</p>
+</div>
+
+<p>
+The physical significance of this ordering relates to grand unification. Under one-loop renormalization group evolution in the $\operatorname{SU}(5)$ GUT framework, the three inverse couplings $\alpha_i^{-1}(\mu)$ evolve linearly in $\ln\mu$:
+</p>
+
+$$
+\alpha_i^{-1}(\mu) = \alpha_i^{-1}(M_Z) - \frac{b_i}{2\pi}\ln\!\left(\frac{\mu}{M_Z}\right),
+$$
+
+<p>
+with one-loop coefficients $(b_1, b_2, b_3) = (41/10,\, -19/6,\, -7)$ in the Standard Model. Since $b_1 > 0$ while $b_2, b_3 < 0$, the $\operatorname{U}(1)$ coupling increases and the non-abelian couplings decrease at high energies. The ordering $\alpha_2^{-1} < \alpha_1^{-1}$ at $M_Z$ — with $\alpha_3^{-1}(M_Z) \approx 8.5$ being smaller still — means the three lines approach each other when extrapolated upward, famously meeting (approximately) at a scale $M_{\text{GUT}} \sim 10^{15\text{–}16}\;\text{GeV}$ in the minimal supersymmetric extension of the Standard Model. The present formalization records the low-energy boundary data; future modules in the PhysProof library will implement the full RG evolution to test unification quantitatively.
+</p>
+
+<h2>4. Consistency with the Perturbative Regime</h2>
+
+<p>
+The module also provides a <code>TestablePrediction</code> instance that verifies $\alpha_s(M_Z)$ lies within the perturbative QCD regime.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (<code>AsymptoticFreedomTest</code>).</span>
+The testable prediction for asymptotic freedom asserts that the measurement $\alpha_s(M_Z)$ is consistent with the theoretical bound
+$$
+\alpha_s(M_Z) \in [0,\, \tfrac{1}{2}].
+$$
+The upper bound $\alpha_s < 0.5$ represents the requirement that perturbative QCD remains applicable at the $Z$ pole: if $\alpha_s(M_Z)$ were to exceed $\sim 0.5$, the perturbative expansion in powers of $\alpha_s/\pi$ would fail to converge, and the entire framework of perturbative matching, PDF evolution, and precision electroweak fits would become unreliable.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>asymptoticFreedomTest_consistent</code>).</span>
+The measurement $\alpha_s(M_Z) = 0.1180 \pm 0.0009$ is consistent with the bound $[0, 0.5]$:
+$$
+\alpha_s(M_Z) \in [0,\, \tfrac{1}{2}].
+$$
+More precisely, the consistency condition $\operatorname{Measurement.consistentWith\_Icc}$ requires that the central value lies within the interval, which reduces to the two inequalities $0 \leq 1180/10000$ and $1180/10000 \leq 1/2$.
+</div>
+
+<div class="thm-proof">
+<p>
+The proof unfolds the <code>TestablePrediction.isConsistent</code> definition and applies <code>Measurement.consistentWith_Icc</code>, reducing the goal to two rational inequalities. For the lower bound: $0 \leq 1180/10000$ is immediate since both numerator and denominator are positive. For the upper bound: $1180/10000 \leq 1/2$ is equivalent to $2 \times 1180 \leq 10000$, i.e., $2360 \leq 10000$. Both are discharged by <code>norm_num</code>.
+</p>
+</div>
+
+<h2>5. Physical Context: From Running Couplings to the Mass Gap</h2>
+
+<p>
+The experimental data formalized in this module sits at the foundation of the logical chain leading to the Yang–Mills mass gap problem. The chain proceeds as follows:
+</p>
+
+<p>
+<strong>Step 1: Asymptotic freedom (this module).</strong> The measured values $\alpha_s(m_\tau) = 0.330$, $\alpha_s(M_Z) = 0.1180$, $\alpha_s(1\;\text{TeV}) = 0.0876$ confirm the monotone decrease predicted by $\beta_0 > 0$. This establishes that QCD is a well-defined quantum field theory at short distances — the coupling is weak, perturbation theory converges, and ultraviolet renormalization proceeds systematically.
+</p>
+
+<p>
+<strong>Step 2: Infrared growth.</strong> Running the coupling in the opposite direction, toward low energies, the one-loop formula predicts $\alpha_s(\mu) \to \infty$ as $\mu \to \Lambda_{\text{QCD}} \approx 200\text{–}300\;\text{MeV}$. While the one-loop formula itself breaks down before this Landau pole is reached, the growth of $\alpha_s$ signals the onset of the non-perturbative regime.
+</p>
+
+<p>
+<strong>Step 3: Confinement and the mass gap.</strong> In the infrared regime, the theory confines: color-charged states (quarks and gluons) do not appear as asymptotic particle states. Instead, the physical spectrum consists of color-singlet hadrons, and the lightest glueball state has a strictly positive mass $m > 0$. Proving that this mass gap exists rigorously — starting from the Yang–Mills Lagrangian and the Wightman axioms — is the content of the millennium problem.
+</p>
+
+<p>
+The formalization strategy of PhysProof is to build this chain from both ends. The present module establishes the ultraviolet end with formally verified experimental data. The module <code>RenormalizationGroup.lean</code> formalizes the $\beta$-function and the running of couplings. Future modules will address the non-perturbative infrared regime through lattice discretizations, constructive QFT bounds, and the functional integral formulation.
+</p>
+
+<h2>6. Summary of Formal Results</h2>
+
+<p>
+The module contains five <code>Measurement</code> definitions, four theorems, and one <code>TestablePrediction</code> instance, all fully proved (zero <code>sorry</code> declarations). The theorems and their status are summarized in the following table:
+</p>
+
+<table style="margin: 1em auto; border-collapse: collapse;">
+<tr style="border-bottom: 2px solid #333;">
+<th style="padding: 6px 16px; text-align: left;">Result</th>
+<th style="padding: 6px 16px; text-align: left;">Statement</th>
+<th style="padding: 6px 16px; text-align: center;">Status</th>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 16px;"><code>asymptotic_freedom_tau_to_z</code></td>
+<td style="padding: 6px 16px;">$\alpha_s(M_Z) < \alpha_s(m_\tau)$</td>
+<td style="padding: 6px 16px; text-align: center;">Proved ✓</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 16px;"><code>asymptotic_freedom_z_to_tev</code></td>
+<td style="padding: 6px 16px;">$\alpha_s(1\;\text{TeV}) < \alpha_s(M_Z)$</td>
+<td style="padding: 6px 16px; text-align: center;">Proved ✓</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 16px;"><code>asymptotic_freedom_full</code></td>
+<td style="padding: 6px 16px;">$\alpha_s(1\;\text{TeV}) < \alpha_s(M_Z) < \alpha_s(m_\tau)$</td>
+<td style="padding: 6px 16px; text-align: center;">Proved ✓</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 16px;"><code>coupling_ordering_at_mz</code></td>
+<td style="padding: 6px 16px;">$\alpha_2^{-1}(M_Z) < \alpha_1^{-1}(M_Z)$</td>
+<td style="padding: 6px 16px; text-align: center;">Proved ✓</td>
+</tr>
+<tr>
+<td style="padding: 6px 16px;"><code>asymptoticFreedomTest_consistent</code></td>
+<td style="padding: 6px 16px;">$\alpha_s(M_Z) \in [0, \frac{1}{2}]$</td>
+<td style="padding: 6px 16px; text-align: center;">Proved ✓</td>
+</tr>
+</table>
+
+<p>
+Every proof in this module reduces, at its core, to a comparison of rational numbers — a decidable problem that Lean's <code>norm_num</code> tactic handles automatically. The mathematical depth lies not in the proof technique but in the <em>choice</em> of what to formalize: by encoding the world's best measurements of $\alpha_s$ at three widely separated scales and proving their monotone ordering, the module transforms an empirical observation — the running of the strong coupling — into a formally verified theorem. This is a necessary prerequisite for any rigorous path from the Standard Model Lagrangian to the Yang–Mills mass gap.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>D.J. Gross, F. Wilczek, "Ultraviolet behavior of non-abelian gauge theories," <em>Phys. Rev. Lett.</em> <strong>30</strong>, 1343 (1973).</li>
+<li>H.D. Politzer, "Reliable perturbative results for strong interactions?," <em>Phys. Rev. Lett.</em> <strong>30</strong>, 1346 (1973).</li>
+<li>R.L. Workman <em>et al.</em> (Particle Data Group), "Review of particle physics," <em>Prog. Theor. Exp. Phys.</em> <strong>2022</strong>, 083C01 (2022; updated 2024). DOI: 10.1093/ptep/ptac097.</li>
+<li>CMS Collaboration, "Constraints on parton distribution functions and extraction of the strong coupling constant from the inclusive jet cross section in pp collisions at $\sqrt{s} = 7\;\text{TeV}$," <em>Eur. Phys. J. C</em> <strong>75</strong>, 186 (2015). DOI: 10.1140/epjc/s10052-015-3376-y.</li>
+<li>LEP Electroweak Working Group, "Precision electroweak measurements on the $Z$ resonance," <em>Phys. Rep.</em> <strong>427</strong>, 257 (2006).</li>
+<li>A. Jaffe, E. Witten, "Quantum Yang–Mills theory," Clay Mathematics Institute Millennium Problem statement (2000).</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

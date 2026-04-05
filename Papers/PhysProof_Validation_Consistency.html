@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consistency Predicate — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Consistency Predicate for Measurement Validation</h2>
+
+<p>
+The central question of experimental science — <em>does the measurement agree with the theory?</em> — is deceptively simple to state and surprisingly subtle to formalize. In introductory physics, one learns to check whether a measured value "falls within" a predicted range, but this informal criterion obscures important structure. What exactly is the "value" of a measurement that carries uncertainty? What does "falls within" mean when the measurement itself is not a point but an interval? And how do we compose such judgments rigorously when building chains of experimental validation?
+</p>
+
+<p>
+This module answers these questions with a single, clean definition: a measurement is <em>consistent</em> with a theoretical bound if and only if the measurement's entire uncertainty interval is contained in the bound. If theory $T$ predicts that observable $X$ lies in a set $B \subseteq \mathbb{R}$, and we measure $X = v \pm u$ (where $v$ is the central value and $u \geq 0$ is the uncertainty), then the measurement is consistent with $T$ precisely when $[v - u,\, v + u] \subseteq B$. This is the standard notion of consistency in metrology: not merely that the central value lies in the predicted range, but that <em>every value compatible with the measurement</em> does so.
+</p>
+
+<p>
+The choice to require full interval containment rather than mere point membership is physically motivated. A measurement $X = 9.81 \pm 0.05\;\text{m/s}^2$ for gravitational acceleration is not well-represented by asking whether $9.81$ lies in some predicted range. The measurement asserts that the true value plausibly lies anywhere in $[9.76, 9.86]$, and consistency with a theory demands that all of these candidate values are theoretically admissible. This is precisely the formalization encoded here.
+</p>
+
+<p>
+Within PhysProof, the consistency predicate serves as the bridge between the formal measurement infrastructure (defined in <code>Validation.Measurement</code>) and the concrete experimental tests that validate physical theories. Downstream modules such as the Bell test validation and the Bekenstein bound test are <em>blocked</em> by this module: they cannot state their main theorems without the <code>consistentWith</code> predicate. The architecture is designed so that once measurement data is encoded and a theoretical bound is stated, the actual consistency proof reduces to two scalar inequalities — a pattern that makes experimental validation almost entirely mechanical.
+</p>
+
+<h2>1. The Consistency Predicate</h2>
+
+<p>
+We work over the reals $\mathbb{R}$ and assume a measurement structure as defined in <code>PhysProof.Validation.Measurement</code>. A measurement $m$ carries a central value $v = m.\mathrm{value} \in \mathbb{R}$, an uncertainty $u = m.\mathrm{uncertainty} \in \mathbb{R}$ with $u \geq 0$, and an associated interval $m.\mathrm{interval} = [v - u,\, v + u]$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Consistency).</span>
+Let $m$ be a measurement with interval $I_m = [v - u,\, v + u]$, and let $B \subseteq \mathbb{R}$ be a theoretical bound. We say $m$ is <em>consistent with</em> $B$, written $\operatorname{consistentWith}(m, B)$, if
+$$
+I_m \subseteq B,
+$$
+i.e., $m.\mathrm{interval} \subseteq B$.
+</div>
+
+<p>
+The definition is maximally general: the bound $B$ is an arbitrary set of reals. This generality is intentional — it permits consistency checks against open intervals, half-lines, unions of intervals, or any Borel set that a theory might predict. However, the overwhelming use case in physics is that $B$ is a closed interval $[l, h]$, and for this case we have a complete decomposition.
+</p>
+
+<h2>2. Decomposition for Interval Bounds</h2>
+
+<p>
+The following theorem is the workhorse of the entire validation framework. It reduces the set-theoretic containment $[v-u, v+u] \subseteq [l, h]$ to two scalar inequalities that can be dispatched by arithmetic tactics.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Icc Decomposition).</span>
+Let $m$ be a measurement with value $v$ and uncertainty $u \geq 0$, and let $l, h \in \mathbb{R}$. Then
+$$
+\operatorname{consistentWith}(m,\,[l, h]) \;\iff\; l \leq v - u \;\;\text{and}\;\; v + u \leq h.
+$$
+</div>
+
+<div class="thm-proof">
+<p>
+The measurement interval is $I_m = [v - u,\, v + u]$. Since $u \geq 0$, we have $v - u \leq v + u$, so $I_m$ is nonempty. For nonempty closed intervals, Mathlib's <code>Set.Icc_subset_Icc_iff</code> gives exactly
+$$
+[a, b] \subseteq [c, d] \;\iff\; c \leq a \;\text{ and }\; b \leq d
+$$
+provided $a \leq b$. Applying this with $a = v - u$, $b = v + u$, $c = l$, $d = h$, and using the nonemptiness hypothesis $m.\mathrm{interval\_nonempty}$ (which witnesses $v - u \leq v + u$), the equivalence follows immediately. $\square$
+</p>
+</div>
+
+<p>
+The nonemptiness condition $v - u \leq v + u$ is essential: without it, the subset relation $[a,b] \subseteq [c,d]$ is vacuously true for any $c, d$ when $a > b$ (since $[a,b] = \emptyset$ in that case). The measurement infrastructure guarantees $u \geq 0$, which gives $v - u \leq v + u$, so the hypothesis is always satisfied. This is an instance of the well-formedness invariants in PhysProof paying off downstream: a design decision made at the measurement level (requiring non-negative uncertainty) enables a clean decomposition at the consistency level.
+</p>
+
+<p>
+For convenience, we also have a direct constructor that avoids the <code>iff</code> rewrite:
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Direct Construction).</span>
+Let $m$ be a measurement with value $v$ and uncertainty $u$, and let $l, h \in \mathbb{R}$. If $l \leq v - u$ and $v + u \leq h$, then $\operatorname{consistentWith}(m,\, [l, h])$.
+</div>
+
+<div class="thm-proof">
+<p>
+By <code>Set.Icc_subset_Icc</code>, if $l \leq v - u$ and $v + u \leq h$, then $[v - u,\, v + u] \subseteq [l, h]$. This is the forward direction of the decomposition, packaged as a direct lemma to avoid the overhead of rewriting through the biconditional when the two inequalities are already available as hypotheses. $\square$
+</p>
+</div>
+
+<h2>3. Monotonicity</h2>
+
+<p>
+The consistency predicate is monotone in the bound: enlarging the theoretical prediction can only make it easier for a measurement to be consistent.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Monotonicity).</span>
+Let $m$ be a measurement and $B_1 \subseteq B_2 \subseteq \mathbb{R}$. If $\operatorname{consistentWith}(m, B_1)$, then $\operatorname{consistentWith}(m, B_2)$.
+</div>
+
+<div class="thm-proof">
+<p>
+This is transitivity of subset inclusion. We have $I_m \subseteq B_1$ and $B_1 \subseteq B_2$, so $I_m \subseteq B_2$. In Lean, this is <code>Set.Subset.trans</code>. $\square$
+</p>
+</div>
+
+<p>
+Monotonicity is physically natural: if a measurement is consistent with the prediction $g \in [9.70, 9.90]$, it is certainly consistent with the weaker prediction $g \in [9.00, 10.00]$. This lemma is useful in practice when one has a consistency result for a tight bound and needs to derive consistency for a looser one, e.g., when moving from a precise theoretical calculation to a cruder order-of-magnitude estimate.
+</p>
+
+<h2>4. Proof Methodology and Examples</h2>
+
+<p>
+The design of this module is optimized for a specific proof pattern that recurs throughout PhysProof's experimental validation files. The workflow is:
+</p>
+
+<p>
+<strong>Step 1.</strong> Encode the experimental data as a <code>Measurement</code> structure, specifying the central value $v$, uncertainty $u$, and metadata (experiment name, source, DOI, year, physical dimension).
+</p>
+
+<p>
+<strong>Step 2.</strong> State the theoretical bound as a closed interval $[l, h]$.
+</p>
+
+<p>
+<strong>Step 3.</strong> Prove consistency by rewriting via <code>consistentWith_Icc_iff</code> and closing the two resulting inequalities.
+</p>
+
+<p>
+In Lean, this takes a characteristic form. Consider a measurement with value $v = 2$ and uncertainty $u = 1$, giving the interval $[1, 3]$. To prove consistency with the bound $[0, 5]$:
+</p>
+
+$$
+\operatorname{consistentWith}(m,\,[0, 5]) \;\iff\; 0 \leq 2 - 1 \;\text{ and }\; 2 + 1 \leq 5 \;\iff\; 0 \leq 1 \;\text{ and }\; 3 \leq 5.
+$$
+
+<p>
+Both inequalities are immediate by <code>norm_num</code>. The Lean proof is:
+</p>
+
+<pre><code>rw [Measurement.consistentWith_Icc_iff]
+simp [testMeasurement]
+norm_num</code></pre>
+
+<p>
+Alternatively, using the direct constructor:
+</p>
+
+<pre><code>Measurement.consistentWith_Icc _ _ _
+  (by simp [testMeasurement])
+  (by simp [testMeasurement]; norm_num)</code></pre>
+
+<p>
+The module also includes a precision example: a measurement with $v = 242/100 = 2.42$ and $u = 20/100 = 0.20$, giving the interval $[2.22, 2.62]$, which is shown to be consistent with $[0, 5]$. This demonstrates that the framework handles rational arithmetic fluently — the inequalities $0 \leq 2.22$ and $2.62 \leq 5$ are closed by <code>norm_num</code> without manual intervention.
+</p>
+
+<p>
+For bounds involving irrational quantities (such as $\sqrt{2}$ or $\pi$), the scalar inequalities cannot be closed by <code>norm_num</code> alone. In such cases, the typical strategy is the "squaring trick" — squaring both sides of an inequality to eliminate square roots — followed by <code>norm_num</code> on the resulting polynomial inequality. The <code>consistentWith_Icc_iff</code> decomposition ensures that these more complex closures need only be performed on scalar inequalities, never on set-containment goals.
+</p>
+
+<h2>5. Mathematical Context and Design Rationale</h2>
+
+<p>
+The formalization follows standard metrological practice. The <em>Guide to the Expression of Uncertainty in Measurement</em> (GUM) and Taylor's <em>Introduction to Error Analysis</em> both define measurement agreement in terms of interval overlap or containment. Our definition is slightly stricter than some conventions: we require <em>full containment</em> $[v-u, v+u] \subseteq B$ rather than mere <em>overlap</em> $[v-u, v+u] \cap B \neq \emptyset$. Full containment is the appropriate choice for PhysProof because it corresponds to the statement that <em>every value compatible with the measurement is also compatible with the theory</em> — a stronger and more useful guarantee.
+</p>
+
+<p>
+The design decision to define <code>consistentWith</code> as $m.\mathrm{interval} \subseteq B$ (rather than, say, $|v - v_{\text{theory}}| \leq k\sigma$ for some coverage factor $k$) is recorded as decision D-06 in the PhysProof design log. The subset formulation has several advantages:
+</p>
+
+<p>
+(i) It is non-parametric — there is no implicit assumption about the shape of the error distribution.
+</p>
+
+<p>
+(ii) It composes cleanly with Mathlib's set-theoretic library, inheriting lemmas about subset transitivity, intersections, and unions for free.
+</p>
+
+<p>
+(iii) It separates the <em>definition</em> of consistency (set containment) from the <em>proof method</em> (the Icc decomposition), allowing the definition to be reused even when bounds are not closed intervals.
+</p>
+
+<p>
+The reliance on Mathlib's <code>Set.Icc_subset_Icc_iff</code> rather than a hand-rolled proof is also deliberate. Mathlib's lemma is well-tested, handles the nonemptiness hypothesis cleanly, and ensures that PhysProof's consistency infrastructure benefits from any future improvements to Mathlib's interval reasoning.
+</p>
+
+<h2>6. Role in the PhysProof Architecture</h2>
+
+<p>
+The consistency predicate sits at Phase 10 of PhysProof's dependency graph, immediately above the measurement infrastructure (Phase 9). It is a prerequisite for all experimental validation modules:
+</p>
+
+<p>
+The <strong>Bell test validation</strong> module will encode the experimentally measured Bell parameter $S = 2.725 \pm 0.050$ and prove that this measurement is consistent with the quantum-mechanical prediction $S \in [2, 2\sqrt{2}]$. The proof will reduce, via <code>consistentWith_Icc_iff</code>, to the two inequalities $2 \leq 2.675$ and $2.775 \leq 2\sqrt{2}$, the latter requiring the squaring trick to discharge.
+</p>
+
+<p>
+The <strong>Bekenstein bound test</strong> will similarly encode entropy measurements and prove consistency with the Bekenstein bound $S \leq 2\pi R E / (\hbar c)$, where the right-hand side is computed from the system parameters.
+</p>
+
+<p>
+In each case, the consistency predicate reduces a physics-level claim ("the experiment agrees with the theory") to a pair of arithmetic inequalities, and the Icc decomposition theorem provides the bridge. This is the sense in which the present module, despite its brevity, is architecturally load-bearing: it is the formal interface between theoretical physics and experimental data throughout the entire PhysProof library.
+</p>
+
+<h2>7. Verification Status</h2>
+
+<p>
+This module is <strong>fully verified</strong> with zero <code>sorry</code> placeholders. All definitions, theorems, and examples have complete Lean 4 proofs that have been checked by the Lean kernel. The module is classified as "easy" in PhysProof's difficulty taxonomy, with an integrity score of 100%, reflecting the fact that every proof obligation is discharged and no open problems remain.
+</p>
+
+<p>
+The complete formal content consists of:
+</p>
+
+<p>
+— One definition: <code>Measurement.consistentWith</code>, defining consistency as interval containment.
+</p>
+
+<p>
+— Three theorems: <code>consistentWith_Icc_iff</code> (biconditional decomposition), <code>consistentWith_Icc</code> (direct constructor), and <code>consistentWith_mono</code> (monotonicity in the bound).
+</p>
+
+<p>
+— Three worked examples demonstrating the proof methodology on concrete measurements.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>J. R. Taylor, <em>An Introduction to Error Analysis: The Study of Uncertainties in Physical Measurements</em>, 2nd ed., University Science Books, 1997.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

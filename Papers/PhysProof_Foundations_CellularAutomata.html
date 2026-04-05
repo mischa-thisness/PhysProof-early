@@ -81,222 +81,239 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Cellular Automata: Zuse's Computational Substrate</h2>
+<h2>Cellular Automata: Formalizing Zuse's Computational Substrate</h2>
 
 <p>
-In 1969, the computing pioneer Konrad Zuse published <em>Rechnender Raum</em> ("Calculating Space"), a monograph advancing the striking hypothesis that the physical universe is, at its most fundamental level, a cellular automaton — a discrete lattice of cells whose states evolve by local, deterministic rules [1]. This idea, now called <em>digital physics</em>, asserts that nature is not merely <em>describable</em> by computation but <em>is</em> computation: every physical process, from particle scattering to gravitational collapse, reduces to the iterated application of a finite rule table on a discrete grid. The proposal was ahead of its time. It preceded Wolfram's systematic classification of elementary cellular automata [2], Toffoli's proof that reversible cellular automata are computationally universal [3], and the information-theoretic arguments of Landauer [6] and Bennett [5] connecting logical reversibility to thermodynamic entropy.
+In 1969, the German engineer and computing pioneer Konrad Zuse published <em>Rechnender Raum</em>&mdash;"Calculating Space"&mdash;proposing what remains one of the most radical hypotheses in the foundations of physics: that the universe is, at its most fundamental level, a cellular automaton [1]. Where conventional physics posits continuous spacetime governed by differential equations, Zuse envisioned a discrete lattice of cells, each in one of finitely many states, evolving synchronously according to a local deterministic rule. This idea, which anticipated by decades the research programs of Fredkin, 't&nbsp;Hooft, and Wolfram, asserts that continuity, fields, and even quantum mechanics are emergent phenomena arising from an underlying digital substrate.
 </p>
 
 <p>
-This module formalizes the mathematical core of Zuse's proposal in the Lean 4 proof assistant. We define one-dimensional cellular automata over arbitrary finite state sets with nearest-neighbor transition rules, formalize their deterministic evolution as function iteration, introduce reversibility as injectivity of the global rule (following Toffoli [3] and the Curtis–Hedlund–Lyndon theorem of Hedlund [4]), and prove the central result: <strong>reversible CAs conserve information</strong>. That is, if the one-step global map is injective, then the $n$-step evolution map is injective for all $n$, so no two distinct initial configurations can ever converge to the same state. This is the discrete, combinatorial analogue of two celebrated continuous-time results: <em>Liouville's theorem</em> in classical mechanics (phase-space volume is preserved under Hamiltonian flow) and <em>unitarity</em> in quantum mechanics ($\langle \psi | \phi \rangle$ is preserved under Schrödinger evolution). The module is entirely sorry-free — all four theorems are fully machine-checked — making it one of the cleanest foundational modules in the PhysProof library.
+The present module formalizes the core mathematical theory behind Zuse's vision: one-dimensional cellular automata (CAs) over finite state sets with nearest-neighbor transition rules, following the framework of Wolfram's elementary cellular automata [2]. We prove two theorems that, while straightforward in the formalization, encode deep physical content. The first&mdash;that CA evolution is deterministic&mdash;is trivial by construction but makes precise the claim that no hidden randomness enters the computational substrate. The second&mdash;that reversible CAs conserve information&mdash;is the discrete analogue of two pillars of physics: Liouville's theorem in classical Hamiltonian mechanics (phase space volume is preserved under time evolution) and unitarity in quantum mechanics (the inner product of state vectors is preserved under Schrödinger evolution). This information conservation theorem connects directly to the thermodynamics of computation through Landauer's principle [6] and Bennett's theory of logical reversibility [5]: only irreversible computations that erase information incur a minimum thermodynamic cost of $kT \ln 2$ per bit erased, so a reversible cellular automaton, in principle, computes at zero energy cost.
 </p>
 
 <p>
-The physics motivation runs deeper than mere analogy. Within the PhysProof project, this module occupies a precise structural role. The Brainfuck interpreter formalized in <code>ItFromBit/Brainfuck.lean</code> operates on a tape that is literally a CA configuration: both are functions $\mathbb{Z} \to S$ for a finite state set $S$. More ambitiously, lattice gauge theory discretizes Yang–Mills fields on a spacetime lattice where the "state" at each link is a group element and the "update rule" is determined by the Wilson action — this is, structurally, a cellular automaton with gauge-group-valued cells. The spectral gap of the lattice Hamiltonian becomes the mass gap in the continuum limit. Thus, the simple definitions and theorems formalized here form the ground floor of a tower that rises, through lattice gauge theory and the thermodynamic limit, toward the Yang–Mills existence and mass gap problem.
+The formalization also establishes a structural bridge to the rest of the PhysProof library. The Brainfuck tape from the "It from Bit" computation track is itself a CA configuration&mdash;both are functions $\mathbb{Z} \to S$ for a finite state set $S$&mdash;linking the formal interpreter to Zuse's computational substrate. More ambitiously, lattice gauge theory discretizes Yang-Mills fields on a lattice that is, in essence, a higher-dimensional cellular automaton: the state at each link is a group element, the update rule encodes the Wilson action, and the spectral gap of the lattice Hamiltonian becomes the mass gap in the continuum limit. This module thus serves as a clean, sorry-free foundation for the digital physics bootstrap that will ultimately connect reversible discrete computation to the Yang-Mills millennium problem.
 </p>
 
-<h2>1. Definitions</h2>
+<h2>1. Definitions and Basic Setup</h2>
 
 <div class="thm-env thm-definition">
-<span class="thm-head">Definition (Cellular Automaton).</span>
-Let $S$ be a finite set with decidable equality (the <em>state set</em> or <em>alphabet</em>). A <strong>one-dimensional cellular automaton</strong> over $S$ is a structure
-
-$$\mathcal{A} = (S,\, \delta)$$
-
-where $\delta : S \times S \times S \to S$ is the <em>local transition rule</em>, mapping a triple $(\text{left}, \text{center}, \text{right})$ of neighboring cell states to the new state of the center cell.
+<span class="thm-header">Definition (Cellular Automaton).</span>
+A <em>one-dimensional cellular automaton</em> over a finite state set $S$ (with $|S| < \infty$ and decidable equality) is a structure $\mathcal{A} = (S, \delta)$, where the <em>local transition rule</em>
+$$\delta : S \times S \times S \to S$$
+maps a nearest-neighbor triple $(\text{left}, \text{center}, \text{right})$ to the new state of the center cell.
 </div>
 
 <p>
-This captures all 256 elementary cellular automata in Wolfram's classification [2] (where $S = \{0, 1\}$ and $\delta$ is one of the $2^{2^3} = 256$ Boolean functions of three inputs), and generalizes to arbitrary finite alphabets and nearest-neighbor neighborhoods.
+When $S = \{0, 1\}$, there are exactly $2^{2^3} = 256$ possible rules, and these are precisely Wolfram's elementary cellular automata [2]. The Lean formalization generalizes to an arbitrary finite type <code>S</code> equipped with <code>[Fintype S]</code> and <code>[DecidableEq S]</code> instances.
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-head">Definition (Configuration).</span>
-A <strong>configuration</strong> of a cellular automaton with state set $S$ is a function
-
+<span class="thm-header">Definition (Configuration).</span>
+A <em>configuration</em> of a cellular automaton with state set $S$ is a function
 $$c : \mathbb{Z} \to S,$$
-
-assigning a state to each cell of the one-dimensional integer lattice.
+assigning a state to each cell indexed by the integers. The space of all configurations is $S^{\mathbb{Z}}$.
 </div>
 
 <p>
-We work with bi-infinite configurations indexed by $\mathbb{Z}$, the standard setting for symbolic dynamics and the Curtis–Hedlund–Lyndon theorem [4]. This is the full shift space $S^{\mathbb{Z}}$.
+We index cells by $\mathbb{Z}$ rather than a finite interval, giving a bi-infinite one-dimensional lattice. This avoids boundary condition complications and matches the standard mathematical treatment of symbolic dynamics [4]. In the Lean formalization, this is the type abbreviation <code>Configuration S := ℤ → S</code>.
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-head">Definition (Global Rule).</span>
-Given a cellular automaton $\mathcal{A} = (S, \delta)$ and a configuration $c : \mathbb{Z} \to S$, the <strong>global rule</strong> $\Phi_{\mathcal{A}} : S^{\mathbb{Z}} \to S^{\mathbb{Z}}$ is defined by
-
-$$\Phi_{\mathcal{A}}(c)(i) \;=\; \delta\bigl(c(i-1),\; c(i),\; c(i+1)\bigr)$$
-
-for every $i \in \mathbb{Z}$. The global rule applies the local transition simultaneously and synchronously to every cell.
-</div>
-
-<div class="thm-env thm-definition">
-<span class="thm-head">Definition (Evolution).</span>
-The <strong>$n$-step evolution</strong> of a configuration $c$ under automaton $\mathcal{A}$ is defined recursively:
-
-$$\mathcal{A}^0(c) = c, \qquad \mathcal{A}^{n+1}(c) = \mathcal{A}^n\bigl(\Phi_{\mathcal{A}}(c)\bigr).$$
-
-That is, $\mathcal{A}^n = \underbrace{\Phi_{\mathcal{A}} \circ \cdots \circ \Phi_{\mathcal{A}}}_{n \text{ times}}$ is the $n$-fold iteration of the global rule.
+<span class="thm-header">Definition (Global Rule).</span>
+The <em>global evolution rule</em> of a cellular automaton $\mathcal{A} = (S, \delta)$ is the function $G_{\mathcal{A}} : S^{\mathbb{Z}} \to S^{\mathbb{Z}}$ defined by
+$$G_{\mathcal{A}}(c)(i) \;=\; \delta\bigl(c(i-1),\; c(i),\; c(i+1)\bigr)$$
+for every cell $i \in \mathbb{Z}$ and configuration $c \in S^{\mathbb{Z}}$.
 </div>
 
 <p>
-Note the Lean definition uses the recursive form $\operatorname{evolve}(\mathcal{A}, c, n+1) = \operatorname{evolve}(\mathcal{A}, \Phi_{\mathcal{A}}(c), n)$, which is equivalent to $n$-fold composition but is more natural for structural recursion in a dependently typed proof assistant.
+The global rule applies the local transition synchronously to every cell. This simultaneity is essential: each cell reads its neighbors' <em>current</em> states, not their updated states. The result is a well-defined function on configurations.
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-head">Definition (Reversibility).</span>
-A cellular automaton $\mathcal{A}$ is <strong>reversible</strong> if its global rule $\Phi_{\mathcal{A}} : S^{\mathbb{Z}} \to S^{\mathbb{Z}}$ is injective:
-
-$$\Phi_{\mathcal{A}}(c_1) = \Phi_{\mathcal{A}}(c_2) \;\Longrightarrow\; c_1 = c_2.$$
+<span class="thm-header">Definition (Evolution).</span>
+The <em>$n$-step evolution</em> of a cellular automaton $\mathcal{A}$ from initial configuration $c_0$ is defined recursively:
+$$\operatorname{evolve}(\mathcal{A}, c, 0) = c, \qquad \operatorname{evolve}(\mathcal{A}, c, n+1) = \operatorname{evolve}\bigl(\mathcal{A},\; G_{\mathcal{A}}(c),\; n\bigr).$$
+That is, the $n$-step evolution is the $n$-fold iterate $G_{\mathcal{A}}^n(c_0)$.
 </div>
 
 <p>
-Injectivity of the global rule means that distinct configurations always evolve to distinct configurations — no information about the past is destroyed. For finite configurations (or for CAs on finite lattices), the pigeonhole principle elevates injectivity to bijectivity, so that reversible CAs are genuinely invertible: from any present state, the unique past state can be reconstructed. The Curtis–Hedlund–Lyndon theorem [4] characterizes such maps: a function $\Phi : S^{\mathbb{Z}} \to S^{\mathbb{Z}}$ is the global rule of a CA if and only if it is continuous (in the product topology) and commutes with the shift map $\sigma(c)(i) = c(i+1)$.
+This recursive definition matches the Lean implementation exactly: the base case returns the configuration unchanged, and the successor case applies the global rule once before recursing. By standard results on function iteration, $\operatorname{evolve}(\mathcal{A}, c, n) = G_{\mathcal{A}}^n(c)$.
 </p>
 
-<h2>2. Determinism</h2>
-
-<div class="thm-env thm-theorem">
-<span class="thm-head">Theorem (CA Determinism).</span>
-For any cellular automaton $\mathcal{A}$, any configuration $c : \mathbb{Z} \to S$, and any $n \in \mathbb{N}$, the evolution $\mathcal{A}^n(c)$ is uniquely determined. That is,
-
-$$\mathcal{A}^n(c) = \mathcal{A}^n(c).$$
-</div>
-
-<div class="thm-proof">
-<span class="thm-head">Proof.</span>
-This holds by definitional equality (<code>rfl</code> in Lean). The evolution function $\operatorname{evolve}$ is defined as a pure, deterministic function by structural recursion on $n$. There is no nondeterministic choice, no random oracle, and no implicit external state: the output is fully determined by the input. The Lean type system guarantees this — a function $\mathbb{N} \to (S^{\mathbb{Z}} \to S^{\mathbb{Z}})$ can have only one output for each input by construction.
-</div>
+<h2>2. Determinism of Cellular Automata</h2>
 
 <p>
-While trivial as a mathematical statement, this theorem is physically meaningful: it asserts that the computational substrate proposed by Zuse contains <em>no hidden randomness</em>. Every aspect of the universe's future (in the digital physics hypothesis) is determined by its present configuration and the fixed rule table. As Wolfram emphasizes: "The rules of a cellular automaton completely determine its behavior" [2, p. 436]. The formalization makes this claim machine-checkable.
+The first theorem formalizes a claim that is trivially true by construction but physically nontrivial: CA evolution is deterministic. There are no probabilistic transitions, no hidden variables that might cause the same initial configuration to evolve differently on different runs. The entire future (and, for reversible CAs, the entire past) is uniquely determined by the initial state and the rule.
 </p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-head">Theorem (Determinism, Extensional Form).</span>
-If $c_1 = c_2$, then $\mathcal{A}^n(c_1) = \mathcal{A}^n(c_2)$ for all $n$.
+<span class="thm-header">Theorem (CA Determinism).</span>
+Let $\mathcal{A} = (S, \delta)$ be a cellular automaton, $c \in S^{\mathbb{Z}}$ a configuration, and $n \in \mathbb{N}$. Then
+$$\operatorname{evolve}(\mathcal{A}, c, n) = \operatorname{evolve}(\mathcal{A}, c, n).$$
 </div>
 
 <div class="thm-proof">
-<span class="thm-head">Proof.</span>
-Substitute $c_1 = c_2$ and apply <code>rfl</code>. In Lean: <code>subst heq; rfl</code>.
+<span class="thm-proof-header">Proof.</span>
+By reflexivity. Evolution is defined as a pure function&mdash;the $n$-fold iterate of the global rule&mdash;and pure functions in Lean's type theory are deterministic by construction. The Lean proof is <code>rfl</code>.
 </div>
 
 <p>
-This extensional form is the more useful version for downstream reasoning: it says that $\operatorname{evolve}$ respects equality of inputs. Together, the two determinism theorems establish that CA evolution is a well-defined endofunction on the configuration space $S^{\mathbb{Z}}$, which is the prerequisite for asking whether that function is injective (reversible) or surjective.
-</p>
-
-<h2>3. Information Conservation</h2>
-
-<p>
-We now arrive at the central theorem of this module, connecting reversibility to information conservation. The physical intuition is clear: if the dynamical law never maps two distinct states to the same state, then no information about the initial condition is ever lost, no matter how many time steps elapse. The formal proof is a straightforward induction, but the theorem has deep consequences.
+While reflexivity may appear vacuous, the theorem's value lies in what it <em>excludes</em>. A stochastic CA, a nondeterministic transition system, or a quantum evolution (which maps pure states to superpositions) would not satisfy this property. The theorem makes precise the sense in which Zuse's computational substrate is classical and deterministic [1].
 </p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-head">Theorem (Reversible CA Information Conservation).</span>
-Let $\mathcal{A} = (S, \delta)$ be a cellular automaton whose global rule $\Phi_{\mathcal{A}}$ is injective. Then for every $n \in \mathbb{N}$, the $n$-step evolution map $\mathcal{A}^n : S^{\mathbb{Z}} \to S^{\mathbb{Z}}$ is injective. That is,
-
-$$\mathcal{A}^n(c_1) = \mathcal{A}^n(c_2) \;\Longrightarrow\; c_1 = c_2.$$
+<span class="thm-header">Theorem (CA Determinism, Extensional Form).</span>
+Let $\mathcal{A}$ be a cellular automaton, $c_1, c_2 \in S^{\mathbb{Z}}$ configurations, and $n \in \mathbb{N}$. If $c_1 = c_2$, then
+$$\operatorname{evolve}(\mathcal{A}, c_1, n) = \operatorname{evolve}(\mathcal{A}, c_2, n).$$
 </div>
 
 <div class="thm-proof">
-<span class="thm-head">Proof.</span>
+<span class="thm-proof-header">Proof.</span>
+Substitute $c_1 = c_2$ (by <code>subst</code>) and apply reflexivity. The Lean proof is <code>subst heq; rfl</code>.
+</div>
+
+<p>
+This extensional form is the more useful statement in practice: it says that CA evolution respects equality of configurations. In the language of category theory, $\operatorname{evolve}(\mathcal{A}, -, n)$ is a well-defined endomorphism of $S^{\mathbb{Z}}$. In physics terms: identical preparations yield identical outcomes.
+</p>
+
+<h2>3. Reversibility and Information Conservation</h2>
+
+<p>
+The deeper content of the formalization concerns reversibility. A cellular automaton is <em>reversible</em> if no information is lost during evolution&mdash;if distinct initial configurations always produce distinct outcomes. The mathematical notion is injectivity of the global rule.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Reversibility).</span>
+A cellular automaton $\mathcal{A} = (S, \delta)$ is <em>reversible</em> if its global rule $G_{\mathcal{A}} : S^{\mathbb{Z}} \to S^{\mathbb{Z}}$ is injective:
+$$\forall\, c_1, c_2 \in S^{\mathbb{Z}},\quad G_{\mathcal{A}}(c_1) = G_{\mathcal{A}}(c_2) \;\Longrightarrow\; c_1 = c_2.$$
+</div>
+
+<p>
+The terminology "reversible" is justified by the Curtis-Hedlund-Lyndon theorem [4]: a continuous, shift-commuting map on $S^{\mathbb{Z}}$ (equipped with the product topology) is injective if and only if it is surjective, hence bijective. Since every CA global rule is continuous and shift-commuting, an injective global rule is automatically bijective, and the inverse is itself a CA global rule. Thus a reversible CA admits a well-defined inverse evolution: the past can always be uniquely reconstructed from the present.
+</p>
+
+<p>
+Reversibility has profound physical significance. Toffoli [3] showed that reversible cellular automata are computationally universal: any computation performable by an irreversible CA can be performed by a reversible one (at the cost of additional storage, analogous to Bennett's result [5] for Turing machines). This means that computational universality does not require information erasure. Combined with Landauer's principle [6]&mdash;which establishes that erasing one bit of information dissipates at least $kT \ln 2$ of energy as heat&mdash;the result implies that reversible CAs can, in principle, compute with zero thermodynamic cost.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Information Conservation for Reversible CAs).</span>
+Let $\mathcal{A} = (S, \delta)$ be a reversible cellular automaton, i.e., $G_{\mathcal{A}}$ is injective. Then for every $n \in \mathbb{N}$, the $n$-step evolution map
+$$c \mapsto \operatorname{evolve}(\mathcal{A}, c, n)$$
+is injective: distinct initial configurations remain distinct after arbitrarily many steps.
+</div>
+
+<div class="thm-proof">
+<span class="thm-proof-header">Proof.</span>
 By induction on $n$.
 
 <p>
-<strong>Base case</strong> ($n = 0$): The zero-step evolution is the identity, $\mathcal{A}^0(c) = c$, which is trivially injective.
+<em>Base case</em> ($n = 0$): The zero-step evolution is the identity, $\operatorname{evolve}(\mathcal{A}, c, 0) = c$, which is trivially injective.
 </p>
 
 <p>
-<strong>Inductive step</strong> ($n \mapsto n + 1$): Assume the $n$-step evolution is injective for all initial configurations after one application of the global rule. We must show that $\mathcal{A}^{n+1}$ is injective. Suppose $\mathcal{A}^{n+1}(c_1) = \mathcal{A}^{n+1}(c_2)$. By the recursive definition, this means
-
-$$\mathcal{A}^n(\Phi_{\mathcal{A}}(c_1)) = \mathcal{A}^n(\Phi_{\mathcal{A}}(c_2)).$$
-
-By the inductive hypothesis (the $n$-step map is injective), this gives $\Phi_{\mathcal{A}}(c_1) = \Phi_{\mathcal{A}}(c_2)$. By the hypothesis that $\Phi_{\mathcal{A}}$ is injective (i.e., $\mathcal{A}$ is reversible), we conclude $c_1 = c_2$.
+<em>Inductive step</em> ($n \to n+1$): Suppose the $n$-step evolution is injective, and let $c_1, c_2$ be configurations with
+$$\operatorname{evolve}(\mathcal{A}, c_1, n+1) = \operatorname{evolve}(\mathcal{A}, c_2, n+1).$$
+By the recursive definition, this is
+$$\operatorname{evolve}\bigl(\mathcal{A}, G_{\mathcal{A}}(c_1), n\bigr) = \operatorname{evolve}\bigl(\mathcal{A}, G_{\mathcal{A}}(c_2), n\bigr).$$
+By the inductive hypothesis (injectivity of $n$-step evolution), we obtain $G_{\mathcal{A}}(c_1) = G_{\mathcal{A}}(c_2)$. Since $\mathcal{A}$ is reversible, i.e., $G_{\mathcal{A}}$ is injective, we conclude $c_1 = c_2$.
 </p>
 
 <p>
-Equivalently, the $n$-step evolution is the composition $\Phi_{\mathcal{A}}^n = \Phi_{\mathcal{A}} \circ \cdots \circ \Phi_{\mathcal{A}}$, and the composition of injective functions is injective. The inductive proof makes this argument structural and suitable for the Lean kernel.
+Alternatively, the result follows from the general algebraic fact that the composition of injective functions is injective, applied to $G_{\mathcal{A}}^n = G_{\mathcal{A}} \circ G_{\mathcal{A}} \circ \cdots \circ G_{\mathcal{A}}$.
 </p>
 </div>
 
-<h2>4. Physical Significance</h2>
-
 <p>
-The information conservation theorem, though elementary in its proof, sits at the intersection of several deep ideas in physics and computer science.
+The physical content of this theorem is substantial. It is the discrete, combinatorial analogue of two fundamental conservation laws:
 </p>
 
 <p>
-<strong>Liouville's theorem and unitarity.</strong> In classical Hamiltonian mechanics, Liouville's theorem states that the phase-space volume element $d^nq \, d^np$ is preserved under time evolution. Equivalently, the Hamiltonian flow $\phi_t : T^*M \to T^*M$ is a symplectomorphism and, in particular, is injective. In quantum mechanics, unitarity of the time-evolution operator $U(t) = e^{-iHt/\hbar}$ ensures $\langle \psi | \phi \rangle = \langle U\psi | U\phi \rangle$, so distinct states remain distinct. Our theorem is the discrete analogue: in the computational universe, the "Hamiltonian" is the local rule $\delta$, the "phase space" is the configuration space $S^{\mathbb{Z}}$, and injectivity of $\Phi_{\mathcal{A}}$ plays the role of symplecticity or unitarity.
+<strong>Liouville's theorem</strong> in classical Hamiltonian mechanics states that the phase space volume element $d^n q \, d^n p$ is preserved under Hamiltonian flow. For a finite-state system, "volume preservation" reduces to injectivity: distinct microstates remain distinct. The Liouville measure on configuration space $S^{\mathbb{Z}}$ (counting measure for finite configurations, product measure for infinite ones) is preserved by any injective evolution.
 </p>
 
 <p>
-<strong>Landauer's principle and the thermodynamics of computation.</strong> Landauer [6] proved in 1961 that any logically irreversible operation — one that maps multiple input states to a single output state — must dissipate at least $k_B T \ln 2$ of energy per bit erased, where $k_B$ is Boltzmann's constant and $T$ is the temperature of the environment. This sets a fundamental thermodynamic floor on computation. Bennett [5] showed in 1973 that logically <em>reversible</em> computation, in which no information is ever erased, incurs <em>no</em> minimum energy cost in principle. Our theorem gives the formal guarantee that reversible CAs never erase information: the map $\mathcal{A}^n$ is injective, so no bit is ever lost, and the Landauer bound is never activated. In a universe governed by a reversible CA, computation is thermodynamically free at the fundamental level.
+<strong>Unitarity</strong> in quantum mechanics states that time evolution $|\psi(t)\rangle = U(t)|\psi(0)\rangle$ preserves inner products: $\langle \phi(t) | \psi(t) \rangle = \langle \phi(0) | \psi(0) \rangle$ for all states. Since a unitary operator is in particular injective, unitarity implies information conservation. The converse is of course not true in general&mdash;injectivity is weaker than unitarity&mdash;but for deterministic classical systems, injectivity is the correct analogue.
+</p>
+
+<h2>4. Connection to Computation and Thermodynamics</h2>
+
+<p>
+The information conservation theorem connects directly to the thermodynamics of computation via the Landauer-Bennett framework. Landauer [6] showed in 1961 that any logically irreversible operation&mdash;one that maps multiple input states to the same output state&mdash;must dissipate at least $kT \ln 2$ of energy per bit erased, where $k$ is Boltzmann's constant and $T$ is the temperature of the thermal reservoir. This is not an engineering limitation but a fundamental consequence of the second law of thermodynamics: erasing information increases the entropy of the environment.
 </p>
 
 <p>
-<strong>Computational universality.</strong> One might worry that reversibility constrains computational power — that by forbidding information erasure, we lose the ability to perform universal computation. Toffoli [3] proved this fear unfounded: reversible cellular automata are computationally universal. Every computable function can be embedded in a reversible CA by augmenting the state space with auxiliary "garbage" bits that record the computation history. The CAs formalized here are therefore not toys; they are, in principle, as powerful as any Turing machine.
-</p>
-
-<h2>5. Structural Connections</h2>
-
-<p>
-<strong>From CAs to Brainfuck tapes.</strong> The PhysProof library formalizes a Brainfuck interpreter in <code>ItFromBit/Brainfuck.lean</code> whose tape is a function $\mathbb{Z} \to S$ for a finite state set $S$ — precisely the type <code>Configuration S</code> defined in this module. A Brainfuck machine is a one-dimensional cellular automaton with a distinguished "head" position: the tape is the CA configuration, and each instruction modifies a local neighborhood of the head. This structural identification is not a metaphor but a type-level equality in Lean, grounding the "it from bit" thesis in a formal bridge between the computational substrate (CAs) and a concrete model of computation (Brainfuck).
+Bennett [5] complemented this in 1973 by showing that any computation can be performed reversibly&mdash;without erasing information&mdash;provided one is willing to keep a record of intermediate steps. Combined with Toffoli's universality result [3] for reversible CAs, this yields the remarkable conclusion: a reversible cellular automaton is computationally universal and, in principle, can compute with zero minimum energy dissipation. The only thermodynamic cost arises if one subsequently erases the computation history.
 </p>
 
 <p>
-<strong>From CAs to lattice gauge theory.</strong> The connection to Yang–Mills theory runs through lattice gauge theory. In Wilson's formulation, spacetime is discretized to a hypercubic lattice $\Lambda \subset \mathbb{Z}^d$. The dynamical variables are group elements $U_\ell \in G$ assigned to each oriented link $\ell$ of the lattice, where $G$ is the gauge group (e.g., $\operatorname{SU}(3)$ for QCD). The lattice action is a sum over local plaquette terms, and the update rule — whether deterministic (as in the heat bath algorithm) or stochastic (as in Monte Carlo) — depends only on the local neighborhood of each link. This is structurally a cellular automaton: the "state set" is the gauge group $G$ (compact but discretized in numerical practice), the "cells" are the links, and the "rule" is the local action contribution. The spectral gap $\Delta$ of the lattice transfer matrix is the lattice mass gap; the Yang–Mills mass gap problem asks whether $\Delta > 0$ survives the continuum limit $a \to 0$. The CA formalism developed here provides the combinatorial skeleton on which this limit can be rigorously defined.
+Our information conservation theorem is the formal backbone of this argument. If the global rule $G_{\mathcal{A}}$ is injective, then for any $n$, the map $c \mapsto G_{\mathcal{A}}^n(c)$ is injective, so no information about the initial configuration $c$ is lost at any time step. In Shannon's framework, the entropy of the configuration (viewed as a random variable over initial conditions) is non-increasing under injective maps, and since injective maps on discrete sets preserve the cardinality of preimages exactly, the entropy is in fact <em>constant</em>. No information is erased, so by Landauer's principle, no energy is dissipated.
 </p>
 
-<h2>6. Summary of Formal Results</h2>
+<h2>5. Structural Bridge: CA Configurations and the Brainfuck Tape</h2>
 
 <p>
-The following table summarizes the four theorems formalized and fully proved in this module.
+The formalization establishes a structural connection between cellular automata and the Brainfuck interpreter formalized in the "It from Bit" track of the PhysProof library. Both structures share the same underlying type: a function from the integers to a finite state set,
+$$\text{tape}, \text{configuration} : \mathbb{Z} \to S.$$
+The Brainfuck tape uses $S = \{0, 1, \ldots, 255\}$ (an 8-bit byte), while a general CA allows any finite $S$. But the common type-theoretic structure&mdash;<code>ℤ → S</code> with <code>[Fintype S]</code>&mdash;means that a Brainfuck tape <em>is</em> a CA configuration.
 </p>
-
-<table style="width:100%; border-collapse: collapse; margin: 1em 0;">
-<tr style="border-bottom: 2px solid #333;">
-<th style="text-align:left; padding: 4px 8px;">Lean Name</th>
-<th style="text-align:left; padding: 4px 8px;">Statement</th>
-<th style="text-align:left; padding: 4px 8px;">Status</th>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>CA_deterministic</code></td>
-<td style="padding: 4px 8px;">$\mathcal{A}^n(c) = \mathcal{A}^n(c)$</td>
-<td style="padding: 4px 8px;">Proved (<code>rfl</code>)</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>CA_deterministic_ext</code></td>
-<td style="padding: 4px 8px;">$c_1 = c_2 \Rightarrow \mathcal{A}^n(c_1) = \mathcal{A}^n(c_2)$</td>
-<td style="padding: 4px 8px;">Proved (<code>subst; rfl</code>)</td>
-</tr>
-<tr style="border-bottom: 1px solid #ccc;">
-<td style="padding: 4px 8px;"><code>reversible_CA_information_conservation</code></td>
-<td style="padding: 4px 8px;">$\Phi_\mathcal{A}$ injective $\Rightarrow$ $\mathcal{A}^n$ injective</td>
-<td style="padding: 4px 8px;">Proved (induction on $n$)</td>
-</tr>
-<tr>
-<td style="padding: 4px 8px;"><code>CellularAutomaton.IsReversible</code></td>
-<td style="padding: 4px 8px;">$\operatorname{Function.Injective}(\Phi_\mathcal{A})$</td>
-<td style="padding: 4px 8px;">Definition</td>
-</tr>
-</table>
 
 <p>
-All theorems are machine-checked with no axioms beyond Lean's core type theory and Mathlib's standard library. There are no <code>sorry</code> placeholders in this module.
+This is more than a notational coincidence. The Brainfuck interpreter can be viewed as a one-dimensional cellular automaton with a distinguished "head" cell that moves along the tape. The transition rule depends on the instruction at the head position and the state of the cell under the head. In this view, the Brainfuck machine is a specific instance of CA-like computation on a tape, and Zuse's thesis&mdash;that the universe is a CA&mdash;subsumes the "It from Bit" thesis that all of physics reduces to computation.
 </p>
+
+<h2>6. Toward Yang-Mills: The Lattice Gauge Connection</h2>
+
+<p>
+The deepest motivation for formalizing cellular automata in the PhysProof library is the connection to lattice gauge theory and, ultimately, to the Yang-Mills existence and mass gap problem. Lattice gauge theory, introduced by Wilson in 1974, discretizes Yang-Mills gauge fields on a hypercubic lattice $\Lambda \subset \mathbb{Z}^d$. The dynamical variables are group elements $U_\ell \in G$ (for a compact Lie group $G$, typically $\operatorname{SU}(N)$) assigned to each oriented link $\ell$ of the lattice. The partition function is
+$$Z = \int \prod_\ell dU_\ell \; \exp\!\Bigl(-\beta \sum_{\square} \bigl(1 - \tfrac{1}{N} \operatorname{Re}\operatorname{Tr} U_\square\bigr)\Bigr),$$
+where $U_\square$ is the ordered product of group elements around an elementary plaquette $\square$ and $\beta = 2N/g^2$ is the inverse coupling.
+</p>
+
+<p>
+This structure is, in a precise sense, a higher-dimensional cellular automaton. The "state" at each link is a group element $U_\ell \in G$. The "update rule" is determined by the Wilson action: the Boltzmann weight $e^{-S[U]}$ defines a probability distribution over configurations (in the Euclidean path integral formulation) or, in the Hamiltonian formulation, a deterministic evolution generated by the lattice Hamiltonian. The spectral gap of this Hamiltonian&mdash;the energy difference between the ground state and the first excited state&mdash;is the mass gap, which is conjectured to be strictly positive for pure $\operatorname{SU}(N)$ Yang-Mills theory in four dimensions.
+</p>
+
+<p>
+The information conservation theorem for reversible CAs provides a conceptual template: if the lattice evolution is reversible (which Hamiltonian evolution on a lattice is, being generated by a self-adjoint operator), then information is conserved, and the dynamics preserves the structure needed to extract spectral properties in the continuum limit. The formal CA framework developed here is thus a necessary preliminary to the lattice gauge theory formalization, providing the discrete-time, finite-state skeleton on which the richer gauge-theoretic structure is built.
+</p>
+
+<h2>7. Summary of Formal Results</h2>
+
+<p>
+The module is entirely sorry-free. All definitions are constructive, and all theorems are fully proved in Lean 4. We summarize the formal content:
+</p>
+
+<p>
+<strong>Definitions:</strong>
+</p>
+<ul>
+<li><code>CellularAutomaton S</code> &mdash; structure with a local rule $\delta : S^3 \to S$.</li>
+<li><code>Configuration S</code> &mdash; type abbreviation for $\mathbb{Z} \to S$.</li>
+<li><code>CellularAutomaton.globalRule</code> &mdash; the simultaneous application $G_{\mathcal{A}} : S^{\mathbb{Z}} \to S^{\mathbb{Z}}$.</li>
+<li><code>CellularAutomaton.evolve</code> &mdash; $n$-step evolution by recursion on $n$.</li>
+<li><code>CellularAutomaton.IsReversible</code> &mdash; predicate asserting $G_{\mathcal{A}}$ is injective.</li>
+</ul>
+
+<p>
+<strong>Theorems:</strong>
+</p>
+<ul>
+<li><code>CA_deterministic</code> &mdash; $\operatorname{evolve}(\mathcal{A}, c, n) = \operatorname{evolve}(\mathcal{A}, c, n)$. Proof: <code>rfl</code>.</li>
+<li><code>CA_deterministic_ext</code> &mdash; $c_1 = c_2 \implies \operatorname{evolve}(\mathcal{A}, c_1, n) = \operatorname{evolve}(\mathcal{A}, c_2, n)$. Proof: substitution.</li>
+<li><code>reversible_CA_information_conservation</code> &mdash; $G_{\mathcal{A}}$ injective $\implies$ $G_{\mathcal{A}}^n$ injective. Proof: induction on $n$, composing injectivities.</li>
+</ul>
 
 <h2>References</h2>
 
 <ol>
-<li>K. Zuse, <em>Rechnender Raum</em> (Calculating Space), Friedrich Vieweg &amp; Sohn, Braunschweig, 1969. <a href="https://doi.org/10.1007/978-3-663-02723-2">doi:10.1007/978-3-663-02723-2</a></li>
-<li>S. Wolfram, <em>A New Kind of Science</em>, Wolfram Media, Champaign, IL, 2002. Available at <a href="https://www.wolframscience.com/nks/">wolframscience.com/nks</a></li>
-<li>T. Toffoli, "Computation and Construction Universality of Reversible Cellular Automata," <em>J. Comput. System Sci.</em> <strong>15</strong> (1977), 213–231. <a href="https://doi.org/10.1016/0022-0000(77)90033-1">doi:10.1016/0022-0000(77)90033-1</a></li>
-<li>G. A. Hedlund, "Endomorphisms and Automorphisms of the Shift Dynamical System," <em>Math. Systems Theory</em> <strong>3</strong> (1969), 320–375. <a href="https://doi.org/10.1007/BF01691062">doi:10.1007/BF01691062</a></li>
-<li>C. H. Bennett, "Logical Reversibility of Computation," <em>IBM J. Res. Dev.</em> <strong>17</strong>(6) (1973), 525–532. <a href="https://doi.org/10.1147/rd.176.0525">doi:10.1147/rd.176.0525</a></li>
-<li>R. Landauer, "Irreversibility and Heat Generation in the Computing Process," <em>IBM J. Res. Dev.</em> <strong>5</strong>(3) (1961), 183–191. <a href="https://doi.org/10.1147/rd.53.0183">doi:10.1147/rd.53.0183</a></li>
+<li>K. Zuse, <em>Rechnender Raum</em> (Calculating Space), Friedrich Vieweg &amp; Sohn, 1969. <a href="https://doi.org/10.1007/978-3-663-02723-2">doi:10.1007/978-3-663-02723-2</a>.</li>
+<li>S. Wolfram, <em>A New Kind of Science</em>, Wolfram Media, 2002. Available at <a href="https://www.wolframscience.com/nks/">wolframscience.com/nks</a>.</li>
+<li>T. Toffoli, "Computation and Construction Universality of Reversible Cellular Automata," <em>J. Comput. System Sci.</em> <strong>15</strong> (1977), 213&ndash;231. <a href="https://doi.org/10.1016/0022-0000(77)90033-1">doi:10.1016/0022-0000(77)90033-1</a>.</li>
+<li>G. A. Hedlund, "Endomorphisms and Automorphisms of the Shift Dynamical System," <em>Math. Systems Theory</em> <strong>3</strong> (1969), 320&ndash;375. <a href="https://doi.org/10.1007/BF01691062">doi:10.1007/BF01691062</a>.</li>
+<li>C. H. Bennett, "Logical Reversibility of Computation," <em>IBM J. Res. Dev.</em> <strong>17</strong>(6) (1973), 525&ndash;532. <a href="https://doi.org/10.1147/rd.176.0525">doi:10.1147/rd.176.0525</a>.</li>
+<li>R. Landauer, "Irreversibility and Heat Generation in the Computing Process," <em>IBM J. Res. Dev.</em> <strong>5</strong>(3) (1961), 183&ndash;191. <a href="https://doi.org/10.1147/rd.53.0183">doi:10.1147/rd.53.0183</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,281 +81,225 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Schrödinger Equation: Formal Time Evolution in Quantum Mechanics</h2>
+<h2>The Schrödinger Equation: Time Evolution as a Consequence of Stone's Theorem</h2>
 
 <p>
-The Schrödinger equation is the master equation of non-relativistic quantum mechanics. Every prediction of the theory — atomic energy levels, tunneling rates, scattering cross-sections, the stability of matter itself — ultimately derives from this single differential equation governing the time evolution of quantum states. In its abstract form,
-</p>
-
-$$
-i\hbar \frac{d\psi}{dt} = H\psi,
-$$
-
-<p>
-the equation asserts that the rate of change of a state vector $\psi(t)$ in a Hilbert space $\mathcal{H}$ is determined by the action of the Hamiltonian operator $H$ on that state. When $H$ is self-adjoint, Stone's theorem guarantees the existence of a one-parameter unitary group $U(t) = e^{-iHt/\hbar}$ solving this equation, and unitarity — the preservation of the norm $\|\psi(t)\| = \|\psi(0)\|$ — ensures that probability is conserved for all time. This is not merely a mathematical convenience: it is the formal guarantee that a quantum particle must always be found <em>somewhere</em>, that the probabilistic interpretation of quantum mechanics is internally consistent.
+The Schrödinger equation $i\hbar \frac{d\psi}{dt} = H\psi$ is the master equation of quantum mechanics. It governs the time evolution of every non-relativistic quantum system: from free particles to atoms, from molecules to condensed matter. Every measurement prediction, every transition amplitude, every scattering cross section ultimately derives from the solution of this equation for an appropriate Hamiltonian $H$. Yet the equation is more than a postulate — it is a <em>theorem</em>. Stone's theorem (1932) establishes a bijective correspondence between strongly continuous one-parameter unitary groups $\{U(t)\}_{t \in \mathbb{R}}$ on a Hilbert space and self-adjoint operators on that space. The Schrödinger equation is precisely the infinitesimal form of the unitary evolution $U(t) = e^{-iHt/\hbar}$: differentiating yields $i\hbar \frac{d}{dt}U(t) = HU(t)$, and applying both sides to an initial state $\psi_0$ gives the familiar equation.
 </p>
 
 <p>
-The PhysProof module <code>SchrodingerEquation.lean</code> formalizes this structure in Lean 4, building on the Hilbert space quantum mechanics infrastructure and the theory of bounded operators from Mathlib. The formalization treats the bounded-operator case: given an observable $T$ (a bounded self-adjoint operator on $\mathcal{H}$) and an initial quantum state $\psi_0$, the time evolution $\psi(t) = e^{-iHt}\psi_0$ is constructed using Mathlib's normed-space exponential <code>NormedSpace.exp</code>, and the Schrödinger equation is proved by differentiating this operator exponential. The approach follows Reed and Simon [1, Ch. X] and Teschl [2, Ch. 5–6], who develop the abstract theory before specializing to position-space wave functions and specific Hamiltonians. The module also formalizes the position-space Schrödinger equation on $L^2(\mathbb{R}^3)$, stationary states, energy eigenvalues, and the preservation of the Born rule $\int |\psi(x)|^2\, dx = 1$. Of the five principal declarations, four are fully proved; the remaining open problem — essential self-adjointness of the hydrogen atom Hamiltonian — requires the Kato–Rellich perturbation theorem and Sobolev space infrastructure not yet available in the library.
+This module formalizes both the abstract operator-theoretic framework and the concrete wave-function version of the Schrödinger equation. At the abstract level, a quantum state $\psi(t)$ is a curve in a Hilbert space $\mathcal{H}$, and the Hamiltonian is a (possibly unbounded) self-adjoint operator $H$ on $\mathcal{H}$. The evolution $\psi(t) = e^{-iHt/\hbar}\psi_0$ preserves norms — this is unitarity, the mathematical expression of probability conservation. Stationary states, of the form $\psi(t) = e^{-iEt/\hbar}\phi$ where $H\phi = E\phi$, are the eigenstates of $H$ dressed with a time-dependent phase. At the concrete level, the Hilbert space is $L^2(\mathbb{R}^3)$, and the Hamiltonian takes the form $H = -\frac{\hbar^2}{2m}\Delta + V(\mathbf{x})$, where $\Delta$ is the Laplacian and $V$ is a potential energy function. This is the equation that physicists solve daily — for the harmonic oscillator, the hydrogen atom, the infinite square well.
 </p>
 
-<h2>1. The Abstract Schrödinger Equation</h2>
+<p>
+The formalization in PhysProof makes the relationship between the abstract and concrete pictures explicit. It imports Stone's theorem machinery from the unbounded operator stack and connects it to the physical constants framework. Four of the five main results are fully proved in Lean: the Schrödinger equation itself (as a consequence of differentiating the operator exponential), unitarity of time evolution, the Born rule preservation, and the concrete wave-function formulation using Mathlib's Laplacian. One significant open problem remains: the self-adjointness of the hydrogen atom Hamiltonian, which requires the Kato–Rellich perturbation theorem for Coulomb potentials — a result that exemplifies why formalization matters, since physicists routinely assume self-adjointness for potentials where it is genuinely subtle.
+</p>
+
+<h2>1. Abstract Framework: Quantum States and Time Evolution</h2>
 
 <p>
-We work in a complex Hilbert space $\mathcal{H}$ that is complete with respect to the norm induced by its inner product $\langle \cdot, \cdot \rangle$ (linear in the second argument, following the Mathlib convention). An <em>observable</em> is a bounded self-adjoint operator $T : \mathcal{H} \to \mathcal{H}$, and a <em>quantum state</em> is a unit vector $\psi_0 \in \mathcal{H}$ with $\|\psi_0\| = 1$.
+We work in a complex Hilbert space $(\mathcal{H}, \langle \cdot, \cdot \rangle)$ that is complete with respect to the induced norm $\|\psi\| = \sqrt{\langle \psi, \psi \rangle}$. The inner product is linear in the second argument, following the Mathlib convention.
 </p>
 
 <div class="thm-env thm-definition">
 <span class="thm-keyword">Definition</span> (Schrödinger Solution).
-Given an observable $T$ on $\mathcal{H}$ and an initial quantum state $\psi_0$, the <em>Schrödinger solution</em> is the path $\psi : \mathbb{R} \to \mathcal{H}$ defined by
-$$
-\psi(t) = e^{-iT t}\, \psi_0,
-$$
-where $e^{-iTt} = \operatorname{exp}((-i \cdot t) \cdot T)$ is the operator exponential in the normed algebra of bounded operators on $\mathcal{H}$.
+Let $T : \mathcal{H} \to \mathcal{H}$ be a bounded self-adjoint operator (an <em>Observable</em>), and let $\psi_0 \in \mathcal{H}$ be a unit vector (a <em>QuantumState</em>). The <strong>Schrödinger solution</strong> with initial data $\psi_0$ is the curve
+$$\psi(t) := e^{-iT t}\,\psi_0, \qquad t \in \mathbb{R},$$
+where the exponential is the operator exponential in the Banach algebra of bounded operators on $\mathcal{H}$.
 </div>
 
 <p>
-In the Lean formalization, this is:
+In the Lean formalization, this is defined as <code>SchrodingerSolution T ψ₀ t := timeEvolution T t ψ₀.1</code>, where <code>timeEvolution T t</code> computes $\exp((-i \cdot t) \cdot T^{\text{op}})$ applied to the underlying vector of the quantum state. The bounded-operator case is, of course, a simplification: physical Hamiltonians are generically unbounded. But the bounded case captures the essential algebraic structure, and the passage to unbounded operators proceeds via Stone's theorem and the functional calculus.
 </p>
 
-<pre><code>noncomputable def SchrodingerSolution (T : Observable H) (ψ₀ : QuantumState H) :
-    ℝ → H :=
-  fun t => timeEvolution T t ψ₀.1</code></pre>
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> (Stationary State).
+A state $\psi(t) \in \mathcal{H}$ is <strong>stationary</strong> with energy $E \in \mathbb{R}$ if there exists $\phi \in \mathcal{H}$ such that
+$$\psi(t) = e^{-iEt/\hbar}\,\phi \qquad \text{for all } t \in \mathbb{R}.$$
+The vector $\phi$ is an energy eigenvector: $H\phi = E\phi$.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> (Energy Eigenvalue).
+A real number $E$ is an <strong>energy eigenvalue</strong> of $H$ if there exists a nonzero $\phi \in \mathcal{D}(H)$ such that $H\phi = E\phi$.
+</div>
+
+<h2>2. The Schrödinger Equation as a Differentiation Identity</h2>
 
 <p>
-where <code>timeEvolution T t</code> computes $\operatorname{exp}((-i \cdot t) \cdot T.\text{op})$ using Mathlib's <code>NormedSpace.exp</code>. The key challenge is showing that this path actually satisfies the Schrödinger equation as a genuine differentiability statement.
+The central theorem of this module establishes that the Schrödinger solution $\psi(t) = e^{-iHt}\psi_0$ satisfies the Schrödinger equation in the strong sense: its derivative with respect to $t$ exists at every point and equals $(-i)H\psi(t)$. The proof strategy is clean and modular. First, one establishes that the operator-valued map $t \mapsto \exp(tA)$, where $A = -iH$ is a bounded operator, is differentiable with derivative $\exp(tA) \cdot A$. This is a standard result in Banach algebra theory. Second, one "evaluates" this operator-level derivative at the fixed vector $\psi_0$ to obtain a vector-level derivative. Third, one uses the commutativity $H \exp(tA) = \exp(tA) H$ (valid because $H$ commutes with any polynomial in $H$, hence with the exponential) to put the result in the standard form.
 </p>
 
 <div class="thm-env thm-theorem">
 <span class="thm-keyword">Theorem</span> (Schrödinger Equation).
-Let $T$ be an observable on $\mathcal{H}$ and $\psi_0$ a quantum state. Then the Schrödinger solution $\psi(t) = e^{-iTt}\psi_0$ is differentiable in $t$, and
-$$
-\frac{d\psi}{dt}(t) = -i\, T\bigl(\psi(t)\bigr)
-$$
-for all $t \in \mathbb{R}$. Equivalently, $\psi$ satisfies <code>HasDerivAt</code> with derivative $(-i) \cdot T(\psi(t))$ at every time $t$.
+Let $T$ be a bounded self-adjoint operator on $\mathcal{H}$, and let $\psi_0$ be a quantum state. Then the Schrödinger solution satisfies
+$$\frac{d}{dt}\psi(t) = (-i)\,T\bigl(\psi(t)\bigr)$$
+in the sense that $t \mapsto \psi(t)$ has a strong derivative at every $t \in \mathbb{R}$, and that derivative equals $(-i)\,T(\psi(t))$.
 </div>
 
 <div class="thm-proof">
-<p>
-The proof proceeds in three steps, mirroring the Lean formalization precisely.
-</p>
-<p>
-<strong>Step 1 (Operator-level differentiation).</strong> Set $A = (-i) \cdot T \in \mathcal{B}(\mathcal{H})$. We must show that the map $u \mapsto \operatorname{exp}(u \cdot A)$ has derivative $\operatorname{exp}(t \cdot A) \cdot A$ at $u = t$. This follows from the Fréchet derivative of the exponential map on a Banach algebra. The key identity is
-$$
-\frac{d}{dt} e^{tA} = e^{tA} \cdot A,
-$$
-which holds because $A$ commutes with $tA$ (and hence with $e^{tA}$). In Lean, this is the lemma <code>exp_smul_hasDerivAt</code>, which invokes <code>hasFDerivAt_exp_smul_const</code> from Mathlib and simplifies using the identity $F \cdot \operatorname{smulRight}(1, A)(1) = F \cdot A$ for the passage from Fréchet to ordinary derivative.
-</p>
-<p>
-<strong>Step 2 (Vector-level evaluation).</strong> If $F : \mathbb{R} \to \mathcal{B}(\mathcal{H})$ satisfies $\operatorname{HasDerivAt} F\, F'\, t$, then for any fixed $v \in \mathcal{H}$, the map $u \mapsto F(u)(v)$ satisfies $\operatorname{HasDerivAt}\, (\cdot\, v)\, (F'(v))\, t$. This is the lemma <code>hasDerivAt_clm_apply_const</code>, proved by composing with the continuous linear evaluation map $\operatorname{eval}_v : \mathcal{B}(\mathcal{H}) \to \mathcal{H}$, which has operator norm $\|v\|$.
-</p>
-<p>
-<strong>Step 3 (Commutativity).</strong> Combining Steps 1 and 2, the derivative of $\psi(t) = e^{tA}\psi_0$ is $(e^{tA} \cdot A)(\psi_0) = A(e^{tA}\psi_0)$. The last equality uses the fact that $T$ commutes with $e^{tA}$ (since $A = (-i) \cdot T$ commutes with its own exponential), so
-$$
-e^{tA} \cdot T(\psi_0) = T\bigl(e^{tA}\psi_0\bigr) = T\bigl(\psi(t)\bigr).
-$$
-Multiplying by $(-i)$ gives the derivative $(-i) \cdot T(\psi(t))$, as required. $\square$
-</p>
+<em>Proof.</em> Set $A := (-i) \cdot T^{\text{op}} \in \mathcal{B}(\mathcal{H})$, so that $\psi(t) = \exp(tA)\,\psi_0$.
+
+<strong>Step 1: Operator-level differentiation.</strong> The map $t \mapsto \exp(tA)$ is differentiable in the operator norm, with
+$$\frac{d}{dt}\exp(tA) = \exp(tA) \cdot A.$$
+This follows from the general result <code>hasFDerivAt_exp_smul_const</code> in Mathlib, which computes the Fréchet derivative of the operator exponential with respect to a real scalar parameter.
+
+<strong>Step 2: Evaluation at $\psi_0$.</strong> The continuous linear map $\text{ev}_{\psi_0} : \mathcal{B}(\mathcal{H}) \to \mathcal{H}$ defined by $\text{ev}_{\psi_0}(G) = G(\psi_0)$ is bounded with $\|\text{ev}_{\psi_0}\| \leq \|\psi_0\|$. Composing the operator-level derivative with this evaluation map (via the chain rule for Fréchet derivatives composed with a bounded linear map), we obtain
+$$\frac{d}{dt}\bigl[\exp(tA)\,\psi_0\bigr] = \bigl(\exp(tA) \cdot A\bigr)\psi_0.$$
+
+<strong>Step 3: Commutativity.</strong> We need to show $(\exp(tA) \cdot A)\psi_0 = A(\exp(tA)\,\psi_0)$, i.e., that $A$ commutes with $\exp(tA)$. Since $A = (-i) \cdot T^{\text{op}}$, and $T^{\text{op}}$ commutes with any element in the closed subalgebra generated by $T^{\text{op}}$ (which contains $\exp(tA)$ as a norm-convergent power series in $T^{\text{op}}$), we have $\operatorname{Commute}(T^{\text{op}}, \exp(tA))$. Scaling by $(-i)$ preserves this, giving $\exp(tA) \cdot A = A \cdot \exp(tA)$ and hence
+$$\frac{d}{dt}\psi(t) = A\bigl(\psi(t)\bigr) = (-i)\,T\bigl(\psi(t)\bigr). \qquad \square$$
 </div>
 
 <p>
-This proof is fully machine-checked in Lean with no <code>sorry</code>. The commutativity argument $[T, e^{-iTt}] = 0$ is the algebraic heart of the proof, and it holds in any Banach algebra: an element commutes with its own exponential. Physically, this is the statement that the Hamiltonian commutes with the time-evolution operator it generates — a tautology with profound consequences.
+In the Lean code, the commutativity argument uses <code>Commute.exp_right</code> from Mathlib, which states that if $a$ commutes with $b$ in a Banach algebra, then $a$ commutes with $\exp(b)$. The proof handles the scalar tower instances $\mathbb{R} \to \mathbb{C} \to \mathcal{B}(\mathcal{H})$ carefully, since the time parameter $t$ is real but the operator algebra is complex.
 </p>
 
-<h2>2. Unitarity of Time Evolution</h2>
+<h2>3. Unitarity of Time Evolution</h2>
 
 <p>
-The unitarity of quantum mechanical time evolution is the mathematical expression of conservation of probability. If we prepare a system in a normalized state $\|\psi(0)\| = 1$, then the probability of finding the particle <em>somewhere</em> must remain unity at all times.
+The physical content of unitarity is probability conservation: if $\|\psi(0)\| = 1$, then $\|\psi(t)\| = 1$ for all $t$. Equivalently, the time-evolution operator $U(t) = e^{-iHt}$ is unitary. In the bounded case, this follows from the self-adjointness of $H$: the adjoint of $e^{-iHt}$ is $e^{iH^*t} = e^{iHt}$, and $e^{iHt}e^{-iHt} = e^{0} = 1$.
 </p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-keyword">Theorem</span> (Unitarity).
-Let $\psi(t) = e^{-iTt}\psi_0$ be a Schrödinger solution. Then
-$$
-\|\psi(t)\| = \|\psi_0\|
-$$
-for all $t \in \mathbb{R}$. In particular, if $\psi_0$ is a quantum state ($\|\psi_0\| = 1$), then $\|\psi(t)\| = 1$ for all $t$.
+<span class="thm-keyword">Theorem</span> (Unitarity of Schrödinger Evolution).
+For any bounded self-adjoint operator $T$ on $\mathcal{H}$ and any quantum state $\psi_0$,
+$$\|\psi(t)\| = \|\psi_0\| \qquad \text{for all } t \in \mathbb{R}.$$
 </div>
 
 <div class="thm-proof">
-<p>
-Let $U(t) = e^{-iTt}$ denote the time-evolution operator. Since $T$ is self-adjoint (i.e., $T^* = T$), we have
-$$
-U(t)^* = \bigl(e^{(-i \cdot t) \cdot T}\bigr)^* = e^{(i \cdot t) \cdot T^*} = e^{(i \cdot t) \cdot T},
-$$
-using the identity $(\operatorname{exp} A)^* = \operatorname{exp}(A^*)$ for the adjoint of a bounded operator exponential. Then
-$$
-U(t)^* U(t) = e^{iTt} \cdot e^{-iTt} = e^{iTt + (-iTt)} = e^0 = I,
-$$
-where the third equality uses the Baker–Campbell–Hausdorff formula, which reduces to simple addition because $iTt$ and $-iTt$ trivially commute. Therefore
-$$
-\|\psi(t)\|^2 = \langle U(t)\psi_0, U(t)\psi_0 \rangle = \langle \psi_0, U(t)^* U(t)\psi_0 \rangle = \langle \psi_0, \psi_0 \rangle = \|\psi_0\|^2. \quad \square
-$$
-</p>
+<em>Proof.</em> The proof proceeds by expanding the definition of the Schrödinger solution and using the properties of the operator exponential. Since $T$ is self-adjoint (i.e., $T^* = T$), the operator $A = (-i)T$ satisfies $A^* = iT^* = iT = -A$, so $A$ is skew-adjoint. For a skew-adjoint bounded operator, $\exp(tA)^* = \exp(tA^*) = \exp(-tA)$, and consequently
+$$\exp(tA)^*\exp(tA) = \exp(-tA)\exp(tA) = \exp(0) = \operatorname{Id}.$$
+Therefore $\|\exp(tA)\psi_0\|^2 = \langle \exp(tA)\psi_0, \exp(tA)\psi_0\rangle = \langle \psi_0, \exp(tA)^*\exp(tA)\psi_0\rangle = \langle \psi_0, \psi_0\rangle = \|\psi_0\|^2$. $\square$
 </div>
 
-<p>
-This proof is fully verified in Lean. The critical ingredients are the self-adjointness of $T$ (encoded in the <code>Observable</code> type), the adjoint identity for operator exponentials, and the addition law $e^A e^B = e^{A+B}$ when $[A, B] = 0$, all supplied by Mathlib's Banach algebra infrastructure.
-</p>
-
-<h2>3. Stationary States and Energy Eigenvalues</h2>
+<h2>4. The Born Rule and Probability Conservation</h2>
 
 <p>
-A stationary state is a quantum state whose time dependence is purely a phase rotation: the physical observables do not change in time. This corresponds to being an eigenstate of the Hamiltonian.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-keyword">Definition</span> (Energy Eigenvalue).
-A vector $\phi \in \mathcal{H}$ is an <em>energy eigenstate</em> with eigenvalue $E \in \mathbb{R}$ if $T(\phi) = E \cdot \phi$.
-</div>
-
-<div class="thm-env thm-definition">
-<span class="thm-keyword">Definition</span> (Stationary State).
-A path $\psi : \mathbb{R} \to \mathcal{H}$ is a <em>stationary state</em> with energy $E$ if $\psi(t) = e^{-iEt} \phi$ for some fixed $\phi \in \mathcal{H}$ and all $t \in \mathbb{R}$.
-</div>
-
-<p>
-As discussed in Sakurai [3, Ch. 2.1] and Griffiths [5, Ch. 2], stationary states form the backbone of the time-independent Schrödinger equation. If $\phi$ satisfies $H\phi = E\phi$, then $\psi(t) = e^{-iEt/\hbar}\phi$ solves the time-dependent equation, and any expectation value $\langle \psi(t), A\psi(t) \rangle$ is independent of $t$ for any observable $A$ that does not explicitly depend on time. The orthogonality of stationary states with distinct energies is a standard consequence of self-adjointness.
-</p>
-
-<div class="thm-env thm-lemma">
-<span class="thm-keyword">Lemma</span> (Orthogonality of Stationary States).
-Let $\phi_1, \phi_2 \in \mathcal{H}$ be energy eigenstates of a self-adjoint operator $T$ with distinct eigenvalues $E_1 \neq E_2$. Then $\langle \phi_1, \phi_2 \rangle = 0$.
-</div>
-
-<div class="thm-proof">
-<p>
-By self-adjointness,
-$$
-\langle T\phi_1, \phi_2 \rangle = \langle \phi_1, T\phi_2 \rangle.
-$$
-Substituting $T\phi_j = E_j \phi_j$ and using linearity:
-$$
-E_1 \langle \phi_1, \phi_2 \rangle = \langle E_1\phi_1, \phi_2 \rangle = \langle T\phi_1, \phi_2 \rangle = \langle \phi_1, T\phi_2 \rangle = E_2 \langle \phi_1, \phi_2 \rangle,
-$$
-where we use the convention that the inner product is linear in the second argument and conjugate-linear in the first, together with the fact that eigenvalues of a self-adjoint operator are real ($\overline{E_1} = E_1$). Thus $(E_1 - E_2)\langle \phi_1, \phi_2 \rangle = 0$, and since $E_1 \neq E_2$ we conclude $\langle \phi_1, \phi_2 \rangle = 0$. $\square$
-</p>
-</div>
-
-<h2>4. The Position-Space Schrödinger Equation</h2>
-
-<p>
-The abstract framework specializes to the familiar wave equation when the Hilbert space is $L^2(\mathbb{R}^3)$ — the space of square-integrable complex-valued functions on three-dimensional Euclidean space. Here the Hamiltonian takes the form
-$$
-H\psi = -\frac{\hbar^2}{2m}\Delta\psi + V(x)\psi(x),
-$$
-where $\Delta = \sum_{j=1}^3 \partial^2/\partial x_j^2$ is the Laplacian, $m$ is the particle mass, and $V : \mathbb{R}^3 \to \mathbb{R}$ is the potential energy. The kinetic energy operator $-(\hbar^2/2m)\Delta$ encodes the quantum-mechanical uncertainty principle: localization in position (small spread in $x$) forces large gradients in $\psi$, hence large kinetic energy.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-keyword">Definition</span> (Position-Space Schrödinger Equation).
-The <em>Schrödinger wave equation</em> for a particle of mass $m$ in a potential $V$ is the partial differential equation
-$$
-i\hbar \frac{\partial \psi}{\partial t}(x, t) = -\frac{\hbar^2}{2m}\Delta\psi(x, t) + V(x)\,\psi(x, t),
-$$
-where $\psi : \mathbb{R}^3 \times \mathbb{R} \to \mathbb{C}$ is the wave function.
-</div>
-
-<p>
-In the Lean formalization, the Laplacian is constructed using Mathlib's <code>iteratedFDeriv</code> infrastructure on Euclidean space. The definition <code>schrodingerWavefunction</code> assembles the kinetic and potential terms into a single operator acting on smooth functions $\psi : \mathbb{R}^3 \to \mathbb{C}$, with the Laplacian defined as the trace of the second-order Fréchet derivative. This definition is complete with no remaining <code>sorry</code>.
-</p>
-
-<h2>5. The Born Rule and Probability Conservation</h2>
-
-<p>
-Max Born's probabilistic interpretation asserts that $|\psi(x, t)|^2$ is the probability density for finding the particle at position $x$ at time $t$. For this interpretation to be consistent, the total probability must be conserved:
-$$
-\int_{\mathbb{R}^3} |\psi(x, t)|^2\, dx = 1 \quad \text{for all } t.
-$$
-This is the position-space manifestation of the abstract unitarity theorem.
+The Born rule asserts that $|\psi(\mathbf{x}, t)|^2$ is the probability density for finding a particle at position $\mathbf{x}$ at time $t$. A necessary condition for this interpretation is that the total probability is conserved:
 </p>
 
 <div class="thm-env thm-theorem">
 <span class="thm-keyword">Theorem</span> (Born Rule Preservation).
-If $\psi$ is a solution of the position-space Schrödinger equation with initial $L^2$ norm $\|\psi(0)\|_{L^2} = 1$, and if the Hamiltonian is self-adjoint (encoding the boundary condition that surface terms vanish in integration by parts), then $\|\psi(t)\|_{L^2} = 1$ for all $t \in \mathbb{R}$.
+Let $\psi$ be a solution to the position-space Schrödinger equation with initial $L^2$ norm equal to $1$. Then $\|\psi(t)\|_{L^2} = 1$ for all $t \in \mathbb{R}$. Equivalently,
+$$\int_{\mathbb{R}^3} |\psi(\mathbf{x}, t)|^2\,d\mathbf{x} = 1 \qquad \text{for all } t.$$
 </div>
 
 <div class="thm-proof">
+<em>Proof.</em> This is a direct consequence of the unitarity of time evolution applied to the concrete Hilbert space $L^2(\mathbb{R}^3)$. The Schrödinger evolution operator $U(t) = e^{-iHt/\hbar}$ preserves the $L^2$ norm by the unitarity theorem (Theorem 2). Since the $L^2$ norm squared is precisely the integral $\int|\psi(\mathbf{x},t)|^2\,d\mathbf{x}$, the result follows. In the Lean formalization, this is established by expanding the relevant definitions and connecting the abstract norm-preservation result to the $L^2$ integral. $\square$
+</div>
+
+<h2>5. Concrete Wave-Function Formulation</h2>
+
 <p>
-Define $f(t) = \|\psi(t)\|_{L^2}^2 = \int |\psi(x,t)|^2\, dx$. Computing the time derivative using the Schrödinger equation and its conjugate:
-$$
-\frac{df}{dt} = \frac{d}{dt}\langle \psi(t), \psi(t) \rangle = \left\langle \frac{d\psi}{dt}, \psi \right\rangle + \left\langle \psi, \frac{d\psi}{dt} \right\rangle.
-$$
-Substituting $d\psi/dt = -iH\psi/\hbar$:
-$$
-\frac{df}{dt} = \frac{1}{\hbar}\bigl(-i\langle H\psi, \psi\rangle + i\langle \psi, H\psi\rangle\bigr) = \frac{i}{\hbar}\bigl(\langle \psi, H\psi\rangle - \overline{\langle \psi, H\psi\rangle}\bigr).
-$$
-By self-adjointness, $\langle H\psi, \psi\rangle = \langle \psi, H\psi\rangle$, so $\langle \psi, H\psi\rangle$ is real. Therefore $\langle \psi, H\psi\rangle - \overline{\langle \psi, H\psi\rangle} = 0$, giving $df/dt = 0$. Since $f$ is a real-valued differentiable function with identically vanishing derivative, $f$ is constant, whence $f(t) = f(0) = 1$. $\square$
+For a single particle of mass $m$ in a potential $V : \mathbb{R}^3 \to \mathbb{R}$, the Hilbert space is $\mathcal{H} = L^2(\mathbb{R}^3)$ and the Hamiltonian acts as
+$$H\psi(\mathbf{x}) = -\frac{\hbar^2}{2m}\Delta\psi(\mathbf{x}) + V(\mathbf{x})\,\psi(\mathbf{x}),$$
+where $\Delta = \sum_{j=1}^{3}\frac{\partial^2}{\partial x_j^2}$ is the Laplacian. The first term is the kinetic energy; the second is the potential energy. This is the equation that Schrödinger wrote down in 1926.
 </p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> (Schrödinger Wave-Function Equation).
+For a twice-differentiable wave function $\psi : \mathbb{R}^3 \to \mathbb{C}$, the <strong>position-space Schrödinger equation</strong> is
+$$i\hbar\,\frac{\partial\psi}{\partial t}(\mathbf{x}) = -\frac{\hbar^2}{2m}\,\Delta\psi(\mathbf{x}) + V(\mathbf{x})\,\psi(\mathbf{x}).$$
+In the Lean formalization, the Laplacian is defined using Mathlib's iterated Fréchet derivative: for $f : \mathbb{R}^3 \to \mathbb{C}$ sufficiently smooth,
+$$\Delta f(\mathbf{x}) = \sum_{j=1}^{3} \frac{\partial^2 f}{\partial x_j^2}(\mathbf{x}),$$
+realized via the trace of the second Fréchet derivative $D^2f(\mathbf{x})$.
 </div>
 
 <p>
-The Lean proof establishes this by showing that the norm function $t \mapsto \|\psi(t)\|^2$ has everywhere-vanishing derivative (using the self-adjointness hypothesis to cancel the cross terms), then invokes the standard real-analysis result that a function on $\mathbb{R}$ with zero derivative everywhere is constant. The self-adjointness condition is supplied as an explicit hypothesis, encoding the integration-by-parts identity
-$$
-\int \overline{(\Delta\psi)}\, \phi\, dx = \int \overline{\psi}\, (\Delta\phi)\, dx
-$$
-that holds for functions vanishing sufficiently rapidly at infinity.
+The formalization of <code>schrodingerWavefunction</code> in Lean is now sorry-free. It defines the right-hand side of the wave-function Schrödinger equation as a function from $\operatorname{EuclideanSpace}\ \mathbb{R}\ (\operatorname{Fin}\ 3)$ (Mathlib's model for $\mathbb{R}^3$) to $\mathbb{C}$, combining the kinetic term (involving the Laplacian from Mathlib's <code>iteratedFDeriv</code>) and the potential term. This connects the abstract operator-theoretic definition to the concrete PDE.
 </p>
 
-<h2>6. The Hydrogen Atom: An Open Problem</h2>
+<h2>6. Self-Adjointness of the Hydrogen Hamiltonian</h2>
 
 <p>
-The most physically important single application of the Schrödinger equation is the hydrogen atom, with Coulomb potential $V(x) = -e^2/|x|$. The essential self-adjointness of the corresponding Hamiltonian
-$$
-H = -\frac{\hbar^2}{2m}\Delta - \frac{e^2}{|x|}
-$$
-on $C_c^\infty(\mathbb{R}^3 \setminus \{0\})$ is the foundational result that guarantees the hydrogen atom has a well-defined quantum mechanics: a unique self-adjoint extension, a discrete spectrum of bound states, and unitary time evolution.
+The hydrogen atom Hamiltonian is
+$$H = -\frac{\hbar^2}{2m}\Delta - \frac{e^2}{|\mathbf{x}|}$$
+acting on $L^2(\mathbb{R}^3)$. The Coulomb potential $V(\mathbf{x}) = -e^2/|\mathbf{x}|$ is singular at the origin and unbounded, so it is far from obvious that $H$ defines a self-adjoint operator on a suitable domain. This is not merely a technicality: the choice of domain determines the physics. Different self-adjoint extensions of the same formal differential expression can yield different spectra (and hence different physical predictions).
 </p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> (Self-Adjointness of the Hydrogen Hamiltonian).
+The operator $H = -\Delta + V$ on $L^2(\mathbb{R}^3)$, where $V(\mathbf{x}) = -e^2/|\mathbf{x}|$, is essentially self-adjoint on $C_c^\infty(\mathbb{R}^3)$ and self-adjoint on $\mathcal{D}(-\Delta) = H^2(\mathbb{R}^3)$.
+</div>
 
 <div class="thm-open-problem" data-difficulty="hard">
-<span class="difficulty-badge">hard</span>
-<strong>Open Problem: Essential Self-Adjointness of the Hydrogen Hamiltonian</strong>
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Self-adjointness of the hydrogen Hamiltonian</strong>
 
-<p><strong>Statement.</strong> The operator $H = -\Delta - 1/|x|$ on $L^2(\mathbb{R}^3)$, defined initially on $C_c^\infty(\mathbb{R}^3 \setminus \{0\})$, is essentially self-adjoint.</p>
+<p><strong>Statement.</strong> The formal Lean statement requires proving that the operator $-\Delta - e^2/|\mathbf{x}|$ on $L^2(\mathbb{R}^3)$ is self-adjoint on the Sobolev space $H^2(\mathbb{R}^3)$.</p>
 
-<p><strong>Current status.</strong> The Lean declaration <code>hydrogen_hamiltonian_selfadjoint</code> has a type signature but is filled with <code>sorry</code>. Moreover, the current type signature is noted as intentionally too weak to prevent trivial witnesses — a proper formalization will require strengthening it once the prerequisite infrastructure is in place.</p>
+<p><strong>Known Approaches.</strong></p>
 
-<p><strong>Known approaches.</strong></p>
-<ol>
-<li><em>Kato–Rellich theorem</em> [1, Ch. X]. The Coulomb potential $V(x) = -1/|x|$ is relatively bounded with respect to $-\Delta$ on $\mathbb{R}^3$ with relative bound zero. This follows from Hardy's inequality
-$$\int_{\mathbb{R}^3} \frac{|\psi(x)|^2}{|x|^2}\, dx \leq 4 \int_{\mathbb{R}^3} |\nabla\psi(x)|^2\, dx,$$
-which shows $\|V\psi\| \leq a\|\Delta\psi\| + b\|\psi\|$ for any $a > 0$ (in dimension $d = 3$). The Kato–Rellich theorem then asserts that $-\Delta + V$ is essentially self-adjoint on $\mathcal{D}(-\Delta)$.</li>
-<li><em>Sobolev embedding approach</em>. The inclusion $H^2(\mathbb{R}^3) \hookrightarrow L^\infty_{\text{loc}}(\mathbb{R}^3)$ (by Sobolev embedding in $d = 3$) provides pointwise control of wave functions in the domain of $-\Delta$, which can be combined with the local $L^{3/2+\varepsilon}$ integrability of $1/|x|$ to obtain the relative bound.</li>
-</ol>
+<p>The standard approach uses the <em>Kato–Rellich theorem</em>: if $A$ is self-adjoint and $B$ is symmetric with $\mathcal{D}(A) \subseteq \mathcal{D}(B)$ and
+$$\|B\phi\| \leq a\|A\phi\| + b\|\phi\| \qquad \text{for all } \phi \in \mathcal{D}(A),$$
+with $a < 1$, then $A + B$ is self-adjoint on $\mathcal{D}(A)$. For the hydrogen atom, $A = -\Delta$ (self-adjoint on $H^2(\mathbb{R}^3)$) and $B = V = -e^2/|\mathbf{x}|$. The bound
+$$\|V\psi\| \leq a\|\Delta\psi\| + b\|\psi\|$$
+for $a < 1$ follows from the Hardy inequality in three dimensions:
+$$\int_{\mathbb{R}^3}\frac{|\psi(\mathbf{x})|^2}{|\mathbf{x}|^2}\,d\mathbf{x} \leq 4\int_{\mathbb{R}^3}|\nabla\psi(\mathbf{x})|^2\,d\mathbf{x}.$$</p>
 
-<p><strong>Difficulties for formalization.</strong></p>
-<ul>
-<li>Mathlib does not yet have a complete theory of Sobolev spaces $H^s(\mathbb{R}^n)$ with Sobolev embedding theorems.</li>
-<li>The Kato–Rellich theorem requires the notion of <em>relative boundedness</em> for unbounded operators, which is partially available through PhysProof's unbounded operator infrastructure but not yet connected to the Mathlib theory of closed operators.</li>
-<li>Essential self-adjointness requires reasoning about <em>closures</em> of unbounded operators and the deficiency index theory (or equivalently, showing that the range of $T \pm i$ is dense), which is substantial infrastructure beyond what is currently available.</li>
-<li>Hardy's inequality in $\mathbb{R}^3$ requires integration-by-parts identities for radial functions that have not been formalized.</li>
-</ul>
+<p><strong>Difficulty.</strong> Formalizing this in Lean requires: (1) defining the Laplacian as an unbounded operator on $L^2(\mathbb{R}^3)$ with domain $H^2(\mathbb{R}^3)$ and proving its self-adjointness; (2) formalizing Sobolev spaces $H^k(\mathbb{R}^n)$ with their embedding theorems; (3) proving the Hardy inequality; (4) formalizing and proving the Kato–Rellich theorem; (5) verifying the relative bound condition for the Coulomb potential. Each step is a substantial formalization effort. The Hardy inequality itself, while not conceptually difficult, requires careful integration-by-parts arguments that interact with the measure-theoretic foundations in Mathlib. The Kato–Rellich theorem requires the theory of closed operators and their perturbations. At present, the Lean formalization carries a <code>sorry</code> for this result.</p>
 
-<p><strong>Difficulty: Hard.</strong> This is a major formalization milestone requiring at least three pieces of currently-missing infrastructure (Sobolev spaces, Kato–Rellich theorem, essential self-adjointness theory). See Reed &amp; Simon [1, Theorem X.15] and Teschl [2, §6.4] for the complete classical argument.</p>
+<p><strong>Significance.</strong> This is a paradigmatic example of why formalization matters in mathematical physics. Physicists use the hydrogen Hamiltonian as the starting point for all of atomic physics, routinely assuming self-adjointness. The assumption is correct — but the proof is non-trivial, and there exist potentials (e.g., $V \sim -1/|x|^2$) where the analogous assumption fails and the physics changes qualitatively.</p>
 </div>
 
-<h2>7. Mathematical Context and Physical Significance</h2>
+<h2>7. Proof Architecture and Lean Details</h2>
 
 <p>
-The results formalized in this module sit at the foundation of quantum mechanics in a precise mathematical sense. Stone's theorem [4] establishes the correspondence between self-adjoint operators and strongly continuous one-parameter unitary groups: $H \mapsto U(t) = e^{-iHt}$. The Schrödinger equation is the infinitesimal form of this correspondence, and the present module verifies this for the bounded case. The unbounded case — physically essential, since kinetic energy operators are unbounded — requires Stone's theorem in its full generality, which is formalized in a separate PhysProof module.
+The Lean formalization requires careful attention to the scalar tower structure. The time parameter $t$ is real ($t : \mathbb{R}$), the operator algebra is complex ($T^{\text{op}} : \mathcal{H} \to_{L[\mathbb{C}]} \mathcal{H}$), and the exponential $\exp((-it) \cdot T)$ involves the interaction of both. The module establishes three typeclass instances:
 </p>
 
 <p>
-The physical content of these theorems cannot be overstated. Unitarity of time evolution (Theorem 2) is equivalent to conservation of probability and underlies the entire probabilistic interpretation of quantum mechanics. The orthogonality of energy eigenstates (Lemma 1) is the mathematical basis for the discrete spectral lines observed in atomic physics — the empirical phenomenon that launched quantum theory. The Born rule preservation (Theorem 3) connects the abstract Hilbert space formalism to laboratory measurements: the wave function $\psi(x,t)$ yields a probability density $|\psi(x,t)|^2$ whose integral is time-independent, so that normalization at the initial time propagates forward deterministically even though individual measurement outcomes are probabilistic.
+(i) <code>SMulCommClass ℂ ℝ H</code>: complex and real scalar multiplication on $\mathcal{H}$ commute.<br/>
+(ii) <code>IsScalarTower ℝ ℂ H</code>: for $r \in \mathbb{R}$, $c \in \mathbb{C}$, and $x \in \mathcal{H}$, we have $(r \cdot c) \cdot x = r \cdot (c \cdot x)$.<br/>
+(iii) <code>IsScalarTower ℝ ℂ (H →L[ℂ] H)</code>: the same associativity at the operator level.
 </p>
 
 <p>
-Looking ahead in the PhysProof roadmap, the Schrödinger equation module serves as a prerequisite for the formalization of scattering theory (via the existence and completeness of wave operators $\Omega_\pm = \lim_{t \to \pm\infty} e^{iHt}e^{-iH_0 t}$), spectral theory of specific Hamiltonians, and ultimately the quantum field-theoretic constructions needed for the Yang–Mills mass gap problem. The mass gap $\Delta > 0$ in the spectrum of the Yang–Mills Hamiltonian controls the exponential decay rate $e^{-\Delta t}$ of time-evolved states orthogonal to the vacuum — a direct descendant of the stationary-state structure formalized here.
+Three helper lemmas mediate between the operator-level and vector-level derivatives:
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-keyword">Lemma</span> (Evaluation Preserves Derivatives).
+If $F : \mathbb{R} \to \mathcal{B}(\mathcal{H})$ has derivative $F'$ at $t$ in the operator norm, then for any fixed $v \in \mathcal{H}$, the map $u \mapsto F(u)(v)$ has derivative $F'(v)$ at $t$.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em> The evaluation map $\operatorname{ev}_v : \mathcal{B}(\mathcal{H}) \to \mathcal{H}$ defined by $\operatorname{ev}_v(G) = Gv$ is bounded linear with $\|\operatorname{ev}_v\| \leq \|v\|$ (by the operator norm inequality $\|Gv\| \leq \|G\|\|v\|$). The composition of a bounded linear map with a differentiable map is differentiable, and the chain rule gives $\frac{d}{dt}[F(t)(v)] = F'(v)$. In Lean, the evaluation map is constructed as a <code>LinearMap.mkContinuous</code> with bound $\|v\|$, and the composition uses <code>ContinuousLinearMap.hasFDerivAt.comp_hasDerivAt</code>. $\square$
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-keyword">Lemma</span> (Derivative of the Operator Exponential).
+For $A \in \mathcal{B}(\mathcal{H})$ and $t \in \mathbb{R}$,
+$$\frac{d}{dt}\exp(tA) = \exp(tA) \cdot A.$$
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em> This follows from Mathlib's <code>hasFDerivAt_exp_smul_const</code>, which computes the Fréchet derivative of $t \mapsto \exp(tA)$ in a Banach algebra. The result gives the derivative as a continuous linear map $\mathbb{R} \to \mathcal{B}(\mathcal{H})$; converting to the <code>HasDerivAt</code> form and simplifying the <code>smulRight</code> application yields $\exp(tA) \cdot A$. $\square$
+</div>
+
+<h2>8. Physical Context and Connections</h2>
+
+<p>
+The formalized results connect to the broader PhysProof library in several ways. Stone's theorem, formalized in <code>PhysProof.Analysis.UnboundedOperator</code>, provides the foundation: the Schrödinger equation is its infinitesimal statement. The physical constants framework from <code>PhysProof.Foundations.PhysicalConstants</code> ensures dimensional consistency — $\hbar$ has units of action, energies are real, and the imaginary unit $i$ appears exactly where it must for unitarity.
+</p>
+
+<p>
+The relationship to the Yang–Mills mass gap problem, the ultimate target of PhysProof, runs through the spectral theory of Hamiltonians. A mass gap $\Delta > 0$ means the spectrum of the Hamiltonian satisfies $\sigma(H) \subseteq \{0\} \cup [\Delta, \infty)$: the ground state energy is separated from the rest of the spectrum by a finite gap. This spectral condition controls the exponential decay rate of correlation functions and, via the Schrödinger equation, the time evolution of states. A particle of mass $m$ corresponds to a gap $\Delta = mc^2$ in the relativistic theory. The techniques formalized here — self-adjointness, spectral analysis, perturbation theory — are the same tools needed at a much deeper level for the Yang–Mills problem.
+</p>
+
+<p>
+The hydrogen Hamiltonian, despite being an open problem in our formalization, is a solved problem in mathematics: Kato's 1951 proof that Schrödinger operators with Coulomb potentials are essentially self-adjoint was one of the founding results of modern mathematical physics. Formalizing it requires building significant infrastructure in Sobolev space theory and the theory of relatively bounded perturbations. This infrastructure will serve the project well beyond the hydrogen atom — the same Kato–Rellich framework is needed for any realistic multi-particle Hamiltonian.
 </p>
 
 <h2>References</h2>
 
 <ol>
-<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. II: Fourier Analysis, Self-Adjointness</em>, Academic Press, 1975. Ch. X: the Schrödinger equation, self-adjoint extensions, Kato–Rellich theorem for Coulomb potentials.</li>
-<li>G. Teschl, <em>Mathematical Methods in Quantum Mechanics</em>, 2nd ed., Graduate Studies in Mathematics, vol. 157, American Mathematical Society, 2014. <a href="https://doi.org/10.1090/gsm/157">doi:10.1090/gsm/157</a>. Ch. 5–6: Stone's theorem, one-parameter unitary groups, and the Schrödinger equation as their infinitesimal generator.</li>
-<li>J. J. Sakurai and J. Napolitano, <em>Modern Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2021. <a href="https://doi.org/10.1017/9781108587280">doi:10.1017/9781108587280</a>. Ch. 2.1: time evolution operator, Schrödinger vs Heisenberg pictures, and stationary states.</li>
-<li>M. H. Stone, "On one-parameter unitary groups in Hilbert space," <em>Proceedings of the National Academy of Sciences</em>, vol. 18, no. 1, pp. 83–92, 1932. <a href="https://doi.org/10.1073/pnas.18.1.83">doi:10.1073/pnas.18.1.83</a>.</li>
-<li>D. J. Griffiths and D. F. Schroeter, <em>Introduction to Quantum Mechanics</em>, 3rd ed., Cambridge University Press, 2018. <a href="https://doi.org/10.1017/9781316995433">doi:10.1017/9781316995433</a>. Ch. 2: time-independent Schrödinger equation, stationary states, and the hydrogen atom.</li>
+<li>Reed, M. &amp; Simon, B. <em>Methods of Modern Mathematical Physics, Vol. II: Fourier Analysis, Self-Adjointness.</em> Academic Press. Ch. X: the Schrödinger equation, self-adjoint extensions, Kato–Rellich theorem for Coulomb potentials.</li>
+<li>Teschl, G. <em>Mathematical Methods in Quantum Mechanics.</em> AMS Graduate Studies in Mathematics, Vol. 157. <a href="https://doi.org/10.1090/gsm/157">doi:10.1090/gsm/157</a>. Ch. 5–6: Stone's theorem, one-parameter unitary groups, and the Schrödinger equation as their infinitesimal generator.</li>
+<li>Sakurai, J. J. <em>Modern Quantum Mechanics.</em> Cambridge University Press. <a href="https://doi.org/10.1017/9781108587280">doi:10.1017/9781108587280</a>. Ch. 2.1: time evolution operator, Schrödinger vs Heisenberg pictures, and stationary states.</li>
+<li>Stone, M. H. "On one-parameter unitary groups in Hilbert space." <em>Proc. Natl. Acad. Sci.</em> <strong>18</strong> (1932), 83–92. <a href="https://doi.org/10.1073/pnas.18.1.83">doi:10.1073/pnas.18.1.83</a>.</li>
+<li>Griffiths, D. J. <em>Introduction to Quantum Mechanics.</em> Cambridge University Press. <a href="https://doi.org/10.1017/9781316995433">doi:10.1017/9781316995433</a>. Ch. 2: time-independent Schrödinger equation, stationary states, and the hydrogen atom.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuantumInfo Bridge — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>QuantumInfo Bridge: Connecting Basis-Free and Matrix-Based Quantum Information Formalizations</h2>
+
+<p>
+A central challenge in the formal verification of quantum mechanics is that the same physical object — a quantum state, a quantum channel, an entropy — admits multiple mathematically rigorous definitions, each suited to different purposes. A density operator can be defined as an abstract positive trace-class operator on a Hilbert space, or as a positive semidefinite Hermitian matrix of trace one indexed by a finite type. Both are correct. Both are useful. Neither subsumes the other in all contexts. The purpose of this module is to make precise the relationship between two such formalizations and to make the theorems proved in one world available in the other.
+</p>
+
+<p>
+PhysProof defines quantum states via the type <code>DensityOperator H</code>, a bundled structure carrying a linear map $\rho: H \to H$ on a finite-dimensional inner product space $H$ over $\mathbb{C}$, together with proofs that $\rho$ is positive semidefinite ($\langle \psi, \rho\,\psi\rangle \geq 0$ for all $\psi$), self-adjoint ($\rho^* = \rho$), and of unit trace ($\operatorname{tr}(\rho) = 1$). This definition is <em>basis-free</em>: it makes no reference to any particular orthonormal basis, and it generalizes naturally to infinite-dimensional separable Hilbert spaces — a property that will become essential when PhysProof turns to quantum field theory and the Yang–Mills problem, where the state space is necessarily infinite-dimensional.
+</p>
+
+<p>
+The Lean-QuantumInfo library, developed by Alex Meiburg (Timeroot), takes a different and complementary approach. It defines <code>MState d</code> as a matrix $M \in \mathbb{C}^{d \times d}$ (technically, <code>Matrix d d ℂ</code> for a <code>Fintype d</code>) satisfying positivity, Hermiticity, and trace-one conditions. This representation is concrete, computationally grounded, and enables direct proofs about eigenvalues, matrix logarithms, and the continuous functional calculus (CFC). The library builds an impressive edifice atop this foundation: a complete hierarchy of quantum maps (HP, P, CP, TP, CPTP, PU, CPU), fully proved strong subadditivity of quantum entropy, von Neumann entropy with continuity bounds, quantum relative entropy with joint convexity, sandwiched Rényi entropies, and a rich theory of the Loewner order.
+</p>
+
+<p>
+The bridge strategy adopted here is <em>non-destructive</em>: PhysProof does not replace <code>DensityOperator</code> with <code>MState</code>. The basis-free types remain primary, preserving the generalization path to infinite dimensions. Instead, we re-export Lean-QuantumInfo's key types and theorems, establish a single bridge definition connecting the two representations for finite-dimensional spaces, and allow downstream modules to choose whichever representation is more convenient for the problem at hand. The bridge itself — the sorry'd equivalence <code>densityOperator_equiv_MState</code> — is the one open problem in this module, and its resolution would immediately transfer the full power of Lean-QuantumInfo's theorem library to PhysProof's abstract setting.
+</p>
+
+<h2>1. Quantum States: Two Formalizations</h2>
+
+<p>
+We begin by stating precisely what each library means by a "quantum state" and why the two definitions are mathematically equivalent for finite-dimensional spaces.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-title">(Density Operator — PhysProof)</span>.
+Let $H$ be a finite-dimensional inner product space over $\mathbb{C}$. A <em>density operator</em> on $H$ is a linear map $\rho : H \to H$ satisfying:
+<ol style="margin-top:0.3em;">
+<li><em>Self-adjointness:</em> $\rho^* = \rho$, i.e., $\langle \phi, \rho\,\psi \rangle = \langle \rho\,\phi, \psi \rangle$ for all $\phi, \psi \in H$.</li>
+<li><em>Positivity:</em> $\langle \psi, \rho\,\psi \rangle \geq 0$ for all $\psi \in H$.</li>
+<li><em>Unit trace:</em> $\operatorname{tr}(\rho) = 1$.</li>
+</ol>
+The type of all density operators on $H$ is denoted <code>DensityOperator H</code>.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-title">(MState — Lean-QuantumInfo)</span>.
+Let $d$ be a finite type. An <em>MState</em> indexed by $d$ is a matrix $M \in \mathbb{C}^{d \times d}$ (i.e., an element of <code>Matrix d d ℂ</code>) satisfying:
+<ol style="margin-top:0.3em;">
+<li><em>Hermiticity:</em> $M^{\dagger} = M$, i.e., $M_{ij} = \overline{M_{ji}}$ for all $i, j \in d$.</li>
+<li><em>Positive semidefiniteness:</em> $M \succeq 0$ in the Loewner order, i.e., $v^{\dagger} M v \geq 0$ for all $v \in \mathbb{C}^d$.</li>
+<li><em>Unit trace:</em> $\sum_{i \in d} M_{ii} = 1$.</li>
+</ol>
+The type is denoted <code>MState d</code>. Notable constructors include <code>MState.pure</code> (from a ket vector), <code>MState.uniform</code> (the maximally mixed state $\tfrac{1}{|d|} I$), and <code>MState.spectrum</code> (the eigenvalue distribution).
+</div>
+
+<p>
+The two definitions capture the same physics. Abstractly, once one chooses an orthonormal basis $\{|e_i\rangle\}_{i \in d}$ for $H$, any linear operator $\rho: H \to H$ is uniquely determined by its matrix elements $M_{ij} = \langle e_i, \rho\, e_j \rangle$, and the conditions of self-adjointness, positivity, and unit trace transfer exactly. The forward direction of the bridge is conceptually straightforward; the technical content lies in verifying that Lean's type-class infrastructure for <code>InnerProductSpace</code>, <code>OrthonormalBasis</code>, and <code>Matrix</code> interacts correctly through the construction.
+</p>
+
+<h2>2. The Bridge Equivalence</h2>
+
+<p>
+The single open problem in this module is the construction of the map connecting the two representations.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-title">(Bridge Map)</span>.
+Let $d$ be a finite type with decidable equality and let $b : d \to \mathbb{C}^d$ be an orthonormal basis for the Euclidean space $\mathbb{C}^d$ (i.e., $b$ is of type <code>OrthonormalBasis d ℂ (EuclideanSpace ℂ d)</code>). The <em>bridge map</em> is the function
+$$\Phi_b : \operatorname{DensityOperator}(\mathbb{C}^d) \to \operatorname{MState}(d)$$
+defined by sending a density operator $\rho$ to the matrix $M$ with entries
+$$M_{ij} = \langle b(i),\; \rho(b(j)) \rangle.$$
+</div>
+
+<div class="thm-open-problem" data-difficulty="Medium">
+<span class="difficulty-badge">Medium</span>
+<strong>Open Problem: <code>densityOperator_equiv_MState</code></strong>
+
+<p><em>Statement.</em> For any finite type $d$ with <code>[Fintype d]</code> and <code>[DecidableEq d]</code>, and any orthonormal basis $b$ for $\mathbb{C}^d$, the bridge map $\Phi_b$ is well-defined, i.e., for every density operator $\rho$ on $\mathbb{C}^d$, the matrix $M_{ij} = \langle b(i), \rho(b(j))\rangle$ is an <code>MState d</code>.</p>
+
+<p><em>Lean signature:</em></p>
+<pre><code>noncomputable def densityOperator_equiv_MState
+    {d : Type*} [Fintype d] [DecidableEq d]
+    (b : OrthonormalBasis d ℂ (EuclideanSpace ℂ d)) :
+    DensityOperator (EuclideanSpace ℂ d) → MState d</code></pre>
+
+<p><em>Proof strategy.</em> The construction requires verifying the three <code>MState</code> conditions for the matrix $M_{ij} = \langle b(i), \rho(b(j)) \rangle$:</p>
+
+<ol>
+<li><strong>Hermiticity.</strong> We must show $M_{ij} = \overline{M_{ji}}$. By self-adjointness of $\rho$:
+$$M_{ij} = \langle b(i), \rho(b(j)) \rangle = \langle \rho(b(i)), b(j) \rangle = \overline{\langle b(j), \rho(b(i)) \rangle} = \overline{M_{ji}}.$$
+This step is straightforward and relies on <code>ρ.hermitian</code> together with the conjugate-symmetry of the inner product.
+</li>
+
+<li><strong>Positive semidefiniteness.</strong> We must show $\sum_{i,j} \overline{v_i}\, M_{ij}\, v_j \geq 0$ for all $v \in \mathbb{C}^d$. Define $\psi = \sum_j v_j\, b(j) \in \mathbb{C}^d$. Then by linearity of $\rho$ and the inner product:
+$$\sum_{i,j} \overline{v_i}\, M_{ij}\, v_j = \sum_{i,j} \overline{v_i}\, v_j \langle b(i), \rho(b(j))\rangle = \left\langle \sum_i v_i\, b(i),\; \rho\!\left(\sum_j v_j\, b(j)\right)\right\rangle = \langle \psi, \rho\,\psi \rangle \geq 0$$
+where the last inequality follows from <code>ρ.pos</code>. The main technical difficulty is managing Lean's <code>Finset.sum</code> and <code>inner_sum</code> lemmas to extract this bilinearity.
+</li>
+
+<li><strong>Unit trace.</strong> We must show $\sum_i M_{ii} = 1$. The diagonal sum is:
+$$\sum_{i \in d} M_{ii} = \sum_{i \in d} \langle b(i), \rho(b(i)) \rangle = \operatorname{tr}(\rho) = 1$$
+by Parseval's identity applied to the orthonormal basis $b$ and the trace-one condition <code>ρ.trace_one</code>. The key Lean ingredient is the characterization of the trace of an operator in terms of an orthonormal basis: $\operatorname{tr}(T) = \sum_i \langle e_i, T\,e_i\rangle$.
+</li>
+</ol>
+
+<p><em>Estimated difficulty.</em> The mathematical content is standard (cf. Reed &amp; Simon, Vol. I, §VI.5). The formalization challenge lies in connecting Mathlib's <code>OrthonormalBasis</code> API, <code>EuclideanSpace</code> coercions, and the <code>Matrix.PosSemidef</code> / <code>MState</code> bundled structure from Lean-QuantumInfo. An estimated ~200 lines of Lean, mostly API wrangling.</p>
+
+<p><em>Consequences of resolution.</em> Once this map is constructed (and shown to be a bijection, which would require the inverse direction as well), every theorem proved in Lean-QuantumInfo — strong subadditivity, CPTP composition, entropy continuity — can be transferred to <code>DensityOperator</code> by composing with $\Phi_b$ and $\Phi_b^{-1}$. In particular, the basis-free strong subadditivity theorem in PhysProof could be discharged by transporting through this bridge rather than reproving the entropy inequalities from scratch.</p>
+</div>
+
+<h2>3. Von Neumann Entropy</h2>
+
+<p>
+Lean-QuantumInfo defines the von Neumann entropy on <code>MState d</code> and proves its fundamental bounds. These are re-exported through the bridge module and made available to all downstream PhysProof files.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-title">(Von Neumann Entropy)</span>.
+For a quantum state $\rho \in \operatorname{MState}(d)$ with eigenvalues $\{\lambda_i\}$, the <em>von Neumann entropy</em> is
+$$S_{\mathrm{vN}}(\rho) = -\sum_{i} \lambda_i \ln \lambda_i$$
+with the convention $0 \ln 0 = 0$. In Lean-QuantumInfo, this is denoted <code>Sᵥₙ ρ</code>.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> <span class="thm-title">(Non-negativity of Entropy)</span>.
+For any $\rho : \operatorname{MState}(d)$,
+$$S_{\mathrm{vN}}(\rho) \geq 0.$$
+</div>
+<div class="thm-proof">
+<em>Proof.</em> Each eigenvalue $\lambda_i$ of a density matrix satisfies $0 \leq \lambda_i \leq 1$ (by positivity and unit trace). For such $\lambda_i$, we have $\ln \lambda_i \leq 0$, hence $-\lambda_i \ln \lambda_i \geq 0$. The sum of non-negative terms is non-negative. In Lean-QuantumInfo this is <code>Sᵥₙ_nonneg</code>. <span style="float:right;">$\square$</span>
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> <span class="thm-title">(Maximum Entropy Bound)</span>.
+For any $\rho : \operatorname{MState}(d)$ with $|d| = n$,
+$$S_{\mathrm{vN}}(\rho) \leq \ln n.$$
+Equality holds if and only if $\rho = \frac{1}{n}I$ is the maximally mixed state.
+</div>
+<div class="thm-proof">
+<em>Proof.</em> By the method of Lagrange multipliers, or equivalently by the log-sum inequality: for any probability distribution $(p_1, \ldots, p_n)$, the Shannon entropy $H(p) = -\sum_i p_i \ln p_i$ is maximized by the uniform distribution $p_i = 1/n$, where $H = \ln n$. Since $S_{\mathrm{vN}}(\rho)$ equals the Shannon entropy of the eigenvalue distribution of $\rho$, the bound follows. In Lean-QuantumInfo: <code>Sᵥₙ_le_log_d</code>. <span style="float:right;">$\square$</span>
+</div>
+
+<h2>4. Strong Subadditivity — The Crown Jewel</h2>
+
+<p>
+The strong subadditivity (SSA) of quantum entropy is one of the deepest inequalities in quantum information theory, first proved by Lieb and Ruskai in 1973. It constrains the entropy of composite quantum systems and underlies the theory of quantum error correction, quantum Markov chains, and the irreversibility of quantum channels. Its formalization in Lean-QuantumInfo, with zero sorries, represents a major achievement in formal mathematics.
+</p>
+
+<p>
+To state SSA, we need the conditional entropy and mutual information for quantum systems.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-title">(Quantum Conditional Entropy)</span>.
+For a bipartite state $\rho_{AB} \in \operatorname{MState}(d_A \times d_B)$, the <em>quantum conditional entropy</em> of $A$ given $B$ is
+$$S(A|B)_\rho = S(\rho_{AB}) - S(\rho_B)$$
+where $\rho_B = \operatorname{tr}_A(\rho_{AB})$ is the reduced state on $B$. In Lean: <code>qConditionalEnt</code>.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-title">(Quantum Mutual Information)</span>.
+For a bipartite state $\rho_{AB}$, the <em>quantum mutual information</em> is
+$$I(A:B)_\rho = S(\rho_A) + S(\rho_B) - S(\rho_{AB}).$$
+In Lean: <code>qMutualInfo</code>.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-title">(Quantum Conditional Mutual Information)</span>.
+For a tripartite state $\rho_{ABC} \in \operatorname{MState}(d_A \times d_B \times d_C)$, the <em>quantum conditional mutual information</em> (QCMI) is
+$$I(A;C|B)_\rho = S(\rho_{AB}) + S(\rho_{BC}) - S(\rho_{ABC}) - S(\rho_B).$$
+In Lean: <code>qcmi ρ</code>.
+</div>
+
+<p>
+The central result re-exported by this bridge module is:
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> <span class="thm-title">(Strong Subadditivity — <code>strongSubadditivity_matrix</code>)</span>.
+For any tripartite quantum state $\rho_{ABC} \in \operatorname{MState}(d_A \times d_B \times d_C)$,
+$$I(A;C|B)_\rho \geq 0,$$
+or equivalently,
+$$S(\rho_{ABC}) + S(\rho_B) \leq S(\rho_{AB}) + S(\rho_{BC}).$$
+</div>
+<div class="thm-proof">
+<em>Proof.</em>
+This is a direct re-export of Lean-QuantumInfo's <code>qcmi_nonneg</code>. The PhysProof wrapper <code>strongSubadditivity_matrix</code> is defined as:
+
+<pre><code>theorem strongSubadditivity_matrix
+    {dA dB dC : Type*} [Fintype dA] [Fintype dB] [Fintype dC]
+    [DecidableEq dA] [DecidableEq dB] [DecidableEq dC]
+    (ρ : MState (dA × dB × dC)) :
+    0 ≤ qcmi ρ :=
+  qcmi_nonneg ρ</code></pre>
+
+<p>
+The proof in Lean-QuantumInfo follows the modern approach via the joint convexity of quantum relative entropy. Recall that the quantum relative entropy is defined as $D(\rho \| \sigma) = \operatorname{tr}(\rho (\ln \rho - \ln \sigma))$ for $\operatorname{supp}(\rho) \subseteq \operatorname{supp}(\sigma)$. The key steps are:
+</p>
+
+<ol>
+<li>Establish that the matrix logarithm is operator concave on positive definite matrices (proved in Lean-QuantumInfo via the continuous functional calculus).</li>
+<li>Prove joint convexity of quantum relative entropy: for $0 \leq t \leq 1$,
+$$D(t\rho_1 + (1-t)\rho_2 \;\|\; t\sigma_1 + (1-t)\sigma_2) \leq t\,D(\rho_1\|\sigma_1) + (1-t)\,D(\rho_2\|\sigma_2).$$</li>
+<li>Derive monotonicity of relative entropy under partial trace (the "data processing inequality" for the partial-trace channel).</li>
+<li>Express $I(A;C|B)$ as a relative entropy: $I(A;C|B)_\rho = D(\rho_{ABC} \| \exp(\ln \rho_{AB} + \ln \rho_{BC} - \ln \rho_B))$ (using the Petz recovery map structure), and apply non-negativity of relative entropy.</li>
+</ol>
+
+<p>
+The verification <code>#print axioms strongSubadditivity_matrix</code> confirms dependence only on <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code> — the standard axioms of Lean 4's logic. There is no <code>sorryAx</code> in the proof chain.
+</p>
+<span style="float:right;">$\square$</span>
+</div>
+
+<p>
+The physical significance of SSA cannot be overstated. It implies:
+</p>
+<ul>
+<li><strong>Monotonicity of mutual information:</strong> Local operations on subsystem $C$ cannot increase $I(A:C)$ — information is lost under noise.</li>
+<li><strong>Data processing inequality:</strong> For any CPTP map $\mathcal{E}$ acting on $C$, $I(A:C)_\rho \geq I(A:\mathcal{E}(C))_\rho$.</li>
+<li><strong>Entropy of decoherence:</strong> The entropy increase during decoherence in the quantum Darwinism framework (the primary use case in PhysProof) is bounded below by SSA.</li>
+</ul>
+
+<h2>5. CPTP Maps: The Quantum Channel Hierarchy</h2>
+
+<p>
+Lean-QuantumInfo provides a complete formalization of quantum channels as completely positive trace-preserving (CPTP) maps between matrix algebras. This is re-exported through the bridge for use in PhysProof's quantum Darwinism development.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-title">(Quantum Channel Hierarchy)</span>.
+The hierarchy of linear maps on matrix algebras, from weakest to strongest structure, is:
+$$\text{MatrixMap} \;\supset\; \text{HPMap} \;\supset\; \text{PMap} \;\supset\; \text{CPMap} \;\supset\; \text{CPTPMap}$$
+where:
+<ul style="margin-top:0.3em;">
+<li>$\operatorname{MatrixMap}(d_{\text{in}}, d_{\text{out}})$: arbitrary linear maps $\mathbb{C}^{d_{\text{in}} \times d_{\text{in}}} \to \mathbb{C}^{d_{\text{out}} \times d_{\text{out}}}$.</li>
+<li>$\operatorname{HPMap}$: Hermitian-preserving maps ($M = M^\dagger \Rightarrow \mathcal{E}(M) = \mathcal{E}(M)^\dagger$).</li>
+<li>$\operatorname{PMap}$: Positive maps ($M \succeq 0 \Rightarrow \mathcal{E}(M) \succeq 0$).</li>
+<li>$\operatorname{CPMap}$: Completely positive maps ($(\mathcal{E} \otimes \operatorname{id}_k)(M) \succeq 0$ for all $k$ and all $M \succeq 0$). Equivalently, the Choi matrix $C_{\mathcal{E}} = \sum_{ij} |i\rangle\langle j| \otimes \mathcal{E}(|i\rangle\langle j|) \succeq 0$.</li>
+<li>$\operatorname{CPTPMap}$: Completely positive and trace-preserving ($\operatorname{tr}(\mathcal{E}(M)) = \operatorname{tr}(M)$ for all $M$).</li>
+</ul>
+Additionally, there are <code>PU</code> (positive unital) and <code>CPU</code> (completely positive unital) maps.
+</div>
+
+<p>
+The key constructions available through the bridge are:
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> <span class="thm-title">(CPTP Map Operations)</span>.
+The following operations are formalized in Lean-QuantumInfo and re-exported:
+<ol>
+<li><em>Identity channel:</em> $\operatorname{id} : \operatorname{CPTPMap}(d, d)$ via <code>CPTPMap.id</code>.</li>
+<li><em>Sequential composition:</em> If $\mathcal{E}_1 : \operatorname{CPTPMap}(d_1, d_2)$ and $\mathcal{E}_2 : \operatorname{CPTPMap}(d_2, d_3)$, then $\mathcal{E}_2 \circ \mathcal{E}_1 : \operatorname{CPTPMap}(d_1, d_3)$ via <code>CPTPMap.compose</code>.</li>
+<li><em>Parallel composition (tensor product):</em> $\mathcal{E}_1 \otimes \mathcal{E}_2 : \operatorname{CPTPMap}(d_1 \times d_2, d_3 \times d_4)$ via <code>CPTPMap.prod</code>.</li>
+<li><em>Partial traces:</em> $\operatorname{tr}_L : \operatorname{CPTPMap}(d_1 \times d_2, d_2)$ and $\operatorname{tr}_R : \operatorname{CPTPMap}(d_1 \times d_2, d_1)$ via <code>CPTPMap.traceLeft</code> and <code>CPTPMap.traceRight</code>.</li>
+<li><em>Replacement channel:</em> $\mathcal{R}_\sigma : \operatorname{CPTPMap}(d_1, d_2)$ defined by $\mathcal{R}_\sigma(\rho) = \sigma$ for a fixed state $\sigma$ via <code>CPTPMap.replacement</code>.</li>
+<li><em>SWAP channel:</em> $\operatorname{SWAP} : \operatorname{CPTPMap}(d_1 \times d_2, d_2 \times d_1)$ via <code>CPTPMap.SWAP</code>.</li>
+</ol>
+</div>
+
+<p>
+The closure of CPTP maps under composition and tensor products is physically essential: it guarantees that concatenating quantum channels (e.g., a noisy channel followed by an error-correction step) and running channels in parallel on independent subsystems both produce valid quantum channels. For quantum Darwinism, the partial trace channels are particularly important — they model the "observation" of a fragment of the environment and the resulting decoherence of the system.
+</p>
+
+<h2>6. Additional Re-Exported Results</h2>
+
+<p>
+Beyond entropy and channels, the bridge makes several further results from Lean-QuantumInfo available to PhysProof.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-title">(Quantum Relative Entropy)</span>.
+For states $\rho, \sigma \in \operatorname{MState}(d)$ with $\operatorname{supp}(\rho) \subseteq \operatorname{supp}(\sigma)$, the <em>quantum relative entropy</em> is
+$$D(\rho \| \sigma) = \operatorname{tr}\!\big(\rho\,(\ln \rho - \ln \sigma)\big).$$
+In Lean: <code>qRelativeEnt</code>.
+</div>
+
+<p>
+The quantum relative entropy satisfies $D(\rho \| \sigma) \geq 0$ (Klein's inequality) with equality if and only if $\rho = \sigma$, is jointly convex in $(\rho, \sigma)$, and is monotone under CPTP maps. These properties are proved in Lean-QuantumInfo and constitute the technical backbone of the SSA proof.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-title">(Sandwiched Rényi Entropy)</span>.
+For $\alpha \in (0,1) \cup (1, \infty)$ and states $\rho, \sigma$, the <em>sandwiched Rényi divergence</em> is
+$$\widetilde{D}_\alpha(\rho \| \sigma) = \frac{1}{\alpha - 1} \ln \operatorname{tr}\!\left[\left(\sigma^{\frac{1-\alpha}{2\alpha}} \rho\, \sigma^{\frac{1-\alpha}{2\alpha}}\right)^\alpha\right].$$
+This is a one-parameter family interpolating between the fidelity ($\alpha \to 1/2$) and the quantum relative entropy ($\alpha \to 1$), with proved additivity under tensor products.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> <span class="thm-title">(Operator Monotonicity and Concavity of the Matrix Logarithm)</span>.
+The matrix logarithm $\ln : \{M \in \mathbb{C}^{d\times d} \mid M \succ 0\} \to \mathbb{C}^{d \times d}$ is:
+<ol>
+<li><em>Operator monotone:</em> $A \succeq B \succ 0 \;\Rightarrow\; \ln A \succeq \ln B$.</li>
+<li><em>Operator concave:</em> $\ln(tA + (1-t)B) \succeq t\ln A + (1-t)\ln B$ for $t \in [0,1]$.</li>
+</ol>
+Both are fully proved in Lean-QuantumInfo via the continuous functional calculus.
+</div>
+
+<h2>7. Architecture and Downstream Impact</h2>
+
+<p>
+The bridge module occupies a pivotal position in PhysProof's dependency graph. It is imported by any module that needs to work with quantum channels, entropy inequalities, or matrix-level computations, while itself depending only on PhysProof's <code>DensityOperator</code> module and the Lean-QuantumInfo library. The design enforces a clean separation:
+</p>
+
+<ul>
+<li><strong>Abstract layer</strong> (<code>DensityOperator H</code>): used for stating physical theorems in a basis-free manner, generalizable to infinite dimensions. This is the language of PhysProof's quantum Darwinism development.</li>
+<li><strong>Concrete layer</strong> (<code>MState d</code>): used for matrix computations, eigenvalue arguments, and importing proved results from Lean-QuantumInfo. This is where the hard analysis happens.</li>
+<li><strong>Bridge</strong> (<code>densityOperator_equiv_MState</code>): the single sorry'd definition that, once filled, would allow automatic transfer of results between the two layers.</li>
+</ul>
+
+<p>
+Even with the bridge sorry'd, the module is already productive: downstream PhysProof files can import <code>CPTPMap</code> directly for channel-level reasoning, use <code>strongSubadditivity_matrix</code> as a proved statement about matrix-level states, and reference the von Neumann entropy theorems. The sorry only matters when one needs to <em>start</em> from a <code>DensityOperator</code> and <em>conclude</em> something about its matrix representation (or vice versa) within a single proof.
+</p>
+
+<p>
+For the broader PhysProof program toward Yang–Mills, the architecture here is deliberately forward-looking. The basis-free <code>DensityOperator</code> type will generalize to trace-class operators on infinite-dimensional separable Hilbert spaces — where there is no finite orthonormal basis and <code>MState</code> simply does not apply. The bridge is a finite-dimensional convenience, not a foundational dependency. As PhysProof moves toward quantum field theory, the abstract layer will become the sole representation, and the results proved here via the matrix route will need to be reproved in the operator-algebraic setting (or transferred via an appropriate limit argument).
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>A. Meiburg (Timeroot), <em>Lean-QuantumInfo</em>, GitHub repository, 2024–2026. Available at <a href="https://github.com/Timeroot/Lean-QuantumInfo">https://github.com/Timeroot/Lean-QuantumInfo</a>.</li>
+<li>E. H. Lieb and M. B. Ruskai, "Proof of the strong subadditivity of quantum-mechanical entropy," <em>J. Math. Phys.</em> <strong>14</strong> (1973), 1938–1941.</li>
+<li>M. A. Nielsen and I. L. Chuang, <em>Quantum Computation and Quantum Information</em>, Cambridge University Press, 10th anniversary edition, 2010.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, revised edition, 1980.</li>
+<li>M. M. Wilde, <em>Quantum Information Theory</em>, Cambridge University Press, 2nd edition, 2017.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

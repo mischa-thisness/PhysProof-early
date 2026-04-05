@@ -81,202 +81,226 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Conventions: Metric Signature, Index Types, and Tensor Calculus Foundations for Formalized Physics</h2>
+<h2>Conventions: Metric Signature, Index Structure, and the Foundations of Spacetime Algebra</h2>
 
 <p>
-Every sign in every equation of relativistic physics traces back to a single foundational choice: the signature of the Minkowski metric. Whether the Yang-Mills action carries the correct sign, whether the Hamiltonian is bounded below, whether the propagator has poles in the right half-plane — all of these depend on whether one writes $\eta = \operatorname{diag}(-1,+1,+1,+1)$ or $\eta = \operatorname{diag}(+1,-1,-1,-1)$. In a pen-and-paper calculation, a physicist can (and routinely does) silently switch conventions between sections of a paper, relying on experience to track the signs. In a formal verification library, this is catastrophic: a single inconsistent sign assumption renders the entire downstream development unsound, and unlike a misprint in a journal article, the type-checker will not forgive it.
+Every equation in relativistic physics carries an invisible dependency: the signature of the Minkowski metric. The choice between $\eta = \operatorname{diag}(-1,+1,+1,+1)$ and $\eta = \operatorname{diag}(+1,-1,-1,-1)$ is, in a strict mathematical sense, immaterial&mdash;the two conventions yield isomorphic descriptions of the same physics. But in practice, this single binary choice propagates through every subsequent formula: it determines the sign of the Yang&ndash;Mills action, the positivity condition on the Hamiltonian, the direction of Wick rotation, the relative sign between electric and magnetic energy densities, and the form of the Dirac equation. A formalization that leaves this choice implicit, or worse, allows different modules to silently assume different conventions, would be unsound from the very first line of tensor calculus onward.
 </p>
 
 <p>
-This module locks down the metric signature for the entire PhysProof library. We adopt the <em>mostly-plus</em> or <em>particle-physics</em> convention $\eta_{\mu\nu} = \operatorname{diag}(-1,+1,+1,+1)$, following Peskin and Schroeder [1] rather than the mostly-minus convention of Weinberg [2] or the notation-agnostic discussion in Misner, Thorne, and Wheeler [3]. The choice is not merely aesthetic. In the mostly-plus convention, the spatial part of the metric is positive-definite, so spatial inner products coincide with the ordinary Euclidean dot product. The Yang-Mills action takes the form
-$$S[A] = \frac{1}{4g^2}\int \operatorname{Tr}(F \wedge {*F}),$$
-where the Hodge dual ${*F}$ and the trace over the Lie algebra both carry metric-dependent signs. With $\eta = \operatorname{diag}(-1,+1,+1,+1)$, the magnetic energy density $\frac{1}{2}\mathbf{B}^2$ enters with a positive sign, ensuring that the Hamiltonian is bounded below — a necessary condition for the mass gap to be well-posed.
+This paper describes the foundational conventions module of the PhysProof library, which locks down the metric signature as $(-,+,+,+)$&mdash;the "mostly-plus" or "particle-physics" convention following Peskin and Schroeder [1]&mdash;and proves three structural theorems about the resulting metric tensor: its symmetry, its $(1,3)$ signature pattern, and its involutory property $\eta^2 = \mathbf{1}$. The last of these is physically essential: it guarantees that the operations of raising and lowering spacetime indices are mutually inverse, so that the Lorentzian inner product $x_\mu \eta^{\mu\nu} y_\nu$ is well-defined regardless of index position. The module also formalizes the Lorentzian inner product on $\mathbb{R}^4$, index-raising and lowering operations, and the totally antisymmetric Levi-Civita symbol $\varepsilon_{\mu\nu\rho\sigma}$ in four dimensions. All definitions and theorems are fully proved; there are no unresolved obligations (<code>sorry</code>) in this file, making it one of the bedrock modules on which the entire PhysProof formalization rests.
 </p>
 
 <p>
-Beyond the metric itself, this module formalizes the basic index machinery of relativistic tensor calculus: spacetime indices $\mu, \nu \in \{0,1,2,3\}$ as elements of $\operatorname{Fin} 4$, spatial indices $i, j \in \{1,2,3\}$ as elements of $\operatorname{Fin} 3$, the Lorentzian inner product, index-raising and index-lowering operations, and the four-dimensional Levi-Civita symbol $\varepsilon_{\mu\nu\rho\sigma}$. These are the atoms from which all of PhysProof's tensor expressions are built. The module is entirely sorry-free: every theorem carries a complete Lean proof, making it one of the foundational bedrock modules on which the rest of the formalization rests without any unresolved obligations.
+The choice of convention matters concretely for the Yang&ndash;Mills millennium problem. The Yang&ndash;Mills action functional takes the form
+$$S[A] = \frac{1}{4g^2}\int \operatorname{Tr}(F \wedge {*}F),$$
+where the Hodge dual ${*}F$ depends on the metric through the volume form, and the trace over the Lie algebra carries a sign that must be compatible with the metric signature for the energy to be positive-definite. In the $(-,+,+,+)$ convention, the energy density of the gauge field is $\mathcal{E} = \frac{1}{2}(\mathbf{E}^2 + \mathbf{B}^2) \geq 0$, ensuring that the Hamiltonian is bounded below&mdash;a prerequisite for the existence of a mass gap. Switching to the $(+,-,-,-)$ convention of Weinberg [2] would flip the overall sign of the action and require compensating sign changes in every derived quantity. By fixing the convention once and proving its algebraic consequences, this module prevents such inconsistencies from arising anywhere in the library.
 </p>
 
 <h2>1. Index Types and Spacetime Structure</h2>
 
 <p>
-The first step in any formalization of relativistic physics is to give a precise type to spacetime indices. In the physics literature, one writes $\mu, \nu = 0, 1, 2, 3$ with the implicit understanding that $0$ labels the time direction and $1, 2, 3$ label spatial directions. We make this explicit.
+The first task of any relativistic formalization is to establish the index sets over which tensors are defined. In physics, one writes Greek indices $\mu, \nu \in \{0,1,2,3\}$ for spacetime and Latin indices $i, j \in \{1,2,3\}$ for spatial components, with the convention that $0$ labels the time direction. PhysProof formalizes this using Lean's finite types.
 </p>
 
 <div class="thm-env thm-definition">
 <span class="thm-header">Definition (Spacetime Index).</span>
-A <em>spacetime index</em> is an element of $\operatorname{Fin} 4 = \{0, 1, 2, 3\}$. We adopt the convention that $0$ is the time component and $1, 2, 3$ are spatial components.
+The type of spacetime indices is
+$$\texttt{SpacetimeIndex} := \operatorname{Fin} 4,$$
+where $0$ represents time and $1, 2, 3$ represent the spatial directions.
 </div>
 
 <div class="thm-env thm-definition">
 <span class="thm-header">Definition (Spatial Index).</span>
-A <em>spatial index</em> is an element of $\operatorname{Fin} 3 = \{0, 1, 2\}$. It embeds into $\operatorname{Fin} 4$ via the successor map $i \mapsto i + 1$, so that spatial index $0$ corresponds to spacetime index $1$, and so on.
+The type of spatial indices is
+$$\texttt{SpatialIndex} := \operatorname{Fin} 3,$$
+embedded into $\operatorname{Fin} 4$ by the successor map $i \mapsto i + 1$, so that spatial index $0$ corresponds to spacetime index $1$, and so on.
 </div>
 
 <p>
-The use of $\operatorname{Fin} n$ rather than an arbitrary finite type is deliberate: it provides decidable equality, linear ordering, and — critically for the proofs below — the <code>fin_cases</code> tactic, which allows the proof assistant to verify identities by exhaustive case analysis over all index values.
+The use of $\operatorname{Fin} n$ rather than an inductive type or a subtype is deliberate: $\operatorname{Fin} n$ carries decidable equality, a linear order, and a <code>Fintype</code> instance, which allows Lean's <code>fin_cases</code> tactic to perform exhaustive case analysis over all index values. This is the engine behind the brute-force proofs that appear throughout the module. The choice also interfaces cleanly with Mathlib's <code>Matrix</code> type, which is defined as $\operatorname{Fin} m \to \operatorname{Fin} n \to \alpha$ and carries a rich algebraic API.
 </p>
 
 <h2>2. The Minkowski Metric</h2>
 
 <p>
-The central object of this module is the Minkowski metric tensor, formalized as a $4 \times 4$ real matrix.
+The central definition of the module is the Minkowski metric tensor, formalized as a $4 \times 4$ real diagonal matrix.
 </p>
 
 <div class="thm-env thm-definition">
 <span class="thm-header">Definition (Minkowski Metric).</span>
-The <em>Minkowski metric</em> is the diagonal matrix
-$$\eta_{\mu\nu} = \operatorname{diag}(-1, +1, +1, +1),$$
-that is, $\eta_{\mu\nu} = \delta_{\mu\nu} \cdot s_\mu$ where $s_0 = -1$ and $s_i = +1$ for $i = 1, 2, 3$. In Lean, this is defined as
-$$\eta = \operatorname{Matrix.diagonal}\!\left(\lambda\, i \Rightarrow \begin{cases} -1 & \text{if } i = 0 \\ +1 & \text{otherwise} \end{cases}\right).$$
+The Minkowski metric tensor $\eta_{\mu\nu}$ in the $(-,+,+,+)$ signature is the diagonal matrix
+$$\eta := \operatorname{diag}(-1, +1, +1, +1) \in \operatorname{Mat}_{4 \times 4}(\mathbb{R}),$$
+defined formally as
+$$\eta_{\mu\nu} = \begin{cases} -1 & \text{if } \mu = \nu = 0, \\ +1 & \text{if } \mu = \nu \neq 0, \\ 0 & \text{if } \mu \neq \nu. \end{cases}$$
+In Lean, this is expressed via <code>Matrix.diagonal</code> with the function $i \mapsto \text{if } i = 0 \text{ then } {-1} \text{ else } 1$.
 </div>
 
 <p>
-This is a non-degenerate symmetric bilinear form on $\mathbb{R}^4$ of Lorentzian signature $(1,3)$. It is emphatically <em>not</em> an inner product in the sense of Mathlib's <code>InnerProductSpace</code> class, because it is not positive-definite: the time-time component is negative. This distinction is important throughout PhysProof — wherever Mathlib provides theorems about inner product spaces, they apply only to the spatial components or to Euclidean subspaces, not to full Minkowski space.
+It is important to note what $\eta$ is <em>not</em> in Mathlib's type system: it is not an inner product. Mathlib's <code>InnerProductSpace</code> requires positive-definiteness, which $\eta$ manifestly violates since $\eta_{00} = -1$. The Minkowski metric is a non-degenerate symmetric bilinear form of signature $(1,3)$&mdash;an indefinite metric&mdash;and PhysProof treats it as such, working directly with the matrix representation rather than attempting to shoehorn it into Mathlib's inner product infrastructure. The Lorentzian inner product is defined separately as a bilinear map.
 </p>
 
 <p>
-The three fundamental properties of $\eta$ are established as complete, sorry-free theorems.
+Three theorems establish the algebraic properties of $\eta$ that are needed throughout the library.
 </p>
 
 <div class="thm-env thm-theorem">
 <span class="thm-header">Theorem (Symmetry of the Minkowski Metric).</span>
-For all spacetime indices $\mu, \nu \in \operatorname{Fin} 4$,
+For all $\mu, \nu \in \operatorname{Fin} 4$,
 $$\eta_{\mu\nu} = \eta_{\nu\mu}.$$
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> Since $\eta$ is defined as $\operatorname{Matrix.diagonal}(s)$ for a function $s : \operatorname{Fin} 4 \to \mathbb{R}$, we have $\eta_{\mu\nu} = 0$ whenever $\mu \neq \nu$ and $\eta_{\mu\mu} = s_\mu$. Both of these are manifestly symmetric. In Lean, the proof proceeds by unfolding the diagonal matrix definition and splitting on the equality cases: if $\mu = \nu$, both sides equal $s_\mu$; if $\mu \neq \nu$, both sides equal $0$.
-<span class="qed-symbol">∎</span>
+<em>Proof.</em>
+Since $\eta$ is a diagonal matrix, $\eta_{\mu\nu} = 0$ whenever $\mu \neq \nu$, and the result is immediate from the symmetry of the equality relation on indices. Formally, we unfold the definition of <code>Matrix.diagonal</code> and observe that the conditional $\text{if } \mu = \nu$ is symmetric: if $\mu = \nu$, then $\nu = \mu$ and both sides yield the same diagonal entry; if $\mu \neq \nu$, both sides yield $0$. The Lean proof proceeds by <code>simp</code> on the diagonal definition, then a case split on the two conditionals.
+&#8718;
 </div>
+
+<p>
+Symmetry of the metric is a minimal requirement for it to define a bilinear form $B(x,y) = x^\mu \eta_{\mu\nu} y^\nu$ satisfying $B(x,y) = B(y,x)$. For a general metric on a pseudo-Riemannian manifold, symmetry is part of the definition; here we verify it for the specific matrix we have constructed.
+</p>
 
 <div class="thm-env thm-theorem">
 <span class="thm-header">Theorem (Signature of the Minkowski Metric).</span>
-The diagonal entries of $\eta$ satisfy:
-$$\eta_{00} = -1, \qquad \eta_{ii} = +1 \quad \text{for all } i \in \operatorname{Fin} 3,$$
-where $i$ is embedded into $\operatorname{Fin} 4$ via the successor map. In other words, $\eta$ has signature $(1,3)$: one negative eigenvalue (time) and three positive eigenvalues (space).
+The Minkowski metric has signature $(1,3)$: exactly one negative diagonal entry (the time component) and three positive diagonal entries (the spatial components). Specifically,
+$$\eta_{00} = -1 \quad \text{and} \quad \eta_{(i+1)(i+1)} = +1 \quad \text{for all } i \in \operatorname{Fin} 3.$$
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> By direct computation. The time component: $\eta_{00} = s_0 = -1$ by definition. For each spatial index $i \in \operatorname{Fin} 3$, the embedded index $i.\operatorname{succ} \in \operatorname{Fin} 4$ satisfies $i.\operatorname{succ} \neq 0$ (since successor values are at least $1$), so $\eta_{i.\operatorname{succ},\, i.\operatorname{succ}} = s_{i.\operatorname{succ}} = +1$. In Lean, the spatial case is handled by <code>simp</code> after introducing the index variable.
-<span class="qed-symbol">∎</span>
+<em>Proof.</em>
+The proof is a direct computation. For the time component, we evaluate $\eta_{00}$ by unfolding <code>Matrix.diagonal</code> and observing that the conditional $\text{if } 0 = 0$ is true, yielding $-1$. For the spatial components, we note that $i.\text{succ} \neq 0$ for any $i : \operatorname{Fin} 3$ (since the successor of any natural number is nonzero), so the conditional $\text{if } i.\text{succ} = 0$ is false, and the diagonal entry equals $+1$. The Lean proof constructs the conjunction directly, handling the universal quantifier over spatial indices by introducing $i$ and simplifying.
+&#8718;
 </div>
+
+<p>
+The signature theorem justifies calling $\eta$ a "Lorentzian" metric: it has exactly one timelike direction and three spacelike directions. This is the defining property of $(3+1)$-dimensional Minkowski space, and it distinguishes Lorentzian geometry from Riemannian geometry (where all eigenvalues would be positive) and from other indefinite signatures such as $(2,2)$ (which arises in certain formulations of twistor theory and split-signature geometry).
+</p>
 
 <div class="thm-env thm-theorem">
 <span class="thm-header">Theorem (Involutory Property).</span>
 The Minkowski metric is its own inverse:
-$$\eta^{\mu\rho}\,\eta_{\rho\nu} = \delta^\mu{}_\nu, \qquad \text{i.e.,} \quad \eta \cdot \eta = \mathbf{1}.$$
+$$\eta^{\mu\rho}\,\eta_{\rho\nu} = \delta^\mu{}_\nu, \qquad \text{i.e.,} \quad \eta \cdot \eta = \mathbf{1}_{4 \times 4}.$$
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> We verify that the matrix product $(\eta \cdot \eta)_{\mu\nu} = \sum_{\rho=0}^{3} \eta_{\mu\rho}\,\eta_{\rho\nu}$ equals $\delta_{\mu\nu}$ for each of the $4 \times 4 = 16$ pairs $(\mu, \nu) \in \operatorname{Fin} 4 \times \operatorname{Fin} 4$.
-
-Since $\eta$ is diagonal, the sum collapses to a single term:
-$$(\eta \cdot \eta)_{\mu\nu} = \eta_{\mu\mu}\,\eta_{\mu\nu} = s_\mu \cdot \delta_{\mu\nu} \cdot s_\nu.$$
-When $\mu = \nu$, this gives $s_\mu^2 = (\pm 1)^2 = 1 = \delta_{\mu\mu}$. When $\mu \neq \nu$, the off-diagonal entry of $\eta$ vanishes, giving $0 = \delta_{\mu\nu}$.
-
-In Lean, the proof uses <code>ext i j</code> to reduce to individual matrix entries, then <code>fin_cases i; fin_cases j</code> to enumerate all 16 cases, each of which is discharged by <code>simp</code>. This brute-force approach is entirely appropriate for a $4 \times 4$ matrix and yields a proof that is both machine-checkable and completely transparent.
-<span class="qed-symbol">∎</span>
+<em>Proof.</em>
+We must show that the matrix product $(\eta \cdot \eta)_{\mu\nu} = \sum_{\rho=0}^{3} \eta_{\mu\rho}\,\eta_{\rho\nu}$ equals the Kronecker delta $\delta_{\mu\nu}$ for all $\mu, \nu \in \operatorname{Fin} 4$. Since $\eta$ is diagonal, the sum collapses to a single term:
+$$(\eta \cdot \eta)_{\mu\nu} = \eta_{\mu\mu}\,\eta_{\mu\nu}\,[\mu = \nu] = \begin{cases} (-1)(-1) = 1 & \text{if } \mu = \nu = 0, \\ (+1)(+1) = 1 & \text{if } \mu = \nu \neq 0, \\ 0 & \text{if } \mu \neq \nu, \end{cases}$$
+which is precisely $\delta_{\mu\nu}$. The Lean proof proceeds by extensionality (<code>ext i j</code>), unfolding the definitions of matrix multiplication, diagonal, and the identity matrix, and then performing an exhaustive case split: <code>fin_cases i &lt;;&gt; fin_cases j</code> produces $4 \times 4 = 16$ subgoals, each of which is closed by <code>simp</code>. While inelegant, this brute-force approach is robust and requires no auxiliary lemmas about diagonal matrices.
+&#8718;
 </div>
 
 <p>
-The involutory property $\eta^2 = \mathbf{1}$ is the formal statement that the Minkowski metric is its own inverse, which is physically essential: it guarantees that raising and then lowering a spacetime index (or vice versa) is the identity operation. Without this, expressions like $x^\mu = \eta^{\mu\nu} x_\nu$ and $x_\mu = \eta_{\mu\nu} x^\nu$ would not be mutually inverse, and the entire apparatus of index gymnastics would be inconsistent.
+The involutory property $\eta^2 = \mathbf{1}$ is the key algebraic fact that makes index gymnastics work. It implies that $\eta$ is invertible with $\eta^{-1} = \eta$, so that the operations of raising and lowering indices are mutually inverse:
+$$T^\mu = \eta^{\mu\nu} T_\nu \quad \Longleftrightarrow \quad T_\mu = \eta_{\mu\nu} T^\nu.$$
+Without this property, one could not freely move between covariant and contravariant representations of tensors, and the entire apparatus of index manipulation in special and general relativity would break down. In the context of Yang&ndash;Mills theory, this ensures that contractions such as $F_{\mu\nu}F^{\mu\nu}$ are unambiguous: one raises the indices on the second factor using $\eta$, contracts, and knows that the result is independent of which factor was raised.
 </p>
 
 <h2>3. The Lorentzian Inner Product and Index Operations</h2>
 
 <div class="thm-env thm-definition">
 <span class="thm-header">Definition (Lorentzian Inner Product).</span>
-The <em>Lorentzian inner product</em> of two vectors $x, y \in \mathbb{R}^4$ is
-$$\langle x, y \rangle_L \;=\; x^\mu \,\eta_{\mu\nu}\, y^\nu \;=\; -x_0 y_0 + x_1 y_1 + x_2 y_2 + x_3 y_3,$$
-defined in Lean as $\langle x, y \rangle_L = (\eta \cdot x) \cdot y$, where the first product is matrix-vector multiplication and the second is the standard dot product on $\mathbb{R}^4$.
+The Lorentzian inner product on $\mathbb{R}^4$ is the bilinear form
+$$\langle x, y \rangle_L := x^\mu \,\eta_{\mu\nu}\, y^\nu = (\eta \cdot x)^\top y = -x_0 y_0 + x_1 y_1 + x_2 y_2 + x_3 y_3,$$
+implemented as $\langle x, y \rangle_L = \operatorname{dotProduct}(\eta \cdot x,\, y)$, where $\eta \cdot x$ denotes the matrix-vector product <code>minkowskiMetric.mulVec x</code>.
 </div>
 
 <p>
-Note the precise implementation: <code>lorentzInner x y = dotProduct (minkowskiMetric.mulVec x) y</code>. The matrix-vector product $\eta \cdot x$ lowers the index of $x$, producing $x_\mu = \eta_{\mu\nu} x^\nu$, and the subsequent dot product contracts this with $y^\mu$, yielding $x_\mu y^\mu = \eta_{\mu\nu} x^\nu y^\mu$. By the symmetry of $\eta$, this equals $\eta_{\mu\nu} x^\mu y^\nu$ as expected.
+This bilinear form is symmetric (by symmetry of $\eta$), non-degenerate (by invertibility of $\eta$), but indefinite: $\langle e_0, e_0 \rangle_L = -1 < 0$ while $\langle e_i, e_i \rangle_L = +1 > 0$ for $i \in \{1,2,3\}$. The sign of $\langle v, v \rangle_L$ classifies four-vectors as timelike ($<0$), spacelike ($>0$), or null ($=0$).
 </p>
 
 <div class="thm-env thm-definition">
 <span class="thm-header">Definition (Index Raising and Lowering).</span>
-For a covariant vector $T_\mu \in \mathbb{R}^4$:
-<ul>
-<li><em>Raising:</em> $T^\mu = \eta^{\mu\nu} T_\nu$, implemented as <code>raiseIndex T = minkowskiMetric.mulVec T</code>.</li>
-<li><em>Lowering:</em> $T_\mu = \eta_{\mu\nu} T^\nu$, implemented as <code>lowerIndex T = minkowskiMetric.mulVec T</code>.</li>
-</ul>
-Since $\eta^{\mu\nu} = \eta_{\mu\nu}$ (the inverse of a diagonal matrix of $\pm 1$'s is itself), both operations are implemented by the same matrix multiplication. The involutory property $\eta^2 = \mathbf{1}$ guarantees that $\operatorname{raiseIndex} \circ \operatorname{lowerIndex} = \operatorname{id}$ and $\operatorname{lowerIndex} \circ \operatorname{raiseIndex} = \operatorname{id}$.
+Given a covariant vector $T_\mu : \operatorname{Fin} 4 \to \mathbb{R}$, the corresponding contravariant vector is
+$$T^\mu := \eta^{\mu\nu} T_\nu,$$
+and conversely for lowering. Both operations are implemented as multiplication by $\eta$:
+$$\texttt{raiseIndex}(T) = \eta \cdot T, \qquad \texttt{lowerIndex}(T) = \eta \cdot T.$$
 </div>
 
 <p>
-The fact that raising and lowering use the <em>same</em> matrix is a special property of the Minkowski metric (and more generally, of any metric whose matrix squares to the identity). In a curved spacetime, $g^{\mu\nu} \neq g_{\mu\nu}$ in general, and the inverse metric must be computed separately. The formalization correctly captures this simplification for flat Minkowski space while leaving room for generalization.
+The observation that raising and lowering are <em>the same operation</em> is a consequence of the involutory property: since $\eta^{-1} = \eta$, the matrix used to raise indices (formally $\eta^{\mu\nu}$, the inverse metric) is numerically identical to the matrix used to lower indices ($\eta_{\mu\nu}$). This is a special feature of the Minkowski metric in Cartesian coordinates; on a curved spacetime, $g^{\mu\nu} \neq g_{\mu\nu}$ in general, and the two operations require different matrices. The PhysProof formalization correctly separates the two operations at the type level (they are distinct definitions with distinct docstrings), even though they currently have the same implementation, to allow future generalization to curved backgrounds.
 </p>
 
 <h2>4. The Levi-Civita Symbol</h2>
 
 <div class="thm-env thm-definition">
 <span class="thm-header">Definition (Four-Dimensional Levi-Civita Symbol).</span>
-The <em>Levi-Civita symbol</em> $\varepsilon_{\mu\nu\rho\sigma}$ in four dimensions is defined by
-$$\varepsilon_{\mu\nu\rho\sigma} = \det\begin{pmatrix} \delta_{\mu,0} & \delta_{\mu,1} & \delta_{\mu,2} & \delta_{\mu,3} \\ \delta_{\nu,0} & \delta_{\nu,1} & \delta_{\nu,2} & \delta_{\nu,3} \\ \delta_{\rho,0} & \delta_{\rho,1} & \delta_{\rho,2} & \delta_{\rho,3} \\ \delta_{\sigma,0} & \delta_{\sigma,1} & \delta_{\sigma,2} & \delta_{\sigma,3} \end{pmatrix},$$
-where $\delta_{a,b}$ is the Kronecker delta. Equivalently, the matrix has the standard basis vectors $e_\mu, e_\nu, e_\rho, e_\sigma$ as its rows, and its determinant gives $+1$ for even permutations of $(0,1,2,3)$, $-1$ for odd permutations, and $0$ whenever any two indices coincide.
+The totally antisymmetric Levi-Civita symbol $\varepsilon_{\mu\nu\rho\sigma}$ is defined by
+$$\varepsilon_{\mu\nu\rho\sigma} := \det \begin{pmatrix} \delta_\mu^0 & \delta_\mu^1 & \delta_\mu^2 & \delta_\mu^3 \\ \delta_\nu^0 & \delta_\nu^1 & \delta_\nu^2 & \delta_\nu^3 \\ \delta_\rho^0 & \delta_\rho^1 & \delta_\rho^2 & \delta_\rho^3 \\ \delta_\sigma^0 & \delta_\sigma^1 & \delta_\sigma^2 & \delta_\sigma^3 \end{pmatrix},$$
+where $\delta_\mu^j = 1$ if $\mu = j$ and $0$ otherwise. Equivalently, if we define the row-selection function $r : \operatorname{Fin} 4 \to \operatorname{Fin} 4$ by $r = [\mu, \nu, \rho, \sigma]$, then $\varepsilon_{\mu\nu\rho\sigma} = \det(M)$ where $M_{ij} = [r(i) = j]$.
 </div>
 
 <p>
-The determinant-based definition is elegant because it automatically encodes total antisymmetry: swapping any two rows of a matrix negates the determinant, and a matrix with two equal rows has determinant zero. This avoids the need to define the Levi-Civita symbol via an explicit sign function on permutations (though the two approaches are equivalent).
+The determinant definition is elegant because it automatically encodes all three characteristic properties of the Levi-Civita symbol:
 </p>
 
 <p>
-The Levi-Civita symbol is the essential ingredient for defining the Hodge dual of a two-form. In Yang-Mills theory, the field strength $F_{\mu\nu}$ is a Lie-algebra-valued two-form, and its Hodge dual is
-$$({*F})^{\mu\nu} = \frac{1}{2}\varepsilon^{\mu\nu\rho\sigma} F_{\rho\sigma}.$$
-The Yang-Mills action $S[A] = \frac{1}{4g^2}\int \operatorname{Tr}(F \wedge {*F})$ can then be written as
-$$S[A] = \frac{1}{4g^2}\int d^4x \;\frac{1}{2}\varepsilon^{\mu\nu\rho\sigma}\operatorname{Tr}(F_{\mu\nu} F_{\rho\sigma}),$$
-making the Levi-Civita symbol indispensable for the formalization of gauge theory.
-</p>
-
-<h2>5. Inner Product Conventions and the Physics-Mathematics Interface</h2>
-
-<p>
-A subtlety that pervades the entire PhysProof library is the mismatch between the mathematician's and the physicist's convention for inner products on complex Hilbert spaces. Mathlib's <code>inner</code> is conjugate-linear in the <em>first</em> argument and linear in the <em>second</em>:
-$$\langle \alpha \phi, \psi \rangle_{\text{Mathlib}} = \bar{\alpha}\,\langle \phi, \psi \rangle_{\text{Mathlib}}.$$
-Dirac's bra-ket notation $\langle \phi | \psi \rangle$, as used by physicists, is also linear in $|\psi\rangle$ (the second slot), so the <em>linearity structure agrees</em>. The conventions are identical:
-$$\langle \phi, \psi \rangle_{\text{Mathlib}} = \langle \phi | \psi \rangle_{\text{Dirac}}.$$
-This fortunate alignment means that no conjugation or reordering is needed when translating between PhysProof's formal statements and standard physics notation. The module records this correspondence explicitly in documentation comments, ensuring that contributors do not introduce inadvertent sign or conjugation errors.
+<strong>(i) Total antisymmetry.</strong> Swapping any two of the indices $\mu, \nu, \rho, \sigma$ is equivalent to swapping two rows of the matrix, which negates the determinant. Hence $\varepsilon_{\nu\mu\rho\sigma} = -\varepsilon_{\mu\nu\rho\sigma}$, and similarly for any transposition.
 </p>
 
 <p>
-The module also documents the convention on units: unless operating within a <code>NaturalUnits</code> section, all formulas retain explicit factors of $\hbar$ and $c$. This is essential for dimensional analysis and for ensuring that the formalization correctly tracks physical dimensions even when they are not enforced at the type level.
-</p>
-
-<h2>6. Connection to the Yang-Mills Problem</h2>
-
-<p>
-The conventions established in this module propagate into every subsequent layer of the PhysProof library. To appreciate their importance, consider how the metric signature affects the Yang-Mills Hamiltonian. In the mostly-plus convention, the Yang-Mills Lagrangian density is
-$$\mathcal{L} = -\frac{1}{4g^2}\operatorname{Tr}(F_{\mu\nu} F^{\mu\nu}) = -\frac{1}{4g^2}\operatorname{Tr}(F_{\mu\nu}\,\eta^{\mu\alpha}\eta^{\nu\beta}\,F_{\alpha\beta}).$$
-Expanding in terms of electric and magnetic components $E_i = F_{0i}$ and $B_i = \frac{1}{2}\varepsilon_{ijk}F_{jk}$, and using $\eta^{00} = -1$, $\eta^{ij} = \delta^{ij}$, one obtains
-$$\mathcal{L} = \frac{1}{2g^2}\operatorname{Tr}(\mathbf{E}^2 - \mathbf{B}^2).$$
-The corresponding Hamiltonian density is
-$$\mathcal{H} = \frac{1}{2g^2}\operatorname{Tr}(\mathbf{E}^2 + \mathbf{B}^2) \geq 0,$$
-which is manifestly non-negative. This positivity is a <em>prerequisite</em> for the mass gap: one cannot have a spectral gap above a ground state energy that might be $-\infty$. Had we chosen the wrong sign convention, the magnetic energy would enter with a minus sign, the Hamiltonian would be unbounded below, and the mass gap problem would be ill-posed.
+<strong>(ii) Normalization.</strong> For the identity permutation $(\mu,\nu,\rho,\sigma) = (0,1,2,3)$, the matrix is the $4 \times 4$ identity, so $\varepsilon_{0123} = \det(\mathbf{1}) = +1$.
 </p>
 
 <p>
-The Levi-Civita symbol enters through the definition of the magnetic field $B_i = \frac{1}{2}\varepsilon_{ijk}F_{jk}$ and through the Hodge dual that appears in the topological $\theta$-term $\frac{\theta}{8\pi^2}\int \operatorname{Tr}(F \wedge F)$. Both expressions require a fixed orientation of spacetime, which is provided by the choice $\varepsilon_{0123} = +1$.
-</p>
-
-<h2>7. Summary of Formalization Status</h2>
-
-<p>
-This module contains no <code>sorry</code> declarations. All definitions are complete and all three theorems — symmetry of the metric, the $(1,3)$ signature pattern, and the involutory property $\eta^2 = \mathbf{1}$ — carry full Lean proofs verified by the Lean 4 type-checker. The proof techniques are straightforward: unfolding of diagonal matrix definitions, case splitting via <code>fin_cases</code> over the finite index types, and simplification by <code>simp</code>. While these proofs are elementary, their formalization eliminates an entire class of potential errors (sign mistakes in the metric) that has historically plagued physics calculations.
+<strong>(iii) Vanishing on repeated indices.</strong> If any two indices coincide, two rows of the matrix are identical, so the determinant vanishes.
 </p>
 
 <p>
-The module serves as the foundation layer for all subsequent PhysProof developments. Every module that manipulates spacetime tensors — from the formalization of Lorentz transformations, through the definition of gauge connections and curvature, to the construction of the Yang-Mills Hamiltonian — imports these conventions and inherits the guarantee that the metric signature is consistent throughout.
+The Levi-Civita symbol is the essential ingredient in the definition of the Hodge dual $*F$ of the field strength tensor:
+$${(*F)}_{\mu\nu} = \frac{1}{2}\varepsilon_{\mu\nu\rho\sigma}\,F^{\rho\sigma}.$$
+In the Yang&ndash;Mills action $S[A] = \frac{1}{4g^2}\int \operatorname{Tr}(F \wedge {*}F)$, the Hodge dual depends on both the Levi-Civita symbol and the metric (through the index raising on $F^{\rho\sigma}$), so the consistent formalization of both objects in the same module is essential for correctness. The volume form on Minkowski space is $\mathrm{d}^4x\;\sqrt{|\det \eta|} = \mathrm{d}^4x$, since $|\det \eta| = 1$ in Cartesian coordinates, and the Levi-Civita symbol provides the orientation needed to distinguish the volume form from a mere density.
+</p>
+
+<h2>5. Inner Product Conventions and the Mathlib Interface</h2>
+
+<p>
+A subtle but important convention concerns the inner product on Hilbert spaces, which will be used extensively in the quantum field theory modules of PhysProof. Mathlib's <code>inner</code> is sesquilinear with the conjugate-linearity in the <em>first</em> argument:
+$$\langle \alpha\phi, \psi \rangle = \bar{\alpha}\,\langle \phi, \psi \rangle, \qquad \langle \phi, \alpha\psi \rangle = \alpha\,\langle \phi, \psi \rangle.$$
+This is the mathematicians' convention, used by Reed and Simon and by most functional analysis textbooks. The physicists' convention, ubiquitous in quantum mechanics and quantum field theory, places the conjugate-linearity in the <em>second</em> argument (the "bra"):
+$$\langle \phi | \alpha\psi \rangle_{\text{phys}} = \alpha\,\langle \phi | \psi \rangle_{\text{phys}}, \qquad \langle \alpha\phi | \psi \rangle_{\text{phys}} = \bar{\alpha}\,\langle \phi | \psi \rangle_{\text{phys}}.$$
+</p>
+
+<p>
+Fortuitously, the two conventions agree on $\mathbb{R}$ (where conjugation is trivial) and differ only over $\mathbb{C}$ by which argument carries the conjugation. PhysProof follows Mathlib's convention throughout all Lean code and provides the translation rule in documentation:
+$$\langle \phi | A | \psi \rangle_{\text{Dirac}} = \langle \phi, A\psi \rangle_{\text{Mathlib}}.$$
+This means that when reading PhysProof's formalization of quantum mechanical expectation values, the operator $A$ always appears applied to the <em>second</em> argument of <code>inner</code>. The convention is consistent but requires care when comparing against physics textbooks that write the operator on the bra side.
+</p>
+
+<h2>6. Natural Units and Dimensional Analysis</h2>
+
+<p>
+Unless otherwise stated, PhysProof formulas are written with $\hbar$ and $c$ explicit, following the principle that dimensional analysis should be checkable at the type level. A separate <code>NaturalUnits</code> instance can be invoked to specialize to $\hbar = c = 1$, which is the standard simplification in quantum field theory. The explicit-units default is motivated by the validation modules, which compare formal predictions against experimental data measured in SI units. The convention file records this policy without implementing the unit system itself, which lives in a separate <code>Units.lean</code> module.
+</p>
+
+<h2>7. Connection to Downstream Modules</h2>
+
+<p>
+The definitions and theorems in this module propagate to every subsequent file in the PhysProof library. The metric signature determines:
+</p>
+
+<p>
+<strong>The Yang&ndash;Mills action.</strong> With $\eta = \operatorname{diag}(-1,+1,+1,+1)$, the Euclidean continuation (Wick rotation $t \to -i\tau$) sends $S_{\text{Mink}} \to -S_{\text{Eucl}}$, and the Euclidean action $S_{\text{Eucl}} = \frac{1}{4g^2}\int \operatorname{Tr}(F_{\mu\nu}F_{\mu\nu})\,\mathrm{d}^4x \geq 0$ is manifestly non-negative. This positivity is a prerequisite for the path-integral construction and ultimately for the proof of the mass gap.
+</p>
+
+<p>
+<strong>The Hamiltonian.</strong> The energy density $\mathcal{H} = \frac{1}{2}(\mathbf{E}^a \cdot \mathbf{E}^a + \mathbf{B}^a \cdot \mathbf{B}^a)$ is positive-definite in the $(-,+,+,+)$ convention. In the $(+,-,-,-)$ convention, one would obtain $\mathcal{H} = \frac{1}{2}(-\mathbf{E}^a \cdot \mathbf{E}^a - \mathbf{B}^a \cdot \mathbf{B}^a)$, and additional sign flips in the definition of $\mathbf{E}$ and $\mathbf{B}$ would be needed to restore positivity. Our convention avoids this complication.
+</p>
+
+<p>
+<strong>The Dirac equation.</strong> The gamma matrices satisfy $\{\gamma^\mu, \gamma^\nu\} = 2\eta^{\mu\nu}$, so the sign of $(\gamma^0)^2 = \eta^{00} = -1$ versus $+1$ changes the representation theory. In our convention, $(\gamma^0)^2 = -\mathbf{1}$, and the Dirac Hamiltonian is $H = \gamma^0(\boldsymbol{\gamma} \cdot \mathbf{p} + m)$.
+</p>
+
+<p>
+The fact that this module is entirely sorry-free&mdash;carrying complete proofs for all three structural theorems and well-typed definitions for all six constructions&mdash;means that no downstream module inherits any unresolved proof obligations from the convention layer. The foundations are solid.
 </p>
 
 <h2>References</h2>
 
 <ol>
-<li>M. E. Peskin and D. V. Schroeder, <em>An Introduction to Quantum Field Theory</em>, Westview Press, 1995. Appendix: Conventions and Feynman Rules. <a href="https://doi.org/10.1201/9780429503559">doi:10.1201/9780429503559</a>.</li>
-<li>S. Weinberg, <em>The Quantum Theory of Fields, Vol. I: Foundations</em>, Cambridge University Press, 1995. Chapter 2: Relativistic Quantum Mechanics. <a href="https://doi.org/10.1017/CBO9781139644167">doi:10.1017/CBO9781139644167</a>.</li>
-<li>C. W. Misner, K. S. Thorne, and J. A. Wheeler, <em>Gravitation</em>, W. H. Freeman, 1973. Section 2.4: Metric tensor and signature conventions.</li>
+<li>M. E. Peskin and D. V. Schroeder, <em>An Introduction to Quantum Field Theory</em>, Addison-Wesley, 1995. Appendix: Conventions and Feynman Rules. Establishes the $(-,+,+,+)$ metric signature used here. <a href="https://doi.org/10.1201/9780429503559">doi:10.1201/9780429503559</a>.</li>
+<li>S. Weinberg, <em>The Quantum Theory of Fields</em>, Vol. I, Cambridge University Press, 1995. Chapter 2: Relativistic Quantum Mechanics. Uses $(+,-,-,-)$ signature; our choice of $(-,+,+,+)$ requires sign awareness when translating. <a href="https://doi.org/10.1017/CBO9781139644167">doi:10.1017/CBO9781139644167</a>.</li>
+<li>C. W. Misner, K. S. Thorne, and J. A. Wheeler, <em>Gravitation</em>, W. H. Freeman, 1973. Section 2.4: Metric tensor and signature conventions. Discusses the two major conventions and their impact on signs throughout physics.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

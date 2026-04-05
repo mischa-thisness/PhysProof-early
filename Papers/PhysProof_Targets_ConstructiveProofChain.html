@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constructive Proof Chain — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Constructive Proof Chain: A Formal DAG from Lattice Gauge Theory to the Yang–Mills Mass Gap</h2>
+
+<p>
+The Yang–Mills existence and mass gap problem, one of the seven Clay Millennium Prize Problems, asks for a rigorous construction of four-dimensional quantum Yang–Mills theory with gauge group $SU(N)$ and a proof that the resulting theory exhibits a strictly positive mass gap [5]. Despite decades of progress in constructive quantum field theory, no complete proof exists. The difficulty is not concentrated in a single step but is distributed across a chain of constructions, each building on the previous, stretching from the ultraviolet-regulated lattice theory all the way to the physical Hilbert space of the continuum theory.
+</p>
+
+<p>
+This paper documents the formal architecture of that proof chain as encoded in the PhysProof library. The module <code>ConstructiveProofChain</code> does not itself prove theorems; rather, it serves as a <em>machine-readable directed acyclic graph</em> (DAG) that records the ten principal steps of the constructive program, their interdependencies, their current formalization status, and the key results each step must deliver to its successors. The design is inspired by Eriksson's "Master Map" [1], which tabulates cross-paper dependencies to make explicit which established results feed into which downstream claims. By encoding this dependency structure in Lean 4's type system, PhysProof ensures that the global proof architecture is not merely a narrative diagram in a survey article but a formal object that can be queried, validated, and extended as the formalization progresses.
+</p>
+
+<p>
+For the physicist unfamiliar with formal verification: imagine a dependency graph where each node is a major theorem in the constructive QFT literature, and each directed edge asserts "this result requires that one." The module we describe here <em>is</em> that graph, but written in a language where a computer can check that the dependencies are respected when actual proofs are supplied. It is the skeleton of the proof before the flesh is attached.
+</p>
+
+<h2>1. The Constructive Strategy for Yang–Mills</h2>
+
+<p>
+The standard constructive approach to building a quantum Yang–Mills theory proceeds through a sequence of approximations and limiting procedures. One begins with Wilson's lattice gauge theory [2], which replaces the continuum spacetime $\mathbb{R}^4$ with a finite hypercubic lattice $\Lambda \subset a\mathbb{Z}^4$ of spacing $a > 0$. On this lattice, the gauge field is represented by group-valued variables $U_\ell \in SU(N)$ assigned to each oriented link $\ell$, and the dynamics is governed by the Wilson action
+$$
+S_W[U] = \frac{1}{g^2} \sum_{p} \left(1 - \frac{1}{N} \operatorname{Re} \operatorname{Tr} \, U_p\right),
+$$
+where $U_p$ denotes the ordered product of link variables around a plaquette $p$ and $g$ is the bare coupling constant. The lattice theory is mathematically well-defined: the partition function $Z = \int \prod_\ell dU_\ell \, e^{-S_W[U]}$ is a finite-dimensional integral over a compact group, and all correlation functions exist as moments of a genuine probability measure.
+</p>
+
+<p>
+The challenge is to pass from this finite, regulated setting to the continuum: one must take the lattice spacing $a \to 0$ while simultaneously sending the lattice volume $|\Lambda| \to \infty$, controlling the theory at every stage, and showing that the resulting continuum limit satisfies the Wightman axioms (or equivalently, via the Osterwalder–Schrader reconstruction theorem, a set of Euclidean axioms). Moreover, one must establish that the mass spectrum has a strictly positive lower bound — the mass gap.
+</p>
+
+<p>
+The ten steps of this program, as encoded in PhysProof, are:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (The Constructive Proof Chain).</span>
+The constructive QFT proof chain for $4$-dimensional $SU(N)$ Yang–Mills theory consists of ten principal steps organized as a DAG with the following adjacency structure:
+$$
+\begin{array}{rcl}
+\textbf{Step 0} & : & \text{Lattice Gauge Theory} \\
+\textbf{Step 1} & : & \text{Transfer Matrix} \leftarrow \{0\} \\
+\textbf{Step 2} & : & \text{Cluster Expansion} \leftarrow \{0\} \\
+\textbf{Step 3} & : & \text{Thermodynamic Limit} \leftarrow \{1, 2\} \\
+\textbf{Step 4} & : & \text{Renormalization Group} \leftarrow \{2, 3\} \\
+\textbf{Step 5} & : & \text{Continuum Limit} \leftarrow \{3, 4\} \\
+\textbf{Step 6} & : & \text{Wick Rotation} \leftarrow \{\text{OS axioms}\} \\
+\textbf{Step 7} & : & \text{OS Reconstruction} \leftarrow \{5, 6\} \\
+\textbf{Step 8} & : & \text{Non-Triviality (definitional)} \\
+\textbf{Step 9} & : & \text{Mass Gap} \leftarrow \{5, 7, 8\}
+\end{array}
+$$
+</div>
+
+<h2>2. Formal Encoding: ProofStatus and ProofStep</h2>
+
+<p>
+The module introduces two principal types that serve as the vocabulary for the proof chain.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (ProofStatus).</span>
+The <em>proof status</em> of a step in the constructive chain is one of four values:
+<ul>
+  <li><strong>proved</strong> — all key results in the corresponding module have genuine Lean proofs (no <code>sorry</code>).</li>
+  <li><strong>partiallyDone</strong> — some key results are proved; others remain <code>sorry</code>'d.</li>
+  <li><strong>sorryD</strong> — the core result is <code>sorry</code>'d, awaiting mathematical or formalization progress.</li>
+  <li><strong>millennium</strong> — the step <em>is</em> the millennium problem itself; its resolution would constitute the prize.</li>
+</ul>
+Formally, <code>ProofStatus</code> is an inductive type with decidable equality and string representation.
+</div>
+
+<p>
+An important subtlety: the status reflects the state of the <em>PhysProof formalization</em>, not the state of mathematical knowledge in general. For instance, the convergence of cluster expansions under the Kotecký–Preiss criterion [3] is well established in the mathematical literature, but if the corresponding Lean proof in PhysProof is incomplete, the step's status may still be <code>partiallyDone</code>.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (ProofStep).</span>
+A <em>proof step</em> in the constructive chain is a record consisting of:
+<ul>
+  <li>$\operatorname{name} : \text{String}$ — a human-readable identifier (e.g., "Cluster Expansion").</li>
+  <li>$\operatorname{modulePath} : \text{String}$ — the PhysProof module implementing this step.</li>
+  <li>$\operatorname{status} : \operatorname{ProofStatus}$ — the current formalization status.</li>
+  <li>$\operatorname{dependsOn} : \text{List}\ \mathbb{N}$ — indices of prerequisite steps (0-indexed into the chain).</li>
+  <li>$\operatorname{keyResult} : \text{String}$ — the name of the primary theorem or definition.</li>
+  <li>$\operatorname{output} : \text{String}$ — what this step establishes for downstream consumption.</li>
+  <li>$\operatorname{physicsContent} : \text{String}$ — a brief description of the physics captured.</li>
+</ul>
+Two proof steps are considered equal if they agree on <code>name</code> and <code>modulePath</code>.
+</div>
+
+<p>
+The collection of all proof steps, together with the dependency relation $i \in s.\operatorname{dependsOn}$, forms a DAG. Concretely, the chain is stored as a <code>List ProofStep</code> where the index of each element in the list serves as its step number.
+</p>
+
+<h2>3. The Ten Steps: Survey of the Pipeline</h2>
+
+<p>
+We now describe each step of the constructive program in mathematical detail, noting the key result it must provide, the inputs it consumes, and the outputs it passes forward.
+</p>
+
+<h3>Step 0: Lattice Gauge Theory</h3>
+
+<p>
+The foundation of the entire program. One defines the lattice $\Lambda_L = \{0, 1, \ldots, L-1\}^d \subset \mathbb{Z}^d$ (with $d = 4$ for the physical theory), the configuration space $\Omega = SU(N)^{|\text{links}(\Lambda_L)|}$, the Wilson action $S_W$, and the lattice gauge measure
+$$
+d\mu_{\Lambda, \beta}[U] = \frac{1}{Z(\Lambda, \beta)} \exp\bigl(-\beta \, S_W[U]\bigr) \prod_\ell dU_\ell,
+$$
+where $\beta = 2N / g^2$ and $dU_\ell$ is the normalized Haar measure on $SU(N)$. The key output is a well-defined probability measure on a compact space, from which all finite-volume correlation functions can be computed. This step has no dependencies — it is the root of the DAG. In PhysProof, this is implemented in <code>LatticeGaugeTheory</code> and is substantially proved: the measure exists, gauge invariance holds, and basic observables (Wilson loops) are well-defined.
+</p>
+
+<h3>Step 1: Transfer Matrix</h3>
+
+<p>
+The transfer matrix construction extracts quantum-mechanical content from the Euclidean lattice theory. One slices the lattice along a distinguished "time" direction and constructs the transfer matrix $T : \mathcal{H}_{\text{lat}} \to \mathcal{H}_{\text{lat}}$ acting on the lattice Hilbert space. The key properties are: (i) $T$ is a bounded, self-adjoint, positive operator; (ii) lattice correlation functions can be written as matrix elements $\langle \phi | T^n | \psi \rangle$; and (iii) the spectral gap of $-\log T$ corresponds to the mass gap on the lattice. This step depends only on Step 0.
+</p>
+
+<h3>Step 2: Cluster Expansion</h3>
+
+<p>
+Cluster (or polymer) expansions rewrite the logarithm of the partition function as a convergent sum over "clusters" of interacting plaquettes. The fundamental tool is the Kotecký–Preiss convergence criterion [3]: given a polymer model with activities $\{z(\gamma)\}$, the cluster expansion converges absolutely provided there exists a function $a : \mathcal{P} \to [0, \infty)$ such that for every polymer $\gamma_0$,
+$$
+\sum_{\gamma \nsim \gamma_0} |z(\gamma)| \, e^{a(\gamma)} \leq a(\gamma_0),
+$$
+where $\gamma \nsim \gamma_0$ denotes incompatibility. This step depends on Step 0 (the lattice measure provides the polymer activities) and its output — a convergent representation of $\log Z$ as a sum of local contributions — feeds into both the thermodynamic limit (Step 3) and the renormalization group (Step 4).
+</p>
+
+<h3>Step 3: Thermodynamic Limit</h3>
+
+<p>
+One passes from the finite lattice $\Lambda_L$ to the infinite lattice $\mathbb{Z}^d$ by taking $L \to \infty$. The cluster expansion's convergence (Step 2) and the transfer matrix's spectral properties (Step 1) ensure that the free energy density $f(\beta) = \lim_{L \to \infty} |\Lambda_L|^{-1} \log Z(\Lambda_L, \beta)$ exists and that the infinite-volume correlation functions
+$$
+\langle \mathcal{O}_1(x_1) \cdots \mathcal{O}_n(x_n) \rangle_\beta = \lim_{L \to \infty} \langle \mathcal{O}_1(x_1) \cdots \mathcal{O}_n(x_n) \rangle_{\Lambda_L, \beta}
+$$
+are well-defined and satisfy the lattice Osterwalder–Schrader axioms. This step has partial formalization status in PhysProof.
+</p>
+
+<h3>Step 4: Renormalization Group</h3>
+
+<p>
+The renormalization group (RG) controls the behavior of the theory across scales. Following Balaban's monumental program [4], one performs a sequence of block-spin transformations, integrating out fluctuations on successively larger scales. The key output is a representation of the lattice effective action at scale $k$ as
+$$
+S_k = S_{\text{main}}^{(k)} + R_k,
+$$
+where $S_{\text{main}}^{(k)}$ has the same form as the original Wilson action (with renormalized coupling) and $R_k$ is an irrelevant remainder satisfying $\|R_k\| \leq C \, e^{-c \cdot k}$ in a suitable norm. This step depends on the cluster expansion (Step 2, which provides the small-field/large-field decomposition) and the thermodynamic limit (Step 3, which provides the infinite-volume setting). Balaban's original work [4] established ultraviolet stability — the renormalized coupling remains bounded — but the gap between UV stability and the full continuum limit remains open.
+</p>
+
+<h3>Step 5: Continuum Limit</h3>
+
+<p>
+The continuum limit sends the lattice spacing $a \to 0$ while tuning the bare coupling $g(a)$ according to the perturbative $\beta$-function:
+$$
+g^2(a) \sim \frac{1}{\beta_0 \log(1/a\Lambda_{\text{QCD}})} \quad \text{as } a \to 0,
+$$
+where $\beta_0 = \frac{11N}{48\pi^2}$ for pure $SU(N)$ gauge theory. The RG analysis of Step 4 must show that, along this trajectory, the lattice correlation functions converge to distributions satisfying Euclidean invariance and the other Osterwalder–Schrader axioms. This is the first step in what the chain labels the <em>millennium core</em>: no rigorous proof of this step exists for $d = 4$.
+</p>
+
+<h3>Step 6: Wick Rotation</h3>
+
+<p>
+The Wick rotation connects the Euclidean theory (with imaginary time) to the Minkowskian theory (with real time) via the analytic continuation $t_E = it_M$. The precise mathematical content is encoded in the Osterwalder–Schrader axioms: reflection positivity of the Euclidean correlation functions guarantees that the analytically continued Schwinger functions yield Wightman distributions satisfying the Wightman axioms. This step depends on the OS axioms as a theoretical framework, not on a specific prior step in the chain.
+</p>
+
+<h3>Step 7: OS Reconstruction</h3>
+
+<p>
+The Osterwalder–Schrader reconstruction theorem [6] provides the rigorous bridge from Euclidean to Minkowskian QFT. Given a collection of Schwinger functions $\{S_n\}_{n \geq 0}$ satisfying the OS axioms (temperedness, Euclidean covariance, reflection positivity, symmetry, and the cluster property), the theorem constructs:
+</p>
+<ul>
+  <li>a Hilbert space $\mathcal{H}$ (the physical state space),</li>
+  <li>a vacuum vector $\Omega \in \mathcal{H}$,</li>
+  <li>a unitary representation $U(a, \Lambda)$ of the Poincaré group on $\mathcal{H}$,</li>
+  <li>operator-valued distributions $\phi(f)$ (the quantum fields),</li>
+</ul>
+<p>
+such that the Wightman axioms hold and the Wightman functions are the analytic continuations of the Schwinger functions. This step depends on Steps 5 (which provides the Schwinger functions) and 6 (which provides the analytic continuation framework).
+</p>
+
+<h3>Step 8: Non-Triviality</h3>
+
+<p>
+One must verify that the reconstructed theory is not a free (Gaussian) field theory. Non-triviality means that the connected $n$-point functions do not all vanish for $n \geq 3$, or equivalently, that the $S$-matrix is not the identity. In the current formalization, this step is purely definitional — it provides the criterion against which the constructed theory must be tested.
+</p>
+
+<h3>Step 9: Mass Gap</h3>
+
+<p>
+The final step — the prize itself. Let $H$ be the Hamiltonian (the generator of time translations) on the reconstructed Hilbert space $\mathcal{H}$, with $H\Omega = 0$. The mass gap condition asserts:
+$$
+\Delta = \inf\bigl(\sigma(H) \setminus \{0\}\bigr) > 0.
+$$
+That is, the spectrum of $H$ consists of $\{0\}$ (the vacuum) and a subset of $[\Delta, \infty)$ with $\Delta > 0$. This step depends on Step 5 (the continuum limit must preserve the lattice spectral gap), Step 7 (the reconstructed Hilbert space and Hamiltonian), and Step 8 (the theory must be non-trivial — a free massless theory has no gap). This is the step with status <code>millennium</code>.
+</p>
+
+<h2>4. Auxiliary Steps: Infrastructure and Validation</h2>
+
+<p>
+Beyond the ten core steps, the chain records several auxiliary modules that support the main pipeline:
+</p>
+
+<p>
+<strong>Step V: 2D Yang–Mills.</strong> A toy model depending on Steps 0 and 1. Two-dimensional Yang–Mills theory is exactly solvable, and its formalization in PhysProof serves as a validation testbed: the entire lattice-to-continuum pipeline can be completed in $d = 2$, providing confidence in the methodology and code before confronting the unsolved $d = 4$ case.
+</p>
+
+<p>
+<strong>Step B: Bakry–Émery.</strong> An infrastructure module providing the log-Sobolev inequality (LSI) seed. The Bakry–Émery criterion gives sufficient conditions for the LSI to hold on the lattice, which feeds into the spectral gap estimates needed for exponential decay of correlations.
+</p>
+
+<p>
+<strong>Step K: KP Margin.</strong> An infrastructure module encoding the resilience margin in the Kotecký–Preiss convergence criterion — the quantitative slack in the convergence condition that must be tracked through the renormalization group flow.
+</p>
+
+<p>
+<strong>Step D: $2^{4k}$ Cancellation.</strong> An infrastructure module formalizing a structural feature specific to $d = 4$: gauge-invariant cancellations that tame the growth of the effective action under the RG flow. These cancellations are the reason Yang–Mills theory is renormalizable in four dimensions.
+</p>
+
+<p>
+<strong>Step I: Split Property and Petz Map.</strong> An information-theoretic bridge connecting the exponential decay of correlations (the mass gap on the lattice) to the fidelity bound $1 - F \leq C e^{-2mr}$, where $r$ is the separation distance and $m$ is the mass scale. This module connects the constructive QFT program to operator-algebraic and quantum information methods.
+</p>
+
+<h2>5. The DAG as a Formal Object</h2>
+
+<p>
+The key insight of this module is that the proof architecture itself is a mathematical object worthy of formalization. The chain is stored as a <code>List ProofStep</code>, and the dependency relation
+$$
+i \prec j \quad \iff \quad i \in \operatorname{dependsOn}(j)
+$$
+defines a partial order (after transitive closure) on the set of steps. The DAG structure guarantees:
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Acyclicity).</span>
+The dependency relation on the constructive proof chain is acyclic: there is no sequence of steps $s_{i_1}, s_{i_2}, \ldots, s_{i_k}$ with $i_1 \prec i_2 \prec \cdots \prec i_k \prec i_1$.
+</div>
+
+<div class="thm-proof">
+By inspection of the dependency lists: the indices in each <code>dependsOn</code> field are strictly less than the step's own index. Since the relation only points from higher-indexed steps to lower-indexed ones, no cycle can form.
+</div>
+
+<p>
+One can define a <em>readiness</em> predicate: step $j$ is <em>ready for formalization</em> if every $i \in \operatorname{dependsOn}(j)$ has status <code>proved</code>. This gives a precise answer to the question "what should we work on next?" — the frontier of the formalization is the set of steps that are ready but not yet proved.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Proof Frontier).</span>
+The <em>proof frontier</em> of the chain is
+$$
+\mathcal{F} = \bigl\{ j \in \{0, \ldots, 9\} : \operatorname{status}(j) \neq \text{proved} \text{ and } \forall\, i \in \operatorname{dependsOn}(j),\; \operatorname{status}(i) = \text{proved} \bigr\}.
+$$
+</div>
+
+<p>
+At the current state of PhysProof, with Steps 0–2 substantially proved and Steps 3–4 partially done, the frontier includes Steps 3 and 4. Steps 5–9 are not yet on the frontier because their dependencies are not fully resolved.
+</p>
+
+<h2>6. Where Difficulty Concentrates</h2>
+
+<p>
+The DAG structure reveals a striking fact about the distribution of difficulty. The ten steps split into three tiers:
+</p>
+
+<p>
+<strong>Tier I (Steps 0–2): Lattice foundations.</strong> These steps involve well-understood mathematics: finite-dimensional integration over compact groups, transfer operator theory, and convergent cluster expansions in the strong-coupling regime. The key estimates are combinatorial and the convergence is typically exponential in $\beta$. In PhysProof, these are substantially formalized.
+</p>
+
+<p>
+<strong>Tier II (Steps 3–4): Infinite-volume and multiscale analysis.</strong> The thermodynamic limit and renormalization group analysis are harder: one must control infinite sums and iterated integrals, track cancellations across scales, and maintain uniform bounds as the volume grows. Balaban's program [4] — spanning roughly 500 pages across a series of papers in <em>Communications in Mathematical Physics</em> (1984–1989) — represents the deepest penetration into this tier. His work established that the renormalized coupling for 4D $SU(N)$ Yang–Mills remains bounded through arbitrarily many RG steps (UV stability), but the full control of the effective action needed for the continuum limit was not achieved.
+</p>
+
+<p>
+<strong>Tier III (Steps 5–7): The millennium core.</strong> The continuum limit, Wick rotation, and OS reconstruction together constitute the heart of the millennium problem. One must show that:
+</p>
+<ol style="list-style-type: lower-roman;">
+  <li>the lattice Schwinger functions converge as $a \to 0$ to distributions on $\mathbb{R}^{4n}$,</li>
+  <li>these limiting distributions satisfy all Osterwalder–Schrader axioms (including reflection positivity, which is delicate to preserve in the limit),</li>
+  <li>the mass gap survives the limit: if the lattice transfer matrix has spectral gap $\Delta(a) \geq m > 0$ uniformly in $a$, then the continuum Hamiltonian has $\inf(\sigma(H) \setminus \{0\}) \geq m$.</li>
+</ol>
+<p>
+No existing technique achieves all three for 4D non-abelian gauge theories. The gap between Balaban's UV stability results and the full millennium prize remains one of the deepest open problems in mathematical physics.
+</p>
+
+<h2>7. Design Principles of the Formal Encoding</h2>
+
+<p>
+Several design choices in the Lean formalization merit comment:
+</p>
+
+<p>
+<strong>Status vs. truth.</strong> The <code>ProofStatus</code> type distinguishes between <code>proved</code> (formalized in Lean without <code>sorry</code>) and the mathematical status of the corresponding result. A step might be <code>sorryD</code> in PhysProof even though the corresponding mathematical result is known — perhaps the proof is too complex to have been formalized yet, or it depends on analytic estimates that have not been translated into Lean's type theory. Conversely, the <code>millennium</code> status indicates that the result is not known even mathematically.
+</p>
+
+<p>
+<strong>String-valued metadata.</strong> The <code>keyResult</code>, <code>output</code>, and <code>physicsContent</code> fields are strings rather than formal Lean references. This is a pragmatic choice: these fields serve as documentation and navigation aids, not as part of the proof. A future refinement could replace <code>keyResult</code> with an actual <code>Name</code> reference to the theorem in question, enabling compile-time checking that the referenced theorem exists.
+</p>
+
+<p>
+<strong>Index-based dependencies.</strong> Steps refer to their predecessors by index into the chain list. This is simple but fragile — inserting a new step would shift all subsequent indices. An alternative would be to use the step name as a key, at the cost of requiring string lookups. The current design prioritizes simplicity and reflects the fact that the ten-step structure is stable: it has been the standard outline of the constructive QFT program since at least the 1980s.
+</p>
+
+<h2>8. Relation to the Eriksson Master Map</h2>
+
+<p>
+The formal proof chain draws direct inspiration from Eriksson's "Master Map" [1, Section 7.6], which proposes a systematic tabulation of dependencies across the constructive QFT literature. Eriksson's contribution is to make explicit the often-implicit assumption chains in the physics literature: when a paper on the continuum limit cites Balaban's UV stability, it is invoking a specific quantitative bound from a specific theorem, and that invocation should be recorded and checked.
+</p>
+
+<p>
+The PhysProof encoding goes further by embedding the dependency table in a proof assistant. This means that as theorems are formalized in the modules referenced by each <code>ProofStep</code>, the consistency of the global picture can be verified mechanically. If a step claims to depend on Steps 1 and 2, and those steps are modified in a way that changes their outputs, the downstream step's proofs will fail to compile — a form of regression testing for mathematical arguments.
+</p>
+
+<h2>9. Conclusion</h2>
+
+<p>
+The <code>ConstructiveProofChain</code> module contributes no new theorems. Its value is architectural: it encodes the global structure of the constructive QFT program as a formal DAG, making the proof strategy machine-readable and the distribution of difficulty machine-queryable. The module ensures that as the formalization of individual steps progresses, the overall coherence of the program is maintained.
+</p>
+
+<p>
+The current state of PhysProof places the formalization frontier at Steps 3–4 (thermodynamic limit and renormalization group). Steps 5–9 remain beyond the frontier — blocked by dependencies that have not been fully discharged. The mass gap (Step 9) sits at the terminal node of the DAG, depending (transitively) on every other step. The million-dollar question is whether the edges of this graph can all be realized as genuine mathematical implications. The graph itself, at least, is now formal.
+</p>
+
+<h2>References</h2>
+
+<ol>
+  <li>F. Eriksson, "Master Map for Constructive QFT," viXra:2602.0117v2, Section 7.6. Available at <a href="https://vixra.org/abs/2602.0117v2">https://vixra.org/abs/2602.0117v2</a>.</li>
+  <li>K. G. Wilson, "Confinement of quarks," <em>Phys. Rev. D</em> <strong>10</strong> (1974), 2445–2459. <a href="https://doi.org/10.1103/PhysRevD.10.2445">doi:10.1103/PhysRevD.10.2445</a>.</li>
+  <li>R. Kotecký and D. Preiss, "Cluster expansion for abstract polymer models," <em>Commun. Math. Phys.</em> <strong>103</strong> (1986), 491–498. <a href="https://doi.org/10.1007/BF01596529">doi:10.1007/BF01596529</a>.</li>
+  <li>T. Balaban, "Renormalization group approach to lattice gauge field theories. I. Generation of effective actions in a small field approximation and a coupling constant renormalization in four dimensions," <em>Commun. Math. Phys.</em> <strong>109</strong> (1987), 249–301. <a href="https://doi.org/10.1007/BF01215223">doi:10.1007/BF01215223</a>.</li>
+  <li>A. Jaffe and E. Witten, "Quantum Yang–Mills Theory," Clay Mathematics Institute Millennium Problem Statement. Available at <a href="https://www.claymath.org/millennium/yang-mills-the-maths-gap/">https://www.claymath.org/millennium/yang-mills-the-maths-gap/</a>.</li>
+  <li>K. Osterwalder and R. Schrader, "Axioms for Euclidean Green's functions," <em>Commun. Math. Phys.</em> <strong>31</strong> (1973), 83–112.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

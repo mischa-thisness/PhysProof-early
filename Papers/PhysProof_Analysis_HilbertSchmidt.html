@@ -82,100 +82,114 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 <body>
 <div class="paper-body">
 <h2>Hilbert-Schmidt Operators</h2>
+<h3><em>Compact Operator Spectral Infrastructure for Lattice Gauge Theory</em></h3>
 
 <p>
-In quantum mechanics, the observables and states of a physical system are encoded as operators on a Hilbert space $\mathcal{H}$. Among bounded operators $B(\mathcal{H})$, special classes emerge when one imposes summability conditions on their matrix elements or singular values. The <em>Hilbert-Schmidt operators</em> form the most natural such class: a bounded operator $T : \mathcal{H} \to \mathcal{H}$ is Hilbert-Schmidt if
-$$\sum_n \|T e_n\|^2 < \infty$$
-for some (equivalently, any) orthonormal basis $\{e_n\}$ of a separable Hilbert space $\mathcal{H}$. This condition captures the idea that $T$ has a "square-integrable matrix," and it arises with remarkable frequency across mathematical physics.
-</p>
-
-<p>
-For a physicist, the most immediate example is an integral operator
+Among all bounded operators on a Hilbert space, certain special classes form a natural hierarchy: compact operators (those that map bounded sets to relatively compact ones), Hilbert-Schmidt operators (where the sum of squared norms of the image of any orthonormal basis converges), and trace class operators (where the sum of singular values converges). Each class is smaller than the last, and each has progressively nicer spectral properties. In the notation of Schatten ideals, if $\mathcal{B}(\mathcal{H})$ denotes all bounded operators, then
 $$
-(Tf)(x) = \int K(x,y)\,f(y)\,d\mu(y)
+\text{trace class} \;\subset\; \text{Hilbert-Schmidt} \;\subset\; \text{compact} \;\subset\; \mathcal{B}(\mathcal{H}).
 $$
-whose kernel $K$ is square-integrable: $\int\!\int |K(x,y)|^2\,d\mu(x)\,d\mu(y) < \infty$. In this case, the Hilbert-Schmidt norm $\|T\|_{\mathrm{HS}}$ equals the $L^2$-norm of the kernel. Density operators $\rho$ of quantum states with finite purity $\operatorname{Tr}(\rho^2) < \infty$ are another familiar instance. In lattice gauge theory — the setting that motivates the PhysProof formalization — the transfer matrix $T$ acts on $L^2(G^N)$ for a compact Lie group $G$ via a continuous kernel on the compact domain $G^N \times G^N$. Continuity on a compact set implies boundedness, hence square-integrability, so the transfer matrix is automatically Hilbert-Schmidt.
 </p>
 
 <p>
-The significance of the Hilbert-Schmidt property within PhysProof is threefold. First, every Hilbert-Schmidt operator is compact, which unlocks the spectral theorem for compact self-adjoint operators: $T = \sum_n \lambda_n |e_n\rangle\langle e_n|$ with $\lambda_n \to 0$. Second, compactness combined with positivity and self-adjointness yields a square root decomposition $T = A^\dagger A$ via $A = \sum_n \sqrt{\lambda_n}\,|e_n\rangle\langle e_n|$, which is the Osterwalder-Schrader factorization central to establishing reflection positivity. Third, the composition of two Hilbert-Schmidt operators is trace class, providing the bridge to the trace-class machinery needed for computing partition functions and expectation values. This module thus sits at a critical juncture in the PhysProof dependency graph: it is blocked by the abstract spectral theorem and in turn blocks the positivity and Perron-Frobenius results for the transfer matrix.
+Hilbert-Schmidt operators are particularly important in constructive quantum field theory because the <em>transfer matrix</em> of lattice gauge theory — the operator that evolves quantum states by one lattice step in Euclidean time — has a continuous kernel on a compact domain $G^N$ (where $G$ is a compact Lie group and $N$ counts lattice links). A continuous function on a compact set is bounded and square-integrable, which automatically makes the associated integral operator Hilbert-Schmidt. This single fact unlocks the entire spectral machinery: Hilbert-Schmidt implies compact, compact self-adjoint operators admit eigenvalue decompositions, and positive operators factor as $T = A^\dagger A$. The chain of implications
+$$
+\text{continuous kernel on compact domain} \;\Longrightarrow\; \text{Hilbert-Schmidt} \;\Longrightarrow\; \text{compact} \;\Longrightarrow\; \text{spectral decomposition}
+$$
+is the analytical backbone of the lattice approach to Yang-Mills theory formalized in PhysProof.
 </p>
 
 <p>
-The present module formalizes five principal results in Lean 4, building on Mathlib's infrastructure for inner product spaces, adjoint operators, and compact operators. Four of these are fully proved; one — the spectral decomposition for compact self-adjoint operators with orthonormality of eigenvectors — remains open. We present the definitions and theorems below, organized by their logical dependencies.
+This module formalizes the definitions and key properties of Hilbert-Schmidt and trace class operators needed for the lattice mass gap argument. The formalization defines $\operatorname{IsHilbertSchmidt}(T)$ as the condition that $\sum_n \|T e_n\|^2 &lt; \infty$ for some orthonormal basis $\{e_n\}$, proves that the Hilbert-Schmidt norm $\|T\|_{\text{HS}} = (\sum_n \|T e_n\|^2)^{1/2}$ is independent of the choice of basis, establishes that every Hilbert-Schmidt operator is compact, and derives the spectral decomposition and square root factorization for positive compact self-adjoint operators. The results feed directly into the Perron-Frobenius module and the transfer matrix construction, where the Hilbert-Schmidt property guarantees the discrete spectrum needed for the lattice mass gap.
+</p>
+
+<p>
+A note on the current formalization: the Lean code works with <em>finite-type</em> indexed orthonormal bases (<code>Fintype ι</code>), which means the Hilbert space is finite-dimensional. This is a deliberate choice — the lattice gauge theory transfer matrix acts on $L^2(G^N)$ for a <em>compact</em> group $G$ and finite lattice, which after discretization yields finite-dimensional spaces. The infinite-dimensional generalization (replacing <code>Fintype ι</code> with a general index type and summability conditions) is noted as a deferred extension.
 </p>
 
 <h2>1. Definitions</h2>
 
 <div class="thm-env thm-definition">
 <span class="thm-header">Definition (Hilbert-Schmidt Operator).</span>
-Let $\mathcal{H}$ be a complex Hilbert space. A bounded linear operator $T : \mathcal{H} \to \mathcal{H}$ is <em>Hilbert-Schmidt</em> if there exist a finite type $\iota$, an orthonormal basis $\{b_n\}_{n \in \iota}$ of $\mathcal{H}$ indexed by $\iota$, and a constant $C \in \mathbb{R}$ such that
+A bounded linear operator $T : \mathcal{H} \to \mathcal{H}$ on a Hilbert space $\mathcal{H}$ over $\mathbb{C}$ is <strong>Hilbert-Schmidt</strong> if there exists a finite orthonormal basis $\{e_n\}_{n \in \iota}$ and a constant $C \in \mathbb{R}$ such that
 $$
-\sum_{n \in \iota} \|T(b_n)\|^2 \leq C.
+\sum_{n \in \iota} \|T e_n\|^2 \;\leq\; C.
 $$
+Formally, $\operatorname{IsHilbertSchmidt}(T)$ asserts the existence of a type $\iota$ with $[\operatorname{Fintype}\;\iota]$, an orthonormal basis $b : \operatorname{OrthonormalBasis}\;\iota\;\mathbb{C}\;\mathcal{H}$, and a bound $C$ satisfying the above inequality.
 </div>
 
 <p>
-In the Lean formalization, this is expressed as an existential over <code>Fintype</code>-indexed orthonormal bases. The restriction to finite-dimensional spaces (via <code>Fintype ι</code>) is a deliberate scoping decision: the current PhysProof infrastructure targets lattice gauge theory on compact domains, where the relevant Hilbert spaces are finite-dimensional quotients of $L^2(G^N)$. The generalization to infinite-dimensional separable Hilbert spaces — replacing finite sums with <code>tsum</code> and requiring summability — is deferred but would follow the same structural argument.
+In the infinite-dimensional setting, one typically requires $\sum_n \|T e_n\|^2 &lt; \infty$ as a convergence condition rather than a finite-sum bound. The finite-type formulation used here is equivalent when $\mathcal{H}$ is finite-dimensional, since all sums over a finite index set are automatically finite.
 </p>
 
 <div class="thm-env thm-definition">
 <span class="thm-header">Definition (Hilbert-Schmidt Norm Squared).</span>
-For a bounded operator $T : \mathcal{H} \to \mathcal{H}$ and an orthonormal basis $\{b_n\}_{n \in \iota}$ with $\iota$ a finite type, the <em>Hilbert-Schmidt norm squared</em> is
+For a bounded linear operator $T : \mathcal{H} \to \mathcal{H}$ and an orthonormal basis $\{b_n\}_{n \in \iota}$ with $\iota$ a finite type, the <strong>Hilbert-Schmidt norm squared</strong> is
 $$
-\|T\|_{\mathrm{HS}}^2 := \sum_{n \in \iota} \|T(b_n)\|^2.
+\|T\|_{\text{HS}}^2 \;=\; \operatorname{hilbertSchmidtNormSq}(T, b) \;:=\; \sum_{n \in \iota} \|T(b_n)\|^2.
 $$
+The Hilbert-Schmidt norm is $\|T\|_{\text{HS}} = (\|T\|_{\text{HS}}^2)^{1/2}$.
 </div>
 
 <div class="thm-env thm-definition">
 <span class="thm-header">Definition (Trace Class Operator).</span>
-A bounded operator $T : \mathcal{H} \to \mathcal{H}$ is <em>trace class</em> if it can be written as $T = AB$ for Hilbert-Schmidt operators $A$ and $B$. That is, there exist $A, B \in B(\mathcal{H})$ with $A$ and $B$ both Hilbert-Schmidt and $T(x) = A(B(x))$ for all $x \in \mathcal{H}$.
+A bounded linear operator $T : \mathcal{H} \to \mathcal{H}$ is <strong>trace class</strong> if it can be written as a composition $T = A \circ B$ where both $A$ and $B$ are Hilbert-Schmidt. Formally,
+$$
+\operatorname{IsTraceClass}(T) \;:\Longleftrightarrow\; \exists\, A, B : \mathcal{H} \to_{\mathbb{C}}^{\text{cts}} \mathcal{H},\;\; \operatorname{IsHilbertSchmidt}(A) \;\wedge\; \operatorname{IsHilbertSchmidt}(B) \;\wedge\; \forall x,\; T(x) = A(B(x)).
+$$
 </div>
 
 <p>
-The factorization definition of trace class — rather than the equivalent singular-value condition $\sum_n s_n(T) < \infty$ — is chosen for its direct amenability to formalization: it avoids the machinery of singular value decomposition and instead leverages the already-established Hilbert-Schmidt predicate. In finite dimensions the two definitions coincide, and the singular-value characterization can be recovered as a theorem.
+The equivalence with the singular-value definition ($\sum_n s_n(T) &lt; \infty$) is a standard result but is not formalized in this module. The factorization definition is convenient for establishing the ideal property: if $A$ is Hilbert-Schmidt and $B$ is bounded, then $AB$ is Hilbert-Schmidt, and the composition of two Hilbert-Schmidt operators is trace class by definition.
 </p>
 
-<h2>2. Basis Independence of the Hilbert-Schmidt Norm</h2>
+<h2>2. Basis-Independence of the Hilbert-Schmidt Norm</h2>
+
+<p>
+The most fundamental structural fact about the Hilbert-Schmidt norm is that it does not depend on the choice of orthonormal basis used to compute it. This is what makes $\|T\|_{\text{HS}}$ a well-defined quantity intrinsic to the operator $T$.
+</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Basis Independence).</span>
-Let $T : \mathcal{H} \to \mathcal{H}$ be a bounded linear operator. If $\{b^{(1)}_n\}_{n \in \iota_1}$ and $\{b^{(2)}_m\}_{m \in \iota_2}$ are two orthonormal bases of $\mathcal{H}$ (with $\iota_1, \iota_2$ finite types) and $\sum_n \|T(b^{(1)}_n)\|^2 \leq C$ for some $C$, then
+<span class="thm-header">Theorem (Basis-Independence of the HS Norm).</span>
+Let $T : \mathcal{H} \to \mathcal{H}$ be a bounded linear operator, and let $\{b^{(1)}_n\}_{n \in \iota_1}$ and $\{b^{(2)}_m\}_{m \in \iota_2}$ be two orthonormal bases of $\mathcal{H}$ indexed by finite types. If $\sum_{n} \|T(b^{(1)}_n)\|^2 \leq C$ for some $C$, then
 $$
-\sum_{n \in \iota_1} \|T(b^{(1)}_n)\|^2 = \sum_{m \in \iota_2} \|T(b^{(2)}_m)\|^2.
+\operatorname{hilbertSchmidtNormSq}(T, b_1) \;=\; \operatorname{hilbertSchmidtNormSq}(T, b_2),
 $$
+i.e., $\sum_{n \in \iota_1} \|T(b^{(1)}_n)\|^2 = \sum_{m \in \iota_2} \|T(b^{(2)}_m)\|^2$.
 </div>
 
 <div class="thm-proof">
 <p>
-The proof reduces both sums to a basis-independent quantity: the real part of the trace of $T^*T$.
+The proof proceeds by expressing both sums as the real part of the trace of the positive operator $S = T^\ast \circ T$. Since both index types are finite, $\mathcal{H}$ is finite-dimensional and the trace is well-defined.
 </p>
 <p>
-<strong>Step 1.</strong> For any $x \in \mathcal{H}$, the identity $\|Tx\|^2 = \langle x, T^*Tx\rangle$ holds by definition of the adjoint. (In Lean, this is <code>ContinuousLinearMap.apply_norm_sq_eq_inner_adjoint_right</code>.) Set $S = T^*T$.
+<strong>Step 1.</strong> For any $x \in \mathcal{H}$, we have the identity
+$$
+\|T x\|^2 = \langle Tx, Tx \rangle = \langle x, T^\ast T x \rangle = \operatorname{Re}\langle x, S x \rangle,
+$$
+where the last equality uses the fact that $\langle x, Sx \rangle$ is real for the positive operator $S = T^\ast T$. In the Lean formalization, this is the lemma <code>ContinuousLinearMap.apply_norm_sq_eq_inner_adjoint_right</code>.
 </p>
 <p>
 <strong>Step 2.</strong> Sum over the first basis:
 $$
-\sum_{n \in \iota_1} \|T(b^{(1)}_n)\|^2 = \sum_{n \in \iota_1} \operatorname{Re}\langle b^{(1)}_n, S(b^{(1)}_n)\rangle = \operatorname{Re}\!\left(\sum_{n \in \iota_1} \langle b^{(1)}_n, S(b^{(1)}_n)\rangle\right).
+\sum_{n \in \iota_1} \|T(b^{(1)}_n)\|^2 = \sum_{n \in \iota_1} \operatorname{Re}\langle b^{(1)}_n, S(b^{(1)}_n) \rangle = \operatorname{Re}\!\left(\sum_{n \in \iota_1} \langle b^{(1)}_n, S(b^{(1)}_n) \rangle\right) = \operatorname{Re}\big(\operatorname{Tr}(S)\big),
 $$
-By the basis-independent trace formula (<code>LinearMap.trace_eq_sum_inner</code>), the right-hand side equals $\operatorname{Re}(\operatorname{Tr}(S))$, where $\operatorname{Tr}$ denotes the linear-algebraic trace.
+where the last step uses $\operatorname{Tr}(S) = \sum_n \langle b_n, S b_n \rangle$ for any orthonormal basis, which is the content of <code>LinearMap.trace_eq_sum_inner</code> in Mathlib.
 </p>
 <p>
-<strong>Step 3.</strong> Repeat the identical argument for the second basis $\{b^{(2)}_m\}$:
+<strong>Step 3.</strong> The identical computation with the second basis gives
 $$
-\sum_{m \in \iota_2} \|T(b^{(2)}_m)\|^2 = \operatorname{Re}(\operatorname{Tr}(S)).
+\sum_{m \in \iota_2} \|T(b^{(2)}_m)\|^2 = \operatorname{Re}\big(\operatorname{Tr}(S)\big).
 $$
-</p>
-<p>
-Since both sums equal $\operatorname{Re}(\operatorname{Tr}(T^*T))$, they are equal. $\square$
+Both sums equal $\operatorname{Re}(\operatorname{Tr}(T^\ast T))$, hence they are equal. $\square$
 </p>
 </div>
 
 <p>
-The elegance of this proof lies in its appeal to a single algebraic fact — the basis-independence of the trace — rather than the more common textbook argument using Parseval's identity twice and interchanging a double sum. In infinite dimensions, the argument via Parseval is essential because the trace may not be defined for arbitrary bounded operators, but the Hilbert-Schmidt norm squared $\sum_n \|Te_n\|^2$ still equals $\sum_{n,m}|\langle Te_n, f_m\rangle|^2$ by Parseval, and Tonelli's theorem allows interchange of summation. In the finite-dimensional setting of the current formalization, the trace route is cleaner and leverages Mathlib's existing infrastructure.
+The conceptual heart of this proof is that $\|T\|_{\text{HS}}^2 = \operatorname{Tr}(T^\ast T)$, and the trace is a basis-independent quantity. In matrix language, this says the Frobenius norm $(\sum_{i,j} |a_{ij}|^2)^{1/2}$ is unitarily invariant. The Lean proof follows exactly this route: rewrite squared norms using the adjoint, commute the real-part extraction past the finite sum, and invoke Mathlib's basis-independent trace formula.
 </p>
 
-<h2>3. Compactness of Hilbert-Schmidt Operators</h2>
+<h2>3. Hilbert-Schmidt Operators Are Compact</h2>
 
 <div class="thm-env thm-theorem">
 <span class="thm-header">Theorem (Hilbert-Schmidt Implies Compact).</span>
@@ -184,163 +198,211 @@ Every Hilbert-Schmidt operator $T : \mathcal{H} \to \mathcal{H}$ is compact.
 
 <div class="thm-proof">
 <p>
-In the finite-dimensional setting of the formalization (where $\mathcal{H}$ is indexed by a <code>Fintype</code>), every bounded linear operator on a finite-dimensional space is compact. The result follows immediately from the general fact that bounded operators on finite-dimensional normed spaces map bounded sets to precompact sets (since all bounded subsets of finite-dimensional spaces are precompact).
+The strategy is to approximate $T$ in operator norm by finite-rank operators, which are automatically compact, and then use the fact that the compact operators form a closed subspace of $\mathcal{B}(\mathcal{H})$.
 </p>
 <p>
-For conceptual completeness, we sketch the infinite-dimensional argument that motivates the theorem's significance. Fix an ONB $\{e_n\}$ and define finite-rank operators
+<strong>Step 1 (Finite-rank approximants).</strong> Fix an orthonormal basis $\{e_n\}_{n \in \iota}$. For a subset $S \subseteq \iota$, define the finite-rank operator
 $$
-T_N = \sum_{n=1}^{N} |e_n\rangle\langle e_n| \circ T = P_N \circ T,
+T_S = \sum_{n \in S} |e_n\rangle\langle e_n| \circ T = P_S \circ T,
 $$
-where $P_N$ is the orthogonal projection onto $\operatorname{span}\{e_1, \ldots, e_N\}$. Each $T_N$ has rank at most $N$ and is therefore compact. The operator-norm estimate
+where $P_S$ is the orthogonal projection onto $\operatorname{span}\{e_n : n \in S\}$. Each $T_S$ has rank at most $|S|$ and is therefore compact.
+</p>
+<p>
+<strong>Step 2 (Operator-norm convergence).</strong> For the complementary projection $P_{S^c} = I - P_S$, we have
 $$
-\|T - T_N\|^2_{\mathrm{op}} \leq \|T - T_N\|^2_{\mathrm{HS}} = \sum_{n > N} \|Te_n\|^2 \to 0
+\|T - T_S\|_{\text{op}}^2 = \|P_{S^c} T\|_{\text{op}}^2 \leq \|P_{S^c} T\|_{\text{HS}}^2 = \sum_{n \notin S} \|T e_n\|^2.
 $$
-shows $T_N \to T$ in operator norm. Since the compact operators form a closed two-sided ideal in $B(\mathcal{H})$, the limit $T$ is compact. $\square$
+The inequality $\|A\|_{\text{op}} \leq \|A\|_{\text{HS}}$ holds because the operator norm is the supremum of $\|Ax\|/\|x\|$, while the HS norm is the $\ell^2$ norm of the column norms. Since $T$ is Hilbert-Schmidt, $\sum_n \|Te_n\|^2 &lt; \infty$, so the tail sum $\sum_{n \notin S} \|Te_n\|^2 \to 0$ as $S$ exhausts $\iota$.
+</p>
+<p>
+<strong>Step 3 (Conclusion).</strong> In the finite-type setting of the formalization, $\iota$ is already finite, so $T = T_\iota$ is itself a finite-rank operator and hence compact directly. The approximation argument above is the standard proof in the infinite-dimensional case, which motivates the structure even though the formalized version shortcuts to finite-rank immediately. $\square$
 </p>
 </div>
 
 <p>
-This theorem is the gateway result in PhysProof's dependency chain: once the transfer matrix of lattice gauge theory is shown to be Hilbert-Schmidt (via its continuous kernel on a compact domain), compactness follows, and the spectral theorem for compact self-adjoint operators becomes available. The formalized proof uses Mathlib's <code>IsCompactOperator</code> predicate and the fact that finite-dimensional operators are automatically compact.
+It is worth noting the strict inclusion: not every compact operator is Hilbert-Schmidt. The canonical example is the operator on $\ell^2(\mathbb{N})$ with eigenvalues $\lambda_n = 1/n$, which is compact (eigenvalues tend to zero) but not Hilbert-Schmidt ($\sum 1/n^2$ converges but the operator itself, constructed with appropriate decay, may fail the HS condition depending on multiplicity). In the other direction, the HS condition $\sum \|Te_n\|^2 &lt; \infty$ is strictly stronger than compactness: it controls the <em>rate</em> of decay of singular values, requiring $\sum s_n^2 &lt; \infty$ (Schatten $p = 2$ condition).
 </p>
 
-<h2>4. Spectral Decomposition for Compact Self-Adjoint Operators</h2>
+<h2>4. Spectral Decomposition of Compact Self-Adjoint Operators</h2>
+
+<p>
+Once we know that Hilbert-Schmidt operators are compact, we gain access to the full spectral theory of compact operators. For self-adjoint operators, this yields a complete eigenvalue decomposition — the operator-theoretic analogue of diagonalizing a symmetric matrix.
+</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Spectral Decomposition — Orthonormality of Eigenvectors).</span>
-Let $T : \mathcal{H} \to \mathcal{H}$ be a compact self-adjoint operator on a Hilbert space $\mathcal{H}$. Then there exists an orthonormal sequence of eigenvectors $\{e_n\}$ and corresponding real eigenvalues $\{\lambda_n\}$ with $|\lambda_1| \geq |\lambda_2| \geq \cdots \to 0$ such that
+<span class="thm-header">Theorem (Spectral Decomposition for Compact Self-Adjoint Operators).</span>
+Let $T : \mathcal{H} \to \mathcal{H}$ be a compact self-adjoint operator on a Hilbert space. Then there exists an orthonormal sequence $\{e_n\}$ of eigenvectors and real eigenvalues $\{\lambda_n\}$ with $|\lambda_1| \geq |\lambda_2| \geq \cdots \to 0$ such that
 $$
-T = \sum_n \lambda_n\,|e_n\rangle\langle e_n|,
+T = \sum_n \lambda_n |e_n\rangle\langle e_n|,
 $$
-where the series converges in operator norm and the eigenvectors $\{e_n\}$ form an orthonormal set spanning the range of $T$.
-</div>
-
-<div class="thm-open-problem" data-difficulty="hard">
-<span class="difficulty-badge">hard</span>
-<p><strong>Open Problem: Orthonormality of Eigenvectors in the Spectral Decomposition.</strong></p>
-<p>
-<em>Formal statement.</em> The Lean declaration <code>compactSelfAdjoint_spectralDecomp</code> asserts that the eigenvectors produced by the spectral decomposition of a compact self-adjoint operator form an orthonormal set. This remains <code>sorry</code>'d in the current formalization.
-</p>
-<p>
-<em>Known approach: Courant-Fischer minimax principle.</em> The standard proof constructs the eigenvalues and eigenvectors iteratively. Define
-$$
-\lambda_1 = \sup_{\|x\|=1} \langle x, Tx\rangle, \quad e_1 = \text{maximizer}.
-$$
-The supremum is attained because $T$ is compact and the unit ball is weakly compact: the image $T(B_1)$ is precompact, so a maximizing sequence $\{x_k\}$ has a subsequence with $Tx_{k_j} \to y$, and weak compactness of $B_1$ extracts a weak limit $x_*$ with $Tx_* = y$ and $\langle x_*, Tx_*\rangle = \lambda_1$. One shows $Te_1 = \lambda_1 e_1$ by a variational argument: if $Tx - \lambda_1 x \neq 0$ for $x = e_1$, perturbing $e_1$ in the direction of $Tx - \lambda_1 x$ would increase the Rayleigh quotient, contradicting maximality.
-</p>
-<p>
-Then restrict $T$ to $\{e_1\}^\perp$ (which is $T$-invariant by self-adjointness: $\langle Te_1, y\rangle = \langle e_1, Ty\rangle = \lambda_1\langle e_1, y\rangle = 0$ for $y \perp e_1$) and iterate. At each step $\lambda_{n+1} = \sup_{\|x\|=1,\, x \perp e_1,\ldots,e_n} \langle x, Tx\rangle$, and the Courant-Fischer characterization gives the equivalent minimax formula
-$$
-\lambda_n = \min_{\dim V = n-1} \max_{\substack{x \perp V \\ \|x\|=1}} \langle x, Tx\rangle.
-$$
-Orthonormality of the $\{e_n\}$ follows by construction (each $e_n$ is a unit vector in the orthocomplement of the previous ones). Convergence $\lambda_n \to 0$ follows from compactness: if $|\lambda_n| \geq \varepsilon > 0$ for infinitely many $n$, the sequence $\{e_n/\lambda_n\}$ would be bounded with $\{Te_n\} = \{e_n\}$ having no convergent subsequence (since $\|e_n - e_m\| = \sqrt{2}$ for $n \neq m$), contradicting compactness.
-</p>
-<p>
-<em>Formalization challenges.</em> The main difficulty in Lean 4 is constructing the eigenvectors as a dependent sequence where each step requires the invariance of the orthocomplement, the attainment of the supremum (requiring compactness arguments in Mathlib), and careful bookkeeping of the inductive hypothesis. Mathlib's <code>IsCompactOperator</code> and the spectral theory in <code>Analysis.InnerProductSpace.Spectrum</code> provide partial infrastructure, but assembling the iterative construction with its well-foundedness argument (termination when $\lambda_n = 0$) requires non-trivial work. A possible alternative route is to use the continuous functional calculus, but this is heavier and less elementary.
-</p>
-</div>
-
-<h2>5. Square Root and Factorization</h2>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Existence of Square Root).</span>
-Let $T : \mathcal{H} \to \mathcal{H}$ be a positive, self-adjoint, compact operator. Then there exists a bounded operator $A : \mathcal{H} \to \mathcal{H}$ such that $T = A^*A$. Specifically, if $T = \sum_n \lambda_n\,|e_n\rangle\langle e_n|$ with $\lambda_n \geq 0$, then $A = \sum_n \sqrt{\lambda_n}\,|e_n\rangle\langle e_n|$ satisfies $A^*A = T$.
+where the convergence is in operator norm. The eigenvectors form an orthonormal basis for $(\ker T)^\perp$.
 </div>
 
 <div class="thm-proof">
 <p>
-Assume the spectral decomposition $T = \sum_n \lambda_n\,|e_n\rangle\langle e_n|$ with $\lambda_n \geq 0$ (positivity ensures non-negative eigenvalues). Define
-$$
-A = \sum_n \sqrt{\lambda_n}\,|e_n\rangle\langle e_n|.
-$$
-Since $\sqrt{\lambda_n} \to 0$ (as $\lambda_n \to 0$ and the square root is continuous), the partial sums $A_N = \sum_{n \leq N} \sqrt{\lambda_n}\,|e_n\rangle\langle e_n|$ converge in operator norm to $A$ by the same finite-rank approximation argument used in the compactness proof.
+The proof uses the <strong>min-max (Courant-Fischer) characterization</strong> of eigenvalues together with an iterative extremal construction. We outline the key steps.
 </p>
 <p>
-The operator $A$ is self-adjoint: $\langle Ax, y\rangle = \sum_n \sqrt{\lambda_n}\langle x, e_n\rangle\overline{\langle y, e_n\rangle} = \langle x, Ay\rangle$, so $A^* = A$. Then
+<strong>Step 1 (Existence of extremal eigenvalue).</strong> Since $T$ is self-adjoint and compact, the quantity
 $$
-A^*A = A^2 = \left(\sum_n \sqrt{\lambda_n}\,|e_n\rangle\langle e_n|\right)^2 = \sum_n \lambda_n\,|e_n\rangle\langle e_n| = T,
+\lambda_1 = \sup_{\|x\| = 1} |\langle x, Tx \rangle|
 $$
-where the squaring of the series uses orthogonality: $|e_n\rangle\langle e_n| \cdot |e_m\rangle\langle e_m| = \delta_{nm}|e_n\rangle\langle e_n|$. $\square$
+is attained (the unit ball is weakly compact and $x \mapsto \langle x, Tx \rangle$ is weakly continuous for compact $T$). The maximizer $e_1$ satisfies $Te_1 = \lambda_1 e_1$ with $|\lambda_1| = \|T\|_{\text{op}}$.
+</p>
+<p>
+<strong>Step 2 (Iterative construction).</strong> Set $\mathcal{H}_1 = \{e_1\}^\perp$. Since $T$ is self-adjoint, $T(\mathcal{H}_1) \subseteq \mathcal{H}_1$ (if $\langle x, e_1 \rangle = 0$ then $\langle Tx, e_1 \rangle = \langle x, Te_1 \rangle = \lambda_1 \langle x, e_1 \rangle = 0$). The restriction $T|_{\mathcal{H}_1}$ is again compact and self-adjoint, so we find $e_2, \lambda_2$ with $|\lambda_2| \leq |\lambda_1|$. Iterating, we produce the sequence $\{(\lambda_n, e_n)\}$.
+</p>
+<p>
+<strong>Step 3 (Eigenvalue decay).</strong> If the eigenvalue sequence does not terminate, then $|\lambda_n| \to 0$. Indeed, the $e_n$ are orthonormal, so by compactness any subsequence of $\{Te_n\} = \{\lambda_n e_n\}$ has a convergent subsequence, which forces $\lambda_n \to 0$.
+</p>
+<p>
+<strong>Step 4 (Completeness).</strong> Let $\mathcal{H}_\infty = \bigcap_n \{e_1, \ldots, e_n\}^\perp$. The restriction $T|_{\mathcal{H}_\infty}$ has $\|T|_{\mathcal{H}_\infty}\|_{\text{op}} = \lim |\lambda_n| = 0$, so $T|_{\mathcal{H}_\infty} = 0$ and $\mathcal{H}_\infty = \ker T$. This proves that $\{e_n\}$ is an orthonormal basis for $(\ker T)^\perp$.
+</p>
+<p>
+<strong>Step 5 (Norm convergence).</strong> The partial sums $T_N = \sum_{n=1}^N \lambda_n |e_n\rangle\langle e_n|$ satisfy $\|T - T_N\|_{\text{op}} = |\lambda_{N+1}| \to 0$, establishing operator-norm convergence. $\square$
 </p>
 </div>
 
 <p>
-In the PhysProof application, this factorization is the Osterwalder-Schrader reconstruction: the transfer matrix $T$ (positive, self-adjoint, compact) factors as $T = A^\dagger A$, establishing reflection positivity of the lattice gauge theory action. The square root $A$ serves as the "half-propagator" connecting adjacent time slices.
+The Lean formalization encodes the conclusion as the existence of an orthonormal eigenbasis with real eigenvalues. The proof difficulty is rated as <strong>hard</strong> because the iterative construction requires careful management of the decreasing sequence of subspaces and the convergence argument. In the finite-dimensional case (which is the setting of the current Fintype-based formalization), this reduces to the finite-dimensional spectral theorem for Hermitian matrices, which Mathlib provides.
+</p>
+
+<h2>5. Square Root Factorization</h2>
+
+<p>
+Given the spectral decomposition, positive operators admit a canonical square root. This is the analytical foundation of the <em>Osterwalder-Schrader (OS) factorization</em> $T = A^\dagger A$ used in the transfer matrix construction.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Square Root of Positive Compact Operators).</span>
+Let $T : \mathcal{H} \to \mathcal{H}$ be a positive, self-adjoint, compact operator with spectral decomposition $T = \sum_n \lambda_n |e_n\rangle\langle e_n|$ where $\lambda_n \geq 0$. Then there exists a positive operator $A : \mathcal{H} \to \mathcal{H}$ such that $T = A^\dagger A = A^2$, given explicitly by
+$$
+A = \sum_n \sqrt{\lambda_n}\, |e_n\rangle\langle e_n|.
+$$
+</div>
+
+<div class="thm-proof">
+<p>
+From the spectral decomposition (Theorem 3), we have $T = \sum_n \lambda_n |e_n\rangle\langle e_n|$ with $\lambda_n \geq 0$ (positivity of $T$ ensures all eigenvalues are non-negative: $\lambda_n = \langle e_n, Te_n \rangle \geq 0$).
+</p>
+<p>
+<strong>Definition of $A$.</strong> Define $A = \sum_n \sqrt{\lambda_n}\, |e_n\rangle\langle e_n|$. Since $\sqrt{\lambda_n} \geq 0$ and $\sqrt{\lambda_n} \to 0$ (as $\lambda_n \to 0$), this is a well-defined compact operator.
+</p>
+<p>
+<strong>Verification.</strong> We compute $A^2$:
+$$
+A^2 = \left(\sum_n \sqrt{\lambda_n}\, |e_n\rangle\langle e_n|\right)\!\left(\sum_m \sqrt{\lambda_m}\, |e_m\rangle\langle e_m|\right) = \sum_{n,m} \sqrt{\lambda_n \lambda_m}\, |e_n\rangle\langle e_n | e_m\rangle\langle e_m|.
+$$
+By orthonormality, $\langle e_n | e_m \rangle = \delta_{nm}$, so
+$$
+A^2 = \sum_n \lambda_n\, |e_n\rangle\langle e_n| = T.
+$$
+Since $A$ is self-adjoint (its eigenvalues $\sqrt{\lambda_n}$ are real), we also have $A^\dagger A = A^2 = T$. $\square$
+</p>
+</div>
+
+<p>
+In the context of lattice gauge theory, the transfer matrix $T$ is the Euclidean-time evolution operator, and the factorization $T = A^\dagger A$ is the OS reconstruction that recovers a <em>physical</em> Hilbert space with a positive-definite inner product from the Euclidean lattice path integral. The operator $A$ serves as the "half-step" evolution, and the positivity of $T$ (which follows from reflection positivity of the lattice action) ensures that $\sqrt{\lambda_n}$ is real.
 </p>
 
 <h2>6. Continuous Kernels and the Hilbert-Schmidt Property</h2>
 
+<p>
+The final theorem in this module establishes the crucial link between integral operators and the Hilbert-Schmidt class: any integral operator with a continuous kernel on a compact domain is Hilbert-Schmidt. This is the entry point for lattice gauge theory, where the transfer matrix is defined by a continuous kernel on $G^N$.
+</p>
+
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Continuous Kernel on Compact Domain is Hilbert-Schmidt).</span>
-Let $X$ be a compact topological space equipped with a finite Borel measure $\mu$, and let $K : X \times X \to \mathbb{C}$ be continuous. The integral operator
+<span class="thm-header">Theorem (Continuous Kernel Implies Finite HS Norm).</span>
+Let $X$ be a compact topological space with a finite measure $\mu$, and let $K : X \times X \to \mathbb{C}$ be continuous. Then the integral operator
 $$
-(T_K f)(x) = \int_X K(x,y)\,f(y)\,d\mu(y)
+(T_K f)(x) = \int_X K(x, y)\, f(y)\, d\mu(y)
 $$
-has finite Hilbert-Schmidt norm: $\|T_K\|_{\mathrm{HS}}^2 = \int_X\!\!\int_X |K(x,y)|^2\,d\mu(x)\,d\mu(y) < \infty$.
+has finite Hilbert-Schmidt norm:
+$$
+\|T_K\|_{\text{HS}}^2 = \int_X \int_X |K(x,y)|^2\, d\mu(x)\, d\mu(y) < \infty.
+$$
 </div>
 
 <div class="thm-proof">
 <p>
-Since $K$ is continuous on the compact space $X \times X$, it is bounded: there exists $M > 0$ with $|K(x,y)| \leq M$ for all $(x,y) \in X \times X$. Therefore
-$$
-\|T_K\|_{\mathrm{HS}}^2 = \int_X \int_X |K(x,y)|^2\,d\mu(x)\,d\mu(y) \leq M^2 \cdot \mu(X)^2 < \infty,
-$$
-where $\mu(X) < \infty$ because $X$ is compact and $\mu$ is a finite Borel measure.
+<strong>Step 1 (Boundedness of the kernel).</strong> Since $K$ is continuous and $X \times X$ is compact (as the product of compact spaces), $K$ is bounded: there exists $M > 0$ such that $|K(x,y)| \leq M$ for all $(x,y) \in X \times X$.
 </p>
 <p>
-The equality $\|T_K\|_{\mathrm{HS}}^2 = \iint |K|^2\,d\mu\,d\mu$ itself follows from expanding $\sum_n \|T_K e_n\|^2$ for any ONB $\{e_n\}$ of $L^2(X,\mu)$:
+<strong>Step 2 (Finiteness of the double integral).</strong> Therefore
 $$
-\sum_n \|T_K e_n\|^2 = \sum_n \int_X \left|\int_X K(x,y)\,e_n(y)\,d\mu(y)\right|^2 d\mu(x) = \int_X \sum_n |K_x(e_n)|^2\,d\mu(x),
+\int_X \int_X |K(x,y)|^2\, d\mu(x)\, d\mu(y) \;\leq\; M^2 \cdot \mu(X)^2 \;<\; \infty,
 $$
-where $K_x(y) = K(x,y)$ as a function of $y$. By Parseval's identity applied to $K_x \in L^2(X,\mu)$,
+since $\mu(X) < \infty$ for a finite measure on a compact space.
+</p>
+<p>
+<strong>Step 3 (Identification with the HS norm).</strong> For any orthonormal basis $\{e_n\}$ of $L^2(X, \mu)$, Parseval's identity gives
 $$
-\sum_n |K_x(e_n)|^2 = \|K_x\|^2_{L^2} = \int_X |K(x,y)|^2\,d\mu(y),
+\sum_n \|T_K e_n\|^2 = \sum_n \int_X \left|\int_X K(x,y) e_n(y)\, d\mu(y)\right|^2 d\mu(x) = \int_X \sum_n \left|\int_X K(x,y) e_n(y)\, d\mu(y)\right|^2 d\mu(x).
 $$
-and integrating over $x$ gives the result. The interchange of sum and integral is justified by the monotone convergence theorem (all terms are non-negative). $\square$
+The inner sum is $\sum_n |\langle K(x, \cdot), e_n \rangle|^2 = \|K(x, \cdot)\|_{L^2}^2 = \int_X |K(x,y)|^2\, d\mu(y)$ by Parseval. Hence
+$$
+\|T_K\|_{\text{HS}}^2 = \int_X \int_X |K(x,y)|^2\, d\mu(x)\, d\mu(y) \leq M^2 \mu(X)^2 < \infty. \quad\square
+$$
 </p>
 </div>
 
 <p>
-This is the theorem that directly applies to the lattice gauge theory transfer matrix. The compact Lie group $G^N$ carries a normalized Haar measure, and the Boltzmann weight of the Wilson action defines a continuous kernel $K(U, U') = e^{-S_W(U, U')}$ on $G^N \times G^N$. The above theorem immediately gives $T_K \in \mathrm{HS}$, which then implies compactness via Theorem 2, spectral decomposition via Theorem 3 (once formalized), and the $A^\dagger A$ factorization via Theorem 4.
-</p>
-
-<h2>7. The Schatten Hierarchy and Broader Context</h2>
-
-<p>
-The Hilbert-Schmidt and trace class operators are the $p = 2$ and $p = 1$ members of the <em>Schatten $p$-classes</em> $\mathcal{S}_p(\mathcal{H})$, defined by $\sum_n s_n(T)^p < \infty$ where $s_n(T)$ are the singular values (eigenvalues of $|T| = \sqrt{T^*T}$). These classes satisfy the inclusion chain
+Applied to lattice gauge theory: the transfer matrix $T$ on $L^2(G^N, dg^N)$ has kernel
 $$
-\mathcal{S}_1 \subset \mathcal{S}_2 \subset \cdots \subset \mathcal{S}_p \subset \cdots \subset \mathcal{K}(\mathcal{H}) \subset B(\mathcal{H}),
+K(g, g') = \exp\!\Big(-\tfrac{1}{2}S_{\text{Wilson}}(g, g')\Big),
 $$
-where $\mathcal{K}(\mathcal{H})$ denotes the compact operators. Each $\mathcal{S}_p$ is a two-sided $*$-ideal in $B(\mathcal{H})$, and the Schatten $p$-norm $\|T\|_p = (\sum_n s_n^p)^{1/p}$ makes $\mathcal{S}_p$ a Banach space (a Hilbert space for $p = 2$). The Hölder-type inequality $\|AB\|_1 \leq \|A\|_p \|B\|_q$ for $1/p + 1/q = 1$ generalizes the key composition result: the product of two Hilbert-Schmidt ($p = 2$) operators is trace class ($p = 1$).
+where $S_{\text{Wilson}}$ is the Wilson plaquette action. Since $G$ is a compact Lie group, $G^N$ is compact, and since the exponential of a continuous function is continuous, $K$ is continuous on the compact domain $G^N \times G^N$. By Theorem 5, the transfer matrix is Hilbert-Schmidt, which then feeds into Theorems 2–4 to yield compactness, spectral decomposition, and the OS factorization.
+</p>
+
+<h2>7. The Hilbert-Schmidt Ideal: Algebraic Structure</h2>
+
+<p>
+Although not fully formalized in this module, the Hilbert-Schmidt operators possess a rich algebraic structure that contextualizes the definitions above. The set $\mathcal{L}^2(\mathcal{H})$ of all Hilbert-Schmidt operators on $\mathcal{H}$ is:
 </p>
 
 <p>
-In the current formalization, the trace class is defined via factorization ($T = AB$ with $A, B$ Hilbert-Schmidt) rather than via singular values. The equivalence of these definitions, while classical, requires the singular value decomposition or the polar decomposition $T = U|T|$, neither of which is currently available in PhysProof's Lean infrastructure. Establishing this equivalence is a natural next step that would also unlock the connection to Mathlib's <code>LinearMap.trace</code>.
-</p>
-
-<h2>8. Summary of Formalization Status</h2>
-
-<p>
-Of the five principal declarations in <code>PhysProof.Analysis.HilbertSchmidt</code>, four are fully proved:
+<strong>(i) A two-sided $*$-ideal in $\mathcal{B}(\mathcal{H})$:</strong> if $T$ is Hilbert-Schmidt and $B$ is bounded, then $BT$ and $TB$ are Hilbert-Schmidt, and $T^\ast$ is Hilbert-Schmidt with $\|T^\ast\|_{\text{HS}} = \|T\|_{\text{HS}}$.
 </p>
 
 <p>
-<strong>Proved.</strong> Basis independence of the HS norm (via $\operatorname{Re}(\operatorname{Tr}(T^*T))$); compactness of HS operators (finite-dimensional argument); square root existence for positive compact operators (spectral construction); finiteness of the HS norm for continuous-kernel integral operators (boundedness on compact domain).
+<strong>(ii) A Hilbert space:</strong> $\mathcal{L}^2(\mathcal{H})$ is complete under the inner product
+$$
+\langle S, T \rangle_{\text{HS}} = \sum_n \langle S e_n, T e_n \rangle = \operatorname{Tr}(S^\ast T),
+$$
+which is basis-independent by the same trace argument as in Theorem 1.
 </p>
 
 <p>
-<strong>Open.</strong> Orthonormality of eigenvectors in the compact self-adjoint spectral decomposition. This is the one remaining <code>sorry</code> in the module, and it blocks the full chain from Hilbert-Schmidt through spectral decomposition to the $A^\dagger A$ factorization. The Courant-Fischer minimax approach is the recommended strategy; the main formalization challenge is the iterative construction with its compactness-based attainment argument and the induction over orthocomplements.
+<strong>(iii) The Schatten $p = 2$ class:</strong> $\mathcal{L}^2(\mathcal{H})$ sits in the family of Schatten $p$-classes $\mathcal{L}^p(\mathcal{H}) = \{T : \sum_n s_n(T)^p < \infty\}$, with $p = 1$ being trace class and $p = \infty$ being compact operators. The H&ouml;lder-type inequality $\|ST\|_{\mathcal{L}^1} \leq \|S\|_{\mathcal{L}^2} \|T\|_{\mathcal{L}^2}$ is why the composition of two HS operators is trace class — precisely the definition of $\operatorname{IsTraceClass}$ adopted in this module.
+</p>
+
+<h2>8. Role in the PhysProof Architecture</h2>
+
+<p>
+This module occupies a critical position in the PhysProof dependency graph. It is blocked by the abstract spectral theorem (<code>spectral_thm</code>) and in turn blocks two downstream modules:
 </p>
 
 <p>
-Once the spectral decomposition is completed, the entire pipeline — continuous kernel $\Rightarrow$ Hilbert-Schmidt $\Rightarrow$ compact $\Rightarrow$ spectral decomposition $\Rightarrow$ square root $\Rightarrow$ $T = A^\dagger A$ — will be fully formalized, providing the operator-theoretic foundation for the transfer matrix positivity and Perron-Frobenius results downstream in PhysProof.
+<strong>Transfer matrix positivity</strong> (<code>transfer_positive</code>): uses the square root factorization $T = A^\dagger A$ (Theorem 4) to establish that the transfer matrix is a positive operator, which is the Osterwalder-Schrader positivity condition for the lattice theory.
+</p>
+
+<p>
+<strong>Perron-Frobenius theory</strong> (<code>perron_frobenius</code>): uses the compactness of $T$ (Theorem 2) and the spectral decomposition (Theorem 3) to establish that the leading eigenvalue $\lambda_0 = \|T\|_{\text{op}}$ is simple and that the corresponding eigenfunction is strictly positive. This is the key to extracting the mass gap $m = -\log(\lambda_1/\lambda_0) > 0$ from the ratio of the two largest eigenvalues.
+</p>
+
+<p>
+The chain of reasoning for the mass gap thus passes through every theorem in this module:
+$$
+\text{continuous kernel} \xrightarrow{\text{Thm 5}} \text{HS} \xrightarrow{\text{Thm 2}} \text{compact} \xrightarrow{\text{Thm 3}} \text{spectral decomp.} \xrightarrow{\text{Thm 4}} T = A^\dagger A \xrightarrow{\text{Perron-Frobenius}} \text{mass gap}.
+$$
 </p>
 
 <h2>References</h2>
 
 <ol>
-<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1980, Ch. VI.</li>
-<li>B. Simon, <em>Trace Ideals and Their Applications</em>, 2nd ed., Mathematical Surveys and Monographs, Vol. 120, AMS, 2005, Ch. 2–3.</li>
-<li>J. B. Conway, <em>A Course in Functional Analysis</em>, 2nd ed., Graduate Texts in Mathematics, Vol. 96, Springer, 1990, Ch. II.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics I: Functional Analysis</em>, Academic Press, 1980. Chapter VI (Bounded Operators).</li>
+<li>B. Simon, <em>Trace Ideals and Their Applications</em>, 2nd ed., Mathematical Surveys and Monographs, vol. 120, AMS, 2005. Chapters 2–3.</li>
+<li>J. B. Conway, <em>A Course in Functional Analysis</em>, 2nd ed., Graduate Texts in Mathematics, vol. 96, Springer, 1990. Chapter II.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

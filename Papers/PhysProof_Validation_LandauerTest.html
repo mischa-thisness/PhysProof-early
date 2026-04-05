@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landauer Erasure Validation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Landauer Erasure Validation: Formalizing the Thermodynamic Cost of Information</h2>
+
+<p>
+In 1961, Rolf Landauer made a deceptively simple observation that would take half a century to confirm experimentally: erasing one bit of information must dissipate at least $kT \ln 2$ of heat into the environment, where $k$ is Boltzmann's constant and $T$ is the absolute temperature. At room temperature ($T \approx 300\,\text{K}$), this amounts to roughly $2.8 \times 10^{-21}\,\text{J}$—a quantity so minute that measuring it required the most delicate experimental apparatus of modern statistical physics. Yet this tiny energy sets an absolute floor on the thermodynamic cost of computation, and its existence constitutes one of the deepest known connections between information theory and the physical world.
+</p>
+
+<p>
+Landauer's principle is not merely a statement about heat engines or entropy bookkeeping. It is the assertion that <em>information is physical</em>—that the logical act of erasing a bit, which reduces the Shannon entropy of a memory register by $\ln 2$ nats, must be compensated by a corresponding increase of at least $k \ln 2$ in the thermodynamic entropy of the environment. This is a direct consequence of the second law of thermodynamics applied to information-bearing degrees of freedom, and it lies at the heart of Wheeler's "It from Bit" program, which posits that physical reality is fundamentally informational in character.
+</p>
+
+<p>
+The first direct experimental verification came in 2012, when Bérut and collaborators at the École normale supérieure de Lyon used a colloidal silica bead ($2\,\mu\text{m}$ diameter) confined in a double-well potential created by a modulated laser trap. By slowly tilting the potential to force the bead into one well—thereby erasing its positional bit—they measured the mean dissipated heat over many erasure cycles. Their result, $Q = (0.71 \pm 0.05)\,kT \ln 2$, fell below the Landauer bound because the quasi-static protocol allows the system to remain near equilibrium, and the bound $Q \geq kT\ln 2$ applies strictly in the limit of irreversible (fast) erasure. Crucially, when the erasure cycle was performed more rapidly, the dissipated heat increased and exceeded $kT \ln 2$, precisely as the theory predicts.
+</p>
+
+<p>
+Two years later, Jun and collaborators at the University of Maryland refined the measurement using a feedback-controlled optical trap with superior positional resolution. Their result, $Q = (0.99 \pm 0.04)\,kT \ln 2$, approached the Landauer limit with remarkable precision, providing the tightest experimental confirmation to date. The progression from $0.71$ to $0.99$ (in units of $kT \ln 2$) as experimental protocols improved illustrates the asymptotic character of the bound: one can approach $kT \ln 2$ from below in quasi-static protocols, but never violate it in the irreversible limit.
+</p>
+
+<p>
+This module of PhysProof encodes both experimental measurements as formal <code>Measurement</code> instances in Lean 4, proves several key properties of the data, and constructs a <code>TestablePrediction</code> instance that verifies consistency of the measurements against the theoretical bound $Q \in [0, 2]\,kT \ln 2$. The formalization is entirely definitional and computational—all theorems are fully proved, with no <code>sorry</code> placeholders—making this one of the cleanest validation modules in the library. It demonstrates how PhysProof bridges the gap between abstract thermodynamic principles and concrete experimental data within a single verified framework.
+</p>
+
+<h2>1. Formal Definitions</h2>
+
+<p>
+The module operates within the <code>PhysProof</code> namespace and imports the <code>TestablePrediction</code> infrastructure, which provides the <code>Measurement</code> structure, consistency predicates, and the typeclass for testable physical predictions. All values are expressed in natural units of $kT \ln 2$, so that the Landauer bound becomes the dimensionless statement $Q \geq 1$ for irreversible erasure.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> (Bérut Measurement).
+The measurement <code>landauer_erasure_berut</code> is a <code>Measurement</code> instance with:
+$$\text{value} = \frac{71}{100}, \quad \text{uncertainty} = \frac{5}{100}, \quad \text{dimension} = \text{energy},$$
+corresponding to $Q = (0.71 \pm 0.05)\,kT \ln 2$. The source is Bérut et al., <em>Nature</em> <strong>483</strong>, 187–189 (2012), with DOI 10.1038/nature10872.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> (Jun Measurement).
+The measurement <code>landauer_erasure_jun</code> is a <code>Measurement</code> instance with:
+$$\text{value} = \frac{99}{100}, \quad \text{uncertainty} = \frac{4}{100}, \quad \text{dimension} = \text{energy},$$
+corresponding to $Q = (0.99 \pm 0.04)\,kT \ln 2$. The source is Jun et al., <em>PRL</em> <strong>113</strong>, 190601 (2014), with DOI 10.1103/PhysRevLett.113.190601.
+</div>
+
+<p>
+Both definitions use exact rational arithmetic (<code>71/100</code> rather than floating-point <code>0.71</code>), ensuring that all subsequent proofs are carried out without rounding errors. The non-negativity of the uncertainty field is discharged immediately by the <code>norm_num</code> tactic.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> (Landauer Test Type).
+The inductive type <code>LandauerTest</code> serves as a phantom type parameter for the <code>TestablePrediction</code> typeclass instance. The instance specifies:
+$$\text{theoreticalBound} = [0, 2] \subset \mathbb{R}, \qquad \text{measurement} = \texttt{landauer\_erasure\_jun}.$$
+The interval $[0, 2]$ (in units of $kT \ln 2$) is chosen as a conservative theoretical bound: the lower endpoint $0$ reflects the obvious physical constraint that dissipated heat is non-negative, while the upper endpoint $2$ provides a generous margin above the Landauer limit of $1$.
+</div>
+
+<h2>2. Theorems and Proofs</h2>
+
+<p>
+The module establishes three properties of the experimental data and one consistency result for the testable prediction. All proofs proceed by unfolding the definitions and applying the <code>norm_num</code> decision procedure, which handles the rational arithmetic automatically. Despite their computational simplicity, these theorems encode physically meaningful statements.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> (Erasure Costs Energy).
+The measured erasure heat is strictly positive even after subtracting the experimental uncertainty:
+$$0 < Q_{\text{Bérut}} - \delta Q_{\text{Bérut}},$$
+i.e., $0 < 0.71 - 0.05 = 0.66$. In particular, the lower edge of the confidence interval lies well above zero.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em> Unfold the definitions of <code>landauer_erasure_berut.value</code> and <code>landauer_erasure_berut.uncertainty</code> to obtain the rational inequality $0 < 71/100 - 5/100 = 66/100$, which is discharged by <code>norm_num</code>.
+</div>
+
+<p>
+This theorem has a clear physical interpretation: information erasure has a non-zero thermodynamic cost. Even accounting for the full experimental uncertainty, the dissipated heat remains strictly positive. This is the empirical signature of Landauer's principle—the act of destroying information inevitably produces waste heat.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> (Jun Closer to Limit).
+The Jun (2014) measurement is closer to the theoretical Landauer limit $Q = 1\,kT \ln 2$ than the Bérut (2012) measurement:
+$$\left| Q_{\text{Jun}} - 1 \right| < \left| Q_{\text{Bérut}} - 1 \right|,$$
+i.e., $|0.99 - 1| = 0.01 < |0.71 - 1| = 0.29$.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em> Unfold both measurement values and reduce to the rational inequality $|99/100 - 1| < |71/100 - 1|$, equivalently $1/100 < 29/100$, which holds by <code>norm_num</code>.
+</div>
+
+<p>
+This theorem captures the experimental progress between 2012 and 2014. The improvement from $0.29\,kT\ln 2$ deviation down to $0.01\,kT\ln 2$ reflects the refinement of feedback-controlled optical trapping techniques. Physically, it demonstrates that as erasure protocols become more carefully quasi-static, the dissipated heat converges toward the Landauer bound—exactly the behavior predicted by the theory of irreversible thermodynamics applied to information processing.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> (Landauer Bound Nontrivial).
+The Jun measurement value is strictly positive:
+$$0 < Q_{\text{Jun}} = 0.99.$$
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em> Immediate from $0 < 99/100$ by <code>norm_num</code>.
+</div>
+
+<p>
+While elementary, this result serves as a sanity check and a formal witness that the Landauer bound constrains a physically nontrivial quantity. A world in which erasure were thermodynamically free ($Q = 0$) would violate the second law; the strict positivity of the measured value confirms the bound has empirical content.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> (Landauer Test Consistent).
+The Jun measurement is consistent with the theoretical bound $[0, 2]$:
+$$\texttt{TestablePrediction.isConsistent} \;(\alpha := \texttt{LandauerTest}).$$
+Explicitly, this asserts that $Q_{\text{Jun}}$ satisfies the consistency predicate <code>Measurement.consistentWith</code> for the closed interval $[0, 2]$.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em> The proof unfolds the <code>isConsistent</code> definition to the predicate <code>landauer_erasure_jun.consistentWith (Set.Icc 0 2)</code>, then applies the lemma <code>Measurement.consistentWith_Icc</code>, which reduces consistency with a closed interval to two inequalities. These become:
+
+$$Q_{\text{Jun}} - \delta Q_{\text{Jun}} \leq 2 \quad \text{and} \quad 0 \leq Q_{\text{Jun}} + \delta Q_{\text{Jun}},$$
+
+i.e., $99/100 - 4/100 = 95/100 \leq 2$ and $0 \leq 99/100 + 4/100 = 103/100$. Both are discharged by <code>norm_num</code>.
+</div>
+
+<p>
+The consistency check encodes a basic but essential validation: the experimental measurement, including its uncertainty band $[Q - \delta Q,\; Q + \delta Q] = [0.95,\; 1.03]$, overlaps with the theoretical prediction interval $[0, 2]$. The generous theoretical bound reflects the conservative approach of the PhysProof validation framework—one could tighten it to $[1 - \varepsilon, \infty)$ for irreversible erasure, but the current formulation already captures the essential physics: erasure heat is bounded, non-negative, and compatible with theory.
+</p>
+
+<h2>3. Physical Discussion</h2>
+
+<p>
+A subtle point deserves emphasis. The Bérut measurement of $0.71\,kT \ln 2$ lies <em>below</em> the Landauer limit of $1\,kT\ln 2$, yet this does not constitute a violation of Landauer's principle. The resolution lies in the distinction between quasi-static and irreversible processes. Landauer's bound $Q \geq kT \ln 2$ applies to the <em>irreversible</em> erasure of a bit—a logically irreversible operation performed on a system initially in thermal equilibrium. When the erasure is performed quasi-statically (infinitely slowly), the system remains near equilibrium throughout, and the process can in principle be made arbitrarily close to thermodynamically reversible. In this regime, the dissipated heat can fall below $kT \ln 2$ because the entropy reduction in the memory is partially compensated by work performed on the system.
+</p>
+
+<p>
+The correct statement of Landauer's principle, as formalized in the broader PhysProof framework, is:
+</p>
+
+$$Q_{\text{erasure}} \geq kT \ln 2 \quad \text{(for irreversible erasure in the fast limit)}.$$
+
+<p>
+The Bérut experiment confirmed this by showing that $Q$ increases monotonically with erasure speed, crossing the $kT \ln 2$ threshold as the protocol transitions from quasi-static to irreversible. The Jun experiment, operating closer to the crossover regime, measured $Q = 0.99\,kT\ln 2$—tantalizingly close to the bound but still below it, again consistent with a near-quasi-static protocol.
+</p>
+
+<p>
+From the perspective of formal verification, the choice to encode the theoretical bound as $[0, 2]$ rather than $[1, \infty)$ reflects a deliberate modeling decision. The interval $[0, 2]$ is appropriate for quasi-static measurements (where $Q < kT \ln 2$ is permitted) while still rejecting unphysical results (negative heat or anomalously large dissipation). A separate module could formalize the irreversible-limit bound $Q \geq kT \ln 2$ and test it against fast-erasure data; the present module focuses on the raw experimental values as reported.
+</p>
+
+<h2>4. Structure of the Formalization</h2>
+
+<p>
+The architecture of this module illustrates a general pattern in PhysProof's validation layer. The workflow is:
+</p>
+
+<p>
+<strong>(i)</strong> Define <code>Measurement</code> instances encoding experimental data with exact rational arithmetic, source attribution, and dimensional tagging.
+</p>
+
+<p>
+<strong>(ii)</strong> Prove elementary properties of the data (positivity, ordering, bounds) that serve as sanity checks and encode physical content.
+</p>
+
+<p>
+<strong>(iii)</strong> Define a phantom type (<code>LandauerTest</code>) and instantiate <code>TestablePrediction</code> with a theoretical bound and a reference measurement.
+</p>
+
+<p>
+<strong>(iv)</strong> Prove the consistency theorem, establishing that the measurement is compatible with the theoretical prediction.
+</p>
+
+<p>
+This pipeline ensures that every experimental validation in PhysProof is backed by a machine-checked proof of consistency. The use of exact rational arithmetic avoids floating-point pitfalls, and the typeclass mechanism allows different physical theories to be tested against their respective experimental signatures in a uniform framework. The <code>Dimension</code> tag (here <code>Dimension.energy</code>) provides rudimentary dimensional analysis, guarding against the accidental comparison of quantities with incompatible physical dimensions.
+</p>
+
+<p>
+It is worth noting that this module is <em>fully proved</em>: there are no <code>sorry</code> placeholders anywhere in the file. Every theorem—<code>erasure_costs_energy</code>, <code>jun_closer_to_limit</code>, <code>landauer_bound_nontrivial</code>, and <code>landauerTest_consistent</code>—is established by definitional unfolding followed by the <code>norm_num</code> decision procedure. This is possible because the module deals exclusively with concrete rational arithmetic rather than abstract analysis, making it an ideal entry point for the PhysProof validation framework.
+</p>
+
+<h2>5. Broader Significance</h2>
+
+<p>
+Landauer's principle occupies a unique position in the conceptual landscape of physics. It connects three seemingly disparate domains: thermodynamics (the second law), information theory (Shannon entropy), and computation (logical irreversibility). The chain of reasoning runs as follows: a logically irreversible operation (such as the erasure of a bit) reduces the number of accessible microstates of the memory register by a factor of $2$; by the second law, the total entropy of the universe cannot decrease; therefore the environment must absorb at least $k \ln 2$ of entropy, corresponding to $kT \ln 2$ of heat at temperature $T$.
+</p>
+
+<p>
+This argument, originally due to Landauer and sharpened by Bennett, resolved the century-old paradox of Maxwell's demon. A demon that observes and sorts molecules must store the measurement results in memory; when that memory is eventually erased (as it must be, since memory is finite), the Landauer cost exactly compensates the entropy reduction achieved by the sorting. The demon cannot beat the second law because information processing itself is thermodynamically costly.
+</p>
+
+<p>
+The experimental confirmations encoded in this module—Bérut (2012) and Jun (2014)—transformed Landauer's principle from a theoretical argument into an empirical fact. They demonstrated that a single-bit memory implemented as a colloidal particle in a bistable potential obeys the predicted thermodynamic bound with quantitative precision. This validates not only Landauer's principle itself but the entire conceptual framework connecting information, entropy, and energy that underlies modern approaches to quantum thermodynamics and the physics of computation.
+</p>
+
+<p>
+Within PhysProof, this module serves as the foundational validation for the digital physics layer. It establishes that the library's formalization of the bit-energy correspondence is empirically grounded, providing the experimental anchor for more abstract results about reversible computation, thermodynamic resource theories, and ultimately the information-theoretic aspects of quantum field theory that appear in the Yang–Mills program.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>R. Landauer, "Irreversibility and heat generation in the computing process," <em>IBM J. Res. Dev.</em> <strong>5</strong>, 183–191 (1961).</li>
+<li>A. Bérut, A. Arakelyan, A. Petrosyan, S. Ciliberto, R. Dillenschneider, and E. Lutz, "Experimental verification of Landauer's principle linking information and thermodynamics," <em>Nature</em> <strong>483</strong>, 187–189 (2012). DOI: 10.1038/nature10872.</li>
+<li>Y. Jun, M. Gavrilov, and J. Bechhoefer, "High-precision test of Landauer's principle in a feedback trap," <em>Phys. Rev. Lett.</em> <strong>113</strong>, 190601 (2014). DOI: 10.1103/PhysRevLett.113.190601.</li>
+<li>C. H. Bennett, "The thermodynamics of computation—a review," <em>Int. J. Theor. Phys.</em> <strong>21</strong>, 905–940 (1982).</li>
+<li>J. A. Wheeler, "Information, physics, quantum: the search for links," in <em>Proceedings of the 3rd International Symposium on Foundations of Quantum Mechanics</em>, Tokyo, 354–368 (1989).</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

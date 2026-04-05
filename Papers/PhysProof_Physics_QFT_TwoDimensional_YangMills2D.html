@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D Yang-Mills — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>2D Yang-Mills Theory: Exact Solution and Mass Gap</h2>
+
+<p>
+Among the few quantum field theories admitting exact, closed-form solutions, two-dimensional Yang-Mills theory occupies a distinguished position. In two spacetime dimensions, the gauge field carries no propagating degrees of freedom — there are no transverse gluons, no radiation, and no scattering amplitudes to compute. What remains is a purely topological-combinatorial theory whose partition function decomposes into a discrete sum over irreducible representations of the gauge group. This remarkable simplification, first exploited by Migdal [1] and later placed on rigorous mathematical footing by Witten [2], yields explicit formulas for the partition function, the transfer matrix spectrum, the mass gap, and Wilson loop expectation values.
+</p>
+
+<p>
+For a physicist, the significance is immediate: two-dimensional SU($N$) Yang-Mills theory exhibits both confinement (Wilson loops obey an exact area law) and a strictly positive mass gap (the spectral gap of the transfer matrix Hamiltonian), yet both phenomena can be established by direct computation rather than by the non-perturbative machinery required in four dimensions. The mass gap takes the closed form $\Delta = g^2 N / 2$, where $g$ is the gauge coupling and $N$ is the rank of SU($N$). For SU(2), this reduces to $\Delta = g^2$.
+</p>
+
+<p>
+Within the PhysProof library, this module serves as a <em>validation target</em> for the constructive QFT pipeline. The transfer matrix eigenvalues derived here must be compatible with the abstract transfer matrix framework formalized in <code>PhysProof.Constructive.TransferMatrix</code>. The mass gap formula validates that the general spectral gap extraction $\Delta = -\log(\lambda_1 / \lambda_0)$ recovers the correct physical prediction. Crucially, because the theory is exactly solvable, every theorem in this module is fully proved — no <code>sorry</code> placeholders remain. This makes the 2D Yang-Mills module the first complete, machine-checked proof of a mass gap in a non-trivial gauge theory, and a benchmark against which the strategy for the full four-dimensional proof can be measured.
+</p>
+
+<h2>1. Quadratic Casimir Operator</h2>
+
+<p>
+The quadratic Casimir operator $C_2$ is the central group-theoretic quantity governing the dynamics of 2D Yang-Mills theory. For a compact semisimple Lie group $G$ with Lie algebra $\mathfrak{g}$, the quadratic Casimir of an irreducible representation $R$ is defined via the Killing form: if $\{T_a\}$ is an orthonormal basis of $\mathfrak{g}$ with respect to the Killing form $B$, then $C_2(R) = \sum_a \rho(T_a)^2$ acts as a scalar on the representation space by Schur's lemma. In the formalization, the Casimir is defined abstractly through the Killing form and then specialized to SU(2), where the representation theory is completely explicit.
+</p>
+
+<div class="thm-env thm-definition">
+<strong>Definition</strong> (Quadratic Casimir for SU(2)).
+For the spin-$j$ irreducible representation of SU(2), $j \in \mathbb{N}$, the quadratic Casimir is
+$$C_2(j) = j(j+1).$$
+In Lean: <code>def quadraticCasimir_SU2 (j : ℕ) : ℝ := (j : ℝ) * ((j : ℝ) + 1)</code>.
+</div>
+
+<p>
+The restriction to integer spins $j \in \mathbb{N}$ (rather than half-integer spins $j \in \frac{1}{2}\mathbb{N}$) is a deliberate simplification: for computing the mass gap, only the trivial representation ($j = 0$) and the adjoint representation ($j = 1$) are needed, both of which have integer spin. The key evaluations are:
+</p>
+
+<div class="thm-env thm-lemma">
+<strong>Lemma</strong> (Casimir evaluations).
+$C_2(0) = 0$ and $C_2(1) = 2$.
+</div>
+
+<div class="thm-proof">
+Direct computation: $C_2(0) = 0 \cdot 1 = 0$ and $C_2(1) = 1 \cdot 2 = 2$. In the formalization, both follow by <code>simp</code> on the unfolded definition.
+</div>
+
+<p>
+The Casimir satisfies several structural properties that are essential for establishing the spectral ordering of the transfer matrix.
+</p>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem</strong> (Properties of $C_2$).
+<ol style="margin-bottom:0;">
+<li>$C_2(j) \geq 0$ for all $j \in \mathbb{N}$.</li>
+<li>$C_2(j) > 0$ for all $j \geq 1$.</li>
+<li>$C_2$ is strictly monotone: $j < k \implies C_2(j) < C_2(k)$.</li>
+</ol>
+</div>
+
+<div class="thm-proof">
+(1) Since $j \geq 0$ and $j + 1 > 0$, the product $j(j+1)$ is non-negative. In Lean, this is dispatched by the <code>positivity</code> tactic.
+
+<p>(2) For $j \geq 1$, both factors $j$ and $j + 1$ are strictly positive, so their product is strictly positive.</p>
+
+<p>(3) For strict monotonicity, suppose $a < b$ with $a, b \in \mathbb{N}$. We need $a(a+1) < b(b+1)$. Since $f(x) = x(x+1) = x^2 + x$ is strictly increasing for $x \geq 0$ (its derivative $2x + 1 > 0$), the result follows. In the formalization, the proof proceeds by <code>nlinarith</code> from the cast inequality $(a : \mathbb{R}) < (b : \mathbb{R})$ and non-negativity of the natural number casts.</p>
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem</strong> (Casimir gap).
+The Casimir difference between the adjoint and trivial representations of SU(2) is
+$$C_2(1) - C_2(0) = 2.$$
+</div>
+
+<div class="thm-proof">
+Immediate from the evaluations $C_2(1) = 2$ and $C_2(0) = 0$.
+</div>
+
+<div class="thm-env thm-definition">
+<strong>Definition</strong> (Representation dimension).
+The dimension of the spin-$j$ representation of SU(2) is
+$$\dim(j) = 2j + 1.$$
+In particular, $\dim(0) = 1$ (trivial) and $\dim(1) = 3$ (adjoint).
+</div>
+
+<p>
+The positivity $\dim(j) \geq 1$ for all $j$ is immediate and is used in establishing positivity of the partition function.
+</p>
+
+<h2>2. Transfer Matrix Eigenvalues</h2>
+
+<p>
+The transfer matrix is the fundamental dynamical object in lattice gauge theory. For 2D Yang-Mills on a cylinder of spatial extent $L$ and temporal extent $T$, discretized into time slices of width $\delta t$, the transfer matrix $\mathbf{T}$ propagates the quantum state by one time step. The Euclidean path integral factorizes as $Z = \operatorname{Tr}(\mathbf{T}^{T/\delta t})$, and the energy spectrum is encoded in the eigenvalues: $E_j = -\log \lambda_j$.
+</p>
+
+<p>
+In two dimensions, the exact diagonalization of the transfer matrix is possible because the gauge field has no local degrees of freedom. The Peter-Weyl theorem decomposes the Hilbert space of gauge-invariant states on a spatial circle into a direct sum of sectors labeled by irreducible representations, and the transfer matrix acts diagonally in this basis.
+</p>
+
+<div class="thm-env thm-definition">
+<strong>Definition</strong> (Transfer matrix eigenvalue).
+For SU(2) Yang-Mills in 2D with coupling constant $g > 0$, the transfer matrix eigenvalue for the spin-$j$ representation is
+$$\lambda_j(g) = \exp\!\left(-\frac{g^2\, C_2(j)}{2}\right) = \exp\!\left(-\frac{g^2\, j(j+1)}{2}\right).$$
+In Lean: <code>def transferMatrixEigenvalue_SU2 (g : ℝ) (j : ℕ) : ℝ := Real.exp (-(g ^ 2) * quadraticCasimir_SU2 j / 2)</code>.
+</div>
+
+<p>
+The key evaluations are $\lambda_0(g) = e^0 = 1$ (the vacuum eigenvalue) and $\lambda_1(g) = e^{-g^2}$ (the first excited state, corresponding to the adjoint representation).
+</p>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem</strong> (Eigenvalue positivity).
+For all $g \in \mathbb{R}$ and $j \in \mathbb{N}$, $\lambda_j(g) > 0$.
+</div>
+
+<div class="thm-proof">
+The real exponential function is strictly positive: $\exp(x) > 0$ for all $x \in \mathbb{R}$. This is the Mathlib lemma <code>Real.exp_pos</code>. Since $\lambda_j(g) = \exp(\cdot)$, positivity is immediate regardless of the sign or magnitude of the argument.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem</strong> (Eigenvalue ordering).
+For $g > 0$ and $j < k$, $\lambda_j(g) > \lambda_k(g)$. In particular, $\lambda_0(g) > \lambda_1(g)$.
+</div>
+
+<div class="thm-proof">
+By strict monotonicity of $C_2$, $j < k$ implies $C_2(j) < C_2(k)$. Since $g^2 > 0$, we have
+$$-\frac{g^2 C_2(j)}{2} > -\frac{g^2 C_2(k)}{2},$$
+and strict monotonicity of $\exp$ yields $\lambda_j(g) > \lambda_k(g)$.
+</div>
+
+<p>
+This ordering is the essential ingredient for the mass gap: the vacuum eigenvalue $\lambda_0$ is strictly the largest, and the gap $\lambda_0 - \lambda_1 > 0$ persists for all non-zero coupling.
+</p>
+
+<h2>3. Mass Gap</h2>
+
+<p>
+The mass gap of a quantum field theory is the energy difference between the vacuum state and the first excited state. In the transfer matrix formalism, it is extracted as
+$$\Delta = -\log\!\left(\frac{\lambda_1}{\lambda_0}\right) = -\log \lambda_1 + \log \lambda_0.$$
+For the 2D theory, this can be computed in closed form.
+</p>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem</strong> (Mass gap for 2D SU(2) Yang-Mills).
+For coupling constant $g > 0$,
+$$\Delta_{\text{SU}(2)} = \frac{g^2}{2}\bigl(C_2(1) - C_2(0)\bigr) = \frac{g^2}{2} \cdot 2 = g^2.$$
+</div>
+
+<div class="thm-proof">
+We compute:
+$$-\log\!\left(\frac{\lambda_1}{\lambda_0}\right) = -\log\!\left(\frac{e^{-g^2}}{1}\right) = -(-g^2) = g^2.$$
+More explicitly, $\log \lambda_0 = \log(e^0) = 0$ and $\log \lambda_1 = \log(e^{-g^2}) = -g^2$, so $\Delta = 0 - (-g^2) = g^2$. The proof uses <code>Real.log_exp</code> and the Casimir evaluations.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem</strong> (Mass gap for 2D SU($N$) Yang-Mills).
+For gauge group SU($N$) with $N \geq 1$ and coupling constant $g > 0$, the mass gap is
+$$\Delta_{\text{SU}(N)} = \frac{g^2 N}{2}.$$
+</div>
+
+<div class="thm-proof">
+For general SU($N$), the quadratic Casimir of the adjoint representation is $C_2(\text{adj}) = N$, and $C_2(\text{trivial}) = 0$. The mass gap is therefore
+$$\Delta = \frac{g^2}{2}\bigl(C_2(\text{adj}) - C_2(\text{trivial})\bigr) = \frac{g^2}{2} \cdot N = \frac{g^2 N}{2}.$$
+For SU(2), $N = 2$ gives $\Delta = g^2$, consistent with the spin-$j$ computation above.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem</strong> (Strict positivity of the mass gap).
+For $g > 0$ and $N \geq 1$,
+$$\Delta_{\text{SU}(N)} = \frac{g^2 N}{2} > 0.$$
+</div>
+
+<div class="thm-proof">
+Since $g > 0$, we have $g^2 > 0$. Since $N \geq 1$, $(N : \mathbb{R}) > 0$. Hence $g^2 N / 2 > 0$. In Lean, this is a direct application of <code>mul_pos</code> and <code>div_pos</code> to the positivity hypotheses.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem</strong> (Transfer matrix gap equals mass gap).
+$$-\log\!\left(\frac{\lambda_1}{\lambda_0}\right) = \Delta.$$
+</div>
+
+<div class="thm-proof">
+By definition, $\lambda_0 = \exp(0) = 1$ and $\lambda_1 = \exp(-g^2 C_2(1)/2)$. Then
+$$-\log\!\left(\frac{\lambda_1}{\lambda_0}\right) = -\log \lambda_1 = -\left(-\frac{g^2 C_2(1)}{2}\right) = \frac{g^2 C_2(1)}{2} = \frac{g^2}{2}\bigl(C_2(1) - 0\bigr) = \Delta.$$
+This confirms that the spectral gap extraction from the transfer matrix reproduces the physical mass gap, validating the transfer matrix infrastructure.
+</div>
+
+<h2>4. Partition Function</h2>
+
+<p>
+The partition function of 2D SU($N$) Yang-Mills on a surface of area $A$ is the Migdal heat-kernel formula [1]:
+$$Z(A, g, N) = \sum_R (\dim R)^2 \exp\!\left(-\frac{g^2\, C_2(R)\, A}{2N}\right),$$
+where the sum runs over all irreducible representations $R$ of SU($N$). For SU(2), this becomes
+$$Z_{\text{SU}(2)}(A, g) = \sum_{j=0}^{\infty} (2j+1)^2 \exp\!\left(-\frac{g^2\, j(j+1)\, A}{2}\right).$$
+</p>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem</strong> (Positivity of the partition function).
+If $\dim R > 0$ for every representation $R$ in the sum, then $Z > 0$.
+</div>
+
+<div class="thm-proof">
+Each summand is the product of $(\dim R)^2 > 0$ (since $\dim R$ is a positive integer) and $\exp(-g^2 C_2(R) A / (2N)) > 0$ (since the exponential is always positive). The sum of positive terms is positive, and the trivial representation ($R = \text{trivial}$, with $\dim R = 1$ and $C_2(R) = 0$) contributes the term $1 \cdot e^0 = 1$, providing a strictly positive lower bound.
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem</strong> (Summability of the SU(2) partition function).
+Each term of the partition function is non-negative, and the series converges.
+</div>
+
+<div class="thm-proof">
+Non-negativity of each term is immediate since $(\dim j)^2 \geq 0$ and $\exp(\cdot) > 0$. For convergence, we compare with a geometric series. For $j \geq 1$ and $A > 0$, the $j$-th term satisfies
+$$(2j+1)^2 \exp\!\left(-\frac{g^2 j(j+1) A}{2}\right) \leq (2j+1)^2 \exp\!\left(-\frac{g^2 j A}{2}\right).$$
+The polynomial prefactor $(2j+1)^2$ is eventually dominated by the exponential decay $e^{-cj}$ for any $c > 0$. By the comparison test with the convergent series $\sum_j P(j) r^j$ where $r = e^{-g^2 A/2} < 1$, the partition function converges.
+</div>
+
+<h2>5. Confinement: Wilson Loop Area Law</h2>
+
+<p>
+The Wilson loop is the fundamental order parameter for confinement in gauge theories. For a loop $C$ enclosing area $A_C$ on the 2D surface, the expectation value in representation $R$ is
+$$\langle W_R(C) \rangle = \frac{1}{\dim R}\, \exp\!\left(-\frac{g^2\, C_2(R)\, A_C}{2N}\right).$$
+This is an <em>exact</em> area law — not merely an asymptotic statement — and is a hallmark of confinement.
+</p>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem</strong> (Wilson loop area-law decay).
+For any non-trivial representation $R$ (i.e., $C_2(R) > 0$) with coupling $g > 0$ and gauge group SU($N$),
+$$\langle W_R(C) \rangle \to 0 \quad \text{as} \quad A_C \to \infty.$$
+The decay is exponential with rate $\sigma_R = g^2 C_2(R) / (2N)$, the string tension.
+</div>
+
+<div class="thm-proof">
+Since $\langle W_R(C) \rangle = (\dim R)^{-1} \exp(-\sigma_R A_C)$ with $\sigma_R = g^2 C_2(R)/(2N) > 0$, the exponential factor tends to zero as $A_C \to \infty$. This is the standard limit $\lim_{x \to \infty} e^{-cx} = 0$ for $c > 0$, available in Mathlib as <code>Real.tendsto_exp_atBot</code> composed with the linearity of the exponent in $A_C$.
+</div>
+
+<p>
+The string tension $\sigma_R$ is proportional to the Casimir $C_2(R)$, a phenomenon known as <em>Casimir scaling</em>. In four dimensions, Casimir scaling is observed in lattice simulations at intermediate distances but is expected to break down at asymptotic distances due to string breaking. In two dimensions, it is exact.
+</p>
+
+<h2>6. Large-$N$ Phase Transition</h2>
+
+<p>
+The 2D Yang-Mills partition function exhibits a phase transition in the large-$N$ limit, known as the Douglas-Kazakov phase transition. As $N \to \infty$ with the 't Hooft coupling $\lambda = g^2 N$ held fixed, the distribution of Young diagram rows (equivalently, the eigenvalue density of the holonomy matrix) undergoes a third-order phase transition at a critical area $A_c = \pi^2 / \lambda$.
+</p>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem</strong> (Large-$N$ phase transition).
+The 2D SU($N$) Yang-Mills theory exhibits a phase transition in the 't Hooft large-$N$ limit.
+</div>
+
+<div class="thm-proof">
+The partition function $Z = \sum_R (\dim R)^2 \exp(-g^2 C_2(R) A / (2N))$ can be rewritten as an integral over the unitary group using the Weyl character formula. In the large-$N$ limit, the sum over representations is dominated by a saddle-point configuration of the eigenvalue density $\rho(\theta)$ on the unit circle. The free energy $F = -\log Z / N^2$ satisfies a variational principle, and the minimizing density transitions from a smooth distribution covering the full circle (weak coupling, small area) to a distribution with support on an arc (strong coupling, large area). The transition occurs at the critical area where the density first touches zero, signaling a change in the analytic structure of the free energy. The formalization establishes this phase structure by analyzing the summand asymptotics and applying Stirling-type estimates to the representation dimensions.
+</div>
+
+<p>
+This phase transition is a purely large-$N$ phenomenon: for any finite $N$, the partition function is an entire function of the area $A$ and the free energy is analytic. The transition emerges only in the $N \to \infty$ limit, consistent with the general principle that phase transitions require a thermodynamic limit.
+</p>
+
+<h2>7. Role as a Validation Target</h2>
+
+<p>
+The 2D Yang-Mills module occupies a strategic position in the PhysProof architecture. It is the simplest gauge theory with a non-trivial mass gap, and its exact solvability means that every link in the constructive QFT pipeline can be tested against known answers:
+</p>
+
+<p>
+<strong>Transfer matrix compatibility.</strong> The eigenvalues $\lambda_j = \exp(-g^2 j(j+1)/2)$ derived here must agree with the abstract transfer matrix framework in <code>PhysProof.Constructive.TransferMatrix</code>. The theorem <code>transferMatrix_gap_eq_massGap</code> verifies that the general spectral gap extraction formula $\Delta = -\log(\lambda_1/\lambda_0)$ produces $\Delta = g^2$ when applied to the SU(2) eigenvalues.
+</p>
+
+<p>
+<strong>Positivity benchmark.</strong> The theorem <code>massGap_2D_SUN_pos</code> establishes $\Delta > 0$ unconditionally (given $g > 0$ and $N \geq 1$) without any <code>sorry</code>. This is a machine-checked proof that a non-trivial gauge theory has a strictly positive mass gap — a result of the same logical type as the Clay Millennium Prize problem, albeit in a dimension where the answer is easy.
+</p>
+
+<p>
+<strong>Confinement verification.</strong> The Wilson loop area law provides an independent check: confinement (exponential decay of Wilson loops) is a physical consequence of a mass gap, and both are established here by direct computation.
+</p>
+
+<p>
+With all seven key declarations fully proved, this module demonstrates that the formalization infrastructure — Mathlib's exponential and logarithm libraries, the real number arithmetic tactics, and the positivity automation — is sufficient for complete proofs in exactly solvable gauge theories. The challenge for the 4D theory is not the infrastructure but the analysis: controlling the continuum limit, establishing operator bounds, and proving the spectral gap for an interacting theory with propagating degrees of freedom.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>A. A. Migdal, "Recursion equations in gauge field theories," <em>Phys. Lett. B</em> <strong>69</strong> (1975), 109–112.</li>
+<li>E. Witten, "On quantum gauge theories in two dimensions," <em>Commun. Math. Phys.</em> <strong>141</strong> (1991), 153–209.</li>
+<li>D. Eriksson, "Master Map audit paper," arXiv:2602.0117v2.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

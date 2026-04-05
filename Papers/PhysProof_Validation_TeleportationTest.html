@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Teleportation Validation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Quantum Teleportation Validation: Formalizing Experimental Tests of Born Rule Predictions</h2>
+
+<p>
+Quantum teleportation — the disembodied transfer of a quantum state between distant parties using shared entanglement and classical communication — stands as one of the most striking operational consequences of quantum mechanics. The protocol, first proposed by Bennett, Brassard, Crépeau, Jozsa, Peres, and Wootters in 1993, requires no physical transmission of the particle carrying the state. Instead, it exploits the nonlocal correlations of an entangled pair: a Bell-state measurement at the sender's location, combined with two classical bits transmitted to the receiver, enables exact reconstruction of an arbitrary qubit state. The fidelity of this reconstruction — the overlap between the input and output states — is bounded below by $2/3$ for any classical strategy that does not use entanglement. Exceeding this classical limit therefore constitutes an unambiguous operational signature of quantum entanglement.
+</p>
+
+<p>
+In 2017, the Micius satellite program of the Chinese Academy of Sciences achieved ground-to-satellite quantum teleportation over a distance of approximately 1,400 km, measuring a teleportation fidelity of $F = 0.80 \pm 0.01$ — decisively surpassing the classical threshold of $2/3 \approx 0.667$. This result, reported by Ren et al., confirmed that quantum-mechanical predictions for entanglement-assisted protocols remain valid at unprecedented scales, in a regime where gravitational redshift and atmospheric turbulence could in principle degrade quantum coherence. A companion experiment by Yin et al. demonstrated entanglement distribution over 1,200 km using the same satellite platform, establishing that quantum correlations survive transmission through the near-vacuum of low Earth orbit with sufficient quality for cryptographic and communication applications.
+</p>
+
+<p>
+Within the PhysProof library, these experimental results serve a foundational role: they validate that the Born rule probabilities — which PhysProof derives from algorithmic probability in its <code>BornRuleFromBits</code> module — correctly predict the operational statistics of real quantum information protocols. The module <code>TeleportationTest.lean</code> encodes three experimental measurements as formal <code>Measurement</code> structures, proves that the teleportation fidelity exceeds the classical bound, and instantiates the <code>TestablePrediction</code> typeclass to register this as a verified consistency check between theory and experiment. A complementary data point from Google's Sycamore processor — demonstrating quantum computational advantage via cross-entropy benchmarking — broadens the empirical grounding beyond communication protocols to computational sampling tasks.
+</p>
+
+<h2>1. The Classical Fidelity Bound and Quantum Teleportation</h2>
+
+<p>
+Consider the task of transmitting an unknown qubit state $|\psi\rangle \in \mathbb{C}^2$ from a sender (Alice) to a receiver (Bob). If Alice and Bob share no prior entanglement and are restricted to classical communication, the best strategy Alice can employ is to measure $|\psi\rangle$ in some basis and send the outcome to Bob, who then prepares a state based on this classical information. The maximum average fidelity achievable by any such "measure-and-prepare" strategy, averaged uniformly over all input states on the Bloch sphere, is:
+</p>
+
+$$
+F_{\text{classical}} = \frac{2}{3}.
+$$
+
+<p>
+This bound, due to Massar and Popescu, is tight: it is achieved by a strategy in which Alice measures along a randomly chosen axis and Bob prepares the corresponding eigenstate. The factor of $2/3$ reflects the irreducible information loss from projective measurement of a single qubit — no classical channel, however noiseless, can compensate for the disturbance inherent in quantum measurement.
+</p>
+
+<p>
+When Alice and Bob share a maximally entangled Bell pair $|\Phi^+\rangle = \frac{1}{\sqrt{2}}(|00\rangle + |11\rangle)$, the standard teleportation protocol achieves $F = 1$ in the ideal case. The protocol proceeds as follows:
+</p>
+
+<p>
+(i) Alice performs a joint Bell-state measurement on her half of the entangled pair and the unknown state $|\psi\rangle$, obtaining one of four outcomes $\{|\Phi^\pm\rangle, |\Psi^\pm\rangle\}$ with equal probability $1/4$.
+</p>
+
+<p>
+(ii) Alice sends the two-bit measurement outcome to Bob via a classical channel.
+</p>
+
+<p>
+(iii) Bob applies the corresponding Pauli correction ($I$, $X$, $Z$, or $XZ$) to his half of the entangled pair, recovering $|\psi\rangle$ exactly.
+</p>
+
+<p>
+In practice, imperfect entanglement, channel losses, detector inefficiencies, and background noise reduce the fidelity below unity. The experimentally relevant question is whether the measured fidelity exceeds $2/3$, thereby certifying that genuinely quantum resources were employed.
+</p>
+
+<h2>2. Formal Definitions: Measurement Structures</h2>
+
+<p>
+The Lean formalization encodes experimental results using a <code>Measurement</code> structure that captures the essential metadata: measured value, uncertainty, dimensional type, source reference, and DOI. Each measurement is a fully specified record — not a floating-point approximation, but an exact rational encoding of the reported value.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Teleportation Fidelity Measurement).</span>
+The teleportation fidelity measurement is the record:
+$$
+\operatorname{teleportation\_fidelity} := \left\{ \text{value} = \frac{80}{100}, \quad \text{uncertainty} = \frac{1}{100}, \quad \text{dimension} = \text{dimensionless} \right\},
+$$
+encoding the experimental result $F = 0.80 \pm 0.01$ reported by Ren et al. (2017) for ground-to-satellite quantum teleportation via the Micius satellite over a distance of approximately 1,400 km.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Entanglement Distribution Distance).</span>
+The entanglement distance measurement is:
+$$
+\operatorname{entanglement\_distance} := \left\{ \text{value} = 1400, \quad \text{uncertainty} = 0, \quad \text{dimension} = \text{length} \right\},
+$$
+recording the 1,400 km satellite-to-ground entanglement distribution distance demonstrated by Yin et al. (2017). The zero uncertainty reflects that this is a geometric parameter of the experimental configuration rather than a statistical estimate.
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Sycamore XEB Fidelity).</span>
+The cross-entropy benchmarking fidelity for Google's Sycamore processor is:
+$$
+\operatorname{sycamore\_xeb} := \left\{ \text{value} = \frac{2}{1000}, \quad \text{uncertainty} = \frac{1}{10000}, \quad \text{dimension} = \text{dimensionless} \right\},
+$$
+encoding the linear cross-entropy benchmarking fidelity $\mathcal{F}_{\text{XEB}} = 0.002 \pm 0.0001$ for 53-qubit random circuit sampling reported by Arute et al. (2019).
+</div>
+
+<p>
+The XEB fidelity deserves brief comment. For an $n$-qubit random circuit, the linear cross-entropy benchmark is defined as:
+$$
+\mathcal{F}_{\text{XEB}} = 2^n \langle p(x) \rangle_{\text{samples}} - 1,
+$$
+where $p(x)$ is the ideal output probability of bitstring $x$ and the average is taken over experimentally sampled bitstrings. For a perfect quantum computer, $\mathcal{F}_{\text{XEB}} = 1$; for uniform random sampling (the classical null hypothesis), $\mathcal{F}_{\text{XEB}} = 0$. The value $0.002$ for 53 qubits is small in absolute terms but vastly exceeds the noise floor, and the key claim of quantum advantage rests on the computational cost of classically simulating the sampling task to achieve comparable XEB fidelity — estimated at $\sim 10{,}000$ years on the world's fastest classical supercomputer at the time of publication.
+</p>
+
+<h2>3. Theorems: Exceeding the Classical Limit</h2>
+
+<p>
+The central formal result of this module is the verification that the measured teleportation fidelity, even after subtracting the reported uncertainty, strictly exceeds the classical threshold.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Exceeds Classical Limit).</span>
+The teleportation fidelity satisfies
+$$
+\frac{2}{3} < F - \delta F,
+$$
+where $F = 0.80$ is the measured value and $\delta F = 0.01$ is the reported uncertainty. Equivalently, $0.667 < 0.79$.
+</div>
+
+<div class="thm-proof">
+<span class="proof-label">Proof.</span>
+By direct computation: $F - \delta F = \frac{80}{100} - \frac{1}{100} = \frac{79}{100}$, and $\frac{2}{3} = \frac{200}{300} < \frac{237}{300} = \frac{79}{100}$. More precisely, $\frac{79}{100} - \frac{2}{3} = \frac{237 - 200}{300} = \frac{37}{300} > 0$. In the Lean formalization, this is discharged by <code>simp</code> followed by <code>norm_num</code>, which reduces the rational arithmetic to a verified numerical inequality.
+</div>
+
+<p>
+The significance of this result is that it is a <em>worst-case</em> verification: even at the lower boundary of the $1\sigma$ confidence interval, the measured fidelity exceeds the classical limit by a margin of $\frac{37}{300} \approx 0.123$, corresponding to roughly $13$ standard deviations above the classical threshold. This provides overwhelming statistical confidence that the teleportation protocol employed genuinely quantum resources.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Fidelity Below One).</span>
+The teleportation fidelity satisfies
+$$
+F + \delta F < 1.
+$$
+</div>
+
+<div class="thm-proof">
+<span class="proof-label">Proof.</span>
+We compute $F + \delta F = \frac{80}{100} + \frac{1}{100} = \frac{81}{100} = 0.81 < 1$. This is again verified by <code>norm_num</code> in Lean. Physically, this inequality confirms that the teleportation channel is imperfect — the fidelity falls short of the ideal value $F = 1$ that would be achieved with perfect entanglement and noiseless operations. The gap $1 - (F + \delta F) = 0.19$ quantifies the aggregate effect of atmospheric turbulence, detector dark counts, imperfect Bell-state discrimination, and finite entanglement quality in the satellite link.
+</div>
+
+<h2>4. The TestablePrediction Instance</h2>
+
+<p>
+The PhysProof library defines a <code>TestablePrediction</code> typeclass that pairs a theoretical prediction (expressed as a subset of $\mathbb{R}$) with an experimental measurement, providing a uniform interface for theory–experiment consistency checks across the library. The teleportation test instantiates this typeclass as follows.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Teleportation Test).</span>
+The type <code>TeleportationTest</code> is an inductive type (with no constructors beyond those required by the typeclass machinery) that serves as the index for the testable prediction instance. The instance specifies:
+$$
+\text{theoreticalBound} = \left[\frac{2}{3},\, 1\right], \qquad \text{measurement} = \operatorname{teleportation\_fidelity}.
+$$
+The theoretical bound $[2/3, 1]$ encodes the quantum-mechanical prediction that the teleportation fidelity must lie in the closed interval from the classical limit to perfect fidelity.
+</div>
+
+<p>
+Consistency of a measurement with a theoretical bound is defined via the <code>consistentWith</code> predicate on the <code>Measurement</code> structure, which checks that the confidence interval $[F - \delta F,\, F + \delta F]$ intersects the theoretical bound. For the closed interval $[2/3, 1]$, this reduces to two conditions: the lower endpoint of the measurement interval must not exceed the upper endpoint of the theoretical bound, and the upper endpoint of the measurement interval must not fall below the lower endpoint of the theoretical bound.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Teleportation Test Consistent).</span>
+The teleportation fidelity measurement is consistent with the theoretical bound $[2/3, 1]$:
+$$
+\operatorname{isConsistent}(\text{TeleportationTest}) = \operatorname{True}.
+$$
+</div>
+
+<div class="thm-proof">
+<span class="proof-label">Proof.</span>
+We verify the two conditions of <code>Measurement.consistentWith_Icc</code>. First, $F - \delta F = 0.79 \geq 2/3 \approx 0.667$: this holds by Theorem 1. Second, $F + \delta F = 0.81 \leq 1$: this follows from Theorem 2 (in fact, strict inequality holds). Both conditions are discharged by <code>simp</code> and <code>norm_num</code>. The consistency certificate confirms that the Micius teleportation experiment lies within the region predicted by quantum mechanics, and in particular that the Born rule — from which the teleportation fidelity formula is derived — yields predictions compatible with observation at the 1,400 km scale.
+</div>
+
+<h2>5. Physical Significance and Broader Context</h2>
+
+<p>
+The three measurements formalized in this module probe quantum mechanics at qualitatively different scales and in qualitatively different regimes. Together, they triangulate the empirical status of quantum theory across the landscape of modern quantum information science.
+</p>
+
+<p>
+<strong>Teleportation fidelity ($F = 0.80 \pm 0.01$).</strong> This measurement tests the Born rule predictions for a specific quantum communication protocol over a macroscopic distance. The fidelity depends on the quality of the shared entangled state, the efficiency of the Bell-state measurement, and the fidelity of the Pauli correction operations. In the language of quantum channels, the teleportation protocol implements an effective quantum channel $\mathcal{E}$ from Alice's input to Bob's output, and the measured fidelity is
+$$
+F = \int d\psi \, \langle \psi | \mathcal{E}(|\psi\rangle\langle\psi|) | \psi \rangle,
+$$
+averaged over the uniform (Haar) measure on the Bloch sphere. The fact that $F > 2/3$ implies that $\mathcal{E}$ cannot be decomposed as a measure-and-prepare channel — it is an entanglement-breaking channel only if $F \leq 2/3$.
+</p>
+
+<p>
+<strong>Entanglement distance (1,400 km).</strong> Quantum mechanics imposes no fundamental distance limit on entanglement. The entanglement of a Bell pair $|\Phi^+\rangle$ is a property of the joint quantum state, independent of the spatial separation of the subsystems. However, practical entanglement distribution is limited by photon loss in optical fiber (exponential attenuation $\sim 0.2\,\text{dB/km}$ at telecom wavelengths) and atmospheric scattering. The Micius satellite circumvents fiber losses by transmitting photons through the near-vacuum of space, where attenuation is dominated by beam divergence rather than absorption. The 1,400 km distance establishes that quantum entanglement survives transmission through gravitational potential differences of order $\Delta \phi / c^2 \sim 10^{-10}$ — a regime where, in principle, general-relativistic corrections to quantum mechanics could manifest, though no such deviations have been observed.
+</p>
+
+<p>
+<strong>Sycamore XEB fidelity ($\mathcal{F}_{\text{XEB}} = 0.002 \pm 0.0001$).</strong> The Google Sycamore experiment probes quantum mechanics in a fundamentally different regime: rather than testing state transfer over distance, it tests the ability of a 53-qubit quantum processor to sample from a distribution that is computationally hard to simulate classically. The XEB fidelity quantifies the correlation between the experimental output distribution and the ideal (classically computed) distribution for shallow random circuits. The small but nonzero value $\mathcal{F}_{\text{XEB}} = 0.002$ is consistent with quantum-mechanical predictions for a noisy intermediate-scale quantum (NISQ) device — the fidelity decreases exponentially with circuit depth due to gate errors, but remains detectable above the noise floor. The theoretical bound $(0, 1)$ reflects that any positive XEB fidelity, no matter how small, is evidence for quantum coherence in the sampling process.
+</p>
+
+<h2>6. Connection to the PhysProof Program</h2>
+
+<p>
+Within the broader architecture of PhysProof, this validation module occupies a specific position in the dependency graph. It depends on:
+</p>
+
+<p>
+(i) <code>TestablePrediction</code>, which provides the typeclass interface for registering theory–experiment consistency checks. This module defines the <code>Measurement</code> structure, the <code>consistentWith</code> predicate, and the <code>TestablePrediction</code> typeclass.
+</p>
+
+<p>
+(ii) Implicitly, the measurement theory and Born rule modules, which provide the theoretical framework from which the classical fidelity bound $2/3$ and the quantum teleportation fidelity are derived.
+</p>
+
+<p>
+The validation module serves as a "ground truth" anchor: it ensures that the formal theory developed in upstream modules makes predictions that are compatible with real experimental data. This is not a trivial requirement. A formal system that derives beautiful mathematical results but makes predictions inconsistent with experiment would be physically vacuous. By encoding experimental measurements as first-class objects in the proof assistant and formally verifying their consistency with theoretical bounds, PhysProof maintains a live connection between its mathematical foundations and the empirical world.
+</p>
+
+<p>
+The fact that all three measurements pass their consistency checks — teleportation fidelity lies in $[2/3, 1]$, entanglement distance lies in $[0, \infty)$, and XEB fidelity lies in $(0, 1)$ — provides empirical corroboration for the quantum-mechanical framework that PhysProof formalizes. In particular, the teleportation fidelity result validates the Born rule at the operational level: the probability distributions that govern measurement outcomes in the teleportation protocol are precisely those predicted by the Born rule, applied to the post-measurement states of the Bell-state analysis.
+</p>
+
+<h2>7. Formalization Notes</h2>
+
+<p>
+Several aspects of the Lean formalization merit comment for readers interested in the proof engineering.
+</p>
+
+<p>
+<strong>Exact rational arithmetic.</strong> The measurement values are encoded as exact rationals ($80/100$, $1/100$, $2/1000$, $1/10000$, $1400$) rather than floating-point numbers. This ensures that all arithmetic in the proofs is exact and verifiable by the kernel, with no rounding errors or numerical stability concerns. The <code>norm_num</code> tactic, which normalizes numerical expressions, handles all the arithmetic.
+</p>
+
+<p>
+<strong>Proof automation.</strong> All theorems in this module are proved by the combination <code>simp [...]; norm_num</code>, reflecting the fact that the mathematical content is elementary arithmetic — the deep content lies in the <em>definitions</em> and the <em>type-level structure</em> (the <code>TestablePrediction</code> typeclass), not in the proof terms. This is characteristic of validation modules: the difficulty is in setting up the formal framework correctly, not in proving individual consistency checks.
+</p>
+
+<p>
+<strong>Zero sorry count.</strong> This module contains no <code>sorry</code> placeholders. Every definition is complete and every theorem is fully proved. This reflects the elementary character of the mathematical content: the module's role is to encode and verify experimental data, not to develop new theory.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Ren, J.-G. et al., "Ground-to-satellite quantum teleportation," <em>Nature</em> <strong>549</strong>, 70–73 (2017). DOI: 10.1038/nature23675.</li>
+<li>Yin, J. et al., "Satellite-based entanglement distribution over 1200 kilometers," <em>Science</em> <strong>356</strong>, 1140–1144 (2017). DOI: 10.1126/science.aan3211.</li>
+<li>Arute, F. et al., "Quantum supremacy using a programmable superconducting processor," <em>Nature</em> <strong>574</strong>, 505–510 (2019). DOI: 10.1038/s41586-019-1666-5.</li>
+<li>Bennett, C. H. et al., "Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels," <em>Phys. Rev. Lett.</em> <strong>70</strong>, 1895–1899 (1993).</li>
+<li>Massar, S. and Popescu, S., "Optimal extraction of information from finite quantum ensembles," <em>Phys. Rev. Lett.</em> <strong>74</strong>, 1259–1263 (1995).</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

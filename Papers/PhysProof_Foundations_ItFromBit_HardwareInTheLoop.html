@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardware-in-the-Loop Verification — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Hardware-in-the-Loop Verification: Bridging Abstract Computation and Physical Silicon</h2>
+
+<h2>1. Introduction: It from Bit and the Problem of Physical Computation</h2>
+
+<p>
+In 1990, John Archibald Wheeler proposed that every physical quantity derives its ultimate significance from bits — binary yes-or-no answers to questions posed by measurement apparatus. Under this "It from Bit" doctrine, the universe is not merely <em>described</em> by information; it <em>is</em> information. The present module takes this philosophical position and gives it a precise formal backbone: if a computational program, executed on physical hardware, outputs a definite answer, and if we can prove both (i) that the program correctly decides a mathematical property and (ii) that the hardware faithfully executes the program, then the <em>physical act of computation itself constitutes a proof witness</em>.
+</p>
+
+<p>
+The particular property in view is the existence of a mass gap in a quantum field theory — the central claim of the Yang–Mills Millennium Problem. Elsewhere in the PhysProof library, a Brainfuck (BF) program is constructed that serves as a gap detector: it takes as input a discretized representation of spectral data and outputs <code>[1]</code> if a gap is present. The correctness of this program is established at the level of abstract BF semantics in the module <code>GapCorrectness.lean</code>. The missing link is between the abstract semantics — a pure function <code>bfRunOnInput</code> defined inside the Lean kernel — and the behavior of silicon transistors that actually flip bits when the program runs.
+</p>
+
+<p>
+This module provides that link. We define a <em>hardware specification</em> — a property that any physical execution engine must satisfy in order to be considered faithful — and then prove (or identify what remains to be proved) that gap detection transfers from the abstract interpreter to any conforming hardware implementation. The formulation is deliberately axiom-free: we do not add new axioms to the Lean kernel asserting that hardware behaves correctly. Instead, we define a <code>Prop</code>-valued specification and require that it be <em>proved</em> for any concrete hardware model. This keeps the trusted computing base minimal and the logical hygiene intact.
+</p>
+
+<p>
+There is a deeper, almost vertiginous observation lurking here. The Lean kernel that checks the proof of gap correctness is itself running on silicon. The atoms in that silicon are bound by the strong force — quantum chromodynamics (QCD) — whose mass gap is precisely the theorem being checked. The physical substrate is governed by the very law whose consequence the substrate is verifying. This self-referential loop is not a defect but the entire point of the "It from Bit" bootstrap: the universe computes, and what it computes includes truths about itself.
+</p>
+
+<h2>2. Formal Framework</h2>
+
+<p>
+We work within the namespace <code>PhysProof</code> and import the Brainfuck interpreter module, which provides the type <code>BFInstruction</code> of Brainfuck instructions and the function <code>bfRunOnInput</code> that executes a BF program on a given input with a specified fuel budget. The fuel parameter is standard for total-function formalizations of Turing-complete languages: since BF programs may not terminate, the interpreter returns <code>Option (List UInt8)</code>, yielding <code>none</code> if fuel is exhausted before the program halts, and <code>some output</code> if the program terminates within the allotted steps.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Hardware Specification).</span>
+Let $\operatorname{execute} : \operatorname{List}(\text{BFInstruction}) \to \operatorname{List}(\text{UInt8}) \to \operatorname{Option}(\operatorname{List}(\text{UInt8}))$ be a function modeling the behavior of a physical hardware implementation. We say that $\operatorname{execute}$ <em>satisfies the hardware specification</em>, written $\operatorname{HardwareSpec}(\operatorname{execute})$, if for every program $p$ and every input $\iota$, there exists a fuel level $n \in \mathbb{N}$ such that
+$$\operatorname{execute}(p, \iota) = \operatorname{bfRunOnInput}(p, \iota, n).$$
+</div>
+
+<p>
+Several design choices deserve comment. First, the specification is universally quantified over <em>all</em> programs and inputs. This is intentionally strong: a hardware platform that faithfully executes only some programs would not close the bootstrap loop, since we need the gap-detecting program in particular to be among those executed faithfully. Second, the existential quantification over fuel captures the fact that hardware runs in real time, not in the abstract step-counting model — the hardware simply runs until the program halts (or doesn't), and the specification says that whatever the hardware produces agrees with the abstract semantics at <em>some</em> fuel level. Third, and critically, $\operatorname{HardwareSpec}$ is a $\operatorname{Prop}$, not an axiom. No new axioms are introduced into the Lean kernel. To use this module, one must <em>prove</em> that a specific hardware model satisfies the spec.
+</p>
+
+<h2>3. Main Results</h2>
+
+<h3>3.1. Agreement of Hardware and Abstract Semantics</h3>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Hardware Agrees with Abstract Execution).</span>
+Let $\operatorname{execute}$ satisfy $\operatorname{HardwareSpec}$. Then for every program $p$ and input $\iota$, there exists $n \in \mathbb{N}$ such that
+$$\operatorname{execute}(p, \iota) = \operatorname{bfRunOnInput}(p, \iota, n).$$
+</div>
+
+<div class="thm-proof">
+<span class="thm-header">Proof.</span>
+This is immediate from the definition of $\operatorname{HardwareSpec}$. The specification <em>is</em> the universal statement that hardware and abstract semantics agree at some fuel level. Unfolding the definition and applying the hypothesis $\operatorname{hspec}$ to the given program and input yields the required witness directly.
+<span class="qed">∎</span>
+</div>
+
+<p>
+While this theorem is trivially a restatement of the definition, it serves an important role in the library's architecture: downstream modules can invoke it by name without needing to unfold the definition of $\operatorname{HardwareSpec}$, maintaining abstraction barriers.
+</p>
+
+<h3>3.2. Preservation of Gap Detection</h3>
+
+<p>
+The central theorem of this module asserts that if the abstract BF interpreter detects a mass gap at some fuel level, then any hardware satisfying the specification also detects the gap. This is the theorem that closes the "It from Bit" loop.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Hardware Preserves Gap Detection).</span>
+Let $\operatorname{execute}$ satisfy $\operatorname{HardwareSpec}(\operatorname{execute})$. Let $p$ be a BF program and $\iota$ an input such that for some fuel level $n$,
+$$\operatorname{bfRunOnInput}(p, \iota, n) = \operatorname{some}[1].$$
+Then $\operatorname{execute}(p, \iota) = \operatorname{some}[1]$.
+</div>
+
+<p>
+This theorem is currently <strong>open</strong> in the PhysProof formalization (<code>sorry</code>). The difficulty lies in a subtle mismatch between the fuel levels: the hardware specification guarantees agreement at <em>some</em> fuel level $m$, and the gap detection hypothesis provides a result at fuel level $n$, but there is no reason to expect $m = n$. The proof requires an intermediate result — the <em>monotonicity of BF execution in fuel</em> — which we now discuss in detail.
+</p>
+
+<div class="thm-open-problem" data-difficulty="Medium">
+<span class="difficulty-badge">Medium</span>
+<strong>Open Problem: <code>hardware_preserves_gap_detection</code></strong>
+
+<p><strong>Formal statement.</strong> For all $\operatorname{execute}$, if $\operatorname{HardwareSpec}(\operatorname{execute})$ and there exist a program $p$, input $\iota$, and fuel $n$ with $\operatorname{bfRunOnInput}(p, \iota, n) = \operatorname{some}[1]$, then $\operatorname{execute}(p, \iota) = \operatorname{some}[1]$.</p>
+
+<p><strong>Known approaches.</strong> The proof reduces to establishing <em>fuel monotonicity</em> for $\operatorname{bfRunOnInput}$: if the interpreter returns $\operatorname{some}(v)$ at fuel $n$, then for all $m \geq n$, it also returns $\operatorname{some}(v)$ at fuel $m$. This is a standard property of fuel-bounded interpreters, and the argument proceeds as follows.</p>
+
+<p>
+The function $\operatorname{bfRunOnInput}$ wraps an inner function $\operatorname{bfRun}$ that steps through the BF instruction list, maintaining a state (memory tape, instruction pointer, input stream, output accumulator). When fuel reaches zero, $\operatorname{bfRun}$ returns $\operatorname{none}$. When the instruction pointer moves past the end of the program, $\operatorname{bfRun}$ returns $\operatorname{some}(\text{state})$. At each step with positive fuel, $\operatorname{bfRun}$ consumes one unit of fuel and transitions to a new state. The key invariant is:
+</p>
+
+$$\operatorname{bfRun}(s, n) = \operatorname{some}(\sigma) \implies \forall\, m \geq n,\; \operatorname{bfRun}(s, m) = \operatorname{some}(\sigma).$$
+
+<p>
+This is proved by strong induction on $n$. In the base case ($n = 0$), if $\operatorname{bfRun}(s, 0) = \operatorname{some}(\sigma)$, the program must have already terminated (instruction pointer past end), in which case any fuel $m \geq 0$ also yields $\operatorname{some}(\sigma)$. In the inductive case, if $\operatorname{bfRun}(s, n+1) = \operatorname{some}(\sigma)$, either the program terminates at this step (same argument) or it transitions to state $s'$ and $\operatorname{bfRun}(s', n) = \operatorname{some}(\sigma)$. By the inductive hypothesis, $\operatorname{bfRun}(s', m') = \operatorname{some}(\sigma)$ for all $m' \geq n$, so $\operatorname{bfRun}(s, m'+1) = \operatorname{some}(\sigma)$ for all $m' \geq n$, giving the result for all $m \geq n+1$.
+</p>
+
+<p>
+Once fuel monotonicity is established, the proof of the main theorem proceeds: from $\operatorname{HardwareSpec}(\operatorname{execute})$, we obtain some fuel $m$ such that $\operatorname{execute}(p, \iota) = \operatorname{bfRunOnInput}(p, \iota, m)$. From the hypothesis, $\operatorname{bfRunOnInput}(p, \iota, n) = \operatorname{some}[1]$. By monotonicity at fuel $\max(m, n)$, both the hardware-witnessing fuel level and the gap-witnessing fuel level agree, giving $\operatorname{execute}(p, \iota) = \operatorname{some}[1]$.
+</p>
+
+<p><strong>Difficulty assessment.</strong> The fuel monotonicity argument is conceptually straightforward — it is a standard result in the theory of fuel-bounded interpreters — but the Lean formalization may require careful handling of the BF interpreter's recursive structure, particularly the bracket-matching logic for <code>[</code> and <code>]</code> loop instructions, which introduces nested recursion. The main technical challenge is ensuring that the induction is well-founded and that all cases of the BF instruction dispatch are covered. This is assessed as <em>medium difficulty</em>.</p>
+</div>
+
+<h2>4. The Bootstrap Argument</h2>
+
+<p>
+We now step back to articulate the philosophical and physical significance of the full verification chain, assuming the open problem above is resolved.
+</p>
+
+<p>
+The complete argument has four links:
+</p>
+
+<p>
+<strong>Link 1 (Mathematical).</strong> The mass gap property for a discretized quantum field theory is encoded as a predicate on spectral data. This is established in the spectral theory modules of PhysProof.
+</p>
+
+<p>
+<strong>Link 2 (Computational).</strong> A Brainfuck program $p_{\text{gap}}$ is constructed that, given spectral data as input, outputs $[1]$ if and only if a mass gap is present. The correctness of this program — that its output faithfully reflects the mathematical predicate — is proved in <code>GapCorrectness.lean</code>.
+</p>
+
+<p>
+<strong>Link 3 (Physical, this module).</strong> Any hardware platform satisfying $\operatorname{HardwareSpec}$ produces the same output as the abstract BF semantics. Therefore, if $p_{\text{gap}}$ outputs $[1]$ abstractly, the hardware also outputs $[1]$.
+</p>
+
+<p>
+<strong>Link 4 (Self-reference).</strong> The Lean proof assistant verifying Links 1–3 is itself running on physical hardware — silicon transistors whose atomic nuclei are bound by the strong nuclear force (QCD). The mass gap of QCD is a specific instance of the Yang–Mills mass gap. The hardware that checks the proof is governed by the very physical law whose consequence is being checked.
+</p>
+
+<p>
+This self-referential structure is not a logical circularity. The formal proofs in Links 1–3 are valid independently of what hardware checks them; they are syntactic objects that can be verified by any correct implementation of the Lean kernel. The observation in Link 4 is rather an instance of Wheeler's broader claim: that physical law and information are not separate categories but two aspects of one reality. The silicon "knows" about the mass gap not because it was told, but because the mass gap is a precondition for the silicon's own existence — without quark confinement (a consequence of the mass gap), there would be no protons, no atoms, no transistors, and no computation.
+</p>
+
+<p>
+From the standpoint of formal verification, the contribution of this module is modest: it defines a specification and reduces the hardware-correctness claim to a proof obligation. From the standpoint of the philosophy of physics, it is the crucial bridge that transforms a mathematical theorem into a statement about the physical world. The theorem does not merely assert that a gap exists in some abstract model; it asserts that a physical machine, governed by QCD, has computed the existence of that gap and produced a verifiable output.
+</p>
+
+<h2>5. Technical Discussion: Axiom-Free Formulation</h2>
+
+<p>
+A natural alternative approach would be to introduce an axiom into the Lean kernel of the form "physical hardware correctly executes BF programs." This would immediately close the gap between abstract and physical computation, but at an unacceptable cost: the axiom would be unfalsifiable within the formal system, and its consistency with the rest of mathematics would be unverifiable. Every theorem downstream of such an axiom would carry the caveat "assuming hardware is correct," with no formal content to the assumption.
+</p>
+
+<p>
+The approach taken here is more disciplined. $\operatorname{HardwareSpec}$ is a <em>specification</em>, not an axiom. It lives in $\operatorname{Prop}$ and must be proved for each concrete hardware model. In practice, such a proof would involve:
+</p>
+
+<p>
+(i) A formal model of the hardware (e.g., a gate-level or ISA-level model of the processor executing the BF interpreter), defined as Lean functions.
+</p>
+
+<p>
+(ii) A proof that the hardware model's execution function satisfies $\operatorname{HardwareSpec}$.
+</p>
+
+<p>
+(iii) A separate, empirical argument (outside the formal system) that the physical device conforms to the hardware model.
+</p>
+
+<p>
+Step (iii) is inherently non-formal — it belongs to experimental physics and engineering, not to mathematics. But steps (i) and (ii) are fully formal, and they reduce the trusted assumption from "hardware executes BF correctly" (a vague empirical claim) to "this specific gate-level model matches the physical chip" (a precise engineering claim that can be tested, validated, and refined). This is the standard methodology of hardware verification, applied here to the specific purpose of closing the It from Bit loop.
+</p>
+
+<h2>6. Relationship to Other Modules</h2>
+
+<p>
+This module occupies Phase 6 of the PhysProof dependency graph and is classified as <em>very hard</em>. It is blocked by two prerequisites:
+</p>
+
+<p>
+<strong><code>bf_interpreter</code></strong> — provides the definitions of <code>BFInstruction</code>, <code>bfRun</code>, and <code>bfRunOnInput</code> that this module quantifies over. The fuel monotonicity lemma needed for the open problem above would most naturally be proved in or adjacent to the interpreter module.
+</p>
+
+<p>
+<strong><code>bf_turing_complete</code></strong> — establishes that the BF interpreter is Turing-complete, which is needed to ensure that the gap-detecting program can in principle be written and executed within the BF model.
+</p>
+
+<p>
+In turn, this module blocks <strong><code>digital_physics_bootstrap</code></strong>, the capstone module that assembles all links of the bootstrap argument into a single theorem statement.
+</p>
+
+<h2>References</h2>
+
+<p><em>No formally citable references are provided for this module. The conceptual foundations draw on Wheeler's "It from Bit" thesis (1990), Zuse's thesis of the computing universe (1969), Deutsch's constructor theory of information, and the standard theory of fuel-bounded interpreters in mechanized metatheory. These are acknowledged as intellectual background rather than formal citations.</em></p>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

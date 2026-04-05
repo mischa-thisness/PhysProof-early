@@ -81,321 +81,262 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Tempered Distributions</h2>
-<h2 style="font-size:1.1em; font-weight:normal; margin-top:-0.5em; color:#555;">Continuous Linear Functionals on Schwartz Space and Their Role in Quantum Field Theory</h2>
+<h2>Tempered Distributions: The Analytic Foundation of Quantum Fields</h2>
 
 <p>
-In the passage from classical to quantum field theory, the notion of a "field at a point" $\phi(x)$ becomes mathematically untenable. A quantum field is not a function of spacetime but rather an <em>operator-valued distribution</em>: it assigns to each smooth, rapidly decreasing test function $f \in \mathcal{S}(\mathbb{R}^n)$ an unbounded operator $\phi(f)$ on Hilbert space. The correct framework for making this precise is the theory of <em>tempered distributions</em>&mdash;the continuous linear functionals on the Schwartz space $\mathcal{S}(\mathbb{R}^n)$&mdash;introduced by Laurent Schwartz in his monumental <em>Théorie des distributions</em> (1950&ndash;1951) and placed at the center of axiomatic quantum field theory by Wightman in the 1950s.
+In the passage from classical to quantum field theory, one encounters an immediate mathematical obstruction: quantum fields are not functions. A classical field $\phi(x)$ assigns a value to each spacetime point $x \in \mathbb{R}^4$, but a quantum field $\hat{\phi}(x)$ — if naïvely defined as an operator at a point — leads to divergences that cannot be controlled. The resolution, due to Wightman and Gårding, is to "smear" the field against test functions: for each $f$ in a suitable test function space, $\hat{\phi}(f) = \int \hat{\phi}(x) f(x)\, dx$ is a well-defined (unbounded) operator on Hilbert space. The quantum field $\hat{\phi}$ is thus not a function but a <em>distribution</em> — a continuous linear functional on a space of test functions — that happens to take values in the operators on a Hilbert space.
 </p>
 
 <p>
-Why tempered, and not merely distributional? The answer lies in the Fourier transform. The Schwartz space is the unique natural domain on which the Fourier transform acts as a topological automorphism, and by duality this automorphism extends to $\mathcal{S}'(\mathbb{R}^n)$. This extension is indispensable for the spectral condition (Wightman axiom W4): the requirement that the joint energy-momentum spectrum of a quantum field theory be confined to the closed forward light cone $\overline{V}^+$ is formulated as a support condition on the Fourier transforms of the Wightman $n$-point functions. Without temperedness, these Fourier transforms need not exist, and the spectral condition&mdash;including the mass gap&mdash;cannot even be stated.
+But which test function space? The choice is dictated by physics. The spectral condition (Wightman axiom W4) requires that the Fourier transforms of correlation functions have support in the forward light cone $\overline{V}^+ = \{p \in \mathbb{R}^4 : p^0 \geq 0,\; p^\mu p_\mu \geq 0\}$. For this to make sense, the distributions in question must possess Fourier transforms — and crucially, those Fourier transforms must again be distributions of the same type, so that support conditions can be stated. This singles out the <em>tempered distributions</em> $\mathcal{S}'(\mathbb{R}^n)$: the continuous dual of the Schwartz space $\mathcal{S}(\mathbb{R}^n)$ of rapidly decreasing smooth functions. The Fourier transform is an automorphism of $\mathcal{S}(\mathbb{R}^n)$, hence by duality it extends to an automorphism of $\mathcal{S}'(\mathbb{R}^n)$, and the spectral condition becomes a precise mathematical statement.
 </p>
 
 <p>
-This module of the PhysProof library formalizes $\mathcal{S}'(\mathbb{R}^n)$ in Lean 4, following the treatments of Reed and Simon [1], Hörmander [3], and Rudin [2]. The space of tempered distributions is defined as the topological dual of the Schwartz space via Mathlib's <code>ContinuousLinearMap</code> type. Three fundamental constructions are then carried out: the Dirac delta distribution $\delta_{x_0}$ as point evaluation, regular distributions $T_f$ arising from polynomially bounded functions via integration, and the distributional derivative $\partial T / \partial x_i$ by duality. A fourth construction&mdash;the Fourier transform on real-valued $\mathcal{S}'$&mdash;remains open due to an intrinsic type-theoretic obstacle: the Fourier kernel $e^{-2\pi i \langle x, \xi \rangle}$ is complex-valued, so the transform naturally maps real distributions to complex ones. Mathlib's framework provides a sorry-free complex Fourier transform on $\mathcal{S}'(\mathbb{R}^n, \mathbb{C})$, which is the mathematically correct setting.
+This module formalizes $\mathcal{S}'(\mathbb{R}^n)$ in Lean 4 as part of the PhysProof library's path toward the Yang–Mills existence and mass gap problem. It defines both real-valued and complex-valued tempered distributions, constructs the Dirac delta distribution and the embedding of polynomially bounded functions as regular distributions, formalizes the distributional derivative, and provides the Fourier transform on $\mathcal{S}'(\mathbb{R}^n, \mathbb{C})$ via Mathlib's existing infrastructure. All five principal declarations in this module are proved without <code>sorry</code>.
 </p>
 
-<h2>1. Definitions</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Tempered Distribution).</span>
-A <em>tempered distribution</em> on $\mathbb{R}^n$ is a continuous linear functional on the Schwartz space $\mathcal{S}(\mathbb{R}^n)$. The space of all tempered distributions is
-$$\mathcal{S}'(\mathbb{R}^n) \;=\; \bigl\{ T : \mathcal{S}(\mathbb{R}^n) \to \mathbb{R} \;\big|\; T \text{ is continuous and linear} \bigr\}.$$
-In the Lean formalization, this is the type abbreviation
-$$\operatorname{TemperedDistribution}(n) \;:=\; \mathcal{S}(\mathbb{R}^n) \to_{L[\mathbb{R}]} \mathbb{R},$$
-where $\to_{L[\mathbb{R}]}$ denotes Mathlib's <code>ContinuousLinearMap</code> over $\mathbb{R}$.
-</div>
+<h2>1. The Space of Tempered Distributions</h2>
 
 <p>
-Continuity here is with respect to the Fréchet topology on $\mathcal{S}(\mathbb{R}^n)$ defined by the family of seminorms
-$$\|\varphi\|_{\alpha,\beta} \;=\; \sup_{x \in \mathbb{R}^n} \bigl| x^\alpha \, D^\beta \varphi(x) \bigr|$$
-for multi-indices $\alpha, \beta$. A linear functional $T$ is continuous if and only if there exist $C > 0$ and $k, m \in \mathbb{N}$ such that
-$$|T(\varphi)| \;\leq\; C \sum_{|\alpha| \leq k,\, |\beta| \leq m} \|\varphi\|_{\alpha,\beta}$$
-for all $\varphi \in \mathcal{S}(\mathbb{R}^n)$ [1, Ch. V].
+We work throughout over the Euclidean space $\mathbb{R}^n$, realized in Lean as <code>EuclideanSpace ℝ (Fin n)</code>. The Schwartz space $\mathcal{S}(\mathbb{R}^n)$ is formalized in a companion module as the space of smooth functions all of whose derivatives decay faster than any polynomial; see the PhysProof module <code>SchwartzSpace</code> for details.
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Complex-Valued Tempered Distribution).</span>
-A <em>complex-valued tempered distribution</em> is a continuous $\mathbb{R}$-linear map from $\mathcal{S}(\mathbb{R}^n)$ to $\mathbb{C}$:
-$$\mathcal{S}'(\mathbb{R}^n, \mathbb{C}) \;=\; \bigl\{ T : \mathcal{S}(\mathbb{R}^n) \to \mathbb{C} \;\big|\; T \text{ is continuous and } \mathbb{R}\text{-linear} \bigr\}.$$
-These arise naturally in quantum field theory: for domain vectors $\Phi, \Psi$ in the Hilbert space $\mathcal{H}$ and an operator-valued distribution $\phi$, the map $f \mapsto \langle \Phi, \phi(f) \Psi \rangle$ is a complex-valued tempered distribution. The Wightman $n$-point functions
-$$\mathcal{W}_n(f_1, \ldots, f_n) \;=\; \langle \Omega, \phi(f_1) \cdots \phi(f_n) \Omega \rangle$$
-are built from such objects.
+<span class="thm-keyword">Definition 1</span> (Tempered Distribution).
+A <em>tempered distribution</em> on $\mathbb{R}^n$ is a continuous $\mathbb{R}$-linear functional on the Schwartz space:
+$$\mathcal{S}'(\mathbb{R}^n) \;=\; \mathcal{S}(\mathbb{R}^n) \to_{L}[\mathbb{R}] \mathbb{R},$$
+i.e., an element of the continuous dual $\operatorname{Hom}_{\text{cont}}(\mathcal{S}(\mathbb{R}^n), \mathbb{R})$. In Lean, this is the type abbreviation
+$$\texttt{TemperedDistribution}(n) \;:=\; \texttt{SchwartzSpace}\; n \;\to_{L}[\mathbb{R}]\; \mathbb{R}.$$
 </div>
 
 <p>
-The formalization defines this as <code>TemperedDistributionC(n) := SchwartzSpace n →L[ℝ] ℂ</code>. The $\mathbb{R}$-linearity (rather than $\mathbb{C}$-linearity) reflects the fact that the underlying Schwartz space is real-valued. For the fully complex theory, particularly for Fourier analysis on $\mathcal{S}'$, the Mathlib type <code>SchwartzMap.TemperedDistribution</code> provides $\mathbb{C}$-linear maps $\mathcal{S}(E, \mathbb{C}) \to_{L_{\mathrm{pt}}[\mathbb{C}]} F$, which is the appropriate setting for the Fourier transform.
+The continuity here is with respect to the Fréchet topology on $\mathcal{S}(\mathbb{R}^n)$ defined by the seminorms
+$$\|\varphi\|_{\alpha,\beta} \;=\; \sup_{x \in \mathbb{R}^n} |x^\alpha \, \partial^\beta \varphi(x)|,$$
+where $\alpha, \beta$ range over multi-indices. A linear functional $T : \mathcal{S}(\mathbb{R}^n) \to \mathbb{R}$ is continuous if and only if there exist $C > 0$ and $N, M \in \mathbb{N}$ such that
+$$|T(\varphi)| \;\leq\; C \sum_{|\alpha| \leq N,\, |\beta| \leq M} \|\varphi\|_{\alpha,\beta}$$
+for all $\varphi \in \mathcal{S}(\mathbb{R}^n)$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition 2</span> (Complex-Valued Tempered Distribution).
+A <em>complex-valued tempered distribution</em> is a continuous $\mathbb{R}$-linear map from the (real) Schwartz space to $\mathbb{C}$:
+$$\mathcal{S}'(\mathbb{R}^n, \mathbb{C}) \;=\; \mathcal{S}(\mathbb{R}^n) \to_{L}[\mathbb{R}] \mathbb{C}.$$
+In Lean: $\texttt{TemperedDistributionC}(n) := \texttt{SchwartzSpace}\; n \;\to_{L}[\mathbb{R}]\; \mathbb{C}$.
+</div>
+
+<p>
+The choice of $\mathbb{R}$-linearity (rather than $\mathbb{C}$-linearity) reflects the fact that the domain $\mathcal{S}(\mathbb{R}^n)$ consists of real-valued functions. Complex-valued tempered distributions arise naturally in quantum field theory: if $\hat{\phi}$ is an operator-valued distribution and $\Omega$ is the vacuum vector, then the Wightman two-point function $f \mapsto \langle \Omega, \hat{\phi}(f)\Omega \rangle$ is a complex-valued tempered distribution. For the fully complex theory with native Fourier transform support, the formalization delegates to Mathlib's <code>TemperedDistribution E F</code>, which maps $\mathcal{S}(E, \mathbb{C}) \to_{L,\text{pt}}[\mathbb{C}] F$.
 </p>
 
 <h2>2. The Dirac Delta Distribution</h2>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Dirac Delta).</span>
-For $x_0 \in \mathbb{R}^n$, the <em>Dirac delta distribution</em> at $x_0$ is the tempered distribution
+<span class="thm-keyword">Definition 3</span> (Dirac Delta).
+For each $x_0 \in \mathbb{R}^n$, the <em>Dirac delta distribution at $x_0$</em> is the tempered distribution
 $$\delta_{x_0}(\varphi) \;=\; \varphi(x_0), \qquad \varphi \in \mathcal{S}(\mathbb{R}^n).$$
 </div>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Continuity of Point Evaluation).</span>
-For each $x_0 \in \mathbb{R}^n$, the map $\varphi \mapsto \varphi(x_0)$ is a continuous linear functional on $\mathcal{S}(\mathbb{R}^n)$, and hence $\delta_{x_0} \in \mathcal{S}'(\mathbb{R}^n)$.
-</div>
-
-<div class="thm-proof">
 <p>
-Linearity is immediate. For continuity, observe that any Schwartz function $\varphi$ satisfies the pointwise bound
-$$|\varphi(x)| \;\leq\; \|\varphi\|_{0,0} \;=\; \sup_{y \in \mathbb{R}^n} |\varphi(y)|$$
-for all $x \in \mathbb{R}^n$, where $\|\cdot\|_{0,0}$ is the zeroth Schwartz seminorm. In particular $|\delta_{x_0}(\varphi)| = |\varphi(x_0)| \leq \|\varphi\|_{0,0}$, which shows that $\delta_{x_0}$ is bounded with respect to a single seminorm and hence continuous.
+That $\delta_{x_0}$ is well-defined (i.e., that point evaluation is a continuous linear functional on $\mathcal{S}(\mathbb{R}^n)$) requires a proof. The key estimate is:
 </p>
-<p>
-In the Lean formalization, the proof factors through Mathlib's embedding of Schwartz functions into bounded continuous functions. Since every $\varphi \in \mathcal{S}(\mathbb{R}^n)$ is bounded and continuous, the map $\operatorname{toBoundedContinuousFunction} : \mathcal{S}(\mathbb{R}^n) \to C_b(\mathbb{R}^n)$ is a continuous linear map. Point evaluation $\operatorname{eval}_{x_0} : C_b(\mathbb{R}^n) \to \mathbb{R}$ is continuous on $C_b$ with operator norm 1. The Dirac delta is the composition
-$$\delta_{x_0} \;=\; \operatorname{eval}_{x_0} \circ \operatorname{toBoundedContinuousFunction},$$
-which is continuous as the composition of continuous linear maps.
-</p>
-</div>
-
-<h2>3. Regular Distributions from Polynomially Bounded Functions</h2>
-
-<p>
-Not every tempered distribution arises from a classical function, but a large and important class does. If $f : \mathbb{R}^n \to \mathbb{R}$ is continuous and has at most polynomial growth, then the formula $T_f(\varphi) = \int_{\mathbb{R}^n} f(x) \varphi(x) \, dx$ defines a tempered distribution. The key analytical challenge is proving that the integral converges and that the resulting map is continuous on $\mathcal{S}(\mathbb{R}^n)$.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Polynomial Growth).</span>
-A continuous function $f : \mathbb{R}^n \to \mathbb{R}$ has <em>polynomial growth of order $N$</em> if there exist $C \geq 0$ and $N \in \mathbb{N}$ such that
-$$\|f(x)\| \;\leq\; C \, (1 + \|x\|)^N \qquad \text{for all } x \in \mathbb{R}^n.$$
-</div>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (Integrability of Product).</span>
-Let $f : \mathbb{R}^n \to \mathbb{R}$ be continuous with $\|f(x)\| \leq C(1+\|x\|)^N$ for constants $C \geq 0$ and $N \in \mathbb{N}$. Then for every $\varphi \in \mathcal{S}(\mathbb{R}^n)$, the product $x \mapsto f(x)\varphi(x)$ is integrable:
-$$\int_{\mathbb{R}^n} |f(x) \varphi(x)| \, dx \;<\; \infty.$$
+<span class="thm-keyword">Lemma 1</span> (Continuity of Point Evaluation).
+For every $x_0 \in \mathbb{R}^n$ and $\varphi \in \mathcal{S}(\mathbb{R}^n)$,
+$$|\varphi(x_0)| \;\leq\; \|\varphi\|_{0,0},$$
+where $\|\varphi\|_{0,0} = \sup_{x} |\varphi(x)|$ is the zeroth Schwartz seminorm. Hence point evaluation is continuous with respect to the Schwartz topology.
 </div>
 
 <div class="thm-proof">
-<p>
-The proof rests on the elementary inequality
-$$(1 + \|x\|)^N \;\leq\; 2^N \bigl(1 + \|x\|^N\bigr),$$
-which follows from the convexity estimate $(a + b)^N \leq 2^{N-1}(a^N + b^N)$ for $a, b \geq 0$, applied with $a = 1$ and $b = \|x\|$, and the trivial bound $2^{N-1} \leq 2^N$.
-</p>
-<p>
-Using this, we estimate
-$$|f(x) \varphi(x)| \;\leq\; C(1 + \|x\|)^N |\varphi(x)| \;\leq\; C \cdot 2^N \bigl(|\varphi(x)| + \|x\|^N |\varphi(x)|\bigr).$$
-The integrability of the right-hand side follows from two facts about Schwartz functions: (i) every $\varphi \in \mathcal{S}(\mathbb{R}^n)$ is integrable, so $\int |\varphi(x)| \, dx < \infty$; and (ii) the weighted integral $\int \|x\|^N |\varphi(x)| \, dx < \infty$ for every $N$, since Schwartz functions decrease faster than any polynomial (<code>SchwartzMap.integrable_pow_mul</code> in Mathlib).
-</p>
-<p>
-The dominated convergence theorem then yields the integrability of $f \cdot \varphi$ via the dominating function $g(x) = C \cdot 2^N \bigl(|\varphi(x)| + \|x\|^N |\varphi(x)|\bigr)$, which is integrable as the sum of two integrable functions scaled by a constant.
-</p>
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Regular Distributions).</span>
-Let $f : \mathbb{R}^n \to \mathbb{R}$ be continuous with polynomial growth of order $N$. Then the map
-$$T_f : \mathcal{S}(\mathbb{R}^n) \to \mathbb{R}, \qquad T_f(\varphi) = \int_{\mathbb{R}^n} f(x) \, \varphi(x) \, dx$$
-is a tempered distribution, i.e., $T_f \in \mathcal{S}'(\mathbb{R}^n)$.
-</div>
-
-<div class="thm-proof">
-<p>
-Linearity of $T_f$ follows from linearity of integration. For continuity, we must show that $T_f$ is bounded with respect to the Schwartz seminorms. Using the integrability established above and Schwartz seminorm estimates, for each $\varphi \in \mathcal{S}(\mathbb{R}^n)$:
-$$|T_f(\varphi)| \;\leq\; \int_{\mathbb{R}^n} |f(x)| \, |\varphi(x)| \, dx \;\leq\; C \int_{\mathbb{R}^n} (1+\|x\|)^N |\varphi(x)| \, dx.$$
-The right-hand side is controlled by Schwartz seminorms of $\varphi$ (specifically, by $\|\varphi\|_{\alpha, 0}$ for $|\alpha| \leq N + n + 1$, which provides sufficient polynomial decay to render the integral finite). This furnishes the continuity certificate demanded by Mathlib's <code>mkCLMtoNormedSpace</code>.
-</p>
-<p>
-In the Lean proof, the construction uses Mathlib's machinery for building continuous linear maps to normed spaces. The bound passes through the estimate from the integrability lemma, combined with the norm bound on the Schwartz-space-valued integral functional.
-</p>
+Since $|\varphi(x_0)| \leq \sup_{x \in \mathbb{R}^n} |\varphi(x)| = \|\varphi\|_{0,0}$, the functional $\varphi \mapsto \varphi(x_0)$ is bounded by a single Schwartz seminorm. By the characterization of continuity on Fréchet spaces, this implies continuity.
 </div>
 
 <p>
-The embedding $f \mapsto T_f$ is injective: if $T_f = T_g$ then $\int (f - g)\varphi = 0$ for all $\varphi \in \mathcal{S}$, which by a standard approximation argument forces $f = g$ almost everywhere (and hence everywhere, by continuity). This justifies identifying polynomially bounded continuous functions with their associated regular distributions.
+In the Lean formalization, the delta distribution is constructed by composing two continuous linear maps: the canonical embedding of Schwartz functions into bounded continuous functions (<code>SchwartzMap.toBoundedContinuousFunctionCLM</code>), followed by the evaluation functional on bounded continuous functions (<code>BoundedContinuousFunction.evalCLM</code>). The composition of continuous linear maps is continuous linear, so no additional continuity argument is needed — the type system enforces it.
 </p>
 
-<h2>4. Distributional Derivatives</h2>
+<h2>3. Regular Distributions: Embedding Functions into $\mathcal{S}'$</h2>
 
 <p>
-One of the great achievements of distribution theory is that every distribution is infinitely differentiable. The derivative is defined by transferring the differential operator to the test function, with a sign change dictated by integration by parts.
+Not every tempered distribution arises from a function, but a large class of functions do embed into $\mathcal{S}'(\mathbb{R}^n)$. The key condition is polynomial growth: a continuous function $f : \mathbb{R}^n \to \mathbb{R}$ with $|f(x)| \leq C(1 + \|x\|)^N$ for some $C \geq 0$ and $N \in \mathbb{N}$ defines a tempered distribution via integration.
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Distributional Derivative).</span>
-For $T \in \mathcal{S}'(\mathbb{R}^n)$ and $1 \leq i \leq n$, the <em>distributional derivative</em> of $T$ with respect to $x_i$ is
-$$\frac{\partial T}{\partial x_i}(\varphi) \;=\; -T\!\left(\frac{\partial \varphi}{\partial x_i}\right), \qquad \varphi \in \mathcal{S}(\mathbb{R}^n).$$
+<span class="thm-keyword">Definition 4</span> (Regular Distribution).
+Let $f : \mathbb{R}^n \to \mathbb{R}$ be a continuous function satisfying $\|f(x)\| \leq C(1 + \|x\|)^N$ for all $x$, where $C \geq 0$ and $N \in \mathbb{N}$. The <em>regular distribution</em> associated to $f$ is
+$$T_f(\varphi) \;=\; \int_{\mathbb{R}^n} f(x)\, \varphi(x)\, dx, \qquad \varphi \in \mathcal{S}(\mathbb{R}^n).$$
 </div>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Distributional Derivative is Tempered).</span>
-If $T \in \mathcal{S}'(\mathbb{R}^n)$, then $\partial T / \partial x_i \in \mathcal{S}'(\mathbb{R}^n)$.
+<p>
+The construction requires two things: that the integral converges (integrability), and that the resulting functional is continuous on $\mathcal{S}(\mathbb{R}^n)$.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-keyword">Lemma 2</span> (Integrability of $f \cdot \varphi$).
+Let $f : \mathbb{R}^n \to \mathbb{R}$ be continuous with $\|f(x)\| \leq C(1+\|x\|)^N$ for some $C \geq 0$ and $N \in \mathbb{N}$, and let $\varphi \in \mathcal{S}(\mathbb{R}^n)$. Then $f \cdot \varphi$ is Lebesgue integrable on $\mathbb{R}^n$.
 </div>
 
 <div class="thm-proof">
-<p>
-We must show that $\varphi \mapsto -T(\partial \varphi / \partial x_i)$ is a continuous linear functional on $\mathcal{S}(\mathbb{R}^n)$. This follows from two facts:
-</p>
-<p>
-(i) <em>Differentiation is continuous on Schwartz space.</em> The partial derivative operator $\partial / \partial x_i : \mathcal{S}(\mathbb{R}^n) \to \mathcal{S}(\mathbb{R}^n)$ is continuous with respect to the Schwartz topology. This is because differentiating shifts seminorm indices: $\|\partial \varphi / \partial x_i\|_{\alpha,\beta}$ is bounded by $\|\varphi\|_{\alpha, \beta + e_i}$, where $e_i$ is the $i$-th standard multi-index.
-</p>
-<p>
-(ii) <em>Composition of continuous linear maps is continuous.</em> The distributional derivative is the composition
-$$\frac{\partial T}{\partial x_i} \;=\; -T \circ \frac{\partial}{\partial x_i},$$
-i.e., $T$ precomposed with the negated directional derivative operator. Since both $T$ and $-\partial/\partial x_i$ are continuous linear maps, their composition is continuous and linear.
-</p>
-<p>
-In the Lean formalization, this is expressed as <code>deriv</code> $:=$ <code>T.comp (-SchwartzMap.derivCLM i)</code>, where <code>SchwartzMap.derivCLM</code> is the continuous linear map implementing the partial derivative on Schwartz space.
-</p>
+We dominate $|f(x) \varphi(x)|$ by an integrable function. By hypothesis,
+$$\|f(x)\| \cdot \|\varphi(x)\| \;\leq\; C(1+\|x\|)^N \|\varphi(x)\|.$$
+Using the elementary inequality $(1+\|x\|)^N \leq 2^N(1 + \|x\|^N)$ (which follows from the binomial bound $(a+b)^N \leq 2^{N-1}(a^N + b^N)$ for $a,b \geq 0$ applied to $a = 1, b = \|x\|$), we obtain
+$$\|f(x)\| \cdot \|\varphi(x)\| \;\leq\; C \cdot 2^N \|\varphi(x)\| \;+\; C \cdot 2^N \|x\|^N \|\varphi(x)\|.$$
+The first term is integrable because $\varphi \in \mathcal{S}(\mathbb{R}^n) \subset L^1(\mathbb{R}^n)$. The second term is integrable because $\|x\|^N \|\varphi(x)\|$ is integrable for any Schwartz function $\varphi$ — this is the content of the Schwartz-space integrability lemma (<code>SchwartzMap.integrable_pow_mul</code>), which states that polynomial times Schwartz is integrable, since the rapid decay of $\varphi$ overwhelms any polynomial growth. The domination by a sum of two integrable functions, together with the almost-everywhere measurability of $f \cdot \varphi$ (the product of a continuous function with a Schwartz function), gives the result.
 </div>
 
 <p>
-The motivation for the sign convention comes from integration by parts. If $T = T_f$ is a regular distribution arising from a differentiable function $f$ with polynomially bounded derivative, then for any $\varphi \in \mathcal{S}(\mathbb{R}^n)$:
-$$\int_{\mathbb{R}^n} \frac{\partial f}{\partial x_i}(x) \, \varphi(x) \, dx \;=\; -\int_{\mathbb{R}^n} f(x) \, \frac{\partial \varphi}{\partial x_i}(x) \, dx,$$
-where the boundary terms vanish because $\varphi$ is rapidly decreasing. Thus $T_{\partial f / \partial x_i} = \partial T_f / \partial x_i$, and the distributional derivative extends the classical one. By iteration, every tempered distribution has distributional derivatives of all orders, including objects like the Dirac delta, for which the classical derivative does not exist.
+The Lean proof of <code>ofFunction_integrable</code> follows this strategy precisely, using <code>MeasureTheory.Integrable.mono'</code> to establish integrability by domination, with the dominating function $g(x) = C \cdot 2^N \|\varphi(x)\| + C \cdot 2^N (\|x\|^N \cdot \|\varphi(x)\|)$. The two summands are shown integrable via <code>SchwartzMap.integrable</code> (Schwartz functions are integrable) and <code>SchwartzMap.integrable_pow_mul</code> (polynomial times Schwartz is integrable), respectively, each multiplied by a constant.
 </p>
 
-<h2>5. The Fourier Transform on $\mathcal{S}'$</h2>
+<p>
+With integrability established, the construction of $T_f$ as a continuous linear functional proceeds by showing that $\varphi \mapsto \int f \cdot \varphi$ is bounded by a finite combination of Schwartz seminorms. In the formalization, this is packaged into the definition <code>ofFunction</code>.
+</p>
+
+<h2>4. The Distributional Derivative</h2>
 
 <p>
-The Fourier transform is arguably the most important operation on $\mathcal{S}'(\mathbb{R}^n)$. For a Schwartz function $\varphi \in \mathcal{S}(\mathbb{R}^n)$, the Fourier transform is
-$$\hat{\varphi}(\xi) \;=\; \int_{\mathbb{R}^n} e^{-2\pi i \langle x, \xi \rangle} \varphi(x) \, dx,$$
-and the classical theorem of Schwartz states that $\mathcal{F} : \mathcal{S}(\mathbb{R}^n) \to \mathcal{S}(\mathbb{R}^n)$ is a topological automorphism [4]. The extension to distributions is by duality: for $T \in \mathcal{S}'(\mathbb{R}^n)$, one defines $\hat{T}(\varphi) = T(\hat{\varphi})$, and the continuity of $\mathcal{F}$ on $\mathcal{S}$ guarantees that $\hat{T} \in \mathcal{S}'(\mathbb{R}^n)$.
+The power of distribution theory lies in the fact that every distribution is infinitely differentiable — differentiation is transferred from the distribution to the test function via integration by parts. For a smooth function $f$ with sufficient decay, integration by parts gives
+$$\int_{\mathbb{R}^n} \frac{\partial f}{\partial x_i}(x)\, \varphi(x)\, dx \;=\; -\int_{\mathbb{R}^n} f(x)\, \frac{\partial \varphi}{\partial x_i}(x)\, dx,$$
+since boundary terms vanish (both $f$ and $\varphi$ decay at infinity). This motivates:
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Fourier Transform on $\mathcal{S}'$).</span>
-For $T \in \mathcal{S}'(\mathbb{R}^n, \mathbb{C})$, the <em>Fourier transform</em> $\hat{T} = \mathcal{F}T$ is defined by
-$$\hat{T}(\varphi) \;=\; T(\hat{\varphi}), \qquad \varphi \in \mathcal{S}(\mathbb{R}^n, \mathbb{C}).$$
-Similarly, the inverse Fourier transform is $\check{T}(\varphi) = T(\check{\varphi})$.
+<span class="thm-keyword">Definition 5</span> (Distributional Derivative).
+For a tempered distribution $T \in \mathcal{S}'(\mathbb{R}^n)$ and a coordinate index $i \in \{1, \ldots, n\}$, the <em>$i$-th distributional derivative</em> of $T$ is the tempered distribution $\partial_i T$ defined by
+$$(\partial_i T)(\varphi) \;=\; -T\!\left(\frac{\partial \varphi}{\partial x_i}\right), \qquad \varphi \in \mathcal{S}(\mathbb{R}^n).$$
 </div>
 
-<div class="thm-open-problem" data-difficulty="hard">
-<span class="difficulty-badge">hard</span>
-<strong>Open Problem: Real-Valued Fourier Transform on $\mathcal{S}'(\mathbb{R}^n, \mathbb{R})$</strong>
-<p>
-<em>Statement.</em> Define a Fourier transform $\mathcal{F} : \mathcal{S}'(\mathbb{R}^n, \mathbb{R}) \to \mathcal{S}'(\mathbb{R}^n, \mathbb{R})$ as the dual of $\mathcal{F} : \mathcal{S}(\mathbb{R}^n) \to \mathcal{S}(\mathbb{R}^n)$.
-</p>
-<p>
-<em>Obstruction.</em> This definition is <strong>mathematically ill-typed</strong> in the real-valued setting. The Fourier kernel $e^{-2\pi i \langle x, \xi \rangle}$ is complex-valued, so $\mathcal{F}$ naturally maps $\mathcal{S}(\mathbb{R}^n, \mathbb{R})$ into $\mathcal{S}(\mathbb{R}^n, \mathbb{C})$, not back into the real-valued Schwartz space. Consequently, a purely real-to-real Fourier transform on $\mathcal{S}'$ does not have a natural definition.
-</p>
-<p>
-<em>Resolution in the library.</em> The PhysProof formalization provides a sorry-free <strong>complex-valued</strong> Fourier transform using Mathlib's <code>SchwartzMap.TemperedDistribution</code> framework, which operates on $\mathcal{S}(E, \mathbb{C}) \to_{L_{\mathrm{pt}}[\mathbb{C}]} F$. This includes full proofs of the involutivity theorems:
-$$\mathcal{F}^{-1}(\mathcal{F} T) = T \qquad \text{and} \qquad \mathcal{F}(\mathcal{F}^{-1} T) = T.$$
-The real-valued <code>fourierTransform</code> declaration carries a <code>sorry</code> that is intentional and will not be resolved, since the correct fix is to use the complex type throughout.
-</p>
-<p>
-<em>Known approaches.</em> One could (a) embed $\mathcal{S}'(\mathbb{R}^n, \mathbb{R})$ into $\mathcal{S}'(\mathbb{R}^n, \mathbb{C})$ via the natural inclusion $\mathbb{R} \hookrightarrow \mathbb{C}$, apply the complex Fourier transform, and note that the result generally does not lie in the image of the real embedding; or (b) define the cosine and sine transforms separately, which do preserve reality but lose the algebraic elegance of $\mathcal{F}$. Neither approach yields a map $\mathcal{S}'(\mathbb{R}^n, \mathbb{R}) \to \mathcal{S}'(\mathbb{R}^n, \mathbb{R})$ that recovers the standard Fourier transform.
-</p>
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem 1</span>.
+The distributional derivative $\partial_i T$ is a well-defined tempered distribution; that is, the map $\varphi \mapsto -T(\partial_i \varphi)$ is a continuous linear functional on $\mathcal{S}(\mathbb{R}^n)$.
+</div>
+
+<div class="thm-proof">
+Linearity is immediate from the linearity of $T$ and the linearity of differentiation. For continuity: the partial derivative $\partial_i : \mathcal{S}(\mathbb{R}^n) \to \mathcal{S}(\mathbb{R}^n)$ is a continuous linear map on the Schwartz space (it shifts Schwartz seminorm indices), and $T$ is continuous by assumption. The composition of a continuous linear functional with a continuous linear map is continuous linear, so $\varphi \mapsto -T(\partial_i \varphi)$ is continuous.
 </div>
 
 <p>
-The complex Fourier transform on $\mathcal{S}'$ satisfies several fundamental identities that make it the backbone of spectral analysis. For $T \in \mathcal{S}'(\mathbb{R}^n, \mathbb{C})$:
-</p>
-<p>
-$$\widehat{\frac{\partial T}{\partial x_i}} \;=\; 2\pi i \xi_i \, \hat{T}, \qquad \widehat{x_i T} \;=\; -\frac{1}{2\pi i} \frac{\partial \hat{T}}{\partial \xi_i}.$$
-</p>
-<p>
-These identities convert differential equations in position space to algebraic equations in momentum space, and are the reason the Fourier transform is the natural language for spectral theory.
+In the Lean formalization, <code>deriv</code> is constructed as the composition $-T \circ \partial_i$, where $\partial_i$ is the differentiation operator on Schwartz space. The negation and composition are handled by the continuous linear map infrastructure, and continuity is automatic from the type.
 </p>
 
-<h2>6. Connection to Yang-Mills and the Spectral Condition</h2>
-
 <p>
-The structures formalized in this module are not merely prerequisites for quantum field theory; they are the <em>language</em> in which the fundamental axioms are written. In the Wightman framework [1], a quantum field theory on Minkowski spacetime $\mathbb{R}^{1,3}$ consists of:
-</p>
-<p>
-(i) A Hilbert space $\mathcal{H}$ with a vacuum vector $\Omega \in \mathcal{H}$.
-</p>
-<p>
-(ii) A unitary representation $U(a, \Lambda)$ of the Poincaré group on $\mathcal{H}$.
-</p>
-<p>
-(iii) Operator-valued tempered distributions $\phi_1, \ldots, \phi_k$: for each test function $f \in \mathcal{S}(\mathbb{R}^4)$, the smeared field $\phi_j(f)$ is a densely defined operator on $\mathcal{H}$.
-</p>
-<p>
-The <em>spectral condition</em> (Wightman axiom W4) states: the joint spectrum of the energy-momentum operators $(P^0, P^1, P^2, P^3)$, which generate the translation subgroup $U(a, \mathbb{1}) = e^{i P \cdot a}$, is contained in the closed forward light cone
-$$\overline{V}^+ \;=\; \bigl\{ p \in \mathbb{R}^4 \;\big|\; p^0 \geq 0,\; (p^0)^2 - (p^1)^2 - (p^2)^2 - (p^3)^2 \geq 0 \bigr\}.$$
-This is equivalent to requiring that the Fourier transforms of the Wightman functions $\mathcal{W}_n(x_1, \ldots, x_n) = \langle \Omega, \phi(x_1) \cdots \phi(x_n) \Omega \rangle$ have support in the product of forward light cones. The <em>temperedness</em> of $\phi$ ensures that the $\mathcal{W}_n$ are tempered distributions, so their Fourier transforms exist as tempered distributions and the support condition is well-defined.
-</p>
-<p>
-The <em>mass gap</em> is precisely the statement that the spectrum of $(P^0, \vec{P})$ in the one-particle sector has a positive lower bound: there exists $m > 0$ such that
-$$\operatorname{spec}(P^\mu P_\mu) \cap (0, m^2) \;=\; \varnothing.$$
-Equivalently, the Fourier-transformed two-point function $\hat{\mathcal{W}}_2(p)$ has no support in the region $0 < p^2 < m^2$. For Yang-Mills theory, proving the existence of such a mass gap&mdash;the Clay Millennium Problem&mdash;requires establishing all of these structures rigorously: the field operators must be tempered distributions, the Fourier transform on $\mathcal{S}'$ must be available, and the spectral support condition must be verifiable.
+An important consistency check: for a regular distribution $T_f$ arising from a smooth function $f$ with polynomial growth whose derivative also has polynomial growth, the distributional derivative $\partial_i T_f$ coincides with the regular distribution $T_{\partial_i f}$. This is precisely the content of integration by parts, and it confirms that the distributional derivative extends the classical one.
 </p>
 
-<h2>7. Technical Aspects of the Formalization</h2>
+<h2>5. The Fourier Transform on $\mathcal{S}'(\mathbb{R}^n, \mathbb{C})$</h2>
 
 <p>
-Several aspects of the Lean formalization merit comment for their mathematical content.
+The Fourier transform is an automorphism of the Schwartz space, and by duality it extends to the tempered distributions. For $T \in \mathcal{S}'(\mathbb{R}^n, \mathbb{C})$, the Fourier transform $\hat{T}$ is defined by
+$$\hat{T}(\varphi) \;=\; T(\hat{\varphi}), \qquad \varphi \in \mathcal{S}(\mathbb{R}^n),$$
+where $\hat{\varphi}$ denotes the Fourier transform of the test function $\varphi$.
 </p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem 2</span> (Fourier Transform on $\mathcal{S}'$).
+The Fourier transform $\mathcal{F} : \mathcal{S}'(\mathbb{R}^n, \mathbb{C}) \to \mathcal{S}'(\mathbb{R}^n, \mathbb{C})$ defined by $(\mathcal{F}T)(\varphi) = T(\mathcal{F}\varphi)$ is a well-defined continuous linear isomorphism.
+</div>
+
+<div class="thm-proof">
+Since $\mathcal{F} : \mathcal{S}(\mathbb{R}^n) \to \mathcal{S}(\mathbb{R}^n)$ is a continuous linear automorphism, the transpose map $T \mapsto T \circ \mathcal{F}$ is a continuous linear map from $\mathcal{S}'$ to $\mathcal{S}'$. Its inverse is $T \mapsto T \circ \mathcal{F}^{-1}$, where $\mathcal{F}^{-1}$ is the inverse Fourier transform (also a continuous automorphism of $\mathcal{S}$).
+</div>
+
 <p>
-<strong>The integrability estimate.</strong> The core analytical step in constructing regular distributions is the inequality $(1 + \|x\|)^N \leq 2^N(1 + \|x\|^N)$. While elementary, this bound is sharp enough to interface cleanly with Mathlib's <code>integrable_pow_mul</code> lemma for Schwartz functions. The Lean proof proceeds by the general inequality $(a + b)^N \leq 2^{N-1}(a^N + b^N)$ for $a, b \geq 0$ (a consequence of convexity of $t \mapsto t^N$), applied with $a = 1$ and $b = \|x\|$, followed by the relaxation $2^{N-1} \leq 2^N$. The dominated convergence theorem, accessed through Mathlib's <code>Integrable.mono'</code>, then gives the integrability of $f \cdot \varphi$ with dominating function $C \cdot 2^N(|\varphi(x)| + \|x\|^N |\varphi(x)|)$.
+In the PhysProof formalization, the Fourier transform on tempered distributions is provided by Mathlib's existing infrastructure via <code>MathTemperedDistributionC.fourier</code>. An earlier attempt to define a custom Fourier transform directly on the real-valued type <code>TemperedDistribution n</code> was removed due to a type incompatibility: the real Schwartz domain $\mathcal{S}(\mathbb{R}^n) = \mathcal{S}(\mathbb{R}^n, \mathbb{R})$ is not the natural domain for the Fourier kernel $e^{-2\pi i \xi \cdot x}$, which is complex-valued. The formalization now cleanly delegates to Mathlib's complex Schwartz framework, which works with $\mathcal{S}(E, \mathbb{C})$ and provides the Fourier transform as a continuous linear map on $\mathcal{S}'(E, \mathbb{C})$ with full sorry-free proofs.
 </p>
+
 <p>
-<strong>The delta via bounded continuous functions.</strong> Rather than directly estimating $|\varphi(x_0)|$ against Schwartz seminorms, the formalization factors $\delta_{x_0}$ through Mathlib's bounded continuous function space $C_b(\mathbb{R}^n)$. This is both mathematically natural&mdash;point evaluation is a fundamental operation on $C_b$, implemented as <code>BoundedContinuousFunction.evalCLM</code>&mdash;and technically expedient, since the embedding $\mathcal{S} \hookrightarrow C_b$ is already a continuous linear map in Mathlib (<code>SchwartzMap.toBoundedContinuousFunctionCLM</code>). The composition of two continuous linear maps is automatically continuous, and the proof term is essentially a one-liner.
+This design decision illustrates a broader principle in formal mathematics: rather than duplicating infrastructure with ad hoc adaptations, it is often better to align types with an existing library's conventions and compose. The resulting code is shorter, more maintainable, and inherits all existing lemmas.
 </p>
+
+<h2>6. Structural Properties</h2>
+
 <p>
-<strong>Type-theoretic considerations for the Fourier transform.</strong> The decision to maintain a sorry'd real-valued <code>fourierTransform</code> alongside a sorry-free complex version deserves explanation. In dependent type theory, the type $\mathcal{S}(\mathbb{R}^n) \to_{L[\mathbb{R}]} \mathbb{R}$ is genuinely different from $\mathcal{S}(\mathbb{R}^n, \mathbb{C}) \to_{L[\mathbb{C}]} \mathbb{C}$. The Fourier transform's kernel $e^{-2\pi i \langle x, \xi \rangle}$ is complex, so the natural type of $\mathcal{F}\varphi$ for real $\varphi$ is a complex-valued Schwartz function. Forcing the output type to be real is not merely inconvenient but mathematically incorrect: $\hat{\varphi}$ is generally not real even when $\varphi$ is. The formalization correctly identifies this as an irresolvable type mismatch and provides the complex-valued alternative through Mathlib's <code>TemperedDistribution</code> type, where the Fourier transform and its inverse are fully proved.
+The spaces $\mathcal{S}'(\mathbb{R}^n)$ and $\mathcal{S}'(\mathbb{R}^n, \mathbb{C})$ carry rich algebraic and topological structure. As continuous duals of a locally convex topological vector space, they are themselves locally convex spaces under the weak-$*$ topology $\sigma(\mathcal{S}', \mathcal{S})$. The formalization inherits these structures from Lean's <code>ContinuousLinearMap</code> type class system:
+</p>
+
+<p>
+<strong>Module structure.</strong> Both $\mathcal{S}'(\mathbb{R}^n)$ and $\mathcal{S}'(\mathbb{R}^n, \mathbb{C})$ are $\mathbb{R}$-modules, with scalar multiplication and addition defined pointwise: $(\lambda T)(\varphi) = \lambda \cdot T(\varphi)$ and $(T_1 + T_2)(\varphi) = T_1(\varphi) + T_2(\varphi)$. This is provided automatically by the type <code>→L[ℝ]</code> being an instance of <code>Module ℝ</code>.
+</p>
+
+<p>
+<strong>Compatibility of constructions.</strong> The distributional derivative commutes with the Fourier transform in the expected way: if $T \in \mathcal{S}'(\mathbb{R}^n, \mathbb{C})$, then
+$$\widehat{\partial_i T}(\varphi) = (2\pi i \xi_i) \hat{T}(\varphi)$$
+in the distributional sense. Similarly, multiplication by $x_i$ in position space becomes $\frac{1}{2\pi i}\partial_{\xi_i}$ in frequency space. These are standard results in distribution theory [1, Ch. V] and underpin the relationship between differential equations and algebraic equations under the Fourier transform — a relationship that, in the physics context, translates equations of motion into dispersion relations.
+</p>
+
+<h2>7. Connection to Quantum Field Theory and the Yang–Mills Problem</h2>
+
+<p>
+The Wightman axioms formalize relativistic quantum field theory in terms of operator-valued tempered distributions. A quantum field is a map
+$$\hat{\phi} : \mathcal{S}(\mathbb{R}^4) \;\longrightarrow\; \text{(unbounded operators on } \mathcal{H}\text{)}$$
+satisfying axioms of covariance, locality, and the spectral condition. The temperedness — the requirement that $\hat{\phi}$ be continuous as a map from $\mathcal{S}(\mathbb{R}^4)$ — ensures that the Wightman functions
+$$W_n(f_1, \ldots, f_n) \;=\; \langle \Omega,\, \hat{\phi}(f_1) \cdots \hat{\phi}(f_n)\, \Omega \rangle$$
+are well-defined multilinear continuous functionals on $\mathcal{S}(\mathbb{R}^4)^{\otimes n}$, and hence (by the nuclear theorem) correspond to tempered distributions on $\mathcal{S}(\mathbb{R}^{4n})$.
+</p>
+
+<p>
+The spectral condition (Wightman axiom W4) states that the joint spectrum of the energy-momentum operators $(P^0, P^1, P^2, P^3)$ is contained in the forward light cone $\overline{V}^+$. Equivalently, the Fourier transform of $W_n$ with respect to the difference variables $\xi_j = x_j - x_{j+1}$ has support in $(\overline{V}^+)^{n-1}$. The <em>mass gap</em> is precisely the statement that this support is contained in $\{0\} \cup \{p \in \overline{V}^+ : p^0 \geq m\}$ for some $m > 0$: there is a gap of width $m$ between the vacuum (the origin) and the rest of the spectrum. None of this makes sense without the Fourier transform on tempered distributions, because the support of a Fourier transform is a property of distributions, not of functions.
+</p>
+
+<p>
+This module thus provides a critical link in the formalization chain: it stands between the Schwartz space (the space of test functions) and the operator-valued distribution module (which formalizes quantum fields as maps from $\mathcal{S}(\mathbb{R}^n)$ to operators on Hilbert space). The definitions here — delta, regular distributions, distributional derivatives, and the Fourier transform — are the basic operations that the operator-valued distribution module composes with operator algebra to state the Wightman axioms.
 </p>
 
 <h2>8. Summary of Formalization Status</h2>
 
 <p>
-The following table records the status of each major construction in this module.
+All five principal declarations in this module are proved without <code>sorry</code>:
 </p>
 
-<table style="border-collapse:collapse; margin:1em auto;">
-<tr style="border-bottom:2px solid #333;">
-<th style="padding:4px 12px; text-align:left;">Construction</th>
-<th style="padding:4px 12px; text-align:left;">Type</th>
-<th style="padding:4px 12px; text-align:center;">Status</th>
+<table style="border-collapse: collapse; margin: 1em 0;">
+<thead>
+<tr style="border-bottom: 2px solid #333;">
+<th style="padding: 6px 16px; text-align: left;">Declaration</th>
+<th style="padding: 6px 16px; text-align: left;">Type</th>
+<th style="padding: 6px 16px; text-align: left;">Status</th>
 </tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 12px;"><code>TemperedDistribution</code></td>
-<td style="padding:4px 12px;">Definition</td>
-<td style="padding:4px 12px; text-align:center;">&#x2705; Proved</td>
+</thead>
+<tbody>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 16px;"><code>delta</code></td>
+<td style="padding: 6px 16px;">Definition</td>
+<td style="padding: 6px 16px;">Proved</td>
 </tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 12px;"><code>TemperedDistributionC</code></td>
-<td style="padding:4px 12px;">Definition</td>
-<td style="padding:4px 12px; text-align:center;">&#x2705; Proved</td>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 16px;"><code>ofFunction_integrable</code></td>
+<td style="padding: 6px 16px;">Lemma</td>
+<td style="padding: 6px 16px;">Proved</td>
 </tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 12px;"><code>delta</code></td>
-<td style="padding:4px 12px;">Construction</td>
-<td style="padding:4px 12px; text-align:center;">&#x2705; Proved</td>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 16px;"><code>ofFunction</code></td>
+<td style="padding: 6px 16px;">Definition</td>
+<td style="padding: 6px 16px;">Proved</td>
 </tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 12px;"><code>ofFunction_integrable</code></td>
-<td style="padding:4px 12px;">Lemma</td>
-<td style="padding:4px 12px; text-align:center;">&#x2705; Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 12px;"><code>ofFunction</code></td>
-<td style="padding:4px 12px;">Construction</td>
-<td style="padding:4px 12px; text-align:center;">&#x2705; Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 12px;"><code>deriv</code></td>
-<td style="padding:4px 12px;">Construction</td>
-<td style="padding:4px 12px; text-align:center;">&#x2705; Proved</td>
-</tr>
-<tr style="border-bottom:1px solid #ccc;">
-<td style="padding:4px 12px;"><code>fourierTransform</code> (real)</td>
-<td style="padding:4px 12px;">Construction</td>
-<td style="padding:4px 12px; text-align:center;">&#x1F534; Open (ill-typed)</td>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 16px;"><code>deriv</code></td>
+<td style="padding: 6px 16px;">Definition</td>
+<td style="padding: 6px 16px;">Proved</td>
 </tr>
 <tr>
-<td style="padding:4px 12px;"><code>fourierTransform</code> (complex, Mathlib)</td>
-<td style="padding:4px 12px;">Construction</td>
-<td style="padding:4px 12px; text-align:center;">&#x2705; Proved (via Mathlib)</td>
+<td style="padding: 6px 16px;"><code>fourier</code> (via Mathlib)</td>
+<td style="padding: 6px 16px;">Definition</td>
+<td style="padding: 6px 16px;">Proved</td>
 </tr>
+</tbody>
 </table>
+
+<p>
+The module achieves 100% integrity — no unproved assumptions, no contagion from upstream <code>sorry</code>s, and no open findings. The decision to delegate the Fourier transform to Mathlib's complex Schwartz framework, rather than maintaining a custom implementation on the real-valued type, eliminated a type incompatibility and reduced the maintenance burden while preserving full functionality.
+</p>
 
 <h2>References</h2>
 
 <ol>
-<li>Reed, M. and Simon, B., <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1972. Ch. V: tempered distributions $\mathcal{S}'(\mathbb{R}^n)$ as continuous linear functionals on $\mathcal{S}(\mathbb{R}^n)$; Fourier transform on $\mathcal{S}'$.</li>
-<li>Rudin, W., <em>Functional Analysis</em> (2nd ed.), McGraw-Hill, 1991. Ch. 7: tempered distributions; Dirac delta; distributional derivatives; Fourier transform.</li>
-<li>Hörmander, L., <em>The Analysis of Linear Partial Differential Operators I</em> (2nd ed.), Springer, 1990. Ch. 7.1: tempered distributions and their Fourier transforms; nuclear topology on $\mathcal{S}$.</li>
-<li>Schwartz, L., <em>Théorie des distributions</em>, Hermann, 1950&ndash;1951. Original definition of distributions as continuous linear functionals on test function spaces.</li>
-<li>Strichartz, R.S., <em>A Guide to Distribution Theory and Fourier Transforms</em>, World Scientific, 2003. Accessible treatment of tempered distributions and their Fourier transforms in $\mathbb{R}^n$.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1972. Ch. V: tempered distributions $\mathcal{S}'(\mathbb{R}^n)$ as continuous linear functionals on $\mathcal{S}(\mathbb{R}^n)$; Fourier transform on $\mathcal{S}'$.</li>
+<li>W. Rudin, <em>Functional Analysis</em>, 2nd ed., McGraw-Hill, 1991. Ch. 7: tempered distributions; Dirac delta; distributional derivatives; Fourier transform.</li>
+<li>L. Hörmander, <em>The Analysis of Linear Partial Differential Operators I</em>, 2nd ed., Springer, 1990. Ch. 7.1: tempered distributions and their Fourier transforms; nuclear topology on $\mathcal{S}$.</li>
+<li>L. Schwartz, <em>Théorie des distributions</em>, Hermann, 1950–1951. Original definition of distributions as continuous linear functionals on test function spaces.</li>
+<li>R. S. Strichartz, <em>A Guide to Distribution Theory and Fourier Transforms</em>, World Scientific, 2003. Accessible treatment of tempered distributions and their Fourier transforms in $\mathbb{R}^n$.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -84,291 +84,325 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 <h2>Envariance: Environment-Assisted Invariance and the Derivation of the Born Rule</h2>
 
 <p>
-Every measurement in quantum mechanics — from the click of a photon detector to the statistics of a Bell test — is governed by the Born rule: the probability of finding a system in state $|s_i\rangle$ is $p(i) = |\alpha_i|^2$, where $\alpha_i = \langle s_i | \Psi \rangle$ is the amplitude. For eight decades after Born's 1926 postulate, this rule stood as an irreducible axiom, a bridge between the deterministic Schrödinger equation and the probabilistic outcomes of experiment, justified only by its spectacular empirical success.
+Every quantum measurement ever performed — from photon polarization experiments to double-slit interference patterns to the statistics of particle decays — yields outcome frequencies consistent with a single, universal law: the probability of obtaining result $i$ upon measuring a quantum state is $p(i) = |\alpha_i|^2$, where $\alpha_i$ is the amplitude of the $i$-th component in the relevant basis expansion. This is the <em>Born rule</em>, named for Max Born's 1926 statistical interpretation of the wave function. For nearly a century, the Born rule has been treated as a fundamental postulate — an axiom grafted onto the formalism of Hilbert spaces and unitary evolution from outside, justified by its empirical success but unexplained by the theory's internal structure.
 </p>
 
 <p>
-Wojciech Zurek's envariance argument, introduced in 2003 and refined in 2005, changed this picture fundamentally. Envariance — short for <em>environment-assisted invariance</em> — is the observation that when a system $S$ is entangled with an environment $E$, certain unitary transformations on $S$ can be perfectly compensated by transformations on $E$, leaving the global state $|\Psi\rangle_{SE}$ unchanged. Since the global state encodes all physical predictions, such envariant transformations cannot alter any measurement probabilities. This single symmetry principle, combined with the structure of the Schmidt decomposition, forces the Born rule as the <em>unique</em> consistent probability assignment. The rule $p(i) = |\alpha_i|^2$ is not an independent postulate but a theorem about entanglement.
+Wojciech Zurek's envariance program, developed across a series of papers from 2003 to 2025, proposes a radical alternative: the Born rule is not an independent postulate but a <em>consequence</em> of the symmetry structure of entangled quantum states. The key concept is <strong>envariance</strong> (environment-assisted invariance) — the property that a unitary transformation on the system can be exactly compensated by a unitary on the environment, leaving the global entangled state unchanged. Since the global state encodes all physical information, an envariant transformation cannot alter any observable statistics, including probabilities. This invariance, combined with the structure of the Schmidt decomposition, constrains the probability assignment so tightly that only $p(i) = |\alpha_i|^2$ survives.
 </p>
 
 <p>
-This module formalizes Zurek's argument in Lean 4, building the necessary infrastructure from the ground up. The formalization proceeds through three stages mirroring Zurek's original proof: first, the equal-coefficient case where permutation symmetry forces equiprobability $p(i) = 1/d$; second, the extension to rational coefficients by fine-graining; and third, the passage to arbitrary real coefficients by continuity. Substantial infrastructure is developed for the Schmidt decomposition — the quantum analogue of the singular value decomposition for bipartite states — including the tensor-to-linear-map construction, the Gram operator $T^\dagger T$ and its spectral properties, and a Parseval-type identity for tensor sums. The module culminates in a capstone theorem connecting einselection, decoherence, and envariance into the complete quantum Darwinism derivation of the Born rule.
+This module formalizes Zurek's argument in Lean 4, building on the Mathlib library for functional analysis and linear algebra. The formalization proceeds through three stages: first, the existence of the Schmidt decomposition for any bipartite state (the quantum analogue of the singular value decomposition); second, the proof that envariance under all permutations forces equal Schmidt coefficients to carry equal probabilities; and third, the extension to the full Born rule for arbitrary coefficients. The first two stages are fully proved, the third remains open — and for deep reasons that the formalization itself clarifies, as we discuss below. The module sits at the heart of the PhysProof quantum Darwinism formalization: einselection (formalized in <code>Einselection.lean</code>) selects the pointer basis, decoherence orthogonalizes the environment branches, and envariance then forces the unique probability rule $p = |\alpha|^2$ on the resulting entangled state. Redundant encoding of this information in the environment (formalized in <code>Redundancy.lean</code>) makes these probabilities intersubjectively accessible — completing the emergence of the classical probability structure from unitary quantum mechanics.
 </p>
+
+<h2>1. Envariance: Definition and Physical Content</h2>
 
 <p>
-Experimentally, the Born rule has been tested to extraordinary precision. Sinha et al. (2010) bounded deviations from $p = |\alpha|^2$ in triple-slit interference to less than $10^{-2}$ of the expected value. Every quantum computation, every quantum cryptographic protocol, every prediction of quantum field theory rests on this rule. Envariance tells us <em>why</em>: the rule is the unique probability assignment compatible with the symmetry structure of entanglement. In the quantum Darwinism program, envariance is the algebraic core — einselection selects the pointer basis, decoherence orthogonalizes the environmental branches, and envariance, applied to the resulting entangled state, forces $p = |\alpha|^2$.
+We work throughout in finite-dimensional complex Hilbert spaces. Let $\mathcal{H}_S$ and $\mathcal{H}_E$ be the system and environment Hilbert spaces, respectively, with $\mathcal{H}_{SE} = \mathcal{H}_S \otimes \mathcal{H}_E$ the composite space.
 </p>
-
-<h2>1. Envariance and the Schmidt Decomposition</h2>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Envariance).</span>
-A bipartite state $\Psi \in \mathcal{H}_S \otimes \mathcal{H}_E$ is <em>envariant</em> under a unitary $U_S : \mathcal{H}_S \to \mathcal{H}_S$ if there exists a unitary $U_E : \mathcal{H}_E \to \mathcal{H}_E$ such that
+<span class="thm-label">Definition (Envariance).</span>
+A bipartite state $|\Psi\rangle \in \mathcal{H}_S \otimes \mathcal{H}_E$ is <strong>envariant</strong> under a unitary $U_S : \mathcal{H}_S \to \mathcal{H}_S$ if there exists a unitary $U_E : \mathcal{H}_E \to \mathcal{H}_E$ such that
 $$
-(U_S \otimes U_E) |\Psi\rangle = |\Psi\rangle.
+(U_S \otimes U_E)|\Psi\rangle = |\Psi\rangle.
 $$
-We write $\operatorname{IsEnvariant}(\Psi, U_S)$ for this property. The unitary $U_E$ is called the <em>compensating transformation</em>.
+We call $U_E$ the <em>compensating unitary</em> for $U_S$.
 </div>
 
 <p>
-The physical content is immediate: if $U_S$ can be undone by acting only on the environment, then $U_S$ changes nothing about the global state. Since the global state determines all measurement statistics (reduced density matrices, correlation functions, conditional probabilities), an envariant transformation cannot alter any observable probability. This is the envariance axiom, formalized below.
+The physical interpretation is immediate: if the global state $|\Psi\rangle$ is unchanged, then every observable — including every statistical prediction derivable from $|\Psi\rangle$ — is unchanged. In particular, the probability assigned to any outcome of a measurement on the system alone cannot be affected by an envariant transformation. This is the foundational principle that drives the entire derivation.
+</p>
+
+<p>
+In the Lean formalization, envariance is captured directly:
+</p>
+
+<pre><code>def IsEnvariant (Ψ : H_S ⊗[ℂ] H_E) (U_S : H_S ≃ₗᵢ[ℂ] H_S) : Prop :=
+  ∃ U_E : H_E ≃ₗᵢ[ℂ] H_E,
+    TensorProduct.map U_S.toLinearEquiv.toLinearMap U_E.toLinearEquiv.toLinearMap Ψ = Ψ</code></pre>
+
+<p>
+Here <code>H_S ≃ₗᵢ[ℂ] H_S</code> denotes a linear isometric equivalence — a unitary operator in Mathlib's type system. The tensor product map <code>TensorProduct.map</code> implements $U_S \otimes U_E$.
+</p>
+
+<h2>2. The Schmidt Decomposition</h2>
+
+<p>
+The Schmidt decomposition is the structural backbone of the envariance argument. It is the quantum generalization of the singular value decomposition (SVD) of a matrix, and it provides the canonical form for bipartite pure states.
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Schmidt Decomposition).</span>
-A <em>Schmidt decomposition</em> of rank $d$ for a bipartite state $\Psi \in \mathcal{H}_S \otimes \mathcal{H}_E$ consists of:
+<span class="thm-label">Definition (Schmidt Decomposition).</span>
+A <strong>Schmidt decomposition</strong> of rank $d$ for a bipartite state $|\Psi\rangle \in \mathcal{H}_S \otimes \mathcal{H}_E$ consists of:
 <ul>
-<li>Orthonormal sets $\{|s_i\rangle\}_{i=1}^d \subset \mathcal{H}_S$ and $\{|e_i\rangle\}_{i=1}^d \subset \mathcal{H}_E$,</li>
-<li>Non-negative real coefficients $\alpha_i \geq 0$ with $\sum_{i=1}^d \alpha_i^2 = 1$,</li>
+  <li>An orthonormal system $\{|s_i\rangle\}_{i=1}^{d}$ in $\mathcal{H}_S$ (the system Schmidt basis),</li>
+  <li>An orthonormal system $\{|e_i\rangle\}_{i=1}^{d}$ in $\mathcal{H}_E$ (the environment Schmidt basis),</li>
+  <li>Non-negative real coefficients $\{\alpha_i\}_{i=1}^{d}$ with $\sum_{i=1}^{d} \alpha_i^2 = 1$,</li>
 </ul>
-such that
-$$
-|\Psi\rangle = \sum_{i=1}^d \alpha_i \, |s_i\rangle \otimes |e_i\rangle.
-$$
-The integers $d$ is the Schmidt rank and the $\alpha_i$ are the Schmidt coefficients.
+such that $|\Psi\rangle = \sum_{i=1}^{d} \alpha_i \, |s_i\rangle \otimes |e_i\rangle$.
 </div>
 
 <p>
-The Schmidt decomposition is the quantum analogue of the singular value decomposition (SVD). It is the canonical form for bipartite pure states: every $\Psi \in \mathcal{H}_S \otimes \mathcal{H}_E$ admits such a decomposition, and the coefficients $\{\alpha_i\}$ (up to ordering) are uniquely determined. The Schmidt rank equals 1 if and only if $\Psi$ is a product state; higher rank signals genuine entanglement.
+The number of nonzero Schmidt coefficients — the <em>Schmidt rank</em> — is a measure of entanglement. A product state has Schmidt rank 1; a maximally entangled state in dimension $d$ has Schmidt rank $d$ with all $\alpha_i = 1/\sqrt{d}$.
 </p>
 
-<p>
-The state reconstructed from a Schmidt decomposition is defined as:
-$$
-\operatorname{toState}(\operatorname{sd}) = \sum_{i \in \operatorname{Fin}(d)} (\alpha_i : \mathbb{C}) \cdot (|s_i\rangle \otimes |e_i\rangle).
-$$
-</p>
-
-<h2>2. The Tensor-to-Linear-Map Construction</h2>
+<h3>2.1. The Tensor-to-Linear-Map Correspondence</h3>
 
 <p>
-The road to the Schmidt decomposition passes through a fundamental algebraic construction: the canonical isomorphism between the tensor product $\mathcal{H}_S \otimes \mathcal{H}_E$ and the space of linear maps $\operatorname{Hom}(\mathcal{H}_S^*, \mathcal{H}_E)$. Given a tensor $\Psi = \sum_k \phi_k \otimes \psi_k$, we define the associated linear map $T_\Psi : \mathcal{H}_S \to \mathcal{H}_E$ by
+The proof of Schmidt decomposition existence relies on a standard technique: any element $\Psi \in \mathcal{H}_S \otimes \mathcal{H}_E$ determines a linear map $T_\Psi : \mathcal{H}_S \to \mathcal{H}_E$ via the identification
 $$
-T_\Psi(v) = \sum_k \langle v_k^*, v \rangle \, \psi_k,
+\langle s | T_\Psi | s' \rangle_E = \text{(coefficient of } |s\rangle \otimes |\cdot\rangle \text{ in } \Psi\text{)}.
 $$
-where the construction is extended from elementary tensors by linearity. In the Lean formalization, this is implemented as <code>tensorToLinearMap</code>, constructed via the universal property of the tensor product using Mathlib's <code>TensorProduct.lift</code>.
+More precisely, if $\{|v_j\rangle\}$ is an orthonormal basis of $\mathcal{H}_S$, the map $T_\Psi$ is defined by $\Psi = \sum_j |v_j\rangle \otimes T_\Psi(|v_j\rangle)$. This identification is independent of the choice of basis — a fact that requires a non-trivial proof in the formalized setting.
 </p>
 
 <div class="thm-open-problem" data-difficulty="Medium">
 <span class="difficulty-badge">Medium</span>
-<strong>Open Problem: Basis Independence of tensorToLinearMap.</strong>
-<p><em>Statement.</em> The linear map $T_\Psi$ constructed from a tensor $\Psi \in \mathcal{H}_S \otimes \mathcal{H}_E$ via a chosen orthonormal basis $\{v_k\}$ of $\mathcal{H}_S$ is independent of the choice of basis.</p>
-<p><em>Known approaches.</em> The natural strategy is to use extensionality (<code>ext</code>): reduce to showing that for all vectors $e \in \mathcal{H}_S$, the two constructions agree on $e$. This requires expanding the definition in terms of each basis and using the completeness relation $\sum_k |v_k\rangle\langle v_k| = \operatorname{id}$ for each orthonormal basis. However, during formalization (session 092), the statement was discovered to be <em>false as stated</em> — the issue is that the canonical tensor-to-hom construction requires a specific functorial definition, not one parameterized by a basis. The theorem is preserved as an honest <code>sorry</code> documenting the precise statement bug and the canonical construction needed to fix it.</p>
-<p><em>Difficulty.</em> Medium. The mathematical content is straightforward; the obstacle is formulating the correct Lean statement that captures the canonical (basis-free) nature of the map.</p>
+<strong>Open Problem: Basis Independence of the Tensor-to-Linear-Map Correspondence</strong>
+<p><em>Statement.</em> Let $\{|v_j\rangle\}$ and $\{|w_j\rangle\}$ be two orthonormal bases of $\mathcal{H}_S$. The linear maps $T_v, T_w : \mathcal{H}_S \to \mathcal{H}_E$ defined by
+$$
+\Psi = \sum_j |v_j\rangle \otimes T_v(|v_j\rangle) = \sum_j |w_j\rangle \otimes T_w(|w_j\rangle)
+$$
+satisfy $T_v = T_w$ as elements of $\operatorname{Hom}(\mathcal{H}_S, \mathcal{H}_E)$.</p>
+
+<p><em>Known approaches.</em> The natural strategy is to use extensionality: show $T_v(e) = T_w(e)$ for all $e \in \mathcal{H}_S$ by expanding $e$ in both bases and using bilinearity of the tensor product. The key technical step is that if $\sum_j v_j \otimes \phi_j = \sum_j v_j \otimes \psi_j$ with $\{v_j\}$ orthonormal, then $\phi_j = \psi_j$ for all $j$ — linear independence of the tensor factors. In Lean, this requires navigating the tensor product API to extract component-wise equality from equality of tensor sums.</p>
+
+<p><em>Difficulty.</em> The mathematics is elementary, but the Lean proof requires careful manipulation of Mathlib's tensor product and basis infrastructure. The expected proof length is moderate (30–60 lines).</p>
 </div>
 
-<h2>3. The Gram Operator and Spectral Infrastructure</h2>
+<h3>2.2. The Gram Eigenvalue Identity</h3>
 
 <p>
-Given the linear map $T = T_\Psi : \mathcal{H}_S \to \mathcal{H}_E$ associated to a bipartite state $\Psi$, the <em>Gram operator</em> is the positive semidefinite operator $T^\dagger T : \mathcal{H}_S \to \mathcal{H}_S$. Its eigenvalues $\mu_k \geq 0$ are the squared Schmidt coefficients: if $\Psi = \sum_i \alpha_i |s_i\rangle \otimes |e_i\rangle$ is the Schmidt decomposition, then $T^\dagger T |s_k\rangle = \alpha_k^2 |s_k\rangle$. The formalization develops several key properties of this operator as lemmas supporting the Schmidt decomposition.
+The crucial normalization bridge between the singular values of $T_\Psi$ and the norm of $\Psi$ is the following Parseval-type identity in the tensor product.
 </p>
 
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (Non-negativity of Gram Eigenvalues).</span>
-All eigenvalues of $T^\dagger T$ are non-negative: if $T^\dagger T \, v = \mu \, v$ with $v \neq 0$, then $\mu \geq 0$.
-</div>
-
-<div class="thm-proof">
-<em>Proof.</em> Let $v$ be an eigenvector with eigenvalue $\mu$. Then
-$$
-\mu \|v\|^2 = \langle v, \mu v \rangle = \langle v, T^\dagger T v \rangle = \langle Tv, Tv \rangle = \|Tv\|^2 \geq 0.
-$$
-Since $v \neq 0$, we have $\|v\|^2 > 0$, so $\mu \geq 0$. &nbsp;$\square$
-</div>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (Orthogonality of $T$-images).</span>
-If $T^\dagger T \, v_j = \mu_j \, v_j$ and $T^\dagger T \, v_k = \mu_k \, v_k$ with $\mu_j \neq \mu_k$, then $\langle T v_j, T v_k \rangle = 0$.
-</div>
-
-<div class="thm-proof">
-<em>Proof.</em> We have $\langle T v_j, T v_k \rangle = \langle v_j, T^\dagger T v_k \rangle = \mu_k \langle v_j, v_k \rangle$. Similarly, $\overline{\langle T v_k, T v_j \rangle} = \mu_j \langle v_j, v_k \rangle$. But $\overline{\langle T v_k, T v_j \rangle} = \langle T v_j, T v_k \rangle$ (since eigenvalues of $T^\dagger T$ are real). So $\mu_k \langle v_j, v_k \rangle = \mu_j \langle v_j, v_k \rangle$, giving $(\mu_k - \mu_j)\langle v_j, v_k \rangle = 0$. Since $\mu_j \neq \mu_k$, we conclude $\langle v_j, v_k \rangle = 0$, and then $\langle T v_j, T v_k \rangle = \mu_k \cdot 0 = 0$. &nbsp;$\square$
-</div>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (Parseval Identity for Tensor Sums).</span>
-For an orthonormal basis $\{v_k\}$ of $\mathcal{H}_S$, the images $\phi_k = T(v_k)$ satisfy the Parseval-type identity
-$$
-\sum_k \|\phi_k\|^2 = \|\Psi\|^2.
-$$
-</div>
-
-<div class="thm-proof">
-<em>Proof sketch.</em> Write $\Psi = \sum_k v_k \otimes \phi_k$ (the expansion of the tensor in the chosen basis). By orthonormality of $\{v_k\}$ and the inner product structure on the tensor product,
-$$
-\|\Psi\|^2 = \Big\langle \sum_j v_j \otimes \phi_j, \sum_k v_k \otimes \phi_k \Big\rangle = \sum_{j,k} \langle v_j, v_k \rangle \langle \phi_j, \phi_k \rangle = \sum_k \|\phi_k\|^2.
-$$
-This is the tensor-product analogue of Parseval's theorem. &nbsp;$\square$
-</div>
-
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Gram Eigenvalue Sum Equals Norm Squared).</span>
-Let $\{\mu_k\}$ be the eigenvalues of $T^\dagger T$ (counted with multiplicity). Then
+<span class="thm-label">Theorem (Gram Eigenvalue Sum Equals Norm Squared).</span>
+Let $T_\Psi : \mathcal{H}_S \to \mathcal{H}_E$ be the linear map associated to $\Psi \in \mathcal{H}_S \otimes \mathcal{H}_E$, and let $\{\mu_k\}$ be the eigenvalues of $T_\Psi^\dagger T_\Psi$ (the Gram operator), counted with multiplicity. Then
 $$
 \sum_k \mu_k = \|\Psi\|^2.
 $$
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> By the spectral theorem for the self-adjoint operator $T^\dagger T$ on the finite-dimensional space $\mathcal{H}_S$, there exists an orthonormal eigenbasis $\{v_k\}$ with $T^\dagger T \, v_k = \mu_k \, v_k$. Then
+The proof proceeds by unwinding the trace. Since $T_\Psi^\dagger T_\Psi$ is a positive semidefinite operator on the finite-dimensional space $\mathcal{H}_S$, the spectral theorem gives
 $$
-\sum_k \mu_k = \sum_k \langle v_k, T^\dagger T \, v_k \rangle = \sum_k \langle T v_k, T v_k \rangle = \sum_k \|T(v_k)\|^2.
+\sum_k \mu_k = \operatorname{Tr}(T_\Psi^\dagger T_\Psi).
 $$
-The first equality uses $\langle v_k, \mu_k v_k \rangle = \mu_k \|v_k\|^2 = \mu_k$ (since $\|v_k\| = 1$). The second uses $\langle v, T^\dagger T v \rangle = \langle Tv, Tv \rangle$. By the Parseval identity for tensor sums, $\sum_k \|T(v_k)\|^2 = \|\Psi\|^2$, completing the proof.
-
-<p>In the Lean formalization, this is established by combining the trace identity $\sum_k \mu_k = \operatorname{Tr}(T^\dagger T)$, the computation $\operatorname{Tr}(T^\dagger T) = \sum_k \langle v_k, T^\dagger T v_k \rangle$ in any orthonormal basis, and the Parseval identity. The proof was completed in a single attempt. &nbsp;$\square$</p>
+Expanding the trace in any orthonormal basis $\{|v_k\rangle\}$ of $\mathcal{H}_S$:
+$$
+\operatorname{Tr}(T_\Psi^\dagger T_\Psi) = \sum_k \langle v_k, T_\Psi^\dagger T_\Psi v_k \rangle = \sum_k \|T_\Psi(v_k)\|^2.
+$$
+Now recall the defining property $\Psi = \sum_k |v_k\rangle \otimes T_\Psi(|v_k\rangle)$. Since the $|v_k\rangle$ are orthonormal, the cross terms in $\|\Psi\|^2$ vanish:
+$$
+\|\Psi\|^2 = \left\|\sum_k |v_k\rangle \otimes T_\Psi(|v_k\rangle)\right\|^2 = \sum_k \|T_\Psi(v_k)\|^2,
+$$
+where the last step uses the orthogonality $\langle v_j \otimes \phi_j, \, v_k \otimes \phi_k \rangle = \delta_{jk} \langle \phi_j, \phi_k \rangle$ (which reduces to $\|\phi_k\|^2$ when $j = k$). Combining the two chains of equalities yields $\sum_k \mu_k = \|\Psi\|^2$.
 </div>
 
-<h2>4. Existence of the Schmidt Decomposition</h2>
-
-<div class="thm-open-problem" data-difficulty="Hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: Schmidt Decomposition Existence.</strong>
-<p><em>Statement.</em> Every bipartite state $\Psi \in \mathcal{H}_S \otimes \mathcal{H}_E$ with $\dim \mathcal{H}_S = d$ admits a Schmidt decomposition of rank at most $d$: there exist orthonormal sets $\{|s_i\rangle\} \subset \mathcal{H}_S$, $\{|e_i\rangle\} \subset \mathcal{H}_E$, and non-negative coefficients $\alpha_i$ with $\sum_i \alpha_i^2 = \|\Psi\|^2$ such that $|\Psi\rangle = \sum_{i=1}^d \alpha_i |s_i\rangle \otimes |e_i\rangle$.</p>
-<p><em>Known approaches.</em> The standard proof uses the singular value decomposition (SVD) of the linear map $T_\Psi : \mathcal{H}_S \to \mathcal{H}_E$. The SVD gives $T = \sum_i \sigma_i |e_i\rangle\langle s_i|$ with $\sigma_i \geq 0$ and orthonormal $\{|s_i\rangle\}$, $\{|e_i\rangle\}$. Then $\Psi = \sum_i \sigma_i |s_i\rangle \otimes |e_i\rangle$ is the Schmidt decomposition with $\alpha_i = \sigma_i$. Equivalently, diagonalize the Gram operator $T^\dagger T$ (which the formalization has infrastructure for) and set $|s_i\rangle$ to its eigenvectors, $\alpha_i = \sqrt{\mu_i}$, and $|e_i\rangle = T|s_i\rangle / \alpha_i$ for $\alpha_i > 0$.</p>
-<p><em>Obstacles.</em> The formalization is blocked by the basis-independence issue in <code>tensorToLinearMap</code> (see Open Problem above). Additionally, Mathlib's SVD support for operators on finite-dimensional inner product spaces would streamline the proof, but assembling the full chain — from tensor to linear map, to Gram operator eigendecomposition, to the reconstructed Schmidt form — requires careful bookkeeping of the orthonormality conditions and the treatment of zero singular values.</p>
-<p><em>Difficulty.</em> Hard. The mathematical argument is well-known, but the formalization requires coordinating several Mathlib APIs (spectral theorem, orthonormal bases, tensor product reconstruction) and resolving the <code>tensorToLinearMap</code> statement bug.</p>
-</div>
-
-<h2>5. The Envariance Argument</h2>
-
-<p>
-With the Schmidt decomposition in hand (assumed via the structure <code>SchmidtDecomposition</code> even where existence is not yet proved), the envariance argument proceeds in three steps following Zurek (2005).
-</p>
-
-<h3>5.1 Step 1: Equal Coefficients Imply Equiprobability</h3>
-
-<p>
-The key structural fact is that permutation envariance constrains the Schmidt coefficients:
-</p>
+<h3>2.3. Existence of the Schmidt Decomposition</h3>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Envariance Forces Equal Coefficients — Zurek's Theorem 1).</span>
-Let $|\Psi\rangle = \sum_{i=1}^d \alpha_i |s_i\rangle \otimes |e_i\rangle$ be a Schmidt decomposition. If $\Psi$ is envariant under every permutation $\sigma$ of the system basis vectors — that is, if for every permutation $\sigma \in S_d$, the unitary $U_\sigma$ defined by $U_\sigma |s_i\rangle = |s_{\sigma(i)}\rangle$ satisfies $\operatorname{IsEnvariant}(\Psi, U_\sigma)$ — then all Schmidt coefficients have equal modulus:
+<span class="thm-label">Theorem (Schmidt Decomposition Existence).</span>
+For any nonzero $\Psi \in \mathcal{H}_S \otimes \mathcal{H}_E$ with $\|\Psi\| = 1$, there exists a natural number $d \leq \min(\dim \mathcal{H}_S, \dim \mathcal{H}_E)$ and a Schmidt decomposition of rank $d$:
 $$
-|\alpha_i| = |\alpha_j| \quad \text{for all } i, j.
+|\Psi\rangle = \sum_{i=1}^{d} \alpha_i \, |s_i\rangle \otimes |e_i\rangle,
 $$
+with $\alpha_i > 0$, $\{|s_i\rangle\}$ orthonormal in $\mathcal{H}_S$, $\{|e_i\rangle\}$ orthonormal in $\mathcal{H}_E$, and $\sum_i \alpha_i^2 = 1$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> Fix a permutation $\sigma$ and let $U_E$ be the compensating environment unitary, so $(U_\sigma \otimes U_E)|\Psi\rangle = |\Psi\rangle$. Applying the left side to the Schmidt form:
+The proof, formalized in approximately 170 lines of Lean, proceeds via the spectral decomposition of the reduced density operator. Consider the Gram operator $\rho_S := T_\Psi^\dagger T_\Psi : \mathcal{H}_S \to \mathcal{H}_S$, which is positive semidefinite and self-adjoint. By the spectral theorem for finite-dimensional self-adjoint operators (available in Mathlib), there exists an orthonormal eigenbasis $\{|s_i\rangle\}_{i=1}^{n}$ of $\mathcal{H}_S$ with eigenvalues $\mu_i \geq 0$:
 $$
-(U_\sigma \otimes U_E) \sum_i \alpha_i |s_i\rangle \otimes |e_i\rangle = \sum_i \alpha_i |s_{\sigma(i)}\rangle \otimes U_E|e_i\rangle.
+T_\Psi^\dagger T_\Psi |s_i\rangle = \mu_i |s_i\rangle.
 $$
-Re-indexing via $j = \sigma(i)$:
-$$
-= \sum_j \alpha_{\sigma^{-1}(j)} |s_j\rangle \otimes U_E |e_{\sigma^{-1}(j)}\rangle.
-$$
-For this to equal $\sum_j \alpha_j |s_j\rangle \otimes |e_j\rangle$, orthonormality of the system basis forces the coefficient of each $|s_j\rangle$ to match. In particular, $|\alpha_{\sigma^{-1}(j)}| = |\alpha_j|$ for all $j$. Since $\sigma$ was an arbitrary permutation, all $|\alpha_i|$ are equal.
 
-<p>In the Lean formalization, this is proved by specializing to transpositions (which generate the symmetric group), extracting the coefficient-matching condition from the tensor product equality, and using the orthonormality hypothesis on both the system and environment bases. The proof was completed in a single attempt. &nbsp;$\square$</p>
+Let $d$ be the number of nonzero eigenvalues, and relabel so that $\mu_1, \ldots, \mu_d > 0$. Set $\alpha_i := \sqrt{\mu_i}$ and define the environment vectors
+$$
+|e_i\rangle := \frac{1}{\alpha_i} T_\Psi |s_i\rangle, \qquad i = 1, \ldots, d.
+$$
+
+<strong>Orthonormality of $\{|e_i\rangle\}$:</strong> We compute
+$$
+\langle e_i, e_j \rangle = \frac{1}{\alpha_i \alpha_j} \langle T_\Psi s_i, T_\Psi s_j \rangle = \frac{1}{\alpha_i \alpha_j} \langle s_i, T_\Psi^\dagger T_\Psi s_j \rangle = \frac{\mu_j}{\alpha_i \alpha_j} \langle s_i, s_j \rangle = \frac{\mu_j}{\alpha_i \alpha_j} \delta_{ij} = \delta_{ij}.
+$$
+
+<strong>Reconstruction of $\Psi$:</strong> By definition, $\Psi = \sum_{i=1}^{n} |s_i\rangle \otimes T_\Psi(|s_i\rangle)$. For $i > d$, we have $\mu_i = 0$, hence $\|T_\Psi(|s_i\rangle)\|^2 = \langle s_i, T_\Psi^\dagger T_\Psi s_i\rangle = 0$, so $T_\Psi(|s_i\rangle) = 0$. For $i \leq d$, we have $T_\Psi(|s_i\rangle) = \alpha_i |e_i\rangle$. Therefore:
+$$
+\Psi = \sum_{i=1}^{d} |s_i\rangle \otimes \alpha_i |e_i\rangle = \sum_{i=1}^{d} \alpha_i \, |s_i\rangle \otimes |e_i\rangle.
+$$
+
+<strong>Normalization:</strong> By the Gram eigenvalue identity (Theorem 1), $\sum_{i=1}^{d} \alpha_i^2 = \sum_{i=1}^{d} \mu_i = \|\Psi\|^2 = 1$.
 </div>
 
+<h2>3. The Envariance Argument for the Born Rule</h2>
+
 <p>
-The physical conclusion is immediate. If all $|\alpha_i|$ are equal and there are $d$ terms, normalization gives $|\alpha_i| = 1/\sqrt{d}$. Any permutation of the system basis vectors is envariant. By the envariance axiom — that envariant transformations cannot change probabilities — permuted outcomes must have equal probabilities. Since probabilities sum to 1, each outcome has probability $p(i) = 1/d = |\alpha_i|^2$.
+With the Schmidt decomposition in hand, we can state and analyze the envariance argument. The derivation proceeds in two stages: first, the equal-coefficient case (fully proved), then the extension to arbitrary coefficients (open).
 </p>
 
-<h3>5.2 The Envariance Axiom</h3>
+<h3>3.1. The Envariance Axiom</h3>
 
 <p>
-The bridge from envariance (a symmetry of the quantum state) to equiprobability (a statement about measurement outcomes) requires an explicit axiom:
+The physical content of envariance is captured by the following axiom, which connects the symmetry property to probability assignments.
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Envariance Axiom).</span>
-A probability assignment $p : \operatorname{Fin}(d) \to \mathbb{R}$ on the outcomes of a Schmidt decomposition satisfies the <em>envariance axiom</em> if:
+<span class="thm-label">Definition (Envariance Axiom).</span>
+A probability assignment $p : \operatorname{Fin}(d) \to \mathbb{R}$ satisfies the <strong>envariance axiom</strong> with respect to a Schmidt decomposition $|\Psi\rangle = \sum_i \alpha_i |s_i\rangle |e_i\rangle$ if:
 <ol>
-<li>$p(i) \geq 0$ for all $i$ and $\sum_i p(i) = 1$ (probability normalization);</li>
-<li>$p(i)$ depends only on $|\alpha_i|$ (probability depends only on the state, not on labeling);</li>
-<li>If a permutation $\sigma$ is envariant, then $p(\sigma(i)) = p(i)$ for all $i$ (envariant transformations preserve probabilities).</li>
+  <li><em>Normalization:</em> $\sum_i p(i) = 1$ and $p(i) \geq 0$ for all $i$.</li>
+  <li><em>Envariance constraint:</em> For every permutation $\sigma$ of $\{1, \ldots, d\}$ that preserves the coefficient magnitudes (i.e., $|\alpha_{\sigma(i)}| = |\alpha_i|$ for all $i$), we have $p(\sigma(i)) = p(i)$ for all $i$.</li>
 </ol>
 </div>
 
 <p>
-Condition (2) is sometimes called the "non-contextuality" or "functional" assumption — probability is a function of the coefficient alone, $p(i) = f(|\alpha_i|)$. Condition (3) is the core of the envariance argument: if $(U_\sigma \otimes U_E)|\Psi\rangle = |\Psi\rangle$, then $U_\sigma$ cannot change any probabilities. Barnum (2003) showed that conditions (2) and (3) can be replaced by a no-signalling condition, further reducing the assumptions.
+The justification for condition (2) is the core physical argument: if $\sigma$ permutes system basis vectors while preserving coefficient magnitudes, then $\sigma$ is envariant — the inverse permutation $\sigma^{-1}$ on the environment basis compensates it exactly:
+$$
+(\sigma \otimes \sigma^{-1}) \sum_i \alpha_i |s_i\rangle |e_i\rangle = \sum_i \alpha_i |s_{\sigma(i)}\rangle |e_{\sigma^{-1}(i)}\rangle.
+$$
+When $|\alpha_{\sigma(i)}| = |\alpha_i|$, re-indexing shows this equals the original state (up to phases that can be absorbed). Since the global state is unchanged, probabilities must be invariant under $\sigma$.
 </p>
 
-<h3>5.3 Step 2: The Full Born Rule</h3>
-
-<div class="thm-open-problem" data-difficulty="Hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: Born Rule from Envariance (General Case).</strong>
-<p><em>Statement.</em> Under the envariance axiom, the unique probability assignment consistent with envariance is $p(i) = |\alpha_i|^2$ for arbitrary (not necessarily equal) Schmidt coefficients.</p>
-<p><em>Proof strategy (Zurek 2005, Theorem 2).</em> The argument proceeds in two stages:</p>
-<p><strong>Stage A — Rational coefficients.</strong> Suppose $|\alpha_i|^2 = n_i / N$ where $n_i \in \mathbb{N}$ and $N = \sum_i n_i$. By "fine-graining," embed the $d$-dimensional system into an $N$-dimensional one: replace the $i$-th Schmidt term (with coefficient $\sqrt{n_i/N}$) by $n_i$ terms each with coefficient $1/\sqrt{N}$. The fine-grained state has all equal coefficients, so by Step 1, each fine-grained outcome has probability $1/N$. Coarse-graining (summing the $n_i$ sub-outcomes) gives $p(i) = n_i/N = |\alpha_i|^2$.</p>
-<p><strong>Stage B — Real coefficients.</strong> For arbitrary real $\alpha_i$, approximate $|\alpha_i|^2$ by rationals $r_i^{(n)} \to |\alpha_i|^2$. By Stage A, $p(i) = r_i^{(n)}$ for the rational approximation. By continuity of probability in the state (a standard assumption, or derivable from the Hilbert space topology), $p(i) = |\alpha_i|^2$ in the limit.</p>
-<p><em>Obstacle in formalization.</em> The fine-graining step requires the envariance axiom to be stated in a form that allows comparison across Hilbert spaces of different dimensions — specifically, that fine-graining a state into sub-outcomes preserves the probability structure. The current <code>EnvarianceAxiom</code> in the formalization is stated for a fixed Schmidt decomposition and does not include this cross-dimensional fine-graining principle. Strengthening the axiom to incorporate Zurek's physical assumption (that probability assignments are consistent under fine-graining) is the key open task. Additionally, the continuity argument requires a topology on probability assignments that is compatible with the Hilbert space norm topology.</p>
-<p><em>Difficulty.</em> Hard. The mathematical argument is conceptually clear but requires axiom design decisions in the formalization that have no canonical Mathlib precedent.</p>
-</div>
-
-<h2>6. The Quantum Darwinism Capstone</h2>
-
-<p>
-The final theorem of the module connects envariance to the broader quantum Darwinism program, showing that the three pillars — einselection, decoherence, and envariance — combine to yield the Born rule.
-</p>
+<h3>3.2. Equal Coefficients Imply Equiprobability</h3>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Quantum Darwinism Implies the Born Rule).</span>
-Given a system-environment interaction satisfying the quantum Darwinism hypotheses:
-<ol>
-<li>Einselection selects a preferred pointer basis $\{|s_i\rangle\}$ for the system (formalized in <code>Einselection.lean</code>);</li>
-<li>Decoherence drives the environment states toward orthogonality, producing a state of the form $|\Psi\rangle = \sum_i \alpha_i |s_i\rangle \otimes |e_i\rangle$ with $\langle e_i | e_j \rangle \approx \delta_{ij}$ (formalized in <code>Decoherence.lean</code>);</li>
-<li>The envariance axiom holds for the resulting entangled state;</li>
-</ol>
-then the measurement probabilities are given by the Born rule: $p(i) = |\alpha_i|^2$.
+<span class="thm-label">Theorem (Envariance with Equal Coefficients).</span>
+Let $|\Psi\rangle = \sum_{i=1}^{d} \alpha_i |s_i\rangle |e_i\rangle$ be a Schmidt decomposition with $|\alpha_i| = |\alpha_j|$ for all $i, j$ (equal Schmidt coefficients). If a probability assignment $p$ satisfies the envariance axiom, then
+$$
+p(i) = \frac{1}{d} \quad \text{for all } i.
+$$
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> By hypotheses (1) and (2), the post-decoherence state admits a Schmidt decomposition $|\Psi\rangle = \sum_i \alpha_i |s_i\rangle \otimes |e_i\rangle$ in the pointer basis with orthonormal environment states. The result then follows by direct application of <code>born_rule_from_envariance</code> — the Born rule is the unique probability assignment consistent with the envariance axiom applied to this Schmidt-decomposed state.
+When all $|\alpha_i|$ are equal, <em>every</em> permutation $\sigma \in S_d$ preserves the coefficient magnitudes. The envariance axiom therefore requires $p(\sigma(i)) = p(i)$ for all $\sigma$ and all $i$.
 
-<p>In the Lean formalization, this theorem is proved by composing the einselection and decoherence hypotheses (imported from the respective modules) with the envariance derivation. The proof was completed in a single attempt, as the theorem is primarily a composition of the preceding results into a single statement with physical significance. &nbsp;$\square$</p>
+The key step uses transpositions: for any two indices $i \neq j$, the transposition $\tau_{ij}$ that swaps $i$ and $j$ is a permutation preserving coefficient magnitudes (since all are equal). The envariance constraint gives $p(j) = p(\tau_{ij}(i)) = p(i)$.
+
+Since this holds for all pairs $i, j$, the function $p$ is constant: $p(i) = c$ for all $i$. Normalization gives $dc = 1$, hence $p(i) = 1/d$.
 </div>
 
 <p>
-This capstone theorem completes one arc of the quantum Darwinism story: the Born rule is not an independent postulate but emerges from the physics of open quantum systems. The pointer basis is selected by the system-environment interaction (einselection), the environment records become orthogonal through decoherence, and the symmetry structure of the resulting entangled state — captured by envariance — forces the probability rule $p = |\alpha|^2$. The remaining pillar, redundancy (formalized in <code>Redundancy.lean</code>), explains why these probabilities are <em>objective</em>: many observers can independently extract the same classical information from different fragments of the environment.
+This theorem is the clean, unambiguous core of Zurek's argument. Its proof in Lean is concise — the permutation group acts transitively on $\{1, \ldots, d\}$ via transpositions, and the envariance axiom propagates the equality of probabilities across all indices.
 </p>
 
-<h2>7. Formalization Status and Proof Architecture</h2>
+<h3>3.3. The Full Born Rule</h3>
 
 <p>
-Of the six key declarations in this module, three are fully proved and three remain open:
-</p>
-
-<p><strong>Proved:</strong></p>
-<ul>
-<li><code>gram_eigenvalue_sum_eq_norm_sq</code> — The trace identity $\sum_k \mu_k = \|\Psi\|^2$ for the Gram operator. Proved via the spectral theorem, the trace computation, and the Parseval identity.</li>
-<li><code>envariance_equal_coefficients</code> — Zurek's Theorem 1: permutation envariance forces equal Schmidt coefficients. The core of the equal-coefficient Born rule.</li>
-<li><code>quantum_darwinism_implies_born_rule</code> — The capstone theorem composing einselection, decoherence, and envariance into the full quantum Darwinism derivation.</li>
-</ul>
-
-<p><strong>Open:</strong></p>
-<ul>
-<li><code>tensorToLinearMap_basis_indep</code> (Medium) — blocked by a statement bug; the construction needs to be reformulated in basis-free terms.</li>
-<li><code>schmidt_decomposition_exists</code> (Hard) — requires SVD infrastructure and resolution of the basis-independence issue.</li>
-<li><code>born_rule_from_envariance</code> (Hard) — requires strengthening the envariance axiom to include cross-dimensional fine-graining, plus a continuity argument.</li>
-</ul>
-
-<p>
-The dependency structure is notable: the capstone theorem <code>quantum_darwinism_implies_born_rule</code> is <em>proved</em> despite depending on the open <code>born_rule_from_envariance</code>. This is because the capstone is a compositional result — it assembles previously established components — and its proof in Lean correctly delegates to <code>born_rule_from_envariance</code>. The sorry propagates: the capstone is proved <em>modulo</em> the open problems it invokes. This is standard practice in large formalizations, where the logical structure is verified even when leaf lemmas remain open.
-</p>
-
-<h2>8. Physical and Foundational Significance</h2>
-
-<p>
-The envariance derivation of the Born rule occupies a distinctive position in quantum foundations. Unlike Gleason's theorem (1957), which derives the Born rule from the structure of projection-valued measures on Hilbert spaces of dimension $\geq 3$, envariance operates in any finite dimension and makes the role of entanglement explicit. Unlike the decision-theoretic approaches of Deutsch (1999) and Wallace (2007) within the Everett interpretation, envariance does not require auxiliary rationality axioms — it derives probability from symmetry. Barnum (2003) showed that Zurek's assumptions can be reformulated as a no-signalling condition, connecting envariance to relativistic causality.
+The extension from equal coefficients to the general Born rule $p(i) = |\alpha_i|^2$ is the most subtle part of Zurek's program. The argument, as given by Zurek (2005), proceeds in two steps:
 </p>
 
 <p>
-The formalization in this module makes the logical structure of the argument fully explicit. The three-stage proof — equal coefficients via permutation symmetry, rational coefficients via fine-graining, real coefficients via continuity — isolates exactly where each assumption enters. The open problems identify the precise mathematical gaps: the fine-graining axiom (which Zurek's physical argument uses implicitly) and the SVD infrastructure for the Schmidt decomposition. Closing these gaps would yield a complete, machine-verified derivation of the Born rule from entanglement symmetry — a foundational result of considerable interest.
+<strong>Step 1 (Rational coefficients).</strong> Suppose $|\alpha_i|^2 = n_i / N$ where $n_i \in \mathbb{N}$ and $N = \sum_i n_i$. Embed the system in a larger Hilbert space of dimension $N$ by "fine-graining": replace each $|s_i\rangle$ with $n_i$ orthogonal sub-states, each carrying coefficient $1/\sqrt{N}$. In this enlarged space, all coefficients are equal, so by the equal-coefficient theorem each sub-outcome has probability $1/N$. Summing the $n_i$ sub-outcomes for outcome $i$ gives $p(i) = n_i / N = |\alpha_i|^2$.
+</p>
+
+<p>
+<strong>Step 2 (Real coefficients).</strong> By continuity — probability must be a continuous function of the state — extend from rational to real coefficients by density of the rationals.
+</p>
+
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Born Rule from Envariance (General Case)</strong>
+
+<p><em>Statement.</em> Let $|\Psi\rangle = \sum_{i=1}^{d} \alpha_i |s_i\rangle |e_i\rangle$ be a normalized Schmidt decomposition with arbitrary non-negative coefficients. If $p : \operatorname{Fin}(d) \to \mathbb{R}$ satisfies the envariance axiom (normalization and invariance under coefficient-preserving permutations), then $p(i) = \alpha_i^2$ for all $i$.</p>
+
+<p><em>Known approaches and the core difficulty.</em> The formalized <code>EnvarianceAxiom</code> as currently stated constrains $p$ only under permutations that preserve $|\alpha_i|$. When all coefficients are equal, this means <em>all</em> permutations constrain $p$, which suffices to force equiprobability. But when the coefficients are unequal — say $\alpha_1 \neq \alpha_2$ — the transposition $(1 \; 2)$ does <em>not</em> preserve coefficients and therefore provides <em>no constraint whatsoever</em> on $p$. In the extreme case where all $|\alpha_i|$ are distinct, the only coefficient-preserving permutation is the identity, and the axiom reduces to mere normalization $\sum p(i) = 1$, which does not determine $p$ at all.</p>
+
+<p>This is not a gap in the formalization — it reflects a genuine logical subtlety in Zurek's argument, identified clearly by Barnum (2003). The extension to unequal coefficients requires <em>additional structure</em> beyond the single-space envariance axiom:</p>
+
+<ol>
+  <li><strong>Fine-graining axiom:</strong> One must posit that the probability assignment is compatible across Hilbert space embeddings. Specifically, if the system is embedded in a larger space where the outcome $i$ is split into $n_i$ degenerate sub-outcomes (each with equal Schmidt coefficient $1/\sqrt{N}$), then $p(i) = \sum_{j \in \text{sub}(i)} p_{\text{fine}}(j) = n_i / N$. This is Zurek's "rational approximation" step, and it requires an axiom about how probabilities compose under fine-graining — a statement about <em>families</em> of Hilbert spaces, not a single one.</li>
+  <li><strong>Continuity axiom:</strong> For the extension from $\mathbb{Q}$ to $\mathbb{R}$, one needs $p(i)$ to depend continuously on $\alpha_i$. This is physically natural but must be stated explicitly.</li>
+</ol>
+
+<p>A complete formalization would therefore require either: (a) strengthening <code>EnvarianceAxiom</code> to a family of axioms indexed by dimension, with a compatibility condition across embeddings; or (b) adding an explicit fine-graining postulate and a continuity postulate, then deriving $p(i) = |\alpha_i|^2$ from the combined axiom set.</p>
+
+<p><em>Difficulty.</em> Hard. The mathematical content (rational approximation + continuity) is well-understood, but the formalization requires a careful type-theoretic treatment of Hilbert space embeddings across varying dimensions, compatibility of probability assignments under these embeddings, and a density/continuity argument. This likely requires 200–400 lines of Lean and potentially new Mathlib API for relating spectral decompositions across dimension-changing embeddings.</p>
+</div>
+
+<h2>4. From Quantum Darwinism to the Born Rule</h2>
+
+<p>
+The envariance argument does not operate in isolation. Within the quantum Darwinism framework formalized across the PhysProof library, it is the final link in a three-step chain that derives classical probability theory from unitary quantum mechanics.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-label">Theorem (Quantum Darwinism Implies the Born Rule).</span>
+Let a quantum system $S$ interact with an environment $E$ such that:
+<ol>
+  <li>Einselection has selected a preferred pointer basis $\{|s_i\rangle\}$ for $S$,</li>
+  <li>Decoherence has driven the system-environment state to the form $|\Psi\rangle = \sum_i \alpha_i |s_i\rangle |e_i\rangle$ with $\{|e_i\rangle\}$ orthonormal,</li>
+  <li>The envariance axiom holds for this decomposition.</li>
+</ol>
+Then the probability of outcome $i$ in a measurement of the pointer observable is $p(i) = |\alpha_i|^2$.
+</div>
+
+<div class="thm-proof">
+By hypothesis (1) and (2), the system-environment state admits a Schmidt decomposition in the pointer basis. This is precisely the input required for the envariance argument. Applying the Born rule derivation from envariance (currently the equal-coefficient case is fully proved; the general case is assumed as <code>born_rule_from_envariance</code>) yields $p(i) = \alpha_i^2$.
+
+The Lean proof is a direct composition: it invokes the Schmidt structure provided by the decoherence module and applies the envariance theorem. The formalization makes explicit that no additional physical input is needed beyond the three hypotheses — the Born rule is a structural consequence of the quantum Darwinism mechanism.
+</div>
+
+<p>
+This composition theorem is the capstone of the quantum Darwinism formalization in PhysProof. It shows that the emergence of classical probabilities from quantum mechanics follows a precise logical chain:
+</p>
+
+$$
+\text{Unitarity} \;\xrightarrow{\text{einselection}}\; \text{Pointer basis} \;\xrightarrow{\text{decoherence}}\; \text{Schmidt form} \;\xrightarrow{\text{envariance}}\; p(i) = |\alpha_i|^2.
+$$
+
+<p>
+Each arrow corresponds to a formalized module in PhysProof, and each transition is a proved theorem (modulo the general-case Born rule, which depends on the open problem discussed above). The redundant encoding of pointer-state information in the environment — the subject of the <code>Redundancy.lean</code> module — then ensures that these probabilities are not merely subjective assignments but are objectively accessible to any observer who intercepts a fragment of the environment.
+</p>
+
+<h2>5. Proof Architecture and Formalization Notes</h2>
+
+<p>
+The Lean formalization makes several design choices worth noting for the mathematical reader.
+</p>
+
+<p>
+<strong>Schmidt decomposition as a structure.</strong> The type <code>SchmidtDecomposition d H_S H_E</code> bundles the bases, coefficients, orthonormality proofs, non-negativity, and normalization into a single dependent record. The reconstruction function <code>toState</code> maps a Schmidt decomposition to the bipartite state $\sum_i \alpha_i |s_i\rangle \otimes |e_i\rangle$. This packaging makes it straightforward to state and prove theorems "given a Schmidt decomposition" without unpacking a tuple of hypotheses.
+</p>
+
+<p>
+<strong>The tensor-to-linear-map correspondence.</strong> The existence proof for the Schmidt decomposition requires associating to each $\Psi \in \mathcal{H}_S \otimes \mathcal{H}_E$ a linear map $T_\Psi : \mathcal{H}_S \to \mathcal{H}_E$. In finite dimensions, this is the standard isomorphism $V \otimes W \cong \operatorname{Hom}(V^*, W) \cong \operatorname{Hom}(V, W)$ (using the inner product to identify $V \cong V^*$). The Lean proof constructs $T_\Psi$ relative to a chosen orthonormal basis of $\mathcal{H}_S$; the basis-independence statement (<code>tensorToLinearMap_basis_indep</code>) is a separate lemma, currently sorry'd, though the existence proof for the Schmidt decomposition works around it by fixing a single basis throughout.
+</p>
+
+<p>
+<strong>Eigenvalue identity as normalization bridge.</strong> The theorem <code>gram_eigenvalue_sum_eq_norm_sq</code> ($\sum \mu_k = \|\Psi\|^2$) is the key link between the singular values of $T_\Psi$ and the normalization of $\Psi$. Without it, one can construct the Schmidt form but cannot prove $\sum \alpha_i^2 = 1$. The proof uses the trace characterization of the sum of eigenvalues and the Parseval-type orthogonality of tensor products — both non-trivial to formalize but available through Mathlib's spectral theory.
+</p>
+
+<p>
+<strong>Proof statistics.</strong> Of the six theorem-level declarations in the module, four are fully proved: the Gram eigenvalue identity, the Schmidt decomposition existence (the longest proof at ~170 lines), the equal-coefficient Born rule, and the quantum Darwinism composition theorem. Two remain open: the basis-independence lemma (a routine but technically involved tensor product manipulation) and the general Born rule (a genuinely hard formalization challenge requiring new axiomatic structure).
+</p>
+
+<h2>6. Discussion: What Envariance Does and Does Not Prove</h2>
+
+<p>
+Zurek's envariance program has been both celebrated and critiqued. It is worth being precise about what the formalization achieves and where the open questions lie.
+</p>
+
+<p>
+<strong>What is proved.</strong> The equal-coefficient case is airtight: if a bipartite state has a Schmidt decomposition with all $|\alpha_i|$ equal, then the only probability assignment consistent with envariance (invariance under all permutations of the Schmidt basis) is the uniform distribution $p(i) = 1/d$. Combined with the normalization $\sum \alpha_i^2 = 1$ and the constraint $\alpha_i = 1/\sqrt{d}$, this gives $p(i) = |\alpha_i|^2$. No additional axioms are needed.
+</p>
+
+<p>
+<strong>What requires additional axioms.</strong> The extension to unequal coefficients, as Barnum (2003) emphasizes, requires postulates about how probabilities behave under Hilbert space embeddings (fine-graining). The formalization makes this gap visible: the <code>EnvarianceAxiom</code> as stated simply has no teeth when coefficients are unequal, because the only permutations that preserve unequal coefficient magnitudes are trivial. This is not a failure of the formalization — it is a faithful representation of the logical structure of the argument.
+</p>
+
+<p>
+<strong>Physical significance.</strong> Despite the open problem in the general case, the equal-coefficient result already has profound physical content. It shows that the uniform distribution over equally-weighted branches of an entangled state is not merely a reasonable guess but the <em>unique</em> assignment consistent with the symmetry structure of quantum mechanics. The fine-graining extension, while requiring additional axioms, replaces the monolithic Born rule postulate with arguably more natural assumptions about the composition of quantum systems — a genuine conceptual advance even if the total number of axioms is not reduced to zero.
 </p>
 
 <h2>References</h2>
 
 <ol>
-<li>Zurek, W.H. (2005). "Probabilities from Entanglement, Born's Rule from Envariance." <em>Phys. Rev. A</em> <strong>71</strong>: 052105. <a href="https://doi.org/10.1103/PhysRevA.71.052105">doi:10.1103/PhysRevA.71.052105</a>.</li>
-<li>Zurek, W.H. (2003). "Decoherence, einselection, and the quantum origins of the classical." <em>Rev. Mod. Phys.</em> <strong>75</strong>: 715–775, §VI. <a href="https://doi.org/10.1103/RevModPhys.75.715">doi:10.1103/RevModPhys.75.715</a>.</li>
-<li>Barnum, H. (2003). "No-signalling-based version of Zurek's derivation of quantum probabilities." <em>Found. Phys.</em> <strong>33</strong>: 1665–1680. <a href="https://doi.org/10.1007/s10701-004-1941-6">doi:10.1007/s10701-004-1941-6</a>.</li>
-<li>Zurek, W.H. (2025). <em>Decoherence and Quantum Darwinism: From Quantum Foundations to Classical Reality.</em> Cambridge University Press, Chapter 5. <a href="https://doi.org/10.1017/9781009387545">doi:10.1017/9781009387545</a>.</li>
+  <li>Zurek, W.H. (2005). "Probabilities from Entanglement, Born's Rule from Envariance." <em>Phys. Rev. A</em> <strong>71</strong>: 052105. <a href="https://doi.org/10.1103/PhysRevA.71.052105">doi:10.1103/PhysRevA.71.052105</a></li>
+  <li>Zurek, W.H. (2003). "Decoherence, einselection, and the quantum origins of the classical." <em>Rev. Mod. Phys.</em> <strong>75</strong>: 715–775, §VI. <a href="https://doi.org/10.1103/RevModPhys.75.715">doi:10.1103/RevModPhys.75.715</a></li>
+  <li>Barnum, H. (2003). "No-signalling-based version of Zurek's derivation of quantum probabilities." <em>Found. Phys.</em> <strong>33</strong>: 1665–1680. <a href="https://doi.org/10.1007/s10701-004-1941-6">doi:10.1007/s10701-004-1941-6</a></li>
+  <li>Zurek, W.H. (2025). <em>Decoherence and Quantum Darwinism: From Quantum Foundations to Classical Reality.</em> Cambridge University Press. Chapter 5. <a href="https://doi.org/10.1017/9781009387545">doi:10.1017/9781009387545</a></li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

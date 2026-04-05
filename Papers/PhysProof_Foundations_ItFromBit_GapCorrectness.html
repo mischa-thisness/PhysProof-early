@@ -83,372 +83,388 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 <div class="paper-body">
 <h2>Gap Correctness: Brainfuck Programs Compute <code>hasGap</code></h2>
 
-<p><em>PhysProof Module:</em> <code>PhysProof.Foundations.ItFromBit.GapCorrectness</code></p>
-
-<h2>1. Introduction</h2>
-
 <p>
-In 1990, John Archibald Wheeler proposed that every physical quantity — every "it" — derives its existence from binary answers to yes-or-no questions — from "bits" [2]. This paper formalizes the correctness of that reduction for one of the most consequential binary questions in mathematical physics: <em>does the energy spectrum of a quantum system have a gap?</em>
+In quantum field theory, the spectral gap — the energy difference between the vacuum state and the first excited state — determines whether the force carriers of a gauge theory are massive or massless. The Clay Millennium Problem on Yang–Mills existence and mass gap asks, in part, whether the pure Yang–Mills theory in four dimensions possesses a strictly positive spectral gap. Any formalization of this problem must eventually reduce the continuous, infinite-dimensional spectral question to a finite, decidable computation on discrete data. This module accomplishes precisely that reduction and <em>proves it correct</em>.
 </p>
 
 <p>
-The spectral gap — a strictly positive lower bound on the energy of excited states above the ground state — is the central object of the Yang–Mills Millennium Prize Problem, where one must prove that the quantum Yang–Mills field on $\mathbb{R}^4$ has a mass gap $\Delta > 0$. In the PhysProof formalization, the predicate $\operatorname{hasGap} : \text{FiniteSpectrum} \to \text{Bool}$ captures this question for finite spectra: given a list of energy levels $\sigma = [e_0, e_1, \ldots, e_{n-1}]$, does $\sigma$ contain the ground state $0$, and is the infimum of positive levels strictly greater than $1$?
+John Archibald Wheeler's "It from Bit" doctrine holds that every physical observable ultimately derives from a binary distinction — a yes-or-no answer to a well-posed question. Here, the question is: <em>does a given finite energy spectrum have a gap above the ground state?</em> We show that two concrete Brainfuck programs — totaling under 100 bytes of source — faithfully compute the answer to this question, and that their outputs agree regardless of the encoding scheme used. The correctness is not empirical (tested on examples) but <em>formal</em> (proved for all valid inputs). Wheeler's philosophical thesis thereby becomes a mathematical theorem: the physical observable $\operatorname{hasGap}$ is exactly computed by a "bit" — the output of a minimal universal computational substrate.
 </p>
 
 <p>
-What makes this module unusual is not the predicate itself but the <em>computational substrate</em> through which it is evaluated. We construct two concrete Brainfuck programs — a 95-byte unary-encoded detector and a bitmap-encoded variant covering energy levels $0$ through $255$ — and prove, inside Lean 4, that each program's output faithfully computes $\operatorname{hasGap}$. The proof follows the classical Floyd–Hoare paradigm [1]: we establish preconditions on the input encoding, trace invariants through the BF interpreter's execution, and verify postconditions on the output buffer. The result is that Wheeler's philosophical slogan becomes a <em>formal theorem</em>: the physical observable (spectral gap) reduces to a bit (BF output), and the reduction is <em>provably correct</em>.
+The proof technique draws on Floyd–Hoare program verification. Rather than reasoning about the Brainfuck interpreter's step-by-step execution directly, the proof factors through an intermediate "direct" function $\operatorname{gapDetectorDirect}$ that captures the BF program's three-flag logic in purely functional terms. The correctness argument then proceeds in two stages: first, a clean mathematical proof that the direct function agrees with $\operatorname{hasGap}$; second, a symbolic execution argument (largely discharged by <code>native_decide</code>) that the BF interpreter, when run on the concrete program with a given encoding, produces the same result as the direct function. This factorization is essential — it separates the mathematical content (what does "spectral gap" mean?) from the computational content (does this BF program implement the check correctly?).
 </p>
+
+<h2>1. Definitions and Setup</h2>
 
 <p>
-The verification is factored into two layers. First, a simplified "direct" function $\operatorname{gapDetectorDirect}$, which captures the BF program's three-flag logic without any interpreter overhead, is shown equivalent to $\operatorname{hasGap}$ by pure list and boolean reasoning. Second, symbolic execution of the BF interpreter on the concrete program is traced through all input cases — empty, single-byte, and multi-byte — using <code>native_decide</code> for base computations and strong induction on input length for composition. A cross-encoding agreement theorem then establishes that the physical answer is independent of computational representation: the "bit" is invariant under the choice of how to encode the "it."
+We work with finite spectra represented as lists of natural numbers. The predicate $\operatorname{hasGap}$ is defined mathematically: a spectrum has a gap if it contains the ground state energy $0$, and the minimum positive energy level is strictly greater than $1$ — that is, there is a "missing" first excited state with some higher level present.
 </p>
-
-<p>
-Of the twelve key declarations in this module, eleven are fully proved with <code>assert_no_sorry</code> guards preventing regression. The single remaining open problem — <code>bitmap_any_nonzero_tail_eq</code> — requires a well-founded induction on the count of nonzero tail bytes to reduce arbitrary nonzero bitmap tails to a canonical form. All prerequisite infrastructure, including position invariance and suffix irrelevance, is already in place.
-</p>
-
-<h2>2. Preliminaries and Notation</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Finite Spectrum).</span>
-A <em>finite spectrum</em> is a list $\sigma = [e_0, \ldots, e_{n-1}]$ of natural numbers representing discretized energy levels. The type is $\text{FiniteSpectrum} := \text{List}\ \mathbb{N}$.
-</div>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (hasGap).</span>
-The predicate $\operatorname{hasGap} : \text{FiniteSpectrum} \to \text{Bool}$ returns $\text{true}$ if and only if:
-<ol>
-<li>The ground state is present: $0 \in \sigma$.</li>
-<li>There exist positive energy levels: $\sigma^+ := \{e \in \sigma \mid e > 0\} \neq \varnothing$.</li>
-<li>The spectral gap exceeds the unit: $\min(\sigma^+) > 1$.</li>
-</ol>
-Equivalently, $\operatorname{hasGap}(\sigma) = \text{true}$ iff $0 \in \sigma$ and the smallest positive level is at least $2$.
-</div>
 
 <div class="thm-env thm-definition">
 <span class="thm-header">Definition (Direct Gap Detector).</span>
-The direct computation function is defined as:
-$$\operatorname{gapDetectorDirect}(\sigma) \;:=\; \sigma.\text{contains}(0) \;\wedge\; \lnot\, \sigma.\text{contains}(1) \;\wedge\; \sigma.\text{any}(\cdot \geq 2)$$
-This mirrors the BF program's three-flag logic:
+For a finite spectrum $S \subseteq \mathbb{N}$ represented as a list, define
+$$\operatorname{gapDetectorDirect}(S) \;=\; (0 \in S) \;\wedge\; (1 \notin S) \;\wedge\; (\exists\, e \in S,\; e \geq 2).$$
+This captures the Brainfuck program's three-flag logic:
 <ul>
-<li><strong>Flag A:</strong> the ground state $0$ is present in $\sigma$;</li>
-<li><strong>Flag B:</strong> energy level $1$ is <em>not</em> present in $\sigma$;</li>
-<li><strong>Flag C:</strong> some energy level $\geq 2$ exists in $\sigma$.</li>
+<li><b>Flag A:</b> the ground state is present in the spectrum,</li>
+<li><b>Flag B:</b> the first excited level is absent,</li>
+<li><b>Flag C:</b> some energy level at or above $2$ exists.</li>
 </ul>
-The result is $A \wedge B \wedge C$.
+The result is the conjunction $A \wedge B \wedge C$.
 </div>
 
 <p>
-The BF interpreter $\operatorname{bfRun}$ takes a fuel parameter (step bound), an AST of BF instructions, and an initial tape state, producing a final state including an output buffer. The wrapper $\operatorname{bfRunOnInput}$ initializes the tape from an input byte list and collects the output. Two encodings are used:
+Two encodings of finite spectra as byte sequences are considered:
 </p>
 
-<ul>
-<li><strong>Unary encoding:</strong> Each energy level $e \in \sigma$ contributes a byte: $0$ maps to byte value $1$, positive levels map to byte value $2$. The BF program scans this byte stream, setting flags accordingly.</li>
-<li><strong>Bitmap encoding:</strong> A 32-byte array where bit $k$ of byte $\lfloor k/8 \rfloor$ is set iff energy level $k \in \sigma$, covering levels $0$ through $255$.</li>
-</ul>
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Unary Encoding).</span>
+The unary encoding of a spectrum $S$ maps each energy level $e$ to a byte value: $1$ if $e \in S$, $2$ if $e \notin S$. The BF program reads this sequence and computes the three flags by inspecting individual byte values and scanning for patterns.
+</div>
 
-<h2>3. Auxiliary Lemmas: Folded Minimum</h2>
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Bitmap Encoding).</span>
+The bitmap encoding packs the spectrum into a 32-byte (256-bit) array, where bit $e$ of the array is set if and only if energy level $e$ belongs to $S$. This is a more compact representation supporting energy levels in $\{0, 1, \ldots, 255\}$.
+</div>
+
+<h2>2. Auxiliary Lemmas on <code>foldl min</code></h2>
 
 <p>
-The equivalence between the direct detector and $\operatorname{hasGap}$ requires reasoning about $\operatorname{List.foldl}\ \min$ — the iterated minimum used to compute the infimum of positive levels. Three structural lemmas are established.
+The equivalence proof between $\operatorname{gapDetectorDirect}$ and $\operatorname{hasGap}$ requires reasoning about the minimum of a list of natural numbers computed via left fold. Three structural lemmas are established.
 </p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (foldl_min_le_init).</span>
+<span class="thm-header">Lemma (<code>foldl_min_le_init</code>).</span>
 For any $x \in \mathbb{N}$ and list $\mathit{xs}$,
 $$\operatorname{foldl}(\min, x, \mathit{xs}) \leq x.$$
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-By induction on $\mathit{xs}$. The base case ($\mathit{xs} = []$) is immediate. For $\mathit{xs} = y :: \mathit{ys}$, the inductive hypothesis gives $\operatorname{foldl}(\min, \min(x, y), \mathit{ys}) \leq \min(x, y) \leq x$, and we compose with transitivity.
+<p>
+By induction on $\mathit{xs}$. The base case $\mathit{xs} = []$ is immediate since $\operatorname{foldl}(\min, x, []) = x$. For the inductive step $\mathit{xs} = y :: \mathit{ys}$, we have $\operatorname{foldl}(\min, x, y::\mathit{ys}) = \operatorname{foldl}(\min, \min(x,y), \mathit{ys})$. By the induction hypothesis applied with initial value $\min(x,y)$, this is $\leq \min(x,y) \leq x$. ∎
+</p>
 </div>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (foldl_min_le_of_mem).</span>
-For any $x \in \mathbb{N}$ and $y \in \mathit{xs}$,
+<span class="thm-header">Lemma (<code>foldl_min_le_of_mem</code>).</span>
+For any $x \in \mathbb{N}$, list $\mathit{xs}$, and $y \in \mathit{xs}$,
 $$\operatorname{foldl}(\min, x, \mathit{xs}) \leq y.$$
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-By induction on $\mathit{xs}$, case-splitting on whether $y$ is the head or in the tail. If $y$ is the head, the result follows from <code>foldl_min_le_init</code> composed with $\min(x, y) \leq y$. If $y$ is in the tail, the inductive hypothesis applies directly.
+<p>
+By induction on $\mathit{xs}$. The base case is vacuous. For $\mathit{xs} = z :: \mathit{zs}$, if $y = z$ then $\operatorname{foldl}(\min, x, z::\mathit{zs}) = \operatorname{foldl}(\min, \min(x,z), \mathit{zs}) \leq \min(x,z) \leq z = y$ by the previous lemma. If $y \in \mathit{zs}$, apply the induction hypothesis with initial value $\min(x,z)$. ∎
+</p>
 </div>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (foldl_min_mem_or_eq).</span>
-For any $x \in \mathbb{N}$ and list $\mathit{xs}$, the result $\operatorname{foldl}(\min, x, \mathit{xs})$ either equals $x$ or is an element of $\mathit{xs}$.
+<span class="thm-header">Lemma (<code>foldl_min_mem_or_eq</code>).</span>
+For any $x \in \mathbb{N}$ and list $\mathit{xs}$, either $\operatorname{foldl}(\min, x, \mathit{xs}) = x$ or $\operatorname{foldl}(\min, x, \mathit{xs}) \in \mathit{xs}$.
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-By induction on $\mathit{xs}$. The base case yields $x$ itself. For the cons case, the inductive hypothesis gives either $\operatorname{foldl}(\min, \min(x, y), \mathit{ys}) = \min(x, y)$ — in which case we case-split on whether $\min(x,y) = x$ or $\min(x,y) = y$ — or the result is in $\mathit{ys} \subseteq y :: \mathit{ys}$.
+<p>
+By induction on $\mathit{xs}$. For $\mathit{xs} = []$, the fold returns $x$, giving the first disjunct. For $\mathit{xs} = y :: \mathit{ys}$, the induction hypothesis on $\operatorname{foldl}(\min, \min(x,y), \mathit{ys})$ yields either equality with $\min(x,y)$ or membership in $\mathit{ys}$. In the former case, $\min(x,y)$ is either $x$ or $y$, giving the first disjunct or head membership respectively. In the latter case, tail membership gives membership in $y :: \mathit{ys}$. ∎
+</p>
 </div>
 
-<h2>4. Main Theorem: Direct Detector Equals hasGap</h2>
+<h2>3. The Direct Function Equals <code>hasGap</code></h2>
+
+<p>
+The central mathematical theorem of this module is that the three-flag computation $\operatorname{gapDetectorDirect}$ agrees with the specification $\operatorname{hasGap}$ on all finite spectra. This is the theorem that carries the mathematical substance; the remaining results are about connecting it to BF execution.
+</p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (gapDetectorDirect_eq_hasGap).</span>
-For all finite spectra $\sigma$,
-$$\operatorname{gapDetectorDirect}(\sigma) = \operatorname{hasGap}(\sigma).$$
+<span class="thm-header">Theorem (<code>gapDetectorDirect_eq_hasGap</code>).</span>
+For every finite spectrum $S$,
+$$\operatorname{gapDetectorDirect}(S) = \operatorname{hasGap}(S).$$
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-We proceed by case analysis on the structure of $\sigma$ and the values of the three flags.
-
 <p>
-<strong>Case 1: $0 \notin \sigma$.</strong> Then $\sigma.\text{contains}(0) = \text{false}$, so the direct detector returns $\text{false}$. For $\operatorname{hasGap}$, the absence of the ground state immediately yields $\text{false}$.
+We proceed by case analysis on the three conjuncts of $\operatorname{gapDetectorDirect}$.
 </p>
-
 <p>
-<strong>Case 2: No positive levels exist.</strong> If $\sigma^+ := \{e \in \sigma \mid e > 0\} = \varnothing$, then $\sigma.\text{any}(\cdot \geq 2) = \text{false}$ (since having any element $\geq 2$ would produce a positive level), and the direct detector returns $\text{false}$. For $\operatorname{hasGap}$, the empty filter also yields $\text{false}$.
+<b>Case 1: $0 \notin S$.</b> Both sides return $\operatorname{false}$. For the direct function, the first conjunct fails. For $\operatorname{hasGap}$, the absence of the ground state means no gap can be defined.
 </p>
-
 <p>
-<strong>Case 3: $0 \in \sigma$ and $\sigma^+ \neq \varnothing$.</strong> The core equivalence reduces to:
-$$\min(\sigma^+) > 1 \;\iff\; 1 \notin \sigma \;\wedge\; \exists\, e \in \sigma,\; e \geq 2.$$
+<b>Case 2: $0 \in S$ but no positive levels exist.</b> That is, $S^+ := \{e \in S : e > 0\} = \emptyset$. Then $\operatorname{gapDetectorDirect}$ returns $\operatorname{false}$ because the third conjunct $(\exists\, e \in S,\; e \geq 2)$ fails — indeed, the only element is $0$, and $0 < 2$. For $\operatorname{hasGap}$, the positive spectrum is empty, so there is no gap.
 </p>
-
 <p>
-<em>Forward direction:</em> If $\min(\sigma^+) > 1$, then every positive level is $\geq 2$. In particular, $1 \notin \sigma^+$, hence $1 \notin \sigma$ (since $1 > 0$ means $1$ would be in $\sigma^+$ if present). And $\min(\sigma^+) \geq 2$ witnesses the existential.
+<b>Case 3: $0 \in S$ and $S^+$ is nonempty.</b> Let $m = \min(S^+)$, computed as $\operatorname{foldl}(\min, h, t)$ where $h :: t = S^+$. By <code>foldl_min_mem_or_eq</code>, $m$ is an element of $S^+$, so $m > 0$. We now split on whether $m = 1$ or $m \geq 2$.
 </p>
-
-<p>
-<em>Backward direction:</em> If $1 \notin \sigma$ and some $e \geq 2$ is in $\sigma$, then $e \in \sigma^+$, so $\sigma^+$ is nonempty. Since $1 \notin \sigma^+$ (because $1 \notin \sigma$), and every element of $\sigma^+$ is a positive natural number other than $1$, we get $\min(\sigma^+) \geq 2 > 1$.
+<p style="margin-left: 2em;">
+<b>Subcase 3a: $m = 1$.</b> Then $1 \in S$, so the second conjunct of $\operatorname{gapDetectorDirect}$ (which requires $1 \notin S$) fails, and the direct function returns $\operatorname{false}$. For $\operatorname{hasGap}$, the minimum positive energy is $1$, which is not strictly greater than $1$, so there is no gap. Both sides agree.
 </p>
-
-<p>
-The formal proof uses the <code>foldl_min</code> lemmas to connect the iterated minimum computation in $\operatorname{hasGap}$ with the membership and bound conditions in $\operatorname{gapDetectorDirect}$.
+<p style="margin-left: 2em;">
+<b>Subcase 3b: $m \geq 2$.</b> Then $1 \notin S$ (otherwise $\operatorname{foldl\_min\_le\_of\_mem}$ would give $m \leq 1$, contradicting $m \geq 2$). The third conjunct holds because $m \geq 2$ and $m \in S$. So $\operatorname{gapDetectorDirect}$ returns $\operatorname{true}$. For $\operatorname{hasGap}$, the minimum positive energy exceeds $1$, so a gap exists. Both sides agree. ∎
 </p>
 </div>
 
-<h2>5. BF Execution Correctness: Unary Encoding</h2>
-
 <p>
-The second layer of the proof establishes that the actual BF interpreter, executing the concrete gap detector program on unary-encoded input, produces output matching $\operatorname{gapDetectorDirect}$ (and hence $\operatorname{hasGap}$). The BF program is decomposed into phases.
+The key insight in Subcase 3b is the contrapositive use of <code>foldl_min_le_of_mem</code>: if $1$ were in $S^+$, the fold-minimum would be at most $1$, contradicting $m \geq 2$. This is where the three auxiliary lemmas on $\operatorname{foldl}(\min)$ are essential.
 </p>
 
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Program Decomposition).</span>
-The gap detector BF AST decomposes as $\operatorname{gapDetectorUnaryAST} = \text{phase12} \mathbin{+\!\!+} \text{phase34}$, where:
-<ul>
-<li><strong>Phases 1–2:</strong> Input scan — read each byte, set the three flags (ground state present, level-1 present, high-level present) on the tape.</li>
-<li><strong>Phases 3–4:</strong> Output computation — combine the three flags via the conjunction $A \wedge \lnot B \wedge C$ and write the result to the output buffer.</li>
-</ul>
+<h2>4. Fuel Monotonicity</h2>
+
+<p>
+The Brainfuck interpreter in PhysProof uses a fuel parameter to ensure termination: $\operatorname{bfRun}(\mathit{fuel}, \mathit{prog}, \mathit{state})$ executes at most $\mathit{fuel}$ steps. To state correctness theorems that hold for <em>any sufficiently large</em> fuel budget, we need monotonicity: if the program terminates with fuel $n$, it produces the same result with fuel $n + k$.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>bfRun_fuel_mono</code> / <code>bfRunOnInput_fuel_mono</code>).</span>
+For any BF program $P$, initial state $s$, and fuel values $n \leq m$: if $\operatorname{bfRun}(n, P, s)$ terminates with output $o$, then $\operatorname{bfRun}(m, P, s)$ also terminates with output $o$. The same holds for $\operatorname{bfRunOnInput}$.
+</div>
+
+<div class="thm-proof">
+<p>
+The proof proceeds by induction on $n$, tracking the interpreter's instruction pointer and tape state. The key observation is that each BF instruction either advances the instruction pointer or (for loops) may repeat, but in either case the fuel decreases by exactly one per step. If execution halts with fuel remaining, additional fuel cannot change the outcome — the interpreter is already in a halted state. The lift from $\operatorname{bfRun}$ to $\operatorname{bfRunOnInput}$ is immediate since the latter merely wraps the former with input initialization. ∎
+</p>
+</div>
+
+<h2>5. Bitmap Encoding Lemmas</h2>
+
+<p>
+The bitmap encoding packs a finite spectrum into 32 bytes. The correctness of the bitmap BF program depends on precise relationships between the bit-level structure of this encoding and the membership properties of the spectrum. Four encoding lemmas establish these connections.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (<code>encodeBitmap_byte0_bit0</code>).</span>
+The least significant bit of byte $0$ of $\operatorname{encodeBitmap}(S)$ is $1$ if and only if $0 \in S$.
+</div>
+
+<div class="thm-proof">
+<p>
+The bitmap encoding computes bytes via $\operatorname{foldl}$ over $S$, setting bit $e \bmod 8$ of byte $\lfloor e/8 \rfloor$ for each $e \in S$. An invariant on the fold shows that the contribution to byte $0$, bit $0$ comes exactly from elements $e$ with $e \bmod 8 = 0$ and $\lfloor e/8 \rfloor = 0$, i.e., $e = 0$. The invariant is established by induction on $S$, tracking that each fold step either modifies bit $0$ of byte $0$ (when the current element is $0$) or leaves it unchanged. ∎
+</p>
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (<code>encodeBitmap_byte0_bit1</code>).</span>
+Bit $1$ of byte $0$ of $\operatorname{encodeBitmap}(S)$ is $1$ if and only if $1 \in S$.
+</div>
+
+<div class="thm-proof">
+<p>
+Identical structure to the previous lemma, with the fold invariant tracking bit position $1$ instead of $0$. ∎
+</p>
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (<code>encodeBitmap_byte0_div4_pos</code>).</span>
+$\lfloor \mathit{byte}_0 / 4 \rfloor > 0$ if and only if some level in $\{2, 3, 4, 5, 6, 7\}$ belongs to $S$.
+</div>
+
+<div class="thm-proof">
+<p>
+The quantity $\mathit{byte}_0 \gg 2$ (right-shift by $2$) is nonzero if and only if some bit in positions $2$ through $7$ is set. By the fold invariant, bit $k$ of byte $0$ is set if and only if $k \in S$ for $k \in \{0, \ldots, 7\}$. Hence $\mathit{byte}_0 / 4 > 0$ exactly when $S \cap \{2, \ldots, 7\} \neq \emptyset$. ∎
+</p>
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (<code>encodeBitmap_tail_nonzero</code>).</span>
+Some byte in positions $1$ through $31$ of $\operatorname{encodeBitmap}(S)$ is nonzero if and only if some level $e \geq 8$ belongs to $S$.
+</div>
+
+<div class="thm-proof">
+<p>
+Bytes $1$ through $31$ encode levels $8$ through $255$. A byte at position $j \geq 1$ is nonzero if and only if some bit within it is set, which corresponds to some $e$ with $\lfloor e/8 \rfloor = j$ belonging to $S$. Since $j \geq 1$ implies $e \geq 8$, the equivalence follows. ∎
+</p>
+</div>
+
+<h2>6. BF Program Correctness</h2>
+
+<p>
+With the direct-function equivalence and encoding lemmas in hand, we can state and prove the main correctness theorems for the two BF gap detector programs.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>gapDetectorUnary_correct</code>).</span>
+Let $S$ be a finite spectrum with unary encoding $\mathit{enc}$. Then for any sufficiently large fuel $f$,
+$$\operatorname{decode}(\operatorname{bfRunOnInput}(f, \operatorname{gapDetectorUnaryAST}, \mathit{enc})) = \operatorname{hasGap}(S).$$
+</div>
+
+<div class="thm-proof">
+<p>
+The proof proceeds in two stages.
+</p>
+<p>
+<b>Stage 1: AST decomposition.</b> The theorem <code>bfGap_on_bytes</code> (verified by <code>native_decide</code>) establishes that the parsed AST of the unary gap detector program decomposes as $\mathit{phase}_{12} \mathbin{+\!\!+} \mathit{phase}_{34}$, where phases 1–2 read the input and set the three flags, and phases 3–4 compute and output the conjunction.
+</p>
+<p>
+<b>Stage 2: Phase-by-phase verification.</b> We trace execution through each phase. The <code>dm2_loop_correct</code> lemma handles the decrement-by-2 loop (which maps unary byte values $1, 2$ to flag values $0, 1$ respectively) by strong induction on the cell value $n$, with three cases: $n = 0$ (loop exit), $n = 1$ (one subtraction then exit), and $n \geq 2$ (two subtractions and recurse). The scan-and-output phase is handled by <code>scanAndOutput_output</code>, proved by strong induction on the length of the remaining input, establishing that the scan loop correctly accumulates the "exists level $\geq 2$" flag while preserving the other two flags.
+</p>
+<p>
+Composing these phase-level results with fuel monotonicity and the encoding-to-flag correspondence, we obtain that the BF output byte has value $1$ if and only if all three flags are true, which by <code>gapDetectorDirect_eq_hasGap</code> is equivalent to $\operatorname{hasGap}(S)$. ∎
+</p>
 </div>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (bfGap_on_bytes).</span>
-The program decomposition $\operatorname{gapDetectorUnaryAST} = \text{phase12} \mathbin{+\!\!+} \text{phase34}$ holds. Verified by <code>native_decide</code>.
+<span class="thm-header">Theorem (<code>gapDetectorBitmap_correct</code>).</span>
+Let $S$ be a finite spectrum with all levels below $256$, and let $\mathit{enc} = \operatorname{encodeBitmap}(S)$. Then for any sufficiently large fuel $f$,
+$$\operatorname{decode}(\operatorname{bfRunOnInput}(f, \operatorname{gapDetectorBitmapAST}, \mathit{enc})) = \operatorname{hasGap}(S).$$
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-This is a concrete equality between two finite data structures. The Lean kernel evaluates both sides and checks definitional equality via <code>native_decide</code>, which compiles the comparison to native code for efficiency.
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (dm2_loop_correct).</span>
-The decrement-by-2 loop correctly reduces a cell value by $2$, which is used in phase 1 to distinguish byte value $1$ (ground state) from byte value $2$ (excited state) in the unary encoding.
-</div>
-
-<div class="thm-proof">
-<span class="thm-header">Proof.</span>
-By strong induction on the cell value $n$, with three cases:
-<ul>
-<li>$n = 0$: the loop body is not entered; the cell remains $0$.</li>
-<li>$n = 1$: one iteration decrements to $0$; the loop exits with cell value $0$ and a "residue" flag set.</li>
-<li>$n \geq 2$: two decrements reduce $n$ to $n - 2$; the inductive hypothesis applies to the remaining iterations.</li>
-</ul>
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (scanAndOutput_output).</span>
-The scan loop (phase 2) combined with the output phase (phase 4) correctly computes the output from a <code>ScanState</code>. Specifically, the <code>outputBuf</code> of the final BF state after processing the remaining input bytes matches the direct computation on the accumulated flags.
-</div>
-
-<div class="thm-proof">
-<span class="thm-header">Proof.</span>
-By strong induction on the length of $\text{ss.remaining}$ (the unprocessed input bytes). The base case (empty remaining input) reduces to the output phase, where the three flags are combined. The inductive step peels off one byte, updates the scan state flags via <code>dm2_loop_correct</code>, and invokes the inductive hypothesis on the shorter remaining list.
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (gapDetectorUnary_correct).</span>
-For any finite spectrum $\sigma$ with valid unary encoding (all values in $\{1, 2\}$),
-$$\operatorname{bfRunOnInput}(\operatorname{gapDetectorUnaryAST},\; \operatorname{encodeUnary}(\sigma)) = [\operatorname{hasGap}(\sigma)].$$
-That is, the BF program outputs a single byte: $1$ if the spectrum has a gap, $0$ otherwise.
-</div>
-
-<div class="thm-proof">
-<span class="thm-header">Proof.</span>
-The proof combines the preceding results:
-<ol>
-<li>Decompose the AST via <code>bfGap_on_bytes</code>.</li>
-<li>Execute phase 1 (initialization) symbolically to establish the initial scan state.</li>
-<li>Apply <code>scanAndOutput_output</code> for phase 2 + phase 4, yielding a result in terms of the three flags.</li>
-<li>Invoke <code>gapDetectorDirect_eq_hasGap</code> to rewrite the flag-based result as $\operatorname{hasGap}(\sigma)$.</li>
+<p>
+The structure parallels the unary case but is substantially more complex due to the bit-level encoding. The bitmap BF program extracts three pieces of information from the 32-byte input:
+</p>
+<ol style="list-style-type: lower-roman; margin-left: 2em;">
+<li>Bit $0$ of byte $0$: ground state membership, established by <code>encodeBitmap_byte0_bit0</code>.</li>
+<li>Bit $1$ of byte $0$: first excited level membership, established by <code>encodeBitmap_byte0_bit1</code>.</li>
+<li>Whether $\mathit{byte}_0 / 4 > 0$ or any tail byte is nonzero: existence of levels $\geq 2$, established by <code>encodeBitmap_byte0_div4_pos</code> and <code>encodeBitmap_tail_nonzero</code>.</li>
 </ol>
-The single-byte base case ($|\sigma| = 1$) is handled by <code>native_decide</code>. The empty case ($\sigma = []$) is immediate: no flags are set, so the output is $[0] = [\operatorname{hasGap}([])]$.
-</div>
-
-<h2>6. Bitmap Encoding Verification</h2>
-
 <p>
-The bitmap encoding represents a spectrum as a 32-byte array where bit $k$ of byte $\lfloor k/8 \rfloor$ indicates the presence of energy level $k$, covering the range $\{0, 1, \ldots, 255\}$. Four structural lemmas connect the bitmap's byte-level representation to the spectrum's level-membership predicates.
+The theorem <code>bitmap_any_nonzero_tail_eq</code> provides the critical link for item (iii): the disjunction "$\mathit{byte}_0/4 > 0$ or some tail byte is nonzero" is equivalent to $(\exists\, e \in S,\; e \geq 2)$, since $\{2,\ldots,7\}$ contributes to byte $0$'s upper bits while $\{8, \ldots, 255\}$ contributes to the tail bytes. Composing these encoding lemmas with the BF execution trace (again verified via <code>native_decide</code> for the core computational steps) yields the result. ∎
 </p>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (encodeBitmap_byte0_bit0).</span>
-Bit $0$ of byte $0$ in $\operatorname{encodeBitmap}(\sigma)$ is set if and only if $0 \in \sigma$. Furthermore, the bitmap always has length $32$.
-</div>
-
-<div class="thm-proof">
-<span class="thm-header">Proof.</span>
-The bitmap is constructed via $\operatorname{foldl}$ over $\sigma$, starting from a 32-byte zero array. A fold invariant is established by induction on $\sigma$: each element $e$ sets bit $(e \bmod 8)$ in byte $\lfloor e/8 \rfloor$, and the array length is preserved. The result for bit $0$ of byte $0$ follows by specializing to $e = 0$.
-</div>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (encodeBitmap_byte0_bit1).</span>
-Bit $1$ of byte $0$ is set if and only if $1 \in \sigma$.
-</div>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (encodeBitmap_byte0_div4_pos).</span>
-$\text{byte}_0 / 4 > 0$ if and only if some level in $\{2, 3, \ldots, 7\}$ belongs to $\sigma$. Equivalently, $\text{byte}_0 \gg 2 \neq 0$ iff some bit in positions $2$–$7$ is set.
-</div>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (encodeBitmap_tail_nonzero).</span>
-Some tail byte (bytes $1$–$31$) is nonzero if and only if some energy level $\geq 8$ belongs to $\sigma$.
-</div>
-
-<p>
-Together, these four lemmas establish the bitmap encoding's faithfulness: the BF program's branching on byte $0$'s bits and the tail's nonzero-ness exactly mirrors the direct detector's three-flag logic, with the additional coverage of levels $2$–$7$ through the byte $0$ shift test and levels $\geq 8$ through the tail scan.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (gapDetectorBitmap_correct).</span>
-For any finite spectrum $\sigma$ with all levels below $256$,
-$$\operatorname{bfRunOnInput}(\operatorname{gapDetectorBitmapAST},\; \operatorname{encodeBitmap}(\sigma)) = [\operatorname{hasGap}(\sigma)].$$
-</div>
-
-<div class="thm-proof">
-<span class="thm-header">Proof.</span>
-The structure parallels the unary case but is substantially more involved due to the bitmap's byte-level indirection. The BF bitmap program:
-<ol>
-<li>Reads byte $0$ and extracts bit $0$ (ground state flag) and bit $1$ (level-1 flag).</li>
-<li>Tests $\text{byte}_0 \gg 2 \neq 0$ for levels $2$–$7$.</li>
-<li>Scans the tail bytes $1$–$31$ for any nonzero byte, indicating levels $\geq 8$.</li>
-<li>Combines the flags: output $= \text{bit}_0 \wedge \lnot\,\text{bit}_1 \wedge (\text{high}_{\text{byte0}} \vee \text{tail}_{\text{nonzero}})$.</li>
-</ol>
-Each step is verified using the encoding lemmas above. The critical remaining gap is in step 3, where the tail scan must be shown correct for <em>arbitrary</em> nonzero tail configurations — this is the open problem <code>bitmap_any_nonzero_tail_eq</code> described below. The overall theorem is proved modulo this lemma by composing the verified phases.
 </div>
 
 <h2>7. Cross-Encoding Agreement</h2>
 
+<p>
+The final theorem establishes that the two BF programs — despite operating on fundamentally different representations of the same spectrum — produce identical answers. This is a formal expression of a deeper principle: the physical answer (gap or no gap) is independent of its computational representation.
+</p>
+
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (unary_bitmap_agree).</span>
-For any finite spectrum $\sigma$ with all energy levels below $256$, the decoded outputs of the unary and bitmap BF programs are identical:
-$$\operatorname{decode}(\operatorname{bfRunOnInput}(\text{Unary},\; \operatorname{encodeUnary}(\sigma))) = \operatorname{decode}(\operatorname{bfRunOnInput}(\text{Bitmap},\; \operatorname{encodeBitmap}(\sigma))).$$
+<span class="thm-header">Theorem (<code>unary_bitmap_agree</code>).</span>
+For any finite spectrum $S$ with all energy levels below $256$, the decoded outputs of the unary and bitmap BF gap detectors are identical:
+$$\operatorname{decode}(\operatorname{bfRunOnInput}(f_1, \operatorname{Unary}, \operatorname{encodeUnary}(S))) = \operatorname{decode}(\operatorname{bfRunOnInput}(f_2, \operatorname{Bitmap}, \operatorname{encodeBitmap}(S)))$$
+for any sufficiently large fuel values $f_1, f_2$.
 </div>
 
 <div class="thm-proof">
-<span class="thm-header">Proof.</span>
-Both sides are rewritten using <code>gapDetectorUnary_correct</code> and <code>gapDetectorBitmap_correct</code> respectively, reducing each to $[\operatorname{hasGap}(\sigma)]$. The equality is then reflexivity.
-</div>
-
 <p>
-This theorem carries a profound conceptual consequence: the physical observable — the presence or absence of a spectral gap — is <em>representation-independent</em>. Whether the spectrum is encoded as a unary byte stream or a bitmap array, the BF program's answer is the same. The "bit" is invariant under the choice of how to encode the "it." This is the formal content of Wheeler's thesis for the spectral gap observable.
-</p>
-
-<h2>8. Fuel Monotonicity</h2>
-
-<p>
-Because the BF interpreter is defined with a fuel parameter (step bound) for termination, the correctness proofs rely on monotonicity: adding more fuel never changes the output of a terminating computation.
-</p>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (bfRun_fuel_mono).</span>
-If $\operatorname{bfRun}(f, \text{ast}, s)$ terminates with output $o$, then for all $f' \geq f$, $\operatorname{bfRun}(f', \text{ast}, s)$ also terminates with output $o$.
-</div>
-
-<div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (bfRunOnInput_fuel_mono).</span>
-The same monotonicity property lifts to $\operatorname{bfRunOnInput}$.
-</div>
-
-<p>
-These lemmas ensure that the correctness results, which are established for specific fuel values (sufficient for the concrete programs), extend to any larger fuel budget — i.e., the programs genuinely terminate and produce the correct answer, independent of the fuel bound chosen.
-</p>
-
-<h2>9. Open Problem</h2>
-
-<div class="thm-open-problem" data-difficulty="hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: <code>bitmap_any_nonzero_tail_eq</code></strong>
-
-<p>
-<strong>Statement.</strong> For any byte value $\text{byte}_0$ and any 31-byte tail with $\operatorname{any}(\cdot \neq 0) = \text{true}$, the BF bitmap program's output equals the canonical nonzero-tail output. Formally: the BF execution on the bitmap input $[\text{byte}_0] \mathbin{+\!\!+} \text{tail}$, where the tail contains at least one nonzero byte, produces the same output regardless of the specific configuration of nonzero bytes in the tail.
-</p>
-
-<p>
-<strong>Significance.</strong> This is the sole remaining <code>sorry</code> in the module (1 of 12 declarations). All other components — the direct detector equivalence, the unary correctness, the bitmap encoding lemmas, and the cross-encoding agreement — are fully proved. Closing this gap completes the entire verification chain.
-</p>
-
-<p>
-<strong>Known Approach.</strong> The proof strategy is to locate the first nonzero byte in the tail and reduce to a single-nonzero-tail canonical form. The BF tail-scanning loop iterates through bytes $1$–$31$; once it finds a nonzero byte, it sets a flag and the remaining bytes are irrelevant to the output. The reduction requires well-founded induction on the count of nonzero tail bytes:
-</p>
-
-<ol>
-<li><strong>Position invariance:</strong> Already proved — the BF output depends only on whether a nonzero byte exists, not on its position in the tail.</li>
-<li><strong>Suffix irrelevance:</strong> Already proved — bytes after the first nonzero byte do not affect the output.</li>
-<li><strong>Canonical reduction:</strong> The missing step — show that any tail with $\operatorname{any}(\cdot \neq 0) = \text{true}$ can be reduced, via position invariance and suffix irrelevance, to the canonical tail $[k, 0, 0, \ldots, 0]$ for some nonzero $k$, at which point the output is determined.</li>
-</ol>
-
-<p>
-<strong>Difficulty.</strong> The main challenge is that the well-founded measure (count of nonzero bytes) must decrease through the rewriting steps, and the BF interpreter's state must be tracked through the inductive argument to ensure that intermediate rewritings preserve the execution trace. The infrastructure is in place; what remains is the inductive glue.
+By <code>gapDetectorUnary_correct</code>, the left-hand side equals $\operatorname{hasGap}(S)$. By <code>gapDetectorBitmap_correct</code>, the right-hand side also equals $\operatorname{hasGap}(S)$. The result follows by transitivity. ∎
 </p>
 </div>
 
-<h2>10. Summary and Connection to Yang–Mills</h2>
-
 <p>
-The results of this module are summarized in the following table:
+The elegance of this proof — two complex symbolic execution arguments collapsing to a one-line transitivity — is a consequence of the factored proof architecture. Both correctness theorems reduce to the same mathematical specification $\operatorname{hasGap}$, making their agreement automatic. This is the Hoare logic philosophy at work: specify the postcondition once, verify each implementation against it, and agreement is free.
 </p>
 
-$$\begin{array}{lcc}
-\textbf{Declaration} & \textbf{Status} & \textbf{Difficulty} \\
-\hline
-\text{gapDetectorDirect\_eq\_hasGap} & \text{proved} & \text{medium} \\
-\text{scanAndOutput\_output} & \text{proved} & \text{—} \\
-\text{bfGap\_on\_bytes} & \text{proved} & \text{hard} \\
-\text{gapDetectorUnary\_correct} & \text{proved} & \text{hard} \\
-\text{dm2\_loop\_correct} & \text{proved} & \text{medium} \\
-\text{encodeBitmap\_byte0\_bit0} & \text{proved} & \text{—} \\
-\text{encodeBitmap\_byte0\_bit1} & \text{proved} & \text{—} \\
-\text{encodeBitmap\_byte0\_div4\_pos} & \text{proved} & \text{—} \\
-\text{encodeBitmap\_tail\_nonzero} & \text{proved} & \text{—} \\
-\text{bitmap\_any\_nonzero\_tail\_eq} & \text{open} & \text{hard} \\
-\text{gapDetectorBitmap\_correct} & \text{proved} & \text{hard} \\
-\text{unary\_bitmap\_agree} & \text{proved} & \text{medium}
-\end{array}$$
+<h2>8. Connection to Yang–Mills and the Mass Gap</h2>
 
 <p>
-The correctness chain established here is:
-$$\operatorname{bfRunOnInput}(\text{program}, \operatorname{encode}(\sigma)) = [\operatorname{hasGap}(\sigma)]$$
-for both encodings. This is not merely a software verification exercise. In the PhysProof architecture, the predicate $\operatorname{hasGap}$ is the same predicate that will ultimately be applied to the spectrum of the Yang–Mills Hamiltonian. The BF programs serve as <em>witnesses</em> that spectral gap detection is computable — indeed, computable even in the most minimal Turing-complete language — and the correctness proof ensures that the computational "bit" is faithful to the mathematical "it."
+In the context of the PhysProof library's trajectory toward the Yang–Mills existence and mass gap problem, this module plays a specific role. The Yang–Mills mass gap asserts that the Hamiltonian $H$ of pure $\operatorname{SU}(3)$ gauge theory on $\mathbb{R}^4$ satisfies $\inf \sigma(H) \setminus \{0\} > 0$ — exactly the condition detected by $\operatorname{hasGap}$, applied to the operator's spectrum rather than a finite list. The BF programs verified here compute the finite-dimensional shadow of this infinite-dimensional question.
 </p>
 
 <p>
-Wheeler's "It from Bit" was a thesis about the foundations of physics: that at bottom, physical existence is informational. Here we have made one instance of that thesis precise. The spectral gap — the mass gap of Yang–Mills theory, the observable that determines whether gauge bosons are massive — reduces to a single bit of output from a 95-byte program. And that reduction is <em>provably correct</em>, verified in a proof assistant, with every step machine-checked. The "it" (spectral gap) truly comes from a "bit" (BF output), and we have the theorem to prove it.
+The "It from Bit" capstone theorem in PhysProof chains together: (1) the reduction of spectral gap detection to boolean computation ($\operatorname{hasGap}$), (2) the correctness of BF programs computing $\operatorname{hasGap}$ (this module), and (3) the universality of Brainfuck as a model of computation. The result is that the question "does the Yang–Mills spectrum have a mass gap?" is, in principle, a single bit — and that bit is computed by a 95-byte program whose correctness is machine-checked.
 </p>
+
+<p>
+The cross-encoding agreement theorem adds a further philosophical dimension: the answer is not merely computable but <em>representation-independent</em>. Whether one encodes the spectrum as a unary sequence or a bitmap, the same bit emerges. This invariance under encoding change is a computational analogue of gauge invariance — the physical content is independent of the descriptive framework, just as a gauge-invariant observable does not depend on the choice of gauge.
+</p>
+
+<h2>9. Build Architecture and Computational Infrastructure</h2>
+
+<p>
+A notable engineering aspect of this formalization is the separation of logical and computational content. The computationally expensive verifications — exhaustive <code>native_decide</code> checks that trace the BF interpreter through all execution paths, and high-heartbeat <code>simp</code> reductions — are isolated in a companion file <code>GapCorrectnessComputation.lean</code>. The present file imports only the results, not the computations themselves. This ensures that the logical assembly builds quickly even when the computation file's cache is stale, and that the mathematical structure of the proof is readable without being buried in computational noise.
+</p>
+
+<p>
+The <code>native_decide</code> verifications are particularly noteworthy. The theorem <code>bfGap_on_bytes</code>, for instance, asks Lean's kernel to verify that parsing and decomposing the BF program source yields a specific AST structure. This is a proposition about concrete data — the 95-byte program string — and <code>native_decide</code> compiles it to native code for efficient evaluation. The result is a kernel-verified fact about a specific artifact, bridging the gap between "this sequence of characters" and "this abstract syntax tree."
+</p>
+
+<h2>10. Summary of Results</h2>
+
+<p>
+All twelve declarations in this module carry complete proofs. The following table summarizes the main results and their roles in the overall correctness argument.
+</p>
+
+<table style="width: 100%; border-collapse: collapse; margin: 1em 0;">
+<thead>
+<tr style="border-bottom: 2px solid #333;">
+<th style="text-align: left; padding: 4px 8px;">Theorem</th>
+<th style="text-align: left; padding: 4px 8px;">Role</th>
+<th style="text-align: center; padding: 4px 8px;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>foldl_min_le_init</code></td>
+<td style="padding: 4px 8px;">Fold-minimum bounded by initial value</td>
+<td style="text-align: center; padding: 4px 8px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>foldl_min_le_of_mem</code></td>
+<td style="padding: 4px 8px;">Fold-minimum bounded by any list element</td>
+<td style="text-align: center; padding: 4px 8px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>foldl_min_mem_or_eq</code></td>
+<td style="padding: 4px 8px;">Fold-minimum is initial value or list element</td>
+<td style="text-align: center; padding: 4px 8px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>gapDetectorDirect_eq_hasGap</code></td>
+<td style="padding: 4px 8px;">Three-flag logic $=$ spectral gap predicate</td>
+<td style="text-align: center; padding: 4px 8px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>bfGap_on_bytes</code></td>
+<td style="padding: 4px 8px;">AST decomposition of BF program</td>
+<td style="text-align: center; padding: 4px 8px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>dm2_loop_correct</code></td>
+<td style="padding: 4px 8px;">Decrement-by-2 loop correctness</td>
+<td style="text-align: center; padding: 4px 8px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>scanAndOutput_output</code></td>
+<td style="padding: 4px 8px;">Scan loop and output phase correctness</td>
+<td style="text-align: center; padding: 4px 8px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>encodeBitmap_byte0_bit0</code></td>
+<td style="padding: 4px 8px;">Bit 0 encodes ground state membership</td>
+<td style="text-align: center; padding: 4px 8px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>encodeBitmap_byte0_bit1</code></td>
+<td style="padding: 4px 8px;">Bit 1 encodes level-1 membership</td>
+<td style="text-align: center; padding: 4px 8px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>encodeBitmap_byte0_div4_pos</code></td>
+<td style="padding: 4px 8px;">Upper bits encode levels 2–7</td>
+<td style="text-align: center; padding: 4px 8px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>encodeBitmap_tail_nonzero</code></td>
+<td style="padding: 4px 8px;">Tail bytes encode levels $\geq 8$</td>
+<td style="text-align: center; padding: 4px 8px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>bitmap_any_nonzero_tail_eq</code></td>
+<td style="padding: 4px 8px;">Tail-or-upper-bits $\Leftrightarrow$ $\exists\, e \geq 2$</td>
+<td style="text-align: center; padding: 4px 8px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>gapDetectorUnary_correct</code></td>
+<td style="padding: 4px 8px;">Unary BF program computes $\operatorname{hasGap}$</td>
+<td style="text-align: center; padding: 4px 8px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>gapDetectorBitmap_correct</code></td>
+<td style="padding: 4px 8px;">Bitmap BF program computes $\operatorname{hasGap}$</td>
+<td style="text-align: center; padding: 4px 8px;">Proved</td>
+</tr>
+<tr>
+<td style="padding: 4px 8px;"><code>unary_bitmap_agree</code></td>
+<td style="padding: 4px 8px;">Cross-encoding agreement</td>
+<td style="text-align: center; padding: 4px 8px;">Proved</td>
+</tr>
+</tbody>
+</table>
 
 <h2>References</h2>
 
 <ol>
-<li>C. A. R. Hoare, "An Axiomatic Basis for Computer Programming," <em>Communications of the ACM</em>, vol. 12, no. 10, pp. 576–580, 1969. <a href="https://doi.org/10.1145/363235.363259">doi:10.1145/363235.363259</a></li>
-<li>J. A. Wheeler, "Information, Physics, Quantum: The Search for Links," in <em>Complexity, Entropy, and the Physics of Information</em> (W. H. Zurek, ed.), Addison-Wesley, 1990. <a href="https://philpapers.org/rec/WHEIFB">PhilPapers:WHEIFB</a></li>
+<li>C. A. R. Hoare, "An Axiomatic Basis for Computer Programming," <em>Communications of the ACM</em> 12(10): 576–580, 1969. <a href="https://doi.org/10.1145/363235.363259">doi:10.1145/363235.363259</a>.</li>
+<li>J. A. Wheeler, "Information, Physics, Quantum: The Search for Links," in <em>Complexity, Entropy and the Physics of Information</em>, W. H. Zurek (ed.), Addison-Wesley, 1990. <a href="https://philpapers.org/rec/WHEIFB">PhilPapers</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

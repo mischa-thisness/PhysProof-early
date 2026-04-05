@@ -81,352 +81,365 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Spectral Measures: Projection-Valued Measures and the Formal Definition of the Mass Gap</h2>
+<h2>Spectral Measures: Projection-Valued Measures and Operator Integration</h2>
 
 <p>
-At the heart of quantum mechanics lies a remarkable correspondence: every observable quantity — energy, momentum, position — is represented by a self-adjoint operator on a Hilbert space, and the probability distribution of measurement outcomes is encoded not in the operator itself but in its <em>spectral measure</em>, a projection-valued measure (PVM) that assigns to each Borel subset $S \subseteq \mathbb{R}$ an orthogonal projection $E(S)$ onto the subspace of states with measurement outcomes in $S$. If a quantum system is in state $\psi$, the probability that a measurement of the observable yields a value in $S$ is $\langle \psi, E(S)\psi \rangle$. This formalism, introduced by von Neumann in 1930 and refined through the functional-analytic tradition of Reed–Simon and Schmüdgen, provides the only mathematically rigorous language in which one can state what it means for a quantum field theory to have a <em>mass gap</em>: the spectral measure of the Hamiltonian must vanish on the open interval $(0, \Delta)$ for some $\Delta > 0$, while remaining nonzero on $[\Delta, \infty)$.
+The spectral theorem for self-adjoint operators is the mathematical backbone of quantum mechanics. Every observable in quantum theory—energy, momentum, position—is modeled as a self-adjoint operator $T$ on a Hilbert space $\mathcal{H}$, and the spectral theorem asserts that $T$ can be "diagonalized" via a projection-valued measure (PVM). Concretely, there exists a unique map $E$ from Borel subsets of $\mathbb{R}$ to orthogonal projections on $\mathcal{H}$ such that
+$$T = \int_{\mathbb{R}} \lambda \, dE(\lambda),$$
+where the integral is understood in a sense to be made precise below. The projection $E(S)$ for a Borel set $S \subseteq \mathbb{R}$ extracts the component of a state whose "value" of the observable lies in $S$. In quantum mechanics, the probability that a measurement of $T$ on a normalized state $\psi$ yields a result in $S$ is $\langle \psi, E(S)\psi \rangle = \|E(S)\psi\|^2$.
 </p>
 
 <p>
-This module formalizes the entire PVM infrastructure from scratch in Lean 4 — Mathlib currently has no projection-valued measure library — and constructs the two tiers of spectral integration (bounded and unbounded) needed to state the spectral theorem and the mass gap condition. The development follows Reed and Simon (Vol. I, Chapters VII–VIII) for the bounded theory and Schmüdgen (Chapters 4–5) for the unbounded extension. All twelve core declarations have been fully verified, with <code>assert_no_sorry</code> guards confirming the file's integrity at compile time. The culminating definition, <code>HasMassGap T hsa E Δ</code>, is the precise mathematical formulation whose proof for quantum Yang–Mills theory would resolve the Clay Millennium Problem.
+For the Yang–Mills mass gap problem, projection-valued measures are not merely a convenience—they are the <em>language</em> in which the mass gap condition is stated. If $H$ denotes the Hamiltonian of a Yang–Mills quantum field theory with vacuum energy normalized to zero, the mass gap condition asserts the existence of a constant $\Delta > 0$ such that $E((0, \Delta)) = 0$: the spectral measure assigns the zero projection to the interval between the vacuum and the first excited state. Without a rigorous theory of PVMs and their associated operator integrals, this condition has no precise mathematical meaning.
+</p>
+
+<p>
+This module builds the PVM infrastructure from scratch, since Mathlib does not currently provide projection-valued measures. The development proceeds in three stages: first, the axiomatic definition of a PVM and its elementary consequences; second, the construction of operator-valued integrals $\int f \, dE$ for bounded measurable functions $f$, yielding bounded operators; and third, the extension to unbounded measurable functions, yielding unbounded operators on appropriate domains. The final construction is the one that connects to the spectral theorem: given a self-adjoint operator $T$ with spectral measure $E$, the identity function $f(\lambda) = \lambda$ is generally unbounded, and $T = \int \lambda \, dE(\lambda)$ is an equality of unbounded operators.
 </p>
 
 <h2>1. Orthogonal Projections</h2>
 
-<p>
-The atomic constituents of a spectral measure are orthogonal projections. In a Hilbert space $\mathcal{H}$ over $\mathbb{C}$, an orthogonal projection is a bounded linear operator that is simultaneously idempotent and self-adjoint — two conditions that together force an orthogonal decomposition of the ambient space.
-</p>
-
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Orthogonal Projection).</span>
-An <em>orthogonal projection</em> on a Hilbert space $\mathcal{H}$ is a continuous linear map $P : \mathcal{H} \to \mathcal{H}$ satisfying:
-<ol>
-<li><strong>Idempotence:</strong> $P^2 = P$.</li>
-<li><strong>Self-adjointness:</strong> $\langle Px, y \rangle = \langle x, Py \rangle$ for all $x, y \in \mathcal{H}$.</li>
+<span class="thm-keyword">Definition</span> (Orthogonal Projection).
+An <em>orthogonal projection</em> on a Hilbert space $\mathcal{H}$ is a bounded linear operator $P : \mathcal{H} \to \mathcal{H}$ satisfying:
+<ol style="margin-top:0.3em">
+<li>$P^2 = P$ (idempotence), and</li>
+<li>$\langle Px, y \rangle = \langle x, Py \rangle$ for all $x, y \in \mathcal{H}$ (self-adjointness).</li>
 </ol>
+We write $\operatorname{Proj}(\mathcal{H})$ for the set of all orthogonal projections on $\mathcal{H}$. The zero operator $0$ and the identity $I$ are both orthogonal projections. A partial order is defined by $E \leq F$ iff $E F = E$.
 </div>
 
 <p>
-In the Lean formalization, this is captured by the structure <code>OrthogonalProjection H</code>, which bundles a continuous linear map <code>toClm : H →L[ℂ] H</code> with proofs of idempotence (<code>toClm.comp toClm = toClm</code>) and self-adjointness. Two canonical instances are provided: the <em>zero projection</em> $P = 0$ (projecting onto $\{0\}$) and the <em>identity projection</em> $P = I$ (projecting onto all of $\mathcal{H}$). These serve as the boundary values $E(\emptyset) = 0$ and $E(\mathbb{R}) = I$ in any PVM.
+Two fundamental norm estimates are established in the formalization and will be used repeatedly in the integration theory.
 </p>
 
-<p>
-The idempotence condition means that once a vector has been projected, further applications of $P$ leave it unchanged — vectors in $\operatorname{ran}(P)$ are fixed points. The self-adjointness condition ensures that the decomposition $\mathcal{H} = \operatorname{ran}(P) \oplus \ker(P)$ is <em>orthogonal</em>: for $x \in \operatorname{ran}(P)$ and $y \in \ker(P)$, we have $\langle x, y \rangle = \langle Px, y \rangle = \langle x, Py \rangle = 0$. This orthogonality is physically essential: it ensures that quantum states with measurement outcomes in disjoint sets are orthogonal, the fundamental principle underlying the probabilistic interpretation.
-</p>
+<div class="thm-env thm-lemma">
+<span class="thm-keyword">Lemma</span> (Projection Contraction).
+For any orthogonal projection $P$ and any $x \in \mathcal{H}$,
+$$\|Px\| \leq \|x\|.$$
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+If $Px = 0$ the bound is trivial. Otherwise,
+$$\|Px\|^2 = \operatorname{Re}\langle Px, Px\rangle = \operatorname{Re}\langle x, P^2 x\rangle = \operatorname{Re}\langle x, Px\rangle \leq |\langle x, Px\rangle| \leq \|x\|\,\|Px\|,$$
+where the first equality uses $\langle Px, Px\rangle = \|Px\|^2$ (over $\mathbb{C}$, taking the real part), the second uses self-adjointness, the third uses idempotence, and the final step is Cauchy–Schwarz. Dividing both sides by $\|Px\| > 0$ yields the result.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> (Operator Norm Bound).
+Every orthogonal projection $P$ satisfies $\|P\|_{\operatorname{op}} \leq 1$.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+Immediate from the pointwise bound $\|Px\| \leq \|x\|$ and the characterization $\|P\|_{\operatorname{op}} = \sup_{\|x\| \leq 1} \|Px\|$.
+</div>
+
 
 <h2>2. Projection-Valued Measures</h2>
 
-<p>
-A projection-valued measure elevates the notion of a scalar measure to operator-valued territory. Instead of assigning a nonnegative real number to each measurable set, a PVM assigns an orthogonal projection, and the $\sigma$-additivity condition holds in the strong operator topology.
-</p>
-
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Projection-Valued Measure).</span>
-A <em>projection-valued measure</em> on a Hilbert space $\mathcal{H}$ is a map
-$$E : \mathcal{B}(\mathbb{R}) \to \{\text{orthogonal projections on } \mathcal{H}\}$$
-from the Borel $\sigma$-algebra of $\mathbb{R}$ to orthogonal projections on $\mathcal{H}$, satisfying:
-<ol>
+<span class="thm-keyword">Definition</span> (Projection-Valued Measure).
+A <em>projection-valued measure</em> (PVM) on a Hilbert space $\mathcal{H}$ is a map $E : \mathcal{B}(\mathbb{R}) \to \operatorname{Proj}(\mathcal{H})$ from the Borel $\sigma$-algebra of $\mathbb{R}$ to orthogonal projections on $\mathcal{H}$, satisfying:
+<ol style="margin-top:0.3em">
+<li><strong>Null set:</strong> $E(\emptyset) = 0$.</li>
 <li><strong>Normalization:</strong> $E(\mathbb{R}) = I$.</li>
-<li><strong>$\sigma$-Additivity (SOT):</strong> For any countable family $\{S_n\}$ of pairwise disjoint Borel sets,
-$$E\!\left(\bigcup_{n=1}^{\infty} S_n\right) x = \sum_{n=1}^{\infty} E(S_n)\, x \quad \text{for all } x \in \mathcal{H},$$
+<li><strong>Multiplicativity:</strong> $E(S \cap T) = E(S) \circ E(T)$ for all Borel $S, T$.</li>
+<li><strong>$\sigma$-additivity:</strong> For any sequence $(S_i)_{i \in \mathbb{N}}$ of pairwise disjoint Borel sets and any $x \in \mathcal{H}$,
+$$E\!\left(\bigcup_{i=0}^{\infty} S_i\right) x = \lim_{n \to \infty} \sum_{i=0}^{n-1} E(S_i)\, x,$$
 where convergence is in the norm topology of $\mathcal{H}$.</li>
 </ol>
 </div>
 
 <p>
-The Lean structure <code>ProjectionValuedMeasure H</code> bundles the map <code>proj : Set ℝ → OrthogonalProjection H</code> together with proofs of these two axioms. Several important consequences follow from the definition, though they are established at the level of the scalar measures derived from the PVM:
+The multiplicativity axiom encodes a powerful compatibility: for any Borel sets $S, T$, the projections $E(S)$ and $E(T)$ commute, and their product is the projection onto the intersection of their ranges. In particular, if $S \cap T = \emptyset$, then $E(S)\,E(T) = E(\emptyset) = 0$, so the ranges of $E(S)$ and $E(T)$ are orthogonal subspaces.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> (Scalar Measure).
+Given a PVM $E$ and vectors $x, y \in \mathcal{H}$, the <em>scalar measure</em> is the set function
+$$\mu_{x,y}(S) = \langle x, E(S)\,y\rangle.$$
+When $x = y$, the measure $\mu_{x,x}(S) = \langle x, E(S)\,x\rangle = \|E(S)\,x\|^2$ is a finite positive Borel measure with total mass $\|x\|^2$.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> (Orthogonality for Disjoint Sets).
+If $S$ and $T$ are disjoint Borel sets, then for all $x, y \in \mathcal{H}$,
+$$\langle E(S)\,x,\; E(T)\,y\rangle = 0.$$
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+By self-adjointness of $E(S)$, we have $\langle E(S)\,x, E(T)\,y\rangle = \langle x, E(S)\,E(T)\,y\rangle$. By multiplicativity, $E(S)\,E(T) = E(S \cap T) = E(\emptyset) = 0$. Hence $\langle E(S)\,x, E(T)\,y\rangle = \langle x, 0\rangle = 0$.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> (Pythagorean Identity for PVMs).
+Let $(S_i)_{i \in s}$ be a finite family of pairwise disjoint Borel sets indexed by a finite set $s$, and let $v_i = E(S_i)\,x$ for some $x \in \mathcal{H}$. Then
+$$\left\|\sum_{i \in s} v_i\right\|^2 = \sum_{i \in s} \|v_i\|^2.$$
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+By induction on $|s|$. The base case is trivial. For the inductive step, let $a \notin s'$ and write $\|\,v_a + \sum_{i \in s'} v_i\,\|^2 = \|v_a\|^2 + \|\sum_{i \in s'} v_i\|^2$ using the identity $\|u + w\|^2 = \|u\|^2 + \|w\|^2$ when $\langle u, w\rangle = 0$. The orthogonality $\langle v_a, \sum_{i \in s'} v_i \rangle = \sum_{i \in s'} \langle E(S_a)\,x, E(S_i)\,x\rangle = 0$ follows from the disjoint-set orthogonality theorem. The inductive hypothesis gives $\|\sum_{i \in s'} v_i\|^2 = \sum_{i \in s'} \|v_i\|^2$, completing the step.
+</div>
+
+
+<h2>3. Integration of Bounded Functions</h2>
+
+<p>
+The construction of $\int f\,dE$ for a bounded measurable $f : \mathbb{R} \to \mathbb{C}$ proceeds by approximation with dyadic step functions. This is the PVM analogue of the standard construction of the Lebesgue integral via simple functions, but here the "coefficients" are projections rather than indicator functions, and the output is an operator rather than a number.
+</p>
+
+<h3>3.1. Dyadic Step Approximations</h3>
+
+<p>
+For each level $n \in \mathbb{N}$, define the step approximation operator $T_n : \mathcal{H} \to \mathcal{H}$ by
+$$T_n\,x = \sum_{j} \frac{j}{2^n}\, E\!\left(\left[\tfrac{j}{2^n},\, \tfrac{j+1}{2^n}\right)\right) x,$$
+where the sum ranges over all integers $j$ with $j/2^n \in [-n, n)$. In the formalization, the finite range of summation is controlled by restricting to the interval $[-n, n)$, which is assembled from a disjoint covering family: $g(2k) = [k, k+1)$ and $g(2k+1) = [-(k+1), -k)$.
 </p>
 
 <div class="thm-env thm-lemma">
-<span class="thm-header">Lemma (Properties of PVMs).</span>
-Let $E$ be a PVM on $\mathcal{H}$. Then:
-<ol>
-<li><strong>Monotonicity:</strong> If $S \subseteq T$, then $E(S) \leq E(T)$ in the operator ordering.</li>
-<li><strong>Multiplicativity:</strong> $E(S \cap T) = E(S)\,E(T)$ for all Borel sets $S, T$.</li>
-<li><strong>Orthogonality:</strong> If $S \cap T = \emptyset$, then $E(S)\,E(T) = 0$.</li>
-<li><strong>Complement:</strong> $E(\mathbb{R} \setminus S) = I - E(S)$.</li>
+<span class="thm-keyword">Lemma</span> (Dyadic Interval Disjointness).
+For fixed $n \in \mathbb{N}$ and distinct integers $j \neq k$, the intervals $[j/2^n,\, (j+1)/2^n)$ and $[k/2^n,\, (k+1)/2^n)$ are disjoint.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em>
+Without loss of generality suppose $j < k$, so $j + 1 \leq k$. Then $(j+1)/2^n \leq k/2^n$, so the upper endpoint of the first interval does not exceed the lower endpoint of the second. The half-open convention ensures disjointness.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-keyword">Theorem</span> (Covering Family Properties).
+The family $g : \mathbb{N} \to \mathcal{B}(\mathbb{R})$ defined by $g(2k) = [k, k+1)$ and $g(2k+1) = [-(k+1), -k)$ satisfies:
+<ol style="margin-top:0.3em">
+<li>The sets $g(i)$ are pairwise disjoint.</li>
+<li>$\bigcup_{i=0}^{\infty} g(i) = \mathbb{R}$.</li>
+<li>$\bigcup_{i=0}^{2n-1} g(i) = [-n, n)$ for all $n \geq 1$.</li>
 </ol>
 </div>
 
-<p>
-The multiplicativity property is especially consequential: it means that measuring "energy in $S$" followed by "energy in $T$" is the same as measuring "energy in $S \cap T$". The orthogonality of projections for disjoint sets — $E(S)\,E(T) = 0$ when $S \cap T = \emptyset$ — is the operator-theoretic expression of the fact that states with energies in non-overlapping ranges are orthogonal, and it plays a pivotal technical role in the convergence arguments for spectral integration.
-</p>
-
-<h2>3. Scalar Measures and the Probabilistic Interpretation</h2>
-
-<p>
-From a PVM $E$, one extracts scalar-valued measures by sandwiching between vectors in $\mathcal{H}$.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Scalar Measure).</span>
-Given a PVM $E$ on $\mathcal{H}$ and vectors $x, y \in \mathcal{H}$, the <em>scalar measure</em> $\mu_{x,y}$ is the complex measure on $\mathbb{R}$ defined by
-$$\mu_{x,y}(S) = \langle x, E(S)\,y \rangle$$
-for every Borel set $S \subseteq \mathbb{R}$.
-</div>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Scalar Measure is $\sigma$-Additive).</span>
-For any $x, y \in \mathcal{H}$, the map $S \mapsto \langle x, E(S)\,y \rangle$ is a complex measure on $(\mathbb{R}, \mathcal{B}(\mathbb{R}))$.
-</div>
-
 <div class="thm-proof">
-<p>
-$\sigma$-additivity of $\mu_{x,y}$ follows directly from the $\sigma$-additivity of the PVM in the strong operator topology. For pairwise disjoint Borel sets $\{S_n\}$,
-$$\mu_{x,y}\!\left(\bigcup_n S_n\right) = \left\langle x,\, E\!\left(\bigcup_n S_n\right) y \right\rangle = \left\langle x,\, \sum_n E(S_n)\,y \right\rangle = \sum_n \langle x, E(S_n)\,y \rangle = \sum_n \mu_{x,y}(S_n),$$
-where the interchange of the inner product with the series uses the continuity of $\langle x, \cdot\rangle$ and the norm-convergence of the series $\sum_n E(S_n)\,y$.
-</p>
+<em>Proof.</em>
+For (1), the non-negative intervals $[k, k+1)$ are disjoint among themselves, the negative intervals $[-(k+1), -k)$ are disjoint among themselves, and every non-negative interval is disjoint from every negative one. For (2), any $\lambda \in \mathbb{R}$ lies in $[\lfloor \lambda \rfloor, \lfloor \lambda \rfloor + 1)$, which equals $g(2\lfloor\lambda\rfloor)$ if $\lambda \geq 0$ and is covered by the appropriate negative interval otherwise. For (3), the partial union telescopes: the first $2n$ terms cover exactly $[0,1) \cup [-1,0) \cup [1,2) \cup [-2,-1) \cup \cdots = [-n, n)$.
 </div>
 
 <p>
-In the Lean formalization, this is the content of <code>sesquilinearFormOfBounded</code>, which constructs the sesquilinear form $(x, y) \mapsto \mu_{x,y}(S)$ and establishes its $\sigma$-additive dependence on $S$. The diagonal case $\mu_{x,x}(S) = \langle x, E(S)\,x \rangle = \|E(S)\,x\|^2$ is a finite positive measure on $\mathbb{R}$ with total mass $\|x\|^2$, and in quantum mechanics represents the probability distribution of measurement outcomes for the state $\psi = x / \|x\|$.
-</p>
-
-<h2>4. Integration of Bounded Functions</h2>
-
-<p>
-The Borel functional calculus for bounded functions associates to each bounded measurable function $f : \mathbb{R} \to \mathbb{C}$ a bounded operator $\int f\,dE$ satisfying the fundamental identity
-$$\left\langle x,\, \left(\int f\,dE\right) y \right\rangle = \int_{\mathbb{R}} f(\lambda)\,d\mu_{x,y}(\lambda)$$
-for all $x, y \in \mathcal{H}$. The construction proceeds through approximation by step functions.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Step Approximation).</span>
-For $n \in \mathbb{N}$ and a bounded measurable function $f$, the <em>$n$-th step approximation operator</em> is
-$$T_n = \sum_{k} f(\lambda_k)\, E\big([\lambda_k, \lambda_{k+1})\big),$$
-where the sum ranges over a partition of $[-n, n)$ into subintervals of width $1/2^n$, and $\lambda_k$ is the left endpoint of the $k$-th subinterval.
-</div>
-
-<p>
-The key technical challenge is showing that these step approximations converge to a bounded operator. This requires establishing that the sequence $(T_n x)_{n \in \mathbb{N}}$ is Cauchy for every $x \in \mathcal{H}$.
+The following estimates underpin the convergence of the step approximations.
 </p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Cauchy Property of Step Approximations).</span>
-For any bounded measurable $f$ and any $x \in \mathcal{H}$, the sequence $(T_n x)_{n \in \mathbb{N}}$ is Cauchy in $\mathcal{H}$.
+<span class="thm-keyword">Theorem</span> (Sum of Squared Projection Norms).
+For any $x \in \mathcal{H}$, any $n \in \mathbb{N}$, and any finite collection of pairwise disjoint Borel sets $(S_i)_{i \in s}$ with $\bigcup_{i \in s} S_i \subseteq [-n,n]$,
+$$\sum_{i \in s} \|E(S_i)\,x\|^2 \leq \|x\|^2.$$
+Moreover, this sum is monotone non-decreasing as the partition is refined.
 </div>
 
 <div class="thm-proof">
-<p>
-For $m > n$, the difference $T_m x - T_n x$ involves projections onto intervals supported in $[-m, -n) \cup [n, m)$ together with refinement corrections on $[-n, n)$. The crucial observation is that these projections act on <em>orthogonal</em> subspaces: if $I_1, I_2$ are disjoint Borel sets, then $E(I_1)$ and $E(I_2)$ have orthogonal ranges. By the Pythagorean theorem,
-$$\|T_m x - T_n x\|^2 = \sum_{\text{disjoint pieces}} |f(\lambda_k)|^2\, \|E(I_k)\,x\|^2.$$
-The contributions from $[-m, -n) \cup [n, m)$ are bounded by $\|f\|_\infty^2 \cdot \|E([-m,-n) \cup [n,m))\,x\|^2$. Since $E(\mathbb{R})x = x$ and the measures $\|E(\cdot)\,x\|^2$ are finite (total mass $\|x\|^2$), the tail $\|E(\mathbb{R} \setminus [-n,n))\,x\|^2 \to 0$ as $n \to \infty$. The refinement corrections on $[-n, n)$ are controlled by the modulus of continuity of $f$ on compact sets and the fineness of the partition, which shrinks as $2^{-n}$. Combining both estimates yields the Cauchy property.
-</p>
-</div>
-
-<p>
-This is one of the technically hardest results in the file, formalized as <code>cauchySeq_stepApprox</code>. The Pythagorean orthogonality argument — exploiting the disjointness of spectral subspaces — is precisely the property that ensures quantum states with energies in non-overlapping ranges are orthogonal.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Bounded PVM Integral).</span>
-For a bounded measurable function $f : \mathbb{R} \to \mathbb{C}$ and a PVM $E$, the <em>bounded integral</em> $\int f\,dE$ is the norm-limit of the step approximation operators:
-$$\int f\,dE := \lim_{n \to \infty} T_n \in \mathcal{B}(\mathcal{H}).$$
-</div>
-
-<p>
-In Lean, this is <code>integralBounded</code>, defined via <code>pvmIntegralOp</code> (the norm-limit construction). Three fundamental algebraic properties of this integral are established, each playing a specific role in downstream modules:
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Normalization).</span>
-$\displaystyle\int 1\,dE = I$.
-</div>
-
-<div class="thm-proof">
-<p>
-The step approximation of the constant function $f = 1$ on $[-n, n)$ is $\sum_k E([\lambda_k, \lambda_{k+1})) = E([-n, n))$. As $n \to \infty$, $E([-n,n)) \to E(\mathbb{R}) = I$ in the strong operator topology by the $\sigma$-additivity of $E$ applied to the exhaustion $\mathbb{R} = \bigcup_n [-n, n)$.
-</p>
+<em>Proof.</em>
+By the Pythagorean identity, $\sum_{i \in s} \|E(S_i)\,x\|^2 = \|\sum_{i \in s} E(S_i)\,x\|^2$. Since $\bigcup_{i \in s} S_i \subseteq \mathbb{R}$, the projection $E(\bigcup_i S_i) \leq E(\mathbb{R}) = I$, so $\|\sum_i E(S_i)\,x\|^2 = \|E(\bigcup_i S_i)\,x\|^2 \leq \|x\|^2$.
+Monotonicity follows because refining a partition only decomposes existing summands into sums of non-negative terms.
 </div>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Multiplicativity).</span>
-For bounded measurable functions $f, g$,
-$$\left(\int f\,dE\right)\!\left(\int g\,dE\right) = \int fg\,dE.$$
+<span class="thm-keyword">Theorem</span> (Step Approximation Norm Bound).
+For each $n$, the step approximation $T_n$ is a bounded operator satisfying $\|T_n\,x\| \leq n\,\|x\|$ for all $x$.
 </div>
 
 <div class="thm-proof">
-<p>
-For step functions, multiplicativity follows from the multiplicativity of the PVM: $E(S)\,E(T) = E(S \cap T)$. If $f = \sum_i a_i \mathbf{1}_{S_i}$ and $g = \sum_j b_j \mathbf{1}_{T_j}$ are step functions with respect to the same partition, then
-$$\left(\sum_i a_i E(S_i)\right)\!\left(\sum_j b_j E(T_j)\right) = \sum_{i,j} a_i b_j\, E(S_i \cap T_j) = \sum_k a_k b_k\, E(S_k),$$
-where the last equality uses the fact that $S_i \cap T_j = \emptyset$ for $i \neq j$ when both are expressed over a common partition. The result extends to general bounded measurable functions by taking norm-limits and using the joint continuity of operator composition.
-</p>
+<em>Proof.</em>
+Each coefficient $j/2^n$ in the sum defining $T_n x$ is bounded by $n$ in absolute value (since $j$ ranges over dyadic points in $[-n, n)$). By the Pythagorean identity for the orthogonal summands $E([j/2^n, (j+1)/2^n))\,x$,
+$$\|T_n x\|^2 = \sum_j \frac{j^2}{4^n} \|E([j/2^n, (j+1)/2^n))\,x\|^2 \leq n^2 \sum_j \|E([j/2^n, (j+1)/2^n))\,x\|^2 \leq n^2 \|x\|^2.$$
 </div>
 
+<h3>3.2. From Step Functions to the Bounded Integral</h3>
+
 <p>
-The multiplicativity property (<code>integralBounded_comp</code>) is essential for Stone's theorem in the downstream module: the one-parameter unitary group $U(t) = \int e^{it\lambda}\,dE(\lambda)$ satisfies $U(s+t) = U(s)U(t)$ precisely because $e^{i(s+t)\lambda} = e^{is\lambda} \cdot e^{it\lambda}$ and the integral is multiplicative.
+The construction of $\int f\,dE$ for bounded measurable $f$ proceeds as follows. For each $x, y \in \mathcal{H}$, the scalar measure $\mu_{x,y}(S) = \langle x, E(S)\,y\rangle$ is $\sigma$-additive (inherited from the PVM axioms). For a fixed bounded measurable $f$, the map $(x, y) \mapsto \int f\,d\mu_{x,y}$ defines a bounded sesquilinear form on $\mathcal{H}$. The Riesz representation theorem (or rather, the correspondence between bounded sesquilinear forms and bounded operators on a Hilbert space) then yields a unique bounded operator $\int f\,dE$ satisfying
+$$\left\langle x,\, \left(\int f\,dE\right) y\right\rangle = \int_{\mathbb{R}} f(\lambda)\,d\langle x, E(\lambda)\,y\rangle \quad \text{for all } x, y \in \mathcal{H}.$$
 </p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> (PVM Integral — Bounded Case).
+Let $E$ be a PVM on $\mathcal{H}$ and $f : \mathbb{R} \to \mathbb{C}$ a bounded Borel-measurable function. The <em>bounded PVM integral</em> is the unique bounded operator $\int f\,dE \in \mathcal{B}(\mathcal{H})$ satisfying
+$$\left\langle x,\, \left(\textstyle\int f\,dE\right) y \right\rangle = \int_{\mathbb{R}} f(\lambda) \, d\mu_{x,y}(\lambda)$$
+for all $x, y \in \mathcal{H}$, where $\mu_{x,y}$ is the scalar measure of $E$.
+</div>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Adjoint Identity).</span>
-$\displaystyle\left(\int f\,dE\right)^* = \int \bar{f}\,dE$.
+<span class="thm-keyword">Theorem</span> (Integral of the Constant Function).
+$\displaystyle\int 1\,dE = I.$
 </div>
 
 <div class="thm-proof">
-<p>
-For step integrals, this follows from the self-adjointness of each projection:
-$$\left\langle \sum_k f(\lambda_k)\,E(S_k)\,x,\, y \right\rangle = \sum_k f(\lambda_k)\,\langle E(S_k)\,x,\,y\rangle = \sum_k f(\lambda_k)\,\langle x,\,E(S_k)\,y\rangle,$$
-while $\langle x, \sum_k \overline{f(\lambda_k)}\,E(S_k)\,y\rangle = \sum_k \overline{\overline{f(\lambda_k)}}\,\langle x, E(S_k)\,y\rangle = \sum_k f(\lambda_k)\,\langle x, E(S_k)\,y\rangle$. The passage to the limit preserves the identity by norm-continuity of the adjoint operation.
-</p>
+<em>Proof.</em>
+For all $x, y \in \mathcal{H}$,
+$$\left\langle x,\, \left(\textstyle\int 1\,dE\right) y\right\rangle = \int_{\mathbb{R}} 1\,d\mu_{x,y} = \mu_{x,y}(\mathbb{R}) = \langle x, E(\mathbb{R})\,y\rangle = \langle x, y\rangle,$$
+where we used the normalization axiom $E(\mathbb{R}) = I$. Since $\langle x, (\int 1\,dE)\,y\rangle = \langle x, y\rangle$ for all $x, y$, we conclude $\int 1\,dE = I$.
 </div>
 
 <p>
-This result (<code>integralBounded_adjoint</code>) ensures that integrating a real-valued function produces a self-adjoint operator — the formal basis for the spectral theorem's assertion that self-adjoint operators are precisely those of the form $\int \lambda\,dE(\lambda)$.
+Two fundamental algebraic properties of the bounded integral remain open. These are essential for the Borel functional calculus.
 </p>
 
-<h2>5. Integration of Unbounded Functions</h2>
+<div class="thm-open-problem" data-difficulty="HARD">
+<span class="difficulty-badge">HARD</span>
+<strong>Open Problem: Composition Law.</strong>
+For bounded measurable $f, g : \mathbb{R} \to \mathbb{C}$,
+$$\left(\int f\,dE\right)\!\circ\!\left(\int g\,dE\right) = \int fg\,dE.$$
+<em>Known approach:</em> For step integrals, this reduces to the multiplicativity axiom $E(S) E(T) = E(S \cap T)$. The passage to the limit requires uniform convergence of the step approximations and continuity of operator composition in the strong topology.
+<br><em>Attempted:</em> 1 time.
+</div>
+
+<div class="thm-open-problem" data-difficulty="HARD">
+<span class="difficulty-badge">HARD</span>
+<strong>Open Problem: Adjoint Law.</strong>
+For any bounded measurable $f : \mathbb{R} \to \mathbb{C}$,
+$$\left(\int f\,dE\right)^* = \int \bar{f}\,dE.$$
+<em>Known approach:</em> For step integrals, this follows from the self-adjointness of each projection: $\langle E(S)\,x, y\rangle = \langle x, E(S)\,y\rangle$. Taking conjugates of the coefficients and passing to the limit yields the result for general bounded $f$.
+<br><em>Attempted:</em> 1 time.
+</div>
+
+
+<h2>4. Integration of Unbounded Functions</h2>
 
 <p>
-The extension to unbounded functions is essential for the spectral theorem, since the identity function $f(\lambda) = \lambda$ is unbounded on $\mathbb{R}$ and the spectral representation $T = \int \lambda\,dE(\lambda)$ involves integrating precisely this function. The key difference from the bounded case is that the resulting operator is no longer bounded, and one must carefully track its domain.
+The most important application of PVM integration is to unbounded functions—in particular, the identity function $f(\lambda) = \lambda$, which recovers the self-adjoint operator from its spectral measure. Unlike the bounded case, the integral of an unbounded function is itself an unbounded operator, and its domain must be specified carefully.
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Domain of the Unbounded Integral).</span>
-For a measurable function $f : \mathbb{R} \to \mathbb{C}$ and a PVM $E$, the <em>domain</em> of $\int f\,dE$ is
-$$\mathcal{D}\!\left(\int f\,dE\right) = \left\{x \in \mathcal{H} \;\middle|\; \int_{\mathbb{R}} |f(\lambda)|^2\,d\langle x, E(\lambda)\,x\rangle < \infty\right\}.$$
+<span class="thm-keyword">Definition</span> (Domain of the Unbounded Integral).
+Let $E$ be a PVM on $\mathcal{H}$ and $f : \mathbb{R} \to \mathbb{C}$ a Borel-measurable function. The <em>domain</em> of $\int f\,dE$ is
+$$\mathcal{D}\!\left(\int f\,dE\right) = \left\{ x \in \mathcal{H} \;\middle|\; \int_{\mathbb{R}} |f(\lambda)|^2 \, d\langle x, E(\lambda)\,x\rangle < \infty \right\}.$$
 </div>
 
 <p>
-This is the natural maximal domain: it consists of exactly those vectors $x$ for which the integral $\int f\,dE$ can be meaningfully applied. In the Lean formalization, <code>integralDomain</code> constructs this as a submodule of $\mathcal{H}$, with the finiteness condition expressed through the scalar measure $\mu_{x,x}$.
+This is a linear subspace of $\mathcal{H}$ (by the Cauchy–Schwarz inequality for scalar measures), and it is dense—a fact that is not yet formally verified.
 </p>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Density of the Domain).</span>
-$\mathcal{D}\!\left(\int f\,dE\right)$ is dense in $\mathcal{H}$.
-</div>
-
-<div class="thm-proof">
-<p>
-For any $x \in \mathcal{H}$, define the truncations $x_n = E([-n, n])\,x$. Each $x_n$ lies in $\mathcal{D}(\int f\,dE)$ because $|f|$ is bounded on $[-n, n]$ (being measurable on a compact set) and $E([-n,n])$ restricts the spectral support to this compact set, so
-$$\int_{\mathbb{R}} |f(\lambda)|^2\,d\langle x_n, E(\lambda)\,x_n\rangle = \int_{[-n,n]} |f(\lambda)|^2\,d\langle x, E(\lambda)\,x\rangle \leq \sup_{[-n,n]} |f|^2 \cdot \|x\|^2 < \infty.$$
-Moreover, $\|x_n - x\|^2 = \|E(\mathbb{R} \setminus [-n,n])\,x\|^2 \to 0$ as $n \to \infty$ by the $\sigma$-additivity of $E$ and the exhaustion $\mathbb{R} = \bigcup_n [-n, n]$. Hence $x_n \to x$, and the domain is dense.
-</p>
-</div>
-
-<p>
-The density result (<code>integralDomain_dense</code>) is crucial: it ensures that $\int f\,dE$ is a densely defined operator, a prerequisite for taking adjoints and for the operator to carry meaningful spectral information.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Cauchy Property of Truncated Integrals).</span>
-For $x \in \mathcal{D}(\int f\,dE)$, the sequence of truncated integrals $\left(\int f_n\,dE\right) x$, where $f_n = f \cdot \mathbf{1}_{[-n,n]}$, is Cauchy in $\mathcal{H}$.
-</div>
-
-<div class="thm-proof">
-<p>
-For $m > n$, we compute
-$$\left\|\left(\int f_m\,dE\right)x - \left(\int f_n\,dE\right)x\right\|^2 = \int_{\mathbb{R}} |f_m(\lambda) - f_n(\lambda)|^2\,d\mu_{x,x}(\lambda) = \int_{[-m,m] \setminus [-n,n]} |f(\lambda)|^2\,d\mu_{x,x}(\lambda).$$
-The first equality uses the Parseval-type identity for PVM integrals, a consequence of the orthogonality of spectral subspaces. Since $x \in \mathcal{D}(\int f\,dE)$, the total integral $\int_{\mathbb{R}} |f|^2\,d\mu_{x,x} < \infty$, so the tail integral over $[-m,m] \setminus [-n,n]$ vanishes as $n, m \to \infty$. This establishes the Cauchy property.
-</p>
-</div>
-
-<p>
-With the Cauchy property (<code>cauchySeq_truncIntegrals</code>) established, the unbounded integral is defined as the limit.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Unbounded PVM Integral).</span>
-For a measurable function $f : \mathbb{R} \to \mathbb{C}$ and a PVM $E$, the <em>unbounded integral</em> is the densely defined operator
-$$\int f\,dE : \mathcal{D}\!\left(\int f\,dE\right) \to \mathcal{H}$$
-defined by $\left(\int f\,dE\right)x = \lim_{n \to \infty} \left(\int f \cdot \mathbf{1}_{[-n,n]}\,dE\right)x$ for $x \in \mathcal{D}(\int f\,dE)$.
-</div>
-
-<p>
-In the Lean formalization, <code>integralLinearMap</code> constructs the linear map on the domain. For each $x$ in the domain, the functional $z \mapsto \int f\,d\mu_{z,x}$ is bounded and sesquilinear, so by the Riesz representation theorem there exists a unique $y \in \mathcal{H}$ with $\langle z, y \rangle = \int f(\lambda)\,d\mu_{z,x}(\lambda)$ for all $z$. This $y$ is the value $(\int f\,dE)x$. The full unbounded operator <code>integralUnbounded</code> packages the domain and the linear map together.
-</p>
-
-<h2>6. The Spectral Measure of a Self-Adjoint Operator</h2>
-
-<p>
-The spectral theorem — one of the great achievements of functional analysis — asserts that every self-adjoint operator admits a spectral representation through a unique PVM.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Spectral Measure).</span>
-Let $T$ be a self-adjoint operator on $\mathcal{H}$. The <em>spectral measure</em> of $T$ is the unique PVM $E$ on $\mathcal{H}$ such that
-$$T = \int_{\mathbb{R}} \lambda\,dE(\lambda),$$
-where equality holds on $\mathcal{D}(T) = \mathcal{D}(\int \lambda\,dE(\lambda))$.
-</div>
-
-<p>
-In the Lean formalization, <code>SpectralMeasure</code> postulates the existence of this PVM for a given self-adjoint operator. The normalization property $\int 1\,dE = I$ ensures that $E(\mathbb{R}) = I$, recovering the full Hilbert space. The multiplicativity property ensures that functions of the operator compose correctly: $f(T)\,g(T) = (fg)(T)$. The adjoint identity ensures that $f(T)^* = \bar{f}(T)$, so real-valued functions yield self-adjoint operators.
-</p>
-
-<p>
-The spectrum of $T$ is precisely the support of $E$: $\lambda \in \sigma(T)$ if and only if $E(U) \neq 0$ for every open neighborhood $U$ of $\lambda$. Point eigenvalues correspond to atoms of $E$: $\lambda$ is an eigenvalue if and only if $E(\{\lambda\}) \neq 0$, in which case $E(\{\lambda\})$ is the orthogonal projection onto the eigenspace.
-</p>
-
-<h2>7. The Mass Gap</h2>
-
-<p>
-We now arrive at the central definition of the entire PhysProof library: the mass gap of a self-adjoint operator, the precise mathematical condition at the heart of the Clay Millennium Problem on Yang–Mills existence.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Mass Gap).</span>
-Let $T$ be a self-adjoint operator on $\mathcal{H}$ with spectral measure $E$. The <em>mass gap</em> of $T$ is $\Delta = \inf\{\lambda > 0 : E([\lambda, \infty)) \neq 0\}$.
+<div class="thm-open-problem" data-difficulty="MEDIUM">
+<span class="difficulty-badge">MEDIUM</span>
+<strong>Open Problem: Domain Density.</strong>
+The domain $\mathcal{D}(\int f\,dE)$ is dense in $\mathcal{H}$.
+<br>
+<em>Known approach:</em> For any $x \in \mathcal{H}$, the truncations $x_n = E([-n, n])\,x$ lie in the domain (since $|f|^2$ is bounded on $[-n, n]$ by compactness, so the integral $\int |f|^2\,d\mu_{x_n, x_n}$ is finite). Moreover, $x_n \to x$ in norm by the $\sigma$-additivity of $E$ applied to the covering family of $\mathbb{R}$.
+<br><em>Attempted:</em> 2 times.
 </div>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Has Mass Gap).</span>
-A self-adjoint operator $T$ with spectral measure $E$ <em>has a mass gap</em> $\Delta > 0$ if:
+<span class="thm-keyword">Definition</span> (PVM Integral — Unbounded Case).
+Let $f : \mathbb{R} \to \mathbb{C}$ be Borel-measurable. For $x \in \mathcal{D}(\int f\,dE)$, define truncated integrals by
+$$T_n\,x = \left(\int f \cdot \mathbf{1}_{[-n,n]}\,dE\right) x,$$
+where $f \cdot \mathbf{1}_{[-n,n]}$ is bounded and the integral is defined as in the bounded case. The <em>unbounded PVM integral</em> is the (generally unbounded) operator
+$$\left(\int f\,dE\right) x = \lim_{n \to \infty} T_n\,x$$
+on the domain $\mathcal{D}(\int f\,dE)$.
+</div>
+
+<p>
+The well-definedness of this limit requires showing that the sequence $(T_n\,x)_{n \in \mathbb{N}}$ is Cauchy for each $x$ in the domain.
+</p>
+
+<div class="thm-open-problem" data-difficulty="HARD">
+<span class="difficulty-badge">HARD</span>
+<strong>Open Problem: Cauchy Sequence of Truncated Integrals.</strong>
+For $x \in \mathcal{D}(\int f\,dE)$, the sequence $(T_n\,x)$ is Cauchy in $\mathcal{H}$.
+<br>
+<em>Known approach:</em> The sequence of norms $\|T_n\,x\|^2 = \int_{[-n,n]} |f(\lambda)|^2\,d\mu_{x,x}(\lambda)$ is monotone non-decreasing and bounded (by the domain condition $\int |f|^2\,d\mu_{x,x} < \infty$). For $m > n$,
+$$\|T_m\,x - T_n\,x\|^2 = \int_{[-m,m] \setminus [-n,n]} |f(\lambda)|^2\,d\mu_{x,x}(\lambda) \to 0$$
+as $n, m \to \infty$, by the dominated convergence theorem applied to the finite measure $|f|^2\,d\mu_{x,x}$.
+<br><em>Attempted:</em> 1 time.
+</div>
+
+<p>
+Once the Cauchy property is established, the definition of $\int f\,dE$ on its domain is complete by the completeness of $\mathcal{H}$. The remaining open problem is to show that the resulting map is linear.
+</p>
+
+<div class="thm-open-problem" data-difficulty="HARD">
+<span class="difficulty-badge">HARD</span>
+<strong>Open Problem: Linearity of the Unbounded Integral Map.</strong>
+For each $x \in \mathcal{D}(\int f\,dE)$, the assignment $x \mapsto (\int f\,dE)\,x$ is a linear map.
+<br>
+<em>Known approach:</em> Linearity of each truncated integral $T_n$ follows from the linearity of the bounded integral. Since norm limits preserve linearity (the limit of a sequence of linear maps, applied to a fixed linear combination, equals the linear combination of the limits), the unbounded integral inherits linearity from the truncations.
+<br><em>Attempted:</em> 1 time.
+</div>
+
+<h2>5. Step Approximation Convergence</h2>
+
+<p>
+The construction of the bounded integral operator via the Riesz representation theorem (Section 3.2) is clean but abstract. An alternative—and more computationally explicit—route is to define the integral as the norm-limit of step function operators. This approach is used in the formalization for <code>pvmIntegralOp</code> and requires showing that the step approximation sequence is Cauchy.
+</p>
+
+<div class="thm-open-problem" data-difficulty="OPEN">
+<span class="difficulty-badge">OPEN</span>
+<strong>Open Problem: Step Approximation Difference Bound.</strong>
+For $m > n$, and any $x \in \mathcal{H}$,
+$$\|T_m\,x - T_n\,x\|^2 \leq C(m, n) \cdot \|x\|^2,$$
+where $C(m, n) \to 0$ as $n, m \to \infty$.
+<br>
+<em>Known approach:</em> Write the difference as a sum over level-$m$ dyadic intervals in $[-m,m] \setminus [-n,n]$. The coefficients are bounded by $1/2^n$ (from the refinement), and the sum of squared projection norms is bounded by $\|x\|^2$.
+</div>
+
+<div class="thm-open-problem" data-difficulty="HARD">
+<span class="difficulty-badge">HARD</span>
+<strong>Open Problem: Cauchy Sequence of Step Approximations.</strong>
+The sequence of step approximation operators $(T_n)$ is Cauchy in the operator norm.
+<br>
+<em>Known approach:</em> For $m > n$, each level-$n$ dyadic interval $[j/2^n, (j+1)/2^n)$ decomposes into $2^{m-n}$ level-$m$ subintervals. The difference $T_m\,x - T_n\,x$ involves projections onto these refinement intervals, weighted by the difference between level-$m$ and level-$n$ dyadic values (which is at most $1/2^n$). Combined with the monotonicity of the sum of squared projection norms, this should yield $\|T_m\,x - T_n\,x\| \leq 2^{-n}\|x\|$.
+<br><em>Attempted:</em> 1 time.
+</div>
+
+<div class="thm-open-problem" data-difficulty="OPEN">
+<span class="difficulty-badge">OPEN</span>
+<strong>Open Problem: PVM Integral Map Construction.</strong>
+Construct the map <code>pvmIntegralMap</code> sending each vector $x$ to the norm-limit of $(T_n\,x)$, together with the bound $\|\operatorname{pvmIntegralMap}(x)\| \leq C\|x\|$ for an appropriate constant $C$ depending on the function $f$.
+<br>
+<em>Known approach:</em> Once the Cauchy property is established, the map is defined by completeness. The norm bound follows from the uniform bound $\|T_n\| \leq \|f\|_\infty$ and the fact that norm limits preserve operator norm bounds.
+</div>
+
+
+<h2>6. The Sesquilinear Form Approach</h2>
+
+<p>
+An alternative construction of the bounded integral, and the one adopted in the formalization, passes through sesquilinear forms. This avoids the step-approximation Cauchy sequence entirely for the bounded case, at the cost of invoking the Riesz representation theorem.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> (Sesquilinear Form of the Scalar Measure).
+For a bounded measurable $f$ and a PVM $E$, define
+$$\Phi_f(x, y) = \int_{\mathbb{R}} f(\lambda)\,d\mu_{x,y}(\lambda).$$
+This is a bounded sesquilinear form: it is conjugate-linear in $x$, linear in $y$, and satisfies $|\Phi_f(x,y)| \leq \|f\|_\infty \|x\| \|y\|$.
+</div>
+
+<p>
+The $\sigma$-additivity of the scalar measure $\mu_{x,y}$—a direct consequence of the PVM $\sigma$-additivity axiom and the continuity of the inner product—is the key ingredient. The bounded sesquilinear form $\Phi_f$ then corresponds to a unique bounded operator by the Riesz–Fréchet representation, giving $\int f\,dE$ as claimed.
+</p>
+
+
+<h2>7. Summary and Outlook</h2>
+
+<p>
+The module establishes the foundational infrastructure for projection-valued measures in a Lean 4 formalization of mathematical physics. Of 22 declarations, 13 are fully proved, including the core definitions of PVMs, both the bounded and unbounded operator integrals, the domain characterization, the Pythagorean identity for orthogonal projections, the covering family construction, and the identity $\int 1\,dE = I$.
+</p>
+
+<p>
+The 9 remaining open problems fall into three clusters:
+</p>
+
 <ol>
-<li><strong>Positivity:</strong> $\Delta > 0$.</li>
-<li><strong>Spectral gap:</strong> $E\big((0, \Delta)\big) = 0$ — there is no spectrum between the vacuum energy (at $0$) and the first excited state.</li>
-<li><strong>Existence of excitations:</strong> $E\big([\Delta, \infty)\big) \neq 0$ — excited states exist at or above energy $\Delta$.</li>
+<li><strong>Step approximation convergence</strong> (3 problems): the difference bound, Cauchy property, and resulting map construction for the explicit step-function approach to the bounded integral.</li>
+<li><strong>Algebraic properties of the bounded integral</strong> (2 problems): the composition law $\int f\,dE \circ \int g\,dE = \int fg\,dE$ and the adjoint law $(\int f\,dE)^* = \int \bar{f}\,dE$, which together constitute the Borel functional calculus.</li>
+<li><strong>Unbounded integral well-definedness</strong> (4 problems): domain density, the Cauchy property of truncated integrals, and the linearity of the resulting map.</li>
 </ol>
-</div>
 
 <p>
-In the Lean formalization, this is the predicate <code>HasMassGap T hsa E Δ</code>, where <code>hsa</code> is the proof that $T$ is self-adjoint, <code>E</code> is the spectral measure, and <code>Δ</code> is the gap. The three conditions are bundled as fields of the structure.
-</p>
-
-<p>
-The physical interpretation is as follows. In a quantum field theory, the Hamiltonian $H$ is a self-adjoint operator on the Hilbert space of states. The vacuum state $\Omega$ satisfies $H\Omega = 0$ (after normalization), so $0$ is in the spectrum. The mass gap condition $E((0, \Delta)) = 0$ asserts that there are no states with energy strictly between $0$ and $\Delta$: the lowest excitation above the vacuum has energy at least $\Delta$. This energy $\Delta$ corresponds, via $E = mc^2$, to the mass of the lightest particle in the theory. The condition $E([\Delta, \infty)) \neq 0$ ensures that the theory is not trivial — excited states actually exist.
-</p>
-
-<p>
-For quantum Yang–Mills theory, the Clay Millennium Problem asks one to construct the theory rigorously on $\mathbb{R}^4$ (satisfying the Wightman axioms or the Osterwalder–Schrader axioms) and to prove that the resulting Hamiltonian has a mass gap. The formal definition <code>HasMassGap</code> is the target: any resolution of the problem must, at its core, establish this predicate for the Yang–Mills Hamiltonian.
-</p>
-
-<h2>8. Proof Architecture and Formalization Strategy</h2>
-
-<p>
-The development required building the entire PVM infrastructure from scratch, as Mathlib provides no projection-valued measure library. The formalization strategy follows a clear dependency chain:
-</p>
-
-<p>
-<strong>Layer 1: Algebra.</strong> Orthogonal projections and their algebraic properties (idempotence, self-adjointness, ordering). This provides the building blocks $E(S)$ for each Borel set.
-</p>
-
-<p>
-<strong>Layer 2: Measure theory.</strong> The PVM axioms ($\sigma$-additivity, normalization) and the derived scalar measures $\mu_{x,y}(S) = \langle x, E(S)y\rangle$. The proof that $\mu_{x,y}$ is $\sigma$-additive leverages the continuity of the inner product and the strong convergence from the PVM axiom.
-</p>
-
-<p>
-<strong>Layer 3: Bounded integration.</strong> Step approximations on expanding intervals $[-n, n)$, the Cauchy property via Pythagorean orthogonality, the norm-limit construction, and the three algebraic identities (normalization, multiplicativity, adjoint). The Cauchy proof is the most technically demanding component of the bounded theory: it requires carefully decomposing the difference $T_m x - T_n x$ into orthogonal components and bounding each via tail estimates on the scalar measure.
-</p>
-
-<p>
-<strong>Layer 4: Unbounded integration.</strong> The domain $\mathcal{D}(\int f\,dE)$ as a submodule, its density via spectral truncations $E([-n,n])x \to x$, the Cauchy property of truncated integrals via the finiteness condition $\int |f|^2\,d\mu_{x,x} < \infty$, and the Riesz representation argument constructing the linear map on the domain.
-</p>
-
-<p>
-<strong>Layer 5: Physical definitions.</strong> The spectral measure of a self-adjoint operator, the mass gap, and the <code>HasMassGap</code> predicate. These are definitional and carry no proof burden, but their correctness depends on all preceding layers.
-</p>
-
-<p>
-All twelve declarations that required non-trivial proofs — <code>cauchySeq_stepApprox</code>, <code>pvmIntegralOp</code>, <code>sesquilinearFormOfBounded</code>, <code>integralBounded</code>, <code>integralBounded_one</code>, <code>integralBounded_comp</code>, <code>integralBounded_adjoint</code>, <code>integralDomain</code>, <code>integralDomain_dense</code>, <code>cauchySeq_truncIntegrals</code>, <code>integralLinearMap</code>, and <code>integralUnbounded</code> — are fully verified. The file compiles with <code>assert_no_sorry</code> guards, providing a machine-checked guarantee that every step in the logical chain from PVM axioms to the mass gap definition is sound.
+Completing these problems will yield a fully verified spectral integration theory, enabling the formalization of the spectral theorem in the form $T = \int \lambda\,dE(\lambda)$ and, ultimately, the rigorous statement of the Yang–Mills mass gap condition $E((0, \Delta)) = 0$.
 </p>
 
 <h2>References</h2>
-
 <ol>
-<li>Reed, M. and Simon, B., <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1972. Ch. VII: projection-valued measures; spectral theorem via PVMs; Thm VII.2 (spectral representation). <a href="https://doi.org/10.1016/B978-0-12-585001-8.X5001-6">doi:10.1016/B978-0-12-585001-8.X5001-6</a>.</li>
-<li>Schmüdgen, K., <em>Unbounded Self-adjoint Operators on Hilbert Space</em>, Springer, 2012. Ch. 4–5: spectral measures for unbounded operators; integration with respect to PVMs; mass gap as spectral property. <a href="https://doi.org/10.1007/978-94-007-4753-1">doi:10.1007/978-94-007-4753-1</a>.</li>
-<li>von Neumann, J., Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren, <em>Math. Ann.</em> <strong>102</strong> (1930), 49–131. Original construction of spectral measures for self-adjoint operators. <a href="https://doi.org/10.1007/BF01782338">doi:10.1007/BF01782338</a>.</li>
-<li>Rudin, W., <em>Functional Analysis</em> (2nd ed.), McGraw-Hill, 1991. Ch. 12–13: spectral theorem; spectral measures and their integration theory.</li>
-<li>Clay Mathematics Institute, Yang–Mills Existence and Mass Gap, Millennium Problem. <a href="https://www.claymath.org/millennium/yang-mills-the-maths-gap/">https://www.claymath.org/millennium/yang-mills-the-maths-gap/</a>.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1980. Chapter VII: The Spectral Theorem.</li>
+<li>K. Schmüdgen, <em>Unbounded Self-adjoint Operators on Hilbert Space</em>, Springer, 2012.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

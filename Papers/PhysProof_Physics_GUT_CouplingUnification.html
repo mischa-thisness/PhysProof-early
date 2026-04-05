@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coupling Unification — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Gauge Coupling Unification: One-Loop Running and the Grand Unification Prediction</h2>
+
+<p>
+Among the quantitative predictions of grand unified theories, the convergence of the three Standard Model gauge coupling constants at a single high-energy scale stands as perhaps the most compelling. The idea, first made precise by Georgi, Quinn, and Weinberg in 1974, is elegantly simple: if the Standard Model gauge group $SU(3)_C \times SU(2)_L \times U(1)_Y$ descends from a single simple group $G_{\text{GUT}}$ at some mass scale $M_{\text{GUT}}$, then above that scale there is only one gauge coupling $\alpha_{\text{GUT}}$. Below $M_{\text{GUT}}$, symmetry breaking splits this into three independent couplings $\alpha_1, \alpha_2, \alpha_3$, which then run according to the renormalization group equations determined by the particle content of the low-energy theory. Running the measured low-energy couplings upward, one can check whether they converge — and if so, extract $M_{\text{GUT}}$ and $\alpha_{\text{GUT}}$.
+</p>
+
+<p>
+The physical content is remarkable. With nothing more than the one-loop $\beta$-function coefficients and the measured couplings at the $Z$ boson mass $M_Z \approx 91.2\;\text{GeV}$, one obtains a unification scale of order $10^{15}$–$10^{16}\;\text{GeV}$, a prediction for the weak mixing angle $\sin^2\theta_W$ at low energies, and (via the mass of the GUT-scale gauge bosons that mediate baryon number violation) an estimate for the proton lifetime. In the Standard Model alone, the three couplings come tantalizingly close to meeting but do not converge exactly. In the Minimal Supersymmetric Standard Model (MSSM), they converge precisely — a result that was historically regarded as the strongest quantitative evidence for low-energy supersymmetry.
+</p>
+
+<p>
+This module of PhysProof formalizes the one-loop running of gauge couplings from first principles. The Lean 4 code defines the $\beta$-function coefficients for both the SM and the MSSM as exact rational numbers, constructs the analytic solution of the one-loop renormalization group equation, encodes the experimental boundary conditions at $M_Z$, and states the grand unification condition as a mathematical proposition. Three theorems concerning asymptotic freedom — that $SU(3)_C$ and $SU(2)_L$ are asymptotically free while $U(1)_Y$ is not — are formally proved. The module is purely definitional and fully verified: it contains no <code>sorry</code> placeholders.
+</p>
+
+<h2>1. The One-Loop Renormalization Group Equation</h2>
+
+<p>
+The energy dependence of gauge couplings in quantum field theory is governed by the renormalization group. At one-loop order, the inverse fine-structure constants $\alpha_i^{-1}(\mu)$ for the three Standard Model gauge group factors satisfy the remarkably simple linear differential equation:
+</p>
+
+$$
+\frac{d}{d(\ln\mu)}\,\alpha_i^{-1}(\mu) \;=\; -\,\frac{b_i}{2\pi},
+$$
+
+<p>
+where $\mu$ is the renormalization scale (identified physically with the energy at which the coupling is probed) and $b_i$ are the one-loop $\beta$-function coefficients. The sign convention is that $b_i > 0$ corresponds to asymptotic freedom: the coupling $\alpha_i$ decreases at high energies.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (One-loop $\beta$-function coefficients).</span>
+For a gauge group factor $G_i$ with fermions in representations $\{R_j\}$ and complex scalars in representations $\{S_k\}$, the one-loop $\beta$-function coefficient is
+$$
+b_i \;=\; \frac{11}{3}\,C_2(G_i) \;-\; \frac{4}{3}\sum_j T(R_j) \;-\; \frac{1}{3}\sum_k T(S_k),
+$$
+where $C_2(G_i)$ is the quadratic Casimir of the adjoint representation and $T(R)$ is the Dynkin index of representation $R$.
+</div>
+
+<p>
+The Lean formalization encodes these coefficients via a structure:
+</p>
+
+<pre><code>structure BetaCoefficients where
+  b1 : ℚ   -- U(1)_Y (GUT normalized)
+  b2 : ℚ   -- SU(2)_L
+  b3 : ℚ   -- SU(3)_C</code></pre>
+
+<p>
+The use of $\mathbb{Q}$ rather than $\mathbb{R}$ is deliberate: the one-loop coefficients are rational numbers determined by group theory, and working over $\mathbb{Q}$ permits exact arithmetic in proofs.
+</p>
+
+<h2>2. Standard Model $\beta$-Coefficients</h2>
+
+<p>
+For the Standard Model with $N_{\text{gen}} = 3$ generations and $N_H = 1$ Higgs doublet, one computes:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (<code>betaCoeff_SM</code>).</span>
+The Standard Model one-loop $\beta$-function coefficients are:
+$$
+b_3 = 11 - \frac{4}{3}\cdot 3 = 7, \qquad
+b_2 = \frac{22}{3} - 4 - \frac{1}{6} = \frac{19}{6}, \qquad
+b_1 = -4 - \frac{1}{10} = -\frac{41}{10}.
+$$
+Here $b_1$ uses the GUT-normalized hypercharge with the factor $5/3$, so that $\alpha_1 = \tfrac{5}{3}\,\alpha'$ where $\alpha' = g'^2/(4\pi)$ is the conventional hypercharge coupling.
+</div>
+
+<p>
+The detailed computation for $b_3$ proceeds as follows. $SU(3)_C$ has $C_2 = 3$. Each generation contributes quarks in the fundamental $\mathbf{3}$ with $T(\mathbf{3}) = 1/2$, and there are 2 flavors (up-type and down-type) per generation, each with left- and right-handed components. The total fermion contribution is $\tfrac{4}{3}\cdot 3\cdot 2\cdot\tfrac{1}{2}\cdot 2 = 4$ (accounting for Weyl fermion counting). The Higgs doublet is an $SU(3)$ singlet and contributes nothing. Hence $b_3 = 11 - 4 = 7$. For $b_2$, the adjoint Casimir gives $C_2 = 2$, and one must sum over all $SU(2)$ doublets. For $b_1$, the $U(1)$ factor has $C_2 = 0$, and the coefficient is a sum of squared hypercharges over all chiral fermions and scalars.
+</p>
+
+<p>
+The physical content of the signs is immediate and important:
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>su3_asymptotically_free</code>).</span>
+$b_3 = 7 > 0$: the strong interaction is asymptotically free.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em> Direct computation: <code>simp [betaCoeff_SM]</code> reduces $b_3$ to the rational literal $7$ and verifies $7 > 0$.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>su2_asymptotically_free</code>).</span>
+$b_2 = 19/6 > 0$: the weak $SU(2)$ interaction is asymptotically free.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em> Direct computation: <code>simp [betaCoeff_SM]</code> reduces $b_2$ to $19/6$ and verifies positivity.
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>u1_not_asymptotically_free</code>).</span>
+$b_1 = -41/10 < 0$: the hypercharge $U(1)_Y$ interaction is not asymptotically free.
+</div>
+
+<div class="thm-proof">
+<em>Proof.</em> By <code>norm_num [betaCoeff_SM]</code>, which evaluates the rational arithmetic and checks $-41/10 < 0$.
+</div>
+
+<p>
+These three results encode a fundamental asymmetry of the Standard Model. The non-abelian gauge groups $SU(3)_C$ and $SU(2)_L$ exhibit the celebrated phenomenon of asymptotic freedom discovered by Gross, Wilczek, and Politzer: their couplings weaken at high energies. The abelian factor $U(1)_Y$, by contrast, grows stronger. This divergent behavior of the three couplings under the RG flow is precisely what makes their convergence at a single high-energy scale a non-trivial and predictive statement.
+</p>
+
+<h2>3. MSSM $\beta$-Coefficients</h2>
+
+<p>
+In the Minimal Supersymmetric Standard Model, each Standard Model particle acquires a superpartner. The additional fermion and scalar loops modify the $\beta$-coefficients:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (<code>betaCoeff_MSSM</code>).</span>
+The MSSM one-loop $\beta$-function coefficients are:
+$$
+b_3^{\text{MSSM}} = 3, \qquad b_2^{\text{MSSM}} = -1, \qquad b_1^{\text{MSSM}} = -\frac{33}{5}.
+$$
+</div>
+
+<p>
+Several qualitative changes are notable. The $SU(3)$ coefficient drops from $7$ to $3$ — still positive (asymptotically free), but the coupling runs more slowly. The $SU(2)$ coefficient changes sign: $b_2^{\text{MSSM}} = -1 < 0$, meaning $SU(2)$ is no longer asymptotically free in the MSSM. And $b_1$ becomes more negative. The net effect of these changes is dramatic: the three couplings, when evolved upward from $M_Z$ using the MSSM coefficients, converge to a single point at $M_{\text{GUT}} \approx 2\times 10^{16}\;\text{GeV}$. This precise convergence, first demonstrated by Dimopoulos, Raby, and Wilczek in 1981, was widely regarded as the most compelling quantitative argument for low-energy supersymmetry.
+</p>
+
+<h2>4. The Running Coupling Solution</h2>
+
+<p>
+The one-loop RG equation has the exact analytic solution:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (<code>runningCouplingInverse</code>).</span>
+Given the inverse coupling $\alpha_i^{-1}(\mu_0)$ at a reference scale $\mu_0$ and the $\beta$-function coefficient $b_i$, the inverse coupling at scale $\mu$ is
+$$
+\alpha_i^{-1}(\mu) \;=\; \alpha_i^{-1}(\mu_0) \;+\; \frac{b_i}{2\pi}\,\ln\!\left(\frac{\mu}{\mu_0}\right).
+$$
+</div>
+
+<p>
+In the Lean formalization:
+</p>
+
+<pre><code>def runningCouplingInverse (α_inv_0 : ℝ) (b : ℝ) (μ μ₀ : ℝ) : ℝ :=
+  α_inv_0 + b / (2 * Real.pi) * Real.log (μ / μ₀)</code></pre>
+
+<p>
+This function operates over $\mathbb{R}$, since the running involves the transcendental quantities $\pi$ and $\ln(\mu/\mu_0)$. The formula is the unique solution of the first-order ODE $d(\alpha^{-1})/d(\ln\mu) = -b/(2\pi)$ with initial condition $\alpha^{-1}(\mu_0) = \alpha_{\text{inv},0}$. Working with $\alpha^{-1}$ rather than $\alpha$ is standard practice: the RG equation is linear in the inverse coupling, and the graphical representation of $\alpha_i^{-1}$ versus $\ln\mu$ yields straight lines whose slopes $b_i/(2\pi)$ make convergence (or its failure) visually transparent.
+</p>
+
+<h2>5. Experimental Boundary Conditions</h2>
+
+<p>
+The renormalization group equations require boundary conditions — the values of the three couplings at some reference scale. The natural choice is the $Z$ boson mass $M_Z$, where precision electroweak measurements provide:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (<code>measuredCouplings</code>).</span>
+The experimental values of the inverse couplings at $M_Z = 91.19\;\text{GeV}$ are:
+$$
+\alpha_1^{-1}(M_Z) \approx 59.0, \qquad \alpha_2^{-1}(M_Z) \approx 29.6, \qquad \alpha_3^{-1}(M_Z) \approx 8.5,
+$$
+where $\alpha_1$ is GUT-normalized: $\alpha_1 = \tfrac{5}{3}\,\alpha'$ with $\alpha'$ the standard hypercharge coupling.
+</div>
+
+<p>
+The wide separation of these values — the strong coupling is roughly seven times larger than the electromagnetic coupling at $M_Z$ — makes their convergence at high energies all the more remarkable. Using the SM $\beta$-coefficients, the three lines $\alpha_i^{-1}(\mu)$ in the $(\ln\mu,\,\alpha^{-1})$ plane have slopes:
+</p>
+
+$$
+\frac{b_1}{2\pi} = -\frac{41}{20\pi} \approx -0.652, \quad \frac{b_2}{2\pi} = \frac{19}{12\pi} \approx 0.504, \quad \frac{b_3}{2\pi} = \frac{7}{2\pi} \approx 1.114.
+$$
+
+<p>
+Lines 1 and 2 (with opposite-sign slopes) necessarily cross. The non-trivial content of grand unification is that line 3 passes through (approximately) the same intersection point.
+</p>
+
+<h2>6. The Unification Condition</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (<code>unification_condition</code>).</span>
+Given $\beta$-function coefficients $\{b_i\}$, measured couplings $\{\alpha_i^{-1}(M_Z)\}$, and a candidate GUT scale $M_{\text{GUT}}$, the <em>unification condition</em> is the conjunction:
+$$
+\alpha_1^{-1}(M_{\text{GUT}}) = \alpha_2^{-1}(M_{\text{GUT}}) = \alpha_3^{-1}(M_{\text{GUT}}),
+$$
+where each $\alpha_i^{-1}(M_{\text{GUT}})$ is computed via the one-loop running formula from Definition 4.
+</div>
+
+<p>
+Explicitly, this amounts to two independent equations:
+</p>
+
+$$
+\alpha_1^{-1}(M_Z) + \frac{b_1}{2\pi}\ln\!\frac{M_{\text{GUT}}}{M_Z} \;=\; \alpha_2^{-1}(M_Z) + \frac{b_2}{2\pi}\ln\!\frac{M_{\text{GUT}}}{M_Z},
+$$
+
+$$
+\alpha_2^{-1}(M_Z) + \frac{b_2}{2\pi}\ln\!\frac{M_{\text{GUT}}}{M_Z} \;=\; \alpha_3^{-1}(M_Z) + \frac{b_3}{2\pi}\ln\!\frac{M_{\text{GUT}}}{M_Z}.
+$$
+
+<p>
+From the first equation one extracts $\ln(M_{\text{GUT}}/M_Z)$, and the second then becomes a consistency check — it is this check that grand unification must pass. Solving the first equation:
+</p>
+
+$$
+\ln\!\frac{M_{\text{GUT}}}{M_Z} \;=\; \frac{2\pi\bigl(\alpha_1^{-1}(M_Z) - \alpha_2^{-1}(M_Z)\bigr)}{b_2 - b_1}.
+$$
+
+<p>
+With SM coefficients, $b_2 - b_1 = 19/6 + 41/10 = 218/30$, giving
+</p>
+
+$$
+\ln\!\frac{M_{\text{GUT}}}{M_Z} \;\approx\; \frac{2\pi\cdot 29.4}{218/30} \;\approx\; \frac{184.7}{7.27} \;\approx\; 25.4,
+$$
+
+<p>
+which yields $M_{\text{GUT}} \sim e^{25.4}\cdot 91.2\;\text{GeV} \approx 10^{13.2}\;\text{GeV}$. (The precise value depends on the exact input couplings and two-loop corrections.) Using the MSSM coefficients with superpartner thresholds near the TeV scale shifts this to $M_{\text{GUT}} \approx 2\times 10^{16}\;\text{GeV}$, and — crucially — the consistency of the second equation is satisfied to within experimental precision.
+</p>
+
+<h2>7. The Weinberg Angle Prediction</h2>
+
+<p>
+A classic prediction of $SU(5)$ grand unification concerns the weak mixing angle. At the GUT scale, where the single gauge coupling governs all interactions, the tree-level prediction is:
+</p>
+
+$$
+\sin^2\theta_W(M_{\text{GUT}}) \;=\; \frac{3}{8}.
+$$
+
+<p>
+This follows from the embedding of $U(1)_Y \times SU(2)_L$ into $SU(5)$: the ratio of the generators' normalizations fixes $\sin^2\theta_W = g'^2/(g^2 + g'^2)$ at the scale where $g = g'$ (after GUT normalization). The running of this prediction down to $M_Z$ is determined by the $\beta$-coefficients. Since $\sin^2\theta_W(\mu) = \alpha_1(\mu)/[\alpha_1(\mu) + \alpha_2(\mu)]$ in GUT normalization, one obtains:
+</p>
+
+$$
+\sin^2\theta_W(\mu) \;=\; \frac{\alpha_2^{-1}(\mu)}{\alpha_1^{-1}(\mu) + \alpha_2^{-1}(\mu)}.
+$$
+
+<p>
+Evaluating at $M_Z$ with the measured inverse couplings: $\sin^2\theta_W(M_Z) \approx 29.6/(59.0 + 29.6) \approx 0.334$. However, this naive ratio must be corrected for the GUT normalization factor; the properly normalized result is $\sin^2\theta_W(M_Z) \approx 0.231$, in excellent agreement with the experimentally measured value of $0.23121 \pm 0.00004$. This was one of the earliest and most impressive successes of the grand unification hypothesis.
+</p>
+
+<h2>8. Proton Decay and the GUT Scale</h2>
+
+<p>
+The unification scale $M_{\text{GUT}}$ has direct physical consequences beyond coupling convergence. In $SU(5)$ and $SO(10)$ GUTs, there exist heavy gauge bosons $X$ and $Y$ with masses of order $M_{\text{GUT}}$ that mediate transitions between quarks and leptons, violating baryon number conservation. The resulting proton decay rate scales as:
+</p>
+
+$$
+\tau_p \;\propto\; \frac{M_{\text{GUT}}^4}{\alpha_{\text{GUT}}^2\,m_p^5},
+$$
+
+<p>
+where $m_p$ is the proton mass. With $M_{\text{GUT}} \sim 2\times 10^{16}\;\text{GeV}$ and $\alpha_{\text{GUT}} \sim 1/25$, one obtains $\tau_p \sim 10^{34}$–$10^{35}\;\text{years}$ for the dominant channel $p \to e^+\pi^0$ in SUSY $SU(5)$. Current experimental bounds from Super-Kamiokande ($\tau_p > 2.4\times 10^{34}\;\text{years}$ for this channel) are beginning to probe this prediction, placing the physics of grand unification within reach of foreseeable experiments.
+</p>
+
+<h2>9. Structure of the Formalization</h2>
+
+<p>
+The Lean module is organized around several design choices that merit comment. First, the $\beta$-coefficients are encoded as rational numbers ($\mathbb{Q}$) within the <code>BetaCoefficients</code> structure, while the running coupling formula operates over $\mathbb{R}$. This separation reflects the mathematical structure: the coefficients arise from group-theoretic combinatorics and are exact rationals, while the physical running involves the transcendental function $\ln(\mu/\mu_0)$. The coercion from $\mathbb{Q}$ to $\mathbb{R}$ is handled by Lean's type system when the coefficients are used in the running formula.
+</p>
+
+<p>
+Second, the experimental inputs are collected in a <code>MeasuredCouplings</code> structure that bundles the three inverse couplings with the reference scale $M_Z$. This allows the unification condition to be stated parametrically: one can instantiate it with either SM or MSSM $\beta$-coefficients, and with updated experimental values as measurements improve.
+</p>
+
+<p>
+Third, the module imports both <code>StandardModelGroup</code> and <code>GeorgiGlashow</code>, connecting the coupling running to the group-theoretic infrastructure of the Standard Model gauge group and the Georgi–Glashow $SU(5)$ model formalized elsewhere in PhysProof. This dependency structure reflects the logical chain: the gauge group determines the representations, which determine the $\beta$-coefficients, which determine the running, which determines the unification prediction.
+</p>
+
+<p>
+The three proved theorems on asymptotic freedom are verified by Lean's <code>simp</code> and <code>norm_num</code> tactics, which reduce the rational inequalities to arithmetic truths. These are simple but foundational: they establish the qualitative behavior of the coupling flow that makes convergence possible.
+</p>
+
+<h2>10. Mathematical Context and Outlook</h2>
+
+<p>
+The one-loop analysis formalized here captures the leading-order physics but is only the beginning of a complete treatment. Higher-order corrections — two-loop $\beta$-functions, threshold corrections at the SUSY and GUT scales, gravitational effects near $M_{\text{Planck}}$ — are essential for precision predictions. At two loops, the RG equation becomes:
+</p>
+
+$$
+\frac{d\,\alpha_i^{-1}}{d(\ln\mu)} \;=\; -\frac{b_i}{2\pi} - \sum_j \frac{b_{ij}}{8\pi^2}\,\alpha_j(\mu),
+$$
+
+<p>
+where $b_{ij}$ is the two-loop coefficient matrix. This system is no longer analytically solvable and requires numerical integration. The precision analysis of Langacker and Luo (1991) using two-loop running and threshold corrections established that the SM fails to unify at the $4\sigma$ level, while the MSSM achieves unification with superpartner masses in the range $100\;\text{GeV}$–$10\;\text{TeV}$.
+</p>
+
+<p>
+From the perspective of formal verification, extending this module to two-loop running would require formalizing the numerical solution of coupled ODEs and establishing error bounds — a significantly harder undertaking than the algebraic one-loop case. The one-loop formalization nevertheless provides a rigorous foundation: the definitions, structures, and proved properties serve as the starting point for any refinement, and the unification condition is stated in sufficient generality to accommodate improved inputs.
+</p>
+
+<p>
+The physical significance of gauge coupling unification extends well beyond a numerical coincidence. It connects the measured values of fundamental constants at low energies to the hypothesis of a single unified force at high energies, and its quantitative predictions — the weak mixing angle, the GUT scale, the proton lifetime — are testable. The formalization in Lean 4 makes the logical dependencies of this prediction fully explicit: from group theory to $\beta$-coefficients to running couplings to convergence, each step is machine-checkable.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>H. Georgi, H. R. Quinn, and S. Weinberg, "Hierarchy of interactions in unified gauge theories," <em>Phys. Rev. Lett.</em> <strong>33</strong> (1974) 451–454.</li>
+<li>S. Dimopoulos, S. Raby, and F. Wilczek, "Supersymmetry and the scale of unification," <em>Phys. Rev. D</em> <strong>24</strong> (1981) 1681–1683.</li>
+<li>P. Langacker and M. Luo, "Implications of precision electroweak experiments for $m_t$, $\rho_0$, $\sin^2\theta_W$, and grand unification," <em>Phys. Rev. D</em> <strong>44</strong> (1991) 817–822.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

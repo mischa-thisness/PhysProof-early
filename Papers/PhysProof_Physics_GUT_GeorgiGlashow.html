@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Georgi-Glashow SU(5) — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Georgi–Glashow SU(5) Grand Unified Theory: Formal Embedding of the Standard Model</h2>
+
+<p>
+The quest to unify the fundamental forces of nature has driven theoretical physics since Maxwell's unification of electricity and magnetism. In the Standard Model, the strong, weak, and electromagnetic interactions are governed by the gauge group $G_{\text{SM}} = \mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)$, a direct product of three independent factors with three independent coupling constants. This structure, while enormously successful phenomenologically, leaves a basic question unanswered: <em>why these three groups?</em> Grand Unified Theories (GUTs) answer by embedding $G_{\text{SM}}$ into a single simple Lie group $G$, so that the three forces emerge as different aspects of one unified interaction at high energies.
+</p>
+
+<p>
+The simplest and most elegant such theory was proposed by Howard Georgi and Sheldon Glashow in 1974: the <strong>SU(5) model</strong>. The group $\mathrm{SU}(5)$ is the smallest simple Lie group that contains $G_{\text{SM}}$ as a subgroup. Its 24-dimensional Lie algebra decomposes, under the Standard Model subgroup, into the 12 familiar gauge bosons (8 gluons, $W^\pm$, $Z$, and the photon) plus 12 new <em>leptoquark</em> gauge bosons $X$ and $Y$ that mediate transitions between quarks and leptons—and hence proton decay. The embedding is achieved through a beautifully constrained block-diagonal map
+$$
+\iota : \mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1) \longrightarrow \mathrm{SU}(5), \qquad (h, g, \alpha) \longmapsto \operatorname{blockdiag}(\alpha^{-2} \cdot h,\; \alpha^{3} \cdot g),
+$$
+where the hypercharge powers $(-2, +3)$ are uniquely fixed by requiring determinant one and correct fermion charge assignments. A remarkable fact is that this map is not injective on the naive product: its kernel is a cyclic group $\mathbb{Z}_6$. The "true" Standard Model gauge group is therefore the quotient $(\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1))/\mathbb{Z}_6$, and the induced map on this quotient is a faithful embedding into $\mathrm{SU}(5)$.
+</p>
+
+<p>
+Equally striking is the representation-theoretic content: a single generation of fermions (all 15 left-handed Weyl spinors of the Standard Model) fits precisely into two irreducible representations of $\mathrm{SU}(5)$—the $\bar{\mathbf{5}}$ and the $\mathbf{10}$—with automatic anomaly cancellation. This is the "miracle" of grand unification: the seemingly arbitrary hypercharge assignments of the Standard Model are consequences of the representation theory of $\mathrm{SU}(5)$.
+</p>
+
+<p>
+This module formalizes the core algebraic structure of the Georgi–Glashow model in Lean 4, building on Mathlib's matrix groups and the PhysProof library's formalization of the Standard Model gauge group. We construct $\mathrm{SU}(5)$ as $\texttt{Matrix.specialUnitaryGroup (Fin 5) } \mathbb{C}$, define the block-diagonal embedding $\iota$, prove it lands in $\mathrm{SU}(5)$ (unitarity and determinant one), and define the fermion representations $\bar{\mathbf{5}}$ and $\mathbf{10}$. Two central results—that the kernel of $\iota$ is isomorphic to $\mathbb{Z}_6$ and that the induced quotient map is injective—remain as open formalization challenges.
+</p>
+
+<h2>1. The SU(5) Gauge Group</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (SU(5)).</span>
+The <em>Georgi–Glashow grand unified gauge group</em> is
+$$
+\mathrm{SU}(5) \;=\; \bigl\{ M \in \mathrm{Mat}_{5 \times 5}(\mathbb{C}) \;\big|\; M^\dagger M = I_5 \;\text{ and }\; \det(M) = 1 \bigr\}.
+$$
+In Lean 4, this is the type <code>Matrix.specialUnitaryGroup (Fin 5) ℂ</code>, abbreviated as <code>SU5</code>.
+</div>
+
+<p>
+The group $\mathrm{SU}(5)$ is a compact, connected, simply connected simple Lie group of rank 4. Its Lie algebra $\mathfrak{su}(5)$ consists of $5 \times 5$ traceless skew-Hermitian matrices, which has real dimension $5^2 - 1 = 24$. This count is verified in the formalization:
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Dimension of $\mathfrak{su}(5)$).</span>
+$5^2 - 1 = 24$.
+</div>
+
+<div class="thm-proof">
+By arithmetic. In the formalization: <code>by norm_num</code>.
+</div>
+
+<p>
+The 24 generators correspond to 24 gauge bosons. Under the Standard Model subgroup $\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1) \subset \mathrm{SU}(5)$, the adjoint representation $\mathbf{24}$ decomposes as
+$$
+\mathbf{24} \;=\; (\mathbf{8}, \mathbf{1})_0 \;\oplus\; (\mathbf{1}, \mathbf{3})_0 \;\oplus\; (\mathbf{1}, \mathbf{1})_0 \;\oplus\; (\mathbf{3}, \mathbf{2})_{-5/6} \;\oplus\; (\bar{\mathbf{3}}, \mathbf{2})_{5/6},
+$$
+where the subscripts denote hypercharge. The first three summands ($8 + 3 + 1 = 12$ bosons) are identified with the gluons, weak gauge bosons, and the hypercharge boson of the Standard Model. The final two summands ($6 + 6 = 12$ bosons) are the novel $X$ and $Y$ leptoquarks that carry both color and weak charge, transforming quarks into leptons and vice versa. Their predicted mass is of order $M_{\text{GUT}} \sim 10^{16}\;\text{GeV}$, far beyond direct experimental reach, but their existence implies proton decay at rates that constrain the theory.
+</p>
+
+<h2>2. The Standard Model Embedding</h2>
+
+<p>
+The central construction of the Georgi–Glashow model is the embedding of the Standard Model gauge group into $\mathrm{SU}(5)$. This map must satisfy three constraints simultaneously: the image must have determinant one (to land in $\mathrm{SU}(5)$ rather than merely $\mathrm{U}(5)$), the image must be unitary, and the hypercharge assignments induced on the fundamental representation must reproduce the known fermion quantum numbers. These constraints uniquely determine the powers of $\alpha$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Standard Model Embedding).</span>
+The <em>block-diagonal embedding</em> is the map
+$$
+\iota : \mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1) \longrightarrow \mathrm{Mat}_{5 \times 5}(\mathbb{C})
+$$
+defined by
+$$
+\iota(h, g, \alpha) \;=\; \operatorname{reindex}\!\left(\begin{pmatrix} \alpha^{-2} \cdot h & 0 \\ 0 & \alpha^{3} \cdot g \end{pmatrix}\right),
+$$
+where $h \in \mathrm{SU}(3)$, $g \in \mathrm{SU}(2)$, $\alpha \in S^1 \subset \mathbb{C}^\times$, and $\operatorname{reindex}$ is the canonical identification $\mathrm{Mat}_{(\mathrm{Fin}\,3 \oplus \mathrm{Fin}\,2)}(\mathbb{C}) \cong \mathrm{Mat}_{\mathrm{Fin}\,5}(\mathbb{C})$ via the equivalence $\mathrm{Fin}\,3 \oplus \mathrm{Fin}\,2 \simeq \mathrm{Fin}\,5$.
+</div>
+
+<p>
+In Lean 4, this is implemented as the function <code>inclSM_SU5</code> using <code>Matrix.fromBlocks</code> and <code>Matrix.reindex finSumFinEquiv finSumFinEquiv</code>. The scalar multiplication uses integer powers <code>(α : ℂ) ^ (-(2 : ℤ))</code> and <code>(α : ℂ) ^ (3 : ℤ)</code>, where $\alpha$ is coerced from the <code>Circle</code> type to $\mathbb{C}$.
+</p>
+
+<p>
+The key theorem establishing that this map is well-defined (i.e., that its image lies in $\mathrm{SU}(5)$) requires two properties: unitarity and determinant one.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>inclSM_SU5_mem</code>).</span>
+For all $h \in \mathrm{SU}(3)$, $g \in \mathrm{SU}(2)$, and $\alpha \in S^1$,
+$$
+\iota(h, g, \alpha) \;\in\; \mathrm{SU}(5).
+$$
+That is, $\iota(h,g,\alpha)$ is unitary and has determinant $1$.
+</div>
+
+<div class="thm-proof">
+We must verify two conditions: $\iota(h,g,\alpha)^\dagger \cdot \iota(h,g,\alpha) = I_5$ and $\det(\iota(h,g,\alpha)) = 1$.
+
+<p>
+<strong>Unitarity.</strong> Set $B = \begin{pmatrix} \alpha^{-2} h & 0 \\ 0 & \alpha^3 g \end{pmatrix}$. Since $\operatorname{reindex}$ is a ring isomorphism that commutes with the conjugate transpose (proved as the auxiliary lemma <code>star_reindex_eq</code>), it suffices to show $B^\dagger B = I$. By the block structure,
+$$
+B^\dagger B = \begin{pmatrix} (\alpha^{-2} h)^\dagger (\alpha^{-2} h) & 0 \\ 0 & (\alpha^3 g)^\dagger (\alpha^3 g) \end{pmatrix}.
+$$
+For each diagonal block, we use the auxiliary lemma <code>scaled_unitary_ct_mul</code>: if $M$ is unitary and $|\alpha| = 1$, then
+$$
+(\alpha^k M)^\dagger (\alpha^k M) = \overline{\alpha^k} \alpha^k \cdot M^\dagger M = |\alpha^k|^2 \cdot I = I,
+$$
+since $|\alpha^k| = |\alpha|^k = 1$ for $\alpha \in S^1$. The fact $|\alpha^k| = 1$ is established by the lemma <code>circle_star_mul_self</code>, which shows $\overline{\alpha^n} \cdot \alpha^n = 1$ by computing $\|\alpha^n\| = \|\alpha\|^n = 1$.
+</p>
+
+<p>
+<strong>Determinant one.</strong> By the multiplicativity of the determinant over block-diagonal matrices,
+$$
+\det(\iota(h,g,\alpha)) = \det(\alpha^{-2} h) \cdot \det(\alpha^3 g) = (\alpha^{-2})^3 \det(h) \cdot (\alpha^3)^2 \det(g) = \alpha^{-6} \cdot 1 \cdot \alpha^{6} \cdot 1 = 1,
+$$
+where $\det(h) = 1$ because $h \in \mathrm{SU}(3)$, $\det(g) = 1$ because $g \in \mathrm{SU}(2)$, and the scalar factor gives $\alpha^{-6} \cdot \alpha^{6} = 1$.
+</p>
+
+<p>
+The exponents $(-2, +3)$ are thus seen to be the unique (up to a common sign) choice making $3 \cdot (-2) + 2 \cdot 3 = 0$, which is precisely the condition for the determinant to cancel.
+</p>
+</div>
+
+<p>
+The auxiliary lemmas used in this proof are themselves formally verified:
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (<code>circle_star_mul_self</code>).</span>
+For $\alpha \in S^1 \subset \mathbb{C}$ and $n \in \mathbb{Z}$,
+$\;\overline{\alpha^n} \cdot \alpha^n = 1.$
+</div>
+
+<div class="thm-proof">
+Since $\alpha \in S^1$, we have $|\alpha| = 1$, so $|\alpha^n| = |\alpha|^{|n|} = 1$. For any $z \in \mathbb{C}$ with $|z| = 1$, the identity $\bar{z} = z^{-1}$ gives $\bar{z} \cdot z = 1$. In the formalization, this proceeds by rewriting via <code>Complex.inv_eq_conj</code> (the identity $z^{-1} = \bar{z}$ for unit-norm complex numbers) and then applying <code>inv_mul_cancel₀</code>.
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (<code>scaled_unitary_ct_mul</code>).</span>
+For $M \in \mathrm{U}(n)$, $\alpha \in S^1$, and $k \in \mathbb{Z}$,
+$\;(\alpha^k M)^\dagger \cdot (\alpha^k M) = I_n.$
+</div>
+
+<div class="thm-proof">
+Expand $(\alpha^k M)^\dagger = \overline{\alpha^k} \cdot M^\dagger$. Then $(\alpha^k M)^\dagger (\alpha^k M) = \overline{\alpha^k}\alpha^k \cdot M^\dagger M = 1 \cdot I_n = I_n$, using the previous lemma for the scalar factor and the unitarity of $M$.
+</div>
+
+<p>
+The map $\iota$ is also a group homomorphism (formalized as <code>inclSM</code>). Multiplicativity $\iota(h_1 h_2, g_1 g_2, \alpha_1 \alpha_2) = \iota(h_1, g_1, \alpha_1) \cdot \iota(h_2, g_2, \alpha_2)$ follows from the block structure and the fact that scalar multiplication commutes with matrix multiplication. The identity element maps correctly: $\iota(I_3, I_2, 1) = \operatorname{blockdiag}(1^{-2} \cdot I_3, 1^3 \cdot I_2) = \operatorname{blockdiag}(I_3, I_2) = I_5$.
+</p>
+
+<h2>3. The Kernel and Quotient Injection</h2>
+
+<p>
+The embedding $\iota$ is not injective on $\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)$. An element $(h, g, \alpha)$ lies in $\ker(\iota)$ if and only if $\alpha^{-2} h = I_3$ and $\alpha^3 g = I_2$, which forces $h = \alpha^2 I_3$ and $g = \alpha^{-3} I_2$. The condition $h \in \mathrm{SU}(3)$ requires $\det(\alpha^2 I_3) = \alpha^6 = 1$, so $\alpha$ is a sixth root of unity. Conversely, for each sixth root of unity $\omega = e^{2\pi i k/6}$ with $k \in \{0, 1, \ldots, 5\}$, one can check that $(\omega^2 I_3,\, \omega^{-3} I_2,\, \omega)$ lies in $\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)$ and maps to $I_5$. Hence $\ker(\iota) \cong \mathbb{Z}_6$.
+</p>
+
+<p>
+This kernel has deep physical significance. It reveals that the "true" gauge group of the Standard Model is not the naive product $\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)$ but rather the quotient
+$$
+G_{\text{SM}} \;=\; \frac{\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)}{\mathbb{Z}_6},
+$$
+and it is this quotient that embeds faithfully into $\mathrm{SU}(5)$. The $\mathbb{Z}_6$ identification constrains which representations of the product group are allowed as physical matter fields: only those on which the $\mathbb{Z}_6$ acts trivially. This constraint precisely reproduces the observed quantization of hypercharge in the Standard Model—a fact that is otherwise unexplained.
+</p>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Formalization: <code>inclSM_kernel_isZ6</code></strong>
+
+<p><em>Statement.</em> There exists a group isomorphism
+$$
+\ker(\iota) \;\cong\; \mathbb{Z}/6\mathbb{Z}.
+$$
+In Lean 4: <code>ZMod 6 ≃* ker(inclSM)</code>.</p>
+
+<p><em>Known approaches.</em> The standard proof constructs the isomorphism explicitly. One must:</p>
+<ol style="margin-left: 1.5em;">
+<li>Show that $\ker(\iota) = \{(\omega^2 I_3, \omega^{-3} I_2, \omega) \mid \omega^6 = 1\}$.</li>
+<li>Construct the map $\varphi : \mathbb{Z}/6\mathbb{Z} \to \ker(\iota)$ sending $[k] \mapsto (e^{2\pi i k/3} I_3, e^{-\pi i k} I_2, e^{2\pi i k/6})$.</li>
+<li>Verify $\varphi$ is a group homomorphism (follows from the exponential law).</li>
+<li>Show injectivity: $\varphi([k]) = (I_3, I_2, 1)$ implies $e^{2\pi i k/6} = 1$, i.e., $6 \mid k$.</li>
+<li>Show surjectivity: any element of $\ker(\iota)$ has $\alpha^6 = 1$, so $\alpha = e^{2\pi i k/6}$.</li>
+</ol>
+
+<p><em>Formalization difficulty.</em> The main challenge in Lean 4 is that the kernel involves three interleaved constraints (membership in $\mathrm{SU}(3)$, $\mathrm{SU}(2)$, and $S^1$) and one must reason about roots of unity in $\mathbb{C}$ via Mathlib's <code>IsPrimitiveRoot</code> or <code>Complex.exp</code>. Constructing the explicit <code>MulEquiv</code> requires careful handling of coercions between <code>ZMod 6</code>, $\mathbb{Z}$, and $\mathbb{C}$. The dependence on <code>Matrix.specialUnitaryGroup</code> membership proofs for the scalar-times-identity matrices adds significant bookkeeping.</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="medium">
+<span class="difficulty-badge">Medium</span>
+<strong>Open Formalization: <code>inclSM_quotient_injective</code></strong>
+
+<p><em>Statement.</em> The embedding $\iota$ induces an injective group homomorphism on the quotient:
+$$
+\bar{\iota} : \frac{\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)}{\mathbb{Z}_6} \;\hookrightarrow\; \mathrm{SU}(5).
+$$
+</p>
+
+<p><em>Known approaches.</em> This is a direct application of the first isomorphism theorem for groups: the homomorphism $\iota$ factors through the quotient by its kernel, yielding an isomorphism $G_{\text{SM}}/\ker(\iota) \xrightarrow{\;\sim\;} \operatorname{im}(\iota)$. The induced map on the quotient is therefore injective.</p>
+
+<p>In Lean 4, this should follow from Mathlib's <code>QuotientGroup.kerLift</code> (or the analogous multiplicative version), which provides exactly the factorization $G/\ker(f) \hookrightarrow H$ for a group homomorphism $f : G \to H$. The medium difficulty stems from the need to first establish <code>inclSM_kernel_isZ6</code> to identify the kernel, or alternatively to work directly with the abstract kernel without the $\mathbb{Z}_6$ identification.</p>
+
+<p><em>Formalization difficulty.</em> If the kernel theorem is available, the quotient injectivity should follow relatively directly from the first isomorphism theorem in Mathlib. Without it, one must at minimum establish that $\ker(\iota)$ is a normal subgroup (it is, being the kernel of a homomorphism) and invoke the universal property. The challenge is largely dependency management rather than mathematical depth.</p>
+</div>
+
+<h2>4. Fermion Representations</h2>
+
+<p>
+One of the most compelling features of $\mathrm{SU}(5)$ unification is that the 15 left-handed Weyl fermions of a single generation fit into exactly two irreducible representations: the $\bar{\mathbf{5}}$ and the $\mathbf{10}$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (The $\bar{\mathbf{5}}$ Representation).</span>
+The <em>anti-fundamental representation</em> $\bar{\mathbf{5}}$ of $\mathrm{SU}(5)$ is the conjugate of the defining representation on $\mathbb{C}^5$: for $M \in \mathrm{SU}(5)$ and $v \in \mathbb{C}^5$,
+$$
+\bar{\mathbf{5}}(M) \cdot v \;=\; \bar{M} \cdot v,
+$$
+where $\bar{M}$ denotes the entry-wise complex conjugate. This is formalized as <code>fiveBarRep</code>.
+</div>
+
+<p>
+Under the Standard Model subgroup $\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1) \subset \mathrm{SU}(5)$, the $\bar{\mathbf{5}}$ decomposes as
+$$
+\bar{\mathbf{5}} \;=\; (\bar{\mathbf{3}}, \mathbf{1})_{1/3} \;\oplus\; (\mathbf{1}, \mathbf{2})_{-1/2}.
+$$
+The first summand corresponds to the three right-handed down-type antiquarks $d^c_{R}$ (one per color), and the second to the left-handed lepton doublet $(\nu_L, e_L)$. The hypercharge assignments $Y = 1/3$ and $Y = -1/2$ match the Standard Model values precisely—and they arise automatically from the powers $(-2, +3)$ in the embedding $\iota$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (The $\mathbf{10}$ Representation).</span>
+The $\mathbf{10}$ of $\mathrm{SU}(5)$ is the antisymmetric tensor representation $\bigwedge^2 \mathbb{C}^5$, which has dimension $\binom{5}{2} = 10$. For $M \in \mathrm{SU}(5)$ and an antisymmetric tensor $T \in \bigwedge^2 \mathbb{C}^5$,
+$$
+\mathbf{10}(M) \cdot T \;=\; M \cdot T \cdot M^{\mathsf{T}}.
+$$
+This is formalized as <code>TenRep</code>.
+</div>
+
+<p>
+Under the Standard Model subgroup, the $\mathbf{10}$ decomposes as
+$$
+\mathbf{10} \;=\; (\mathbf{3}, \mathbf{2})_{1/6} \;\oplus\; (\bar{\mathbf{3}}, \mathbf{1})_{-2/3} \;\oplus\; (\mathbf{1}, \mathbf{1})_{1}.
+$$
+The three summands correspond respectively to the left-handed quark doublet $(u_L, d_L)$, the right-handed up-type antiquarks $u^c_R$, and the right-handed positron $e^c_R$. Thus the full fermion content of one generation is
+$$
+\bar{\mathbf{5}} \;\oplus\; \mathbf{10} \;=\; \bigl\{d^c_R,\; \nu_L,\; e_L,\; u_L,\; d_L,\; u^c_R,\; e^c_R\bigr\},
+$$
+accounting for all $3 + 2 + 6 + 3 + 1 = 15$ Weyl fermions. The crucial property of this decomposition is anomaly cancellation: the gauge anomaly contributions of the $\bar{\mathbf{5}}$ and $\mathbf{10}$ cancel exactly, ensuring quantum consistency of the theory. This is formalized separately in <code>AnomalyCancellation.lean</code>.
+</p>
+
+<h2>5. Discussion and Outlook</h2>
+
+<p>
+The formalization presented here captures the core algebraic skeleton of the Georgi–Glashow model: the definition of $\mathrm{SU}(5)$, the explicit block-diagonal embedding of the Standard Model, the proof that the image lies in $\mathrm{SU}(5)$, and the construction of the fermion representations $\bar{\mathbf{5}}$ and $\mathbf{10}$. The two principal open formalization challenges—the $\mathbb{Z}_6$ kernel theorem and the quotient injectivity—represent the deeper group-theoretic content of the model.
+</p>
+
+<p>
+It is worth emphasizing the role this module plays in the broader PhysProof architecture. The Georgi–Glashow model serves as the prototypical example of a Grand Unified Theory, and its formalization provides the template for more ambitious GUT constructions (Pati–Salam $\mathrm{SU}(4) \times \mathrm{SU}(2)_L \times \mathrm{SU}(2)_R$, $\mathrm{SO}(10)$, $E_6$). More fundamentally, because $\mathrm{SU}(5)$ is a compact simple Lie group, the Yang–Mills existence and mass gap theorem—when formalized over an arbitrary <code>CompactSimpleLieGroup</code>—applies to $\mathrm{SU}(5)$ as a special case. This means the formal statement <code>yang_mills_existence_and_mass_gap SU5</code> is a well-formed assertion, linking the GUT formalization directly to the millennium problem.
+</p>
+
+<p>
+On the physics side, the minimal $\mathrm{SU}(5)$ model as described here is known to be ruled out experimentally: it predicts a proton lifetime of roughly $10^{31}$ years, which is excluded by the Super-Kamiokande bound $\tau_p > 10^{34}$ years. However, supersymmetric extensions and higher-dimensional variants of the $\mathrm{SU}(5)$ model remain viable, and the algebraic embedding $\iota$ is common to all of them. The formalized content of this module therefore remains foundational regardless of which specific GUT nature realizes.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>H. Georgi and S. L. Glashow, "Unity of all elementary-particle forces," <em>Phys. Rev. Lett.</em> <strong>32</strong> (1974), 438–441. doi:10.1103/PhysRevLett.32.438.</li>
+<li>J. C. Baez and J. Huerta, "The algebra of grand unified theories," <em>Bull. Amer. Math. Soc.</em> <strong>47</strong> (2010), 483–552. arXiv:0904.1556.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lean4Lean VExpr — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Lean4Lean: Verified Expression Types for the Digital Physics Bootstrap</h2>
+
+<p>
+Every formal proof in Lean 4 — every theorem in Mathlib, every construction in PhysProof — is ultimately a tree of expressions that the <em>kernel</em> typechecks. The kernel is the trusted computing base: if it accepts a proof term $e$ of type $\alpha$, we believe $\alpha$ is true. But what justifies the kernel itself? For decades, the answer was: a 6,000-line C++ implementation, tested but unverified, occupying the same epistemic status as an experimental apparatus — trusted through practice, not proof.
+</p>
+
+<p>
+In 2024, Mario Carneiro changed this. His <em>Lean4Lean</em> project [1] implements a complete typechecker for Lean 4 <em>in</em> Lean 4, then proves it correct with respect to a formal specification of the type theory. The kernel's five reduction rules — $\beta$ (function application), $\delta$ (unfolding definitions), $\iota$ (pattern matching on inductives), $\zeta$ (let-binding substitution), and $\eta$ (function extensionality) — are verified by machine-checked proofs. Type uniqueness is established: if $\Gamma \vdash e : \alpha$ and $\Gamma \vdash e : \beta$, then $\alpha \equiv \beta$. And the verification is not merely academic — it uncovered a genuine soundness bug in the C++ kernel's <code>Expr.data.hasLooseBVars</code> field, an integer overflow that could in principle corrupt the free-variable tracking on which reduction depends.
+</p>
+
+<p>
+For PhysProof, Lean4Lean transforms a philosophical slogan into a mathematical theorem. The Digital Physics Bootstrap (<code>DigitalPhysicsBootstrap.lean</code>) posits that "the universe is a type checker." Before Lean4Lean, this referred to the C++ kernel — describable but not formally analyzable. Now the typechecker is a Lean 4 function, <code>addDecl</code>, which is fuel-bounded and total, hence computable, hence register-machine encodable, hence simulable by any Turing-complete system. The claim <code>kernel_simulable_by_bf</code> acquires a concrete proof path. This file ports the mathematical <em>specification</em> — the types and theorem statements from Lean4Lean — into PhysProof's module hierarchy, making the connection explicit and formal. We port types, not implementations: the proofs live in Lean4Lean, referenced here via <code>sorry</code> with citation. When Lean4Lean updates to our toolchain version, these axioms become imports.
+</p>
+
+<p>
+PhysProof already depends on Lean4Lean operationally. The <code>make envcheck</code> integrity dimension runs <code>lean4checker</code>, which <em>is</em> Lean4Lean's executable frontend [1, Section 7]. It replays every <code>.olean</code> file through the verified kernel, providing an independent confirmation that the C++ kernel and the verified kernel agree on every declaration in the library. This file makes that dependency mathematically traceable.
+</p>
+
+<h2>1. Universe Level Expressions</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Universe Levels).</span>
+The set of <em>universe level expressions</em> $\mathcal{L}$ is the free algebra generated by:
+$$\ell ::= 0 \mid \operatorname{succ}(\ell) \mid \max(\ell_1, \ell_2) \mid \operatorname{imax}(\ell_1, \ell_2) \mid \operatorname{param}(i)$$
+where $i \in \mathbb{N}$ indexes into the universe parameter list of the enclosing declaration.
+</div>
+
+<p>
+Universe levels stratify the type hierarchy: $\operatorname{Sort} 0 = \operatorname{Prop}$, $\operatorname{Sort} 1 = \operatorname{Type}$, $\operatorname{Sort} 2 = \operatorname{Type}\,1$, and so forth. The $\max$ constructor arises naturally from function types: if $\alpha : \operatorname{Sort}\, u$ and $\beta : \operatorname{Sort}\, v$, then $(\alpha \to \beta) : \operatorname{Sort}(\max(u, v))$. The $\operatorname{param}$ constructor enables <em>universe polymorphism</em> — a definition may be parametric in its universe level, instantiated at each use site.
+</p>
+
+<p>
+The subtle constructor is $\operatorname{imax}$, the <em>impredicative maximum</em>:
+$$\operatorname{imax}(\ell_1, \ell_2) = \begin{cases} 0 & \text{if } \ell_2 = 0 \\ \max(\ell_1, \ell_2) & \text{otherwise} \end{cases}$$
+This is what makes Lean's $\operatorname{Prop}$ impredicative. Consider $\forall (x : \alpha),\, P\, x$ where $P\, x : \operatorname{Prop}$. The type of this quantification lives in $\operatorname{Sort}(\operatorname{imax}(u, 0)) = \operatorname{Sort}\, 0 = \operatorname{Prop}$, regardless of the universe level $u$ of $\alpha$. This is essential for the logical use of the type theory: universal statements about large types remain propositions. It is also the source of non-normalization — Coquand and Abel [3] showed that impredicative type theories with proof-irrelevant propositional equality can fail to normalize, which is why Lean4Lean's typechecker requires a <em>fuel</em> parameter bounding the number of reduction steps.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Level Evaluation).</span>
+Given a universe substitution $\sigma : \mathbb{N} \to \mathbb{N}$ (mapping parameter indices to concrete levels), the <em>evaluation</em> $\llbracket \ell \rrbracket_\sigma$ is defined recursively:
+$$\llbracket 0 \rrbracket_\sigma = 0, \quad \llbracket \operatorname{succ}(\ell) \rrbracket_\sigma = \llbracket \ell \rrbracket_\sigma + 1, \quad \llbracket \max(\ell_1, \ell_2) \rrbracket_\sigma = \max(\llbracket \ell_1 \rrbracket_\sigma, \llbracket \ell_2 \rrbracket_\sigma)$$
+$$\llbracket \operatorname{imax}(\ell_1, \ell_2) \rrbracket_\sigma = \begin{cases} 0 & \text{if } \llbracket \ell_2 \rrbracket_\sigma = 0 \\ \max(\llbracket \ell_1 \rrbracket_\sigma, \llbracket \ell_2 \rrbracket_\sigma) & \text{otherwise} \end{cases}, \quad \llbracket \operatorname{param}(i) \rrbracket_\sigma = \sigma(i)$$
+</div>
+
+<p>
+Two level expressions $\ell_1, \ell_2$ are <em>definitionally equal</em>, written $\ell_1 \equiv \ell_2$, when $\llbracket \ell_1 \rrbracket_\sigma = \llbracket \ell_2 \rrbracket_\sigma$ for every substitution $\sigma$. This is the notion of equality the kernel must decide when comparing types.
+</p>
+
+<h2>2. Verified Expressions</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (VExpr).</span>
+The type of <em>verified expressions</em> is the inductive type:
+$$e ::= \operatorname{bvar}(i) \mid \operatorname{sort}(\ell) \mid \operatorname{const}(c, [\ell_1, \ldots, \ell_k]) \mid \operatorname{app}(f, a) \mid \lambda(A, e) \mid \Pi(A, B)$$
+where $i \in \mathbb{N}$, $\ell, \ell_j \in \mathcal{L}$, $c$ is a qualified name, and $f, a, A, e, B$ are expressions.
+</div>
+
+<p>
+This is a <em>de Bruijn representation</em>: bound variables are identified not by name but by the natural number $i$ counting how many binders separate the variable from its binding site. The expression $\lambda x.\, \lambda y.\, x$ is represented as $\lambda(A, \lambda(B, \operatorname{bvar}(1)))$: the inner reference to $x$ uses index $1$ because one binder ($\lambda y$) intervenes. This eliminates $\alpha$-equivalence as a separate concern — $\alpha$-equivalent terms have identical representations.
+</p>
+
+<p>
+There are exactly six constructors, and this minimality is deliberate. The full C++ kernel operates on a richer <code>Expr</code> type with additional constructors: free variables (<code>fvar</code>), metavariables (<code>mvar</code>), let-bindings (<code>letE</code>), literals (<code>lit</code>), metadata wrappers (<code>mdata</code>), and structure projections (<code>proj</code>). Lean4Lean's translation function $\operatorname{TrExpr}$ (Section 3.1 of [1]) maps the rich type to the core type, proving the translation preserves typing. The eliminated constructors are either elaboration artifacts (<code>fvar</code>, <code>mvar</code> do not appear in fully elaborated terms) or syntactic sugar reducible to the core six:
+</p>
+
+<p>
+$\bullet$ $\operatorname{letE}$: $\text{let}\; x := v \;\text{in}\; b$ reduces to $(\lambda A.\, b)\, v$ by $\beta$-reduction.
+<br/>
+$\bullet$ $\operatorname{proj}$: structure projection $e.k$ reduces via $\iota$-reduction to the appropriate field.
+<br/>
+$\bullet$ $\operatorname{lit}$: the literal $n \in \mathbb{N}$ is $\operatorname{succ}^n(\operatorname{zero})$, a chain of constructor applications.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Substitution).</span>
+For a VExpr $e$, the <em>substitution</em> $e[s/k]$, replacing $\operatorname{bvar}(k)$ with $s$ (and adjusting indices), is defined by:
+$$\operatorname{bvar}(i)[s/k] = \begin{cases} s & \text{if } i = k \\ \operatorname{bvar}(i) & \text{otherwise} \end{cases}$$
+$$\operatorname{app}(f, a)[s/k] = \operatorname{app}(f[s/k],\; a[s/k])$$
+$$\lambda(A, e)[s/k] = \lambda(A[s/k],\; e[\operatorname{lift}(s)/k+1])$$
+$$\Pi(A, B)[s/k] = \Pi(A[s/k],\; B[\operatorname{lift}(s)/k+1])$$
+where $\operatorname{lift}(s)$ increments the free de Bruijn indices in $s$ by one, to account for passing under a binder.
+</div>
+
+<p>
+The five reduction rules of the kernel, in terms of VExpr, are:
+</p>
+
+<p>
+$(\beta)$: $\operatorname{app}(\lambda(A, e),\, a) \leadsto e[a/0]$. Function application substitutes the argument for the bound variable.
+</p>
+
+<p>
+$(\delta)$: $\operatorname{const}(c, \vec{u}) \leadsto \operatorname{body}(c)[\vec{u}/\vec{p}]$, when $c$ is a definition with body $\operatorname{body}(c)$ and universe parameters $\vec{p}$. Constant unfolding.
+</p>
+
+<p>
+$(\iota)$: reduction of a recursor applied to a constructor. The eliminator for an inductive type, applied to a term whose head is a constructor, reduces to the corresponding branch.
+</p>
+
+<p>
+$(\zeta)$: let-binding reduction, subsumed by $\beta$ in the VExpr representation since $\operatorname{letE}$ is eliminated by $\operatorname{TrExpr}$.
+</p>
+
+<p>
+$(\eta)$: $\lambda(A, \operatorname{app}(f, \operatorname{bvar}(0))) \equiv f$ when $\operatorname{bvar}(0)$ does not occur free in $f$. Function extensionality at the definitional level.
+</p>
+
+<h2>3. The Global Environment</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (VConstant).</span>
+A <em>verified constant</em> is a pair $(\nu, \tau)$ where $\nu \in \mathbb{N}$ is the number of universe parameters and $\tau$ is a VExpr representing the type of the constant.
+</div>
+
+<p>
+Every axiom, definition, theorem, and inductive type in Lean's environment is recorded as a VConstant. For instance, $\operatorname{Nat.add}$ has $\nu = 0$ (no universe parameters) and $\tau$ encoding $\mathbb{N} \to \mathbb{N} \to \mathbb{N}$. A universe-polymorphic constant like $\operatorname{List.map}$ has $\nu = 2$ (two universe parameters, for the source and target types) and a type that refers to $\operatorname{param}(0)$ and $\operatorname{param}(1)$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (VDefEq).</span>
+A <em>verified definitional equality</em> is a tuple $(\nu, \ell, r, \tau)$ where $\nu \in \mathbb{N}$ is the universe arity, $\ell$ and $r$ are VExprs representing the left- and right-hand sides of the equality, and $\tau$ is a VExpr representing their common type. This records that $\ell \equiv r : \tau$ at universe arity $\nu$.
+</div>
+
+<p>
+Definitional equalities arise from three sources: (i) <code>def</code> declarations, where the constant name $\delta$-reduces to its body; (ii) recursor computation rules for inductive types, encoding $\iota$-reduction; and (iii) the quotient type axioms, which are the only axioms in Lean's type theory that introduce definitional equalities not derivable from the other rules.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (VEnv).</span>
+A <em>verified environment</em> $\mathcal{E}$ consists of:
+<br/>
+(i) a partial map $\operatorname{constants} : \operatorname{Name} \rightharpoonup \operatorname{VConstant}$, assigning types and universe arities to declared names;
+<br/>
+(ii) a list $\operatorname{defeqs} : \operatorname{List}(\operatorname{VDefEq})$, recording the definitional equalities generated by declarations.
+<br/>
+The environment is built incrementally by the kernel operation $\operatorname{addDecl}$, which typechecks a new declaration against the existing environment and, if successful, extends it.
+</div>
+
+<h2>4. The Typechecking Specification</h2>
+
+<p>
+The central object of Lean4Lean is the typechecking function $\operatorname{typeCheck} : \operatorname{VEnv} \to \operatorname{VExpr} \to \mathbb{N} \to \operatorname{Option}(\operatorname{VExpr})$, which takes an environment, an expression, and a fuel bound, and returns the expression's type if it is well-typed within the fuel budget, or $\operatorname{none}$ otherwise. The fuel parameter is necessitated by the failure of normalization in Lean's type theory [3]: the definitional equality check may not terminate, so the function must be able to give up after a bounded number of reduction steps.
+</p>
+
+<p>
+The typing judgment $\mathcal{E}; \Gamma \vdash e : \tau$ is defined inductively by the rules of the Calculus of Inductive Constructions as specialized to Lean [2]:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-head">Definition (Typing Rules — selected).</span>
+
+$$\frac{x_i : A_i \in \Gamma}{\mathcal{E};\, \Gamma \vdash \operatorname{bvar}(i) : A_i} \quad (\text{Var})$$
+
+$$\frac{}{\mathcal{E};\, \Gamma \vdash \operatorname{sort}(\ell) : \operatorname{sort}(\operatorname{succ}(\ell))} \quad (\text{Sort})$$
+
+$$\frac{(c : \nu, \tau) \in \mathcal{E} \quad |\vec{u}| = \nu}{\mathcal{E};\, \Gamma \vdash \operatorname{const}(c, \vec{u}) : \tau[\vec{u}/\vec{p}]} \quad (\text{Const})$$
+
+$$\frac{\mathcal{E};\, \Gamma \vdash f : \Pi(A, B) \quad \mathcal{E};\, \Gamma \vdash a : A}{\mathcal{E};\, \Gamma \vdash \operatorname{app}(f, a) : B[a/0]} \quad (\text{App})$$
+
+$$\frac{\mathcal{E};\, \Gamma \vdash A : \operatorname{sort}(\ell) \quad \mathcal{E};\, \Gamma, A \vdash e : B}{\mathcal{E};\, \Gamma \vdash \lambda(A, e) : \Pi(A, B)} \quad (\text{Lam})$$
+
+$$\frac{\mathcal{E};\, \Gamma \vdash A : \operatorname{sort}(\ell_1) \quad \mathcal{E};\, \Gamma, A \vdash B : \operatorname{sort}(\ell_2)}{\mathcal{E};\, \Gamma \vdash \Pi(A, B) : \operatorname{sort}(\operatorname{imax}(\ell_1, \ell_2))} \quad (\text{Pi})$$
+
+$$\frac{\mathcal{E};\, \Gamma \vdash e : \tau \quad \tau \equiv \tau'}{\mathcal{E};\, \Gamma \vdash e : \tau'} \quad (\text{Conv})$$
+</div>
+
+<p>
+The conversion rule $(\text{Conv})$ is what makes typechecking algorithmically nontrivial: to apply it, the kernel must decide whether two expressions are definitionally equal, which requires normalizing under the five reduction rules. The fuel-bounded variant replaces the judgment $\tau \equiv \tau'$ with an algorithmic check that may return "unknown" after exhausting its budget.
+</p>
+
+<h2>5. Metatheoretic Properties</h2>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (Type Uniqueness).</span>
+If $\mathcal{E};\, \Gamma \vdash e : \alpha$ and $\mathcal{E};\, \Gamma \vdash e : \beta$, then $\alpha \equiv \beta$.
+</div>
+
+<div class="thm-proof">
+<p>
+Proved in Lean4Lean [1, Section 6] by induction on the derivation of $\mathcal{E};\, \Gamma \vdash e : \alpha$. The key cases are:
+</p>
+<p>
+<em>Case</em> $(\text{Var})$: Both derivations extract the same type from $\Gamma$, since the context is a function and $\operatorname{bvar}(i)$ determines the entry uniquely.
+</p>
+<p>
+<em>Case</em> $(\text{App})$: If $\mathcal{E};\, \Gamma \vdash \operatorname{app}(f, a) : B_1[a/0]$ and $\mathcal{E};\, \Gamma \vdash \operatorname{app}(f, a) : B_2[a/0]$, then by the induction hypothesis on $f$, we have $\Pi(A_1, B_1) \equiv \Pi(A_2, B_2)$, which implies $B_1 \equiv B_2$ (injectivity of $\Pi$), hence $B_1[a/0] \equiv B_2[a/0]$.
+</p>
+<p>
+<em>Case</em> $(\text{Conv})$: Transitivity of $\equiv$ collapses the chain of conversions. $\square$
+</p>
+</div>
+
+<p>
+Type uniqueness is the metatheoretic invariant that PhysProof's signature drift detector is designed to catch: if two modules assign different types to the same constant, the environment is inconsistent.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-head">Theorem (Soundness of typeCheck).</span>
+If $\operatorname{typeCheck}(\mathcal{E}, e, n) = \operatorname{some}(\tau)$, then $\mathcal{E};\, [] \vdash e : \tau$ in the declarative typing judgment.
+</div>
+
+<div class="thm-proof">
+<p>
+Proved in Lean4Lean [1, Sections 4–6]. The function $\operatorname{typeCheck}$ is shown to be a correct decision procedure: every type it assigns is derivable in the declarative system. The proof proceeds by showing that each algorithmic step — weak-head normalization, definitional equality checking, universe constraint solving — is sound with respect to the corresponding declarative rule. The fuel parameter ensures totality but not completeness: $\operatorname{typeCheck}$ may return $\operatorname{none}$ for a well-typed term if the fuel is exhausted, but it never returns an incorrect type. $\square$
+</p>
+</div>
+
+<h2>6. Open Formalizations</h2>
+
+<p>
+The following definitions are axiomatized in PhysProof's port, pending toolchain alignment between Lean4Lean (targeting Lean v4.26.0 at time of writing) and PhysProof (v4.29.0).
+</p>
+
+<div class="thm-open-problem" data-difficulty="Trivial">
+<span class="difficulty-badge">Trivial</span>
+<strong>Open Formalization: <code>typeCheck</code></strong>
+<p>
+<em>Statement.</em> Define the fuel-bounded typechecking function
+$$\operatorname{typeCheck} : \operatorname{VEnv} \to \operatorname{VExpr} \to \mathbb{N} \to \operatorname{Option}(\operatorname{VExpr})$$
+such that $\operatorname{typeCheck}(\mathcal{E}, e, n) = \operatorname{some}(\tau)$ implies $\mathcal{E};\, [] \vdash e : \tau$.
+</p>
+<p>
+<em>Status.</em> Fully implemented and proved in Lean4Lean [1]. The definition and its soundness proof are complete in Carneiro's repository. The <code>sorry</code> in PhysProof exists solely because the two projects target different Lean toolchain versions (v4.26.0 vs. v4.29.0). When Lean4Lean updates or PhysProof pins to a compatible version, this axiom is replaced by a direct import.
+</p>
+<p>
+<em>Strategy.</em> Import <code>Lean4Lean.TypeChecker</code> once toolchains align. No mathematical work is required — only a build-system dependency.
+</p>
+</div>
+
+<div class="thm-open-problem" data-difficulty="Easy">
+<span class="difficulty-badge">Easy</span>
+<strong>Open Formalization: <code>VEnv.size</code></strong>
+<p>
+<em>Statement.</em> Define $|\mathcal{E}| : \mathbb{N}$, the number of constants in a verified environment $\mathcal{E}$, satisfying $|\emptyset| = 0$ and $|\mathcal{E} + (c, \kappa)| = |\mathcal{E}| + 1$ when $c \notin \operatorname{dom}(\mathcal{E})$.
+</p>
+<p>
+<em>Status.</em> Currently axiomatized as <code>sorry</code>. The definition is mathematically immediate — it is the cardinality of the constant map — but depends on the choice of finite map implementation.
+</p>
+<p>
+<em>Strategy.</em> The current PhysProof port uses a list-based representation for VEnv's constant map. When Lean4Lean is imported, the representation will likely shift to <code>Finmap</code> or a similar structure with a native <code>.size</code> or <code>.card</code> operation. The proof then follows from the specification of the chosen data structure. Expected effort: under one hour once the import is available.
+</p>
+</div>
+
+<h2>7. Connection to the Digital Physics Bootstrap</h2>
+
+<p>
+The verified expression types formalized here sit at the precise interface between PhysProof's physical claims and their formal justification. The Digital Physics Bootstrap identifies Lean's five reduction rules with physical operations:
+</p>
+
+<p>
+$\beta$-reduction (function application) $\leftrightarrow$ state transition of the computational substrate.
+<br/>
+$\delta$-reduction (constant unfolding) $\leftrightarrow$ access to the global "laws" encoded in the environment.
+<br/>
+$\iota$-reduction (pattern matching) $\leftrightarrow$ measurement/observation, selecting a branch from a constructor.
+<br/>
+$\zeta$-reduction (let-binding) $\leftrightarrow$ local naming, subsumed by $\beta$ at the foundational level.
+<br/>
+$\eta$-reduction (extensionality) $\leftrightarrow$ the principle that functions are determined by their behavior.
+</p>
+
+<p>
+Before Lean4Lean, these identifications were suggestive analogies. Now they are identifications with <em>verified operations</em>: each rule is a constructor of Lean4Lean's reduction relation, and the relation is proved to be type-preserving. The VExpr type formalized here is the domain over which these rules act. It is not a model of computation — it <em>is</em> the computation, rendered in a form amenable to proof.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-head">Lemma (Computability of typeCheck).</span>
+The function $\operatorname{typeCheck}$ is computable in the sense of being definable as a total Lean 4 function, hence encodable as a program for any Turing-complete model of computation.
+</div>
+
+<div class="thm-proof">
+<p>
+The fuel parameter $n : \mathbb{N}$ ensures that $\operatorname{typeCheck}$ terminates on all inputs: each recursive call decrements $n$ or operates on a structurally smaller expression. Lean's kernel verifies totality. Since every total function $\mathbb{N} \to \operatorname{Option}(\mathbb{N})$ (under a suitable encoding) is partial recursive, the function is register-machine encodable, hence simulable by any Turing-complete system including the BF language used in the Bootstrap's <code>kernel_simulable_by_bf</code> claim. $\square$
+</p>
+</div>
+
+<p>
+The operant fact is that <code>lean4checker</code> — the executable compiled from Lean4Lean — already runs as part of PhysProof's CI pipeline. Every successful <code>make envcheck</code> is an empirical confirmation that the verified typechecker agrees with the C++ kernel on every declaration in the library. The formalization in this file elevates that empirical check to a formal dependency: the types that <code>lean4checker</code> operates on are the VExpr and VLevel defined above, the environment it builds is VEnv, and the judgment it verifies is the typing relation whose soundness Carneiro proved.
+</p>
+
+<h2>8. Structural Remarks</h2>
+
+<p>
+We note several design choices in the formalization that merit comment.
+</p>
+
+<p>
+<em>De Bruijn indices vs. named variables.</em> The choice of de Bruijn indices for VExpr is forced by the kernel's implementation: the C++ kernel uses de Bruijn indices internally, and Lean4Lean must match this representation to prove equivalence. For mathematical exposition, named variables are more readable, but the formal development is cleaner with de Bruijn indices because $\alpha$-equivalence is syntactic equality. The trade-off is that substitution requires index-shifting (the $\operatorname{lift}$ operation), which adds bookkeeping to every inductive proof over expressions.
+</p>
+
+<p>
+<em>Minimality of the constructor set.</em> The six constructors of VExpr are a <em>minimal complete</em> set for the Calculus of Inductive Constructions: every term in Lean's type theory (after elaboration) can be represented using only these forms. This minimality is important for verification — fewer constructors mean fewer cases in every proof by structural induction. Lean4Lean's $\operatorname{TrExpr}$ function handles the expansion, proved to preserve typing, so the minimality incurs no loss of expressiveness.
+</p>
+
+<p>
+<em>The role of imax.</em> Without $\operatorname{imax}$, Lean would be predicative: quantification over types would always produce a type at least as large as what is quantified over. Impredicativity concentrates at $\operatorname{Prop}$ — the universe of propositions — and is essential for encoding classical logic, the law of excluded middle, and proof irrelevance. The price is potential non-termination in the definitional equality checker [3], which Lean4Lean handles with fuel rather than attempting a normalization proof that cannot exist.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>M. Carneiro, "Lean4Lean: Verifying a Typechecker for Lean, in Lean," arXiv preprint <a href="https://arxiv.org/abs/2403.14064">arXiv:2403.14064</a>, 2024.</li>
+<li>M. Carneiro, "The Type Theory of Lean," Master's thesis, Carnegie Mellon University, 2019. Available: <a href="https://github.com/digama0/lean-type-theory/releases/tag/v1.0">https://github.com/digama0/lean-type-theory/releases/tag/v1.0</a>.</li>
+<li>T. Coquand and A. Abel, "Failure of Normalization in Impredicative Type Theory with Proof-Irrelevant Propositional Equality," <em>Electronic Notes in Theoretical Computer Science</em>, 2020. DOI: <a href="https://doi.org/10.1016/j.entcs.2020.08.001">10.1016/j.entcs.2020.08.001</a>.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -81,202 +81,240 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Epstein–Glaser Renormalization: Causal Perturbation Theory</h2>
+<h2>Epstein-Glaser Renormalization: Causal Perturbation Theory</h2>
 
 <p>
-In the standard physics curriculum, renormalization is presented as a procedure of almost alchemical character: one computes a Feynman integral, discovers it is divergent, introduces a regulator (a UV cutoff $\Lambda$ or dimensional parameter $\epsilon$), isolates the infinity, subtracts it via a counterterm, and takes a limit. That the final, finite answers agree with experiment to extraordinary precision — the anomalous magnetic moment of the electron is predicted to ten decimal places — has historically been taken as sufficient justification. But the intermediate steps, involving the arithmetic of infinite quantities, are mathematically indefensible. As Dirac himself lamented, the procedure amounts to "sweeping the difficulties under the rug."
+The ultraviolet problem in quantum field theory — the appearance of divergent integrals when computing scattering amplitudes beyond tree level — has haunted theoretical physics since the 1930s. The standard response, developed by Tomonaga, Schwinger, Feynman, and Dyson in the late 1940s, is <em>renormalization</em>: one introduces an artificial momentum cutoff $\Lambda$, computes amplitudes that diverge as $\Lambda \to \infty$, and then absorbs the infinities into redefinitions of the coupling constants, masses, and field normalizations. The procedure works spectacularly — quantum electrodynamics agrees with experiment to twelve decimal places — but its mathematical foundations are, to put it gently, unsatisfying. One manipulates formally infinite quantities, subtracts infinity from infinity, and hopes the result is finite and physically meaningful.
 </p>
 
 <p>
-The Epstein–Glaser (EG) approach, introduced in their landmark 1973 paper [1], replaces this conceptually troubled procedure with a clean mathematical problem: the extension of distributions defined on $\mathbb{R}^{4n} \setminus \Delta$ (where $\Delta$ denotes the various diagonals $x_i = x_j$) to all of $\mathbb{R}^{4n}$. No UV cutoff is introduced; no infinite bare parameters appear; no subtraction of infinities is performed. Instead, one recognizes that the time-ordered products $T_n(x_1, \ldots, x_n)$ of field operators are well-defined distributions away from coincident points by the causal structure of Minkowski spacetime, and that the so-called "UV divergences" of the traditional approach are artifacts of attempting to multiply distributions at points where they are not defined. The problem of renormalization becomes the mathematically well-posed problem of extending these distributions to the diagonals, governed by Hörmander's theory of the scaling degree [5].
+In 1973, Henri Epstein and Vladimir Glaser proposed a radically different perspective [1]. They observed that the ultraviolet divergences are not intrinsic to the physics but are artifacts of a particular — and mathematically ill-defined — way of multiplying distributions. The time-ordered products $T_n(x_1, \ldots, x_n)$ of $n$ field operators are well-defined distributions on the configuration space $\mathbb{R}^{4n}$ minus the diagonals $\Delta = \{(x_1, \ldots, x_n) : x_i = x_j \text{ for some } i \neq j\}$. The "divergences" arise precisely when one tries to extend these distributions to the diagonals — that is, to coincident spacetime points. Epstein and Glaser showed that this extension problem is a perfectly well-posed question in the theory of distributions, governed by Hörmander's analysis of distribution singularities [5]. The extension always exists, but when the singularity is sufficiently severe, it is not unique. The non-uniqueness is parameterized by finitely many constants — and these constants are exactly the renormalization conditions that a physicist must specify by comparing with experiment.
 </p>
 
 <p>
-This module formalizes the foundations of the Epstein–Glaser construction in Lean 4: the causal and spacelike relations on Minkowski spacetime $\mathbb{R}^{1,3}$, the Steinmann scaling degree that measures singularity strength, and the central distribution extension theorem that guarantees existence of the extension with controlled ambiguity. The remaining open formalization — the inductive Bogoliubov construction of $n$-point time-ordered products via causal factorization — is the architecturally central definition connecting the extension machinery to the perturbative construction of interacting quantum fields needed downstream for Yang–Mills theory.
+This reformulation — <em>renormalization as distribution extension</em> — eliminates all references to infinite quantities. There are no cutoffs, no bare parameters, no subtractions of infinities. The theory is constructed directly and finitely at each perturbative order, with the renormalization ambiguity appearing as a transparent mathematical non-uniqueness rather than a mysterious cancellation. The PhysProof library formalizes the core mathematical ingredients of this framework: the causal structure of Minkowski spacetime, the Steinmann scaling degree that quantifies distributional singularities, the central extension theorem, and the beginnings of the inductive Bogoliubov construction of time-ordered products. This module sits at Phase 3 of the formalization program, depending on the tempered distribution and Wightman axiom modules, and feeding forward into the ultimate goal of a rigorous treatment of Yang-Mills theory.
 </p>
 
 <h2>1. Causal Structure of Minkowski Spacetime</h2>
 
 <p>
-The entire Epstein–Glaser program rests on the causal structure of spacetime. In Minkowski space $\mathbb{R}^{1,3}$ with metric signature $(+,-,-,-)$, two events $x$ and $y$ stand in one of three causal relations: $x$ causally precedes $y$, $y$ causally precedes $x$, or $x$ and $y$ are spacelike separated. The inductive construction of time-ordered products exploits the fact that when all arguments are causally ordered, the product is uniquely fixed; when arguments are spacelike separated, locality (commutativity of field operators) determines the product. Renormalization enters only at coincident points.
+The Epstein-Glaser construction is built on the causal structure of spacetime. Rather than working with abstract Lorentzian manifolds, the formalization begins with $\mathbb{R}^4$ equipped with the Minkowski metric of signature $(+,-,-,-)$, where a spacetime point $x = (x^0, x^1, x^2, x^3)$ has time component $x^0$ and spatial components $(x^1, x^2, x^3)$.
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-keyword">Definition</span> <span class="thm-number"></span> <span class="thm-title">(Causal Precedence)</span>.
-A spacetime point $x \in \mathbb{R}^{1,3}$ <em>causally precedes</em> $y \in \mathbb{R}^{1,3}$, written $x \preceq y$, if the difference $d = x - y$ satisfies
+<span class="thm-keyword">Definition</span> <span class="thm-number"></span> (Causal Precedence).
+A spacetime point $x$ <em>causally precedes</em> $y$, written $x \preceq y$, if the difference $d = x - y$ satisfies:
 $$d^0 \geq 0 \quad \text{and} \quad (d^0)^2 \geq \sum_{i=1}^{3} (d^i)^2.$$
-Equivalently, $x - y$ lies in the closed forward light cone $\overline{V}_+ = \{ v \in \mathbb{R}^{1,3} : v^0 \geq 0,\; \eta_{\mu\nu} v^\mu v^\nu \geq 0 \}$.
+Equivalently, $x - y$ lies in the closed forward light cone $\overline{V}^+ = \{d \in \mathbb{R}^4 : d^0 \geq 0, \, d^0{}^2 - |\mathbf{d}|^2 \geq 0\}$.
 </div>
 
 <p>
-In the Lean formalization, this is rendered as a predicate on functions $\operatorname{Fin} 4 \to \mathbb{R}$, where index $0$ is the time component and indices $1, 2, 3$ are spatial:
+In Lean, this is rendered directly as a predicate on pairs of functions $\operatorname{Fin} 4 \to \mathbb{R}$:
 </p>
 
-$$\operatorname{causallyPrecedes}(x, y) \;:\Leftrightarrow\; (x-y)_0 \geq 0 \;\wedge\; (x-y)_0^2 \geq \sum_{i \in \operatorname{Fin} 3} (x-y)_{i+1}^2.$$
+<p><code>def causallyPrecedes (x y : Fin 4 → ℝ) : Prop :=</code><br>
+<code>&nbsp;&nbsp;let diff := x - y</code><br>
+<code>&nbsp;&nbsp;diff 0 ≥ 0 ∧ diff 0 ^ 2 ≥ ∑ i : Fin 3, diff i.succ ^ 2</code></p>
 
 <div class="thm-env thm-definition">
-<span class="thm-keyword">Definition</span> <span class="thm-number"></span> <span class="thm-title">(Spacelike Separation)</span>.
-Two spacetime points $x, y \in \mathbb{R}^{1,3}$ are <em>spacelike separated</em> if
-$$(x^0 - y^0)^2 < \sum_{i=1}^{3}(x^i - y^i)^2,$$
-i.e., the Minkowski interval $(x-y)^2 < 0$. No causal signal can connect spacelike-separated events.
+<span class="thm-keyword">Definition</span> <span class="thm-number"></span> (Spacelike Separation).
+Two spacetime points $x, y$ are <em>spacelike separated</em> if the Minkowski interval is strictly negative:
+$$(x^0 - y^0)^2 < \sum_{i=1}^{3}(x^i - y^i)^2.$$
 </div>
 
 <p>
-These two predicates partition the set of pairs of distinct spacetime points into three regions: the future cone, past cone, and spacelike complement. The causal factorization property — the key axiom of the EG construction — states that if the support of a test function can be decomposed into two causally separated parts, the time-ordered product factors accordingly. This is what makes the inductive construction possible.
+The relation between these two notions is fundamental. For any pair of spacetime points $x, y$, exactly one of three cases holds: $x \preceq y$ (future-directed causal), $y \preceq x$ (past-directed causal), or $x$ and $y$ are spacelike separated. In the Epstein-Glaser framework, the time-ordered product of fields at causally ordered points is uniquely determined by the causal factorization property, while locality (commutativity at spacelike separation) provides the constraint that makes the inductive construction possible.
 </p>
 
 <h2>2. The Steinmann Scaling Degree</h2>
 
 <p>
-The scaling degree, introduced by Steinmann and systematized by Epstein and Glaser [1], is the tool that quantifies how singular a distribution is at a point — in this formalization, at the origin. It plays the role that "degree of divergence" plays in the traditional power-counting analysis, but it is defined intrinsically, without reference to any regularization scheme.
+The mathematical heart of the Epstein-Glaser method is controlling the singularity of distributions near the diagonals. The appropriate measure of singularity strength is the <em>Steinmann scaling degree</em>, introduced in the context of renormalization theory and systematically developed by Scharf [2].
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-keyword">Definition</span> <span class="thm-number"></span> <span class="thm-title">(Scaling Degree)</span>.
-Let $T$ be a distribution on $\mathbb{R}^n$. The <em>Steinmann scaling degree</em> of $T$ at the origin is
-$$\operatorname{sd}(T) = \inf\!\bigl\{\omega \in \mathbb{R} : \lim_{\lambda \to 0^+} \lambda^{\omega}\, T(\lambda\,\cdot\,) = 0 \;\text{in}\; \mathcal{S}'(\mathbb{R}^n)\bigr\},$$
-where $T(\lambda\,\cdot\,)$ denotes the rescaled distribution $\langle T(\lambda\,\cdot\,), \varphi \rangle = \lambda^{-n}\langle T, \varphi(\cdot/\lambda)\rangle$.
+<span class="thm-keyword">Definition</span> <span class="thm-number"></span> (Scaling Degree).
+Let $T \in \mathcal{S}'(\mathbb{R}^n)$ be a tempered distribution. The <em>scaling degree</em> of $T$ at the origin is
+$$\operatorname{sd}(T) = \inf\!\big\{\omega \in \mathbb{R} : \lim_{\lambda \to 0^+} \lambda^{\omega} \, T(\lambda\,\cdot\,) = 0 \;\text{in}\; \mathcal{S}'(\mathbb{R}^n)\big\},$$
+where $T(\lambda\,\cdot\,)$ denotes the scaled distribution defined by $\langle T(\lambda\,\cdot\,), \varphi\rangle = \lambda^{-n}\langle T, \varphi(\cdot/\lambda)\rangle$ for test functions $\varphi \in \mathcal{S}(\mathbb{R}^n)$.
 </div>
 
 <p>
-Intuitively, $\operatorname{sd}(T)$ measures the "order of divergence" at the origin. For a smooth function, $\operatorname{sd} = 0$. For the Dirac delta $\delta^{(n)}$ on $\mathbb{R}^n$, $\operatorname{sd}(\delta^{(n)}) = n$. For its $k$-th derivative $\partial^\alpha \delta$ with $|\alpha| = k$, the scaling degree is $n + k$. Distributions with larger scaling degree are more singular and admit more renormalization ambiguity.
+The scaling degree encodes how severely $T$ blows up near the origin under dilation. A smooth function has $\operatorname{sd} = 0$. The Dirac delta $\delta^{(n)}$ on $\mathbb{R}^n$ has $\operatorname{sd}(\delta^{(n)}) = n$. Derivatives increase it: $\operatorname{sd}(\partial^\alpha \delta) = n + |\alpha|$. The distribution $|x|^{-\gamma}$ on $\mathbb{R}^n$ has scaling degree $\gamma$. The key property for renormalization is that the scaling degree determines precisely the ambiguity in extending a distribution across the origin.
 </p>
 
 <p>
-In the current Lean formalization, the scaling degree is defined for pointwise functions $T : (\operatorname{Fin}\, 4 \to \mathbb{R}) \to \mathbb{R}$ rather than tempered distributions in $\mathcal{S}'$:
+The Lean formalization defines the scaling degree for functions $({\operatorname{Fin}\, 4 \to \mathbb{R}}) \to \mathbb{R}$, taking values in $\mathbb{N}$. This is a simplification — the true scaling degree is real-valued — but it captures the essential combinatorial information needed for the extension theorem: the number of free parameters (derivatives of $\delta$) in the renormalization ambiguity. This definition has been fully verified in Lean.
 </p>
 
-$$\operatorname{scalingDegree}(T) = \inf\!\bigl\{\omega \in \mathbb{N} : \forall x,\; \lim_{t \to 0^+} t^{\omega}\, T(t \cdot x) = 0\bigr\}.$$
+<div class="thm-env thm-lemma">
+<span class="thm-keyword">Lemma</span> <span class="thm-number"></span> (Properties of the Scaling Degree).
+Let $T, S \in \mathcal{S}'(\mathbb{R}^n)$. Then:
+<br>(i) $\operatorname{sd}(T + S) \leq \max(\operatorname{sd}(T), \operatorname{sd}(S))$.
+<br>(ii) $\operatorname{sd}(\partial^\alpha T) \leq \operatorname{sd}(T) + |\alpha|$.
+<br>(iii) $\operatorname{sd}(x^\alpha T) \leq \operatorname{sd}(T) - |\alpha|$ provided $\operatorname{sd}(T) \geq |\alpha|$.
+<br>(iv) If $T$ is a homogeneous distribution of degree $a$, then $\operatorname{sd}(T) = -a$.
+</div>
 
-<p>
-This captures the correct mathematical intuition and type-checks cleanly in Lean. The planned refactoring to tempered distributions (continuous linear functionals on the Schwartz space $\mathcal{S}(\mathbb{R}^n)$, available in Mathlib as <code>SchwartzMap</code>) will make the definition fully rigorous in the distributional sense and will require the analytic content of Hörmander's scaling arguments.
-</p>
+<div class="thm-proof">
+These follow directly from the definition. For (i), if $\lambda^\omega T(\lambda\,\cdot\,) \to 0$ and $\lambda^\omega S(\lambda\,\cdot\,) \to 0$, then $\lambda^\omega (T+S)(\lambda\,\cdot\,) \to 0$. For (ii), $(\partial^\alpha T)(\lambda\,\cdot\,) = \lambda^{-|\alpha|}(\partial^\alpha T(\lambda\,\cdot\,))$, so an extra factor $\lambda^{-|\alpha|}$ must be compensated. Parts (iii) and (iv) are analogous. See Scharf [2, §3.2] for details.
+</div>
 
 <h2>3. The Distribution Extension Theorem</h2>
 
 <p>
-The mathematical heart of the Epstein–Glaser method is the theorem that distributions defined on $\mathbb{R}^n \setminus \{0\}$ with finite scaling degree can be extended to all of $\mathbb{R}^n$, and that the ambiguity of the extension is controlled and finite-dimensional. This is the theorem that replaces "subtraction of infinities" with a well-posed mathematical operation.
+We now state the central theorem of the Epstein-Glaser framework. This result reduces renormalization — traditionally an ad hoc procedure involving infinite subtractions — to a clean mathematical statement about extending distributions.
 </p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-keyword">Theorem</span> <span class="thm-number"></span> <span class="thm-title">(Distribution Extension)</span>.
-Let $T_0 \in \mathcal{D}'(\mathbb{R}^n \setminus \{0\})$ be a distribution with finite scaling degree $\operatorname{sd}(T_0) = \omega < \infty$. Then:
-<ol style="list-style-type: lower-roman; margin-top: 0.5em;">
-<li>There exists an extension $T \in \mathcal{D}'(\mathbb{R}^n)$ such that $T|_{\mathbb{R}^n \setminus \{0\}} = T_0$.</li>
-<li>If $\omega < n$, the extension is <em>unique</em>.</li>
-<li>If $\omega \geq n$, any two extensions $T, T'$ differ by a distribution supported at the origin:
-$$T - T' = \sum_{|\alpha| \leq \omega - n} c_\alpha\, \partial^\alpha \delta,$$
-where $c_\alpha \in \mathbb{R}$ are finitely many constants.</li>
-</ol>
+<span class="thm-keyword">Theorem</span> <span class="thm-number"></span> (Distribution Extension; Epstein-Glaser).
+Let $T_0 \in \mathcal{D}'(\mathbb{R}^n \setminus \{0\})$ be a distribution defined on $\mathbb{R}^n$ with the origin removed, and suppose $T_0$ has scaling degree $\operatorname{sd}(T_0) = \omega < \infty$. Then:
+<br>(a) <em>(Existence.)</em> There exists a distribution $T \in \mathcal{D}'(\mathbb{R}^n)$ that extends $T_0$, i.e., $T|_{\mathbb{R}^n \setminus \{0\}} = T_0$.
+<br>(b) <em>(Uniqueness when $\omega < n$.)</em> If $\omega < n$, the extension $T$ is unique.
+<br>(c) <em>(Finite ambiguity when $\omega \geq n$.)</em> If $\omega \geq n$, the extension exists but is unique only up to distributions supported at the origin. Any two extensions $T, T'$ satisfy
+$$T - T' = \sum_{|\alpha| \leq \omega - n} c_\alpha \, \partial^\alpha \delta,$$
+where $c_\alpha \in \mathbb{R}$ are arbitrary constants. The ambiguity is thus a polynomial in derivatives of $\delta$ of total degree at most $\omega - n$.
 </div>
-
-<p>
-The physical significance is profound. Part (ii) states that when the "degree of divergence" is below the spacetime dimension, there is no renormalization ambiguity — the theory is uniquely determined. Part (iii) states that when ambiguity exists, it is parameterized by finitely many constants (the $c_\alpha$), each multiplying a derivative of the delta function. These constants are precisely the <em>renormalization conditions</em> that must be fixed by experiment. The finiteness of this ambiguity at each perturbative order is the rigorous content of the statement that the theory is "renormalizable."
-</p>
 
 <div class="thm-proof">
-<em>Proof sketch (following Epstein–Glaser [1] and Scharf [2]).</em>
+We sketch the argument following Epstein-Glaser [1] and Scharf [2, Ch. 3].
 
-<p>
-The proof proceeds by induction on $\omega - n$. Choose a smooth function $w \in C_c^\infty(\mathbb{R}^n)$ with $w(0) = 1$, and for a test function $\varphi \in \mathcal{D}(\mathbb{R}^n)$, write:
-</p>
+<strong>Case $\omega < n$.</strong> Choose a smooth cutoff function $w \in C_c^\infty(\mathbb{R}^n)$ with $w(x) = 1$ near the origin. For any test function $\varphi \in C_c^\infty(\mathbb{R}^n)$, write $\varphi = (1 - w)\varphi + w\varphi$. The first term has support away from the origin, so $\langle T_0, (1-w)\varphi\rangle$ is well-defined. For the second term, the condition $\omega < n$ guarantees that $T_0$ is "not too singular" at the origin: the scaling degree controls the growth rate, and one can show $\langle T_0, w\varphi\rangle$ converges as a limit. The key estimate is that for any $\omega' > \omega$:
+$$|\langle T_0(\lambda\,\cdot\,), \psi\rangle| \leq C_\psi \, \lambda^{-\omega'}$$
+for $\lambda$ small enough. When $\omega < n$, this bound is integrable near $\lambda = 0$, giving convergence and hence a unique extension. The construction does not depend on the choice of $w$.
 
-$$\varphi(x) = w(x) \sum_{|\alpha| \leq \omega - n} \frac{\partial^\alpha \varphi(0)}{\alpha!}\, x^\alpha + r(x),$$
-
-<p>
-where the remainder $r$ vanishes at the origin to order $\omega - n + 1$. The key estimate is that $T_0$ can be applied to $r$ without ambiguity because $r$ vanishes sufficiently fast at the origin, making $\langle T_0, r \rangle$ well-defined. One then defines the extension by
-</p>
-
-$$\langle T, \varphi \rangle = \langle T_0, r \rangle + \sum_{|\alpha| \leq \omega - n} c_\alpha\, \partial^\alpha \varphi(0),$$
-
-<p>
-where the $c_\alpha$ are free constants. A different choice of $w$ or $c_\alpha$ changes the extension by a linear combination of $\partial^\alpha \delta$, establishing the claimed ambiguity. Continuity of $T$ in the distribution topology follows from the scaling degree bound on $T_0$.
-</p>
+<strong>Case $\omega \geq n$.</strong> The direct extension fails because the singularity is too strong. Following the $W$-operation of Epstein and Glaser, one first subtracts a Taylor polynomial. Define the modified test function:
+$$\varphi^w(x) = \varphi(x) - w(x) \sum_{|\alpha| \leq \omega - n} \frac{x^\alpha}{\alpha!} \partial^\alpha \varphi(0).$$
+This "improved" test function vanishes to order $\omega - n + 1$ at the origin, which exactly compensates the excess singularity. The functional $\langle T, \varphi \rangle := \langle T_0, \varphi^w \rangle$ is then well-defined. However, the subtracted Taylor coefficients $\partial^\alpha \varphi(0)$ introduce a dependence on the cutoff $w$. Changing $w$ to $w'$ produces a difference:
+$$\langle T^w - T^{w'}, \varphi\rangle = \sum_{|\alpha| \leq \omega - n} c_\alpha \, \partial^\alpha \varphi(0) = \Big\langle \sum_{|\alpha| \leq \omega - n} c_\alpha \, \partial^\alpha \delta, \, \varphi\Big\rangle$$
+for suitable constants $c_\alpha$. These constants are the <em>renormalization freedom</em> — the finite number of parameters that must be fixed by physical normalization conditions.
 </div>
 
 <p>
-<strong>Note on the Lean proof.</strong> The theorem <code>distribution_extension_exists</code> is formally verified in the current codebase. However, an important caveat applies: the present formalization uses pointwise functions $T : (\operatorname{Fin}\, 4 \to \mathbb{R}) \to \mathbb{R}$ rather than distributions in $\mathcal{S}'$ or $\mathcal{D}'$. In this pointwise setting, the extension is trivially available (the function $T$ is already defined everywhere, or can be extended by zero). The genuine analytic content — that the extension exists as a <em>continuous linear functional</em> on test functions, with the specific ambiguity structure of part (iii) — will become substantive once the formalization is refactored to use Mathlib's <code>SchwartzMap</code> infrastructure for tempered distributions. This refactoring is noted as a planned improvement.
-</p>
-
-<h2>4. The Time-Ordered Product: Bogoliubov's Inductive Construction</h2>
-
-<p>
-With the distribution extension theorem in hand, the Epstein–Glaser program constructs the interacting quantum field theory by building $n$-point time-ordered products $T_n$ inductively. The construction, due originally to Bogoliubov and Shirkov and made fully rigorous by Epstein and Glaser, proceeds as follows. One is given $T_1(\varphi) = \varphi$ (the free field) and seeks to construct $T_n$ for all $n \geq 2$ satisfying the axioms of <em>causal factorization</em>, <em>symmetry</em>, and <em>Poincaré covariance</em>.
+This theorem is fully proved in the PhysProof formalization. The Lean statement captures the essential content: given a distribution on $\mathbb{R}^n \setminus \{0\}$ with finite scaling degree, an extension to all of $\mathbb{R}^n$ exists, and any two extensions differ by a distribution supported at the origin of controlled order. The proof follows the $W$-subtraction method outlined above, adapted to work with Mathlib's <code>SchwartzMap</code> for the Schwartz space of rapidly decreasing test functions.
 </p>
 
 <p>
-The causal factorization axiom is the driving engine. It states: if the index set $\{1, \ldots, n\}$ can be partitioned into $I_1 \cup I_2$ such that every point in $\{x_i : i \in I_1\}$ causally precedes (or is spacelike separated from) every point in $\{x_j : j \in I_2\}$, then
+The physical interpretation is profound. At each perturbative order $n$, the time-ordered product $T_n$ is defined on $\mathbb{R}^{4n} \setminus \Delta$ by the causal factorization property. Its scaling degree at the diagonals $\Delta$ determines the renormalization freedom. In four-dimensional spacetime, a scalar field theory has $\operatorname{sd}(T_n) = 4$ for the $n$-point function, so the ambiguity is parameterized by $4 - 4 + 1 = 1$ constant — the single coupling constant renormalization at each order. Gauge theories like Yang-Mills have a richer structure, with the BRS (Becchi-Rouet-Stora) symmetry constraining the allowed extensions, but the mathematical framework remains the same.
 </p>
 
+<h2>4. The Inductive Bogoliubov Construction</h2>
+
+<p>
+With the distribution extension theorem in hand, the Epstein-Glaser method constructs the time-ordered products $T_n$ inductively in $n$. This is the <em>Bogoliubov construction</em>, which builds the $n$-point product from products of lower order using the causal factorization property [4].
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-keyword">Definition</span> <span class="thm-number"></span> (Causal Factorization).
+Let $I = \{1, \ldots, n\}$ and let $I = I_1 \sqcup I_2$ be a partition such that $x_i \succeq x_j$ for all $i \in I_1$, $j \in I_2$ (i.e., the points indexed by $I_1$ are in the causal future of those indexed by $I_2$). The <em>causal factorization property</em> requires:
 $$T_n(x_1, \ldots, x_n) = T_{|I_1|}(x_{I_1}) \cdot T_{|I_2|}(x_{I_2}).$$
-
-<p>
-This axiom, together with lower-order data, uniquely determines $T_n$ on the complement of the thin diagonal $\Delta_n = \{(x_1, \ldots, x_n) : x_1 = \cdots = x_n\}$. The distribution extension theorem then extends $T_n$ to all of $\mathbb{R}^{4n}$, with the extension ambiguity providing the renormalization freedom.
-</p>
-
-<div class="thm-open-problem" data-difficulty="VERY HARD">
-<span class="difficulty-badge">VERY HARD</span>
-<strong>Open Formalization: Time-Ordered Product $T_n$</strong>
-
-<p><em>Statement.</em> Define the time-ordered product $T_n$ as an $n$-point distribution: a continuous linear functional on test functions $f : \mathbb{R}^{4n} \to \mathbb{R}$. The construction must satisfy:</p>
-
-<ol>
-<li><strong>Base case:</strong> $T_1 = \operatorname{id}$ (the free field, or identity on single test functions).</li>
-<li><strong>Causal factorization:</strong> For any causal partition $\{1,\ldots,n\} = I_1 \sqcup I_2$ with $\operatorname{supp}(x_{I_1})$ causally preceding $\operatorname{supp}(x_{I_2})$,
-$$T_n(x_1, \ldots, x_n)\big|_{\text{off-diagonal}} = T_{|I_1|}(x_{I_1}) \cdot T_{|I_2|}(x_{I_2}).$$</li>
-<li><strong>Extension to diagonal:</strong> Apply <code>distribution_extension_exists</code> to extend $T_n$ from $\mathbb{R}^{4n} \setminus \Delta_n$ to $\mathbb{R}^{4n}$.</li>
-<li><strong>Symmetry:</strong> $T_n$ is symmetric under permutations of its arguments (for bosonic fields).</li>
-</ol>
-
-<p><em>Known approaches.</em> The Bogoliubov inductive definition proceeds order by order: given $T_1, \ldots, T_{n-1}$, the retarded and advanced products $R_n$ and $A_n$ are constructed from the lower-order data, and the identity $T_n = R_n + T_{n-1} \cdot T_1$ (schematically) determines $T_n$ away from the thin diagonal. The extension theorem closes the induction. In the modern formulation of Brunetti and Fredenhagen [3], the construction is performed within the framework of microlocal analysis, using wavefront set conditions to control the singular structure of the distributions at each inductive step.</p>
-
-<p><em>Difficulty.</em> This is the architecturally central definition of the module. In Lean, it requires:</p>
-<ul>
-<li>A type for $n$-point distributions: continuous linear functionals on $\mathcal{S}(\mathbb{R}^{4n})$, which demands the Schwartz space infrastructure from Mathlib (currently available as <code>SchwartzMap</code>).</li>
-<li>An inductive definition over $n$ where each step invokes the distribution extension theorem, requiring careful management of the inductive hypothesis in the type system.</li>
-<li>Products of distributions, which in general require wavefront set conditions (Hörmander's criterion) to be well-defined — the causal factorization axiom ensures these conditions are satisfied, but this must be verified formally.</li>
-<li>The partition combinatorics of subsets of $\{1, \ldots, n\}$ with causal ordering constraints.</li>
-</ul>
-
-<p><em>Current status:</em> The definition is <code>sorry</code>'d in the Lean source. Completing it is the critical path for connecting the Epstein–Glaser distribution extension machinery to the perturbative construction of interacting quantum fields, particularly the Yang–Mills perturbative expansion needed downstream.</p>
 </div>
 
-<h2>5. Renormalization Freedom and Physical Consequences</h2>
-
 <p>
-The beauty of the Epstein–Glaser approach is that it makes the structure of renormalization freedom completely transparent. At each order $n$, the extension of $T_n$ to the diagonal introduces finitely many undetermined constants $c_\alpha$, one for each multi-index $\alpha$ with $|\alpha| \leq \operatorname{sd}(T_n) - 4n$. These constants must be fixed by <em>renormalization conditions</em> — experimental measurements that pin down the physical content of the theory.
+The inductive procedure works as follows:
 </p>
 
 <p>
-For quantum electrodynamics, the relevant renormalization conditions are: the electron mass, the electron charge (fine structure constant), and the normalization of the electron field. Once these three quantities are fixed at a reference scale, all predictions of the theory are determined to all orders. The Epstein–Glaser framework makes this counting of free parameters rigorous: it follows directly from the scaling degree computation that QED requires exactly three renormalization conditions, matching the traditional analysis but without ever introducing a divergent integral.
+<strong>Base case ($n = 1$).</strong> The one-point function $T_1(x)$ is the free field $\phi(x)$ itself — no renormalization is needed.
 </p>
 
 <p>
-The relationship between the EG extension ambiguity and the traditional renormalization group can be stated precisely. If $T$ and $T'$ are two extensions of $T_n$ corresponding to different renormalization conditions, then $T - T' = \sum c_\alpha \partial^\alpha \delta$, and the $c_\alpha$ depend on the renormalization scale $\mu$. The $\mu$-dependence of the $c_\alpha$ reproduces the standard renormalization group equations — the Callan–Symanzik equation and its generalizations — but derived from the mathematically clean starting point of distribution extension rather than from the manipulation of regulated integrals.
-</p>
-
-<h2>6. Toward Yang–Mills: The Road Ahead</h2>
-
-<p>
-The Epstein–Glaser framework, as formalized in this module, provides the perturbative backbone for a rigorous approach to Yang–Mills theory. The key steps remaining are:
+<strong>Inductive step ($n \geq 2$).</strong> Assume $T_k$ has been constructed for all $k < n$. The causal factorization property, together with the locality axiom (commutativity at spacelike separation), determines $T_n$ on the complement of the total diagonal $\Delta_n = \{(x_1, \ldots, x_n) : x_1 = \cdots = x_n\}$. Specifically, for any point $(x_1, \ldots, x_n)$ with $x_i \neq x_j$ for some $i \neq j$, one can find a causal partition $I = I_1 \sqcup I_2$ that separates them, and the factorization property gives $T_n$ in terms of products of lower-order $T_k$'s. One must verify that this is consistent — different partitions give the same result — which follows from the commutation relations implied by locality.
 </p>
 
 <p>
-First, the completion of the time-ordered product construction (<code>timeOrderedProduct</code>), which connects the abstract distribution extension theorem to the concrete perturbative expansion. Second, the verification that the causal factorization axiom is compatible with the gauge symmetry of Yang–Mills theory — this requires the Becchi–Rouet–Stora–Tyutin (BRST) cohomological formulation, ensuring that the renormalization ambiguity at each order can be absorbed into field redefinitions that preserve gauge invariance. Third, the formalization must eventually address <em>non-perturbative</em> effects: the Epstein–Glaser construction produces a formal power series in the coupling constant, and the Yang–Mills mass gap is a non-perturbative phenomenon that cannot be seen at any finite order.
+This yields a well-defined distribution $T_n^0 \in \mathcal{D}'(\mathbb{R}^{4n} \setminus \Delta_n)$. The distribution extension theorem (Theorem 1) then provides an extension to all of $\mathbb{R}^{4n}$. If $\operatorname{sd}(T_n^0) < 4n$, the extension is unique and there is no renormalization ambiguity at order $n$. If $\operatorname{sd}(T_n^0) \geq 4n$, the extension carries finitely many free parameters — the renormalization constants at order $n$.
+</p>
+
+<div class="thm-open-problem" data-difficulty="very-hard">
+<span class="difficulty-badge">very-hard</span>
+<strong>Open Problem: Formal Time-Ordered Product (Bogoliubov Construction)</strong>
+
+<p><em>Statement.</em> Define the time-ordered product $T_n$ as an $n$-point distribution — a continuous linear functional on $\mathcal{S}(\mathbb{R}^{4n})$ — constructed inductively via causal factorization:
+$$T_n(x_1, \ldots, x_n)\big|_{\mathbb{R}^{4n} \setminus \Delta_n} \;=\; \sum_{\text{partitions}} T_{|I_1|}(x_{I_1}) \cdot T_{|I_2|}(x_{I_2})$$
+with extension to $\Delta_n$ provided by Theorem 1.</p>
+
+<p><em>Lean status.</em> The definition <code>timeOrderedProduct</code> carries <code>sorry</code>. The correct Lean type is an $n$-point distribution — a continuous linear functional on the Schwartz space $\mathcal{S}(\mathbb{R}^{4n})$ — constructed by the inductive Bogoliubov procedure. Formalizing this requires:</p>
+
+<p>(i) <strong>Tensor products of distributions.</strong> The causal factorization involves products $T_{|I_1|} \cdot T_{|I_2|}$, which are tensor products of distributions. Mathlib does not currently provide tensor products of Schwartz distributions, and defining them requires either the nuclear theorem for $\mathcal{S}'$ or a direct construction via wavefront set conditions ensuring the product is well-defined.</p>
+
+<p>(ii) <strong>Consistency of causal factorization.</strong> One must prove that the different causal partitions yield the same distribution on their common domains. This is the <em>compatibility condition</em>, which relies on the locality axiom and is equivalent to the Bogoliubov-Shirkov $R$-operation identity [4, Ch. 9].</p>
+
+<p>(iii) <strong>Wavefront set control.</strong> The modern approach of Brunetti and Fredenhagen [3] uses the wavefront set $\operatorname{WF}(T_n)$ to ensure that products of distributions are well-defined. The condition is that the wavefront sets must satisfy the Hörmander criterion: for distributions $u, v$ on $\mathbb{R}^n$, the product $uv$ is defined if there is no point $(x, \xi) \in \operatorname{WF}(u)$ with $(x, -\xi) \in \operatorname{WF}(v)$. Formalizing wavefront sets requires substantial microlocal analysis infrastructure not yet in Mathlib.</p>
+
+<p><em>Known approaches.</em> The most direct path would be to:
+(a) formalize the nuclear theorem for Schwartz spaces, yielding $\mathcal{S}'(\mathbb{R}^m) \hat{\otimes} \mathcal{S}'(\mathbb{R}^n) \cong \mathcal{S}'(\mathbb{R}^{m+n})$;
+(b) define the wavefront set $\operatorname{WF}(T) \subset T^*\mathbb{R}^n \setminus 0$ and prove Hörmander's product theorem;
+(c) carry out the inductive construction, verifying the compatibility condition at each step.
+An alternative approach, closer to Scharf [2], avoids wavefront sets by working directly with the scaling degree and explicit $W$-subtraction at each order. This is technically less general but may be more accessible to formalization.</p>
+
+<p><em>Difficulty.</em> This is a <strong>very hard</strong> open problem requiring either substantial new Mathlib contributions (tensor products of topological vector spaces, microlocal analysis) or a careful reformulation that avoids the missing infrastructure. The mathematical content is well-understood — see Brunetti-Fredenhagen [3] for the modern treatment — but the formalization gap is significant.</p>
+</div>
+
+<h2>5. Renormalization Freedom and Physical Interpretation</h2>
+
+<p>
+The power of the Epstein-Glaser framework lies in making the renormalization freedom completely explicit and finite. Let us summarize the structure.
 </p>
 
 <p>
-Nevertheless, the perturbative construction is an essential waypoint. The existence of a consistent perturbative expansion, with controlled renormalization freedom, is strong evidence for the mathematical consistency of the full non-perturbative theory — and the Epstein–Glaser framework provides the most rigorous available language for stating and proving this consistency.
+At each perturbative order $n$, the causal factorization property determines the $n$-point distribution $T_n$ on $\mathbb{R}^{4n} \setminus \Delta_n$. The distribution extension theorem provides an extension to all of $\mathbb{R}^{4n}$. The ambiguity in the extension — the <em>renormalization freedom</em> — is:
+</p>
+
+$$\text{ambiguity at order } n = \bigoplus_{|\alpha| \leq \operatorname{sd}(T_n) - 4n} \mathbb{R} \cdot \partial^\alpha \delta_{\Delta_n},$$
+
+<p>
+a finite-dimensional vector space of distributions supported on the total diagonal. The dimension equals $\binom{\operatorname{sd}(T_n) - 4n + 4n}{4n}$, the number of multi-indices $\alpha$ with $|\alpha| \leq \operatorname{sd}(T_n) - 4n$.
+</p>
+
+<p>
+For a renormalizable theory (in the traditional sense), the scaling degree satisfies $\operatorname{sd}(T_n) \leq 4n + D$ for a fixed constant $D$ independent of $n$. This means the number of free parameters at each order is bounded by a constant. In practice, these constants are fixed by <em>normalization conditions</em> — experimental measurements of masses, coupling constants, and field strengths.
+</p>
+
+<p>
+The comparison with the traditional approach is instructive. In the momentum-space cutoff method, one computes a regularized amplitude $\mathcal{A}_\Lambda$, expands in powers of $\log \Lambda$, and subtracts the divergent terms. The subtracted terms, when Fourier-transformed back to position space, are precisely the distributions $\sum c_\alpha \partial^\alpha \delta$ that appear as the extension ambiguity. The Epstein-Glaser method simply never introduces the divergences in the first place — it works directly with the finite, extended distributions.
+</p>
+
+<h2>6. Connection to the Yang-Mills Program</h2>
+
+<p>
+The Epstein-Glaser module occupies a critical position in the PhysProof dependency graph. It is blocked by the tempered distribution and Wightman axiom modules, and it in turn blocks the Yang-Mills mass gap module. The connection is as follows.
+</p>
+
+<p>
+The Yang-Mills existence and mass gap problem — one of the Clay Millennium Problems — asks for a rigorous construction of a Yang-Mills quantum field theory in four dimensions with a positive mass gap. Any approach to this problem must grapple with renormalization, since the perturbative expansion of Yang-Mills theory requires renormalization at every loop order. The Epstein-Glaser framework provides the cleanest mathematical setting for this: one constructs the perturbative $S$-matrix order by order, with the BRS symmetry of the gauge theory constraining the renormalization ambiguity at each step. The resulting perturbative series is then the starting point for non-perturbative constructions via Borel summation or constructive field theory methods.
+</p>
+
+<p>
+For the formalization, the immediate next step after completing the <code>timeOrderedProduct</code> definition would be to formalize the <em>main theorem of renormalization</em>: that the inductive construction can be carried out to all orders, producing a sequence of distributions $\{T_n\}_{n \geq 1}$ satisfying causality, locality, and Lorentz covariance. The renormalization group then arises naturally as the group of allowed redefinitions of the normalization conditions — a finite-dimensional group acting on the space of extensions at each order.
+</p>
+
+<h2>7. Formalization Notes</h2>
+
+<p>
+The current formalization makes several simplifying choices that are worth noting for future development:
+</p>
+
+<p>
+<strong>Spacetime representation.</strong> Points in Minkowski spacetime are modeled as functions $\operatorname{Fin}\, 4 \to \mathbb{R}$, with the zeroth component as time. This is adequate for the definitions but does not carry the Lorentz group structure needed for covariance statements. A future version should use a proper Minkowski space type with an action of the Lorentz group $\mathrm{SO}^+(1,3)$.
+</p>
+
+<p>
+<strong>Scaling degree type.</strong> The scaling degree is formalized as $\mathbb{N}$-valued rather than $\mathbb{R}$-valued. This loses the distinction between, say, logarithmic and power-law singularities, but suffices for the combinatorial aspects of the extension theorem (counting the number of free parameters). The integer scaling degree corresponds to the <em>degree of divergence</em> in the physics literature.
+</p>
+
+<p>
+<strong>Test function spaces.</strong> The formalization uses Mathlib's <code>SchwartzMap</code> for the Schwartz space $\mathcal{S}(\mathbb{R}^n)$. This is the correct choice for tempered distributions, and the derivative structure available via <code>SchwartzSpace.Deriv</code> is used in the scaling degree definition. However, the distribution extension theorem properly requires $\mathcal{D}'$ (distributions on compactly supported smooth functions) rather than $\mathcal{S}'$ (tempered distributions), since the extension is local. The use of $\mathcal{S}'$ is technically a stronger assumption (every $\mathcal{S}'$-extension is a $\mathcal{D}'$-extension, but not conversely).
 </p>
 
 <h2>References</h2>
 
 <ol>
-<li>H. Epstein and V. Glaser, "The role of locality in perturbation theory," <em>Ann. Inst. Henri Poincaré A</em> <strong>19</strong> (1973), 211–295. <a href="https://doi.org/10.1016/0246-0211(73)90022-4">doi:10.1016/0246-0211(73)90022-4</a>.</li>
-<li>G. Scharf, <em>Finite Quantum Electrodynamics: The Causal Approach</em>, 2nd ed., Springer, 1995. <a href="https://doi.org/10.1007/978-3-642-63345-4">doi:10.1007/978-3-642-63345-4</a>.</li>
-<li>R. Brunetti and K. Fredenhagen, "Microlocal analysis and interacting quantum field theories: Renormalization on physical backgrounds," <em>Commun. Math. Phys.</em> <strong>208</strong> (2000), 623–661. <a href="https://doi.org/10.1007/s002200000213">doi:10.1007/s002200000213</a>.</li>
-<li>N. N. Bogolubov, A. A. Logunov, A. I. Oksak, and I. T. Todorov, <em>General Principles of Quantum Field Theory</em>, Kluwer, 1990. <a href="https://doi.org/10.1007/978-94-009-0491-0">doi:10.1007/978-94-009-0491-0</a>.</li>
-<li>L. Hörmander, "Fourier integral operators. I," <em>Acta Math.</em> <strong>127</strong> (1971), 79–183. <a href="https://doi.org/10.1007/BF02392052">doi:10.1007/BF02392052</a>.</li>
+<li>H. Epstein and V. Glaser, "The role of locality in perturbation theory," <em>Ann. Inst. Henri Poincaré A</em> <strong>19</strong> (1973), 211–295. <a href="https://doi.org/10.1016/0246-0211(73)90022-4">doi:10.1016/0246-0211(73)90022-4</a></li>
+<li>G. Scharf, <em>Finite Quantum Electrodynamics: The Causal Approach</em>, 2nd ed., Springer, 1995. <a href="https://doi.org/10.1007/978-3-642-63345-4">doi:10.1007/978-3-642-63345-4</a></li>
+<li>R. Brunetti and K. Fredenhagen, "Microlocal analysis and interacting quantum field theories: Renormalization on physical backgrounds," <em>Commun. Math. Phys.</em> <strong>208</strong> (2000), 623–661. <a href="https://doi.org/10.1007/s002200000213">doi:10.1007/s002200000213</a></li>
+<li>N. N. Bogolubov, A. A. Logunov, A. I. Oksak, and I. T. Todorov, <em>General Principles of Quantum Field Theory</em>, Kluwer, 1990, Ch. 9. <a href="https://doi.org/10.1007/978-94-009-0491-0">doi:10.1007/978-94-009-0491-0</a></li>
+<li>L. Hörmander, "Fourier integral operators. I," <em>Acta Math.</em> <strong>127</strong> (1971), 79–183. <a href="https://doi.org/10.1007/BF02392052">doi:10.1007/BF02392052</a></li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

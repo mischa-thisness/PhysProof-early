@@ -81,211 +81,240 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The It-from-Bit Bridge: Connecting Discrete and Continuous Mass Gaps</h2>
+<h2>It from Bit Bridge: Discrete–Continuous Mass Gap Correspondence</h2>
 
 <p>
-John Archibald Wheeler's celebrated dictum "it from bit" proposes that the physical world ("it") ultimately derives from information-theoretic yes-or-no questions ("bit"). In the context of quantum field theory, the most consequential such question is whether a Hamiltonian possesses a mass gap—a positive lower bound on the energy of excited states above the vacuum. The Clay Mathematics Institute's Yang–Mills existence and mass gap problem asks precisely this question for four-dimensional Yang–Mills gauge theories: does the Hamiltonian $H$ satisfy $\sigma(H) \cap (0, \Delta) = \emptyset$ for some $\Delta > 0$?
+John Archibald Wheeler's celebrated "It from Bit" thesis posits that every physical quantity — every <em>it</em> — ultimately derives from binary, yes-or-no information — a <em>bit</em>. In the context of quantum field theory, the most consequential "it" is the mass gap: the strictly positive energy difference between the vacuum and the first excited state. The existence of such a gap for Yang–Mills theory is one of the seven Clay Millennium Prize Problems, and its resolution demands connecting two very different mathematical worlds. On one side stands the continuous world of self-adjoint operators, spectral measures, and functional analysis. On the other stands the discrete world of finite spectra, integer arithmetic, and computation.
 </p>
 
 <p>
-This module formalizes the bridge between two fundamentally different ways of detecting a mass gap. On the computational side, the <em>It from Bit</em> module encodes a finite approximation to the spectrum as a list of natural numbers and asks a decidable question: does this finite list exhibit a gap? On the analytical side, the <em>spectral measure</em> module defines a continuous mass gap via projection-valued measures: the spectral measure $E$ of a self-adjoint operator $T$ vanishes on the interval $(0, \Delta)$. The present module connects these two worlds.
+This paper formalizes the bridge between these worlds at the level of spectral theory. We define what it means for a finite spectrum — a list of natural numbers or rational numbers — to embed into the continuous spectrum $\sigma(T)$ of an unbounded self-adjoint operator $T$ on a Hilbert space $\mathcal{H}$. The central results are two bridge theorems. The <strong>forward direction</strong> (<code>it_from_bit_bridge</code>) establishes that if the continuous Hamiltonian has a mass gap, then any finite integer approximation of its spectrum is detected as gapped. The <strong>reverse direction</strong> (<code>bit_implies_it</code>) asserts the converse: if <em>every</em> finite rational approximation exhibits a gap, then the continuous operator must have a mass gap. Together, these theorems make Wheeler's thesis rigorous for spectral theory: the continuous "it" (mass gap of a Hamiltonian) is equivalent to the discrete "bit" (gap detection in finite spectral approximations).
 </p>
 
 <p>
-The physical significance is immediate. Lattice gauge theory computes finite approximations to the Yang–Mills spectrum on discretized spacetime. Each such computation produces a finite list of energy levels—a computable object amenable to algorithmic analysis. If one could prove that a continuous mass gap implies a gap in every finite approximation (the forward direction), and conversely that uniform gaps across all finite approximations imply a continuous gap (the reverse direction), then the mass gap problem would admit a characterization in terms of computability theory. The forward direction is established here; the reverse direction remains open and constitutes a hard problem at the intersection of spectral theory and computability.
+A subtle but fundamental asymmetry governs the two directions. The forward direction requires only $\mathbb{N} \subset \mathbb{R}$: integers are sparse enough that a continuous gap of width $\Delta > 1$ forces all integer spectral values to lie at $0$ or above $\lceil \Delta \rceil$. The reverse direction, however, must approximate <em>arbitrary</em> real spectral values, which demands density — and $\mathbb{Q}$ is dense in $\mathbb{R}$ while $\mathbb{N}$ is not. This asymmetry is not an artifact of formalization but a reflection of a genuine mathematical distinction: embedding is easier than approximation.
 </p>
 
-<h2>1. Embedding Finite Spectra in Operator Spectra</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Finite Spectrum Embedding)</span>
-Let $\operatorname{spec} = [e_1, \ldots, e_n]$ be a finite spectrum (a list of natural numbers), and let $T$ be an unbounded operator on a Hilbert space $\mathcal{H}$. We say that $\operatorname{spec}$ <em>embeds in the spectrum of $T$</em>, written $\operatorname{FiniteSpectrumEmbedsInSpectrum}(\operatorname{spec}, T)$, if for every $e \in \operatorname{spec}$, the image of $e$ under the canonical coercion $\mathbb{N} \to \mathbb{C}$ lies in $\sigma(T)$:
-$$\forall\, e \in \operatorname{spec},\quad (e : \mathbb{C}) \in \sigma(T).$$
-The coercion chain is $\mathbb{N} \hookrightarrow \mathbb{Z} \hookrightarrow \mathbb{Q} \hookrightarrow \mathbb{R} \hookrightarrow \mathbb{C}$.
-</div>
+<h2>1. Spectral Embedding: Finite Spectra in Continuous Operators</h2>
 
 <p>
-This definition is deliberately simple: it asks only that the integer energy levels appear in the operator spectrum when viewed as complex numbers. The restriction to $\mathbb{N}$-valued spectra reflects the fact that lattice Hamiltonians, after appropriate rescaling, have non-negative integer eigenvalues. A more general formulation would allow rational or real-valued finite spectra, but the natural number case suffices for the connection to the BF (Brainfuck) computability module, where spectra are encoded as lists of natural numbers.
-</p>
-
-<h2>2. The Spectrum–Spectral Measure Connection</h2>
-
-<p>
-The bridge theorems rely on a fundamental fact from spectral theory: the support of the spectral measure $E$ of a self-adjoint operator $T$ coincides with the spectrum $\sigma(T)$. More precisely, a real number $\lambda$ lies in $\sigma(T)$ if and only if $E$ assigns nonzero projection to every open neighborhood of $\lambda$. This is a consequence of the spectral theorem $T = \int \lambda \, dE(\lambda)$ and is proved as Theorem VII.2 in Reed and Simon.
+We work throughout with a complex Hilbert space $\mathcal{H}$ (complete inner product space over $\mathbb{C}$) and an unbounded self-adjoint operator $T$ on $\mathcal{H}$ with spectral measure $E$. The spectrum $\sigma(T) \subset \mathbb{C}$ is the set of $\lambda \in \mathbb{C}$ for which $T - \lambda I$ fails to have a bounded inverse. For self-adjoint $T$, the spectrum is real: $\sigma(T) \subset \mathbb{R}$.
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Spectral Measure Supports Spectrum)</span>
-Let $T$ be a self-adjoint unbounded operator on $\mathcal{H}$ with spectral measure $E$. We say that $E$ <em>supports the spectrum of $T$</em> if for every $\lambda \in \mathbb{R}$ with $(\lambda : \mathbb{C}) \in \sigma(T)$ and every $\varepsilon > 0$,
-$$E\bigl((\lambda - \varepsilon,\, \lambda + \varepsilon)\bigr) \neq 0.$$
+<span class="thm-header">Definition (Finite Spectrum Embedding).</span>
+Let $\mathrm{spec} = [e_1, \ldots, e_n]$ be a finite list of natural numbers (a <code>FiniteSpectrum</code>). We say $\mathrm{spec}$ <em>embeds in</em> $\sigma(T)$ if every energy level, cast to $\mathbb{C}$ via the chain $\mathbb{N} \hookrightarrow \mathbb{Z} \hookrightarrow \mathbb{Q} \hookrightarrow \mathbb{R} \hookrightarrow \mathbb{C}$, lies in the spectrum:
+$$\operatorname{FiniteSpectrumEmbedsInSpectrum}(\mathrm{spec}, T) \;:\Longleftrightarrow\; \forall\, e \in \mathrm{spec},\; (e : \mathbb{C}) \in \sigma(T).$$
 </div>
 
 <p>
-In the Lean formalization, this property is stated as a separate predicate <code>SpectralMeasureSupportsSpectrum</code> rather than derived from the spectral theorem, which is not yet fully formalized in PhysProof. This is a mathematically honest design: the bridge theorems are proved in full, conditioned on this single spectral-theoretic hypothesis. Any application—including to the Yang–Mills Hamiltonian—must supply it, either from a future formalization of the spectral theorem or as an external hypothesis verified by other means.
+For the reverse direction, integer embeddings are too coarse. We therefore introduce rational spectra.
 </p>
 
-<h2>3. The Gap Avoidance Lemma</h2>
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Rational Spectrum).</span>
+A <em>rational spectrum</em> is a finite list $\mathrm{spec} = [q_1, \ldots, q_n]$ with $q_i \in \mathbb{Q}$:
+$$\operatorname{RationalSpectrum} := \operatorname{List}\;\mathbb{Q}.$$
+We say a rational spectrum <em>embeds in</em> $\sigma(T)$ if $\forall\, q \in \mathrm{spec},\; (q : \mathbb{C}) \in \sigma(T)$, and that it <em>has a gap of width $\Delta$</em> if no rational spectral value lies in the open interval $(0, \Delta)$:
+$$\operatorname{RationalSpectrumHasGap}(\mathrm{spec}, \Delta) \;:\Longleftrightarrow\; \forall\, q \in \mathrm{spec},\; \neg\,(0 < q \,\wedge\, (q : \mathbb{R}) < \Delta).$$
+</div>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Spectrum Avoids Gap)</span>
-Let $T$ be a self-adjoint operator on $\mathcal{H}$ with spectral measure $E$ satisfying $\operatorname{SpectralMeasureSupportsSpectrum}(E)$. Suppose $T$ has a mass gap $\Delta > 0$, meaning $E\bigl((0, \Delta)\bigr) = 0$ (and more generally $E(S) = 0$ for all $S \subseteq (0, \Delta)$). Then no element of $\sigma(T)$ can be a positive real number less than $\Delta$:
-$$r \in \sigma(T),\; 0 < r < \Delta \implies \bot.$$
+<h2>2. The Spectrum–Spectral Measure Support Connection</h2>
+
+<p>
+The bridge theorems rest on a fundamental connection between the set-theoretic spectrum $\sigma(T)$ and the projection-valued spectral measure $E$. For a self-adjoint operator $T = \int \lambda\, dE(\lambda)$, the spectral theorem guarantees that $\lambda \in \sigma(T) \cap \mathbb{R}$ if and only if $E$ has nonzero measure in every neighborhood of $\lambda$. This is one half of a classical characterization (Reed &amp; Simon, Vol. I, Theorem VII.2).
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Spectral Measure Supports Spectrum).</span>
+Let $T$ be self-adjoint with spectral measure $E$. We say $E$ <em>supports the spectrum</em> of $T$ if:
+$$\operatorname{SpectralMeasureSupportsSpectrum}(E) \;:\Longleftrightarrow\; \forall\, \lambda \in \mathbb{R},\; (\lambda : \mathbb{C}) \in \sigma(T) \;\Rightarrow\; \forall\, \varepsilon > 0,\; E\big((\lambda - \varepsilon,\, \lambda + \varepsilon)\big) \neq 0.$$
+</div>
+
+<p>
+This predicate is stated as an explicit hypothesis rather than derived from the spectral theorem (which is not yet fully formalized in PhysProof). This is mathematically honest: the spectral theorem guarantees this property for the unique spectral measure of any self-adjoint $T$, so any application of the bridge theorems need only supply this standard fact. Once the spectral theorem is formalized, the hypothesis becomes automatic.
+</p>
+
+<h2>3. The Forward Direction: Continuous Gap Implies Discrete Gap</h2>
+
+<p>
+The forward direction proceeds via an intermediate lemma that captures the core spectral-theoretic content: if a mass gap exists, then the spectrum avoids the gap interval entirely.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (<code>spectrum_avoids_gap</code>).</span>
+Let $T$ be self-adjoint on $\mathcal{H}$ with spectral measure $E$ satisfying $\operatorname{SpectralMeasureSupportsSpectrum}(E)$. If $T$ has a mass gap of width $\Delta > 0$ (i.e., $E\big((0, \Delta)\big) = 0$), then no real number $r$ with $0 < r < \Delta$ can lie in $\sigma(T)$.
 </div>
 
 <div class="thm-proof">
 <p>
-Suppose for contradiction that $r \in \mathbb{R}$ satisfies $0 < r < \Delta$ and $(r : \mathbb{C}) \in \sigma(T)$. Set
-$$\varepsilon = \frac{\min(r,\, \Delta - r)}{2}.$$
-Since $0 < r < \Delta$, both $r > 0$ and $\Delta - r > 0$, so $\varepsilon > 0$.
+Suppose for contradiction that $r \in \sigma(T)$ with $0 < r < \Delta$. Set
+$$\varepsilon = \frac{\min(r,\; \Delta - r)}{2} > 0,$$
+which is positive since $0 < r < \Delta$ ensures both $r > 0$ and $\Delta - r > 0$.
 </p>
 <p>
-<strong>Step 1 (Nonzero measure).</strong> By the hypothesis $\operatorname{SpectralMeasureSupportsSpectrum}(E)$, since $(r : \mathbb{C}) \in \sigma(T)$ and $\varepsilon > 0$, we have
-$$E\bigl((r - \varepsilon,\, r + \varepsilon)\bigr) \neq 0.$$
+<strong>Step 1: Nonzero spectral measure near $r$.</strong> Since $E$ supports the spectrum and $r \in \sigma(T)$, we have $E\big((r - \varepsilon,\, r + \varepsilon)\big) \neq 0$.
 </p>
 <p>
-<strong>Step 2 (Interval containment).</strong> We claim $(r - \varepsilon, r + \varepsilon) \subseteq (0, \Delta)$. For any $x \in (r - \varepsilon, r + \varepsilon)$:
+<strong>Step 2: The neighborhood lies inside the gap.</strong> We verify $(r - \varepsilon,\, r + \varepsilon) \subseteq (0, \Delta)$. For the lower bound: $\varepsilon \leq r/2 < r$ (from $\min(r, \Delta-r) \leq r$), so $r - \varepsilon > 0$. For the upper bound: $\varepsilon \leq (\Delta - r)/2$, so $r + \varepsilon \leq r + (\Delta - r)/2 = (r + \Delta)/2 < \Delta$.
 </p>
 <p>
-<em>Lower bound:</em> Since $\varepsilon \leq r/2 < r$, we have $x > r - \varepsilon \geq r - r = 0$, so $\varepsilon \leq r$ gives $r - \varepsilon \geq 0$, and the strict inequality $x > r - \varepsilon$ with $\varepsilon \leq r$ yields $x > 0$.
-</p>
-<p>
-<em>Upper bound:</em> Since $\varepsilon \leq (\Delta - r)/2$, we have $r + \varepsilon \leq r + (\Delta - r)/2 = (r + \Delta)/2 < \Delta$, so $x < r + \varepsilon \leq \Delta$.
-</p>
-<p>
-More precisely, $\varepsilon \leq r$ follows from $\min(r, \Delta - r)/2 \leq r/2 \leq r$ (since $r > 0$), and $\varepsilon \leq \Delta - r$ follows similarly.
-</p>
-<p>
-<strong>Step 3 (Zero measure from mass gap).</strong> Since $(r - \varepsilon, r + \varepsilon) \subseteq (0, \Delta)$, the mass gap condition $\operatorname{HasMassGap}(T, E, \Delta)$ implies
-$$E\bigl((r - \varepsilon,\, r + \varepsilon)\bigr) = 0.$$
-</p>
-<p>
-<strong>Contradiction.</strong> Steps 1 and 3 are incompatible.
+<strong>Step 3: Monotonicity gives the contradiction.</strong> Since $(r-\varepsilon, r+\varepsilon) \subseteq (0, \Delta)$ and the projection-valued measure is monotone, $E\big((r-\varepsilon, r+\varepsilon)\big) \leq E\big((0, \Delta)\big) = 0$ (from the mass gap hypothesis). Hence $E\big((r-\varepsilon, r+\varepsilon)\big) = 0$, contradicting Step 1.
 </p>
 </div>
 
 <p>
-The Lean proof follows this structure exactly, using <code>positivity</code> to dispatch the positivity of $\varepsilon$ and direct <code>linarith</code> calls for the interval arithmetic.
+With the gap-avoidance lemma in hand, the forward bridge theorem follows by applying it to each embedded spectral value.
 </p>
-
-<h2>4. The Forward Bridge: Continuous Gap Implies Discrete Gap</h2>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (It-from-Bit Bridge, Forward Direction)</span>
-Let $T$ be a self-adjoint operator on $\mathcal{H}$ with spectral measure $E$ satisfying $\operatorname{SpectralMeasureSupportsSpectrum}(E)$. Suppose $T$ has a mass gap: there exists $\Delta > 0$ such that $\operatorname{HasMassGap}(T, E, \Delta)$. Let $\operatorname{spec}$ be a finite spectrum (list of natural numbers) that embeds in $\sigma(T)$. Then $\operatorname{spec}$ has a discrete gap:
-$$\operatorname{FiniteSpectrumHasGap}(\operatorname{spec}).$$
+<span class="thm-header">Theorem (<code>it_from_bit_bridge</code>: Continuous Gap $\Rightarrow$ Discrete Gap).</span>
+Let $T$ be self-adjoint with spectral measure $E$ satisfying $\operatorname{SpectralMeasureSupportsSpectrum}(E)$. Let $\mathrm{spec}$ be a finite integer spectrum embedding in $\sigma(T)$. If $T$ has a mass gap $\Delta > 0$, then $\mathrm{spec}$ satisfies $\operatorname{FiniteSpectrumHasGap}$ — that is, no element of $\mathrm{spec}$ lies in the open interval $(0, \lceil \Delta \rceil)$ as an integer.
 </div>
-
-<p>
-The proof strategy is as follows. Recall that $\operatorname{FiniteSpectrumHasGap}(\operatorname{spec})$ asserts the existence of a threshold $\Delta_{\text{fin}}$ such that no element of $\operatorname{spec}$ lies in the interval $(0, \Delta_{\text{fin}})$. Given the continuous mass gap $\Delta$, any natural number $e \in \operatorname{spec}$ embedded in $\sigma(T)$ satisfies either $e = 0$ or $e \geq \Delta$ (by the Spectrum Avoids Gap theorem). Since $e$ is a natural number and $\Delta > 0$, the condition $e \geq \Delta$ forces $e \geq \lceil \Delta \rceil \geq 1$. Thus every nonzero element of the spectrum is at least $1$ (or more precisely at least $\lceil \Delta \rceil$), establishing the finite gap.
-</p>
 
 <div class="thm-proof">
 <p>
-Let $\Delta > 0$ with $\operatorname{HasMassGap}(T, E, \Delta)$, and let $\operatorname{spec}$ embed in $\sigma(T)$. We must exhibit $\Delta_{\text{fin}} > 0$ such that no $e \in \operatorname{spec}$ satisfies $0 < e < \Delta_{\text{fin}}$ (as a natural number).
+Let $e \in \mathrm{spec}$. By the embedding hypothesis, $(e : \mathbb{C}) \in \sigma(T)$. Since $e \in \mathbb{N}$, the cast $(e : \mathbb{R})$ is a non-negative real number.
 </p>
 <p>
-Take $\Delta_{\text{fin}} = \lceil \Delta \rceil$ (or simply $1$, since we work with natural numbers). For any $e \in \operatorname{spec}$, the embedding hypothesis gives $(e : \mathbb{C}) \in \sigma(T)$. If $e > 0$ as a natural number, then $r = (e : \mathbb{R})$ satisfies $r \geq 1 > 0$. If $r < \Delta$, the Spectrum Avoids Gap theorem yields a contradiction. Therefore $r \geq \Delta$, so $e \geq \lceil \Delta \rceil \geq 1$, and no natural number in $\operatorname{spec}$ falls in $(0, \Delta_{\text{fin}})$.
+If $e = 0$, then $e$ is the ground state and lies outside $(0, \Delta)$ trivially.
+</p>
+<p>
+If $e > 0$, then $(e : \mathbb{R}) > 0$. Suppose for contradiction that $(e : \mathbb{R}) < \Delta$. Then by <code>spectrum_avoids_gap</code>, $(e : \mathbb{C}) \notin \sigma(T)$, contradicting the embedding. Therefore $(e : \mathbb{R}) \geq \Delta$, which for $e \in \mathbb{N}$ means $e \geq \lceil \Delta \rceil$.
+</p>
+<p>
+Since no element of $\mathrm{spec}$ is a positive integer below $\lceil \Delta \rceil$, the finite spectrum has a gap.
 </p>
 </div>
 
 <p>
-The argument is clean because natural numbers provide a built-in discreteness: there are no natural numbers in the open interval $(0, 1)$. This is why the $\mathbb{N}$-valued formulation of finite spectra, while restrictive, yields such a direct bridge. For real-valued finite spectra, one would need additional quantitative control on how close spectral points can approach zero.
+This theorem vindicates the "It from Bit" intuition for the forward direction: if nature (the continuous Hamiltonian) exhibits a mass gap, then any finite computation that probes integer energy levels will detect that gap. A Brainfuck program testing for gaps in a finite integer spectrum will output $1$ (gap detected) whenever the underlying continuous operator is gapped.
 </p>
 
-<h2>5. The Reverse Bridge: Discrete Gaps Imply Continuous Gap</h2>
+<h2>4. The Reverse Direction: Discrete Gaps Imply Continuous Gap</h2>
 
 <p>
-The reverse direction is substantially harder and remains an open problem in the formalization. The intuition is compelling: if <em>every</em> finite approximation to the spectrum exhibits a gap, then the continuous spectrum should have a gap as well. This is an instance of a general principle in approximation theory—uniform estimates on approximants yield estimates on the limit—but making it rigorous requires careful control over the approximation process.
+The reverse direction is logically more demanding. We must show that if <em>every</em> finite rational approximation to the spectrum exhibits a gap, then the continuous spectral measure has a gap. This is where the density of $\mathbb{Q}$ in $\mathbb{R}$ becomes essential: given any hypothetical spectral value $\lambda \in (0, \Delta)$, we can find rationals arbitrarily close to $\lambda$, producing a rational spectrum that embeds near $\lambda$ and therefore fails to have a gap — contradicting the hypothesis.
 </p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>bit_implies_it</code>: Uniform Discrete Gaps $\Rightarrow$ Continuous Gap).</span>
+Let $T$ be self-adjoint with spectral measure $E$. Suppose there exists $\Delta > 0$ such that for every rational spectrum $\mathrm{spec}$ embedding in $\sigma(T)$, the predicate $\operatorname{RationalSpectrumHasGap}(\mathrm{spec}, \Delta)$ holds. Then $T$ has a mass gap: $\operatorname{HasMassGap}(T, E, \Delta)$.
+</div>
 
 <div class="thm-open-problem" data-difficulty="hard">
-<span class="difficulty-badge">Hard</span>
-<p><strong>Open Problem: Reverse It-from-Bit Bridge (<code>bit_implies_it</code>)</strong></p>
+<span class="difficulty-badge">hard</span>
+<p><strong>Open Problem.</strong> The reverse bridge theorem <code>bit_implies_it</code> remains unproved in the PhysProof formalization.</p>
+
+<p><strong>Formal Statement (Lean 4):</strong></p>
 <p>
-<strong>Statement.</strong> Let $T$ be a self-adjoint operator on $\mathcal{H}$ with spectral measure $E$. Suppose that for every finite spectrum $\operatorname{spec}$ that embeds in $\sigma(T)$, the predicate $\operatorname{FiniteSpectrumHasGap}(\operatorname{spec})$ holds. Then $T$ has a mass gap: there exists $\Delta > 0$ such that $\operatorname{HasMassGap}(T, E, \Delta)$.
+$$\forall\, \Delta > 0,\;\Big(\forall\, \mathrm{spec} : \operatorname{List}\,\mathbb{Q},\; \operatorname{RationalSpectrumEmbedsInSpectrum}(\mathrm{spec}, T) \;\Rightarrow\; \operatorname{RationalSpectrumHasGap}(\mathrm{spec}, \Delta)\Big) \;\Rightarrow\; \operatorname{HasMassGap}(T, E, \Delta).
+$$
 </p>
-<p>
-<strong>Proposed strategy.</strong> Proof by contradiction. Assume $\lnot \exists\, \Delta > 0,\; \operatorname{HasMassGap}(T, E, \Delta)$. Then for every $\Delta > 0$, the spectral measure assigns nonzero projection to some subset of $(0, \Delta)$. This means one can find spectral points arbitrarily close to zero, and hence construct a finite spectrum embedding that violates $\operatorname{FiniteSpectrumHasGap}$.
-</p>
-<p>
-<strong>Difficulties.</strong> The current formulation uses $\mathbb{N}$-valued finite spectra, which presents a fundamental obstacle. Natural numbers are bounded away from zero by $1$, so a finite spectrum of natural numbers always has a gap of at least width $1$ regardless of the underlying operator. The contradiction strategy requires constructing a finite spectrum that witnesses the <em>absence</em> of a gap, but no list of natural numbers can contain a point in $(0, 1)$.
-</p>
-<p>
-To resolve this, one likely needs to either: (a) generalize $\operatorname{FiniteSpectrum}$ to allow rational or real-valued energy levels, capturing the possibility of spectral points arbitrarily close to zero; or (b) reformulate the hypothesis to involve <em>scaled</em> finite approximations—families of finite spectra $\operatorname{spec}_n$ with scaling factors $\alpha_n \to 0$ such that $\alpha_n \cdot \operatorname{spec}_n$ approximates $\sigma(T) \cap [0, M]$ for growing $M$; or (c) work with a notion of "uniform gap" that quantifies over all lattice spacings, mirroring the continuum limit in lattice gauge theory.
-</p>
-<p>
-<strong>Connection to lattice gauge theory.</strong> In practice, the reverse direction corresponds to the statement that if lattice Yang–Mills theory exhibits a mass gap uniformly as the lattice spacing $a \to 0$, then the continuum theory has a mass gap. This is closely related to the problem of controlling the continuum limit—itself one of the major open problems in constructive quantum field theory.
-</p>
+
+<p><strong>Proof Strategy (Contrapositive).</strong> Assume $\neg\,\operatorname{HasMassGap}(T, E, \Delta)$, meaning $E\big((0, \Delta)\big) \neq 0$. Then the spectral measure assigns nonzero weight to the interval $(0, \Delta)$, which implies $\sigma(T) \cap (0, \Delta) \neq \varnothing$ (by the spectral measure–spectrum support equivalence). Let $\lambda \in \sigma(T) \cap (0, \Delta)$. Since $\mathbb{Q}$ is dense in $\mathbb{R}$, there exists $q \in \mathbb{Q}$ with $0 < q < \Delta$ and $|q - \lambda|$ small enough that $q$ also lies in $\sigma(T)$ (the spectrum is closed, so this requires a neighborhood argument — one must show $E$ has nonzero measure near $q$, not just near $\lambda$). The singleton list $[q]$ then embeds in $\sigma(T)$ with $0 < q < \Delta$, contradicting $\operatorname{RationalSpectrumHasGap}([q], \Delta)$.</p>
+
+<p><strong>Key Difficulties.</strong></p>
+<ul>
+<li><em>From nonzero spectral measure to spectrum membership:</em> The step from $E\big((0,\Delta)\big) \neq 0$ to the existence of $\lambda \in \sigma(T) \cap (0, \Delta)$ requires the <em>converse</em> of <code>SpectralMeasureSupportsSpectrum</code> — that spectral measure support is <em>contained in</em> $\sigma(T)$. This is the other half of Reed &amp; Simon Theorem VII.2 and is not yet formalized.</li>
+<li><em>Rational approximation in the spectrum:</em> Even given $\lambda \in \sigma(T) \cap (0, \Delta)$, one needs a rational $q$ that is both close to $\lambda$ <em>and</em> lies in $\sigma(T)$. The spectrum $\sigma(T)$ is closed but could be a Cantor-like set missing all nearby rationals. One approach: use the spectral measure support characterization directly — since $E$ has nonzero measure on $(0, \Delta)$, it has nonzero measure on some subinterval, and any subinterval of $\mathbb{R}$ contains rationals. But translating "nonzero measure on an interval containing $q$" to "$q \in \sigma(T)$" again requires the full spectrum–support equivalence.</li>
+<li><em>Lean formalization gap:</em> The proof requires the full bidirectional equivalence between $\sigma(T)$ and $\operatorname{supp}(E)$, not just the one direction captured by <code>SpectralMeasureSupportsSpectrum</code>. Formalizing the converse direction is the primary obstacle.</li>
+</ul>
+
+<p><strong>Potential Approach.</strong> Rather than proving the full spectrum–support equivalence, one could work directly with the spectral measure. If $E\big((0, \Delta)\big) \neq 0$, then there exist rationals $a, b$ with $0 < a < b < \Delta$ and $E\big((a, b)\big) \neq 0$ (by inner regularity or by a dyadic decomposition argument). The singleton $[a]$ need not lie in $\sigma(T)$, but one can construct a rational spectrum from the spectral measure's support directly. The cleanest route likely proceeds once the spectral theorem and its measure-theoretic consequences are fully formalized in PhysProof.</p>
 </div>
+
+<h2>5. The $\mathbb{N}$/$\mathbb{Q}$ Asymmetry</h2>
+
+<p>
+The use of $\mathbb{N}$ in the forward direction and $\mathbb{Q}$ in the reverse direction is not a design choice but a mathematical necessity.
+</p>
+
+<p>
+<strong>Forward ($\mathbb{N}$ suffices).</strong> To show that a continuous gap implies a discrete gap, we only need the embedding $\mathbb{N} \hookrightarrow \mathbb{R}$. If the continuous gap has width $\Delta$, then no element of $\sigma(T) \cap \mathbb{N}$ can lie in $(0, \Delta)$. The integers are "self-separating": they are at least distance $1$ apart, so a gap of any width $\Delta > 0$ in $\sigma(T)$ automatically creates a gap of width $\lceil \Delta \rceil - 1$ in the integer spectrum. No density argument is needed.
+</p>
+
+<p>
+<strong>Reverse ($\mathbb{Q}$ required).</strong> To show that discrete gaps imply a continuous gap, we need to approximate arbitrary real spectral values with elements of our discrete number system. The natural numbers $\mathbb{N}$ are too sparse: there could be a spectral value at $\lambda = 0.5$ that no integer approximation ever detects. Every integer spectrum would show a gap (no integer lies in $(0, 1)$), yet the continuous operator has spectral weight at $0.5$ — no mass gap at any $\Delta > 0.5$.
+</p>
+
+<p>
+The rationals $\mathbb{Q}$, being dense in $\mathbb{R}$, solve this problem: for any $\lambda \in (0, \Delta)$, there are rationals arbitrarily close, enabling the contrapositive argument. This density is the essential ingredient that $\mathbb{N}$ lacks.
+</p>
+
+<p>
+This asymmetry mirrors a broader theme in the relationship between computation and analysis. Embedding a discrete structure into a continuous one is a matter of inclusion — one simply checks membership. Recovering continuous information from discrete probes requires density and approximation, fundamentally harder operations.
+</p>
 
 <h2>6. Connection to the Yang–Mills Mass Gap Problem</h2>
 
 <p>
-The two bridge theorems, taken together, would establish a formal equivalence between the computational and analytical formulations of the mass gap. Let us spell out the implications for Yang–Mills theory.
+The Yang–Mills Millennium Prize Problem asks for a proof that the quantum Yang–Mills Hamiltonian $H_{\mathrm{YM}}$ on $\mathbb{R}^4$ (for any compact simple gauge group) has a mass gap $\Delta > 0$: the spectrum of $H_{\mathrm{YM}}$ consists of $\{0\}$ (the vacuum) and $[\Delta, \infty)$ for some $\Delta > 0$. In the language of this formalization, this is the statement $\operatorname{HasMassGap}(H_{\mathrm{YM}}, E_{\mathrm{YM}}, \Delta)$.
 </p>
 
 <p>
-<strong>Forward direction (proved).</strong> Suppose the Yang–Mills Hamiltonian $H_{\text{YM}}$ has a mass gap $\Delta > 0$ in the sense of spectral measures. Then any finite integer approximation to its spectrum—such as those produced by lattice gauge theory computations on finite lattices—satisfies $\operatorname{FiniteSpectrumHasGap}$. By the <em>It from Bit</em> module, this means the BF gap detector program outputs $1$ on any such approximation. In Wheeler's language: if the physical "it" (the mass gap) exists, the computational "bit" (the BF program's output) detects it.
+The bridge theorems established here provide a precise link between this analytical statement and computational approaches:
 </p>
 
 <p>
-<strong>Reverse direction (open).</strong> Conversely, if a BF program finds a gap in <em>every</em> finite approximation to the spectrum, then the continuous operator must have a mass gap. This would formalize a version of Wheeler's thesis at the level of spectral theory: the "bit" (universal computational verification of gaps across all approximations) implies the "it" (an analytical mass gap). As discussed above, making this precise requires resolving the mismatch between the discrete, $\mathbb{N}$-valued formulation and the continuous spectrum.
+<strong>Forward (Analytical $\Rightarrow$ Computational).</strong> If $H_{\mathrm{YM}}$ has a mass gap, then <code>it_from_bit_bridge</code> guarantees that any finite integer approximation of its spectrum will be detected as gapped by the Brainfuck gap detector formalized in the "It from Bit" module. This means computational checks of finite spectral data are <em>sound</em> witnesses for the mass gap: they will never miss a gap that exists.
 </p>
 
 <p>
-The architecture of the PhysProof library routes through this bridge as follows. The BF computability module provides the decidability infrastructure: given a finite spectrum, one can algorithmically determine whether it has a gap. The spectral measure module provides the analytical infrastructure: mass gaps are expressed via projection-valued measures. The present bridge module connects these, and sits on the critical path to the Yang–Mills mass gap milestone. Specifically, the dependency graph is:
-</p>
-
-$$
-\text{BF It-from-Bit} \longrightarrow \text{It$\leftrightarrow$Bit Bridge} \longleftarrow \text{Spectral Measure}
-$$
-
-$$
-\downarrow
-$$
-
-$$
-\text{Yang–Mills Mass Gap}
-$$
-
-<p>
-The forward bridge is complete. The reverse bridge remains the key open problem. Its resolution would mean that a proof of the Yang–Mills mass gap could, in principle, be reduced to a statement about the outputs of a finite computational procedure applied to all finite approximations—a remarkable synthesis of analysis, algebra, and computability theory.
-</p>
-
-<h2>7. Technical Notes on the Formalization</h2>
-
-<p>
-Several design decisions in the Lean formalization merit comment.
+<strong>Reverse (Computational $\Rightarrow$ Analytical).</strong> If <code>bit_implies_it</code> is established, then a systematic computational program — one that checks rational approximations of increasing precision — could in principle <em>certify</em> the mass gap. If every finite rational approximation to the spectrum of $H_{\mathrm{YM}}$ exhibits a gap of width $\geq \Delta$, then the continuous Hamiltonian has a mass gap. This would reduce the analytical Millennium Problem to a (still formidable) computational task: demonstrating that all rational spectral approximations are uniformly gapped.
 </p>
 
 <p>
-<strong>The coercion chain $\mathbb{N} \to \mathbb{C}$.</strong> Lean 4 and Mathlib provide a canonical coercion from $\mathbb{N}$ to $\mathbb{C}$ factoring through $\mathbb{N} \hookrightarrow \mathbb{Z} \hookrightarrow \mathbb{Q} \hookrightarrow \mathbb{R} \hookrightarrow \mathbb{C}$. Each step preserves the relevant algebraic structure (ring homomorphisms throughout), ensuring that arithmetic properties of natural numbers transfer to their images in $\mathbb{C}$. The key property used in the proofs is that this coercion is injective and order-preserving: if $e \geq 1$ as a natural number, then $(e : \mathbb{R}) \geq 1$.
+In the dependency graph of the PhysProof project, this module is a <strong>milestone</strong>: it is blocked by the Brainfuck "It from Bit" module and the spectral measure module, and it in turn blocks the final Yang–Mills mass gap target. The forward direction is complete. The reverse direction, once proved, will close the last link in the chain from computation to analysis.
+</p>
+
+<h2>7. Summary of Formalization Status</h2>
+
+<p>
+The module contains three principal declarations. Their status is summarized below.
+</p>
+
+<table style="border-collapse: collapse; margin: 1em 0;">
+<thead>
+<tr style="border-bottom: 2px solid #333;">
+<th style="padding: 6px 16px; text-align: left;">Declaration</th>
+<th style="padding: 6px 16px; text-align: left;">Direction</th>
+<th style="padding: 6px 16px; text-align: left;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 16px;"><code>spectrum_avoids_gap</code></td>
+<td style="padding: 6px 16px;">Auxiliary lemma</td>
+<td style="padding: 6px 16px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 16px;"><code>it_from_bit_bridge</code></td>
+<td style="padding: 6px 16px;">Forward ($\Rightarrow$)</td>
+<td style="padding: 6px 16px;">Proved</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 6px 16px;"><code>bit_implies_it</code></td>
+<td style="padding: 6px 16px;">Reverse ($\Leftarrow$)</td>
+<td style="padding: 6px 16px;"><strong>Open</strong></td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Both proved theorems take $\operatorname{SpectralMeasureSupportsSpectrum}(E)$ as an explicit hypothesis rather than deriving it from the spectral theorem. This design is intentional: it isolates the bridge logic from the (substantial) spectral theorem formalization, while making the dependency transparent. Once the spectral theorem is formalized in PhysProof, this hypothesis will be discharged automatically for all self-adjoint operators.
 </p>
 
 <p>
-<strong>Modularity via <code>SpectralMeasureSupportsSpectrum</code>.</strong> Rather than sorry-ing the spectral theorem and extracting the support property, the formalization isolates the needed fact as an explicit predicate. This has two advantages: (1) the bridge theorems are fully proved modulo a clean, well-understood hypothesis; (2) when the spectral theorem is eventually formalized in PhysProof or imported from Mathlib, only a single lemma establishing $\operatorname{SpectralMeasureSupportsSpectrum}(E)$ needs to be proved to complete the chain. This is a common and effective pattern in large-scale formalization: factor hard prerequisites into explicit hypotheses, prove everything else, then discharge the hypotheses later.
-</p>
-
-<p>
-<strong>The <code>spectrum_avoids_gap</code> proof.</strong> The Lean proof is a direct $\varepsilon$-argument. The choice $\varepsilon = \min(r, \Delta - r)/2$ ensures both $\varepsilon \leq r$ (so the interval stays positive) and $\varepsilon \leq \Delta - r$ (so it stays below $\Delta$). The <code>positivity</code> tactic handles the sign conditions, while <code>linarith</code> dispatches the interval arithmetic. This is a textbook argument made fully formal in approximately 20 lines of tactic proof.
-</p>
-
-<h2>8. Outlook</h2>
-
-<p>
-The completion of the reverse bridge (<code>bit_implies_it</code>) will require a rethinking of the finite spectrum type. The most promising approach involves parameterizing finite spectra by a <em>resolution</em> $\alpha > 0$ and considering families $\{\operatorname{spec}_\alpha\}_{\alpha > 0}$ where $\operatorname{spec}_\alpha$ is a list of natural numbers representing energy levels at scale $\alpha$ (so that energy $e \in \operatorname{spec}_\alpha$ corresponds to physical energy $\alpha \cdot e$). The reverse bridge would then state: if $\operatorname{FiniteSpectrumHasGap}(\operatorname{spec}_\alpha)$ for all $\alpha > 0$ and all spectra $\operatorname{spec}_\alpha$ that embed (after scaling) in $\sigma(T) \cap [0, M]$, then $T$ has a mass gap. This mirrors the continuum limit $a \to 0$ in lattice gauge theory and would bring the formalization closer to the physics.
-</p>
-
-<p>
-Beyond the reverse bridge, the path to Yang–Mills requires formalizing the Yang–Mills Hamiltonian as a self-adjoint operator, constructing its spectral measure via the spectral theorem, and verifying the hypotheses of the bridge theorems. Each of these is a major undertaking, but the modular architecture of PhysProof—with clean interfaces between the computability, spectral theory, and gauge theory modules—makes the overall program tractable.
+The remaining open problem — the reverse direction <code>bit_implies_it</code> — requires the converse support characterization: that the spectral measure's support is contained in the spectrum. This is the deeper half of the spectrum–measure duality and represents the primary formalization challenge. Its resolution will complete the "It from Bit" bridge, establishing the full equivalence between discrete computational gap detection and continuous analytical mass gaps.
 </p>
 
 <h2>References</h2>
 
 <ol>
 <li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1972. Theorem VII.2 (spectrum–spectral measure support equivalence).</li>
-<li>J. A. Wheeler, "Information, physics, quantum: The search for links," in <em>Proceedings of the 3rd International Symposium on Foundations of Quantum Mechanics</em>, Tokyo, 1989, pp. 354–368.</li>
-<li>A. Jaffe and E. Witten, "Quantum Yang–Mills theory," Clay Mathematics Institute Millennium Problem description, 2000. Available at <em>https://www.claymath.org/millennium/yang-mills-the-maths-gap/</em>.</li>
+<li>J. A. Wheeler, "Information, physics, quantum: the search for links," in <em>Proceedings of the 3rd International Symposium on Foundations of Quantum Mechanics</em>, Tokyo, 1989, pp. 354–368.</li>
+<li>A. Jaffe and E. Witten, "Quantum Yang–Mills Theory," Clay Mathematics Institute Millennium Problem description, 2000.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

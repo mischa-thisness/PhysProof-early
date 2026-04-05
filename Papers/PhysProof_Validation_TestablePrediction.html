@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestablePrediction Typeclass — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The <code>TestablePrediction</code> Typeclass: Formalizing Popper's Falsifiability Criterion in Lean 4</h2>
+
+<p>
+Scientific theories earn their status not by being proved true, but by exposing themselves to refutation. This insight — the demarcation criterion Karl Popper articulated in <em>The Logic of Scientific Discovery</em> — distinguishes empirical science from metaphysics: a theory is scientific if and only if it makes predictions that could, in principle, be contradicted by observation. Yet for all its philosophical centrality, falsifiability is rarely given a formal mathematical treatment. The PhysProof library rectifies this by encoding the theory-versus-experiment pattern as a Lean 4 typeclass, reducing the entire logic of testable predictions to two data fields and a single application of modus tollens.
+</p>
+
+<p>
+The motivation is both conceptual and practical. Across the PhysProof codebase, a recurring structure appears: Bell tests compare a measured correlation coefficient against quantum mechanical bounds; Bekenstein tests compare observed black hole entropy against the area-law bound; spectral measurements compare observed particle masses against theoretical spectral gaps. In each case, the pattern is identical — a theoretical bound (a subset of $\mathbb{R}$), an experimental measurement (a real number with uncertainty), and a consistency check (the measurement interval lies within the bound). Before the <code>TestablePrediction</code> typeclass, each of these validation files needed its own bespoke falsification lemma. After it, a single generic theorem suffices for all instances: past, present, and future.
+</p>
+
+<p>
+The design philosophy is deliberately minimal. The typeclass carries exactly two fields — the bound and the measurement — with consistency defined as a derived predicate rather than a third field. This ensures that every instance computes consistency in exactly the same way, eliminating the possibility of per-experiment definitional drift. Metadata such as experiment names, citations, and DOIs live in the <code>Measurement</code> structure, not in the typeclass, keeping the abstraction clean. The connection to the Yang–Mills millennium problem is direct: the eventual mass gap claim will itself be a <code>TestablePrediction</code> instance, with the theoretical bound $(0, \infty)$ and the measurement drawn from lattice QCD glueball mass simulations.
+</p>
+
+<h2>1. Preliminaries: Measurements and Consistency</h2>
+
+<p>
+The <code>TestablePrediction</code> typeclass rests on two prior definitions from the PhysProof validation infrastructure. We recall them here for completeness before stating the main constructions.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Measurement).</span>
+A <em>measurement</em> is a record consisting of:
+<ul>
+<li>A real-valued <em>central value</em> $v \in \mathbb{R}$,</li>
+<li>A non-negative <em>uncertainty</em> $u \geq 0$,</li>
+<li>Metadata fields (experiment name, source, DOI, year, physical dimension).</li>
+</ul>
+The <em>uncertainty interval</em> of a measurement $(v, u)$ is the closed interval $[v - u,\; v + u]$.
+</div>
+
+<p>
+The uncertainty interval captures the epistemic content of a measurement: we do not know the true value of the observable, but we are confident it lies within this range. The non-negativity constraint on $u$ is a field-level proof obligation in Lean, ensuring that uncertainty intervals are always well-formed (i.e., non-empty).
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Consistency with a Bound).</span>
+A measurement $(v, u)$ is <em>consistent with</em> a set $B \subseteq \mathbb{R}$ if its uncertainty interval is contained in $B$:
+$$
+\operatorname{consistentWith}(v, u, B) \;\stackrel{\text{def}}{=}\; [v - u,\; v + u] \subseteq B.
+$$
+</div>
+
+<p>
+Containment of the full interval — not merely the central value — is the correct notion of consistency. A measurement with $v \in B$ but $v + u \notin B$ would indicate that the theory's prediction is <em>not</em> safely confirmed: the true value might lie outside the bound. This mirrors standard experimental physics practice, where agreement between theory and experiment is always assessed at the level of confidence intervals.
+</p>
+
+<h2>2. The Typeclass</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (TestablePrediction).</span>
+Let $\alpha$ be a type (serving as a phantom label for the experiment). A <em>testable prediction</em> indexed by $\alpha$ consists of:
+<ol>
+<li>A <em>theoretical bound</em> $B_\alpha \subseteq \mathbb{R}$, representing the set of values the theory permits for the observable,</li>
+<li>A <em>measurement</em> $m_\alpha = (v_\alpha, u_\alpha)$, representing the experimentally observed value with uncertainty.</li>
+</ol>
+In Lean 4, this is rendered as a typeclass:
+$$
+\texttt{class TestablePrediction} \;(\alpha : \texttt{Type*}) \;\texttt{where}
+$$
+$$
+\quad \operatorname{theoreticalBound} : \operatorname{Set} \mathbb{R}
+$$
+$$
+\quad \operatorname{measurement} : \operatorname{Measurement}
+$$
+</div>
+
+<p>
+The use of a phantom type parameter $\alpha$ is a standard Lean/Haskell idiom for tagging typeclass instances without carrying runtime data. Each experiment defines an empty inductive type — <code>inductive BellExperiment : Type</code>, <code>inductive BekensteinExperiment : Type</code>, etc. — and provides a <code>TestablePrediction</code> instance for that type. The typeclass resolution mechanism then selects the appropriate bound and measurement whenever the phantom type is in scope.
+</p>
+
+<p>
+A key design decision (D-01 in the module documentation) is that consistency is <em>not</em> a field of the typeclass. Instead, it is a derived definition:
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (isConsistent).</span>
+A testable prediction indexed by $\alpha$ is <em>consistent</em> if the measurement is consistent with the theoretical bound:
+$$
+\operatorname{isConsistent}_\alpha \;\stackrel{\text{def}}{=}\; \operatorname{consistentWith}(m_\alpha,\; B_\alpha) \;\equiv\; [v_\alpha - u_\alpha,\; v_\alpha + u_\alpha] \subseteq B_\alpha.
+$$
+</div>
+
+<p>
+Making consistency a derived definition rather than a stored field has a critical benefit: it guarantees definitional equality across all instances. If consistency were a field, different instances could in principle supply different notions of consistency, defeating the purpose of the abstraction. As a derived <code>def</code>, every instance automatically inherits the same consistency criterion — interval containment — with no room for deviation.
+</p>
+
+<h2>3. The Falsification Theorem</h2>
+
+<p>
+The central result of this module is the generic falsification theorem. In prose: if a theory $T$ implies that a certain testable prediction is consistent, but the prediction is in fact inconsistent with observation, then the theory $T$ is false. This is modus tollens — $((T \to P) \wedge \neg P) \to \neg T$ — wearing a physics-meaningful name.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (TestablePrediction.falsify).</span>
+Let $\alpha$ be a type equipped with a <code>TestablePrediction</code> instance, and let $T$ be a proposition. Suppose:
+<ol>
+<li>$h_{\text{theory}} : T \to \operatorname{isConsistent}_\alpha$ &emsp; (the theory implies consistency),</li>
+<li>$h_{\text{violation}} : \neg\, \operatorname{isConsistent}_\alpha$ &emsp; (the measurement violates the bound).</li>
+</ol>
+Then $\neg\, T$.
+</div>
+
+<div class="thm-proof">
+<span class="thm-header">Proof.</span>
+This is an immediate application of modus tollens. We have the implication $T \to \operatorname{isConsistent}_\alpha$ and the negation $\neg\, \operatorname{isConsistent}_\alpha$. Applying <code>mt</code> (modus tollens) to these two hypotheses yields $\neg\, T$. In the Lean source, the proof is the single term:
+$$
+\texttt{mt}\; h_{\text{theory}}\; h_{\text{violation}}.
+$$
+</div>
+
+<p>
+The theorem's simplicity is the point. The intellectual work lies not in the proof — modus tollens has been known for millennia — but in the <em>abstraction</em> that makes a single proof serve all experiments. Before this typeclass, every validation file in PhysProof carried its own falsification lemma: <code>BellTest.falsify</code>, <code>BekensteinTest.falsify</code>, <code>SpectralTest.falsify</code>, each proved by the same one-line <code>mt</code> application. The <code>TestablePrediction</code> typeclass eliminates this per-experiment boilerplate entirely. Adding a new experiment to PhysProof now requires only defining a phantom type and providing a two-field instance; the falsification theorem comes for free.
+</p>
+
+<h2>4. Instantiation: A Worked Example</h2>
+
+<p>
+To verify that the typeclass mechanism works correctly, the module includes a toy example. Consider a measurement with central value $v = 5$ and uncertainty $u = 1$, yielding the interval $[4, 6]$. The theoretical bound is $[0, 10]$. Since $[4, 6] \subseteq [0, 10]$, the prediction is consistent.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Toy Consistency).</span>
+Let $\operatorname{ToyExperiment}$ be a phantom type with theoretical bound $[0, 10]$ and measurement $(5, 1)$. Then $\operatorname{isConsistent}_{\operatorname{ToyExperiment}}$ holds.
+</div>
+
+<div class="thm-proof">
+<span class="thm-header">Proof.</span>
+By definition, $\operatorname{isConsistent}_{\operatorname{ToyExperiment}}$ unfolds to
+$$
+\operatorname{consistentWith}\bigl((5, 1),\; [0, 10]\bigr) \;\equiv\; [5 - 1,\; 5 + 1] \subseteq [0, 10] \;\equiv\; [4, 6] \subseteq [0, 10].
+$$
+For the closed-interval criterion <code>Measurement.consistentWith_Icc</code>, it suffices to verify $0 \leq 4$ and $6 \leq 10$. Both follow by arithmetic (<code>norm_num</code> in Lean).
+</div>
+
+<p>
+This example illustrates the full instantiation workflow. In the real PhysProof codebase, the pattern is the same but with physical data: the Bell test instance sets $B = [0,\; 2\sqrt{2}]$ (the Tsirelson bound) and $m = (2.725, 0.05)$ (a measured CHSH correlation); the Bekenstein test sets $B = [0, A/4\ell_P^2]$ (the area-law entropy bound) and $m$ drawn from black hole thermodynamics observations.
+</p>
+
+<h2>5. The Pattern in Context: From Popper to Yang–Mills</h2>
+
+<p>
+The <code>TestablePrediction</code> typeclass occupies a pivotal position in the PhysProof dependency graph. It is blocked by the <code>Consistency</code> module (which defines <code>Measurement.consistentWith</code>) and in turn blocks all twenty validation files: Higgs mass tests, W-boson mass tests, glueball mass tests, asymptotic freedom tests, CMB temperature tests, gravitational wave tests, neutrino oscillation tests, Landauer erasure tests, quantum teleportation tests, Casimir effect and quantum Hall effect tests, QCD coupling tests, grand unification tests, and digital physics tests. Each of these files provides a <code>TestablePrediction</code> instance; none needs its own falsification proof.
+</p>
+
+<p>
+The connection to the Yang–Mills existence and mass gap problem — one of the seven Clay Millennium Prize Problems — is worth emphasizing. The mass gap conjecture asserts that the quantum Yang–Mills theory with gauge group $\operatorname{SU}(3)$ has a strictly positive mass gap $\Delta > 0$: the lowest eigenvalue of the mass operator (above the vacuum) is bounded away from zero. In the <code>TestablePrediction</code> framework, this will take the form:
+</p>
+
+$$
+B_{\operatorname{YM}} = (0, \infty) \qquad\text{and}\qquad m_{\operatorname{YM}} = (\Delta_{\text{lattice}},\; u_{\text{lattice}})
+$$
+
+<p>
+where $\Delta_{\text{lattice}}$ is the glueball mass computed from lattice QCD simulations (currently around $1.5$–$1.7\;\text{GeV}$ for the lightest $0^{++}$ state) and $u_{\text{lattice}}$ is the associated numerical uncertainty. Consistency of this prediction — $[\Delta_{\text{lattice}} - u_{\text{lattice}},\; \Delta_{\text{lattice}} + u_{\text{lattice}}] \subset (0, \infty)$ — amounts to the statement that the numerically observed mass gap is strictly positive even at the lower end of the uncertainty interval. The generic <code>falsify</code> theorem then yields: if a hypothetical formulation of Yang–Mills theory <em>predicted</em> consistency (i.e., predicted a positive mass gap) but the lattice measurement were to find a mass gap consistent with zero, the formulation would be refuted.
+</p>
+
+<h2>6. Structural Observations</h2>
+
+<p>
+Several aspects of the formalization merit comment from a mathematical logic perspective.
+</p>
+
+<p>
+<strong>Universe polymorphism.</strong> The phantom type parameter $\alpha : \texttt{Type*}$ is universe-polymorphic, meaning that the typeclass works for types in any Lean universe. This is essential for composability: some experiment labels may be simple inductive types in $\texttt{Type}$ (universe $0$), while others might need to carry universe-lifted data. The polymorphism ensures no instance is artificially excluded.
+</p>
+
+<p>
+<strong>Noncomputability.</strong> Both <code>isConsistent</code> and the typeclass instances are marked <code>noncomputable</code>. This reflects the involvement of $\mathbb{R}$, which in Mathlib is constructed as a quotient completion of $\mathbb{Q}$ and does not admit a decidable equality. The noncomputability is expected and harmless — these definitions serve as proof-level specifications, not executable programs. The toy consistency proof uses <code>norm_num</code> to discharge the arithmetic obligations, which works on concrete rational approximations within the proof kernel.
+</p>
+
+<p>
+<strong>The role of <code>mt</code>.</strong> Lean 4's standard library provides <code>mt : (a → b) → ¬b → ¬a</code> as a fundamental reasoning principle. The fact that the entire falsification theorem reduces to this single combinator underscores a philosophical point: falsification <em>is</em> modus tollens. No additional mathematical content is needed beyond the logical infrastructure. The science lies in choosing the right bound and making the right measurement; the logic of refutation is already complete.
+</p>
+
+<p>
+<strong>Linter compliance.</strong> The <code>@[nolint barePropField]</code> attribute on the typeclass declaration suppresses a Lean linter warning about propositional fields. Since <code>TestablePrediction</code> carries data fields (a set and a measurement) rather than propositional ones, the attribute is prophylactic — it future-proofs the declaration against linter heuristic changes without altering semantics.
+</p>
+
+<h2>7. Module Integrity</h2>
+
+<p>
+This module is <strong>sorry-free</strong>: every definition is complete and every stated result is fully proved. The toy consistency example serves as an integration test, verifying that typeclass resolution, definitional unfolding, and arithmetic normalization all function correctly in concert. The module has an integrity score of 100 — no open proof obligations, no contagion from upstream sorrys, and no findings.
+</p>
+
+<p>
+The module's role is primarily definitional and architectural. It introduces no deep mathematical content; its contribution is <em>organizational</em>, providing a uniform interface that all downstream validation files share. The intellectual parsimony of the design — two fields, one derived definition, one theorem — is a feature, not a limitation. It reflects the fact that the <em>logic</em> of empirical testing is simple; the <em>physics</em> resides in the particular bounds and measurements that each instance provides.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>K. Popper, <em>The Logic of Scientific Discovery</em>, Routledge, 1959. (Original German edition: <em>Logik der Forschung</em>, 1934.)</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

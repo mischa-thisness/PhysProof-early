@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lattice Mass Gap Limit — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Lattice Mass Gap Limit: Persistence of the Spectral Gap Through the Continuum Limit</h2>
+
+<p>
+The question at the heart of the Yang–Mills Millennium Prize Problem is deceptively simple to state: does pure Yang–Mills gauge theory in four-dimensional spacetime possess a mass gap — a strictly positive lower bound on the energy of all states above the vacuum? The difficulty is that the continuum theory is defined only through limiting procedures from regularized approximations, and one must show that the spectral property survives these limits. The lattice regularization, introduced by Wilson in 1974, replaces Euclidean spacetime with a discrete hypercubic lattice of spacing $a > 0$, rendering the path integral finite-dimensional and mathematically well-defined. On such a lattice, the transfer matrix $\hat{T}_a$ acts on a finite-dimensional Hilbert space, and its spectrum is discrete. The mass gap of the lattice theory is
+$$\Delta(a) = -\frac{1}{a}\log\frac{\lambda_1(a)}{\lambda_0(a)},$$
+where $\lambda_0(a) > \lambda_1(a) > 0$ are the two largest eigenvalues of $\hat{T}_a$. This quantity is computable — in principle by exact diagonalization, in practice by Monte Carlo simulation — and numerical evidence overwhelmingly indicates that $\Delta(a) > 0$ for all $a > 0$ in the confining phase of $\mathrm{SU}(N)$ gauge theory.
+</p>
+
+<p>
+The fundamental question, then, is not whether $\Delta(a) > 0$ for any fixed $a$, but whether the gap persists in the continuum limit:
+$$\liminf_{a \to 0^+} \Delta(a) > 0.$$
+This is the content of the theorem <code>latticeGapSurvivesContinuumLimit</code> formalized in PhysProof. The logical structure is transparent: if one can establish a uniform lower bound $\Delta(a) \geq \Delta_0 > 0$ for all sufficiently small $a$, then the continuum theory — obtained via Osterwalder–Schrader reconstruction from the limiting Schwinger functions — inherits a mass gap of at least $\Delta_0$. The challenge, and the substance of the Millennium Prize, lies entirely in proving the existence of such a uniform bound.
+</p>
+
+<p>
+This paper examines the formal skeleton of this argument as captured in PhysProof's Lean 4 formalization, situates it within the broader constructive quantum field theory program, and identifies precisely where the open mathematical problems reside. We emphasize that the formalized theorem is deliberately modest in its current scope: it extracts the trivial arithmetic consequence of a uniform bound hypothesis, making explicit that the hypothesis itself is the hard content. The strategy is to progressively strengthen the hypotheses, connecting the abstract <code>gapBound</code> to concrete lattice gauge theory objects — the Wilson action, the transfer matrix eigenvalues, the cluster expansion — as the upstream formalization infrastructure matures.
+</p>
+
+<h2>1. The Lattice Framework</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Lattice Mass Gap).</span>
+Let $\Lambda_a = (a\mathbb{Z}/La\mathbb{Z})^d$ be a periodic hypercubic lattice with spacing $a > 0$ and spatial extent $L$. Let $\hat{T}_a$ denote the transfer matrix of a lattice gauge theory with gauge group $G$ and Wilson plaquette action on $\Lambda_a$. The <em>lattice mass gap</em> is
+$$\Delta(a) \;=\; -\lim_{t \to \infty} \frac{1}{t} \log \frac{\langle \Omega_a,\, \phi\, \hat{T}_a^{t/a}\, \phi\, \Omega_a \rangle}{\langle \Omega_a,\, \hat{T}_a^{t/a}\, \Omega_a \rangle}$$
+for any operator $\phi$ not proportional to the identity, where $\Omega_a$ is the ground state of $\hat{T}_a$. Equivalently, $\Delta(a) = E_1(a) - E_0(a)$ where $E_0(a) < E_1(a)$ are the two lowest eigenvalues of $H_a = -a^{-1}\log \hat{T}_a$.
+</div>
+
+<p>
+The transfer matrix $\hat{T}_a$ is a positive, self-adjoint, trace-class operator on the Hilbert space $\mathcal{H}_a = L^2(\mathcal{A}_a/\mathcal{G}_a, d\mu_a)$, where $\mathcal{A}_a$ is the space of lattice gauge fields on a time-slice and $\mathcal{G}_a$ is the group of gauge transformations. For a finite lattice, $\mathcal{H}_a$ is finite-dimensional (the configuration space is a product of copies of the compact group $G$), so the spectrum of $\hat{T}_a$ is discrete and strictly positive. This guarantees $\Delta(a) > 0$ for each fixed $a > 0$ — a fact that is trivial but important to distinguish from the continuum limit statement.
+</p>
+
+<h2>2. The Formal Statement</h2>
+
+<p>
+The Lean formalization captures the logical core of the lattice-to-continuum argument in its simplest form. We reproduce the mathematical content of the formalized theorem.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (<code>latticeGapSurvivesContinuumLimit</code>).</span>
+Let $\Delta_0 \in \mathbb{R}$ with $\Delta_0 > 0$, and let $\Delta : \mathbb{R} \to \mathbb{R}$ be a function (representing the lattice mass gap as a function of lattice spacing). Suppose the <em>uniform gap bound</em> holds:
+$$\forall\, a \in \mathbb{R},\quad a > 0 \;\Longrightarrow\; \Delta_0 \leq \Delta(a).$$
+Then
+$$\forall\, a \in \mathbb{R},\quad a > 0 \;\Longrightarrow\; 0 < \Delta(a).$$
+</div>
+
+<div class="thm-proof">
+<span class="thm-header">Proof.</span>
+Fix $a > 0$. By hypothesis, $\Delta_0 \leq \Delta(a)$. Since $\Delta_0 > 0$, we have $0 < \Delta_0 \leq \Delta(a)$, hence $\Delta(a) > 0$. $\square$
+</div>
+
+<p>
+In the Lean source, the proof is a single line: <code>intro a ha; linarith [huniform a ha]</code>. The tactic <code>linarith</code> dispatches the arithmetic chain $0 < \Delta_0 \leq \Delta(a)$ automatically. This proof is — by design — trivial. The theorem exists in PhysProof not for the sake of its proof, but for the sake of its <em>statement</em>: it makes explicit the logical skeleton that the entire constructive QFT approach to the mass gap relies upon, and it identifies the uniform bound hypothesis as the load-bearing component.
+</p>
+
+<h2>3. The Three Ingredients</h2>
+
+<p>
+The hypothesis $\forall\, a > 0,\; \Delta_0 \leq \Delta(a)$ is a composite claim that, when unpacked, requires three deep results. We survey each in turn.
+</p>
+
+<h2>3.1. Uniform Lower Bounds from the Cluster Expansion</h2>
+
+<p>
+The cluster expansion is the primary tool for establishing spectral gaps in lattice models at weak coupling (small $a$, after renormalization group improvement). The idea, originating in statistical mechanics, is to expand the logarithm of the partition function as a convergent sum over "polymers" — connected subsets of the lattice — with exponentially decaying activities. When the expansion converges absolutely, it provides detailed control over correlation functions, and in particular yields exponential decay of truncated two-point functions:
+$$|\langle \phi(x)\, \phi(y) \rangle_{\text{trunc}}| \;\leq\; C\, e^{-m|x - y|}$$
+for some $m > 0$ independent of the lattice spacing $a$ (after appropriate rescaling). By the spectral theorem, exponential decay of correlations with rate $m$ implies a mass gap $\Delta(a) \geq m$.
+</p>
+
+<p>
+The difficulty for four-dimensional Yang–Mills is that the bare coupling $g_0(a)$ must be tuned as $a \to 0$ according to the perturbative renormalization group:
+$$g_0(a)^2 \;\sim\; \frac{1}{\beta_0 \log(1/a\Lambda)}$$
+where $\beta_0 > 0$ is the one-loop coefficient and $\Lambda$ is the dynamically generated scale. The cluster expansion must be performed not in the bare coupling but after a renormalization group transformation that brings the effective action into a regime where the polymer activities are small. This is the program of Balaban, whose monumental series of papers established the ultraviolet stability of four-dimensional lattice Yang–Mills — the convergence of the renormalization group flow — without however completing the infrared analysis needed for the mass gap.
+</p>
+
+<h2>3.2. Commutativity of the Thermodynamic and Continuum Limits</h2>
+
+<p>
+The lattice mass gap $\Delta(a)$ as defined above depends on two parameters: the lattice spacing $a$ and the spatial volume $L^3$ (in four dimensions). The physical mass gap is obtained by taking both $L \to \infty$ (thermodynamic limit) and $a \to 0$ (continuum limit). These limits need not commute a priori.
+</p>
+
+<p>
+Let $\Delta(a, L)$ denote the mass gap on a lattice of spacing $a$ and spatial extent $L$. The desired statement is:
+$$\lim_{a \to 0}\; \lim_{L \to \infty}\; \Delta(a, L) \;=\; \lim_{L \to \infty}\; \lim_{a \to 0}\; \Delta(a, L) \;>\; 0.$$
+In constructive QFT, one typically works with the thermodynamic limit first (fixing $a$, sending $L \to \infty$), establishing infinite-volume estimates via correlation inequalities or the cluster expansion. The resulting infinite-volume lattice theory then has a well-defined mass gap $\Delta(a) = \lim_{L \to \infty} \Delta(a, L)$, and the continuum limit is taken second. The commutativity of these limits is not automatic but follows from the uniformity of the cluster expansion estimates in $L$ — which is precisely what makes the cluster expansion so powerful.
+</p>
+
+<h2>3.3. Osterwalder–Schrader Reconstruction</h2>
+
+<p>
+The Osterwalder–Schrader (OS) reconstruction theorem bridges Euclidean lattice data and Lorentzian quantum field theory. Given a system of Schwinger functions (Euclidean correlation functions) satisfying the OS axioms — in particular, <em>reflection positivity</em> — the reconstruction theorem produces a Hilbert space $\mathcal{H}$, a unitary representation of the Poincaré group, and a self-adjoint Hamiltonian $H \geq 0$ with $H\Omega = 0$ for a unique vacuum vector $\Omega$. The mass gap of this reconstructed theory is
+$$\Delta \;=\; \inf\bigl(\sigma(H) \setminus \{0\}\bigr).$$
+The critical fact is that exponential decay of the Euclidean two-point function with rate $m$ translates, through reconstruction, into a mass gap $\Delta \geq m$ in the Hilbert space theory. Thus, if the limiting Schwinger functions (obtained as $a \to 0$) exhibit exponential clustering with a uniform rate, the reconstructed Wightman theory has a strictly positive mass gap.
+</p>
+
+<p>
+For the lattice theory, reflection positivity is built in by construction: Wilson's plaquette action is reflection-positive with respect to lattice hyperplanes. The key requirement is that reflection positivity survives the continuum limit, which follows from the convergence of the Schwinger functions in a topology compatible with the OS axioms.
+</p>
+
+<h2>4. Architecture of the Proof Strategy</h2>
+
+<p>
+The logical dependencies of the full argument can be summarized as follows. Let $S_n^{(a)}$ denote the Schwinger functions of the lattice theory with spacing $a$.
+</p>
+
+<p>
+<strong>Step 1 (Ultraviolet stability).</strong> Using the Balaban renormalization group, establish that the lattice functional integrals defining $S_n^{(a)}$ are well-controlled as $a \to 0$, in the sense that the effective actions produced by the RG flow remain in a region where the cluster expansion converges.
+</p>
+
+<p>
+<strong>Step 2 (Cluster expansion and uniform gap).</strong> Apply the convergent cluster expansion to the RG-improved effective action to prove that the truncated two-point function decays exponentially:
+$$|S_2^{(a)}(x, y)_{\text{trunc}}| \leq C\, e^{-m|x-y|}$$
+with $m > 0$ and $C < \infty$ independent of $a$. This yields the uniform bound $\Delta(a) \geq m$ for all sufficiently small $a$.
+</p>
+
+<p>
+<strong>Step 3 (Continuum limit).</strong> Show that $S_n^{(a)} \to S_n$ as $a \to 0$ in a suitable sense, and that the limiting Schwinger functions $S_n$ satisfy the Osterwalder–Schrader axioms.
+</p>
+
+<p>
+<strong>Step 4 (Reconstruction).</strong> Apply the OS reconstruction theorem to obtain a Wightman theory $(\mathcal{H}, H, \Omega, U(\Lambda))$ satisfying the Wightman axioms, with mass gap $\Delta \geq m > 0$.
+</p>
+
+<p>
+The theorem <code>latticeGapSurvivesContinuumLimit</code> currently formalizes the implication from Step 2 to the positivity of $\Delta(a)$, taking the uniform bound as a hypothesis. As PhysProof's upstream modules — particularly the lattice gauge theory infrastructure (<code>LatticeGaugeTheory.lean</code>), the continuum limit construction (<code>ContinuumLimit.lean</code>), and the thermodynamic limit — mature, the plan is to progressively replace the abstract hypothesis with concrete mathematical content.
+</p>
+
+<h2>5. The Uniform Bound: Where the Millennium Prize Lives</h2>
+
+<p>
+The comments in the Lean source are emphatic, and correctly so: the uniform bound hypothesis <em>is</em> the Millennium Prize. Let us be precise about what this means.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Uniform Gap Bound).</span>
+A family of lattice gauge theories $\{\mathcal{T}_a\}_{a > 0}$ with gauge group $G$ on $\mathbb{R}^4$ satisfies a <em>uniform gap bound</em> if there exists $\Delta_0 > 0$ such that, for all sufficiently small $a > 0$, the mass gap satisfies $\Delta(a) \geq \Delta_0$, where the lattice theory is defined with Wilson plaquette action at coupling $g_0(a)$ tuned to the perturbative renormalization group trajectory.
+</span>
+</div>
+
+<p>
+The requirement that $g_0(a)$ follow the RG trajectory is essential. For a fixed bare coupling $g_0$, the lattice theory at spacing $a$ represents a physical theory at a different point in the phase diagram. The continuum limit corresponds to approaching the critical point $g_0 \to 0$ along the asymptotically free trajectory, where correlation lengths diverge in lattice units but physical masses remain fixed.
+</p>
+
+<p>
+Proving the uniform bound requires controlling the theory in a regime where the bare coupling is weak (favorable for perturbation theory and the cluster expansion) but the lattice is fine (unfavorable, as the number of degrees of freedom per unit physical volume diverges). The RG approach resolves this tension by iteratively integrating out high-momentum modes, producing an effective action at a physical scale where the coupling is $O(1)$ but the remaining degrees of freedom are $O(1)$ per unit volume. The cluster expansion is then applied to this effective action.
+</p>
+
+<p>
+Balaban's work (spanning roughly 1982–1989) completed the ultraviolet part of this program: he showed that the RG flow for $\mathrm{SU}(N)$ lattice gauge theory in four dimensions is well-controlled through arbitrarily many RG steps, establishing ultraviolet stability. What remains is the infrared analysis: showing that the final effective action, after all UV modes have been integrated out, yields a theory with a mass gap. This requires a non-perturbative argument — the mass gap is an intrinsically non-perturbative phenomenon, invisible to any finite order of perturbation theory.
+</p>
+
+<h2>6. The Formalization Strategy</h2>
+
+<p>
+PhysProof adopts a top-down formalization strategy for this result, characteristic of how large formal verification projects handle deep open problems. The approach has three phases:
+</p>
+
+<p>
+<strong>Phase I (current).</strong> State the logical skeleton: <em>uniform bound implies positive gap</em>. This is what <code>latticeGapSurvivesContinuumLimit</code> achieves. Though mathematically trivial, it serves as the formal anchor point — a type signature that the full proof must eventually inhabit.
+</p>
+
+<p>
+<strong>Phase II (in progress).</strong> Connect the abstract types to concrete lattice gauge theory objects. The function <code>latticeGap : ℝ → ℝ</code> should be defined in terms of the transfer matrix spectrum from the <code>LatticeGaugeTheory</code> module. The bound <code>gapBound</code> should be related to the physical mass scale $\Lambda$ of the theory. This phase depends on the maturation of upstream modules defining the Wilson action, the transfer matrix, and their spectral properties.
+</p>
+
+<p>
+<strong>Phase III (future).</strong> Prove the uniform bound. This requires formalizing the Balaban RG flow, the cluster expansion, and the infrared analysis. This is the deep mathematical content — it is work that the mathematical community has not completed even informally, let alone in a proof assistant.
+</p>
+
+<p>
+The value of the current formalization lies in its role as a <em>correctness constraint</em>. As the upstream modules are developed, the type checker ensures that the definitions are consistent and that the claimed implications actually hold. If the definition of the lattice mass gap changes, or if the continuum limit construction imposes additional hypotheses, the type system forces all downstream theorems to be updated. This is precisely the kind of bookkeeping that is error-prone in informal mathematics but automatic in a formal system.
+</p>
+
+<h2>7. Relation to the Broader PhysProof Program</h2>
+
+<p>
+The theorem <code>latticeGapSurvivesContinuumLimit</code> sits at the nexus of several PhysProof modules. It depends on:
+</p>
+
+<p>
+<em>Lattice Gauge Theory</em> (<code>LatticeGaugeTheory.lean</code>): provides the definitions of lattice gauge fields, the Wilson action, the transfer matrix, and the lattice mass gap. This module is the source of the function $\Delta(a)$ that the current theorem treats abstractly.
+</p>
+
+<p>
+<em>Continuum Limit</em> (<code>ContinuumLimit.lean</code>): provides the framework for taking $a \to 0$ — the convergence of Schwinger functions, the OS axioms for the limiting theory, and the reconstruction of the Wightman theory.
+</p>
+
+<p>
+<em>Thermodynamic Limit</em>: provides the infinite-volume limit $L \to \infty$ and the uniformity estimates needed for the double limit.
+</p>
+
+<p>
+Downstream, the lattice mass gap limit is the primary input to the Yang–Mills mass gap theorem (<code>ym_mass_gap</code>), which is the final target of the PhysProof formalization. The dependency chain is:
+$$\text{Cluster Expansion} + \text{RG Analysis} \;\longrightarrow\; \text{Uniform Gap Bound} \;\longrightarrow\; \text{Lattice Gap Limit} \;\longrightarrow\; \text{Yang–Mills Mass Gap}.$$
+The current formalization captures the second arrow. The first arrow is the open problem.
+</p>
+
+<h2>8. Historical and Mathematical Context</h2>
+
+<p>
+The strategy of establishing the mass gap on the lattice and taking the continuum limit was articulated clearly by Glimm and Jaffe in the late 1970s, building on Wilson's lattice formulation and the Osterwalder–Schrader reconstruction framework. In two and three spacetime dimensions, this program has been carried out for various models: the $\phi^4_2$ theory (Glimm, Jaffe, Spencer), the $\phi^4_3$ theory (Feldman, Osterwalder; Magnen, Sénéor), and the Gross–Neveu model in two dimensions. For Yang–Mills in four dimensions, Balaban's ultraviolet stability results represent the deepest progress, but the infrared problem — and with it the mass gap — remains open.
+</p>
+
+<p>
+Alternative approaches to the mass gap include: direct construction via stochastic quantization (Hairer and collaborators have made progress on related SPDEs, but not yet for Yang–Mills in four dimensions); operator-algebraic methods (the Haag–Kastler framework provides an axiomatic setting, but constructive results are limited); and lattice strong-coupling expansions (which establish the gap at large coupling but do not connect to the continuum limit, since the continuum limit requires weak coupling via asymptotic freedom).
+</p>
+
+<p>
+The PhysProof formalization is, to our knowledge, the first attempt to capture any part of this argument in a formal proof assistant. While the current content is mathematically elementary, the formal infrastructure — type-checked definitions of lattice gauge fields, transfer matrices, spectral gaps, and continuum limits — provides a foundation on which deeper results can be built with guaranteed logical consistency.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>K. G. Wilson, "Confinement of quarks," <em>Physical Review D</em> <strong>10</strong> (1974), 2445–2459.</li>
+<li>K. Osterwalder and R. Schrader, "Axioms for Euclidean Green's functions," <em>Communications in Mathematical Physics</em> <strong>31</strong> (1973), 83–112; <strong>42</strong> (1975), 281–305.</li>
+<li>J. Glimm and A. Jaffe, <em>Quantum Physics: A Functional Integral Point of View</em>, 2nd ed., Springer, 1987.</li>
+<li>T. Balaban, "Ultraviolet stability in field theory. The $\phi^4_3$ model," in <em>Scaling and Self-Similarity in Physics</em>, Birkhäuser, 1983; and the series "Large field renormalization," <em>Communications in Mathematical Physics</em> <strong>122</strong> (1989), 175–202 and subsequent papers.</li>
+<li>A. Jaffe and E. Witten, "Quantum Yang–Mills theory," in <em>The Millennium Prize Problems</em>, Clay Mathematics Institute, 2006, 129–152.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

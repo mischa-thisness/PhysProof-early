@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glueball Mass Gap Validation — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Glueball Mass Gap Validation: Lattice QCD Spectrum as Physical Evidence for $\Delta > 0$</h2>
+
+<p>
+The Yang–Mills mass gap problem asks whether pure $\mathrm{SU}(3)$ gauge theory in four-dimensional Minkowski spacetime possesses a strictly positive lower bound $\Delta > 0$ on the energy spectrum above the vacuum. This is a Millennium Prize Problem precisely because no rigorous proof exists. Yet nature — or rather, the lattice regularization of nature — has already answered: the lightest state in pure-glue $\mathrm{SU}(3)$ theory is the scalar glueball with quantum numbers $J^{PC} = 0^{++}$, and its mass is approximately $1.71 \pm 0.05\;\text{GeV}$. This <em>is</em> the mass gap, computed from first principles by Morningstar and Peardon in 1999 using anisotropic lattice simulations.
+</p>
+
+<p>
+The present module sits at the interface between formalization and physics. It does not attempt to prove the mass gap theorem — that remains an open problem of extraordinary difficulty. Instead, it encodes the experimental and computational evidence that a mass gap exists, formalizes the key numerical predictions of lattice QCD as <code>Measurement</code> instances in Lean 4, and verifies that these measurements satisfy the structural constraints any proof of the mass gap must eventually reproduce: positivity of the lightest glueball mass, the mass hierarchy $m(0^{++}) < m(2^{++}) < m(0^{-+})$, and the universality ratio $m(0^{++})/\sqrt{\sigma} \approx 3.89$.
+</p>
+
+<p>
+For a physicist unfamiliar with formal verification, the role of this module is analogous to an experimentalist's validation suite. When (or if) a rigorous mass gap proof is eventually formalized in Lean, these measurements provide the numerical targets: any claimed proof that yields $\Delta = 0$ or $\Delta > 5\;\text{GeV}$ can be immediately flagged as inconsistent with established lattice data. The module also encodes the pion mass $m_{\pi^\pm} = 139.57039 \pm 0.00018\;\text{MeV}$ from the Particle Data Group, serving as a contrasting data point: the pion's anomalously low mass arises from spontaneous chiral symmetry breaking (it is a pseudo-Goldstone boson), not from the mass gap mechanism. The mass gap sets the scale of hadronic physics at $\mathcal{O}(1\;\text{GeV})$; the pion is light <em>despite</em> this scale, not because of a small gap.
+</p>
+
+<h2>1. The Glueball Spectrum: Definitions and Measurements</h2>
+
+<p>
+We work within the framework of $\mathrm{SU}(3)$ pure Yang–Mills theory on a Euclidean lattice. The glueball states are classified by quantum numbers $J^{PC}$ (spin, parity, charge conjugation). The central objects in this module are five <code>Measurement</code> instances, each encoding a central value, uncertainty, source reference, and physical dimension.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Glueball Measurements).</span>
+The following measurements are formalized as Lean definitions of type <code>Measurement</code>:
+<ol style="list-style-type: lower-roman; margin-top: 0.5em;">
+<li>$\texttt{glueball\_0pp}$: the lightest scalar glueball, $m(0^{++}) = 1.710 \pm 0.050\;\text{GeV}$;</li>
+<li>$\texttt{glueball\_2pp}$: the tensor glueball, $m(2^{++}) = 2.390 \pm 0.030\;\text{GeV}$;</li>
+<li>$\texttt{glueball\_0mp}$: the pseudoscalar glueball, $m(0^{-+}) = 2.560 \pm 0.035\;\text{GeV}$;</li>
+<li>$\texttt{string\_tension}$: the QCD string tension, $\sqrt{\sigma} = 0.440 \pm 0.010\;\text{GeV}$;</li>
+<li>$\texttt{pion\_mass\_pdg}$: the charged pion mass, $m_{\pi^\pm} = 139.57039 \pm 0.00018\;\text{MeV}$.</li>
+</ol>
+Each measurement carries metadata: <code>experimentName</code>, <code>source</code>, <code>doi</code>, <code>year</code>, and <code>dimension</code> (all are energy-dimensioned). The uncertainty is verified to be nonneg by <code>norm_num</code>.
+</div>
+
+<p>
+In the Lean source, the values are encoded as rational arithmetic to avoid floating-point issues: for instance, $1.710$ is represented as $1710/1000$, and $0.050$ as $50/1000$. This is a standard technique in formal verification — rational arithmetic is exact, and all subsequent inequalities are decided by the <code>norm_num</code> tactic over $\mathbb{Q}$ (or its embedding into $\mathbb{R}$).
+</p>
+
+<p>
+The physical provenance of these numbers deserves brief comment. The glueball masses come from lattice Monte Carlo simulations on anisotropic lattices with spatial spacing $a_s \approx 0.1\text{–}0.2\;\text{fm}$ and temporal spacing $a_t \ll a_s$, allowing fine resolution of temporal correlators. The anisotropy is crucial: glueball correlation functions decay rapidly in Euclidean time, and resolving their exponential falloff (which yields the mass) requires many time slices. Morningstar and Peardon employed improved gauge actions and variational methods with large operator bases to extract the lowest-lying states in each $J^{PC}$ channel. The string tension $\sqrt{\sigma}$ is extracted from the static quark-antiquark potential $V(r) \sim \sigma r$ at large separation, using Wilson loops or Polyakov line correlators.
+</p>
+
+<h2>2. Positivity of the Mass Gap</h2>
+
+<p>
+The foundational result of this module is the verification that the lightest glueball mass, even after subtracting its uncertainty, remains strictly positive. This is the empirical statement $\Delta > 0$.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Glueball Mass Gap Positivity).</span>
+$$0 < m(0^{++}) - \delta m(0^{++})$$
+where $m(0^{++}) = 1.710\;\text{GeV}$ and $\delta m(0^{++}) = 0.050\;\text{GeV}$.
+That is, $0 < 1.660$.
+</div>
+
+<div class="thm-proof">
+<span class="thm-header">Proof.</span>
+Expanding the definitions:
+$$m(0^{++}) - \delta m(0^{++}) = \frac{1710}{1000} - \frac{50}{1000} = \frac{1660}{1000} = 1.660 > 0.$$
+In Lean, this is discharged by <code>simp [glueball_0pp]; norm_num</code>, which unfolds the definition and verifies the rational inequality.
+</div>
+
+<p>
+This theorem is elementary in isolation, but its role in the PhysProof architecture is structural. The <code>TestablePrediction</code> framework checks that formalized theoretical bounds (here, "the mass gap is positive") are consistent with empirical data. When a future module formalizes a proof that $\Delta > 0$ for the continuum theory, the output of that proof — a positive real number — must be compatible with the interval $[1.660, 1.760]\;\text{GeV}$. If the proof yields $\Delta = 10^{-30}\;\text{GeV}$, it is technically correct but physically meaningless; if it yields $\Delta = 5\;\text{GeV}$, it contradicts lattice data. The validation layer catches both failure modes.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Pion Mass Positivity).</span>
+$$0 < m_{\pi^\pm}$$
+where $m_{\pi^\pm} = 139.57039\;\text{MeV}$.
+</div>
+
+<div class="thm-proof">
+<span class="thm-header">Proof.</span>
+Immediate from $m_{\pi^\pm} = 13957039/100000 > 0$, verified by <code>norm_num</code>.
+</div>
+
+<h2>3. The Glueball Mass Hierarchy</h2>
+
+<p>
+A nontrivial prediction of pure $\mathrm{SU}(3)$ gauge theory is the ordering of the glueball spectrum. The lightest state is the scalar $0^{++}$, followed by the tensor $2^{++}$, then the pseudoscalar $0^{-+}$. This hierarchy is not mandated by any simple symmetry argument — it emerges from the nonperturbative dynamics of the gauge field. Multiple independent lattice collaborations, using different actions, lattice spacings, and analysis techniques, have confirmed the same ordering.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Glueball Mass Hierarchy).</span>
+$$m(0^{++}) < m(2^{++}) \quad \text{and} \quad m(2^{++}) < m(0^{-+}).$$
+Numerically: $1.710 < 2.390$ and $2.390 < 2.560$.
+</div>
+
+<div class="thm-proof">
+<span class="thm-header">Proof.</span>
+Both inequalities are verified by unfolding the definitions and applying rational arithmetic:
+$$\frac{1710}{1000} < \frac{2390}{1000} \quad \Longleftrightarrow \quad 1710 < 2390, \qquad \frac{2390}{1000} < \frac{2560}{1000} \quad \Longleftrightarrow \quad 2390 < 2560.$$
+In Lean, the proof proceeds by <code>constructor</code> (splitting the conjunction), then <code>simp</code> and <code>norm_num</code> on each branch.
+</div>
+
+<p>
+The physical significance of this hierarchy extends beyond mere bookkeeping. In the context of the mass gap, the hierarchy establishes that the scalar channel contains the <em>lightest</em> excitation, so that $\Delta = m(0^{++})$. If the tensor glueball were lighter, the mass gap would be $m(2^{++})$ instead, and the experimental target for a mass gap proof would shift. The formalization of this ordering in Lean ensures that any future proof claiming $\Delta = m(0^{++})$ is consistent with the spectral data.
+</p>
+
+<p>
+The full low-lying glueball spectrum, as established by lattice studies, is considerably richer than the three states formalized here. The excited scalar $0^{++*}$ lies near $2.67\;\text{GeV}$, the $1^{+-}$ state at approximately $2.94\;\text{GeV}$, and further states populate the $3\text{–}4\;\text{GeV}$ range. The present module restricts attention to the three lowest-lying states that most directly bear on the mass gap question.
+</p>
+
+<h2>4. The Universal Ratio $m(0^{++})/\sqrt{\sigma}$</h2>
+
+<p>
+Perhaps the most striking quantitative prediction of pure gauge theory is the dimensionless ratio of the lightest glueball mass to the square root of the string tension. Since both quantities are set by the single dynamical scale $\Lambda_{\mathrm{QCD}}$, their ratio is a pure number — independent of the lattice spacing, the coupling constant, or any other parameter. It is a universal prediction of the theory, analogous to critical exponents in statistical mechanics.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Glueball-to-String-Tension Ratio).</span>
+The dimensionless ratio is defined as
+$$R \;=\; \frac{m(0^{++})}{\sqrt{\sigma}} \;=\; \frac{1.710}{0.440} \;\approx\; 3.886.$$
+</div>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Universality of Glueball–String Tension Ratio).</span>
+$$\frac{m(0^{++})}{\sqrt{\sigma}} \;\in\; [3.5,\; 4.3].$$
+</div>
+
+<div class="thm-proof">
+<span class="thm-header">Proof.</span>
+We verify both bounds. By direct computation:
+$$\frac{m(0^{++})}{\sqrt{\sigma}} = \frac{1710/1000}{440/1000} = \frac{1710}{440} = \frac{171}{44} \approx 3.8864.$$
+For the lower bound: $171/44 \geq 35/10 = 7/2$ iff $171 \cdot 2 \geq 44 \cdot 7$ iff $342 \geq 308$. ✓
+
+For the upper bound: $171/44 \leq 43/10$ iff $171 \cdot 10 \leq 44 \cdot 43$ iff $1710 \leq 1892$. ✓
+
+In Lean, after <code>simp</code> unfolds the measurement definitions, <code>norm_num</code> verifies both rational inequalities.
+</div>
+
+<p>
+The interval $[3.5, 4.3]$ is chosen to encompass the spread of lattice determinations across different collaborations, actions, and extrapolation methods. The central value $R \approx 3.89$ from Morningstar and Peardon is consistent with earlier quenched studies (e.g., Teper, 1998, who found $R \approx 3.74 \pm 0.13$) and subsequent refined calculations. The universality of this ratio is a strong self-consistency check: if a new lattice study found $R = 2$ or $R = 7$, it would indicate a systematic error in the simulation, not new physics.
+</p>
+
+<p>
+From the perspective of formal verification, the ratio theorem is a prototype for how dimensional analysis and universality can be encoded. The ratio $R$ is dimensionless (energy/energy), so it is a pure real number amenable to rational arithmetic in Lean without unit-tracking complications. Future modules that formalize renormalization group flow and the approach to the continuum limit will need to establish that $R$ is independent of the lattice spacing $a$ as $a \to 0$ — a significantly harder statement.
+</p>
+
+<h2>5. The Pion as Contrast: Chiral Symmetry Breaking vs. the Mass Gap</h2>
+
+<p>
+The inclusion of the pion mass in a module about glueballs may seem incongruous, but it serves a precise conceptual purpose. The mass gap $\Delta \approx 1.71\;\text{GeV}$ sets the natural scale of hadronic physics. The proton mass ($938\;\text{MeV}$), the rho meson ($775\;\text{MeV}$), and the glueballs themselves are all of order $\Lambda_{\mathrm{QCD}} \sim 0.2\text{–}1.7\;\text{GeV}$. The pion, at $139.57\;\text{MeV}$, is dramatically lighter. Why?
+</p>
+
+<p>
+The answer lies in the approximate chiral symmetry $\mathrm{SU}(2)_L \times \mathrm{SU}(2)_R$ of QCD with two light quark flavors. This symmetry is spontaneously broken to $\mathrm{SU}(2)_V$ by the quark condensate $\langle \bar{q}q \rangle \neq 0$, yielding three pseudo-Goldstone bosons: the pions $\pi^+, \pi^-, \pi^0$. In the chiral limit $m_u = m_d = 0$, the pions would be exactly massless. Their physical mass arises from explicit chiral symmetry breaking by the small quark masses, giving the Gell-Mann–Oakes–Renner relation:
+$$m_\pi^2 f_\pi^2 = -(m_u + m_d)\langle \bar{q}q \rangle + \mathcal{O}(m_q^2),$$
+where $f_\pi \approx 93\;\text{MeV}$ is the pion decay constant. The pion mass is thus controlled by quark masses, not by the mass gap. The glueball mass is controlled by the mass gap alone (in the quenched approximation), as pure gauge theory has no quarks and no chiral symmetry to break.
+</p>
+
+<p>
+This distinction is formalized by including $m_\pi$ with the theory bound $[100, 200]\;\text{MeV}$, labeled "Chiral perturbation theory." The glueball masses carry the bound $(0, \infty)$, labeled "Positive mass gap" or "Positive mass." These different bound types encode different physics: the glueball bounds test the mass gap; the pion bound tests the chiral expansion. A future module formalizing chiral perturbation theory would verify the pion mass against the Gell-Mann–Oakes–Renner relation rather than against a simple positivity bound.
+</p>
+
+<h2>6. Experimental Identification: The $f_0(1710)$ Candidate</h2>
+
+<p>
+The lattice prediction $m(0^{++}) \approx 1.71\;\text{GeV}$ immediately suggests the experimental candidate $f_0(1710)$, observed in $J/\psi$ radiative decays, central production experiments, and $p\bar{p}$ annihilation. The $f_0(1710)$ has the correct quantum numbers ($I^G J^{PC} = 0^+ 0^{++}$) and a mass consistent with the lattice value.
+</p>
+
+<p>
+However, identification is complicated by the well-known mixing problem. In full QCD (with quarks), the physical $0^{++}$ states are superpositions of glueball, $q\bar{q}$, and possibly $qq\bar{q}\bar{q}$ components. The three isoscalar $0^{++}$ states below $2\;\text{GeV}$ — $f_0(1370)$, $f_0(1500)$, and $f_0(1710)$ — are widely believed to be mixtures of the glueball with $n\bar{n} = (u\bar{u} + d\bar{d})/\sqrt{2}$ and $s\bar{s}$ scalar mesons. Disentangling these components requires measuring branching ratios to $\pi\pi$, $K\bar{K}$, $\eta\eta$, and other final states. The current consensus (though not universal) favors $f_0(1710)$ as the state with the largest glueball component, primarily because of its enhanced production in gluon-rich processes and its suppressed coupling to $\pi\pi$ relative to $K\bar{K}$.
+</p>
+
+<p>
+This mixing problem is not formalized in the present module, which works in the quenched (pure gauge) approximation where glueballs are exact energy eigenstates. A future module incorporating dynamical quarks and flavor mixing would need to formalize the mixing matrix and the lattice predictions for partial widths.
+</p>
+
+<h2>7. Summary of Formalized Results</h2>
+
+<p>
+The module contains four fully proved theorems and five measurement definitions, all verified by Lean's kernel with no <code>sorry</code> placeholders. We summarize:
+</p>
+
+<table style="width:100%; border-collapse: collapse; margin: 1em 0;">
+<thead>
+<tr style="border-bottom: 2px solid #333;">
+<th style="text-align:left; padding: 4px 8px;">Theorem</th>
+<th style="text-align:left; padding: 4px 8px;">Statement</th>
+<th style="text-align:center; padding: 4px 8px;">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>glueball_mass_gap_positive</code></td>
+<td style="padding: 4px 8px;">$0 < m(0^{++}) - \delta m$</td>
+<td style="text-align:center; padding: 4px 8px;">Proved ✓</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>glueball_mass_hierarchy</code></td>
+<td style="padding: 4px 8px;">$m(0^{++}) < m(2^{++}) < m(0^{-+})$</td>
+<td style="text-align:center; padding: 4px 8px;">Proved ✓</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>glueball_string_ratio_consistent</code></td>
+<td style="padding: 4px 8px;">$m(0^{++})/\sqrt{\sigma} \in [3.5, 4.3]$</td>
+<td style="text-align:center; padding: 4px 8px;">Proved ✓</td>
+</tr>
+<tr style="border-bottom: 1px solid #ccc;">
+<td style="padding: 4px 8px;"><code>pion_mass_positive</code></td>
+<td style="padding: 4px 8px;">$0 < m_{\pi^\pm}$</td>
+<td style="text-align:center; padding: 4px 8px;">Proved ✓</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+All proofs are decided by <code>norm_num</code> after definitional unfolding — they are, in essence, verified arithmetic. This is by design: the module is a <em>validation layer</em>, not a theory layer. The hard mathematics lives upstream (in the operator-theoretic formalization of Yang–Mills theory) and downstream (in the lattice simulations that produced the numbers). This module's role is to ensure that the bridge between theory and experiment is load-bearing: that the numbers are correctly transcribed, the bounds are correctly stated, and the structural relations (positivity, ordering, universality) are formally certified.
+</p>
+
+<h2>8. Toward the Full Mass Gap Proof</h2>
+
+<p>
+The data formalized here constitute the empirical boundary conditions for any mass gap proof. A rigorous demonstration that $\Delta > 0$ in continuum $\mathrm{SU}(3)$ Yang–Mills theory must ultimately be compatible with these lattice measurements. More precisely, if the proof is constructive — yielding an explicit lower bound on $\Delta$ — then that bound should satisfy $0 < \Delta_{\text{rigorous}} \leq 1.66\;\text{GeV}$ (the lower edge of the $1\sigma$ interval for $m(0^{++})$). An existence proof without an explicit bound is also valuable but cannot be tested against the data in the same way.
+</p>
+
+<p>
+The known approaches to the mass gap — constructive quantum field theory à la Glimm–Jaffe, stochastic quantization, lattice $\to$ continuum limits via Osterwalder–Schrader reconstruction — all face severe technical obstacles. The lattice approach is closest to a "proof" in the physicist's sense: one can demonstrate the mass gap on any finite lattice at any fixed coupling, and the continuum limit can be taken numerically. But the rigorous control of the continuum limit, the verification of the Osterwalder–Schrader axioms (particularly reflection positivity for the improved actions used in modern simulations), and the infinite-volume limit remain open.
+</p>
+
+<p>
+The PhysProof project's strategy is to formalize the mathematical infrastructure — Hilbert spaces, unbounded operators, spectral theory, Wightman axioms, gauge theory — in Lean 4, and then to use this infrastructure to state and (eventually) prove the mass gap theorem. The present validation module ensures that as this infrastructure grows, it remains anchored to physical reality.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>Morningstar, C. &amp; Peardon, M. "The glueball spectrum from an anisotropic lattice study." <em>Phys. Rev. D</em> <strong>60</strong>, 034509 (1999). DOI: 10.1103/PhysRevD.60.034509.</li>
+<li>Chen, Y. <em>et al.</em> "Glueball spectrum and matrix elements on anisotropic lattices." <em>Phys. Rev. D</em> <strong>73</strong>, 014516 (2006). DOI: 10.1103/PhysRevD.73.014516.</li>
+<li>Bali, G.S. "QCD forces and heavy quark bound states." <em>Phys. Rev. D</em> <strong>62</strong>, 054503 (2000). DOI: 10.1103/PhysRevD.62.054503.</li>
+<li>Workman, R.L. <em>et al.</em> (Particle Data Group). "Review of Particle Physics." <em>Prog. Theor. Exp. Phys.</em> <strong>2022</strong>, 083C01 (2022; updated 2024). DOI: 10.1093/ptep/ptac097.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

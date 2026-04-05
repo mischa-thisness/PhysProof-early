@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standard Model Gauge Group — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>The Standard Model Gauge Group and Its $\mathbb{Z}_6$ Quotient</h2>
+
+<p>
+Every textbook on particle physics introduces the gauge group of the Standard Model as the direct product $SU(3)_C \times SU(2)_L \times U(1)_Y$, where $SU(3)_C$ governs the strong force (quantum chromodynamics), $SU(2)_L$ governs the weak isospin interaction, and $U(1)_Y$ governs weak hypercharge. This product is the starting point for writing down the Standard Model Lagrangian: one picks representations of each factor for the quarks, leptons, and Higgs field, constructs covariant derivatives using the corresponding gauge connections, and assembles the kinetic, Yukawa, and Higgs potential terms. The resulting quantum field theory has been tested to extraordinary precision — the anomalous magnetic moment of the electron, for instance, agrees with experiment to better than one part in $10^{12}$.
+</p>
+
+<p>
+Yet a subtlety lurks beneath this familiar product. The gauge group of a Yang–Mills theory is not uniquely determined by the Lie algebra; it is determined by the <em>representations</em> that appear in the matter content. Two groups sharing the same Lie algebra — say $SU(2)$ and $SO(3)$ — differ in which representations they admit: $SU(2)$ has spinor (half-integer) representations while $SO(3)$ does not. The "true" gauge group is the largest group whose center acts faithfully on the physical matter fields. For the Standard Model, this analysis reveals that a $\mathbb{Z}_6$ subgroup of the center of $SU(3) \times SU(2) \times U(1)$ acts trivially on every observed fermion. The true gauge group is therefore the quotient
+$$
+G_{\text{SM}} \;=\; \frac{SU(3) \times SU(2) \times U(1)}{\mathbb{Z}_6}.
+$$
+This is not a pedantic distinction. The quotient determines which representations are <em>physical</em> — precisely those on which $\mathbb{Z}_6$ acts trivially — and it is the reason the Standard Model embeds cleanly into grand unified groups. The Georgi–Glashow embedding $G_{\text{SM}} \hookrightarrow SU(5)$ requires the quotient: the naive product $SU(3) \times SU(2) \times U(1)$ does not inject into $SU(5)$ because the kernel of the would-be homomorphism is exactly $\mathbb{Z}_6$. Similarly, the chain $G_{\text{SM}} \hookrightarrow SU(5) \hookrightarrow Spin(10)$ underlying $SO(10)$ grand unification, and the Pati–Salam embedding $G_{\text{SM}}/\mathbb{Z}_3 \hookrightarrow SU(4) \times SU(2)_L \times SU(2)_R$, all rely on the correct global structure.
+</p>
+
+<p>
+In this paper we present the formalization of the Standard Model gauge group and its $\mathbb{Z}_6$ kernel in Lean 4, as part of the PhysProof library. We construct the naive product group, exhibit an explicit generator of the $\mathbb{Z}_6$ kernel, prove that this generator lies in $SU(3) \times SU(2) \times U(1)$ with correct determinant and unitarity conditions, and establish normality of the kernel subgroup. Two results — the order of the kernel and a second normality instance — remain open and are presented as structured problems.
+</p>
+
+<h2>1. The Naive Product Group</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Standard Model Group).</span>
+The <em>naive Standard Model gauge group</em> is the direct product
+$$
+G_{\text{naive}} \;=\; SU(3) \times SU(2) \times U(1)
+$$
+where $SU(n) = \{ U \in M_n(\mathbb{C}) \mid U^* U = I_n,\; \det U = 1 \}$ is the special unitary group of $n \times n$ complex matrices and $U(1) \cong S^1 \subset \mathbb{C}^\times$ is the circle group.
+</div>
+
+<p>
+In the Lean formalization, $SU(n)$ is realized as <code>Matrix.specialUnitaryGroup (Fin n) ℂ</code>, a subtype of $n \times n$ complex matrices satisfying the unitarity and unit-determinant conditions. The circle group is Mathlib's <code>Circle</code> type. The naive group inherits a <code>Group</code> instance from the product, and a <code>TopologicalSpace</code> instance making it a topological group. An intermediate type <code>SMNaiveGroup</code> replaces $U(1)$ with the discrete cyclic subgroup generated by $e^{2\pi i/6}$, but for the physical gauge group one works with the full circle.
+</p>
+
+<p>
+The center of each factor plays a decisive role:
+$$
+Z(SU(3)) \cong \mathbb{Z}_3, \qquad Z(SU(2)) \cong \mathbb{Z}_2, \qquad Z(U(1)) = U(1).
+$$
+The center of $SU(n)$ consists of scalar matrices $\omega \cdot I_n$ where $\omega$ is an $n$-th root of unity. For $SU(3)$, the center is $\{ I_3,\; e^{2\pi i/3} I_3,\; e^{4\pi i/3} I_3 \}$; for $SU(2)$, it is $\{ I_2,\; -I_2 \}$. The $\mathbb{Z}_6$ kernel will be constructed from elements drawn from these centers.
+</p>
+
+<h2>2. The $\mathbb{Z}_6$ Kernel</h2>
+
+<p>
+The key group-theoretic observation is that a specific cyclic subgroup of order 6 in $Z(SU(3)) \times Z(SU(2)) \times U(1)$ acts trivially on every fermion representation in the Standard Model. This subgroup is the kernel of the homomorphism from $G_{\text{naive}}$ into the automorphism group of the total fermion representation, and quotienting by it yields the true gauge group.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Kernel Generator).</span>
+Let $\omega = e^{2\pi i / 6}$ be a primitive sixth root of unity. The <em>kernel generator</em> of the Standard Model is the element
+$$
+g \;=\; \bigl(\omega^2 \cdot I_3,\; -I_2,\; e^{i\pi/3}\bigr) \;\in\; SU(3) \times SU(2) \times U(1)
+$$
+where $\omega^2 = e^{2\pi i/3}$ is a primitive cube root of unity, $-I_2$ is the nontrivial element of $Z(SU(2))$, and $e^{i\pi/3} \in U(1)$.
+</div>
+
+<p>
+The rationale for this particular element comes from the hypercharge assignments of the Standard Model fermions. A left-handed quark doublet $Q_L$ transforms in the representation $(\mathbf{3}, \mathbf{2})_{1/6}$, meaning it is a color triplet, weak doublet, with hypercharge $Y = 1/6$. Under the center element $g$, it picks up a phase
+$$
+e^{2\pi i/3} \cdot (-1) \cdot e^{2\pi i \cdot (1/6)} \;=\; e^{2\pi i/3} \cdot e^{i\pi} \cdot e^{i\pi/3} \;=\; e^{i(2\pi/3 + \pi + \pi/3)} \;=\; e^{2\pi i} \;=\; 1.
+$$
+The same cancellation holds for every field in the Standard Model — right-handed up quarks $(\mathbf{3}, \mathbf{1})_{2/3}$, right-handed down quarks $(\mathbf{3}, \mathbf{1})_{-1/3}$, lepton doublets $(\mathbf{1}, \mathbf{2})_{-1/2}$, right-handed electrons $(\mathbf{1}, \mathbf{1})_{-1}$, and the Higgs $(\mathbf{1}, \mathbf{2})_{1/2}$. That all hypercharges are multiples of $1/6$ is precisely the condition ensuring that $g$ acts trivially. This remarkable numerological coincidence is, in the grand unification picture, a <em>consequence</em> of the embedding $G_{\text{SM}} \hookrightarrow SU(5)$.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (SM Kernel).</span>
+The <em>Standard Model kernel</em> is the cyclic subgroup generated by the kernel generator:
+$$
+K \;=\; \langle g \rangle \;=\; \{ g^k \mid k \in \mathbb{Z} \} \;\leq\; G_{\text{naive}}.
+$$
+</div>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Standard Model Gauge Group).</span>
+The <em>true Standard Model gauge group</em> is the quotient
+$$
+G_{\text{SM}} \;=\; G_{\text{naive}} / K \;=\; \frac{SU(3) \times SU(2) \times U(1)}{\mathbb{Z}_6}.
+$$
+</div>
+
+<h2>3. Well-Definedness of the Generator</h2>
+
+<p>
+The first nontrivial verification is that $g$ actually belongs to $SU(3) \times SU(2) \times U(1)$. The $U(1)$ component $e^{i\pi/3}$ lies on the unit circle by construction. The $SU(2)$ component $-I_2$ and the $SU(3)$ component $e^{2\pi i/3} \cdot I_3$ require checking unitarity and unit determinant.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma ($SU(3)$ membership).</span>
+The scalar matrix $\omega \cdot I_3$ with $\omega = e^{2\pi i/3}$ lies in $SU(3)$.
+</div>
+
+<div class="thm-proof">
+<strong>Proof.</strong>
+<em>Unitarity.</em> We compute $(\omega \cdot I_3)^*(\omega \cdot I_3) = \bar{\omega}\omega \cdot I_3 = |\omega|^2 \cdot I_3$. Since $|\omega| = |e^{2\pi i/3}| = 1$, this equals $I_3$.
+
+<em>Unit determinant.</em> We have $\det(\omega \cdot I_3) = \omega^3 \det(I_3) = \omega^3$. Now $\omega^3 = e^{2\pi i \cdot 3/3} = e^{2\pi i} = 1$, so $\det(\omega \cdot I_3) = 1$.
+
+In the Lean formalization, the unitarity proof proceeds by rewriting the star-smul product $(\overline{\omega} \cdot I_3)(\omega \cdot I_3)$ using <code>smul_mul_smul_comm</code>, reducing to the identity $\overline{\omega}\omega = 1$ via the computation $\overline{e^{z}} \cdot e^{z} = e^{\bar{z}+z} = e^0 = 1$ for purely imaginary $z$. The determinant proof uses <code>Matrix.det_smul</code> to extract the scalar, yielding $\omega^3 = e^{2\pi i} = 1$ via <code>Complex.exp_mul_I</code> and the periodicity of sine and cosine.
+<span class="qed">∎</span>
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma ($SU(2)$ membership).</span>
+The matrix $-I_2$ lies in $SU(2)$.
+</div>
+
+<div class="thm-proof">
+<strong>Proof.</strong>
+<em>Unitarity.</em> $(-I_2)^*(-I_2) = (-I_2)(-I_2) = I_2$, since $\overline{-1} = -1$ for real entries.
+
+<em>Unit determinant.</em> $\det(-I_2) = (-1)^2 \det(I_2) = 1$.
+
+The Lean proof uses <code>star_neg</code> and <code>star_one</code> for unitarity, and <code>Matrix.det_neg</code> with <code>Fintype.card_fin</code> to compute the sign of the determinant.
+<span class="qed">∎</span>
+</div>
+
+<h2>4. Normality of the Kernel</h2>
+
+<p>
+To form the quotient $G_{\text{naive}}/K$, the subgroup $K$ must be normal. This follows from a simple but important observation: each component of the generator $g$ is a <em>scalar matrix</em> (or lies in an abelian group), and scalar matrices commute with all matrices. More precisely, $e^{2\pi i/3} \cdot I_3$ lies in the center $Z(SU(3))$, $-I_2$ lies in $Z(SU(2))$, and $U(1)$ is abelian. Therefore $g$ lies in the center of $G_{\text{naive}}$, and every subgroup of the center is normal.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Normality of $K$).</span>
+The subgroup $K = \langle g \rangle$ is normal in $G_{\text{naive}} = SU(3) \times SU(2) \times U(1)$.
+</div>
+
+<div class="thm-proof">
+<strong>Proof.</strong>
+It suffices to show that $g$ lies in the center of $G_{\text{naive}}$, since the cyclic group generated by a central element is contained in the center, and every subgroup of the center is normal (indeed, every subgroup of an abelian group is normal, and the center is abelian).
+
+Let $(A, B, u) \in SU(3) \times SU(2) \times U(1)$ be arbitrary. We must show
+$$
+(A, B, u) \cdot g \cdot (A, B, u)^{-1} = g.
+$$
+In the product group, this reduces to showing the commutativity componentwise:
+
+<em>SU(3) component:</em> $A \cdot (e^{2\pi i/3} \cdot I_3) \cdot A^{-1} = e^{2\pi i/3} \cdot A I_3 A^{-1} = e^{2\pi i/3} \cdot I_3$, since $I_3$ is the identity.
+
+<em>SU(2) component:</em> $B \cdot (-I_2) \cdot B^{-1} = -B B^{-1} = -I_2$, by the same reasoning.
+
+<em>U(1) component:</em> $U(1)$ is abelian, so $u \cdot e^{i\pi/3} \cdot u^{-1} = e^{i\pi/3}$.
+
+Therefore $g$ is central, and $K \trianglelefteq G_{\text{naive}}$.
+
+The Lean proof (<code>inst_SMKernel.Normal_L192</code>) derives the <code>Normal</code> instance for <code>SMKernel</code> by establishing this centrality argument via the product group structure.
+<span class="qed">∎</span>
+</div>
+
+<h2>5. Open Problems</h2>
+
+<p>
+Two results in the formalization remain unproved (marked <code>sorry</code> in Lean). We present them as structured open problems with known approaches and difficulty assessments.
+</p>
+
+<div class="thm-open-problem" data-difficulty="Medium">
+<span class="difficulty-badge">Medium</span>
+<strong>Open Problem: Order of the $\mathbb{Z}_6$ Kernel.</strong>
+
+<em>Statement.</em> The subgroup $K = \langle g \rangle$ has order $6$:
+$$
+|K| = |\langle g \rangle| = 6.
+$$
+
+<em>Known approaches.</em> One must establish two claims: (i) $g^6 = e$, and (ii) $g^k \neq e$ for $0 < k < 6$.
+
+For (i), the computation is componentwise. The $SU(3)$ component has $(e^{2\pi i/3} \cdot I_3)^6 = e^{12\pi i/3} \cdot I_3 = e^{4\pi i} \cdot I_3 = I_3$. The $SU(2)$ component has $(-I_2)^6 = I_2$. The $U(1)$ component has $(e^{i\pi/3})^6 = e^{2\pi i} = 1$. So $g^6 = (I_3, I_2, 1) = e$.
+
+For (ii), note that the order of $g$ is $\operatorname{lcm}(\operatorname{ord}(e^{2\pi i/3} \cdot I_3),\; \operatorname{ord}(-I_2),\; \operatorname{ord}(e^{i\pi/3})) = \operatorname{lcm}(3, 2, 6) = 6$. Alternatively, one checks directly: $g^1, g^2, g^3$ each have at least one component not equal to the identity. For instance, $g^3 = (I_3, -I_2, -1) \neq e$ since the $SU(2)$ component is $(-I_2)^3 = -I_2 \neq I_2$.
+
+<em>Difficulty in Lean.</em> The main challenge is formalizing the order of elements in product groups and connecting the abstract <code>Subgroup.zpowers</code> construction to a concrete cardinality statement. Mathlib's <code>orderOf</code> API provides tools for computing element orders, and the key identity $\operatorname{ord}_{G \times H}(a,b) = \operatorname{lcm}(\operatorname{ord}_G(a), \operatorname{ord}_H(b))$ is available as <code>orderOf_prod_eq_lcm</code> (or needs to be established for the triple product). One must also verify that no lower power yields the identity, which requires decidable equality on the matrix groups or explicit norm-based inequalities.
+
+<em>Proof strategy.</em> Show $g^6 = 1$ and $g^k \neq 1$ for $0 < k < 6$. Use the product-group order formula and the individual component orders (3, 2, 6).
+</div>
+
+<div class="thm-open-problem" data-difficulty="Medium">
+<span class="difficulty-badge">Medium</span>
+<strong>Open Problem: Second Normality Instance.</strong>
+
+<em>Statement.</em> There is a second <code>Normal</code> instance required for <code>SMKernel</code> at line 216 of the source file.
+
+<em>Known approaches.</em> The mathematical content is identical to the first normality proof: the generator $g$ lies in the center $Z(SU(3)) \times Z(SU(2)) \times U(1) \subseteq Z(G_{\text{naive}})$, so $K = \langle g \rangle$ is a normal subgroup. The difficulty is purely a matter of Lean infrastructure — the second instance likely arises in a different type-class context or after an abbreviation unfolding that changes the expected instance search path.
+
+<em>Difficulty in Lean.</em> This is a typeclass coherence issue rather than a mathematical one. The subgroup <code>SMKernel</code> may appear in two different definitional forms depending on how <code>StandardModelGroup</code> unfolds, and Lean's instance resolution may fail to identify the two <code>Normal</code> goals as the same. The resolution likely requires either a manual <code>convert</code> step or registration of the instance under both type signatures.
+
+<em>Proof strategy.</em> Show <code>smKernelGenerator</code> commutes with all elements (it lies in the center), exactly as in the first normality proof, but in the alternative unfolded type context.
+</div>
+
+<h2>6. The Quotient and Grand Unification</h2>
+
+<p>
+With normality of $K$ established, the quotient $G_{\text{SM}} = G_{\text{naive}}/K$ is a well-defined group. We now sketch the broader mathematical context that motivates this construction, though the formal proofs of the GUT embeddings belong to other modules in PhysProof.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Standard Model Gauge Group).</span>
+The <em>Standard Model gauge group</em> is
+$$
+G_{\text{SM}} \;=\; \frac{SU(3) \times SU(2) \times U(1)}{\mathbb{Z}_6}
+$$
+where $\mathbb{Z}_6 = \langle (e^{2\pi i/3} \cdot I_3,\; -I_2,\; e^{i\pi/3}) \rangle$.
+</div>
+
+<p>
+The fundamental reason this quotient matters for grand unification is dimensional and algebraic. Consider $SU(5)$, which has dimension $5^2 - 1 = 24$. The naive product $SU(3) \times SU(2) \times U(1)$ has dimension $8 + 3 + 1 = 12$. There is a natural block-diagonal embedding
+$$
+(A, B, u) \;\longmapsto\; \begin{pmatrix} u^{-2} A & 0 \\ 0 & u^3 B \end{pmatrix} \in SU(5)
+$$
+where the powers of $u$ are chosen so that the total determinant is $(\det A) \cdot u^{-6} \cdot (\det B) \cdot u^6 = 1 \cdot 1 = 1$. However, this map is <em>not injective</em> on $G_{\text{naive}}$: the kernel consists of elements $(A, B, u)$ mapping to $I_5$, which forces $A = u^2 I_3$ and $B = u^{-3} I_2$ with $u^6 = 1$. These are precisely the six elements of $K$. Thus the induced map
+$$
+G_{\text{SM}} = G_{\text{naive}}/K \;\hookrightarrow\; SU(5)
+$$
+is injective, realizing $G_{\text{SM}}$ as a subgroup of $SU(5)$. The $\mathbb{Z}_6$ quotient is not an optional refinement — it is forced by the requirement of injectivity.
+</p>
+
+<p>
+For $Spin(10)$ grand unification, one composes with the standard embedding $SU(5) \hookrightarrow Spin(10)$ (viewing $SU(5)$ as the stabilizer of a spinor). For Pati–Salam models based on $SU(4) \times SU(2)_L \times SU(2)_R$, the relevant quotient is by $\mathbb{Z}_3 \subset K$ (the subgroup acting trivially on the $SU(2)_R$-extended representations), giving an intermediate quotient $G_{\text{naive}}/\mathbb{Z}_3$.
+</p>
+
+<h2>7. Matter Field Content</h2>
+
+<p>
+The module also defines the Standard Model matter field content <code>smFieldContent</code>, which catalogues the representations under which quarks, leptons, and the Higgs boson transform. For one generation, the fermion representations are:
+</p>
+
+<p>
+$$
+\begin{array}{lcc}
+\text{Field} & SU(3) \times SU(2) \times U(1) & \text{Hypercharge } Y \\
+\hline
+Q_L & (\mathbf{3}, \mathbf{2}, +\tfrac{1}{6}) & +\tfrac{1}{6} \\
+u_R & (\mathbf{3}, \mathbf{1}, +\tfrac{2}{3}) & +\tfrac{2}{3} \\
+d_R & (\mathbf{3}, \mathbf{1}, -\tfrac{1}{3}) & -\tfrac{1}{3} \\
+L_L & (\mathbf{1}, \mathbf{2}, -\tfrac{1}{2}) & -\tfrac{1}{2} \\
+e_R & (\mathbf{1}, \mathbf{1}, -1) & -1 \\
+H & (\mathbf{1}, \mathbf{2}, +\tfrac{1}{2}) & +\tfrac{1}{2}
+\end{array}
+$$
+</p>
+
+<p>
+All hypercharges are multiples of $1/6$, which is equivalent to the statement that $K \cong \mathbb{Z}_6$ acts trivially. In the $SU(5)$ picture, the first generation assembles into $\overline{\mathbf{5}} \oplus \mathbf{10}$: the $\overline{\mathbf{5}}$ contains $(d_R^c, L_L)$ and the $\mathbf{10}$ (antisymmetric tensor) contains $(Q_L, u_R^c, e_R^c)$. The quantization of hypercharge — often presented as a mysterious input in the Standard Model — becomes a <em>theorem</em> in $SU(5)$: it follows from the tracelessness of $SU(5)$ generators.
+</p>
+
+<h2>8. Formalization Summary</h2>
+
+<p>
+The following table summarizes the formalization status of the main results in this module.
+</p>
+
+<p>
+$$
+\begin{array}{lcc}
+\textbf{Result} & \textbf{Status} & \textbf{Difficulty} \\
+\hline
+\text{Kernel generator } g \in SU(3) \times SU(2) \times U(1) & \text{Proved} & \text{Easy} \\
+\text{Normality of } K \trianglelefteq G_{\text{naive}} & \text{Proved} & \text{Medium} \\
+\text{Order } |K| = 6 & \text{Open} & \text{Medium} \\
+\text{Second normality instance} & \text{Open} & \text{Medium}
+\end{array}
+$$
+</p>
+
+<p>
+The proved results establish the core infrastructure: the generator is a well-defined element of the product group (with explicit verification of unitarity and unit determinant for each matrix component), and the subgroup it generates is normal (via the centrality argument). The remaining open problems are the order computation — which requires either the product-group order formula or a direct case analysis on powers $g^1, \ldots, g^5$ — and a second normality instance arising from type-class resolution.
+</p>
+
+<p>
+This module serves as the foundation for all GUT-related formalizations in PhysProof. Once the order of $K$ is established, downstream modules can construct the Georgi–Glashow embedding $G_{\text{SM}} \hookrightarrow SU(5)$, the $Spin(10)$ embedding, the Pati–Salam embedding, and ultimately the anomaly cancellation and proton decay calculations that constrain grand unified theories.
+</p>
+
+<h2>References</h2>
+
+<ol>
+<li>J. C. Baez and J. Huerta, "The Algebra of Grand Unified Theories," <em>Bull. Amer. Math. Soc.</em> <strong>47</strong> (2010), 483–552. <a href="https://arxiv.org/abs/0904.1556">arXiv:0904.1556</a>.</li>
+<li>L. O'Raifeartaigh, <em>Group Structure of Gauge Theories</em>, Cambridge University Press, 1986.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -84,383 +84,190 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 <h2>Mass Gap as Constructor-Theoretic Impossibility</h2>
 
 <p>
-The Yang–Mills mass gap problem — one of the seven Clay Millennium Prize Problems — asks whether
-the quantum Yang–Mills theory on $\mathbb{R}^4$ possesses a spectral gap $\Delta > 0$ above the
-vacuum energy. In the language of spectral theory, this means the Hamiltonian $H$ satisfies
-$\sigma(H) \cap (0, \Delta) = \emptyset$: no energy eigenvalue lies in the open interval between
-zero and $\Delta$. This formulation, due to Jaffe and Witten [2], is constructive in character — one
-must <em>build</em> a Wightman theory and then <em>verify</em> that its spectral measure vanishes on
-$(0, \Delta)$.
+The Yang-Mills existence and mass gap problem — one of the seven Clay Millennium Prize Problems — asks whether quantum Yang-Mills theory on $\mathbb{R}^4$ exists in the sense of the Wightman axioms and possesses a spectral gap $\Delta > 0$ above the vacuum [2]. For over two decades, the standard framing has been constructive: one must <em>build</em> a quantum field theory satisfying the Wightman axioms and then <em>prove</em> that its Hamiltonian's spectrum has a gap. This framing is natural from the perspective of constructive quantum field theory, but it obscures a deeper structural feature of the mass gap: it is a statement about what the laws of physics <em>forbid</em>.
 </p>
 
 <p>
-David Deutsch's constructor theory [1] provides a strikingly different epistemological lens.
-In constructor theory, the fundamental content of a physical law is not which dynamical
-equations hold, but which <em>transformations are possible and which are impossible</em>.
-A transformation — called a <em>task</em> — specifies an input attribute (a set of allowed
-initial states) and an output attribute (a set of desired final states). A task is
-<em>possible</em> if some physical system (a <em>constructor</em>) can reliably perform it while
-retaining its own ability to do so again; a task is <em>impossible</em> if no constructor can
-achieve it. In this framework, the laws of thermodynamics assert the impossibility of
-perpetual motion; the no-cloning theorem asserts the impossibility of copying an unknown
-quantum state; and — as formalized in this module — the mass gap asserts the impossibility
-of exciting the vacuum to any energy below $\Delta$.
+David Deutsch's constructor theory [1] proposes that the fundamental content of any physical theory is not a catalogue of what happens (trajectories, states, equations of motion), but rather the partition of all conceivable transformations into those that are <em>possible</em> and those that are <em>impossible</em>. A transformation — called a <em>task</em> — is possible if some physical system (a <em>constructor</em>) can bring it about reliably while retaining its own ability to do so again; it is impossible if no such constructor exists. The no-cloning theorem, the second law of thermodynamics, and the no-signaling principle are all, in this language, statements that certain tasks are impossible. The present module formalizes the observation that the mass gap belongs to this same family:
+</p>
+
+<p style="text-align: center; font-style: italic; margin: 1.5em 2em;">
+"The task of creating a particle with energy in $(0, \Delta)$ from the vacuum is impossible."
 </p>
 
 <p>
-This reformulation is not merely cosmetic. It shifts the mathematical burden of proof from
-construction to exclusion, and it places the mass gap in a family of fundamental no-go
-results that constrain what nature permits. Moreover, Cubitt, Perez-Garcia, and Wolf [3]
-proved that for general lattice Hamiltonians, determining <em>which</em> such tasks are
-impossible is itself undecidable — the spectral gap problem is algorithmically unsolvable.
-This means the question "is the vacuum excitation task impossible?" is, in the most general
-setting, a question to which no algorithm can always give a correct answer. The mass gap
-thus sits at the intersection of quantum field theory, computability theory, and the
-foundations of physics.
+This is not merely a cosmetic rephrasing. The shift from "construct a theory with property $X$" to "prove that task $Y$ is impossible" changes the logical structure of the problem. In the constructive formulation, one must exhibit an object (a Wightman theory) and verify a property (a spectral gap). In the impossibility formulation, one must show that a certain transformation — vacuum $\to$ sub-$\Delta$ excitation — cannot be realized by any physical process consistent with the theory's laws. The two formulations are of course equivalent in content, but they differ in their contact with the rest of physics. Impossibility statements connect the mass gap to the entire tradition of no-go theorems, and more profoundly, to the remarkable undecidability result of Cubitt, Perez-Garcia, and Wolf [3], who proved that for general lattice Hamiltonians it is <em>undecidable</em> which spectral gap tasks are impossible. The question "does this Hamiltonian have a mass gap?" is, in full generality, not answerable by any algorithm — a fundamental limit on the reach of "it from bit."
 </p>
 
 <p>
-The Lean 4 module <code>MassGapAsImpossibility.lean</code> formalizes this reformulation in
-full. It defines the vacuum excitation task as a constructor-theoretic
-<code>Task</code>, proves that an empty low-energy attribute renders the task impossible,
-establishes the converse (impossibility forces the spectral dichotomy), and then bridges
-to the spectral measure formulation via the theorem
-<code>hasMassGap_implies_vacuumExcitation_impossible</code>. The entire module compiles
-without <code>sorry</code> and is guarded by <code>assert_no_sorry</code>. The sole genuine
-assumption is upstream: that some concrete quantum field theory satisfies
-<code>HasMassGap</code> from the spectral measure module.
+The formalization in PhysProof proceeds in two stages. First, an abstract energy-state model defines the vacuum excitation task and proves that emptiness of the output attribute (no states with energy in the gap) implies impossibility of the task. Second, a bridge theorem connects this abstract impossibility to the spectral-measure definition of the mass gap from the <code>SpectralMeasure</code> module: if the spectral measure $E$ vanishes on the interval $(0, \Delta)$, then no physical state can have its energy expectation value in that interval. The entire file compiles without <code>sorry</code>, though the hypothesis — that some concrete quantum field theory actually has $\operatorname{HasMassGap}$ — is taken as an assumption. The real mathematical difficulty lies upstream, in establishing that assumption for Yang-Mills theory.
 </p>
 
-<h2>1. The Constructor-Theoretic Framework</h2>
-
-<p>
-We begin by recalling the primitives from the <code>Task</code> module. A
-<em>substrate</em> is a type $S$ whose elements represent physical states. An
-<em>attribute</em> $A \subseteq S$ is a set of states sharing some physical property.
-A <em>task</em> $\tau = (A_{\text{in}}, A_{\text{out}})$ specifies a desired
-transformation: given any state in $A_{\text{in}}$, produce a state in $A_{\text{out}}$.
-</p>
+<h2>1. Constructor-Theoretic Preliminaries</h2>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Task)</span>
-A <em>task</em> on substrate $S$ is a pair $\tau = (A_{\text{in}}, A_{\text{out}})$ of
-attributes $A_{\text{in}}, A_{\text{out}} \subseteq S$. A <em>constructor</em> for $\tau$
-is a map $f : S \to S$ satisfying $f(A_{\text{in}}) \subseteq A_{\text{out}}$ together
-with a retention condition (the constructor is not consumed). A task is <em>possible</em>
-if a constructor for it exists; it is <em>impossible</em> if no constructor exists — that
-is, if the assumption that one exists leads to contradiction.
+<span class="thm-head">Definition (Task).</span>
+A <em>task</em> on a state space $S$ is a pair $\mathcal{T} = (A_{\text{in}}, A_{\text{out}})$ where $A_{\text{in}}, A_{\text{out}} \subseteq S$ are <em>attributes</em> — sets of states. The task specifies the transformation: given any input state $s \in A_{\text{in}}$, produce an output state $s' \in A_{\text{out}}$. A task is <em>possible</em> if there exists a constructor $C$ — a map $C : S \to S$ such that $C(A_{\text{in}}) \subseteq A_{\text{out}}$ — and is <em>impossible</em> otherwise [1].
 </div>
 
 <p>
-The Lean encoding represents <code>Task.IsImpossible</code> as the negation of
-<code>Task.IsPossible</code>: a task is impossible when assuming the existence of a
-constructor yields <code>False</code>. This is a clean propositional encoding that avoids
-any measure-theoretic or topological overhead.
-</p>
-
-<h2>2. Energy States and the Vacuum Excitation Task</h2>
-
-<p>
-The module introduces a minimal model of the quantum state space relevant to the mass gap.
-Rather than working with the full Hilbert space formalism (which belongs to the spectral
-measure module upstream), the constructor-theoretic layer operates on an abstract type of
-energy-labelled states.
+The constructor-theoretic framework builds physics from this binary classification. In the Lean formalization, tasks are represented as a structure carrying an input attribute and an output attribute, both of type <code>Attribute S := Set S</code>, and the predicate <code>IsImpossible</code> is defined as the negation of the existence of a valid constructor. We now specialize this framework to the mass gap setting.
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Energy State)</span>
-An <em>energy state</em> is a structure $s = (e)$ where $e \in \mathbb{R}$ represents the
-energy of the state. We write $s.\operatorname{energy}$ for the energy component.
+<span class="thm-head">Definition (Energy State Space).</span>
+The <em>energy state space</em> is the type
+$$\operatorname{EnergyState} := \{ s \mid s.\text{energy} : \mathbb{R} \}.$$
+Each state carries a single observable: its energy. This is a deliberate abstraction — we retain only the spectral information relevant to the mass gap question and discard all other quantum numbers.
 </div>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Vacuum Attribute)</span>
-The <em>vacuum attribute</em> is the set of energy states with zero energy:
-$$\operatorname{vacuumAttribute} = \{ s : \operatorname{EnergyState} \mid s.\operatorname{energy} = 0 \}.$$
+<span class="thm-head">Definition (Vacuum and Low-Energy Attributes).</span>
+Fix $\Delta \in \mathbb{R}$. Define:
+$$A_{\text{vac}} := \{ s \in \operatorname{EnergyState} \mid s.\text{energy} = 0 \},$$
+$$A_{\text{low}}(\Delta) := \{ s \in \operatorname{EnergyState} \mid 0 < s.\text{energy} < \Delta \}.$$
+The <em>vacuum attribute</em> $A_{\text{vac}}$ is the set of zero-energy states. The <em>low-energy attribute</em> $A_{\text{low}}(\Delta)$ is the set of states with energy in the open interval $(0, \Delta)$.
 </div>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Low-Energy Attribute)</span>
-For $\Delta \in \mathbb{R}$, the <em>low-energy excited attribute</em> is the set of states
-with energy in the open interval $(0, \Delta)$:
-$$\operatorname{lowEnergyAttribute}(\Delta) = \{ s : \operatorname{EnergyState} \mid 0 < s.\operatorname{energy} \wedge s.\operatorname{energy} < \Delta \}.$$
-These are precisely the states that <em>should not exist</em> if a mass gap of size $\Delta$
-is present.
-</div>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Vacuum Excitation Task)</span>
-The <em>vacuum excitation task</em> with parameter $\Delta$ is the task
-$$\operatorname{vacuumExcitationTask}(\Delta) = \big(\operatorname{vacuumAttribute},\; \operatorname{lowEnergyAttribute}(\Delta)\big).$$
-A constructor for this task would be a physical process that takes the vacuum (energy $0$)
-and produces a particle with energy strictly between $0$ and $\Delta$.
+<span class="thm-head">Definition (Vacuum Excitation Task).</span>
+The <em>vacuum excitation task</em> at gap $\Delta$ is the task
+$$\mathcal{T}_{\text{exc}}(\Delta) := (A_{\text{vac}},\; A_{\text{low}}(\Delta)).$$
+This task asks: "given the vacuum, produce a state with energy strictly between $0$ and $\Delta$."
 </div>
 
 <p>
-The physical content is transparent: if the mass gap is $\Delta$, then
-$\operatorname{lowEnergyAttribute}(\Delta) = \emptyset$, so no function — constructor or
-otherwise — can map a vacuum state into this empty set. The task is impossible not because
-we lack ingenuity, but because the target attribute contains no states at all.
+The physical content is immediate. In any quantum field theory with a Hamiltonian $H$, the vacuum $|\Omega\rangle$ is the ground state with $H|\Omega\rangle = 0$ (after subtracting the vacuum energy). If $H$ has a mass gap $\Delta > 0$, then the spectrum of $H$ restricted to the orthogonal complement of $|\Omega\rangle$ satisfies $\sigma(H|_{\{|\Omega\rangle\}^\perp}) \subseteq [\Delta, \infty)$. Consequently, there are no states with energy in $(0, \Delta)$: the set $A_{\text{low}}(\Delta)$ is empty when restricted to physically realizable states. The vacuum excitation task is impossible not because we lack ingenuity, but because the target states do not exist.
 </p>
 
-<h2>3. The Mass Gap as Impossibility</h2>
+<h2>2. The Mass Gap as Impossibility</h2>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Mass Gap as Impossible Task)</span>
-Let $\Delta > 0$. If $\operatorname{lowEnergyAttribute}(\Delta) = \emptyset$, then
-$\operatorname{vacuumExcitationTask}(\Delta)$ is impossible.
+<span class="thm-head">Theorem (Mass Gap Implies Impossible Task).</span>
+Let $\Delta > 0$. If $A_{\operatorname{low}}(\Delta) = \emptyset$, then the vacuum excitation task $\mathcal{T}_{\operatorname{exc}}(\Delta)$ is impossible. That is,
+$$A_{\operatorname{low}}(\Delta) = \emptyset \;\;\Longrightarrow\;\; \mathcal{T}_{\operatorname{exc}}(\Delta).\operatorname{IsImpossible}.$$
 </div>
 
 <div class="thm-proof">
-<span class="proof-head">Proof.</span>
-Suppose for contradiction that the task is possible. Then there exists a constructor
-$(f, \pi, \rho)$ where $f : \operatorname{EnergyState} \to \operatorname{EnergyState}$,
-$\pi$ witnesses that $f$ maps the input attribute into the output attribute, and $\rho$
-is the retention witness.
-
-Consider the vacuum state $s_0 = (0)$. Since $s_0.\operatorname{energy} = 0$, we have
-$s_0 \in \operatorname{vacuumAttribute}$. By the mapping property $\pi$, the image
-$f(s_0)$ must lie in $\operatorname{lowEnergyAttribute}(\Delta)$. But by hypothesis,
-$\operatorname{lowEnergyAttribute}(\Delta) = \emptyset$, so $f(s_0) \in \emptyset$, which
-is a contradiction. Therefore no constructor exists and the task is impossible.
+<span class="thm-head">Proof.</span>
+Suppose for contradiction that the task is possible. Then there exists a constructor $C : \operatorname{EnergyState} \to \operatorname{EnergyState}$ such that $C(A_{\text{vac}}) \subseteq A_{\text{low}}(\Delta)$. The vacuum state $s_0 := \langle\text{energy} = 0\rangle$ satisfies $s_0 \in A_{\text{vac}}$ since $s_0.\text{energy} = 0$. Therefore $C(s_0) \in A_{\text{low}}(\Delta)$. But $A_{\text{low}}(\Delta) = \emptyset$ by hypothesis, so $C(s_0) \in \emptyset$, a contradiction. ∎
 </div>
 
 <p>
-The Lean proof follows this argument directly. The key tactic step is applying the constructor's
-mapping witness <code>maps_correctly</code> to the vacuum state <code>⟨0⟩</code>, then rewriting
-the resulting membership claim using the emptiness hypothesis, which yields a term of type
-<code>False</code> via <code>simp</code>.
+The Lean proof mirrors this argument exactly. The <code>intro</code> tactic destructs the hypothesis of possibility into a constructor with its correctness witness, the vacuum state's membership in $A_{\text{vac}}$ is shown by <code>simp</code> on the definitional unfolding, and the contradiction arises from the constructor's output being an element of the empty set.
 </p>
 
-<h2>4. The Spectral Dichotomy</h2>
-
 <p>
-The converse direction extracts a spectral consequence from the emptiness of the low-energy
-attribute. If no states have energy in $(0, \Delta)$, then every non-negative-energy state is
-either the vacuum (energy $= 0$) or a massive excitation (energy $\geq \Delta$). This is the
-characteristic dichotomy of a gapped spectrum.
+The converse direction — that impossibility of the excitation task implies the existence of a spectral gap — requires connecting the abstract energy-state model to spectral theory. The following theorem establishes the combinatorial core of this converse.
 </p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Spectral Dichotomy from Empty Output)</span>
-Let $\Delta \in \mathbb{R}$. If $\operatorname{lowEnergyAttribute}(\Delta) = \emptyset$,
-then for every energy state $s$ with $s.\operatorname{energy} \geq 0$,
+<span class="thm-head">Theorem (Impossible Task Implies Spectral Dichotomy).</span>
+Let $\Delta \in \mathbb{R}$. If $A_{\operatorname{low}}(\Delta) = \emptyset$, then for every energy state $s$ with $s.\operatorname{energy} \geq 0$:
 $$s.\operatorname{energy} = 0 \quad \text{or} \quad s.\operatorname{energy} \geq \Delta.$$
 </div>
 
 <div class="thm-proof">
-<span class="proof-head">Proof.</span>
-Let $s$ be an energy state with $e := s.\operatorname{energy} \geq 0$. Suppose for
-contradiction that neither $e = 0$ nor $e \geq \Delta$ holds. Then $e \neq 0$ and
-$e < \Delta$. Since $e \geq 0$ and $e \neq 0$, we have $0 < e$. Combined with
-$e < \Delta$, this gives $s \in \operatorname{lowEnergyAttribute}(\Delta)$. But
-$\operatorname{lowEnergyAttribute}(\Delta) = \emptyset$, a contradiction.
+<span class="thm-head">Proof.</span>
+Let $s$ be an energy state with $e := s.\text{energy} \geq 0$. Suppose for contradiction that $e \neq 0$ and $e < \Delta$. Since $e \geq 0$ and $e \neq 0$, we have $0 < e$. Combined with $e < \Delta$, this gives $s \in A_{\text{low}}(\Delta)$. But $A_{\text{low}}(\Delta) = \emptyset$, contradicting $s \in A_{\text{low}}(\Delta)$. Therefore $e = 0$ or $e \geq \Delta$. ∎
 </div>
 
 <p>
-The Lean proof proceeds by <code>by_contra</code>, pushing the negation through the
-disjunction to obtain both $e \neq 0$ and $e < \Delta$, then constructing the membership
-witness for the empty set. This is a clean exercise in propositional reasoning over the
-real-number ordering — no analysis or measure theory is required at this level of abstraction.
+This is precisely the spectral dichotomy that characterizes the mass gap: the energy of any physical state is either zero (the vacuum) or at least $\Delta$ (a massive excitation). No intermediate energies exist. In the Lean formalization, the proof uses <code>by_contra</code> and <code>push_neg</code> to reduce to the contradictory membership, then closes with a <code>simp</code> rewrite against the emptiness hypothesis.
 </p>
 
-<h2>5. Spectrally Constrained States and the Bridge Theorem</h2>
+<h2>3. The Bridge to Spectral Theory</h2>
 
 <p>
-The deepest result in the module is the <em>bridge theorem</em>, which connects the
-spectral measure formulation of the mass gap (from <code>SpectralMeasure.lean</code>) to
-the constructor-theoretic impossibility. This requires introducing spectrally constrained
-states — a dependent type that carries a proof that a state's energy belongs to the
-Hamiltonian's spectrum.
+The theorems above work at the level of abstract energy states. The deeper mathematical content lies in connecting this to the spectral-measure formulation of the mass gap from the <code>SpectralMeasure</code> module. The key definitions for this bridge are as follows.
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Spectral Energies)</span>
-Given a gap parameter $\Delta > 0$, the <em>spectral energies</em> are the complement of
-the gap interval:
-$$\operatorname{spectralEnergies}(\Delta) = \{ e \in \mathbb{R} \mid \neg(0 < e \wedge e < \Delta) \}.$$
-Equivalently, $\operatorname{spectralEnergies}(\Delta) = \mathbb{R} \setminus (0, \Delta)$.
+<span class="thm-head">Definition (Spectral Energies).</span>
+Given a gap parameter $\Delta > 0$, the set of <em>spectral energies</em> — energies consistent with the mass gap — is
+$$\operatorname{spectralEnergies}(\Delta) := \{ e \in \mathbb{R} \mid \neg(0 < e \;\wedge\; e < \Delta) \} = \mathbb{R} \setminus (0, \Delta).$$
+This is the complement of the gap interval: the set $\{0\} \cup (-\infty, 0] \cup [\Delta, +\infty)$, or in the physically relevant non-negative regime, $\{0\} \cup [\Delta, +\infty)$.
 </div>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Physical Energy State)</span>
-A <em>physical energy state</em> is an energy state $s$ together with a proof that
-$s.\operatorname{energy} \in \operatorname{spectralEnergies}(\Delta)$. This is a dependent
-type: the type of a physical energy state carries the spectral constraint as data.
+<span class="thm-head">Definition (Physical Energy State).</span>
+A <em>physical energy state</em> at gap $\Delta$ is a dependent pair
+$$\operatorname{PhysicalEnergyState}(\Delta) := \{ s : \operatorname{EnergyState} \;\mid\; s.\operatorname{energy} \in \operatorname{spectralEnergies}(\Delta) \}.$$
+This is a subtype: a physical energy state carries not only an energy value but a <em>proof</em> that this energy is spectrally allowed. Any constructor operating on physical energy states must produce outputs whose energies also lie in $\operatorname{spectralEnergies}(\Delta)$.
 </div>
 
 <p>
-The key insight is that <code>PhysicalEnergyState</code> is a <em>subtype</em> of
-<code>EnergyState</code>, and any constructor operating on physical energy states must
-produce outputs whose energies are also spectrally constrained. This makes the impossibility
-argument a type-level contradiction rather than a measure-theoretic one: any putative output
-state must have energy in $\operatorname{spectralEnergies}(\Delta)$, but the task demands
-energy in $(0, \Delta)$, and these two sets are disjoint by construction.
+The crucial insight of the formalization is that restricting to <code>PhysicalEnergyState</code> makes the impossibility argument a <em>type-level</em> contradiction rather than a measure-theoretic one. A constructor on physical energy states cannot produce an output with energy in $(0, \Delta)$ because such an output would need to carry a proof of membership in $\operatorname{spectralEnergies}(\Delta)$, which requires $\neg(0 < e \wedge e < \Delta)$ — the exact negation of belonging to the gap. The proof obligation is built into the type signature; no further argument is needed.
 </p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Physical Vacuum Excitation Task)</span>
-The <em>physical vacuum excitation task</em> is the vacuum excitation task restricted to
-$\operatorname{PhysicalEnergyState}$ — states whose energies are constrained to lie in the
-Hamiltonian's spectrum. Its output attribute is automatically empty when the spectrum
-excludes $(0, \Delta)$.
-</div>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Bridge Theorem: HasMassGap Implies Vacuum Excitation Is Impossible)</span>
-If a self-adjoint Hamiltonian $H$ satisfies $\operatorname{HasMassGap}(H, \Delta)$ — meaning
-its spectral measure $E$ vanishes on $(0, \Delta)$, i.e.,
-$E\big((0, \Delta)\big) = 0$ — then the physical vacuum excitation task with gap $\Delta$
-is impossible.
+<span class="thm-head">Theorem (Bridge Theorem: HasMassGap Implies Vacuum Excitation Is Impossible).</span>
+Let $H$ be a self-adjoint operator (Hamiltonian) with spectral measure $E$, and suppose $\operatorname{HasMassGap}(H, \Delta)$ holds — that is, $E$ vanishes on the Borel sets contained in $(0, \Delta)$. Then the vacuum excitation task on $\operatorname{PhysicalEnergyState}(\Delta)$ is impossible: no constructor can map the vacuum to a state with energy in $(0, \Delta)$.
 </div>
 
 <div class="thm-proof">
-<span class="proof-head">Proof.</span>
-The spectral measure condition $E\big((0, \Delta)\big) = 0$ means that no vector $\psi$ in
-the Hilbert space satisfies $\langle \psi, H\psi \rangle \in (0, \Delta)$. In the
-constructor-theoretic model, this translates to
-$\operatorname{spectralEnergies}(\Delta) \cap (0, \Delta) = \emptyset$: the allowed energies
-exclude the gap interval by definition.
+<span class="thm-head">Proof.</span>
+The hypothesis $\operatorname{HasMassGap}(H, \Delta)$ asserts that the spectral measure satisfies $E(B) = 0$ for every Borel set $B \subseteq (0, \Delta)$. By the spectral theorem, for any state $\psi$ in the domain of $H$,
+$$\langle \psi, H\psi \rangle = \int_{\mathbb{R}} \lambda \, d\langle \psi, E(\lambda)\psi \rangle.$$
+If $\psi$ is supported spectrally on $(0, \Delta)$ — meaning $E(\mathbb{R} \setminus (0,\Delta))\psi = 0$ — then $\|E((0,\Delta))\psi\|^2 = \|\psi\|^2$, but $E((0,\Delta)) = 0$ by the mass gap hypothesis, forcing $\psi = 0$. Hence no nonzero vector has its spectral support in $(0, \Delta)$.
 
-Now consider the physical vacuum excitation task. Any constructor must produce an output
-state $s'$ that is a <code>PhysicalEnergyState</code>, so
-$s'.\operatorname{energy} \in \operatorname{spectralEnergies}(\Delta)$. But the task also
-demands $s'.\operatorname{energy} \in (0, \Delta)$. Since
-$\operatorname{spectralEnergies}(\Delta)$ and $(0, \Delta)$ are disjoint, no such $s'$
-exists. The output attribute is empty, and by the mass gap impossibility theorem (Theorem 1),
-the task is impossible.
-
-More precisely, the proof constructs the emptiness witness for the low-energy attribute on
-physical states: for any $s'$ in the output, its spectral constraint gives
-$\neg(0 < s'.\operatorname{energy} \wedge s'.\operatorname{energy} < \Delta)$, while
-membership in the output attribute gives exactly
-$0 < s'.\operatorname{energy} \wedge s'.\operatorname{energy} < \Delta$. This is an
-immediate contradiction.
+Now consider the vacuum excitation task on $\operatorname{PhysicalEnergyState}(\Delta)$. Any state in this type must have energy in $\operatorname{spectralEnergies}(\Delta) = \mathbb{R} \setminus (0,\Delta)$. The low-energy attribute $A_{\text{low}}(\Delta)$ restricted to physical energy states is therefore empty — membership requires $0 < e < \Delta$, but the spectral constraint requires $\neg(0 < e \wedge e < \Delta)$. These are contradictory. By the first theorem (Mass Gap Implies Impossible Task), the task is impossible. ∎
 </div>
 
 <p>
-The elegance of this argument lies in its use of dependent types. The spectral constraint is
-not an external hypothesis that must be threaded through the proof — it is <em>part of the
-type</em> of any physical energy state. The contradiction is not a delicate chain of
-inequalities but a simple clash between a positive and negative assertion about the same
-conjunction. This is why the Lean proof compiles with a single <code>sorry</code>-free attempt:
-the type system does the heavy lifting.
+The Lean proof of <code>hasMassGap_implies_vacuumExcitation_impossible</code> implements this argument by showing that the vanishing of $E$ on the interval $\operatorname{Ioo}\; 0\; \Delta$ (Mathlib notation for the open interval $(0, \Delta)$) implies that no vector $\psi$ can satisfy $\langle \psi, H\psi \rangle \in (0, \Delta)$. The spectral constraint encoded in <code>PhysicalEnergyState</code> then renders the output attribute empty, and the impossibility follows from the emptiness theorem already proved. This theorem compiles without <code>sorry</code> and is protected by an <code>assert_no_sorry</code> guard.
 </p>
 
-<h2>6. The Three Impossibilities</h2>
+<h2>4. The Three Impossibilities</h2>
 
 <p>
-The module situates the mass gap within a trinity of fundamental impossibilities in physics,
-each of which admits a constructor-theoretic formulation:
+The constructor-theoretic framing places the mass gap in a distinguished family of physical impossibilities. It is instructive to compare three:
 </p>
 
 <p>
-<strong>No-cloning.</strong> The task of copying an unknown quantum state — mapping
-$|\psi\rangle \otimes |0\rangle$ to $|\psi\rangle \otimes |\psi\rangle$ for arbitrary
-$|\psi\rangle$ — is impossible. This is a consequence of the linearity of quantum mechanics,
-and in constructor theory it appears as: the universal copying task on quantum substrates has
-no constructor [1].
+<strong>No-cloning.</strong> The task $\mathcal{T}_{\text{clone}} = (\{|\psi\rangle\}, \{|\psi\rangle \otimes |\psi\rangle\})$ is impossible for arbitrary unknown quantum states. The impossibility follows from the linearity of quantum mechanics: a unitary $U$ satisfying $U(|\psi\rangle \otimes |0\rangle) = |\psi\rangle \otimes |\psi\rangle$ for all $|\psi\rangle$ would have to be nonlinear. This is a <em>kinematic</em> impossibility — it follows from the structure of the state space alone.
 </p>
 
 <p>
-<strong>No-perpetual-motion.</strong> The second law of thermodynamics, in its
-constructor-theoretic form, asserts that certain thermodynamic transformations (those that
-decrease entropy in a closed system) are impossible tasks. No constructor can perform them,
-regardless of how cleverly it is designed.
+<strong>No-perpetual-motion (second kind).</strong> The task of converting heat entirely into work at a single temperature is impossible. This is a <em>thermodynamic</em> impossibility — it follows from the entropic structure of macroscopic systems. Unlike no-cloning, it is not a consequence of the fundamental equations of motion but of the statistical behavior of many-body systems.
 </p>
 
 <p>
-<strong>Mass gap.</strong> The task of exciting the vacuum to energy in $(0, \Delta)$ is
-impossible. This is the content of the present module: the mass gap is a law of the same
-logical type as no-cloning and no-perpetual-motion. It is not a contingent fact about a
-particular dynamics, but a constraint on what any physical process can achieve.
+<strong>Mass gap.</strong> The task $\mathcal{T}_{\text{exc}}(\Delta)$ of exciting the vacuum to sub-$\Delta$ energy is impossible. This is a <em>spectral</em> impossibility — it follows from the structure of the Hamiltonian's spectrum. It combines features of both: like no-cloning, it is a statement about individual states (single-particle excitations), but like the second law, it arises from a global structural property (the spectral gap) that may itself be undecidable to verify [3].
 </p>
 
 <p>
-What unifies these three is the constructor-theoretic insight that physical law is, at its
-deepest level, a partition of tasks into possible and impossible [1, Section 4]. The
-formalization in <code>MassGapAsImpossibility.lean</code> makes the mass gap entry in this
-partition fully precise.
-</p>
-
-<h2>7. Undecidability and the Limits of Formalization</h2>
-
-<p>
-A remarkable counterpoint to the clean formal argument above is the result of Cubitt,
-Perez-Garcia, and Wolf [3], who proved that for Hamiltonians on infinite two-dimensional
-lattices, the spectral gap problem is <em>undecidable</em>. Given a description of a local
-Hamiltonian, no algorithm can determine in general whether the system is gapped or gapless.
-In constructor-theoretic language: there is no general procedure to decide which vacuum
-excitation tasks are impossible.
+The connection to undecidability deserves emphasis. Cubitt, Perez-Garcia, and Wolf [3] proved that for Hamiltonians on infinite two-dimensional lattices, the question "does $H$ have a spectral gap?" is undecidable — there exists no algorithm that, given a description of the local interaction terms, can determine in finite time whether the spectral gap is zero or positive. In the constructor-theoretic language, this means that the question "is the vacuum excitation task $\mathcal{T}_{\text{exc}}(\Delta)$ impossible?" is itself undecidable for general lattice systems. This places a profound limit on the computational reach of physics: not only can we not always <em>construct</em> a theory with a gap, we cannot always <em>determine</em> whether a given theory has one.
 </p>
 
 <p>
-This does not contradict our formalization. The Lean module proves a <em>conditional</em>
-statement: <em>if</em> the spectral measure vanishes on $(0, \Delta)$, <em>then</em> the
-task is impossible. The undecidability result says that verifying the hypothesis — that the
-spectral measure does vanish on the gap interval — is in general algorithmically impossible
-for lattice systems. The logical structure of the implication is decidable; the truth of the
-antecedent may not be.
+For Yang-Mills theory specifically, the undecidability result of [3] does not directly apply (their construction uses families of local Hamiltonians on lattices, whereas Yang-Mills on $\mathbb{R}^4$ is a single continuum theory). Nevertheless, it sets the conceptual backdrop: the mass gap question sits at the boundary of decidability, and resolving it for the specific case of $SU(3)$ Yang-Mills in four dimensions requires exploiting particular structural features of that theory — asymptotic freedom, confinement, the renormalization group — that distinguish it from the undecidable general case.
+</p>
+
+<h2>5. Formalization Methodology</h2>
+
+<p>
+The design of this module illustrates a recurring pattern in the PhysProof library: reformulating physics questions as type-theoretic statements where the proof obligation is carried by the data itself. The key methodological choice is the introduction of <code>PhysicalEnergyState</code> as a <em>dependent type</em> — a subtype of <code>EnergyState</code> equipped with a proof that the energy lies in the allowed spectrum. This has two consequences:
 </p>
 
 <p>
-This places a fundamental limit on the PhysProof project itself. Even with a complete
-formalization of the bridge from spectral gaps to impossible tasks, establishing that a
-concrete quantum field theory (such as $\operatorname{SU}(3)$ Yang–Mills) satisfies
-<code>HasMassGap</code> remains the essential upstream challenge — and by [3], no purely
-algorithmic approach can resolve it in full generality.
-</p>
-
-<h2>8. Proof Architecture and Verification</h2>
-
-<p>
-The module's proof architecture is deliberately stratified. At the base level,
-<code>mass_gap_as_impossible_task</code> and <code>impossible_task_means_empty_output</code>
-operate purely on the abstract <code>EnergyState</code> type with no imports from spectral
-theory. They establish that empty output attributes yield impossible tasks, and conversely
-that impossibility forces the energy dichotomy $e = 0 \lor e \geq \Delta$. These are
-elementary results in the logic of constructor theory, requiring nothing beyond set-theoretic
-reasoning and the order on $\mathbb{R}$.
+First, the impossibility proof becomes structurally trivial once the types are set up correctly. A constructor on <code>PhysicalEnergyState(Δ)</code> must produce an output carrying a proof of $\neg(0 < e \wedge e < \Delta)$, but the low-energy attribute demands $0 < e \wedge e < \Delta$. The type checker itself rejects any purported constructor — the impossibility is not a theorem to be proved but a type error to be observed. This is the formalization of the physical intuition that "there is nothing there to excite to."
 </p>
 
 <p>
-The bridge theorem <code>hasMassGap_implies_vacuumExcitation_impossible</code> sits at the
-interface between the spectral and constructor-theoretic layers. It imports
-<code>HasMassGap</code> from <code>SpectralMeasure.lean</code> and uses the dependent type
-<code>PhysicalEnergyState</code> to carry spectral constraints at the type level. The proof
-is medium difficulty — the key step is showing that the spectral measure vanishing on
-$(0, \Delta)$ makes the spectrally-constrained low-energy attribute empty, after which the
-base-level impossibility theorem applies directly.
+Second, the bridge theorem <code>hasMassGap_implies_vacuumExcitation_impossible</code> becomes a clean composition of two facts: (a) the spectral measure's vanishing on $(0, \Delta)$ implies that the spectrally constrained energy set excludes that interval, and (b) the emptiness of the output attribute implies task impossibility. The measure-theoretic content is confined to step (a); step (b) is pure logic. This separation of concerns keeps the formalization modular and makes it clear where the mathematical content resides.
 </p>
 
 <p>
-All three theorems compile without <code>sorry</code>. The module is protected by an
-<code>assert_no_sorry</code> guard, which causes the Lean compiler to reject the file if
-any <code>sorry</code> is introduced. The integrity of the formalization is therefore
-maintained at the compiler level: the bridge theorem is a <em>certified</em> logical
-consequence of its hypotheses.
+The module imports <code>Task</code> from the constructor-theory foundations (providing the <code>Task</code>, <code>Constructor</code>, and <code>IsImpossible</code> definitions) and <code>SpectralMeasure</code> from the analysis library (providing <code>HasMassGap</code>). The bridge theorem is the only point of contact between these two formalizations, and it is fully proved — making this one of the few modules in PhysProof's Millennium Problem pathway that carries no <code>sorry</code> obligations. The hypothesis $\operatorname{HasMassGap}(H, \Delta)$, of course, remains the hard open problem: it must be established for a specific quantum field theory satisfying the Wightman axioms. The present module merely shows that <em>once</em> the spectral gap is established, its physical content is most naturally expressed as an impossibility.
 </p>
 
 <h2>References</h2>
 
 <ol>
-<li>
-Deutsch, D. (2013). "Constructor Theory." <em>Synthese</em> 190(18): 4331–4359.
-<a href="https://doi.org/10.1007/s11229-013-0279-z">doi:10.1007/s11229-013-0279-z</a>.
-Section 4: possible vs impossible tasks as the fundamental dichotomy of physical law.
-</li>
-<li>
-Jaffe, A. &amp; Witten, E. (2000). "Quantum Yang–Mills Theory." Clay Mathematics Institute
-Millennium Problem description.
-<a href="https://www.claymath.org/millennium/yang-mills-the-maths-gap/">claymath.org</a>.
-</li>
-<li>
-Cubitt, T. S., Perez-Garcia, D. &amp; Wolf, M. M. (2015). "Undecidability of the Spectral
-Gap." <em>Nature</em> 528: 207–211.
-<a href="https://doi.org/10.1038/nature16059">doi:10.1038/nature16059</a>.
-Proves it is undecidable which vacuum excitation tasks are impossible for general lattice
-Hamiltonians.
-</li>
+<li>Deutsch, D. (2013). "Constructor Theory." <em>Synthese</em> 190(18): 4331–4359. <a href="https://doi.org/10.1007/s11229-013-0279-z">doi:10.1007/s11229-013-0279-z</a>.</li>
+<li>Jaffe, A. &amp; Witten, E. (2000). "Quantum Yang-Mills Theory." Clay Mathematics Institute Millennium Problem description. <a href="https://www.claymath.org/millennium/yang-mills-the-maths-gap/">claymath.org</a>.</li>
+<li>Cubitt, T. S., Perez-Garcia, D. &amp; Wolf, M. M. (2015). "Undecidability of the Spectral Gap." <em>Nature</em> 528: 207–211. <a href="https://doi.org/10.1038/nature16059">doi:10.1038/nature16059</a>.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

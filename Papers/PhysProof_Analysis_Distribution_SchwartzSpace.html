@@ -81,259 +81,219 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Schwartz Space: The Test Function Foundation for Quantum Field Theory</h2>
+<h2>Schwartz Space: The Universal Test Function Space for Quantum Field Theory</h2>
 
 <p>
-Every rigorous formulation of quantum field theory begins with a choice of test function space — a space of "probe functions" against which quantum fields are smeared to yield well-defined operators on Hilbert space. The Schwartz space $\mathcal{S}(\mathbb{R}^n)$, consisting of all infinitely differentiable functions whose derivatives decay faster than any polynomial, is the canonical choice. Introduced by Laurent Schwartz in his monumental <em>Théorie des distributions</em> (1950–1951), this space occupies a privileged position in analysis: it is closed under differentiation, multiplication by polynomials, and — crucially — the Fourier transform acts as a topological automorphism of $\mathcal{S}(\mathbb{R}^n)$ onto itself. This last property is what makes $\mathcal{S}(\mathbb{R}^n)$ indispensable for physics, where momentum-space and position-space descriptions must be placed on equal footing.
+In the mathematical foundations of quantum field theory, every construction begins with a choice of test function space. The Schwartz space $\mathcal{S}(\mathbb{R}^n)$, introduced by Laurent Schwartz in his monumental <em>Théorie des distributions</em> (1950–1951), consists of all infinitely differentiable functions on $\mathbb{R}^n$ that decay at infinity faster than any polynomial, together with all their derivatives. This space occupies a distinguished position among function spaces: it is the largest "natural" space on which the Fourier transform acts as a topological automorphism, and the smallest standard space whose topological dual—the space of tempered distributions $\mathcal{S}'(\mathbb{R}^n)$—is rich enough to contain the objects of physical interest, including plane waves, delta functions, and the singular kernels arising from quantum fields.
 </p>
 
 <p>
-In the Wightman axiom framework for quantum field theory, a quantum field $\phi$ is not a function of spacetime but an <em>operator-valued tempered distribution</em>: a continuous linear map from $\mathcal{S}(\mathbb{R}^4)$ (or its complex-valued counterpart $\mathcal{S}(\mathbb{R}^4, \mathbb{C})$) into unbounded operators on a Hilbert space $\mathcal{H}$. The "smeared field" $\phi(f) = \int \phi(x) f(x) \, d^4x$, for $f \in \mathcal{S}(\mathbb{R}^4)$, is a genuine operator, whereas the pointwise expression $\phi(x)$ is a distributional fiction. The Schwartz space thus stands at the very beginning of the logical chain leading to the Yang–Mills existence and mass gap problem:
+In the Wightman axiom framework for quantum field theory, a quantum field is not a function but an <em>operator-valued tempered distribution</em>: a continuous linear map from $\mathcal{S}(\mathbb{R}^4)$ into unbounded operators on a Hilbert space. One "smears" the field $\phi$ against a test function $f \in \mathcal{S}(\mathbb{R}^4)$ to obtain a well-defined operator $\phi(f) = \int \phi(x) f(x) \, d^4x$. The rapid decrease of Schwartz functions tames the ultraviolet and infrared divergences that plague pointwise evaluation. This module sits at the very beginning of the formalization chain leading to the Yang-Mills existence and mass gap problem:
 $$
-\mathcal{S}(\mathbb{R}^4) \longrightarrow \mathcal{S}'(\mathbb{R}^4) \longrightarrow \text{operator-valued distributions} \longrightarrow \text{Wightman axioms} \longrightarrow \text{Yang–Mills mass gap.}
+\mathcal{S}(\mathbb{R}^4) \;\longrightarrow\; \mathcal{S}'(\mathbb{R}^4) \;\longrightarrow\; \text{operator-valued distributions} \;\longrightarrow\; \text{Wightman axioms} \;\longrightarrow\; \text{Yang–Mills.}
 $$
-Without a formalized Schwartz space carrying its correct topology and algebraic structure, none of the subsequent layers — tempered distributions, Wightman fields, reconstruction theorems — can be stated precisely.
 </p>
 
 <p>
-The PhysProof module <code>Analysis.Distribution.SchwartzSpace</code> takes a lean architectural approach: rather than rebuilding Schwartz space from scratch, it provides thin type aliases <code>SchwartzSpace(n)</code> and <code>SchwartzSpaceC(n)</code> over Mathlib's mature <code>SchwartzMap</code> library, inheriting the locally convex topology, additive group structure, and module structure through Lean 4's typeclass inference. The single substantive theorem — density of Schwartz functions in $L^p$ spaces for $1 \leq p < \infty$ — is proved by delegation to Mathlib's <code>SchwartzMap.denseRange_toLpCLM</code>. The module is fully proved with zero open sorries, reflecting both the maturity of Mathlib's distribution theory library and the disciplined design of PhysProof's foundation layer.
+The present module is deliberately thin: it provides physics-oriented type aliases and interface definitions over Mathlib's comprehensive <code>SchwartzMap</code> infrastructure, which already formalizes the seminorm topology, locally convex structure, derivatives, integration, and the Fourier transform. The design philosophy is to maximize compatibility with Mathlib's existing library while presenting the clean interface needed by downstream QFT modules. All declarations in this module are fully proved, with the key density theorem delegating to Mathlib's <code>SchwartzMap.denseRange_toLpCLM</code>.
 </p>
 
-<h2>1. The Schwartz Space and Its Topology</h2>
+<h2>1. Definitions and the Seminorm Topology</h2>
+
+<p>
+We begin by recalling the classical definition and equipping it with the structure formalized in Lean.
+</p>
 
 <div class="thm-env thm-definition">
 <span class="thm-header">Definition (Schwartz Space).</span>
-For $n \in \mathbb{N}$, the <em>Schwartz space</em> $\mathcal{S}(\mathbb{R}^n)$ is the set of all functions $f \in C^\infty(\mathbb{R}^n, \mathbb{R})$ such that for every multi-index $\alpha \in \mathbb{N}^n$ and every $k \in \mathbb{N}$,
+For $n \in \mathbb{N}$, the <strong>Schwartz space</strong> $\mathcal{S}(\mathbb{R}^n)$ is the set of all functions $f \in C^\infty(\mathbb{R}^n, \mathbb{R})$ such that for every multi-index $\alpha \in \mathbb{N}^n$ and every $k \in \mathbb{N}$,
 $$
-p_{k,\alpha}(f) \;=\; \sup_{x \in \mathbb{R}^n} (1 + |x|)^k \, |D^\alpha f(x)| \;<\; \infty.
+p_{k,\alpha}(f) \;=\; \sup_{x \in \mathbb{R}^n} \,(1 + |x|)^k \,|D^\alpha f(x)| \;<\; \infty.
 $$
-The complex-valued Schwartz space $\mathcal{S}(\mathbb{R}^n, \mathbb{C})$ is defined identically with $\mathbb{C}$ replacing $\mathbb{R}$ as the target.
+The family $\{p_{k,\alpha}\}_{k,\alpha}$ defines a countable separating family of seminorms, and $\mathcal{S}(\mathbb{R}^n)$ is topologized as the locally convex space generated by these seminorms.
 </div>
 
 <p>
-In the Lean formalization, these are introduced as type abbreviations:
+In the Lean formalization, this is captured by:
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Formalized Types).</span>
-<code>SchwartzSpace n</code> is defined as <code>SchwartzMap (EuclideanSpace ℝ (Fin n)) ℝ</code>, and <code>SchwartzSpaceC n</code> as <code>SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ</code>. These are <code>abbrev</code> declarations, so Lean's elaborator unfolds them transparently — all theorems about <code>SchwartzMap</code> apply directly.
+<span class="thm-header">Definition (PhysProof.SchwartzSpace).</span>
+For $n : \mathbb{N}$, we define
+$$
+\operatorname{SchwartzSpace}(n) \;:=\; \operatorname{SchwartzMap}(\operatorname{EuclideanSpace}\;\mathbb{R}\;(\operatorname{Fin}\;n),\;\mathbb{R}),
+$$
+as a type abbreviation for Mathlib's <code>SchwartzMap</code> applied to the Euclidean domain $\mathbb{R}^n$ with real codomain.
 </div>
 
 <p>
-The quantities $p_{k,\alpha}$ are <em>seminorms</em>: they satisfy $p_{k,\alpha}(\lambda f) = |\lambda| \, p_{k,\alpha}(f)$ and the triangle inequality, but $p_{k,\alpha}(f) = 0$ does not imply $f = 0$ for any single $(k, \alpha)$. However, if $p_{k,\alpha}(f) = 0$ for <em>all</em> $(k, \alpha)$, then $f$ and all its derivatives vanish identically, so the family $\{p_{k,\alpha}\}$ separates points. This countable family of seminorms generates a locally convex, metrizable topology on $\mathcal{S}(\mathbb{R}^n)$, making it a Fréchet space — a complete metrizable locally convex space. Convergence $f_m \to f$ in this topology means
-$$
-\sup_{x \in \mathbb{R}^n} (1 + |x|)^k \, |D^\alpha f_m(x) - D^\alpha f(x)| \;\longrightarrow\; 0 \quad \text{for all } k, \alpha.
-$$
-This is <em>strictly finer</em> than convergence in any single $L^p$ norm: Schwartz convergence demands uniform control on all derivatives with all polynomial weights simultaneously.
+The seminorm topology deserves elaboration. A sequence $(f_m)_{m \in \mathbb{N}}$ converges to $f$ in $\mathcal{S}(\mathbb{R}^n)$ if and only if $p_{k,\alpha}(f_m - f) \to 0$ for every $k$ and $\alpha$. Equivalently, every derivative $D^\alpha f_m$ converges to $D^\alpha f$ uniformly, and the convergence is "weighted" by arbitrary polynomial growth factors $(1+|x|)^k$. This topology is strictly finer than any single $L^p$ topology: convergence in $\mathcal{S}$ implies convergence in every $L^p$, but not conversely. The space $\mathcal{S}(\mathbb{R}^n)$ equipped with this topology is a Fréchet space (metrizable and complete), and in fact a nuclear space—a deep property established by Grothendieck that has important consequences for tensor products of distributions.
 </p>
 
 <p>
-Three fundamental algebraic structures on $\mathcal{S}(\mathbb{R}^n)$ are inherited automatically through Lean's typeclass system:
+For quantum field theory, one requires complex-valued test functions. The spectral condition in the Wightman axioms constrains the support of Fourier transforms to lie in the forward light cone, and analyzing this condition requires complex-valued Fourier analysis. Accordingly:
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Inherited Structure).</span>
-For each $n \in \mathbb{N}$, the type $\mathcal{S}(\mathbb{R}^n)$ carries:
-<br>(i) A <em>topological space</em> structure, with the locally convex topology generated by the Schwartz seminorms.
-<br>(ii) An <em>additive commutative group</em> structure: if $f, g \in \mathcal{S}(\mathbb{R}^n)$, then $f + g, -f \in \mathcal{S}(\mathbb{R}^n)$, since pointwise addition and negation preserve smoothness and rapid decrease.
-<br>(iii) A <em>module over $\mathbb{R}$</em> structure: for $c \in \mathbb{R}$ and $f \in \mathcal{S}(\mathbb{R}^n)$, the scalar multiple $(c \cdot f)(x) = c \, f(x)$ remains in $\mathcal{S}(\mathbb{R}^n)$.
+<span class="thm-header">Definition (PhysProof.SchwartzSpaceC).</span>
+The <strong>complex-valued Schwartz space</strong> is defined as
+$$
+\operatorname{SchwartzSpaceC}(n) \;:=\; \operatorname{SchwartzMap}(\operatorname{EuclideanSpace}\;\mathbb{R}\;(\operatorname{Fin}\;n),\;\mathbb{C}).
+$$
 </div>
 
 <p>
-These instances are declared as <code>noncomputable instance</code> using <code>inferInstance</code>, which instructs Lean to resolve the typeclass from Mathlib's existing <code>SchwartzMap</code> instances. The <code>noncomputable</code> annotation reflects that the topology involves suprema over $\mathbb{R}^n$ that are not algorithmically computable; this is standard in formalized measure theory and functional analysis and carries no mathematical consequence.
+Every element $f \in \mathcal{S}(\mathbb{R}^n, \mathbb{C})$ can be decomposed as $f = f_1 + i f_2$ with $f_1, f_2 \in \mathcal{S}(\mathbb{R}^n, \mathbb{R})$, so the complex version carries no additional analytic subtlety—but it is the version that appears directly in the Wightman axioms and the GNS reconstruction of quantum fields.
 </p>
 
-<h2>2. Density in $L^p$ Spaces</h2>
+<h2>2. Algebraic and Topological Structure</h2>
 
 <p>
-The central theorem of this module establishes that Schwartz functions are dense in every $L^p$ space for finite $p$. This is the result that connects the abstract Schwartz space to the Hilbert space $L^2(\mathbb{R}^n)$ where quantum mechanics lives.
+The Schwartz space carries rich algebraic structure that is essential for its role as a test function space. All of the following instances are inherited from Mathlib's <code>SchwartzMap</code> and recorded in the formalization for downstream use.
 </p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Density of $\mathcal{S}$ in $L^p$).</span>
-Let $n \in \mathbb{N}$ and let $1 \leq p < \infty$. The continuous linear embedding
-$$
-\iota_p : \mathcal{S}(\mathbb{R}^n) \hookrightarrow L^p(\mathbb{R}^n, \operatorname{vol})
-$$
-given by Mathlib's <code>SchwartzMap.toLpCLM</code> has dense range. That is, for every $g \in L^p(\mathbb{R}^n)$ and every $\varepsilon > 0$, there exists $f \in \mathcal{S}(\mathbb{R}^n)$ with $\|g - \iota_p(f)\|_{L^p} < \varepsilon$.
+<span class="thm-header">Theorem (Additive Group Structure).</span>
+For every $n \in \mathbb{N}$, the Schwartz space $\mathcal{S}(\mathbb{R}^n)$ is an additive commutative group under pointwise addition.
 </div>
 
 <div class="thm-proof">
 <p>
-The proof proceeds via the classical inclusion chain
+If $f, g \in \mathcal{S}(\mathbb{R}^n)$, then $f + g$ is smooth (as a sum of smooth functions) and for every seminorm $p_{k,\alpha}$ we have
 $$
-C_c^\infty(\mathbb{R}^n) \;\subset\; \mathcal{S}(\mathbb{R}^n) \;\subset\; L^p(\mathbb{R}^n).
+p_{k,\alpha}(f + g) \;\leq\; p_{k,\alpha}(f) + p_{k,\alpha}(g) \;<\; \infty,
 $$
-Here $C_c^\infty(\mathbb{R}^n)$ denotes smooth functions with compact support. The first inclusion holds because any compactly supported smooth function is trivially rapidly decreasing (it vanishes outside a bounded set, so every seminorm $p_{k,\alpha}$ is a supremum over a compact set of a continuous function, hence finite). The second inclusion holds because rapid decrease ensures
-$$
-\int_{\mathbb{R}^n} |f(x)|^p \, dx \;\leq\; \int_{\mathbb{R}^n} \frac{C^p}{(1+|x|)^{kp}} \, dx \;<\; \infty
-$$
-for any $k > n/p$, where $C = p_{k,0}(f)$.
+by the triangle inequality, so $f + g \in \mathcal{S}(\mathbb{R}^n)$. Similarly, $-f$ is smooth with $p_{k,\alpha}(-f) = p_{k,\alpha}(f) < \infty$. The zero function is trivially Schwartz. Commutativity and associativity are inherited from the pointwise operations on $\mathbb{R}$. In Lean, this is the instance <code>AddCommGroup (SchwartzSpace n)</code> derived via <code>inferInstance</code> from the existing <code>SchwartzMap</code> structure.
 </p>
+</div>
 
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Module Structure).</span>
+For every $n \in \mathbb{N}$, the Schwartz space $\mathcal{S}(\mathbb{R}^n)$ is a module over $\mathbb{R}$.
+</div>
+
+<div class="thm-proof">
 <p>
-The density of $C_c^\infty(\mathbb{R}^n)$ in $L^p(\mathbb{R}^n)$ for $1 \leq p < \infty$ is a classical theorem (see Rudin [1], Theorem 3.14, or Reed–Simon [2], Theorem II.2): one first approximates an arbitrary $L^p$ function by simple functions, then by continuous functions with compact support (Lusin's theorem), then mollifies to obtain smooth approximations. Since $C_c^\infty \subset \mathcal{S}$ and $C_c^\infty$ is dense in $L^p$, it follows that $\mathcal{S}$ is dense in $L^p$.
-</p>
-
-<p>
-In the Lean formalization, the entire argument is encapsulated in Mathlib's <code>SchwartzMap.denseRange_toLpCLM</code>, and the PhysProof theorem is a direct invocation:
-</p>
-
-<p style="text-align: center; font-family: monospace; font-size: 0.95em;">
-schwartzSpace_denseRange_toLp hp := SchwartzMap.denseRange_toLpCLM hp
-</p>
-
-<p>
-The hypothesis <code>hp : p ≠ ⊤</code> encodes $p < \infty$ (since $p$ lives in the extended nonnegative reals $\overline{\mathbb{R}}_{\geq 0}$, where $\top = \infty$), and the <code>Fact (1 ≤ p)</code> instance provides $p \geq 1$. Together these give $1 \leq p < \infty$.
+For $c \in \mathbb{R}$ and $f \in \mathcal{S}(\mathbb{R}^n)$, the scalar multiple $(c \cdot f)(x) = c \, f(x)$ is smooth, and $p_{k,\alpha}(c \cdot f) = |c| \, p_{k,\alpha}(f) < \infty$. The module axioms (distributivity, associativity of scalar multiplication, identity) follow from the corresponding properties of $\mathbb{R}$-multiplication. Combined with the additive group structure, this makes $\mathcal{S}(\mathbb{R}^n)$ a real topological vector space—indeed, a topological module over $\mathbb{R}$ when equipped with the seminorm topology. In Lean: <code>Module ℝ (SchwartzSpace n)</code> via <code>inferInstance</code>.
 </p>
 </div>
 
 <p>
-The case $p = 2$ deserves special emphasis. The Hilbert space $L^2(\mathbb{R}^n)$ is the state space of non-relativistic quantum mechanics for a particle in $\mathbb{R}^n$, and density of $\mathcal{S}(\mathbb{R}^n)$ in $L^2(\mathbb{R}^n)$ means:
+We note in passing that $\mathcal{S}(\mathbb{R}^n)$ carries additional algebraic structure not formalized in this module but available in Mathlib: it is a Fréchet algebra under pointwise multiplication (the product of two Schwartz functions is Schwartz, by the Leibniz rule and the submultiplicativity of polynomial weights), and the Fourier transform $\mathcal{F} : \mathcal{S}(\mathbb{R}^n) \to \mathcal{S}(\mathbb{R}^n)$ is a continuous automorphism of topological vector spaces. The latter property is the key reason Schwartz space is preferred over $C_c^\infty(\mathbb{R}^n)$ in quantum field theory: the Fourier transform does not preserve compact support, but it does preserve rapid decrease.
 </p>
 
-<div class="thm-env thm-lemma">
-<span class="thm-header">Corollary ($L^2$ Density).</span>
-For every square-integrable wave function $\psi \in L^2(\mathbb{R}^n)$ and every $\varepsilon > 0$, there exists a Schwartz function $f \in \mathcal{S}(\mathbb{R}^n)$ such that $\|\psi - f\|_{L^2} < \varepsilon$.
+<h2>3. Density in $L^p$ Spaces</h2>
+
+<p>
+The most substantial mathematical result in this module is the density of Schwartz functions in Lebesgue spaces. This result is fundamental to the theory of tempered distributions: since $\mathcal{S}(\mathbb{R}^n)$ is dense in $L^2(\mathbb{R}^n)$, the topological dual $\mathcal{S}'(\mathbb{R}^n)$ embeds continuously into the space of distributions on $L^2$, and every $L^2$ function can be approximated by Schwartz functions in norm.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Density of $\mathcal{S}$ in $L^p$).</span>
+Let $n \in \mathbb{N}$ and let $1 \leq p < \infty$. The natural inclusion map
+$$
+\iota_p : \mathcal{S}(\mathbb{R}^n) \hookrightarrow L^p(\mathbb{R}^n)
+$$
+has dense range. That is, for every $g \in L^p(\mathbb{R}^n)$ and every $\varepsilon > 0$, there exists $f \in \mathcal{S}(\mathbb{R}^n)$ such that $\|g - \iota_p(f)\|_{L^p} < \varepsilon$.
+</div>
+
+<div class="thm-proof">
+<p>
+The proof proceeds by a chain of density arguments. The essential steps are:
+</p>
+<p>
+<strong>Step 1.</strong> Simple functions (finite linear combinations of characteristic functions of measurable sets of finite measure) are dense in $L^p(\mathbb{R}^n)$ for $1 \leq p < \infty$. This is a standard consequence of the definition of the Lebesgue integral.
+</p>
+<p>
+<strong>Step 2.</strong> Continuous functions with compact support $C_c(\mathbb{R}^n)$ are dense in $L^p(\mathbb{R}^n)$. This follows from Lusin's theorem and regularity of Lebesgue measure: each characteristic function $\mathbf{1}_E$ of a set $E$ with $\mu(E) < \infty$ can be approximated in $L^p$ by continuous compactly supported functions.
+</p>
+<p>
+<strong>Step 3.</strong> Smooth compactly supported functions $C_c^\infty(\mathbb{R}^n)$ are dense in $C_c(\mathbb{R}^n)$ in $L^p$ norm. This is achieved by mollification: given $g \in C_c(\mathbb{R}^n)$, set $g_\varepsilon = g * \eta_\varepsilon$ where $\eta_\varepsilon$ is a standard smooth mollifier. Then $g_\varepsilon \in C_c^\infty(\mathbb{R}^n)$ and $\|g_\varepsilon - g\|_{L^p} \to 0$ as $\varepsilon \to 0$.
+</p>
+<p>
+<strong>Step 4.</strong> Since $C_c^\infty(\mathbb{R}^n) \subset \mathcal{S}(\mathbb{R}^n) \subset L^p(\mathbb{R}^n)$ (every smooth compactly supported function is trivially Schwartz, and every Schwartz function is in $L^p$ for $1 \leq p \leq \infty$), the density of $C_c^\infty$ in $L^p$ immediately implies the density of $\mathcal{S}$ in $L^p$.
+</p>
+<p>
+In the Lean formalization, this entire argument is encapsulated by Mathlib's <code>SchwartzMap.denseRange_toLpCLM</code>, which establishes density of the image of the continuous linear map $\operatorname{SchwartzMap.toLpCLM}$ that sends a Schwartz function to its $L^p$ equivalence class. The PhysProof theorem <code>schwartzSpace_denseRange_toLp</code> is a direct invocation:
+</p>
+$$
+\operatorname{DenseRange}\!\big(\operatorname{SchwartzMap.toLpCLM}\;\mathbb{R}\;\mathbb{R}\;p\;\mu\big)
+$$
+<p>
+where $\mu$ is the Lebesgue measure (volume) on $\operatorname{EuclideanSpace}\;\mathbb{R}\;(\operatorname{Fin}\;n)$, and $p \neq \top$ ensures $p < \infty$. The condition <code>Fact (1 ≤ p)</code> ensures $p \geq 1$.
+</p>
 </div>
 
 <p>
-This is the mathematical justification for the physicist's practice of computing with smooth, rapidly decreasing functions and then extending results to all of $L^2$ by continuity and density arguments. In the Wightman framework specifically, quantum fields $\phi(f)$ are first defined for Schwartz test functions $f \in \mathcal{S}(\mathbb{R}^4, \mathbb{C})$; the density result guarantees that the resulting operators determine the physical content of the theory completely, since any $L^2$ state can be approximated by Schwartz functions.
+The case $p = 2$ is of particular importance in quantum mechanics and quantum field theory. The Hilbert space $L^2(\mathbb{R}^n)$ is the state space of a non-relativistic quantum particle in $n$ dimensions, and density of $\mathcal{S}$ in $L^2$ means that every quantum state can be approximated by "well-behaved" Schwartz functions. Furthermore, this density underpins the definition of tempered distributions: an element $T \in \mathcal{S}'(\mathbb{R}^n)$ is a continuous linear functional on $\mathcal{S}(\mathbb{R}^n)$, and the Schwartz space is chosen precisely because it is small enough (smaller than $L^2$, in the sense of having a finer topology) to give a large dual, while being large enough (dense in $L^2$) to capture all relevant physics.
 </p>
 
-<h2>3. The Schwartz Seminorm Topology in Detail</h2>
+<h2>4. Role in the Wightman Axiom Framework</h2>
 
 <p>
-To appreciate why the Schwartz topology is the "right" topology for distribution theory, it is instructive to examine the seminorm family more carefully. For each pair $(k, \alpha)$ with $k \in \mathbb{N}$ and $\alpha \in \mathbb{N}^n$ a multi-index, we have the seminorm
+We now place this module in its broader context within the PhysProof formalization. In the Wightman axiom framework, a quantum field theory on Minkowski spacetime $\mathbb{R}^{1,3}$ consists of:
+</p>
+
+<p>
+(i) A separable Hilbert space $\mathcal{H}$ (the state space);<br>
+(ii) A unitary representation $U : \widetilde{\mathcal{P}}_+^\uparrow \to \mathcal{U}(\mathcal{H})$ of the proper orthochronous Poincaré group;<br>
+(iii) A vacuum state $\Omega \in \mathcal{H}$ invariant under $U$;<br>
+(iv) <strong>Operator-valued tempered distributions</strong> $\phi_1, \ldots, \phi_N : \mathcal{S}(\mathbb{R}^4, \mathbb{C}) \to \operatorname{Op}(\mathcal{H})$.
+</p>
+
+<p>
+The test functions in axiom (iv) are precisely elements of $\operatorname{SchwartzSpaceC}(4)$ as defined in this module. The choice of $\mathcal{S}$ rather than $C_c^\infty$ is dictated by the <em>spectral condition</em>: the joint spectrum of the energy-momentum operators $(P^0, P^1, P^2, P^3)$ is required to lie in the closed forward light cone $\overline{V}_+ = \{p \in \mathbb{R}^4 : p^0 \geq 0, \, p_\mu p^\mu \geq 0\}$. Verifying this condition requires taking Fourier transforms of test functions and examining their support—an operation that is well-defined on $\mathcal{S}$ but not on $C_c^\infty$ (which is not closed under Fourier transform).
+</p>
+
+<p>
+The density theorem (Theorem 3) ensures compatibility between the Schwartz space framework and the Hilbert space structure: the Wightman distributions $\mathcal{W}_n(f_1, \ldots, f_n) = \langle \Omega, \phi(f_1) \cdots \phi(f_n) \Omega \rangle$ can be extended from their natural domain $\mathcal{S}^{\otimes n}$ to $L^2$-type completions by continuity, since $\mathcal{S}$ is dense in $L^2$.
+</p>
+
+<h2>5. Design Considerations and Relation to Mathlib</h2>
+
+<p>
+A notable feature of this module is its minimality. The definitions <code>SchwartzSpace</code> and <code>SchwartzSpaceC</code> are <code>abbrev</code> declarations—transparent type aliases that unfold during type-checking—rather than new types with their own API. This is a deliberate design choice with two motivations:
+</p>
+
+<p>
+First, Mathlib's <code>SchwartzMap</code> library is mature and comprehensive. It provides the seminorm topology, locally convex structure, derivatives (<code>SchwartzMap.Deriv</code>), integration, and the Fourier transform as an automorphism of the Schwartz class. Creating a new type would require lifting all of this infrastructure, at significant cost and with no mathematical gain.
+</p>
+
+<p>
+Second, the <code>abbrev</code> approach ensures that all Mathlib lemmas about <code>SchwartzMap</code> apply directly to <code>SchwartzSpace n</code> and <code>SchwartzSpaceC n</code> without coercion or rewriting. Downstream modules in PhysProof—tempered distributions, the Wightman axioms, the Osterwalder–Schrader reconstruction—can use the physics-facing names while seamlessly accessing the full Mathlib API.
+</p>
+
+<p>
+The algebraic instances (<code>TopologicalSpace</code>, <code>AddCommGroup</code>, <code>Module ℝ</code>) are recorded explicitly via <code>inferInstance</code> to ensure that Lean's typeclass resolution finds them efficiently. While technically redundant (Lean would synthesize them on demand from <code>SchwartzMap</code>'s instances), making them explicit improves compilation time and serves as documentation of the available structure.
+</p>
+
+<h2>6. The Broader Landscape of Test Function Spaces</h2>
+
+<p>
+To appreciate the significance of the Schwartz space, it is helpful to situate it among the hierarchy of test function spaces commonly used in analysis and mathematical physics:
+</p>
+
+<p>
 $$
-p_{k,\alpha}(f) = \sup_{x \in \mathbb{R}^n} (1 + |x|)^k \, |D^\alpha f(x)|.
+C_c^\infty(\mathbb{R}^n) \;\subset\; \mathcal{S}(\mathbb{R}^n) \;\subset\; L^p(\mathbb{R}^n) \;\subset\; \mathcal{S}'(\mathbb{R}^n) \;\subset\; \mathcal{D}'(\mathbb{R}^n)
 $$
-The family $\{p_{k,\alpha}\}_{k,\alpha}$ is countable (since $\mathbb{N} \times \mathbb{N}^n$ is countable), so $\mathcal{S}(\mathbb{R}^n)$ is a metrizable locally convex space; a compatible translation-invariant metric is
-$$
-d(f, g) = \sum_{j=0}^{\infty} 2^{-j} \frac{p_j(f - g)}{1 + p_j(f - g)},
-$$
-where $\{p_j\}_{j \geq 0}$ is any enumeration of the seminorms. Completeness with respect to this metric (i.e., the Fréchet space property) follows from the fact that a Cauchy sequence in every seminorm has a pointwise limit that is again smooth and rapidly decreasing — the seminorm control on derivatives ensures uniform convergence of each $D^\alpha f_m$ on compact sets, and the polynomial weight ensures the tails remain controlled in the limit.
 </p>
 
 <p>
-Schwartz space enjoys several remarkable stability properties, each reflecting the interplay between smoothness and decay:
+Here $C_c^\infty$ denotes smooth compactly supported functions (the space $\mathcal{D}$ of Schwartz's original theory), $L^p$ is the Lebesgue space, $\mathcal{S}'$ is the space of tempered distributions, and $\mathcal{D}'$ is the space of all distributions. Each inclusion is continuous and dense (in the appropriate topologies), and each dual inclusion reverses the containment.
 </p>
 
 <p>
-<strong>Closure under differentiation.</strong> If $f \in \mathcal{S}(\mathbb{R}^n)$, then $\partial_i f \in \mathcal{S}(\mathbb{R}^n)$ for each $i$, since $D^\alpha(\partial_i f) = D^{\alpha + e_i} f$ and the seminorms of $\partial_i f$ are controlled by higher-order seminorms of $f$. More precisely, $p_{k,\alpha}(\partial_i f) = p_{k, \alpha+e_i}(f)$.
-</p>
-
-<p>
-<strong>Closure under polynomial multiplication.</strong> If $f \in \mathcal{S}(\mathbb{R}^n)$ and $q$ is a polynomial, then $qf \in \mathcal{S}(\mathbb{R}^n)$. The polynomial growth introduced by $q$ is absorbed by the rapid decrease of $f$: if $q$ has degree $d$, then $p_{k,\alpha}(qf)$ is bounded by a finite sum of $p_{k+d, \beta}(f)$ terms (using the Leibniz rule for derivatives of the product).
-</p>
-
-<p>
-<strong>Fourier invariance.</strong> The Fourier transform $\mathcal{F} : \mathcal{S}(\mathbb{R}^n) \to \mathcal{S}(\mathbb{R}^n)$ is a topological automorphism. This is the deepest property of $\mathcal{S}$, reflecting the duality between smoothness and decay: smoothness of $f$ gives decay of $\hat{f}$, and decay of $f$ gives smoothness of $\hat{f}$. The identity $\widehat{D^\alpha f}(\xi) = (2\pi i \xi)^\alpha \hat{f}(\xi)$ makes this precise: differentiation in position space corresponds to polynomial multiplication in frequency space, and vice versa. Since $\mathcal{S}$ is closed under both operations, $\mathcal{F}$ maps $\mathcal{S}$ into itself — and by the Fourier inversion theorem, onto itself.
-</p>
-
-<p>
-These three properties together explain why $\mathcal{S}(\mathbb{R}^n)$ is preferred over $C_c^\infty(\mathbb{R}^n)$ for Fourier analysis: compactly supported smooth functions are <em>not</em> closed under the Fourier transform (the Paley–Wiener theorem shows that $\hat{f}$ extends to an entire function of exponential type, which cannot have compact support unless $f = 0$). Thus the passage from $C_c^\infty$ to $\mathcal{S}$ is not merely a matter of convenience but a structural necessity dictated by the Fourier transform.
-</p>
-
-<h2>4. Connection to Tempered Distributions and Quantum Field Theory</h2>
-
-<p>
-The topological dual of $\mathcal{S}(\mathbb{R}^n)$ — the space of continuous linear functionals $\mathcal{S}(\mathbb{R}^n) \to \mathbb{R}$ (or $\to \mathbb{C}$) — is the space of <em>tempered distributions</em> $\mathcal{S}'(\mathbb{R}^n)$. A tempered distribution $u \in \mathcal{S}'(\mathbb{R}^n)$ is continuous precisely when there exist $C > 0$ and $N \in \mathbb{N}$ such that
-$$
-|u(f)| \leq C \sum_{|\alpha| \leq N,\, k \leq N} p_{k,\alpha}(f)
-$$
-for all $f \in \mathcal{S}(\mathbb{R}^n)$. Tempered distributions include all $L^p$ functions (for $1 \leq p \leq \infty$), all polynomially bounded continuous functions, the Dirac delta and its derivatives, and — crucially for physics — the Fourier transforms of all of the above.
-</p>
-
-<p>
-In the Wightman axiom framework [2], a quantum field on Minkowski spacetime $\mathbb{R}^{1+3}$ is a map
-$$
-\phi : \mathcal{S}(\mathbb{R}^4, \mathbb{C}) \longrightarrow \operatorname{Op}(\mathcal{H})
-$$
-sending each test function $f \in \mathcal{S}(\mathbb{R}^4, \mathbb{C})$ to an (in general unbounded) operator $\phi(f)$ on a Hilbert space $\mathcal{H}$, subject to axioms encoding Poincaré covariance, locality (commutativity at spacelike separation), and a spectral condition on the energy-momentum spectrum. The use of $\mathcal{S}$ rather than $C_c^\infty$ is essential: the spectral condition involves Fourier transforms, and only $\mathcal{S}$ is preserved under $\mathcal{F}$.
-</p>
-
-<p>
-The complex-valued variant <code>SchwartzSpaceC n</code> formalized in this module is the version directly needed for Wightman fields, since quantum-mechanical amplitudes are complex-valued and the Fourier transform naturally maps complex-valued functions to complex-valued functions. The PhysProof library provides both real and complex versions, with the real version serving as the foundation for measure-theoretic results (such as $L^p$ density) and the complex version serving the Wightman axiom modules downstream.
-</p>
-
-<h2>5. Formalization Architecture</h2>
-
-<p>
-The design philosophy of this module deserves brief comment. In formalizing a large mathematical theory, there is a tension between building from scratch (which gives pedagogical transparency but duplicates effort) and delegating to an existing library (which is efficient but may obscure the mathematical content). This module takes the delegation approach to its logical extreme: the type definitions are <code>abbrev</code> declarations (zero-cost aliases), the instances are <code>inferInstance</code> (pure typeclass resolution), and the theorem is a one-line invocation of a Mathlib result. The total Lean content, stripped of comments, is fewer than twenty lines.
-</p>
-
-<p>
-This minimalism is appropriate and deliberate. Mathlib's <code>SchwartzMap</code> library already provides:
-</p>
-
-<p>
-(i) The definition of Schwartz maps between arbitrary normed spaces, not just $\mathbb{R}^n \to \mathbb{R}$.<br>
-(ii) The seminorm topology as a locally convex space.<br>
-(iii) The additive group, module, and algebra structures.<br>
-(iv) Derivative operations and their compatibility with the Schwartz seminorms.<br>
-(v) The continuous linear map into $L^p$ and its density.
-</p>
-
-<p>
-PhysProof's contribution is to specialize this general theory to the physicist's setting ($\mathbb{R}^n$ with Lebesgue measure), give it physics-oriented names, and provide the entry point for the rest of the quantum field theory formalization. The <code>assert_no_sorry</code> guard at the end of the file is a regression test ensuring that the density theorem remains fully proved as Mathlib evolves — a practical necessity in a library that tracks a moving upstream dependency.
-</p>
-
-<h2>6. Proof Status and Verification</h2>
-
-<p>
-This module is <strong>fully proved</strong> with zero open sorries. The single substantive theorem and all instance declarations resolve completely through Mathlib:
-</p>
-
-<table style="margin: 1em auto; border-collapse: collapse;">
-<tr style="border-bottom: 2px solid #333;">
-<th style="padding: 4px 16px; text-align: left;">Declaration</th>
-<th style="padding: 4px 16px; text-align: left;">Type</th>
-<th style="padding: 4px 16px; text-align: left;">Status</th>
-</tr>
-<tr>
-<td style="padding: 4px 16px;"><code>SchwartzSpace n</code></td>
-<td style="padding: 4px 16px;">Type alias</td>
-<td style="padding: 4px 16px;">✓ Defined</td>
-</tr>
-<tr>
-<td style="padding: 4px 16px;"><code>SchwartzSpaceC n</code></td>
-<td style="padding: 4px 16px;">Type alias</td>
-<td style="padding: 4px 16px;">✓ Defined</td>
-</tr>
-<tr>
-<td style="padding: 4px 16px;"><code>TopologicalSpace</code></td>
-<td style="padding: 4px 16px;">Instance</td>
-<td style="padding: 4px 16px;">✓ Inferred</td>
-</tr>
-<tr>
-<td style="padding: 4px 16px;"><code>AddCommGroup</code></td>
-<td style="padding: 4px 16px;">Instance</td>
-<td style="padding: 4px 16px;">✓ Inferred</td>
-</tr>
-<tr>
-<td style="padding: 4px 16px;"><code>Module ℝ</code></td>
-<td style="padding: 4px 16px;">Instance</td>
-<td style="padding: 4px 16px;">✓ Inferred</td>
-</tr>
-<tr>
-<td style="padding: 4px 16px;"><code>schwartzSpace_denseRange_toLp</code></td>
-<td style="padding: 4px 16px;">Theorem</td>
-<td style="padding: 4px 16px;">✓ Proved</td>
-</tr>
-</table>
-
-<p>
-The sorry-free status of this module reflects the maturity of Mathlib's functional analysis library and validates PhysProof's strategy of building on existing foundations rather than reimplementing standard results. The module provides the first fully verified link in the chain from test functions to the Yang–Mills mass gap statement.
+The Schwartz space is the "Goldilocks" choice for quantum field theory: $C_c^\infty$ is too small (not invariant under Fourier transform), $L^2$ is too large (its dual is itself, providing no distributional enlargement), but $\mathcal{S}$ is just right—closed under Fourier transform, dense in $L^p$, and with a dual large enough to contain the distributions of physical interest. This is why Wightman and Gårding, in their 1964 formulation, chose tempered distributions over general distributions as the framework for axiomatic QFT.
 </p>
 
 <h2>References</h2>
 
 <ol>
-<li>W. Rudin, <em>Functional Analysis</em> (2nd ed.), McGraw-Hill, 1991. Ch. 7: Schwartz space $\mathcal{S}(\mathbb{R}^n)$, seminorm topology, density in $L^p$, Fourier transform as automorphism of $\mathcal{S}$.</li>
-<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1972. Ch. V.3: Schwartz space and tempered distributions; density of $\mathcal{S}$ in $L^p$. <a href="https://doi.org/10.1016/B978-0-12-585001-8.X5001-6">doi:10.1016/B978-0-12-585001-8.X5001-6</a>.</li>
-<li>L. Hörmander, <em>The Analysis of Linear Partial Differential Operators I</em> (2nd ed.), Springer, 1990. Ch. 7: Schwartz space, seminorms, and the locally convex topology. <a href="https://doi.org/10.1007/978-3-642-61497-2">doi:10.1007/978-3-642-61497-2</a>.</li>
-<li>L. Schwartz, <em>Théorie des distributions</em>, Hermann, 1950–1951. Original systematic development of distribution theory and the Schwartz space.</li>
+<li>L. Schwartz, <em>Théorie des distributions</em>, Hermann, Paris, 1950–1951.</li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1972. <a href="https://doi.org/10.1016/B978-0-12-585001-8.X5001-6">doi:10.1016/B978-0-12-585001-8.X5001-6</a></li>
+<li>W. Rudin, <em>Functional Analysis</em>, 2nd ed., McGraw-Hill, 1991.</li>
+<li>L. Hörmander, <em>The Analysis of Linear Partial Differential Operators I</em>, 2nd ed., Springer, 1990. <a href="https://doi.org/10.1007/978-3-642-61497-2">doi:10.1007/978-3-642-61497-2</a></li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

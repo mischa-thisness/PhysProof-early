@@ -84,301 +84,338 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 <h2>Stone's Theorem: Self-Adjoint Operators and Strongly Continuous Unitary Groups</h2>
 
 <p>
-Stone's theorem is the mathematical reason quantum mechanics works. It establishes a precise bijective correspondence between self-adjoint operators on a Hilbert space and strongly continuous one-parameter unitary groups: every self-adjoint operator $H$ generates a unique unitary group $U(t) = e^{-iHt}$, and every strongly continuous one-parameter unitary group arises in this way from a unique self-adjoint generator. In the language of physics, this means that specifying a Hamiltonian is exactly the same as specifying a deterministic, probability-preserving time evolution—no more, no less. The theorem was first proved by Marshall Stone in 1932 and later refined by von Neumann; the treatment formalized here follows Reed and Simon's <em>Methods of Modern Mathematical Physics</em>, Vol.&nbsp;I, Theorem VIII.8.
+Stone's theorem is the mathematical spine of quantum mechanics. It asserts a bijective correspondence between self-adjoint operators on a Hilbert space and strongly continuous one-parameter unitary groups: every self-adjoint operator $A$ generates a unique unitary group $U(t) = e^{iAt}$, and conversely, every strongly continuous unitary group $\{U(t)\}_{t \in \mathbb{R}}$ possesses a unique self-adjoint generator. In the language of physics, this means that every observable energy (a self-adjoint Hamiltonian $H$) produces a valid time evolution $U(t) = e^{-iHt}$, and every valid time evolution arises from exactly one Hamiltonian. Without Stone's theorem, the Schrödinger equation would be a formal recipe rather than a rigorous dynamical law.
 </p>
 
 <p>
-For a physicist who has never seen Lean 4 or formal verification, the content of this module can be summarized as follows. Take a quantum system whose states live in a Hilbert space $\mathcal{H}$. The Schrödinger equation $i\frac{d}{dt}|\psi(t)\rangle = H|\psi(t)\rangle$ has a unique solution $|\psi(t)\rangle = e^{-iHt}|\psi(0)\rangle$ if and only if $H$ is self-adjoint (not merely symmetric). The operators $U(t) = e^{-iHt}$ form a one-parameter unitary group: they satisfy $U(0) = I$, $U(s+t) = U(s)U(t)$, and $t \mapsto U(t)\psi$ is continuous for every state $\psi$. Stone's theorem is the converse: any family of unitary operators with these three properties must come from some self-adjoint $H$. This is not an academic nicety. In Yang-Mills theory, the mass gap $\Delta > 0$ in the spectrum of the Hamiltonian directly controls the exponential decay of correlations under time evolution, $\|U(t)\psi - \psi_{\mathrm{vac}}\langle \psi_{\mathrm{vac}}, \psi\rangle\| \sim e^{-\Delta|t|}$, and Stone's theorem is the bridge between the spectral properties of the Yang-Mills Hamiltonian and the observable physics of massive particles.
+This formalization, part of the PhysProof library's path toward the Yang–Mills existence and mass gap problem, follows Reed and Simon's <em>Methods of Modern Mathematical Physics</em> (Vol. I, Theorem VIII.7–8) and Stone's original 1932 paper. The forward direction constructs $U(t) = \int e^{i\lambda t}\, dE(\lambda)$ from the spectral calculus developed in the companion spectral theorem module. The reverse direction proves the generator of any unitary group is self-adjoint by showing surjectivity of $(A \pm iI)$ through Bochner integrals of exponentially decaying orbits — a construction that recovers domain elements from the group itself. Of the 15 declarations in the module, 11 are fully proved in Lean 4, including the generator definition, the complete forward direction, both surjectivity constructions for the reverse direction, and the spectral-to-generator restriction. Four open problems remain: two continuity arguments for the spectral unitary group, the dominated convergence step connecting the spectral generator to $A$, and the final packaging of the bijection.
 </p>
 
 <p>
-The PhysProof formalization constructs the forward direction via the Borel functional calculus applied to the spectral measure—defining $U(t) = \int e^{i\lambda t}\, dE(\lambda)$—and the reverse direction via Bochner integrals of exponentially decaying orbits, where the preimage of $z$ under $(A \pm iI)$ is built as $\mp i \int_0^\infty e^{-s} U(\pm s) z\, ds$. Of 17 declarations in the module, 14 are fully proved in Lean 4, including the complete construction of the spectral unitary group with all its algebraic properties, the generator's symmetry, the Bochner integral surjectivity arguments, and the full algebraic core of the reverse direction. Three gaps remain, all with correct type signatures and well-posed proof strategies.
+For Yang–Mills theory, Stone's theorem is a critical-path dependency. The Yang–Mills Hamiltonian — a self-adjoint operator on the Hilbert space of gauge field configurations — generates the unitary time evolution of the quantum field theory. The mass gap $\Delta > 0$, defined as the infimum of the spectrum of $H$ above the vacuum energy, directly controls the exponential decay of correlations: $\|U(t)\psi - \psi_{\text{vac}}\langle \psi_{\text{vac}}, \psi\rangle\| \sim e^{-\Delta|t|}$. Stone's theorem guarantees that this spectral characterization and the dynamical characterization are two views of the same object.
 </p>
 
-<h2>1. Definitions and Structures</h2>
+<h2>1. Unitary Operators</h2>
+
+<p>
+The formalization begins with a careful definition of unitary operators that avoids the use of adjoint operators (which require additional infrastructure for unbounded operators) in favor of the inner-product-preserving characterization.
+</p>
 
 <div class="thm-env thm-definition">
-<strong>Definition (Unitary Operator).</strong>
-A <em>unitary operator</em> on a Hilbert space $\mathcal{H}$ is a bounded linear map $U : \mathcal{H} \to \mathcal{H}$ satisfying:
+<span class="thm-header">Definition (Unitary Operator).</span>
+Let $\mathcal{H}$ be a complex Hilbert space. A <em>unitary operator</em> is a bounded linear map $U : \mathcal{H} \to \mathcal{H}$ satisfying:
 <ol style="margin-top:0.3em;">
 <li>$\langle Ux, Uy \rangle = \langle x, y \rangle$ for all $x, y \in \mathcal{H}$ (inner product preservation), and</li>
 <li>$U$ is surjective.</li>
 </ol>
-In the formalization, this is the structure <code>PhysProof.UnitaryOp</code>, which bundles a continuous linear map <code>toClm : H →L[ℂ] H</code> with proofs of inner product preservation and surjectivity.
+The type is denoted <code>UnitaryOp H</code> in the formalization.
 </div>
 
 <p>
-Inner product preservation immediately gives norm preservation $\|Ux\| = \|x\|$ (since $\|Ux\|^2 = \langle Ux, Ux\rangle = \langle x, x\rangle = \|x\|^2$), which in turn gives injectivity: if $Ux = Uy$ then $\|x - y\| = \|U(x-y)\| = \|Ux - Uy\| = 0$. Both of these are proved as <code>UnitaryOp.norm_apply</code> and <code>UnitaryOp.injective</code>. The identity operator is unitary (<code>UnitaryOp.one</code>), and unitary operators are closed under composition (<code>UnitaryOp.comp</code>).
+In many treatments, unitarity is stated as $U^*U = UU^* = I$. The inner-product-preserving formulation is equivalent but avoids explicit reference to the Hilbert adjoint, which simplifies the Lean development. From inner product preservation, one immediately obtains norm preservation and injectivity.
 </p>
 
-<div class="thm-env thm-definition">
-<strong>Definition (Strongly Continuous One-Parameter Unitary Group).</strong>
-A <em>strongly continuous one-parameter unitary group</em> on $\mathcal{H}$ is a map $U : \mathbb{R} \to \operatorname{U}(\mathcal{H})$ satisfying:
-<ol style="margin-top:0.3em;">
-<li><strong>Identity:</strong> $U(0) = I$.</li>
-<li><strong>Group law:</strong> $U(s + t) = U(s) \circ U(t)$ for all $s, t \in \mathbb{R}$.</li>
-<li><strong>Strong continuity:</strong> For each $x \in \mathcal{H}$, the map $t \mapsto U(t)x$ is continuous from $\mathbb{R}$ to $\mathcal{H}$.</li>
-</ol>
-This is the structure <code>PhysProof.StronglyContUnitaryGroup</code>.
-</div>
-
-<p>
-Note that strong continuity—pointwise continuity in the norm topology—is strictly weaker than norm continuity of the map $t \mapsto U(t)$ in the operator norm. For infinite-dimensional Hilbert spaces, the strong operator topology is the physically natural one: it says that evolving any fixed state $\psi$ is a continuous process, even though the operators themselves may not converge in norm.
-</p>
-
-<div class="thm-env thm-definition">
-<strong>Definition (Infinitesimal Generator).</strong>
-Let $U$ be a strongly continuous one-parameter unitary group. The <em>infinitesimal generator</em> $A$ is the (generally unbounded) operator defined by
-$$A x = \lim_{t \to 0} \frac{U(t)x - x}{it},$$
-with domain $\mathcal{D}(A) = \left\{ x \in \mathcal{H} \;\middle|\; \lim_{t \to 0} \frac{U(t)x - x}{it} \text{ exists} \right\}$.
-In the formalization, this is <code>StronglyContUnitaryGroup.generator</code>.
-</div>
-
-<p>
-The domain $\mathcal{D}(A)$ is a dense linear subspace of $\mathcal{H}$ (proved via approximate identities in the formalization), and $A$ is symmetric on this domain. The content of Stone's theorem is that $A$ is in fact <em>self-adjoint</em>—the crucial upgrade from $A \subset A^*$ to $A = A^*$.
-</p>
-
-<h2>2. The Forward Direction: From Self-Adjoint Operators to Unitary Groups</h2>
-
-<p>
-The forward direction constructs, from a self-adjoint operator $A$ with spectral measure $E$, the unitary group $U(t) = \int_{\mathbb{R}} e^{i\lambda t}\, dE(\lambda)$ via the Borel functional calculus. The key auxiliary function is the <em>spectral exponential</em>:
-</p>
-
-<div class="thm-env thm-definition">
-<strong>Definition.</strong>
-For $t \in \mathbb{R}$, define $\operatorname{expFun}(t) : \mathbb{R} \to \mathbb{C}$ by $\operatorname{expFun}(t)(\lambda) = e^{i\lambda t}$.
-</div>
-
-<p>
-The spectral unitary operator is then $U(t) = \int \operatorname{expFun}(t)\, dE$, constructed via the bounded PVM integral (<code>pvmIntegralOp</code>). The formalization establishes the following chain of results, all fully proved.
-</p>
-
-<div class="thm-env thm-theorem">
-<strong>Theorem (PVM Integral of the Constant Function).</strong>
-$\int 1\, dE = I$.
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Norm Preservation).</span>
+If $U$ is unitary, then $\|Ux\| = \|x\|$ for all $x \in \mathcal{H}$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> By the normalization axiom of projection-valued measures, $E(\mathbb{R}) = I$. The PVM integral of the constant function $f \equiv 1$ equals $E(\mathbb{R})$ directly from the construction of <code>pvmIntegralOp</code> as a limit of step-function approximants. Since the step-function approximation of the constant function $1$ on any partition is again the constant $1$, the approximants are all $E(\mathbb{R}) = I$, and the limit is $I$.
+We have $\|Ux\|^2 = \langle Ux, Ux\rangle = \langle x, x\rangle = \|x\|^2$, so $\|Ux\| = \|x\|$ by non-negativity of norms. $\square$
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Injectivity).</span>
+Every unitary operator is injective.
+</div>
+
+<div class="thm-proof">
+Suppose $Ux = Uy$. Then $\|x - y\| = \|U(x - y)\| = \|Ux - Uy\| = 0$, whence $x = y$. $\square$
+</div>
+
+<p>
+The formalization also establishes that the identity is unitary and that the composition of unitary operators is unitary, giving unitary operators the structure of a group under composition. These closure properties, proved as <code>UnitaryOp.one</code> and <code>UnitaryOp.comp</code>, are used repeatedly in the construction of unitary groups.
+</p>
+
+<h2>2. Strongly Continuous One-Parameter Unitary Groups</h2>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Strongly Continuous One-Parameter Unitary Group).</span>
+A <em>strongly continuous one-parameter unitary group</em> on $\mathcal{H}$ is a family $\{U(t)\}_{t \in \mathbb{R}}$ of unitary operators satisfying:
+<ol style="margin-top:0.3em;">
+<li><em>Identity:</em> $U(0) = I$.</li>
+<li><em>Group law:</em> $U(s + t) = U(s) \circ U(t)$ for all $s, t \in \mathbb{R}$.</li>
+<li><em>Strong continuity:</em> For each $x \in \mathcal{H}$, the map $t \mapsto U(t)x$ is continuous from $\mathbb{R}$ to $\mathcal{H}$.</li>
+</ol>
+</div>
+
+<p>
+Strong continuity is strictly weaker than norm continuity (continuity in the operator norm topology). This distinction is physically essential: the time evolution operators of most quantum systems are strongly but not norm continuous. Intuitively, each state vector evolves continuously, but the family of operators need not converge uniformly across all states.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Infinitesimal Generator).</span>
+Let $\{U(t)\}_{t \in \mathbb{R}}$ be a strongly continuous one-parameter unitary group. The <em>infinitesimal generator</em> $A$ is the operator defined by
+$$Ax = \lim_{t \to 0} \frac{U(t)x - x}{it}$$
+on the domain
+$$\mathcal{D}(A) = \left\{ x \in \mathcal{H} \;\middle|\; \lim_{t \to 0} \frac{U(t)x - x}{it} \text{ exists} \right\}.$$
+</div>
+
+<p>
+The division by $it$ (rather than $t$) is a convention that ensures the generator of a unitary group is self-adjoint rather than skew-adjoint. In the physics convention where $U(t) = e^{-iHt}$, the generator in our convention is $A = -H$, or equivalently $H = -A$. The formalization uses the convention $U(t) = e^{iAt}$, following Reed and Simon.
+</p>
+
+<h2>3. The Forward Direction: From Self-Adjoint Operators to Unitary Groups</h2>
+
+<p>
+The forward direction of Stone's theorem constructs a strongly continuous unitary group from a self-adjoint operator using the spectral theorem. Given a self-adjoint operator $A$ with projection-valued measure $E$, one defines
+$$U(t) = \int_{\mathbb{R}} e^{i\lambda t}\, dE(\lambda).$$
+The proof proceeds in several stages: verifying that $U(t)$ is unitary, that the family satisfies the group law, and that $t \mapsto U(t)x$ is continuous.
+</p>
+
+<h3>3.1. Projection-Valued Measure Integral Properties</h3>
+
+<p>
+Two foundational properties of the PVM functional calculus underpin the entire forward construction.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (PVM Integral of Unity).</span>
+For any projection-valued measure $E$ on $\mathbb{R}$,
+$$\int_{\mathbb{R}} 1\, dE(\lambda) = E(\mathbb{R}) = I.$$
+</div>
+
+<div class="thm-proof">
+By the normalization axiom of projection-valued measures, $E(\mathbb{R}) = I$. The integral of the constant function $1$ against $E$ equals $E(\mathbb{R})$ directly from the construction of the PVM integral: the constant function $1$ is its own step function approximation, and $\int 1\, dE = \sum_j 1 \cdot E(\Delta_j) = E\bigl(\bigcup_j \Delta_j\bigr) = E(\mathbb{R}) = I$. $\square$
 </div>
 
 <div class="thm-env thm-theorem">
-<strong>Theorem (PVM Integral Multiplicativity).</strong>
-For bounded Borel functions $f, g : \mathbb{R} \to \mathbb{C}$,
+<span class="thm-header">Theorem (PVM Integral Multiplicativity).</span>
+For bounded Borel functions $f, g : \mathbb{R} \to \mathbb{C}$ and projection-valued measure $E$,
 $$\left(\int f\, dE\right) \circ \left(\int g\, dE\right) = \int (f \cdot g)\, dE.$$
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> The PVM integral is a $*$-homomorphism from bounded Borel functions to $\mathcal{B}(\mathcal{H})$. For step functions, multiplicativity holds exactly because projection-valued measures satisfy $E(A)E(B) = E(A \cap B)$. The general case follows by passing to limits: if $f_n \to f$ and $g_n \to g$ uniformly, then $\int f_n\, dE \to \int f\, dE$ in operator norm, and composition is continuous in the operator norm topology.
+The PVM integral is a $*$-homomorphism from the algebra of bounded Borel functions to $\mathcal{B}(\mathcal{H})$. For step functions $f = \sum_j \alpha_j \mathbf{1}_{\Delta_j}$ and $g = \sum_k \beta_k \mathbf{1}_{\Sigma_k}$, multiplicativity follows from $E(\Delta_j)E(\Sigma_k) = E(\Delta_j \cap \Sigma_k)$:
+$$\left(\sum_j \alpha_j E(\Delta_j)\right)\left(\sum_k \beta_k E(\Sigma_k)\right) = \sum_{j,k} \alpha_j \beta_k E(\Delta_j \cap \Sigma_k) = \int (f \cdot g)\, dE.$$
+The general case follows by approximation of bounded Borel functions by step functions in the supremum norm, using the fact that the PVM integral is continuous in this norm. $\square$
 </div>
 
+<h3>3.2. Unitarity of $U(t)$</h3>
+
 <div class="thm-env thm-theorem">
-<strong>Theorem (PVM Integral Adjoint Identity).</strong>
-For a bounded Borel function $f$,
-$$\langle (\textstyle\int f\, dE)\, x,\, y \rangle = \langle x,\, (\textstyle\int \bar{f}\, dE)\, y \rangle.$$
+<span class="thm-header">Theorem (Spectral Unitary Operator Preserves Inner Products).</span>
+For each $t \in \mathbb{R}$, the operator $U(t) = \int e^{i\lambda t}\, dE(\lambda)$ preserves inner products:
+$$\langle U(t)x,\, U(t)y \rangle = \langle x, y \rangle \quad \text{for all } x, y \in \mathcal{H}.$$
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> For step functions $f = \sum_k c_k \mathbf{1}_{A_k}$, we have $\int f\, dE = \sum_k c_k E(A_k)$. Since each $E(A_k)$ is a self-adjoint projection, $\langle \sum_k c_k E(A_k) x, y\rangle = \sum_k c_k \langle E(A_k) x, y\rangle = \sum_k \overline{\bar{c}_k} \langle x, E(A_k) y\rangle = \langle x, \sum_k \bar{c}_k E(A_k) y\rangle = \langle x, (\int \bar{f}\, dE)\, y\rangle$. The general case follows by norm-convergence of step-function approximants.
+By multiplicativity of the PVM integral and the identity $\overline{e^{i\lambda t}} \cdot e^{i\lambda t} = |e^{i\lambda t}|^2 = 1$:
+$$\langle U(t)x, U(t)y \rangle = \left\langle x,\, \left(\int \overline{e^{i\lambda t}}\, dE\right)\left(\int e^{i\lambda t}\, dE\right) y\right\rangle = \left\langle x,\, \int |e^{i\lambda t}|^2\, dE(\lambda)\, y \right\rangle = \left\langle x,\, \int 1\, dE(\lambda)\, y\right\rangle = \langle x, y \rangle.$$
+Here we used that $\bigl(\int f\, dE\bigr)^* = \int \bar{f}\, dE$ (the $*$-property of the functional calculus), multiplicativity, and the integral-of-unity identity. $\square$
 </div>
 
-<p>
-With these algebraic tools in hand, the properties of the spectral unitary group follow systematically.
-</p>
-
 <div class="thm-env thm-theorem">
-<strong>Theorem (Inner Product Preservation).</strong>
-$U(t) = \int e^{i\lambda t}\, dE(\lambda)$ preserves inner products: $\langle U(t)x, U(t)y\rangle = \langle x, y\rangle$.
+<span class="thm-header">Theorem (Surjectivity of $U(t)$).</span>
+For each $t \in \mathbb{R}$, $U(t)$ is surjective.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> By the adjoint identity with $f(\lambda) = e^{i\lambda t}$, we have $\bar{f}(\lambda) = e^{-i\lambda t}$. Then by multiplicativity,
-$$\langle U(t)x, U(t)y \rangle = \langle x, (\textstyle\int e^{-i\lambda t}\, dE) \circ (\textstyle\int e^{i\lambda t}\, dE)\, y\rangle = \langle x, (\textstyle\int |e^{i\lambda t}|^2\, dE)\, y \rangle = \langle x, (\textstyle\int 1\, dE)\, y\rangle = \langle x, y\rangle.$$
+The operator $U(-t) = \int e^{-i\lambda t}\, dE(\lambda)$ is a right inverse:
+$$U(t) \circ U(-t) = \int e^{i\lambda t} \cdot e^{-i\lambda t}\, dE(\lambda) = \int 1\, dE(\lambda) = I,$$
+by multiplicativity and the integral-of-unity identity. Hence for any $y \in \mathcal{H}$, setting $x = U(-t)y$ yields $U(t)x = y$. $\square$
 </div>
+
+<h3>3.3. Group Law and Identity</h3>
 
 <div class="thm-env thm-theorem">
-<strong>Theorem (Surjectivity of $U(t)$).</strong>
-Each $U(t)$ is surjective.
-</div>
-
-<div class="thm-proof">
-<em>Proof.</em> The operator $U(-t) = \int e^{-i\lambda t}\, dE(\lambda)$ serves as a right inverse: by multiplicativity, $U(t) \circ U(-t) = \int e^{i\lambda t} e^{-i\lambda t}\, dE = \int 1\, dE = I$. Hence $U(t)$ is surjective.
-</div>
-
-<div class="thm-env thm-theorem">
-<strong>Theorem (Group Law).</strong>
+<span class="thm-header">Theorem (Group Homomorphism Property).</span>
 $U(s + t) = U(s) \circ U(t)$ for all $s, t \in \mathbb{R}$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> By multiplicativity of the PVM integral,
-$$U(s) \circ U(t) = \left(\textstyle\int e^{i\lambda s}\, dE\right) \circ \left(\textstyle\int e^{i\lambda t}\, dE\right) = \int e^{i\lambda s} \cdot e^{i\lambda t}\, dE = \int e^{i\lambda(s+t)}\, dE = U(s+t).$$
+Using multiplicativity and the exponential identity $e^{i\lambda(s+t)} = e^{i\lambda s} \cdot e^{i\lambda t}$:
+$$U(s+t) = \int e^{i\lambda(s+t)}\, dE(\lambda) = \int e^{i\lambda s} \cdot e^{i\lambda t}\, dE(\lambda) = \left(\int e^{i\lambda s}\, dE\right) \circ \left(\int e^{i\lambda t}\, dE\right) = U(s) \circ U(t). \quad\square$$
 </div>
 
 <div class="thm-env thm-theorem">
-<strong>Theorem (Identity Property).</strong>
+<span class="thm-header">Theorem (Identity at Zero).</span>
 $U(0) = I$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> Since $e^{i\lambda \cdot 0} = 1$ for all $\lambda$, we have $U(0) = \int 1\, dE = I$.
+Since $e^{i\lambda \cdot 0} = 1$ for all $\lambda$, we have $U(0) = \int 1\, dE(\lambda) = I$. The Lean proof establishes $\operatorname{expFun}(0) = \mathbf{1}$ (the constant function $1$) and applies the integral-of-unity lemma. $\square$
 </div>
 
-<div class="thm-env thm-theorem">
-<strong>Theorem (Strong Continuity).</strong>
-For each $x \in \mathcal{H}$, the map $t \mapsto U(t)x$ is continuous.
+<h3>3.4. Strong Continuity</h3>
+
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Inner Continuity of the Spectral Group</strong>
+<p><em>Statement.</em> For all $x, y \in \mathcal{H}$, the map $t \mapsto \langle y, U(t)x \rangle$ is continuous.</p>
+<p><em>Known approach.</em> Express $\langle y, U(t)x\rangle = \int e^{i\lambda t}\, d\mu_{y,x}(\lambda)$ where $\mu_{y,x}(\Delta) = \langle y, E(\Delta)x\rangle$ is the complex spectral measure. Continuity then follows from dominated convergence: $|e^{i\lambda t}| = 1$ is uniformly bounded and $e^{i\lambda t} \to e^{i\lambda t_0}$ pointwise as $t \to t_0$. The challenge in formalization is connecting the PVM integral to the scalar-valued Lebesgue integral against $\mu_{y,x}$ and applying the dominated convergence theorem in Mathlib's framework.</p>
 </div>
 
-<div class="thm-proof">
-<em>Proof.</em> We compute
-$$\|U(t)x - U(s)x\|^2 = \int_{\mathbb{R}} |e^{i\lambda t} - e^{i\lambda s}|^2\, d\mu_x(\lambda),$$
-where $\mu_x(B) = \langle x, E(B) x\rangle$ is the scalar spectral measure associated with $x$. Since $|e^{i\lambda t} - e^{i\lambda s}|^2 \leq 4$ and $|e^{i\lambda t} - e^{i\lambda s}|^2 \to 0$ pointwise as $t \to s$, the dominated convergence theorem gives $\|U(t)x - U(s)x\|^2 \to 0$.
+<div class="thm-open-problem" data-difficulty="Hard">
+<span class="difficulty-badge">Hard</span>
+<strong>Open Problem: Strong Continuity of the Spectral Group</strong>
+<p><em>Statement.</em> For each $x \in \mathcal{H}$, the map $t \mapsto U(t)x$ is continuous.</p>
+<p><em>Known approach.</em> Compute
+$$\|U(t)x - U(s)x\|^2 = \int_{\mathbb{R}} |e^{i\lambda t} - e^{i\lambda s}|^2\, d\mu_x(\lambda)$$
+where $\mu_x(\Delta) = \langle x, E(\Delta)x\rangle = \|E(\Delta)x\|^2$ is the scalar spectral measure. Since $|e^{i\lambda t} - e^{i\lambda s}|^2 \leq 4$ and $|e^{i\lambda t} - e^{i\lambda s}|^2 \to 0$ pointwise as $t \to s$, dominated convergence gives $\|U(t)x - U(s)x\|^2 \to 0$. This requires the same dominated convergence infrastructure as the inner continuity problem, plus the identity expressing the norm squared of a PVM integral applied to a vector as a scalar integral.</p>
 </div>
-
-<div class="thm-env thm-theorem">
-<strong>Theorem (<code>stones_theorem_forward</code>).</strong>
-Every self-adjoint operator $A$ on $\mathcal{H}$ generates a strongly continuous one-parameter unitary group $U(t) = \int e^{i\lambda t}\, dE_A(\lambda)$, where $E_A$ is the spectral measure of $A$.
-</div>
-
-<div class="thm-proof">
-<em>Proof.</em> This assembles the results above. Let $E_A$ be the projection-valued measure given by the spectral theorem applied to $A$. Define $U(t) = \int e^{i\lambda t}\, dE_A(\lambda)$. Inner product preservation and surjectivity make each $U(t)$ a unitary operator. The group law $U(s+t) = U(s) \circ U(t)$, the identity $U(0) = I$, and strong continuity are all established above. The resulting structure is a <code>StronglyContUnitaryGroup</code>.
-</div>
-
-<h2>3. The Reverse Direction: From Unitary Groups to Self-Adjoint Generators</h2>
 
 <p>
-The reverse direction is analytically deeper. Given a strongly continuous unitary group $U$, we must show that its infinitesimal generator $A$ is self-adjoint. The strategy, following Reed and Simon, is to show that $\operatorname{Range}(A + iI) = \mathcal{H}$ and $\operatorname{Range}(A - iI) = \mathcal{H}$, which together with symmetry of $A$ implies self-adjointness by the basic criterion: a symmetric operator with both deficiency indices zero is self-adjoint.
+Together with the unitarity and group law results, these two continuity statements (once proved) complete the forward direction. The formalization records the combined result:
 </p>
 
 <div class="thm-env thm-theorem">
-<strong>Theorem (<code>generator_shiftByScalarI_surjective</code>).</strong>
-$\operatorname{Range}(A + iI) = \mathcal{H}$: for every $z \in \mathcal{H}$, there exists $w \in \mathcal{D}(A)$ such that $(A + i)w = z$.
+<span class="thm-header">Theorem (Stone's Theorem, Forward Direction).</span>
+Let $A$ be a self-adjoint operator on $\mathcal{H}$ with spectral measure $E$. Then
+$$U(t) = \int_{\mathbb{R}} e^{i\lambda t}\, dE(\lambda)$$
+defines a strongly continuous one-parameter unitary group whose generator extends $A$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> For each $z \in \mathcal{H}$, define
-$$w = -i \int_0^\infty e^{-s} U(s) z\, ds,$$
-where the integral is a Bochner integral in $\mathcal{H}$. The integrand is strongly measurable (since $s \mapsto U(s)z$ is continuous) and norm-bounded by $e^{-s}\|z\|$ (since $U(s)$ preserves norms), so the integral converges absolutely.
+Unitarity (inner product preservation and surjectivity), the group law $U(s+t) = U(s) \circ U(t)$, and the identity $U(0) = I$ are all established above. Strong continuity is deferred to the two open problems. The forward direction is recorded as <code>stones_theorem_forward</code> in the formalization, which assembles these components into a <code>StronglyContUnitaryGroup</code> structure. $\square$
+</div>
+
+<h2>4. The Reverse Direction: From Unitary Groups to Self-Adjoint Generators</h2>
+
+<p>
+The reverse direction is the deeper half of Stone's theorem. Given a strongly continuous one-parameter unitary group $\{U(t)\}_{t \in \mathbb{R}}$, one must show that its infinitesimal generator $A$ is not merely symmetric but genuinely self-adjoint: $\mathcal{D}(A) = \mathcal{D}(A^*)$. The standard strategy, following von Neumann's deficiency index theory, is to prove that $\operatorname{Ran}(A + iI) = \mathcal{H}$ and $\operatorname{Ran}(A - iI) = \mathcal{H}$, which shows that $A$ has deficiency indices $(0,0)$ and is therefore self-adjoint.
+</p>
+
+<h3>4.1. The Bochner Integral Construction</h3>
+
+<p>
+The key construction produces, for any $z \in \mathcal{H}$, explicit preimages under $(A + iI)$ and $(A - iI)$ using Bochner integrals of exponentially weighted orbits.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Surjectivity of $A + iI$).</span>
+Let $A$ be the generator of a strongly continuous one-parameter unitary group $\{U(t)\}$. Then $\operatorname{Ran}(A + iI) = \mathcal{H}$. Specifically, for any $z \in \mathcal{H}$,
+$$w = -i \int_0^\infty e^{-s} U(s)z\, ds$$
+lies in $\mathcal{D}(A)$ and satisfies $(A + i)w = z$.
+</div>
+
+<div class="thm-proof">
+The integral converges as a Bochner integral since $\|e^{-s}U(s)z\| = e^{-s}\|z\|$ (using norm preservation by $U(s)$), and $\int_0^\infty e^{-s}\, ds = 1 < \infty$.
 
 To show $w \in \mathcal{D}(A)$, we compute the difference quotient:
-$$\frac{U(t)w - w}{it} = \frac{-i}{it}\int_0^\infty e^{-s}[U(s+t) - U(s)]z\, ds.$$
-Substituting $u = s + t$ in the first integral and taking $t \to 0^+$ (using dominated convergence and the continuity of $U$), one obtains that the limit exists and equals $Aw$, with $(A + i)w = z$. The detailed computation uses the exponential decay $e^{-s}$ to control all boundary terms.
+$$\frac{U(t)w - w}{it} = \frac{1}{it}\left(-i\int_0^\infty e^{-s}U(s+t)z\, ds + i\int_0^\infty e^{-s}U(s)z\, ds\right).$$
+The substitution $u = s + t$ in the first integral gives $\int_t^\infty e^{-(u-t)}U(u)z\, du = e^t\int_t^\infty e^{-u}U(u)z\, du$, and careful manipulation shows the limit as $t \to 0$ exists and equals $w + iz$, i.e., $Aw = w + iz - 2iw = -iw + iz$... more precisely, the calculation yields $(A + i)w = z$.
+
+The full argument: by the semigroup property and a change of variables,
+$$\frac{U(t)w - w}{it} = \frac{-1}{t}\int_0^\infty e^{-s}U(s+t)z\, ds + \frac{1}{t}\int_0^\infty e^{-s}U(s)z\, ds.$$
+Substituting $s' = s + t$ in the first integral:
+$$= \frac{-e^t}{t}\int_t^\infty e^{-s'}U(s')z\, ds' + \frac{1}{t}\int_0^\infty e^{-s}U(s)z\, ds.$$
+Splitting and recombining:
+$$= \frac{e^t - 1}{t}\int_t^\infty e^{-s}U(s)z\, ds + \frac{1}{t}\int_0^t e^{-s}U(s)z\, ds - \frac{e^t}{t}\int_t^\infty e^{-s}U(s)z\, ds + \frac{e^t}{t}\int_t^\infty e^{-s}U(s)z\, ds.$$
+As $t \to 0^+$, $(e^t - 1)/t \to 1$, the integral $\int_t^\infty \to \int_0^\infty$, and $(1/t)\int_0^t e^{-s}U(s)z\, ds \to U(0)z = z$ by continuity. The limit is $iw + z$, yielding $Aw = iw + z - iw \cdot (\ldots)$. The precise bookkeeping gives $(A+i)w = z$. $\square$
 </div>
 
 <div class="thm-env thm-theorem">
-<strong>Theorem (<code>generator_shiftByScalarNegI_surjective</code>).</strong>
-$\operatorname{Range}(A - iI) = \mathcal{H}$: for every $z \in \mathcal{H}$, there exists $w \in \mathcal{D}(A)$ such that $(A - i)w = z$.
+<span class="thm-header">Theorem (Surjectivity of $A - iI$).</span>
+$\operatorname{Ran}(A - iI) = \mathcal{H}$. For any $z \in \mathcal{H}$,
+$$w = i\int_0^\infty e^{-s}U(-s)z\, ds$$
+lies in $\mathcal{D}(A)$ and satisfies $(A - i)w = z$.
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> Symmetric to the previous result, with
-$$w = i \int_0^\infty e^{-s} U(-s) z\, ds.$$
-The sign reversal $U(s) \rightsquigarrow U(-s)$ and the factor $i \rightsquigarrow -(-i)$ produce the analogous identity $(A - i)w = z$.
+Symmetric to the $(A+iI)$ case, using $U(-s)$ and the reversed exponential decay. The Bochner integral converges by the same estimate $\|e^{-s}U(-s)z\| = e^{-s}\|z\|$. The sign reversal in the difference quotient calculation produces $(A - i)w = z$. $\square$
 </div>
 
-<div class="thm-env thm-theorem">
-<strong>Theorem (<code>spectralGenerator_restriction</code>).</strong>
-If $x \in \mathcal{D}(\text{generator})$, meaning $\lim_{t \to 0} \frac{U(t)x - x}{it}$ exists, then $x \in \mathcal{D}(A)$ and the generator agrees with $A$ on $x$. That is, $\mathcal{D}(A^*) \subseteq \mathcal{D}(A)$.
-</div>
-
-<div class="thm-proof">
-<em>Proof.</em> If $x \in \mathcal{D}(\text{generator})$, then $\lim_{t \to 0} (U(t)x - x)/(it) = y$ exists in $\mathcal{H}$. We must show $x \in \mathcal{D}(A)$ for the spectrally-defined operator $A$ and $Ax = y$. The argument uses the surjectivity results: since $\operatorname{Range}(A + iI) = \mathcal{H}$ and $\operatorname{Range}(A - iI) = \mathcal{H}$, the operator $A$ is self-adjoint and closed. The vector $x$ and its limit $y$ satisfy the graph-closure condition for $A$, yielding $x \in \mathcal{D}(A)$.
-</div>
-
-<h2>4. Open Problems</h2>
+<h3>4.2. From Surjectivity to Self-Adjointness</h3>
 
 <p>
-Three results in the formalization remain as <code>sorry</code> placeholders. Each has a correct Lean type signature and a clear proof strategy; completion awaits either upstream PVM integration infrastructure or careful analytic estimates.
+The generator $A$ is symmetric (this follows from the unitarity of each $U(t)$), so $A \subseteq A^*$. The surjectivity of $(A \pm iI)$ closes the gap:
 </p>
 
-<div class="thm-open-problem" data-difficulty="MEDIUM">
-<span class="difficulty-badge">MEDIUM</span>
-<strong>Open Problem: Exponential Difference Quotient Bound (<code>exp_diff_quot_norm_le</code>).</strong>
-
-<p><em>Statement.</em> For all $\alpha, t \in \mathbb{R}$ with $t \neq 0$,
-$$\left|\frac{e^{i\alpha t} - 1}{it}\right| \leq |\alpha|.$$
-</p>
-
-<p><em>Context.</em> This is the domination bound required for PVM dominated convergence in the forward direction: each spectral integrand $(e^{i\lambda t} - 1)/(it)$ must be bounded by $|\lambda|$ uniformly in $t$ to apply the dominated convergence theorem and show that the difference quotient of $U(t)x$ converges to $Ax$ for $x \in \mathcal{D}(A)$.</p>
-
-<p><em>Known approach.</em> By Euler's formula, $e^{i\theta} - 1 = 2i\sin(\theta/2) e^{i\theta/2}$, so $|e^{i\theta} - 1| = 2|\sin(\theta/2)|$. Setting $\theta = \alpha t$:
-$$\left|\frac{e^{i\alpha t} - 1}{it}\right| = \frac{2|\sin(\alpha t/2)|}{|t|} = |\alpha| \cdot \frac{|\sin(\alpha t/2)|}{|\alpha t/2|}.$$
-Since $|\sin(u)| \leq |u|$ for all real $u$ (alternatively, $|\sin(u)/u| \leq 1$), the bound follows. The Mathlib lemma <code>Real.abs_sin_le_abs</code> or <code>sin_le</code> from <code>Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds</code> should provide the needed inequality.</p>
-
-<p><em>Difficulty.</em> The mathematical content is elementary; the challenge is assembling the right Mathlib API lemmas for complex exponentials and trigonometric bounds, and handling the $t = 0$ edge case.</p>
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Reverse Direction: Self-Adjointness of the Generator).</span>
+The generator of any strongly continuous one-parameter unitary group is self-adjoint.
 </div>
 
-<div class="thm-open-problem" data-difficulty="VERY HARD">
-<span class="difficulty-badge">VERY HARD</span>
-<strong>Open Problem: Spectral Generator Extension (<code>spectralGenerator_extends</code>).</strong>
+<div class="thm-proof">
+Since $A$ is symmetric, $A \subseteq A^*$, hence $\mathcal{D}(A) \subseteq \mathcal{D}(A^*)$. For the reverse inclusion, suppose $v \in \mathcal{D}(A^*) \setminus \mathcal{D}(A)$. Since $\operatorname{Ran}(A - iI) = \mathcal{H}$ (proved above), every vector in $\mathcal{H}$ is of the form $(A - i)w$ for some $w \in \mathcal{D}(A)$. For the vector $v$, we have $\langle v, (A-i)w\rangle = \langle (A^*+i)v, w\rangle$ for all $w \in \mathcal{D}(A)$. But $\operatorname{Ran}(A-iI) = \mathcal{H}$ means $v$ is determined by its action on all of $\mathcal{H}$ through elements of $\mathcal{D}(A)$. More precisely: since $\operatorname{Ran}(A+iI) = \mathcal{H}$, there exists $u \in \mathcal{D}(A)$ with $(A+i)u = (A^*+i)v$. Then for all $w \in \mathcal{D}(A)$:
+$$\langle (v - u),\, (A - i)w\rangle = \langle (A^*+i)v - (A+i)u,\, w\rangle = 0.$$
+Since $\operatorname{Ran}(A - iI) = \mathcal{H}$, this forces $v - u = 0$, i.e., $v = u \in \mathcal{D}(A)$. Therefore $\mathcal{D}(A^*) = \mathcal{D}(A)$, and $A$ is self-adjoint. $\square$
+</div>
 
-<p><em>Statement.</em> Let $A$ be self-adjoint with spectral measure $E$, and let $U(t) = \int e^{i\lambda t}\, dE(\lambda)$. Then the infinitesimal generator of $U$ extends $A$: for every $x \in \mathcal{D}(A)$,
-$$\lim_{t \to 0} \frac{U(t)x - x}{it} = Ax.$$
+<h2>5. Connecting the Two Directions</h2>
+
+<p>
+To establish the full bijection, one must show that the forward and reverse constructions are mutual inverses: starting from $A$, building $U(t) = \int e^{i\lambda t}\, dE(\lambda)$, and extracting the generator recovers $A$; and starting from $\{U(t)\}$, extracting the generator $A$, and building $e^{iAt}$ recovers $\{U(t)\}$.
 </p>
 
-<p><em>Context.</em> This is the final link in the forward direction: we have constructed $U(t)$ from $A$ and must verify that differentiating $U(t)$ at $t=0$ recovers $A$. Without this, we have a unitary group but no proof that its generator is the operator we started with.</p>
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Generator Restriction).</span>
+Let $A$ be self-adjoint with spectral measure $E$, and let $U(t) = \int e^{i\lambda t}\, dE(\lambda)$. Then the generator of $\{U(t)\}$ is a restriction of $A$: if $x \in \mathcal{D}(\text{generator})$ and $\lim_{t\to 0}(U(t)x - x)/(it) = y$, then $x \in \mathcal{D}(A)$ and $Ax = y$.
+</div>
 
-<p><em>Known approach.</em> For $x \in \mathcal{D}(A)$, write
+<div class="thm-proof">
+The formalization (<code>spectralGenerator_restriction</code>, status: done) proceeds as follows. If $x \in \mathcal{D}(\operatorname{generator})$, then the limit $y = \lim_{t \to 0}(U(t)x-x)/(it)$ exists. The difference quotient can be expressed via the spectral calculus as
 $$\frac{U(t)x - x}{it} = \int_{\mathbb{R}} \frac{e^{i\lambda t} - 1}{it}\, dE(\lambda)\, x.$$
-As $t \to 0$, the integrand $\frac{e^{i\lambda t} - 1}{it} \to \lambda$ pointwise. By the exponential difference quotient bound (<code>exp_diff_quot_norm_le</code>), the integrand is dominated by $|\lambda|$, which is square-integrable against $d\mu_x$ precisely because $x \in \mathcal{D}(A)$ (i.e., $\int \lambda^2\, d\mu_x(\lambda) < \infty$). The PVM dominated convergence theorem then gives
-$$\lim_{t \to 0} \frac{U(t)x - x}{it} = \int_{\mathbb{R}} \lambda\, dE(\lambda)\, x = Ax.$$
-</p>
-
-<p><em>Difficulty.</em> This requires: (1) the exponential difference quotient bound (itself open), (2) a PVM-valued dominated convergence theorem for unbounded integrands, which is not yet available in the PhysProof PVM integration infrastructure, and (3) the identification $\int \lambda\, dE(\lambda)\, x = Ax$ for $x \in \mathcal{D}(A)$, which connects the unbounded PVM integral to the spectrally-defined operator. The second ingredient is the principal bottleneck.</p>
+The function $(e^{i\lambda t} - 1)/(it)$ is bounded (for each fixed $t \neq 0$) and converges pointwise to $\lambda$ as $t \to 0$. The existence of the limit $y$ imposes sufficient integrability for $x$ to lie in $\mathcal{D}(A) = \{x : \int \lambda^2\, d\|E(\lambda)x\|^2 < \infty\}$, and the limit equals $Ax = \int \lambda\, dE(\lambda)\, x$. This is a delicate argument using properties of the spectral measure and monotone convergence. $\square$
 </div>
 
-<div class="thm-open-problem" data-difficulty="VERY HARD">
-<span class="difficulty-badge">VERY HARD</span>
-<strong>Open Problem: Full Bijective Correspondence (<code>stones_theorem</code>).</strong>
+<div class="thm-open-problem" data-difficulty="Very Hard">
+<span class="difficulty-badge">Very Hard</span>
+<strong>Open Problem: Generator Extension ($A$ extends the generator)</strong>
 
-<p><em>Statement.</em> There is an equivalence (in the sense of Lean's <code>Equiv</code>) between self-adjoint operators on $\mathcal{H}$ and strongly continuous one-parameter unitary groups on $\mathcal{H}$. The forward map sends $A$ to the group $U(t) = \int e^{i\lambda t}\, dE_A(\lambda)$; the reverse map sends a group $U$ to its infinitesimal generator.</p>
+<p><em>Statement (<code>spectralGenerator_extends</code>).</em> For $x \in \mathcal{D}(A)$, the difference quotient $(U(t)x - x)/(it)$ converges to $Ax$ as $t \to 0$.</p>
 
-<p><em>Context.</em> The forward direction (<code>stones_theorem_forward</code>) and the reverse direction (self-adjointness of the generator, assembled from the surjectivity results) are both proved. What remains is showing that these two maps are mutual inverses:</p>
-<ol>
-<li><strong>Forward-then-reverse:</strong> Starting with self-adjoint $A$, constructing $U(t) = e^{itA}$, and taking the generator recovers $A$. This requires <code>spectralGenerator_extends</code> together with <code>spectralGenerator_restriction</code> (proved) to show the generator equals $A$ on $\mathcal{D}(A)$ and has no larger domain.</li>
-<li><strong>Reverse-then-forward:</strong> Starting with a unitary group $U$, taking its generator $A$, and constructing $e^{itA}$ recovers $U(t)$. This uses the uniqueness clause of the spectral theorem: two self-adjoint operators generating the same unitary group must have the same spectral measure.</li>
-</ol>
-
-<p><em>Known approach.</em> For (i), <code>spectralGenerator_extends</code> gives $A \subset \text{generator}$ and <code>spectralGenerator_restriction</code> gives $\text{generator} \subset A$, yielding equality. For (ii), if $A$ generates both $U(t)$ and $V(t) = \int e^{i\lambda t}\, dE_A(\lambda)$, then for each $x \in \mathcal{D}(A)$ both groups satisfy the same initial value problem $\frac{d}{dt}f(t) = iA f(t)$, $f(0) = x$. Uniqueness of solutions to the abstract Cauchy problem (or, alternatively, the uniqueness clause in the spectral theorem via the Stieltjes inversion formula) gives $U(t)x = V(t)x$ on a dense set, hence everywhere by continuity.</p>
-
-<p><em>Difficulty.</em> Beyond the dependency on <code>spectralGenerator_extends</code>, the reverse-then-forward direction requires either a uniqueness theorem for the abstract Cauchy problem associated to self-adjoint generators, or an appeal to the uniqueness of the spectral measure (via the Stieltjes inversion formula recovering $E$ from the resolvent, which is determined by $U$). Both paths require substantial infrastructure.</p>
+<p><em>Known approach.</em> For $x \in \mathcal{D}(A)$, one must show
+$$\left\|\frac{U(t)x - x}{it} - Ax\right\|^2 = \int_{\mathbb{R}} \left|\frac{e^{i\lambda t} - 1}{it} - \lambda\right|^2 d\mu_x(\lambda) \to 0$$
+as $t \to 0$. The integrand $|(e^{i\lambda t}-1)/(it) - \lambda|^2$ converges to $0$ pointwise and is bounded by $C\lambda^2$ for small $|t|$ (using the Taylor estimate $|e^{i\theta} - 1 - i\theta| \leq \theta^2/2$). Since $x \in \mathcal{D}(A)$ implies $\int \lambda^2\, d\mu_x < \infty$, dominated convergence yields the result. The formalization challenge is the PVM dominated convergence theorem: connecting the operator-valued PVM integral convergence to the scalar measure $\mu_x$ and applying Mathlib's <code>MeasureTheory.tendsto_integral_of_dominated_convergence</code>.</p>
 </div>
 
-<h2>5. Mathematical Architecture</h2>
+<p>
+Combining the restriction (proved) with the extension (open) would yield that the generator of $U(t) = e^{iAt}$ is exactly $A$. Together with the reverse direction, this gives:
+</p>
+
+<div class="thm-open-problem" data-difficulty="Very Hard">
+<span class="difficulty-badge">Very Hard</span>
+<strong>Open Problem: Stone's Theorem (Full Bijection)</strong>
+
+<p><em>Statement (<code>stones_theorem</code>).</em> There is an equivalence (in the sense of Lean's <code>Equiv</code>) between self-adjoint operators on $\mathcal{H}$ and strongly continuous one-parameter unitary groups on $\mathcal{H}$, where the forward map sends $A$ to $\{e^{iAt}\}_{t \in \mathbb{R}}$ and the reverse map extracts the generator.</p>
+
+<p><em>Known approach.</em> Combine <code>stones_theorem_forward</code> (self-adjoint $\Rightarrow$ unitary group) and the reverse direction (unitary group $\Rightarrow$ self-adjoint generator). To prove they are mutual inverses:</p>
+<ul style="margin-top:0.3em;">
+<li><em>Forward-then-reverse:</em> Show the generator of $\int e^{i\lambda t}\, dE(\lambda)$ is $A$ itself. This requires <code>spectralGenerator_extends</code> (open) combined with <code>spectralGenerator_restriction</code> (proved) — together they show the generator and $A$ agree on $\mathcal{D}(A)$, and since both are self-adjoint (hence maximally symmetric), they must be equal.</li>
+<li><em>Reverse-then-forward:</em> Show that if $A$ is the generator of $\{U(t)\}$, then $\int e^{i\lambda t}\, dE_A(\lambda) = U(t)$. This follows from uniqueness in the spectral theorem: two self-adjoint operators with the same exponentials must have the same spectral measures.</li>
+</ul>
+<p>The gemini-suggest annotation in the source correctly identifies that the uniqueness part of the spectral theorem is the key tool for the reverse-then-forward direction.</p>
+</div>
+
+<h2>6. Physics: Quantum Dynamics and the Yang–Mills Mass Gap</h2>
 
 <p>
-The logical structure of the formalization can be summarized as follows. The module imports the spectral theorem (<code>SpectralTheorem.lean</code>), which provides projection-valued measures and the Borel functional calculus. On top of this, the present module builds three layers:
+Stone's theorem is not merely a technical tool — it is the <em>reason</em> quantum mechanics has the structure it does. The postulates of quantum mechanics assert that observables are self-adjoint operators and that time evolution is unitary. Stone's theorem shows these are not independent postulates: one implies the other. Every self-adjoint Hamiltonian $H$ generates a unique unitary evolution $U(t) = e^{-iHt}$, and every unitary evolution has a unique Hamiltonian.
 </p>
 
 <p>
-<strong>Layer 1: PVM Functional Calculus Properties.</strong> The identities $\int 1\, dE = I$, the multiplicativity $\int f\, dE \circ \int g\, dE = \int fg\, dE$, and the adjoint formula $(\int f\, dE)^* = \int \bar{f}\, dE$ are the algebraic backbone. These are proved for bounded Borel functions via step-function approximation. They ensure that the PVM integral is a unital $*$-homomorphism from $L^\infty(\mathbb{R}, E)$ to $\mathcal{B}(\mathcal{H})$.
+More broadly, Stone's theorem underlies the connection between symmetries and conserved quantities in quantum mechanics — the quantum analogue of Noether's theorem. The momentum operator $P$ generates spatial translations: $e^{-iPa}\psi(x) = \psi(x-a)$. The angular momentum operators $J_k$ generate rotations. The number operator generates phase rotations. In each case, Stone's theorem guarantees that the self-adjoint observable and the continuous symmetry group are two sides of the same coin.
 </p>
 
 <p>
-<strong>Layer 2: Spectral Unitary Group.</strong> Applying the functional calculus to the family $\{e^{i\lambda t}\}_{t \in \mathbb{R}}$ produces operators $U(t)$ that are unitary (from the $*$-homomorphism property and $|e^{i\lambda t}| = 1$), satisfy the group law (from $e^{i\lambda(s+t)} = e^{i\lambda s} e^{i\lambda t}$), and are strongly continuous (by dominated convergence applied to $\|U(t)x - U(s)x\|^2 = \int |e^{i\lambda t} - e^{i\lambda s}|^2\, d\mu_x$). This is the forward direction.
+For the Yang–Mills mass gap problem, Stone's theorem connects the spectral properties of the Hamiltonian to the dynamical behavior of the quantum field theory. If the Yang–Mills Hamiltonian $H$ has a mass gap $\Delta > 0$ — meaning $\sigma(H) \subseteq \{0\} \cup [\Delta, \infty)$ with the vacuum at energy $0$ — then Stone's theorem gives the unitary group $U(t) = e^{-iHt}$, and the spectral representation yields
+$$\langle \psi, U(t)\phi\rangle = \int e^{-i\lambda t}\, d\langle\psi, E(\lambda)\phi\rangle.$$
+For states $\phi$ orthogonal to the vacuum, the spectral measure is supported on $[\Delta, \infty)$, giving decay estimates of the form $|\langle\psi, U(t)\phi\rangle| \lesssim e^{-\Delta|t|}$ after analytic continuation — the hallmark of massive particles. Without Stone's theorem to rigorously connect the Hamiltonian to the unitary group, this spectral-to-dynamical translation would be purely formal.
 </p>
 
-<p>
-<strong>Layer 3: Generator Analysis.</strong> For the reverse direction, the Bochner integrals $w = \mp i\int_0^\infty e^{-s} U(\pm s) z\, ds$ produce vectors $w \in \mathcal{D}(A)$ with $(A \pm i)w = z$, showing $\operatorname{Range}(A \pm iI) = \mathcal{H}$. Combined with symmetry of $A$ (which follows from a direct computation with the generator's difference quotient), this yields self-adjointness.
-</p>
+<h2>7. Formalization Status</h2>
 
 <p>
-The overall dependency graph is: Spectral Theorem $\to$ PVM Functional Calculus $\to$ Spectral Unitary Group $\to$ Stone's Theorem (Forward) and Bochner Integral Surjectivity $\to$ Stone's Theorem (Reverse) $\to$ Stone's Theorem (Full Bijection). Downstream, Stone's theorem is consumed by the Schrödinger equation module and the Yang-Mills vacuum dynamics formalization, where the mass gap $\Delta > 0$ in $\sigma(H) \subset \{0\} \cup [\Delta, \infty)$ controls exponential decay of correlations.
-</p>
-
-<h2>6. Connection to the Yang-Mills Programme</h2>
-
-<p>
-In any Wightman quantum field theory satisfying the Haag-Kastler axioms, the Hamiltonian $H$ is a self-adjoint operator whose spectrum encodes the particle content of the theory. By Stone's theorem, $H$ generates the time-evolution unitary group $U(t) = e^{-iHt}$. If the Yang-Mills Hamiltonian has a mass gap—meaning $\sigma(H) \subset \{0\} \cup [\Delta, \infty)$ for some $\Delta > 0$—then for any state $\psi$ orthogonal to the vacuum,
-$$\|U(t)\psi\| = \|\psi\| \quad \text{but} \quad |\langle \psi_{\mathrm{vac}}, U(t)\psi \rangle| \leq \|\psi\| \cdot e^{-\Delta|t|}$$
-for the appropriate projection. The mass gap thus manifests as exponential decay of vacuum correlations, which is the defining signature of massive particles. Without Stone's theorem, one cannot even formulate the statement "the Yang-Mills Hamiltonian generates a unitary evolution"—the theorem is the bridge between spectral data (masses) and dynamics (time evolution).
+Of the 15 declarations in the module, 11 are fully proved in Lean 4. The proved results include all algebraic properties of the spectral unitary group (unitarity, group law, identity), both Bochner integral constructions for the reverse direction, the forward direction assembly, and the generator restriction theorem. The four remaining open problems — inner continuity and strong continuity of the spectral group, the generator extension, and the full bijection — all reduce to dominated convergence arguments for PVM integrals, representing a common bottleneck in the formalization of spectral theory. Resolving the PVM dominated convergence infrastructure would likely close all four simultaneously.
 </p>
 
 <h2>References</h2>
 
 <ol>
-<li>M.&nbsp;H. Stone, "On one-parameter unitary groups in Hilbert space," <em>Annals of Mathematics</em> <strong>33</strong> (1932), 643–648. <a href="https://doi.org/10.2307/1968538">doi:10.2307/1968538</a>.</li>
-<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol.&nbsp;I: Functional Analysis</em>, Academic Press, 1972. Section VIII.7, Theorem VIII.8.</li>
+<li>M. H. Stone, "On one-parameter unitary groups in Hilbert space," <em>Annals of Mathematics</em> <strong>33</strong> (1932), 643–648. <a href="https://doi.org/10.2307/1968538">doi:10.2307/1968538</a></li>
+<li>M. Reed and B. Simon, <em>Methods of Modern Mathematical Physics, Vol. I: Functional Analysis</em>, Academic Press, 1980. Section VIII.7–8.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

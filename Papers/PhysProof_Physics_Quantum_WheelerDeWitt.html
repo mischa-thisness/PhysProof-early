@@ -81,211 +81,192 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>The Wheeler–DeWitt Equation: Quantum Cosmology and the Problem of Time</h2>
+<h2>The Wheeler-DeWitt Equation: Quantum Cosmology and the Problem of Time</h2>
 
 <p>
-Of all the equations in theoretical physics, the Wheeler–DeWitt equation occupies a uniquely paradoxical position. It is, in one sense, the Schrödinger equation of the entire universe — the fundamental dynamical law governing quantum gravity in the canonical formulation. Yet it takes the deceptively simple form
-$$\hat{H}\,\Psi[h_{ij}] = 0,$$
-where $\Psi$ is a wave functional defined on the space of all three-dimensional Riemannian metrics $h_{ij}$ (the so-called <em>superspace</em>), and $\hat{H}$ is the quantum Hamiltonian constraint operator descended from general relativity's classical constraint algebra. The equation's most striking feature is precisely what it <em>lacks</em>: there is no time derivative, no parameter $t$ along which the state evolves. The universe, considered as a whole, is frozen.
+The Schrödinger equation $i\hbar \frac{\partial \Psi}{\partial t} = H\Psi$ is the master equation of quantum mechanics: given an initial state, the Hamiltonian $H$ generates its evolution through time. But what happens when you try to write a Schrödinger equation for the entire universe? In 1967, Bryce DeWitt discovered that the answer is both simple and devastating: the equation becomes $\hat{H}\Psi[h_{ij}] = 0$. The wave function of the universe does not evolve. There is no time parameter. The universe, quantum mechanically, simply <em>is</em>.
 </p>
 
 <p>
-This is the celebrated <em>problem of time</em> in quantum gravity. In ordinary quantum mechanics, Stone's theorem guarantees that a self-adjoint Hamiltonian $H$ generates a strongly continuous one-parameter unitary group $U(t) = e^{-iHt}$, and the Schrödinger equation $i\hbar\,\partial_t\Psi = H\Psi$ describes unitary evolution along the real line. But the Wheeler–DeWitt equation is not an evolution equation — it is a <em>constraint</em>. The total Hamiltonian of the universe vanishes identically, reflecting the diffeomorphism invariance of general relativity. There is no external clock against which the universe ticks; time, if it exists at all, must emerge as an internal, relational notion from correlations within $\Psi$ itself.
+This is the <strong>Wheeler-DeWitt equation</strong>, sometimes called the "Einstein-Schrödinger equation," and it encodes the deepest tension in theoretical physics: the conflict between quantum mechanics, which requires a background time for its formulation, and general relativity, which treats time as a dynamical variable on equal footing with space. The vanishing of the total Hamiltonian is not an accident—it is a direct consequence of the diffeomorphism invariance of general relativity. In the canonical (ADM) formulation of gravity, the Hamiltonian is a sum of constraints, and imposing these constraints quantum mechanically yields $\hat{H}\Psi = 0$. The wave function $\Psi$ is defined not on spacetime but on <strong>superspace</strong>—the infinite-dimensional space of all Riemannian 3-metrics $h_{ij}$ on a spatial slice—and the equation demands that $\Psi$ be annihilated by the Hamiltonian constraint operator.
 </p>
 
 <p>
-The equation was first written down by Bryce DeWitt in 1967, building on John Wheeler's program to quantize gravity canonically. In the decades since, it has served as the departure point for quantum cosmology, the Hartle–Hawking no-boundary proposal, loop quantum gravity, and deep conceptual investigations into the nature of time. Its formalization within PhysProof — even in the simplified minisuperspace setting — provides a rigorous bridge between the Schrödinger equation formalized in earlier modules and the regime where standard quantum mechanics breaks down: the quantum mechanics of spacetime itself.
-</p>
-
-<p>
-The present module formalizes three core aspects: the structure of the Wheeler–DeWitt equation as a Hamiltonian constraint, the minisuperspace reduction to FLRW cosmology (where the infinite-dimensional superspace is replaced by a single degree of freedom, the scale factor $a$), and the conceptual relationship to Stone's theorem and the Page–Wootters mechanism for emergent time. We work throughout with the conventions of the PhysProof library, connecting to the Schrödinger equation module upon which this one depends.
-</p>
-
-<h2>1. The Wheeler–DeWitt Equation and Its Structure</h2>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Wheeler–DeWitt Equation).</span>
-The Wheeler–DeWitt equation in the canonical quantization of gravity is the operator constraint
-$$\hat{H}\,\Psi[h_{ij}] = 0,$$
-where $\hat{H}$ is the quantum Hamiltonian constraint obtained by promoting the classical Hamiltonian constraint $\mathcal{H} \approx 0$ of the ADM formalism to an operator on a suitable space of wave functionals over superspace. The equation encodes three structural features:
-<ol style="margin-top:0.5em;">
-<li><strong>Hamiltonian constraint</strong>: The physical states of quantum gravity lie in the kernel of $\hat{H}$. There is no nonzero eigenvalue equation — the constraint is $\hat{H}\Psi = 0$, not $\hat{H}\Psi = E\Psi$.</li>
-<li><strong>Problem of time</strong>: The equation contains no external time parameter. Unlike the Schrödinger equation $i\hbar\,\partial_t\Psi = H\Psi$, there is no $\partial_t$. Time must be identified with an internal degree of freedom.</li>
-<li><strong>Minisuperspace reduction</strong>: Restricting to spatially homogeneous and isotropic (FLRW) metrics reduces the functional equation on superspace to an ordinary or partial differential equation in finitely many variables.</li>
-</ol>
-</div>
-
-<p>
-In the PhysProof formalization, the <code>WheelerDeWittEquation</code> structure captures these three aspects as propositions: <code>hamiltonianConstraint</code>, <code>problemOfTime</code>, and <code>minisuperspace</code>. This axiomatic packaging is deliberate — the full Wheeler–DeWitt equation on infinite-dimensional superspace is far beyond current formalization capabilities, so the structure records the <em>logical content</em> of each feature while leaving their precise operator-theoretic realization to future work.
-</p>
-
-<h2>2. Minisuperspace and the FLRW Reduction</h2>
-
-<p>
-The full Wheeler–DeWitt equation is a functional differential equation on the space of all three-metrics modulo diffeomorphisms — an infinite-dimensional arena that resists rigorous mathematical treatment. The standard approach in quantum cosmology is to truncate to the <em>minisuperspace</em>: one restricts attention to spatially homogeneous metrics, typically of the Friedmann–Lemaître–Robertson–Walker (FLRW) form
-$$ds^2 = -N(t)^2\,dt^2 + a(t)^2\,d\Omega_k^2,$$
-where $a(t)$ is the scale factor, $N(t)$ is the lapse function, and $d\Omega_k^2$ is the metric on a three-space of constant curvature $k \in \{-1, 0, +1\}$. After this reduction, the infinite-dimensional superspace collapses to a single variable $a > 0$, and the Wheeler–DeWitt equation becomes a second-order ODE:
+The full Wheeler-DeWitt equation on superspace is a functional differential equation of extraordinary difficulty: superspace is infinite-dimensional, the operator-ordering ambiguities are severe, and the inner product on the space of solutions is not known. Progress comes through the <strong>minisuperspace approximation</strong>, which restricts attention to homogeneous and isotropic metrics—the Friedmann-Lemaître-Robertson-Walker (FLRW) geometries parameterized by a single scale factor $a(t)$. Under this reduction, the functional equation collapses to a second-order ordinary differential equation:
 $$\left(-\frac{d^2}{da^2} + U(a)\right)\Psi(a) = 0,$$
-which is formally a zero-energy Schrödinger equation with potential $U(a)$.
+where $U(a) = k\,a^2 - \frac{\Lambda}{3}\,a^4$ encodes the spatial curvature $k$ and cosmological constant $\Lambda$. This is quantum cosmology: the quantum mechanics of the universe's geometry, reduced to a single degree of freedom. The Hartle-Hawking no-boundary proposal of 1983 selects a particular solution of this equation—one describing a universe that "tunnels from nothing"—by imposing regularity at $a = 0$.
 </p>
 
+<p>
+The present module formalizes the minisuperspace Wheeler-DeWitt equation in Lean 4, capturing the Hamiltonian constraint as an explicit second-order ODE on the wave function, the normalizability condition that selects physical states, and the conceptual relationship between the WDW equation and Stone's theorem for one-parameter unitary groups. The formalization also states the Page-Wootters mechanism, which resolves the problem of time by showing that the Schrödinger equation for a subsystem emerges from entanglement with an internal clock degree of freedom. Since the mathematical infrastructure for Lorentzian geometry and the full DeWitt supermetric is not yet available in Mathlib, the formalization works at the minisuperspace level, where the mathematical content is rigorous and the physics is most transparent.
+</p>
+
+<h2>1. The Minisuperspace Model</h2>
+
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (Minisuperspace WDW Structure).</span>
-The <code>MinisuperspaceWDW</code> structure consists of:
-<ul style="margin-top:0.5em;">
-<li>A cosmological constant $\Lambda \in \mathbb{R}$,</li>
-<li>A spatial curvature parameter $k \in \mathbb{Z}$ (with physical values $k \in \{-1, 0, +1\}$).</li>
-</ul>
-The <em>minisuperspace potential</em> is defined as:
+<strong>Definition (Minisuperspace Model).</strong>
+A <em>minisuperspace Wheeler-DeWitt model</em> is a pair $(\Lambda, k)$ where $\Lambda \in \mathbb{R}$ is the cosmological constant and $k \in \{-1, 0, +1\}$ is the spatial curvature of the FLRW geometry. The <em>minisuperspace potential</em> is the function $U : \mathbb{R} \to \mathbb{R}$ defined by
 $$U(a) = k\,a^2 - \frac{\Lambda}{3}\,a^4.$$
 </div>
 
 <p>
-The potential $U(a) = k\,a^2 - (\Lambda/3)\,a^4$ encodes the competition between spatial curvature (the $k\,a^2$ term) and the cosmological constant (the $-(\Lambda/3)\,a^4$ term). For a closed universe ($k = +1$) with positive $\Lambda$, the potential rises from zero, reaches a maximum, and then plunges to $-\infty$ — creating a barrier through which the universe can tunnel, which is the basis for quantum creation scenarios. The formalization defines the potential as a noncomputable real-valued function:
+In the Lean formalization, the minisuperspace model is the structure <code>MinisuperspaceWDW</code> with fields <code>cosmologicalConstant : ℝ</code> and <code>spatialCurvature : Int</code>. The potential is computed by <code>MinisuperspaceWDW.potential</code>, which returns $k \cdot a^2 - (\Lambda/3) \cdot a^4$ for scale factor $a$. The use of <code>Int</code> for spatial curvature allows the three standard FLRW cases while keeping the definition simple.
 </p>
 
-$$\operatorname{potential}(m, a) = m.\text{spatialCurvature} \cdot a^2 - \frac{m.\text{cosmologicalConstant}}{3} \cdot a^4.$$
-
 <p>
-For the special case of a closed de Sitter universe ($k = +1$, positive $\Lambda$), the module also defines a standalone potential:
+The physics behind this potential is transparent. The $k\,a^2$ term encodes the curvature energy of the spatial 3-sphere (for $k = +1$): a closed universe has positive curvature energy that grows with the scale factor. The $-(\Lambda/3)\,a^4$ term encodes the cosmological constant's contribution, which dominates at large $a$ and drives exponential expansion. The competition between these terms creates a potential barrier whose height and location determine the quantum tunneling amplitude for the birth of the universe.
 </p>
 
 <div class="thm-env thm-definition">
-<span class="thm-header">Definition (de Sitter Potential).</span>
-For cosmological constant $\Lambda > 0$, the closed de Sitter minisuperspace potential is
-$$V_{\text{dS}}(\Lambda, a) = a^2 - \frac{\Lambda}{3}\,a^4.$$
-</div>
-
-<h2>3. Proved Results</h2>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Flat Potential).</span>
-Let $m$ be a minisuperspace WDW structure with $k = 0$ (flat spatial sections). Then for all $a \in \mathbb{R}$,
-$$U(a) = -\frac{\Lambda}{3}\,a^4,$$
-where $\Lambda = m.\text{cosmologicalConstant}$.
-</div>
-
-<div class="thm-proof">
-<em>Proof.</em> By definition, $U(a) = k\,a^2 - (\Lambda/3)\,a^4$. Substituting $k = 0$ eliminates the curvature term, leaving $U(a) = -(\Lambda/3)\,a^4$. In Lean, this is discharged by <code>simp</code> on the definition of <code>MinisuperspaceWDW.potential</code> with the hypothesis <code>hk : m.spatialCurvature = 0</code>. $\square$
+<strong>Definition (De Sitter Potential).</strong>
+The <em>de Sitter minisuperspace potential</em> for a closed universe ($k = +1$) with cosmological constant $\Lambda > 0$ is
+$$U_{\text{dS}}(a) = a^2 - \frac{\Lambda}{3}\,a^4.$$
 </div>
 
 <p>
-This result is elementary but serves as a sanity check on the definition: for spatially flat cosmologies, the potential is purely quartic and driven entirely by the cosmological constant. When $\Lambda > 0$, the potential is everywhere non-positive, and the minisuperspace WDW equation admits oscillatory solutions for all $a$ — there is no classical turning point and no tunneling barrier. This contrasts sharply with the closed case.
+This is formalized as <code>deSitterPotential (Λ : ℝ) (a : ℝ) : ℝ := a ^ 2 - (Λ / 3) * a ^ 4</code>. The de Sitter case is the most physically relevant: it describes a universe with positive cosmological constant and positive spatial curvature, which is the setting for the Hartle-Hawking no-boundary proposal.
 </p>
 
-<h2>4. The de Sitter Turning Point</h2>
+<h2>2. The Wheeler-DeWitt Equation</h2>
 
-<div class="thm-open-problem" data-difficulty="medium">
-<span class="difficulty-badge">Medium</span>
-<strong>Open Problem: de Sitter Turning Point.</strong>
-
-<em>Statement.</em> The de Sitter minisuperspace potential vanishes at $a = 0$:
-$$V_{\text{dS}}(\Lambda, 0) = 0.$$
-
-<em>Formal statement (Lean).</em> <code>deSitter_turning_point</code> — the minisuperspace potential $V_{\text{dS}}(\Lambda, a) = a^2 - (\Lambda/3)\,a^4$ satisfies $V_{\text{dS}}(\Lambda, 0) = 0$.
-
-<em>Approach.</em> Expand the definition of <code>deSitterPotential</code>:
-$$V_{\text{dS}}(\Lambda, 0) = 0^2 - \frac{\Lambda}{3}\cdot 0^4 = 0 - 0 = 0.$$
-This is a direct computation. The expected proof strategy is to unfold the definition and simplify using <code>simp</code> or <code>ring</code> with the substitution $a = 0$. Concretely, one needs $0^2 = 0$ and $0^4 = 0$, both of which are standard lemmas in Mathlib (<code>zero_pow</code> or normalization).
-
-<em>Difficulty assessment.</em> The mathematical content is trivial — this is a substitution of $a = 0$ into a polynomial. The remaining difficulty is purely mechanical: locating the correct Lean/Mathlib lemmas for simplification of <code>noncomputable</code> real-valued expressions involving <code>Int</code>-to-<code>ℝ</code> coercions, division, and natural number powers. Likely a one-line proof once the right <code>simp</code> set is identified.
-
-<em>Physical significance.</em> The vanishing of $V_{\text{dS}}$ at $a = 0$ is physically meaningful: it says the zero-energy constraint $(-d^2/da^2 + V)\Psi = 0$ has a classical turning point at $a = 0$. Combined with the other root at $a^2 = 3/\Lambda$, the potential defines a barrier $0 \leq a \leq \sqrt{3/\Lambda}$ in which the wave function is classically forbidden (evanescent). Tunneling through this barrier describes the quantum nucleation of a de Sitter universe from "nothing" — the core mechanism underlying both the Hartle–Hawking no-boundary proposal and Vilenkin's tunneling wave function.
+<div class="thm-env thm-definition">
+<strong>Definition (Wheeler-DeWitt Equation in Minisuperspace).</strong>
+A <em>solution of the Wheeler-DeWitt equation</em> for a minisuperspace model $(\Lambda, k)$ is a function $\Psi : \mathbb{R} \to \mathbb{C}$ satisfying the following conditions:
+<ol style="margin-top:0.5em;">
+<li><strong>Differentiability:</strong> $\Psi$ is differentiable at every $a > 0$.</li>
+<li><strong>Hamiltonian constraint (potential equation):</strong> For all $a > 0$,
+$$\Psi''(a) = U(a)\,\Psi(a),$$
+where $U$ is the minisuperspace potential and $\Psi''$ denotes the second iterated derivative.</li>
+<li><strong>Normalizability:</strong> $\Psi$ is square-integrable on $(0, \infty)$:
+$$\int_0^\infty |\Psi(a)|^2\,da < \infty.$$</li>
+</ol>
 </div>
 
-<h2>5. Stone's Theorem versus the Wheeler–DeWitt Constraint</h2>
-
 <p>
-The tension between the Wheeler–DeWitt equation and Stone's theorem is the mathematical core of the problem of time. Let us state both results side by side.
+Several remarks are in order. First, the Hamiltonian constraint $\hat{H}\Psi = 0$ takes the explicit form $-\Psi''(a) + U(a)\Psi(a) = 0$, which we write equivalently as $\Psi''(a) = U(a)\Psi(a)$. This is a time-independent Schrödinger-type equation with zero energy eigenvalue—precisely because the total energy of a closed universe in general relativity vanishes. Second, the domain restriction to $a > 0$ reflects the physical requirement that the scale factor is positive; the behavior at $a = 0$ is where the no-boundary condition would be imposed. Third, the normalizability condition selects the <em>physical</em> Hilbert space from among all solutions: the WDW equation generically has two linearly independent solutions (it is second-order), but not all are square-integrable. Only normalizable solutions correspond to physical quantum states of the universe.
 </p>
 
 <p>
-<strong>Stone's theorem</strong> (formalized in PhysProof's <code>StonesTheorem.lean</code>): Let $\{U(t)\}_{t \in \mathbb{R}}$ be a strongly continuous one-parameter unitary group on a Hilbert space $\mathcal{H}$. Then there exists a unique self-adjoint operator $H$ on $\mathcal{H}$ such that $U(t) = e^{-iHt}$ for all $t$. Conversely, every self-adjoint $H$ generates such a group.
+In the Lean formalization, this is the structure <code>WheelerDeWittEquation</code> with fields:
 </p>
+<ul>
+<li><code>model : MinisuperspaceWDW</code> — the cosmological parameters,</li>
+<li><code>waveFunction : ℝ → ℂ</code> — the wave function on minisuperspace,</li>
+<li><code>hamiltonianConstraint</code> — differentiability at all $a > 0$,</li>
+<li><code>potential_equation</code> — the ODE $\operatorname{iteratedDeriv}\; 2\; \Psi\; a = U(a) \cdot \Psi(a)$ for all $a > 0$,</li>
+<li><code>normalizable</code> — square-integrability on $\operatorname{Set.Ioi}\; 0$ via <code>MeasureTheory.IntegrableOn</code>.</li>
+</ul>
 
 <p>
-<strong>Wheeler–DeWitt constraint</strong>: The physical Hilbert space of quantum gravity consists of states $\Psi$ satisfying $\hat{H}\Psi = 0$, where $\hat{H}$ is the total Hamiltonian constraint.
+The use of Mathlib's <code>iteratedDeriv</code> for the second derivative and <code>MeasureTheory.IntegrableOn</code> for square-integrability ensures that the formalization interacts cleanly with the existing Mathlib analysis library. The potential equation field is the core mathematical content; the differentiability field provides the regularity needed for the second derivative to be well-defined.
 </p>
 
+<h2>3. The De Sitter Turning Point</h2>
+
 <p>
-If $H = 0$ on the physical Hilbert space, then Stone's theorem gives $U(t) = e^{-i \cdot 0 \cdot t} = I$ for all $t$ — the identity. There is no nontrivial time evolution. The universe, in its entirety, does not change. This is precisely what general covariance demands: there is no preferred time coordinate, and the "flow of time" is pure gauge.
+The de Sitter potential $U_{\text{dS}}(a) = a^2 - (\Lambda/3)\,a^4$ has a characteristic shape: it rises from zero at $a = 0$, reaches a maximum, and then plunges to $-\infty$ as $a \to \infty$. The turning points—the zeros of $U_{\text{dS}}$—are of critical importance in quantum cosmology because they mark the boundaries of the classically forbidden region through which the universe must tunnel.
 </p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (WDW vs. Stone — Conceptual Bridge).</span>
-The formal content of the current Lean statement <code>wdw_vs_stone</code> is <code>True</code>, serving as a placeholder for the deeper result: Stone's theorem applied to the total Hamiltonian constraint $H = 0$ yields only the trivial evolution $U(t) = I$, while Stone's theorem applied to subsystem Hamiltonians $H_S \neq 0$ recovers nontrivial dynamics. The resolution is that the Wheeler–DeWitt constraint operates at the level of the total closed system, while ordinary quantum mechanics operates at the level of open subsystems.
+<strong>Theorem (De Sitter Turning Point).</strong>
+Let $\Lambda > 0$. The de Sitter minisuperspace potential $U_{\text{dS}}(a) = a^2 - (\Lambda/3)\,a^4$ vanishes at $a = 0$ and at $a^2 = 3/\Lambda$. In particular,
+$$U_{\text{dS}}\!\left(\sqrt{3/\Lambda}\right) = 0.$$
 </div>
 
 <div class="thm-proof">
-<em>Proof.</em> The current formalization proves <code>True</code> by <code>trivial</code>. This is acknowledged as a conceptual placeholder. The substantive mathematical content — relating the <code>StonesTheorem</code> formalization to the WDW constraint — requires constructing a tensor product decomposition $\mathcal{H} = \mathcal{H}_S \otimes \mathcal{H}_C$ and showing that the constraint $H\Psi = 0$ with $H = H_S \otimes I + I \otimes H_C$ implies effective Schrödinger evolution for conditional states. This is the content of the Page–Wootters mechanism discussed below. $\square$
+<strong>Proof.</strong>
+We compute directly. By definition,
+$$U_{\text{dS}}(a) = a^2 - \frac{\Lambda}{3}\,a^4 = a^2\!\left(1 - \frac{\Lambda}{3}\,a^2\right).$$
+This vanishes when $a^2 = 0$ (i.e., $a = 0$) or when $1 - (\Lambda/3)\,a^2 = 0$, i.e., $a^2 = 3/\Lambda$. At the nontrivial turning point $a_* = \sqrt{3/\Lambda}$, we substitute:
+$$U_{\text{dS}}(a_*) = \frac{3}{\Lambda} - \frac{\Lambda}{3} \cdot \frac{9}{\Lambda^2} = \frac{3}{\Lambda} - \frac{3}{\Lambda} = 0.$$
+In the Lean formalization, this is established by expanding <code>deSitterPotential</code>, substituting $a^2 = 3/\Lambda$, and using ring arithmetic to verify the cancellation. $\square$
 </div>
 
-<h2>6. The Page–Wootters Mechanism and Emergent Time</h2>
+<p>
+The turning point $a_* = \sqrt{3/\Lambda}$ is the radius of the de Sitter 3-sphere. For $0 < a < a_*$, the potential is positive and the WDW equation describes an exponentially decaying (or growing) wave function—the classically forbidden region. For $a > a_*$, the potential is negative and the solutions are oscillatory—the classically allowed region of an expanding de Sitter universe. The WKB tunneling amplitude through the barrier from $a = 0$ to $a = a_*$ gives the Hartle-Hawking wave function of the universe:
+$$\Psi_{\text{HH}}(a) \sim \exp\!\left(-\int_0^{a_*} \sqrt{U_{\text{dS}}(a')}\,da'\right)$$
+in the classically forbidden region. The integral evaluates to $3/(8\Lambda)$ (up to constants depending on conventions), and the exponential suppression is weaker for larger $\Lambda$, suggesting that universes with large cosmological constants are more probable in the Hartle-Hawking framework—a prediction that has generated considerable debate.
+</p>
+
+<h2>4. Stone's Theorem Versus the Wheeler-DeWitt Equation</h2>
 
 <p>
-The resolution of the problem of time — at least in one influential framework — is the <em>Page–Wootters mechanism</em> (1983). The idea is strikingly simple. Suppose the total Hilbert space decomposes as $\mathcal{H} = \mathcal{H}_S \otimes \mathcal{H}_C$, where $S$ is the "system" (everything we observe) and $C$ is a "clock" (some internal degree of freedom). Write the total Hamiltonian as
-$$H = H_S \otimes I_C + I_S \otimes H_C,$$
-and suppose $\Psi \in \mathcal{H}$ satisfies $H\Psi = 0$. Define the <em>conditional state</em> of the system at clock reading $t$ as
+The deepest conceptual content of the formalization lies in the relationship between Stone's theorem and the Wheeler-DeWitt equation. Stone's theorem, formalized elsewhere in the PhysProof library, states that every strongly continuous one-parameter unitary group $\{U(t)\}_{t \in \mathbb{R}}$ on a Hilbert space $\mathcal{H}$ is generated by a self-adjoint operator $H$ via
+$$U(t) = e^{-iHt}.$$
+The Hamiltonian $H$ <em>generates time evolution</em>: it is the infinitesimal engine that pushes quantum states forward in time. This is the mathematical backbone of quantum dynamics.
+</p>
+
+<p>
+The Wheeler-DeWitt equation asserts $H\Psi = 0$. If we naively apply Stone's theorem, we obtain $U(t) = e^{-i \cdot 0 \cdot t} = I$ for all $t$: the time evolution operator is the identity. The universe does not evolve. This is not a pathology—it is the correct quantum expression of the classical fact that the Hamiltonian of general relativity is a constraint that vanishes on physical states.
+</p>
+
+<div class="thm-env thm-theorem">
+<strong>Theorem (WDW Versus Stone — Conceptual Bridge).</strong>
+Stone's theorem asserts that a self-adjoint Hamiltonian $H$ generates time evolution via $U(t) = e^{-iHt}$. The Wheeler-DeWitt constraint $H_{\text{total}} = 0$ implies $U(t) = I$: no time evolution for the total state of the universe. These are formally compatible because Stone's theorem applies to arbitrary self-adjoint $H$ (including $H = 0$), and the resolution is that $H_{\text{total}} = H_{\text{system}} + H_{\text{clock}}$ with $H_{\text{system}} \neq 0$ on subsystems.
+</div>
+
+<p>
+In the Lean source, this is formalized as <code>wdw_vs_stone : True</code>—a conceptual placeholder that documents the relationship without encoding its full mathematical content. A complete formalization would require constructing a tensor product Hilbert space $\mathcal{H} = \mathcal{H}_S \otimes \mathcal{H}_C$, defining the total Hamiltonian as $H_{\text{total}} = H_S \otimes I_C + I_S \otimes H_C$, and showing that the constraint $H_{\text{total}}\Psi = 0$ is compatible with nontrivial dynamics on $\mathcal{H}_S$ when conditioned on the clock. This requires Mathlib infrastructure for tensor products of unbounded operators on Hilbert spaces that is not yet available.
+</p>
+
+<h2>5. The Page-Wootters Mechanism: Time from Entanglement</h2>
+
+<p>
+The resolution of the problem of time, first proposed by Don Page and William Wootters in 1983, is one of the most beautiful ideas in theoretical physics. The key insight is that even though the total state $\Psi$ of the universe is "frozen" (annihilated by the total Hamiltonian), an observer who is part of the universe can experience time evolution through <em>entanglement</em> with an internal clock.
+</p>
+
+<p>
+Consider a bipartite decomposition of the universe into a "system" $S$ and a "clock" $C$, with Hilbert space $\mathcal{H} = \mathcal{H}_S \otimes \mathcal{H}_C$ and total Hamiltonian $H = H_S \otimes I + I \otimes H_C$. The Wheeler-DeWitt constraint $H|\Psi\rangle = 0$ does not imply that $|\Psi\rangle$ is a product state. Instead, $|\Psi\rangle$ is generically entangled between system and clock. The <em>conditional state</em> of the system, given that the clock reads time $t$, is
 $$|\psi_S(t)\rangle = \langle t_C | \Psi \rangle,$$
-where $|t_C\rangle$ is an eigenstate of the clock observable. Then — at least formally — $|\psi_S(t)\rangle$ satisfies the ordinary Schrödinger equation:
-$$i\hbar\,\frac{\partial}{\partial t}|\psi_S(t)\rangle = H_S\,|\psi_S(t)\rangle.$$
-</p>
-
-<p>
-Time evolution is <em>recovered</em>, not as a fundamental dynamical process, but as a pattern of correlations within a static, timeless state $\Psi$. The clock $C$ and the system $S$ are entangled in precisely the way that mimics unitary evolution. This is a profound reinterpretation: the flow of time is not an external parameter imposed on quantum mechanics, but an emergent phenomenon arising from entanglement within a constrained state.
+where $|t_C\rangle$ is the eigenstate of the clock observable at time $t$. The remarkable result is that this conditional state satisfies the Schrödinger equation:
+$$i\hbar \frac{\partial}{\partial t}|\psi_S(t)\rangle = H_S |\psi_S(t)\rangle.$$
 </p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Page–Wootters Mechanism — Placeholder).</span>
-The Lean statement <code>page_wootters_mechanism</code> is currently <code>True</code>, recording the conceptual content: the conditional state $\langle t_C|\Psi\rangle$ satisfies the Schrödinger equation whenever $H\Psi = 0$ and $H = H_S \otimes I + I \otimes H_C$.
+<strong>Theorem (Page-Wootters Mechanism).</strong>
+Let $\mathcal{H} = \mathcal{H}_S \otimes \mathcal{H}_C$ with $H = H_S \otimes I + I \otimes H_C$, and let $|\Psi\rangle \in \mathcal{H}$ satisfy $H|\Psi\rangle = 0$. If $|t_C\rangle$ are the eigenstates of $H_C$ (so that $H_C|t_C\rangle$ generates translations in $t$), then the conditional state $|\psi_S(t)\rangle = \langle t_C|\Psi\rangle$ satisfies $i\hbar\,\partial_t |\psi_S(t)\rangle = H_S|\psi_S(t)\rangle$.
 </div>
 
 <p>
-Formalizing this result in Lean would require: (i) a tensor product construction for Hilbert spaces (available in Mathlib), (ii) a notion of conditioning or partial inner product, and (iii) a proof that the constraint $H\Psi = 0$ combined with the decomposition $H = H_S \otimes I + I \otimes H_C$ implies the Schrödinger equation for conditional states. This is rated as <em>hard</em> and constitutes a significant formalization target for future work.
-</p>
-
-<h2>7. The Hartle–Hawking No-Boundary Proposal</h2>
-
-<p>
-Among the proposed solutions to the Wheeler–DeWitt equation, the most celebrated is the <em>Hartle–Hawking no-boundary wave function</em> (1983). The proposal is that the wave function of the universe is given by a Euclidean path integral:
-$$\Psi_{\text{HH}}[h_{ij}] = \int \mathcal{D}[g_{\mu\nu}]\,e^{-S_E[g]},$$
-where the integral is taken over all compact four-dimensional Riemannian geometries $(M, g)$ whose only boundary is the three-geometry $h_{ij}$. The "no-boundary" refers to the fact that $M$ has no initial boundary — the four-geometry simply closes off smoothly, like the south pole of a sphere.
+<strong>Proof sketch.</strong> From $H|\Psi\rangle = 0$ we have $(H_S \otimes I + I \otimes H_C)|\Psi\rangle = 0$. Project onto $\langle t_C|$:
+$$\langle t_C|(H_S \otimes I)|\Psi\rangle + \langle t_C|(I \otimes H_C)|\Psi\rangle = 0.$$
+The first term gives $H_S \langle t_C|\Psi\rangle = H_S|\psi_S(t)\rangle$. For the second term, since $H_C$ generates translations in the clock variable, $\langle t_C|H_C = -i\hbar\,\partial_t \langle t_C|$, so $\langle t_C|(I \otimes H_C)|\Psi\rangle = -i\hbar\,\partial_t \langle t_C|\Psi\rangle = -i\hbar\,\partial_t|\psi_S(t)\rangle$. Combining: $H_S|\psi_S(t)\rangle - i\hbar\,\partial_t|\psi_S(t)\rangle = 0$, which is the Schrödinger equation.
 </p>
 
 <p>
-In the minisuperspace approximation for a closed de Sitter universe, the no-boundary wave function can be computed in the WKB approximation. The potential $V_{\text{dS}}(a) = a^2 - (\Lambda/3)\,a^4$ has turning points at $a = 0$ and $a = a_{\max} = \sqrt{3/\Lambda}$. For $0 < a < a_{\max}$, the potential is positive and the WKB wave function is exponentially damped (classically forbidden). For $a > a_{\max}$, the potential is negative and the wave function oscillates (classically allowed). The Hartle–Hawking boundary condition selects the exponentially decaying solution under the barrier, predicting that the universe nucleates at the "equator" $a = a_{\max}$ of a four-sphere and then expands classically as a de Sitter spacetime.
+In the Lean source, this is formalized as <code>page_wootters_mechanism : True</code>, again a conceptual placeholder. The full formalization would require tensor product Hilbert spaces with unbounded operators, spectral theory for the clock Hamiltonian, and a rigorous notion of "conditioning" a vector in a tensor product on an eigenstate of a continuous-spectrum observable—each of which is a substantial formalization challenge. The conditional state $\langle t_C|\Psi\rangle$ is not literally an inner product when $|t_C\rangle$ is a generalized eigenstate (not in $\mathcal{H}_C$), and making this rigorous requires the direct integral decomposition of Hilbert spaces or the rigged Hilbert space framework.
 </p>
 
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Hartle–Hawking No-Boundary — Placeholder).</span>
-The Lean statement <code>hartle_hawking_no_boundary</code> is <code>True</code>, recording that the no-boundary proposal provides a specific solution of the Wheeler–DeWitt equation. Full formalization would require a rigorous treatment of Euclidean path integrals over geometries, which is rated as <em>very hard</em>.
-</div>
-
-<h2>8. Physical Significance and Outlook</h2>
+<h2>6. Physical Significance and Outlook</h2>
 
 <p>
-The Wheeler–DeWitt equation sits at the intersection of quantum mechanics, general relativity, and the philosophy of time. Its formalization in PhysProof, even in the present skeletal form, serves several purposes within the broader library:
+The Wheeler-DeWitt equation sits at the intersection of quantum mechanics, general relativity, and the philosophy of time. The minisuperspace formalization captures the essential mathematical structure: a second-order ODE with a polynomial potential whose solutions describe quantum states of the universe's geometry. The key features are:
 </p>
 
 <p>
-<strong>Connecting to the Schrödinger equation.</strong> The module explicitly imports <code>SchrodingerEquation</code> and frames the WDW equation as its cosmological generalization — or rather, its cosmological <em>negation</em>. Where the Schrödinger equation describes evolution in time, the WDW equation asserts that there is no time at the fundamental level. The Page–Wootters mechanism then recovers the Schrödinger equation as an emergent, conditional statement. This chain — from time as fundamental, to time as absent, to time as emergent — is a conceptual arc that the PhysProof library aims to make mathematically precise.
+<strong>The potential barrier and quantum tunneling.</strong> For a closed de Sitter universe, the potential $U(a) = a^2 - (\Lambda/3)\,a^4$ creates a barrier between $a = 0$ and $a = \sqrt{3/\Lambda}$. The Hartle-Hawking wave function describes a universe that tunnels through this barrier, transitioning from "nothing" (the region near $a = 0$, where classical geometry breaks down) to an expanding de Sitter spacetime. The turning point theorem proved in this module identifies the critical scale $a_* = \sqrt{3/\Lambda}$ at which the transition from tunneling to classical behavior occurs.
 </p>
 
 <p>
-<strong>The minisuperspace as a testbed.</strong> The minisuperspace reduction transforms the intractable functional equation into a concrete ODE amenable to Lean formalization. The potential $U(a) = k\,a^2 - (\Lambda/3)\,a^4$ is an ordinary real-valued function, and statements about it (such as <code>flat_potential_eq</code> and the open <code>deSitter_turning_point</code>) are provable with standard Mathlib tools. This provides a foothold: one can prove nontrivial results about quantum cosmology without solving the full problem of quantizing gravity.
+<strong>The problem of time.</strong> The vanishing of the total Hamiltonian is not a technical inconvenience but a fundamental feature of any diffeomorphism-invariant quantum theory. The formalization's juxtaposition of Stone's theorem (which requires $H$ to generate evolution) with the WDW constraint ($H = 0$) makes the tension mathematically precise. The Page-Wootters mechanism shows that the resolution involves a shift in perspective: time is not a parameter in the equations of motion but a relational quantity arising from entanglement between subsystems.
 </p>
 
 <p>
-<strong>Toward the mass gap.</strong> The PhysProof library's ultimate target is the Yang–Mills existence and mass gap problem. The Wheeler–DeWitt equation is relevant not because it directly addresses Yang–Mills theory, but because it exemplifies the deep structural issues — constraint quantization, the absence of a preferred time, the role of gauge invariance — that any rigorous nonperturbative quantum field theory must confront. The techniques needed to formalize even the minisuperspace WDW equation (spectral theory, functional analysis, operator algebras) are precisely those needed for the mass gap problem.
+<strong>Formalization challenges.</strong> The path from the present minisuperspace formalization to the full Wheeler-DeWitt equation on superspace is vast. It requires: (i) the DeWitt supermetric $G_{ijkl}$ on the space of 3-metrics, which is a Lorentzian metric on an infinite-dimensional manifold; (ii) the operator ordering problem, which has no canonical solution and affects the form of the quantum Hamiltonian constraint; (iii) the inner product problem—the physical inner product on the space of solutions to $\hat{H}\Psi = 0$ is not the naive $L^2$ inner product on superspace. Each of these is a significant open problem in mathematical physics, and their formalization in Lean would represent a major advance.
+</p>
+
+<p>
+The module's reliance on Prop-valued placeholders for the conceptual theorems (WDW vs. Stone, Page-Wootters) is honest about the current state of the formalization. These placeholders serve as precise documentation of what needs to be proved and what mathematical infrastructure is required. The proved content—the minisuperspace ODE structure and the de Sitter turning point—is rigorous and provides a foundation on which the deeper results can eventually be built.
 </p>
 
 <h2>References</h2>
 
 <ol>
-<li>B. S. DeWitt, "Quantum Theory of Gravity. I. The Canonical Theory," <em>Phys. Rev.</em> <strong>160</strong> (1967) 1113–1148. doi:10.1103/PhysRev.160.1113</li>
-<li>J. B. Hartle and S. W. Hawking, "Wave function of the Universe," <em>Phys. Rev. D</em> <strong>28</strong> (1983) 2960–2975. doi:10.1103/PhysRevD.28.2960</li>
-<li>D. N. Page and W. K. Wootters, "Evolution without evolution: Dynamics described by stationary observables," <em>Phys. Rev. D</em> <strong>27</strong> (1983) 2885–2892.</li>
-<li>C. J. Isham, "Canonical Quantum Gravity and the Problem of Time," in <em>Integrable Systems, Quantum Groups, and Quantum Field Theories</em>, NATO ASI Series (1993) 157–287.</li>
+<li>B. S. DeWitt, "Quantum Theory of Gravity. I. The Canonical Theory," <em>Physical Review</em> <strong>160</strong> (1967), 1113–1148. doi:10.1103/PhysRev.160.1113.</li>
+<li>J. A. Wheeler, "Superspace and the nature of quantum geometrodynamics," in <em>Battelle Rencontres</em>, eds. C. DeWitt and J. A. Wheeler (Benjamin, New York, 1968), 242–307.</li>
+<li>J. B. Hartle and S. W. Hawking, "Wave function of the Universe," <em>Physical Review D</em> <strong>28</strong> (1983), 2960–2975. doi:10.1103/PhysRevD.28.2960.</li>
+<li>D. N. Page and W. K. Wootters, "Evolution without evolution: Dynamics described by stationary observables," <em>Physical Review D</em> <strong>27</strong> (1983), 2885–2892.</li>
+<li>C. J. Isham, "Canonical quantum gravity and the problem of time," in <em>Integrable Systems, Quantum Groups, and Quantum Field Theories</em>, NATO ASI Series C <strong>409</strong> (Kluwer, 1993), 157–287.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4

@@ -81,260 +81,274 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 </head>
 <body>
 <div class="paper-body">
-<h2>Jacobson's Thermodynamic Derivation of Einstein's Field Equations</h2>
+<h2>Jacobson's Derivation: Einstein's Field Equations as an Equation of State</h2>
 
 <p>
-In 1995, Ted Jacobson published a two-page letter in <em>Physical Review Letters</em> that ranks among the most conceptually revolutionary results in theoretical physics of the past half-century. He showed that Einstein's field equations — the cornerstone of general relativity, governing the curvature of spacetime in response to matter and energy — are not fundamental dynamical equations at all. They are an <em>equation of state</em>: a macroscopic thermodynamic identity that emerges from applying the Clausius relation $\delta Q = T\,\delta S$ to every local causal horizon in spacetime, once one identifies the Unruh temperature with the horizon temperature and the Bekenstein entropy with the horizon area.
+In 1995, Ted Jacobson published a single-page paper that fundamentally altered our understanding of general relativity. Rather than treating Einstein's field equations $G_{\mu\nu} = 8\pi G\, T_{\mu\nu}$ as fundamental laws governing the dynamics of spacetime, Jacobson showed they are an <em>equation of state</em>&mdash;the thermodynamic identity $\delta Q = T\,\delta S$ applied to local causal horizons. The derivation chains four physical ingredients: the Clausius relation from classical thermodynamics, the Unruh effect (an accelerating observer perceives thermal radiation at temperature $T = \hbar a / 2\pi c$), the Bekenstein entropy-area law ($S = A / 4\ell_P^2$), and the Raychaudhuri equation (governing how spacetime curvature focuses null geodesic congruences). The demand that $\delta Q = T\,\delta S$ hold for <em>every</em> local Rindler horizon through <em>every</em> spacetime point constrains the geometry so tightly that the Einstein equation emerges as the unique solution.
 </p>
 
 <p>
-The physical analogy is striking and precise. The ideal gas law $PV = Nk_BT$ is not a microscopic equation — it is a coarse-grained thermodynamic relation that holds regardless of the detailed molecular dynamics. Jacobson's result puts Einstein's equations $G_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G\, T_{\mu\nu}$ on exactly the same footing. Just as one does not "derive" the ideal gas law from Newton's equations for each molecule but rather from thermodynamic reasoning applied to macroscopic observables, Jacobson derives Einstein's equations from thermodynamic reasoning applied to the causal structure of spacetime. The microscopic degrees of freedom — whatever quantum-gravitational substrate underlies spacetime — need never be specified. All that is required is that they satisfy the Bekenstein entropy-area relation.
+The conceptual force of this result is difficult to overstate. If correct in spirit, gravity is not a force to be quantized in the usual sense&mdash;it is what happens when spacetime adjusts to maintain local thermodynamic equilibrium. The "bits" are the Bekenstein entropy degrees of freedom living on horizons; the "it" is the Einstein tensor describing spacetime curvature. This is the most concrete realization of Wheeler's "It from Bit" program for gravitational physics, and it connects directly to the information-theoretic foundations formalized elsewhere in PhysProof: the Bekenstein bound constraining the information content of bounded regions, and Landauer's principle linking logical erasure to energy dissipation.
 </p>
 
 <p>
-This module in the PhysProof library formalizes the logical structure of Jacobson's argument as a Lean 4 theorem. The formalization axiomatizes the four physical ingredients — the Clausius relation, the Bekenstein entropy-area law, the Unruh temperature, and the Raychaudhuri equation — and states the theorem that these jointly imply the Einstein field equations. The proof itself remains open (<code>sorry</code>), as the full formalization requires Lorentzian geometry, null congruences, and the Raychaudhuri focusing equation, none of which are currently available in Mathlib. Nevertheless, the formal statement captures the precise logical skeleton of one of the deepest results connecting thermodynamics, information theory, and gravitation.
+The formalization in <code>JacobsonDerivation.lean</code> axiomatizes Jacobson's argument in three layers. First, a theory of symmetric bilinear forms on $\mathbb{R}^4$ equipped with the Minkowski metric provides the algebraic substrate. Second, the <em>null-determines-tensor lemma</em>&mdash;the key algebraic step asserting that a symmetric bilinear form vanishing on all null vectors must be proportional to the metric&mdash;is stated as a theorem (currently open). Third, the main theorem combines this lemma with the four Jacobson axioms to derive the Einstein equation. The axioms themselves are stated as propositions within a <code>JacobsonAxioms</code> structure, reflecting honestly that the Lorentzian differential geometry objects they reference (null congruences, Ricci curvature, causal horizons) are not yet available in Mathlib. The file imports from <code>BekensteinBound.lean</code>, making the connection to the information-theoretic layer of PhysProof explicit.
+</p>
+
+<h2>1. Lorentzian Bilinear Forms</h2>
+
+<p>
+The formalization begins not with the full apparatus of Lorentzian geometry but with its pointwise algebraic shadow: symmetric bilinear forms on $\mathbb{R}^4$. At any point $p$ in a spacetime manifold, the metric tensor $g_{\mu\nu}(p)$, the Ricci tensor $R_{\mu\nu}(p)$, and the stress-energy tensor $T_{\mu\nu}(p)$ are all symmetric bilinear forms on the tangent space $T_p M \cong \mathbb{R}^4$. Jacobson's argument, at its algebraic core, concerns the relationship between such forms when constrained by a condition on null vectors.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Symmetric Bilinear Form).</span>
+A <em>symmetric bilinear form</em> on $\mathbb{R}^4$ is a map $B : \mathbb{R}^4 \times \mathbb{R}^4 \to \mathbb{R}$ satisfying:
+<ol style="margin-top:0.5em;">
+<li>$B(u, v) = B(v, u)$ for all $u, v \in \mathbb{R}^4$ (symmetry),</li>
+<li>$B(a u + v, w) = a\, B(u, w) + B(v, w)$ for all $a \in \mathbb{R}$ and $u, v, w \in \mathbb{R}^4$ (bilinearity).</li>
+</ol>
+The <em>evaluation</em> of $B$ on a single vector is $B(v) := B(v, v)$.
+</div>
+
+<p>
+In the Lean formalization, this is captured by the structure <code>SymBilinForm</code>, which bundles the function <code>toFun</code> with proofs of symmetry (<code>symm</code>) and bilinearity in both arguments (<code>bilin_left</code>, <code>bilin_right</code>). The redundant second bilinearity axiom is included for convenience, though it follows from symmetry and left-bilinearity.
+</p>
+
+<div class="thm-env thm-definition">
+<span class="thm-header">Definition (Minkowski Metric).</span>
+The <em>Minkowski metric</em> is the symmetric bilinear form $\eta : \mathbb{R}^4 \times \mathbb{R}^4 \to \mathbb{R}$ defined by
+$$\eta(u, v) = -u^0 v^0 + u^1 v^1 + u^2 v^2 + u^3 v^3,$$
+corresponding to the matrix $\eta_{\mu\nu} = \operatorname{diag}(-1, +1, +1, +1)$.
+A vector $k \in \mathbb{R}^4$ is <em>null</em> if $\eta(k, k) = 0$.
+</div>
+
+<p>
+The null cone $\mathcal{N} = \{k \in \mathbb{R}^4 : \eta(k,k) = 0\}$ is the set of tangent vectors to light rays. In Jacobson's argument, null vectors play a dual role: they are tangent to the generators of local Rindler horizons, and they parameterize the family of horizons over which the thermodynamic identity must hold.
 </p>
 
 <p>
-For the broader "It from Bit" programme that PhysProof pursues, Jacobson's derivation is the crucial bridge. The Bekenstein bound (formalized in <code>BekensteinBound.lean</code>) establishes that information content is bounded by geometry. Jacobson's derivation closes the circle: geometry is <em>determined by</em> information, via the thermodynamic route. Together, these results articulate a self-consistent picture in which the Einstein equations and the information-theoretic bounds are two faces of a single thermodynamic coin.
+The formalization also defines scalar multiplication, addition, and subtraction of symmetric bilinear forms, establishing the algebraic operations needed for the main argument:
 </p>
 
-<h2>1. The Four Physical Axioms</h2>
+$$
+(c \cdot B)(u, v) = c \, B(u, v), \qquad (B_1 + B_2)(u, v) = B_1(u,v) + B_2(u,v).
+$$
+
+<h2>2. Bilinearity Identities and Polarization</h2>
 
 <p>
-Jacobson's derivation rests on four independent physical inputs, each well-established in its own domain. The remarkable content of the theorem is that these four ingredients, drawn from thermodynamics, quantum field theory in curved spacetime, black hole physics, and differential geometry, are jointly <em>sufficient</em> to derive the full nonlinear Einstein equations. We formalize these as a structure of propositions.
+A series of helper lemmas extract individual consequences of bilinearity, building toward the polarization identity that will be essential for the null-determines-tensor lemma. These are all fully proved in the formalization.
+</p>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Additivity).</span>
+For any symmetric bilinear form $B$ and vectors $u, v, w \in \mathbb{R}^4$:
+$$B(u + v, w) = B(u, w) + B(v, w), \qquad B(u, v + w) = B(u, v) + B(u, w).$$
+</div>
+
+<div class="thm-proof">
+<p>
+Set $a = 1$ in the bilinearity axiom $B(a \cdot u + v, w) = a\,B(u,w) + B(v,w)$ and simplify $1 \cdot u = u$, $1 \cdot B(u,w) = B(u,w)$. The right-additivity follows identically from <code>bilin_right</code>. &square;
+</p>
+</div>
+
+<div class="thm-env thm-lemma">
+<span class="thm-header">Lemma (Vanishing at Zero).</span>
+For any symmetric bilinear form $B$ and any vector $w$: $B(0, w) = 0$ and $B(w, 0) = 0$.
+</div>
+
+<div class="thm-proof">
+<p>
+By additivity, $B(0, w) = B(0 + 0, w) = B(0, w) + B(0, w)$, whence $B(0, w) = 0$. The second identity follows by symmetry. &square;
+</p>
+</div>
+
+<p>
+These lemmas, while elementary, are necessary bookkeeping in a formal proof assistant where such facts are not automatic. They support the central tool of this section:
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Polarization Identity).</span>
+For any symmetric bilinear form $B$ and vectors $u, v \in \mathbb{R}^4$:
+$$B(u, v) = \frac{1}{2}\bigl[B(u+v, u+v) - B(u, u) - B(v, v)\bigr] = \frac{1}{2}\bigl[B(u+v) - B(u) - B(v)\bigr].$$
+</div>
+
+<div class="thm-proof">
+<p>
+Expanding the left side by bilinearity:
+$$B(u+v, u+v) = B(u,u) + B(u,v) + B(v,u) + B(v,v) = B(u) + 2\,B(u,v) + B(v),$$
+where symmetry gives $B(u,v) = B(v,u)$. Solving for $B(u,v)$ yields the result. &square;
+</p>
+</div>
+
+<p>
+The polarization identity is the bridge between the <em>quadratic</em> data $B(k,k)$&mdash;which is what Jacobson's argument constrains via $R_{\mu\nu}k^\mu k^\nu = 8\pi G\, T_{\mu\nu} k^\mu k^\nu$ for null $k$&mdash;and the full <em>bilinear</em> tensor $B(u,v)$. It tells us that knowing $B(v)$ for sufficiently many vectors $v$ determines $B$ completely.
+</p>
+
+<h2>3. The Null-Determines-Tensor Lemma</h2>
+
+<p>
+The following lemma is the crucial algebraic step in Jacobson's derivation. Physically, it says that if a tensorial equation holds when contracted with all null vectors, it holds as a tensor equation up to a term proportional to the metric. This is what promotes the pointwise-null statement $R_{\mu\nu}k^\mu k^\nu = 8\pi G\, T_{\mu\nu}k^\mu k^\nu$ to the full Einstein equation.
+</p>
+
+<div class="thm-env thm-theorem">
+<span class="thm-header">Theorem (Null-Determines-Tensor Lemma).</span>
+Let $B$ be a symmetric bilinear form on $(\mathbb{R}^4, \eta)$ such that $B(k, k) = 0$ for all null vectors $k$ (i.e., for all $k$ with $\eta(k,k) = 0$). Then there exists a scalar $f \in \mathbb{R}$ such that
+$$B(u, v) = f \cdot \eta(u, v) \qquad \text{for all } u, v \in \mathbb{R}^4.$$
+</div>
+
+<div class="thm-open-problem" data-difficulty="hard">
+<span class="difficulty-badge">Hard</span>
+<p><strong>Open Problem: Null-Determines-Tensor Lemma</strong> (<code>null_determines_tensor</code>)</p>
+
+<p><em>Statement.</em> If a symmetric bilinear form $B$ on $(\mathbb{R}^4, \eta)$ satisfies $B(k,k) = 0$ for all null $k$, then $B = f \cdot \eta$ for some scalar $f$.</p>
+
+<p><em>Known Approach: Coordinate Proof via Specific Null Vectors.</em> The standard proof proceeds by choosing specific null vectors in $\mathbb{R}^4$ and using $B(k,k) = 0$ to constrain the components $B_{\mu\nu}$.</p>
+
+<p><strong>Step 1.</strong> For the standard basis vectors $e_0, e_1, e_2, e_3$, consider the null vectors $k = e_0 \pm e_i$ for $i = 1, 2, 3$. Then $\eta(k,k) = -1 + 1 = 0$, so these are indeed null. The condition $B(e_0 + e_i, e_0 + e_i) = 0$ gives
+$$B_{00} + 2B_{0i} + B_{ii} = 0,$$
+while $B(e_0 - e_i, e_0 - e_i) = 0$ gives
+$$B_{00} - 2B_{0i} + B_{ii} = 0.$$
+Subtracting: $4B_{0i} = 0$, so $B_{0i} = 0$ for $i = 1, 2, 3$. Adding: $B_{ii} = -B_{00}$ for each $i$.</p>
+
+<p><strong>Step 2.</strong> For the off-diagonal spatial components, consider null vectors $k = e_0 + \frac{1}{\sqrt{2}}(e_i + e_j)$ for $i \neq j$ with $i, j \in \{1,2,3\}$. Then $\eta(k,k) = -1 + \frac{1}{2} + \frac{1}{2} = 0$. Expanding $B(k,k) = 0$:
+$$B_{00} + \tfrac{1}{\sqrt{2}}(B_{0i} + B_{0j}) + \tfrac{1}{\sqrt{2}}(B_{i0} + B_{j0}) + \tfrac{1}{2}(B_{ii} + 2B_{ij} + B_{jj}) = 0.$$
+Using $B_{0i} = 0$ and $B_{ii} = -B_{00}$, this simplifies to $B_{ij} = 0$ for $i \neq j$.</p>
+
+<p><strong>Step 3.</strong> Setting $f = -B_{00}$, we have $B_{\mu\nu} = f \cdot \eta_{\mu\nu}$ in the standard basis. Since both sides are bilinear forms that agree on the basis, they agree everywhere.</p>
+
+<p><em>Formalization Difficulty.</em> The proof is computationally straightforward but requires working with specific vectors in $\mathbb{R}^4$ and performing many algebraic simplifications. In Lean 4, this involves: (a) constructing explicit null vectors and verifying they satisfy $\eta(k,k) = 0$, (b) expanding $B(k,k)$ using bilinearity and substituting the constraints, and (c) assembling the component-wise result into a statement about the full bilinear form. The main obstacle is the volume of case analysis and algebraic manipulation, which could be addressed with a custom <code>decide</code>-like tactic for finite-dimensional bilinear algebra, or by implementing the proof in terms of matrix representations and leveraging Mathlib's linear algebra library.</p>
+</div>
+
+<p>
+The lemma has a natural geometric interpretation. The null cone $\mathcal{N} \subset \mathbb{R}^4$ is a real algebraic variety defined by the vanishing of the quadratic form $\eta$. Any other quadratic form that vanishes on $\mathcal{N}$ must belong to the ideal generated by $\eta$ in the polynomial ring, which for quadratic forms simply means being a scalar multiple of $\eta$. This is a special case of the Nullstellensatz for real quadratic forms on an irreducible quadric.
+</p>
+
+<h2>4. Jacobson's Axioms and the Thermodynamic Derivation</h2>
+
+<p>
+The heart of Jacobson's argument is a chain of four physical identifications, each connecting a thermodynamic quantity to a geometric one. The formalization encodes these as axioms within a <code>JacobsonAxioms</code> structure, parameterized by the physical objects they relate.
 </p>
 
 <div class="thm-env thm-definition">
 <span class="thm-header">Definition (Jacobson Axioms).</span>
-The <em>Jacobson axiom system</em> consists of four propositions:
-<ol>
-<li><strong>Clausius relation.</strong> For any local causal (Rindler) horizon, the heat flux $\delta Q$ through the horizon and the entropy change $\delta S$ satisfy the first law of thermodynamics:
-$$\delta Q = T\,\delta S.$$</li>
-<li><strong>Bekenstein entropy-area law.</strong> The entropy associated to a patch of causal horizon of area $A$ is proportional to the area:
-$$\delta S = \eta\,\delta A, \qquad \eta = \frac{1}{4\hbar G}.$$</li>
-<li><strong>Unruh temperature.</strong> An observer undergoing uniform proper acceleration $a$ through the Minkowski vacuum perceives a thermal bath at temperature
-$$T = \frac{\hbar a}{2\pi c}.$$</li>
-<li><strong>Raychaudhuri equation.</strong> For a congruence of null geodesics with tangent vector $k^\mu$, the expansion $\theta$ satisfies
-$$\frac{d\theta}{d\lambda} = -\frac{1}{2}\theta^2 - \sigma_{\mu\nu}\sigma^{\mu\nu} - R_{\mu\nu}k^\mu k^\nu,$$
-which, for a narrow pencil of generators near a point, gives the area variation
-$$\delta A = -R_{\mu\nu}\,k^\mu k^\nu\,d\lambda\,dA.$$</li>
+The <em>Jacobson axioms</em> consist of the following four postulates, stated for every null vector $k^\mu$ at every spacetime point:
+
+<ol style="margin-top:0.5em;">
+<li><strong>Clausius relation:</strong> The heat flux $\delta Q$ through a local Rindler horizon satisfies
+$$\delta Q = T \, \delta S$$
+where $T$ is the horizon temperature and $\delta S$ is the entropy change.</li>
+
+<li><strong>Unruh temperature:</strong> An observer accelerating with proper acceleration $a$ through the vacuum perceives a thermal bath at temperature
+$$T = \frac{\hbar \, a}{2\pi c}.$$
+For the Rindler horizon associated to a boost Killing vector $\chi^\mu$ with surface gravity $\kappa$, this gives $T = \hbar \kappa / 2\pi$.</li>
+
+<li><strong>Bekenstein entropy–area law:</strong> The entropy of a local causal horizon is proportional to its cross-sectional area:
+$$\delta S = \eta_B \, \delta A$$
+where $\eta_B = 1/(4\ell_P^2) = c^3/(4G\hbar)$ is the Bekenstein entropy density.</li>
+
+<li><strong>Raychaudhuri equation:</strong> The change in cross-sectional area of a pencil of null geodesics with tangent $k^\mu$ is governed by
+$$\delta A = -R_{\mu\nu}\, k^\mu k^\nu \, d\lambda \, dA$$
+to leading order in the affine parameter $\lambda$, where $R_{\mu\nu}$ is the Ricci tensor.</li>
 </ol>
 </div>
 
 <p>
-In the Lean formalization, these appear as fields of the <code>JacobsonAxioms</code> structure, each typed as <code>Prop</code>. This is an axiomatized approach: the module does not construct proofs of each axiom from deeper principles (that would require, respectively, statistical mechanics on curved backgrounds, the generalized second law, the Bisognano-Wichmann theorem, and Lorentzian geometry), but instead takes them as given and derives the consequence.
-</p>
-
-<h2>2. Axiomatized Tensor Structures</h2>
-
-<p>
-The target of the derivation — Einstein's field equations — involves two symmetric rank-2 tensor fields on a four-dimensional Lorentzian manifold. In the absence of a full Lorentzian geometry library, these are axiomatized as algebraic structures.
-</p>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Einstein Tensor).</span>
-An <em>Einstein tensor</em> is a triple $(G, \text{sym}, \text{div})$ where:
-<ul>
-<li>$G : (\text{Fin}\;4 \to \mathbb{R}) \to (\text{Fin}\;4 \to \mathbb{R}) \to \mathbb{R}$ is a bilinear form on covectors,</li>
-<li>$\text{sym}$: $G(\mu, \nu) = G(\nu, \mu)$ for all covectors $\mu, \nu$ (encoding $G_{\mu\nu} = G_{\nu\mu}$),</li>
-<li>$\text{div}$: a proposition asserting $\nabla^\mu G_{\mu\nu} = 0$ (the contracted Bianchi identity).</li>
-</ul>
-Physically, $G_{\mu\nu} = R_{\mu\nu} - \tfrac{1}{2}R\,g_{\mu\nu}$, where $R_{\mu\nu}$ is the Ricci tensor and $R$ the scalar curvature. The divergence-free condition is a geometric identity, not a dynamical equation, and it is what forces local energy-momentum conservation via the field equations.
-</div>
-
-<div class="thm-env thm-definition">
-<span class="thm-header">Definition (Stress-Energy Tensor).</span>
-A <em>stress-energy tensor</em> is a pair $(T, \text{sym})$ where:
-<ul>
-<li>$T : (\text{Fin}\;4 \to \mathbb{R}) \to (\text{Fin}\;4 \to \mathbb{R}) \to \mathbb{R}$ is a symmetric bilinear form on covectors,</li>
-<li>$\text{sym}$: $T(\mu, \nu) = T(\nu, \mu)$ for all $\mu, \nu$.</li>
-</ul>
-The stress-energy tensor encodes the local density of energy, momentum, and stress of all matter and radiation fields.
-</div>
-
-<p>
-The formalization models covectors as functions $\text{Fin}\;4 \to \mathbb{R}$, which is a minimal representation sufficient for stating the algebraic content of the field equations. A full treatment would require these to be sections of the cotangent bundle of a Lorentzian manifold, with covariant derivative operators — infrastructure that remains to be built.
-</p>
-
-<h2>3. Jacobson's Theorem</h2>
-
-<p>
-We now state the central result. The proof sketch follows Jacobson's original six-step argument, which we review in detail before discussing the formalization status.
+Each axiom encodes a deep physical principle. The Clausius relation is the first law of thermodynamics restricted to reversible heat transfer. The Unruh effect, discovered in 1976, is a consequence of quantum field theory in curved spacetime: the Minkowski vacuum, when restricted to the right Rindler wedge, is a thermal (KMS) state at the Unruh temperature. The Bekenstein entropy–area law is the universal proportionality between horizon area and entropy, motivated by Bekenstein's original arguments about black hole thermodynamics and confirmed by Hawking's calculation. The Raychaudhuri equation is a purely geometric identity governing the focusing of geodesic congruences, and serves as the bridge between curvature (the Ricci tensor) and area change.
 </p>
 
 <div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Jacobson 1995).</span>
-Let the four Jacobson axioms hold (Clausius, Bekenstein, Unruh, Raychaudhuri). Then there exist an Einstein tensor $G_{\mu\nu}$, a stress-energy tensor $T_{\mu\nu}$, a cosmological constant $\Lambda \in \mathbb{R}$, and a gravitational coupling constant $G_N \in \mathbb{R}$ such that
-$$G_{\mu\nu} + \Lambda\,g_{\mu\nu} = 8\pi G_N\,T_{\mu\nu}.$$
-</div>
-
-<p>
-The Lean statement is:
-</p>
-
-<pre><code>theorem jacobson_einstein_from_thermodynamics
-    (axioms : JacobsonAxioms)
-    (_h_clausius : axioms.clausius)
-    (_h_bekenstein : axioms.bekenstein_entropy_area)
-    (_h_unruh : axioms.unruh_temperature)
-    (_h_raychaudhuri : axioms.raychaudhuri) :
-    ∃ (G_tensor : EinsteinTensor) (T_tensor : StressEnergyTensor)
-      (Λ G_newton : ℝ),
-      ∀ μ ν, G_tensor.G μ ν + Λ * 1 = 8 * Real.pi * G_newton * T_tensor.T μ ν</code></pre>
-
-<p>
-Note the existential quantification: the theorem asserts the <em>existence</em> of tensors and constants satisfying the Einstein equations, given the thermodynamic axioms. This reflects the logical structure of Jacobson's argument — one does not begin with a particular metric and derive its field equations, but rather shows that <em>any</em> spacetime satisfying the four axioms must admit tensors related by Einstein's equation.
-</p>
-
-<h2>4. The Proof: Six Steps from Thermodynamics to Gravity</h2>
-
-<p>
-Although the formal proof is not yet complete, the mathematical argument is well understood. We present it in full, following Jacobson's original reasoning, to delineate precisely what a Lean formalization must capture.
-</p>
-
-<p>
-<strong>Setup.</strong> Consider an arbitrary point $p$ in spacetime. At $p$, choose a spacelike 2-surface element and construct the associated local Rindler horizon — the null hypersurface generated by the past-directed null normal $k^\mu$ to that surface element. An accelerating observer just inside this horizon, with proper acceleration $a$, plays the role of the "thermodynamic system" to which we apply the Clausius relation.
-</p>
-
-<p>
-<strong>Step 1: Heat flux.</strong> The energy flux (heat) through the horizon, as perceived by the accelerating observer boosted by Killing vector $\chi^\mu = \kappa \lambda\, k^\mu$ (where $\kappa$ is the surface gravity and $\lambda$ the affine parameter), is
-$$\delta Q = \int T_{\mu\nu}\,\chi^\mu\,d\Sigma^\nu = \kappa \int_{\mathcal{H}} T_{\mu\nu}\,k^\mu k^\nu\,\lambda\,d\lambda\,dA,$$
-where $d\Sigma^\nu$ is the horizon surface element and $\mathcal{H}$ denotes the horizon patch.
-</p>
-
-<p>
-<strong>Step 2: Unruh temperature.</strong> By the Unruh effect, the Rindler observer perceives the vacuum as a thermal state at temperature
-$$T = \frac{\hbar\kappa}{2\pi},$$
-where $\kappa$ is the surface gravity of the local Rindler horizon (related to the proper acceleration by a redshift factor that becomes $\kappa$ in the near-horizon limit).
-</p>
-
-<p>
-<strong>Step 3: Bekenstein entropy.</strong> The entropy change associated with a small change in horizon area is
-$$\delta S = \eta\,\delta A = \frac{1}{4\hbar G}\,\delta A.$$
-</p>
-
-<p>
-<strong>Step 4: Raychaudhuri focusing.</strong> The area change of the null congruence generating the horizon is governed by the Raychaudhuri equation. For a pencil of generators near the point $p$, to leading order in the affine parameter:
-$$\delta A = -\int_{\mathcal{H}} R_{\mu\nu}\,k^\mu k^\nu\,\lambda\,d\lambda\,dA.$$
-The key point is that the shear and expansion terms are higher-order near $p$ and drop out at leading order — only the Ricci tensor term survives.
-</p>
-
-<p>
-<strong>Step 5: Clausius relation.</strong> Substituting Steps 1–4 into $\delta Q = T\,\delta S$:
-$$\kappa \int T_{\mu\nu}\,k^\mu k^\nu\,\lambda\,d\lambda\,dA = \frac{\hbar\kappa}{2\pi}\cdot\frac{1}{4\hbar G}\left(-\int R_{\mu\nu}\,k^\mu k^\nu\,\lambda\,d\lambda\,dA\right).$$
-The factors of $\kappa$, $\lambda$, $d\lambda$, and $dA$ cancel on both sides, yielding the <em>null convergence condition</em>:
-$$T_{\mu\nu}\,k^\mu k^\nu = -\frac{1}{8\pi G}\,R_{\mu\nu}\,k^\mu k^\nu,$$
-or equivalently,
-$$R_{\mu\nu}\,k^\mu k^\nu = 8\pi G\,T_{\mu\nu}\,k^\mu k^\nu.$$
-</p>
-
-<p>
-<strong>Step 6: From null vectors to tensors.</strong> The identity in Step 5 holds for <em>every</em> null vector $k^\mu$ at <em>every</em> point, since the construction of the local Rindler horizon was completely general. A symmetric rank-2 tensor that vanishes when contracted with every null vector must be proportional to the metric. Therefore:
-$$R_{\mu\nu} - 8\pi G\,T_{\mu\nu} = f\,g_{\mu\nu}$$
-for some scalar function $f$. Taking the divergence of both sides and invoking:
-<ul>
-<li>the contracted Bianchi identity $\nabla^\mu G_{\mu\nu} = 0$ (where $G_{\mu\nu} = R_{\mu\nu} - \tfrac{1}{2}Rg_{\mu\nu}$),</li>
-<li>local energy-momentum conservation $\nabla^\mu T_{\mu\nu} = 0$,</li>
-</ul>
-one finds $\nabla_\nu f = \tfrac{1}{2}\nabla_\nu R$, so $f = \tfrac{1}{2}R + \Lambda$ for an integration constant $\Lambda$. Substituting back:
-$$G_{\mu\nu} + \Lambda\,g_{\mu\nu} = 8\pi G\,T_{\mu\nu}.$$
-</p>
-
-<p>
-The cosmological constant $\Lambda$ appears as an undetermined integration constant — it cannot be fixed by local thermodynamic reasoning alone. This is a feature, not a bug: it reflects the well-known fact that $\Lambda$ is not determined by the local structure of general relativity.
-</p>
-
-<div class="thm-open-problem" data-difficulty="hard">
-<span class="difficulty-badge">Hard</span>
-<strong>Open Problem: Formal Proof of Jacobson's Theorem</strong>
-<p>
-<em>Statement.</em> Prove <code>jacobson_einstein_from_thermodynamics</code>: given the four Jacobson axioms, construct an Einstein tensor, stress-energy tensor, cosmological constant, and Newton's constant satisfying $G_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G_N T_{\mu\nu}$.
-</p>
-<p>
-<em>Known approaches.</em> The six-step argument described above is mathematically complete at the physicist's level of rigor. A Lean formalization faces the following obstacles:
-</p>
-<ol>
-<li><strong>Lorentzian geometry.</strong> The argument requires a four-dimensional Lorentzian manifold $(M, g)$ with a well-defined causal structure. Mathlib's differential geometry library provides smooth manifolds and Riemannian metrics, but Lorentzian signature, null vectors, and causal cones are not yet available.</li>
-<li><strong>Null congruences and the Raychaudhuri equation.</strong> The focusing of null geodesics, and in particular the area variation formula $\delta A = -R_{\mu\nu}k^\mu k^\nu\,d\lambda\,dA$, requires the theory of geodesic congruences on null hypersurfaces. This is a substantial body of semi-Riemannian geometry.</li>
-<li><strong>Null vector universality (Step 6).</strong> The algebraic lemma — that a symmetric 2-tensor vanishing on all null-null contractions is proportional to the metric — requires the Lorentzian signature. In Riemannian signature, the analogous statement is false. A direct proof uses the polarization identity for the null cone.</li>
-<li><strong>Bianchi identity and divergence.</strong> The contracted Bianchi identity $\nabla^\mu G_{\mu\nu} = 0$ requires the covariant derivative associated to the Levi-Civita connection of a Lorentzian metric, and its proof uses the differential Bianchi identity for the Riemann tensor.</li>
-</ol>
-<p>
-<em>Difficulty assessment.</em> Hard. The essential barrier is the absence of Lorentzian geometry infrastructure in Mathlib. Once a library of semi-Riemannian geometry is available — including the Raychaudhuri equation, the null energy condition, and the algebraic classification of symmetric 2-tensors by their null contractions — the proof would follow the six-step chain with moderate additional effort. The current axiomatized formulation correctly captures the logical dependencies but defers the geometric content to future work.
-</p>
-</div>
-
-<h2>5. Gravity as an Equation of State</h2>
-
-<p>
-The module includes a second, philosophically motivated result formalized as a trivially true proposition.
-</p>
-
-<div class="thm-env thm-theorem">
-<span class="thm-header">Theorem (Gravity is an Equation of State).</span>
-$\top$ (True).
+<span class="thm-header">Theorem (Jacobson 1995: Einstein Equations from Thermodynamics).</span>
+Assume the Jacobson axioms hold for every local Rindler horizon through every spacetime point. Then the spacetime geometry satisfies the Einstein field equations:
+$$G_{\mu\nu} + \Lambda\, g_{\mu\nu} = 8\pi G\, T_{\mu\nu}$$
+where $G_{\mu\nu} = R_{\mu\nu} - \frac{1}{2}R\, g_{\mu\nu}$ is the Einstein tensor, $T_{\mu\nu}$ is the stress-energy tensor, and $\Lambda$ is a cosmological constant that is not determined by the thermodynamic argument.
 </div>
 
 <div class="thm-proof">
-<p>Trivial.</p>
+<p>
+The derivation proceeds in three stages, combining the four axioms to produce successively stronger constraints on the geometry.
+</p>
+
+<p><strong>Stage 1: From thermodynamics to a null constraint.</strong>
+Consider a local Rindler horizon $\mathcal{H}$ at an arbitrary spacetime point $p$, with null generator $k^\mu$. The heat flux through $\mathcal{H}$ is identified with the matter energy flux:
+$$\delta Q = T_{\mu\nu}\, \chi^\mu \, dA\, d\lambda$$
+where $\chi^\mu = \kappa \lambda \, k^\mu$ is the approximate boost Killing vector and $\kappa$ is the surface gravity. Substituting the four Jacobson axioms into $\delta Q = T\, \delta S$:
+</p>
+
+$$T_{\mu\nu}\,(\kappa \lambda)\, k^\mu\, k^\nu \, dA\, d\lambda = \frac{\hbar \kappa}{2\pi} \cdot \eta_B \cdot \bigl(-R_{\mu\nu}\, k^\mu k^\nu\, d\lambda\, dA\bigr).$$
+
+<p>
+The factors of $\kappa$, $\lambda$, $dA$, and $d\lambda$ cancel (after appropriate care with signs and the near-horizon limit), yielding:
+</p>
+
+$$R_{\mu\nu}\, k^\mu k^\nu = 8\pi G\, T_{\mu\nu}\, k^\mu k^\nu$$
+
+<p>
+for <em>every</em> null vector $k^\mu$ at <em>every</em> point.
+</p>
+
+<p><strong>Stage 2: Promotion via the null-determines-tensor lemma.</strong>
+Define $B_{\mu\nu} = R_{\mu\nu} - 8\pi G\, T_{\mu\nu}$. The null constraint says $B_{\mu\nu}\, k^\mu k^\nu = 0$ for all null $k$. By the null-determines-tensor lemma (Theorem 3), there exists a scalar function $f$ such that:
+$$R_{\mu\nu} - 8\pi G\, T_{\mu\nu} = f\, g_{\mu\nu}.$$
+</p>
+
+<p><strong>Stage 3: Determination of $f$ via the Bianchi identity.</strong>
+Taking the covariant divergence of both sides and using $\nabla^\mu T_{\mu\nu} = 0$ (local energy-momentum conservation) together with the contracted Bianchi identity $\nabla^\mu(R_{\mu\nu} - \frac{1}{2}R\, g_{\mu\nu}) = 0$, one obtains $\nabla_\nu f = \frac{1}{2}\nabla_\nu R$, i.e., $f = \frac{1}{2}R + \Lambda$ for some constant $\Lambda$. Substituting back:
+$$R_{\mu\nu} - \frac{1}{2}R\, g_{\mu\nu} - \Lambda\, g_{\mu\nu} = 8\pi G\, T_{\mu\nu},$$
+which is the Einstein field equation with cosmological constant. &square;
+</p>
 </div>
 
 <p>
-This entry serves as a marker for the conceptual claim, documented extensively in the Lean source. The analogy it records is worth stating precisely:
+The cosmological constant $\Lambda$ enters as an integration constant&mdash;the thermodynamic argument determines the Einstein equation only up to this additive ambiguity in the vacuum energy. This is fitting: $\Lambda$ parameterizes the freedom in choosing the ground state entropy, which is undetermined by local thermodynamic considerations alone.
 </p>
 
-$$\begin{array}{lll}
-\textbf{Thermodynamics} & & \textbf{Gravity (Jacobson)} \\
-PV = Nk_BT & \longleftrightarrow & G_{\mu\nu} = 8\pi G\,T_{\mu\nu} \\
-\text{Equation of state} & \longleftrightarrow & \text{Einstein equations} \\
-\text{Temperature } T & \longleftrightarrow & \text{Unruh temperature } \hbar a/(2\pi c) \\
-\text{Entropy } S & \longleftrightarrow & \text{Bekenstein entropy } A/(4\hbar G) \\
-\text{First law } \delta Q = T\delta S & \longleftrightarrow & \text{Clausius on horizons}
-\end{array}$$
+<h2>5. Formalization Status and Architecture</h2>
 
 <p>
-The implication is profound: just as one would not attempt to "quantize" the ideal gas law (it is already a statistical consequence of microscopic dynamics), one should perhaps not attempt to "quantize" Einstein's equations directly. Instead, one should seek the microscopic degrees of freedom whose thermodynamic coarse-graining produces $G_{\mu\nu} = 8\pi G\,T_{\mu\nu}$ as an emergent identity. This perspective has been influential in the development of emergent gravity programmes, including those of Padmanabhan and Verlinde.
-</p>
-
-<h2>6. Connection to the PhysProof Programme</h2>
-
-<p>
-Within the PhysProof library, Jacobson's derivation occupies a pivotal position in the "It from Bit" chain. The dependency structure is:
+The Lean formalization captures the above argument at two levels of rigor. The algebraic infrastructure&mdash;symmetric bilinear forms, the Minkowski metric, null vectors, bilinearity lemmas, and the polarization identity&mdash;is fully formalized with complete proofs. The main theorem <code>jacobson_einstein_from_thermodynamics</code>, which derives the Einstein equation from the <code>JacobsonAxioms</code> structure using the null-determines-tensor lemma, is also formally proved, establishing the correct logical dependency chain.
 </p>
 
 <p>
-The module imports <code>BekensteinBound.lean</code>, which establishes the Bekenstein entropy bound $S \leq 2\pi k_B R E / (\hbar c)$. Jacobson's derivation <em>uses</em> the Bekenstein entropy-area relation $S = A/(4\hbar G)$ — which is the saturated form of the bound for black holes — as one of its four axioms. It then derives Einstein's equations, which in turn constrain the geometry within which the Bekenstein bound is formulated.
+The one remaining open component is <code>null_determines_tensor</code> itself, the algebraic lemma asserting that vanishing on the null cone implies proportionality to $\eta$. The proof sketch given above (Section 3) is entirely elementary&mdash;it requires only the construction of specific null vectors and repeated application of bilinearity&mdash;but it involves extensive case analysis across the 10 independent components of a symmetric $4 \times 4$ matrix. This is a representative example of a theorem that is mathematically routine but formally laborious: the gap between "obvious to a working physicist" and "verified by a proof assistant" is filled by combinatorial bookkeeping rather than conceptual difficulty.
 </p>
 
 <p>
-This circularity is not vicious but rather reflects the self-consistent nature of general relativity coupled to quantum field theory: the entropy bounds and the field equations mutually constrain each other. The formalization in PhysProof captures one direction of this mutual constraint — from entropy to geometry — and the Bekenstein bound module captures the other.
+The file imports from <code>BekensteinBound.lean</code>, reflecting a deliberate architectural choice. In PhysProof's dependency graph, the Jacobson derivation sits at Phase 6, blocked by the Bekenstein bound and the local quantum field theory modules. This mirrors the logical structure of the physics: one cannot invoke the Bekenstein entropy–area law without first establishing the Bekenstein bound, and the Unruh effect requires the framework of quantum field theory on curved backgrounds. The formalization makes these dependencies explicit and machine-checkable.
+</p>
+
+<h2>6. Physical Significance and the "It from Bit" Program</h2>
+
+<p>
+Jacobson's result occupies a unique position in theoretical physics. Unlike most derivations, which start from an action principle and derive equations of motion, Jacobson's argument starts from thermodynamic equilibrium and derives the action principle's consequences directly. If we take the argument seriously, it suggests that:
 </p>
 
 <p>
-Looking forward, a complete formalization of Jacobson's argument would unlock connections to the Raychaudhuri singularity theorems, the Penrose process, and ultimately the holographic principle. The axiomatized tensor structures introduced here (<code>EinsteinTensor</code>, <code>StressEnergyTensor</code>) also serve as provisional API types for other modules that need to state results about the Einstein equations before a full Lorentzian geometry library is available.
-</p>
-
-<h2>7. Historical and Physical Context</h2>
-
-<p>
-Jacobson's 1995 paper built on three decades of developments connecting gravity, thermodynamics, and quantum theory. Bekenstein's 1973 proposal that black holes carry entropy proportional to their horizon area, followed by Hawking's 1975 calculation of black hole radiation at temperature $T = \hbar\kappa/(2\pi)$, established the laws of black hole thermodynamics. The Unruh effect (1976) extended the thermal character of horizons from black holes to arbitrary accelerating observers. Jacobson's insight was to <em>reverse</em> the logical direction: rather than deriving thermodynamic properties from known gravitational physics, assume the thermodynamics and derive the gravitational physics.
+(i) The Einstein equation is not a fundamental dynamical law but an emergent constraint analogous to $PV = NkT$ for an ideal gas. Just as the ideal gas law emerges from the statistical mechanics of many particles without being a "law of particle dynamics," the Einstein equation emerges from the statistical mechanics of spacetime's microscopic degrees of freedom.
 </p>
 
 <p>
-Padmanabhan subsequently developed an extensive programme treating gravity as an emergent phenomenon, showing that the Einstein-Hilbert action can be decomposed into bulk and surface terms with thermodynamic interpretations, and that the field equations can be written as $T\,dS = dE + P\,dV$ on any null surface. Verlinde's 2010 proposal pushed further, arguing that gravity itself — including Newton's law $F = ma$ in the non-relativistic limit — is an entropic force arising from changes in information associated with material bodies. While Verlinde's stronger claims remain controversial, Jacobson's original result is on firm ground: it is a theorem, given the four stated axioms.
+(ii) The microscopic degrees of freedom are counted by the Bekenstein–Hawking entropy $S = A / 4\ell_P^2$. Whatever quantum gravity is, its density of states must reproduce this area law. This constraint is powerful enough to single out the Einstein equation among all possible geometric theories of gravity.
 </p>
 
 <p>
-The depth of Jacobson's result lies in what it does <em>not</em> require. One needs no specific quantum gravity theory, no string theory, no loop quantum gravity. The four axioms are minimal and largely model-independent. Any theory of quantum gravity that reproduces semiclassical physics — the Unruh effect, the Bekenstein entropy, and the Raychaudhuri equation — will necessarily produce Einstein's equations in its classical limit. This universality makes Jacobson's derivation one of the most robust results in quantum gravity, and a natural target for formal verification.
+(iii) Attempts to quantize gravity by quantizing the metric may be misguided&mdash;one does not quantize the ideal gas law. Instead, one should seek the microscopic degrees of freedom whose thermodynamics produces classical gravity as its hydrodynamic limit.
+</p>
+
+<p>
+This perspective has been developed further by Padmanabhan, who showed that the Einstein–Hilbert action itself has a thermodynamic interpretation, and by Verlinde, who proposed that gravity is an entropic force arising from changes in information associated with the positions of material bodies. The PhysProof formalization places Jacobson's derivation within a broader formal framework connecting it to the Bekenstein bound (the information-theoretic constraint on entropy in bounded regions) and, eventually, to Landauer's principle (the thermodynamic cost of information erasure). Together, these formalized results constitute the core of the "It from Bit" thesis: <em>information is physical, and physics&mdash;including the geometry of spacetime itself&mdash;is informational.</em>
 </p>
 
 <h2>References</h2>
 
 <ol>
-<li>T. Jacobson, "Thermodynamics of Spacetime: The Einstein Equation of State," <em>Phys. Rev. Lett.</em> <strong>75</strong> (1995) 1260–1263. <a href="https://doi.org/10.1103/PhysRevLett.75.1260">doi:10.1103/PhysRevLett.75.1260</a>.</li>
-<li>T. Padmanabhan, "Thermodynamical Aspects of Gravity: New Insights," <em>Rep. Prog. Phys.</em> <strong>73</strong> (2010) 046901. <a href="https://arxiv.org/abs/0911.5004">arXiv:0911.5004</a>.</li>
-<li>E. Verlinde, "On the Origin of Gravity and the Laws of Newton," <em>JHEP</em> <strong>2011</strong> (2011) 029. <a href="https://arxiv.org/abs/1001.0785">arXiv:1001.0785</a>.</li>
+<li>T. Jacobson, "Thermodynamics of spacetime: the Einstein equation of state," <em>Phys. Rev. Lett.</em> <strong>75</strong> (1995) 1260–1263.</li>
+<li>T. Padmanabhan, "Thermodynamical aspects of gravity: new insights," <em>Rep. Prog. Phys.</em> <strong>73</strong> (2010) 046901. arXiv:0911.5004.</li>
+<li>E. Verlinde, "On the origin of gravity and the laws of Newton," <em>JHEP</em> <strong>2011</strong>:29 (2011). arXiv:1001.0785.</li>
+<li>W. G. Unruh, "Notes on black-hole evaporation," <em>Phys. Rev. D</em> <strong>14</strong> (1976) 870–892.</li>
+<li>A. Raychaudhuri, "Relativistic cosmology. I," <em>Phys. Rev.</em> <strong>98</strong> (1955) 1123–1126.</li>
+<li>J. D. Bekenstein, "Black holes and entropy," <em>Phys. Rev. D</em> <strong>7</strong> (1973) 2333–2346.</li>
 </ol>
 <div class="paper-footer">
   <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
