@@ -74,7 +74,7 @@ This is Wheeler's thesis made rigorous at the level of
 -/
 
 import PhysProof.Foundations.ItFromBit.ItFromBit
-import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false

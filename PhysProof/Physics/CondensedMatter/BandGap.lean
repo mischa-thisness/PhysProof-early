@@ -95,7 +95,7 @@ TEXTBOOK: Kittel, Introduction to Solid State Physics
 
 import PhysProof.Physics.CondensedMatter.BlochTheory
 import PhysProof.Physics.CondensedMatter.TightBinding
-import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import PhysProof.Targets.ItFromBitBridge
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.LinearAlgebra.Matrix.Hermitian

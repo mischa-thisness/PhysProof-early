@@ -103,7 +103,7 @@ gaps → Lean verifies NNs → Lean's kernel is BF-simulable → BF detects gaps
 
 import PhysProof.Targets.DigitalPhysicsBootstrap
 import PhysProof.Foundations.ItFromBit.ItFromBit
-import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Analysis.Matrix.Spectrum
 
 /- REFERENCES

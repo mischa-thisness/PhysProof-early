@@ -61,7 +61,7 @@ The impossibility formulation connects to:
 -/
 
 import PhysProof.Foundations.ConstructorTheory.Task
-import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Data.Real.Basic
 import Mathlib.Data.Set.Basic
 import Mathlib.Util.AssertNoSorry

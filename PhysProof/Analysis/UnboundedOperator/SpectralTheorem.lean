@@ -85,7 +85,7 @@ PAPER: von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatore
   "Original spectral theorem for unbounded operators in Hilbert space"
 -/
 
-import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import PhysProof.Analysis.SpectralTheory.PVMBridge
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.LinearAlgebra.Vandermonde

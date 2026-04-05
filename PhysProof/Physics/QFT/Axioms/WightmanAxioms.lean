@@ -193,7 +193,7 @@ import PhysProof.Foundations.Convention
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 import PhysProof.Physics.QFT.Axioms.PoincareGroup
 import PhysProof.Analysis.Distribution.OperatorValuedDistribution
-import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import PhysProof.Linter
 
 namespace PhysProof
