@@ -239,7 +239,7 @@ theorem onShellEnergy_eq_mass_iff (m : ℝ) (hm : 0 < m)
 theorem multiParticle_energy_bound (m : ℝ) (hm : 0 < m) (n : ℕ)
     (momenta : Fin n → EuclideanSpace ℝ (Fin 3)) :
     (n : ℝ) * m ≤ ∑ i, onShellEnergy m hm (momenta i) := by
-  calc (n : ℝ) * m = ∑ _i : Fin n, m := by simp [Finset.sum_const, Finset.card_fin]
+  calc (n : ℝ) * m = ∑ _i : Fin n, m := by simp [Finset.sum_const]
     _ ≤ ∑ i, onShellEnergy m hm (momenta i) := by
         apply Finset.sum_le_sum
         intro i _
@@ -335,7 +335,7 @@ theorem massShellEmbed_continuous (m : ℝ) (hm : 0 < m) :
   unfold massShellEmbed
   apply continuous_induced_rng.mpr
   apply continuous_pi; intro i; fin_cases i
-  · show Continuous (fun p : EuclideanSpace ℝ (Fin 3) => onShellEnergy m hm p)
+  · change Continuous (fun p : EuclideanSpace ℝ (Fin 3) => onShellEnergy m hm p)
     unfold onShellEnergy
     exact Real.continuous_sqrt.comp (continuous_norm.pow 2 |>.add continuous_const)
   all_goals {
@@ -347,7 +347,7 @@ theorem massShellEmbed_continuous (m : ℝ) (hm : 0 < m) :
     is smooth (since ‖p‖² + m² > 0), and spatial coordinate projections are linear. -/
 theorem massShellEmbed_contDiff (m : ℝ) (hm : 0 < m) :
     ContDiff ℝ ⊤ (massShellEmbed m hm) := by
-  show ContDiff ℝ ⊤ (fun p =>
+  change ContDiff ℝ ⊤ (fun p =>
     (EuclideanSpace.equiv (Fin 4) ℝ).symm (fun i =>
       match i with
       | 0 => onShellEnergy m hm p
@@ -392,9 +392,8 @@ theorem massShellRestrictionFn_continuous (m : ℝ) (hm : 0 < m) (f : SchwartzSp
     Continuous (massShellRestrictionFn m hm f) :=
   (FourierTransform.fourier (toComplexSchwartz f)).continuous.comp (massShellEmbed_continuous m hm)
 
--- The norm of massShellEmbed is bounded above: ‖embed(p)‖ ≤ m + 2‖p‖
--- Needs extra heartbeats for PiLp norm unfolding and nlinarith on sum-of-squares
 set_option maxHeartbeats 800000 in
+-- PiLp norm unfolding + nlinarith on sum-of-squares exceeds default heartbeats
 theorem massShellEmbed_norm_le (m : ℝ) (hm : 0 < m) (p : EuclideanSpace ℝ (Fin 3)) :
     ‖massShellEmbed m hm p‖ ≤ m + 2 * ‖p‖ := by
   suffices h : ‖massShellEmbed m hm p‖ ^ 2 ≤ (m + 2 * ‖p‖) ^ 2 by
@@ -416,9 +415,8 @@ theorem massShellEmbed_norm_le (m : ℝ) (hm : 0 < m) (p : EuclideanSpace ℝ (F
   -- LHS = 2‖p‖² + m². RHS = (m+2‖p‖)² = m² + 4m‖p‖ + 4‖p‖². Difference = 2m‖p‖ + 2‖p‖² ≥ 0.
   nlinarith [norm_nonneg p]
 
--- The norm of massShellEmbed is bounded below: ‖p‖ ≤ ‖embed(p)‖
--- Needs extra heartbeats for PiLp norm unfolding and nlinarith on sum-of-squares
 set_option maxHeartbeats 800000 in
+-- PiLp norm unfolding + nlinarith on sum-of-squares exceeds default heartbeats
 theorem massShellEmbed_norm_ge (m : ℝ) (hm : 0 < m) (p : EuclideanSpace ℝ (Fin 3)) :
     ‖p‖ ≤ ‖massShellEmbed m hm p‖ := by
   suffices h : ‖p‖ ^ 2 ≤ ‖massShellEmbed m hm p‖ ^ 2 by
@@ -449,7 +447,7 @@ theorem onShellEnergy_hasTemperateGrowth (m : ℝ) (hm : 0 < m) :
         (fun p : EuclideanSpace ℝ (Fin 3) =>
           ((fun x : EuclideanSpace ℝ (Fin 3) =>
             (1 + ‖x‖ ^ 2) ^ ((1:ℝ)/2)) (m⁻¹ • p))) := by
-      show Function.HasTemperateGrowth
+      change Function.HasTemperateGrowth
         ((fun x : EuclideanSpace ℝ (Fin 3) => (1 + ‖x‖ ^ 2) ^ ((1:ℝ)/2)) ∘
           (fun p : EuclideanSpace ℝ (Fin 3) => m⁻¹ • p))
       exact (Function.hasTemperateGrowth_one_add_norm_sq_rpow _ (1/2)).comp
@@ -503,7 +501,7 @@ theorem massShellEmbed_hasTemperateGrowth (m : ℝ) (hm : 0 < m) :
       fun p => spatial p + onShellEnergy m hm p • e₀ := by
     ext p i : 2
     fin_cases i <;>
-      simp [massShellEmbed, spatial, e₀, onShellEnergy, EuclideanSpace.equiv, WithLp.equiv]
+      simp [massShellEmbed, spatial, e₀, onShellEnergy, WithLp.equiv]
   rw [hdecomp]
   exact spatial.hasTemperateGrowth.add
     ((onShellEnergy_hasTemperateGrowth m hm).smul (.const e₀))
@@ -850,7 +848,8 @@ private lemma massShellRestriction_ne_zero_of_fn_ne_zero (m : ℝ) (hm : 0 < m) 
   have hcont := massShellRestrictionFn_continuous m hm f
   have hae : massShellRestrictionFn m hm f =ᵐ[massShellMeasure m hm] 0 := by
     have h1 := MeasureTheory.MemLp.coeFn_toLp (massShellRestrictionFn_memLp m hm f)
-    have h2 : (massShellRestriction m hm f : MeasureTheory.Lp ℂ 2 (massShellMeasure m hm)) = 0 := heq
+    have h2 : (massShellRestriction m hm f :
+        MeasureTheory.Lp ℂ 2 (massShellMeasure m hm)) = 0 := heq
     change (MeasureTheory.MemLp.toLp _ _) = 0 at h2
     rw [h2] at h1
     exact h1.symm.trans (MeasureTheory.Lp.coeFn_zero _ _ _)
@@ -880,7 +879,7 @@ theorem massShellRestriction_nonzero (m : ℝ) (hm : 0 < m) :
   set b := toComplexSchwartz g_im
   -- Decomposition: g = a + I • b  (since z = ofReal(re z) + I * ofReal(im z))
   have hdecomp : g = a + Complex.I • b := by
-    show g = g_re.postcompCLM Complex.ofRealCLM + Complex.I • g_im.postcompCLM Complex.ofRealCLM
+    change g = g_re.postcompCLM Complex.ofRealCLM + Complex.I • g_im.postcompCLM Complex.ofRealCLM
     ext x; simp [SchwartzMap.postcompCLM_apply, Complex.ofRealCLM_apply]
     rw [mul_comm]; exact (Complex.re_add_im (g x)).symm
   -- Step 4: By Fourier linearity, 𝓕 a + I • 𝓕 b = h
@@ -941,7 +940,7 @@ theorem freeScalarField_isWightman (m : ℝ) (hm : 0 < m) :
   refine ⟨(), f, ?_⟩
   -- Goal: ¬ ∃ c, fieldMap () f vacD = ⟨c • vacuum, _⟩
   -- Unfold the let and negation
-  show ¬ ∃ (c : ℂ), (freeScalarField m hm).fieldMap () f
+  change ¬ ∃ (c : ℂ), (freeScalarField m hm).fieldMap () f
     ⟨(freeScalarField m hm).vacuum, (freeScalarField m hm).vacuum_in_domain⟩ =
     ⟨c • (freeScalarField m hm).vacuum,
       (freeScalarField m hm).commonDomain.smul_mem c (freeScalarField m hm).vacuum_in_domain⟩
@@ -1020,6 +1019,7 @@ theorem freeScalarField_massGap (m : ℝ) (hm : 0 < m) :
   -- REFERENCE: Reed & Simon Vol. II, Prop X.45
 
 set_option maxHeartbeats 800000 in
+-- Fock space inner product unfolding + lp machinery exceeds default heartbeats
 /-- **The smeared 2-point function of the free scalar field equals the
     inner product of mass shell restrictions.**
 
@@ -1049,7 +1049,7 @@ theorem freeScalarField_twoPoint (m : ℝ) (hm : 0 < m)
   simp only [List.foldr_cons, List.foldr_nil]
   -- Step 2: The fieldMap of freeScalarField applies segalFieldFn, so we can
   -- state the goal in terms of segalFieldFn (definitionally equal)
-  show @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _
+  change @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _
     (BoseFockSpace.vacuum (OneParticleSpace m hm))
     (segalFieldFn m hm f (segalFieldFn m hm g
       (BoseFockSpace.vacuum (OneParticleSpace m hm)))) =
@@ -1058,7 +1058,7 @@ theorem freeScalarField_twoPoint (m : ℝ) (hm : 0 < m)
   -- Step 3: phi(g)|0> = a†(g̃)|0> by segalFieldFn_vacuum
   rw [segalFieldFn_vacuum m hm g]
   -- Step 4: Unfold phi(f)(a†(g̃)|0>) to a(f̃)(a†(g̃)|0>) + a†(f̃)(a†(g̃)|0>)
-  show @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _
+  change @inner ℂ (BoseFockSpace (OneParticleSpace m hm)) _
     (BoseFockSpace.vacuum (OneParticleSpace m hm))
     (BoseFockSpace.annihilation (OneParticleSpace m hm) (massShellRestriction m hm f)
       (BoseFockSpace.creation (OneParticleSpace m hm) (massShellRestriction m hm g)
@@ -1135,8 +1135,8 @@ theorem freeScalarField_twoPoint (m : ℝ) (hm : 0 < m)
     have h := lp.inner_single_left (𝕜 := ℂ) 0 v₀ Y
     -- h : inner (lp.single 2 0 v₀) Y = inner v₀ (Y 0)
     -- The LHS of h is definitionally equal to our goal's LHS
-    -- Use `show` to match the lp type
-    show @inner ℂ (lp _ 2) _ (lp.single 2 0 v₀) Y = 0
+    -- Use `change` to match the lp type
+    change @inner ℂ (lp _ 2) _ (lp.single 2 0 v₀) Y = 0
     rw [h, BoseFockSpace.creation_sector0, inner_zero_right]
   -- Combine: inner vac (cc • vac + Y) = cc * 1 + 0 = cc
   rw [h_add, h_smul, hvac_sq, mul_one, hY_zero, add_zero]
