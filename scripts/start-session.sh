@@ -679,7 +679,7 @@ $LEAN_SNAPSHOT
 
 ## Your instructions for this session
 
-1. **Read this briefing** — see CLAUDE.md "Live Feed Emit Protocol" for event types and frequency (15-25 events/session)
+1. **Read this briefing** — see docs/DASHBOARD-GUIDE.md "Live Feed Emit Protocol" for event types and frequency (15-25 events/session)
 2. **Emit session_start with your strategy** (single combined event — do NOT emit a separate strategy event):
    \`./scripts/emit.sh session_start "$SESSION_ID" "Your session strategy here"\`
 3. **If build is broken**: fix compilation errors first
@@ -691,12 +691,12 @@ $LEAN_SNAPSHOT
 7. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg>\` throughout the session. Aim for 15-25 events per session.
    Standard: strategy, attempt, code, error, insight, proved, stuck, build.
    Reasoning (emit 3-5 per session): pivot, discovery, translation, counterexample, dependency, difficulty_revision, axiom_alarm, pattern.
-8. **Before ending**, write \`$SESSION_FILE\`. Required sections listed in CLAUDE.md "Session Journal Requirements" (11 minimum).
+8. **Before ending**, write \`$SESSION_FILE\`. Required sections listed in docs/SESSION-PROTOCOL.md "Session Journal Requirements" (12 minimum).
    Full template with examples: \`JOURNAL/TEMPLATE.md\`. Include \`## Hypothesis annotations\` if any were relevant.
    Update \`.sorry-db\` for any sorry you touched:
    \`python3 scripts/update-sorry.py <name> --status done\`
 9. **End the session with ONE command**: \`make end MSG="session $SESSION_ID: [what you did]"\`
-   This handles: sorry scan -> CLAUDE.md update -> journal bridge -> git commit/push -> dashboard sync -> SourceHut sync.
+   This handles: sorry scan -> CLAUDE.md dynamic section update -> journal bridge -> git commit/push -> dashboard sync -> SourceHut sync.
    For parallel sessions: merge agent worktrees, commit, write journal FIRST, then run \`make end\`.
    \`make end\` must run on the **main** branch (it will refuse to run from worktree branches).
 BRIEF

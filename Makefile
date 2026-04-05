@@ -2,9 +2,9 @@
 #
 # Usage: make help
 
-.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht blueprints integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint paradigm-data
+.PHONY: help session supersession parallel build check scan targets stats end superend sorry deploy sync-srht integrity guards calibrate regenerate docs emit monitor lint vacuous clean status quick backfill struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint paradigm-data
 # Aliases (backward compat)
-.PHONY: sorry-list sorry-ready scan-references narratives papers diagrams latex vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index monitor build-dashboard validate-statements mathlib-gaps nolint-audit papers monitor
+.PHONY: sorry-list sorry-ready scan-references narratives papers diagrams vacuous-update lint-compile guard-check guard-generate docs-fetch docs-push audit contagion deps sig-drift sorry-docs csimp imports axioms envcheck proof-metrics noncomputable deadends search-index monitor build-dashboard validate-statements mathlib-gaps nolint-audit papers monitor
 
 help:
 	@echo "PhysProof Commands"
@@ -13,7 +13,7 @@ help:
 	@echo "  Session lifecycle"
 	@echo "  ─────────────────────────────────────────────────────────────"
 	@echo "  make session           Prepare new Claude Code session"
-	@echo "  make supersession      EVERYTHING: session + calibrate + guards + regenerate + blueprints"
+	@echo "  make supersession      EVERYTHING: session + calibrate + guards + regenerate"
 	@echo "  make end               Wrap up session (scan + commit + push)"
 	@echo "  make superend          EVERYTHING: end + full integrity + calibrate + regen + deploy"
 	@echo "  make parallel          Prepare parallel session (N sub-agents)"
@@ -51,7 +51,6 @@ help:
 	@echo "  ─────────────────────────────────────────────────────────────"
 	@echo "  make regenerate        Refresh all: references + narratives + metrics + sync"
 	@echo "  make deploy            Deploy dashboard to physproof.thisness.us"
-	@echo "  make blueprints        Generate blueprints (FORMAT=latex for LaTeX)"
 	@echo "  make docs              Fetch Hypothesis annotations + push reports"
 	@echo "  make emit              Emit stats (STREAM=1 for continuous monitoring)"
 	@echo "  make paradigm-data     Extract paradigm page data from codebase"
@@ -94,15 +93,11 @@ supersession:
 	@bash scripts/push-diagrams.sh 2>/dev/null | sed 's/^/  /' || true
 	@bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
 	@echo ""
-	@echo "Phase 5/5: Blueprints..."
-	@python3 scripts/generate-blueprints.py --static docs/blueprints 2>&1 | tail -1 | sed 's/^/  /'
-	@echo ""
 	@echo "╔══════════════════════════════════════════════════════════════╗"
 	@echo "║  SUPER SESSION READY                                       ║"
 	@echo "║  Ran: build, scan, 21 integrity checks, calibration,       ║"
 	@echo "║       guards, references, narratives, papers,              ║"
-	@echo "║       universe metrics,                                    ║"
-	@echo "║       diagrams, dashboard sync, blueprints                 ║"
+	@echo "║       universe metrics, diagrams, dashboard sync           ║"
 	@echo "╚══════════════════════════════════════════════════════════════╝"
 
 end:
@@ -298,17 +293,6 @@ paradigm-data:
 	@python3 scripts/extract-paradigm-data.py
 	@echo "  -> .paradigm-data.json written"
 
-blueprints:
-ifdef FORMAT
-	@echo "Generating LaTeX blueprints..."
-	@python3 scripts/generate-blueprints.py --latex docs/latex
-	@echo "Done. Compile with: cd docs/latex && pdflatex physproof-blueprint.tex"
-else
-	@echo "Generating static HTML blueprints..."
-	@python3 scripts/generate-blueprints.py --static docs/blueprints
-	@echo "Done. Open docs/blueprints/index.html to browse."
-endif
-
 docs:
 	@python3 scripts/fetch-hypothesis-docs.py
 	@bash scripts/push-reports.sh
@@ -338,7 +322,6 @@ scan-references: ; @python3 scripts/scan-references.py
 narratives: ; @echo "Generating AI narratives..." && python3 scripts/generate-narratives.py
 papers: ; @echo "Generating mathematical papers..." && python3 scripts/generate-papers.py
 diagrams: ; @bash scripts/push-diagrams.sh
-latex: ; @python3 scripts/generate-blueprints.py --latex docs/latex
 vacuous-update: ; @python3 scripts/detect-vacuous.py --update-db || true
 lint-compile: ; @lake env lean PhysProof/Linter.lean 2>&1 | tail -5 && echo "Linter compiled OK."
 guard-check: ; @python3 scripts/generate-guards.py --check

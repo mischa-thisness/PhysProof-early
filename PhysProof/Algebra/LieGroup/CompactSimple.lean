@@ -75,7 +75,8 @@ TEXTBOOK: Knapp, Lie Groups Beyond an Introduction (2nd ed.), Birkhauser 2002
   "Ch. VI: classification of compact simple Lie groups via Dynkin diagrams"
 
 TEXTBOOK: Brocker & tom Dieck, Representations of Compact Lie Groups, Springer 1985
-  "Ch. I, Def. 3.11: definition of simple Lie group (connected, non-abelian, no proper connected closed normal subgroups)"
+  "Ch. I, Def. 3.11: simple Lie group definition \
+  \(connected, non-abelian, no proper connected closed normal subgroups)"
 
 TEXTBOOK: Adams, Lectures on Lie Groups, University of Chicago Press 1969
   "Classification of compact simple Lie groups: A_n, B_n, C_n, D_n, G2, F4, E6, E7, E8"
@@ -3766,6 +3767,6 @@ assert_no_sorry so3_trace_givens12
 assert_no_sorry so3_pi_rotations_conjugate
 assert_no_sorry so3_conjugate_to_givens12
 assert_no_sorry so3_iterate_to_pi_rotation
--- assert_no_sorry sun_simple  -- skip: transitive sorry via psu_simple
+-- assert_no_sorry sun_simple  -- depends on sun_center_finite (sorry'd)
 end PhysProof
 -- ============================================================

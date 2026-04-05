@@ -160,7 +160,7 @@ YOUR TARGETS:
 
 WORKFLOW:
 1. Read the file and understand the context around each sorry
-2. Read CLAUDE.md for project conventions (especially naming, Mathlib-first, sorry documentation)
+2. Read CLAUDE.md for core principles and docs/GOTCHAS.md for common pitfalls (naming, Mathlib-first, sorry documentation)
 3. For each target, attempt the proof:
    - Study the type signature and surrounding context
    - Search .lake/packages/mathlib/ for relevant lemmas
@@ -231,7 +231,7 @@ echo "Briefing written to .session-briefing.md"
 echo ""
 echo "=== Start Claude Code with: ==="
 echo ""
-echo "  Read .session-briefing.md and CLAUDE.md."
+echo "  Read .session-briefing.md, CLAUDE.md, and docs/PARALLEL-SESSIONS.md."
 echo "  Spawn sub-agents as described in the briefing."
 echo "  Collect results, write journal, make end."
 echo ""

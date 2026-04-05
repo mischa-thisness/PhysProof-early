@@ -714,10 +714,9 @@ var VIEW_TITLES = {
   graph: 'PhysProof \\u2014 Dependency Graph',
   live: 'PhysProof \\u2014 Live Activity',
   learn: 'PhysProof \\u2014 Learn',
-  data: 'PhysProof \\u2014 Experimental Data',
   paradigm: 'PhysProof \\u2014 Paradigm',
 };
-var VIEW_IDS = { '/': 'graph', '/live': 'live', '/learn': 'learn', '/data': 'data', '/paradigm': 'paradigm' };
+var VIEW_IDS = { '/': 'graph', '/live': 'live', '/learn': 'learn', '/paradigm': 'paradigm' };
 
 // =====================================================// Graph data — layout, fallbacks & node builder
 // Layout coordinates (rendering concern only — kept in dashboard)
@@ -1238,7 +1237,6 @@ function renderHeader() {
     { href: '/', label: 'Graph', id: 'graph', tip: 'Dependency graph of all proof targets' },
     { href: '/paradigm', label: 'Paradigm', id: 'paradigm', tip: 'Empirically-certified formal physics methodology' },
     { href: '/live', label: 'Live', id: 'live', tip: 'Real-time session activity feed' },
-    { href: '/data', label: 'Data', id: 'data', tip: 'Experimental physics data vs formal predictions' },
     { href: '/learn', label: 'Learn', id: 'learn', tip: 'Diagrams and documents about the project' },
   ];
   var syncHtml = '';
@@ -1293,8 +1291,6 @@ function renderHeader() {
     + '<span class="bottom-tab-icon">&#9656;</span><span>Live</span></a>'
     + '<a class="bottom-tab-item' + (currentView === 'journals' ? ' active' : '') + '" data-nav="journals">'
     + '<span class="bottom-tab-icon">&#128214;</span><span>Journals</span></a>'
-    + '<a href="/data" class="bottom-tab-item' + (currentView === 'data' ? ' active' : '') + '" data-nav="data">'
-    + '<span class="bottom-tab-icon">&#9878;</span><span>Data</span></a>'
     + '<button class="bottom-tab-item" id="tab-search-toggle" aria-label="Search">'
     + '<span class="bottom-tab-icon">&#128269;</span><span>Search</span></button>'
     + '<button class="bottom-tab-item" id="tab-theme-toggle" aria-label="Toggle color theme">'
@@ -1820,6 +1816,30 @@ function renderStats() {
   if (blockedCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--gray)">' + blockedCount + '</div><div class="pp-stat-label">blocked</div></div>'; }
   if (stuckCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--red)">' + stuckCount + '</div><div class="pp-stat-label">stuck</div></div>'; }
   if (inProgressCount > 0) { html += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--blue)">' + inProgressCount + '</div><div class="pp-stat-label">in progress</div></div>'; }
+
+  // 2b. Live validation pass count
+  var valPassCount = 0, valTotalCount = 0;
+  if (typeof FORMAL_BOUNDS !== 'undefined' && typeof PHYS_DATASETS !== 'undefined') {
+    FORMAL_BOUNDS.forEach(function(fb) {
+      if (!fb.bound) return;
+      var fbds = PHYS_DATASETS[fb.dataset];
+      if (!fbds) return;
+      var fbMatchSyms = fb.matchSymbols || [];
+      (fbds.entries || []).forEach(function(e) {
+        if (!fbMatchSyms.some(function(sym) { return e.symbol === sym; })) return;
+        valTotalCount++;
+        if (typeof checkBound === 'function') {
+          var res = checkBound(fb, e);
+          if (res && res.status === 'pass') valPassCount++;
+        }
+      });
+    });
+  }
+  if (valTotalCount > 0) {
+    var valColor = valPassCount === valTotalCount ? 'var(--green)' : 'var(--amber)';
+    html += '<div class="pp-stat"><div class="pp-stat-value" style="color:' + valColor + '">' + valPassCount + '/' + valTotalCount + '</div><div class="pp-stat-label">validated</div></div>';
+    html += sep;
+  }
 
   // Stats toggle button (visible on phone only via CSS)
   html += '<button class="pp-stats-toggle" id="stats-toggle-btn" aria-expanded="false" aria-label="Toggle stats">more</button>';
@@ -3459,8 +3479,76 @@ function _renderGraphInner(graphEl) {
       }
     }
 
+    // Data integration: visual indicators on node cards
+    buildDataNodeMaps();
+
+    // 1. Left border stripe for claim-associated nodes
+    var claimData = _claimNodeMap[n.id];
+    if (claimData) {
+      var claimColors = {
+        'mass-gap': 'var(--red)', 'bell-nonlocality': 'var(--cyan)',
+        'bekenstein-info': 'var(--purple)', 'spectral-prediction': 'var(--green)',
+        'gut-unification': 'var(--amber)', 'digital-physics': 'var(--pink)'
+      };
+      var claimColor = claimColors[claimData.id] || 'var(--amber)';
+      svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="3" height="'+nh+'" rx="1" style="fill:'+claimColor+';opacity:0.9"/>';
+    }
+
+    // 2. Bottom edge evidence dots
+    var nodeEvidence = claimData ? (claimData.evidence || []) : [];
+    if (nodeEvidence.length > 0) {
+      var dotY = py + nh/2 - 2;
+      var dotStartX = px - (nodeEvidence.length * 5) / 2;
+      for (var evi = 0; evi < nodeEvidence.length && evi < 8; evi++) {
+        var ev = nodeEvidence[evi];
+        var dotColor = ev.verdict === 'proved' ? 'var(--green)' : ev.verdict === 'validates' ? 'var(--cyan)' : ev.verdict === 'supports' ? 'var(--amber)' : 'var(--text3)';
+        svg += '<circle cx="'+(dotStartX + evi * 5 + 2.5)+'" cy="'+dotY+'" r="1.5" style="fill:'+dotColor+'"/>';
+      }
+    }
+
+    // 3. Bottom-right validation pip
+    var boundData = _boundNodeMap[n.id];
+    if (boundData) {
+      var pipColor = boundData.leanStatus === 'proved' ? 'var(--green)' : 'var(--amber)';
+      svg += '<circle cx="'+(px+nw/2-4)+'" cy="'+(py+nh/2-4)+'" r="3" style="fill:'+pipColor+';opacity:0.85"/>';
+      svg += '<text x="'+(px+nw/2-4)+'" y="'+(py+nh/2-2.5)+'" font-size="4" font-weight="700" style="fill:var(--bg)" text-anchor="middle"'
+        + ' font-family="\\'JetBrains Mono\\', monospace">\u2713</text>';
+    }
+
+    // 4. Pipeline step number (top-left)
+    var pipeData = _pipelineNodeMap[n.id];
+    if (pipeData) {
+      var stepX = px - nw/2 + 4;
+      var stepY = py - nh/2 + 4;
+      svg += '<circle cx="'+(stepX+5)+'" cy="'+(stepY+5)+'" r="6" style="fill:var(--purple);opacity:0.85"/>';
+      svg += '<text x="'+(stepX+5)+'" y="'+(stepY+8)+'" font-size="7" font-weight="700" style="fill:var(--bg)" text-anchor="middle"'
+        + ' font-family="\\'JetBrains Mono\\', monospace">' + pipeData.step + '</text>';
+    }
+
     svg += '</g>';
   });
+
+  // Pipeline connector: dashed path through mass gap pipeline nodes
+  buildDataNodeMaps();
+  var pipelineNodeIds = [];
+  if (typeof MASSGAP_PIPELINE !== 'undefined') {
+    MASSGAP_PIPELINE.forEach(function(step) {
+      Object.keys(_pipelineNodeMap).forEach(function(nid) {
+        if (_pipelineNodeMap[nid].step === step.step) pipelineNodeIds.push(nid);
+      });
+    });
+  }
+  if (pipelineNodeIds.length >= 2) {
+    var pipePath = '';
+    pipelineNodeIds.forEach(function(nid, idx) {
+      var pn = NODE_MAP[nid];
+      if (!pn) return;
+      var ppx = gx(pn), ppy = gy(pn);
+      if (idx === 0) pipePath += 'M' + ppx + ' ' + ppy;
+      else pipePath += ' L' + ppx + ' ' + ppy;
+    });
+    svg += '<path d="' + pipePath + '" fill="none" stroke="var(--purple)" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.4"/>';
+  }
 
   svg += '</svg>';
   graphEl.innerHTML = svg;
@@ -4196,9 +4284,169 @@ function renderDetail() {
     if (cleanBody) html += renderMd(cleanBody);
     html += '</div>';
   }
-  // Render parsed @experiment data as formatted cards
-  if (bodyExperiments.length > 0) {
+  // Render parsed @experiment data as formatted cards (only if no PHYS_DATASETS grounding for this node)
+  var grounding = getNodeGrounding(n);
+  if (bodyExperiments.length > 0 && grounding.length === 0) {
     html += renderExperimentCards(bodyExperiments);
+  }
+
+  // 7c. Claim narrative (from Data page integration)
+  buildDataNodeMaps();
+  var claimInfo = _claimNodeMap[n.id];
+  if (claimInfo) {
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title" style="color:var(--amber)">Claim: ' + esc(claimInfo.title) + '</div>';
+    html += '<div style="font-size:10px;color:var(--text);font-style:italic;margin:4px 0;line-height:1.4">' + esc(claimInfo.claim) + '</div>';
+
+    // Per-phase progress
+    var ps = claimInfo.proofStatus;
+    if (ps && ps.phaseKeys) {
+      var allSorrys = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
+      html += '<div style="margin:6px 0">';
+      ps.phaseKeys.forEach(function(pk, pi) {
+        var label = ps.labels[pi] || 'Phase ' + pk;
+        var pDone = 0, pTotal = 0;
+        allSorrys.forEach(function(s) {
+          if (!s.file) return;
+          var inPhase = NODES.some(function(nn) {
+            return nn.phase === parseInt(pk, 10) && nn.file && s.file.indexOf(nn.file.replace(/\.lean$/, '')) >= 0;
+          });
+          if (inPhase) { pTotal++; if (s.status === 'done') pDone++; }
+        });
+        var ppct = pTotal > 0 ? Math.round(pDone / pTotal * 100) : 0;
+        html += '<div style="display:flex;align-items:center;gap:4px;margin:2px 0;font-size:8px">';
+        html += '<span style="width:80px;color:var(--text2)">' + esc(label) + '</span>';
+        html += '<div style="flex:1;height:3px;background:var(--bg2);border-radius:2px;overflow:hidden">';
+        html += '<div style="height:100%;width:' + ppct + '%;background:var(--green);border-radius:2px"></div></div>';
+        html += '<span style="color:var(--text3);width:24px;text-align:right">' + ppct + '%</span>';
+        html += '</div>';
+      });
+      html += '</div>';
+    }
+
+    // Evidence summary
+    var evid = claimInfo.evidence || [];
+    if (evid.length > 0) {
+      var evProved = evid.filter(function(e) { return e.verdict === 'proved'; }).length;
+      var evValidates = evid.filter(function(e) { return e.verdict === 'validates'; }).length;
+      html += '<details style="margin:4px 0"><summary style="font-size:9px;color:var(--cyan);cursor:pointer">'
+        + evid.length + ' evidence (' + evProved + ' proved, ' + evValidates + ' validated)</summary>';
+      evid.forEach(function(e) {
+        var vColor = e.verdict === 'proved' ? 'var(--green)' : e.verdict === 'validates' ? 'var(--cyan)' : e.verdict === 'supports' ? 'var(--amber)' : 'var(--text3)';
+        var vIcon = e.verdict === 'proved' ? '\u2713\u2713' : e.verdict === 'validates' ? '\u2713' : '\u25b2';
+        html += '<div style="padding:3px 0;font-size:9px;border-bottom:1px solid var(--bg2)">';
+        html += '<div style="display:flex;align-items:center;gap:4px"><span style="color:' + vColor + '">' + vIcon + '</span>';
+        html += '<span style="color:var(--text);font-weight:600">' + esc(e.measurement) + '</span>';
+        html += '<span style="color:var(--text3)">' + esc(e.value) + '</span></div>';
+        if (e.detail) html += '<div style="font-size:8px;color:var(--text3);margin-top:1px;line-height:1.3">' + esc(e.detail) + '</div>';
+        if (e.source) html += '<div style="font-size:7px;color:var(--text3);opacity:0.7">' + esc(e.source) + '</div>';
+        html += '</div>';
+      });
+      html += '</details>';
+    }
+
+    // What remains
+    if (claimInfo.whatRemains) {
+      html += '<div style="margin:4px 0;padding:4px 6px;background:color-mix(in srgb, var(--amber) 8%, var(--bg2));border-radius:3px;border-left:2px solid var(--amber)">';
+      html += '<div style="font-size:8px;font-weight:600;color:var(--amber);margin-bottom:2px">What remains</div>';
+      html += '<div style="font-size:8px;color:var(--text2);line-height:1.3">' + esc(claimInfo.whatRemains) + '</div>';
+      html += '</div>';
+    }
+
+    // Contradiction detector button (uses data attribute — click handled by event delegation below)
+    if (typeof launchContradiction === 'function') {
+      html += '<button class="claim-contradiction-btn" data-claim-id="' + esc(claimInfo.id) + '" style="margin-top:4px;font-size:8px;padding:3px 8px;border-radius:3px;cursor:pointer;font-family:inherit;border:1px solid color-mix(in srgb, var(--red) 30%, var(--border));background:color-mix(in srgb, var(--red) 5%, var(--bg2));color:var(--red)">What if this were wrong?</button>';
+    }
+
+    html += '</div>';
+  }
+
+  // 7d. Pipeline step (from Data page integration)
+  var pipeInfo = _pipelineNodeMap[n.id];
+  if (pipeInfo) {
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title" style="color:var(--purple)">Pipeline Step ' + pipeInfo.step + ': ' + esc(pipeInfo.title) + '</div>';
+    var pStatColor = pipeInfo.status === 'proved' ? 'var(--green)' : pipeInfo.status === 'formalized' ? 'var(--cyan)' : 'var(--red)';
+    html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,' + pStatColor + ' 12%,transparent);color:' + pStatColor + ';font-weight:600">' + esc(pipeInfo.status) + '</span>';
+    if (pipeInfo.subtitle) html += '<div style="font-size:9px;color:var(--text3);font-style:italic;margin:3px 0">' + esc(pipeInfo.subtitle) + '</div>';
+    if (pipeInfo.description) html += '<div style="font-size:9px;color:var(--text2);line-height:1.3;margin:3px 0">' + esc(pipeInfo.description) + '</div>';
+
+    // Data rows
+    if (pipeInfo.data && pipeInfo.data.length > 0) {
+      html += '<details style="margin:3px 0"><summary style="font-size:8px;color:var(--cyan);cursor:pointer">' + pipeInfo.data.length + ' data points</summary>';
+      pipeInfo.data.forEach(function(d) {
+        html += '<div style="display:flex;gap:6px;padding:2px 0;font-size:8px;border-bottom:1px solid var(--bg2)">';
+        html += '<span style="color:var(--text3);min-width:80px">' + esc(d.label) + '</span>';
+        html += '<span style="color:var(--text);font-weight:500">' + esc(d.value) + '</span>';
+        html += '</div>';
+      });
+      html += '</details>';
+    }
+
+    if (pipeInfo.validation) {
+      html += '<div style="font-size:8px;color:var(--text3);margin-top:3px;line-height:1.3;font-style:italic">' + esc(pipeInfo.validation) + '</div>';
+    }
+
+    // Prev/next pipeline navigation
+    var allPipeIds = Object.keys(_pipelineNodeMap);
+    var prevStep = null, nextStep = null;
+    allPipeIds.forEach(function(pid) {
+      var pps = _pipelineNodeMap[pid];
+      if (pps.step === pipeInfo.step - 1) prevStep = { id: pid, step: pps };
+      if (pps.step === pipeInfo.step + 1) nextStep = { id: pid, step: pps };
+    });
+    if (prevStep || nextStep) {
+      html += '<div style="display:flex;gap:8px;margin-top:4px;font-size:8px">';
+      if (prevStep) html += '<a href="#" class="dep-nav-link" data-node-id="' + esc(prevStep.id) + '" style="color:var(--purple)">\u2190 Step ' + prevStep.step.step + '</a>';
+      if (nextStep) html += '<a href="#" class="dep-nav-link" data-node-id="' + esc(nextStep.id) + '" style="color:var(--purple)">Step ' + nextStep.step.step + ' \u2192</a>';
+      html += '</div>';
+    }
+    html += '</div>';
+  }
+
+  // 7e. Live validation (formal bound)
+  var boundInfo = _boundNodeMap[n.id];
+  if (boundInfo) {
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title">Formal Bound: ' + esc(boundInfo.name) + '</div>';
+    var bStatColor = boundInfo.leanStatus === 'proved' ? 'var(--green)' : 'var(--cyan)';
+    html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,' + bStatColor + ' 12%,transparent);color:' + bStatColor + ';font-weight:600">' + esc(boundInfo.leanStatus) + '</span>';
+    if (boundInfo.description) html += '<div style="font-size:9px;color:var(--text2);margin:3px 0">' + esc(boundInfo.description) + '</div>';
+    if (boundInfo.bound) {
+      html += '<div style="font-size:9px;color:var(--text);font-weight:600;margin:2px 0">' + esc(boundInfo.bound.label) + '</div>';
+    }
+
+    // Show matching measurements from bundled datasets
+    var dsKey = boundInfo.dataset;
+    if (typeof PHYS_DATASETS !== 'undefined' && PHYS_DATASETS[dsKey]) {
+      var ds = PHYS_DATASETS[dsKey];
+      var matchSyms = boundInfo.matchSymbols || [];
+      var matches = (ds.entries || []).filter(function(e) {
+        return matchSyms.some(function(sym) { return e.symbol === sym || e.name.indexOf(sym) >= 0; });
+      });
+      if (matches.length > 0) {
+        html += '<div style="margin:4px 0">';
+        matches.forEach(function(m) {
+          var valStr = String(m.value);
+          if (m.uncertainty) valStr += ' \u00b1 ' + m.uncertainty;
+          if (m.unit) valStr += ' ' + m.unit;
+          var passResult = '';
+          if (boundInfo.bound && typeof checkBound === 'function') {
+            var result = checkBound(boundInfo, m);
+            var rStatus = result && result.status ? result.status : '';
+            var rColor = rStatus === 'pass' ? 'var(--green)' : rStatus === 'fail' ? 'var(--red)' : 'var(--cyan)';
+            passResult = rStatus ? '<span style="color:' + rColor + ';font-weight:600;margin-left:4px">' + (rStatus === 'pass' ? '\u2713 PASS' : rStatus === 'fail' ? '\u2717 FAIL' : esc(rStatus)) + '</span>' : '';
+          }
+          html += '<div style="font-size:9px;padding:2px 0;display:flex;align-items:center;gap:4px">';
+          html += '<span style="color:var(--text2)">' + esc(m.name) + '</span>';
+          html += '<span style="color:var(--text);font-weight:500">' + esc(valStr) + '</span>';
+          html += passResult;
+          html += '</div>';
+        });
+        html += '</div>';
+      }
+    }
+    html += '</div>';
   }
 
   // 8. References (small tags + links)
@@ -4444,6 +4692,15 @@ function renderDetail() {
         openDrawer();
         renderGraph();
       }
+    });
+  });
+
+  // Bind contradiction detector buttons
+  panel.querySelectorAll('.claim-contradiction-btn').forEach(function(el) {
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      var cid = el.getAttribute('data-claim-id');
+      if (cid && typeof launchContradiction === 'function') launchContradiction(cid);
     });
   });
 }
@@ -8325,7 +8582,7 @@ function navigateTo(viewId) {
   }
   currentView = viewId;
   syncAPP();
-  var pathMap = { graph: '/', live: '/live', learn: '/learn', data: '/data', paradigm: '/paradigm' };
+  var pathMap = { graph: '/', live: '/live', learn: '/learn', paradigm: '/paradigm' };
   history.pushState({ view: viewId }, '', pathMap[viewId]);
   document.title = VIEW_TITLES[viewId] || 'PhysProof';
   resetPollInterval();
@@ -8759,12 +9016,62 @@ var showSorryDeps = false;
 // Show proof timeline overlay
 var showTimeline = false;
 
+// Data integration: lookup maps from node.id to data-page entities
+var _claimNodeMap = null;
+var _pipelineNodeMap = null;
+var _boundNodeMap = null;
+
+function buildDataNodeMaps() {
+  if (_claimNodeMap) return;
+  _claimNodeMap = {};
+  _pipelineNodeMap = {};
+  _boundNodeMap = {};
+
+  function moduleToFile(mod) {
+    return mod.replace(/^PhysProof\./, '').split('.').join('/') + '.lean';
+  }
+
+  function findNodeByModule(mod) {
+    var filePath = moduleToFile(mod);
+    for (var i = 0; i < NODES.length; i++) {
+      var n = NODES[i];
+      if (!n.file) continue;
+      if (n.file === filePath || n.file.indexOf(filePath.replace(/\.lean$/, '')) >= 0) return n;
+    }
+    return null;
+  }
+
+  // Map claims to nodes
+  for (var i = 0; i < NARRATIVE_CLAIMS.length; i++) {
+    var c = NARRATIVE_CLAIMS[i];
+    var cn = findNodeByModule(c.leanModule);
+    if (cn) _claimNodeMap[cn.id] = c;
+  }
+
+  // Map pipeline steps to nodes
+  if (typeof MASSGAP_PIPELINE !== 'undefined') {
+    for (var j = 0; j < MASSGAP_PIPELINE.length; j++) {
+      var p = MASSGAP_PIPELINE[j];
+      var pn = findNodeByModule(p.leanModule);
+      if (pn) _pipelineNodeMap[pn.id] = p;
+    }
+  }
+
+  // Map formal bounds to nodes
+  for (var k = 0; k < FORMAL_BOUNDS.length; k++) {
+    var b = FORMAL_BOUNDS[k];
+    var bn = findNodeByModule(b.leanModule);
+    if (bn) _boundNodeMap[bn.id] = b;
+  }
+}
+
 function toggleDataMode() {
   dataViewMode = (dataViewMode === 'narrative') ? 'explorer' : 'narrative';
   history.replaceState(null, '', dataViewMode === 'explorer' ? '/data#explorer' : '/data');
   renderDataView();
 }
 
+// Data page removed — function kept for utility functions and data structures it defines
 function renderDataView() {
   var content = document.getElementById('content');
   if (!content) return;
@@ -11515,8 +11822,8 @@ function refreshFromAPI(apiKey) {
 function renderCurrentView() {
   var content = document.getElementById('content');
   if (content) {
-    content.style.overflow = (currentView === 'learn' || currentView === 'data' || currentView === 'paradigm') ? 'auto' : 'hidden';
-    content.style.padding = (currentView === 'learn' || currentView === 'data' || currentView === 'paradigm') ? '0' : '0 20px';
+    content.style.overflow = (currentView === 'learn' || currentView === 'paradigm') ? 'auto' : 'hidden';
+    content.style.padding = (currentView === 'learn' || currentView === 'paradigm') ? '0' : '0 20px';
   }
   if (currentView === 'graph') {
     renderGraphView();
@@ -11524,8 +11831,6 @@ function renderCurrentView() {
     renderLiveView();
   } else if (currentView === 'learn') {
     renderLearnView();
-  } else if (currentView === 'data') {
-    renderDataView();
   } else if (currentView === 'paradigm') {
     renderParadigmView();
   }
@@ -11732,20 +12037,7 @@ async function fetchData(retries) {
     var eventScrollTop = eventList ? eventList.scrollTop : 0;
     renderHeader();
     renderStats();
-    // Re-render guard: skip data view re-render if sorry-db unchanged
-    if (currentView === 'data' && !isFirstLoad) {
-      var existingDataView = document.querySelector('.data-view');
-      var oldHash = existingDataView ? existingDataView.getAttribute('data-view-hash') : null;
-      var sdbStats = newData && newData.state && newData.state.sorry_db && newData.state.sorry_db.stats;
-      var newHash = sdbStats ? ((sdbStats.done || 0) + '-' + (sdbStats.total || 0)) : null;
-      if (oldHash && newHash && oldHash === newHash) {
-        // Data view unchanged — skip re-render to preserve scroll position
-      } else {
-        renderCurrentView();
-      }
-    } else {
-      renderCurrentView();
-    }
+    renderCurrentView();
     if (isFirstLoad) updateToggleIcon();
     // Restore open journal entries
     Object.keys(openEntries).forEach(function(id) {
@@ -12102,8 +12394,6 @@ document.getElementById('footer').innerHTML = WHEELER_QUOTE;
 // Learn view doesn't need data — render it immediately; other views show loading
 if (currentView === 'learn') {
   renderLearnView();
-} else if (currentView === 'data') {
-  renderDataView();
 } else if (currentView === 'paradigm') {
   renderParadigmView();
 } else {

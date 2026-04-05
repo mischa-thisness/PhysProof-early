@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-04T15:59:34.635825",
+  "generated": "2026-04-04T19:10:23.455448",
   "stats": {
-    "sorry_definitions": 29,
+    "sorry_definitions": 28,
     "total_downstream_poisoned": 56,
     "critical": 1,
     "high": 3,
     "medium": 18,
-    "low": 7
+    "low": 6
   },
   "chains": [
     {
@@ -52,7 +52,7 @@
     {
       "name": "smearedWightmanFunction",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 709,
+      "line": 732,
       "kind": "def",
       "direct_users": 6,
       "downstream_poisoned": 6,
@@ -69,7 +69,7 @@
     {
       "name": "segalFieldFn",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 666,
+      "line": 664,
       "kind": "def",
       "direct_users": 4,
       "downstream_poisoned": 6,
@@ -84,7 +84,7 @@
     {
       "name": "WightmanTheory.applyFieldOps",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 691,
+      "line": 714,
       "kind": "def",
       "direct_users": 4,
       "downstream_poisoned": 4,
@@ -99,7 +99,7 @@
     {
       "name": "freeScalarField",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 678,
+      "line": 676,
       "kind": "def",
       "direct_users": 4,
       "downstream_poisoned": 4,
@@ -114,7 +114,7 @@
     {
       "name": "instCompactSimpleLieGroupSU",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3567,
+      "line": 3568,
       "kind": "instance",
       "direct_users": 3,
       "downstream_poisoned": 3,
@@ -219,7 +219,7 @@
     {
       "name": "pathVelocity",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 431,
+      "line": 483,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -279,7 +279,7 @@
     {
       "name": "wightmanFunction",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 733,
+      "line": 756,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -315,7 +315,7 @@
     {
       "name": "SOSimple",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 3637,
+      "line": 3638,
       "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -326,16 +326,6 @@
       "name": "GaugeTransformation.inv'",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
       "line": 133,
-      "kind": "def",
-      "direct_users": 0,
-      "downstream_poisoned": 0,
-      "severity": "low",
-      "direct_user_names": []
-    },
-    {
-      "name": "OS_timeSemigroup",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1263,
       "kind": "def",
       "direct_users": 0,
       "downstream_poisoned": 0,

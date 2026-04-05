@@ -1,3 +1,3 @@
-// Graph view specific styles (detail panel, legend, modals, tooltips, blueprints)
+// Graph view specific styles (detail panel, legend, modals, tooltips)
 export const GRAPH_CSS = `
 `;

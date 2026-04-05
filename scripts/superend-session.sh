@@ -8,7 +8,7 @@
 #   - Phase 0: Build gate (lake build MUST pass before anything else)
 #   - Phase A: Full 20-dimension integrity (not just Phase A's ~10)
 #   - Phase B: Calibration (difficulty + deadends + dep graph fix)
-#   - Phase F: Full regeneration (narratives + blueprints + diagrams + search index)
+#   - Phase F: Full regeneration (narratives + diagrams + search index)
 #   - Phase G: Deploy + health check (deploy dashboard + curl verify)
 #   - Phase I: Final checklist with pass/fail for every phase
 #
@@ -44,7 +44,6 @@
 #
 #   Phase F: Full regeneration
 #     - AI narratives for phases
-#     - HTML blueprints
 #     - dependency diagrams
 #     - search index rebuild
 #     - research reports from Hypothesis
@@ -711,7 +710,7 @@ fi
 # PHASE F: Full regeneration
 #
 # This is what separates superend from end — full content regeneration.
-# AI narratives, blueprints, diagrams, search index.
+# AI narratives, diagrams, search index.
 # ══════════════════════════════════════════════════════════════════════
 echo "-> Phase F: Full regeneration..."
 
@@ -721,12 +720,6 @@ echo "  Generating AI narratives..."
     python3 scripts/generate-narratives.py 2>&1 || echo "(narratives failed)"
 ) > "$TMPDIR_END/narratives" &
 PID_NARRATIVES=$!
-
-# Blueprints
-(
-    python3 scripts/generate-blueprints.py --static docs/blueprints 2>&1 || echo "(blueprints failed)"
-) > "$TMPDIR_END/blueprints" &
-PID_BLUEPRINTS=$!
 
 # Diagrams
 (
@@ -747,16 +740,12 @@ PID_SEARCH=$!
 PID_RESEARCH=$!
 
 wait $PID_NARRATIVES || true
-wait $PID_BLUEPRINTS || true
 wait $PID_DIAGRAMS   || true
 wait $PID_SEARCH     || true
 wait $PID_RESEARCH   || true
 
 NARR_OUT=$(cat "$TMPDIR_END/narratives" 2>/dev/null || echo "")
 echo "  Narratives: $(echo "$NARR_OUT" | tail -1)"
-
-BLUE_OUT=$(cat "$TMPDIR_END/blueprints" 2>/dev/null || echo "")
-echo "  Blueprints: $(echo "$BLUE_OUT" | tail -1)"
 
 DIAG_OUT=$(cat "$TMPDIR_END/diagrams" 2>/dev/null || echo "")
 echo "  Diagrams: $(echo "$DIAG_OUT" | tail -1)"
@@ -767,7 +756,7 @@ echo "  Search index: $(echo "$SEARCH_OUT" | tail -1)"
 RESEARCH_OUT=$(cat "$TMPDIR_END/research" 2>/dev/null || echo "")
 echo "  Research: $(echo "$RESEARCH_OUT" | tail -1)"
 
-mark_phase "F_regen" "PASS" "narratives + blueprints + diagrams + search + research"
+mark_phase "F_regen" "PASS" "narratives + diagrams + search + research"
 
 # ══════════════════════════════════════════════════════════════════════
 # PHASE G: Deploy + verify

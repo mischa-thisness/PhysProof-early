@@ -338,30 +338,6 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 #wheeler-essay-modal h3 { margin:0 0 4px; }
 #wheeler-essay-modal p { margin:0 0 8px; }
 #wheeler-essay-modal ol { margin-top:0; }
-.bp-title { font-size:18px; color:var(--heading-color); font-weight:700; margin:0 0 8px; }
-.bp-section { font-size:13px; color:var(--amber); font-weight:600; margin:16px 0 6px; text-transform:uppercase; letter-spacing:0.04em; }
-.bp-text { font-size:11px; color:var(--text-dim); line-height:1.6; margin:2px 0; white-space:normal; }
-.bp-bullet { font-size:11px; color:var(--text4); line-height:1.5; padding:2px 0 2px 12px; border-left:2px solid var(--border); margin:2px 0; white-space:normal; }
-.bp-bullet .bp-name { color:var(--cyan); font-size:10px; }
-.bp-inline { color:var(--cyan); font-size:10px; background:var(--bg2); padding:1px 3px; border-radius:2px; }
-.bp-spacer { height:6px; }
-.bp-divider { border-top:1px solid var(--border); margin:16px 0; }
-.bp-decl { margin:10px 0; padding:10px 12px; background:var(--bg); border-radius:6px; border-left:3px solid var(--border); }
-.bp-decl-open { border-left-color:var(--amber); }
-.bp-decl-head { display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap; }
-.bp-kind { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; }
-.bp-decl-name { font-size:13px; font-weight:600; color:var(--heading-color); font-family:monospace; }
-.bp-proved { font-size:8px; padding:2px 6px; border-radius:3px; background:color-mix(in srgb, var(--phase-4) 13%, transparent); color:var(--phase-4); font-weight:600; }
-.bp-sorry { font-size:8px; padding:2px 6px; border-radius:3px; background:color-mix(in srgb, var(--phase-2) 13%, transparent); color:var(--phase-2); font-weight:600; }
-.bp-complete { font-size:8px; padding:2px 6px; border-radius:3px; background:color-mix(in srgb, var(--gray) 13%, transparent); color:var(--text2); font-weight:600; }
-.bp-doc { font-size:11px; color:var(--text-dim); line-height:1.5; margin:4px 0; white-space:normal; }
-.bp-doc-detail { font-size:10px; color:var(--text2); margin:4px 0; }
-.bp-sig { font-size:10px; color:var(--text); background:var(--code-block-bg); padding:8px 10px; border-radius:4px; overflow-x:auto; line-height:1.5; margin:6px 0; white-space:pre-wrap; word-break:break-word; }
-.bp-open-box { margin:6px 0; padding:8px 10px; background:color-mix(in srgb, var(--phase-2) 3%, transparent); border:1px solid color-mix(in srgb, var(--phase-2) 20%, transparent); border-radius:4px; }
-.bp-diff { font-size:9px; font-weight:600; }
-.bp-strategy { font-size:10px; color:var(--green); line-height:1.5; margin-top:4px; white-space:normal; opacity:0.8; }
-.bp-ref { font-size:10px; color:var(--amber); line-height:1.4; margin-top:2px; white-space:normal; }
-.bp-desc { font-size:10px; color:var(--text4); line-height:1.4; margin-top:2px; white-space:normal; }
 .modal-body code { color:var(--green); background:var(--bg2); padding:1px 4px; border-radius:2px; }
 .workflow { margin-top: 20px; padding: 12px 0; font-size: 10px; color: var(--text3); line-height: 1.6; }
 .workflow .wf-label { color: var(--text3); font-weight: 600; }

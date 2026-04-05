@@ -1,15 +1,15 @@
 {
-  "generated": "2026-04-04T15:03:06.717375",
+  "generated": "2026-04-04T17:05:03.686014",
   "stats": {
-    "total_findings": 27,
+    "total_findings": 26,
     "critical": 0,
     "high": 0,
     "medium": 4,
     "weak": 0,
     "low": 0,
     "files_audited": 142,
-    "files_with_findings": 15,
-    "files_clean": 127,
+    "files_with_findings": 14,
+    "files_clean": 128,
     "integrity_avg": 92
   },
   "findings": [
@@ -33,13 +33,6 @@
     },
     {
       "severity": "high",
-      "tag": "statement-bug",
-      "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 801,
-      "declaration": "norm_stepApprox_outer_le"
-    },
-    {
-      "severity": "high",
       "type": "statement-bug",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
       "line": 210,
@@ -57,7 +50,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2595,
+      "line": 2675,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -355,7 +348,7 @@
       "label": "Spectral Measures",
       "phase": 1,
       "integrity": 100,
-      "findings": 1,
+      "findings": 0,
       "contagion": 0,
       "auditDate": "2026-04-04"
     },

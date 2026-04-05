@@ -386,17 +386,6 @@ export async function handleApiRequest(request, env, path, url) {
         return new Response(content, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
       }
 
-      if (path === "/api/blueprint") {
-        const filePath = url.searchParams.get("path");
-        if (!filePath) return new Response("Missing path", { status: 400, headers: apiHeaders });
-        if (!/^[a-zA-Z0-9\/_.\-]+$/.test(filePath) || filePath.includes("..")) {
-          return new Response("Invalid path", { status: 400, headers: apiHeaders });
-        }
-        const content = await env.PHYSPROOF.get("blueprint:" + filePath);
-        if (!content) return new Response("Blueprint not found", { status: 404, headers: apiHeaders });
-        return new Response(content, { headers: { ...apiHeaders, "Content-Type": "text/html; charset=utf-8" } });
-      }
-
       if (path === "/api/paper") {
         const filePath = url.searchParams.get("path");
         if (!filePath) return new Response("Missing path", { status: 400, headers: apiHeaders });
