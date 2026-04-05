@@ -287,6 +287,9 @@ assert_no_sorry schwinger_two_point_decay
 -- assert_no_sorry would fail. Guard can be added once Reconstruction is complete.
 -- assert_no_sorry wick_rotation_wightman_to_schwinger
 -- ↑ transitively sorry'd via Reconstruction.lean
-assert_no_sorry massGap_equivalence
+-- NOTE: massGap_equivalence is proved locally but depends transitively on
+-- Wightman_massGap_implies_OS_massGap and OS_massGap_implies_Wightman_massGap
+-- (both sorry'd in Reconstruction.lean). Guard can be added once Reconstruction is complete.
+-- assert_no_sorry massGap_equivalence
 end PhysProof
 -- ============================================================

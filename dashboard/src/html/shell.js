@@ -11,7 +11,7 @@ import { PAPER_CSS } from '../styles/paper.js';
 import { DATA_CSS } from '../styles/data.js';
 import { PARADIGM_CSS } from '../styles/paradigm.js';
 import { LOGO_SVG, ALFFA_SVG } from '../lib/svg-assets.js';
-import { BUNDLED_DATA, MASSGAP_PIPELINE } from '../lib/bundled-data.js';
+import { BUNDLED_DATA, MASSGAP_PIPELINE, FORMALIZATION_ECOSYSTEM, KEY_REFERENCES } from '../lib/bundled-data.js';
 import { ICON_MASS_GAP, ICON_NONLOCALITY, ICON_BEKENSTEIN, ICON_SPECTRAL, ICON_GUT, ICON_DIGITAL } from '../assets/claim-icons.js';
 
 // HTML head section (before <style> tag)
@@ -722,15 +722,16 @@ var VIEW_IDS = { '/': 'graph', '/live': 'live', '/learn': 'learn', '/paradigm': 
 // Layout coordinates (rendering concern only — kept in dashboard)
 var NODE_LAYOUT = {
   bf_syntax:{x:0,y:-3.5}, bf_interpreter:{x:1,y:-3.5}, bf_gap_detector:{x:2,y:-3.5},
-  bf_turing_complete:{x:1,y:-2.9}, bf_gap_correctness:{x:3,y:-3.5}, bf_it_from_bit:{x:4,y:-3.5},
+  register_machine:{x:0.5,y:-2.9}, bf_compiler:{x:1.5,y:-2.9},
+  bf_turing_complete:{x:1,y:-2.3}, bf_gap_correctness:{x:3,y:-3.5}, bf_it_from_bit:{x:4,y:-3.5},
   bf_bridge:{x:5,y:-3.5},
   units:{x:0,y:0}, phys_constants:{x:0,y:0.6}, convention:{x:0,y:1.2},
   unbounded_basic:{x:1,y:0}, adjoint:{x:2,y:0}, spectrum:{x:3,y:0},
-  pvm_bridge:{x:4,y:0}, spectral_measure:{x:5,y:0}, spectral_thm:{x:6,y:0},
-  stones_thm:{x:7,y:0}, semigroup:{x:1,y:0.6},
+  pvm_bridge:{x:4,y:0}, spectral_measure:{x:5,y:0}, pvm_integration:{x:5.5,y:0.6}, spectral_thm:{x:6,y:0},
+  stones_thm:{x:7,y:0}, semigroup:{x:1,y:0.6}, hille_yosida:{x:2,y:0.6},
   schwartz:{x:3,y:1.3}, tempered_dist:{x:4,y:1.3}, ovd:{x:5.5,y:1.3},
   gaussian:{x:1,y:1.3}, refl_pos:{x:2,y:1.3}, poincare:{x:0,y:1.9},
-  matrix_lie:{x:0,y:3}, compact_simple:{x:1,y:3}, representations:{x:1,y:4},
+  matrix_lie:{x:0,y:3}, special_orthogonal:{x:0.5,y:3.6}, compact_simple:{x:1,y:3}, so_connectivity:{x:1.5,y:3.6}, representations:{x:1,y:4},
   principal_bundle:{x:2,y:3}, connection:{x:3,y:3}, curvature:{x:4,y:3},
   associated_bundle:{x:2,y:4}, gauge_transform:{x:3,y:4}, hodge:{x:4,y:4},
   ym_action:{x:5,y:3}, ym_equations:{x:6,y:3},
@@ -809,6 +810,13 @@ var FALLBACK_NODES = [
   { id:"short_distance", label:"Short-Distance Agreement", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"Match perturbative predictions", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
   { id:"ope", label:"Operator Product Expansion", phase:5, status:"planned", difficulty:"medium", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Physics/QFT/Axioms/WightmanAxioms.lean", audit:true, desc:"OPE with finite coefficients", ref:"Wilson (1969)", url:"https://en.wikipedia.org/wiki/Operator_product_expansion" },
   { id:"finite_mass", label:"Finite Mass (m < \u221e)", phase:5, status:"planned", difficulty:"easy", blocks:["ym_mass_gap"], blockedBy:["leandojo_audit"], sorry:0, file:"Targets/YangMillsMassGap.lean", audit:true, desc:"Mass gap is finite", ref:"Jaffe & Witten", url:"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf" },
+  // Split-derived nodes (session 155 refactoring)
+  { id:"register_machine", label:"Register Machine", phase:0, status:"done", difficulty:"medium", blocks:["bf_compiler"], blockedBy:["bf_syntax"], sorry:0, file:"Foundations/ItFromBit/RegisterMachine.lean", desc:"Register machine instruction set and fuel-bounded execution", ref:"Boehm (1964)", url:"https://en.wikipedia.org/wiki/Register_machine" },
+  { id:"bf_compiler", label:"RM \u2192 BF Compiler", phase:0, status:"done", difficulty:"medium", blocks:["bf_turing_complete"], blockedBy:["register_machine"], sorry:0, file:"Foundations/ItFromBit/Compiler.lean", desc:"Compilation of register machine instructions to Brainfuck code", ref:"Boehm (1964)", url:"https://en.wikipedia.org/wiki/Brainfuck" },
+  { id:"hille_yosida", label:"Hille-Yosida Theorem", phase:1, status:"open", difficulty:"hard", blocks:[], blockedBy:["semigroup"], sorry:3, file:"Analysis/UnboundedOperator/HilleYosida.lean", desc:"Hille-Yosida generation theorem and Lumer-Phillips theorem for contraction semigroups", ref:"Engel & Nagel, Ch. II", url:"https://en.wikipedia.org/wiki/Hille%E2%80%93Yosida_theorem" },
+  { id:"pvm_integration", label:"PVM Integration", phase:1, status:"open", difficulty:"very-hard", blocks:["spectral_thm"], blockedBy:["spectral_measure"], sorry:2, file:"Analysis/UnboundedOperator/PVMIntegration.lean", desc:"Integration with respect to projection-valued measures \u2014 functional calculus via step approximation", ref:"Reed & Simon Vol. I, Ch. VII", url:"https://en.wikipedia.org/wiki/Projection-valued_measure" },
+  { id:"special_orthogonal", label:"SO(n) Groups", phase:2, status:"open", difficulty:"medium", blocks:["compact_simple"], blockedBy:["matrix_lie"], sorry:5, file:"Algebra/LieGroup/SpecialOrthogonalGroup.lean", desc:"Special orthogonal groups and SU(2)\u2192SO(3) double cover", ref:"Hall, Ch. 1-3", url:"https://en.wikipedia.org/wiki/Special_orthogonal_group" },
+  { id:"so_connectivity", label:"SO(n) Connectivity", phase:2, status:"open", difficulty:"hard", blocks:[], blockedBy:["compact_simple"], sorry:8, file:"Algebra/LieGroup/SOConnectivity.lean", desc:"SO(n) path-connectivity via Givens rotations and SO(3) simplicity proof", ref:"Knapp, Ch. VI", url:"https://en.wikipedia.org/wiki/Simple_Lie_group" },
   // Phase 9 (PHASE X): Simulation
   { id:"digital_physics", label:"Digital Physics Bootstrap", phase:6, status:"open", difficulty:"very-hard", blocks:["neural_verification"], blockedBy:["adjoint","associated_bundle","band_gap","bf_bridge","bf_gap_correctness","bf_gap_detector","bf_interpreter","bf_it_from_bit","bf_syntax","bf_turing_complete","bloch_theory","compact_simple","connection","continuum","convention","corr_decay","crystal_lattice","curvature","epstein_glaser","fock","free_field","gap_undecidability","gauge_transform","gaussian","haag_kastler","hamiltonian","harmonic_osc","hilbert_qm","hodge","lagrangian","lattice","lattice_gap","mass_gap_def","mass_gap_lattice","mass_gap_os","matrix_lie","maxwell","noether","os_axioms","os_recon","ovd","phys_constants","poincare","principal_bundle","pvm_bridge","refl_pos","representations","schrodinger","schwartz","semigroup","spectral_hierarchy","spectral_measure","spectral_thm","spectrum","stones_thm","tempered_dist","tight_binding","transfer","unbounded_basic","units","wightman","wilson","ym_action","ym_equations","ym_mass_gap"], blocks:["neural_verification"], sorry:1, file:"Targets/DigitalPhysicsBootstrap.lean", milestone:true, desc:"The universe is a type checker \u2014 self-referential bridge between Lean kernel reduction and physical law", relevance:"Wheeler\u2019s \u201CIt from Bit\u201D made literal. The 5 kernel reduction rules (\u03B2,\u03B4,\u03B9,\u03B6,\u03B7) ARE the machine code of physical law.", diffRationale:"Requires It from Bit + spectral theory + novel self-referential fixed-point construction.", ref:"Wheeler (1990), Landauer (1961), Curry-Howard-Lambek", url:"https://en.wikipedia.org/wiki/Digital_physics" },
   { id:"neural_verification", label:"Neural Verification Bridge", phase:6, status:"open", difficulty:"very-hard", blocks:[], blockedBy:["digital_physics","bf_it_from_bit","spectral_measure"], sorry:4, file:"Targets/NeuralVerification.lean", desc:"Verified neural networks as universal gap detectors \u2014 TorchLean-style SSA/DAG semantics extend BF gap detection to continuous certified approximation", relevance:"TorchLean (George et al. 2026) + UAT + IBP = verified neural spectral gap detection. The mass gap becomes a verified neural network output.", diffRationale:"Requires UAT formalization, IBP soundness, connection to spectral theory.", ref:"George et al. (2026), arXiv:2602.22631", url:"https://arxiv.org/abs/2602.22631" }
@@ -1235,9 +1243,7 @@ function renderHeader() {
   if (logoTooltipVisible || stracheyVisible) return;
   var navLinks = [
     { href: '/', label: 'Graph', id: 'graph', tip: 'Dependency graph of all proof targets' },
-    { href: '/paradigm', label: 'Paradigm', id: 'paradigm', tip: 'Empirically-certified formal physics methodology' },
     { href: '/live', label: 'Live', id: 'live', tip: 'Real-time session activity feed' },
-    { href: '/learn', label: 'Learn', id: 'learn', tip: 'Diagrams and documents about the project' },
   ];
   var syncHtml = '';
   var isRecent = false;
@@ -1285,8 +1291,6 @@ function renderHeader() {
   }
   tabBar.innerHTML = '<a href="/" class="bottom-tab-item' + (currentView === 'graph' ? ' active' : '') + '" data-nav="graph">'
     + '<span class="bottom-tab-icon">&#9638;</span><span>Graph</span></a>'
-    + '<a href="/paradigm" class="bottom-tab-item' + (currentView === 'paradigm' ? ' active' : '') + '" data-nav="paradigm">'
-    + '<span class="bottom-tab-icon">&#9672;</span><span>Paradigm</span></a>'
     + '<a href="/live" class="bottom-tab-item' + (currentView === 'live' ? ' active' : '') + '" data-nav="live">'
     + '<span class="bottom-tab-icon">&#9656;</span><span>Live</span></a>'
     + '<a class="bottom-tab-item' + (currentView === 'journals' ? ' active' : '') + '" data-nav="journals">'
@@ -1369,8 +1373,8 @@ function renderHeaderHtml(navHtml) {
     + '<p><strong>Open dot (right) = \u201CIt\u201D</strong> \u2014 Represents physics, physical reality. It\u2019s hollow because reality is what the formalization reaches toward but doesn\u2019t claim to <em>be</em>. The line meets it from outside without penetrating the interior \u2014 foundational physics is the target, not the starting material. The openness also signals the empirical: physics always has room for the next observation to reshape the structure.</p>'
     + '<p><strong>The gapped turnstile</strong> \u2014 The two horizontal bars form a broken turnstile symbol (\u22A2), which in logic and type theory means \u201Cproves\u201D or \u201Cthe context entails the term.\u201D The gap between them serves double duty:</p>'
     + '<p>\u2022 It\u2019s the <strong>mass gap</strong> (\u0394 > 0) from the Yang-Mills problem \u2014 the spectral gap between vacuum and the first excited state, the sharpest open challenge where this program meets irreducible physics</p>'
-    + '<p>\u2022 It represents the <strong>constructive gap</strong> \u2014 the space between what type theory can currently formalize (classical gauge fields, categorical quantum mechanics) and what remains unconstructed (non-perturbative QFT, renormalization, confinement). The project lives in this gap, working to narrow it</p>'
-    + '<p><strong>The rainbow arch</strong> \u2014 The striated rainbow completing the U-loop from below is the <em>spectrum</em> \u2014 both literally (a continuous spread of wavelengths) and mathematically (spectral theory is the core machinery of the project: the mass gap is a spectral gap, a hole in the spectrum of the Hamiltonian). The six arcs trace the parallel tracks of formalization \u2014 analysis, geometry, algebra, quantum mechanics, quantum field theory, targets \u2014 converging as they bridge the constructive and the physical. The arch carries information from proof to physics and back, closing Wheeler\u2019s circuit: <em>It from Bit</em>, but also <em>Bit from It</em> \u2014 the physical world constraining and guiding what we formalize next.</p>'
+    + '<p>\u2022 It represents the <strong>constructive gap</strong> \u2014 the space between what type theory has formalized (spectral theory, Wightman axioms, lattice gauge fields, quantum information, causal pregeometry) and what remains unconstructed (the continuum limit, non-perturbative path integrals, the mass gap theorem itself). The project lives in this gap, 500+ proofs deep and narrowing it</p>'
+    + '<p><strong>The rainbow arch</strong> \u2014 The striated rainbow completing the U-loop from below is the <em>spectrum</em> \u2014 both literally (a continuous spread of wavelengths) and mathematically (spectral theory is the core machinery of the project: the mass gap is a spectral gap, a hole in the spectrum of the Hamiltonian). The six arcs trace the parallel tracks of formalization \u2014 analysis, geometry, computation, information, pregeometry, unification \u2014 converging as they bridge the constructive and the physical. The arch carries information from proof to physics and back, closing Wheeler\u2019s circuit: <em>It from Bit</em>, but also <em>Bit from It</em> \u2014 the physical world constraining and guiding what we formalize next.</p>'
     + '</div></div>'
     + '<a href="#" onclick="openModal(\\u0027claude-md-modal\\u0027,this);return false" title="View project instructions and conventions" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF) border-box;letter-spacing:0.5px;margin-top:-8px;position:relative;z-index:1;display:inline-block"><span style="background:linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">CLAUDE.md</span></a>'
     + '<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha" target="_blank" title="View source on SourceHut" style="position:absolute;top:-1px;left:71px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">sr.ht</a>'
@@ -1838,7 +1842,15 @@ function renderStats() {
   if (valTotalCount > 0) {
     var valColor = valPassCount === valTotalCount ? 'var(--green)' : 'var(--amber)';
     html += '<div class="pp-stat"><div class="pp-stat-value" style="color:' + valColor + '">' + valPassCount + '/' + valTotalCount + '</div><div class="pp-stat-label">validated</div></div>';
+  }
+
+  // Empirical coverage
+  var ecData = paradigmData && paradigmData.empirical_coverage;
+  if (ecData && ecData.coverage_percent != null) {
     html += sep;
+    var ecPct = Math.round(ecData.coverage_percent);
+    var ecColor = ecPct >= 50 ? 'var(--green)' : ecPct >= 25 ? 'var(--amber)' : 'var(--red)';
+    html += '<div class="pp-stat"><div class="pp-stat-value" style="color:' + ecColor + '">' + ecPct + '%</div><div class="pp-stat-label">empirical</div></div>';
   }
 
   // Stats toggle button (visible on phone only via CSS)
@@ -2212,7 +2224,8 @@ function renderGraphView() {
     fetch('/api/paradigm').then(function(r) { return r.json(); }).then(function(data) {
       if (data && !data.error) {
         paradigmData = data;
-        // Re-render graph to overlay paradigm info on phase bands
+        // Re-render stats bar (empirical coverage) + graph overlays
+        renderStats();
         if (currentView === 'graph') {
           renderGraph();
           renderDetail();
@@ -3827,33 +3840,97 @@ function renderDetail() {
   var blocksNodes = NODES.filter(function(x){return (n.blocks||[]).indexOf(x.id) >= 0;});
   var nref = n;
 
+  // Pre-fetch sorry-db records for this node (used across multiple sections)
+  var _allSorrysEarly = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
+  var _nodePathEarly = n.file ? n.file.replace(/\.lean$/, '') : '';
+  var _nodeSorrysEarly = _nodePathEarly ? _allSorrysEarly.filter(function(s) {
+    if (!s.file) return false;
+    return s.file.replace(/\.lean$/, '').indexOf(_nodePathEarly) >= 0;
+  }) : [];
+
+  // Derive aggregate fields from sorry records
+  var _nodeKinds = {};
+  var _nodeTags = {};
+  var _nodeEstLines = null;
+  var _nodeStmtOk = true;
+  var _nodeAxiomCandidate = false;
+  var _nodeMissingTC = [];
+  _nodeSorrysEarly.forEach(function(s) {
+    if (s.kind) _nodeKinds[s.kind] = (_nodeKinds[s.kind] || 0) + 1;
+    (s.tags || []).forEach(function(t) { _nodeTags[t] = true; });
+    if (s.estimated_lines && !_nodeEstLines) _nodeEstLines = s.estimated_lines;
+    if (s.statement_typechecks === false) _nodeStmtOk = false;
+    if (s.is_axiom_candidate) _nodeAxiomCandidate = true;
+    (s.missing_typeclasses || []).forEach(function(tc) { if (_nodeMissingTC.indexOf(tc) < 0) _nodeMissingTC.push(tc); });
+  });
+  var _primaryKind = null;
+  var _maxKindCount = 0;
+  for (var kk in _nodeKinds) { if (_nodeKinds[kk] > _maxKindCount) { _maxKindCount = _nodeKinds[kk]; _primaryKind = kk; } }
+  var _tagList = Object.keys(_nodeTags);
+
   var html = '<div class="detail-content">';
 
   // 1. Header: status icon + name + phase badge (one line)
   html += '<div class="detail-header">';
-  html += '<span class="detail-header-icon" style="color:'+sc+'">'+(STATUS_ICONS[n.status] || '\u25CF')+'</span>';
-  html += '<a href="#" class="detail-name paper-link" data-file="PhysProof/'+esc(n.file || '')+'" title="View mathematical paper">'+esc(n.label)+'</a>';
-  html += '<span class="detail-badge" style="background:color-mix(in srgb, '+PHASE_COLORS[n.phase]+' 13%, transparent);color:'+PHASE_COLORS[n.phase]+'">Phase '+n.phase+'</span>';
+  html += '<span class="detail-header-icon" style="color:'+sc+'" title="Current status: ' + esc(n.status) + '">'+(STATUS_ICONS[n.status] || '\u25CF')+'</span>';
+  html += '<a href="#" class="detail-name paper-link" data-file="PhysProof/'+esc(n.file || '')+'" title="View mathematical paper for ' + esc(n.label) + '">'+esc(n.label)+'</a>';
+  html += '<span class="detail-badge" style="background:color-mix(in srgb, '+PHASE_COLORS[n.phase]+' 13%, transparent);color:'+PHASE_COLORS[n.phase]+'" title="Architecture phase in the formalization roadmap">Phase '+n.phase+'</span>';
   html += '</div>';
 
-  // 2. Meta: status, difficulty, sorrys, file — all inline
+  // 2. Meta: status, difficulty, kind, sorrys, file — all inline
   html += '<div class="detail-meta">';
-  html += '<span>' + esc(n.status) + '</span>';
+  html += '<span title="Proof status: open = unproved, done = proved, stuck = attempted but blocked">' + esc(n.status) + '</span>';
   html += '<span>\u00b7</span>';
-  html += '<span>' + esc(n.difficulty) + '</span>';
+  html += '<span title="Estimated difficulty of proving this node">' + esc(n.difficulty) + '</span>';
+  if (_nodeEstLines) {
+    html += '<span style="font-size:8px;color:var(--text3)" title="Estimated lines of proof code needed">(~' + esc(String(_nodeEstLines)) + ' lines)</span>';
+  }
   html += '<span>\u00b7</span>';
+  if (_primaryKind) {
+    var _kindColors = { theorem: 'var(--cyan)', def: 'var(--purple)', instance: 'var(--amber)', lemma: 'var(--green)' };
+    var _kindHints = { theorem: 'A mathematical theorem requiring proof', def: 'A definition — sorry here means the value is undefined (contagion risk)', instance: 'A typeclass instance — sorry here silently poisons all downstream users', lemma: 'A helper lemma used by other proofs' };
+    html += '<span style="font-size:8px;padding:1px 4px;border-radius:2px;background:color-mix(in srgb,' + (_kindColors[_primaryKind] || 'var(--text3)') + ' 12%,transparent);color:' + (_kindColors[_primaryKind] || 'var(--text3)') + ';font-weight:600" title="' + esc(_kindHints[_primaryKind] || 'Declaration type: ' + _primaryKind) + '">' + esc(_primaryKind) + '</span>';
+    html += '<span>\u00b7</span>';
+  }
   if (n.status === 'done' && n.sorry === 0 && !n.axiom_count) {
-    html += '<span class="v">\u2713 proven</span>';
+    html += '<span class="v" title="All sorrys in this file have been replaced with genuine proofs">\u2713 proven</span>';
   } else if (n.status === 'done' && n.sorry === 0 && n.axiom_count > 0) {
-    html += '<span class="v">\u26A1 ' + n.axiom_count + ' axiom' + (n.axiom_count !== 1 ? 's' : '') + '</span>';
+    html += '<span class="v" title="Proved but relies on ' + n.axiom_count + ' custom axiom(s) — not pure Mathlib">\u26A1 ' + n.axiom_count + ' axiom' + (n.axiom_count !== 1 ? 's' : '') + '</span>';
   } else {
-    html += '<span>' + n.sorry + ' sorry' + (n.sorry !== 1 ? 's' : '') + '</span>';
+    html += '<span title="Number of sorry placeholders remaining in this file">' + n.sorry + ' sorry' + (n.sorry !== 1 ? 's' : '') + '</span>';
   }
   if (n.file) {
     html += '<span>\u00b7</span>';
-    html += '<a href="#" class="lean-file-link" data-file="PhysProof/'+esc(n.file)+'" title="View Lean source">'+esc((n.file||"").split("/").pop())+'</a>';
+    html += '<a href="#" class="lean-file-link" data-file="PhysProof/'+esc(n.file)+'" title="View Lean 4 source file: '+esc(n.file)+'">'+esc((n.file||"").split("/").pop())+'</a>';
   }
   html += '</div>';
+
+  // 2b. Statement/axiom warnings + tags
+  if (!_nodeStmtOk || _nodeAxiomCandidate || _tagList.length > 0) {
+    html += '<div style="display:flex;flex-wrap:wrap;gap:4px;margin:3px 0">';
+    if (!_nodeStmtOk) {
+      html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red);font-weight:600" title="The Lean statement itself does not typecheck — the type signature may be malformed or depend on missing imports">\u26A0 statement broken</span>';
+    }
+    if (_nodeAxiomCandidate) {
+      html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,var(--purple) 15%,transparent);color:var(--purple);font-weight:600" title="This sorry might be better treated as an axiom rather than proved — the statement may be unprovable or require physics input">\u2693 axiom candidate</span>';
+    }
+    _tagList.forEach(function(tag) {
+      var tagColors = { 'statement-bug': 'var(--red)', 'mathlib-blocker': 'var(--amber)', 'tautological': 'var(--warning-text)', 'definitional-rfl': 'var(--green)' };
+      var tagHints = { 'statement-bug': 'Known incorrect statement — fix before attempting proof', 'mathlib-blocker': 'Blocked by missing Mathlib infrastructure', 'tautological': 'Statement is tautologically true — may need restructuring', 'definitional-rfl': 'Provable by definitional equality (rfl)' };
+      html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,' + (tagColors[tag] || 'var(--text3)') + ' 12%,transparent);color:' + (tagColors[tag] || 'var(--text3)') + '" title="' + esc(tagHints[tag] || 'Tag: ' + tag) + '">' + esc(tag) + '</span>';
+    });
+    html += '</div>';
+  }
+
+  // 2c. Missing typeclasses warning
+  if (_nodeMissingTC.length > 0) {
+    html += '<div style="margin:3px 0;padding:3px 6px;background:color-mix(in srgb,var(--amber) 8%,var(--bg2));border-radius:3px;border-left:2px solid var(--amber)" title="These Mathlib typeclasses are needed but not available for the types used — this is why the proof is stuck">';
+    html += '<div style="font-size:8px;font-weight:600;color:var(--amber);margin-bottom:2px">Missing typeclasses</div>';
+    _nodeMissingTC.forEach(function(tc) {
+      html += '<div style="font-size:8px;color:var(--text2);padding:1px 0"><code style="font-size:8px;color:var(--cyan)">' + esc(tc) + '</code></div>';
+    });
+    html += '</div>';
+  }
 
   // Secondary links row (blueprint + lean source available from meta)
   if (n.file) {
@@ -3884,10 +3961,10 @@ function renderDetail() {
       var kolPct = kolAll.avg_density > 0 ? Math.round(kolMatch.density / kolAll.avg_density * 100) : 100;
       var kolColor = kolPct < 60 ? 'var(--green)' : kolPct < 100 ? 'var(--purple)' : 'var(--text3)';
       html += '<div class="detail-section">';
-      html += '<div class="detail-section-title">Kolmogorov density</div>';
+      html += '<div class="detail-section-title" title="Information-theoretic complexity \u2014 bytes per declaration after gzip. Lower = more elegant proofs">Kolmogorov density</div>';
       html += '<div style="display:flex;align-items:center;gap:8px;margin:4px 0">';
       html += '<span style="font-size:16px;font-weight:700;color:' + kolColor + '">' + kolMatch.density + '</span>';
-      html += '<span style="font-size:9px;color:var(--text3)">bytes/decl</span>';
+      html += '<span style="font-size:9px;color:var(--text3)" title="Bytes of gzip-compressed source code per declaration \u2014 a measure of proof density">bytes/decl</span>';
       html += '</div>';
       html += '<div style="display:flex;gap:12px;font-size:9px;color:var(--text3);margin:2px 0">';
       html += '<span>raw: ' + (kolMatch.raw / 1024).toFixed(1) + ' KB</span>';
@@ -3910,7 +3987,7 @@ function renderDetail() {
     // Tainted warning banner
     if (n.tainted) {
       html += '<div style="background:color-mix(in srgb, var(--warning-text) 12%, var(--bg2));border:1px solid var(--warning-text);border-radius:4px;padding:4px 8px;margin-bottom:6px;font-size:9px;color:var(--warning-text)">';
-      html += '\u26A0 <b>Tainted</b> — ';
+      html += '\u26A0 <b title="This node has integrity issues that compromise its proof validity">Tainted</b> — ';
       var reasons = [];
       if (n.struct_fields > 0) reasons.push(n.struct_fields + ' True placeholder field' + (n.struct_fields > 1 ? 's' : ''));
       if (n.false_done > 0) reasons.push(n.false_done + ' false-done proof' + (n.false_done > 1 ? 's' : ''));
@@ -3985,7 +4062,7 @@ function renderDetail() {
       html += '<div style="display:flex;align-items:center;gap:8px">';
       html += '<div style="width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:'+gradeColor+';background:color-mix(in srgb,'+gradeColor+' 12%,transparent);border:1px solid color-mix(in srgb,'+gradeColor+' 25%,transparent)">' + grade + '</div>';
       html += '<div>';
-      html += '<div style="font-size:10px;font-weight:600;color:var(--text)">Health Grade</div>';
+      html += '<div style="font-size:10px;font-weight:600;color:var(--text)" title="Weighted average of proof integrity and axiom health, with penalties for tainted indicators">Health Grade</div>';
       html += '<div style="font-size:8px;color:var(--text3)">Score: ' + Math.round(avgScore) + '/100';
       if (penalty > 0) html += ' (penalty: -' + penalty + ')';
       html += '</div>';
@@ -4040,7 +4117,7 @@ function renderDetail() {
     });
     if (auditFindings.length > 0) {
       html += '<div class="detail-section">';
-      html += '<div class="detail-section-title">Audit findings (' + auditFindings.length + ')</div>';
+      html += '<div class="detail-section-title">Audit findings" title="Issues found by the 22-dimension integrity audit system (' + auditFindings.length + ')</div>';
       auditFindings.forEach(function(f) {
         html += '<div class="detail-sorry">';
         html += '<div class="detail-sorry-name">' + esc(f.severity || '') + ' \u00b7 ' + esc(f.type || '') + (f.line ? ' \u00b7 L' + f.line : '') + '</div>';
@@ -4056,7 +4133,7 @@ function renderDetail() {
   // 5. Dependencies + sorrys
   if (blockedByNodes.length > 0) {
     html += '<div class="detail-section">';
-    html += '<div class="detail-section-title">Blocked by</div>';
+    html += '<div class="detail-section-title" title="Nodes that must be proved before this one can be attempted">Blocked by</div>';
     blockedByNodes.forEach(function(bn) {
       html += '<div class="detail-dep">';
       html += '<span style="color:'+STATUS_COLORS[bn.status]+'">'+(STATUS_ICONS[bn.status]||"")+'</span>';
@@ -4068,7 +4145,7 @@ function renderDetail() {
 
   if (blocksNodes.length > 0) {
     html += '<div class="detail-section">';
-    html += '<div class="detail-section-title">Unblocks</div>';
+    html += '<div class="detail-section-title" title="Nodes that are waiting on this one \u2014 proving this unblocks them">Unblocks</div>';
     blocksNodes.forEach(function(bn) {
       html += '<div class="detail-dep">';
       html += '<span style="color:'+STATUS_COLORS[bn.status]+'">'+(STATUS_ICONS[bn.status]||"")+'</span>';
@@ -4087,12 +4164,23 @@ function renderDetail() {
     });
     if (fileSorrys.length > 0) {
       html += '<div class="detail-section">';
-      html += '<div class="detail-section-title">Open sorrys (' + fileSorrys.length + ')</div>';
+      html += '<div class="detail-section-title" title="Sorry placeholders in this file that still need genuine proofs">Open sorrys (' + fileSorrys.length + ')</div>';
       fileSorrys.forEach(function(s) {
         html += '<div class="detail-sorry">';
-        html += '<span class="detail-sorry-name">' + esc(s.name || 'unknown') + '</span>';
+        var _sKind2 = s.kind ? '<span style="font-size:7px;padding:0 3px;border-radius:2px;background:var(--bg2);color:var(--text3);margin-left:4px" title="Declaration type: ' + esc(s.kind) + '">' + esc(s.kind) + '</span>' : '';
+        html += '<span class="detail-sorry-name">' + esc(s.name || 'unknown') + _sKind2 + '</span>';
         if (s.description) html += '<div class="detail-sorry-desc">' + renderInline(s.description) + '</div>';
-        if (s.goal_state) html += '<div class="detail-goal-state"><div class="detail-goal-state-label">Goal State</div><pre class="detail-goal-state-code">' + esc(s.goal_state) + '</pre></div>';
+        if (s.reference) html += '<div style="font-size:8px;color:var(--text3);margin-top:1px" title="Literature reference for this sorry"><span style="color:var(--cyan)">\u2139</span> ' + esc(s.reference) + '</div>';
+        if (s.missing_typeclasses && s.missing_typeclasses.length > 0) {
+          html += '<div style="margin-top:2px;padding:2px 4px;background:color-mix(in srgb,var(--amber) 8%,var(--bg2));border-radius:2px" title="Mathlib typeclasses needed but not available \u2014 this is a concrete blocker">';
+          html += '<span style="font-size:7px;font-weight:600;color:var(--amber)">missing:</span> ';
+          s.missing_typeclasses.forEach(function(tc) { html += '<code style="font-size:7px;color:var(--cyan);margin-right:4px">' + esc(tc) + '</code>'; });
+          html += '</div>';
+        }
+        if (s.is_axiom_candidate) {
+          html += '<div style="font-size:8px;color:var(--purple);margin-top:1px" title="This sorry might be better treated as an axiom \u2014 may require physics input or be unprovable from Mathlib alone">\u2693 axiom candidate</div>';
+        }
+        if (s.goal_state) html += '<div class="detail-goal-state"><div class="detail-goal-state-label" title="The Lean 4 proof goal \u2014 what needs to be shown">Goal State</div><pre class="detail-goal-state-code">' + esc(s.goal_state) + '</pre></div>';
         html += '</div>';
       });
       html += '</div>';
@@ -4112,7 +4200,7 @@ function renderDetail() {
     return s.status === 'done' && s.proof_trace && s.proof_trace.proof_tactics && s.proof_trace.proof_tactics.length > 0;
   });
   if (piReplays.length > 0) {
-    html += '<div class="detail-section"><div class="detail-section-title">Proof replay</div>';
+    html += '<div class="detail-section"><div class="detail-section-title" title="Step-by-step tactic trace of how each sorry was proved \u2014 useful for learning proof patterns">Proof replay</div>';
     piReplays.forEach(function(s) {
       html += '<div style="margin-bottom:6px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span>';
       if (s.proof_trace.elapsed) html += '<span style="font-size:8px;color:var(--text3);margin-left:6px">' + esc(String(s.proof_trace.elapsed)) + 's</span>';
@@ -4139,7 +4227,7 @@ function renderDetail() {
     return (s.attempt_history && s.attempt_history.length > 0) || (s.strategy_evolution && s.strategy_evolution.length > 0);
   });
   if (piAttempts.length > 0) {
-    html += '<div class="detail-section"><div class="detail-section-title">Attempt history</div>';
+    html += '<div class="detail-section"><div class="detail-section-title" title="Record of all proof attempts across sessions \u2014 what strategies were tried and why they succeeded or failed">Attempt history</div>';
     piAttempts.forEach(function(s) {
       var entries = (s.attempt_history || []).concat(s.strategy_evolution || []);
       if (entries.length === 0) return;
@@ -4192,7 +4280,7 @@ function renderDetail() {
       var bc = cpC[0];
       var cpMs = ['ym_mass_gap', 'digital_physics', 'grand_unification', 'pregeometry_target'];
       var cpHit = bc.some(function(id) { return cpMs.indexOf(id) >= 0; });
-      html += '<div class="detail-section"><div class="detail-section-title">Critical path' + (cpHit ? ' \u2B50' : '') + ' <span style="font-size:8px;color:var(--text3)">' + bc.length + ' hop' + (bc.length !== 1 ? 's' : '') + '</span></div>';
+      html += '<div class="detail-section"><div class="detail-section-title" title="Longest chain of dependent nodes leading to a millennium prize target">Critical path' + (cpHit ? ' \u2B50' : '') + ' <span style="font-size:8px;color:var(--text3)">' + bc.length + ' hop' + (bc.length !== 1 ? 's' : '') + '</span></div>';
       html += '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:9px">';
       html += '<span style="color:var(--cyan);font-weight:600">' + esc(n.label) + '</span>';
       bc.forEach(function(bid) {
@@ -4210,7 +4298,7 @@ function renderDetail() {
     return s.status !== 'done' && (s.attempt_history && s.attempt_history.some(function(a) { var r = (a.result || '').toLowerCase(); return r === 'fail' || r === 'failure'; }));
   });
   if (piDeadEnds.length > 0) {
-    html += '<div class="detail-section"><div class="detail-section-title">Dead ends</div>';
+    html += '<div class="detail-section"><div class="detail-section-title" title="Failed proof strategies \u2014 avoid repeating these approaches">Dead ends</div>';
     piDeadEnds.forEach(function(s) {
       html += '<div style="margin-bottom:4px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span></div>';
       var fails = (s.attempt_history || []).filter(function(a) { var r = (a.result || '').toLowerCase(); return r === 'fail' || r === 'failure'; });
@@ -4227,7 +4315,7 @@ function renderDetail() {
   var piGauge = nodeSorrysPI.filter(function(s) { return s.difficulty && s.measured_difficulty; });
   if (piGauge.length > 0) {
     var piDR = { trivial: 1, easy: 2, medium: 3, hard: 4, 'very-hard': 5, very_hard: 5, research: 6 };
-    html += '<div class="detail-section"><div class="detail-section-title">Difficulty calibration</div>';
+    html += '<div class="detail-section"><div class="detail-section-title" title="Comparison of estimated vs actual difficulty \u2014 helps calibrate future estimates">Difficulty calibration</div>';
     piGauge.forEach(function(s) {
       var rr = piDR[(s.difficulty || '').toLowerCase()] || 0;
       var mr = piDR[(s.measured_difficulty || '').toLowerCase()] || 0;
@@ -4245,7 +4333,7 @@ function renderDetail() {
     var mImports = appData.mathlibImports[n.file] || [];
     if (mImports.length > 0) {
       html += '<div class="detail-section">';
-      html += '<div class="detail-section-title">Mathlib imports (' + mImports.length + ')</div>';
+      html += '<div class="detail-section-title">Mathlib imports" title="Lean 4 Mathlib library modules imported by this file \u2014 nuclear imports should be narrowed to specific submodules">Mathlib imports (' + mImports.length + ')</div>';
       mImports.forEach(function(imp) {
         var isNuclear = imp === 'Mathlib (nuclear)';
         html += '<div style="font-size:9px;padding:1px 0">';
@@ -4295,7 +4383,7 @@ function renderDetail() {
   var claimInfo = _claimNodeMap[n.id];
   if (claimInfo) {
     html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" style="color:var(--amber)">Claim: ' + esc(claimInfo.title) + '</div>';
+    html += '<div class="detail-section-title" style="color:var(--amber)" title="A scientific claim that this node contributes evidence toward">Claim: ' + esc(claimInfo.title) + '</div>';
     html += '<div style="font-size:10px;color:var(--text);font-style:italic;margin:4px 0;line-height:1.4">' + esc(claimInfo.claim) + '</div>';
 
     // Per-phase progress
@@ -4365,7 +4453,7 @@ function renderDetail() {
   var pipeInfo = _pipelineNodeMap[n.id];
   if (pipeInfo) {
     html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" style="color:var(--purple)">Pipeline Step ' + pipeInfo.step + ': ' + esc(pipeInfo.title) + '</div>';
+    html += '<div class="detail-section-title" style="color:var(--purple)" title="Step in the mass gap proof pipeline \u2014 a sequence of formalizations building toward the Yang-Mills result">Pipeline Step ' + pipeInfo.step + ': ' + esc(pipeInfo.title) + '</div>';
     var pStatColor = pipeInfo.status === 'proved' ? 'var(--green)' : pipeInfo.status === 'formalized' ? 'var(--cyan)' : 'var(--red)';
     html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,' + pStatColor + ' 12%,transparent);color:' + pStatColor + ';font-weight:600">' + esc(pipeInfo.status) + '</span>';
     if (pipeInfo.subtitle) html += '<div style="font-size:9px;color:var(--text3);font-style:italic;margin:3px 0">' + esc(pipeInfo.subtitle) + '</div>';
@@ -4408,7 +4496,7 @@ function renderDetail() {
   var boundInfo = _boundNodeMap[n.id];
   if (boundInfo) {
     html += '<div class="detail-section">';
-    html += '<div class="detail-section-title">Formal Bound: ' + esc(boundInfo.name) + '</div>';
+    html += '<div class="detail-section-title" title="A mathematically proved bound on a physical constant \u2014 compared against experimental measurements">Formal Bound: ' + esc(boundInfo.name) + '</div>';
     var bStatColor = boundInfo.leanStatus === 'proved' ? 'var(--green)' : 'var(--cyan)';
     html += '<span style="font-size:8px;padding:1px 5px;border-radius:2px;background:color-mix(in srgb,' + bStatColor + ' 12%,transparent);color:' + bStatColor + ';font-weight:600">' + esc(boundInfo.leanStatus) + '</span>';
     if (boundInfo.description) html += '<div style="font-size:9px;color:var(--text2);margin:3px 0">' + esc(boundInfo.description) + '</div>';
@@ -4460,12 +4548,17 @@ function renderDetail() {
       fileRefs = fileData.references;
     }
   }
-  if (hasRef || hasLinks || fileRefs.length > 0) {
+  if (hasRef || hasLinks || fileRefs.length > 0 || _sorryRefs.length > 0) {
     html += '<div class="detail-section">';
-    html += '<div class="detail-section-title">References</div>';
+    html += '<div class="detail-section-title" title="Academic papers, textbooks, and documentation sources for this node">References</div>';
+    // Also gather sorry-level references from sorry-db
+    var _sorryRefs = [];
+    _nodeSorrysEarly.forEach(function(sr) {
+      if (sr.reference && _sorryRefs.indexOf(sr.reference) < 0) _sorryRefs.push(sr.reference);
+    });
     if (hasRef) {
       html += '<div class="detail-ref">';
-      html += '<span class="detail-ref-tag">src</span>';
+      html += '<span class="detail-ref-tag" title="Primary source reference">src</span>';
       if (nref.url) {
         html += '<a href="'+nref.url+'" target="_blank" rel="noopener">'+esc(nref.ref)+'</a>';
       } else {
@@ -4483,13 +4576,19 @@ function renderDetail() {
     }
     fileRefs.forEach(function(ref) {
       html += '<div class="detail-ref">';
-      html += '<span class="detail-ref-tag">' + esc(ref.type) + '</span>';
+      html += '<span class="detail-ref-tag" title="Reference type">' + esc(ref.type) + '</span>';
       var linkUrl = (ref.urls && ref.urls.length > 0) ? ref.urls[0] : ref.url;
       if (linkUrl) {
         html += '<a href="' + esc(linkUrl) + '" target="_blank" rel="noopener">' + esc(ref.citation) + '</a>';
       } else {
         html += '<span>' + esc(ref.citation) + '</span>';
       }
+      html += '</div>';
+    });
+    _sorryRefs.forEach(function(sref) {
+      html += '<div class="detail-ref">';
+      html += '<span class="detail-ref-tag" title="Citation from sorry-db entry" style="background:color-mix(in srgb,var(--cyan) 15%,var(--bg2))">sorry</span>';
+      html += '<span title="Literature reference attached to a sorry in this file">' + esc(sref) + '</span>';
       html += '</div>';
     });
     html += '</div>';
@@ -4506,7 +4605,7 @@ function renderDetail() {
   var grounding = getNodeGrounding(n);
   if (grounding.length > 0) {
     html += '<div class="detail-section">';
-    html += '<div class="detail-section-title">Experimental evidence (' + grounding.length + ')</div>';
+    html += '<div class="detail-section-title">Experimental evidence" title="Real-world physics measurements (PDG/CODATA/LHC) that this formalization can be validated against">Experimental evidence (' + grounding.length + ')</div>';
     var validatedCount = 0, provedEvidenceCount = 0;
     grounding.forEach(function(g) {
       if (g.entry.status === 'validated') validatedCount++;
@@ -4570,7 +4669,7 @@ function renderDetail() {
     if (hawkingCount > 0) {
       var hawkingFiles = Object.keys(hawkingTargets).slice(0, 3);
       html += '<div class="detail-section">';
-      html += '<div class="detail-section-title" style="color:var(--amber)">Hawking radiation (' + hawkingCount + ')</div>';
+      html += '<div class="detail-section-title" style="color:var(--amber)">Hawking radiation" title="Sorrys here that block proofs in OTHER files \u2014 proving them radiates changes downstream">Hawking radiation (' + hawkingCount + ')</div>';
       html += '<div style="font-size:9px;color:var(--text2);margin-bottom:4px">'
         + hawkingCount + ' sorry' + (hawkingCount !== 1 ? 's' : '') + ' in this module block proofs in other files. '
         + 'Proving them will radiate changes downstream.</div>';
@@ -4610,7 +4709,7 @@ function renderDetail() {
     var confinedCount = Object.keys(confinedNames).length;
     if (confinedCount > 0) {
       html += '<div class="detail-section">';
-      html += '<div class="detail-section-title" style="color:var(--purple)">Confinement index: ' + confinedCount + '</div>';
+      html += '<div class="detail-section-title" style="color:var(--purple)">Confinement index" title="Open sorrys that mutually depend on each other \u2014 like QCD confinement, they must be proved together">Confinement index: ' + confinedCount + '</div>';
       html += '<div style="font-size:9px;color:var(--text2);margin-bottom:4px">'
         + confinedCount + ' open sorry' + (confinedCount !== 1 ? 's' : '') + ' are mutually dependent \\u2014 like confined quarks, '
         + 'they must be proved together, not in isolation.</div>';
@@ -6220,7 +6319,6 @@ function renderLiveView() {
   // Journal panel (left column)
   html += '<div class="main">';
 
-  // Ant trail animation removed — was 120s CSS keyframes with forced reflows
 
   html += '<div class="journal-panel">'
     + '<div class="journal-header"><span>Session journal</span>'
@@ -6365,7 +6463,6 @@ function renderLiveView() {
   html += '</div>'; // close live-container
   content.innerHTML = html;
 
-  // Ant trail layout positioning removed (ant trail was removed)
 
   // Bind event filter buttons
   var filterBtns = document.querySelectorAll('.event-filter-btn');
@@ -7114,7 +7211,47 @@ function buildNarrativeContent(data) {
     axiomHealthTransition
   );
 
-  return sec1 + sec2 + sec3 + buildTraditionCards(data) + sec4 + sec5;
+  // --- Section 6: Frontier Research ---
+  var frontierNarrative = ''
+    + '<p>'
+    + 'PhysProof does not exist in isolation. '
+    + 'A growing ecosystem of formalization projects '
+    + 'is converging on the same frontier: '
+    + 'machine-checked physics.'
+    + '</p>'
+    + '<p>'
+    + 'Douglas et al. (2026) formalized the free bosonic QFT in 4D Euclidean space. '
+    + 'PhysLean has 929 lemmas on Wick contractions. '
+    + 'Rothgang-Massot are bringing connections to Mathlib. '
+    + 'These projects are complementary, not competing '
+    + '\u2014 each covers infrastructure the others lack.'
+    + '</p>'
+    + '<p>'
+    + 'PhysProof occupies a unique position: the only project with '
+    + 'unbounded operator spectral theory, Wightman axioms as a structured '
+    + 'formalization, and the computation-physics-information triangle. '
+    + 'But honesty demands noting that this infrastructure carries '
+    + '176 active sorrys in core spectral modules '
+    + '\u2014 a well-typed blueprint, not a library of proved theorems. '
+    + 'The <code>stepApprox_convergence</code> architectural blocker '
+    + 'is on the critical path for the entire field.'
+    + '</p>'
+    + '<p>'
+    + 'Six frontier areas have been surveyed for integration. '
+    + 'Constructive QFT and confinement are highest priority. '
+    + 'General relativity and quantum gravity are tractable via '
+    + 'existing causal set and fiber bundle infrastructure. '
+    + 'The Riemann Hypothesis and Hodge Conjecture are distant \u2014 '
+    + 'number theorists and algebraic geometers own those pipelines.'
+    + '</p>';
+
+  var sec6 = buildNarrativeSection(
+    'frontier-research',
+    'The Formalization Frontier',
+    frontierNarrative
+  );
+
+  return sec1 + sec2 + sec3 + buildTraditionCards(data) + sec4 + sec5 + sec6;
 }
 
 // Code Snippet Renderer (Phase 6, Plan 03)
@@ -7211,6 +7348,81 @@ function renderAxiomHealth(data) {
 
   html += renderSparkline(data);
 
+  return html;
+}
+
+// =====================================================// Formalization Ecosystem Panel
+function renderEcosystemPanel() {
+  var eco = FORMALIZATION_ECOSYSTEM;
+  if (!eco || eco.length === 0) return '<p>No ecosystem data.</p>';
+  var html = '<div class="ecosystem-grid">';
+  for (var i = 0; i < eco.length; i++) {
+    var p = eco[i];
+    var relClass = p.relationship === 'Foundation' ? 'eco-foundation'
+      : p.relationship === 'Upstream' ? 'eco-upstream'
+      : p.relationship === 'Orthogonal' ? 'eco-orthogonal'
+      : 'eco-complementary';
+    html += '<div class="eco-card ' + relClass + '">'
+      + '<div class="eco-card-header">'
+      + '<strong>' + p.name + '</strong>'
+      + '<span class="eco-badge">' + p.relationship + '</span>'
+      + '</div>'
+      + '<div class="eco-card-focus">' + p.focus + '</div>'
+      + '<div class="eco-card-detail">' + p.detail + '</div>'
+      + '<div class="eco-card-meta">'
+      + p.assistant + (p.arxiv ? ' \u00b7 arXiv:' + p.arxiv : '') + ' \u00b7 ' + p.year
+      + '</div>'
+      + '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+// =====================================================// Key References Panel
+function renderReferencesPanel() {
+  var refs = KEY_REFERENCES;
+  if (!refs || refs.length === 0) return '<p>No references.</p>';
+
+  // Group by area
+  var areas = {};
+  var areaOrder = ['constructive-qft', 'confinement', 'lattice-qcd', 'bell-tests',
+                   'formalization', 'general-relativity', 'quantum-gravity',
+                   'yang-mills', 'information-physics'];
+  var areaLabels = {
+    'constructive-qft': 'Constructive QFT',
+    'confinement': 'Confinement',
+    'lattice-qcd': 'Lattice QCD',
+    'bell-tests': 'Bell Tests',
+    'formalization': 'Formalization',
+    'general-relativity': 'General Relativity',
+    'quantum-gravity': 'Quantum Gravity',
+    'yang-mills': 'Yang-Mills',
+    'information-physics': 'Information Physics'
+  };
+  for (var i = 0; i < refs.length; i++) {
+    var r = refs[i];
+    if (!areas[r.area]) areas[r.area] = [];
+    areas[r.area].push(r);
+  }
+  var html = '<div class="references-list">';
+  for (var a = 0; a < areaOrder.length; a++) {
+    var area = areaOrder[a];
+    if (!areas[area]) continue;
+    html += '<div class="ref-area-group">'
+      + '<h4 class="ref-area-label">' + (areaLabels[area] || area) + '</h4>';
+    for (var j = 0; j < areas[area].length; j++) {
+      var ref = areas[area][j];
+      html += '<div class="ref-entry">'
+        + '<span class="ref-authors">' + ref.authors + ' (' + ref.year + ')</span> '
+        + '<span class="ref-title">' + ref.title + '</span>';
+      if (ref.venue) html += ' <span class="ref-venue">' + ref.venue + '</span>';
+      if (ref.arxiv) html += ' <span class="ref-arxiv">[arXiv:' + ref.arxiv + ']</span>';
+      html += '<div class="ref-note">' + ref.note + '</div>'
+        + '</div>';
+    }
+    html += '</div>';
+  }
+  html += '</div>';
   return html;
 }
 
@@ -8425,6 +8637,8 @@ function renderParadigmContent(content, data) {
     + buildContentSection('Trust Hierarchy', 'trust-kernel', renderTrustHierarchy(data), 'trust-hierarchy', freshBadge)
     + buildContentSection('Empirical Coverage', 'trust-mathlib', renderCoverageMap(data), 'empirical-coverage', freshBadge)
     + buildContentSection('Axiom Health', 'trust-sorry', renderAxiomHealth(data) + renderContagionExplorer(data), 'axiom-health', freshBadge)
+    + buildContentSection('Formalization Ecosystem', 'trust-mathlib', renderEcosystemPanel(), 'formalization-ecosystem', freshBadge)
+    + buildContentSection('Key References', 'trust-proved', renderReferencesPanel(), 'key-references', freshBadge)
     + '</div>'
     + '</div>';
 
@@ -9065,211 +9279,6 @@ function buildDataNodeMaps() {
   }
 }
 
-function toggleDataMode() {
-  dataViewMode = (dataViewMode === 'narrative') ? 'explorer' : 'narrative';
-  history.replaceState(null, '', dataViewMode === 'explorer' ? '/data#explorer' : '/data');
-  renderDataView();
-}
-
-// Data page removed — function kept for utility functions and data structures it defines
-function renderDataView() {
-  var content = document.getElementById('content');
-  if (!content) return;
-
-  // Compute validation stats
-  var totalEntries = 0, formalizedCount = 0, provedCount = 0, validatedCount = 0, referencedCount = 0, plannedCount = 0, targetCount = 0;
-  Object.values(PHYS_DATASETS).forEach(function(ds) {
-    ds.entries.forEach(function(e) {
-      totalEntries++;
-      if (e.status === 'formalized') formalizedCount++;
-      else if (e.status === 'proved') provedCount++;
-      else if (e.status === 'validated') validatedCount++;
-      else if (e.status === 'referenced') referencedCount++;
-      else if (e.status === 'planned') plannedCount++;
-      else if (e.status === 'target') targetCount++;
-    });
-  });
-
-  var sorryDb = appData && appData.state && appData.state.sorry_db;
-  var stats = (sorryDb && sorryDb.stats) ? sorryDb.stats : {};
-  var phases = stats.phases || {};
-  var provedTotal = stats.done || 0;
-  var openTotal = stats.total || 0;
-  var totalSorrys = provedTotal + openTotal;
-  var pct = totalSorrys > 0 ? Math.round(100 * provedTotal / totalSorrys) : 0;
-
-  var viewHash = (sorryDb && sorryDb.stats) ? ((stats.done || 0) + '-' + (stats.total || 0)) : 'unknown';
-  var html = '<div class="data-view" data-view-hash="' + viewHash + '">';
-
-  // Hero with Mass Gap Connection on the right
-  html += '<div class="data-hero">'
-    + '<div class="data-hero-left">'
-    + '<h1 class="data-hero-title">The Physics, Proved</h1>'
-    + '<p class="data-hero-subtitle">PhysProof proves theorems about physics in Lean4, where every step is machine-checked by the Lean kernel. '
-    + 'But a correct proof is only valuable if it describes reality. This page is the bridge: it takes real experimental measurements '
-    + 'and checks them against our formally proved bounds. When a measurement falls within a proved bound, that is a '
-    + 'machine-verified prediction confirmed by nature.</p>'
-    + '<nav class="data-section-nav" aria-label="Data page sections">'
-    + '<a href="#data-claims" class="data-section-nav-link" data-scroll="data-section-claims">Claims</a>'
-    + '<a href="#data-pipeline" class="data-section-nav-link" data-scroll="data-section-pipeline">Pipeline</a>'
-    + '<a href="#data-validation" class="data-section-nav-link" data-scroll="data-card-validation">Validation</a>'
-    + '</nav>'
-    + '</div>'
-    + '<div class="data-hero-right">'
-    + '<div class="data-hero-flow-label">The Mass Gap Connection</div>'
-    + '<div class="data-mass-gap-flow">'
-    + '<div class="data-flow-step">'
-    + '<div class="data-flow-label">Lattice QCD</div>'
-    + '<div class="data-flow-value">\\u0394 \\u2248 1.71 GeV</div>'
-    + '<div class="data-flow-note">Computed numerically</div>'
-    + '</div>'
-    + '<div class="data-flow-arrow">\\u2192</div>'
-    + '<div class="data-flow-step">'
-    + '<div class="data-flow-label">PhysProof</div>'
-    + '<div class="data-flow-value">\\u0394 > 0</div>'
-    + '<div class="data-flow-note">Formally proved (target)</div>'
-    + '</div>'
-    + '<div class="data-flow-arrow">\\u2192</div>'
-    + '<div class="data-flow-step">'
-    + '<div class="data-flow-label">Proton mass</div>'
-    + '<div class="data-flow-value">938.27 MeV</div>'
-    + '<div class="data-flow-note">99% from QCD binding</div>'
-    + '</div>'
-    + '</div>'
-    + '</div>'
-    + '</div>';
-
-  // --- Two-column grid begins ---
-  html += '<div class="data-two-col">';
-
-  // === CLAIMS SECTION ===
-  html += '<div id="data-claims" class="data-card-full data-section-band data-section-claims">'
-    + '<div class="data-section-header">'
-    + '<h2 class="data-section-title">Claims</h2>'
-    + '<p class="data-section-desc">PhysProof makes six claims about the structure of reality, spanning from quantum chromodynamics to grand unification to digital physics. '
-    + 'Each card shows proof progress, experimental evidence, and what remains.</p>'
-    + '</div>';
-
-  html += '<div class="data-claims-grid">';
-  NARRATIVE_CLAIMS.forEach(function(c) {
-    html += renderClaimCard(c, sorryDb, phases);
-  });
-
-  html += '</div>'; // close data-claims-grid
-  html += '</div>'; // close data-section-band
-
-  // === PIPELINE SECTION ===
-  html += '<div id="data-pipeline" class="data-card-full data-section-band data-section-pipeline">'
-    + '<div class="data-section-header">'
-    + '<h2 class="data-section-title">Mass Gap Validation Pipeline</h2>'
-    + '<p class="data-section-desc">The Yang-Mills mass gap cannot be proved by pure mathematics alone \\u2014 it requires a constructive chain '
-    + 'from discrete lattice simulations to the continuum quantum field theory. This pipeline traces that chain through seven steps, '
-    + 'each grounded in real computational data. Each card links to its Lean module.</p>'
-    + '</div>';
-
-  html += '<div class="data-card data-card-pipeline">' + renderMassGapPipeline(sorryDb) + '</div>';
-  html += '</div>'; // close data-section-band
-
-  // === LIVE VALIDATION SECTION (datasets now consolidated into claims above) ===
-  html += '<div id="data-validation" class="data-card-full data-section-band data-section-validation">'
-    + '<div class="data-card data-card-validation">' + renderLiveValidation() + '</div>'
-    + '</div>';
-
-  html += '</div>'; // close data-two-col
-  html += '</div>'; // close data-view
-  content.innerHTML = html;
-
-  // Post-render: live validation, pipeline animation
-  if (!_liveValidationFetched) {
-    fetchAndValidate();
-  } else {
-    renderLiveValidationResults();
-  }
-  if (typeof d3 !== 'undefined') {
-    var flowContainer = document.getElementById('massgap-flow-container');
-    if (flowContainer) initMassGapAnimation(flowContainer);
-  }
-
-  // Wire event delegation
-  content.addEventListener('click', function(e) {
-    // Section nav smooth scroll
-    var scrollLink = e.target.closest('[data-scroll]');
-    if (scrollLink) {
-      e.preventDefault();
-      var targetClass = scrollLink.getAttribute('data-scroll');
-      var target = content.querySelector('.' + targetClass) || document.getElementById(scrollLink.getAttribute('href').slice(1));
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-    // Live validation fetch button
-    var liveValidateBtn = e.target.closest('.live-validate-btn');
-    if (liveValidateBtn) {
-      fetchAndValidate();
-      return;
-    }
-    // Pipeline card expand/collapse (but not when clicking footer links)
-    var pipelineCard = e.target.closest('.pipeline-card[data-pipeline-step]');
-    if (pipelineCard && !e.target.closest('.pipeline-card-footer')) {
-      var allCards = content.querySelectorAll('.pipeline-card-expanded');
-      allCards.forEach(function(c) {
-        if (c !== pipelineCard) c.classList.remove('pipeline-card-expanded');
-      });
-      pipelineCard.classList.toggle('pipeline-card-expanded');
-      return;
-    }
-    // Lean file links — use full openLeanFile (Shiki highlighting, copy button)
-    // Show in graph — navigate to graph view and select the node
-    var graphLink = e.target.closest('[data-show-in-graph]');
-    if (graphLink) {
-      e.preventDefault();
-      showInGraph(graphLink.getAttribute('data-show-in-graph'));
-      return;
-    }
-    var leanLink = e.target.closest('[data-lean-file]');
-    if (leanLink) {
-      e.preventDefault();
-      openLeanFile(leanLink.getAttribute('data-lean-file'));
-      return;
-    }
-    // API refresh buttons
-    var apiBtn = e.target.closest('.data-api-btn[data-api]');
-    if (apiBtn) {
-      refreshFromAPI(apiBtn.getAttribute('data-api'));
-      return;
-    }
-    // Paper modal links — use full openPaper (wider modal, KaTeX, theorem envs)
-    var paperLink = e.target.closest('[data-paper-file]');
-    if (paperLink) {
-      e.preventDefault();
-      openPaper(paperLink.getAttribute('data-paper-file'));
-      return;
-    }
-    // Contradiction detector
-    var contradictionBtn = e.target.closest('.contradiction-trigger');
-    if (contradictionBtn) {
-      var claimId = contradictionBtn.getAttribute('data-claim-id');
-      if (claimId) launchContradiction(claimId);
-      return;
-    }
-  });
-
-  // Wire proof expand — lazy-load KaTeX when details opened
-  content.addEventListener('toggle', function(e) {
-    var proofToggle = e.target.closest('.claim-proof-expand');
-    if (proofToggle && proofToggle.open && !proofToggle.hasAttribute('data-katex-done')) {
-      ensureKatexAutoRender(function() {
-        renderMathInElement(proofToggle, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
-          ],
-          throwOnError: false
-        });
-        proofToggle.setAttribute('data-katex-done', 'true');
-      });
-    }
-  }, true);
-}
 
 // Rich claim card — replaces scrollytelling narrative
 function resolvePhase(phases, pk) {

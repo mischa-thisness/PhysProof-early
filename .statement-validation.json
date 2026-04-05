@@ -1,10 +1,10 @@
 {
-  "generated": "2026-04-04T17:56:44.928408",
+  "generated": "2026-04-04T22:17:28.214278",
   "stats": {
-    "total": 112,
+    "total": 110,
     "likely_bug": 0,
     "suspicious": 16,
-    "valid": 96,
+    "valid": 94,
     "duplicate_sets": 0
   },
   "results": [
@@ -45,7 +45,7 @@
       "status": "open",
       "verdict": "VALID",
       "findings": [],
-      "extracted_signature": "instance instCompactSimpleLieGroupSU (n : \u2115) (hn : 2 \u2264 n) : CompactSimpleLieGroup (SpecialUnitaryGroup n) where",
+      "extracted_signature": null,
       "goal_state": null
     },
     {
@@ -65,7 +65,7 @@
       "status": "open",
       "verdict": "VALID",
       "findings": [],
-      "extracted_signature": "instance SOSimple (n : \u2115) (hn : 3 \u2264 n) (h4 : n \u2260 4) : CompactSimpleLieGroup (SpecialOrthogonalGroup n) where",
+      "extracted_signature": null,
       "goal_state": null
     },
     {
@@ -75,7 +75,7 @@
       "status": "open",
       "verdict": "VALID",
       "findings": [],
-      "extracted_signature": "theorem simply_connected (n : \u2115) (_hn : 2 \u2264 n) : SimplyConnectedSpace (SpecialUnitaryGroup n) := by",
+      "extracted_signature": null,
       "goal_state": null
     },
     {
@@ -163,7 +163,7 @@
     {
       "name": "stepApprox_convergence",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 953,
+      "line": 1044,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -173,7 +173,7 @@
     {
       "name": "integralBounded_indicatorBdd_tendsto",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-      "line": 3208,
+      "line": 3303,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -305,7 +305,7 @@
       "status": "open",
       "verdict": "VALID",
       "findings": [],
-      "extracted_signature": null,
+      "extracted_signature": "theorem norm_integralBounded_le (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_bdd : \u2203 C, \u2200 t, \u2016f t\u2016 \u2264 C) (x : H) : \u2016(E.integralBounded f hf_bdd) x\u2016 \u2264 C * \u2016x\u2016 := by",
       "goal_state": null
     },
     {
@@ -363,7 +363,7 @@
           "reason": "Spectral statement without IsSelfAdjoint/Hermitian hypothesis"
         }
       ],
-      "extracted_signature": "theorem spectralGenerator_extends (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) : G.generator.IsExtensionOf A := by",
+      "extracted_signature": null,
       "goal_state": null
     },
     {
@@ -379,7 +379,7 @@
           "reason": "Unitary group statement without continuity hypothesis"
         }
       ],
-      "extracted_signature": "theorem stones_theorem : \u2203 (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H), -- The reverse map produces a self-adjoint generator (\u2200 (G : StronglyContUnitaryGroup H), (\u03a6.symm G).val.IsSelfAdjoint) \u2227 -- The forward map's generator agrees with the original operator (\u2200 (A : { A : UnboundedOperator H // A.IsSelfAdjoint }), (\u03a6 A).generator = A.val) := by",
+      "extracted_signature": null,
       "goal_state": null
     },
     {
@@ -435,7 +435,7 @@
     {
       "name": "bitmap_nonzero_any_tail",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1337,
+      "line": 1464,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -459,7 +459,7 @@
       "status": "open",
       "verdict": "VALID",
       "findings": [],
-      "extracted_signature": "theorem haltSimulation (rm : RegisterMachine) (s : RMState rm.numRegisters) (hhalt : rmStep rm s = none) : \u2203 (nSteps : Nat) (bfFinal : BFState), BFMultiStep nSteps (compileLoopBody rm ++ [.loop (compileLoopBody rm)], mkBFState rm.numRegisters s) ([], bfFinal) := by",
+      "extracted_signature": null,
       "goal_state": null
     },
     {
@@ -469,7 +469,7 @@
       "status": "open",
       "verdict": "VALID",
       "findings": [],
-      "extracted_signature": "theorem brainfuck_simulates_register_machine (rm : RegisterMachine) (s\u2080 : RMState rm.numRegisters) (fuel : Nat) (s\u2099 : RMState rm.numRegisters) (hrun : rmRun rm s\u2080 fuel = some s\u2099) : \u2203 (n : Nat) (bfFinal : BFState), BFMultiStep n (compile rm, BFState.initial []) ([], bfFinal) := by",
+      "extracted_signature": null,
       "goal_state": null
     },
     {
@@ -525,7 +525,7 @@
     {
       "name": "pathVelocity",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 431,
+      "line": 483,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -535,7 +535,7 @@
     {
       "name": "horizontalLift_exists",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 480,
+      "line": 532,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -545,7 +545,7 @@
     {
       "name": "horizontalLift_unique",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 510,
+      "line": 562,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -555,7 +555,7 @@
     {
       "name": "parallelTransport_const_loop",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 657,
+      "line": 709,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -665,7 +665,7 @@
       "status": "open",
       "verdict": "VALID",
       "findings": [],
-      "extracted_signature": "theorem wightman_to_haagKastler {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type u} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (qft : WightmanTheory FI H) : \u2203 hk : HKTheory.{u, u}, \u2200 \u0394 : \u211d, qft.hasMassGap \u0394 \u2192 hk.hasMassGap \u0394 := by",
+      "extracted_signature": null,
       "goal_state": null
     },
     {
@@ -689,19 +689,9 @@
       "goal_state": null
     },
     {
-      "name": "OS_timeSemigroup",
-      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1263,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "noncomputable def OS_timeSemigroup (os : OSTheory) (\u03c4 : \u211d) : OS_HilbertSpace os \u2192 OS_HilbertSpace os := by",
-      "goal_state": null
-    },
-    {
       "name": "OS_timeSemigroup_c0",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1306,
+      "line": 1331,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -711,7 +701,7 @@
     {
       "name": "OS_reconstruction",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1369,
+      "line": 1394,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -721,7 +711,7 @@
     {
       "name": "OS_massGap_implies_Wightman_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1409,
+      "line": 1434,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -731,7 +721,7 @@
     {
       "name": "Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1431,
+      "line": 1456,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -741,7 +731,7 @@
     {
       "name": "Wightman_to_OS",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1464,
+      "line": 1489,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -761,7 +751,7 @@
     {
       "name": "wightmanFunction",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 733,
+      "line": 756,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -806,16 +796,6 @@
       "verdict": "VALID",
       "findings": [],
       "extracted_signature": "theorem transferMatrix_positive (L : \u2115) (\u03b2 : \u211d) (h\u03b2 : 0 < \u03b2) (\u03bc : MeasureTheory.Measure G) (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 (Fin ((d - 1) * L ^ (d - 1)) \u2192 G) \u2192 \u211d) : \u2203 (A : SpatialLatticeHilbert d L G \u2192 SpatialLatticeHilbert d L G), \u2200 (\u03c8 : SpatialLatticeHilbert d L G), transferMatrix G d L \u03b2 \u03bc temporalAction \u03c8 = A (A \u03c8) := by",
-      "goal_state": null
-    },
-    {
-      "name": "massGap_equivalence",
-      "file": "PhysProof/Physics/QFT/Constructive/WickRotation.lean",
-      "line": 250,
-      "status": "open",
-      "verdict": "VALID",
-      "findings": [],
-      "extracted_signature": "theorem massGap_equivalence {FieldIndex : Type*} [DecidableEq FieldIndex] [Fintype FieldIndex] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (wightman : WightmanTheory FieldIndex H) (os : OSTheory) (\u0394 : \u211d) (h\u0394 : 0 < \u0394) : (wightman.hasMassGap \u0394 \u2192 os.hasMassGap \u0394) \u2227 (os.hasMassGap \u0394 \u2192 wightman.hasMassGap \u0394) := by",
       "goal_state": null
     },
     {
@@ -911,7 +891,7 @@
     {
       "name": "freeScalarField",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 678,
+      "line": 676,
       "status": "open",
       "verdict": "VALID",
       "findings": [],
@@ -921,7 +901,7 @@
     {
       "name": "freeScalarField_massGap",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 989,
+      "line": 1004,
       "status": "open",
       "verdict": "VALID",
       "findings": [],

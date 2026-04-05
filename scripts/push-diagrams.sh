@@ -14,6 +14,11 @@ fi
 SYNC_KEY="${PHYSPROOF_SYNC_KEY:-$(op read 'op://Dev/PhysProof Dashboard/SYNC_KEY' 2>/dev/null || echo '')}"
 DASHBOARD_URL="${PHYSPROOF_DASH_URL:-https://physproof.thisness.us}"
 
+if [ ! -d "$DIAGRAM_DIR" ]; then
+  echo "No diagrams directory at $DIAGRAM_DIR — skipping."
+  exit 0
+fi
+
 if [ -z "$SYNC_KEY" ]; then
   echo "ERROR: SYNC_KEY not available"
   exit 1

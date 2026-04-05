@@ -1,9 +1,9 @@
 {
-  "generated": "2026-04-04T19:10:23.414174",
+  "generated": "2026-04-04T22:27:02.749615",
   "stats": {
     "total": 112,
-    "total_sorry_tokens": 148,
-    "done": 533,
+    "total_sorry_tokens": 145,
+    "done": 540,
     "vacuous": 0,
     "ready": 110,
     "blocked": 0,
@@ -18,20 +18,20 @@
       },
       "1": {
         "open": 25,
-        "done": 121,
+        "done": 123,
         "open_tokens": 28,
-        "done_tokens": 121
+        "done_tokens": 123
       },
       "2": {
         "open": 15,
-        "done": 127,
+        "done": 132,
         "open_tokens": 15,
-        "done_tokens": 127
+        "done_tokens": 132
       },
       "3": {
         "open": 26,
         "done": 82,
-        "open_tokens": 54,
+        "open_tokens": 51,
         "done_tokens": 82
       },
       "4": {
@@ -126,7 +126,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 162,
+      "line": 163,
       "name": "theorem liealgebra_simple",
       "kind": "theorem",
       "decl_name": "liealgebra_simple",
@@ -171,7 +171,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 182,
+      "line": 183,
       "name": "theorem killingForm_negative_definite",
       "kind": "theorem",
       "decl_name": "killingForm_negative_definite",
@@ -206,7 +206,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 354,
+      "line": 355,
       "name": "theorem center_finite",
       "kind": "theorem",
       "decl_name": "center_finite",
@@ -275,7 +275,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 536,
+      "line": 537,
       "name": "def HasDynkinType",
       "kind": "def",
       "decl_name": "HasDynkinType",
@@ -310,7 +310,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 561,
+      "line": 562,
       "name": "theorem compact_simple_classification",
       "kind": "theorem",
       "decl_name": "compact_simple_classification",
@@ -345,7 +345,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 602,
+      "line": 603,
       "name": "theorem lieDim_pos",
       "kind": "theorem",
       "decl_name": "lieDim_pos",
@@ -380,7 +380,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 892,
+      "line": 893,
       "name": "theorem givensRotation_orthogonal",
       "kind": "theorem",
       "decl_name": "givensRotation_orthogonal",
@@ -425,7 +425,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 935,
+      "line": 936,
       "name": "theorem givensRotation_det",
       "kind": "theorem",
       "decl_name": "givensRotation_det",
@@ -778,9 +778,9 @@
       "name": "lemma sun_center_finite",
       "kind": "lemma",
       "decl_name": "sun_center_finite",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -798,7 +798,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-04T22:17:29.718058",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -817,9 +817,9 @@
       "name": "lemma psu_simple",
       "kind": "lemma",
       "decl_name": "psu_simple",
-      "status": "open",
+      "status": "done",
       "difficulty": "trivial",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "PSU(n) = SU(n)/Z(SU(n)) is algebraically simple for n \u2265 2: it has no proper normal subgroups (not even finite/discrete ones).  This is a purely algebraic result (no topology). It follows from su(n) be",
       "strategy": "Two approaches:",
       "reference": "",
@@ -837,7 +837,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-04T22:17:29.718070",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -895,9 +895,9 @@
       "name": "instance instCompactSimpleLieGroupSU",
       "kind": "instance",
       "decl_name": "instCompactSimpleLieGroupSU",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "SU(n) is a compact simple Lie group for n >= 2.",
       "strategy": "Construct explicit non-commuting matrices in SU(n), e.g. embed SU(2) generators",
       "reference": "Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)",
@@ -911,7 +911,7 @@
         "ym_mass_gap"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-17T00:00:00",
+      "last_attempt": "2026-04-04T22:17:29.718081",
       "last_attempt_notes": "[session 51] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
@@ -930,9 +930,9 @@
       "name": "lemma son_simple",
       "kind": "lemma",
       "decl_name": "son_simple",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "SO(n) simplicity for n \u2265 5 via block embedding of SO(3).",
       "strategy": "Same as sun_simple but using SO(3) blocks in SO(n).",
       "reference": "Hall, Lie Groups, Cor. 3.47",
@@ -950,7 +950,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-04T22:17:29.718087",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -969,9 +969,9 @@
       "name": "instance SOSimple",
       "kind": "instance",
       "decl_name": "SOSimple",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "SO(n) is a compact simple Lie group for n >= 3 (and n /= 4).",
       "strategy": "Use the Lie group-Lie algebra correspondence. For representations, apply Schur's Lemma and Weyl's character formula.",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -985,7 +985,7 @@
         "ym_mass_gap"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-17T00:00:00",
+      "last_attempt": "2026-04-04T22:17:29.718093",
       "last_attempt_notes": "[session 51] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
@@ -1070,7 +1070,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 287,
+      "line": 259,
       "name": "instance instGroup",
       "kind": "instance",
       "decl_name": "instGroup",
@@ -1103,7 +1103,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 335,
+      "line": 307,
       "name": "instance inst_CompactSpace",
       "kind": "instance",
       "decl_name": "inst_CompactSpace",
@@ -1136,7 +1136,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 395,
+      "line": 367,
       "name": "theorem liealgebra_dim",
       "kind": "theorem",
       "decl_name": "liealgebra_dim",
@@ -1169,7 +1169,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 468,
+      "line": 440,
       "name": "def expMap",
       "kind": "def",
       "decl_name": "expMap",
@@ -1212,7 +1212,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 602,
+      "line": 574,
       "name": "theorem simultaneous_diag_commuting_hermitian",
       "kind": "theorem",
       "decl_name": "simultaneous_diag_commuting_hermitian",
@@ -1255,7 +1255,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 777,
+      "line": 749,
       "name": "theorem unitary_diag",
       "kind": "theorem",
       "decl_name": "unitary_diag",
@@ -1298,7 +1298,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 961,
+      "line": 933,
       "name": "lemma adjust_angles",
       "kind": "lemma",
       "decl_name": "adjust_angles",
@@ -1341,7 +1341,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1038,
+      "line": 1010,
       "name": "theorem expMap_surjective",
       "kind": "theorem",
       "decl_name": "expMap_surjective",
@@ -1374,7 +1374,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1140,
+      "line": 1112,
       "name": "theorem connected",
       "kind": "theorem",
       "decl_name": "connected",
@@ -1417,7 +1417,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1187,
+      "line": 1159,
       "name": "theorem simply_connected",
       "kind": "theorem",
       "decl_name": "simply_connected",
@@ -1450,7 +1450,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1251,
+      "line": 1223,
       "name": "theorem pauli_comm_T1_T2",
       "kind": "theorem",
       "decl_name": "pauli_comm_T1_T2",
@@ -1493,7 +1493,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1257,
+      "line": 1229,
       "name": "theorem pauli_comm_T2_T3",
       "kind": "theorem",
       "decl_name": "pauli_comm_T2_T3",
@@ -1526,7 +1526,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1274,
+      "line": 1246,
       "name": "def killingForm",
       "kind": "def",
       "decl_name": "killingForm",
@@ -1559,7 +1559,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1278,
+      "line": 1250,
       "name": "theorem killingForm_negative_definite",
       "kind": "theorem",
       "decl_name": "killingForm_negative_definite",
@@ -1599,6 +1599,72 @@
           "source": "backfill"
         }
       ]
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 1319,
+      "name": "theorem det_surjective_onto_U1",
+      "kind": "theorem",
+      "decl_name": "det_surjective_onto_U1",
+      "status": "done",
+      "difficulty": "easy",
+      "sorry_count": 0,
+      "description": "The determinant map det : U(n) \u2192 U(1) is a surjective group homomorphism. Its kernel is SU(n), giving the short exact sequence: 1 \u2192 SU(n) \u2192 U(n) \u2192 U(1) \u2192 1 as Lie groups.",
+      "strategy": "Use the Lie group-Lie algebra correspondence. For representations, apply Schur's Lemma and Weyl's character formula.",
+      "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "compact_simple",
+        "digital_physics",
+        "representations"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-15T11:23:31.872132",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+      "line": 1356,
+      "name": "def SU_into_SL",
+      "kind": "def",
+      "decl_name": "SU_into_SL",
+      "status": "done",
+      "difficulty": "medium",
+      "sorry_count": 0,
+      "description": "The inclusion SO(n) \u21aa O(n)",
+      "strategy": "Use the Lie group-Lie algebra correspondence. For representations, apply Schur's Lemma and Weyl's character formula.",
+      "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [
+        "compact_simple",
+        "digital_physics",
+        "representations"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-03-17T12:51:58.680093",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
@@ -1880,74 +1946,8 @@
       "statement_typechecks": true
     },
     {
-      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3428,
-      "name": "theorem det_surjective_onto_U1",
-      "kind": "theorem",
-      "decl_name": "det_surjective_onto_U1",
-      "status": "done",
-      "difficulty": "easy",
-      "sorry_count": 0,
-      "description": "The determinant map det : U(n) \u2192 U(1) is a surjective group homomorphism. Its kernel is SU(n), giving the short exact sequence: 1 \u2192 SU(n) \u2192 U(n) \u2192 U(1) \u2192 1 as Lie groups.",
-      "strategy": "Use the Lie group-Lie algebra correspondence. For representations, apply Schur's Lemma and Weyl's character formula.",
-      "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [
-        "compact_simple",
-        "digital_physics",
-        "representations"
-      ],
-      "attempts": 0,
-      "last_attempt": "2026-03-15T11:23:31.872132",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 3470,
-      "name": "def SU_into_SL",
-      "kind": "def",
-      "decl_name": "SU_into_SL",
-      "status": "done",
-      "difficulty": "medium",
-      "sorry_count": 0,
-      "description": "The inclusion SO(n) \u21aa O(n)",
-      "strategy": "Use the Lie group-Lie algebra correspondence. For representations, apply Schur's Lemma and Weyl's character formula.",
-      "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
-      "estimated_lines": 0,
-      "blocked_by": [],
-      "blocks": [
-        "compact_simple",
-        "digital_physics",
-        "representations"
-      ],
-      "attempts": 0,
-      "last_attempt": "2026-03-17T12:51:58.680093",
-      "last_attempt_notes": "",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 100,
+      "line": 101,
       "name": "structure LieGroupRep",
       "kind": "structure",
       "decl_name": "LieGroupRep",
@@ -1980,7 +1980,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 186,
+      "line": 187,
       "name": "theorem schurs_lemma",
       "kind": "theorem",
       "decl_name": "schurs_lemma",
@@ -2023,7 +2023,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 265,
+      "line": 266,
       "name": "theorem schurs_lemma_endo",
       "kind": "theorem",
       "decl_name": "schurs_lemma_endo",
@@ -2066,7 +2066,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 361,
+      "line": 362,
       "name": "instance lieAlgebraOfAddCommGroup",
       "kind": "instance",
       "decl_name": "lieAlgebraOfAddCommGroup",
@@ -2109,7 +2109,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 456,
+      "line": 457,
       "name": "instance lieAlgebraOfModuleC",
       "kind": "instance",
       "decl_name": "lieAlgebraOfModuleC",
@@ -2142,7 +2142,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 513,
+      "line": 514,
       "name": "def adjointRep",
       "kind": "def",
       "decl_name": "adjointRep",
@@ -2175,7 +2175,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 586,
+      "line": 587,
       "name": "def fundamentalRepSU",
       "kind": "def",
       "decl_name": "fundamentalRepSU",
@@ -2208,7 +2208,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 654,
+      "line": 655,
       "name": "def mkRotationSU",
       "kind": "def",
       "decl_name": "mkRotationSU",
@@ -2251,7 +2251,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 938,
+      "line": 939,
       "name": "theorem fundamentalRepSU_irreducible",
       "kind": "theorem",
       "decl_name": "fundamentalRepSU_irreducible",
@@ -2294,7 +2294,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 986,
+      "line": 987,
       "name": "def antiFundamentalRepSU",
       "kind": "def",
       "decl_name": "antiFundamentalRepSU",
@@ -2327,7 +2327,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1041,
+      "line": 1042,
       "name": "theorem character_conj_class",
       "kind": "theorem",
       "decl_name": "character_conj_class",
@@ -2370,7 +2370,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1093,
+      "line": 1094,
       "name": "theorem highest_weight_classification",
       "kind": "theorem",
       "decl_name": "highest_weight_classification",
@@ -2403,7 +2403,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1176,
+      "line": 1177,
       "name": "theorem character_orthogonality",
       "kind": "theorem",
       "decl_name": "character_orthogonality",
@@ -2436,7 +2436,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 1438,
+      "line": 1439,
       "name": "theorem gluonRep_dim",
       "kind": "theorem",
       "decl_name": "gluonRep_dim",
@@ -2470,6 +2470,176 @@
       "external_tracker_url": "",
       "statement_typechecks": true,
       "vacuous": false
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 2424,
+      "name": "lemma sun_center_finite",
+      "kind": "lemma",
+      "decl_name": "sun_center_finite",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "compact_simple"
+      ],
+      "blocks": [
+        "principal_bundle",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 2474,
+      "name": "lemma psu_simple",
+      "kind": "lemma",
+      "decl_name": "psu_simple",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "PSU(n) = SU(n)/Z(SU(n)) is algebraically simple for n \u2265 2: it has no proper normal subgroups (not even finite/discrete ones).  This is a purely algebraic result (no topology). It follows from su(n) be",
+      "strategy": "Two approaches:",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "compact_simple"
+      ],
+      "blocks": [
+        "principal_bundle",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 2609,
+      "name": "instance instCompactSimpleLieGroupSU",
+      "kind": "instance",
+      "decl_name": "instCompactSimpleLieGroupSU",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "SU(n) is a compact simple Lie group for n >= 2.",
+      "strategy": "IFT on matrix exponential \u2014 fully proved in operator norm topology",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "compact_simple"
+      ],
+      "blocks": [
+        "principal_bundle",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 2655,
+      "name": "lemma son_simple",
+      "kind": "lemma",
+      "decl_name": "son_simple",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "SO(n) simplicity for n \u2265 5 via block embedding of SO(3).",
+      "strategy": "Same as sun_simple but using SO(3) blocks in SO(n).",
+      "reference": "Hall, Lie Groups, Cor. 3.47",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "compact_simple"
+      ],
+      "blocks": [
+        "principal_bundle",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "line": 2679,
+      "name": "instance SOSimple",
+      "kind": "instance",
+      "decl_name": "SOSimple",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "SO(n) is a compact simple Lie group for n >= 3 (and n /= 4).",
+      "strategy": "Same IFT argument as SU(n), but over \u211d instead of \u2102.",
+      "reference": "Montgomery-Zippin, Topological Transformation Groups, Ch. 4",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "compact_simple"
+      ],
+      "blocks": [
+        "principal_bundle",
+        "ym_mass_gap"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
@@ -4106,8 +4276,74 @@
       "statement_typechecks": true
     },
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 248,
+      "name": "theorem stepApprox_convergence",
+      "kind": "theorem",
+      "decl_name": "stepApprox_convergence",
+      "status": "open",
+      "difficulty": "very-hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "(1) Add Measurable f, prove via bounded martingale convergence on dyadic",
+      "reference": "Reed & Simon Vol. I, Thm VII.2 (spectral integral convergence)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "pvm_bridge"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 2507,
+      "name": "theorem integralBounded_indicatorBdd_tendsto",
+      "kind": "theorem",
+      "decl_name": "integralBounded_indicatorBdd_tendsto",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "As N \u2192 \u221e, integralBounded(indicatorBdd f N)(x) \u2192 x.  The indicator function indicatorBdd f N converges pointwise to the constant function 1. Since integralBounded(1) = id (integralBounded_one), the in",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "pvm_bridge"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 250,
+      "line": 251,
       "name": "def generator",
       "kind": "def",
       "decl_name": "generator",
@@ -4140,7 +4376,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 559,
+      "line": 560,
       "name": "theorem semigroup_integral_identity",
       "kind": "theorem",
       "decl_name": "semigroup_integral_identity",
@@ -4183,7 +4419,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "line": 700,
+      "line": 701,
       "name": "theorem generator_isClosed",
       "kind": "theorem",
       "decl_name": "generator_isClosed",
@@ -4971,9 +5207,9 @@
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "For continuous f, use cauchySeq_stepApprox (proved below).",
       "reference": "Reed & Simon Vol. I, Thm VII.2 (spectral integral convergence)",
@@ -4990,7 +5226,7 @@
         "spectral_thm"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-04T22:17:29.718567",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -5502,9 +5738,9 @@
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "As N \u2192 \u221e, integralBounded(indicatorBdd f N)(x) \u2192 x.  The indicator function indicatorBdd f N converges pointwise to the constant function 1. Since integralBounded(1) = id (integralBounded_one), the in",
       "strategy": "Fix \u03b5 > 0. By tendsto_proj_Ico_to_id, E([-m,m))x \u2192 x. For large N,",
       "reference": "Reed & Simon Vol. I, Thm VIII.4, proof of domain density",
@@ -5521,7 +5757,7 @@
         "spectral_thm"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-04T22:17:29.718654",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6121,7 +6357,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1828,
+      "line": 1830,
       "name": "theorem resolvent_integralBounded_agree",
       "kind": "theorem",
       "decl_name": "resolvent_integralBounded_agree",
@@ -6157,7 +6393,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1902,
+      "line": 1904,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -6193,7 +6429,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2106,
+      "line": 2108,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -6229,7 +6465,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2188,
+      "line": 2190,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
@@ -6264,7 +6500,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2326,
+      "line": 2328,
       "name": "theorem norm_integralBounded_le",
       "kind": "theorem",
       "decl_name": "norm_integralBounded_le",
@@ -6300,7 +6536,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2379,
+      "line": 2383,
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_prodInd_eventually_eq",
@@ -6336,7 +6572,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2424,
+      "line": 2428,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -6371,7 +6607,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2630,
+      "line": 2634,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -6406,7 +6642,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2659,
+      "line": 2663,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -6806,7 +7042,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 918,
+      "line": 978,
       "name": "theorem spectralUnitaryGroup_inner_continuous",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_inner_continuous",
@@ -6841,7 +7077,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1083,
+      "line": 1143,
       "name": "theorem spectralGenerator_extends",
       "kind": "theorem",
       "decl_name": "spectralGenerator_extends",
@@ -6876,7 +7112,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1197,
+      "line": 1257,
       "name": "theorem spectralGenerator_restriction",
       "kind": "theorem",
       "decl_name": "spectralGenerator_restriction",
@@ -6911,7 +7147,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1297,
+      "line": 1357,
       "name": "theorem stones_theorem_forward",
       "kind": "theorem",
       "decl_name": "stones_theorem_forward",
@@ -6946,7 +7182,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1324,
+      "line": 1384,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
@@ -6981,7 +7217,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1542,
+      "line": 1602,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
@@ -7026,7 +7262,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1769,
+      "line": 1829,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -9243,6 +9479,41 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+      "line": 453,
+      "name": "theorem haltSimulation",
+      "kind": "theorem",
+      "decl_name": "haltSimulation",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "When RM halts (halt instruction or invalid PC), the",
+      "reference": "Standard compiler correctness",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "bf_syntax"
+      ],
+      "blocks": [
+        "digital_physics",
+        "gap_undecidability",
+        "kolmogorov_complexity"
+      ],
+      "attempts": 1,
+      "last_attempt": "2026-03-25T17:45:08.388862",
+      "last_attempt_notes": "[fail] Prove for both halt and invalid PC cases: FALSE as stated: rmStep=none covers invalid PC case where BF loops forever. Only haltSimulation_of_halt (explicit halt instruction) is provable",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
       "line": 498,
       "name": "def compile",
       "kind": "def",
@@ -9288,42 +9559,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 919,
-      "name": "theorem haltSimulation",
-      "kind": "theorem",
-      "decl_name": "haltSimulation",
-      "status": "open",
-      "difficulty": "hard",
-      "sorry_count": 1,
-      "description": "",
-      "strategy": "When RM halts (halt instruction or invalid PC), the",
-      "reference": "Standard compiler correctness",
-      "estimated_lines": 0,
-      "blocked_by": [
-        "bf_syntax"
-      ],
-      "blocks": [
-        "digital_physics",
-        "gap_undecidability",
-        "kolmogorov_complexity"
-      ],
-      "attempts": 1,
-      "last_attempt": "2026-03-25T17:45:08.388862",
-      "last_attempt_notes": "[fail] Prove for both halt and invalid PC cases: FALSE as stated: rmStep=none covers invalid PC case where BF loops forever. Only haltSimulation_of_halt (explicit halt instruction) is provable",
-      "tags": [],
-      "dummy_model_candidate": null,
-      "is_axiom_candidate": false,
-      "downgrade_strategy": "",
-      "universe_polymorphism": [],
-      "missing_typeclasses": [],
-      "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
-      "external_tracker_url": "",
-      "statement_typechecks": true
-    },
-    {
-      "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1052,
+      "line": 586,
       "name": "theorem bfMultiStep_bfMoveL",
       "kind": "theorem",
       "decl_name": "bfMultiStep_bfMoveL",
@@ -9368,7 +9604,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 1874,
+      "line": 1408,
       "name": "theorem dispatchPrefix_nonmatching",
       "kind": "theorem",
       "decl_name": "dispatchPrefix_nonmatching",
@@ -9413,7 +9649,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2242,
+      "line": 1776,
       "name": "theorem dispatchBlock_nonmatching",
       "kind": "theorem",
       "decl_name": "dispatchBlock_nonmatching",
@@ -9466,7 +9702,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2328,
+      "line": 1863,
       "name": "theorem dispatchPrefix_matching",
       "kind": "theorem",
       "decl_name": "dispatchPrefix_matching",
@@ -9511,7 +9747,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2551,
+      "line": 2086,
       "name": "theorem dispatchBlock_matching_halt",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_halt",
@@ -9556,7 +9792,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2746,
+      "line": 2281,
       "name": "theorem dispatchBlock_matching_inc",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_inc",
@@ -9601,7 +9837,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2932,
+      "line": 2467,
       "name": "theorem dispatchBlock_matching_inc_otherCells",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_inc_otherCells",
@@ -9638,7 +9874,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 2959,
+      "line": 2494,
       "name": "theorem dispatchBlock_matching_decBranch",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_decBranch",
@@ -9673,7 +9909,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3660,
+      "line": 3195,
       "name": "theorem dispatchBlock_matching_decBranch_otherCells",
       "kind": "theorem",
       "decl_name": "dispatchBlock_matching_decBranch_otherCells",
@@ -9710,7 +9946,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3689,
+      "line": 3224,
       "name": "theorem processAllDispatchBlocks_dec",
       "kind": "theorem",
       "decl_name": "processAllDispatchBlocks_dec",
@@ -9747,7 +9983,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 3862,
+      "line": 3397,
       "name": "theorem finalization_preserves_cell0",
       "kind": "theorem",
       "decl_name": "finalization_preserves_cell0",
@@ -9792,7 +10028,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4221,
+      "line": 3756,
       "name": "theorem singleStepSimulation",
       "kind": "theorem",
       "decl_name": "singleStepSimulation",
@@ -9827,7 +10063,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4575,
+      "line": 4110,
       "name": "theorem haltSimulation_of_halt",
       "kind": "theorem",
       "decl_name": "haltSimulation_of_halt",
@@ -9872,7 +10108,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4683,
+      "line": 4218,
       "name": "theorem multiStepSimulation",
       "kind": "theorem",
       "decl_name": "multiStepSimulation",
@@ -9909,7 +10145,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "line": 4832,
+      "line": 4367,
       "name": "theorem brainfuck_simulates_register_machine",
       "kind": "theorem",
       "decl_name": "brainfuck_simulates_register_machine",
@@ -16330,7 +16566,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 139,
+      "line": 143,
       "name": "def DoubleCone",
       "kind": "def",
       "decl_name": "DoubleCone",
@@ -16373,7 +16609,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 157,
+      "line": 161,
       "name": "def causalComplement",
       "kind": "def",
       "decl_name": "causalComplement",
@@ -16449,7 +16685,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 354,
+      "line": 358,
       "name": "def GNS_Hilbert",
       "kind": "def",
       "decl_name": "GNS_Hilbert",
@@ -16482,7 +16718,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 377,
+      "line": 381,
       "name": "def HKTheory.hasMassGap",
       "kind": "def",
       "decl_name": "HKTheory.hasMassGap",
@@ -16515,13 +16751,13 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 461,
+      "line": 554,
       "name": "theorem wightman_to_haagKastler",
       "kind": "theorem",
       "decl_name": "wightman_to_haagKastler",
       "status": "open",
       "difficulty": "hard",
-      "sorry_count": 5,
+      "sorry_count": 2,
       "description": "",
       "strategy": " \ud835\udc9c(O) = C*-algebra generated by {\u03c6(f) : supp f \u2286 O}",
       "reference": "[Haag, *Local Quantum Physics*, Ch. III](https://link.springer.com/book/10.1007/978-3-642-61458-3)",
@@ -22399,7 +22635,7 @@
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 251,
+      "line": 252,
       "name": "instance instCompactSimpleSU3",
       "kind": "instance",
       "decl_name": "instCompactSimpleSU3",
@@ -22436,7 +22672,7 @@
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 256,
+      "line": 257,
       "name": "instance instCompactSimpleSU5",
       "kind": "instance",
       "decl_name": "instCompactSimpleSU5",
@@ -22473,7 +22709,7 @@
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 294,
+      "line": 295,
       "name": "theorem grand_unified_proof_su5",
       "kind": "theorem",
       "decl_name": "grand_unified_proof_su5",
@@ -22512,7 +22748,7 @@
     },
     {
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 354,
+      "line": 355,
       "name": "theorem grand_unified_proof_spin10",
       "kind": "theorem",
       "decl_name": "grand_unified_proof_spin10",
@@ -24869,25 +25105,26 @@
           "type": "textbook"
         }
       ],
-      "axiom_count": 10,
+      "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 6
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "body": "# Matrix Lie Groups: SU(n) and SO(n)\n\n-- gemini-suggest: Propose aligning `SpecialUnitaryGroup` and `SpecialOrthogonalGroup` with `Mathlib.LinearAlgebra.UnitaryGroup` and `Mathlib.LinearAlgebra.OrthogonalGroup` while adding the `LieGroup` structure using `Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra`.\n-- STATUS: ACCEPTED \u2014 all Mathlib paths confirmed. Mathlib paths: Mathlib.LinearAlgebra.UnitaryGroup, Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra\n\nThis file defines the classical matrix Lie groups that appear in gauge theories\nand studies their basic properties as Lie groups, including the Lie algebra,\nexponential map, and key structural results.\n\n## Connection to Yang-Mills\n\nThe gauge group G of any Yang-Mills theory is a compact simple Lie group,\nand the physically relevant cases are all matrix Lie groups. SU(3) is the\ngauge group of quantum chromodynamics (QCD) -- its 8-dimensional Lie algebra\nsu(3) gives rise to 8 gluon fields. SU(2) is the weak isospin group.\nU(1) is the electromagnetic gauge group. The Killing form on the Lie algebra\n(proved negative definite here for su(n)) defines the inner product\nTr(F wedge *F) in the Yang-Mills action.\n\n## Groups defined\n\n* `SpecialUnitaryGroup` -- SU(n) = {A in GL(n,C) | A^dag A = 1, det(A) = 1}\n  - Physics: SU(2) = weak force, SU(3) = strong force (QCD)\n* `SpecialOrthogonalGroup` -- SO(n) = {A in GL(n,R) | A^T A = 1, det(A) = 1}\n  - Physics: SO(3) = SU(2)/Z_2 = spatial rotations\n\n## Relations to Mathlib\n\nMathlib has:\n- `Matrix.SpecialLinearGroup` -- SL(n, R)\n- `Matrix.unitaryGroup` -- U(n, C) = {A | A^dag A = 1}\n- `Matrix.specialOrthogonalGroup` (or similar)\n\nWe build on these and add Lie group structure where Mathlib is incomplete.",
+      "body": "# Matrix Lie Groups: SU(n), U(n), and helpers\n\n-- gemini-suggest: Propose aligning `SpecialUnitaryGroup` and `SpecialOrthogonalGroup` with `Mathlib.LinearAlgebra.UnitaryGroup` and `Mathlib.LinearAlgebra.OrthogonalGroup` while adding the `LieGroup` structure using `Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra`.\n-- STATUS: ACCEPTED -- all Mathlib paths confirmed. Mathlib paths: Mathlib.LinearAlgebra.UnitaryGroup, Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra\n\nThis file defines the special unitary group SU(n) and related structures.\nSO(n) theory is in `SpecialOrthogonalGroup.lean`.",
       "id": "matrix_lie",
       "label": "Matrix Lie Groups",
       "phase": 2,
       "difficulty": "medium",
       "blocks": [
         "compact_simple",
-        "representations"
+        "representations",
+        "special_orthogonal"
       ],
       "blockedBy": [],
-      "desc": "SU(n), SO(n), Sp(n) as matrix Lie groups with smooth manifold structure",
+      "desc": "SU(n) as a matrix Lie group with smooth manifold structure",
       "relevance": "The gauge group of Yang-Mills theory is a compact simple Lie group. SU(3) for QCD, SU(2) x U(1) for electroweak. Matrix Lie groups provide the concrete representations needed for the Yang-Mills action.",
-      "diffRationale": "Mathlib has LieGroup and LieAlgebra abstractly, plus some matrix group basics. Need to prove SU(n), SO(n) are Lie groups with correct Lie algebras. Moderate -- mostly connecting existing pieces.",
+      "diffRationale": "Mathlib has LieGroup and LieAlgebra abstractly, plus some matrix group basics. Need to prove SU(n) is a Lie group with correct Lie algebra. Moderate -- mostly connecting existing pieces.",
       "ref": "Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1-3",
       "url": "https://en.wikipedia.org/wiki/Matrix_group",
       "integrity": "100",
@@ -24903,11 +25140,6 @@
         {
           "title": "Wikipedia: Special unitary group",
           "url": "https://en.wikipedia.org/wiki/Special_unitary_group",
-          "type": "wikipedia"
-        },
-        {
-          "title": "Wikipedia: Special orthogonal group",
-          "url": "https://en.wikipedia.org/wiki/Special_orthogonal_group",
           "type": "wikipedia"
         },
         {
@@ -25015,6 +25247,88 @@
       "axiom_count": 0,
       "status": "blocked",
       "sorry_count": 1
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "body": "# SO(n) Connectivity & SO(3) Simplicity\n\nSO(n) is path-connected for all n >= 1, proved by induction using Givens\nrotation factorization and column elimination. SO(3) is simple as an abstract\ngroup: any non-trivial normal subgroup equals SO(3). These results, combined\nwith the classification infrastructure from CompactSimple, yield the\nCompactSimpleLieGroup instances for SU(n) and SO(n).\n\n## Main results\n\n* `so_connected` -- SO(n) is connected for n >= 1\n* `so3_no_proper_normal_subgroup` -- SO(3) has no proper normal subgroups\n* `instCompactSimpleLieGroupSU` -- SU(n) is compact simple for n >= 2\n* `SOSimple` -- SO(n) is compact simple for n >= 3 (n /= 4)",
+      "id": "so_connectivity",
+      "label": "SO(n) Connectivity & Simplicity",
+      "phase": 2,
+      "difficulty": "hard",
+      "blocks": [
+        "principal_bundle",
+        "ym_mass_gap"
+      ],
+      "blockedBy": [
+        "compact_simple"
+      ],
+      "desc": "SO(n) path-connectivity via Givens rotations and SO(3) simplicity proof",
+      "relevance": "SO(n) connectivity and SO(3) simplicity are key ingredients for the CompactSimpleLieGroup instances needed by the Yang-Mills mass gap theorem.",
+      "diffRationale": "The SO(3) simplicity proof is a substantial algebraic argument (~1600 lines) using eigenvalue analysis, Givens rotations, and conjugacy class structure. SO(n) connectivity uses induction via column elimination.",
+      "ref": "Br\u00f6cker & tom Dieck, Representations of Compact Lie Groups, Ch. I",
+      "url": "https://en.wikipedia.org/wiki/Rotation_group_SO(3)",
+      "integrity": "48",
+      "findings": "5",
+      "contagion": "3",
+      "auditDate": "2026-03-17",
+      "links": [
+        {
+          "title": "Wikipedia: Rotation group SO(3)",
+          "url": "https://en.wikipedia.org/wiki/Rotation_group_SO(3)",
+          "type": "wikipedia"
+        },
+        {
+          "title": "Wikipedia: Givens rotation",
+          "url": "https://en.wikipedia.org/wiki/Givens_rotation",
+          "type": "wikipedia"
+        },
+        {
+          "title": "Mathlib: SpecialOrthogonalGroup",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/SpecialLinearGroup.html",
+          "type": "mathlib"
+        }
+      ],
+      "axiom_count": 10,
+      "status": "blocked",
+      "sorry_count": 5
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+      "body": "# Special Orthogonal Groups: SO(n) and the SU(2) -> SO(3) double cover\n\nThis file defines SO(n) and proves the SU(2) double cover of SO(3).\nSee `PhysProof.Algebra.LieGroup.MatrixLieGroup` for SU(n) and helpers.",
+      "id": "special_orthogonal",
+      "label": "Special Orthogonal Groups",
+      "phase": 2,
+      "difficulty": "medium",
+      "blocks": [
+        "compact_simple"
+      ],
+      "blockedBy": [
+        "matrix_lie"
+      ],
+      "desc": "SO(n) as a matrix Lie group with the SU(2) to SO(3) double cover",
+      "relevance": "SO(3) = SU(2)/Z_2 describes spatial rotations. The double cover SU(2) -> SO(3) is fundamental for spin in quantum mechanics.",
+      "diffRationale": "Builds on SU(n) infrastructure from MatrixLieGroup.lean. The SU(2)->SO(3) double cover requires explicit construction via the adjoint representation.",
+      "ref": "Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1-3",
+      "url": "https://en.wikipedia.org/wiki/Special_orthogonal_group",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-17",
+      "links": [
+        {
+          "title": "Wikipedia: Special orthogonal group",
+          "url": "https://en.wikipedia.org/wiki/Special_orthogonal_group",
+          "type": "wikipedia"
+        },
+        {
+          "title": "Hall, Lie Groups, Lie Algebras, and Representations",
+          "url": "https://doi.org/10.1007/978-3-319-13467-3",
+          "type": "textbook"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/Distribution/OperatorValuedDistribution.lean",
@@ -25566,7 +25880,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 1
     },
     {
@@ -25640,7 +25954,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 2
     },
     {
@@ -25789,8 +26103,102 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
+      "body": "# Hille-Yosida Theorem and Lumer-Phillips Theorem\n\nThis file proves the Hille-Yosida generation theorem and the Lumer-Phillips\ntheorem, characterizing generators of C\u2080-contraction semigroups.\n\n## Main definitions\n\n* `PhysProof.yosidaApprox` \u2014 the Yosida approximation A_r = -r\u00b2R(r,A) - rI.\n\n## Main results\n\n* `PhysProof.hille_yosida_forward` \u2014 if A generates a contraction semigroup,\n  then A is closed and (0,\u221e) \u2286 \u03c1(A).\n* `PhysProof.hille_yosida` \u2014 A generates a contraction semigroup iff A is closed\n  and (0, \u221e) \u2286 \u03c1(A) with \u2016R(r,A)\u2016 <= 1/r.\n* `PhysProof.lumer_phillips` \u2014 A generates a contraction semigroup iff A is closed,\n  dissipative (Re\u27e8Ax, x\u27e9 <= 0), and Ran(A - rI) = H for some r > 0.\n\n## Physics context\n\nThe Hille-Yosida theorem is the non-unitary analog of Stone's theorem.\nIt characterizes which operators generate C\u2080-contraction semigroups via\nresolvent conditions. The Lumer-Phillips theorem gives a more practical\ncharacterization via dissipativity.\n\n## References\n\n* Engel & Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Ch. II\n* Pazy, *Semigroups of Linear Operators and Applications to PDEs*, Ch. 1",
+      "id": "hille_yosida",
+      "label": "Hille-Yosida Theorem",
+      "phase": 1,
+      "difficulty": "hard",
+      "blocks": [],
+      "blockedBy": [
+        "semigroup"
+      ],
+      "desc": "The Hille-Yosida generation theorem and Lumer-Phillips theorem for contraction semigroups",
+      "relevance": "The Hille-Yosida theorem characterizes which operators generate C\u2080-contraction semigroups via resolvent conditions. The Lumer-Phillips theorem gives a practical characterization via dissipativity. Essential for constructive QFT.",
+      "diffRationale": "Requires Yosida approximation, resolvent theory, dissipative operator theory, and exponential bounds in Banach algebras. All proved sorry-free.",
+      "ref": "Pazy, Semigroups of Linear Operators, Ch. 1",
+      "url": "https://en.wikipedia.org/wiki/Hille%E2%80%93Yosida_theorem",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-04-04",
+      "links": [
+        {
+          "title": "Hille-Yosida theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Hille%E2%80%93Yosida_theorem",
+          "type": "wiki"
+        },
+        {
+          "title": "Lumer-Phillips theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Lumer%E2%80%93Phillips_theorem",
+          "type": "wiki"
+        },
+        {
+          "title": "Resolvent formalism (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Resolvent_formalism",
+          "type": "wiki"
+        },
+        {
+          "title": "Engel & Nagel, *One-Parameter Semigroups for Linear Evolution Equations*",
+          "url": "https://doi.org/10.1007/b97696",
+          "type": "source"
+        },
+        {
+          "title": "Pazy, *Semigroups of Linear Operators and Applications to PDEs*",
+          "url": "https://doi.org/10.1007/978-1-4612-5561-1",
+          "type": "source"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "body": "# PVM Integration Infrastructure\n\nThis file defines integration with respect to projection-valued measures (PVMs).\nGiven a PVM E on a Hilbert space H:\n- `integralBounded E f` computes integral f dE for bounded f : R -> C\n- `integralUnbounded E f` extends to general f via domain truncation\n- `SpectralMeasure`, `HasMassGap`, and multi-dimensional PVM structures\n\nThe bounded integral is constructed as the norm limit of step approximations\n(dyadic Riemann sums weighted by PVM projections). The unbounded integral\nuses truncation to compacts and Cauchy sequence arguments.",
+      "id": "pvm_integration",
+      "label": "PVM Integration",
+      "phase": 1,
+      "difficulty": "very-hard",
+      "blocks": [
+        "pvm_bridge"
+      ],
+      "blockedBy": [
+        "spectral_measure"
+      ],
+      "desc": "PVM-based integration infrastructure -- functional calculus via step approximation for projection-valued measures",
+      "relevance": "Defines integralBounded and integralUnbounded for PVMs, enabling the spectral functional calculus. The bounded integral is constructed as the limit of step approximations; the unbounded integral extends to measurable f via domain truncation. This is the computational engine behind the spectral theorem and mass gap definition.",
+      "diffRationale": "Builds on PVM foundations to construct integration theory. 2 sorrys remaining: stepApprox_convergence (general bounded f convergence, needs measurability), integralBounded_indicatorBdd_tendsto (blocked by stepApprox_convergence). Continuous-f path is sorry-free via cauchySeq_stepApprox.",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-04-04",
+      "ref": "Reed & Simon Vol. I, Ch. VII",
+      "url": "https://en.wikipedia.org/wiki/Borel_functional_calculus",
+      "links": [
+        {
+          "title": "Borel functional calculus (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Borel_functional_calculus",
+          "type": "wiki"
+        },
+        {
+          "title": "Spectral theorem (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Spectral_theorem",
+          "type": "wiki"
+        },
+        {
+          "title": "Reed & Simon, *Methods of Modern Mathematical Physics* Vol. I",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "type": "source"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 2
+    },
+    {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
-      "body": "# C\u2080-Semigroups and the Hille-Yosida Theorem\n\nThis file defines strongly continuous (C\u2080) one-parameter semigroups of\nbounded operators and states the Hille-Yosida theorem characterizing\ngenerators of contraction semigroups.\n\n## Main definitions\n\n* `PhysProof.C0Semigroup` \u2014 a strongly continuous one-parameter semigroup\n  T(t) with T(0) = I and T(s+t) = T(s)T(t) for t >= 0.\n* `PhysProof.C0Semigroup.IsContraction` \u2014 \u2016T(t)\u2016 <= 1 for all t >= 0.\n* `PhysProof.C0Semigroup.growthBound` \u2014 the infimum w such that\n  \u2016T(t)\u2016 <= M e^{wt}.\n* `PhysProof.C0Semigroup.generator` \u2014 the infinitesimal generator\n  Ax = lim_{t->0+} (T(t)x - x)/t.\n\n## Main results\n\n* `generator_isClosed` \u2014 the generator of a C\u2080-semigroup is closed.\n* `hille_yosida` \u2014 A generates a contraction semigroup iff A is closed\n  and (0, \u221e) \u2286 \u03c1(A) with \u2016R(r,A)\u2016 <= 1/r.\n* `lumer_phillips` \u2014 A generates a contraction semigroup iff A is closed,\n  dissipative (Re\u27e8Ax, x\u27e9 <= 0), and Ran(A - rI) = H for some r > 0.\n\n## Physics context\n\nC\u2080-semigroups generalize unitary groups (Stone's theorem) to dissipative\nsystems. While unitary evolution U(t) = e^{-iHt} conserves probability,\nsemigroup evolution T(t) = e^{-Ht} with H >= 0 describes:\n- Heat equation evolution (diffusion)\n- Euclidean quantum field theory (Wick-rotated time)\n- Open quantum systems (Lindblad evolution)\n- Decay processes\n\nThe Hille-Yosida theorem is the non-unitary analog of Stone's theorem.\n\n## Connection to Yang-Mills\n\nIn Euclidean quantum field theory, one Wick-rotates time t -> -it to obtain\nthe heat semigroup e^{-tH} from the unitary group e^{-iHt}. The mass gap\n\u0394 > 0 implies that the semigroup e^{-tH} restricted to the orthogonal\ncomplement of the vacuum decays like e^{-\u0394t}. The Osterwalder-Schrader\nreconstruction theorem uses this Euclidean semigroup to recover the\nMinkowski QFT, making semigroup theory essential for the constructive\napproach to Yang-Mills.\n\n-- gemini-suggest: connect the `generator` definition to the self-adjoint Hamiltonians constructed via OS reconstruction to prove that they generate well-defined Euclidean contraction semigroups.\n-- STATUS: DEFERRED \u2014 requires OS reconstruction to be further along.",
+      "body": "# C\u2080-Semigroups \u2014 Core Definitions and Generator Theory\n\nThis file defines strongly continuous (C\u2080) one-parameter semigroups of\nbounded operators, the infinitesimal generator, and proves that the\ngenerator is closed and densely defined.\n\nSee `PhysProof.Analysis.UnboundedOperator.HilleYosida` for the Hille-Yosida\ngeneration theorem and the Lumer-Phillips theorem.\n\n## Main definitions\n\n* `PhysProof.C0Semigroup` \u2014 a strongly continuous one-parameter semigroup\n  T(t) with T(0) = I and T(s+t) = T(s)T(t) for t >= 0.\n* `PhysProof.C0Semigroup.IsContraction` \u2014 \u2016T(t)\u2016 <= 1 for all t >= 0.\n* `PhysProof.C0Semigroup.growthBound` \u2014 the infimum w such that\n  \u2016T(t)\u2016 <= M e^{wt}.\n* `PhysProof.C0Semigroup.generator` \u2014 the infinitesimal generator\n  Ax = lim_{t->0+} (T(t)x - x)/t.\n\n## Main results\n\n* `generator_isClosed` \u2014 the generator of a C\u2080-semigroup is closed.\n* `semigroup_integral_identity` \u2014 T(t)x - x = integral of T(s)(Ax) ds.\n* `approx_ident_in_generator_domain` \u2014 approximate identities lie in D(A).\n\n## Physics context\n\nC\u2080-semigroups generalize unitary groups (Stone's theorem) to dissipative\nsystems. While unitary evolution U(t) = e^{-iHt} conserves probability,\nsemigroup evolution T(t) = e^{-Ht} with H >= 0 describes:\n- Heat equation evolution (diffusion)\n- Euclidean quantum field theory (Wick-rotated time)\n- Open quantum systems (Lindblad evolution)\n- Decay processes\n\nThe Hille-Yosida theorem is the non-unitary analog of Stone's theorem.\n\n## Connection to Yang-Mills\n\nIn Euclidean quantum field theory, one Wick-rotates time t -> -it to obtain\nthe heat semigroup e^{-tH} from the unitary group e^{-iHt}. The mass gap\n\u0394 > 0 implies that the semigroup e^{-tH} restricted to the orthogonal\ncomplement of the vacuum decays like e^{-\u0394t}. The Osterwalder-Schrader\nreconstruction theorem uses this Euclidean semigroup to recover the\nMinkowski QFT, making semigroup theory essential for the constructive\napproach to Yang-Mills.\n\n-- gemini-suggest: connect the `generator` definition to the self-adjoint Hamiltonians constructed via OS reconstruction to prove that they generate well-defined Euclidean contraction semigroups.\n-- STATUS: DEFERRED \u2014 requires OS reconstruction to be further along.",
       "id": "semigroup",
       "label": "C\u2080-Semigroups",
       "phase": 1,
@@ -25799,9 +26207,9 @@
       "blockedBy": [
         "unbounded_basic"
       ],
-      "desc": "Strongly continuous one-parameter semigroups and the Hille-Yosida generation theorem",
-      "relevance": "C\u2080-semigroups generalize unitary groups to dissipative systems. The Hille-Yosida theorem characterizes which operators generate semigroups. Used in constructive QFT for Euclidean (imaginary time) evolution.",
-      "diffRationale": "Mathlib has no C\u2080-semigroup theory. Requires: strong continuity, infinitesimal generator, Hille-Yosida resolvent conditions, and the exponential formula. Substantial (~800 lines) but well-documented in textbooks. generator_isClosed proved modulo integral identity; 3 open sorrys remain (semigroup_integral_identity, hille_yosida, lumer_phillips). generator domain_dense proved via approximate identities (Pazy Thm 1.2.4).",
+      "desc": "Strongly continuous one-parameter semigroups \u2014 core definitions and generator theory",
+      "relevance": "C\u2080-semigroups generalize unitary groups to dissipative systems. Used in constructive QFT for Euclidean (imaginary time) evolution. The Hille-Yosida generation theorem is in HilleYosida.lean.",
+      "diffRationale": "Mathlib has no C\u2080-semigroup theory. Requires: strong continuity, infinitesimal generator, integral identity, closedness of generator. generator_isClosed proved via integral identity; generator domain_dense proved via approximate identities (Pazy Thm 1.2.4).",
       "ref": "Engel & Nagel, One-Parameter Semigroups, Ch. II",
       "url": "https://en.wikipedia.org/wiki/C0-semigroup",
       "integrity": "100",
@@ -25929,8 +26337,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 2
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -26009,7 +26417,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 16
     },
     {
@@ -26776,6 +27184,42 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/ItFromBit/Compiler.lean",
+      "body": "# BF Code Generation and Compilation\n\nThis file defines BF code generation primitives and a compiler from\nregister machines to Brainfuck programs.\n\n## Main definitions\n\n* `PhysProof.bfRight`, `bfLeft`, `bfClear`, `bfSet`, etc. -- BF code\n  generation primitives for common tape operations\n* `PhysProof.compileDispatchPrefix` -- dispatch prefix for PC matching\n* `PhysProof.compileHalt`, `compileInc`, `compileDecBranch` -- instruction\n  body compilers\n* `PhysProof.compileInstruction` -- compile a single RM instruction\n* `PhysProof.compile` -- compile a full register machine to BF",
+      "id": "bf_compiler",
+      "label": "BF Compiler",
+      "phase": 0,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "register_machine"
+      ],
+      "desc": "Compilation of register machine instructions to Brainfuck, including \\",
+      "relevance": "The compiler is the bridge between the register machine model \\",
+      "diffRationale": "Easy. Pure functions generating BF instruction lists. \\",
+      "ref": "Boehm (1964); Mueller (1993), BF Turing completeness",
+      "url": "https://en.wikipedia.org/wiki/Brainfuck",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-17",
+      "links": [
+        {
+          "title": "Brainfuck",
+          "url": "https://en.wikipedia.org/wiki/Brainfuck",
+          "type": "wiki"
+        },
+        {
+          "title": "Register machine",
+          "url": "https://en.wikipedia.org/wiki/Register_machine",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
       "body": "# GapCorrectness: BF Programs Compute `hasGap`\n\nThis file proves that the [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck)\ngap detector programs defined in `GapDetector.lean` correctly compute the\n`hasGap` function. Specifically:\n\n1. The **unary** BF program, when run on the unary encoding of a spectrum,\n   produces output that agrees with `hasGap`.\n2. The **bitmap** BF program, when run on the bitmap encoding of a spectrum,\n   produces output that agrees with `hasGap`.\n3. The two encodings **agree**: both programs produce semantically equivalent\n   results for any spectrum within the bitmap's 256-level range.\n\n## \"It from Bit\" context\n\n[Wheeler's](https://en.wikipedia.org/wiki/John_Archibald_Wheeler)\n\"[It from Bit](https://en.wikipedia.org/wiki/It_from_bit)\" thesis claims\nphysical observables reduce to binary queries. Here we formalize the\ncorrectness of that reduction: the BF programs that detect\n[spectral gaps](https://en.wikipedia.org/wiki/Spectral_gap_(physics)) are\n*provably faithful* to the mathematical definition `hasGap`. This bridges\nthe gap between the mathematical specification (does this spectrum have a\ngap?) and the computational substrate (does this BF program output 1?).\n\nThe proof technique is\n[program verification](https://en.wikipedia.org/wiki/Formal_verification)\nvia symbolic execution: trace the BF program through all possible inputs\nand show each path produces the correct output. This is analogous to\n[Hoare logic](https://en.wikipedia.org/wiki/Hoare_logic) reasoning about\nloop invariants and postconditions.\n\n## Proof decomposition\n\nThe correctness proof is factored into two independent results:\n\n1. **`gapDetectorDirect_eq_hasGap`** (proved): A simplified \"direct\" function\n   capturing the BF program's three-flag logic agrees with `hasGap`. This is\n   pure list/boolean reasoning with no BF execution.\n\n2. **`gapDetectorUnary_correct`** (sorry'd): The BF interpreter, when run on\n   the concrete gap detector program with the unary encoding, produces the\n   same result as the direct function. This requires symbolic tracing of the\n   BF interpreter.\n\n## Main results\n\n* `PhysProof.gapDetectorDirect` -- simplified direct computation matching BF logic\n* `PhysProof.gapDetectorDirect_eq_hasGap` -- the direct function equals `hasGap` (proved)\n* `PhysProof.bfRun_fuel_mono` -- fuel monotonicity for `bfRun` (proved)\n* `PhysProof.bfRunOnInput_fuel_mono` -- fuel monotonicity for `bfRunOnInput` (proved)\n* `PhysProof.gapDetectorUnary_correct` -- the unary BF program computes `hasGap`\n* `PhysProof.gapDetectorBitmap_correct` -- the bitmap BF program computes `hasGap`\n* `PhysProof.unary_bitmap_agree` -- both programs agree on bounded spectra\n\n## Connection to Yang-Mills\n\nThese correctness theorems are essential for the `it_from_bit` capstone:\nthey ensure that the BF program faithfully detects the same spectral gap\nthat appears in the [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\nproblem. Without correctness, the \"bit\" side of \"It from Bit\" would be\nmerely empirical, not formal.\n\n## Build architecture\n\nThe computationally expensive proofs (native_decide exhaustive checks,\nhigh-heartbeat simp step-throughs) are in `GapCorrectnessComputation.lean`.\nThis file contains only the logical assembly \u2014 it builds fast even when the\ncomputation file's cache is stale.",
       "id": "bf_gap_correctness",
@@ -27069,19 +27513,55 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/ItFromBit/RegisterMachine.lean",
+      "body": "# Register Machine Model\n\nThis file defines a [register machine](https://en.wikipedia.org/wiki/Register_machine)\n(RM) model -- a standard model of computation equivalent to\n[Turing machines](https://en.wikipedia.org/wiki/Turing_completeness).\n\n## Main definitions\n\n* `PhysProof.RMInstruction` -- instructions for a register machine\n  (inc, decBranch, halt)\n* `PhysProof.RegisterMachine` -- a program together with a register count\n* `PhysProof.RMState` -- machine state (program counter + register file)\n* `PhysProof.rmStep` -- single-step execution of a register machine\n* `PhysProof.rmRun` -- fuel-bounded execution\n* `PhysProof.rmTraceSmall` -- register bound invariant for BF simulation\n\n## References\n\n* Boehm (1964), \"On a Family of Turing Machines and the Related Programming\n  Language\"\n* Jones (1997), \"Computability and Complexity from a Programming Perspective\",\n  Chapter 3\n* Turing (1936), \"On Computable Numbers, with an Application to the\n  Entscheidungsproblem\"",
+      "id": "register_machine",
+      "label": "Register Machine",
+      "phase": 0,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "bf_syntax"
+      ],
+      "desc": "Register machine model (Minsky machine) with fuel-bounded execution, \\",
+      "relevance": "Register machines are Turing-equivalent; compiling them to BF \\",
+      "diffRationale": "Easy. Straightforward definitions and a recursive executor. \\",
+      "ref": "Boehm (1964); Mueller (1993), BF Turing completeness",
+      "url": "https://en.wikipedia.org/wiki/Register_machine",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-03-17",
+      "links": [
+        {
+          "title": "Register machine",
+          "url": "https://en.wikipedia.org/wiki/Register_machine",
+          "type": "wiki"
+        },
+        {
+          "title": "Minsky machine",
+          "url": "https://en.wikipedia.org/wiki/Counter_machine",
+          "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-      "body": "# Brainfuck is Turing Complete\n\nThis file defines a [register machine](https://en.wikipedia.org/wiki/Register_machine)\n(RM) model -- a standard model of computation equivalent to\n[Turing machines](https://en.wikipedia.org/wiki/Turing_completeness) -- and\nstates that [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck) can simulate\nany register machine. The simulation proceeds by compiling RM instructions\ninto BF instruction sequences that encode register values as tape regions.\n\n## Main definitions\n\n* `PhysProof.RMInstruction` -- instructions for a register machine\n  (inc, decBranch, halt)\n* `PhysProof.RegisterMachine` -- a program together with a register count\n* `PhysProof.RMState` -- machine state (program counter + register file)\n* `PhysProof.rmStep` -- single-step execution of a register machine\n* `PhysProof.rmRun` -- fuel-bounded execution\n\n## Main results\n\n* `PhysProof.compile` -- compiles a register machine to a BF program\n* `PhysProof.brainfuck_simulates_register_machine` -- (sorry'd) correctness\n  of the compilation\n\n## \"It from Bit\" context\n\n[Turing completeness](https://en.wikipedia.org/wiki/Turing_completeness) is\nthe computational universality half of the\n\"[it from bit](https://en.wikipedia.org/wiki/It_from_bit)\" bridge: if BF can\nsimulate any register machine, it can compute any computable function.\nCombined with the gap detector, this shows that checking for spectral gaps\nis within the reach of a minimal binary-tape language.\n\nThe [Church-Turing thesis](https://en.wikipedia.org/wiki/Church%E2%80%93Turing_thesis)\nasserts that any effectively computable function is computable by a Turing\nmachine. Since BF simulates register machines (which are Turing-equivalent),\nBF captures all of computation -- including spectral gap detection.\n\n## Connection to Yang-Mills\n\nTuring completeness is what makes the spectral gap\n[undecidability result](https://arxiv.org/abs/1502.04573) possible: the\nencoding of the [halting problem](https://en.wikipedia.org/wiki/Halting_problem)\ninto lattice Hamiltonians relies on computational universality. BF's Turing\ncompleteness means the\n[Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\ncalculation is, in principle, within its reach -- even if in practice\nundecidability limits what any program can determine.",
+      "body": "# Brainfuck is Turing Complete -- Simulation Proofs\n\nThis file contains the simulation infrastructure and correctness proofs\nestablishing that [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck) can\nsimulate any [register machine](https://en.wikipedia.org/wiki/Register_machine).\nThe register machine model and compiler are defined in `RegisterMachine.lean`\nand `Compiler.lean` respectively.\n\n## Main results\n\n* `PhysProof.singleStepSimulation` -- one RM step corresponds to one BF\n  loop iteration\n* `PhysProof.multiStepSimulation` -- induction on fuel composing single steps\n* `PhysProof.brainfuck_simulates_register_machine_from_zero` -- the main\n  simulation theorem\n\n## \"It from Bit\" context\n\n[Turing completeness](https://en.wikipedia.org/wiki/Turing_completeness) is\nthe computational universality half of the\n\"[it from bit](https://en.wikipedia.org/wiki/It_from_bit)\" bridge: if BF can\nsimulate any register machine, it can compute any computable function.\nCombined with the gap detector, this shows that checking for spectral gaps\nis within the reach of a minimal binary-tape language.\n\n## Connection to Yang-Mills\n\nTuring completeness is what makes the spectral gap\n[undecidability result](https://arxiv.org/abs/1502.04573) possible: the\nencoding of the [halting problem](https://en.wikipedia.org/wiki/Halting_problem)\ninto lattice Hamiltonians relies on computational universality.",
       "id": "bf_turing_complete",
       "label": "Turing Completeness",
       "phase": 0,
       "difficulty": "hard",
       "blocks": [],
       "blockedBy": [
-        "bf_syntax"
+        "bf_compiler"
       ],
-      "desc": "Register machine model and compilation to BF, establishing BF as a \\",
+      "desc": "Simulation infrastructure and proofs establishing BF as a \\",
       "relevance": "Turing completeness means BF can simulate any computation -- \\",
-      "diffRationale": "Hard. The register machine model is easy. The compilation \\",
+      "diffRationale": "Hard. The simulation theorem requires detailed tape-region \\",
       "ref": "Boehm (1964); Mueller (1993), BF Turing completeness",
       "url": "https://en.wikipedia.org/wiki/Turing_completeness",
       "integrity": "100",
@@ -29739,7 +30219,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "body": "# Haag-Kastler Axioms (Algebraic Quantum Field Theory)\n\n## Research by Gemini\n\n**What it is:** Focuses entirely on the *algebras* of local observables assigned to different regions of spacetime, bypassing operator-valued distributions altogether.\n\n**Role in PhysProof:** While Wightman takes an analytic approach, Haag-Kastler takes an algebraic category-theory approach. Lean 4's strong algebraic systems (like nets of von Neumann algebras) might make aspects of Haag-Kastler easier to formulate.\n\nThe Haag-Kastler axioms (also called AQFT) reformulate quantum field theory\nin purely algebraic terms: instead of field operators phi(x) acting on a\nHilbert space, one assigns a C*-algebra A(O) of observables to each open\nregion O of Minkowski spacetime. The net O -> A(O) encodes both the causal\nstructure and the quantum nature of the theory.\n\nThis framework has several advantages over the Wightman approach:\n- **Gauge invariance** is built in: only gauge-invariant observables appear.\n- **Superselection sectors** emerge naturally from inequivalent representations\n  of the net (the DHR theory of Doplicher, Haag, and Roberts).\n- **Haag's theorem** shows that the interaction picture fails for relativistic\n  QFT -- AQFT avoids this by never relying on a fixed Fock representation.\n\nThe Haag-Kastler and Wightman frameworks are related but not equivalent:\nunder suitable regularity conditions (Wightman -> Borchers -> Haag-Kastler),\na Wightman theory gives rise to a local net, and conversely a net with\nsufficiently nice properties yields Wightman fields.\n\n## The Haag-Kastler axioms\n\n**HK1 -- Isotony:** If O_1 c O_2 then A(O_1) embeds into A(O_2).\n**HK2 -- Locality (Einstein causality):** Spacelike-separated algebras commute.\n**HK3 -- Covariance:** The Poincare group acts by automorphisms on the net.\n**HK4 -- Vacuum:** A Poincare-invariant state omega on the quasilocal algebra.\n**HK5 -- Spectrum condition:** Positive energy in the GNS representation of omega.\n\n## Main definitions\n\n- `LocalAlgebraNet`    : a net of C*-algebras indexed by open regions, with\n                         embeddings into a global quasilocal algebra\n- `HKTheory`           : structure packaging all 5 HK axioms with real types\n- `GNS_Hilbert`        : GNS Hilbert space from Mathlib's `PositiveLinearMap.GNS`\n- `HKTheory.hasMassGap`: mass gap as exponential decay of vacuum correlations\n\n## Sorry status\n\n- `GNS_Hilbert`: no sorry (delegates to Mathlib's GNS construction)\n- `hasMassGap`: fully defined, no sorry\n- `wightman_to_haagKastler`: 5 sorry tokens remaining (down from 6):\n  - `locality`: Hard \u2014 B(H) net overestimate; needs sub-C*-algebras\n  - `poincareAction`: Medium \u2014 BLOCKER for 2 downstream sorrys. Needs group\n    homomorphism property on WightmanTheory.poincareRep (surjectivity)\n  - `vacuum_invariant`: Medium \u2014 blocked by poincareAction\n  - `spectralCondition`: Easy \u2014 blocked by poincareAction \u2192 vacuum_invariant\n  - mass gap preservation: Hard \u2014 needs Kallen-Lehmann representation\n  - `action_compatible`: PROVED (trivial for B(H) net with id embeddings)\n- `HKTheory` fields: all have real types (no `True` placeholders)\n- All other theorems (petzRecoveryBound_*, clustering_squared_bound,\n  massGap_information_bridge): fully proved",
+      "body": "# Haag-Kastler Axioms (Algebraic Quantum Field Theory)\n\n## Research by Gemini\n\n**What it is:** Focuses entirely on the *algebras* of local observables assigned to different regions of spacetime, bypassing operator-valued distributions altogether.\n\n**Role in PhysProof:** While Wightman takes an analytic approach, Haag-Kastler takes an algebraic category-theory approach. Lean 4's strong algebraic systems (like nets of von Neumann algebras) might make aspects of Haag-Kastler easier to formulate.\n\nThe Haag-Kastler axioms (also called AQFT) reformulate quantum field theory\nin purely algebraic terms: instead of field operators phi(x) acting on a\nHilbert space, one assigns a C*-algebra A(O) of observables to each open\nregion O of Minkowski spacetime. The net O -> A(O) encodes both the causal\nstructure and the quantum nature of the theory.\n\nThis framework has several advantages over the Wightman approach:\n- **Gauge invariance** is built in: only gauge-invariant observables appear.\n- **Superselection sectors** emerge naturally from inequivalent representations\n  of the net (the DHR theory of Doplicher, Haag, and Roberts).\n- **Haag's theorem** shows that the interaction picture fails for relativistic\n  QFT -- AQFT avoids this by never relying on a fixed Fock representation.\n\nThe Haag-Kastler and Wightman frameworks are related but not equivalent:\nunder suitable regularity conditions (Wightman -> Borchers -> Haag-Kastler),\na Wightman theory gives rise to a local net, and conversely a net with\nsufficiently nice properties yields Wightman fields.\n\n## The Haag-Kastler axioms\n\n**HK1 -- Isotony:** If O_1 c O_2 then A(O_1) embeds into A(O_2).\n**HK2 -- Locality (Einstein causality):** Spacelike-separated algebras commute.\n**HK3 -- Covariance:** The Poincare group acts by automorphisms on the net.\n**HK4 -- Vacuum:** A Poincare-invariant state omega on the quasilocal algebra.\n**HK5 -- Spectrum condition:** Positive energy in the GNS representation of omega.\n\n## Main definitions\n\n- `LocalAlgebraNet`    : a net of C*-algebras indexed by open regions, with\n                         embeddings into a global quasilocal algebra\n- `HKTheory`           : structure packaging all 5 HK axioms with real types\n- `GNS_Hilbert`        : GNS Hilbert space from Mathlib's `PositiveLinearMap.GNS`\n- `HKTheory.hasMassGap`: mass gap as exponential decay of vacuum correlations\n\n## Sorry status\n\n- `GNS_Hilbert`: no sorry (delegates to Mathlib's GNS construction)\n- `hasMassGap`: fully defined, no sorry\n- `wightman_to_haagKastler`: 2 sorry tokens remaining (down from 5):\n  - `locality`: Hard \u2014 B(H) net overestimate; needs sub-C*-algebras\n  - mass gap preservation: Hard \u2014 needs Kallen-Lehmann representation\n  - `poincareAction`: PROVED \u2014 uses Unitary.conjStarAlgAut from Mathlib\n  - `vacuum_invariant`: PROVED \u2014 via vacuumFunctional_conj_invariant\n  - `spectralCondition`: PROVED \u2014 special case of vacuum_invariant\n  - `action_compatible`: PROVED (trivial for B(H) net with id embeddings)\n- Helper lemmas (no sorry):\n  - `poincareRep_adjoint_eq_inv`: U(g)\u2020 = U(g\u207b\u00b9)\n  - `poincareRep_mem_unitary`: U(g) \u2208 unitary(B(H))\n  - `poincareRepUnitary`: U(g) as element of unitary submonoid\n  - `vacuumFunctional_conj_invariant`: \u27e8\u03a9, U(g)AU(g)\u2020\u03a9\u27e9 = \u27e8\u03a9, A\u03a9\u27e9\n- `HKTheory` fields: all have real types (no `True` placeholders)\n- All other theorems (petzRecoveryBound_*, clustering_squared_bound,\n  massGap_information_bridge): fully proved",
       "id": "haag_kastler",
       "label": "Haag-Kastler AQFT",
       "phase": 3,
@@ -29813,7 +30293,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 5
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
@@ -32119,7 +32599,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "ready",
       "sorry_count": 1
     },
     {

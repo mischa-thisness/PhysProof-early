@@ -1399,4 +1399,104 @@ export const PARADIGM_CSS = `
     padding: 16px 12px;
   }
 }
+
+/* Ecosystem Panel */
+.ecosystem-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.eco-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border-left: 3px solid var(--text3);
+}
+.eco-card.eco-complementary { border-left-color: var(--accent); }
+.eco-card.eco-foundation { border-left-color: var(--trust-kernel, #6366f1); }
+.eco-card.eco-upstream { border-left-color: var(--trust-mathlib, #06b6d4); }
+.eco-card.eco-orthogonal { border-left-color: var(--text3); }
+.eco-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.eco-card-header strong {
+  font-size: 13px;
+  color: var(--text1);
+}
+.eco-badge {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--surface2, var(--bg2));
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.eco-card-focus {
+  font-size: 12px;
+  color: var(--text2);
+  margin-bottom: 4px;
+}
+.eco-card-detail {
+  font-size: 11px;
+  color: var(--text3);
+  line-height: 1.5;
+  margin-bottom: 4px;
+}
+.eco-card-meta {
+  font-size: 10px;
+  color: var(--text3);
+  font-family: var(--mono);
+}
+
+/* References Panel */
+.references-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ref-area-group {
+  margin-bottom: 4px;
+}
+.ref-area-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--border);
+}
+.ref-entry {
+  padding: 4px 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.ref-authors {
+  color: var(--text1);
+  font-weight: 600;
+}
+.ref-title {
+  color: var(--text2);
+  font-style: italic;
+}
+.ref-venue {
+  color: var(--text3);
+}
+.ref-arxiv {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+.ref-note {
+  font-size: 10px;
+  color: var(--text3);
+  margin-top: 2px;
+  line-height: 1.4;
+}
 `;

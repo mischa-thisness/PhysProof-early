@@ -138,9 +138,10 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — 21-dimension integrity system, audit script details, build-gated linters, known findings, resolved issues
 - **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)** — Dashboard operations, smoke test, deploy pipeline, live feed emit protocol (event types + examples)
 - **[docs/GOTCHAS.md](docs/GOTCHAS.md)** — Lean4/Mathlib pitfalls, PhysProof-specific traps, physics formalization gotchas
+- **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-04T19:10:23-06:00 -->
+<!-- Last updated: 2026-04-04T22:27:02-06:00 -->
 
 ## Current Project State
 
@@ -149,7 +150,7 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 112
-- Done: 533 (genuine proofs)
+- Done: 540 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
 - Ready: 110
 - Blocked: 0
