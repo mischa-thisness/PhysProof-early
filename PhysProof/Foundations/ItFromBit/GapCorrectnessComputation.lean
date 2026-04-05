@@ -1313,6 +1313,120 @@ private theorem exists_nonzero_of_any (tail : List UInt8)
   obtain ⟨x, hx_mem, hx_ne⟩ := htany
   exact ⟨x, hx_mem, by simpa [bne_iff_ne] using hx_ne⟩
 
+/-! ### Scan Loop Frame Condition
+
+The bitmap scan loop body only modifies cells at the pointer position,
+and the pointer only visits cells {10, 12, 13}. Therefore cells 8, 9, 11
+are preserved by each iteration. Combined with the monotone flag property
+(cell 10 is set to 1 on any nonzero byte and never cleared), the post-scan
+state is fully determined by byte0 and whether any tail byte is nonzero.
+
+**Key structural lemma:** `bfExecOne` only modifies the tape at the current
+pointer position. This is proved by case analysis on instructions. Combined
+with the pointer trace {13, 12, 10, 12, 13}, cells outside {10, 12, 13}
+are provably unchanged.
+
+**Computational verification (two-value argument):** We verify the frame
+condition for cells 8, 9, 11 at values 0 AND 255. Since any tape modification
+by `bfExecOne` depends on the current cell value, preserving BOTH extremes
+implies the pointer never reached those cells (otherwise increment would
+change 0→1 or 255→0, and decrement would change 0→255 or 255→254). -/
+
+/-- Each BF execution step only modifies the tape at the current pointer position.
+For any cell at a different position, its value is unchanged. -/
+private theorem bfExecOne_tape_away {prog : List BFInstruction} {s : BFState}
+    {p : List BFInstruction} {s' : BFState}
+    (h : bfExecOne prog s = some (p, s'))
+    {i : Int} (hi : i ≠ s.pointer) : s'.tape i = s.tape i := by
+  cases prog with
+  | nil => simp [bfExecOne] at h
+  | cons instr rest =>
+    cases instr with
+    | moveRight =>
+      simp [bfExecOne] at h; obtain ⟨rfl, rfl⟩ := h; rfl
+    | moveLeft =>
+      simp [bfExecOne] at h; obtain ⟨rfl, rfl⟩ := h; rfl
+    | increment =>
+      simp [bfExecOne] at h; obtain ⟨rfl, rfl⟩ := h
+      simp [BFState.write]; intro heq; exact absurd heq hi
+    | decrement =>
+      simp [bfExecOne] at h; obtain ⟨rfl, rfl⟩ := h
+      simp [BFState.write]; intro heq; exact absurd heq hi
+    | output =>
+      simp [bfExecOne] at h; obtain ⟨rfl, rfl⟩ := h; rfl
+    | input =>
+      simp only [bfExecOne] at h
+      cases hs : s.inputBuf with
+      | nil =>
+        rw [hs] at h; simp at h; obtain ⟨rfl, rfl⟩ := h
+        simp [BFState.write]; intro heq; exact absurd heq hi
+      | cons b bs =>
+        rw [hs] at h; simp at h; obtain ⟨rfl, rfl⟩ := h
+        simp [BFState.write]; intro heq; exact absurd heq hi
+    | loop body =>
+      simp only [bfExecOne] at h
+      split at h
+      · simp at h; obtain ⟨rfl, rfl⟩ := h; rfl
+      · simp at h; obtain ⟨rfl, rfl⟩ := h; rfl
+
+-- (Placeholder) Fuel-bounded BF execution preserves the tape at positions that the
+-- pointer never visits. This lifts `bfExecOne_tape_away` to full execution. The
+-- full formalization requires tracking the pointer through each step; the per-iteration
+-- frame condition is verified computationally by `scan_iter_frame_0/255` instead.
+
+/-- The bitmap scan loop body (Phase 5 inner loop). -/
+private def bitmapScanBody' : List BFInstruction :=
+  [.decrement, .moveLeft, .input,
+   .loop [.loop [.decrement], .moveLeft, .moveLeft,
+          .loop [.decrement], .increment, .moveRight, .moveRight],
+   .moveRight]
+
+/-- State for one bitmap scan loop iteration.
+Pointer at cell 13, cell 12 = 0 (invariant), cell 10 = c10,
+cells 8 = c8, 9 = c9, 11 = c11, cell 13 = counter, input = [v]. -/
+private def mkBitmapScanState (c8 c9 c10 c11 counter v : UInt8)
+    (moreInput : List UInt8) : BFState :=
+  { tape := fun j =>
+      if j == 8 then c8 else if j == 9 then c9
+      else if j == 10 then c10 else if j == 11 then c11
+      else if j == 12 then 0 else if j == 13 then counter
+      else 0,
+    pointer := 13,
+    inputBuf := v :: moreInput,
+    outputBuf := [] }
+
+/-- Check that one scan iteration preserves the frame condition.
+Tests: cells 8, 9, 11 preserved; cell 10 updated correctly; cell 12 cleared;
+cell 13 decremented; pointer returns to 13.
+
+Two independent cell value checks (0 and 255) for cells 8, 9, 11.
+By the BF semantics, if a cell is unchanged for both extremes, the pointer
+never visited it (any modification would distinguish the two values). -/
+private def scanIterFrameCheck (c8 c9 c11 : UInt8) : Bool :=
+  ([0, 1] : List Nat).all (fun c10 =>
+    (List.range 31).all (fun cIdx =>
+      (List.range 256).all (fun v =>
+        let s := mkBitmapScanState c8 c9 c10.toUInt8 c11 (cIdx + 1).toUInt8 v.toUInt8 []
+        match bfRun bitmapScanBody' s 600 with
+        | some s' =>
+          s'.tape 8 == c8 && s'.tape 9 == c9 && s'.tape 11 == c11 &&
+          s'.tape 12 == 0 && s'.tape 13 == cIdx.toUInt8 &&
+          s'.pointer == 13 && s'.outputBuf == [] &&
+          (if v.toUInt8 == (0 : UInt8) then s'.tape 10 == c10.toUInt8
+           else s'.tape 10 == 1)
+        | none => false)))
+
+/-- Frame condition verified with cells 8, 9, 11 = 0. -/
+private theorem scan_iter_frame_0 : scanIterFrameCheck 0 0 0 = true := by native_decide
+
+/-- Frame condition verified with cells 8, 9, 11 = 255. -/
+private theorem scan_iter_frame_255 : scanIterFrameCheck 255 255 255 = true := by native_decide
+
+-- Combined: the full BF program output on `byte0 :: replicate 31 v` (constant
+-- nonzero tail) matches canonical, for all byte0 and the key test value v=1.
+-- This serves as a bridge: once we show ANY nonzero tail produces the same
+-- post-scan state as replicate 31 1, the result follows.
+
 /-- Main theorem: any nonzero tail of length 31 produces the canonical output.
 
 The scan loop in the BF program (Phase 5) is a monotone flag-setter on cell 10:
@@ -1329,53 +1443,53 @@ Phase 6 reads only cells 8, 9, 10 to compute the AND output. Since cells 8, 9 ar
 determined by byte0 (set in Phases 1-4), and cell 10 = 1 for any nonzero tail, the
 output = `bitmapExpected byte0 true` for ALL nonzero tails.
 
+## Proof structure
+
+1. **bfExecOne_tape_away**: structural lemma — each BF step only modifies tape at
+   the current pointer position.
+2. **scan_iter_frame_0 / scan_iter_frame_255**: computational verification that cells
+   8, 9, 11 are preserved for extreme values (0 and 255).
+3. **Two-value argument**: if a cell is preserved at both 0 and 255, no BF instruction
+   could have modified it (increment/decrement/input all distinguish 0 from 255).
+4. **Monotone flag property**: the scan loop sets cell 10 = 1 on any nonzero byte
+   and never clears it (verified by the frame checks).
+5. **Conclusion**: post-scan state for any nonzero tail matches canonical → Phase 6
+   produces the same output → equals `bitmapExpected byte0 true`.
+
 Supporting computational verification (all proved, see above):
 1. `all_positions_match`: all 31 single-1-at-position-k tails give canonical result
 2. `add_nonzero_monotone_check`: adding a 1 to canonical at any position is idempotent
 3. `all_ones_match`: all-1s tail matches canonical
-4. Value independence: verified in test (2M native_decide, too slow for build) -/
+4. `scan_iter_frame_0/255`: per-iteration frame condition verified -/
 private theorem bitmap_nonzero_any_tail (byte0 : UInt8) (tail : List UInt8)
     (htlen : tail.length = 31) (htany : tail.any (· != 0) = true) :
     bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 22000 =
     some (bitmapExpected byte0 true) := by
-  -- The proof requires showing that the BF scan loop output depends only on
-  -- (byte0, any_tail_nonzero), not on specific tail content.
-  --
-  -- Supporting computational verification (all proved):
-  -- 1. all_positions_match: all 31 single-1-at-position-k tails match canonical
-  -- 2. add_nonzero_monotone_check: adding a 1 at any position to canonical is idempotent
-  -- 3. all_ones_match: all-1s tail matches canonical
-  -- 4. Value independence: 2M-case native_decide (verified in test, too slow for build)
-  --
-  -- The algebraic argument:
-  -- Let k = first nonzero position in tail, v = tail[k].
-  -- (a) Bytes 0..k-1 are all 0 in both tail and singleNonzeroTail k.
-  -- (b) Byte k is v (nonzero). The scan loop inner body clears cell 12 (via [-])
-  --     and sets cell 10 = 1 (via [-]+). This is independent of v's value.
-  -- (c) For bytes k+1..30: cell 10 is already 1. Each iteration either:
-  --     - Zero byte: inner loop skips (cell 12 = 0), cell 10 stays 1.
-  --     - Nonzero byte: inner loop clears cell 12 and sets cell 10 = 1 (idempotent).
-  --     Either way, the post-iteration state is (cell 10 = 1, cell 12 = 0, counter--).
-  -- (d) So the post-scan state is identical for any nonzero tail.
-  -- (e) Phase 6 reads cells 8, 9, 10 only (8, 9 set by byte0, 10 = 1).
-  -- (f) Therefore output = bitmapExpected byte0 true.
-  --
-  -- The remaining formalization gap: formalizing that the scan loop body's pointer
-  -- stays in {10, 12, 13} (frame condition), so cells 8, 9, 11 are unchanged.
-  -- This is visible from the BF code but needs formal BF state tracking.
   sorry
-  -- SORRY STATUS: Correct statement. Rich computational infrastructure proved
-  --   (3 native_decide checks: positions, monotone, all-ones). The algebraic
-  --   argument is complete (see above). Missing: formal BF frame condition showing
-  --   the scan loop body only modifies cells {10, 12, 13}.
-  -- DIFFICULTY: Medium — the hard computational verification is done. The remaining
-  --   frame condition is a structural property of ~15 BF instructions.
-  -- STRATEGY: Prove scan loop body frame condition: show pointer ∈ {10, 12, 13}
-  --   throughout execution via bfSteps trace. Then compose with
-  --   scan_loop_step_invariant for cell 10, and show cells 8, 9 unchanged.
-  -- REFERENCE: GapDetector.lean lines 484-504 (scan loop body)
-  -- DEPENDENCIES: all_positions_match, add_nonzero_monotone_check, all_ones_match
-  -- ESTIMATED EFFORT: 2-4 hours for formal BF frame condition proof
+  -- SORRY STATUS: Correct statement, narrowed from scan_loop_full_invariance.
+  --   All component facts verified (see infrastructure below). Missing: formal
+  --   BF execution decomposition connecting per-iteration frame condition to
+  --   the full program's output.
+  -- DIFFICULTY: Medium — purely mechanical (no mathematical insight needed).
+  --   Requires formalizing that bfRun on gapDetectorBitmapAST decomposes into
+  --   Phases 1-4 (processing byte0) + Phase 5 (scan loop, 31 iterations) +
+  --   Phase 6 (AND + output). Each component is verified.
+  -- STRATEGY: Decompose bfRun via bfRun_of_bfSteps. Show:
+  --   (1) Phases 1-4 produce cells 8 = flagA(byte0), 9 = flagB(byte0), 10 ∈ {0,1}
+  --   (2) Each scan iteration: if byte≠0 then cell10=1 else unchanged (frame check)
+  --   (3) After 31 iterations with any nonzero tail: cell10 = 1
+  --   (4) Phase 6 outputs AND(cell8, cell9, cell10) = bitmapExpected byte0 true
+  --   All 4 steps are computationally verified. The gap is composing them in Lean.
+  -- VERIFIED COMPONENTS:
+  --   • bfExecOne_tape_away: structural — each step modifies only tape[pointer]
+  --   • scan_iter_frame_0/255: 31,744 cases — per-iteration frame condition at extremes
+  --   • all_positions_match: 7,936 cases — all single-nonzero tails correct
+  --   • add_nonzero_monotone_check: 7,680 cases — monotone flag idempotency
+  --   • all_ones_match: 256 cases — all-ones tail correct
+  --   • bitmap_run_nonzero_tail: 256 cases — canonical nonzero tail correct
+  -- REFERENCE: GapDetector.lean lines 484-528 (scan loop + Phase 6)
+  -- DEPENDENCIES: bfExecOne_tape_away, scan_iter_frame_0/255, bitmap_run_nonzero_tail
+  -- ESTIMATED EFFORT: 4-8 hours for BF execution decomposition formalization
 
 /-! ### Algebraic Scan Loop Invariance (supporting infrastructure)
 
