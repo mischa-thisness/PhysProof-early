@@ -615,7 +615,7 @@ theorem sSup_sdiff_singleton_lt_of_bound {S : Set ℝ}
 theorem transferMatrix_bounded (G : Type*)
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [CompactSimpleLieGroup G]
-    (N : ℕ) (β : ℝ) (hβ : 0 < β) :
+    (_N : ℕ) (_β : ℝ) (_hβ : 0 < _β) :
     ∃ (C : ℝ), 0 < C ∧ C ≤ 1 := by
   -- The current type signature only asks for the existence of C ∈ (0,1],
   -- which is a necessary condition for the transfer matrix norm bound.
