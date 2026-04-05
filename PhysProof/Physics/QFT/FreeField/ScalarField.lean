@@ -704,6 +704,22 @@ noncomputable def freeScalarField (m : ℝ) (hm : 0 < m) :
     --   (c) lp membership of the result
     -- BLOCKED BY: One-particle Poincare representation (PoincareGroup.lean)
     -- REFERENCE: Reed & Simon Vol. II, Ch. X.7; Folland QFT Ch. 4
+  poincareRep_mul := sorry
+    -- SORRY STATUS: Group homomorphism property of Poincare representation
+    -- DIFFICULTY: Medium (follows from poincareRep definition)
+    -- STRATEGY: Γ(U)(g₁ * g₂) = Γ(U(g₁ * g₂)) = Γ(U(g₁) ∘ U(g₂))
+    --   = Γ(U(g₁)) ∘ Γ(U(g₂)) because second quantization respects composition.
+    --   The key identity is: (U(g₁g₂))^⊗n = (U(g₁) ∘ U(g₂))^⊗n
+    --   = U(g₁)^⊗n ∘ U(g₂)^⊗n.
+    -- BLOCKED BY: poincareRep (same blocker — once the representation is defined,
+    --   this follows from the construction)
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
+  poincareRep_one := sorry
+    -- SORRY STATUS: Identity property of Poincare representation
+    -- DIFFICULTY: Easy (follows from poincareRep definition)
+    -- STRATEGY: Γ(U)(1) = Γ(id) = id because id^⊗n = id for each sector.
+    -- BLOCKED BY: poincareRep (same blocker)
+    -- REFERENCE: Reed & Simon Vol. II, Ch. X.7
   poincareRep_unitary := sorry
     -- SORRY STATUS: Unitarity of Poincare representation on Fock space
     -- DIFFICULTY: Medium (follows from poincareRep)
