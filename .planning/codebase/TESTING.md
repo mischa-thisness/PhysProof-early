@@ -1,432 +1,322 @@
 # Testing Patterns
 
-**Analysis Date:** 2026-04-03
+**Analysis Date:** 2026-04-04
 
 ## Test Framework
 
-**Primary:** Lean4 type checker (every file must `lake build` cleanly)
-- Config: `lakefile.toml`
-- Lean version: `leanprover/lean4:v4.29.0-rc6` (from `lean-toolchain`)
-- Mathlib: `v4.29.0-rc6`
-
-**Assertion Library:** `Mathlib.Util.AssertNoSorry` for regression guards
-
-**Dashboard Tests:** Puppeteer + Node.js for browser-based smoke tests
+**Primary verification:** `lake build` -- the Lean 4 type checker IS the test framework.
+- Every definition, theorem, and proof is verified at compile time
+- A file that builds successfully has all its non-sorry'd proofs machine-checked
+- Config: `lakefile.toml` (Lean 4.29.0-rc6, Mathlib v4.29.0-rc6)
 
 **Run Commands:**
 ```bash
-lake build                                  # Build entire project (THE test suite)
-lake build PhysProof.Analysis.UnboundedOperator.Basic  # Build single module
-lake env lean PhysProof/Path/To/File.lean   # Check single file without deps
-make build                                  # Build + error analysis via lean-oracle.sh
-make check F=Analysis.UnboundedOperator.Basic  # Build single module with diagnostics
-make integrity                              # Run ALL 20 standalone integrity checks
-make lint                                   # Run all Mathlib env_linters
-node tests/dashboard-smoke.js               # Dashboard DOM + screenshot tests
-bash tests/data-pipeline-smoke.sh           # API endpoint tests
+lake build                          # Full build (all 142 files, ~30min cached)
+lake build PhysProof                # Build the root target (everything)
+make check F=Analysis.UnboundedOperator.Basic  # Build single module
+make build                          # Build with error analysis wrapper
 ```
 
-## Test Philosophy
-
-There is no separate test runner (no Jest, no pytest for Lean code). Testing is deeply integrated into the build system and integrity tooling:
-
-1. **Compilation IS the test.** If `lake build` succeeds with 0 errors, every type signature is verified, every proof is checked, and every definition is well-formed.
-
-2. **`assert_no_sorry` guards** prevent regression: once a theorem is proved, a build-time assertion ensures it stays proved.
-
-3. **21-dimension integrity system** catches structural problems invisible to compilation: vacuous proofs, axiom contagion, signature drift, tautological proofs, etc.
-
-4. **Inline `#check` and `#eval`** verify types and compute concrete results at build time.
-
-## Test File Organization
-
-**Location:**
-- No separate test directory for Lean code; tests are inline
-- Dashboard tests: `tests/dashboard-smoke.js`, `tests/data-pipeline-smoke.sh`
-- Integrity scripts: `scripts/` (Python and Bash)
-
-**Naming:**
-- Integrity scripts: descriptive names with tool suffix: `detect-vacuous.py`, `axiom-contagion.py`, `signature-registry.py`
-- Dashboard tests: `dashboard-smoke.js`, `data-pipeline-smoke.sh`
-
-**Structure:**
+**Build configuration (`lakefile.toml`):**
+```toml
+maxHeartbeats = 500000              # Timeout for elaboration
+autoImplicit = false                # No auto-implicit variables
+relaxedAutoImplicit = false         # Strict variable binding
 ```
-tests/
-├── dashboard-smoke.js           # Puppeteer headless browser test
-├── data-pipeline-smoke.sh       # curl-based API endpoint tests
-├── package.json                 # Puppeteer dependency
-└── dashboard-screenshot.png     # Generated screenshot artifact
-
-scripts/
-├── detect-vacuous.py            # Check 2: vacuous declarations
-├── axiom-contagion.py           # Check 4: sorry'd definition propagation
-├── validate-deps.py             # Check 5: dependency graph integrity
-├── signature-registry.py        # Check 6: type signature drift
-├── sorry-doc-audit.py           # Check 7: sorry documentation coverage
-├── csimp-scan.sh                # Check 8: compiler trust boundaries
-├── run-lint.sh                  # Check 9: all env_linters
-├── check-imports.sh             # Check 10: import hygiene
-├── axiom-audit.sh               # Check 11: kernel-level sorry detection
-├── envcheck.sh                  # Check 12: environment replay via lean4checker
-├── proof-metrics.sh             # Check 13: proof term complexity tracking
-├── noncomputable-audit.py       # Check 14: noncomputable classification by layer
-├── structure-field-audit.py     # Check 15: True placeholder fields in structures
-├── tautology-audit.py           # Check 16: tautological proofs inflating done count
-├── instance-sorry-audit.py      # Check 17: sorry'd typeclass instances
-├── vacuous-axiom-audit.py       # Check 18: bare Prop fields in structures
-├── citation-lint.sh             # Check 19: REFERENCE documentation coverage
-├── dashboard-yaml-lint.sh       # Check 20: @dashboard YAML validation
-├── proof-chain-lint.py          # Check 21: proof chain DAG vs sorry-db consistency
-├── audit-scan.sh                # Check 1: @audit tag parsing
-├── sorry-scan.sh                # Sorry database update
-└── generate-guards.py           # assert_no_sorry guard generation
-```
-
-## 21-Dimension Integrity System
-
-The core "testing" in PhysProof is a 21-dimensional integrity audit run via `make integrity` (20 standalone) plus axiom trace (session-only). Each check targets a specific class of integrity failure.
-
-### Check 1: Audit Scan
-- **Script:** `scripts/audit-scan.sh`
-- **What it catches:** Parses `-- @audit` tags from `.lean` files, computes integrity scores per file
-- **Output:** `.audit-db` (JSON)
-- **Run:** `make audit`
-
-### Check 2: Vacuous Declarations
-- **Script:** `scripts/detect-vacuous.py` + `PhysProof/Linter.lean` (compile-time)
-- **What it catches:** `True` conclusions, `exists x, True`, `True` structure fields
-- **Severity:** high (conclusion True), critical (exists! True), medium (field True)
-- **Run:** `make vacuous` or `make vacuous UPDATE=1` to tag `.sorry-db`
-
-### Check 3: Axiom Trace (session-only)
-- **Embedded in** `scripts/start-session.sh`
-- **What it catches:** `#print axioms` on 5 milestone theorems, flags unexpected axioms
-- **Not standalone** -- runs only during `make session`
-
-### Check 4: Axiom Contagion
-- **Script:** `scripts/axiom-contagion.py`
-- **What it catches:** Sorry'd `def`/`instance`/`abbrev` bodies whose values propagate downstream
-- **Output:** `.contagion-db` (JSON) with poison graph and milestone reachability
-- **Milestones tracked:** `yang_mills_existence_and_mass_gap`, `free_scalar_has_mass_gap`, `spectral_theorem`, `stones_theorem`, `it_from_bit`, `lattice_to_wightman`, `ym_wightman_from_os`, `spectral_gap_hierarchy`
-- **Run:** `make contagion`
-- **Key insight:** A sorry in a THEOREM proof is honest. A sorry in a DEFINITION body is dangerous -- downstream code inherits invisible axiom dependency.
-
-### Check 5: Dependency Graph Validation
-- **Script:** `scripts/validate-deps.py`
-- **What it catches:** Dangling refs (with Levenshtein typo suggestions), circular deps (DFS cycle detection), transitively blocked sorrys marked "ready", asymmetric blocks
-- **Run:** `make deps` or `make deps --fix` to auto-fix asymmetric blocks
-
-### Check 6: Signature Drift
-- **Script:** `scripts/signature-registry.py`
-- **What it catches:** Type signatures weakened across sessions
-- **Detection patterns:**
-  - `true_injection` (CRITICAL): `True` appeared where it was not before
-  - `trivial_injection` (HIGH): `trivial` appeared in signature
-  - `exists_weakened` (HIGH): existential body shortened
-  - `condition_removed` (MEDIUM): signature lost >50% length
-  - `forall_removed` (MEDIUM): universal quantifiers dropped
-- **Output:** `.signature-registry` (snapshot for comparison)
-- **Run:** `make sig-drift`
-
-### Check 7: Sorry Documentation
-- **Script:** `scripts/sorry-doc-audit.py`
-- **What it catches:** Missing `SORRY STATUS:` blocks, missing `DIFFICULTY:` fields, noncomputable declarations in ItFromBit files
-- **Required fields:** `SORRY STATUS`, `DIFFICULTY`
-- **Recommended fields:** `STRATEGY`, `REFERENCE`
-- **Run:** `make sorry-docs`
-
-### Check 8: Compiler Trust Scan
-- **Script:** `scripts/csimp-scan.sh`
-- **What it catches:** `@[csimp]`, `@[implemented_by]`, `@[extern]` declarations that can smuggle axioms via `native_decide` (lean4#7463)
-- **Run:** `make csimp`
-- **Current status:** 0 compiler-trust declarations, ~71 `native_decide` uses
-
-### Check 9: All Env Linters
-- **Script:** `scripts/run-lint.sh`
-- **What it runs:** `#lint in PhysProof` invoking ALL registered `@[env_linter]` checks:
-  - simpNF, simpVarHead, simpComm (simp lemma health)
-  - unusedArguments (skips sorry'd decls)
-  - dupNamespace, checkUnivs (naming/universe hygiene)
-  - defLemma, synTaut (declaration correctness)
-  - unusedHavesSuffices, impossibleInstance, docBlame
-  - structureInType, deprecatedNoSince, tacticDocs
-  - vacuousDecl (PhysProof custom)
-- **Run:** `make lint`
-
-### Check 10: Import Hygiene
-- **Script:** `scripts/check-imports.sh`
-- **What it catches:** `import Mathlib` (nuclear imports that should be narrowed), >8 imports per file, duplicate imports
-- **Run:** `make imports`
-
-### Check 11: Full Axiom Audit
-- **Script:** `scripts/axiom-audit.sh`
-- **What it does:** Runs Lean metaprogram checking `Expr.hasSorry` on ALL PhysProof declaration proof terms
-- **Why better than grep:** Checks elaborated kernel proof terms, not source text
-- **Cross-references with `.sorry-db`** to detect false-done entries (DB says done, kernel says sorry)
-- **Run:** `make axioms`
-
-### Check 12: Environment Replay
-- **Script:** `scripts/envcheck.sh`
-- **What it does:** Replays all `.olean` files through lean4checker (fresh kernel)
-- **What it catches:** Environment hacking via metaprogramming
-- **Auto-installs:** lean4checker from source matching project toolchain
-- **Run:** `make envcheck`
-
-### Check 13: Proof Metrics
-- **Script:** `scripts/proof-metrics.sh`
-- **What it tracks:** Proof term depth/complexity via `Expr.approxDepth`
-- **Output:** `.proof-metrics-db` for cross-session trend analysis
-- **Useful for:** Detecting abnormally small proofs (possible weakening), proof bloat, regression
-- **Run:** `make proof-metrics`
-
-### Check 14: Noncomputable Audit
-- **Script:** `scripts/noncomputable-audit.py`
-- **Classification by layer:**
-  - Layer 1 (Computation): `Foundations/ItFromBit/` -- MUST have 0 noncomputable
-  - Layer 2 (Information Bridge): `AlgorithmicInfo/`, `ConstructorTheory/`, etc. -- SHOULD prefer constructive
-  - Layer 3 (Physics): everything else -- expected noncomputable
-- **Reason classification:** `analysis`, `transitive`, `classical_choice`, `unnecessary_alias`, `sorry_dep`
-- **Exit code:** Nonzero if Layer 1 violations
-- **Run:** `make noncomputable`
-
-### Check 15: Structure Field Audit
-- **Script:** `scripts/structure-field-audit.py`
-- **What it catches:** `True` placeholder fields in structures: `smooth : True := trivial`, `is_horizontal : True := trivial`
-- **Why dangerous:** Invisible to sorry scanning AND vacuous declaration detection. Silently weakens every theorem using the structure.
-- **Severity:** critical (smoothness/defining properties), high (inequalities/conservation), medium (generic)
-- **Tracks "tainted done":** Cross-references `.sorry-db` for done proofs in files with True-field structures
-- **Run:** `make struct-fields`
-
-### Check 16: Tautology Audit
-- **Script:** `scripts/tautology-audit.py`
-- **Detection patterns:**
-  1. `definitional_rfl`: `def x := val; theorem : x = val := rfl`
-  2. `tautology`: conclusion restates hypotheses
-  3. `placeholder_dep`: proof closes True placeholder with `trivial`
-  4. `trivial_existence`: `exists x, x = f(y)` proved by `⟨f(y), rfl⟩`
-- **Detects false-done:** Cross-references with `.sorry-db`
-- **Run:** `make tautologies`
-
-### Check 17: Instance Sorry Audit
-- **Script:** `scripts/instance-sorry-audit.py`
-- **What it catches:** Sorry'd typeclass instances where Lean's resolution silently brings in unproved axioms
-- **Different from axiom-contagion:** This tracks sorry'd INSTANCE FIELDS propagating via typeclass resolution
-- **Severity:** critical (3+ sorry'd fields, fundamental typeclasses), high (1-2 sorry'd fields)
-- **Contagion example:**
-  ```
-  BosonNParticleSpace.instInnerProductSpace (inner := sorry)
-    ↓ [silent typeclass resolution]
-  BoseFockSpace instances → creation/annihilation operators → freeScalarField → mass gap
-  ```
-- **Run:** `make instance-sorrys`
-
-### Check 18: Vacuous Axiom Audit
-- **Script:** `scripts/vacuous-axiom-audit.py`
-- **What it catches:** Structures/classes with bare `Prop` fields (no mathematical content)
-- **Why dangerous:** Can be instantiated with `True` for every field. Invisible to all other 17 checks.
-- **Severity:** critical (ALL fields bare Prop), high (2+), medium (1)
-- **Run:** `make vacuous-axioms`
-
-### Check 19: Citation Lint
-- **Script:** `scripts/citation-lint.sh`
-- **What it catches:** Sorry'd theorems without `-- REFERENCE:` documentation
-- **Reports:** Citation coverage percentage
-- **Run:** `make citation-lint`
-
-### Check 20: Dashboard YAML Lint
-- **Script:** `scripts/dashboard-yaml-lint.sh`
-- **What it validates:** `@dashboard` YAML headers for required fields, valid phase (0-10), valid difficulty (trivial/easy/medium/hard/very-hard), snake_case ids
-- **Run:** `make dashboard-yaml-lint`
-
-### Check 21: Proof Chain Lint
-- **Script:** `scripts/proof-chain-lint.py`
-- **What it catches:** Stale entries in `ConstructiveProofChain.lean` DAG vs `.sorry-db` reality
-- **Run:** `make proof-chain-lint`
-
-## Integrity Execution Model
-
-**During `make session` (21 checks):**
-- Wave 1 (16 checks, parallel): audit, vacuous, contagion, deps, sig-drift, sorry-docs, csimp, imports, noncomputable, struct-fields, tautologies, instance-sorrys, vacuous-axioms, citation-lint, dashboard-yaml-lint, proof-chain-lint
-- Wave 2 (4 checks, parallel, build-dependent): axiom trace, axiom audit, envcheck, proof metrics
-- Wave 3 (overlapped): `#lint`
-
-**During `make end` (10 checks in Phase A):**
-- sorry scan, reference scan, vacuous regression, signature drift, axiom contagion, journal bridge, structure fields, instance sorrys, tautology/false-done, vacuous axioms
-
-**Gates before commit:**
-- `!! VACUOUS REGRESSION` -- new True-typed declarations
-- `!! SIGNATURE DRIFT DETECTED` -- type signatures weakened
-- `!! NEW CONTAGION` -- sorry'd definitions poisoning milestones
-- `!! FALSE-DONE` -- tautological proofs marked done
-- `!! TRUE PLACEHOLDER FIELDS` -- structure fields weakened
 
 ## Inline Test Patterns
 
-### `#check` Verification
+PhysProof uses three inline testing mechanisms. All live in the same `.lean` file as the definitions they test -- there are no separate test files for Lean code.
 
-After key definitions, verify types match expectations:
+### 1. `#check` Statements
+
+Verify that definitions and theorems have the expected types. Placed in a `/-! ## Type checks -/` section at the end of the file.
+
 ```lean
-#check @UnboundedOperator.IsSymmetric
-#check @UnboundedOperator.IsSelfAdjoint
-#check @UnboundedOperator.resolvent_identity
+/-! ## Type checks -/
+
+#check hensen2015
+#check aspect1982
+#check violates_lhv_of_lower_gt_two
+#check consistent_qm_of_sq_le
+#check hensen_violates_lhv
+#check hensen_consistent_with_qm
 ```
-Located: `PhysProof/Analysis/UnboundedOperator/Adjoint.lean:272-273`, `Spectrum.lean:548-550`
 
-### `#eval` Tests
+**Convention:** Every public definition and theorem in Validation files gets a `#check`. Analysis/Physics files use `#check` selectively for key definitions.
 
-For computable code (Layer 1), verify concrete outputs:
+**Location:** `PhysProof/Validation/BellTest.lean` (lines 270-305), `PhysProof/Validation/SpectralTest.lean` (lines 314-349), `PhysProof/Validation/HiggsTest.lean` (lines 127-132).
+
+### 2. `example` Statements
+
+Instantiate definitions on concrete values and verify expected results at compile time. Heavily used in `PhysProof/Validation/ConstructiveQFTTest.lean` (~50 examples).
+
 ```lean
-#eval hasGap [0, 5, 6]          -- expected: true  (gap between 0 and 5)
-#eval hasGap [0, 1, 2]          -- expected: false (no gap, 0 and 1 adjacent)
-#eval hasGap [0]                 -- expected: false (no positive levels)
-#eval hasGap [0, 100]            -- expected: true  (gap between 0 and 100)
-#eval runBF ",." [42]            -- expected: some [42]
-#eval runBF "+++[.-]"            -- expected: some [3, 2, 1]
+-- Verify beta coefficient for SU(2)
+example : betaCoefficient_SUN 2 = 22 / (48 * Real.pi ^ 2) := by
+  unfold betaCoefficient_SUN; ring
+
+-- Verify SU(3) > SU(2) for beta coefficient
+example : betaCoefficient_SUN 2 < betaCoefficient_SUN 3 := by
+  unfold betaCoefficient_SUN; positivity
+
+-- Verify mass gap computation
+example : massGap_2D_SUN 1 2 = 1 := by unfold massGap_2D_SUN; norm_num
+
+-- Verify positivity
+example : 0 < massGap_2D_SUN 1 2 := massGap_2D_SUN_pos (by norm_num) (by norm_num)
+
+-- Definitional equality check
+example (g : R) (N : N) : massGap_2D_SUN g N = g ^ 2 * N / 2 := rfl
 ```
-Located: `PhysProof/Foundations/ItFromBit/GapDetector.lean:547-553`, `Interpreter.lean:303-311`
 
-### `assert_no_sorry` Guards
+**Patterns used in examples:**
+- `rfl` -- definitional equality
+- `by norm_num` -- numeric arithmetic
+- `by ring` -- ring identity
+- `by simp [def_name]; ring` -- unfold + ring
+- `by unfold def_name; positivity` -- positivity after unfolding
+- `by linarith` -- linear arithmetic
 
-Regression prevention for proved declarations:
+### 3. `assert_no_sorry` Guards
+
+Regression guards that fail at compile time if a previously proved theorem re-acquires a sorry. Auto-generated by `scripts/generate-guards.py`.
+
 ```lean
+import Mathlib.Util.AssertNoSorry
+
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
--- ============================================================
-assert_no_sorry canonicalSymplecticForm_nondegenerate
-assert_no_sorry legendreTransform_involutive
+namespace PhysProof
+assert_no_sorry gapDetectorDirect_eq_hasGap
+assert_no_sorry encodeBitmap_byte0_bit0
+assert_no_sorry encodeBitmap_byte0_bit1
+-- assert_no_sorry scanAndOutput_output  -- skip: transitive sorry
+end PhysProof
 -- ============================================================
 ```
-Located: end of every file with proved declarations (e.g., `Hamiltonian.lean:861-867`, `Basic.lean:257`)
 
-Generated by: `scripts/generate-guards.py`
-Skips: declarations transitively poisoned by sorry'd definitions (from `.contagion-db`)
+**How guards work:**
+- `assert_no_sorry name` is a Lean 4 command (from `Mathlib.Util.AssertNoSorry`) that checks the declaration `name` and all its transitive dependencies for any sorry
+- If any sorry is found, the build fails with an error
+- Commented-out guards (`-- assert_no_sorry name -- skip: reason`) indicate transitively poisoned declarations from `.contagion-db`
 
-## Sorry-db: The Central Testing Database
+**Guard management:**
+```bash
+python3 scripts/generate-guards.py          # Insert guards into .lean files
+python3 scripts/generate-guards.py --check  # Report missing guards (CI mode)
+python3 scripts/generate-guards.py --prune  # Remove guards for reverted sorrys
+python3 scripts/generate-guards.py --audit  # Cross-reference guards/contagion/sorry-db
+```
 
-**File:** `.sorry-db` (JSON, ~637 entries)
+## Sorry Tracking Infrastructure
 
-Every sorry declaration is tracked with:
+The `.sorry-db` (JSON) is the primary test coverage tracking mechanism. Each entry:
+
 ```json
 {
   "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
-  "line": 452,
+  "line": 953,
   "name": "stepApprox_convergence",
   "kind": "theorem",
   "status": "open",
   "difficulty": "hard",
   "sorry_count": 1,
-  "strategy": "...",
-  "reference": "Reed & Simon Vol. I, Ch. VII",
-  "blocked_by": ["integralDom"],
-  "blocks": ["spectral_theorem"],
-  "attempts": 2,
-  "attempt_history": [...]
+  "description": "Convergence of PVM step approximation for bounded f",
+  "strategy": "L2 convergence via dominated convergence",
+  "reference": "Reed & Simon Vol. I, Thm VII.2",
+  "blocked_by": [],
+  "blocks": ["integralBounded_indicatorBdd_tendsto"],
+  "attempts": 3,
+  "last_attempt_notes": "[session 148] [fail] (need L2 measure infrastructure)"
 }
 ```
 
-**Stats maintained:** total open, done, vacuous, ready, blocked, stuck, in_progress, per-phase breakdown
+**Status values:** `open` (unproved), `done` (proved), `stuck` (2+ failed attempts)
 
-**Updated by:** `scripts/sorry-scan.sh` (run via `make scan`)
-**Queried by:** `make targets` (ranked by dependency-weighted score), `make sorry` (list all/ready)
+**Stats (current):** 114 open, 531 done, 2 stuck
 
-## Dashboard Smoke Tests
+**Commands:**
+```bash
+make scan                           # Update .sorry-db from source files
+make sorry                          # List open sorry entries (ready to prove)
+make sorry ALL=1                    # List ALL sorry entries including done
+make targets                        # Show top proof targets by priority
+python3 scripts/attempt-log.py <name> --show  # Show attempt history
+```
 
-### Browser Test (`tests/dashboard-smoke.js`)
+## Contagion Tracking
 
-- **Framework:** Puppeteer (headless Chrome)
-- **Setup:** `cd tests && npm install`
-- **Run:** `node tests/dashboard-smoke.js`
-- **Flags:** `--skip-server` (assume wrangler running), `--url <url>` (test production)
-- **Assertions:**
-  - Page loads (`document.body.innerText.length > 100`)
-  - Key DOM selectors visible: `#app-shell`, `#header`, `#content`
-  - Screenshots captured to `tests/dashboard-screenshot.png` and `tests/narrative-screenshot.png`
-- **When to run:** Before and after every dashboard edit, before `make deploy`
+The `.contagion-db` (JSON) tracks "axiom contagion" -- sorry in `def` bodies that silently poison downstream code:
 
-### API Endpoint Test (`tests/data-pipeline-smoke.sh`)
+```bash
+make contagion                      # Build the contagion graph
+python3 scripts/axiom-contagion.py  # Full report
+```
 
-- **Framework:** curl + python3 JSON parsing
-- **Setup:** wrangler dev running on port 8787
-- **Run:** `bash tests/data-pipeline-smoke.sh` or `--start-server` to auto-start
-- **Tests:** GET for each `/api/data/*` dataset, 404 for invalid dataset, POST refresh, rate limiting
-- **Output:** PASS/FAIL count with color
+A sorry in a `theorem` proof is honest (visible to sorry-counting). A sorry in a `def` body is dangerous: downstream code inherits an invisible sorry dependency. The `sorryInDef` linter catches new instances at compile time.
 
-## Validation Pattern (Physics vs Experiment)
+## Integrity Suite (21 Checks)
 
-The `PhysProof/Validation/` directory contains files that test formal proofs against experimental data:
+The full integrity suite runs 21 standalone checks plus compile-time linters:
 
+```bash
+make integrity                      # Run ALL 21 checks
+```
+
+**Individual checks:**
+| Check | Command | What it validates |
+|-------|---------|-------------------|
+| `audit` | `make audit` | `@audit` tag scan in source files |
+| `vacuous` | `make vacuous` | Vacuous True/exists-True declarations |
+| `contagion` | `make contagion` | Sorry'd def bodies poisoning downstream |
+| `deps` | `make deps` | Dependency graph validation |
+| `sig-drift` | `make sig-drift` | Signature drift (type changes since last snapshot) |
+| `sorry-docs` | `make sorry-docs` | Sorry documentation completeness |
+| `csimp` | `make csimp` | `@[csimp]` attribute correctness |
+| `lint` | `make lint` | Full `#lint in PhysProof` (19 env_linters) |
+| `imports` | `make imports` | Import graph health |
+| `axioms` | `make axioms` | Axiom usage audit |
+| `envcheck` | `make envcheck` | Environment sanity |
+| `proof-metrics` | `make proof-metrics` | Proof size/complexity metrics |
+| `noncomputable` | `make noncomputable` | Noncomputable audit |
+| `struct-fields` | `make struct-fields` | Structure field type audit |
+| `tautologies` | `make tautologies` | Tautological statements |
+| `instance-sorrys` | `make instance-sorrys` | Sorry'd instance definitions |
+| `vacuous-axioms` | `make vacuous-axioms` | Bare Prop fields |
+| `citation-lint` | `make citation-lint` | Citation completeness |
+| `dashboard-yaml-lint` | `make dashboard-yaml-lint` | Dashboard YAML validity |
+| `proof-chain-lint` | `make proof-chain-lint` | Proof chain connectivity |
+| `nolint-audit` | `make nolint-audit` | Nolint suppression audit |
+
+## Validation Test Files
+
+The `PhysProof/Validation/` directory (21 files) is the "experimental physics test suite." Each file encodes real published experimental data and proves consistency with theoretical bounds.
+
+**Pattern:**
+1. Define experimental `Measurement` with citation metadata
+2. Prove `measurement.consistentWith theoreticalBound` (QM consistency)
+3. Prove `not (measurement.consistentWith classicalBound)` (LHV violation)
+4. Instantiate `TestablePrediction` typeclass
+5. Add `#check` statements for all definitions and theorems
+
+**Key files:**
+- `PhysProof/Validation/Measurement.lean` -- core `Measurement` structure
+- `PhysProof/Validation/Consistency.lean` -- `consistentWith` definition
+- `PhysProof/Validation/Falsifiability.lean` -- `falsifies` (modus tollens wrapper)
+- `PhysProof/Validation/TestablePrediction.lean` -- generic typeclass
+- `PhysProof/Validation/BellTest.lean` -- 4 Bell test experiments
+- `PhysProof/Validation/SpectralTest.lean` -- hydrogen spectral lines
+- `PhysProof/Validation/HiggsTest.lean` -- Higgs boson mass
+- `PhysProof/Validation/QCDTest.lean` -- proton mass / QCD
+- `PhysProof/Validation/ConstructiveQFTTest.lean` -- ~50 `example` tests
+
+**Validation proof technique (squaring trick):**
 ```lean
--- Define experimental measurement
-def hensen2015 : Measurement := {
-  value := 2.42,
-  uncertainty := 0.20,
-  unit := "dimensionless (CHSH S-parameter)",
-  ...
-}
-
--- Prove measurement violates LHV bound
-theorem hensen_violates_lhv : ¬ (hensen2015.consistentWith (Set.Icc 0 2)) := by
-  apply violates_lhv_of_lower_gt_two
-  norm_num
-
--- Prove measurement consistent with QM
-theorem hensen_consistent_with_qm : hensen2015.consistentWith (Set.Icc 0 (2 * Real.sqrt 2)) := by
-  ...
+-- Comparing rational measurement vs irrational Tsirelson bound 2*sqrt(2):
+-- q <= 2*sqrt(2) iff q^2 <= 8
+theorem consistent_qm_of_sq_le (m : Measurement)
+    (hlo : 0 <= (m.value : R) - m.uncertainty)
+    (hhi : ((m.value : R) + m.uncertainty) ^ 2 <= 8) :
+    m.consistentWith (Set.Icc 0 (2 * Real.sqrt 2)) := by
+  apply Measurement.consistentWith_Icc
+  . exact hlo
+  . rw [tsirelson_bound.1]
+    exact Real.le_sqrt_of_sq_le hhi
 ```
 
-Located: `PhysProof/Validation/BellTest.lean`, `SpectralTest.lean`, `QCDTest.lean`, etc. (22 test files)
+## Compile-Time Linters as Tests
 
-## Continuous Learning Database
+Six custom/Batteries linters gate the build (fail = build error):
 
-Beyond the sorry-db, several databases track integrity state:
+**`vacuousDecl` (PhysProof custom, `PhysProof/Linter.lean`):**
+- Catches `theorem foo : True := trivial` -- proves nothing
+- Catches `exists x, True` -- trivially satisfiable
+- Catches structure fields typed as `True`
 
-| Database | File | Updated by | Purpose |
-|----------|------|------------|---------|
-| Sorry DB | `.sorry-db` | `scripts/sorry-scan.sh` | Track every sorry declaration status |
-| Audit DB | `.audit-db` | `scripts/audit-scan.sh` | Parse @audit tags, compute integrity scores |
-| Contagion DB | `.contagion-db` | `scripts/axiom-contagion.py` | Poison graph from sorry'd definitions |
-| Signature Registry | `.signature-registry` | `scripts/signature-registry.py` | Type signature snapshots for drift detection |
-| Proof Metrics DB | `.proof-metrics-db` | `scripts/proof-metrics.sh` | Proof term depth/complexity tracking |
+**`sorryInDef` (PhysProof custom, `PhysProof/Linter.lean`):**
+- Catches `sorry` in `def`/`abbrev`/`instance` bodies
+- These create silent axiom contagion invisible to sorry-counting
+- Known cases suppressed with `@[nolint sorryInDef]`
+
+**`barePropField` (PhysProof custom, `PhysProof/Linter.lean`):**
+- Catches structure fields typed as bare `Prop` (not a specific proposition)
+- `smooth : Prop` is flagged; `smooth : ContDiff R top f` is fine
+- Known cases suppressed with `@[nolint barePropField]`
+
+These linters are registered in `PhysProof/Linter.lean` and invoked by the `#lint only` directive in `PhysProof.lean`:
+```lean
+#lint only vacuousDecl sorryInDef barePropField impossibleInstance synTaut checkUnivs in PhysProof
+```
+
+## Statement Verification Protocol
+
+Before spending significant time on a sorry, verify the statement is correct (12% false/circular rate found in sessions 148-153):
+
+1. **Vacuity check:** Can the hypotheses be instantiated?
+2. **Circularity check:** Does the strategy assume its conclusion?
+3. **Type constraint check:** Hidden constraints (N vs Q, bounded vs unbounded)?
+4. **Counterexample search:** Try `norm_num`, `decide`, or small examples
+
+```bash
+make validate-statements            # Automated plausibility check
+```
+
+## Dashboard Smoke Test (JavaScript)
+
+The dashboard (Cloudflare Workers site) has a Puppeteer-based smoke test:
+
+```bash
+cd tests && node dashboard-smoke.js              # Start wrangler, test, stop
+cd tests && node dashboard-smoke.js --skip-server # Assume server running
+cd tests && node dashboard-smoke.js --url https://physproof.thisness.us  # Test prod
+```
+
+**Location:** `tests/dashboard-smoke.js`
+**Dependencies:** `tests/package.json` (puppeteer)
+**Screenshots:** `tests/dashboard-screenshot.png`, `tests/narrative-screenshot.png`, etc.
+
+## Test File Organization
+
+**Lean tests:** Co-located in the same `.lean` file as definitions (inline `#check`, `example`, `assert_no_sorry`)
+
+**Infrastructure tests:**
+- `tests/dashboard-smoke.js` -- Puppeteer smoke test for dashboard
+- `tests/test_paradigm_data.py` -- paradigm data extraction test
+- `tests/data-pipeline-smoke.sh` -- data pipeline integration test
+- `tests/paper-render-test.js` -- paper rendering test
+
+**Naming:** Test files use descriptive names. Lean files do not have a `*_test.lean` pattern -- inline testing is the convention.
 
 ## Coverage
 
-**Requirements:** No formal coverage target. Progress measured by sorry count:
-- Current: 130 open, 507 done (79.5% done)
-- Per-phase breakdown tracked in `.sorry-db` stats
+**Formal coverage:** 531 proved theorems, 114 open sorrys. The sorry-db tracks coverage per declaration.
 
-**View Progress:**
+**No numeric coverage metric.** Coverage in a formal math library means "ratio of sorry-free proofs to total declarations." The sorry-db stats section provides this:
 ```bash
-make stats                          # Full statistics
-make targets                        # Top proof targets ranked by score
-make sorry                          # List ready sorrys
-make sorry ALL=1                    # List all sorrys
+make stats                          # Show sorry breakdown
 ```
 
-## Common Patterns
+**Coverage gaps are tracked in `.sorry-db`** as `status: open` entries with difficulty ratings, dependency chains, and attempt history.
 
-**Async/Concurrent Testing:**
-Not applicable (Lean4 proofs are synchronous and deterministic).
+## Common Proof Tactics
 
-**Error Testing (proving negation):**
+**Discharge patterns used in tests/examples:**
 ```lean
--- Prove no LHV model can reproduce all QM correlations
-theorem bells_theorem :
-    ¬ ∃ model : LocalHiddenVariableModel,
-      ∀ (a b : ℕ), model.correlation a b = quantumCorrelation_singlet a b := by
-  intro ⟨model, h⟩
-  -- Use CHSH inequality violation to derive contradiction
-  ...
+by norm_num          -- Numeric arithmetic on rationals/naturals
+by ring              -- Ring identities
+by simp [def_name]   -- Simplification with specific definition unfolding
+by linarith          -- Linear arithmetic over ordered fields
+by positivity        -- Positivity goals
+by exact?            -- Search for matching lemma (development only)
+by apply?            -- Search for applicable lemma (development only)
+by gcongr            -- Generalized congruence
+by fin_cases i       -- Case split on Fin n
+by decide            -- Decidable propositions
 ```
 
-**Numeric Bounds:**
-```lean
--- Tsirelson bound via squaring trick
-theorem consistent_qm_of_sq_le (m : Measurement)
-    (h : (m.value + m.uncertainty)^2 ≤ 8) : ... := by
-  norm_num at h
-  ...
-```
+**Tactic style:** Lean 4 structured proofs preferred over term-mode for complex proofs. Simple proofs use term-mode (`fun h => ...`) or single-line tactics (`by simp`).
 
 ---
 
-*Testing analysis: 2026-04-03*
+*Testing analysis: 2026-04-04*

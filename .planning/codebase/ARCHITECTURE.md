@@ -1,249 +1,192 @@
 # Architecture
 
-**Analysis Date:** 2026-04-03
+**Analysis Date:** 2026-04-04
 
 ## Pattern Overview
 
-**Overall:** Layered formal mathematics library with top-down (physics) and bottom-up (computation) convergence on a single target theorem.
+**Overall:** Three-Layer Formal Library with Self-Referential Bootstrap
+
+PhysProof is a Lean 4 library formalizing the relationship between physics, computation, and information. The architecture is organized as three conceptual layers connected by a self-referential loop, materialized as ~142 Lean source files (~88,000 lines) under a single `PhysProof` namespace.
 
 **Key Characteristics:**
-- Three conceptual layers (Computation, Information Bridge, Physics) connected by a self-referential bootstrap
-- Seven parallel development tracks converging at `Targets/YangMillsMassGap.lean`
-- Every `.lean` file carries a `@dashboard` YAML header that feeds a live dashboard, sorry-db, and dependency graph
-- Mathlib-first: external definitions reused, never redefined; PhysProof extends Mathlib types
-- `sorry` as typed interface: each `sorry` carries the correct type signature, making it a machine-readable research goal
-- 21-dimensional automated integrity system prevents regressions across sessions
+- Mathlib-first dependency: all definitions build on `leanprover-community/mathlib` v4.29.0-rc6, with additional dependency on `Lean-QuantumInfo`
+- Sorry-tracked development: 114 open sorrys tracked in `.sorry-db`, 531 genuinely proved, with automated integrity enforcement
+- Single namespace `PhysProof` across all files, with sub-namespaces for specific structures (e.g., `PhysProof.OrthogonalProjection`)
+- Every file carries `@dashboard` YAML metadata blocks for the live dashboard at `physproof.thisness.us`
+- Custom compile-time linters (`vacuousDecl`, `sorryInDef`, `barePropField`, `impossibleInstance`, `synTaut`, `checkUnivs`) enforce integrity at build time via `PhysProof/Linter.lean`
 
 ## Layers
 
-**Layer 1 -- Computation (bottom-up):**
-- Purpose: Establish the minimal computational substrate and prove it Turing-complete
-- Location: `PhysProof/Foundations/ItFromBit/`, `PhysProof/Foundations/CellularAutomata.lean`, `PhysProof/Foundations/ReversibleComputation.lean`
-- Contains: BF syntax/semantics/interpreter, Turing completeness proof (via register machine simulation), gap detector programs, cellular automata, reversible gates (Fredkin, Toffoli, Bennett)
-- Depends on: Mathlib computability (TuringMachine, Primrec)
-- Used by: Layer 2 (algorithmic info, constructor theory), `Targets/ItFromBitBridge.lean`, `Targets/DigitalPhysicsBootstrap.lean`
-- MUST remain computable (no `noncomputable` declarations allowed in this layer)
+**Layer 1 -- Computation (Bottom-Up):**
+- Purpose: Establish that physical computations are grounded in minimal Turing-complete systems
+- Location: `PhysProof/Foundations/ItFromBit/`, `PhysProof/Foundations/AlgorithmicInfo/`, `PhysProof/Foundations/CellularAutomata.lean`, `PhysProof/Foundations/ReversibleComputation.lean`
+- Contains: BF interpreter and syntax, Turing completeness proof (RM simulation), gap detector BF programs, Kolmogorov complexity, Solomonoff prior, cellular automata, reversible gates
+- Depends on: Mathlib computability infrastructure
+- Used by: Layer 2 (information bridge), `Targets/ItFromBitBridge.lean`, `Targets/DigitalPhysicsBootstrap.lean`
 
-**Layer 2 -- Information Bridge (connecting both directions):**
-- Purpose: Formalize the information-theoretic concepts that link computation to physics
-- Location: `PhysProof/Foundations/AlgorithmicInfo/`, `PhysProof/Foundations/ConstructorTheory/`, `PhysProof/Foundations/Probability/`, `PhysProof/Foundations/QuantumDarwinism/`, `PhysProof/Foundations/ComputableAnalysis/`, `PhysProof/Foundations/Pregeometry/`, `PhysProof/Foundations/Metatheory/`
-- Contains: Kolmogorov complexity, Solomonoff prior, constructor theory tasks, Martin-Lof randomness, Born rule derivation, quantum Darwinism (density operators, einselection, redundancy, spectrum broadcast, envariance), computable reals, certified approximation, neural approximation, causal sets, tensor networks, Regge calculus, Lean4Lean verified types
-- Depends on: Layer 1 (BF, Turing completeness), Mathlib analysis/measure theory, Lean-QuantumInfo library
-- Used by: Layer 3 (Bekenstein bound, Bell theorem), `Targets/` capstone files
-- SHOULD favor constructive definitions; `noncomputable` acceptable when forced by analysis types
+**Layer 2 -- Information Bridge (Connecting Both Directions):**
+- Purpose: Connect computation to physics through information-theoretic bounds and principles
+- Location: `PhysProof/Foundations/ConstructorTheory/`, `PhysProof/Foundations/Probability/`, `PhysProof/Foundations/QuantumDarwinism/`, `PhysProof/Foundations/ComputableAnalysis/`, `PhysProof/Foundations/Pregeometry/`, `PhysProof/Foundations/Metatheory/`, `PhysProof/Physics/Quantum/BekensteinBound.lean`
+- Contains: Constructor theory (tasks, information media, mass gap as impossible task), Born rule from algorithmic probability, quantum Darwinism (einselection, redundancy, envariance), computable analysis, causal sets, tensor networks, Lean4Lean metatheory
+- Depends on: Layer 1 (ItFromBit), Layer 3 (HilbertSpaceQM, SpectralMeasure), external `QuantumInfo` package
+- Used by: `Targets/` capstone files, Layer 3 (via BekensteinBound, BornRule)
 
-**Layer 3 -- Physics (top-down):**
-- Purpose: Formalize mathematical physics from spectral theory through QFT to the Yang-Mills mass gap
+**Layer 3 -- Physics (Top-Down):**
+- Purpose: Formalize the mathematical physics from spectral theory through QFT to the Yang-Mills mass gap
 - Location: `PhysProof/Analysis/`, `PhysProof/Geometry/`, `PhysProof/Algebra/`, `PhysProof/Physics/`
-- Contains: Unbounded operators, spectral measures, PVMs, spectral theorem, Stone's theorem, C0-semigroups, distributions, Schwartz space, fiber bundles, gauge theory, Lie groups, Lagrangian/Hamiltonian mechanics, Wightman axioms, Fock space, constructive QFT pipeline, GUT models
-- Depends on: Mathlib (InnerProductSpace, MeasureTheory, Topology, LinearAlgebra), Layer 2 (information bounds)
-- Used by: `Targets/YangMillsMassGap.lean` and related target files
-- Expected `noncomputable` throughout (analysis on R, C, Hilbert spaces)
+- Contains: Unbounded operator theory, spectral measures/theorems, Stone's theorem, fiber bundles, connections, curvature, Lie groups, Wightman axioms, constructive QFT pipeline, free fields, Fock space, GUT models
+- Depends on: Mathlib (heavily), Layer 2 (for BekensteinBound, information bounds)
+- Used by: `Targets/YangMillsMassGap.lean`, `Targets/GrandUnification.lean`
 
-**Targets (convergence):**
-- Purpose: State the final theorems that all other layers build toward
-- Location: `PhysProof/Targets/`
-- Contains: Yang-Mills mass gap theorem, lattice and Euclidean strategy files, It-from-Bit bridge, spectral gap hierarchy/undecidability, digital physics bootstrap, neural verification, holographic entropy, pregeometry target, grand unification, constructive proof chain DAG
-- Depends on: All three layers
-- Used by: Nothing (these are the leaf goals)
+**The Bootstrap (Self-Referential Closure):**
+- Purpose: Close the loop -- the Lean kernel checking Layer 3 IS a Layer 1 computation, bounded by Layer 2 principles
+- Location: `PhysProof/Foundations/Metatheory/VExpr.lean`, `PhysProof/Foundations/Metatheory/Soundness.lean`, `PhysProof/Targets/DigitalPhysicsBootstrap.lean`
+- Contains: Verified kernel types (VLevel, VExpr, VEnv from Lean4Lean), soundness theorems, self-referential bootstrap statement
+- Depends on: Layers 1, 2, and 3
 
-**Validation (experimental cross-check):**
-- Purpose: Encode experimental physics data and prove formal consistency with theoretical predictions
+**Validation Layer (Orthogonal):**
+- Purpose: Compare formal predictions against experimental measurements with uncertainty
 - Location: `PhysProof/Validation/`
-- Contains: `Measurement` structure (rational value + uncertainty + citation), `consistentWith` predicate, `TestablePrediction` typeclass, 17 specific tests (Bell, Bekenstein, Higgs, W boson, glueball, CMB, etc.)
-- Depends on: `PhysProof/Physics/Quantum/BellTheorem.lean`, `PhysProof/Validation/Measurement.lean`, Mathlib rationals/intervals
-- Used by: Nothing directly (validation is a parallel cross-check, not a dependency of the main proof chain)
+- Contains: `Measurement` structure (value +/- uncertainty with citations), `Consistency` predicate, `Falsifiability` framework, `TestablePrediction` typeclass, 20+ experimental test files
+- Depends on: `PhysProof/Foundations/Units.lean` (for dimensional analysis), specific Physics modules (e.g., `BellTheorem`, `BekensteinBound`)
+- Used by: Dashboard data pipeline
 
-**Linter (compile-time integrity):**
-- Purpose: Custom Lean4 `@[env_linter]` checks run at build time
-- Location: `PhysProof/Linter.lean`
-- Contains: `vacuousDecl` (catches `True` conclusions), `sorryInDef` (opt-in: catches sorry in def bodies), `barePropField` (opt-in: catches bare `Prop` structure fields)
-- Must be imported FIRST in `PhysProof.lean` so the linter is registered before other modules
+**Targets Layer (Convergence):**
+- Purpose: State and connect the capstone theorems that all other modules feed into
+- Location: `PhysProof/Targets/`
+- Contains: `YangMillsMassGap.lean` (THE Millennium Prize statement), `GrandUnification.lean` (capstone), `MassGapFromLattice.lean`, `MassGapFromOS.lean`, `ItFromBitBridge.lean`, `DigitalPhysicsBootstrap.lean`, `ConstructiveProofChain.lean` (DAG of proof dependencies), plus spectral gap hierarchy, holographic entropy, pregeometry target, neural verification
+- Depends on: Layers 1, 2, and 3 (heaviest import fans in the codebase)
+- Used by: Nothing (these are terminal nodes)
 
 ## Data Flow
 
-**Sorry Lifecycle (the primary workflow):**
+**Constructive QFT Pipeline (Lattice to Mass Gap):**
 
-1. A `sorry` is created with correct type signature and `-- SORRY STATUS:` documentation
-2. `scripts/sorry-scan.sh` parses all `.lean` files, extracts `@dashboard` YAML headers and sorry tokens, writes `.sorry-db` (JSON with 637 entries, 150 nodes, dependency-weighted scores)
-3. `scripts/next-target.py` reads `.sorry-db`, ranks by score (dependencies, difficulty, phase), presents targets
-4. A proof session (single or parallel with `make parallel`) works on eliminating sorrys
-5. `scripts/update-sorry.py --status done <name>` marks proved entries
-6. `scripts/push-dashboard.sh` syncs `.sorry-db` to the Cloudflare Worker KV store
-7. The live dashboard at `physproof.thisness.us` renders the dependency graph with node colors reflecting status
+1. `Physics/QFT/Constructive/LatticeGaugeTheory.lean` -- Wilson action on finite lattice
+2. `Physics/QFT/Constructive/TransferMatrix.lean` -- Hamiltonian from lattice
+3. `Physics/QFT/Constructive/ClusterExpansion.lean` -- polymer models, Mayer expansion
+4. `Physics/QFT/Constructive/ThermodynamicLimit.lean` -- infinite volume limit
+5. `Physics/QFT/Constructive/RenormalizationGroup.lean` -- block-spin RG, asymptotic freedom
+6. `Physics/QFT/Constructive/ContinuumLimit.lean` -- a -> 0 limit
+7. `Physics/QFT/Constructive/WickRotation.lean` -- Minkowski <-> Euclidean bridge
+8. `Physics/QFT/Axioms/OsterwalderSchrader.lean` -- Euclidean axioms
+9. `Physics/QFT/Axioms/Reconstruction.lean` -- OS -> Wightman reconstruction
+10. `Targets/YangMillsMassGap.lean` -- final theorem statement
 
-**Session Lifecycle:**
+**It from Bit Pipeline (BF to Physics):**
 
-1. `make session` (or `make parallel`) runs: build -> sorry scan -> 21 integrity checks -> briefing generation
-2. Work happens: proofs written, `emit.sh` sends live events to dashboard
-3. `make end MSG="session NNN: ..."` runs: 10 parallel integrity checks -> artifact generation (guards, context update) -> cleanup -> commit -> push -> dashboard sync -> emit session recap
-4. Journal written to `JOURNAL/session-NNN.md` (12+ required sections, follows `JOURNAL/TEMPLATE.md`)
+1. `Foundations/ItFromBit/Brainfuck.lean` -- instruction set, state, operational semantics
+2. `Foundations/ItFromBit/Interpreter.lean` -- fuel-bounded interpreter
+3. `Foundations/ItFromBit/TuringComplete.lean` -- BF simulates register machines (SORRY-FREE)
+4. `Foundations/ItFromBit/GapDetector.lean` -- concrete BF programs for spectral gap detection
+5. `Foundations/ItFromBit/GapCorrectness.lean` -- BF programs compute hasGap correctly
+6. `Foundations/ItFromBit/ItFromBit.lean` -- Wheeler's capstone: FiniteSpectrumHasGap <-> hasGap
+7. `Targets/ItFromBitBridge.lean` -- bridge: BF gap detection <-> HasMassGap
+8. `Targets/DigitalPhysicsBootstrap.lean` -- self-referential bootstrap closure
 
-**Dashboard Data Flow:**
+**Spectral Theory Pipeline (Operators to Mass Gap):**
 
-1. `.sorry-db` (source of truth for sorry status and dependency graph) -> `push-dashboard.sh` -> Cloudflare KV (`current-state` key)
-2. `JOURNAL/session-*.md` files -> `push-dashboard.sh` -> Cloudflare KV (bulk session data)
-3. `emit.sh <type> <target> "<message>"` -> `/api/events` endpoint -> Cloudflare KV -> `/live` feed
-4. Dashboard Worker (`dashboard/src/index.js`) serves graph view (`/`), live feed (`/live`), learn view, API endpoints, RSS feed
+1. `Analysis/UnboundedOperator/Basic.lean` -- core unbounded operator definitions (SORRY-FREE)
+2. `Analysis/UnboundedOperator/Adjoint.lean` -- adjoint, self-adjointness
+3. `Analysis/UnboundedOperator/Spectrum.lean` -- resolvent, spectrum
+4. `Analysis/UnboundedOperator/SpectralMeasure.lean` -- PVMs, spectral integration (CRITICAL PATH: `stepApprox_convergence` is THE bottleneck)
+5. `Analysis/UnboundedOperator/SpectralTheorem.lean` -- T = integral lambda dE(lambda)
+6. `Analysis/UnboundedOperator/StonesTheorem.lean` -- U(t) = exp(-iHt)
+7. `Physics/QFT/Axioms/WightmanAxioms.lean` -- 7 axioms including mass gap definition
 
-**Integrity Data Flow:**
+**Validation Pipeline (Theory to Experiment):**
 
-1. 21 automated checks produce hidden data files: `.sorry-db`, `.contagion-db`, `.signature-registry`, `.audit-db`, `.references-db`, `.proof-metrics-db`
-2. Each check has a standalone `make` target (e.g., `make contagion`, `make sig-drift`)
-3. Results feed into `.session-briefing.md` (generated by `make session`)
-4. `make end` gates on integrity: regressions in vacuous declarations, signature drift, contagion, false-done entries, True placeholder fields block the commit
+1. `Validation/Measurement.lean` -- Measurement structure (Q-valued, with uncertainty, citations)
+2. `Validation/Consistency.lean` -- interval containment predicate
+3. `Validation/Falsifiability.lean` -- Popper's criterion
+4. `Validation/TestablePrediction.lean` -- generic typeclass
+5. `Validation/*Test.lean` (20 files) -- specific experimental tests (Bell, Bekenstein, Higgs, etc.)
 
 **State Management:**
-
-- `.sorry-db` (1.4MB JSON): Master database -- 637 sorry entries with status, difficulty, dependencies, attempt history; 150 dashboard nodes with phase/label/body; per-phase statistics
-- `.contagion-db` (10KB JSON): Axiom contagion graph -- sorry'd definitions and their downstream poison chains
-- `.signature-registry` (972KB): Type signature snapshots for drift detection across sessions
-- `.audit-db` (43KB JSON): `@audit` tag findings with severity scores
-- `.references-db` (128KB JSON): Cross-reference graph between declarations
-- `.proof-metrics-db`: Proof term depth/complexity tracking
-- `JOURNAL/activity.log`: Append-only activity log
-- `JOURNAL/session-NNN.md`: Per-session narrative (141 sessions as of 2026-04-03)
+- No mutable state at runtime (pure Lean 4)
+- Project state tracked in JSON databases: `.sorry-db` (sorry tracking), `.contagion-db` (axiom contagion graph), `.audit-db` (integrity findings), `.proof-metrics-db` (proof metrics)
+- Session state managed by `scripts/start-session.sh` and `scripts/end-session.sh`
+- Dashboard state maintained by Cloudflare Worker in `dashboard/`
 
 ## Key Abstractions
 
-**UnboundedOperator (Phase 1 -- critical path):**
-- Purpose: Linear operators on dense subdomains of Hilbert spaces -- the mathematical foundation for quantum observables
-- Definition: `PhysProof/Analysis/UnboundedOperator/Basic.lean` -- structure with dense domain submodule + linear map
-- Key types: `UnboundedOperator`, `IsClosed`, `IsClosable`, `IsCore`, `IsSymmetric`, `IsSelfAdjoint`
-- Pattern: Domain-aware operator algebra; composition requires explicit domain intersection
-- Dependency chain: Basic -> Adjoint -> Spectrum -> SpectralMeasure -> SpectralTheorem -> StonesTheorem, Semigroup
+**UnboundedOperator (via LinearPMap):**
+- Purpose: Model quantum observables (position, momentum, Hamiltonian) as partially-defined linear maps on Hilbert space
+- Examples: `PhysProof/Analysis/UnboundedOperator/Basic.lean`, `PhysProof/Analysis/UnboundedOperator/Adjoint.lean`
+- Pattern: Wrap Mathlib's `LinearPMap` with domain management; symmetric != self-adjoint distinction is critical
 
-**WightmanTheory (Phase 3 -- the axioms):**
-- Purpose: Package all 7 Wightman axioms into a single structure defining a rigorous QFT
-- Definition: `PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean`
-- Key types: `WightmanTheory`, `hasMassGap`, `isNontrivial`, `isNonGaussian`, `hasClassicalLimit`
-- Pattern: Structure with fields for each axiom (W0-W7) plus derived predicates
-- Depends on: `PoincareGroup.lean` (symmetry group), `OperatorValuedDistribution.lean` (field operators), `SpectralMeasure.lean` (spectrum)
+**ProjectionValuedMeasure (PVM):**
+- Purpose: Foundation for quantum measurement and spectral integration
+- Examples: `PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean`
+- Pattern: Custom `OrthogonalProjection` structure wrapping `ContinuousLinearMap`, then `PVM` as sigma-additive family of projections
 
-**@dashboard YAML Metadata:**
-- Purpose: Machine-readable metadata embedded in every `.lean` file, driving the dashboard graph and sorry-db
-- Pattern: `/- @dashboard ... ---` block at the top of each file containing `id`, `label`, `phase`, `difficulty`, `blocks`, `blockedBy`, `desc`, `ref`, `links`, optional `milestone`, `relevance`, `diffRationale`, `integrity`, `findings`, `contagion`
-- Parsed by: `scripts/sorry-scan.sh` (via embedded Python)
-- Consumed by: Dashboard graph (150 nodes), sorry-db dependency resolution, target ranking
+**WightmanTheory:**
+- Purpose: Encode the 7 Wightman axioms (W0-W7) as a Lean structure, with `hasMassGap` and `isNontrivial` predicates
+- Examples: `PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean`
+- Pattern: Structure with fields for vacuum, fields, Poincare covariance, spectral condition, etc.
 
-**Measurement (Validation layer):**
-- Purpose: Encode experimental physics data with uncertainty and citation metadata
-- Definition: `PhysProof/Validation/Measurement.lean`
-- Key types: `Measurement` (rational value + uncertainty + citation), `consistentWith` predicate
-- Pattern: The Lean file IS the database -- every number is traceable to a published paper via fields
+**CompactSimpleLieGroup:**
+- Purpose: Classify compact simple gauge groups (the "G" in Yang-Mills)
+- Examples: `PhysProof/Algebra/LieGroup/CompactSimple.lean`
+- Pattern: Typeclass with `lieDim`, classification of SU(n), SO(n), Sp(n), exceptional groups
 
-**Constructive QFT Pipeline:**
-- Purpose: The 10-step chain from lattice gauge theory to Yang-Mills mass gap
-- Definition: `PhysProof/Targets/ConstructiveProofChain.lean` (DAG), individual steps in `PhysProof/Physics/QFT/Constructive/*.lean`
-- Pattern: Each step is a `ProofStep` with module, status, and dependency links
-- Chain: Lattice -> Transfer Matrix -> Cluster Expansion -> Thermodynamic Limit -> RG -> Continuum Limit -> Wick Rotation -> OS Reconstruction -> Non-Triviality -> Mass Gap
+**TestablePrediction:**
+- Purpose: Generic typeclass pairing theoretical bounds with experimental measurements
+- Examples: `PhysProof/Validation/TestablePrediction.lean`, instances in `*Test.lean` files
+- Pattern: Typeclass with `theoreticalBound : Set R` and `measurement : Measurement`, derived `isConsistent` and `falsify`
+
+**BFInstruction / BFState / BFStep:**
+- Purpose: Minimal Turing-complete language as computational substrate for "It from Bit"
+- Examples: `PhysProof/Foundations/ItFromBit/Brainfuck.lean`
+- Pattern: Inductive type for instructions, structure for machine state, inductive relation for small-step operational semantics
 
 ## Entry Points
 
-**Root Import:**
+**Root Import File:**
 - Location: `PhysProof.lean`
-- Triggers: `lake build` / `lake build PhysProof`
-- Responsibilities: Imports all 142 `.lean` files in dependency order (Linter first, then Foundations, Validation, Algebra, Geometry, Analysis, Physics, Targets); runs `#lint only vacuousDecl in PhysProof` at the end
+- Triggers: `lake build` (or `lake build PhysProof`)
+- Responsibilities: Imports all 142 modules in dependency order, runs `#lint only vacuousDecl sorryInDef barePropField impossibleInstance synTaut checkUnivs` across all imported modules
 
 **Makefile:**
 - Location: `Makefile`
-- Triggers: User commands (`make session`, `make build`, `make end`, etc.)
-- Responsibilities: Orchestrates the full session lifecycle, integrity checks, dashboard operations, and publishing
-- Key targets: `session` (start), `end`/`superend` (close), `parallel` (multi-agent), `build`, `scan`, `targets`, `integrity` (20 checks), `deploy`, `regenerate`
-
-**Session Start:**
-- Location: `scripts/start-session.sh`
-- Triggers: `make session`
-- Responsibilities: Build with caching, sorry scan, 21 integrity checks (2 parallel waves + overlap), lean source snapshot, briefing assembly to `.session-briefing.md`
-
-**Session End:**
-- Location: `scripts/end-session.sh`
-- Triggers: `make end MSG="..."`
-- Responsibilities: Phase A (10 parallel integrity jobs) -> Phase B (guards, context update, journal validation) -> Phase C (worktree cleanup) -> Phase D (commit + push) -> Phase E (dashboard sync + emit)
+- Triggers: All developer commands (`make build`, `make session`, `make end`, `make integrity`, `make deploy`)
+- Responsibilities: Orchestrates build, session lifecycle, 21 integrity checks, sorry scanning, dashboard deployment, and continuous learning
 
 **Dashboard Worker:**
 - Location: `dashboard/src/index.js`
 - Triggers: HTTP requests to `physproof.thisness.us`
-- Responsibilities: Serves graph view (`/`), live feed (`/live`), learn view, API endpoints (`/api/sync`, `/api/events`, `/api/state`, `/api/journals`), RSS feed (`/feed.xml`), OG image, fonts, privacy page
+- Responsibilities: Serves the project dashboard (graph view, live feed, learn pages) via Cloudflare Worker
+
+**Lake Build:**
+- Location: `lakefile.toml`
+- Triggers: `lake build`
+- Responsibilities: Compiles all Lean 4 source files against Mathlib v4.29.0-rc6 and QuantumInfo, with `autoImplicit = false`, `maxHeartbeats = 500000`
 
 ## Error Handling
 
-**Strategy:** Lean's type system IS the error handling -- if it compiles, the math is correct. `sorry` is the explicit marker for unproved claims.
+**Strategy:** Sorry-as-feature with multi-layered integrity enforcement
 
 **Patterns:**
-- Build errors: `scripts/lake-build.sh` captures all errors, `lean-oracle.sh` provides rich diagnostics for specific modules
-- Session integrity gates: `make end` Phase A checks catch regressions BEFORE commit (vacuous regression, signature drift, new contagion, false-done, True placeholder fields)
-- Script-level: `set -euo pipefail` in all bash scripts; Python scripts exit nonzero on critical/high findings
-- Dashboard: Try/catch in Worker fetch handler, graceful fallbacks for missing KV data
-- Retry protocol: Autonomous close-out retries each step up to 2 times; sr.ht sync is non-blocking
+- **Typed sorry:** A sorry with a correct type signature is a documented open problem. Every sorry gets a `-- NOTE:` comment and is tracked in `.sorry-db` with difficulty, strategy, dependencies, and attempt history.
+- **assert_no_sorry guards:** Proved theorems use `Mathlib.Util.AssertNoSorry` to prevent regression. Generated by `scripts/generate-guards.py` and placed at the end of each file.
+- **Custom linters:** `vacuousDecl` catches `True` conclusions, `sorryInDef` catches sorry in definition bodies (silent axiom contagion), `barePropField` catches bare `Prop` fields.
+- **Contagion tracking:** `.contagion-db` tracks which downstream declarations are poisoned by a sorry in a definition body. The `adjoint` definition sorry currently poisons 34 downstream declarations.
+- **Statement validation:** `scripts/validate-statements.py` checks for vacuous, circular, or false theorem statements before investing proof effort.
 
 ## Cross-Cutting Concerns
 
-**Logging:**
-- `JOURNAL/activity.log`: Append-only session activity
-- `JOURNAL/session-NNN.md`: Structured narrative per session (12+ required sections)
-- `scripts/emit.sh`: Real-time events to dashboard live feed (15-25 per session target)
+**Build System:** Lake (Lean 4 package manager) with `lakefile.toml`. `Makefile` wraps `lake build` with `scripts/lean-oracle.sh` for error analysis. Individual module builds via `make check F=Module.Name`.
 
-**Validation:**
-- Build-time: `#lint only vacuousDecl in PhysProof` in root import
-- Session-time: 21-dimensional integrity suite (20 standalone + axiom trace)
-- Commit-time: `make end` gates on integrity checks
-- Continuous: `scripts/signature-registry.py` tracks type signature drift across sessions
+**Namespace:** All definitions live under `namespace PhysProof`. Files open a `namespace PhysProof` block early and close with `end PhysProof`. Sub-namespaces (e.g., `OrthogonalProjection`, `SpecialUnitaryGroup`) are used for structure methods.
 
-**Authentication:**
-- Dashboard sync: `PHYSPROOF_SYNC_KEY` in `.env` (HTTPS-only)
-- Deployment: Cloudflare API key via 1Password
-- sr.ht mirror: SSH key (non-blocking on failure)
+**Documentation:** Every file begins with a `@dashboard` YAML metadata block (for the live dashboard), followed by a module-level doc comment (`/-! ... -/` or `# ... markdown`), followed by a `REFERENCES` block. Every public definition has a docstring with physics context and references.
 
-**Dependencies:**
-- Lean-level: Mathlib v4.29.0-rc6, Lean-QuantumInfo (local fork), `autoImplicit = false`
-- Script-level: Python 3 (json, re, os, sys, glob), bash, git, curl
-- Dashboard: esbuild, wrangler (Cloudflare Workers CLI)
-- Testing: Puppeteer (dashboard smoke test)
+**Validation:** Experimental measurements are encoded as `Measurement` structures with rational values, uncertainty, and citation metadata. Consistency checked against theoretical bounds via `Set.Icc` interval containment.
 
-## Module Dependency Topology
+**Session Management:** Development proceeds in numbered sessions (153 completed). Each session has a journal (`JOURNAL/session-NNN.md`), SVG visualization (`JOURNAL/session-NNN.svg`), and updates to `.sorry-db`, `.contagion-db`, `.audit-db`. The `Makefile` provides `make session` (start), `make end` (wrap up), `make supersession` / `make superend` (comprehensive).
 
-**Seven parallel tracks converge at the Targets layer:**
-
-```
-Track A (Analysis):     UnboundedOperator.Basic -> Adjoint -> Spectrum ->
-                        SpectralMeasure -> SpectralTheorem -> StonesTheorem, Semigroup
-                        + PVMBridge, HilbertSchmidt, PerronFrobenius
-
-Track B (Geometry):     PrincipalBundle -> Connection -> Curvature ->
-                        GaugeTransformation, AssociatedBundle, GaugeQuotient
-                        + HodgeStar
-
-Track C (Prerequisites): PoincareGroup + OperatorValuedDistribution
-
-Track D (Computation):  Brainfuck -> Interpreter -> GapDetector ->
-                        TuringComplete -> GapCorrectness -> ItFromBit
-                        + CellularAutomata, ReversibleComputation
-
-Track E (Information):  KolmogorovComplexity -> AlgorithmicProbability
-                        ConstructorTheory.Task -> InformationMedium -> MassGapAsImpossibility
-                        MartinLofRandomness -> BornRuleFromBits
-                        BekensteinBound, BellTheorem
-                        QuantumDarwinism (7 files)
-                        Metatheory (VExpr -> Soundness)
-
-Track F (Computable):   ComputableReal -> CertifiedApproximation -> FiniteDimSpectral,
-                        NeuralApproximation, PredictionEquivalence
-
-Track G (Pregeometry):  CausalSet -> FaithfulEmbedding -> ReggeCalculus
-                        TensorNetwork -> DimensionalEmergence
-                        LCQFT, JacobsonDerivation, WheelerDeWitt
-
-Track H (GUT):          StandardModelGroup -> GeorgiGlashow, PatiSalam, Spin10Model
-                        AnomalyCancellation -> SymmetryBreaking -> CouplingUnification
-```
-
-**Convergence:**
-- Tracks A + C -> WightmanAxioms (Phase 3)
-- WightmanAxioms + Track B + Physics/Classical -> YangMillsMassGap (Phase 5)
-- Track D + Track E -> ItFromBitBridge, DigitalPhysicsBootstrap
-- All tracks -> GrandUnification (Phase 9 capstone)
+**Integrity:** 21 standalone checks + 6 build-gated linters. Run via `make integrity`. Includes: audit scan, vacuous detection, contagion tracking, dependency validation, signature drift, sorry documentation, csimp, imports, axiom tracing, environment check, proof metrics, noncomputable audit, structure fields, tautologies, instance sorrys, vacuous axioms, citation lint, dashboard YAML lint, proof chain lint, nolint audit.
 
 ---
 
-*Architecture analysis: 2026-04-03*
+*Architecture analysis: 2026-04-04*
