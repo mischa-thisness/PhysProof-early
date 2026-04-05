@@ -1369,10 +1369,10 @@ private theorem bfExecOne_tape_away {prog : List BFInstruction} {s : BFState}
       · simp at h; obtain ⟨rfl, rfl⟩ := h; rfl
       · simp at h; obtain ⟨rfl, rfl⟩ := h; rfl
 
-/-- (Placeholder) Fuel-bounded BF execution preserves the tape at positions that the
-pointer never visits. This lifts `bfExecOne_tape_away` to full execution. The
-full formalization requires tracking the pointer through each step; the per-iteration
-frame condition is verified computationally by `scan_iter_frame_0/255` instead. -/
+-- (Placeholder) Fuel-bounded BF execution preserves the tape at positions that the
+-- pointer never visits. This lifts `bfExecOne_tape_away` to full execution. The
+-- full formalization requires tracking the pointer through each step; the per-iteration
+-- frame condition is verified computationally by `scan_iter_frame_0/255` instead.
 
 /-- The bitmap scan loop body (Phase 5 inner loop). -/
 private def bitmapScanBody' : List BFInstruction :=
@@ -1422,10 +1422,10 @@ private theorem scan_iter_frame_0 : scanIterFrameCheck 0 0 0 = true := by native
 /-- Frame condition verified with cells 8, 9, 11 = 255. -/
 private theorem scan_iter_frame_255 : scanIterFrameCheck 255 255 255 = true := by native_decide
 
-/-- Combined: the full BF program output on `byte0 :: replicate 31 v` (constant
-nonzero tail) matches canonical, for all byte0 and the key test value v=1.
-This serves as a bridge: once we show ANY nonzero tail produces the same
-post-scan state as replicate 31 1, the result follows. -/
+-- Combined: the full BF program output on `byte0 :: replicate 31 v` (constant
+-- nonzero tail) matches canonical, for all byte0 and the key test value v=1.
+-- This serves as a bridge: once we show ANY nonzero tail produces the same
+-- post-scan state as replicate 31 1, the result follows.
 
 /-- Main theorem: any nonzero tail of length 31 produces the canonical output.
 
