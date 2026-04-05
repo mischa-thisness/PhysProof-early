@@ -72,14 +72,18 @@ sufficiently nice properties yields Wightman fields.
 
 - `GNS_Hilbert`: no sorry (delegates to Mathlib's GNS construction)
 - `hasMassGap`: fully defined, no sorry
-- `wightman_to_haagKastler`: 5 sorry tokens remaining (down from 6):
+- `wightman_to_haagKastler`: 2 sorry tokens remaining (down from 5):
   - `locality`: Hard — B(H) net overestimate; needs sub-C*-algebras
-  - `poincareAction`: Medium — BLOCKER for 2 downstream sorrys. Needs group
-    homomorphism property on WightmanTheory.poincareRep (surjectivity)
-  - `vacuum_invariant`: Medium — blocked by poincareAction
-  - `spectralCondition`: Easy — blocked by poincareAction → vacuum_invariant
   - mass gap preservation: Hard — needs Kallen-Lehmann representation
+  - `poincareAction`: PROVED — uses Unitary.conjStarAlgAut from Mathlib
+  - `vacuum_invariant`: PROVED — via vacuumFunctional_conj_invariant
+  - `spectralCondition`: PROVED — special case of vacuum_invariant
   - `action_compatible`: PROVED (trivial for B(H) net with id embeddings)
+- Helper lemmas (no sorry):
+  - `poincareRep_adjoint_eq_inv`: U(g)† = U(g⁻¹)
+  - `poincareRep_mem_unitary`: U(g) ∈ unitary(B(H))
+  - `poincareRepUnitary`: U(g) as element of unitary submonoid
+  - `vacuumFunctional_conj_invariant`: ⟨Ω, U(g)AU(g)†Ω⟩ = ⟨Ω, AΩ⟩
 - `HKTheory` fields: all have real types (no `True` placeholders)
 - All other theorems (petzRecoveryBound_*, clustering_squared_bound,
   massGap_information_bridge): fully proved
@@ -392,6 +396,67 @@ def HKTheory.hasMassGap (hk : HKTheory) (Δ : ℝ) : Prop :=
 
 #check @HKTheory.hasMassGap
 
+/-! ### Poincare representation helper lemmas -/
+
+section PoincareHelpers
+
+variable {FI : Type*} [Fintype FI] [DecidableEq FI]
+  {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+  (qft : WightmanTheory FI H)
+
+/-- The adjoint (star) of a Poincare representation operator equals the
+representation of the inverse group element: U(g)† = U(g⁻¹).
+
+This follows from unitarity (U(g) preserves inner products) and the group
+homomorphism property (U(g₁g₂) = U(g₁)U(g₂)):
+  ⟨U(g)†x, y⟩ = ⟨x, U(g)y⟩   (definition of adjoint)
+  ⟨U(g⁻¹)x, y⟩ = ⟨U(g)(U(g⁻¹)x), U(g)y⟩ = ⟨U(g*g⁻¹)x, U(g)y⟩ = ⟨x, U(g)y⟩
+
+Reference: Streater & Wightman, PCT, Ch. 3. -/
+theorem poincareRep_adjoint_eq_inv (g : PoincareCover) :
+    ContinuousLinearMap.adjoint (qft.poincareRep g) = qft.poincareRep g⁻¹ := by
+  -- Suffices to show ⟪(U g)† x, y⟫ = ⟪U(g⁻¹) x, y⟫ for all x, y
+  apply ContinuousLinearMap.ext; intro x
+  apply @ext_inner_right ℂ; intro y
+  -- ⟪(U g)† x, y⟫ = ⟪x, U(g) y⟫  (by adjoint_inner_left)
+  rw [ContinuousLinearMap.adjoint_inner_left]
+  -- Now: ⟪x, U(g) y⟫ = ⟪U(g⁻¹) x, y⟫
+  -- Use unitarity of g⁻¹: ⟪U(g⁻¹) a, U(g⁻¹) b⟫ = ⟪a, b⟫
+  -- So ⟪x, U(g) y⟫ = ⟪U(g⁻¹) x, U(g⁻¹)(U(g) y)⟫ = ⟪U(g⁻¹) x, y⟫
+  rw [← qft.poincareRep_unitary g⁻¹ x (qft.poincareRep g y)]
+  -- Now: ⟪U(g⁻¹) x, U(g⁻¹)(U(g) y)⟫ = ⟪U(g⁻¹) x, y⟫
+  congr 1
+  -- U(g⁻¹)(U(g) y) = (U(g⁻¹) * U(g)) y = U(g⁻¹ * g) y = U(1) y = y
+  show (qft.poincareRep g⁻¹) ((qft.poincareRep g) y) = y
+  have hmul : qft.poincareRep g⁻¹ * qft.poincareRep g = 1 := by
+    rw [← qft.poincareRep_mul, inv_mul_cancel, qft.poincareRep_one]
+  exact congr_fun (congr_arg DFunLike.coe hmul) y
+
+/-- Each Poincare representation operator is a unitary element of B(H).
+
+Since U(g) preserves inner products and U(g)U(g⁻¹) = U(g⁻¹)U(g) = id,
+U(g) is both isometric and surjective, hence unitary: U(g)*U(g) = id and
+U(g)U(g)* = id.
+
+Reference: Streater & Wightman, PCT, Ch. 3. -/
+theorem poincareRep_mem_unitary (g : PoincareCover) :
+    qft.poincareRep g ∈ unitary (H →L[ℂ] H) := by
+  rw [Unitary.mem_iff]
+  constructor
+  · -- star U(g) * U(g) = U(g⁻¹) * U(g) = U(g⁻¹ * g) = U(1) = 1
+    rw [ContinuousLinearMap.star_eq_adjoint, poincareRep_adjoint_eq_inv,
+      ← qft.poincareRep_mul, inv_mul_cancel, qft.poincareRep_one]
+  · -- U(g) * star U(g) = U(g) * U(g⁻¹) = U(g * g⁻¹) = U(1) = 1
+    rw [ContinuousLinearMap.star_eq_adjoint, poincareRep_adjoint_eq_inv,
+      ← qft.poincareRep_mul, mul_inv_cancel, qft.poincareRep_one]
+
+/-- The Poincare representation operator as an element of the unitary submonoid. -/
+noncomputable def poincareRepUnitary (g : PoincareCover) :
+    unitary (H →L[ℂ] H) :=
+  ⟨qft.poincareRep g, poincareRep_mem_unitary qft g⟩
+
+end PoincareHelpers
+
 /-! ### Equivalence of Haag-Kastler and Wightman frameworks -/
 
 /-- Auxiliary: the local algebra net for the Wightman-to-Haag-Kastler construction.
@@ -440,6 +505,34 @@ noncomputable def vacuumFunctional
   cont := by
     apply Continuous.inner continuous_const
     exact (ContinuousLinearMap.apply ℂ H Ω).continuous
+
+/-- The vacuum functional is invariant under conjugation by the Poincare
+representation: ⟨Ω, U(g) A U(g)† Ω⟩ = ⟨Ω, A Ω⟩.
+
+This is the key lemma for the HK4 (vacuum invariance) axiom in the
+Wightman-to-Haag-Kastler construction.
+
+Proof: U(g)† = U(g⁻¹), so U(g)† Ω = U(g⁻¹) Ω = Ω. Then
+⟨Ω, U(g)(A Ω)⟩ = ⟨U(g)† Ω, A Ω⟩ = ⟨Ω, A Ω⟩.
+
+Reference: Haag, Local Quantum Physics, Ch. III.2. -/
+theorem vacuumFunctional_conj_invariant
+    {FI : Type*} [Fintype FI] [DecidableEq FI]
+    {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (qft : WightmanTheory FI H) (g : PoincareCover) (a : H →L[ℂ] H) :
+    vacuumFunctional qft.vacuum
+      (Unitary.conjStarAlgAut ℂ (H →L[ℂ] H) (poincareRepUnitary qft g) a) =
+    vacuumFunctional qft.vacuum a := by
+  -- conjStarAlgAut_apply gives U(g) * a * star(U(g)), definitionally
+  simp only [Unitary.conjStarAlgAut_apply, poincareRepUnitary, vacuumFunctional,
+    ContinuousLinearMap.coe_mk', LinearMap.coe_mk, AddHom.coe_mk,
+    ContinuousLinearMap.star_eq_adjoint, poincareRep_adjoint_eq_inv qft,
+    ContinuousLinearMap.mul_apply]
+  -- Goal: ⟨Ω, U(g) (a (U(g⁻¹) Ω))⟩ = ⟨Ω, a Ω⟩
+  rw [qft.vacuum_invariant g⁻¹]
+  -- Goal: ⟨Ω, U(g) (a Ω)⟩ = ⟨Ω, a Ω⟩
+  rw [← ContinuousLinearMap.adjoint_inner_left (qft.poincareRep g),
+    poincareRep_adjoint_eq_inv, qft.vacuum_invariant g⁻¹]
 
 /-- Under suitable regularity conditions, every Wightman theory gives rise
 to a net of local algebras satisfying the Haag-Kastler axioms, and the
@@ -490,21 +583,15 @@ theorem wightman_to_haagKastler {FI : Type*} [Fintype FI] [DecidableEq FI]
       --   functions of {φ(f) : supp f ⊆ O}. Then Wightman W7 gives commutativity
       --   of generators, which extends to the generated algebras.
       -- REFERENCE: Borchers 1962; Haag, Local Quantum Physics, Ch. III.4
-    -- HK3 (Poincare action): α_g(A) = U(g) A U(g)⁻¹
-    -- Uses the Wightman unitary representation U(g) = qft.poincareRep g.
-    -- Since U(g) is unitary, conjugation A ↦ U(g) A U(g)* is a *-automorphism.
-    poincareAction := fun g => sorry
-      -- SORRY STATUS: Poincare action as *-automorphism of B(H)
-      -- DIFFICULTY: Medium — need to show conjugation by a unitary is a
-      --   *-algebra homomorphism. Each property (multiplicativity, star-preservation,
-      --   etc.) follows from unitarity. Requires U ∘ U† = 1 (surjectivity), but
-      --   WightmanTheory only guarantees U† ∘ U = 1 (inner product preservation).
-      --   Either the Wightman axioms need the group homomorphism property
-      --   (poincareRep (g₁ * g₂) = poincareRep g₁ ∘ poincareRep g₂), or an
-      --   explicit surjectivity condition, to complete this construction.
-      -- STRATEGY: Add group homomorphism property to WightmanTheory, then
-      --   U(g)⁻¹ = U(g⁻¹), giving surjectivity. Then use Unitary.conjStarAlgAut.
-      -- REFERENCE: Haag, Local Quantum Physics, Ch. III.2
+    -- HK3 (Poincare action): α_g(A) = U(g) A U(g)†
+    -- Uses Mathlib's Unitary.conjStarAlgAut: the *-algebra automorphism
+    -- given by conjugation with a unitary element u, mapping x ↦ u * x * star u.
+    -- Since U(g) is unitary (proved via poincareRep_adjoint_eq_inv + group law),
+    -- conjStarAlgAut gives us a StarAlgEquiv which coerces to StarAlgHom.
+    poincareAction := fun g =>
+      (Unitary.conjStarAlgAut ℂ (H →L[ℂ] H)
+        (poincareRepUnitary qft g) :
+        (H →L[ℂ] H) →⋆ₐ[ℂ] (H →L[ℂ] H))
     -- HK3 (Covariance compatibility): α_g maps A(O) into A(gO).
     -- Since both local algebras are B(H) with the identity embedding,
     -- the condition ∃ b, embed(gO)(b) = α_g(embed(O)(a)) is trivially
@@ -535,28 +622,19 @@ theorem wightman_to_haagKastler {FI : Type*} [Fintype FI] [DecidableEq FI]
       rw [ContinuousLinearMap.one_apply, inner_self_eq_norm_sq_to_K, qft.vacuum_norm]
       simp
     -- HK4 (Invariance): ω(α_g(A)) = ω(A)
-    vacuum_invariant := by sorry
-      -- SORRY STATUS: Vacuum Poincare invariance — BLOCKED by poincareAction
-      -- DIFFICULTY: Medium (once poincareAction is defined)
-      -- BLOCKER: The conclusion references `poincareAction g a` which is sorry'd.
-      --   Cannot prove anything about a sorry'd value. Once poincareAction is
-      --   constructed as A ↦ U(g)AU(g)†, the proof follows from:
-      --   ω(α_g(A)) = ⟨Ω, U(g)AU(g)†Ω⟩ = ⟨U(g)†Ω, AU(g)†Ω⟩
-      --   and U(g)†Ω = Ω (from WightmanTheory.vacuum_invariant + adjoint).
-      -- DEPENDS ON: poincareAction (sorry'd definition)
-      -- REFERENCE: Haag, Local Quantum Physics, Ch. III.2
-    -- HK5 (Spectral condition): simplified to time-translation invariance
-    spectralCondition := by sorry
-      -- SORRY STATUS: Spectral condition — BLOCKED by poincareAction
-      -- DIFFICULTY: Easy (once poincareAction is defined, follows from
-      --   vacuum_invariant for the specific case g = (t,0,0,0), 1)
-      -- BLOCKER: The conclusion references `poincareAction` which is sorry'd.
-      --   This is strictly weaker than vacuum_invariant — it's a special case
-      --   for time translations. Once poincareAction and vacuum_invariant are
-      --   proved, this follows immediately.
-      -- DEPENDS ON: poincareAction (sorry'd definition) →
-      --   vacuum_invariant (sorry'd theorem)
-      -- REFERENCE: Haag, Local Quantum Physics, Ch. III.2
+    -- Now that poincareAction is concrete (conjugation by U(g)):
+    -- ω(α_g(A)) = ⟨Ω, U(g) A U(g)† Ω⟩
+    --           = ⟨Ω, U(g) A (U(g⁻¹) Ω)⟩   (since U(g)† = U(g⁻¹))
+    --           = ⟨Ω, U(g) (A Ω)⟩           (since U(g⁻¹) Ω = Ω)
+    --           = ⟨U(g)† Ω, A Ω⟩            (by adjoint)
+    --           = ⟨Ω, A Ω⟩                  (since U(g)† Ω = U(g⁻¹) Ω = Ω)
+    --           = ω(A)
+    vacuum_invariant := fun g a =>
+      vacuumFunctional_conj_invariant qft g a
+    -- HK5 (Spectral condition): time-translation invariance is a special case
+    -- of vacuum_invariant with g = (t,0,0,0), 1).
+    spectralCondition := fun t a =>
+      vacuumFunctional_conj_invariant qft (⟨Pi.single 0 t, 1⟩ : PoincareCover) a
   }, ?_⟩
   -- Mass gap preservation: Wightman mass gap → HK mass gap
   intro Δ hΔ
@@ -827,6 +905,10 @@ assert_no_sorry GNS_Hilbert
 assert_no_sorry causalComplement
 assert_no_sorry wightmanLocalAlgebraNet
 assert_no_sorry vacuumFunctional
+assert_no_sorry poincareRep_adjoint_eq_inv
+assert_no_sorry poincareRep_mem_unitary
+assert_no_sorry poincareRepUnitary
+assert_no_sorry vacuumFunctional_conj_invariant
 assert_no_sorry ExponentialClustering
 assert_no_sorry petzRecoveryBound
 assert_no_sorry validityThreshold
