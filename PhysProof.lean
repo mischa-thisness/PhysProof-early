@@ -116,6 +116,8 @@ import PhysProof.Physics.QFT.TwoDimensional.YangMills2D
 import PhysProof.Foundations.ItFromBit.Brainfuck
 import PhysProof.Foundations.ItFromBit.Interpreter
 import PhysProof.Foundations.ItFromBit.GapDetector
+import PhysProof.Foundations.ItFromBit.RegisterMachine
+import PhysProof.Foundations.ItFromBit.Compiler
 import PhysProof.Foundations.ItFromBit.TuringComplete
 import PhysProof.Foundations.ItFromBit.GapCorrectnessComputation
 import PhysProof.Foundations.ItFromBit.GapCorrectness
