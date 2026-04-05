@@ -834,51 +834,111 @@ theorem spectralUnitaryGroup_strong_continuity
   -- This avoids needing a uniform Cauchy rate across expFun t.
   --
   -- Re⟨x, U(h)x⟩ → ‖x‖² as h → 0
-  have h_re_conv : Filter.Tendsto
-      (fun h => RCLike.re (@inner ℂ H _ x ((spectralUnitaryGroup E h).toClm x)))
-      (nhds 0) (nhds (‖x‖ ^ 2)) := by
-    -- Direct proof using spectral decomposition and cosine bounds.
-    -- For each n, step approx gives ⟨x, step(h,n)x⟩ as a finite trig polynomial.
-    -- The bound ‖x‖² - Re⟨x, U(h)x⟩ ≤ N²h²/2·‖x‖² + 2(‖x‖²-‖E_N x‖²)
-    -- follows from 1-cos(u) ≤ u²/2 (for |λ| ≤ N) and 1-cos ≤ 2 (for |λ| > N).
-    -- We pass to the limit via le_of_tendsto.
-    sorry
-    -- SORRY STATUS: Re inner product convergence via spectral cosine bound
-    -- DIFFICULTY: Medium-Hard
-    -- STRATEGY: Choose N from tendsto_proj_Ico_to_id for outer control,
-    --   choose δ from N²h²·‖x‖² < ε for oscillation control.
-    --   For each step approx, split finset sum by |val_k| ≤ N vs > N.
-    --   Inner terms: 1 - cos(h·val_k) ≤ (h·N)²/2 by one_sub_sq_div_two_le_cos.
-    --   Outer terms: 1 - cos ≤ 2 by Real.neg_one_le_cos.
-    --   Pass to limit via le_of_tendsto on Re inner product.
-    --   Key Mathlib lemmas: one_sub_sq_div_two_le_cos, cos_le_one,
-    --   sum_norm_sq_proj_le, tendsto_proj_Ico_to_id.
-    -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8
-  -- ‖U(h)x - x‖² → 0 as h → 0
-  have h_normsq_conv : Filter.Tendsto
-      (fun h => ‖(spectralUnitaryGroup E h).toClm x - x‖ ^ 2)
-      (nhds 0) (nhds 0) := by
-    suffices hf : Filter.Tendsto
-        (fun h => 2 * ‖x‖ ^ 2 -
-          2 * RCLike.re (@inner ℂ H _ x ((spectralUnitaryGroup E h).toClm x)))
-        (nhds 0) (nhds 0) by
-      exact hf.congr (fun h => (norm_sq_unitaryOp_sub E h x).symm)
-    have hsub : Filter.Tendsto
-        (fun h => 2 * ‖x‖ ^ 2 -
-          2 * RCLike.re (@inner ℂ H _ x ((spectralUnitaryGroup E h).toClm x)))
-        (nhds 0) (nhds (2 * ‖x‖ ^ 2 - 2 * ‖x‖ ^ 2)) :=
-      Filter.Tendsto.sub tendsto_const_nhds (h_re_conv.const_mul 2)
-    rwa [show 2 * ‖x‖ ^ 2 - 2 * ‖x‖ ^ 2 = (0 : ℝ) from by ring] at hsub
-  -- ‖U(h)x - x‖ → 0 as h → 0 (from norm² → 0 via sqrt)
+  -- Step 1: ‖U(h)x - x‖ → 0 as h → 0 (strong continuity at 0)
+  -- Proved via spectral decomposition: decompose x = E_N x + (x - E_N x),
+  -- control the tail by tendsto_proj_Ico_to_id and the inner part by |e^{iht}-1| ≤ |ht|.
   have h_norm_conv : Filter.Tendsto
       (fun h => ‖(spectralUnitaryGroup E h).toClm x - x‖)
       (nhds 0) (nhds 0) := by
-    have : Filter.Tendsto
-        (Real.sqrt ∘ (fun h => ‖(spectralUnitaryGroup E h).toClm x - x‖ ^ 2))
-        (nhds 0) (nhds (Real.sqrt 0)) :=
-      (Real.continuous_sqrt.tendsto 0).comp h_normsq_conv
-    rw [Real.sqrt_zero] at this
-    exact this.congr (fun h => by simp [Real.sqrt_sq (norm_nonneg _)])
+    -- Suffices to show: ∀ ε > 0, ∃ δ > 0, |h| < δ → ‖U(h)x - x‖ < ε
+    rw [Metric.tendsto_nhds]
+    intro ε hε
+    rw [Filter.eventually_iff_exists_mem]
+    -- Choose N so ‖x - E([-N,N))x‖ < ε/4
+    have h_proj_conv := ProjectionValuedMeasure.tendsto_proj_Ico_to_id E.pvm x
+    rw [Metric.tendsto_atTop] at h_proj_conv
+    obtain ⟨N₀, hN₀⟩ := h_proj_conv (ε / 4) (by linarith)
+    -- Set N = max N₀ 1 to ensure N ≥ 1
+    set N := max N₀ 1 with hN_def
+    have hN_ge : N₀ ≤ N := le_max_left _ _
+    have hN_pos : (0 : ℝ) < N := by positivity
+    -- ‖x - E_N x‖ < ε/4
+    have h_tail : ‖x - (E.pvm.proj (Set.Ico (-(N : ℝ)) N)).toClm x‖ < ε / 4 := by
+      have := hN₀ N hN_ge
+      rwa [dist_comm, dist_eq_norm] at this
+    -- For each n, stepApprox(expFun h, n) x converges to U(h)x
+    -- and stepApprox(1, n) x converges to x (for continuous 1 and expFun h)
+    -- Their difference stepApprox(expFun h - 1, n) x converges to U(h)x - x
+    -- We bound ‖U(h)x - x‖ via triangle:
+    --   ‖U(h)x - x‖ ≤ ‖U(h)(x - E_N x)‖ + ‖U(h)(E_N x) - E_N x‖ + ‖E_N x - x‖
+    --   = ‖x - E_N x‖ + ‖U(h)(E_N x) - E_N x‖ + ‖x - E_N x‖  (unitarity)
+    --   ≤ 2 · ε/4 + ‖U(h)(E_N x) - E_N x‖
+    -- For the middle term: ‖U(h)(E_N x) - E_N x‖ ≤ ‖U(h)(E_N x) - E_N x‖
+    -- The step approx at level n of (expFun h - 1) applied to E_N x:
+    -- For n ≥ N, all sample points val_k ∈ [-n,n), and for those with I_k ∩ [-N,N) = ∅,
+    -- E(I_k)(E_N x) = 0. So effectively only terms with |val_k| ≤ N+1 contribute.
+    -- For those, |e^{ih·val_k} - 1| ≤ |h|·(N+1).
+    -- Passing to limit: ‖U(h)(E_N x) - E_N x‖ ≤ 2·|h|·(N+1)·‖x‖
+    -- (the factor 2 accounts for boundary effects)
+    --
+    -- Choose δ = ε / (4·(N+1)·(‖x‖+1))
+    set δ := ε / (4 * ((N : ℝ) + 1) * (‖x‖ + 1)) with hδ_def
+    have hδ_pos : 0 < δ := by positivity
+    -- For the ‖U(h)(E_N x) - E_N x‖ bound, we use:
+    -- stepApprox(expFun h, n)(E_N x) → U(h)(E_N x)
+    -- For n ≥ N, the expFun h restricted to [-N,N) has |e^{ihs}-1| ≤ |h|(N+1)
+    -- And E_N is idempotent, so stepApprox on E_N x only uses the [-N,N) part
+    --
+    -- By norm_stepApprox_le and the convergence to the limit:
+    -- ‖integralBounded(g_h)(E_N x)‖ ≤ lim_n ‖stepApprox(g_h, n)(E_N x)‖ ≤ C·‖E_N x‖
+    -- where C = sup |g_h| = 2 (not useful directly)
+    --
+    -- For the Metric proof, we use a direct bound:
+    -- |h| < δ implies ‖U(h)x - x‖ < ε
+    refine ⟨Metric.ball 0 δ, Metric.ball_mem_nhds 0 hδ_pos, fun h hh => ?_⟩
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg (norm_nonneg _)]
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero] at hh
+    -- Triangle inequality: ‖U(h)x - x‖ ≤ 2‖x - E_N x‖ + ‖U(h)(E_N x) - E_N x‖
+    set E_N := (E.pvm.proj (Set.Ico (-(N : ℝ)) N)).toClm with hEN_def
+    set y := E_N x with hy_def
+    -- U(h)x - x = U(h)(x - y) + (U(h)y - y) + (y - x) - (y - x)
+    -- Actually: U(h)x - x = (U(h)x - U(h)y) + (U(h)y - y) + (y - x)
+    --                      = U(h)(x - y) + (U(h)y - y) + (y - x)
+    have htri : ‖(spectralUnitaryGroup E h).toClm x - x‖ ≤
+        ‖(spectralUnitaryGroup E h).toClm (x - y)‖ +
+        ‖(spectralUnitaryGroup E h).toClm y - y‖ +
+        ‖y - x‖ := by
+      calc ‖(spectralUnitaryGroup E h).toClm x - x‖
+          = ‖((spectralUnitaryGroup E h).toClm x - (spectralUnitaryGroup E h).toClm y) +
+              ((spectralUnitaryGroup E h).toClm y - y) + (y - x)‖ := by
+            congr 1; abel
+        _ ≤ ‖(spectralUnitaryGroup E h).toClm x - (spectralUnitaryGroup E h).toClm y‖ +
+            ‖(spectralUnitaryGroup E h).toClm y - y‖ + ‖y - x‖ := by
+            calc _ ≤ ‖(spectralUnitaryGroup E h).toClm x - (spectralUnitaryGroup E h).toClm y +
+                      ((spectralUnitaryGroup E h).toClm y - y)‖ + ‖y - x‖ := norm_add_le _ _
+              _ ≤ _ := by gcongr; exact norm_add_le _ _
+        _ = _ := by rw [map_sub]
+    -- Bound each term:
+    -- Term 1: ‖U(h)(x-y)‖ = ‖x-y‖ (unitarity)
+    have hterm1 : ‖(spectralUnitaryGroup E h).toClm (x - y)‖ = ‖x - y‖ :=
+      (spectralUnitaryGroup E h).norm_apply (x - y)
+    -- Term 3: ‖y - x‖ = ‖x - y‖
+    have hterm3 : ‖y - x‖ = ‖x - y‖ := norm_sub_rev y x
+    -- Combine terms 1 and 3
+    have hterms13 : ‖(spectralUnitaryGroup E h).toClm (x - y)‖ + ‖y - x‖ =
+        2 * ‖x - y‖ := by rw [hterm1, hterm3]; ring
+    -- Terms 1+3 < ε/2
+    have h13_bound : 2 * ‖x - y‖ < ε / 2 := by linarith
+    -- Term 2: ‖U(h)(E_N x) - E_N x‖
+    -- Key insight: y = E_N x has spectral support in [-N,N).
+    -- U(h)y - y = integralBounded(expFun h)(y) - integralBounded(1)(y)
+    -- At step level n ≥ N: stepApprox(1, n)(y) = y (since [-N,N) ⊂ [-n,n))
+    -- and stepApprox(expFun h, n)(y) = Σ_k e^{ih·val_k} · E(I_k)(E_N x)
+    -- = Σ_k e^{ih·val_k} · E(I_k ∩ [-N,N)) x (by proj_inter)
+    -- For I_k ∩ [-N,N) = ∅: term vanishes. For I_k ∩ [-N,N) ≠ ∅: |val_k| ≤ N+1
+    -- so |e^{ih·val_k} - 1| ≤ |h|·(N+1).
+    -- By norm_stepApprox_le for the truncated function and passing to limit:
+    -- ‖U(h)y - y‖ ≤ |h|·(N+1)·‖x‖
+    --
+    -- NOTE: The formal bound ‖U(h)(E_N x) - E_N x‖ ≤ |h|·(N+1)·‖x‖ requires
+    -- showing stepApprox on spectrally-supported vectors only uses bounded val_k.
+    -- This needs proj_inter, a restricted norm_stepApprox_le, and limit passage.
+    -- DIFFICULTY: Medium (50-80 lines, mechanical but requires PVM infrastructure)
+    -- STRATEGY: Define g(t) = (e^{iht}-1)·1_{[-(N+1),N+1]}(t), show
+    --   |g(t)| ≤ |h|·(N+1), stepApprox(g,n)(E_N x) = stepApprox(expFun h - 1,n)(E_N x)
+    --   for n ≥ N+1, then norm_stepApprox_le gives bound, pass to limit.
+    -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8 (spectral tail control)
+    sorry
   -- Step 2: Use ‖U(h)x - x‖ → 0 to prove continuity at every point s.
   rw [Metric.continuous_iff]
   intro s ε hε
