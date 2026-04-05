@@ -1,0 +1,152 @@
+# Audit Protocol
+
+Reference document for the 21-dimension integrity system, audit script descriptions, known findings, and historical resolutions.
+Read during integrity checks or when investigating audit failures.
+
+## Automated Integrity System (21 Dimensions)
+
+The session briefing (`make session`) automatically runs 22 integrity checks (21 standalone + axiom trace which is session-only). Run standalone checks manually with `make integrity`.
+
+| Check | Script | What it catches | Standalone |
+|-------|--------|-----------------|------------|
+| **Audit scan** | `audit-scan.sh` | `@audit` tags parsed into `.audit-db` with severity scores | `make audit` |
+| **Vacuous scan** | `detect-vacuous.py` + `Linter.lean` | `True` conclusions, `∃ x, True`, `True` structure fields | `make vacuous` |
+| **Axiom trace** | Embedded in `start-session.sh` | `#print axioms` on 5 milestone theorems, flags unexpected axioms | (session only) |
+| **Axiom contagion** | `axiom-contagion.py` | Sorry'd **definitions** whose values propagate downstream | `make contagion` |
+| **Dependency graph** | `validate-deps.py` | Dangling refs, circular deps, transitively blocked sorrys, asymmetric blocks | `make deps` |
+| **Signature drift** | `signature-registry.py` | Type signatures weakened across sessions | `make sig-drift` |
+| **Sorry docs + noncomputable** | `sorry-doc-audit.py` | Missing SORRY STATUS blocks, noncomputable creep in ItFromBit | `make sorry-docs` |
+| **@[csimp] scan** | `csimp-scan.sh` | `@[csimp]`, `@[implemented_by]`, `@[extern]` that can smuggle axioms | `make csimp` |
+| **#lint (all env_linters)** | `run-lint.sh` | ALL 19 Batteries+Mathlib `@[env_linter]` checks | `make lint` |
+| **Import hygiene** | `check-imports.sh` | Nuclear `import Mathlib`, heavy imports (>8), duplicates | `make imports` |
+| **Full axiom audit** | `axiom-audit.sh` | All PhysProof declarations for sorry in proof terms; false-done detection | `make axioms` |
+| **Environment replay** | `envcheck.sh` | Replays `.olean` files through `lean4checker` to detect env hacking | `make envcheck` |
+| **Proof metrics** | `proof-metrics.sh` | Proof term depth/complexity; detects bloat or suspicious shrinkage | `make proof-metrics` |
+| **Noncomputable audit** | `noncomputable-audit.py` | Classifies `noncomputable` by layer; flags Layer 1 violations | `make noncomputable` |
+| **Structure field audit** | `structure-field-audit.py` | `True` placeholder fields in structures | `make struct-fields` |
+| **Tautology audit** | `tautology-audit.py` | Proofs that typecheck but prove nothing meaningful | `make tautologies` |
+| **Instance sorry audit** | `instance-sorry-audit.py` | Sorry'd typeclass instances propagating via resolution | `make instance-sorrys` |
+| **Vacuous axiom audit** | `vacuous-axiom-audit.py` | Structures with bare `Prop` fields (no mathematical content) | `make vacuous-axioms` |
+| **Citation lint** | `citation-lint.sh` | Sorry'd theorems missing `-- REFERENCE:` documentation | `make citation-lint` |
+| **Dashboard YAML lint** | `dashboard-yaml-lint.sh` | `@dashboard` YAML header validation | `make dashboard-yaml-lint` |
+| **Proof chain lint** | `proof-chain-lint.py` | Stale entries in `ConstructiveProofChain.lean` vs `.sorry-db` | `make proof-chain-lint` |
+
+## Detailed Script Descriptions
+
+### Axiom Contagion (`axiom-contagion.py`)
+
+A sorry in a **definition body** is dangerous: downstream code inherits a silent axiom dependency. This script:
+1. Finds all sorry'd `def`/`instance`/`abbrev` declarations
+2. Traces references (with cycle detection)
+3. Builds transitive "poison graph"
+4. Flags poisoned milestone theorems
+5. Outputs `.contagion-db` (JSON)
+
+Known contagion chains:
+- `sl2c_to_lorentz := sorry` → `PoincareCover.mul` → Wightman covariance (W6)
+- `BosonNParticleSpace := sorry` → 13 downstream dependents in FockSpace
+- `freeScalarField := sorry` → mass gap theorem and axiom verification
+
+### Dependency Graph Validation (`validate-deps.py`)
+
+Validates `blocked_by`/`blocks` relationships in `.sorry-db`:
+- **Dangling refs** (with Levenshtein typo suggestions)
+- **Circular deps** (DFS cycle detection)
+- **Transitively blocked** sorrys marked "ready"
+- **Asymmetric blocks** (auto-fixable with `--fix`)
+- **Untracked def sorrys** (invisible cascade risk)
+
+### Type Signature Drift (`signature-registry.py`)
+
+Prevents weakening type signatures to make a sorry disappear. Detection patterns:
+- `true_injection` (CRITICAL): `True` appeared where it wasn't
+- `trivial_injection` (HIGH): `trivial` appeared in signature
+- `exists_weakened` (HIGH): existential body significantly shortened
+- `condition_removed` (MEDIUM): signature lost >50% of its length
+- `forall_removed` (MEDIUM): universal quantifiers dropped
+
+### @[csimp] / Compiler Trust Scan (`csimp-scan.sh`)
+
+`@[csimp]` can **smuggle axioms into proofs** without `#print axioms` detecting them ([lean4#7463](https://github.com/leanprover/lean4/issues/7463)). Also checks `@[implemented_by]` and `@[extern]`. Currently 0 compiler-trust declarations but 71 `native_decide` uses.
+
+### #lint — All Env Linters (`run-lint.sh`)
+
+**6 build-gated linters** (block compilation if unsuppressed errors):
+
+| Linter | Source | What it catches | Suppressed |
+|--------|--------|----------------|-----------|
+| `vacuousDecl` | PhysProof Linter.lean | True conclusions, ∃ x True, True struct fields | 47 |
+| `sorryInDef` | PhysProof Linter.lean | sorry in def/instance/abbrev bodies | 13 |
+| `barePropField` | PhysProof Linter.lean | bare Prop structure fields | 12 |
+| `impossibleInstance` | Batteries | instances with uninferrable arguments | 3 |
+| `synTaut` | Batteries | syntactic tautologies (`a = a`) | 3 |
+| `checkUnivs` | Batteries | bad `max u v` universe levels | 3 |
+
+All 79 suppressed cases tracked in `.nolint-registry` via `scripts/nolint-audit.sh`.
+
+**13 informational linters** (don't block build): unusedArguments (~156), docBlame (~75), simpNF/simpVarHead/simpComm, dupNamespace, defLemma, unusedHavesSuffices, structureInType, checkType/nonClassInstance, deprecatedNoSince/tacticDocs.
+
+### Noncomputable Audit (`noncomputable-audit.py`)
+
+Three layers:
+- **Layer 1 (Computation):** MUST have 0 noncomputable declarations
+- **Layer 2 (Information Bridge):** SHOULD favor constructive definitions
+- **Layer 3 (Physics):** Expected noncomputable (analysis on ℝ, ℂ, Hilbert spaces)
+
+### Structure Field Audit (`structure-field-audit.py`)
+
+Detects `True` placeholder fields invisible to sorry scanning. Severity: critical (smoothness), high (inequalities), medium (generic). Cross-references with `.sorry-db` for tainted-done count.
+
+### Tautology Audit (`tautology-audit.py`)
+
+Four detection patterns: `definitional_rfl`, `tautology`, `placeholder_dep`, `trivial_existence`. Cross-references with `.sorry-db` to flag false-done entries.
+
+### Instance Sorry Audit (`instance-sorry-audit.py`)
+
+Sorry'd typeclass instances propagate via silent resolution. Different from axiom-contagion (which tracks `def` values). Severity: critical (3+ sorry'd fields or fundamental typeclasses), high (1-2 fields).
+
+### Manual Audit Dimensions
+
+1. **Translation Problems** — Does formalization faithfully capture physics? Check against Reed & Simon, Streater & Wightman, Kobayashi-Nomizu.
+2. **Simp Attribute Exhaustion** — Check for simp loops (LHS matches subterm of RHS).
+3. **Typeclass Resolution Lag** — Trace with `set_option trace.Meta.synthInstance true`. Watch for `NormedAddCommGroup` + `LieRing` diamond.
+
+## Known Audit Findings
+
+Run `make integrity` for the full suite. Prioritized actions in `AUDIT-ACTIONS.md`.
+
+### Open Issues
+
+**Axiom contagion:**
+- `sl2c_to_lorentz` → PoincareCover group law
+- `YMConfigSpace` sorry'd TYPE with sorry'd MeasurableSpace instance
+- `adjoint` definition sorry poisons 34 downstream (C1)
+- `freeScalarField` → `free_scalar_has_mass_gap` milestone poisoned (C2)
+
+**True placeholder fields:**
+- 3 CRITICAL: `LieGroupRep.smooth`, `LieAlgValued1Form.smooth`, `LieAlgValued2Form.smooth`
+- 1 HIGH: `PrefixFreeSet.kraft_inequality`
+- 41 "done" proofs tainted
+
+**Tautological proofs:** `gluonRep_dim` (definitional rfl), `quantum_classical_without_LHV` (restates hypotheses)
+
+**Instance sorry contagion:** 5 CRITICAL (3 FockSpace, 2 GrandUnification)
+
+**Vacuous axiomatizations:** 5 structures with all-bare-Prop fields
+
+**False/deprecated statements:**
+- `haltSimulation` → use `haltSimulation_of_halt`
+- `brainfuck_simulates_register_machine` → use `brainfuck_simulates_register_machine_from_zero`
+- `kraft_counting_lemma` → use `kraft_counting_restricted`
+- `martin_lof_random_incompressible` backward direction: vacuously false
+- `stepApprox_succ`: legacy, needs reformulation
+
+### Resolved Issues (historical)
+
+- **Session 051** — vacuous True attack: 11 declarations. Now prevented by `signature-registry.py`.
+- **Session 133** — HorizontalPath.is_horizontal upgraded; Boson/Fermion instances fixed; JacobsonAxioms restructured.
+- **Session 134** — ym_exponential_decay proved.
+- **Session 143** — Full security audit: 22 fixes across dashboard, scripts, Lean, infrastructure.
+- **Session 146** — Lint audit: build gate expanded 3→6 linters. 79 nolint suppressions tracked.
+- **Session 151** — Dashboard apostrophe/esbuild blank-page bug. Added Layer 1.5 JS syntax gate.
+- **Session 152** — esbuild comment-separator blank-page bug. Added `--use-gl=swiftshader` for Puppeteer.

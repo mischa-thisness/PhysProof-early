@@ -1,0 +1,296 @@
+# Frontier Research: Formalization Landscape (April 2026)
+
+Comprehensive survey of six frontier areas for potential integration into PhysProof.
+Research conducted via parallel web agents checking all major proof assistants (Lean 4, Coq/Rocq, Isabelle, HOL Light).
+
+## Summary Table
+
+| Area | Existing Formalizations | PhysProof Infrastructure | Gap Size | Priority |
+|------|------------------------|--------------------------|----------|----------|
+| **Constructive QFT 4D** | Douglas et al. (free field, Lean 4, 2026) | ~50% — Wightman structure, lattice, spectral (176 sorrys in core modules; stepApprox architectural flaw) | Medium | **HIGHEST** |
+| **Confinement** | Nothing (Chatterjee 2021 on paper only) | ~50% — Wilson loops, lattice gauge, Lie groups (definitional; Chatterjee theorem not yet formalized) | Medium | HIGH |
+| **GR / Einstein Eqns** | Schwarzschild coordinate pipeline (Lean 4, 2026) | 70% — fiber bundles, connections, curvature | Medium | MEDIUM |
+| **Quantum Gravity** | Nothing in any proof assistant | 65% — causal sets, LCQFT, tensor networks | Medium | MEDIUM |
+| **Riemann Hypothesis** | Statement in Mathlib; PNT proved | 20% — complex analysis via Mathlib | Large | LOW |
+| **Hodge Conjecture** | Parameterized statement only | 30% — Hodge star, exterior algebra | Enormous | VERY LOW |
+
+---
+
+## 1. General Relativity (Einstein's Field Equations)
+
+### What Exists
+
+- **Schwarzschild Curvature Pipeline** (Lean 4, Feb 2026): ~16K lines verifying g_μν → Γ^ρ_μν → R^ρ_σμν → R_μν → K in coordinates. Proves R_μν = 0 (vacuum) and Kretschner scalar K = 48M²/r⁶. Coordinate-based only.
+- **Rothgang-Massot** (active 2025): Adding affine connections to Mathlib (~7K lines, ~3K merged). Levi-Civita uniqueness proved, existence nearly done. The **first connection of any kind** in Mathlib.
+- **PhysLean** (Tooby-Smith): Lorentz group algebra, index notation, twin paradox. No Lorentzian manifolds.
+- **Mathlib**: `IsRiemannianManifold` typeclass (Gouëzel 2025), path lengths, tangent bundles, vector bundles, Lie brackets. Positive-definite only.
+
+### What Does NOT Exist (Anywhere)
+
+- **Lorentzian/semi-Riemannian geometry** — The fundamental blocker. No proof assistant supports indefinite metrics.
+- Riemann curvature tensor as an abstract geometric object
+- Ricci tensor, scalar curvature, Einstein tensor
+- Einstein field equations G_μν + Λg_μν = 8πT_μν
+- Geodesics via connection (vs. integral curves)
+- Christodoulou-Klainerman stability (10-20+ years out)
+
+### Dependency Chain
+
+```
+Layer 0 (DONE): Smooth manifolds, tangent bundles, vector bundles, Lie brackets
+Layer 1 (IN PROGRESS): Affine connections, Levi-Civita connection [Rothgang-Massot]
+Layer 2 (1-3 yr): Curvature tensor, Ricci/scalar curvature, geodesics, tensor fields,
+                   pseudo-Riemannian metrics
+Layer 3 (3-10 yr): Einstein tensor, field equations, Bianchi identities, Sobolev on manifolds,
+                    Choquet-Bruhat well-posedness (1952)
+Layer 4 (10-20+ yr): Christodoulou-Klainerman stability, Penrose singularity theorems,
+                      positive mass theorem
+```
+
+### PhysProof Advantage
+
+Already has: fiber bundles with Ehresmann connections and curvature 2-forms, Hodge star, Regge calculus, causal sets, metric signature conventions, Jacobson derivation (Einstein eqns from thermodynamics). Can axiomatize Einstein equations as a structure (like Wightman axioms approach) well before Mathlib has the full chain.
+
+### Key References
+
+- Schwarzschild formalization: ResearchGate publication/400459124
+- Rothgang slides: math.uni-bonn.de/people/rothgang/slides_Potsdam2025.pdf
+- Mathlib IsRiemannianManifold: leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Manifold/Riemannian/Basic.html
+
+---
+
+## 2. Riemann Hypothesis
+
+### What Exists
+
+**Lean 4/Mathlib is the clear leader:**
+- `RiemannHypothesis : Prop` formally stated in `Mathlib.NumberTheory.LSeries.RiemannZeta` (Loeffler-Stoll)
+- Riemann zeta: analytic continuation, functional equation, Euler product, trivial zeros, non-vanishing on Re(s) ≥ 1
+- Dirichlet L-functions: analytic continuation, functional equations, root numbers
+- Dirichlet's theorem on primes in progressions: fully proved
+- PNT proved (strongpnt project, ~25K lines; also Eberl-Paulson in Isabelle)
+- Complex analysis: Cauchy integral, Taylor series, open mapping, Liouville, Phragmén-Lindelöf, Jensen, Borel-Carathéodory
+
+**Isabelle**: 9/14 chapters of Apostol formalized (Eberl, ITP 2019), including contour integration that Lean lacks.
+
+### Critical Gap in Lean/Mathlib
+
+**No residue theorem.** No winding numbers, Laurent series (analytic), argument principle. Loeffler-Stoll deliberately used theta functions to avoid contour integrals, but deeper results (Perron's formula, explicit formula, Hadamard product) require them.
+
+### What's NOT Done (Anywhere)
+
+- Hadamard factorization theorem (entire functions of finite order)
+- Weierstrass product theorem (infinite products)
+- Hadamard product for zeta (product over zeros)
+- Explicit formula connecting primes and zeros
+- Zero density estimates
+- Selberg trace formula
+- Any actual approach to proving RH
+
+### PhysProof Relevance
+
+Low. Connection via Berry-Keating conjecture (zeros ↔ eigenvalues of self-adjoint operator) is speculative. PhysProof's spectral theory infrastructure could support a Berry-Keating formulation, but the number theorists (Loeffler, Stoll, Kontorovich) own this pipeline.
+
+### Key References
+
+- Loeffler-Stoll: arXiv:2503.00959, Annals of Formalized Mathematics 2025
+- strongpnt (PNT): github.com/math-inc/strongpnt
+- Eberl analytic NT: ITP 2019, LIPIcs.ITP.2019.16
+
+---
+
+## 3. Hodge Conjecture
+
+### What Exists
+
+- **LeanMillenniumPrizeProblems**: Formal statement `MillenniumHodge.HodgeConjecture` — but **parameterized over all missing infrastructure** (Hodge decomposition, cycle class map, singular cohomology as black-box input).
+- **Mathlib algebraic geometry**: Schemes (124 files), affine/projective Spec, 60+ morphism properties, sheaf cohomology (Riou 2024), derived categories (20+ files).
+- **Mathlib differential geometry**: Smooth manifolds (65+ files), Riemannian manifolds (basic), vector bundles, exterior algebra, differential forms on normed spaces (Kudryashov 2025) — but NOT on manifolds.
+
+### The Massive Gaps (8 Layers)
+
+```
+Layer 0 (DONE): Algebra, homological algebra, category theory, manifolds
+Layer 1 (DONE): Schemes, sheaves, sheaf cohomology, derived categories
+Layer 2 (MISSING): Differential forms ON MANIFOLDS, de Rham complex, Stokes' theorem
+Layer 3 (MISSING): Complex manifolds, (p,q)-forms, ∂̄-operator, Dolbeault cohomology
+Layer 4 (MISSING): Elliptic PDE theory, Fredholm operators, Hodge Laplacian, HODGE DECOMPOSITION
+Layer 5 (MISSING): Singular cohomology ring, Poincaré duality, Chern classes
+Layer 6 (MISSING): Algebraic cycles, Chow groups, intersection theory, cycle class map
+Layer 7 (MISSING): GAGA principle, Hodge filtration, polarized Hodge structures
+```
+
+**Estimated: 20-40 person-years of prerequisite infrastructure.** The most distant Millennium Problem from formalization.
+
+### Key References
+
+- LeanMillenniumPrizeProblems: github.com/lean-dojo/LeanMillenniumPrizeProblems
+- Riou derived categories: hal.science/hal-04546712v4
+- Lindauer thesis (forms on manifolds): studenttheses.uu.nl/handle/20.500.12932/49043
+- Rothgang connections: math.uni-bonn.de/people/rothgang/slides_Potsdam2025.pdf
+
+---
+
+## 4. Constructive QFT in 4D
+
+### What Exists
+
+**LANDMARK: Douglas et al. (March 2026)** — Formalized the free bosonic QFT in 4D Euclidean spacetime satisfying Glimm-Jaffe axioms in Lean 4. Axiom-free. First complete machine-checked constructive QFT result. Covers Gaussian Free Field via Minlos' theorem on nuclear spaces. Code at `mrdouglasny/OSforGFF`.
+
+**Supporting infrastructure (all Lean 4):**
+- Schwartz space + tempered distributions (Doll, arXiv:2510.24060, in Mathlib)
+- C*-algebra continuous functional calculus (Dedecker & Loreaux, in Mathlib)
+- Brownian motion + Wiener measure (Degenne et al., arXiv:2511.20118)
+- Wick's theorem (Tooby-Smith/PhysLean, 52 files, 929 lemmas)
+- Gaussian measures in infinite dimensions (Douglas et al., axiom-free)
+- Yang-Mills statement (LeanMillenniumPrizeProblems)
+
+**PhysProof has the most comprehensive QFT infrastructure in any proof assistant:**
+- Wightman axioms (7 axioms, W0-W7)
+- Operator-valued distributions
+- Unbounded spectral theory (NOT in Mathlib or Douglas et al.)
+- PVMs, Stone's theorem, C₀-semigroups
+- Reflection positivity, Wick rotation
+- Lattice gauge theory, cluster expansion, renormalization group
+- Continuum limit framework
+
+### The Critical Path — ARCHITECTURAL BLOCKER
+
+**`stepApprox_convergence`** — The spectral theorem for unbounded self-adjoint operators is needed for Wightman axioms (Poincaré group → self-adjoint generators) and is in NO other library. PhysProof is the only project building this. This is on the critical path for the entire field.
+
+**Status (session 155):** SpectralTheorem.lean has 52 sorrys including a known architectural flaw in the pushforward PVM construction — integer-grid `stepApprox` only captures 2 of the (-1,1) range when ψ(λ) = λ/√(1+λ²), making the change-of-variables formula false for integer-grid integrals. Proposed fixes: (A) refine to 1/m-width intervals, (B) redefine integralUnbounded for pushforward PVMs, (C) restructure to work directly with bounded transform. This is not merely a missing proof — it requires an architectural decision before the spectral integral pipeline can close.
+
+**Sorry-weighted reality check:** The unbounded operator module has 176 active sorrys across 122 theorems. OVDs are skeletal (3 theorems, 4 sorrys). The Wightman axioms structure exists with integrity ~80% but 13 sorrys remain in domain compatibility and distributional kernel areas.
+
+### What's Missing (Mathematics Itself)
+
+- Interacting QFT construction in 4D (open math problem!)
+- OS reconstruction (Euclidean → Minkowski analytic continuation)
+- Rigorous renormalization formalization
+- Fermionic fields, gauge field measures
+- Faddeev-Popov / BRST formalism
+
+### Key References
+
+- Douglas et al.: arXiv:2603.15770
+- Doll Schwartz functions: arXiv:2510.24060
+- Dedecker-Loreaux CFC: arXiv:2501.15639
+- Tooby-Smith Wick: arXiv:2505.07939
+- PhysLean: physlean.com
+
+---
+
+## 5. Confinement
+
+### What Exists
+
+- **Nothing directly formalized** in any proof assistant
+- **Chatterjee (2021)**: Proved on paper that strong mass gap ⟹ Wilson area law (confinement) for compact gauge groups with nontrivial center. Published in Comm. Math. Phys. 385, 1007-1039. NOT machine-checked.
+- **PhysProof**: Wilson loops (defined), Wilson action, lattice gauge theory structure, SU(N) Lie groups, gauge transformations, gauge quotient A/G
+
+### Dependency Chain
+
+```
+Foundation (PARTIAL in PhysProof): Wilson loops, Wilson action, lattice gauge theory,
+    SU(N) Lie groups, gauge transformations
+NEEDED: Lattice path integral measure, gauge-invariant observables, strong coupling expansion,
+        Chatterjee's theorem (mass gap → area law), Polyakov loop, center symmetry, string tension
+DEEP: Continuum limit (THE open problem), asymptotic freedom (β-function), 't Hooft anomaly matching
+```
+
+### Strategy
+
+Formalizing Chatterjee's conditional theorem (strong mass gap ⟹ area law) would be a significant, publishable result. It directly connects to the Yang-Mills mass gap goal. However, the existing lattice gauge infrastructure is mostly definitional (structures + types, not proved convergence properties), so the actual gap is larger than the ~500-1000 line estimate suggests — expect substantial Mathlib lemma work for measure-theoretic prerequisites.
+
+### Key References
+
+- Chatterjee: Comm. Math. Phys. 385 (2021) 1007-1039
+- Lattice gauge theory: Tong lecture notes, damtp.cam.ac.uk/user/tong/gaugetheory/4lattice.pdf
+
+---
+
+## 6. Quantum Gravity
+
+### What Exists
+
+**Nothing formalized in any approach.** The single biggest blocker is Lorentzian geometry.
+
+**Closest work:**
+- PhysLean: Lorentz group algebra (not Lorentzian manifolds)
+- Clifford algebras in Lean (Wieser & Song, 2021)
+- Modular forms in Lean (Birkbeck)
+- Douglas et al. QFT: Euclidean flat space only
+- Isabelle: First-order axiomatization of special relativity (Andreka-Nemeti)
+- PhysProof: The most relevant infrastructure (see below)
+
+### PhysProof Infrastructure (Already Built)
+
+- Causal sets as locally finite partial orders (links, chains, antichains, faithful embeddings)
+- Fiber bundles with connections and curvature
+- LCQFT (locally covariant QFT — background-independent)
+- Tensor networks (MERA, HaPPY code, discrete holography)
+- Jacobson derivation (Einstein equations from thermodynamics)
+- Wheeler-DeWitt equation (minisuperspace HΨ=0)
+- Dimensional emergence (graph dimension, scaling)
+- Bekenstein bound (information-energy)
+
+### Approach-Specific Gaps
+
+**Causal Sets (most tractable):**
+- DONE: Causal sets, causal intervals, faithful embeddings, Bekenstein connection
+- NEEDED: Hauptvermutung (causality determines conformal geometry), Benincasa-Dowker action, classical sequential growth
+
+**Loop Quantum Gravity:**
+- PARTIAL: SU(2) as matrix group, fiber bundles
+- MISSING: SU(2) irreps, spin networks, Ashtekar-Lewandowski measure, area/volume operators
+
+**String Theory (mathematical):**
+- PARTIAL: Modular forms (Birkbeck), Clifford algebras (Wieser)
+- MISSING: Virasoro algebra, vertex operator algebras, 2D CFT, moduli spaces
+
+**AdS/CFT:**
+- MISSING: Everything (requires Lorentzian geometry + CFT + entanglement entropy)
+
+### Key References
+
+- PhysLean: github.com/HEPLean/PhysLean
+- Douglas et al.: arXiv:2603.15770
+- Wieser-Song Clifford: Advances in Applied Clifford Algebras 2021
+- Fritz algebraifolds: arXiv:2403.06548
+- Causal sets: Surya arXiv:1903.11544
+
+---
+
+## Cross-Cutting Observations
+
+### The Formalization Community (April 2026)
+
+| Project | Focus | Proof Assistant | Overlap with PhysProof |
+|---------|-------|----------------|----------------------|
+| **Douglas et al.** | Free QFT, Glimm-Jaffe | Lean 4 | Complementary — they have Euclidean, we have Wightman/unbounded |
+| **PhysLean** | Particle physics, HEP | Lean 4 | Complementary — they have Lorentz algebra, we have QFT axioms |
+| **Lean-QuantumInfo** | Quantum information | Lean 4 | Complementary — they have CPTP, we have QD bridge |
+| **Mathlib** | Pure mathematics | Lean 4 | Foundation — we build on their analysis/algebra |
+| **strongpnt** | PNT, zeta | Lean 4 | Orthogonal — number theory |
+| **Rothgang-Massot** | Differential geometry | Lean 4/Mathlib | Upstream — their connections will benefit us |
+
+### The Biggest Blockers (Shared Across All Areas)
+
+1. **Lorentzian/semi-Riemannian geometry** — Blocks GR, quantum gravity, AdS/CFT
+2. **Differential forms on manifolds** — Blocks de Rham, Hodge, Chern-Weil
+3. **Residue theorem / contour integration** — Blocks deeper analytic number theory
+4. **Interacting QFT construction** — Open mathematical problem (Clay Millennium)
+5. **Unbounded spectral theory in Mathlib** — PhysProof is the only builder
+
+### PhysProof's Unique Position
+
+PhysProof is the **only project** with:
+- Unbounded operator spectral theory (not in Mathlib, not in Douglas et al.)
+- Wightman axioms as a structured formalization
+- The computation-physics-information triangle
+- Causal set + holographic foundations for quantum gravity
+- The bridge from BF Turing completeness to physical mass gap
+
+**Caveat:** These contributions are structurally novel but carry significant sorry density — the unbounded operator module alone has 176 active sorrys across its core files. The infrastructure is best understood as a well-typed blueprint with working import chains and correct signatures, not a library of proved theorems. The gap between "structure exists" and "theorems proved" is the central challenge.
+
+The `stepApprox_convergence` architectural blocker (see §4, "The Critical Path") is on the critical path for the entire field of formalized QFT.

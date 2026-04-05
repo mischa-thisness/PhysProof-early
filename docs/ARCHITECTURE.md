@@ -1,0 +1,358 @@
+# PhysProof Architecture
+
+Reference document for codebase structure, conceptual architecture, build order, and phase descriptions.
+Read on demand when exploring the codebase or planning work across modules.
+
+## Directory Structure
+
+```
+PhysProof/
+├── lakefile.toml
+├── lean-toolchain
+├── PhysProof.lean                              # Root import file
+├── Makefile                                    # make build/session/end/deploy/scan/targets
+├── scripts/                                    # Session tooling, sorry scanner, dashboard sync
+├── JOURNAL/                                    # Session logs, activity.log
+├── dashboard/                                  # Cloudflare Worker dashboard backend
+│
+├── PhysProof/
+│   ├── Foundations/
+│   │   ├── Units.lean                          # Dimensional analysis type system
+│   │   ├── PhysicalConstants.lean              # ℏ, c, G as typed quantities
+│   │   ├── Convention.lean                     # Metric signature, index conventions
+│   │   ├── CellularAutomata.lean               # Zuse's CA substrate, reversibility (Phase 6A)
+│   │   ├── ReversibleComputation.lean          # Fredkin/Toffoli gates, Bennett's theorem (Phase 6A)
+│   │   ├── ItFromBit/
+│   │   │   ├── Brainfuck.lean                  # BF syntax, semantics, parser
+│   │   │   ├── Interpreter.lean                # Fuel-bounded BF interpreter
+│   │   │   ├── GapDetector.lean                # BF programs for spectral gap detection
+│   │   │   ├── RegisterMachine.lean             # Register machine model + execution
+│   │   │   ├── Compiler.lean                   # RM → BF compilation + code generation
+│   │   │   ├── TuringComplete.lean             # BF Turing completeness (simulation proofs)
+│   │   │   ├── GapCorrectness.lean             # BF programs compute hasGap correctly
+│   │   │   ├── GapCorrectnessComputation.lean  # Certified gap computation (Phase 7)
+│   │   │   ├── ItFromBit.lean                  # Wheeler's "It from Bit" capstone
+│   │   │   └── HardwareInTheLoop.lean         # Bridge: BF computation ↔ physical hardware (Phase 6)
+│   │   ├── Metatheory/                          # Lean4Lean: verified kernel types (Phase 9)
+│   │   │   ├── VExpr.lean                       # VLevel, VExpr, VEnv — the kernel's actual types
+│   │   │   └── Soundness.lean                   # Type uniqueness, soundness, kernel-BF bridge
+│   │   ├── AlgorithmicInfo/
+│   │   │   ├── KolmogorovComplexity.lean       # K(x) definition, K≤95, incomputability (Phase 6A)
+│   │   │   └── AlgorithmicProbability.lean     # Solomonoff prior, dominance theorem (Phase 6A)
+│   │   ├── ConstructorTheory/
+│   │   │   ├── Task.lean                       # Tasks, constructors, composition (Phase 6B)
+│   │   │   ├── InformationMedium.lean          # Classical/quantum copyability (Phase 6B)
+│   │   │   └── MassGapAsImpossibility.lean     # Mass gap as impossible task (Phase 6B)
+│   │   ├── Probability/
+│   │   │   ├── MartinLofRandomness.lean        # ML-randomness, Schnorr's theorem (Phase 6C)
+│   │   │   └── BornRuleFromBits.lean           # Born rule from algorithmic probability (Phase 6C)
+│   │   ├── QuantumDarwinism/
+│   │   │   ├── DensityOperator.lean            # Density matrices, partial trace, von Neumann entropy (Phase 6D)
+│   │   │   ├── Einselection.lean               # Pointer states, decoherence, predictability sieve (Phase 6D)
+│   │   │   ├── Redundancy.lean                 # Redundancy R_δ, QD condition, info plateau (Phase 6D)
+│   │   │   ├── SpectrumBroadcast.lean          # Spectrum broadcast structure, strong QD (Phase 6D)
+│   │   │   ├── Envariance.lean                 # Environment-assisted invariance, Born rule derivation (Phase 6D)
+│   │   │   ├── NonlocalRealism.lean            # Bell + QD → "It from Bit" ≠ LHV (Phase 6D)
+│   │   │   └── QuantumInfoBridge.lean          # Bridge to Lean-QuantumInfo: CPTP, SSA (Phase 6D)
+│   │   ├── ComputableAnalysis/
+│   │   │   ├── ComputableReal.lean             # Computable real numbers, arithmetic (Phase 7)
+│   │   │   ├── CertifiedApproximation.lean     # Certified approximation framework (Phase 7)
+│   │   │   ├── FiniteDimSpectral.lean          # Computable eigenvalues for Hermitian matrices (Phase 7)
+│   │   │   ├── NeuralApproximation.lean        # Universal approximation with certified error (Phase 7)
+│   │   │   └── PredictionEquivalence.lean      # Physical predictions are computable (Phase 7)
+│   │   └── Pregeometry/
+│   │       ├── CausalSet.lean                  # Causal sets as LocallyFiniteOrder (Phase 6F)
+│   │       ├── FaithfulEmbedding.lean          # Embedding causets in Lorentzian manifolds (Phase 6F)
+│   │       ├── ReggeCalculus.lean              # Discrete GR: deficit angles, Regge action (Phase 6G)
+│   │       ├── TensorNetwork.lean              # MERA, HaPPY code, discrete holography (Phase 6H)
+│   │       └── DimensionalEmergence.lean       # Graph dimension, Wheeler's law without law (Phase 6K)
+│   │
+│   ├── Analysis/
+│   │   ├── UnboundedOperator/
+│   │   │   ├── Basic.lean                      # Core definitions
+│   │   │   ├── Adjoint.lean                    # Adjoint operator, self-adjointness
+│   │   │   ├── Spectrum.lean                   # Resolvent, spectrum for unbounded ops
+│   │   │   ├── SpectralMeasure.lean            # PVM basics + step approximation
+│   │   │   ├── PVMIntegration.lean             # PVM integration + functional calculus
+│   │   │   ├── SpectralTheorem.lean            # T = ∫ λ dE(λ)
+│   │   │   ├── StonesTheorem.lean              # U(t) = e^{-iHt}
+│   │   │   ├── Semigroup.lean                  # C₀-semigroup core definitions + generator
+│   │   │   └── HilleYosida.lean                # Hille-Yosida theorem + Lumer-Phillips
+│   │   ├── Distribution/
+│   │   │   ├── SchwartzSpace.lean              # Schwartz space functions
+│   │   │   ├── TemperedDistribution.lean       # Continuous linear functionals on Schwartz space
+│   │   │   └── OperatorValuedDistribution.lean # Tempered distributions valued in operators
+│   │   ├── FunctionalIntegral/
+│   │   │   ├── GaussianMeasure.lean            # Measure theory for infinite-dimensional spaces
+│   │   │   └── ReflectionPositivity.lean       # Osterwalder-Schrader reflection positivity
+│   │   ├── HilbertSchmidt.lean                  # Hilbert-Schmidt and trace class operators
+│   │   ├── PerronFrobenius.lean                 # Perron-Frobenius theory for positivity-improving operators
+│   │   ├── SpectralGap/
+│   │   │   └── CorrelationDecay.lean           # Spectral gap implies exponential decay
+│   │   └── SpectralTheory/
+│   │       └── PVMBridge.lean                  # Projection-Valued Measures bridge
+│   │
+│   ├── Geometry/
+│   │   ├── FiberBundle/
+│   │   │   ├── PrincipalBundle.lean            # Principal G-bundle
+│   │   │   ├── Connection.lean                 # Ehresmann connection
+│   │   │   ├── Curvature.lean                  # Curvature 2-form
+│   │   │   ├── GaugeTransformation.lean        # Gauge group, gauge orbits
+│   │   │   ├── GaugeQuotient.lean              # Configuration space A/G as quotient type
+│   │   │   └── AssociatedBundle.lean           # P ×_G F
+│   │   └── Riemannian/
+│   │       └── HodgeStar.lean                  # Hodge star operator and differential forms
+│   │
+│   ├── Algebra/
+│   │   └── LieGroup/
+│   │       ├── MatrixLieGroup.lean             # SU(n) as Lie groups + dimension helpers
+│   │       ├── SpecialOrthogonalGroup.lean     # SO(n), SU(2)→SO(3) double cover
+│   │       ├── CompactSimple.lean              # Classification typeclass + embeddings
+│   │       ├── SOConnectivity.lean             # SO(n) connectivity, SO(3) simplicity
+│   │       └── Representations.lean            # Adjoint rep, fundamental rep
+│   │
+│   ├── Physics/
+│   │   ├── CondensedMatter/
+│   │   │   ├── BandGap.lean                    # Energy bands and gaps in solids
+│   │   │   ├── BlochTheory.lean                # Bloch's theorem for periodic potentials
+│   │   │   ├── CrystalLattice.lean             # Symmetries of crystal lattices
+│   │   │   └── TightBinding.lean               # Tight-binding models
+│   │   ├── Classical/
+│   │   │   ├── Lagrangian.lean                 # Action, Euler-Lagrange
+│   │   │   ├── Hamiltonian.lean                # Legendre transform (SORRY-FREE)
+│   │   │   ├── Noether.lean                    # Symmetry → conservation
+│   │   │   ├── YangMillsClassical.lean         # YM action, field equations
+│   │   │   └── Maxwell.lean                    # U(1) gauge theory
+│   │   ├── Quantum/
+│   │   │   ├── HilbertSpaceQM.lean             # States, observables, Born rule
+│   │   │   ├── SchrodingerEquation.lean        # iℏ∂ψ/∂t = Hψ
+│   │   │   ├── HarmonicOscillator.lean         # Fock space, creation/annihilation
+│   │   │   ├── BekensteinBound.lean            # S ≤ 2πRE information bound (Phase 6A)
+│   │   │   ├── BellTheorem.lean                # Bell's inequality, CHSH, Tsirelson bound (Phase 6C)
+│   │   │   ├── JacobsonDerivation.lean         # Einstein equations from thermodynamics (Phase 6J)
+│   │   │   └── WheelerDeWitt.lean              # Minisuperspace HΨ=0, problem of time (Phase 6J)
+│   │   ├── GUT/
+│   │   │   ├── StandardModelGroup.lean         # SM gauge group (SU(3)×SU(2)×U(1))/Z₆ (Phase 9)
+│   │   │   ├── GeorgiGlashow.lean              # SU(5) GUT: SM ↪ SU(5) embedding (Phase 9)
+│   │   │   ├── PatiSalam.lean                  # Pati-Salam: SU(4)×SU(2)×SU(2) (Phase 9)
+│   │   │   ├── Spin10Model.lean                # Spin(10) GUT: one spinor = one generation (Phase 9)
+│   │   │   ├── AnomalyCancellation.lean        # Gauge anomaly cancellation: A(5̄)+A(10)=0 (Phase 9)
+│   │   │   ├── SymmetryBreaking.lean           # Higgs mechanism, FMS, GUT → SM breaking (Phase 9)
+│   │   │   └── CouplingUnification.lean        # Running couplings, β-functions, unification (Phase 9)
+│   │   └── QFT/
+│   │       ├── Axioms/
+│   │       │   ├── WightmanAxioms.lean         # THE 7 AXIOMS
+│   │       │   ├── OsterwalderSchrader.lean    # Euclidean axioms
+│   │       │   ├── HaagKastler.lean            # Algebraic QFT
+│   │       │   ├── Reconstruction.lean         # OS → Wightman
+│   │       │   ├── PoincareGroup.lean          # 4D Poincaré group representation
+│   │       │   ├── LCQFT.lean                  # Locally covariant QFT functor (Phase 6I)
+│   │       │   ├── CPTTheorem.lean             # CPT theorem: Jost 1957 antiunitary involution
+│   │       │   ├── SpinStatistics.lean         # (PLANNED) Spin-statistics
+│   │       │   ├── HaagsTheorem.lean           # (PLANNED) No interaction picture
+│   │       │   ├── ReehSchlieder.lean          # (PLANNED) Vacuum cyclic for any local algebra
+│   │       │   └── CounterexampleMuseum.lean   # (PLANNED) What breaks when each axiom is dropped
+│   │       ├── TwoDimensional/
+│   │       │   └── YangMills2D.lean            # 2D YM exact solution: closed-form mass gap
+│   │       ├── FreeField/
+│   │       │   ├── ScalarField.lean            # Free massive scalar
+│   │       │   └── FockSpace.lean              # Bosonic/fermionic Fock space
+│   │       ├── Constructive/
+│   │       │   ├── ContinuumLimit.lean         # Taking the limit a → 0
+│   │       │   ├── LatticeGaugeTheory.lean     # Wilson actions and lattice fields
+│   │       │   ├── TransferMatrix.lean         # Hamiltonian formulation from lattice
+│   │       │   ├── ClusterExpansion.lean        # Cluster (Mayer) expansion, polymer models
+│   │       │   ├── WickRotation.lean           # Wick rotation, Minkowski ↔ Euclidean bridge
+│   │       │   ├── ThermodynamicLimit.lean     # Infinite volume limit, mass gap survival
+│   │       │   ├── RenormalizationGroup.lean   # Block-spin RG, asymptotic freedom
+│   │       │   ├── SymmetryRecovery.lean       # Lattice → continuum symmetry recovery (Phase 4)
+│   │       │   ├── LatticeLimit.lean          # Mass gap survives continuum limit a→0 (Phase 4)
+│   │       │   └── WilsonLoop.lean            # Wilson loops, area law, confinement criteria
+│   │       └── Renormalization/
+│   │           └── EpsteinGlaser.lean          # Causal perturbation theory
+│   │
+│   └── Targets/
+│       ├── YangMillsMassGap.lean                # THE THEOREM STATEMENT
+│       ├── MassGapFromLattice.lean              # Lattice strategy
+│       ├── MassGapFromOS.lean                   # Euclidean strategy
+│       ├── ItFromBitBridge.lean                 # Bridge: BF gap detection ↔ HasMassGap
+│       ├── SpectralGapHierarchy.lean            # Spectral gap hierarchy theorems
+│       ├── SpectralGapUndecidability.lean       # Undecidability of spectral gap
+│       ├── DigitalPhysicsBootstrap.lean         # Wheeler's "It from Bit" as self-referential bootstrap
+│       ├── NeuralVerification.lean              # Verified neural networks as universal gap detectors
+│       ├── HolographicEntropy.lean              # Ryu-Takayanagi, Bousso bound, Casini proof (Phase 6H)
+│       ├── PregeometryTarget.lean               # Wheeler's thesis: spacetime from information (Phase 6K)
+│       ├── ConstructiveProofChain.lean          # DAG tracking constructive QFT pipeline status
+│       └── GrandUnification.lean                # THE Grand Unified Proof capstone (Phase 9)
+│
+│   ├── Validation/
+│   │   ├── Measurement.lean                    # Measurement structure (value ± uncertainty)
+│   │   ├── Consistency.lean                    # consistentWith predicate (interval ⊆ bound)
+│   │   ├── Falsifiability.lean                 # Popper's falsifiability framework
+│   │   ├── TestablePrediction.lean             # Generic theory-vs-experiment typeclass
+│   │   ├── BellTest.lean                       # Bell inequality tests (Hensen, Aspect, etc.)
+│   │   ├── BekensteinTest.lean                 # Black hole entropy (Sgr A*, M87*)
+│   │   ├── SpectralTest.lean                   # Hydrogen 1S-2S spectral test
+│   │   ├── QCDTest.lean                        # Strong coupling + proton mass (PDG 2024)
+│   │   ├── GUTTest.lean                        # Proton decay limits (Super-K 2020)
+│   │   ├── DigitalTest.lean                    # Holometer null result (spacetime noise)
+│   │   ├── AsymptoticFreedomTest.lean          # QCD asymptotic freedom predictions
+│   │   ├── CMBTest.lean                        # Cosmic microwave background predictions
+│   │   ├── CasimirQHETest.lean                 # Casimir effect + quantum Hall effect
+│   │   ├── ConstructiveQFTTest.lean            # Constructive QFT pipeline validation
+│   │   ├── GlueballTest.lean                   # Glueball mass predictions (lattice QCD)
+│   │   ├── GravitationalWaveTest.lean          # Gravitational wave predictions (LIGO)
+│   │   ├── HiggsTest.lean                      # Higgs boson mass + couplings (LHC)
+│   │   ├── LandauerTest.lean                   # Landauer's principle experimental tests
+│   │   ├── NeutrinoTest.lean                   # Neutrino oscillation predictions
+│   │   ├── TeleportationTest.lean              # Quantum teleportation fidelity
+│   │   └── WBosonTest.lean                     # W boson mass + width (CDF/LEP)
+│   │
+│   ├── Reference/
+│   │   └── PhysicsLeanDictionary.lean          # 40-entry physics↔Lean translation guide
+│   │
+│   └── Linter.lean                              # Custom compile-time linters: vacuousDecl + sorryInDef + barePropField (session 144). Build also gates impossibleInstance + synTaut + checkUnivs (session 146)
+```
+
+## Conceptual Architecture
+
+The project has three layers connected by a self-referential loop:
+
+```
+LAYER 1 — COMPUTATION (bottom-up)
+  BF interpreter → Turing completeness → cellular automata → reversible gates
+  → Kolmogorov complexity → algorithmic probability → Martin-Löf randomness
+
+LAYER 2 — INFORMATION BRIDGE (connecting both directions)
+  Landauer's principle: bits → energy (lower bound on computation cost)
+  Bekenstein bound: energy → bits (upper bound on information capacity)
+  Constructor theory: physics = possible/impossible tasks
+  Quantum Darwinism: quantum → classical (einselection + redundancy = objectivity)
+  Born rule: probability from algorithmic complexity + envariance
+  Causal sets: spacetime = locally finite partial order (bits of causality)
+  Holographic principle: information scales with area, not volume
+  Jacobson: Einstein equations = thermodynamic equation of state
+  LCQFT: background-independent QFT via functors (no fixed spacetime)
+  Pregeometry: spacetime itself emerges from information (Wheeler's full program)
+
+LAYER 3 — PHYSICS (top-down)
+  Spectral theory → PVMs → Stone's theorem → Wightman axioms
+  → Fock space → free field → Yang-Mills mass gap
+  → Grand Unified Theory: SM ↪ SU(5) ↪ Spin(10)
+  → Anomaly cancellation, symmetry breaking, coupling unification
+
+THE BOOTSTRAP (self-referential closure — now verified via Lean4Lean)
+  The Lean kernel checking Layer 3 IS a Layer 1 computation
+  whose energy spectrum (Layer 2, Landauer) IS computable (Layer 1, It from Bit)
+  whose correctness IS established by the proof being checked (Layer 3)
+  AND the mass gap governing the Lean kernel's silicon (QCD, SU(3))
+  IS the SAME theorem that governs the unified theory (SU(5)/Spin(10))
+  Lean4Lean (Carneiro, arXiv:2403.14064) verifies the kernel's reduction rules
+  making the bootstrap reference a VERIFIED type checker, not just the C++ TCB
+```
+
+## Build Order (Parallel Tracks)
+
+Seven parallel tracks plus Phase 9 (Grand Unification).
+
+```
+Track A (Analysis):        1A → 1B → 1C → 1.5 → 1D → 1E ──────────┐
+Track B (Geometry):        2A → 2B → 2C ────────────────────────────┤
+Track C (Prerequisites):   2.5 (Poincaré) + 2.7 (OVD) ────────────┤
+                                                                     ├→ Phase 3 → Phase 4 → Phase 5 ──┐
+Track D (Computation):     BF → Turing → Gap Detector → It from Bit ┘       ↓                          │
+Track E (Information):     Kolmogorov → Solomonoff → Bekenstein ─────────→ Phase 6 (Bootstrap) ←─────┤  │
+                           Constructor Theory → Bell → Born Rule ──────→   (partial Track A dep)        │
+Track F (Computable):      ComputableReal → CertifiedApprox ───────────→ Phase 7 (Neural Verification)  │
+Track G (Pregeometry):     Causal Sets → Faithful Embedding → Regge ───→ Phase 8 (Pregeometry Capstone) │
+                           Tensor Networks → Holographic Entropy ──────→                                 │
+                           LCQFT → Jacobson → Wheeler-DeWitt ─────────→                                 │
+Track H (GUT):             SM Group → SU(5) → PS → Spin(10) ──────────→ Phase 9 (Grand Unification) ←──┘
+                           Anomaly → Symmetry Breaking → Coupling ─────→
+```
+
+**Key dependency facts:**
+- Phase 4 (free field) does NOT depend on Phase 2 (geometry). Uses: one-particle Hilbert space → Fock space → field operators → Wightman.
+- Phase 2 feeds only into Phase 5 (the Yang-Mills theorem statement).
+- Tracks A-H can be developed independently and in parallel (except Phase 9 capstone depends on Phase 5).
+- Phase 6 depends on Track D (It from Bit) and partially on Track A (DigitalPhysicsBootstrap and MassGapAsImpossibility import SpectralMeasure).
+- Phase 7 depends on Phase 6. Phase 8 depends on Phase 6 but NOT Phase 7.
+- Phase 9 depends on Phase 2 (Lie groups) and Phase 5, but Track H can be developed independently up to the capstone.
+
+Each phase must `lake build` successfully before starting the next phase in its track.
+
+## Phase Descriptions
+
+**Do not rely on code examples in this document.** Always read the actual `.lean` source files for current definitions.
+
+### Phase 0: Project Skeleton (COMPLETE)
+All 142 files exist with correct imports and type signatures. `lake build` succeeds.
+
+### Phase 1: Unbounded Operator Library (Track A — Critical Path)
+Files: `Analysis/UnboundedOperator/{Basic,Adjoint,Spectrum,SpectralMeasure,SpectralTheorem,StonesTheorem,Semigroup}.lean` + `Analysis/SpectralTheory/PVMBridge.lean`. Key subtlety: Symmetric ≠ self-adjoint for unbounded operators.
+Infrastructure: `Analysis/HilbertSchmidt.lean`, `Analysis/PerronFrobenius.lean`.
+
+### Phase 2: Geometry + Prerequisites (Tracks B & C)
+Track B: `Geometry/FiberBundle/`, `Geometry/Riemannian/HodgeStar.lean`, `Physics/Classical/YangMillsClassical.lean`.
+Track C: `Physics/QFT/Axioms/PoincareGroup.lean`, `Analysis/Distribution/OperatorValuedDistribution.lean`.
+
+### Phase 3: Wightman Axioms
+`Physics/QFT/Axioms/WightmanAxioms.lean` — 7 axioms (W0-W7), `WightmanTheory.hasMassGap`, `WightmanTheory.isNontrivial`.
+
+### Phase 4: Free Field Theory & Constructive QFT
+`Physics/QFT/FreeField/{ScalarField,FockSpace}.lean` — does NOT depend on geometry.
+Constructive pipeline: `Physics/QFT/Constructive/` — Lattice → Transfer Matrix → Cluster Expansion → Thermodynamic Limit → Wick Rotation → RG → Continuum Limit.
+
+### Phase 5: The Theorem Statement
+`Targets/YangMillsMassGap.lean` — `yang_mills_existence_and_mass_gap`.
+
+### Phase 6: Information Foundations (21 nodes)
+6A: CellularAutomata, ReversibleComputation, KolmogorovComplexity, AlgorithmicProbability, BekensteinBound.
+6B: Constructor Theory (Task, InformationMedium, MassGapAsImpossibility).
+6C: MartinLofRandomness, BornRuleFromBits, BellTheorem (SORRY-FREE).
+6D: Quantum Darwinism (DensityOperator, QuantumInfoBridge, Einselection, Redundancy, SpectrumBroadcast, Envariance, NonlocalRealism (SORRY-FREE)).
+6E: Metatheory (VExpr, Soundness), DigitalPhysicsBootstrap.
+
+### Phase 7: Computable Physics (6 nodes)
+ComputableReal, CertifiedApproximation, FiniteDimSpectral, NeuralApproximation, PredictionEquivalence, NeuralVerification.
+
+### Phase 8: Pregeometry (10 nodes)
+CausalSet, FaithfulEmbedding, ReggeCalculus, TensorNetwork, DimensionalEmergence, LCQFT, JacobsonDerivation, WheelerDeWitt, HolographicEntropy, PregeometryTarget.
+
+### Phase 9: Grand Unified Theory (8 nodes — 7 files + capstone)
+9A: StandardModelGroup. 9B: GeorgiGlashow, PatiSalam, Spin10Model.
+9C: AnomalyCancellation (proved!), SymmetryBreaking, CouplingUnification.
+9D: GrandUnification capstone.
+Note: AnomalyMatching ('t Hooft UV/IR) planned but not yet created.
+
+## Frontier Research Areas (Surveyed April 2026)
+
+Six areas investigated for potential integration. Full details in `docs/FRONTIER-RESEARCH.md`.
+
+### Highest Priority: Constructive QFT 4D
+PhysProof has 80% of needed infrastructure. Douglas et al. (March 2026) formalized free bosonic QFT in 4D Euclidean Lean 4 — validates the approach. PhysProof's unbounded spectral theory is unique and on the critical path. `stepApprox_convergence` is the field-wide bottleneck.
+
+### High Priority: Confinement (Mass Gap → Area Law)
+Chatterjee (2021) proved on paper: strong mass gap ⟹ Wilson area law. Not machine-checked. PhysProof already has Wilson loops, lattice gauge theory, Lie groups. Formalizing this conditional theorem is a bounded, publishable goal.
+
+### Medium Priority: General Relativity
+Schwarzschild coordinate pipeline exists (Lean 4, 2026). Rothgang-Massot adding connections to Mathlib. PhysProof has fiber bundles + Jacobson derivation. Can axiomatize Einstein equations as a structure before Mathlib has the full differential geometry chain. Lorentzian geometry exists in NO proof assistant.
+
+### Medium Priority: Quantum Gravity (Causal Sets)
+PhysProof already has causal set foundations, LCQFT, tensor networks. The Hauptvermutung (causality determines conformal geometry) is the natural next target. LQG requires SU(2) representation theory not yet available.
+
+### Low Priority: Riemann Hypothesis
+Statement in Mathlib, PNT proved. Number theorists own this pipeline. PhysProof connection only via Berry-Keating spectral interpretation (speculative).
+
+### Very Low Priority: Hodge Conjecture
+20-40 person-years of missing prerequisite infrastructure. 8 dependency layers, almost all missing. Not tractable for any project in the foreseeable future.
+
+### The Formalization Ecosystem (April 2026)
+
+| Project | Focus | Relationship to PhysProof |
+|---------|-------|--------------------------|
+| Douglas et al. | Free QFT (Euclidean) | Complementary — we have Wightman/unbounded |
+| PhysLean | Particle physics/HEP | Complementary — they have Lorentz algebra |
+| Lean-QuantumInfo | Quantum information | Complementary — we have QD bridge |
+| Rothgang-Massot | Differential geometry | Upstream — their connections benefit us |
+| strongpnt | PNT, zeta function | Orthogonal — number theory |

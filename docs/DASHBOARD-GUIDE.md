@@ -1,0 +1,100 @@
+# Dashboard Guide
+
+Reference document for dashboard operations, smoke testing, deployment, and live feed emit protocol.
+Read when editing the dashboard or emitting live events.
+
+## Dashboard
+
+Live at **https://physproof.thisness.us/** — 2 views: graph (`/`), live feed (`/live`).
+Graph shows ~150 nodes across 11 phases (phases 0-10). Clicking a node shows sorry details inline. Critical path edges render in blue. Nodes with `status:"planned"` render with dashed borders.
+
+- **Code**: `dashboard/src/index.js` (single Cloudflare Worker, all views inline)
+- **Security:** All HTML template variables escaped via `escapeHtml()`. Write endpoints enforce 30 req/min rate limiting. Blueprint/paper path params validated with regex + `..` traversal check. DOMPurify fallback shows error text instead of raw HTML.
+- **Deploy**: `make deploy` — uses Cloudflare API via 1Password (NOT `wrangler deploy`). API key passed via temp file (not CLI args). Pre-deploy gates:
+  - **Layer 1:** `validate-dashboard-js.js` — source-level checks (comment-eating-code, apostrophe escaping, regex escapes, brace balance)
+  - **Layer 1.5:** Inline JS syntax gate — renders HTML, extracts `<script>`, runs through V8 parser. Catches esbuild minification bugs.
+  - **Layer 2:** Worker startup test — wrangler dev serves valid HTML
+- **Data sync**: `push-dashboard.sh` syncs sorry-db + session journals + build status. `emit.sh` pushes live events.
+- **Diagnostics**: `lean-oracle.sh` for rich build feedback (`make check F=...`).
+- **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration, propagates blockedBy, derives node status. Database writes validated with backup/restore.
+- **Session journals**: `push-dashboard.sh` bulk-POSTs all `JOURNAL/session-*.md`. Proved count extracted from `## Sorry status changes`.
+- **Hypothesis annotations**: `make session` fetches from Hypothesis (hypothes.is), tags ingested as `phys-ingested`.
+
+## Dashboard Smoke Test
+
+Run `node tests/dashboard-smoke.js` before and after every dashboard edit. Never commit a failing state.
+
+**Requirements** (Puppeteer):
+1. Start `wrangler dev` in `dashboard/`
+2. Load `http://localhost:8787/`
+3. Wait 3 seconds for client-side JS rendering
+4. Screenshot to `tests/dashboard-screenshot.png`
+5. Assert `document.body.innerText.length > 100`
+6. Assert selectors visible: `#app-shell`, `#header`, `#content`
+7. Tear down `wrangler dev`
+
+**Puppeteer launch args** (required for Chrome 131+):
+```javascript
+puppeteer.launch({
+  headless: true,
+  args: [
+    '--no-sandbox', '--disable-setuid-sandbox',
+    '--disable-dev-shm-usage', '--disable-gpu',
+    '--use-gl=swiftshader',  // REQUIRED: Vulkan/EGL fails, SwiftShader provides software GL
+  ],
+});
+```
+
+**Setup:** `cd tests && npm init -y && npm install puppeteer`
+
+**When to run:** Before any dashboard edit, after every edit, before `make deploy`.
+
+## Live Feed Emit Protocol
+
+The live feed at `physproof.thisness.us/live` shows real-time session activity. **Emit frequently** — aim for 15-25 events per session. Infrastructure events are filtered by default.
+
+**Command:** `./scripts/emit.sh <type> <target> "<message>"`
+
+**Good event messages:** Name the theorem/lemma, explain the KEY INSIGHT, connect to physics.
+**Bad event messages:** Generic ("Launching 10 agents"), dry status ("Build clean"), no insight ("proved theorem_name").
+
+**Event types:**
+
+| Type | When | Good example |
+|------|------|-------------|
+| `session_start` | Session begins | `"8 agents: PVMBridge (critical path), SpectralTheorem (functional calculus)"` |
+| `strategy` | Planning approach | `"gramSqrt: try Bernstein polynomial approximation pₙ(S)→√S"` |
+| `proved` | Sorry eliminated | `"hermiteFunction_orthonormal: N\|n> = n\|n> by induction using CCR"` |
+| `discovery` | Found key lemma | `"Found Dense.eq_of_inner_left — THE missing extensionality lemma"` |
+| `pivot` | Strategy failed | `"Bounded transform fails for gramSqrt: switching to Cayley transform"` |
+| `stuck` | Hit hard blocker | `"character_orthogonality blocked: LieGroupRep.smooth is True placeholder"` |
+| `insight` | Unexpected finding | `"STATEMENT BUG in hodgeStar_hodgeStar: FALSE for mixed-grade forms"` |
+| `milestone` | Module complete | `"Lagrangian.lean is SORRY-FREE! Full Euler-Lagrange chain proved"` |
+| `pattern` | Reusable approach | `"Orthogonal complement trick: show X closed by rewriting as Y⊥"` |
+| `translation` | Physics→Lean | `"Gauge invariance → ∀ g, yangMillsAction (gaugeTransform g A) = yangMillsAction A"` |
+| `counterexample` | Wrong statement | `"Spectrum of unbounded op is NOT compact — only closed"` |
+| `axiom_alarm` | Cascade risk | `"sl2c_to_lorentz := sorry is used in PoincareCover.mul — 8 dependents at risk"` |
+| `difficulty_revision` | Recalibrate | `"lieDim_pos: rated TRIVIAL but needs explicit basis construction"` |
+| `build` | Compilation | `"All 8 agents merged, 1571 declarations, 0 errors"` |
+| `session_end` | Session over | (auto-generated by `make end` — never emit manually) |
+| `error` | Build failure | `"FockSpace.lean:729 — universe mismatch"` |
+
+**Rules:**
+- Emit IMMEDIATELY when an agent completes — don't batch
+- Each proved sorry gets its own `proved` event with key insight
+- Sub-agents emit directly from worktrees (`.env` copied by `setup-worktree.sh`)
+- **Use `discovery`, `pivot`, `pattern`, `counterexample` liberally** — they're rare but most engaging
+- **Never manually emit `session_end`** — `make end` handles it automatically
+
+## JavaScript / HTML Editing Rules
+
+- Never use regex-based string replacement on HTML/JS template literals. Use AST-safe editing or write to separate files.
+- **Apostrophe escaping:** In `shell.js`, use double quotes for apostrophes: `"Sorry'd"`. NEVER use `\u0027` in single-quoted strings (esbuild converts to literal `'`). NEVER use `&#39;` (HTML entity, renders as literal text).
+- **Comment separators:** NEVER use standalone `// ===...` separator lines before declarations. esbuild strips newlines, turning `// ===\nfunction foo()` into `// ===function foo()`. Use `// ===// Description` instead.
+- **Puppeteer:** All launches MUST include `--use-gl=swiftshader` (Chrome 131+ Vulkan/EGL crash).
+- **CSS precision:** When user specifies exact CSS properties, apply precisely and show computed CSS.
+- Run `node tests/dashboard-smoke.js` before and after every edit.
+
+## SVG & Visual Assets
+
+Never overwrite hand-crafted SVG files with auto-generated ones. Check if a file was manually created before writing. Verify visibility (opacity, z-index, contrast) in the first pass.

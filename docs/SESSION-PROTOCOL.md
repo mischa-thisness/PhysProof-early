@@ -1,0 +1,204 @@
+# Session Protocol
+
+Reference document for session lifecycle, close-out protocol, journal requirements, and workflow automation.
+Read at session start and end.
+
+## Environment Setup
+
+### lakefile.toml
+
+Current config: Mathlib v4.29.0-rc6, [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (local fork bumped to v4.29.0-rc6), `autoImplicit = false`, `relaxedAutoImplicit = false`.
+
+```bash
+lake update
+lake exe cache get   # download Mathlib oleans (critical — compiling from source takes hours)
+lake build           # verify everything links
+```
+
+### Workflow Commands
+
+```bash
+# Build everything
+lake build
+
+# Build a single file (fast iteration)
+lake build PhysProof.Analysis.UnboundedOperator.Basic
+
+# Check a single file without building dependencies
+lake env lean PhysProof/Analysis/UnboundedOperator/Basic.lean
+
+# Search Mathlib for a lemma
+lake env lean --run Mathlib/Tactic/Find.lean  # or use LeanSearch web tool
+
+# Run all tests
+lake build PhysProof.Test
+
+# Session lifecycle
+make session               # prepare new Claude Code session (build + scan + integrity + briefing)
+make end                   # wrap up session (scan + commit + push)
+make superend              # EVERYTHING: end + full 22-dim integrity + calibrate + regen + deploy + verify
+make parallel              # parallel session (default: 12 agents; AGENTS=6 to override)
+make quick                 # quick session: build + scan + commit + push (no full audit)
+make status                # project status at a glance (~2 seconds)
+make backfill              # backfill sorry-db strategy/attempts from journal history
+
+# Build & query
+make build                 # build + error analysis
+make check F=...           # build single module
+make scan                  # update .sorry-db + scan references
+make targets               # show top proof targets (runs scan first)
+make stats                 # project statistics
+make sorry                 # list ready sorrys (ALL=1 for all)
+
+# Integrity (20 standalone — axiom trace is session-only, making 21 total)
+make integrity             # run ALL 20 standalone checks
+make vacuous               # detect vacuous declarations (UPDATE=1 to tag DB)
+make lint                  # run env_linters + compile custom linter
+
+# Continuous learning
+make calibrate             # show deadends + apply difficulty calibrations from journals
+make guards                # generate assert_no_sorry guards (CHECK=1 for report only)
+
+# Dashboard & publishing
+make regenerate            # refresh all: references + narratives + metrics + diagrams + sync
+make deploy                # deploy dashboard to physproof.thisness.us
+make blueprints            # generate HTML blueprints (FORMAT=latex for LaTeX)
+make docs                  # fetch Hypothesis annotations + push reports
+make emit                  # emit stats (STREAM=1 for continuous monitoring)
+make sync-srht             # sync to SourceHut
+
+# Attempt history (script-level)
+python3 scripts/attempt-log.py <name> --session N --strategy "..." --result fail --reason "..."
+python3 scripts/attempt-log.py <name> --show        # show attempt history
+python3 scripts/attempt-log.py <name> --suggest     # show what NOT to try
+```
+
+## Session Lifecycle
+
+### `make session`
+
+Prepares a session briefing (`.session-briefing.md`). Pipeline:
+
+1. **Build** — `lake build` with caching (skips if no `.lean` files changed)
+2. **Sorry scan** — updates `.sorry-db` with dependency-aware `blocks/blocked_by` fields
+3. **Stats** — sorry counts from `.sorry-db`
+4. **21 integrity checks** — run in parallel waves:
+   - Wave 1 (16 checks, parallel): audit scan, vacuous, contagion, deps, sig-drift, sorry-docs, csimp, imports, noncomputable, struct-fields, tautologies, instance-sorrys, vacuous-axioms, citation-lint, dashboard-yaml-lint, proof-chain-lint
+   - Wave 2 (4 checks, parallel, build-dependent): axiom trace, axiom audit, envcheck, proof metrics
+   - Wave 3 (overlapped): #lint
+   - Steps 5-8 (targets, git context, hypothesis, history) run concurrently with Wave 1
+5. **Lean source snapshot** — all `.lean` files captured for Claude's context
+6. **Briefing assembly** — comprehensive `.session-briefing.md`
+
+**Post-briefing protocol:**
+- Read strategically (~600 lines), not exhaustively (34K+). Key sections: build status, sorry progress, vacuous declarations, changes since last session, axiom traces, top proof targets, Hypothesis annotations, session history synthesis, recent session context (last 3-5).
+- Restate intent before non-trivial changes. Wait for confirmation.
+- Validate before marking tasks complete (show `lake build` output).
+- After parallel sessions, explicitly run sync pipeline and confirm dashboard is updated.
+
+### `make end MSG="session NNN: what was done"`
+
+Pipeline:
+- **Phase A (10 parallel integrity jobs):** sorry scan, reference scan, vacuous regression, sig-drift snapshot, contagion check, journal bridge, struct-field audit, instance sorry audit, tautology/false-done audit, vacuous axiom audit
+- **Phase B (parallel artifacts):** sorry regression guards, CLAUDE.md + README.md update, journal completeness validation, sorry documentation coverage
+- **Phase C (cleanup):** stale worktree removal + orphan branch cleanup
+- **Phase D (commit):** `git add` + `git commit` + `git push origin main`
+- **Phase E (parallel sync + emit):** dashboard sync, SourceHut sync, session recap emit, proved events
+
+Integrity gates in Phase A catch regressions BEFORE commit:
+- `!! VACUOUS REGRESSION` — new True-typed declarations
+- `!! SIGNATURE DRIFT DETECTED` — type signatures weakened
+- `!! NEW CONTAGION` — sorry'd definitions poisoning milestone theorems
+- `!! FALSE-DONE` — tautological proofs marked 'done' in sorry-db
+- `!! TRUE PLACEHOLDER FIELDS` — structure fields weakened to `True`
+
+Core integrity steps increment a `PHASE_FAILURES` counter on failure. If any core step fails, `make end` exits with code 1 after completing all phases.
+
+### `make superend MSG="session NNN: what was done"`
+
+Everything `make end` does plus full integrity, calibration, regeneration, and deployment. 9 phases (0 through I). Use for high-stakes sessions or end-of-milestone close-outs.
+
+### Autonomous Close-Out Protocol
+
+The session close-out runs autonomously with retry up to 2 times on failure:
+
+| Step | Command | Verify | On failure |
+|------|---------|--------|------------|
+| 1. Integrity audit | `make audit` | Exit 0, no CRITICAL findings | Fix issues, re-run |
+| 2. Build verification | `lake build` | Zero errors | Read errors, fix, rebuild |
+| 3. Journal generation | Write `JOURNAL/session-NNN.md` | File exists, all 12 required sections | Regenerate missing sections |
+| 4. Run `make end` | `make end MSG="session NNN: ..."` | Exit 0 | Read error, fix, retry |
+| 5. Dashboard stats | `emit-stats.sh` + `push-dashboard.sh` | HTTP 200 | Retry sync |
+| 6. Push origin | `git push origin main` | Exit 0 | Retry |
+| 7. Push sr.ht mirror | `make sync-srht` | Exit 0 | If SSH auth fails, **log and continue** (non-blocking) |
+| 8. Deploy + verify | `make deploy` then `curl -sf https://physproof.thisness.us/` | HTTP 200 + non-empty body | Retry deploy |
+| 9. Final checklist | Print results | All steps accounted for | N/A |
+
+Steps 1-3 must complete BEFORE step 4. Step 7 is non-blocking. Step 8 checks both HTTP status AND body content.
+
+**Final checklist format:**
+```
+Session NNN Close-Out:
+  1. Integrity audit     ✅ (0 critical, 2 medium)
+  2. Build verification  ✅ (0 errors, 1571 declarations)
+  3. Session journal     ✅ (JOURNAL/session-NNN.md, 12/12 sections)
+  4. make end            ✅ (committed + pushed)
+  5. Dashboard stats     ✅ (synced, 18KB payload)
+  6. Push origin         ✅
+  7. Push sr.ht          ❌ (SSH auth failed — logged, non-blocking)
+  8. Deploy + verify     ✅ (HTTP 200, 42KB body)
+  Proofs: 5 merged | Sorrys: 107 open, 398 done | Build: clean
+```
+
+## Session Journal Requirements
+
+Every session MUST produce `JOURNAL/session-NNN.md`. Full template: `JOURNAL/TEMPLATE.md` (17 sections: 12 required + 5 optional).
+
+**Required minimum (always include):**
+
+1. **Goal** — what was targeted and why
+2. **What we proved** — per agent for parallel sessions, with strategy summaries
+3. **What we advanced but didn't complete** — partial progress, blockers
+4. **Session audit (22 dimensions)** — report ALL integrity check results with counts and CRITICAL/WARNING findings
+5. **Sorry status changes** — with scanner count (open/done)
+6. **What should happen next** — prioritized, with specific strategies
+7. **What worked / what didn't** — approaches that succeeded vs failed
+8. **Proof patterns discovered** — reusable strategies, name + when to apply + key lemma
+9. **Difficulty calibration** — expected vs actual for each sorry touched
+10. **Literature** — citations for each theorem proved/attempted. Use WebSearch.
+11. **Formalization vs. textbook** — what does Lean force us to be more precise about?
+12. **Formalization insights** — what was surprising, counterintuitive, or deeply revealing
+
+**Optional but valuable:** How this connects to the mass gap, Predictions, Open questions, Cross-session threads, Decisions not taken.
+
+## Workflow Automation
+
+### Hooks (`.claude/settings.json`)
+
+| Event | Hook | What it does |
+|-------|------|-------------|
+| `SessionStart` | `gsd-check-update.js` | Check for GSD framework updates |
+| `SessionStart` | `prune-worktrees.sh` | Remove worktrees >24h old, clean orphan branches |
+| `SessionStart` | `enforce-briefing-ingestion.js` | Verify session briefing was read |
+| `PostToolUse` (Write\|Edit) | HTML validator | Validate `.html` files aren't corrupted |
+| `PostToolUse` (Write\|Edit) | Lean env check | Verify Lean toolchain is accessible after `.lean` edits |
+| `PreToolUse` (Bash) | `sorry-db-guard.sh` | Block `update-sorry.py --status done` if no recent `lake build` (>10m) |
+| `Stop` | `mid-session-checkpoint.sh` | Warn if 2+ hours elapsed with 0 commits/0 emits |
+
+### Quick Commands
+
+- **`make status`** — 2-second project overview
+- **`make quick MSG="..."`** — Minimal session cycle for small fixes (~30 seconds)
+- **`make backfill`** — Parse journals and backfill `.sorry-db` with strategy data (idempotent)
+
+### Sorry-db Enrichment Pipeline
+
+```bash
+make backfill                    # parse journals → enrich .sorry-db
+make calibrate                   # adjust difficulty ratings from evidence
+python3 scripts/attempt-log.py --deadends  # flag repeatedly-failed strategies
+```
+
+### Proof-Time Tracking
+
+Sub-agents emit timestamps with `strategy` and `proved`/`stuck` events. Format: `"${ELAPSED}s — N lines, approach + key insight"`. Used for difficulty calibration.
