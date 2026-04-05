@@ -70,6 +70,7 @@ import PhysProof.Targets.YangMillsMassGap
 import PhysProof.Targets.ItFromBitBridge
 import PhysProof.Targets.DigitalPhysicsBootstrap
 import PhysProof.Algebra.LieGroup.CompactSimple
+import PhysProof.Algebra.LieGroup.SOConnectivity
 
 noncomputable section
 
