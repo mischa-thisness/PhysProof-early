@@ -54,6 +54,7 @@ import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem
 import PhysProof.Analysis.UnboundedOperator.StonesTheorem
 import PhysProof.Analysis.UnboundedOperator.Semigroup
+import PhysProof.Analysis.UnboundedOperator.HilleYosida
 import PhysProof.Analysis.SpectralTheory.PVMBridge
 
 -- Analysis: Distribution Pipeline (for Wightman Axioms)
