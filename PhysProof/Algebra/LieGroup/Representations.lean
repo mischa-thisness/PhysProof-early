@@ -50,6 +50,7 @@ Ad-invariant bilinear form on a simple Lie algebra.
 import Mathlib
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
 import PhysProof.Algebra.LieGroup.CompactSimple
+import PhysProof.Algebra.LieGroup.SOConnectivity
 import PhysProof.Geometry.FiberBundle.Connection
 import PhysProof.Linter
 import Mathlib.Util.AssertNoSorry

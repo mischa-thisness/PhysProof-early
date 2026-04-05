@@ -35,6 +35,7 @@ import PhysProof.Validation.ConstructiveQFTTest
 -- Algebra: Lie Groups & Representation Theory
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
 import PhysProof.Algebra.LieGroup.CompactSimple
+import PhysProof.Algebra.LieGroup.SOConnectivity
 import PhysProof.Algebra.LieGroup.Representations
 
 -- Geometry: Manifolds & Fiber Bundles
