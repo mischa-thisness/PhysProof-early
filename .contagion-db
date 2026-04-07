@@ -1,14 +1,35 @@
 {
-  "generated": "2026-04-07T13:36:01.271995",
+  "generated": "2026-04-07T17:10:50.119326",
   "stats": {
-    "sorry_definitions": 28,
-    "total_downstream_poisoned": 56,
-    "critical": 1,
+    "sorry_definitions": 29,
+    "total_downstream_poisoned": 75,
+    "critical": 2,
     "high": 3,
     "medium": 18,
     "low": 6
   },
   "chains": [
+    {
+      "name": "integralBounded",
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 274,
+      "kind": "def",
+      "direct_users": 20,
+      "downstream_poisoned": 20,
+      "severity": "critical",
+      "direct_user_names": [
+        "integralBounded_eq_pvmIntegralOp",
+        "integralBounded_tendsto_stepApprox",
+        "integralBounded_one",
+        "integralBounded_comp",
+        "integralBounded_comp_continuous",
+        "integralBounded_adjoint",
+        "integralBounded_adjoint_continuous",
+        "extensionality",
+        "for",
+        "OrthogonalProjection.ext_of_diag_inner"
+      ]
+    },
     {
       "name": "constructiveProofChain",
       "file": "PhysProof/Targets/ConstructiveProofChain.lean",

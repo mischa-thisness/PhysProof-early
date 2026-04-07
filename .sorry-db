@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-07T13:36:00.592228",
+  "generated": "2026-04-07T17:10:50.003371",
   "stats": {
-    "total": 112,
-    "total_sorry_tokens": 145,
-    "done": 540,
+    "total": 118,
+    "total_sorry_tokens": 154,
+    "done": 541,
     "vacuous": 0,
-    "ready": 110,
+    "ready": 116,
     "blocked": 0,
     "stuck": 2,
     "in_progress": 0,
@@ -17,10 +17,10 @@
         "done_tokens": 27
       },
       "1": {
-        "open": 25,
-        "done": 123,
-        "open_tokens": 28,
-        "done_tokens": 123
+        "open": 29,
+        "done": 124,
+        "open_tokens": 35,
+        "done_tokens": 124
       },
       "2": {
         "open": 15,
@@ -4277,7 +4277,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 255,
+      "line": 247,
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
@@ -4310,7 +4310,172 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2514,
+      "line": 275,
+      "name": "def integralBounded",
+      "kind": "def",
+      "decl_name": "integralBounded",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "pvm_bridge"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 1826,
+      "name": "theorem cauchySeq_stepApprox_measurable",
+      "kind": "theorem",
+      "decl_name": "cauchySeq_stepApprox_measurable",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "pvm_bridge"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 2103,
+      "name": "theorem integralBounded_comp",
+      "kind": "theorem",
+      "decl_name": "integralBounded_comp",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 3,
+      "description": "PVM integral multiplicativity for continuous bounded functions. For continuous f, g: (\u222bf dE) \u2218 (\u222bg dE) = \u222b(f\u00b7g) dE.  The proof uses: 1. stepApprox_comp: step functions compose exactly (proved above) 2",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "pvm_bridge"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 2322,
+      "name": "theorem integralBounded_adjoint",
+      "kind": "theorem",
+      "decl_name": "integralBounded_adjoint",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 2,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "pvm_bridge"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 2531,
+      "name": "theorem integralBounded_indicatorBdd_in_domain",
+      "kind": "theorem",
+      "decl_name": "integralBounded_indicatorBdd_in_domain",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "`integralBounded(indicatorBdd f N)(x)` is in `integralDomain E f`.  The key algebraic identity is: T_n \u2218 integralBounded(indicatorBdd f N) = integralBounded(truncFun f n * indicatorBdd f N) by integra",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "pvm_bridge"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 2637,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -6177,13 +6342,13 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 931,
+      "line": 937,
       "name": "theorem stepApprox_eq_of_proj_Ico_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_eq_of_proj_Ico_eq",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "If two PVMs have the same projections on all integer-aligned intervals Ico(k, k+1), their step approximations at every level n agree.  The step approximation `stepApprox E f n x` is `\u03a3_{j=-n}^{n-1} f(",
       "strategy": "stepApprox now uses 2*n*2^n dyadic intervals. Need to show integer Ico",
       "reference": "",
@@ -6198,7 +6363,7 @@
         "stones_thm"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-07T17:10:49.936516",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -6213,7 +6378,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1122,
+      "line": 1129,
       "name": "theorem ib_indep",
       "kind": "theorem",
       "decl_name": "ib_indep",
@@ -6249,7 +6414,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1327,
+      "line": 1334,
       "name": "theorem stepApprox_product_eq_h",
       "kind": "theorem",
       "decl_name": "stepApprox_product_eq_h",
@@ -6285,7 +6450,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1382,
+      "line": 1389,
       "name": "theorem stepApprox_succ",
       "kind": "theorem",
       "decl_name": "stepApprox_succ",
@@ -6321,7 +6486,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1482,
+      "line": 1489,
       "name": "theorem ib_resolvent_left_inverse",
       "kind": "theorem",
       "decl_name": "ib_resolvent_left_inverse",
@@ -6357,7 +6522,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1890,
+      "line": 1897,
       "name": "theorem resolvent_integralBounded_agree",
       "kind": "theorem",
       "decl_name": "resolvent_integralBounded_agree",
@@ -6393,7 +6558,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1964,
+      "line": 1971,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -6429,7 +6594,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2168,
+      "line": 2068,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -6465,7 +6630,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2250,
+      "line": 2150,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
@@ -6500,7 +6665,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2388,
+      "line": 2288,
       "name": "theorem norm_integralBounded_le",
       "kind": "theorem",
       "decl_name": "norm_integralBounded_le",
@@ -6536,7 +6701,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2443,
+      "line": 2343,
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_prodInd_eventually_eq",
@@ -6572,7 +6737,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2488,
+      "line": 2388,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -6607,7 +6772,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2694,
+      "line": 2594,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -6642,7 +6807,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2723,
+      "line": 2623,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -8986,7 +9151,65 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1472,
+      "line": 1500,
+      "name": "theorem generalized_pair_verified",
+      "kind": "theorem",
+      "decl_name": "generalized_pair_verified",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1550,
+      "name": "theorem suffix_independence_verified",
+      "kind": "theorem",
+      "decl_name": "suffix_independence_verified",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+      "line": 1604,
       "name": "theorem bitmap_nonzero_any_tail",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_any_tail",
@@ -9015,7 +9238,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1530,
+      "line": 1673,
       "name": "theorem scan_loop_step_invariant",
       "kind": "theorem",
       "decl_name": "scan_loop_step_invariant",
@@ -9044,7 +9267,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1588,
+      "line": 1731,
       "name": "theorem scan_loop_full_invariance",
       "kind": "theorem",
       "decl_name": "scan_loop_full_invariance",
@@ -9073,7 +9296,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1615,
+      "line": 1758,
       "name": "theorem bitmap_any_nonzero_tail_eq",
       "kind": "theorem",
       "decl_name": "bitmap_any_nonzero_tail_eq",
@@ -24112,7 +24335,7 @@
     },
     {
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 587,
+      "line": 596,
       "name": "theorem neural_extends_bf_gap_detection",
       "kind": "theorem",
       "decl_name": "neural_extends_bf_gap_detection",
@@ -26181,7 +26404,7 @@
       ],
       "desc": "PVM-based integration infrastructure -- functional calculus via step approximation for projection-valued measures",
       "relevance": "Defines integralBounded and integralUnbounded for PVMs, enabling the spectral functional calculus. The bounded integral is constructed as the limit of step approximations; the unbounded integral extends to measurable f via domain truncation. This is the computational engine behind the spectral theorem and mass gap definition.",
-      "diffRationale": "Builds on PVM foundations to construct integration theory. 2 sorrys remaining: stepApprox_convergence (general bounded f convergence, needs measurability), integralBounded_indicatorBdd_tendsto (blocked by stepApprox_convergence). Continuous-f path is sorry-free via cauchySeq_stepApprox.",
+      "diffRationale": "Builds on PVM foundations to construct integration theory. Session 157: Added Measurable f to stepApprox_convergence (FALSE without it), added cauchySeq_stepApprox_measurable with full outer/inner proof structure (inner CauchySeq sorry'd -- needs L\u00b2(\u03bc_y) dominated convergence). Sorrys: stepApprox_convergence (file ordering + inner CauchySeq), integralBounded_indicatorBdd_tendsto, plus sorry'd measurability at 7 call sites. Continuous-f path sorry-free via cauchySeq_stepApprox.",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
@@ -26207,7 +26430,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 10
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
@@ -26431,7 +26654,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 16
+      "sorry_count": 15
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Spectrum.lean",
@@ -33691,5 +33914,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 430
+  }
 }

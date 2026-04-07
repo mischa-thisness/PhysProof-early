@@ -141,7 +141,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-07T12:51:07-06:00 -->
+<!-- Last updated: 2026-04-07T17:10:50-06:00 -->
 
 ## Current Project State
 
@@ -149,10 +149,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 111
+- Open: 118
 - Done: 541 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 109
+- Ready: 116
 - Blocked: 0
 - Stuck: 2
 
@@ -171,13 +171,12 @@ Build completed successfully.
 - `hS_mono` — session 153
 
 ### Sessions Completed
-       155 sessions
+       156 sessions
 
 ### Next Priority
-1. **Prove `stepApprox_convergence`** — Now that `Measurable f` is in the signature, prove via bounded martingale convergence on dyadic filtration (Mathlib's `Submartingale.exists_ae_tendsto_of_bdd`). Medium.
-
-2. **Fix 2 FALSE statements in SpectralTheorem.lean** — `constructSpectralPVM_domain_eq` and `stepApprox_succ` need reformulation before any proof attempt. Medium.
-
-3. **`bitmap_nonzero_any_tail`** — BF execution decomposition. Mechanical. Medium.
-
-4. **`InnerProductSpace` on `TimesliceHil
+Top 3 proof targets
+  Total: 111 open | 541 done | 2 stuck
+ → 1. def pathVelocity
+      PhysProof/Geometry/FiberBundle/Connection.lean:518
+      Difficulty: medium  |  Unblocks: 3  |  Attempts: 0  |  Audit: true-fields:1
+      Strategy: Define as mfderiv (fun s => σ s) t applied to the unit tangent of [0,1]

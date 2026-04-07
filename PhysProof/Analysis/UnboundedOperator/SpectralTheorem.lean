@@ -2661,5 +2661,6 @@ namespace PhysProof
 -- assert_no_sorry ib_indep  -- skip: transitive sorry (pvmIntegralMap)
 -- assert_no_sorry stepApprox_product_eq_h  -- skip: transitive sorry (pvmIntegralMap)
 assert_no_sorry stepApprox_prodInd_eventually_eq
+assert_no_sorry stepApprox_eq_of_proj_Ico_eq
 end PhysProof
 -- ============================================================
