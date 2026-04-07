@@ -1,7 +1,7 @@
 # Requirements: PhysProof Studio
 
 **Defined:** 2026-04-07
-**Core Value:** Physics researchers can see every theorem's full story — dependencies, attempts, blockers, experimental data, AI activity — in a single live observatory, then act on it with an embedded editor and AI agent.
+**Core Value:** Physics researchers can see every theorem's full story -- dependencies, attempts, blockers, experimental data, AI activity -- in a single live observatory, then act on it with an embedded editor and AI agent.
 
 ## v1 Requirements
 
@@ -21,9 +21,9 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **GRAPH-01**: User sees a 2D layered DAG of all project declarations with status coloring (5 states: proved, sorry, ready, blocked, stuck)
 - [ ] **GRAPH-02**: User can click any node to inspect its details: type signature, proof status, dependencies, dependents, attempt history, blocker classification
 - [ ] **GRAPH-03**: User can switch to a 3D force-directed graph view for exploration and discovery, with zoom, rotate, and fly-through navigation
-- [ ] **GRAPH-04**: Dependency graph includes full Mathlib dependency chaining — not just project-internal declarations but imported Mathlib lemmas used in proofs
+- [ ] **GRAPH-04**: Dependency graph includes full Mathlib dependency chaining -- not just project-internal declarations but imported Mathlib lemmas used in proofs
 - [ ] **GRAPH-05**: User can highlight the critical path from any node to the millennium prize targets (Yang-Mills mass gap)
-- [ ] **GRAPH-06**: User can toggle a contagion overlay showing sorry poison propagation — click a sorry'd def, see everything it transitively infects
+- [ ] **GRAPH-06**: User can toggle a contagion overlay showing sorry poison propagation -- click a sorry'd def, see everything it transitively infects
 - [ ] **GRAPH-07**: Graph handles 500+ nodes at 30+ fps via hierarchical clustering and WebGL rendering
 
 ### Proof Management
@@ -34,7 +34,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **PROOF-04**: User can view and filter by blocker classification: architectural, circular, false statement, mathlib-blocked
 - [ ] **PROOF-05**: User sees proof burndown charts showing sorry count over time, proofs-per-session, and difficulty calibration accuracy
 - [ ] **PROOF-06**: User sees health grading (A-F) per module with composite score from sorry count, contagion depth, audit findings, and experimental validation
-- [ ] **PROOF-07**: User sees difficulty calibration history per sorry — how ratings changed across sessions as understanding improved
+- [ ] **PROOF-07**: User sees difficulty calibration history per sorry -- how ratings changed across sessions as understanding improved
 
 ### AI Agent
 
@@ -43,7 +43,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **AGENT-03**: Agent receives full project context: attempt history from .sorry-db, failed strategies, dependency chain, contagion status, and blocker classification for the target sorry
 - [ ] **AGENT-04**: Agent can explain theorems and proof strategies in natural language with LaTeX-rendered math
 - [ ] **AGENT-05**: Agent supports subgoal decomposition: break a complex sorry into smaller sub-lemmas and track progress on each
-- [ ] **AGENT-06**: Agent maintains a strategy library — records what was tried, what failed, and why, preventing re-attempts of known dead ends
+- [ ] **AGENT-06**: Agent maintains a strategy library -- records what was tried, what failed, and why, preventing re-attempts of known dead ends
 
 ### Physics & Experimental Data
 
@@ -95,7 +95,7 @@ Explicitly excluded. Documented to prevent scope creep.
 |---------|--------|
 | Multi-user real-time collaboration | Massive complexity (CRDTs, presence). Physics proof work is deep individual work. Share via git. |
 | Running Lean4 in browser WASM | Lean4 needs 4-14GB RAM for Mathlib. Server-side native process is the only viable path. |
-| Replacing VS Code | VS Code has 10+ years of polish. Studio complements it — observatory + AI, not a full IDE replacement. |
+| Replacing VS Code | VS Code has 10+ years of polish. Studio complements it -- observatory + AI, not a full IDE replacement. |
 | General-purpose project management (Kanban, sprints) | Proof management is fundamentally different. Sorry burndown != sprint burndown. Use proof-native abstractions. |
 | Automated proof generation without human review | PhysProof principle: NEVER fake a proof. AI suggests, human verifies. All attempts logged. |
 | SaaS / multi-tenant hosting | Security risk (exposing Lean4 process), billing complexity. Self-hosted via Docker. |
@@ -109,47 +109,47 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| EDIT-01 | TBD | Pending |
-| EDIT-02 | TBD | Pending |
-| EDIT-03 | TBD | Pending |
-| EDIT-04 | TBD | Pending |
-| EDIT-05 | TBD | Pending |
-| EDIT-06 | TBD | Pending |
-| GRAPH-01 | TBD | Pending |
-| GRAPH-02 | TBD | Pending |
-| GRAPH-03 | TBD | Pending |
-| GRAPH-04 | TBD | Pending |
-| GRAPH-05 | TBD | Pending |
-| GRAPH-06 | TBD | Pending |
-| GRAPH-07 | TBD | Pending |
-| PROOF-01 | TBD | Pending |
-| PROOF-02 | TBD | Pending |
-| PROOF-03 | TBD | Pending |
-| PROOF-04 | TBD | Pending |
-| PROOF-05 | TBD | Pending |
-| PROOF-06 | TBD | Pending |
-| PROOF-07 | TBD | Pending |
-| AGENT-01 | TBD | Pending |
-| AGENT-02 | TBD | Pending |
-| AGENT-03 | TBD | Pending |
-| AGENT-04 | TBD | Pending |
-| AGENT-05 | TBD | Pending |
-| AGENT-06 | TBD | Pending |
-| PHYS-01 | TBD | Pending |
-| PHYS-02 | TBD | Pending |
-| PHYS-03 | TBD | Pending |
-| PHYS-04 | TBD | Pending |
-| INFRA-01 | TBD | Pending |
-| INFRA-02 | TBD | Pending |
-| INFRA-03 | TBD | Pending |
-| INFRA-04 | TBD | Pending |
-| INFRA-05 | TBD | Pending |
+| EDIT-01 | Phase 5 | Pending |
+| EDIT-02 | Phase 5 | Pending |
+| EDIT-03 | Phase 5 | Pending |
+| EDIT-04 | Phase 6 | Pending |
+| EDIT-05 | Phase 6 | Pending |
+| EDIT-06 | Phase 6 | Pending |
+| GRAPH-01 | Phase 3 | Pending |
+| GRAPH-02 | Phase 3 | Pending |
+| GRAPH-03 | Phase 4 | Pending |
+| GRAPH-04 | Phase 4 | Pending |
+| GRAPH-05 | Phase 4 | Pending |
+| GRAPH-06 | Phase 4 | Pending |
+| GRAPH-07 | Phase 4 | Pending |
+| PROOF-01 | Phase 2 | Pending |
+| PROOF-02 | Phase 2 | Pending |
+| PROOF-03 | Phase 2 | Pending |
+| PROOF-04 | Phase 2 | Pending |
+| PROOF-05 | Phase 2 | Pending |
+| PROOF-06 | Phase 2 | Pending |
+| PROOF-07 | Phase 2 | Pending |
+| AGENT-01 | Phase 7 | Pending |
+| AGENT-02 | Phase 7 | Pending |
+| AGENT-03 | Phase 7 | Pending |
+| AGENT-04 | Phase 7 | Pending |
+| AGENT-05 | Phase 7 | Pending |
+| AGENT-06 | Phase 7 | Pending |
+| PHYS-01 | Phase 8 | Pending |
+| PHYS-02 | Phase 8 | Pending |
+| PHYS-03 | Phase 8 | Pending |
+| PHYS-04 | Phase 8 | Pending |
+| INFRA-01 | Phase 1 | Pending |
+| INFRA-02 | Phase 9 | Pending |
+| INFRA-03 | Phase 1 | Pending |
+| INFRA-04 | Phase 1 | Pending |
+| INFRA-05 | Phase 9 | Pending |
 
 **Coverage:**
 - v1 requirements: 35 total
-- Mapped to phases: 0
-- Unmapped: 35
+- Mapped to phases: 35
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-04-07*
-*Last updated: 2026-04-07 after initial definition*
+*Last updated: 2026-04-07 after roadmap creation*
