@@ -77,26 +77,75 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 PAPER: Nachtergaele & Sims, Lieb-Robinson Bounds and the Exponential Clustering Theorem, Comm. Math. Phys. 265 (2006) 119-130
   url: https://arxiv.org/abs/math-ph/0506030
+  doi: 10.1007/s00220-006-1556-1
+  cited_by: 309
   "Exponential clustering theorem: spectral gap implies exponential decay of connected correlations"
 
 PAPER: Hastings & Koma, Spectral Gap and Exponential Decay of Correlations, Comm. Math. Phys. 265 (2006) 781-804
   url: https://arxiv.org/abs/math-ph/0507008
+  doi: 10.1007/s00220-006-0030-4
+  cited_by: 498
   "Converse direction: exponential decay of all correlations implies spectral gap"
 
 PAPER: Hastings, Lieb-Schultz-Mattis in Higher Dimensions, Phys. Rev. B 69 (2004) 104431
   url: https://arxiv.org/abs/cond-mat/0305505
+  doi: 10.1103/physrevb.69.104431
+  cited_by: 550
   "Extension of Lieb-Robinson bounds to higher-dimensional lattice systems"
 
 PAPER: Lieb & Robinson, The Finite Group Velocity of Quantum Spin Systems, Comm. Math. Phys. 28 (1972) 251-257
   url: https://doi.org/10.1007/BF01645779
+  doi: 10.1007/bf01645779
+  cited_by: 1160
   "Original Lieb-Robinson bound: finite propagation speed in quantum lattice systems"
 
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. IV, Academic Press 1978
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
   "Ch. XIII: spectral analysis and scattering theory; ground states and spectral gaps"
 
 TEXTBOOK: Nachtergaele & Sims, Quantum Spin Systems, Lectures on Quantum Information (2006)
   url: https://arxiv.org/abs/0712.3318
+  doi: 10.1007/978-90-481-2810-5_39
+  cited_by: 15
   "Survey of Lieb-Robinson bounds and their applications to spectral gap problems"
+
+PAPER: [Hastings & Koma, Commun. Math. Phys. 265 (2006); Nachtergaele & Sims](https://arxiv.org/abs/math-ph/0507008)
+  url: https://arxiv.org/abs/math-ph/0507008
+  arxiv: math-ph/0507008
+
+PAPER: [Nachtergaele & Sims, Commun. Math. Phys. 265 (2006)](https://arxiv.org/abs/math-ph/0506030)
+  url: https://arxiv.org/abs/math-ph/0506030
+  arxiv: math-ph/0506030
+
+PAPER: [Hastings & Koma, Commun. Math. Phys. 265 (2006)](https://arxiv.org/abs/math-ph/0507008)
+  url: https://arxiv.org/abs/math-ph/0507008
+  arxiv: math-ph/0507008
+-/
+
+/- NARRATIVE
+This file formalizes the exponential clustering theorem, which says that a quantum system
+with a spectral gap -- a minimum energy cost for excitations -- must have correlations
+that die off exponentially with distance, and vice versa. The formalization follows
+Nachtergaele and Sims (2006) for the forward direction and Hastings and Koma (2006) for
+the converse, building on Lieb and Robinson's 1972 finite propagation speed result. The
+forward theorem, spectral_gap_implies_exponential_decay, is fully proved: it decomposes
+the connected correlation function into an excited-subspace component via
+connectedCorrelation_excited_subspace, applies Cauchy-Schwarz, and closes with an
+ExcitedDecayBound hypothesis that encodes the Lieb-Robinson spatial locality linking
+Hamiltonian dynamics to lattice geometry. This theorem is the mathematical core shared by
+two seemingly unrelated physical phenomena: in lattice gauge theory, exponential
+clustering of Wilson loop correlations corresponds to quark confinement (the area law),
+while in condensed matter physics, the same decay characterizes insulating phases where
+electrons are localized by a band gap. Of nine declarations in the main development, four
+are fully proved -- including the spectral gap dichotomy (gapped-or-gapless, by classical
+excluded middle) and the complete algebraic theory of connected correlations -- leaving
+one open sorry on exponential_decay_implies_spectral_gap, the substantially harder
+converse direction requiring construction of correlation-detecting observables and
+quasi-locality of low-energy states, infrastructure not yet available in the library. The
+file also develops a log-Sobolev inequality pathway (Stroock-Zegarlinski) as an
+alternative route to spectral gaps, connecting to the Eriksson lattice Yang-Mills program.
 -/
 
 set_option autoImplicit false

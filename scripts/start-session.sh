@@ -260,7 +260,7 @@ PID_HYPOTHESIS=$!
 
 # 8. History synthesis (last 24 sessions, full content, no compaction)
 (
-    python3 scripts/synthesize-history.py --recent 24 2>/dev/null || echo "(history synthesis failed)"
+    python3 scripts/synthesize-history.py --recent 5 --no-archive 2>/dev/null || echo "(history synthesis failed)"
 ) > "$TMPDIR_SESSION/history.md" &
 PID_HISTORY=$!
 
@@ -288,30 +288,15 @@ wait $PID_NOLINT         || { echo "   (nolint audit failed)"; PARALLEL_FAILURES
 
 echo "   Wave 1 complete (${PARALLEL_FAILURES:-0} failures)"
 
-# Read Wave 1 results into variables
-AUDIT_SUMMARY=$(cat "$TMPDIR_SESSION/audit.out")
-if [ -s "$TMPDIR_SESSION/audit-errors" ]; then
-    AUDIT_ERR_CONTENT=$(cat "$TMPDIR_SESSION/audit-errors")
-    if [ -z "$AUDIT_SUMMARY" ]; then
-        AUDIT_SUMMARY="(audit scan failed: $AUDIT_ERR_CONTENT)"
-    fi
+# Stamp scan completion — end-session.sh uses this to skip redundant re-scans
+touch .session-scan-stamp
+
+# Fix up audit.out if scan failed but errors were captured
+if [ -s "$TMPDIR_SESSION/audit-errors" ] && [ ! -s "$TMPDIR_SESSION/audit.out" ]; then
+    echo "(audit scan failed: $(cat "$TMPDIR_SESSION/audit-errors"))" > "$TMPDIR_SESSION/audit.out"
 fi
-VACUOUS_OUT=$(cat "$TMPDIR_SESSION/vacuous.out")
-CONTAGION_OUT=$(cat "$TMPDIR_SESSION/contagion.out")
-DEPS_OUT=$(cat "$TMPDIR_SESSION/deps.out")
-SIG_DRIFT_OUT=$(cat "$TMPDIR_SESSION/sig-drift.out")
-SORRY_DOC_OUT=$(cat "$TMPDIR_SESSION/sorry-docs.out")
-CSIMP_OUT=$(cat "$TMPDIR_SESSION/csimp.out")
-IMPORTS_OUT=$(cat "$TMPDIR_SESSION/imports.out")
-NONCOMPUTABLE_OUT=$(cat "$TMPDIR_SESSION/noncomputable.out")
-STRUCT_FIELDS_OUT=$(cat "$TMPDIR_SESSION/struct-fields.out")
-TAUTOLOGIES_OUT=$(cat "$TMPDIR_SESSION/tautologies.out")
-INSTANCE_SORRYS_OUT=$(cat "$TMPDIR_SESSION/instance-sorrys.out")
-VACUOUS_AXIOMS_OUT=$(cat "$TMPDIR_SESSION/vacuous-axioms.out")
-CITATION_LINT_OUT=$(cat "$TMPDIR_SESSION/citation-lint.out")
-DASHBOARD_YAML_OUT=$(cat "$TMPDIR_SESSION/dashboard-yaml-lint.out")
-PROOF_CHAIN_OUT=$(cat "$TMPDIR_SESSION/proof-chain-lint.out")
-NOLINT_AUDIT_OUT=$(cat "$TMPDIR_SESSION/nolint-audit.out")
+# Note: integrity check outputs stay in $TMPDIR_SESSION/*.out files.
+# The integrity-summary.py script reads them directly — no shell variables needed.
 
 # Steps 5-8 data gathering
 wait $PID_TARGETS     || { echo "   (targets failed)";     PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
@@ -409,91 +394,83 @@ print('\n'.join(results))
     wait $PID_ENVCHECK      || { echo "   (envcheck failed)";      PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
     wait $PID_PROOF_METRICS || { echo "   (proof metrics failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
 
-    AXIOM_TRACE=$(cat "$TMPDIR_SESSION/axiom-trace.out")
-    AXIOM_AUDIT_OUT=$(cat "$TMPDIR_SESSION/axiom-audit.out")
-    ENVCHECK_OUT=$(cat "$TMPDIR_SESSION/envcheck.out")
-    PROOF_METRICS_OUT=$(cat "$TMPDIR_SESSION/proof-metrics.out")
-
     echo "   Wave 2 complete (4 checks)"
 else
-    AXIOM_TRACE="(skipped — build is broken, axiom trace would fail)"
-    AXIOM_AUDIT_OUT="(skipped — build is broken)"
-    ENVCHECK_OUT="(skipped — build is broken)"
-    PROOF_METRICS_OUT="(skipped — build is broken)"
+    # Write skip markers so integrity-summary.py knows these were skipped
+    echo "(skipped — build is broken)" > "$TMPDIR_SESSION/axiom-trace.out"
+    echo "(skipped — build is broken)" > "$TMPDIR_SESSION/axiom-audit.out"
+    echo "(skipped — build is broken)" > "$TMPDIR_SESSION/envcheck.out"
+    echo "(skipped — build is broken)" > "$TMPDIR_SESSION/proof-metrics.out"
 fi
 
 # ── Wave 3: #lint (started with Wave 1, wait for it now) ─────────────
 echo "   Waiting for #lint..."
 wait $PID_LINT || { echo "   (lint failed)"; PARALLEL_FAILURES=$((PARALLEL_FAILURES + 1)); }
-LINT_OUT=$(cat "$TMPDIR_SESSION/lint.out")
 
 echo "   Integrity checks complete ($PARALLEL_FAILURES failures)"
 
 # ══════════════════════════════════════════════════════════════════════
-# STEP 9: LEAN SOURCE SNAPSHOT (full codebase — critical for context)
-# This is the most important data for Claude. Validate it worked.
+# STEP 9: LEAN FILE INDEX (compact — Claude reads files on-demand)
+#
+# Instead of dumping every .lean file verbatim (~4.4MB), generate a
+# compact index with filename, line count, and open sorry count.
+# Claude has Read/Grep/Glob tools to access file contents when needed.
 # ══════════════════════════════════════════════════════════════════════
-echo "-> [9/10] Capturing Lean source files..."
-LEAN_SNAPSHOT=$(python3 -c "
-import glob, os, sys
+echo "-> [9/10] Building Lean file index..."
+LEAN_FILE_INDEX=$(python3 -c "
+import glob, json, os, sys
 
 files = sorted(glob.glob('PhysProof/**/*.lean', recursive=True))
 if not files:
     print('FATAL: No .lean files found in PhysProof/', file=sys.stderr)
     sys.exit(1)
 
+# Load sorry-db for per-file sorry counts
+sorry_by_file = {}
+try:
+    with open('.sorry-db') as f:
+        db = json.load(f)
+    for s in db.get('sorrys', []):
+        if s.get('status') != 'done':
+            fpath = s.get('file', '')
+            sorry_by_file[fpath] = sorry_by_file.get(fpath, 0) + s.get('sorry_count', 1)
+except Exception:
+    pass
+
 total_bytes = 0
 total_lines = 0
-parts = []
-errors = []
+rows = []
 for f in files:
     try:
         with open(f, encoding='utf-8', errors='replace') as fh:
             content = fh.read()
-        total_bytes += len(content)
-        total_lines += content.count('\n') + 1
-        rel = f  # already relative
-        parts.append(f'### {rel}\n\`\`\`lean\n{content}\n\`\`\`')
+        nbytes = len(content)
+        nlines = content.count('\n') + 1
+        total_bytes += nbytes
+        total_lines += nlines
+        sorrys = sorry_by_file.get(f, 0)
+        rows.append((f, nlines, sorrys))
     except OSError as e:
-        errors.append(f'ERROR reading {f}: {e}')
+        rows.append((f, 0, 0))
 
-header = f'## Lean source snapshot ({len(files)} files, {total_bytes // 1024}KB, ~{total_lines} lines)\n'
-if errors:
-    header += '\n**Read errors:**\n' + '\n'.join(f'- {e}' for e in errors) + '\n'
+print(f'## Lean file index ({len(files)} files, {total_bytes // 1024}KB, ~{total_lines} lines)')
+print()
+print('Use \`Read\`, \`Grep\`, \`Glob\` to access file contents on demand.')
+print()
+print('| File | Lines | Open sorrys |')
+print('|------|------:|------------:|')
+for f, nlines, sorrys in rows:
+    sorry_col = str(sorrys) if sorrys > 0 else ''
+    print(f'| \`{f}\` | {nlines} | {sorry_col} |')
 
-# Sanity check
-if len(files) < 10:
-    print(f'WARNING: Only {len(files)} .lean files found — expected 50+', file=sys.stderr)
-if total_bytes < 10000:
-    print(f'WARNING: Only {total_bytes} bytes of Lean source — expected 100KB+', file=sys.stderr)
-
-print(header)
-print('\n'.join(parts))
-print(f'\n_Snapshot complete: {len(files)} files, {total_bytes:,} bytes._', file=sys.stderr)
+print(f'\n_Index complete: {len(files)} files, {total_bytes:,} bytes total._', file=sys.stderr)
 " 2>/dev/null)
 
-# Validate the snapshot isn't empty
-if [ -z "$LEAN_SNAPSHOT" ] || [ ${#LEAN_SNAPSHOT} -lt 1000 ]; then
-    echo "   CRITICAL: Lean snapshot failed or is too small (${#LEAN_SNAPSHOT} chars)"
-    echo "   Retrying without stderr suppression..."
-    LEAN_SNAPSHOT=$(python3 -c "
-import glob, os
-files = sorted(glob.glob('PhysProof/**/*.lean', recursive=True))
-total_bytes = 0
-parts = []
-for f in files:
-    try:
-        with open(f, encoding='utf-8', errors='replace') as fh:
-            content = fh.read()
-        total_bytes += len(content)
-        parts.append(f'### {f}\n\`\`\`lean\n{content}\n\`\`\`')
-    except OSError:
-        continue
-print(f'## Lean source snapshot ({len(files)} files, {total_bytes // 1024}KB)\n')
-print('\n'.join(parts))
-")
+if [ -z "$LEAN_FILE_INDEX" ]; then
+    echo "   WARNING: File index generation failed"
+    LEAN_FILE_INDEX="## Lean file index\n\n(generation failed — use Glob/Grep to explore PhysProof/)"
 fi
-echo "   Snapshot: ${#LEAN_SNAPSHOT} chars captured"
+echo "   Index: ${#LEAN_FILE_INDEX} chars (was ~4.4MB as full snapshot)"
 
 # ══════════════════════════════════════════════════════════════════════
 # STEP 10: WRITE BRIEFING (comprehensive — use all 1M context)
@@ -519,71 +496,7 @@ $([ -n "$BUILD_ERRORS" ] && echo "" && echo '```' && echo "$BUILD_ERRORS" && ech
 
 ## Integrity check (22 dimensions)
 
-### Audit scan (@audit tags)
-$AUDIT_SUMMARY
-
-### Vacuous declarations
-$VACUOUS_OUT
-
-### Axiom traces (milestone theorems)
-$AXIOM_TRACE
-
-### Axiom contagion (sorry'd defs → downstream poisoning)
-$CONTAGION_OUT
-
-### Dependency graph validation
-$DEPS_OUT
-
-### Type signature drift (vs. previous session)
-$SIG_DRIFT_OUT
-
-### Sorry documentation + noncomputable creep
-$SORRY_DOC_OUT
-
-### @[csimp] / compiler trust scan
-$CSIMP_OUT
-
-### #lint (all Batteries/Mathlib env_linters)
-$LINT_OUT
-
-### Import hygiene
-$IMPORTS_OUT
-
-### Full axiom audit (all declarations)
-$AXIOM_AUDIT_OUT
-
-### Environment replay (lean4checker)
-$ENVCHECK_OUT
-
-### Proof term metrics
-$PROOF_METRICS_OUT
-
-### Noncomputable audit (constructive computability)
-$NONCOMPUTABLE_OUT
-
-### Structure field audit (True placeholder fields)
-$STRUCT_FIELDS_OUT
-
-### Tautology audit (proofs that prove nothing meaningful)
-$TAUTOLOGIES_OUT
-
-### Instance sorry audit (sorry'd typeclass instances)
-$INSTANCE_SORRYS_OUT
-
-### Vacuous axiom audit (bare Prop fields in structures)
-$VACUOUS_AXIOMS_OUT
-
-### Citation lint (sorry REFERENCE coverage)
-$CITATION_LINT_OUT
-
-### Dashboard YAML lint (node header validation)
-$DASHBOARD_YAML_OUT
-
-### Proof chain lint (DAG vs sorry-db consistency)
-$PROOF_CHAIN_OUT
-
-### @[nolint] suppression audit
-$NOLINT_AUDIT_OUT
+$(python3 scripts/integrity-summary.py "$TMPDIR_SESSION" 2>/dev/null || echo "(integrity summary generation failed)")
 
 ## Top proof targets (ranked by impact)
 $TARGETS
@@ -675,7 +588,7 @@ $HYPOTHESIS_MD
 
 $HISTORY_SYNTHESIS
 
-$LEAN_SNAPSHOT
+$LEAN_FILE_INDEX
 
 ## Your instructions for this session
 
@@ -704,13 +617,13 @@ BRIEF
 BRIEFING_SIZE=$(stat -c%s .session-briefing.md 2>/dev/null || stat -f%z .session-briefing.md 2>/dev/null || echo 0)
 
 # ── Briefing size guard ───────────────────────────────────────────────
-# 1M context ~ 4M chars ~ 4MB. Warn if briefing exceeds 800KB (~200K tokens).
+# Compact briefing should be ~200-400KB. Warn if it exceeds 500KB.
 BRIEFING_KB=$((BRIEFING_SIZE / 1024))
-if [ "$BRIEFING_SIZE" -gt 819200 ] 2>/dev/null; then
+if [ "$BRIEFING_SIZE" -gt 512000 ] 2>/dev/null; then
     echo ""
-    echo "   WARNING: Briefing is ${BRIEFING_KB}KB (>800KB)"
-    echo "   This may consume >20% of context window before Claude starts working."
-    echo "   Consider: reduce --recent count, or exclude low-value journal sections."
+    echo "   WARNING: Briefing is ${BRIEFING_KB}KB (>500KB)"
+    echo "   Expected ~200-400KB with compact format. Check for regressions."
+    echo "   Consider: reduce --recent count in synthesize-history.py."
 fi
 
 # ══════════════════════════════════════════════════════════════════════

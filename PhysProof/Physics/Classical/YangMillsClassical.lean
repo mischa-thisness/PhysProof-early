@@ -89,23 +89,95 @@ links:
 /- REFERENCES
 PAPER: Yang & Mills 1954
   url: https://doi.org/10.1103/PhysRev.96.191
+  doi: 10.1103/physrev.96.191
+  cited_by: 2343
   "Conservation of isotopic spin and isotopic gauge invariance — the original paper introducing non-abelian gauge theory"
 
 TEXTBOOK: Bleecker, Gauge Theory and Variational Principles
+  url: https://doi.org/10.1063/1.2915268
+  doi: 10.1063/1.2915268
+  cited_by: 5
   "Ch. 3, 8: gauge transformations, field strength, Yang-Mills action, gauge invariance (Thm 3.3.1)"
 
 TEXTBOOK: Peskin & Schroeder, An Introduction to Quantum Field Theory
+  url: https://doi.org/10.1201/9780429503559
+  doi: 10.1201/9780429503559
+  cited_by: 359
   "Eq. (15.81): Yang-Mills action in component form; Ch. 15: non-abelian gauge invariance"
 
 TEXTBOOK: Nakahara, Geometry, Topology and Physics
+  url: https://doi.org/10.1201/9781315275826
+  doi: 10.1201/9781315275826
+  cited_by: 134
   "Ch. 11.1-11.3: connections, curvature, and the Bianchi identity for gauge fields"
 
 TEXTBOOK: Baez & Muniain, Gauge Fields, Knots and Gravity
+  url: https://doi.org/10.1142/2324
+  doi: 10.1142/2324
+  cited_by: 155
   "Part II: differential-geometric formulation of Yang-Mills equations"
 
 PAPER: Jaffe & Witten 2000
   url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
+  doi: 10.1142/9789814350198_0018
   "Clay Millennium Prize problem statement — the Yang-Mills existence and mass gap problem"
+
+PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
+  url: https://bookstore.ams.org/surv-149
+
+PAPER: [Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)
+  url: https://doi.org/10.1201/9781315275826
+  doi: 10.1201/9781315275826
+
+PAPER: Bleecker, Ch. 3 Thm 3.3.1; Nakahara, Eq. (11.21)
+  url: https://doi.org/10.1093/gmo/9781561592630.article.o002861
+  doi: 10.1093/gmo/9781561592630.article.o002861
+  arxiv: math/0304214v1
+  abstract: We review the concepts of the index of a Fredholm operator, the spectral flow of a curve of self-adjoint Fredholm operators, the Maslov index of a curve of Lagrangian subspaces in symplectic Hilbert space, and the eta invariant of operators of Dir...
+  open_access: https://arxiv.org/pdf/math/0304214v1
+
+PAPER: [Bleecker, Ch. 3 Thm 3.3.1](https://store.doverpublications.com/products/9780486445464)
+  url: https://store.doverpublications.com/products/9780486445464
+  doi: 10.31274/rtd-180817-2764
+  arxiv: math/0304214v1
+  abstract: We review the concepts of the index of a Fredholm operator, the spectral flow of a curve of self-adjoint Fredholm operators, the Maslov index of a curve of Lagrangian subspaces in symplectic Hilbert space, and the eta invariant of operators of Dir...
+  cited_by: 2
+  open_access: https://arxiv.org/pdf/math/0304214v1
+
+PAPER: [Bleecker, Ch. 3 §3.3](https://store.doverpublications.com/products/9780486445464)
+  url: https://store.doverpublications.com/products/9780486445464
+  doi: 10.31274/rtd-180817-2764
+  arxiv: math/0304214v1
+  abstract: We review the concepts of the index of a Fredholm operator, the spectral flow of a curve of self-adjoint Fredholm operators, the Maslov index of a curve of Lagrangian subspaces in symplectic Hilbert space, and the eta invariant of operators of Dir...
+  cited_by: 2
+  open_access: https://arxiv.org/pdf/math/0304214v1
+-/
+
+/- NARRATIVE
+This file formalizes classical Yang-Mills gauge theory -- the mathematical framework
+underlying the strong and electroweak nuclear forces -- giving precise Lean 4 definitions
+for gauge connections, field strength curvature, and the Yang-Mills action functional on
+flat four-dimensional spacetime. Following the differential-geometric presentation of
+Bleecker (Ch. 3, 8) and Nakahara (Ch. 11), the formalization represents a gauge field as
+a smooth Lie-algebra-valued 1-form, defines the field strength F via the standard formula
+involving partial derivatives and the Lie bracket, and constructs the action S[A] =
+-(1/2g^2) integral Tr(F^{mu nu} F_{mu nu}) with explicit Minkowski metric contractions
+and Killing form trace, matching Peskin and Schroeder Eq. (15.81). The centerpiece is a
+complete 150-line proof of the Bianchi identity D_A F = 0, which proceeds by expanding
+covariant derivatives via the chain rule for a continuous bilinear bracket, applying
+Schwarz symmetry of mixed partials to cancel six second-derivative terms, using
+skew-symmetry to pair off twelve cross terms, and closing with the Jacobi identity on the
+three remaining bracket-bracket terms. In physics, this identity is the non-abelian
+generalization of the homogeneous Maxwell equations and holds for any gauge group --
+SU(3) gives quantum chromodynamics, SU(2) x U(1) gives the electroweak theory. Of six
+declarations, five are sorry-free: gauge invariance of the action
+(yangMillsAction_gauge_invariant) is fully proved conditional on one remaining sorry in
+fieldStrength_gauge_covariant, which encodes the covariant transformation law F' = Ad(g)F
+and requires a careful expansion of the Frechet derivative through the adjoint
+representation combined with the Maurer-Cartan structure equation -- the core technical
+content of Bleecker's Theorem 3.3.1. Closing this single sorry would render the entire
+file sorry-free and complete the classical foundation required before quantization toward
+the Jaffe-Witten millennium prize problem.
 -/
 
 import Mathlib

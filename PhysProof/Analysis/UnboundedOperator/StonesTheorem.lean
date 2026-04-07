@@ -81,11 +81,65 @@ the physical manifestation of massive particles.
 
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol I
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
   "Section VIII.7, Stone's theorem connecting one-parameter unitary groups to self-adjoint generators"
 
 PAPER: Stone, On one-parameter unitary groups in Hilbert space, Ann. Math. 33 (1932)
   url: https://doi.org/10.2307/1968538
+  doi: 10.2307/1968538
+  cited_by: 274
   "Original proof that every strongly continuous one-parameter unitary group has a self-adjoint generator"
+
+PAPER: [Reed & Simon Vol I, Theorem VIII.8](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+
+PAPER: Reed & Simon Vol. I, Thm VIII.8
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+
+PAPER: Reed & Simon Vol. I, Thm VII.2 + VIII.8
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+
+PAPER: [Reed & Simon, Methods of Modern Mathematical Physics Vol. I: Functional Analysis](https://scholar.google.com/scholar?q=Reed%20%26%20Simon%2C%20Methods%20of%20Modern%20Mathematical%20Physics%20Vol.%20I%3A%20Functional%20Analysis)
+  url: https://scholar.google.com/scholar?q=Reed%20%26%20Simon%2C%20Methods%20of%20Modern%20Mathematical%20Physics%20Vol.%20I%3A%20Functional%20Analysis
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+
+PAPER: [Reed & Simon Vol I, Theorem VIII.7-8](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+-/
+
+/- NARRATIVE
+Stone's theorem is the mathematical reason quantum mechanics has a Hamiltonian: it
+establishes that every strongly continuous one-parameter unitary group on a Hilbert space
+arises from a unique self-adjoint operator, and conversely, providing the rigorous bridge
+between quantum observables and time evolution via U(t) = e^{iAt}. This formalization
+follows Reed and Simon's treatment (Methods of Modern Mathematical Physics, Vol. I,
+Theorem VIII.8) and formalizes both directions of the correspondence: the forward
+direction constructs the unitary group from a self-adjoint operator's spectral measure by
+integrating the bounded functions lambda to e^{i lambda t} against the projection-valued
+measure, while the reverse direction proves the generator of any strongly continuous
+unitary group is self-adjoint via a Bochner integral construction -- for any z in H, the
+vector w = -i integral from 0 to infinity of e^{-s} U(s)z ds lies in the generator's
+domain and witnesses surjectivity of Range(A plus or minus iI) = H, which combined with
+symmetry forces D(A*) = D(A) through an orthogonality argument. In physics, this theorem
+underlies every quantum system: the Hamiltonian H generates time evolution U(t) =
+e^{-iHt}, and for Yang-Mills specifically, the mass gap Delta > 0 in the Hamiltonian's
+spectrum controls the exponential decay rate of correlations. Of the 13 declarations, 10
+are fully proved, with the reverse direction (stones_theorem_reverse) entirely sorry-free
+including the 200-line self-adjointness proof; the three remaining gaps are a spectral
+tail bound for strong continuity (blocked on PVM step-approximation infrastructure), a
+dominated convergence argument for the Stone quotient showing the spectral generator
+extends A, and the final bijection packaging, which depends on the other two.
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralTheorem

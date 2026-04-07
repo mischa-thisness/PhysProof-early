@@ -86,6 +86,13 @@ NOT prove the mass gap. The mass gap requires additional IR control.
 * Wilson & Kogut, *Phys. Reports* 12 (1974)
 -/
 
+/- REFERENCES
+PAPER: Gross & Wilczek (1973); Collins, Renormalization, Ch. 7
+  url: https://doi.org/10.1017/cbo9780511622656
+  doi: 10.1017/cbo9780511622656
+  cited_by: 712
+-/
+
 import PhysProof.Physics.QFT.Constructive.ContinuumLimit
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Real.Sqrt

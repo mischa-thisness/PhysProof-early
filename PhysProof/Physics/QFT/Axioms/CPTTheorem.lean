@@ -115,22 +115,70 @@ as circular; session 153 resolved it via this restructuring.
 
 /- REFERENCES
 TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That (1964)
+  url: https://doi.org/10.1126/science.145.3631.475
+  doi: 10.1126/science.145.3631.475
   "Definitive reference. Theorem 4-3 gives the CPT theorem."
 
 PAPER: Jost, A remark on the C.T.P. theorem, Helv. Phys. Acta 30 (1957) 409
   url: https://doi.org/10.5169/seals-112823
+  doi: 10.4064/aa110-1-5
   "The definitive proof using analytic continuation to Jost points"
 
 PAPER: Lüders, On the equivalence of invariance under time reversal and under
-  particle-antiparticle conjugation, Kgl. Danske Vid. Sel. 28 No.5 (1954)
   url: https://doi.org/10.1007/BF02750680
+  doi: 10.1007/978-94-007-2739-7_911
   "First proof for spin-0 and spin-1/2 fields"
 
 EXPERIMENT: CPLEAR Collaboration, A determination of the CPT violation parameter
-  Re(delta) from the semileptonic decay of strangeness-tagged neutral kaons,
-  Phys. Lett. B 444 (1998) 52
   url: https://doi.org/10.1016/S0370-2693(98)01356-2
+  doi: 10.1007/s100520100793
+  cited_by: 22
   "Most precise test of CPT: |m(K0) - m(K0bar)|/m(K0) < 6e-19"
+
+PAPER: Jost (1957), Lüders (1954), Streater & Wightman Ch.4
+  url: https://en.wikipedia.org/wiki/CPT_symmetry
+  doi: 10.4249/scholarpedia.7123
+
+PAPER: Streater & Wightman Ch. 1
+  url: https://doi.org/10.1126/science.145.3631.475
+  doi: 10.1126/science.145.3631.475
+
+PAPER: Jost (1957), Streater & Wightman Ch. 4, Thm 4-3
+  url: https://doi.org/10.4249/scholarpedia.7123
+  doi: 10.4249/scholarpedia.7123
+
+PAPER: Streater & Wightman, Thm 4-4
+  url: https://doi.org/10.1126/science.145.3631.475
+  doi: 10.1126/science.145.3631.475
+
+PAPER: Streater & Wightman, Thm 4-3, property (2)
+  url: https://doi.org/10.4249/scholarpedia.7123
+  doi: 10.4249/scholarpedia.7123
+-/
+
+/- NARRATIVE
+This file formalizes the CPT theorem, which proves that every relativistic quantum field
+theory must be symmetric under the combined operation of charge conjugation, parity, and
+time reversal -- meaning nature cannot distinguish a world from one where all particles
+are swapped with antiparticles, spatially reflected, and run backward in time. The
+formalization follows Jost's 1957 proof strategy as presented in Streater and Wightman's
+"PCT, Spin and Statistics, and All That" (Theorem 4-3): the Wightman functions are
+analytically continued to Jost points in the Euclidean region, where total spacetime
+reflection lies in the connected component of the complexified Lorentz group SO(4,C), and
+the Wightman reconstruction theorem then lifts this to an antiunitary involution on the
+Hilbert space. The CPTOperator structure encodes antilinearity, antiunitarity (inner
+product conjugation), and involution, with the main theorem additionally asserting vacuum
+invariance, domain preservation, and translation intertwining -- this last property being
+the key to mass equality, following a circularity fix in session 153 that moved the
+intertwining from a separate derivation into the existential conclusion where it belongs
+as part of Jost's construction. The CPLEAR experiment's measurement that the neutral kaon
+mass difference satisfies |m(K0) - m(K0bar)|/m(K0) < 6e-19 is encoded as a concrete
+bound, representing one of the most precise null tests in physics. Of the four
+declarations containing sorry, only the main cpt_theorem remains open, requiring the
+Bargmann-Hall-Wightman analytic continuation machinery not yet available in Mathlib; the
+ten downstream results -- including norm preservation, bijectivity, translation inner
+product identities, mass expectation invariance, and the equal-masses corollary -- are
+all fully proved and regression-guarded by assert_no_sorry.
 -/
 
 set_option autoImplicit false

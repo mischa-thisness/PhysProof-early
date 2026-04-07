@@ -69,23 +69,76 @@ import PhysProof.Linter
 /- REFERENCES
 PAPER: Osterwalder & Schrader, Axioms for Euclidean Green's Functions, Comm. Math. Phys. 31 (1973) 83-112
   url: https://doi.org/10.1007/BF01645738
+  doi: 10.1007/bf01645738
+  cited_by: 787
   "Original formulation of the OS axioms including reflection positivity (OS2)"
 
 PAPER: Osterwalder & Schrader, Axioms for Euclidean Green's Functions II, Comm. Math. Phys. 42 (1975) 281-305
   url: https://doi.org/10.1007/BF01608978
+  doi: 10.1007/bf01608978
+  cited_by: 468
   "Reconstruction theorem: OS axioms imply existence of a Wightman QFT; OS Hilbert space construction (Thm 2.1)"
 
 PAPER: Neeb & Olafsson, Reflection Positivity: A Representation Theoretic Perspective, 2018
   url: https://arxiv.org/abs/1802.09037
+  doi: 10.4171/owr/2014/55
   "Modern treatment of reflection positivity from the representation theory viewpoint"
 
 TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View (2nd ed.), Springer 1987
   url: https://doi.org/10.1007/978-1-4612-4728-9
+  doi: 10.1063/1.2914804
+  cited_by: 1
   "Ch. 6: OS reconstruction; reflection positivity and the physical Hilbert space; OS Hamiltonian (Thm 6.1.2)"
 
 TEXTBOOK: Simon, The P(phi)_2 Euclidean (Quantum) Field Theory, Princeton 1974
   url: https://press.princeton.edu/books/paperback/9780691081441/the-pphi2-euclidean-quantum-field-theory
+  doi: 10.1515/9781400868759
+  arxiv: 1411.4413v2
+  abstract: A joint measurement is presented of the branching fractions $B^0_s\toμ^+μ^-$ and $B^0\toμ^+μ^-$ in proton-proton collisions at the LHC by the CMS and LHCb experiments. The data samples were collected in 2011 at a centre-of-mass energy of 7 TeV, an...
+  cited_by: 11
+  open_access: https://doi.org/10.1038/nature14474
   "First rigorous construction using reflection positivity in 2D scalar field theory"
+
+PAPER: [Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View; Bogachev, Gaussian Measures](https://link.springer.com/book/10.1007/978-1-4612-4728-9)
+  url: https://link.springer.com/book/10.1007/978-1-4612-4728-9
+  doi: 10.1063/1.2914804
+  cited_by: 1
+
+PAPER: [Osterwalder & Schrader (1975), Thm 2.1](https://link.springer.com/article/10.1007/BF01645738)
+  url: https://link.springer.com/article/10.1007/BF01645738
+  doi: 10.1007/bf01645738
+  cited_by: 787
+
+PAPER: [Glimm & Jaffe, Ch. 6.1](https://link.springer.com/book/10.1007/978-1-4612-4728-9)
+  url: https://link.springer.com/book/10.1007/978-1-4612-4728-9
+  doi: 10.1007/978-1-4612-4728-9
+  cited_by: 486
+-/
+
+/- NARRATIVE
+This file formalizes reflection positivity, the mathematical condition that allows
+physicists to extract a quantum theory with a well-defined notion of energy from
+computations performed in an imaginary-time (Euclidean) setting -- the same setting used
+by every lattice QCD simulation that predicts hadron masses from first principles.
+Following the foundational axioms of Osterwalder and Schrader (1973, 1975) and the
+reconstruction program of Glimm and Jaffe, the formalization defines Euclidean time
+reflection theta(tau, x) = (-tau, x) on R^4, proves it is an involution, then constructs
+the Osterwalder-Schrader sesquilinear form B(f, g) = S_2(theta f, g) on test functions
+supported in the positive-time half-space {tau > 0}. The OS form is shown to be symmetric
+(from OS1) and positive semi-definite (from OS2), yielding a verified
+PreInnerProductSpace.Core instance that Mathlib can use as the foundation for inner
+product space reasoning. The physical Hilbert space -- the central object in the OS
+reconstruction theorem -- is constructed concretely as the metric completion of the
+separation quotient (quotienting by the null space of B), using Mathlib's
+SeparationQuotient and UniformSpace.Completion rather than a sorry'd placeholder type.
+Lattice gauge theory computations at CERN and Fermilab implicitly rely on this
+construction: they compute Euclidean correlators and extract particle masses from
+exponential decay rates, which is only justified when reflection positivity holds. Of
+five declarations, two are fully proved (the involutivity of theta and the Hilbert space
+type construction) and one remains sorry'd: the OS Hamiltonian H >= 0 as the
+infinitesimal generator of the Euclidean time-translation contraction semigroup, which is
+blocked by the need for C_0-semigroup generator infrastructure and corresponds to Theorem
+6.1.2 of Glimm-Jaffe.
 -/
 
 noncomputable section

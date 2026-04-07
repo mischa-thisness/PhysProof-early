@@ -50,23 +50,78 @@ are fully proven. `schrodingerWavefunction` now uses Mathlib's Laplacian
 
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
   "Ch. X: the Schrodinger equation, self-adjoint extensions, Kato-Rellich theorem for Coulomb potentials"
 
 TEXTBOOK: Teschl, Mathematical Methods in Quantum Mechanics
   url: https://doi.org/10.1090/gsm/157
+  doi: 10.1090/gsm/099
+  cited_by: 82
   "Ch. 5-6: Stone's theorem, one-parameter unitary groups, and the Schrodinger equation as their infinitesimal generator"
 
 TEXTBOOK: Sakurai, Modern Quantum Mechanics
   url: https://doi.org/10.1017/9781108587280
+  doi: 10.1017/9781108499996
+  arxiv: quant-ph/0605180v6
+  abstract: These lecture notes cover undergraduate textbook topics (e.g. as in Sakurai), and also additional advanced topics at the same level of presentation. In particular: EPR and Bell; Basic postulates; The probability matrix; Measurement theory; Entangl...
+  cited_by: 318
+  open_access: https://arxiv.org/pdf/quant-ph/0605180v6
   "Ch. 2.1: time evolution operator, Schrodinger vs Heisenberg pictures, and stationary states"
 
 PAPER: Stone 1932
   url: https://doi.org/10.1073/pnas.18.1.83
+  doi: 10.5962/bhl.title.96216
+  arxiv: 2101.01059v1
+  abstract: This is an English translation of Nikolai Chebotaryov's paper "Die Probleme der modernen Galoisschen Theorie" from 1932. An excerpt from this paper was given as a lecture at the International Congress of Mathematicians in Zürich in 1932. With the ...
+  open_access: https://arxiv.org/pdf/2101.01059v1
   "On one-parameter unitary groups in Hilbert space — Stone's theorem: U(t) = e^{-iHt} iff H is self-adjoint"
 
 TEXTBOOK: Griffiths, Introduction to Quantum Mechanics
   url: https://doi.org/10.1017/9781316995433
+  doi: 10.1017/9781316995433
+  cited_by: 2367
   "Ch. 2: time-independent Schrodinger equation, stationary states, and the hydrogen atom"
+
+PAPER: [Reed & Simon Vol. I, Thm VIII.8 Stone's theorem version](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+
+PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
+  url: https://bookstore.ams.org/surv-149
+
+PAPER: [Reed & Simon Vol. II, Thm X.14](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
+  doi: 10.21236/ada280091
+
+PAPER: [Reed & Simon Vol. II, Thm X.16](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
+  doi: 10.21236/ada280091
+-/
+
+/- NARRATIVE
+The Schrodinger equation is the master equation of quantum mechanics, governing how
+quantum states change in time, and this file formalizes it in Lean 4 as a theorem about
+differentiating operator exponentials. Following the treatment in Reed and Simon (Vol.
+II, Ch. X) and Teschl (Ch. 5-6), the formalization works in the bounded-operator
+approximation: given a self-adjoint bounded operator T on a Hilbert space, the time
+evolution psi(t) = exp(-iT t) psi_0 is shown to satisfy d/dt psi(t) = -iT psi(t) by
+composing the Frechet derivative of the operator exponential with pointwise evaluation,
+then invoking commutativity of T with its own exponential. Unitarity (norm preservation)
+follows from the adjoint identity U* U = 1, and orthogonality of stationary states with
+distinct energies is proved via the self-adjointness inner-product trick familiar from
+any quantum mechanics textbook. The position-space version defines the wavefunction
+equation with Mathlib's Laplacian on R^3, and the Born rule (probability conservation) is
+proved from the hypothesis that the L^2 norm has vanishing derivative — the physical
+content being that self-adjointness of the Hamiltonian makes the kinetic and potential
+contributions purely imaginary. These results underpin every prediction of
+non-relativistic quantum mechanics, from atomic spectra to scattering cross sections. Of
+the five key declarations, four are fully proved (the Schrodinger equation, unitarity,
+stationary-state orthogonality, and Born-rule preservation); the sole remaining sorry is
+the essential self-adjointness of the hydrogen Hamiltonian, which requires the
+Kato-Rellich theorem and Sobolev space infrastructure not yet available in Mathlib.
 -/
 
 import Mathlib

@@ -15,6 +15,33 @@ links:
   - Fewster-Verch, Dynamical locality (2012) | https://arxiv.org/abs/1106.4785 | paper
   - AQFT on curved spacetimes (nLab) | https://ncatlab.org/nlab/show/AQFT+on+curved+spacetimes | wiki
 -/
+/- REFERENCES
+PAPER: Brunetti-Fredenhagen-Verch (2003), Def 2.1
+  url: https://doi.org/10.1007/s00220-003-0815-7
+  doi: 10.1007/s00220-003-0815-7
+  cited_by: 305
+
+PAPER: Brunetti-Fredenhagen-Verch (2003), Def 2.4
+  url: https://doi.org/10.1007/s00220-003-0815-7
+  doi: 10.1007/s00220-003-0815-7
+  cited_by: 305
+
+PAPER: Brunetti-Fredenhagen-Verch, §5.1
+  url: https://doi.org/10.1007/s00220-003-0815-7
+  doi: 10.1007/s00220-003-0815-7
+  cited_by: 305
+
+PAPER: Brunetti-Fredenhagen-Verch (2003), §6
+  url: https://doi.org/10.1007/s00220-003-0815-7
+  doi: 10.1007/s00220-003-0815-7
+  cited_by: 305
+
+PAPER: Brunetti-Fredenhagen-Verch (2003), §3
+  url: https://doi.org/10.1007/s00220-003-0815-7
+  doi: 10.1007/s00220-003-0815-7
+  cited_by: 305
+-/
+
 import Mathlib.CategoryTheory.Functor.Basic
 import Mathlib.CategoryTheory.NatTrans
 import PhysProof.Physics.QFT.Axioms.HaagKastler

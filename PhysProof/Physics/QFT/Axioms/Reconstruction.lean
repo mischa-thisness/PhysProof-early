@@ -76,22 +76,106 @@ carry honest types with `sorry` proofs.
 /- REFERENCES
 PAPER: Osterwalder & Schrader 1973
   url: https://doi.org/10.1007/BF01645738
+  doi: 10.1016/0042-207x(73)92312-9
+  cited_by: 817
   "Axioms for Euclidean Green's functions I — OS axioms and the reconstruction theorem (Commun. Math. Phys. 31)"
 
 PAPER: Osterwalder & Schrader 1975
   url: https://doi.org/10.1007/BF01608978
+  doi: 10.1007/3-540-07160-1_3
+  cited_by: 9
   "Axioms for Euclidean Green's functions II — Thm 4.3: full reconstruction from OS axioms to Wightman theory (Commun. Math. Phys. 42)"
 
 TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
   url: https://doi.org/10.1007/978-1-4612-4728-9
+  doi: 10.1063/1.2914804
+  cited_by: 1
   "Ch. 6: OS reconstruction, reflection positivity, and the connection between Euclidean and Minkowski QFT"
 
 TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That
+  url: https://doi.org/10.1515/9781400884230
+  doi: 10.1515/9781400884230
+  cited_by: 89
   "Section 2.4: Wick rotation, analytic continuation, and the Schwinger function formalism"
 
 PAPER: Nelson 1973
   url: https://doi.org/10.1063/1.1666011
+  doi: 10.1093/ww/9780199540884.013.246020
+  cited_by: 1
   "Construction of quantum fields from Markoff fields — Euclidean approach to constructive QFT"
+
+PAPER: Glimm & Jaffe, Ch. 6
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  doi: 10.1007/978-1-4612-4728-9
+  cited_by: 486
+
+PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
+  url: https://bookstore.ams.org/surv-149
+
+PAPER: Glimm & Jaffe, Quantum Physics, Ch. 6
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  doi: 10.1007/978-1-4612-4728-9
+  cited_by: 486
+
+PAPER: Glimm & Jaffe, Quantum Physics, Ch. 6 Thm 6.2.1
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  doi: 10.1007/978-1-4612-4728-9
+  cited_by: 486
+
+PAPER: [Glimm & Jaffe, Ch. 6 Thm 6.2.1](https://link.springer.com/book/10.1007/978-1-4612-4728-9)
+  url: https://link.springer.com/book/10.1007/978-1-4612-4728-9
+  doi: 10.1007/978-1-4612-4728-9
+  cited_by: 486
+
+PAPER: [Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)
+  url: https://link.springer.com/book/10.1007/978-1-4757-2063-1
+  doi: 10.1007/978-1-4757-1693-1
+  cited_by: 2728
+
+PAPER: [Osterwalder-Schrader (1975) Thm 4.3](https://scholar.google.com/scholar?q=Osterwalder-Schrader%20%281975%29%20Thm%204.3)
+  url: https://scholar.google.com/scholar?q=Osterwalder-Schrader%20%281975%29%20Thm%204.3
+  doi: 10.1007/bf01645738
+  cited_by: 787
+
+PAPER: [Glimm & Jaffe, Ch. 7](https://link.springer.com/book/10.1007/978-1-4612-4728-9)
+  url: https://link.springer.com/book/10.1007/978-1-4612-4728-9
+  doi: 10.1007/978-1-4612-4728-9
+  cited_by: 486
+
+PAPER: [OS (1975)](https://link.springer.com/article/10.1007/BF01645738)
+  url: https://link.springer.com/article/10.1007/BF01645738
+
+PAPER: [Streater & Wightman §2.4](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)
+  url: https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that
+  doi: 10.1515/9781400884230
+  cited_by: 89
+-/
+
+/- NARRATIVE
+This file formalizes the Osterwalder-Schrader reconstruction theorem, the central result
+that connects the mathematically tractable world of Euclidean quantum field theory to the
+physically meaningful Minkowski-signature theory, and which constitutes the likely attack
+strategy for the Yang-Mills millennium problem. Following Osterwalder and Schrader (1973,
+1975) and the exposition in Glimm and Jaffe's "Quantum Physics," the formalization builds
+the reconstruction pipeline in four stages: extracting a Hilbert space from the
+reflection positivity inner product via a GNS-like quotient-and-completion construction,
+defining the Euclidean time-translation semigroup by lifting test function shifts through
+SeparationQuotient.map and Completion.map, identifying the Hamiltonian as the semigroup's
+infinitesimal generator via Hille-Yosida, and finally stating the full reconstruction and
+mass gap transfer theorems. The file's principal achievement is a complete, sorry-free
+proof of Cauchy-Schwarz for the OS bilinear form via a discriminant argument, which then
+drives the contraction iteration bound showing osForm(T_tau f, T_tau f)^{2^n} is
+controlled by osForm(f,f) and osForm(T_{2^n tau} f, T_{2^n tau} f) -- the analytical core
+needed to establish that the time-translation operators are contractions. This machinery
+directly mirrors how lattice QCD practitioners approach confinement: they compute
+Schwinger function correlators on a Euclidean lattice, observe exponential decay at a
+rate Delta, and infer a physical mass gap -- the formalized mass gap transfer theorems
+(OS_massGap_implies_Wightman_massGap and its converse) are the rigorous justification for
+that inference. Of the 11 declarations carrying sorries, 6 are fully proved, including
+the entire contraction pipeline; the 5 remaining sorries guard the top-level
+reconstruction theorem, the C_0-semigroup property (blocked by a real-to-complex Hilbert
+space complexification gap), and the bidirectional mass gap equivalence, each of which
+depends on analytic continuation infrastructure not yet formalized.
 -/
 
 import Mathlib

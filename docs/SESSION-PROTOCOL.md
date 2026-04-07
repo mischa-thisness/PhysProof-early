@@ -50,8 +50,8 @@ make targets               # show top proof targets (runs scan first)
 make stats                 # project statistics
 make sorry                 # list ready sorrys (ALL=1 for all)
 
-# Integrity (20 standalone — axiom trace is session-only, making 21 total)
-make integrity             # run ALL 20 standalone checks
+# Integrity (22 dimensions: 17 Wave 1 + 4 Wave 2 + 1 Wave 3)
+make integrity             # run ALL standalone checks
 make vacuous               # detect vacuous declarations (UPDATE=1 to tag DB)
 make lint                  # run env_linters + compile custom linter
 
@@ -61,6 +61,7 @@ make guards                # generate assert_no_sorry guards (CHECK=1 for report
 
 # Dashboard & publishing
 make regenerate            # refresh all: references + narratives + metrics + diagrams + sync
+make research              # enrich Lean /- REFERENCES -/ blocks via scholarly APIs (Crossref, S2, arXiv)
 make deploy                # deploy dashboard to physproof.thisness.us
 make blueprints            # generate HTML blueprints (FORMAT=latex for LaTeX)
 make docs                  # fetch Hypothesis annotations + push reports
@@ -82,16 +83,18 @@ Prepares a session briefing (`.session-briefing.md`). Pipeline:
 1. **Build** — `lake build` with caching (skips if no `.lean` files changed)
 2. **Sorry scan** — updates `.sorry-db` with dependency-aware `blocks/blocked_by` fields
 3. **Stats** — sorry counts from `.sorry-db`
-4. **21 integrity checks** — run in parallel waves:
-   - Wave 1 (16 checks, parallel): audit scan, vacuous, contagion, deps, sig-drift, sorry-docs, csimp, imports, noncomputable, struct-fields, tautologies, instance-sorrys, vacuous-axioms, citation-lint, dashboard-yaml-lint, proof-chain-lint
+4. **22 integrity checks** — run in parallel waves:
+   - Wave 1 (17 checks, parallel): audit scan, vacuous, contagion, deps, sig-drift, sorry-docs, csimp, imports, noncomputable, struct-fields, tautologies, instance-sorrys, vacuous-axioms, citation-lint, dashboard-yaml-lint, proof-chain-lint, nolint-audit
    - Wave 2 (4 checks, parallel, build-dependent): axiom trace, axiom audit, envcheck, proof metrics
    - Wave 3 (overlapped): #lint
    - Steps 5-8 (targets, git context, hypothesis, history) run concurrently with Wave 1
-5. **Lean source snapshot** — all `.lean` files captured for Claude's context
-6. **Briefing assembly** — comprehensive `.session-briefing.md`
+5. **Lean file index** — compact table of all `.lean` files with line counts and open sorry counts (Claude reads file contents on-demand via Read/Grep/Glob)
+6. **Integrity summary** — `integrity-summary.py` classifies each check as PASS/WARNING/CRITICAL, only expanding detail for findings
+7. **History synthesis** — last 5 sessions' context + activity log highlights (no full archive)
+8. **Briefing assembly** — compact `.session-briefing.md` (~200-400KB vs previous ~5.6MB)
 
 **Post-briefing protocol:**
-- Read strategically (~600 lines), not exhaustively (34K+). Key sections: build status, sorry progress, vacuous declarations, changes since last session, axiom traces, top proof targets, Hypothesis annotations, session history synthesis, recent session context (last 3-5).
+- Read the full briefing — it's now compact enough to ingest entirely. Key sections: build status, sorry progress, integrity summary, top proof targets, changes since last session, Hypothesis annotations, recent session context (last 5).
 - Restate intent before non-trivial changes. Wait for confirmation.
 - Validate before marking tasks complete (show `lake build` output).
 - After parallel sessions, explicitly run sync pipeline and confirm dashboard is updated.
@@ -99,7 +102,7 @@ Prepares a session briefing (`.session-briefing.md`). Pipeline:
 ### `make end MSG="session NNN: what was done"`
 
 Pipeline:
-- **Phase A (10 parallel integrity jobs):** sorry scan, reference scan, vacuous regression, sig-drift snapshot, contagion check, journal bridge, struct-field audit, instance sorry audit, tautology/false-done audit, vacuous axiom audit
+- **Phase A (11 parallel integrity jobs):** sorry scan, reference scan, vacuous regression, sig-drift snapshot, contagion check, journal bridge, struct-field audit, instance sorry audit, tautology/false-done audit, vacuous axiom audit, @[nolint] suppression audit. Read-only checks skip if no `.lean` files changed since `make session` (via `.session-scan-stamp`)
 - **Phase B (parallel artifacts):** sorry regression guards, CLAUDE.md + README.md update, journal completeness validation, sorry documentation coverage
 - **Phase C (cleanup):** stale worktree removal + orphan branch cleanup
 - **Phase D (commit):** `git add` + `git commit` + `git push origin main`
@@ -198,6 +201,52 @@ make backfill                    # parse journals → enrich .sorry-db
 make calibrate                   # adjust difficulty ratings from evidence
 python3 scripts/attempt-log.py --deadends  # flag repeatedly-failed strategies
 ```
+
+### Reference Enrichment Pipeline
+
+```bash
+make research                    # enrich Lean /- REFERENCES -/ blocks via scholarly APIs
+make research-stats              # show enrichment coverage
+make scan-references             # regenerate .references-db from Lean source
+```
+
+Three sources consolidated into Lean `/- REFERENCES -/` blocks:
+1. `@dashboard ref:` + `url:` — node-level citations
+2. `/- REFERENCES -/` blocks — file-level structured citations with DOIs, abstracts, citation counts
+3. `.sorry-db` `reference` field — sorry-level citations
+
+`enrich-references.py` researches each citation via Crossref, Semantic Scholar, and arXiv APIs, then writes enriched data (DOI, abstract, citation count, open access URL) back into Lean source files.
+
+### Source-Embedded Metadata
+
+Lean source files contain three types of structured metadata:
+- **`/- REFERENCES -/`** — Academic citations enriched with DOIs, abstracts (108 files)
+- **`/- NARRATIVE -/`** — AI-generated module descriptions (71 files)
+- **`/- @dashboard -/`** — Dashboard node metadata (id, label, phase, difficulty)
+
+### Database Persistence
+
+| Database | Persistence | Updated by |
+|----------|-------------|-----------|
+| `.sorry-db` | Committed | `make session` / `make end` (sorry-scan.sh) |
+| `.audit-db` | Committed | `make session` (audit-scan.sh) |
+| `.contagion-db` | Committed | `make session` / `make end` (axiom-contagion.py) |
+| `.signature-registry` | Committed | `make session` / `make end` (signature-registry.py) |
+| `.proof-metrics-db` | Committed | `make session` (proof-metrics.sh) |
+| `.papers-db` | Committed | `make regenerate` (generate-papers.py) |
+| `.references-db` | **Ephemeral** | `make session` (scan-references.py) |
+| `.narratives-db` | **Ephemeral** | `make regenerate` (generate-narratives.py) |
+| `.session-scan-stamp` | **Ephemeral** | `make session` (dedup for `make end`) |
+
+Ephemeral databases are gitignored and regenerated from source on each session.
+
+## Related Documentation
+
+- **[ARCHITECTURE.md](ARCHITECTURE.md)** — Directory tree, conceptual architecture, 8 parallel tracks, phase descriptions, knowledge architecture, dashboard architecture
+- **[AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)** — 22-dimension integrity system, script descriptions, linter details, known findings
+- **[DASHBOARD-GUIDE.md](DASHBOARD-GUIDE.md)** — Dashboard operations, smoke test, deploy pipeline, live feed emit protocol
+- **[PARALLEL-SESSIONS.md](PARALLEL-SESSIONS.md)** — Multi-agent session architecture, journal format, constraints
+- **[GOTCHAS.md](GOTCHAS.md)** — Lean4/Mathlib pitfalls, PhysProof-specific traps
 
 ### Proof-Time Tracking
 

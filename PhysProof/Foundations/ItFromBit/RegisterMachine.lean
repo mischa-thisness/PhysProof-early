@@ -56,24 +56,46 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 PAPER: Boehm 1964
   url: https://doi.org/10.1007/BF02166679
-  "On a Family of Turing Machines and the Related Programming \
-  Language. ICC Bulletin 3: 185-194. Proves that simple languages \
-  with increment/decrement/branch are Turing complete; the \
-  theoretical basis for BF's universality."
+  doi: 10.1111/j.1475-4932.1964.tb02129.x
+  cited_by: 1
+  "On a Family of Turing Machines and the Related Programming \"
 
 TEXTBOOK: Jones, Computability and Complexity from a Programming \
-  Perspective (1997)
   url: https://doi.org/10.7551/mitpress/2003.001.0001
-  "Chapter 3: Universal programs and simulation. The standard \
-  simulation argument used in \
-  brainfuck_simulates_register_machine."
+  doi: 10.1007/978-94-010-0413-8_4
+  cited_by: 3
+  "Chapter 3: Universal programs and simulation. The standard \"
 
 PAPER: Turing 1936
   url: https://doi.org/10.1112/plms/s2-42.1.230
-  "On Computable Numbers, with an Application to the \
-  Entscheidungsproblem. Proc. London Math. Soc. s2-42: 230-265. \
-  Defines Turing machines and establishes the halting problem \
-  undecidability that makes Turing completeness meaningful."
+  doi: 10.1007/2-287-28099-5_2
+  arxiv: 1308.0497v4
+  abstract: By closely rereading the original Turing's 1936 article, we can gain insight about that it is based on the claim to have defined a number which is not computable, arguing that there can be no machine computing the diagonal on the enumeration of th...
+  open_access: https://arxiv.org/pdf/1308.0497v4
+  "On Computable Numbers, with an Application to the \"
+-/
+
+/- NARRATIVE
+This file formalizes register machines -- one of the simplest models of computation known
+to be equivalent in power to Turing machines -- as the reference target for proving that
+the Brainfuck language is computationally universal, a key step in PhysProof's chain from
+raw bit-manipulation to physics. The formalization follows the Minsky machine variant
+with three instructions (increment, decrement-with-branch, halt), as grounded in Boehm's
+1964 proof that increment/decrement/branch suffices for Turing completeness and Jones's
+standard simulation framework from Computability and Complexity (1997, Chapter 3). A
+notable design choice is fuel-bounded execution via rmRun, which avoids reasoning about
+partiality by threading a natural-number fuel parameter -- the machine either halts
+within the budget or returns none. The file also defines rmTraceSmall, a recursive trace
+invariant ensuring all register values remain below 256 throughout execution; this is
+precisely the condition needed for the downstream BF simulation, which encodes each
+register as a single UInt8 cell and would break on overflow. The connection to physical
+computation is indirect but foundational: establishing a verified chain from register
+machines through BF to Turing completeness grounds Wheeler's "It from Bit" thesis in
+machine-checked universality results, showing that minimal discrete operations suffice
+for arbitrary computation. This file is fully verified with zero sorries -- all
+definitions, the rmTraceSmall_head extraction lemma, and the rmTraceSmall_tail
+step-propagation theorem are completely proved, giving a clean, sorry-free base for the
+simulation theorems built atop it.
 -/
 
 set_option autoImplicit false

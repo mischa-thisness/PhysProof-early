@@ -651,7 +651,7 @@ mark_phase "D_cleanup" "PASS" "$WORKTREE_COUNT worktrees, $BRANCH_COUNT branches
 # ══════════════════════════════════════════════════════════════════════
 echo "-> Phase E: Committing + pushing..."
 
-git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db .audit-db .references-db .contagion-db \
+git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db .audit-db .contagion-db \
     .signature-registry .proof-metrics-db JOURNAL/ JOURNAL/session-*.md scripts/ \
     dashboard/ dashboard-v2/ \
     Makefile lakefile.toml lean-toolchain PhysProof.lean README.md .gitignore \

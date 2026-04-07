@@ -17,31 +17,21 @@ But: "- `hermiteFunction_orthonormal` — Hermite functions form an orthonormal 
 ## What we advanced but didn't complete
 Partial progress with SPECIFIC blockers. Not "stuck on X" but "X needs Y which needs Z because..."
 
-## Session audit (18 dimensions)
-Report results from ALL integrity checks. Copy the summary lines from the session
-briefing's "Integrity check" section, plus note any manual audit observations.
-Format:
+## Session audit (22 dimensions)
+Copy the integrity summary from the session briefing (PASS/WARNING/CRITICAL format),
+plus note any manual audit observations.
 
-| # | Check | Result |
-|---|-------|--------|
-| 1 | Audit scan | N findings (0 critical, 0 high, N medium) |
-| 2 | Vacuous | N findings |
-| 3 | Axiom trace | milestone_name: sorryAx/no sorryAx, CLEAN/UNEXPECTED |
-| 4 | Axiom contagion | N sorry'd defs, M downstream poisoned, K critical |
-| 5 | Dependency graph | N issues |
-| 6 | Signature drift | CLEAN / N drifts detected |
-| 7 | Sorry docs | N% coverage |
-| 8 | @[csimp] scan | N compiler-trust decls, M native_decide uses |
-| 9 | #lint | Found N errors in M declarations with K linters |
-| 10 | Import hygiene | N files, M nuclear imports, K heavy |
-| 11 | Full axiom audit | N declarations, M with sorry, K false-done |
-| 12 | Environment replay | CLEAN / N errors / SKIPPED |
-| 13 | Proof metrics | N proved, avg depth M, max depth K |
-| 14 | Noncomputable | N declarations, L1=K violations |
-| 15 | Structure fields | N True placeholders (K critical), M tainted done |
-| 16 | Tautology | N findings (K high, M medium), J false-done |
-| 17 | Instance sorrys | N instances, M sorry'd fields (K critical) |
-| 18 | Vacuous axioms | N structures, M bare Prop fields (K critical) |
+Format (from briefing):
+```
+**N/22 PASS** | M warnings | K critical
+PASS: check1, check2, ...
+
+### WARNING: check_name
+(detail)
+
+### CRITICAL: check_name
+(detail)
+```
 
 Manual observations: translation fidelity, simp health, typeclass diamonds.
 

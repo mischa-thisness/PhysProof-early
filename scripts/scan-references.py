@@ -20,6 +20,9 @@ DB_FILE = ".references-db"
 # Regex to match /- REFERENCES ... -/ blocks (non-greedy, multiline)
 REF_BLOCK_RE = re.compile(r'/- REFERENCES\s*\n(.*?)-/', re.DOTALL)
 
+# Regex to match /- NARRATIVE ... -/ blocks
+NARRATIVE_BLOCK_RE = re.compile(r'/- NARRATIVE\s*\n(.*?)-/', re.DOTALL)
+
 # Regex to match entry start: TYPE: citation text
 ENTRY_START_RE = re.compile(r'^(PAPER|TEXTBOOK|EXPERIMENT|OPEN):\s*(.+)')
 
@@ -72,12 +75,30 @@ def parse_references_block(block_text, filepath):
                 'type': m.group(1),
                 'citation': m.group(2).strip(),
                 'url': None,
+                'doi': None,
+                'arxiv': None,
+                'abstract': None,
+                'cited_by': None,
+                'open_access': None,
                 'description': '',
             }
         elif current:
             # Indented continuation line
             if line_stripped.startswith('url:'):
                 current['url'] = line_stripped[4:].strip()
+            elif line_stripped.startswith('doi:'):
+                current['doi'] = line_stripped[4:].strip()
+            elif line_stripped.startswith('arxiv:'):
+                current['arxiv'] = line_stripped[6:].strip()
+            elif line_stripped.startswith('abstract:'):
+                current['abstract'] = line_stripped[9:].strip()
+            elif line_stripped.startswith('cited_by:'):
+                try:
+                    current['cited_by'] = int(line_stripped[9:].strip())
+                except ValueError:
+                    pass
+            elif line_stripped.startswith('open_access:'):
+                current['open_access'] = line_stripped[12:].strip()
             elif line_stripped.startswith('"'):
                 # Description text (strip surrounding quotes)
                 desc = line_stripped.strip('"').strip()
@@ -121,6 +142,7 @@ def main():
 
     results = {}
     total_entries = 0
+    narratives_count = 0
     by_type = {'PAPER': 0, 'TEXTBOOK': 0, 'EXPERIMENT': 0, 'OPEN': 0}
 
     for filepath in sorted(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=True)):
@@ -139,21 +161,34 @@ def main():
             except Exception as e:
                 print(f"WARNING: Error parsing REFERENCES block in {filepath}: {e}", file=sys.stderr)
 
-        if file_refs:
-            results[filepath] = {"references": file_refs}
+        # Extract narrative block
+        narrative = None
+        narr_match = NARRATIVE_BLOCK_RE.search(content)
+        if narr_match:
+            narrative = narr_match.group(1).strip()
+            narratives_count += 1
+
+        if file_refs or narrative:
+            entry = {}
+            if file_refs:
+                entry["references"] = file_refs
+            if narrative:
+                entry["narrative"] = narrative
+            results[filepath] = entry
             total_entries += len(file_refs)
             for ref in file_refs:
                 ref_type = ref.get('type', '')
                 if ref_type in by_type:
                     by_type[ref_type] += 1
 
-    files_with_refs = len(results)
+    files_with_refs = sum(1 for v in results.values() if v.get('references'))
 
     db = {
         "generated": datetime.now().isoformat(),
         "files": results,
         "stats": {
             "files_with_references": files_with_refs,
+            "files_with_narratives": narratives_count,
             "total_entries": total_entries,
             "by_type": by_type,
         },
@@ -165,7 +200,7 @@ def main():
         json.dump(db, f, indent=2)
     os.replace(tmp_file, db_file)
 
-    print(f"Scanned {len(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=True))} files, found {total_entries} references in {files_with_refs} files")
+    print(f"Scanned {len(glob.glob(os.path.join(lean_dir, '**/*.lean'), recursive=True))} files, found {total_entries} references in {files_with_refs} files, {narratives_count} narratives")
 
 
 if __name__ == '__main__':

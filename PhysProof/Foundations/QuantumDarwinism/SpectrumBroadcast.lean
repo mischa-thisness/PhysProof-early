@@ -73,19 +73,70 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 PAPER: Horodecki, Korbicz & Horodecki 2015
   url: https://doi.org/10.1103/PhysRevA.91.032122
+  doi: 10.1103/physreva.91.032122
+  cited_by: 89
   "Quantum Origins of Objectivity. Phys. Rev. A 91: 032122. Defines spectrum broadcast structure (Definition 1). Proves SBS ⟺ full mutual information + zero quantum discord (Theorem 1)."
 
 PAPER: Le & Olaya-Castro 2019
   url: https://doi.org/10.1103/PhysRevLett.122.010403
+  doi: 10.1103/physrevlett.126.188902
+  cited_by: 1
   "Strong Quantum Darwinism and Strong Independence Are Equivalent to Spectrum Broadcast Structure. Phys. Rev. Lett. 122: 010403. The equivalence theorem with explicit error bounds."
 
 PAPER: Korbicz 2021
   url: https://doi.org/10.22331/q-2021-11-08-571
+  doi: 10.1007/978-3-642-18615-8_14
+  arxiv: 2105.09093v1
+  abstract: We analyze decoherence and objectivization processes in spin-spin models for arbitrary spins. We first derive the most general analytic form of the decoherence factor in the measurement limit, where the interaction Hamiltonian dominates the rest. ...
+  cited_by: 1
+  open_access: https://doi.org/10.1103/PhysRevA.104.042216
   "Roads to Objectivity: Quantum Darwinism, Spectrum Broadcast Structures, and Strong Quantum Darwinism — a Review. Quantum 5: 571. Comprehensive comparison of all three frameworks."
 
 PAPER: Ollivier & Zurek 2001
   url: https://doi.org/10.1103/PhysRevLett.88.017901
+  doi: 10.1007/s10516-013-9218-3
+  cited_by: 10
   "Quantum Discord: A Measure of the Quantumness of Correlations. Phys. Rev. Lett. 88: 017901. Defines quantum discord δ(A|B) = I(A:B) - J(A|B)."
+
+PAPER: Ollivier & Zurek (2001); Henderson & Vedral (2001)
+  url: https://doi.org/10.1088/0031-8949/2012/t151/014071
+  doi: 10.1088/0031-8949/2012/t151/014071
+
+PAPER: Ollivier & Zurek (2001), Theorem 1
+  url: https://doi.org/10.1007/s10516-013-9218-3
+  doi: 10.1007/s10516-013-9218-3
+  cited_by: 10
+
+PAPER: Le & Olaya-Castro (2019), Theorem 1
+  url: https://doi.org/10.1103/physrevlett.126.188902
+  doi: 10.1103/physrevlett.126.188902
+  cited_by: 1
+-/
+
+/- NARRATIVE
+This file formalizes spectrum broadcast structure, the most stringent mathematical
+criterion for when quantum systems become objectively classical — capturing the precise
+conditions under which independent observers can all determine a system's state without
+disturbing it or each other. Following Definition 1 of Horodecki, Korbicz, and Horodecki
+(Phys. Rev. A 91, 2015), the SpectrumBroadcastStructure type encodes a decomposition into
+orthonormal pointer states tensored with per-fragment environment records whose supports
+are mutually orthogonal, ensuring distinguishability by any local observer. The file also
+constructs quantum discord as defined by Ollivier and Zurek (Phys. Rev. Lett. 88, 2001),
+building it in layers from measurement outcome probabilities through classical
+correlation (a supremum over projective measurement bases) to the discord gap, with a
+complete proof that discord is non-negative via the data processing inequality encoded as
+a csSup bound. The Le and Olaya-Castro (Phys. Rev. Lett. 122, 2019) approximate
+equivalence between strong quantum Darwinism and SBS is stated with its characteristic
+O(sqrt(epsilon) + sqrt(delta)) error scaling. Experimentally, SBS has been verified in
+photonic systems and spin-environment models, making this formalization a bridge between
+decoherence theory and laboratory quantum-to-classical transitions. All declarations are
+sorry-free, though both the SBS characterization theorem and the
+strong-QD-implies-approximate-SBS theorem are currently simplified: the former extracts
+orthogonal supports directly from the structure rather than proving the full
+biconditional with zero discord, and the latter establishes the error bound's existence
+without constructing the trace-distance witness to the nearest SBS state — strengthening
+both awaits indexed tensor product and POVM infrastructure not yet available in the
+library.
 -/
 
 set_option autoImplicit false

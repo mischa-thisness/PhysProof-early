@@ -60,6 +60,12 @@ as a maximal subgroup, giving the Baez-Huerta commutative diagram:
 * Baez & Huerta, *Bull. AMS* 47 (2010) — unified treatment
 -/
 
+/- REFERENCES
+PAPER: Baez & Huerta, Theorem 2
+  url: https://doi.org/10.2307/j.cttq955w.10
+  doi: 10.2307/j.cttq955w.10
+-/
+
 import Mathlib
 import PhysProof.Physics.GUT.StandardModelGroup
 import PhysProof.Algebra.LieGroup.CompactSimple

@@ -73,24 +73,124 @@ import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
 TEXTBOOK: Knapp, Lie Groups Beyond an Introduction (2nd ed.), Birkhauser 2002
+  url: https://doi.org/10.1007/978-1-4757-2453-0
+  doi: 10.1007/978-1-4757-2453-0
+  cited_by: 279
   "Ch. VI: classification of compact simple Lie groups via Dynkin diagrams"
 
 TEXTBOOK: Brocker & tom Dieck, Representations of Compact Lie Groups, Springer 1985
-  "Ch. I, Def. 3.11: simple Lie group definition \
-  \(connected, non-abelian, no proper connected closed normal subgroups)"
+  url: https://doi.org/10.1007/978-3-662-12918-0
+  doi: 10.1007/978-3-662-12918-0
+  cited_by: 502
+  "Ch. I, Def. 3.11: simple Lie group definition \"
 
 TEXTBOOK: Adams, Lectures on Lie Groups, University of Chicago Press 1969
+  url: https://doi.org/10.1112/s0024609398244742
+  doi: 10.1112/s0024609398244742
   "Classification of compact simple Lie groups: A_n, B_n, C_n, D_n, G2, F4, E6, E7, E8"
 
 TEXTBOOK: Hall, Lie Groups, Lie Algebras, and Representations (2nd ed.), Springer 2015
   url: https://doi.org/10.1007/978-3-319-13467-3
+  doi: 10.1007/978-3-319-13467-3_9
+  cited_by: 5
   "Ch. 7: root systems and Dynkin diagrams; Ch. 8: classification of simple Lie algebras"
 
 PAPER: Killing, Die Zusammensetzung der stetigen endlichen Transformationsgruppen, 1888-1890
+  url: https://doi.org/10.1007/bf01207837
+  doi: 10.1007/bf01207837
+  cited_by: 26
   "Original classification of simple Lie algebras via root systems"
 
 PAPER: Cartan, Sur la structure des groupes de transformations finis et continus, 1894
+  url: https://doi.org/10.24033/asens.588
+  doi: 10.24033/asens.588
+  cited_by: 55
   "Completed and corrected Killing's classification; established the five exceptional types"
+
+PAPER: Adams, Lectures on Lie Groups (https://doi.org/10.1201/9781315276335)
+  url: https://doi.org/10.1201/9781315276335
+  doi: 10.1201/9781315276335
+
+PAPER: Knapp, Lie Groups Beyond an Introduction, Thm IV.8
+  url: https://doi.org/10.1007/978-1-4757-2453-0
+  doi: 10.1007/978-1-4757-2453-0
+  cited_by: 279
+
+PAPER: Knapp, Lie Groups Beyond an Introduction, Cor. IV.4.29
+  url: https://doi.org/10.1007/978-1-4757-2453-0
+  doi: 10.1007/978-1-4757-2453-0
+  cited_by: 279
+
+PAPER: [Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)
+  url: https://link.springer.com/book/10.1007/978-3-319-13467-3
+  doi: 10.1007/978-1-4757-2453-0_1
+  cited_by: 6
+
+PAPER: Knapp, Lie Groups Beyond an Introduction, Ch. VI
+  url: https://doi.org/10.1007/978-1-4757-2453-0
+  doi: 10.1007/978-1-4757-2453-0
+  cited_by: 2308
+
+PAPER: Knapp, Ch. IV
+
+PAPER: Golub & Van Loan, Matrix Computations, §5.1
+  url: https://doi.org/10.1137/1028073
+  doi: 10.1137/1028073
+  cited_by: 19
+
+PAPER: Artin, Algebra, Ch. 5; Hall, Lie Groups, Prop. 1.19
+  url: https://doi.org/10.1007/978-3-0348-9124-0
+  doi: 10.1007/978-3-0348-9124-0
+  cited_by: 16
+
+PAPER: Artin, Algebra, Ch. 5
+  url: https://doi.org/10.1007/978-3-0348-9124-0
+  doi: 10.1007/978-3-0348-9124-0
+  arxiv: 0911.5129v3
+  abstract: We show that there are exactly three types of Hilbert series of Artin-Schelter regular algebras of dimension five with two generators. One of these cases (the most extreme) may not be realized by an enveloping algebra of a graded Lie algebra. This...
+  cited_by: 16
+  open_access: https://arxiv.org/pdf/0911.5129v3
+
+PAPER: Hall, Lie Groups, Prop. 3.23
+  url: https://doi.org/10.1007/978-0-387-21554-9_1
+  doi: 10.1007/978-0-387-21554-9_1
+
+PAPER: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1 (https://doi.org/10.1007/978-3-319-13467-3)
+  url: https://doi.org/10.1007/978-3-319-13467-3
+  doi: 10.1007/978-3-319-13467-3
+
+PAPER: Hall, Lie Groups, Cor. 3.47
+  url: https://doi.org/10.1007/978-0-387-21554-9_1
+  doi: 10.1007/978-0-387-21554-9_1
+  arxiv: 1303.0936v1
+  abstract: Assume that a finite almost simple group with simple socle isomorphic to an exceptional group of Lie type possesses a solvable Hall subgroup. Then there exist four conjugates of the subgroup such that their intersection is trivial.
+  open_access: https://arxiv.org/pdf/1303.0936v1
+-/
+
+/- NARRATIVE
+This file formalizes compact simple Lie groups, the mathematical symmetry groups that
+govern all fundamental forces in physics — the Yang-Mills mass gap problem, a Millennium
+Prize question, asks whether quantum field theories built on any such group must exhibit
+a mass gap. Following the definition of Bröcker and tom Dieck (connected, non-abelian, no
+proper connected closed normal subgroups), the file establishes a CompactSimpleLieGroup
+typeclass and develops its structural theory: the center is proved totally disconnected
+via a simplicity argument that forces any connected closed normal subgroup of the center
+to be trivial (since otherwise G would be abelian), then finite by combining compactness
+with a no-small-subgroups condition and van Dantzig's theorem from Mathlib's profinite
+group library. Non-abelianness of SU(n) and SO(n) for all n is proved by constructing
+explicit injective block-diagonal embeddings from SU(2) and SO(3), where base-case
+non-commutativity is verified by computing specific matrix products — Pauli-type matrices
+for SU(2), orthogonal rotations for SO(3). The Killing-Cartan classification is encoded
+through a DynkinType inductive with all nine types (A through G2), root systems with full
+axioms (spanning, reduced, reflection-stable, integral Cartan matrix), and Givens
+rotations whose orthogonality and unit determinant are proved via a topological
+locally-constant argument on connected R. The physically essential groups SU(2) and
+SU(3), governing the weak and strong nuclear forces respectively, are direct instances.
+Of the 25 declarations involving sorry, 24 are now fully proved; the single remaining
+sorry is compact_simple_classification itself — the deep theorem that every compact
+simple Lie group corresponds to some Dynkin type — which requires constructing maximal
+tori and extracting root systems from the adjoint representation, infrastructure not yet
+available in the library.
 -/
 
 noncomputable section

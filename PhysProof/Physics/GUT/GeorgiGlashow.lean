@@ -62,6 +62,21 @@ The X,Y bosons mediate proton decay: p → e⁺ + π⁰.
 * Baez & Huerta, *Bull. AMS* 47 (2010) — modernized treatment
 -/
 
+/- REFERENCES
+PAPER: Baez & Huerta, §3.1
+  url: https://doi.org/10.2307/j.cttq955w.10
+  doi: 10.2307/j.cttq955w.10
+  abstract: México es reconocido como el centro de origen y domesticación de diversas especies de Zea mays L, el maíz negro constituye un recurso valioso debido a sus propiedades nutrimentales, así como por su relevancia económica y cultural. El estudio de es...
+
+PAPER: Baez & Huerta, Theorem 1
+  url: https://doi.org/10.2307/j.cttq955w.10
+  doi: 10.2307/j.cttq955w.10
+
+PAPER: Baez & Huerta, Corollary 1
+  url: https://doi.org/10.2307/j.cttq955w.10
+  doi: 10.2307/j.cttq955w.10
+-/
+
 import Mathlib
 import PhysProof.Physics.GUT.StandardModelGroup
 import PhysProof.Algebra.LieGroup.CompactSimple

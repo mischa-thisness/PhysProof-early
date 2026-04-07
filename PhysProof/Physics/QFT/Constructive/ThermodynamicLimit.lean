@@ -57,6 +57,35 @@ directly gives the existence of the thermodynamic limit and mass gap ≥ m.
 * Glimm, Jaffe & Spencer, *Commun. Math. Phys.* 45 (1975)
 -/
 
+/- REFERENCES
+PAPER: Glimm & Jaffe, Quantum Physics, Thm 18.1.1
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  doi: 10.1007/978-1-4612-4728-9
+  cited_by: 486
+
+PAPER: Glimm & Jaffe, Quantum Physics, Thm 18.2.2
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  doi: 10.1007/978-1-4612-4728-9
+  cited_by: 486
+
+PAPER: Glimm & Jaffe, Quantum Physics, Thm 18.2.3
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  doi: 10.1007/978-1-4612-4728-9
+  cited_by: 486
+
+PAPER: Standard analysis, see e.g. Rudin, Principles, Ch. 3
+  url: https://doi.org/10.1142/9781860949302
+  doi: 10.1142/9781860949302
+  cited_by: 12
+
+PAPER: Standard real analysis
+  url: https://doi.org/10.2307/44151865
+  doi: 10.2307/44151865
+  arxiv: 2010.14777v2
+  abstract: Traditional member-based two-step design approaches included in current structural codes for steel structures, as well as more recent system-based direct-design alternatives, require building rigorous structural reliability frameworks for the cali...
+  open_access: https://doi.org/10.1016/j.jcsr.2020.106378
+-/
+
 import PhysProof.Physics.QFT.Constructive.ClusterExpansion
 import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
 import Mathlib.Topology.Algebra.InfiniteSum.Real

@@ -58,6 +58,17 @@ the Millennium Prize Problem). But the TYPE SIGNATURES are precise —
 they formalize what "grand unified proof" means.
 -/
 
+/- REFERENCES
+PAPER: Jaffe & Witten (2000); Georgi & Glashow (1974); Baez & Huerta (2010)
+  url: https://doi.org/10.1103/physrevlett.37.398
+  doi: 10.1103/physrevlett.37.398
+  cited_by: 168
+
+PAPER: Georgi (1974); Baez & Huerta (2010)
+  url: https://doi.org/10.2307/j.cttq955w.10
+  doi: 10.2307/j.cttq955w.10
+-/
+
 import Mathlib
 import PhysProof.Physics.GUT.StandardModelGroup
 import PhysProof.Physics.GUT.GeorgiGlashow

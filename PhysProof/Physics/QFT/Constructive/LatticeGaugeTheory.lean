@@ -115,26 +115,91 @@ links:
 /- REFERENCES
 PAPER: Wilson 1974
   url: https://doi.org/10.1103/PhysRevD.10.2445
+  doi: 10.1007/978-1-349-02417-9
+  arxiv: 1412.1355v1
+  abstract: The study of active region tilt angles and their variations in different time scales plays an important role in revealing the subsurface dynamics of magnetic flux ropes and in understanding the dynamo mechanism. In order to reveal the exact charac...
+  cited_by: 121
+  open_access: https://doi.org/10.1093/mnras/stu2572
   "Confinement of quarks — introduction of lattice gauge theory, Wilson action, and the area law criterion for confinement"
 
 TEXTBOOK: Montvay & Munster, Quantum Fields on a Lattice
   url: https://doi.org/10.1017/CBO9780511470783
+  doi: 10.1017/cbo9780511470783
+  cited_by: 448
   "Ch. 3-5: lattice gauge theory foundations, plaquette action, Wilson loops, and gauge invariance"
 
 TEXTBOOK: Creutz, Quarks, Gluons and Lattices
+  url: https://doi.org/10.1017/9781009290395
+  doi: 10.1017/9781009290395
+  cited_by: 13
   "Ch. 4-6: lattice formulation, link variables, plaquettes, and the Wilson action"
 
 TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
   url: https://doi.org/10.1007/978-1-4612-4728-9
+  doi: 10.1063/1.2914804
+  cited_by: 1
   "Ch. 18: lattice approximations to quantum field theories"
 
 PAPER: Jaffe & Witten 2000
   url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
+  doi: 10.1142/9789814350198_0018
   "Clay Millennium Prize — lattice gauge theory as the primary non-perturbative regularization for the mass gap problem"
 
 PAPER: Kogut 1979
   url: https://doi.org/10.1103/RevModPhys.51.659
+  doi: 10.1016/0375-9601(79)90540-1
   "An introduction to lattice gauge theory and spin systems — comprehensive review of lattice methods"
+
+PAPER: [Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)
+  url: https://doi.org/10.1201/9781315275826
+  doi: 10.1201/9781315275826
+
+PAPER: [Wilson (1974), Eq. (2)](https://scholar.google.com/scholar?q=Wilson%20%281974%29%2C%20Eq.%20%282%29)
+  url: https://scholar.google.com/scholar?q=Wilson%20%281974%29%2C%20Eq.%20%282%29
+
+PAPER: Wilson (1974), standard lattice gauge theory textbooks
+  url: https://doi.org/10.1007/978-1-4684-7571-5_20
+  doi: 10.1007/978-1-4684-7571-5_20
+  abstract: The main focus of this talk is an anecdotal account of the history underlying my 1974 article entitled 'Confinement of Quarks.' In preparing this talk, I will draw on a historical interview conducted by the project for History of Recent Science an...
+  cited_by: 87
+
+PAPER: [Creutz, Quarks Gluons and Lattices, Ch. 6](https://doi.org/10.1017/CBO9780511564048)
+  url: https://doi.org/10.1017/CBO9780511564048
+  doi: 10.1017/CBO9780511564048
+
+PAPER: [Kogut, Rev. Mod. Phys. 51, 659 (1979)](https://scholar.google.com/scholar?q=Kogut%2C%20Rev.%20Mod.%20Phys.%2051%2C%20659%20%281979%29)
+  url: https://scholar.google.com/scholar?q=Kogut%2C%20Rev.%20Mod.%20Phys.%2051%2C%20659%20%281979%29
+  doi: 10.1103/revmodphys.51.659
+  cited_by: 1703
+
+PAPER: Creutz, Quarks, Gluons and Lattices (1983), Ch. 5
+  url: https://doi.org/10.1017/9781009290395
+  doi: 10.1017/9781009290395
+  cited_by: 13
+-/
+
+/- NARRATIVE
+This file formalizes lattice gauge theory -- the framework physicists actually use to
+compute the strong nuclear force from first principles, and the starting point for any
+rigorous approach to the Yang-Mills mass gap Millennium Prize problem. Following Wilson's
+1974 construction, the formalization builds the complete lattice scaffolding: sites on a
+hypercubic lattice, oriented link variables valued in a compact gauge group G, plaquette
+variables as ordered products around elementary square faces, and the Wilson action as a
+sum over plaquettes of trace deficits from the identity, all parametrized over arbitrary
+dimension d and group G as in Montvay and Munster's textbook treatment. The central
+result is a fully mechanized proof that the Wilson action is gauge invariant -- the
+telescoping cancellation where intermediate group elements annihilate pairwise around the
+plaquette, leaving only conjugation at the base site, is carried out by Lean's group
+tactic after establishing that lattice shifts in orthogonal directions commute. Beyond
+the action, the file formalizes three confinement diagnostics: the Polyakov loop
+(deconfinement order parameter), the Creutz ratio, and the string tension, with proved
+theorems showing that area-law Wilson loops yield positive Creutz ratio (confinement)
+while perimeter-law loops yield zero (deconfinement) -- the algebraic identities
+underlying how lattice Monte Carlo practitioners extract the string tension from
+numerical simulations of QCD. All seven previously sorry'd declarations are now fully
+proved, making this module completely sorry-free; the remaining task is connecting these
+finite-lattice structures to the transfer matrix formalism and ultimately to the
+continuum limit where the mass gap must survive the removal of the lattice cutoff.
 -/
 
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic

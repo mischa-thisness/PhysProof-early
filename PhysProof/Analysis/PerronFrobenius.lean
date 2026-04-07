@@ -51,6 +51,16 @@ Perron-Frobenius then guarantees:
 * Krein & Rutman, *Doklady* (1948)
 -/
 
+/- REFERENCES
+PAPER: Reed & Simon, Vol IV, Thm XIII.43
+  url: https://doi.org/10.6028/nbs.ir.81-1645
+  doi: 10.6028/nbs.ir.81-1645
+
+PAPER: Reed & Simon, Vol IV, Thm XIII.44
+  url: https://doi.org/10.6028/nbs.ir.81-1645
+  doi: 10.6028/nbs.ir.81-1645
+-/
+
 import PhysProof.Analysis.HilbertSchmidt
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Topology.Sequences

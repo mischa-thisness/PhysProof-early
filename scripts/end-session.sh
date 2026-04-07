@@ -11,7 +11,7 @@
 #
 #   Phase A: Scan + integrity
 #     1. Sorry scan → .sorry-db
-#     2. Reference scan → .references-db
+#     2. Reference scan → .references-db (ephemeral, regenerated from Lean source)
 #     3. Vacuous regression check
 #     4. Signature drift snapshot (catch type weakening)
 #     5. Axiom contagion check (catch new poisoned chains)
@@ -98,13 +98,28 @@ except: print(-1)
 " 2>/dev/null || echo "-1")
 BEFORE_VACUOUS="${BEFORE_VACUOUS//[!0-9-]/}"; BEFORE_VACUOUS="${BEFORE_VACUOUS:--1}"
 
+# Check if scans can be skipped (no .lean changes since make session)
+SKIP_REDUNDANT=false
+if [ -f .session-scan-stamp ]; then
+    LEAN_CHANGES=$(find PhysProof/ -name '*.lean' -newer .session-scan-stamp -print -quit 2>/dev/null || true)
+    if [ -z "$LEAN_CHANGES" ]; then
+        SKIP_REDUNDANT=true
+    fi
+fi
+
 # ══════════════════════════════════════════════════════════════════════
-# PHASE A: Scan + integrity (9 parallel jobs)
+# PHASE A: Scan + integrity
 #
 # The core integrity checks run here — BEFORE we commit, so regressions
 # are caught and reported while the session is still active.
+# Sorry-scan and reference-scan ALWAYS run (update DBs).
+# Read-only checks skip if no .lean changes since make session.
 # ══════════════════════════════════════════════════════════════════════
-echo "-> Phase A: Scanning + integrity (9 parallel jobs)..."
+if $SKIP_REDUNDANT; then
+    echo "-> Phase A: Scanning + integrity (skip read-only checks — no .lean changes)..."
+else
+    echo "-> Phase A: Scanning + integrity (11 parallel jobs)..."
+fi
 
 # 1. Sorry scan
 (
@@ -132,6 +147,10 @@ except: print('unknown')
 PID_REFS=$!
 
 # 3. Vacuous regression check
+if $SKIP_REDUNDANT; then
+    echo "0" > "$TMPDIR_END/vacuous-count" &
+    PID_VACUOUS=$!
+else
 (
     python3 scripts/detect-vacuous.py --json 2>/dev/null | python3 -c "
 import json, sys
@@ -140,18 +159,29 @@ except: print(0)
 " 2>/dev/null || echo "0"
 ) > "$TMPDIR_END/vacuous-count" &
 PID_VACUOUS=$!
+fi
 
 # 4. Signature drift snapshot — catches type weakening done during this session
+if $SKIP_REDUNDANT; then
+    echo "(skipped — no .lean changes)" > "$TMPDIR_END/sig-drift" &
+    PID_SIG_DRIFT=$!
+else
 (
     python3 scripts/signature-registry.py --summary 2>/dev/null || echo "(signature check failed)"
 ) > "$TMPDIR_END/sig-drift" &
 PID_SIG_DRIFT=$!
+fi
 
 # 5. Axiom contagion — catches new sorry'd defs poisoning downstream
+if $SKIP_REDUNDANT; then
+    echo "(skipped — no .lean changes)" > "$TMPDIR_END/contagion" &
+    PID_CONTAGION=$!
+else
 (
     python3 scripts/axiom-contagion.py --summary 2>/dev/null || echo "(contagion check failed)"
 ) > "$TMPDIR_END/contagion" &
 PID_CONTAGION=$!
+fi
 
 # 6. Bridge .claude/sessions/ → JOURNAL/
 (
@@ -160,6 +190,10 @@ PID_CONTAGION=$!
 PID_BRIDGE=$!
 
 # 7. Structure field audit (True placeholder regression)
+if $SKIP_REDUNDANT; then
+    echo "0" > "$TMPDIR_END/struct-fields-count" &
+    PID_STRUCT_FIELDS=$!
+else
 (
     python3 scripts/structure-field-audit.py --json 2>/dev/null | python3 -c "
 import json, sys
@@ -168,14 +202,24 @@ except: print(0)
 " 2>/dev/null || echo "0"
 ) > "$TMPDIR_END/struct-fields-count" &
 PID_STRUCT_FIELDS=$!
+fi
 
 # 8. Instance sorry audit (sorry'd typeclass regression)
+if $SKIP_REDUNDANT; then
+    echo "(skipped — no .lean changes)" > "$TMPDIR_END/instance-sorrys" &
+    PID_INSTANCE_SORRYS=$!
+else
 (
     python3 scripts/instance-sorry-audit.py --summary 2>/dev/null || echo "(instance sorry audit failed)"
 ) > "$TMPDIR_END/instance-sorrys" &
 PID_INSTANCE_SORRYS=$!
+fi
 
 # 9. Tautology audit (false-done regression)
+if $SKIP_REDUNDANT; then
+    echo "0|0" > "$TMPDIR_END/tautology-stats" &
+    PID_TAUTOLOGIES=$!
+else
 (
     python3 scripts/tautology-audit.py --json 2>/dev/null | python3 -c "
 import json, sys
@@ -186,8 +230,13 @@ except: print('0|0')
 " 2>/dev/null || echo "0|0"
 ) > "$TMPDIR_END/tautology-stats" &
 PID_TAUTOLOGIES=$!
+fi
 
 # 10. Vacuous axiom audit (bare Prop fields — no mathematical content)
+if $SKIP_REDUNDANT; then
+    echo "0" > "$TMPDIR_END/vacuous-axioms-count" &
+    PID_VACUOUS_AXIOMS=$!
+else
 (
     python3 scripts/vacuous-axiom-audit.py --summary 2>/dev/null | python3 -c "
 import sys
@@ -199,12 +248,18 @@ print(m.group(1) if m else '0')
 " 2>/dev/null || echo "0"
 ) > "$TMPDIR_END/vacuous-axioms-count" &
 PID_VACUOUS_AXIOMS=$!
+fi
 
 # 11. @[nolint] suppression audit (detect new suppressions)
+if $SKIP_REDUNDANT; then
+    echo "(skipped — no .lean changes)" > "$TMPDIR_END/nolint-audit" &
+    PID_NOLINT=$!
+else
 (
     bash scripts/nolint-audit.sh --check 2>/dev/null || echo "(nolint audit failed)"
 ) > "$TMPDIR_END/nolint-audit" &
 PID_NOLINT=$!
+fi
 
 # Wait for Phase A — core integrity steps count failures; non-critical steps just warn
 wait $PID_SORRY      || { PHASE_FAILURES=$((PHASE_FAILURES + 1)); echo "  WARN: sorry scan failed"; }
@@ -546,7 +601,7 @@ fi
 # PHASE D: Commit + push
 # ══════════════════════════════════════════════════════════════════════
 echo "-> Phase D: Committing + pushing..."
-git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db .audit-db .references-db .contagion-db \
+git add PhysProof/ CLAUDE.md GEMINI*.md .sorry-db .audit-db .contagion-db \
     .signature-registry .proof-metrics-db JOURNAL/ JOURNAL/session-*.md scripts/ \
     dashboard/ dashboard-v2/ \
     Makefile lakefile.toml lean-toolchain PhysProof.lean README.md .gitignore \

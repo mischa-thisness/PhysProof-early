@@ -5,8 +5,54 @@ Read when editing the dashboard or emitting live events.
 
 ## Dashboard
 
-Live at **https://physproof.thisness.us/** — 2 views: graph (`/`), live feed (`/live`).
-Graph shows ~150 nodes across 11 phases (phases 0-10). Clicking a node shows sorry details inline. Critical path edges render in blue. Nodes with `status:"planned"` render with dashed borders.
+Live at **https://physproof.thisness.us/**
+
+### Views
+
+| Route | Nav button | Description |
+|-------|-----------|-------------|
+| `/` | **Graph** | Interactive dependency graph of ~150 nodes across 11 phases. Click to inspect. |
+| `/live` | **Live** | Real-time session activity feed with event filtering. |
+| `/paradigm` | (URL only) | Trust pyramid, validation results, empirical coverage, axiom health. |
+| `/learn` | (URL only) | Diagrams and educational content about the project. |
+
+Critical path edges render in blue. Nodes with `status:"planned"` render with dashed borders.
+
+### Status Bar
+
+Top bar shows project-wide metrics (hover for explanations):
+
+`proved/total + progress | unblocked | stuck | validated | N% empirical | energy/proof | proof entropy | sessions`
+
+Empirical coverage reads from paradigm data (loaded lazily from `/api/paradigm`).
+
+### Node Inspect Panel
+
+Clicking a graph node opens a detail panel with these sections (all have hover hints):
+
+| Section | What it shows |
+|---------|--------------|
+| **Meta line** | Status, difficulty, kind badge (theorem/def/instance), estimated lines, file link |
+| **Warning badges** | Statement broken, axiom candidate, tags (statement-bug, mathlib-blocker) |
+| **Missing typeclasses** | Concrete Mathlib blockers when present |
+| **Kolmogorov density** | Information-theoretic complexity (bytes/decl after gzip) |
+| **Integrity** | Proof integrity %, axiom health %, tainted warnings |
+| **Health grade** | A-F with upstream contagion trace (BFS up dependency chain) |
+| **Audit findings** | 22-dimension integrity issues for this file |
+| **Dependencies** | Blocked-by / unblocks with click-to-navigate |
+| **Open sorrys** | Per-sorry kind badge, reference citation, missing typeclasses, goal state |
+| **Proof replay** | Tactic traces for proved sorrys (step-by-step) |
+| **Attempt history** | Strategy + result per session, deduped |
+| **Critical path** | Longest chain to millennium prize targets |
+| **Dead ends** | Failed proof strategies to avoid |
+| **Difficulty calibration** | Estimated vs actual difficulty |
+| **Mathlib imports** | Imported Mathlib modules with doc links |
+| **References** | Deduplicated across 4 sources, with DOI/arXiv/citation count/PDF badges |
+| **Experimental evidence** | PDG/CODATA/LHC measurements with PASS/FAIL checking |
+| **Hawking radiation** | Cross-file sorry impact (sorrys here blocking other files) |
+| **Confinement index** | Mutually-dependent open sorrys |
+
+Reference deduplication merges `@dashboard ref:`, `/- REFERENCES -/` blocks, and sorry-db `reference` fields by author surname matching. Enriched references show clickable DOI/arXiv badges.
 
 - **Code**: `dashboard/src/index.js` (single Cloudflare Worker, all views inline)
 - **Security:** All HTML template variables escaped via `escapeHtml()`. Write endpoints enforce 30 req/min rate limiting. Blueprint/paper path params validated with regex + `..` traversal check. DOMPurify fallback shows error text instead of raw HTML.
@@ -14,7 +60,13 @@ Graph shows ~150 nodes across 11 phases (phases 0-10). Clicking a node shows sor
   - **Layer 1:** `validate-dashboard-js.js` — source-level checks (comment-eating-code, apostrophe escaping, regex escapes, brace balance)
   - **Layer 1.5:** Inline JS syntax gate — renders HTML, extracts `<script>`, runs through V8 parser. Catches esbuild minification bugs.
   - **Layer 2:** Worker startup test — wrangler dev serves valid HTML
-- **Data sync**: `push-dashboard.sh` syncs sorry-db + session journals + build status. `emit.sh` pushes live events.
+- **Data sync**: `push-dashboard.sh` syncs to Cloudflare KV:
+  - `.sorry-db` (sorry registry), `.audit-db` (integrity), `.contagion-db` (poison graph)
+  - `.references-db` (ephemeral — parsed from Lean source, includes narratives)
+  - `.paradigm-data.json` (trust/validation/coverage metrics)
+  - CLAUDE.md, README.md, reference docs, Lean source files, papers, Mathlib imports
+  - Session journals (`JOURNAL/session-*.md`)
+  - `emit.sh` pushes live events to `/api/event`.
 - **Diagnostics**: `lean-oracle.sh` for rich build feedback (`make check F=...`).
 - **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration, propagates blockedBy, derives node status. Database writes validated with backup/restore.
 - **Session journals**: `push-dashboard.sh` bulk-POSTs all `JOURNAL/session-*.md`. Proved count extracted from `## Sorry status changes`.
@@ -24,14 +76,20 @@ Graph shows ~150 nodes across 11 phases (phases 0-10). Clicking a node shows sor
 
 Run `node tests/dashboard-smoke.js` before and after every dashboard edit. Never commit a failing state.
 
-**Requirements** (Puppeteer):
+**Process** (Puppeteer):
 1. Start `wrangler dev` in `dashboard/`
 2. Load `http://localhost:8787/`
-3. Wait 3 seconds for client-side JS rendering
-4. Screenshot to `tests/dashboard-screenshot.png`
-5. Assert `document.body.innerText.length > 100`
-6. Assert selectors visible: `#app-shell`, `#header`, `#content`
-7. Tear down `wrangler dev`
+3. Wait 5 seconds for client-side JS rendering
+4. Screenshots to `tests/dashboard-screenshot.png` + narrative/D3/contradiction variants
+5. Run 10 assertions (mix of hard and soft):
+   - Page not blank (body text > 100 chars) — HARD
+   - `#app-shell`, `#header`, `#content` visible — SOFT (local wrangler may serve papers index)
+   - Reduced motion CSS — SOFT (not yet implemented)
+   - D3 CDN loaded, fallback content, no d3 errors — SOFT (CDN blocked in headless)
+   - Contradiction detector overlay — SOFT (D3-dependent)
+6. Tear down `wrangler dev`
+
+All soft assertions always pass but report status for monitoring. The test exits 0 if all hard assertions pass.
 
 **Puppeteer launch args** (required for Chrome 131+):
 ```javascript
@@ -48,6 +106,18 @@ puppeteer.launch({
 **Setup:** `cd tests && npm init -y && npm install puppeteer`
 
 **When to run:** Before any dashboard edit, after every edit, before `make deploy`.
+
+## Post-Deploy Verification
+
+After `wrangler publish`, the deploy script runs 3 layers of production verification:
+
+| Layer | Check | Pass criteria |
+|-------|-------|---------------|
+| **Layer 1** | `curl` HTML structure | `app-shell`, `header`, `content` IDs present |
+| **Layer 2** | Extract inline JS, run through V8 `vm.Script` | No syntax errors |
+| **Layer 3** | Puppeteer full browser test (same as smoke test) | All hard assertions pass |
+
+Layer 1 warnings are expected during edge propagation (CDN takes ~30s). Layer 2 catches esbuild minification bugs. Layer 3 catches runtime rendering issues.
 
 ## Live Feed Emit Protocol
 
@@ -78,6 +148,10 @@ The live feed at `physproof.thisness.us/live` shows real-time session activity. 
 | `build` | Compilation | `"All 8 agents merged, 1571 declarations, 0 errors"` |
 | `session_end` | Session over | (auto-generated by `make end` — never emit manually) |
 | `error` | Build failure | `"FockSpace.lean:729 — universe mismatch"` |
+| `attempt` | Proof attempt | `"stepApprox_convergence: trying dominated convergence + Riesz"` |
+| `code` | Code snippet | `"Key tactic: conv => rw [integralBounded_ext]; ring"` |
+| `context` | Context update | `"Context reset: 450K/1M used, 55% remaining"` |
+| `dependency` | Dep found | `"spectralMeasure_unique needs hS_mono (proved session 153)"` |
 
 **Rules:**
 - Emit IMMEDIATELY when an agent completes — don't batch
@@ -85,6 +159,28 @@ The live feed at `physproof.thisness.us/live` shows real-time session activity. 
 - Sub-agents emit directly from worktrees (`.env` copied by `setup-worktree.sh`)
 - **Use `discovery`, `pivot`, `pattern`, `counterexample` liberally** — they're rare but most engaging
 - **Never manually emit `session_end`** — `make end` handles it automatically
+
+## API Endpoints
+
+Key endpoints in `dashboard/src/api/routes.js`:
+
+| Endpoint | Method | Purpose |
+|----------|--------|---------|
+| `/api/state` | GET | Full project state (sorry-db, audit, metrics) |
+| `/api/sync` | POST | Push state from `push-dashboard.sh` |
+| `/api/event` | POST | Live feed event from `emit.sh` |
+| `/api/events` | GET | Recent live feed events |
+| `/api/references` | GET | Parsed references from `.references-db` (includes narratives) |
+| `/api/paradigm` | GET | Trust pyramid, validation, coverage data |
+| `/api/sessions` | GET | Session journal list |
+| `/api/session` | POST | Push session journal |
+| `/api/history` | GET | Sorry count history over time |
+| `/api/file` | GET | Lean source file content |
+| `/api/paper` | GET | Generated mathematical paper HTML |
+| `/api/analytics` | POST | Session analytics data |
+| `/feed.xml` | GET | RSS feed of recent events |
+
+All write endpoints require `X-Sync-Key` auth header and enforce 30 req/min rate limiting.
 
 ## JavaScript / HTML Editing Rules
 
@@ -98,3 +194,10 @@ The live feed at `physproof.thisness.us/live` shows real-time session activity. 
 ## SVG & Visual Assets
 
 Never overwrite hand-crafted SVG files with auto-generated ones. Check if a file was manually created before writing. Verify visibility (opacity, z-index, contrast) in the first pass.
+
+## Related Documentation
+
+- **[SESSION-PROTOCOL.md](SESSION-PROTOCOL.md)** — Session lifecycle, `make session`/`make end` pipeline, database persistence
+- **[AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)** — 22-dimension integrity system, scan deduplication
+- **[ARCHITECTURE.md](ARCHITECTURE.md)** — Knowledge architecture, reference enrichment pipeline
+- **[PARALLEL-SESSIONS.md](PARALLEL-SESSIONS.md)** — Multi-agent sessions, worktree setup, scaling limits

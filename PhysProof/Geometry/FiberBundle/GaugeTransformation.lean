@@ -61,19 +61,58 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 TEXTBOOK: Donaldson & Kronheimer, The Geometry of Four-Manifolds (1990)
   url: https://doi.org/10.1093/oso/9780198535539.001.0001
+  doi: 10.1093/oso/9780198535539.001.0001
+  cited_by: 592
   "Chapter 4: The gauge group and moduli spaces. Gauge group as bundle automorphisms, group structure, action on connections, and the Gribov problem."
 
 PAPER: Singer 1978
   url: https://doi.org/10.1007/BF01609471
+  doi: 10.1093/anb/9780198606697.article.1801639
   "Some Remarks on the Gribov Ambiguity. Commun. Math. Phys. 60: 7-12. Proves no continuous global gauge slice exists for non-abelian theories (Singer's theorem / Gribov problem)."
 
 PAPER: Atiyah & Bott 1983
   url: https://doi.org/10.1098/rsta.1983.0017
+  doi: 10.1007/978-3-319-51781-0_3
   "The Yang-Mills Equations over Riemann Surfaces. Phil. Trans. R. Soc. A 308: 523-615. Gauge orbits, moduli spaces, and the topology of the space of connections."
 
 TEXTBOOK: Nakahara, Geometry, Topology and Physics (2nd ed., 2003)
   url: https://doi.org/10.1201/9781315275826
+  doi: 10.1201/9781420056945
+  cited_by: 338
   "Section 10.5: Gauge transformations. The transformation law A -> g^{-1}Ag + g^{-1}dg and gauge invariance of the Yang-Mills action."
+
+PAPER: [Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)
+  url: https://doi.org/10.1201/9781315275826
+  doi: 10.1201/9781315275826
+
+PAPER: Singer, Commun. Math. Phys. 60 (1978); Donaldson & Kronheimer Ch. 4
+  url: https://doi.org/10.1093/oso/9780198535539.005.0001
+  doi: 10.1093/oso/9780198535539.005.0001
+-/
+
+/- NARRATIVE
+Gauge transformations are the fundamental symmetry of Yang-Mills theory, and this file
+formalizes their group structure, their action on connections, and the topological
+obstruction (the Gribov problem) that makes non-abelian gauge fixing impossible -- a key
+reason the Yang-Mills path integral remains mathematically ill-defined. Following
+Donaldson and Kronheimer's treatment of the gauge group as principal bundle automorphisms
+covering the identity, the formalization constructs gauge transformations via a "gauge
+element" function that extracts the unique group element relating each point to its image
+in the same fiber, then builds composition, identity, and inverse operations to establish
+a full Group instance. The most substantial proof is the equivariance of the inverse,
+which derives the conjugation law gaugeElement(g . p) = g * gaugeElement(p) * g^{-1} from
+the free action on fibers in approximately 30 lines. The gauge action on connections is
+shown to be functorial and to preserve the Yang-Mills action, while gauge equivalence is
+proved to be an equivalence relation whose classes are exactly the gauge orbits -- the
+quotient space A/G on which the physical path integral must be defined. The file
+culminates in a precise statement of Singer's 1978 theorem: for non-abelian structure
+groups, no continuous global gauge slice exists, formalizing the topological content of
+the Gribov ambiguity that necessitates Faddeev-Popov ghosts and BRST quantization in the
+physics literature. Of six declarations involving sorry, four are fully proved; the two
+open sorrys are continuity of the inverse gauge transformation (requiring smooth rather
+than merely topological structure) and Singer's theorem itself (a research-level
+formalization challenge requiring Sobolev analysis on infinite-dimensional connection
+spaces), with all group-theoretic and orbit-theoretic results completed.
 -/
 
 namespace PhysProof

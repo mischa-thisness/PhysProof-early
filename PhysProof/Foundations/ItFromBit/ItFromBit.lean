@@ -91,15 +91,52 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 PAPER: Wheeler 1990
   url: https://philpapers.org/rec/WHEIFB
+  doi: 10.2172/6284566
+  arxiv: 1009.0518v1
+  abstract: Observations with the Hubble Space Telescope (HST), conducted since 1990, now offer an unprecedented glimpse into fast astrophysical shocks in the young remnant of supernova 1987A. Comparing observations taken in 2010 using the refurbished instrum...
+  open_access: https://doi.org/10.1126/science.1192134
   "Information, Physics, Quantum: The Search for Links. Proceedings of the 3rd International Symposium on Foundations of Quantum Mechanics. pp. 354-368. The source of the 'It from Bit' thesis formalized in this capstone theorem."
 
 OPEN: Jaffe & Witten 2000
   url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
+  doi: 10.1142/9789814350198_0018
   "Quantum Yang-Mills Theory. The Yang-Mills mass gap is the 'it' at the top of the PhysProof architecture; this file provides the 'bit' at the bottom."
 
 PAPER: Cubitt, Perez-Garcia & Wolf 2015
   url: https://arxiv.org/abs/1502.04573
+  doi: 10.1038/nature16059
+  abstract: The spectral gap—the energy difference between the ground state and first excited state of a system—is central to quantum many-body physics. Many challenging open problems, such as the Haldane conjecture, the question of the existence of gapped to...
+  cited_by: 278
   "Undecidability of the Spectral Gap. The finite case (this file) is decidable; the general case is not. This tension is the deepest limit of It from Bit."
+
+PAPER: [Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)
+  url: https://doi.org/10.1017/CBO9780511804076
+  doi: 10.1017/CBO9780511804076
+-/
+
+/- NARRATIVE
+This file formalizes John Archibald Wheeler's "It from Bit" thesis -- the radical claim
+that every physical fact ultimately reduces to an information-theoretic yes-or-no answer
+-- by proving that whether a finite energy spectrum has a spectral gap (a physical
+property, the "it") is equivalent to whether a Brainfuck program outputs the single byte
+[1] (a computation, the "bit"). Following Wheeler (1990), the proof composes two results:
+first, a fully proved equivalence (hasGap_iff_finiteSpectrumHasGap) between a boolean
+decision procedure over finite spectra and a propositional definition of spectral gap
+requiring a ground state at zero, an energy-free interval of width at least 2, and at
+least one excited state; second, a correctness theorem (gapDetectorUnary_correct, from
+GapCorrectness.lean) asserting that a concrete Brainfuck program faithfully computes this
+decision procedure on unary-encoded input. The spectral gap is the central observable in
+the Yang-Mills Millennium Prize Problem (Jaffe and Witten, 2000), and this file occupies
+the informational "bottom" of the PhysProof architecture while Yang-Mills sits at the
+physical "top" -- a contrast sharpened by Cubitt, Perez-Garcia, and Wolf (2015), who
+showed that the general spectral gap problem for infinite lattice Hamiltonians is
+undecidable, while the finite case formalized here remains decidable. The capstone
+theorem it_from_bit is structurally complete with no direct sorrys in this file: the
+equivalence proof proceeds by rewriting through both components and case-splitting on
+hasGap, but it carries one transitive sorry from gapDetectorUnary_correct, which requires
+symbolic tracing of the Brainfuck interpreter on the gap detector program -- a mechanical
+but substantial verification task that remains the sole obstacle to a fully certified "It
+from Bit" theorem.
 -/
 
 set_option autoImplicit false

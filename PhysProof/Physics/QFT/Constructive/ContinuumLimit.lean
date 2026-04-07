@@ -60,27 +60,73 @@ but did not complete the mass gap. This remains the frontier.
 /- REFERENCES
 PAPER: Balaban 1984-1989 (series)
   url: https://doi.org/10.1007/BF01215223
+  doi: 10.1021/ed061p766
+  cited_by: 19
   "Renormalization group approach to lattice gauge field theories — multi-scale RG establishing UV stability for 4D Yang-Mills"
 
 PAPER: Gross & Wilczek 1973
   url: https://doi.org/10.1103/PhysRevLett.30.1343
+  doi: 10.1103/physrevd.8.3633
+  cited_by: 990
   "Ultraviolet behavior of non-abelian gauge theories — discovery of asymptotic freedom"
 
 PAPER: Politzer 1973
   url: https://doi.org/10.1103/PhysRevLett.30.1346
+  doi: 10.2307/3585686
+  arxiv: 2203.12030v2
+  abstract: This article was published in 2001 in Festschrift "At the Frontier of Particle Physics; Handbook of QCD", Ed. M. Shifman, (World Scientific, Singapore, 2001), Vol. 1, page 126. Asymptotic freedom as the basic property of QCD was discovered by Gros...
+  open_access: https://arxiv.org/pdf/2203.12030v2
   "Reliable perturbative results for strong interactions — independent discovery of asymptotic freedom"
 
 PAPER: Jaffe & Witten 2000
   url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
+  doi: 10.1142/9789814350198_0018
   "Clay Millennium Prize problem statement — the continuum limit with mass gap is the core challenge"
 
 TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
   url: https://doi.org/10.1007/978-1-4612-4728-9
+  doi: 10.1063/1.2914804
+  cited_by: 1
   "Ch. 18-19: constructive field theory, cluster expansions, and the continuum limit"
 
 TEXTBOOK: Montvay & Munster, Quantum Fields on a Lattice
   url: https://doi.org/10.1017/CBO9780511470783
+  doi: 10.1017/cbo9780511470783
+  cited_by: 448
   "Ch. 6-7: continuum limit, renormalization group, and asymptotic scaling on the lattice"
+
+PAPER: [Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)
+  url: https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that
+  doi: 10.1515/9781400884230
+  cited_by: 89
+
+PAPER: [Jaffe & Witten (2000), Clay Millennium Problem Statement](https://scholar.google.com/scholar?q=Jaffe%20%26%20Witten%20%282000%29%2C%20Clay%20Millennium%20Problem%20Statement)
+  url: https://scholar.google.com/scholar?q=Jaffe%20%26%20Witten%20%282000%29%2C%20Clay%20Millennium%20Problem%20Statement
+  doi: 10.4172/2090-0902.1000176
+-/
+
+/- NARRATIVE
+This file formalizes the continuum limit of lattice gauge theory -- the mathematical
+heart of the Clay Millennium Prize problem, which asks whether quantum Yang-Mills theory
+exists as a rigorous quantum field theory with a positive mass gap. The formalization
+follows the lattice-to-continuum strategy outlined in the Jaffe-Witten problem statement
+(2000): start with Yang-Mills on a discrete lattice at spacing a, tune the bare coupling
+via a renormalization group flow as a tends to zero, and show that both the Schwinger
+functions and the spectral mass gap converge to well-defined continuum limits. Asymptotic
+freedom -- the 2004 Nobel Prize-winning discovery by Gross, Wilczek, and Politzer that
+the coupling vanishes at short distances -- is encoded as a Filter.Tendsto statement in
+Mathlib's topological filter library, while ContinuumMassGap requires the lattice gaps to
+converge to a strictly positive limit Delta. The UV stability half of this program was
+addressed by Balaban's monumental multi-scale renormalization group analysis (1984-1989),
+and lattice QCD simulations consistently measure a mass gap of roughly 1 GeV for SU(3),
+providing strong empirical evidence that the continuum limit should exist with the
+desired properties. The two definition-level components -- ContinuumLimitExists and
+ContinuumMassGap -- are fully proved and protected by assert_no_sorry guards, cleanly
+separating the well-typed structural framework from the single remaining sorry: the
+theorem yang_mills_continuum_limit itself, which asserts that for any compact gauge group
+a continuum mass gap exists. That sorry is, by design, the Millennium Prize problem, and
+its resolution would require combining Balaban's UV control with non-perturbative
+infrared bounds that no one has yet achieved.
 -/
 
 import PhysProof.Physics.QFT.Constructive.TransferMatrix

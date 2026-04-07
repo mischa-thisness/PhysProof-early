@@ -74,17 +74,58 @@ spectrum of a Hamiltonian has a gap above the ground state.
 
 /- REFERENCES
 TEXTBOOK: Ashcroft & Mermin, Solid State Physics
+  url: https://doi.org/10.1126/science.197.4305.753-a
+  doi: 10.1126/science.197.4305.753-a
+  cited_by: 1
   "Ch. 8: Bloch's theorem, crystal momentum, and the formation of energy bands in periodic potentials"
 
 PAPER: Bloch 1929
   url: https://doi.org/10.1007/BF01339455
+  doi: 10.1001/archderm.1929.02380200003001
+  arxiv: 2008.11630v1
+  abstract: In 1929 Felix Bloch suggested that the paramagnetic Fermi sea of electrons should make a spontaneous transition to a fully-magnetized state at very low densities, because the exchange energy gained by aligning the spins exceeds the enhancement in ...
+  cited_by: 73
+  open_access: https://doi.org/10.1038/s41567-020-1000-z
   "Uber die Quantenmechanik der Elektronen in Kristallgittern — original paper proving that electron wavefunctions in periodic potentials have the Bloch form"
 
 TEXTBOOK: Ashcroft & Mermin, Solid State Physics
+  url: https://doi.org/10.1126/science.197.4305.753-a
+  doi: 10.1126/science.197.4305.753-a
+  cited_by: 42
   "Ch. 12: direct and indirect band gaps, classification of conductors, semiconductors, and insulators"
 
 TEXTBOOK: Kittel, Introduction to Solid State Physics
+  url: https://doi.org/10.1063/1.3060399
+  doi: 10.1063/1.3060399
+  cited_by: 69
   "Ch. 7: energy bands, nearly-free-electron model, Brillouin zone boundaries"
+
+PAPER: [Asbóth et al., A Short Course on Topological Insulators; Ashcroft & Mermin, Solid State Physics](https://link.springer.com/book/10.1007/978-3-319-25607-8)
+  url: https://link.springer.com/book/10.1007/978-3-319-25607-8
+  doi: 10.1007/978-3-319-25607-8
+  cited_by: 863
+-/
+
+/- NARRATIVE
+This file formalizes Bloch's theorem and electronic band structure, the foundational
+framework explaining why some materials conduct electricity and others do not. Following
+Ashcroft and Mermin's Solid State Physics (Chapters 8 and 12) and Bloch's original 1929
+paper, the formalization defines BlochWave as a structure pairing a crystal momentum
+vector k with a lattice-periodic function u_k, enforcing the periodicity condition u_k(r
++ R) = u_k(r) for all lattice vectors R. The BandStructure type then encodes the energy
+dispersion E_n(k) with a built-in ordering axiom ensuring bands do not cross: E_n(k) <=
+E_{n+1}(k) for all k. Two notions of band gap are distinguished: hasDirectBandGap
+requires a gap at a single k-point (relevant for optical transitions in materials like
+GaAs used in LEDs), while hasIndirectBandGap demands that the minimum of band n+1 over
+all crystal momenta exceeds the maximum of band n by at least Delta, the condition that
+classifies insulators and semiconductors. This indirect gap is the condensed-matter
+analogue of the mass gap in quantum field theory, making the formalization a
+lattice-scale warm-up for the Yang-Mills spectral gap problem that anchors the broader
+PhysProof project. The module is fully sorry-free, with all definitions typechecking and
+an assert_no_sorry guard on hasIndirectBandGap confirming no hidden gaps; deferred work
+includes formalizing the Berry connection and Chern number as topological invariants of
+the band structure, which awaits differential geometry infrastructure on the Brillouin
+zone.
 -/
 
 import PhysProof.Physics.CondensedMatter.CrystalLattice

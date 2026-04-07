@@ -1,17 +1,17 @@
 # Audit Protocol
 
-Reference document for the 21-dimension integrity system, audit script descriptions, known findings, and historical resolutions.
+Reference document for the 22-dimension integrity system, audit script descriptions, known findings, and historical resolutions.
 Read during integrity checks or when investigating audit failures.
 
-## Automated Integrity System (21 Dimensions)
+## Automated Integrity System (22 Dimensions)
 
-The session briefing (`make session`) automatically runs 22 integrity checks (21 standalone + axiom trace which is session-only). Run standalone checks manually with `make integrity`.
+The session briefing (`make session`) automatically runs 22 integrity checks run during `make session` (Wave 1: 17 parallel read-only + Wave 2: 4 build-dependent + Wave 3: lint). `make end` re-runs core scans but skips read-only checks if no .lean files changed (via `.session-scan-stamp`). Run standalone checks manually with `make integrity`.
 
 | Check | Script | What it catches | Standalone |
 |-------|--------|-----------------|------------|
 | **Audit scan** | `audit-scan.sh` | `@audit` tags parsed into `.audit-db` with severity scores | `make audit` |
 | **Vacuous scan** | `detect-vacuous.py` + `Linter.lean` | `True` conclusions, `∃ x, True`, `True` structure fields | `make vacuous` |
-| **Axiom trace** | Embedded in `start-session.sh` | `#print axioms` on 5 milestone theorems, flags unexpected axioms | (session only) |
+| **Axiom trace** | Embedded in `start-session.sh` | `#print axioms` on 5 milestone theorems, flags unexpected axioms | (Wave 2, build-dependent) |
 | **Axiom contagion** | `axiom-contagion.py` | Sorry'd **definitions** whose values propagate downstream | `make contagion` |
 | **Dependency graph** | `validate-deps.py` | Dangling refs, circular deps, transitively blocked sorrys, asymmetric blocks | `make deps` |
 | **Signature drift** | `signature-registry.py` | Type signatures weakened across sessions | `make sig-drift` |
@@ -30,6 +30,18 @@ The session briefing (`make session`) automatically runs 22 integrity checks (21
 | **Citation lint** | `citation-lint.sh` | Sorry'd theorems missing `-- REFERENCE:` documentation | `make citation-lint` |
 | **Dashboard YAML lint** | `dashboard-yaml-lint.sh` | `@dashboard` YAML header validation | `make dashboard-yaml-lint` |
 | **Proof chain lint** | `proof-chain-lint.py` | Stale entries in `ConstructiveProofChain.lean` vs `.sorry-db` | `make proof-chain-lint` |
+| **@[nolint] suppression audit** | `nolint-audit.sh` | New `@[nolint]` suppressions since last snapshot; tracks all suppressions in `.nolint-registry` | `make nolint-audit` |
+
+## Scan Deduplication
+
+`make end` skips redundant read-only checks when no `.lean` files changed since `make session`:
+
+1. `start-session.sh` touches `.session-scan-stamp` after Wave 1 completes
+2. `end-session.sh` checks `find PhysProof/ -name '*.lean' -newer .session-scan-stamp`
+3. If no changes found: vacuous, sig-drift, contagion, struct-fields, instance-sorry, tautology, vacuous-axiom, and nolint checks are skipped (~15s saved)
+4. Sorry-scan and reference-scan ALWAYS run (they update databases)
+
+`.session-scan-stamp` is ephemeral (gitignored).
 
 ## Detailed Script Descriptions
 
@@ -111,6 +123,27 @@ Sorry'd typeclass instances propagate via silent resolution. Different from axio
 2. **Simp Attribute Exhaustion** — Check for simp loops (LHS matches subterm of RHS).
 3. **Typeclass Resolution Lag** — Trace with `set_option trace.Meta.synthInstance true`. Watch for `NormedAddCommGroup` + `LieRing` diamond.
 
+## Database Layer
+
+| Database | Persistence | Written by | Purpose |
+|----------|-------------|-----------|---------|
+| `.audit-db` | Committed | `audit-scan.sh` | `@audit` tag findings with severity |
+| `.contagion-db` | Committed | `axiom-contagion.py` | Sorry'd def poison graph |
+| `.sorry-db` | Committed | `sorry-scan.sh` | Master sorry registry |
+| `.signature-registry` | Committed | `signature-registry.py` | Type signature snapshots |
+| `.proof-metrics-db` | Committed | `proof-metrics.sh` | Proof term size/complexity |
+| `.nolint-registry` | Committed | `nolint-audit.sh --snapshot` | Current @[nolint] suppressions |
+| `.references-db` | **Ephemeral** | `scan-references.py` | Parsed from Lean `/- REFERENCES -/` blocks |
+| `.session-scan-stamp` | **Ephemeral** | `start-session.sh` | Dedup timestamp |
+
+### Source-Embedded Metadata
+
+Audit-relevant metadata lives directly in Lean source files:
+
+- **`/- REFERENCES -/` blocks** — Academic citations enriched with DOIs, abstracts, citation counts (108 files). Enriched by `scripts/enrich-references.py` via scholarly APIs.
+- **`/- NARRATIVE -/` blocks** — AI-generated module descriptions (71 files).
+- **`/- @dashboard -/` blocks** — Node metadata (id, label, phase, difficulty, ref, url).
+
 ## Known Audit Findings
 
 Run `make integrity` for the full suite. Prioritized actions in `AUDIT-ACTIONS.md`.
@@ -150,3 +183,4 @@ Run `make integrity` for the full suite. Prioritized actions in `AUDIT-ACTIONS.m
 - **Session 146** — Lint audit: build gate expanded 3→6 linters. 79 nolint suppressions tracked.
 - **Session 151** — Dashboard apostrophe/esbuild blank-page bug. Added Layer 1.5 JS syntax gate.
 - **Session 152** — esbuild comment-separator blank-page bug. Added `--use-gl=swiftshader` for Puppeteer.
+- **Session 156** — Dashboard node inspect overhaul: kind badges, tags, statement_typechecks, missing_typeclasses, hover hints on all sections. Reference deduplication across 4 sources (SRC, links, REFERENCES, sorry-db) with DOI/arXiv/citation badges. Narratives migrated to `/- NARRATIVE -/` blocks. `.references-db` made ephemeral. Scan deduplication via `.session-scan-stamp`. Smoke test `/data` crash fixed. Removed ~580 lines dead code (renderDataView, /data tests).

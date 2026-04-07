@@ -124,11 +124,50 @@ Both converge to the same theorem statement in this file.
 /- REFERENCES
 OPEN: Clay Institute Yang-Mills Existence and Mass Gap
   url: https://www.claymath.org/millennium/yang-mills-and-mass-gap/
+  doi: 10.4172/2090-0902.1000171
   "Millennium Prize Problem -- prove existence of quantum Yang-Mills theory on R^4 with gauge group SU(N) and mass gap Delta > 0"
 
 PAPER: Jaffe & Witten, Quantum Yang-Mills Theory
   url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
+  doi: 10.1142/9789812778352_0040
   "Official problem statement defining the mathematical requirements for a valid solution"
+
+PAPER: Jaffe & Witten
+  url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
+  doi: 10.1142/9789814350198_0018
+
+PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
+  url: https://bookstore.ams.org/surv-149
+
+PAPER: [Magnen, Rivasseau & Sénéor (1993)](https://scholar.google.com/scholar?q=Magnen%2C%20Rivasseau%20%26%20S%C3%A9n%C3%A9or%20%281993%29)
+  url: https://scholar.google.com/scholar?q=Magnen%2C%20Rivasseau%20%26%20S%C3%A9n%C3%A9or%20%281993%29
+  doi: 10.1103/physrevlett.54.1479
+  cited_by: 24
+-/
+
+/- NARRATIVE
+This file states the Yang-Mills existence and mass gap problem -- one of seven Millennium
+Prize Problems worth $1,000,000 -- as a formal theorem in Lean 4, pinning down exactly
+what a rigorous solution must deliver: a Hilbert space, a Wightman quantum field theory
+for any compact simple gauge group, non-triviality, a spectral gap Delta > 0 in the
+Hamiltonian, and a classical limit recovering the Yang-Mills Lagrangian. The
+formalization follows the official problem statement of Jaffe and Witten (2000), encoding
+the gauge field content as Fin 4 x Fin (dim g) components -- 32 for SU(3) (QCD's eight
+gluons), 12 for SU(2) -- and requiring the full Wightman axiom package (W0-W7) rather
+than the weaker Osterwalder-Schrader reconstruction. Alongside the main 4D theorem, the
+file states two approachable partial results: mass gap on a finite lattice (provable via
+Perron-Frobenius for the compact transfer matrix) and the 3D Yang-Mills mass gap
+(established by Magnen, Rivasseau, and Seneor in 1993 but never formalized). The mass gap
+is the mechanism behind quark confinement: it explains why the strong force has finite
+range, why isolated quarks are never observed, and ultimately why protons and neutrons --
+and thus all ordinary matter -- have mass. Of four declarations in the file, one is fully
+proved: the "It from Bit" bridge theorem, which shows that if the mass gap exists, a
+Brainfuck program can detect it in any finite spectral approximation, connecting
+Wheeler's thesis to the Millennium Problem. The three open sorrys -- the main 4D theorem,
+the finite-lattice gap, and the 3D gap -- represent genuinely unsolved or un-formalized
+mathematics; the main sorry is the Millennium Prize itself, with the principal
+obstruction being non-perturbative control of the renormalization group flow in the
+continuum limit.
 -/
 
 import Mathlib

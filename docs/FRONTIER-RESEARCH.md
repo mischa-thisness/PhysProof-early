@@ -7,7 +7,7 @@ Research conducted via parallel web agents checking all major proof assistants (
 
 | Area | Existing Formalizations | PhysProof Infrastructure | Gap Size | Priority |
 |------|------------------------|--------------------------|----------|----------|
-| **Constructive QFT 4D** | Douglas et al. (free field, Lean 4, 2026) | ~50% — Wightman structure, lattice, spectral (176 sorrys in core modules; stepApprox architectural flaw) | Medium | **HIGHEST** |
+| **Constructive QFT 4D** | Douglas et al. (free field, Lean 4, 2026) | ~80% — Wightman structure, lattice, spectral (18 sorrys in unbounded operator core; stepApprox needs Measurable f) | Medium | **HIGHEST** |
 | **Confinement** | Nothing (Chatterjee 2021 on paper only) | ~50% — Wilson loops, lattice gauge, Lie groups (definitional; Chatterjee theorem not yet formalized) | Medium | HIGH |
 | **GR / Einstein Eqns** | Schwarzschild coordinate pipeline (Lean 4, 2026) | 70% — fiber bundles, connections, curvature | Medium | MEDIUM |
 | **Quantum Gravity** | Nothing in any proof assistant | 65% — causal sets, LCQFT, tensor networks | Medium | MEDIUM |
@@ -160,7 +160,7 @@ Layer 7 (MISSING): GAGA principle, Hodge filtration, polarized Hodge structures
 
 **Status (session 155):** SpectralTheorem.lean has 52 sorrys including a known architectural flaw in the pushforward PVM construction — integer-grid `stepApprox` only captures 2 of the (-1,1) range when ψ(λ) = λ/√(1+λ²), making the change-of-variables formula false for integer-grid integrals. Proposed fixes: (A) refine to 1/m-width intervals, (B) redefine integralUnbounded for pushforward PVMs, (C) restructure to work directly with bounded transform. This is not merely a missing proof — it requires an architectural decision before the spectral integral pipeline can close.
 
-**Sorry-weighted reality check:** The unbounded operator module has 176 active sorrys across 122 theorems. OVDs are skeletal (3 theorems, 4 sorrys). The Wightman axioms structure exists with integrity ~80% but 13 sorrys remain in domain compatibility and distributional kernel areas.
+**Sorry-weighted reality check (session 156):** The unbounded operator module has 18 active sorrys (SpectralTheorem 13, StonesTheorem 3, PVMIntegration 2). OVDs have 1 sorry. The Wightman axioms structure has 3 sorrys remaining in domain compatibility areas.
 
 ### What's Missing (Mathematics Itself)
 
@@ -291,6 +291,6 @@ PhysProof is the **only project** with:
 - Causal set + holographic foundations for quantum gravity
 - The bridge from BF Turing completeness to physical mass gap
 
-**Caveat:** These contributions are structurally novel but carry significant sorry density — the unbounded operator module alone has 176 active sorrys across its core files. The infrastructure is best understood as a well-typed blueprint with working import chains and correct signatures, not a library of proved theorems. The gap between "structure exists" and "theorems proved" is the central challenge.
+**Caveat:** These contributions are structurally novel but still carry sorry density — the unbounded operator module has 18 active sorrys concentrated in SpectralTheorem (13) and StonesTheorem (3). The infrastructure is a well-typed blueprint with working import chains and correct signatures, increasingly backed by genuine proofs (540 done, 112 open project-wide). The gap between "structure exists" and "theorems proved" is narrowing but remains the central challenge.
 
 The `stepApprox_convergence` architectural blocker (see §4, "The Critical Path") is on the critical path for the entire field of formalized QFT.

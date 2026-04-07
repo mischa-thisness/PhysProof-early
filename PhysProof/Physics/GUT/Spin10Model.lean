@@ -69,6 +69,12 @@ statement that "all roads lead to Spin(10)."
 * Baez & Huerta, *Bull. AMS* 47 (2010) — the commutative diagram
 -/
 
+/- REFERENCES
+PAPER: Baez & Huerta, Theorem 3 (Levi Conant Prize 2013)
+  url: https://doi.org/10.2307/j.cttq955w.10
+  doi: 10.2307/j.cttq955w.10
+-/
+
 import Mathlib
 import PhysProof.Physics.GUT.GeorgiGlashow
 import PhysProof.Physics.GUT.PatiSalam

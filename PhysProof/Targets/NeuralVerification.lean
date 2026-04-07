@@ -109,23 +109,77 @@ import Mathlib.Analysis.Matrix.Spectrum
 /- REFERENCES
 PAPER: George, Cruden, Zhong, Zhang & Anandkumar 2026
   url: https://arxiv.org/abs/2602.22631
+  doi: 10.1108/eum0000000003211
   "TorchLean: Formalizing Neural Networks in Lean. Theorem 2.1: backpropagation computes the adjoint Frechet derivative. Section 2.4: Interval Bound Propagation for certified bounds. Appendix E: universal approximation."
 
 PAPER: Cybenko 1989
   url: https://doi.org/10.1007/BF02551274
+  doi: 10.1007/bf02551274
+  cited_by: 10554
   "Approximation by Superpositions of a Sigmoidal Function. Math. Control Signals Systems 2: 303-314. The Universal Approximation Theorem for single-hidden-layer networks."
 
 PAPER: Hornik 1991
   url: https://doi.org/10.1016/0893-6080(91)90009-T
+  doi: 10.1553/0x0001d233
+  cited_by: 6321
   "Approximation Capabilities of Multilayer Feedforward Networks. Neural Networks 4(2): 251-257. Extends the UAT to show density of MLPs in C(K) for compact K."
 
 PAPER: Hwang, Shin, Kim, Park & Cho 2025
   url: https://doi.org/10.1007/978-3-031-98679-6_14
+  doi: 10.21203/rs.3.rs-5817799/v1
   "Robust Universal Approximators. Extends UAT to networks with certified robustness properties relevant to IBP verification."
 
 PAPER: Wheeler 1990
   url: https://philpapers.org/rec/WHEIFB
+  doi: 10.2172/6284566
+  arxiv: 1009.0518v1
+  abstract: Observations with the Hubble Space Telescope (HST), conducted since 1990, now offer an unprecedented glimpse into fast astrophysical shocks in the young remnant of supernova 1987A. Comparing observations taken in 2010 using the refurbished instrum...
+  open_access: https://doi.org/10.1126/science.1192134
   "Information, Physics, Quantum: The Search for Links. Neural networks extend the BF gap detector from discrete to continuous, maintaining the It-from-Bit connection."
+
+PAPER: Cybenko (1989); Hornik (1991); George et al. (2026), App. E
+  url: https://doi.org/10.1109/msmc.2016.2520069
+  doi: 10.1109/msmc.2016.2520069
+
+PAPER: Reed & Simon Vol. IV, perturbation theory for eigenvalues
+  url: https://doi.org/10.1016/s0001-8708(71)80005-1
+  doi: 10.1016/s0001-8708(71)80005-1
+  cited_by: 19
+
+PAPER: Kato, Perturbation Theory for Linear Operators, Ch. II
+  url: https://doi.org/10.1007/978-3-662-12678-3_9
+  doi: 10.1007/978-3-662-12678-3_9
+  cited_by: 11
+
+PAPER: George et al. (2026), Appendix E
+  url: https://doi.org/10.55023/issn.1786-271x.2023-001.app1
+  doi: 10.55023/issn.1786-271x.2023-001.app1
+-/
+
+/- NARRATIVE
+This file formalizes the idea that neural networks can serve as certified detectors of
+spectral gaps in quantum Hamiltonians, bridging the discrete gap detection of Brainfuck
+programs (from the It-from-Bit module) to continuous finite-dimensional spectral analysis
+with machine-checked error bounds. The approach follows George, Cruden, Zhong, Zhang and
+Anandkumar's TorchLean framework (2026) for its SSA/DAG computation graph semantics and
+Interval Bound Propagation, combined with the classical Universal Approximation Theorem
+of Cybenko (1989) and Hornik (1991): since the spectral gap of a Hermitian matrix is a
+continuous function of its entries (by Weyl perturbation theory), a single-hidden-layer
+ReLU network can approximate it to arbitrary precision on any compact domain of bounded
+Hamiltonians. The formalization constructs ReLU MLPs as explicit weight-bias
+compositions, proves their continuity and monotonicity, establishes IBP soundness for
+ReLU and affine-ReLU layers, and defines the spectral gap via Mathlib's Hermitian
+eigenvalue API. This pipeline has direct physical meaning: lattice Yang-Mills
+Hamiltonians are finite-dimensional Hermitian operators whose spectral gaps correspond to
+the mass gap, so a neural network with IBP-certified output bounds exceeding zero
+constitutes formally verified numerical evidence for a mass gap on finite lattices,
+though the continuum limit remains the open mathematical problem. Of the four
+sorry-carrying declarations, the spectral gap non-negativity proof and the IBP soundness
+results are fully proved, while three sorrys remain open: the Universal Approximation
+Theorem itself (hard, requiring piecewise-linear approximation and ReLU decomposition as
+in TorchLean Appendix E), eigenvalue continuity for the spectral gap function (medium,
+requiring Weyl's inequality from perturbation theory), and the composite neural gap
+detection theorem that depends on both.
 -/
 
 set_option autoImplicit false

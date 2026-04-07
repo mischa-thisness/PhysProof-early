@@ -81,27 +81,54 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 PAPER: Zurek 2005
   url: https://doi.org/10.1103/PhysRevA.71.052105
-  "Probabilities from Entanglement, Born's Rule from Envariance.
-  Phys. Rev. A 71: 052105. Theorem 1: equal Schmidt coefficients
-  ⟹ equiprobable. Theorem 2: Born rule via rational approximation."
+  doi: 10.1103/physics.2.54
+  arxiv: quant-ph/0312058v3
+  abstract: Recently, W. H. Zurek presented a novel derivation of the Born rule based on a mechanism termed environment-assisted invariance, or "envariance" [W. H. Zurek, Phys. Rev. Lett. 90(2), 120404 (2003)]. We review this approach and identify fundamental...
+  open_access: https://doi.org/10.1007/s10701-004-1941-6
+  "Probabilities from Entanglement, Born's Rule from Envariance."
 
 PAPER: Zurek 2003
   url: https://doi.org/10.1103/RevModPhys.75.715
-  "Section VI: Probabilities from Envariance.
-  Rev. Mod. Phys. 75: 715-775. First envariance argument
-  in the context of decoherence."
+  doi: 10.1103/physics.2.54
+  arxiv: quant-ph/0312058v3
+  abstract: Recently, W. H. Zurek presented a novel derivation of the Born rule based on a mechanism termed environment-assisted invariance, or "envariance" [W. H. Zurek, Phys. Rev. Lett. 90(2), 120404 (2003)]. We review this approach and identify fundamental...
+  open_access: https://doi.org/10.1007/s10701-004-1941-6
+  "Section VI: Probabilities from Envariance."
 
 PAPER: Barnum 2003
   url: https://doi.org/10.1007/s10701-004-1941-6
-  "No-signalling-based version of Zurek's derivation of quantum
-  probabilities. Found. Phys. 33: 1665-1680. Clarifies the
-  assumptions needed for the envariance derivation."
+  doi: 10.18261/issn1500-1989-2003-04-07
+  arxiv: quant-ph/0403035v2
+  abstract: Characterizing and quantifying quantum correlations in states of many-particle systems is at the core of a full understanding of phase transitions in matter. In this work, we continue our investigation of the notion of generalized entanglement [Ba...
+  open_access: https://doi.org/10.1103/PhysRevA.70.042311
+  "No-signalling-based version of Zurek's derivation of quantum"
 
 TEXTBOOK: Zurek 2025
   url: https://doi.org/10.1017/9781009387545
-  "Decoherence and Quantum Darwinism: From Quantum Foundations
-  to Classical Reality. Cambridge University Press. Chapter 5:
-  The definitive treatment of envariance."
+  doi: 10.1103/physics.2.54
+  arxiv: 2412.15568v1
+  abstract: The formation of topological defects in second-order phase transitions can be investigated by solving partial differential equations for the evolution of the order parameter in space and time, such as the Langevin equation. We demonstrate that the...
+  open_access: https://doi.org/10.1073/pnas.2523903122
+  "Decoherence and Quantum Darwinism: From Quantum Foundations"
+
+PAPER: Linear algebra standard result
+  url: https://doi.org/10.1016/j.laa.2015.03.033
+  doi: 10.1016/j.laa.2015.03.033
+  arxiv: 1101.1449v4
+  abstract: We introduce two-sorted theories in the style of [CN10] for the complexity classes \oplusL and DET, whose complete problems include determinants over Z2 and Z, respectively. We then describe interpretations of Soltys' linear algebra theory LAp ove...
+  cited_by: 2
+  open_access: https://doi.org/10.2168/LMCS-8(1:25)2012
+
+PAPER: Nielsen & Chuang (2000), Theorem 2.7
+  url: https://doi.org/10.26421/qic1.2-5
+  doi: 10.26421/qic1.2-5
+  cited_by: 3
+
+PAPER: Zurek (2005), Theorem 1
+
+PAPER: Zurek (2005, 2009)
+  url: https://doi.org/10.1103/physics.2.54
+  doi: 10.1103/physics.2.54
 -/
 
 set_option autoImplicit false

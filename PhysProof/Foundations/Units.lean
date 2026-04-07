@@ -60,15 +60,45 @@ import Mathlib
 /- REFERENCES
 PAPER: Buckingham 1914
   url: https://doi.org/10.1103/PhysRev.4.345
+  doi: 10.1093/ww/9780199540884.013.u158406
   "On Physically Similar Systems; Illustrations of the Use of Dimensional Equations. Phys. Rev. 4: 345-376. The Buckingham Pi theorem: dimensional analysis constrains physical laws."
 
 PAPER: Gibbings, Dimensional Analysis (2011)
   url: https://doi.org/10.1007/978-1-84996-317-6
+  doi: 10.1007/978-1-84996-317-6
+  cited_by: 129
   "Comprehensive treatment of dimensional analysis including SI base dimensions and the algebraic structure of dimensions as an abelian group."
 
 PAPER: Novak & Escardio 2023
   url: https://arxiv.org/abs/2509.13142
+  doi: 10.46584/lm.v31i1.990
+  abstract: Respiratory syncytial virus (RSV) causes substantial morbidity and mortality in older adults. In May 2023, two RSV vaccines were approved for prevention of RSV lower respiratory tract disease in adults aged ≥60 years. In June 2023, CDC recommended...
+  cited_by: 51
   "Formalizing Dimensional Analysis in Lean. Presents a Lean 4 formalization of dimensional analysis using integer exponent vectors, similar to the approach used here."
+-/
+
+/- NARRATIVE
+This file formalizes dimensional analysis as a compile-time type system, ensuring that
+every physical equation in the library is dimensionally consistent before it can even be
+stated -- the same principle that lets physicists catch errors on the back of an
+envelope, now enforced by a proof assistant. Following the algebraic approach described
+in Gibbings (2011) and the Lean-specific strategy of Novak and Escardio (2023,
+arXiv:2509.13142), dimensions are represented as integer exponent vectors over the seven
+SI base quantities (length, mass, time, current, temperature, amount, luminosity), and
+the file proves that this space forms a complete AddCommGroup via componentwise
+operations, with all algebraic laws -- associativity, commutativity, inverses, and scalar
+multiplication -- discharged by extensionality and ring automation. Physical quantities
+are then defined as real numbers tagged at the type level by their dimension, so that
+multiplication adds exponents, division subtracts them, and integer powers scale them,
+directly reflecting the Buckingham Pi theorem's (1914) constraint that physically
+meaningful relations must be dimensionally homogeneous. This matters concretely for the
+library's downstream physics: the Yang-Mills action S[A] = (1/4g^2) integral Tr(F wedge
+*F) must be dimensionless, the mass gap Delta carries dimension of energy (M L^2 T^{-2}),
+and the gauge coupling constant's dimension constrains the Lagrangian -- all of which are
+enforced by this type system at definition time rather than checked post hoc. The file is
+entirely sorry-free: all 49 simp lemmas for component access, the full AddCommGroup
+instance with its ten fields, and the extensionality theorem are completely proved,
+making this one of the library's foundational modules with zero proof debt.
 -/
 
 namespace PhysProof

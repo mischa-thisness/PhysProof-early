@@ -73,6 +73,20 @@ This is Wheeler's thesis made rigorous at the level of
 [spectral theory](https://en.wikipedia.org/wiki/Spectral_theorem).
 -/
 
+/- REFERENCES
+PAPER: Reed & Simon Vol I, Thm VII.2 (spectrum = support of spectral measure)
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+
+PAPER: [Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)
+  url: https://doi.org/10.1017/CBO9780511804076
+  doi: 10.1017/CBO9780511804076
+
+PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
+  url: https://bookstore.ams.org/surv-149
+-/
+
 import PhysProof.Foundations.ItFromBit.ItFromBit
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration
 import Mathlib.Util.AssertNoSorry

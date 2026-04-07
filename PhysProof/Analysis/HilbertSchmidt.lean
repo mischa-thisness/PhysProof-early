@@ -56,6 +56,33 @@ For the PhysProof project, HS operators are essential because:
 * Conway, *A Course in Functional Analysis*, Ch. II
 -/
 
+/- REFERENCES
+PAPER: Reed & Simon, Methods of Modern Math. Physics I, Thm VI.22
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+
+PAPER: Reed & Simon, Vol I, Thm VI.22
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+
+PAPER: Reed & Simon, Vol I, Thm VI.16; Conway, Thm II.5.1
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+
+PAPER: Reed & Simon, Vol I, Thm VI.9
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+
+PAPER: Reed & Simon, Vol I, Thm VI.23
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+-/
+
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Spectrum

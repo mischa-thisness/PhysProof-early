@@ -79,15 +79,41 @@ import PhysProof.Linter
 /- REFERENCES
 PAPER: Deutsch 2013
   url: https://arxiv.org/abs/1210.7439
+  doi: 10.37307/j.2194-1823.2013.48.03
+  cited_by: 2
   "Constructor Theory. Synthese 190(18): 4331-4359. Definitions 1-3: Task, Constructor, Possible/Impossible. Section 3.1: task composition and category structure."
 
 PAPER: Deutsch & Marletto 2015
   url: https://arxiv.org/abs/1405.5563
+  doi: 10.14738/aivp.101.11792
   "Constructor Theory of Information. Proc. R. Soc. A 471(2174): 20140540. Extends constructor theory to information; builds on Task primitives defined here."
 
 PAPER: Deutsch & Marletto 2025
   url: https://arxiv.org/abs/2505.08692
+  doi: 10.14738/aivp.101.11792
+  abstract: W Niemieckim Muzeum Historycznym z okazji 80. rocznicy zakończenia II wojny światowej otwarto interesującą ekspozycję prezentującą sześć wystaw zorganizowanych w latach 1945–1948 w Europie Wschodniej i Zachodniej. To „muzealny głos” dokumentujący ...
   "Constructor Theory of Time. Extends constructor theory to temporal structure."
+-/
+
+/- NARRATIVE
+This file formalizes the core primitives of David Deutsch's constructor theory, a radical
+reformulation of physics that replaces dynamical laws with a single question: which
+transformations are possible and which are impossible? Following Deutsch (2013,
+Definitions 1-3), the formalization models attributes as sets of substrate states, tasks
+as input-output attribute pairs, and constructors as transformation witnesses that map
+input states to output states while retaining the ability to act again. The key
+structural result -- that task composition is associative, giving tasks a category
+structure (Deutsch 2013, Section 3.1) -- is proved by simp in one line, as composition
+simply chains input and output attributes. This framework matters for physics because it
+recasts fundamental constraints like the no-cloning theorem and energy conservation as
+impossibility statements about tasks, and critically for PhysProof's goals, it restates
+the Yang-Mills mass gap as "the task of creating a particle with energy in (0, Delta)
+from the vacuum is impossible" -- shifting from constructive dynamics to an impossibility
+proof that may be more tractable. The file is fully proved with zero sorry's; the one
+noted limitation is that the constructor's repeatability condition (`retains_ability`) is
+currently modeled as `True` (flagged by audit), since full repeatability would require
+modeling the constructor's internal state restoration, which awaits the richer substrate
+theory built downstream in the constructor theory of information module.
 -/
 
 set_option autoImplicit false

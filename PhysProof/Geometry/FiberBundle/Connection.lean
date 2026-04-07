@@ -64,6 +64,41 @@ In Yang-Mills theory:
 - The curvature F = dA + A wedge A is the field strength tensor (electromagnetic field for U(1))
 -/
 
+/- REFERENCES
+PAPER: [Kobayashi-Nomizu Vol. I, §I.4](https://doi.org/10.1002/9781118165584)
+  url: https://doi.org/10.1002/9781118165584
+  doi: 10.1002/9781118165584
+
+PAPER: Kobayashi & Nomizu, Vol. I, Proposition II.1.1 (https://doi.org/10.1002/9781118165584)
+  url: https://doi.org/10.1002/9781118165584
+  doi: 10.1002/9781118165584
+
+PAPER: [Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)
+  url: https://doi.org/10.1201/9781315275826
+  doi: 10.1201/9781315275826
+
+PAPER: [Nakahara §10.3](https://doi.org/10.1201/9781315275826)
+  url: https://doi.org/10.1201/9781315275826
+  doi: 10.1201/9781315275826
+
+PAPER: Kobayashi & Nomizu, Vol. I, Ch. I (tangent vectors of curves)
+  url: https://doi.org/10.20944/preprints202412.0589.v1
+  doi: 10.20944/preprints202412.0589.v1
+
+PAPER: Kobayashi & Nomizu, Vol. I, Theorem II.3.1
+  url: https://doi.org/10.20944/preprints202412.0589.v1
+  doi: 10.20944/preprints202412.0589.v1
+
+PAPER: Kobayashi & Nomizu, Vol. I, Proposition II.3.2
+  url: https://doi.org/10.20944/preprints202412.0589.v1
+  doi: 10.20944/preprints202412.0589.v1
+  cited_by: 63
+
+PAPER: [Kobayashi-Nomizu Vol. I, Theorem II.3.1](https://doi.org/10.1002/9781118165584)
+  url: https://doi.org/10.1002/9781118165584
+  doi: 10.1002/9781118165584
+-/
+
 import Mathlib
 import PhysProof.Geometry.FiberBundle.PrincipalBundle
 import PhysProof.Linter

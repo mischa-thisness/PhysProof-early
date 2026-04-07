@@ -246,6 +246,17 @@ def main():
     db = load_db()
     all_sorrys = db.get('sorrys', [])
 
+    # Load enriched references database (optional)
+    global _ref_db
+    _ref_db = None
+    ref_db_path = os.path.join(os.path.dirname(__file__), '..', '.references-db')
+    if os.path.exists(ref_db_path):
+        try:
+            with open(ref_db_path) as f:
+                _ref_db = json.load(f)
+        except (json.JSONDecodeError, IOError):
+            pass
+
     # Load audit data for cross-referencing
     audit = None if args.no_audit else load_audit_data()
 
@@ -320,6 +331,23 @@ def main():
             print(f"      Strategy: {s}")
         if t['reference']:
             print(f"      Ref: {t['reference']}")
+            # Show enriched data from .references-db if available
+            if _ref_db:
+                file_key = t['file']
+                file_refs = _ref_db.get('files', {}).get(file_key, {}).get('references', [])
+                for fr in file_refs:
+                    ref_text = t['reference'].lower()
+                    cite_text = (fr.get('citation', '') or '').lower()
+                    # Match by substring overlap
+                    if any(w in cite_text for w in ref_text.split()[:3] if len(w) > 3):
+                        if fr.get('doi'):
+                            print(f"      DOI: https://doi.org/{fr['doi']}")
+                        if fr.get('arxiv'):
+                            print(f"      arXiv: https://arxiv.org/abs/{fr['arxiv']}")
+                        if fr.get('abstract'):
+                            ab = fr['abstract'][:150] + ('...' if len(fr['abstract']) > 150 else '')
+                            print(f"      Abstract: {ab}")
+                        break
         if t['notes']:
             n = t['notes'][:90] + ('...' if len(t['notes']) > 90 else '')
             print(f"      Last attempt: {n}")

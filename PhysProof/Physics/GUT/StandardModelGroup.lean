@@ -50,6 +50,16 @@ Without it, the map SM → SU(5) would not be injective.
 * O'Raifeartaigh, *Group Structure of Gauge Theories*, Cambridge 1986
 -/
 
+/- REFERENCES
+PAPER: Baez & Huerta (2010)
+  url: https://doi.org/10.2307/j.cttq955w.10
+  doi: 10.2307/j.cttq955w.10
+
+PAPER: Baez & Huerta, Theorem 1
+  url: https://doi.org/10.2307/j.cttq955w.10
+  doi: 10.2307/j.cttq955w.10
+-/
+
 import Mathlib
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
 import PhysProof.Algebra.LieGroup.CompactSimple

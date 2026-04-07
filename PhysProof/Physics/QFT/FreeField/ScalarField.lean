@@ -130,13 +130,21 @@ The on-shell energy ω_p = √(‖p‖² + m²) has comprehensive proved propert
 
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. II
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
   "Ch. X.7: free scalar field construction, mass shell, Segal quantization, and verification of Wightman axioms"
 
 TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That
+  url: https://doi.org/10.1515/9781400884230
+  doi: 10.1515/9781400884230
+  cited_by: 96
   "Ch. 3: the free scalar field as the canonical example of a Wightman theory, two-point function, and spectral properties"
 
 TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
   url: https://doi.org/10.1007/978-1-4612-4728-9
+  doi: 10.1063/1.2914804
+  cited_by: 1
   "Ch. 1-2: free field construction, Fock space, and the mass gap m of the free scalar field"
 
 TEXTBOOK: Folland, Quantum Field Theory: A Tourist Guide for Mathematicians
@@ -145,7 +153,74 @@ TEXTBOOK: Folland, Quantum Field Theory: A Tourist Guide for Mathematicians
 
 TEXTBOOK: Bogolubov, Logunov, Oksak & Todorov, General Principles of Quantum Field Theory
   url: https://doi.org/10.1007/978-94-009-0491-0
+  doi: 10.1007/978-94-009-0491-0
+  cited_by: 201
   "Ch. 7: free fields, Wightman functions, and the Pauli-Jordan propagator"
+
+PAPER: [Asbóth et al., A Short Course on Topological Insulators; Ashcroft & Mermin, Solid State Physics](https://link.springer.com/book/10.1007/978-3-319-25607-8)
+  url: https://link.springer.com/book/10.1007/978-3-319-25607-8
+  doi: 10.1007/978-3-319-25607-8
+  cited_by: 863
+
+PAPER: Standard analysis of smooth functions with polynomial growth
+  url: https://doi.org/10.1017/cbo9781139105798.035
+  doi: 10.1017/cbo9781139105798.035
+
+PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
+  url: https://bookstore.ams.org/surv-149
+
+PAPER: Reed & Simon Vol. II, Ch. X.7
+  url: https://doi.org/10.21236/ada280091
+  doi: 10.21236/ada280091
+
+PAPER: [Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)
+  url: https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that
+  doi: 10.1515/9781400884230
+  cited_by: 89
+
+PAPER: Reed & Simon Vol. II, §X.7; Folland QFT §4.3
+  url: https://doi.org/10.1256/wea.01.04
+  doi: 10.1256/wea.01.04
+  cited_by: 1
+
+PAPER: Reed & Simon Vol. II, §X.7; Glimm & Jaffe Ch. 3
+  url: https://doi.org/10.1007/bfb0113085
+  doi: 10.1007/bfb0113085
+  cited_by: 2
+
+PAPER: [Reed & Simon Vol. II, Prop X.45](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
+  doi: 10.1007/978-3-319-30091-7_4
+
+PAPER: [Folland, QFT, §4.3](https://bookstore.ams.org/surv-149)
+  url: https://bookstore.ams.org/surv-149
+  doi: 10.1680/fsrfyo.01206.0007
+-/
+
+/- NARRATIVE
+This file formalizes the free massive scalar field -- the simplest relativistic quantum
+field theory, describing a single species of non-interacting particle -- and works toward
+proving it satisfies the Wightman axioms, which would be the first complete such
+verification in any proof assistant. The construction follows the standard pipeline from
+Reed and Simon (Vol. II, Ch. X.7) and Glimm and Jaffe: define the on-shell energy omega_p
+= sqrt(norm(p)^2 + m^2), equip the mass shell with the Lorentz-invariant measure d^3p/(2
+omega_p), build the one-particle Hilbert space L^2(d Omega_m), then construct the Segal
+field operator phi(f) = a(f_tilde) + a-dagger(f_tilde) as annihilation plus creation of
+the Fourier-restricted test function on Fock space. The free scalar field is the textbook
+workhorse of particle physics: its spectrum sigma(H) = {0} union [m, infinity) exhibits a
+mass gap equal to the particle mass m, a structure experimentally confirmed whenever
+isolated massive particles (such as pions or Higgs bosons) appear as sharp poles in
+scattering amplitudes. Of 10 declarations involving sorry, 8 are fully proved, including
+the complete on-shell energy infrastructure (positivity, smoothness, the mass-shell
+relation omega_p^2 = norm(p)^2 + m^2, and the bound omega_p >= m), the mass shell measure
+with its sigma-finiteness and temperate growth, nontriviality of the mass shell
+restriction via Fourier surjectivity, and the nontriviality theorem
+freeScalarField_isWightman via sector decomposition and the canonical commutation
+relations. The two open sorries are freeScalarField_massGap and freeScalarField_twoPoint,
+both blocked by sorry'd fields in the WightmanTheory structure (energyMomentumOp and
+spectralMeasureH) that await Poincare representation infrastructure on Fock space; the
+mathematical arguments -- multi-particle energy bounds and inner product identities --
+are already proved and ready to deploy once those upstream gaps close.
 -/
 
 import Mathlib

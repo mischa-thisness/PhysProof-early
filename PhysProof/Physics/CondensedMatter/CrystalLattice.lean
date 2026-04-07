@@ -69,13 +69,49 @@ same `HasMassGap` predicate used for Yang-Mills.
 
 /- REFERENCES
 TEXTBOOK: Ashcroft & Mermin, Solid State Physics
+  url: https://doi.org/10.1126/science.197.4305.753-a
+  doi: 10.1126/science.197.4305.753-a
+  cited_by: 1
   "Ch. 4-5: Bravais lattices, reciprocal lattices, Brillouin zones, and the 14 Bravais lattice types in 3D"
 
 TEXTBOOK: Kittel, Introduction to Solid State Physics
+  url: https://doi.org/10.1063/1.3060399
+  doi: 10.1063/1.3060399
+  cited_by: 69
   "Ch. 1-2: crystal structure, lattice types, reciprocal lattice, and diffraction conditions"
 
 TEXTBOOK: Grosso & Parravicini, Solid State Physics
+  url: https://doi.org/10.1016/b978-0-12-385030-0.00018-9
+  doi: 10.1016/b978-0-12-385030-0.00018-9
   "Ch. 1: crystal symmetries, Bravais lattices, point groups, and space groups"
+
+PAPER: [Asbóth et al., A Short Course on Topological Insulators; Ashcroft & Mermin, Solid State Physics](https://link.springer.com/book/10.1007/978-3-319-25607-8)
+  url: https://link.springer.com/book/10.1007/978-3-319-25607-8
+  doi: 10.1007/978-3-319-25607-8
+  cited_by: 863
+-/
+
+/- NARRATIVE
+This file formalizes the mathematical structure of crystals — the periodic arrangements
+of atoms that underpin all of solid-state physics — giving a machine-checked foundation
+for reasoning about electronic band structure, diffraction, and spectral gaps in
+materials. The formalization follows the standard treatment in Ashcroft and Mermin
+(Chapters 4-5) and Kittel (Chapters 1-2), defining a d-dimensional Bravais lattice as a
+collection of d linearly independent basis vectors in Mathlib's EuclideanSpace, with
+lattice sites indexed by integer coordinate vectors in Z^d. The reciprocal lattice is
+constructed explicitly via the matrix formula 2pi (A^T)^{-1}, where A is the basis
+matrix, and the first Brillouin zone is defined as the Wigner-Seitz cell of the
+reciprocal lattice — the set of momenta k closer to the origin than to any nonzero
+reciprocal lattice vector G. This formalization captures the mathematical machinery that
+governs real-world X-ray diffraction (the von Laue condition), electron band structure
+(Bloch's theorem restricts crystal momentum to the Brillouin zone), and the 14 Bravais
+lattice types that classify all three-dimensional crystals. Crucially for PhysProof's
+architecture, the PeriodicPotential structure feeds directly into TightBinding and
+BlochTheory, where band gaps are shown to be instances of the same HasMassGap predicate
+used for Yang-Mills — making the condensed-matter spectral gap a concrete, physically
+validated case of the abstract mass gap concept. All three declarations that previously
+carried sorry's — position, reciprocalBasis, and BrillouinZone — are now fully proved and
+protected by assert_no_sorry regression guards, making this module entirely sorry-free.
 -/
 
 import Mathlib.Analysis.InnerProductSpace.Basic

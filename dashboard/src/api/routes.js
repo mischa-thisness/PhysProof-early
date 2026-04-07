@@ -227,6 +227,11 @@ export async function handleApiRequest(request, env, path, url) {
         if (body.curious300) kvWrites.push(env.PHYSPROOF.put("curious300-done", body.curious300));
         if (body.deep400) kvWrites.push(env.PHYSPROOF.put("deep400-done", body.deep400));
         if (body.honest500) kvWrites.push(env.PHYSPROOF.put("honest500-done", body.honest500));
+        if (body.docs) {
+          for (const [name, content] of Object.entries(body.docs)) {
+            kvWrites.push(env.PHYSPROOF.put("doc-" + name.toLowerCase(), content));
+          }
+        }
         if (body.statement_audit) kvWrites.push(env.PHYSPROOF.put("statement-audit", body.statement_audit));
         if (body.formalization_telescope) kvWrites.push(env.PHYSPROOF.put("formalization-telescope", body.formalization_telescope));
         if (body.references) kvWrites.push(env.PHYSPROOF.put("references", JSON.stringify(body.references)));
@@ -332,6 +337,17 @@ export async function handleApiRequest(request, env, path, url) {
       if (path === "/api/readme") {
         const readme = await env.PHYSPROOF.get("readme") || "No README.md synced yet.";
         return new Response(readme, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
+      }
+
+      if (path === "/api/doc") {
+        const name = url.searchParams.get("name");
+        const allowed = ["ARCHITECTURE", "SESSION-PROTOCOL", "PARALLEL-SESSIONS", "AUDIT-PROTOCOL", "DASHBOARD-GUIDE", "GOTCHAS", "FRONTIER-RESEARCH"];
+        if (!name || !allowed.includes(name)) {
+          return new Response("Not found", { status: 404, headers: apiHeaders });
+        }
+        const doc = await env.PHYSPROOF.get("doc-" + name.toLowerCase());
+        if (!doc) return new Response("Document not synced yet.", { status: 404, headers: apiHeaders });
+        return new Response(doc, { headers: { ...apiHeaders, "Content-Type": "text/plain; charset=utf-8" } });
       }
 
       if (path === "/api/fun100") {

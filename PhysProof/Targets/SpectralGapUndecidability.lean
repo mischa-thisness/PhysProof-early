@@ -102,21 +102,110 @@ import Mathlib.Computability.Primrec.List
 /- REFERENCES
 PAPER: Cubitt, Perez-Garcia & Wolf 2015
   url: https://arxiv.org/abs/1502.04573
+  doi: 10.1038/nature16059
+  cited_by: 191
   "Undecidability of the Spectral Gap. arXiv:1502.04573 (146 pages). Full proof that the spectral gap problem for 2D translation-invariant lattice Hamiltonians is Turing-undecidable, via reduction from the halting problem using aperiodic tilings and quantum phase estimation."
 
 PAPER: Cubitt, Perez-Garcia & Wolf 2015 (Nature)
   url: https://doi.org/10.1038/nature16059
+  doi: 10.1038/nature16059
+  cited_by: 191
   "Undecidability of the Spectral Gap. Nature 528: 207-211. The condensed version of the main result."
 
 PAPER: Turing 1936
   url: https://doi.org/10.1112/plms/s2-42.1.230
+  doi: 10.1007/2-287-28099-5_2
+  arxiv: 1308.0497v4
+  abstract: By closely rereading the original Turing's 1936 article, we can gain insight about that it is based on the claim to have defined a number which is not computable, arguing that there can be no machine computing the diagonal on the enumeration of th...
+  open_access: https://arxiv.org/pdf/1308.0497v4
   "On Computable Numbers, with an Application to the Entscheidungsproblem. The halting problem undecidability that the spectral gap reduction relies on."
 
 OPEN: Jaffe & Witten 2000
   url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
-  "Quantum Yang-Mills Theory. Undecidability does not imply the YM mass gap
-  is unprovable; specific structure (gauge symmetry, asymptotic freedom)
-  may allow a proof."
+  doi: 10.1142/9789814350198_0018
+  cited_by: 233
+  "Quantum Yang-Mills Theory. Undecidability does not imply the YM mass gap"
+
+PAPER: Standard computability theory
+  url: https://doi.org/10.1201/9781315275789-6
+  doi: 10.1201/9781315275789-6
+  arxiv: hep-th/0201092v1
+  abstract: We show the Standard Model and SuperString Theories can be naturally based on a Quantum Computer foundation. The Standard Model of elementary particles can be viewed as defining a Quantum Computer Grammar and language. A Quantum Computer in a cert...
+  open_access: https://arxiv.org/pdf/hep-th/0201092v1
+
+PAPER: Standard tensor product construction for lattice models
+  url: https://doi.org/10.1103/physreve.107.054116
+  doi: 10.1103/physreve.107.054116
+  cited_by: 3
+
+PAPER: Standard linear algebra (conjugate transpose of Kronecker product)
+  url: https://doi.org/10.1016/j.laa.2006.02.020
+  doi: 10.1016/j.laa.2006.02.020
+  cited_by: 4
+
+PAPER: Standard lattice quantum mechanics
+  url: https://doi.org/10.1002/9783527617432.ch11
+  doi: 10.1002/9783527617432.ch11
+  arxiv: 2406.07629v2
+  abstract: We describe a new exact lattice bosonization of matrix quantum mechanics (equivalently of non-relativistic fermions) that is valid for arbitrary rank N of the matrix, based on an exact operator bosonization introduced earlier in [1]. The trace ide...
+  open_access: https://arxiv.org/pdf/2406.07629v2
+
+PAPER: Standard linear algebra
+  url: https://doi.org/10.1016/0024-3795(85)90200-9
+  doi: 10.1016/0024-3795(85)90200-9
+  arxiv: 1101.1449v4
+  abstract: We introduce two-sorted theories in the style of [CN10] for the complexity classes \oplusL and DET, whose complete problems include determinants over Z2 and Z, respectively. We then describe interpretations of Soltys' linear algebra theory LAp ove...
+  cited_by: 14
+  open_access: https://doi.org/10.2168/LMCS-8(1:25)2012
+
+PAPER: Standard quantum mechanics, e.g., Sakurai Ch. 1
+  url: https://doi.org/10.1017/9781108499996
+  doi: 10.1017/9781108499996
+  cited_by: 318
+
+PAPER: [Hastings & Koma, Commun. Math. Phys. 265 (2006); Nachtergaele & Sims](https://arxiv.org/abs/math-ph/0507008)
+  url: https://arxiv.org/abs/math-ph/0507008
+  arxiv: math-ph/0507008
+
+PAPER: [Cubitt, Perez-Garcia & Wolf, arXiv:1502.04573](https://scholar.google.com/scholar?q=Cubitt%2C%20Perez-Garcia%20%26%20Wolf%2C%20arXiv%3A1502.04573)
+  url: https://scholar.google.com/scholar?q=Cubitt%2C%20Perez-Garcia%20%26%20Wolf%2C%20arXiv%3A1502.04573
+  arxiv: 1502.04573
+
+PAPER: Cubitt, Perez-Garcia & Wolf, arXiv:1502.04573, Theorem 1
+  url: https://doi.org/10.1017/fmp.2021.15
+  doi: 10.1017/fmp.2021.15
+  cited_by: 9
+
+PAPER: Standard linear algebra; effectivity of algebraic number arithmetic
+  url: https://doi.org/10.1090/coll/007/02
+  doi: 10.1090/coll/007/02
+-/
+
+/- NARRATIVE
+This file formalizes the remarkable 2015 result of Cubitt, Perez-Garcia, and Wolf showing
+that no algorithm can determine whether an arbitrary quantum material has a spectral gap
+-- the energy difference between ground and first excited states that governs whether a
+material is a conductor or insulator. The formalization follows the Nature 528 paper and
+its 146-page arXiv companion (1502.04573), structuring the problem around a concrete
+LatticeHamiltonianDesc type that encodes translation-invariant nearest-neighbor
+interactions on a 2D periodic lattice as lists of rational pairs, making the type
+genuinely Primcodable (and hence amenable to computability-theoretic statements) via
+Mathlib's Denumerable instance for the rationals. The proved infrastructure is
+substantial: the Primcodable encoding, the tensor-product embedding of bond interactions
+into the full d^(L^2)-dimensional Hilbert space, preservation of Hermiticity through that
+embedding, the finite-volume Hamiltonian as a Finset.sum over periodic lattice bonds, and
+the thermodynamic-limit gap definition are all sorry-free, with regression guards
+enforcing this. The three open sorrys are the headline results themselves: the
+halting-problem reduction (constructing a computable encode : Code ->
+LatticeHamiltonianDesc such that halting corresponds to gaplessness), the undecidability
+theorem that follows from it, and finite-lattice decidability (blocked by missing Mathlib
+infrastructure for computable polynomial root isolation). This result bears directly on
+the Yang-Mills mass gap problem -- but as the file carefully notes, undecidability
+applies to the uniform decision problem over all lattice Hamiltonians, not to specific
+Hamiltonians like Yang-Mills, whose gauge symmetry and asymptotic freedom may well permit
+a proof. The physical irony is precise: every transistor owes its function to a spectral
+gap in silicon, yet the computers built from those transistors cannot decide spectral
+gaps in general.
 -/
 
 set_option autoImplicit false

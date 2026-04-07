@@ -66,14 +66,20 @@ import PhysProof.Foundations.Units
 /- REFERENCES
 EXPERIMENT: CODATA 2018 Recommended Values of the Fundamental Physical Constants
   url: https://physics.nist.gov/cuu/Constants/
+  doi: 10.6028/nist.sp.961r2015
+  cited_by: 53
   "NIST database of fundamental constants: hbar = 1.054571817e-34 J*s, c = 299792458 m/s (exact), G = 6.67430e-11 m^3 kg^-1 s^-2. Constants are set to 1 (natural/Planck units) in this formalization; only positivity is load-bearing."
 
 TEXTBOOK: Weinberg, The Quantum Theory of Fields, Vol. I (1995)
   url: https://doi.org/10.1017/CBO9781139644167
+  doi: 10.1017/cbo9781139644198
+  cited_by: 301
   "Section 1.1: Natural units where hbar = c = 1. All QFT formulas use natural units; the NaturalUnits typeclass captures this."
 
 TEXTBOOK: Peskin & Schroeder, An Introduction to Quantum Field Theory (1995)
   url: https://doi.org/10.1201/9780429503559
+  doi: 10.1201/9780429503559
+  cited_by: 359
   "Inside front cover: unit conversions and fundamental constants. The Yang-Mills coupling constant g is dimensionless in 4D natural units."
 -/
 

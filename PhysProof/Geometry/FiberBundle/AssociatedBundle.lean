@@ -67,15 +67,56 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 TEXTBOOK: Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I (1963)
   url: https://doi.org/10.1002/9781118165584
+  doi: 10.1126/science.143.3603.235.b
+  cited_by: 1
   "Section I.5: Associated fibre bundles. The quotient construction P x_G F, equivariant maps, and the section-equivariant map correspondence."
 
 TEXTBOOK: Nakahara, Geometry, Topology and Physics (2nd ed., 2003)
   url: https://doi.org/10.1201/9781315275826
+  doi: 10.1201/9781420056945
+  cited_by: 338
   "Chapter 10: Connection on principal bundles. Section 10.5: covariant derivative on associated bundles, the formula nabla_A s = ds + rho(A)s."
 
 TEXTBOOK: Bleecker, Gauge Theory and Variational Principles (1981)
   url: https://doi.org/10.1007/978-1-4684-0148-9
+  doi: 10.1063/1.2915268
+  cited_by: 5
   "Chapter 3: Associated bundles and the adjoint bundle Ad(P). Chapter 6: covariant derivatives and the Yang-Mills-Higgs Lagrangian."
+
+PAPER: [Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)
+  url: https://doi.org/10.1201/9781315275826
+  doi: 10.1201/9781315275826
+
+PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
+  url: https://bookstore.ams.org/surv-149
+
+PAPER: [Kobayashi-Nomizu Vol. I, §I.5](https://doi.org/10.1002/9781118165584)
+  url: https://doi.org/10.1002/9781118165584
+  doi: 10.1002/9781118165584
+-/
+
+/- NARRATIVE
+Associated bundles are the mathematical machinery that connects gauge symmetry to matter:
+given a principal bundle encoding a force field's symmetry, the associated bundle
+construction produces the vector bundles whose sections are the matter fields of physics
+-- quarks, electrons, and gluons all arise this way. This file formalizes the associated
+bundle P x_G F following Kobayashi and Nomizu (Section I.5) and Bleecker's
+gauge-theoretic treatment, defining the total space, the adjoint bundle Ad(P) whose
+sections represent infinitesimal gauge transformations, the covariant derivative type on
+associated sections, and the frame bundle of a vector bundle. The central result,
+functions_equiv_equivariant_maps, is proved in full: it constructs the explicit
+equivalence between functions M to F and G-equivariant maps P to F by choosing a section
+sigma of the principal bundle, defining g_of(p) as the unique group element with g_of(p)
+. sigma(pi(p)) = p, and then verifying the round-trip identities using the free and
+transitive fiber action. This section-equivariant map correspondence is the formal
+backbone of gauge theory -- it says that specifying a quark field (a section of P
+x_{SU(3)} C^3) is the same as specifying a color-equivariant function on the bundle, with
+the gauge choice absorbed into the trivialization. All seven declarations in the file
+pass assert_no_sorry regression guards, making this module completely sorry-free; the
+definitions for the total space, frame bundle, and covariant derivative remain
+placeholder types (P x F, M x matrix, and a function signature respectively) whose
+enrichment to proper quotient spaces and differential operators is deferred to later
+phases of the formalization.
 -/
 
 noncomputable section

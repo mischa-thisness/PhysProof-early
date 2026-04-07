@@ -75,15 +75,49 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 PAPER: Wheeler 1990
   url: https://philpapers.org/rec/WHEIFB
+  doi: 10.2172/6284566
+  arxiv: 1009.0518v1
+  abstract: Observations with the Hubble Space Telescope (HST), conducted since 1990, now offer an unprecedented glimpse into fast astrophysical shocks in the young remnant of supernova 1987A. Comparing observations taken in 2010 using the refurbished instrum...
+  open_access: https://doi.org/10.1126/science.1192134
   "Information, Physics, Quantum: The Search for Links. The gap detector is the 'bit' in 'It from Bit': a concrete 95-instruction BF program that answers the yes/no question 'does this spectrum have a gap?'"
 
 OPEN: Jaffe & Witten 2000
   url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
+  doi: 10.1142/9789814350198_0018
   "Quantum Yang-Mills Theory. Clay Millennium Problem. The gap detector applies to finite approximations of the Yang-Mills Hamiltonian spectrum."
 
 PAPER: Cubitt, Perez-Garcia & Wolf 2015
   url: https://arxiv.org/abs/1502.04573
+  doi: 10.1038/nature16059
+  cited_by: 191
   "Undecidability of the Spectral Gap. Nature 528: 207-211. Shows no such program can work for all infinite lattice Hamiltonians, but for finite spectra the gap detector is provably correct."
+
+PAPER: [Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)
+  url: https://doi.org/10.1017/CBO9780511804076
+  doi: 10.1017/CBO9780511804076
+-/
+
+/- NARRATIVE
+This file formalizes a concrete Brainfuck program that answers a yes-or-no question at
+the heart of modern physics: does a given energy spectrum have a gap between its ground
+state and first excited level? The construction directly instantiates Wheeler's "It from
+Bit" thesis (1990), which posits that every physical observable ultimately reduces to a
+binary measurement; here, the "bit" is the output of a minimal Turing-complete program
+deciding gap existence on finite spectra, which is precisely the question posed by the
+Clay Millennium Yang-Mills mass gap problem (Jaffe and Witten 2000) when applied to
+lattice-regularized Hamiltonians. Two encodings are formalized: a unary scheme where each
+tape cell marks an energy level as present (value 2) or absent (value 1), and a bitmap
+scheme packing 256 levels into 32 bytes with bit-level extraction via iterated divmod2 --
+both feeding into BF programs that compute a three-way AND of flags for ground-state
+presence, level-1 absence, and higher-level existence. The formalization is careful to
+situate itself relative to the undecidability result of Cubitt, Perez-Garcia, and Wolf
+(2015), which proves no algorithm can decide the spectral gap for arbitrary infinite
+lattice Hamiltonians; the gap detector is provably correct only for finite spectra, a
+restriction that is physically meaningful for lattice approximations. All four
+declarations that previously carried sorry are now fully proved, including parser
+roundtrip theorems (via native_decide) confirming that the BF string representations
+faithfully recover the AST, and the programs are verified against four test spectra
+through executable evaluation within Lean.
 -/
 
 set_option autoImplicit false

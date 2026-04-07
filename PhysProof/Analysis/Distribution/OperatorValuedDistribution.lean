@@ -68,22 +68,67 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That, Princeton 1964
   url: https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that
+  doi: 10.1126/science.145.3631.475
   "Ch. 3: operator-valued distributions as the mathematical type of quantum fields; common dense invariant domain"
 
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. II, Academic Press 1975
   url: https://doi.org/10.1016/B978-0-12-585002-5.X5001-8
+  doi: 10.1080/00411457608230829
   "Ch. IX-X: operator-valued distributions in the Wightman framework; domain requirements"
 
 TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View (2nd ed.), Springer 1987
   url: https://doi.org/10.1007/978-1-4612-4728-9
+  doi: 10.1063/1.2914804
+  cited_by: 1
   "Ch. 6-8: rigorous construction of OVDs in constructive QFT models"
 
 PAPER: Wightman, Quantum Field Theory in Terms of Vacuum Expectation Values, 1956
   url: https://doi.org/10.1103/PhysRev.101.860
+  doi: 10.1103/physrev.101.860
+  cited_by: 378
   "Original formulation of quantum fields as operator-valued tempered distributions"
 
 TEXTBOOK: Bogolubov, Logunov, Oksak & Todorov, General Principles of Quantum Field Theory, Kluwer 1990
+  url: https://doi.org/10.1007/978-94-009-0491-0_7
+  doi: 10.1007/978-94-009-0491-0_7
+  cited_by: 2
   "Ch. 7-9: detailed treatment of operator-valued distributions and Wightman functions"
+
+PAPER: [Streater & Wightman, Ch. 3](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)
+  url: https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that
+  doi: 10.1515/9781400884230
+  cited_by: 89
+
+PAPER: Reed & Simon Vol. I, Thm II.4
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+-/
+
+/- NARRATIVE
+This file formalizes operator-valued tempered distributions, the precise mathematical
+objects that quantum fields are — making rigorous the idea that a quantum field is not a
+function of spacetime, but a machine that eats smooth test functions and produces
+operators on a Hilbert space. Following Wightman's 1956 formulation and the treatment in
+Streater and Wightman's "PCT, Spin and Statistics, and All That" (Ch. 3), the
+formalization captures the essential structure: a common dense invariant domain D in a
+Hilbert space H, a linear map from Schwartz space S(R^n) to operators on D, domain
+invariance under both the field operators and their adjoints, and weak continuity
+ensuring that matrix elements f maps to the inner product of x with phi(f)y are
+themselves tempered distributions. The central construction is the adjoint OVD phi*,
+built via the Riesz representation theorem to produce the unique vector z satisfying the
+inner product of x with z equals the inner product of phi(f)x with y; its linearity,
+domain invariance, weak continuity, and double-adjoint closure are all fully proved using
+density arguments and conjugate symmetry of the inner product. Every quantum field theory
+experiment — from particle scattering cross-sections at the LHC to the anomalous magnetic
+moment of the electron — ultimately computes n-point Wightman functions W_n(f_1,...,f_n)
+= the inner product of the vacuum with phi(f_1)...phi(f_n) applied to the vacuum, which
+this file defines via the iterated applyFields construction. Of five declarations, four
+are fully proved including the complete adjoint OVD and its double-adjoint domain
+invariance; one sorry remains at adjointFieldMap_exists, which requires showing that the
+functional x maps to the inner product of phi(f)x with y extends from the dense domain to
+a bounded functional on all of H — a Riesz representation argument that depends on
+upstream boundedness infrastructure not yet available.
 -/
 
 namespace PhysProof

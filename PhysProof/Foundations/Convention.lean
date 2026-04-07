@@ -61,14 +61,43 @@ import Mathlib
 /- REFERENCES
 TEXTBOOK: Peskin & Schroeder, An Introduction to Quantum Field Theory (1995)
   url: https://doi.org/10.1201/9780429503559
+  doi: 10.1201/9780429503559
+  cited_by: 359
   "Appendix: Conventions and Feynman Rules. Establishes the (-,+,+,+) metric signature used here."
 
 TEXTBOOK: Weinberg, The Quantum Theory of Fields, Vol. I (1995)
   url: https://doi.org/10.1017/CBO9781139644167
+  doi: 10.1017/cbo9781139644174
+  cited_by: 1196
   "Chapter 2: Relativistic Quantum Mechanics. Uses (+,-,-,-) signature; our choice of (-,+,+,+) requires sign awareness when translating."
 
 TEXTBOOK: Misner, Thorne & Wheeler, Gravitation (1973)
+  url: https://doi.org/10.1002/asna.19752960110
+  doi: 10.1002/asna.19752960110
+  cited_by: 8
   "Section 2.4: Metric tensor and signature conventions. Discusses the two major conventions and their impact on signs throughout physics."
+-/
+
+/- NARRATIVE
+This file formalizes the sign conventions and index machinery that every equation in
+relativistic physics depends on, ensuring that a single consistent choice propagates
+through all downstream definitions from the Wightman axioms to the Yang-Mills action. The
+central object is the Minkowski metric tensor in the (-,+,+,+) "mostly-plus" or
+"particle-physics" signature, following Peskin and Schroeder's conventions rather than
+the (+,-,-,-) signature used by Weinberg and much of the general relativity literature;
+the file documents this choice explicitly so that signs can be traced when translating
+results between conventions. Built on Mathlib's matrix library, the metric is defined as
+a diagonal matrix on Fin 4 with entries diag(-1,+1,+1,+1), and the file provides the
+Lorentzian inner product, index raising and lowering operations, and a determinant-based
+4D Levi-Civita symbol. The metric signature choice is not merely notational: it
+determines the sign of the Yang-Mills action S[A] = (1/4g^2) integral Tr(F wedge *F), the
+positivity of the Hamiltonian, and ultimately whether the mass gap is a positive or
+negative quantity. In experimental terms, the (-,+,+,+) convention means timelike
+four-momenta satisfy p^2 < 0, matching the convention where the invariant mass relation
+reads p^2 = -m^2 rather than +m^2. This module is fully proved with zero sorries: the
+three theorems establishing metric symmetry, the (1,3) signature, and the involution
+property (eta squared equals the identity) are all closed by fin_cases and simp, making
+this a clean, verified foundation on which the rest of the library builds.
 -/
 
 namespace PhysProof

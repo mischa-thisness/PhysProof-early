@@ -69,22 +69,77 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972
   url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
-  "Ch. V: tempered distributions S'(R^n) as continuous linear \
-  functionals on S(R^n); Fourier transform on S'"
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+  "Ch. V: tempered distributions S'(R^n) as continuous linear \"
 
 TEXTBOOK: Rudin, Functional Analysis (2nd ed.), McGraw-Hill 1991
+  url: https://doi.org/10.1017/s002555720005333x
+  doi: 10.1017/s002555720005333x
   "Ch. 7: tempered distributions; Dirac delta; distributional derivatives; Fourier transform"
 
 TEXTBOOK: Hormander, The Analysis of Linear Partial Differential \
-  Operators I (2nd ed.), Springer 1990
   url: https://doi.org/10.1007/978-3-642-61497-2
+  doi: 10.2307/2323245
+  cited_by: 1
   "Ch. 7.1: tempered distributions and their Fourier transforms; nuclear topology on S"
 
 PAPER: Schwartz, Theorie des distributions, Hermann 1950-1951
+  url: https://doi.org/10.1515/9783110948325.59
+  doi: 10.1515/9783110948325.59
+  cited_by: 1
   "Original definition of distributions as continuous linear functionals on test function spaces"
 
 TEXTBOOK: Strichartz, A Guide to Distribution Theory and Fourier Transforms, World Scientific 2003
+  url: https://doi.org/10.1142/5314
+  doi: 10.1142/5314
+  cited_by: 116
   "Accessible treatment of tempered distributions and their Fourier transforms in R^n"
+
+PAPER: [Rudin, Functional Analysis, Ch. 7](https://www.mheducation.com/highered/product/functional-analysis-rudin/M9780070542365.html)
+  url: https://www.mheducation.com/highered/product/functional-analysis-rudin/M9780070542365.html
+  doi: 10.1006/jfan.1995.1121
+  cited_by: 6
+
+PAPER: [Reed & Simon Vol. I, Thm V.10](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+
+PAPER: [Rudin, Functional Analysis, Thm 6.27](https://www.mheducation.com/highered/product/functional-analysis-rudin/M9780070542365.html)
+  url: https://www.mheducation.com/highered/product/functional-analysis-rudin/M9780070542365.html
+  doi: 10.1006/jfan.1995.1121
+  cited_by: 6
+
+PAPER: [Reed & Simon Vol. I, Thm IX.2](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+-/
+
+/- NARRATIVE
+This file formalizes tempered distributions -- the mathematical language physicists use
+to make sense of objects like the Dirac delta "function" and quantum fields, which are
+too singular to be ordinary functions but can be rigorously defined as continuous linear
+functionals on rapidly decreasing test functions. Following Reed and Simon (Vol. I, Ch.
+V) and Schwartz's original framework, the formalization defines S'(R^n) as the continuous
+dual of Schwartz space, constructs the Dirac delta via Mathlib's bounded continuous
+function evaluation, and builds regular distributions from polynomially bounded functions
+with a detailed integrability proof that factors (1+|x|)^N growth against Schwartz decay
+using the add_pow_le bound and Lebesgue dominated convergence. The distributional
+derivative is defined by the classical transpose formula (dT/dx_i)(phi) = -T(d phi/dx_i),
+using Mathlib's lineDerivOpCLM. A notable design decision, discovered during
+formalization, was that the Fourier transform cannot preserve real-valued Schwartz space
+since the kernel e^{-2 pi i <x,xi>} is complex-valued; the file corrects this by
+delegating Fourier analysis to Mathlib's complex TemperedDistribution framework, where
+both the forward and inverse transforms and their involutivity are obtained sorry-free.
+In quantum field theory, fields in the Wightman axioms are operator-valued tempered
+distributions: phi(f) maps each test function f in S(R^4) to an unbounded operator, and
+temperedness is precisely what guarantees the Fourier transforms needed for the spectral
+condition -- the constraint that energy-momentum support lies in the forward light cone,
+whose infimum above vacuum defines the mass gap. All eight public declarations in this
+file, including the polynomial-growth integrability lemma and the Fourier involution
+theorems, are fully proved and protected by assert_no_sorry regression guards.
 -/
 
 namespace PhysProof

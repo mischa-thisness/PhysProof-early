@@ -66,6 +66,13 @@ We do NOT replace PhysProof's `DensityOperator` with `MState`. Instead:
 - New quantum channel work imports `CPTPMap` directly
 -/
 
+/- REFERENCES
+PAPER: Reed & Simon Vol I, Section VI.5
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+-/
+
 import PhysProof.Linter
 import PhysProof.Foundations.QuantumDarwinism.DensityOperator
 import QuantumInfo.Finite.MState

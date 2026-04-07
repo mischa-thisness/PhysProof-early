@@ -174,18 +174,82 @@ links:
 
 /- REFERENCES
 TEXTBOOK: Streater & Wightman, PCT, Spin and Statistics, and All That
+  url: https://doi.org/10.1515/9781400884230
+  doi: 10.1515/9781400884230
+  cited_by: 89
   "Definitive reference for axiomatic QFT and the Wightman framework"
 
 PAPER: Wightman, Quantum Field Theory in Terms of Vacuum Expectation Values, Phys. Rev. 101 (1956)
   url: https://doi.org/10.1103/PhysRev.101.860
+  doi: 10.1103/physrev.101.860
+  cited_by: 378
   "Original formulation of the axiomatic approach to QFT"
 
 TEXTBOOK: Bogolubov, Logunov, Oksak & Todorov, General Principles of Quantum Field Theory
+  url: https://doi.org/10.1007/978-94-009-0491-0
+  doi: 10.1007/978-94-009-0491-0
+  cited_by: 201
   "Encyclopedic treatment of axiomatic QFT including Wightman reconstruction"
 
 EXPERIMENT: Lamb & Retherford, Fine Structure of the Hydrogen Atom by a Microwave Method, Phys. Rev. 72 (1947)
   url: https://doi.org/10.1103/PhysRev.72.241
+  doi: 10.1103/physrev.72.241
+  cited_by: 1003
   "Lamb shift measurement confirming QED predictions -- motivating the axiomatic approach to QFT"
+
+PAPER: Wilson (1969)
+  url: https://en.wikipedia.org/wiki/Operator_product_expansion
+  doi: 10.5962/bhl.title.33044
+  arxiv: 1701.00255v2
+  abstract: We prove that the Real Johnson-Wilson theories ER(n) are homotopy associative and commutative ring spectra up to phantom maps. We further show that ER(n) represents an associatively and commutatively multiplicative cohomology theory on the categor...
+  open_access: https://arxiv.org/pdf/1701.00255v2
+
+PAPER: Jaffe & Witten
+  url: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
+  doi: 10.1142/9789814350198_0018
+
+PAPER: Streater & Wightman, PCT, Ch. 3
+  url: https://doi.org/10.1126/science.145.3631.475
+  doi: 10.1126/science.145.3631.475
+
+PAPER: Streater & Wightman, PCT, Spin and Statistics, Ch. 3
+  url: https://doi.org/10.1126/science.145.3631.475
+  doi: 10.1126/science.145.3631.475
+
+PAPER: [Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)
+  url: https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that
+  doi: 10.1515/9781400884230
+  cited_by: 89
+
+PAPER: Streater & Wightman, PCT, Ch. 3; Glimm & Jaffe Ch. 6
+  url: https://doi.org/10.1126/science.145.3631.475
+  doi: 10.1126/science.145.3631.475
+-/
+
+/- NARRATIVE
+This file formalizes the Wightman axioms, the mathematical foundation that defines what
+it means for a quantum field theory to be rigorous, and whose satisfaction for Yang-Mills
+gauge theory is precisely what the Clay Millennium Prize demands. Following Streater and
+Wightman's classic formulation in "PCT, Spin and Statistics, and All That," the file
+encodes all seven axioms (W0-W7) as fields of a single Lean 4 structure -- separable
+Hilbert space, unique Poincare-invariant vacuum, unitary representation of the Poincare
+cover SL(2,C) semidirect R^4 (to accommodate half-integer spin), the spectral condition
+requiring energy-momentum in the forward light cone, fields as operator-valued tempered
+distributions on Schwartz space, a common dense invariant domain, covariance under the
+spin representation, and bosonic microcausality -- together with definitions of mass gap,
+nontriviality, non-Gaussianity, and the Schwinger-Dyson condition linking quantum
+correlators to classical field equations. The empirical motivation traces to the Lamb
+shift (Lamb and Retherford, 1947), whose precision confirmation of QED loop corrections
+exposed the need for mathematically rigorous QFT beyond formal perturbation theory, while
+the mass gap definition targets the ~1.5 GeV lightest glueball predicted by lattice QCD
+simulations. The WightmanTheory structure itself is sorry-free; of six declarations with
+sorry, three are fully proved -- including a corrected theorem
+(isNonGaussian_implies_field_nonzero) that emerged after the formalization revealed the
+originally stated implication to be false when fields act as nonzero scalars on a
+one-dimensional vacuum sector. The three remaining sorrys are the Poincare covariance
+axiom (requiring domain invariance infrastructure), the pointwise Wightman distribution
+kernel (blocked on the Schwartz nuclear theorem), and the original false statement
+(preserved with detailed documentation of the counterexample and correct fix).
 -/
 
 import Mathlib

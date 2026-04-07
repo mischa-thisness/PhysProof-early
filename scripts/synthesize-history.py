@@ -444,7 +444,8 @@ def main():
     parts = []
     parts.append('# Session History Synthesis\n')
     parts.append(f'_{len(journals)} sessions, {len(log_entries)} activity events._\n')
-    parts.append(section_accumulated_knowledge(journals))
+    # Note: accumulated proof knowledge (patterns, Mathlib lemmas, error patterns)
+    # is omitted here — it duplicates CLAUDE.md and memory files.
     parts.append(section_recent_context(journals, args.recent))
     parts.append(section_activity_highlights(log_entries))
     parts.append(section_difficulty_calibrations(journals))

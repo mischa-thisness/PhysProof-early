@@ -39,6 +39,18 @@ good enough: if the IBP-certified lower bound exceeds the UAT error,
 the continuous gap is certified positive.
 -/
 
+/- REFERENCES
+PAPER: Cybenko, Math. Control Signals Systems 2 (1989) 303-314
+  url: https://doi.org/10.1007/s00498-008-0029-9
+  doi: 10.1007/s00498-008-0029-9
+  cited_by: 8
+
+PAPER: Hornik, Neural Networks 4 (1991) 251-257
+  url: https://doi.org/10.1016/0893-6080(89)90014-2
+  doi: 10.1016/0893-6080(89)90014-2
+  cited_by: 934
+-/
+
 import PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation
 import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
 import PhysProof.Targets.NeuralVerification

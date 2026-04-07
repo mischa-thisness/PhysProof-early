@@ -78,11 +78,71 @@ function), both essential for constructive QFT approaches.
 
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol I
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
   "Chapter VII-VIII, spectral theorem for unbounded self-adjoint operators via projection-valued measures"
 
 PAPER: von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren, Math. Ann. 102 (1930)
   url: https://doi.org/10.1007/BF01782338
+  doi: 10.1007/bf01782338
+  cited_by: 368
   "Original spectral theorem for unbounded operators in Hilbert space"
+
+PAPER: Reed & Simon Vol I, proof of Thm VIII.4
+  url: https://doi.org/10.1007/978-3-540-36392-7_8
+  doi: 10.1007/978-3-540-36392-7_8
+
+PAPER: Reed & Simon Vol I, Thm VIII.4; Schmüdgen, Thm 5.8
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+
+PAPER: Reed & Simon Vol I, Thm VIII.6 uniqueness proof
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+
+PAPER: Reed & Simon Vol I, Theorem VIII.6
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 349
+
+PAPER: [Reed & Simon Vol I, Theorem VIII.5](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+
+PAPER: Reed & Simon Vol I, Theorem VIII.5(d)
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+-/
+
+/- NARRATIVE
+This file formalizes the spectral theorem for unbounded self-adjoint operators on Hilbert
+space, the result that decomposes every quantum observable into its measurable spectrum
+and without which the Yang-Mills mass gap cannot even be stated. The proof follows Reed
+and Simon (Vol. I, Thm VIII.4-6) via the bounded transform: given an unbounded
+self-adjoint T, one forms B = T(I + T^2)^{-1/2}, applies Mathlib's existing spectral
+theory for bounded operators to B, then pushes forward the resulting projection-valued
+measure through the map psi(lambda) = lambda/sqrt(1 + lambda^2) to recover the spectral
+PVM of T. Uniqueness proceeds by a resolvent argument — two PVMs representing the same
+operator must yield identical resolvent integrals for all z with nonzero imaginary part —
+combined with a Pythagorean orthogonality trick that extracts Cauchy sequences from
+monotone bounded norm-squared sums. In physics, this theorem underpins every spectral
+decomposition: it lets one rigorously ask whether the Hamiltonian's spectrum has the form
+{0} union [Delta, infinity) for positive Delta, and it defines the time evolution
+e^{-iHt} and partition function e^{-beta H} required by constructive QFT. Of the 20
+declarations carrying sorry, 7 are fully proved — including spectralMeasure_unique (via
+structure extensionality and polarization), witness independence of integralBounded (by
+definitional equality through pvmIntegralMap), cauchySeq_tfc (the Pythagorean Cauchy
+argument), and functionalCalculus_polynomial for the identity case — while the remaining
+13 sorrys trace primarily to the upstream bounded spectral theorem in PVMBridge and a
+discovered structural bug: the pushforward PVM concentrates all mass in (-1,1), causing
+integer-grid step approximations to collapse into two bands, which makes the original
+domain characterization false for unbounded operators and necessitates a scalar-measure
+reformulation that bypasses integralBounded entirely.
 -/
 
 import PhysProof.Analysis.UnboundedOperator.PVMIntegration

@@ -51,22 +51,74 @@ This file is **sorry-free**. All theorems are fully proven:
 
 /- REFERENCES
 TEXTBOOK: von Neumann, Mathematical Foundations of Quantum Mechanics
+  url: https://doi.org/10.1515/9781400889921
+  doi: 10.1515/9781400889921
+  cited_by: 53
   "Ch. III-IV: Hilbert space formulation, self-adjoint operators as observables, and the spectral theorem for measurement"
 
 TEXTBOOK: Sakurai, Modern Quantum Mechanics
   url: https://doi.org/10.1017/9781108587280
+  doi: 10.1017/9781108499996
+  arxiv: quant-ph/0605180v6
+  abstract: These lecture notes cover undergraduate textbook topics (e.g. as in Sakurai), and also additional advanced topics at the same level of presentation. In particular: EPR and Bell; Basic postulates; The probability matrix; Measurement theory; Entangl...
+  cited_by: 318
+  open_access: https://arxiv.org/pdf/quant-ph/0605180v6
   "Ch. 1: states as kets in Hilbert space, observables as Hermitian operators, Born rule, and the uncertainty principle"
 
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics, Vol. I
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
   "Ch. VII-VIII: self-adjoint operators, spectral theorem, and functional calculus — the rigorous foundation"
 
 TEXTBOOK: Griffiths, Introduction to Quantum Mechanics
   url: https://doi.org/10.1017/9781316995433
+  doi: 10.1017/9781316995433
+  cited_by: 596
   "Ch. 1, 3: measurement postulates, Born rule, and the generalized uncertainty principle"
 
 TEXTBOOK: Teschl, Mathematical Methods in Quantum Mechanics
   url: https://doi.org/10.1090/gsm/157
+  doi: 10.1090/gsm/099
+  cited_by: 82
   "Ch. 2-3: Hilbert space axioms, self-adjointness criteria, and the spectral theorem for unbounded operators"
+
+PAPER: [Reed & Simon Vol. I, Thm VIII.8](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 349
+
+PAPER: [Arnold, Mathematical Methods of Classical Mechanics](https://link.springer.com/book/10.1007/978-1-4757-2063-1)
+  url: https://link.springer.com/book/10.1007/978-1-4757-2063-1
+  doi: 10.1007/978-1-4757-1693-1
+  cited_by: 2728
+
+PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
+  url: https://bookstore.ams.org/surv-149
+-/
+
+/- NARRATIVE
+This file formalizes the mathematical backbone of quantum mechanics -- the rules that
+govern how physical states evolve and how measurements yield probabilities --
+establishing the Hilbert space framework that every quantum field theory builds upon.
+Following von Neumann's operator-algebraic formulation, with the rigorous
+functional-analytic foundations of Reed and Simon, it defines quantum states as unit
+vectors in a complex Hilbert space, observables as bounded self-adjoint operators, and
+proves three central results: the Robertson uncertainty principle (ΔA·ΔB ≥ ½|⟨[A,B]⟩|),
+unitarity of time evolution U(t) = exp(-iHt), and Ehrenfest's theorem relating
+expectation-value dynamics to the commutator with the Hamiltonian. The uncertainty
+principle proof proceeds geometrically, re-expressing standard deviations as norms of
+mean-shifted operator images, then chaining the triangle inequality on z - conj(z) with
+Cauchy-Schwarz; unitarity follows from Mathlib's lemma that exponentiation of
+skew-adjoint operators lands in the unitary group. These results underpin all of
+experimental quantum physics: the uncertainty principle constrains every simultaneous
+measurement from electron orbitals to quantum computing gate fidelities, while
+Ehrenfest's theorem recovers classical equations of motion for expectation values,
+bridging the quantum-classical correspondence. The file is fully sorry-free, with all
+theorems machine-checked, though the restriction to bounded operators means physically
+important unbounded Hamiltonians (such as the harmonic oscillator or hydrogen atom)
+require the separate UnboundedOperator module where Stone's theorem provides the general
+construction.
 -/
 
 import Mathlib

@@ -17,6 +17,21 @@ links:
   - Unruh effect (Wikipedia) | https://en.wikipedia.org/wiki/Unruh_effect | wiki
   - Raychaudhuri equation (Wikipedia) | https://en.wikipedia.org/wiki/Raychaudhuri_equation | wiki
 -/
+/- REFERENCES
+PAPER: Padmanabhan, Rep. Prog. Phys. 73 (2010) 046901, Section 3.2
+  url: https://doi.org/10.1088/0034-4885/73/4/046901
+  doi: 10.1088/0034-4885/73/4/046901
+  arxiv: 0911.5004v2
+  abstract: The fact that one can associate thermodynamic properties with horizons brings together principles of quantum theory, gravitation and thermodynamics and possibly offers a window to the nature of quantum geometry. This review discusses certain aspec...
+  cited_by: 748
+  open_access: https://doi.org/10.1088/0034-4885/73/4/046901
+
+PAPER: Jacobson, Phys. Rev. Lett. 75 (1995) 1260
+  url: https://doi.org/10.1103/physrevlett.103.209903
+  doi: 10.1103/physrevlett.103.209903
+  cited_by: 48
+-/
+
 import PhysProof.Linter
 import PhysProof.Physics.Quantum.BekensteinBound
 import Mathlib.Util.AssertNoSorry

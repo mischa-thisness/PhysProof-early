@@ -15,6 +15,13 @@ links:
   - Carlip, Dimension and dimensional reduction (2017) | https://arxiv.org/abs/1705.05417 | paper
   - Wheeler, Pregeometry: Motivations and prospects (1980) | link | paper
 -/
+/- REFERENCES
+PAPER: Ambjorn, Jurkiewicz, Loll, Phys. Rev. Lett. 95 (2005) 171301
+  url: https://doi.org/10.1103/physrevlett.95.171301
+  doi: 10.1103/physrevlett.95.171301
+  cited_by: 409
+-/
+
 import PhysProof.Linter
 import PhysProof.Foundations.Pregeometry.CausalSet
 import Mathlib.Combinatorics.SimpleGraph.Metric

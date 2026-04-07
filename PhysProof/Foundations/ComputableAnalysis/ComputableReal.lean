@@ -52,10 +52,66 @@ producing better approximations at each step.
 /- REFERENCES
 TEXTBOOK: Weihrauch, Computable Analysis: An Introduction
   url: https://doi.org/10.1007/978-3-642-56999-9
+  doi: 10.1007/978-3-642-56999-9_9
+  cited_by: 383
   "Type Two Effectivity (TTE) framework for computable analysis"
 
 TEXTBOOK: Bishop & Bridges, Constructive Analysis
+  url: https://doi.org/10.1007/978-3-642-61667-9
+  doi: 10.1007/978-3-642-61667-9
+  abstract: This paper deals with certain fundamental results about affine hulls and simplices in a real normed linear space. The framework of the paper is Bishop's constructive mathematics, which, with its characteristic interpretation of existence as constr...
+  cited_by: 1
   "Constructive approach to real analysis without Classical.choice"
+
+PAPER: Weihrauch, Computable Analysis, Theorem 4.3.1
+  url: https://doi.org/10.1007/978-3-642-56999-9_9
+  doi: 10.1007/978-3-642-56999-9_9
+  arxiv: 1707.03202v4
+  abstract: We provide a self-contained introduction into Weihrauch complexity and its applications to computable analysis. This includes a survey on some classification results and a discussion of the relation to other approaches.
+  cited_by: 3
+  open_access: https://arxiv.org/pdf/1707.03202v4
+
+PAPER: Mathlib.Data.Real.Basic (Real.ofCauchy)
+  url: https://doi.org/10.1007/bfb0008325
+  doi: 10.1007/bfb0008325
+
+PAPER: Weihrauch, Computable Analysis, Proposition 4.1.4
+  url: https://doi.org/10.1007/978-3-642-56999-9_9
+  doi: 10.1007/978-3-642-56999-9_9
+  arxiv: 1707.03202v4
+  abstract: We provide a self-contained introduction into Weihrauch complexity and its applications to computable analysis. This includes a survey on some classification results and a discussion of the relation to other approaches.
+  cited_by: 1482
+  open_access: https://arxiv.org/pdf/1707.03202v4
+
+PAPER: Standard real analysis (Rudin, PMA, Thm 3.3)
+  url: https://doi.org/10.2307/2348852
+  doi: 10.2307/2348852
+  cited_by: 154
+-/
+
+/- NARRATIVE
+This file formalizes computable real numbers -- real numbers that are actual programs
+producing rational approximations to any desired precision -- providing a foundation
+where every number in physics comes with a concrete algorithm to compute it. Following
+Weihrauch's Type Two Effectivity framework and Bishop and Bridges' constructive analysis,
+a ComputableReal is defined as a function from natural numbers to rationals equipped with
+an explicit Cauchy rate: the n-th approximation lies within 1/(n+1) of the true value, so
+evaluating at index 10^N yields N decimal digits of precision. The file constructs
+computable addition (doubling the precision index so combined errors stay within the
+bound), computable multiplication (using a bilinear decomposition with a dynamically
+chosen precision index scaled by a bound on the operands), and negation, then proves that
+the noncomputable embedding toReal into Mathlib's reals preserves this arithmetic
+structure. The single use of Classical.choice occurs at exactly one point -- the toReal
+function that extracts a real limit from the Cauchy sequence -- making the boundary
+between algorithmic and classical mathematics explicit and auditable, a formal
+incarnation of Wheeler's distinction between "Bit" (the program) and "It" (the limit).
+This matters physically because spectral gaps in continuous spectra, the central objects
+in the Yang-Mills mass gap problem, should be computable reals rather than Platonically
+chosen values: programs that run forever producing better approximations. All nine
+declarations are fully proved with zero open sorries, including the nontrivial error
+bound theorem, the addition and negation homomorphisms, and the semidecidability result
+that eventually positive computable reals embed to positive reals, with each proof
+verified by Lean's assert_no_sorry mechanism.
 -/
 
 import Mathlib.Data.Rat.Cast.Defs

@@ -32,6 +32,13 @@ The bounded integral is constructed as the norm limit of step approximations
 uses truncation to compacts and Cauchy sequence arguments.
 -/
 
+/- REFERENCES
+PAPER: Reed & Simon Vol. I, Thm VII.2 (spectral integral convergence)
+  url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+-/
+
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
 import Mathlib.Util.AssertNoSorry
 

@@ -254,6 +254,14 @@ if os.path.isfile('README.md'):
     with open('README.md') as f:
         readme = f.read()[:50000]
 
+# Reference docs for modal popups on dashboard
+docs_payload = {}
+for doc_name in ['ARCHITECTURE', 'SESSION-PROTOCOL', 'PARALLEL-SESSIONS', 'AUDIT-PROTOCOL', 'DASHBOARD-GUIDE', 'GOTCHAS', 'FRONTIER-RESEARCH']:
+    doc_path = os.path.join('docs', doc_name + '.md')
+    if os.path.isfile(doc_path):
+        with open(doc_path) as f:
+            docs_payload[doc_name] = f.read()[:100000]
+
 fun100 = ''
 if os.path.isfile('FUN-100-DONE.md'):
     with open('FUN-100-DONE.md') as f:
@@ -347,6 +355,7 @@ payload = {
     'git_hash': os.environ.get('GIT_HASH', 'unknown'),
     'claude_md': claude_md,
     'readme': readme,
+    'docs': docs_payload,
     'fun100': fun100,
     'crazy200': crazy200,
     'curious300': curious300,

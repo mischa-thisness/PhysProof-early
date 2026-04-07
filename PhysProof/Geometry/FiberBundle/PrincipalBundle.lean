@@ -67,15 +67,55 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 TEXTBOOK: Kobayashi & Nomizu, Foundations of Differential Geometry, Vol. I (1963)
   url: https://doi.org/10.1002/9781118165584
+  doi: 10.1126/science.143.3603.235.b
+  cited_by: 1
   "Chapter I: Differentiable Manifolds and Fiber Bundles. Sections I.3-I.5: principal bundles, local trivializations, transition functions and the cocycle condition."
 
 TEXTBOOK: Nakahara, Geometry, Topology and Physics (2nd ed., 2003)
   url: https://doi.org/10.1201/9781315275826
+  doi: 10.1201/9781420056945
+  cited_by: 338
   "Chapter 9: Fibre Bundles. Section 9.3: principal bundles, gauge transformations, and the relation to gauge theory."
 
 TEXTBOOK: Husemoller, Fibre Bundles (3rd ed., 1994)
   url: https://doi.org/10.1007/978-1-4757-2261-1
+  doi: 10.1007/978-1-4757-2261-1_4
+  cited_by: 2
   "Chapter 4: Principal bundles and classifying spaces. The standard reference for the algebraic topology of bundles."
+
+PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
+  url: https://bookstore.ams.org/surv-149
+
+PAPER: [Nakahara, Chapter 9, Section 9.1](https://doi.org/10.1201/9781315275826)
+  url: https://doi.org/10.1201/9781315275826
+  doi: 10.1201/9781315275826
+
+PAPER: [Husemöller, Fiber Bundles, Chapter 4, Theorem 2.4](https://link.springer.com/book/10.1007/978-1-4757-2261-1)
+  url: https://link.springer.com/book/10.1007/978-1-4757-2261-1
+  doi: 10.1007/978-3-540-74956-1_14
+-/
+
+/- NARRATIVE
+Principal bundles are the geometric stage on which all of gauge theory is performed:
+every force in the Standard Model -- electromagnetism, the weak force, the strong force
+-- is described by a connection on a principal bundle whose structure group encodes the
+symmetry of that interaction, making their formalization an essential prerequisite for
+any rigorous statement of the Yang-Mills equations. This file defines PrincipalBundle as
+a structure carrying a continuous surjective projection, a free transitive MulAction of a
+topological group G on fibers, and local triviality, following the classical treatment in
+Kobayashi and Nomizu (1963, Ch. I) and Nakahara (2003, Ch. 9). Since Mathlib provides
+FiberBundle and VectorBundle but not principal bundles, the formalization builds a
+standalone structure with an explicit projection map and leverages Mathlib's MulAction
+and IsTopologicalGroup infrastructure for the group action. The central results are the
+fiber torsor property (each fiber admits a unique group element connecting any two
+points), the cocycle condition on transition functions (g_VW * g_UV = g_UW on triple
+overlaps), a fully constructive proof that a continuous global section exists if and only
+if the bundle is trivializable -- the theorem that in physics terms says a globally
+defined gauge choice is possible precisely when the gauge bundle is topologically trivial
+-- and a proof that every gauge transformation is determined by a G-valued function
+satisfying conjugation equivariance, recovering the identification of gauge
+transformations with sections of the adjoint bundle. All four key declarations are fully
+proved with no remaining sorries, and each carries an assert_no_sorry regression guard.
 -/
 
 namespace PhysProof

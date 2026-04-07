@@ -109,6 +109,32 @@ symmetric tensor powers and exterior powers. The Fock space instances
 Classical.dec on Memℓp for totality). Vacuum, CCR, CAR theorems remain sorry'd.
 -/
 
+/- REFERENCES
+PAPER: Reed & Simon Vol. II, Ch. X.7
+  url: https://doi.org/10.21236/ada280091
+  doi: 10.21236/ada280091
+
+PAPER: [Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
+  doi: 10.1080/00411457608230829
+
+PAPER: [Reed & Simon Vol. I, §VIII.5](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
+  doi: 10.4324/9781315124551-45
+
+PAPER: Mathlib.LinearAlgebra.ExteriorAlgebra.Grading
+  url: https://doi.org/10.1007/978-1-4613-0023-6_18
+  doi: 10.1007/978-1-4613-0023-6_18
+
+PAPER: Bourbaki, Algebra IX
+  url: https://doi.org/10.1007/978-3-031-19293-7
+  doi: 10.1007/978-3-031-19293-7
+  cited_by: 5
+
+PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
+  url: https://bookstore.ams.org/surv-149
+-/
+
 import Mathlib
 import Mathlib.Util.AssertNoSorry
 

@@ -51,6 +51,24 @@ essential for the OS reconstruction to work.
 * `partitionFunction` -- Z = Tr(T^{N_t}) as a Euclidean path integral
 -/
 
+/- REFERENCES
+PAPER: [Kogut, Rev. Mod. Phys. 51, Section IV.A](https://scholar.google.com/scholar?q=Kogut%2C%20Rev.%20Mod.%20Phys.%2051%2C%20Section%20IV.A)
+  url: https://scholar.google.com/scholar?q=Kogut%2C%20Rev.%20Mod.%20Phys.%2051%2C%20Section%20IV.A
+  doi: 10.1103/revmodphys.51.659
+  cited_by: 1703
+
+PAPER: [Creutz, Ch. 8](https://doi.org/10.1017/CBO9780511564048)
+  url: https://doi.org/10.1017/CBO9780511564048
+  doi: 10.1017/CBO9780511564048
+
+PAPER: [Kogut, Section IV.B](https://scholar.google.com/scholar?q=Kogut%2C%20Section%20IV.B)
+  url: https://scholar.google.com/scholar?q=Kogut%2C%20Section%20IV.B
+
+PAPER: [Creutz, Quarks, Gluons and Lattices; Rothe, Lattice Gauge Theories](https://doi.org/10.1017/CBO9780511564048)
+  url: https://doi.org/10.1017/CBO9780511564048
+  doi: 10.1017/CBO9780511564048
+-/
+
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic

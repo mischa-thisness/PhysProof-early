@@ -70,6 +70,17 @@ Achieving this hierarchy naturally is an UNSOLVED PROBLEM.
 * Fröhlich, Morchio & Strocchi, *Phys. Lett. B* 97 (1980) — FMS mechanism
 -/
 
+/- REFERENCES
+PAPER: Georgi & Glashow (1974)
+  url: https://doi.org/10.22215/etd/2024-16314
+  doi: 10.22215/etd/2024-16314
+
+PAPER: Georgi & Glashow (1974); Langacker §4.2
+  url: https://doi.org/10.22215/etd/2024-16314
+  doi: 10.22215/etd/2024-16314
+  cited_by: 767
+-/
+
 import Mathlib
 import PhysProof.Physics.GUT.StandardModelGroup
 import PhysProof.Physics.GUT.GeorgiGlashow

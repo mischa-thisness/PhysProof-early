@@ -72,14 +72,54 @@ Euclidean formulation is how lattice QCD computations extract masses.
 /- REFERENCES
 PAPER: Osterwalder & Schrader, Axioms for Euclidean Green's functions I, Comm. Math. Phys. 31 (1973)
   url: https://doi.org/10.1007/BF01645738
+  doi: 10.1007/bf01645738
+  cited_by: 787
   "OS axioms for Euclidean field theory and reconstruction theorem"
 
 PAPER: Osterwalder & Schrader, Axioms for Euclidean Green's functions II, Comm. Math. Phys. 42 (1975)
   url: https://doi.org/10.1007/BF01608978
+  doi: 10.1007/bf01608978
+  cited_by: 468
   "Corrected and strengthened version of OS reconstruction"
 
 TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
+  url: https://doi.org/10.1063/1.2914804
+  doi: 10.1063/1.2914804
+  cited_by: 1
   "Standard reference for constructive QFT"
+
+PAPER: Osterwalder & Schrader (1975), Thm 3.1
+  url: https://doi.org/10.1063/1.3559122
+  doi: 10.1063/1.3559122
+
+PAPER: Glimm & Jaffe, Quantum Physics, Prop. 6.1.4
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  doi: 10.1007/978-1-4612-4728-9
+  cited_by: 486
+-/
+
+/- NARRATIVE
+This file formalizes the Wick rotation, the analytic continuation between real-time and
+imaginary-time quantum field theory, establishing that the mass of the lightest particle
+in a theory can be read off equivalently from spectral data in Minkowski spacetime or
+from exponential decay rates in Euclidean spacetime. Following Osterwalder and Schrader
+(1973, 1975) and Glimm and Jaffe's textbook treatment, the formalization proves three
+theorems: that a Wightman theory with spectral gap Delta yields an OS theory with the
+same gap, that the Schwinger two-point function decays as exp(-Delta tau) when the mass
+gap is Delta, and a bidirectional equivalence stating that a mass gap in either
+formulation implies the existence of a corresponding theory in the other with the same
+gap. The proof of schwinger_two_point_decay is particularly concrete, constructing
+explicit spacetime points with prescribed Euclidean time separation and threading the
+decay bound through a calc chain with careful handling of Lean 4's WithLp equivalences
+for EuclideanSpace4. This Euclidean decay estimate is precisely how lattice QCD
+computations extract hadron masses in practice: Monte Carlo sampling produces numerical
+Schwinger functions whose exponential falloff directly encodes particle masses, making
+the formalized bound a machine-checked statement of the theoretical basis for real
+experimental measurements. All three declarations are locally sorry-free, and
+schwinger_two_point_decay passes assert_no_sorry; however,
+wick_rotation_wightman_to_schwinger and massGap_equivalence depend transitively on
+sorry'd reconstruction lemmas in Reconstruction.lean, so their regression guards remain
+commented out until that upstream infrastructure is completed.
 -/
 
 import Mathlib

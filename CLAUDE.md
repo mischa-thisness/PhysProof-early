@@ -141,7 +141,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-04T22:27:02-06:00 -->
+<!-- Last updated: 2026-04-07T12:51:07-06:00 -->
 
 ## Current Project State
 
@@ -149,14 +149,17 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 112
-- Done: 540 (genuine proofs)
+- Open: 111
+- Done: 541 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 110
+- Ready: 109
 - Blocked: 0
 - Stuck: 2
 
 ### Recently Proven
+- `poincareAction` — session 155
+- `vacuum_invariant` — session 155
+- `spectralCondition` — session 155
 - `massGap_equivalence` — session 154
 - `OS_timeSemigroup` — session 154
 - `dispatchBlock_matching_decBranch_otherCells` — session 153
@@ -166,18 +169,15 @@ Build completed successfully.
 - `brainfuck_simulates_register_machine_from_zero` — session 153
 - `spectralMeasure_unique` — session 153
 - `hS_mono` — session 153
-- `hS_bdd` — session 153
-- `logSobolev_implies_spectral_gap` — session 153
-- `cpt_implies_equal_masses` — session 153
 
 ### Sessions Completed
-       154 sessions
+       155 sessions
 
 ### Next Priority
-1. **Add `Measurable f` to `stepApprox_convergence`** — Statement fix + prove via bounded martingale convergence. This finally unblocks the spectral integral pipeline. Medium.
+1. **Prove `stepApprox_convergence`** — Now that `Measurable f` is in the signature, prove via bounded martingale convergence on dyadic filtration (Mathlib's `Submartingale.exists_ae_tendsto_of_bdd`). Medium.
 
-2. **Prove HaagKastler sorrys using new `poincareRep_mul`** — Now that WightmanTheory has the group law, `poincareAction`, `vacuum_invariant`, `spectralCondition` should be provable. Medium.
+2. **Fix 2 FALSE statements in SpectralTheorem.lean** — `constructSpectralPVM_domain_eq` and `stepApprox_succ` need reformulation before any proof attempt. Medium.
 
-3. **`bitmap_nonzero_any_tail`** — BF execution decomposition to compose per-iteration frame results. Mechanical. Medium.
+3. **`bitmap_nonzero_any_tail`** — BF execution decomposition. Mechanical. Medium.
 
-4. **`In
+4. **`InnerProductSpace` on `TimesliceHil

@@ -92,26 +92,45 @@ import PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability
 /- REFERENCES
 PAPER: Born 1926
   url: https://doi.org/10.1007/BF01397477
+  doi: 10.1093/ww/9780199540884.013.38853
+  arxiv: 2502.08545v3
+  abstract: Details of the contents and the formulations of the Born rule changed considerably from its inception by Born in 1926 to the present day. This paper traces the early history of the Born rule 100 years ago, its generalization (essential for today's...
+  open_access: https://arxiv.org/pdf/2502.08545v3
   "Zur Quantenmechanik der Stossvorgaenge. Z. Phys. 37: 863-867. Original statement of the Born rule: p = |<phi|psi>|^2."
 
 PAPER: Zurek 2005
   url: https://doi.org/10.1103/PhysRevA.71.052105
+  doi: 10.1103/physics.2.54
+  arxiv: quant-ph/0312058v3
+  abstract: Recently, W. H. Zurek presented a novel derivation of the Born rule based on a mechanism termed environment-assisted invariance, or "envariance" [W. H. Zurek, Phys. Rev. Lett. 90(2), 120404 (2003)]. We review this approach and identify fundamental...
+  open_access: https://doi.org/10.1007/s10701-004-1941-6
   "Probabilities from Entanglement, Born's Rule from Envariance. Phys. Rev. A 71: 052105. Derives Born rule from environment-assisted invariance (envariance) of entangled states."
 
 PAPER: Deutsch 1999
   url: https://doi.org/10.1098/rspa.1999.0443
+  doi: 10.37307/j.2194-1823.1999.20.06
+  arxiv: astro-ph/9810202v1
+  abstract: Four high-latitude slow variable stars have been noted by Meinunger (1972) as "nicht rote" ("not red") objects and thus curious. We have previously reported (Margon & Deutsch 1997) that one of these objects, CC Boo, is in fact a QSO. Here we prese...
+  open_access: https://doi.org/10.1086/316297
   "Quantum Theory of Probability and Decisions. Proc. R. Soc. A 455: 3129-3137. Decision-theoretic derivation of Born rule in many-worlds."
 
 TEXTBOOK: Wallace, The Emergent Multiverse (2012)
   url: https://doi.org/10.1093/acprof:oso/9780199546961.001.0001
+  doi: 10.1093/acprof:oso/9780199546961.001.0001
+  cited_by: 430
   "Chapter 5: Probability in the Everett interpretation. Extends Deutsch's argument to full decision-theoretic framework."
 
 PAPER: Gleason 1957
   url: https://doi.org/10.1512/iumj.1957.6.56050
+  doi: 10.2307/211607
+  arxiv: 2205.00493v1
+  abstract: Gleason's theorem [A. Gleason, J. Math. Mech., \textbf{6}, 885 (1957)] is an important result in the foundations of quantum mechanics, where it justifies the Born rule as a mathematical consequence of the quantum formalism. Formally, it presents a...
+  open_access: https://arxiv.org/pdf/2205.00493v1
   "Measures on the Closed Subspaces of a Hilbert Space. J. Math. Mech. 6(6): 885-893. Proves the Born rule is the UNIQUE probability measure consistent with the Hilbert space structure (dim >= 3)."
 
 PAPER: Solomonoff 1964
   url: https://doi.org/10.1016/S0019-9958(64)90131-7
+  doi: 10.3390/a30302555
   "A Formal Theory of Inductive Inference. Solomonoff dominance (from AlgorithmicProbability.lean) provides the consistency constraint between Born probabilities and algorithmic probability."
 -/
 

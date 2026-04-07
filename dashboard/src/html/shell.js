@@ -4,14 +4,11 @@ import { THEME_CSS } from '../styles/theme.js';
 import { BASE_CSS } from '../styles/base.js';
 import { GRAPH_CSS } from '../styles/graph.js';
 import { LIVE_CSS } from '../styles/live.js';
-import { LEARN_CSS } from '../styles/learn.js';
 import { COMPONENT_CSS } from '../styles/components.js';
 import { ANIMATION_CSS } from '../styles/animations.js';
 import { PAPER_CSS } from '../styles/paper.js';
-import { DATA_CSS } from '../styles/data.js';
-import { PARADIGM_CSS } from '../styles/paradigm.js';
 import { LOGO_SVG, ALFFA_SVG } from '../lib/svg-assets.js';
-import { BUNDLED_DATA, MASSGAP_PIPELINE, FORMALIZATION_ECOSYSTEM, KEY_REFERENCES } from '../lib/bundled-data.js';
+import { BUNDLED_DATA, MASSGAP_PIPELINE } from '../lib/bundled-data.js';
 import { ICON_MASS_GAP, ICON_NONLOCALITY, ICON_BEKENSTEIN, ICON_SPECTRAL, ICON_GUT, ICON_DIGITAL } from '../assets/claim-icons.js';
 
 // HTML head section (before <style> tag)
@@ -65,6 +62,13 @@ const HTML_BODY = `
   <div class="modal-content">
     <button class="modal-close" aria-label="Close" onclick="closeModal('claude-md-modal')">&times;</button>
     <div class="modal-body" id="claude-md-body">Loading CLAUDE.md...</div>
+  </div>
+</div>
+
+<div id="doc-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('doc-modal')">&times;</button>
+    <div class="modal-body" id="doc-modal-body">Loading...</div>
   </div>
 </div>
 
@@ -713,10 +717,8 @@ var claudeMdLoaded = false;
 var VIEW_TITLES = {
   graph: 'PhysProof \\u2014 Dependency Graph',
   live: 'PhysProof \\u2014 Live Activity',
-  learn: 'PhysProof \\u2014 Learn',
-  paradigm: 'PhysProof \\u2014 Paradigm',
 };
-var VIEW_IDS = { '/': 'graph', '/live': 'live', '/learn': 'learn', '/paradigm': 'paradigm' };
+var VIEW_IDS = { '/': 'graph', '/live': 'live' };
 
 // =====================================================// Graph data — layout, fallbacks & node builder
 // Layout coordinates (rendering concern only — kept in dashboard)
@@ -1080,7 +1082,14 @@ function inlineMd(s) {
   s = s.replace(/\`([^\`]+)\`/g, '<code style="background:var(--bg2);padding:1px 4px;border-radius:3px;font-size:0.9em;color:var(--text-code)">$1</code>');
   s = s.replace(/\\*\\*([^*]+)\\*\\*/g, "<strong style=\\"color:var(--heading-color)\\">$1</strong>");
   s = s.replace(/\\*([^*]+)\\*/g, "<em>$1</em>");
-  s = s.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, '<a href="$2" style="color:var(--amber);text-decoration:underline" target="_blank">$1</a>');
+  s = s.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, function(m, text, url) {
+    var docMatch = url.match(/^(?:\\.?\\/)?docs\\/(.+\\.md)$/);
+    if (docMatch) {
+      var docName = docMatch[1].replace(/\\.md$/, "");
+      return '<a href="#" onclick="loadDoc(\\u0027' + docName + '\\u0027,this);return false" style="color:var(--amber);text-decoration:underline;cursor:pointer">' + text + '</a>';
+    }
+    return '<a href="' + url + '" style="color:var(--amber);text-decoration:underline" target="_blank">' + text + '</a>';
+  });
   // Make .lean file paths clickable — opens the file viewer modal
   // Build lookup from bare filename → full path using NODES data
   if (!inlineMd._fileMap) {
@@ -2349,39 +2358,26 @@ function _renderGraphInner(graphEl) {
   // Determine max columns that fit
   var maxCols = Math.max(2, Math.floor((containerW - offX * 2) / colW));
 
-  // Build responsive positions: re-flow nodes per phase if needed
-  // Default x/y to 0 for nodes without coordinates (phases 7+8)
+  // Simple grid: always reflow all nodes into maxCols columns per phase.
+  // Barycenter heuristic reduces edge crossings within each row.
   var layoutNodes = NODES.map(function(n) {
     var nx = typeof n.x === 'number' ? n.x : 0;
     var ny = typeof n.y === 'number' ? n.y : 0;
-    return { id: n.id, phase: n.phase, ox: nx, oy: ny, lx: nx, ly: ny };
+    return { id: n.id, phase: n.phase, ox: nx, oy: ny, lx: 0, ly: 0 };
   });
 
-  // Find the original max x across all nodes
-  var origMaxX = 0;
-  NODES.forEach(function(n) { if (typeof n.x === 'number' && n.x > origMaxX) origMaxX = n.x; });
-
-  // Group nodes by phase (needed for re-flow and for phases without coords)
   var phaseNodes = {};
   layoutNodes.forEach(function(ln) {
     if (!phaseNodes[ln.phase]) phaseNodes[ln.phase] = [];
     phaseNodes[ln.phase].push(ln);
   });
 
-  // Build layout lookup early so barycenter can reference already-placed nodes
   var layoutMap = {};
   layoutNodes.forEach(function(ln) { layoutMap[ln.id] = ln; });
 
-  // Re-flow phases whose nodes lack grid coordinates (all at 0,0)
-  // Uses barycenter heuristic to reduce edge crossings:
-  // each node's x-priority is the average x-position of its dependencies
   [0,1,2,3,4,5,6,7,8,9].forEach(function(p) {
     var pn = phaseNodes[p];
     if (!pn) return;
-    var needsReflow = (maxCols < origMaxX + 1) || pn.every(function(ln) { return ln.ox === 0 && ln.oy === 0; });
-    if (!needsReflow) return;
-
-    // Barycenter: compute average x of each node's already-placed dependencies
     var bary = {};
     pn.forEach(function(ln) {
       var node = NODE_MAP[ln.id];
@@ -2394,9 +2390,7 @@ function _renderGraphInner(graphEl) {
       });
       bary[ln.id] = cnt > 0 ? sumX / cnt : ln.ox;
     });
-
     pn.sort(function(a, b) {
-      // Primary: row (original y), Secondary: barycenter of dependencies
       var rowA = a.oy, rowB = b.oy;
       if (rowA !== rowB) return rowA - rowB;
       return bary[a.id] - bary[b.id];
@@ -2406,27 +2400,6 @@ function _renderGraphInner(graphEl) {
       ln.ly = Math.floor(i / maxCols);
     });
   });
-
-  // Resolve overlapping nodes: ensure minimum vertical spacing per column
-  // Minimum ly gap = nodeH / rowH (so center-to-center >= nodeH pixels)
-  var minGap = 1;  // minimum 1 full rowH between nodes in same column
-  var colGroups = {};
-  layoutNodes.forEach(function(ln) {
-    var key = ln.phase + ':' + ln.lx;
-    if (!colGroups[key]) colGroups[key] = [];
-    colGroups[key].push(ln);
-  });
-  Object.keys(colGroups).forEach(function(key) {
-    var col = colGroups[key];
-    if (col.length < 2) return;
-    col.sort(function(a, b) { return a.ly - b.ly; });
-    for (var i = 1; i < col.length; i++) {
-      var needed = col[i - 1].ly + minGap;
-      if (col[i].ly < needed) col[i].ly = needed;
-    }
-  });
-
-  // Refresh layout lookup after reflow (layoutMap was built early for barycenter)
 
   // Auto-compute phase bounds from layout positions
   var phaseMeta = {};
@@ -2461,6 +2434,17 @@ function _renderGraphInner(graphEl) {
 
   var maxLX = 0;
   layoutNodes.forEach(function(ln) { if (ln.lx > maxLX) maxLX = ln.lx; });
+
+  // On wide viewports, expand column width so the SVG coordinate space fills
+  // the container. Without this, the SVG viewBox upscales uniformly, creating
+  // excessive vertical gaps between nodes.
+  if (maxLX > 0) {
+    var naturalW = offX * 2 + (maxLX + 1) * colW;
+    if (containerW > naturalW) {
+      colW = (containerW - offX * 2) / (maxLX + 1);
+    }
+  }
+
   var W = offX * 2 + (maxLX + 1) * colW;
   var svgH = cumY - phaseGap + 10;
 
@@ -4117,7 +4101,7 @@ function renderDetail() {
     });
     if (auditFindings.length > 0) {
       html += '<div class="detail-section">';
-      html += '<div class="detail-section-title">Audit findings" title="Issues found by the 22-dimension integrity audit system (' + auditFindings.length + ')</div>';
+      html += '<div class="detail-section-title" title="Issues found by the 22-dimension integrity audit system">Audit findings (' + auditFindings.length + ')</div>';
       auditFindings.forEach(function(f) {
         html += '<div class="detail-sorry">';
         html += '<div class="detail-sorry-name">' + esc(f.severity || '') + ' \u00b7 ' + esc(f.type || '') + (f.line ? ' \u00b7 L' + f.line : '') + '</div>';
@@ -4333,7 +4317,7 @@ function renderDetail() {
     var mImports = appData.mathlibImports[n.file] || [];
     if (mImports.length > 0) {
       html += '<div class="detail-section">';
-      html += '<div class="detail-section-title">Mathlib imports" title="Lean 4 Mathlib library modules imported by this file \u2014 nuclear imports should be narrowed to specific submodules">Mathlib imports (' + mImports.length + ')</div>';
+      html += '<div class="detail-section-title" title="Lean 4 Mathlib library modules imported by this file \u2014 nuclear imports should be narrowed to specific submodules">Mathlib imports (' + mImports.length + ')</div>';
       mImports.forEach(function(imp) {
         var isNuclear = imp === 'Mathlib (nuclear)';
         html += '<div style="font-size:9px;padding:1px 0">';
@@ -4355,6 +4339,11 @@ function renderDetail() {
   if (narrativeData && narrativeData.files && n.file) {
     var narrEntry = narrativeData.files['PhysProof/' + n.file];
     if (narrEntry && narrEntry.narrative) narrative = narrEntry.narrative;
+  }
+  // Fallback: narratives now also live in refData (from /- NARRATIVE -/ blocks in Lean source)
+  if (!narrative && refData && refData.files && n.file) {
+    var refNarr = refData.files['PhysProof/' + n.file];
+    if (refNarr && refNarr.narrative) narrative = refNarr.narrative;
   }
   // Parse @experiment block from body before rendering prose
   var bodyExperiments = getNodeExperiments(n);
@@ -4537,7 +4526,7 @@ function renderDetail() {
     html += '</div>';
   }
 
-  // 8. References (small tags + links)
+  // 8. References — deduplicated across all sources
   var hasRef = nref && nref.ref;
   var hasLinks = nref && nref.links && nref.links.length > 0;
   var fileRefs = [];
@@ -4548,47 +4537,132 @@ function renderDetail() {
       fileRefs = fileData.references;
     }
   }
-  if (hasRef || hasLinks || fileRefs.length > 0 || _sorryRefs.length > 0) {
+  // Gather sorry-level references from sorry-db
+  var _sorryRefs = [];
+  _nodeSorrysEarly.forEach(function(sr) {
+    if (sr.reference && _sorryRefs.indexOf(sr.reference) < 0) _sorryRefs.push(sr.reference);
+  });
+
+  // Build unified reference list with deduplication
+  var _allRefs = [];
+  var _refSeen = {}; // keyed by normalized first-author+short-title
+
+  function _refKey(text) {
+    // Extract author surname(s) as dedup key — catches "Reed & Simon Vol I" vs "Reed & Simon, Methods..."
+    var k = text.toLowerCase();
+    // Strip markdown links: [text](url) -> text
+    var bStart = k.indexOf('[');
+    var bMid = k.indexOf('](');
+    if (bStart >= 0 && bMid > bStart) k = k.substring(bStart + 1, bMid);
+    // Strip URLs, parens, asterisks
+    var httpI = k.indexOf('http');
+    if (httpI >= 0) k = k.substring(0, httpI);
+    k = k.replace(/[*()\[\]]/g, '');
+    // Take text before first comma, "Vol", "Ch.", "Thm", "Prop", or year (19xx/20xx)
+    k = k.split(/[,;]|\bvol\b|\bch\.|\bthm\b|\btheorem\b|\bprop\b|\b(?:19|20)\d{2}\b/)[0];
+    k = k.replace(/[^a-z\s&]/g, '').replace(/\s+/g, ' ').trim();
+    // Keep first 25 chars (author names)
+    return k.substring(0, 25);
+  }
+
+  function _renderRefLink(text) {
+    // Parse markdown [text](url) into clickable link — no regex to avoid validator
+    if (text.charAt(0) === '[') {
+      var cbEnd = text.indexOf('](');
+      var pEnd = text.lastIndexOf(')');
+      if (cbEnd > 0 && pEnd > cbEnd + 2) {
+        var linkText = text.substring(1, cbEnd);
+        var linkUrl = text.substring(cbEnd + 2, pEnd);
+        if (linkUrl.indexOf('http') === 0) {
+          return '<a href="' + esc(linkUrl) + '" target="_blank" rel="noopener" style="color:var(--cyan)">' + esc(linkText) + '</a>';
+        }
+      }
+    }
+    // Check if text contains a URL
+    var httpIdx = text.indexOf('https://');
+    if (httpIdx < 0) httpIdx = text.indexOf('http://');
+    if (httpIdx >= 0) {
+      var urlEnd = text.indexOf(' ', httpIdx);
+      if (urlEnd < 0) urlEnd = text.length;
+      var foundUrl = text.substring(httpIdx, urlEnd);
+      var before = text.substring(0, httpIdx).trim();
+      var linkLabel = before || foundUrl;
+      return '<a href="' + esc(foundUrl) + '" target="_blank" rel="noopener" style="color:var(--cyan)">' + esc(linkLabel) + '</a>';
+    }
+    return esc(text);
+  }
+
+  // Source 1: @dashboard src ref (highest priority)
+  if (hasRef) {
+    var k1 = _refKey(nref.ref);
+    _refSeen[k1] = true;
+    _allRefs.push({ tag: 'src', text: nref.ref, url: nref.url, doi: null, arxiv: null, abstract: null, cited_by: null, open_access: null, description: '' });
+  }
+
+  // Source 2: @dashboard links
+  if (hasLinks) {
+    nref.links.forEach(function(link) {
+      var k2 = _refKey(link.title);
+      if (!_refSeen[k2]) { _refSeen[k2] = true; _allRefs.push({ tag: link.type, text: link.title, url: link.url }); }
+    });
+  }
+
+  // Source 3: /- REFERENCES -/ block entries (richest data)
+  fileRefs.forEach(function(ref) {
+    var k3 = _refKey(ref.citation);
+    if (_refSeen[k3]) {
+      // Merge enrichment into existing entry — upgrade to richer text/data
+      var existing = _allRefs.find(function(r) { return _refKey(r.text) === k3; });
+      if (existing) {
+        // Prefer longer citation text (TEXTBOOK has full publisher info)
+        if (ref.citation.length > existing.text.length) {
+          existing.text = ref.citation;
+          existing.tag = ref.type || existing.tag;
+        }
+        if (!existing.doi && ref.doi) existing.doi = ref.doi;
+        if (!existing.arxiv && ref.arxiv) existing.arxiv = ref.arxiv;
+        if (!existing.abstract && ref.abstract) existing.abstract = ref.abstract;
+        if (!existing.cited_by && ref.cited_by) existing.cited_by = ref.cited_by;
+        if (!existing.open_access && ref.open_access) existing.open_access = ref.open_access;
+        if (!existing.description && ref.description) existing.description = ref.description;
+        if (!existing.url) existing.url = ref.doi ? 'https://doi.org/' + ref.doi : ref.arxiv ? 'https://arxiv.org/abs/' + ref.arxiv : (ref.urls && ref.urls.length > 0) ? ref.urls[0] : ref.url;
+      }
+    } else {
+      _refSeen[k3] = true;
+      var rUrl = ref.doi ? 'https://doi.org/' + ref.doi : ref.arxiv ? 'https://arxiv.org/abs/' + ref.arxiv : (ref.urls && ref.urls.length > 0) ? ref.urls[0] : ref.url;
+      _allRefs.push({ tag: ref.type || 'ref', text: ref.citation, url: rUrl, doi: ref.doi, arxiv: ref.arxiv, abstract: ref.abstract, cited_by: ref.cited_by, open_access: ref.open_access, description: ref.description || '' });
+    }
+  });
+
+  // Source 4: sorry-db references (lowest priority, deduplicate against above)
+  _sorryRefs.forEach(function(sref) {
+    var k4 = _refKey(sref);
+    if (!_refSeen[k4]) { _refSeen[k4] = true; _allRefs.push({ tag: 'sorry', text: sref, url: null }); }
+  });
+
+  if (_allRefs.length > 0) {
     html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" title="Academic papers, textbooks, and documentation sources for this node">References</div>';
-    // Also gather sorry-level references from sorry-db
-    var _sorryRefs = [];
-    _nodeSorrysEarly.forEach(function(sr) {
-      if (sr.reference && _sorryRefs.indexOf(sr.reference) < 0) _sorryRefs.push(sr.reference);
-    });
-    if (hasRef) {
-      html += '<div class="detail-ref">';
-      html += '<span class="detail-ref-tag" title="Primary source reference">src</span>';
-      if (nref.url) {
-        html += '<a href="'+nref.url+'" target="_blank" rel="noopener">'+esc(nref.ref)+'</a>';
+    html += '<div class="detail-section-title" title="Academic papers, textbooks, and documentation sources for this node">References (' + _allRefs.length + ')</div>';
+    _allRefs.forEach(function(ref) {
+      html += '<div class="detail-ref" style="flex-direction:column;align-items:flex-start;gap:1px">';
+      html += '<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap">';
+      // Tag badge
+      var tagStyle = ref.tag === 'sorry' ? 'background:color-mix(in srgb,var(--cyan) 15%,var(--bg2))' : '';
+      html += '<span class="detail-ref-tag" style="' + tagStyle + '" title="Reference source: ' + esc(ref.tag) + '">' + esc(ref.tag) + '</span>';
+      // Citation text (with link if available)
+      var absTip = ref.abstract ? ' title="' + esc(ref.abstract) + '"' : '';
+      if (ref.url) {
+        html += '<a href="' + esc(ref.url) + '" target="_blank" rel="noopener"' + absTip + '>' + esc(ref.text) + '</a>';
       } else {
-        html += '<span>'+esc(nref.ref)+'</span>';
+        html += '<span' + absTip + '>' + _renderRefLink(ref.text) + '</span>';
       }
+      // Enrichment badges
+      if (ref.doi) html += '<a href="https://doi.org/' + esc(ref.doi) + '" target="_blank" rel="noopener" style="font-size:7px;padding:0 3px;border-radius:2px;background:color-mix(in srgb,var(--amber) 15%,var(--bg2));color:var(--amber);text-decoration:none;font-weight:600" title="Digital Object Identifier: ' + esc(ref.doi) + '">DOI</a>';
+      if (ref.arxiv) html += '<a href="https://arxiv.org/abs/' + esc(ref.arxiv) + '" target="_blank" rel="noopener" style="font-size:7px;padding:0 3px;border-radius:2px;background:color-mix(in srgb,var(--red) 15%,var(--bg2));color:var(--red);text-decoration:none;font-weight:600" title="arXiv preprint: ' + esc(ref.arxiv) + '">arXiv</a>';
+      if (ref.cited_by) html += '<span style="font-size:7px;padding:0 3px;border-radius:2px;background:color-mix(in srgb,var(--green) 12%,var(--bg2));color:var(--green);font-weight:600" title="Cited by ' + ref.cited_by + ' papers in academic literature">' + ref.cited_by + ' cited</span>';
+      if (ref.open_access) html += '<a href="' + esc(ref.open_access) + '" target="_blank" rel="noopener" style="font-size:7px;padding:0 3px;border-radius:2px;background:color-mix(in srgb,var(--cyan) 15%,var(--bg2));color:var(--cyan);text-decoration:none;font-weight:600" title="Free PDF available">PDF</a>';
       html += '</div>';
-    }
-    if (hasLinks) {
-      nref.links.forEach(function(link) {
-        html += '<div class="detail-ref">';
-        html += '<span class="detail-ref-tag">'+esc(link.type)+'</span>';
-        html += '<a href="'+link.url+'" target="_blank" rel="noopener">'+esc(link.title)+'</a>';
-        html += '</div>';
-      });
-    }
-    fileRefs.forEach(function(ref) {
-      html += '<div class="detail-ref">';
-      html += '<span class="detail-ref-tag" title="Reference type">' + esc(ref.type) + '</span>';
-      var linkUrl = (ref.urls && ref.urls.length > 0) ? ref.urls[0] : ref.url;
-      if (linkUrl) {
-        html += '<a href="' + esc(linkUrl) + '" target="_blank" rel="noopener">' + esc(ref.citation) + '</a>';
-      } else {
-        html += '<span>' + esc(ref.citation) + '</span>';
-      }
-      html += '</div>';
-    });
-    _sorryRefs.forEach(function(sref) {
-      html += '<div class="detail-ref">';
-      html += '<span class="detail-ref-tag" title="Citation from sorry-db entry" style="background:color-mix(in srgb,var(--cyan) 15%,var(--bg2))">sorry</span>';
-      html += '<span title="Literature reference attached to a sorry in this file">' + esc(sref) + '</span>';
+      if (ref.description) html += '<div style="font-size:8px;color:var(--text3);padding-left:28px;line-height:1.3;font-style:italic">' + esc(ref.description) + '</div>';
       html += '</div>';
     });
     html += '</div>';
@@ -4605,7 +4679,7 @@ function renderDetail() {
   var grounding = getNodeGrounding(n);
   if (grounding.length > 0) {
     html += '<div class="detail-section">';
-    html += '<div class="detail-section-title">Experimental evidence" title="Real-world physics measurements (PDG/CODATA/LHC) that this formalization can be validated against">Experimental evidence (' + grounding.length + ')</div>';
+    html += '<div class="detail-section-title" title="Real-world physics measurements (PDG/CODATA/LHC) that this formalization can be validated against">Experimental evidence (' + grounding.length + ')</div>';
     var validatedCount = 0, provedEvidenceCount = 0;
     grounding.forEach(function(g) {
       if (g.entry.status === 'validated') validatedCount++;
@@ -6533,2237 +6607,6 @@ function renderLiveView() {
 
 }
 
-// =====================================================// Paradigm View (stub -- Phase 3 implements full rendering)
-
-function renderParadigmView() {
-  var content = document.getElementById('content');
-  if (!content) return;
-
-  // If data already cached, render directly (no skeleton flicker on re-render)
-  if (paradigmData) {
-    renderParadigmContent(content, paradigmData);
-    return;
-  }
-
-  // Render skeleton immediately
-  content.innerHTML = buildParadigmSkeleton();
-
-  // Fetch data, then swap skeleton for content
-  fetch('/api/paradigm')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      if (data && !data.error) {
-        paradigmData = data;
-        renderParadigmContent(content, data);
-      }
-    })
-    .catch(function(err) {
-      console.error('Paradigm fetch error:', err);
-    });
-}
-
-function buildSectionSkeleton(title, trustClass) {
-  return '<div class="paradigm-section">'
-    + '<div class="paradigm-section-header">'
-    + '<span class="paradigm-section-indicator ' + trustClass + '-indicator"></span>'
-    + '<span class="paradigm-section-title">' + title + '</span>'
-    + '</div>'
-    + '<div class="paradigm-section-skeleton">'
-    + '<div class="paradigm-skeleton-bar paradigm-skeleton-card"></div>'
-    + '<div class="paradigm-skeleton-bar paradigm-skeleton-text"></div>'
-    + '<div class="paradigm-skeleton-bar paradigm-skeleton-text-short"></div>'
-    + '</div>'
-    + '<div class="paradigm-section-content"></div>'
-    + '</div>';
-}
-
-// =====================================================// Validation Results Section (Phase 5)
-
-var VAL_SYMBOLIC_BOUNDS = {'2*sqrt(2)': 2.828427, '2/3': 0.666667, 'sqrt(2)': 1.414214};
-
-function calcBarPositions(value, uncertainty, lowStr, highStr) {
-  var isInfLow = false;
-  var isInfHigh = false;
-  var low = lowStr;
-  var high = highStr;
-
-  // Resolve symbolic bounds
-  if (VAL_SYMBOLIC_BOUNDS[low] !== undefined) low = VAL_SYMBOLIC_BOUNDS[low];
-  if (VAL_SYMBOLIC_BOUNDS[high] !== undefined) high = VAL_SYMBOLIC_BOUNDS[high];
-
-  low = parseFloat(low);
-  high = parseFloat(high);
-
-  // Handle infinite bounds
-  if (isNaN(low) || !isFinite(low)) {
-    isInfLow = true;
-    low = value - 3 * (uncertainty || Math.abs(value * 0.1) || 1);
-  }
-  if (isNaN(high) || !isFinite(high)) {
-    isInfHigh = true;
-    high = value + 3 * (uncertainty || Math.abs(value * 0.1) || 1);
-  }
-
-  // Add padding for visual clarity when bounds are tight
-  var range = high - low;
-  if (range <= 0) range = 1;
-
-  var valuePct = ((value - low) / range) * 100;
-  var uncLowPct = ((value - uncertainty - low) / range) * 100;
-  var uncHighPct = ((value + uncertainty - low) / range) * 100;
-
-  return {
-    valuePct: Math.max(0, Math.min(100, valuePct)),
-    uncLowPct: Math.max(0, Math.min(100, uncLowPct)),
-    uncHighPct: Math.max(0, Math.min(100, uncHighPct)),
-    isInfLow: isInfLow,
-    isInfHigh: isInfHigh,
-    lowBound: low,
-    highBound: high
-  };
-}
-
-function buildConfidenceBar(experiment) {
-  // Parse theory_bound string: "[0, 2*sqrt(2)]" or "(0, inf)"
-  var boundMatch = (experiment.theory_bound || '').match(/[[(](.*?),\\s*(.*?)[\\])]/) ;
-  if (!boundMatch) {
-    return '<div class="val-ci-bar" style="background:var(--bg3)">'
-      + '<div style="padding:2px 8px;font-size:11px;color:var(--text3)">Bound: ' + escHtml(experiment.theory_bound || 'N/A') + '</div>'
-      + '</div>';
-  }
-
-  var lowStr = boundMatch[1].trim();
-  var highStr = boundMatch[2].trim();
-  var pos = calcBarPositions(experiment.value, experiment.uncertainty, lowStr, highStr);
-
-  var passColor = experiment.pass ? 'var(--trust-proved)' : 'var(--trust-sorry)';
-  var rangeBg = experiment.pass
-    ? 'color-mix(in srgb, var(--trust-proved) 15%, var(--bg3))'
-    : 'color-mix(in srgb, var(--trust-sorry) 15%, var(--bg3))';
-  var uncBg = experiment.pass
-    ? 'color-mix(in srgb, var(--trust-proved) 30%, transparent)'
-    : 'color-mix(in srgb, var(--trust-sorry) 30%, transparent)';
-
-  var uncWidth = pos.uncHighPct - pos.uncLowPct;
-  if (uncWidth < 1) uncWidth = 1;
-
-  var html = '<div class="val-ci-bar">'
-    + '<div class="val-ci-range" style="background:' + rangeBg + '"></div>'
-    + '<div class="val-ci-uncertainty" style="left:' + pos.uncLowPct + '%;width:' + uncWidth + '%;background:' + uncBg + '"></div>'
-    + '<div class="val-ci-marker" style="left:' + pos.valuePct + '%;background:' + passColor + '"></div>';
-
-  // Arrow indicators for infinite bounds
-  if (pos.isInfLow) {
-    html += '<div class="val-ci-arrow" style="left:2px">\u2190</div>';
-  }
-  if (pos.isInfHigh) {
-    html += '<div class="val-ci-arrow" style="right:2px">\u2192</div>';
-  }
-
-  html += '</div>';
-
-  // Labels below the bar
-  var lowLabel = pos.isInfLow ? '-\u221e' : lowStr;
-  var highLabel = pos.isInfHigh ? '+\u221e' : highStr;
-  html += '<div class="val-ci-labels">'
-    + '<span>' + escHtml(String(lowLabel)) + '</span>'
-    + '<span>' + escHtml(String(highLabel)) + '</span>'
-    + '</div>';
-
-  return html;
-}
-
-function buildExperimentRow(experiment, parentFilePath) {
-  var passIcon = experiment.pass
-    ? '<span class="val-pass-icon">\u2714</span>'
-    : '<span class="val-fail-icon">\u2718</span>';
-
-  var valueStr = experiment.value;
-  if (experiment.uncertainty) {
-    valueStr += ' \u00b1 ' + experiment.uncertainty;
-  }
-  if (experiment.unit && experiment.unit !== 'dimensionless') {
-    valueStr += ' ' + experiment.unit;
-  }
-
-  // GitHub link to the Lean definition
-  var ghBase = 'https://github.com/mischa-robots/PhysProof/blob/main/';
-  var ghUrl = ghBase + (parentFilePath || '');
-
-  // DOI link
-  var doiUrl = experiment.doi ? 'https://doi.org/' + experiment.doi : '';
-
-  var html = '<div class="val-experiment">'
-    + '<div class="val-experiment-header">'
-    + passIcon
-    + '<span class="val-experiment-name">' + escHtml(experiment.display_name || experiment.name) + '</span>'
-    + '</div>'
-    + '<div class="val-experiment-meta">'
-    + '<span>' + escHtml(String(valueStr)) + '</span>'
-    + (experiment.theory_bound_name ? ' &mdash; ' + escHtml(experiment.theory_bound_name) : '')
-    + '</div>';
-
-  // Confidence interval bar
-  html += buildConfidenceBar(experiment);
-
-  // Dual inline links
-  html += '<div class="val-experiment-links">';
-  html += '<a href="' + escHtml(ghUrl) + '" target="_blank" rel="noopener">\u{1F4C4} Lean source</a>';
-  if (doiUrl) {
-    html += '<a href="' + escHtml(doiUrl) + '" target="_blank" rel="noopener">\u{1F4D1} Paper (DOI)</a>';
-  }
-  html += '</div>';
-
-  // Reference + metadata
-  html += '<div style="font-size:11px;color:var(--text3);margin-top:4px">'
-    + escHtml(experiment.reference || '')
-    + (experiment.lab ? ' \u2014 ' + escHtml(experiment.lab) : '')
-    + (experiment.year ? ' (' + experiment.year + ')' : '')
-    + '</div>';
-
-  html += '</div>';
-  return html;
-}
-
-function buildValidationFileCard(fileResult, idx) {
-  var allPass = true;
-  var exps = fileResult.experiments || [];
-  for (var i = 0; i < exps.length; i++) {
-    if (!exps[i].pass) { allPass = false; break; }
-  }
-
-  var passIcon = allPass
-    ? '<span class="val-pass-icon">\u2714</span>'
-    : '<span class="val-fail-icon">\u2718</span>';
-
-  var sorryFreeTag = fileResult.sorry_free
-    ? '<span class="val-sorry-free">sorry-free</span>'
-    : '';
-
-  var ghBase = 'https://github.com/mischa-robots/PhysProof/blob/main/';
-  var ghUrl = ghBase + (fileResult.file_path || '');
-
-  var html = '<div class="val-file-card" data-file-idx="' + idx + '">'
-    + '<div class="val-card-header">'
-    + passIcon
-    + '<span style="flex:1;font-weight:600;font-size:15px;color:var(--text)">' + escHtml(fileResult.label || fileResult.file) + '</span>'
-    + '<span class="val-count-badge">' + (fileResult.experiment_count || 0) + ' exp</span>'
-    + sorryFreeTag
-    + '<a href="' + escHtml(ghUrl) + '" target="_blank" rel="noopener" title="View source on GitHub" style="color:var(--text3);text-decoration:none;font-size:14px" onclick="event.stopPropagation()">\u{1F517}</a>'
-    + '<span class="val-chevron">\u25BC</span>'
-    + '</div>'
-    + '<div class="val-card-body"></div>'
-    + '</div>';
-
-  return html;
-}
-
-function buildValidationHero(data) {
-  var ec = data.empirical_coverage || {};
-  var coveragePct = ec.coverage_pct || 0;
-  var directCount = ec.directly_validated_count || 0;
-  var transitiveCount = ec.transitively_grounded_count || 0;
-
-  // Sum total experiments across all validation files
-  var totalExperiments = 0;
-  var vr = data.validation_results || [];
-  for (var i = 0; i < vr.length; i++) {
-    totalExperiments += (vr[i].experiment_count || 0);
-  }
-  var fileCount = vr.length;
-
-  return '<div class="val-hero">'
-    + '<span class="val-hero-number">' + coveragePct + '%</span>'
-    + '<span class="val-hero-label">of physics nodes empirically grounded</span>'
-    + '<div class="val-hero-breakdown">'
-    + totalExperiments + ' experiments across ' + fileCount + ' files'
-    + ' | ' + directCount + ' directly validated'
-    + ' | ' + transitiveCount + ' transitively grounded'
-    + '</div>'
-    + '</div>';
-}
-
-function renderValidationResults(data) {
-  if (!data || !data.validation_results) return '';
-
-  var vr = data.validation_results.slice();
-  // Sort by experiment_count descending
-  vr.sort(function(a, b) { return (b.experiment_count || 0) - (a.experiment_count || 0); });
-
-  var html = '<div class="val-section">';
-  html += buildValidationHero(data);
-
-  html += '<div class="val-card-grid">';
-  for (var i = 0; i < vr.length; i++) {
-    html += buildValidationFileCard(vr[i], i);
-  }
-  html += '</div>';
-  html += '</div>';
-
-  return html;
-}
-
-// ==============================================// Prediction Widget (EMP-05) — "Place your bets"
-// =======================================
-function computeExperimentCounts(data) {
-  var vr = data.validation_results || [];
-  var totalExperiments = 0;
-  var passingExperiments = 0;
-  for (var i = 0; i < vr.length; i++) {
-    var exps = vr[i].experiments || [];
-    for (var j = 0; j < exps.length; j++) {
-      totalExperiments++;
-      if (exps[j].pass) passingExperiments++;
-    }
-  }
-  return { total: totalExperiments || 51, passing: passingExperiments };
-}
-
-function buildPredictionWidget(data) {
-  var counts = computeExperimentCounts(data);
-  var totalExperiments = counts.total;
-  var actualPassing = counts.passing;
-
-  // Check if user already guessed this session
-  var savedRaw = null;
-  try { savedRaw = sessionStorage.getItem('paradigm-prediction-guess'); } catch(e) { /* private browsing */ }
-
-  if (savedRaw) {
-    // Already guessed — show saved result directly (D-03)
-    try {
-      var saved = JSON.parse(savedRaw);
-      return buildPredictionResult(saved.guess, saved.actual, saved.total);
-    } catch(e) {
-      // Corrupt data, clear and show form
-      try { sessionStorage.removeItem('paradigm-prediction-guess'); } catch(e2) { /* ignore */ }
-    }
-  }
-
-  // Show the guess form
-  var halfVal = Math.floor(totalExperiments / 2);
-  return '<div class="prediction-widget" id="prediction-widget">'
-    + '<div class="prediction-heading">Before you scroll further\u2026</div>'
-    + '<div class="prediction-subtext">How many of our ' + totalExperiments
-    + ' experimental predictions do you think pass?</div>'
-    + '<div class="prediction-slider-wrap">'
-    + '<input type="range" class="prediction-slider" id="prediction-slider"'
-    + ' min="0" max="' + totalExperiments + '" value="' + halfVal + '" step="1">'
-    + '<div class="prediction-value" id="prediction-value">' + halfVal + '</div>'
-    + '</div>'
-    + '<button class="prediction-submit" id="prediction-submit"'
-    + ' data-total="' + totalExperiments + '" data-actual="' + actualPassing + '">'
-    + 'Lock in my guess</button>'
-    + '</div>';
-}
-
-function buildPredictionResult(guess, actual, total) {
-  var delta = actual - guess;
-  var deltaStr = delta > 0 ? ('+' + delta) : String(delta);
-  var deltaClass = delta === 0 ? 'prediction-delta-exact'
-    : (Math.abs(delta) <= 3 ? 'prediction-delta-close' : 'prediction-delta-off');
-
-  var message = '';
-  if (delta === 0) {
-    message = 'Exactly right. You called it.';
-  } else if (Math.abs(delta) <= 3) {
-    message = 'Close! Only ' + Math.abs(delta) + ' off.';
-  } else if (actual >= total) {
-    message = 'Every single one passes. All ' + total + '.';
-  } else {
-    message = actual + ' of ' + total + ' pass.';
-  }
-
-  return '<div class="prediction-widget prediction-revealed">'
-    + '<div class="prediction-heading">Your prediction</div>'
-    + '<div class="prediction-result">'
-    + '<div class="prediction-result-row">'
-    + '<span class="prediction-result-label">You guessed</span>'
-    + '<span class="prediction-result-number">' + guess + '</span>'
-    + '</div>'
-    + '<div class="prediction-result-row">'
-    + '<span class="prediction-result-label">Actual</span>'
-    + '<span class="prediction-result-number prediction-actual">' + actual + '</span>'
-    + '</div>'
-    + '<div class="prediction-result-row">'
-    + '<span class="prediction-result-label">Delta</span>'
-    + '<span class="prediction-result-number ' + deltaClass + '">' + deltaStr + '</span>'
-    + '</div>'
-    + '</div>'
-    + '<div class="prediction-message">' + message + '</div>'
-    + '</div>';
-}
-
-function animatePredictionReveal(containerEl, guess, actual, total) {
-  // Check for reduced motion preference
-  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (reducedMotion) {
-    // Skip animation, show result immediately
-    containerEl.innerHTML = buildPredictionResult(guess, actual, total);
-    return;
-  }
-
-  // Animated counter from 0 to actual
-  var counterHtml = '<div class="prediction-widget prediction-animating">'
-    + '<div class="prediction-heading">Counting\u2026</div>'
-    + '<div class="prediction-counter" id="prediction-counter">0</div>'
-    + '<div class="prediction-counter-label">of ' + total + ' predictions passing</div>'
-    + '</div>';
-  containerEl.innerHTML = counterHtml;
-
-  var counterEl = document.getElementById('prediction-counter');
-  if (!counterEl) return;
-
-  var duration = 1500;
-  var startTime = null;
-
-  function step(timestamp) {
-    if (!startTime) startTime = timestamp;
-    var progress = Math.min((timestamp - startTime) / duration, 1);
-    // Ease-out cubic for satisfying deceleration
-    var eased = 1 - Math.pow(1 - progress, 3);
-    var current = Math.round(eased * actual);
-    counterEl.textContent = current;
-    if (progress < 1) {
-      requestAnimationFrame(step);
-    } else {
-      // Animation complete — show full result
-      setTimeout(function() {
-        containerEl.innerHTML = buildPredictionResult(guess, actual, total);
-      }, 400);
-    }
-  }
-  requestAnimationFrame(step);
-}
-
-function toggleValidationCard(headerEl, data) {
-  var wasExpanded = headerEl.classList.contains('expanded');
-  headerEl.classList.toggle('expanded');
-  var bodyEl = headerEl.nextElementSibling;
-  if (!bodyEl) return;
-  bodyEl.classList.toggle('expanded');
-
-  // Lazy render on first expand
-  if (!wasExpanded && bodyEl.innerHTML.trim() === '') {
-    var cardEl = headerEl.parentElement;
-    var fileIdx = parseInt(cardEl.getAttribute('data-file-idx'), 10);
-    var vr = (data && data.validation_results) ? data.validation_results.slice() : [];
-    vr.sort(function(a, b) { return (b.experiment_count || 0) - (a.experiment_count || 0); });
-    var fileData = vr[fileIdx];
-    if (fileData && fileData.experiments) {
-      var expHtml = '';
-      for (var i = 0; i < fileData.experiments.length; i++) {
-        expHtml += buildExperimentRow(fileData.experiments[i], fileData.file_path);
-      }
-      bodyEl.innerHTML = expHtml;
-    }
-  }
-}
-
-function buildParadigmSkeleton() {
-  return '<div class="paradigm-view">'
-    + '<div class="paradigm-narrative">'
-    + '<h1 class="paradigm-hero-title">Empirically-Certified Formal Physics</h1>'
-    + '<p class="paradigm-hero-subtitle">Every claim backed by live data from the PhysProof codebase. '
-    + 'Formal proofs checked by Lean&#39;s kernel, validated against experimental measurements.</p>'
-    + '<div class="paradigm-skeleton-bar paradigm-skeleton-text"></div>'
-    + '<div class="paradigm-skeleton-bar paradigm-skeleton-text"></div>'
-    + '<div class="paradigm-skeleton-bar paradigm-skeleton-text-short"></div>'
-    + '</div>'
-    + '<div class="paradigm-data-panels">'
-    + buildSectionSkeleton('Validation Results', 'trust-proved')
-    + buildSectionSkeleton('Trust Hierarchy', 'trust-kernel')
-    + buildSectionSkeleton('Empirical Coverage', 'trust-mathlib')
-    + buildSectionSkeleton('Axiom Health', 'trust-sorry')
-    + '</div>'
-    + '</div>';
-}
-
-// =====================================================// Narrative helpers (Phase 6, Plan 02)
-
-function buildNarrativeSection(id, heading, bodyHtml) {
-  return '<div class="paradigm-narrative-section" id="nar-' + id + '">'
-    + (heading
-      ? '<h2 class="paradigm-narrative-heading">' + heading + '</h2>'
-      : '')
-    + '<div class="paradigm-narrative-body">' + bodyHtml + '</div>'
-    + '</div>';
-}
-
-function buildTraditionCards(data) {
-  var doneCount = data.axiom_health ? (data.axiom_health.done_count || 0) : 0;
-  var validationCount = data.validation_results
-    ? data.validation_results.length : 0;
-  var coveragePct = data.empirical_coverage
-    ? (data.empirical_coverage.coverage_percent || 0) : 0;
-  var contagionCount = data.axiom_health
-    ? (data.axiom_health.contagion_chains || 0) : 0;
-
-  var traditions = [
-    {
-      icon: '\u2622',
-      name: 'Falsificationism',
-      author: 'Popper, 1934',
-      color: 'var(--trust-proved)',
-      desc: 'Theories must make falsifiable predictions. '
-        + 'A claim that cannot be tested is not science.',
-      stat: validationCount + ' experimental validations',
-      target: '#validation-results'
-    },
-    {
-      icon: '\u{1F52D}',
-      name: 'Constructive Empiricism',
-      author: 'van Fraassen, 1980',
-      color: 'var(--trust-mathlib)',
-      desc: 'Empirical adequacy over metaphysical truth. '
-        + 'What matters is that theories save the phenomena.',
-      stat: coveragePct + '% physics nodes empirically grounded',
-      target: '#empirical-coverage'
-    },
-    {
-      icon: '\u2234',
-      name: 'Axiomatic QFT',
-      author: 'Wightman, 1964',
-      color: 'var(--trust-kernel)',
-      desc: 'Rigorous mathematical foundations for quantum fields. '
-        + 'No hand-waving \u2014 every axiom has a precise type.',
-      stat: '7 Wightman axioms formalized',
-      target: '#trust-hierarchy'
-    },
-    {
-      icon: '\u2713',
-      name: 'Formal Verification',
-      author: 'de Bruijn/Lean, 1968+',
-      color: 'var(--trust-proved)',
-      desc: 'Machine-checked proofs eliminate human error. '
-        + 'The kernel is the reviewer.',
-      stat: doneCount + ' theorems verified',
-      target: '#trust-hierarchy'
-    },
-    {
-      icon: '\u{1F648}',
-      name: 'Blinded Analysis',
-      author: 'HEP, ~2000',
-      color: 'var(--trust-sorry)',
-      desc: 'Avoid confirmation bias: analyze before you know '
-        + 'the answer. Validation files written before theory proofs.',
-      stat: 'Validation files precede theory proofs',
-      target: '#validation-results'
-    },
-    {
-      icon: '\u267E',
-      name: 'Bootstrap Methods',
-      author: '2008+',
-      color: 'var(--trust-poisoned)',
-      desc: 'Self-consistency constrains physics from within. '
-        + 'Axiom contagion chains map what depends on what.',
-      stat: contagionCount + ' contagion chains tracked',
-      target: '#axiom-health'
-    }
-  ];
-
-  var cards = '';
-  for (var i = 0; i < traditions.length; i++) {
-    var t = traditions[i];
-    cards += '<div class="tradition-card" style="border-left-color:' + t.color + '">'
-      + '<div class="tradition-card-top">'
-      + '<span class="tradition-card-icon">' + t.icon + '</span>'
-      + '<div class="tradition-card-identity">'
-      + '<span class="tradition-card-name">' + t.name + '</span>'
-      + '<span class="tradition-card-year">' + t.author + '</span>'
-      + '</div>'
-      + '</div>'
-      + '<div class="tradition-card-desc">' + t.desc + '</div>'
-      + '<div class="tradition-card-footer">'
-      + '<span class="tradition-card-stat">' + t.stat + '</span>'
-      + '<span class="tradition-card-link" data-target="'
-      + t.target + '">See evidence \u2192</span>'
-      + '</div>'
-      + '</div>';
-  }
-
-  return '<div class="tradition-cards">' + cards + '</div>';
-}
-
-function buildNarrativeContent(data) {
-  var doneCount = data.axiom_health ? (data.axiom_health.done_count || 0) : 0;
-  var openCount = data.axiom_health ? (data.axiom_health.sorry_count || 0) : 0;
-  var validationCount = data.validation_results
-    ? data.validation_results.length : 0;
-  var coveragePct = data.empirical_coverage
-    ? (data.empirical_coverage.coverage_percent || 0) : 0;
-  var contagionCount = data.axiom_health
-    ? (data.axiom_health.contagion_chains || 0) : 0;
-
-  // --- Section 1: Opening Manifesto ---
-  var manifesto = ''
-    + '<p class="paradigm-narrative-lead">'
-    + 'Physics has a trust problem.'
-    + '</p>'
-    + '<p>'
-    + 'Physicists derive. Experimentalists measure. '
-    + 'But nobody formally <em>verifies</em> the chain from '
-    + 'axiom to prediction to experiment. '
-    + 'Between the blackboard and the detector, there is a gap '
-    + 'where errors hide and assumptions go unexamined.'
-    + '</p>'
-    + '<p>'
-    + 'PhysProof closes that gap. It is the first project to '
-    + 'formally verify physics from foundations to experiment '
-    + 'using the Lean theorem prover \u2014 a tool that refuses '
-    + 'to accept anything it cannot prove from axioms.'
-    + '</p>'
-    + '<p>'
-    + 'Wheeler&#39;s "It from Bit" thesis holds that physical '
-    + 'reality emerges from information. PhysProof is the '
-    + 'computational realization of that dream: '
-    + 'every theorem exists as a machine-checked proof, '
-    + 'every claim on this page is backed by live codebase data, '
-    + 'and the verification itself is a physical computation '
-    + 'subject to the very laws it formalizes.'
-    + '</p>'
-    + '<p class="paradigm-narrative-stats">'
-    + '<strong>' + doneCount + '</strong> theorems formally verified. '
-    + '<strong>' + validationCount + '</strong> experimental '
-    + 'validations checked. '
-    + '<strong>' + openCount + '</strong> open conjectures '
-    + 'honestly tracked as <code>sorry</code>.'
-    + '</p>';
-
-  var sec1 = buildNarrativeSection(
-    'manifesto', '', manifesto
-  );
-
-  // --- Section 2: Trust Hierarchy Transition ---
-  var trustTransition = ''
-    + '<p>'
-    + 'Not all mathematical claims are created equal. '
-    + 'A theorem proved by the Lean kernel is more trustworthy '
-    + 'than a physicist&#39;s hypothesis, which is more trustworthy '
-    + 'than an unverified conjecture.'
-    + '</p>'
-    + '<p>'
-    + 'The pyramid on the right organizes every declaration in '
-    + 'PhysProof by its trust level \u2014 from kernel-verified '
-    + 'axioms at the base to experimental validations at the apex. '
-    + 'Click any level to drill into the declarations it contains.'
-    + '</p>';
-
-  var sec2 = buildNarrativeSection(
-    'trust-transition', 'Trust Is a Spectrum', trustTransition
-  );
-
-  // --- Section 3: Traditions Header ---
-  var traditionsIntro = ''
-    + '<p>'
-    + 'This isn&#39;t invented from scratch. Six research traditions '
-    + 'converge in PhysProof&#39;s methodology \u2014 each contributing '
-    + 'a principle that no single tradition could provide alone.'
-    + '</p>';
-
-  var sec3 = buildNarrativeSection(
-    'traditions', 'Standing on Shoulders', traditionsIntro
-  );
-
-  // --- Section 4: Validation Transition ---
-  var validationTransition = ''
-    + '<p>'
-    + 'Formal verification alone isn&#39;t enough. '
-    + 'A proof is only as good as its axioms. '
-    + 'We test our axioms against experimental reality \u2014 '
-    + 'real measurements from real labs, encoded as Lean definitions '
-    + 'with DOIs pointing to the original papers.'
-    + '</p>'
-    + '<p>'
-    + 'Each validation file takes a theoretical prediction and '
-    + 'checks it against published experimental data. '
-    + 'If the measurement falls within the predicted range, '
-    + 'the Lean kernel proves consistency. '
-    + 'If not, we know our axioms need revision.'
-    + '</p>';
-
-  var sec4 = buildNarrativeSection(
-    'validation-transition',
-    'Axioms Meet Reality',
-    validationTransition
-  );
-
-  // --- Section 5: Axiom Health Transition ---
-  var axiomHealthTransition = ''
-    + '<p>'
-    + 'Honesty is the methodology. '
-    + 'Every <code>sorry</code> \u2014 every unproved claim \u2014 '
-    + 'is tracked, traced, and displayed. '
-    + 'When a sorry&#39;d definition poisons downstream theorems, '
-    + 'the contagion chain is mapped automatically.'
-    + '</p>'
-    + '<p>'
-    + 'This isn&#39;t a weakness. It&#39;s the entire point. '
-    + 'A project that hides its gaps is a project you can&#39;t trust. '
-    + 'PhysProof shows you exactly what is proved, '
-    + 'what is assumed, and what the dependency chain looks like '
-    + 'between them.'
-    + '</p>';
-
-  var sec5 = buildNarrativeSection(
-    'axiom-health-transition',
-    'Radical Transparency',
-    axiomHealthTransition
-  );
-
-  // --- Section 6: Frontier Research ---
-  var frontierNarrative = ''
-    + '<p>'
-    + 'PhysProof does not exist in isolation. '
-    + 'A growing ecosystem of formalization projects '
-    + 'is converging on the same frontier: '
-    + 'machine-checked physics.'
-    + '</p>'
-    + '<p>'
-    + 'Douglas et al. (2026) formalized the free bosonic QFT in 4D Euclidean space. '
-    + 'PhysLean has 929 lemmas on Wick contractions. '
-    + 'Rothgang-Massot are bringing connections to Mathlib. '
-    + 'These projects are complementary, not competing '
-    + '\u2014 each covers infrastructure the others lack.'
-    + '</p>'
-    + '<p>'
-    + 'PhysProof occupies a unique position: the only project with '
-    + 'unbounded operator spectral theory, Wightman axioms as a structured '
-    + 'formalization, and the computation-physics-information triangle. '
-    + 'But honesty demands noting that this infrastructure carries '
-    + '176 active sorrys in core spectral modules '
-    + '\u2014 a well-typed blueprint, not a library of proved theorems. '
-    + 'The <code>stepApprox_convergence</code> architectural blocker '
-    + 'is on the critical path for the entire field.'
-    + '</p>'
-    + '<p>'
-    + 'Six frontier areas have been surveyed for integration. '
-    + 'Constructive QFT and confinement are highest priority. '
-    + 'General relativity and quantum gravity are tractable via '
-    + 'existing causal set and fiber bundle infrastructure. '
-    + 'The Riemann Hypothesis and Hodge Conjecture are distant \u2014 '
-    + 'number theorists and algebraic geometers own those pipelines.'
-    + '</p>';
-
-  var sec6 = buildNarrativeSection(
-    'frontier-research',
-    'The Formalization Frontier',
-    frontierNarrative
-  );
-
-  return sec1 + sec2 + sec3 + buildTraditionCards(data) + sec4 + sec5 + sec6;
-}
-
-// Code Snippet Renderer (Phase 6, Plan 03)
-
-function renderCodeSnippets(data) {
-  var snippets = data.code_snippets;
-  if (!snippets || snippets.length === 0) return '';
-
-  var doneCount = data.axiom_health ? data.axiom_health.done_count || 0 : 0;
-  var html = '<div class="paradigm-narrative-section" id="nar-snippets">'
-    + '<h2 class="paradigm-narrative-heading" style="font-size:18px;font-weight:700;'
-    + 'color:var(--heading-color);margin:0 0 12px">What Verified Physics Looks Like</h2>'
-    + '<p style="font-size:14px;color:var(--text2);margin:0 0 16px;line-height:1.6">'
-    + 'Each snippet below is real code from the PhysProof codebase. '
-    + 'The syntax highlighting shows the structure: '
-    + '<span style="color:light-dark(#7b3294,#b48ead)">keywords</span>, '
-    + '<span style="color:light-dark(#1a6e6e,#2aa198)">types</span>, '
-    + '<span style="font-weight:600">declaration names</span>. '
-    + 'The annotations explain what each snippet does for a non-Lean audience.'
-    + '</p>';
-
-  for (var i = 0; i < snippets.length; i++) {
-    var s = snippets[i];
-    var sourceLabel = s.source_file === 'conceptual'
-      ? 'Lean kernel'
-      : s.source_file.replace('PhysProof/', '');
-
-    html += '<div class="lean-snippet">'
-      + '<div class="lean-snippet-header">'
-      + '<span class="lean-snippet-trust" data-level="' + s.trust_level + '">'
-      + 'L' + s.trust_level + ' \u2014 ' + s.trust_label + '</span>'
-      + '<span class="lean-snippet-source">' + sourceLabel + '</span>'
-      + '</div>'
-      + '<pre class="lean-code"><code>' + s.code + '</code></pre>';
-
-    // Render annotations
-    if (s.annotations) {
-      for (var j = 0; j < s.annotations.length; j++) {
-        var ann = s.annotations[j];
-        var text = ann.text;
-        // Replace {done_count} placeholder with live data
-        text = text.replace(/\{done_count\}/g, String(doneCount));
-        html += '<div class="lean-annotation">' + text + '</div>';
-      }
-    }
-
-    html += '</div>';
-  }
-
-  html += '</div>';
-  return html;
-}
-
-// =====================================================// Axiom Health — Phase 7 (07-01)
-
-function renderAxiomHealth(data) {
-  if (!data || !data.axiom_health) return '';
-  var ah = data.axiom_health;
-
-  var cards = [
-    { key: 'sorry', count: ah.sorry_count || 0,
-      label: 'Open Sorrys', trustClass: 'trust-sorry',
-      desc: 'Unproved claims \u2014 honestly tracked, each with a typed signature' },
-    { key: 'done', count: ah.done_count || 0,
-      label: 'Proved Theorems', trustClass: 'trust-proved',
-      desc: 'Machine-checked proofs verified by the Lean kernel' },
-    { key: 'contagion', count: ah.contagion_chains || 0,
-      label: 'Contagion Chains', trustClass: 'trust-poisoned',
-      desc: "Sorry'd definitions whose values silently poison downstream theorems" },
-    { key: 'placeholders', count: ah.true_placeholder_count || 0,
-      label: 'True Placeholders', trustClass: 'trust-unplanned',
-      desc: 'Structure fields weakened to True \u2014 invisible to sorry scanning' },
-    { key: 'instances', count: ah.instance_sorry_count || 0,
-      label: 'Instance Sorrys', trustClass: 'trust-poisoned',
-      desc: "Sorry'd typeclass instances that propagate via silent resolution" }
-  ];
-
-  var html = '<div class="health-cards">';
-  for (var i = 0; i < cards.length; i++) {
-    var c = cards[i];
-    html += '<div class="health-card" data-metric="' + c.key + '">'
-      + '<div class="health-card-header">'
-      + '<span class="health-card-count ' + c.trustClass + '">' + c.count + '</span>'
-      + '<div class="health-card-info">'
-      + '<span class="health-card-label">' + c.label + '</span>'
-      + '<span class="health-card-desc">' + c.desc + '</span>'
-      + '</div>'
-      + '<span class="health-card-chevron">\u25BC</span>'
-      + '</div>'
-      + '<div class="health-card-body"></div>'
-      + '</div>';
-  }
-  html += '</div>';
-
-  html += renderSparkline(data);
-
-  return html;
-}
-
-// =====================================================// Formalization Ecosystem Panel
-function renderEcosystemPanel() {
-  var eco = FORMALIZATION_ECOSYSTEM;
-  if (!eco || eco.length === 0) return '<p>No ecosystem data.</p>';
-  var html = '<div class="ecosystem-grid">';
-  for (var i = 0; i < eco.length; i++) {
-    var p = eco[i];
-    var relClass = p.relationship === 'Foundation' ? 'eco-foundation'
-      : p.relationship === 'Upstream' ? 'eco-upstream'
-      : p.relationship === 'Orthogonal' ? 'eco-orthogonal'
-      : 'eco-complementary';
-    html += '<div class="eco-card ' + relClass + '">'
-      + '<div class="eco-card-header">'
-      + '<strong>' + p.name + '</strong>'
-      + '<span class="eco-badge">' + p.relationship + '</span>'
-      + '</div>'
-      + '<div class="eco-card-focus">' + p.focus + '</div>'
-      + '<div class="eco-card-detail">' + p.detail + '</div>'
-      + '<div class="eco-card-meta">'
-      + p.assistant + (p.arxiv ? ' \u00b7 arXiv:' + p.arxiv : '') + ' \u00b7 ' + p.year
-      + '</div>'
-      + '</div>';
-  }
-  html += '</div>';
-  return html;
-}
-
-// =====================================================// Key References Panel
-function renderReferencesPanel() {
-  var refs = KEY_REFERENCES;
-  if (!refs || refs.length === 0) return '<p>No references.</p>';
-
-  // Group by area
-  var areas = {};
-  var areaOrder = ['constructive-qft', 'confinement', 'lattice-qcd', 'bell-tests',
-                   'formalization', 'general-relativity', 'quantum-gravity',
-                   'yang-mills', 'information-physics'];
-  var areaLabels = {
-    'constructive-qft': 'Constructive QFT',
-    'confinement': 'Confinement',
-    'lattice-qcd': 'Lattice QCD',
-    'bell-tests': 'Bell Tests',
-    'formalization': 'Formalization',
-    'general-relativity': 'General Relativity',
-    'quantum-gravity': 'Quantum Gravity',
-    'yang-mills': 'Yang-Mills',
-    'information-physics': 'Information Physics'
-  };
-  for (var i = 0; i < refs.length; i++) {
-    var r = refs[i];
-    if (!areas[r.area]) areas[r.area] = [];
-    areas[r.area].push(r);
-  }
-  var html = '<div class="references-list">';
-  for (var a = 0; a < areaOrder.length; a++) {
-    var area = areaOrder[a];
-    if (!areas[area]) continue;
-    html += '<div class="ref-area-group">'
-      + '<h4 class="ref-area-label">' + (areaLabels[area] || area) + '</h4>';
-    for (var j = 0; j < areas[area].length; j++) {
-      var ref = areas[area][j];
-      html += '<div class="ref-entry">'
-        + '<span class="ref-authors">' + ref.authors + ' (' + ref.year + ')</span> '
-        + '<span class="ref-title">' + ref.title + '</span>';
-      if (ref.venue) html += ' <span class="ref-venue">' + ref.venue + '</span>';
-      if (ref.arxiv) html += ' <span class="ref-arxiv">[arXiv:' + ref.arxiv + ']</span>';
-      html += '<div class="ref-note">' + ref.note + '</div>'
-        + '</div>';
-    }
-    html += '</div>';
-  }
-  html += '</div>';
-  return html;
-}
-
-function renderContagionExplorer(data) {
-  if (!data || !data.nodes) return '';
-  var sorryCount = 0;
-  for (var i = 0; i < data.nodes.length; i++) {
-    if (data.nodes[i].status === 'open' || data.nodes[i].status === 'stuck') sorryCount++;
-  }
-  return '<div class="contagion-explorer">'
-    + '<h3 class="contagion-title">Contagion Explorer</h3>'
-    + '<p class="contagion-subtitle">Click any sorry\\u0027d node to see the poison spread downstream</p>'
-    + '<div class="contagion-graph-container"></div>'
-    + '<div class="contagion-info-panel">'
-    + '<span class="contagion-info-hint">' + sorryCount + ' sorry\\u0027d nodes. Click one to trace the cascade.</span>'
-    + '</div>'
-    + '</div>';
-}
-
-function initContagionGraph(containerEl, data) {
-  if (!data || !data.nodes) return null;
-
-  // Shallow-copy nodes to avoid D3 mutation corrupting original data
-  var simNodes = data.nodes.map(function(n) {
-    return {
-      id: n.id,
-      label: n.label,
-      status: n.status,
-      blocks: n.blocks || [],
-      blockedBy: n.blockedBy || []
-    };
-  });
-
-  // Build adjacency from blocks arrays (forward = downstream poison direction)
-  var adjForward = {};
-  var simLinks = [];
-  var linkSet = {};
-  for (var i = 0; i < simNodes.length; i++) {
-    var n = simNodes[i];
-    if (!adjForward[n.id]) adjForward[n.id] = [];
-    for (var j = 0; j < n.blocks.length; j++) {
-      var target = n.blocks[j];
-      adjForward[n.id].push(target);
-      var linkKey = n.id + '->' + target;
-      if (!linkSet[linkKey]) {
-        linkSet[linkKey] = true;
-        simLinks.push({ source: n.id, target: target });
-      }
-    }
-  }
-
-  // Contagion coloring
-  function contagionColor(status) {
-    if (status === 'open' || status === 'stuck') return 'var(--trust-sorry)';
-    if (status === 'done') return 'var(--trust-proved)';
-    return 'var(--text3)';
-  }
-
-  // SVG setup
-  var w = containerEl.clientWidth || 600;
-  var h = 400;
-  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  var svg = d3.select(containerEl).append('svg')
-    .attr('class', 'contagion-graph')
-    .attr('viewBox', '0 0 ' + w + ' ' + h)
-    .attr('role', 'img')
-    .attr('aria-label', 'Contagion graph: click sorry nodes to see poison spread downstream')
-    .attr('preserveAspectRatio', 'xMidYMid meet')
-    .style('width', '100%')
-    .style('max-height', h + 'px');
-
-  // Glow filter for ripple source
-  var defs = svg.append('defs');
-  var glowFilter = defs.append('filter').attr('id', 'contagion-glow');
-  glowFilter.append('feGaussianBlur').attr('stdDeviation', '4').attr('result', 'glow');
-  glowFilter.append('feMerge')
-    .selectAll('feMergeNode')
-    .data(['glow', 'SourceGraphic'])
-    .join('feMergeNode')
-    .attr('in', function(d) { return d; });
-
-  // Force simulation
-  var simulation = d3.forceSimulation(simNodes)
-    .force('link', d3.forceLink(simLinks).id(function(d) { return d.id; }).distance(45))
-    .force('charge', d3.forceManyBody().strength(-80))
-    .force('center', d3.forceCenter(w / 2, h / 2))
-    .force('collide', d3.forceCollide(14));
-
-  // Draw links
-  var link = svg.append('g')
-    .attr('class', 'contagion-links')
-    .selectAll('line')
-    .data(simLinks)
-    .join('line')
-    .attr('stroke', 'var(--edge-default)')
-    .attr('stroke-width', 1)
-    .attr('stroke-opacity', 0.25);
-
-  // Draw nodes
-  var node = svg.append('g')
-    .attr('class', 'contagion-nodes')
-    .selectAll('circle')
-    .data(simNodes)
-    .join('circle')
-    .attr('r', 5)
-    .attr('fill', function(d) { return contagionColor(d.status); })
-    .attr('stroke', function(d) { return contagionColor(d.status); })
-    .attr('stroke-width', 1)
-    .attr('stroke-opacity', 0.6);
-
-  // Sorry nodes are clickable with pulse hint
-  node.filter(function(d) { return d.status === 'open' || d.status === 'stuck'; })
-    .style('cursor', 'pointer')
-    .classed('contagion-sorry-node', true);
-
-  // Tick update function
-  function tickUpdate() {
-    link
-      .attr('x1', function(d) { return d.source.x; })
-      .attr('y1', function(d) { return d.source.y; })
-      .attr('x2', function(d) { return d.target.x; })
-      .attr('y2', function(d) { return d.target.y; });
-    node
-      .attr('cx', function(d) { return d.x; })
-      .attr('cy', function(d) { return d.y; });
-  }
-
-  // Reduced motion handling
-  if (reducedMotion) {
-    for (var k = 0; k < 200; k++) simulation.tick();
-    simulation.stop();
-    tickUpdate();
-  } else {
-    simulation.on('tick', tickUpdate);
-  }
-
-  // Hover tooltip
-  var tip = ensureTooltip();
-  node.on('mouseover', function(event, d) {
-    var sLabel = d.status === 'open' || d.status === 'stuck' ? "Sorry'd" : d.status === 'done' ? 'Proved' : 'Planned';
-    tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
-      + 'Status: ' + sLabel + '<br>'
-      + 'Blocks: ' + d.blocks.length + ' downstream';
-    tip.style.left = (event.clientX + 12) + 'px';
-    tip.style.top = (event.clientY - 10) + 'px';
-    tip.style.opacity = '1';
-  });
-  node.on('mouseout', function() { tip.style.opacity = '0'; });
-  node.on('mousemove', function(event) {
-    tip.style.left = (event.clientX + 12) + 'px';
-    tip.style.top = (event.clientY - 10) + 'px';
-  });
-
-  // Info panel reference
-  var infoPanel = containerEl.parentElement.querySelector('.contagion-info-panel');
-
-  // Click handler: sorry nodes trigger ripple
-  node.on('click', function(event, d) {
-    event.stopPropagation();
-    if (d.status !== 'open' && d.status !== 'stuck') return;
-    rippleContagion(d.id, adjForward, node, link, infoPanel, contagionColor, reducedMotion);
-  });
-
-  // Click-away reset
-  svg.on('click', function(event) {
-    if (event.target.tagName === 'circle') return;
-    resetContagionHighlight(node, link, contagionColor);
-    if (infoPanel) {
-      var sorryCount = 0;
-      for (var m = 0; m < simNodes.length; m++) {
-        if (simNodes[m].status === 'open' || simNodes[m].status === 'stuck') sorryCount++;
-      }
-      infoPanel.innerHTML = '<span class="contagion-info-hint">' + sorryCount + " sorry'd nodes. Click one to trace the cascade.</span>";
-    }
-  });
-
-  narrativeSimulations.push(simulation);
-  return simulation;
-}
-
-function rippleContagion(startId, adjForward, nodeSelection, linkSelection, infoPanel, contagionColor, reducedMotion) {
-  // BFS to collect all reachable nodes with depth
-  var visited = {};
-  var queue = [{ id: startId, depth: 0 }];
-  visited[startId] = true;
-  var hops = [];
-  var maxDepth = 0;
-
-  while (queue.length > 0) {
-    var current = queue.shift();
-    hops.push(current);
-    if (current.depth > maxDepth) maxDepth = current.depth;
-    var neighbors = adjForward[current.id] || [];
-    for (var i = 0; i < neighbors.length; i++) {
-      if (!visited[neighbors[i]]) {
-        visited[neighbors[i]] = true;
-        queue.push({ id: neighbors[i], depth: current.depth + 1 });
-      }
-    }
-  }
-
-  // Reset all nodes to original color first
-  resetContagionHighlight(nodeSelection, linkSelection, contagionColor);
-
-  var msPerHop = reducedMotion ? 0 : 200;
-  var hopDuration = reducedMotion ? 0 : 300;
-
-  // Build visited set for link highlighting
-  var visitedSet = {};
-  hops.forEach(function(h) { visitedSet[h.id] = h.depth; });
-
-  // Animate each depth level with staggered delay
-  hops.forEach(function(h) {
-    var isSource = h.depth === 0;
-    nodeSelection.filter(function(d) { return d.id === h.id; })
-      .transition()
-      .delay(h.depth * msPerHop)
-      .duration(hopDuration)
-      .attr('fill', isSource ? 'var(--red)' : 'var(--trust-poisoned)')
-      .attr('r', isSource ? 10 : 7)
-      .attr('stroke', isSource ? 'var(--red)' : 'var(--trust-poisoned)')
-      .attr('stroke-width', isSource ? 3 : 2)
-      .attr('stroke-opacity', 1)
-      .attr('filter', isSource ? 'url(#contagion-glow)' : null);
-  });
-
-  // Highlight edges connecting rippled nodes
-  linkSelection.filter(function(d) {
-    var sId = typeof d.source === 'object' ? d.source.id : d.source;
-    var tId = typeof d.target === 'object' ? d.target.id : d.target;
-    return visitedSet[sId] !== undefined && visitedSet[tId] !== undefined;
-  })
-    .transition()
-    .delay(function(d) {
-      var sId = typeof d.source === 'object' ? d.source.id : d.source;
-      return (visitedSet[sId] || 0) * msPerHop;
-    })
-    .duration(hopDuration)
-    .attr('stroke', 'var(--trust-poisoned)')
-    .attr('stroke-width', 2)
-    .attr('stroke-opacity', 0.7);
-
-  // Update info panel
-  if (infoPanel) {
-    var sourceNode = null;
-    nodeSelection.each(function(d) {
-      if (d.id === startId) sourceNode = d;
-    });
-    var name = sourceNode ? sourceNode.label : startId;
-    var downstream = hops.length - 1;
-    infoPanel.innerHTML = '<div class="contagion-info-active">'
-      + '<strong class="contagion-info-name">' + esc(name) + '</strong>'
-      + '<div class="contagion-info-stats">'
-      + '<span class="contagion-stat"><span class="contagion-stat-num trust-poisoned">' + downstream + '</span> downstream poisoned</span>'
-      + '<span class="contagion-stat"><span class="contagion-stat-num">' + maxDepth + '</span> cascade depth</span>'
-      + '</div>'
-      + '</div>';
-  }
-}
-
-function resetContagionHighlight(nodeSelection, linkSelection, contagionColor) {
-  nodeSelection.transition().duration(200)
-    .attr('r', 5)
-    .attr('fill', function(d) { return contagionColor(d.status); })
-    .attr('stroke', function(d) { return contagionColor(d.status); })
-    .attr('stroke-width', 1)
-    .attr('stroke-opacity', 0.6)
-    .attr('filter', null);
-  linkSelection.transition().duration(200)
-    .attr('stroke', 'var(--edge-default)')
-    .attr('stroke-width', 1)
-    .attr('stroke-opacity', 0.25);
-}
-
-function renderSparkline(data) {
-  var points = data.sparkline;
-  if (!points || points.length < 2) return '';
-
-  var n = points.length;
-  var W = 800, H = 200;
-  var PAD_L = 44, PAD_R = 44, PAD_T = 24, PAD_B = 28;
-  var plotW = W - PAD_L - PAD_R;
-  var plotH = H - PAD_T - PAD_B;
-
-  var opens = [];
-  var dones = [];
-  for (var i = 0; i < n; i++) {
-    opens.push(points[i].open);
-    dones.push(points[i].done);
-  }
-  var openMin = Math.min.apply(null, opens);
-  var openMax = Math.max.apply(null, opens);
-  var doneMin = Math.min.apply(null, dones);
-  var doneMax = Math.max.apply(null, dones);
-
-  function xOf(idx) { return PAD_L + (idx / (n - 1)) * plotW; }
-  function yOpen(v) {
-    var norm = openMax === openMin ? 0.5 : (v - openMin) / (openMax - openMin);
-    return PAD_T + (1 - norm) * plotH;
-  }
-  function yDone(v) {
-    var norm = doneMax === doneMin ? 0.5 : (v - doneMin) / (doneMax - doneMin);
-    return PAD_T + (1 - norm) * plotH;
-  }
-
-  var openPts = [];
-  var donePts = [];
-  for (var j = 0; j < n; j++) {
-    var px = xOf(j).toFixed(1);
-    openPts.push(px + ',' + yOpen(points[j].open).toFixed(1));
-    donePts.push(px + ',' + yDone(points[j].done).toFixed(1));
-  }
-  var openPolyStr = openPts.join(' ');
-  var donePolyStr = donePts.join(' ');
-
-  // Area fill polygon points (close path along bottom)
-  var firstX = xOf(0).toFixed(1);
-  var lastX = xOf(n - 1).toFixed(1);
-  var bottomY = (PAD_T + plotH).toFixed(1);
-  var doneAreaPts = firstX + ',' + bottomY + ' ' + donePolyStr + ' ' + lastX + ',' + bottomY;
-  var openAreaPts = firstX + ',' + bottomY + ' ' + openPolyStr + ' ' + lastX + ',' + bottomY;
-
-  // X-axis labels: 5 evenly spaced
-  var xLabels = '';
-  for (var k = 0; k < 5; k++) {
-    var labelIdx = Math.round(k * (n - 1) / 4);
-    var lx = xOf(labelIdx).toFixed(1);
-    xLabels += '<text x="' + lx + '" y="' + (H - 6) + '"'
-      + ' text-anchor="middle" fill="var(--text3)" font-size="10">'
-      + points[labelIdx].session + '</text>';
-  }
-
-  // Legend
-  var legendY = PAD_T - 8;
-  var legend = '<text x="' + PAD_L + '" y="' + legendY + '"'
-    + ' text-anchor="start" fill="var(--trust-proved)" font-size="10" font-weight="600">Done</text>'
-    + '<text x="' + (W - PAD_R) + '" y="' + legendY + '"'
-    + ' text-anchor="end" fill="var(--trust-sorry)" font-size="10" font-weight="600">Open</text>';
-
-  var svg = '<div class="health-sparkline-wrap" style="position:relative">'
-    + '<svg class="health-sparkline" viewBox="0 0 ' + W + ' ' + H + '"'
-    + ' preserveAspectRatio="xMidYMid meet"'
-    + ' style="width:100%;height:auto;display:block">'
-    + '<defs>'
-    + '<linearGradient id="done-area-fill" x1="0" y1="0" x2="0" y2="1">'
-    + '<stop offset="0%" stop-color="var(--trust-proved)" stop-opacity="0.15"/>'
-    + '<stop offset="100%" stop-color="var(--trust-proved)" stop-opacity="0"/>'
-    + '</linearGradient>'
-    + '<linearGradient id="open-area-fill" x1="0" y1="0" x2="0" y2="1">'
-    + '<stop offset="0%" stop-color="var(--trust-sorry)" stop-opacity="0.15"/>'
-    + '<stop offset="100%" stop-color="var(--trust-sorry)" stop-opacity="0"/>'
-    + '</linearGradient>'
-    + '</defs>'
-    // Y-axis labels: left = done (green), right = open (amber)
-    + '<text x="' + (PAD_L - 4) + '" y="' + (PAD_T + 4) + '"'
-    + ' text-anchor="end" fill="var(--trust-proved)" font-size="10">' + doneMax + '</text>'
-    + '<text x="' + (PAD_L - 4) + '" y="' + (H - PAD_B) + '"'
-    + ' text-anchor="end" fill="var(--trust-proved)" font-size="10">' + doneMin + '</text>'
-    + '<text x="' + (W - PAD_R + 4) + '" y="' + (PAD_T + 4) + '"'
-    + ' text-anchor="start" fill="var(--trust-sorry)" font-size="10">' + openMax + '</text>'
-    + '<text x="' + (W - PAD_R + 4) + '" y="' + (H - PAD_B) + '"'
-    + ' text-anchor="start" fill="var(--trust-sorry)" font-size="10">' + openMin + '</text>'
-    // Area fills
-    + '<polygon points="' + doneAreaPts + '" fill="url(#done-area-fill)"/>'
-    + '<polygon points="' + openAreaPts + '" fill="url(#open-area-fill)"/>'
-    // Polylines
-    + '<polyline points="' + donePolyStr + '"'
-    + ' fill="none" stroke="var(--trust-proved)" stroke-width="2" stroke-linejoin="round"/>'
-    + '<polyline points="' + openPolyStr + '"'
-    + ' fill="none" stroke="var(--trust-sorry)" stroke-width="2" stroke-linejoin="round"/>'
-    // X-axis labels
-    + xLabels
-    // Legend
-    + legend
-    + '</svg>'
-    + '<div class="health-tooltip" style="display:none"></div>'
-    + '</div>';
-
-  return svg;
-}
-
-function toggleHealthCard(headerEl, data) {
-  var wasExpanded = headerEl.classList.contains('expanded');
-  headerEl.classList.toggle('expanded');
-  var bodyEl = headerEl.nextElementSibling;
-  if (!bodyEl) return;
-  bodyEl.classList.toggle('expanded');
-
-  // Lazy render on first expand
-  if (!wasExpanded && bodyEl.innerHTML.trim() === '') {
-    var cardEl = headerEl.parentElement;
-    var metric = cardEl.getAttribute('data-metric');
-    bodyEl.innerHTML = buildHealthExpandContent(metric, data);
-  }
-}
-
-function buildHealthExpandContent(metric, data) {
-  var ah = data.axiom_health || {};
-  var nodes = data.nodes || [];
-
-  if (metric === 'sorry') {
-    // Filter nodes with open sorrys, sort by sorry_count descending
-    var sorryNodes = [];
-    for (var i = 0; i < nodes.length; i++) {
-      if (nodes[i].sorry_count > 0) sorryNodes.push(nodes[i]);
-    }
-    sorryNodes.sort(function(a, b) { return b.sorry_count - a.sorry_count; });
-    var limit = Math.min(sorryNodes.length, 10);
-    var html = '';
-    for (var j = 0; j < limit; j++) {
-      var nd = sorryNodes[j];
-      html += '<div class="health-expand-row">'
-        + escHtml(nd.label) + ' <span style="color:var(--trust-sorry);font-weight:600">('
-        + nd.sorry_count + ' sorry' + (nd.sorry_count > 1 ? 's' : '') + ')</span>'
-        + ' \u2014 <span style="color:var(--text3)">' + escHtml(nd.status) + '</span>'
-        + '</div>';
-    }
-    if (sorryNodes.length > limit) {
-      html += '<div class="health-expand-row" style="color:var(--text3);font-style:italic">'
-        + 'and ' + (sorryNodes.length - limit) + ' more\u2026</div>';
-    }
-    return html;
-  }
-
-  if (metric === 'done') {
-    // Group done nodes by phase
-    var phaseMap = {};
-    for (var di = 0; di < nodes.length; di++) {
-      if (nodes[di].status === 'done') {
-        var ph = nodes[di].phase || 0;
-        phaseMap[ph] = (phaseMap[ph] || 0) + 1;
-      }
-    }
-    var phases = Object.keys(phaseMap).sort(function(a, b) { return Number(a) - Number(b); });
-    var html2 = '';
-    for (var pi = 0; pi < phases.length; pi++) {
-      html2 += '<div class="health-expand-row">'
-        + 'Phase ' + phases[pi] + ': <span style="color:var(--trust-proved);font-weight:600">'
-        + phaseMap[phases[pi]] + ' nodes</span></div>';
-    }
-    return html2;
-  }
-
-  if (metric === 'contagion') {
-    var html3 = '';
-    // Top contagion sources
-    var sources = ah.top_contagion_sources || [];
-    if (sources.length > 0) {
-      html3 += '<div style="font-weight:600;font-size:13px;color:var(--heading-color);margin-bottom:6px">Top Sources</div>';
-      for (var si = 0; si < sources.length; si++) {
-        var src = sources[si];
-        var sevColor = src.severity === 'critical' ? 'var(--trust-unplanned)'
-          : src.severity === 'high' ? 'var(--trust-sorry)' : 'var(--text3)';
-        html3 += '<div class="health-expand-row">'
-          + '<span style="font-family:monospace;font-size:12px">' + escHtml(src.name) + '</span>'
-          + ' <span class="health-severity-badge" style="background:color-mix(in srgb,' + sevColor + ' 15%,transparent);color:' + sevColor + '">'
-          + escHtml(src.severity) + '</span>'
-          + ' \u2192 ' + src.downstream_poisoned + ' downstream'
-          + '</div>';
-      }
-    }
-    // Milestones
-    var milestones = ah.milestones || [];
-    if (milestones.length > 0) {
-      html3 += '<div style="font-weight:600;font-size:13px;color:var(--heading-color);margin:10px 0 6px">Milestone Status</div>';
-      for (var mi = 0; mi < milestones.length; mi++) {
-        var ms = milestones[mi];
-        var isPoisoned = ms.poisoned_by && ms.poisoned_by.length > 0;
-        var badge = isPoisoned
-          ? '<span class="health-severity-badge" style="background:color-mix(in srgb,var(--trust-unplanned) 15%,transparent);color:var(--trust-unplanned)">poisoned</span>'
-          : '<span class="health-severity-badge" style="background:color-mix(in srgb,var(--trust-proved) 15%,transparent);color:var(--trust-proved)">clean</span>';
-        html3 += '<div class="health-expand-row">'
-          + escHtml(ms.name) + ' ' + badge;
-        if (isPoisoned) {
-          html3 += ' <span style="color:var(--text3);font-size:11px">by '
-            + ms.poisoned_by.map(function(p) { return escHtml(p); }).join(', ') + '</span>';
-        }
-        html3 += '</div>';
-      }
-    }
-    return html3;
-  }
-
-  if (metric === 'placeholders') {
-    return '<div class="health-expand-row" style="line-height:1.5">'
-      + 'True placeholder fields in structures (e.g., <code style="font-family:monospace;font-size:12px;'
-      + 'background:var(--bg3);padding:1px 5px;border-radius:3px">smooth : True := trivial</code>) '
-      + 'are invisible to sorry scanning and silently weaken all dependent theorems. '
-      + 'Currently <span style="color:var(--trust-unplanned);font-weight:600">'
-      + (ah.true_placeholder_count || 0) + '</span> detected across the codebase.'
-      + (ah.tainted_done_count ? ' <span style="color:var(--text3)">'
-        + ah.tainted_done_count + ' "done" proofs tainted.</span>' : '')
-      + '</div>';
-  }
-
-  if (metric === 'instances') {
-    return '<div class="health-expand-row" style="line-height:1.5">'
-      + "Sorry'd typeclass instances propagate via Lean's implicit resolution. "
-      + 'Downstream code shows no <code style="font-family:monospace;font-size:12px;'
-      + 'background:var(--bg3);padding:1px 5px;border-radius:3px">sorry</code> '
-      + 'but depends on unproved axioms. Currently <span style="color:var(--trust-poisoned);'
-      + 'font-weight:600">' + (ah.instance_sorry_count || 0) + '</span> critical instances detected.'
-      + '</div>';
-  }
-
-  return '<div class="health-expand-row" style="color:var(--text3)">No details available.</div>';
-}
-
-// =====================================================// Empirical Coverage Map (Phase 8, Plan 01, EMP-03/EMP-04)
-
-function renderCoverageMap(data) {
-  var ec = data.empirical_coverage || {};
-  var pct = ec.coverage_pct || 0;
-  var directCount = ec.directly_validated_count || 0;
-  var transitiveCount = ec.transitively_grounded_count || 0;
-  var ungroundedCount = ec.ungrounded_count || 0;
-
-  return '<div class="coverage-hero">'
-    + '<span class="coverage-hero-number">' + pct.toFixed(1) + '%</span>'
-    + '<span class="coverage-hero-label">Empirical Coverage</span>'
-    + '<span class="coverage-hero-breakdown">'
-    + directCount + ' directly validated \u00B7 '
-    + transitiveCount + ' transitively grounded \u00B7 '
-    + ungroundedCount + ' ungrounded'
-    + '</span>'
-    + '</div>'
-    + '<div class="coverage-legend">'
-    + '<span class="coverage-legend-item"><span class="coverage-legend-dot" style="background:var(--trust-proved)"></span>Directly Validated</span>'
-    + '<span class="coverage-legend-item"><span class="coverage-legend-dot" style="background:var(--amber)"></span>Transitively Grounded</span>'
-    + '<span class="coverage-legend-item"><span class="coverage-legend-dot" style="background:var(--text-muted)"></span>Ungrounded</span>'
-    + '</div>'
-    + '<div class="coverage-graph-container"></div>';
-}
-
-function initCoverageGraph(containerEl, data) {
-  var ec = data.empirical_coverage;
-  if (!ec || !data.nodes) return null;
-
-  // Build grounding lookup sets
-  var directSet = {};
-  var transitiveSet = {};
-  (ec.directly_validated || []).forEach(function(id) { directSet[id] = true; });
-  (ec.transitively_grounded || []).forEach(function(id) { transitiveSet[id] = true; });
-
-  function groundingColor(nodeId) {
-    if (directSet[nodeId]) return 'var(--trust-proved)';
-    if (transitiveSet[nodeId]) return 'var(--amber)';
-    return 'var(--text-muted)';
-  }
-
-  // Shallow-copy nodes to avoid D3 mutation corrupting original data
-  var simNodes = data.nodes.map(function(n) {
-    return {
-      id: n.id,
-      label: n.label,
-      phase: n.phase,
-      status: n.status,
-      file: n.file,
-      blocks: n.blocks,
-      blockedBy: n.blockedBy,
-      sorry_count: n.sorry_count
-    };
-  });
-
-  // Build link data from edges
-  var simLinks = (ec.edges || []).map(function(e) {
-    return { source: e.from, target: e.to };
-  });
-
-  // Build adjacency lists for BFS path tracing
-  var adjForward = {};
-  var adjReverse = {};
-  (ec.edges || []).forEach(function(e) {
-    if (!adjForward[e.from]) adjForward[e.from] = [];
-    adjForward[e.from].push(e.to);
-    if (!adjReverse[e.to]) adjReverse[e.to] = [];
-    adjReverse[e.to].push(e.from);
-  });
-
-  // SVG setup
-  var w = containerEl.clientWidth || 600;
-  var h = 450;
-
-  var svg = d3.select(containerEl).append('svg')
-    .attr('class', 'coverage-graph')
-    .attr('viewBox', '0 0 ' + w + ' ' + h)
-    .attr('role', 'img')
-    .attr('aria-label', 'Empirical coverage map: physics nodes colored by experimental grounding')
-    .attr('preserveAspectRatio', 'xMidYMid meet')
-    .style('width', '100%')
-    .style('max-height', h + 'px');
-
-  // SVG glow filter for highlighted path nodes (D-03)
-  var defs = svg.append('defs');
-  var glowFilter = defs.append('filter').attr('id', 'coverage-glow');
-  glowFilter.append('feGaussianBlur').attr('stdDeviation', '3').attr('result', 'glow');
-  glowFilter.append('feMerge')
-    .selectAll('feMergeNode')
-    .data(['glow', 'SourceGraphic'])
-    .join('feMergeNode')
-    .attr('in', function(d) { return d; });
-
-  // Force simulation
-  var simulation = d3.forceSimulation(simNodes)
-    .force('link', d3.forceLink(simLinks).id(function(d) { return d.id; }).distance(45))
-    .force('charge', d3.forceManyBody().strength(-80))
-    .force('center', d3.forceCenter(w / 2, h / 2))
-    .force('collide', d3.forceCollide(14));
-
-  // Draw links
-  var link = svg.append('g')
-    .attr('class', 'coverage-links')
-    .selectAll('line')
-    .data(simLinks)
-    .join('line')
-    .attr('stroke', 'var(--edge-default)')
-    .attr('stroke-width', 1)
-    .attr('stroke-opacity', 0.3);
-
-  // Draw nodes
-  var node = svg.append('g')
-    .attr('class', 'coverage-nodes')
-    .selectAll('circle')
-    .data(simNodes)
-    .join('circle')
-    .attr('r', 5)
-    .attr('fill', function(d) { return groundingColor(d.id); })
-    .attr('stroke', function(d) { return groundingColor(d.id); })
-    .attr('stroke-width', 1)
-    .attr('stroke-opacity', 0.6)
-    .style('cursor', 'pointer');
-
-  // Draw labels only for grounded nodes (avoid clutter from 112 grey nodes)
-  var labelNodes = simNodes.filter(function(d) {
-    return directSet[d.id] || transitiveSet[d.id];
-  });
-  var labels = svg.append('g')
-    .attr('class', 'coverage-labels')
-    .selectAll('text')
-    .data(labelNodes)
-    .join('text')
-    .text(function(d) { return truncateLabel(d.label, 10); })
-    .attr('font-size', '7px')
-    .attr('fill', 'var(--text-dim)')
-    .attr('text-anchor', 'middle')
-    .attr('dy', 12)
-    .attr('pointer-events', 'none')
-    .attr('opacity', 0.7);
-
-  // Tick update function
-  function tickUpdate() {
-    link
-      .attr('x1', function(d) { return d.source.x; })
-      .attr('y1', function(d) { return d.source.y; })
-      .attr('x2', function(d) { return d.target.x; })
-      .attr('y2', function(d) { return d.target.y; });
-    node
-      .attr('cx', function(d) { return d.x; })
-      .attr('cy', function(d) { return d.y; });
-    labels
-      .attr('x', function(d) { return d.x; })
-      .attr('y', function(d) { return d.y; });
-  }
-
-  // Reduced motion handling
-  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reducedMotion) {
-    for (var i = 0; i < 200; i++) simulation.tick();
-    simulation.stop();
-    tickUpdate();
-  } else {
-    simulation.on('tick', tickUpdate);
-  }
-
-  // Hover tooltip for all nodes
-  var tip = ensureTooltip();
-  node.on('mouseover', (function(dSet, tSet) {
-    return function(event, d) {
-      var status = dSet[d.id] ? 'Directly Validated' : tSet[d.id] ? 'Transitively Grounded' : 'Ungrounded';
-      tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
-        + 'Grounding: ' + status + '<br>'
-        + 'Phase: ' + d.phase + '<br>'
-        + 'Sorrys: ' + (d.sorry_count || 0);
-      tip.style.left = (event.clientX + 12) + 'px';
-      tip.style.top = (event.clientY - 10) + 'px';
-      tip.style.opacity = '1';
-    };
-  })(directSet, transitiveSet));
-
-  node.on('mouseout', function() {
-    tip.style.opacity = '0';
-  });
-
-  node.on('mousemove', function(event) {
-    tip.style.left = (event.clientX + 12) + 'px';
-    tip.style.top = (event.clientY - 10) + 'px';
-  });
-
-  // Click handler for path highlighting (Task 2 wires this up)
-  node.on('click', (function(dSet, tSet, adjR, adjF) {
-    return function(event, d) {
-      event.stopPropagation();
-      if (dSet[d.id]) {
-        // Directly validated: just highlight this node with glow
-        resetCoverageHighlight(node, link, labels, groundingColor);
-        node.filter(function(n) { return n.id === d.id; })
-          .transition().duration(300)
-          .attr('r', 8)
-          .attr('stroke-width', 3)
-          .attr('stroke', 'var(--trust-proved)')
-          .attr('stroke-opacity', 1)
-          .attr('filter', 'url(#coverage-glow)');
-        tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
-          + '<span style="color:var(--trust-proved)">Directly Validated</span><br>'
-          + 'File: ' + esc(d.file || 'N/A') + '<br>'
-          + 'Sorrys: ' + (d.sorry_count || 0);
-        tip.style.left = (event.clientX + 12) + 'px';
-        tip.style.top = (event.clientY - 10) + 'px';
-        tip.style.opacity = '1';
-      } else if (tSet[d.id]) {
-        // Transitively grounded: BFS to nearest directly validated node
-        var pathIds = bfsCoveragePath(d.id, dSet, adjR);
-        if (pathIds) {
-          highlightCoveragePath(pathIds, node, link, labels, groundingColor);
-          tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
-            + '<span style="color:var(--amber)">Transitively Grounded</span><br>'
-            + 'Path length: ' + pathIds.length + ' nodes to experiment';
-        } else {
-          tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
-            + '<span style="color:var(--amber)">Transitively Grounded</span><br>'
-            + 'No direct path to experiment found';
-        }
-        tip.style.left = (event.clientX + 12) + 'px';
-        tip.style.top = (event.clientY - 10) + 'px';
-        tip.style.opacity = '1';
-      } else {
-        // Ungrounded: show what is needed
-        var blockedBy = (d.blockedBy || []);
-        var blockerText = blockedBy.length > 0
-          ? '<br>Blocked by: ' + blockedBy.slice(0, 5).map(function(b) { return esc(b); }).join(', ')
-            + (blockedBy.length > 5 ? ' (+' + (blockedBy.length - 5) + ' more)' : '')
-          : '';
-        tip.innerHTML = '<strong>' + esc(d.label) + '</strong><br>'
-          + '<span style="color:var(--text-muted)">Ungrounded</span><br>'
-          + 'Needs: TestablePrediction instance connecting to experimental data'
-          + blockerText;
-        tip.style.left = (event.clientX + 12) + 'px';
-        tip.style.top = (event.clientY - 10) + 'px';
-        tip.style.opacity = '1';
-      }
-    };
-  })(directSet, transitiveSet, adjReverse, adjForward));
-
-  // Click-away reset: clicking SVG background resets all
-  svg.on('click', function(event) {
-    if (event.target.tagName === 'circle') return;
-    resetCoverageHighlight(node, link, labels, groundingColor);
-    tip.style.opacity = '0';
-  });
-
-  return simulation;
-}
-
-function bfsCoveragePath(startId, targetSet, adj) {
-  var visited = {};
-  var parent = {};
-  var queue = [startId];
-  visited[startId] = true;
-
-  while (queue.length > 0) {
-    var current = queue.shift();
-    if (current !== startId && targetSet[current]) {
-      // Reconstruct path
-      var path = [];
-      var c = current;
-      while (c) { path.push(c); c = parent[c]; }
-      return path.reverse();
-    }
-    var neighbors = adj[current] || [];
-    for (var i = 0; i < neighbors.length; i++) {
-      var neighbor = neighbors[i];
-      if (!visited[neighbor]) {
-        visited[neighbor] = true;
-        parent[neighbor] = current;
-        queue.push(neighbor);
-      }
-    }
-  }
-  return null;
-}
-
-function highlightCoveragePath(pathIds, node, link, labels, groundingColor) {
-  var pathSet = {};
-  pathIds.forEach(function(id) { pathSet[id] = true; });
-
-  // Dim everything
-  node.transition().duration(200)
-    .attr('opacity', 0.15)
-    .attr('r', 5)
-    .attr('filter', null);
-  link.transition().duration(200)
-    .attr('stroke-opacity', 0.05);
-  labels.transition().duration(200)
-    .attr('opacity', 0.1);
-
-  // Highlight path nodes with glow (D-03)
-  node.filter(function(d) { return pathSet[d.id]; })
-    .transition().duration(300)
-    .attr('opacity', 1)
-    .attr('r', 8)
-    .attr('fill', 'var(--trust-proved)')
-    .attr('stroke', 'var(--trust-proved)')
-    .attr('stroke-width', 2)
-    .attr('stroke-opacity', 1)
-    .attr('filter', 'url(#coverage-glow)');
-
-  // Highlight path links
-  link.filter(function(d) {
-    var sId = typeof d.source === 'object' ? d.source.id : d.source;
-    var tId = typeof d.target === 'object' ? d.target.id : d.target;
-    return pathSet[sId] && pathSet[tId];
-  })
-    .transition().duration(300)
-    .attr('stroke-opacity', 0.8)
-    .attr('stroke', 'var(--trust-proved)');
-
-  // Show labels for path nodes
-  labels.filter(function(d) { return pathSet[d.id]; })
-    .transition().duration(300)
-    .attr('opacity', 1);
-}
-
-function resetCoverageHighlight(node, link, labels, groundingColor) {
-  node.transition().duration(200)
-    .attr('opacity', 1)
-    .attr('r', 5)
-    .attr('fill', function(d) { return groundingColor(d.id); })
-    .attr('stroke', function(d) { return groundingColor(d.id); })
-    .attr('stroke-width', 1)
-    .attr('stroke-opacity', 0.6)
-    .attr('filter', null);
-  link.transition().duration(200)
-    .attr('stroke-opacity', 0.3)
-    .attr('stroke', 'var(--edge-default)');
-  labels.transition().duration(200)
-    .attr('opacity', 0.7);
-}
-
-// ==============================================// Trust Hierarchy Pyramid (restored from dcd16b36)
-// ==============================================
-var _trustLevelsCache = null;
-var _trustPanelKeyHandler = null;
-
-var TRUST_COLOR_MAP = ['trust-kernel', 'trust-mathlib', 'trust-proved', 'trust-proved', 'trust-sorry', 'trust-sorry'];
-var TRUST_COLOR_VAR = ['--trust-kernel', '--trust-mathlib', '--trust-proved', '--trust-proved', '--trust-sorry', '--trust-sorry'];
-
-function buildTrustMiniBar(byStatus, total) {
-  if (!byStatus || total <= 0) return '';
-  var doneCount = byStatus.done || 0;
-  var openCount = byStatus.open || 0;
-  var donePct = (doneCount / total * 100);
-  var openPct = (openCount / total * 100);
-  var gradient = 'linear-gradient(to right,'
-    + ' var(--trust-proved) 0% ' + donePct.toFixed(1) + '%,'
-    + ' var(--trust-sorry) ' + donePct.toFixed(1) + '% ' + (donePct + openPct).toFixed(1) + '%,'
-    + ' var(--trust-unplanned) ' + (donePct + openPct).toFixed(1) + '% 100%)';
-  return '<div class="trust-mini-bar" style="background:' + gradient + '"></div>';
-}
-
-function buildPyramidLevel(level, visualIndex) {
-  var insetPct = 2 + visualIndex * 8;
-  var nextInsetPct = 2 + (visualIndex + 1) * 8;
-  if (visualIndex === 5) {
-    nextInsetPct = insetPct;
-  }
-  var clipPath = 'polygon('
-    + insetPct + '% 0%, '
-    + (100 - insetPct) + '% 0%, '
-    + (100 - nextInsetPct) + '% 100%, '
-    + nextInsetPct + '% 100%)';
-
-  var total = level.count || 0;
-  var colorVar = TRUST_COLOR_VAR[level.level] || '--trust-sorry';
-  var bg = 'background:color-mix(in srgb, var(' + colorVar + ') 12%, transparent)';
-  var miniBar = buildTrustMiniBar(level.by_status, total);
-
-  return '<div class="trust-pyramid-level" data-level="' + level.level + '"'
-    + ' style="clip-path:' + clipPath + ';' + bg + '">'
-    + '<div class="trust-pyramid-level-inner">'
-    + '<span class="trust-pyramid-name">L' + level.level + ': ' + (level.name || '') + '</span>'
-    + '<div class="trust-pyramid-right">'
-    + miniBar
-    + '<span class="trust-pyramid-count">' + total + '</span>'
-    + '</div>'
-    + '</div>'
-    + '</div>';
-}
-
-function renderTrustHierarchy(data) {
-  if (!data || !data.trust_hierarchy || !data.trust_hierarchy.levels) return '';
-  var levels = data.trust_hierarchy.levels;
-  _trustLevelsCache = levels;
-
-  var html = '<div class="trust-pyramid" id="trust-pyramid-container">';
-  for (var i = levels.length - 1; i >= 0; i--) {
-    var visualIndex = (levels.length - 1) - i;
-    html += buildPyramidLevel(levels[i], visualIndex);
-  }
-  html += '</div>';
-
-  html += '<div class="trust-slide-scrim" id="trust-slide-scrim"></div>';
-  html += '<div class="trust-slide-panel" id="trust-slide-panel">';
-  html += '<div class="trust-slide-panel-header">';
-  html += '<div class="trust-slide-panel-header-info" id="trust-panel-header-info"></div>';
-  html += '<button class="trust-slide-panel-close" aria-label="Close panel">\u00d7</button>';
-  html += '</div>';
-  html += '<div class="trust-slide-panel-body" id="trust-panel-body"></div>';
-  html += '</div>';
-
-  return html;
-}
-
-function buildTrustFullBar(byStatus, total) {
-  if (!byStatus || total <= 0) return '';
-  var doneCount = byStatus.done || 0;
-  var openCount = byStatus.open || 0;
-  var donePct = (doneCount / total * 100);
-  var openPct = (openCount / total * 100);
-  var gradient = 'linear-gradient(to right,'
-    + ' var(--trust-proved) 0% ' + donePct.toFixed(1) + '%,'
-    + ' var(--trust-sorry) ' + donePct.toFixed(1) + '% ' + (donePct + openPct).toFixed(1) + '%,'
-    + ' var(--trust-unplanned) ' + (donePct + openPct).toFixed(1) + '% 100%)';
-  return '<div class="trust-full-bar" style="background:' + gradient + '"></div>';
-}
-
-function buildDeclEntryHtml(decl) {
-  var badgeClass = decl.status || 'open';
-  var desc = decl.description || '';
-  var name = decl.name || '?';
-  var detailParts = [];
-  if (decl.difficulty && decl.difficulty !== 'unknown') {
-    detailParts.push('<strong>Difficulty:</strong> ' + decl.difficulty);
-  }
-  if (decl.phase) {
-    detailParts.push('<strong>Phase:</strong> ' + decl.phase);
-  }
-  if (decl.strategy) {
-    detailParts.push('<strong>Strategy:</strong> ' + decl.strategy);
-  }
-  if (decl.reference) {
-    detailParts.push('<strong>Reference:</strong> ' + decl.reference);
-  }
-  var detailContent = detailParts.length > 0
-    ? detailParts.join('<br>')
-    : 'No additional detail available.';
-
-  return '<div class="trust-decl-entry">'
-    + '<div class="trust-decl-summary">'
-    + '<span class="trust-decl-name">' + name + '</span>'
-    + '<span class="trust-decl-badge ' + badgeClass + '">' + badgeClass + '</span>'
-    + '</div>'
-    + (desc ? '<div class="trust-decl-desc">' + desc + '</div>' : '')
-    + '<div class="trust-decl-detail">' + detailContent + '</div>'
-    + '</div>';
-}
-
-function buildPhaseGroupHtml(phaseName, declarations) {
-  var count = declarations.length;
-  return '<div class="trust-phase-group" data-decl-count="' + count + '">'
-    + '<div class="trust-phase-group-header">'
-    + '<span>' + phaseName + ' (' + count + ')</span>'
-    + '<span class="chevron">\u25b6</span>'
-    + '</div>'
-    + '<div class="trust-phase-group-body"></div>'
-    + '</div>';
-}
-
-var PHASE_LABELS = {
-  '0': 'Foundations',
-  '1': 'Analysis',
-  '2': 'Geometry',
-  '3': 'Wightman Axioms',
-  '4': 'Free Field / Constructive',
-  '5': 'Yang-Mills / Targets',
-  '6': 'Information Foundations',
-  '7': 'Computable Physics',
-  '8': 'Pregeometry',
-  '9': 'Grand Unification',
-  '10': 'Validation'
-};
-
-function openTrustPanel(levelNum) {
-  if (!_trustLevelsCache) return;
-  var level = null;
-  for (var i = 0; i < _trustLevelsCache.length; i++) {
-    if (_trustLevelsCache[i].level === levelNum) {
-      level = _trustLevelsCache[i];
-      break;
-    }
-  }
-  if (!level) return;
-
-  var allLevels = document.querySelectorAll('.trust-pyramid-level');
-  for (var j = 0; j < allLevels.length; j++) {
-    if (parseInt(allLevels[j].getAttribute('data-level'), 10) === levelNum) {
-      allLevels[j].classList.add('active');
-    } else {
-      allLevels[j].classList.remove('active');
-    }
-  }
-
-  var headerInfo = document.getElementById('trust-panel-header-info');
-  if (headerInfo) {
-    var headerHtml = '<div style="font-size:16px;font-weight:700;color:var(--heading-color)">'
-      + 'L' + level.level + ': ' + (level.name || '') + '</div>'
-      + '<div style="font-size:13px;color:var(--text2);margin-top:4px">'
-      + (level.description || '') + '</div>'
-      + '<div style="font-size:14px;font-weight:600;color:var(--text1);margin-top:8px">'
-      + (level.count || 0) + ' declarations</div>'
-      + buildTrustFullBar(level.by_status, level.count || 0);
-    headerInfo.innerHTML = headerHtml;
-  }
-
-  var body = document.getElementById('trust-panel-body');
-  if (!body) return;
-
-  var bodyHtml = '';
-
-  if (level.level === 1) {
-    bodyHtml = '<p style="color:var(--text2);font-size:13px;line-height:1.6">'
-      + (level.count || 0) + ' Mathlib module imports across PhysProof source files. '
-      + 'These are trusted library dependencies \u2014 no individual drill-down.</p>';
-  }
-  else if (level.level === 0) {
-    var decls = level.declarations || [];
-    bodyHtml = '<div style="margin-top:8px">';
-    for (var k = 0; k < decls.length; k++) {
-      bodyHtml += buildDeclEntryHtml(decls[k]);
-    }
-    bodyHtml += '</div>';
-  }
-  else {
-    var declarations = level.declarations || [];
-    var phaseGroups = {};
-    var phaseOrder = [];
-    for (var m = 0; m < declarations.length; m++) {
-      var ph = declarations[m].phase || 'unknown';
-      if (!phaseGroups[ph]) {
-        phaseGroups[ph] = [];
-        phaseOrder.push(ph);
-      }
-      phaseGroups[ph].push(declarations[m]);
-    }
-    phaseOrder.sort(function(a, b) {
-      var na = parseInt(a, 10);
-      var nb = parseInt(b, 10);
-      if (isNaN(na) && isNaN(nb)) return a < b ? -1 : 1;
-      if (isNaN(na)) return 1;
-      if (isNaN(nb)) return -1;
-      return na - nb;
-    });
-
-    for (var p = 0; p < phaseOrder.length; p++) {
-      var phaseKey = phaseOrder[p];
-      var phaseLabel = PHASE_LABELS[phaseKey] || ('Phase ' + phaseKey);
-      var phaseName = 'Phase ' + phaseKey + ': ' + phaseLabel;
-      bodyHtml += buildPhaseGroupHtml(phaseName, phaseGroups[phaseKey]);
-    }
-
-    if (body) {
-      body._phaseGroups = phaseGroups;
-      body._phaseOrder = phaseOrder;
-    }
-  }
-
-  body.innerHTML = bodyHtml;
-
-  var panel = document.getElementById('trust-slide-panel');
-  var scrim = document.getElementById('trust-slide-scrim');
-  if (panel) panel.classList.add('open');
-  if (scrim) scrim.classList.add('visible');
-
-  if (_trustPanelKeyHandler) {
-    document.removeEventListener('keydown', _trustPanelKeyHandler);
-  }
-  _trustPanelKeyHandler = function(e) {
-    if (e.key === 'Escape') {
-      closeTrustPanel();
-    }
-  };
-  document.addEventListener('keydown', _trustPanelKeyHandler);
-}
-
-function closeTrustPanel() {
-  var panel = document.getElementById('trust-slide-panel');
-  var scrim = document.getElementById('trust-slide-scrim');
-  if (panel) panel.classList.remove('open');
-  if (scrim) scrim.classList.remove('visible');
-
-  var allLevels = document.querySelectorAll('.trust-pyramid-level');
-  for (var i = 0; i < allLevels.length; i++) {
-    allLevels[i].classList.remove('active');
-  }
-
-  if (_trustPanelKeyHandler) {
-    document.removeEventListener('keydown', _trustPanelKeyHandler);
-    _trustPanelKeyHandler = null;
-  }
-}
-
-function togglePhaseGroup(headerEl) {
-  var wasExpanded = headerEl.classList.contains('expanded');
-  headerEl.classList.toggle('expanded');
-
-  var bodyEl = headerEl.nextElementSibling;
-  if (!bodyEl) return;
-  bodyEl.classList.toggle('expanded');
-
-  if (!wasExpanded && bodyEl.innerHTML === '') {
-    var panelBody = document.getElementById('trust-panel-body');
-    if (panelBody && panelBody._phaseGroups) {
-      var groupEl = headerEl.parentElement;
-      var allGroups = panelBody.querySelectorAll('.trust-phase-group');
-      var groupIndex = -1;
-      for (var i = 0; i < allGroups.length; i++) {
-        if (allGroups[i] === groupEl) {
-          groupIndex = i;
-          break;
-        }
-      }
-      if (groupIndex >= 0 && panelBody._phaseOrder && panelBody._phaseOrder[groupIndex]) {
-        var phaseKey = panelBody._phaseOrder[groupIndex];
-        var decls = panelBody._phaseGroups[phaseKey] || [];
-        var html = '';
-        for (var j = 0; j < decls.length; j++) {
-          html += buildDeclEntryHtml(decls[j]);
-        }
-        bodyEl.innerHTML = html;
-      }
-    }
-  }
-}
-
-function toggleDeclDetail(entryEl) {
-  var detail = entryEl.querySelector('.trust-decl-detail');
-  if (detail) {
-    detail.classList.toggle('expanded');
-  }
-}
-
-// ==============================================
-// Paradigm Content Renderer (freshness + layout)
-// ==============================================
-
-function computeFreshness(isoTimestamp) {
-  if (!isoTimestamp) return null;
-  var genDate = new Date(isoTimestamp);
-  if (isNaN(genDate.getTime())) return null;
-  var now = new Date();
-  var diffMs = now.getTime() - genDate.getTime();
-  var diffMin = Math.floor(diffMs / 60000);
-  var diffHr = Math.floor(diffMs / 3600000);
-  var diffDay = Math.floor(diffMs / 86400000);
-  var relative;
-  if (diffMin < 1) relative = "just now";
-  else if (diffMin < 60) relative = diffMin + "m ago";
-  else if (diffHr < 24) relative = diffHr + "h ago";
-  else relative = diffDay + "d ago";
-  var cssClass;
-  if (diffHr < 24) cssClass = "fresh";
-  else if (diffHr < 72) cssClass = "stale";
-  else cssClass = "old";
-  // Format absolute timestamp in UTC
-  var pad = function(n) { return n < 10 ? "0" + n : "" + n; };
-  var absolute = genDate.getUTCFullYear() + "-" + pad(genDate.getUTCMonth() + 1) + "-" + pad(genDate.getUTCDate())
-    + " " + pad(genDate.getUTCHours()) + ":" + pad(genDate.getUTCMinutes()) + " UTC";
-  return { relative: relative, absolute: absolute, cssClass: cssClass };
-}
-
-function renderParadigmContent(content, data) {
-  var doneCount = 0;
-  var openCount = 0;
-  var validationCount = 0;
-
-  if (data.validation_results && data.validation_results.length) {
-    validationCount = data.validation_results.length;
-  }
-  if (data.axiom_health) {
-    doneCount = data.axiom_health.done_count || 0;
-    openCount = data.axiom_health.sorry_count || 0;
-  }
-
-  var subtitleText = (doneCount > 0 ? doneCount + ' proved theorems. ' : '')
-    + (validationCount > 0 ? validationCount + ' experimental validations. ' : '')
-    + 'Every claim backed by live data from the PhysProof codebase.';
-
-  // Compute per-section freshness badge from meta.generated_at
-  var fr = data.meta && data.meta.generated_at ? computeFreshness(data.meta.generated_at) : null;
-  var freshBadge = fr
-    ? '<span class="paradigm-freshness-badge ' + fr.cssClass + '" title="' + fr.absolute + '">' + fr.relative + '</span>'
-    : '';
-
-  content.innerHTML = '<div class="paradigm-view">'
-    + '<div class="paradigm-narrative">'
-    + '<h1 class="paradigm-hero-title">Empirically-Certified Formal Physics</h1>'
-    + '<p class="paradigm-hero-subtitle">' + subtitleText + '</p>'
-    + buildNarrativeContent(data)
-    + '</div>'
-    + '<div class="paradigm-data-panels">'
-    + buildContentSection('Validation Results', 'trust-proved', renderValidationResults(data), 'validation-results', freshBadge)
-    + buildContentSection('Trust Hierarchy', 'trust-kernel', renderTrustHierarchy(data), 'trust-hierarchy', freshBadge)
-    + buildContentSection('Empirical Coverage', 'trust-mathlib', renderCoverageMap(data), 'empirical-coverage', freshBadge)
-    + buildContentSection('Axiom Health', 'trust-sorry', renderAxiomHealth(data) + renderContagionExplorer(data), 'axiom-health', freshBadge)
-    + buildContentSection('Formalization Ecosystem', 'trust-mathlib', renderEcosystemPanel(), 'formalization-ecosystem', freshBadge)
-    + buildContentSection('Key References', 'trust-proved', renderReferencesPanel(), 'key-references', freshBadge)
-    + '</div>'
-    + '</div>';
-
-  // Mount D3 graphs after innerHTML is set — wrapped in try-catch so errors
-  // don't prevent event handlers below from being attached
-  try {
-    var coverageContainer = content.querySelector('#empirical-coverage .coverage-graph-container');
-    if (coverageContainer && data.empirical_coverage && data.nodes) {
-      initCoverageGraph(coverageContainer, data);
-    }
-  } catch (e) { console.error('Coverage graph init failed:', e); }
-
-  try {
-    var contagionContainer = content.querySelector('.contagion-graph-container');
-    if (contagionContainer && data.nodes) {
-      initContagionGraph(contagionContainer, data);
-    }
-  } catch (e) { console.error('Contagion graph init failed:', e); }
-
-  // Store data on element so click handler always has current data
-  content._paradigmData = data;
-
-  // Event delegation for validation cards + tradition card links
-  // Only attach once — guard against duplicate handlers from re-renders
-  if (!content._paradigmClickAttached) {
-  content._paradigmClickAttached = true;
-  content.addEventListener('click', function(e) {
-    var data = content._paradigmData;
-    // Tradition card anchor links
-    var tradLink = e.target.closest('.tradition-card-link');
-    if (tradLink) {
-      var target = document.querySelector(tradLink.getAttribute('data-target'));
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
-      return;
-    }
-    // Trust pyramid level click -> open slide panel
-    var pyramidLevel = e.target.closest('.trust-pyramid-level');
-    if (pyramidLevel) {
-      var levelNum = parseInt(pyramidLevel.getAttribute('data-level'), 10);
-      if (!isNaN(levelNum)) openTrustPanel(levelNum);
-      return;
-    }
-    // Trust panel close button
-    var panelClose = e.target.closest('.trust-slide-panel-close');
-    if (panelClose) {
-      closeTrustPanel();
-      return;
-    }
-    // Trust panel scrim click
-    if (e.target.id === 'trust-slide-scrim') {
-      closeTrustPanel();
-      return;
-    }
-    // Phase group accordion in trust panel
-    var phaseGroupHeader = e.target.closest('.trust-phase-group-header');
-    if (phaseGroupHeader) {
-      togglePhaseGroup(phaseGroupHeader);
-      return;
-    }
-    // Declaration entry detail toggle
-    var declEntry = e.target.closest('.trust-decl-entry');
-    if (declEntry) {
-      toggleDeclDetail(declEntry);
-      return;
-    }
-    // Validation card expand/collapse
-    var valCardHeader = e.target.closest('.val-card-header');
-    if (valCardHeader) {
-      toggleValidationCard(valCardHeader, data);
-      return;
-    }
-    // Health card expand/collapse
-    var healthHeader = e.target.closest('.health-card-header');
-    if (healthHeader) {
-      toggleHealthCard(healthHeader, data);
-      return;
-    }
-  });
-  } // end _paradigmClickAttached guard
-
-  // Sparkline tooltip — per D-04
-  var sparkSvg = content.querySelector('.health-sparkline');
-  var tooltipEl = content.querySelector('.health-tooltip');
-  if (sparkSvg && tooltipEl && data.sparkline) {
-    var pts = data.sparkline;
-    var padLFrac = 44 / 800;
-    var plotFrac = 1 - padLFrac - padLFrac;
-    sparkSvg.addEventListener('mousemove', function(e) {
-      var rect = sparkSvg.getBoundingClientRect();
-      var mouseX = e.clientX - rect.left;
-      var svgW = rect.width;
-      var normX = (mouseX / svgW - padLFrac) / plotFrac;
-      var idx = Math.round(normX * (pts.length - 1));
-      idx = Math.max(0, Math.min(pts.length - 1, idx));
-      var p = pts[idx];
-      tooltipEl.textContent = 'Session ' + p.session + ': ' + p.open + ' open, ' + p.done + ' done';
-      tooltipEl.style.display = 'block';
-      tooltipEl.style.left = mouseX + 'px';
-      tooltipEl.style.bottom = '100%';
-    });
-    sparkSvg.addEventListener('mouseleave', function() {
-      tooltipEl.style.display = 'none';
-    });
-  }
-}
-
-function buildContentSection(title, trustClass, placeholder, sectionId, freshnessHtml) {
-  var isHtml = placeholder.indexOf('<div') === 0;
-  var inner = isHtml
-    ? placeholder
-    : '<p style="color:var(--text2);margin:0;font-size:14px">' + placeholder + '</p>';
-  var idAttr = sectionId ? ' id="' + sectionId + '"' : '';
-  var freshBadge = freshnessHtml || '';
-  return '<div class="paradigm-section"' + idAttr + '>'
-    + '<div class="paradigm-section-header">'
-    + '<span class="paradigm-section-indicator ' + trustClass + '-indicator"></span>'
-    + '<span class="paradigm-section-title">' + title + '</span>'
-    + freshBadge
-    + '</div>'
-    + '<div class="paradigm-section-skeleton hidden"></div>'
-    + '<div class="paradigm-section-content visible">'
-    + inner
-    + '</div>'
-    + '</div>';
-}
 
 // =====================================================// Router & Navigation
 
@@ -8796,7 +6639,7 @@ function navigateTo(viewId) {
   }
   currentView = viewId;
   syncAPP();
-  var pathMap = { graph: '/', live: '/live', learn: '/learn', paradigm: '/paradigm' };
+  var pathMap = { graph: '/', live: '/live' };
   history.pushState({ view: viewId }, '', pathMap[viewId]);
   document.title = VIEW_TITLES[viewId] || 'PhysProof';
   resetPollInterval();
@@ -8808,321 +6651,6 @@ function navigateTo(viewId) {
 
 // =====================================================// Learn View
 
-var LEARN_DIAGRAMS = [
-  {name:"yang-mills-overview",title:"Yang-Mills Mass Gap",desc:"The Clay Millennium Prize Problem: two attack strategies, three requirements, and why it matters for the universe.",tags:["target","physics"]},
-  {name:"spectral-theory-tower",title:"Spectral Theory Tower",desc:"The hierarchy from unbounded operators to Stone\u2019s theorem \u2014 the critical path to defining the mass gap.",tags:["analysis"]},
-  {name:"fiber-bundle-anatomy",title:"Fiber Bundle Anatomy",desc:"Principal G-bundles, connections, curvature, and gauge transformations \u2014 the geometric language of forces.",tags:["geometry"]},
-  {name:"wightman-axioms",title:"The Wightman Axioms",desc:"Seven axioms that mathematically define what a quantum field theory IS. The foundation of rigorous QFT.",tags:["physics"]},
-  {name:"mass-gap-spectrum",title:"What Is a Mass Gap?",desc:"Visualizing the energy spectrum with and without a gap, and why it explains quark confinement.",tags:["physics","target"]},
-  {name:"fock-space-ccr",title:"Fock Space & CCR",desc:"Creation/annihilation operators, the quantum harmonic oscillator, and how particles emerge from fields.",tags:["physics","analysis"]},
-  {name:"phase-architecture",title:"PhysProof Architecture",desc:"Three parallel tracks (Analysis, Geometry, Prerequisites) converging at the Millennium Prize.",tags:["meta"]},
-  {name:"it-from-bit",title:"It from Bit",desc:"Wheeler\u2019s radical thesis: if the mass gap exists, a Brainfuck program can detect it.",tags:["computation","physics"]},
-  {name:"classical-to-quantum",title:"Classical to Quantum to QFT",desc:"The conceptual journey from Newton\u2019s mechanics through quantum mechanics to quantum field theory.",tags:["physics"]},
-  {name:"spectral-gap-hierarchy",title:"Spectral Gap Hierarchy",desc:"From crystal band gaps to lattice gauge theory to the continuum Yang-Mills mass gap.",tags:["physics","analysis"]},
-  {name:"parallel-transport-interactive",title:"Parallel Transport (Animated)",desc:"Watch how curvature arises: transport a vector around a loop and it comes back rotated.",tags:["geometry"]},
-  {name:"os-reconstruction",title:"OS Reconstruction",desc:"The bridge from Euclidean to Minkowski QFT: Wick-rotate time, prove reflection positivity, reconstruct Wightman axioms.",tags:["physics"]},
-  {name:"poincare-group",title:"The Poincar\u00e9 Group",desc:"The symmetry group of spacetime: R\u2074 \u22ca SO\u207a(1,3), Wigner classification, and mass gap connection.",tags:["physics","analysis"]},
-  {name:"proof-progress",title:"Proof Progress",desc:"Overall 58% progress, phase breakdown, timeline, and key milestones from 61 sessions.",tags:["meta"]}
-];
-
-var LEARN_TAG_COLORS = {analysis:"var(--cyan)",geometry:"var(--purple)",physics:"var(--coral)",target:"var(--amber)",meta:"var(--green)",computation:"var(--green)"};
-
-function renderLearnView() {
-  var content = document.getElementById('content');
-  if (!content) { console.error('LEARN: no content div'); return; }
-  content.style.overflow = 'auto';
-  content.style.padding = '0';
-  var ff = 'font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif';
-
-  // Section tabs: Diagrams | Documents
-  var html = '<div style="max-width:100%;padding:24px 30px 0;' + ff + '">'
-    + '<div style="display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:16px">'
-    + '<button id="learn-tab-diagrams" class="learn-tab" style="padding:10px 24px;font-size:14px;font-weight:600;color:var(--cyan);background:none;border:none;border-bottom:2px solid var(--cyan);cursor:pointer;' + ff + '">Diagrams</button>'
-    + '<button id="learn-tab-documents" class="learn-tab" style="padding:10px 24px;font-size:14px;font-weight:400;color:var(--text2);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;' + ff + '">Documents</button>'
-    + '</div></div>';
-
-  // Diagrams section
-  html += '<div id="learn-diagrams-section">';
-  html += '<div style="max-width:100%;padding:0 30px;' + ff + '">'
-    + '<p style="color:var(--text2);font-size:13px;line-height:1.7;margin-bottom:8px">'
-    + 'Explore the physics and mathematics behind PhysProof through interactive diagrams. '
-    + 'Each diagram explains a core concept \u2014 from the Yang-Mills mass gap problem to the '
-    + 'spectral theory that underpins quantum mechanics. Click any card to view full size.</p></div>';
-
-  html += '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px;padding:16px 30px 40px;max-width:100%;' + ff + '">';
-
-  LEARN_DIAGRAMS.forEach(function(d) {
-    var tags = d.tags.map(function(t) {
-      var c = LEARN_TAG_COLORS[t] || 'var(--text2)';
-      return '<span style="font-size:10px;padding:2px 8px;border-radius:10px;border:1px solid ' + c + '44;color:' + c + '">' + t + '</span>';
-    }).join(' ');
-
-    html += '<div class="learn-card" data-diagram="' + d.name + '" title="Click to view full-size diagram" style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.3s">'
-      + '<div style="width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--bg);display:flex;align-items:center;justify-content:center">'
-      + '<img src="/api/diagram/' + d.name + '" alt="' + d.title + '" loading="lazy" style="width:100%;height:100%;object-fit:contain" onerror="this.style.display=&quot;none&quot;">'
-      + '</div>'
-      + '<div style="padding:14px 16px">'
-      + '<div style="font-size:14px;font-weight:600;margin-bottom:4px;color:var(--text)">' + d.title + '</div>'
-      + '<div style="font-size:11.5px;color:var(--text2);line-height:1.5">' + d.desc + '</div>'
-      + '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">' + tags + '</div>'
-      + '</div></div>';
-  });
-
-  html += '</div></div>';
-
-  // Documents section (hidden by default, populated via API)
-  html += '<div id="learn-documents-section" style="display:none;padding:0 30px 40px;' + ff + '">'
-    + '<p style="color:var(--text2);font-size:13px;line-height:1.7;margin-bottom:16px">'
-    + 'Research reports generated from Hypothesis annotations. Tag any page with <code style="background:var(--bg);padding:2px 6px;border-radius:4px;font-size:12px">phys-docs</code> '
-    + 'to trigger deep scholarly research across arXiv, Semantic Scholar, OpenAlex, and Crossref.</p>'
-    + '<div id="learn-documents-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:20px"></div>'
-    + '<div id="learn-documents-empty" style="display:none;text-align:center;padding:60px 20px;color:var(--text2)">'
-    + '<div style="font-size:48px;margin-bottom:16px;opacity:0.3">&#128218;</div>'
-    + '<div style="font-size:15px;margin-bottom:8px">No research reports yet</div>'
-    + '<div style="font-size:12px;color:var(--text3)">Annotate a page with the <code style="background:var(--bg);padding:2px 6px;border-radius:4px">phys-docs</code> tag on Hypothesis to generate one.</div>'
-    + '</div></div>';
-
-  // Fullscreen overlay — scrollable both directions for large diagrams
-  html += '<div id="learn-fs" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:color-mix(in srgb, var(--bg) 93%, transparent);z-index:1000;overflow:auto;padding:20px 40px 60px;backdrop-filter:blur(10px)">'
-    + '<div id="learn-fs-close" style="position:fixed;top:20px;right:30px;color:color-mix(in srgb, var(--heading-color) 53%, transparent);font-size:28px;cursor:pointer;z-index:1002;background:color-mix(in srgb, var(--bg) 87%, transparent);border:1px solid color-mix(in srgb, var(--text) 13%, transparent);border-radius:8px;padding:4px 14px">&times;</div>'
-    + '<img id="learn-fs-img" src="" style="display:block;max-width:none;min-width:min(95vw,1400px);margin:0 auto" alt="">'
-    + '</div>';
-
-  // Report fullscreen overlay — renders markdown report
-  html += '<div id="learn-report-fs" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:color-mix(in srgb, var(--bg) 93%, transparent);z-index:1000;overflow:auto;backdrop-filter:blur(10px)">'
-    + '<div style="max-width:900px;margin:0 auto;padding:40px 50px 80px">'
-    + '<div id="learn-report-close" style="position:fixed;top:20px;right:30px;color:color-mix(in srgb, var(--heading-color) 53%, transparent);font-size:28px;cursor:pointer;z-index:1002;background:color-mix(in srgb, var(--bg) 87%, transparent);border:1px solid color-mix(in srgb, var(--text) 13%, transparent);border-radius:8px;padding:4px 14px">&times;</div>'
-    + '<div id="learn-report-content" style="color:var(--text);font-size:14px;line-height:1.8"></div>'
-    + '</div></div>';
-
-  content.innerHTML = html;
-
-  // Tab switching
-  var tabDiagrams = document.getElementById('learn-tab-diagrams');
-  var tabDocuments = document.getElementById('learn-tab-documents');
-  var secDiagrams = document.getElementById('learn-diagrams-section');
-  var secDocuments = document.getElementById('learn-documents-section');
-
-  function switchTab(tab) {
-    var isDiagrams = (tab === 'diagrams');
-    tabDiagrams.style.color = isDiagrams ? 'var(--cyan)' : 'var(--text2)';
-    tabDiagrams.style.borderBottomColor = isDiagrams ? 'var(--cyan)' : 'transparent';
-    tabDiagrams.style.fontWeight = isDiagrams ? '600' : '500';
-    tabDocuments.style.color = isDiagrams ? 'var(--text2)' : 'var(--cyan)';
-    tabDocuments.style.borderBottomColor = isDiagrams ? 'transparent' : 'var(--cyan)';
-    tabDocuments.style.fontWeight = isDiagrams ? '500' : '600';
-    secDiagrams.style.display = isDiagrams ? '' : 'none';
-    secDocuments.style.display = isDiagrams ? 'none' : '';
-    if (!isDiagrams) loadDocuments();
-  }
-
-  tabDiagrams.addEventListener('click', function() { switchTab('diagrams'); });
-  tabDocuments.addEventListener('click', function() { switchTab('documents'); });
-
-  // Bind diagram card clicks
-  content.querySelectorAll('.learn-card').forEach(function(card) {
-    card.addEventListener('click', function() {
-      var name = card.getAttribute('data-diagram');
-      var fs = document.getElementById('learn-fs');
-      document.getElementById('learn-fs-img').src = '/api/diagram/' + name;
-      fs.style.display = 'block';
-      fs.scrollTop = 0;
-      fs.scrollLeft = 0;
-      document.body.style.overflow = 'hidden';
-    });
-    card.addEventListener('mouseenter', function() { card.style.borderColor = 'var(--cyan)'; card.style.transform = 'translateY(-2px)'; card.style.boxShadow = 'var(--modal-shadow)'; });
-    card.addEventListener('mouseleave', function() { card.style.borderColor = 'var(--border)'; card.style.transform = ''; card.style.boxShadow = ''; });
-  });
-
-  // Bind fullscreen close (diagrams)
-  var fs = document.getElementById('learn-fs');
-  document.getElementById('learn-fs-close').addEventListener('click', function() {
-    fs.style.display = 'none'; document.body.style.overflow = '';
-  });
-  fs.addEventListener('click', function(e) {
-    if (e.target === fs) { fs.style.display = 'none'; document.body.style.overflow = ''; }
-  });
-
-  // Bind report fullscreen close
-  var rfs = document.getElementById('learn-report-fs');
-  document.getElementById('learn-report-close').addEventListener('click', function() {
-    rfs.style.display = 'none'; document.body.style.overflow = '';
-  });
-  rfs.addEventListener('click', function(e) {
-    if (e.target === rfs) { rfs.style.display = 'none'; document.body.style.overflow = ''; }
-  });
-
-  // Escape key for both overlays
-  document.addEventListener('keydown', function learnEsc(e) {
-    if (e.key === 'Escape') {
-      if (rfs.style.display !== 'none') { rfs.style.display = 'none'; document.body.style.overflow = ''; }
-      else if (fs.style.display !== 'none') { fs.style.display = 'none'; document.body.style.overflow = ''; }
-    }
-  });
-}
-
-function loadDocuments() {
-  var grid = document.getElementById('learn-documents-grid');
-  var empty = document.getElementById('learn-documents-empty');
-  if (!grid) return;
-
-  // Show loading state
-  grid.innerHTML = '<div style="color:var(--text2);padding:20px">Loading reports...</div>';
-
-  fetch('/api/reports').then(function(r) { return r.json(); }).then(function(reports) {
-    if (!reports || reports.length === 0) {
-      grid.innerHTML = '';
-      empty.style.display = '';
-      return;
-    }
-    empty.style.display = 'none';
-    var AGENT_COLORS = {literature_search:'var(--cyan)',citation_graph:'var(--purple)',context_analysis:'var(--coral)',related_work:'var(--amber)',open_problems:'var(--error-text)'};
-    var cards = '';
-    reports.forEach(function(r) {
-      var date = (r.created || '').slice(0, 10);
-      var agentTags = (r.agents_used || []).map(function(a) {
-        var c = AGENT_COLORS[a] || 'var(--text2)';
-        var label = a.replace(/_/g, ' ');
-        return '<span style="font-size:9px;padding:2px 6px;border-radius:8px;border:1px solid ' + c + '44;color:' + c + '">' + label + '</span>';
-      }).join(' ');
-
-      cards += '<div class="doc-card" data-report-id="' + (r.id || '') + '" title="Click to read full research report" style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;cursor:pointer;transition:all 0.3s">'
-        + '<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px">'
-        + '<div style="font-size:14px;font-weight:600;color:var(--text);flex:1">' + escHtml(r.title || 'Untitled Report') + '</div>'
-        + '<div style="font-size:11px;color:var(--text2);white-space:nowrap;margin-left:12px">' + date + '</div>'
-        + '</div>'
-        + (r.user_comment ? '<div style="font-size:12px;color:var(--text2);line-height:1.5;margin-bottom:10px;font-style:italic">' + escHtml(r.user_comment).slice(0, 200) + '</div>' : '')
-        + '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
-        + agentTags
-        + '<span style="font-size:10px;color:var(--text2);margin-left:auto">' + (r.paper_count || 0) + ' papers</span>'
-        + '</div></div>';
-    });
-    grid.innerHTML = cards;
-
-    // Bind report card clicks
-    grid.querySelectorAll('.doc-card').forEach(function(card) {
-      card.addEventListener('click', function() {
-        var id = card.getAttribute('data-report-id');
-        if (id) openReport(id);
-      });
-      card.addEventListener('mouseenter', function() { card.style.borderColor = 'var(--cyan)'; card.style.transform = 'translateY(-2px)'; card.style.boxShadow = 'var(--modal-shadow)'; });
-      card.addEventListener('mouseleave', function() { card.style.borderColor = 'var(--border)'; card.style.transform = ''; card.style.boxShadow = ''; });
-    });
-  }).catch(function(err) {
-    grid.innerHTML = '<div style="color:var(--error-text);padding:20px">Failed to load reports: ' + err.message + '</div>';
-  });
-}
-
-function openReport(reportId) {
-  var rfs = document.getElementById('learn-report-fs');
-  var rc = document.getElementById('learn-report-content');
-  if (!rfs || !rc) return;
-
-  rc.innerHTML = '<div style="color:var(--text2);padding:40px;text-align:center">Loading report...</div>';
-  rfs.style.display = 'block';
-  rfs.scrollTop = 0;
-  document.body.style.overflow = 'hidden';
-
-  fetch('/api/report/' + reportId).then(function(r) { return r.json(); }).then(function(report) {
-    if (!report || !report.markdown) {
-      rc.innerHTML = '<div style="color:var(--error-text);padding:40px">Report not found.</div>';
-      return;
-    }
-    rc.innerHTML = renderMarkdownToHtml(report.markdown);
-  }).catch(function(err) {
-    rc.innerHTML = '<div style="color:var(--error-text);padding:40px">Failed to load report: ' + err.message + '</div>';
-  });
-}
-
-function renderMarkdownToHtml(md) {
-  // Simple markdown renderer for research reports
-  var html = '';
-  var lines = md.split('\\n');
-  var inList = false;
-  var inCode = false;
-  var inBlockquote = false;
-
-  for (var i = 0; i < lines.length; i++) {
-    var line = lines[i];
-
-    // Code blocks (use charCode 96 for backtick to avoid breaking template literal)
-    var bt3 = String.fromCharCode(96,96,96);
-    if (line.indexOf(bt3) === 0) {
-      if (inCode) { html += '</pre>'; inCode = false; }
-      else { html += '<pre style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:16px;overflow-x:auto;font-size:12px;line-height:1.6">'; inCode = true; }
-      continue;
-    }
-    if (inCode) { html += escHtml(line) + '\\n'; continue; }
-
-    // Close blockquote if we leave it
-    if (inBlockquote && !line.match(/^\\s*>/)) {
-      html += '</blockquote>';
-      inBlockquote = false;
-    }
-
-    // Close list if we leave it
-    if (inList && !line.match(/^\\s*[-*\\d]/) && line.trim() !== '') {
-      html += '</ul>';
-      inList = false;
-    }
-
-    // Empty line
-    if (line.trim() === '') {
-      if (inList) { html += '</ul>'; inList = false; }
-      continue;
-    }
-
-    // Headers
-    if (line.match(/^# /)) {
-      html += '<h1 style="font-size:24px;font-weight:700;color:var(--cyan);margin:32px 0 16px;border-bottom:1px solid var(--border);padding-bottom:8px">' + inlineMarkdown(line.slice(2)) + '</h1>';
-    } else if (line.match(/^## /)) {
-      html += '<h2 style="font-size:18px;font-weight:600;color:var(--text);margin:28px 0 12px">' + inlineMarkdown(line.slice(3)) + '</h2>';
-    } else if (line.match(/^### /)) {
-      html += '<h3 style="font-size:15px;font-weight:600;color:var(--text);margin:20px 0 8px">' + inlineMarkdown(line.slice(4)) + '</h3>';
-    }
-    // Blockquotes
-    else if (line.match(/^\\s*>/)) {
-      if (!inBlockquote) { html += '<blockquote style="border-left:3px solid var(--cyan);padding:8px 16px;margin:12px 0;color:var(--text2);font-style:italic">'; inBlockquote = true; }
-      html += inlineMarkdown(line.replace(/^\\s*>\\s?/, '')) + '<br>';
-    }
-    // List items
-    else if (line.match(/^\\s*[-*] /)) {
-      if (!inList) { html += '<ul style="margin:8px 0;padding-left:24px">'; inList = true; }
-      html += '<li style="margin:4px 0;color:var(--text);font-size:13px;line-height:1.6">' + inlineMarkdown(line.replace(/^\\s*[-*] /, '')) + '</li>';
-    }
-    else if (line.match(/^\\s*\\d+\\. /)) {
-      if (!inList) { html += '<ul style="margin:8px 0;padding-left:24px;list-style:decimal">'; inList = true; }
-      html += '<li style="margin:4px 0;color:var(--text);font-size:13px;line-height:1.6">' + inlineMarkdown(line.replace(/^\\s*\\d+\\.\\s/, '')) + '</li>';
-    }
-    // Paragraph
-    else {
-      html += '<p style="margin:8px 0;color:var(--text);font-size:13px;line-height:1.7">' + inlineMarkdown(line) + '</p>';
-    }
-  }
-
-  if (inList) html += '</ul>';
-  if (inBlockquote) html += '</blockquote>';
-  if (inCode) html += '</pre>';
-
-  return html;
-}
-
-function inlineMarkdown(text) {
-  // Bold
-  text = text.replace(/[*][*]([^*]+)[*][*]/g, '<strong>$1</strong>');
-  // Italic
-  text = text.replace(/[*]([^*]+)[*]/g, '<em>$1</em>');
-  // Code (use RegExp constructor to avoid backtick in template literal)
-  var bt = String.fromCharCode(96);
-  text = text.replace(new RegExp(bt + '([^' + bt + ']+)' + bt, 'g'), '<code style="background:var(--bg);padding:1px 5px;border-radius:3px;font-size:12px">$1</code>');
-  // Links (use RegExp constructor to avoid backslash-escaping issues in template literal)
-  text = text.replace(new RegExp('\\\\[([^\\\\]]+)\\\\]\\\\(([^)]+)\\\\)', 'g'), '<a href="$2" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">$1</a>');
-  return text;
-}
-
-function escHtml(s) {
-  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
 
 // =====================================================// Data View — Experimental Physics Validation Suite
 // Bundled reference datasets -- injected from server-side bundled-data.js module
@@ -9143,19 +6671,6 @@ var CLAIM_ICONS = {
 };
 
 
-// Live data API endpoints -- now served via Worker /api/data/:dataset routes
-// Refresh endpoint: POST /api/data/:dataset/refresh (bypasses cache, returns fresh data)
-var LIVE_DATA_APIS = {
-  pdg:     { name: 'PDG API',      url: '/api/data/pdg',     refreshUrl: '/api/data/pdg/refresh',     buttonLabel: 'Refresh PDG',    description: 'Particle masses and coupling constants' },
-  codata:  { name: 'NIST/CODATA',  url: '/api/data/codata',  refreshUrl: '/api/data/codata/refresh',  buttonLabel: 'Refresh CODATA', description: 'Fundamental physical constants' },
-  hepdata: { name: 'HEPData',      url: '/api/data/hepdata', refreshUrl: '/api/data/hepdata/refresh', buttonLabel: 'Refresh HEPData', description: 'Experimental measurements' },
-};
-
-// Data view mode: 'narrative' (default, scrollytelling) or 'explorer' (full dataset browser)
-var dataViewMode = 'narrative';
-
-// Map dataset keys to LIVE_DATA_APIS keys for per-dataset refresh
-var DATASET_API_MAP = { pdg: 'pdg', spectral: 'codata' };
 
 // --- Grounding: map Lean module paths to experimental dataset entries ---
 // Builds a lookup from module path fragments (matching node.file) to dataset entries.
@@ -11668,58 +9183,6 @@ function renderCrossRefPanel(physproofRef, datasetKey) {
   return html;
 }
 
-function renderDatasetSection(key, ds, sorryDb) {
-  var html = '<div class="data-dataset-card" id="dataset-' + key + '">'
-    + '<div class="dataset-card-header">'
-    + '<h3 class="dataset-card-title">' + esc(ds.title) + '</h3>'
-    + '<a href="' + esc(ds.sourceUrl) + '" target="_blank" rel="noopener" class="dataset-card-source">' + esc(ds.source.split(',')[0]) + '</a>'
-    + '</div>';
-
-  if (ds.description) {
-    html += '<p class="dataset-card-desc">' + esc(ds.description) + '</p>';
-  }
-
-  html += '<div class="dataset-card-entries">';
-  ds.entries.forEach(function(entry) {
-    html += renderDataEntry(entry, sorryDb);
-  });
-  html += '</div>';
-
-  html += '<div class="dataset-card-footer">'
-    + '<span class="dataset-card-count">' + ds.entries.length + ' measurements</span>'
-    + '<span class="dataset-card-updated">' + esc(ds.updated) + '</span>'
-    + '</div>';
-
-  html += '</div>';
-  return html;
-}
-
-function renderDataEntry(entry, sorryDb) {
-  var statusClass = 'data-status-' + entry.status;
-  var statusLabel = entry.status.charAt(0).toUpperCase() + entry.status.slice(1);
-  var statusIcon = { formalized: '\\u2611', proved: '\\u2713', validated: '\\u2714', referenced: '\\u25cb', planned: '\\u25cc', target: '\\u25ce' }[entry.status] || '\\u25cb';
-  var valueStr = entry.value !== null ? (typeof entry.value === 'number' && entry.value > 1e4 ? entry.value.toExponential(4) : String(entry.value)) : '\\u2014';
-  var uncStr = entry.uncertainty !== null && entry.uncertainty > 0 ? ' \\u00b1 ' + (entry.uncertainty > 1e4 ? entry.uncertainty.toExponential(1) : String(entry.uncertainty)) : '';
-
-  return '<div class="data-entry ' + statusClass + '">'
-    + '<div class="data-entry-left">'
-    + '<div class="data-entry-name">' + esc(entry.name) + '</div>'
-    + '<div class="data-entry-value">'
-    + '<span class="data-entry-symbol">' + entry.symbol + '</span>'
-    + '<span class="data-entry-num"> = ' + valueStr + uncStr + '</span>'
-    + (entry.unit ? '<span class="data-entry-unit"> ' + entry.unit + '</span>' : '')
-    + '</div>'
-    + '</div>'
-    + '<div class="data-entry-center">'
-    + '<span class="data-entry-status ' + statusClass + '">' + statusIcon + ' ' + statusLabel + '</span>'
-    + '<a class="data-entry-ref" href="#" data-lean-file="' + entry.physproofRef.split('.').join('/') + '.lean">' + esc(entry.physproofRef.split('.').pop()) + '</a>'
-    + '<a class="data-entry-graph-link" href="#" data-show-in-graph="' + esc(entry.physproofRef) + '" title="Show in dependency graph">graph</a>'
-    + '</div>'
-    + '<div class="data-entry-right">'
-    + '<div class="data-entry-note">' + esc(entry.note) + '</div>'
-    + '</div>'
-    + '</div>';
-}
 
 function toggleDataset(key) {
   var el = document.getElementById('entries-' + key);
@@ -11838,10 +9301,6 @@ function renderCurrentView() {
     renderGraphView();
   } else if (currentView === 'live') {
     renderLiveView();
-  } else if (currentView === 'learn') {
-    renderLearnView();
-  } else if (currentView === 'paradigm') {
-    renderParadigmView();
   }
 }
 
@@ -12187,6 +9646,29 @@ function loadClaudeMd() {
     var el = document.getElementById("claude-md-body");
     if (el) el.innerHTML = renderMd(txt);
   }).catch(function(){});
+}
+
+var docCache = {};
+function loadDoc(name, triggerEl) {
+  var el = document.getElementById("doc-modal-body");
+  if (!el) return;
+  if (docCache[name]) {
+    el.innerHTML = docCache[name];
+    openModal("doc-modal", triggerEl);
+    return;
+  }
+  el.innerHTML = "Loading " + name + "...";
+  openModal("doc-modal", triggerEl);
+  fetch("/api/doc?name=" + encodeURIComponent(name)).then(function(r){
+    if (!r.ok) throw new Error("Not found");
+    return r.text();
+  }).then(function(txt){
+    var rendered = renderMd(txt);
+    docCache[name] = rendered;
+    el.innerHTML = rendered;
+  }).catch(function(){
+    el.innerHTML = '<p style="color:var(--red)">Could not load ' + esc(name) + "</p>";
+  });
 }
 
 var readmeLoaded = false;
@@ -12642,10 +10124,7 @@ export function buildSpaHtml(opts) {
     + GRAPH_CSS + '\n'
     + LIVE_CSS + '\n'
     + COMPONENT_CSS + '\n'
-    + LEARN_CSS + '\n'
     + PAPER_CSS + '\n'
-    + DATA_CSS + '\n'
-    + PARADIGM_CSS + '\n'
     + '</style>\n'
     + '</head>\n'
     + HTML_BODY;

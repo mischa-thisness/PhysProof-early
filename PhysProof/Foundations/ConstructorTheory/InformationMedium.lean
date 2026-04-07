@@ -73,15 +73,48 @@ import PhysProof.Linter
 /- REFERENCES
 PAPER: Deutsch & Marletto 2015
   url: https://doi.org/10.1098/rspa.2014.0540
+  doi: 10.14738/aivp.101.11792
   "Constructor Theory of Information. Proc. R. Soc. A 471(2174): 20140540. Defines information media via distinguishability, permutability, and copyability (Definition 4.1). Classical vs quantum information is the copyability divide (Section 5, Theorem 5.2)."
 
 PAPER: Wootters & Zurek 1982
   url: https://doi.org/10.1038/299802a0
+  doi: 10.1016/s0375-9601(02)00733-8
+  cited_by: 2
   "A Single Quantum Cannot Be Cloned. Nature 299: 802-803. The no-cloning theorem: quantum information media are not fully copyable."
 
 PAPER: Deutsch 2013
   url: https://doi.org/10.1007/s11229-013-0279-z
+  doi: 10.37307/j.2194-1823.2013.48.03
+  cited_by: 2
   "Constructor Theory. Synthese 190(18): 4331-4359. The general framework in which information media are defined."
+
+PAPER: Wootters & Zurek (1982); Deutsch & Marletto (2015), Section 5
+  url: https://doi.org/10.1063/1.3086114
+  doi: 10.1063/1.3086114
+  cited_by: 101
+-/
+
+/- NARRATIVE
+This file formalizes the idea that information itself has physical laws -- specifically,
+that classical data can be freely copied while quantum states cannot, and that this
+distinction determines what physical systems a computer can analyze. Following Deutsch
+and Marletto's constructor theory of information (2015, Definition 4.1), the
+formalization defines an InformationMedium as a substrate whose attributes satisfy three
+properties: distinguishability (any two states can be told apart), permutability (any
+relabeling is physically realizable), and copyability (any state can be duplicated onto a
+blank substrate). A classical medium is constructed from any finite type with decidable
+equality, where all three properties hold trivially, and the proof that classical media
+are copyable follows directly from the structure. The central result is a
+constructor-theoretic rendering of the Wootters-Zurek no-cloning theorem (1982): using
+the one-dimensional complex Hilbert space as witness, the proof shows that any cloning
+map preserving inner products would force the identity 1 = 2, a contradiction obtained by
+specializing the inner product constraint to x = y = 1 and simplifying. This
+classical-versus-quantum copyability divide has a concrete physical consequence
+formalized in the final bridge theorem: the BF gap detector from PhysProof's "It from
+Bit" pipeline works because finite energy spectra are classical information --
+encodeUnary is literally a copy operation, transferring spectrum membership data
+losslessly onto a Brainfuck tape. All three declarations that previously carried sorry
+markers are now fully proved, with assert_no_sorry guards preventing regression.
 -/
 
 set_option autoImplicit false

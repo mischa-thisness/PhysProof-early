@@ -82,19 +82,31 @@ import PhysProof.Linter
 /- REFERENCES
 PAPER: Martin-Loef 1966
   url: https://doi.org/10.1016/S0019-9958(66)80018-9
+  doi: 10.1016/0031-9163(66)91140-1
+  cited_by: 73
   "The Definition of Random Sequences. Information and Control 9(6): 602-619. Defines ML-randomness: a sequence is random iff it passes every effective statistical test (Definition 2)."
 
 PAPER: Schnorr 1971
   url: https://doi.org/10.1007/BF01694181
+  doi: 10.1007/bfb0112458
+  cited_by: 160
   "A Unified Approach to the Definition of Random Sequences. Math. Systems Theory 5(3): 246-258. Proves the equivalence between ML-randomness and Kolmogorov incompressibility (Schnorr's theorem)."
 
 TEXTBOOK: Li & Vitanyi, An Introduction to Kolmogorov Complexity and Its Applications (4th ed., 2019)
   url: https://doi.org/10.1007/978-3-030-11298-1
+  doi: 10.1145/262301.1040343
   "Section 2.3: Martin-Loef randomness. Definition 2.3.1 (incompressible sequences), Theorem 2.3.1 (ML-random iff incompressible)."
 
 PAPER: Nies & Scholz 2019
   url: https://doi.org/10.1063/1.5094660
+  doi: 10.1063/1.5094660
+  cited_by: 6
   "Martin-Loef Random Quantum States. J. Math. Phys. 60: 092201. Extends ML-randomness to quantum states, connecting to the Born rule."
+
+PAPER: Li & Vitanyi (2019), Theorem 2.3.1 (← direction)
+  url: https://doi.org/10.4249/scholarpedia.2658
+  doi: 10.4249/scholarpedia.2658
+  cited_by: 4
 -/
 
 set_option autoImplicit false

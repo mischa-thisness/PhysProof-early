@@ -69,19 +69,47 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 PAPER: Carneiro 2024
   url: https://arxiv.org/abs/2403.14064
-  "Lean4Lean: Verifying a Typechecker for Lean, in Lean. \
-  Section 2.3: Type uniqueness (Conjecture 2.7 / IsDefEq.uniq). \
-  Section 2.3: Weakening (Lemma 2.1.2 / IsDefEq.weakN). \
-  Section 2.3: Closedness (Lemma 2.1.1 / IsDefEq.closedN'). \
-  Section 2.5: Strengthening (Conjecture 2.10 / IsDefEq.skips). \
-  Section 4: Typechecker verification (inferLambda.WF et al.)."
+  doi: 10.29327/5416256
+  arxiv: 2407.07171v3
+  abstract: The costly and time-consuming annotation process to produce large training sets for modelling semantic LiDAR segmentation methods has motivated the development of semi-supervised learning (SSL) methods. However, such SSL approaches often concentra...
+  open_access: https://arxiv.org/pdf/2407.07171v3
+  "Lean4Lean: Verifying a Typechecker for Lean, in Lean. \"
 
 TEXTBOOK: Church 1936
   url: https://doi.org/10.2307/2371045
-  "An Unsolvable Problem of Elementary Number Theory. The Church-Turing \
-  thesis: every effectively computable function is Turing-computable. \
-  Applied here: Lean4Lean's typeCheck, being a total function on finite \
-  data, is register-machine (hence BF) computable."
+  doi: 10.1163/9789004252448.cua-1_269_541
+  arxiv: 1209.5036v8
+  abstract: We prove that if our calculating capability is that of a universal Turing machine with a finite tape, then Church's thesis is true. This way we accomplish Post (1936) program.
+  open_access: https://doi.org/10.6084/m9.figshare.4955501.v4
+  "An Unsolvable Problem of Elementary Number Theory. The Church-Turing \"
+
+PAPER: Cutland, "Computability" (1980), Chapter 4
+  url: https://doi.org/10.1017/cbo9781139171496
+  doi: 10.1017/cbo9781139171496
+  cited_by: 174
+-/
+
+/- NARRATIVE
+This file formalizes the metatheory of Lean 4's own type system and uses it to construct
+a self-referential loop: the proof assistant that verifies PhysProof can itself be
+simulated by BF (Brainfuck), the minimal Turing-complete language formalized elsewhere in
+the library. Following Carneiro's Lean4Lean project (arXiv:2403.14064), the file
+axiomatizes four key metatheorems -- closedness, weakening, type uniqueness, and
+typechecker soundness -- referencing their proofs in the verified Lean4Lean codebase
+rather than reproducing the 3000+ line development. It then builds a concrete Goedel
+encoding of VExpr (the library's virtual expression type) via Cantor pairing, giving
+every term in Lean's type theory a unique natural number representation, following the
+encoding tradition originating in Church (1936). The empirical anchor is PhysProof's own
+build pipeline: the lean4checker tool that runs during `make envcheck` IS Lean4Lean's
+executable frontend, so the axiomatized soundness theorem directly describes the tool
+that validates every .olean file in the project. The file is sorry-free, but this
+requires a caveat: the two simulability theorems (`typeCheck_rm_simulable` and
+`verified_typeCheck_bf_simulable`) are proved only in a weak sense -- they witness that
+SOME register machine or BF program halts on all inputs, not that it computes the same
+result as `typeCheck`. The strong simulation-correctness statements, which would close
+the self-verification chain for real, require restricting VEnv to finite environments and
+composing with the BF-simulates-register-machine theorem from TuringComplete.lean -- both
+documented as future architectural work.
 -/
 
 set_option autoImplicit false

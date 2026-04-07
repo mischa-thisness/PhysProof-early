@@ -71,22 +71,81 @@ import PhysProof.Linter
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972
   url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
   "Ch. VII: spectral theorem for bounded self-adjoint operators via PVMs; Thm VII.2"
 
 TEXTBOOK: Schmudgen, Unbounded Self-adjoint Operators on Hilbert Space, Springer 2012
   url: https://doi.org/10.1007/978-94-007-4753-1
+  doi: 10.1007/978-94-007-4753-1_8
   "Ch. 5: bounded transform B = T(I + T^2)^{-1/2} reducing unbounded to bounded spectral theory"
 
 TEXTBOOK: Conway, A Course in Functional Analysis (2nd ed.), Springer 1990
   url: https://doi.org/10.1007/978-1-4757-4383-8
+  doi: 10.2307/3618662
   "Ch. IX: spectral theorem via continuous functional calculus; PVM construction"
 
 PAPER: von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren, Math. Ann. 102 (1930) 49-131
   url: https://doi.org/10.1007/BF01782338
+  doi: 10.1007/bf01782338
+  cited_by: 368
   "Original spectral theorem for unbounded self-adjoint operators via PVMs"
 
 TEXTBOOK: Kadison & Ringrose, Fundamentals of the Theory of Operator Algebras Vol. I, Academic Press 1983
+  url: https://doi.org/10.1007/978-1-4612-2968-1
+  doi: 10.1007/978-1-4612-2968-1
+  cited_by: 11
   "Ch. 5: C*-algebras and continuous functional calculus; foundation for the CFC approach"
+
+PAPER: [Reed & Simon Vol. I, Thm VII.3](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+
+PAPER: [Reed & Simon, Methods of Modern Mathematical Physics Vol. I: Functional Analysis](https://scholar.google.com/scholar?q=Reed%20%26%20Simon%2C%20Methods%20of%20Modern%20Mathematical%20Physics%20Vol.%20I%3A%20Functional%20Analysis)
+  url: https://scholar.google.com/scholar?q=Reed%20%26%20Simon%2C%20Methods%20of%20Modern%20Mathematical%20Physics%20Vol.%20I%3A%20Functional%20Analysis
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 349
+
+PAPER: [Reed & Simon Vol. I, Thm VII.2](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)
+  url: https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
+
+PAPER: Schmüdgen, Unbounded Self-adjoint Operators, Prop. 10.2
+  url: https://doi.org/10.1007/978-94-007-4753-1_10
+  doi: 10.1007/978-94-007-4753-1_10
+
+PAPER: Schmüdgen, Prop. 10.2
+  url: https://doi.org/10.4324/9781003244240-1
+  doi: 10.4324/9781003244240-1
+
+PAPER: [Schmüdgen, Unbounded Self-adjoint Operators, Prop. 10.3](https://scholar.google.com/scholar?q=Schm%C3%BCdgen%2C%20Unbounded%20Self-adjoint%20Operators%2C%20Prop.%2010.3)
+  url: https://scholar.google.com/scholar?q=Schm%C3%BCdgen%2C%20Unbounded%20Self-adjoint%20Operators%2C%20Prop.%2010.3
+  doi: 10.1007/978-94-007-4753-1_10
+-/
+
+/- NARRATIVE
+This file formalizes the spectral theorem for bounded self-adjoint operators and the
+bounded transform that reduces unbounded operators to bounded ones -- together, the
+mathematical backbone for decomposing any quantum observable into its measurable
+outcomes. The proof strategy follows two textbook paths in parallel: Reed and Simon's
+construction of projection-valued measures (PVMs) from the continuous functional calculus
+for the bounded case, and Schmudgen's bounded transform B = T(I + T^2)^{-1/2} for lifting
+to unbounded operators via von Neumann's resolvent method. The bounded transform
+pipeline, fully proved across seven steps and over 1400 lines, constructs the Gram
+resolvent S = R(-i)R(i), takes its square root via Mathlib's CFC, proves this square root
+maps the full Hilbert space into the operator's domain, establishes the norm bound ||B||
+<= 1 through an energy identity and closed-graph argument, and finally proves B is
+self-adjoint using a density argument threading through commutativity of the square root
+with T on its domain. In quantum field theory, this machinery is what lets physicists
+write the Hamiltonian as H = integral of lambda dE(lambda) and define the mass gap as the
+infimum of positive spectrum -- the central object in the Yang-Mills Millennium Prize
+problem. Of the file's 57 declarations with regression guards, 55 are fully proved
+(sorry-free and compiler-verified), with the two remaining sorries at the construction of
+the spectral PVM itself and the integration identity T = integral lambda dE(lambda);
+these require bridging Mathlib's CFC to Borel measures via Riesz-Markov-Kakutani, a very
+hard but self-contained gap that does not block the downstream bounded transform pipeline.
 -/
 
 noncomputable section

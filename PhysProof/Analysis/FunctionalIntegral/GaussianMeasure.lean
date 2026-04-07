@@ -70,23 +70,90 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 TEXTBOOK: Bogachev, Gaussian Measures, AMS Mathematical Surveys and Monographs Vol. 62, 1998
   url: https://bookstore.ams.org/surv-62
+  doi: 10.1090/surv/062/03
+  cited_by: 6
   "Ch. 2: Gaussian measures on Hilbert spaces; characteristic function identity; Cameron-Martin theorem (Thm 2.6.1)"
 
 TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View (2nd ed.), Springer 1987
   url: https://doi.org/10.1007/978-1-4612-4728-9
+  doi: 10.1063/1.2914804
+  cited_by: 1
   "Ch. 3: Gaussian measures as the mathematical foundation for Euclidean path integrals"
 
 PAPER: Cameron & Martin, Transformations of Wiener Integrals under Translations, 1944
   url: https://doi.org/10.2307/1969276
+  doi: 10.2307/1969276
+  cited_by: 259
   "Original Cameron-Martin theorem: absolute continuity of translated Gaussian measures"
 
 PAPER: Feldman, Equivalence and Perpendicularity of Gaussian Processes, 1958
   url: https://doi.org/10.2140/pjm.1958.8.699
+  doi: 10.2140/pjm.1958.8.699
+  cited_by: 139
   "Feldman-Hajek theorem: two Gaussian measures are either equivalent or mutually singular"
 
 TEXTBOOK: Simon, Functional Integration and Quantum Physics (2nd ed.), AMS Chelsea 2005
   url: https://doi.org/10.1090/chel/351
+  doi: 10.1002/0471667196.ess2132.pub2
+  cited_by: 13
   "Gaussian measures on path spaces; connection to Euclidean QFT and Feynman-Kac formula"
+
+PAPER: [Bogachev, Gaussian Measures, Ch. 2](https://bookstore.ams.org/surv-62)
+  url: https://bookstore.ams.org/surv-62
+  doi: 10.1090/surv/062/03
+  arxiv: 1305.5990v1
+  abstract: We study distributions of random vectors whose components are second order polynomials in Gaussian random variables. Assuming that the law of such a vector is not absolutely continuous with respect to Lebesgue measure, we derive some interesting c...
+  cited_by: 6
+  open_access: https://arxiv.org/pdf/1305.5990v1
+
+PAPER: Standard measurability argument
+  url: https://doi.org/10.31237/osf.io/s867j
+  doi: 10.31237/osf.io/s867j
+  arxiv: 2404.19754v1
+  abstract: We construct a succinct classical argument system for QMA, the quantum analogue of NP, from generic and standard cryptographic assumptions. Previously, building on the prior work of Mahadev (FOCS '18), Bartusek et al. (CRYPTO '22) also constructed...
+  open_access: https://arxiv.org/pdf/2404.19754v1
+
+PAPER: Bogachev, Gaussian Measures, Thm 2.4.1
+  url: https://doi.org/10.1090/surv/062/03
+  doi: 10.1090/surv/062/03
+  arxiv: 1305.5990v1
+  abstract: We study distributions of random vectors whose components are second order polynomials in Gaussian random variables. Assuming that the law of such a vector is not absolutely continuous with respect to Lebesgue measure, we derive some interesting c...
+  cited_by: 6
+  open_access: https://arxiv.org/pdf/1305.5990v1
+
+PAPER: [Bogachev, Gaussian Measures, Thm 2.6.1](https://bookstore.ams.org/surv-62)
+  url: https://bookstore.ams.org/surv-62
+  doi: 10.1090/surv/062/03
+  arxiv: 1305.5990v1
+  abstract: We study distributions of random vectors whose components are second order polynomials in Gaussian random variables. Assuming that the law of such a vector is not absolutely continuous with respect to Lebesgue measure, we derive some interesting c...
+  cited_by: 6
+  open_access: https://arxiv.org/pdf/1305.5990v1
+-/
+
+/- NARRATIVE
+This file formalizes Gaussian measures on infinite-dimensional Hilbert spaces and the
+Cameron-Martin theorem, which together provide the mathematical foundation for making
+sense of the "path integrals" that pervade modern quantum field theory. Following
+Bogachev's treatment of Gaussian measures (AMS Surveys, 1998) and the original
+Cameron-Martin paper (1944), the formalization defines a Gaussian measure as a structure
+carrying a mean vector, a positive self-adjoint covariance operator, the underlying
+probability measure, and a moment generating function identity E[exp(k,x)] = exp(k,m +
+1/2 k,Ck) that encodes the measure's full statistical content. The Cameron-Martin space
+-- the range of the covariance operator -- is shown to be a linear subspace, and the
+Cameron-Martin density exp(k,x - k,m - 1/2 k,Ck) is proved measurable and normalized to
+integrate to 1, with the normalization proof factoring the density into a constant times
+the MGF integrand and then canceling via the MGF identity. In Euclidean quantum field
+theory, the free-field path integral is precisely a Gaussian measure with covariance C =
+(-Delta + m^2)^{-1}, and the Cameron-Martin theorem governs which field translations
+preserve the measure -- physically, which external source insertions yield well-defined
+expectations. Of the five declarations involving sorry, four are fully proved: the
+subspace properties, measurability of the density, and its normalization; the
+cameron_martin absolute continuity theorem itself reduces cleanly to the one remaining
+open sorry, cameron_martin_withDensity, which requires establishing the full
+measure-level identity mu(. + Ck) = mu.withDensity(rho_k) -- a "very hard" result that
+depends either on upgrading the currently placeholder characteristic function field from
+True to the actual Fourier identity or on a finite-dimensional approximation argument via
+Kolmogorov extension.
 -/
 
 noncomputable section

@@ -78,6 +78,40 @@ The proof roadmap:
     <- YMEuclideanMeasure (existence) + reflection positivity
 -/
 
+/- REFERENCES
+PAPER: [Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)
+  url: https://doi.org/10.1201/9781315275826
+  doi: 10.1201/9781315275826
+
+PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
+  url: https://bookstore.ams.org/surv-149
+
+PAPER: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Axiom E1
+  url: https://doi.org/10.1007/bf01645738
+  doi: 10.1007/bf01645738
+  cited_by: 787
+
+PAPER: Osterwalder & Schrader, Commun. Math. Phys. 31 (1973), Axiom E4
+  url: https://doi.org/10.1007/bf01645738
+  doi: 10.1007/bf01645738
+  cited_by: 787
+
+PAPER: [Glimm & Jaffe, Ch. 7 (for scalar models); YM is open](https://link.springer.com/book/10.1007/978-1-4612-4728-9)
+  url: https://link.springer.com/book/10.1007/978-1-4612-4728-9
+  doi: 10.1007/978-1-4612-4728-9
+  cited_by: 486
+
+PAPER: [Streater & Wightman, PCT, Spin and Statistics, and All That; Haag, Local Quantum Physics](https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that)
+  url: https://press.princeton.edu/books/paperback/9780691070629/pct-spin-and-statistics-and-all-that
+  doi: 10.1515/9781400884230
+  cited_by: 89
+
+PAPER: Jaffe & Witten, Clay Problem Statement (non-triviality requirement)
+  url: https://doi.org/10.2514/6.1979-1985
+  doi: 10.2514/6.1979-1985
+  cited_by: 1
+-/
+
 import Mathlib
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader

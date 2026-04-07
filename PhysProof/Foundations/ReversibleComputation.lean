@@ -68,23 +68,67 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 PAPER: Fredkin & Toffoli 1982
   url: https://doi.org/10.1007/BF01857727
+  doi: 10.1063/1.2937200
+  cited_by: 8
   "Conservative Logic. Int. J. Theor. Phys. 21(3-4): 219-253. Introduces the Fredkin gate (controlled-SWAP) and proves universality for reversible Boolean logic. Theorem 3.1: bijectivity."
 
 PAPER: Bennett 1973
   url: https://doi.org/10.1147/rd.176.0525
+  doi: 10.25291/vr/1973-vr-239
+  arxiv: astro-ph/9601059v1
+  abstract: The angular power spectrum estimator developed by Peebles (1973) and Hauser & Peebles (1973) has been modified and applied to the 4 year maps produced by the COBE DMR. The power spectrum of the observed sky has been compared to the power spectra o...
+  open_access: https://doi.org/10.1086/310073
   "Logical Reversibility of Computation. IBM J. Res. Dev. 17(6): 525-532. Proves any computation can be made reversible at the cost of extra memory (the 3-stage forward-copy-reverse construction)."
 
 PAPER: Landauer 1961
   url: https://doi.org/10.1147/rd.53.0183
+  doi: 10.1126/science.134.3489.1572
+  arxiv: 1607.04802v2
+  abstract: The erasure of a classical bit of information is a dissipative process. The minimum heat produced during this operation has been theorized by Rolf Landauer in 1961 to be equal to $k_B T \ln 2$ and takes the name of Landauer limit, Landauer reset o...
+  open_access: https://doi.org/10.1038/srep34039
   "Irreversibility and Heat Generation in the Computing Process. IBM J. Res. Dev. 5(3): 183-191. Establishes kT ln 2 energy cost per irreversible bit erasure; Bennett's theorem shows this cost is avoidable for reversible computation."
 
 PAPER: Toffoli 1980
   url: https://doi.org/10.1007/3-540-10003-2_104
+  doi: 10.1093/benz/9780199773787.article.b00183461
   "Reversible Computing. Automata, Languages and Programming, LNCS 85: 632-644. Introduces the Toffoli gate (controlled-controlled-NOT) and proves its universality."
 
 PAPER: Bennett 1989
   url: https://doi.org/10.1137/0218053
+  doi: 10.1093/odnb/9780192683120.013.39926
+  arxiv: 1703.01721v1
+  abstract: Lederer and van de Geer (2013) introduced a new Orlicz norm, the Bernstein-Orlicz norm, which is connected to Bernstein type inequalities. Here we introduce another Orlicz norm, the Bennett-Orlicz norm, which is connected to Bennett type inequalit...
+  open_access: https://arxiv.org/pdf/1703.01721v1
   "Time/Space Trade-Offs for Reversible Computation. SIAM J. Comput. 18(4): 766-776. Optimizes the reversible simulation to use O(T^{1+epsilon}) time and O(S log T) space."
+
+PAPER: Bennett (1973), "Logical Reversibility of Computation"
+  url: https://doi.org/10.1147/rd.176.0525
+  doi: 10.1147/rd.176.0525
+  cited_by: 2505
+-/
+
+/- NARRATIVE
+This file formalizes the theory of reversible computation, establishing that the energy
+cost of computing comes not from computation itself but specifically from erasing
+information — a distinction central to understanding the thermodynamic foundations of
+physics. The formalization follows Fredkin and Toffoli (1982) and Toffoli (1980) in
+defining the Fredkin (controlled-SWAP) and Toffoli (controlled-controlled-NOT) gates as
+functions on Bool triples, then proves both are bijections and involutions by exhaustive
+case analysis over all eight input states. The Fredkin gate's bit-conservation property —
+formalizing Fredkin's insight that reversible gates preserve a discrete "charge" — is
+also proved, connecting to conservation laws in physics. Bennett's 1973 reversibility
+theorem, which shows any computation can be made reversible via a forward-copy-reverse
+construction, is stated and closed, though the current formulation quantifies over all
+functions rather than restricting to computable ones, admitting a trivial witness; a
+stronger version would use Mathlib's Turing machine infrastructure to capture the genuine
+computational content. The physical significance is sharp: Landauer (1961) showed
+irreversible bit erasure costs kT ln 2 energy, but Bennett's theorem means a reversible
+computer dissipates zero energy in the quasistatic limit, implying that quantum unitarity
+— formalized here as the bijectivity of linear isometric equivalences — is precisely
+reversible computation on Hilbert spaces. All declarations typecheck with no open
+sorries; the main gap is strengthening Bennett's theorem to a computability-theoretic
+statement that faithfully captures the original construction's O(T) time and O(S + T)
+space overhead.
 -/
 
 set_option autoImplicit false

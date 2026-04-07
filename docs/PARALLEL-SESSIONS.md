@@ -26,6 +26,12 @@ Read only when orchestrating a parallel session.
 
 **Why this is safe:** One session number, one journal, one `make end`, one `.sorry-db` update. Sub-agents are partitioned by file — no two agents touch the same `.lean` file — so merges are always conflict-free.
 
+## Scaling Limits
+
+- **4-6 agents is the sweet spot.** 8+ agents hit API rate limits (session 150: 8/12 throttled).
+- **Never mix infrastructure and proof agents.** Dashboard/docs agents context-switch and bleed proof velocity.
+- **Build cache is critical.** Worktree setup copies `.lake/` via btrfs reflink — without this, each agent recompiles Mathlib (~2 hours).
+
 ## How to Run
 
 1. **Start:** `make parallel` (or `make parallel AGENTS=6`)
@@ -126,7 +132,8 @@ Parallel proof session targeting N sorrys across M files
    | 1 | SpectralTheorem.lean | 3 | 2 | 1 | 0 |
    | 2 | FockSpace.lean | 2 | 2 | 0 | 0 |
 
-7. **Run the Autonomous Close-Out Protocol** (see `docs/SESSION-PROTOCOL.md`).
+7. **Run `/proof-session-end` skill** — automates steps 1-6 above (merge, build, audit, sync, journal). Invoke after all sub-agents have returned.
+8. **Run the Autonomous Close-Out Protocol** (see `docs/SESSION-PROTOCOL.md`).
 
 ## Key Files
 
@@ -134,6 +141,13 @@ Parallel proof session targeting N sorrys across M files
 - `scripts/assign-targets.py` — partitions targets by file for agents
 - `scripts/setup-worktree.sh` — called by sub-agents to set up their worktree
 - `scripts/emit.sh` — works from worktrees (sub-agents emit directly)
+- `.claude/skills/proof-session-end/SKILL.md` — automates post-parallel checklist (merge, build, audit, sync)
+
+## Known Pitfalls
+
+- **Worktree merges can silently lose code.** When merging multiple worktree branches, git's three-way merge occasionally drops changes from earlier phases if later branches touch adjacent lines. **Always `grep` for critical functions after merge** (e.g., check that proved theorems still exist in the merged result).
+- **Rate limiting at scale.** Semantic Scholar API returns HTTP 429 above ~5 concurrent agents making research calls. Crossref and arXiv are more tolerant.
+- **Stale `.sorry-db` in worktrees.** Each worktree gets a copy of `.sorry-db` at spawn time. If the orchestrator updates `.sorry-db` mid-session, worktree copies are stale. This is fine — the orchestrator does the canonical DB update after merge.
 
 ## Constraints
 
@@ -143,3 +157,9 @@ Parallel proof session targeting N sorrys across M files
 - **Orchestrator runs `make end`.** Sub-agents never run `make end` or `git push`. Sub-agents MUST `git add` and `git commit` their changed `.lean` files in the worktree. Commit message: `"agent: <module> — <summary>"`.
 - **Emit from everywhere.** Sub-agents emit events via `emit.sh`.
 - **Always Opus.** Always use Opus for sub-agents (omit `model` parameter to inherit). Never downgrade to sonnet or haiku for proof work.
+
+## Related Documentation
+
+- **[SESSION-PROTOCOL.md](SESSION-PROTOCOL.md)** — Session lifecycle, `make end` pipeline, journal requirements, database persistence
+- **[AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)** — 22-dimension integrity system, scan deduplication via `.session-scan-stamp`
+- **[ARCHITECTURE.md](ARCHITECTURE.md)** — Directory tree, 8 parallel tracks, knowledge architecture

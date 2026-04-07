@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-04T20:52:57.246994",
+  "generated": "2026-04-07T10:37:11.218259",
   "stats": {
     "total_findings": 26,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 4,
     "weak": 0,
     "low": 0,
-    "files_audited": 142,
+    "files_audited": 148,
     "files_with_findings": 14,
-    "files_clean": 128,
+    "files_clean": 134,
     "integrity_avg": 92
   },
   "findings": [
@@ -19,7 +19,7 @@
       "type": "true-placeholder",
       "fix": "add_smooth_rep_condition",
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 106,
+      "line": 107,
       "declaration": "LieGroupRep"
     },
     {
@@ -50,7 +50,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2675,
+      "line": 2679,
       "declaration": "functionalCalculus_polynomial"
     },
     {
@@ -124,28 +124,28 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 494,
+      "line": 495,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 496,
+      "line": 497,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 498,
+      "line": 499,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 500,
+      "line": 501,
       "declaration": "grand_unified_bootstrap"
     },
     {
@@ -219,6 +219,26 @@
       "phase": 2,
       "integrity": 90,
       "findings": 1,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+      "id": "so_connectivity",
+      "label": "SO(n) Connectivity & Simplicity",
+      "phase": 2,
+      "integrity": 48,
+      "findings": 5,
+      "contagion": 3,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
+      "id": "special_orthogonal",
+      "label": "Special Orthogonal Groups",
+      "phase": 2,
+      "integrity": 100,
+      "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
     },
@@ -331,6 +351,26 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
+      "id": "hille_yosida",
+      "label": "Hille-Yosida Theorem",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-04"
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "id": "pvm_integration",
+      "label": "PVM Integration",
+      "phase": 1,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-04-04"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/Semigroup.lean",
@@ -513,6 +553,16 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Foundations/ItFromBit/Compiler.lean",
+      "id": "bf_compiler",
+      "label": "BF Compiler",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
       "id": "bf_gap_correctness",
       "label": "Gap Correctness",
@@ -554,6 +604,16 @@
       "file": "PhysProof/Foundations/ItFromBit/ItFromBit.lean",
       "id": "bf_it_from_bit",
       "label": "It from Bit",
+      "phase": 0,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0,
+      "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/RegisterMachine.lean",
+      "id": "register_machine",
+      "label": "Register Machine",
       "phase": 0,
       "integrity": 100,
       "findings": 0,
@@ -1322,7 +1382,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-04-04"
+      "auditDate": "2026-04-07"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -1407,7 +1467,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-04-04"
+      "auditDate": "2026-04-07"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",

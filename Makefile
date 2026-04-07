@@ -319,6 +319,8 @@ clean:
 sorry-list: ; @python3 scripts/update-sorry.py --list
 sorry-ready: ; @python3 scripts/update-sorry.py --list-ready
 scan-references: ; @python3 scripts/scan-references.py
+research: ; @echo "Enriching references from scholarly APIs..." && python3 scripts/enrich-references.py
+research-stats: ; @python3 scripts/enrich-references.py --stats
 narratives: ; @echo "Generating AI narratives..." && python3 scripts/generate-narratives.py
 papers: ; @echo "Generating mathematical papers..." && python3 scripts/generate-papers.py
 diagrams: ; @bash scripts/push-diagrams.sh

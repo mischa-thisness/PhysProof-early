@@ -70,23 +70,58 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 TEXTBOOK: Reed & Simon, Methods of Modern Mathematical Physics Vol. I, Academic Press 1972
   url: https://doi.org/10.1016/B978-0-12-585001-8.X5001-6
+  doi: 10.1016/b978-0-12-585001-8.50004-0
+  cited_by: 5
   "Ch. VIII: unbounded operators on Hilbert spaces; dense domains; closed operators; graph topology; cores"
 
 TEXTBOOK: Schmudgen, Unbounded Self-adjoint Operators on Hilbert Space, Springer 2012
   url: https://doi.org/10.1007/978-94-007-4753-1
+  doi: 10.1007/978-94-007-4753-1_8
   "Ch. 1: basic definitions and properties of unbounded operators; closability; extensions"
 
 TEXTBOOK: Kato, Perturbation Theory for Linear Operators (2nd ed.), Springer 1976
   url: https://doi.org/10.1007/978-3-642-66282-9
+  doi: 10.1007/978-3-662-12678-3_9
+  cited_by: 11
   "Ch. III-IV: closedness, closability, graph norm; perturbation of closed operators"
 
 PAPER: von Neumann, Allgemeine Eigenwerttheorie Hermitescher Funktionaloperatoren, Math. Ann. 102 (1930) 49-131
   url: https://doi.org/10.1007/BF01782338
+  doi: 10.1007/bf01782338
+  cited_by: 368
   "Foundation of unbounded operator theory in Hilbert spaces; closed graph theorem applications"
 
 TEXTBOOK: Weidmann, Linear Operators in Hilbert Spaces, Springer 1980
   url: https://doi.org/10.1007/978-1-4612-6027-1
+  doi: 10.1007/978-1-4612-6027-1
+  cited_by: 679
   "Ch. 4-5: unbounded operators, closed operators, and the graph topology"
+
+PAPER: [Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)
+  url: https://bookstore.ams.org/surv-149
+-/
+
+/- NARRATIVE
+This file formalizes unbounded linear operators on Hilbert spaces, the mathematical
+objects that represent every physical observable in quantum mechanics -- position,
+momentum, energy -- none of which can be modeled as bounded operators on the full space.
+Following the standard treatment in Reed and Simon (Vol. I, Ch. VIII) and Schmudgen (Ch.
+1), the formalization defines an unbounded operator as a dense domain submodule paired
+with a linear map into the ambient Hilbert space, then builds the core apparatus: the
+operator graph as a submodule of H x H, closedness (graph is topologically closed),
+closability (the closure of the graph remains single-valued), cores (dense subdomains
+whose closure recovers the full operator), extensions, and restriction. The key theorem
+proves operator extensionality -- two operators with equal graphs are equal -- via a
+three-stage argument that lifts set-level domain equality through Submodule equality and
+then matches values pointwise using graph membership, and a second theorem establishes
+that every closed operator is closable by exploiting linearity to show T(0) = 0. In
+experimental physics, this infrastructure is invisible but load-bearing: every
+self-adjoint Hamiltonian generating time evolution, every spectral decomposition
+measuring energy levels, and every scattering amplitude computed from resolvent operators
+presupposes a rigorous domain theory for unbounded operators. The file is fully proved
+with zero open sorries, and an assert_no_sorry regression guard locks this status; it
+serves as the foundation layer that the adjoint, spectral, and semigroup theories all
+depend on for the eventual formalization of the Yang-Mills Hamiltonian and its mass gap.
 -/
 
 noncomputable section

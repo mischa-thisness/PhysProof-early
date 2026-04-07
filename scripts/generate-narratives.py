@@ -5,6 +5,11 @@ Uses Claude Opus 4.6 to produce layered scientific narratives connecting each
 formalization file to its cited research. Reads .references-db and .sorry-db,
 outputs .narratives-db JSON with cached narratives.
 
+Note: .narratives-db is ephemeral (gitignored). Narratives also live in
+Lean source files as /- NARRATIVE -/ blocks (the canonical source).
+This script generates the cache; scan-references.py can also extract
+narratives from Lean source files.
+
 Follows the scan-references.py pattern: atomic JSON write, progress output.
 
 Usage:

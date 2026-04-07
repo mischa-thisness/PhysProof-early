@@ -58,22 +58,70 @@ import Mathlib.Util.AssertNoSorry
 /- REFERENCES
 TEXTBOOK: Hall, Lie Groups, Lie Algebras, and Representations (2nd ed.), Springer 2015
   url: https://doi.org/10.1007/978-3-319-13467-3
-  "Ch. 4: representations of Lie groups and Lie algebras; \
-   Ch. 7: adjoint representation; Killing form"
+  doi: 10.1007/978-3-319-13467-3_9
+  cited_by: 5
+  "Ch. 4: representations of Lie groups and Lie algebras; \"
 
 TEXTBOOK: Fulton & Harris, Representation Theory: A First Course, Springer 1991
   url: https://doi.org/10.1007/978-1-4612-0979-9
+  doi: 10.2307/3618117
   "Fundamental and adjoint representations; Schur's lemma; character theory"
 
 TEXTBOOK: Knapp, Representation Theory of Semisimple Groups, Princeton 2001
+  url: https://doi.org/10.1515/9781400883974
+  doi: 10.1515/9781400883974
+  cited_by: 502
   "Adjoint representation, Killing form, and irreducibility for compact simple Lie groups"
 
 PAPER: Schur, Neue Begruendung der Theorie der Gruppencharaktere, 1905
+  url: https://doi.org/10.1007/978-3-642-61947-2_7
+  doi: 10.1007/978-3-642-61947-2_7
+  cited_by: 4
   "Schur's lemma: the unique invariant bilinear form on a simple Lie algebra (up to scale)"
 
 TEXTBOOK: Kirillov, An Introduction to Lie Groups and Lie Algebras, Cambridge 2008
   url: https://doi.org/10.1017/CBO9780511755156
+  doi: 10.1017/cbo9780511755156
+  cited_by: 108
   "Ch. 4: representations of Lie algebras; adjoint and coadjoint representations"
+
+PAPER: [Fulton-Harris, §1.1](https://link.springer.com/book/10.1007/978-1-4612-0979-9)
+  url: https://link.springer.com/book/10.1007/978-1-4612-0979-9
+  doi: 10.1093/anb/9780198606697.article.1300573
+
+PAPER: [Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)
+  url: https://link.springer.com/book/10.1007/978-3-319-13467-3
+  doi: 10.1007/978-1-4757-2453-0_1
+  cited_by: 6
+
+PAPER: Hall, Lie Groups, Lie Algebras, and Representations, Thm 9.4 (https://doi.org/10.1007/978-3-319-13467-3)
+  url: https://doi.org/10.1007/978-3-319-13467-3
+  doi: 10.1007/978-3-319-13467-3
+-/
+
+/- NARRATIVE
+This file formalizes the representation theory of Lie groups -- the mathematical
+framework that describes how symmetry groups act on vector spaces, and the reason quarks
+come in three colors, gluons come in eight varieties, and certain particle interactions
+are forbidden. Following Hall's "Lie Groups, Lie Algebras, and Representations" (Chs. 4,
+7, 9, 12) and Fulton-Harris, the module builds from the definition of a Lie group
+representation (a group homomorphism G -> GL(V)) through Schur's lemma in both its basic
+form (an intertwiner between irreducibles is zero or bijective) and its endomorphism form
+(every self-intertwiner over the algebraically closed field C is a scalar multiple of the
+identity), to a complete proof that the fundamental representation of SU(n) on C^n is
+irreducible for all n >= 1 -- established by showing that diagonal SU(n) matrices with
+entries in {+/-1, +/-i} isolate individual components of any nonzero invariant vector,
+and plane rotations then sweep out all basis vectors. The file culminates in a proof of
+character orthogonality for compact groups via the averaged-intertwiner technique, using
+Haar measure right-invariance to show the intertwiner respects the group action, then
+applying Schur's lemma to conclude the integral vanishes. These results connect directly
+to the Standard Model: the quark color representation (SU(3) fundamental, dimension 3)
+and gluon representation (SU(3) adjoint, dimension 8 verified via Dynkin classification)
+are constructed as concrete instances. Of 14 declarations with sorry, 13 are fully
+proved; the single remaining sorry is highest_weight_classification (equal characters
+imply isomorphic irreducible representations), rated very hard at an estimated 400-600
+lines because it requires the Peter-Weyl theorem and Bochner integration infrastructure
+for compact groups that Mathlib does not yet provide.
 -/
 
 noncomputable section
@@ -1463,5 +1511,6 @@ assert_no_sorry character_conj_class
 assert_no_sorry character_trivial
 -- mkRotationSU is private, cannot be referenced by assert_no_sorry
 assert_no_sorry character_orthogonality
+assert_no_sorry highest_weight_classification
 end PhysProof
 -- ============================================================

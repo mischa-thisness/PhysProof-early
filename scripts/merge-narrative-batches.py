@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Merge narrative batch files (.narr-batch-N.json) into .narratives-db and .references-db"""
+"""Merge narrative batch files (.narr-batch-N.json) into .narratives-db and .references-db
+
+Both output files are ephemeral (gitignored). Canonical source is Lean /- NARRATIVE -/ and /- REFERENCES -/ blocks."""
 
 import json
 import os
