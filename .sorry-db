@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-07T12:51:07.184226",
+  "generated": "2026-04-07T13:36:00.592228",
   "stats": {
-    "total": 111,
-    "total_sorry_tokens": 144,
-    "done": 541,
+    "total": 112,
+    "total_sorry_tokens": 145,
+    "done": 540,
     "vacuous": 0,
-    "ready": 109,
+    "ready": 110,
     "blocked": 0,
     "stuck": 2,
     "in_progress": 0,
@@ -23,10 +23,10 @@
         "done_tokens": 123
       },
       "2": {
-        "open": 14,
-        "done": 133,
-        "open_tokens": 14,
-        "done_tokens": 133
+        "open": 15,
+        "done": 132,
+        "open_tokens": 15,
+        "done_tokens": 132
       },
       "3": {
         "open": 26,
@@ -2374,9 +2374,9 @@
       "name": "theorem highest_weight_classification",
       "kind": "theorem",
       "decl_name": "highest_weight_classification",
-      "status": "done",
+      "status": "open",
       "difficulty": "very-hard",
-      "sorry_count": 0,
+      "sorry_count": 1,
       "description": "",
       "strategy": "The proof uses the Peter-Weyl theorem and the fact that characters separate",
       "reference": "Hall, Lie Groups, Lie Algebras, and Representations, Thm 9.4 (https://doi.org/10.1007/978-3-319-13467-3)",
@@ -20359,13 +20359,16 @@
       "kind": "theorem",
       "decl_name": "annihilationComponent_adjoint",
       "status": "open",
-      "difficulty": "medium",
+      "difficulty": "mathlib-blocker",
       "sorry_count": 1,
       "description": "The annihilation component is the adjoint of the creation component: \u27e8creationComponent f n \u03c8, \u03c6\u27e9_{S^(n+1)} = \u27e8\u03c8, annihilationComponent f n \u03c6\u27e9_{S^n}  This is the fundamental adjointness relation betwe",
       "strategy": "Direct computation using the inner product formulas on",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
       "estimated_lines": 0,
-      "blocked_by": [],
+      "blocked_by": [
+        "bosonSymInner",
+        "bosonSectorCore"
+      ],
       "blocks": [
         "digital_physics",
         "free_field"
@@ -20455,13 +20458,16 @@
       "kind": "theorem",
       "decl_name": "creation_adjoint",
       "status": "open",
-      "difficulty": "medium",
+      "difficulty": "mathlib-blocker",
       "sorry_count": 1,
       "description": "The creation operator is the adjoint of the annihilation operator: \u27e8a\u2020(f)\u03a6, \u03a8\u27e9 = \u27e8\u03a6, a(f)\u03a8\u27e9 for all \u03a6, \u03a8 in appropriate domains.  This follows from the sector-level adjointness `annihilationComponent_",
       "strategy": "Unfold inner product as \u2211'\u2099 \u27e8(a\u2020(f)\u03a6)\u2099, \u03a8\u2099\u27e9, rearrange using",
       "reference": "Reed & Simon Vol. II, Ch. X.7",
       "estimated_lines": 0,
-      "blocked_by": [],
+      "blocked_by": [
+        "bosonSymInner",
+        "bosonSectorCore"
+      ],
       "blocks": [
         "digital_physics",
         "free_field"
@@ -20487,13 +20493,16 @@
       "kind": "theorem",
       "decl_name": "ccr",
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "mathlib-blocker",
       "sorry_count": 1,
       "description": "**Canonical Commutation Relations (CCR):** [a(f), a\u2020(g)] = \u27e8f, g\u27e9 \u00b7 I   for f, g \u2208 h.  This is the fundamental algebraic relation of bosonic quantum field theory. It encodes the Heisenberg uncertainty",
       "strategy": "Construct the symmetric tensor algebra (Fock space) over the one-particle Hilbert space. Define creation/annihilation operators and verify CCR/CAR constraints.",
       "reference": "[Reed & Simon Vol. I, \u00a7VIII.5](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
       "estimated_lines": 0,
-      "blocked_by": [],
+      "blocked_by": [
+        "bosonSymInner",
+        "bosonSectorCore"
+      ],
       "blocks": [
         "digital_physics",
         "free_field"
@@ -20645,13 +20654,16 @@
       "kind": "theorem",
       "decl_name": "car",
       "status": "open",
-      "difficulty": "medium",
+      "difficulty": "mathlib-blocker",
       "sorry_count": 1,
       "description": "**Canonical Anti-Commutation Relations (CAR):** {c(f), c\u2020(g)} = \u27e8f, g\u27e9 \u00b7 I   for f, g \u2208 h.  This is the fundamental algebraic relation of fermionic quantum field theory. It encodes the Pauli exclusion",
       "strategy": "Construct the symmetric tensor algebra (Fock space) over the one-particle Hilbert space. Define creation/annihilation operators and verify CCR/CAR constraints.",
       "reference": "[Reed & Simon Vol. II: Fourier Analysis, Self-Adjointness](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
       "estimated_lines": 0,
-      "blocked_by": [],
+      "blocked_by": [
+        "bosonSymInner",
+        "bosonSectorCore"
+      ],
       "blocks": [
         "digital_physics",
         "free_field"
@@ -21436,14 +21448,15 @@
       "kind": "theorem",
       "decl_name": "ccr",
       "status": "done",
-      "difficulty": "easy",
+      "difficulty": "mathlib-blocker",
       "sorry_count": 0,
       "description": "The annihilation operator a = (x\u0302 + ip\u0302) / \u221a2.  a|n\u27e9 = \u221an |n\u22121\u27e9 (and a|0\u27e9 = 0).",
       "strategy": "Construct the symmetric tensor algebra (Fock space) over the one-particle Hilbert space. Define creation/annihilation operators and verify CCR/CAR constraints.",
       "reference": "[Reed & Simon Vol. I, \u00a7VIII.5](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
       "estimated_lines": 0,
       "blocked_by": [
-        "hilbert_qm"
+        "bosonSymInner",
+        "bosonSectorCore"
       ],
       "blocks": [
         "digital_physics"
@@ -25245,8 +25258,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "done",
-      "sorry_count": 0
+      "status": "blocked",
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
@@ -33678,8 +33691,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 430
-  }
+  ]
 }

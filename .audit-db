@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-07T10:37:11.218259",
+  "generated": "2026-04-07T13:36:01.131958",
   "stats": {
     "total_findings": 26,
     "critical": 0,
@@ -19,7 +19,7 @@
       "type": "true-placeholder",
       "fix": "add_smooth_rep_condition",
       "file": "PhysProof/Algebra/LieGroup/Representations.lean",
-      "line": 107,
+      "line": 155,
       "declaration": "LieGroupRep"
     },
     {
@@ -28,14 +28,14 @@
       "type": "true-placeholder",
       "fix": "add_characteristic_function_identity",
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 140,
+      "line": 207,
       "declaration": "GaussianMeasure"
     },
     {
       "severity": "high",
       "type": "statement-bug",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 210,
+      "line": 270,
       "declaration": "constructSpectralPVM"
     },
     {
@@ -43,31 +43,31 @@
       "type": "false-statement",
       "target": "constructSpectralPVM_domain_eq",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 592,
+      "line": 652,
       "declaration": "id"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2679,
+      "line": 2739,
       "declaration": "functionalCalculus_polynomial"
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
-      "line": 122,
+      "line": 160,
       "declaration": "PrefixFreeSet"
     },
     {
       "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
-      "line": 209,
+      "line": 235,
       "declaration": "Constructor"
     },
     {
       "severity": "MEDIUM",
       "type": "true-placeholder",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 128,
+      "line": 163,
       "declaration": "LieAlgValued1Form"
     },
     {
@@ -76,118 +76,118 @@
       "type": "true-placeholder",
       "fix": "add_smooth_2form_condition",
       "file": "PhysProof/Geometry/FiberBundle/Curvature.lean",
-      "line": 181,
+      "line": 247,
       "declaration": "LieAlgValued2Form"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 201,
+      "line": 237,
       "declaration": "gauge_invariance_is_exact"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 234,
+      "line": 270,
       "declaration": "wilsonAction_classical_limit"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
-      "line": 387,
+      "line": 423,
       "declaration": "os1VanishingRate_tendsto_zero"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1145,
+      "line": 1220,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1147,
+      "line": 1222,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1149,
+      "line": 1224,
       "declaration": "freeScalarField_twoPoint"
     },
     {
       "file": "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
-      "line": 672,
+      "line": 719,
       "declaration": "it_from_bit_not_LHV"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 495,
+      "line": 506,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 497,
+      "line": 508,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 499,
+      "line": 510,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 501,
+      "line": 512,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 995,
+      "line": 1101,
       "declaration": "lattice_to_wightman"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 558,
+      "line": 592,
       "declaration": "ym_wightman_from_os"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 358,
+      "line": 397,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 360,
+      "line": 399,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 362,
+      "line": 401,
       "declaration": "yang_mills_it_from_bit"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 364,
+      "line": 403,
       "declaration": "yang_mills_it_from_bit"
     }
   ],

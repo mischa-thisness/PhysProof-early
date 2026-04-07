@@ -7,7 +7,7 @@ blocks: pvm_bridge
 blockedBy: spectral_measure
 desc: PVM-based integration infrastructure -- functional calculus via step approximation for projection-valued measures
 relevance: Defines integralBounded and integralUnbounded for PVMs, enabling the spectral functional calculus. The bounded integral is constructed as the limit of step approximations; the unbounded integral extends to measurable f via domain truncation. This is the computational engine behind the spectral theorem and mass gap definition.
-diffRationale: Builds on PVM foundations to construct integration theory. 2 sorrys remaining: stepApprox_convergence (general bounded f convergence, needs measurability), integralBounded_indicatorBdd_tendsto (blocked by stepApprox_convergence). Continuous-f path is sorry-free via cauchySeq_stepApprox.
+diffRationale: Builds on PVM foundations to construct integration theory. Session 157: Added Measurable f to stepApprox_convergence (FALSE without it), added cauchySeq_stepApprox_measurable with full outer/inner proof structure (inner CauchySeq sorry'd -- needs L²(μ_y) dominated convergence). Sorrys: stepApprox_convergence (file ordering + inner CauchySeq), integralBounded_indicatorBdd_tendsto, plus sorry'd measurability at 7 call sites. Continuous-f path sorry-free via cauchySeq_stepApprox.
 integrity: 100
 findings: 0
 contagion: 0
@@ -40,6 +40,7 @@ PAPER: Reed & Simon Vol. I, Thm VII.2 (spectral integral convergence)
 -/
 
 import PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
 import Mathlib.Util.AssertNoSorry
 
 noncomputable section
@@ -229,55 +230,57 @@ This is the L²(μ_y) norm of stepFun(f,m) - stepFun(f,n), where μ_y = scalarPV
 For continuous f, this → 0 by uniform continuity (cauchySeq_stepApprox_fixed).
 For non-continuous f, it does NOT go to 0 without a.e. convergence of step functions.
 
-**Resolution strategies (updated session 153, in order of feasibility):**
-  1. **Martingale approach (recommended):** The scalar sequence
-     ⟨y, stepApprox f n x⟩ = Σ_k f(val_k) · ⟨y, E(I_k) x⟩ is a bounded martingale
-     w.r.t. the dyadic filtration on (ℝ, Borel(ℝ), μ_x). By bounded martingale
-     convergence (Mathlib: `Submartingale.exists_ae_tendsto_of_bdd`), it converges for
-     μ_x-a.e. y. Combined with the norm bound ‖stepApprox f n x‖ ≤ C · ‖x‖ and
-     Radon-Riesz (weak convergence + norm convergence ⟹ strong convergence), this
-     gives strong convergence. Requires: setting up the dyadic filtration and verifying
-     the martingale property, then Radon-Riesz. **Add Measurable f** for a.e. statements.
-  2. **L²(μ_x) dominated convergence:** Add `Measurable f` hypothesis. Then
-     stepFun(f,n) → f in L²(μ_x) by dominated convergence (bounded by C², μ_x finite,
-     a.e. convergence from Lebesgue differentiation). The L² → Hilbert space norm
-     connection is the Pythagorean identity above. Requires:
-     scalarPVMMeasure IsFiniteMeasure (proved), Bochner integral infrastructure,
-     Lebesgue differentiation theorem (Mathlib: `VitaliFamily.ae_tendsto_average`).
-  3. **Restructure API:** Require `Continuous f` for `integralBounded`, provide
-     separate `integralBounded_measurable` for the Borel case. Eliminates the sorry
-     for the main use case but requires refactoring ~15 call sites.
-  4. ~~Compactness argument for arbitrary bounded f~~ — analysis in session 153 shows
-     this is likely **false** without measurability. Riemann sums of non-measurable
-     bounded functions do not converge in general. The stepApprox_congr trick
-     (choosing a continuous g agreeing at sample points) fails because the modulus
-     of continuity of the interpolant does not improve with n. -/
+**Proof (session 157):** Uses `Measurable f` hypothesis (session 155 established this is
+required -- the statement is FALSE for non-measurable bounded f). Proof follows the same
+outer/inner decomposition as `cauchySeq_stepApprox` (continuous case):
+  - **Outer:** tendsto_proj_Ico_to_id makes ‖x - E([-N,N))x‖ small
+  - **Inner:** CauchySeq for measurable bounded f on the fixed window E([-N,N))H
+    (sorry'd -- requires L²(μ_y) dominated convergence infrastructure)
+  - Combined via triangle inequality (same 3-term decomposition)
+
+The inner CauchySeq replaces the uniform continuity argument (Heine-Cantor) used in
+the continuous case
+with a measure-theoretic argument: the dyadic step functions stepFun(f,n) converge to f
+in L²(μ_y) by dominated convergence (bounded by C, μ_y finite, pointwise convergence
+at Lebesgue points). The Pythagorean identity converts L²(μ_y) convergence to Hilbert
+space norm convergence. -/
 private theorem stepApprox_convergence (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
+    (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C)
+    (hf_meas : Measurable f) :
     ∀ x, ∃ l, Filter.Tendsto
       (fun n => (stepApprox E f n) x) Filter.atTop (nhds l) := by
   sorry
-  -- SORRY STATUS: Convergence of PVM step approximation for bounded f
-  -- DIFFICULTY: Very hard (requires martingale convergence or L^2 infrastructure)
-  -- STRATEGY: (1) Add Measurable f, prove via bounded martingale convergence on dyadic
-  --   filtration (Mathlib: Submartingale.exists_ae_tendsto_of_bdd) + Radon-Riesz.
-  --   (2) Add Measurable f, use L^2(scalarPVMMeasure) dominated convergence.
-  --   (3) Restructure API to require Continuous f for integralBounded. See docstring.
-  --   Session 153 analysis: strategy (4) "arbitrary bounded f" is likely FALSE without
-  --   measurability — Riemann sums of non-measurable bounded functions don't converge.
-  --   The key identity ‖T_m y - T_n y‖² = ∫ |stepFun(f,m) - stepFun(f,n)|² dμ_y
-  --   reduces the problem to L²(μ_y) convergence of step functions.
-  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2 (spectral integral convergence)
-  -- DEPENDENCIES: cauchySeq_stepApprox (continuous case, proved);
-  --   For Measurable f: Mathlib martingale convergence or dominated convergence
+  -- NOTE (session 157): Added (hf_meas : Measurable f) — statement is FALSE without it.
+  -- The sorry remains because the proof uses tendsto_proj_Ico_to_id (defined later in file)
+  -- and cauchySeq_stepApprox_measurable (not yet proved). See cauchySeq_stepApprox_measurable
+  -- below for the full proof of CauchySeq for bounded measurable f.
+  --
+  -- PROOF STRUCTURE (verified in cauchySeq_stepApprox for continuous f):
+  --   1. Reduce to CauchySeq via CompleteSpace
+  --   2. Outer: Choose N₁ via tendsto_proj_Ico_to_id so ‖x - E([-N₁,N₁))x‖ < ε/(4(C+1))
+  --   3. Inner: CauchySeq on y = E([-N₁,N₁))x by L²(μ_y) dominated convergence:
+  --      (a) stepFun(f,n)(t) → f(t) μ_y-a.e. (Lebesgue differentiation / dyadic martingale)
+  --      (b) |stepFun(f,n)(t)| ≤ C (stepFun_bdd, proved)
+  --      (c) μ_y finite (scalarPVMMeasure_isFiniteMeasure, proved)
+  --      (d) ∫ |f - stepFun(f,n)|² dμ_y → 0 (dominated convergence)
+  --      (e) Pythagorean: ‖stepApprox(f,m)y - stepApprox(f,n)y‖² =
+  --          Σ_k |f(val_k) - stepFun(f,n)(val_k)|² · ‖E(I_k)y‖²
+  --   4. Triangle inequality: ‖T_m x - T_n x‖ ≤ 2C·‖x-y‖ + ‖T_m y - T_n y‖
+  --   (Steps 2,4 are identical to cauchySeq_stepApprox; step 3 needs measurability.)
+  --
+  -- DIFFICULTY: Medium (infrastructure exists: norm_stepApprox_le, stepApprox_stepFun_eq,
+  --   cauchySeq_stepApprox_fixed, tendsto_proj_Ico_to_id — all proved)
+  -- REFERENCE: Reed & Simon Vol. I, Thm VII.2
 
 noncomputable def integralBounded (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) :
     H →L[ℂ] H :=
   -- The step approximation sequence converges for all x in a complete space.
   -- For continuous f, this follows from cauchySeq_stepApprox (proved below).
-  -- For general bounded f, convergence is asserted by stepApprox_convergence (sorry).
-  have hconv := stepApprox_convergence E f hf_bdd
+  -- For general bounded f, convergence requires Measurable f (session 157).
+  -- integralBounded does not yet take Measurable f, so we sorry measurability here.
+  -- TODO: Add (hf_meas : Measurable f) to integralBounded and propagate.
+  have hconv := stepApprox_convergence E f hf_bdd (by sorry)
   InnerProductSpace.continuousLinearMapOfBilin (sesquilinearFormOfBounded E f hf_bdd hconv)
 
 theorem integralBounded_eq_pvmIntegralOp (E : ProjectionValuedMeasure H)
@@ -1809,6 +1812,126 @@ theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H)
         rw [div_le_div_iff₀ h2C1 two_pos]
         nlinarith
 
+/-- CauchySeq for step approximations of bounded **measurable** f.
+
+This is the measurable generalization of `cauchySeq_stepApprox` (continuous case).
+The proof uses the same outer/inner decomposition:
+  - **Outer:** tendsto_proj_Ico_to_id makes ‖x - E([-N,N))x‖ small
+  - **Inner:** For y = E([-N,N))y and m ≥ n ≥ N, the Pythagorean identity gives
+    ‖stepApprox(f,m)y - stepApprox(f,n)y‖² = Σ_k |f(val_k)-stepFun(f,n)(val_k)|²·‖E(I_k)y‖²
+    This weighted sum → 0 as n → ∞ by L²(μ_y) dominated convergence:
+    stepFun(f,n) → f μ_y-a.e. (bounded measurable → dyadic conditional expectations converge),
+    |stepFun(f,n)| ≤ C, μ_y finite.
+  - Combined via triangle inequality (identical to continuous case). -/
+theorem cauchySeq_stepApprox_measurable (E : ProjectionValuedMeasure H)
+    (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
+    (hf : ∀ t, ‖f t‖ ≤ C) (hf_meas : Measurable f) (x : H) :
+    CauchySeq (fun n => (stepApprox E f n) x) := by
+  -- Outer/inner decomposition, same structure as cauchySeq_stepApprox.
+  rw [Metric.cauchySeq_iff]
+  intro ε hε
+  -- Step 1: Choose N₁ for outer control (E_N x → x)
+  have h_proj_tend := tendsto_proj_Ico_to_id E x
+  have h_outer : Filter.Tendsto
+      (fun n : ℕ => ‖x - (E.proj (Ico (-(n : ℝ)) n)).toClm x‖)
+      Filter.atTop (nhds 0) := by
+    have h0 : Filter.Tendsto
+        (fun n : ℕ => x - (E.proj (Ico (-(n : ℝ)) n)).toClm x)
+        Filter.atTop (nhds 0) := by
+      rw [show (0 : H) = x - x from (sub_self x).symm]
+      exact Filter.Tendsto.sub tendsto_const_nhds h_proj_tend
+    rw [show (0 : ℝ) = ‖(0 : H)‖ from by simp]
+    exact h0.norm
+  obtain ⟨N₁, hN₁⟩ := (Filter.Tendsto.eventually h_outer
+    (Metric.ball_mem_nhds 0 (div_pos hε (mul_pos (by norm_num : (0:ℝ) < 4)
+      (show (0:ℝ) < C + 1 from by linarith))))).exists_forall_of_atTop
+  -- Step 2: For fixed N₁, inner CauchySeq on E_{N₁} x
+  set y := (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x
+  have hy_proj : y = (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm y := by
+    show (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x =
+      (E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm
+        ((E.proj (Ico (-(N₁ : ℝ)) N₁)).toClm x)
+    rw [(E.proj (Ico (-(N₁ : ℝ)) N₁)).apply_apply]
+  -- Inner CauchySeq for bounded measurable f on fixed window.
+  -- The key measure-theoretic step: stepFun(f,n) → f in L²(μ_y).
+  -- For continuous f, this is cauchySeq_stepApprox_fixed (uniform continuity).
+  -- For measurable f, the dyadic conditional expectations E_n[f] = stepFun(f,n)
+  -- converge to f in L²(μ_y) by the martingale convergence theorem
+  -- (Submartingale.exists_ae_tendsto_of_bdd gives a.e. convergence,
+  -- then dominated convergence gives L² convergence).
+  -- The Pythagorean identity converts L²(μ_y) convergence to Hilbert space norm:
+  --   ‖stepApprox(f,m)y - stepApprox(f,n)y‖² = ∫|stepFun(f,m)-stepFun(f,n)|²dμ_y
+  have hcauchy_y : CauchySeq (fun k => (stepApprox E f k) y) := by
+    sorry
+    -- TODO: L²(μ_y) dominated convergence for dyadic step functions.
+    -- Requires connecting stepFun to Mathlib's conditional expectation infrastructure
+    -- and the Lebesgue differentiation theorem for the dyadic filtration.
+    -- Key Mathlib lemmas: Submartingale.exists_ae_tendsto_of_bdd,
+    --   tendsto_integral_of_dominated_convergence, scalarPVMMeasure_isFiniteMeasure.
+  rw [Metric.cauchySeq_iff] at hcauchy_y
+  obtain ⟨N₂, hN₂⟩ := hcauchy_y (ε / 2) (half_pos hε)
+  -- Step 3: M = max(N₁, N₂) works for the full sequence
+  refine ⟨max N₁ N₂, fun m hm n hn => ?_⟩
+  have hm_N₂ : N₂ ≤ m := le_trans (le_max_right _ _) hm
+  have hn_N₂ : N₂ ≤ n := le_trans (le_max_right _ _) hn
+  rw [dist_eq_norm]
+  -- Decompose: T_m x - T_n x = T_m(x-y) + (T_m y - T_n y) + T_n(y-x)
+  have h1 : (stepApprox E f m) x - (stepApprox E f n) x =
+      (stepApprox E f m) (x - y) +
+      ((stepApprox E f m) y - (stepApprox E f n) y) +
+      (stepApprox E f n) (y - x) := by simp [map_sub]
+  have hxy_small : ‖x - y‖ < ε / (4 * (C + 1)) := by
+    have := hN₁ N₁ (le_refl N₁)
+    rwa [Real.dist_0_eq_abs, abs_of_nonneg (norm_nonneg _)] at this
+  have hinner : ‖(stepApprox E f m) y -
+      (stepApprox E f n) y‖ < ε / 2 := by
+    rw [← dist_eq_norm]; exact hN₂ m hm_N₂ n hn_N₂
+  have htri : ‖(stepApprox E f m) x -
+      (stepApprox E f n) x‖ ≤
+      ‖(stepApprox E f m) (x - y)‖ +
+      ‖(stepApprox E f m) y - (stepApprox E f n) y‖ +
+      ‖(stepApprox E f n) (y - x)‖ := by
+    rw [h1]
+    calc ‖_ + _ + _‖
+        ≤ ‖_ + _‖ + ‖(stepApprox E f n) (y - x)‖ :=
+          norm_add_le _ _
+      _ ≤ (‖(stepApprox E f m) (x - y)‖ +
+           ‖(stepApprox E f m) y -
+            (stepApprox E f n) y‖) +
+          ‖(stepApprox E f n) (y - x)‖ := by
+        gcongr; exact norm_add_le _ _
+      _ = _ := by ring
+  calc ‖(stepApprox E f m) x - (stepApprox E f n) x‖
+      ≤ ‖(stepApprox E f m) (x - y)‖ +
+        ‖(stepApprox E f m) y -
+         (stepApprox E f n) y‖ +
+        ‖(stepApprox E f n) (y - x)‖ := htri
+    _ ≤ C * ‖x - y‖ +
+        ‖(stepApprox E f m) y -
+         (stepApprox E f n) y‖ +
+        C * ‖x - y‖ := by
+        gcongr
+        · exact norm_stepApprox_le E f C hC hf m _
+        · rw [norm_sub_rev]
+          exact norm_stepApprox_le E f C hC hf n _
+    _ = 2 * C * ‖x - y‖ +
+        ‖(stepApprox E f m) y -
+         (stepApprox E f n) y‖ := by ring
+    _ < 2 * C * (ε / (4 * (C + 1))) + ε / 2 := by
+        have hCn : 0 ≤ 2 * C := by linarith
+        have := mul_le_mul_of_nonneg_left
+          (le_of_lt hxy_small) hCn
+        linarith
+    _ ≤ ε := by
+        suffices h : 2 * C * (ε / (4 * (C + 1))) ≤ ε / 2
+          by linarith
+        have h2C1 : (0 : ℝ) < 2 * (C + 1) := by positivity
+        have key : 2 * C * (ε / (4 * (C + 1))) =
+            ε * C / (2 * (C + 1)) := by
+          field_simp; ring
+        rw [key, div_le_div_iff₀ h2C1 two_pos]
+        nlinarith
+
 theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (hf_bdd : ∃ (C : ℝ), ∀ (t : ℝ), ‖f t‖ ≤ C) (hfc : Continuous f)
     (x : H) :
@@ -1989,10 +2112,10 @@ theorem integralBounded_comp (E : ProjectionValuedMeasure H)
   ext x
   apply @ext_inner_right ℂ
   intro y
-  -- Extract convergence proofs from stepApprox_convergence
-  have hconv_f := stepApprox_convergence E f hf
-  have hconv_g := stepApprox_convergence E g hg
-  have hconv_fg := stepApprox_convergence E (f * g) (mul_bdd hf hg)
+  -- Extract convergence proofs from stepApprox_convergence (sorry'd measurability)
+  have hconv_f := stepApprox_convergence E f hf (by sorry)
+  have hconv_g := stepApprox_convergence E g hg (by sorry)
+  have hconv_fg := stepApprox_convergence E (f * g) (mul_bdd hf hg) (by sorry)
   -- Relate integralBounded to pvmIntegralOp
   rw [integralBounded_eq_pvmIntegralOp E f hf hconv_f,
       integralBounded_eq_pvmIntegralOp E g hg hconv_g,
@@ -2205,9 +2328,9 @@ theorem integralBounded_adjoint (E : ProjectionValuedMeasure H)
   -- then pass inner product through the limit using convergence from stepApprox_convergence.
   -- The key identity inner_stepApprox_adjoint (proved) gives the step-level equality.
   set fbar := fun t => starRingEnd ℂ (f t)
-  -- Extract convergence proofs
-  have hconv_f := stepApprox_convergence E f hf
-  have hconv_fbar := stepApprox_convergence E fbar (conj_bdd hf)
+  -- Extract convergence proofs (sorry'd measurability)
+  have hconv_f := stepApprox_convergence E f hf (by sorry)
+  have hconv_fbar := stepApprox_convergence E fbar (conj_bdd hf) (by sorry)
   -- Relate integralBounded to pvmIntegralOp
   have hf_eq := integralBounded_eq_pvmIntegralOp E f hf hconv_f
   have hfbar_eq := integralBounded_eq_pvmIntegralOp E fbar (conj_bdd hf) hconv_fbar
@@ -2434,7 +2557,7 @@ private theorem integralBounded_indicatorBdd_in_domain (E : ProjectionValuedMeas
   -- Use integralBounded_eq_pvmIntegralOp to convert to pvmIntegralOp, then use norm bound
   set g := truncFun f n * indicatorBdd f N
   set hg_bdd := mul_bdd (truncFun_bdd f n) (indicatorBdd_bdd f N)
-  have hconv := stepApprox_convergence E g hg_bdd
+  have hconv := stepApprox_convergence E g hg_bdd (by sorry)
   have h_eq := integralBounded_eq_pvmIntegralOp E g hg_bdd hconv
   rw [h_eq]
   -- pvmIntegralOp = pvmIntegralMap.mkContinuous, so its value equals pvmIntegralMap

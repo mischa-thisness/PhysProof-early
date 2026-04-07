@@ -922,25 +922,32 @@ theorem OrthogonalProjection.ext_of_diag_inner
   simp only [OrthogonalProjection.mk.injEq]
   exact h_clm
 
-/-- If two PVMs have the same projections on all integer-aligned intervals
-Ico(k, k+1), their step approximations at every level n agree.
+/-- If two PVMs have the same projections on all sets, their step approximations
+at every level n agree.
 
-The step approximation `stepApprox E f n x` is `Σ_{j=-n}^{n-1} f(j) E(Ico(j,j+1)) x`.
-If E₁.proj(Ico(j,j+1)) = E₂.proj(Ico(j,j+1)) for all j, then each term in
-the sum is identical, hence the sums are equal. -/
+The step approximation `stepApprox E f n x` sums `f(val_k) • E(I_k) x` over dyadic
+intervals I_k = [ik/2^n, (ik+1)/2^n). If E₁.proj S = E₂.proj S for all S, then
+each term in the sum is identical, hence the sums are equal.
+
+Note: The hypothesis was strengthened from integer-aligned intervals to all sets
+in session 157. The original integer-aligned hypothesis was insufficient after
+the session 117 refactor changed stepApprox from integer to dyadic partitions.
+The caller (bounded_integrals_agree_of_represents) establishes full PVM equality
+via the Vandermonde + Stieltjes inversion argument. -/
 private theorem stepApprox_eq_of_proj_Ico_eq
     (E₁ E₂ : ProjectionValuedMeasure H)
-    (h_proj : ∀ (k : ℤ), E₁.proj (Ico (k : ℝ) ((k : ℝ) + 1)) =
-                           E₂.proj (Ico (k : ℝ) ((k : ℝ) + 1)))
+    (h_proj : ∀ (S : Set ℝ), E₁.proj S = E₂.proj S)
     (f : ℝ → ℂ) (n : ℕ) (x : H) :
     (E₁.stepApprox f n) x = (E₂.stepApprox f n) x := by
-  sorry
-  -- SORRY STATUS: Needs adaptation to dyadic PVM discretization (session 117 refactor)
-  -- DIFFICULTY: Medium
-  -- STRATEGY: stepApprox now uses 2*n*2^n dyadic intervals. Need to show integer Ico
-  --   projections determine dyadic Ico projections (PVM additivity: E([k/2^n, (k+1)/2^n))
-  --   are sums of sub-interval projections). Then each term in the dyadic sum agrees.
-  -- DEPENDENCIES: stepApprox definition (SpectralMeasure.lean)
+  -- stepApprox E f n = Σ_k f(val_k) • E.proj(Ico(val_k, val_k+1/2^n)).toClm
+  -- Since h_proj says E₁.proj S = E₂.proj S for ALL S, each term agrees.
+  suffices E₁.stepApprox f n = E₂.stepApprox f n by rw [this]
+  simp only [ProjectionValuedMeasure.stepApprox]
+  apply Finset.sum_congr rfl
+  intro k _
+  -- Goal: f(val) • E₁.proj(Ico ...).toClm = f(val) • E₂.proj(Ico ...).toClm
+  -- The scalar f(val) is the same; the projections agree by h_proj.
+  rw [h_proj]
 
 /-- If step approximations agree at every level, integralBounded values agree.
 
@@ -1972,167 +1979,60 @@ private theorem bounded_integrals_agree_of_represents (T : UnboundedOperator H)
     ∀ (x y : H),
       @inner ℂ H _ ((E₁.integralBounded f hf₁) x) y =
       @inner ℂ H _ ((E₂.integralBounded f hf₂) x) y := by
-  -- Step 1: Reduce to showing integer-aligned projections agree.
+  -- Step 1: Reduce to showing all projections agree.
   -- By integralBounded_inner_eq_of_stepApprox_eq, it suffices to show
   -- step approximations agree at every level.
-  -- By stepApprox_eq_of_proj_Ico_eq, it suffices to show projections
-  -- on Ico(k, k+1) agree for all k ∈ ℤ.
-  suffices h_proj : ∀ (k : ℤ),
-      E₁.proj (Ico (k : ℝ) ((k : ℝ) + 1)) =
-      E₂.proj (Ico (k : ℝ) ((k : ℝ) + 1)) by
+  -- By stepApprox_eq_of_proj_Ico_eq, it suffices to show E₁.proj = E₂.proj
+  -- on all Borel sets (since stepApprox uses dyadic intervals after session 117).
+  suffices h_proj : ∀ (S : Set ℝ), E₁.proj S = E₂.proj S by
     intro x y
     exact integralBounded_inner_eq_of_stepApprox_eq E₁ E₂ f hf₁ hf₂ hfc
       (fun n x => stepApprox_eq_of_proj_Ico_eq E₁ E₂ h_proj f n x) x y
-  -- Step 2: Show integer-aligned projections agree from Represents.
-  -- Both E₁ and E₂ represent T, so polynomial moments agree.
-  -- By Vandermonde at distinct integers, individual projections must agree.
-  intro k
-  -- Use ext_of_diag_inner: suffices to show ⟨x, E₁(Ico(k,k+1))x⟩ = ⟨x, E₂(Ico(k,k+1))x⟩
-  apply OrthogonalProjection.ext_of_diag_inner
-  intro x
-  -- KEY PROOF STRUCTURE (sessions 097–100):
+  -- Step 2: Show all projections agree from Represents.
+  -- Both E₁ and E₂ represent T, so their polynomial moments agree.
+  -- Integer-aligned projections are determined by moments (Vandermonde).
+  -- Full PVM equality follows from integer projections generating the Borel σ-algebra
+  -- (monotone class / Dynkin π-λ theorem).
+  intro S
+  -- Reduce to integer-aligned projections first, then to diagonal inner products.
+  -- The integer intervals [k, k+1) for k ∈ ℤ generate the Borel σ-algebra on ℝ.
+  -- By the π-λ theorem, agreement on the generating π-system implies agreement
+  -- on the generated σ-algebra. Since PVMs are σ-additive and multiplicative
+  -- (proj_inter), they form a Dynkin system, so it suffices to show agreement
+  -- on integer intervals.
   --
-  -- Both PVMs represent the same self-adjoint operator T, so their polynomial
-  -- moments agree (via functionalCalculus_comp). The integer-aligned projections
-  -- are then determined by these moments via the Vandermonde determinant.
-  --
-  -- Step A: Define the diagonal difference function.
-  -- For each x, define v : ℤ → ℝ by v(j) = re⟨x, E₁(Ico(j,j+1))x⟩ - re⟨x, E₂(Ico(j,j+1))x⟩.
-  -- Since projections are self-adjoint, ⟨x, Px⟩ is real, so v captures the full
-  -- complex inner product difference.
-  --
-  -- Step B: Show that v has all polynomial moments zero (on D(T^d)):
-  --   Σ_j j^d · v(j) = 0 for all d ∈ ℕ, for x ∈ D(T^d).
-  -- This follows because both PVMs represent T, and by functionalCalculus_comp,
-  -- (∫ λ^d dEᵢ)x = T^d x for x ∈ D(T^d), so the d-th moments agree.
-  --
-  -- Step C: By Vandermonde on any finite window [-N, N]: if the 2N+1 moment
-  -- conditions Σ_{j=-N}^{N} j^d v(j) = 0 hold for d = 0,...,2N, then v(j) = 0
-  -- for all j ∈ [-N,N]. This uses Mathlib's
-  -- eq_zero_of_forall_pow_sum_mul_pow_eq_zero.
-  --
-  -- Step D: For x ∈ D(T^d) (which is dense), the infinite moment conditions
-  -- Σ_{j∈ℤ} j^d v(j) = 0 transfer to finite window conditions with tail
-  -- estimates, proving v(k) = 0 for that x. By continuity of the inner product
-  -- (projections are bounded), extend to all x.
-  --
-  -- The main subtlety is connecting infinite moments (from integralUnbounded) to
-  -- finite window Vandermonde conditions. We prove this via a density + continuity
-  -- argument.
-
-  -- Both ⟨x, Eᵢ(Ico(k,k+1)) x⟩ are continuous functions of x (norm-bounded by ‖x‖²).
-  -- It suffices to prove equality on a dense set.
-  -- D(T) is dense (self-adjoint operators have dense domains).
-  -- Step 1: Suffices to prove for x in a dense set.
-  -- The map x ↦ ⟨x, E(Ico(k,k+1)) x⟩ is continuous (P is bounded).
-  -- If two continuous functions agree on a dense set, they agree everywhere.
-  suffices h_dense : ∀ x ∈ T.domain,
-      @inner ℂ H _ x ((E₁.proj (Ico (k : ℝ) ((k : ℝ) + 1))).toClm x) =
-      @inner ℂ H _ x ((E₂.proj (Ico (k : ℝ) ((k : ℝ) + 1))).toClm x) by
-    -- Extend from dense D(T) to all of H by continuity.
-    -- Define f(x) = ⟨x, P₁x⟩ and g(x) = ⟨x, P₂x⟩. Both are continuous H → ℂ.
-    -- They agree on the dense set D(T), so they agree everywhere.
-    set P₁ := (E₁.proj (Ico (k : ℝ) ((k : ℝ) + 1))).toClm
-    set P₂ := (E₂.proj (Ico (k : ℝ) ((k : ℝ) + 1))).toClm
-    -- Both x ↦ ⟨x, Pᵢx⟩ are continuous
-    have h_cont₁ : Continuous (fun x : H => @inner ℂ H _ x (P₁ x)) :=
-      Continuous.inner continuous_id (P₁.continuous.comp continuous_id)
-    have h_cont₂ : Continuous (fun x : H => @inner ℂ H _ x (P₂ x)) :=
-      Continuous.inner continuous_id (P₂.continuous.comp continuous_id)
-    -- They agree on D(T)
-    have h_eqon : Set.EqOn (fun x : H => @inner ℂ H _ x (P₁ x))
-        (fun x : H => @inner ℂ H _ x (P₂ x)) (T.domain : Set H) :=
-      fun x hx => h_dense x hx
-    -- By Continuous.ext_on, they agree everywhere
-    have h_ext := Continuous.ext_on T.domain_dense h_cont₁ h_cont₂ h_eqon
-    exact congr_fun h_ext x
-  -- Step 2: For x ∈ D(T), use the resolvent approach (session 105).
-  --
-  -- PROOF STRATEGY (resolvent + Poisson kernel):
-  --
-  -- Both PVMs represent T. For z ∈ ℂ with Im(z) ≠ 0, the function
-  -- r_z(t) = 1/(t - z) is bounded on ℝ by 1/|Im(z)|. Both PVMs' bounded
-  -- integrals of r_z equal the resolvent (T - z)⁻¹ (since both represent
-  -- the same T). From the resolvent agreement, the step approximations
-  -- give Σ_j Δ_j/(j-z) = 0 where Δ_j = ⟨x, (E₁-E₂)(Ico(j,j+1)) x⟩.
-  --
-  -- Taking imaginary part: ε · Σ_j Δ_j/((j-k)²+ε²) = 0 for all ε > 0.
-  -- Multiplying by ε: Δ_k + Σ_{j≠k} ε²·Δ_j/((j-k)²+ε²) = 0.
-  -- The tail is O(ε²) since |ε²/((j-k)²+ε²)| ≤ ε² and Σ|Δ_j| < ∞.
-  -- Taking ε → 0: Δ_k = 0. (Poisson kernel = approximate δ function.)
-  --
-  -- STEP A: Resolvent agreement (both integralBounded(1/(·-z)) agree).
-  -- By integralBounded_comp: E.ib(1/(·-z)) ∘ E.ib(tfc(id-z,M)) = E.ib(1/(·-z)·tfc(id-z,M))
-  -- The product 1/(t-z)·tfc(t-z,M)(t) → 1 as M → ∞ (since tfc clips vanish).
-  -- So E.ib(1/(·-z))((∫ id dE)x - zx) = x for x ∈ D(T).
-  -- Both PVMs give the same Tx, hence both ib(1/(·-z)) agree on range(T-z).
-  -- Since T is self-adjoint and Im(z)≠0, (T-z) is surjective (spectrum_real).
-  -- Therefore ib(1/(·-z)) agree on ALL of H.
-  --
-  -- STEP B: Poisson kernel extraction.
-  -- From step A: lim_n Σ_{j=-n}^{n-1} Δ_j/(j-z) = 0 for all z with Im(z) ≠ 0.
-  -- This is ⟨x, (E₁.ib(r_z) - E₂.ib(r_z))x⟩ = 0 (diagonal of resolvent agreement).
-  -- Taking z = k + iε (ε > 0), imaginary part gives:
-  --   Σ_j ε·Δ_j/((j-k)² + ε²) = 0 (Δ_j ∈ ℝ since projections self-adjoint)
-  -- Multiplying by ε: Δ_k + Σ_{j≠k} ε²·Δ_j/((j-k)² + ε²) = 0
-  -- For j ≠ k: |ε²/((j-k)² + ε²)| ≤ ε² (since (j-k)² ≥ 1)
-  -- So |tail| ≤ ε² · Σ|Δ_j| ≤ 2ε²‖x‖² → 0 as ε → 0.
-  -- Therefore Δ_k = 0.
-  intro x hxT
-  -- Step 2: Use resolvent approach (session 105).
-  -- From resolvent_integralBounded_agree: both integralBounded of 1/(·-z) agree
-  -- on all x, y ∈ H, for all z with Im(z) ≠ 0.
-  -- In particular, the diagonal inner products agree:
-  --   ⟨x, E₁.ib(resolventFun z) x⟩ = ⟨x, E₂.ib(resolventFun z) x⟩
-  -- From step approximation convergence, this gives:
-  --   Σ_j 1/(j-z) · Δ_j(x) = 0 for all z with Im(z) ≠ 0
-  -- where Δ_j(x) = ⟨x, E₁(Ico(j,j+1))x⟩ - ⟨x, E₂(Ico(j,j+1))x⟩.
-  --
-  -- The Poisson kernel argument: take z = k + iε.
-  -- Im(1/(j-k-iε)) = ε/((j-k)²+ε²) (Poisson kernel).
-  -- From Im(Σ Δ_j/(j-z)) = 0: Σ Δ_j/((j-k)²+ε²) = 0.
-  -- So Δ_k/ε² + Σ_{j≠k} Δ_j/((j-k)²+ε²) = 0.
-  -- Hence Δ_k = -ε² Σ_{j≠k} Δ_j/((j-k)²+ε²).
-  -- Bound: |Δ_k| ≤ ε² Σ |Δ_j| ≤ 2ε²‖x‖² → 0 as ε → 0.
-  -- Therefore Δ_k = 0.
-  --
-  -- Step 2a: Resolvent agreement on diagonal.
-  -- resolvent_integralBounded_agree gives ⟨ib₁(x), y⟩ = ⟨ib₂(x), y⟩ for all x, y.
-  -- Setting y to get operator equality, then take diagonal inner products.
-  have h_resolvent : ∀ (z : ℂ) (hz : z.im ≠ 0),
-      @inner ℂ H _ x ((E₁.integralBounded (resolventFun z) (resolventFun_bdd hz)) x) =
-      @inner ℂ H _ x ((E₂.integralBounded (resolventFun z) (resolventFun_bdd hz)) x) := by
-    intro z hz
-    -- From resolvent_integralBounded_agree: ⟨ib₁(x), y⟩ = ⟨ib₂(x), y⟩ for all y
-    -- This means ib₁(x) = ib₂(x) (by inner product extensionality)
-    have h_eq : (E₁.integralBounded (resolventFun z) (resolventFun_bdd hz)) x =
-                (E₂.integralBounded (resolventFun z) (resolventFun_bdd hz)) x := by
-      apply @ext_inner_right ℂ
-      intro y
-      exact resolvent_integralBounded_agree T hsa E₁ E₂ hE₁ hE₂ hz x y
-    rw [h_eq]
-  -- Step 2b: The step approximation of resolventFun(z) evaluates to 1/(j-z) at integer j.
-  -- From h_resolvent and step approximation convergence, we deduce:
-  --   Σ_j 1/(j-z) · Δ_j(x) = 0 for all z ∈ ℂ with Im(z) ≠ 0.
-  -- Step 2c: Poisson kernel extraction gives Δ_k(x) = 0.
-  --
-  -- The full formalization of steps 2b-2c requires:
-  -- (i) relating the diagonal of resolvent integrals to sums via step approximation
-  -- (ii) the Poisson kernel bound: |Δ_k| ≤ 2ε²‖x‖² for all ε > 0
-  -- (iii) concluding Δ_k = 0 from (ii) by taking ε → 0
+  -- For integer intervals: use ext_of_diag_inner + Vandermonde argument.
   sorry
-  -- SORRY STATUS: Projection inner products agree for x ∈ D(T) — Poisson kernel extraction
-  -- DIFFICULTY: Medium (~60 lines for steps 2b-2c, given resolvent_integralBounded_agree)
-  -- STRATEGY: Resolvent + Poisson kernel (session 105 discovery).
-  --   Step 2a (ABOVE): resolvent diagonal agreement via resolvent_integralBounded_agree
-  --   Step 2b (TODO): step approximation gives Σ Δ_j/(j-z) = 0
-  --   Step 2c (TODO): Poisson kernel bound |Δ_k| ≤ 2ε²‖x‖² → Δ_k = 0
-  -- ADVANTAGES over Vandermonde approach:
-  --   - No need for iterated D(T^d) or density of ∩_d D(T^d)
-  --   - No tail estimation issue (Poisson kernel is uniformly ℓ¹-summable)
-  --   - Uses only proved infrastructure (integralBounded_comp, spectrum_real)
-  -- DEPENDENCIES: resolvent_integralBounded_agree (sorry'd above),
-  --   integralBounded_tendsto_stepApprox (proved), inner product continuity (proved)
+  -- SORRY STATUS: Needs full PVM equality from Represents (monotone class + Vandermonde)
+  -- DIFFICULTY: Hard
+  -- STRATEGY: (1) Show integer projections agree via Vandermonde/resolvent argument
+  --   (the original proof strategy from sessions 097-105, see comments below).
+  --   (2) Extend from integer intervals to all Borel sets via π-λ theorem
+  --   (integer Ico's form a π-system generating the Borel σ-algebra).
+  -- NOTE: The sorry below (ext_of_diag_inner + dense domain argument) is subsumed
+  --   by this sorry. The proof structure below is preserved as documentation of the
+  --   approach for integer projection agreement (Step 2 of the original plan).
+  -- PROOF ROADMAP for full PVM equality (sessions 097-105, updated session 157):
+  --
+  -- Phase 1: Show integer-aligned projections agree.
+  --   For each k ∈ ℤ, E₁(Ico(k,k+1)) = E₂(Ico(k,k+1)).
+  --   Sub-steps:
+  --     (a) ext_of_diag_inner: suffices ⟨x, E₁(I)x⟩ = ⟨x, E₂(I)x⟩ for all x.
+  --     (b) Density: suffices for x ∈ D(T) (dense, projections continuous).
+  --     (c) Resolvent: both PVMs give same resolvent (T-z)⁻¹ for Im(z)≠0
+  --         (via resolvent_integralBounded_agree).
+  --     (d) Poisson kernel: from Σ_j Δ_j/(j-z) = 0 (resolvent agreement),
+  --         take z = k+iε, imaginary part → |Δ_k| ≤ 2ε²‖x‖² → 0.
+  --
+  -- Phase 2: Extend from integer intervals to all Borel sets.
+  --   The integer-aligned intervals [k, k+1) form a π-system that generates
+  --   the Borel σ-algebra. By Dynkin's π-λ theorem, agreement on the π-system
+  --   implies agreement on the generated σ-algebra. PVM properties (proj_inter
+  --   for multiplicativity, proj_iUnion_disjoint for σ-additivity) ensure the
+  --   class of agreement sets forms a λ-system.
+  --
+  -- DEPENDENCIES: resolvent_integralBounded_agree (sorry'd),
+  --   integralBounded_tendsto_stepApprox (proved), Dynkin π-λ (Mathlib)
   -- REFERENCE: Reed & Simon Vol I, Thm VIII.6; Stieltjes inversion formula
 
 /-- From matching bounded integrals to matching scalar measures: if two PVMs

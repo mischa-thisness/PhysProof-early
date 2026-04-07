@@ -532,13 +532,22 @@ theorem spectralGapMatrix_continuous (n : ℕ) :
   · -- The hard case: n ≥ 2, need eigenvalue continuity (Kato perturbation theory)
     sorry
     -- SORRY STATUS: Continuity of spectral gap for n ≥ 2
-    -- DIFFICULTY: Medium
-    -- STRATEGY: Use Weyl's inequality: |λᵢ(A) - λᵢ(B)| ≤ ‖A - B‖_op,
-    --   which gives Lipschitz continuity of each eigenvalue, hence
-    --   continuity of the gap λ₂ - λ₁. Alternatively, use the fact that
-    --   sorted roots of a monic polynomial (charpoly) with all real roots
-    --   depend continuously on the polynomial coefficients.
-    --   The charpoly is polynomial in matrix entries, hence continuous.
+    -- DIFFICULTY: Hard (Mathlib-blocked)
+    -- BLOCKER: Mathlib has no eigenvalue continuity for Hermitian matrices.
+    --   Investigated in sessions 076 and 157:
+    --   - Mathlib has CFC continuity (continuousOn_cfc), but that gives continuity
+    --     of A ↦ cfc f A (a matrix), not A ↦ eigenvalue_i(A) (a scalar).
+    --   - Matrix.IsHermitian has instContinuousFunctionalCalculus and
+    --     ClosedEmbeddingContinuousFunctionalCalculus, but extracting individual
+    --     sorted eigenvalues from the CFC requires additional infrastructure.
+    --   - eigenvalues₀ is defined via LinearMap.IsSymmetric.eigenvalues
+    --     (subordinateOrthonormalBasis + Tuple.sort), with no continuity API.
+    --   - sort_roots_charpoly_eq_eigenvalues₀ links eigenvalues to charpoly roots,
+    --     but "sorted real roots of a polynomial depend continuously on coefficients"
+    --     is not in Mathlib either.
+    -- WHAT MATHLIB NEEDS: Either (a) eigenvalue perturbation theory (Weyl's inequality),
+    --   or (b) continuity of sorted roots of a real-rooted polynomial, or
+    --   (c) a bridge from CFC continuity to individual eigenvalue continuity.
     -- REFERENCE: Kato, Perturbation Theory for Linear Operators, Ch. II;
     --   Weyl (1912), Das asymptotische Verteilungsgesetz
   · -- When n < 2, spectralGapMatrix is constantly 0, hence continuous
