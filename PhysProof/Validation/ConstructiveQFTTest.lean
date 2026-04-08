@@ -3,7 +3,7 @@ id: constructive_qft_test
 label: Constructive QFT Validation
 phase: 4
 difficulty: easy
-blocks:
+blocks: ym_mass_gap
 blockedBy: cluster_expansion, renormalization_group, yangmills_2d
 desc: Compile-time validation of constructive QFT pipeline against known values from Eriksson's Master Map audit (viXra:2602.0117v2). Verifies that abstract theorems instantiated on physical parameters produce correct results.
 relevance: The Eriksson programme mechanically verifies 29 sub-claims of a constructive 4D SU(N) Yang-Mills proof chain using Python numerical tests. This file does the equivalent in Lean — compile-time verified internal consistency checks. Every example that compiles is a certified check.
