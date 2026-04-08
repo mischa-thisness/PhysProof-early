@@ -498,8 +498,18 @@ $([ -n "$BUILD_ERRORS" ] && echo "" && echo '```' && echo "$BUILD_ERRORS" && ech
 
 $(python3 scripts/integrity-summary.py "$TMPDIR_SESSION" 2>/dev/null || echo "(integrity summary generation failed)")
 
-## Top proof targets (ranked by impact)
+## Top proof targets (ranked by impact + prior knowledge)
 $TARGETS
+
+## Prior knowledge for top targets
+
+$(python3 scripts/target-knowledge.py --top 9 2>/dev/null || echo "(target knowledge extraction failed)")
+
+## Research queries for top targets
+
+$(python3 scripts/research-target.py --top 3 --queries-only 2>/dev/null || echo "(research query generation failed)")
+
+$(python3 scripts/mathlib-gaps.py --briefing 2>/dev/null || echo "(mathlib gap analysis failed)")
 
 ## Batch targets (easy/trivial sorrys grouped by file)
 
@@ -600,17 +610,20 @@ $LEAN_FILE_INDEX
    \`./scripts/emit.sh insight <target> "[hypothesis] <what the annotation contributes>"\`
    Incorporate relevant annotations into your approach (references, strategies, corrections from papers).
 5. **Otherwise**: pick the top-ranked ready sorry from the targets above
-6. **Work loop**: edit -> \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) -> emit events -> fix -> repeat
-7. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg> [depth]\` throughout the session. Aim for 15-25 events per session.
+6. **Check prior knowledge** for your target — dead ends, activity events, patterns, open questions.
+   For deeper research: \`python3 scripts/research-target.py <name>\` generates search queries.
+   Log failed attempts: \`python3 scripts/attempt-log.py <name> --session $SESSION_ID --strategy "..." --result fail --reason "..." --key-error "..."\`
+7. **Work loop**: edit -> \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) -> emit events -> fix -> repeat
+8. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg> [depth]\` throughout the session. Aim for 15-25 events per session.
    Standard: strategy, attempt, code, error, insight, proved, stuck, build.
    Reasoning (emit 6-10 per session): pivot, discovery, translation, counterexample, dependency, difficulty_revision, axiom_alarm, pattern.
    Audience (emit 3-5 per session): struggle, explain, connection. These educate viewers — write for a general audience.
    Optional depth: 1=general, 2=math-literate (default), 3=Lean-specific. Proved events auto-enrich from sorry-db.
-8. **Before ending**, write \`$SESSION_FILE\`. Required sections listed in docs/SESSION-PROTOCOL.md "Session Journal Requirements" (12 minimum).
+9. **Before ending**, write \`$SESSION_FILE\`. Required sections listed in docs/SESSION-PROTOCOL.md "Session Journal Requirements" (12 minimum).
    Full template with examples: \`JOURNAL/TEMPLATE.md\`. Include \`## Hypothesis annotations\` if any were relevant.
    Update \`.sorry-db\` for any sorry you touched:
    \`python3 scripts/update-sorry.py <name> --status done\`
-9. **End the session with ONE command**: \`make end MSG="session $SESSION_ID: [what you did]"\`
+10. **End the session with ONE command**: \`make end MSG="session $SESSION_ID: [what you did]"\`
    This handles: sorry scan -> CLAUDE.md dynamic section update -> journal bridge -> git commit/push -> dashboard sync -> SourceHut sync.
    For parallel sessions: merge agent worktrees, commit, write journal FIRST, then run \`make end\`.
    \`make end\` must run on the **main** branch (it will refuse to run from worktree branches).

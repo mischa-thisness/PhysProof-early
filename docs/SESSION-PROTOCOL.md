@@ -69,9 +69,24 @@ make emit                  # emit stats (STREAM=1 for continuous monitoring)
 make sync-srht             # sync to SourceHut
 
 # Attempt history (script-level)
-python3 scripts/attempt-log.py <name> --session N --strategy "..." --result fail --reason "..."
+python3 scripts/attempt-log.py <name> --session N --strategy "..." --result fail --reason "..." --key-error "..."
 python3 scripts/attempt-log.py <name> --show        # show attempt history
 python3 scripts/attempt-log.py <name> --suggest     # show what NOT to try
+
+# Continuous learning (per-target knowledge)
+python3 scripts/target-knowledge.py --top 9          # knowledge bundles for top targets
+python3 scripts/target-knowledge.py --name <name>    # knowledge for a specific sorry
+python3 scripts/target-knowledge.py --all --summary   # coverage summary
+
+# Research (on-demand internet search queries)
+python3 scripts/research-target.py <name>             # full research plan for a sorry
+python3 scripts/research-target.py --top 3 --queries-only  # compact query list
+python3 scripts/research-target.py <name> --mathlib   # focus on Mathlib availability
+python3 scripts/research-target.py <name> --arxiv     # focus on arXiv/papers
+
+# Error extraction (auto-runs in make end)
+python3 scripts/extract-session-errors.py --from-journals --summary   # dry-run
+python3 scripts/extract-session-errors.py --from-journals --apply     # populate sorry-db
 ```
 
 ## Session Lifecycle
@@ -88,10 +103,12 @@ Prepares a session briefing (`.session-briefing.md`). Pipeline:
    - Wave 2 (4 checks, parallel, build-dependent): axiom trace, axiom audit, envcheck, proof metrics
    - Wave 3 (overlapped): #lint
    - Steps 5-8 (targets, git context, hypothesis, history) run concurrently with Wave 1
-5. **Lean file index** — compact table of all `.lean` files with line counts and open sorry counts (Claude reads file contents on-demand via Read/Grep/Glob)
-6. **Integrity summary** — `integrity-summary.py` classifies each check as PASS/WARNING/CRITICAL, only expanding detail for findings
-7. **History synthesis** — last 5 sessions' context + activity log highlights (no full archive)
-8. **Briefing assembly** — compact `.session-briefing.md` (~200-400KB vs previous ~5.6MB)
+5. **Per-target knowledge** — `target-knowledge.py` cross-references journals, activity log, and sorry-db to surface prior knowledge for each target: dead-end strategies, activity events, proof patterns, open questions, error patterns, Mathlib blockers
+6. **Research queries** — `research-target.py` generates targeted search queries (Mathlib docs, arXiv, prior formalizations) for the top 3 targets
+7. **Lean file index** — compact table of all `.lean` files with line counts and open sorry counts (Claude reads file contents on-demand via Read/Grep/Glob)
+8. **Integrity summary** — `integrity-summary.py` classifies each check as PASS/WARNING/CRITICAL, only expanding detail for findings
+9. **History synthesis** — last 5 sessions' context + activity log highlights (no full archive)
+10. **Briefing assembly** — compact `.session-briefing.md` (~200-400KB vs previous ~5.6MB)
 
 **Post-briefing protocol:**
 - Read the full briefing — it's now compact enough to ingest entirely. Key sections: build status, sorry progress, integrity summary, top proof targets, changes since last session, Hypothesis annotations, recent session context (last 5).
@@ -102,7 +119,7 @@ Prepares a session briefing (`.session-briefing.md`). Pipeline:
 ### `make end MSG="session NNN: what was done"`
 
 Pipeline:
-- **Phase A (11 parallel integrity jobs):** sorry scan, reference scan, vacuous regression, sig-drift snapshot, contagion check, journal bridge, struct-field audit, instance sorry audit, tautology/false-done audit, vacuous axiom audit, @[nolint] suppression audit. Read-only checks skip if no `.lean` files changed since `make session` (via `.session-scan-stamp`)
+- **Phase A (11 parallel integrity jobs + error extraction):** sorry scan, reference scan, vacuous regression, sig-drift snapshot, contagion check, journal bridge, struct-field audit, instance sorry audit, tautology/false-done audit, vacuous axiom audit, @[nolint] suppression audit, then `extract-session-errors.py` (mines build log + journals → populates `known_elaborator_errors`, `missing_typeclasses`, `required_mathlib_imports` in sorry-db). Read-only checks skip if no `.lean` files changed since `make session` (via `.session-scan-stamp`)
 - **Phase B (parallel artifacts):** sorry regression guards, CLAUDE.md + README.md update, journal completeness validation, sorry documentation coverage
 - **Phase C (cleanup):** stale worktree removal + orphan branch cleanup
 - **Phase D (commit):** `git add` + `git commit` + `git push origin main`
@@ -208,7 +225,34 @@ Sections are organized in three acts plus a reference appendix. The validator ch
 make backfill                    # parse journals → enrich .sorry-db
 make calibrate                   # adjust difficulty ratings from evidence
 python3 scripts/attempt-log.py --deadends  # flag repeatedly-failed strategies
+python3 scripts/extract-session-errors.py --from-journals --apply  # populate elaborator errors + Mathlib blockers
 ```
+
+### Per-Target Knowledge System
+
+Three scripts form the "continuous learning" layer — linking accumulated knowledge to specific targets:
+
+| Script | Purpose | When |
+|--------|---------|------|
+| `target-knowledge.py` | Cross-reference journals + activity log → per-sorry knowledge bundles (dead ends, patterns, questions, errors) | Auto in `make session` briefing |
+| `extract-session-errors.py` | Mine build logs + journals → populate `known_elaborator_errors`, `missing_typeclasses`, `required_mathlib_imports` | Auto in `make end` |
+| `research-target.py` | Generate targeted search queries (Mathlib docs, arXiv, prior formalizations) | On-demand during session |
+
+**Knowledge bundle contents per sorry:**
+- Dead-end strategies (from `attempt_history` — DO NOT retry these)
+- Activity log events (proved, stuck, pivot, discovery, pattern, etc.)
+- Open questions from prior sessions (with resolution checking)
+- Proof patterns matched by name or file/module proximity
+- Mathlib lemmas discovered in related contexts
+- Error patterns (false statements, Mathlib blockers, circular strategies)
+- Elaborator errors, missing typeclasses, required imports (from sorry-db)
+
+**Attempt logging discipline:** When a proof attempt fails, log it:
+```bash
+python3 scripts/attempt-log.py <name> --session N --strategy "bounded transform" \
+  --result fail --reason "T not densely defined" --key-error "failed to synthesize DenselyDefined"
+```
+The `--key-error` flag captures the Lean error message. Future sessions see this as a dead end.
 
 ### Reference Enrichment Pipeline
 

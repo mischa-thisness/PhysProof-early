@@ -4,6 +4,12 @@
 //! - SummaryStrip: 4 stat cards (Proved, Open, Ready, Stuck)
 //! - FilterChips: filter chip bar (status, difficulty, module, blocker)
 //! - SorryTable: sortable/filterable table of all sorry entries
+//! - AttemptHistory: timeline of proof attempts for selected sorry (right panel)
+//! - ContagionPanel: sorry contagion chains sorted by downstream impact
+//! - AuditPanel: audit findings grouped by type with collapsible sections
+//! - HealthGrade: A-F module health grades computed from sorry/contagion/audit data
+//! - Charts: SVG burndown, proofs-per-session, calibration scatter
+//! - Sparkline: progress sparkline with hover crosshair
 //!
 //! Layout (per UI-SPEC Component Inventory):
 //! ```text
@@ -15,13 +21,16 @@
 //! | SORRY TABLE (flex-1, scrollable)                                  |
 //! +------------------------------------------------------------------+
 //! ```
-//!
-//! Contagion panel (C-03), audit panel (C-04), and progress sparkline (C-05)
-//! will be added in Plans 03 and 04.
 
 pub mod summary_strip;
 pub mod filter_chips;
 pub mod sorry_table;
+pub mod attempt_history;
+pub mod contagion_panel;
+pub mod audit_panel;
+pub mod health_grade;
+pub mod charts;
+pub mod sparkline;
 
 use leptos::prelude::*;
 use summary_strip::SummaryStrip;

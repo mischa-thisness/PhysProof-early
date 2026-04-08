@@ -241,6 +241,7 @@ def main():
     parser.add_argument('--top', type=int, default=5)
     parser.add_argument('--all', action='store_true', help='Include stuck/blocked')
     parser.add_argument('--no-audit', action='store_true', help='Skip audit cross-referencing')
+    parser.add_argument('--no-knowledge', action='store_true', help='Skip per-target knowledge bundles')
     args = parser.parse_args()
 
     db = load_db()
@@ -352,6 +353,39 @@ def main():
             n = t['notes'][:90] + ('...' if len(t['notes']) > 90 else '')
             print(f"      Last attempt: {n}")
         print()
+
+    # ── Per-target knowledge bundles ─────────────────────────────────
+    if not args.no_knowledge:
+        try:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location(
+                'target_knowledge',
+                os.path.join(os.path.dirname(os.path.abspath(__file__)), 'target-knowledge.py'))
+            tk = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(tk)
+
+            # Get the sorry entries for our targets
+            target_names = {t['name'] for t in targets}
+            target_sorry_entries = [s for s in all_sorrys if s['name'] in target_names]
+
+            bundles = tk.build_knowledge(target_sorry_entries)
+            has_knowledge = [t for t in targets if bundles.get(t['name'], tk.KnowledgeBundle('', '')).has_knowledge()]
+
+            if has_knowledge:
+                print(f"{'='*60}")
+                print(f"  Prior knowledge ({len(has_knowledge)} targets with context)")
+                print(f"{'='*60}\n")
+
+                for t in has_knowledge:
+                    bundle = bundles[t['name']]
+                    formatted = tk.format_bundle(bundle)
+                    if formatted:
+                        decl = t['name'].split()[-1] if ' ' in t['name'] else t['name']
+                        print(f"  {decl}:")
+                        print(formatted)
+                        print()
+        except Exception as e:
+            print(f"\n  (knowledge loading failed: {e})", file=sys.stderr)
 
 
 if __name__ == '__main__':

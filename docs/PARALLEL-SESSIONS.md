@@ -37,7 +37,7 @@ Read only when orchestrating a parallel session.
 1. **Start:** `make parallel` (or `make parallel AGENTS=6`)
    - Requires a clean build (no compilation errors)
    - Scans `.sorry-db`, partitions ready targets by file
-   - Generates `.session-briefing.md` with per-agent assignments
+   - Generates `.session-briefing.md` with per-agent assignments and per-target knowledge bundles (dead ends, patterns, activity events from `target-knowledge.py`)
 
 2. **Orchestrator reads `.session-briefing.md`** and spawns sub-agents
 
@@ -148,6 +148,7 @@ Parallel proof session targeting N sorrys across M files
 - **Worktree merges can silently lose code.** When merging multiple worktree branches, git's three-way merge occasionally drops changes from earlier phases if later branches touch adjacent lines. **Always `grep` for critical functions after merge** (e.g., check that proved theorems still exist in the merged result).
 - **Rate limiting at scale.** Semantic Scholar API returns HTTP 429 above ~5 concurrent agents making research calls. Crossref and arXiv are more tolerant.
 - **Stale `.sorry-db` in worktrees.** Each worktree gets a copy of `.sorry-db` at spawn time. If the orchestrator updates `.sorry-db` mid-session, worktree copies are stale. This is fine — the orchestrator does the canonical DB update after merge.
+- **Log failed attempts from sub-agents.** Each sub-agent should call `python3 scripts/attempt-log.py <name> --session N --strategy "..." --result fail --reason "..." --key-error "..."` for failed proof attempts. This feeds the per-target knowledge system so future sessions don't retry dead-end strategies.
 
 ## Constraints
 

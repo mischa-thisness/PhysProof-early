@@ -40,7 +40,7 @@ Before marking any task complete, show validation output (`lake build` for Lean,
 3. **Type constraint check:** Are there hidden constraints? (e.g., ℕ vs ℚ for approximation, bounded vs unbounded operators)
 4. **Counterexample search:** Try `norm_num`, `decide`, or small examples to find counterexamples before investing in a proof.
 
-If a sorry has survived 2+ sessions unproved, **verify the statement before attempting again**. Check `.sorry-db` attempt history with `python3 scripts/attempt-log.py <name> --show`.
+If a sorry has survived 2+ sessions unproved, **verify the statement before attempting again**. Check `.sorry-db` attempt history with `python3 scripts/attempt-log.py <name> --show`. Check prior knowledge with `python3 scripts/target-knowledge.py --name <name>`. For deeper context, run `python3 scripts/research-target.py <name>` to generate search queries.
 
 ## Blocker Classification
 
@@ -81,9 +81,9 @@ Every public definition needs a docstring with physics context and references.
 
 ### Sorry Documentation
 
-Add a brief `-- NOTE:` comment with the sorry. The `.sorry-db` auto-tracks structured metadata (difficulty, strategy, attempts, dependencies). For manual enrichment: `python3 scripts/attempt-log.py <name> --session N --strategy "..." --result fail --reason "..."`.
+Add a brief `-- NOTE:` comment with the sorry. The `.sorry-db` auto-tracks structured metadata (difficulty, strategy, attempts, dependencies, known_elaborator_errors, missing_typeclasses, required_mathlib_imports). For manual enrichment: `python3 scripts/attempt-log.py <name> --session N --strategy "..." --result fail --reason "..." --key-error "..."`.
 
-After attempting a sorry, **recalibrate its difficulty** — sessions consistently find ratings wrong (TRIVIAL→HARD, HARD→proved-in-30-lines). Run `make calibrate`.
+After attempting a sorry, **recalibrate its difficulty** — sessions consistently find ratings wrong (TRIVIAL→HARD, HARD→proved-in-30-lines). Run `make calibrate`. The `--key-error` flag captures the specific Lean error message so future sessions see it as a dead end.
 
 ### Private Lemma Convention
 
@@ -127,6 +127,11 @@ Never overwrite hand-crafted SVG files. Check if manually created before writing
 ## Continuous Learning
 
 Each session builds on prior sessions. The session journal, sorry-db, contagion-db, and audit protocol are the institutional memory. After every session, recalibrate difficulty ratings and document what worked/failed.
+
+Three scripts form the per-target knowledge system:
+- **`target-knowledge.py`** — Cross-references journals + activity log to build per-sorry knowledge bundles (dead ends, patterns, questions, errors). Auto-included in session briefing.
+- **`extract-session-errors.py`** — Mines build logs + journals to populate `known_elaborator_errors`, `missing_typeclasses`, `required_mathlib_imports` in sorry-db. Auto-runs in `make end`.
+- **`research-target.py`** — Generates targeted search queries (Mathlib docs, arXiv, prior formalizations). On-demand: `python3 scripts/research-target.py <name>`.
 
 ## Reference Documents
 

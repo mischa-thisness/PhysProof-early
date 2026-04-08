@@ -407,6 +407,11 @@ The [live dashboard](https://physproof.thisness.us/live) shows real-time activit
 - **`make quick MSG="..."`** — minimal cycle for small fixes: build + scan + commit + push (~30s).
 - **`make backfill`** — parse journal history and enrich `.sorry-db` with strategy descriptions, attempt counts, and outcome notes.
 
+**Per-target knowledge system** — Three scripts form a continuous learning layer that links accumulated knowledge to specific proof targets:
+- **`target-knowledge.py`** — cross-references 159+ journals and activity log to build per-sorry knowledge bundles (dead-end strategies, proof patterns, open questions, error patterns). Auto-included in session briefing.
+- **`extract-session-errors.py`** — mines build logs and journals to populate `known_elaborator_errors`, `missing_typeclasses`, `required_mathlib_imports` in sorry-db. Auto-runs in `make end`.
+- **`research-target.py`** — generates targeted search queries (Mathlib docs, arXiv, prior formalizations) for on-demand internet research during sessions.
+
 **Automated hooks** run at key lifecycle points: stale worktree pruning on session start, HTML/Lean validation after edits, sorry-db integrity guard (blocks marking sorrys done without a recent `lake build`), and mid-session checkpoint warnings when 2+ hours pass with no progress.
 
 ## Proof integrity

@@ -41,9 +41,14 @@ Submodule.isClosed_orthogonal."
 
 ## Difficulty calibration
 Expected vs actual difficulty for each sorry touched. This feeds back into
-sorry-db ratings. Format:
+sorry-db ratings via `make calibrate`. Format:
 - `theorem_name`: rated TRIVIAL, actually MEDIUM — needed explicit basis construction
 - `other_theorem`: rated HARD, actually EASY — Mathlib had it as `exact?` one-liner
+
+Also log failed attempts for the per-target knowledge system:
+```bash
+python3 scripts/attempt-log.py <name> --session N --strategy "..." --result fail --reason "..." --key-error "..."
+```
 
 ## Literature
 Citations for each theorem proved or attempted. For each:
@@ -53,6 +58,8 @@ Citations for each theorem proved or attempted. For each:
 3. **What formalization revealed** — anything the type system forced that textbooks hide
 
 Use WebSearch to find relevant citations. Include DOIs or URLs when available.
+For structured search queries, run `python3 scripts/research-target.py <name>` which generates
+Mathlib, arXiv, and formalization-focused queries.
 Format:
 
 **Hille-Yosida theorem** — Hille (1948, *Functional Analysis and Semi-Groups*) and

@@ -38,72 +38,130 @@ KNOWN_CATEGORIES = {
     "symmetric_power_inner_product": {
         "description": "InnerProductSpace on SymmetricPower (blocks bosonic Fock space)",
         "mathlib_area": "Mathlib.LinearAlgebra.SymmetricAlgebra",
-        "keywords": ["SymmetricPower", "symmetric power", "boson.*inner"],
+        "keywords": ["SymmetricPower", "symmetric power", "boson.*inner", "boson.*sector", "bosonSym", "Sym.*InnerProduct", "n-particle bosonic", "Boson.*Complete"],
+        "remediation": "Build in FockSpace.lean: symmetrization projector P_S on TensorPowerHilbert is orthogonal. Sym^n(h) = range(P_S) inherits InnerProductSpace as closed subspace via Submodule.instInnerProductSpace.",
+        "effort": "~250 lines in FockSpace.lean",
+        "priority": 1,
     },
     "exterior_power_norms": {
         "description": "NormedAddCommGroup on ExteriorAlgebra (blocks fermionic Fock space)",
         "mathlib_area": "Mathlib.LinearAlgebra.ExteriorAlgebra",
-        "keywords": ["ExteriorAlgebra", "exterior.*norm", "fermionic.*norm"],
+        "keywords": ["ExteriorAlgebra", "exterior.*norm", "fermionic.*norm", "fermion.*sector", "n-particle fermionic", "Fermion.*Complete", "annihilation.*adjoint", "creation.*adjoint", r"\bccr\b", r"\bcar\b"],
+        "remediation": "Same pattern as symmetric: antisymmetrization projector P_A on TensorPowerHilbert. range(P_A) = Lambda^n(h) as closed subspace.",
+        "effort": "~200 lines in FockSpace.lean (shares infrastructure with symmetric case)",
+        "priority": 1,
     },
     "trace_class_operators": {
         "description": "Trace class operators, partial trace, trace norm",
         "mathlib_area": "Mathlib.Analysis.Normed.Operator",
         "keywords": ["trace.class", "partial trace", "trace norm", "TraceClass"],
+        "remediation": None,
+        "effort": None,
+        "priority": 5,
     },
     "compact_operator_spectral": {
         "description": "Spectral theorem for compact operators (eigenvalues/eigenvectors)",
         "mathlib_area": "Mathlib.Analysis.Normed.Operator.Compact",
         "keywords": ["compact.*spectral", "compact.*eigenvalue", "IsCompactOperator.*eigen"],
+        "remediation": None,
+        "effort": None,
+        "priority": 5,
     },
     "lorentzian_geometry": {
         "description": "Lorentzian manifolds, causal structure, timelike curves",
         "mathlib_area": "(none — not started in Mathlib)",
         "keywords": ["Lorentzian", "lorentzian", "causal.*geometry", "timelike"],
+        "remediation": None,
+        "effort": None,
+        "priority": 5,
     },
     "pvm_infrastructure": {
         "description": "Projection-valued measures (PVMs) for spectral theory",
         "mathlib_area": "Mathlib.MeasureTheory",
         "keywords": ["PVM", "projection.valued", "spectral.*measure.*Mathlib"],
+        "remediation": None,
+        "effort": None,
+        "priority": 5,
     },
     "gaussian_measure": {
         "description": "Gaussian measures on Banach/Hilbert spaces",
         "mathlib_area": "Mathlib.Probability",
         "keywords": ["Gaussian.*measure", "gaussian.*measure", "Cameron.Martin"],
+        "remediation": None,
+        "effort": None,
+        "priority": 5,
     },
     "operator_concavity": {
         "description": "Loewner order, operator monotonicity, operator concavity",
         "mathlib_area": "Mathlib.Analysis.Matrix",
         "keywords": ["Loewner", "operator.*monoton", "operator.*concav"],
+        "remediation": None,
+        "effort": None,
+        "priority": 5,
     },
     "tempered_growth": {
         "description": "HasTemperateGrowth for Schwartz space functions",
         "mathlib_area": "Mathlib.Analysis.SchwartzSpace",
         "keywords": ["HasTemperateGrowth", "temperate.*growth", "Schwartz.*growth"],
+        "remediation": None,
+        "effort": None,
+        "priority": 5,
     },
     "simply_connected": {
         "description": "SimplyConnectedSpace for matrix groups (SU(n), Spin(n))",
         "mathlib_area": "Mathlib.Topology.Homotopy",
         "keywords": ["SimplyConnected", "simply.*connected.*matrix", "fundamental.*group"],
+        "remediation": "Axiomatize: `axiom SU_simply_connected`. Standard textbook result; proving from scratch needs formalized algebraic topology (fibration LES + pi1(S^n)=0).",
+        "effort": "~5 lines axiom in MatrixLieGroup.lean",
+        "priority": 3,
     },
     "hilbert_space_tensor": {
         "description": "Tensor products of Hilbert spaces with inner product",
         "mathlib_area": "Mathlib.Analysis.InnerProductSpace",
         "keywords": ["tensor.*Hilbert", "Hilbert.*tensor", "tensor.*inner.*product"],
+        "remediation": None,
+        "effort": None,
+        "priority": 5,
     },
     "polynomial_root_isolation": {
         "description": "Polynomial root isolation for computable eigenvalues",
         "mathlib_area": "Mathlib.RingTheory.Polynomial",
         "keywords": ["root.*isolation", "polynomial.*root.*bound"],
+        "remediation": "Deferred — bisection eigenvalue computation exists in FiniteDimSpectral.lean but connecting to Decidable requires Sturm sequences.",
+        "effort": "~500+ lines",
+        "priority": 5,
     },
     "von_neumann_entropy": {
         "description": "Von Neumann entropy, quantum relative entropy",
         "mathlib_area": "(none — needs trace class first)",
         "keywords": ["von Neumann.*entropy", "quantum.*entropy", "S.*tr.*log"],
+        "remediation": None,
+        "effort": None,
+        "priority": 5,
     },
     "smooth_manifold_lie": {
         "description": "Smooth manifold structure for concrete Lie groups",
         "mathlib_area": "Mathlib.Geometry.Manifold.Instances",
         "keywords": ["smooth.*Lie", "ContMDiff.*Lie", "manifold.*SU", "manifold.*SO"],
+        "remediation": None,
+        "effort": None,
+        "priority": 5,
+    },
+    "eigenvalue_order": {
+        "description": "Eigenvalue monotone ordering (reverse of Mathlib decreasing)",
+        "mathlib_area": "Mathlib.LinearAlgebra.Eigenspace",
+        "keywords": ["eigenvalues_rev_monotone", "rev_monotone", "eigenvalue.*reverse", "eigenvalue.*ascending"],
+        "remediation": "Trivial: define eigenvaluesAsc as reversal of Mathlib eigenvalues, prove monotonicity.",
+        "effort": "~20 lines in FiniteDimSpectral.lean",
+        "priority": 0,
+    },
+    "eigenvalue_continuity": {
+        "description": "Eigenvalue continuity / Weyl perturbation inequality",
+        "mathlib_area": "Mathlib.LinearAlgebra.Eigenspace",
+        "keywords": ["eigenvalue.*continu", "Weyl", "spectralGap.*continuous", "perturbation.*eigenvalue"],
+        "remediation": "Build Courant-Fischer min-max characterization, derive Weyl inequality, then eigenvalue continuity.",
+        "effort": "~200 lines in NeuralVerification.lean",
+        "priority": 4,
     },
 }
 
@@ -224,15 +282,17 @@ def scan_sorry_db(sorry_db_path):
 
     mathlib_blocked = []
     for sorry in db.get('sorrys', []):
-        if sorry.get('status') != 'open':
+        if sorry.get('status') == 'done':
             continue
 
-        # Check strategy, description, and known_elaborator_errors for Mathlib mentions
+        # Check strategy, description, known_elaborator_errors, difficulty, and required_mathlib_imports
         text_fields = [
             sorry.get('strategy', ''),
             sorry.get('description', ''),
             sorry.get('known_elaborator_errors', ''),
             sorry.get('downgrade_strategy', ''),
+            sorry.get('difficulty', ''),
+            ' '.join(sorry.get('required_mathlib_imports', []) or []),
         ]
         # Also check attempt history
         for attempt in sorry.get('attempt_history', []):
@@ -240,11 +300,14 @@ def scan_sorry_db(sorry_db_path):
             text_fields.append(attempt.get('strategy', ''))
 
         combined = ' '.join(text_fields).lower()
+        # Also include file path and decl name for keyword matching
+        decl_name = sorry.get('decl_name', sorry.get('name', ''))
+        match_text = combined + ' ' + decl_name.lower() + ' ' + sorry.get('file', '').lower()
 
         if 'mathlib' in combined:
-            category = categorize_gap(combined)
+            category = categorize_gap(match_text)
             mathlib_blocked.append({
-                "name": sorry.get('decl_name', sorry.get('name', '')),
+                "name": decl_name,
                 "file": sorry.get('file', ''),
                 "line": sorry.get('line', 0),
                 "category": category,
@@ -391,6 +454,51 @@ def print_report(gaps):
         print(f"  {gap['id']:<35} {len(gap['blocked_sorrys']):>8} {len(gap['file_mentions']):>8}")
 
 
+def print_briefing(gaps):
+    """Print compact briefing section with remediation plans for actionable gaps."""
+    # Only show gaps with blocked sorrys AND remediation plans, sorted by priority
+    actionable = []
+    for cat_id, gap in gaps.items():
+        cat_info = KNOWN_CATEGORIES.get(cat_id, {})
+        remediation = cat_info.get('remediation')
+        priority = cat_info.get('priority', 99)
+        if gap['blocked_sorrys'] and remediation:
+            actionable.append((priority, cat_id, gap, cat_info))
+
+    if not actionable:
+        print('No actionable Mathlib gaps with remediation plans.')
+        return
+
+    actionable.sort(key=lambda x: x[0])
+
+    total = sum(len(g['blocked_sorrys']) for _, _, g, _ in actionable)
+    print(f'## Mathlib gap remediation ({total} sorrys blocked, {len(actionable)} actionable)')
+    print()
+    print('| Priority | Gap | Blocked | Effort | File |')
+    print('|----------|-----|---------|--------|------|')
+
+    for priority, cat_id, gap, cat_info in actionable:
+        prio_labels = {0: 'NOW', 1: 'HIGH', 2: 'HIGH', 3: 'MED', 4: 'LOW', 5: 'DEFER'}
+        prio = prio_labels.get(priority, 'DEFER')
+        n = len(gap['blocked_sorrys'])
+        effort = cat_info.get('effort', '?')
+        # Get primary file
+        files = set(os.path.basename(s['file']) for s in gap['blocked_sorrys'])
+        file_str = ', '.join(sorted(files)[:2])
+        print(f'| {prio} | {cat_info["description"][:50]} | {n} | {effort} | {file_str} |')
+
+    print()
+
+    for priority, cat_id, gap, cat_info in actionable:
+        if priority > 4:
+            continue  # Skip deferred in detail
+        print(f'### {cat_info["description"]}')
+        print(f'**Remediation:** {cat_info["remediation"]}')
+        sorry_names = [s["name"] for s in gap["blocked_sorrys"]]
+        print(f'**Sorrys:** {", ".join(f"`{n}`" for n in sorry_names[:5])}{"..." if len(sorry_names) > 5 else ""}')
+        print()
+
+
 def print_summary(gaps):
     """Print one-line summary."""
     total_mentions = sum(len(g['file_mentions']) for g in gaps.values())
@@ -424,6 +532,8 @@ def main():
     )
     parser.add_argument('--summary', action='store_true',
                         help='Print one-line summary only')
+    parser.add_argument('--briefing', action='store_true',
+                        help='Compact briefing section with remediation plans')
     parser.add_argument('--json', action='store_true',
                         help='Output machine-readable JSON')
     parser.add_argument('--category', default=None,
@@ -448,6 +558,8 @@ def main():
             "total_file_mentions": sum(len(g['file_mentions']) for g in gaps.values()),
             "total_blocked_sorrys": sum(len(g['blocked_sorrys']) for g in gaps.values()),
         }))
+    elif args.briefing:
+        print_briefing(gaps)
     elif args.summary:
         print_summary(gaps)
     else:

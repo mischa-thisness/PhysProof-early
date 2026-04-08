@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-07T20:52:44.734874",
+  "generated": "2026-04-07T21:27:21.173688",
   "stats": {
     "total": 120,
     "total_sorry_tokens": 156,
@@ -1444,7 +1444,11 @@
       "universe_polymorphism": [],
       "missing_typeclasses": [],
       "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
+      "required_mathlib_imports": [
+        "session 102: - `simply_connected`: rated very-hard, confirmed **blocked** (Mathlib gap)",
+        "session 133: - `simply_connected` \u2014 Mathlib blocker: zero instances of SimplyConnectedSpace for non-contractible spaces. Missing: pi1(Sn)=0, fibration LES, van Kam",
+        "session 133: - `simply_connected`: rated very-hard, actual mathlib-blocker (no amount of effort suffices)"
+      ],
       "external_tracker_url": "",
       "statement_typechecks": true
     },
@@ -2534,7 +2538,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 153: - `psu_simple`: rated TRIVIAL, actually HARD (needs Lie algebra simplicity, 200+ lines, circular import blocker); session 159: - `psu_simple`: recalibrated trivial \u2192 hard (200+ lines, circular import)",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -4336,7 +4340,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 98: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -6225,7 +6229,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 157: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -6261,7 +6265,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 155: false statement detected; session 159: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -6512,7 +6516,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 129: false statement detected; session 129: false statement detected; session 129: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -6548,7 +6552,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 108: - **Critical discovery**: Session 106 strategy for `ib_resolvent_left_inverse` was CIRCULAR. Correct non-circular approach: step decomposition of h(t); session 108: 1. **`ib_resolvent_left_inverse`** (SpectralTheorem): File restructuring needed \u2014 move theorem past tfc section. Non-circular proof strategy now clear; session 108: The most striking finding was that the session 106 strategy for `ib_resolvent_left_inverse` \u2014 which looked completely sound \u2014 was **circular**. The Sp",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -8377,7 +8381,9 @@
       "universe_polymorphism": [],
       "missing_typeclasses": [],
       "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
+      "required_mathlib_imports": [
+        "session 159: 4. `eigenvalues_rev_monotone` (sorry) \u2014 reversing Mathlib's decreasing eigenvalues gives monotone. **Blocked by `equivOfCardEq` opacity** \u2014 `Classical"
+      ],
       "external_tracker_url": "",
       "statement_typechecks": true
     },
@@ -8488,7 +8494,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 120: - `RatHermitian.gapDetector_agrees`: attempted by norm_num \u2014 succeeds but theorem is vacuous (True conclusion)",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -9952,7 +9958,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 133: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -10618,7 +10624,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 133: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -11116,7 +11122,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 130: false statement detected; session 130: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -11149,7 +11155,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 133: - `martin_lof_random_incompressible` backward \u2014 FALSE: MLRandom s is vacuously false for ALL sequences (singletonTest). Forward direction simplified t",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -11735,7 +11741,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 108: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -19774,7 +19780,9 @@
       "universe_polymorphism": [],
       "missing_typeclasses": [],
       "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
+      "required_mathlib_imports": [
+        "session 135: 3. **TransferMatrix `transferMatrix_positive`** \u2014 with OS decomposition now proved at kernel level, the remaining gap is L\u00b2(G^N, Haar) Hilbert space s"
+      ],
       "external_tracker_url": "",
       "statement_typechecks": true
     },
@@ -20828,7 +20836,9 @@
       "universe_polymorphism": [],
       "missing_typeclasses": [],
       "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
+      "required_mathlib_imports": [
+        "session 157: - `annihilationComponent_adjoint`: documented as Mathlib-blocked (Sym^n InnerProductSpace)"
+      ],
       "external_tracker_url": "",
       "statement_typechecks": true
     },
@@ -23365,7 +23375,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 149: 3. **Strengthen `bit_implies_it`** \u2014 add `h0 : (0:\u211a) \u2208 spec` hypothesis to make the theorem non-vacuous. Current proof is honest but trivial.; session 149: - **`bit_implies_it` is vacuously true**: The \u211a fix from session 148 made the statement type-correct but the universal quantifier over ALL rational sp; session 149: - `bit_implies_it`: rated hard, actually TRIVIAL (vacuous) \u2014 the \u211a fix made it type-correct but didn't fix the quantifier issue",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -24551,7 +24561,11 @@
       "universe_polymorphism": [],
       "missing_typeclasses": [],
       "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
+      "required_mathlib_imports": [
+        "session 76: - `spectralGapMatrix_continuous` blocked \u2014 Mathlib has no eigenvalue continuity (Weyl's inequality absent).",
+        "session 76: 6. `spectralGapMatrix_continuous` \u2014 blocked by Mathlib (no eigenvalue continuity)",
+        "session 157: - `spectralGapMatrix_continuous`: reclassified medium \u2192 hard (Mathlib-blocked, Weyl perturbation theory)"
+      ],
       "external_tracker_url": "",
       "statement_typechecks": true
     },
@@ -25114,7 +25128,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 56: false statement detected",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -25257,7 +25271,10 @@
       "universe_polymorphism": [],
       "missing_typeclasses": [],
       "known_elaborator_errors": "",
-      "required_mathlib_imports": [],
+      "required_mathlib_imports": [
+        "session 98: - `finite_lattice_gap_decidable` \u2014 STUCK. Labeled easy but actually hard: `ComputablePred` requires Sturm sequences for rational polynomial root isola",
+        "session 111: - `finite_lattice_gap_decidable`: rated easy in sorry-db \u2192 actually hard (5 Mathlib blockers: no computable polynomial ops, no Sturm chains). Was alre"
+      ],
       "external_tracker_url": "",
       "statement_typechecks": true
     },
@@ -25296,7 +25313,7 @@
       "downgrade_strategy": "",
       "universe_polymorphism": [],
       "missing_typeclasses": [],
-      "known_elaborator_errors": "",
+      "known_elaborator_errors": "session 46: We have 96 proved sorrys. We have a build that passes with 8193 jobs. We have a theorem called `yang_mills_existence_and_mass_gap` that looks impressi",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true
@@ -34136,8 +34153,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 430
-  }
+  ]
 }

@@ -299,6 +299,10 @@ NEW_PROOFS=$((DONE - BEFORE_DONE))
 echo "  Sorry: $TOTAL open, $DONE done (+$NEW_PROOFS this session), $READY ready"
 echo "  References: $REF_STATS"
 
+# Extract session errors into sorry-db metadata (build log + journals)
+ERROR_EXTRACT_OUT=$(python3 scripts/extract-session-errors.py --from-journals --apply --summary 2>/dev/null || echo "(error extraction failed)")
+echo "  $ERROR_EXTRACT_OUT"
+
 # ── Integrity gate: halt on CRITICAL regressions ──
 INTEGRITY_WARNINGS=0
 
