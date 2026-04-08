@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-08T09:17:33.346129",
+  "generated": "2026-04-08T13:13:47.162196",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -17923,73 +17923,101 @@
     },
     "alpha_s_tau": {
       "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",
-      "line": 116,
+      "line": 117,
       "kind": "def",
       "signature": "def alpha_s_tau : Measurement where experimentName",
       "hash": "bb60e271924f113c"
     },
     "alpha_s_mz": {
       "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",
-      "line": 128,
+      "line": 129,
       "kind": "def",
       "signature": "def alpha_s_mz : Measurement where experimentName",
       "hash": "92a87a04ccd1592c"
     },
     "alpha_s_1tev": {
       "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",
-      "line": 140,
+      "line": 141,
       "kind": "def",
       "signature": "def alpha_s_1tev : Measurement where experimentName",
       "hash": "4690c65f79f68ea8"
     },
     "alpha1_inv_mz": {
       "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",
-      "line": 154,
+      "line": 155,
       "kind": "def",
       "signature": "def alpha1_inv_mz : Measurement where experimentName",
       "hash": "bb683072618b36f8"
     },
     "alpha2_inv_mz": {
       "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",
-      "line": 166,
+      "line": 167,
       "kind": "def",
       "signature": "def alpha2_inv_mz : Measurement where experimentName",
       "hash": "5609ce12b2db0222"
     },
     "asymptotic_freedom_tau_to_z": {
       "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",
-      "line": 180,
+      "line": 181,
       "kind": "theorem",
       "signature": "theorem asymptotic_freedom_tau_to_z : (alpha_s_mz.value : \u211d) < alpha_s_tau.value",
       "hash": "cc35c4aac81a6a0c"
     },
     "asymptotic_freedom_z_to_tev": {
       "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",
-      "line": 186,
+      "line": 187,
       "kind": "theorem",
       "signature": "theorem asymptotic_freedom_z_to_tev : (alpha_s_1tev.value : \u211d) < alpha_s_mz.value",
       "hash": "7ec69dc5a7dde881"
     },
     "asymptotic_freedom_full": {
       "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",
-      "line": 192,
+      "line": 193,
       "kind": "theorem",
       "signature": "theorem asymptotic_freedom_full : (alpha_s_1tev.value : \u211d) < alpha_s_mz.value \u2227 (alpha_s_mz.value : \u211d) < alpha_s_tau.value",
       "hash": "6b573e9be5b66373"
     },
     "coupling_ordering_at_mz": {
       "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",
-      "line": 203,
+      "line": 204,
       "kind": "theorem",
       "signature": "theorem coupling_ordering_at_mz : (alpha2_inv_mz.value : \u211d) < alpha1_inv_mz.value",
       "hash": "09757d0468d3be85"
     },
     "asymptoticFreedomTest_consistent": {
       "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",
-      "line": 217,
+      "line": 218,
       "kind": "theorem",
       "signature": "theorem asymptoticFreedomTest_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "85cd081d10e0d9bf"
+    },
+    "alpha_s_mz_tev_disjoint": {
+      "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",
+      "line": 230,
+      "kind": "theorem",
+      "signature": "theorem alpha_s_mz_tev_disjoint : alpha_s_1tev.disjointFrom alpha_s_mz",
+      "hash": "d82e7272434acfc7"
+    },
+    "alpha_s_tau_mz_disjoint": {
+      "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",
+      "line": 237,
+      "kind": "theorem",
+      "signature": "theorem alpha_s_tau_mz_disjoint : alpha_s_mz.disjointFrom alpha_s_tau",
+      "hash": "c2a7975913ae3262"
+    },
+    "ir_free_theory_falsified": {
+      "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",
+      "line": 247,
+      "kind": "theorem",
+      "signature": "theorem ir_free_theory_falsified (T : Prop) (hT : T \u2192 (alpha_s_tau.value : \u211d) \u2264 alpha_s_1tev.value) : \u00ac T",
+      "hash": "4b28f32939e0600b"
+    },
+    "strong_coupling_perturbative": {
+      "file": "PhysProof/Validation/AsymptoticFreedomTest.lean",
+      "line": 256,
+      "kind": "theorem",
+      "signature": "theorem strong_coupling_perturbative (T : Prop) (hT : T \u2192 alpha_s_mz.consistentWith (Set.Icc (1/2) 1)) : \u00ac T",
+      "hash": "6d176193b1d578e2"
     },
     "bekensteinHawkingEntropy": {
       "file": "PhysProof/Validation/BekensteinTest.lean",
@@ -18229,61 +18257,264 @@
       "signature": "theorem hensenBellTest_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "341259ad716953bc"
     },
+    "m87_shadow_diameter": {
+      "file": "PhysProof/Validation/BlackHoleTest.lean",
+      "line": 97,
+      "kind": "def",
+      "signature": "def m87_shadow_diameter : Measurement where experimentName",
+      "hash": "62b67517a1fc5526"
+    },
+    "m87_bh_mass": {
+      "file": "PhysProof/Validation/BlackHoleTest.lean",
+      "line": 110,
+      "kind": "def",
+      "signature": "def m87_bh_mass : Measurement where experimentName",
+      "hash": "8b77e2c316930093"
+    },
+    "sgra_shadow_diameter": {
+      "file": "PhysProof/Validation/BlackHoleTest.lean",
+      "line": 123,
+      "kind": "def",
+      "signature": "def sgra_shadow_diameter : Measurement where experimentName",
+      "hash": "9a74aafe349fc4a7"
+    },
+    "m87_shadow_positive": {
+      "file": "PhysProof/Validation/BlackHoleTest.lean",
+      "line": 138,
+      "kind": "theorem",
+      "signature": "theorem m87_shadow_positive : (0 : \u211d) < (m87_shadow_diameter.value : \u211d)",
+      "hash": "bac82121caee0dfa"
+    },
+    "m87_bh_mass_positive": {
+      "file": "PhysProof/Validation/BlackHoleTest.lean",
+      "line": 143,
+      "kind": "theorem",
+      "signature": "theorem m87_bh_mass_positive : (0 : \u211d) < (m87_bh_mass.value : \u211d)",
+      "hash": "3c863d046caa274a"
+    },
+    "m87_shadow_consistent_with_gr": {
+      "file": "PhysProof/Validation/BlackHoleTest.lean",
+      "line": 154,
+      "kind": "theorem",
+      "signature": "theorem m87_shadow_consistent_with_gr : m87_shadow_diameter.consistentWith (Set.Icc (38 : \u211d) 46)",
+      "hash": "88692fec55826b39"
+    },
+    "sgra_shadow_consistent_with_gr": {
+      "file": "PhysProof/Validation/BlackHoleTest.lean",
+      "line": 165,
+      "kind": "theorem",
+      "signature": "theorem sgra_shadow_consistent_with_gr : sgra_shadow_diameter.consistentWith (Set.Icc (47 : \u211d) 56)",
+      "hash": "57393bd0e7c0fc7c"
+    },
+    "m87_sgra_independent": {
+      "file": "PhysProof/Validation/BlackHoleTest.lean",
+      "line": 175,
+      "kind": "theorem",
+      "signature": "theorem m87_sgra_independent : m87_shadow_diameter.consistentWith (Set.Icc (38 : \u211d) 56) \u2227 sgra_shadow_diameter.consistentWith (Set.Icc (38 : \u211d) 56)",
+      "hash": "1065ec21603af501"
+    },
+    "modified_gravity_no_shadow_violates": {
+      "file": "PhysProof/Validation/BlackHoleTest.lean",
+      "line": 195,
+      "kind": "theorem",
+      "signature": "theorem modified_gravity_no_shadow_violates : \u00ac (m87_shadow_diameter.consistentWith (Set.Icc (0 : \u211d) 10))",
+      "hash": "66a18583c27b9b79"
+    },
+    "modified_gravity_no_shadow_falsified": {
+      "file": "PhysProof/Validation/BlackHoleTest.lean",
+      "line": 204,
+      "kind": "theorem",
+      "signature": "theorem modified_gravity_no_shadow_falsified (T : Prop) (hT : T \u2192 m87_shadow_diameter.consistentWith (Set.Icc (0 : \u211d) 10)) : \u00ac T",
+      "hash": "f4ac4ac62dcb2e7c"
+    },
+    "m87ShadowTest_consistent": {
+      "file": "PhysProof/Validation/BlackHoleTest.lean",
+      "line": 220,
+      "kind": "theorem",
+      "signature": "theorem m87ShadowTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "4aaf4f2b2fa7e6ae"
+    },
     "cmb_temperature": {
       "file": "PhysProof/Validation/CMBTest.lean",
-      "line": 95,
+      "line": 96,
       "kind": "def",
       "signature": "def cmb_temperature : Measurement where experimentName",
       "hash": "b4825e143661604b"
     },
     "hubble_planck": {
       "file": "PhysProof/Validation/CMBTest.lean",
-      "line": 108,
+      "line": 109,
       "kind": "def",
       "signature": "def hubble_planck : Measurement where experimentName",
       "hash": "4c00f8347dd78c42"
     },
     "hubble_shoes": {
       "file": "PhysProof/Validation/CMBTest.lean",
-      "line": 122,
+      "line": 123,
       "kind": "def",
       "signature": "def hubble_shoes : Measurement where experimentName",
       "hash": "a6dbcbe228cb70a5"
     },
     "dark_energy_density": {
       "file": "PhysProof/Validation/CMBTest.lean",
-      "line": 135,
+      "line": 136,
       "kind": "def",
       "signature": "def dark_energy_density : Measurement where experimentName",
       "hash": "616fcb218a414598"
     },
     "cmb_temperature_positive": {
       "file": "PhysProof/Validation/CMBTest.lean",
-      "line": 148,
+      "line": 149,
       "kind": "theorem",
       "signature": "theorem cmb_temperature_positive : (0 : \u211d) < (cmb_temperature.value : \u211d)",
       "hash": "2caeec4d29961d7d"
     },
-    "hubble_tension": {
+    "hubble_tension_central": {
       "file": "PhysProof/Validation/CMBTest.lean",
-      "line": 154,
+      "line": 155,
       "kind": "theorem",
-      "signature": "theorem hubble_tension : (hubble_planck.value : \u211d) < hubble_shoes.value",
-      "hash": "156d9f849f69b99b"
+      "signature": "theorem hubble_tension_central : (hubble_planck.value : \u211d) < hubble_shoes.value",
+      "hash": "b1f2e50011dd2d06"
     },
     "dark_energy_dominates": {
       "file": "PhysProof/Validation/CMBTest.lean",
-      "line": 159,
+      "line": 160,
       "kind": "theorem",
       "signature": "theorem dark_energy_dominates : (1/2 : \u211d) < (dark_energy_density.value : \u211d)",
       "hash": "0d7d8f50ad632f54"
     },
+    "hubble_tension_disjoint": {
+      "file": "PhysProof/Validation/CMBTest.lean",
+      "line": 172,
+      "kind": "theorem",
+      "signature": "theorem hubble_tension_disjoint : hubble_planck.disjointFrom hubble_shoes",
+      "hash": "1e0ec3737ba02e6a"
+    },
+    "hubble_no_common_value": {
+      "file": "PhysProof/Validation/CMBTest.lean",
+      "line": 180,
+      "kind": "theorem",
+      "signature": "theorem hubble_no_common_value : \u00ac\u2203 x : \u211d, x \u2208 hubble_planck.interval \u2227 x \u2208 hubble_shoes.interval",
+      "hash": "37115bb7ff246fa1"
+    },
+    "steady_state_falsified": {
+      "file": "PhysProof/Validation/CMBTest.lean",
+      "line": 188,
+      "kind": "theorem",
+      "signature": "theorem steady_state_falsified (T : Prop) (hT : T \u2192 cmb_temperature.consistentWith (Set.Icc 0 (1/2))) : \u00ac T",
+      "hash": "59d6af15c4190761"
+    },
+    "compromise_h0_inconsistent_with_planck": {
+      "file": "PhysProof/Validation/CMBTest.lean",
+      "line": 198,
+      "kind": "theorem",
+      "signature": "theorem compromise_h0_inconsistent_with_planck : \u00ac (hubble_planck.consistentWith (Set.Icc 69 71))",
+      "hash": "aeb5c647d5fa41fc"
+    },
     "cmbTemperatureTest_consistent": {
       "file": "PhysProof/Validation/CMBTest.lean",
-      "line": 173,
+      "line": 214,
       "kind": "theorem",
       "signature": "theorem cmbTemperatureTest_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "c02fc3e402afd17d"
+    },
+    "hubblePlanckTest_consistent": {
+      "file": "PhysProof/Validation/CMBTest.lean",
+      "line": 228,
+      "kind": "theorem",
+      "signature": "theorem hubblePlanckTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "6895bac652c132b4"
+    },
+    "darkEnergyTest_consistent": {
+      "file": "PhysProof/Validation/CMBTest.lean",
+      "line": 242,
+      "kind": "theorem",
+      "signature": "theorem darkEnergyTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "2756fac87a0fa22b"
+    },
+    "ckm_vud": {
+      "file": "PhysProof/Validation/CPViolationTest.lean",
+      "line": 118,
+      "kind": "def",
+      "signature": "def ckm_vud : Measurement where experimentName",
+      "hash": "d704550cb6b24127"
+    },
+    "ckm_vus": {
+      "file": "PhysProof/Validation/CPViolationTest.lean",
+      "line": 133,
+      "kind": "def",
+      "signature": "def ckm_vus : Measurement where experimentName",
+      "hash": "d47031ff90c83ab3"
+    },
+    "ckm_vcb": {
+      "file": "PhysProof/Validation/CPViolationTest.lean",
+      "line": 148,
+      "kind": "def",
+      "signature": "def ckm_vcb : Measurement where experimentName",
+      "hash": "cb9eee8a0ec53f90"
+    },
+    "jarlskog_invariant": {
+      "file": "PhysProof/Validation/CPViolationTest.lean",
+      "line": 163,
+      "kind": "def",
+      "signature": "def jarlskog_invariant : Measurement where experimentName",
+      "hash": "8dfbf393d28508c3"
+    },
+    "ckm_row1_sum_sq": {
+      "file": "PhysProof/Validation/CPViolationTest.lean",
+      "line": 179,
+      "kind": "def",
+      "signature": "def ckm_row1_sum_sq : Measurement where experimentName",
+      "hash": "00cf47674961f88e"
+    },
+    "ckm_hierarchy": {
+      "file": "PhysProof/Validation/CPViolationTest.lean",
+      "line": 195,
+      "kind": "theorem",
+      "signature": "theorem ckm_hierarchy : (ckm_vcb.value : \u211d) < ckm_vus.value \u2227 (ckm_vus.value : \u211d) < ckm_vud.value",
+      "hash": "485f71c678efe2bb"
+    },
+    "ckm_unitarity_row1": {
+      "file": "PhysProof/Validation/CPViolationTest.lean",
+      "line": 208,
+      "kind": "theorem",
+      "signature": "theorem ckm_unitarity_row1 : (ckm_row1_sum_sq.value : \u211d) \u2208 Set.Icc (998/1000 : \u211d) (1001/1000)",
+      "hash": "451d6ef7bcccf0c2"
+    },
+    "jarlskog_positive": {
+      "file": "PhysProof/Validation/CPViolationTest.lean",
+      "line": 219,
+      "kind": "theorem",
+      "signature": "theorem jarlskog_positive : (0 : \u211d) < (jarlskog_invariant.value : \u211d)",
+      "hash": "893df97bc3408fc6"
+    },
+    "jarlskog_small": {
+      "file": "PhysProof/Validation/CPViolationTest.lean",
+      "line": 228,
+      "kind": "theorem",
+      "signature": "theorem jarlskog_small : (jarlskog_invariant.value : \u211d) < 1 / 10000",
+      "hash": "0fa578809a3252be"
+    },
+    "cp_conserving_falsified": {
+      "file": "PhysProof/Validation/CPViolationTest.lean",
+      "line": 239,
+      "kind": "theorem",
+      "signature": "theorem cp_conserving_falsified : \u00ac (jarlskog_invariant.consistentWith (Set.Icc (0 : \u211d) (1 / 10000000)))",
+      "hash": "b351b0aee7d57139"
+    },
+    "cp_conservation_falsified_by_jarlskog": {
+      "file": "PhysProof/Validation/CPViolationTest.lean",
+      "line": 248,
+      "kind": "theorem",
+      "signature": "theorem cp_conservation_falsified_by_jarlskog (T : Prop) (hT : T \u2192 jarlskog_invariant.consistentWith (Set.Icc (0 : \u211d) (1 / 10000000))) : \u00ac T",
+      "hash": "06dca3fb70b986f0"
+    },
+    "ckmUnitarityTest_consistent": {
+      "file": "PhysProof/Validation/CPViolationTest.lean",
+      "line": 266,
+      "kind": "theorem",
+      "signature": "theorem ckmUnitarityTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "67a6bcace68c9ae5"
     },
     "casimir_force_lamoreaux": {
       "file": "PhysProof/Validation/CasimirQHETest.lean",
@@ -18376,19 +18607,103 @@
       "signature": "theorem Measurement.consistentWith_mono {m : Measurement} {B1 B2 : Set \u211d} (h : m.consistentWith B1) (hsub : B1 \u2286 B2) : m.consistentWith B2",
       "hash": "15fb92da4af60078"
     },
+    "Measurement.disjointFrom": {
+      "file": "PhysProof/Validation/Consistency.lean",
+      "line": 121,
+      "kind": "def",
+      "signature": "noncomputable def Measurement.disjointFrom (m\u2081 m\u2082 : Measurement) : Prop := Disjoint m\u2081.interval m\u2082.interval /",
+      "hash": "2431e560dd60da77"
+    },
+    "Measurement.disjointFrom_of_upper_lt_lower": {
+      "file": "PhysProof/Validation/Consistency.lean",
+      "line": 129,
+      "kind": "theorem",
+      "signature": "theorem Measurement.disjointFrom_of_upper_lt_lower (m\u2081 m\u2082 : Measurement) (h : (m\u2081.value : \u211d) + m\u2081.uncertainty < (m\u2082.value : \u211d) - m\u2082.uncertainty) : m\u2081.disjointFrom m\u2082",
+      "hash": "39f98bc79b587d0f"
+    },
+    "Measurement.disjointFrom_of_upper_lt_lower'": {
+      "file": "PhysProof/Validation/Consistency.lean",
+      "line": 139,
+      "kind": "theorem",
+      "signature": "theorem Measurement.disjointFrom_of_upper_lt_lower' (m\u2081 m\u2082 : Measurement) (h : (m\u2082.value : \u211d) + m\u2082.uncertainty < (m\u2081.value : \u211d) - m\u2081.uncertainty) : m\u2081.disjointFrom m\u2082",
+      "hash": "ddd2184629f69a6d"
+    },
+    "Measurement.no_common_value_of_disjoint": {
+      "file": "PhysProof/Validation/Consistency.lean",
+      "line": 150,
+      "kind": "theorem",
+      "signature": "theorem Measurement.no_common_value_of_disjoint (m\u2081 m\u2082 : Measurement) (hd : m\u2081.disjointFrom m\u2082) : \u00ac\u2203 x : \u211d, x \u2208 m\u2081.interval \u2227 x \u2208 m\u2082.interval",
+      "hash": "879647cb1164e0de"
+    },
     "testMeasurement": {
       "file": "PhysProof/Validation/Consistency.lean",
-      "line": 118,
+      "line": 171,
       "kind": "def",
       "signature": "private def testMeasurement : Measurement where experimentName",
       "hash": "43bcdc20f6474eb6"
     },
     "precisionMeasurement": {
       "file": "PhysProof/Validation/Consistency.lean",
-      "line": 143,
+      "line": 196,
       "kind": "def",
       "signature": "private def precisionMeasurement : Measurement where experimentName",
       "hash": "0e24a3641c1b6eed"
+    },
+    "Measurement.intervals_overlap": {
+      "file": "PhysProof/Validation/CrossValidation.lean",
+      "line": 70,
+      "kind": "theorem",
+      "signature": "theorem Measurement.intervals_overlap (m\u2081 m\u2082 : Measurement) (h : (m\u2081.value : \u211d) - m\u2081.uncertainty \u2264 (m\u2082.value : \u211d) + m\u2082.uncertainty) (h' : (m\u2082.value : \u211d) - m\u2082.uncertainty \u2264 (m\u2081.value : \u211d) + m\u2081.uncertainty) : \u2203 x : \u211d, x \u2208 m\u2081.interval \u2227 x \u2208 m\u2082.interval",
+      "hash": "185606c17dbca336"
+    },
+    "bell_hensen_giustina_overlap": {
+      "file": "PhysProof/Validation/CrossValidation.lean",
+      "line": 86,
+      "kind": "theorem",
+      "signature": "theorem bell_hensen_giustina_overlap : \u2203 x : \u211d, x \u2208 hensen2015.interval \u2227 x \u2208 giustina2015.interval",
+      "hash": "834b79c7eca980fd"
+    },
+    "bell_hensen_shalm_overlap": {
+      "file": "PhysProof/Validation/CrossValidation.lean",
+      "line": 94,
+      "kind": "theorem",
+      "signature": "theorem bell_hensen_shalm_overlap : \u2203 x : \u211d, x \u2208 hensen2015.interval \u2227 x \u2208 shalm2015.interval",
+      "hash": "01c242a980bd005a"
+    },
+    "bell_giustina_shalm_overlap": {
+      "file": "PhysProof/Validation/CrossValidation.lean",
+      "line": 102,
+      "kind": "theorem",
+      "signature": "theorem bell_giustina_shalm_overlap : \u2203 x : \u211d, x \u2208 giustina2015.interval \u2227 x \u2208 shalm2015.interval",
+      "hash": "33ba87bc940e40ee"
+    },
+    "bell_2015_pairwise_consistent": {
+      "file": "PhysProof/Validation/CrossValidation.lean",
+      "line": 110,
+      "kind": "theorem",
+      "signature": "theorem bell_2015_pairwise_consistent : (\u2203 x : \u211d, x \u2208 hensen2015.interval \u2227 x \u2208 giustina2015.interval) \u2227 (\u2203 x : \u211d, x \u2208 hensen2015.interval \u2227 x \u2208 shalm2015.interval) \u2227 (\u2203 x : \u211d, x \u2208 giustina2015.interval \u2227 x \u2208 shalm2015.interval)",
+      "hash": "00899448b25cc8e0"
+    },
+    "w_z_distinct_particles": {
+      "file": "PhysProof/Validation/CrossValidation.lean",
+      "line": 121,
+      "kind": "theorem",
+      "signature": "theorem w_z_distinct_particles : w_boson_mass_cms.disjointFrom z_boson_mass_pdg",
+      "hash": "c4ade411aa8f2ba9"
+    },
+    "alpha_s_running_fully_resolved": {
+      "file": "PhysProof/Validation/CrossValidation.lean",
+      "line": 130,
+      "kind": "theorem",
+      "signature": "theorem alpha_s_running_fully_resolved : alpha_s_1tev.disjointFrom alpha_s_mz \u2227 alpha_s_mz.disjointFrom alpha_s_tau",
+      "hash": "2858830e1f7bad60"
+    },
+    "glueball_spectrum_resolved": {
+      "file": "PhysProof/Validation/CrossValidation.lean",
+      "line": 140,
+      "kind": "theorem",
+      "signature": "theorem glueball_spectrum_resolved : glueball_0pp.disjointFrom glueball_2pp \u2227 glueball_2pp.disjointFrom glueball_0mp",
+      "hash": "8c0717be19d20b4a"
     },
     "planck_length_codata": {
       "file": "PhysProof/Validation/DigitalTest.lean",
@@ -18417,6 +18732,69 @@
       "kind": "theorem",
       "signature": "theorem holometer_consistency : TestablePrediction.isConsistent (alpha",
       "hash": "8a4f128fa0a5e9f4"
+    },
+    "electron_ae_measured": {
+      "file": "PhysProof/Validation/ElectronGMinus2Test.lean",
+      "line": 97,
+      "kind": "def",
+      "signature": "def electron_ae_measured : Measurement where experimentName",
+      "hash": "9b49a158550bc1d9"
+    },
+    "electron_ae_qed": {
+      "file": "PhysProof/Validation/ElectronGMinus2Test.lean",
+      "line": 112,
+      "kind": "def",
+      "signature": "def electron_ae_qed : Measurement where experimentName",
+      "hash": "858aa3834d1cb5e1"
+    },
+    "electron_ae_positive": {
+      "file": "PhysProof/Validation/ElectronGMinus2Test.lean",
+      "line": 127,
+      "kind": "theorem",
+      "signature": "theorem electron_ae_positive : (0 : \u211d) < (electron_ae_measured.value : \u211d) - electron_ae_measured.uncertainty",
+      "hash": "3845121b5e2c0dc8"
+    },
+    "electron_ae_qed_tension": {
+      "file": "PhysProof/Validation/ElectronGMinus2Test.lean",
+      "line": 139,
+      "kind": "theorem",
+      "signature": "theorem electron_ae_qed_tension : electron_ae_measured.disjointFrom electron_ae_qed",
+      "hash": "5440942f8692a2ea"
+    },
+    "electron_ae_consistent_with_qed_bound": {
+      "file": "PhysProof/Validation/ElectronGMinus2Test.lean",
+      "line": 147,
+      "kind": "theorem",
+      "signature": "theorem electron_ae_consistent_with_qed_bound : electron_ae_measured.consistentWith (Set.Icc (1159 / 1000000) (1160 / 1000000))",
+      "hash": "2781f9094fd4bf31"
+    },
+    "electron_ae_qed_in_bound": {
+      "file": "PhysProof/Validation/ElectronGMinus2Test.lean",
+      "line": 154,
+      "kind": "theorem",
+      "signature": "theorem electron_ae_qed_in_bound : electron_ae_qed.consistentWith (Set.Icc (1159 / 1000000) (1160 / 1000000))",
+      "hash": "af51b51634a25095"
+    },
+    "electron_ae_falsifies_classical": {
+      "file": "PhysProof/Validation/ElectronGMinus2Test.lean",
+      "line": 166,
+      "kind": "theorem",
+      "signature": "theorem electron_ae_falsifies_classical : \u00ac (electron_ae_measured.consistentWith (Set.Icc (0 : \u211d) 0))",
+      "hash": "5022cde42e69f9e7"
+    },
+    "classical_dirac_falsified": {
+      "file": "PhysProof/Validation/ElectronGMinus2Test.lean",
+      "line": 174,
+      "kind": "theorem",
+      "signature": "theorem classical_dirac_falsified (T : Prop) (hT : T \u2192 electron_ae_measured.consistentWith (Set.Icc (0 : \u211d) 0)) : \u00ac T",
+      "hash": "ebeb8789a3d313ac"
+    },
+    "electronGMinus2Test_consistent": {
+      "file": "PhysProof/Validation/ElectronGMinus2Test.lean",
+      "line": 193,
+      "kind": "theorem",
+      "signature": "theorem electronGMinus2Test_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "b9fda09b1ce5d9e5"
     },
     "Measurement.falsifies": {
       "file": "PhysProof/Validation/Falsifiability.lean",
@@ -18469,80 +18847,108 @@
     },
     "glueball_0pp": {
       "file": "PhysProof/Validation/GlueballTest.lean",
-      "line": 131,
+      "line": 132,
       "kind": "def",
       "signature": "def glueball_0pp : Measurement where experimentName",
       "hash": "16721b28e96893c4"
     },
     "glueball_2pp": {
       "file": "PhysProof/Validation/GlueballTest.lean",
-      "line": 143,
+      "line": 144,
       "kind": "def",
       "signature": "def glueball_2pp : Measurement where experimentName",
       "hash": "638869cc99d93143"
     },
     "glueball_0mp": {
       "file": "PhysProof/Validation/GlueballTest.lean",
-      "line": 155,
+      "line": 156,
       "kind": "def",
       "signature": "def glueball_0mp : Measurement where experimentName",
       "hash": "b6db2e0aa5b8416b"
     },
     "string_tension": {
       "file": "PhysProof/Validation/GlueballTest.lean",
-      "line": 167,
+      "line": 168,
       "kind": "def",
       "signature": "def string_tension : Measurement where experimentName",
       "hash": "aded5a84e1cb1e80"
     },
     "pion_mass_pdg": {
       "file": "PhysProof/Validation/GlueballTest.lean",
-      "line": 184,
+      "line": 185,
       "kind": "def",
       "signature": "def pion_mass_pdg : Measurement where experimentName",
       "hash": "ebfca207cc03ed49"
     },
     "glueball_mass_gap_positive": {
       "file": "PhysProof/Validation/GlueballTest.lean",
-      "line": 198,
+      "line": 199,
       "kind": "theorem",
       "signature": "theorem glueball_mass_gap_positive : (0 : \u211d) < (glueball_0pp.value : \u211d) - glueball_0pp.uncertainty",
       "hash": "96de74514a721023"
     },
     "glueball_mass_hierarchy": {
       "file": "PhysProof/Validation/GlueballTest.lean",
-      "line": 204,
+      "line": 205,
       "kind": "theorem",
       "signature": "theorem glueball_mass_hierarchy : (glueball_0pp.value : \u211d) < glueball_2pp.value \u2227 (glueball_2pp.value : \u211d) < glueball_0mp.value",
       "hash": "6677a0b34df43b29"
     },
     "glueball_string_ratio_consistent": {
       "file": "PhysProof/Validation/GlueballTest.lean",
-      "line": 213,
+      "line": 214,
       "kind": "theorem",
       "signature": "theorem glueball_string_ratio_consistent : (glueball_0pp.value : \u211d) / string_tension.value \u2208 Set.Icc (35/10 : \u211d) (43/10)",
       "hash": "5e5e8676546360fa"
     },
     "pion_mass_positive": {
       "file": "PhysProof/Validation/GlueballTest.lean",
-      "line": 219,
+      "line": 220,
       "kind": "theorem",
       "signature": "theorem pion_mass_positive : (0 : \u211d) < (pion_mass_pdg.value : \u211d)",
       "hash": "7273b9cee353814f"
     },
     "glueballMassGapTest_consistent": {
       "file": "PhysProof/Validation/GlueballTest.lean",
-      "line": 235,
+      "line": 236,
       "kind": "theorem",
       "signature": "theorem glueballMassGapTest_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "35071537db9f7f1c"
     },
     "pionMassTest_consistent": {
       "file": "PhysProof/Validation/GlueballTest.lean",
-      "line": 252,
+      "line": 253,
       "kind": "theorem",
       "signature": "theorem pionMassTest_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "c16a133626870daa"
+    },
+    "glueball_0pp_2pp_disjoint": {
+      "file": "PhysProof/Validation/GlueballTest.lean",
+      "line": 265,
+      "kind": "theorem",
+      "signature": "theorem glueball_0pp_2pp_disjoint : glueball_0pp.disjointFrom glueball_2pp",
+      "hash": "5cd146f599f514bf"
+    },
+    "glueball_2pp_0mp_disjoint": {
+      "file": "PhysProof/Validation/GlueballTest.lean",
+      "line": 272,
+      "kind": "theorem",
+      "signature": "theorem glueball_2pp_0mp_disjoint : glueball_2pp.disjointFrom glueball_0mp",
+      "hash": "17cb7c11bf86e80a"
+    },
+    "massless_spectrum_falsified": {
+      "file": "PhysProof/Validation/GlueballTest.lean",
+      "line": 281,
+      "kind": "theorem",
+      "signature": "theorem massless_spectrum_falsified (T : Prop) (hT : T \u2192 glueball_0pp.consistentWith (Set.Icc 0 (1/2))) : \u00ac T",
+      "hash": "e2ca04280fab14e0"
+    },
+    "heavy_glueball_falsified": {
+      "file": "PhysProof/Validation/GlueballTest.lean",
+      "line": 290,
+      "kind": "theorem",
+      "signature": "theorem heavy_glueball_falsified (T : Prop) (hT : T \u2192 glueball_0pp.consistentWith (Set.Icc 3 5)) : \u00ac T",
+      "hash": "c7b9b1f8e24a33ec"
     },
     "gw150914_final_mass": {
       "file": "PhysProof/Validation/GravitationalWaveTest.lean",
@@ -18602,38 +19008,136 @@
     },
     "higgs_mass_combined": {
       "file": "PhysProof/Validation/HiggsTest.lean",
-      "line": 73,
+      "line": 74,
       "kind": "def",
       "signature": "def higgs_mass_combined : Measurement where experimentName",
       "hash": "7fed68d21987167d"
     },
     "higgs_vev": {
       "file": "PhysProof/Validation/HiggsTest.lean",
-      "line": 86,
+      "line": 87,
       "kind": "def",
       "signature": "def higgs_vev : Measurement where experimentName",
       "hash": "29bd7c233b74c063"
     },
     "higgs_mass_positive": {
       "file": "PhysProof/Validation/HiggsTest.lean",
-      "line": 97,
+      "line": 98,
       "kind": "theorem",
       "signature": "theorem higgs_mass_positive : (0 : \u211d) < (higgs_mass_combined.value : \u211d) - higgs_mass_combined.uncertainty",
       "hash": "b448c3b3461ed366"
     },
     "higgs_mass_lt_vev": {
       "file": "PhysProof/Validation/HiggsTest.lean",
-      "line": 103,
+      "line": 104,
       "kind": "theorem",
       "signature": "theorem higgs_mass_lt_vev : (higgs_mass_combined.value : \u211d) < higgs_vev.value",
       "hash": "beeb33ff85245f04"
     },
     "higgsMassTest_consistent": {
       "file": "PhysProof/Validation/HiggsTest.lean",
-      "line": 120,
+      "line": 121,
       "kind": "theorem",
       "signature": "theorem higgsMassTest_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "9137246029a19364"
+    },
+    "higgs_to_vev_ratio": {
+      "file": "PhysProof/Validation/HiggsTest.lean",
+      "line": 132,
+      "kind": "theorem",
+      "signature": "theorem higgs_to_vev_ratio : (higgs_mass_combined.value : \u211d) / higgs_vev.value \u2208 Set.Icc (505/1000 : \u211d) (515/1000)",
+      "hash": "763457cd9f0013d8"
+    },
+    "higgs_well_above_w_scale": {
+      "file": "PhysProof/Validation/HiggsTest.lean",
+      "line": 140,
+      "kind": "theorem",
+      "signature": "theorem higgs_well_above_w_scale : (80 : \u211d) + 1 < (higgs_mass_combined.value : \u211d) - higgs_mass_combined.uncertainty",
+      "hash": "b5e4cbf510b3e572"
+    },
+    "technicolor_falsified": {
+      "file": "PhysProof/Validation/HiggsTest.lean",
+      "line": 148,
+      "kind": "theorem",
+      "signature": "theorem technicolor_falsified (T : Prop) (hT : T \u2192 higgs_mass_combined.consistentWith (Set.Icc 500 1000)) : \u00ac T",
+      "hash": "ff368215844ee340"
+    },
+    "fourth_generation_falsified": {
+      "file": "PhysProof/Validation/HiggsTest.lean",
+      "line": 157,
+      "kind": "theorem",
+      "signature": "theorem fourth_generation_falsified (T : Prop) (hT : T \u2192 higgs_mass_combined.consistentWith (Set.Icc 600 1000)) : \u00ac T",
+      "hash": "0843205ca9834360"
+    },
+    "higgsVEVTest_consistent": {
+      "file": "PhysProof/Validation/HiggsTest.lean",
+      "line": 173,
+      "kind": "theorem",
+      "signature": "theorem higgsVEVTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "1b81a307848b8084"
+    },
+    "lamb_shift_2s_2p": {
+      "file": "PhysProof/Validation/LambShiftTest.lean",
+      "line": 98,
+      "kind": "def",
+      "signature": "def lamb_shift_2s_2p : Measurement where experimentName",
+      "hash": "86de6876599294f4"
+    },
+    "lamb_shift_qed_prediction": {
+      "file": "PhysProof/Validation/LambShiftTest.lean",
+      "line": 112,
+      "kind": "def",
+      "signature": "def lamb_shift_qed_prediction : Measurement where experimentName",
+      "hash": "9df8d1866416cffd"
+    },
+    "lamb_shift_positive": {
+      "file": "PhysProof/Validation/LambShiftTest.lean",
+      "line": 128,
+      "kind": "theorem",
+      "signature": "theorem lamb_shift_positive : (0 : \u211d) < (lamb_shift_2s_2p.value : \u211d) - lamb_shift_2s_2p.uncertainty",
+      "hash": "34a7aaeec872b707"
+    },
+    "lamb_shift_consistent_with_qed": {
+      "file": "PhysProof/Validation/LambShiftTest.lean",
+      "line": 138,
+      "kind": "theorem",
+      "signature": "theorem lamb_shift_consistent_with_qed : \u00ac (lamb_shift_2s_2p.disjointFrom lamb_shift_qed_prediction)",
+      "hash": "7afdfbde3015d612"
+    },
+    "lamb_shift_in_qed_window": {
+      "file": "PhysProof/Validation/LambShiftTest.lean",
+      "line": 155,
+      "kind": "theorem",
+      "signature": "theorem lamb_shift_in_qed_window : lamb_shift_2s_2p.consistentWith (Set.Icc 1050 1065)",
+      "hash": "2d0d92a63a42e22f"
+    },
+    "lamb_shift_qed_in_window": {
+      "file": "PhysProof/Validation/LambShiftTest.lean",
+      "line": 162,
+      "kind": "theorem",
+      "signature": "theorem lamb_shift_qed_in_window : lamb_shift_qed_prediction.consistentWith (Set.Icc 1050 1065)",
+      "hash": "edc2225e49278b56"
+    },
+    "lamb_shift_falsifies_dirac": {
+      "file": "PhysProof/Validation/LambShiftTest.lean",
+      "line": 174,
+      "kind": "theorem",
+      "signature": "theorem lamb_shift_falsifies_dirac : \u00ac (lamb_shift_2s_2p.consistentWith (Set.Icc (0 : \u211d) 1))",
+      "hash": "7d333dea98a53f27"
+    },
+    "dirac_degeneracy_falsified": {
+      "file": "PhysProof/Validation/LambShiftTest.lean",
+      "line": 182,
+      "kind": "theorem",
+      "signature": "theorem dirac_degeneracy_falsified (T : Prop) (hT : T \u2192 lamb_shift_2s_2p.consistentWith (Set.Icc (0 : \u211d) 1)) : \u00ac T",
+      "hash": "0a966df32758fe92"
+    },
+    "lambShiftTest_consistent": {
+      "file": "PhysProof/Validation/LambShiftTest.lean",
+      "line": 200,
+      "kind": "theorem",
+      "signature": "theorem lambShiftTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "9e85b3941e660b21"
     },
     "landauer_erasure_berut": {
       "file": "PhysProof/Validation/LandauerTest.lean",
@@ -18747,6 +19251,62 @@
       "signature": "theorem Measurement.subValues_interval_contains (m1 m2 : Measurement) (x : \u211d) (y : \u211d) (hx : x \u2208 m1.interval) (hy : y \u2208 m2.interval) : x - y \u2208 (m1.subValues m2).interval",
       "hash": "e127019e2a857b74"
     },
+    "muon_amu_fnal": {
+      "file": "PhysProof/Validation/MuonGMinus2Test.lean",
+      "line": 84,
+      "kind": "def",
+      "signature": "def muon_amu_fnal : Measurement where experimentName",
+      "hash": "ba9afc2c0bcbff01"
+    },
+    "muon_amu_sm": {
+      "file": "PhysProof/Validation/MuonGMinus2Test.lean",
+      "line": 97,
+      "kind": "def",
+      "signature": "def muon_amu_sm : Measurement where experimentName",
+      "hash": "33ad1a4ca4961cd1"
+    },
+    "muon_amu_positive": {
+      "file": "PhysProof/Validation/MuonGMinus2Test.lean",
+      "line": 112,
+      "kind": "theorem",
+      "signature": "theorem muon_amu_positive : (0 : \u211d) < (muon_amu_fnal.value : \u211d) - muon_amu_fnal.uncertainty",
+      "hash": "7aab75bfcfc8dbd8"
+    },
+    "muon_gminus2_tension": {
+      "file": "PhysProof/Validation/MuonGMinus2Test.lean",
+      "line": 130,
+      "kind": "theorem",
+      "signature": "theorem muon_gminus2_tension : muon_amu_sm.disjointFrom muon_amu_fnal := Measurement.disjointFrom_of_upper_lt_lower muon_amu_sm muon_amu_fnal (by simp [muon_amu_sm, muon_amu_fnal]; norm_num) /-! ## QED scale consistency -/ /",
+      "hash": "51e1860e8276ed84"
+    },
+    "muon_amu_consistent_with_qed_scale": {
+      "file": "PhysProof/Validation/MuonGMinus2Test.lean",
+      "line": 139,
+      "kind": "theorem",
+      "signature": "theorem muon_amu_consistent_with_qed_scale : muon_amu_fnal.consistentWith (Set.Icc (1/1000 : \u211d) (2/1000))",
+      "hash": "e4c1618c13f87f55"
+    },
+    "classical_amu_zero_violates": {
+      "file": "PhysProof/Validation/MuonGMinus2Test.lean",
+      "line": 151,
+      "kind": "theorem",
+      "signature": "theorem classical_amu_zero_violates : \u00ac (muon_amu_fnal.consistentWith (Set.Icc (0 : \u211d) (1/1000)))",
+      "hash": "9dcfd3cd5527992c"
+    },
+    "classical_amu_zero_falsified": {
+      "file": "PhysProof/Validation/MuonGMinus2Test.lean",
+      "line": 160,
+      "kind": "theorem",
+      "signature": "theorem classical_amu_zero_falsified (T : Prop) (hT : T \u2192 muon_amu_fnal.consistentWith (Set.Icc (0 : \u211d) (1 / 1000))) : \u00ac T",
+      "hash": "8571ca2466e0012b"
+    },
+    "muonGMinus2Test_consistent": {
+      "file": "PhysProof/Validation/MuonGMinus2Test.lean",
+      "line": 179,
+      "kind": "theorem",
+      "signature": "theorem muonGMinus2Test_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "4e031b5321786c92"
+    },
     "neutrino_mass_katrin": {
       "file": "PhysProof/Validation/NeutrinoTest.lean",
       "line": 83,
@@ -18830,6 +19390,104 @@
       "kind": "theorem",
       "signature": "theorem proton_mass_supports_gap : TestablePrediction.isConsistent (alpha",
       "hash": "24b2da6d27ac2552"
+    },
+    "up_quark_mass": {
+      "file": "PhysProof/Validation/QuarkMassTest.lean",
+      "line": 124,
+      "kind": "def",
+      "signature": "def up_quark_mass : Measurement where experimentName",
+      "hash": "8a8682587e83a2f4"
+    },
+    "down_quark_mass": {
+      "file": "PhysProof/Validation/QuarkMassTest.lean",
+      "line": 137,
+      "kind": "def",
+      "signature": "def down_quark_mass : Measurement where experimentName",
+      "hash": "2c2af9a3487b265a"
+    },
+    "strange_quark_mass": {
+      "file": "PhysProof/Validation/QuarkMassTest.lean",
+      "line": 150,
+      "kind": "def",
+      "signature": "def strange_quark_mass : Measurement where experimentName",
+      "hash": "1cf047c75d6441a1"
+    },
+    "charm_quark_mass": {
+      "file": "PhysProof/Validation/QuarkMassTest.lean",
+      "line": 163,
+      "kind": "def",
+      "signature": "def charm_quark_mass : Measurement where experimentName",
+      "hash": "f97b339b469ff329"
+    },
+    "bottom_quark_mass": {
+      "file": "PhysProof/Validation/QuarkMassTest.lean",
+      "line": 176,
+      "kind": "def",
+      "signature": "def bottom_quark_mass : Measurement where experimentName",
+      "hash": "73c6f4160313ddb9"
+    },
+    "quark_mass_hierarchy": {
+      "file": "PhysProof/Validation/QuarkMassTest.lean",
+      "line": 190,
+      "kind": "theorem",
+      "signature": "theorem quark_mass_hierarchy : (up_quark_mass.value : \u211d) < down_quark_mass.value \u2227 (down_quark_mass.value : \u211d) < strange_quark_mass.value",
+      "hash": "690bb2a97bf4c6fa"
+    },
+    "heavy_quark_hierarchy": {
+      "file": "PhysProof/Validation/QuarkMassTest.lean",
+      "line": 199,
+      "kind": "theorem",
+      "signature": "theorem heavy_quark_hierarchy : (charm_quark_mass.value : \u211d) < bottom_quark_mass.value",
+      "hash": "48d9bb2c252b04d2"
+    },
+    "light_heavy_gap": {
+      "file": "PhysProof/Validation/QuarkMassTest.lean",
+      "line": 208,
+      "kind": "theorem",
+      "signature": "theorem light_heavy_gap : (strange_quark_mass.value : \u211d) / 1000 < charm_quark_mass.value",
+      "hash": "561cafac4dc3e69d"
+    },
+    "up_down_mass_ratio": {
+      "file": "PhysProof/Validation/QuarkMassTest.lean",
+      "line": 218,
+      "kind": "theorem",
+      "signature": "theorem up_down_mass_ratio : (down_quark_mass.value : \u211d) / up_quark_mass.value \u2208 Set.Icc (18/10 : \u211d) (28/10)",
+      "hash": "bc1eaa2a37a2bd40"
+    },
+    "strange_to_light_ratio": {
+      "file": "PhysProof/Validation/QuarkMassTest.lean",
+      "line": 227,
+      "kind": "theorem",
+      "signature": "theorem strange_to_light_ratio : (strange_quark_mass.value : \u211d) / ((up_quark_mass.value + down_quark_mass.value) / 2) \u2208 Set.Icc (25 : \u211d) 30",
+      "hash": "61556ec4bd3fddb5"
+    },
+    "up_quark_mass_nonzero": {
+      "file": "PhysProof/Validation/QuarkMassTest.lean",
+      "line": 239,
+      "kind": "theorem",
+      "signature": "theorem up_quark_mass_nonzero : (0 : \u211d) < (up_quark_mass.value : \u211d) - up_quark_mass.uncertainty",
+      "hash": "7be779efcae837d0"
+    },
+    "massless_up_quark_falsified": {
+      "file": "PhysProof/Validation/QuarkMassTest.lean",
+      "line": 246,
+      "kind": "theorem",
+      "signature": "theorem massless_up_quark_falsified : \u00ac (up_quark_mass.consistentWith (Set.Icc (-1/10 : \u211d) (1/10)))",
+      "hash": "439f5ec802a893a2"
+    },
+    "upQuarkMassTest_consistent": {
+      "file": "PhysProof/Validation/QuarkMassTest.lean",
+      "line": 265,
+      "kind": "theorem",
+      "signature": "theorem upQuarkMassTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "d298c40cd8ee644f"
+    },
+    "bottomQuarkMassTest_consistent": {
+      "file": "PhysProof/Validation/QuarkMassTest.lean",
+      "line": 282,
+      "kind": "theorem",
+      "signature": "theorem bottomQuarkMassTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "d958d5814ce985b3"
     },
     "rydbergFrequency": {
       "file": "PhysProof/Validation/SpectralTest.lean",
@@ -18950,6 +19608,90 @@
       "signature": "theorem hydrogen1S2STest_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "2f00e2293e81158b"
     },
+    "bcs_gap_ratio": {
+      "file": "PhysProof/Validation/SuperconductorTest.lean",
+      "line": 114,
+      "kind": "def",
+      "signature": "def bcs_gap_ratio : Measurement where experimentName",
+      "hash": "60b9972f40f905d8"
+    },
+    "london_penetration_al": {
+      "file": "PhysProof/Validation/SuperconductorTest.lean",
+      "line": 128,
+      "kind": "def",
+      "signature": "def london_penetration_al : Measurement where experimentName",
+      "hash": "e798e2a703015f9a"
+    },
+    "nb_critical_temp": {
+      "file": "PhysProof/Validation/SuperconductorTest.lean",
+      "line": 142,
+      "kind": "def",
+      "signature": "def nb_critical_temp : Measurement where experimentName",
+      "hash": "73c14528189b880a"
+    },
+    "ybco_critical_temp": {
+      "file": "PhysProof/Validation/SuperconductorTest.lean",
+      "line": 156,
+      "kind": "def",
+      "signature": "def ybco_critical_temp : Measurement where experimentName",
+      "hash": "9f3204f5e45518f5"
+    },
+    "bcs_gap_ratio_consistent": {
+      "file": "PhysProof/Validation/SuperconductorTest.lean",
+      "line": 172,
+      "kind": "theorem",
+      "signature": "theorem bcs_gap_ratio_consistent : bcs_gap_ratio.consistentWith (Set.Icc (350/100 : \u211d) (356/100))",
+      "hash": "7ca519a972c3fcdb"
+    },
+    "bcs_gap_ratio_near_universal": {
+      "file": "PhysProof/Validation/SuperconductorTest.lean",
+      "line": 180,
+      "kind": "theorem",
+      "signature": "theorem bcs_gap_ratio_near_universal : (bcs_gap_ratio.value : \u211d) \u2208 Set.Icc (350/100 : \u211d) (356/100)",
+      "hash": "8981fa8ef540a444"
+    },
+    "nb_is_conventional": {
+      "file": "PhysProof/Validation/SuperconductorTest.lean",
+      "line": 189,
+      "kind": "theorem",
+      "signature": "theorem nb_is_conventional : nb_critical_temp.consistentWith (Set.Icc (9 : \u211d) 10)",
+      "hash": "726d91639d70747a"
+    },
+    "ybco_above_nitrogen": {
+      "file": "PhysProof/Validation/SuperconductorTest.lean",
+      "line": 199,
+      "kind": "theorem",
+      "signature": "theorem ybco_above_nitrogen : (ybco_critical_temp.value : \u211d) - ybco_critical_temp.uncertainty > 77",
+      "hash": "1366d617813081a7"
+    },
+    "ybco_exceeds_bcs_limit_violates": {
+      "file": "PhysProof/Validation/SuperconductorTest.lean",
+      "line": 212,
+      "kind": "theorem",
+      "signature": "theorem ybco_exceeds_bcs_limit_violates : \u00ac (ybco_critical_temp.consistentWith (Set.Icc (0 : \u211d) 40))",
+      "hash": "71b7abdc42a9be6d"
+    },
+    "ybco_exceeds_bcs_limit_falsified": {
+      "file": "PhysProof/Validation/SuperconductorTest.lean",
+      "line": 221,
+      "kind": "theorem",
+      "signature": "theorem ybco_exceeds_bcs_limit_falsified (T : Prop) (hT : T \u2192 ybco_critical_temp.consistentWith (Set.Icc (0 : \u211d) 40)) : \u00ac T",
+      "hash": "c311531975193eba"
+    },
+    "high_tc_low_tc_disjoint": {
+      "file": "PhysProof/Validation/SuperconductorTest.lean",
+      "line": 232,
+      "kind": "theorem",
+      "signature": "theorem high_tc_low_tc_disjoint : nb_critical_temp.disjointFrom ybco_critical_temp := Measurement.disjointFrom_of_upper_lt_lower nb_critical_temp ybco_critical_temp (by simp [nb_critical_temp, ybco_critical_temp]; norm_num) /-! ## TestablePrediction instance -/ /",
+      "hash": "59c94f8ab1e03be0"
+    },
+    "bcsGapRatioTest_consistent": {
+      "file": "PhysProof/Validation/SuperconductorTest.lean",
+      "line": 248,
+      "kind": "theorem",
+      "signature": "theorem bcsGapRatioTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "99f7b58edc2efe73"
+    },
     "teleportation_fidelity": {
       "file": "PhysProof/Validation/TeleportationTest.lean",
       "line": 85,
@@ -19013,47 +19755,159 @@
       "signature": "theorem TestablePrediction.falsify {alpha : Type*} [inst : TestablePrediction alpha] {T : Prop} (hTheory : T \u2192 TestablePrediction.isConsistent (alpha",
       "hash": "ae2bbd90d3e2f637"
     },
+    "top_mass_cms": {
+      "file": "PhysProof/Validation/TopQuarkTest.lean",
+      "line": 100,
+      "kind": "def",
+      "signature": "def top_mass_cms : Measurement where experimentName",
+      "hash": "4d5da500f60ea256"
+    },
+    "top_mass_atlas": {
+      "file": "PhysProof/Validation/TopQuarkTest.lean",
+      "line": 112,
+      "kind": "def",
+      "signature": "def top_mass_atlas : Measurement where experimentName",
+      "hash": "d511d066984d0ce5"
+    },
+    "top_mass_world": {
+      "file": "PhysProof/Validation/TopQuarkTest.lean",
+      "line": 124,
+      "kind": "def",
+      "signature": "def top_mass_world : Measurement where experimentName",
+      "hash": "66724c1804d6b679"
+    },
+    "top_mass_positive": {
+      "file": "PhysProof/Validation/TopQuarkTest.lean",
+      "line": 138,
+      "kind": "theorem",
+      "signature": "theorem top_mass_positive : (0 : \u211d) < (top_mass_world.value : \u211d) - top_mass_world.uncertainty",
+      "hash": "b74a93c4634b6236"
+    },
+    "top_mass_cms_atlas_consistent": {
+      "file": "PhysProof/Validation/TopQuarkTest.lean",
+      "line": 148,
+      "kind": "theorem",
+      "signature": "theorem top_mass_cms_atlas_consistent : top_mass_cms.consistentWith (Set.Icc (172 : \u211d) 173) \u2227 top_mass_atlas.consistentWith (Set.Icc (172 : \u211d) 173)",
+      "hash": "33fe0cf8538ccc53"
+    },
+    "top_mass_sanity_lower": {
+      "file": "PhysProof/Validation/TopQuarkTest.lean",
+      "line": 162,
+      "kind": "theorem",
+      "signature": "theorem top_mass_sanity_lower : (170 : \u211d) < (top_mass_world.value : \u211d)",
+      "hash": "7ae7ddd25ddf9797"
+    },
+    "top_mass_sanity_upper": {
+      "file": "PhysProof/Validation/TopQuarkTest.lean",
+      "line": 167,
+      "kind": "theorem",
+      "signature": "theorem top_mass_sanity_upper : (top_mass_world.value : \u211d) < 175",
+      "hash": "23a7c8e8d7af32f5"
+    },
+    "top_heavier_than_w": {
+      "file": "PhysProof/Validation/TopQuarkTest.lean",
+      "line": 176,
+      "kind": "theorem",
+      "signature": "theorem top_heavier_than_w : (805 / 10 : \u211d) < (top_mass_world.value : \u211d) - top_mass_world.uncertainty",
+      "hash": "71e6fb83de8fb609"
+    },
+    "top_yukawa_near_unity": {
+      "file": "PhysProof/Validation/TopQuarkTest.lean",
+      "line": 188,
+      "kind": "theorem",
+      "signature": "theorem top_yukawa_near_unity : (top_mass_world.value : \u211d) / (24622 / 100 : \u211d) \u2208 Set.Icc (69/100 : \u211d) (72/100)",
+      "hash": "98bf680b032c02f5"
+    },
+    "technicolor_light_top_violates": {
+      "file": "PhysProof/Validation/TopQuarkTest.lean",
+      "line": 197,
+      "kind": "theorem",
+      "signature": "theorem technicolor_light_top_violates : \u00ac (top_mass_world.consistentWith (Set.Icc (0 : \u211d) 100))",
+      "hash": "fed5e3d6d5c713ce"
+    },
+    "technicolor_light_top_falsified": {
+      "file": "PhysProof/Validation/TopQuarkTest.lean",
+      "line": 206,
+      "kind": "theorem",
+      "signature": "theorem technicolor_light_top_falsified (T : Prop) (hT : T \u2192 top_mass_world.consistentWith (Set.Icc (0 : \u211d) 100)) : \u00ac T",
+      "hash": "b8542737b97f30b9"
+    },
+    "topQuarkMassTest_consistent": {
+      "file": "PhysProof/Validation/TopQuarkTest.lean",
+      "line": 223,
+      "kind": "theorem",
+      "signature": "theorem topQuarkMassTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "5250f4be0f9eb0b2"
+    },
     "w_boson_mass_cms": {
       "file": "PhysProof/Validation/WBosonTest.lean",
-      "line": 71,
+      "line": 72,
       "kind": "def",
       "signature": "def w_boson_mass_cms : Measurement where experimentName",
       "hash": "fcfc419df08cba30"
     },
     "z_boson_mass_pdg": {
       "file": "PhysProof/Validation/WBosonTest.lean",
-      "line": 84,
+      "line": 85,
       "kind": "def",
       "signature": "def z_boson_mass_pdg : Measurement where experimentName",
       "hash": "e38f37a7dc50256b"
     },
     "w_boson_mass_positive": {
       "file": "PhysProof/Validation/WBosonTest.lean",
-      "line": 95,
+      "line": 96,
       "kind": "theorem",
       "signature": "theorem w_boson_mass_positive : (0 : \u211d) < (w_boson_mass_cms.value : \u211d) - w_boson_mass_cms.uncertainty",
       "hash": "f16b69b91ba07672"
     },
     "w_lighter_than_z": {
       "file": "PhysProof/Validation/WBosonTest.lean",
-      "line": 101,
+      "line": 102,
       "kind": "theorem",
       "signature": "theorem w_lighter_than_z : (w_boson_mass_cms.value : \u211d) < z_boson_mass_pdg.value",
       "hash": "ca715e310767dc5b"
     },
     "w_z_ratio_consistent": {
       "file": "PhysProof/Validation/WBosonTest.lean",
-      "line": 109,
+      "line": 110,
       "kind": "theorem",
       "signature": "theorem w_z_ratio_consistent : (w_boson_mass_cms.value : \u211d) / z_boson_mass_pdg.value \u2208 Set.Icc (87/100 : \u211d) (89/100)",
       "hash": "f3b9379fcfe491d1"
     },
     "wBosonMassTest_consistent": {
       "file": "PhysProof/Validation/WBosonTest.lean",
-      "line": 124,
+      "line": 125,
       "kind": "theorem",
       "signature": "theorem wBosonMassTest_consistent : TestablePrediction.isConsistent (alpha",
       "hash": "f5b7e9edf5af4cca"
+    },
+    "w_z_mass_disjoint": {
+      "file": "PhysProof/Validation/WBosonTest.lean",
+      "line": 137,
+      "kind": "theorem",
+      "signature": "theorem w_z_mass_disjoint : w_boson_mass_cms.disjointFrom z_boson_mass_pdg",
+      "hash": "d625deb205201f72"
+    },
+    "cdf_anomaly_inconsistent": {
+      "file": "PhysProof/Validation/WBosonTest.lean",
+      "line": 147,
+      "kind": "theorem",
+      "signature": "theorem cdf_anomaly_inconsistent : \u00ac (w_boson_mass_cms.consistentWith (Set.Icc (8042/100) (8045/100)))",
+      "hash": "37780502fa2a401b"
+    },
+    "degenerate_wz_falsified": {
+      "file": "PhysProof/Validation/WBosonTest.lean",
+      "line": 155,
+      "kind": "theorem",
+      "signature": "theorem degenerate_wz_falsified (T : Prop) (hT : T \u2192 w_boson_mass_cms.consistentWith (Set.Icc 90 92)) : \u00ac T",
+      "hash": "31d043c7458ccf20"
+    },
+    "zBosonMassTest_consistent": {
+      "file": "PhysProof/Validation/WBosonTest.lean",
+      "line": 171,
+      "kind": "theorem",
+      "signature": "theorem zBosonMassTest_consistent : TestablePrediction.isConsistent (alpha",
+      "hash": "77784be6cae72939"
     }
   }
 }

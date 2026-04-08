@@ -20,6 +20,14 @@ WORKER_NAME="physproof-dash"
 CF_EMAIL="cloudflare+mischa@thisness.us"
 DOMAIN="physproof.thisness.us"
 
+# ── Pre-build guard: esbuild config ──
+# Session 163: minify:false caused blank page. Check before building.
+if grep -q 'minify.*false' "$PROJECT_DIR/dashboard/esbuild.config.mjs" 2>/dev/null; then
+    echo "  ❌ ABORT: esbuild.config.mjs has minify:false — this WILL cause a blank page"
+    echo "  Fix: set minify: true, then re-run: make deploy"
+    exit 1
+fi
+
 # ── Build ──
 echo "-> Building dashboard..."
 (cd "$PROJECT_DIR/dashboard" && npm run build)

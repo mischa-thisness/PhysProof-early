@@ -203,6 +203,26 @@ All write endpoints require `X-Sync-Key` auth header and enforce 30 req/min rate
 - **CSS precision:** When user specifies exact CSS properties, apply precisely and show computed CSS.
 - Run `node tests/dashboard-smoke.js` before and after every edit.
 
+## Known Failure Modes & Incident History
+
+| Session | Root Cause | Symptom | Fix | Guard Added |
+|---------|-----------|---------|-----|-------------|
+| 151 | `\u0027` in single-quoted strings | esbuild converts to `'`, breaking string | Use double quotes | Check 2 in `validate-dashboard-js.js` |
+| 152 | `// ===` separator + function on next line | esbuild strips newline, comments out function | Use `// ===// Description` | Check 1 in `validate-dashboard-js.js` |
+| 163 | Evidence entries placed after `],` (outside array) | JS syntax error, blank page | Fix array structure | Check 5 (bracket balance) in `validate-dashboard-js.js` |
+| 163 | `minify: false` in esbuild.config.mjs | Build output format broken, blank page | Revert to `minify: true` | Check 6 in `validate-dashboard-js.js` |
+| 163 | `wrangler deploy` from `dashboard/` | Papers/ autodiscovered as static assets, SPA overridden | Use `make deploy` (Cloudflare API) | Documented, not automated |
+
+**Recovery procedure (Session 163):**
+1. Revert dashboard files to last known-good commit: `git checkout <commit> -- dashboard/src/html/shell.js`
+2. Ensure `minify: true` in `esbuild.config.mjs`
+3. Rebuild: `cd dashboard && npm run build`
+4. Deploy via Cloudflare API (NOT wrangler): `make deploy` or the manual `curl` commands in this doc
+5. Verify: `curl -s https://physproof.thisness.us/ | grep '<title>'`
+6. Reapply changes ONE AT A TIME with deploy + smoke test between each
+
+**Syntax validation:** Do NOT use `new Function(js)` for JS syntax checking — it gives false positives because `var x = {}` fails in Function body context (`{` starts a block statement). Use `vm.Script` instead.
+
 ## SVG & Visual Assets
 
 Never overwrite hand-crafted SVG files with auto-generated ones. Check if a file was manually created before writing. Verify visibility (opacity, z-index, contrast) in the first pass.

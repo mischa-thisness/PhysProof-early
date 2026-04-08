@@ -27,6 +27,22 @@ Read when stuck on errors or starting work in an unfamiliar module.
 
 4. **FockSpace is the critical path blocker.** Boson/Fermion n-particle spaces need `SymmetricPower`/`ExteriorPower` having `InnerProductSpace` instances, which Mathlib v4.29 doesn't provide. 11+ sorrys blocked.
 
+## Dashboard / JavaScript
+
+1. **Deploy method:** NEVER use `wrangler deploy` from `dashboard/`. It auto-discovers `Papers/` as static assets, overriding the SPA. Always use `make deploy` (Cloudflare API via `deploy-dashboard.sh`).
+
+2. **`minify: true` is load-bearing.** Session 163: changing to `minify: false` in `esbuild.config.mjs` broke the build output format, causing a blank page. The validator enforces this.
+
+3. **Array bracket syntax in data structures.** Session 163: entries added after `],` in a NARRATIVE_CLAIMS evidence array placed them OUTSIDE the array — a JS syntax error invisible at the source level but fatal at runtime. The `validate-dashboard-js.js` bracket balance check catches this.
+
+4. **`new Function(js)` gives false positives.** Do NOT use it for syntax validation. `var x = {}` fails because `{` starts a block statement in Function body context. Use `vm.Script` instead.
+
+5. **Apostrophe escaping.** In `shell.js`, use double quotes for strings containing apostrophes: `"Sorry'd"`. NEVER use `\u0027` in single-quoted strings (esbuild converts to literal `'`, breaking the string). NEVER use `&#39;` (renders as literal text).
+
+6. **Comment separators.** NEVER use standalone `// ===...` before declarations. esbuild strips newlines, turning `// ===\nfunction foo()` into `// ===function foo()` (commenting out the function). Use `// ===// Description` instead.
+
+7. **Incremental deploy.** When adding data to multiple shell.js sections, deploy and smoke test after EACH change. Never batch multiple data changes between deploys.
+
 ## Physics-Specific
 
 1. **Inner product convention:** Physics: linear in 2nd argument (⟨φ|ψ⟩). Mathlib: linear in 1st. Use Mathlib's convention in code, document physics convention in comments.
