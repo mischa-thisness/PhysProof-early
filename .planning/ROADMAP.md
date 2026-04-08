@@ -87,7 +87,12 @@ Plans:
   3. User can highlight the critical path from any node to the Yang-Mills mass gap targets via BFS traversal
   4. User can toggle a contagion overlay that shows sorry poison propagation -- click a sorry'd def, see everything it transitively infects
   5. Graph handles 500+ nodes at 30+ fps via hierarchical clustering and WebGL rendering
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [ ] 04-01-PLAN.md -- Server-side data pipeline: Mathlib imports, BFS critical paths, contagion enrichment
+- [ ] 04-02-PLAN.md -- 3D force-directed rendering engine with clustering and overlay functions
+- [ ] 04-03-PLAN.md -- Leptos integration: 2D/3D toggle, toolbar, overlay signals, detail panel extensions
+- [ ] 04-04-PLAN.md -- Human verification of all Phase 4 features
 **UI hint**: yes
 
 ### Phase 5: Lean4 Editor Core
@@ -158,7 +163,7 @@ Note: Phases 2, 3, and 5 all depend only on Phase 1 and can execute in parallel 
 | 1. Foundation & Data Layer | 0/4 | Planning complete | - |
 | 2. Proof Dashboard | 0/6 | Planning complete | - |
 | 3. Core Dependency Graph | 0/4 | Planning complete | - |
-| 4. Advanced Graph Features | 0/0 | Not started | - |
+| 4. Advanced Graph Features | 0/4 | Planning complete | - |
 | 5. Lean4 Editor Core | 0/0 | Not started | - |
 | 6. Editor Advanced Features | 0/0 | Not started | - |
 | 7. AI Agent Integration | 0/0 | Not started | - |
