@@ -858,13 +858,16 @@ function buildNodes(apiNodes, sorrys) {
   // instead of clustering them all in phase 10
   var VALIDATION_PHASE_MAP = {
     measurement: 0, consistency: 0, falsifiability: 0, testable_prediction: 0,
-    spectral_test: 1,
-    bell_test: 3, casimir_qhe_test: 3,
-    glueball_test: 4, asymptotic_freedom_test: 4,
+    spectral_test: 1, electron_gminus2_test: 1, lamb_shift_test: 1,
+    bell_test: 3, casimir_qhe_test: 3, black_hole_test: 3,
+    glueball_test: 4, asymptotic_freedom_test: 4, constructive_qft_test: 4,
+    top_quark_test: 4, quark_mass_test: 4, cp_violation_test: 4,
     qcd_test: 5, higgs_test: 5, wboson_test: 5, neutrino_test: 5,
     bekenstein_test: 6, digital_test: 6, cmb_test: 6,
     gravitational_wave_test: 6, landauer_test: 6, teleportation_test: 6,
-    gut_test: 8
+    muon_gminus2_test: 6, superconductor_test: 6,
+    gut_test: 8,
+    cross_validation: 0
   };
   Object.keys(nodeMap).forEach(function(id) {
     if (VALIDATION_PHASE_MAP[id] !== undefined) {
