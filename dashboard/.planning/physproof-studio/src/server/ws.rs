@@ -363,7 +363,51 @@ pub async fn run_update_loop(
     let mut last_broadcast = Instant::now();
     let min_broadcast_interval = std::time::Duration::from_millis(200);
 
-    while let Some(event) = rx.recv().await {
+    // WR-06: Track whether a graph rebuild was deferred during rate limiting.
+    // When set, a deferred rebuild fires after the rate-limit window so that
+    // structural changes are never silently dropped.
+    let mut pending_graph_rebuild = false;
+    let mut pending_data_broadcast = false;
+
+    loop {
+        // WR-06: If there is a pending rebuild, race between the next event
+        // and the remaining rate-limit window so deferred work eventually fires.
+        let event = if pending_graph_rebuild || pending_data_broadcast {
+            let remaining = min_broadcast_interval
+                .checked_sub(last_broadcast.elapsed())
+                .unwrap_or(std::time::Duration::ZERO);
+            tokio::select! {
+                ev = rx.recv() => match ev {
+                    Some(e) => e,
+                    None => break,
+                },
+                _ = tokio::time::sleep(remaining) => {
+                    // Timer fired: flush pending work
+                    let now = Instant::now();
+                    if pending_data_broadcast {
+                        let data = project_data.read().await;
+                        broadcast_data_update(&broadcaster, &data).await;
+                        let graph = rebuild_graph(&project_dir, &data);
+                        broadcast_graph_update(&broadcaster, &graph).await;
+                        pending_data_broadcast = false;
+                        pending_graph_rebuild = false;
+                    } else if pending_graph_rebuild {
+                        let data = project_data.read().await;
+                        let graph = rebuild_graph(&project_dir, &data);
+                        broadcast_graph_update(&broadcaster, &graph).await;
+                        pending_graph_rebuild = false;
+                    }
+                    last_broadcast = now;
+                    continue;
+                }
+            }
+        } else {
+            match rx.recv().await {
+                Some(e) => e,
+                None => break,
+            }
+        };
+
         match event {
             FileChangeEvent::DbFileChanged(changed_path) => {
                 log::info!("DB file changed: {}", changed_path.display());
@@ -387,8 +431,12 @@ pub async fn run_update_loop(
                         broadcast_graph_update(&broadcaster, &graph).await;
 
                         last_broadcast = now;
+                        pending_data_broadcast = false;
+                        pending_graph_rebuild = false;
                     } else {
-                        log::debug!("Skipping broadcast (rate limited)");
+                        log::debug!("Skipping DB broadcast (rate limited, deferred)");
+                        pending_data_broadcast = true;
+                        pending_graph_rebuild = true;
                     }
                 }
             }
@@ -404,6 +452,10 @@ pub async fn run_update_loop(
                     let graph = rebuild_graph(&project_dir, &data);
                     broadcast_graph_update(&broadcaster, &graph).await;
                     last_broadcast = now;
+                    pending_graph_rebuild = false;
+                } else {
+                    log::debug!("Deferring graph rebuild (rate limited)");
+                    pending_graph_rebuild = true;
                 }
             }
             FileChangeEvent::LeanFileCreated(path) => {
@@ -415,6 +467,10 @@ pub async fn run_update_loop(
                     let graph = rebuild_graph(&project_dir, &data);
                     broadcast_graph_update(&broadcaster, &graph).await;
                     last_broadcast = now;
+                    pending_graph_rebuild = false;
+                } else {
+                    log::debug!("Deferring graph rebuild (rate limited)");
+                    pending_graph_rebuild = true;
                 }
             }
             FileChangeEvent::LeanFileDeleted(path) => {
@@ -426,6 +482,10 @@ pub async fn run_update_loop(
                     let graph = rebuild_graph(&project_dir, &data);
                     broadcast_graph_update(&broadcaster, &graph).await;
                     last_broadcast = now;
+                    pending_graph_rebuild = false;
+                } else {
+                    log::debug!("Deferring graph rebuild (rate limited)");
+                    pending_graph_rebuild = true;
                 }
             }
         }
