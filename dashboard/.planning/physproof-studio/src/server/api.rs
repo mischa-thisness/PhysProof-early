@@ -15,6 +15,7 @@ use crate::data::audit_db::{parse_audit_db, AuditDb};
 use crate::data::contagion_db::{parse_contagion_db, ContagionDb};
 use crate::data::proof_metrics_db::{parse_proof_metrics, ProofMetrics};
 use crate::data::sorry_db::{parse_sorry_db, SorryDb};
+use crate::server::graph_builder;
 
 /// All parsed project data, served via REST and pushed via WebSocket.
 ///
@@ -59,11 +60,12 @@ pub struct AppState {
     pub project_dir: PathBuf,
 }
 
-/// Build the API router with `/api/data`, `/api/health`, and `/api/build` endpoints.
+/// Build the API router with `/api/data`, `/api/health`, `/api/graph`, and `/api/build` endpoints.
 pub fn api_router() -> Router<AppState> {
     Router::new()
         .route("/api/data", get(get_data))
         .route("/api/health", get(health))
+        .route("/api/graph", get(get_graph))
         .route("/api/build", post(trigger_build))
 }
 
@@ -80,6 +82,79 @@ async fn health(State(state): State<AppState>) -> Json<serde_json::Value> {
         "status": "ok",
         "uptime_secs": uptime
     }))
+}
+
+/// Maximum number of nodes allowed in a graph response (T-03-02: DoS protection).
+const MAX_GRAPH_NODES: usize = 5000;
+
+/// GET /api/graph -- builds and returns the dependency graph as JSON.
+///
+/// Scans .lean files in the project directory, merges with sorry-db and
+/// contagion-db from the shared ProjectData state, and returns a
+/// `DependencyGraph` with declaration nodes and file-level import edges.
+///
+/// Per T-03-02: caps node count at 5000 to prevent oversized response DoS.
+async fn get_graph(
+    State(state): State<AppState>,
+) -> Result<Json<crate::data::graph_data::DependencyGraph>, (axum::http::StatusCode, Json<serde_json::Value>)> {
+    let data = state.project_data.read().await;
+
+    let empty_sorry = SorryDb {
+        generated: String::new(),
+        stats: crate::data::sorry_db::SorryStats {
+            total: 0,
+            total_sorry_tokens: 0,
+            done: 0,
+            vacuous: 0,
+            ready: 0,
+            blocked: 0,
+            stuck: 0,
+            in_progress: 0,
+            phases: std::collections::HashMap::new(),
+        },
+        sorrys: vec![],
+    };
+    let empty_contagion = ContagionDb {
+        generated: String::new(),
+        stats: crate::data::contagion_db::ContagionStats {
+            sorry_definitions: 0,
+            total_downstream_poisoned: 0,
+            critical: 0,
+            high: 0,
+            medium: 0,
+            low: 0,
+        },
+        chains: vec![],
+        milestones: vec![],
+    };
+
+    let sorry_db = data.sorry.as_ref().unwrap_or(&empty_sorry);
+    let contagion_db = data.contagion.as_ref().unwrap_or(&empty_contagion);
+
+    let mut graph = graph_builder::build_dependency_graph(
+        &state.project_dir,
+        sorry_db,
+        contagion_db,
+    );
+
+    // T-03-02: Cap node count to prevent oversized response DoS
+    if graph.nodes.len() > MAX_GRAPH_NODES {
+        log::warn!(
+            "Graph has {} nodes, capping at {}",
+            graph.nodes.len(),
+            MAX_GRAPH_NODES
+        );
+        graph.nodes.truncate(MAX_GRAPH_NODES);
+        // Remove edges referencing truncated nodes
+        let remaining_names: std::collections::HashSet<&str> =
+            graph.nodes.iter().map(|n| n.name.as_str()).collect();
+        graph.edges.retain(|e| {
+            remaining_names.contains(e.source.as_str())
+                && remaining_names.contains(e.target.as_str())
+        });
+    }
+
+    Ok(Json(graph))
 }
 
 /// POST /api/build -- triggers a `lake build` in the project directory.
