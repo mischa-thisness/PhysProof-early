@@ -56,6 +56,9 @@ pub fn GraphSearchBar() -> impl IntoView {
 
     // Debounce timer handle
     let debounce_handle = RwSignal::new(Option::<i32>::None);
+    // Hold the debounce Closure so it lives until the timer fires, then drops
+    // when replaced by the next keystroke (WR-04: avoids .forget() leak).
+    let debounce_closure: RwSignal<Option<Closure<dyn Fn()>>> = RwSignal::new(None);
 
     // Derive unique module options from graph data (top 8 by node count)
     let module_options = Memo::new(move |_| {
@@ -161,7 +164,9 @@ pub fn GraphSearchBar() -> impl IntoView {
             window.clear_timeout_with_handle(handle);
         }
 
-        // Set new 150ms debounce timer
+        // Set new 150ms debounce timer.
+        // Store the Closure in a signal so it lives until the timer fires;
+        // replacing it on the next keystroke drops the previous one (WR-04).
         let window = web_sys::window().unwrap();
         let cb = Closure::wrap(Box::new(move || {
             search_query.0.set(value.clone());
@@ -170,7 +175,7 @@ pub fn GraphSearchBar() -> impl IntoView {
             cb.as_ref().unchecked_ref(),
             150,
         ).unwrap_or(0);
-        cb.forget();
+        debounce_closure.set(Some(cb));
         debounce_handle.set(Some(handle));
     };
 
