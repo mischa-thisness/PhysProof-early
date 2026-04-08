@@ -75,7 +75,7 @@ impl WsBroadcaster {
     /// Broadcast a message to all connected clients.
     ///
     /// Removes disconnected clients (those whose send fails) from the list.
-    async fn broadcast(&self, message: &str) {
+    pub async fn broadcast(&self, message: &str) {
         let mut clients = self.clients.write().await;
         let mut alive = Vec::with_capacity(clients.len());
 

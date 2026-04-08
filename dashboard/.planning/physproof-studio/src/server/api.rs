@@ -4,9 +4,9 @@
 //! `GET /api/health`. All parsed DB data is served from a shared
 //! `Arc<RwLock<ProjectData>>` that the file watcher keeps up to date.
 
-use axum::{extract::State, routing::get, Json, Router};
+use axum::{extract::State, routing::{get, post}, Json, Router};
 use serde::Serialize;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Instant;
 use tokio::sync::RwLock;
@@ -55,13 +55,16 @@ impl ProjectData {
 pub struct AppState {
     pub project_data: Arc<RwLock<ProjectData>>,
     pub start_time: Instant,
+    /// Path to the Lean project directory (for lake build execution).
+    pub project_dir: PathBuf,
 }
 
-/// Build the API router with `/api/data` and `/api/health` endpoints.
+/// Build the API router with `/api/data`, `/api/health`, and `/api/build` endpoints.
 pub fn api_router() -> Router<AppState> {
     Router::new()
         .route("/api/data", get(get_data))
         .route("/api/health", get(health))
+        .route("/api/build", post(trigger_build))
 }
 
 /// GET /api/data -- returns all parsed project data as JSON.
@@ -76,6 +79,38 @@ async fn health(State(state): State<AppState>) -> Json<serde_json::Value> {
     Json(serde_json::json!({
         "status": "ok",
         "uptime_secs": uptime
+    }))
+}
+
+/// POST /api/build -- triggers a `lake build` in the project directory.
+///
+/// Spawns the build as a background task and returns immediately.
+/// Build output is streamed to clients via WebSocket `BuildLine` messages.
+///
+/// Per T-02-10: Only executes `lake build` with hardcoded command; no user-supplied
+/// arguments. The project_dir is set at server startup from PHYSPROOF_PROJECT_DIR.
+async fn trigger_build(State(state): State<AppState>) -> Json<serde_json::Value> {
+    let project_dir = state.project_dir.clone();
+
+    // Spawn build in a background task so the HTTP response returns immediately
+    tokio::spawn(async move {
+        if let Some(broadcaster) = crate::server::ws::get_broadcaster() {
+            let locations = crate::server::build::run_lake_build(
+                &project_dir,
+                broadcaster,
+            )
+            .await;
+            log::info!(
+                "Build completed with {} error locations parsed",
+                locations.len()
+            );
+        } else {
+            log::error!("Cannot trigger build: WebSocket broadcaster not initialized");
+        }
+    });
+
+    Json(serde_json::json!({
+        "status": "build_started"
     }))
 }
 

@@ -68,6 +68,7 @@ mod server_main {
         let state = AppState {
             project_data: project_data.clone(),
             start_time: Instant::now(),
+            project_dir: project_dir.clone(),
         };
 
         // Build Axum router
