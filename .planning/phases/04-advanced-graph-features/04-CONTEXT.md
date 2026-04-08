@@ -39,7 +39,7 @@
 
 ### Performance
 - **D-15:** Hierarchical clustering for 3D view: cluster nearby nodes into module-level groups at overview zoom. ~50 clusters at overview (60fps), expand to 650 nodes on zoom-in (30fps target).
-- **D-16:** 3d-force-graph's built-in cluster forces + `.nodeAutoColorBy()` for grouping. Smooth expand/collapse animation when zooming in/out of clusters.
+- **D-16:** Camera-distance-based hierarchical clustering: collapse nodes into ~50 module groups at overview zoom (camera distance > 500 units), expand on zoom-in (< 200 units). Use `d3-force-clustering` for cluster attraction forces. Do NOT use `.nodeAutoColorBy()` -- research confirmed it overrides status colors (RESEARCH.md anti-patterns). Smooth expand/collapse animation when zooming in/out of clusters.
 - **D-17:** 2D view keeps Phase 3's existing performance (d3-dag Sugiyama with coordGreedy — already handles 650 nodes in <1s).
 
 ### Claude's Discretion

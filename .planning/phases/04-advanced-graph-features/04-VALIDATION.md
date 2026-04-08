@@ -43,7 +43,7 @@ created: 2026-04-08
 | 04-02-01 | 02 | 1 | GRAPH-03 | build | `cd js && node esbuild.config.mjs` | ⬜ pending |
 | 04-03-01 | 03 | 2 | GRAPH-03 | check | `cargo check --features client --target wasm32-unknown-unknown` | ⬜ pending |
 | 04-04-01 | 04 | 2 | GRAPH-06 | manual | Browser: contagion badges visible, click highlights chain | ⬜ pending |
-| 04-05-01 | 05 | 3 | GRAPH-07 | manual | Browser: 500+ nodes at 30fps in 3D with clustering | ⬜ pending |
+| 04-04-02 | 04 | 3 | GRAPH-07 | manual | Browser: 500+ nodes at 30fps in 3D with clustering | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 

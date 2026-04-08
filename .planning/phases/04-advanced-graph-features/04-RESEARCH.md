@@ -31,7 +31,7 @@ The critical implementation insight is that 3d-force-graph v1.80.0 provides nati
 - **D-13:** Click a sorry'd def -> highlight ONLY its infection chain (downstream poisoned nodes). Uses .contagion-db data. Orange highlight for infected nodes, red glow for the source.
 - **D-14:** Contagion data already parsed in Phase 3 (contagion-db merge in graph_builder.rs). Phase 4 adds the visual overlay using the existing `contagion_poisoned` tag on GraphNode.
 - **D-15:** Hierarchical clustering for 3D view: cluster nearby nodes into module-level groups at overview zoom. ~50 clusters at overview (60fps), expand to 650 nodes on zoom-in (30fps target).
-- **D-16:** 3d-force-graph's built-in cluster forces + `.nodeAutoColorBy()` for grouping. Smooth expand/collapse animation when zooming in/out of clusters.
+- **D-16:** Camera-distance-based hierarchical clustering: collapse nodes into ~50 module groups at overview zoom (camera distance > 500 units), expand on zoom-in (< 200 units). Use `d3-force-clustering` for cluster attraction forces. Do NOT use `.nodeAutoColorBy()` -- it overrides status colors (see Anti-Patterns). Smooth expand/collapse animation when zooming in/out of clusters.
 - **D-17:** 2D view keeps Phase 3's existing performance (d3-dag Sugiyama with coordGreedy -- already handles 650 nodes in <1s).
 
 ### Claude's Discretion
@@ -529,25 +529,28 @@ for (const config of configs) {
 |---|-------|---------|---------------|
 | A1 | BFS from mass gap targets will find connected paths to open sorrys through the file-level import edges | Architecture Patterns / Pattern 2 | If import edges are too coarse (file-level, not declaration-level), BFS paths may include unrelated declarations; paths could be too long or not exist |
 | A2 | 3d-force-graph handles 650 nodes at 30fps with warmupTicks(200) on modern hardware | Standard Stack | If wrong, may need to always use clustering (never show all 650 individually) or pre-compute layout server-side |
-| A3 | The contagion-db `direct_user_names` field provides sufficient data for client-side infection chain highlighting | Pitfall 4 | If the field is incomplete (capped at 10 names per chain in current data), the overlay may miss poisoned nodes; would need server-side expansion |
+| A3 | The contagion-db `direct_user_names` field is truncated at 10 entries; server-side transitive resolution is required for complete infection chains | Pitfall 4 | RESOLVED: confirmed truncation (integralBounded: 20 direct users, only 10 listed). Plan 04-01 adds `resolve_transitive_contagion()` in graph_builder.rs using `direct_users` count + edge traversal |
 | A4 | The fly-through camera mode can be implemented as a custom camera overlay on top of orbit controls without recreating the graph | Pitfall 5 | If 3d-force-graph's internal control management conflicts with manual camera updates, may need to use the native `controlType: 'fly'` and accept constructor-time-only switching |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Contagion chain completeness**
+1. **Contagion chain completeness** -- RESOLVED
    - What we know: contagion-db has `direct_user_names` but the sample shows a cap of 10 names for `integralBounded` (which has 20 direct users). The field may be truncated.
    - What's unclear: Does the contagion-db always list ALL downstream poisoned names, or only a subset?
    - Recommendation: Extend `graph_builder.rs` to fully resolve contagion chains from contagion-db data. Add `contagion_source` to each GraphNode by matching against `direct_user_names` across all chains. If data is incomplete, the overlay will need a server-side "expand contagion" endpoint.
+   - **Resolution:** Confirmed truncated. Data analysis shows `integralBounded` has 20 `direct_users` but only 10 `direct_user_names` listed. Additionally, transitive chains exist (e.g., `constructiveProofChain -> sorryStepCount`, `segalFieldFn -> freeScalarField`). Plan 04-01 Task 1 adds `resolve_transitive_contagion()` to `graph_builder.rs` which: (1) uses the `direct_users` count field to detect truncation, (2) falls back to forward edge traversal from the sorry def to find all downstream poisoned declarations when `direct_user_names.len() < direct_users`, and (3) recursively resolves transitive chains where a direct user is itself a sorry def in the contagion-db.
 
-2. **File-level edges vs declaration-level for BFS accuracy**
+2. **File-level edges vs declaration-level for BFS accuracy** -- RESOLVED
    - What we know: Phase 3 uses file-level import edges ("module A imports module B" creates one edge between first declarations). BFS critical paths traverse these edges.
    - What's unclear: Will file-level edges produce meaningful critical paths, or will they be too coarse (every declaration in a file appears on the path even if unrelated)?
    - Recommendation: For Phase 4, keep file-level edges for BFS. The paths will be approximate but useful. True declaration-level edges would require Lean elaborator data which is out of scope.
+   - **Resolution:** Accepted as-is. File-level edges produce approximate but useful paths. The BFS will find paths through file-level import chains, which is sufficient for "what matters most" visualization. True declaration-level precision would require Lean elaborator output and is out of Phase 4 scope. The critical paths are additive (a highlighting layer), not precise dependency analysis.
 
-3. **3D bundle lazy loading mechanism**
+3. **3D bundle lazy loading mechanism** -- RESOLVED
    - What we know: The 3D bundle will include Three.js (~500KB+ minified). Loading it eagerly wastes bandwidth for users who stay in 2D mode.
    - What's unclear: Trunk's asset pipeline and `<script>` tag injection timing -- can a `<script>` tag be added dynamically when the 3D toggle is clicked?
    - Recommendation: Include both `<script>` tags in `index.html` with `defer` attribute. Both bundles parse during idle time. The 3D bundle is ~500KB which is acceptable for a desktop-class application. True lazy loading adds complexity for marginal gain.
+   - **Resolution:** Use `defer` attribute on both `<script>` tags in `index.html`. The 3D bundle (~500KB) is acceptable for a desktop-class application. `defer` ensures it does not block initial page render. True dynamic `<script>` injection adds complexity for marginal bandwidth savings on a localhost tool.
 
 ## Environment Availability
 
