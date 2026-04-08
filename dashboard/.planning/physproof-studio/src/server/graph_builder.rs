@@ -96,12 +96,17 @@ pub fn build_dependency_graph(
     sorry_db: &SorryDb,
     contagion_db: &ContagionDb,
 ) -> DependencyGraph {
-    // Build lookup maps from sorry-db
-    let sorry_by_name: HashMap<&str, &crate::data::sorry_db::SorryEntry> = sorry_db
-        .sorrys
-        .iter()
-        .map(|e| (e.decl_name.as_str(), e))
-        .collect();
+    // Build lookup maps from sorry-db.
+    // Key on both `decl_name` (fully qualified, e.g. "PhysProof.YangMills.massGap")
+    // and `name` (bare, e.g. "massGap") so that lookups from the regex-extracted
+    // bare declaration name succeed regardless of which format is used (WR-02).
+    let mut sorry_by_name: HashMap<&str, &crate::data::sorry_db::SorryEntry> = HashMap::new();
+    for e in &sorry_db.sorrys {
+        sorry_by_name.insert(e.decl_name.as_str(), e);
+        if !e.name.is_empty() {
+            sorry_by_name.entry(e.name.as_str()).or_insert(e);
+        }
+    }
 
     // Build set of "done" topic names for blocker resolution
     let done_topics: HashSet<String> = sorry_db
