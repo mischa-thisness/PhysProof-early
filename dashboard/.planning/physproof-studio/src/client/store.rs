@@ -1,0 +1,107 @@
+//! Reactive application state using Leptos 0.8 signals.
+//!
+//! Uses individual `RwSignal`s via `provide_context` for fine-grained reactivity.
+//! Per RESEARCH.md anti-pattern guidance: do NOT use a monolithic RwSignal.
+//! Per D-05: no URL routing -- tab state is signal-driven.
+
+use leptos::prelude::*;
+
+/// Identifies which tab is active in the main workspace.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TabId {
+    Dashboard,
+    Graph,
+    Editor,
+    Agent,
+}
+
+impl TabId {
+    /// All tab variants in display order.
+    pub const ALL: [TabId; 4] = [
+        TabId::Dashboard,
+        TabId::Graph,
+        TabId::Editor,
+        TabId::Agent,
+    ];
+
+    /// Display label for the tab bar.
+    pub fn label(&self) -> &'static str {
+        match self {
+            TabId::Dashboard => "Dashboard",
+            TabId::Graph => "Graph",
+            TabId::Editor => "Editor",
+            TabId::Agent => "Agent",
+        }
+    }
+
+    /// Index in the ALL array (for keyboard navigation).
+    pub fn index(&self) -> usize {
+        match self {
+            TabId::Dashboard => 0,
+            TabId::Graph => 1,
+            TabId::Editor => 2,
+            TabId::Agent => 3,
+        }
+    }
+}
+
+/// UI state for the resizable panel layout.
+#[derive(Debug, Clone)]
+pub struct PanelState {
+    pub sidebar_width: i32,
+    pub right_panel_width: i32,
+    pub bottom_panel_height: i32,
+    pub sidebar_collapsed: bool,
+    pub right_collapsed: bool,
+    pub bottom_collapsed: bool,
+    pub active_preset: String,
+}
+
+impl Default for PanelState {
+    fn default() -> Self {
+        Self {
+            sidebar_width: crate::client::theme::SIDEBAR_DEFAULT_WIDTH,
+            right_panel_width: crate::client::theme::RIGHT_PANEL_DEFAULT_WIDTH,
+            bottom_panel_height: crate::client::theme::BOTTOM_PANEL_DEFAULT_HEIGHT,
+            sidebar_collapsed: false,
+            right_collapsed: false,
+            bottom_collapsed: false,
+            active_preset: "overview".to_string(),
+        }
+    }
+}
+
+/// WebSocket connection status to the Axum server.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ConnectionStatus {
+    Connected,
+    Reconnecting,
+    Disconnected,
+}
+
+/// Which panel currently has focus (receives keyboard events, bright border).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FocusedPanel {
+    Sidebar,
+    Main,
+    Right,
+    Bottom,
+}
+
+/// Provide all application state signals via Leptos context.
+///
+/// Call once at the root of the component tree (in `App`).
+/// Components read signals with `use_context::<RwSignal<T>>()`.
+pub fn provide_app_store() {
+    // UI state
+    provide_context(RwSignal::new(TabId::Dashboard));
+    provide_context(RwSignal::new(PanelState::default()));
+    provide_context(RwSignal::new(ConnectionStatus::Disconnected));
+    provide_context(RwSignal::new(FocusedPanel::Main));
+
+    // Data state (Option<T> -- None until first parse)
+    provide_context(RwSignal::new(Option::<crate::data::sorry_db::SorryStats>::None));
+    provide_context(RwSignal::new(Option::<crate::data::contagion_db::ContagionStats>::None));
+    provide_context(RwSignal::new(0u32)); // files_parsed count
+    provide_context(RwSignal::new(String::new())); // last_updated timestamp
+}
