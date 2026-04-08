@@ -13,11 +13,15 @@
 //! the onNodeSelect callback to update SelectedItem and re-render this panel.
 
 use leptos::prelude::*;
-use crate::client::store::SelectedItem;
+use crate::client::store::{
+    SelectedItem, GraphViewMode, GraphViewModeSignal,
+    CriticalPathVisibleSignal, MathlibVisibleSignal, ContagionHighlightSignal,
+};
 use crate::data::graph_data::DependencyGraph;
 use crate::data::sorry_db::SorryDb;
 use crate::client::components::dashboard::attempt_history::AttemptTimeline;
-use super::graph_island::select_node;
+use super::graph_island::{select_node, focus_node};
+use super::graph_3d_island::{select_3d_node, focus_3d_node};
 
 /// Capitalize the first character of a string.
 fn capitalize_first(s: &str) -> String {
@@ -101,6 +105,10 @@ pub fn GraphNodeDetail(
     let graph_data = expect_context::<RwSignal<Option<DependencyGraph>>>();
     let sorry_db = expect_context::<RwSignal<Option<SorryDb>>>();
     let selected_item = expect_context::<RwSignal<Option<SelectedItem>>>();
+    let view_mode = expect_context::<GraphViewModeSignal>().0;
+    let critical_path_visible = expect_context::<CriticalPathVisibleSignal>().0;
+    let mathlib_visible = expect_context::<MathlibVisibleSignal>().0;
+    let contagion_highlight = expect_context::<ContagionHighlightSignal>().0;
 
     // Look up the node from graph data (Signal::derive instead of Memo -- GraphNode lacks PartialEq)
     let node_name = name.clone();
@@ -135,6 +143,40 @@ pub fn GraphNodeDetail(
                 graph.nodes.iter().find(|n| n.name == e.target).map(|n| {
                     (n.name.clone(), n.status.clone())
                 })
+            })
+            .collect::<Vec<_>>()
+    });
+
+    // Phase 4: Critical path info for this node
+    let cp_name = name.clone();
+    let critical_path_info = Memo::new(move |_| {
+        let graph = graph_data.get();
+        let Some(graph) = graph else { return None };
+        // Find first critical path containing this node
+        for path in &graph.critical_paths {
+            if let Some(pos) = path.iter().position(|n| n == &cp_name) {
+                // Path is [target, ..., sorry] (target-first order)
+                // Hops from this node to the target (first element)
+                let hops = pos;
+                let path_segment: Vec<String> = path[..=pos].to_vec();
+                return Some((hops, path_segment));
+            }
+        }
+        None
+    });
+
+    // Phase 4: Mathlib dependencies for this node
+    let mathlib_name = name.clone();
+    let mathlib_deps = Memo::new(move |_| {
+        let graph = graph_data.get();
+        let Some(graph) = graph else { return Vec::new() };
+        // Find edges where this node depends on a Mathlib node
+        graph.edges.iter()
+            .filter(|e| e.target == mathlib_name)
+            .filter_map(|e| {
+                graph.nodes.iter()
+                    .find(|n| n.name == e.source && n.is_mathlib)
+                    .map(|n| n.name.clone())
             })
             .collect::<Vec<_>>()
     });
@@ -321,7 +363,149 @@ pub fn GraphNodeDetail(
                             None
                         }}
 
-                        // Section 5: Attempt History (if sorry-db entry exists)
+                        // Section 5: Critical Path (Phase 4, visible when critical_path_visible AND node is on a path)
+                        {if critical_path_visible.get() {
+                            if let Some((hops, path_segment)) = critical_path_info.get() {
+                                let vm = view_mode.get();
+                                Some(view! {
+                                    <div class="h-px bg-border-dim my-3"></div>
+                                    <span class="text-[11px] font-semibold text-text-muted">"Critical Path"</span>
+                                    <p class="text-[13px] text-text-primary mt-1">
+                                        {format!("{} hops to target", hops)}
+                                    </p>
+                                    <div class="mt-1 space-y-0.5">
+                                        {path_segment.into_iter().map(move |path_node| {
+                                            let click_name = path_node.clone();
+                                            let click_name2 = path_node.clone();
+                                            let sel = selected_item;
+                                            view! {
+                                                <button
+                                                    class="block text-[13px] text-accent-cyan cursor-pointer hover:underline text-left"
+                                                    on:click=move |_| {
+                                                        match vm {
+                                                            GraphViewMode::TwoD => {
+                                                                select_node(&click_name);
+                                                                focus_node(&click_name);
+                                                            }
+                                                            GraphViewMode::ThreeD => {
+                                                                select_3d_node(&click_name);
+                                                                focus_3d_node(&click_name);
+                                                            }
+                                                        }
+                                                        sel.set(Some(SelectedItem::GraphNode(click_name.clone())));
+                                                    }
+                                                >
+                                                    {click_name2}
+                                                </button>
+                                            }
+                                        }).collect::<Vec<_>>()}
+                                    </div>
+                                })
+                            } else {
+                                None
+                            }
+                        } else {
+                            None
+                        }}
+
+                        // Section 6: Contagion (Phase 4, visible when node has contagion data)
+                        {
+                            let has_contagion_source = node.contagion_source.is_some();
+                            let has_downstream = node.contagion_downstream_count.unwrap_or(0) > 0;
+                            let is_poisoned = node.tags.iter().any(|t| t == "contagion-poisoned");
+                            if has_contagion_source || has_downstream || is_poisoned {
+                                let source_name = node.contagion_source.clone();
+                                let downstream_count = node.contagion_downstream_count.unwrap_or(0);
+                                let vm = view_mode.get();
+                                let contagion_sig = contagion_highlight;
+                                Some(view! {
+                                    <div class="h-px bg-border-dim my-3"></div>
+                                    // Contagion Source (if poisoned by something)
+                                    {if let Some(src) = source_name {
+                                        let click_src = src.clone();
+                                        let click_src2 = src.clone();
+                                        let sel = selected_item;
+                                        Some(view! {
+                                            <span class="text-[11px] font-semibold text-text-muted">"Contagion Source"</span>
+                                            <button
+                                                class="block text-[13px] text-accent-cyan cursor-pointer hover:underline text-left mt-1"
+                                                on:click=move |_| {
+                                                    match vm {
+                                                        GraphViewMode::TwoD => {
+                                                            select_node(&click_src);
+                                                            focus_node(&click_src);
+                                                        }
+                                                        GraphViewMode::ThreeD => {
+                                                            select_3d_node(&click_src);
+                                                            focus_3d_node(&click_src);
+                                                        }
+                                                    }
+                                                    sel.set(Some(SelectedItem::GraphNode(click_src.clone())));
+                                                    contagion_sig.set(Some(click_src.clone()));
+                                                }
+                                            >
+                                                {click_src2}
+                                            </button>
+                                        })
+                                    } else {
+                                        None
+                                    }}
+                                    // Downstream poison count (if this node is a contagion root)
+                                    {if has_downstream {
+                                        Some(view! {
+                                            <p class="text-[13px] text-text-primary mt-1">
+                                                {format!("Poisons {} downstream declarations", downstream_count)}
+                                            </p>
+                                        })
+                                    } else {
+                                        None
+                                    }}
+                                    // Warning badge (if contagion-poisoned tag)
+                                    {if is_poisoned {
+                                        Some(view! {
+                                            <span class="inline-block px-2 py-0.5 rounded-sm text-[11px] font-semibold mt-1"
+                                                style="background-color: rgba(234, 179, 8, 0.2); color: #eab308;">
+                                                "Contagion Poisoned"
+                                            </span>
+                                        })
+                                    } else {
+                                        None
+                                    }}
+                                })
+                            } else {
+                                None
+                            }
+                        }
+
+                        // Section 7: Mathlib Dependencies (Phase 4, visible when mathlib_visible AND node has Mathlib deps)
+                        {if mathlib_visible.get() {
+                            let ml_deps = mathlib_deps.get();
+                            if !ml_deps.is_empty() {
+                                let ml_count = ml_deps.len();
+                                Some(view! {
+                                    <div class="h-px bg-border-dim my-3"></div>
+                                    <span class="text-[11px] font-semibold text-text-muted">
+                                        {format!("Mathlib Dependencies ({})", ml_count)}
+                                    </span>
+                                    <div class="mt-1 space-y-0.5">
+                                        {ml_deps.into_iter().map(|dep_name| {
+                                            // Not clickable per UI-SPEC I-02 (Mathlib nodes not selectable)
+                                            view! {
+                                                <p class="text-[13px] text-text-dim">
+                                                    {dep_name}
+                                                </p>
+                                            }
+                                        }).collect::<Vec<_>>()}
+                                    </div>
+                                })
+                            } else {
+                                None
+                            }
+                        } else {
+                            None
+                        }}
+
+                        // Section 8: Attempt History (if sorry-db entry exists)
                         {if let Some(entry) = sorry {
                             if !entry.attempt_history.is_empty() {
                                 Some(view! {
@@ -341,7 +525,7 @@ pub fn GraphNodeDetail(
                             None
                         }}
 
-                        // Section 6: Blocker Classification (if tagged)
+                        // Section 9: Blocker Classification (if tagged)
                         {if !blocker_tags.is_empty() {
                             Some(view! {
                                 <div class="h-px bg-border-dim my-3"></div>

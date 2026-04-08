@@ -10,7 +10,9 @@
 use leptos::prelude::*;
 use wasm_bindgen::prelude::*;
 use web_sys::HtmlDivElement;
-use crate::client::store::SelectedItem;
+use crate::client::store::{
+    SelectedItem, MathlibVisibleSignal, CriticalPathVisibleSignal, ContagionHighlightSignal,
+};
 use crate::data::graph_data::DependencyGraph;
 
 // ===// wasm-bindgen extern declarations for d3-dag IIFE bridge
@@ -38,7 +40,7 @@ extern "C" {
     fn fit_to_view();
 
     #[wasm_bindgen(js_name = focusNode)]
-    fn focus_node(name: &str);
+    pub fn focus_node(name: &str);
 
     #[wasm_bindgen(js_name = registerCallbacks)]
     fn register_callbacks(
@@ -46,6 +48,17 @@ extern "C" {
         on_deselect: &js_sys::Function,
         on_double_click: &js_sys::Function,
     );
+
+    // Phase 4: overlay interop functions (Plan 04-02 additions to graph-island.js)
+
+    #[wasm_bindgen(js_name = setCriticalPath)]
+    pub fn set_critical_path(visible: bool);
+
+    #[wasm_bindgen(js_name = highlightContagion)]
+    pub fn highlight_contagion(source_name: &str);
+
+    #[wasm_bindgen(js_name = setMathlib)]
+    pub fn set_mathlib(visible: bool);
 }
 
 /// JS Island component wrapping the d3-dag graph renderer.
@@ -60,6 +73,9 @@ pub fn GraphIsland(
 ) -> impl IntoView {
     let container_ref = NodeRef::<leptos::html::Div>::new();
     let selected_item = expect_context::<RwSignal<Option<SelectedItem>>>();
+    let mathlib_visible = expect_context::<MathlibVisibleSignal>().0;
+    let critical_path_visible = expect_context::<CriticalPathVisibleSignal>().0;
+    let contagion_highlight = expect_context::<ContagionHighlightSignal>().0;
     let initialized = RwSignal::new(false);
 
     // Effect: initialize the graph when the container mounts
@@ -118,6 +134,35 @@ pub fn GraphIsland(
         if let Some(graph) = data {
             if let Ok(json) = serde_json::to_string(&graph) {
                 update_graph_data(&json);
+            }
+        }
+    });
+
+    // Phase 4: sync overlay signals to 2D JS engine
+
+    // Effect: sync critical path visibility
+    Effect::new(move |_| {
+        let visible = critical_path_visible.get();
+        if initialized.get_untracked() {
+            set_critical_path(visible);
+        }
+    });
+
+    // Effect: sync Mathlib visibility
+    Effect::new(move |_| {
+        let visible = mathlib_visible.get();
+        if initialized.get_untracked() {
+            set_mathlib(visible);
+        }
+    });
+
+    // Effect: sync contagion highlight source
+    Effect::new(move |_| {
+        let source = contagion_highlight.get();
+        if initialized.get_untracked() {
+            match source {
+                Some(name) => highlight_contagion(&name),
+                None => highlight_contagion(""), // empty string = clear
             }
         }
     });
