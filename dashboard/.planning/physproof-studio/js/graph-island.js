@@ -256,12 +256,17 @@ function showTooltip(nodeData, event) {
   var tooltipNode = tooltip.node();
   tooltip.style("left", x + "px").style("top", y + "px").style("opacity", "1");
 
-  // Adjust if overflows right
+  // Adjust if overflows right or top (WR-05: add vertical clamp)
   setTimeout(function() {
     if (tooltipNode) {
       var tw = tooltipNode.offsetWidth;
+      var th = tooltipNode.offsetHeight;
       if (x + tw > rect.width) {
         tooltip.style("left", (x - tw - 16) + "px");
+      }
+      if (y - th < 0) {
+        // Flip below cursor instead of above
+        tooltip.style("top", (event.clientY - rect.top + 8) + "px");
       }
     }
   }, 0);
