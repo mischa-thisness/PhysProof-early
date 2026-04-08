@@ -141,7 +141,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-07T20:52:44-06:00 -->
+<!-- Last updated: 2026-04-07T22:46:13-06:00 -->
 
 ## Current Project State
 
@@ -150,7 +150,7 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 120
-- Done: 546 (genuine proofs)
+- Done: 547 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
 - Ready: 118
 - Blocked: 0
@@ -171,11 +171,11 @@ Build completed successfully.
 - `spectralMeasure_unique` — session 153
 
 ### Sessions Completed
-       159 sessions
+       160 sessions
 
 ### Next Priority
-1. **`weighted_stepFun_L2_convergence`** (PVMIntegration.lean:~1801) — The ONE remaining sorry for the inner CauchySeq. Needs dyadic martingale convergence (`Submartingale.exists_ae_tendsto_of_bdd`), dominated convergence, and sum↔integral bridge. Hard, ~100 lines.
+1. **`weighted_stepFun_L2_convergence`** (PVMIntegration.lean:~1615) — THE remaining sorry for the spectral pipeline. Needs dyadic martingale a.e. convergence + dominated convergence. Hard, ~100 lines.
 
-2. **File reorganization** — Move `weighted_stepFun_L2_convergence` and `cauchySeq_stepApprox_measurable_fixed` above `stepApprox_convergence` to eliminate the duplicate sorry. Medium (refactoring).
+2. **`bitmap_nonzero_tail_eq_canonical`** (GapCorrectnessStructure.lean) — Narrowed from `bitmap_nonzero_any_tail`. Needs fuel bookkeeping for BF phase boundaries. Medium, ~80 lines.
 
-3. **Sylvester's law of inertia**
+3. **Sylvester's law of inertia** — Would unblock `computableEigenvalues_agree`. Standalone Mathlib-style formali
