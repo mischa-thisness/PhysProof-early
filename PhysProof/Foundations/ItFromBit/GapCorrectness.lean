@@ -465,16 +465,16 @@ single-byte output: 1 if `hasGap spec` is true, 0 if false.
 
 **Fuel bound:** The BF program contains two divmod2 loops (each O(byte0)
 iterations at ~52 BF steps per iteration) and a 31-byte scan loop. Worst
-case: byte0 = 255 requires ~21000 steps for divmod2 alone. The constant
-`22000` covers all byte0 ≤ 255 (verified by `bitmap_correct_zero_tail`
-and `bitmap_correct_nonzero_tail`).
+case: byte0 = 255 with all-255 tail requires ~36950 steps (divmod2 loops
+consume ~20700 steps, scan loop clearing 31 x 255-valued bytes adds ~16000
+more). The constant `40000` covers all byte0 and tail combinations.
 
 The hypothesis `hbound` ensures the spectrum fits within the 256-level
 bitmap encoding. Without this bound, `encodeBitmap` silently drops levels
 >= 256, potentially changing the gap status. -/
 theorem gapDetectorBitmap_correct (spec : FiniteSpectrum)
     (hbound : ∀ e ∈ spec, e < 256) (fuel : Nat)
-    (hfuel : 22000 ≤ fuel) :
+    (hfuel : 40000 ≤ fuel) :
     bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel =
     some [if hasGap spec then 1 else 0] := by
   rw [← gapDetectorDirect_eq_hasGap]
@@ -599,8 +599,8 @@ theorem gapDetectorBitmap_correct (spec : FiniteSpectrum)
       obtain ⟨e, he, hge⟩ := hge8
       exact ⟨e, he, by simp; omega⟩
     -- Use fuel monotonicity
-    conv_lhs => rw [show fuel = 22000 + (fuel - 22000) from by omega]
-    rw [bfRunOnInput_fuel_mono _ _ 22000 (fuel - 22000) _ hrun]
+    conv_lhs => rw [show fuel = 40000 + (fuel - 40000) from by omega]
+    rw [bfRunOnInput_fuel_mono _ _ 40000 (fuel - 40000) _ hrun]
     -- Now prove bitmapExpected byte0 true = [if gapDetectorDirect spec then 1 else 0]
     congr 1
     simp only [bitmapExpected, gapDetectorDirect, Bool.true_or,
@@ -631,7 +631,7 @@ theorem unary_bitmap_agree (spec : FiniteSpectrum)
     (hbound : ∀ e ∈ spec, e < 256)
     (fuel_u fuel_b : Nat)
     (hfu : (encodeUnary spec).length * 25 + 1200 ≤ fuel_u)
-    (hfb : 22000 ≤ fuel_b) :
+    (hfb : 40000 ≤ fuel_b) :
     (bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel_u).map decodeUnary =
     (bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel_b).map decodeBitmap := by
   -- Once both correctness theorems are proved, this follows by rewriting

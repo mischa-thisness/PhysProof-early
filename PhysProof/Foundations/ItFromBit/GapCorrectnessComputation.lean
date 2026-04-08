@@ -160,7 +160,7 @@ private theorem bfRun_map_output_fuel_ge' (prog : List BFInstruction) (s : BFSta
 /-- `bfExecOne` distributes over program concatenation:
 executing `(i :: is) ++ rest` gives the same state update as `i :: is`,
 but with `rest` appended to the resulting program. -/
-private theorem bfExecOne_append (i : BFInstruction) (is rest : List BFInstruction)
+theorem bfExecOne_append (i : BFInstruction) (is rest : List BFInstruction)
     (s : BFState) :
     bfExecOne ((i :: is) ++ rest) s =
     (bfExecOne (i :: is) s).map (fun ⟨prog', s'⟩ => (prog' ++ rest, s')) := by
@@ -184,7 +184,7 @@ private theorem bfExecOne_append (i : BFInstruction) (is rest : List BFInstructi
 /-- Running a concatenated program: if `bfRun prog s fuel = some s'`,
 then running `prog ++ rest` with the same fuel reaches `rest` with state `s'`
 and some remaining fuel. -/
-private theorem bfRun_append (prog rest : List BFInstruction) (s : BFState)
+theorem bfRun_append (prog rest : List BFInstruction) (s : BFState)
     (fuel : Nat) (s' : BFState)
     (h : bfRun prog s fuel = some s') :
     ∃ fuel', fuel' ≤ fuel ∧ bfRun (prog ++ rest) s fuel = bfRun rest s' fuel' := by

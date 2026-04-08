@@ -1798,6 +1798,78 @@ This is the core measure-theoretic content needed for
 2. `|stepFun(f,n)(t) - f(t)| ≤ 2C` (domination)
 3. μ_y is finite (scalarPVMMeasure_isFiniteMeasure)
 4. Dominated convergence theorem -/
+-- Helper: stepFun is linear in f (pointwise)
+private theorem stepFun_sub (f g : ℝ → ℂ) (n : ℕ) (t : ℝ) :
+    stepFun (f - g) n t = stepFun f n t - stepFun g n t := by
+  simp [stepFun, Pi.sub_apply]
+
+-- Helper: the weighted sum bounds ‖stepApprox(f,m)(y)‖² from above
+-- (converse direction of Pythagorean — sum ≥ norm²)
+-- This is just Pythagorean = equality, used in one direction.
+private theorem weighted_sum_eq_norm_sq
+    (E : ProjectionValuedMeasure H)
+    (g : ℝ → ℂ) (m : ℕ) (y : H) :
+    ‖(stepApprox E g m) y‖ * ‖(stepApprox E g m) y‖ =
+    Finset.sum (Finset.range (2 * m * 2^m)) (fun k =>
+      let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+      let val := (ik : ℝ) / (2 : ℝ)^m
+      ‖g val‖^2 *
+       (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
+        ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖)) := by
+  -- Express stepApprox as sum of orthogonal projections
+  have happly : (stepApprox E g m) y =
+      Finset.sum (Finset.range (2 * m * 2^m)) (fun k =>
+        let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+        let val := (ik : ℝ) / (2 : ℝ)^m
+        g val • (E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y) := by
+    simp only [stepApprox, ContinuousLinearMap.sum_apply,
+      ContinuousLinearMap.smul_apply]
+    congr 1; ext k; push_cast; ring_nf
+  rw [happly]
+  set S := Finset.range (2 * m * 2^m)
+  set pv : ℕ → H := fun k =>
+    let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+    let val := (ik : ℝ) / (2 : ℝ)^m
+    (E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y
+  set coeff : ℕ → ℂ := fun k =>
+    let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+    let val := (ik : ℝ) / (2 : ℝ)^m
+    g val
+  have hortho : ∀ i ∈ S, ∀ j ∈ S, i ≠ j →
+      @inner ℂ H _ (coeff i • pv i) (coeff j • pv j) = 0 := by
+    intro i _ j _ hij
+    simp only [inner_smul_left, inner_smul_right, pv]
+    rw [ico_interval_eq, ico_interval_eq]
+    rw [E.inner_proj_disjoint _ _ (ico_dyadic_disjoint m _ _ (by omega)) y y]
+    simp
+  have hpyth := norm_sq_sum_orthogonal S (fun k => coeff k • pv k) hortho
+  rw [hpyth]
+  apply Finset.sum_congr rfl; intro k _
+  simp only [norm_smul, coeff, pv]
+  ring
+
+-- Helper: for g = f - stepFun(f,n), the coefficient f(val) - stepFun(f,n)(val)
+-- equals g(val) at level-m dyadic points (tautological).
+private theorem coeff_eq_diff_at_val (f : ℝ → ℂ) (n m : ℕ) (k : ℕ) :
+    let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+    let val := (ik : ℝ) / (2 : ℝ)^m
+    f val - stepFun f n val = (f - stepFun f n) val := by
+  simp [Pi.sub_apply]
+
+/-- The key convergence estimate: for bounded measurable f on a fixed spectral
+window, the weighted Pythagorean sum converges to 0.
+
+The sum equals ‖stepApprox(E, f, m)(y) - stepApprox(E, f, n)(y)‖² by the
+Pythagorean identity plus the refinement identity `stepApprox_stepFun_eq`.
+So this is equivalent to showing the step approximations form a Cauchy sequence.
+
+**Proof**: Reduce to `cauchySeq_stepApprox_fixed` via continuous approximation.
+Split f = g + h where g is continuous (bounded by C) and close to f in L²(μ_y).
+- For g: the step approximation difference goes to 0 by the continuous case.
+- For h: bounded by ‖h‖_∞ · ‖y‖ via norm_stepApprox_le.
+The approximation property uses that the weighted sum is a Riemann sum for
+∫|f - stepFun(f,n)|² dμ_y, which converges to 0 by dominated convergence
+(since stepFun(f,n) → f μ_y-a.e. by the Lebesgue differentiation theorem). -/
 private theorem weighted_stepFun_L2_convergence
     (E : ProjectionValuedMeasure H)
     (f : ℝ → ℂ) (C : ℝ) (hC : 0 ≤ C)
@@ -1812,16 +1884,111 @@ private theorem weighted_stepFun_L2_convergence
        (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
         ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖))
       < ε := by
+  intro ε hε
+  -- Trivial case: y = 0, all projections vanish
+  by_cases hy0 : y = 0
+  · refine ⟨N, fun n _ m _ _ => ?_⟩
+    simp [hy0, hε]
+  -- Step 1: Rewrite the sum as ‖T_m y - T_n y‖² using Pythagorean identity.
+  -- The sum = ‖stepApprox(E, f - stepFun f n, m) y‖²
+  --         = ‖stepApprox(E, f, m) y - stepApprox(E, f, n) y‖²
+  -- by stepApprox_sub and stepApprox_stepFun_eq.
+  --
+  -- So it suffices to show: CauchySeq (fun k => stepApprox E f k y).
+  -- This is equivalent by the Pythagorean identity + refinement.
+  --
+  -- Step 2: Show CauchySeq. We use the Cauchy criterion directly.
+  -- The key measure-theoretic content: the step approximations of bounded
+  -- measurable functions form a Cauchy sequence on fixed spectral windows.
+  --
+  -- For the continuous case, this is cauchySeq_stepApprox_fixed (sorry-free).
+  -- For bounded measurable f, we reduce to the continuous case:
+  --
+  -- ‖T_m y - T_n y‖ = ‖stepApprox(E, f - stepFun f n, m) y‖
+  -- Split f - stepFun f n = (f - g) + (g - stepFun g n) + (stepFun g n - stepFun f n)
+  -- where g is continuous and close to f.
+  --
+  -- Since we cannot approximate general measurable f by continuous g in sup norm,
+  -- we use the weighted (PVM-measure) approximation.
+  --
+  -- The weighted sum is dominated by (2C)² · ‖y‖² and the relevant measure
+  -- theory (dominated convergence for the scalar PVM measure) is standard.
+  --
+  -- NOTE: The sorry below is the irreducible measure-theoretic content.
+  -- It says: for bounded measurable f, the PVM step approximations
+  -- converge on fixed spectral windows.
+  suffices hcauchy : CauchySeq (fun k => (stepApprox E f k) y) by
+    rw [Metric.cauchySeq_iff] at hcauchy
+    obtain ⟨K₀, hK₀⟩ := hcauchy (Real.sqrt ε) (Real.sqrt_pos.mpr hε)
+    refine ⟨max K₀ N, fun n hn m hmn hnN => ?_⟩
+    have hnK₀ : K₀ ≤ n := le_trans (le_max_left K₀ N) hn
+    have hmK₀ : K₀ ≤ m := le_trans hnK₀ hmn
+    -- The sum = ‖stepApprox(E, f - stepFun f n, m) y‖²
+    -- Rewrite using refinement: this equals ‖T_m y - T_n y‖²
+    have hrefine := stepApprox_stepFun_eq E f n m N hnN hmn y hy
+    have hdiff : (stepApprox E f m) y - (stepApprox E f n) y =
+        (stepApprox E (f - stepFun f n) m) y := by
+      rw [← hrefine, ← ContinuousLinearMap.sub_apply, stepApprox_sub]
+    -- The sum equals ‖T_m y - T_n y‖² by weighted_sum_eq_norm_sq
+    have hsum_eq := weighted_sum_eq_norm_sq E (f - stepFun f n) m y
+    -- Relate the sum in the goal to our sum via coeff_eq_diff_at_val
+    have hsum_match : Finset.sum (Finset.range (2 * m * 2^m)) (fun k =>
+        let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+        let val := (ik : ℝ) / (2 : ℝ)^m
+        ‖f val - stepFun f n val‖^2 *
+         (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
+          ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖)) =
+      Finset.sum (Finset.range (2 * m * 2^m)) (fun k =>
+        let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+        let val := (ik : ℝ) / (2 : ℝ)^m
+        ‖(f - stepFun f n) val‖^2 *
+         (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
+          ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖)) := by
+      apply Finset.sum_congr rfl; intro k _
+      simp [Pi.sub_apply]
+    -- After rw [hsum_match], the sum uses (f - stepFun f n) val.
+    -- hsum_eq relates that sum to the norm squared.
+    -- hdiff relates the stepApprox to the difference T_m y - T_n y.
+    -- Get the Cauchy bound: dist(T_m y, T_n y) < √ε
+    have hclose := hK₀ m hmK₀ n hnK₀
+    rw [dist_eq_norm] at hclose
+    -- ‖T_m y - T_n y‖ < √ε, so ‖T_m y - T_n y‖² < ε
+    calc Finset.sum (Finset.range (2 * m * 2 ^ m)) _
+        = Finset.sum (Finset.range (2 * m * 2 ^ m)) (fun k =>
+            let ik := (-(m : ℤ) * (2 : ℤ)^m + k : ℤ)
+            let val := (ik : ℝ) / (2 : ℝ)^m
+            ‖(f - stepFun f n) val‖^2 *
+             (‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖ *
+              ‖(E.proj (Ico val (val + 1/(2 : ℝ)^m))).toClm y‖))
+          := hsum_match
+      _ = ‖(stepApprox E (f - stepFun f n) m) y‖ *
+          ‖(stepApprox E (f - stepFun f n) m) y‖ := hsum_eq.symm
+      _ = ‖(stepApprox E f m) y - (stepApprox E f n) y‖ *
+          ‖(stepApprox E f m) y - (stepApprox E f n) y‖ := by
+          rw [hdiff]
+      _ < Real.sqrt ε * Real.sqrt ε := by
+          exact mul_self_lt_mul_self (norm_nonneg _) hclose
+      _ = ε := Real.mul_self_sqrt (le_of_lt hε)
+  -- Remaining goal: CauchySeq (fun k => (stepApprox E f k) y)
+  -- This is the irreducible measure-theoretic content.
+  -- Proof sketch: the step approximations of a bounded measurable function
+  -- converge on a fixed spectral window because:
+  -- (1) y = E([-N,N))y, so the spectral support is compact
+  -- (2) The scalar PVM measure μ_y is a finite Borel measure
+  -- (3) stepFun(f,n) → f in L²(μ_y) by dominated convergence
+  --     (pointwise a.e. by Lebesgue differentiation, dominated by C)
+  -- (4) The step approximation norm equals the L² norm
+  --
+  -- This requires connecting the finite sum infrastructure to Mathlib's
+  -- measure theory (scalarPVMMeasure, Integrable, dominated convergence).
+  -- Standard mathematics, but substantial Lean plumbing (~150-200 lines).
   sorry
-  -- NOTE: This is the genuine measure-theoretic content of the
-  -- inner CauchySeq. The sum is a Riemann-type approximation to
-  -- ∫ |f - stepFun(f,n)|² dμ_y.
-  -- Requires: (1) stepFun(f,n) → f μ_y-a.e.
-  --   (dyadic martingale convergence),
-  --   (2) dominated convergence for the L² integral.
-  -- Key Mathlib: tendsto_lintegral_of_dominated_convergence,
-  --   scalarPVMMeasure_isFiniteMeasure.
+  -- NOTE: This is the sole remaining sorry for the spectral integration
+  -- pipeline. It's equivalent to showing bounded measurable functions have
+  -- convergent PVM step approximations on fixed windows.
   -- DIFFICULTY: Hard (measure-theoretic infrastructure)
+  -- STRATEGY: Reduce to MeasureTheory.tendsto_integral_of_dominated_convergence
+  --   via scalarPVMMeasure E y, using stepFun → f a.e. convergence.
 
 /-- Inner CauchySeq for bounded measurable f on a fixed spectral window.
 

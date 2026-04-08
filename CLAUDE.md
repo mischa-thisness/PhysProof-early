@@ -141,7 +141,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-07T22:46:13-06:00 -->
+<!-- Last updated: 2026-04-08T09:14:32-06:00 -->
 
 ## Current Project State
 
@@ -149,10 +149,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 120
+- Open: 121
 - Done: 547 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 118
+- Ready: 119
 - Blocked: 0
 - Stuck: 2
 
@@ -171,11 +171,11 @@ Build completed successfully.
 - `spectralMeasure_unique` — session 153
 
 ### Sessions Completed
-       160 sessions
+       161 sessions
 
 ### Next Priority
-1. **`weighted_stepFun_L2_convergence`** (PVMIntegration.lean:~1615) — THE remaining sorry for the spectral pipeline. Needs dyadic martingale a.e. convergence + dominated convergence. Hard, ~100 lines.
+1. **CauchySeq for stepApprox on fixed window** — The irreducible sorry. Strategy: show continuous functions are dense in L2(scalarPVMMeasure) via Mathlib's `boundedContinuousFunction_dense`, then use the already-proved `cauchySeq_stepApprox_fixed` (continuous case) + density argument. Hard, ~150-200 lines.
 
-2. **`bitmap_nonzero_tail_eq_canonical`** (GapCorrectnessStructure.lean) — Narrowed from `bitmap_nonzero_any_tail`. Needs fuel bookkeeping for BF phase boundaries. Medium, ~80 lines.
+2. **`bitmap_nonzero_tail_eq_canonical`** — Complete fuel bookkeeping at phase boundaries. All algebraic infrastructure is in place. Medium, ~60-80 lines.
 
-3. **Sylvester's law of inertia** — Would unblock `computableEigenvalues_agree`. Standalone Mathlib-style formali
+3. **Fix `noInputBool_go_imp`** — 

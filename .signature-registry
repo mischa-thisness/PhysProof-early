@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-07T22:46:12.812028",
+  "generated": "2026-04-08T09:14:31.980147",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -3389,247 +3389,268 @@
       "signature": "theorem cauchySeq_stepApprox_fixed (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (N : \u2115) (y : H) (hy : y = (E.proj (Ico (-(N : \u211d)) N)).toClm y) : CauchySeq (fun k => (stepApprox E f k) y)",
       "hash": "02e0e57314aef1a4"
     },
+    "stepFun_sub": {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 1802,
+      "kind": "theorem",
+      "signature": "private theorem stepFun_sub (f g : \u211d \u2192 \u2102) (n : \u2115) (t : \u211d) : stepFun (f - g) n t = stepFun f n t - stepFun g n t",
+      "hash": "8c34b479c1612abc"
+    },
+    "weighted_sum_eq_norm_sq": {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 1809,
+      "kind": "theorem",
+      "signature": "private theorem weighted_sum_eq_norm_sq (E : ProjectionValuedMeasure H) (g : \u211d \u2192 \u2102) (m : \u2115) (y : H) : \u2016(stepApprox E g m) y\u2016 * \u2016(stepApprox E g m) y\u2016 = Finset.sum (Finset.range (2 * m * 2^m)) (fun k => let ik",
+      "hash": "7d2ddaaf83950fa1"
+    },
+    "coeff_eq_diff_at_val": {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 1853,
+      "kind": "theorem",
+      "signature": "private theorem coeff_eq_diff_at_val (f : \u211d \u2192 \u2102) (n m : \u2115) (k : \u2115) : let ik",
+      "hash": "ce05a4ab5ea18e44"
+    },
     "weighted_stepFun_L2_convergence": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1801,
+      "line": 1873,
       "kind": "theorem",
       "signature": "private theorem weighted_stepFun_L2_convergence (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (N : \u2115) (y : H) (hy : y = (E.proj (Ico (-(N : \u211d)) N)).toClm y) : \u2200 \u03b5 > 0, \u2203 K : \u2115, \u2200 n \u2265 K, \u2200 m \u2265 n, N \u2264 n \u2192 Finset.sum (Finset.range (2 * m * 2^m)) (fun k => let ik",
       "hash": "e40c3fd78b03ae2b"
     },
     "cauchySeq_stepApprox_measurable_fixed": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1842,
+      "line": 2009,
       "kind": "theorem",
       "signature": "private theorem cauchySeq_stepApprox_measurable_fixed (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (N : \u2115) (y : H) (hy : y = (E.proj (Ico (-(N : \u211d)) N)).toClm y) : CauchySeq (fun k => (stepApprox E f k) y)",
       "hash": "dbd29e687b649ae5"
     },
     "cauchySeq_stepApprox": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2004,
+      "line": 2171,
       "kind": "theorem",
       "signature": "theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x : H) : CauchySeq (fun n => (stepApprox E f n) x)",
       "hash": "95d5bbae06eac97e"
     },
     "cauchySeq_stepApprox_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2107,
+      "line": 2274,
       "kind": "theorem",
       "signature": "theorem cauchySeq_stepApprox_measurable (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (x : H) : CauchySeq (fun n => (stepApprox E f n) x)",
       "hash": "1c431b4cb37899c9"
     },
     "integralBounded_tendsto_stepApprox": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2204,
+      "line": 2371,
       "kind": "theorem",
       "signature": "theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x : H) : Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds ((integralBounded E f hf_bdd) x))",
       "hash": "0cb0d1fb9e228b28"
     },
     "integralBounded_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2227,
+      "line": 2394,
       "kind": "theorem",
       "signature": "theorem integralBounded_one (E : ProjectionValuedMeasure H) : integralBounded E (fun _ => (1 : \u2102)) const_one_bdd = ContinuousLinearMap.id \u2102 H",
       "hash": "499ab8d912a8b433"
     },
     "mul_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2245,
+      "line": 2412,
       "kind": "theorem",
       "signature": "theorem mul_bdd {f g : \u211d \u2192 \u2102} (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(f * g) t\u2016 \u2264 C",
       "hash": "03223ce0c764870e"
     },
     "proj_dyadic_comp_eq_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2257,
+      "line": 2424,
       "kind": "theorem",
       "signature": "private theorem proj_dyadic_comp_eq_zero (E : ProjectionValuedMeasure H) (n : \u2115) (k j : \u2115) (hkj : k \u2260 j) : \u2200 (x : H), let NN",
       "hash": "706901c78ad8ac2b"
     },
     "stepApprox_comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2287,
+      "line": 2454,
       "kind": "theorem",
       "signature": "private theorem stepApprox_comp (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (n : \u2115) : (stepApprox E f n).comp (stepApprox E g n) = stepApprox E (f * g) n",
       "hash": "de87937125180092"
     },
     "inner_stepApprox_comp_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2359,
+      "line": 2526,
       "kind": "theorem",
       "signature": "private theorem inner_stepApprox_comp_eq (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (n : \u2115) (x y : H) : @inner \u2102 H _ ((stepApprox E f n) ((stepApprox E g n) x)) y = @inner \u2102 H _ ((stepApprox E (f * g) n) x) y",
       "hash": "da758e8cbd1db4eb"
     },
     "integralBounded_comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2372,
+      "line": 2539,
       "kind": "theorem",
       "signature": "theorem integralBounded_comp (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) : (integralBounded E f hf).comp (integralBounded E g hg) = integralBounded E (f * g) (mul_bdd hf hg)",
       "hash": "7ad5d2cb6a31f251"
     },
     "integralBounded_comp_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2480,
+      "line": 2647,
       "kind": "theorem",
       "signature": "theorem integralBounded_comp_continuous (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) (hfc : Continuous f) (hgc : Continuous g) : (integralBounded E f hf).comp (integralBounded E g hg) = integralBounded E (f * g) (mul_bdd hf hg)",
       "hash": "f6262fdec429cb0f"
     },
     "conj_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2556,
+      "line": 2723,
       "kind": "theorem",
       "signature": "theorem conj_bdd {f : \u211d \u2192 \u2102} (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016starRingEnd \u2102 (f t)\u2016 \u2264 C",
       "hash": "0a1ad698e97a65bd"
     },
     "inner_stepApprox_adjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2569,
+      "line": 2736,
       "kind": "theorem",
       "signature": "private theorem inner_stepApprox_adjoint (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n : \u2115) (x y : H) : @inner \u2102 H _ ((stepApprox E f n) x) y = @inner \u2102 H _ x ((stepApprox E (fun t => starRingEnd \u2102 (f t)) n) y)",
       "hash": "9050a216fe8ad661"
     },
     "integralBounded_adjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2591,
+      "line": 2758,
       "kind": "theorem",
       "signature": "theorem integralBounded_adjoint (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (x y : H) : @inner \u2102 H _ (integralBounded E f hf x) y = @inner \u2102 H _ x (integralBounded E (fun t => starRingEnd \u2102 (f t)) (conj_bdd hf) y)",
       "hash": "6cb8e70f050889d4"
     },
     "integralBounded_adjoint_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2657,
+      "line": 2824,
       "kind": "theorem",
       "signature": "theorem integralBounded_adjoint_continuous (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x y : H) : @inner \u2102 H _ (integralBounded E f hf x) y = @inner \u2102 H _ x (integralBounded E (fun t => starRingEnd \u2102 (f t)) (conj_bdd hf) y)",
       "hash": "ddc33a9a434db0c9"
     },
     "truncFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2704,
+      "line": 2871,
       "kind": "def",
       "signature": "private def truncFun (f : \u211d \u2192 \u2102) (n : \u2115) : \u211d \u2192 \u2102 := fun t => if \u2016f t\u2016 \u2264 (n : \u211d) then f t else 0 private theorem truncFun_bdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016truncFun f n t\u2016 \u2264 C",
       "hash": "8b8403e1091e2922"
     },
     "indicatorBdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2715,
+      "line": 2882,
       "kind": "def",
       "signature": "private def indicatorBdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u211d \u2192 \u2102 := fun t => if \u2016f t\u2016 \u2264 (n : \u211d) then 1 else 0 private theorem indicatorBdd_bdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016indicatorBdd f n t\u2016 \u2264 C",
       "hash": "a2b1e6a255c3f760"
     },
     "integralBounded_proof_irrel": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2765,
+      "line": 2932,
       "kind": "theorem",
       "signature": "private theorem integralBounded_proof_irrel (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (h\u2081 h\u2082 : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) : integralBounded E f h\u2081 = integralBounded E f h\u2082",
       "hash": "18e156b98b45b8c5"
     },
     "truncFun_mul_indicatorBdd_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2777,
+      "line": 2944,
       "kind": "theorem",
       "signature": "private theorem truncFun_mul_indicatorBdd_bdd (f : \u211d \u2192 \u2102) (N : \u2115) (n : \u2115) (t : \u211d) : \u2016(truncFun f n * indicatorBdd f N) t\u2016 \u2264 (N : \u211d)",
       "hash": "80d7e8a89c40787a"
     },
     "truncFun_mul_indicatorBdd_bdd'": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2790,
+      "line": 2957,
       "kind": "theorem",
       "signature": "private theorem truncFun_mul_indicatorBdd_bdd' (f : \u211d \u2192 \u2102) (N : \u2115) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(truncFun f n * indicatorBdd f N) t\u2016 \u2264 C",
       "hash": "6cf95469bf1727a4"
     },
     "integralBounded_indicatorBdd_in_domain": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2800,
+      "line": 2967,
       "kind": "theorem",
       "signature": "private theorem integralBounded_indicatorBdd_in_domain (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (N : \u2115) (x : H) : (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N)) x \u2208 (integralDomain E f : Set H)",
       "hash": "fd8407dd38dd677d"
     },
     "stepApprox_indicatorBdd_eq_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2839,
+      "line": 3006,
       "kind": "theorem",
       "signature": "private theorem stepApprox_indicatorBdd_eq_one (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (m : \u2115) (N : \u2115) (hN : \u2200 k \u2208 Finset.range (2 * m * 2 ^ m), let ik",
       "hash": "f501739edea34a0d"
     },
     "exists_stepApprox_indicatorBdd_eq_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2866,
+      "line": 3033,
       "kind": "theorem",
       "signature": "private theorem exists_stepApprox_indicatorBdd_eq_one (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (m : \u2115) : \u2203 N\u2080 : \u2115, \u2200 N : \u2115, N\u2080 \u2264 N \u2192 stepApprox E (indicatorBdd f N) m = stepApprox E (fun _ => (1 : \u2102)) m",
       "hash": "94b088564075f9d8"
     },
     "integralBounded_indicatorBdd_tendsto": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2906,
+      "line": 3073,
       "kind": "theorem",
       "signature": "private theorem integralBounded_indicatorBdd_tendsto (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : H) : Filter.Tendsto (fun N : \u2115 => (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N)) x) Filter.atTop (nhds x)",
       "hash": "8da91d3c6ea8ac3d"
     },
     "integralDomain_dense": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2935,
+      "line": 3102,
       "kind": "theorem",
       "signature": "private theorem integralDomain_dense (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) : Dense ((integralDomain E f : Submodule \u2102 H) : Set H)",
       "hash": "04f8cbedb1eacbb8"
     },
     "conj_truncFun_mul_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2958,
+      "line": 3125,
       "kind": "theorem",
       "signature": "private theorem conj_truncFun_mul_eq (f : \u211d \u2192 \u2102) (n m : \u2115) (hnm : n \u2264 m) (t : \u211d) : starRingEnd \u2102 (truncFun f n t) * truncFun f m t = starRingEnd \u2102 (truncFun f n t) * truncFun f n t",
       "hash": "28ee67a4151415d0"
     },
     "inner_truncIntegrals_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2983,
+      "line": 3150,
       "kind": "theorem",
       "signature": "private theorem inner_truncIntegrals_eq (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : H) (n m : \u2115) (hnm : n \u2264 m) : @inner \u2102 H _ ((integralBounded E (truncFun f n) (truncFun_bdd f n)) x) ((integralBounded E (truncFun f m) (truncFun_bdd f m)) x) = (\u2016(integralBounded E (truncFun f n) (truncFun_bdd f n)) x\u2016 : \u2102) * \u2016(integralBounded E (truncFun f n) (truncFun_bdd f n)) x\u2016",
       "hash": "117bdb33c7015cd3"
     },
     "norm_sq_truncIntegral_diff": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3037,
+      "line": 3204,
       "kind": "theorem",
       "signature": "private theorem norm_sq_truncIntegral_diff (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : H) (n m : \u2115) (hnm : n \u2264 m) : \u2016(integralBounded E (truncFun f m) (truncFun_bdd f m)) x - (integralBounded E (truncFun f n) (truncFun_bdd f n)) x\u2016 ^ 2 = \u2016(integralBounded E (truncFun f m) (truncFun_bdd f m)) x\u2016 ^ 2 - \u2016(integralBounded E (truncFun f n) (truncFun_bdd f n)) x\u2016 ^ 2",
       "hash": "5c26f7a418a6f239"
     },
     "cauchySeq_truncIntegrals": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3063,
+      "line": 3230,
       "kind": "theorem",
       "signature": "private theorem cauchySeq_truncIntegrals (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : H) (hx : x \u2208 (integralDomain E f : Set H)) : CauchySeq (fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n)) x)",
       "hash": "aca00f80a91c609b"
     },
     "integralUnbounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3175,
+      "line": 3342,
       "kind": "def",
       "signature": "noncomputable def integralUnbounded (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) : UnboundedOperator H where domain",
       "hash": "43b5dc5041fed7cb"
     },
     "SpectralMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3183,
+      "line": 3350,
       "kind": "structure",
       "signature": "structure SpectralMeasure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where pvm : ProjectionValuedMeasure H",
       "hash": "b44a6697b61a5127"
     },
     "HasMassGap": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3186,
+      "line": 3353,
       "kind": "def",
       "signature": "def HasMassGap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (\u0394 : \u211d) : Prop",
       "hash": "1b9cf4c749dee36e"
     },
     "ProjectionValuedMeasure4": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3192,
+      "line": 3359,
       "kind": "structure",
       "signature": "structure ProjectionValuedMeasure4 (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where proj : Set (Fin 4 \u2192 \u211d) \u2192 OrthogonalProjection H proj_empty : proj \u2205 = OrthogonalProjection.zero proj_univ : proj Set.univ = OrthogonalProjection.id proj_inter : \u2200 (S T : Set (Fin 4 \u2192 \u211d)), (proj (S \u2229 T)).toClm = (proj S).toClm.comp (proj T).toClm proj_iUnion_disjoint : \u2200 (f : \u2115 \u2192 Set (Fin 4 \u2192 \u211d)), Pairwise (Disjoint on f) \u2192 \u2200 (x : H), Filter.Tendsto (fun n => Finset.sum (Finset.ra",
       "hash": "31eb8dd33aeeba9e"
     },
     "JointSpectralMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3204,
+      "line": 3371,
       "kind": "structure",
       "signature": "structure JointSpectralMeasure {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (P : Fin 4 \u2192 UnboundedOperator H) (hsa : \u2200 \u03bc, (P \u03bc).IsSelfAdjoint) where pvm : ProjectionValuedMeasure4 H",
       "hash": "4abc9babaa17591a"
@@ -6263,15 +6284,15 @@
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
       "line": 475,
       "kind": "theorem",
-      "signature": "theorem gapDetectorBitmap_correct (spec : FiniteSpectrum) (hbound : \u2200 e \u2208 spec, e < 256) (fuel : Nat) (hfuel : 22000 \u2264 fuel) : bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel = some [if hasGap spec then 1 else 0]",
-      "hash": "f5de67b957fbcc95"
+      "signature": "theorem gapDetectorBitmap_correct (spec : FiniteSpectrum) (hbound : \u2200 e \u2208 spec, e < 256) (fuel : Nat) (hfuel : 40000 \u2264 fuel) : bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel = some [if hasGap spec then 1 else 0]",
+      "hash": "e42e8fa6f2e60ba7"
     },
     "unary_bitmap_agree": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
       "line": 630,
       "kind": "theorem",
-      "signature": "theorem unary_bitmap_agree (spec : FiniteSpectrum) (hbound : \u2200 e \u2208 spec, e < 256) (fuel_u fuel_b : Nat) (hfu : (encodeUnary spec).length * 25 + 1200 \u2264 fuel_u) (hfb : 22000 \u2264 fuel_b) : (bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel_u).map decodeUnary = (bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel_b).map decodeBitmap",
-      "hash": "8e36bc95950fd38b"
+      "signature": "theorem unary_bitmap_agree (spec : FiniteSpectrum) (hbound : \u2200 e \u2208 spec, e < 256) (fuel_u fuel_b : Nat) (hfu : (encodeUnary spec).length * 25 + 1200 \u2264 fuel_u) (hfb : 40000 \u2264 fuel_b) : (bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel_u).map decodeUnary = (bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel_b).map decodeBitmap",
+      "hash": "c0b7f1f670717724"
     },
     "bfSteps": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
@@ -6319,22 +6340,22 @@
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
       "line": 163,
       "kind": "theorem",
-      "signature": "private theorem bfExecOne_append (i : BFInstruction) (is rest : List BFInstruction) (s : BFState) : bfExecOne ((i :: is) ++ rest) s = (bfExecOne (i :: is) s).map (fun \u27e8prog', s'\u27e9 => (prog' ++ rest, s'))",
-      "hash": "b0cb52647f04914f"
+      "signature": "theorem bfExecOne_append (i : BFInstruction) (is rest : List BFInstruction) (s : BFState) : bfExecOne ((i :: is) ++ rest) s = (bfExecOne (i :: is) s).map (fun \u27e8prog', s'\u27e9 => (prog' ++ rest, s'))",
+      "hash": "f9a185127cdcac5b"
     },
     "bfRun_append": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
       "line": 187,
       "kind": "theorem",
-      "signature": "private theorem bfRun_append (prog rest : List BFInstruction) (s : BFState) (fuel : Nat) (s' : BFState) (h : bfRun prog s fuel = some s') : \u2203 fuel', fuel' \u2264 fuel \u2227 bfRun (prog ++ rest) s fuel = bfRun rest s' fuel'",
-      "hash": "505d632cd22387e4"
+      "signature": "theorem bfRun_append (prog rest : List BFInstruction) (s : BFState) (fuel : Nat) (s' : BFState) (h : bfRun prog s fuel = some s') : \u2203 fuel', fuel' \u2264 fuel \u2227 bfRun (prog ++ rest) s fuel = bfRun rest s' fuel'",
+      "hash": "8699276b060b5ec8"
     },
     "scanBody": {
-      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 243,
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 910,
       "kind": "def",
-      "signature": "private def scanBody : List BFInstruction := [.decrement, .loop [.loop [.decrement], .moveRight, .moveRight, .moveRight, .moveRight, .moveRight, .loop [.decrement], .increment, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft], .input] /",
-      "hash": "5dcca3d37cca9a33"
+      "signature": "private def scanBody : List BFInstruction := [.decrement, .moveLeft, .input, .loop [.loop [.decrement], .moveLeft, .moveLeft, .loop [.decrement], .increment, .moveRight, .moveRight], .moveRight] /",
+      "hash": "3422713fa5706a97"
     },
     "phase4": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
@@ -6814,241 +6835,381 @@
     },
     "singleNonzeroTail": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 58,
+      "line": 59,
       "kind": "def",
       "signature": "private def singleNonzeroTail (k : Nat) : List UInt8 := List.replicate k 0 ++ [1] ++ List.replicate (30 - k) 0 /",
       "hash": "00fbce63afebb0d1"
     },
     "singleNonzeroTail_any_nonzero": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 67,
+      "line": 68,
       "kind": "theorem",
       "signature": "private theorem singleNonzeroTail_any_nonzero (k : Nat) (hk : k < 31) : (singleNonzeroTail k).any (\u00b7 != 0) = true",
       "hash": "83de8a8148748ce3"
     },
     "allPositionsMatchCanonical": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 73,
+      "line": 74,
       "kind": "def",
       "signature": "private def allPositionsMatchCanonical : Bool := (List.range 256).all (fun n => (List.range 31).all (fun k => bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: singleNonzeroTail k) 22000 == bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: (1 :: List.replicate 30 0)) 22000)) private theorem all_positions_match : allPositionsMatchCanonical = true",
       "hash": "1848055b9103df60"
     },
     "all_positions_match": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 79,
+      "line": 80,
       "kind": "theorem",
       "signature": "private theorem all_positions_match : allPositionsMatchCanonical = true := by native_decide /",
       "hash": "773dac2a02e2b891"
     },
     "addNonzeroMonotone": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 104,
+      "line": 105,
       "kind": "def",
       "signature": "private def addNonzeroMonotone : Bool := (List.range 256).all (fun n => (List.range 30).all (fun kIdx => let k",
       "hash": "f7faf0c1f6b49459"
     },
     "add_nonzero_monotone_check": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 115,
+      "line": 116,
       "kind": "theorem",
       "signature": "private theorem add_nonzero_monotone_check : addNonzeroMonotone = true := by native_decide /",
       "hash": "4fee932e691c595d"
     },
     "singleValueTail": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 137,
+      "line": 138,
       "kind": "def",
       "signature": "private def singleValueTail (k : Nat) (v : UInt8) : List UInt8 := List.replicate k 0 ++ [v] ++ List.replicate (30 - k) 0 /",
       "hash": "7f46c41d034f1c87"
     },
     "valueIndependenceCheck": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 142,
+      "line": 143,
       "kind": "def",
       "signature": "private def valueIndependenceCheck : Bool := (List.range 256).all (fun n => (List.range 31).all (fun k => (List.range 255).all (fun vIdx => let v",
       "hash": "4db4ca6c3440fe9c"
     },
     "exists_nonzero_of_any": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 155,
+      "line": 156,
       "kind": "theorem",
       "signature": "private theorem exists_nonzero_of_any (tail : List UInt8) (htany : tail.any (\u00b7 != 0) = true) : \u2203 x \u2208 tail, x \u2260 (0 : UInt8)",
       "hash": "5da96096d11c3368"
     },
     "pairTail": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 169,
+      "line": 170,
       "kind": "def",
       "signature": "private def pairTail (j k : Nat) : List UInt8 := (List.range 31).map (fun i => if i == j || i == k then (1 : UInt8) else 0) /",
       "hash": "007f4e2afd8bbec0"
     },
     "generalizedPairCheck": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 175,
+      "line": 176,
       "kind": "def",
       "signature": "private def generalizedPairCheck : Bool := (List.range 256).all (fun n => (List.range 31).all (fun j => (List.range 31).all (fun k => j \u2265 k || (bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: pairTail j k) 22000 == bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: ((1 : UInt8) :: List.replicate 30 (0 : UInt8))) 22000)))) private theorem generalized_pair_verified : generalizedPairCheck = true",
       "hash": "7908f0daa0ff1e1c"
     },
     "generalized_pair_verified": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 184,
+      "line": 185,
       "kind": "theorem",
       "signature": "private theorem generalized_pair_verified : generalizedPairCheck = true := by sorry",
       "hash": "2744c1de01a150a0"
     },
     "bitmap_run_pair": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 202,
+      "line": 203,
       "kind": "theorem",
       "signature": "theorem bitmap_run_pair (byte0 : UInt8) (j k : Nat) (hj : j < 31) (hk : k < 31) (hjk : j < k) : bfRunOnInput gapDetectorBitmapAST (byte0 :: pairTail j k) 22000 = some (bitmapExpected byte0 true)",
       "hash": "fafb2b49d26a4fed"
     },
     "worstCaseTail": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 231,
+      "line": 232,
       "kind": "def",
       "signature": "private def worstCaseTail (k : Nat) : List UInt8 := List.replicate k 0 ++ [1] ++ List.replicate (30 - k) 255 /",
       "hash": "ee74d26e6a0d7710"
     },
     "suffixIndependenceCheck": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 237,
+      "line": 238,
       "kind": "def",
       "signature": "private def suffixIndependenceCheck : Bool := (List.range 256).all (fun n => (List.range 31).all (fun k => bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: worstCaseTail k) 22000 == bfRunOnInput gapDetectorBitmapAST (n.toUInt8 :: ((1 : UInt8) :: List.replicate 30 (0 : UInt8))) 22000)) private theorem suffix_independence_verified : suffixIndependenceCheck = true",
       "hash": "4251de83adc94e6b"
     },
     "suffix_independence_verified": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 244,
+      "line": 245,
       "kind": "theorem",
       "signature": "private theorem suffix_independence_verified : suffixIndependenceCheck = true := by sorry",
       "hash": "c50ab22c9cc972f0"
     },
     "bitmap_run_worst_case": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 256,
+      "line": 257,
       "kind": "theorem",
       "signature": "theorem bitmap_run_worst_case (byte0 : UInt8) (k : Nat) (hk : k < 31) : bfRunOnInput gapDetectorBitmapAST (byte0 :: worstCaseTail k) 22000 = some (bitmapExpected byte0 true)",
       "hash": "bddf78dda8c0852c"
     },
     "countInputsFlat": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 301,
+      "line": 302,
       "kind": "def",
       "signature": "private def countInputsFlat : List BFInstruction \u2192 Nat | [] => 0 | .input :: rest => 1 + countInputsFlat rest | _ :: rest => countInputsFlat rest /",
       "hash": "4284f385933e0713"
     },
     "bitmapPhases14": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 308,
+      "line": 309,
       "kind": "def",
       "signature": "private def bitmapPhases14 : List BFInstruction :=",
       "hash": "75e6202243573068"
     },
     "bitmapScanLoop": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 410,
+      "line": 411,
       "kind": "def",
       "signature": "private def bitmapScanLoop : List BFInstruction := [ .loop [ .decrement, .moveLeft, .input, .loop [ .loop [.decrement], .moveLeft, .moveLeft, .loop [.decrement], .increment, .moveRight, .moveRight ], .moveRight ] ] /",
       "hash": "8ae537ffbe6797d1"
     },
     "bitmapPhase6": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 425,
+      "line": 426,
       "kind": "def",
       "signature": "private def bitmapPhase6 : List BFInstruction := [ .moveLeft, .moveLeft, .moveLeft, .moveLeft, .moveLeft, .loop [ .loop [.decrement], .moveRight, .loop [ .loop [.decrement], .moveRight, .loop [ .loop [.decrement], .moveRight, .increment, .moveLeft ], .moveLeft ], .moveLeft ], .moveRight, .moveRight, .moveRight, .output ] /",
       "hash": "d95baf9c2961b4c4"
     },
     "BFState.agreeModInput": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 464,
+      "line": 465,
       "kind": "def",
       "signature": "private def BFState.agreeModInput (s1 s2 : BFState) : Prop := s1.tape = s2.tape \u2227 s1.pointer = s2.pointer \u2227 s1.outputBuf = s2.outputBuf /",
       "hash": "a548e177e4d519ef"
     },
     "BFInstruction.noInput": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 509,
+      "line": 510,
       "kind": "def",
       "signature": "private def BFInstruction.noInput : BFInstruction \u2192 Prop | .input => False | .loop body => \u2200 i \u2208 body, BFInstruction.noInput i | _ => True /",
       "hash": "5d8838e225c5366e"
     },
     "BFProg.noInput": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 516,
+      "line": 517,
       "kind": "def",
       "signature": "private def BFProg.noInput (prog : List BFInstruction) : Prop := \u2200 i \u2208 prog, BFInstruction.noInput i /",
       "hash": "699ac5b62b22aaf2"
     },
     "bfExecOne_agreeModInput_noInput_step": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 558,
+      "line": 559,
       "kind": "theorem",
       "signature": "private theorem bfExecOne_agreeModInput_noInput_step (prog : List BFInstruction) (s1 s2 : BFState) (hnoInput : BFProg.noInput prog) (hagree : BFState.agreeModInput s1 s2) (hne : prog \u2260 []) : \u2203 p s1' s2', bfExecOne prog s1 = some (p, s1') \u2227 bfExecOne prog s2 = some (p, s2') \u2227 BFState.agreeModInput s1' s2' \u2227 BFProg.noInput p",
       "hash": "c889fcbd4635712b"
     },
     "bfRun_succ_exec": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 581,
+      "line": 582,
       "kind": "theorem",
       "signature": "private theorem bfRun_succ_exec (prog : List BFInstruction) (s : BFState) (n : Nat) (p : List BFInstruction) (s' : BFState) (h : bfExecOne prog s = some (p, s')) : bfRun prog s (n + 1) = bfRun p s' n",
       "hash": "0c20899542249433"
     },
     "bfRun_succ_nil": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 588,
+      "line": 589,
       "kind": "theorem",
       "signature": "private theorem bfRun_succ_nil (s : BFState) (n : Nat) : bfRun [] s (n + 1) = some s",
       "hash": "e908ec01b10727de"
     },
     "bfRun_agreeModInput_noInput": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 592,
+      "line": 593,
       "kind": "theorem",
       "signature": "private theorem bfRun_agreeModInput_noInput (prog : List BFInstruction) (s1 s2 : BFState) (fuel : Nat) (hnoInput : BFProg.noInput prog) (hagree : BFState.agreeModInput s1 s2) : \u2200 r1, bfRun prog s1 fuel = some r1 \u2192 \u2203 r2, bfRun prog s2 fuel = some r2 \u2227 BFState.agreeModInput r1 r2",
       "hash": "954f920aaba7c3d4"
     },
+    "cell10Update": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 636,
+      "kind": "def",
+      "signature": "private def cell10Update (c10 : UInt8) (v : UInt8) : UInt8 := if v == 0 then c10 else 1 /",
+      "hash": "a248758331624fd3"
+    },
+    "cell10AfterScan": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 640,
+      "kind": "def",
+      "signature": "private def cell10AfterScan (c10_initial : UInt8) (tail : List UInt8) : UInt8 := tail.foldl cell10Update c10_initial /",
+      "hash": "9fbb3fd965741143"
+    },
+    "bfRun_deterministic": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 674,
+      "kind": "theorem",
+      "signature": "private theorem bfRun_deterministic (prog : List BFInstruction) (s : BFState) (fuel : Nat) : bfRun prog s fuel = bfRun prog s fuel",
+      "hash": "32cdef261cd77ffb"
+    },
+    "bitmapPhases24": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 678,
+      "kind": "def",
+      "signature": "private def bitmapPhases24 : List BFInstruction :=",
+      "hash": "598474e16323f775"
+    },
+    "bitmapPhases14_split": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 778,
+      "kind": "theorem",
+      "signature": "private theorem bitmapPhases14_split : bitmapPhases14 = [.input] ++ bitmapPhases24",
+      "hash": "67e20a1d029d5c3d"
+    },
+    "BFInstruction.noInputBool": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 784,
+      "kind": "def",
+      "signature": "private def BFInstruction.noInputBool : BFInstruction \u2192 Bool | .input => false | .loop body => go body | _ => true where",
+      "hash": "9f5cf2ff7ac0bcde"
+    },
+    "BFProg.noInputBool": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 794,
+      "kind": "def",
+      "signature": "private def BFProg.noInputBool (prog : List BFInstruction) : Bool := BFInstruction.noInputBool.go prog /",
+      "hash": "3c2db86a15c0cf55"
+    },
+    "noInputBool_go_imp": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 805,
+      "kind": "theorem",
+      "signature": "private theorem noInputBool_go_imp : \u2200 is : List BFInstruction, BFInstruction.noInputBool.go is = true \u2192 \u2200 i \u2208 is, BFInstruction.noInput i",
+      "hash": "0d47c03bbcdfb769"
+    },
+    "BFProg.noInputBool_imp": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 813,
+      "kind": "theorem",
+      "signature": "private theorem BFProg.noInputBool_imp (prog : List BFInstruction) : BFProg.noInputBool prog = true \u2192 BFProg.noInput prog",
+      "hash": "0354bbc4318d6c21"
+    },
+    "bitmapPhases24_noInput": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 820,
+      "kind": "theorem",
+      "signature": "private theorem bitmapPhases24_noInput : BFProg.noInput bitmapPhases24 := by apply BFProg.noInputBool_imp; native_decide /",
+      "hash": "21e789167ad45035"
+    },
+    "bitmapPhase6_noInput": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 824,
+      "kind": "theorem",
+      "signature": "private theorem bitmapPhase6_noInput : BFProg.noInput bitmapPhase6 := by apply BFProg.noInputBool_imp; native_decide /-! ### Phase 1 Input Step Phase 1 is a single `.input` instruction. After executing it, both states have byte0 written to cell 0 (pointer position). The states agree on tape, pointer, outputBuf",
+      "hash": "ab9684b1be991dbf"
+    },
+    "phase1_agreeModInput": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 858,
+      "kind": "theorem",
+      "signature": "private theorem phase1_agreeModInput (byte0 : UInt8) (tail1 tail2 : List UInt8) : let s1_post",
+      "hash": "afd9612e884e5c82"
+    },
+    "gapDetectorBitmapAST_full_decomp": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 879,
+      "kind": "theorem",
+      "signature": "private theorem gapDetectorBitmapAST_full_decomp : gapDetectorBitmapAST = [.input] ++ bitmapPhases24 ++ bitmapScanLoop ++ bitmapPhase6",
+      "hash": "c88e8e1976fb144d"
+    },
+    "phases14_fuel_check": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 893,
+      "kind": "def",
+      "signature": "private def phases14_fuel_check : Bool := (List.range 256).all (fun n => (bfRun bitmapPhases14 (BFState.initial (n.toUInt8 :: List.replicate 31 0)) 21000).isSome) private theorem phases14_fuel_verified : phases14_fuel_check = true",
+      "hash": "5c7fb218c157428f"
+    },
+    "phases14_fuel_verified": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 897,
+      "kind": "theorem",
+      "signature": "private theorem phases14_fuel_verified : phases14_fuel_check = true := by native_decide /-! ### Scan loop termination and effect on cell 10 The scan loop reads 31 bytes. For each byte0 and each pair of c10 values (0 and 1), the scan loop on a state at cell 13 with counter=31 terminates within 10000 steps. Key property: the scan loop's effect on cell 10 is captured by cell10AfterScan (the foldl of cell10Update). -/ /",
+      "hash": "ca382b748f14286a"
+    },
+    "scanBody_cell10_check": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 920,
+      "kind": "def",
+      "signature": "private def scanBody_cell10_check (c8 c9 c11 : UInt8) : Bool := ([0, 1] : List Nat).all (fun c10 => (List.range 31).all (fun cIdx => (List.range 256).all (fun v => let counter",
+      "hash": "2a08b0dc59377ecf"
+    },
+    "scanBody_cell10_check_00": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 939,
+      "kind": "theorem",
+      "signature": "private theorem scanBody_cell10_check_00 : scanBody_cell10_check 0 0 0 = true := by native_decide private theorem scanBody_cell10_check_01 : scanBody_cell10_check 0 1 0 = true",
+      "hash": "022c49496ec6c9aa"
+    },
+    "scanBody_cell10_check_01": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 942,
+      "kind": "theorem",
+      "signature": "private theorem scanBody_cell10_check_01 : scanBody_cell10_check 0 1 0 = true := by native_decide private theorem scanBody_cell10_check_10 : scanBody_cell10_check 1 0 0 = true",
+      "hash": "01e95612fc7cbcc2"
+    },
+    "scanBody_cell10_check_10": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 945,
+      "kind": "theorem",
+      "signature": "private theorem scanBody_cell10_check_10 : scanBody_cell10_check 1 0 0 = true := by native_decide private theorem scanBody_cell10_check_11 : scanBody_cell10_check 1 1 0 = true",
+      "hash": "d947802459385f28"
+    },
+    "scanBody_cell10_check_11": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 948,
+      "kind": "theorem",
+      "signature": "private theorem scanBody_cell10_check_11 : scanBody_cell10_check 1 1 0 = true := by native_decide /",
+      "hash": "fcd7ccb49c10fc99"
+    },
     "bitmap_nonzero_tail_eq_canonical": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 639,
+      "line": 1005,
       "kind": "theorem",
-      "signature": "private theorem bitmap_nonzero_tail_eq_canonical (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) (htany : tail.any (\u00b7 != 0) = true) : bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 22000 = bfRunOnInput gapDetectorBitmapAST (byte0 :: (1 : UInt8) :: List.replicate 30 (0 : UInt8)) 22000",
-      "hash": "a1f8e93af185e190"
+      "signature": "private theorem bitmap_nonzero_tail_eq_canonical (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) (htany : tail.any (\u00b7 != 0) = true) : bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 40000 = bfRunOnInput gapDetectorBitmapAST (byte0 :: (1 : UInt8) :: List.replicate 30 (0 : UInt8)) 40000",
+      "hash": "e6dce4351edb7178"
     },
     "bitmap_nonzero_any_tail": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 668,
+      "line": 1031,
       "kind": "theorem",
-      "signature": "theorem bitmap_nonzero_any_tail (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) (htany : tail.any (\u00b7 != 0) = true) : bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 22000 = some (bitmapExpected byte0 true)",
-      "hash": "1e5a4fbbab98c75d"
+      "signature": "theorem bitmap_nonzero_any_tail (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) (htany : tail.any (\u00b7 != 0) = true) : bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 40000 = some (bitmapExpected byte0 true)",
+      "hash": "eddbdc3f9ee4b81b"
     },
     "ScanLoopInvariant": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 686,
+      "line": 1053,
       "kind": "def",
       "signature": "def ScanLoopInvariant (st : BFState) (cell10_initial : UInt8) (bytes_processed : List UInt8) : Prop",
       "hash": "c935f7d8c5d2e81d"
     },
     "scan_loop_step_invariant": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 703,
+      "line": 1070,
       "kind": "theorem",
       "signature": "theorem scan_loop_step_invariant (st st' : BFState) (byte : UInt8) (cell10_initial : UInt8) (bytes_processed : List UInt8) (hpre : ScanLoopInvariant st cell10_initial bytes_processed) (hpost_tape10 : st'.tape 10 = if st.tape 10 \u2260 0 \u2228 byte \u2260 0 then 1 else 0) : ScanLoopInvariant st' cell10_initial (bytes_processed ++ [byte])",
       "hash": "493a25591fbc9cc4"
     },
     "scan_loop_full_invariance": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 747,
+      "line": 1114,
       "kind": "theorem",
-      "signature": "theorem scan_loop_full_invariance (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) : bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 22000 = if tail.any (\u00b7 != 0) then some (bitmapExpected byte0 true) else some (bitmapExpected byte0 false)",
-      "hash": "e7da70177332370f"
+      "signature": "theorem scan_loop_full_invariance (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) : bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 40000 = if tail.any (\u00b7 != 0) then some (bitmapExpected byte0 true) else some (bitmapExpected byte0 false)",
+      "hash": "2c85199737ad0e37"
     },
     "bitmap_any_nonzero_tail_eq": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 770,
+      "line": 1140,
       "kind": "theorem",
-      "signature": "theorem bitmap_any_nonzero_tail_eq (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) (htany : tail.any (\u00b7 != 0) = true) : bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 22000 = some (bitmapExpected byte0 true)",
-      "hash": "daa8f5328d7dc73b"
+      "signature": "theorem bitmap_any_nonzero_tail_eq (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) (htany : tail.any (\u00b7 != 0) = true) : bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 40000 = some (bitmapExpected byte0 true)",
+      "hash": "368e2c271bd80208"
     },
     "FiniteSpectrum": {
       "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
