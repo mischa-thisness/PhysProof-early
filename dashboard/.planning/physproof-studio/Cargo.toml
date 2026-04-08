@@ -6,7 +6,7 @@ edition = "2024"
 [features]
 default = []
 server = ["dep:axum", "dep:tokio", "dep:rusqlite", "dep:notify", "dep:notify-debouncer-full", "dep:tower-http", "dep:tokio-tungstenite", "dep:glob", "dep:env_logger"]
-client = ["dep:leptos", "dep:leptos_router", "dep:reactive_stores", "dep:wasm-bindgen", "dep:web-sys", "dep:console_error_panic_hook", "dep:console_log"]
+client = ["dep:leptos", "dep:leptos_router", "dep:reactive_stores", "dep:wasm-bindgen", "dep:web-sys", "dep:console_error_panic_hook", "dep:console_log", "dep:wasm-bindgen-futures", "dep:js-sys"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
@@ -31,7 +31,9 @@ leptos = { version = "0.8", features = ["csr"], optional = true }
 leptos_router = { version = "0.8", optional = true }
 reactive_stores = { version = "0.4", optional = true }
 wasm-bindgen = { version = "0.2", optional = true }
-web-sys = { version = "0.3", features = ["HtmlDivElement", "HtmlElement", "Document", "Window", "MouseEvent", "Element", "CssStyleDeclaration", "DomRect", "KeyboardEvent", "Storage"], optional = true }
+web-sys = { version = "0.3", features = ["HtmlDivElement", "HtmlElement", "Document", "Window", "MouseEvent", "Element", "CssStyleDeclaration", "DomRect", "KeyboardEvent", "Storage", "WebSocket", "MessageEvent", "CloseEvent", "Event", "ErrorEvent", "Location", "Headers", "Request", "RequestInit", "RequestMode", "Response"], optional = true }
+wasm-bindgen-futures = { version = "0.4", optional = true }
+js-sys = { version = "0.3", optional = true }
 console_error_panic_hook = { version = "0.1", optional = true }
 console_log = { version = "1", optional = true }
 
