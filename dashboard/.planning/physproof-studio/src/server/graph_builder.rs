@@ -5,13 +5,13 @@
 //! visualization. File-level import granularity per RESEARCH.md Open Question 3;
 //! true declaration-level edges deferred to Phase 4 (GRAPH-04).
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{HashMap, HashSet, VecDeque};
 
 use regex::Regex;
 
 use crate::data::graph_data::{DependencyGraph, GraphEdge, GraphNode};
 use crate::data::sorry_db::SorryDb;
-use crate::data::contagion_db::ContagionDb;
+use crate::data::contagion_db::{ContagionChain, ContagionDb};
 
 /// A raw declaration extracted from a .lean file by regex scanning.
 #[derive(Debug, Clone)]
@@ -49,6 +49,211 @@ pub fn scan_imports(content: &str) -> Vec<String> {
     import_re.captures_iter(content)
         .map(|cap| cap[1].to_string())
         .collect()
+}
+
+/// Extract Mathlib imports from Lean4 source content.
+///
+/// Captures `import Mathlib.X.Y.Z` lines (specific imports only).
+/// Bare `import Mathlib` is ignored (catch-all, cannot resolve to specific
+/// declarations -- Pitfall 2). `Mathlib.Util.AssertNoSorry` is filtered
+/// (utility, not a real dependency).
+///
+/// Per D-08: extends Phase 3's scanner to also parse Mathlib import lines.
+/// Per T-04-01: regex anchored to line start, only captures `Mathlib.\S+`.
+pub fn scan_mathlib_imports(content: &str) -> Vec<String> {
+    let re = Regex::new(r"(?m)^import\s+(Mathlib\.\S+)").unwrap();
+    re.captures_iter(content)
+        .map(|cap| cap[1].to_string())
+        .filter(|m| m != "Mathlib.Util.AssertNoSorry")
+        .collect()
+}
+
+/// Compute BFS critical paths from mass gap targets backward to open sorrys.
+///
+/// Identifies target nodes by case-insensitive substring match on
+/// `["massgap", "mass_gap", "grandunification"]` (per Pitfall 6).
+/// Open sorry nodes have status "sorry", "ready", "blocked", or "stuck".
+///
+/// BFS traverses backward from each target through dependency edges to find
+/// shortest paths to open sorrys. Returns paths in target-first order:
+/// `[target, ..., sorry]`.
+///
+/// Per D-11: computed server-side, served as `critical_paths` field.
+/// Per T-04-03: BFS uses visited set preventing revisits; path count bounded.
+pub fn compute_critical_paths(
+    nodes: &[GraphNode],
+    edges: &[GraphEdge],
+) -> Vec<Vec<String>> {
+    // Build dependency adjacency: for each node, what does it depend on?
+    // Edge semantics: source is the dependency, target is the dependent.
+    // So to go "backward" from a target (dependent) to its dependencies,
+    // we need: for each target node, find edges where target == node name,
+    // then follow source.
+    let mut dependencies: HashMap<&str, Vec<&str>> = HashMap::new();
+    for edge in edges {
+        dependencies.entry(edge.target.as_str())
+            .or_default()
+            .push(edge.source.as_str());
+    }
+
+    // Identify target nodes (mass gap / grand unification) per Pitfall 6
+    let targets: Vec<&str> = nodes.iter()
+        .filter(|n| {
+            let lower = n.name.to_lowercase();
+            lower.contains("massgap") || lower.contains("mass_gap")
+                || lower.contains("grandunification")
+        })
+        .map(|n| n.name.as_str())
+        .collect();
+
+    // Identify open sorry nodes
+    let sorry_set: HashSet<&str> = nodes.iter()
+        .filter(|n| matches!(n.status.as_str(), "sorry" | "ready" | "blocked" | "stuck"))
+        .map(|n| n.name.as_str())
+        .collect();
+
+    let mut paths: Vec<Vec<String>> = Vec::new();
+
+    // BFS from each target backward through dependencies
+    for &target in &targets {
+        let mut visited: HashSet<&str> = HashSet::new();
+        visited.insert(target);
+
+        let mut queue: VecDeque<(Vec<String>, &str)> = VecDeque::new();
+        queue.push_back((vec![target.to_string()], target));
+
+        while let Some((path, current)) = queue.pop_front() {
+            // If we reached an open sorry (and it's not the target itself), record path
+            if sorry_set.contains(current) && current != target {
+                paths.push(path);
+                continue; // Don't explore past the sorry
+            }
+
+            if let Some(deps) = dependencies.get(current) {
+                for &dep in deps {
+                    if visited.insert(dep) {
+                        let mut new_path = path.clone();
+                        new_path.push(dep.to_string());
+                        queue.push_back((new_path, dep));
+                    }
+                }
+            }
+        }
+    }
+
+    paths
+}
+
+/// Resolve full transitive contagion chains from contagion-db data.
+///
+/// The contagion-db `direct_user_names` field is truncated at ~10 entries
+/// (e.g., `integralBounded` has 20 direct users but only 10 listed).
+/// Additionally, transitive chains exist where a direct user is itself a
+/// sorry def in contagion-db.
+///
+/// This function:
+/// 1. For each chain, compares `direct_user_names.len()` against `direct_users`
+/// 2. If truncated, falls back to forward edge traversal to find all downstream
+/// 3. Recursively resolves transitive chains (sorry def -> sorry def -> user)
+/// 4. Returns (source_map, count_map):
+///    - source_map: node_name -> root contagion source name
+///    - count_map: sorry_def_name -> total transitive downstream count
+///
+/// Per GRAPH-06 / D-14: complete infection chain resolution.
+pub fn resolve_transitive_contagion(
+    chains: &[ContagionChain],
+    nodes: &[GraphNode],
+    edges: &[GraphEdge],
+) -> (HashMap<String, String>, HashMap<String, usize>) {
+    // Build forward adjacency: sorry def -> what depends on it
+    // Edge semantics: source is dependency, target is dependent.
+    // Forward contagion: from source (sorry def) to targets (dependents).
+    let mut dependents: HashMap<&str, Vec<&str>> = HashMap::new();
+    for edge in edges {
+        dependents.entry(edge.source.as_str())
+            .or_default()
+            .push(edge.target.as_str());
+    }
+
+    // Build set of sorry def names from chains for transitive detection
+    let sorry_def_names: HashSet<&str> = chains.iter()
+        .map(|c| c.name.as_str())
+        .collect();
+
+    // Build set of all node names for validation
+    let all_node_names: HashSet<&str> = nodes.iter()
+        .map(|n| n.name.as_str())
+        .collect();
+
+    // source_map: poisoned_node -> root sorry def that poisons it
+    let mut source_map: HashMap<String, String> = HashMap::new();
+    // count_map: sorry_def -> total transitive downstream count
+    let mut count_map: HashMap<String, usize> = HashMap::new();
+
+    // Process each chain, resolving full downstream sets
+    for chain in chains {
+        let mut downstream: HashSet<String> = HashSet::new();
+        let truncated = (chain.direct_user_names.len() as u32) < chain.direct_users;
+
+        if truncated {
+            // Fall back to forward edge traversal from the sorry def
+            let mut visited: HashSet<&str> = HashSet::new();
+            visited.insert(chain.name.as_str());
+            let mut queue: VecDeque<&str> = VecDeque::new();
+            queue.push_back(chain.name.as_str());
+
+            while let Some(current) = queue.pop_front() {
+                if let Some(deps) = dependents.get(current) {
+                    for &dep in deps {
+                        if visited.insert(dep) && all_node_names.contains(dep) {
+                            downstream.insert(dep.to_string());
+                            // Continue traversal if this dependent is also a sorry def
+                            // (transitive infection chain)
+                            if sorry_def_names.contains(dep) {
+                                queue.push_back(dep);
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            // Use direct_user_names as-is, then check for transitive chains
+            for name in &chain.direct_user_names {
+                downstream.insert(name.clone());
+
+                // If this direct user is also a sorry def, traverse its chain too
+                if sorry_def_names.contains(name.as_str()) {
+                    let mut visited: HashSet<&str> = HashSet::new();
+                    visited.insert(name.as_str());
+                    let mut queue: VecDeque<&str> = VecDeque::new();
+                    queue.push_back(name.as_str());
+
+                    while let Some(current) = queue.pop_front() {
+                        if let Some(deps) = dependents.get(current) {
+                            for &dep in deps {
+                                if visited.insert(dep) && all_node_names.contains(dep) {
+                                    downstream.insert(dep.to_string());
+                                    if sorry_def_names.contains(dep) {
+                                        queue.push_back(dep);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Record counts and source mappings
+        count_map.insert(chain.name.clone(), downstream.len());
+        for node_name in &downstream {
+            // Only set if not already claimed by an earlier (higher-severity) chain
+            source_map.entry(node_name.clone())
+                .or_insert_with(|| chain.name.clone());
+        }
+    }
+
+    (source_map, count_map)
 }
 
 /// Derive the 5-state UI proof status from sorry-db's 3-state model.
@@ -128,7 +333,7 @@ pub fn build_dependency_graph(
         Ok(p) => p,
         Err(e) => {
             log::error!("Cannot canonicalize project dir: {}", e);
-            return DependencyGraph { nodes: vec![], edges: vec![] };
+            return DependencyGraph { nodes: vec![], edges: vec![], critical_paths: vec![] };
         }
     };
 
@@ -145,6 +350,9 @@ pub fn build_dependency_graph(
     // Maps: module_path -> Vec<Declaration>, module_path -> Vec<import module_path>
     let mut module_declarations: HashMap<String, Vec<Declaration>> = HashMap::new();
     let mut module_imports: HashMap<String, Vec<String>> = HashMap::new();
+    // Phase 4: Track Mathlib imports per module for Mathlib node creation
+    let mut all_mathlib_imports: HashSet<String> = HashSet::new();
+    let mut module_mathlib_imports: HashMap<String, Vec<String>> = HashMap::new();
 
     for lean_file in &lean_files {
         // T-03-01: Path traversal protection
@@ -179,6 +387,15 @@ pub fn build_dependency_graph(
         let declarations = scan_declarations(&content, &relative_path);
         let imports = scan_imports(&content);
 
+        // Phase 4 (D-08): Also scan for Mathlib imports
+        let mathlib_imports = scan_mathlib_imports(&content);
+        for mi in &mathlib_imports {
+            all_mathlib_imports.insert(mi.clone());
+        }
+        if !mathlib_imports.is_empty() {
+            module_mathlib_imports.insert(module_path.clone(), mathlib_imports);
+        }
+
         module_declarations.insert(module_path.clone(), declarations);
         module_imports.insert(module_path, imports);
     }
@@ -212,9 +429,13 @@ pub fn build_dependency_graph(
                 kind: decl.kind.clone(),
                 status,
                 difficulty,
-                type_signature: None, // Phase 4: extract from Lean AST
+                type_signature: None, // Future: extract from Lean AST
                 dependent_count: 0,   // Computed below from edges
                 tags: node_tags,
+                is_mathlib: false,
+                mathlib_module: None,
+                contagion_source: None,
+                contagion_downstream_count: None,
             });
         }
     }
@@ -239,6 +460,38 @@ pub fn build_dependency_graph(
         }
     }
 
+    // Phase 4 (D-05): Create Mathlib nodes -- deduplicated across files (Pitfall 2).
+    // One node per unique Mathlib module, regardless of how many files import it.
+    for mathlib_module in &all_mathlib_imports {
+        nodes.push(GraphNode {
+            name: mathlib_module.clone(),
+            file: String::new(), // Mathlib nodes have no project file
+            kind: "mathlib".to_string(),
+            status: "proved".to_string(),
+            difficulty: None,
+            type_signature: None,
+            dependent_count: 0, // Computed below
+            tags: vec![],
+            is_mathlib: true,
+            mathlib_module: Some(mathlib_module.clone()),
+            contagion_source: None,
+            contagion_downstream_count: None,
+        });
+    }
+
+    // Phase 4: Create edges from PhysProof modules to Mathlib modules.
+    // Direction: Mathlib module (source/dependency) -> PhysProof module (target/dependent).
+    for (module_path, mathlib_imports) in &module_mathlib_imports {
+        for mathlib_module in mathlib_imports {
+            if all_mathlib_imports.contains(mathlib_module) {
+                edges.push(GraphEdge {
+                    source: mathlib_module.clone(),
+                    target: module_path.clone(),
+                });
+            }
+        }
+    }
+
     // Compute dependent_count: how many nodes depend on each node (count edges where node is source)
     let mut dependent_counts: HashMap<&str, usize> = HashMap::new();
     for edge in &edges {
@@ -248,7 +501,23 @@ pub fn build_dependency_graph(
         node.dependent_count = dependent_counts.get(node.name.as_str()).copied().unwrap_or(0);
     }
 
-    DependencyGraph { nodes, edges }
+    // Phase 4 (GRAPH-06 / D-14): Resolve full transitive contagion chains.
+    let (contagion_source_map, contagion_count_map) =
+        resolve_transitive_contagion(&contagion_db.chains, &nodes, &edges);
+
+    for node in &mut nodes {
+        if let Some(source) = contagion_source_map.get(&node.name) {
+            node.contagion_source = Some(source.clone());
+        }
+        if let Some(&count) = contagion_count_map.get(&node.name) {
+            node.contagion_downstream_count = Some(count);
+        }
+    }
+
+    // Phase 4 (D-11): Compute BFS critical paths from mass gap targets to open sorrys.
+    let critical_paths = compute_critical_paths(&nodes, &edges);
+
+    DependencyGraph { nodes, edges, critical_paths }
 }
 
 #[cfg(test)]
@@ -470,7 +739,7 @@ mod tests {
     fn test_contagion_truncated_fallback() {
         // Sorry def "S" has direct_users=3 but only 1 in direct_user_names (truncated)
         // Edge graph: S -> U1, S -> U2, S -> U3
-        use crate::data::contagion_db::{ContagionChain, ContagionDb, ContagionStats};
+        use crate::data::contagion_db::ContagionChain;
 
         let chains = vec![ContagionChain {
             name: "S".into(),
@@ -507,7 +776,7 @@ mod tests {
     fn test_contagion_transitive_chain() {
         // Sorry def A -> user B (also a sorry def) -> user C
         // C should get contagion_source = "A" (root)
-        use crate::data::contagion_db::{ContagionChain, ContagionDb, ContagionStats};
+        use crate::data::contagion_db::ContagionChain;
 
         let chains = vec![
             ContagionChain {
