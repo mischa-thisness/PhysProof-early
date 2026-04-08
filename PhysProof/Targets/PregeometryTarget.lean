@@ -4,7 +4,7 @@ label: Pregeometry Capstone
 phase: 6
 difficulty: very-hard
 blocks:
-blockedBy: causal_set, causal_embedding, regge_calculus, tensor_network, lcqft, jacobson_derivation, wheeler_dewitt, holographic_entropy, dimensional_emergence, bell_theorem, digital_physics
+blockedBy: causal_set, causal_embedding, regge_calculus, tensor_network, lcqft, jacobson_derivation, wheeler_dewitt, holographic_entropy, dimensional_emergence, bell_theorem, digital_physics, benincasa_dowker, classical_sequential_growth, sprinkling, cdt, spin_network, spinfoam_model
 desc: Wheeler's full program formalized: spacetime emerges from information via causal sets + holography + Jacobson thermodynamics
 relevance: The thesis of the entire pregeometry phase in one typed sorry. If It from Bit is true, then spacetime (GR) and quantum fields (QFT) are both derived from information. The Lean kernel type-checking this proof is a physical process IN the emergent spacetime WHOSE EMERGENCE the proof establishes. The deepest self-referential loop in PhysProof.
 diffRationale: Very hard. Requires connecting all pregeometry modules. The individual connections are each hard; the full thesis is beyond current physics.
@@ -21,6 +21,12 @@ import PhysProof.Foundations.Pregeometry.FaithfulEmbedding
 import PhysProof.Foundations.Pregeometry.ReggeCalculus
 import PhysProof.Foundations.Pregeometry.TensorNetwork
 import PhysProof.Foundations.Pregeometry.DimensionalEmergence
+import PhysProof.Foundations.Pregeometry.BenincasaDowkerAction
+import PhysProof.Foundations.Pregeometry.ClassicalSequentialGrowth
+import PhysProof.Foundations.Pregeometry.Sprinkling
+import PhysProof.Foundations.Pregeometry.CausalDynamicalTriangulations
+import PhysProof.Foundations.Pregeometry.SpinNetwork
+import PhysProof.Foundations.Pregeometry.SpinfoamModel
 import PhysProof.Physics.QFT.Axioms.LCQFT
 import PhysProof.Physics.Quantum.JacobsonDerivation
 import PhysProof.Physics.Quantum.WheelerDeWitt

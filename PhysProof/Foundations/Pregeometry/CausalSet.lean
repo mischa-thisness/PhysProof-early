@@ -3,7 +3,7 @@ id: causal_set
 label: Causal Sets
 phase: 6
 difficulty: medium
-blocks: causal_embedding, dimensional_emergence, pregeometry_target
+blocks: causal_embedding, dimensional_emergence, benincasa_dowker, classical_sequential_growth, sprinkling, pregeometry_target
 blockedBy:
 desc: Causal sets as locally finite partial orders — the simplest discrete spacetime
 relevance: Wheeler's pregeometry made precise. A causal set is a countable set of events with a partial order (causality) and local finiteness (discreteness). The Hauptvermutung conjectures this determines the continuum spacetime. Connects to It from Bit: each causal relation is a binary choice (bit), and the spacetime (it) emerges from their totality.

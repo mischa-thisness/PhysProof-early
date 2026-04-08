@@ -141,7 +141,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-08T13:13:48-06:00 -->
+<!-- Last updated: 2026-04-08T13:59:32-06:00 -->
 
 ## Current Project State
 
@@ -149,10 +149,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 121
+- Open: 123
 - Done: 547 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 119
+- Ready: 121
 - Blocked: 0
 - Stuck: 2
 
@@ -171,11 +171,18 @@ Build completed successfully.
 - `spectralMeasure_unique` — session 153
 
 ### Sessions Completed
-       161 sessions
+       162 sessions
 
 ### Next Priority
-1. **CauchySeq for stepApprox on fixed window** — The irreducible sorry. Strategy: show continuous functions are dense in L2(scalarPVMMeasure) via Mathlib's `boundedContinuousFunction_dense`, then use the already-proved `cauchySeq_stepApprox_fixed` (continuous case) + density argument. Hard, ~150-200 lines.
+Top 3 proof targets
+  Total: 121 open | 547 done | 2 stuck
+ → 1. def pathVelocity
+      PhysProof/Geometry/FiberBundle/Connection.lean:518
+      Difficulty: medium  |  Unblocks: 3  |  Attempts: 0  |  Audit: true-fields:1
+      Strategy: Define as mfderiv (fun s => σ s) t applied to the unit tangent of [0,1]
 
-2. **`bitmap_nonzero_tail_eq_canonical`** — Complete fuel bookkeeping at phase boundaries. All algebraic infrastructure is in place. Medium, ~60-80 lines.
+### Previous predictions
+(How did last session's predictions hold up? Format: `target`: predicted X, actual Y — reason.)
 
-3. **Fix `noInputBool_go_imp`** — 
+### Predictions for next session
+(Format: `target` (file): DIFFICULT

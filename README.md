@@ -127,14 +127,14 @@ The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe
 
 | Metric | Value |
 |--------|-------|
-| Lean source files | 159 |
-| Lines of Lean | 97194 |
+| Lean source files | 166 |
+| Lines of Lean | 99065 |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
-| Open sorrys | 121 (precisely typed) |
+| Open sorrys | 123 (precisely typed) |
 | Proven (sorry -> done) | 531 |
 | Declarations | 3202 (+5557 auto-generated) |
 | Dashboard nodes | 148 (across 10 phases) |
-| Development sessions | 161 |
+| Development sessions | 162 |
 | Integrity checks | 21 dimensions (automated) |
 | Build status | Clean (`lake build` passes, 8319 jobs) |
 | Lean / Mathlib | 4.29.0-rc6 |

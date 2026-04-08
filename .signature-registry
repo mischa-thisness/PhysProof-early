@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-08T13:13:47.162196",
+  "generated": "2026-04-08T13:59:31.871426",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -1351,6 +1351,132 @@
       "kind": "theorem",
       "signature": "theorem SU3_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 3) := instCompactSimpleLieGroupSU 3 (by omega)",
       "hash": "6c964f88d48e6109"
+    },
+    "SpinLabel": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 87,
+      "kind": "abbrev",
+      "signature": "abbrev SpinLabel := \u2115 /",
+      "hash": "dbdf5d67314843e0"
+    },
+    "spinDim": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 93,
+      "kind": "def",
+      "signature": "def spinDim (j : SpinLabel) : \u2115 := j + 1 /",
+      "hash": "a6bbac2a194f3732"
+    },
+    "casimirEigenvalue": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 104,
+      "kind": "def",
+      "signature": "noncomputable def casimirEigenvalue (j : SpinLabel) : \u211d := (j : \u211d) * ((j : \u211d) + 2) / 4",
+      "hash": "ee7bfbdd9147ba3d"
+    },
+    "spinDim_zero": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 112,
+      "kind": "theorem",
+      "signature": "theorem spinDim_zero : spinDim 0 = 1 := rfl /",
+      "hash": "dddb93f64d4702fc"
+    },
+    "spinDim_fundamental": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 115,
+      "kind": "theorem",
+      "signature": "theorem spinDim_fundamental : spinDim 1 = 2 := rfl /",
+      "hash": "219ac2f29bb80e2c"
+    },
+    "spinDim_adjoint": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 118,
+      "kind": "theorem",
+      "signature": "theorem spinDim_adjoint : spinDim 2 = 3 := rfl /",
+      "hash": "b7cb077a8281e1c3"
+    },
+    "spinDim_pos": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 121,
+      "kind": "theorem",
+      "signature": "theorem spinDim_pos (j : SpinLabel) : 0 < spinDim j := Nat.succ_pos j /",
+      "hash": "7d4f2b1eebce967e"
+    },
+    "casimir_zero": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 125,
+      "kind": "theorem",
+      "signature": "theorem casimir_zero : casimirEigenvalue 0 = 0 := by simp [casimirEigenvalue] /",
+      "hash": "79f9d6b45b1f543e"
+    },
+    "casimir_nonneg": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 129,
+      "kind": "theorem",
+      "signature": "theorem casimir_nonneg (j : SpinLabel) : 0 \u2264 casimirEigenvalue j := by unfold casimirEigenvalue positivity",
+      "hash": "35975151661d4ef2"
+    },
+    "triangleAdmissible": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 146,
+      "kind": "def",
+      "signature": "def triangleAdmissible (j1 j2 j3 : SpinLabel) : Prop := j3 \u2264 j1 + j2 \u2227 j1 \u2264 j2 + j3 \u2227 j2 \u2264 j1 + j3 \u2227 (j1 + j2 + j3) % 2 = 0 instance (j1 j2 j3 : SpinLabel) : Decidable (triangleAdmissible j1 j2 j3)",
+      "hash": "0215adabda824a26"
+    },
+    "double_mod_two": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 155,
+      "kind": "lemma",
+      "signature": "private lemma double_mod_two (n : \u2115) : (n + n) % 2 = 0 := by have : n + n = 2 * n",
+      "hash": "f7819fcfb1e3752e"
+    },
+    "triangleAdmissible_trivial": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 160,
+      "kind": "theorem",
+      "signature": "theorem triangleAdmissible_trivial (j : SpinLabel) : triangleAdmissible 0 j j",
+      "hash": "7db283709f24d5b0"
+    },
+    "triangleAdmissible_singlet": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 165,
+      "kind": "theorem",
+      "signature": "theorem triangleAdmissible_singlet : triangleAdmissible 1 1 0",
+      "hash": "d992a4d074131403"
+    },
+    "triangleAdmissible_perm12": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 169,
+      "kind": "theorem",
+      "signature": "theorem triangleAdmissible_perm12 {j1 j2 j3 : SpinLabel} (h : triangleAdmissible j1 j2 j3) : triangleAdmissible j2 j1 j3",
+      "hash": "a5ded219a9326706"
+    },
+    "clebschGordanDecomp": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 193,
+      "kind": "theorem",
+      "signature": "theorem clebschGordanDecomp (_j1 _j2 : SpinLabel) :",
+      "hash": "668f07786c09a433"
+    },
+    "clebschGordan_dim_check": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 212,
+      "kind": "theorem",
+      "signature": "theorem clebschGordan_dim_check (j1 j2 : SpinLabel) :",
+      "hash": "58ce0cb1c4033f12"
+    },
+    "trivalentIntertwinerDim": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 230,
+      "kind": "def",
+      "signature": "noncomputable def trivalentIntertwinerDim (j1 j2 j3 : SpinLabel) : \u2115 := if triangleAdmissible j1 j2 j3 then 1 else 0 /",
+      "hash": "b0e00d98e5b3c1b0"
+    },
+    "trivalentIntertwinerDim_trivial": {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "line": 234,
+      "kind": "theorem",
+      "signature": "theorem trivalentIntertwinerDim_trivial (j : SpinLabel) : trivalentIntertwinerDim 0 j j = 1",
+      "hash": "e251d7eb569cbeb4"
     },
     "SpecialOrthogonalGroup": {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
@@ -8058,6 +8184,118 @@
       "signature": "class PlanckUnits extends NaturalUnits where /",
       "hash": "2f2fbfe701c2ffee"
     },
+    "openCausalInterval": {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 86,
+      "kind": "def",
+      "signature": "def openCausalInterval {C : Type*} [CausalSet C] [DecidableEq C] [Fintype C] [DecidableLE C] (x y : C) : Finset C",
+      "hash": "969c49e81f4e07ac"
+    },
+    "orderIntervalCount": {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 98,
+      "kind": "def",
+      "signature": "noncomputable def orderIntervalCount {C : Type*} [CausalSet C] [DecidableEq C] [Fintype C] [DecidableLE C] (x y : C) (k : \u2115) : \u2115",
+      "hash": "918cd8143f4239b3"
+    },
+    "bdCoefficient2d": {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 119,
+      "kind": "def",
+      "signature": "def bdCoefficient2d (k : \u2115) : \u2124 := match k with | 0 => 2 | 1 => -8 | 2 => 8 | _ => 0 /",
+      "hash": "bdb039fdcea17cff"
+    },
+    "bdCoefficient": {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 135,
+      "kind": "def",
+      "signature": "noncomputable def bdCoefficient (d k : \u2115) : \u211d := if d = 2 then (bdCoefficient2d k : \u211d) else sorry",
+      "hash": "ad2f20f00c04412b"
+    },
+    "benincasaDowkerAction": {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 159,
+      "kind": "def",
+      "signature": "noncomputable def benincasaDowkerAction {C : Type*} [CausalSet C] [DecidableEq C] [Fintype C] [DecidableLE C] (d maxK : \u2115) : \u211d",
+      "hash": "08a1d6b1ae967bb7"
+    },
+    "bdAction_singleton": {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 175,
+      "kind": "theorem",
+      "signature": "theorem bdAction_singleton {C : Type*} [CausalSet C] [DecidableEq C] [Fintype C] [DecidableLE C] [Subsingleton C] (d maxK : \u2115) : benincasaDowkerAction (C",
+      "hash": "767d14cc9345afd5"
+    },
+    "bdAction_continuum_limit": {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 197,
+      "kind": "theorem",
+      "signature": "theorem bdAction_continuum_limit :",
+      "hash": "6f826d3571cfde1f"
+    },
+    "bdAction_2d_chain_example": {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 217,
+      "kind": "theorem",
+      "signature": "theorem bdAction_2d_chain_example :",
+      "hash": "626af39adc7adbff"
+    },
+    "FoliatedMesh": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 111,
+      "kind": "structure",
+      "signature": "structure FoliatedMesh (d : \u2115) where /",
+      "hash": "97a4a9a455727746"
+    },
+    "FoliatedMesh.numSlices": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 137,
+      "kind": "def",
+      "signature": "noncomputable def FoliatedMesh.numSlices {d : \u2115} (F : FoliatedMesh d) : \u2115 := (Finset.univ.image F.timeSlice).card /",
+      "hash": "80cb886da55882ea"
+    },
+    "FoliatedMesh.sliceSize": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 141,
+      "kind": "def",
+      "signature": "noncomputable def FoliatedMesh.sliceSize {d : \u2115} (F : FoliatedMesh d) (t : \u2115) : \u2115 := (Finset.univ.filter (fun v => F.timeSlice v = t)).card",
+      "hash": "9bf7deebec304cce"
+    },
+    "CDTAction": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 163,
+      "kind": "def",
+      "signature": "noncomputable def CDTAction {d : \u2115} (F : FoliatedMesh d) (kappa0 kappad Delta : \u211d) : \u211d",
+      "hash": "aeaf8599870cd87b"
+    },
+    "cdtReggeLimit": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 182,
+      "kind": "theorem",
+      "signature": "theorem cdtReggeLimit :",
+      "hash": "a29ff384c91b7d25"
+    },
+    "cdtPhaseStructure": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 207,
+      "kind": "theorem",
+      "signature": "theorem cdtPhaseStructure :",
+      "hash": "55af562745d93b3e"
+    },
+    "cdtSpectralDimensionReduction": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 229,
+      "kind": "theorem",
+      "signature": "theorem cdtSpectralDimensionReduction :",
+      "hash": "2c6f9313461fc11a"
+    },
+    "CDTAction_zero": {
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "line": 238,
+      "kind": "theorem",
+      "signature": "theorem CDTAction_zero {d : \u2115} (F : FoliatedMesh d) : CDTAction F 0 0 0 = 0",
+      "hash": "2de2ab01ec485872"
+    },
     "CausalSet": {
       "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
       "line": 86,
@@ -8232,6 +8470,69 @@
       "kind": "theorem",
       "signature": "theorem dilworth_statement {C : Type*} [CausalSet C] [Fintype C] :",
       "hash": "91344e7a7c901851"
+    },
+    "LabeledCauset": {
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "line": 94,
+      "kind": "structure",
+      "signature": "structure LabeledCauset where /",
+      "hash": "dde85ac4fcbd9ca7"
+    },
+    "LabeledCauset.pastOfLast": {
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "line": 111,
+      "kind": "def",
+      "signature": "noncomputable def LabeledCauset.pastOfLast (C : LabeledCauset) (hpos : 0 < C.size) [DecidableRel C.order] : Finset (Fin C.size)",
+      "hash": "ad8799a08f8b59b7"
+    },
+    "TransitionRule": {
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "line": 131,
+      "kind": "structure",
+      "signature": "structure TransitionRule where /",
+      "hash": "4266eb494ad8ff58"
+    },
+    "BellCausality": {
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "line": 154,
+      "kind": "structure",
+      "signature": "structure BellCausality (rule : TransitionRule) : Prop where /",
+      "hash": "ecc25f98226636ac"
+    },
+    "GeneralCovariance": {
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "line": 174,
+      "kind": "structure",
+      "signature": "structure GeneralCovariance (rule : TransitionRule) : Prop where /",
+      "hash": "fd6667ff2e77e5d8"
+    },
+    "ClassicalSequentialGrowth": {
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "line": 201,
+      "kind": "structure",
+      "signature": "structure ClassicalSequentialGrowth where /",
+      "hash": "d1d79607b5caa53d"
+    },
+    "rideoutSorkinClassification": {
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "line": 227,
+      "kind": "theorem",
+      "signature": "theorem rideoutSorkinClassification :",
+      "hash": "3f5ef7ee18dbc949"
+    },
+    "csg_originary": {
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "line": 245,
+      "kind": "theorem",
+      "signature": "theorem csg_originary :",
+      "hash": "28de467148fe85da"
+    },
+    "csg_preserves_causet": {
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "line": 256,
+      "kind": "theorem",
+      "signature": "theorem csg_preserves_causet (C : LabeledCauset) (S : Finset (Fin C.size))",
+      "hash": "9d650dd69390d94b"
     },
     "graphBallSize": {
       "file": "PhysProof/Foundations/Pregeometry/DimensionalEmergence.lean",
@@ -8484,6 +8785,265 @@
       "kind": "theorem",
       "signature": "theorem edgeLengthSq_self {d : \u2115} (mesh : SimplicialMesh d) (v : mesh.vertices) : mesh.edgeLengthSq v v = 0",
       "hash": "37403d8dedf83991"
+    },
+    "SpinNetwork": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 114,
+      "kind": "structure",
+      "signature": "structure SpinNetwork (V : Type*) [Fintype V] [DecidableEq V] where /",
+      "hash": "906ef45e10b49967"
+    },
+    "SpinNetwork.valence": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 131,
+      "kind": "def",
+      "signature": "noncomputable def SpinNetwork.valence {V : Type*} [Fintype V] [DecidableEq V] (sn : SpinNetwork V) (v : V) : \u2115",
+      "hash": "f334c1cb7b20a1f6"
+    },
+    "SpinNetwork.incidentSpins": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 136,
+      "kind": "def",
+      "signature": "noncomputable def SpinNetwork.incidentSpins {V : Type*} [Fintype V] [DecidableEq V] (sn : SpinNetwork V) (v : V) : List SpinLabel",
+      "hash": "6e3ec0dc7ff300e1"
+    },
+    "areaEigenvalue": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 155,
+      "kind": "def",
+      "signature": "noncomputable def areaEigenvalue (gamma_lP2 : \u211d) (edges : List SpinLabel) : \u211d := 8 * Real.pi * gamma_lP2 * (edges.map (fun j => Real.sqrt ((j : \u211d) * ((j : \u211d) + 2) / 4))).sum /",
+      "hash": "c698f9fa4c6c6384"
+    },
+    "areaEigenvalue_nonneg": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 160,
+      "kind": "theorem",
+      "signature": "theorem areaEigenvalue_nonneg {gamma_lP2 : \u211d} (hg : 0 \u2264 gamma_lP2) (edges : List SpinLabel) : 0 \u2264 areaEigenvalue gamma_lP2 edges",
+      "hash": "933b1f03cbd94d50"
+    },
+    "areaEigenvalue_empty": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 177,
+      "kind": "theorem",
+      "signature": "theorem areaEigenvalue_empty (gamma_lP2 : \u211d) : areaEigenvalue gamma_lP2 [] = 0",
+      "hash": "a6d9838bd85439a7"
+    },
+    "area_gap": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 189,
+      "kind": "def",
+      "signature": "noncomputable def area_gap (gamma_lP2 : \u211d) : \u211d := 8 * Real.pi * gamma_lP2 * Real.sqrt (3 / 4) /",
+      "hash": "308bbff3e5384522"
+    },
+    "area_gap_eq": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 193,
+      "kind": "theorem",
+      "signature": "theorem area_gap_eq (gamma_lP2 : \u211d) : area_gap gamma_lP2 = areaEigenvalue gamma_lP2 [1]",
+      "hash": "03a0b7c6ad535ef7"
+    },
+    "area_gap_pos": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 200,
+      "kind": "theorem",
+      "signature": "theorem area_gap_pos {gamma_lP2 : \u211d} (hg : 0 < gamma_lP2) : 0 < area_gap gamma_lP2",
+      "hash": "7c782d9e5f7db2ee"
+    },
+    "areaSpectrum_discrete": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 223,
+      "kind": "theorem",
+      "signature": "theorem areaSpectrum_discrete :",
+      "hash": "fd58f7c0cd224856"
+    },
+    "volumeZero_lowValence": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 247,
+      "kind": "theorem",
+      "signature": "theorem volumeZero_lowValence :",
+      "hash": "b8d91efc82c5247e"
+    },
+    "volumeOperator_selfAdjoint": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 263,
+      "kind": "theorem",
+      "signature": "theorem volumeOperator_selfAdjoint :",
+      "hash": "4b542115e0ffc65a"
+    },
+    "spinNetwork_from_triangulation": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 285,
+      "kind": "theorem",
+      "signature": "theorem spinNetwork_from_triangulation :",
+      "hash": "91c1ceac7004e976"
+    },
+    "spinNetwork_holonomy": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "line": 304,
+      "kind": "theorem",
+      "signature": "theorem spinNetwork_holonomy :",
+      "hash": "376fc07fe60ed7e8"
+    },
+    "TwoComplex": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 117,
+      "kind": "structure",
+      "signature": "structure TwoComplex where /",
+      "hash": "da6ac134a90074b5"
+    },
+    "TwoComplex.numVertices": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 142,
+      "kind": "def",
+      "signature": "def TwoComplex.numVertices (K : TwoComplex) : \u2115 := Fintype.card K.Vertices /",
+      "hash": "b11be983adf8b348"
+    },
+    "TwoComplex.numEdges": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 145,
+      "kind": "def",
+      "signature": "def TwoComplex.numEdges (K : TwoComplex) : \u2115 := Fintype.card K.Edges /",
+      "hash": "309b756fdc11e387"
+    },
+    "TwoComplex.numFaces": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 148,
+      "kind": "def",
+      "signature": "def TwoComplex.numFaces (K : TwoComplex) : \u2115 := Fintype.card K.Faces",
+      "hash": "4b5c1a30aa0c538e"
+    },
+    "Spinfoam": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 161,
+      "kind": "structure",
+      "signature": "structure Spinfoam where /",
+      "hash": "fae6578de3f14870"
+    },
+    "Spinfoam.totalSpin": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 168,
+      "kind": "def",
+      "signature": "noncomputable def Spinfoam.totalSpin (sf : Spinfoam) : \u2115 := Finset.univ.sum sf.faceLabel",
+      "hash": "898b1fa833e35882"
+    },
+    "spinfoamBoundary": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 186,
+      "kind": "theorem",
+      "signature": "theorem spinfoamBoundary :",
+      "hash": "1f7d0394913c7909"
+    },
+    "barrettCraneAmplitude": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 215,
+      "kind": "theorem",
+      "signature": "theorem barrettCraneAmplitude :",
+      "hash": "5eafff43d6e15679"
+    },
+    "EPRLAmplitude": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 240,
+      "kind": "theorem",
+      "signature": "theorem EPRLAmplitude :",
+      "hash": "2ca0a336af453f4e"
+    },
+    "spinfoamReggeLimit": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 269,
+      "kind": "theorem",
+      "signature": "theorem spinfoamReggeLimit :",
+      "hash": "0eff95cb964aa23f"
+    },
+    "spinfoamPartitionFunction_exists": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 299,
+      "kind": "theorem",
+      "signature": "theorem spinfoamPartitionFunction_exists :",
+      "hash": "bafe069e13421ef7"
+    },
+    "spinfoam_cosmological_constant": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 316,
+      "kind": "theorem",
+      "signature": "theorem spinfoam_cosmological_constant :",
+      "hash": "b1931900f78c7276"
+    },
+    "spinfoamComposition": {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "line": 337,
+      "kind": "theorem",
+      "signature": "theorem spinfoamComposition :",
+      "hash": "bf3865aae6d10121"
+    },
+    "Sprinkling": {
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 85,
+      "kind": "structure",
+      "signature": "structure Sprinkling (M : LorentzianManifold) (density : \u211d) where /",
+      "hash": "0f2a777aad2c852e"
+    },
+    "sprinklingCausalOrder": {
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 110,
+      "kind": "def",
+      "signature": "def sprinklingCausalOrder {M : LorentzianManifold} {density : \u211d} (S : Sprinkling M density) (p q : S.Points) : Prop",
+      "hash": "ce996845bc60d75e"
+    },
+    "sprinklingCausalOrder_refl": {
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 115,
+      "kind": "theorem",
+      "signature": "theorem sprinklingCausalOrder_refl {M : LorentzianManifold} {density : \u211d} (S : Sprinkling M density) (p : S.Points) : sprinklingCausalOrder S p p",
+      "hash": "50e2b766293bb1d7"
+    },
+    "sprinklingCausalOrder_trans": {
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 121,
+      "kind": "theorem",
+      "signature": "theorem sprinklingCausalOrder_trans {M : LorentzianManifold} {density : \u211d} (S : Sprinkling M density) (p q r : S.Points) (hpq : sprinklingCausalOrder S p q) (hqr : sprinklingCausalOrder S q r) : sprinklingCausalOrder S p r",
+      "hash": "46bf97b5788889a4"
+    },
+    "sprinklingCausalOrder_antisymm": {
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 128,
+      "kind": "theorem",
+      "signature": "theorem sprinklingCausalOrder_antisymm {M : LorentzianManifold} {density : \u211d} (S : Sprinkling M density) (p q : S.Points) (hpq : sprinklingCausalOrder S p q) (hqp : sprinklingCausalOrder S q p) : p = q",
+      "hash": "7dbd8633d45eece7"
+    },
+    "sprinklingIsFaithful": {
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 148,
+      "kind": "theorem",
+      "signature": "theorem sprinklingIsFaithful :",
+      "hash": "672b3d7dda9d8867"
+    },
+    "sprinklingExpectedCount": {
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 166,
+      "kind": "theorem",
+      "signature": "theorem sprinklingExpectedCount :",
+      "hash": "37633772ace80edd"
+    },
+    "sprinklingLocallyFinite": {
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 183,
+      "kind": "theorem",
+      "signature": "theorem sprinklingLocallyFinite :",
+      "hash": "3a2b6ee29ab1c4ac"
+    },
+    "myrheimMeyerDimension": {
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 210,
+      "kind": "theorem",
+      "signature": "theorem myrheimMeyerDimension :",
+      "hash": "bc351468728f8e60"
+    },
+    "myrheimMeyer_2d": {
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "line": 225,
+      "kind": "theorem",
+      "signature": "theorem myrheimMeyer_2d :",
+      "hash": "dcc39df382290f48"
     },
     "TensorNetwork": {
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
@@ -17664,42 +18224,42 @@
     },
     "pregeometry_thesis": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 98,
+      "line": 104,
       "kind": "theorem",
       "signature": "theorem pregeometry_thesis :",
       "hash": "7efe85c996f5a70b"
     },
     "bits_to_geometry": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 123,
+      "line": 129,
       "kind": "theorem",
       "signature": "theorem bits_to_geometry :",
       "hash": "847093e3bc409dce"
     },
     "geometry_to_gravity": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 135,
+      "line": 141,
       "kind": "theorem",
       "signature": "theorem geometry_to_gravity :",
       "hash": "bb59b1e9e9f755fc"
     },
     "gravity_to_matter": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 147,
+      "line": 153,
       "kind": "theorem",
       "signature": "theorem gravity_to_matter :",
       "hash": "e1a3f20ad99a4a2c"
     },
     "the_bootstrap": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 165,
+      "line": 171,
       "kind": "theorem",
       "signature": "theorem the_bootstrap :",
       "hash": "1190695b7800f45c"
     },
     "universe_bit_count_bound": {
       "file": "PhysProof/Targets/PregeometryTarget.lean",
-      "line": 186,
+      "line": 192,
       "kind": "theorem",
       "signature": "theorem universe_bit_count_bound :",
       "hash": "94ebcd00aed23a72"

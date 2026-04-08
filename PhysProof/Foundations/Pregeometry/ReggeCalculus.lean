@@ -3,7 +3,7 @@ id: regge_calculus
 label: Regge Calculus
 phase: 6
 difficulty: hard
-blocks: cdt, pregeometry_target
+blocks: cdt, spinfoam_model, pregeometry_target
 blockedBy:
 desc: Discrete general relativity on simplicial complexes — deficit angles encode curvature
 relevance: If spacetime is fundamentally discrete (It from Bit), Regge calculus is GR on that discrete substrate. Deficit angles at hinges = curvature. The Regge action S = Σ A_h ε_h approximates the Einstein-Hilbert action. Cheeger-Muller-Schrader (1984) proved convergence. This parallels the lattice gauge theory → continuum YM pipeline.

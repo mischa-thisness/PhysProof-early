@@ -90,8 +90,8 @@ Plans:
 **Plans**: 4 plans
 Plans:
 - [x] 04-01-PLAN.md -- Server-side data pipeline: Mathlib imports, BFS critical paths, contagion enrichment
-- [ ] 04-02-PLAN.md -- 3D force-directed rendering engine with clustering and overlay functions
-- [ ] 04-03-PLAN.md -- Leptos integration: 2D/3D toggle, toolbar, overlay signals, detail panel extensions
+- [x] 04-02-PLAN.md -- 3D force-directed rendering engine with clustering and overlay functions
+- [x] 04-03-PLAN.md -- Leptos integration: 2D/3D toggle, toolbar, overlay signals, detail panel extensions
 - [ ] 04-04-PLAN.md -- Human verification of all Phase 4 features
 **UI hint**: yes
 

@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-08T13:13:47.912737",
+  "generated": "2026-04-08T13:59:32.368209",
   "stats": {
-    "total": 121,
-    "total_sorry_tokens": 157,
+    "total": 123,
+    "total_sorry_tokens": 159,
     "done": 547,
     "vacuous": 0,
-    "ready": 119,
+    "ready": 121,
     "blocked": 0,
     "stuck": 2,
     "in_progress": 0,
@@ -47,9 +47,9 @@
         "done_tokens": 3
       },
       "6": {
-        "open": 4,
+        "open": 6,
         "done": 11,
-        "open_tokens": 4,
+        "open_tokens": 6,
         "done_tokens": 11
       },
       "7": {
@@ -10833,6 +10833,72 @@
       ],
       "attempts": 0,
       "last_attempt": "2026-04-02T12:58:14.395610",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 135,
+      "name": "def bdCoefficient",
+      "kind": "def",
+      "decl_name": "bdCoefficient",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "The BD coefficients for general dimension d.  For d = 2, uses the exact integer coefficients. For general d, the coefficients are: C_k^{(d)} = (-1)^k * (d! / (d/2)!) * binomial(d/2, k) * (correction f",
+      "strategy": "Implement the formula C_k^{(d)} = (-1)^k * Gamma(d/2+1) / Gamma(d/2-k+1) * ...",
+      "reference": "Benincasa & Dowker (2010), Eq. (4)",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "causal_set"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 175,
+      "name": "theorem bdAction_singleton",
+      "kind": "theorem",
+      "decl_name": "bdAction_singleton",
+      "status": "open",
+      "difficulty": "easy",
+      "sorry_count": 1,
+      "description": "The BD action of a single-element causal set is zero.  A single point has no pairs x < y, so all interval counts are zero.",
+      "strategy": "After subst, the open interval (x,x) is empty, so orderIntervalCount x x k = 0",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "causal_set"
+      ],
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -25700,7 +25766,9 @@
       "label": "Representations",
       "phase": 2,
       "difficulty": "medium",
-      "blocks": [],
+      "blocks": [
+        "su2_irreps"
+      ],
       "blockedBy": [
         "matrix_lie"
       ],
@@ -25807,6 +25875,44 @@
       "axiom_count": 10,
       "status": "blocked",
       "sorry_count": 5
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "id": "su2_irreps",
+      "label": "SU(2) Spin-j Irreps",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "spin_network"
+      ],
+      "blockedBy": [
+        "representations"
+      ],
+      "desc": "Spin-j irreducible representations of SU(2) for loop quantum gravity",
+      "relevance": "Spin networks label edges with SU(2) irreducible representations. The spin-j representation has dimension 2j+1 and Casimir eigenvalue j(j+1). The Clebsch-Gordan decomposition of tensor products governs how representations combine at spin network vertices (intertwiners). This is the algebraic backbone of loop quantum gravity.",
+      "diffRationale": "Medium. The definitions are straightforward (dimension formula, Casimir eigenvalue). The Clebsch-Gordan decomposition and irreducibility proof are harder.",
+      "ref": "Hall, Lie Groups Ch. 4; Penrose (1971); Rovelli & Smolin (1995)",
+      "url": "https://en.wikipedia.org/wiki/Spin_(physics)#Higher_spins",
+      "links": [
+        {
+          "title": "SU(2) representations (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Representations_of_SU(2)",
+          "type": "wiki"
+        },
+        {
+          "title": "Hall, Lie Groups, Ch. 4",
+          "url": "https://doi.org/10.1007/978-3-319-13467-3",
+          "type": "textbook"
+        },
+        {
+          "title": "Rovelli & Smolin 1995",
+          "url": "https://arxiv.org/abs/gr-qc/9505006",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
@@ -28292,6 +28398,87 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "id": "benincasa_dowker",
+      "label": "Benincasa-Dowker Action",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "blockedBy": [
+        "causal_set"
+      ],
+      "desc": "The causal set action \u2014 discrete analog of the Einstein-Hilbert action",
+      "relevance": "The Benincasa-Dowker action assigns a real number to any finite causal set, playing the role of the Einstein-Hilbert action in the continuum. It sums over order intervals weighted by fixed combinatorial coefficients, recovering scalar curvature in the continuum limit. This is the key missing dynamics for causal set quantum gravity \u2014 without an action, there is no path integral and no dynamics.",
+      "diffRationale": "Medium. Definitions use existing CausalSet infrastructure. The combinatorial coefficients are explicit. Proving the antichain theorem is straightforward. The continuum limit is a True placeholder.",
+      "ref": "Benincasa & Dowker (2010), Surya (2019)",
+      "url": "https://arxiv.org/abs/1001.2725",
+      "links": [
+        {
+          "title": "Benincasa & Dowker 2010",
+          "url": "https://arxiv.org/abs/1001.2725",
+          "type": "paper"
+        },
+        {
+          "title": "Surya, The causal set approach 2019",
+          "url": "https://doi.org/10.1007/s41114-019-0023-1",
+          "type": "paper"
+        },
+        {
+          "title": "Dowker, Causal sets and the deep structure of spacetime",
+          "url": "https://arxiv.org/abs/gr-qc/0508109",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "ready",
+      "sorry_count": 2
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "id": "cdt",
+      "label": "Causal Dynamical Triangulations",
+      "phase": 6,
+      "difficulty": "medium-hard",
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "blockedBy": [
+        "regge_calculus"
+      ],
+      "desc": "Foliated Regge calculus with Lorentzian signature \u2014 nonperturbative quantum gravity via simplicial path integral",
+      "relevance": "CDT is the causal extension of Regge calculus that produces a well-defined Lorentzian path integral for gravity. By imposing a time foliation and causal edge constraints, CDT avoids the conformal mode instability that plagues Euclidean quantum gravity. Monte Carlo simulations show CDT generates 4D de Sitter-like universes (phase C) with the correct spectral dimension running from ~4 at large scales to ~2 at short scales \u2014 matching the dimensional reduction predicted by multiple quantum gravity approaches.",
+      "diffRationale": "Medium-hard. The FoliatedMesh structure extends ReggeCalculus cleanly. The CDT action is a concrete formula. Phase structure and dimensional reduction are simulation results (True placeholders).",
+      "ref": "Ambjorn-Jurkiewicz-Loll (1998), Ambjorn-Jurkiewicz-Loll (2005)",
+      "url": "https://en.wikipedia.org/wiki/Causal_dynamical_triangulation",
+      "links": [
+        {
+          "title": "CDT (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Causal_dynamical_triangulation",
+          "type": "wiki"
+        },
+        {
+          "title": "Ambjorn et al. 2005",
+          "url": "https://arxiv.org/abs/hep-th/0505154",
+          "type": "paper"
+        },
+        {
+          "title": "Ambjorn et al. Spectral dimension 2005",
+          "url": "https://arxiv.org/abs/hep-th/0505113",
+          "type": "paper"
+        },
+        {
+          "title": "Loll, Quantum gravity from CDT 2019",
+          "url": "https://arxiv.org/abs/1905.08669",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
       "id": "causal_set",
       "label": "Causal Sets",
@@ -28300,6 +28487,9 @@
       "blocks": [
         "causal_embedding",
         "dimensional_emergence",
+        "benincasa_dowker",
+        "classical_sequential_growth",
+        "sprinkling",
         "pregeometry_target"
       ],
       "blockedBy": [],
@@ -28341,6 +28531,44 @@
         }
       ],
       "axiom_count": 1,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "id": "classical_sequential_growth",
+      "label": "Classical Sequential Growth",
+      "phase": 6,
+      "difficulty": "medium-hard",
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "blockedBy": [
+        "causal_set"
+      ],
+      "desc": "Rideout-Sorkin stochastic dynamics for causal sets \u2014 how spacetime grows",
+      "relevance": "A causal set without dynamics is just a combinatorial object. Classical sequential growth (CSG) provides the dynamics: elements are born one at a time, each choosing its causal relations to existing elements according to transition probabilities. Bell causality and general covariance constrain these probabilities to a specific parametric family. This is the causal set analog of the path integral \u2014 and it satisfies a discrete form of general covariance.",
+      "diffRationale": "Medium-hard. Definitions are clean but encoding transition rules and the Bell causality condition requires careful Prop-valued predicates. The Rideout-Sorkin classification theorem is a deep combinatorial result.",
+      "ref": "Rideout & Sorkin (2000), Varadarajan & Rideout (2006)",
+      "url": "https://arxiv.org/abs/gr-qc/9904062",
+      "links": [
+        {
+          "title": "Rideout & Sorkin 2000",
+          "url": "https://arxiv.org/abs/gr-qc/9904062",
+          "type": "paper"
+        },
+        {
+          "title": "Varadarajan & Rideout 2006",
+          "url": "https://arxiv.org/abs/gr-qc/0504066",
+          "type": "paper"
+        },
+        {
+          "title": "Surya, The causal set approach 2019",
+          "url": "https://doi.org/10.1007/s41114-019-0023-1",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -28389,6 +28617,7 @@
       "phase": 6,
       "difficulty": "hard",
       "blocks": [
+        "sprinkling",
         "pregeometry_target"
       ],
       "blockedBy": [
@@ -28428,6 +28657,7 @@
       "difficulty": "hard",
       "blocks": [
         "cdt",
+        "spinfoam_model",
         "pregeometry_target"
       ],
       "blockedBy": [],
@@ -28456,6 +28686,138 @@
           "title": "CDT (Wikipedia)",
           "url": "https://en.wikipedia.org/wiki/Causal_dynamical_triangulation",
           "type": "wiki"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "id": "spin_network",
+      "label": "Spin Networks & LQG Operators",
+      "phase": 6,
+      "difficulty": "hard",
+      "blocks": [
+        "spinfoam_model",
+        "pregeometry_target"
+      ],
+      "blockedBy": [
+        "su2_irreps"
+      ],
+      "desc": "Spin networks as kinematic states of loop quantum gravity, with area and volume operators",
+      "relevance": "Spin networks are the quantum states of spatial geometry in loop quantum gravity. Each edge carries a spin-j label (SU(2) irrep), each vertex an intertwiner. The area operator has a discrete spectrum with eigenvalues proportional to sqrt(j(j+1)) * Planck area \u2014 predicting that space itself is quantized. This is the most concrete prediction of any quantum gravity approach: there exists a minimum nonzero area (the area gap) at the Planck scale.",
+      "diffRationale": "Hard. Spin network definition is clean. Area eigenvalue formula is concrete. Volume operator and intertwiner spaces need deep representation theory infrastructure. LQG operators on the full kinematic Hilbert space are True placeholders.",
+      "ref": "Penrose (1971), Rovelli & Smolin (1995), Ashtekar & Lewandowski (1997)",
+      "url": "https://en.wikipedia.org/wiki/Spin_network",
+      "links": [
+        {
+          "title": "Spin network (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Spin_network",
+          "type": "wiki"
+        },
+        {
+          "title": "Rovelli & Smolin 1995",
+          "url": "https://arxiv.org/abs/gr-qc/9505006",
+          "type": "paper"
+        },
+        {
+          "title": "Ashtekar & Lewandowski 1997",
+          "url": "https://arxiv.org/abs/gr-qc/9711031",
+          "type": "paper"
+        },
+        {
+          "title": "Thiemann, Modern canonical quantum GR",
+          "url": "https://arxiv.org/abs/gr-qc/0110034",
+          "type": "textbook"
+        },
+        {
+          "title": "Penrose, Angular momentum 1971",
+          "url": "https://doi.org/10.1017/CBO9780511524486",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "id": "spinfoam_model",
+      "label": "Spinfoam Models",
+      "phase": 6,
+      "difficulty": "very-hard",
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "blockedBy": [
+        "spin_network",
+        "regge_calculus"
+      ],
+      "desc": "Path integral for loop quantum gravity \u2014 transition amplitudes between spin network states",
+      "relevance": "Spinfoam models provide the covariant (path integral) formulation of LQG. A spinfoam is a 2-complex with faces labeled by spins and edges by intertwiners \u2014 it is a \"history\" of spin networks, just as a spacetime is a history of spatial geometries. The EPRL vertex amplitude encodes the quantum dynamics. In the semiclassical limit (large spins), spinfoam amplitudes reproduce the Regge action, connecting quantum gravity to classical GR.",
+      "diffRationale": "Very hard. The 2-complex structure is clean but the vertex amplitudes require representation theory of SL(2,C) or Spin(4). The Regge limit is a deep semiclassical analysis. All physical results are True placeholders.",
+      "ref": "Barrett & Crane (1998), EPRL (2008), Perez (2013)",
+      "url": "https://en.wikipedia.org/wiki/Spinfoam",
+      "links": [
+        {
+          "title": "Spinfoam (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Spinfoam",
+          "type": "wiki"
+        },
+        {
+          "title": "Barrett & Crane 1998",
+          "url": "https://arxiv.org/abs/gr-qc/9709028",
+          "type": "paper"
+        },
+        {
+          "title": "EPRL 2008",
+          "url": "https://arxiv.org/abs/0708.3059",
+          "type": "paper"
+        },
+        {
+          "title": "Perez, The spinfoam approach to quantum gravity 2013",
+          "url": "https://doi.org/10.12942/lrr-2013-3",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "id": "sprinkling",
+      "label": "Sprinkling Process",
+      "phase": 6,
+      "difficulty": "medium",
+      "blocks": [
+        "pregeometry_target"
+      ],
+      "blockedBy": [
+        "causal_set",
+        "causal_embedding"
+      ],
+      "desc": "Poisson sprinkling of causal sets into Lorentzian manifolds \u2014 the continuum-discrete bridge",
+      "relevance": "Sprinkling is the fundamental bridge between causal sets and continuum spacetimes. A Poisson process sprinkles points into a Lorentzian manifold at density rho, inheriting the causal order. The resulting causal set faithfully represents the spacetime. This is how predictions are extracted from causal set theory and how the Benincasa-Dowker action is connected to the Einstein-Hilbert action.",
+      "diffRationale": "Medium. The Sprinkling structure itself is straightforward. The key theorems (faithful embedding, dimension estimation) need probability theory that Mathlib partially supports.",
+      "ref": "Bombelli-Lee-Meyer-Sorkin (1987), Myrheim (1978)",
+      "url": "https://en.wikipedia.org/wiki/Causal_sets#Sprinkling",
+      "links": [
+        {
+          "title": "Bombelli et al. 1987",
+          "url": "https://doi.org/10.1103/PhysRevLett.59.521",
+          "type": "paper"
+        },
+        {
+          "title": "Myrheim 1978",
+          "url": "https://doi.org/10.17877/DE290R-9428",
+          "type": "paper"
+        },
+        {
+          "title": "Surya, The causal set approach 2019",
+          "url": "https://doi.org/10.1007/s41114-019-0023-1",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -33346,7 +33708,13 @@
         "holographic_entropy",
         "dimensional_emergence",
         "bell_theorem",
-        "digital_physics"
+        "digital_physics",
+        "benincasa_dowker",
+        "classical_sequential_growth",
+        "sprinkling",
+        "cdt",
+        "spin_network",
+        "spinfoam_model"
       ],
       "desc": "Wheeler's full program formalized: spacetime emerges from information via causal sets + holography + Jacobson thermodynamics",
       "relevance": "The thesis of the entire pregeometry phase in one typed sorry. If It from Bit is true, then spacetime (GR) and quantum fields (QFT) are both derived from information. The Lean kernel type-checking this proof is a physical process IN the emergent spacetime WHOSE EMERGENCE the proof establishes. The deepest self-referential loop in PhysProof.",
@@ -34472,6 +34840,6 @@
     }
   ],
   "meta": {
-    "vacuous_count": 430
+    "vacuous_count": 680
   }
 }

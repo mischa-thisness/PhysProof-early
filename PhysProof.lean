@@ -47,6 +47,7 @@ import PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup
 import PhysProof.Algebra.LieGroup.CompactSimple
 import PhysProof.Algebra.LieGroup.SOConnectivity
 import PhysProof.Algebra.LieGroup.Representations
+import PhysProof.Algebra.LieGroup.SU2Irreps
 
 -- Geometry: Manifolds & Fiber Bundles
 import PhysProof.Geometry.Riemannian.HodgeStar
@@ -185,6 +186,12 @@ import PhysProof.Foundations.Pregeometry.FaithfulEmbedding
 import PhysProof.Foundations.Pregeometry.ReggeCalculus
 import PhysProof.Foundations.Pregeometry.TensorNetwork
 import PhysProof.Foundations.Pregeometry.DimensionalEmergence
+import PhysProof.Foundations.Pregeometry.BenincasaDowkerAction
+import PhysProof.Foundations.Pregeometry.ClassicalSequentialGrowth
+import PhysProof.Foundations.Pregeometry.Sprinkling
+import PhysProof.Foundations.Pregeometry.SpinNetwork
+import PhysProof.Foundations.Pregeometry.CausalDynamicalTriangulations
+import PhysProof.Foundations.Pregeometry.SpinfoamModel
 
 -- Physics: Grand Unified Theory (Phase 9)
 import PhysProof.Physics.GUT.StandardModelGroup

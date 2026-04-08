@@ -3,7 +3,7 @@ id: representations
 label: Representations
 phase: 2
 difficulty: medium
-blocks:
+blocks: su2_irreps
 blockedBy: matrix_lie
 desc: Lie group representations: adjoint, fundamental, and their decomposition
 relevance: Yang-Mills fields transform in the adjoint representation of the gauge group. Matter fields transform in fundamental representations. The Yang-Mills action uses the Killing form (from the adjoint representation) to define ||F||^2.

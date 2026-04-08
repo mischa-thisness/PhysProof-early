@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-08T09:17:33.735903",
+  "generated": "2026-04-08T13:23:48.789182",
   "stats": {
     "total_findings": 26,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 4,
     "weak": 0,
     "low": 0,
-    "files_audited": 150,
+    "files_audited": 159,
     "files_with_findings": 14,
-    "files_clean": 136,
+    "files_clean": 145,
     "integrity_avg": 92
   },
   "findings": [
@@ -1507,10 +1507,28 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/BlackHoleTest.lean",
+      "id": "black_hole_test",
+      "label": "Black Hole Shadow Validation",
+      "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/CMBTest.lean",
       "id": "cmb_test",
       "label": "CMB & Cosmological Validation",
       "phase": 3,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/CPViolationTest.lean",
+      "id": "cp_violation_test",
+      "label": "CP Violation & CKM Matrix",
+      "phase": 4,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -1542,12 +1560,30 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Validation/CrossValidation.lean",
+      "id": "cross_validation",
+      "label": "Cross-Experiment Validation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/DigitalTest.lean",
       "id": "digital_test",
       "label": "Digital Physics & Spacetime Noise",
       "phase": 10,
       "integrity": 100,
       "findings": 0
+    },
+    {
+      "file": "PhysProof/Validation/ElectronGMinus2Test.lean",
+      "id": "electron_gminus2_test",
+      "label": "Electron g-2 Precision Test",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Validation/Falsifiability.lean",
@@ -1594,6 +1630,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/LambShiftTest.lean",
+      "id": "lamb_shift_test",
+      "label": "Hydrogen Lamb Shift Validation",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/LandauerTest.lean",
       "id": "landauer_test",
       "label": "Landauer Erasure Validation",
@@ -1606,6 +1651,15 @@
       "file": "PhysProof/Validation/Measurement.lean",
       "id": "measurement",
       "label": "Measurement",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/MuonGMinus2Test.lean",
+      "id": "muon_gminus2_test",
+      "label": "Muon g-2 Anomaly",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
@@ -1629,9 +1683,27 @@
       "findings": 0
     },
     {
+      "file": "PhysProof/Validation/QuarkMassTest.lean",
+      "id": "quark_mass_test",
+      "label": "Quark Mass Spectrum",
+      "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/SpectralTest.lean",
       "id": "spectral_test",
       "label": "Spectral Test",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/SuperconductorTest.lean",
+      "id": "superconductor_test",
+      "label": "Superconductor BCS Validation",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
@@ -1651,6 +1723,15 @@
       "id": "testable_prediction",
       "label": "TestablePrediction Typeclass",
       "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/TopQuarkTest.lean",
+      "id": "top_quark_test",
+      "label": "Top Quark Mass Validation",
+      "phase": 4,
       "integrity": 100,
       "findings": 0,
       "contagion": 0

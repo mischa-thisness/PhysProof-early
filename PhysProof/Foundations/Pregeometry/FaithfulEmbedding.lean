@@ -3,7 +3,7 @@ id: causal_embedding
 label: Faithful Embedding
 phase: 6
 difficulty: hard
-blocks: pregeometry_target
+blocks: sprinkling, pregeometry_target
 blockedBy: causal_set
 desc: Embedding causal sets in Lorentzian manifolds — Hauptvermutung statement
 relevance: A causal set is physically meaningful only if it can faithfully embed in a Lorentzian manifold — order-preserving, with element density matching spacetime volume. The Hauptvermutung (main conjecture) says this embedding is essentially unique, meaning the causet determines the spacetime. Malament's theorem (1977) shows causal isomorphism implies conformal isometry.

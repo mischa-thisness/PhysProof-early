@@ -63,7 +63,13 @@ PhysProof/
 │   │   └── Pregeometry/
 │   │       ├── CausalSet.lean                  # Causal sets as LocallyFiniteOrder (Phase 6F)
 │   │       ├── FaithfulEmbedding.lean          # Embedding causets in Lorentzian manifolds (Phase 6F)
+│   │       ├── BenincasaDowkerAction.lean      # Causal set action — discrete Einstein-Hilbert (Phase 6)
+│   │       ├── ClassicalSequentialGrowth.lean   # Rideout-Sorkin causet dynamics (Phase 6)
+│   │       ├── Sprinkling.lean                 # Poisson sprinkling: continuum-discrete bridge (Phase 6)
 │   │       ├── ReggeCalculus.lean              # Discrete GR: deficit angles, Regge action (Phase 6G)
+│   │       ├── CausalDynamicalTriangulations.lean # Foliated Regge calculus, CDT phases (Phase 6)
+│   │       ├── SpinNetwork.lean                # LQG kinematic states, area/volume operators (Phase 6)
+│   │       ├── SpinfoamModel.lean              # Spinfoam path integral, vertex amplitudes (Phase 6)
 │   │       ├── TensorNetwork.lean              # MERA, HaPPY code, discrete holography (Phase 6H)
 │   │       └── DimensionalEmergence.lean       # Graph dimension, Wheeler's law without law (Phase 6K)
 │   │
@@ -109,7 +115,8 @@ PhysProof/
 │   │       ├── SpecialOrthogonalGroup.lean     # SO(n), SU(2)→SO(3) double cover
 │   │       ├── CompactSimple.lean              # Classification typeclass + embeddings
 │   │       ├── SOConnectivity.lean             # SO(n) connectivity, SO(3) simplicity
-│   │       └── Representations.lean            # Adjoint rep, fundamental rep
+│   │       ├── Representations.lean            # Adjoint rep, fundamental rep
+│   │       └── SU2Irreps.lean                 # SU(2) spin-j irreps for LQG (Phase 6)
 │   │
 │   ├── Physics/
 │   │   ├── CondensedMatter/
@@ -311,6 +318,9 @@ Track E (Information):     Kolmogorov → Solomonoff → Bekenstein ────
                            Constructor Theory → Bell → Born Rule ──────→   (partial Track A dep)        │
 Track F (Computable):      ComputableReal → CertifiedApprox ───────────→ Phase 7 (Neural Verification)  │
 Track G (Pregeometry):     Causal Sets → Faithful Embedding → Regge ───→ Phase 8 (Pregeometry Capstone) │
+                           Causal Sets → BD Action, CSG, Sprinkling ──→                                 │
+                           Regge → CDT ───────────────────────────────→                                 │
+                           Representations → SU2Irreps → Spin Networks → Spinfoams →                    │
                            Tensor Networks → Holographic Entropy ──────→                                 │
                            LCQFT → Jacobson → Wheeler-DeWitt ─────────→                                 │
 Track H (GUT):             SM Group → SU(5) → PS → Spin(10) ──────────→ Phase 9 (Grand Unification) ←──┘
@@ -362,8 +372,8 @@ Constructive pipeline: `Physics/QFT/Constructive/` — Lattice → Transfer Matr
 ### Phase 7: Computable Physics (6 nodes)
 ComputableReal, CertifiedApproximation, FiniteDimSpectral, NeuralApproximation, PredictionEquivalence, NeuralVerification.
 
-### Phase 8: Pregeometry (10 nodes)
-CausalSet, FaithfulEmbedding, ReggeCalculus, TensorNetwork, DimensionalEmergence, LCQFT, JacobsonDerivation, WheelerDeWitt, HolographicEntropy, PregeometryTarget.
+### Phase 8: Pregeometry (17 nodes)
+CausalSet, FaithfulEmbedding, BenincasaDowkerAction, ClassicalSequentialGrowth, Sprinkling, ReggeCalculus, CausalDynamicalTriangulations, SU2Irreps, SpinNetwork, SpinfoamModel, TensorNetwork, DimensionalEmergence, LCQFT, JacobsonDerivation, WheelerDeWitt, HolographicEntropy, PregeometryTarget.
 
 ### Phase 9: Grand Unified Theory (8 nodes — 7 files + capstone)
 9A: StandardModelGroup. 9B: GeorgiGlashow, PatiSalam, Spin10Model.
