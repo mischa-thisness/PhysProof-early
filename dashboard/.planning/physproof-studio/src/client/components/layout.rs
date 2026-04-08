@@ -29,6 +29,7 @@ use crate::client::components::placeholder::{
     DashboardPlaceholder, GraphPlaceholder, EditorPlaceholder, AgentPlaceholder,
 };
 use crate::client::components::dashboard::Dashboard;
+use crate::client::components::dashboard::terminal::BuildTerminal;
 
 /// Root layout component. Renders the full IDE-style panel structure.
 #[component]
@@ -318,17 +319,13 @@ fn RightPanelContent() -> impl IntoView {
     }
 }
 
-/// Bottom panel placeholder content (per UI-SPEC Bottom Panel).
+/// Bottom panel content: Build terminal (D-11, D-12, D-13).
+///
+/// Replaced the static placeholder with the real BuildTerminal component
+/// that renders streaming lake build output with ANSI colors.
 #[component]
 fn BottomPanelContent() -> impl IntoView {
-    view! {
-        <div class="flex flex-col h-full">
-            <div class="px-4 py-2">
-                <span class="text-[11px] font-semibold text-text-muted leading-snug">"Terminal"</span>
-            </div>
-            <div class="flex-1 bg-space-void mx-2 mb-2 rounded-sm"></div>
-        </div>
-    }
+    view! { <BuildTerminal /> }
 }
 
 /// Set or restore `user-select` on the document body during drag operations.

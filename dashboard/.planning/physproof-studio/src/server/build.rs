@@ -11,22 +11,8 @@ use std::path::Path;
 use tokio::io::{AsyncBufReadExt, BufReader};
 use tokio::process::Command;
 
+use crate::data::BuildErrorLocation;
 use crate::server::ws::{self, WsBroadcaster};
-
-/// Location of a build error/warning, parsed from lake build output.
-///
-/// Per D-12: stored as navigation targets for Phase 5 editor integration.
-/// Clickable error lines in the terminal will use these to jump to the
-/// corresponding file:line:col in the editor.
-#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
-pub struct BuildErrorLocation {
-    pub file: String,
-    pub line: u32,
-    pub column: u32,
-    pub message: String,
-    /// "error" | "warning" | "info"
-    pub severity: String,
-}
 
 /// Run `lake build` in the project directory and stream output via the broadcaster.
 ///

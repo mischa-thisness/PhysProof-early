@@ -22,6 +22,7 @@
 pub mod summary_strip;
 pub mod filter_chips;
 pub mod sorry_table;
+pub mod terminal;
 
 use leptos::prelude::*;
 use summary_strip::SummaryStrip;

@@ -5,6 +5,21 @@ pub mod proof_metrics_db;
 pub mod journal;
 pub mod schema;
 
+/// Location of a build error/warning, parsed from lake build output.
+///
+/// Per D-12: stored as navigation targets for Phase 5 editor integration.
+/// Shared between server (build.rs parses these) and client (terminal.rs
+/// stores them on click).
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+pub struct BuildErrorLocation {
+    pub file: String,
+    pub line: u32,
+    pub column: u32,
+    pub message: String,
+    /// "error" | "warning" | "info"
+    pub severity: String,
+}
+
 #[derive(Debug)]
 pub enum DataError {
     Io(std::io::Error),
