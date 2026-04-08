@@ -1,11 +1,1182 @@
 // graph-island.js -- d3-dag graph rendering engine for PhysProof Studio
-// Stub implementation -- replaced in Task 2 with full rendering engine
+// Implements Sugiyama layout with coordGreedy, progressive disclosure,
+// minimap, tooltips, selection highlighting, and keyboard navigation.
+// Exports 8 interop functions for wasm-bindgen bridge from Leptos.
 
-export function initGraph(containerEl) {}
-export function updateGraphData(jsonStr) {}
-export function setHighlightedNodes(namesJson) {}
-export function selectNode(nodeName) {}
-export function clearSelection() {}
-export function fitToView() {}
-export function focusNode(nodeName) {}
-export function registerCallbacks(onSelect, onDeselect, onDoubleClick) {}
+import { graphStratify, sugiyama, coordGreedy, decrossTwoLayer, layeringSimplex } from "d3-dag";
+import { zoom, zoomIdentity } from "d3-zoom";
+import { select } from "d3-selection";
+import { scaleLinear } from "d3-scale";
+
+// ===// Status colors (D-20, UI-SPEC Node Status Colors)
+const STATUS_COLORS = {
+  proved: "#22c55e",
+  ready: "#3b82f6",
+  blocked: "#ef4444",
+  stuck: "#eab308",
+  sorry: "#6b7280",
+};
+
+// ===// Accent and surface colors
+const ACCENT_CYAN = "#00d4ff";
+const EDGE_COLOR = "#1e1e30";
+const SURFACE_VOID = "#0a0a0f";
+const SURFACE_DARK = "#0d0d14";
+const SURFACE_MID = "#141420";
+const BORDER_DIM = "#1e1e30";
+const BORDER_BRIGHT = "#2a2a44";
+const TEXT_PRIMARY = "#cccccc";
+const TEXT_BRIGHT = "#eeeeee";
+const TEXT_DIM = "#444444";
+const TEXT_MUTED = "#888888";
+
+// ===// Node size scale: dependent_count -> diameter (D-17, UI-SPEC)
+const nodeSizeScale = scaleLinear()
+  .domain([0, 1, 5, 15, 50])
+  .range([16, 20, 20, 28, 40])
+  .clamp(true);
+
+// ===// Zoom thresholds for progressive disclosure (D-13, UI-SPEC C-05)
+const ZOOM_OVERVIEW_MAX = 0.3;
+const ZOOM_MID_MAX = 0.65;
+const ZOOM_SCALE_EXTENT = [0.1, 4];
+
+// ===// Global graph state
+let state = {
+  svg: null,
+  container: null,
+  graphGroup: null,
+  dag: null,
+  zoomBehavior: null,
+  layoutWidth: 0,
+  layoutHeight: 0,
+  nodesData: [],
+  edgesData: [],
+  selectedNode: null,
+  currentTransform: zoomIdentity,
+  tooltipTimer: null,
+  lastTooltipNode: null,
+  lastTooltipTime: 0,
+  minimapSvg: null,
+  minimapViewport: null,
+  minimapScale: 1,
+  minimapOffsetX: 0,
+  minimapOffsetY: 0,
+  keyboardHintTimer: null,
+};
+
+// ===// Callbacks registered by Rust via wasm-bindgen
+let callbacks = {
+  onNodeSelect: null,
+  onDeselect: null,
+  onNodeDoubleClick: null,
+};
+
+// ===// Register callbacks from Rust
+export function registerCallbacks(onSelect, onDeselect, onDoubleClick) {
+  callbacks.onNodeSelect = onSelect;
+  callbacks.onDeselect = onDeselect;
+  callbacks.onNodeDoubleClick = onDoubleClick;
+}
+
+// ===// Build SVG pattern definitions for dual encoding (D-20)
+function createPatternDefs(defs) {
+  // proved: solid fill -- no pattern needed, uses fill color directly
+
+  // ready: dashed border pattern
+  var readyPat = defs.append("pattern")
+    .attr("id", "pattern-ready")
+    .attr("width", 10).attr("height", 10)
+    .attr("patternUnits", "userSpaceOnUse");
+  readyPat.append("rect")
+    .attr("width", 10).attr("height", 10)
+    .attr("fill", STATUS_COLORS.ready);
+  readyPat.append("line")
+    .attr("x1", 0).attr("y1", 5).attr("x2", 10).attr("y2", 5)
+    .attr("stroke", STATUS_COLORS.ready).attr("stroke-width", 1.5)
+    .attr("stroke-opacity", 0.3).attr("stroke-dasharray", "3,2");
+
+  // blocked: crosshatch pattern (45deg lines, 3px spacing)
+  var blockedPat = defs.append("pattern")
+    .attr("id", "pattern-blocked")
+    .attr("width", 6).attr("height", 6)
+    .attr("patternUnits", "userSpaceOnUse")
+    .attr("patternTransform", "rotate(45)");
+  blockedPat.append("rect")
+    .attr("width", 6).attr("height", 6)
+    .attr("fill", STATUS_COLORS.blocked);
+  blockedPat.append("line")
+    .attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 6)
+    .attr("stroke", STATUS_COLORS.blocked).attr("stroke-width", 1)
+    .attr("stroke-opacity", 0.3);
+
+  // stuck: diagonal stripes (45deg, 4px spacing)
+  var stuckPat = defs.append("pattern")
+    .attr("id", "pattern-stuck")
+    .attr("width", 8).attr("height", 8)
+    .attr("patternUnits", "userSpaceOnUse")
+    .attr("patternTransform", "rotate(45)");
+  stuckPat.append("rect")
+    .attr("width", 8).attr("height", 8)
+    .attr("fill", STATUS_COLORS.stuck);
+  stuckPat.append("line")
+    .attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 8)
+    .attr("stroke", STATUS_COLORS.stuck).attr("stroke-width", 2)
+    .attr("stroke-opacity", 0.3);
+
+  // sorry: dotted border pattern
+  var sorryPat = defs.append("pattern")
+    .attr("id", "pattern-sorry")
+    .attr("width", 8).attr("height", 8)
+    .attr("patternUnits", "userSpaceOnUse");
+  sorryPat.append("rect")
+    .attr("width", 8).attr("height", 8)
+    .attr("fill", STATUS_COLORS.sorry);
+  sorryPat.append("circle")
+    .attr("cx", 4).attr("cy", 4).attr("r", 1)
+    .attr("fill", STATUS_COLORS.sorry).attr("fill-opacity", 0.3);
+}
+
+// ===// Compute node size from dependent count
+function getNodeSize(dependentCount) {
+  return nodeSizeScale(dependentCount || 0);
+}
+
+// ===// Get shape type for a declaration kind
+function getShapeType(kind) {
+  if (kind === "theorem" || kind === "lemma") return "circle";
+  if (kind === "def") return "rect";
+  if (kind === "instance") return "diamond";
+  if (kind === "axiom") return "hexagon";
+  return "circle";
+}
+
+// ===// Build hexagon points string for a given size
+function hexagonPoints(size) {
+  var r = size / 2;
+  var pts = [];
+  for (var i = 0; i < 6; i++) {
+    var angle = (Math.PI / 3) * i - Math.PI / 2;
+    pts.push((r * Math.cos(angle)).toFixed(2) + "," + (r * Math.sin(angle)).toFixed(2));
+  }
+  return pts.join(" ");
+}
+
+// ===// Get fill for a node based on status and zoom level
+function getNodeFill(status, zoomScale) {
+  if (zoomScale > ZOOM_MID_MAX && status !== "proved") {
+    return "url(#pattern-" + status + ")";
+  }
+  return STATUS_COLORS[status] || STATUS_COLORS.sorry;
+}
+
+// ===// Get border style for a node based on status
+function getNodeStroke(status) {
+  if (status === "ready") return { stroke: STATUS_COLORS.ready, dasharray: "3,2", width: 1.5 };
+  if (status === "sorry") return { stroke: STATUS_COLORS.sorry, dasharray: "2,3", width: 1.5 };
+  return { stroke: "none", dasharray: "none", width: 0 };
+}
+
+// ===// Build a bezier path from d3-dag link control points
+function linkPath(points) {
+  if (!points || points.length < 2) return "";
+  var d = "M" + points[0][0].toFixed(2) + "," + points[0][1].toFixed(2);
+  if (points.length === 2) {
+    d += "L" + points[1][0].toFixed(2) + "," + points[1][1].toFixed(2);
+  } else {
+    // Use cubic bezier through control points
+    for (var i = 1; i < points.length - 1; i++) {
+      var cp = points[i];
+      var next = points[i + 1];
+      if (i === points.length - 2) {
+        d += "Q" + cp[0].toFixed(2) + "," + cp[1].toFixed(2) +
+             " " + next[0].toFixed(2) + "," + next[1].toFixed(2);
+      } else {
+        var midX = (cp[0] + points[i + 1][0]) / 2;
+        var midY = (cp[1] + points[i + 1][1]) / 2;
+        d += "Q" + cp[0].toFixed(2) + "," + cp[1].toFixed(2) +
+             " " + midX.toFixed(2) + "," + midY.toFixed(2);
+      }
+    }
+  }
+  return d;
+}
+
+// ===// Tooltip management
+function showTooltip(nodeData, event) {
+  hideTooltip();
+  var tooltip = select(state.container).select(".graph-tooltip");
+  if (tooltip.empty()) {
+    tooltip = select(state.container).append("div")
+      .attr("class", "graph-tooltip")
+      .style("position", "absolute")
+      .style("pointer-events", "none")
+      .style("background", SURFACE_MID)
+      .style("border", "1px solid " + BORDER_BRIGHT)
+      .style("border-radius", "2px")
+      .style("padding", "8px")
+      .style("box-shadow", "0 2px 8px rgba(0, 0, 0, 0.4)")
+      .style("max-width", "280px")
+      .style("z-index", "100")
+      .style("font-family", "JetBrains Mono, monospace")
+      .style("opacity", "0")
+      .style("transition", "opacity 300ms linear");
+  }
+
+  var depCount = nodeData.dependencies ? nodeData.dependencies.length : 0;
+  var deptCount = nodeData.dependent_count || 0;
+
+  tooltip.html(
+    "<div style=\"font-size:13px;font-weight:600;color:" + TEXT_BRIGHT + ";margin-bottom:4px;\">" +
+      escapeText(nodeData.name) +
+    "</div>" +
+    "<div style=\"font-size:11px;margin-bottom:4px;\">" +
+      "<span style=\"color:" + (STATUS_COLORS[nodeData.status] || TEXT_MUTED) + ";\">" +
+        escapeText(nodeData.kind) + "</span>" +
+      " <span style=\"display:inline-block;width:8px;height:8px;border-radius:50%;background:" +
+        (STATUS_COLORS[nodeData.status] || STATUS_COLORS.sorry) + ";vertical-align:middle;\"></span>" +
+      " <span style=\"color:" + TEXT_MUTED + ";\">" + escapeText(nodeData.status) + "</span>" +
+    "</div>" +
+    "<div style=\"font-size:11px;color:" + TEXT_DIM + ";margin-bottom:4px;\">" +
+      escapeText(nodeData.file || "") +
+    "</div>" +
+    "<div style=\"font-size:11px;color:" + TEXT_MUTED + ";\">" +
+      depCount + " dependencies, " + deptCount + " dependents" +
+    "</div>"
+  );
+
+  // Position: 8px right and 8px above cursor, relative to container
+  var rect = state.container.getBoundingClientRect();
+  var x = event.clientX - rect.left + 8;
+  var y = event.clientY - rect.top - 8;
+
+  // Keep tooltip on screen
+  var tooltipNode = tooltip.node();
+  tooltip.style("left", x + "px").style("top", y + "px").style("opacity", "1");
+
+  // Adjust if overflows right
+  setTimeout(function() {
+    if (tooltipNode) {
+      var tw = tooltipNode.offsetWidth;
+      if (x + tw > rect.width) {
+        tooltip.style("left", (x - tw - 16) + "px");
+      }
+    }
+  }, 0);
+}
+
+function hideTooltip() {
+  if (state.tooltipTimer) {
+    clearTimeout(state.tooltipTimer);
+    state.tooltipTimer = null;
+  }
+  var tooltip = select(state.container).select(".graph-tooltip");
+  if (!tooltip.empty()) {
+    tooltip.style("opacity", "0");
+  }
+}
+
+// ===// Escape text content (T-03-04: never use .html() for node names)
+function escapeText(str) {
+  if (!str) return "";
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+// ===// Initialize the graph container, SVG, zoom, keyboard, and defs
+export function initGraph(containerEl) {
+  state.container = containerEl;
+  containerEl.style.position = "relative";
+  containerEl.style.overflow = "hidden";
+
+  // Clear any prior content
+  select(containerEl).selectAll("*").remove();
+
+  // Create SVG filling the container
+  state.svg = select(containerEl)
+    .append("svg")
+    .attr("width", "100%")
+    .attr("height", "100%")
+    .style("background", SURFACE_VOID)
+    .style("cursor", "grab");
+
+  // Defs block for patterns
+  var defs = state.svg.append("defs");
+  createPatternDefs(defs);
+
+  // Main graph group that will be transformed by zoom
+  state.graphGroup = state.svg.append("g").attr("class", "graph-content");
+
+  // Edge group (render below nodes)
+  state.graphGroup.append("g").attr("class", "edges-group");
+  // Node group
+  state.graphGroup.append("g").attr("class", "nodes-group");
+  // Label group (render above nodes)
+  state.graphGroup.append("g").attr("class", "labels-group");
+
+  // Set up d3-zoom
+  state.zoomBehavior = zoom()
+    .scaleExtent(ZOOM_SCALE_EXTENT)
+    .on("zoom", function(event) {
+      state.currentTransform = event.transform;
+      state.graphGroup.attr("transform", event.transform);
+      applyProgressiveDisclosure(event.transform.k);
+      updateMinimap();
+    });
+
+  state.svg.call(state.zoomBehavior);
+
+  // Click on empty SVG background: deselect (D-07)
+  state.svg.on("click", function(event) {
+    if (event.target === state.svg.node()) {
+      clearSelection();
+      if (callbacks.onDeselect) callbacks.onDeselect();
+    }
+  });
+
+  // Cursor during pan
+  state.svg.on("mousedown", function() {
+    state.svg.style("cursor", "grabbing");
+  });
+  state.svg.on("mouseup", function() {
+    state.svg.style("cursor", "grab");
+  });
+
+  // Set up keyboard listeners (D-09, UI-SPEC I-01)
+  containerEl.setAttribute("tabindex", "0");
+  containerEl.addEventListener("keydown", function(event) {
+    var key = event.key;
+    if (key === "+" || key === "=") {
+      event.preventDefault();
+      zoomBy(1.1);
+    } else if (key === "-") {
+      event.preventDefault();
+      zoomBy(0.9);
+    } else if (key === "Home") {
+      event.preventDefault();
+      fitToView();
+    } else if (key === "f" || key === "F") {
+      event.preventDefault();
+      if (state.selectedNode) focusNode(state.selectedNode);
+    } else if (key === "ArrowUp") {
+      event.preventDefault();
+      panBy(0, 50);
+    } else if (key === "ArrowDown") {
+      event.preventDefault();
+      panBy(0, -50);
+    } else if (key === "ArrowLeft") {
+      event.preventDefault();
+      panBy(50, 0);
+    } else if (key === "ArrowRight") {
+      event.preventDefault();
+      panBy(-50, 0);
+    } else if (key === "?") {
+      showKeyboardHint();
+    }
+  });
+
+  // Create minimap container (D-08, UI-SPEC C-04)
+  createMinimap(containerEl);
+
+  // Show keyboard hint on first load
+  showKeyboardHint();
+}
+
+// ===// Zoom by a factor centered on viewport
+function zoomBy(factor) {
+  if (!state.svg || !state.zoomBehavior) return;
+  state.svg.transition().duration(200)
+    .call(state.zoomBehavior.scaleBy, factor);
+}
+
+// ===// Pan by pixel offset
+function panBy(dx, dy) {
+  if (!state.svg || !state.zoomBehavior) return;
+  state.svg.transition().duration(100)
+    .call(state.zoomBehavior.translateBy, dx, dy);
+}
+
+// ===// Apply progressive disclosure based on current zoom scale (D-13)
+function applyProgressiveDisclosure(k) {
+  var maxScale = ZOOM_SCALE_EXTENT[1];
+  var normalizedScale = k / maxScale;
+
+  var labelsGroup = state.graphGroup.select(".labels-group");
+  var edgesGroup = state.graphGroup.select(".edges-group");
+  var nodesGroup = state.graphGroup.select(".nodes-group");
+
+  if (normalizedScale < ZOOM_OVERVIEW_MAX) {
+    // Overview: dots only, no labels, no edges
+    labelsGroup.selectAll("text")
+      .style("opacity", "0")
+      .style("pointer-events", "none");
+    edgesGroup.selectAll("path")
+      .style("opacity", "0");
+    nodesGroup.selectAll(".node-shape")
+      .each(function() {
+        var el = select(this);
+        el.attr("data-overview", "true");
+      });
+    renderOverviewDots(nodesGroup, true);
+  } else if (normalizedScale < ZOOM_MID_MAX) {
+    // Mid-zoom: shapes + sizes, truncated labels, edges fading in
+    var edgeOpacity = 0.6;
+    labelsGroup.selectAll("text")
+      .style("opacity", "1")
+      .style("pointer-events", "auto")
+      .style("font-size", "11px")
+      .each(function(d) {
+        var el = select(this);
+        var name = el.attr("data-name") || "";
+        el.text(name.length > 24 ? name.substring(0, 24) + "..." : name);
+      });
+    edgesGroup.selectAll("path")
+      .style("opacity", String(edgeOpacity));
+    renderOverviewDots(nodesGroup, false);
+  } else {
+    // Detail: full labels, full edges, pattern encoding visible
+    labelsGroup.selectAll("text")
+      .style("opacity", "1")
+      .style("pointer-events", "auto")
+      .style("font-size", "13px")
+      .each(function(d) {
+        var el = select(this);
+        el.text(el.attr("data-name") || "");
+      });
+    edgesGroup.selectAll("path")
+      .style("opacity", "1");
+    renderOverviewDots(nodesGroup, false);
+
+    // Update fill to use patterns at detail zoom
+    nodesGroup.selectAll(".node-shape").each(function() {
+      var el = select(this);
+      var status = el.attr("data-status");
+      if (status && status !== "proved") {
+        el.style("fill", "url(#pattern-" + status + ")");
+      }
+    });
+  }
+}
+
+// ===// Switch between overview dots and proper shapes
+function renderOverviewDots(nodesGroup, isOverview) {
+  nodesGroup.selectAll(".node-shape").each(function() {
+    var el = select(this);
+    var tagName = this.tagName.toLowerCase();
+    if (isOverview) {
+      // In overview mode, visually reduce all nodes to small dots
+      el.style("display", "none");
+    } else {
+      el.style("display", null);
+    }
+  });
+
+  nodesGroup.selectAll(".node-dot").each(function() {
+    var el = select(this);
+    if (isOverview) {
+      el.style("display", null);
+    } else {
+      el.style("display", "none");
+    }
+  });
+}
+
+// ===// Create minimap (D-08, UI-SPEC C-04)
+function createMinimap(containerEl) {
+  var mmContainer = document.createElement("div");
+  mmContainer.style.cssText =
+    "position:absolute;bottom:16px;right:16px;width:160px;height:120px;" +
+    "background:rgba(13,13,20,0.9);border:1px solid " + BORDER_DIM + ";" +
+    "border-radius:2px;box-shadow:0 2px 8px rgba(0,0,0,0.4);" +
+    "cursor:crosshair;z-index:50;overflow:hidden;";
+  mmContainer.className = "graph-minimap";
+  containerEl.appendChild(mmContainer);
+
+  state.minimapSvg = select(mmContainer)
+    .append("svg")
+    .attr("width", 160)
+    .attr("height", 120);
+
+  // Viewport indicator rect
+  state.minimapViewport = state.minimapSvg.append("rect")
+    .attr("class", "minimap-viewport")
+    .attr("fill", "none")
+    .attr("stroke", ACCENT_CYAN)
+    .attr("stroke-width", 1)
+    .attr("rx", 1);
+
+  // Click on minimap to navigate
+  mmContainer.addEventListener("click", function(event) {
+    if (!state.dag || !state.svg) return;
+    var rect = mmContainer.getBoundingClientRect();
+    var mx = event.clientX - rect.left;
+    var my = event.clientY - rect.top;
+
+    // Convert minimap coords to graph coords
+    var graphX = (mx - state.minimapOffsetX) / state.minimapScale;
+    var graphY = (my - state.minimapOffsetY) / state.minimapScale;
+
+    // Pan main canvas to center on this point
+    var containerRect = state.container.getBoundingClientRect();
+    var cw = containerRect.width;
+    var ch = containerRect.height;
+    var k = state.currentTransform.k;
+
+    var newTransform = zoomIdentity
+      .translate(cw / 2 - graphX * k, ch / 2 - graphY * k)
+      .scale(k);
+
+    state.svg.transition().duration(200)
+      .call(state.zoomBehavior.transform, newTransform);
+  });
+}
+
+// ===// Update minimap to reflect current state
+function updateMinimap() {
+  if (!state.minimapSvg || !state.dag) return;
+
+  var mmWidth = 160;
+  var mmHeight = 120;
+  var padding = 4;
+
+  // Scale the full graph to fit minimap
+  var gw = state.layoutWidth || 1;
+  var gh = state.layoutHeight || 1;
+  var scaleX = (mmWidth - padding * 2) / gw;
+  var scaleY = (mmHeight - padding * 2) / gh;
+  state.minimapScale = Math.min(scaleX, scaleY);
+  state.minimapOffsetX = padding + ((mmWidth - padding * 2) - gw * state.minimapScale) / 2;
+  state.minimapOffsetY = padding + ((mmHeight - padding * 2) - gh * state.minimapScale) / 2;
+
+  // Render nodes as 2px colored dots
+  var dots = state.minimapSvg.selectAll(".mm-dot")
+    .data(state.nodesData, function(d) { return d.name; });
+
+  dots.enter()
+    .append("circle")
+    .attr("class", "mm-dot")
+    .attr("r", 2)
+    .merge(dots)
+    .attr("cx", function(d) { return state.minimapOffsetX + d.x * state.minimapScale; })
+    .attr("cy", function(d) { return state.minimapOffsetY + d.y * state.minimapScale; })
+    .attr("fill", function(d) { return STATUS_COLORS[d.status] || STATUS_COLORS.sorry; });
+
+  dots.exit().remove();
+
+  // Update viewport indicator
+  if (state.currentTransform && state.container) {
+    var containerRect = state.container.getBoundingClientRect();
+    var cw = containerRect.width;
+    var ch = containerRect.height;
+    var t = state.currentTransform;
+
+    // Visible area in graph coordinates
+    var vx = -t.x / t.k;
+    var vy = -t.y / t.k;
+    var vw = cw / t.k;
+    var vh = ch / t.k;
+
+    state.minimapViewport
+      .attr("x", state.minimapOffsetX + vx * state.minimapScale)
+      .attr("y", state.minimapOffsetY + vy * state.minimapScale)
+      .attr("width", vw * state.minimapScale)
+      .attr("height", vh * state.minimapScale);
+  }
+}
+
+// ===// Keyboard hint overlay
+function showKeyboardHint() {
+  if (!state.container) return;
+  var existing = state.container.querySelector(".keyboard-hint");
+  if (existing) existing.remove();
+
+  var hint = document.createElement("div");
+  hint.className = "keyboard-hint";
+  hint.style.cssText =
+    "position:absolute;bottom:16px;left:16px;font-family:JetBrains Mono,monospace;" +
+    "font-size:11px;color:" + TEXT_DIM + ";opacity:0.6;z-index:50;" +
+    "pointer-events:none;transition:opacity 5000ms ease-out;";
+  hint.textContent = "Home: fit all  F: focus selected  +/-: zoom  Arrows: pan";
+  state.container.appendChild(hint);
+
+  // Fade out after 5 seconds
+  if (state.keyboardHintTimer) clearTimeout(state.keyboardHintTimer);
+  state.keyboardHintTimer = setTimeout(function() {
+    hint.style.opacity = "0";
+  }, 100);
+}
+
+// ===// Parse graph JSON and run Sugiyama layout, then render
+export function updateGraphData(jsonStr) {
+  if (!state.svg || !state.graphGroup) return;
+
+  var data;
+  try {
+    data = JSON.parse(jsonStr);
+  } catch (e) {
+    return;
+  }
+
+  if (!data.nodes || data.nodes.length === 0) return;
+
+  // Build lookup of edges for parentIds
+  var edgesByTarget = {};
+  if (data.edges) {
+    for (var i = 0; i < data.edges.length; i++) {
+      var e = data.edges[i];
+      if (!edgesByTarget[e.target]) edgesByTarget[e.target] = [];
+      edgesByTarget[e.target].push(e.source);
+    }
+  }
+
+  // Prepare node data for d3-dag stratify
+  var nodeMap = {};
+  var stratifyData = [];
+  for (var j = 0; j < data.nodes.length; j++) {
+    var n = data.nodes[j];
+    nodeMap[n.name] = n;
+    n.dependencies = edgesByTarget[n.name] || [];
+    stratifyData.push({
+      id: n.name,
+      parentIds: n.dependencies.filter(function(dep) { return nodeMap[dep] !== undefined || data.nodes.some(function(nd) { return nd.name === dep; }); }),
+      nodeData: n,
+    });
+  }
+
+  // Filter parentIds to only existing nodes (DAG requires all referenced nodes exist)
+  var nodeNames = new Set(data.nodes.map(function(n) { return n.name; }));
+  for (var k = 0; k < stratifyData.length; k++) {
+    stratifyData[k].parentIds = stratifyData[k].parentIds.filter(function(pid) {
+      return nodeNames.has(pid);
+    });
+  }
+
+  // Build DAG using graphStratify
+  var dagBuilder = graphStratify()
+    .id(function(d) { return d.id; })
+    .parentIds(function(d) { return d.parentIds; });
+
+  try {
+    state.dag = dagBuilder(stratifyData);
+  } catch (e) {
+    // If stratify fails (e.g., cycles), fall back to rendering without layout
+    console.warn("d3-dag stratify failed:", e.message);
+    renderFallback(data);
+    return;
+  }
+
+  // Configure Sugiyama layout with FAST coordinate assignment
+  // CRITICAL: coordGreedy() not coordQuad() -- 300x faster for 500+ nodes (T-03-05)
+  var layout = sugiyama()
+    .layering(layeringSimplex())
+    .decross(decrossTwoLayer())
+    .coord(coordGreedy())
+    .nodeSize(function() { return [60, 40]; })
+    .gap([20, 30]);
+
+  var result;
+  try {
+    result = layout(state.dag);
+  } catch (e) {
+    console.warn("d3-dag sugiyama layout failed:", e.message);
+    renderFallback(data);
+    return;
+  }
+
+  state.layoutWidth = result.width;
+  state.layoutHeight = result.height;
+
+  // Collect positioned node data
+  state.nodesData = [];
+  for (var dagNode of state.dag.nodes()) {
+    var originalData = dagNode.data.nodeData;
+    state.nodesData.push({
+      name: originalData.name,
+      file: originalData.file,
+      kind: originalData.kind,
+      status: originalData.status,
+      dependent_count: originalData.dependent_count || 0,
+      dependencies: originalData.dependencies || [],
+      type_signature: originalData.type_signature,
+      difficulty: originalData.difficulty,
+      tags: originalData.tags || [],
+      x: dagNode.x,
+      y: dagNode.y,
+    });
+  }
+
+  // Collect edge data with control points
+  state.edgesData = [];
+  for (var dagLink of state.dag.links()) {
+    state.edgesData.push({
+      source: dagLink.source.data.nodeData.name,
+      target: dagLink.target.data.nodeData.name,
+      points: dagLink.points,
+    });
+  }
+
+  renderGraph();
+  fitToView();
+  updateMinimap();
+}
+
+// ===// Fallback rendering when d3-dag layout fails (e.g., cycles in data)
+function renderFallback(data) {
+  // Simple grid layout
+  var cols = Math.ceil(Math.sqrt(data.nodes.length));
+  state.nodesData = data.nodes.map(function(n, i) {
+    return {
+      name: n.name,
+      file: n.file,
+      kind: n.kind,
+      status: n.status,
+      dependent_count: n.dependent_count || 0,
+      dependencies: [],
+      type_signature: n.type_signature,
+      difficulty: n.difficulty,
+      tags: n.tags || [],
+      x: (i % cols) * 80 + 40,
+      y: Math.floor(i / cols) * 60 + 30,
+    };
+  });
+  state.edgesData = [];
+  state.layoutWidth = cols * 80;
+  state.layoutHeight = Math.ceil(data.nodes.length / cols) * 60;
+  renderGraph();
+  fitToView();
+  updateMinimap();
+}
+
+// ===// Render all graph elements into the SVG
+function renderGraph() {
+  var edgesGroup = state.graphGroup.select(".edges-group");
+  var nodesGroup = state.graphGroup.select(".nodes-group");
+  var labelsGroup = state.graphGroup.select(".labels-group");
+
+  // ===// Render edges (D-14)
+  var edgePaths = edgesGroup.selectAll("path")
+    .data(state.edgesData, function(d) { return d.source + "->" + d.target; });
+
+  edgePaths.enter()
+    .append("path")
+    .attr("fill", "none")
+    .attr("stroke", EDGE_COLOR)
+    .attr("stroke-width", 1)
+    .attr("stroke-linecap", "round")
+    .style("transition", "opacity 200ms ease, stroke 200ms ease, stroke-width 200ms ease")
+    .merge(edgePaths)
+    .attr("d", function(d) { return linkPath(d.points); })
+    .attr("data-source", function(d) { return d.source; })
+    .attr("data-target", function(d) { return d.target; });
+
+  edgePaths.exit().remove();
+
+  // ===// Render node groups
+  var nodeGroups = nodesGroup.selectAll(".node-group")
+    .data(state.nodesData, function(d) { return d.name; });
+
+  var nodeEnter = nodeGroups.enter()
+    .append("g")
+    .attr("class", "node-group")
+    .style("cursor", "pointer")
+    .style("transition", "opacity 200ms ease");
+
+  // Overview dot (always present, shown/hidden by progressive disclosure)
+  nodeEnter.append("circle")
+    .attr("class", "node-dot")
+    .attr("r", 3)
+    .style("display", "none");
+
+  // Actual shape node
+  nodeEnter.each(function(d) {
+    var g = select(this);
+    var size = getNodeSize(d.dependent_count);
+    var shape = getShapeType(d.kind);
+    var borderStyle = getNodeStroke(d.status);
+
+    if (shape === "circle") {
+      g.append("circle")
+        .attr("class", "node-shape")
+        .attr("r", size / 2);
+    } else if (shape === "rect") {
+      g.append("rect")
+        .attr("class", "node-shape")
+        .attr("x", -size / 2)
+        .attr("y", -size / 2)
+        .attr("width", size)
+        .attr("height", size)
+        .attr("rx", 2);
+    } else if (shape === "diamond") {
+      var diamondSize = size * 0.7; // slightly smaller to fit rotated
+      g.append("rect")
+        .attr("class", "node-shape")
+        .attr("x", -diamondSize / 2)
+        .attr("y", -diamondSize / 2)
+        .attr("width", diamondSize)
+        .attr("height", diamondSize)
+        .attr("transform", "rotate(45)")
+        .attr("rx", 1);
+    } else if (shape === "hexagon") {
+      g.append("polygon")
+        .attr("class", "node-shape")
+        .attr("points", hexagonPoints(size));
+    }
+  });
+
+  // Merge (enter + update)
+  var nodeGroupsMerged = nodeEnter.merge(nodeGroups);
+
+  nodeGroupsMerged
+    .attr("transform", function(d) {
+      return "translate(" + d.x.toFixed(2) + "," + d.y.toFixed(2) + ")";
+    });
+
+  // Update dot fills
+  nodeGroupsMerged.select(".node-dot")
+    .attr("fill", function(d) { return STATUS_COLORS[d.status] || STATUS_COLORS.sorry; });
+
+  // Update shape fills and attributes
+  nodeGroupsMerged.select(".node-shape")
+    .style("fill", function(d) { return STATUS_COLORS[d.status] || STATUS_COLORS.sorry; })
+    .attr("data-status", function(d) { return d.status; })
+    .attr("data-name", function(d) { return d.name; })
+    .each(function(d) {
+      var el = select(this);
+      var borderStyle = getNodeStroke(d.status);
+      if (borderStyle.stroke !== "none") {
+        el.style("stroke", borderStyle.stroke)
+          .style("stroke-dasharray", borderStyle.dasharray)
+          .style("stroke-width", borderStyle.width + "px");
+      } else {
+        el.style("stroke", null)
+          .style("stroke-dasharray", null)
+          .style("stroke-width", null);
+      }
+    });
+
+  // Node interaction: hover for tooltip, click for selection
+  nodeGroupsMerged
+    .on("mouseenter", function(event, d) {
+      var now = Date.now();
+      var delay = (state.lastTooltipNode && (now - state.lastTooltipTime) < 100) ? 0 : 300;
+      state.tooltipTimer = setTimeout(function() {
+        showTooltip(d, event);
+        state.lastTooltipNode = d.name;
+        state.lastTooltipTime = Date.now();
+      }, delay);
+
+      // Hover scale effect
+      select(this).select(".node-shape")
+        .transition().duration(150)
+        .attr("transform", function() {
+          var existing = select(this).attr("transform") || "";
+          // Preserve existing rotation for diamonds
+          if (existing.indexOf("rotate") >= 0) return existing;
+          return "scale(1.05)";
+        });
+    })
+    .on("mouseleave", function() {
+      hideTooltip();
+      select(this).select(".node-shape")
+        .transition().duration(150)
+        .attr("transform", function() {
+          var existing = select(this).attr("data-base-transform") || "";
+          if (select(this.parentNode).datum().kind === "diamond") return "rotate(45)";
+          return "";
+        });
+    })
+    .on("click", function(event, d) {
+      event.stopPropagation();
+      selectNode(d.name);
+      if (callbacks.onNodeSelect) callbacks.onNodeSelect(d.name);
+    })
+    .on("dblclick", function(event, d) {
+      event.stopPropagation();
+      focusNode(d.name);
+      if (callbacks.onNodeDoubleClick) callbacks.onNodeDoubleClick(d.name);
+    });
+
+  nodeGroups.exit().remove();
+
+  // ===// Render labels (positioned below node center)
+  var labels = labelsGroup.selectAll("text")
+    .data(state.nodesData, function(d) { return d.name; });
+
+  labels.enter()
+    .append("text")
+    .attr("text-anchor", "middle")
+    .attr("font-family", "JetBrains Mono, monospace")
+    .attr("fill", TEXT_PRIMARY)
+    .attr("font-size", "13px")
+    .style("pointer-events", "none")
+    .style("transition", "opacity 200ms ease")
+    .merge(labels)
+    .attr("x", function(d) { return d.x; })
+    .attr("y", function(d) {
+      var size = getNodeSize(d.dependent_count);
+      return d.y + size / 2 + 14;
+    })
+    .attr("data-name", function(d) { return d.name; })
+    .text(function(d) { return d.name; });
+
+  labels.exit().remove();
+}
+
+// ===// Set highlighted nodes from search/filter (D-06)
+export function setHighlightedNodes(namesJson) {
+  var names;
+  try {
+    names = new Set(JSON.parse(namesJson));
+  } catch (e) {
+    return;
+  }
+
+  if (!state.graphGroup) return;
+
+  var highlightAll = names.size === 0;
+  var nodesGroup = state.graphGroup.select(".nodes-group");
+  var edgesGroup = state.graphGroup.select(".edges-group");
+  var labelsGroup = state.graphGroup.select(".labels-group");
+
+  nodesGroup.selectAll(".node-group")
+    .style("opacity", function(d) {
+      return highlightAll || names.has(d.name) ? "1" : "0.2";
+    });
+
+  labelsGroup.selectAll("text")
+    .style("opacity", function() {
+      var name = select(this).attr("data-name");
+      return highlightAll || names.has(name) ? "1" : "0.2";
+    });
+
+  edgesGroup.selectAll("path")
+    .style("opacity", function() {
+      var source = select(this).attr("data-source");
+      var target = select(this).attr("data-target");
+      return highlightAll || (names.has(source) && names.has(target)) ? null : "0.2";
+    });
+}
+
+// ===// Select a node and highlight its neighborhood (D-07)
+export function selectNode(nodeName) {
+  if (!state.graphGroup) return;
+
+  state.selectedNode = nodeName;
+
+  // Find the node data
+  var nodeData = null;
+  for (var i = 0; i < state.nodesData.length; i++) {
+    if (state.nodesData[i].name === nodeName) {
+      nodeData = state.nodesData[i];
+      break;
+    }
+  }
+  if (!nodeData) return;
+
+  // Build neighborhood set: selected + direct dependencies + direct dependents
+  var neighborhood = new Set();
+  neighborhood.add(nodeName);
+
+  // Direct dependencies (parents -- this node depends on them)
+  if (nodeData.dependencies) {
+    for (var j = 0; j < nodeData.dependencies.length; j++) {
+      neighborhood.add(nodeData.dependencies[j]);
+    }
+  }
+
+  // Direct dependents (children -- nodes that depend on this one)
+  for (var k = 0; k < state.edgesData.length; k++) {
+    var edge = state.edgesData[k];
+    if (edge.source === nodeName) {
+      neighborhood.add(edge.target);
+    }
+  }
+
+  var nodesGroup = state.graphGroup.select(".nodes-group");
+  var edgesGroup = state.graphGroup.select(".edges-group");
+  var labelsGroup = state.graphGroup.select(".labels-group");
+
+  // Dim non-neighborhood nodes to 0.2 opacity
+  nodesGroup.selectAll(".node-group")
+    .style("opacity", function(d) {
+      return neighborhood.has(d.name) ? "1" : "0.2";
+    });
+
+  labelsGroup.selectAll("text")
+    .style("opacity", function() {
+      var name = select(this).attr("data-name");
+      return neighborhood.has(name) ? "1" : "0.2";
+    });
+
+  // Highlight selected node with cyan ring
+  nodesGroup.selectAll(".node-group").select(".node-shape")
+    .style("stroke", function(d) {
+      if (d.name === nodeName) return ACCENT_CYAN;
+      var borderStyle = getNodeStroke(d.status);
+      return borderStyle.stroke !== "none" ? borderStyle.stroke : null;
+    })
+    .style("stroke-width", function(d) {
+      if (d.name === nodeName) return "2px";
+      var borderStyle = getNodeStroke(d.status);
+      return borderStyle.width > 0 ? borderStyle.width + "px" : null;
+    })
+    .style("stroke-dasharray", function(d) {
+      if (d.name === nodeName) return null;
+      var borderStyle = getNodeStroke(d.status);
+      return borderStyle.dasharray !== "none" ? borderStyle.dasharray : null;
+    });
+
+  // Highlight connected edges in cyan (D-07, D-14)
+  edgesGroup.selectAll("path")
+    .attr("stroke", function() {
+      var source = select(this).attr("data-source");
+      var target = select(this).attr("data-target");
+      if (source === nodeName || target === nodeName) return ACCENT_CYAN;
+      return EDGE_COLOR;
+    })
+    .attr("stroke-width", function() {
+      var source = select(this).attr("data-source");
+      var target = select(this).attr("data-target");
+      if (source === nodeName || target === nodeName) return 2;
+      return 1;
+    })
+    .style("opacity", function() {
+      var source = select(this).attr("data-source");
+      var target = select(this).attr("data-target");
+      if (source === nodeName || target === nodeName) return "1";
+      if (neighborhood.has(source) && neighborhood.has(target)) return null;
+      return "0.2";
+    });
+}
+
+// ===// Clear all selection highlighting (D-07)
+export function clearSelection() {
+  if (!state.graphGroup) return;
+
+  state.selectedNode = null;
+
+  var nodesGroup = state.graphGroup.select(".nodes-group");
+  var edgesGroup = state.graphGroup.select(".edges-group");
+  var labelsGroup = state.graphGroup.select(".labels-group");
+
+  // Restore full opacity
+  nodesGroup.selectAll(".node-group").style("opacity", "1");
+  labelsGroup.selectAll("text").style("opacity", "1");
+
+  // Remove cyan ring, restore original strokes
+  nodesGroup.selectAll(".node-group").select(".node-shape")
+    .each(function(d) {
+      var el = select(this);
+      var borderStyle = getNodeStroke(d.status);
+      if (borderStyle.stroke !== "none") {
+        el.style("stroke", borderStyle.stroke)
+          .style("stroke-width", borderStyle.width + "px")
+          .style("stroke-dasharray", borderStyle.dasharray);
+      } else {
+        el.style("stroke", null)
+          .style("stroke-width", null)
+          .style("stroke-dasharray", null);
+      }
+    });
+
+  // Restore edge colors
+  edgesGroup.selectAll("path")
+    .attr("stroke", EDGE_COLOR)
+    .attr("stroke-width", 1)
+    .style("opacity", null);
+}
+
+// ===// Fit view to show entire graph (D-09 Home key, D-12 initial view)
+export function fitToView() {
+  if (!state.svg || !state.zoomBehavior || !state.container) return;
+
+  var containerRect = state.container.getBoundingClientRect();
+  var cw = containerRect.width;
+  var ch = containerRect.height;
+  var gw = state.layoutWidth || 1;
+  var gh = state.layoutHeight || 1;
+
+  var padding = 40;
+  var scaleX = (cw - padding * 2) / gw;
+  var scaleY = (ch - padding * 2) / gh;
+  var k = Math.min(scaleX, scaleY, ZOOM_SCALE_EXTENT[1]);
+  k = Math.max(k, ZOOM_SCALE_EXTENT[0]);
+
+  var tx = (cw - gw * k) / 2;
+  var ty = (ch - gh * k) / 2;
+
+  var transform = zoomIdentity.translate(tx, ty).scale(k);
+
+  state.svg.transition().duration(200)
+    .call(state.zoomBehavior.transform, transform);
+}
+
+// ===// Focus view on a specific node and its 1-hop neighbors (D-09 F key)
+export function focusNode(nodeName) {
+  if (!state.svg || !state.zoomBehavior || !state.container) return;
+
+  // Find the target node
+  var targetNode = null;
+  for (var i = 0; i < state.nodesData.length; i++) {
+    if (state.nodesData[i].name === nodeName) {
+      targetNode = state.nodesData[i];
+      break;
+    }
+  }
+  if (!targetNode) return;
+
+  // Collect 1-hop neighborhood nodes
+  var neighborNodes = [targetNode];
+  var neighborNames = new Set();
+  neighborNames.add(nodeName);
+
+  // Dependencies
+  if (targetNode.dependencies) {
+    for (var j = 0; j < targetNode.dependencies.length; j++) {
+      neighborNames.add(targetNode.dependencies[j]);
+    }
+  }
+
+  // Dependents
+  for (var k = 0; k < state.edgesData.length; k++) {
+    if (state.edgesData[k].source === nodeName) {
+      neighborNames.add(state.edgesData[k].target);
+    }
+  }
+
+  // Get bounding box of neighborhood
+  var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (var m = 0; m < state.nodesData.length; m++) {
+    if (neighborNames.has(state.nodesData[m].name)) {
+      var n = state.nodesData[m];
+      var size = getNodeSize(n.dependent_count);
+      minX = Math.min(minX, n.x - size);
+      maxX = Math.max(maxX, n.x + size);
+      minY = Math.min(minY, n.y - size);
+      maxY = Math.max(maxY, n.y + size + 20); // extra for label
+    }
+  }
+
+  if (minX === Infinity) return;
+
+  var containerRect = state.container.getBoundingClientRect();
+  var cw = containerRect.width;
+  var ch = containerRect.height;
+  var bboxW = maxX - minX;
+  var bboxH = maxY - minY;
+  var padding = 80;
+
+  var scaleX = (cw - padding * 2) / bboxW;
+  var scaleY = (ch - padding * 2) / bboxH;
+  var scale = Math.min(scaleX, scaleY, ZOOM_SCALE_EXTENT[1]);
+  scale = Math.max(scale, ZOOM_SCALE_EXTENT[0]);
+
+  var centerX = (minX + maxX) / 2;
+  var centerY = (minY + maxY) / 2;
+
+  var transform = zoomIdentity
+    .translate(cw / 2 - centerX * scale, ch / 2 - centerY * scale)
+    .scale(scale);
+
+  state.svg.transition().duration(300)
+    .call(state.zoomBehavior.transform, transform);
+}
