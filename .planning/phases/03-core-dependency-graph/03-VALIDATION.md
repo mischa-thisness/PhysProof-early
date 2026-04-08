@@ -20,7 +20,7 @@ created: 2026-04-07
 | **Framework** | Rust: `cargo test` (unit + integration), JS: manual browser verification |
 | **Config file** | `Cargo.toml` (existing), `tests/` directory for integration tests |
 | **Quick run command** | `cargo test --features client graph` |
-| **Full suite command** | `cargo test && node tests/graph-smoke.js` |
+| **Full suite command** | `cargo test && node tests/dashboard-smoke.js` |
 | **Estimated runtime** | ~15 seconds (Rust tests) + ~10 seconds (browser smoke) |
 
 ---
@@ -52,11 +52,10 @@ created: 2026-04-07
 
 ## Wave 0 Requirements
 
-- [ ] `src/data/graph.rs` — unit test stubs for declaration scanner + graph builder
-- [ ] `src/server/api.rs` — integration test for `/api/graph` endpoint
-- [ ] `tests/graph-smoke.js` — Puppeteer smoke test for graph rendering
+- [ ] Inline `#[cfg(test)]` in `graph_builder.rs` — unit tests for scan_declarations, scan_imports, derive_proof_status, dependent_count (created by Plan 01 Task 1)
+- [ ] `tests/dashboard-smoke.js` — existing Puppeteer smoke test covers graph tab rendering
 
-*Existing Rust test infrastructure from Phase 1 covers the framework setup.*
+*Existing Rust test infrastructure from Phase 1 covers the framework setup. Inline tests replace external test file per CLAUDE.md convention.*
 
 ---
 
