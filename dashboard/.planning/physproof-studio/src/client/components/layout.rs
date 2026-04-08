@@ -20,16 +20,19 @@
 use leptos::prelude::*;
 use web_sys::MouseEvent;
 
-use crate::client::store::{FocusedPanel, PanelState, TabId};
+use crate::client::store::{FocusedPanel, PanelState, SelectedItem, TabId};
 use crate::client::theme;
 use crate::client::components::tabs::Tabs;
 use crate::client::components::sidebar::Sidebar;
 use crate::client::components::status_bar::StatusBar;
 use crate::client::components::placeholder::{
-    DashboardPlaceholder, GraphPlaceholder, EditorPlaceholder, AgentPlaceholder,
+    GraphPlaceholder, EditorPlaceholder, AgentPlaceholder,
 };
 use crate::client::components::dashboard::Dashboard;
 use crate::client::components::dashboard::terminal::BuildTerminal;
+use crate::client::components::dashboard::attempt_history::SorryDetail;
+use crate::client::components::dashboard::contagion_panel::ContagionDetail;
+use crate::client::components::dashboard::audit_panel::AuditDetail;
 
 /// Root layout component. Renders the full IDE-style panel structure.
 #[component]
@@ -304,17 +307,41 @@ pub fn Layout() -> impl IntoView {
     }
 }
 
-/// Right panel placeholder content (per UI-SPEC Right Panel).
+/// Right panel content that dynamically renders detail views based on SelectedItem.
+///
+/// Per D-08: clicking a sorry shows attempt history. Also handles contagion and audit
+/// detail views. Falls back to "Select an item to view details" when nothing selected.
 #[component]
 fn RightPanelContent() -> impl IntoView {
+    let selected = expect_context::<RwSignal<Option<SelectedItem>>>();
+
     view! {
-        <div class="flex flex-col h-full">
-            <div class="p-4">
-                <h2 class="text-[16px] font-semibold text-text-bright leading-tight">"Details"</h2>
-            </div>
-            <div class="flex-1 flex items-center justify-center p-4">
-                <p class="text-text-muted text-[13px] font-normal leading-normal">"Select an item to view details"</p>
-            </div>
+        <div class="flex flex-col h-full overflow-auto">
+            {move || {
+                match selected.get() {
+                    Some(SelectedItem::Sorry(_)) => {
+                        view! { <SorryDetail /> }.into_any()
+                    }
+                    Some(SelectedItem::Contagion(_)) => {
+                        view! { <ContagionDetail /> }.into_any()
+                    }
+                    Some(SelectedItem::Audit(_)) => {
+                        view! { <AuditDetail /> }.into_any()
+                    }
+                    None => {
+                        view! {
+                            <div class="flex flex-col h-full">
+                                <div class="p-4">
+                                    <h2 class="text-[16px] font-semibold text-text-bright leading-tight">"Details"</h2>
+                                </div>
+                                <div class="flex-1 flex items-center justify-center p-4">
+                                    <p class="text-text-muted text-[13px] font-normal leading-normal">"Select an item to view details"</p>
+                                </div>
+                            </div>
+                        }.into_any()
+                    }
+                }
+            }}
         </div>
     }
 }
