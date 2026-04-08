@@ -28,6 +28,7 @@ use crate::client::components::status_bar::StatusBar;
 use crate::client::components::placeholder::{
     DashboardPlaceholder, GraphPlaceholder, EditorPlaceholder, AgentPlaceholder,
 };
+use crate::client::components::dashboard::Dashboard;
 
 /// Root layout component. Renders the full IDE-style panel structure.
 #[component]
@@ -213,7 +214,7 @@ pub fn Layout() -> impl IntoView {
                 >
                     {move || {
                         match active_tab.get() {
-                            TabId::Dashboard => view! { <DashboardPlaceholder /> }.into_any(),
+                            TabId::Dashboard => view! { <Dashboard /> }.into_any(),
                             TabId::Graph => view! { <GraphPlaceholder /> }.into_any(),
                             TabId::Editor => view! { <EditorPlaceholder /> }.into_any(),
                             TabId::Agent => view! { <AgentPlaceholder /> }.into_any(),
