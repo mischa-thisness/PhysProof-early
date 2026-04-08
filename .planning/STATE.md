@@ -4,8 +4,8 @@ milestone: v1.0
 milestone_name: milestone
 status: executing
 stopped_at: Phase 4 UI-SPEC approved
-last_updated: "2026-04-08T19:25:33.758Z"
-last_activity: 2026-04-08 -- Phase 4 planning complete
+last_updated: "2026-04-08T19:29:32.762Z"
+last_activity: 2026-04-08 -- Phase 04 execution started
 progress:
   total_phases: 9
   completed_phases: 2
@@ -21,14 +21,14 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-07)
 
 **Core value:** Physics researchers can see every theorem's full story -- dependencies, attempts, blockers, experimental data, AI activity -- in a single live observatory, then act on it with an embedded editor and AI agent.
-**Current focus:** Phase 1: Foundation & Data Layer
+**Current focus:** Phase 04 — Advanced Graph Features
 
 ## Current Position
 
-Phase: 4 of 9 (advanced graph features)
-Plan: Not started
-Status: Ready to execute
-Last activity: 2026-04-08 -- Phase 4 planning complete
+Phase: 04 (Advanced Graph Features) — EXECUTING
+Plan: 1 of 4
+Status: Executing Phase 04
+Last activity: 2026-04-08 -- Phase 04 execution started
 
 Progress: [..........] 0%
 
