@@ -1,8 +1,12 @@
 //! WebSocket broadcast for pushing data updates to browser clients.
 //!
-//! Server-to-client only in Phase 1 (no client-to-server messages needed).
+//! Uses a tagged `WsMessage` enum for all server-to-client messages:
+//! - `data_update`: full project data (sorry DB, contagion DB, audit DB, metrics)
+//! - `build_line`: individual build output line (stdout/stderr with ANSI)
+//! - `build_status`: build completion status with error/warning counts
+//!
 //! The `WsBroadcaster` maintains a list of connected clients and broadcasts
-//! serialized `ProjectData` JSON to all of them when DB files change.
+//! serialized messages to all of them.
 
 use axum::{
     extract::{
@@ -11,12 +15,41 @@ use axum::{
     },
     response::Response,
 };
+use serde::Serialize;
 use std::sync::Arc;
 use std::time::Instant;
 use tokio::sync::{mpsc, RwLock};
 
 use crate::server::api::{AppState, ProjectData};
 use crate::server::watcher::FileChangeEvent;
+
+/// Tagged WebSocket message envelope.
+///
+/// All server-to-client messages are serialized as this enum with a `"type"` tag.
+/// Per RESEARCH.md Pattern 1: serde internally tagged enum for extensibility.
+#[derive(Serialize, Debug, Clone)]
+#[serde(tag = "type")]
+pub enum WsMessage {
+    /// Full project data update (sorry DB, contagion, audit, metrics).
+    #[serde(rename = "data_update")]
+    DataUpdate(ProjectData),
+    /// A single line of build output from `lake build`.
+    #[serde(rename = "build_line")]
+    BuildLine {
+        line: String,
+        /// "stdout" or "stderr"
+        stream: String,
+        timestamp: String,
+    },
+    /// Build completion status with error/warning counts. Per D-13.
+    #[serde(rename = "build_status")]
+    BuildStatus {
+        /// "running" | "success" | "failed"
+        status: String,
+        errors: u32,
+        warnings: u32,
+    },
+}
 
 /// Manages WebSocket client connections for broadcasting updates.
 pub struct WsBroadcaster {
@@ -83,9 +116,10 @@ async fn handle_socket(mut socket: WebSocket, state: AppState) {
     if let Some(broadcaster) = BROADCASTER.get() {
         broadcaster.add_client(tx).await;
 
-        // Send initial data snapshot to the newly connected client
+        // Send initial data snapshot wrapped in WsMessage::DataUpdate
         let data = state.project_data.read().await;
-        if let Ok(json) = serde_json::to_string(&*data) {
+        let msg = WsMessage::DataUpdate((*data).clone());
+        if let Ok(json) = serde_json::to_string(&msg) {
             let _ = socket.send(Message::Text(json.into())).await;
         }
     }
@@ -135,10 +169,14 @@ pub fn get_broadcaster() -> Option<&'static Arc<WsBroadcaster>> {
 
 /// Broadcast updated project data to all connected WebSocket clients.
 ///
+/// Wraps `ProjectData` in `WsMessage::DataUpdate` before serialization so clients
+/// receive tagged messages with a `"type": "data_update"` discriminator.
+///
 /// Per T-04-02: rate-limited by the 200ms debounce window in the watcher,
 /// plus this function only broadcasts when data actually changes.
 pub async fn broadcast_data_update(broadcaster: &WsBroadcaster, data: &ProjectData) {
-    match serde_json::to_string(data) {
+    let msg = WsMessage::DataUpdate(data.clone());
+    match serde_json::to_string(&msg) {
         Ok(json) => {
             let client_count = broadcaster.client_count().await;
             if client_count > 0 {
@@ -153,6 +191,41 @@ pub async fn broadcast_data_update(broadcaster: &WsBroadcaster, data: &ProjectDa
         Err(e) => {
             log::error!("Failed to serialize project data for broadcast: {}", e);
         }
+    }
+}
+
+/// Broadcast a build output line to all connected WebSocket clients.
+///
+/// Used by the build runner (future phase) to stream `lake build` output.
+pub async fn broadcast_build_line(
+    broadcaster: &WsBroadcaster,
+    line: String,
+    stream: &str,
+) {
+    let msg = WsMessage::BuildLine {
+        line,
+        stream: stream.to_string(),
+        timestamp: chrono::Utc::now().to_rfc3339(),
+    };
+    if let Ok(json) = serde_json::to_string(&msg) {
+        broadcaster.broadcast(&json).await;
+    }
+}
+
+/// Broadcast a build status update to all connected WebSocket clients.
+pub async fn broadcast_build_status(
+    broadcaster: &WsBroadcaster,
+    status: &str,
+    errors: u32,
+    warnings: u32,
+) {
+    let msg = WsMessage::BuildStatus {
+        status: status.to_string(),
+        errors,
+        warnings,
+    };
+    if let Ok(json) = serde_json::to_string(&msg) {
+        broadcaster.broadcast(&json).await;
     }
 }
 

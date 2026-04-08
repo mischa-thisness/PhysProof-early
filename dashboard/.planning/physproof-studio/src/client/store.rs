@@ -88,6 +88,23 @@ pub enum FocusedPanel {
     Bottom,
 }
 
+/// Which item is selected in the dashboard (sorry table, contagion list, or audit finding).
+/// Per D-08: clicking a sorry shows attempt history in the right panel.
+#[derive(Debug, Clone, PartialEq)]
+pub enum SelectedItem {
+    Sorry(usize),       // index into SorryDb.sorrys
+    Contagion(usize),   // index into ContagionDb.chains
+    Audit(usize),       // index into AuditDb.findings
+}
+
+/// Build status from lake build streaming. Per D-13.
+#[derive(Debug, Clone)]
+pub struct BuildStatus {
+    pub status: String,   // "running" | "success" | "failed"
+    pub errors: u32,
+    pub warnings: u32,
+}
+
 /// Provide all application state signals via Leptos context.
 ///
 /// Call once at the root of the component tree (in `App`).
@@ -99,9 +116,20 @@ pub fn provide_app_store() {
     provide_context(RwSignal::new(ConnectionStatus::Disconnected));
     provide_context(RwSignal::new(FocusedPanel::Main));
 
-    // Data state (Option<T> -- None until first parse)
+    // Data state -- legacy stats signals (backward compat with status bar)
     provide_context(RwSignal::new(Option::<crate::data::sorry_db::SorryStats>::None));
     provide_context(RwSignal::new(Option::<crate::data::contagion_db::ContagionStats>::None));
     provide_context(RwSignal::new(0u32)); // files_parsed count
     provide_context(RwSignal::new(String::new())); // last_updated timestamp
+
+    // Full DB data for Phase 2 dashboard components
+    provide_context(RwSignal::new(Option::<crate::data::sorry_db::SorryDb>::None));
+    provide_context(RwSignal::new(Option::<crate::data::contagion_db::ContagionDb>::None));
+    provide_context(RwSignal::new(Option::<crate::data::audit_db::AuditDb>::None));
+    provide_context(RwSignal::new(Option::<crate::data::proof_metrics_db::ProofMetrics>::None));
+
+    // UI state for Phase 2 dashboard
+    provide_context(RwSignal::new(Option::<SelectedItem>::None));
+    provide_context(RwSignal::new(Vec::<String>::new()));          // Build output lines (raw ANSI)
+    provide_context(RwSignal::new(Option::<BuildStatus>::None));   // Build error/warning counts
 }
