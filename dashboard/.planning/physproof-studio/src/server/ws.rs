@@ -20,7 +20,9 @@ use std::sync::Arc;
 use std::time::Instant;
 use tokio::sync::{mpsc, RwLock};
 
+use crate::data::graph_data::DependencyGraph;
 use crate::server::api::{AppState, ProjectData};
+use crate::server::graph_builder;
 use crate::server::watcher::FileChangeEvent;
 
 /// Tagged WebSocket message envelope.
@@ -48,6 +50,13 @@ pub enum WsMessage {
         status: String,
         errors: u32,
         warnings: u32,
+    },
+    /// Dependency graph update (D-18, D-19). Pushed on .sorry-db, .contagion-db,
+    /// or .lean file changes so the client can animate status transitions and
+    /// incremental re-layouts.
+    #[serde(rename = "graph_update")]
+    GraphUpdate {
+        data: DependencyGraph,
     },
 }
 
@@ -229,6 +238,107 @@ pub async fn broadcast_build_status(
     }
 }
 
+/// Broadcast an updated dependency graph to all connected WebSocket clients.
+///
+/// Wraps `DependencyGraph` in `WsMessage::GraphUpdate` so clients receive
+/// `{"type": "graph_update", "data": {...}}`. Called when .sorry-db,
+/// .contagion-db, or .lean file changes trigger a graph rebuild.
+///
+/// Per T-03-08: shares the 200ms rate-limit window with data_update to
+/// prevent flooding on burst file changes.
+pub async fn broadcast_graph_update(
+    broadcaster: &WsBroadcaster,
+    graph: &DependencyGraph,
+) {
+    let msg = WsMessage::GraphUpdate { data: graph.clone() };
+    match serde_json::to_string(&msg) {
+        Ok(json) => {
+            let client_count = broadcaster.client_count().await;
+            if client_count > 0 {
+                broadcaster.broadcast(&json).await;
+                log::debug!(
+                    "Broadcast graph update to {} client(s) ({} nodes, {} bytes)",
+                    client_count,
+                    graph.nodes.len(),
+                    json.len()
+                );
+            }
+        }
+        Err(e) => {
+            log::error!("Failed to serialize graph data for broadcast: {}", e);
+        }
+    }
+}
+
+/// Build the dependency graph from the current project state.
+///
+/// Helper shared by the file-change handlers. Reads sorry-db and contagion-db
+/// from `ProjectData`, calls `graph_builder::build_dependency_graph`, and
+/// applies the T-03-02 5000-node DoS cap.
+#[cfg(not(target_arch = "wasm32"))]
+fn rebuild_graph(
+    project_dir: &std::path::Path,
+    data: &ProjectData,
+) -> DependencyGraph {
+    use crate::data::sorry_db::SorryDb;
+    use crate::data::contagion_db::ContagionDb;
+
+    let empty_sorry = SorryDb {
+        generated: String::new(),
+        stats: crate::data::sorry_db::SorryStats {
+            total: 0,
+            total_sorry_tokens: 0,
+            done: 0,
+            vacuous: 0,
+            ready: 0,
+            blocked: 0,
+            stuck: 0,
+            in_progress: 0,
+            phases: std::collections::HashMap::new(),
+        },
+        sorrys: vec![],
+    };
+    let empty_contagion = ContagionDb {
+        generated: String::new(),
+        stats: crate::data::contagion_db::ContagionStats {
+            sorry_definitions: 0,
+            total_downstream_poisoned: 0,
+            critical: 0,
+            high: 0,
+            medium: 0,
+            low: 0,
+        },
+        chains: vec![],
+        milestones: vec![],
+    };
+
+    let sorry_db = data.sorry.as_ref().unwrap_or(&empty_sorry);
+    let contagion_db = data.contagion.as_ref().unwrap_or(&empty_contagion);
+
+    let mut graph = graph_builder::build_dependency_graph(
+        project_dir,
+        sorry_db,
+        contagion_db,
+    );
+
+    // T-03-02: Cap at 5000 nodes (same limit as GET /api/graph)
+    if graph.nodes.len() > 5000 {
+        log::warn!(
+            "Graph has {} nodes, capping at 5000 for WebSocket broadcast",
+            graph.nodes.len()
+        );
+        graph.nodes.truncate(5000);
+        let remaining: std::collections::HashSet<&str> =
+            graph.nodes.iter().map(|n| n.name.as_str()).collect();
+        graph.edges.retain(|e| {
+            remaining.contains(e.source.as_str())
+                && remaining.contains(e.target.as_str())
+        });
+    }
+
+    graph
+}
+
 /// Main event loop: receives file change events and updates project data.
 ///
 /// Spawned as a background task in main.rs. Runs until the channel is closed.
@@ -261,6 +371,12 @@ pub async fn run_update_loop(
                     let now = Instant::now();
                     if now.duration_since(last_broadcast) >= min_broadcast_interval {
                         broadcast_data_update(&broadcaster, &data).await;
+
+                        // D-18/D-19: Also rebuild and broadcast graph on DB changes
+                        // (.sorry-db status changes trigger node color animations)
+                        let graph = rebuild_graph(&project_dir, &data);
+                        broadcast_graph_update(&broadcaster, &graph).await;
+
                         last_broadcast = now;
                     } else {
                         log::debug!("Skipping broadcast (rate limited)");
@@ -268,18 +384,40 @@ pub async fn run_update_loop(
                 }
             }
             FileChangeEvent::LeanFileChanged(path) => {
-                // D-07: Trigger DB regeneration signal
-                // Phase 1: log-only. Full implementation in future phase (D-16 Rust rewrite).
+                // D-19: Rebuild graph on .lean file changes (structural updates)
                 log::info!(
-                    "Lean file changed -- DB regeneration will be triggered: {}",
+                    "Lean file changed -- rebuilding graph: {}",
                     path
                 );
+                let now = Instant::now();
+                if now.duration_since(last_broadcast) >= min_broadcast_interval {
+                    let data = project_data.read().await;
+                    let graph = rebuild_graph(&project_dir, &data);
+                    broadcast_graph_update(&broadcaster, &graph).await;
+                    last_broadcast = now;
+                }
             }
             FileChangeEvent::LeanFileCreated(path) => {
-                log::info!("Lean file created: {}", path);
+                // D-19: New declaration added -- rebuild graph
+                log::info!("Lean file created -- rebuilding graph: {}", path);
+                let now = Instant::now();
+                if now.duration_since(last_broadcast) >= min_broadcast_interval {
+                    let data = project_data.read().await;
+                    let graph = rebuild_graph(&project_dir, &data);
+                    broadcast_graph_update(&broadcaster, &graph).await;
+                    last_broadcast = now;
+                }
             }
             FileChangeEvent::LeanFileDeleted(path) => {
-                log::info!("Lean file deleted: {}", path);
+                // D-19: Declaration removed -- rebuild graph
+                log::info!("Lean file deleted -- rebuilding graph: {}", path);
+                let now = Instant::now();
+                if now.duration_since(last_broadcast) >= min_broadcast_interval {
+                    let data = project_data.read().await;
+                    let graph = rebuild_graph(&project_dir, &data);
+                    broadcast_graph_update(&broadcaster, &graph).await;
+                    last_broadcast = now;
+                }
             }
         }
     }

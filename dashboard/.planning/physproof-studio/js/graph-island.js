@@ -7,6 +7,8 @@ import { graphStratify, sugiyama, coordGreedy, decrossTwoLayer, layeringSimplex 
 import { zoom, zoomIdentity } from "d3-zoom";
 import { select } from "d3-selection";
 import { scaleLinear } from "d3-scale";
+import { easeCubicInOut as easeInOut, easeCubicOut as easeOut } from "d3-ease";
+import "d3-transition"; // Activate .transition() on d3 selections
 
 // ===// Status colors (D-20, UI-SPEC Node Status Colors)
 const STATUS_COLORS = {
@@ -605,7 +607,7 @@ function showKeyboardHint() {
   }, 100);
 }
 
-// ===// Parse graph JSON and run Sugiyama layout, then render
+// ===// Parse graph JSON, detect update type, and render with appropriate animation
 export function updateGraphData(jsonStr) {
   if (!state.svg || !state.graphGroup) return;
 
@@ -618,6 +620,118 @@ export function updateGraphData(jsonStr) {
 
   if (!data.nodes || data.nodes.length === 0) return;
 
+  // Detect update type: status-only vs structural vs initial (D-18, D-19)
+  var oldNames = new Set(state.nodesData.map(function(n) { return n.name; }));
+  var newNames = new Set(data.nodes.map(function(n) { return n.name; }));
+  var isInitial = state.dag === null || oldNames.size === 0;
+  var isStructuralChange = !isInitial && (
+    oldNames.size !== newNames.size ||
+    Array.from(newNames).some(function(n) { return !oldNames.has(n); }) ||
+    Array.from(oldNames).some(function(n) { return !newNames.has(n); })
+  );
+
+  // If not initial and not structural, check for status-only changes (D-18)
+  if (!isInitial && !isStructuralChange) {
+    var statusChanges = detectStatusChanges(data.nodes);
+    if (statusChanges.length > 0) {
+      applyStatusUpdate(data, statusChanges);
+      return;
+    }
+    // No changes at all -- skip
+    return;
+  }
+
+  // Full layout: initial render or structural change
+  applyFullLayout(data, !isInitial);
+}
+
+// ===// Detect which nodes changed status (D-18)
+function detectStatusChanges(newNodes) {
+  var oldByName = {};
+  for (var i = 0; i < state.nodesData.length; i++) {
+    oldByName[state.nodesData[i].name] = state.nodesData[i];
+  }
+
+  var changes = [];
+  for (var j = 0; j < newNodes.length; j++) {
+    var nn = newNodes[j];
+    var old = oldByName[nn.name];
+    if (old && old.status !== nn.status) {
+      changes.push({ name: nn.name, oldStatus: old.status, newStatus: nn.status });
+    }
+  }
+  return changes;
+}
+
+// ===// Apply status-only update with color transition and pulse (D-18, C-10)
+// No re-layout. Positions and edges unchanged.
+function applyStatusUpdate(data, statusChanges) {
+  // Update the internal nodesData status values
+  var statusMap = {};
+  for (var i = 0; i < data.nodes.length; i++) {
+    statusMap[data.nodes[i].name] = data.nodes[i].status;
+  }
+  for (var j = 0; j < state.nodesData.length; j++) {
+    if (statusMap[state.nodesData[j].name]) {
+      state.nodesData[j].status = statusMap[state.nodesData[j].name];
+    }
+  }
+
+  var nodesGroup = state.graphGroup.select(".nodes-group");
+  var changeSet = new Set(statusChanges.map(function(c) { return c.name; }));
+
+  // Animate changed nodes: color transition (500ms ease) + pulse (scale 1->1.3->1, 500ms)
+  nodesGroup.selectAll(".node-group")
+    .filter(function(d) { return changeSet.has(d.name); })
+    .each(function(d) {
+      var g = select(this);
+      var newColor = STATUS_COLORS[statusMap[d.name]] || STATUS_COLORS.sorry;
+
+      // Update dot color
+      g.select(".node-dot")
+        .transition().duration(500).ease(easeInOut)
+        .attr("fill", newColor);
+
+      // Animate shape: color transition over 500ms
+      g.select(".node-shape")
+        .transition().duration(500).ease(easeInOut)
+        .style("fill", newColor)
+        .attr("data-status", statusMap[d.name]);
+
+      // Pulse animation: scale 1.0 -> 1.3 -> 1.0 over 500ms (D-18, C-10)
+      // Two-phase transition chained with .on("end", ...)
+      var shape = g.select(".node-shape");
+      var isRotated = d.kind === "instance"; // diamonds have rotate(45)
+      var baseTransform = isRotated ? "rotate(45) scale(1)" : "scale(1)";
+      var pulseTransform = isRotated ? "rotate(45) scale(1.3)" : "scale(1.3)";
+
+      shape
+        .transition().duration(250).ease(easeInOut)
+        .attr("transform", pulseTransform)
+        .transition().duration(250).ease(easeInOut)
+        .attr("transform", baseTransform);
+
+      // Update border style for new status
+      var borderStyle = getNodeStroke(statusMap[d.name]);
+      if (borderStyle.stroke !== "none") {
+        shape.style("stroke", borderStyle.stroke)
+          .style("stroke-dasharray", borderStyle.dasharray)
+          .style("stroke-width", borderStyle.width + "px");
+      } else {
+        shape.style("stroke", null)
+          .style("stroke-dasharray", null)
+          .style("stroke-width", null);
+      }
+
+      // Update the bound data
+      d.status = statusMap[d.name];
+    });
+
+  updateMinimap();
+}
+
+// ===// Full layout with optional animation for structural changes (D-19, C-10)
+function applyFullLayout(data, isUpdate) {
   // Build lookup of edges for parentIds
   var edgesByTarget = {};
   if (data.edges) {
@@ -682,8 +796,20 @@ export function updateGraphData(jsonStr) {
     return;
   }
 
+  // Save old positions for animation (only for structural updates)
+  var oldPositions = {};
+  if (isUpdate) {
+    for (var m = 0; m < state.nodesData.length; m++) {
+      var oldN = state.nodesData[m];
+      oldPositions[oldN.name] = { x: oldN.x, y: oldN.y };
+    }
+  }
+
   state.layoutWidth = result.width;
   state.layoutHeight = result.height;
+
+  // Track which nodes are new (for fade-in animation)
+  var oldNameSet = new Set(state.nodesData.map(function(nd) { return nd.name; }));
 
   // Collect positioned node data
   state.nodesData = [];
@@ -701,6 +827,7 @@ export function updateGraphData(jsonStr) {
       tags: originalData.tags || [],
       x: dagNode.x,
       y: dagNode.y,
+      isNew: isUpdate && !oldNameSet.has(originalData.name),
     });
   }
 
@@ -714,9 +841,221 @@ export function updateGraphData(jsonStr) {
     });
   }
 
-  renderGraph();
-  fitToView();
+  if (isUpdate) {
+    renderGraphAnimated(oldPositions);
+  } else {
+    renderGraph();
+    fitToView();
+  }
   updateMinimap();
+}
+
+// ===// Render graph with animation for structural changes (D-19, C-10)
+// Existing nodes animate to new positions over 400ms ease-out.
+// New nodes fade in (opacity 0->1) over 300ms.
+// New edges fade in over 300ms after nodes settle.
+function renderGraphAnimated(oldPositions) {
+  var edgesGroup = state.graphGroup.select(".edges-group");
+  var nodesGroup = state.graphGroup.select(".nodes-group");
+  var labelsGroup = state.graphGroup.select(".labels-group");
+
+  // ===// Edges: update paths, new edges fade in
+  var edgePaths = edgesGroup.selectAll("path")
+    .data(state.edgesData, function(d) { return d.source + "->" + d.target; });
+
+  edgePaths.enter()
+    .append("path")
+    .attr("fill", "none")
+    .attr("stroke", EDGE_COLOR)
+    .attr("stroke-width", 1)
+    .attr("stroke-linecap", "round")
+    .style("transition", "opacity 200ms ease, stroke 200ms ease, stroke-width 200ms ease")
+    .attr("d", function(d) { return linkPath(d.points); })
+    .attr("data-source", function(d) { return d.source; })
+    .attr("data-target", function(d) { return d.target; })
+    .style("opacity", 0)
+    .transition().duration(300).delay(400)
+    .style("opacity", null);
+
+  edgePaths
+    .transition().duration(400).ease(easeOut)
+    .attr("d", function(d) { return linkPath(d.points); });
+
+  edgePaths.exit()
+    .transition().duration(300)
+    .style("opacity", 0)
+    .remove();
+
+  // ===// Nodes: existing animate position, new ones fade in
+  var nodeGroups = nodesGroup.selectAll(".node-group")
+    .data(state.nodesData, function(d) { return d.name; });
+
+  var nodeEnter = nodeGroups.enter()
+    .append("g")
+    .attr("class", "node-group")
+    .style("cursor", "pointer")
+    .style("transition", "opacity 200ms ease")
+    .style("opacity", 0)
+    .attr("transform", function(d) {
+      return "translate(" + d.x.toFixed(2) + "," + d.y.toFixed(2) + ")";
+    });
+
+  // Add shapes to new nodes (same as renderGraph)
+  nodeEnter.append("circle")
+    .attr("class", "node-dot")
+    .attr("r", 3)
+    .style("display", "none");
+
+  nodeEnter.each(function(d) {
+    var g = select(this);
+    var size = getNodeSize(d.dependent_count);
+    var shape = getShapeType(d.kind);
+
+    if (shape === "circle") {
+      g.append("circle")
+        .attr("class", "node-shape")
+        .attr("r", size / 2);
+    } else if (shape === "rect") {
+      g.append("rect")
+        .attr("class", "node-shape")
+        .attr("x", -size / 2)
+        .attr("y", -size / 2)
+        .attr("width", size)
+        .attr("height", size)
+        .attr("rx", 2);
+    } else if (shape === "diamond") {
+      var diamondSize = size * 0.7;
+      g.append("rect")
+        .attr("class", "node-shape")
+        .attr("x", -diamondSize / 2)
+        .attr("y", -diamondSize / 2)
+        .attr("width", diamondSize)
+        .attr("height", diamondSize)
+        .attr("transform", "rotate(45)")
+        .attr("rx", 1);
+    } else if (shape === "hexagon") {
+      g.append("polygon")
+        .attr("class", "node-shape")
+        .attr("points", hexagonPoints(size));
+    }
+  });
+
+  // Fade new nodes in over 300ms (D-19, C-10)
+  nodeEnter
+    .transition().duration(300)
+    .style("opacity", 1);
+
+  // Existing nodes: animate to new position over 400ms ease-out
+  nodeGroups
+    .transition().duration(400).ease(easeOut)
+    .attr("transform", function(d) {
+      return "translate(" + d.x.toFixed(2) + "," + d.y.toFixed(2) + ")";
+    });
+
+  // Merge and update fills/strokes
+  var allNodes = nodeEnter.merge(nodeGroups);
+
+  allNodes.select(".node-dot")
+    .attr("fill", function(d) { return STATUS_COLORS[d.status] || STATUS_COLORS.sorry; });
+
+  allNodes.select(".node-shape")
+    .style("fill", function(d) { return STATUS_COLORS[d.status] || STATUS_COLORS.sorry; })
+    .attr("data-status", function(d) { return d.status; })
+    .attr("data-name", function(d) { return d.name; })
+    .each(function(d) {
+      var el = select(this);
+      var borderStyle = getNodeStroke(d.status);
+      if (borderStyle.stroke !== "none") {
+        el.style("stroke", borderStyle.stroke)
+          .style("stroke-dasharray", borderStyle.dasharray)
+          .style("stroke-width", borderStyle.width + "px");
+      } else {
+        el.style("stroke", null)
+          .style("stroke-dasharray", null)
+          .style("stroke-width", null);
+      }
+    });
+
+  // Re-bind event handlers
+  allNodes
+    .on("mouseenter", function(event, d) {
+      var now = Date.now();
+      var delay = (state.lastTooltipNode && (now - state.lastTooltipTime) < 100) ? 0 : 300;
+      state.tooltipTimer = setTimeout(function() {
+        showTooltip(d, event);
+        state.lastTooltipNode = d.name;
+        state.lastTooltipTime = Date.now();
+      }, delay);
+
+      select(this).select(".node-shape")
+        .transition().duration(150)
+        .attr("transform", function() {
+          var existing = select(this).attr("transform") || "";
+          if (existing.indexOf("rotate") >= 0) return existing;
+          return "scale(1.05)";
+        });
+    })
+    .on("mouseleave", function() {
+      hideTooltip();
+      select(this).select(".node-shape")
+        .transition().duration(150)
+        .attr("transform", function() {
+          if (select(this.parentNode).datum().kind === "diamond") return "rotate(45)";
+          return "";
+        });
+    })
+    .on("click", function(event, d) {
+      event.stopPropagation();
+      selectNode(d.name);
+      if (callbacks.onNodeSelect) callbacks.onNodeSelect(d.name);
+    })
+    .on("dblclick", function(event, d) {
+      event.stopPropagation();
+      focusNode(d.name);
+      if (callbacks.onNodeDoubleClick) callbacks.onNodeDoubleClick(d.name);
+    });
+
+  nodeGroups.exit()
+    .transition().duration(300)
+    .style("opacity", 0)
+    .remove();
+
+  // ===// Labels: animate to new positions
+  var labels = labelsGroup.selectAll("text")
+    .data(state.nodesData, function(d) { return d.name; });
+
+  labels.enter()
+    .append("text")
+    .attr("text-anchor", "middle")
+    .attr("font-family", "JetBrains Mono, monospace")
+    .attr("fill", TEXT_PRIMARY)
+    .attr("font-size", "13px")
+    .style("pointer-events", "none")
+    .style("transition", "opacity 200ms ease")
+    .style("opacity", 0)
+    .attr("x", function(d) { return d.x; })
+    .attr("y", function(d) {
+      var size = getNodeSize(d.dependent_count);
+      return d.y + size / 2 + 14;
+    })
+    .attr("data-name", function(d) { return d.name; })
+    .text(function(d) { return d.name; })
+    .transition().duration(300)
+    .style("opacity", null);
+
+  labels
+    .transition().duration(400).ease(easeOut)
+    .attr("x", function(d) { return d.x; })
+    .attr("y", function(d) {
+      var size = getNodeSize(d.dependent_count);
+      return d.y + size / 2 + 14;
+    })
+    .text(function(d) { return d.name; });
+
+  labels.exit()
+    .transition().duration(300)
+    .style("opacity", 0)
+    .remove();
 }
 
 // ===// Fallback rendering when d3-dag layout fails (e.g., cycles in data)

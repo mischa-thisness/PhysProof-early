@@ -18,6 +18,7 @@ use web_sys::{CloseEvent, ErrorEvent, MessageEvent, WebSocket};
 use crate::client::store::{BuildStatus, ConnectionStatus};
 use crate::data::audit_db::AuditDb;
 use crate::data::contagion_db::{ContagionDb, ContagionStats};
+use crate::data::graph_data::DependencyGraph;
 use crate::data::proof_metrics_db::ProofMetrics;
 use crate::data::sorry_db::{SorryDb, SorryStats};
 
@@ -44,6 +45,12 @@ pub enum WsMessage {
         status: String,
         errors: u32,
         warnings: u32,
+    },
+    /// Dependency graph update (D-18 status changes, D-19 structural changes).
+    /// Pushed when .sorry-db, .contagion-db, or .lean files change.
+    #[serde(rename = "graph_update")]
+    GraphUpdate {
+        data: DependencyGraph,
     },
 }
 
@@ -99,6 +106,9 @@ fn connect_with_retry(retry_count: u32) {
     let metrics_signal = expect_context::<RwSignal<Option<ProofMetrics>>>();
     let build_lines_signal = expect_context::<RwSignal<Vec<String>>>();
     let build_status_signal = expect_context::<RwSignal<Option<BuildStatus>>>();
+
+    // Phase 3: graph data signal for live graph updates (D-18, D-19)
+    let graph_data_signal = expect_context::<RwSignal<Option<DependencyGraph>>>();
 
     // Determine WebSocket URL from current page location
     let ws_url = {
@@ -171,6 +181,17 @@ fn connect_with_retry(retry_count: u32) {
                             errors,
                             warnings,
                         }));
+                    }
+                    Ok(WsMessage::GraphUpdate { data }) => {
+                        // D-18/D-19: Update graph data signal, triggering the
+                        // Effect in graph_island.rs that calls updateGraphData()
+                        // on the JS side (which diffs and animates changes).
+                        log::debug!(
+                            "Received graph update: {} nodes, {} edges",
+                            data.nodes.len(),
+                            data.edges.len()
+                        );
+                        graph_data_signal.set(Some(data));
                     }
                     Err(e) => {
                         log::warn!("Failed to parse WebSocket message: {}", e);
