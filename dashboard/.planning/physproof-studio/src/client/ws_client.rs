@@ -3,9 +3,11 @@
 //! Implements a manual WebSocket client via `web_sys::WebSocket` (per RESEARCH.md
 //! Open Question 1: leptos_server_signal bypassed as safer approach for CSR-only).
 //!
-//! Connects to `ws://{host}/ws`, receives JSON-serialized `ProjectData` messages,
-//! and updates the reactive signals in the Leptos store. Includes auto-reconnect
-//! with exponential backoff (1s, 2s, 4s, ... max 30s).
+//! Connects to `ws://{host}/ws`, receives tagged `WsMessage` JSON messages,
+//! and updates the reactive signals in the Leptos store. Supports three message
+//! types: `data_update` (full DB data), `build_line` (streaming build output),
+//! and `build_status` (build completion). Includes auto-reconnect with
+//! exponential backoff (1s, 2s, 4s, ... max 30s).
 
 use leptos::prelude::*;
 use serde::Deserialize;
@@ -13,41 +15,50 @@ use wasm_bindgen::prelude::*;
 use wasm_bindgen::JsCast;
 use web_sys::{CloseEvent, ErrorEvent, MessageEvent, WebSocket};
 
-use crate::client::store::ConnectionStatus;
-use crate::data::audit_db::AuditStats;
-use crate::data::contagion_db::ContagionStats;
-use crate::data::sorry_db::SorryStats;
+use crate::client::store::{BuildStatus, ConnectionStatus};
+use crate::data::audit_db::AuditDb;
+use crate::data::contagion_db::{ContagionDb, ContagionStats};
+use crate::data::proof_metrics_db::ProofMetrics;
+use crate::data::sorry_db::{SorryDb, SorryStats};
 
-/// Client-side mirror of the server's `ProjectData` for deserialization.
+/// Tagged WebSocket message envelope. Mirrors server's WsMessage enum.
 ///
-/// Uses the same field names as the server's `ProjectData` struct. The full
-/// DB types (SorryDb, ContagionDb, etc.) are in the shared `data` module
-/// which compiles for WASM since it only uses serde (no std::fs).
+/// Per T-02-01: serde validates `tag = "type"` against known variants;
+/// unknown variants are rejected by serde (Tampering mitigation).
+#[derive(Deserialize, Debug, Clone)]
+#[serde(tag = "type")]
+pub enum WsMessage {
+    /// Full project data update (sorry DB, contagion, audit, metrics).
+    #[serde(rename = "data_update")]
+    DataUpdate(ProjectDataMessage),
+    /// A single line of build output from `lake build`.
+    #[serde(rename = "build_line")]
+    BuildLine {
+        line: String,
+        stream: String,
+        timestamp: String,
+    },
+    /// Build completion status with error/warning counts.
+    #[serde(rename = "build_status")]
+    BuildStatus {
+        status: String,
+        errors: u32,
+        warnings: u32,
+    },
+}
+
+/// Full project data payload. Now carries full DB structs, not just stats.
+///
+/// The REST endpoint `/api/data` returns this directly (not wrapped in WsMessage),
+/// while WebSocket messages wrap it in `WsMessage::DataUpdate`.
 #[derive(Deserialize, Debug, Clone)]
 pub struct ProjectDataMessage {
-    pub sorry: Option<SorryDbMessage>,
-    pub contagion: Option<ContagionDbMessage>,
-    pub audit: Option<AuditDbMessage>,
+    pub sorry: Option<SorryDb>,
+    pub contagion: Option<ContagionDb>,
+    pub audit: Option<AuditDb>,
+    pub metrics: Option<ProofMetrics>,
     pub files_parsed: u32,
     pub last_updated: String,
-}
-
-/// Minimal sorry DB message -- we only need stats for signal updates.
-#[derive(Deserialize, Debug, Clone)]
-pub struct SorryDbMessage {
-    pub stats: SorryStats,
-}
-
-/// Minimal contagion DB message.
-#[derive(Deserialize, Debug, Clone)]
-pub struct ContagionDbMessage {
-    pub stats: ContagionStats,
-}
-
-/// Minimal audit DB message.
-#[derive(Deserialize, Debug, Clone)]
-pub struct AuditDbMessage {
-    pub stats: AuditStats,
 }
 
 /// Maximum reconnect delay in milliseconds (30 seconds).
@@ -68,14 +79,26 @@ pub fn connect_websocket() {
     connect_with_retry(0);
 }
 
+/// Maximum number of build output lines to keep in the signal.
+/// Per T-02-03: ring buffer prevents memory exhaustion from build flooding.
+const MAX_BUILD_LINES: usize = 5000;
+
 /// Internal: connect with retry count for exponential backoff.
 fn connect_with_retry(retry_count: u32) {
-    // Read signal accessors from context
+    // Read legacy signal accessors from context (backward compat with status bar)
     let sorry_signal = expect_context::<RwSignal<Option<SorryStats>>>();
     let contagion_signal = expect_context::<RwSignal<Option<ContagionStats>>>();
     let files_parsed_signal = expect_context::<RwSignal<u32>>();
     let last_updated_signal = expect_context::<RwSignal<String>>();
     let connection_signal = expect_context::<RwSignal<ConnectionStatus>>();
+
+    // Read full DB signal accessors (Phase 2 dashboard components)
+    let sorry_db_signal = expect_context::<RwSignal<Option<SorryDb>>>();
+    let contagion_db_signal = expect_context::<RwSignal<Option<ContagionDb>>>();
+    let audit_db_signal = expect_context::<RwSignal<Option<AuditDb>>>();
+    let metrics_signal = expect_context::<RwSignal<Option<ProofMetrics>>>();
+    let build_lines_signal = expect_context::<RwSignal<Vec<String>>>();
+    let build_status_signal = expect_context::<RwSignal<Option<BuildStatus>>>();
 
     // Determine WebSocket URL from current page location
     let ws_url = {
@@ -113,32 +136,41 @@ fn connect_with_retry(retry_count: u32) {
         onopen.forget(); // prevent closure from being dropped
     }
 
-    // onmessage: parse JSON and update signals
+    // onmessage: deserialize tagged WsMessage and update signals
     {
-        let sorry = sorry_signal;
-        let contagion = contagion_signal;
-        let files_parsed = files_parsed_signal;
-        let last_updated = last_updated_signal;
-
         let onmessage = Closure::<dyn FnMut(MessageEvent)>::new(move |event: MessageEvent| {
             if let Some(text) = event.data().as_string() {
-                match serde_json::from_str::<ProjectDataMessage>(&text) {
-                    Ok(data) => {
+                match serde_json::from_str::<WsMessage>(&text) {
+                    Ok(WsMessage::DataUpdate(data)) => {
                         log::debug!("Received data update: {} files parsed", data.files_parsed);
-
-                        // Update sorry stats
-                        if let Some(ref sorry_db) = data.sorry {
-                            sorry.set(Some(sorry_db.stats.clone()));
-                        }
-
-                        // Update contagion stats
-                        if let Some(ref contagion_db) = data.contagion {
-                            contagion.set(Some(contagion_db.stats.clone()));
-                        }
-
-                        // Update counts
-                        files_parsed.set(data.files_parsed);
-                        last_updated.set(data.last_updated.clone());
+                        apply_data_update(
+                            &data,
+                            sorry_signal,
+                            contagion_signal,
+                            files_parsed_signal,
+                            last_updated_signal,
+                            sorry_db_signal,
+                            contagion_db_signal,
+                            audit_db_signal,
+                            metrics_signal,
+                        );
+                    }
+                    Ok(WsMessage::BuildLine { line, .. }) => {
+                        // T-02-03: Cap at MAX_BUILD_LINES (ring buffer)
+                        build_lines_signal.update(|lines| {
+                            lines.push(line);
+                            if lines.len() > MAX_BUILD_LINES {
+                                let excess = lines.len() - MAX_BUILD_LINES;
+                                lines.drain(..excess);
+                            }
+                        });
+                    }
+                    Ok(WsMessage::BuildStatus { status, errors, warnings }) => {
+                        build_status_signal.set(Some(BuildStatus {
+                            status,
+                            errors,
+                            warnings,
+                        }));
                     }
                     Err(e) => {
                         log::warn!("Failed to parse WebSocket message: {}", e);
@@ -178,6 +210,39 @@ fn connect_with_retry(retry_count: u32) {
     }
 }
 
+/// Apply a data update to both legacy stats signals and full DB signals.
+///
+/// Shared between WebSocket `data_update` messages and REST initial data fetch.
+fn apply_data_update(
+    data: &ProjectDataMessage,
+    sorry_signal: RwSignal<Option<SorryStats>>,
+    contagion_signal: RwSignal<Option<ContagionStats>>,
+    files_parsed_signal: RwSignal<u32>,
+    last_updated_signal: RwSignal<String>,
+    sorry_db_signal: RwSignal<Option<SorryDb>>,
+    contagion_db_signal: RwSignal<Option<ContagionDb>>,
+    audit_db_signal: RwSignal<Option<AuditDb>>,
+    metrics_signal: RwSignal<Option<ProofMetrics>>,
+) {
+    // Update full DB signals (Phase 2 dashboard)
+    sorry_db_signal.set(data.sorry.clone());
+    contagion_db_signal.set(data.contagion.clone());
+    audit_db_signal.set(data.audit.clone());
+    metrics_signal.set(data.metrics.clone());
+
+    // Update legacy stats signals (backward compat with status bar)
+    if let Some(ref sorry_db) = data.sorry {
+        sorry_signal.set(Some(sorry_db.stats.clone()));
+    }
+    if let Some(ref contagion_db) = data.contagion {
+        contagion_signal.set(Some(contagion_db.stats.clone()));
+    }
+
+    // Update counts
+    files_parsed_signal.set(data.files_parsed);
+    last_updated_signal.set(data.last_updated.clone());
+}
+
 /// Schedule a reconnection attempt with exponential backoff.
 ///
 /// Delay: min(BASE * 2^retry_count, MAX_RECONNECT_DELAY_MS).
@@ -208,27 +273,37 @@ fn schedule_reconnect(retry_count: u32) {
 /// Fetch initial data from the REST API and update signals.
 ///
 /// Called once on app startup to populate signals before the WebSocket
-/// connects and starts receiving live updates.
+/// connects and starts receiving live updates. The REST endpoint returns
+/// raw `ProjectDataMessage` (NOT wrapped in WsMessage), so we deserialize
+/// directly and use `apply_data_update` to populate all signals.
 pub fn fetch_initial_data() {
+    // Legacy stats signals
     let sorry_signal = expect_context::<RwSignal<Option<SorryStats>>>();
     let contagion_signal = expect_context::<RwSignal<Option<ContagionStats>>>();
     let files_parsed_signal = expect_context::<RwSignal<u32>>();
     let last_updated_signal = expect_context::<RwSignal<String>>();
 
+    // Full DB signals (Phase 2)
+    let sorry_db_signal = expect_context::<RwSignal<Option<SorryDb>>>();
+    let contagion_db_signal = expect_context::<RwSignal<Option<ContagionDb>>>();
+    let audit_db_signal = expect_context::<RwSignal<Option<AuditDb>>>();
+    let metrics_signal = expect_context::<RwSignal<Option<ProofMetrics>>>();
+
     wasm_bindgen_futures::spawn_local(async move {
         match fetch_project_data().await {
             Ok(data) => {
                 log::info!("Initial data loaded: {} files parsed", data.files_parsed);
-
-                if let Some(ref sorry_db) = data.sorry {
-                    sorry_signal.set(Some(sorry_db.stats.clone()));
-                }
-                if let Some(ref contagion_db) = data.contagion {
-                    contagion_signal.set(Some(contagion_db.stats.clone()));
-                }
-
-                files_parsed_signal.set(data.files_parsed);
-                last_updated_signal.set(data.last_updated.clone());
+                apply_data_update(
+                    &data,
+                    sorry_signal,
+                    contagion_signal,
+                    files_parsed_signal,
+                    last_updated_signal,
+                    sorry_db_signal,
+                    contagion_db_signal,
+                    audit_db_signal,
+                    metrics_signal,
+                );
             }
             Err(e) => {
                 log::warn!("Failed to fetch initial data: {}", e);
