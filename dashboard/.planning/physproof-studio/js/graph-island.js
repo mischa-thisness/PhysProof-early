@@ -43,6 +43,10 @@ const ZOOM_OVERVIEW_MAX = 0.3;
 const ZOOM_MID_MAX = 0.65;
 const ZOOM_SCALE_EXTENT = [0.1, 4];
 
+// ===// Phase 4 accent colors
+const ACCENT_MAGENTA = "#ff00d4";
+const WARNING_COLOR = "#eab308";
+
 // ===// Global graph state
 let state = {
   svg: null,
@@ -54,6 +58,7 @@ let state = {
   layoutHeight: 0,
   nodesData: [],
   edgesData: [],
+  graphData: null,
   selectedNode: null,
   currentTransform: zoomIdentity,
   tooltipTimer: null,
@@ -65,6 +70,12 @@ let state = {
   minimapOffsetX: 0,
   minimapOffsetY: 0,
   keyboardHintTimer: null,
+  criticalPathActive: false,
+  criticalPathNodes: new Set(),
+  criticalPathEdges: new Set(),
+  contagionSource: null,
+  contagionInfected: new Set(),
+  mathlibVisible: false,
 };
 
 // ===// Callbacks registered by Rust via wasm-bindgen
@@ -625,6 +636,9 @@ export function updateGraphData(jsonStr) {
 
   if (!data.nodes || data.nodes.length === 0) return;
 
+  // Store raw graph data for overlay functions (Phase 4)
+  state.graphData = data;
+
   // Detect update type: status-only vs structural vs initial (D-18, D-19)
   var oldNames = new Set(state.nodesData.map(function(n) { return n.name; }));
   var newNames = new Set(data.nodes.map(function(n) { return n.name; }));
@@ -1164,6 +1178,22 @@ function renderGraph() {
         .attr("class", "node-shape")
         .attr("points", hexagonPoints(size));
     }
+
+    // Contagion badge (D-12): warning icon on poisoned nodes
+    if (d.tags && d.tags.indexOf("contagion-poisoned") !== -1) {
+      var badgeG = g.append("g")
+        .attr("class", "contagion-badge")
+        .attr("transform", "translate(" + (size / 2 - 4) + "," + (-size / 2 - 4) + ")");
+      badgeG.append("circle")
+        .attr("r", 6)
+        .attr("fill", WARNING_COLOR);
+      badgeG.append("text")
+        .attr("text-anchor", "middle")
+        .attr("dominant-baseline", "central")
+        .attr("font-size", "8px")
+        .attr("fill", SURFACE_VOID)
+        .text("\u26A0");
+    }
   });
 
   // Merge (enter + update)
@@ -1523,4 +1553,289 @@ export function focusNode(nodeName) {
 
   state.svg.transition().duration(300)
     .call(state.zoomBehavior.transform, transform);
+}
+
+// ===// Toggle critical path overlay (D-09, D-10)
+export function setCriticalPath(visible) {
+  if (!state.graphGroup) return;
+
+  state.criticalPathActive = visible;
+  state.criticalPathNodes.clear();
+  state.criticalPathEdges.clear();
+
+  var edgesGroup = state.graphGroup.select(".edges-group");
+  var nodesGroup = state.graphGroup.select(".nodes-group");
+
+  if (visible && state.graphData && state.graphData.critical_paths) {
+    // Build critical path node and edge sets
+    var paths = state.graphData.critical_paths;
+    var ymTargets = new Set();
+    for (var i = 0; i < paths.length; i++) {
+      var path = paths[i];
+      for (var j = 0; j < path.length; j++) {
+        state.criticalPathNodes.add(path[j]);
+        if (j + 1 < path.length) {
+          state.criticalPathEdges.add(path[j] + "->" + path[j + 1]);
+        }
+      }
+      if (path.length > 0) {
+        ymTargets.add(path[path.length - 1]);
+      }
+    }
+
+    // Highlight critical path edges in magenta
+    edgesGroup.selectAll("path")
+      .transition().duration(300)
+      .attr("stroke", function() {
+        var source = select(this).attr("data-source");
+        var target = select(this).attr("data-target");
+        var ek = source + "->" + target;
+        var rk = target + "->" + source;
+        if (state.criticalPathEdges.has(ek) || state.criticalPathEdges.has(rk)) {
+          return ACCENT_MAGENTA;
+        }
+        return EDGE_COLOR;
+      })
+      .attr("stroke-width", function() {
+        var source = select(this).attr("data-source");
+        var target = select(this).attr("data-target");
+        var ek = source + "->" + target;
+        var rk = target + "->" + source;
+        if (state.criticalPathEdges.has(ek) || state.criticalPathEdges.has(rk)) {
+          return 2.5;
+        }
+        return 1;
+      });
+
+    // Add magenta outer ring on path nodes, persistent glow on YM targets
+    nodesGroup.selectAll(".node-group").each(function(d) {
+      var g = select(this);
+      // Remove any existing critical path ring
+      g.select(".critical-path-ring").remove();
+
+      if (state.criticalPathNodes.has(d.name)) {
+        var size = getNodeSize(d.dependent_count);
+        var ringRadius = size / 2 + 3;
+        var ring = g.insert("circle", ":first-child")
+          .attr("class", "critical-path-ring")
+          .attr("r", ringRadius)
+          .attr("fill", "none")
+          .attr("stroke", ACCENT_MAGENTA)
+          .attr("stroke-width", 3)
+          .attr("opacity", 0);
+
+        ring.transition().duration(300)
+          .attr("opacity", ymTargets.has(d.name) ? 0.8 : 0.6);
+      }
+    });
+  } else {
+    // Remove critical path overlay
+    edgesGroup.selectAll("path")
+      .transition().duration(200)
+      .attr("stroke", function() {
+        // Restore based on selection state if active
+        if (state.selectedNode) {
+          var source = select(this).attr("data-source");
+          var target = select(this).attr("data-target");
+          if (source === state.selectedNode || target === state.selectedNode) return ACCENT_CYAN;
+        }
+        return EDGE_COLOR;
+      })
+      .attr("stroke-width", function() {
+        if (state.selectedNode) {
+          var source = select(this).attr("data-source");
+          var target = select(this).attr("data-target");
+          if (source === state.selectedNode || target === state.selectedNode) return 2;
+        }
+        return 1;
+      });
+
+    nodesGroup.selectAll(".critical-path-ring")
+      .transition().duration(200)
+      .attr("opacity", 0)
+      .remove();
+  }
+}
+
+// ===// Highlight contagion infection chain (D-13)
+export function highlightContagion(sourceNodeName) {
+  if (!state.graphGroup) return;
+
+  var nodesGroup = state.graphGroup.select(".nodes-group");
+  var edgesGroup = state.graphGroup.select(".edges-group");
+  var labelsGroup = state.graphGroup.select(".labels-group");
+
+  state.contagionSource = sourceNodeName;
+  state.contagionInfected.clear();
+
+  if (!sourceNodeName) {
+    // Clear contagion overlay -- restore normal opacity
+    nodesGroup.selectAll(".node-group")
+      .transition().duration(200)
+      .style("opacity", "1");
+
+    nodesGroup.selectAll(".contagion-highlight-ring").remove();
+
+    labelsGroup.selectAll("text")
+      .transition().duration(200)
+      .style("opacity", "1");
+
+    edgesGroup.selectAll("path")
+      .transition().duration(200)
+      .attr("stroke", EDGE_COLOR)
+      .attr("stroke-width", 1)
+      .style("opacity", null);
+    return;
+  }
+
+  // Find all infected nodes
+  for (var i = 0; i < state.nodesData.length; i++) {
+    var node = state.nodesData[i];
+    if (node.contagion_source === sourceNodeName) {
+      state.contagionInfected.add(node.name);
+    }
+  }
+
+  // Dim non-infected nodes, highlight source and infected
+  nodesGroup.selectAll(".node-group").each(function(d) {
+    var g = select(this);
+    g.select(".contagion-highlight-ring").remove();
+
+    if (d.name === sourceNodeName) {
+      g.transition().duration(200).style("opacity", "1");
+      var size = getNodeSize(d.dependent_count);
+      g.insert("circle", ":first-child")
+        .attr("class", "contagion-highlight-ring")
+        .attr("r", size / 2 + 3)
+        .attr("fill", "none")
+        .attr("stroke", STATUS_COLORS.blocked)
+        .attr("stroke-width", 3)
+        .attr("opacity", 0.6);
+    } else if (state.contagionInfected.has(d.name)) {
+      g.transition().duration(200).style("opacity", "1");
+      var sizeI = getNodeSize(d.dependent_count);
+      g.insert("circle", ":first-child")
+        .attr("class", "contagion-highlight-ring")
+        .attr("r", sizeI / 2 + 2)
+        .attr("fill", "none")
+        .attr("stroke", WARNING_COLOR)
+        .attr("stroke-width", 2)
+        .attr("opacity", 0.7);
+    } else {
+      g.transition().duration(200).style("opacity", "0.2");
+    }
+  });
+
+  labelsGroup.selectAll("text")
+    .transition().duration(200)
+    .style("opacity", function() {
+      var name = select(this).attr("data-name");
+      return (name === sourceNodeName || state.contagionInfected.has(name)) ? "1" : "0.2";
+    });
+
+  // Highlight infection chain edges
+  edgesGroup.selectAll("path")
+    .transition().duration(200)
+    .attr("stroke", function() {
+      var src = select(this).attr("data-source");
+      var tgt = select(this).attr("data-target");
+      if ((src === sourceNodeName || state.contagionInfected.has(src)) &&
+          state.contagionInfected.has(tgt)) {
+        return WARNING_COLOR;
+      }
+      return EDGE_COLOR;
+    })
+    .attr("stroke-width", function() {
+      var src = select(this).attr("data-source");
+      var tgt = select(this).attr("data-target");
+      if ((src === sourceNodeName || state.contagionInfected.has(src)) &&
+          state.contagionInfected.has(tgt)) {
+        return 2;
+      }
+      return 1;
+    })
+    .style("opacity", function() {
+      var src = select(this).attr("data-source");
+      var tgt = select(this).attr("data-target");
+      if (src === sourceNodeName || state.contagionInfected.has(src) ||
+          tgt === sourceNodeName || state.contagionInfected.has(tgt)) {
+        return "0.8";
+      }
+      return "0.1";
+    });
+}
+
+// ===// Toggle Mathlib node visibility (D-06, D-07)
+export function setMathlib(visible) {
+  if (!state.graphGroup) return;
+
+  state.mathlibVisible = visible;
+
+  var nodesGroup = state.graphGroup.select(".nodes-group");
+  var edgesGroup = state.graphGroup.select(".edges-group");
+  var labelsGroup = state.graphGroup.select(".labels-group");
+
+  if (visible) {
+    // Show Mathlib nodes with muted style
+    nodesGroup.selectAll(".node-group")
+      .filter(function(d) { return d.is_mathlib; })
+      .transition().duration(200)
+      .style("opacity", "0.4")
+      .style("display", null);
+
+    nodesGroup.selectAll(".node-group")
+      .filter(function(d) { return d.is_mathlib; })
+      .select(".node-shape")
+      .style("fill", "#666666");
+
+    labelsGroup.selectAll("text")
+      .filter(function() {
+        var name = select(this).attr("data-name");
+        return state.nodesData.some(function(n) { return n.name === name && n.is_mathlib; });
+      })
+      .transition().duration(200)
+      .style("opacity", "0.4")
+      .attr("fill", TEXT_DIM);
+
+    // Show Mathlib edges at 20% opacity
+    edgesGroup.selectAll("path")
+      .filter(function() {
+        var src = select(this).attr("data-source");
+        var tgt = select(this).attr("data-target");
+        return state.nodesData.some(function(n) {
+          return (n.name === src || n.name === tgt) && n.is_mathlib;
+        });
+      })
+      .transition().duration(200)
+      .style("opacity", "0.2")
+      .style("display", null);
+  } else {
+    // Hide Mathlib nodes and edges
+    nodesGroup.selectAll(".node-group")
+      .filter(function(d) { return d.is_mathlib; })
+      .transition().duration(200)
+      .style("opacity", "0")
+      .on("end", function() { select(this).style("display", "none"); });
+
+    labelsGroup.selectAll("text")
+      .filter(function() {
+        var name = select(this).attr("data-name");
+        return state.nodesData.some(function(n) { return n.name === name && n.is_mathlib; });
+      })
+      .transition().duration(200)
+      .style("opacity", "0")
+      .on("end", function() { select(this).style("display", "none"); });
+
+    edgesGroup.selectAll("path")
+      .filter(function() {
+        var src = select(this).attr("data-source");
+        var tgt = select(this).attr("data-target");
+        return state.nodesData.some(function(n) {
+          return (n.name === src || n.name === tgt) && n.is_mathlib;
+        });
+      })
+      .transition().duration(200)
+      .style("opacity", "0")
+      .on("end", function() { select(this).style("display", "none"); });
+  }
 }

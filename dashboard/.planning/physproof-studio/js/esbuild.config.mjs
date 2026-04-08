@@ -2,19 +2,32 @@ import { build } from "esbuild";
 
 const isWatch = process.argv.includes("--watch");
 
-const config = {
-  entryPoints: ["./graph-island.js"],
-  bundle: true,
-  format: "iife",
-  globalName: "GraphIsland",
-  outfile: "./dist/graph-island.bundle.js",
-  minify: !isWatch,
-  sourcemap: isWatch,
-};
+const configs = [
+  {
+    entryPoints: ["./graph-island.js"],
+    bundle: true,
+    format: "iife",
+    globalName: "GraphIsland",
+    outfile: "./dist/graph-island.bundle.js",
+    minify: !isWatch,
+    sourcemap: isWatch,
+  },
+  {
+    entryPoints: ["./graph-3d-island.js"],
+    bundle: true,
+    format: "iife",
+    globalName: "GraphIsland3D",
+    outfile: "./dist/graph-3d-island.bundle.js",
+    minify: !isWatch,
+    sourcemap: isWatch,
+  },
+];
 
-if (isWatch) {
-  const ctx = await (await import("esbuild")).context(config);
-  await ctx.watch();
-} else {
-  await build(config);
+for (const config of configs) {
+  if (isWatch) {
+    const ctx = await (await import("esbuild")).context(config);
+    await ctx.watch();
+  } else {
+    await build(config);
+  }
 }
