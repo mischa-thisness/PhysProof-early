@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-07T19:32:03.601934",
+  "generated": "2026-04-07T20:24:11.474880",
   "stats": {
     "total": 117,
     "total_sorry_tokens": 153,
@@ -3696,8 +3696,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "calibration_source": "session 152"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
@@ -6232,8 +6231,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "calibration_source": "session 148"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -9327,7 +9325,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 188,
+      "line": 184,
       "name": "theorem generalized_pair_verified",
       "kind": "theorem",
       "decl_name": "generalized_pair_verified",
@@ -9356,14 +9354,14 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 237,
+      "line": 244,
       "name": "theorem suffix_independence_verified",
       "kind": "theorem",
       "decl_name": "suffix_independence_verified",
       "status": "open",
       "difficulty": "unknown",
       "sorry_count": 1,
-      "description": "",
+      "description": "Computational check: for all 256 byte0 values and all 31 starting positions k, the \"worst case\" tail (1 at k, 255s after) gives the same BF output as canonical. 7,936 cases (256 \u00d7 31).",
       "strategy": "",
       "reference": "",
       "estimated_lines": 0,
@@ -9385,7 +9383,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 272,
+      "line": 286,
       "name": "theorem bitmap_nonzero_any_tail",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_any_tail",
@@ -12932,8 +12930,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "calibration_source": "session 73"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
@@ -19644,8 +19641,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "calibration_source": "session 83"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
@@ -23237,8 +23233,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "calibration_source": "session 150"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
@@ -25129,8 +25124,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "calibration_source": "session 67"
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -34007,5 +34001,8 @@
       "status": "done",
       "sorry_count": 0
     }
-  ]
+  ],
+  "meta": {
+    "vacuous_count": 430
+  }
 }

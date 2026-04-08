@@ -141,7 +141,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-07T17:10:50-06:00 -->
+<!-- Last updated: 2026-04-07T20:24:11-06:00 -->
 
 ## Current Project State
 
@@ -149,14 +149,15 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 118
-- Done: 541 (genuine proofs)
+- Open: 117
+- Done: 545 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 116
+- Ready: 115
 - Blocked: 0
 - Stuck: 2
 
 ### Recently Proven
+- `stepApprox_eq_of_proj_Ico_eq` — session 157
 - `poincareAction` — session 155
 - `vacuum_invariant` — session 155
 - `spectralCondition` — session 155
@@ -168,15 +169,11 @@ Build completed successfully.
 - `multiStepSimulation` — session 153
 - `brainfuck_simulates_register_machine_from_zero` — session 153
 - `spectralMeasure_unique` — session 153
-- `hS_mono` — session 153
 
 ### Sessions Completed
-       156 sessions
+       158 sessions
 
 ### Next Priority
-Top 3 proof targets
-  Total: 111 open | 541 done | 2 stuck
- → 1. def pathVelocity
-      PhysProof/Geometry/FiberBundle/Connection.lean:518
-      Difficulty: medium  |  Unblocks: 3  |  Attempts: 0  |  Audit: true-fields:1
-      Strategy: Define as mfderiv (fun s => σ s) t applied to the unit tangent of [0,1]
+1. **Prove inner CauchySeq for stepApprox_convergence** (PVMIntegration.lean:549) — The ONE remaining sorry in the spectral convergence proof. Needs L^2(scalar PVM measure) dominated convergence. Strategy: connect stepFun to Mathlib's conditional expectation, use `Submartingale.exists_ae_tendsto_of_bdd` for a.e. convergence, `tendsto_integral_of_dominated_convergence` for L^2, Pythagorean identity for Hilbert space norm. Hard, ~150 lines.
+
+2. **GapCorrectnessComputation algebraic proof** — Prove
