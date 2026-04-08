@@ -38,6 +38,24 @@ gives the same gap as a ComputableReal — a program that produces rational
 approximations converging to the true gap.
 -/
 
+/- NARRATIVE
+This file bridges abstract spectral theory and concrete computation by showing that
+eigenvalues of Hermitian matrices with rational entries are computable to arbitrary
+precision. The core infrastructure implements bisection on the characteristic polynomial:
+Gershgorin disc bounds bracket all eigenvalues, the Sturm-sequence sign-change count
+(via leading principal minors) determines how many eigenvalues lie below a given threshold,
+and iterated bisection refines the i-th eigenvalue to precision 1/(2*(k+1)). The result is
+a ComputableReal for each eigenvalue and, crucially, for the spectral gap -- the difference
+between the two smallest eigenvalues. This connects BandGap.lean's noncomputable spectral
+gap (proved via Mathlib's eigenvalues) to the computable world: the same gap, but now as a
+program producing rational approximations. Downstream, this feeds into PredictionEquivalence.lean's
+capstone theorem that every physical prediction about a finite-dimensional system is computable,
+and into the BF gap detector pipeline where the computable gap rounds to a FiniteSpectrum for
+discrete decision. The truncation_eigenvalue_bound lemma (Courant-Fischer min-max) controls the
+error introduced when a truncated finite-dimensional Hamiltonian approximates an infinite-dimensional
+operator, connecting finite computation to the full continuum theory.
+-/
+
 /- REFERENCES
 PAPER: Yap, Fundamental Problems of Algorithmic Algebra (2000), Ch. 6
   url: https://doi.org/10.5860/choice.38-1000

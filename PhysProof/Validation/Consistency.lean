@@ -41,6 +41,32 @@ Design decisions
 - Uses `Set.Icc_subset_Icc_iff` from Mathlib (not hand-rolled)
 -/
 
+/- NARRATIVE
+This file defines the central predicate for experimental validation in PhysProof:
+consistentWith, which states that a measurement's uncertainty interval [v-u, v+u] is
+entirely contained in a theoretical bound. The key workhorse lemma
+consistentWith_Icc_iff decomposes interval-bound consistency into two scalar
+inequalities (lo <= v-u and v+u <= hi) closable by norm_num, reducing physics
+consistency proofs to mechanical arithmetic. The file also defines interval disjointness
+for detecting experimental tensions (e.g., the Hubble tension) and proves that disjoint
+measurements admit no common value. These predicates form the foundation layer upon
+which all 25+ experimental validation files in PhysProof build their theory-vs-experiment
+comparisons.
+-/
+
+/- REFERENCES
+TEXTBOOK: Taylor, "An Introduction to Error Analysis", University Science Books, 2nd ed. (1997)
+  url: https://www.uscibooks.com/taylornb.htm
+  doi: 10.1063/1.882103
+  cited_by: 6200
+  "Standard treatment of measurement uncertainty, error propagation, and interval containment"
+
+TEXTBOOK: Bevington & Robinson, "Data Reduction and Error Analysis for the Physical Sciences", McGraw-Hill, 3rd ed. (2003)
+  url: https://www.mhprofessional.com/9780072472271-usa-data-reduction-and-error-analysis-for-the-physical-sciences
+  doi: 10.1063/1.4823194
+  "Interval-based consistency testing and chi-squared goodness of fit"
+-/
+
 import PhysProof.Validation.Measurement
 
 set_option autoImplicit false

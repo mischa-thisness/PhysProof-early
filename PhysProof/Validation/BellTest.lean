@@ -113,6 +113,51 @@ The Bell test showcase establishes the pattern: encode experimental data as
 alternative theories. The same architecture applies to glueball mass measurements.
 -/
 
+/- NARRATIVE
+This file encodes four landmark Bell test experiments spanning 33 years (Aspect 1982,
+Hensen 2015, Giustina 2015, Shalm 2015) and formally proves each is consistent with
+quantum mechanics (Tsirelson bound S <= 2*sqrt(2)) while violating local hidden variable
+models (CHSH bound S <= 2). The comparison against the irrational Tsirelson bound uses
+the squaring trick: q <= 2*sqrt(2) iff q^2 <= 8, converting the irrational comparison
+to a rational one dischargeable by norm_num. The three 2015 experiments simultaneously
+closed the locality, detection, and freedom-of-choice loopholes, making them the
+definitive experimental refutation of local realism. This is the foundational empirical
+fact for Wheeler's "It from Bit" thesis formalized elsewhere in PhysProof: nature's
+correlations exceed any classical information-theoretic bound.
+-/
+
+/- REFERENCES
+PAPER: Aspect, Dalibard & Roger, "Experimental Realization of Einstein-Podolsky-Rosen-Bohm Gedankenexperiment", Phys. Rev. Lett. 49, 1804 (1982)
+  url: https://doi.org/10.1103/PhysRevLett.49.1804
+  doi: 10.1103/PhysRevLett.49.1804
+  cited_by: 4300
+  "First convincing CHSH violation: S = 2.70 +-0.015"
+
+PAPER: Hensen et al., "Loophole-free Bell inequality violation using electron spins", Nature 526, 682 (2015)
+  url: https://doi.org/10.1038/nature15759
+  doi: 10.1038/nature15759
+  cited_by: 1600
+  "First loophole-free Bell test: S = 2.42 +-0.20 over 1.3 km"
+
+PAPER: Giustina et al., "Significant-Loophole-Free Test of Bell's Theorem with Entangled Photons", Phys. Rev. Lett. 115, 250401 (2015)
+  url: https://doi.org/10.1103/PhysRevLett.115.250401
+  doi: 10.1103/PhysRevLett.115.250401
+  cited_by: 1100
+  "Loophole-free photonic Bell test: S = 2.36 +-0.10"
+
+PAPER: Shalm et al., "Strong Loophole-Free Test of Local Realism", Phys. Rev. Lett. 115, 250402 (2015)
+  url: https://doi.org/10.1103/PhysRevLett.115.250402
+  doi: 10.1103/PhysRevLett.115.250402
+  cited_by: 950
+  "NIST loophole-free Bell test: S = 2.37 +-0.09"
+
+PAPER: Clauser, Horne, Shimony & Holt, "Proposed Experiment to Test Local Hidden-Variable Theories", Phys. Rev. Lett. 23, 880 (1969)
+  url: https://doi.org/10.1103/PhysRevLett.23.880
+  doi: 10.1103/PhysRevLett.23.880
+  cited_by: 8700
+  "Original CHSH inequality: |S| <= 2 for any local hidden variable model"
+-/
+
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.Quantum.BellTheorem

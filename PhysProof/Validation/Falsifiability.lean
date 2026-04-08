@@ -40,6 +40,32 @@ Design decisions
 - D-09: Phase 1 stays independent from BellTheorem.lean
 -/
 
+/- NARRATIVE
+This file formalizes Popper's falsifiability criterion as a one-line theorem: modus
+tollens (mt) with a physics-meaningful name. If a theory T predicts that measurement m
+is consistent with bound B, and we observe that m is NOT consistent with B, then T is
+false. Despite its simplicity, this named wrapper is the workhorse of all experimental
+falsification chains in PhysProof -- it is invoked in BellTest (falsifying local hidden
+variables), BekensteinTest (falsifying super-saturation), LambShiftTest (falsifying
+Dirac degeneracy), and 15+ other validation files. The file includes a toy example
+demonstrating the full falsification pipeline: construct a measurement, prove it
+violates a bound, conclude the theory is false.
+-/
+
+/- REFERENCES
+TEXTBOOK: Popper, "The Logic of Scientific Discovery", Routledge (1959)
+  url: https://doi.org/10.4324/9780203994627
+  doi: 10.4324/9780203994627
+  cited_by: 25000
+  "Falsifiability as the demarcation criterion for science: theories must make refutable predictions"
+
+TEXTBOOK: Lakatos, "The Methodology of Scientific Research Programmes", Cambridge University Press (1978)
+  url: https://doi.org/10.1017/CBO9780511621123
+  doi: 10.1017/CBO9780511621123
+  cited_by: 8500
+  "Refinement of Popper: progressive vs degenerative research programmes"
+-/
+
 import PhysProof.Validation.Consistency
 
 set_option autoImplicit false

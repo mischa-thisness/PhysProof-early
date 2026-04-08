@@ -35,6 +35,17 @@ CompactSimpleLieGroup instances for SU(n) and SO(n).
 * `SOSimple` -- SO(n) is compact simple for n >= 3 (n /= 4)
 -/
 
+/- NARRATIVE
+Path-connectivity of SO(n) and simplicity of SO(3) are structural prerequisites for
+the Yang-Mills mass gap theorem, which quantifies over all compact simple Lie groups.
+SO(n) connectivity is proved by induction on n using Givens rotation factorization:
+any rotation can be decomposed into a product of rotations in coordinate planes,
+each continuously deformable to the identity. SO(3) simplicity uses eigenvalue
+analysis of 3x3 orthogonal matrices and the density of conjugacy classes. These
+results feed into the CompactSimpleLieGroup classification, which gates access to
+the mass gap theorem for both the SU(n) and SO(n) families.
+-/
+
 /- REFERENCES
 PAPER: Hall, Lie Groups, Cor. 3.47
   url: https://doi.org/10.1007/978-0-387-21554-9_1

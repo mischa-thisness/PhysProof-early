@@ -15,6 +15,18 @@ links:
   - Surya, The causal set approach 2019 | https://doi.org/10.1007/s41114-019-0023-1 | paper
   - Dowker, Causal sets and the deep structure of spacetime | https://arxiv.org/abs/gr-qc/0508109 | paper
 -/
+/- NARRATIVE
+The Benincasa-Dowker action assigns a real number to any finite causal set, serving as the
+discrete analog of the Einstein-Hilbert action. It sums over all causally related pairs,
+weighting by fixed combinatorial coefficients C_k^{(d)} times the count of k-element
+subsets of the open causal interval between each pair. The key result is that in the
+continuum limit (Poisson sprinkling at density rho), the expected value of S_BD converges
+to the integral of the scalar curvature -- giving causal sets their dynamics via the path
+integral Z = sum_C exp(i*S_BD). This file defines the open causal interval counting, the
+exact 2D BD coefficients (C_0=2, C_1=-8, C_2=8), the general-dimension coefficients (as
+a sorry for d != 2), and the full Benincasa-Dowker action with its continuum limit
+statement.
+-/
 /- REFERENCES
 PAPER: Benincasa & Dowker, "The Scalar Curvature of a Causal Set", Phys. Rev. Lett. 104 (2010) 181301
   url: https://arxiv.org/abs/1001.2725

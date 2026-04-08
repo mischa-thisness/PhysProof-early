@@ -37,6 +37,37 @@ This is the primary strategy for the Millennium Prize: establish the mass gap
 on the lattice (computable, finite-dimensional), then take the limit.
 -/
 
+/- NARRATIVE
+The lattice-to-continuum limit is the central technical challenge of the constructive
+QFT approach to Yang-Mills: proving that the spectral gap of the transfer matrix
+persists as the lattice spacing a vanishes. On a finite lattice, the transfer matrix
+has discrete spectrum with a computable gap Delta(a). The question is whether
+lim_{a->0} Delta(a) > 0. This requires uniform lower bounds on Delta(a) independent
+of a (from cluster expansion), commutativity of the thermodynamic limit L -> infinity
+with a -> 0, and Osterwalder-Schrader reconstruction giving a Wightman theory with
+gap >= Delta. This file states the key theorem connecting lattice gap bounds to the
+continuum Yang-Mills mass gap, formalizing the primary Millennium Prize strategy.
+-/
+
+/- REFERENCES
+PAPER: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View, Ch. 19
+  url: https://doi.org/10.1007/978-1-4612-4728-9
+  doi: 10.1007/978-1-4612-4728-9
+  cited_by: 2400
+  "Definitive treatment of constructive QFT continuum limits"
+
+PAPER: Balaban, "Ultraviolet Stability in Field Theory", Commun. Math. Phys. 95 (1984) 17
+  url: https://doi.org/10.1007/BF01215223
+  doi: 10.1007/BF01215223
+  cited_by: 180
+  "First paper in the Balaban program for rigorous 4D YM UV stability"
+
+PAPER: Jaffe & Witten, "Quantum Yang-Mills Theory", Clay Prize Problem Statement (2000)
+  url: https://www.claymath.org/millennium/yang-mills-the-maths-gap/
+  cited_by: 500
+  "Official statement of the mass gap problem requiring continuum limit existence"
+-/
+
 import PhysProof.Physics.QFT.Constructive.LatticeGaugeTheory
 import PhysProof.Physics.QFT.Constructive.ContinuumLimit
 

@@ -52,6 +52,43 @@ For PhysProof, this is the formal kill shot against interpreting Wheeler's
 "It from Bit" as a hidden variable theory. The "bit" in "It from Bit" is
 a quantum measurement outcome (Born rule), not a pre-existing classical value.
 -/
+/- NARRATIVE
+Bell's theorem is the most experimentally tested no-go result in all of physics: no
+local hidden variable model can reproduce the correlations predicted by quantum mechanics.
+This file provides a complete Lean 4 formalization, from the definition of
+LocalHiddenVariableModel through the CHSH inequality (S <= 2 for any LHV model), the
+quantum violation (S = 2*sqrt(2) for optimal singlet-state measurements), Tsirelson's
+bound establishing 2*sqrt(2) = sqrt(8) > 2, and finally Bell's theorem itself as a
+negation of the existence of a matching LHV model. For PhysProof, this is essential: it
+proves that Wheeler's "bits" cannot be pre-existing classical values but must be quantum
+measurement outcomes, defending the It from Bit thesis against naive hidden-variable
+interpretations.
+-/
+/- REFERENCES
+PAPER: Bell, "On the Einstein Podolsky Rosen Paradox", Physics Physique Fizika 1 (1964) 195-200
+  url: https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195
+  doi: 10.1103/PhysicsPhysiqueFizika.1.195
+  cited_by: 12000
+  "The original Bell inequality -- no local hidden variable theory reproduces QM"
+
+PAPER: Clauser, Horne, Shimony, Holt, "Proposed Experiment to Test Local Hidden-Variable Theories", Phys. Rev. Lett. 23 (1969) 880-884
+  url: https://doi.org/10.1103/PhysRevLett.23.880
+  doi: 10.1103/PhysRevLett.23.880
+  cited_by: 8000
+  "The CHSH inequality -- the experimentally testable form of Bell's theorem"
+
+PAPER: Tsirelson, "Quantum generalizations of Bell's inequality", Lett. Math. Phys. 4 (1980) 93-100
+  url: https://doi.org/10.1007/BF00417500
+  doi: 10.1007/BF00417500
+  cited_by: 1500
+  "The Tsirelson bound 2*sqrt(2) -- maximum quantum violation of CHSH"
+
+PAPER: Hensen et al., "Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres", Nature 526 (2015) 682-686
+  url: https://doi.org/10.1038/nature15759
+  doi: 10.1038/nature15759
+  cited_by: 2000
+  "First loophole-free experimental violation of Bell's inequality"
+-/
 
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Measure.MeasureSpace

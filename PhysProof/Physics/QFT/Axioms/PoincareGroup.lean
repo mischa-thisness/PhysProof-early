@@ -57,6 +57,18 @@ while half-integer-spin representations require the double cover SL(2,C).
 * `PhysProof.PoincareRep` -- unitary representation on Hilbert space
 -/
 
+/- NARRATIVE
+The Poincare group ISO(1,3) is the 10-dimensional symmetry group of Minkowski
+spacetime, consisting of translations (4 parameters) and Lorentz transformations
+(6 parameters: 3 boosts + 3 rotations). Through Wigner's classification (1939),
+every elementary particle corresponds to an irreducible unitary representation of
+this group, labeled by mass m >= 0 and spin s. The Wightman axioms require a
+strongly continuous unitary representation U(a, Lambda) on the Hilbert space,
+with the spectral condition (positive energy) stated via the translation generators.
+The universal cover uses SL(2,C) rather than SO+(1,3) because half-integer spin
+representations require the double cover, connecting to the spin-statistics theorem.
+-/
+
 /- REFERENCES
 PAPER: [Weinberg, The Quantum Theory of Fields, Vol 1](https://doi.org/10.1017/CBO9781139644167)
   url: https://doi.org/10.1017/CBO9781139644167

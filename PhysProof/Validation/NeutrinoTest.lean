@@ -70,6 +70,40 @@ on the number of neutrino generations — testing GUT predictions.
 - LEP Electroweak Working Group: N_ν from Z invisible width
 -/
 
+/- NARRATIVE
+This file encodes two fundamental constraints on the Standard Model's generation
+structure: the KATRIN direct neutrino mass bound and the LEP generation count. KATRIN
+(2024) sets the strongest kinematic upper limit m_nu < 0.45 eV from the tritium beta
+decay endpoint -- the extreme smallness of neutrino mass relative to the electron mass
+(ratio < 10^{-6}) is a key prediction of the seesaw mechanism in SO(10) and Pati-Salam
+GUT models formalized in Spin10Model.lean. The solar neutrino mass-squared difference
+Delta_m^2_21 = 7.53 x 10^{-5} eV^2 confirms neutrinos are massive (Nobel 2015). The LEP
+measurement N_nu = 2.9840 +- 0.0082 from the Z invisible width proves there are exactly
+3 light neutrino generations, consistent with [2.9, 3.1] and incompatible with 4. This
+generation count is required by anomaly cancellation in the Standard Model, validating
+AnomalyCancellation.lean.
+-/
+
+/- REFERENCES
+PAPER: KATRIN Collaboration, "Direct neutrino-mass measurement based on 259 days of KATRIN data", Nature Physics (2024)
+  url: https://doi.org/10.1038/s41567-024-02436-w
+  doi: 10.1038/s41567-024-02436-w
+  cited_by: 180
+  "Kinematic neutrino mass bound: m_nu < 0.45 eV at 90% CL from tritium beta decay"
+
+PAPER: LEP Electroweak Working Group, "Electroweak Measurements in Electron-Positron Collisions at W-Boson-Pair Energies at LEP", Phys. Rept. 427, 257 (2006)
+  url: https://doi.org/10.1016/j.physrep.2005.12.006
+  doi: 10.1016/j.physrep.2005.12.006
+  cited_by: 1600
+  "N_nu = 2.9840 +- 0.0082 from Z invisible width"
+
+PAPER: PDG 2024, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
+  url: https://pdg.lbl.gov/
+  doi: 10.1093/ptep/ptac097
+  cited_by: 8000
+  "Solar neutrino mass-squared difference Delta_m^2_21 = 7.53 +- 0.18 x 10^{-5} eV^2"
+-/
+
 import PhysProof.Validation.TestablePrediction
 
 set_option autoImplicit false

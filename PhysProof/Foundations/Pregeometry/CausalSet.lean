@@ -18,6 +18,42 @@ links:
   - Malament's theorem 1977 | https://doi.org/10.1063/1.523436 | paper
   - Mathlib LocallyFiniteOrder | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Defs.html | mathlib
 -/
+/- NARRATIVE
+Causal set theory is the most minimal pregeometric proposal: spacetime is nothing more
+than a locally finite partial order. The order relation encodes causality, and local
+finiteness encodes Planck-scale discreteness. By the Hawking-King-McCarthy and Malament
+theorems, the causal order of a spacetime determines its conformal geometry, and adding
+the volume information from element counting (one element per Planck volume) determines
+the full Lorentzian metric. This file provides the foundational definitions -- CausalSet,
+causal intervals, chains, antichains, and volume counting -- on which all other
+pregeometry modules depend. The connection to Wheeler's It from Bit is direct: each
+causal relation x <= y is a single bit, and the totality of these bits IS the spacetime.
+-/
+/- REFERENCES
+PAPER: Bombelli, Lee, Meyer, Sorkin, "Space-time as a causal set", Phys. Rev. Lett. 59 (1987) 521-524
+  url: https://doi.org/10.1103/PhysRevLett.59.521
+  doi: 10.1103/PhysRevLett.59.521
+  cited_by: 1400
+  "Foundational paper proposing causal sets as the discrete substructure of spacetime"
+
+PAPER: Malament, "The class of continuous timelike curves determines the topology of spacetime", J. Math. Phys. 18 (1977) 1399-1404
+  url: https://doi.org/10.1063/1.523436
+  doi: 10.1063/1.523436
+  cited_by: 350
+  "Proves that causal isomorphism implies conformal isometry for distinguishing spacetimes"
+
+PAPER: Surya, "The causal set approach to quantum gravity", Living Rev. Relativ. 22 (2019) 5
+  url: https://doi.org/10.1007/s41114-019-0023-1
+  doi: 10.1007/s41114-019-0023-1
+  cited_by: 200
+  "Comprehensive review of causal set theory: kinematics, dynamics, and phenomenology"
+
+PAPER: Sorkin, "Causal sets: Discrete gravity (Notes for the Valdivia Summer School)", arXiv:gr-qc/0309009 (2003)
+  url: https://arxiv.org/abs/gr-qc/0309009
+  arxiv: gr-qc/0309009
+  cited_by: 300
+  "Pedagogical introduction to causal sets with motivation from the Hauptvermutung"
+-/
 import PhysProof.Linter
 import Mathlib.Order.Interval.Finset.Defs
 import Mathlib.Order.Hom.Basic

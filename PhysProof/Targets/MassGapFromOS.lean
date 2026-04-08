@@ -78,6 +78,19 @@ The proof roadmap:
     <- YMEuclideanMeasure (existence) + reflection positivity
 -/
 
+/- NARRATIVE
+The Osterwalder-Schrader strategy attacks the Yang-Mills mass gap through Euclidean
+(imaginary time) methods. The plan: construct the YM measure on Euclidean R^4 as a
+probability measure on connections modulo gauge, verify the OS axioms (especially
+reflection positivity), prove the two-point Schwinger function decays exponentially
+S_2(x,y) <= C exp(-Delta |x_0 - y_0|) for some Delta > 0, then reconstruct the
+Minkowski QFT via the OS reconstruction theorem. The exponential decay rate becomes
+the mass gap. This is the second main attack strategy for the Millennium Prize,
+complementing the lattice approach. The ymOSTheory structure is sorry-free with all
+6 OS axiom fields proved for the trivial vacuum Schwinger function; the key open
+sorry is ym_exponential_decay, which is millennium-adjacent.
+-/
+
 /- REFERENCES
 PAPER: [Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)
   url: https://doi.org/10.1201/9781315275826

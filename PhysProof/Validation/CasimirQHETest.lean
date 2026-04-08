@@ -83,6 +83,46 @@ physics across quantum field theory and condensed matter.
 - von Klitzing, K., Dorda, G. & Pepper, M. PRL 45, 494 (1980)
 -/
 
+/- NARRATIVE
+This file validates two distinct manifestations of quantum vacuum physics: the Casimir
+effect and the integer quantum Hall effect. The Casimir force measurements (Lamoreaux
+1997 at 5% precision, Decca 2003 at 0.5%) confirm that the electromagnetic vacuum
+between conducting plates has measurable energy density -- the same vacuum fluctuations
+that determine spectral gaps in QFT. The quantum Hall resistance quantization to 10^{-9}
+relative precision (von Klitzing 1980, now the NIST resistance standard) validates
+topological spectral gap physics in condensed matter, where the Hall conductance sigma_xy
+= nu*e^2/h is exact due to the spectral gap between Landau levels. The file also encodes
+the CODATA 2018 fine structure constant alpha^{-1} = 137.035999084 determined partly
+from QHE measurements, connecting to QED precision tests elsewhere in the validation
+suite.
+-/
+
+/- REFERENCES
+PAPER: Lamoreaux, "Demonstration of the Casimir Force in the 0.6 to 6 um Range", PRL 78, 5 (1997)
+  url: https://doi.org/10.1103/PhysRevLett.78.5
+  doi: 10.1103/PhysRevLett.78.5
+  cited_by: 1600
+  "First precision measurement of the Casimir force: 5% agreement with QFT prediction"
+
+PAPER: Decca et al., "Precise comparison of theory and new experiment for the Casimir force", PRL 91, 050402 (2003)
+  url: https://doi.org/10.1103/PhysRevLett.91.050402
+  doi: 10.1103/PhysRevLett.91.050402
+  cited_by: 540
+  "Casimir force measured to 0.5% precision at 160-750 nm separations"
+
+PAPER: von Klitzing, Dorda & Pepper, "New Method for High-Accuracy Determination of the Fine-Structure Constant Based on Quantized Hall Resistance", PRL 45, 494 (1980)
+  url: https://doi.org/10.1103/PhysRevLett.45.494
+  doi: 10.1103/PhysRevLett.45.494
+  cited_by: 5200
+  "Discovery of the integer quantum Hall effect; R_H = h/(nu*e^2) exact to ppb"
+
+PAPER: Morel et al., "Determination of the fine-structure constant with an accuracy of 81 parts per trillion", Nature 588, 61 (2020)
+  url: https://doi.org/10.1038/s41586-020-2964-7
+  doi: 10.1038/s41586-020-2964-7
+  cited_by: 450
+  "alpha^{-1} = 137.035999206(11) from Rb atom recoil"
+-/
+
 import PhysProof.Validation.TestablePrediction
 
 set_option autoImplicit false

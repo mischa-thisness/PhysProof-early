@@ -15,6 +15,36 @@ links:
   - Wheeler, It from Bit (1990) | https://philpapers.org/rec/WHEIFB | paper
   - Digital physics (Wikipedia) | https://en.wikipedia.org/wiki/Digital_physics | wiki
 -/
+/- NARRATIVE
+This is the capstone of PhysProof's pregeometry phase: Wheeler's full "It from Bit" thesis
+stated as a single typed declaration. It imports all eleven pregeometry modules (causal
+sets, faithful embedding, Regge calculus, tensor networks, dimensional emergence,
+Benincasa-Dowker action, classical sequential growth, sprinkling, CDT, spin networks,
+spinfoams) plus LCQFT, Jacobson's derivation, Wheeler-DeWitt, holographic entropy, and
+the digital physics bootstrap. The bridge theorems trace the chain: bits (causal relations)
+to geometry (faithful embedding) to gravity (Jacobson thermodynamics) to matter (LCQFT on
+emergent spacetime). The self-referential closure is that the Lean kernel type-checking
+this proof is itself a physical process in the emergent spacetime whose emergence the
+proof establishes -- Wheeler's participatory universe made formal.
+-/
+/- REFERENCES
+PAPER: Wheeler, "Information, Physics, Quantum: The Search for Links", in Complexity, Entropy, and the Physics of Information (1990) 3-28
+  url: https://philpapers.org/rec/WHEIFB
+  cited_by: 2000
+  "The seminal 'It from Bit' paper -- every physical quantity derives from yes/no questions"
+
+PAPER: Jacobson, "Thermodynamics of Spacetime: The Einstein Equation of State", Phys. Rev. Lett. 75 (1995) 1260-1263
+  url: https://doi.org/10.1103/PhysRevLett.75.1260
+  doi: 10.1103/PhysRevLett.75.1260
+  cited_by: 2500
+  "Einstein equations as equation of state -- the bridge from information to gravity"
+
+PAPER: Sorkin, "Causal sets: Discrete gravity (Notes for the Valdivia Summer School)", arXiv:gr-qc/0309009 (2003)
+  url: https://arxiv.org/abs/gr-qc/0309009
+  arxiv: gr-qc/0309009
+  cited_by: 300
+  "Causal sets as the fundamental discrete structure underlying spacetime"
+-/
 import PhysProof.Linter
 import PhysProof.Foundations.Pregeometry.CausalSet
 import PhysProof.Foundations.Pregeometry.FaithfulEmbedding

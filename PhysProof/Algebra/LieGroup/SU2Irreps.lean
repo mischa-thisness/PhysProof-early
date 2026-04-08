@@ -15,6 +15,18 @@ links:
   - Hall, Lie Groups, Ch. 4 | https://doi.org/10.1007/978-3-319-13467-3 | textbook
   - Rovelli & Smolin 1995 | https://arxiv.org/abs/gr-qc/9505006 | paper
 -/
+
+/- NARRATIVE
+The irreducible representations of SU(2) form the algebraic backbone of angular
+momentum in quantum mechanics and the kinematic structure of loop quantum gravity.
+Each irrep is labeled by a half-integer spin j, has dimension 2j+1, and Casimir
+eigenvalue j(j+1). This file uses a twice-spin encoding (j : Nat represents spin
+j/2) to avoid half-integer arithmetic while faithfully capturing the representation
+theory. The Clebsch-Gordan decomposition governs how representations combine at
+spin network vertices, and the triangle inequality determines which trivalent
+intertwiners are admissible -- the fundamental selection rule for spin foam models.
+-/
+
 /- REFERENCES
 TEXTBOOK: Hall, Lie Groups, Lie Algebras, and Representations (2nd ed.), Springer 2015
   url: https://doi.org/10.1007/978-3-319-13467-3

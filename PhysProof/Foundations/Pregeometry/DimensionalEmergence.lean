@@ -15,6 +15,18 @@ links:
   - Carlip, Dimension and dimensional reduction (2017) | https://arxiv.org/abs/1705.05417 | paper
   - Wheeler, Pregeometry: Motivations and prospects (1980) | link | paper
 -/
+/- NARRATIVE
+If spacetime emerges from bits, then the number of dimensions must also emerge rather than
+being put in by hand. This file formalizes two approaches to extracting dimension from a
+discrete structure: volume scaling dimension (|B(x,r)| ~ r^d gives d = log|B|/log r) and
+spectral dimension from random walk return probabilities (P(t) ~ t^{-d_s/2}). A
+remarkable observation across multiple quantum gravity approaches -- CDT, asymptotic
+safety, Horava-Lifshitz, causal sets -- is spontaneous dimensional reduction: the
+spectral dimension runs from d_s ~ 4 at large scales to d_s ~ 2 at the Planck scale.
+The file also formalizes Wheeler's "Negative Twenty Questions" thought experiment
+capturing the participatory nature of reality, and the theorem that bit count (number
+of causal relations) determines dimension via the scaling n^{1+1/d}.
+-/
 /- REFERENCES
 PAPER: Ambjorn, Jurkiewicz, Loll, Phys. Rev. Lett. 95 (2005) 171301
   url: https://doi.org/10.1103/physrevlett.95.171301

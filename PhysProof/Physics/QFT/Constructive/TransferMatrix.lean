@@ -51,6 +51,18 @@ essential for the OS reconstruction to work.
 * `partitionFunction` -- Z = Tr(T^{N_t}) as a Euclidean path integral
 -/
 
+/- NARRATIVE
+The transfer matrix bridges the Euclidean lattice formulation (statistical mechanics
+path integral) and the Hamiltonian formulation (quantum mechanics energy spectrum).
+For a lattice with N_t time slices, the partition function factorizes as Z = Tr(T^N_t),
+and the eigenvalues of T are exp(-E_n a) where E_n are energy eigenvalues. The mass
+gap is therefore Delta = -log(lambda_1/lambda_0)/a, extracting spectral information
+from Euclidean data. The transfer matrix acts on L^2(G^{spatial links}) and decomposes
+into kinetic (temporal plaquettes, Laplacian on G) and potential (spatial plaquettes,
+multiplication operator) parts. The factorization T = A^dagger A is essential for
+Osterwalder-Schrader reconstruction of the physical Hilbert space.
+-/
+
 /- REFERENCES
 PAPER: [Kogut, Rev. Mod. Phys. 51, Section IV.A](https://scholar.google.com/scholar?q=Kogut%2C%20Rev.%20Mod.%20Phys.%2051%2C%20Section%20IV.A)
   url: https://scholar.google.com/scholar?q=Kogut%2C%20Rev.%20Mod.%20Phys.%2051%2C%20Section%20IV.A

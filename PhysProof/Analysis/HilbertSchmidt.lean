@@ -56,6 +56,18 @@ For the PhysProof project, HS operators are essential because:
 * Conway, *A Course in Functional Analysis*, Ch. II
 -/
 
+/- NARRATIVE
+Hilbert-Schmidt operators are bounded operators T on a Hilbert space satisfying
+the finiteness condition sum_n ||Te_n||^2 < infinity for any orthonormal basis.
+They form a two-sided *-ideal in B(H), are always compact, and their composition
+is trace class. For the PhysProof constructive QFT pipeline, the transfer matrix
+of lattice gauge theory has a continuous kernel on a compact domain, making it
+Hilbert-Schmidt. This guarantees compactness and hence a spectral decomposition
+T = sum lambda_n |e_n><e_n|, which is the starting point for extracting the mass
+gap as -log(lambda_1/lambda_0). The positive square root factorization T = A^dagger A
+proved here enables the Osterwalder-Schrader reconstruction of the physical Hilbert space.
+-/
+
 /- REFERENCES
 PAPER: Reed & Simon, Methods of Modern Math. Physics I, Thm VI.22
   url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0

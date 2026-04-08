@@ -57,6 +57,18 @@ directly gives the existence of the thermodynamic limit and mass gap ≥ m.
 * Glimm, Jaffe & Spencer, *Commun. Math. Phys.* 45 (1975)
 -/
 
+/- NARRATIVE
+The thermodynamic limit sends the lattice volume to infinity: L -> infinity while
+keeping lattice spacing a fixed. This is the second step in the four-step Yang-Mills
+strategy (after finite-lattice gap, before continuum limit, before OS reconstruction).
+Without this limit, the mass gap might be an artifact of finite-size effects. The
+cluster expansion provides the crucial uniform bounds: if connected correlations decay
+exponentially with rate m independent of volume L, then the infinite-volume Schwinger
+functions exist, satisfy the OS axioms, and have mass gap >= m. This file constructs
+the infinite-volume limit via compactness of probability measures, proves the OS
+axioms survive, and establishes that uniform gap bounds propagate to the limiting theory.
+-/
+
 /- REFERENCES
 PAPER: Glimm & Jaffe, Quantum Physics, Thm 18.1.1
   url: https://doi.org/10.1007/978-1-4612-4728-9

@@ -58,6 +58,23 @@ for quantum Darwinism:
 - Lieb & Ruskai (1973). Strong Subadditivity. JMP 14: 1938.
 -/
 
+/- NARRATIVE
+This file builds the quantum information infrastructure needed for quantum Darwinism:
+density operators (positive semidefinite trace-one operators representing mixed quantum
+states), the partial trace operation that formalizes "ignoring the environment," von Neumann
+entropy S(rho) = -Tr(rho ln rho) measuring quantum uncertainty, and quantum mutual information
+I(A:B) = S(A) + S(B) - S(AB) quantifying total correlations between subsystems. Density
+operators arise in two distinct physical situations -- classical uncertainty about which pure
+state a system is in, and the reduced state of one half of an entangled system -- and the
+formalism treats both uniformly. The pureStateDensity construction builds |psi><psi| from a
+unit vector, and the IsPure predicate (rho^2 = rho) distinguishes rank-one projectors from
+genuinely mixed states. This module blocks three downstream quantum Darwinism files
+(Einselection.lean, Redundancy.lean, Envariance.lean), making it the prerequisite
+infrastructure for formalizing how classical objectivity emerges from quantum mechanics.
+The implementation leverages Lean-QuantumInfo's MState type for matrix-based entropy
+computations while maintaining PhysProof's basis-free DensityOperator for physics.
+-/
+
 import Mathlib
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 import Mathlib.Util.AssertNoSorry

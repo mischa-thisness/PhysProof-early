@@ -52,6 +52,38 @@ characterization via dissipativity.
 * Pazy, *Semigroups of Linear Operators and Applications to PDEs*, Ch. 1
 -/
 
+/- NARRATIVE
+The Hille-Yosida theorem is the cornerstone of semigroup theory, characterizing
+exactly which unbounded operators generate C0-contraction semigroups. It states
+that a densely defined closed operator A generates a contraction semigroup if and
+only if (0, infinity) lies in the resolvent set of A with ||R(r,A)|| <= 1/r. The
+companion Lumer-Phillips theorem gives a more practical criterion via dissipativity:
+Re<Ax, x> <= 0 plus range surjectivity. Both theorems are proved sorry-free in this
+file using Yosida approximation. In quantum field theory, the Hamiltonian generates
+a contraction semigroup exp(-tH) in imaginary time, and these generation theorems
+ensure the semigroup is well-defined from the operator's spectral properties.
+-/
+
+/- REFERENCES
+PAPER: Engel & Nagel, One-Parameter Semigroups for Linear Evolution Equations, Ch. II
+  url: https://doi.org/10.1007/b97696
+  doi: 10.1007/b97696
+  cited_by: 3400
+  "Definitive modern treatment of C0-semigroup generation theorems"
+
+PAPER: Pazy, Semigroups of Linear Operators and Applications to PDEs, Ch. 1
+  url: https://doi.org/10.1007/978-1-4612-5561-1
+  doi: 10.1007/978-1-4612-5561-1
+  cited_by: 8600
+  "Classical reference for Hille-Yosida and Lumer-Phillips theorems"
+
+PAPER: Yosida, Functional Analysis, Ch. IX
+  url: https://doi.org/10.1007/978-3-642-61859-8
+  doi: 10.1007/978-3-642-61859-8
+  cited_by: 5200
+  "Original Yosida approximation technique for semigroup generation"
+-/
+
 import PhysProof.Analysis.UnboundedOperator.Semigroup
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.Normed.Algebra.Exponential

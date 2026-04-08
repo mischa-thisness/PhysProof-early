@@ -16,6 +16,18 @@ links:
   - Cheeger-Muller-Schrader (1984) | https://doi.org/10.1007/BF01210832 | paper
   - CDT (Wikipedia) | https://en.wikipedia.org/wiki/Causal_dynamical_triangulation | wiki
 -/
+/- NARRATIVE
+Regge calculus (1961) discretizes general relativity on simplicial complexes, replacing
+smooth curvature with deficit angles at codimension-2 hinges. The Regge action
+S = sum A_h * epsilon_h (hinge area times deficit angle) is the discrete Einstein-Hilbert
+action, and Cheeger-Muller-Schrader (1984) proved its convergence to the continuum. This
+file defines SimplicialMesh with squared edge lengths, Hinge with dihedral angles, the
+deficit angle and hinge area via the Cayley-Menger determinant, and the Regge action
+itself. The structural parallel with lattice gauge theory is exact: deficit angles play
+the role of plaquette holonomies, and the Regge action parallels the Wilson action. Key
+proved results include flat-mesh-zero-action, action additivity over disjoint hinge sets,
+and the hinge area formula for the 2D case.
+-/
 /- REFERENCES
 PAPER: Regge, Nuovo Cimento 19 (1961) 558-571
   url: https://doi.org/10.1007/bf02733251

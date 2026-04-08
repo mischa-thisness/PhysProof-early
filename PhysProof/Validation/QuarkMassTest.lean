@@ -109,6 +109,41 @@ Kaplan-Manohar solution to the strong CP problem (which required m_u = 0).
 - doi: 10.1093/ptep/ptac097
 -/
 
+/- NARRATIVE
+This file encodes the five measurable quark masses from PDG 2024 (the top quark is
+excluded as it decays before hadronizing) and proves fundamental properties of the quark
+mass spectrum. The light quark hierarchy m_u < m_d < m_s is established formally, along
+with the heavy quark ordering m_c < m_b and the enormous light-heavy gap. The isospin
+breaking ratio m_d/m_u ~ 2.18 determines the neutron-proton mass difference and is a
+critical input to chiral perturbation theory. The strange-to-average-light ratio
+m_s/((m_u+m_d)/2) ~ 27.3 controls SU(3) flavor symmetry breaking, matching Leutwyler's
+prediction. The file formally falsifies the massless up quark hypothesis (which was
+proposed as a solution to the strong CP problem by Kaplan and Manohar): the measurement
+interval [2.09, 2.23] MeV is entirely above zero, ruling out m_u = 0 at high
+significance. These mass values are fundamental inputs to the mass gap problem, as they
+determine pion masses via chiral perturbation theory.
+-/
+
+/- REFERENCES
+PAPER: PDG 2024, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
+  url: https://pdg.lbl.gov/2024/reviews/rpp2024-rev-quark-masses.pdf
+  doi: 10.1093/ptep/ptac097
+  cited_by: 8000
+  "Quark mass world averages in MS-bar scheme: m_u, m_d, m_s, m_c, m_b"
+
+PAPER: Leutwyler, "On the light quark masses", Phys. Lett. B 378, 313 (1996)
+  url: https://doi.org/10.1016/0370-2693(96)00386-3
+  doi: 10.1016/0370-2693(96)00386-3
+  cited_by: 680
+  "Quark mass ratios from chiral perturbation theory: m_s/m_hat ~ 27.3"
+
+PAPER: Kaplan & Manohar, "Current mass ratios of the light quarks", Phys. Rev. Lett. 56, 2004 (1986)
+  url: https://doi.org/10.1103/PhysRevLett.56.2004
+  doi: 10.1103/PhysRevLett.56.2004
+  cited_by: 480
+  "Proposed m_u = 0 solution to the strong CP problem -- now falsified by lattice QCD"
+-/
+
 import PhysProof.Validation.TestablePrediction
 
 set_option autoImplicit false

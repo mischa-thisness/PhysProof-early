@@ -39,6 +39,21 @@ good enough: if the IBP-certified lower bound exceeds the UAT error,
 the continuous gap is certified positive.
 -/
 
+/- NARRATIVE
+This file extends the BF gap detector from discrete to continuous spectra using neural
+networks as certified function approximators. The core structure CertifiedNeuralApprox
+packages a ReLU MLP together with a uniform error bound on a compact domain, making the
+Universal Approximation Theorem actionable: not just "there exists a network" but "here is
+a specific network AND its error certificate." The key theorem neural_certified_gap_detection
+combines interval bound propagation (IBP) from NeuralVerification.lean with the UAT error
+bound to certify that a continuous spectral gap is positive: if the IBP-certified lower bound
+on the network output exceeds the UAT approximation error, the true gap is provably positive.
+This bridges Layer 1 (discrete BF computation on finite spectra) to Layer 3 (continuous
+spectral theory on infinite-dimensional operators), with learnable function approximation as
+the interpolation mechanism. The file depends on CertifiedApproximation.lean for the error
+certificate type and FiniteDimSpectral.lean for the computable eigenvalue infrastructure.
+-/
+
 /- REFERENCES
 PAPER: Cybenko, Math. Control Signals Systems 2 (1989) 303-314
   url: https://doi.org/10.1007/s00498-008-0029-9

@@ -68,6 +68,23 @@ encoding of the [halting problem](https://en.wikipedia.org/wiki/Halting_problem)
 into lattice Hamiltonians relies on computational universality.
 -/
 
+/- NARRATIVE
+This file proves that Brainfuck is Turing complete by establishing a faithful simulation of
+register machines via the compiler defined in Compiler.lean. The central results are
+singleStepSimulation (one register machine step corresponds to one BF dispatch-loop iteration,
+preserving the tape encoding invariant) and multiStepSimulation (composing single steps by
+induction on fuel, with the register-bound invariant propagated through the entire execution
+trace). The capstone brainfuck_simulates_register_machine_from_zero shows that any register
+machine computation starting from the zero state is faithfully reproduced by the compiled BF
+program. Since register machines are a standard model of computation equivalent to Turing
+machines, this establishes BF as a universal computational model -- capable, in principle, of
+computing the Yang-Mills mass gap or any other computable function. All frame conditions were
+proved in session 153 with zero real sorrys remaining. The file connects to the undecidability
+landscape: Turing completeness is what makes the Cubitt-Perez-Garcia-Wolf spectral gap
+undecidability result (arXiv:1502.04573) possible, since their encoding of the halting problem
+into lattice Hamiltonians relies on computational universality.
+-/
+
 /- REFERENCES
 PAPER: Standard compiler correctness
   url: https://doi.org/10.26226/morressier.604907f41a80aac83ca25d46

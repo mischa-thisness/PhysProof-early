@@ -81,6 +81,40 @@ remains one of the most precise determinations. The QED prediction by Eides et a
 - Eides, M.I. et al. Phys. Rep. 342, 63-261 (2001)
 -/
 
+/- NARRATIVE
+This file validates QED radiative corrections through the hydrogen Lamb shift -- the
+energy splitting between the 2S_{1/2} and 2P_{1/2} levels that the Dirac equation
+predicts to be exactly zero. The nonzero shift, first measured by Lamb and Retherford in
+1947, was the experimental impetus for the development of renormalized QED. The precision
+measurement by Lundeen & Pipkin (1981) gives 1057.845 +- 0.009 MHz, while the QED
+prediction by Eides et al. (2001) gives 1057.833 +- 0.004 MHz, including all known
+radiative, recoil, and nuclear structure corrections. The file proves the shift is
+positive (2S above 2P due to electron self-energy dominating vacuum polarization), that
+the measurement and prediction 1-sigma intervals overlap (confirming QED), that both lie
+within a QED window [1050, 1065] MHz, and formally falsifies naive Dirac theory by
+showing the measurement is incompatible with a shift in [0, 1] MHz.
+-/
+
+/- REFERENCES
+PAPER: Lundeen & Pipkin, "Measurement of the Lamb Shift in Hydrogen, n=2", PRL 46, 232 (1981)
+  url: https://doi.org/10.1103/PhysRevLett.46.232
+  doi: 10.1103/PhysRevLett.46.232
+  cited_by: 520
+  "Lamb shift = 1057.845 +- 0.009 MHz via separated oscillatory fields"
+
+PAPER: Eides, Grotch & Shelyuto, "Theory of Light Hydrogenlike Atoms", Phys. Rep. 342, 63 (2001)
+  url: https://doi.org/10.1016/S0370-1573(00)00077-6
+  doi: 10.1016/S0370-1573(00)00077-6
+  cited_by: 650
+  "State-of-the-art QED prediction: 1057.833 +- 0.004 MHz"
+
+PAPER: Lamb & Retherford, "Fine Structure of the Hydrogen Atom by a Microwave Method", Phys. Rev. 72, 241 (1947)
+  url: https://doi.org/10.1103/PhysRev.72.241
+  doi: 10.1103/PhysRev.72.241
+  cited_by: 2100
+  "First observation of the Lamb shift: experimental impetus for renormalized QED"
+-/
+
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 

@@ -15,6 +15,20 @@ links:
   - Fewster-Verch, Dynamical locality (2012) | https://arxiv.org/abs/1106.4785 | paper
   - AQFT on curved spacetimes (nLab) | https://ncatlab.org/nlab/show/AQFT+on+curved+spacetimes | wiki
 -/
+/- NARRATIVE
+Locally covariant quantum field theory (LCQFT) replaces the Haag-Kastler framework's
+fixed Minkowski background with a functor A : Loc -> Obs from globally hyperbolic
+spacetimes to observable algebras, achieving background independence. This is the only
+axiomatic QFT framework compatible with quantum gravity: the same theory on ANY spacetime,
+with functoriality ensuring composition of embeddings maps to composition of algebra maps.
+The file defines GlobHypSpacetime, LocMorphism (causally convex isometric embeddings),
+and the LocCovQFT functor with proved identity and composition laws. The physical axioms
+-- Einstein causality (spacelike-separated regions commute) and the time-slice axiom
+(Cauchy developments determine the full algebra) -- are carried by LocCovQFTTheory. Key
+proved results include the recovery of Haag-Kastler on Minkowski, automatic Poincare
+covariance from functoriality, and the relative Cauchy evolution mechanism that derives
+the stress-energy tensor from the response of observables to metric perturbations.
+-/
 /- REFERENCES
 PAPER: Brunetti-Fredenhagen-Verch (2003), Def 2.1
   url: https://doi.org/10.1007/s00220-003-0815-7

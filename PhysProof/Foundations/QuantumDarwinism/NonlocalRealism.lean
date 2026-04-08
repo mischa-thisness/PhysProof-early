@@ -23,6 +23,43 @@ integrity: 100
 findings: 0
 contagion: 0
 -/
+
+/- NARRATIVE
+This file answers the critical question "Is It from Bit a hidden variable theory?" with a
+definitive no, by connecting Bell's theorem to the quantum Darwinism framework. Bell's theorem
+(formalized in BellTheorem.lean) eliminates local hidden variable models -- no pre-existing
+classical values can reproduce all quantum correlations. Einselection (Einselection.lean)
+explains how pointer states are selected dynamically by decoherence rather than by hidden
+variables. Envariance (Envariance.lean) derives the Born rule from entanglement symmetry
+rather than postulating it. This file synthesizes all three: the QuantumBitSource structure
+generates classical bits from quantum measurements via the Born rule (not hidden variables),
+and the QuantumToClassicalChain connects the full pipeline from quantum state to classical
+reality. The capstone wheeler_bit_not_hidden_variable proves that Wheeler's "bit" cannot be
+simulated by any LocalHiddenVariableModel, cleanly distinguishing Wheeler's information-
+theoretic "It from Bit" from Zuse/Wolfram/Fredkin naive digital physics (which posits
+reality IS a deterministic computation -- a claim killed by Bell).
+-/
+
+/- REFERENCES
+PAPER: Bell, "On the Einstein Podolsky Rosen Paradox", Physics 1 (1964) 195-200
+  url: https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195
+  doi: 10.1103/PhysicsPhysiqueFizika.1.195
+  cited_by: 12841
+  "The original Bell inequality paper, ruling out local hidden variables."
+
+PAPER: Zurek, "Quantum Darwinism", Nature Physics 5 (2009) 181-188
+  url: https://doi.org/10.1038/nphys1202
+  doi: 10.1038/nphys1202
+  cited_by: 1185
+  "Quantum Darwinism framework: objectivity from redundant encoding, not hidden variables."
+
+PAPER: Zurek, "Decoherence, einselection, and the quantum origins of the classical", Rev. Mod. Phys. 75 (2003) 715-775
+  url: https://doi.org/10.1103/RevModPhys.75.715
+  doi: 10.1103/RevModPhys.75.715
+  cited_by: 4326
+  "Comprehensive review of decoherence and einselection as the mechanism for classicality."
+-/
+
 /-! # Nonlocal Realism: Bell + Quantum Darwinism
 
 This file connects Bell's theorem to the Quantum Darwinism framework,

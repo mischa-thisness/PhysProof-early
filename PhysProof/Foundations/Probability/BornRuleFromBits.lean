@@ -82,6 +82,22 @@ PROBABILITIES — emerges from computation.
   Space." Journal of Mathematics and Mechanics 6(6): 885-893.
 -/
 
+/- NARRATIVE
+This file formalizes three approaches to deriving the Born rule p = |<phi|psi>|^2 from
+computational and information-theoretic principles rather than postulating it. Zurek's
+envariance argument (2005) shows that environment-assisted invariance of entangled states
+forces the Born rule as the unique consistent probability assignment. The Deutsch-Wallace
+decision-theoretic approach (1999/2012) derives it from rational agent behavior in a
+many-worlds setting. The algorithmic probability approach connects Born probabilities to
+the Solomonoff prior: the probability of a measurement outcome x is proportional to the
+number of short programs producing x, and the Born rule must be consistent with this
+algorithmic weighting by Solomonoff dominance. This is the deepest layer of "It from Bit" --
+if probability itself emerges from computation, then ALL of quantum mechanics, not just
+observables but their probabilities, is "from bit." The file depends on HilbertSpaceQM.lean
+for the quantum mechanics infrastructure and AlgorithmicProbability.lean for the Solomonoff
+prior, and blocks the digital_physics capstone theorem.
+-/
+
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Topology.Algebra.InfiniteSum.Basic

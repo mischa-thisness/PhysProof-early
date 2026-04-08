@@ -35,6 +35,18 @@ orthogonal projections on a Hilbert space satisfying σ-additivity
 and the normalization E(ℝ) = I.
 -/
 
+/- NARRATIVE
+Projection-valued measures are the mathematical language of quantum measurement.
+The spectral measure E of a self-adjoint operator T assigns to each Borel set
+S an orthogonal projection E(S) representing the observable "is the measurement
+outcome in S?" The mass gap condition E((0, Delta)) = 0 states that no energy
+eigenvalues exist between zero and Delta -- the defining property of the Yang-Mills
+mass gap. This file builds PVMs from scratch (Mathlib has no PVM infrastructure),
+defining sigma-additivity, multiplicativity E(A)E(B) = E(A intersect B), and
+completeness E(R) = I. The scalar measure mu_y(S) = <y, E(S)y> connects PVMs
+to ordinary measures, enabling integration theory via PVMIntegration.lean.
+-/
+
 /- REFERENCES
 PAPER: Reed & Simon Vol. I, Thm VII.2 (Borel functional calculus)
   url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0

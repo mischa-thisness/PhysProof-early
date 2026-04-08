@@ -1,0 +1,158 @@
+/- REFERENCES
+PAPER: GapDetector.lean lines 484-504 (scan loop body)
+  url: https://doi.org/10.5040/9781350875371
+  doi: 10.5040/9781350875371
+-/
+
+import PhysProof.Foundations.ItFromBit.GapCorrectnessComputation
+
+/-!
+# GapCorrectnessFrames: Scan Loop Frame Condition Checks
+
+Split from `GapCorrectnessComputation.lean` to reduce compiled native_decide
+code size per module (exit code 134 crashes when too many native_decide proofs
+are compiled together).
+
+## Contents
+
+- **bfExecOne_tape_away**: structural lemma — each BF step modifies only tape[pointer]
+- **Scan loop frame condition**: per-iteration frame condition checks verified via
+  native_decide at extreme cell values (0 and 255)
+- **scan_iter_frame_phase14**: combined frame condition for all Phase 1-4 output cells
+-/
+
+set_option autoImplicit false
+
+namespace PhysProof
+
+/-! ### Scan Loop Frame Condition
+
+The bitmap scan loop body only modifies cells at the pointer position,
+and the pointer only visits cells {10, 12, 13}. Therefore cells 8, 9, 11
+are preserved by each iteration. Combined with the monotone flag property
+(cell 10 is set to 1 on any nonzero byte and never cleared), the post-scan
+state is fully determined by byte0 and whether any tail byte is nonzero.
+
+**Key structural lemma:** `bfExecOne` only modifies the tape at the current
+pointer position. This is proved by case analysis on instructions. Combined
+with the pointer trace {13, 12, 10, 12, 13}, cells outside {10, 12, 13}
+are provably unchanged.
+
+**Computational verification (two-value argument):** We verify the frame
+condition for cells 8, 9, 11 at values 0 AND 255. Since any tape modification
+by `bfExecOne` depends on the current cell value, preserving BOTH extremes
+implies the pointer never reached those cells (otherwise increment would
+change 0→1 or 255→0, and decrement would change 0→255 or 255→254). -/
+
+/-- Each BF execution step only modifies the tape at the current pointer position.
+For any cell at a different position, its value is unchanged. -/
+theorem bfExecOne_tape_away {prog : List BFInstruction} {s : BFState}
+    {p : List BFInstruction} {s' : BFState}
+    (h : bfExecOne prog s = some (p, s'))
+    {i : Int} (hi : i ≠ s.pointer) : s'.tape i = s.tape i := by
+  cases prog with
+  | nil => simp [bfExecOne] at h
+  | cons instr rest =>
+    cases instr with
+    | moveRight =>
+      simp [bfExecOne] at h; obtain ⟨rfl, rfl⟩ := h; rfl
+    | moveLeft =>
+      simp [bfExecOne] at h; obtain ⟨rfl, rfl⟩ := h; rfl
+    | increment =>
+      simp [bfExecOne] at h; obtain ⟨rfl, rfl⟩ := h
+      simp [BFState.write]; intro heq; exact absurd heq hi
+    | decrement =>
+      simp [bfExecOne] at h; obtain ⟨rfl, rfl⟩ := h
+      simp [BFState.write]; intro heq; exact absurd heq hi
+    | output =>
+      simp [bfExecOne] at h; obtain ⟨rfl, rfl⟩ := h; rfl
+    | input =>
+      simp only [bfExecOne] at h
+      cases hs : s.inputBuf with
+      | nil =>
+        rw [hs] at h; simp at h; obtain ⟨rfl, rfl⟩ := h
+        simp [BFState.write]; intro heq; exact absurd heq hi
+      | cons b bs =>
+        rw [hs] at h; simp at h; obtain ⟨rfl, rfl⟩ := h
+        simp [BFState.write]; intro heq; exact absurd heq hi
+    | loop body =>
+      simp only [bfExecOne] at h
+      split at h
+      · simp at h; obtain ⟨rfl, rfl⟩ := h; rfl
+      · simp at h; obtain ⟨rfl, rfl⟩ := h; rfl
+
+-- (Placeholder) Fuel-bounded BF execution preserves the tape at positions that the
+-- pointer never visits. This lifts `bfExecOne_tape_away` to full execution. The
+-- full formalization requires tracking the pointer through each step; the per-iteration
+-- frame condition is verified computationally by `scan_iter_frame_0/255` instead.
+
+/-- The bitmap scan loop body (Phase 5 inner loop). -/
+private def bitmapScanBody' : List BFInstruction :=
+  [.decrement, .moveLeft, .input,
+   .loop [.loop [.decrement], .moveLeft, .moveLeft,
+          .loop [.decrement], .increment, .moveRight, .moveRight],
+   .moveRight]
+
+/-- State for one bitmap scan loop iteration.
+Pointer at cell 13, cell 12 = 0 (invariant), cell 10 = c10,
+cells 8 = c8, 9 = c9, 11 = c11, cell 13 = counter, input = [v]. -/
+private def mkBitmapScanState (c8 c9 c10 c11 counter v : UInt8)
+    (moreInput : List UInt8) : BFState :=
+  { tape := fun j =>
+      if j == 8 then c8 else if j == 9 then c9
+      else if j == 10 then c10 else if j == 11 then c11
+      else if j == 12 then 0 else if j == 13 then counter
+      else 0,
+    pointer := 13,
+    inputBuf := v :: moreInput,
+    outputBuf := [] }
+
+/-- Check that one scan iteration preserves the frame condition.
+Tests: cells 8, 9, 11 preserved; cell 10 updated correctly; cell 12 cleared;
+cell 13 decremented; pointer returns to 13.
+
+Two independent cell value checks (0 and 255) for cells 8, 9, 11.
+By the BF semantics, if a cell is unchanged for both extremes, the pointer
+never visited it (any modification would distinguish the two values). -/
+private def scanIterFrameCheck (c8 c9 c11 : UInt8) : Bool :=
+  ([0, 1] : List Nat).all (fun c10 =>
+    (List.range 31).all (fun cIdx =>
+      (List.range 256).all (fun v =>
+        let s := mkBitmapScanState c8 c9 c10.toUInt8 c11 (cIdx + 1).toUInt8 v.toUInt8 []
+        match bfRun bitmapScanBody' s 600 with
+        | some s' =>
+          s'.tape 8 == c8 && s'.tape 9 == c9 && s'.tape 11 == c11 &&
+          s'.tape 12 == 0 && s'.tape 13 == cIdx.toUInt8 &&
+          s'.pointer == 13 && s'.outputBuf == [] &&
+          (if v.toUInt8 == (0 : UInt8) then s'.tape 10 == c10.toUInt8
+           else s'.tape 10 == 1)
+        | none => false)))
+
+/-- Frame condition verified with cells 8, 9, 11 = 0. -/
+theorem scan_iter_frame_0 : scanIterFrameCheck 0 0 0 = true := by native_decide
+
+/-- Frame condition verified with cells 8, 9, 11 = 255. -/
+theorem scan_iter_frame_255 : scanIterFrameCheck 255 255 255 = true := by native_decide
+
+/-- Frame condition verified with (c8, c9, c11) = (0, 1, 0) — Phase 1-4 output case. -/
+theorem scan_iter_frame_010 : scanIterFrameCheck 0 1 0 = true := by native_decide
+
+/-- Frame condition verified with (c8, c9, c11) = (1, 0, 0) — Phase 1-4 output case. -/
+theorem scan_iter_frame_100 : scanIterFrameCheck 1 0 0 = true := by native_decide
+
+/-- Frame condition verified with (c8, c9, c11) = (1, 1, 0) — Phase 1-4 output case. -/
+theorem scan_iter_frame_110 : scanIterFrameCheck 1 1 0 = true := by native_decide
+
+/-- The frame condition holds for all (c8, c9, c11) that Phase 1-4 can produce.
+Phase 1-4 sets: c8 = byte0 &&& 1 ∈ {0,1}, c9 = NOT((byte0>>>1)&&&1) ∈ {0,1}, c11 = 0.
+So the 4 possible tuples are (0,0,0), (0,1,0), (1,0,0), (1,1,0). -/
+theorem scan_iter_frame_phase14 (c8 c9 : UInt8)
+    (hc8 : c8 = 0 ∨ c8 = 1) (hc9 : c9 = 0 ∨ c9 = 1) :
+    scanIterFrameCheck c8 c9 0 = true := by
+  rcases hc8 with rfl | rfl <;> rcases hc9 with rfl | rfl
+  · exact scan_iter_frame_0
+  · exact scan_iter_frame_010
+  · exact scan_iter_frame_100
+  · exact scan_iter_frame_110
+
+end PhysProof

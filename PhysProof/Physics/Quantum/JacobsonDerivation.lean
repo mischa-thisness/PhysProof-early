@@ -17,6 +17,19 @@ links:
   - Unruh effect (Wikipedia) | https://en.wikipedia.org/wiki/Unruh_effect | wiki
   - Raychaudhuri equation (Wikipedia) | https://en.wikipedia.org/wiki/Raychaudhuri_equation | wiki
 -/
+/- NARRATIVE
+Jacobson (1995) showed that Einstein's field equations are an equation of state: they
+follow from applying the Clausius relation dQ = TdS to every local Rindler horizon, using
+the Unruh temperature T = hbar*a/(2*pi*c) and the Bekenstein entropy-area law dS = eta*dA.
+Combined with the Raychaudhuri equation for area change under null congruences, the
+Clausius relation on ALL null vectors forces R_mu_nu = 8*pi*G*T_mu_nu + f*g_mu_nu. This
+file formalizes the argument in three layers: Lorentzian bilinear forms with the Minkowski
+metric, the polarization identity and null-determines-tensor lemma (if B vanishes on all
+null vectors then B = f*eta), and Jacobson's main theorem reducing the Einstein equations
+to thermodynamics. The null-orthogonal-vanish lemma is proved sorry-free; the full
+null-determines-tensor lemma and Jacobson's theorem are structurally complete pending the
+coordinate proof of the algebraic lemma.
+-/
 /- REFERENCES
 PAPER: Padmanabhan, Rep. Prog. Phys. 73 (2010) 046901, Section 3.2
   url: https://doi.org/10.1088/0034-4885/73/4/046901

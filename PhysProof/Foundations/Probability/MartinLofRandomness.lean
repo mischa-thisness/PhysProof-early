@@ -71,6 +71,24 @@ quantum mechanics.
   J. Math. Phys. 60: 092201.
 -/
 
+/- NARRATIVE
+This file formalizes Martin-Lof randomness -- the rigorous computational characterization of
+"truly random" sequences -- and connects it to quantum measurement outcomes. A sequence is
+Martin-Lof random if it passes every effective statistical test (formalized as MLTest, a
+uniformly computably enumerable sequence of open sets with geometrically shrinking measure),
+and Schnorr's theorem establishes that this is equivalent to Kolmogorov incompressibility:
+a sequence is ML-random iff its initial segments cannot be compressed below their length
+minus a constant. The file bridges physical and computational randomness: Bell's theorem
+shows quantum measurement outcomes are genuinely random (no hidden variables), and
+Martin-Lof randomness provides the precise mathematical meaning of that randomness as
+algorithmic incompressibility. This closes a deep circle in the "It from Bit" framework --
+the BF gap detector extracts the compressible information (the gap question) from a quantum
+spectrum, while the remaining information (exact energy levels beyond the gap) is
+incompressible, constituting the genuinely random part of quantum mechanics. The file depends
+on KolmogorovComplexity.lean for the incompressibility definitions and blocks
+BornRuleFromBits.lean where randomness feeds into the Born rule derivation.
+-/
+
 import PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity
 import PhysProof.Foundations.ItFromBit.GapDetector
 import Mathlib.Data.Set.Card

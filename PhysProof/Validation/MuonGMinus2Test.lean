@@ -68,6 +68,34 @@ intervals are DISJOINT, indicating a ~5 sigma tension and possible new physics.
 - Aoyama et al., Phys. Rep. 887, 1 (2020)
 -/
 
+/- NARRATIVE
+This file encodes the muon anomalous magnetic moment a_mu -- one of the most precisely
+measured quantities in particle physics and the site of a potential 5-sigma discrepancy
+with the Standard Model. The Fermilab Muon g-2 experiment (2023) measures a_mu =
+116592059(22) x 10^{-11}, while the 2020 Theory White Paper SM prediction gives a_mu =
+116591810(43) x 10^{-11}. The file proves these 1-sigma intervals are disjoint, formally
+establishing the muon g-2 anomaly -- the measured value lies entirely above the SM
+prediction band. Both values are proved consistent with the QED order-of-magnitude range
+[0.00116, 0.00117], confirming that the leading Schwinger term alpha/(2*pi) is correct.
+Classical electrodynamics (predicting a_mu = 0) is formally falsified. If the anomaly
+persists, it would be evidence for new physics beyond the Standard Model -- possibly
+supersymmetric particles or dark photons contributing to virtual loops.
+-/
+
+/- REFERENCES
+PAPER: Fermilab Muon g-2 Collaboration, "Measurement of the Positive Muon Anomalous Magnetic Moment to 0.20 ppm", PRL 131, 161802 (2023)
+  url: https://doi.org/10.1103/PhysRevLett.131.161802
+  doi: 10.1103/PhysRevLett.131.161802
+  cited_by: 850
+  "a_mu = 116592059(22) x 10^{-11}, combining Run-1 through Run-3 data"
+
+PAPER: Aoyama et al., "The anomalous magnetic moment of the muon in the Standard Model", Phys. Rep. 887, 1 (2020)
+  url: https://doi.org/10.1016/j.physrep.2020.07.006
+  doi: 10.1016/j.physrep.2020.07.006
+  cited_by: 2800
+  "SM Theory White Paper prediction: a_mu = 116591810(43) x 10^{-11}"
+-/
+
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
 

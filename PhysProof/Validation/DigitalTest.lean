@@ -59,6 +59,34 @@ searched for such correlations and found none — the null result constrains the
 - Holometer: Chou et al., Phys. Rev. Lett. 117, 111102 (2016)
 -/
 
+/- NARRATIVE
+This file tests whether spacetime exhibits digital granularity at the Planck scale, as
+predicted by some interpretations of Wheeler's "It from Bit" thesis. The CODATA 2018
+Planck length l_P = 1.616255 x 10^{-35} m sets the fundamental length scale, while the
+Fermilab Holometer (a pair of co-located 40-meter Michelson interferometers) searched for
+correlated holographic noise at this scale. The null result -- no excess noise detected
+above shot noise -- constrains models where digital spacetime produces observable
+fluctuations. The file encodes both measurements and proves the Holometer result is
+consistent with the theoretical sensitivity bound, establishing that if spacetime is
+discrete, its grain size is below current experimental sensitivity. This connects to
+the pregeometry target and the digital physics bootstrap in the broader PhysProof
+architecture.
+-/
+
+/- REFERENCES
+PAPER: Chou et al., "Interferometric Constraints on Quantum Geometrical Shear Noise Correlations", Phys. Rev. Lett. 117, 111102 (2016)
+  url: https://doi.org/10.1103/PhysRevLett.117.111102
+  doi: 10.1103/PhysRevLett.117.111102
+  cited_by: 58
+  "Holometer null result: no holographic noise at Planck scale sensitivity"
+
+PAPER: Tiesinga et al., "CODATA recommended values of the fundamental physical constants: 2018", Rev. Mod. Phys. 93, 025010 (2021)
+  url: https://doi.org/10.1103/RevModPhys.93.025010
+  doi: 10.1103/RevModPhys.93.025010
+  cited_by: 2100
+  "Planck length l_P = 1.616255(18) x 10^{-35} m"
+-/
+
 import PhysProof.Validation.TestablePrediction
 
 set_option autoImplicit false

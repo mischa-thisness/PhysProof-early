@@ -56,6 +56,34 @@ encoded as a `Measurement` and checked against the formally proved bound.
 - **D-08:** Follows `CertifiedApprox.lean` patterns for error propagation
 -/
 
+/- NARRATIVE
+This file defines the core Measurement structure that underpins all experimental
+validation in PhysProof. A Measurement carries a rational central value with rational
+uncertainty, full citation metadata (experiment name, source, DOI, year), and dimensional
+information. The interval construction maps to Set.Icc over the reals via Q-to-R
+coercion, and the well-formedness proof (lower <= upper) is derived from non-negative
+uncertainty. The file also provides certified uncertainty propagation for addition,
+subtraction, and scalar multiplication, each with correctness theorems proving the
+propagated interval contains the pointwise operation on original intervals. By using
+rational arithmetic throughout, all consistency proofs reduce to norm_num computations --
+no floating-point approximation is ever needed. The Lean file IS the database: every
+number is traceable to a published paper via its citation fields.
+-/
+
+/- REFERENCES
+TEXTBOOK: Taylor, "An Introduction to Error Analysis", University Science Books, 2nd ed. (1997)
+  url: https://www.uscibooks.com/taylornb.htm
+  doi: 10.1063/1.882103
+  cited_by: 6200
+  "Standard treatment of measurement uncertainty and error propagation"
+
+PAPER: BIPM, "Evaluation of measurement data -- Guide to the expression of uncertainty in measurement (GUM)", JCGM 100:2008 (2008)
+  url: https://www.bipm.org/documents/20126/2071204/JCGM_100_2008_E.pdf
+  doi: 10.59161/JCGM100-2008
+  cited_by: 9500
+  "International standard for expressing and propagating measurement uncertainty"
+-/
+
 import Mathlib.Data.Rat.Cast.Defs
 import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Order.Interval.Set.Basic

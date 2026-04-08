@@ -17,6 +17,19 @@ links:
   - Thiemann, Modern canonical quantum GR | https://arxiv.org/abs/gr-qc/0110034 | textbook
   - Penrose, Angular momentum 1971 | https://doi.org/10.1017/CBO9780511524486 | paper
 -/
+/- NARRATIVE
+Spin networks are the quantum states of spatial geometry in loop quantum gravity (LQG):
+graphs with edges labeled by SU(2) spins j and vertices by intertwiners. The area operator
+on spin network states has a discrete spectrum with eigenvalues proportional to
+sum sqrt(j_i(j_i+1)) times the Planck area, predicting that space itself is quantized.
+The minimum nonzero area (area gap) A_gap = 8*pi*gamma*l_P^2*sqrt(3/4) from spin j=1/2
+is the most concrete prediction of any quantum gravity approach. This file defines
+SpinNetwork on SimpleGraph using PhysProof's SU2Irreps SpinLabel type, the area eigenvalue
+formula, and proves area non-negativity, the empty-surface theorem, the area gap equality,
+and area gap positivity. The volume operator (nonzero only at vertices with valence >= 4)
+and connections to Regge calculus via triangulation duality are stated as typed
+placeholders pending deeper representation theory infrastructure.
+-/
 /- REFERENCES
 PAPER: Rovelli & Smolin, "Spin Networks and Quantum Gravity", Phys. Rev. D 52 (1995) 5743
   url: https://arxiv.org/abs/gr-qc/9505006

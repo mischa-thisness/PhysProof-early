@@ -33,6 +33,17 @@ This file defines the special unitary group SU(n) and related structures.
 SO(n) theory is in `SpecialOrthogonalGroup.lean`.
 -/
 
+/- NARRATIVE
+Matrix Lie groups are the concrete incarnations of the abstract gauge symmetries
+that govern fundamental interactions. This file constructs SU(n) as a subgroup of
+the unitary matrices satisfying det = 1, establishes its smooth manifold and Lie
+group structure, and connects it to Mathlib's `Matrix.unitaryGroup`. In Yang-Mills
+theory, the gauge group is always a compact matrix Lie group -- SU(3) for the
+strong force, SU(2) for the weak force, U(1) for electromagnetism. The matrix
+representation is essential for computing the Yang-Mills action S[A] = Tr(F ^ *F),
+where the trace is literally the matrix trace in the defining representation.
+-/
+
 /- REFERENCES
 PAPER: [Bröcker-tom Dieck, Theorem III.1.1](https://link.springer.com/book/10.1007/978-3-662-12918-0)
   url: https://link.springer.com/book/10.1007/978-3-662-12918-0

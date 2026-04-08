@@ -81,6 +81,34 @@ and Sgr A* (2022), testing general relativity in the strong-field regime.
 - EHT Collaboration, ApJL 930, L12 (2022) — first image of Sgr A*
 -/
 
+/- NARRATIVE
+This file validates general relativity in the strong-field regime using Event Horizon
+Telescope shadow measurements of M87* (2019) and Sgr A* (2022). The GR Kerr metric
+predicts a photon ring shadow diameter of approximately 5.2 Schwarzschild radii scaled
+by mass and distance; the measured shadows at 42 +- 3 and 51.8 +- 2.3 microarcseconds
+respectively fall within these predictions. The file proves GR consistency for both
+objects, demonstrates that both shadows lie in a combined GR window despite M87* being
+1500x more massive than Sgr A*, and falsifies modified gravity theories (e.g., certain
+boson star models) that predict no shadow or a very small shadow diameter below 10
+microarcseconds. These observations provide the most direct test of event horizon
+physics and connect to the Bekenstein bound and Poincare invariance formalized elsewhere
+in PhysProof.
+-/
+
+/- REFERENCES
+PAPER: EHT Collaboration, "First M87 Event Horizon Telescope Results. I.", ApJL 875, L1 (2019)
+  url: https://doi.org/10.3847/2041-8213/ab0ec7
+  doi: 10.3847/2041-8213/ab0ec7
+  cited_by: 3800
+  "First image of a black hole shadow; M87* shadow diameter = 42 +- 3 microarcseconds"
+
+PAPER: EHT Collaboration, "First Sagittarius A* Event Horizon Telescope Results. I.", ApJL 930, L12 (2022)
+  url: https://doi.org/10.3847/2041-8213/ac6674
+  doi: 10.3847/2041-8213/ac6674
+  cited_by: 1200
+  "First image of Sgr A*; shadow diameter = 51.8 +- 2.3 microarcseconds"
+-/
+
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
 

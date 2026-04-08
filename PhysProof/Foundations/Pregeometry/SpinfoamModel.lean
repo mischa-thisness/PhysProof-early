@@ -16,6 +16,19 @@ links:
   - EPRL 2008 | https://arxiv.org/abs/0708.3059 | paper
   - Perez, The spinfoam approach to quantum gravity 2013 | https://doi.org/10.12942/lrr-2013-3 | paper
 -/
+/- NARRATIVE
+Spinfoam models provide the covariant (path integral) formulation of loop quantum gravity:
+a spinfoam is a 2-complex with faces labeled by SU(2) spins and edges by intertwiners,
+representing a "history" of spin network states just as a spacetime is a history of spatial
+geometries. This file defines the TwoComplex combinatorial structure (vertices, edges,
+faces with boundary maps), the Spinfoam labeling, and states the key physical results as
+typed placeholders: the Barrett-Crane vertex amplitude (1998) based on simple
+representations of Spin(4), the EPRL vertex amplitude (2008) incorporating the
+Barbero-Immirzi parameter, and the crucial semiclassical Regge limit where spinfoam
+amplitudes reproduce exp(i*S_Regge) for large spins. The partition function, cosmological
+constant regularization via quantum groups SU_q(2), and the compositional sewing property
+connecting to TQFT are also formalized as structural declarations.
+-/
 /- REFERENCES
 PAPER: Barrett & Crane, "Relativistic spin networks and quantum gravity"
   url: https://arxiv.org/abs/gr-qc/9709028

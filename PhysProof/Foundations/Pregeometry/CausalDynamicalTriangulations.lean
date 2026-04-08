@@ -16,6 +16,19 @@ links:
   - Ambjorn et al. Spectral dimension 2005 | https://arxiv.org/abs/hep-th/0505113 | paper
   - Loll, Quantum gravity from CDT 2019 | https://arxiv.org/abs/1905.08669 | paper
 -/
+/- NARRATIVE
+Causal dynamical triangulations (CDT) extend Regge calculus with a time foliation and
+Lorentzian signature to produce a well-defined nonperturbative path integral for quantum
+gravity. By assigning vertices to discrete time slices and restricting edges to connect
+adjacent or same slices (with timelike edges carrying negative squared length), CDT avoids
+the conformal mode instability that plagues Euclidean quantum gravity. Monte Carlo
+simulations reveal three phases: crumpled (A), branched polymer (B), and the physical de
+Sitter phase (C) which produces 4D universes with the correct spectral dimension running
+from ~4 at large scales to ~2 at short scales. This dimensional reduction matches
+predictions from asymptotic safety, Horava-Lifshitz gravity, and causal sets, suggesting
+a universal short-distance structure of quantum spacetime. The file defines FoliatedMesh,
+the CDT action, and states the key simulation results as typed placeholders.
+-/
 /- REFERENCES
 PAPER: Ambjorn, Jurkiewicz, Loll, "Non-perturbative Lorentzian path integral for gravity"
   url: https://arxiv.org/abs/hep-th/0002050

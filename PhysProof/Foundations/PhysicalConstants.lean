@@ -60,6 +60,22 @@ load-bearing for downstream proofs; SI numerical values are recorded
 in docstrings.
 -/
 
+/- NARRATIVE
+This file encodes the fundamental physical constants -- reduced Planck constant hbar, speed of
+light c, gravitational constant G, elementary charge e, and Boltzmann constant k_B -- as typed
+Quantity values carrying their SI dimensions at the type level, so that dimensional errors are
+caught at compile time rather than discovered in a failed experiment. The constants are set to 1
+(natural/Planck units) since only their positivity properties (hbar_pos, c_pos, G_pos) are
+load-bearing for downstream proofs; SI numerical values are recorded in docstrings for reference.
+The NaturalUnits typeclass captures the standard QFT convention hbar = c = 1 where energy, mass,
+and inverse length become interchangeable, and PlanckUnits extends this with G = 1, reaching the
+regime where quantum gravity effects become order-one. These typeclasses propagate through the
+library: the Yang-Mills action S[A] = (1/4g^2) integral Tr(F wedge *F) must be dimensionless,
+the mass gap Delta carries dimension of energy (M L^2 T^{-2}), and the gauge coupling constant's
+running under the renormalization group is constrained by its dimension -- all enforced by the
+type system defined in Units.lean and instantiated here. The file is entirely sorry-free.
+-/
+
 import Mathlib
 import PhysProof.Foundations.Units
 

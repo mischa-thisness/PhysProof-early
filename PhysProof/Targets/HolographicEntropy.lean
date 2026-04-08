@@ -17,6 +17,46 @@ links:
   - Holographic principle (Wikipedia) | https://en.wikipedia.org/wiki/Holographic_principle | wiki
   - AdS/CFT correspondence (Wikipedia) | https://en.wikipedia.org/wiki/AdS/CFT_correspondence | wiki
 -/
+/- NARRATIVE
+The holographic principle -- that information in a region scales with boundary area, not
+volume -- is the deepest known constraint on spacetime information content. This file
+formalizes three convergent formulations: the Ryu-Takayanagi formula S(A) = Area(gamma_A)/4G
+giving entanglement entropy from minimal bulk surfaces in AdS/CFT; Bousso's covariant
+entropy bound generalizing Bekenstein to arbitrary light-sheets in any spacetime; and
+Casini's derivation of the Bekenstein bound purely from positivity of relative entropy.
+All three point to the same conclusion: bulk spacetime geometry is redundant and can be
+reconstructed from boundary data. The file proves RT non-negativity and subadditivity
+from the definitions and states the deeper results as typed placeholders.
+-/
+/- REFERENCES
+PAPER: Ryu, Takayanagi, "Holographic Derivation of Entanglement Entropy from the anti-de Sitter Space/Conformal Field Theory Correspondence", Phys. Rev. Lett. 96 (2006) 181602
+  url: https://arxiv.org/abs/hep-th/0603001
+  arxiv: hep-th/0603001
+  doi: 10.1103/PhysRevLett.96.181602
+  cited_by: 4500
+  "The RT formula: entanglement entropy = minimal surface area / 4G in AdS/CFT"
+
+PAPER: Bousso, "A covariant entropy conjecture", JHEP 9907 (1999) 004
+  url: https://arxiv.org/abs/hep-th/9905177
+  arxiv: hep-th/9905177
+  doi: 10.1088/1126-6708/1999/07/004
+  cited_by: 1000
+  "Covariant entropy bound generalizing Bekenstein to arbitrary spacetimes via light-sheets"
+
+PAPER: Casini, "Relative entropy and the Bekenstein bound", Class. Quantum Grav. 25 (2008) 205021
+  url: https://arxiv.org/abs/0903.0319
+  arxiv: 0903.0319
+  doi: 10.1088/0264-9381/25/20/205021
+  cited_by: 350
+  "Derives Bekenstein bound from positivity of relative entropy -- the most rigorous derivation"
+
+PAPER: Van Raamsdonk, "Building up spacetime with quantum entanglement", Gen. Relativ. Gravit. 42 (2010) 2323-2329
+  url: https://arxiv.org/abs/1005.3035
+  arxiv: 1005.3035
+  doi: 10.1007/s10714-010-1034-0
+  cited_by: 800
+  "Entanglement is the fabric of spacetime -- removing entanglement disconnects geometry"
+-/
 import PhysProof.Linter
 import PhysProof.Foundations.Pregeometry.TensorNetwork
 import PhysProof.Physics.Quantum.BekensteinBound

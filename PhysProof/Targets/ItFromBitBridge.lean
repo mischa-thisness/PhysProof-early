@@ -73,6 +73,19 @@ This is Wheeler's thesis made rigorous at the level of
 [spectral theory](https://en.wikipedia.org/wiki/Spectral_theorem).
 -/
 
+/- NARRATIVE
+The It-from-Bit bridge formalizes Wheeler's thesis at the level of spectral theory,
+connecting the discrete world of finite computations to the continuous world of
+operator spectra. The forward direction (it_from_bit_bridge) shows that a continuous
+mass gap implies any finite integer approximation of the spectrum has a discrete gap.
+The reverse direction (bit_implies_it) shows that if a BF program finds gaps in ALL
+finite rational approximations, the continuous operator must have a mass gap -- using
+the density of Q in R for a contrapositive argument. The asymmetry between N-forward
+and Q-reverse is fundamental: embedding (N -> R) is easier than approximation
+(R -> Q), reflecting the deep distinction between discretization and reconstruction.
+This bridge is the formal content of "physics emerges from information."
+-/
+
 /- REFERENCES
 PAPER: Reed & Simon Vol I, Thm VII.2 (spectrum = support of spectral measure)
   url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0

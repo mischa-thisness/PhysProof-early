@@ -15,6 +15,18 @@ links:
   - Myrheim 1978 | https://doi.org/10.17877/DE290R-9428 | paper
   - Surya, The causal set approach 2019 | https://doi.org/10.1007/s41114-019-0023-1 | paper
 -/
+/- NARRATIVE
+Sprinkling is the fundamental bridge between causal sets (discrete) and Lorentzian
+manifolds (continuum): a Poisson point process at density rho generates random spacetime
+events whose causal order is inherited from the manifold. The resulting random partial
+order is a causal set that, with high probability, faithfully represents the original
+spacetime. This file axiomatizes the Sprinkling structure (since Mathlib lacks Poisson
+point processes on manifolds), defines the induced causal order on sprinkled points, and
+proves it inherits reflexivity, transitivity, and antisymmetry from the manifold. The
+Myrheim-Meyer dimension estimator recovers the spacetime dimension from the fraction of
+causally related pairs, with f(d) = Gamma(d+1)*Gamma(d/2)/(4*Gamma(3d/2)). Sprinkling is
+essential for extracting predictions and proving the BD action's continuum limit.
+-/
 /- REFERENCES
 PAPER: Bombelli, Lee, Meyer, Sorkin, "Space-time as a causal set", Phys. Rev. Lett. 59 (1987) 521
   url: https://doi.org/10.1103/PhysRevLett.59.521

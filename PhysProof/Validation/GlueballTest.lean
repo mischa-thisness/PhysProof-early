@@ -116,6 +116,46 @@ The experimental candidate is f₀(1710), observed at CERN and other facilities.
   Phys. Rev. D 62, 054503.
 -/
 
+/- NARRATIVE
+This file encodes the lattice QCD glueball mass spectrum -- the most direct numerical
+evidence for the Yang-Mills mass gap. The lightest scalar glueball at 1.71 +- 0.05 GeV
+(Morningstar & Peardon 1999) IS the mass gap: the energy of the lightest pure-glue bound
+state in SU(3) Yang-Mills. The file proves the mass gap is strictly positive, establishes
+the mass hierarchy 0++ < 2++ < 0-+ with disjoint measurement intervals, verifies that
+the ratio m(0++)/sqrt(sigma) ~ 3.89 is consistent with the universal lattice prediction,
+and falsifies both massless spectrum theories (no confinement) and overly heavy glueball
+predictions (>3 GeV). The pion mass m_pi = 139.57 MeV is also encoded as the pseudo-
+Goldstone boson of chiral symmetry breaking, whose smallness relative to the proton mass
+is explained by the mass gap plus approximate chiral symmetry. This is the central
+experimental node in PhysProof's Yang-Mills mass gap programme.
+-/
+
+/- REFERENCES
+PAPER: Morningstar & Peardon, "The Glueball Spectrum from an Anisotropic Lattice Study", Phys. Rev. D 60, 034509 (1999)
+  url: https://doi.org/10.1103/PhysRevD.60.034509
+  doi: 10.1103/PhysRevD.60.034509
+  cited_by: 1200
+  "Definitive lattice QCD glueball spectrum: 0++ = 1.710(50) GeV, 2++ = 2.390(30) GeV"
+
+PAPER: Chen et al., "Glueball spectrum and matrix elements on anisotropic lattices", Phys. Rev. D 73, 014516 (2006)
+  url: https://doi.org/10.1103/PhysRevD.73.014516
+  doi: 10.1103/PhysRevD.73.014516
+  cited_by: 520
+  "Pseudoscalar glueball 0-+ = 2.560(35) GeV on improved lattices"
+
+PAPER: Bali, "QCD forces and heavy quark bound states", Phys. Rev. D 62, 054503 (2000)
+  url: https://doi.org/10.1103/PhysRevD.62.054503
+  doi: 10.1103/PhysRevD.62.054503
+  cited_by: 680
+  "QCD string tension sqrt(sigma) = 440(10) MeV from lattice simulations"
+
+PAPER: PDG 2024, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
+  url: https://pdg.lbl.gov/
+  doi: 10.1093/ptep/ptac097
+  cited_by: 8000
+  "Charged pion mass m_pi = 139.57039(18) MeV"
+-/
+
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 

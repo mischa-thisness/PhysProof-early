@@ -51,6 +51,18 @@ Perron-Frobenius then guarantees:
 * Krein & Rutman, *Doklady* (1948)
 -/
 
+/- NARRATIVE
+Perron-Frobenius theory guarantees that a compact positive operator with a strictly
+positive kernel has a unique largest eigenvalue (the Perron root), which is simple
+and has a strictly positive eigenvector. In lattice gauge theory, the transfer matrix
+kernel exp(-beta S(U,V)) is strictly positive because the Wilson action is real-valued
+and the exponential is everywhere positive. This makes the transfer matrix
+"positivity-improving," and Perron-Frobenius then delivers three crucial facts: the
+vacuum eigenvalue is non-degenerate (unique ground state), the vacuum eigenvector is
+strictly positive (probabilistic interpretation), and the spectral gap lambda_0 > lambda_1
+is strict (the mass gap exists on a finite lattice).
+-/
+
 /- REFERENCES
 PAPER: Reed & Simon, Vol IV, Thm XIII.43
   url: https://doi.org/10.6028/nbs.ir.81-1645

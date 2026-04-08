@@ -62,6 +62,18 @@ The X,Y bosons mediate proton decay: p → e⁺ + π⁰.
 * Baez & Huerta, *Bull. AMS* 47 (2010) — modernized treatment
 -/
 
+/- NARRATIVE
+The Georgi-Glashow SU(5) model is the simplest grand unified theory, embedding the
+Standard Model gauge group into SU(5) via a block-diagonal map that sends
+(SU(3) x SU(2) x U(1))/Z_6 injectively into SU(5). One generation of fermions
+splits into two SU(5) representations: the anti-fundamental 5-bar (containing
+right-handed down antiquarks and left-handed leptons) and the antisymmetric tensor
+10 (containing left-handed quarks and right-handed up antiquarks). The 24 gauge
+bosons include the 12 Standard Model bosons plus 12 new X and Y bosons mediating
+proton decay at rate proportional to M_GUT^{-4}. This file constructs the explicit
+embedding, proves kernel Z_6, and defines the fermion representations.
+-/
+
 /- REFERENCES
 PAPER: Baez & Huerta, §3.1
   url: https://doi.org/10.2307/j.cttq955w.10

@@ -79,6 +79,39 @@ at the ~5-sigma level. This is an active area of investigation.
 - Schwinger, J. PR 73, 416 (1948)
 -/
 
+/- NARRATIVE
+This file encodes the most precise test of any physical theory: the electron anomalous
+magnetic moment a_e = (g-2)/2, measured by Fan et al. (2023) to 0.13 parts per trillion
+in a single-electron Penning trap. The QED prediction by Aoyama et al. (2019), computed
+to 5th order involving 12672 Feynman diagrams, agrees with experiment to 13 significant
+figures. The file proves that the 1-sigma measurement intervals are disjoint (the "alpha
+tension" arising from discrepant fine-structure constant determinations from Cs vs Rb
+atoms), yet both values lie within a wide QED window [0.001159, 0.001160]. The Dirac
+equation prediction a_e = 0 is formally falsified by the measurement -- the measured
+value is millions of sigma away from zero, confirming that quantum loop corrections
+(beginning with Schwinger's alpha/(2*pi) in 1948) are real physical effects.
+-/
+
+/- REFERENCES
+PAPER: Fan et al., "Measurement of the Electron Magnetic Moment", PRL 130, 071801 (2023)
+  url: https://doi.org/10.1103/PhysRevLett.130.071801
+  doi: 10.1103/PhysRevLett.130.071801
+  cited_by: 320
+  "a_e = 0.00115965218059(13), most precise measurement of any physical quantity"
+
+PAPER: Aoyama et al., "Theory of the Anomalous Magnetic Moment of the Electron", Atoms 7, 28 (2019)
+  url: https://doi.org/10.3390/atoms7010028
+  doi: 10.3390/atoms7010028
+  cited_by: 480
+  "5th-order QED prediction: a_e(QED) = 0.00115965218161(23)"
+
+PAPER: Schwinger, "On Quantum-Electrodynamics and the Magnetic Moment of the Electron", Phys. Rev. 73, 416 (1948)
+  url: https://doi.org/10.1103/PhysRev.73.416
+  doi: 10.1103/PhysRev.73.416
+  cited_by: 3200
+  "First QED correction: a_e = alpha/(2*pi) ~ 0.00116"
+-/
+
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 

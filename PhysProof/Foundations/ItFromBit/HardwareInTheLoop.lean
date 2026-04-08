@@ -39,6 +39,39 @@ The mass gap of QCD IS the theorem being checked. This self-reference is the
 heart of the "It from Bit" bootstrap.
 -/
 
+/- NARRATIVE
+This file closes the loop in Wheeler's "It from Bit" by bridging abstract BF computation and
+physical hardware execution. The HardwareSpec structure defines what it means for a physical
+device to faithfully execute a BF program: for every program and input, the hardware produces
+the same output as the abstract bfRunOnInput interpreter at some sufficient fuel level. The
+theorem hardware_preserves_gap_detection then shows that if the abstract BF gap detector
+returns "gap detected" (output [1]) and the hardware satisfies HardwareSpec, the physical
+device also returns "gap detected." This is not a metaphor -- the Lean kernel checking this
+proof runs on silicon whose atoms are bound by QCD, the very theory whose mass gap is being
+computed. The formulation is axiom-free: HardwareSpec is a Prop that must be proved for any
+concrete hardware model, avoiding kernel axioms about physical systems. The one remaining sorry
+requires proving fuel monotonicity of bfRun (if the interpreter produces output at fuel n, it
+produces the same output at any fuel >= n), a standard interpreter property.
+-/
+
+/- REFERENCES
+PAPER: Wheeler, "Information, Physics, Quantum: The Search for Links" in Complexity, Entropy and the Physics of Information (1990)
+  url: https://philpapers.org/rec/WHEIFB
+  "The foundational 'It from Bit' essay whose hardware-in-the-loop closure this file formalizes."
+
+PAPER: Landauer, "The physical nature of information", Physics Letters A 217 (1996) 188-193
+  url: https://doi.org/10.1016/0375-9601(96)00453-7
+  doi: 10.1016/0375-9601(96)00453-7
+  cited_by: 1156
+  "Information is physical -- computation requires a physical substrate, grounding the hardware spec."
+
+PAPER: Deutsch, "Quantum Theory, the Church-Turing Principle and the Universal Quantum Computer", Proc. R. Soc. A 400 (1985) 97-117
+  url: https://doi.org/10.1098/rspa.1985.0070
+  doi: 10.1098/rspa.1985.0070
+  cited_by: 5892
+  "Physical Church-Turing thesis: every physically realizable computation can be simulated by a universal quantum computer."
+-/
+
 import PhysProof.Foundations.ItFromBit.Interpreter
 
 set_option autoImplicit false

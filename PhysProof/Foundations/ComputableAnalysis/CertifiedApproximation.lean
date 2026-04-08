@@ -41,6 +41,41 @@ uncertainty, and the `bound` is the proof that the reading is within
 the uncertainty of the true value.
 -/
 
+/- NARRATIVE
+This file defines the CertifiedApprox structure, the formal currency of computable physics:
+a rational value paired with a rational error radius and a machine-checked proof that the
+value lies within that radius of the (possibly noncomputable) true real number. Every physical
+prediction in the library ultimately produces a CertifiedApprox -- an instrument reading plus
+uncertainty bound -- making "good enough for experiment" a type-level guarantee rather than a
+hand-waving claim. The file proves that CertifiedApprox is closed under addition, negation,
+and rational multiplication via the triangle inequality and standard error propagation, and
+provides a certifiesPositive predicate for deciding sign from approximate data. This connects
+to ComputableReal.lean upstream (which provides the approximation sequences) and to
+FiniteDimSpectral.lean downstream (which computes eigenvalues as CertifiedApprox values),
+forming the middle link in the chain from abstract Hilbert-space spectral theory to concrete
+rational-arithmetic predictions that a BF program can output.
+-/
+
+/- REFERENCES
+PAPER: Tucker, "Validated Numerics: A Short Introduction to Rigorous Computations" (2011)
+  url: https://doi.org/10.1515/9781400838974
+  doi: 10.1515/9781400838974
+  cited_by: 294
+  "Foundational reference for interval arithmetic and certified computation with error bounds."
+
+PAPER: Brisebarre & Joldes, "Chebyshev Interpolation Polynomial-based Tools for Rigorous Computing", ISSAC (2010)
+  url: https://doi.org/10.1145/1837934.1837966
+  doi: 10.1145/1837934.1837966
+  cited_by: 36
+  "Rigorous polynomial approximation techniques used in validated numerics."
+
+PAPER: Boldo, Lelay & Melquiond, "Coquelicot: A User-Friendly Library of Real Analysis for Coq", Math. Comput. Sci. 9 (2015) 41-62
+  url: https://doi.org/10.1007/s11786-014-0181-1
+  doi: 10.1007/s11786-014-0181-1
+  cited_by: 112
+  "Prior art for formalized certified real-number computation in a proof assistant."
+-/
+
 import PhysProof.Foundations.ComputableAnalysis.ComputableReal
 import Mathlib.Util.AssertNoSorry
 

@@ -66,6 +66,22 @@ We do NOT replace PhysProof's `DensityOperator` with `MState`. Instead:
 - New quantum channel work imports `CPTPMap` directly
 -/
 
+/- NARRATIVE
+This file bridges two independent formalizations of quantum information theory: PhysProof's
+basis-free DensityOperator (a positive trace-one linear map on an abstract inner product
+space, generalizable to infinite dimensions for Yang-Mills) and Lean-QuantumInfo's
+matrix-based MState (a positive trace-one Hermitian matrix indexed by a Fintype, enabling
+concrete eigenvalue computations). Both correctly formalize the same physics and are isomorphic
+for finite-dimensional spaces via basis selection. The bridge re-exports key results from
+Lean-QuantumInfo that PhysProof previously lacked: the full CPTP quantum channel hierarchy
+(Hamiltonian-preserving through completely positive trace-preserving), proved strong
+subadditivity (qcmi_nonneg, zero sorrys), von Neumann entropy with continuity and SWAP
+invariance, quantum relative entropy with joint convexity, sandwiched Renyi entropy, the
+Loewner order, and operator-monotone matrix logarithm. Rather than replacing PhysProof's
+types, the bridge maintains both representations -- basis-free for physics reasoning,
+matrix-based for computation -- with sorry'd isomorphism theorems connecting them when needed.
+-/
+
 /- REFERENCES
 PAPER: Reed & Simon Vol I, Section VI.5
   url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0

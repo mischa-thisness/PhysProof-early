@@ -42,6 +42,40 @@ type-theoretic quotient.
 -- REFERENCE: Donaldson & Kronheimer, "The Geometry of 4-Manifolds", Ch. 4
 -/
 
+/- NARRATIVE
+The gauge quotient space A/G is the true physical configuration space of Yang-Mills
+theory -- the space of connections modulo gauge transformations. Two connections
+related by a gauge transformation describe identical physics, so physical observables
+must be functions on A/G, not on the space of connections A itself. This file
+constructs A/G as a Lean Quotient type using the gauge equivalence relation from
+GaugeTransformation.lean. The type-theoretic quotient enforces gauge invariance at
+the type level: any function defined on GaugeQuotientSpace is automatically gauge-
+invariant, and a function that accidentally depends on gauge choice will fail to
+typecheck. The moduli space A/G has rich geometric structure (singularities at
+reducible connections, Donaldson invariants) but this file focuses on the algebraic
+quotient construction.
+-/
+
+/- REFERENCES
+PAPER: Donaldson & Kronheimer, The Geometry of 4-Manifolds, Ch. 4
+  url: https://doi.org/10.1093/oso/9780198535539.001.0001
+  doi: 10.1093/oso/9780198535539.001.0001
+  cited_by: 1800
+  "Moduli space of anti-self-dual connections, singularities at reducible connections"
+
+PAPER: Atiyah & Singer, "The Index of Elliptic Operators IV", Ann. Math. 93 (1971)
+  url: https://doi.org/10.2307/1970756
+  doi: 10.2307/1970756
+  cited_by: 1200
+  "Index theory for gauge-theoretic moduli spaces"
+
+PAPER: Freed & Uhlenbeck, Instantons and Four-Manifolds, Springer 1991
+  url: https://doi.org/10.1007/978-1-4613-9703-8
+  doi: 10.1007/978-1-4613-9703-8
+  cited_by: 800
+  "Rigorous construction of the moduli space A/G for Yang-Mills instantons"
+-/
+
 import PhysProof.Geometry.FiberBundle.GaugeTransformation
 
 set_option autoImplicit false

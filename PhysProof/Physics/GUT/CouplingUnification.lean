@@ -67,6 +67,38 @@ for SUSY GUTs.
 * Langacker & Luo, *Phys. Rev. D* 44 (1991) — precision unification analysis
 -/
 
+/- NARRATIVE
+Coupling unification is the most quantitative prediction of grand unification: the
+three Standard Model gauge couplings (alpha_1, alpha_2, alpha_3), which differ by
+orders of magnitude at low energy, converge to a single value alpha_GUT at the
+unification scale M_GUT ~ 10^16 GeV. This convergence is computed using one-loop
+renormalization group equations with beta-function coefficients determined by the
+particle content. The near-convergence in the SM (exact in SUSY extensions) is
+considered the strongest empirical evidence for grand unification. This file defines
+the one-loop beta coefficients, the running coupling solutions, and the unification
+condition, connecting to the existing RG infrastructure in RenormalizationGroup.lean.
+-/
+
+/- REFERENCES
+PAPER: Georgi, Quinn & Weinberg, "Hierarchy of Interactions in Unified Gauge Theories", PRL 33 (1974) 451
+  url: https://doi.org/10.1103/PhysRevLett.33.451
+  doi: 10.1103/PhysRevLett.33.451
+  cited_by: 2800
+  "First calculation of gauge coupling running and GUT scale prediction"
+
+PAPER: Dimopoulos, Raby & Wilczek, "Unification of Couplings", Phys. Lett. B 112 (1982) 133
+  url: https://doi.org/10.1016/0370-2693(82)90313-6
+  doi: 10.1016/0370-2693(82)90313-6
+  cited_by: 1200
+  "Precise coupling unification in supersymmetric GUTs"
+
+PAPER: Langacker & Luo, "Implications of Precision Electroweak Experiments", PRD 44 (1991) 817
+  url: https://doi.org/10.1103/PhysRevD.44.817
+  doi: 10.1103/PhysRevD.44.817
+  cited_by: 950
+  "Precision analysis of coupling unification with LEP data"
+-/
+
 import Mathlib
 import PhysProof.Physics.GUT.StandardModelGroup
 import PhysProof.Physics.GUT.GeorgiGlashow

@@ -17,6 +17,40 @@ links:
   - Pastawski et al., Holographic quantum error-correcting codes (2015) | https://arxiv.org/abs/1503.06237 | paper
   - Ryu-Takayanagi formula (Wikipedia) | https://en.wikipedia.org/wiki/Ryu%E2%80%93Takayanagi_conjecture | wiki
 -/
+/- NARRATIVE
+Tensor networks provide the most concrete realization of the holographic principle: a
+graph with tensors at vertices and contracted indices along edges encodes a quantum state
+whose entanglement structure mirrors the geometry of the graph. Swingle (2012) showed that
+the MERA (Multiscale Entanglement Renormalization Ansatz) naturally produces a discrete
+anti-de Sitter geometry, while the HaPPY code (Pastawski et al. 2015) proved an exact
+discrete Ryu-Takayanagi formula for perfect tensor networks. This file formalizes
+TensorNetwork on SimpleGraph with bond dimensions, MERA with hierarchical scale layers,
+and HaPPYCode with its holographic entropy formula S(A) = |minimal cut| * log(chi). The
+bond dimension chi plays the role of exp(Area/4G) -- the discrete Bekenstein bound --
+making tensor networks the bridge between quantum information and emergent spacetime.
+-/
+/- REFERENCES
+PAPER: Swingle, "Entanglement Renormalization and Holography", Phys. Rev. D 86 (2012) 065007
+  url: https://arxiv.org/abs/0905.1317
+  arxiv: 0905.1317
+  doi: 10.1103/PhysRevD.86.065007
+  cited_by: 700
+  "Shows MERA geometry is discretized AdS -- the tensor network / holography connection"
+
+PAPER: Pastawski, Yoshida, Harlow, Preskill, "Holographic quantum error-correcting codes", JHEP 06 (2015) 149
+  url: https://arxiv.org/abs/1503.06237
+  arxiv: 1503.06237
+  doi: 10.1007/JHEP06(2015)149
+  cited_by: 900
+  "The HaPPY code: perfect tensors realize exact discrete Ryu-Takayanagi"
+
+PAPER: Vidal, "Entanglement Renormalization", Phys. Rev. Lett. 99 (2007) 220405
+  url: https://arxiv.org/abs/cond-mat/0512165
+  arxiv: cond-mat/0512165
+  doi: 10.1103/PhysRevLett.99.220405
+  cited_by: 1200
+  "Original MERA proposal and its entanglement area law"
+-/
 import PhysProof.Linter
 import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.Combinatorics.SimpleGraph.Finite

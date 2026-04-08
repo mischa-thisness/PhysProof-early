@@ -66,6 +66,24 @@ Einselection is PREREQUISITE to quantum Darwinism:
   interpretations of quantum mechanics." Rev. Mod. Phys. 76: 1267.
 -/
 
+/- NARRATIVE
+This file formalizes environment-induced superselection (einselection), the mechanism by which
+interaction with the environment selects a unique preferred basis of "pointer states" that
+alone survive decoherence, explaining why we observe definite measurement outcomes rather than
+quantum superpositions. The core structure PointerObservable encodes the commutation criterion
+[Pi tensor 1_E, H_int] = 0 identifying the system observable whose eigenstates are stable
+under the system-environment interaction. The PureDecoherenceModel captures the idealized
+dynamics where pointer states are exactly preserved while the corresponding environment states
+orthogonalize, destroying interference between pointer-state branches. The no_broadcast_superposition
+theorem formalizes Wootters-Zurek no-cloning for this context: superpositions of pointer states
+become entangled with the environment rather than being copied, which is why only pointer states
+can be redundantly encoded. The predictability sieve generalizes the pointer basis by minimizing
+entropy production rate, identifying the most predictable states as those most robust under
+decoherence. Einselection is prerequisite to quantum Darwinism proper: it selects WHAT gets
+redundantly encoded in the environment (Redundancy.lean) and ultimately observed as objective
+classical reality (SpectrumBroadcast.lean).
+-/
+
 import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.DensityOperator
 import Mathlib.Util.AssertNoSorry

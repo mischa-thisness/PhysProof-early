@@ -73,6 +73,23 @@ Envariance is the algebraic core of quantum Darwinism:
   of quantum probabilities." Found. Phys. 33: 1665-1680.
 -/
 
+/- NARRATIVE
+This file formalizes Zurek's envariance (environment-assisted invariance) argument, deriving
+the Born rule p = |alpha|^2 not as a postulate but as the unique probability assignment
+consistent with the symmetry structure of entangled quantum states. The derivation proceeds
+through the Schmidt decomposition (the quantum analogue of SVD), which writes any bipartite
+state as |Psi> = sum alpha_i |s_i>|e_i> with orthonormal bases. The IsEnvariant predicate
+captures the key symmetry: a state is envariant under a system transformation U_S if there
+exists an environment transformation U_E such that (U_S tensor U_E)|Psi> = |Psi>. The
+derivation then proceeds in three steps -- equal coefficients imply equiprobability (by
+permutation symmetry), rational coefficients yield the Born rule (by fine-graining), and
+real coefficients follow by continuity. The capstone quantum_darwinism_implies_born_rule
+chains einselection (pointer state selection), decoherence (environment orthogonalization),
+and envariance (probability forcing) into a single derivation, completing the quantum
+Darwinism circle. This file blocks born_rule_from_bits, strengthening the "probability
+from computation" story at the heart of "It from Bit."
+-/
+
 import Mathlib
 import PhysProof.Foundations.QuantumDarwinism.DensityOperator
 import PhysProof.Foundations.QuantumDarwinism.Einselection

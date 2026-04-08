@@ -109,6 +109,20 @@ symmetric tensor powers and exterior powers. The Fock space instances
 Classical.dec on Memℓp for totality). Vacuum, CCR, CAR theorems remain sorry'd.
 -/
 
+/- NARRATIVE
+Fock space is the Hilbert space of quantum field theory, describing states with
+variable particle number. The bosonic Fock space F_+(h) is an infinite direct sum
+of symmetrized tensor powers of the one-particle space h, while the fermionic
+F_-(h) uses antisymmetric (exterior) powers. Creation operators a^dagger(f) add
+a particle in state f, annihilation operators a(f) remove one, and their commutation
+relations -- [a(f), a^dagger(g)] = <f,g> for bosons, {c(f), c^dagger(g)} = <f,g>
+for fermions -- encode the quantum statistics. The free Yang-Mills field (before
+interactions) lives on a bosonic Fock space built from the one-particle space of
+transverse gluon modes. Mathlib currently lacks inner product structure on symmetric
+tensor powers, so the n-particle sector instances are sorry'd, but the Fock space
+type itself is concrete (backed by Mathlib's lp spaces).
+-/
+
 /- REFERENCES
 PAPER: Reed & Simon Vol. II, Ch. X.7
   url: https://doi.org/10.21236/ada280091

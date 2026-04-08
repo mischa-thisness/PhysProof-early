@@ -100,6 +100,45 @@ why the universe contains more matter than antimatter.
 - Jarlskog, Phys. Rev. Lett. 55, 1039 (1985)
 -/
 
+/- NARRATIVE
+This file encodes the CKM matrix elements and Jarlskog invariant from PDG 2024, testing
+the Standard Model's flavor structure and CP violation. The CKM hierarchy |V_ud| > |V_us|
+> |V_cb| is proved formally, reflecting the approximate diagonal structure parametrized by
+powers of the Cabibbo angle lambda ~ 0.225. First-row unitarity |V_ud|^2 + |V_us|^2 is
+verified to lie in [0.998, 1.001], consistent with three-generation unitarity. The
+Jarlskog invariant J = (3.08 +- 0.15) x 10^{-5} is proved strictly positive (confirming
+CP violation exists in the Standard Model) and strictly less than 10^{-4} (confirming the
+violation is highly suppressed). Any theory predicting J < 10^{-7} is falsified. The
+smallness of J explains why Standard Model baryogenesis is insufficient to account for
+the observed matter-antimatter asymmetry, pointing to BSM CP violation.
+-/
+
+/- REFERENCES
+PAPER: PDG 2024, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
+  url: https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf
+  doi: 10.1093/ptep/ptac097
+  cited_by: 8000
+  "CKM matrix element world averages and Jarlskog invariant"
+
+PAPER: Cabibbo, "Unitary Symmetry and Leptonic Decays", Phys. Rev. Lett. 10, 531 (1963)
+  url: https://doi.org/10.1103/PhysRevLett.10.531
+  doi: 10.1103/PhysRevLett.10.531
+  cited_by: 5100
+  "Original quark mixing angle: sin(theta_C) ~ 0.225"
+
+PAPER: Kobayashi & Maskawa, "CP-Violation in the Renormalizable Theory of Weak Interaction", Prog. Theor. Phys. 49, 652 (1973)
+  url: https://doi.org/10.1143/PTP.49.652
+  doi: 10.1143/PTP.49.652
+  cited_by: 7800
+  "Three-generation CKM matrix: CP violation requires 3+ generations"
+
+PAPER: Jarlskog, "Commutator of the Quark Mass Matrices", Phys. Rev. Lett. 55, 1039 (1985)
+  url: https://doi.org/10.1103/PhysRevLett.55.1039
+  doi: 10.1103/PhysRevLett.55.1039
+  cited_by: 2800
+  "Rephasing-invariant measure J: necessary and sufficient for CP violation"
+-/
+
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
 

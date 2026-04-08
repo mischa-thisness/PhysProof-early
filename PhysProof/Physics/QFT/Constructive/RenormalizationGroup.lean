@@ -86,6 +86,19 @@ NOT prove the mass gap. The mass gap requires additional IR control.
 * Wilson & Kogut, *Phys. Reports* 12 (1974)
 -/
 
+/- NARRATIVE
+The renormalization group describes how the effective description of a quantum field
+theory changes as short-distance degrees of freedom are integrated out. The block-spin
+transformation coarse-grains the lattice by grouping sites into blocks, averaging
+fields, and rescaling -- generating a discrete flow on the space of couplings. For
+SU(N) Yang-Mills, asymptotic freedom (beta_0 > 0, Nobel Prize 2004) means the
+coupling decreases toward the UV, making each RG step perturbatively tractable.
+However, the mass gap is an IR phenomenon requiring non-perturbative control where
+the coupling is strong. Balaban's monumental 500-page program (1984-1989) established
+UV stability via rigorous multi-scale RG, but the mass gap itself remains unproved.
+This file defines the block-spin RG, one-loop beta function, and asymptotic freedom.
+-/
+
 /- REFERENCES
 PAPER: Gross & Wilczek (1973); Collins, Renormalization, Ch. 7
   url: https://doi.org/10.1017/cbo9780511622656

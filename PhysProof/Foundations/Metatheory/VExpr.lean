@@ -72,6 +72,22 @@ dimension runs `lean4checker`, which IS Lean4Lean's executable frontend
 verified kernel. This file makes the connection explicit and formal.
 -/
 
+/- NARRATIVE
+This file ports the core type-theoretic expression types from Mario Carneiro's Lean4Lean
+project (arXiv:2403.14064) -- the first complete verified typechecker for Lean 4, written in
+Lean itself. The port captures the mathematical specification (VExpr, VLevel, VEnv and their
+associated predicates) rather than the implementation, providing the formal vocabulary needed
+to state metatheoretic properties about the Lean kernel within Lean. This matters concretely
+for the Digital Physics Bootstrap: the claim "the universe is a type checker" now references
+a VERIFIED type checker whose reduction rules (beta, delta, iota, zeta, eta) have been
+machine-checked for correctness, whose typechecking is a fuel-bounded total function (hence
+computable, hence register-machine encodable, hence BF-simulable), and whose type uniqueness
+is proved. PhysProof already uses Lean4Lean indirectly via lean4checker (the envcheck
+integrity dimension), which replays .olean files through the verified kernel; this file makes
+that connection explicit and formalizable, blocking the Soundness.lean module where the full
+metatheoretic soundness statement lives.
+-/
+
 import PhysProof.Linter
 import Mathlib.Data.Set.Card
 

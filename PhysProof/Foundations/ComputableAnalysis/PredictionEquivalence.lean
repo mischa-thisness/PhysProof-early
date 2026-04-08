@@ -51,6 +51,40 @@ with a positive energy cost (Landauer) and bounded information content
 (Bekenstein). The prediction is self-consistently computable.
 -/
 
+/- NARRATIVE
+This is the capstone file of the Computable Physics infrastructure, proving that every
+physical prediction about a finite-dimensional quantum system can be computed to arbitrary
+precision without Classical.choice. The argument chains five prior results: the Bekenstein
+bound limits any bounded-region system to finitely many distinguishable states, rational
+Hermitian matrices have computable eigenvalues (FiniteDimSpectral.lean), eigenvalue
+computations produce CertifiedApprox certificates, CertifiedApprox values can be computed
+by BF programs (via the Turing completeness chain), and the BF computation itself is a
+physical system subject to the same analysis (Landauer's principle). The bootstrap theorem
+digital_physics_prediction_bootstrap closes the self-referential loop: the computation of
+a physical prediction is itself a physical process with positive energy cost and bounded
+information content, and that process's predictions are self-consistently computable. This
+formalizes Wheeler's "It from Bit" closure at the deepest level -- physics predicting
+physics predicting physics, with the fixed point guaranteed by Landauer and Bekenstein.
+-/
+
+/- REFERENCES
+PAPER: Wheeler, "It from Bit" in Sakharov Memorial Lectures on Physics (1990)
+  url: https://philpapers.org/rec/WHEIFB
+  "The foundational essay proposing that physical reality emerges from information-theoretic processes."
+
+PAPER: Bekenstein, "Universal upper bound on the entropy-to-energy ratio for bounded systems", Phys. Rev. D 23 (1981) 287-298
+  url: https://doi.org/10.1103/PhysRevD.23.287
+  doi: 10.1103/PhysRevD.23.287
+  cited_by: 1972
+  "Establishes the finite information content of bounded physical systems, grounding the finite-dimensionality assumption."
+
+PAPER: Landauer, "Irreversibility and Heat Generation in the Computing Process", IBM J. Res. Dev. 5 (1961) 183-191
+  url: https://doi.org/10.1147/rd.53.0183
+  doi: 10.1147/rd.53.0183
+  cited_by: 5785
+  "Proves computation has a minimum thermodynamic cost, connecting the BF prediction computation back to physics."
+-/
+
 import PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral
 import PhysProof.Foundations.ComputableAnalysis.NeuralApproximation
 import PhysProof.Targets.DigitalPhysicsBootstrap

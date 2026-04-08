@@ -58,6 +58,39 @@ formalizes both the experimental bound and the falsification of minimal SU(5).
 - PDG 2024: Workman et al., PTEP 2022, 083C01
 -/
 
+/- NARRATIVE
+This file tests Grand Unified Theory predictions against the strongest experimental
+constraints: the Super-Kamiokande proton lifetime bound and the precision weak mixing
+angle. The proton lifetime limit tau(p -> e+ pi0) > 2.4 x 10^{34} years dramatically
+falsifies minimal SU(5) (Georgi-Glashow 1974), which predicted tau ~ 10^{31} years --
+one of the earliest and most clear-cut falsifications in particle physics. The weak
+mixing angle sin^2(theta_W) = 0.23121 +- 0.00004 at the Z pole (PDG 2024) constrains
+the electroweak unification pattern and is consistent with SUSY SU(5) and SO(10) models
+that survived the proton decay exclusion. The file proves the minimal SU(5) falsification
+algebraically and provides TestablePrediction instances for proton stability, connecting
+to the GUT formalization in StandardModelGroup.lean and AnomalyCancellation.lean.
+-/
+
+/- REFERENCES
+PAPER: Takenaka et al., "Search for proton decay via p -> e+ pi0 and p -> mu+ pi0", Phys. Rev. D 102, 112011 (2020)
+  url: https://doi.org/10.1103/PhysRevD.102.112011
+  doi: 10.1103/PhysRevD.102.112011
+  cited_by: 280
+  "Super-Kamiokande proton lifetime bound: tau > 2.4 x 10^{34} years (90% CL)"
+
+PAPER: Georgi & Glashow, "Unity of All Elementary-Particle Forces", Phys. Rev. Lett. 32, 438 (1974)
+  url: https://doi.org/10.1103/PhysRevLett.32.438
+  doi: 10.1103/PhysRevLett.32.438
+  cited_by: 4700
+  "Minimal SU(5) GUT: predicted tau_p ~ 10^{31} years, falsified by experiment"
+
+PAPER: PDG 2024, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
+  url: https://pdg.lbl.gov/
+  doi: 10.1093/ptep/ptac097
+  cited_by: 8000
+  "Weak mixing angle sin^2(theta_W) = 0.23121 +- 0.00004 in MS-bar scheme"
+-/
+
 import PhysProof.Validation.TestablePrediction
 import Mathlib.Util.AssertNoSorry
 

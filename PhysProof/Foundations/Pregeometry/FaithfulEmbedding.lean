@@ -15,6 +15,36 @@ links:
   - Bombelli & Meyer, Origin of Lorentzian geometry (2004) | https://arxiv.org/abs/gr-qc/0405044 | paper
   - Hauptvermutung (causal sets) | https://en.wikipedia.org/wiki/Causal_sets#The_Hauptvermutung | wiki
 -/
+/- NARRATIVE
+A causal set is physically meaningful only if it can be faithfully embedded into a
+Lorentzian manifold -- order-preserving and with element density matching the spacetime
+volume in Planck units. This file axiomatizes Lorentzian manifolds (since Mathlib lacks
+Lorentzian geometry) and defines FaithfulEmbedding as an injective, order-preserving map
+from a CausalSet into a LorentzianManifold. The central conjecture is the Hauptvermutung:
+a faithful embedding, if it exists, determines the spacetime up to approximate isometry.
+Malament's theorem (1977) -- that causal isomorphism implies conformal isometry --
+provides the mathematical foundation. Together with volume counting, this gives the
+"order + number = geometry" principle that underlies the entire pregeometry program.
+-/
+/- REFERENCES
+PAPER: Malament, "The class of continuous timelike curves determines the topology of spacetime", J. Math. Phys. 18 (1977) 1399-1404
+  url: https://doi.org/10.1063/1.523436
+  doi: 10.1063/1.523436
+  cited_by: 350
+  "Causal isomorphism implies conformal isometry -- the key theorem for order-determines-geometry"
+
+PAPER: Bombelli, Meyer, "The origin of Lorentzian geometry", Phys. Lett. A 141 (1989) 226-228
+  url: https://arxiv.org/abs/gr-qc/0405044
+  arxiv: gr-qc/0405044
+  cited_by: 80
+  "Addresses uniqueness of faithful embeddings for causal sets"
+
+PAPER: Hawking, King, McCarthy, "A new topology for curved space-time which incorporates the causal, differential, and conformal structures", J. Math. Phys. 17 (1976) 174-181
+  url: https://doi.org/10.1063/1.522874
+  doi: 10.1063/1.522874
+  cited_by: 250
+  "Proves causal structure determines conformal structure under strong causality"
+-/
 import PhysProof.Linter
 import PhysProof.Foundations.Pregeometry.CausalSet
 /-!

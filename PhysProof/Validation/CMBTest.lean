@@ -82,6 +82,40 @@ and cosmological parameters, connecting to our information-theoretic foundations
 - Riess et al., ApJ 934, L7 (2022) — Hubble tension
 -/
 
+/- NARRATIVE
+This file encodes Planck satellite and SH0ES distance ladder measurements of fundamental
+cosmological parameters: the CMB temperature T = 2.7255 +- 0.0006 K, the Hubble
+constant from two independent methods, and the dark energy density Omega_Lambda = 0.6847.
+The central result is a formal proof of the Hubble tension: the Planck (67.36 +- 0.54
+km/s/Mpc) and SH0ES (73.04 +- 1.04 km/s/Mpc) measurement intervals are proved
+disjoint, meaning no single value of H_0 can simultaneously satisfy both measurements.
+This >4-sigma discrepancy is one of the biggest open problems in cosmology. The file also
+falsifies steady-state cosmology (which predicts no CMB) and demonstrates that dark energy
+dominates the energy budget of the universe (Omega_Lambda > 0.5). The cosmological
+constant connects to Wheeler-DeWitt and the problem of time formalized in
+WheelerDeWitt.lean.
+-/
+
+/- REFERENCES
+PAPER: Planck Collaboration, "Planck 2018 results. VI. Cosmological parameters", A&A 641, A6 (2020)
+  url: https://doi.org/10.1051/0004-6361/201833910
+  doi: 10.1051/0004-6361/201833910
+  cited_by: 14000
+  "CMB temperature, Hubble constant H_0 = 67.36 +- 0.54, dark energy density"
+
+PAPER: Riess et al., "A Comprehensive Measurement of the Local Value of the Hubble Constant", ApJ 934, L7 (2022)
+  url: https://doi.org/10.3847/2041-8213/ac5c5b
+  doi: 10.3847/2041-8213/ac5c5b
+  cited_by: 2400
+  "SH0ES H_0 = 73.04 +- 1.04 km/s/Mpc from Cepheid-calibrated Type Ia supernovae"
+
+PAPER: Fixsen, "The Temperature of the Cosmic Microwave Background", ApJ 707, 916 (2009)
+  url: https://doi.org/10.1088/0004-637X/707/2/916
+  doi: 10.1088/0004-637X/707/2/916
+  cited_by: 3100
+  "Most precise CMB temperature: T_CMB = 2.7255 +- 0.0006 K"
+-/
+
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 

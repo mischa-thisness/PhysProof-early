@@ -58,6 +58,20 @@ the Millennium Prize Problem). But the TYPE SIGNATURES are precise —
 they formalize what "grand unified proof" means.
 -/
 
+/- NARRATIVE
+This is the capstone file of PhysProof, bringing together three levels of unification
+into a single coherent mathematical framework. Physical unification embeds the
+Standard Model gauge group into compact simple groups (SU(5), Spin(10)) with anomaly
+cancellation and symmetry breaking. Methodological unification quantifies the mass
+gap theorem over ALL compact simple Lie groups G, so proving it for any G proves it
+for every GUT group simultaneously. Philosophical unification closes the bootstrap:
+the Lean kernel verifying this proof is itself a computation bounded by Bekenstein
+(Layer 2), whose energy spectrum is physical (Layer 3), and whose correctness is
+the content of the proof (Layer 1). Most theorems are sorry'd -- they depend on the
+Millennium Prize Problem -- but the type signatures precisely formalize what "grand
+unified proof" means as a mathematical statement.
+-/
+
 /- REFERENCES
 PAPER: Jaffe & Witten (2000); Georgi & Glashow (1974); Baez & Huerta (2010)
   url: https://doi.org/10.1103/physrevlett.37.398

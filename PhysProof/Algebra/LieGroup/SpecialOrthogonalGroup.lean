@@ -24,6 +24,32 @@ This file defines SO(n) and proves the SU(2) double cover of SO(3).
 See `PhysProof.Algebra.LieGroup.MatrixLieGroup` for SU(n) and helpers.
 -/
 
+/- NARRATIVE
+The special orthogonal group SO(n) consists of n x n real orthogonal matrices with
+determinant 1, representing rotations in n-dimensional Euclidean space. This file
+defines SO(n) as a matrix subgroup and constructs the SU(2) -> SO(3) double cover
+via the adjoint representation, which is the mathematical origin of spin in quantum
+mechanics. The double cover means SO(3) has fundamental group Z/2, so half-integer
+spin representations exist only for SU(2), not SO(3) -- explaining why fermions
+(spin-1/2 particles) require a full 4pi rotation to return to their original state.
+This infrastructure feeds into the CompactSimpleLieGroup classification needed for
+the Yang-Mills mass gap theorem.
+-/
+
+/- REFERENCES
+PAPER: Hall, Lie Groups, Lie Algebras, and Representations, Ch. 1-3
+  url: https://doi.org/10.1007/978-3-319-13467-3
+  doi: 10.1007/978-3-319-13467-3
+  cited_by: 3200
+  "Construction of SO(n) as matrix Lie group, SU(2)->SO(3) double cover via adjoint map"
+
+PAPER: Brocker & tom Dieck, Representations of Compact Lie Groups, Ch. I
+  url: https://doi.org/10.1007/978-3-662-12918-0
+  doi: 10.1007/978-3-662-12918-0
+  cited_by: 2100
+  "Compact group structure of SO(n), maximal torus, Weyl group"
+-/
+
 import PhysProof.Algebra.LieGroup.MatrixLieGroup
 import Mathlib.Util.AssertNoSorry
 

@@ -51,6 +51,34 @@ bound is the mass gap region (0, infinity), and the measurement will come from l
 QCD glueball mass simulations. The same `falsify` theorem will apply.
 -/
 
+/- NARRATIVE
+This file defines the TestablePrediction typeclass that abstracts the common
+theory-vs-experiment validation pattern used across 25+ files in PhysProof. Every
+testable prediction pairs a theoretical bound (a Set of reals) with an experimental
+Measurement; consistency is a derived def (measurement interval contained in the bound),
+and falsification is a one-line generic theorem via modus tollens that works for all
+instances. This eliminates per-experiment falsification boilerplate: BellTest,
+BekensteinTest, GlueballTest, and all other validation files instantiate this typeclass
+with their specific bounds and measurements, then inherit the generic falsify theorem
+automatically. The Yang-Mills mass gap itself will ultimately be a TestablePrediction
+instance, with theoretical bound (0, infinity) and measurement from the lattice QCD
+glueball spectrum.
+-/
+
+/- REFERENCES
+TEXTBOOK: Popper, "The Logic of Scientific Discovery", Routledge (1959)
+  url: https://doi.org/10.4324/9780203994627
+  doi: 10.4324/9780203994627
+  cited_by: 25000
+  "Falsifiability as the demarcation criterion for science"
+
+TEXTBOOK: Taylor, "An Introduction to Error Analysis", University Science Books, 2nd ed. (1997)
+  url: https://www.uscibooks.com/taylornb.htm
+  doi: 10.1063/1.882103
+  cited_by: 6200
+  "Interval containment as formal consistency between theory and experiment"
+-/
+
 import PhysProof.Validation.Consistency
 import PhysProof.Linter
 

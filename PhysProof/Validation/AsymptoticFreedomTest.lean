@@ -102,6 +102,46 @@ The running of α_s across energy scales, confirming asymptotic freedom
 - CMS: Eur. Phys. J. C 75, 186 (2015)
 -/
 
+/- NARRATIVE
+This file validates the defining property of non-abelian gauge theories -- asymptotic
+freedom -- by encoding measured values of the strong coupling constant alpha_s at three
+energy scales spanning three orders of magnitude (m_tau = 1.78 GeV, M_Z = 91.2 GeV,
+1 TeV) and proving that the coupling monotonically decreases with energy. The running
+of alpha_s is the experimental fingerprint of the negative one-loop beta function
+coefficient beta_0 < 0 for SU(3), formalized in RenormalizationGroup.lean. The file
+further encodes the inverse electroweak couplings alpha_1^{-1} and alpha_2^{-1} at the
+Z pole, proving their ordering is consistent with convergence at a high-energy
+unification scale. Each measurement is proved consistent with perturbative QCD bounds,
+and measurement intervals at adjacent scales are proved disjoint -- establishing that
+asymptotic freedom holds rigorously even accounting for experimental uncertainties.
+-/
+
+/- REFERENCES
+PAPER: PDG 2024, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
+  url: https://pdg.lbl.gov/2024/reviews/rpp2024-rev-qcd.pdf
+  doi: 10.1093/ptep/ptac097
+  cited_by: 8000
+  "World average alpha_s(M_Z) = 0.1180 +- 0.0009 and running coupling review"
+
+PAPER: CMS Collaboration, "Constraints on parton distribution functions and extraction of the strong coupling constant", Eur. Phys. J. C 75, 186 (2015)
+  url: https://doi.org/10.1140/epjc/s10052-015-3376-y
+  doi: 10.1140/epjc/s10052-015-3376-y
+  cited_by: 284
+  "alpha_s(1 TeV) = 0.0876 +- 0.0047 from inclusive jet cross sections"
+
+PAPER: Gross & Wilczek, "Ultraviolet Behavior of Non-Abelian Gauge Theories", Phys. Rev. Lett. 30, 1343 (1973)
+  url: https://doi.org/10.1103/PhysRevLett.30.1343
+  doi: 10.1103/PhysRevLett.30.1343
+  cited_by: 9600
+  "Discovery of asymptotic freedom: beta_0 < 0 for SU(N) gauge theories"
+
+PAPER: Politzer, "Reliable Perturbative Results for Strong Interactions?", Phys. Rev. Lett. 30, 1346 (1973)
+  url: https://doi.org/10.1103/PhysRevLett.30.1346
+  doi: 10.1103/PhysRevLett.30.1346
+  cited_by: 5900
+  "Independent discovery of asymptotic freedom"
+-/
+
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 

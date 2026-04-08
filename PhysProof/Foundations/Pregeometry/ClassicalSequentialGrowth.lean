@@ -15,6 +15,18 @@ links:
   - Varadarajan & Rideout 2006 | https://arxiv.org/abs/gr-qc/0504066 | paper
   - Surya, The causal set approach 2019 | https://doi.org/10.1007/s41114-019-0023-1 | paper
 -/
+/- NARRATIVE
+Classical sequential growth (CSG) provides the stochastic dynamics for causal sets: the
+universe grows one element at a time, with each new element choosing its causal relations
+to existing elements according to transition probabilities. Two physical axioms constrain
+the dynamics: Bell causality (the transition depends only on the past of the new element,
+not on spacelike-separated structure) and general covariance (the probability depends only
+on the partial order, not on the labeling). Rideout and Sorkin (2000) proved the
+remarkable classification theorem: these two axioms together determine a specific
+parametric family of transition rules indexed by coupling constants t_0, t_1, t_2, ...
+This is the causal set analog of the path integral, providing the "sum over histories"
+for causal set quantum gravity.
+-/
 /- REFERENCES
 PAPER: Rideout & Sorkin, "A classical sequential growth dynamics for causal sets"
   url: https://arxiv.org/abs/gr-qc/9904062

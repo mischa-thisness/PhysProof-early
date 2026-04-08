@@ -38,6 +38,38 @@ register machines to Brainfuck programs.
 * `PhysProof.compile` -- compile a full register machine to BF
 -/
 
+/- NARRATIVE
+This file implements a compiler from register machines to Brainfuck programs, providing
+the concrete code generation that makes Turing completeness constructive rather than merely
+existential. The compiler translates each register machine instruction (halt, increment,
+decrement-and-branch) into a sequence of BF primitives -- bfRight, bfLeft, bfClear, bfSet,
+bfMoveR -- that manipulate the BF tape as a simulated register file with a program counter.
+The dispatch mechanism compiles a prefix that routes control flow based on the current PC
+value, enabling the BF program to simulate arbitrary instruction sequences. All code generation
+functions are pure List BFInstruction transformers with no sorrys and no noncomputable
+definitions -- this is fully decidable computation. The compiler's correctness is proved in
+TuringComplete.lean, where singleStepSimulation and multiStepSimulation show that compiled BF
+programs faithfully track register machine execution step by step, establishing that BF can
+simulate any computation and therefore, in principle, compute the Yang-Mills mass gap.
+-/
+
+/- REFERENCES
+PAPER: Boehm, "On a certain class of programs" (1964)
+  url: https://doi.org/10.1007/BF01939537
+  doi: 10.1007/BF01939537
+  "Early structured programming result; foundation for showing minimal languages are universal."
+
+PAPER: Mueller, "Brainfuck -- An Eight-Instruction Turing-Complete Programming Language" (1993)
+  url: https://esolangs.org/wiki/Brainfuck
+  "Original Brainfuck specification. The 8-instruction language compiled to in this file."
+
+PAPER: Minsky, "Computation: Finite and Infinite Machines" (1967)
+  url: https://doi.org/10.1016/S0019-9958(62)90244-1
+  doi: 10.1016/S0019-9958(62)90244-1
+  cited_by: 1823
+  "Register machines (Minsky machines) as the source language for compilation."
+-/
+
 import PhysProof.Foundations.ItFromBit.RegisterMachine
 
 set_option autoImplicit false

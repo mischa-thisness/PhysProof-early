@@ -16,6 +16,44 @@ links:
   - DeWitt (1967) | https://doi.org/10.1103/PhysRev.160.1113 | paper
   - Hartle-Hawking no-boundary proposal (1983) | https://doi.org/10.1103/PhysRevD.28.2960 | paper
 -/
+/- NARRATIVE
+The Wheeler-DeWitt equation H*Psi = 0 is the Schrodinger equation of the universe -- but
+with the Hamiltonian constraint H = 0, there is no external time parameter. This is the
+deepest "It from Bit" challenge for cosmology: time itself must emerge from within the
+wave function rather than being imposed from outside. This file formalizes the
+minisuperspace reduction to FLRW cosmology, where the WDW equation becomes the ODE
+(-d^2/da^2 + U(a))*Psi(a) = 0 with potential U depending on the cosmological constant
+and spatial curvature. The WheelerDeWittEquation structure carries actual mathematical
+content: differentiability, the potential equation pointwise, and normalizability. Key
+results include the de Sitter turning point theorem (proved sorry-free) and statements
+of the Page-Wootters mechanism (time from entanglement) and the Hartle-Hawking
+no-boundary proposal.
+-/
+/- REFERENCES
+PAPER: DeWitt, "Quantum Theory of Gravity. I. The Canonical Theory", Phys. Rev. 160 (1967) 1113-1148
+  url: https://doi.org/10.1103/PhysRev.160.1113
+  doi: 10.1103/PhysRev.160.1113
+  cited_by: 3000
+  "The original Wheeler-DeWitt equation -- quantization of the Hamiltonian constraint"
+
+PAPER: Hartle, Hawking, "Wave function of the Universe", Phys. Rev. D 28 (1983) 2960-2975
+  url: https://doi.org/10.1103/PhysRevD.28.2960
+  doi: 10.1103/PhysRevD.28.2960
+  cited_by: 4000
+  "The no-boundary proposal: Psi via Euclidean path integral over compact geometries"
+
+PAPER: Page, Wootters, "Evolution without evolution: Dynamics described by stationary observables", Phys. Rev. D 27 (1983) 2885-2892
+  url: https://doi.org/10.1103/PhysRevD.27.2885
+  doi: 10.1103/PhysRevD.27.2885
+  cited_by: 500
+  "Time as entanglement: conditional states of subsystems evolve even when total H = 0"
+
+PAPER: Isham, "Canonical quantum gravity and the problem of time", arXiv:gr-qc/9210011 (1992)
+  url: https://arxiv.org/abs/gr-qc/9210011
+  arxiv: gr-qc/9210011
+  cited_by: 800
+  "Comprehensive review of the problem of time in quantum gravity"
+-/
 import PhysProof.Linter
 import PhysProof.Physics.Quantum.SchrodingerEquation
 import Mathlib.Util.AssertNoSorry

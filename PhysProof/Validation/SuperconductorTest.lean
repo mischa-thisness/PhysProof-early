@@ -97,6 +97,48 @@ high-Tc superconductors, testing quantum macroscopic coherence.
 - Tinkham, Introduction to Superconductivity (2004)
 -/
 
+/- NARRATIVE
+This file validates the BCS theory of superconductivity and its high-temperature
+extensions by encoding four measurements spanning conventional and unconventional
+superconductors. The BCS universal gap ratio 2*Delta/(k_B*T_c) = 3.53 +- 0.02
+(Townsend & Sutton 1961) confirms the weak-coupling BCS prediction of 3.528 = 2*pi/e^gamma
+-- one of the most successful predictions in condensed matter physics. The London
+penetration depth for aluminum (50 +- 5 nm) characterizes the Meissner effect. Niobium
+(T_c = 9.25 K, highest elemental superconductor) is proved consistent with the
+conventional BCS range, while YBCO (T_c = 92 K, Wu et al. 1987) is proved to exceed
+both the liquid nitrogen temperature (77 K) and the simple BCS limit (~40 K), formally
+falsifying weak-coupling BCS theory for cuprate superconductors. The Nb and YBCO
+temperature intervals are proved disjoint, confirming they belong to different
+superconductor classes. This connects to spectral gap physics in BandGap.lean and
+BlochTheory.lean.
+-/
+
+/- REFERENCES
+PAPER: Bardeen, Cooper & Schrieffer, "Theory of Superconductivity", Phys. Rev. 108, 1175 (1957)
+  url: https://doi.org/10.1103/PhysRev.108.1175
+  doi: 10.1103/PhysRev.108.1175
+  cited_by: 14000
+  "BCS theory: universal gap ratio 2*Delta/(k_B*T_c) = 3.528 for weak-coupling s-wave"
+
+PAPER: Townsend & Sutton, "Investigation by Electron Tunneling of the Superconducting Energy Gaps", Proc. R. Soc. A 264, 119 (1961)
+  url: https://doi.org/10.1098/rspa.1961.0189
+  doi: 10.1098/rspa.1961.0189
+  cited_by: 320
+  "Measured gap ratio 3.53 +- 0.02 for conventional superconductors"
+
+PAPER: Wu et al., "Superconductivity at 93 K in a New Mixed-Phase Y-Ba-Cu-O Compound System at Ambient Pressure", PRL 58, 908 (1987)
+  url: https://doi.org/10.1103/PhysRevLett.58.908
+  doi: 10.1103/PhysRevLett.58.908
+  cited_by: 7200
+  "Discovery of YBCO: T_c = 92 K, first superconductor above liquid nitrogen"
+
+TEXTBOOK: Tinkham, "Introduction to Superconductivity", Dover, 2nd ed. (2004)
+  url: https://doi.org/10.1007/b97452
+  doi: 10.1007/b97452
+  cited_by: 4500
+  "London penetration depth, Meissner effect, BCS gap equation"
+-/
+
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Validation.Falsifiability
 

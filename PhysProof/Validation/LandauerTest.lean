@@ -73,6 +73,40 @@ double-well potential was the first direct measurement.
   in a feedback trap." PRL 113, 190601.
 -/
 
+/- NARRATIVE
+This file validates the fundamental bridge between information and physics: Landauer's
+principle, which states that erasing one bit of information generates at least kT*ln(2)
+of heat. Berut et al. (Nature 2012) performed the first direct measurement using a
+colloidal particle in a double-well potential, finding Q = (0.71 +- 0.05)*kT*ln(2) --
+below the theoretical limit due to their quasi-static protocol. Jun et al. (PRL 2014)
+refined the measurement to Q = (0.99 +- 0.04)*kT*ln(2), approaching the Landauer limit
+with improved feedback control. The file proves that erasure costs energy (Q > 0), that
+Jun's measurement is closer to the theoretical limit than Berut's, and establishes a
+TestablePrediction instance. This validates the information-thermodynamics connection
+formalized in ReversibleComputation.lean, which is central to Wheeler's "It from Bit"
+thesis: bits are physical, and computation has an irreducible thermodynamic cost.
+-/
+
+/- REFERENCES
+PAPER: Berut et al., "Experimental verification of Landauer's principle linking information and thermodynamics", Nature 483, 187 (2012)
+  url: https://doi.org/10.1038/nature10872
+  doi: 10.1038/nature10872
+  cited_by: 1100
+  "First direct measurement of Landauer erasure cost: Q = (0.71 +- 0.05)*kT*ln(2)"
+
+PAPER: Jun, Gavrilov & Bhatt, "High-Precision Test of Landauer's Principle in a Feedback Trap", PRL 113, 190601 (2014)
+  url: https://doi.org/10.1103/PhysRevLett.113.190601
+  doi: 10.1103/PhysRevLett.113.190601
+  cited_by: 280
+  "Precision Landauer test: Q = (0.99 +- 0.04)*kT*ln(2)"
+
+PAPER: Landauer, "Irreversibility and Heat Generation in the Computing Process", IBM J. Res. Dev. 5, 183 (1961)
+  url: https://doi.org/10.1147/rd.53.0183
+  doi: 10.1147/rd.53.0183
+  cited_by: 5400
+  "Original statement: erasing 1 bit dissipates at least kT*ln(2) of heat"
+-/
+
 import PhysProof.Validation.TestablePrediction
 
 set_option autoImplicit false

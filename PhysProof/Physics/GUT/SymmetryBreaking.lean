@@ -70,6 +70,19 @@ Achieving this hierarchy naturally is an UNSOLVED PROBLEM.
 * Fröhlich, Morchio & Strocchi, *Phys. Lett. B* 97 (1980) — FMS mechanism
 -/
 
+/- NARRATIVE
+Symmetry breaking in GUTs proceeds in two stages: SU(5) -> SM at M_GUT via an
+adjoint Higgs field acquiring a VEV proportional to diag(-1/3, -1/3, -1/3, 1/2, 1/2),
+and then SU(2) x U(1) -> U(1)_EM at the electroweak scale via the standard Higgs
+mechanism. However, Elitzur's theorem proves that local gauge symmetries cannot be
+spontaneously broken in the conventional sense. The rigorous Frohlich-Morchio-Strocchi
+mechanism resolves this: physical predictions are reproduced using gauge-invariant
+composite operators, reinterpreting the Higgs condensate as a VEV of Phi^dagger Phi
+rather than Phi itself. This file defines the Mexican hat potential, computes the
+GUT-breaking VEV, and establishes that the stabilizer subgroup is the Standard Model
+gauge group.
+-/
+
 /- REFERENCES
 PAPER: Georgi & Glashow (1974)
   url: https://doi.org/10.22215/etd/2024-16314

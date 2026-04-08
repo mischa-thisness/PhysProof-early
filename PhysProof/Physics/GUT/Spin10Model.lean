@@ -69,6 +69,19 @@ statement that "all roads lead to Spin(10)."
 * Baez & Huerta, *Bull. AMS* 47 (2010) — the commutative diagram
 -/
 
+/- NARRATIVE
+Spin(10) is the most elegant grand unified theory because one generation of fermions
+-- including a predicted right-handed neutrino -- fits into a single irreducible
+16-dimensional chiral spinor representation. The 16 decomposes as 10 + 5-bar + 1
+under SU(5), with the singlet being the right-handed neutrino that Spin(10) requires
+to exist. Both SU(5) and Pati-Salam embed as subgroups, and the Baez-Huerta
+commutative diagram shows that all embedding paths (SM -> SU(5) -> Spin(10) and
+SM -> PS -> Spin(10)) yield the same result. As a compact simple Lie group, Spin(10)
+satisfies CompactSimpleLieGroup and the Yang-Mills mass gap theorem applies directly.
+This file axiomatizes Spin(10), defines the spinor representation, and states the
+commutative diagram theorem.
+-/
+
 /- REFERENCES
 PAPER: Baez & Huerta, Theorem 3 (Levi Conant Prize 2013)
   url: https://doi.org/10.2307/j.cttq955w.10

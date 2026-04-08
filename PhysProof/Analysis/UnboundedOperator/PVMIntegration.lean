@@ -32,6 +32,19 @@ The bounded integral is constructed as the norm limit of step approximations
 uses truncation to compacts and Cauchy sequence arguments.
 -/
 
+/- NARRATIVE
+PVM integration is the computational engine behind the spectral theorem for
+self-adjoint operators. Given a projection-valued measure E and a function f,
+the integral int f dE produces the operator f(T) via the Borel functional calculus.
+For bounded f, the integral is constructed as the norm limit of step approximations
+-- dyadic Riemann sums sum_k f(t_k) E([t_k, t_{k+1})) that converge as the
+partition refines. For unbounded f (e.g., f(t) = t gives back the operator T
+itself), the integral uses domain truncation: restrict to {|f| <= N}, take the
+bounded integral, then let N -> infinity. The remaining sorry -- proving the step
+approximations form a Cauchy sequence for general bounded measurable f -- is the
+irreducible analytical bottleneck of the spectral theory pipeline.
+-/
+
 /- REFERENCES
 PAPER: Reed & Simon Vol. I, Thm VII.2 (spectral integral convergence)
   url: https://doi.org/10.1016/b978-0-12-585001-8.50004-0

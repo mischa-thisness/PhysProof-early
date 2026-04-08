@@ -60,6 +60,19 @@ as a maximal subgroup, giving the Baez-Huerta commutative diagram:
 * Baez & Huerta, *Bull. AMS* 47 (2010) — unified treatment
 -/
 
+/- NARRATIVE
+The Pati-Salam model treats lepton number as the fourth color, embedding SU(3)
+color into SU(4) so that each quark triplet is completed to a quartet by the
+corresponding lepton. Unlike SU(5), Pati-Salam preserves left-right symmetry
+through the gauge group SU(4)_C x SU(2)_L x SU(2)_R, making parity violation
+spontaneous rather than fundamental. The group is isomorphic to
+(Spin(6) x Spin(4))/Z_2 via the exceptional isomorphisms Spin(6) = SU(4) and
+Spin(4) = SU(2) x SU(2), providing a natural intermediate step in the embedding
+chain SM -> PS -> Spin(10). Together with Georgi-Glashow, this forms the
+Baez-Huerta commutative diagram of GUT embeddings that is the algebraic backbone
+of the grand unification target.
+-/
+
 /- REFERENCES
 PAPER: Baez & Huerta, Theorem 2
   url: https://doi.org/10.2307/j.cttq955w.10

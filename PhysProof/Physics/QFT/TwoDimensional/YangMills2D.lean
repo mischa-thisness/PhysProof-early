@@ -77,6 +77,19 @@ This module serves as a **validation target** for the constructive QFT pipeline:
 * Eriksson, "Master Map audit paper", arXiv:2602.0117v2
 -/
 
+/- NARRATIVE
+Two-dimensional Yang-Mills theory with gauge group SU(N) is exactly solvable because
+there are no transverse gluon degrees of freedom in 2D. The Migdal heat kernel
+formula gives the partition function as a sum over irreducible representations
+weighted by exp(-g^2 C_2(R) A / 2N), and the transfer matrix eigenvalues are exactly
+exp(-g^2 C_2(R) / 2). The mass gap Delta = g^2 N/2 is the quadratic Casimir
+difference between the adjoint and trivial representations. For SU(2), this
+specializes to Delta = g^2 with representations labeled by spin j and C_2(j) = j(j+1).
+This module serves as a validation target for the constructive QFT pipeline: the
+exact solvability means the mass gap can be proved strictly positive without any
+sorry, benchmarking the general 4D proof strategy.
+-/
+
 /- REFERENCES
 PAPER: Hall, Ch. 6; Knapp, Ch. IV
 

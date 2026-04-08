@@ -76,6 +76,39 @@ For 5̄ ⊕ 10, we need Tr(Y) = 0 over the representation.
 * Bilal, *Lectures on Anomalies*, arXiv:0802.0634
 -/
 
+/- NARRATIVE
+Gauge anomaly cancellation is the quantum consistency condition for chiral gauge
+theories: if the cubic anomaly coefficient A = sum_i Tr_Ri(T^a {T^b, T^c}) does
+not vanish, gauge invariance is destroyed at the quantum level and the theory is
+mathematically inconsistent. For the Georgi-Glashow SU(5) model, the fermion
+content 5-bar + 10 is anomaly-free: A(5-bar) = -1 and A(10) = +1 cancel exactly.
+This cancellation is automatic once SM fermions are assigned to SU(5) multiplets
+-- it is a group-theoretic consequence, not a tuning. In the Standard Model, the
+analogous cancellation requires a mysterious relation between quark and lepton
+hypercharges; SU(5) explains this mystery. This file computes the anomaly
+coefficients and proves cancellation for both the cubic and gravitational anomalies.
+-/
+
+/- REFERENCES
+PAPER: Adler, "Axial-Vector Vertex in Spinor Electrodynamics", Phys. Rev. 177 (1969) 2426
+  url: https://doi.org/10.1103/PhysRev.177.2426
+  doi: 10.1103/PhysRev.177.2426
+  cited_by: 4500
+  "Discovery of the axial anomaly in perturbative QED"
+
+PAPER: Bilal, "Lectures on Anomalies", arXiv:0802.0634
+  url: https://arxiv.org/abs/0802.0634
+  arxiv: 0802.0634
+  cited_by: 320
+  "Modern pedagogical review of gauge and gravitational anomalies"
+
+PAPER: Georgi & Glashow, "Unity of All Elementary-Particle Forces", PRL 32 (1974) 438
+  url: https://doi.org/10.1103/PhysRevLett.32.438
+  doi: 10.1103/PhysRevLett.32.438
+  cited_by: 3800
+  "Original SU(5) GUT paper establishing anomaly cancellation"
+-/
+
 import Mathlib
 import PhysProof.Physics.GUT.StandardModelGroup
 import PhysProof.Physics.GUT.GeorgiGlashow

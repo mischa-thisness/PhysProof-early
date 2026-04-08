@@ -96,6 +96,45 @@ hierarchy in `SpectralGapHierarchy.lean`.
 - EHT Collaboration (2022). "First Sagittarius A* Event Horizon Telescope Results." ApJL 930, L12.
 -/
 
+/- NARRATIVE
+This file validates the Bekenstein bound -- the theoretical maximum entropy of any
+physical system -- against real astrophysical data from the Event Horizon Telescope.
+It proves algebraically that Schwarzschild black holes exactly saturate the Bekenstein
+bound: S_BH = bekensteinBound(2M, M) = 4*pi*M^2, a pure ring identity where pi cancels
+on both sides. The EHT mass measurements for Sgr A* (4.15 x 10^6 M_sun, 2022) and
+M87* (6.5 x 10^9 M_sun, 2019) are encoded as Measurement definitions, and per-object
+saturation theorems are instantiated from the universal result. The file also proves
+that any theory claiming entropy exceeds the Bekenstein bound is falsified by this
+algebraic equality, connecting black hole thermodynamics to Wheeler's information-
+theoretic foundations and the spectral gap hierarchy in the broader PhysProof architecture.
+-/
+
+/- REFERENCES
+PAPER: Bekenstein, "Black holes and entropy", Phys. Rev. D 7, 2333 (1973)
+  url: https://doi.org/10.1103/PhysRevD.7.2333
+  doi: 10.1103/PhysRevD.7.2333
+  cited_by: 7200
+  "Original derivation of the entropy bound S <= 2*pi*R*E for any physical system"
+
+PAPER: Hawking, "Particle creation by black holes", Commun. Math. Phys. 43, 199 (1975)
+  url: https://doi.org/10.1007/BF02345020
+  doi: 10.1007/BF02345020
+  cited_by: 14000
+  "Derivation of S_BH = A/(4*l_P^2) from quantum fields in curved spacetime"
+
+PAPER: EHT Collaboration, "First M87 Event Horizon Telescope Results. I.", ApJL 875, L1 (2019)
+  url: https://doi.org/10.3847/2041-8213/ab0ec7
+  doi: 10.3847/2041-8213/ab0ec7
+  cited_by: 3800
+  "First image of a black hole shadow; M87* mass = (6.5 +- 0.7) x 10^9 M_sun"
+
+PAPER: EHT Collaboration, "First Sagittarius A* Event Horizon Telescope Results. I.", ApJL 930, L12 (2022)
+  url: https://doi.org/10.3847/2041-8213/ac6674
+  doi: 10.3847/2041-8213/ac6674
+  cited_by: 1200
+  "First image of Sgr A*; mass = (4.15 +- 0.13) x 10^6 M_sun"
+-/
+
 import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 import PhysProof.Physics.Quantum.BekensteinBound

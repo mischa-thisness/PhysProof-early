@@ -64,6 +64,19 @@ In Yang-Mills theory:
 - The curvature F = dA + A wedge A is the field strength tensor (electromagnetic field for U(1))
 -/
 
+/- NARRATIVE
+An Ehresmann connection on a principal G-bundle is the mathematical object that
+physicists call the gauge field. It splits the tangent bundle of the total space
+into horizontal and vertical components, with the splitting encoded by a Lie-algebra-
+valued 1-form omega satisfying equivariance under the group action. In local
+coordinates, the connection reduces to the gauge potential A_mu(x), and the curvature
+F = d omega + omega wedge omega becomes the Yang-Mills field strength tensor. The
+entire Yang-Mills action S[A] = int Tr(F ^ *F) is defined in terms of this connection
+and its curvature. This file defines the connection form, horizontal distribution,
+horizontal lifts (parallel transport), and flatness, providing the differential-
+geometric foundation for the gauge theory pipeline.
+-/
+
 /- REFERENCES
 PAPER: [Kobayashi-Nomizu Vol. I, §I.4](https://doi.org/10.1002/9781118165584)
   url: https://doi.org/10.1002/9781118165584
