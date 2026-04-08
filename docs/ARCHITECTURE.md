@@ -31,6 +31,8 @@ PhysProof/
 │   │   │   ├── TuringComplete.lean             # BF Turing completeness (simulation proofs)
 │   │   │   ├── GapCorrectness.lean             # BF programs compute hasGap correctly
 │   │   │   ├── GapCorrectnessComputation.lean  # Certified gap computation (Phase 7)
+│   │   │   ├── GapCorrectnessFrames.lean       # Scan loop frame conditions (helper)
+│   │   │   ├── GapCorrectnessStructure.lean    # Structural correctness helpers (helper)
 │   │   │   ├── ItFromBit.lean                  # Wheeler's "It from Bit" capstone
 │   │   │   └── HardwareInTheLoop.lean         # Bridge: BF computation ↔ physical hardware (Phase 6)
 │   │   ├── Metatheory/                          # Lean4Lean: verified kernel types (Phase 9)

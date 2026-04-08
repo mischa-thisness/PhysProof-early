@@ -3,7 +3,7 @@ id: hardware_in_the_loop
 label: Hardware-in-the-Loop Verification
 phase: 6
 difficulty: very_hard
-blocks: digital_physics_bootstrap
+blocks: digital_physics
 blockedBy: bf_interpreter, bf_turing_complete
 desc: Bridge between abstract BF computation and physical hardware execution.
 relevance: Closes the loop in Wheeler's "It from Bit" — if the abstract BF gap detector
