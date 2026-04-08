@@ -51,7 +51,14 @@ Plans:
   3. User can click any sorry to view its full attempt history (session, strategy, failure reason, difficulty recalibrations over time)
   4. User can filter sorrys by blocker classification (architectural, circular, false, mathlib-blocked) and see health grades (A-F) per module
   5. User sees burndown charts showing sorry count over time, proofs-per-session, and difficulty calibration accuracy
-**Plans**: TBD
+**Plans**: 6 plans
+Plans:
+- [ ] 02-01-PLAN.md -- Data pipeline extension: full DB signals, tagged WebSocket protocol
+- [ ] 02-02-PLAN.md -- Sorry table with sorting, filtering, summary strip
+- [ ] 02-03-PLAN.md -- Attempt history, health grading, contagion and audit panels
+- [ ] 02-04-PLAN.md -- SVG burndown charts and progress sparkline
+- [ ] 02-05-PLAN.md -- Build terminal with ANSI rendering and streaming
+- [ ] 02-06-PLAN.md -- Dashboard assembly and visual verification
 **UI hint**: yes
 
 ### Phase 3: Core Dependency Graph
@@ -144,7 +151,7 @@ Note: Phases 2, 3, and 5 all depend only on Phase 1 and can execute in parallel 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Data Layer | 0/4 | Planning complete | - |
-| 2. Proof Dashboard | 0/0 | Not started | - |
+| 2. Proof Dashboard | 0/6 | Planning complete | - |
 | 3. Core Dependency Graph | 0/0 | Not started | - |
 | 4. Advanced Graph Features | 0/0 | Not started | - |
 | 5. Lean4 Editor Core | 0/0 | Not started | - |
