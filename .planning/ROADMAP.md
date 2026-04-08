@@ -33,7 +33,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Browser loads a dark-themed Leptos SPA at localhost with client-side routing between placeholder pages (dashboard, graph, editor, agent)
   3. Data parser crate reads `.sorry-db`, `.contagion-db`, `.audit-db`, and `.proof-metrics-db` files and exposes parsed data via Leptos reactive signals
   4. Changes to `.lean` files or DB files trigger incremental re-parsing without full application restart
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [ ] 01-01-PLAN.md -- Project skeleton: Cargo.toml with feature flags, Trunk config, Tailwind theme, Docker Compose
+- [ ] 01-02-PLAN.md -- Data parsers for all 4 DB formats, SQLite schema for Studio state
+- [ ] 01-03-PLAN.md -- Leptos SPA shell: resizable panels, tabs, sidebar, status bar, placeholders
+- [ ] 01-04-PLAN.md -- Server pipeline: REST API, file watcher, WebSocket broadcast, client signal updates
 **UI hint**: yes
 
 ### Phase 2: Proof Dashboard
@@ -138,7 +143,7 @@ Note: Phases 2, 3, and 5 all depend only on Phase 1 and can execute in parallel 
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation & Data Layer | 0/0 | Not started | - |
+| 1. Foundation & Data Layer | 0/4 | Planning complete | - |
 | 2. Proof Dashboard | 0/0 | Not started | - |
 | 3. Core Dependency Graph | 0/0 | Not started | - |
 | 4. Advanced Graph Features | 0/0 | Not started | - |
