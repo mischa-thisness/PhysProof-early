@@ -81,7 +81,7 @@ Phase 4 element mapping:
 | Cluster count badge | 11px | 400 | `text-muted` | Label size, below cluster label |
 | Critical path legend | 11px | 600 | `accent-magenta` | Label typography in toolbar area |
 | Mathlib node label | 11px | 400 | `text-dim` | Dimmer than PhysProof node labels, 40% opacity per D-06 |
-| Contagion badge icon | 10px | 400 | `warning` | Unicode warning triangle, slightly smaller than Label |
+| Contagion badge icon | 11px | 400 | `warning` | Unicode warning triangle, Label size for type scale compliance |
 | Fly-through HUD text | 11px | 600 | `text-muted` | Speed/position indicator during fly-through mode |
 
 Source: Phase 1 `01-UI-SPEC.md`, Phase 3 `03-UI-SPEC.md` element mapping
