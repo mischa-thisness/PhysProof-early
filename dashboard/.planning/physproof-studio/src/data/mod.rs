@@ -2,6 +2,7 @@ pub mod sorry_db;
 pub mod contagion_db;
 pub mod audit_db;
 pub mod proof_metrics_db;
+pub mod journal;
 pub mod schema;
 
 #[derive(Debug)]
