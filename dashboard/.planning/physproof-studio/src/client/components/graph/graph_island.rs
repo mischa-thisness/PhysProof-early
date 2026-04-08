@@ -1,0 +1,134 @@
+//! JS Island wrapper for the d3-dag dependency graph (RESEARCH.md Pattern 1).
+//!
+//! Leptos owns a container `<div>` via NodeRef. The d3-dag JS engine (graph-island.bundle.js)
+//! owns the SVG rendering inside it. Communication flows through 8 exported functions
+//! accessible on `window.GraphIsland` (IIFE bundle with globalName).
+//!
+//! Per Pitfall 4: the graph island is always mounted (CSS visibility toggle in layout.rs)
+//! to preserve d3 zoom/pan state across tab switches.
+
+use leptos::prelude::*;
+use wasm_bindgen::prelude::*;
+use web_sys::HtmlDivElement;
+use crate::client::store::SelectedItem;
+use crate::data::graph_data::DependencyGraph;
+
+// ===// wasm-bindgen extern declarations for d3-dag IIFE bridge
+// The JS bundle is loaded as `var GraphIsland = (()=>{...})()` via <script> tag.
+// Functions are accessible as `window.GraphIsland.functionName`.
+
+#[wasm_bindgen(js_namespace = GraphIsland)]
+extern "C" {
+    #[wasm_bindgen(js_name = initGraph)]
+    fn init_graph(container: &HtmlDivElement);
+
+    #[wasm_bindgen(js_name = updateGraphData)]
+    fn update_graph_data(json: &str);
+
+    #[wasm_bindgen(js_name = setHighlightedNodes)]
+    pub fn set_highlighted_nodes(names_json: &str);
+
+    #[wasm_bindgen(js_name = selectNode)]
+    pub fn select_node(name: &str);
+
+    #[wasm_bindgen(js_name = clearSelection)]
+    fn clear_selection();
+
+    #[wasm_bindgen(js_name = fitToView)]
+    fn fit_to_view();
+
+    #[wasm_bindgen(js_name = focusNode)]
+    fn focus_node(name: &str);
+
+    #[wasm_bindgen(js_name = registerCallbacks)]
+    fn register_callbacks(
+        on_select: &js_sys::Function,
+        on_deselect: &js_sys::Function,
+        on_double_click: &js_sys::Function,
+    );
+}
+
+/// JS Island component wrapping the d3-dag graph renderer.
+///
+/// Takes `graph_data` signal and renders the interactive dependency graph.
+/// Registers callbacks so node clicks update `SelectedItem` in the Leptos store.
+/// Container div is always mounted; visibility toggled via CSS in layout.rs (Pitfall 4).
+#[component]
+pub fn GraphIsland(
+    /// Signal carrying the full dependency graph data (None = loading state).
+    graph_data: Signal<Option<DependencyGraph>>,
+) -> impl IntoView {
+    let container_ref = NodeRef::<leptos::html::Div>::new();
+    let selected_item = expect_context::<RwSignal<Option<SelectedItem>>>();
+    let initialized = RwSignal::new(false);
+
+    // Effect: initialize the graph when the container mounts
+    Effect::new(move |_| {
+        if initialized.get_untracked() {
+            return;
+        }
+        if let Some(el) = container_ref.get() {
+            let div: &HtmlDivElement = &el;
+            init_graph(div);
+
+            // Register callbacks for node selection (JS -> Rust)
+            let on_select = {
+                let selected = selected_item;
+                Closure::wrap(Box::new(move |name: String| {
+                    selected.set(Some(SelectedItem::GraphNode(name)));
+                }) as Box<dyn Fn(String)>)
+            };
+
+            let on_deselect = {
+                let selected = selected_item;
+                Closure::wrap(Box::new(move || {
+                    // Only clear if currently a graph node selection
+                    if matches!(selected.get_untracked(), Some(SelectedItem::GraphNode(_))) {
+                        selected.set(None);
+                    }
+                }) as Box<dyn Fn()>)
+            };
+
+            let on_double_click = Closure::wrap(Box::new(move |name: String| {
+                focus_node(&name);
+            }) as Box<dyn Fn(String)>);
+
+            register_callbacks(
+                on_select.as_ref().unchecked_ref(),
+                on_deselect.as_ref().unchecked_ref(),
+                on_double_click.as_ref().unchecked_ref(),
+            );
+
+            // Leak closures to prevent them from being dropped (they must live
+            // for the lifetime of the graph, which is the entire app session).
+            on_select.forget();
+            on_deselect.forget();
+            on_double_click.forget();
+
+            initialized.set(true);
+        }
+    });
+
+    // Effect: update graph data when it changes
+    Effect::new(move |_| {
+        let data = graph_data.get();
+        if !initialized.get_untracked() {
+            return;
+        }
+        if let Some(graph) = data {
+            if let Ok(json) = serde_json::to_string(&graph) {
+                update_graph_data(&json);
+            }
+        }
+    });
+
+    view! {
+        <div
+            node_ref=container_ref
+            class="relative flex-1 overflow-hidden"
+            style="background: #0a0a0f; min-height: 0;"
+            role="img"
+            aria-label="Dependency graph of project declarations"
+        />
+    }
+}

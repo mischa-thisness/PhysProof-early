@@ -88,13 +88,15 @@ pub enum FocusedPanel {
     Bottom,
 }
 
-/// Which item is selected in the dashboard (sorry table, contagion list, or audit finding).
+/// Which item is selected in the dashboard (sorry table, contagion list, audit finding, or graph node).
 /// Per D-08: clicking a sorry shows attempt history in the right panel.
+/// Per D-10: clicking a graph node shows dependency detail in the right panel.
 #[derive(Debug, Clone, PartialEq)]
 pub enum SelectedItem {
-    Sorry(usize),       // index into SorryDb.sorrys
-    Contagion(usize),   // index into ContagionDb.chains
-    Audit(usize),       // index into AuditDb.findings
+    Sorry(usize),           // index into SorryDb.sorrys
+    Contagion(usize),       // index into ContagionDb.chains
+    Audit(usize),           // index into AuditDb.findings
+    GraphNode(String),      // fully qualified declaration name
 }
 
 /// Build status from lake build streaming. Per D-13.
@@ -104,6 +106,20 @@ pub struct BuildStatus {
     pub errors: u32,
     pub warnings: u32,
 }
+
+/// Phase 3 graph filter signal wrappers (newtype disambiguation for Leptos context).
+/// Same pattern as Phase 2's filter_chips.rs StatusFilter/DifficultyFilter/etc.
+#[derive(Debug, Clone)]
+pub struct GraphSearchQuery(pub RwSignal<String>);
+
+#[derive(Debug, Clone)]
+pub struct GraphStatusFilter(pub RwSignal<Option<String>>);
+
+#[derive(Debug, Clone)]
+pub struct GraphTypeFilter(pub RwSignal<Option<String>>);
+
+#[derive(Debug, Clone)]
+pub struct GraphModuleFilter(pub RwSignal<Option<String>>);
 
 /// Provide all application state signals via Leptos context.
 ///
@@ -132,4 +148,11 @@ pub fn provide_app_store() {
     provide_context(RwSignal::new(Option::<SelectedItem>::None));
     provide_context(RwSignal::new(Vec::<String>::new()));          // Build output lines (raw ANSI)
     provide_context(RwSignal::new(Option::<BuildStatus>::None));   // Build error/warning counts
+
+    // Phase 3: Graph data and filter state
+    provide_context(RwSignal::new(Option::<crate::data::graph_data::DependencyGraph>::None));
+    provide_context(GraphSearchQuery(RwSignal::new(String::new())));
+    provide_context(GraphStatusFilter(RwSignal::new(None)));
+    provide_context(GraphTypeFilter(RwSignal::new(None)));
+    provide_context(GraphModuleFilter(RwSignal::new(None)));
 }

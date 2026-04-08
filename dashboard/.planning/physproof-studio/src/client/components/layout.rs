@@ -26,13 +26,15 @@ use crate::client::components::tabs::Tabs;
 use crate::client::components::sidebar::Sidebar;
 use crate::client::components::status_bar::StatusBar;
 use crate::client::components::placeholder::{
-    GraphPlaceholder, EditorPlaceholder, AgentPlaceholder,
+    EditorPlaceholder, AgentPlaceholder,
 };
 use crate::client::components::dashboard::Dashboard;
 use crate::client::components::dashboard::terminal::BuildTerminal;
 use crate::client::components::dashboard::attempt_history::SorryDetail;
 use crate::client::components::dashboard::contagion_panel::ContagionDetail;
 use crate::client::components::dashboard::audit_panel::AuditDetail;
+use crate::client::components::graph::Graph;
+use crate::client::components::graph::graph_detail::GraphNodeDetail;
 
 /// Root layout component. Renders the full IDE-style panel structure.
 #[component]
@@ -211,17 +213,29 @@ pub fn Layout() -> impl IntoView {
                 }}
 
                 // Main panel (flex: 1)
+                // Per Pitfall 4: Graph tab uses CSS visibility toggle (not conditional
+                // rendering) to preserve d3 zoom/pan state across tab switches.
+                // Other tabs use conditional rendering as before.
                 <div
-                    class=move || format!("flex-1 overflow-auto bg-space-void {}", panel_border(FocusedPanel::Main)())
+                    class=move || format!("flex-1 overflow-hidden bg-space-void flex flex-col {}", panel_border(FocusedPanel::Main)())
                     on:mousedown=move |_| focused_panel.set(FocusedPanel::Main)
                     aria-label="Main content"
                 >
+                    // Graph tab: always mounted, CSS display toggle for d3 state persistence
+                    <div
+                        class="flex-1 flex flex-col overflow-hidden"
+                        style=move || if active_tab.get() == TabId::Graph { "display: flex;" } else { "display: none;" }
+                    >
+                        <Graph />
+                    </div>
+
+                    // Other tabs: conditionally rendered
                     {move || {
                         match active_tab.get() {
-                            TabId::Dashboard => view! { <Dashboard /> }.into_any(),
-                            TabId::Graph => view! { <GraphPlaceholder /> }.into_any(),
-                            TabId::Editor => view! { <EditorPlaceholder /> }.into_any(),
-                            TabId::Agent => view! { <AgentPlaceholder /> }.into_any(),
+                            TabId::Dashboard => Some(view! { <Dashboard /> }.into_any()),
+                            TabId::Editor => Some(view! { <EditorPlaceholder /> }.into_any()),
+                            TabId::Agent => Some(view! { <AgentPlaceholder /> }.into_any()),
+                            TabId::Graph => None,
                         }
                     }}
                 </div>
@@ -327,6 +341,9 @@ fn RightPanelContent() -> impl IntoView {
                     }
                     Some(SelectedItem::Audit(_)) => {
                         view! { <AuditDetail /> }.into_any()
+                    }
+                    Some(SelectedItem::GraphNode(ref name)) => {
+                        view! { <GraphNodeDetail name=name.clone() /> }.into_any()
                     }
                     None => {
                         view! {
