@@ -261,10 +261,10 @@
     {
       "name": "stepApprox_succ",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1322,
+      "line": 1403,
       "status": "open",
-      "verdict": "VALID",
-      "findings": [],
+      "verdict": "FIXED",
+      "findings": ["Session 155: identified as FALSE (no constancy hypothesis). Session 158: fixed by adding level-K dyadic constancy hypothesis hf_const. Callers restructured to bypass this theorem."],
       "extracted_signature": null,
       "goal_state": null
     },

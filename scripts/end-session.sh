@@ -20,7 +20,7 @@
 #   Phase B: Documentation + artifacts
 #     7. Auto-generate sorry regression guards
 #     8. Update CLAUDE.md dynamic section
-#     9. Validate journal completeness (12 required sections)
+#     9. Validate journal completeness (required sections + placeholder detection)
 #    10. Sorry documentation coverage report
 #
 #   Phase C: Cleanup
@@ -415,19 +415,28 @@ PID_CLAUDE=$!
         python3 -c "
 import re, sys
 
+# Required sections — must match JOURNAL/TEMPLATE.md
+# Grouped: Act 1 (happened), Act 2 (means), Act 3 (next), Reference (bookkeeping)
 REQUIRED = [
     'Goal',
     'What we proved',
     'What we advanced',
-    'Session audit',
-    'Sorry status changes',
-    'What should happen next',
     'What worked',
     'Proof patterns discovered',
     'Difficulty calibration',
     'Literature',
-    'Formalization vs. textbook',
     'Formalization insights',
+    'How this connects to the mass gap',
+    'What should happen next',
+    'Sorry status changes',
+    'Session audit',
+]
+
+# Optional sections — checked but not flagged as MISSING
+OPTIONAL = [
+    'Open questions',
+    'Files modified',
+    'Activity log highlights',
 ]
 
 with open('$LATEST') as f:
@@ -436,22 +445,19 @@ with open('$LATEST') as f:
 found = []
 missing = []
 for section in REQUIRED:
-    # Match heading with optional parenthetical suffix (case-insensitive)
     pattern = r'^## ' + re.escape(section)
     if re.search(pattern, content, re.MULTILINE | re.IGNORECASE):
         found.append(section)
     else:
-        # Try common variants
         variants = {
             'What we proved': ['What I proved', 'Progress'],
             'What we advanced': ['What we advanced but didn', 'What I advanced'],
-            'Session audit': ['Session audit (17 dimensions)', 'Session audit (14 dimensions)', 'Session audit (13 dimensions)', 'Integrity'],
+            'Session audit': ['Session audit (22 dimensions)', 'Session audit (17 dimensions)', 'Session audit (14 dimensions)', 'Session audit (13 dimensions)', 'Integrity'],
             'What should happen next': ['Next session should', 'Next session'],
             'What worked': [\"What worked / what didn't\", \"What didn't work\"],
             'Sorry status changes': ['Sorry status'],
             'Literature': ['References', 'Citations'],
-            'Formalization vs. textbook': ['Formalization vs textbook', 'Formalization versus textbook', 'Lean vs textbook'],
-            'Formalization insights': ['What was strange', 'What was strange or interesting', 'The strange thing', 'What was interesting', 'It from Bit'],
+            'Formalization insights': ['What was strange', 'What was strange or interesting', 'The strange thing', 'What was interesting', 'It from Bit', 'Formalization vs. textbook', 'Formalization vs textbook', 'Formalization versus textbook', 'Lean vs textbook'],
         }
         matched = False
         for v in variants.get(section, []):
@@ -465,8 +471,43 @@ for section in REQUIRED:
 print(f'{len(found)}/{len(REQUIRED)} sections present')
 if missing:
     print('MISSING: ' + ', '.join(missing))
-else:
+
+# Detect unfilled placeholder text in intelligence sections
+INTELLIGENCE_SECTIONS = [
+    'Goal', 'What worked', 'Proof patterns', 'Difficulty calibration',
+    'Literature', 'Formalization insights', 'How this connects',
+]
+PLACEHOLDER_PATTERNS = [
+    r'\(Auto-generated from session artifacts',
+    r'\(Review agent transcripts',
+    r'\(Partial progress with SPECIFIC blockers',
+    r'\(Approaches that succeeded vs failed',
+    r'\(Name the pattern, state when',
+    r'\(Expected vs actual',
+    r'\(Citations for each theorem',
+    r'\(What did formalization reveal',
+    r'\(How does today.s work pull',
+    r'\(Edit with the session.s actual objective',
+    r'\(What does Lean force',
+    r'\(What was surprising, counterintuitive',
+    r'\(Every proof builds toward',
+    r'\(Compare expected difficulty',
+    r'\(Extract reusable patterns',
+    r'\(Include rejected alternatives',
+]
+unfilled = []
+for pat in PLACEHOLDER_PATTERNS:
+    if re.search(pat, content):
+        unfilled.append(pat.strip(r'\\(').split('.')[0][:40])
+if unfilled:
+    print(f'UNFILLED PLACEHOLDERS: {len(unfilled)} sections still have stub text')
+    for u in unfilled[:5]:
+        print(f'  - {u}')
+
+if not missing and not unfilled:
     print('COMPLETE')
+elif not missing and unfilled:
+    print('HEADERS COMPLETE — fill placeholder sections')
 " 2>/dev/null || echo "(journal check failed)"
     fi
 ) > "$TMPDIR_END/journal-check" &

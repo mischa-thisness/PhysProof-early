@@ -133,7 +133,7 @@ Each session builds on prior sessions. The session journal, sorry-db, contagion-
 Detailed reference material in `docs/`. Read on demand:
 
 - **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** — Directory tree, conceptual architecture (3 layers + bootstrap), build order (8 parallel tracks), phase descriptions (0-9)
-- **[docs/SESSION-PROTOCOL.md](docs/SESSION-PROTOCOL.md)** — Session lifecycle (`make session`/`end`/`superend`), close-out protocol, journal requirements (12 sections), workflow commands, hooks
+- **[docs/SESSION-PROTOCOL.md](docs/SESSION-PROTOCOL.md)** — Session lifecycle (`make session`/`end`/`superend`), close-out protocol, journal requirements (3 acts + reference), workflow commands, hooks
 - **[docs/PARALLEL-SESSIONS.md](docs/PARALLEL-SESSIONS.md)** — Architecture, sub-agent template, journal format, post-parallel checklist, constraints
 - **[docs/AUDIT-PROTOCOL.md](docs/AUDIT-PROTOCOL.md)** — 21-dimension integrity system, audit script details, build-gated linters, known findings, resolved issues
 - **[docs/DASHBOARD-GUIDE.md](docs/DASHBOARD-GUIDE.md)** — Dashboard operations, smoke test, deploy pipeline, live feed emit protocol (event types + examples)

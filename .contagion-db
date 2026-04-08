@@ -1,18 +1,18 @@
 {
-  "generated": "2026-04-07T17:10:50.119326",
+  "generated": "2026-04-07T19:32:10.992932",
   "stats": {
-    "sorry_definitions": 29,
-    "total_downstream_poisoned": 75,
+    "sorry_definitions": 28,
+    "total_downstream_poisoned": 74,
     "critical": 2,
     "high": 3,
-    "medium": 18,
+    "medium": 17,
     "low": 6
   },
   "chains": [
     {
       "name": "integralBounded",
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 274,
+      "line": 625,
       "kind": "def",
       "direct_users": 20,
       "downstream_poisoned": 20,
@@ -223,18 +223,6 @@
       "severity": "medium",
       "direct_user_names": [
         "OS_Hamiltonian"
-      ]
-    },
-    {
-      "name": "RatHermitian.computableEigenvalues",
-      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 232,
-      "kind": "def",
-      "direct_users": 1,
-      "downstream_poisoned": 1,
-      "severity": "medium",
-      "direct_user_names": [
-        "truncation_eigenvalue_upper_bound"
       ]
     },
     {

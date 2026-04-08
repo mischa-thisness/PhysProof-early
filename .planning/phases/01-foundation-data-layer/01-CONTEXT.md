@@ -94,7 +94,7 @@ Docker Compose scaffold with Axum server serving a Leptos CSR SPA, native Lean4 
 
 ### Established Patterns
 - DB files use a consistent pattern: `{ "generated": timestamp, "stats": {...}, "entries": [...] }` — Rust structs can use serde with this schema.
-- Session journals in `JOURNAL/*.md` follow a structured markdown format with 12 sections — parseable for historical data import.
+- Session journals in `JOURNAL/*.md` follow a structured markdown format (3 acts + reference appendix) — parseable for historical data import.
 
 ### Integration Points
 - Studio reads from the same directory that `lake build` writes to. The shared Docker volume means Lean4 compilation artifacts and DB files are immediately visible.

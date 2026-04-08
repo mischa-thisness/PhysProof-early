@@ -601,9 +601,11 @@ $LEAN_FILE_INDEX
    Incorporate relevant annotations into your approach (references, strategies, corrections from papers).
 5. **Otherwise**: pick the top-ranked ready sorry from the targets above
 6. **Work loop**: edit -> \`lake build\` (or \`./scripts/lean-oracle.sh Module.Name\`) -> emit events -> fix -> repeat
-7. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg>\` throughout the session. Aim for 15-25 events per session.
+7. **Emit events**: Use \`./scripts/emit.sh <type> <target> <msg> [depth]\` throughout the session. Aim for 15-25 events per session.
    Standard: strategy, attempt, code, error, insight, proved, stuck, build.
-   Reasoning (emit 3-5 per session): pivot, discovery, translation, counterexample, dependency, difficulty_revision, axiom_alarm, pattern.
+   Reasoning (emit 6-10 per session): pivot, discovery, translation, counterexample, dependency, difficulty_revision, axiom_alarm, pattern.
+   Audience (emit 3-5 per session): struggle, explain, connection. These educate viewers — write for a general audience.
+   Optional depth: 1=general, 2=math-literate (default), 3=Lean-specific. Proved events auto-enrich from sorry-db.
 8. **Before ending**, write \`$SESSION_FILE\`. Required sections listed in docs/SESSION-PROTOCOL.md "Session Journal Requirements" (12 minimum).
    Full template with examples: \`JOURNAL/TEMPLATE.md\`. Include \`## Hypothesis annotations\` if any were relevant.
    Update \`.sorry-db\` for any sorry you touched:
@@ -681,7 +683,6 @@ echo ""
 echo "  Start Claude Code, then:"
 echo "  1. Ingest briefing (read .session-briefing.md)"
 echo "  2. bash scripts/mark-briefing-ingested.sh"
-echo "  3. ./scripts/emit-stats.sh && ./scripts/emit-context.sh <est> 1000000"
-echo "  4. bash scripts/mark-stats-emitted.sh"
-echo "  5. Pick targets and go"
+echo "  3. ./scripts/emit-stats.sh  (auto-creates .emit-stats-done)"
+echo "  4. Pick targets and go"
 echo ""

@@ -35,8 +35,8 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. Changes to `.lean` files or DB files trigger incremental re-parsing without full application restart
 **Plans**: 4 plans
 Plans:
-- [ ] 01-01-PLAN.md -- Project skeleton: Cargo.toml with feature flags, Trunk config, Tailwind theme, Docker Compose
-- [ ] 01-02-PLAN.md -- Data parsers for all 4 DB formats, SQLite schema for Studio state
+- [x] 01-01-PLAN.md -- Project skeleton: Cargo.toml with feature flags, Trunk config, Tailwind theme, Docker Compose
+- [x] 01-02-PLAN.md -- Data parsers for all 4 DB formats, SQLite schema for Studio state
 - [ ] 01-03-PLAN.md -- Leptos SPA shell: resizable panels, tabs, sidebar, status bar, placeholders
 - [ ] 01-04-PLAN.md -- Server pipeline: REST API, file watcher, WebSocket broadcast, client signal updates
 **UI hint**: yes

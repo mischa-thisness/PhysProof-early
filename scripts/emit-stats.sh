@@ -102,3 +102,7 @@ if [ -f "$DIR/session-vitals.py" ]; then
         "$DIR/emit.sh" vitals "" "$VITALS"
     fi
 fi
+
+# Mark stats as emitted (gates Agent spawning via enforce-briefing-ingestion hook)
+PROJECT_DIR="$(cd "$DIR/.." && pwd)"
+date -Iseconds > "${PROJECT_DIR}/.emit-stats-done"

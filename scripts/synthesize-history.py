@@ -47,31 +47,35 @@ HEADING_VARIANTS = {
     'What we proved': ['What we proved', 'What I proved', 'What we did', 'Progress'],
     "What we advanced": ["What we advanced but didn't complete", 'What I advanced', 'In progress'],
     'Sorry status changes': ['Sorry status changes', 'Sorry status'],
-    'Next session should': ['Next session should', 'Next session'],
+    'What should happen next': ['What should happen next', 'Next session should', 'Next session'],
     "What worked": ["What worked / what didn't", 'What worked', "What didn't work"],
     'What I learned': ['What I learned', 'Lessons'],
     'Proof patterns discovered': ['Proof patterns discovered', 'Proof patterns'],
     'Mathlib lemmas discovered': ['Mathlib lemmas discovered', 'Mathlib lemmas'],
     'Error patterns': ['Error patterns'],
     'Difficulty calibration': ['Difficulty calibration'],
+    'Literature': ['Literature', 'References', 'Citations'],
+    'Formalization insights': ['Formalization insights', 'Formalization vs. textbook', 'Formalization vs textbook',
+                               'What was strange', 'The strange thing we learned', 'The strange thing we learned today',
+                               'It from Bit'],
     'Open questions': ['Open questions'],
     'Axiom health': ['Axiom health'],
-    'Cross-session threads': ['Cross-session threads'],
-    'Decisions not taken': ['Decisions not taken'],
     'Hypothesis annotations': ['Hypothesis annotations'],
     'Files modified': ['Files modified'],
-    'The strange thing': ['The strange thing we learned', 'The strange thing we learned today'],
     'Mass gap': ['How this connects to the mass gap'],
-    'It from Bit': ['It from Bit'],
+    'Session audit': ['Session audit', 'Session audit (22 dimensions)', 'Session audit (17 dimensions)',
+                      'Session audit (14 dimensions)', 'Session audit (13 dimensions)', 'Integrity'],
+    'Activity log highlights': ['Activity log highlights'],
 }
 
 # Sections to include in "recent session context"
 RECENT_SECTIONS = [
     'Goal',
     'What we proved',
-    'Sorry status changes',
-    'Next session should',
     'What worked',
+    'Formalization insights',
+    'What should happen next',
+    'Sorry status changes',
 ]
 
 # Event types to include in activity log highlights

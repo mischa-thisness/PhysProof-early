@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-07T17:10:50.003371",
+  "generated": "2026-04-07T19:32:03.601934",
   "stats": {
-    "total": 118,
-    "total_sorry_tokens": 154,
-    "done": 541,
+    "total": 117,
+    "total_sorry_tokens": 153,
+    "done": 545,
     "vacuous": 0,
-    "ready": 116,
+    "ready": 115,
     "blocked": 0,
     "stuck": 2,
     "in_progress": 0,
@@ -53,10 +53,10 @@
         "done_tokens": 11
       },
       "7": {
-        "open": 8,
-        "done": 18,
-        "open_tokens": 8,
-        "done_tokens": 18
+        "open": 7,
+        "done": 19,
+        "open_tokens": 7,
+        "done_tokens": 19
       },
       "8": {
         "open": 6,
@@ -3671,7 +3671,7 @@
       "kind": "theorem",
       "decl_name": "exponential_decay_implies_spectral_gap",
       "status": "open",
-      "difficulty": "very-hard",
+      "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
       "strategy": "Proof by contradiction. If no gap, then for every",
@@ -3696,7 +3696,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "calibration_source": "session 152"
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
@@ -4277,7 +4278,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 247,
+      "line": 507,
       "name": "theorem stepApprox_convergence",
       "kind": "theorem",
       "decl_name": "stepApprox_convergence",
@@ -4310,7 +4311,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 275,
+      "line": 626,
       "name": "def integralBounded",
       "kind": "def",
       "decl_name": "integralBounded",
@@ -4343,7 +4344,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1826,
+      "line": 1898,
       "name": "theorem cauchySeq_stepApprox_measurable",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox_measurable",
@@ -4376,7 +4377,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2103,
+      "line": 2175,
       "name": "theorem integralBounded_comp",
       "kind": "theorem",
       "decl_name": "integralBounded_comp",
@@ -4409,7 +4410,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2322,
+      "line": 2394,
       "name": "theorem integralBounded_adjoint",
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
@@ -4442,7 +4443,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2531,
+      "line": 2603,
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_in_domain",
@@ -4475,7 +4476,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2637,
+      "line": 2709,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -6204,7 +6205,7 @@
       "kind": "theorem",
       "decl_name": "constructSpectralPVM_domain_eq",
       "status": "open",
-      "difficulty": "very-hard",
+      "difficulty": "easy",
       "sorry_count": 1,
       "description": "",
       "strategy": "Show both domains are characterized by finiteness of",
@@ -6231,7 +6232,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "calibration_source": "session 148"
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -6450,15 +6452,15 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1389,
+      "line": 1403,
       "name": "theorem stepApprox_succ",
       "kind": "theorem",
       "decl_name": "stepApprox_succ",
       "status": "open",
-      "difficulty": "unknown",
+      "difficulty": "hard",
       "sorry_count": 1,
-      "description": "stepApprox at level K+1 equals stepApprox at level K plus two boundary terms: the contributions at j = -(K+1) and j = K.  stepApprox(f, K+1)(x) = stepApprox(f, K)(x) + f(-(K+1)) \u00b7 P_{-(K+1)}(x) + f(K)",
-      "strategy": "",
+      "description": "",
+      "strategy": "Three-part decomposition: (1) interior refinement exact by hf_const + PVM splitting (cf. stepApprox_refine_one_step), (2) left boundary collapse by hf_const + PVM additivity, (3) right boundary similarly.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -6486,7 +6488,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1489,
+      "line": 1508,
       "name": "theorem ib_resolvent_left_inverse",
       "kind": "theorem",
       "decl_name": "ib_resolvent_left_inverse",
@@ -6522,7 +6524,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1897,
+      "line": 1890,
       "name": "theorem resolvent_integralBounded_agree",
       "kind": "theorem",
       "decl_name": "resolvent_integralBounded_agree",
@@ -6558,7 +6560,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1971,
+      "line": 1964,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -6594,7 +6596,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2068,
+      "line": 2061,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -6630,7 +6632,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2150,
+      "line": 2143,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
@@ -6665,7 +6667,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2288,
+      "line": 2281,
       "name": "theorem norm_integralBounded_le",
       "kind": "theorem",
       "decl_name": "norm_integralBounded_le",
@@ -6701,7 +6703,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2343,
+      "line": 2336,
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_prodInd_eventually_eq",
@@ -6737,7 +6739,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2388,
+      "line": 2381,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -6772,7 +6774,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2594,
+      "line": 2587,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -6807,7 +6809,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2623,
+      "line": 2616,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -8170,7 +8172,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 190,
+      "line": 400,
       "name": "theorem RatHermitian.isHermitian",
       "kind": "theorem",
       "decl_name": "RatHermitian.isHermitian",
@@ -8214,13 +8216,13 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 232,
+      "line": 462,
       "name": "def RatHermitian.computableEigenvalues",
       "kind": "def",
       "decl_name": "RatHermitian.computableEigenvalues",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "1. Compute det(entries - \u03bbI) symbolically as polynomial in \u211a[\u03bb]",
       "reference": "Yap, Fundamental Problems of Algorithmic Algebra (2000), Ch. 6",
@@ -8233,7 +8235,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-07T19:29:11.656706",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -8248,7 +8250,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 265,
+      "line": 514,
       "name": "theorem RatHermitian.computableEigenvalues_agree",
       "kind": "theorem",
       "decl_name": "RatHermitian.computableEigenvalues_agree",
@@ -8282,7 +8284,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 287,
+      "line": 536,
       "name": "def RatHermitian.computableSpectralGap",
       "kind": "def",
       "decl_name": "RatHermitian.computableSpectralGap",
@@ -8326,7 +8328,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 330,
+      "line": 579,
       "name": "theorem RatHermitian.gapDetector_agrees",
       "kind": "theorem",
       "decl_name": "RatHermitian.gapDetector_agrees",
@@ -8735,7 +8737,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 214,
+      "line": 216,
       "name": "theorem gapDetectorDirect_eq_hasGap",
       "kind": "theorem",
       "decl_name": "gapDetectorDirect_eq_hasGap",
@@ -8779,7 +8781,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 323,
+      "line": 325,
       "name": "theorem gapDetectorUnary_correct",
       "kind": "theorem",
       "decl_name": "gapDetectorUnary_correct",
@@ -8831,7 +8833,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 473,
+      "line": 475,
       "name": "theorem gapDetectorBitmap_correct",
       "kind": "theorem",
       "decl_name": "gapDetectorBitmap_correct",
@@ -8875,7 +8877,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectness.lean",
-      "line": 628,
+      "line": 630,
       "name": "theorem unary_bitmap_agree",
       "kind": "theorem",
       "decl_name": "unary_bitmap_agree",
@@ -8919,7 +8921,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 425,
+      "line": 438,
       "name": "theorem phase12_enters_scan_b1_b1",
       "kind": "theorem",
       "decl_name": "phase12_enters_scan_b1_b1",
@@ -8948,7 +8950,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 438,
+      "line": 451,
       "name": "theorem phase12_enters_scan_b1_b2",
       "kind": "theorem",
       "decl_name": "phase12_enters_scan_b1_b2",
@@ -8977,7 +8979,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 451,
+      "line": 464,
       "name": "theorem phase12_enters_scan_b2_b1",
       "kind": "theorem",
       "decl_name": "phase12_enters_scan_b2_b1",
@@ -9006,7 +9008,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 464,
+      "line": 477,
       "name": "theorem phase12_enters_scan_b2_b2",
       "kind": "theorem",
       "decl_name": "phase12_enters_scan_b2_b2",
@@ -9035,7 +9037,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 632,
+      "line": 645,
       "name": "theorem dm2_body_toggle0",
       "kind": "theorem",
       "decl_name": "dm2_body_toggle0",
@@ -9064,7 +9066,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 647,
+      "line": 660,
       "name": "theorem dm2_body_toggle1",
       "kind": "theorem",
       "decl_name": "dm2_body_toggle1",
@@ -9093,7 +9095,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1108,
+      "line": 1121,
       "name": "theorem bitmap_correct_zero_tail",
       "kind": "theorem",
       "decl_name": "bitmap_correct_zero_tail",
@@ -9122,7 +9124,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
-      "line": 1114,
+      "line": 1127,
       "name": "theorem bitmap_correct_nonzero_tail",
       "kind": "theorem",
       "decl_name": "bitmap_correct_nonzero_tail",
@@ -9155,9 +9157,9 @@
       "name": "theorem generalized_pair_verified",
       "kind": "theorem",
       "decl_name": "generalized_pair_verified",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -9165,7 +9167,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-07T19:29:11.656835",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9184,9 +9186,9 @@
       "name": "theorem suffix_independence_verified",
       "kind": "theorem",
       "decl_name": "suffix_independence_verified",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -9194,7 +9196,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-07T19:29:11.656843",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9213,9 +9215,9 @@
       "name": "theorem bitmap_nonzero_any_tail",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_any_tail",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Prove scan loop body frame condition: show pointer \u2208 {10, 12, 13}",
       "reference": "GapDetector.lean lines 484-504 (scan loop body)",
@@ -9223,7 +9225,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-07T19:29:11.656850",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9311,6 +9313,93 @@
       "blocks": [],
       "attempts": 0,
       "last_attempt": "2026-03-29T12:54:51.385064",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 188,
+      "name": "theorem generalized_pair_verified",
+      "kind": "theorem",
+      "decl_name": "generalized_pair_verified",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 237,
+      "name": "theorem suffix_independence_verified",
+      "kind": "theorem",
+      "decl_name": "suffix_independence_verified",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 272,
+      "name": "theorem bitmap_nonzero_any_tail",
+      "kind": "theorem",
+      "decl_name": "bitmap_nonzero_any_tail",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -12817,7 +12906,7 @@
       "kind": "theorem",
       "decl_name": "parallelTransport_const_loop",
       "status": "open",
-      "difficulty": "medium",
+      "difficulty": "trivial",
       "sorry_count": 1,
       "description": "",
       "strategy": "The constant path t \u21a6 p is the unique horizontal lift of the constant loop.",
@@ -12843,7 +12932,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "calibration_source": "session 73"
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
@@ -19529,7 +19619,7 @@
       "kind": "theorem",
       "decl_name": "transferMatrix_positive",
       "status": "open",
-      "difficulty": "infrastructure-blocker",
+      "difficulty": "medium",
       "sorry_count": 1,
       "description": "",
       "strategy": "T = A\u2020A where A = exp(-a\u00b7V/2)\u00b7exp(-a\u00b7K/2),",
@@ -19554,7 +19644,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "calibration_source": "session 83"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
@@ -23119,7 +23210,7 @@
       "kind": "theorem",
       "decl_name": "bit_implies_it",
       "status": "open",
-      "difficulty": "hard",
+      "difficulty": "easy",
       "sorry_count": 1,
       "description": "",
       "strategy": "Proof by contradiction. Assume \u00ac\u2203 \u0394 > 0, HasMassGap.",
@@ -23146,7 +23237,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "calibration_source": "session 150"
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
@@ -25009,7 +25101,7 @@
       "kind": "theorem",
       "decl_name": "finite_lattice_gap_decidable",
       "status": "open",
-      "difficulty": "very-hard",
+      "difficulty": "easy",
       "sorry_count": 1,
       "description": "",
       "strategy": "The finite-volume Hamiltonian H_L is a Hermitian matrix of",
@@ -25037,7 +25129,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "calibration_source": "session 67"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -27065,7 +27158,7 @@
       "auditDate": "2026-03-24",
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
@@ -33914,8 +34007,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 430
-  }
+  ]
 }

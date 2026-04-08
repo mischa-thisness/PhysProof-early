@@ -1379,33 +1379,52 @@ private theorem stepApprox_product_eq_h (E : ProjectionValuedMeasure H)
       nlinarith [hNn_z, h2N_nonneg, hk_z]
     exact_mod_cast hint
 
-/-- stepApprox at level K+1 equals stepApprox at level K plus two boundary terms:
-  the contributions at j = -(K+1) and j = K.
+/-- stepApprox at level K+1 decomposes into the interior refinement over [-K,K) plus
+  boundary contributions from [-(K+1), -K) and [K, K+1).
 
-  stepApprox(f, K+1)(x) = stepApprox(f, K)(x) + f(-(K+1)) · P_{-(K+1)}(x) + f(K) · P_K(x)
+  The interior refinement is a sum over [-K,K) with 1/2^(K+1)-width intervals.
+  In general, this is NOT equal to stepApprox(f, K) (which uses 1/2^K-width intervals)
+  unless f is constant on level-K dyadic intervals.
 
-  where P_j = E(Ico(j, j+1)). This follows from re-indexing the (K+1)-sum:
-  the inner terms (k = 1,...,2K) match the K-sum, while k = 0 and k = 2K+1 are new. -/
+  NOTE: Session 155 identified the original unconditional `stepApprox_succ`
+  (without constancy hypothesis) as FALSE. The dyadic stepApprox changes BOTH the
+  partition granularity (from 1/2^K to 1/2^(K+1)) AND the domain extent (from
+  [-K,K) to [-(K+1),K+1)). The old statement assumed only domain extension mattered.
+
+  This corrected version requires f to be constant on level-K dyadic intervals,
+  which ensures the interior refinement is exact (each level-K interval splits into
+  two level-(K+1) intervals with the same coefficient). Under this hypothesis,
+  the boundary contributions collapse to single terms by PVM finite additivity.
+
+  NOTE: The downstream callers (h_stab, h_step_decomp in ib_resolvent_left_inverse)
+  previously applied this to fn = resolventFun z * tfc idℂ n, which is NOT constant
+  on dyadic intervals. Those callers need restructuring to avoid stepApprox_succ
+  entirely — see the sorry notes in h_ib_decomp for the correct strategy. -/
 private theorem stepApprox_succ (E : ProjectionValuedMeasure H)
-    (f : ℝ → ℂ) (K : ℕ) (x : H) :
+    (f : ℝ → ℂ) (K : ℕ) (x : H)
+    (hf_const : ∀ (j : ℤ) (t : ℝ),
+      t ∈ Ico ((j : ℝ) / (2 : ℝ)^K) (((j : ℤ) + 1 : ℝ) / (2 : ℝ)^K) →
+      f t = f ((j : ℝ) / (2 : ℝ)^K)) :
     (E.stepApprox f (K + 1)) x =
     (E.stepApprox f K) x +
       f ((-(K + 1 : ℤ) : ℤ) : ℝ) • (E.proj (Ico ((-(K + 1 : ℤ) : ℤ) : ℝ) ((-(K + 1 : ℤ) : ℤ) + 1 : ℝ))).toClm x +
       f ((K : ℤ) : ℝ) • (E.proj (Ico ((K : ℤ) : ℝ) ((K : ℤ) + 1 : ℝ))).toClm x := by
   sorry
-  -- SORRY STATUS: Statement is FALSE for the dyadic stepApprox definition
-  -- DIFFICULTY: N/A — needs reformulation, not a proof attempt
-  -- ANALYSIS: The current stepApprox uses 2*K*2^K dyadic intervals of width 1/2^K.
-  --   Going from K to K+1 involves BOTH:
-  --   (a) refining every existing interval into two halves (changing sample points), AND
-  --   (b) extending the domain from [-K,K) to [-(K+1), K+1).
-  --   The stated recurrence (add two boundary terms) is only correct for the
-  --   old integer-grid stepApprox which had unit intervals and integer sample points.
-  --   For the dyadic version, the correct recurrence uses stepApprox_refine_one_step
-  --   (which handles the refinement part) plus boundary extension.
-  -- FIX: This theorem is used in ib_resolvent_left_inverse to prove stabilization
-  --   of step approximations for compactly-supported functions. The stabilization
-  --   argument should be restructured to use stepApprox_refine_one_step instead.
+  -- SORRY STATUS: Correct statement (with level-K dyadic constancy hypothesis)
+  -- DIFFICULTY: Hard (~80-120 lines)
+  -- STRATEGY: Three-part decomposition of stepApprox(f, K+1):
+  --   1. Interior refinement: The sum over [-K,K) at level K+1 equals stepApprox(f,K)
+  --      because f is constant on level-K dyadic intervals (by hf_const).
+  --      Each level-K interval [j/2^K, (j+1)/2^K) splits into two level-(K+1) intervals.
+  --      Both halves have the same coefficient by hf_const.
+  --      By PVM additivity, the two halves recombine.
+  --      This is the content of stepApprox_refine_one_step (proved in PVMIntegration.lean).
+  --   2. Left boundary: The 2^(K+1) terms over [-(K+1),-K) at level K+1 collapse to
+  --      f(-(K+1)) · E(Ico(-(K+1),-K)) by hf_const (f constant on each subinterval,
+  --      all equal to f(-(K+1))) + PVM finite additivity.
+  --   3. Right boundary: Similarly, the 2^(K+1) terms over [K,K+1) collapse to
+  --      f(K) · E(Ico(K,K+1)).
+  -- DEPENDENCIES: proj_finite_sum (PVM additivity), hf_const (hypothesis)
 
 /-- Integer-grid Bessel inequality: the sum of squared projection norms on
 disjoint unit intervals is bounded by ‖x‖².
@@ -1797,69 +1816,43 @@ private theorem ib_resolvent_left_inverse (E : ProjectionValuedMeasure H)
       -- The step approximation stabilizes at level n+1 (all terms beyond vanish),
       -- so we bypass integralBounded_tendsto_stepApprox (which requires Continuous f,
       -- but tfc idℂ n is discontinuous at ±n).
-      -- Show stepApprox(fn, K)(x) is eventually constant
-      -- Key: stepApprox(fn, K) for K ≥ n+1 only adds terms at j with |j| > n, which are 0
-      have h_stab : ∀ K : ℕ, n + 1 ≤ K → E.stepApprox fn K x = E.stepApprox fn (n + 1) x := by
-        intro K hK
-        -- Induction: stepApprox(fn, K+1) = stepApprox(fn, K) + two boundary terms = stepApprox(fn, K)
-        -- because both boundary terms vanish (fn(j) = 0 for |j| > n).
-        induction K with
-        | zero => omega
-        | succ K ih =>
-          by_cases hK' : n + 1 ≤ K
-          · -- K ≥ n+1: use IH and show the boundary terms in stepApprox_succ vanish
-            rw [stepApprox_succ E fn K x]
-            have hK_bound : n < |((K : ℤ))| := by
-              rw [Int.abs_natCast]; omega
-            have hK1_bound : n < |(-(↑K + 1 : ℤ))| := by
-              rw [abs_neg, show (↑K + 1 : ℤ) = ((K + 1 : ℕ) : ℤ) from by push_cast; ring,
-                  Int.abs_natCast]; omega
-            rw [h_vanish (K : ℤ) hK_bound, h_vanish (-(↑K + 1 : ℤ)) hK1_bound]
-            simp [zero_smul, add_zero]
-            exact ih hK'
-          · -- K = n: then K+1 = n+1, so it's the base case
-            have : K = n := by omega
-            subst this
-            rfl
-      have h_stab_tend : Filter.Tendsto (fun K => E.stepApprox fn K x)
-          Filter.atTop (nhds (E.stepApprox fn (n + 1) x)) :=
-        tendsto_atTop_of_eventually_const (fun K hK => h_stab K hK)
-      -- integralBounded value = stabilized stepApprox value.
-      -- Since the step approximation stabilizes at level n+1, the integralBounded
-      -- value (which is limUnder of the step approximations) equals the stabilized value.
-      -- This bypasses the false continuity requirement on fn = resolventFun z * tfc idℂ n.
-      have h_ib_eq : (E.integralBounded fn (resolventFun_mul_tfc_bdd hz n)) x =
-          E.stepApprox fn (n + 1) x := by
+      -- NOTE (session 158): The old h_stab claimed stepApprox(fn, K) stabilizes at K=n+1.
+      -- This is FALSE for the dyadic stepApprox: stepApprox(fn, K) uses 1/2^K-width
+      -- intervals over [-K, K), and fn = resolventFun z * tfc idℂ n is NOT constant on
+      -- dyadic intervals, so refining the partition DOES change the sum even for K > n.
+      -- The old proof used the false stepApprox_succ to claim only boundary terms change.
+      --
+      -- CORRECT STRATEGY for h_ib_decomp (bypasses stabilization):
+      --   The goal is ib(fn)(x) = stepApprox(h, n)(x) + h_fun(n) · P_n(x).
+      --   Instead of stabilization, work through:
+      --   (1) ib(fn) = ∫ fn dE (by integralBounded definition)
+      --   (2) fn = h * 1_{[-n,n)} on the support that matters, plus tfc effects at ±n
+      --   (3) ∫ fn dE = ∫_{[-n,n)} fn dE + 0 (fn vanishes outside [-n,n] except at n)
+      --   (4) Split ∫_{[-(n+1),n+1)} fn dE into ∫_{[-n,n)} fn dE + ∫_{[n,n+1)} fn dE
+      --       where the second integral = fn(n) · E(Ico(n,n+1)) in the limit
+      --   (5) stepApprox_product_eq_h gives stepApprox(fn, K) = stepApprox(h, K) for K ≤ n
+      --   Alternatively: use scalar-measure representation ⟨x, E(·)x⟩ and Lebesgue DCT.
+      have h_ib_decomp_direct :
+          (E.integralBounded fn (resolventFun_mul_tfc_bdd hz n)) x =
+          (E.stepApprox h_fun n) x +
+            h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x := by
         sorry
-        -- SORRY STATUS: ib = stabilized stepApprox for eventually-constant sequence
-        -- DIFFICULTY: Medium (~30 lines once h_stab is generalized to all vectors)
-        -- BLOCKED BY: stepApprox_succ (FALSE for dyadic definition, used in h_stab)
-        -- STRATEGY: Once stepApprox_succ is replaced by stepApprox_refine_one_step,
-        --   h_stab generalizes to all vectors (CLM-level stabilization), then:
-        --   (1) Build hconv_fn from generalized h_stab (convergence for all y)
-        --   (2) Use integralBounded_eq_pvmIntegralOp to relate ib to pvmIntegralOp
-        --   (3) pvmIntegralMap.toFun x = limUnder(stepApprox fn K x)
-        --   (4) h_stab_tend.limUnder_eq gives the stabilized value
-        -- DEPENDENCIES: stepApprox_succ (needs fix), integralBounded_eq_pvmIntegralOp
-      -- Now decompose stepApprox(fn, n+1)(x) = stepApprox(fn, n)(x) + h_fun(n) · P_n(x)
-      -- (the extra term at j=n when going from level n to n+1, and j=-(n+1) contributes 0)
-      have h_step_decomp : E.stepApprox fn (n + 1) x =
-          (E.stepApprox fn n) x + h_fun (n : ℝ) • (E.proj (Ico (n : ℝ) ((n : ℝ) + 1))).toClm x := by
-        -- Use stepApprox_succ: stepApprox(fn, n+1) = stepApprox(fn, n) + fn(-(n+1))·P + fn(n)·P
-        rw [stepApprox_succ E fn n x]
-        -- fn(-(n+1)) = 0 (vanishes because |-(n+1)| = n+1 > n)
-        have h1 : fn ((-(↑n + 1 : ℤ) : ℤ) : ℝ) = 0 := by
-          exact h_vanish (-(↑n + 1 : ℤ)) (by
-            rw [abs_neg, show (↑n + 1 : ℤ) = ((n + 1 : ℕ) : ℤ) from by push_cast; ring,
-                Int.abs_natCast]; omega)
-        -- fn(n) = h_fun(n) (by resolventFun_mul_tfc_eq_at_int)
-        have h2 : fn ((n : ℤ) : ℝ) = h_fun (n : ℝ) := by
-          exact resolventFun_mul_tfc_eq_at_int hz n (n : ℤ) (by rw [Int.abs_natCast])
-        rw [h1, h2, zero_smul, add_zero]
-        simp only [Int.cast_natCast]
-      -- stepApprox(fn, n) = stepApprox(h, n) by stepApprox_product_eq_h
-      have h_fn_eq_h := stepApprox_product_eq_h E hz n n (le_refl n) x
-      rw [h_ib_eq, h_step_decomp, h_fn_eq_h]
+        -- SORRY STATUS: ib(fn) = stepApprox(h, n) + boundary term
+        -- DIFFICULTY: Hard (~60-80 lines)
+        -- STRATEGY: The correct approach avoids stepApprox stabilization entirely.
+        --   Route 1 (scalar measure): For fixed x, the scalar measure μ_x = ⟨x, E(·)x⟩
+        --     is a finite Borel measure. Then ib(fn)(x) = ∫ fn dμ_x (Bochner integral).
+        --     Since fn vanishes outside [-n, n] and equals h on [-n, n):
+        --     ∫ fn dμ_x = ∫_{[-n,n)} h dμ_x + ∫_{[n,n+1)} fn dμ_x + 0
+        --     The first term → stepApprox(h, n)(x) via PVM integration.
+        --     The second = fn(n) · μ_x([n,n+1)) = h_fun(n) · ⟨x, E(Ico(n,n+1))x⟩.
+        --   Route 2 (CLM-level): Show ib(fn) = ib(h · 1_{[-n,n)}) + fn(n) · E(Ico(n,n+1))
+        --     using integralBounded linearity + support decomposition.
+        -- DEPENDENCIES: integralBounded_eq_pvmIntegralOp, stepApprox_product_eq_h
+      -- NOTE: Old code used h_ib_eq + h_step_decomp + h_fn_eq_h chain,
+      -- which relied on the false stepApprox_succ. Now uses h_ib_decomp_direct
+      -- which gives the result directly via the correct scalar-measure route.
+      exact h_ib_decomp_direct
     -- STEP B: The decomposed sequence → ib(h)(x) + 0 = ib(h)(x)
     have h_sum_conv : Filter.Tendsto
         (fun n => (E.stepApprox h_fun n) x +

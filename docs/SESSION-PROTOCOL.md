@@ -129,7 +129,7 @@ The session close-out runs autonomously with retry up to 2 times on failure:
 |------|---------|--------|------------|
 | 1. Integrity audit | `make audit` | Exit 0, no CRITICAL findings | Fix issues, re-run |
 | 2. Build verification | `lake build` | Zero errors | Read errors, fix, rebuild |
-| 3. Journal generation | Write `JOURNAL/session-NNN.md` | File exists, all 12 required sections | Regenerate missing sections |
+| 3. Journal generation | Write `JOURNAL/session-NNN.md` | File exists, all required sections, no placeholder text | Regenerate missing sections |
 | 4. Run `make end` | `make end MSG="session NNN: ..."` | Exit 0 | Read error, fix, retry |
 | 5. Dashboard stats | `emit-stats.sh` + `push-dashboard.sh` | HTTP 200 | Retry sync |
 | 6. Push origin | `git push origin main` | Exit 0 | Retry |
@@ -144,7 +144,7 @@ Steps 1-3 must complete BEFORE step 4. Step 7 is non-blocking. Step 8 checks bot
 Session NNN Close-Out:
   1. Integrity audit     ✅ (0 critical, 2 medium)
   2. Build verification  ✅ (0 errors, 1571 declarations)
-  3. Session journal     ✅ (JOURNAL/session-NNN.md, 12/12 sections)
+  3. Session journal     ✅ (JOURNAL/session-NNN.md, all sections filled)
   4. make end            ✅ (committed + pushed)
   5. Dashboard stats     ✅ (synced, 18KB payload)
   6. Push origin         ✅
@@ -155,24 +155,32 @@ Session NNN Close-Out:
 
 ## Session Journal Requirements
 
-Every session MUST produce `JOURNAL/session-NNN.md`. Full template: `JOURNAL/TEMPLATE.md` (17 sections: 12 required + 5 optional).
+Every session MUST produce `JOURNAL/session-NNN.md`. Full template: `JOURNAL/TEMPLATE.md`.
 
-**Required minimum (always include):**
+Sections are organized in three acts plus a reference appendix. The validator checks for required sections AND detects unfilled placeholder text.
 
-1. **Goal** — what was targeted and why
-2. **What we proved** — per agent for parallel sessions, with strategy summaries
-3. **What we advanced but didn't complete** — partial progress, blockers
-4. **Session audit (22 dimensions)** — report ALL integrity check results with counts and CRITICAL/WARNING findings
-5. **Sorry status changes** — with scanner count (open/done)
-6. **What should happen next** — prioritized, with specific strategies
-7. **What worked / what didn't** — approaches that succeeded vs failed
-8. **Proof patterns discovered** — reusable strategies, name + when to apply + key lemma
-9. **Difficulty calibration** — expected vs actual for each sorry touched
-10. **Literature** — citations for each theorem proved/attempted. Use WebSearch.
-11. **Formalization vs. textbook** — what does Lean force us to be more precise about?
-12. **Formalization insights** — what was surprising, counterintuitive, or deeply revealing
+**Act 1 — What happened:**
+1. **Goal** — what was targeted, why, and **Outcome:** verdict (N/M proved, K false, J restructured)
+2. **What we proved** — per agent for parallel sessions, with key insight + approach + line count
+3. **What we advanced but didn't complete** — partial progress with SPECIFIC blockers
 
-**Optional but valuable:** How this connects to the mass gap, Predictions, Open questions, Cross-session threads, Decisions not taken.
+**Act 2 — What it means:**
+4. **What worked / what didn't** — approaches that succeeded vs failed, rejected alternatives and WHY
+5. **Proof patterns discovered** — reusable strategies, name + when to apply + key lemma
+6. **Difficulty calibration** — expected vs actual for each sorry touched
+7. **Literature** — citations for each theorem proved/attempted. Use WebSearch.
+8. **Formalization insights** — what Lean forced precision on AND what was surprising/revealing
+9. **How this connects to the mass gap** — draw the line from today's proofs to Yang-Mills
+
+**Act 3 — What's next:**
+10. **What should happen next** — prioritized targets with strategies, previous prediction calibration, new predictions
+11. **Open questions** — genuine unresolved questions (optional — skip if none arose)
+
+**Reference (auto-extractable):**
+12. **Sorry status changes** — with scanner count (open/done)
+13. **Session audit (22 dimensions)** — integrity check results
+14. **Files modified** — git diff stat for .lean files
+15. **Activity log highlights** — highlight events from activity log
 
 ## Workflow Automation
 

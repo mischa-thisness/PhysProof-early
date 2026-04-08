@@ -280,6 +280,8 @@ def emit(metrics):
         "target": "",
         "message": json.dumps(metrics, separators=(",", ":")),
         "timestamp": metrics.get("ts", ""),
+        "channel": "metrics",
+        "depth": 3,
     }
     data = json.dumps(event)
     try:

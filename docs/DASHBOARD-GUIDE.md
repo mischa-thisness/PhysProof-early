@@ -152,13 +152,25 @@ The live feed at `physproof.thisness.us/live` shows real-time session activity. 
 | `code` | Code snippet | `"Key tactic: conv => rw [integralBounded_ext]; ring"` |
 | `context` | Context update | `"Context reset: 450K/1M used, 55% remaining"` |
 | `dependency` | Dep found | `"spectralMeasure_unique needs hS_mono (proved session 153)"` |
+| `struggle` | Hitting friction | `"20 min on type unification — Lean wants ↥(Submodule.span ℝ S) but Mathlib gives ↥S"` |
+| `explain` | Educate viewers | `"A spectral measure decomposes an operator into frequencies — how abstract math becomes measurements"` |
+| `connection` | Cross-domain link | `"PVM integral convergence is structurally identical to bounded martingale convergence"` |
+
+**Depth parameter** (optional 4th arg to emit.sh): `1` = general audience, `2` = math-literate (default), `3` = Lean/Mathlib-specific.
+Example: `./scripts/emit.sh explain "born_rule" "Probability = |amplitude|². Gleason's theorem: it's the ONLY consistent assignment." 1`
+
+**Channel tagging** (automatic): Events are tagged `channel: "activity"` (proof work) or `channel: "metrics"` (context/limits/sysmetrics/vitals). The dashboard can filter the activity feed to show only proof work events, keeping telemetry in gauges where it belongs.
+
+**Auto-enrichment**: `proved` events auto-append sorry-db metadata: difficulty rating, prior attempts, number of downstream sorrys unblocked.
 
 **Rules:**
 - Emit IMMEDIATELY when an agent completes — don't batch
 - Each proved sorry gets its own `proved` event with key insight
 - Sub-agents emit directly from worktrees (`.env` copied by `setup-worktree.sh`)
-- **Use `discovery`, `pivot`, `pattern`, `counterexample` liberally** — they're rare but most engaging
+- **Reasoning events (6-10/session):** `discovery`, `pivot`, `pattern`, `counterexample`, `translation`, `axiom_alarm`, `difficulty_revision`, `dependency` — showcase intelligence
+- **Audience events (3-5/session):** `struggle`, `explain`, `connection` — educate and surprise viewers
 - **Never manually emit `session_end`** — `make end` handles it automatically
+- Build events auto-emit via PostToolUse hook on `lake build` — no need to emit manually
 
 ## API Endpoints
 

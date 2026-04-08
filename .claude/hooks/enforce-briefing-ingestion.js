@@ -8,7 +8,8 @@
  * The flag file is created by `scripts/mark-briefing-ingested.sh` which Claude
  * must call after confirming full briefing ingestion.
  *
- * Also blocks if emit-stats hasn't been called (checks .emit-stats-done flag).
+ * Also blocks if emit-stats hasn't been called (checks .emit-stats-done flag,
+ * which is auto-created by emit-stats.sh — no manual step needed).
  */
 
 const fs = require('fs');
@@ -48,14 +49,13 @@ process.stdin.on('end', () => {
       return;
     }
 
-    // Check if emit-stats was called
+    // Check if emit-stats was called (flag auto-created by emit-stats.sh)
     if (!fs.existsSync(statsFlag)) {
       console.log(JSON.stringify({
         decision: "block",
         reason: "BLOCKED: You must emit usage stats before launching agents.\n" +
-          "Run: ./scripts/emit-stats.sh && ./scripts/emit-context.sh 150000 1000000\n" +
-          "Then: bash scripts/mark-stats-emitted.sh\n" +
-          "See memory: feedback_emit_usage_stats.md"
+          "Run: ./scripts/emit-stats.sh\n" +
+          "(Flag .emit-stats-done is created automatically by emit-stats.sh)"
       }));
       return;
     }

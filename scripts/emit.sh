@@ -28,6 +28,15 @@
 #   ./scripts/emit.sh difficulty_revision "liealgebra_dim" "Marked 'trivial' but needs explicit basis construction for so(n). Revising to 'medium'."
 #   ./scripts/emit.sh axiom_alarm "sl2c_to_lorentz" "Sorry'd morphism used in PoincareCover group law — if it doesn't preserve multiplication, group law is inconsistent."
 #   ./scripts/emit.sh pattern "adjoint_closed" "Orthogonal complement trick from Adjoint.lean (session 003) applies here — same shape: dense subspace + Riesz + uniqueness."
+#
+# Audience events (educate/engage viewers):
+#   ./scripts/emit.sh struggle "spectral_theorem" "20 min on type unification — Lean wants ↥(Submodule.span ℝ S) but Mathlib gives ↥S, coercion chain 4 levels deep."
+#   ./scripts/emit.sh explain "spectral_measure" "A spectral measure decomposes an operator into its frequencies — how you get from abstract math to numbers a physicist measures."
+#   ./scripts/emit.sh connection "pvm_convergence" "Monotone convergence for PVM integrals is structurally identical to bounded martingale convergence. Same math, different physics."
+#
+# Optional depth parameter (4th arg): 1=general audience, 2=math-literate (default), 3=Lean/Mathlib-specific
+#   ./scripts/emit.sh explain "born_rule" "Probability = |amplitude|². Why squares? Gleason's theorem: it's the ONLY consistent assignment." 1
+#   ./scripts/emit.sh code "spectrum_real" "theorem spectrum_real (T : H →ₗ[ℂ] H) (hsa : IsSelfAdjoint T) : ..." 3
 
 set -uo pipefail
 
@@ -43,12 +52,54 @@ SYNC_KEY="${PHYSPROOF_SYNC_KEY:-}"
 EVENT_TYPE="${1:-note}"
 TARGET="${2:-}"
 MESSAGE="${3:-}"
+DEPTH="${4:-2}"  # 1=general audience, 2=math-literate (default), 3=Lean/Mathlib-specific
+
+# Determine channel: gauge/telemetry events → metrics, everything else → activity
+case "$EVENT_TYPE" in
+    context|limits|sysmetrics|vitals) CHANNEL="metrics" ;;
+    *) CHANNEL="activity" ;;
+esac
+
+# Auto-enrich proved events with sorry-db metadata
+if [ "$EVENT_TYPE" = "proved" ] && [ -n "$TARGET" ]; then
+    SORRY_DB="$(cd "$(dirname "$0")/.." && pwd)/.sorry-db"
+    if [ -f "$SORRY_DB" ]; then
+        ENRICHMENT=$(python3 -c "
+import json, sys
+try:
+    with open(sys.argv[1]) as f:
+        db = json.load(f)
+    target = sys.argv[2]
+    for entry in db.get('sorrys', []):
+        dn = entry.get('decl_name', '')
+        if dn == target or dn.endswith('.' + target):
+            parts = []
+            diff = entry.get('difficulty', '')
+            if diff:
+                parts.append(f'rated {diff}')
+            att = entry.get('attempts', 0)
+            if att > 0:
+                parts.append(f'{att} prior attempt{\"s\" if att != 1 else \"\"}')
+            blocks = entry.get('blocks', [])
+            if blocks:
+                parts.append(f'unblocks {len(blocks)}')
+            if parts:
+                print(' | '.join(parts))
+            break
+except Exception:
+    pass
+" "$SORRY_DB" "$TARGET" 2>/dev/null)
+        if [ -n "$ENRICHMENT" ]; then
+            MESSAGE="${MESSAGE} [${ENRICHMENT}]"
+        fi
+    fi
+fi
 
 # Truncate fields to reasonable lengths (sysmetrics payloads are structured JSON, don't truncate)
 MAX_TARGET=120
 TARGET="${TARGET:0:$MAX_TARGET}"
 if [ "$EVENT_TYPE" != "sysmetrics" ] && [ "$EVENT_TYPE" != "vitals" ]; then
-    MAX_MESSAGE=500
+    MAX_MESSAGE=600
     MESSAGE="${MESSAGE:0:$MAX_MESSAGE}"
 fi
 
@@ -70,7 +121,7 @@ BRANCH=$(git branch --show-current 2>/dev/null || echo "")
 # Build event payload
 EMIT_ERR=$(mktemp)
 trap "rm -f '$EMIT_ERR'" EXIT
-PAYLOAD=$(GIT_HASH="$GIT_HASH" BRANCH="$BRANCH" python3 -c "
+PAYLOAD=$(GIT_HASH="$GIT_HASH" BRANCH="$BRANCH" CHANNEL="$CHANNEL" DEPTH="$DEPTH" python3 -c "
 import json, sys, os
 from datetime import datetime
 
@@ -81,6 +132,8 @@ event = {
     'timestamp': datetime.now().isoformat(),
     'git_hash': os.environ.get('GIT_HASH', ''),
     'branch': os.environ.get('BRANCH', ''),
+    'channel': os.environ.get('CHANNEL', 'activity'),
+    'depth': int(os.environ.get('DEPTH', '2')),
 }
 print(json.dumps(event))
 " "$EVENT_TYPE" "$TARGET" "$MESSAGE" 2>"$EMIT_ERR")
@@ -109,19 +162,5 @@ printf 'X-Sync-Key: %s\n' "$SYNC_KEY" | curl -s -X POST "${DASH_URL}/api/event" 
 mkdir -p JOURNAL
 printf '[%s] %s | %s | %s\n' "$(date '+%H:%M:%S')" "$EVENT_TYPE" "$TARGET" "$MESSAGE" >> JOURNAL/activity.log
 
-# Piggyback usage stats refresh (cooldown: 60s, background, never block)
-# Skip if this IS a gauge event (context/limits/sysmetrics) to avoid loops
-if [ "$EVENT_TYPE" != "context" ] && [ "$EVENT_TYPE" != "limits" ] && [ "$EVENT_TYPE" != "sysmetrics" ] && [ "$EVENT_TYPE" != "vitals" ]; then
-    STATS_COOLDOWN_FILE="/tmp/.physproof-stats-cooldown"
-    STATS_COOLDOWN=60  # seconds
-    NOW=$(date +%s)
-    LAST_EMIT=0
-    if [ -f "$STATS_COOLDOWN_FILE" ]; then
-        LAST_EMIT=$(cat "$STATS_COOLDOWN_FILE" 2>/dev/null || echo 0)
-    fi
-    if [ $(( NOW - LAST_EMIT )) -ge $STATS_COOLDOWN ]; then
-        echo "$NOW" > "$STATS_COOLDOWN_FILE"
-        DIR="$(cd "$(dirname "$0")" && pwd)"
-        "$DIR/emit-stats.sh" > /dev/null 2>&1 &
-    fi
-fi
+# Note: stats refresh is handled by the emit-sysmetrics.py daemon (every 60s).
+# No piggyback needed here — removed to avoid redundant API calls.

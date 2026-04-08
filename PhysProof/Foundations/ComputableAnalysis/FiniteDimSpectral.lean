@@ -140,17 +140,11 @@ def bisectNth {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ)
     if countEigsBelow A mid ≤ i then bisectNth A i mid hi s
     else bisectNth A i lo mid s
 
-/-- Ceiling of log base 2: smallest s with 2^s >= target.
-    Uses a fuel-bounded doubling loop for computability. -/
+/-- Ceiling of log base 2: smallest s with 2^s >= ⌈target⌉.
+    Defined via Mathlib's Nat.clog for clean proof support. -/
 def log2Ceil (target : ℚ) : ℕ :=
   if target ≤ 1 then 0
-  else
-    let maxIter := target.ceil.toNat + 1
-    let rec go (acc : ℕ) (pow : ℚ) (fuel : ℕ) : ℕ :=
-      if fuel = 0 then acc
-      else if pow ≥ target then acc
-      else go (acc + 1) (2 * pow) (fuel - 1)
-    go 0 1 maxIter
+  else Nat.clog 2 target.ceil.toNat
 
 /-- Number of bisection steps for precision 1/(2*(k+1)).
     The factor of 2 accounts for the triangle inequality in the
@@ -158,6 +152,222 @@ def log2Ceil (target : ℚ) : ℕ :=
     of the true eigenvalue, so any two are within 1/(k+1). -/
 def bisectStepsNeeded (width : ℚ) (k : ℕ) : ℕ :=
   log2Ceil (width * (2 * (↑k + 1))) + 1
+
+/-! ### Bisection precision lemmas -/
+
+/-- The bisection interval endpoints after s steps.
+    Returns (lo_s, hi_s) such that bisectNth A i lo hi s = (lo_s + hi_s) / 2. -/
+def bisectInterval {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ)
+    (i : ℕ) (lo hi : ℚ) : ℕ → ℚ × ℚ
+  | 0 => (lo, hi)
+  | s + 1 =>
+    let mid := (lo + hi) / 2
+    if countEigsBelow A mid ≤ i then bisectInterval A i mid hi s
+    else bisectInterval A i lo mid s
+
+/-- bisectNth equals the midpoint of bisectInterval. -/
+theorem bisectNth_eq_midpoint {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ)
+    (i : ℕ) (lo hi : ℚ) (s : ℕ) :
+    bisectNth A i lo hi s =
+      ((bisectInterval A i lo hi s).1 + (bisectInterval A i lo hi s).2) / 2 := by
+  induction s generalizing lo hi with
+  | zero => simp [bisectNth, bisectInterval]
+  | succ s ih =>
+    simp only [bisectNth, bisectInterval]
+    split <;> exact ih _ _
+
+/-- The width of bisectInterval after s steps is (hi - lo) / 2^s. -/
+theorem bisectInterval_width {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ)
+    (i : ℕ) (lo hi : ℚ) (s : ℕ) :
+    (bisectInterval A i lo hi s).2 - (bisectInterval A i lo hi s).1 =
+      (hi - lo) / 2 ^ s := by
+  induction s generalizing lo hi with
+  | zero => simp [bisectInterval]
+  | succ s ih =>
+    simp only [bisectInterval]
+    split
+    · -- case: recurse on [mid, hi]
+      rw [ih]
+      ring
+    · -- case: recurse on [lo, mid]
+      rw [ih]
+      ring
+
+/-- bisectInterval always produces a sub-interval of [lo, hi]
+    (when lo ≤ hi). -/
+theorem bisectInterval_sub_interval {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ)
+    (i : ℕ) (lo hi : ℚ) (hle : lo ≤ hi) (s : ℕ) :
+    lo ≤ (bisectInterval A i lo hi s).1 ∧
+    (bisectInterval A i lo hi s).2 ≤ hi := by
+  induction s generalizing lo hi with
+  | zero => simp [bisectInterval]
+  | succ s ih =>
+    simp only [bisectInterval]
+    split
+    · -- recurse on [mid, hi]
+      obtain ⟨h1, h2⟩ := ih ((lo + hi) / 2) hi (by linarith)
+      exact ⟨by linarith, h2⟩
+    · -- recurse on [lo, mid]
+      obtain ⟨h1, h2⟩ := ih lo ((lo + hi) / 2) (by linarith)
+      exact ⟨h1, by linarith⟩
+
+/-- bisectInterval for s+k steps refines the interval at s steps:
+    the interval at s+k is contained in the interval at s. -/
+theorem bisectInterval_refines {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ)
+    (i : ℕ) (lo hi : ℚ) (hle : lo ≤ hi) (s k : ℕ) :
+    (bisectInterval A i lo hi s).1 ≤
+      (bisectInterval A i lo hi (s + k)).1 ∧
+    (bisectInterval A i lo hi (s + k)).2 ≤
+      (bisectInterval A i lo hi s).2 := by
+  induction s generalizing lo hi with
+  | zero =>
+    simp [bisectInterval]
+    exact bisectInterval_sub_interval A i lo hi hle k
+  | succ s ih =>
+    simp only [bisectInterval, Nat.succ_add]
+    split
+    · exact ih _ _ (by linarith)
+    · exact ih _ _ (by linarith)
+
+/-- The interval endpoints satisfy lo_s ≤ hi_s (non-negative width). -/
+theorem bisectInterval_ordered {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ)
+    (i : ℕ) (lo hi : ℚ) (hle : lo ≤ hi) (s : ℕ) :
+    (bisectInterval A i lo hi s).1 ≤ (bisectInterval A i lo hi s).2 := by
+  have h := bisectInterval_width A i lo hi s
+  have hpow : (0 : ℚ) < 2 ^ s := by positivity
+  linarith [div_nonneg (sub_nonneg.mpr hle) hpow.le]
+
+theorem bisectNth_in_bisectInterval {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ)
+    (i : ℕ) (lo hi : ℚ) (hle : lo ≤ hi) (s : ℕ) :
+    (bisectInterval A i lo hi s).1 ≤ bisectNth A i lo hi s ∧
+    bisectNth A i lo hi s ≤ (bisectInterval A i lo hi s).2 := by
+  rw [bisectNth_eq_midpoint]
+  have hord := bisectInterval_ordered A i lo hi hle s
+  constructor <;> linarith
+
+/-- Two bisection results at different step counts differ by at most
+    the interval width at the smaller step count.
+    Key lemma for the Cauchy rate proof. -/
+theorem bisectNth_dist_le {n : ℕ} (A : Matrix (Fin n) (Fin n) ℚ)
+    (i : ℕ) (lo hi : ℚ) (hle : lo ≤ hi) (s s' : ℕ) :
+    |bisectNth A i lo hi s - bisectNth A i lo hi s'| ≤
+      (hi - lo) / 2 ^ min s s' := by
+  -- Strategy: both bisectNth results lie in the interval at
+  -- min(s,s') steps, so they differ by at most its width.
+  rw [bisectNth_eq_midpoint A i lo hi s,
+      bisectNth_eq_midpoint A i lo hi s']
+  set lo_m := (bisectInterval A i lo hi (min s s')).1
+  set hi_m := (bisectInterval A i lo hi (min s s')).2
+  -- Get refinement: intervals at s, s' are sub-intervals of min
+  have hs_eq : min s s' + (s - min s s') = s := by omega
+  have hs'_eq : min s s' + (s' - min s s') = s' := by omega
+  obtain ⟨hlo_s, hhi_s⟩ :=
+    bisectInterval_refines A i lo hi hle (min s s') (s - min s s')
+  rw [hs_eq] at hlo_s hhi_s
+  obtain ⟨hlo_s', hhi_s'⟩ :=
+    bisectInterval_refines A i lo hi hle (min s s') (s' - min s s')
+  rw [hs'_eq] at hlo_s' hhi_s'
+  -- Each interval at s (resp s') has lo ≤ hi by ordered lemma
+  have hord_s := bisectInterval_ordered A i lo hi hle s
+  have hord_s' := bisectInterval_ordered A i lo hi hle s'
+  -- Both midpoints lie in [lo_m, hi_m]
+  -- For interval [a, b] with a ≤ b and lo_m ≤ a, b ≤ hi_m:
+  --   lo_m ≤ a ≤ (a+b)/2 ≤ b ≤ hi_m
+  set a := (bisectInterval A i lo hi s).1
+  set b := (bisectInterval A i lo hi s).2
+  set a' := (bisectInterval A i lo hi s').1
+  set b' := (bisectInterval A i lo hi s').2
+  have hwidth_m := bisectInterval_width A i lo hi (min s s')
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- Rat.ceil is monotone (uses Rat.ceil_le_iff). -/
+private theorem rat_ceil_mono {a b : ℚ} (h : a ≤ b) :
+    a.ceil ≤ b.ceil :=
+  Rat.ceil_le_iff.mpr (h.trans Rat.le_ceil)
+
+/-- Rat.ceil is non-negative for positive rationals. -/
+private theorem rat_ceil_nonneg {a : ℚ} (h : 0 < a) :
+    0 ≤ a.ceil := by
+  have : (0 : ℚ) ≤ ↑a.ceil :=
+    le_trans (le_of_lt h) Rat.le_ceil
+  exact_mod_cast this
+
+/-- target ≤ ↑(target.ceil.toNat) for positive target. -/
+private theorem le_ceil_toNat {a : ℚ} (h : 0 < a) :
+    a ≤ ↑a.ceil.toNat := by
+  have h1 : a ≤ ↑a.ceil := Rat.le_ceil
+  have h2 := rat_ceil_nonneg h
+  have h4 : (↑a.ceil.toNat : ℚ) = ↑a.ceil := by
+    exact_mod_cast Int.toNat_of_nonneg h2
+  linarith
+
+/-- (N : ℚ) ≤ 2^(Nat.clog 2 N) for any N. -/
+private theorem nat_le_pow_clog_rat (N : ℕ) :
+    (↑N : ℚ) ≤ (2 : ℚ) ^ Nat.clog 2 N := by
+  exact_mod_cast Nat.le_pow_clog (by norm_num : 1 < 2) N
+
+/-- log2Ceil correctness: 2^(log2Ceil target) ≥ target.
+    Uses Mathlib's Nat.clog properties. -/
+theorem log2Ceil_spec (target : ℚ) :
+    (2 : ℚ) ^ log2Ceil target ≥ target := by
+  unfold log2Ceil
+  split
+  · rename_i h; simp; linarith
+  · rename_i ht; push_neg at ht
+    set N := target.ceil.toNat
+    have hle := @le_ceil_toNat target (by linarith)
+    have hpow := nat_le_pow_clog_rat N
+    linarith
+
+/-- log2Ceil is monotone: larger targets need more bits.
+    Uses Mathlib's Nat.clog monotonicity. -/
+theorem log2Ceil_mono : Monotone log2Ceil := by
+  intro a b hab
+  unfold log2Ceil
+  split_ifs with ha hb hb
+  · rfl
+  · exact Nat.zero_le _
+  · push_neg at ha; linarith
+  · exact Nat.clog_mono_right 2
+      (Int.toNat_le_toNat (rat_ceil_mono hab))
+
+/-- bisectStepsNeeded is monotone in k. -/
+theorem bisectStepsNeeded_mono (width : ℚ) (hw : 0 ≤ width) :
+    Monotone (bisectStepsNeeded width) := by
+  intro a b hab
+  simp only [bisectStepsNeeded]
+  apply Nat.add_le_add_right
+  apply log2Ceil_mono
+  have : (0 : ℚ) ≤ 2 * (↑a + 1) := by positivity
+  have : (↑a : ℚ) ≤ ↑b := Nat.cast_le.mpr hab
+  nlinarith
+
+/-- The precision achieved by bisectStepsNeeded:
+    width / 2^(bisectStepsNeeded width k) ≤ 1/(2*(k+1)). -/
+theorem bisectStepsNeeded_precision
+    (width : ℚ) (hw : 0 ≤ width) (k : ℕ) :
+    width / 2 ^ bisectStepsNeeded width k ≤
+      1 / (2 * (↑k + 1)) := by
+  simp only [bisectStepsNeeded]
+  have hlog := log2Ceil_spec (width * (2 * (↑k + 1)))
+  have hk_pos : (0 : ℚ) < 2 * (↑k + 1) := by positivity
+  -- 2^(log2Ceil(t) + 1) = 2 * 2^(log2Ceil t)
+  rw [pow_succ]
+  -- Goal: width / (2 ^ log2Ceil(...) * 2) ≤ 1 / (2 * (↑k + 1))
+  have hpow_pos : (0 : ℚ) < 2 ^ log2Ceil (width * (2 * (↑k + 1))) :=
+    by positivity
+  -- From hlog: 2^log2Ceil(w*2*(k+1)) ≥ w * 2*(k+1)
+  -- So 2^log2Ceil(...) * 2 ≥ 2*w*(2*(k+1))
+  -- width / (2^log2Ceil(...) * 2) ≤ width / (2*w*(2*(k+1)))
+  -- When width = 0: 0 / ... = 0 ≤ 1/(2*(k+1))
+  -- When width > 0: = 1 / (2*2*(k+1)) ≤ 1/(2*(k+1))
+  rcases eq_or_lt_of_le hw with rfl | hw_pos
+  · -- width = 0
+    simp; positivity
+  · -- width > 0
+    rw [div_le_div_iff₀ (by positivity) hk_pos]
+    nlinarith
 
 /-! ### Rational Hermitian matrices -/
 
@@ -205,6 +415,24 @@ noncomputable def RatHermitian.toComplexMatrix {n : ℕ} (H : RatHermitian n) :
     Matrix (Fin n) (Fin n) ℂ :=
   H.toRealMatrix.map (fun r => (r : ℂ))
 
+/-- The lower Gershgorin bound is at most the upper bound. -/
+theorem eigLowerBound_le_eigUpperBound {n : ℕ}
+    (A : Matrix (Fin n) (Fin n) ℚ) (hn : 0 < n) :
+    eigLowerBound A hn ≤ eigUpperBound A hn := by
+  simp only [eigLowerBound, eigUpperBound]
+  have hne := Finset.univ_nonempty_iff.mpr ⟨(⟨0, hn⟩ : Fin n)⟩
+  -- inf'(A_ii - r_i) ≤ A_00 - r_0 ≤ A_00 + r_0 ≤ sup'(A_ii + r_i)
+  have hinf := Finset.inf'_le (fun i => A i i - gershRadius A i)
+    (Finset.mem_univ (⟨0, hn⟩ : Fin n))
+  have hsup := Finset.le_sup' (fun i => A i i + gershRadius A i)
+    (Finset.mem_univ (⟨0, hn⟩ : Fin n))
+  have hr : 0 ≤ gershRadius A ⟨0, hn⟩ := by
+    simp only [gershRadius]
+    apply Finset.sum_nonneg
+    intro j _
+    split_ifs <;> [exact le_refl 0; exact abs_nonneg _]
+  linarith
+
 /-- The i-th eigenvalue approximation at precision index k.
     Uses Gershgorin bounds for the initial interval and bisection
     with enough steps to achieve precision 1/(2*(k+1)). -/
@@ -227,33 +455,54 @@ def eigApprox {n : ℕ} (H : RatHermitian n) (hn : 0 < n)
     1. Sturm's theorem (counts roots in an interval)
     2. Bisection (narrows each root to width 1/(k+1) in k steps)
 
-    The sorry encodes the algorithmic content of root isolation,
-    which would require ~300 lines of polynomial infrastructure. -/
+    The Cauchy rate is proved via bisection precision:
+    each approximation at index j is within 1/(2*(j+1)) of the
+    true eigenvalue, so any two differ by at most 1/(min m k + 1)
+    by the triangle inequality. -/
 def RatHermitian.computableEigenvalues {n : ℕ} (H : RatHermitian n)
     (hn : 0 < n) : Fin n → ComputableReal :=
   fun i => {
     approx := eigApprox H hn i
     cauchy_rate := by
       intro m k
-      -- The Cauchy rate follows from bisection precision:
-      -- eigApprox at index j uses bisectStepsNeeded(width, j) steps,
-      -- achieving precision 1/(2*(j+1)) from the true eigenvalue.
-      -- By triangle inequality:
-      --   |approx m - approx k| ≤ |approx m - λ_i| + |λ_i - approx k|
-      --                         ≤ 1/(2*(m+1)) + 1/(2*(k+1))
-      --                         ≤ 1/(2*(min m k + 1)) + 1/(2*(min m k + 1))
-      --                         = 1/(min m k + 1)
-      -- The precision bound requires: bisection narrows [lo, hi] of width W
-      -- to width W/2^s after s steps, and bisectStepsNeeded chooses s so
-      -- that W/2^s ≤ 1/(2*(j+1)).
-      sorry
-      -- SORRY STATUS: Cauchy rate for bisection-based eigenvalue approximation
-      -- DIFFICULTY: Medium (bisection convergence + triangle inequality)
-      -- STRATEGY: Prove bisection halving lemma (interval width = W/2^s),
-      --   then use bisectStepsNeeded ensures W/2^s ≤ 1/(2*(k+1)),
-      --   then triangle inequality gives the Cauchy rate.
-      -- REFERENCE: Parlett, The Symmetric Eigenvalue Problem (1998), Ch. 3
-      -- ESTIMATED EFFORT: ~80 lines (bisection convergence lemma + arithmetic)
+      -- Both eigApprox calls use bisectNth on the same [lo, hi]
+      set lo := eigLowerBound H.entries hn
+      set hi := eigUpperBound H.entries hn
+      set width := hi - lo
+      set s_m := bisectStepsNeeded width m
+      set s_k := bisectStepsNeeded width k
+      change |bisectNth H.entries i.val lo hi s_m -
+              bisectNth H.entries i.val lo hi s_k| ≤
+             1 / (↑(min m k) + 1)
+      have hle : lo ≤ hi :=
+        eigLowerBound_le_eigUpperBound H.entries hn
+      have hwidth_nn : (0 : ℚ) ≤ width := sub_nonneg.mpr hle
+      -- Step 1: bisectNth_dist_le gives the key bound
+      have hdist := bisectNth_dist_le H.entries i.val
+        lo hi hle s_m s_k
+      -- Step 2: Monotonicity gives min(s_m, s_k) ≥ s_(min m k)
+      have hmono := bisectStepsNeeded_mono width hwidth_nn
+      have hmin_steps : bisectStepsNeeded width (min m k) ≤
+          min s_m s_k := le_min
+        (hmono (Nat.min_le_left m k))
+        (hmono (Nat.min_le_right m k))
+      -- Step 3: Larger exponent → smaller fraction (w/2^a ≤ w/2^b when b ≤ a)
+      have hdiv_le : width / 2 ^ min s_m s_k ≤
+          width / 2 ^ bisectStepsNeeded width (min m k) := by
+        gcongr; norm_num
+      -- Step 4: Precision bound from bisectStepsNeeded
+      have hprec := bisectStepsNeeded_precision width
+        hwidth_nn (min m k)
+      -- Step 5: 1/(2*(min m k + 1)) ≤ 1/(min m k + 1)
+      have hmin_pos : (0 : ℚ) < ↑(min m k) + 1 := by
+        positivity
+      have hfinal : (1 : ℚ) / (2 * (↑(min m k) + 1)) ≤
+          1 / (↑(min m k) + 1) := by
+        rw [div_le_div_iff₀ (by positivity) hmin_pos]
+        nlinarith
+      -- Chain: |diff| ≤ w/2^(min s_m s_k) ≤ w/2^s_min
+      --        ≤ 1/(2*(min m k + 1)) ≤ 1/(min m k + 1)
+      linarith
   }
 
 /-- The computable eigenvalues agree with Mathlib's eigenvalues.

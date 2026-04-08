@@ -137,7 +137,7 @@ PhysProof/
 │   └── package.json                            # Node dependencies
 │
 ├── JOURNAL/                                    # Session journals (153 sessions)
-│   ├── session-NNN.md                          # Per-session journal (12 sections)
+│   ├── session-NNN.md                          # Per-session journal (3 acts + reference)
 │   ├── session-NNN.svg                         # Per-session visualization
 │   ├── activity.log                            # Activity log
 │   └── activity-archive/                       # Archived activity logs
@@ -226,7 +226,7 @@ PhysProof/
 **`JOURNAL/`:**
 - Purpose: Session journals documenting what was attempted, proved, and learned
 - Contains: 153 session journals (markdown + SVG), activity logs
-- Key files: `session-NNN.md` (per-session, 12 required sections), `activity.log`
+- Key files: `session-NNN.md` (per-session, 3 acts + reference appendix), `activity.log`
 
 ## Key File Locations
 

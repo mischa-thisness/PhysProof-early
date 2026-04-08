@@ -1,15 +1,11 @@
 #!/usr/bin/env bash
-# Called by Claude after emitting usage stats to the dashboard.
-# Creates a flag file that the PreToolUse hook checks before allowing Agent calls.
+# DEPRECATED: The .emit-stats-done flag is now auto-created by emit-stats.sh.
+# This script is kept for backward compatibility only — it's a no-op passthrough.
 #
-# Usage: bash scripts/mark-stats-emitted.sh
-#
-# This should ONLY be called after:
-# 1. ./scripts/emit-stats.sh (queries API limits)
-# 2. ./scripts/emit-context.sh <estimated_used> 1000000 (context gauge)
+# Old usage: bash scripts/mark-stats-emitted.sh
+# New usage: just run ./scripts/emit-stats.sh (flag is created automatically)
 
-set -euo pipefail
+echo "Note: mark-stats-emitted.sh is deprecated. emit-stats.sh now creates .emit-stats-done automatically."
 
-FLAGFILE=".emit-stats-done"
-date -Iseconds > "${FLAGFILE}"
-echo "Stats emission confirmed at $(cat ${FLAGFILE})"
+# Still create the flag in case someone calls this directly
+date -Iseconds > "$(cd "$(dirname "$0")/.." && pwd)/.emit-stats-done"

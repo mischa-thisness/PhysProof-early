@@ -95,6 +95,8 @@ computation file's cache is stale.
 -/
 
 import PhysProof.Foundations.ItFromBit.GapCorrectnessComputation
+import PhysProof.Foundations.ItFromBit.GapCorrectnessFrames
+import PhysProof.Foundations.ItFromBit.GapCorrectnessStructure
 import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
