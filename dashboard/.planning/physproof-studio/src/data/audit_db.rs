@@ -6,12 +6,11 @@
 //! severity and type, others (like bare axiom-trace entries) have neither.
 //! Severity casing is inconsistent ("MEDIUM" vs "high") and must be normalized.
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use std::path::Path;
 
 /// Top-level structure of the `.audit-db` file.
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct AuditDb {
     pub generated: String,
     pub stats: AuditStats,
@@ -19,7 +18,7 @@ pub struct AuditDb {
 }
 
 /// Aggregate audit statistics.
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct AuditStats {
     pub total_findings: u32,
     pub critical: u32,
@@ -40,7 +39,7 @@ pub struct AuditStats {
 ///
 /// Some findings (like `axiom-trace`) have no severity or reason. Some findings
 /// have no `type` field at all. The `extra` field captures all unrecognized keys.
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct AuditFinding {
     #[serde(default)]
     pub reason: Option<String>,
@@ -66,7 +65,8 @@ pub struct AuditFinding {
 ///
 /// Post-processing: normalizes `severity` to lowercase on every finding
 /// to handle inconsistent casing in the source file.
-pub fn parse_audit_db(path: &Path) -> Result<AuditDb, super::DataError> {
+#[cfg(not(target_arch = "wasm32"))]
+pub fn parse_audit_db(path: &std::path::Path) -> Result<AuditDb, super::DataError> {
     let contents = std::fs::read_to_string(path)?;
     let mut db: AuditDb = serde_json::from_str(&contents)?;
 

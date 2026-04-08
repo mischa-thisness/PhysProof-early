@@ -5,7 +5,7 @@ edition = "2024"
 
 [features]
 default = []
-server = ["dep:axum", "dep:tokio", "dep:rusqlite", "dep:notify", "dep:notify-debouncer-full", "dep:tower-http", "dep:tokio-tungstenite", "dep:glob"]
+server = ["dep:axum", "dep:tokio", "dep:rusqlite", "dep:notify", "dep:notify-debouncer-full", "dep:tower-http", "dep:tokio-tungstenite", "dep:glob", "dep:env_logger"]
 client = ["dep:leptos", "dep:leptos_router", "dep:reactive_stores", "dep:wasm-bindgen", "dep:web-sys", "dep:console_error_panic_hook", "dep:console_log"]
 
 [dependencies]
@@ -16,14 +16,15 @@ log = "0.4"
 regex = "1"
 
 # Server-only
-axum = { version = "0.8", optional = true }
+axum = { version = "0.8", features = ["ws"], optional = true }
 tokio = { version = "1", features = ["full"], optional = true }
 rusqlite = { version = "0.39", features = ["bundled"], optional = true }
-notify = { version = "9.0.0-rc.2", optional = true }
+notify = { version = "8.2", optional = true }
 notify-debouncer-full = { version = "0.7", optional = true }
 tower-http = { version = "0.6", features = ["cors", "compression-br", "fs"], optional = true }
 tokio-tungstenite = { version = "0.29", optional = true }
 glob = { version = "0.3", optional = true }
+env_logger = { version = "0.11", optional = true }
 
 # Client-only
 leptos = { version = "0.8", features = ["csr"], optional = true }

@@ -4,17 +4,16 @@
 //! entries use `"?"` as a placeholder for unknown values (before the metrics
 //! system was fully operational). The custom deserializer maps `"?"` to `None`.
 
-use serde::Deserialize;
-use std::path::Path;
+use serde::{Deserialize, Serialize};
 
 /// Wrapper for the proof metrics array.
-#[derive(Debug, Clone)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct ProofMetrics {
     pub entries: Vec<MetricsSnapshot>,
 }
 
 /// A single timestamped metrics snapshot.
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct MetricsSnapshot {
     pub timestamp: String,
     #[serde(deserialize_with = "deserialize_optional_string_or_question")]
@@ -51,7 +50,8 @@ where
 ///
 /// The file is a JSON array at the top level (not an object), so we
 /// deserialize as `Vec<MetricsSnapshot>` and wrap in `ProofMetrics`.
-pub fn parse_proof_metrics(path: &Path) -> Result<ProofMetrics, super::DataError> {
+#[cfg(not(target_arch = "wasm32"))]
+pub fn parse_proof_metrics(path: &std::path::Path) -> Result<ProofMetrics, super::DataError> {
     let contents = std::fs::read_to_string(path)?;
     let entries: Vec<MetricsSnapshot> = serde_json::from_str(&contents)?;
     Ok(ProofMetrics { entries })

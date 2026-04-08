@@ -1,0 +1,189 @@
+//! REST API endpoints for PhysProof Studio.
+//!
+//! Provides initial data load via `GET /api/data` and health check via
+//! `GET /api/health`. All parsed DB data is served from a shared
+//! `Arc<RwLock<ProjectData>>` that the file watcher keeps up to date.
+
+use axum::{extract::State, routing::get, Json, Router};
+use serde::Serialize;
+use std::path::Path;
+use std::sync::Arc;
+use std::time::Instant;
+use tokio::sync::RwLock;
+
+use crate::data::audit_db::{parse_audit_db, AuditDb};
+use crate::data::contagion_db::{parse_contagion_db, ContagionDb};
+use crate::data::proof_metrics_db::{parse_proof_metrics, ProofMetrics};
+use crate::data::sorry_db::{parse_sorry_db, SorryDb};
+
+/// All parsed project data, served via REST and pushed via WebSocket.
+///
+/// Each field is `Option` because a DB file may not exist or may fail to parse.
+/// On parse failure: log warning, set field to None, continue with others.
+#[derive(Serialize, Debug, Clone)]
+pub struct ProjectData {
+    pub sorry: Option<SorryDb>,
+    pub contagion: Option<ContagionDb>,
+    pub audit: Option<AuditDb>,
+    pub metrics: Option<ProofMetrics>,
+    pub files_parsed: u32,
+    pub last_updated: String,
+}
+
+impl ProjectData {
+    /// Count how many DB files were successfully parsed.
+    pub fn count_parsed(&self) -> u32 {
+        let mut count = 0u32;
+        if self.sorry.is_some() {
+            count += 1;
+        }
+        if self.contagion.is_some() {
+            count += 1;
+        }
+        if self.audit.is_some() {
+            count += 1;
+        }
+        if self.metrics.is_some() {
+            count += 1;
+        }
+        count
+    }
+}
+
+/// Shared application state passed to Axum handlers.
+#[derive(Clone)]
+pub struct AppState {
+    pub project_data: Arc<RwLock<ProjectData>>,
+    pub start_time: Instant,
+}
+
+/// Build the API router with `/api/data` and `/api/health` endpoints.
+pub fn api_router() -> Router<AppState> {
+    Router::new()
+        .route("/api/data", get(get_data))
+        .route("/api/health", get(health))
+}
+
+/// GET /api/data -- returns all parsed project data as JSON.
+async fn get_data(State(state): State<AppState>) -> Json<ProjectData> {
+    let data = state.project_data.read().await;
+    Json(data.clone())
+}
+
+/// GET /api/health -- returns server status and uptime.
+async fn health(State(state): State<AppState>) -> Json<serde_json::Value> {
+    let uptime = state.start_time.elapsed().as_secs();
+    Json(serde_json::json!({
+        "status": "ok",
+        "uptime_secs": uptime
+    }))
+}
+
+/// Parse all 4 DB files from the project directory into a `ProjectData`.
+///
+/// Each file is parsed independently -- failure of one does not affect others.
+/// Logs which files were successfully parsed and which failed.
+pub fn load_project_data(project_dir: &Path) -> ProjectData {
+    let sorry = load_db(project_dir, ".sorry-db", |p| parse_sorry_db(p));
+    let contagion = load_db(project_dir, ".contagion-db", |p| parse_contagion_db(p));
+    let audit = load_db(project_dir, ".audit-db", |p| parse_audit_db(p));
+    let metrics = load_db(project_dir, ".proof-metrics-db", |p| parse_proof_metrics(p));
+
+    let mut data = ProjectData {
+        sorry,
+        contagion,
+        audit,
+        metrics,
+        files_parsed: 0,
+        last_updated: chrono::Utc::now().to_rfc3339(),
+    };
+    data.files_parsed = data.count_parsed();
+
+    log::info!(
+        "Initial data load: {}/4 DB files parsed from {}",
+        data.files_parsed,
+        project_dir.display()
+    );
+
+    data
+}
+
+/// Helper to load a single DB file, logging success or failure.
+fn load_db<T, F>(project_dir: &Path, filename: &str, parser: F) -> Option<T>
+where
+    F: FnOnce(&Path) -> Result<T, crate::data::DataError>,
+{
+    let path = project_dir.join(filename);
+    match parser(&path) {
+        Ok(data) => {
+            log::info!("Parsed {}", path.display());
+            Some(data)
+        }
+        Err(e) => {
+            log::warn!("Failed to parse {}: {}", path.display(), e);
+            None
+        }
+    }
+}
+
+/// Re-parse a single DB file by name and update the corresponding field in ProjectData.
+///
+/// Returns true if the parse succeeded and data was updated.
+/// Per T-04-01: validates the path starts within the project directory.
+pub fn reparse_db_file(
+    data: &mut ProjectData,
+    project_dir: &Path,
+    changed_path: &Path,
+) -> bool {
+    // T-04-01: Validate path is within project directory
+    let canonical_project = match project_dir.canonicalize() {
+        Ok(p) => p,
+        Err(_) => return false,
+    };
+    let canonical_changed = match changed_path.canonicalize() {
+        Ok(p) => p,
+        Err(_) => return false,
+    };
+    if !canonical_changed.starts_with(&canonical_project) {
+        log::warn!(
+            "Rejected file change outside project dir: {}",
+            changed_path.display()
+        );
+        return false;
+    }
+
+    let filename = changed_path
+        .file_name()
+        .and_then(|n| n.to_str())
+        .unwrap_or("");
+
+    let success = match filename {
+        ".sorry-db" => {
+            data.sorry = load_db(project_dir, ".sorry-db", |p| parse_sorry_db(p));
+            data.sorry.is_some()
+        }
+        ".contagion-db" => {
+            data.contagion = load_db(project_dir, ".contagion-db", |p| parse_contagion_db(p));
+            data.contagion.is_some()
+        }
+        ".audit-db" => {
+            data.audit = load_db(project_dir, ".audit-db", |p| parse_audit_db(p));
+            data.audit.is_some()
+        }
+        ".proof-metrics-db" => {
+            data.metrics = load_db(project_dir, ".proof-metrics-db", |p| parse_proof_metrics(p));
+            data.metrics.is_some()
+        }
+        _ => {
+            log::debug!("Ignoring change to non-DB file: {}", filename);
+            return false;
+        }
+    };
+
+    if success {
+        data.files_parsed = data.count_parsed();
+        data.last_updated = chrono::Utc::now().to_rfc3339();
+    }
+
+    success
+}

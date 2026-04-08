@@ -4,12 +4,11 @@
 //! status (open/done/stuck), difficulty rating, proof strategies, and full
 //! attempt history across sessions. Typically 1.5MB with 650+ entries.
 
-use serde::{Deserialize, Deserializer};
+use serde::{Deserialize, Deserializer, Serialize};
 use std::collections::HashMap;
-use std::path::Path;
 
 /// Top-level structure of the `.sorry-db` file.
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct SorryDb {
     pub generated: String,
     pub stats: SorryStats,
@@ -17,7 +16,7 @@ pub struct SorryDb {
 }
 
 /// Aggregate statistics across all sorry entries.
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct SorryStats {
     pub total: u32,
     pub total_sorry_tokens: u32,
@@ -32,7 +31,7 @@ pub struct SorryStats {
 }
 
 /// Per-phase breakdown of sorry counts.
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct PhaseStats {
     pub open: u32,
     pub done: u32,
@@ -41,7 +40,7 @@ pub struct PhaseStats {
 }
 
 /// A single sorry entry with full metadata and attempt history.
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct SorryEntry {
     pub file: String,
     pub line: u32,
@@ -78,7 +77,7 @@ pub struct SorryEntry {
 }
 
 /// A record of a single proof attempt within a session.
-#[derive(Deserialize, Debug, Clone)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct AttemptRecord {
     pub session: u32,
     pub strategy: String,
@@ -110,7 +109,8 @@ where
 ///
 /// Returns `DataError::Io` if the file cannot be read, or `DataError::Parse`
 /// if the JSON is malformed or doesn't match the expected schema.
-pub fn parse_sorry_db(path: &Path) -> Result<SorryDb, super::DataError> {
+#[cfg(not(target_arch = "wasm32"))]
+pub fn parse_sorry_db(path: &std::path::Path) -> Result<SorryDb, super::DataError> {
     let contents = std::fs::read_to_string(path)?;
     let db: SorryDb = serde_json::from_str(&contents)?;
     Ok(db)
