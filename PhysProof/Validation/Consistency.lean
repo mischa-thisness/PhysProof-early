@@ -3,7 +3,7 @@ id: consistency
 label: Consistency Predicate
 phase: 10
 difficulty: easy
-blocks: bell_test, bekenstein_test
+blocks: bell_test, bekenstein_test, electron_gminus2_test, lamb_shift_test, muon_gminus2_test, superconductor_test, black_hole_test, cross_validation
 blockedBy: measurement
 desc: Predicate for proving measurement intervals fall within theoretical bounds
 relevance: The consistentWith predicate is the central formal statement that a measurement agrees with a theory. It states that the measurement's uncertainty interval [v-u, v+u] is entirely contained in the theoretical bound. Combined with Icc decomposition, it reduces physics consistency proofs to two scalar inequalities closable by norm_num/linarith.

@@ -3,7 +3,7 @@ id: falsifiability
 label: Falsifiability Pattern
 phase: 10
 difficulty: easy
-blocks: bell_test, bekenstein_test
+blocks: bell_test, bekenstein_test, electron_gminus2_test, lamb_shift_test, muon_gminus2_test, superconductor_test, black_hole_test
 blockedBy: consistency
 desc: Named contrapositive pattern -- if measurement violates bound, theory is falsified
 relevance: Popper's falsifiability criterion formalized in Lean. If a theory T implies measurement m is consistent with bound B, and we observe that m is NOT consistent with B, then T is false. This is just modus tollens (mt) with a physics-meaningful name, making formal falsification discoverable by non-Lean readers.
