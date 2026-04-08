@@ -121,6 +121,41 @@ pub struct GraphTypeFilter(pub RwSignal<Option<String>>);
 #[derive(Debug, Clone)]
 pub struct GraphModuleFilter(pub RwSignal<Option<String>>);
 
+/// Graph view mode: 2D (d3-dag Sugiyama) or 3D (3d-force-graph).
+/// Per D-01: 2D is default; 3D for exploration/discovery.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum GraphViewMode {
+    TwoD,
+    ThreeD,
+}
+
+/// Phase 4 graph view and overlay signal wrappers (newtype disambiguation for Leptos context).
+/// Each wraps a single RwSignal for fine-grained reactivity per RESEARCH.md anti-pattern guidance.
+
+/// Which renderer is active: 2D d3-dag or 3D force-directed.
+#[derive(Debug, Clone)]
+pub struct GraphViewModeSignal(pub RwSignal<GraphViewMode>);
+
+/// Whether Mathlib dependency nodes are visible in the graph.
+/// Per D-07: hidden by default.
+#[derive(Debug, Clone)]
+pub struct MathlibVisibleSignal(pub RwSignal<bool>);
+
+/// Whether critical path overlay is active (BFS paths from sorrys to mass gap targets).
+/// Per D-09: off by default.
+#[derive(Debug, Clone)]
+pub struct CriticalPathVisibleSignal(pub RwSignal<bool>);
+
+/// Currently highlighted contagion source node (None = no active contagion highlight).
+/// Per D-13: click a sorry'd def to highlight its infection chain.
+#[derive(Debug, Clone)]
+pub struct ContagionHighlightSignal(pub RwSignal<Option<String>>);
+
+/// Whether fly-through camera mode is active in 3D view.
+/// Per D-03: hold Shift for WASD fly-through.
+#[derive(Debug, Clone)]
+pub struct FlyThroughActiveSignal(pub RwSignal<bool>);
+
 /// Provide all application state signals via Leptos context.
 ///
 /// Call once at the root of the component tree (in `App`).
@@ -155,4 +190,11 @@ pub fn provide_app_store() {
     provide_context(GraphStatusFilter(RwSignal::new(None)));
     provide_context(GraphTypeFilter(RwSignal::new(None)));
     provide_context(GraphModuleFilter(RwSignal::new(None)));
+
+    // Phase 4: Graph view mode and overlay signals
+    provide_context(GraphViewModeSignal(RwSignal::new(GraphViewMode::TwoD)));
+    provide_context(MathlibVisibleSignal(RwSignal::new(false)));
+    provide_context(CriticalPathVisibleSignal(RwSignal::new(false)));
+    provide_context(ContagionHighlightSignal(RwSignal::new(None)));
+    provide_context(FlyThroughActiveSignal(RwSignal::new(false)));
 }
