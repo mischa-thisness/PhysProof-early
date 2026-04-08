@@ -132,8 +132,8 @@ pub fn build_dependency_graph(
         }
     };
 
-    // Walk .lean files
-    let pattern = format!("{}/**/*.lean", project_dir.display());
+    // Walk .lean files (use canonical path for consistent glob + strip_prefix, WR-03)
+    let pattern = format!("{}/**/*.lean", canonical_project_dir.display());
     let lean_files: Vec<std::path::PathBuf> = glob::glob(&pattern)
         .unwrap_or_else(|e| {
             log::error!("Invalid glob pattern: {}", e);
@@ -157,9 +157,9 @@ pub fn build_dependency_graph(
             continue;
         }
 
-        let relative_path = lean_file
-            .strip_prefix(project_dir)
-            .unwrap_or(lean_file)
+        let relative_path = canonical_path
+            .strip_prefix(&canonical_project_dir)
+            .unwrap_or(&canonical_path)
             .to_string_lossy()
             .to_string();
 
