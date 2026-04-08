@@ -17,6 +17,11 @@ use serde::{Deserialize, Serialize};
 pub struct DependencyGraph {
     pub nodes: Vec<GraphNode>,
     pub edges: Vec<GraphEdge>,
+    /// BFS-computed paths from open sorrys to mass gap targets.
+    /// Each inner Vec is a path: [target, ..., sorry] (target-first order).
+    /// Computed server-side per D-11; served via /api/graph for client overlay.
+    #[serde(default)]
+    pub critical_paths: Vec<Vec<String>>,
 }
 
 /// A single declaration in the dependency graph.
@@ -41,6 +46,22 @@ pub struct GraphNode {
     pub dependent_count: usize,
     /// Tags from sorry-db (e.g., "mathlib-blocker", "false-statement").
     pub tags: Vec<String>,
+    /// Whether this node represents a Mathlib module (external dependency).
+    /// Per D-05: direct imports only, visually muted in renderers.
+    #[serde(default)]
+    pub is_mathlib: bool,
+    /// Full Mathlib module path (e.g., "Mathlib.Analysis.NormedSpace").
+    /// Only set for Mathlib nodes (is_mathlib=true). Per D-06.
+    #[serde(default)]
+    pub mathlib_module: Option<String>,
+    /// Name of the sorry'd definition that transitively poisons this node.
+    /// Per D-14 / GRAPH-06: resolved via full transitive infection chains.
+    #[serde(default)]
+    pub contagion_source: Option<String>,
+    /// How many downstream nodes this sorry'd def transitively poisons.
+    /// Only set on sorry'd defs that are contagion roots. Per D-14.
+    #[serde(default)]
+    pub contagion_downstream_count: Option<usize>,
 }
 
 /// A directed edge in the dependency graph.

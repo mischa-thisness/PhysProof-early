@@ -360,6 +360,236 @@ mod tests {
         );
     }
 
+    // === Phase 4 Tests: scan_mathlib_imports ===
+
+    #[test]
+    fn test_scan_mathlib_imports_extracts_specific() {
+        let content = "import Mathlib.Analysis.NormedSpace\nimport Mathlib\nimport PhysProof.Foo";
+        let imports = scan_mathlib_imports(content);
+        assert_eq!(imports, vec!["Mathlib.Analysis.NormedSpace".to_string()]);
+    }
+
+    #[test]
+    fn test_scan_mathlib_imports_filters_utility() {
+        let content = "import Mathlib.Util.AssertNoSorry";
+        let imports = scan_mathlib_imports(content);
+        assert!(imports.is_empty(), "Should filter out Mathlib.Util.AssertNoSorry");
+    }
+
+    #[test]
+    fn test_scan_mathlib_imports_multiple() {
+        let content = "import Mathlib.Analysis.NormedSpace\nimport Mathlib.Topology.Basic\nimport Mathlib.Data.List";
+        let imports = scan_mathlib_imports(content);
+        assert_eq!(imports.len(), 3);
+        assert!(imports.contains(&"Mathlib.Analysis.NormedSpace".to_string()));
+        assert!(imports.contains(&"Mathlib.Topology.Basic".to_string()));
+        assert!(imports.contains(&"Mathlib.Data.List".to_string()));
+    }
+
+    // === Phase 4 Tests: compute_critical_paths ===
+
+    #[test]
+    fn test_critical_paths_linear_chain() {
+        // A -> B -> C (C matches "MassGap", A is sorry)
+        let nodes = vec![
+            GraphNode {
+                name: "A".into(), file: "".into(), kind: "theorem".into(),
+                status: "sorry".into(), difficulty: None, type_signature: None,
+                dependent_count: 0, tags: vec![],
+                is_mathlib: false, mathlib_module: None,
+                contagion_source: None, contagion_downstream_count: None,
+            },
+            GraphNode {
+                name: "B".into(), file: "".into(), kind: "def".into(),
+                status: "proved".into(), difficulty: None, type_signature: None,
+                dependent_count: 0, tags: vec![],
+                is_mathlib: false, mathlib_module: None,
+                contagion_source: None, contagion_downstream_count: None,
+            },
+            GraphNode {
+                name: "CmassGap".into(), file: "".into(), kind: "theorem".into(),
+                status: "proved".into(), difficulty: None, type_signature: None,
+                dependent_count: 0, tags: vec![],
+                is_mathlib: false, mathlib_module: None,
+                contagion_source: None, contagion_downstream_count: None,
+            },
+        ];
+        // Edges: CmassGap depends on B, B depends on A
+        let edges = vec![
+            GraphEdge { source: "B".into(), target: "CmassGap".into() },
+            GraphEdge { source: "A".into(), target: "B".into() },
+        ];
+        let paths = compute_critical_paths(&nodes, &edges);
+        assert_eq!(paths.len(), 1, "Should find exactly one path");
+        assert_eq!(paths[0], vec!["CmassGap", "B", "A"]);
+    }
+
+    #[test]
+    fn test_critical_paths_no_targets() {
+        let nodes = vec![
+            GraphNode {
+                name: "A".into(), file: "".into(), kind: "theorem".into(),
+                status: "sorry".into(), difficulty: None, type_signature: None,
+                dependent_count: 0, tags: vec![],
+                is_mathlib: false, mathlib_module: None,
+                contagion_source: None, contagion_downstream_count: None,
+            },
+        ];
+        let edges = vec![];
+        let paths = compute_critical_paths(&nodes, &edges);
+        assert!(paths.is_empty(), "No mass gap targets -> no paths");
+    }
+
+    #[test]
+    fn test_critical_paths_disconnected_sorry() {
+        // A is sorry but disconnected from MassGap target
+        let nodes = vec![
+            GraphNode {
+                name: "A".into(), file: "".into(), kind: "theorem".into(),
+                status: "sorry".into(), difficulty: None, type_signature: None,
+                dependent_count: 0, tags: vec![],
+                is_mathlib: false, mathlib_module: None,
+                contagion_source: None, contagion_downstream_count: None,
+            },
+            GraphNode {
+                name: "TargetMassGap".into(), file: "".into(), kind: "theorem".into(),
+                status: "proved".into(), difficulty: None, type_signature: None,
+                dependent_count: 0, tags: vec![],
+                is_mathlib: false, mathlib_module: None,
+                contagion_source: None, contagion_downstream_count: None,
+            },
+        ];
+        let edges = vec![]; // No edges -> disconnected
+        let paths = compute_critical_paths(&nodes, &edges);
+        assert!(paths.is_empty(), "Disconnected sorry should produce no path");
+    }
+
+    // === Phase 4 Tests: resolve_transitive_contagion ===
+
+    #[test]
+    fn test_contagion_truncated_fallback() {
+        // Sorry def "S" has direct_users=3 but only 1 in direct_user_names (truncated)
+        // Edge graph: S -> U1, S -> U2, S -> U3
+        use crate::data::contagion_db::{ContagionChain, ContagionDb, ContagionStats};
+
+        let chains = vec![ContagionChain {
+            name: "S".into(),
+            file: "test.lean".into(),
+            line: 1,
+            kind: "def".into(),
+            direct_users: 3,
+            downstream_poisoned: 3,
+            severity: "high".into(),
+            direct_user_names: vec!["U1".into()], // truncated: only 1 of 3
+        }];
+        let nodes = vec![
+            make_test_node("S", "sorry"),
+            make_test_node("U1", "proved"),
+            make_test_node("U2", "proved"),
+            make_test_node("U3", "proved"),
+        ];
+        let edges = vec![
+            GraphEdge { source: "S".into(), target: "U1".into() },
+            GraphEdge { source: "S".into(), target: "U2".into() },
+            GraphEdge { source: "S".into(), target: "U3".into() },
+        ];
+
+        let (source_map, count_map) = resolve_transitive_contagion(&chains, &nodes, &edges);
+        // All 3 users should be marked with contagion_source = "S"
+        assert_eq!(source_map.get("U1"), Some(&"S".to_string()));
+        assert_eq!(source_map.get("U2"), Some(&"S".to_string()));
+        assert_eq!(source_map.get("U3"), Some(&"S".to_string()));
+        // S should have downstream count = 3
+        assert_eq!(count_map.get("S"), Some(&3usize));
+    }
+
+    #[test]
+    fn test_contagion_transitive_chain() {
+        // Sorry def A -> user B (also a sorry def) -> user C
+        // C should get contagion_source = "A" (root)
+        use crate::data::contagion_db::{ContagionChain, ContagionDb, ContagionStats};
+
+        let chains = vec![
+            ContagionChain {
+                name: "A".into(),
+                file: "test.lean".into(),
+                line: 1,
+                kind: "def".into(),
+                direct_users: 1,
+                downstream_poisoned: 2,
+                severity: "high".into(),
+                direct_user_names: vec!["B".into()],
+            },
+            ContagionChain {
+                name: "B".into(),
+                file: "test.lean".into(),
+                line: 10,
+                kind: "def".into(),
+                direct_users: 1,
+                downstream_poisoned: 1,
+                severity: "medium".into(),
+                direct_user_names: vec!["C".into()],
+            },
+        ];
+        let nodes = vec![
+            make_test_node("A", "sorry"),
+            make_test_node("B", "sorry"),
+            make_test_node("C", "proved"),
+        ];
+        let edges = vec![
+            GraphEdge { source: "A".into(), target: "B".into() },
+            GraphEdge { source: "B".into(), target: "C".into() },
+        ];
+
+        let (source_map, count_map) = resolve_transitive_contagion(&chains, &nodes, &edges);
+        // B gets contagion_source = "A" (its root)
+        assert_eq!(source_map.get("B"), Some(&"A".to_string()));
+        // C gets contagion_source = "A" (transitive through B)
+        assert_eq!(source_map.get("C"), Some(&"A".to_string()));
+        // A's total downstream count includes B and C = 2
+        assert_eq!(count_map.get("A"), Some(&2usize));
+    }
+
+    /// Helper to create a minimal test node.
+    fn make_test_node(name: &str, status: &str) -> GraphNode {
+        GraphNode {
+            name: name.into(),
+            file: "".into(),
+            kind: "def".into(),
+            status: status.into(),
+            difficulty: None,
+            type_signature: None,
+            dependent_count: 0,
+            tags: vec![],
+            is_mathlib: false,
+            mathlib_module: None,
+            contagion_source: None,
+            contagion_downstream_count: None,
+        }
+    }
+
+    #[test]
+    fn test_mathlib_node_properties() {
+        // A Mathlib node should have is_mathlib=true, kind="mathlib", status="proved"
+        let node = GraphNode {
+            name: "Mathlib.Analysis.NormedSpace".into(),
+            file: "".into(),
+            kind: "mathlib".into(),
+            status: "proved".into(),
+            difficulty: None,
+            type_signature: None,
+            dependent_count: 0,
+            tags: vec![],
+            is_mathlib: true,
+            mathlib_module: Some("Mathlib.Analysis.NormedSpace".into()),
+            contagion_source: None,
+            contagion_downstream_count: None,
+        };
+        assert!(node.is_mathlib);
+        assert_eq!(node.kind, "mathlib");
+        assert_eq!(node.status, "proved");
+    }
+
     #[test]
     fn test_dependent_count_from_edges() {
         // Simulate a small graph manually
