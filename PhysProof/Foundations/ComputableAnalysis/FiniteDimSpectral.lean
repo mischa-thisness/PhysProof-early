@@ -505,6 +505,70 @@ def RatHermitian.computableEigenvalues {n : ℕ} (H : RatHermitian n)
       linarith
   }
 
+/-! ### Eigenvalue agreement lemmas -/
+
+/-- The bisection limit is an eigenvalue of the real matrix: there exists an
+    eigenvector v with A *ᵥ v = λ • v where λ is the bisection limit.
+    This follows from the fact that bisection narrows an interval that always
+    contains at least one eigenvalue (by the eigenvalue counting property of
+    leading principal minors / Sylvester's law of inertia). -/
+theorem bisectLimit_is_eigenvalue {n : ℕ} (H : RatHermitian n) (hn : 0 < n)
+    (i : Fin n) :
+    (H.computableEigenvalues hn i).toReal ∈
+      spectrum ℝ (H.toRealMatrix) := by
+  sorry
+  -- NOTE: Requires connecting bisection convergence to spectral membership.
+  -- The bisection interval always contains an eigenvalue (by countEigsBelow
+  -- which uses Sylvester's law of inertia). As the interval shrinks to a
+  -- point, the limit is an eigenvalue. Formalizing Sylvester's law is the
+  -- main missing Mathlib ingredient.
+  -- DIFFICULTY: Hard (Sylvester's law of inertia not in Mathlib)
+
+/-- The bisection sequence for the i-th eigenvalue converges to the i-th
+    smallest eigenvalue. The key property is that countEigsBelow correctly
+    counts eigenvalues (via leading principal minor sign changes = Sylvester's
+    law of inertia), so bisectNth isolates eigenvalues in increasing order. -/
+theorem bisectNth_converges_to_ith {n : ℕ} (H : RatHermitian n)
+    (hn : 0 < n) (i : Fin n)
+    (eigenvalues_sorted : Fin n → ℝ)
+    (hsorted : Monotone eigenvalues_sorted)
+    (hspec : ∀ j, eigenvalues_sorted j ∈ spectrum ℝ (H.toRealMatrix))
+    (hcount : ∀ j, Finset.card
+      (Finset.univ.filter (fun k => eigenvalues_sorted k ≤ eigenvalues_sorted j)) = j.val + 1) :
+    (H.computableEigenvalues hn i).toReal = eigenvalues_sorted i := by
+  sorry
+  -- NOTE: By the eigenvalue counting property, the bisection interval at
+  -- step s contains eigenvalues_sorted i. As s → ∞ the interval width → 0,
+  -- so the bisection limit = eigenvalues_sorted i.
+  -- DIFFICULTY: Hard (requires formalizing the counting connection)
+
+/-- Each Mathlib eigenvalue of a RatHermitian is in the real spectrum of the
+    complex matrix. Direct application of Mathlib's eigenvalues_mem_spectrum_real. -/
+theorem eigenvalue_in_spectrum {n : ℕ} [Fintype (Fin n)] [DecidableEq (Fin n)]
+    (H : RatHermitian n) (i : Fin n) :
+    H.isHermitian.eigenvalues i ∈ spectrum ℝ H.toComplexMatrix :=
+  H.isHermitian.eigenvalues_mem_spectrum_real i
+
+/-- Mathlib's eigenvalues (sorted in decreasing order via eigenvalues₀) can be
+    reversed to an increasing sequence by composing with Fin.revPerm. -/
+theorem eigenvalues_rev_monotone {n : ℕ} [Fintype (Fin n)] [DecidableEq (Fin n)]
+    (H : RatHermitian n) :
+    Monotone (H.isHermitian.eigenvalues ∘ ⇑Fin.revPerm) := by
+  intro a b hab
+  simp only [Function.comp]
+  -- eigenvalues₀ is antitone, and eigenvalues i = eigenvalues₀ (equivOfCardEq.symm i)
+  -- So eigenvalues (revPerm a) = eigenvalues₀ (equivOfCardEq.symm (revPerm a))
+  -- Since equivOfCardEq is an equiv and revPerm reverses order,
+  -- the composition is monotone (antitone ∘ antitone = monotone).
+  -- However, equivOfCardEq is opaque (noncomputable), so we cannot
+  -- directly compute the composition's monotonicity.
+  sorry
+  -- NOTE: The key difficulty is that equivOfCardEq uses Classical.choice,
+  -- making it impossible to reason about HOW it permutes indices.
+  -- We know eigenvalues₀ is antitone and Fin.rev is antitone,
+  -- but eigenvalues inserts an opaque permutation between them.
+  -- DIFFICULTY: Medium (blocked by equivOfCardEq opacity)
+
 /-- The computable eigenvalues agree with Mathlib's eigenvalues.
 
     When embedded into ℝ, our ComputableReal eigenvalues equal Mathlib's
@@ -518,14 +582,30 @@ theorem RatHermitian.computableEigenvalues_agree {n : ℕ}
       (H.computableEigenvalues hn i).toReal =
       H.isHermitian.eigenvalues i := by
   sorry
-  -- SORRY STATUS: Agreement of computable and classical eigenvalues
-  -- DIFFICULTY: Hard (requires showing both select the same roots)
-  -- STRATEGY: Both are roots of the same characteristic polynomial.
-  --   ComputableReal.toReal gives the limit of the bisection sequence.
-  --   IsHermitian.eigenvalues gives the roots via spectral decomposition.
-  --   They agree because the characteristic polynomial has exactly n roots (counted with multiplicity).
-  -- DEPENDS ON: computableEigenvalues
-  -- ESTIMATED EFFORT: ~50 lines
+  -- NOTE: Agreement of computable and classical eigenvalues.
+  -- Two independent blockers make this hard:
+  --
+  -- BLOCKER 1 (Sylvester's law of inertia): Our `countEigsBelow` uses leading
+  -- principal minor sign changes to count eigenvalues ≤ t. Proving this equals
+  -- the actual eigenvalue count requires Sylvester's law of inertia, which is
+  -- NOT in Mathlib. Without this, we cannot connect bisection convergence to
+  -- specific eigenvalues.
+  --
+  -- BLOCKER 2 (equivOfCardEq opacity): Mathlib's `IsHermitian.eigenvalues i`
+  -- is defined as `eigenvalues₀ ((equivOfCardEq (card_fin n)).symm i)` where
+  -- `equivOfCardEq` uses `Classical.choice` (via `Trunc.out`). This makes
+  -- the permutation between `eigenvalues₀` indices and `Fin n` opaque.
+  -- Our bisection produces ascending eigenvalues, `eigenvalues₀` is descending,
+  -- and `eigenvalues` applies an unknown permutation. Proving pointwise equality
+  -- requires knowing the permutation.
+  --
+  -- DECOMPOSITION (sub-lemmas above):
+  --   1. bisectLimit_is_eigenvalue: bisection limit ∈ spectrum (needs Sylvester)
+  --   2. bisectNth_converges_to_ith: bisection gives i-th smallest (needs Sylvester)
+  --   3. eigenvalues_rev_monotone: Mathlib eigenvalues can be reversed (needs equiv)
+  --   4. eigenvalue_in_spectrum: PROVED (Mathlib direct application)
+  -- DIFFICULTY: Hard
+  -- ESTIMATED EFFORT: ~20 lines once blockers are resolved
 
 /-! ### Computable spectral gap -/
 

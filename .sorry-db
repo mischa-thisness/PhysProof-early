@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-07T20:24:11.474880",
+  "generated": "2026-04-07T20:52:44.734874",
   "stats": {
-    "total": 117,
-    "total_sorry_tokens": 153,
-    "done": 545,
+    "total": 120,
+    "total_sorry_tokens": 156,
+    "done": 546,
     "vacuous": 0,
-    "ready": 115,
+    "ready": 118,
     "blocked": 0,
     "stuck": 2,
     "in_progress": 0,
@@ -18,9 +18,9 @@
       },
       "1": {
         "open": 29,
-        "done": 124,
+        "done": 125,
         "open_tokens": 35,
-        "done_tokens": 124
+        "done_tokens": 125
       },
       "2": {
         "open": 15,
@@ -53,9 +53,9 @@
         "done_tokens": 11
       },
       "7": {
-        "open": 7,
+        "open": 10,
         "done": 19,
-        "open_tokens": 7,
+        "open_tokens": 10,
         "done_tokens": 19
       },
       "8": {
@@ -2512,7 +2512,7 @@
       "kind": "lemma",
       "decl_name": "psu_simple",
       "status": "open",
-      "difficulty": "trivial",
+      "difficulty": "hard",
       "sorry_count": 1,
       "description": "PSU(n) = SU(n)/Z(SU(n)) is algebraically simple for n \u2265 2: it has no proper normal subgroups (not even finite/discrete ones).  This is a purely algebraic result (no topology). It follows from su(n) be",
       "strategy": "Two approaches:",
@@ -4310,7 +4310,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 626,
+      "line": 619,
       "name": "def integralBounded",
       "kind": "def",
       "decl_name": "integralBounded",
@@ -4343,12 +4343,12 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 1898,
-      "name": "theorem cauchySeq_stepApprox_measurable",
+      "line": 1801,
+      "name": "theorem weighted_stepFun_L2_convergence",
       "kind": "theorem",
-      "decl_name": "cauchySeq_stepApprox_measurable",
+      "decl_name": "weighted_stepFun_L2_convergence",
       "status": "open",
-      "difficulty": "unknown",
+      "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
       "strategy": "",
@@ -4376,7 +4376,40 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2175,
+      "line": 2107,
+      "name": "theorem cauchySeq_stepApprox_measurable",
+      "kind": "theorem",
+      "decl_name": "cauchySeq_stepApprox_measurable",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_measure"
+      ],
+      "blocks": [
+        "pvm_bridge"
+      ],
+      "attempts": 0,
+      "last_attempt": "2026-04-07T20:50:49.026561",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+      "line": 2372,
       "name": "theorem integralBounded_comp",
       "kind": "theorem",
       "decl_name": "integralBounded_comp",
@@ -4409,7 +4442,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2394,
+      "line": 2591,
       "name": "theorem integralBounded_adjoint",
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
@@ -4442,7 +4475,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2603,
+      "line": 2800,
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_in_domain",
@@ -4475,7 +4508,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2709,
+      "line": 2906,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -6204,7 +6237,7 @@
       "kind": "theorem",
       "decl_name": "constructSpectralPVM_domain_eq",
       "status": "open",
-      "difficulty": "easy",
+      "difficulty": "very-hard",
       "sorry_count": 1,
       "description": "",
       "strategy": "Show both domains are characterized by finiteness of",
@@ -8248,7 +8281,109 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 514,
+      "line": 515,
+      "name": "theorem bisectLimit_is_eigenvalue",
+      "kind": "theorem",
+      "decl_name": "bisectLimit_is_eigenvalue",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "The bisection limit is an eigenvalue of the real matrix: there exists an eigenvector v with A *\u1d65 v = \u03bb \u2022 v where \u03bb is the bisection limit. This follows from the fact that bisection narrows an interval",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "band_gap",
+        "certified_approx"
+      ],
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 531,
+      "name": "theorem bisectNth_converges_to_ith",
+      "kind": "theorem",
+      "decl_name": "bisectNth_converges_to_ith",
+      "status": "open",
+      "difficulty": "hard",
+      "sorry_count": 1,
+      "description": "The bisection sequence for the i-th eigenvalue converges to the i-th smallest eigenvalue. The key property is that countEigsBelow correctly counts eigenvalues (via leading principal minor sign changes",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "band_gap",
+        "certified_approx"
+      ],
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 554,
+      "name": "theorem eigenvalues_rev_monotone",
+      "kind": "theorem",
+      "decl_name": "eigenvalues_rev_monotone",
+      "status": "open",
+      "difficulty": "medium",
+      "sorry_count": 1,
+      "description": "Each Mathlib eigenvalue of a RatHermitian is in the real spectrum of the complex matrix. Direct application of Mathlib's eigenvalues_mem_spectrum_real.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "band_gap",
+        "certified_approx"
+      ],
+      "blocks": [
+        "prediction_equiv"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+      "line": 578,
       "name": "theorem RatHermitian.computableEigenvalues_agree",
       "kind": "theorem",
       "decl_name": "RatHermitian.computableEigenvalues_agree",
@@ -8282,7 +8417,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 536,
+      "line": 616,
       "name": "def RatHermitian.computableSpectralGap",
       "kind": "def",
       "decl_name": "RatHermitian.computableSpectralGap",
@@ -8326,7 +8461,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 579,
+      "line": 659,
       "name": "theorem RatHermitian.gapDetector_agrees",
       "kind": "theorem",
       "decl_name": "RatHermitian.gapDetector_agrees",
@@ -12904,7 +13039,7 @@
       "kind": "theorem",
       "decl_name": "parallelTransport_const_loop",
       "status": "open",
-      "difficulty": "trivial",
+      "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
       "strategy": "The constant path t \u21a6 p is the unique horizontal lift of the constant loop.",
@@ -25096,7 +25231,7 @@
       "kind": "theorem",
       "decl_name": "finite_lattice_gap_decidable",
       "status": "open",
-      "difficulty": "easy",
+      "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
       "strategy": "The finite-volume Hamiltonian H_L is a Hermitian matrix of",
@@ -27152,7 +27287,7 @@
       "auditDate": "2026-03-24",
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 5
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",

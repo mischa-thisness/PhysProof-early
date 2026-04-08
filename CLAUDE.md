@@ -141,7 +141,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-07T20:24:11-06:00 -->
+<!-- Last updated: 2026-04-07T20:52:44-06:00 -->
 
 ## Current Project State
 
@@ -149,10 +149,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 117
-- Done: 545 (genuine proofs)
+- Open: 120
+- Done: 546 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 115
+- Ready: 118
 - Blocked: 0
 - Stuck: 2
 
@@ -171,9 +171,11 @@ Build completed successfully.
 - `spectralMeasure_unique` — session 153
 
 ### Sessions Completed
-       158 sessions
+       159 sessions
 
 ### Next Priority
-1. **Prove inner CauchySeq for stepApprox_convergence** (PVMIntegration.lean:549) — The ONE remaining sorry in the spectral convergence proof. Needs L^2(scalar PVM measure) dominated convergence. Strategy: connect stepFun to Mathlib's conditional expectation, use `Submartingale.exists_ae_tendsto_of_bdd` for a.e. convergence, `tendsto_integral_of_dominated_convergence` for L^2, Pythagorean identity for Hilbert space norm. Hard, ~150 lines.
+1. **`weighted_stepFun_L2_convergence`** (PVMIntegration.lean:~1801) — The ONE remaining sorry for the inner CauchySeq. Needs dyadic martingale convergence (`Submartingale.exists_ae_tendsto_of_bdd`), dominated convergence, and sum↔integral bridge. Hard, ~100 lines.
 
-2. **GapCorrectnessComputation algebraic proof** — Prove
+2. **File reorganization** — Move `weighted_stepFun_L2_convergence` and `cauchySeq_stepApprox_measurable_fixed` above `stepApprox_convergence` to eliminate the duplicate sorry. Medium (refactoring).
+
+3. **Sylvester's law of inertia**
