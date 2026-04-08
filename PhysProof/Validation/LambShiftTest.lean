@@ -3,7 +3,7 @@ id: lamb_shift_test
 label: Hydrogen Lamb Shift Validation
 phase: 10
 difficulty: easy
-blocks:
+blocks: spectral_hierarchy
 blockedBy: measurement, consistency, testable_prediction, falsifiability
 desc: Classic proof of QED radiative corrections -- hydrogen 2S-2P energy splitting
 relevance: The Lamb shift (Lundeen & Pipkin 1981) measures the 2S_{1/2} - 2P_{1/2} energy splitting in hydrogen at 1057.845 +- 0.009 MHz. This nonzero shift, first observed by Lamb and Retherford in 1947, was the experimental impetus for renormalized QED. The Dirac equation predicts zero splitting (2S and 2P are degenerate), so the measured shift directly falsifies naive Dirac theory and validates QED radiative corrections (vacuum polarization + electron self-energy).

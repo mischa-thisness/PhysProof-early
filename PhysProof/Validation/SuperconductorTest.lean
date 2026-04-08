@@ -3,7 +3,7 @@ id: superconductor_test
 label: Superconductor BCS Validation
 phase: 10
 difficulty: easy
-blocks:
+blocks: ym_mass_gap
 blockedBy: measurement, consistency, testable_prediction, falsifiability
 desc: BCS gap ratio and critical temperatures — quantum macroscopic coherence
 relevance: The BCS universal gap ratio 2Δ/kT_c = 3.528 is one of the most successful predictions in condensed matter physics, analogous to the Tsirelson bound in quantum information. High-Tc superconductors (YBCO at 92 K) falsify simple BCS limits, demonstrating that quantum coherence persists to surprisingly high temperatures. Connects to our condensed matter validation suite.

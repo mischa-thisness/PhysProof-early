@@ -3,7 +3,7 @@ id: black_hole_test
 label: Black Hole Shadow Validation
 phase: 3
 difficulty: easy
-blocks:
+blocks: pregeometry_target
 blockedBy: measurement, consistency, testable_prediction, falsifiability
 desc: EHT black hole shadow measurements for M87* and Sgr A* — tests of strong-field GR
 relevance: The Event Horizon Telescope images of M87* (2019) and Sgr A* (2022) provide direct tests of general relativity in the strong-field regime. Shadow diameters agree with GR predictions to ~10%, confirming the Kerr metric near supermassive black holes. These are the closest we can get to observing the event horizon directly.

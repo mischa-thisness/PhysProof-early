@@ -3,7 +3,7 @@ id: electron_gminus2_test
 label: Electron g-2 Precision Test
 phase: 10
 difficulty: easy
-blocks:
+blocks: spectral_hierarchy
 blockedBy: measurement, consistency, testable_prediction, falsifiability
 desc: Most precise test in physics -- electron anomalous magnetic moment agrees with QED to 13 significant figures
 relevance: The electron g-2 measurement (Fan et al. 2023) agrees with QED to 0.13 ppt, making it the most precise test of any physical theory. The slight tension between measurement and theory may indicate new physics beyond the Standard Model, or a discrepancy in the fine-structure constant from different atomic species.

@@ -3,7 +3,7 @@ id: cross_validation
 label: Cross-Experiment Validation
 phase: 10
 difficulty: easy
-blocks:
+blocks: ym_mass_gap
 blockedBy: measurement, consistency, bell_test, glueball_test, wboson_test, asymptotic_freedom_test, cmb_test
 desc: Cross-experiment consistency and reproducibility proofs
 relevance: Science depends on reproducibility. This module proves that independent

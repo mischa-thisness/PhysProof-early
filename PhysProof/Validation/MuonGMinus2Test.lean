@@ -3,7 +3,7 @@ id: muon_gminus2_test
 label: Muon g-2 Anomaly
 phase: 10
 difficulty: easy
-blocks:
+blocks: digital_physics
 blockedBy: measurement, consistency, testable_prediction, falsifiability
 desc: Muon anomalous magnetic moment -- 5σ tension between Fermilab measurement and SM prediction
 relevance: The muon g-2 anomaly (Fermilab 2023) shows a 5σ discrepancy with the Standard Model prediction, potentially indicating new physics beyond the SM. The measurement tests loop-level QFT predictions at the ~0.4 ppm level, probing virtual contributions from all SM particles and possibly undiscovered ones.
