@@ -59,6 +59,7 @@ CMS precision measurement of the W boson mass, validating the electroweak sector
 - PDG 2024: Workman et al., PTEP 2022, 083C01
 -/
 
+import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 
 set_option autoImplicit false
@@ -128,12 +129,65 @@ theorem wBosonMassTest_consistent :
   · simp [w_boson_mass_cms]; norm_num
   · simp [w_boson_mass_cms]; norm_num
 
+/-! ## Interval disjointness: W and Z are distinct particles -/
+
+/-- The W and Z boson mass intervals are disjoint.
+    W upper: 80.3701 GeV, Z lower: 91.1855 GeV. Gap = 10.815 GeV.
+    This proves they are genuinely distinct particles, not measurement noise. -/
+theorem w_z_mass_disjoint :
+    w_boson_mass_cms.disjointFrom z_boson_mass_pdg := by
+  apply Measurement.disjointFrom_of_upper_lt_lower
+  simp [w_boson_mass_cms, z_boson_mass_pdg]; norm_num
+
+/-! ## Falsification chains -/
+
+/-- The CDF II anomaly (m_W = 80.4335 ± 0.0094 GeV) is inconsistent with
+    the CMS 2024 measurement. Any theory that predicted the CDF value is
+    now under tension. Prove CMS measurement violates [80.42, 80.45]. -/
+theorem cdf_anomaly_inconsistent :
+    ¬ (w_boson_mass_cms.consistentWith (Set.Icc (8042/100) (8045/100))) := by
+  intro hc
+  have := (Measurement.consistentWith_Icc_iff _ _ _).mp hc
+  simp [w_boson_mass_cms] at this; linarith
+
+/-- Any theory predicting degenerate W and Z masses (no Weinberg angle)
+    is falsified by the 10+ GeV gap between their measurements. -/
+theorem degenerate_wz_falsified (T : Prop)
+    (hT : T → w_boson_mass_cms.consistentWith (Set.Icc 90 92)) : ¬ T := by
+  apply Measurement.falsifies hT
+  intro hc
+  have := (Measurement.consistentWith_Icc_iff _ _ _).mp hc
+  simp [w_boson_mass_cms] at this; linarith
+
+/-! ## Additional TestablePrediction -/
+
+inductive ZBosonMassTest : Type
+
+/-- Z mass test: LEP precision measurement should be in [91.0, 91.3] GeV. -/
+noncomputable instance : TestablePrediction ZBosonMassTest where
+  theoreticalBound := Set.Icc 91 (913/10)
+  measurement := z_boson_mass_pdg
+
+theorem zBosonMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := ZBosonMassTest) := by
+  change z_boson_mass_pdg.consistentWith (Set.Icc 91 (913/10))
+  apply Measurement.consistentWith_Icc
+  · simp [z_boson_mass_pdg]; norm_num
+  · simp [z_boson_mass_pdg]; norm_num
+
+/-! ## Type checks -/
+
 #check w_boson_mass_cms
 #check z_boson_mass_pdg
 #check w_boson_mass_positive
 #check w_lighter_than_z
 #check w_z_ratio_consistent
+#check w_z_mass_disjoint
+#check cdf_anomaly_inconsistent
+#check degenerate_wz_falsified
 #check WBosonMassTest
 #check wBosonMassTest_consistent
+#check ZBosonMassTest
+#check zBosonMassTest_consistent
 
 end PhysProof

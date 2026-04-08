@@ -1,0 +1,242 @@
+/- @dashboard
+id: black_hole_test
+label: Black Hole Shadow Validation
+phase: 3
+difficulty: easy
+blocks:
+blockedBy: measurement, consistency, testable_prediction, falsifiability
+desc: EHT black hole shadow measurements for M87* and Sgr A* — tests of strong-field GR
+relevance: The Event Horizon Telescope images of M87* (2019) and Sgr A* (2022) provide direct tests of general relativity in the strong-field regime. Shadow diameters agree with GR predictions to ~10%, confirming the Kerr metric near supermassive black holes. These are the closest we can get to observing the event horizon directly.
+ref: EHT Collaboration, ApJL 875 (2019); ApJL 930 (2022)
+url: https://doi.org/10.3847/2041-8213/ab0ec7
+integrity: 100
+findings: 0
+contagion: 0
+---
+/- @experiment
+- name: m87_shadow_diameter
+  display_name: "M87* shadow diameter (EHT 2019)"
+  lean_def: m87_shadow_diameter
+  value: 42
+  uncertainty: 3
+  unit: "μas"
+  theory_bound: "[38, 46]"
+  theory_bound_name: "GR Kerr shadow prediction"
+  pass: true
+  reference: "EHT Collaboration, ApJL 875, L1 (2019)"
+  doi: "10.3847/2041-8213/ab0ec7"
+  year: 2019
+  lab: "EHT"
+- name: m87_bh_mass
+  display_name: "M87* black hole mass (EHT 2019)"
+  lean_def: m87_bh_mass
+  value: 6.5
+  uncertainty: 0.7
+  unit: "10^9 M_sun"
+  theory_bound: "[4, 10]"
+  theory_bound_name: "Stellar dynamics + gas dynamics"
+  pass: true
+  reference: "EHT Collaboration, ApJL 875, L1 (2019)"
+  doi: "10.3847/2041-8213/ab0ec7"
+  year: 2019
+  lab: "EHT"
+- name: sgra_shadow_diameter
+  display_name: "Sgr A* shadow diameter (EHT 2022)"
+  lean_def: sgra_shadow_diameter
+  value: 51.8
+  uncertainty: 2.3
+  unit: "μas"
+  theory_bound: "[47, 56]"
+  theory_bound_name: "GR Kerr shadow prediction"
+  pass: true
+  reference: "EHT Collaboration, ApJL 930, L12 (2022)"
+  doi: "10.3847/2041-8213/ac6674"
+  year: 2022
+  lab: "EHT"
+-/
+# Black Hole Shadow Validation
+
+Event Horizon Telescope measurements of black hole shadows for M87* (2019)
+and Sgr A* (2022), testing general relativity in the strong-field regime.
+
+## Main definitions
+
+- `m87_shadow_diameter`  : theta = 42 +- 3 μas (M87*, EHT 2019)
+- `m87_bh_mass`             : M = 6.5 +- 0.7 x 10^9 M_sun (M87*, EHT 2019)
+- `sgra_shadow_diameter` : theta = 51.8 +- 2.3 μas (Sgr A*, EHT 2022)
+
+## Main results
+
+- `m87_shadow_positive`          : shadow diameter > 0
+- `m87_shadow_consistent_with_gr` : M87* shadow in GR window [38, 46] μas
+- `sgra_shadow_consistent_with_gr` : Sgr A* shadow in GR window [47, 56] μas
+- `m87_bh_mass_positive`            : M87* mass > 0
+- `m87_sgra_independent`         : both shadows in combined GR window [38, 56] μas
+- `modified_gravity_no_shadow_violates` : falsify theories predicting theta in [0, 10] μas
+- `m87ShadowTest_consistent`     : TestablePrediction consistency
+
+## References
+
+- EHT Collaboration, ApJL 875, L1 (2019) — first image of M87*
+- EHT Collaboration, ApJL 930, L12 (2022) — first image of Sgr A*
+-/
+
+import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.Falsifiability
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+namespace PhysProof
+
+/-! ## Experimental data -/
+
+/-- M87* black hole shadow angular diameter.
+    theta = 42 +- 3 microarcseconds. The first image of a black hole.
+    Reference: EHT Collaboration, ApJL 875, L1 (2019). -/
+def m87_shadow_diameter : Measurement where
+  experimentName := "M87* shadow diameter (EHT 2019)"
+  source := "EHT Collaboration, ApJL 875, L1 (2019)"
+  doi := "10.3847/2041-8213/ab0ec7"
+  year := 2019
+  value := 42 -- 42 μas
+  uncertainty := 3 -- +- 3 μas
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless -- angular size in microarcseconds
+
+/-- M87* black hole mass from EHT shadow modeling.
+    M = 6.5 +- 0.7 x 10^9 solar masses.
+    Reference: EHT Collaboration, ApJL 875, L1 (2019). -/
+def m87_bh_mass : Measurement where
+  experimentName := "M87* black hole mass (EHT 2019)"
+  source := "EHT Collaboration, ApJL 875, L1 (2019)"
+  doi := "10.3847/2041-8213/ab0ec7"
+  year := 2019
+  value := 65 / 10 -- 6.5 x 10^9 M_sun
+  uncertainty := 7 / 10 -- +- 0.7 x 10^9 M_sun
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.energy -- mass equivalent
+
+/-- Sgr A* black hole shadow angular diameter.
+    theta = 51.8 +- 2.3 microarcseconds. The Milky Way's central black hole.
+    Reference: EHT Collaboration, ApJL 930, L12 (2022). -/
+def sgra_shadow_diameter : Measurement where
+  experimentName := "Sgr A* shadow diameter (EHT 2022)"
+  source := "EHT Collaboration, ApJL 930, L12 (2022)"
+  doi := "10.3847/2041-8213/ac6674"
+  year := 2022
+  value := 518 / 10 -- 51.8 μas
+  uncertainty := 23 / 10 -- +- 2.3 μas
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless -- angular size in microarcseconds
+
+/-! ## Basic properties -/
+
+/-- The M87* shadow diameter is strictly positive.
+    A shadow diameter > 0 means the black hole casts a visible shadow,
+    consistent with the existence of a photon sphere. -/
+theorem m87_shadow_positive :
+    (0 : ℝ) < (m87_shadow_diameter.value : ℝ) := by
+  simp [m87_shadow_diameter]
+
+/-- The M87* mass is strictly positive. -/
+theorem m87_bh_mass_positive :
+    (0 : ℝ) < (m87_bh_mass.value : ℝ) := by
+  simp [m87_bh_mass]
+
+/-! ## GR consistency -/
+
+/-- M87* shadow consistent with GR prediction.
+    GR predicts theta ~ 5.2 x M/D Schwarzschild radii. For M87* at
+    distance D = 16.8 Mpc with M = 6.5 x 10^9 M_sun, the predicted
+    shadow diameter is approximately 38-46 μas. The measured value
+    42 +- 3 μas gives interval [39, 45] which lies within [38, 46]. -/
+theorem m87_shadow_consistent_with_gr :
+    m87_shadow_diameter.consistentWith (Set.Icc (38 : ℝ) 46) := by
+  apply Measurement.consistentWith_Icc
+  · simp [m87_shadow_diameter]; norm_num
+  · simp [m87_shadow_diameter]; norm_num
+
+/-- Sgr A* shadow consistent with GR prediction.
+    For Sgr A* at distance D = 8.277 kpc with M = 4.0 x 10^6 M_sun,
+    GR predicts a shadow diameter of approximately 47-56 μas.
+    The measured value 51.8 +- 2.3 μas gives interval [49.5, 54.1]
+    which lies within [47, 56]. -/
+theorem sgra_shadow_consistent_with_gr :
+    sgra_shadow_diameter.consistentWith (Set.Icc (47 : ℝ) 56) := by
+  apply Measurement.consistentWith_Icc
+  · simp [sgra_shadow_diameter]; norm_num
+  · simp [sgra_shadow_diameter]; norm_num
+
+/-- Both M87* and Sgr A* shadows fall within the combined GR prediction
+    window [38, 56] μas, demonstrating GR consistency across mass scales.
+    M87* is ~1500x more massive than Sgr A*, yet both shadows match
+    the Kerr metric predictions. -/
+theorem m87_sgra_independent :
+    m87_shadow_diameter.consistentWith (Set.Icc (38 : ℝ) 56) ∧
+    sgra_shadow_diameter.consistentWith (Set.Icc (38 : ℝ) 56) := by
+  constructor
+  · apply Measurement.consistentWith_Icc
+    · simp [m87_shadow_diameter]; norm_num
+    · simp [m87_shadow_diameter]; norm_num
+  · apply Measurement.consistentWith_Icc
+    · simp [sgra_shadow_diameter]; norm_num
+    · simp [sgra_shadow_diameter]; norm_num
+
+/-! ## Falsification -/
+
+/-- Certain modified gravity theories (e.g., some boson star models) predict
+    no shadow or a very small shadow theta in [0, 10] μas. The M87* measurement
+    of 42 +- 3 μas (interval [39, 45]) is NOT consistent with [0, 10],
+    since 39 > 10. This falsifies such theories.
+
+    Proof: assume [39, 45] subset of [0, 10]. By Icc decomposition,
+    42 + 3 <= 10, i.e., 45 <= 10. Contradiction. -/
+theorem modified_gravity_no_shadow_violates :
+    ¬ (m87_shadow_diameter.consistentWith (Set.Icc (0 : ℝ) 10)) := by
+  intro hc
+  have := (Measurement.consistentWith_Icc_iff m87_shadow_diameter 0 10).mp hc
+  simp [m87_shadow_diameter] at this
+  linarith [this.2]
+
+/-- Any theory T predicting M87* shadow diameter in [0, 10] μas is falsified
+    by the EHT measurement. -/
+theorem modified_gravity_no_shadow_falsified (T : Prop)
+    (hT : T → m87_shadow_diameter.consistentWith (Set.Icc (0 : ℝ) 10)) : ¬ T :=
+  Measurement.falsifies hT modified_gravity_no_shadow_violates
+
+/-! ## TestablePrediction instance -/
+
+/-- Phantom type for the M87* shadow test. -/
+inductive M87ShadowTest : Type
+
+/-- M87* shadow test: GR predicts theta in [38, 46] μas for the
+    observed mass and distance of M87*. -/
+noncomputable instance : TestablePrediction M87ShadowTest where
+  theoreticalBound := Set.Icc 38 46
+  measurement := m87_shadow_diameter
+
+/-- The M87* shadow measurement is consistent with the GR prediction window. -/
+theorem m87ShadowTest_consistent :
+    TestablePrediction.isConsistent (alpha := M87ShadowTest) := by
+  change m87_shadow_diameter.consistentWith (Set.Icc 38 46)
+  apply Measurement.consistentWith_Icc
+  · simp [m87_shadow_diameter]; norm_num
+  · simp [m87_shadow_diameter]; norm_num
+
+/-! ## Type checks -/
+
+#check m87_shadow_diameter
+#check m87_bh_mass
+#check sgra_shadow_diameter
+#check m87_shadow_positive
+#check m87_bh_mass_positive
+#check m87_shadow_consistent_with_gr
+#check sgra_shadow_consistent_with_gr
+#check m87_sgra_independent
+#check modified_gravity_no_shadow_violates
+#check modified_gravity_no_shadow_falsified
+#check M87ShadowTest
+#check m87ShadowTest_consistent
+
+end PhysProof

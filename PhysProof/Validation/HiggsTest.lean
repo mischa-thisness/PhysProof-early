@@ -61,6 +61,7 @@ symmetry breaking mechanism in our GUT formalization.
 - doi: 10.1038/s41586-022-04893-w
 -/
 
+import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 
 set_option autoImplicit false
@@ -124,11 +125,71 @@ theorem higgsMassTest_consistent :
   · simp [higgs_mass_combined]; norm_num
   · simp [higgs_mass_combined]; norm_num
 
+/-! ## Derived predictions -/
+
+/-- The Higgs quartic coupling λ ≈ m_H²/(2v²). The ratio m_H/v should be
+    in [0.505, 0.515], giving λ ≈ 0.129. -/
+theorem higgs_to_vev_ratio :
+    (higgs_mass_combined.value : ℝ) / higgs_vev.value ∈ Set.Icc (505/1000 : ℝ) (515/1000) := by
+  simp [higgs_mass_combined, higgs_vev]
+  constructor <;> norm_num
+
+/-- The Higgs and W boson mass intervals are disjoint.
+    Higgs upper: 125.42 GeV, W lower: 80.35 GeV. But W < Higgs, so we show
+    the Higgs is heavier than 125 GeV and W is lighter than 81 GeV — disjoint. -/
+theorem higgs_well_above_w_scale :
+    (80 : ℝ) + 1 < (higgs_mass_combined.value : ℝ) - higgs_mass_combined.uncertainty := by
+  simp [higgs_mass_combined]; norm_num
+
+/-! ## Falsification chains -/
+
+/-- Technicolor models (no elementary scalar) predict no Higgs below ~500 GeV.
+    The observation of m_H = 125 GeV falsifies minimal technicolor. -/
+theorem technicolor_falsified (T : Prop)
+    (hT : T → higgs_mass_combined.consistentWith (Set.Icc 500 1000)) : ¬ T := by
+  apply Measurement.falsifies hT
+  intro hc
+  have := (Measurement.consistentWith_Icc_iff _ _ _).mp hc
+  simp [higgs_mass_combined] at this; linarith
+
+/-- A fourth-generation SM predicts m_H > 600 GeV (perturbative unitarity).
+    The observed Higgs mass rules out a simple sequential 4th generation. -/
+theorem fourth_generation_falsified (T : Prop)
+    (hT : T → higgs_mass_combined.consistentWith (Set.Icc 600 1000)) : ¬ T := by
+  apply Measurement.falsifies hT
+  intro hc
+  have := (Measurement.consistentWith_Icc_iff _ _ _).mp hc
+  simp [higgs_mass_combined] at this; linarith
+
+/-! ## Additional TestablePrediction -/
+
+inductive HiggsVEVTest : Type
+
+/-- Higgs VEV test: v must be at the electroweak scale [200, 300] GeV. -/
+noncomputable instance : TestablePrediction HiggsVEVTest where
+  theoreticalBound := Set.Icc 200 300
+  measurement := higgs_vev
+
+theorem higgsVEVTest_consistent :
+    TestablePrediction.isConsistent (alpha := HiggsVEVTest) := by
+  change higgs_vev.consistentWith (Set.Icc 200 300)
+  apply Measurement.consistentWith_Icc
+  · simp [higgs_vev]; norm_num
+  · simp [higgs_vev]; norm_num
+
+/-! ## Type checks -/
+
 #check higgs_mass_combined
 #check higgs_vev
 #check higgs_mass_positive
 #check higgs_mass_lt_vev
+#check higgs_to_vev_ratio
+#check higgs_well_above_w_scale
+#check technicolor_falsified
+#check fourth_generation_falsified
 #check HiggsMassTest
 #check higgsMassTest_consistent
+#check HiggsVEVTest
+#check higgsVEVTest_consistent
 
 end PhysProof

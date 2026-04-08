@@ -18,7 +18,7 @@ export const BUNDLED_DATA = {
       { name: 'Strong coupling (at M_Z)', symbol: '\u03b1_s(M_Z)', value: 0.1180, uncertainty: 0.0009, unit: '', physproofRef: 'PhysProof.Physics.Classical.YangMillsClassical', status: 'referenced', note: 'THE coupling constant of Yang-Mills SU(3). Asymptotic freedom means this shrinks at high energy.' },
       { name: 'W boson mass', symbol: 'M_W', value: 80.3602, uncertainty: 0.0099, unit: 'GeV/c\u00b2', physproofRef: 'PhysProof.Physics.GUT.StandardModelGroup', status: 'validated', note: 'CMS 2024 precision measurement. m_W/m_Z = cos\u03b8_W tests electroweak sector. Formally encoded in WBosonTest.lean.' },
       { name: 'Z boson mass', symbol: 'M_Z', value: 91.1876, uncertainty: 0.0021, unit: 'GeV/c\u00b2', physproofRef: 'PhysProof.Physics.GUT.StandardModelGroup', status: 'validated', note: 'Most precisely measured heavy particle. Anchor for electroweak fits. Formally encoded in WBosonTest.lean.' },
-      { name: 'Top quark mass', symbol: 'm_t', value: 172.57, uncertainty: 0.29, unit: 'GeV/c\u00b2', physproofRef: 'PhysProof.Physics.QFT.FreeField.ScalarField', status: 'planned', note: 'Heaviest known fundamental particle. Key input for vacuum stability.' },
+      { name: 'Top quark mass', symbol: 'm_t', value: 172.57, uncertainty: 0.29, unit: 'GeV/c\u00b2', physproofRef: 'PhysProof.Validation.TopQuarkTest', status: 'validated', note: 'Heaviest known fundamental particle. Key input for vacuum stability. Formally encoded in TopQuarkTest.lean with CMS/ATLAS cross-validation.' },
       { name: 'Higgs boson mass', symbol: 'm_H', value: 125.25, uncertainty: 0.17, unit: 'GeV/c\u00b2', physproofRef: 'PhysProof.Physics.GUT.SymmetryBreaking', status: 'validated', note: 'ATLAS+CMS combined (Nature 607, 2022). Validates spontaneous symmetry breaking. Formally encoded in HiggsTest.lean.' },
       { name: 'Proton mass', symbol: 'm_p', value: 938.272089, uncertainty: 0.000016, unit: 'MeV/c\u00b2', physproofRef: 'PhysProof.Targets.YangMillsMassGap', status: 'target', note: '~99% of proton mass comes from QCD binding energy, NOT quark masses. THIS is what the mass gap explains.' },
       { name: 'Planck constant', symbol: '\u0127', value: 1.054571817e-34, uncertainty: 0, unit: 'J\u00b7s', physproofRef: 'PhysProof.Foundations.PhysicalConstants', status: 'formalized', note: 'Exact since 2019 SI redefinition. Defines the quantum scale.' },
@@ -194,6 +194,90 @@ export const BUNDLED_DATA = {
       { name: 'W/Z mass ratio (cos\u03b8_W)', symbol: 'm_W/m_Z', value: 0.8815, uncertainty: 0.0002, unit: '', physproofRef: 'PhysProof.Physics.GUT.StandardModelGroup', status: 'validated', note: 'SM predicts m_W/m_Z = cos\u03b8_W. Measured 0.8815 vs predicted 0.8768. Agreement validates SU(2)\u00d7U(1) electroweak sector. Formally encoded in WBosonTest.lean.' },
       { name: 'Top quark mass', symbol: 'm_t', value: 172.57, uncertainty: 0.29, unit: 'GeV/c\u00b2', physproofRef: 'PhysProof.Physics.GUT.SymmetryBreaking', status: 'referenced', note: 'Heaviest fundamental particle. Yukawa coupling y_t \u2248 1 \u2014 uniquely close to the Higgs VEV. Key input for vacuum stability analysis.' },
       { name: 'Higgs \u2192 WW* branching', symbol: 'BR(H\u2192WW*)', value: 0.214, uncertainty: 0.008, unit: '', physproofRef: 'PhysProof.Physics.GUT.SymmetryBreaking', status: 'referenced', note: 'Confirms Higgs couples to W bosons proportional to m_W\u00b2/v. The Higgs mechanism at work: gauge bosons acquire mass from the Higgs field.' },
+    ]
+  },
+  electronGMinus2: {
+    title: 'Electron g-2 \u2014 Most Precise QED Test',
+    source: 'Fan et al. (2023), Aoyama et al. (2019)',
+    sourceUrl: 'https://doi.org/10.1103/PhysRevLett.130.071801',
+    updated: '2023-02-01',
+    description: 'The electron anomalous magnetic moment is the most precisely measured and predicted quantity in all of physics. The agreement between experiment and QED theory to 13 significant figures is the crown jewel of quantum field theory.',
+    entries: [
+      { name: 'Electron a_e (measured)', symbol: 'a_e', value: 0.00115965218059, uncertainty: 0.00000000000013, unit: '', physproofRef: 'PhysProof.Validation.ElectronGMinus2Test', status: 'validated', note: 'Fan et al. PRL 130, 071801 (2023). Measured to 0.13 ppt. Most precise QED test. Formally encoded in ElectronGMinus2Test.lean.' },
+      { name: 'Electron a_e (QED prediction)', symbol: 'a_e(QED)', value: 0.00115965218161, uncertainty: 0.00000000000023, unit: '', physproofRef: 'PhysProof.Validation.ElectronGMinus2Test', status: 'validated', note: 'Aoyama et al. Atoms 7, 28 (2019). 5th-order QED calculation. ~4\u03c3 tension with measurement may indicate fine-structure constant discrepancy.' },
+    ]
+  },
+  muonGMinus2: {
+    title: 'Muon g-2 \u2014 New Physics Anomaly',
+    source: 'Fermilab Muon g-2 Collaboration (2023), Aoyama et al. (2020)',
+    sourceUrl: 'https://doi.org/10.1103/PhysRevLett.131.161802',
+    updated: '2023-08-10',
+    description: 'The muon anomalous magnetic moment shows a persistent 5\u03c3 tension between Fermilab measurement and the Standard Model prediction, potentially signaling new physics beyond the SM.',
+    entries: [
+      { name: 'Muon a_\u03bc (Fermilab)', symbol: 'a_\u03bc', value: 0.00116592059, uncertainty: 0.00000000022, unit: '', physproofRef: 'PhysProof.Validation.MuonGMinus2Test', status: 'validated', note: 'Fermilab PRL 131, 161802 (2023). 5\u03c3 discrepancy with SM. Formally encoded in MuonGMinus2Test.lean.' },
+      { name: 'Muon a_\u03bc (SM prediction)', symbol: 'a_\u03bc(SM)', value: 0.00116591810, uncertainty: 0.00000000043, unit: '', physproofRef: 'PhysProof.Validation.MuonGMinus2Test', status: 'validated', note: 'Aoyama et al. Phys. Rep. 887 (2020). White paper consensus value. Intervals are disjoint with Fermilab measurement.' },
+    ]
+  },
+  topQuark: {
+    title: 'Top Quark \u2014 Heaviest Fundamental Particle',
+    source: 'CMS (2024), ATLAS (2024), PDG 2024',
+    sourceUrl: 'https://doi.org/10.1103/PhysRevLett.132.252001',
+    updated: '2024-06-01',
+    description: 'The top quark at 172.57 GeV is the heaviest fundamental particle with Yukawa coupling y_t \u2248 1, uniquely close to the Higgs VEV. CMS and ATLAS independent measurements agree, demonstrating experimental reproducibility.',
+    entries: [
+      { name: 'Top quark mass (CMS)', symbol: 'm_t(CMS)', value: 172.52, uncertainty: 0.33, unit: 'GeV/c\u00b2', physproofRef: 'PhysProof.Validation.TopQuarkTest', status: 'validated', note: 'CMS PRL 132, 252001 (2024). Formally encoded in TopQuarkTest.lean.' },
+      { name: 'Top quark mass (ATLAS)', symbol: 'm_t(ATLAS)', value: 172.52, uncertainty: 0.42, unit: 'GeV/c\u00b2', physproofRef: 'PhysProof.Validation.TopQuarkTest', status: 'validated', note: 'ATLAS arXiv:2404.06586 (2024). Agrees with CMS \u2014 intervals overlap.' },
+      { name: 'Top quark mass (world avg)', symbol: 'm_t', value: 172.57, uncertainty: 0.29, unit: 'GeV/c\u00b2', physproofRef: 'PhysProof.Validation.TopQuarkTest', status: 'validated', note: 'PDG 2024 world average. Formally encoded in TopQuarkTest.lean.' },
+    ]
+  },
+  quarkMasses: {
+    title: 'Quark Mass Spectrum \u2014 QCD Building Blocks',
+    source: 'PDG 2024',
+    sourceUrl: 'https://pdg.lbl.gov/2024/reviews/rpp2024-rev-quark-masses.pdf',
+    updated: '2024-08-15',
+    description: 'The quark mass hierarchy determines the hadron spectrum via QCD. The non-zero up quark mass rules out the classic strong CP solution. Mass ratios are precision tests of chiral perturbation theory.',
+    entries: [
+      { name: 'Up quark mass', symbol: 'm_u', value: 2.16, uncertainty: 0.07, unit: 'MeV', physproofRef: 'PhysProof.Validation.QuarkMassTest', status: 'validated', note: 'Lightest quark. Non-zero mass rules out m_u=0 strong CP solution. Formally encoded in QuarkMassTest.lean.' },
+      { name: 'Down quark mass', symbol: 'm_d', value: 4.70, uncertainty: 0.07, unit: 'MeV', physproofRef: 'PhysProof.Validation.QuarkMassTest', status: 'validated', note: 'u-d mass difference drives isospin breaking.' },
+      { name: 'Strange quark mass', symbol: 'm_s', value: 93.5, uncertainty: 0.8, unit: 'MeV', physproofRef: 'PhysProof.Validation.QuarkMassTest', status: 'validated', note: 'SU(3) flavor breaking scale. m_s/m_ud \u2248 27.3.' },
+      { name: 'Charm quark mass', symbol: 'm_c', value: 1.273, uncertainty: 0.004, unit: 'GeV', physproofRef: 'PhysProof.Validation.QuarkMassTest', status: 'validated', note: 'Light-heavy quark boundary.' },
+      { name: 'Bottom quark mass', symbol: 'm_b', value: 4.183, uncertainty: 0.007, unit: 'GeV', physproofRef: 'PhysProof.Validation.QuarkMassTest', status: 'validated', note: 'B-physics anchor. Formally encoded in QuarkMassTest.lean.' },
+    ]
+  },
+  cpViolation: {
+    title: 'CP Violation & CKM Matrix \u2014 Matter-Antimatter Asymmetry',
+    source: 'PDG 2024, Cabibbo (1963), Kobayashi-Maskawa (1973)',
+    sourceUrl: 'https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf',
+    updated: '2024-08-15',
+    description: 'CP violation is necessary for baryogenesis. The CKM matrix unitarity is a precision test of three-generation structure. The Jarlskog invariant J > 0 proves CP violation exists.',
+    entries: [
+      { name: 'CKM |V_ud|', symbol: '|V_ud|', value: 0.97435, uncertainty: 0.00016, unit: '', physproofRef: 'PhysProof.Validation.CPViolationTest', status: 'validated', note: 'Superallowed beta decays. Formally encoded in CPViolationTest.lean.' },
+      { name: 'CKM |V_us|', symbol: '|V_us|', value: 0.22500, uncertainty: 0.00067, unit: '', physproofRef: 'PhysProof.Validation.CPViolationTest', status: 'validated', note: 'Kaon decays. Cabibbo angle.' },
+      { name: 'Jarlskog invariant', symbol: 'J', value: 3.08e-5, uncertainty: 0.15e-5, unit: '', physproofRef: 'PhysProof.Validation.CPViolationTest', status: 'validated', note: 'J > 0 proves CP violation exists. Formally proved in CPViolationTest.lean.' },
+    ]
+  },
+  blackHole: {
+    title: 'Black Hole Shadows \u2014 Strong-Field GR Tests',
+    source: 'EHT Collaboration (2019, 2022)',
+    sourceUrl: 'https://doi.org/10.3847/2041-8213/ab0ec7',
+    updated: '2022-05-12',
+    description: 'Direct images of supermassive black holes test GR in the strong-field regime. Shadow diameters agree with Kerr metric predictions to ~10%, confirming no-hair theorem implications.',
+    entries: [
+      { name: 'M87* shadow diameter', symbol: '\u03b8_M87', value: 42, uncertainty: 3, unit: '\u03bcas', physproofRef: 'PhysProof.Validation.BlackHoleTest', status: 'validated', note: 'EHT 2019. First black hole image. Consistent with GR [38,46] \u03bcas. Formally encoded in BlackHoleTest.lean.' },
+      { name: 'M87* mass', symbol: 'M_M87', value: 6.5, uncertainty: 0.7, unit: '\u00d710\u2079 M\u2609', physproofRef: 'PhysProof.Validation.BlackHoleTest', status: 'validated', note: 'From shadow size + distance. Formally encoded in BlackHoleTest.lean.' },
+      { name: 'Sgr A* shadow diameter', symbol: '\u03b8_SgrA', value: 51.8, uncertainty: 2.3, unit: '\u03bcas', physproofRef: 'PhysProof.Validation.BlackHoleTest', status: 'validated', note: 'EHT 2022. Milky Way center. Consistent with GR [47,56] \u03bcas.' },
+    ]
+  },
+  superconductor: {
+    title: 'Superconductor BCS Theory \u2014 Quantum Macroscopic Coherence',
+    source: 'BCS (1957), Townsend & Sutton (1961), Wu et al. (1987)',
+    sourceUrl: 'https://en.wikipedia.org/wiki/BCS_theory',
+    updated: '2024-01-01',
+    description: 'The BCS universal gap ratio 2\u0394/kT_c = 3.528 is one of the most successful condensed matter predictions. High-T_c superconductors (YBCO at 92K) falsify simple BCS limits, showing quantum coherence at surprisingly high temperatures.',
+    entries: [
+      { name: 'BCS gap ratio', symbol: '2\u0394/kT_c', value: 3.53, uncertainty: 0.02, unit: '', physproofRef: 'PhysProof.Validation.SuperconductorTest', status: 'validated', note: 'Universal BCS prediction 3.528. Measured to 0.6%. Formally encoded in SuperconductorTest.lean.' },
+      { name: 'Niobium T_c', symbol: 'T_c(Nb)', value: 9.25, uncertainty: 0.02, unit: 'K', physproofRef: 'PhysProof.Validation.SuperconductorTest', status: 'validated', note: 'Highest T_c elemental superconductor.' },
+      { name: 'YBCO T_c', symbol: 'T_c(YBCO)', value: 92, uncertainty: 1, unit: 'K', physproofRef: 'PhysProof.Validation.SuperconductorTest', status: 'validated', note: 'High-T_c, above liquid nitrogen (77K). Falsifies simple BCS T_c < 40K limit.' },
     ]
   },
   gravitationalWaves: {

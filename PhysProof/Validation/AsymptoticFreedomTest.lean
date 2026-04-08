@@ -102,6 +102,7 @@ The running of α_s across energy scales, confirming asymptotic freedom
 - CMS: Eur. Phys. J. C 75, 186 (2015)
 -/
 
+import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 
 set_option autoImplicit false
@@ -221,6 +222,46 @@ theorem asymptoticFreedomTest_consistent :
   · simp [alpha_s_mz]; norm_num
   · simp [alpha_s_mz]; norm_num
 
+/-! ## Interval disjointness: rigorous running -/
+
+/-- The α_s measurement intervals at M_Z and 1 TeV are disjoint.
+    M_Z upper: 0.1189, 1 TeV lower: 0.0829. Clearly separated.
+    This proves asymptotic freedom rigorously — accounting for uncertainties. -/
+theorem alpha_s_mz_tev_disjoint :
+    alpha_s_1tev.disjointFrom alpha_s_mz := by
+  apply Measurement.disjointFrom_of_upper_lt_lower
+  simp [alpha_s_1tev, alpha_s_mz]; norm_num
+
+/-- The α_s measurement intervals at m_τ and M_Z are disjoint.
+    m_τ lower: 0.316, M_Z upper: 0.1189. Gap = 0.197. -/
+theorem alpha_s_tau_mz_disjoint :
+    alpha_s_mz.disjointFrom alpha_s_tau := by
+  apply Measurement.disjointFrom_of_upper_lt_lower
+  simp [alpha_s_mz, alpha_s_tau]; norm_num
+
+/-! ## Falsification chains -/
+
+/-- An infrared-free theory predicts α_s INCREASES with energy (opposite of
+    asymptotic freedom). Any such theory predicting α_s(1 TeV) > α_s(m_τ)
+    is falsified — the measured ordering is reversed. -/
+theorem ir_free_theory_falsified (T : Prop)
+    (hT : T → (alpha_s_tau.value : ℝ) ≤ alpha_s_1tev.value) : ¬ T := by
+  intro hT_true
+  have := hT hT_true
+  simp [alpha_s_tau, alpha_s_1tev] at this
+  norm_num at this
+
+/-- Any theory predicting α_s(M_Z) > 0.5 (non-perturbative at the Z pole)
+    is falsified by the precision measurement. -/
+theorem strong_coupling_perturbative (T : Prop)
+    (hT : T → alpha_s_mz.consistentWith (Set.Icc (1/2) 1)) : ¬ T := by
+  apply Measurement.falsifies hT
+  intro hc
+  have := (Measurement.consistentWith_Icc_iff _ _ _).mp hc
+  simp [alpha_s_mz] at this; linarith
+
+/-! ## Type checks -/
+
 #check alpha_s_tau
 #check alpha_s_mz
 #check alpha_s_1tev
@@ -230,6 +271,10 @@ theorem asymptoticFreedomTest_consistent :
 #check asymptotic_freedom_z_to_tev
 #check asymptotic_freedom_full
 #check coupling_ordering_at_mz
+#check alpha_s_mz_tev_disjoint
+#check alpha_s_tau_mz_disjoint
+#check ir_free_theory_falsified
+#check strong_coupling_perturbative
 #check AsymptoticFreedomTest
 #check asymptoticFreedomTest_consistent
 

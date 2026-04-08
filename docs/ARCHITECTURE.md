@@ -205,7 +205,16 @@ PhysProof/
 │   │   ├── LandauerTest.lean                   # Landauer's principle experimental tests
 │   │   ├── NeutrinoTest.lean                   # Neutrino oscillation predictions
 │   │   ├── TeleportationTest.lean              # Quantum teleportation fidelity
-│   │   └── WBosonTest.lean                     # W boson mass + width (CDF/LEP)
+│   │   ├── WBosonTest.lean                     # W boson mass + width (CMS/LEP)
+│   │   ├── ElectronGMinus2Test.lean            # Electron g-2 (most precise QED test)
+│   │   ├── LambShiftTest.lean                  # Hydrogen Lamb shift (QED triumph)
+│   │   ├── MuonGMinus2Test.lean                # Muon g-2 anomaly (5σ tension)
+│   │   ├── TopQuarkTest.lean                   # Top quark mass (CMS/ATLAS)
+│   │   ├── QuarkMassTest.lean                  # Quark mass spectrum (PDG 2024)
+│   │   ├── CPViolationTest.lean                # CKM matrix + Jarlskog invariant
+│   │   ├── BlackHoleTest.lean                  # EHT black hole shadows (M87*/Sgr A*)
+│   │   ├── SuperconductorTest.lean             # BCS gap ratio + high-Tc
+│   │   └── CrossValidation.lean                # Cross-experiment consistency proofs
 │   │
 │   └── Linter.lean                              # Custom compile-time linters: vacuousDecl + sorryInDef + barePropField (session 144). Build also gates impossibleInstance + synTaut + checkUnivs (session 146)
 ```

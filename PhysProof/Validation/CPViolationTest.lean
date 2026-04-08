@@ -1,0 +1,289 @@
+/- @dashboard
+id: cp_violation_test
+label: CP Violation & CKM Matrix
+phase: 4
+difficulty: easy
+blocks: grand_unification
+blockedBy: measurement, consistency, testable_prediction, falsifiability
+desc: CKM matrix elements and Jarlskog invariant — CP violation and matter-antimatter asymmetry
+relevance: CP violation is necessary for baryogenesis (explaining why there is more matter than antimatter). The CKM matrix parametrizes flavor mixing in the Standard Model; its unitarity is a precision test of three-generation structure. The Jarlskog invariant J > 0 is the necessary and sufficient condition for CP violation, connecting to discrete symmetry formalization.
+ref: PDG 2024, Cabibbo (1963), Kobayashi-Maskawa (1973)
+url: https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf
+integrity: 100
+findings: 0
+contagion: 0
+---
+/- @experiment
+- name: ckm_vud
+  display_name: "|V_ud| from superallowed beta decays (PDG 2024)"
+  lean_def: ckm_vud
+  value: 0.97435
+  uncertainty: 0.00016
+  unit: "dimensionless"
+  theory_bound: "[0.97, 0.98]"
+  theory_bound_name: "CKM unitarity constraint"
+  pass: true
+  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "PDG"
+- name: ckm_vus
+  display_name: "|V_us| from kaon decays (PDG 2024)"
+  lean_def: ckm_vus
+  value: 0.22500
+  uncertainty: 0.00067
+  unit: "dimensionless"
+  theory_bound: "[0.22, 0.23]"
+  theory_bound_name: "Cabibbo angle"
+  pass: true
+  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "PDG"
+- name: ckm_vcb
+  display_name: "|V_cb| from B meson decays (PDG 2024)"
+  lean_def: ckm_vcb
+  value: 0.04182
+  uncertainty: 0.00085
+  unit: "dimensionless"
+  theory_bound: "[0.03, 0.06]"
+  theory_bound_name: "CKM second generation"
+  pass: true
+  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "PDG"
+- name: jarlskog_invariant
+  display_name: "Jarlskog invariant J (PDG 2024)"
+  lean_def: jarlskog_invariant
+  value: 0.0000308
+  uncertainty: 0.0000015
+  unit: "dimensionless"
+  theory_bound: "(0, 0.0001)"
+  theory_bound_name: "CP violation measure"
+  pass: true
+  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "PDG"
+-/
+# CP Violation and CKM Matrix Validation
+
+CKM matrix elements and the Jarlskog invariant from PDG 2024. These encode
+the flavor mixing pattern and CP violation in the Standard Model.
+
+## Main definitions
+
+- `ckm_vud`             : |V_ud| = 0.97435 ± 0.00016 (superallowed beta decays)
+- `ckm_vus`             : |V_us| = 0.22500 ± 0.00067 (kaon decays)
+- `ckm_vcb`             : |V_cb| = 0.04182 ± 0.00085 (B meson decays)
+- `jarlskog_invariant`  : J = (3.08 ± 0.15) × 10⁻⁵ (CP violation measure)
+- `ckm_row1_sum_sq`     : |V_ud|² + |V_us|² (derived, unitarity check)
+
+## Physics context
+
+The CKM (Cabibbo-Kobayashi-Maskawa) matrix is the 3×3 unitary matrix that
+relates quark mass eigenstates to weak interaction eigenstates. Its unitarity
+is a precision test of the three-generation Standard Model: any deviation
+would signal new physics (e.g., a fourth generation or non-standard currents).
+
+The Jarlskog invariant J is the unique rephasing-invariant measure of CP
+violation. J > 0 is the necessary and sufficient condition for CP violation
+in the Standard Model, which is in turn necessary for baryogenesis — explaining
+why the universe contains more matter than antimatter.
+
+## References
+
+- PDG 2024: Workman et al., PTEP 2022, 083C01
+- Cabibbo, Phys. Rev. Lett. 10, 531 (1963)
+- Kobayashi & Maskawa, Prog. Theor. Phys. 49, 652 (1973)
+- Jarlskog, Phys. Rev. Lett. 55, 1039 (1985)
+-/
+
+import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.Falsifiability
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+namespace PhysProof
+
+/-! ## CKM matrix element measurements -/
+
+/-- CKM matrix element |V_ud| from superallowed nuclear beta decays.
+    |V_ud| = 0.97435 ± 0.00016.
+    This is the most precisely measured CKM element and dominates
+    the first-row unitarity test.
+    Reference: PDG 2024. -/
+def ckm_vud : Measurement where
+  experimentName := "|V_ud| from superallowed beta decays"
+  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi := "10.1093/ptep/ptac097"
+  year := 2024
+  value := 97435 / 100000 -- 0.97435
+  uncertainty := 16 / 100000 -- ± 0.00016
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- CKM matrix element |V_us| from kaon semileptonic decays.
+    |V_us| = 0.22500 ± 0.00067.
+    This is the Cabibbo angle sin(θ_C) ≈ 0.225, the original
+    mixing parameter discovered by Cabibbo in 1963.
+    Reference: PDG 2024. -/
+def ckm_vus : Measurement where
+  experimentName := "|V_us| from kaon decays"
+  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi := "10.1093/ptep/ptac097"
+  year := 2024
+  value := 22500 / 100000 -- 0.22500
+  uncertainty := 67 / 100000 -- ± 0.00067
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- CKM matrix element |V_cb| from inclusive and exclusive B meson decays.
+    |V_cb| = 0.04182 ± 0.00085.
+    This element controls b→c transitions and is key to
+    B-physics phenomenology.
+    Reference: PDG 2024. -/
+def ckm_vcb : Measurement where
+  experimentName := "|V_cb| from B meson decays"
+  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi := "10.1093/ptep/ptac097"
+  year := 2024
+  value := 4182 / 100000 -- 0.04182
+  uncertainty := 85 / 100000 -- ± 0.00085
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Jarlskog invariant J = (3.08 ± 0.15) × 10⁻⁵.
+    This is the unique rephasing-invariant measure of CP violation
+    in the Standard Model. J > 0 is necessary and sufficient for
+    CP violation, which is in turn necessary for baryogenesis.
+    Reference: PDG 2024. -/
+def jarlskog_invariant : Measurement where
+  experimentName := "Jarlskog invariant J"
+  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi := "10.1093/ptep/ptac097"
+  year := 2024
+  value := 308 / 10000000 -- 3.08 × 10⁻⁵
+  uncertainty := 15 / 10000000 -- ± 0.15 × 10⁻⁵
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## Derived measurement: first-row unitarity -/
+
+/-- Derived measurement: |V_ud|² + |V_us|² for the first-row unitarity test.
+    Computed value: (97435/100000)² + (22500/100000)² = 9998194225/10000000000
+    ≈ 0.9998. With |V_ub|² ≈ 1.5 × 10⁻⁵ included, the full sum ≈ 1.0000.
+    Uncertainty propagated approximately. -/
+def ckm_row1_sum_sq : Measurement where
+  experimentName := "CKM first row unitarity |V_ud|² + |V_us|²"
+  source := "derived from PDG 2024"
+  doi := "10.1093/ptep/ptac097"
+  year := 2024
+  value := (97435 / 100000) ^ 2 + (22500 / 100000) ^ 2
+  uncertainty := 4 / 10000 -- propagated uncertainty (approximate)
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## CKM hierarchy -/
+
+/-- The Cabibbo hierarchy: |V_ud| > |V_us| > |V_cb|.
+    The CKM matrix is approximately diagonal, with off-diagonal elements
+    suppressed by powers of the Cabibbo angle λ ≈ 0.225:
+    |V_us| ~ λ, |V_cb| ~ λ², |V_ub| ~ λ³. -/
+theorem ckm_hierarchy :
+    (ckm_vcb.value : ℝ) < ckm_vus.value ∧
+    (ckm_vus.value : ℝ) < ckm_vud.value := by
+  constructor
+  · simp [ckm_vcb, ckm_vus]; norm_num
+  · simp [ckm_vus, ckm_vud]; norm_num
+
+/-! ## First-row unitarity -/
+
+/-- First-row CKM unitarity check: |V_ud|² + |V_us|² ∈ [0.998, 1.001].
+    The full first row satisfies |V_ud|² + |V_us|² + |V_ub|² = 1 exactly
+    if the CKM matrix is unitary. Since |V_ub| ≈ 0.00382 contributes only
+    ~1.5 × 10⁻⁵, the partial sum is already very close to 1. -/
+theorem ckm_unitarity_row1 :
+    (ckm_row1_sum_sq.value : ℝ) ∈ Set.Icc (998/1000 : ℝ) (1001/1000) := by
+  simp [ckm_row1_sum_sq]
+  constructor <;> norm_num
+
+/-! ## CP violation: Jarlskog invariant -/
+
+/-- CP violation exists: J > 0.
+    The Jarlskog invariant is strictly positive, confirming that the
+    Standard Model violates CP symmetry. This is a necessary condition
+    for baryogenesis via the CKM mechanism. -/
+theorem jarlskog_positive :
+    (0 : ℝ) < (jarlskog_invariant.value : ℝ) := by
+  simp [jarlskog_invariant]
+
+/-- CP violation is suppressed: J < 10⁻⁴.
+    While J > 0 means CP is violated, its smallness (J ≈ 3 × 10⁻⁵)
+    means the violation is highly suppressed. This suppression is why
+    Standard Model baryogenesis is insufficient to explain the observed
+    matter-antimatter asymmetry — BSM CP violation is likely needed. -/
+theorem jarlskog_small :
+    (jarlskog_invariant.value : ℝ) < 1 / 10000 := by
+  simp [jarlskog_invariant]; norm_num
+
+/-! ## Falsification: CP-conserving theories -/
+
+/-- Falsification of theories with no CP violation.
+    Any theory predicting J < 10⁻⁷ (essentially zero CP violation)
+    is falsified by the PDG measurement J = (3.08 ± 0.15) × 10⁻⁵,
+    since the lower bound of the measurement interval is
+    J - δJ = 2.93 × 10⁻⁵ >> 10⁻⁷. -/
+theorem cp_conserving_falsified :
+    ¬ (jarlskog_invariant.consistentWith (Set.Icc (0 : ℝ) (1 / 10000000))) := by
+  rw [Measurement.consistentWith_Icc_iff]
+  push_neg
+  intro _
+  simp [jarlskog_invariant]; norm_num
+
+/-- End-to-end falsification: any theory predicting CP conservation
+    (J in [0, 10⁻⁷]) is falsified by the Jarlskog measurement. -/
+theorem cp_conservation_falsified_by_jarlskog (T : Prop)
+    (hT : T → jarlskog_invariant.consistentWith (Set.Icc (0 : ℝ) (1 / 10000000))) :
+    ¬ T :=
+  Measurement.falsifies hT cp_conserving_falsified
+
+/-! ## TestablePrediction instance -/
+
+/-- Phantom type for the CKM unitarity test. -/
+inductive CKMUnitarityTest : Type
+
+/-- The CKM unitarity test: |V_ud|² + |V_us|² should be in [0.99, 1.01].
+    A deviation from this range would signal physics beyond three generations
+    (e.g., a fourth quark generation or non-standard charged currents). -/
+noncomputable instance : TestablePrediction CKMUnitarityTest where
+  theoreticalBound := Set.Icc (99/100) (101/100)
+  measurement := ckm_row1_sum_sq
+
+/-- The CKM first-row unitarity test is consistent with the Standard Model. -/
+theorem ckmUnitarityTest_consistent :
+    TestablePrediction.isConsistent (alpha := CKMUnitarityTest) := by
+  change ckm_row1_sum_sq.consistentWith (Set.Icc (99/100) (101/100))
+  apply Measurement.consistentWith_Icc
+  · simp [ckm_row1_sum_sq]; norm_num
+  · simp [ckm_row1_sum_sq]; norm_num
+
+/-! ## Type checks -/
+
+#check ckm_vud
+#check ckm_vus
+#check ckm_vcb
+#check jarlskog_invariant
+#check ckm_row1_sum_sq
+#check ckm_hierarchy
+#check ckm_unitarity_row1
+#check jarlskog_positive
+#check jarlskog_small
+#check cp_conserving_falsified
+#check cp_conservation_falsified_by_jarlskog
+#check CKMUnitarityTest
+#check ckmUnitarityTest_consistent
+
+end PhysProof

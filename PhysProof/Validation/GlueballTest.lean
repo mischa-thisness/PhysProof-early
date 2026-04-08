@@ -116,6 +116,7 @@ The experimental candidate is f₀(1710), observed at CERN and other facilities.
   Phys. Rev. D 62, 054503.
 -/
 
+import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 
 set_option autoImplicit false
@@ -256,6 +257,43 @@ theorem pionMassTest_consistent :
   · simp [pion_mass_pdg]; norm_num
   · simp [pion_mass_pdg]; norm_num
 
+/-! ## Interval disjointness: glueball mass hierarchy is rigorous -/
+
+/-- The scalar (0++) and tensor (2++) glueball intervals are disjoint.
+    0++ upper: 1.760, 2++ lower: 2.360. Gap = 0.600 GeV.
+    This is the rigorous version of mass_hierarchy — not just central values. -/
+theorem glueball_0pp_2pp_disjoint :
+    glueball_0pp.disjointFrom glueball_2pp := by
+  apply Measurement.disjointFrom_of_upper_lt_lower
+  simp [glueball_0pp, glueball_2pp]; norm_num
+
+/-- The tensor (2++) and pseudoscalar (0-+) glueball intervals are disjoint.
+    2++ upper: 2.420, 0-+ lower: 2.525. Gap = 0.105 GeV. -/
+theorem glueball_2pp_0mp_disjoint :
+    glueball_2pp.disjointFrom glueball_0mp := by
+  apply Measurement.disjointFrom_of_upper_lt_lower
+  simp [glueball_2pp, glueball_0mp]; norm_num
+
+/-! ## Falsification chains -/
+
+/-- Any theory predicting a massless gluon spectrum (no confinement, no mass gap)
+    is falsified by the glueball mass measurement. -/
+theorem massless_spectrum_falsified (T : Prop)
+    (hT : T → glueball_0pp.consistentWith (Set.Icc 0 (1/2))) : ¬ T := by
+  apply Measurement.falsifies hT
+  intro hc
+  have := (Measurement.consistentWith_Icc_iff _ _ _).mp hc
+  simp [glueball_0pp] at this; linarith
+
+/-- Any theory predicting the glueball mass gap exceeds 3 GeV is falsified.
+    Some early bag model estimates predicted heavier glueballs. -/
+theorem heavy_glueball_falsified (T : Prop)
+    (hT : T → glueball_0pp.consistentWith (Set.Icc 3 5)) : ¬ T := by
+  apply Measurement.falsifies hT
+  intro hc
+  have := (Measurement.consistentWith_Icc_iff _ _ _).mp hc
+  simp [glueball_0pp] at this; linarith
+
 /-! ## Type checks -/
 
 #check glueball_0pp
@@ -267,6 +305,10 @@ theorem pionMassTest_consistent :
 #check glueball_mass_hierarchy
 #check glueball_string_ratio_consistent
 #check pion_mass_positive
+#check glueball_0pp_2pp_disjoint
+#check glueball_2pp_0mp_disjoint
+#check massless_spectrum_falsified
+#check heavy_glueball_falsified
 #check GlueballMassGapTest
 #check glueballMassGapTest_consistent
 #check PionMassTest

@@ -82,6 +82,7 @@ and cosmological parameters, connecting to our information-theoretic foundations
 - Riess et al., ApJ 934, L7 (2022) — Hubble tension
 -/
 
+import PhysProof.Validation.Falsifiability
 import PhysProof.Validation.TestablePrediction
 
 set_option autoImplicit false
@@ -151,7 +152,7 @@ theorem cmb_temperature_positive :
 
 /-- The Hubble tension: Planck and SH0ES central values differ.
     This is one of the biggest open problems in cosmology. -/
-theorem hubble_tension :
+theorem hubble_tension_central :
     (hubble_planck.value : ℝ) < hubble_shoes.value := by
   simp [hubble_planck, hubble_shoes]; norm_num
 
@@ -160,7 +161,47 @@ theorem dark_energy_dominates :
     (1/2 : ℝ) < (dark_energy_density.value : ℝ) := by
   simp [dark_energy_density]; norm_num
 
-/-! ## TestablePrediction instance -/
+/-! ## Hubble tension: formal interval disjointness -/
+
+/-- The Hubble tension as interval disjointness: Planck and SH0ES measurement
+    intervals do not overlap. This is the rigorous statement — not just that
+    central values differ, but that the entire uncertainty bands are separated.
+
+    Planck: [66.82, 67.90], SH0ES: [72.00, 74.08]. Gap = 72.00 - 67.90 = 4.10.
+    This is a >4σ discrepancy, one of the biggest open problems in cosmology. -/
+theorem hubble_tension_disjoint :
+    hubble_planck.disjointFrom hubble_shoes := by
+  apply Measurement.disjointFrom_of_upper_lt_lower
+  simp [hubble_planck, hubble_shoes]; norm_num
+
+/-- No single value of H₀ can lie within both measurement intervals.
+    This means Planck and SH0ES cannot both be correct under any common
+    cosmological model — at least one measurement or model must be revised. -/
+theorem hubble_no_common_value :
+    ¬∃ x : ℝ, x ∈ hubble_planck.interval ∧ x ∈ hubble_shoes.interval :=
+  Measurement.no_common_value_of_disjoint _ _ hubble_tension_disjoint
+
+/-! ## Falsification chains -/
+
+/-- A steady-state universe predicts no CMB (no Big Bang → no relic radiation).
+    Any theory predicting T_CMB = 0 (or very small) is falsified. -/
+theorem steady_state_falsified (T : Prop)
+    (hT : T → cmb_temperature.consistentWith (Set.Icc 0 (1/2))) : ¬ T := by
+  apply Measurement.falsifies hT
+  intro hc
+  have := (Measurement.consistentWith_Icc_iff _ _ _).mp hc
+  simp [cmb_temperature] at this; linarith
+
+/-- Any cosmological model that resolves the Hubble tension by predicting
+    H₀ ∈ [69, 71] (splitting the difference) is inconsistent with the
+    Planck CMB measurement. -/
+theorem compromise_h0_inconsistent_with_planck :
+    ¬ (hubble_planck.consistentWith (Set.Icc 69 71)) := by
+  intro hc
+  have := (Measurement.consistentWith_Icc_iff _ _ _).mp hc
+  simp [hubble_planck] at this; linarith
+
+/-! ## Additional TestablePrediction instances -/
 
 inductive CMBTemperatureTest : Type
 
@@ -177,14 +218,52 @@ theorem cmbTemperatureTest_consistent :
   · simp [cmb_temperature]; norm_num
   · simp [cmb_temperature]; norm_num
 
+inductive HubblePlanckTest : Type
+
+/-- Planck H₀ test: concordance cosmology predicts H₀ ∈ [60, 75]. -/
+noncomputable instance : TestablePrediction HubblePlanckTest where
+  theoreticalBound := Set.Icc 60 75
+  measurement := hubble_planck
+
+theorem hubblePlanckTest_consistent :
+    TestablePrediction.isConsistent (alpha := HubblePlanckTest) := by
+  change hubble_planck.consistentWith (Set.Icc 60 75)
+  apply Measurement.consistentWith_Icc
+  · simp [hubble_planck]; norm_num
+  · simp [hubble_planck]; norm_num
+
+inductive DarkEnergyTest : Type
+
+/-- Dark energy test: Ω_Λ should be in [0.5, 0.8] per ΛCDM. -/
+noncomputable instance : TestablePrediction DarkEnergyTest where
+  theoreticalBound := Set.Icc (1/2) (4/5)
+  measurement := dark_energy_density
+
+theorem darkEnergyTest_consistent :
+    TestablePrediction.isConsistent (alpha := DarkEnergyTest) := by
+  change dark_energy_density.consistentWith (Set.Icc (1/2) (4/5))
+  apply Measurement.consistentWith_Icc
+  · simp [dark_energy_density]; norm_num
+  · simp [dark_energy_density]; norm_num
+
+/-! ## Type checks -/
+
 #check cmb_temperature
 #check hubble_planck
 #check hubble_shoes
 #check dark_energy_density
 #check cmb_temperature_positive
-#check hubble_tension
+#check hubble_tension_central
+#check hubble_tension_disjoint
+#check hubble_no_common_value
 #check dark_energy_dominates
+#check steady_state_falsified
+#check compromise_h0_inconsistent_with_planck
 #check CMBTemperatureTest
 #check cmbTemperatureTest_consistent
+#check HubblePlanckTest
+#check hubblePlanckTest_consistent
+#check DarkEnergyTest
+#check darkEnergyTest_consistent
 
 end PhysProof

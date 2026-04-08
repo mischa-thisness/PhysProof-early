@@ -105,12 +105,65 @@ theorem Measurement.consistentWith_mono {m : Measurement} {B1 B2 : Set ℝ}
     m.consistentWith B2 :=
   Set.Subset.trans h hsub
 
+/-! ### Interval disjointness -/
+
+/-- Two measurements are disjoint if their uncertainty intervals do not overlap.
+
+    ## Physics context
+    If two measurements of the same observable are disjoint, they are mutually
+    inconsistent — at least one experimental determination is wrong, or there
+    is new physics (e.g., the Hubble tension). Formally, the intervals
+    [v₁-u₁, v₁+u₁] and [v₂-u₂, v₂+u₂] have empty intersection.
+
+    ## Mathematical content
+    Since both intervals are Icc (closed), disjointness requires one interval's
+    upper bound to be strictly less than the other's lower bound. -/
+noncomputable def Measurement.disjointFrom (m₁ m₂ : Measurement) : Prop :=
+  Disjoint m₁.interval m₂.interval
+
+/-- Two measurements are disjoint if the upper bound of one is below the lower
+    bound of the other. This is the workhorse: to show two measurements are
+    inconsistent, prove `v₁ + u₁ < v₂ - u₂` (or vice versa).
+
+    Reduces to a single rational inequality closable by `norm_num`. -/
+theorem Measurement.disjointFrom_of_upper_lt_lower (m₁ m₂ : Measurement)
+    (h : (m₁.value : ℝ) + m₁.uncertainty < (m₂.value : ℝ) - m₂.uncertainty) :
+    m₁.disjointFrom m₂ := by
+  rw [Measurement.disjointFrom, Set.disjoint_iff]
+  intro x ⟨hx₁, hx₂⟩
+  simp [Measurement.interval, Set.mem_Icc] at hx₁ hx₂
+  linarith
+
+/-- Symmetric variant: disjoint if the second measurement's upper bound is below
+    the first's lower bound. -/
+theorem Measurement.disjointFrom_of_upper_lt_lower' (m₁ m₂ : Measurement)
+    (h : (m₂.value : ℝ) + m₂.uncertainty < (m₁.value : ℝ) - m₁.uncertainty) :
+    m₁.disjointFrom m₂ := by
+  rw [Measurement.disjointFrom, Set.disjoint_iff]
+  intro x ⟨hx₁, hx₂⟩
+  simp [Measurement.interval, Set.mem_Icc] at hx₁ hx₂
+  linarith
+
+/-- Two disjoint measurements cannot both be consistent with any Icc bound
+    that fits inside their gap. This captures "no common model" — no single
+    theoretical value can explain both measurements simultaneously. -/
+theorem Measurement.no_common_value_of_disjoint (m₁ m₂ : Measurement)
+    (hd : m₁.disjointFrom m₂) :
+    ¬∃ x : ℝ, x ∈ m₁.interval ∧ x ∈ m₂.interval := by
+  intro ⟨x, hx₁, hx₂⟩
+  have := Set.disjoint_iff.mp hd (Set.mem_inter hx₁ hx₂)
+  exact this
+
 /-! ### Type checks -/
 
 #check Measurement.consistentWith
 #check Measurement.consistentWith_Icc_iff
 #check Measurement.consistentWith_Icc
 #check Measurement.consistentWith_mono
+#check Measurement.disjointFrom
+#check Measurement.disjointFrom_of_upper_lt_lower
+#check Measurement.disjointFrom_of_upper_lt_lower'
+#check Measurement.no_common_value_of_disjoint
 
 /-! ### Examples -/
 

@@ -1,0 +1,217 @@
+/- @dashboard
+id: lamb_shift_test
+label: Hydrogen Lamb Shift Validation
+phase: 10
+difficulty: easy
+blocks:
+blockedBy: measurement, consistency, testable_prediction, falsifiability
+desc: Classic proof of QED radiative corrections -- hydrogen 2S-2P energy splitting
+relevance: The Lamb shift (Lundeen & Pipkin 1981) measures the 2S_{1/2} - 2P_{1/2} energy splitting in hydrogen at 1057.845 +- 0.009 MHz. This nonzero shift, first observed by Lamb and Retherford in 1947, was the experimental impetus for renormalized QED. The Dirac equation predicts zero splitting (2S and 2P are degenerate), so the measured shift directly falsifies naive Dirac theory and validates QED radiative corrections (vacuum polarization + electron self-energy).
+ref: Lundeen & Pipkin (1981), Eides et al. (2001)
+url: https://doi.org/10.1103/PhysRevLett.46.232
+integrity: 100
+findings: 0
+contagion: 0
+---
+/- @experiment
+- name: lamb_shift_2s_2p
+  display_name: "Hydrogen 2S-2P Lamb shift (Lundeen & Pipkin 1981)"
+  lean_def: lamb_shift_2s_2p
+  value: 1057.845
+  uncertainty: 0.009
+  unit: "MHz"
+  theory_bound: "[1050, 1065]"
+  theory_bound_name: "QED prediction window"
+  pass: true
+  reference: "Lundeen & Pipkin, PRL 46, 232 (1981)"
+  doi: "10.1103/PhysRevLett.46.232"
+  year: 1981
+  lab: "Harvard"
+- name: lamb_shift_qed_prediction
+  display_name: "Lamb shift QED prediction (Eides et al. 2001)"
+  lean_def: lamb_shift_qed_prediction
+  value: 1057.833
+  uncertainty: 0.004
+  unit: "MHz"
+  theory_bound: "[1050, 1065]"
+  theory_bound_name: "QED prediction window"
+  pass: true
+  reference: "Eides et al., Phys. Rep. 342, 63 (2001)"
+  doi: "10.1016/S0370-1573(00)00077-6"
+  year: 2001
+  lab: "Theory"
+-/
+# Hydrogen Lamb Shift Validation
+
+The Lamb shift is the energy difference between the 2S_{1/2} and 2P_{1/2}
+levels of hydrogen. The Dirac equation predicts these levels are exactly
+degenerate (zero splitting). The nonzero shift, first measured by Lamb and
+Retherford in 1947, provided the crucial experimental evidence for QED
+radiative corrections and motivated the development of renormalization.
+
+## Main definitions
+
+- `lamb_shift_2s_2p`         : E(2S) - E(2P) = 1057.845 +- 0.009 MHz (Lundeen & Pipkin 1981)
+- `lamb_shift_qed_prediction` : QED prediction = 1057.833 +- 0.004 MHz (Eides et al. 2001)
+
+## Main results
+
+- `lamb_shift_positive`            : the shift is positive (2S above 2P)
+- `lamb_shift_consistent_with_qed` : measured and predicted 1-sigma intervals overlap
+- `lamb_shift_falsifies_dirac`     : Dirac theory (zero shift) is falsified
+- `lambShiftTest_consistent`       : TestablePrediction instance is consistent
+
+## Physics context
+
+The Lamb shift arises from two QED effects:
+1. **Electron self-energy:** the electron interacts with its own virtual photon
+   cloud, shifting the 2S level up by ~1010 MHz.
+2. **Vacuum polarization:** virtual electron-positron pairs screen the nuclear
+   charge, shifting the 2P level up by ~27 MHz.
+The net effect is a ~1058 MHz upward shift of 2S relative to 2P.
+
+The measurement by Lundeen & Pipkin (1981) using separated oscillatory fields
+remains one of the most precise determinations. The QED prediction by Eides et al.
+(2001) includes all known radiative, recoil, and nuclear structure corrections.
+
+## References
+
+- Lamb, W.E. & Retherford, R.C. PR 72, 241 (1947)
+- Lundeen, S.R. & Pipkin, F.M. PRL 46, 232 (1981)
+- Eides, M.I. et al. Phys. Rep. 342, 63-261 (2001)
+-/
+
+import PhysProof.Validation.Falsifiability
+import PhysProof.Validation.TestablePrediction
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+namespace PhysProof
+
+/-! ## Experimental data -/
+
+/-- Lundeen & Pipkin (PRL 46, 232, 1981) measure the hydrogen Lamb shift
+    E(2S_{1/2}) - E(2P_{1/2}) = 1057.845 +- 0.009 MHz using the separated
+    oscillatory field method. This is one of the most precise determinations
+    of the classic QED radiative correction. -/
+def lamb_shift_2s_2p : Measurement where
+  experimentName := "Hydrogen 2S-2P Lamb shift (Lundeen & Pipkin 1981)"
+  source := "Lundeen & Pipkin, PRL 46, 232 (1981)"
+  doi := "10.1103/PhysRevLett.46.232"
+  year := 1981
+  value := 1057845 / 1000       -- 1057.845 MHz
+  uncertainty := 9 / 1000       -- +- 0.009 MHz
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.energy  -- frequency units (MHz), proportional to energy via E = hf
+
+/-- Eides et al. (Phys. Rep. 342, 63, 2001) compute the QED prediction for the
+    hydrogen Lamb shift including all known corrections: self-energy, vacuum
+    polarization, recoil, and nuclear structure effects. The result
+    1057.833 +- 0.004 MHz is the state-of-the-art theoretical prediction. -/
+def lamb_shift_qed_prediction : Measurement where
+  experimentName := "Lamb shift QED prediction (Eides et al. 2001)"
+  source := "Eides et al., Phys. Rep. 342, 63 (2001)"
+  doi := "10.1016/S0370-1573(00)00077-6"
+  year := 2001
+  value := 1057833 / 1000       -- 1057.833 MHz
+  uncertainty := 4 / 1000       -- +- 0.004 MHz
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.energy
+
+/-! ## Key results -/
+
+/-- The Lamb shift is positive: 2S_{1/2} lies ABOVE 2P_{1/2}. This is because
+    the electron self-energy correction (~1010 MHz upward for 2S) dominates
+    vacuum polarization (~27 MHz upward for 2P). The Dirac equation predicts
+    these levels are degenerate. -/
+theorem lamb_shift_positive :
+    (0 : ℝ) < (lamb_shift_2s_2p.value : ℝ) - lamb_shift_2s_2p.uncertainty := by
+  simp [lamb_shift_2s_2p]; norm_num
+
+/-- The measured Lamb shift and QED prediction are consistent: their 1-sigma
+    intervals overlap. The measured interval is [1057.836, 1057.854] MHz and the
+    QED interval is [1057.829, 1057.837] MHz. The overlap is [1057.836, 1057.837],
+    a narrow but nonzero region confirming agreement.
+
+    Formally: QED upper (1057837/1000) > measured lower (1057836/1000). -/
+theorem lamb_shift_consistent_with_qed :
+    ¬ (lamb_shift_2s_2p.disjointFrom lamb_shift_qed_prediction) := by
+  intro hd
+  -- The intervals overlap at x = 1057836/1000 (the measured lower bound)
+  -- measured interval: [1057836/1000, 1057854/1000]
+  -- QED interval: [1057829/1000, 1057837/1000]
+  -- 1057836/1000 is in both intervals
+  have hm : (1057836 / 1000 : ℝ) ∈ lamb_shift_2s_2p.interval := by
+    simp [Measurement.interval, lamb_shift_2s_2p]
+    constructor <;> norm_num
+  have hq : (1057836 / 1000 : ℝ) ∈ lamb_shift_qed_prediction.interval := by
+    simp [Measurement.interval, lamb_shift_qed_prediction]
+    constructor <;> norm_num
+  exact Measurement.no_common_value_of_disjoint _ _ hd ⟨1057836 / 1000, hm, hq⟩
+
+/-- Both measurements are consistent with a wide QED prediction window
+    [1050, 1065] MHz. -/
+theorem lamb_shift_in_qed_window :
+    lamb_shift_2s_2p.consistentWith (Set.Icc 1050 1065) := by
+  apply Measurement.consistentWith_Icc
+  · simp [lamb_shift_2s_2p]; norm_num
+  · simp [lamb_shift_2s_2p]; norm_num
+
+/-- The QED prediction also falls within the same window. -/
+theorem lamb_shift_qed_in_window :
+    lamb_shift_qed_prediction.consistentWith (Set.Icc 1050 1065) := by
+  apply Measurement.consistentWith_Icc
+  · simp [lamb_shift_qed_prediction]; norm_num
+  · simp [lamb_shift_qed_prediction]; norm_num
+
+/-! ## Falsification -/
+
+/-- The Dirac equation predicts zero Lamb shift (2S and 2P are degenerate).
+    Any theory predicting the shift lies in [0, 1] MHz — i.e., essentially
+    no radiative corrections — is falsified by the measured ~1058 MHz shift.
+    The measured lower bound 1057.836 MHz is vastly above 1 MHz. -/
+theorem lamb_shift_falsifies_dirac :
+    ¬ (lamb_shift_2s_2p.consistentWith (Set.Icc (0 : ℝ) 1)) := by
+  rw [Measurement.consistentWith_Icc_iff]
+  push_neg
+  intro _
+  simp [lamb_shift_2s_2p]; norm_num
+
+/-- Any theory T predicting no Lamb shift (shift in [0, 1] MHz) is falsified. -/
+theorem dirac_degeneracy_falsified (T : Prop)
+    (hT : T → lamb_shift_2s_2p.consistentWith (Set.Icc (0 : ℝ) 1)) : ¬ T :=
+  Measurement.falsifies hT lamb_shift_falsifies_dirac
+
+/-! ## TestablePrediction instance -/
+
+/-- Phantom type identifying the hydrogen Lamb shift test. -/
+inductive LambShiftTest : Type
+
+/-- The Lamb shift test: measured splitting compared against the QED prediction
+    window [1050, 1065] MHz. This is a conservative window — the QED prediction
+    is 1057.833 MHz, and the window spans +- ~8 MHz around the prediction. -/
+noncomputable instance : TestablePrediction LambShiftTest where
+  theoreticalBound := Set.Icc 1050 1065
+  measurement := lamb_shift_2s_2p
+
+/-- The Lamb shift prediction is consistent: the measurement falls within
+    the QED prediction window. -/
+theorem lambShiftTest_consistent :
+    TestablePrediction.isConsistent (alpha := LambShiftTest) :=
+  lamb_shift_in_qed_window
+
+/-! ## Type checks -/
+
+#check lamb_shift_2s_2p
+#check lamb_shift_qed_prediction
+#check lamb_shift_positive
+#check lamb_shift_consistent_with_qed
+#check lamb_shift_in_qed_window
+#check lamb_shift_qed_in_window
+#check lamb_shift_falsifies_dirac
+#check dirac_degeneracy_falsified
+#check LambShiftTest
+#check lambShiftTest_consistent
+
+end PhysProof

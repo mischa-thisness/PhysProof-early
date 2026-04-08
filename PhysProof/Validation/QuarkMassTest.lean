@@ -1,0 +1,308 @@
+/- @dashboard
+id: quark_mass_test
+label: Quark Mass Spectrum
+phase: 4
+difficulty: easy
+blocks: ym_mass_gap
+blockedBy: measurement, consistency, testable_prediction
+desc: PDG quark masses — mass hierarchy and isospin breaking ratios
+relevance: The quark mass hierarchy (m_u < m_d < m_s << m_c < m_b) is a fundamental input to QCD and the mass gap problem. The light quark masses determine the pion mass via chiral perturbation theory, while the up-down mass difference drives isospin breaking. The non-zero up quark mass rules out the classic strong CP solution.
+ref: PDG 2024, Workman et al.
+url: https://pdg.lbl.gov/2024/reviews/rpp2024-rev-quark-masses.pdf
+integrity: 100
+findings: 0
+contagion: 0
+---
+/- @experiment
+- name: up_quark_mass
+  display_name: "Up quark mass m_u (PDG 2024)"
+  lean_def: up_quark_mass
+  value: 2.16
+  uncertainty: 0.07
+  unit: "MeV"
+  theory_bound: "[1, 5]"
+  theory_bound_name: "PDG allowed range"
+  pass: true
+  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "PDG"
+- name: down_quark_mass
+  display_name: "Down quark mass m_d (PDG 2024)"
+  lean_def: down_quark_mass
+  value: 4.70
+  uncertainty: 0.07
+  unit: "MeV"
+  theory_bound: "[3, 7]"
+  theory_bound_name: "PDG allowed range"
+  pass: true
+  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "PDG"
+- name: strange_quark_mass
+  display_name: "Strange quark mass m_s (PDG 2024)"
+  lean_def: strange_quark_mass
+  value: 93.5
+  uncertainty: 0.8
+  unit: "MeV"
+  theory_bound: "[80, 120]"
+  theory_bound_name: "PDG allowed range"
+  pass: true
+  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "PDG"
+- name: charm_quark_mass
+  display_name: "Charm quark mass m_c (PDG 2024)"
+  lean_def: charm_quark_mass
+  value: 1.273
+  uncertainty: 0.004
+  unit: "GeV"
+  theory_bound: "[1, 2]"
+  theory_bound_name: "PDG allowed range"
+  pass: true
+  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "PDG"
+- name: bottom_quark_mass
+  display_name: "Bottom quark mass m_b (PDG 2024)"
+  lean_def: bottom_quark_mass
+  value: 4.183
+  uncertainty: 0.007
+  unit: "GeV"
+  theory_bound: "[4, 5]"
+  theory_bound_name: "PDG allowed range"
+  pass: true
+  reference: "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi: "10.1093/ptep/ptac097"
+  year: 2024
+  lab: "PDG"
+-/
+# Quark Mass Spectrum Validation
+
+PDG 2024 quark masses — the building blocks of QCD. Encodes all five
+measurable quark masses (top is excluded as it decays before hadronizing)
+and proves the mass hierarchy, isospin breaking ratios, and falsification
+of the massless up quark hypothesis.
+
+## Main definitions
+
+- `up_quark_mass`      : m_u = 2.16 ± 0.07 MeV
+- `down_quark_mass`    : m_d = 4.70 ± 0.07 MeV
+- `strange_quark_mass` : m_s = 93.5 ± 0.8 MeV
+- `charm_quark_mass`   : m_c = 1.273 ± 0.004 GeV
+- `bottom_quark_mass`  : m_b = 4.183 ± 0.007 GeV
+
+## Physics context
+
+The quark mass hierarchy m_u < m_d < m_s << m_c < m_b is fundamental to
+the Standard Model. The light quark masses (u, d, s) determine hadron
+spectroscopy via chiral perturbation theory, while the heavy quarks (c, b)
+are described by HQET. The non-zero up quark mass rules out the classic
+Kaplan-Manohar solution to the strong CP problem (which required m_u = 0).
+
+## References
+
+- PDG 2024: Workman et al., PTEP 2022, 083C01
+- doi: 10.1093/ptep/ptac097
+-/
+
+import PhysProof.Validation.TestablePrediction
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+namespace PhysProof
+
+/-! ## Quark mass measurements from PDG 2024 -/
+
+/-- Up quark mass in the MS-bar scheme at 2 GeV.
+    m_u = 2.16 ± 0.07 MeV.
+    Reference: PDG 2024. -/
+def up_quark_mass : Measurement where
+  experimentName := "Up quark mass m_u (MS-bar, 2 GeV)"
+  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi := "10.1093/ptep/ptac097"
+  year := 2024
+  value := 216 / 100 -- 2.16 MeV
+  uncertainty := 7 / 100 -- ± 0.07 MeV
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.energy
+
+/-- Down quark mass in the MS-bar scheme at 2 GeV.
+    m_d = 4.70 ± 0.07 MeV.
+    Reference: PDG 2024. -/
+def down_quark_mass : Measurement where
+  experimentName := "Down quark mass m_d (MS-bar, 2 GeV)"
+  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi := "10.1093/ptep/ptac097"
+  year := 2024
+  value := 470 / 100 -- 4.70 MeV
+  uncertainty := 7 / 100 -- ± 0.07 MeV
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.energy
+
+/-- Strange quark mass in the MS-bar scheme at 2 GeV.
+    m_s = 93.5 ± 0.8 MeV.
+    Reference: PDG 2024. -/
+def strange_quark_mass : Measurement where
+  experimentName := "Strange quark mass m_s (MS-bar, 2 GeV)"
+  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi := "10.1093/ptep/ptac097"
+  year := 2024
+  value := 935 / 10 -- 93.5 MeV
+  uncertainty := 8 / 10 -- ± 0.8 MeV
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.energy
+
+/-- Charm quark mass in the MS-bar scheme at m_c.
+    m_c = 1.273 ± 0.004 GeV.
+    Reference: PDG 2024. -/
+def charm_quark_mass : Measurement where
+  experimentName := "Charm quark mass m_c (MS-bar)"
+  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi := "10.1093/ptep/ptac097"
+  year := 2024
+  value := 1273 / 1000 -- 1.273 GeV
+  uncertainty := 4 / 1000 -- ± 0.004 GeV
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.energy
+
+/-- Bottom quark mass in the MS-bar scheme at m_b.
+    m_b = 4.183 ± 0.007 GeV.
+    Reference: PDG 2024. -/
+def bottom_quark_mass : Measurement where
+  experimentName := "Bottom quark mass m_b (MS-bar)"
+  source := "PDG 2024, Workman et al. (PTEP 2022, 083C01)"
+  doi := "10.1093/ptep/ptac097"
+  year := 2024
+  value := 4183 / 1000 -- 4.183 GeV
+  uncertainty := 7 / 1000 -- ± 0.007 GeV
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.energy
+
+/-! ## Mass hierarchy theorems -/
+
+/-- Light quark mass hierarchy: m_u < m_d < m_s (central values, in MeV).
+    This hierarchy determines hadron spectroscopy and isospin breaking. -/
+theorem quark_mass_hierarchy :
+    (up_quark_mass.value : ℝ) < down_quark_mass.value ∧
+    (down_quark_mass.value : ℝ) < strange_quark_mass.value := by
+  constructor
+  · simp [up_quark_mass, down_quark_mass]; norm_num
+  · simp [down_quark_mass, strange_quark_mass]; norm_num
+
+/-- Heavy quark mass hierarchy: m_c < m_b (central values, in GeV).
+    Both are measured in the MS-bar scheme at their respective scales. -/
+theorem heavy_quark_hierarchy :
+    (charm_quark_mass.value : ℝ) < bottom_quark_mass.value := by
+  simp [charm_quark_mass, bottom_quark_mass]; norm_num
+
+/-- The light-heavy quark gap: m_s (in MeV) << m_c (in GeV).
+    Since 93.5 MeV = 0.0935 GeV < 1.273 GeV, the gap is enormous.
+    Here we compare the raw rational values: m_s = 93.5 (MeV) and
+    m_c = 1.273 (GeV). Since 93.5 > 1.273 as bare numbers, we instead
+    express the physical content: m_s/1000 < m_c (converting MeV to GeV). -/
+theorem light_heavy_gap :
+    (strange_quark_mass.value : ℝ) / 1000 < charm_quark_mass.value := by
+  simp [strange_quark_mass, charm_quark_mass]; norm_num
+
+/-! ## Isospin breaking ratios -/
+
+/-- The down-to-up quark mass ratio m_d/m_u is in [1.8, 2.8].
+    The central value 4.70/2.16 ≈ 2.176 measures isospin breaking
+    in the Standard Model. This ratio determines the neutron-proton
+    mass difference and is a key input to chiral perturbation theory. -/
+theorem up_down_mass_ratio :
+    (down_quark_mass.value : ℝ) / up_quark_mass.value ∈ Set.Icc (18/10 : ℝ) (28/10) := by
+  simp [down_quark_mass, up_quark_mass]
+  constructor <;> norm_num
+
+/-- The strange-to-average-light quark mass ratio m_s / ((m_u + m_d)/2)
+    is in [25, 30]. The central value 93.5/3.43 ≈ 27.26 is a prediction
+    of chiral perturbation theory (Leutwyler's ratio ~27.3). This ratio
+    controls the SU(3) flavor symmetry breaking pattern. -/
+theorem strange_to_light_ratio :
+    (strange_quark_mass.value : ℝ) / ((up_quark_mass.value + down_quark_mass.value) / 2) ∈
+    Set.Icc (25 : ℝ) 30 := by
+  simp [strange_quark_mass, up_quark_mass, down_quark_mass]
+  constructor <;> norm_num
+
+/-! ## Falsification: massless up quark hypothesis -/
+
+/-- The up quark mass is strictly positive even accounting for uncertainty.
+    m_u - δm_u = 2.16 - 0.07 = 2.09 MeV > 0.
+    This falsifies any theory predicting m_u = 0 (the old "massless up quark"
+    solution to the strong CP problem proposed by Kaplan and Manohar). -/
+theorem up_quark_mass_nonzero :
+    (0 : ℝ) < (up_quark_mass.value : ℝ) - up_quark_mass.uncertainty := by
+  simp [up_quark_mass]; norm_num
+
+/-- The massless up quark hypothesis is falsified: the measurement interval
+    [2.09, 2.23] MeV does not contain 0, so any theory requiring m_u = 0
+    is inconsistent with PDG data. -/
+theorem massless_up_quark_falsified :
+    ¬ (up_quark_mass.consistentWith (Set.Icc (-1/10 : ℝ) (1/10))) := by
+  rw [Measurement.consistentWith_Icc_iff]
+  push_neg
+  intro _
+  simp [up_quark_mass]; norm_num
+
+/-! ## TestablePrediction instances -/
+
+/-- Phantom type for the up quark mass test. -/
+inductive UpQuarkMassTest : Type
+
+/-- The up quark mass test: PDG predicts m_u in [1, 5] MeV.
+    The theoretical bound encompasses the full PDG allowed range. -/
+noncomputable instance : TestablePrediction UpQuarkMassTest where
+  theoreticalBound := Set.Icc 1 5
+  measurement := up_quark_mass
+
+/-- The up quark mass is consistent with the PDG allowed range [1, 5] MeV. -/
+theorem upQuarkMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := UpQuarkMassTest) := by
+  change up_quark_mass.consistentWith (Set.Icc 1 5)
+  apply Measurement.consistentWith_Icc
+  · simp [up_quark_mass]; norm_num
+  · simp [up_quark_mass]; norm_num
+
+/-- Phantom type for the bottom quark mass test. -/
+inductive BottomQuarkMassTest : Type
+
+/-- The bottom quark mass test: m_b should be in [4, 5] GeV.
+    This range encompasses the PDG allowed region. -/
+noncomputable instance : TestablePrediction BottomQuarkMassTest where
+  theoreticalBound := Set.Icc 4 5
+  measurement := bottom_quark_mass
+
+/-- The bottom quark mass is consistent with the [4, 5] GeV range. -/
+theorem bottomQuarkMassTest_consistent :
+    TestablePrediction.isConsistent (alpha := BottomQuarkMassTest) := by
+  change bottom_quark_mass.consistentWith (Set.Icc 4 5)
+  apply Measurement.consistentWith_Icc
+  · simp [bottom_quark_mass]; norm_num
+  · simp [bottom_quark_mass]; norm_num
+
+/-! ## Type checks -/
+
+#check up_quark_mass
+#check down_quark_mass
+#check strange_quark_mass
+#check charm_quark_mass
+#check bottom_quark_mass
+#check quark_mass_hierarchy
+#check heavy_quark_hierarchy
+#check light_heavy_gap
+#check up_down_mass_ratio
+#check strange_to_light_ratio
+#check up_quark_mass_nonzero
+#check massless_up_quark_falsified
+#check UpQuarkMassTest
+#check upQuarkMassTest_consistent
+#check BottomQuarkMassTest
+#check bottomQuarkMassTest_consistent
+
+end PhysProof

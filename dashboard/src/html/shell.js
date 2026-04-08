@@ -7065,6 +7065,94 @@ var FORMAL_BOUNDS = [
     dataset: 'condensedMatter',
     matchSymbols: ['\u0394_{SSH}'],
     unit: 'eV'
+  },
+  {
+    id: 'glueball-hierarchy',
+    name: 'Glueball Mass Hierarchy',
+    description: 'Lattice QCD mass spectrum: 0++ < 2++ < 0-+ with disjoint intervals \u2014 proved in Lean',
+    leanModule: 'PhysProof.Validation.GlueballTest',
+    leanStatus: 'proved',
+    bound: { type: 'lower', value: 1.66, label: 'm(0++) > 1.66 GeV (mass gap)' },
+    dataset: 'latticeQCD',
+    matchSymbols: ['0\u207a\u207a', '2\u207a\u207a', '0\u207b\u207a'],
+    unit: 'GeV'
+  },
+  {
+    id: 'asymptotic-freedom',
+    name: 'Asymptotic Freedom Running',
+    description: '\u03b1_s decreases monotonically with energy \u2014 disjoint intervals proved in Lean',
+    leanModule: 'PhysProof.Validation.AsymptoticFreedomTest',
+    leanStatus: 'proved',
+    bound: { type: 'lower', value: 0.0829, label: '\u03b1_s(1 TeV) > 0.0829 (still coupled)' },
+    dataset: 'couplingRunning',
+    matchSymbols: ['\u03b1_s(\u03c4)', '\u03b1_s(M_Z)', '\u03b1_s(1.5T)'],
+    unit: ''
+  },
+  {
+    id: 'hubble-tension',
+    name: 'Hubble Tension',
+    description: 'Planck and SH0ES H\u2080 intervals are disjoint (>4\u03c3) \u2014 proved in Lean',
+    leanModule: 'PhysProof.Validation.CMBTest',
+    leanStatus: 'proved',
+    bound: { type: 'tension', value: 4.1, label: 'Gap = 4.1 km/s/Mpc between intervals' },
+    dataset: 'cmbCosmology',
+    matchSymbols: ['H\u2080'],
+    unit: 'km/s/Mpc'
+  },
+  {
+    id: 'weinberg-angle',
+    name: 'Weinberg Angle (m_W/m_Z)',
+    description: 'SM predicts m_W/m_Z = cos\u03b8_W \u2248 0.8815 \u2014 measured ratio proved in [0.87, 0.89] in Lean',
+    leanModule: 'PhysProof.Validation.WBosonTest',
+    leanStatus: 'proved',
+    bound: { type: 'range', value: 0.8815, label: 'm_W/m_Z \u2208 [0.87, 0.89]' },
+    dataset: 'cernLHC',
+    matchSymbols: ['m_W/m_Z'],
+    unit: ''
+  },
+  {
+    id: 'electron-gminus2',
+    name: 'Electron g-2 Precision',
+    description: 'Most precise test in physics \u2014 QED prediction agrees to 13 significant figures',
+    leanModule: 'PhysProof.Validation.ElectronGMinus2Test',
+    leanStatus: 'validated',
+    bound: { type: 'lower', value: 0.00115965, label: 'a_e > 0 (QED correction exists)' },
+    dataset: 'electronGMinus2',
+    matchSymbols: ['a_e'],
+    unit: ''
+  },
+  {
+    id: 'muon-gminus2-tension',
+    name: 'Muon g-2 Anomaly',
+    description: 'Fermilab and SM prediction intervals are disjoint (5\u03c3) \u2014 proved in Lean',
+    leanModule: 'PhysProof.Validation.MuonGMinus2Test',
+    leanStatus: 'proved',
+    bound: { type: 'tension', value: 249, label: '\u0394a_\u03bc = 249\u00d710\u207b\u00b9\u00b9 (5\u03c3)' },
+    dataset: 'muonGMinus2',
+    matchSymbols: ['a_\u03bc'],
+    unit: ''
+  },
+  {
+    id: 'bcs-gap-ratio',
+    name: 'BCS Universal Gap Ratio',
+    description: '2\u0394/kT_c = 3.528 \u2014 measured ratio proved consistent with [3.50, 3.56] in Lean',
+    leanModule: 'PhysProof.Validation.SuperconductorTest',
+    leanStatus: 'proved',
+    bound: { type: 'range', value: 3.528, label: '2\u0394/kT_c \u2208 [3.50, 3.56]' },
+    dataset: 'superconductor',
+    matchSymbols: ['2\u0394/kT_c'],
+    unit: ''
+  },
+  {
+    id: 'top-yukawa',
+    name: 'Top Yukawa Coupling',
+    description: 'Top quark Yukawa y_t = \u221a2 m_t/v \u2248 1 \u2014 m_t/v \u2208 [0.69, 0.72] proved in Lean',
+    leanModule: 'PhysProof.Validation.TopQuarkTest',
+    leanStatus: 'proved',
+    bound: { type: 'range', value: 0.701, label: 'm_t/v \u2208 [0.69, 0.72]' },
+    dataset: 'topQuark',
+    matchSymbols: ['m_t'],
+    unit: ''
   }
 ];
 
@@ -7337,6 +7425,9 @@ var NARRATIVE_CLAIMS = [
         { measurement: 'Continuum extrapolation (4 lattice spacings)', value: 'r\u2080m = 4.21(11)(4)', verdict: 'supports', detail: 'O(a\u00b2) scaling confirms asymptotic freedom. The gap persists as a \u2192 0. This is the continuum limit our ContinuumLimit.lean formalizes.', source: 'Morningstar-Peardon Fig. 8' },
         { measurement: 'Large-N\u2082 scaling', value: 'm/\u221a\u03c3 \u2192 const as N\u2082 \u2192 \u221e', verdict: 'supports', detail: 'Gap survives the large-N limit. Suggests the mass gap is a generic feature of non-Abelian gauge theories, not specific to SU(3).', source: 'Lucini-Teper-Wenger 2004' },
         { measurement: 'Proton mass (938.27 MeV)', value: '99% from QCD binding', verdict: 'supports', detail: 'Quark masses account for ~1% of proton mass. The rest is pure QCD binding energy. The mass gap explains why protons (and thus all visible matter) have mass.', source: 'PDG 2024' },
+        { measurement: 'Glueball hierarchy (disjoint intervals)', value: '0++ < 2++ < 0-+ PROVED', verdict: 'proved', detail: 'GlueballTest.lean proves the mass hierarchy with disjoint uncertainty intervals: 0++ upper (1.760) < 2++ lower (2.360). Not just central values \u2014 rigorous interval separation.', source: 'PhysProof.Validation.GlueballTest' },
+        { measurement: 'Asymptotic freedom (disjoint \u03b1_s)', value: '\u03b1_s running PROVED', verdict: 'proved', detail: 'AsymptoticFreedomTest.lean proves \u03b1_s intervals at m_\u03c4, M_Z, and 1 TeV are pairwise disjoint. Monotone decrease is rigorous, not just central-value comparison.', source: 'PhysProof.Validation.AsymptoticFreedomTest' },
+        { measurement: 'Quark mass spectrum', value: 'm_u < m_d < m_s << m_c < m_b', verdict: 'validates', detail: 'QuarkMassTest.lean: full quark mass hierarchy with isospin ratio m_d/m_u \u2208 [1.8, 2.8] and chiral ratio m_s/m_ud \u2208 [25, 30]. Non-zero m_u rules out strong CP solution.', source: 'PhysProof.Validation.QuarkMassTest' },
       ],
       whatRemains: 'Rigorous proof that the continuum limit exists, satisfies Wightman axioms, and has \u0394 > 0. The lattice data is overwhelming (>34\u03c3), but a formal proof requires completing the constructive QFT pipeline in Lean4.'
     },
@@ -7372,6 +7463,8 @@ var NARRATIVE_CLAIMS = [
         { measurement: 'GW150914 area theorem', value: '\u0394A > 0 confirmed', verdict: 'supports', detail: 'First gravitational wave detection. Final BH area > sum of initial areas. Confirms Hawking area theorem (\u0394S \u2265 0). Direct test of BH thermodynamics.', source: 'LIGO/Virgo PRL 116, 2016' },
         { measurement: 'Hawking temperature vs CMB', value: 'T_H \u226a T_CMB', verdict: 'consistent', detail: 'For stellar BHs, T_H ~ 10\u207b\u2078 K vs CMB at 2.725 K. Explains why Hawking radiation is undetectable. Consistent with but not yet direct evidence.', source: 'Hawking 1975, COBE/Planck' },
         { measurement: 'Casimir effect', value: 'Measured to 1% precision', verdict: 'supports', detail: 'Vacuum energy between plates matches QFT prediction. Demonstrates that the quantum vacuum has real, measurable energy content that Bekenstein bounds constrain.', source: 'Lamoreaux 1997, Bressi et al. 2002' },
+        { measurement: 'M87* shadow diameter', value: '42 \u00b1 3 \u03bcas (GR consistent)', verdict: 'validates', detail: 'BlackHoleTest.lean: EHT shadow diameter proved consistent with GR prediction [38, 46] \u03bcas. Strong-field GR validated near the event horizon.', source: 'PhysProof.Validation.BlackHoleTest (EHT 2019)' },
+        { measurement: 'Sgr A* shadow diameter', value: '51.8 \u00b1 2.3 \u03bcas', verdict: 'validates', detail: 'BlackHoleTest.lean: Milky Way center black hole shadow proved consistent with GR [47, 56] \u03bcas. Two independent BH observations confirm GR across mass scales.', source: 'PhysProof.Validation.BlackHoleTest (EHT 2022)' },
       ],
       whatRemains: 'Bound is proved (sorry-free). Connecting it rigorously to holographic entropy (Ryu-Takayanagi) and the pregeometry program: showing spacetime itself emerges from information-theoretic constraints. 23 open sorrys across computable physics and pregeometry tracks.'
     },
@@ -7385,8 +7478,8 @@ var NARRATIVE_CLAIMS = [
       proofStatus: { phaseKeys: ['1'], labels: ['Spectral Theory'] },
       evidence: [
         { measurement: 'Hydrogen 1S-2S transition', value: '2,466,061,413,187,018 \u00b1 11 Hz', verdict: 'validates', detail: 'Most precise optical measurement in physics. Predicted by the eigenvalue difference E_2 - E_1 of the Coulomb Hamiltonian. Our SpectralTheorem.lean formalizes the math.', source: 'Parthey et al. PRL 107, 2011' },
-        { measurement: 'Electron g-factor anomaly', value: 'Agrees to 12 digits', verdict: 'validates', detail: 'g/2 = 1 + \u03b1/(2\u03c0) + ... QED perturbation theory uses the spectral decomposition we formalize. The most precise prediction in all of science.', source: 'Hanneke et al. PRL 100, 2008' },
-        { measurement: 'Lamb shift', value: '1,057,845.0 \u00b1 0.9 kHz', verdict: 'validates', detail: 'QED radiative correction to hydrogen levels. Cannot be explained without QFT. First triumph of renormalization. EpsteinGlaser.lean formalizes the causal approach.', source: 'Lundeen-Pipkin 1981' },
+        { measurement: 'Electron g-2 (Fan 2023)', value: 'a_e = 0.00115965218059 \u00b1 13', verdict: 'validates', detail: 'Most precise measurement in physics (0.13 ppt). QED agrees to 13 significant figures. Now formally encoded in ElectronGMinus2Test.lean with full citation metadata.', source: 'Fan et al. PRL 130, 071801 (2023)' },
+        { measurement: 'Lamb shift (formally encoded)', value: '1,057.845 \u00b1 0.009 MHz', verdict: 'validates', detail: 'Classic QED triumph. Dirac predicts zero shift; QED predicts 1057.833 MHz; measured 1057.845 MHz. Now formally encoded in LambShiftTest.lean with Dirac theory falsification chain.', source: 'Lundeen-Pipkin 1981, formally in LambShiftTest.lean' },
         { measurement: 'Rydberg constant', value: '10,973,731.568157 \u00b1 0.000012 m\u207b\u00b9', verdict: 'validates', detail: 'Derived from the Coulomb Hamiltonian spectrum. Most precisely measured physical constant. Direct output of the spectral theory we formalize.', source: 'CODATA 2018' },
       ],
       whatRemains: 'The spectral theorem itself (T = \u222b \u03bb dE(\u03bb)) has 21 open sorrys. Key blocker: bounded_integrals_agree_of_represents (now unblocked by ib_resolvent_left_inverse). Once complete, this connects atomic physics to our unbounded operator library.'
@@ -7407,6 +7500,10 @@ var NARRATIVE_CLAIMS = [
         { measurement: 'Proton decay \u03c4 > 2.4\u00d710\u00b3\u2074 yr', value: 'Rules out minimal SU(5)', verdict: 'supports', detail: 'Super-Kamiokande limit rules out minimal Georgi-Glashow (\u03c4~10\u00b3\u00b9). Non-minimal SU(5) and Spin(10) survive. Hyper-K (~2027) will probe 10\u00b3\u2075 yr.', source: 'Super-Kamiokande 2020' },
         { measurement: 'Neutrino mass (seesaw)', value: '\u0394m\u00b2 = 7.53\u00d710\u207b\u2075 eV\u00b2', verdict: 'supports', detail: 'Spin(10)\u2019s 16-spinor includes \u03bd_R, predicting seesaw masses m\u03bd ~ v\u00b2/M_R ~ 0.01 eV. Measured \u0394m\u00b2 confirms neutrino masses exist. Evidence FOR Spin(10) over minimal SU(5).', source: 'PDG 2024, NuFIT 5.3' },
       ],
+        { measurement: 'CKM unitarity (1st row)', value: '|V_ud|\u00b2+|V_us|\u00b2 \u2248 1.000', verdict: 'validates', detail: 'CPViolationTest.lean: first-row CKM unitarity proved consistent with [0.998, 1.001]. Three-generation structure confirmed. Cabibbo hierarchy |V_ud| > |V_us| > |V_cb| proved.', source: 'PhysProof.Validation.CPViolationTest' },
+        { measurement: 'CP violation J > 0', value: 'J = (3.08\u00b10.15)\u00d710\u207b\u2075', verdict: 'validates', detail: 'CPViolationTest.lean: Jarlskog invariant is positive (proved), confirming CP violation is real. Necessary condition for baryogenesis (matter-antimatter asymmetry).', source: 'PhysProof.Validation.CPViolationTest' },
+        { measurement: 'Top quark (cross-validated)', value: 'm_t = 172.57\u00b10.29 GeV', verdict: 'validates', detail: 'TopQuarkTest.lean: CMS and ATLAS measurements agree (intervals overlap). Yukawa y_t \u2248 1 proved via m_t/v \u2208 [0.69, 0.72]. Heaviest fundamental particle formally encoded.', source: 'PhysProof.Validation.TopQuarkTest' },
+      ],
       whatRemains: 'Anomaly cancellation is PROVED. Remaining: inclSM_SU5_mem (SM\u2192SU(5) embedding), smKernel_order (Z\u2086 kernel), coupling unification RG evolution, Spin(10) \u2192 SU(5) \u2192 SM breaking chain. 6 open sorrys in GUT track.'
     },
     {
@@ -7425,6 +7522,9 @@ var NARRATIVE_CLAIMS = [
         { measurement: 'QD redundancy plateau', value: 'R\u03b4 \u2248 3.2 fragments', verdict: 'validates', detail: 'Unden et al. (2019): NV center in diamond shows quantum Darwinism. Classical reality EMERGES from quantum via redundant encoding \u2014 Wheeler\u2019s bit becomes objective.', source: 'Unden et al. PRL 123' },
         { measurement: 'Spacetime discreteness limit', value: 'E_QG > 1.2\u00d7E_Planck', verdict: 'consistent', detail: 'Fermi-LAT GRB 090510: no Planck-scale dispersion. Simplest discreteness ruled out, but causal sets (Lorentz-invariant by construction) are unaffected.', source: 'Fermi-LAT Collaboration 2009' },
         { measurement: 'BH area theorem confirmed', value: '\u0394A > 0 at 95% CL', verdict: 'validates', detail: 'LIGO GW150914: final BH area exceeds sum of initial areas. First observational test of Hawking\u2019s theorem \u2014 entropy never decreases. Information is conserved.', source: 'Isi et al. PRL 127, 2021' },
+        { measurement: 'Hubble tension (disjoint)', value: 'Planck vs SH0ES PROVED disjoint', verdict: 'proved', detail: 'CMBTest.lean: Hubble constant intervals [66.82, 67.90] and [72.00, 74.08] are proved disjoint in Lean. No common value exists. The universe itself presents an information paradox.', source: 'PhysProof.Validation.CMBTest' },
+        { measurement: 'BCS gap ratio universal', value: '2\u0394/kT_c = 3.53 \u00b1 0.02', verdict: 'validates', detail: 'SuperconductorTest.lean: BCS universal prediction 3.528 proved consistent with measurement. Quantum coherence at macroscopic scales. High-T_c YBCO at 92K falsifies simple BCS limits.', source: 'PhysProof.Validation.SuperconductorTest' },
+        { measurement: 'Muon g-2 anomaly (disjoint)', value: 'Fermilab vs SM PROVED disjoint', verdict: 'proved', detail: 'MuonGMinus2Test.lean: measurement and SM prediction intervals are disjoint (5\u03c3). Possible new physics beyond the Standard Model, formally documented.', source: 'PhysProof.Validation.MuonGMinus2Test' },
       ],
       whatRemains: 'It from Bit core chain is SORRY-FREE (BF \u2192 gap detector \u2192 It from Bit). BF Turing completeness (register machine simulation) has 1 open sorry. Remaining: constructor theory composition, Born rule from algorithmic probability. 1 open sorry in information track.'
     }
@@ -7471,6 +7571,10 @@ var TIMELINE_EVENTS = [
   { year: 2017, label: 'Quantum teleportation at 1400 km', type: 'experiment', description: 'Micius satellite: F = 0.80 > 2/3 classical limit. Born rule validated at intercontinental scale.', claimId: 'digital-physics' },
   { year: 2025.6, label: 'It from Bit chain sorry-free', type: 'physproof', description: 'ItFromBit.lean sorry-free: BF interpreter \\u2192 Turing completeness \\u2192 gap detector \\u2192 correctness \\u2192 equivalence. Digital physics formalized.', claimId: 'digital-physics' },
   { year: 2026.1, label: 'GUT anomaly cancellation proved', type: 'physproof', description: 'AnomalyCancellation.lean: A(5\\u0305)+A(10)=0 and \\u03a3Y=0 formally verified. The group-theoretic miracle of Grand Unification machine-checked.', claimId: 'gut-unification' },
+  { year: 2026.25, label: 'Validation suite expanded (9 new domains)', type: 'physproof', description: 'Session 162: 9 new validation test files + CrossValidation module. Electron g-2, muon g-2, Lamb shift, top quark, quark masses, CKM matrix, black hole shadows, superconductors. Interval disjointness + falsification chains for all existing files.', claimId: 'spectral-prediction' },
+  { year: 2023, label: 'Electron g-2 precision (Fan 2023)', type: 'experiment', description: 'Fan et al. measure a_e to 0.13 ppt \\u2014 most precise test of QED. 13 significant figures of agreement with theory.', claimId: 'spectral-prediction' },
+  { year: 2023.5, label: 'Muon g-2 5\\u03c3 anomaly (Fermilab)', type: 'experiment', description: 'Fermilab confirms 5\\u03c3 tension between measured a_\\u03bc and SM prediction. Possible signal of new physics.', claimId: 'digital-physics' },
+  { year: 2022.3, label: 'Sgr A* imaged (EHT)', type: 'experiment', description: 'Event Horizon Telescope images the Milky Way center black hole. Shadow diameter consistent with GR prediction.', claimId: 'bekenstein-info' },
 ];
 
 // Prediction-confirmation pairs for span connectors

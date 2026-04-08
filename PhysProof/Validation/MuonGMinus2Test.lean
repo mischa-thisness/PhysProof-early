@@ -1,0 +1,198 @@
+/- @dashboard
+id: muon_gminus2_test
+label: Muon g-2 Anomaly
+phase: 10
+difficulty: easy
+blocks:
+blockedBy: measurement, consistency, testable_prediction, falsifiability
+desc: Muon anomalous magnetic moment -- 5σ tension between Fermilab measurement and SM prediction
+relevance: The muon g-2 anomaly (Fermilab 2023) shows a 5σ discrepancy with the Standard Model prediction, potentially indicating new physics beyond the SM. The measurement tests loop-level QFT predictions at the ~0.4 ppm level, probing virtual contributions from all SM particles and possibly undiscovered ones.
+ref: Fermilab Muon g-2 Collaboration (2023), Aoyama et al. (2020)
+url: https://doi.org/10.1103/PhysRevLett.131.161802
+integrity: 100
+findings: 0
+contagion: 0
+---
+/- @experiment
+- name: muon_amu_fnal
+  display_name: "Muon anomalous magnetic moment (Fermilab 2023)"
+  lean_def: muon_amu_fnal
+  value: 0.00116592059
+  uncertainty: 0.00000000022
+  unit: "dimensionless"
+  theory_bound: "[0.00116, 0.00117]"
+  theory_bound_name: "SM QED scale"
+  pass: true
+  reference: "Fermilab Muon g-2 Collaboration, PRL 131, 161802 (2023)"
+  doi: "10.1103/PhysRevLett.131.161802"
+  year: 2023
+  lab: "Fermilab"
+- name: muon_amu_sm
+  display_name: "Muon a_mu SM prediction (Aoyama et al. 2020)"
+  lean_def: muon_amu_sm
+  value: 0.00116591810
+  uncertainty: 0.00000000043
+  unit: "dimensionless"
+  theory_bound: "[0.00116, 0.00117]"
+  theory_bound_name: "SM QED scale"
+  pass: true
+  reference: "Aoyama et al., Phys. Rep. 887, 1 (2020)"
+  doi: "10.1016/j.physrep.2020.07.006"
+  year: 2020
+  lab: "Theory (White Paper)"
+-/
+# Muon g-2 Anomaly Validation
+
+The muon anomalous magnetic moment a_mu is one of the most precisely measured
+quantities in particle physics. The Fermilab Muon g-2 experiment (2023) measures
+a_mu = 116592059(22) x 10^{-11}, while the Standard Model prediction from the
+2020 Theory White Paper gives a_mu = 116591810(43) x 10^{-11}. The 1-sigma
+intervals are DISJOINT, indicating a ~5 sigma tension and possible new physics.
+
+## Main definitions
+
+- `muon_amu_fnal`  : a_mu = 116592059 x 10^{-11} +- 22 x 10^{-11} (Fermilab 2023)
+- `muon_amu_sm`    : a_mu = 116591810 x 10^{-11} +- 43 x 10^{-11} (SM prediction)
+
+## Main results
+
+- `muon_amu_positive`                 : the measured a_mu is positive
+- `muon_gminus2_tension`              : FNAL and SM intervals are disjoint
+- `muon_amu_consistent_with_qed_scale` : a_mu lies in the QED order-of-magnitude range
+- `classical_amu_zero_falsified`       : any theory predicting a_mu in [0, 0.001] is falsified
+- `muonGMinus2Test_consistent`        : testable prediction consistency
+
+## References
+
+- Fermilab Muon g-2 Collaboration, PRL 131, 161802 (2023)
+- Aoyama et al., Phys. Rep. 887, 1 (2020)
+-/
+
+import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.Falsifiability
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+namespace PhysProof
+
+/-! ## Experimental data -/
+
+/-- Muon anomalous magnetic moment from Fermilab Muon g-2 experiment.
+    a_mu = 116592059(22) x 10^{-11}.
+    Reference: Fermilab Muon g-2 Collaboration, PRL 131, 161802 (2023). -/
+def muon_amu_fnal : Measurement where
+  experimentName := "Muon anomalous magnetic moment (Fermilab 2023)"
+  source := "Fermilab Muon g-2 Collaboration, PRL 131, 161802 (2023)"
+  doi := "10.1103/PhysRevLett.131.161802"
+  year := 2023
+  value := 116592059 / 100000000000 -- 1.16592059 x 10^{-3}
+  uncertainty := 22 / 100000000000  -- 2.2 x 10^{-10}
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- Muon anomalous magnetic moment Standard Model prediction.
+    a_mu = 116591810(43) x 10^{-11}.
+    Reference: Aoyama et al., Phys. Rep. 887, 1 (2020). -/
+def muon_amu_sm : Measurement where
+  experimentName := "Muon a_mu SM prediction (Theory White Paper)"
+  source := "Aoyama et al., Phys. Rep. 887, 1 (2020)"
+  doi := "10.1016/j.physrep.2020.07.006"
+  year := 2020
+  value := 116591810 / 100000000000 -- 1.16591810 x 10^{-3}
+  uncertainty := 43 / 100000000000  -- 4.3 x 10^{-10}
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-! ## Basic properties -/
+
+/-- The measured muon anomalous magnetic moment is positive.
+    a_mu > 0 is expected from QED: the leading contribution is the
+    Schwinger term alpha/(2*pi) ~ 0.00116. -/
+theorem muon_amu_positive :
+    (0 : ℝ) < (muon_amu_fnal.value : ℝ) - muon_amu_fnal.uncertainty := by
+  simp [muon_amu_fnal]; norm_num
+
+/-! ## Tension between experiment and SM prediction -/
+
+/-- The Fermilab measurement and SM prediction intervals are DISJOINT.
+
+    FNAL interval: [116592037, 116592081] x 10^{-11}
+    SM interval:   [116591767, 116591853] x 10^{-11}
+
+    The SM upper bound (116591853) is strictly below the FNAL lower bound
+    (116592037), so the 1-sigma intervals do not overlap. This is the formal
+    statement of the muon g-2 anomaly.
+
+    Proof: SM.value + SM.uncertainty = 116591853/100000000000
+           FNAL.value - FNAL.uncertainty = 116592037/100000000000
+           116591853 < 116592037, so the intervals are disjoint. -/
+theorem muon_gminus2_tension : muon_amu_sm.disjointFrom muon_amu_fnal :=
+  Measurement.disjointFrom_of_upper_lt_lower muon_amu_sm muon_amu_fnal
+    (by simp [muon_amu_sm, muon_amu_fnal]; norm_num)
+
+/-! ## QED scale consistency -/
+
+/-- The measured a_mu is consistent with the QED order-of-magnitude range [0.001, 0.002].
+    The leading QED contribution is the Schwinger term alpha/(2*pi) ~ 0.00116,
+    so a_mu should be of order 10^{-3}. -/
+theorem muon_amu_consistent_with_qed_scale :
+    muon_amu_fnal.consistentWith (Set.Icc (1/1000 : ℝ) (2/1000)) := by
+  apply Measurement.consistentWith_Icc
+  · simp [muon_amu_fnal]; norm_num
+  · simp [muon_amu_fnal]; norm_num
+
+/-! ## Falsification -/
+
+/-- Classical electrodynamics predicts a_mu = 0 (the Dirac value). Any theory
+    predicting a_mu in [0, 0.001] is falsified by the Fermilab measurement,
+    since the lower bound of the measurement interval is
+    116592037/100000000000 ~ 0.00117 > 0.001. -/
+theorem classical_amu_zero_violates :
+    ¬ (muon_amu_fnal.consistentWith (Set.Icc (0 : ℝ) (1/1000))) := by
+  intro hc
+  have := (Measurement.consistentWith_Icc_iff muon_amu_fnal 0 (1/1000)).mp hc
+  simp [muon_amu_fnal] at this
+  linarith [this.2]
+
+/-- Any theory T predicting a_mu in [0, 0.001] (i.e., classical electrodynamics
+    or any theory that misses loop corrections) is falsified by the Fermilab data. -/
+theorem classical_amu_zero_falsified (T : Prop)
+    (hT : T → muon_amu_fnal.consistentWith (Set.Icc (0 : ℝ) (1 / 1000))) : ¬ T :=
+  Measurement.falsifies hT classical_amu_zero_violates
+
+/-! ## TestablePrediction instance -/
+
+/-- Phantom type for the muon g-2 testable prediction. -/
+inductive MuonGMinus2Test : Type
+
+/-- The muon g-2 test: SM predicts a_mu in the QED-scale window [0.00116, 0.00117].
+    This is a narrow window around the SM prediction, testing whether the
+    measurement is in the right ballpark for QED. -/
+noncomputable instance : TestablePrediction MuonGMinus2Test where
+  theoreticalBound := Set.Icc (116/100000 : ℝ) (117/100000)
+  measurement := muon_amu_fnal
+
+/-- The muon g-2 measurement is consistent with the SM-scale window.
+    FNAL interval [116592037, 116592081] x 10^{-11} lies within
+    [0.00116, 0.00117] = [116/100000, 117/100000]. -/
+theorem muonGMinus2Test_consistent :
+    TestablePrediction.isConsistent (alpha := MuonGMinus2Test) := by
+  change muon_amu_fnal.consistentWith (Set.Icc (116/100000 : ℝ) (117/100000))
+  apply Measurement.consistentWith_Icc
+  · simp [muon_amu_fnal]; norm_num
+  · simp [muon_amu_fnal]; norm_num
+
+/-! ## Type checks -/
+
+#check muon_amu_fnal
+#check muon_amu_sm
+#check muon_amu_positive
+#check muon_gminus2_tension
+#check muon_amu_consistent_with_qed_scale
+#check classical_amu_zero_violates
+#check classical_amu_zero_falsified
+#check MuonGMinus2Test
+#check muonGMinus2Test_consistent
+
+end PhysProof

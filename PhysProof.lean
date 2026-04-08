@@ -31,6 +31,15 @@ import PhysProof.Validation.LandauerTest
 import PhysProof.Validation.TeleportationTest
 import PhysProof.Validation.CasimirQHETest
 import PhysProof.Validation.ConstructiveQFTTest
+import PhysProof.Validation.QuarkMassTest
+import PhysProof.Validation.CPViolationTest
+import PhysProof.Validation.ElectronGMinus2Test
+import PhysProof.Validation.LambShiftTest
+import PhysProof.Validation.MuonGMinus2Test
+import PhysProof.Validation.TopQuarkTest
+import PhysProof.Validation.BlackHoleTest
+import PhysProof.Validation.SuperconductorTest
+import PhysProof.Validation.CrossValidation
 
 -- Algebra: Lie Groups & Representation Theory
 import PhysProof.Algebra.LieGroup.MatrixLieGroup

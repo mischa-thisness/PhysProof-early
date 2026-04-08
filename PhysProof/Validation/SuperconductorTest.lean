@@ -1,0 +1,271 @@
+/- @dashboard
+id: superconductor_test
+label: Superconductor BCS Validation
+phase: 10
+difficulty: easy
+blocks:
+blockedBy: measurement, consistency, testable_prediction, falsifiability
+desc: BCS gap ratio and critical temperatures — quantum macroscopic coherence
+relevance: The BCS universal gap ratio 2Δ/kT_c = 3.528 is one of the most successful predictions in condensed matter physics, analogous to the Tsirelson bound in quantum information. High-Tc superconductors (YBCO at 92 K) falsify simple BCS limits, demonstrating that quantum coherence persists to surprisingly high temperatures. Connects to our condensed matter validation suite.
+ref: BCS (1957), Townsend & Sutton (1961), Wu et al. (1987)
+url: https://en.wikipedia.org/wiki/BCS_theory
+integrity: 100
+findings: 0
+contagion: 0
+---
+/- @experiment
+- name: bcs_gap_ratio
+  display_name: "BCS gap ratio 2Delta/kT_c (conventional)"
+  lean_def: bcs_gap_ratio
+  value: 3.53
+  uncertainty: 0.02
+  unit: "dimensionless"
+  theory_bound: "[3.50, 3.56]"
+  theory_bound_name: "BCS universal prediction 3.528"
+  pass: true
+  reference: "Townsend & Sutton, Proc. R. Soc. A 264, 119 (1961)"
+  doi: "10.1098/rspa.1961.0189"
+  year: 1961
+  lab: "Various"
+- name: london_penetration_al
+  display_name: "London penetration depth (aluminum)"
+  lean_def: london_penetration_al
+  value: 50
+  uncertainty: 5
+  unit: "nm"
+  theory_bound: "[30, 70]"
+  theory_bound_name: "BCS/London theory"
+  pass: true
+  reference: "Tinkham, Introduction to Superconductivity (2004)"
+  doi: "10.1007/b97452"
+  year: 2004
+  lab: "Various"
+- name: nb_critical_temp
+  display_name: "Niobium critical temperature T_c"
+  lean_def: nb_critical_temp
+  value: 9.25
+  uncertainty: 0.02
+  unit: "K"
+  theory_bound: "[9, 10]"
+  theory_bound_name: "BCS conventional range"
+  pass: true
+  reference: "PDG/CRC Handbook"
+  doi: ""
+  year: 2024
+  lab: "Various"
+- name: ybco_critical_temp
+  display_name: "YBCO critical temperature T_c"
+  lean_def: ybco_critical_temp
+  value: 92
+  uncertainty: 1
+  unit: "K"
+  theory_bound: "[85, 100]"
+  theory_bound_name: "High-Tc cuprate range"
+  pass: true
+  reference: "Wu et al., PRL 58, 908 (1987)"
+  doi: "10.1103/PhysRevLett.58.908"
+  year: 1987
+  lab: "University of Houston"
+-/
+# Superconductor BCS Validation
+
+BCS gap ratio and critical temperature measurements for conventional and
+high-Tc superconductors, testing quantum macroscopic coherence.
+
+## Main definitions
+
+- `bcs_gap_ratio`       : 2Delta/(k_B T_c) = 3.53 +- 0.02 (universal BCS prediction)
+- `london_penetration_al` : lambda_L = 50 +- 5 nm (aluminum London penetration depth)
+- `nb_critical_temp`    : T_c = 9.25 +- 0.02 K (niobium, highest elemental T_c)
+- `ybco_critical_temp`  : T_c = 92 +- 1 K (YBCO, high-Tc above liquid nitrogen)
+
+## Main results
+
+- `bcs_gap_ratio_consistent`     : gap ratio in BCS prediction window [3.50, 3.56]
+- `bcs_gap_ratio_near_universal` : ratio value in [3.50, 3.56]
+- `nb_is_conventional`           : Nb T_c in [9, 10] K
+- `ybco_above_nitrogen`          : YBCO T_c > 77 K (liquid nitrogen boiling point)
+- `ybco_exceeds_bcs_limit`       : falsify simple BCS limit T_c < 40 K
+- `high_tc_low_tc_disjoint`      : Nb and YBCO temperature intervals are disjoint
+- `bcsGapRatioTest_consistent`   : TestablePrediction consistency
+
+## References
+
+- Bardeen, Cooper, Schrieffer, Phys. Rev. 108, 1175 (1957) — BCS theory
+- Townsend & Sutton, Proc. R. Soc. A 264, 119 (1961) — gap ratio measurement
+- Wu et al., PRL 58, 908 (1987) — YBCO discovery
+- Tinkham, Introduction to Superconductivity (2004)
+-/
+
+import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.Falsifiability
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+
+namespace PhysProof
+
+/-! ## Experimental data -/
+
+/-- BCS gap ratio for conventional superconductors.
+    2Delta/(k_B T_c) = 3.53 +- 0.02. The BCS universal prediction is 3.528 = 2*pi/e^gamma.
+    This is one of the most precisely confirmed predictions in condensed matter physics.
+    Reference: Townsend & Sutton, Proc. R. Soc. A 264, 119 (1961). -/
+def bcs_gap_ratio : Measurement where
+  experimentName := "BCS gap ratio 2Delta/kT_c (conventional)"
+  source := "Townsend & Sutton, Proc. R. Soc. A 264, 119 (1961)"
+  doi := "10.1098/rspa.1961.0189"
+  year := 1961
+  value := 353 / 100 -- 3.53
+  uncertainty := 2 / 100 -- +- 0.02
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- London penetration depth for aluminum.
+    lambda_L = 50 +- 5 nm. Characterizes how deeply magnetic fields penetrate
+    into a superconductor (Meissner effect).
+    Reference: Tinkham, Introduction to Superconductivity (2004). -/
+def london_penetration_al : Measurement where
+  experimentName := "London penetration depth (aluminum)"
+  source := "Tinkham, Introduction to Superconductivity (2004)"
+  doi := "10.1007/b97452"
+  year := 2004
+  value := 50 -- 50 nm
+  uncertainty := 5 -- +- 5 nm
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.length_
+
+/-- Niobium critical temperature.
+    T_c = 9.25 +- 0.02 K. Highest critical temperature among elemental
+    superconductors, widely used in superconducting magnets and SRF cavities.
+    Reference: PDG/CRC Handbook. -/
+def nb_critical_temp : Measurement where
+  experimentName := "Niobium critical temperature T_c"
+  source := "PDG/CRC Handbook"
+  doi := ""
+  year := 2024
+  value := 925 / 100 -- 9.25 K
+  uncertainty := 2 / 100 -- +- 0.02 K
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless -- temperature in K, not in our dimension system
+
+/-- YBCO (YBa2Cu3O7) critical temperature.
+    T_c = 92 +- 1 K. The first superconductor above liquid nitrogen temperature
+    (77 K), revolutionizing the field.
+    Reference: Wu et al., PRL 58, 908 (1987). -/
+def ybco_critical_temp : Measurement where
+  experimentName := "YBCO critical temperature T_c"
+  source := "Wu et al., PRL 58, 908 (1987)"
+  doi := "10.1103/PhysRevLett.58.908"
+  year := 1987
+  value := 92 -- 92 K
+  uncertainty := 1 -- +- 1 K
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless -- temperature in K
+
+/-! ## BCS gap ratio consistency -/
+
+/-- The measured BCS gap ratio is consistent with the theoretical prediction.
+    BCS theory predicts 2Delta/(k_B T_c) = 3.528 for all conventional
+    (weak-coupling) superconductors. The measurement 3.53 +- 0.02 gives
+    interval [3.51, 3.55] which lies within [3.50, 3.56]. -/
+theorem bcs_gap_ratio_consistent :
+    bcs_gap_ratio.consistentWith (Set.Icc (350/100 : ℝ) (356/100)) := by
+  apply Measurement.consistentWith_Icc
+  · simp [bcs_gap_ratio]; norm_num
+  · simp [bcs_gap_ratio]; norm_num
+
+/-- The measured gap ratio value is close to the universal BCS prediction
+    2Delta/kT_c = 3.528. The central value 3.53 lies in [3.50, 3.56]. -/
+theorem bcs_gap_ratio_near_universal :
+    (bcs_gap_ratio.value : ℝ) ∈ Set.Icc (350/100 : ℝ) (356/100) := by
+  simp [bcs_gap_ratio]; norm_num
+
+/-! ## Critical temperature results -/
+
+/-- Niobium is a conventional superconductor: T_c in [9, 10] K.
+    The measurement 9.25 +- 0.02 K gives interval [9.23, 9.27]
+    which lies within [9, 10]. -/
+theorem nb_is_conventional :
+    nb_critical_temp.consistentWith (Set.Icc (9 : ℝ) 10) := by
+  apply Measurement.consistentWith_Icc
+  · simp [nb_critical_temp]; norm_num
+  · simp [nb_critical_temp]; norm_num
+
+/-- YBCO superconducts above liquid nitrogen temperature (77 K).
+    T_c - uncertainty = 92 - 1 = 91 > 77.
+    This means even the lower bound of the measurement interval exceeds 77 K,
+    so YBCO is definitively a high-temperature superconductor. -/
+theorem ybco_above_nitrogen :
+    (ybco_critical_temp.value : ℝ) - ybco_critical_temp.uncertainty > 77 := by
+  simp [ybco_critical_temp]; norm_num
+
+/-! ## Falsification -/
+
+/-- Simple BCS theory predicts T_c < ~40 K for conventional superconductors.
+    YBCO at T_c = 92 +- 1 K (interval [91, 93]) is NOT consistent with [0, 40].
+    This falsifies the simple BCS limit: unconventional pairing mechanisms
+    (e.g., d-wave in cuprates) allow much higher T_c.
+
+    Proof: assume [91, 93] subset of [0, 40]. By Icc decomposition,
+    92 + 1 <= 40, i.e., 93 <= 40. Contradiction. -/
+theorem ybco_exceeds_bcs_limit_violates :
+    ¬ (ybco_critical_temp.consistentWith (Set.Icc (0 : ℝ) 40)) := by
+  intro hc
+  have := (Measurement.consistentWith_Icc_iff ybco_critical_temp 0 40).mp hc
+  simp [ybco_critical_temp] at this
+  linarith
+
+/-- Any theory T predicting T_c(YBCO) in [0, 40] K (the simple BCS limit)
+    is falsified by the Wu et al. (1987) measurement. -/
+theorem ybco_exceeds_bcs_limit_falsified (T : Prop)
+    (hT : T → ybco_critical_temp.consistentWith (Set.Icc (0 : ℝ) 40)) : ¬ T :=
+  Measurement.falsifies hT ybco_exceeds_bcs_limit_violates
+
+/-! ## Disjointness -/
+
+/-- The Nb and YBCO temperature intervals are disjoint, confirming they
+    belong to different superconductor classes.
+    Nb interval: [9.23, 9.27] K (conventional BCS)
+    YBCO interval: [91, 93] K (high-Tc cuprate)
+    Since 9.27 < 91, the intervals do not overlap. -/
+theorem high_tc_low_tc_disjoint : nb_critical_temp.disjointFrom ybco_critical_temp :=
+  Measurement.disjointFrom_of_upper_lt_lower nb_critical_temp ybco_critical_temp
+    (by simp [nb_critical_temp, ybco_critical_temp]; norm_num)
+
+/-! ## TestablePrediction instance -/
+
+/-- Phantom type for the BCS gap ratio test. -/
+inductive BCSGapRatioTest : Type
+
+/-- BCS gap ratio test: BCS theory predicts 2Delta/(k_B T_c) in [3.50, 3.56]
+    for conventional weak-coupling superconductors. -/
+noncomputable instance : TestablePrediction BCSGapRatioTest where
+  theoreticalBound := Set.Icc (350/100 : ℝ) (356/100)
+  measurement := bcs_gap_ratio
+
+/-- The BCS gap ratio measurement is consistent with the BCS prediction window. -/
+theorem bcsGapRatioTest_consistent :
+    TestablePrediction.isConsistent (alpha := BCSGapRatioTest) := by
+  change bcs_gap_ratio.consistentWith (Set.Icc (350/100 : ℝ) (356/100))
+  apply Measurement.consistentWith_Icc
+  · simp [bcs_gap_ratio]; norm_num
+  · simp [bcs_gap_ratio]; norm_num
+
+/-! ## Type checks -/
+
+#check bcs_gap_ratio
+#check london_penetration_al
+#check nb_critical_temp
+#check ybco_critical_temp
+#check bcs_gap_ratio_consistent
+#check bcs_gap_ratio_near_universal
+#check nb_is_conventional
+#check ybco_above_nitrogen
+#check ybco_exceeds_bcs_limit_violates
+#check ybco_exceeds_bcs_limit_falsified
+#check high_tc_low_tc_disjoint
+#check BCSGapRatioTest
+#check bcsGapRatioTest_consistent
+
+end PhysProof

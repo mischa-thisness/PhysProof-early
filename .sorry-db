@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-08T09:14:32.439953",
+  "generated": "2026-04-08T09:48:45.988775",
   "stats": {
     "total": 121,
     "total_sorry_tokens": 157,
@@ -33723,6 +33723,31 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/BlackHoleTest.lean",
+      "body": "/- @experiment\n- name: m87_shadow_diameter\n  display_name: \"M87* shadow diameter (EHT 2019)\"\n  lean_def: m87_shadow_diameter\n  value: 42\n  uncertainty: 3\n  unit: \"\u03bcas\"\n  theory_bound: \"[38, 46]\"\n  theory_bound_name: \"GR Kerr shadow prediction\"\n  pass: true\n  reference: \"EHT Collaboration, ApJL 875, L1 (2019)\"\n  doi: \"10.3847/2041-8213/ab0ec7\"\n  year: 2019\n  lab: \"EHT\"\n- name: m87_bh_mass\n  display_name: \"M87* black hole mass (EHT 2019)\"\n  lean_def: m87_bh_mass\n  value: 6.5\n  uncertainty: 0.7\n  unit: \"10^9 M_sun\"\n  theory_bound: \"[4, 10]\"\n  theory_bound_name: \"Stellar dynamics + gas dynamics\"\n  pass: true\n  reference: \"EHT Collaboration, ApJL 875, L1 (2019)\"\n  doi: \"10.3847/2041-8213/ab0ec7\"\n  year: 2019\n  lab: \"EHT\"\n- name: sgra_shadow_diameter\n  display_name: \"Sgr A* shadow diameter (EHT 2022)\"\n  lean_def: sgra_shadow_diameter\n  value: 51.8\n  uncertainty: 2.3\n  unit: \"\u03bcas\"\n  theory_bound: \"[47, 56]\"\n  theory_bound_name: \"GR Kerr shadow prediction\"\n  pass: true\n  reference: \"EHT Collaboration, ApJL 930, L12 (2022)\"\n  doi: \"10.3847/2041-8213/ac6674\"\n  year: 2022\n  lab: \"EHT\"",
+      "id": "black_hole_test",
+      "label": "Black Hole Shadow Validation",
+      "phase": 3,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction",
+        "falsifiability"
+      ],
+      "desc": "EHT black hole shadow measurements for M87* and Sgr A* \u2014 tests of strong-field GR",
+      "relevance": "The Event Horizon Telescope images of M87* (2019) and Sgr A* (2022) provide direct tests of general relativity in the strong-field regime. Shadow diameters agree with GR predictions to ~10%, confirming the Kerr metric near supermassive black holes. These are the closest we can get to observing the event horizon directly.",
+      "ref": "EHT Collaboration, ApJL 875 (2019); ApJL 930 (2022)",
+      "url": "https://doi.org/10.3847/2041-8213/ab0ec7",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/CMBTest.lean",
       "body": "/- @experiment\n- name: cmb_temperature\n  display_name: \"CMB temperature (Planck 2018)\"\n  lean_def: cmb_temperature\n  value: 2.7255\n  uncertainty: 0.0006\n  unit: \"K\"\n  theory_bound: \"[2.0, 3.5]\"\n  theory_bound_name: \"Big Bang nucleosynthesis\"\n  pass: true\n  reference: \"Fixsen, ApJ 707, 916 (2009); Planck Collaboration, A&A 641, A6 (2020)\"\n  doi: \"10.1088/0004-637X/707/2/916\"\n  year: 2018\n  lab: \"Planck/COBE\"\n- name: hubble_planck\n  display_name: \"Hubble constant H0 (Planck 2018)\"\n  lean_def: hubble_planck\n  value: 67.36\n  uncertainty: 0.54\n  unit: \"km/s/Mpc\"\n  theory_bound: \"[60, 80]\"\n  theory_bound_name: \"Concordance cosmology\"\n  pass: true\n  reference: \"Planck Collaboration, A&A 641, A6 (2020)\"\n  doi: \"10.1051/0004-6361/201833910\"\n  year: 2018\n  lab: \"Planck\"\n- name: hubble_shoes\n  display_name: \"Hubble constant H0 (SH0ES 2022)\"\n  lean_def: hubble_shoes\n  value: 73.04\n  uncertainty: 1.04\n  unit: \"km/s/Mpc\"\n  theory_bound: \"[60, 80]\"\n  theory_bound_name: \"Concordance cosmology\"\n  pass: true\n  reference: \"Riess et al., ApJ 934, L7 (2022)\"\n  doi: \"10.3847/2041-8213/ac5c5b\"\n  year: 2022\n  lab: \"SH0ES\"\n- name: dark_energy_density\n  display_name: \"Dark energy density Omega_Lambda (Planck 2018)\"\n  lean_def: dark_energy_density\n  value: 0.6847\n  uncertainty: 0.0073\n  unit: \"dimensionless\"\n  theory_bound: \"[0.5, 0.8]\"\n  theory_bound_name: \"Lambda-CDM prediction\"\n  pass: true\n  reference: \"Planck Collaboration, A&A 641, A6 (2020)\"\n  doi: \"10.1051/0004-6361/201833910\"\n  year: 2018\n  lab: \"Planck\"",
       "id": "cmb_test",
@@ -33742,6 +33767,33 @@
       "relevance": "The CMB temperature T = 2.7255 \u00b1 0.0006 K (Planck 2018) constrains the",
       "ref": "Planck Collaboration, A&A 641, A6 (2020)",
       "url": "https://doi.org/10.1051/0004-6361/201833910",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/CPViolationTest.lean",
+      "body": "/- @experiment\n- name: ckm_vud\n  display_name: \"|V_ud| from superallowed beta decays (PDG 2024)\"\n  lean_def: ckm_vud\n  value: 0.97435\n  uncertainty: 0.00016\n  unit: \"dimensionless\"\n  theory_bound: \"[0.97, 0.98]\"\n  theory_bound_name: \"CKM unitarity constraint\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: ckm_vus\n  display_name: \"|V_us| from kaon decays (PDG 2024)\"\n  lean_def: ckm_vus\n  value: 0.22500\n  uncertainty: 0.00067\n  unit: \"dimensionless\"\n  theory_bound: \"[0.22, 0.23]\"\n  theory_bound_name: \"Cabibbo angle\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: ckm_vcb\n  display_name: \"|V_cb| from B meson decays (PDG 2024)\"\n  lean_def: ckm_vcb\n  value: 0.04182\n  uncertainty: 0.00085\n  unit: \"dimensionless\"\n  theory_bound: \"[0.03, 0.06]\"\n  theory_bound_name: \"CKM second generation\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: jarlskog_invariant\n  display_name: \"Jarlskog invariant J (PDG 2024)\"\n  lean_def: jarlskog_invariant\n  value: 0.0000308\n  uncertainty: 0.0000015\n  unit: \"dimensionless\"\n  theory_bound: \"(0, 0.0001)\"\n  theory_bound_name: \"CP violation measure\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"",
+      "id": "cp_violation_test",
+      "label": "CP Violation & CKM Matrix",
+      "phase": 4,
+      "difficulty": "easy",
+      "blocks": [
+        "grand_unification"
+      ],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction",
+        "falsifiability"
+      ],
+      "desc": "CKM matrix elements and Jarlskog invariant \u2014 CP violation and matter-antimatter asymmetry",
+      "relevance": "CP violation is necessary for baryogenesis (explaining why there is more matter than antimatter). The CKM matrix parametrizes flavor mixing in the Standard Model; its unitarity is a precision test of three-generation structure. The Jarlskog invariant J > 0 is the necessary and sufficient condition for CP violation, connecting to discrete symmetry formalization.",
+      "ref": "PDG 2024, Cabibbo (1963), Kobayashi-Maskawa (1973)",
+      "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-ckm-matrix.pdf",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
@@ -33822,6 +33874,34 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/CrossValidation.lean",
+      "body": "# Cross-Experiment Validation\n\nThis module proves that independent measurements of the same observable are\nmutually consistent (or formally documents tensions where they are not).\n\n## Main results\n\n### Agreement (interval overlap)\n- `bell_tests_pairwise_consistent` : all four Bell test S-parameters have overlapping intervals\n- `glueball_self_consistent`       : 0++ mass is well-separated from noise (positive lower bound)\n\n### Tensions (interval disjointness)\n- `hubble_tension_disjoint` (in CMBTest) : Planck and SH0ES H\u2080 intervals don't overlap\n\n## Physics context\n\nReproducibility is a cornerstone of the scientific method. If two independent\nexperiments measure the same quantity and their uncertainty intervals overlap,\nthe measurements are mutually consistent. If the intervals are disjoint, there\nis a tension that must be resolved \u2014 either one experiment has unaccounted\nsystematics, or there is new physics.\n\n## Connection to Yang-Mills\n\nMultiple lattice QCD groups have computed the glueball spectrum independently.\nCross-validation of these computations strengthens the case that the mass gap\nis a robust prediction, not an artifact of a particular lattice setup.",
+      "id": "cross_validation",
+      "label": "Cross-Experiment Validation",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "bell_test",
+        "glueball_test",
+        "wboson_test",
+        "asymptotic_freedom_test",
+        "cmb_test"
+      ],
+      "desc": "Cross-experiment consistency and reproducibility proofs",
+      "relevance": "Science depends on reproducibility. This module proves that independent",
+      "ref": "Taylor, Introduction to Error Analysis (1997)",
+      "url": "https://en.wikipedia.org/wiki/Reproducibility",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/DigitalTest.lean",
       "body": "/- @experiment\n- name: planck_length_codata\n  display_name: \"Planck length l_P (CODATA 2018)\"\n  lean_def: planck_length_codata\n  value: 1616255\n  uncertainty: 18\n  unit: \"1e-40 m\"\n  theory_bound: \"[1600000, 1700000]\"\n  theory_bound_name: \"Planck scale\"\n  pass: true\n  reference: \"CODATA 2018, Tiesinga et al.\"\n  doi: \"10.1103/RevModPhys.93.025010\"\n  year: 2018\n  lab: \"CODATA\"\n- name: holometer_null_result\n  display_name: \"Fermilab Holometer null result (2016)\"\n  lean_def: holometer_null_result\n  value: 0\n  uncertainty: 1\n  unit: \"dimensionless\"\n  theory_bound: \"[-1, 1]\"\n  theory_bound_name: \"Holographic noise sensitivity\"\n  pass: true\n  reference: \"Chou et al., Phys. Rev. Lett. 117, 111102 (2016)\"\n  doi: \"10.1103/PhysRevLett.117.111102\"\n  year: 2016\n  lab: \"Fermilab\"",
       "id": "digital_test",
@@ -33838,6 +33918,31 @@
       ],
       "desc": "Validates digital spacetime models against Holometer null result and Planck length data.",
       "relevance": "If spacetime is emergent from bits (Wheeler's \"It from Bit\"), it might exhibit",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/ElectronGMinus2Test.lean",
+      "body": "/- @experiment\n- name: electron_ae_measured\n  display_name: \"Electron anomalous magnetic moment (Fan et al. 2023)\"\n  lean_def: electron_ae_measured\n  value: 0.00115965218059\n  uncertainty: 0.00000000000013\n  unit: \"dimensionless\"\n  theory_bound: \"[0.001159, 0.001160]\"\n  theory_bound_name: \"QED prediction window\"\n  pass: true\n  reference: \"Fan et al., PRL 130, 071801 (2023)\"\n  doi: \"10.1103/PhysRevLett.130.071801\"\n  year: 2023\n  lab: \"Northwestern\"\n- name: electron_ae_qed\n  display_name: \"Electron a_e QED prediction (Aoyama et al. 2019)\"\n  lean_def: electron_ae_qed\n  value: 0.00115965218161\n  uncertainty: 0.00000000000023\n  unit: \"dimensionless\"\n  theory_bound: \"[0.001159, 0.001160]\"\n  theory_bound_name: \"QED prediction window\"\n  pass: true\n  reference: \"Aoyama et al., Atoms 7, 28 (2019)\"\n  doi: \"10.3390/atoms7010028\"\n  year: 2019\n  lab: \"Theory\"",
+      "id": "electron_gminus2_test",
+      "label": "Electron g-2 Precision Test",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction",
+        "falsifiability"
+      ],
+      "desc": "Most precise test in physics -- electron anomalous magnetic moment agrees with QED to 13 significant figures",
+      "relevance": "The electron g-2 measurement (Fan et al. 2023) agrees with QED to 0.13 ppt, making it the most precise test of any physical theory. The slight tension between measurement and theory may indicate new physics beyond the Standard Model, or a discrepancy in the fine-structure constant from different atomic species.",
+      "ref": "Fan et al. (2023), Aoyama et al. (2019)",
+      "url": "https://doi.org/10.1103/PhysRevLett.130.071801",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -33970,6 +34075,31 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/LambShiftTest.lean",
+      "body": "/- @experiment\n- name: lamb_shift_2s_2p\n  display_name: \"Hydrogen 2S-2P Lamb shift (Lundeen & Pipkin 1981)\"\n  lean_def: lamb_shift_2s_2p\n  value: 1057.845\n  uncertainty: 0.009\n  unit: \"MHz\"\n  theory_bound: \"[1050, 1065]\"\n  theory_bound_name: \"QED prediction window\"\n  pass: true\n  reference: \"Lundeen & Pipkin, PRL 46, 232 (1981)\"\n  doi: \"10.1103/PhysRevLett.46.232\"\n  year: 1981\n  lab: \"Harvard\"\n- name: lamb_shift_qed_prediction\n  display_name: \"Lamb shift QED prediction (Eides et al. 2001)\"\n  lean_def: lamb_shift_qed_prediction\n  value: 1057.833\n  uncertainty: 0.004\n  unit: \"MHz\"\n  theory_bound: \"[1050, 1065]\"\n  theory_bound_name: \"QED prediction window\"\n  pass: true\n  reference: \"Eides et al., Phys. Rep. 342, 63 (2001)\"\n  doi: \"10.1016/S0370-1573(00)00077-6\"\n  year: 2001\n  lab: \"Theory\"",
+      "id": "lamb_shift_test",
+      "label": "Hydrogen Lamb Shift Validation",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction",
+        "falsifiability"
+      ],
+      "desc": "Classic proof of QED radiative corrections -- hydrogen 2S-2P energy splitting",
+      "relevance": "The Lamb shift (Lundeen & Pipkin 1981) measures the 2S_{1/2} - 2P_{1/2} energy splitting in hydrogen at 1057.845 +- 0.009 MHz. This nonzero shift, first observed by Lamb and Retherford in 1947, was the experimental impetus for renormalized QED. The Dirac equation predicts zero splitting (2S and 2P are degenerate), so the measured shift directly falsifies naive Dirac theory and validates QED radiative corrections (vacuum polarization + electron self-energy).",
+      "ref": "Lundeen & Pipkin (1981), Eides et al. (2001)",
+      "url": "https://doi.org/10.1103/PhysRevLett.46.232",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/LandauerTest.lean",
       "body": "/- @experiment\n- name: landauer_erasure_berut\n  display_name: \"Landauer erasure heat (Berut 2012)\"\n  lean_def: landauer_erasure_berut\n  value: 0.71\n  uncertainty: 0.05\n  unit: \"kT ln 2\"\n  theory_bound: \"[0, 2]\"\n  theory_bound_name: \"Landauer principle\"\n  pass: true\n  reference: \"Berut et al., Nature 483, 187-189 (2012)\"\n  doi: \"10.1038/nature10872\"\n  year: 2012\n  lab: \"Lyon\"\n- name: landauer_erasure_jun\n  display_name: \"Landauer erasure heat (Jun 2014)\"\n  lean_def: landauer_erasure_jun\n  value: 0.99\n  uncertainty: 0.04\n  unit: \"kT ln 2\"\n  theory_bound: \"[0, 2]\"\n  theory_bound_name: \"Landauer principle\"\n  pass: true\n  reference: \"Jun et al., PRL 113, 190601 (2014)\"\n  doi: \"10.1103/PhysRevLett.113.190601\"\n  year: 2014\n  lab: \"Maryland\"",
       "id": "landauer_test",
@@ -34031,6 +34161,31 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/MuonGMinus2Test.lean",
+      "body": "/- @experiment\n- name: muon_amu_fnal\n  display_name: \"Muon anomalous magnetic moment (Fermilab 2023)\"\n  lean_def: muon_amu_fnal\n  value: 0.00116592059\n  uncertainty: 0.00000000022\n  unit: \"dimensionless\"\n  theory_bound: \"[0.00116, 0.00117]\"\n  theory_bound_name: \"SM QED scale\"\n  pass: true\n  reference: \"Fermilab Muon g-2 Collaboration, PRL 131, 161802 (2023)\"\n  doi: \"10.1103/PhysRevLett.131.161802\"\n  year: 2023\n  lab: \"Fermilab\"\n- name: muon_amu_sm\n  display_name: \"Muon a_mu SM prediction (Aoyama et al. 2020)\"\n  lean_def: muon_amu_sm\n  value: 0.00116591810\n  uncertainty: 0.00000000043\n  unit: \"dimensionless\"\n  theory_bound: \"[0.00116, 0.00117]\"\n  theory_bound_name: \"SM QED scale\"\n  pass: true\n  reference: \"Aoyama et al., Phys. Rep. 887, 1 (2020)\"\n  doi: \"10.1016/j.physrep.2020.07.006\"\n  year: 2020\n  lab: \"Theory (White Paper)\"",
+      "id": "muon_gminus2_test",
+      "label": "Muon g-2 Anomaly",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction",
+        "falsifiability"
+      ],
+      "desc": "Muon anomalous magnetic moment -- 5\u03c3 tension between Fermilab measurement and SM prediction",
+      "relevance": "The muon g-2 anomaly (Fermilab 2023) shows a 5\u03c3 discrepancy with the Standard Model prediction, potentially indicating new physics beyond the SM. The measurement tests loop-level QFT predictions at the ~0.4 ppm level, probing virtual contributions from all SM particles and possibly undiscovered ones.",
+      "ref": "Fermilab Muon g-2 Collaboration (2023), Aoyama et al. (2020)",
+      "url": "https://doi.org/10.1103/PhysRevLett.131.161802",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/NeutrinoTest.lean",
       "body": "/- @experiment\n- name: neutrino_mass_katrin\n  display_name: \"Neutrino mass upper bound (KATRIN 2024)\"\n  lean_def: neutrino_mass_katrin\n  value: 0.45\n  uncertainty: 0\n  unit: \"eV\"\n  theory_bound: \"[0, 2]\"\n  theory_bound_name: \"Seesaw mechanism prediction\"\n  pass: true\n  reference: \"KATRIN Collaboration, Nature Physics (2024)\"\n  doi: \"10.1038/s41567-024-02436-w\"\n  year: 2024\n  lab: \"KATRIN\"\n- name: delta_m21_squared\n  display_name: \"Neutrino mass-squared difference (solar)\"\n  lean_def: delta_m21_squared\n  value: 7.53\n  uncertainty: 0.18\n  unit: \"1e-5 eV^2\"\n  theory_bound: \"[6, 9]\"\n  theory_bound_name: \"Solar neutrino oscillation\"\n  pass: true\n  reference: \"Super-Kamiokande + SNO, PDG 2024\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"Super-Kamiokande\"\n- name: neutrino_generations_lep\n  display_name: \"Number of neutrino generations N_nu (LEP)\"\n  lean_def: neutrino_generations_lep\n  value: 2.9840\n  uncertainty: 0.0082\n  unit: \"dimensionless\"\n  theory_bound: \"[2.9, 3.1]\"\n  theory_bound_name: \"SM 3-generation prediction\"\n  pass: true\n  reference: \"LEP EWWG, Phys. Rept. 427, 257 (2006)\"\n  doi: \"10.1016/j.physrep.2005.12.006\"\n  year: 2006\n  lab: \"LEP\"",
       "id": "neutrino_test",
@@ -34079,6 +34234,32 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/QuarkMassTest.lean",
+      "body": "/- @experiment\n- name: up_quark_mass\n  display_name: \"Up quark mass m_u (PDG 2024)\"\n  lean_def: up_quark_mass\n  value: 2.16\n  uncertainty: 0.07\n  unit: \"MeV\"\n  theory_bound: \"[1, 5]\"\n  theory_bound_name: \"PDG allowed range\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: down_quark_mass\n  display_name: \"Down quark mass m_d (PDG 2024)\"\n  lean_def: down_quark_mass\n  value: 4.70\n  uncertainty: 0.07\n  unit: \"MeV\"\n  theory_bound: \"[3, 7]\"\n  theory_bound_name: \"PDG allowed range\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: strange_quark_mass\n  display_name: \"Strange quark mass m_s (PDG 2024)\"\n  lean_def: strange_quark_mass\n  value: 93.5\n  uncertainty: 0.8\n  unit: \"MeV\"\n  theory_bound: \"[80, 120]\"\n  theory_bound_name: \"PDG allowed range\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: charm_quark_mass\n  display_name: \"Charm quark mass m_c (PDG 2024)\"\n  lean_def: charm_quark_mass\n  value: 1.273\n  uncertainty: 0.004\n  unit: \"GeV\"\n  theory_bound: \"[1, 2]\"\n  theory_bound_name: \"PDG allowed range\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"\n- name: bottom_quark_mass\n  display_name: \"Bottom quark mass m_b (PDG 2024)\"\n  lean_def: bottom_quark_mass\n  value: 4.183\n  uncertainty: 0.007\n  unit: \"GeV\"\n  theory_bound: \"[4, 5]\"\n  theory_bound_name: \"PDG allowed range\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"",
+      "id": "quark_mass_test",
+      "label": "Quark Mass Spectrum",
+      "phase": 4,
+      "difficulty": "easy",
+      "blocks": [
+        "ym_mass_gap"
+      ],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction"
+      ],
+      "desc": "PDG quark masses \u2014 mass hierarchy and isospin breaking ratios",
+      "relevance": "The quark mass hierarchy (m_u < m_d < m_s << m_c < m_b) is a fundamental input to QCD and the mass gap problem. The light quark masses determine the pion mass via chiral perturbation theory, while the up-down mass difference drives isospin breaking. The non-zero up quark mass rules out the classic strong CP solution.",
+      "ref": "PDG 2024, Workman et al.",
+      "url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-quark-masses.pdf",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/SpectralTest.lean",
       "body": "/- @experiment\n- name: rydbergFrequency\n  display_name: \"Rydberg frequency R_inf * c (CODATA 2018)\"\n  lean_def: rydbergFrequency\n  value: 3289841960250800\n  uncertainty: 2400\n  unit: \"Hz\"\n  theory_bound: \"[3289841957000000, 3289841963000000]\"\n  theory_bound_name: \"CODATA Rydberg constant\"\n  pass: true\n  reference: \"CODATA 2018, Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)\"\n  doi: \"10.1103/RevModPhys.93.025010\"\n  year: 2018\n  lab: \"CODATA\"\n- name: hydrogen_1s_2s\n  display_name: \"Hydrogen 1S-2S transition (Parthey 2011)\"\n  lean_def: hydrogen_1s_2s\n  value: 2466061413187018\n  uncertainty: 11\n  unit: \"Hz\"\n  theory_bound: \"[2465000000000000, 2468000000000000]\"\n  theory_bound_name: \"Rydberg prediction interval\"\n  pass: true\n  reference: \"Parthey et al., Phys. Rev. Lett. 107, 203001 (2011)\"\n  doi: \"10.1103/PhysRevLett.107.203001\"\n  year: 2011\n  lab: \"MPQ Garching\"",
       "id": "spectral_test",
@@ -34098,6 +34279,31 @@
       "diffRationale": "Easy. All proofs are either norm_num, ring, or mechanical interval containment. Zero sorrys expected.",
       "ref": "Parthey et al. (2011), CODATA 2018",
       "url": "https://en.wikipedia.org/wiki/Rydberg_formula",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/SuperconductorTest.lean",
+      "body": "/- @experiment\n- name: bcs_gap_ratio\n  display_name: \"BCS gap ratio 2Delta/kT_c (conventional)\"\n  lean_def: bcs_gap_ratio\n  value: 3.53\n  uncertainty: 0.02\n  unit: \"dimensionless\"\n  theory_bound: \"[3.50, 3.56]\"\n  theory_bound_name: \"BCS universal prediction 3.528\"\n  pass: true\n  reference: \"Townsend & Sutton, Proc. R. Soc. A 264, 119 (1961)\"\n  doi: \"10.1098/rspa.1961.0189\"\n  year: 1961\n  lab: \"Various\"\n- name: london_penetration_al\n  display_name: \"London penetration depth (aluminum)\"\n  lean_def: london_penetration_al\n  value: 50\n  uncertainty: 5\n  unit: \"nm\"\n  theory_bound: \"[30, 70]\"\n  theory_bound_name: \"BCS/London theory\"\n  pass: true\n  reference: \"Tinkham, Introduction to Superconductivity (2004)\"\n  doi: \"10.1007/b97452\"\n  year: 2004\n  lab: \"Various\"\n- name: nb_critical_temp\n  display_name: \"Niobium critical temperature T_c\"\n  lean_def: nb_critical_temp\n  value: 9.25\n  uncertainty: 0.02\n  unit: \"K\"\n  theory_bound: \"[9, 10]\"\n  theory_bound_name: \"BCS conventional range\"\n  pass: true\n  reference: \"PDG/CRC Handbook\"\n  doi: \"\"\n  year: 2024\n  lab: \"Various\"\n- name: ybco_critical_temp\n  display_name: \"YBCO critical temperature T_c\"\n  lean_def: ybco_critical_temp\n  value: 92\n  uncertainty: 1\n  unit: \"K\"\n  theory_bound: \"[85, 100]\"\n  theory_bound_name: \"High-Tc cuprate range\"\n  pass: true\n  reference: \"Wu et al., PRL 58, 908 (1987)\"\n  doi: \"10.1103/PhysRevLett.58.908\"\n  year: 1987\n  lab: \"University of Houston\"",
+      "id": "superconductor_test",
+      "label": "Superconductor BCS Validation",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction",
+        "falsifiability"
+      ],
+      "desc": "BCS gap ratio and critical temperatures \u2014 quantum macroscopic coherence",
+      "relevance": "The BCS universal gap ratio 2\u0394/kT_c = 3.528 is one of the most successful predictions in condensed matter physics, analogous to the Tsirelson bound in quantum information. High-Tc superconductors (YBCO at 92 K) falsify simple BCS limits, demonstrating that quantum coherence persists to surprisingly high temperatures. Connects to our condensed matter validation suite.",
+      "ref": "BCS (1957), Townsend & Sutton (1961), Wu et al. (1987)",
+      "url": "https://en.wikipedia.org/wiki/BCS_theory",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
@@ -34169,6 +34375,32 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Validation/TopQuarkTest.lean",
+      "body": "/- @experiment\n- name: top_mass_cms\n  display_name: \"Top quark mass (CMS 2024)\"\n  lean_def: top_mass_cms\n  value: 172.52\n  uncertainty: 0.33\n  unit: \"GeV\"\n  theory_bound: \"[150, 200]\"\n  theory_bound_name: \"SM naturalness window\"\n  pass: true\n  reference: \"CMS Collaboration, Phys. Rev. Lett. 132, 252001 (2024)\"\n  doi: \"10.1103/PhysRevLett.132.252001\"\n  year: 2024\n  lab: \"CERN CMS\"\n- name: top_mass_atlas\n  display_name: \"Top quark mass (ATLAS 2024)\"\n  lean_def: top_mass_atlas\n  value: 172.52\n  uncertainty: 0.42\n  unit: \"GeV\"\n  theory_bound: \"[150, 200]\"\n  theory_bound_name: \"SM naturalness window\"\n  pass: true\n  reference: \"ATLAS Collaboration, arXiv:2404.06586 (2024)\"\n  doi: \"10.48550/arXiv.2404.06586\"\n  year: 2024\n  lab: \"CERN ATLAS\"\n- name: top_mass_world\n  display_name: \"Top quark mass (PDG 2024 world average)\"\n  lean_def: top_mass_world\n  value: 172.57\n  uncertainty: 0.29\n  unit: \"GeV\"\n  theory_bound: \"[150, 200]\"\n  theory_bound_name: \"SM naturalness window\"\n  pass: true\n  reference: \"PDG 2024 world average\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"PDG\"",
+      "id": "top_quark_test",
+      "label": "Top Quark Mass Validation",
+      "phase": 4,
+      "difficulty": "easy",
+      "blocks": [
+        "grand_unification"
+      ],
+      "blockedBy": [
+        "measurement",
+        "consistency",
+        "testable_prediction"
+      ],
+      "desc": "Top quark mass from CMS and ATLAS \u2014 heaviest fundamental particle with Yukawa \u2248 1",
+      "relevance": "The top quark mass m_t = 172.57 \u00b1 0.29 GeV is the heaviest fundamental particle, with a Yukawa coupling y_t \u2248 1 suggesting a special role in electroweak symmetry breaking. Its mass is a critical input for vacuum stability analysis and GUT predictions. CMS and ATLAS independent measurements agree, demonstrating experimental reproducibility.",
+      "ref": "CMS (2024), ATLAS (2024), PDG 2024",
+      "url": "https://doi.org/10.1103/PhysRevLett.132.252001",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Validation/WBosonTest.lean",
       "body": "/- @experiment\n- name: w_boson_mass_cms\n  display_name: \"W boson mass (CMS 2024)\"\n  lean_def: w_boson_mass_cms\n  value: 80.3602\n  uncertainty: 0.0099\n  unit: \"GeV\"\n  theory_bound: \"[80.2, 80.5]\"\n  theory_bound_name: \"SM prediction\"\n  pass: true\n  reference: \"CMS Collaboration, arXiv:2412.13872 (2024), submitted to Nature\"\n  doi: \"10.48550/arXiv.2412.13872\"\n  year: 2024\n  lab: \"CERN CMS\"\n- name: z_boson_mass_pdg\n  display_name: \"Z boson mass (PDG 2024)\"\n  lean_def: z_boson_mass_pdg\n  value: 91.1876\n  uncertainty: 0.0021\n  unit: \"GeV\"\n  theory_bound: \"[91.0, 91.3]\"\n  theory_bound_name: \"LEP precision\"\n  pass: true\n  reference: \"PDG 2024, Workman et al. (PTEP 2022, 083C01)\"\n  doi: \"10.1093/ptep/ptac097\"\n  year: 2024\n  lab: \"LEP/PDG\"",
       "id": "wboson_test",
@@ -34194,8 +34426,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 430
-  }
+  ]
 }
