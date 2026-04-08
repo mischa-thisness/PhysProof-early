@@ -73,8 +73,8 @@ Plans:
 Plans:
 - [x] 03-01-PLAN.md -- Graph data pipeline: Rust declaration scanner, graph builder, REST endpoint
 - [x] 03-02-PLAN.md -- d3-dag JS rendering engine: Sugiyama layout, shapes, colors, zoom, minimap
-- [ ] 03-03-PLAN.md -- Leptos graph components: JS island wrapper, search/filter, detail panel
-- [ ] 03-04-PLAN.md -- Live updates via WebSocket with animation and visual verification
+- [x] 03-03-PLAN.md -- Leptos graph components: JS island wrapper, search/filter, detail panel
+- [x] 03-04-PLAN.md -- Live updates via WebSocket with animation and visual verification
 **UI hint**: yes
 
 ### Phase 4: Advanced Graph Features
