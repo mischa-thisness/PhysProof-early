@@ -1,0 +1,30 @@
+FROM ubuntu:24.04
+
+# Install required system packages
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    git \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user
+RUN useradd -m -s /bin/bash lean
+
+# Switch to lean user for elan installation
+USER lean
+WORKDIR /home/lean
+
+# Install elan (Lean version manager)
+RUN curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | \
+    sh -s -- -y --default-toolchain none
+
+# Add elan to PATH
+ENV PATH="/home/lean/.elan/bin:${PATH}"
+
+# Install specific Lean4 toolchain
+RUN elan toolchain install leanprover/lean4:v4.29.0-rc6
+
+EXPOSE 8081
+
+# Run Lean in LSP server mode
+CMD ["lean", "--server"]
