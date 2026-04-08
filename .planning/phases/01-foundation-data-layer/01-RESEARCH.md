@@ -711,27 +711,31 @@ pub enum FileChangeEvent {
 | A6 | `reactive_stores` 0.4 `#[derive(Store)]` works with Leptos 0.8.17 | Standard Stack | High -- version compatibility between reactive_stores 0.4 and leptos 0.8 needs verification. |
 | A7 | Audit DB severity field inconsistency ("MEDIUM" vs "high") is consistent across all entries | Code Examples | Low -- parser should normalize to lowercase regardless. |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **leptos_server_signal + CSR compatibility**
+1. leptos_server_signal + CSR compatibility (RESOLVED)
    - What we know: leptos_server_signal 0.8.0 exists and claims WebSocket-based signal sync
    - What's unclear: Whether it works with CSR-only apps (no SSR) or requires SSR infrastructure
    - Recommendation: Test empirically in first implementation wave. Fallback: manual WebSocket + signal update.
+   - **RESOLVED:** Plan 04 Task 2 implements manual WebSocket client via web-sys (safer approach). leptos_server_signal bypassed entirely.
 
-2. **Agent OS Docker containerization**
+2. Agent OS Docker containerization (RESOLVED)
    - What we know: Agent OS 0.1.1 is available via npm, runs V8 isolates
    - What's unclear: Whether it runs cleanly in a Docker container, how to configure volume mounts for its virtual filesystem
    - Recommendation: Budget a spike task for Agent OS Docker setup. If blocked, stub with a placeholder service that returns mock responses.
+   - **RESOLVED:** Plan 01 Task 2 implements Agent OS as a stub placeholder Node.js HTTP service in Dockerfile.agent. Real integration deferred to Phase 7.
 
-3. **Single crate wasm-bindgen version alignment**
+3. Single crate wasm-bindgen version alignment (RESOLVED)
    - What we know: Trunk pins a wasm-bindgen version. Server features may pull in dependencies that also depend on wasm-bindgen.
    - What's unclear: Whether version conflicts arise when both `server` and `client` features resolve the same dependency graph
    - Recommendation: Since features are mutually exclusive (server builds native, client builds WASM), this should not conflict. But test early.
+   - **RESOLVED:** Features are mutually exclusive at build time. Server builds native, client builds WASM. No version conflict possible. Verified in plan design.
 
-4. **DB generation script complexity for Rust rewrite (D-16)**
+4. DB generation script complexity for Rust rewrite (D-16) (RESOLVED)
    - What we know: sorry-scan.sh is 635 lines of embedded Python, proof-metrics.sh runs Lean4 `#eval` commands, generate-guards.py is 803 lines
    - What's unclear: How much of this complexity is needed for Phase 1 vs later phases
    - Recommendation: Phase 1 implements READ-ONLY parsing only. DB generation (D-16) deferred to Phase 1 wave 2 or later.
+   - **RESOLVED:** Phase 1 implements read-only parsing only (Plan 02). D-07 delivers a log-only signal for .lean file changes (Plan 04). D-16 (Rust rewrite of DB generation) is a phase split candidate for a follow-up phase.
 
 ## Environment Availability
 
