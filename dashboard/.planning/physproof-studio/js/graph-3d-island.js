@@ -798,7 +798,7 @@ function addCriticalPathLights() {
     for (var i = 0; i < state.graphData.critical_paths.length; i++) {
       var path = state.graphData.critical_paths[i];
       if (path.length > 0) {
-        ymTargets.add(path[path.length - 1]);
+        ymTargets.add(path[0]);
       }
     }
   }
