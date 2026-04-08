@@ -880,7 +880,12 @@ export function init3DGraph(container, graphDataJson) {
 export function update3DGraphData(graphDataJson) {
   if (!state.graph) return;
 
-  var newData = JSON.parse(graphDataJson);
+  var newData;
+  try {
+    newData = JSON.parse(graphDataJson);
+  } catch (e) {
+    return;
+  }
   var oldData = state.graphData;
   state.graphData = newData;
 
@@ -929,7 +934,12 @@ export function update3DGraphData(graphDataJson) {
 
 // ===// Set highlighted node names from JSON array
 export function set3DHighlightedNodes(namesJson) {
-  var names = JSON.parse(namesJson);
+  var names;
+  try {
+    names = JSON.parse(namesJson);
+  } catch (e) {
+    return;
+  }
   state.highlightedNodes.clear();
   for (var i = 0; i < names.length; i++) {
     state.highlightedNodes.add(names[i]);
