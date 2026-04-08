@@ -69,7 +69,12 @@ Plans:
   1. User sees a 2D layered DAG of all project declarations with status coloring (5 states: proved, sorry, ready, blocked, stuck)
   2. User can click any node to see its type signature, proof status, dependencies, dependents, attempt history, and blocker classification in a detail panel
   3. Graph layout renders correctly for PhysProof's 650+ declaration set with readable node labels and edge routing
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [ ] 03-01-PLAN.md -- Graph data pipeline: Rust declaration scanner, graph builder, REST endpoint
+- [ ] 03-02-PLAN.md -- d3-dag JS rendering engine: Sugiyama layout, shapes, colors, zoom, minimap
+- [ ] 03-03-PLAN.md -- Leptos graph components: JS island wrapper, search/filter, detail panel
+- [ ] 03-04-PLAN.md -- Live updates via WebSocket with animation and visual verification
 **UI hint**: yes
 
 ### Phase 4: Advanced Graph Features
@@ -152,7 +157,7 @@ Note: Phases 2, 3, and 5 all depend only on Phase 1 and can execute in parallel 
 |-------|----------------|--------|-----------|
 | 1. Foundation & Data Layer | 0/4 | Planning complete | - |
 | 2. Proof Dashboard | 0/6 | Planning complete | - |
-| 3. Core Dependency Graph | 0/0 | Not started | - |
+| 3. Core Dependency Graph | 0/4 | Planning complete | - |
 | 4. Advanced Graph Features | 0/0 | Not started | - |
 | 5. Lean4 Editor Core | 0/0 | Not started | - |
 | 6. Editor Advanced Features | 0/0 | Not started | - |
