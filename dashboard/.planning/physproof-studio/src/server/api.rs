@@ -87,6 +87,9 @@ async fn health(State(state): State<AppState>) -> Json<serde_json::Value> {
 /// Maximum number of nodes allowed in a graph response (T-03-02: DoS protection).
 const MAX_GRAPH_NODES: usize = 5000;
 
+/// Maximum number of edges allowed in a graph response (WR-01: prevent edge explosion).
+const MAX_GRAPH_EDGES: usize = 20_000;
+
 /// GET /api/graph -- builds and returns the dependency graph as JSON.
 ///
 /// Scans .lean files in the project directory, merges with sorry-db and
@@ -152,6 +155,16 @@ async fn get_graph(
             remaining_names.contains(e.source.as_str())
                 && remaining_names.contains(e.target.as_str())
         });
+    }
+
+    // Cap edge count alongside node cap to prevent oversized payloads
+    if graph.edges.len() > MAX_GRAPH_EDGES {
+        log::warn!(
+            "Graph has {} edges, capping at {}",
+            graph.edges.len(),
+            MAX_GRAPH_EDGES
+        );
+        graph.edges.truncate(MAX_GRAPH_EDGES);
     }
 
     Ok(Json(graph))

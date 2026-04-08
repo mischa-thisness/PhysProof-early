@@ -214,34 +214,22 @@ pub fn build_dependency_graph(
         }
     }
 
-    // Build edges: file-level import granularity
-    // For each module A importing module B, create edges from each decl in B to each decl in A
+    // Build edges: file-level import granularity (one edge per import pair).
+    // Phase 3 represents "module A imports module B" as a single edge between
+    // the modules' first declarations, NOT a cross-product of all declarations.
+    // True declaration-level edges deferred to Phase 4 (GRAPH-04).
     let mut edges: Vec<GraphEdge> = Vec::new();
-    let node_names: HashSet<&str> = nodes.iter().map(|n| n.name.as_str()).collect();
 
     for (importing_module, imports) in &module_imports {
-        let importing_decls = match module_declarations.get(importing_module) {
-            Some(d) => d,
-            None => continue,
-        };
-
         for imported_module in imports {
-            let imported_decls = match module_declarations.get(imported_module) {
-                Some(d) => d,
-                None => continue,
-            };
-
-            for source_decl in imported_decls {
-                for target_decl in importing_decls {
-                    if node_names.contains(source_decl.name.as_str())
-                        && node_names.contains(target_decl.name.as_str())
-                    {
-                        edges.push(GraphEdge {
-                            source: source_decl.name.clone(),
-                            target: target_decl.name.clone(),
-                        });
-                    }
-                }
+            // Only emit the edge if both modules have declarations
+            if module_declarations.contains_key(importing_module)
+                && module_declarations.contains_key(imported_module)
+            {
+                edges.push(GraphEdge {
+                    source: imported_module.clone(),
+                    target: importing_module.clone(),
+                });
             }
         }
     }

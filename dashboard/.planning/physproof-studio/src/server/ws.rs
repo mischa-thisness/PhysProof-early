@@ -336,6 +336,15 @@ fn rebuild_graph(
         });
     }
 
+    // WR-01: Cap edges alongside nodes to prevent oversized payloads
+    if graph.edges.len() > 20_000 {
+        log::warn!(
+            "Graph has {} edges, capping at 20000 for WebSocket broadcast",
+            graph.edges.len()
+        );
+        graph.edges.truncate(20_000);
+    }
+
     graph
 }
 
