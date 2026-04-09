@@ -36,8 +36,8 @@ Inherited from Phase 1 UI-SPEC verbatim:
 | Token | Value | Usage |
 |-------|-------|-------|
 | xs | 4px | Icon gaps, inline padding, file tree indent per level |
-| sm | 8px | Compact element spacing, tab padding vertical, file tree item vertical padding |
-| md | 16px | Default element spacing, sidebar section padding, editor tab horizontal padding |
+| sm | 8px | Compact element spacing, tab padding vertical, editor tab horizontal padding, file tree item vertical padding |
+| md | 16px | Default element spacing, sidebar section padding |
 | lg | 24px | Section padding, InfoView panel insets |
 | xl | 32px | Layout gaps between major panels |
 | 2xl | 48px | Not used in Phase 5 |
@@ -49,6 +49,7 @@ Exceptions:
 - Editor tab bar height: 36px (inherited from Phase 1 tab bar)
 - LSP status banner height: 32px (xl token, fixed at top of editor area)
 - Modified indicator dot: 8px diameter (sm token)
+- LSP status dot: 8px diameter (sm token)
 
 **Source:** Phase 1 UI-SPEC spacing scale. Exceptions derived from VS Code file tree and tab bar conventions adapted to the 8-point grid.
 
@@ -198,14 +199,14 @@ Phase 5 does not change the Phase 1 panel structure. It replaces content within 
 - Background: `space-mid` (`#141420`)
 - Position: fixed at top of main panel content area, below the workspace tab bar
 - Each file tab:
-  - Horizontal padding: 12px (3x xs token)
+  - Horizontal padding: 8px (sm token)
   - Vertical padding: 4px (xs token)
   - Font: Label (11px, semibold)
   - Active tab: `text-bright` text, 2px `accent-cyan` bottom border
   - Inactive tab: `text-muted` text, no bottom border
   - Hover on inactive: `text-primary` text, 150ms transition
   - Modified indicator: 8px `accent-cyan` filled circle, positioned 4px before the close button
-  - Close button: "x" glyph in `text-dim`, hover `text-primary`, 16px hit target, 150ms color transition
+  - Close button: "x" glyph in `text-dim`, hover `text-primary`, 16px hit target, 150ms color transition, `aria-label="Close {filename}"` (e.g., `aria-label="Close Spectral.lean"`)
   - Tab displays filename only (not full path), e.g., "Spectral.lean" not "PhysProof/Lib/Spectral.lean"
   - Max tab width: 160px. Text truncated with ellipsis.
 - Tab overflow: horizontal scroll with no scrollbar (scroll via mouse wheel on tab bar)
@@ -259,11 +260,11 @@ Phase 5 does not change the Phase 1 panel structure. It replaces content within 
 - Background: `space-dark` (`#0d0d14`) with 1px `border-dim` bottom border
 - Disconnected state:
   - Text: "LSP disconnected -- reconnecting..." in Body (13px/400), `error-text`
-  - 6px `status-blocked` filled circle (left of text, 8px gap)
+  - 8px `status-blocked` filled circle (sm token, left of text, 8px gap)
   - 1s pulse animation on the circle (opacity 1.0 to 0.3)
 - Restarting state:
   - Text: "LSP restarting -- this takes 5-10 seconds..." in Body (13px/400), `warning`
-  - 6px `warning` filled circle (left of text, 8px gap)
+  - 8px `warning` filled circle (sm token, left of text, 8px gap)
   - 1s pulse animation on the circle
 - Connected state: banner removes (0px height, no transition -- instant removal)
 - Banner does not consume editor vertical space permanently -- editor grows back when banner disappears
@@ -273,7 +274,7 @@ Phase 5 does not change the Phase 1 panel structure. It replaces content within 
 Phase 5 adds two items to the right side of the existing status bar:
 
 - **Cursor position:** "Ln {line}, Col {col}" in Label (11px/600), `text-primary`. Visible only when Editor tab is active. Right-aligned, 16px right margin.
-- **LSP status:** "{dot} LSP: {status}" where dot is 6px filled circle. Colors match connection status indicators from Phase 1 UI-SPEC (`accent-green` for connected, `warning` for restarting, `status-blocked` for disconnected). Text in Label (11px/600). Right-aligned, 16px margin between cursor position and LSP status.
+- **LSP status:** "{dot} LSP: {status}" where dot is 8px filled circle (sm token). Colors match connection status indicators from Phase 1 UI-SPEC (`accent-green` for connected, `warning` for restarting, `status-blocked` for disconnected). Text in Label (11px/600). Right-aligned, 16px margin between cursor position and LSP status.
 
 ---
 
@@ -335,12 +336,12 @@ Phase 5 adds two items to the right side of the existing status bar:
 
 | State | Status Bar | Banner | Editor Behavior |
 |-------|------------|--------|-----------------|
-| Connecting (initial) | 6px `warning` dot, pulse, "Connecting to Lean4 LSP..." | None | Editor loads, no diagnostics yet |
-| Connected | 6px `accent-green` dot, "LSP: Connected" | None (or removed) | Full LSP features active |
-| Disconnected | 6px `status-blocked` dot, "LSP: Disconnected" | "LSP disconnected -- reconnecting..." | Stale diagnostics cleared, no new diagnostics, editing still works |
-| Reconnecting | 6px `warning` dot, pulse, "LSP: Reconnecting..." | "LSP disconnected -- reconnecting..." | Auto-reconnect with exponential backoff (1s, 2s, 4s, 8s, 16s, max 30s) |
-| Restarting (watchdog) | 6px `warning` dot, pulse, "LSP: Restarting..." | "LSP restarting -- this takes 5-10 seconds..." | Diagnostics cleared. On restart complete, re-sends didOpen for all open files. |
-| Failed (max retries) | 6px `status-blocked` dot, "LSP: Failed" | "LSP connection failed. Check that Lean4 is running in Docker." | No LSP features. Syntax highlighting still works (Monaco-local grammar). |
+| Connecting (initial) | 8px `warning` dot, pulse, "Connecting to Lean4 LSP..." | None | Editor loads, no diagnostics yet |
+| Connected | 8px `accent-green` dot, "LSP: Connected" | None (or removed) | Full LSP features active |
+| Disconnected | 8px `status-blocked` dot, "LSP: Disconnected" | "LSP disconnected -- reconnecting..." | Stale diagnostics cleared, no new diagnostics, editing still works |
+| Reconnecting | 8px `warning` dot, pulse, "LSP: Reconnecting..." | "LSP disconnected -- reconnecting..." | Auto-reconnect with exponential backoff (1s, 2s, 4s, 8s, 16s, max 30s) |
+| Restarting (watchdog) | 8px `warning` dot, pulse, "LSP: Restarting..." | "LSP restarting -- this takes 5-10 seconds..." | Diagnostics cleared. On restart complete, re-sends didOpen for all open files. |
+| Failed (max retries) | 8px `status-blocked` dot, "LSP: Failed" | "LSP connection failed. Check that Lean4 is running in Docker." | No LSP features. Syntax highlighting still works (Monaco-local grammar). |
 
 ### File Tree States
 
@@ -469,6 +470,7 @@ Monaco editor automatically resizes to fill available space via its built-in `au
 - File tree items have `role="treeitem"`, directories have `role="group"`
 - File tree supports keyboard: arrow keys to navigate, Enter to open file, Right arrow to expand directory, Left arrow to collapse
 - Editor tabs support keyboard: Ctrl+Tab to cycle, Ctrl+W to close current tab
+- Editor tab close buttons have `aria-label="Close {filename}"` (e.g., `aria-label="Close Spectral.lean"`)
 - InfoView panel has `aria-live="polite"` so goal state changes are announced
 - LSP status banner has `role="alert"` for disconnection/restart announcements
 - All text meets WCAG AA contrast (inherited from Phase 1 color audit)
