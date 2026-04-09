@@ -670,7 +670,67 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   .pp-header h1 a[onclick*="fun100"] { display: none; }
   .pp-header h1 a[onclick*="crazy200"] { display: none; }
   .pp-header h1 a[onclick*="curious300"] { display: none; }
-  .alffa-wrap { display: none !important; }
+  .pp-header h1 a[onclick*="deep400"] { display: none; }
+  .pp-header h1 a[onclick*="honest500"] { display: none; }
+  .pp-header h1 span[style*="text-muted"] { display: none; }
+  .alffa-wrap { margin-top: 0 !important; }
+  .alffa-wrap svg { height: 11px !important; }
+
+  /* Mobile essays menu (top-right hamburger) */
+  .mobile-menu-btn {
+    display: flex;
+    position: fixed;
+    top: 8px;
+    right: 12px;
+    z-index: 150;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--bg1) 92%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text2);
+    cursor: pointer;
+    font-family: inherit;
+    padding: 0;
+  }
+  .mobile-menu-btn svg { width: 18px; height: 18px; }
+  .mobile-menu-panel {
+    display: none;
+    position: fixed;
+    top: 50px;
+    right: 12px;
+    z-index: 150;
+    background: var(--bg1);
+    border: 1px solid var(--border3);
+    border-radius: 10px;
+    padding: 8px 0;
+    min-width: 180px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+  .mobile-menu-panel.open { display: block; }
+  .mobile-menu-panel a {
+    display: block;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--amber);
+    text-decoration: none;
+  }
+  .mobile-menu-panel a:active { background: color-mix(in srgb, var(--amber) 10%, transparent); }
+  .mobile-menu-divider { height: 1px; background: var(--border); margin: 4px 12px; }
+  .mobile-menu-panel .menu-label {
+    display: block;
+    padding: 6px 16px 2px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+    text-transform: uppercase;
+  }
 
   /* Logo: smaller on mobile */
   .logo-wrap svg { width: 40px !important; height: 58px !important; }

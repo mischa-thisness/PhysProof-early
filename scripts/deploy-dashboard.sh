@@ -154,9 +154,9 @@ DEPLOY_RESPONSE=$(curl -sf -X PUT \
       "namespace_id": "${KV_NAMESPACE_ID}"
     }${CF_ANALYTICS_TOKEN:+,
     {
-      "name": "CF_ANALYTICS_TOKEN",
-      "type": "secret_text",
-      "text": "${CF_ANALYTICS_TOKEN}"
+      \"name\": \"CF_ANALYTICS_TOKEN\",
+      \"type\": \"secret_text\",
+      \"text\": \"${CF_ANALYTICS_TOKEN}\"
     }}
   ],
   "compatibility_date": "2025-12-01"

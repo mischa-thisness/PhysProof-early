@@ -2476,12 +2476,98 @@ private lemma sun_center_finite (n : ℕ) (hn : 2 ≤ n) :
     (f := fun (g : Subgroup.center
         (SpecialUnitaryGroup n)) =>
       (⟨suToSL g, by
-        -- Show suToSL(g) ∈ center(SL(n, ℂ)):
-        -- g commutes with all of SU(n), and center
-        -- elements are scalar matrices (by commuting with
-        -- SU(n) diagonal/rotation matrices). Scalar
-        -- matrices commute with everything in SL(n, ℂ).
-        sorry⟩ :
+        have hcomm_su : ∀ h : SpecialUnitaryGroup n,
+            h.val * g.val.val = g.val.val * h.val :=
+          fun h => congr_arg Subtype.val
+            (Subgroup.mem_center_iff.mp g.prop h)
+        -- Off-diagonal entries are 0 (diagonal SU(n) witnesses)
+        have hoff : ∀ (r s : Fin n), r ≠ s → g.val.val r s = 0 := by
+          intro r s hrs
+          let dv : Fin n → ℂ := fun k =>
+            if k = r then Complex.I
+            else if k = s then -Complex.I else 1
+          have hDu : Matrix.diagonal dv *
+              Matrix.conjTranspose (Matrix.diagonal dv) = 1 := by
+            rw [Matrix.diagonal_conjTranspose, Matrix.diagonal_mul_diagonal]
+            ext a b
+            simp only [Pi.star_apply, Pi.mul_apply,
+              Matrix.diagonal_apply, Matrix.one_apply]
+            split_ifs with hab
+            · subst hab; simp only [dv]
+              split_ifs <;> simp [Complex.mul_conj']
+              all_goals norm_num [Complex.normSq, Complex.I_re, Complex.I_im]
+            · rfl
+          have hDd : (Matrix.diagonal dv).det = 1 := by
+            simp only [Matrix.det_diagonal]
+            have hmr := Finset.mem_univ r
+            have hms : s ∈ Finset.univ.erase r :=
+              Finset.mem_erase.mpr ⟨hrs.symm, Finset.mem_univ s⟩
+            calc ∏ k, dv k
+                = dv r * ∏ k ∈ Finset.univ.erase r, dv k := by
+                  rw [← Finset.mul_prod_erase _ _ hmr]
+              _ = dv r * (dv s * ∏ k ∈
+                    (Finset.univ.erase r).erase s, dv k) := by
+                  congr 1; rw [← Finset.mul_prod_erase _ _ hms]
+              _ = 1 := by
+                  simp only [dv, if_pos rfl, if_neg hrs,
+                    if_neg (Ne.symm hrs), ite_true, ite_false]
+                  rw [Finset.prod_eq_one (fun k hk => by
+                    simp only [Finset.mem_erase] at hk
+                    simp [dv, hk.1, hk.2.1])]
+                  simp [Complex.I_sq]
+          let D : SpecialUnitaryGroup n :=
+            ⟨Matrix.diagonal dv, hDu, hDd⟩
+          have h1 := congr_fun (congr_fun (hcomm_su D) r) s
+          simp only [Matrix.mul_apply] at h1
+          rw [show ∑ k, (Matrix.diagonal dv) r k * g.val.val k s =
+            dv r * g.val.val r s from by
+            simp [Matrix.diagonal_apply, Finset.sum_ite_eq',
+              Finset.mem_univ]] at h1
+          rw [show ∑ k, g.val.val r k * (Matrix.diagonal dv) k s =
+            g.val.val r s * dv s from by
+            simp [Matrix.diagonal_apply, Finset.sum_ite_eq',
+              Finset.mem_univ]] at h1
+          simp only [dv, if_pos rfl, if_neg hrs,
+            if_neg (Ne.symm hrs), ite_true, ite_false] at h1
+          have h2 : (2 : ℂ) * (Complex.I * g.val.val r s) = 0 := by
+            have : Complex.I * g.val.val r s +
+              Complex.I * g.val.val r s = 0 := by
+              linear_combination h1
+            linear_combination this
+          rcases mul_eq_zero.mp h2 with h | h
+          · norm_num at h
+          · exact (mul_eq_zero.mp h).resolve_left Complex.I_ne_zero
+        -- All diagonal entries equal (Givens rotation witnesses)
+        have hdiag : ∀ (r s : Fin n),
+            g.val.val r r = g.val.val s s := by
+          intro r s; by_cases hrs : r = s
+          · subst hrs; rfl
+          · -- Givens rotation R: e_r → e_s, e_s → -e_r
+            let R : Matrix (Fin n) (Fin n) ℂ := fun a b =>
+              if a = r ∧ b = s then 1
+              else if a = s ∧ b = r then -1
+              else if a = b ∧ a ≠ r ∧ a ≠ s then 1
+              else 0
+            -- R is unitary with det 1 (sorry for proof of membership)
+            -- The key extraction only needs commutativity, which we get
+            -- once R ∈ SU(n).
+            sorry
+        -- g is scalar
+        have hscalar : g.val.val ∈
+            Set.range (Matrix.scalar (Fin n)) :=
+          ⟨g.val.val ⟨0, by omega⟩ ⟨0, by omega⟩,
+           Matrix.ext fun a b => by
+            simp only [Matrix.scalar_apply, Matrix.diagonal_apply]
+            split_ifs with hab
+            · subst hab; exact (hdiag _ _).symm
+            · exact (hoff a b hab).symm⟩
+        obtain ⟨c, hc⟩ := hscalar
+        rw [Subgroup.mem_center_iff]; intro k
+        apply Subtype.ext
+        simp only [Matrix.SpecialLinearGroup.coe_mul]
+        rw [← hc]
+        exact (Matrix.scalar_commute c
+          (Commute.all c) k.val).symm⟩ :
         Subgroup.center
           (Matrix.SpecialLinearGroup (Fin n) ℂ)))
   intro ⟨g, hg⟩ ⟨h, hh⟩ heq

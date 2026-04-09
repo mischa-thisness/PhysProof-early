@@ -973,26 +973,132 @@ theorem spectralUnitaryGroup_strong_continuity
         2 * ‖x - y‖ := by rw [hterm1, hterm3]; ring
     -- Terms 1+3 < ε/2
     have h13_bound : 2 * ‖x - y‖ < ε / 2 := by linarith
-    -- Term 2: ‖U(h)(E_N x) - E_N x‖
-    -- Key insight: y = E_N x has spectral support in [-N,N).
-    -- U(h)y - y = integralBounded(expFun h)(y) - integralBounded(1)(y)
-    -- At step level n ≥ N: stepApprox(1, n)(y) = y (since [-N,N) ⊂ [-n,n))
-    -- and stepApprox(expFun h, n)(y) = Σ_k e^{ih·val_k} · E(I_k)(E_N x)
-    -- = Σ_k e^{ih·val_k} · E(I_k ∩ [-N,N)) x (by proj_inter)
-    -- For I_k ∩ [-N,N) = ∅: term vanishes. For I_k ∩ [-N,N) ≠ ∅: |val_k| ≤ N+1
-    -- so |e^{ih·val_k} - 1| ≤ |h|·(N+1).
-    -- By norm_stepApprox_le for the truncated function and passing to limit:
-    -- ‖U(h)y - y‖ ≤ |h|·(N+1)·‖x‖
-    --
-    -- NOTE: The formal bound ‖U(h)(E_N x) - E_N x‖ ≤ |h|·(N+1)·‖x‖ requires
-    -- showing stepApprox on spectrally-supported vectors only uses bounded val_k.
-    -- This needs proj_inter, a restricted norm_stepApprox_le, and limit passage.
-    -- DIFFICULTY: Medium (50-80 lines, mechanical but requires PVM infrastructure)
-    -- STRATEGY: Define g(t) = (e^{iht}-1)·1_{[-(N+1),N+1]}(t), show
-    --   |g(t)| ≤ |h|·(N+1), stepApprox(g,n)(E_N x) = stepApprox(expFun h - 1,n)(E_N x)
-    --   for n ≥ N+1, then norm_stepApprox_le gives bound, pass to limit.
+    -- Term 2: ‖U(h)(E_N x) - E_N x‖ ≤ |h|*(N+1)*‖x‖
+    -- Strategy: define g_h(t) = (e^{iht}-1)*1_{|t|≤N+1} with |g_h| ≤ |h|*(N+1),
+    -- show stepApprox(g_h,n)(y) = stepApprox(expFun h - 1,n)(y) for n ≥ N+1
+    -- (dyadic intervals outside [-N,N) give zero on y = E_N x by proj_inter),
+    -- then norm_stepApprox_le + limit passage gives the bound.
     -- REFERENCE: Reed & Simon Vol. I, Thm VIII.8 (spectral tail control)
-    sorry
+    -- expFun h is continuous
+    have hexpFun_cont : Continuous (expFun h) := by
+      unfold expFun
+      exact Complex.continuous_exp.comp ((continuous_const).mul (Complex.continuous_ofReal))
+    -- stepApprox E (expFun h) n y → U(h) y
+    have hstep_conv := ProjectionValuedMeasure.integralBounded_tendsto_stepApprox
+      E.pvm (expFun h) (expFun_bdd h) hexpFun_cont y
+    -- For n ≥ N, E([-n,n))(y) = y by proj_inter
+    have hy_stable : ∀ n : ℕ, N ≤ n →
+        (E.pvm.proj (Set.Ico (-(n : ℝ)) n)).toClm y = y := by
+      intro n hn
+      have hsubset : Set.Ico (-(N : ℝ)) (N : ℝ) ⊆ Set.Ico (-(n : ℝ)) (n : ℝ) :=
+        Set.Ico_subset_Ico (neg_le_neg (Nat.cast_le.mpr hn)) (Nat.cast_le.mpr hn)
+      have hinter := E.pvm.proj_inter (Set.Ico (-(n : ℝ)) n) (Set.Ico (-(N : ℝ)) N)
+      rw [Set.inter_eq_right.mpr hsubset] at hinter
+      change (E.pvm.proj (Set.Ico (-(n : ℝ)) n)).toClm (E_N x) = E_N x
+      rw [show E_N x = (E.pvm.proj (Set.Ico (-(N : ℝ)) N)).toClm x from rfl,
+          ← ContinuousLinearMap.comp_apply, hinter.symm]
+    -- For n ≥ N, stepApprox(1,n)(y) = y
+    have hstep_one_y : ∀ n : ℕ, N ≤ n →
+        (E.pvm.stepApprox (fun _ => (1 : ℂ)) n) y = y := by
+      intro n hn; rw [ProjectionValuedMeasure.stepApprox_one]; exact hy_stable n hn
+    -- ‖y‖ ≤ ‖x‖ (projection contractivity)
+    have hy_le : ‖y‖ ≤ ‖x‖ := by
+      show ‖E_N x‖ ≤ ‖x‖
+      exact (E.pvm.proj (Set.Ico (-(N : ℝ)) N)).norm_apply_le x
+    -- Truncated difference function: g_h(t) = (e^{iht}-1) when |t| ≤ N+1, else 0
+    set g_h : ℝ → ℂ := fun t =>
+      if |t| ≤ (N : ℝ) + 1 then expFun h t - 1 else 0 with hg_h_def
+    have hg_nn : (0 : ℝ) ≤ |h| * ((N : ℝ) + 1) := by positivity
+    have hg_bound : ∀ t, ‖g_h t‖ ≤ |h| * ((N : ℝ) + 1) := by
+      intro t; simp only [g_h]; split_ifs with ht
+      · have hrewrite : Complex.I * (h : ℂ) * (t : ℂ) =
+            Complex.I * ((h * t : ℝ) : ℂ) := by push_cast; ring
+        calc ‖expFun h t - 1‖
+            = ‖Complex.exp (Complex.I * ↑(h * t)) - 1‖ := by simp only [expFun, hrewrite]
+          _ ≤ ‖(h * t : ℝ)‖ := Real.norm_exp_I_mul_ofReal_sub_one_le
+          _ = |h| * |t| := by rw [Real.norm_eq_abs, abs_mul]
+          _ ≤ |h| * ((N : ℝ) + 1) := mul_le_mul_of_nonneg_left ht (abs_nonneg _)
+      · simp [hg_nn]
+    -- Projections onto sets disjoint from [-N,N) kill y = E_N x
+    have h_proj_zero : ∀ (S : Set ℝ), Disjoint S (Set.Ico (-(N : ℝ)) N) →
+        (E.pvm.proj S).toClm y = 0 := by
+      intro S hdS
+      change (E.pvm.proj S).toClm ((E.pvm.proj (Set.Ico (-(N : ℝ)) N)).toClm x) = 0
+      rw [← ContinuousLinearMap.comp_apply, ← E.pvm.proj_inter,
+          Set.disjoint_iff_inter_eq_empty.mp hdS, E.pvm.proj_empty]
+      simp [OrthogonalProjection.zero]
+    -- Step equality: stepApprox(g_h,n)(y) = stepApprox(expFun h - 1,n)(y) for n ≥ N+1
+    set_option maxHeartbeats 800000 in
+    have hstep_eq : ∀ n : ℕ, N + 1 ≤ n →
+        (E.pvm.stepApprox g_h n) y =
+        (E.pvm.stepApprox (fun t => expFun h t - 1) n) y := by
+      intro n hn
+      simp only [ProjectionValuedMeasure.stepApprox,
+                  ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply]
+      apply Finset.sum_congr rfl
+      intro k hk; rw [Finset.mem_range] at hk
+      simp only [hg_h_def]; split_ifs with hval
+      · rfl
+      · simp only [zero_smul, abs_le, not_and_or, not_le] at hval ⊢
+        push_cast at hval
+        have h2n_pos : (0 : ℝ) < (2 : ℝ) ^ n := pow_pos two_pos n
+        have h_inv_le : 1 / (2:ℝ)^n ≤ 1 := by
+          rw [div_le_one h2n_pos]; exact_mod_cast Nat.one_le_two_pow (n := n)
+        have h_proj_Ik := h_proj_zero
+          (Set.Ico (↑(-(n:ℤ) * (2:ℤ)^n + (k:ℤ)) / (2:ℝ)^n)
+            (↑(-(n:ℤ) * (2:ℤ)^n + (k:ℤ)) / (2:ℝ)^n + 1 / (2:ℝ)^n))
+          (by rcases hval with hval | hval
+              · rw [Set.disjoint_iff]; intro t ⟨h1, h2⟩
+                simp only [Set.mem_Ico] at h1 h2; push_cast at h1; linarith [h1.2, h2.1]
+              · rw [Set.disjoint_iff]; intro t ⟨h1, h2⟩
+                simp only [Set.mem_Ico] at h1 h2; push_cast at h1; linarith [h1.1, h2.2])
+        symm; rw [show (E.pvm.proj (Set.Ico _ _)).toClm y = 0 from
+          by exact_mod_cast h_proj_Ik]; simp
+    -- Diff equality: stepApprox(expFun h,n)(y) - y = stepApprox(g_h,n)(y) for n ≥ N+1
+    have hstep_diff_eq : ∀ n : ℕ, N + 1 ≤ n →
+        (E.pvm.stepApprox (expFun h) n) y - y =
+        (E.pvm.stepApprox g_h n) y := by
+      intro n hn
+      have hclm_eq : E.pvm.stepApprox (expFun h) n -
+          E.pvm.stepApprox (fun _ => (1 : ℂ)) n =
+          E.pvm.stepApprox (fun t => expFun h t - 1) n := by
+        ext v; simp only [ProjectionValuedMeasure.stepApprox,
+          ContinuousLinearMap.sub_apply, ContinuousLinearMap.sum_apply,
+          ContinuousLinearMap.smul_apply, ← Finset.sum_sub_distrib]
+        congr 1; ext k; rw [sub_smul, one_smul]
+      rw [hstep_eq n hn,
+          show (E.pvm.stepApprox (expFun h) n) y - y =
+            (E.pvm.stepApprox (expFun h) n) y -
+            (E.pvm.stepApprox (fun _ => (1 : ℂ)) n) y from by
+              rw [hstep_one_y n (Nat.le_of_succ_le hn)],
+          ← ContinuousLinearMap.sub_apply, hclm_eq]
+    -- Norm bound at step level + limit passage
+    have hterm2_bound : ‖(spectralUnitaryGroup E h).toClm y - y‖ ≤
+        |h| * ((N : ℝ) + 1) * ‖x‖ := by
+      have hstep_diff_bound : ∀ n, N + 1 ≤ n →
+          ‖(E.pvm.stepApprox (expFun h) n) y - y‖ ≤
+          |h| * ((N : ℝ) + 1) * ‖x‖ := by
+        intro n hn; rw [hstep_diff_eq n hn]
+        exact (ProjectionValuedMeasure.norm_stepApprox_le E.pvm g_h _ hg_nn hg_bound n y).trans
+          (mul_le_mul_of_nonneg_left hy_le (by positivity))
+      exact le_of_tendsto (hstep_conv.sub tendsto_const_nhds).norm
+        (Filter.eventually_atTop.mpr ⟨N + 1, fun n hn => hstep_diff_bound n hn⟩)
+    -- Combine: ‖U(h)x - x‖ ≤ 2‖x-y‖ + ‖U(h)y - y‖ < ε/2 + ε/2 = ε
+    have h_Npos : (0 : ℝ) < (N : ℝ) + 1 := by positivity
+    have h_xpos : (0 : ℝ) < ‖x‖ + 1 := by positivity
+    have hterm2_lt : |h| * ((N : ℝ) + 1) * ‖x‖ < ε / 2 := by
+      rcases eq_or_lt_of_le (norm_nonneg x) with hx0 | hxp
+      · rw [← hx0]; simp; linarith
+      · have step1 : |h| * ((N : ℝ) + 1) * ‖x‖ <
+            δ * ((N : ℝ) + 1) * ‖x‖ :=
+          mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_right hh h_Npos) hxp
+        have step2 : δ * ((N : ℝ) + 1) * ‖x‖ ≤ ε / 4 := by
+          simp only [hδ_def]
+          rw [div_mul_eq_mul_div, div_mul_eq_mul_div]
+          rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+          nlinarith [norm_nonneg x]
+        linarith
+    linarith [htri, hterms13, hterm2_bound]
   -- Step 2: Use ‖U(h)x - x‖ → 0 to prove continuity at every point s.
   rw [Metric.continuous_iff]
   intro s ε hε

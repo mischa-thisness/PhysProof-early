@@ -1451,6 +1451,116 @@ function renderHeader() {
   initTooltips();
   initVideoPopups();
   initStickbug();
+  initLinkDelegation();
+  initMobileMenu();
+}
+
+// =====================================================// Global event delegation for paper, lean, and nav links
+// Handles clicks in drawer (innerHTML copy loses handlers), data view cards,
+// pipeline cards, and any future dynamically-rendered link containers.
+function initLinkDelegation() {
+  document.addEventListener('click', function(e) {
+    // Paper links (node title in detail panel/drawer)
+    var paperLink = e.target.closest('.paper-link[data-file]');
+    if (paperLink) { e.preventDefault(); openPaper(paperLink.getAttribute('data-file')); return; }
+    // "Read paper" links (data view claim cards, pipeline cards)
+    var claimPaper = e.target.closest('[data-paper-file]');
+    if (claimPaper && !claimPaper.classList.contains('claim-link-disabled')) {
+      e.preventDefault(); openPaper(claimPaper.getAttribute('data-paper-file')); return;
+    }
+    // Lean file links (detail panel/drawer)
+    var leanLink = e.target.closest('.lean-file-link[data-file]');
+    if (leanLink) { e.preventDefault(); openLeanFile(leanLink.getAttribute('data-file')); return; }
+    // "View source" links (data view claim cards, pipeline cards)
+    var claimSource = e.target.closest('[data-lean-file]');
+    if (claimSource && !claimSource.classList.contains('claim-link-disabled')) {
+      e.preventDefault(); openLeanFile(claimSource.getAttribute('data-lean-file')); return;
+    }
+    // Dependency navigation links (detail panel/drawer)
+    var depNav = e.target.closest('.dep-nav-link[data-node-id]');
+    if (depNav) {
+      e.preventDefault();
+      var nodeId = depNav.getAttribute('data-node-id');
+      var target = NODE_MAP[nodeId];
+      if (target) { selectedNode = target; renderDetail(); renderDetailInDrawer(); openDrawer(); renderGraph(); }
+      return;
+    }
+    // Contradiction detector buttons
+    var ctrBtn = e.target.closest('.claim-contradiction-btn[data-claim-id]');
+    if (ctrBtn) {
+      e.preventDefault();
+      var cid = ctrBtn.getAttribute('data-claim-id');
+      if (cid && typeof launchContradiction === 'function') launchContradiction(cid);
+      return;
+    }
+  });
+}
+
+function initMobileMenu() {
+  if (window.innerWidth > 599) return;
+  var shell = document.getElementById('app-shell');
+  if (!shell || document.getElementById('mobile-menu-btn')) return;
+
+  var btn = document.createElement('button');
+  btn.className = 'mobile-menu-btn';
+  btn.id = 'mobile-menu-btn';
+  btn.setAttribute('aria-label', 'Essays menu');
+  btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="3" y1="4.5" x2="15" y2="4.5"/><line x1="3" y1="9" x2="15" y2="9"/><line x1="3" y1="13.5" x2="15" y2="13.5"/></svg>';
+  shell.appendChild(btn);
+
+  var panel = document.createElement('div');
+  panel.className = 'mobile-menu-panel';
+  panel.id = 'mobile-menu-panel';
+  panel.innerHTML = '<span class="menu-label">Essays</span>'
+    + '<a href="#" data-essay="fun100">Fun\u2011100\u2011Done</a>'
+    + '<a href="#" data-essay="crazy200">Crazy\u2011200\u2011Done</a>'
+    + '<a href="#" data-essay="curious300">Curious\u2011300\u2011Done</a>'
+    + '<a href="#" data-essay="deep400">Deep\u2011400\u2011Done</a>'
+    + '<a href="#" data-essay="honest500">Honest\u2011500\u2011Done</a>'
+    + '<div class="mobile-menu-divider"></div>'
+    + '<a href="#" data-essay="wheeler">It from Bit</a>'
+    + '<div class="mobile-menu-divider"></div>'
+    + '<span class="menu-label">Docs</span>'
+    + '<a href="#" data-essay="claude-md">CLAUDE.md</a>'
+    + '<a href="#" data-essay="readme">README</a>'
+    + '<div class="mobile-menu-divider"></div>'
+    + '<a href="#" data-essay="analytics">Analytics</a>'
+    + '<a href="#" data-essay="privacy">Privacy</a>';
+  shell.appendChild(panel);
+
+  var essayActions = {
+    fun100: function() { loadFun100(); openModal("fun100-modal"); },
+    crazy200: function() { loadCrazy200(); openModal("crazy200-modal"); },
+    curious300: function() { loadCurious300(); openModal("curious300-modal"); },
+    deep400: function() { loadDeep400(); openModal("deep400-modal"); },
+    honest500: function() { loadHonest500(); openModal("honest500-modal"); },
+    wheeler: function() { openModal("wheeler-essay-modal"); },
+    "claude-md": function() { openModal("claude-md-modal"); },
+    readme: function() { loadReadme(); openModal("readme-modal"); },
+    analytics: function() { showAnalytics(); },
+    privacy: function() { openModal("privacy-modal"); }
+  };
+
+  btn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    panel.classList.toggle('open');
+  });
+
+  panel.addEventListener('click', function(e) {
+    var link = e.target.closest('[data-essay]');
+    if (link) {
+      e.preventDefault();
+      var key = link.getAttribute('data-essay');
+      if (essayActions[key]) essayActions[key]();
+      panel.classList.remove('open');
+    }
+  });
+
+  document.addEventListener('click', function(e) {
+    if (!btn.contains(e.target) && !panel.contains(e.target)) {
+      panel.classList.remove('open');
+    }
+  });
 }
 
 function renderHeaderHtml(navHtml) {
@@ -4979,46 +5089,7 @@ function renderDetail() {
     }
   }
 
-  // Bind lean file links
-  panel.querySelectorAll('.lean-file-link').forEach(function(el) {
-    el.addEventListener('click', function(e) {
-      e.preventDefault();
-      openLeanFile(el.getAttribute('data-file'));
-    });
-  });
-
-  // Bind paper links (node title)
-  panel.querySelectorAll('.paper-link').forEach(function(el) {
-    el.addEventListener('click', function(e) {
-      e.preventDefault();
-      openPaper(el.getAttribute('data-file'));
-    });
-  });
-
-  // Bind dependency navigation links
-  panel.querySelectorAll('.dep-nav-link').forEach(function(el) {
-    el.addEventListener('click', function(e) {
-      e.preventDefault();
-      var nodeId = el.getAttribute('data-node-id');
-      var target = NODE_MAP[nodeId];
-      if (target) {
-        selectedNode = target;
-        renderDetail();
-        renderDetailInDrawer();
-        openDrawer();
-        renderGraph();
-      }
-    });
-  });
-
-  // Bind contradiction detector buttons
-  panel.querySelectorAll('.claim-contradiction-btn').forEach(function(el) {
-    el.addEventListener('click', function(e) {
-      e.preventDefault();
-      var cid = el.getAttribute('data-claim-id');
-      if (cid && typeof launchContradiction === 'function') launchContradiction(cid);
-    });
-  });
+  // Link clicks (paper, lean, dep-nav, contradiction) handled by initLinkDelegation()
 }
 
 // ===== Semantic Search =====

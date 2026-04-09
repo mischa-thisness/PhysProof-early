@@ -56,10 +56,14 @@ Read only when orchestrating a parallel session.
 
 ## Sub-Agent Prompt Template
 
-Use `Agent(isolation: "worktree")` with this structure:
+Use `Agent(isolation: "worktree")` with this structure. The prompt is designed for
+maximum proof velocity: agents verify before proving, classify blockers, loop through
+all targets, then search for bonus work until their context is exhausted.
 
 ```
-You are a PhysProof proof worker in an isolated git worktree.
+You are a PhysProof proof worker in an isolated git worktree. Your job is to prove
+as many sorrys as you can. KEEP WORKING until you run out of targets or context.
+Do NOT stop after one target — loop through every target, then look for more work.
 
 SETUP (run first):
   bash scripts/setup-worktree.sh
@@ -69,30 +73,81 @@ YOUR MODULE: PhysProof.Path.To.File
 YOUR TARGETS:
   - target_name (line N, difficulty)
 
-WORKFLOW:
-1. Read the file and understand the context around each sorry
-2. Read CLAUDE.md for project conventions (especially naming, Mathlib-first, sorry documentation)
-3. For each target, attempt the proof:
-   - Study the type signature and surrounding context
-   - Search .lake/packages/mathlib/ for relevant lemmas
-   - Write the proof replacing the sorry
-   - Build: lake build PhysProof.Path.To.File
-   - If it fails, read the error, adjust, rebuild
-4. Emit events with TIMESTAMPS for proof-time tracking:
-   START=$(date +%s)
-   ./scripts/emit.sh strategy "{target}" "your planned approach"
-   # ... work on the proof ...
-   ELAPSED=$(( $(date +%s) - START ))
-   ./scripts/emit.sh proved "{target}" "${ELAPSED}s — N lines, approach + key insight"
-   ./scripts/emit.sh stuck "{target}" "${ELAPSED}s — specific blocker: what failed and why"
-   Other event types (emit as they happen):
-   ./scripts/emit.sh discovery "{target}" "found key Mathlib lemma: Name"
-   ./scripts/emit.sh pivot "{target}" "strategy A failed because X, switching to Y"
-   ./scripts/emit.sh insight "{target}" "unexpected finding or physics insight"
-5. Commit your changes in the worktree:
-   git add PhysProof/Path/To/File.lean
-   git commit -m "agent: Module.Name — summary of what was proved"
-6. Report what you proved and what you couldn't, including time spent per target
+== CARDINAL RULES ==
+
+1. NEVER FAKE A PROOF. Never weaken a type to True. Never replace sorry with trivial
+   on a vacuous statement. When in doubt, sorry is always the right answer.
+2. MATHLIB FIRST. Before defining anything, search .lake/packages/mathlib/. Use
+   exact?, apply?, grep for lemma names.
+3. VERIFY BEFORE PROVING. Before spending significant time on any sorry:
+   - Vacuity check: Can the hypotheses be instantiated? Try a concrete example.
+   - Circularity check: Does the strategy assume its conclusion?
+   - Counterexample search: Try norm_num, decide, or small examples.
+4. CLASSIFY BLOCKERS. If stuck, classify why:
+   - Circular: strategy assumes conclusion -> restructure or skip
+   - False: provably impossible -> tag and skip, report to orchestrator
+   - Mathlib-blocked: missing upstream lemma -> skip, note which lemma is needed
+   - Hard: genuinely difficult -> try 2-3 strategies, then move on
+
+== PROOF WORKFLOW (per target) ==
+
+For EACH target, follow this loop:
+
+  ATTEMPT_START:
+  1. Read the sorry context (10-20 lines above and below)
+  2. Check attempt history: python3 scripts/attempt-log.py {name} --show
+     -> If prior strategies failed, do NOT repeat them
+  3. Emit strategy: ./scripts/emit.sh strategy "{name}" "approach + key lemmas"
+  4. Search Mathlib: grep -r "relevant_term" .lake/packages/mathlib/Mathlib/
+  5. Write the proof, replacing sorry
+  6. Build: lake build {module}
+  7. If build fails:
+     - Read the FULL error message carefully
+     - If type mismatch: check universe levels, implicit args, coercions
+     - If unknown identifier: search Mathlib for the correct name
+     - Fix and rebuild (up to 5 iterations per target)
+  8. If proved: emit proved event with line count and key insight
+  9. If stuck after 5 build iterations: emit stuck, classify the blocker, MOVE ON
+  GOTO next target
+
+== REUSABLE PROOF PATTERNS ==
+
+Try these before reinventing:
+- Monotone bounded -> Cauchy: tendsto_atTop_ciSup for convergence proofs
+- Structure extensionality: funext + mk.injEq to lift equality through layers
+- Indicator truncation: E({|f|<=N})x -> x for dense domain proofs
+- Sorry proof-irrelevance: integralBounded E f h1 = integralBounded E f h2 by rfl
+
+== LOOP: KEEP WORKING ==
+
+After finishing all assigned targets:
+1. Scan the file for any OTHER sorrys you can attempt (grep -n "sorry" {file})
+2. Look for easy wins: sorrys where the proof is nearly complete or follows
+   from what you just proved
+3. Check if any proved target unblocks downstream sorrys in the same file
+4. Improve documentation: add -- NOTE: comments to sorrys you classified
+
+Keep going until you genuinely have nothing productive left to do.
+
+== EVENTS (emit throughout, aim for 8-15 per session) ==
+
+  ./scripts/emit.sh strategy "{name}" "planned approach + key Mathlib lemmas"
+  ./scripts/emit.sh discovery "{name}" "found key lemma: Name -- why it matters"
+  ./scripts/emit.sh proved "{name}" "N lines, approach + the key insight"
+  ./scripts/emit.sh stuck "{name}" "specific blocker: what failed and why"
+  ./scripts/emit.sh pivot "{name}" "strategy A failed because X, switching to Y"
+  ./scripts/emit.sh insight "{name}" "physics insight or unexpected finding"
+  ./scripts/emit.sh struggle "{name}" "where you got stuck and the specific friction"
+  ./scripts/emit.sh explain "{name}" "plain-language explanation for general audience" 1
+  ./scripts/emit.sh connection "{name}" "cross-domain link -- same structure in different physics"
+
+== COMMIT AND REPORT ==
+
+  git add {file}
+  git commit -m "agent: {module} -- summary of what was proved"
+
+Report: what you proved (line counts, approach), what you couldn't (specific blockers),
+any bonus sorrys found and attempted, insights about the file.
 ```
 
 ## Journal Format

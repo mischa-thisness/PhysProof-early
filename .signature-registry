@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-08T21:36:50.927695",
+  "generated": "2026-04-09T17:59:39.800325",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -1291,63 +1291,63 @@
     },
     "psu_simple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2499,
+      "line": 2585,
       "kind": "lemma",
       "signature": "private lemma psu_simple (n : \u2115) (hn : 2 \u2264 n) : \u2200 (M : Subgroup (SpecialUnitaryGroup n \u29f8 Subgroup.center (SpecialUnitaryGroup n))), M.Normal \u2192 M = \u22a5 \u2228 M = \u22a4",
       "hash": "b2b094fa62840ae3"
     },
     "sun_simple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2529,
+      "line": 2615,
       "kind": "lemma",
       "signature": "private lemma sun_simple (n : \u2115) (hn : 3 \u2264 n) : \u2200 (N : Subgroup (SpecialUnitaryGroup n)), N.Normal \u2192 IsClosed (N : Set (SpecialUnitaryGroup n)) \u2192 ConnectedSpace N \u2192 N = \u22a5 \u2228 N = \u22a4",
       "hash": "39587c6921b2b559"
     },
     "instIsTopologicalGroupSU": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2624,
+      "line": 2710,
       "kind": "instance",
       "signature": "instance instIsTopologicalGroupSU (n : \u2115) : IsTopologicalGroup (SpecialUnitaryGroup n) where continuous_mul",
       "hash": "534b7a40f7cdf83e"
     },
     "instCompactSimpleLieGroupSU": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2634,
+      "line": 2720,
       "kind": "instance",
       "signature": "instance instCompactSimpleLieGroupSU (n : \u2115) (hn : 2 \u2264 n) : CompactSimpleLieGroup (SpecialUnitaryGroup n) where topGroup",
       "hash": "7a3cf59d1527d159"
     },
     "son_simple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2680,
+      "line": 2766,
       "kind": "lemma",
       "signature": "private lemma son_simple (n : \u2115) (hn : 5 \u2264 n) : \u2200 (N : Subgroup (SpecialOrthogonalGroup n)), N.Normal \u2192 IsClosed (N : Set (SpecialOrthogonalGroup n)) \u2192 ConnectedSpace N \u2192 N = \u22a5 \u2228 N = \u22a4",
       "hash": "adf26d69cbdb745c"
     },
     "instIsTopologicalGroupSO": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2694,
+      "line": 2780,
       "kind": "instance",
       "signature": "instance instIsTopologicalGroupSO (n : \u2115) : IsTopologicalGroup (SpecialOrthogonalGroup n) where continuous_mul",
       "hash": "10ead8092d8e9031"
     },
     "SOSimple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2704,
+      "line": 2790,
       "kind": "instance",
       "signature": "instance SOSimple (n : \u2115) (hn : 3 \u2264 n) (h4 : n \u2260 4) : CompactSimpleLieGroup (SpecialOrthogonalGroup n) where topGroup",
       "hash": "6beac9c932f6bcc5"
     },
     "SU2_is_compact_simple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2807,
+      "line": 2893,
       "kind": "theorem",
       "signature": "theorem SU2_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 2) := instCompactSimpleLieGroupSU 2 (by omega) theorem SU3_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 3)",
       "hash": "f734b4c36f680c11"
     },
     "SU3_is_compact_simple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2810,
+      "line": 2896,
       "kind": "theorem",
       "signature": "theorem SU3_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 3) := instCompactSimpleLieGroupSU 3 (by omega)",
       "hash": "6c964f88d48e6109"
@@ -4959,84 +4959,84 @@
     },
     "spectralUnitaryGroup_inner_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1032,
+      "line": 1138,
       "kind": "theorem",
       "signature": "private theorem spectralUnitaryGroup_inner_continuous (E : SpectralMeasure A hsa) (x y : H) : Continuous (fun t => @inner \u2102 H _ y ((spectralUnitaryGroup E t).toClm x))",
       "hash": "f945b17b1ec67bd4"
     },
     "StronglyContUnitaryGroup.generator_isSymmetric": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1049,
+      "line": 1155,
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_isSymmetric (G : StronglyContUnitaryGroup H) : (StronglyContUnitaryGroup.generator G).IsSymmetric",
       "hash": "aa18de609c277772"
     },
     "exp_diff_quot_tendsto": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1110,
+      "line": 1216,
       "kind": "theorem",
       "signature": "private theorem exp_diff_quot_tendsto (\u03b1 : \u211d) : Filter.Tendsto (fun t : \u211d => (Complex.exp (Complex.I * (t : \u2102) * (\u03b1 : \u2102)) - 1) / (Complex.I * (t : \u2102))) (nhdsWithin (0 : \u211d) {(0 : \u211d)}\u1d9c) (nhds (\u03b1 : \u2102))",
       "hash": "50e6dec2c4c5282f"
     },
     "exp_diff_quot_norm_le": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1168,
+      "line": 1274,
       "kind": "theorem",
       "signature": "private theorem exp_diff_quot_norm_le (\u03b1 : \u211d) (t : \u211d) (ht : t \u2260 0) : \u2016(Complex.exp (Complex.I * (t : \u2102) * (\u03b1 : \u2102)) - 1) / (Complex.I * (t : \u2102))\u2016 \u2264 |\u03b1|",
       "hash": "409400663f20142b"
     },
     "spectralGenerator_extends": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1197,
+      "line": 1303,
       "kind": "theorem",
       "signature": "theorem spectralGenerator_extends (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) : G.generator.IsExtensionOf A",
       "hash": "f7071447733d95ad"
     },
     "adjointDomain_antitone_of_extension": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1269,
+      "line": 1375,
       "kind": "theorem",
       "signature": "theorem adjointDomain_antitone_of_extension {S T : UnboundedOperator H} (hext : T.IsExtensionOf S) : (T.adjointDomain : Set H) \u2286 (S.adjointDomain : Set H)",
       "hash": "f90a4ac84d12d224"
     },
     "spectralGenerator_restriction": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1311,
+      "line": 1417,
       "kind": "theorem",
       "signature": "theorem spectralGenerator_restriction (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) (G : StronglyContUnitaryGroup H) (hG : \u2200 t, G.U t = spectralUnitaryGroup E t) : A.IsExtensionOf G.generator",
       "hash": "2584aadd9ed4a9bf"
     },
     "stones_theorem_forward": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1411,
+      "line": 1517,
       "kind": "theorem",
       "signature": "theorem stones_theorem_forward (A : UnboundedOperator H) (hsa : A.IsSelfAdjoint) (E : SpectralMeasure A hsa) (hE : E.Represents A hsa) : \u2203 (G : StronglyContUnitaryGroup H), G.generator.IsExtensionOf A \u2227 A.IsExtensionOf G.generator",
       "hash": "fbc3523893c0189c"
     },
     "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1438,
+      "line": 1544,
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective (G : StronglyContUnitaryGroup H) : Function.Surjective ((G.generator).shiftByScalar (-Complex.I))",
       "hash": "6bf8275528ace274"
     },
     "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1656,
+      "line": 1762,
       "kind": "theorem",
       "signature": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective (G : StronglyContUnitaryGroup H) : Function.Surjective ((G.generator).shiftByScalar Complex.I)",
       "hash": "aaff76e027b8ba5f"
     },
     "stones_theorem_reverse": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1768,
+      "line": 1874,
       "kind": "theorem",
       "signature": "theorem stones_theorem_reverse (G : StronglyContUnitaryGroup H) : (StronglyContUnitaryGroup.generator G).IsSelfAdjoint",
       "hash": "00a9ce49285fd4e9"
     },
     "stones_theorem": {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1883,
+      "line": 1989,
       "kind": "theorem",
       "signature": "theorem stones_theorem : \u2203 (\u03a6 : { A : UnboundedOperator H // A.IsSelfAdjoint } \u2243 StronglyContUnitaryGroup H),",
       "hash": "f52cf4ed0bef1352"
@@ -11917,126 +11917,126 @@
     },
     "YMGaugeGroup": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 197,
+      "line": 196,
       "kind": "class",
       "signature": "class YMGaugeGroup (G : Type*) [TopologicalSpace G] [Group G] : Prop where /",
       "hash": "428155d6578f324d"
     },
     "ymLieAlgebra": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 216,
+      "line": 215,
       "kind": "def",
       "signature": "def ymLieAlgebra (G : Type*) [TopologicalSpace G] [Group G] [YMGaugeGroup G] : Type",
       "hash": "2bbc23570feea509"
     },
     "GaugeField": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 229,
+      "line": 228,
       "kind": "structure",
       "signature": "structure GaugeField (gAlg : Type*) [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] where /",
       "hash": "89e1893487f734f2"
     },
     "fieldStrength": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 240,
+      "line": 239,
       "kind": "def",
       "signature": "noncomputable def fieldStrength {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (A : GaugeField gAlg) : (Fin 4 \u2192 \u211d) \u2192 (Fin 4 \u2192 Fin 4 \u2192 gAlg)",
       "hash": "0446115e095373e6"
     },
     "fieldStrength_antisymm": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 251,
+      "line": 250,
       "kind": "theorem",
       "signature": "theorem fieldStrength_antisymm {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (bracket_skew : \u2200 a b : gAlg, bracket a b = -bracket b a) (A : GaugeField gAlg) (x : Fin 4 \u2192 \u211d) (mu nu : Fin 4) : fieldStrength bracket A x mu nu = -(fieldStrength bracket A x nu mu)",
       "hash": "ec73247a5e32d0dc"
     },
     "yangMillsAction": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 288,
+      "line": 287,
       "kind": "def",
       "signature": "noncomputable def yangMillsAction {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (killingForm : gAlg \u2192\u2097[\u211d] gAlg \u2192\u2097[\u211d] \u211d) (g : \u211d) (_hg : 0 < g) (A : GaugeField gAlg) : \u211d",
       "hash": "c918b0befc64ffe4"
     },
     "AdjointRep": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 311,
+      "line": 310,
       "kind": "structure",
       "signature": "structure AdjointRep (G : Type*) [Group G] (gAlg : Type*) [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] where /",
       "hash": "80378d2196696445"
     },
     "gaugeTransform": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 344,
+      "line": 343,
       "kind": "def",
       "signature": "noncomputable def gaugeTransform {G : Type*} [TopologicalSpace G] [Group G] {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (Ad : AdjointRep G gAlg) (gauge : (Fin 4 \u2192 \u211d) \u2192 G) (gaugeDeriv : (Fin 4 \u2192 \u211d) \u2192 Fin 4 \u2192 gAlg) (A : GaugeField gAlg) (hgd : ContDiff \u211d \u22a4 (fun x : Fin 4 \u2192 \u211d => fun \u03bc : Fin 4 => Ad.toFun (gauge x) (A.toFun x \u03bc) + gaugeDeriv x \u03bc)) : GaugeField gAlg",
       "hash": "f7982d3290b25253"
     },
     "fieldStrength_gauge_covariant": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 363,
+      "line": 362,
       "kind": "theorem",
       "signature": "theorem fieldStrength_gauge_covariant {G : Type*} [TopologicalSpace G] [Group G] {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (Ad : AdjointRep G gAlg) (bracket : gAlg \u2192 gAlg \u2192 gAlg) (killingForm : gAlg \u2192\u2097[\u211d] gAlg \u2192\u2097[\u211d] \u211d) (gauge : (Fin 4 \u2192 \u211d) \u2192 G) (gaugeDeriv : (Fin 4 \u2192 \u211d) \u2192 Fin 4 \u2192 gAlg) (A : GaugeField gAlg) (hgd : ContDiff \u211d \u22a4 (fun x : Fin 4 \u2192 \u211d => fun \u03bc : Fin 4 => Ad.toFun (gauge x) (A.toFun x \u03bc) + gaugeDeriv x \u03bc))",
       "hash": "fa9665962804066e"
     },
     "yangMillsAction_gauge_invariant": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 424,
+      "line": 471,
       "kind": "theorem",
       "signature": "theorem yangMillsAction_gauge_invariant {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] {G : Type*} [TopologicalSpace G] [Group G] (Ad : AdjointRep G gAlg) (bracket : gAlg \u2192 gAlg \u2192 gAlg) (killingForm : gAlg \u2192\u2097[\u211d] gAlg \u2192\u2097[\u211d] \u211d) (hKilling_inv : \u2200 (g\u2080 : G) (X Y : gAlg), (killingForm (Ad.toFun g\u2080 X)) (Ad.toFun g\u2080 Y) = (killingForm X) Y) (g_coupling : \u211d) (hg : 0 < g_coupling) (gauge : (Fin 4 \u2192 \u211d) \u2192 G) (gaugeDeriv : (Fin 4 \u2192 \u211d) \u2192 Fin 4 \u2192 gAlg) (A : GaugeField gAlg) (hgd : ContDiff \u211d \u22a4 (f",
       "hash": "c87f451758afbebb"
     },
     "covariantDerivative": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 482,
+      "line": 531,
       "kind": "def",
       "signature": "noncomputable def covariantDerivative {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (A : GaugeField gAlg) (omega : (Fin 4 \u2192 \u211d) \u2192 gAlg) : (Fin 4 \u2192 \u211d) \u2192 (Fin 4 \u2192 gAlg)",
       "hash": "d2ca66a5ee1cacba"
     },
     "isYangMillsSolution": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 491,
+      "line": 540,
       "kind": "def",
       "signature": "def isYangMillsSolution {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (A : GaugeField gAlg) : Prop",
       "hash": "ade1f6bd1a2cd4ef"
     },
     "schwarz_fderiv_apply": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 512,
+      "line": 561,
       "kind": "theorem",
       "signature": "theorem schwarz_fderiv_apply {E F : Type*} [NormedAddCommGroup E] [NormedSpace \u211d E] [NormedAddCommGroup F] [NormedSpace \u211d F] {f : E \u2192 F} (hf : ContDiff \u211d \u22a4 f) (x v w : E) : fderiv \u211d (fun y => fderiv \u211d f y v) x w = fderiv \u211d (fun y => fderiv \u211d f y w) x v",
       "hash": "5ba25543e5224ee8"
     },
     "BracketLeftAdd": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 549,
+      "line": 598,
       "kind": "abbrev",
       "signature": "abbrev BracketLeftAdd {gAlg : Type*} [AddCommGroup gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) : Prop",
       "hash": "19cb25391b9427d6"
     },
     "BracketRightAdd": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 554,
+      "line": 603,
       "kind": "abbrev",
       "signature": "abbrev BracketRightAdd {gAlg : Type*} [AddCommGroup gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) : Prop",
       "hash": "c2a9a4f243e5483c"
     },
     "BracketJacobi": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 559,
+      "line": 608,
       "kind": "abbrev",
       "signature": "abbrev BracketJacobi {gAlg : Type*} [AddCommGroup gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) : Prop",
       "hash": "a541c2a5a0eb8b76"
     },
     "BracketSkew": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 565,
+      "line": 614,
       "kind": "abbrev",
       "signature": "abbrev BracketSkew {gAlg : Type*} [AddCommGroup gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) : Prop",
       "hash": "d660a67d46b1fc72"
     },
     "bianchi_identity": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 590,
+      "line": 639,
       "kind": "theorem",
       "signature": "theorem bianchi_identity {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (_hla : BracketLeftAdd bracket) (_hra : BracketRightAdd bracket) (hJ : BracketJacobi bracket) (hskew : BracketSkew bracket) (bracketCLM : gAlg \u2192L[\u211d] gAlg \u2192L[\u211d] gAlg) (hbracket_eq : \u2200 a b, bracketCLM a b = bracket a b) (A : GaugeField gAlg) (x : Fin 4 \u2192 \u211d) (mu nu rho : Fin 4) : (covariantDerivative bracket A (fun y => fieldStrength bracket A y nu rho) x mu) + (covariantDerivative ",
       "hash": "6da28af97ca6f6b7"
@@ -13028,44 +13028,100 @@
       "signature": "def vevStabilizer (v : \u211d) (hv : v \u2260 0) : Subgroup SU5 where carrier",
       "hash": "2ebf1ff634205c3a"
     },
+    "inclSM_mem_stabilizer": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 256,
+      "kind": "theorem",
+      "signature": "private theorem inclSM_mem_stabilizer (x : StandardModelGroup) (v : \u211d) (_ : v \u2260 0) : (inclSM x : Matrix (Fin 5) (Fin 5) \u2102) * gutBreakingVEV v = gutBreakingVEV v * (inclSM x : Matrix (Fin 5) (Fin 5) \u2102)",
+      "hash": "669b82cda46aa4ea"
+    },
+    "inclSM_range_le_stabilizer": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 296,
+      "kind": "theorem",
+      "signature": "theorem inclSM_range_le_stabilizer (v : \u211d) (hv : v \u2260 0) : inclSM.range \u2264 vevStabilizer v hv",
+      "hash": "1680139bfd2f1817"
+    },
+    "stabilizer_le_inclSM_range": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 304,
+      "kind": "theorem",
+      "signature": "private theorem stabilizer_le_inclSM_range (v : \u211d) (hv : v \u2260 0) : vevStabilizer v hv \u2264 inclSM.range",
+      "hash": "b0704f22208c5eb8"
+    },
+    "inclSM_range_eq_stabilizer": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 311,
+      "kind": "theorem",
+      "signature": "private theorem inclSM_range_eq_stabilizer (v : \u211d) (hv : v \u2260 0) : inclSM.range = vevStabilizer v hv",
+      "hash": "4a93b5573ff5a2d7"
+    },
+    "inclSM_ker_eq_smKernel'": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 318,
+      "kind": "theorem",
+      "signature": "private theorem inclSM_ker_eq_smKernel' : inclSM.ker = SMKernel",
+      "hash": "6dd794b5ba259e8d"
+    },
+    "inclSM_to_stabilizer": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 338,
+      "kind": "def",
+      "signature": "private def inclSM_to_stabilizer (v : \u211d) (hv : v \u2260 0) : StandardModelGroup \u2192* (vevStabilizer v hv) where toFun x",
+      "hash": "ee392219627a44df"
+    },
+    "inclSM_to_stabilizer_surjective": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 348,
+      "kind": "theorem",
+      "signature": "private theorem inclSM_to_stabilizer_surjective (v : \u211d) (hv : v \u2260 0) : Function.Surjective (inclSM_to_stabilizer v hv)",
+      "hash": "409d5310233321dc"
+    },
+    "inclSM_to_stabilizer_ker": {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 359,
+      "kind": "theorem",
+      "signature": "private theorem inclSM_to_stabilizer_ker (v : \u211d) (hv : v \u2260 0) : (inclSM_to_stabilizer v hv).ker = SMKernel",
+      "hash": "0f1c227986d2ec15"
+    },
     "stabilizer_is_standard_model": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 264,
+      "line": 382,
       "kind": "theorem",
       "signature": "theorem stabilizer_is_standard_model (v : \u211d) (hv : v \u2260 0) : \u2203 (f : StandardModelGaugeGroup \u2243* (vevStabilizer v hv)), True",
       "hash": "e98c1a9785df8e81"
     },
     "massive_boson_count": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 292,
+      "line": 411,
       "kind": "theorem",
       "signature": "theorem massive_boson_count : (5 ^ 2 - 1) - (3 ^ 2 - 1 + (2 ^ 2 - 1) + 1) = 12 := by norm_num /",
       "hash": "cf7bd6771c630625"
     },
     "goldstone_count": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 301,
+      "line": 420,
       "kind": "theorem",
       "signature": "theorem goldstone_count : (5 ^ 2 - 1) - (3 ^ 2 - 1 + (2 ^ 2 - 1) + 1) = 12 := by norm_num /-!",
       "hash": "cbd5a683cecb5fab"
     },
     "elitzur_theorem_statement": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 323,
+      "line": 442,
       "kind": "theorem",
       "signature": "theorem elitzur_theorem_statement : True",
       "hash": "4667af51db8addd2"
     },
     "fms_mechanism_statement": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 348,
+      "line": 467,
       "kind": "theorem",
       "signature": "theorem fms_mechanism_statement : True",
       "hash": "ce05a5fd4df7da2a"
     },
     "hierarchy_ratio": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 380,
+      "line": 499,
       "kind": "theorem",
       "signature": "theorem hierarchy_ratio : (16 : \u2115) - 2 = 14 := by norm_num",
       "hash": "0c5a662247f765e1"

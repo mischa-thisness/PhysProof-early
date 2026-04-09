@@ -1,9 +1,9 @@
 {
-  "generated": "2026-04-08T21:36:51.429230",
+  "generated": "2026-04-09T17:59:40.320570",
   "stats": {
     "total": 116,
     "total_sorry_tokens": 150,
-    "done": 553,
+    "done": 555,
     "vacuous": 0,
     "ready": 110,
     "blocked": 0,
@@ -17,16 +17,16 @@
         "done_tokens": 27
       },
       "1": {
-        "open": 29,
-        "done": 125,
-        "open_tokens": 35,
-        "done_tokens": 125
+        "open": 28,
+        "done": 126,
+        "open_tokens": 34,
+        "done_tokens": 126
       },
       "2": {
-        "open": 15,
-        "done": 132,
-        "open_tokens": 15,
-        "done_tokens": 132
+        "open": 14,
+        "done": 133,
+        "open_tokens": 14,
+        "done_tokens": 133
       },
       "3": {
         "open": 26,
@@ -59,10 +59,10 @@
         "done_tokens": 19
       },
       "8": {
-        "open": 5,
-        "done": 17,
-        "open_tokens": 6,
-        "done_tokens": 17
+        "open": 6,
+        "done": 18,
+        "open_tokens": 7,
+        "done_tokens": 18
       },
       "9": {
         "open": 6,
@@ -2507,7 +2507,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2499,
+      "line": 2585,
       "name": "lemma psu_simple",
       "kind": "lemma",
       "decl_name": "psu_simple",
@@ -2541,7 +2541,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2634,
+      "line": 2720,
       "name": "instance instCompactSimpleLieGroupSU",
       "kind": "instance",
       "decl_name": "instCompactSimpleLieGroupSU",
@@ -2575,7 +2575,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2680,
+      "line": 2766,
       "name": "lemma son_simple",
       "kind": "lemma",
       "decl_name": "son_simple",
@@ -2609,7 +2609,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2704,
+      "line": 2790,
       "name": "instance SOSimple",
       "kind": "instance",
       "decl_name": "SOSimple",
@@ -7209,9 +7209,9 @@
       "name": "theorem spectralUnitaryGroup_strong_continuity",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_strong_continuity",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Show \u2016U(t)x - U(s)x\u2016\u00b2 = \u222b |e^{i\u03bbt} - e^{i\u03bbs}|\u00b2 d\u03bc_x(\u03bb)",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -7225,7 +7225,7 @@
         "schrodinger"
       ],
       "attempts": 1,
-      "last_attempt": "2026-04-01T14:36:38.173245",
+      "last_attempt": "2026-04-09T17:59:40.245791",
       "last_attempt_notes": "[session 74] [success] (from journal)",
       "tags": [],
       "dummy_model_candidate": null,
@@ -7240,7 +7240,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1032,
+      "line": 1138,
       "name": "theorem spectralUnitaryGroup_inner_continuous",
       "kind": "theorem",
       "decl_name": "spectralUnitaryGroup_inner_continuous",
@@ -7275,7 +7275,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1197,
+      "line": 1303,
       "name": "theorem spectralGenerator_extends",
       "kind": "theorem",
       "decl_name": "spectralGenerator_extends",
@@ -7310,7 +7310,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1311,
+      "line": 1417,
       "name": "theorem spectralGenerator_restriction",
       "kind": "theorem",
       "decl_name": "spectralGenerator_restriction",
@@ -7345,7 +7345,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1411,
+      "line": 1517,
       "name": "theorem stones_theorem_forward",
       "kind": "theorem",
       "decl_name": "stones_theorem_forward",
@@ -7380,7 +7380,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1438,
+      "line": 1544,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
@@ -7415,7 +7415,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1656,
+      "line": 1762,
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "kind": "theorem",
       "decl_name": "StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
@@ -7460,7 +7460,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 1883,
+      "line": 1989,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -15181,7 +15181,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 216,
+      "line": 215,
       "name": "def ymLieAlgebra",
       "kind": "def",
       "decl_name": "ymLieAlgebra",
@@ -15230,7 +15230,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 288,
+      "line": 287,
       "name": "def yangMillsAction",
       "kind": "def",
       "decl_name": "yangMillsAction",
@@ -15269,7 +15269,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 344,
+      "line": 343,
       "name": "def gaugeTransform",
       "kind": "def",
       "decl_name": "gaugeTransform",
@@ -15318,13 +15318,13 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 363,
+      "line": 362,
       "name": "theorem fieldStrength_gauge_covariant",
       "kind": "theorem",
       "decl_name": "fieldStrength_gauge_covariant",
       "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The field strength transforms covariantly under gauge transformations: F'_{\u03bc\u03bd}(x) = Ad(g(x))(F_{\u03bc\u03bd}(x))  This is the key identity underlying gauge invariance of the Yang-Mills action. It requires that",
       "strategy": "Expand F'_{\u03bc\u03bd} = \u2202_\u03bc A'_\u03bd - \u2202_\u03bd A'_\u03bc + [A'_\u03bc, A'_\u03bd],",
       "reference": "Bleecker, Ch. 3 Thm 3.3.1; Nakahara, Eq. (11.21)",
@@ -15357,7 +15357,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 424,
+      "line": 471,
       "name": "theorem yangMillsAction_gauge_invariant",
       "kind": "theorem",
       "decl_name": "yangMillsAction_gauge_invariant",
@@ -15406,7 +15406,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 590,
+      "line": 639,
       "name": "theorem bianchi_identity",
       "kind": "theorem",
       "decl_name": "bianchi_identity",
@@ -16921,13 +16921,83 @@
     },
     {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 264,
-      "name": "theorem stabilizer_is_standard_model",
+      "line": 256,
+      "name": "theorem inclSM_mem_stabilizer",
       "kind": "theorem",
-      "decl_name": "stabilizer_is_standard_model",
+      "decl_name": "inclSM_mem_stabilizer",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "Block diagonal matrices from inclSM commute with the diagonal VEV.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "gut_georgi_glashow",
+        "representations",
+        "sm_gauge_group"
+      ],
+      "blocks": [
+        "grand_unification"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 304,
+      "name": "theorem stabilizer_le_inclSM_range",
+      "kind": "theorem",
+      "decl_name": "stabilizer_le_inclSM_range",
       "status": "open",
       "difficulty": "hard",
       "sorry_count": 1,
+      "description": "Range of inclSM is in the VEV stabilizer.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "gut_georgi_glashow",
+        "representations",
+        "sm_gauge_group"
+      ],
+      "blocks": [
+        "grand_unification"
+      ],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
+      "line": 382,
+      "name": "theorem stabilizer_is_standard_model",
+      "kind": "theorem",
+      "decl_name": "stabilizer_is_standard_model",
+      "status": "done",
+      "difficulty": "hard",
+      "sorry_count": 0,
       "description": "The stabilizer of the GUT-breaking VEV is isomorphic to the SM gauge group.  Stab_{SU(5)}(\u27e8\u03a6\u27e9) \u2245 S(U(3) \u00d7 U(2)) \u2245 (SU(3) \u00d7 SU(2) \u00d7 U(1)) / Z\u2086  This is THE key theorem of GUT symmetry breaking: the unb",
       "strategy": "Elements commuting with diag(-1/3,-1/3,-1/3,1/2,1/2) are block diagonal S(U(3)\u00d7U(2))",
       "reference": "Georgi & Glashow (1974); Langacker \u00a74.2",
@@ -16940,7 +17010,7 @@
         "grand_unification"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-09T17:59:40.247447",
       "last_attempt_notes": "",
       "tags": [
         "phase9",
@@ -27143,7 +27213,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 3
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
@@ -30296,8 +30366,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
@@ -30354,7 +30424,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "done",
       "sorry_count": 0
     },
     {
@@ -30995,7 +31065,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 1
+      "sorry_count": 2
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
