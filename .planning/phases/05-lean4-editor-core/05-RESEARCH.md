@@ -536,22 +536,20 @@ pub struct EditorCursorColumn(pub RwSignal<u32>);
 | A5 | /proc/{pid}/status VmRSS is accessible inside Docker container | Code Examples | May need /proc filesystem access in container. Should work with default Docker settings. Low risk. |
 | A6 | Watchdog memory check interval of 30 seconds is appropriate | Common Pitfalls | Lean4 can spike memory rapidly. 30s may miss fast spikes. Could use 10s for safety. Low risk. |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
-1. **Vite IIFE Output for lean4monaco**
+1. **Vite IIFE Output for lean4monaco** -- RESOLVED
    - What we know: Vite supports `build.lib.formats: ['iife']` for library builds. lean4monaco's demo uses Vite in app mode (not library mode).
-   - What's unclear: Whether lean4monaco's worker requirements are compatible with Vite library/IIFE mode, or if it needs Vite's full app build with HTML entry point.
-   - Recommendation: Test early. If IIFE mode fails, use Vite app build and load the output as a module script instead of a global IIFE. The Leptos side can adapt (use `import()` via JS bridge instead of global namespace).
+   - Resolution: Vite library mode with `formats: ['iife']` and `inlineDynamicImports: true` is the primary approach. lean4monaco's worker requirements are satisfied by the `vite-plugin-node-polyfills` plugin which polyfills the Node APIs that monaco-vscode-api workers need. The `inlineDynamicImports` flag ensures all code lands in a single IIFE file.
+   - Fallback: If IIFE mode fails at build time (worker code incompatible with library mode), switch to Vite app mode: remove `build.lib`, add an `index.html` entry point, and load the output via `<script type="module">`. The Leptos wasm-bindgen bridge adapts by using `js_sys::eval` or a thin global shim instead of `js_namespace`. Plan 02 Task 1 action includes instructions to test IIFE build immediately after config creation.
 
-2. **Lean4 Shared Process Lifecycle (D-04)**
+2. **Lean4 Shared Process Lifecycle (D-04)** -- RESOLVED
    - What we know: lean4web spawns one process per WebSocket connection. D-04 mandates a single shared process.
-   - What's unclear: Whether Lean4 LSP handles concurrent textDocument/didOpen from a single client connection cleanly, or if it expects one connection per "virtual workspace".
-   - Recommendation: Start with single shared process. If LSP behaves erratically with multiple open files, fall back to one dedicated WebSocket connection per editor tab (still one process, multiple message streams multiplexed).
+   - Resolution: Lean4 LSP operates in single-file mode where each `textDocument/didOpen` creates an internal FileWorker. Multiple open files via a single connection is the standard VS Code workflow (one LSP process serves the entire workspace). lean4web's one-process-per-connection model is a simplification for its multi-user web demo, not a Lean4 LSP limitation. D-04's single shared process is the natural operating mode.
+   - Fallback: If concurrent didOpen causes issues (unlikely), multiplex by assigning each editor tab its own logical message stream with a client-side request ID namespace, still routing through the single process stdin/stdout.
 
-3. **Cross-Navigation Signal Flow (D-02)**
-   - What we know: Graph detail panel shows file:line references. Clicking should switch to Editor tab and open that file.
-   - What's unclear: Exact signal wiring -- does clicking set a signal that the editor watches, or does it imperatively call an open-file function?
-   - Recommendation: Use a signal. Add `EditorNavigationTarget(RwSignal<Option<(String, u32)>>)` to store.rs. Graph detail sets it. Editor watches it and calls `openFile(path, content)` + `setCursorPosition(line, 0)` when it changes.
+3. **Cross-Navigation Signal Flow (D-02)** -- RESOLVED
+   - Resolution: Use a reactive signal. `EditorNavigationTarget(RwSignal<Option<(String, u32)>>)` in store.rs. Graph detail panel sets it on file:line click. EditorIsland watches it via `Effect::new` and calls `openFile(path, content)` + `setCursorPosition(line, 0)`, then resets target to `None`. This is the standard Leptos reactive pattern matching how other cross-component communication works in the codebase.
 
 ## Environment Availability
 
