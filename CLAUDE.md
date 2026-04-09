@@ -141,7 +141,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-08T20:26:26-06:00 -->
+<!-- Last updated: 2026-04-08T20:38:04-06:00 -->
 
 ## Current Project State
 
@@ -171,12 +171,8 @@ Build completed successfully.
 - `spectralMeasure_unique` — session 153
 
 ### Sessions Completed
-       166 sessions
+       167 sessions
 
 ### Next Priority
-1. **`sun_center_finite`** (SOConnectivity.lean) — Now clearly rated HARD. Needs either Schur's lemma or direct scalar characterization of center(SU(n)). ~100-200 lines.
-2. **SpectralTheorem pipeline** — `weighted_stepFun_L2_convergence` remains THE bottleneck. Very hard, unblocks 10+ sorrys.
-3. **GapCorrectnessStructure** — `bitmap_nonzero_tail_eq_canonical` needs algebraic BF frame conditions. Medium-hard.
-
-### Predictions for next session
-- `sun_center_finite`: HARD — Schur's lemma or explici
+1. **Clean up false/deprecated sorrys.** Mark `haltSimulation`, `brainfuck_simulates_register_machine`, `kraft_counting_lemma`, `tensorToLinearMap_basis_indep` as false in sorry-db. This doesn't change the math but makes the 119 count more honest.
+2. **Infrastructure investment.** The spectral convergence pipeline (`weighted_stepFun_L2_convergence`) is the single highest-leverage target. Proving it would cascade to 10+ downstream sorrys. Estimated effort: 200-400 lines of L^2 dominated convergen
