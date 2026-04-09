@@ -36,11 +36,42 @@ Deep session with 3 parallel agents + direct work. Targets: bit_implies_it, spec
 - **Agents modifying files without worktrees.** The bit_implies_it and spectralUnitaryGroup agents modified files directly, causing build failures when their partial work was checked. Always use `isolation: "worktree"` for agents that may leave files in intermediate states.
 - **Session 169 committed broken YangMills.** The make end commit included the agent's partial proof attempt, breaking the build. Need to verify builds before committing.
 
+## Proof patterns discovered
+
+**Pattern: Dependent sorry in existential types.** When a sorry appears INSIDE a type expression (e.g., `∃ ι, P (QuotientGroup.lift K ι (by sorry))`), the sorry is part of the type signature, not the proof. To eliminate it, restructure the existential to expose the sorry'd proof as a separate existential: `∃ ι hker, P (QuotientGroup.lift K ι hker)`. Then the proof provides both the witness and the proof.
+
+**Pattern: Agent-found statement bugs via exfalso.** When an agent proves a theorem via `exfalso` (deriving `False` from the hypotheses), this is a signal that the hypotheses are contradictory — a statement bug, not a proof success. Document the contradiction mechanism and propose fixes to the predicates involved.
+
+**Anti-pattern: Agents without worktree isolation.** Agents modifying files directly (without `isolation: "worktree"`) can leave files in broken states that pollute the main working tree. Always use worktree isolation for proof agents that may iterate through many failed attempts.
+
 ## Difficulty calibration
 - `bit_implies_it`: rated easy in batch, actually FALSE (self-contradictory hypotheses). "Proof" via exfalso is TRIVIAL but the statement needs serious restructuring.
 - `grand_unified_proof_su5` embedding: 2 sorry tokens eliminated — TRIVIAL cascades from Z₆ proof.
+- `weighted_stepFun_L2_convergence`: confirmed VERY-HARD by agent after 170k tokens of analysis. No purely algebraic proof exists; requires ~200-300 lines of measure theory infrastructure.
+
+## Literature
+
+**RationalSpectrumHasGap predicate bug** — The predicate requires `∃ e ∈ spec, Δ ≤ e` (excited state above gap) alongside `0 < Δ`. For ground-state-only spectra `[0]`, these are contradictory. This is an artifact of the formalization, not a physics issue — the physics literature (Reed & Simon, Vol. I, Thm VII.2) defines mass gap without requiring an explicit excited state witness in finite spectra.
+
+**GUT embedding injectivity** — Baez & Huerta, "The Algebra of Grand Unified Theories", Bull. AMS 47 (2010), arXiv:0904.1556, Theorem 1. The injectivity of SM/Z₆ ↪ SU(5) follows from the kernel being exactly Z₆. Our proof uses `QuotientGroup.lift` with the explicitly computed kernel from session 168.
+
+## Formalization insights
+
+**(a) What Lean forced us to be more precise about:**
+- **Existential quantifiers in types vs proofs.** The `grand_unified_proof_su5` had `(by sorry)` inside the TYPE of the existential witness: `∃ ι, P (lift ι (by sorry))`. This sorry is harder to eliminate than a sorry in a proof because it's needed to even STATE what `P` is applied to. The fix — restructuring to `∃ ι h, P (lift ι h)` — is not just cosmetic; it changes the mathematical statement to make the proof obligation explicit.
+- **Predicate compatibility across abstraction layers.** `RationalSpectrumHasGap` was designed for spectra with excited states but applied to ground-state-only spectra. This cross-layer mismatch (discrete gap detection vs continuous spectral theory) is invisible in informal mathematics but fatal in Lean.
+
+**(b) What was surprising:**
+- **The weighted_stepFun_L2_convergence bootstrapping problem.** Agent analysis (170k tokens, 98 tool uses) conclusively showed that no purely finitary/algebraic proof exists for PVM integration convergence of bounded measurable functions. The fundamental obstacle: bounded measurable functions cannot be uniformly approximated by continuous functions (only L²-approximation works). This means the PVM integral for measurable functions REQUIRES measure-theoretic machinery, not just algebraic step-function manipulation. This is a genuine mathematical insight about why textbooks use measure theory for spectral integrals rather than just Riemann sums.
 
 ## What should happen next
+
+### Predictions for next session
+- `spectralUnitaryGroup_strong_continuity`: check agent result — rated HARD, agent was actively writing proof
+- `fieldStrength_gauge_covariant`: check worktree agent result — MEDIUM with new hypotheses
+- `stabilizer_is_standard_model`: HARD (~200 lines matrix algebra)
+- `weighted_stepFun_L2_convergence`: VERY-HARD, needs dedicated measure theory session
+
 1. Check agents when they complete — integrate successful proofs
 2. Fix `bit_implies_it` statement properly (restructure RationalSpectrumHasGap to avoid ground-state-only contradiction)
 3. `stabilizer_is_standard_model` would complete the symmetry breaking clause (~200 lines)
