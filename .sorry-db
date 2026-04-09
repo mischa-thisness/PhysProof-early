@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-08T18:19:56.976156",
+  "generated": "2026-04-08T19:45:17.593400",
   "stats": {
-    "total": 123,
-    "total_sorry_tokens": 159,
-    "done": 546,
+    "total": 120,
+    "total_sorry_tokens": 156,
+    "done": 549,
     "vacuous": 0,
-    "ready": 121,
+    "ready": 118,
     "blocked": 0,
     "stuck": 2,
     "in_progress": 0,
@@ -47,10 +47,10 @@
         "done_tokens": 3
       },
       "6": {
-        "open": 6,
-        "done": 11,
-        "open_tokens": 6,
-        "done_tokens": 11
+        "open": 4,
+        "done": 13,
+        "open_tokens": 4,
+        "done_tokens": 13
       },
       "7": {
         "open": 10,
@@ -9518,13 +9518,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 805,
+      "line": 823,
       "name": "theorem noInputBool_go_imp",
       "kind": "theorem",
       "decl_name": "noInputBool_go_imp",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The go helper agrees with List.all.",
       "strategy": "",
       "reference": "",
@@ -9532,7 +9532,7 @@
       "blocked_by": [],
       "blocks": [],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-08T19:36:48.746155",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -9547,7 +9547,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1005,
+      "line": 1023,
       "name": "theorem bitmap_nonzero_tail_eq_canonical",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_tail_eq_canonical",
@@ -9576,7 +9576,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1031,
+      "line": 1049,
       "name": "theorem bitmap_nonzero_any_tail",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_any_tail",
@@ -9761,13 +9761,13 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean",
-      "line": 98,
+      "line": 47,
       "name": "theorem hardware_preserves_gap_detection",
       "kind": "theorem",
       "decl_name": "hardware_preserves_gap_detection",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "If hardware satisfies the spec and the abstract computation detects a gap (returns `some [1]` at some fuel level), then the hardware also returns `some [1]`.",
       "strategy": "",
       "reference": "",
@@ -9780,7 +9780,7 @@
         "digital_physics_bootstrap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-08T19:40:54.334974",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -10835,13 +10835,13 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 187,
+      "line": 191,
       "name": "theorem bdAction_singleton",
       "kind": "theorem",
       "decl_name": "bdAction_singleton",
-      "status": "open",
+      "status": "done",
       "difficulty": "easy",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The BD action of a single-element causal set is zero.  A single point has no pairs x < y, so all interval counts are zero.",
       "strategy": "After subst, the open interval (x,x) is empty, so orderIntervalCount x x k = 0",
       "reference": "",
@@ -10853,7 +10853,7 @@
         "pregeometry_target"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-08T18:28:32.665303",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -27949,8 +27949,8 @@
       "desc": "Bridge between abstract BF computation and physical hardware execution.",
       "relevance": "Closes the loop in Wheeler's \"It from Bit\" \u2014 if the abstract BF gap detector",
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
@@ -28388,7 +28388,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",

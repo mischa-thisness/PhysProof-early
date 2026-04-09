@@ -801,13 +801,31 @@ private theorem BFInstruction.noInputBool.go_eq_all (is : List BFInstruction) :
   | nil => rfl
   | cons i rest ih => simp [go, List.all_cons, ih]
 
+/-- noInputBool = true implies noInput for a single instruction (well-founded on sizeOf). -/
+private theorem noInputBool_imp_noInput : ∀ i : BFInstruction, i.noInputBool = true →
+    i.noInput
+  | .input, h => absurd h (by decide)
+  | .moveRight, _ => by simp [BFInstruction.noInput]
+  | .moveLeft, _ => by simp [BFInstruction.noInput]
+  | .increment, _ => by simp [BFInstruction.noInput]
+  | .decrement, _ => by simp [BFInstruction.noInput]
+  | .output, _ => by simp [BFInstruction.noInput]
+  | .loop body, h => by
+    simp only [BFInstruction.noInput]
+    intro j hj
+    have hgo : BFInstruction.noInputBool.go body = true := by
+      simpa [BFInstruction.noInputBool] using h
+    rw [BFInstruction.noInputBool.go_eq_all] at hgo
+    exact noInputBool_imp_noInput j (List.all_eq_true.mp hgo j hj)
+termination_by i => sizeOf i
+
 /-- noInputBool.go = true implies noInput for each element in the list. -/
 private theorem noInputBool_go_imp :
     ∀ is : List BFInstruction, BFInstruction.noInputBool.go is = true →
     ∀ i ∈ is, BFInstruction.noInput i := by
-  sorry
-  -- NOTE: Session 161 — proof had Lean API issues (match on cons pattern variable).
-  -- Not needed directly — downstream lemmas use native_decide via BFProg.noInputBool_imp.
+  intro is h i hi
+  rw [BFInstruction.noInputBool.go_eq_all] at h
+  exact noInputBool_imp_noInput i (List.all_eq_true.mp h i hi)
 
 /-- noInputBool = true implies noInput (program level). -/
 private theorem BFProg.noInputBool_imp (prog : List BFInstruction) :
@@ -1152,5 +1170,6 @@ end PhysProof
 namespace PhysProof
 -- assert_no_sorry bitmap_nonzero_any_tail
 -- skip: transitive sorry via bitmap_nonzero_tail_eq_canonical (session 160)
+assert_no_sorry noInputBool_go_imp
 end PhysProof
 -- ============================================================

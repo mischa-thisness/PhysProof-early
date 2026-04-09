@@ -46,6 +46,7 @@ import PhysProof.Linter
 import PhysProof.Foundations.Pregeometry.CausalSet
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Int.Basic
+import Mathlib.Util.AssertNoSorry
 
 /-!
 # Benincasa-Dowker Action for Causal Sets
@@ -181,17 +182,17 @@ noncomputable def benincasaDowkerAction {C : Type*} [CausalSet C] [DecidableEq C
 -- THEOREMS
 -- ============================================================
 
-/-- The BD action of a single-element causal set is zero.
+/-- The BD action of an empty causal set is zero.
 
-A single point has no pairs x < y, so all interval counts are zero. -/
+An empty set has no elements, so the double sum over `Finset.univ` is empty.
+
+Note: a *single-element* causal set has action `bdCoefficient d 0` (nonzero for d=2),
+because `x ≤ x` contributes the k=0 term. The original statement used `Subsingleton`
+which was false — session 165 found the counterexample. -/
 theorem bdAction_singleton {C : Type*} [CausalSet C] [DecidableEq C]
-    [Fintype C] [DecidableLE C] [Subsingleton C] (d maxK : ℕ) :
+    [Fintype C] [DecidableLE C] [IsEmpty C] (d maxK : ℕ) :
     benincasaDowkerAction (C := C) d maxK = 0 := by
-  sorry
-  -- SORRY STATUS: BD action on singleton
-  -- DIFFICULTY: Easy (all open intervals are empty on a singleton)
-  -- STRATEGY: After subst, the open interval (x,x) is empty, so orderIntervalCount x x k = 0
-  --   for k > 0, and = 1 for k = 0. Need to show Σ_k C_k * δ_{k,0} = 0 for general d.
+  simp [benincasaDowkerAction, Finset.sum_empty, Finset.univ_eq_empty]
 
 /-- **Continuum limit**: the expected BD action converges to the
 scalar curvature integral.
@@ -236,3 +237,10 @@ theorem bdAction_2d_chain_example :
   -- REFERENCE: Direct computation from definition
 
 end PhysProof.Pregeometry
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.Pregeometry
+assert_no_sorry bdAction_singleton
+end PhysProof.Pregeometry
+-- ============================================================

@@ -4352,40 +4352,47 @@ function renderDetail() {
     html += '</div>';
   }
 
-  // Attempt History (cards with full strategy text)
-  var piAttempts = nodeSorrysPI.filter(function(s) {
-    return (s.attempt_history && s.attempt_history.length > 0) || (s.strategy_evolution && s.strategy_evolution.length > 0);
-  });
-  if (piAttempts.length > 0) {
-    html += '<div class="detail-section"><div class="detail-section-title" title="Record of all proof attempts across sessions \u2014 what strategies were tried and why they succeeded or failed">Attempt history</div>';
-    piAttempts.forEach(function(s) {
-      var entries = (s.attempt_history || []).concat(s.strategy_evolution || []);
-      if (entries.length === 0) return;
-      var seenK = {};
-      entries = entries.filter(function(a) {
-        var k = (a.session || '') + '|' + (a.strategy || a.approach || '');
-        if (seenK[k]) return false;
-        seenK[k] = true;
-        return true;
-      });
-      entries.sort(function(a, b) { return (a.session || 0) - (b.session || 0); });
-      html += '<div style="margin-bottom:6px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span>';
-      html += '<span style="font-size:8px;color:var(--text3);margin-left:6px">' + entries.length + ' attempt' + (entries.length !== 1 ? 's' : '') + '</span>';
-      if (s.checkpoint) html += '<span style="font-size:8px;color:var(--amber);margin-left:4px">\uD83D\uDCBE</span>';
+  // Experimental evidence — measurements from PHYS_DATASETS linked to this node
+  var grounding = getNodeGrounding(n);
+  if (grounding.length > 0) {
+    html += '<div class="detail-section">';
+    html += '<div class="detail-section-title" title="Real-world physics measurements (PDG/CODATA/LHC) that this formalization can be validated against">Experimental evidence (' + grounding.length + ')</div>';
+    var validatedCount = 0, provedEvidenceCount = 0;
+    grounding.forEach(function(g) {
+      if (g.entry.status === 'validated') validatedCount++;
+      if (g.entry.status === 'proved') provedEvidenceCount++;
+    });
+    if (validatedCount > 0 || provedEvidenceCount > 0) {
+      html += '<div style="display:flex;gap:8px;margin-bottom:6px;font-size:9px">';
+      if (provedEvidenceCount > 0) html += '<span style="color:var(--green);font-weight:600">' + provedEvidenceCount + ' proved</span>';
+      if (validatedCount > 0) html += '<span style="color:var(--cyan);font-weight:600">' + validatedCount + ' validated</span>';
+      html += '<span style="color:var(--text3)">' + (grounding.length - validatedCount - provedEvidenceCount) + ' referenced</span>';
       html += '</div>';
-      entries.forEach(function(a) {
-        var res = (a.result || '').toLowerCase();
-        var bClr = res === 'success' ? 'var(--green)' : (res === 'fail' || res === 'failure') ? 'var(--red)' : 'var(--amber)';
-        var ico = res === 'success' ? '\u2713' : (res === 'fail' || res === 'failure') ? '\u2717' : '\u25D0';
-        html += '<div style="border-left:3px solid ' + bClr + ';padding:4px 8px;margin-bottom:3px;border-radius:0 3px 3px 0;background:color-mix(in srgb,var(--bg2) 60%,transparent)">';
-        html += '<div style="display:flex;align-items:center;gap:6px"><span style="font-size:10px;font-weight:600;color:var(--cyan)">Session ' + esc(String(a.session || '?')) + '</span>';
-        html += '<span style="font-size:9px;font-weight:600;color:' + bClr + '">' + ico + ' ' + esc(a.result || 'partial') + '</span></div>';
-        if (a.strategy || a.approach) html += '<div style="font-size:9px;color:var(--text2);margin-top:2px;line-height:1.4">' + esc(a.strategy || a.approach) + '</div>';
-        if (a.reason) html += '<div style="font-size:9px;color:var(--red);margin-top:1px;font-style:italic;opacity:0.85">' + esc(a.reason) + '</div>';
-        html += '</div>';
-      });
+    }
+    grounding.forEach(function(g) {
+      var e = g.entry;
+      var evColor = e.status === 'proved' ? 'var(--green)' : e.status === 'validated' ? 'var(--cyan)' : e.status === 'formalized' ? 'var(--purple)' : 'var(--text3)';
+      var evIcon = e.status === 'proved' ? '\\u2713' : e.status === 'validated' ? '\\u2714' : e.status === 'formalized' ? '\\u2611' : '\\u25cb';
+      var valueStr = e.value !== null ? (typeof e.value === 'number' && Math.abs(e.value) > 1e4 ? e.value.toExponential(3) : String(e.value)) : '\\u2014';
+      var uncStr = e.uncertainty !== null && e.uncertainty > 0 ? ' \\u00b1 ' + (e.uncertainty > 1e4 ? e.uncertainty.toExponential(1) : String(e.uncertainty)) : '';
+      html += '<div style="border-left:3px solid ' + evColor + ';padding:3px 8px;margin-bottom:3px;border-radius:0 3px 3px 0;background:color-mix(in srgb, var(--bg2) 60%, transparent)">';
+      html += '<div style="display:flex;align-items:center;gap:6px">';
+      html += '<span style="color:' + evColor + ';font-size:10px">' + evIcon + '</span>';
+      html += '<span style="font-size:9px;font-weight:600;color:var(--text)">' + esc(e.name) + '</span>';
+      html += '</div>';
+      html += '<div style="font-size:9px;color:var(--cyan);margin-top:1px">';
+      html += '<span>' + (e.symbol || '') + ' = ' + valueStr + uncStr + '</span>';
+      if (e.unit) html += ' <span style="color:var(--text3)">' + esc(e.unit) + '</span>';
+      html += '</div>';
+      if (e.note) html += '<div style="font-size:8px;color:var(--text3);margin-top:1px;line-height:1.3">' + esc(e.note) + '</div>';
+      html += '</div>';
     });
     html += '</div>';
+  }
+  // Experimental validation (@experiment blocks in Lean source)
+  var bodyExperiments = getNodeExperiments(n);
+  if (bodyExperiments.length > 0 && grounding.length === 0) {
+    html += renderExperimentCards(bodyExperiments);
   }
 
   // Critical Path (trace blocks[] to milestones)
@@ -4491,8 +4498,6 @@ function renderDetail() {
     var refNarr = refData.files['PhysProof/' + n.file];
     if (refNarr && refNarr.narrative) narrative = refNarr.narrative;
   }
-  // Parse @experiment block from body before rendering prose
-  var bodyExperiments = getNodeExperiments(n);
   var cleanBody = '';
   if (nref && nref.body) {
     cleanBody = stripExperimentBlock(nref.body);
@@ -4507,12 +4512,6 @@ function renderDetail() {
     if (cleanBody) html += renderMd(cleanBody);
     html += '</div>';
   }
-  // Render parsed @experiment data as formatted cards (only if no PHYS_DATASETS grounding for this node)
-  var grounding = getNodeGrounding(n);
-  if (bodyExperiments.length > 0 && grounding.length === 0) {
-    html += renderExperimentCards(bodyExperiments);
-  }
-
   // 7c. Claim narrative (from Data page integration)
   buildDataNodeMaps();
   var claimInfo = _claimNodeMap[n.id];
@@ -4814,6 +4813,42 @@ function renderDetail() {
     html += '</div>';
   }
 
+  // Attempt History (cards with full strategy text)
+  var piAttempts = nodeSorrysPI.filter(function(s) {
+    return (s.attempt_history && s.attempt_history.length > 0) || (s.strategy_evolution && s.strategy_evolution.length > 0);
+  });
+  if (piAttempts.length > 0) {
+    html += '<div class="detail-section"><div class="detail-section-title" title="Record of all proof attempts across sessions \u2014 what strategies were tried and why they succeeded or failed">Attempt history</div>';
+    piAttempts.forEach(function(s) {
+      var entries = (s.attempt_history || []).concat(s.strategy_evolution || []);
+      if (entries.length === 0) return;
+      var seenK = {};
+      entries = entries.filter(function(a) {
+        var k = (a.session || '') + '|' + (a.strategy || a.approach || '');
+        if (seenK[k]) return false;
+        seenK[k] = true;
+        return true;
+      });
+      entries.sort(function(a, b) { return (a.session || 0) - (b.session || 0); });
+      html += '<div style="margin-bottom:6px"><span style="font-size:10px;font-weight:600;color:var(--text)">' + esc(s.name) + '</span>';
+      html += '<span style="font-size:8px;color:var(--text3);margin-left:6px">' + entries.length + ' attempt' + (entries.length !== 1 ? 's' : '') + '</span>';
+      if (s.checkpoint) html += '<span style="font-size:8px;color:var(--amber);margin-left:4px">\uD83D\uDCBE</span>';
+      html += '</div>';
+      entries.forEach(function(a) {
+        var res = (a.result || '').toLowerCase();
+        var bClr = res === 'success' ? 'var(--green)' : (res === 'fail' || res === 'failure') ? 'var(--red)' : 'var(--amber)';
+        var ico = res === 'success' ? '\u2713' : (res === 'fail' || res === 'failure') ? '\u2717' : '\u25D0';
+        html += '<div style="border-left:3px solid ' + bClr + ';padding:4px 8px;margin-bottom:3px;border-radius:0 3px 3px 0;background:color-mix(in srgb,var(--bg2) 60%,transparent)">';
+        html += '<div style="display:flex;align-items:center;gap:6px"><span style="font-size:10px;font-weight:600;color:var(--cyan)">Session ' + esc(String(a.session || '?')) + '</span>';
+        html += '<span style="font-size:9px;font-weight:600;color:' + bClr + '">' + ico + ' ' + esc(a.result || 'partial') + '</span></div>';
+        if (a.strategy || a.approach) html += '<div style="font-size:9px;color:var(--text2);margin-top:2px;line-height:1.4">' + esc(a.strategy || a.approach) + '</div>';
+        if (a.reason) html += '<div style="font-size:9px;color:var(--red);margin-top:1px;font-style:italic;opacity:0.85">' + esc(a.reason) + '</div>';
+        html += '</div>';
+      });
+    });
+    html += '</div>';
+  }
+
   // 9. Millennium box (special case)
   if (n.id === "ym_mass_gap") {
     html += '<div class="millennium-box">Clay Millennium Prize Problem #6. Worth $1,000,000. '
@@ -4821,45 +4856,7 @@ function renderDetail() {
       + 'that doesn\\u2019t exist yet.</div>';
   }
 
-  // 10. Experimental evidence — measurements from PHYS_DATASETS linked to this node
-  var grounding = getNodeGrounding(n);
-  if (grounding.length > 0) {
-    html += '<div class="detail-section">';
-    html += '<div class="detail-section-title" title="Real-world physics measurements (PDG/CODATA/LHC) that this formalization can be validated against">Experimental evidence (' + grounding.length + ')</div>';
-    var validatedCount = 0, provedEvidenceCount = 0;
-    grounding.forEach(function(g) {
-      if (g.entry.status === 'validated') validatedCount++;
-      if (g.entry.status === 'proved') provedEvidenceCount++;
-    });
-    if (validatedCount > 0 || provedEvidenceCount > 0) {
-      html += '<div style="display:flex;gap:8px;margin-bottom:6px;font-size:9px">';
-      if (provedEvidenceCount > 0) html += '<span style="color:var(--green);font-weight:600">' + provedEvidenceCount + ' proved</span>';
-      if (validatedCount > 0) html += '<span style="color:var(--cyan);font-weight:600">' + validatedCount + ' validated</span>';
-      html += '<span style="color:var(--text3)">' + (grounding.length - validatedCount - provedEvidenceCount) + ' referenced</span>';
-      html += '</div>';
-    }
-    grounding.forEach(function(g) {
-      var e = g.entry;
-      var evColor = e.status === 'proved' ? 'var(--green)' : e.status === 'validated' ? 'var(--cyan)' : e.status === 'formalized' ? 'var(--purple)' : 'var(--text3)';
-      var evIcon = e.status === 'proved' ? '\\u2713' : e.status === 'validated' ? '\\u2714' : e.status === 'formalized' ? '\\u2611' : '\\u25cb';
-      var valueStr = e.value !== null ? (typeof e.value === 'number' && Math.abs(e.value) > 1e4 ? e.value.toExponential(3) : String(e.value)) : '\\u2014';
-      var uncStr = e.uncertainty !== null && e.uncertainty > 0 ? ' \\u00b1 ' + (e.uncertainty > 1e4 ? e.uncertainty.toExponential(1) : String(e.uncertainty)) : '';
-      html += '<div style="border-left:3px solid ' + evColor + ';padding:3px 8px;margin-bottom:3px;border-radius:0 3px 3px 0;background:color-mix(in srgb, var(--bg2) 60%, transparent)">';
-      html += '<div style="display:flex;align-items:center;gap:6px">';
-      html += '<span style="color:' + evColor + ';font-size:10px">' + evIcon + '</span>';
-      html += '<span style="font-size:9px;font-weight:600;color:var(--text)">' + esc(e.name) + '</span>';
-      html += '</div>';
-      html += '<div style="font-size:9px;color:var(--cyan);margin-top:1px">';
-      html += '<span>' + (e.symbol || '') + ' = ' + valueStr + uncStr + '</span>';
-      if (e.unit) html += ' <span style="color:var(--text3)">' + esc(e.unit) + '</span>';
-      html += '</div>';
-      if (e.note) html += '<div style="font-size:8px;color:var(--text3);margin-top:1px;line-height:1.3">' + esc(e.note) + '</div>';
-      html += '</div>';
-    });
-    html += '</div>';
-  }
-
-  // 11. Physics meta-stats: Hawking radiation + Confinement index
+  // 10. Physics meta-stats: Hawking radiation + Confinement index
   if (n.file && appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) {
     var metaPath = n.file.replace(/\\.lean$/, '');
     var metaSorrys = appData.state.sorry_db.sorrys.filter(function(s) {

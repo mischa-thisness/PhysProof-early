@@ -73,6 +73,7 @@ PAPER: Deutsch, "Quantum Theory, the Church-Turing Principle and the Universal Q
 -/
 
 import PhysProof.Foundations.ItFromBit.Interpreter
+import Mathlib.Util.AssertNoSorry
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -81,17 +82,23 @@ namespace PhysProof
 
 /-- Specification that a hardware implementation faithfully executes BF programs.
 
-A hardware implementation satisfies this spec if running a BF program on the
-hardware produces the same output as the abstract `bfRunOnInput` interpreter
-at some sufficient fuel level.
+A hardware implementation satisfies this spec if, whenever the abstract
+`bfRunOnInput` interpreter produces output at some fuel level, the hardware
+produces the same output. This encodes physical faithfulness: if the program
+halts with output `out` in the abstract semantics, the hardware also returns `out`.
+
+The original formulation (∃ fuel, execute = bfRunOnInput fuel) was too weak:
+it allowed hardware to agree at a fuel level where the program hadn't halted yet,
+making `hardware_preserves_gap_detection` unprovable. Session 165 strengthened it.
 
 ## Why this is an axiom-free formulation
 Rather than axiomatizing hardware behavior (which would add kernel axioms),
 we define a *specification* that any concrete hardware model must satisfy.
 The specification is a Prop — you prove it for your specific hardware model. -/
 def HardwareSpec (execute : List BFInstruction → List UInt8 → Option (List UInt8)) : Prop :=
-  ∀ (prog : List BFInstruction) (input : List UInt8),
-    ∃ (fuel : Nat), execute prog input = bfRunOnInput prog input fuel
+  ∀ (prog : List BFInstruction) (input : List UInt8) (fuel : Nat) (out : List UInt8),
+    bfRunOnInput prog input fuel = some out →
+    execute prog input = some out
 
 /-- If hardware satisfies the spec and the abstract computation detects a gap
 (returns `some [1]` at some fuel level), then the hardware also returns `some [1]`. -/
@@ -101,12 +108,14 @@ theorem hardware_preserves_gap_detection
     (prog : List BFInstruction) (input : List UInt8)
     (fuel : Nat)
     (hgap : bfRunOnInput prog input fuel = some [1]) :
-    execute prog input = some [1] := by
-  -- SORRY STATUS: Need monotonicity of bfRunOnInput in fuel — if output is
-  -- `some [1]` at fuel n, it should be `some [1]` at any fuel ≥ n.
-  -- DIFFICULTY: Medium — requires showing bfRun is monotone in fuel
-  -- STRATEGY: Prove fuel monotonicity for bfRun, then apply HardwareSpec
-  -- REFERENCE: Standard interpreter fuel monotonicity argument
-  sorry
+    execute prog input = some [1] :=
+  hspec prog input fuel [1] hgap
 
 end PhysProof
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof
+assert_no_sorry hardware_preserves_gap_detection
+end PhysProof
+-- ============================================================

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-08T13:23:48.789182",
+  "generated": "2026-04-08T18:23:12.004839",
   "stats": {
     "total_findings": 26,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 4,
     "weak": 0,
     "low": 0,
-    "files_audited": 159,
+    "files_audited": 166,
     "files_with_findings": 14,
-    "files_clean": 145,
+    "files_clean": 152,
     "integrity_avg": 92
   },
   "findings": [
@@ -67,7 +67,7 @@
       "severity": "MEDIUM",
       "type": "true-placeholder",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 163,
+      "line": 176,
       "declaration": "LieAlgValued1Form"
     },
     {
@@ -124,28 +124,28 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 506,
+      "line": 520,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 508,
+      "line": 522,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 510,
+      "line": 524,
       "declaration": "grand_unified_bootstrap"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 512,
+      "line": 526,
       "declaration": "grand_unified_bootstrap"
     },
     {
@@ -159,7 +159,7 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Targets/MassGapFromOS.lean",
-      "line": 592,
+      "line": 605,
       "declaration": "ym_wightman_from_os"
     },
     {
@@ -231,6 +231,14 @@
       "findings": 5,
       "contagion": 3,
       "auditDate": "2026-03-17"
+    },
+    {
+      "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+      "id": "su2_irreps",
+      "label": "SU(2) Spin-j Irreps",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean",
@@ -661,9 +669,33 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "id": "benincasa_dowker",
+      "label": "Benincasa-Dowker Action",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
+      "id": "cdt",
+      "label": "Causal Dynamical Triangulations",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
       "id": "causal_set",
       "label": "Causal Sets",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/ClassicalSequentialGrowth.lean",
+      "id": "classical_sequential_growth",
+      "label": "Classical Sequential Growth",
       "phase": 6,
       "integrity": 100,
       "findings": 0
@@ -688,6 +720,30 @@
       "file": "PhysProof/Foundations/Pregeometry/ReggeCalculus.lean",
       "id": "regge_calculus",
       "label": "Regge Calculus",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+      "id": "spin_network",
+      "label": "Spin Networks & LQG Operators",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/SpinfoamModel.lean",
+      "id": "spinfoam_model",
+      "label": "Spinfoam Models",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Pregeometry/Sprinkling.lean",
+      "id": "sprinkling",
+      "label": "Sprinkling Process",
       "phase": 6,
       "integrity": 100,
       "findings": 0
