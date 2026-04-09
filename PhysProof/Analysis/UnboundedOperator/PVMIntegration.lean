@@ -2012,18 +2012,32 @@ private theorem weighted_stepFun_L2_convergence
   --
   -- The irreducible mathematical content is:
   -- (1) stepFun(f,n)(t) → f(t) for scalarPVMMeasure-a.e. t
-  --     (Lebesgue differentiation for dyadic martingales)
+  --     (Lebesgue differentiation for dyadic martingales, or equivalently
+  --     Doob's martingale convergence theorem for bounded L²-martingales)
   -- (2) Dominated convergence: ∫ |f - stepFun(f,n)|² dμ_y → 0
-  -- (3) Connection: ‖stepApprox(E, f - stepFun(f,n), m) y‖² is a Riemann sum
-  --     for ∫ |f - stepFun(f,n)|² dμ_y (bounded above by the integral + o(1))
+  --     (|f - stepFun(f,n)| ≤ 2C, μ_y is finite, apply DCT)
+  -- (3) Upper Darboux sums of |h_n|² converge to ∫ |h_n|² dμ_y
+  --     (h_n = f - stepFun(f,n); our Riemann sum ≤ upper Darboux sum)
+  --     Alternatively: use ‖stepApprox(E, h_n, m) y‖² = Riemann sum
+  --     and show Riemann sums of bounded measurable functions against
+  --     finite Borel measures converge (m → ∞ direction, separate from DCT)
+  --
+  -- ALSO ANALYZED (session 164, not viable):
+  -- - stepApprox_congr + continuous interpolation: For each m, g_m agreeing
+  --   with f at level-m points gives T_m y = T_m^{g_m} y. But at level-m
+  --   sample points g_m = f by construction, so the Pythagorean coefficients
+  --   are IDENTICAL to the original problem -- no improvement.
+  -- - Monotonicity of ‖T_n y‖²: NOT monotone (checked: ‖T_{n+1} y‖² - ‖T_n y‖²
+  --   has indefinite sign for general measurable f).
+  -- - Summability of ∑ ‖D_n‖²: right-half projections at different levels
+  --   OVERLAP, so Bessel inequality cannot bound the sum over levels.
   --
   -- REQUIRED INFRASTRUCTURE (not yet in codebase):
-  -- - Import Mathlib.MeasureTheory.Integral.DominatedConvergence
-  -- - Import Mathlib.MeasureTheory.Covering.Differentiation (Vitali families)
-  -- - Connect stepFun to dyadic conditional expectations
-  -- - Show scalarPVMMeasure is a (regular) Borel measure compatible with the
-  --   Vitali family of dyadic intervals
-  -- - Bound Riemann sums by Lebesgue integrals for non-negative functions
+  -- - Import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
+  -- - Possibly: Mathlib.Probability.Martingale.Convergence (for a.e. convergence)
+  -- - Connect stepFun to dyadic conditional expectations on scalarPVMMeasure
+  -- - Show scalarPVMMeasure admits a Vitali family of dyadic intervals, OR
+  --   prove a.e. convergence of stepFun directly using martingale theory
   --
   -- Estimated effort: ~200-300 lines of Lean plumbing.
   sorry

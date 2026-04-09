@@ -319,8 +319,8 @@ cancellation, the mass gap exists, and the symmetry breaks correctly.
     - Baez & Huerta, Bull. AMS 47 (2010) — algebraic structure -/
 theorem grand_unified_proof_su5 :
     /- 1. Embedding -/
-    (∃ (ι : StandardModelGroup →* SU5), Function.Injective
-      (QuotientGroup.lift SMKernel ι (by sorry))) ∧
+    (∃ (ι : StandardModelGroup →* SU5) (hker : SMKernel ≤ ι.ker),
+      Function.Injective (QuotientGroup.lift SMKernel ι hker)) ∧
     /- 2. Anomaly cancellation -/
     (anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0) ∧
     /- 3. Mass gap (THE Millennium Prize Problem) -/
@@ -338,7 +338,7 @@ theorem grand_unified_proof_su5 :
     ((5 : ℕ) ^ 2 - 1 = 24) := by
   refine ⟨?_, anomaly_cancels_su5, ?_, ?_, su5_dim⟩
   · -- Embedding
-    exact ⟨inclSM, by sorry⟩
+    exact ⟨inclSM, smKernel_le_inclSM_ker, inclSM_quotient_injective⟩
   · -- Mass gap (Millennium Prize Problem)
     sorry
     -- SORRY STATUS: **MILLENNIUM PRIZE PROBLEM — OPEN**

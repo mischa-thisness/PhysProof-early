@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-08T21:16:05.061414",
+  "generated": "2026-04-08T21:36:50.927695",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -3545,238 +3545,238 @@
     },
     "cauchySeq_stepApprox_measurable_fixed": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2055,
+      "line": 2069,
       "kind": "theorem",
       "signature": "private theorem cauchySeq_stepApprox_measurable_fixed (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (N : \u2115) (y : H) (hy : y = (E.proj (Ico (-(N : \u211d)) N)).toClm y) : CauchySeq (fun k => (stepApprox E f k) y)",
       "hash": "dbd29e687b649ae5"
     },
     "cauchySeq_stepApprox": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2217,
+      "line": 2231,
       "kind": "theorem",
       "signature": "theorem cauchySeq_stepApprox (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x : H) : CauchySeq (fun n => (stepApprox E f n) x)",
       "hash": "95d5bbae06eac97e"
     },
     "cauchySeq_stepApprox_measurable": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2320,
+      "line": 2334,
       "kind": "theorem",
       "signature": "theorem cauchySeq_stepApprox_measurable (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (C : \u211d) (hC : 0 \u2264 C) (hf : \u2200 t, \u2016f t\u2016 \u2264 C) (hf_meas : Measurable f) (x : H) : CauchySeq (fun n => (stepApprox E f n) x)",
       "hash": "1c431b4cb37899c9"
     },
     "integralBounded_tendsto_stepApprox": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2417,
+      "line": 2431,
       "kind": "theorem",
       "signature": "theorem integralBounded_tendsto_stepApprox (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf_bdd : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x : H) : Filter.Tendsto (fun n => (stepApprox E f n) x) Filter.atTop (nhds ((integralBounded E f hf_bdd) x))",
       "hash": "0cb0d1fb9e228b28"
     },
     "integralBounded_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2440,
+      "line": 2454,
       "kind": "theorem",
       "signature": "theorem integralBounded_one (E : ProjectionValuedMeasure H) : integralBounded E (fun _ => (1 : \u2102)) const_one_bdd = ContinuousLinearMap.id \u2102 H",
       "hash": "499ab8d912a8b433"
     },
     "mul_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2458,
+      "line": 2472,
       "kind": "theorem",
       "signature": "theorem mul_bdd {f g : \u211d \u2192 \u2102} (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(f * g) t\u2016 \u2264 C",
       "hash": "03223ce0c764870e"
     },
     "proj_dyadic_comp_eq_zero": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2470,
+      "line": 2484,
       "kind": "theorem",
       "signature": "private theorem proj_dyadic_comp_eq_zero (E : ProjectionValuedMeasure H) (n : \u2115) (k j : \u2115) (hkj : k \u2260 j) : \u2200 (x : H), let NN",
       "hash": "706901c78ad8ac2b"
     },
     "stepApprox_comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2500,
+      "line": 2514,
       "kind": "theorem",
       "signature": "private theorem stepApprox_comp (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (n : \u2115) : (stepApprox E f n).comp (stepApprox E g n) = stepApprox E (f * g) n",
       "hash": "de87937125180092"
     },
     "inner_stepApprox_comp_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2572,
+      "line": 2586,
       "kind": "theorem",
       "signature": "private theorem inner_stepApprox_comp_eq (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (n : \u2115) (x y : H) : @inner \u2102 H _ ((stepApprox E f n) ((stepApprox E g n) x)) y = @inner \u2102 H _ ((stepApprox E (f * g) n) x) y",
       "hash": "da758e8cbd1db4eb"
     },
     "integralBounded_comp": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2585,
+      "line": 2599,
       "kind": "theorem",
       "signature": "theorem integralBounded_comp (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) : (integralBounded E f hf).comp (integralBounded E g hg) = integralBounded E (f * g) (mul_bdd hf hg)",
       "hash": "7ad5d2cb6a31f251"
     },
     "integralBounded_comp_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2693,
+      "line": 2707,
       "kind": "theorem",
       "signature": "theorem integralBounded_comp_continuous (E : ProjectionValuedMeasure H) (f g : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hg : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016g t\u2016 \u2264 C) (hfc : Continuous f) (hgc : Continuous g) : (integralBounded E f hf).comp (integralBounded E g hg) = integralBounded E (f * g) (mul_bdd hf hg)",
       "hash": "f6262fdec429cb0f"
     },
     "conj_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2769,
+      "line": 2783,
       "kind": "theorem",
       "signature": "theorem conj_bdd {f : \u211d \u2192 \u2102} (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016starRingEnd \u2102 (f t)\u2016 \u2264 C",
       "hash": "0a1ad698e97a65bd"
     },
     "inner_stepApprox_adjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2782,
+      "line": 2796,
       "kind": "theorem",
       "signature": "private theorem inner_stepApprox_adjoint (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (n : \u2115) (x y : H) : @inner \u2102 H _ ((stepApprox E f n) x) y = @inner \u2102 H _ x ((stepApprox E (fun t => starRingEnd \u2102 (f t)) n) y)",
       "hash": "9050a216fe8ad661"
     },
     "integralBounded_adjoint": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2804,
+      "line": 2818,
       "kind": "theorem",
       "signature": "theorem integralBounded_adjoint (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (x y : H) : @inner \u2102 H _ (integralBounded E f hf x) y = @inner \u2102 H _ x (integralBounded E (fun t => starRingEnd \u2102 (f t)) (conj_bdd hf) y)",
       "hash": "6cb8e70f050889d4"
     },
     "integralBounded_adjoint_continuous": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2870,
+      "line": 2884,
       "kind": "theorem",
       "signature": "theorem integralBounded_adjoint_continuous (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (hf : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) (hfc : Continuous f) (x y : H) : @inner \u2102 H _ (integralBounded E f hf x) y = @inner \u2102 H _ x (integralBounded E (fun t => starRingEnd \u2102 (f t)) (conj_bdd hf) y)",
       "hash": "ddc33a9a434db0c9"
     },
     "truncFun": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2917,
+      "line": 2931,
       "kind": "def",
       "signature": "private def truncFun (f : \u211d \u2192 \u2102) (n : \u2115) : \u211d \u2192 \u2102 := fun t => if \u2016f t\u2016 \u2264 (n : \u211d) then f t else 0 private theorem truncFun_bdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016truncFun f n t\u2016 \u2264 C",
       "hash": "8b8403e1091e2922"
     },
     "indicatorBdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2928,
+      "line": 2942,
       "kind": "def",
       "signature": "private def indicatorBdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u211d \u2192 \u2102 := fun t => if \u2016f t\u2016 \u2264 (n : \u211d) then 1 else 0 private theorem indicatorBdd_bdd (f : \u211d \u2192 \u2102) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016indicatorBdd f n t\u2016 \u2264 C",
       "hash": "a2b1e6a255c3f760"
     },
     "integralBounded_proof_irrel": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2978,
+      "line": 2992,
       "kind": "theorem",
       "signature": "private theorem integralBounded_proof_irrel (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (h\u2081 h\u2082 : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016f t\u2016 \u2264 C) : integralBounded E f h\u2081 = integralBounded E f h\u2082",
       "hash": "18e156b98b45b8c5"
     },
     "truncFun_mul_indicatorBdd_bdd": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2990,
+      "line": 3004,
       "kind": "theorem",
       "signature": "private theorem truncFun_mul_indicatorBdd_bdd (f : \u211d \u2192 \u2102) (N : \u2115) (n : \u2115) (t : \u211d) : \u2016(truncFun f n * indicatorBdd f N) t\u2016 \u2264 (N : \u211d)",
       "hash": "80d7e8a89c40787a"
     },
     "truncFun_mul_indicatorBdd_bdd'": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3003,
+      "line": 3017,
       "kind": "theorem",
       "signature": "private theorem truncFun_mul_indicatorBdd_bdd' (f : \u211d \u2192 \u2102) (N : \u2115) (n : \u2115) : \u2203 (C : \u211d), \u2200 (t : \u211d), \u2016(truncFun f n * indicatorBdd f N) t\u2016 \u2264 C",
       "hash": "6cf95469bf1727a4"
     },
     "integralBounded_indicatorBdd_in_domain": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3013,
+      "line": 3027,
       "kind": "theorem",
       "signature": "private theorem integralBounded_indicatorBdd_in_domain (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (N : \u2115) (x : H) : (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N)) x \u2208 (integralDomain E f : Set H)",
       "hash": "fd8407dd38dd677d"
     },
     "stepApprox_indicatorBdd_eq_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3052,
+      "line": 3066,
       "kind": "theorem",
       "signature": "private theorem stepApprox_indicatorBdd_eq_one (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (m : \u2115) (N : \u2115) (hN : \u2200 k \u2208 Finset.range (2 * m * 2 ^ m), let ik",
       "hash": "f501739edea34a0d"
     },
     "exists_stepApprox_indicatorBdd_eq_one": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3079,
+      "line": 3093,
       "kind": "theorem",
       "signature": "private theorem exists_stepApprox_indicatorBdd_eq_one (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (m : \u2115) : \u2203 N\u2080 : \u2115, \u2200 N : \u2115, N\u2080 \u2264 N \u2192 stepApprox E (indicatorBdd f N) m = stepApprox E (fun _ => (1 : \u2102)) m",
       "hash": "94b088564075f9d8"
     },
     "integralBounded_indicatorBdd_tendsto": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3119,
+      "line": 3133,
       "kind": "theorem",
       "signature": "private theorem integralBounded_indicatorBdd_tendsto (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : H) : Filter.Tendsto (fun N : \u2115 => (integralBounded E (indicatorBdd f N) (indicatorBdd_bdd f N)) x) Filter.atTop (nhds x)",
       "hash": "8da91d3c6ea8ac3d"
     },
     "integralDomain_dense": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3148,
+      "line": 3162,
       "kind": "theorem",
       "signature": "private theorem integralDomain_dense (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) : Dense ((integralDomain E f : Submodule \u2102 H) : Set H)",
       "hash": "04f8cbedb1eacbb8"
     },
     "conj_truncFun_mul_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3171,
+      "line": 3185,
       "kind": "theorem",
       "signature": "private theorem conj_truncFun_mul_eq (f : \u211d \u2192 \u2102) (n m : \u2115) (hnm : n \u2264 m) (t : \u211d) : starRingEnd \u2102 (truncFun f n t) * truncFun f m t = starRingEnd \u2102 (truncFun f n t) * truncFun f n t",
       "hash": "28ee67a4151415d0"
     },
     "inner_truncIntegrals_eq": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3196,
+      "line": 3210,
       "kind": "theorem",
       "signature": "private theorem inner_truncIntegrals_eq (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : H) (n m : \u2115) (hnm : n \u2264 m) : @inner \u2102 H _ ((integralBounded E (truncFun f n) (truncFun_bdd f n)) x) ((integralBounded E (truncFun f m) (truncFun_bdd f m)) x) = (\u2016(integralBounded E (truncFun f n) (truncFun_bdd f n)) x\u2016 : \u2102) * \u2016(integralBounded E (truncFun f n) (truncFun_bdd f n)) x\u2016",
       "hash": "117bdb33c7015cd3"
     },
     "norm_sq_truncIntegral_diff": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3250,
+      "line": 3264,
       "kind": "theorem",
       "signature": "private theorem norm_sq_truncIntegral_diff (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : H) (n m : \u2115) (hnm : n \u2264 m) : \u2016(integralBounded E (truncFun f m) (truncFun_bdd f m)) x - (integralBounded E (truncFun f n) (truncFun_bdd f n)) x\u2016 ^ 2 = \u2016(integralBounded E (truncFun f m) (truncFun_bdd f m)) x\u2016 ^ 2 - \u2016(integralBounded E (truncFun f n) (truncFun_bdd f n)) x\u2016 ^ 2",
       "hash": "5c26f7a418a6f239"
     },
     "cauchySeq_truncIntegrals": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3276,
+      "line": 3290,
       "kind": "theorem",
       "signature": "private theorem cauchySeq_truncIntegrals (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) (x : H) (hx : x \u2208 (integralDomain E f : Set H)) : CauchySeq (fun n => (integralBounded E (truncFun f n) (truncFun_bdd f n)) x)",
       "hash": "aca00f80a91c609b"
     },
     "integralUnbounded": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3388,
+      "line": 3402,
       "kind": "def",
       "signature": "noncomputable def integralUnbounded (E : ProjectionValuedMeasure H) (f : \u211d \u2192 \u2102) : UnboundedOperator H where domain",
       "hash": "43b5dc5041fed7cb"
     },
     "SpectralMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3396,
+      "line": 3410,
       "kind": "structure",
       "signature": "structure SpectralMeasure (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) where pvm : ProjectionValuedMeasure H",
       "hash": "b44a6697b61a5127"
     },
     "HasMassGap": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3399,
+      "line": 3413,
       "kind": "def",
       "signature": "def HasMassGap (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (\u0394 : \u211d) : Prop",
       "hash": "1b9cf4c749dee36e"
     },
     "ProjectionValuedMeasure4": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3405,
+      "line": 3419,
       "kind": "structure",
       "signature": "structure ProjectionValuedMeasure4 (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where proj : Set (Fin 4 \u2192 \u211d) \u2192 OrthogonalProjection H proj_empty : proj \u2205 = OrthogonalProjection.zero proj_univ : proj Set.univ = OrthogonalProjection.id proj_inter : \u2200 (S T : Set (Fin 4 \u2192 \u211d)), (proj (S \u2229 T)).toClm = (proj S).toClm.comp (proj T).toClm proj_iUnion_disjoint : \u2200 (f : \u2115 \u2192 Set (Fin 4 \u2192 \u211d)), Pairwise (Disjoint on f) \u2192 \u2200 (x : H), Filter.Tendsto (fun n => Finset.sum (Finset.ra",
       "hash": "31eb8dd33aeeba9e"
     },
     "JointSpectralMeasure": {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3417,
+      "line": 3431,
       "kind": "structure",
       "signature": "structure JointSpectralMeasure {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (P : Fin 4 \u2192 UnboundedOperator H) (hsa : \u2200 \u03bc, (P \u03bc).IsSelfAdjoint) where pvm : ProjectionValuedMeasure4 H",
       "hash": "4abc9babaa17591a"
@@ -11980,63 +11980,63 @@
     },
     "yangMillsAction_gauge_invariant": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 453,
+      "line": 424,
       "kind": "theorem",
       "signature": "theorem yangMillsAction_gauge_invariant {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] {G : Type*} [TopologicalSpace G] [Group G] (Ad : AdjointRep G gAlg) (bracket : gAlg \u2192 gAlg \u2192 gAlg) (killingForm : gAlg \u2192\u2097[\u211d] gAlg \u2192\u2097[\u211d] \u211d) (hKilling_inv : \u2200 (g\u2080 : G) (X Y : gAlg), (killingForm (Ad.toFun g\u2080 X)) (Ad.toFun g\u2080 Y) = (killingForm X) Y) (g_coupling : \u211d) (hg : 0 < g_coupling) (gauge : (Fin 4 \u2192 \u211d) \u2192 G) (gaugeDeriv : (Fin 4 \u2192 \u211d) \u2192 Fin 4 \u2192 gAlg) (A : GaugeField gAlg) (hgd : ContDiff \u211d \u22a4 (f",
       "hash": "c87f451758afbebb"
     },
     "covariantDerivative": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 511,
+      "line": 482,
       "kind": "def",
       "signature": "noncomputable def covariantDerivative {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (A : GaugeField gAlg) (omega : (Fin 4 \u2192 \u211d) \u2192 gAlg) : (Fin 4 \u2192 \u211d) \u2192 (Fin 4 \u2192 gAlg)",
       "hash": "d2ca66a5ee1cacba"
     },
     "isYangMillsSolution": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 520,
+      "line": 491,
       "kind": "def",
       "signature": "def isYangMillsSolution {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (A : GaugeField gAlg) : Prop",
       "hash": "ade1f6bd1a2cd4ef"
     },
     "schwarz_fderiv_apply": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 541,
+      "line": 512,
       "kind": "theorem",
       "signature": "theorem schwarz_fderiv_apply {E F : Type*} [NormedAddCommGroup E] [NormedSpace \u211d E] [NormedAddCommGroup F] [NormedSpace \u211d F] {f : E \u2192 F} (hf : ContDiff \u211d \u22a4 f) (x v w : E) : fderiv \u211d (fun y => fderiv \u211d f y v) x w = fderiv \u211d (fun y => fderiv \u211d f y w) x v",
       "hash": "5ba25543e5224ee8"
     },
     "BracketLeftAdd": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 578,
+      "line": 549,
       "kind": "abbrev",
       "signature": "abbrev BracketLeftAdd {gAlg : Type*} [AddCommGroup gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) : Prop",
       "hash": "19cb25391b9427d6"
     },
     "BracketRightAdd": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 583,
+      "line": 554,
       "kind": "abbrev",
       "signature": "abbrev BracketRightAdd {gAlg : Type*} [AddCommGroup gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) : Prop",
       "hash": "c2a9a4f243e5483c"
     },
     "BracketJacobi": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 588,
+      "line": 559,
       "kind": "abbrev",
       "signature": "abbrev BracketJacobi {gAlg : Type*} [AddCommGroup gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) : Prop",
       "hash": "a541c2a5a0eb8b76"
     },
     "BracketSkew": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 594,
+      "line": 565,
       "kind": "abbrev",
       "signature": "abbrev BracketSkew {gAlg : Type*} [AddCommGroup gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) : Prop",
       "hash": "d660a67d46b1fc72"
     },
     "bianchi_identity": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 619,
+      "line": 590,
       "kind": "theorem",
       "signature": "theorem bianchi_identity {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (_hla : BracketLeftAdd bracket) (_hra : BracketRightAdd bracket) (hJ : BracketJacobi bracket) (hskew : BracketSkew bracket) (bracketCLM : gAlg \u2192L[\u211d] gAlg \u2192L[\u211d] gAlg) (hbracket_eq : \u2200 a b, bracketCLM a b = bracket a b) (A : GaugeField gAlg) (x : Fin 4 \u2192 \u211d) (mu nu rho : Fin 4) : (covariantDerivative bracket A (fun y => fieldStrength bracket A y nu rho) x mu) + (covariantDerivative ",
       "hash": "6da28af97ca6f6b7"
@@ -17575,8 +17575,8 @@
       "file": "PhysProof/Targets/GrandUnification.lean",
       "line": 320,
       "kind": "theorem",
-      "signature": "theorem grand_unified_proof_su5 : /- 1. Embedding -/ (\u2203 (\u03b9 : StandardModelGroup \u2192* SU5), Function.Injective (QuotientGroup.lift SMKernel \u03b9 (by sorry))) \u2227 /- 2. Anomaly cancellation -/ (anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0) \u2227 /- 3. Mass gap (THE Millennium Prize Problem) -/ (\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent SU5) H_space), qft.isNontrivial \u2227 \u2203",
-      "hash": "95ac66b80babf65b"
+      "signature": "theorem grand_unified_proof_su5 : /- 1. Embedding -/ (\u2203 (\u03b9 : StandardModelGroup \u2192* SU5) (hker : SMKernel \u2264 \u03b9.ker), Function.Injective (QuotientGroup.lift SMKernel \u03b9 hker)) \u2227 /- 2. Anomaly cancellation -/ (anomaly_antifundamental.value + (anomaly_antisymmetric 5).value = 0) \u2227 /- 3. Mass gap (THE Millennium Prize Problem) -/ (\u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent SU5) H_space), ",
+      "hash": "592584e408f67980"
     },
     "grand_unified_proof_spin10": {
       "file": "PhysProof/Targets/GrandUnification.lean",
@@ -17706,10 +17706,10 @@
     },
     "bit_implies_it": {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 339,
+      "line": 347,
       "kind": "theorem",
-      "signature": "theorem bit_implies_it (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (hgap : \u2200 (spec : RationalSpectrum), (0 : \u211a) \u2208 spec \u2192 RationalSpectrumEmbedsInSpectrum spec T \u2192 \u2203 \u0394 : \u211a, RationalSpectrumHasGap spec \u0394) : \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 HasMassGap T hsa E \u0394",
-      "hash": "7b9dc459061198dd"
+      "signature": "theorem bit_implies_it (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (hgap : \u2200 (spec : RationalSpectrum), (0 : \u211a) \u2208 spec \u2192 RationalSpectrumEmbedsInSpectrum spec T \u2192 \u2203 \u0394 : \u211a, RationalSpectrumHasGap spec \u0394) (h0_spec : ((0 : \u211d) : \u2102) \u2208 T.spectrum) : \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 HasMassGap T hsa E \u0394",
+      "hash": "222b84a472a2c00e"
     },
     "LatticeSite": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",

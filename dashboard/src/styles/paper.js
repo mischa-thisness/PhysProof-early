@@ -92,10 +92,33 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
   color: var(--red);
 }
 
-#paper-modal .modal-content { max-width: 900px; }
+#paper-modal .modal-content { max-width: 900px; position: relative; }
 
 @media (max-width: 600px) {
-  .paper-body { font-size: 13px; line-height: 1.7; }
+  #paper-modal .modal-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 100vh !important;
+    height: 100%;
+    border-radius: 0;
+    border: none;
+    padding: 12px 16px 60px;
+    animation: none;
+  }
+  .paper-body {
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: normal;
+  }
+  .paper-body h2 { font-size: 16px; margin: 20px 0 6px; }
+  .paper-body h3 { font-size: 14px; margin: 14px 0 4px; }
   .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+  .thm-env { border-left-width: 2px; }
+  .paper-body .katex-display { font-size: 0.88em; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .paper-body code, .paper-body pre { font-size: 11px; word-break: break-all; }
+  .paper-body pre { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #paper-title { font-size: 15px !important; padding-right: 36px; }
+  .difficulty-badge { float: none; display: inline-block; margin-top: 4px; }
+  .see-also a { display: block; margin: 4px 0; }
 }
 `;

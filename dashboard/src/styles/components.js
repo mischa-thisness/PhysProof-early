@@ -45,6 +45,14 @@ export const COMPONENT_CSS = `
   .bottom-tab-icon {
     font-size: 18px;
     line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bottom-tab-icon svg {
+    width: 20px;
+    height: 20px;
+    display: block;
   }
 }
 

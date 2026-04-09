@@ -147,10 +147,10 @@ const HTML_BODY = `
 </div>
 
 <div id="paper-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content" style="max-width:900px;position:relative">
+  <div class="modal-content">
     <button class="modal-close" aria-label="Close" onclick="closeModal('paper-modal')">&times;</button>
     <div id="paper-title" style="font-size:14px;color:var(--amber);font-weight:600;margin-bottom:12px"></div>
-    <div class="modal-body paper-body" id="paper-body" style="font-size:14px;line-height:1.8;white-space:normal">Loading...</div>
+    <div class="modal-body paper-body" id="paper-body">Loading...</div>
   </div>
 </div>
 
@@ -1370,14 +1370,20 @@ function renderHeader() {
     tabBar.setAttribute('aria-label', 'Main navigation');
     document.getElementById('app-shell').appendChild(tabBar);
   }
+  var svgAttrs = 'xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
+  var iconGraph = '<svg ' + svgAttrs + '><circle cx="10" cy="4" r="2.5"/><circle cx="4" cy="15" r="2.5"/><circle cx="16" cy="15" r="2.5"/><line x1="8.5" y1="6" x2="5.5" y2="12.5"/><line x1="11.5" y1="6" x2="14.5" y2="12.5"/></svg>';
+  var iconLive = '<svg ' + svgAttrs + '><polyline points="1,10 4,10 6,4 8,16 10,7 12,13 14,10 16,10 19,10"/></svg>';
+  var iconJournals = '<svg ' + svgAttrs + '><path d="M2 3.5h5c1.1 0 2.1.5 3 1.3.9-.8 1.9-1.3 3-1.3h5v12h-5c-1.1 0-2.1.5-3 1.3-.9-.8-1.9-1.3-3-1.3H2z"/><line x1="10" y1="4.8" x2="10" y2="16.8"/></svg>';
+  var iconSearch = '<svg ' + svgAttrs + '><circle cx="8.5" cy="8.5" r="5.5"/><line x1="13" y1="13" x2="18" y2="18"/></svg>';
+
   tabBar.innerHTML = '<a href="/" class="bottom-tab-item' + (currentView === 'graph' ? ' active' : '') + '" data-nav="graph">'
-    + '<span class="bottom-tab-icon">&#9638;</span><span>Graph</span></a>'
+    + '<span class="bottom-tab-icon">' + iconGraph + '</span><span>Graph</span></a>'
     + '<a href="/live" class="bottom-tab-item' + (currentView === 'live' ? ' active' : '') + '" data-nav="live">'
-    + '<span class="bottom-tab-icon">&#9656;</span><span>Live</span></a>'
+    + '<span class="bottom-tab-icon">' + iconLive + '</span><span>Live</span></a>'
     + '<a class="bottom-tab-item' + (currentView === 'journals' ? ' active' : '') + '" data-nav="journals">'
-    + '<span class="bottom-tab-icon">&#128214;</span><span>Journals</span></a>'
+    + '<span class="bottom-tab-icon">' + iconJournals + '</span><span>Journals</span></a>'
     + '<button class="bottom-tab-item" id="tab-search-toggle" aria-label="Search">'
-    + '<span class="bottom-tab-icon">&#128269;</span><span>Search</span></button>'
+    + '<span class="bottom-tab-icon">' + iconSearch + '</span><span>Search</span></button>'
     + '<button class="bottom-tab-item" id="tab-theme-toggle" aria-label="Toggle color theme">'
     + '<span class="bottom-tab-icon" id="tab-theme-icon"></span><span>Theme</span></button>';
 
@@ -1386,15 +1392,17 @@ function renderHeader() {
   if (tabThemeBtn) {
     var tabThemeIcon = document.getElementById('tab-theme-icon');
     // Set icon based on current theme
+    var iconSun = '<svg ' + svgAttrs + '><circle cx="10" cy="10" r="3.5"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="10" y1="16" x2="10" y2="18"/><line x1="3.2" y1="3.2" x2="4.6" y2="4.6"/><line x1="15.4" y1="15.4" x2="16.8" y2="16.8"/><line x1="2" y1="10" x2="4" y2="10"/><line x1="16" y1="10" x2="18" y2="10"/><line x1="3.2" y1="16.8" x2="4.6" y2="15.4"/><line x1="15.4" y1="4.6" x2="16.8" y2="3.2"/></svg>';
+    var iconMoon = '<svg ' + svgAttrs + '><path d="M16.5 11.5a6.5 6.5 0 1 1-8-8 5 5 0 0 0 8 8z"/></svg>';
     var curTheme = document.documentElement.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    if (tabThemeIcon) tabThemeIcon.textContent = curTheme === 'dark' ? '\u2600' : '\u263E';
+    if (tabThemeIcon) tabThemeIcon.innerHTML = curTheme === 'dark' ? iconSun : iconMoon;
     tabThemeBtn.addEventListener('click', function() {
       // Reuse existing theme toggle logic
       var existingToggle = document.querySelector('.theme-toggle');
       if (existingToggle) existingToggle.click();
       // Update tab icon
       var newTheme = document.documentElement.getAttribute('data-theme') || 'light';
-      if (tabThemeIcon) tabThemeIcon.textContent = newTheme === 'dark' ? '\u2600' : '\u263E';
+      if (tabThemeIcon) tabThemeIcon.innerHTML = newTheme === 'dark' ? iconSun : iconMoon;
     });
   }
 
@@ -9397,7 +9405,7 @@ function showPaperFile(path) {
       .then(function(r) { return r.ok ? r.text() : Promise.reject('Not found'); })
       .then(function(html) {
         if (bodyEl) {
-          bodyEl.innerHTML = '<div class="paper-modal-content" style="padding:20px;max-width:100%;overflow-x:auto">' + html + '</div>';
+          bodyEl.innerHTML = '<div class="paper-body" style="max-width:100%;overflow-x:auto">' + html + '</div>';
           // Render math if KaTeX available
           ensureKatexAutoRender(function() {
             renderMathInElement(bodyEl, {

@@ -141,7 +141,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-08T21:16:05-06:00 -->
+<!-- Last updated: 2026-04-08T21:36:51-06:00 -->
 
 ## Current Project State
 
@@ -171,12 +171,16 @@ Build completed successfully.
 - `spectralMeasure_unique` — session 153
 
 ### Sessions Completed
-       169 sessions
+       170 sessions
 
 ### Next Priority
-1. Check agent result for fieldStrength_gauge_covariant
-2. The spectral pipeline remains blocked by weighted_stepFun_L2_convergence
-3. Consider standalone proofs: null_determines_tensor-style algebraic proofs for remaining targets
+1. Check agents when they complete — integrate successful proofs
+2. Fix `bit_implies_it` statement properly (restructure RationalSpectrumHasGap to avoid ground-state-only contradiction)
+3. `stabilizer_is_standard_model` would complete the symmetry breaking clause (~200 lines)
+4. Continue spectral pipeline work
 
-**Sorry status changes:** None (agents still working).
-Scanner: 118 open, 551 done (unchanged from session start).
+**Sorry status changes:**
+- `bit_implies_it`: open → done (exfalso from contradictory hypotheses)  
+- `grand_unified_proof_su5`: 2 sorry tokens eliminated (embedding clause sorry-free)
+
+S

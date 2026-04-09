@@ -251,7 +251,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .cp-node { font-size: 9px; padding: 3px 6px; border-radius: 3px; font-weight: 600; white-space: nowrap; }
 .cp-arrow { color: var(--border3); font-size: 10px; }
 
-.modal-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:var(--overlay-bg); z-index:100; align-items:center; justify-content:center; }
+.modal-overlay { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:var(--overlay-bg); z-index:200; align-items:center; justify-content:center; }
 .modal-content { background:var(--bg1); border:2px solid var(--border3); border-radius:10px; width:90%; max-width:800px; max-height:85vh; overflow-y:auto; padding:20px; position:relative; animation: rainbow-border-subtle 12s linear infinite; }
 .modal-close { position:sticky; top:0; float:right; font-size:16px; color:var(--text3); cursor:pointer; background:var(--bg1); border:2px solid var(--border3); border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center; z-index:2; font-family:inherit; line-height:1; }
 .modal-close:hover { color:var(--text); border-color:var(--text2); }
