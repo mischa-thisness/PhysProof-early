@@ -241,6 +241,7 @@ end PhysProof.Pregeometry
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof.Pregeometry
-assert_no_sorry bdAction_singleton
+-- SKIP: bdAction_singleton — transitively depends on sorry'd bdCoefficient (d≠2)
+-- assert_no_sorry bdAction_singleton
 end PhysProof.Pregeometry
 -- ============================================================

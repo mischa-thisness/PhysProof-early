@@ -2074,7 +2074,7 @@ function getNodeStyle(node, isSelected) {
     sc: isSimulation ? 'var(--phase-9)' : sc, isPlanned: isPlanned, isCritical: isCritical, isAudit: isAudit, isProven: isProven, isAxiom: isAxiom, isSimulation: isSimulation, isGUT: isGUT, isValidation: false,
     stroke: isSimulation ? 'var(--node-stroke-simulation)' : isSelected ? sc : (isProven && isGUT) ? 'var(--phase-8)' : isProven ? 'var(--node-stroke-proven)' : isAxiom ? 'var(--node-stroke-axiom)' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--node-stroke-planned)' : isCritical ? 'var(--node-stroke-critical)' : 'var(--node-stroke-default)',
     strokeW: isSimulation ? 2 : isSelected ? 1.5 : isProven ? 1.5 : isAxiom ? 1.2 : isAudit ? 1.2 : isCritical ? 1.5 : 1,
-    fill: isSimulation ? 'var(--node-fill-simulation)' : isGUT ? gutFill : isSelected ? 'var(--node-fill-selected)' : isProven ? provenFill : isAxiom ? 'var(--node-fill-axiom)' : isAudit ? 'var(--node-fill-audit)' : isPlanned ? 'var(--node-fill-planned)' : 'var(--node-fill)',
+    fill: isSimulation ? 'var(--node-fill-simulation)' : isGUT ? gutFill : isProven ? provenFill : isAxiom ? 'var(--node-fill-axiom)' : isSelected ? 'var(--node-fill-selected)' : isAudit ? 'var(--node-fill-audit)' : isPlanned ? 'var(--node-fill-planned)' : 'var(--node-fill)',
     dash: isAudit ? ' stroke-dasharray="5 2"' : isAxiom ? ' stroke-dasharray="3 1.5"' : isPlanned ? ' stroke-dasharray="4 2"' : '',
   };
 }

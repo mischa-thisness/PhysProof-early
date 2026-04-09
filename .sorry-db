@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-08T19:45:17.593400",
+  "generated": "2026-04-08T20:26:26.664983",
   "stats": {
-    "total": 120,
-    "total_sorry_tokens": 156,
-    "done": 549,
+    "total": 119,
+    "total_sorry_tokens": 155,
+    "done": 550,
     "vacuous": 0,
-    "ready": 118,
+    "ready": 117,
     "blocked": 0,
     "stuck": 2,
     "in_progress": 0,
@@ -47,10 +47,10 @@
         "done_tokens": 3
       },
       "6": {
-        "open": 4,
-        "done": 13,
-        "open_tokens": 4,
-        "done_tokens": 13
+        "open": 3,
+        "done": 14,
+        "open_tokens": 3,
+        "done_tokens": 14
       },
       "7": {
         "open": 10,
@@ -10802,7 +10802,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 147,
+      "line": 148,
       "name": "def bdCoefficient",
       "kind": "def",
       "decl_name": "bdCoefficient",
@@ -10835,7 +10835,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 191,
+      "line": 192,
       "name": "theorem bdAction_singleton",
       "kind": "theorem",
       "decl_name": "bdAction_singleton",
@@ -22778,9 +22778,9 @@
       "name": "theorem null_determines_tensor",
       "kind": "theorem",
       "decl_name": "null_determines_tensor",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "**The Null-Determines-Tensor Lemma.**  If a symmetric bilinear form B vanishes on all null vectors (B(k,k) = 0 whenever \u03b7(k,k) = 0), then B is proportional to the metric: B = f \u00b7 \u03b7 for some scalar f. ",
       "strategy": "Coordinate proof via specific null vectors constraining B_ij.",
       "reference": "Padmanabhan, Rep. Prog. Phys. 73 (2010) 046901, Section 3.2",
@@ -22793,7 +22793,7 @@
         "pregeometry_target"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-08T20:24:03.125850",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -22808,7 +22808,7 @@
     },
     {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 359,
+      "line": 596,
       "name": "theorem jacobson_einstein_from_thermodynamics",
       "kind": "theorem",
       "decl_name": "jacobson_einstein_from_thermodynamics",
@@ -22827,7 +22827,7 @@
         "pregeometry_target"
       ],
       "attempts": 0,
-      "last_attempt": "2026-04-02T17:39:30.063204",
+      "last_attempt": "2026-04-08T20:24:03.190512",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -32941,8 +32941,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",

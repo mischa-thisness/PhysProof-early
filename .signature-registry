@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-08T19:45:16.677136",
+  "generated": "2026-04-08T20:26:25.798678",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -7472,14 +7472,14 @@
     },
     "HardwareSpec": {
       "file": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean",
-      "line": 97,
+      "line": 98,
       "kind": "def",
       "signature": "def HardwareSpec (execute : List BFInstruction \u2192 List UInt8 \u2192 Option (List UInt8)) : Prop := \u2200 (prog : List BFInstruction) (input : List UInt8) (fuel : Nat) (out : List UInt8), bfRunOnInput prog input fuel = some out \u2192 execute prog input = some out /",
       "hash": "c751da775843ebb9"
     },
     "hardware_preserves_gap_detection": {
       "file": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean",
-      "line": 104,
+      "line": 105,
       "kind": "theorem",
       "signature": "theorem hardware_preserves_gap_detection (execute : List BFInstruction \u2192 List UInt8 \u2192 Option (List UInt8)) (hspec : HardwareSpec execute) (prog : List BFInstruction) (input : List UInt8) (fuel : Nat) (hgap : bfRunOnInput prog input fuel = some [1]) : execute prog input = some [1]",
       "hash": "f4361dae700c34c8"
@@ -8193,56 +8193,56 @@
     },
     "openCausalInterval": {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 98,
+      "line": 99,
       "kind": "def",
       "signature": "def openCausalInterval {C : Type*} [CausalSet C] [DecidableEq C] [Fintype C] [DecidableLE C] (x y : C) : Finset C",
       "hash": "969c49e81f4e07ac"
     },
     "orderIntervalCount": {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 110,
+      "line": 111,
       "kind": "def",
       "signature": "noncomputable def orderIntervalCount {C : Type*} [CausalSet C] [DecidableEq C] [Fintype C] [DecidableLE C] (x y : C) (k : \u2115) : \u2115",
       "hash": "918cd8143f4239b3"
     },
     "bdCoefficient2d": {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 131,
+      "line": 132,
       "kind": "def",
       "signature": "def bdCoefficient2d (k : \u2115) : \u2124 := match k with | 0 => 2 | 1 => -8 | 2 => 8 | _ => 0 /",
       "hash": "bdb039fdcea17cff"
     },
     "bdCoefficient": {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 147,
+      "line": 148,
       "kind": "def",
       "signature": "noncomputable def bdCoefficient (d k : \u2115) : \u211d := if d = 2 then (bdCoefficient2d k : \u211d) else sorry",
       "hash": "ad2f20f00c04412b"
     },
     "benincasaDowkerAction": {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 171,
+      "line": 172,
       "kind": "def",
       "signature": "noncomputable def benincasaDowkerAction {C : Type*} [CausalSet C] [DecidableEq C] [Fintype C] [DecidableLE C] (d maxK : \u2115) : \u211d",
       "hash": "08a1d6b1ae967bb7"
     },
     "bdAction_singleton": {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 191,
+      "line": 192,
       "kind": "theorem",
       "signature": "theorem bdAction_singleton {C : Type*} [CausalSet C] [DecidableEq C] [Fintype C] [DecidableLE C] [IsEmpty C] (d maxK : \u2115) : benincasaDowkerAction (C",
       "hash": "1dc43ba4ef521b78"
     },
     "bdAction_continuum_limit": {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 209,
+      "line": 210,
       "kind": "theorem",
       "signature": "theorem bdAction_continuum_limit :",
       "hash": "6f826d3571cfde1f"
     },
     "bdAction_2d_chain_example": {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 229,
+      "line": 230,
       "kind": "theorem",
       "signature": "theorem bdAction_2d_chain_example :",
       "hash": "626af39adc7adbff"
@@ -16999,56 +16999,56 @@
     },
     "JacobsonData": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 305,
+      "line": 542,
       "kind": "structure",
       "signature": "structure JacobsonData where /",
       "hash": "821231e75a29e6df"
     },
     "ClausiusOnAllHorizons": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 327,
+      "line": 564,
       "kind": "def",
       "signature": "def ClausiusOnAllHorizons (data : JacobsonData) : Prop := \u2200 k : Fin 4 \u2192 \u211d, isNull k \u2192 data.ricci.eval k = 8 * Real.pi * data.G_newton * data.stressEnergy.eval k",
       "hash": "c165c7d04b16623e"
     },
     "jacobson_einstein_from_thermodynamics": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 359,
+      "line": 596,
       "kind": "theorem",
       "signature": "theorem jacobson_einstein_from_thermodynamics (data : JacobsonData) (hClausius : ClausiusOnAllHorizons data) : \u2203 f : \u211d, \u2200 u v : Fin 4 \u2192 \u211d, data.ricci.toFun u v = 8 * Real.pi * data.G_newton * data.stressEnergy.toFun u v + f * minkowskiMetric.toFun u v",
       "hash": "76693244d34da631"
     },
     "clausius_vacuum_implies_ricci_proportional": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 394,
+      "line": 631,
       "kind": "theorem",
       "signature": "theorem clausius_vacuum_implies_ricci_proportional (data : JacobsonData) (hVacuum : \u2200 u v, data.stressEnergy.toFun u v = 0) (hClausius : ClausiusOnAllHorizons data) : \u2203 f : \u211d, \u2200 u v : Fin 4 \u2192 \u211d, data.ricci.toFun u v = f * minkowskiMetric.toFun u v",
       "hash": "caf8fb1e77dcd558"
     },
     "minkowski_symmetric": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 407,
+      "line": 644,
       "kind": "theorem",
       "signature": "theorem minkowski_symmetric (u v : Fin 4 \u2192 \u211d) : minkowskiMetric.toFun u v = minkowskiMetric.toFun v u",
       "hash": "4a1ddb2d159ccb79"
     },
     "exists_null_vector": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 413,
+      "line": 650,
       "kind": "theorem",
       "signature": "theorem exists_null_vector : \u2203 k : Fin 4 \u2192 \u211d, isNull k \u2227 k \u2260 0",
       "hash": "25fa45d820a41583"
     },
     "gravity_is_equation_of_state": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 447,
+      "line": 684,
       "kind": "theorem",
       "signature": "theorem gravity_is_equation_of_state :",
       "hash": "69b78a8acfd6bffc"
     },
     "verlinde_entropic_gravity": {
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
-      "line": 459,
+      "line": 696,
       "kind": "theorem",
       "signature": "theorem verlinde_entropic_gravity :",
       "hash": "846dccd8f15adaaf"

@@ -283,15 +283,252 @@ theorem null_determines_tensor (B : SymBilinForm)
     (hB : ∀ k : Fin 4 → ℝ, isNull k → B.eval k = 0) :
     ∃ f : ℝ, ∀ u v : Fin 4 → ℝ,
       B.toFun u v = f * minkowskiMetric.toFun u v := by
-  sorry
-  -- SORRY STATUS: Key algebraic lemma for Jacobson's derivation
-  -- DIFFICULTY: Medium-hard (~150-250 lines)
-  -- STRATEGY: Coordinate proof via specific null vectors constraining B_ij.
-  --   null_orthogonal_vanish (proved above) establishes B(k,l) = 0 for null
-  --   k, l with eta(k,l) = 0. Use null tetrad to express B in terms of
-  --   a single parameter f = -B(l,n), giving B = f * eta.
-  -- REFERENCE: Padmanabhan, Rep. Prog. Phys. 73 (2010) 046901, Section 3.2
-  -- DEPENDENCIES: null_orthogonal_vanish (proved in this file)
+  -- Abbreviations for basis vectors
+  let e : Fin 4 → (Fin 4 → ℝ) := fun i => Pi.single i 1
+  -- Define f = -B(e₀, e₀) so that B(e₀,e₀) = -f = f * η(e₀,e₀)
+  set f := -(B.toFun (e 0) (e 0))
+  -- ================================================================
+  -- Step 1: Extract all B(eᵢ, eⱼ) using null vector evaluations
+  -- ================================================================
+  -- Helper: evaluate B on a specific vector via hB
+  -- First, establish B(eᵢ,eᵢ) values and off-diagonal vanishing
+  -- Null vector (1,1,0,0): isNull, B.eval = 0
+  have null_1100 : isNull (fun | 0 => 1 | 1 => 1 | 2 => 0 | 3 => 0) := by
+    unfold isNull SymBilinForm.eval minkowskiMetric; norm_num
+  have hB_1100 := hB _ null_1100
+  -- Null vector (1,-1,0,0)
+  have null_1m100 : isNull (fun | 0 => 1 | 1 => -1 | 2 => 0 | 3 => 0) := by
+    unfold isNull SymBilinForm.eval minkowskiMetric; norm_num
+  have hB_1m100 := hB _ null_1m100
+  -- Null vector (1,0,1,0)
+  have null_1010 : isNull (fun | 0 => 1 | 1 => 0 | 2 => 1 | 3 => 0) := by
+    unfold isNull SymBilinForm.eval minkowskiMetric; norm_num
+  have hB_1010 := hB _ null_1010
+  -- Null vector (1,0,-1,0)
+  have null_10m10 : isNull (fun | 0 => 1 | 1 => 0 | 2 => -1 | 3 => 0) := by
+    unfold isNull SymBilinForm.eval minkowskiMetric; norm_num
+  have hB_10m10 := hB _ null_10m10
+  -- Null vector (1,0,0,1)
+  have null_1001 : isNull (fun | 0 => 1 | 1 => 0 | 2 => 0 | 3 => 1) := by
+    unfold isNull SymBilinForm.eval minkowskiMetric; norm_num
+  have hB_1001 := hB _ null_1001
+  -- Null vector (1,0,0,-1)
+  have null_100m1 : isNull (fun | 0 => 1 | 1 => 0 | 2 => 0 | 3 => -1) := by
+    unfold isNull SymBilinForm.eval minkowskiMetric; norm_num
+  have hB_100m1 := hB _ null_100m1
+  -- Null vector (0,1,0,0): isNull since η = -0+1+0+0 = 1 ≠ 0 -- NOT null
+  -- We need (1,1,0,0) and (1,-1,0,0) to get B₀₁ and B₀₀+B₁₁
+  -- Expand B.eval on these vectors using bilinearity
+  -- B((1,1,0,0)) = B(e₀+e₁, e₀+e₁) = B(e₀,e₀) + 2*B(e₀,e₁) + B(e₁,e₁)
+  -- First, show (1,1,0,0) = e 0 + e 1
+  have vec_1100 : (fun | (0 : Fin 4) => (1 : ℝ) | 1 => 1 | 2 => 0 | 3 => 0) = e 0 + e 1 := by
+    ext i; fin_cases i <;> simp [e, Pi.single_apply, Pi.add_apply]
+  have vec_1m100 : (fun | (0 : Fin 4) => (1 : ℝ) | 1 => -1 | 2 => 0 | 3 => 0) = e 0 - e 1 := by
+    ext i; fin_cases i <;> simp [e, Pi.single_apply, Pi.sub_apply]
+  have vec_1010 : (fun | (0 : Fin 4) => (1 : ℝ) | 1 => 0 | 2 => 1 | 3 => 0) = e 0 + e 2 := by
+    ext i; fin_cases i <;> simp [e, Pi.single_apply, Pi.add_apply]
+  have vec_10m10 : (fun | (0 : Fin 4) => (1 : ℝ) | 1 => 0 | 2 => -1 | 3 => 0) = e 0 - e 2 := by
+    ext i; fin_cases i <;> simp [e, Pi.single_apply, Pi.sub_apply]
+  have vec_1001 : (fun | (0 : Fin 4) => (1 : ℝ) | 1 => 0 | 2 => 0 | 3 => 1) = e 0 + e 3 := by
+    ext i; fin_cases i <;> simp [e, Pi.single_apply, Pi.add_apply]
+  have vec_100m1 : (fun | (0 : Fin 4) => (1 : ℝ) | 1 => 0 | 2 => 0 | 3 => -1) = e 0 - e 3 := by
+    ext i; fin_cases i <;> simp [e, Pi.single_apply, Pi.sub_apply]
+  -- Expand B.eval using add_left/add_right and sub_left/sub_right
+  simp only [SymBilinForm.eval] at hB_1100 hB_1m100 hB_1010 hB_10m10 hB_1001 hB_100m1
+  rw [vec_1100] at hB_1100
+  rw [vec_1m100] at hB_1m100
+  rw [vec_1010] at hB_1010
+  rw [vec_10m10] at hB_10m10
+  rw [vec_1001] at hB_1001
+  rw [vec_100m1] at hB_100m1
+  -- Expand bilinear form on sums/differences
+  rw [B.add_left, B.add_right (e 0) (e 0) (e 1), B.add_right (e 1) (e 0) (e 1)] at hB_1100
+  rw [B.sub_left, B.sub_right (e 0) (e 0) (e 1), B.sub_right (e 1) (e 0) (e 1)] at hB_1m100
+  rw [B.add_left, B.add_right (e 0) (e 0) (e 2), B.add_right (e 2) (e 0) (e 2)] at hB_1010
+  rw [B.sub_left, B.sub_right (e 0) (e 0) (e 2), B.sub_right (e 2) (e 0) (e 2)] at hB_10m10
+  rw [B.add_left, B.add_right (e 0) (e 0) (e 3), B.add_right (e 3) (e 0) (e 3)] at hB_1001
+  rw [B.sub_left, B.sub_right (e 0) (e 0) (e 3), B.sub_right (e 3) (e 0) (e 3)] at hB_100m1
+  -- Now use symmetry: B(eⱼ, eᵢ) = B(eᵢ, eⱼ)
+  have s01 := B.symm (e 0) (e 1)
+  have s02 := B.symm (e 0) (e 2)
+  have s03 := B.symm (e 0) (e 3)
+  -- From (1,1,0,0): B₀₀ + B₀₁ + B₁₀ + B₁₁ = 0
+  -- From (1,-1,0,0): B₀₀ - B₀₁ - B₁₀ + B₁₁ = 0
+  -- Adding: 2*(B₀₀ + B₁₁) = 0, so B₁₁ = -B₀₀ = f
+  -- Subtracting: 4*B₀₁ = 0, so B₀₁ = 0
+  have hB01 : B.toFun (e 0) (e 1) = 0 := by linarith
+  have hB11 : B.toFun (e 1) (e 1) = f := by linarith
+  -- Similarly from (1,0,1,0) and (1,0,-1,0)
+  have hB02 : B.toFun (e 0) (e 2) = 0 := by linarith
+  have hB22 : B.toFun (e 2) (e 2) = f := by linarith
+  -- Similarly from (1,0,0,1) and (1,0,0,-1)
+  have hB03 : B.toFun (e 0) (e 3) = 0 := by linarith
+  have hB33 : B.toFun (e 3) (e 3) = f := by linarith
+  -- Now for off-diagonal spatial: use Pythagorean-triple null vectors
+  -- Use polarization: 4*B(u,v) = B(u+v,u+v) - B(u-v,u-v)
+  -- For B₁₂: use null vectors (1,1,0,0) and (0,0,1,0)
+  -- Wait -- (0,0,1,0) is not null. Instead use null_orthogonal_vanish.
+  -- Actually, use null vectors where the cross-term isolates B₁₂.
+  -- Cleanest: use (1,1,0,0) null, (1,0,1,0) null, η-orthogonal check
+  -- η((1,1,0,0),(0,0,1,0)) = 0+0+1*0+0 ≠ need to check
+  -- Alternative: directly compute using the Pythagorean vectors with lambda form
+  -- For B₁₂: use (5,3,4,0) which is null (5^2=3^2+4^2)
+  -- Rewrite as basis sum BEFORE applying hB, then expand
+  have vec_5340_eq : (fun | (0 : Fin 4) => (5 : ℝ) | 1 => 3 | 2 => 4 | 3 => 0) =
+      (5 : ℝ) • e 0 + ((3 : ℝ) • e 1 + (4 : ℝ) • e 2) := by
+    ext i; fin_cases i <;> simp [e, Pi.single_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  -- Abbreviations for Pythagorean scaled basis vectors
+  let a₀ := (5 : ℝ) • e 0
+  let b₁₂ := (3 : ℝ) • e 1 + (4 : ℝ) • e 2
+  have null_5340 : isNull (a₀ + b₁₂) := by
+    rw [← vec_5340_eq]; unfold isNull SymBilinForm.eval minkowskiMetric; norm_num
+  have hB_5340 := hB _ null_5340
+  unfold SymBilinForm.eval at hB_5340
+  -- Expand: first split second arg, then first arg
+  rw [B.add_right (a₀ + b₁₂) a₀ b₁₂] at hB_5340
+  rw [B.add_left a₀ b₁₂ a₀] at hB_5340
+  rw [B.add_left a₀ b₁₂ b₁₂] at hB_5340
+  rw [B.add_right a₀ ((3 : ℝ) • e 1) ((4 : ℝ) • e 2)] at hB_5340
+  rw [B.add_right b₁₂ ((3 : ℝ) • e 1) ((4 : ℝ) • e 2)] at hB_5340
+  rw [B.add_left ((3 : ℝ) • e 1) ((4 : ℝ) • e 2) ((3 : ℝ) • e 1),
+      B.add_left ((3 : ℝ) • e 1) ((4 : ℝ) • e 2) ((4 : ℝ) • e 2),
+      B.add_left ((3 : ℝ) • e 1) ((4 : ℝ) • e 2) a₀] at hB_5340
+  -- Extract all scalars: each term is B(a•eᵢ, b•eⱼ) = a*b*B(eᵢ,eⱼ)
+  rw [B.smul_left 5, B.smul_right 5, B.smul_left 5, B.smul_right 3,
+      B.smul_left 5, B.smul_right 4, B.smul_left 3, B.smul_right 5,
+      B.smul_left 3, B.smul_right 3, B.smul_left 3, B.smul_right 4,
+      B.smul_left 4, B.smul_right 5, B.smul_left 4, B.smul_right 3,
+      B.smul_left 4, B.smul_right 4] at hB_5340
+  rw [B.symm (e 1) (e 0), B.symm (e 2) (e 0), B.symm (e 2) (e 1)] at hB_5340
+  have hB12 : B.toFun (e 1) (e 2) = 0 := by
+    have hf_eq : B.toFun (e 0) (e 0) = -f := by simp [f]
+    nlinarith
+  -- For B₁₃: use (5,3,0,4) which is null
+  have vec_5304_eq : (fun | (0 : Fin 4) => (5 : ℝ) | 1 => 3 | 2 => 0 | 3 => 4) =
+      (5 : ℝ) • e 0 + ((3 : ℝ) • e 1 + (4 : ℝ) • e 3) := by
+    ext i; fin_cases i <;> simp [e, Pi.single_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  let b₁₃ := (3 : ℝ) • e 1 + (4 : ℝ) • e 3
+  have null_5304 : isNull (a₀ + b₁₃) := by
+    rw [← vec_5304_eq]; unfold isNull SymBilinForm.eval minkowskiMetric; norm_num
+  have hB_5304 := hB _ null_5304
+  unfold SymBilinForm.eval at hB_5304
+  rw [B.add_right (a₀ + b₁₃) a₀ b₁₃] at hB_5304
+  rw [B.add_left a₀ b₁₃ a₀, B.add_left a₀ b₁₃ b₁₃] at hB_5304
+  rw [B.add_right a₀ ((3 : ℝ) • e 1) ((4 : ℝ) • e 3)] at hB_5304
+  rw [B.add_right b₁₃ ((3 : ℝ) • e 1) ((4 : ℝ) • e 3)] at hB_5304
+  rw [B.add_left ((3 : ℝ) • e 1) ((4 : ℝ) • e 3) ((3 : ℝ) • e 1),
+      B.add_left ((3 : ℝ) • e 1) ((4 : ℝ) • e 3) ((4 : ℝ) • e 3),
+      B.add_left ((3 : ℝ) • e 1) ((4 : ℝ) • e 3) a₀] at hB_5304
+  rw [B.smul_left 5, B.smul_right 5, B.smul_left 5, B.smul_right 3,
+      B.smul_left 5, B.smul_right 4, B.smul_left 3, B.smul_right 5,
+      B.smul_left 3, B.smul_right 3, B.smul_left 3, B.smul_right 4,
+      B.smul_left 4, B.smul_right 5, B.smul_left 4, B.smul_right 3,
+      B.smul_left 4, B.smul_right 4] at hB_5304
+  rw [B.symm (e 1) (e 0), B.symm (e 3) (e 0), B.symm (e 3) (e 1)] at hB_5304
+  have hB13 : B.toFun (e 1) (e 3) = 0 := by
+    have hf_eq : B.toFun (e 0) (e 0) = -f := by simp [f]
+    nlinarith
+  -- For B₂₃: use (5,0,3,4) which is null
+  have vec_5034_eq : (fun | (0 : Fin 4) => (5 : ℝ) | 1 => 0 | 2 => 3 | 3 => 4) =
+      (5 : ℝ) • e 0 + ((3 : ℝ) • e 2 + (4 : ℝ) • e 3) := by
+    ext i; fin_cases i <;> simp [e, Pi.single_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  let b₂₃ := (3 : ℝ) • e 2 + (4 : ℝ) • e 3
+  have null_5034 : isNull (a₀ + b₂₃) := by
+    rw [← vec_5034_eq]; unfold isNull SymBilinForm.eval minkowskiMetric; norm_num
+  have hB_5034 := hB _ null_5034
+  unfold SymBilinForm.eval at hB_5034
+  rw [B.add_right (a₀ + b₂₃) a₀ b₂₃] at hB_5034
+  rw [B.add_left a₀ b₂₃ a₀, B.add_left a₀ b₂₃ b₂₃] at hB_5034
+  rw [B.add_right a₀ ((3 : ℝ) • e 2) ((4 : ℝ) • e 3)] at hB_5034
+  rw [B.add_right b₂₃ ((3 : ℝ) • e 2) ((4 : ℝ) • e 3)] at hB_5034
+  rw [B.add_left ((3 : ℝ) • e 2) ((4 : ℝ) • e 3) ((3 : ℝ) • e 2),
+      B.add_left ((3 : ℝ) • e 2) ((4 : ℝ) • e 3) ((4 : ℝ) • e 3),
+      B.add_left ((3 : ℝ) • e 2) ((4 : ℝ) • e 3) a₀] at hB_5034
+  rw [B.smul_left 5, B.smul_right 5, B.smul_left 5, B.smul_right 3,
+      B.smul_left 5, B.smul_right 4, B.smul_left 3, B.smul_right 5,
+      B.smul_left 3, B.smul_right 3, B.smul_left 3, B.smul_right 4,
+      B.smul_left 4, B.smul_right 5, B.smul_left 4, B.smul_right 3,
+      B.smul_left 4, B.smul_right 4] at hB_5034
+  rw [B.symm (e 2) (e 0), B.symm (e 3) (e 0), B.symm (e 3) (e 2)] at hB_5034
+  have hB23 : B.toFun (e 2) (e 3) = 0 := by
+    have hf_eq : B.toFun (e 0) (e 0) = -f := by simp [f]
+    nlinarith
+  -- ================================================================
+  -- Step 2: Show B(eᵢ, eⱼ) = f * η(eᵢ, eⱼ) for all i, j
+  -- ================================================================
+  -- We have all 10 components:
+  -- B₀₀ = -f = f * (-1) = f * η₀₀
+  -- B₁₁ = f = f * 1 = f * η₁₁ (same for B₂₂, B₃₃)
+  -- B₀₁ = B₀₂ = B₀₃ = B₁₂ = B₁₃ = B₂₃ = 0 = f * 0 = f * η_{ij} for i≠j
+  -- Establish B(eᵢ, eⱼ) = f * η(eᵢ, eⱼ) for all i, j
+  -- Also record B₀₀ = -f
+  have hB00 : B.toFun (e 0) (e 0) = -f := by simp [f]
+  -- Symmetry for the remaining off-diagonals
+  have hB10 := B.symm (e 1) (e 0)
+  have hB20 := B.symm (e 2) (e 0)
+  have hB30 := B.symm (e 3) (e 0)
+  have hB21 := B.symm (e 2) (e 1)
+  have hB31 := B.symm (e 3) (e 1)
+  have hB32 := B.symm (e 3) (e 2)
+  have hBij : ∀ i j : Fin 4, B.toFun (e i) (e j) = f * minkowskiMetric.toFun (e i) (e j) := by
+    intro i j
+    fin_cases i <;> fin_cases j <;> simp [e, minkowskiMetric, Pi.single_apply] <;>
+      linarith
+  -- ================================================================
+  -- Step 3: Decompose arbitrary vectors via bilinearity
+  -- ================================================================
+  -- Show that any v : Fin 4 → ℝ can be written as v 0 • e 0 + v 1 • e 1 + v 2 • e 2 + v 3 • e 3
+  have decomp : ∀ v : Fin 4 → ℝ,
+      v = v 0 • e 0 + (v 1 • e 1 + (v 2 • e 2 + v 3 • e 3)) := by
+    intro v
+    ext i; fin_cases i <;> simp [e, Pi.single_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  -- Now use bilinearity to expand B(u,v) in terms of B(eᵢ, eⱼ)
+  refine ⟨f, fun u v => ?_⟩
+  -- Rewrite u in terms of basis vectors on LHS
+  conv_lhs => rw [decomp u]
+  -- Split first argument: (u0•e0 + rest) v → B(u0•e0, v) + B(rest, v)
+  rw [B.add_left (u 0 • e 0) (u 1 • e 1 + (u 2 • e 2 + u 3 • e 3))]
+  rw [B.add_left (u 1 • e 1) (u 2 • e 2 + u 3 • e 3)]
+  rw [B.add_left (u 2 • e 2) (u 3 • e 3)]
+  -- Now rewrite v in the second argument of each term
+  conv_lhs => rw [decomp v]
+  -- Split second argument for each of the 4 terms
+  rw [B.add_right (u 0 • e 0) (v 0 • e 0) (v 1 • e 1 + (v 2 • e 2 + v 3 • e 3)),
+      B.add_right (u 0 • e 0) (v 1 • e 1) (v 2 • e 2 + v 3 • e 3),
+      B.add_right (u 0 • e 0) (v 2 • e 2) (v 3 • e 3)]
+  rw [B.add_right (u 1 • e 1) (v 0 • e 0) (v 1 • e 1 + (v 2 • e 2 + v 3 • e 3)),
+      B.add_right (u 1 • e 1) (v 1 • e 1) (v 2 • e 2 + v 3 • e 3),
+      B.add_right (u 1 • e 1) (v 2 • e 2) (v 3 • e 3)]
+  rw [B.add_right (u 2 • e 2) (v 0 • e 0) (v 1 • e 1 + (v 2 • e 2 + v 3 • e 3)),
+      B.add_right (u 2 • e 2) (v 1 • e 1) (v 2 • e 2 + v 3 • e 3),
+      B.add_right (u 2 • e 2) (v 2 • e 2) (v 3 • e 3)]
+  rw [B.add_right (u 3 • e 3) (v 0 • e 0) (v 1 • e 1 + (v 2 • e 2 + v 3 • e 3)),
+      B.add_right (u 3 • e 3) (v 1 • e 1) (v 2 • e 2 + v 3 • e 3),
+      B.add_right (u 3 • e 3) (v 2 • e 2) (v 3 • e 3)]
+  -- Extract scalars
+  simp only [B.smul_left, B.smul_right]
+  -- Similarly expand η(u,v) on RHS
+  conv_rhs => rw [decomp u]
+  rw [minkowskiMetric.add_left (u 0 • e 0) (u 1 • e 1 + (u 2 • e 2 + u 3 • e 3))]
+  rw [minkowskiMetric.add_left (u 1 • e 1) (u 2 • e 2 + u 3 • e 3)]
+  rw [minkowskiMetric.add_left (u 2 • e 2) (u 3 • e 3)]
+  conv_rhs => rw [decomp v]
+  rw [minkowskiMetric.add_right (u 0 • e 0) (v 0 • e 0) (v 1 • e 1 + (v 2 • e 2 + v 3 • e 3)),
+      minkowskiMetric.add_right (u 0 • e 0) (v 1 • e 1) (v 2 • e 2 + v 3 • e 3),
+      minkowskiMetric.add_right (u 0 • e 0) (v 2 • e 2) (v 3 • e 3)]
+  rw [minkowskiMetric.add_right (u 1 • e 1) (v 0 • e 0) (v 1 • e 1 + (v 2 • e 2 + v 3 • e 3)),
+      minkowskiMetric.add_right (u 1 • e 1) (v 1 • e 1) (v 2 • e 2 + v 3 • e 3),
+      minkowskiMetric.add_right (u 1 • e 1) (v 2 • e 2) (v 3 • e 3)]
+  rw [minkowskiMetric.add_right (u 2 • e 2) (v 0 • e 0) (v 1 • e 1 + (v 2 • e 2 + v 3 • e 3)),
+      minkowskiMetric.add_right (u 2 • e 2) (v 1 • e 1) (v 2 • e 2 + v 3 • e 3),
+      minkowskiMetric.add_right (u 2 • e 2) (v 2 • e 2) (v 3 • e 3)]
+  rw [minkowskiMetric.add_right (u 3 • e 3) (v 0 • e 0) (v 1 • e 1 + (v 2 • e 2 + v 3 • e 3)),
+      minkowskiMetric.add_right (u 3 • e 3) (v 1 • e 1) (v 2 • e 2 + v 3 • e 3),
+      minkowskiMetric.add_right (u 3 • e 3) (v 2 • e 2) (v 3 • e 3)]
+  simp only [minkowskiMetric.smul_left, minkowskiMetric.smul_right]
+  -- Replace all B(eᵢ, eⱼ) with f * η(eᵢ, eⱼ)
+  simp only [hBij]
+  ring
 
 -- ============================================================
 -- PHYSICAL INGREDIENTS (with mathematical content)
@@ -469,6 +706,7 @@ end PhysProof.Jacobson
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof.Jacobson
--- assert_no_sorry jacobson_einstein_from_thermodynamics  -- skip: transitive sorry via null_determines_tensor
+assert_no_sorry null_determines_tensor
+assert_no_sorry jacobson_einstein_from_thermodynamics
 end PhysProof.Jacobson
 -- ============================================================

@@ -141,7 +141,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-08T19:45:17-06:00 -->
+<!-- Last updated: 2026-04-08T20:26:26-06:00 -->
 
 ## Current Project State
 
@@ -149,10 +149,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 120
-- Done: 549 (genuine proofs)
+- Open: 119
+- Done: 550 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 118
+- Ready: 117
 - Blocked: 0
 - Stuck: 2
 
@@ -171,9 +171,12 @@ Build completed successfully.
 - `spectralMeasure_unique` — session 153
 
 ### Sessions Completed
-       165 sessions
+       166 sessions
 
 ### Next Priority
-1. **`null_determines_tensor`** (JacobsonDerivation.lean) — Medium-hard, 150-250 lines. Standalone proof, no infrastructure dependencies. Strategy: null tetrad coordinate proof.
-2. **`sun_center_finite`** (SOConnectivity.lean) — The injection center(SU(n)) -> center(SL(n,C)) is partially scaffolded. Needs ~50-100 lines to show center elements are scalar.
-3. **`weighted_stepFun_L2_convergence`** (PVMIntegration.lean) — THE remaining bottleneck for the spectral pipeline. Needs L^2 dominated conver
+1. **`sun_center_finite`** (SOConnectivity.lean) — Now clearly rated HARD. Needs either Schur's lemma or direct scalar characterization of center(SU(n)). ~100-200 lines.
+2. **SpectralTheorem pipeline** — `weighted_stepFun_L2_convergence` remains THE bottleneck. Very hard, unblocks 10+ sorrys.
+3. **GapCorrectnessStructure** — `bitmap_nonzero_tail_eq_canonical` needs algebraic BF frame conditions. Medium-hard.
+
+### Predictions for next session
+- `sun_center_finite`: HARD — Schur's lemma or explici
