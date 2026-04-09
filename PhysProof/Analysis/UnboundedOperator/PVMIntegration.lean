@@ -1983,25 +1983,58 @@ private theorem weighted_stepFun_L2_convergence
           exact mul_self_lt_mul_self (norm_nonneg _) hclose
       _ = ε := Real.mul_self_sqrt (le_of_lt hε)
   -- Remaining goal: CauchySeq (fun k => (stepApprox E f k) y)
-  -- This is the irreducible measure-theoretic content.
-  -- Proof sketch: the step approximations of a bounded measurable function
-  -- converge on a fixed spectral window because:
-  -- (1) y = E([-N,N))y, so the spectral support is compact
-  -- (2) The scalar PVM measure μ_y is a finite Borel measure
-  -- (3) stepFun(f,n) → f in L²(μ_y) by dominated convergence
-  --     (pointwise a.e. by Lebesgue differentiation, dominated by C)
-  -- (4) The step approximation norm equals the L² norm
   --
-  -- This requires connecting the finite sum infrastructure to Mathlib's
-  -- measure theory (scalarPVMMeasure, Integrable, dominated convergence).
-  -- Standard mathematics, but substantial Lean plumbing (~150-200 lines).
+  -- KEY INSIGHT (session 164): stepApprox(E, f, n) samples f only at level-n
+  -- dyadic points. For each n, construct g_n : ℝ → ℂ continuous with ‖g_n‖ ≤ C
+  -- agreeing with f at all level-n sample points. Then:
+  --   stepApprox(E, f, n) = stepApprox(E, g_n, n)
+  -- by stepApprox_congr. Define g_n as the piecewise-linear interpolation of
+  -- f at level-n dyadic points: on [j/2^n, (j+1)/2^n], g_n interpolates
+  -- linearly from f(j/2^n) to f((j+1)/2^n). This is continuous and bounded
+  -- by C (convexity of closed balls in ℂ).
+  --
+  -- For CauchySeq: ‖T_m y - T_n y‖ = ‖T_m^{g_m} y - T_n^{g_n} y‖
+  -- ≤ ‖T_m^{g_m} y - T_m^{g_n} y‖ + ‖T_m^{g_n} y - T_n^{g_n} y‖
+  --
+  -- Term 2: → 0 by cauchySeq_stepApprox_fixed (g_n continuous, bounded by C).
+  --   But threshold K_{g_n} depends on modulus of continuity of g_n, which
+  --   can degrade as n → ∞ (linear interpolation at finer scale).
+  --
+  -- Term 1: ‖T_m^{g_m - g_n} y‖ ≤ sup|g_m - g_n| · ‖y‖.
+  --   g_m and g_n agree at level-n points but can differ by 2C between them.
+  --
+  -- CONCLUSION (session 164): The continuous-interpolation approach fails
+  -- because the modulus of continuity of g_n degrades with n, making the
+  -- Cauchy threshold K_{g_n} grow faster than n. The fundamental obstacle
+  -- is that sup-norm approximation of measurable by continuous functions
+  -- does not work; only L²(μ_y)-norm approximation works, which requires
+  -- the measure-theoretic connection (scalarPVMMeasure + dominated convergence).
+  --
+  -- The irreducible mathematical content is:
+  -- (1) stepFun(f,n)(t) → f(t) for scalarPVMMeasure-a.e. t
+  --     (Lebesgue differentiation for dyadic martingales)
+  -- (2) Dominated convergence: ∫ |f - stepFun(f,n)|² dμ_y → 0
+  -- (3) Connection: ‖stepApprox(E, f - stepFun(f,n), m) y‖² is a Riemann sum
+  --     for ∫ |f - stepFun(f,n)|² dμ_y (bounded above by the integral + o(1))
+  --
+  -- REQUIRED INFRASTRUCTURE (not yet in codebase):
+  -- - Import Mathlib.MeasureTheory.Integral.DominatedConvergence
+  -- - Import Mathlib.MeasureTheory.Covering.Differentiation (Vitali families)
+  -- - Connect stepFun to dyadic conditional expectations
+  -- - Show scalarPVMMeasure is a (regular) Borel measure compatible with the
+  --   Vitali family of dyadic intervals
+  -- - Bound Riemann sums by Lebesgue integrals for non-negative functions
+  --
+  -- Estimated effort: ~200-300 lines of Lean plumbing.
   sorry
-  -- NOTE: This is the sole remaining sorry for the spectral integration
-  -- pipeline. It's equivalent to showing bounded measurable functions have
-  -- convergent PVM step approximations on fixed windows.
-  -- DIFFICULTY: Hard (measure-theoretic infrastructure)
-  -- STRATEGY: Reduce to MeasureTheory.tendsto_integral_of_dominated_convergence
-  --   via scalarPVMMeasure E y, using stepFun → f a.e. convergence.
+  -- NOTE: This sorry is THE bottleneck for the spectral integration pipeline.
+  -- Proving it would cascade to 10+ downstream sorrys (stepApprox_convergence,
+  -- cauchySeq_stepApprox_measurable, integralBounded properties).
+  -- DIFFICULTY: Hard (measure-theoretic infrastructure, not proof difficulty)
+  -- STRATEGY: Build scalarPVMMeasure → Vitali family → DCT pipeline.
+  -- ATTEMPTS: 1 (session 164) -- analyzed continuous interpolation approach,
+  --   found fundamental obstacle (sup-norm vs L²-norm approximation).
+  -- BLOCKED BY: Mathlib DCT + Vitali family integration with scalarPVMMeasure
 
 /-- Inner CauchySeq for bounded measurable f on a fixed spectral window.
 

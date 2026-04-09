@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-08T21:02:59.584884",
+  "generated": "2026-04-08T21:16:05.615558",
   "stats": {
-    "total": 118,
-    "total_sorry_tokens": 154,
-    "done": 551,
+    "total": 117,
+    "total_sorry_tokens": 153,
+    "done": 552,
     "vacuous": 0,
-    "ready": 112,
+    "ready": 111,
     "blocked": 0,
     "stuck": 6,
     "in_progress": 0,
@@ -23,10 +23,10 @@
         "done_tokens": 125
       },
       "2": {
-        "open": 15,
-        "done": 132,
-        "open_tokens": 15,
-        "done_tokens": 132
+        "open": 14,
+        "done": 133,
+        "open_tokens": 14,
+        "done_tokens": 133
       },
       "3": {
         "open": 26,
@@ -4376,7 +4376,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2287,
+      "line": 2320,
       "name": "theorem cauchySeq_stepApprox_measurable",
       "kind": "theorem",
       "decl_name": "cauchySeq_stepApprox_measurable",
@@ -4409,7 +4409,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2552,
+      "line": 2585,
       "name": "theorem integralBounded_comp",
       "kind": "theorem",
       "decl_name": "integralBounded_comp",
@@ -4442,7 +4442,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2771,
+      "line": 2804,
       "name": "theorem integralBounded_adjoint",
       "kind": "theorem",
       "decl_name": "integralBounded_adjoint",
@@ -4475,7 +4475,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 2980,
+      "line": 3013,
       "name": "theorem integralBounded_indicatorBdd_in_domain",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_in_domain",
@@ -4508,7 +4508,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
-      "line": 3086,
+      "line": 3119,
       "name": "theorem integralBounded_indicatorBdd_tendsto",
       "kind": "theorem",
       "decl_name": "integralBounded_indicatorBdd_tendsto",
@@ -15322,9 +15322,9 @@
       "name": "theorem fieldStrength_gauge_covariant",
       "kind": "theorem",
       "decl_name": "fieldStrength_gauge_covariant",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The field strength transforms covariantly under gauge transformations: F'_{\u03bc\u03bd}(x) = Ad(g(x))(F_{\u03bc\u03bd}(x))  This is the key identity underlying gauge invariance of the Yang-Mills action. It requires that",
       "strategy": "Expand F'_{\u03bc\u03bd} = \u2202_\u03bc A'_\u03bd - \u2202_\u03bd A'_\u03bc + [A'_\u03bc, A'_\u03bd],",
       "reference": "Bleecker, Ch. 3 Thm 3.3.1; Nakahara, Eq. (11.21)",
@@ -15342,7 +15342,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-08T21:16:05.541295",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -15357,7 +15357,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 424,
+      "line": 453,
       "name": "theorem yangMillsAction_gauge_invariant",
       "kind": "theorem",
       "decl_name": "yangMillsAction_gauge_invariant",
@@ -15406,7 +15406,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 590,
+      "line": 619,
       "name": "theorem bianchi_identity",
       "kind": "theorem",
       "decl_name": "bianchi_identity",
@@ -30296,8 +30296,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
@@ -30354,7 +30354,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "done",
       "sorry_count": 0
     },
     {

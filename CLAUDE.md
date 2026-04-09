@@ -141,7 +141,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-08T21:02:59-06:00 -->
+<!-- Last updated: 2026-04-08T21:16:05-06:00 -->
 
 ## Current Project State
 
@@ -149,10 +149,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 118
-- Done: 551 (genuine proofs)
+- Open: 117
+- Done: 552 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 112
+- Ready: 111
 - Blocked: 0
 - Stuck: 6
 
@@ -171,17 +171,12 @@ Build completed successfully.
 - `spectralMeasure_unique` — session 153
 
 ### Sessions Completed
-       168 sessions
+       169 sessions
 
 ### Next Priority
-1. Check agent #2 result (weighted_stepFun_L2_convergence)
-2. Complete fieldStrength_gauge_covariant proof (medium, all hypotheses present)
-3. Continue spectral pipeline work
+1. Check agent result for fieldStrength_gauge_covariant
+2. The spectral pipeline remains blocked by weighted_stepFun_L2_convergence
+3. Consider standalone proofs: null_determines_tensor-style algebraic proofs for remaining targets
 
-**Sorry status changes:**
-- `inclSM_kernel_isZ6`: open → done (Z₆ isomorphism via zmodMulEquivOfGenerator)
-- `haltSimulation`: open → stuck (FALSE)
-- `brainfuck_simulates_register_machine`: open → stuck (FALSE)
-- `kraft_counting_lemma`: open → stuck (FALSE)
-- `tensorToLinearMap_basis_indep`: open → stuck (FALSE)
-- `fieldSt
+**Sorry status changes:** None (agents still working).
+Scanner: 118 open, 551 done (unchanged from session start).

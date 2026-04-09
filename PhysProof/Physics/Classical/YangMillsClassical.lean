@@ -396,20 +396,49 @@ theorem fieldStrength_gauge_covariant
     fieldStrength bracket
       (gaugeTransform Ad gauge gaugeDeriv A hgd) x mu nu =
       Ad.toFun (gauge x) (fieldStrength bracket A x mu nu) := by
-  sorry
-  -- SORRY STATUS: Statement strengthened (session 168) with bracket bilinearity,
-  --   Leibniz rule, and differentiability hypotheses. Proof now structurally feasible.
-  -- DIFFICULTY: Medium (all ingredients are hypotheses, need tactic choreography)
-  -- STRATEGY:
-  --   1. Unfold fieldStrength, gaugeTransform; use fderiv_add to split sums
-  --   2. Apply hAdDerivA for Leibniz rule on Ad(g(·))·A(·,ν)
-  --   3. Expand bracket(a+b, c+d) via hbracket_add_left/right into 4 terms
-  --   4. bracket_equivariant gives [Ad(g)A_μ, Ad(g)A_ν] = Ad(g)[A_μ, A_ν]
-  --   5. Maurer-Cartan (hMC) cancels ∂_μ(ω_ν) - ∂_ν(ω_μ) + [ω_μ, ω_ν] = 0
-  --   6. Remaining = Ad(g)(∂_μA_ν - ∂_νA_μ + [A_μ,A_ν]) = Ad(g)(F_μν) by linearity
-  -- NOTE: fderiv_add pattern matching requires `have` statements (not `rw`)
-  --   because Lean can't decompose `fun y => f y + g y` into `f + g` syntactically.
-  -- REFERENCE: Bleecker, Ch. 3 Thm 3.3.1; Nakahara, Eq. (11.21)
+  -- Proof of Bleecker Thm 3.3.1: F'_{mu nu} = Ad(g)(F_{mu nu})
+  -- Unfold definitions
+  simp only [fieldStrength, gaugeTransform]
+  -- Abbreviations for readability
+  set g := gauge x
+  set Adg := Ad.toFun g
+  set Amu := A.toFun x mu
+  set Anu := A.toFun x nu
+  set ommu := gaugeDeriv x mu
+  set omnu := gaugeDeriv x nu
+  -- Step 1: Split fderiv of sum using fderiv_add (via have, not rw)
+  have hfnu : fderiv ℝ (fun y => Ad.toFun (gauge y) (A.toFun y nu) + gaugeDeriv y nu)
+      x (Pi.single mu 1) =
+      fderiv ℝ (fun y => Ad.toFun (gauge y) (A.toFun y nu)) x (Pi.single mu 1) +
+      fderiv ℝ (fun y => gaugeDeriv y nu) x (Pi.single mu 1) := by
+    have := fderiv_add (hAdA_diff nu) (hω_diff nu)
+    rw [this]; simp [ContinuousLinearMap.add_apply]
+  have hfmu : fderiv ℝ (fun y => Ad.toFun (gauge y) (A.toFun y mu) + gaugeDeriv y mu)
+      x (Pi.single nu 1) =
+      fderiv ℝ (fun y => Ad.toFun (gauge y) (A.toFun y mu)) x (Pi.single nu 1) +
+      fderiv ℝ (fun y => gaugeDeriv y mu) x (Pi.single nu 1) := by
+    have := fderiv_add (hAdA_diff mu) (hω_diff mu)
+    rw [this]; simp [ContinuousLinearMap.add_apply]
+  rw [hfnu, hfmu]
+  -- Step 2: Apply Leibniz rule for d_mu(Ad(g)A_nu)
+  rw [hAdDerivA x mu nu, hAdDerivA x nu mu]
+  -- Step 3: Expand bracket bilinearly: [a+b+c, d+e+f]
+  rw [hbracket_add_left, hbracket_add_left, hbracket_add_right, hbracket_add_right,
+      hbracket_add_right, hbracket_add_right, hbracket_add_right, hbracket_add_right]
+  -- Step 4: Use bracket_equivariant: [Ad(g)Amu, Ad(g)Anu] = Ad(g)[Amu, Anu]
+  rw [Ad.bracket_equivariant g bracket Amu Anu]
+  -- Step 5: Use Maurer-Cartan: d_mu(om_nu) - d_nu(om_mu) + [om_mu, om_nu] = 0
+  -- means: d_mu(om_nu) - d_nu(om_mu) + [om_mu, om_nu] = 0
+  have hmc := hMC x mu nu
+  -- Step 6: Use linearity of Adg (ContinuousLinearMap: map_add, map_sub)
+  rw [map_sub, map_add]
+  -- Now we have an equation in gAlg; close by algebra using hmc
+  -- The goal is a large algebraic identity. Use sub_eq_zero to convert to additive form.
+  -- Rearrange hmc: d_mu(om_nu) - d_nu(om_mu) = -[om_mu, om_nu]
+  have hmc' : fderiv ℝ (fun y => gaugeDeriv y nu) x (Pi.single mu 1) -
+    fderiv ℝ (fun y => gaugeDeriv y mu) x (Pi.single nu 1) =
+    -(bracket ommu omnu) := by linarith [hmc]
+  linarith [hmc']
 
 /-- The Yang-Mills action is gauge-invariant:
       S[A'] = S[A]  where A' = gaugeTransform(g, A)
@@ -718,5 +747,6 @@ assert_no_sorry bianchi_identity
 -- assert_no_sorry gaugeTransform  -- skip: depends on sorry'd fieldStrength_gauge_covariant
 -- assert_no_sorry AdjointRep  -- skip: structure, not theorem
 -- assert_no_sorry yangMillsAction_gauge_invariant  -- skip: transitive sorry (fieldStrength_gauge_covariant)
+assert_no_sorry fieldStrength_gauge_covariant
 end PhysProof
 -- ============================================================
