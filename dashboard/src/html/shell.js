@@ -146,14 +146,6 @@ const HTML_BODY = `
   </div>
 </div>
 
-<div id="blueprint-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content" style="position:relative">
-    <button class="modal-close" aria-label="Close" onclick="closeModal('blueprint-modal')">&times;</button>
-    <div id="blueprint-title" style="font-size:14px;color:var(--amber);font-weight:600;margin-bottom:12px"></div>
-    <div class="modal-body" id="blueprint-body" style="font-size:12px;line-height:1.6">Loading...</div>
-  </div>
-</div>
-
 <div id="paper-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content" style="max-width:900px;position:relative">
     <button class="modal-close" aria-label="Close" onclick="closeModal('paper-modal')">&times;</button>
@@ -228,31 +220,69 @@ const HTML_BODY = `
 </div>
 
 <div id="energy-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content" style="max-width:520px">
+  <div class="modal-content" style="max-width:620px">
     <button class="modal-close" aria-label="Close" onclick="closeModal('energy-modal')">&times;</button>
     <div class="modal-body" style="white-space:normal">
       <h2 style="color:var(--purple);margin:0 0 2px">ENERGY PER PROOF</h2>
-      <div style="font-size:10px;color:var(--text3);margin-bottom:12px">Landauer&rsquo;s principle applied to formal verification</div>
-      <p style="margin:0 0 10px">Erasing 1 bit of information costs at minimum <strong>kT ln(2) = 2.87&times;10&sup1;&sup2;&sup1; J</strong> at 300K. Every <code>sorry</code> eliminated is bits of proof term written to the kernel &mdash; an irreversible computation with a thermodynamic floor.</p>
+      <div style="font-size:10px;color:var(--text3);margin-bottom:12px">Landauer&rsquo;s principle applied to formal verification &mdash; formalized in ReversibleComputation.lean</div>
+      <p style="margin:0 0 10px">Erasing 1 bit of information costs at minimum <strong>kT ln(2) = 2.87&times;10&#x207B;&sup2;&sup1; J</strong> at 300K. Every <code>sorry</code> eliminated is an irreversible bit erasure &mdash; the proof term is written to the Lean kernel, destroying the &ldquo;unknown&rdquo; state. This has a thermodynamic floor.</p>
       <h3 style="color:var(--text2);margin:12px 0 6px">Calculation</h3>
       <pre style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:10px;line-height:1.6;margin:0 0 10px" id="energy-modal-calc"></pre>
-      <h3 style="color:var(--text2);margin:12px 0 6px">The Bootstrap</h3>
-      <p style="margin:0">The Lean kernel checking physics <em>IS</em> a physical computation &mdash; subject to the very energy bounds it formalizes (Landauer, Bekenstein). We burn 10&#x00B2;&#x2070;&times; the thermodynamic minimum to verify each theorem. The gap between our efficiency and the Landauer floor is itself a measure of how far computation has to go.</p>
+      <h3 style="color:var(--text2);margin:12px 0 6px">Per-node temperature</h3>
+      <p style="margin:0 0 10px">Each module has a <strong>proof temperature</strong> T = &Delta;(proofs) / &Delta;(sessions) over the last 20 sessions. Hot modules (high T) are actively undergoing irreversible computation. Cold modules (T=0) have either reached ground state (all proved) or are frozen (no recent work). The &ldquo;phase transition&rdquo; is when T drops to 0 because the last sorry was eliminated.</p>
+      <h3 style="color:var(--text2);margin:12px 0 6px">The bootstrap</h3>
+      <p style="margin:0">The Lean kernel checking physics <em>IS</em> a physical computation &mdash; subject to the very energy bounds it formalizes. We burn 10&sup2;&#x2070;&times; the thermodynamic minimum to verify each theorem. The gap between our efficiency and the Landauer floor is itself a measure of how far computation has to go. As proofs are completed, the total Landauer cost of the library grows &mdash; each sorry elimination is an irreversible step toward the ground state of &ldquo;fully verified physics.&rdquo;</p>
     </div>
   </div>
 </div>
 
 <div id="entropy-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
-  <div class="modal-content" style="max-width:520px">
+  <div class="modal-content" style="max-width:620px">
     <button class="modal-close" aria-label="Close" onclick="closeModal('entropy-modal')">&times;</button>
     <div class="modal-body" style="white-space:normal">
-      <h2 style="color:var(--purple);margin:0 0 2px">PROOF ENTROPY</h2>
-      <div style="font-size:10px;color:var(--text3);margin-bottom:12px">Shannon entropy of the PhysProof token stream</div>
-      <p style="margin:0 0 10px">H = &minus;&sum; p(t) log&#x2082; p(t) over all tokens in the codebase. This measures the information density of the proof corpus &mdash; how much surprise each token carries.</p>
+      <h2 style="color:var(--purple);margin:0 0 2px">VON NEUMANN ENTROPY</h2>
+      <div style="font-size:10px;color:var(--text3);margin-bottom:12px">S = &minus;tr(&rho; log &rho;) of the proof dependency graph &mdash; formalized in DensityOperator.lean</div>
+      <p style="margin:0 0 10px">The 172-node proof dependency graph has a Laplacian <em>L = D &minus; A</em> (degree matrix minus adjacency). Normalizing to a density matrix &rho; = L / tr(L) and computing S<sub>vN</sub> = &minus;&sum; (&mu;<sub>i</sub>/tr(L)) log&sub;2;(&mu;<sub>i</sub>/tr(L)) gives the von Neumann entropy of the graph structure.</p>
       <h3 style="color:var(--text2);margin:12px 0 6px">Calculation</h3>
       <pre style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:10px;line-height:1.6;margin:0 0 10px" id="entropy-modal-calc"></pre>
+      <h3 style="color:var(--text2);margin:12px 0 6px">What it measures</h3>
+      <p style="margin:0 0 10px">High S<sub>vN</sub> (near log&sub;2;(N)) means the graph has rich, non-trivial structure with no single dominant eigenmode &mdash; every module contributes meaningfully. Low S<sub>vN</sub> would mean a few hub nodes dominate the topology. At 90.3% saturation, the proof graph is structurally complex but not maximally random.</p>
+      <h3 style="color:var(--text2);margin:12px 0 6px">The self-reference</h3>
+      <p style="margin:0">Von Neumann entropy S = &minus;tr(&rho; log &rho;) quantifies the entanglement of a quantum state. <code>DensityOperator.lean</code> formalizes this formula. We apply the <strong>identical operation</strong> &mdash; eigendecomposition of a Hermitian operator, trace of &rho; log &rho; &mdash; to the proof graph itself. The formula the dashboard computes is the same formula the proofs it displays have formalized in Lean.</p>
+    </div>
+  </div>
+</div>
+
+<div id="spectral-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content" style="max-width:620px">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('spectral-modal')">&times;</button>
+    <div class="modal-body" style="white-space:normal">
+      <h2 style="color:var(--cyan);margin:0 0 2px">SPECTRAL GAP &lambda;&#x2082;</h2>
+      <div style="font-size:10px;color:var(--text3);margin-bottom:12px">The proof graph&rsquo;s own mass gap &mdash; formalized in SpectralTheorem.lean &amp; YangMillsMassGap.lean</div>
+      <p style="margin:0 0 10px">The Yang&ndash;Mills mass gap problem &mdash; the $1M Millennium Prize target of this project &mdash; asks whether the smallest nonzero eigenvalue of a quantum Hamiltonian is positive: &Delta; &gt; 0. We compute the <strong>identical quantity</strong> for our own proof graph: build the 172&times;172 adjacency matrix from <code>.sorry-db</code> node edges, form the graph Laplacian L = D &minus; A, and find its eigenvalues via Jacobi iteration.</p>
+      <h3 style="color:var(--text2);margin:12px 0 6px">Calculation</h3>
+      <pre style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:10px;line-height:1.6;margin:0 0 10px" id="spectral-modal-calc"></pre>
       <h3 style="color:var(--text2);margin:12px 0 6px">What it means</h3>
-      <p style="margin:0"><strong>High entropy</strong> = diverse, creative proofs with varied vocabulary. <strong>Low entropy</strong> = repetitive, mechanical patterns. A codebase that formalizes both BF interpreters and Yang&ndash;Mills axioms should have high entropy &mdash; it spans computation and physics in a single token stream.</p>
+      <p style="margin:0 0 10px">A large &lambda;&#x2082; means proofs propagate freely between modules &mdash; good architecture with no bottlenecks. A small &lambda;&#x2082; means near-disconnected clusters. The Cheeger inequality h/2 &le; &lambda;&#x2082; &le; 2h connects this to the minimum edge cut, so &lambda;&#x2082; also quantifies the worst architectural bottleneck.</p>
+      <h3 style="color:var(--text2);margin:12px 0 6px">Graph energy</h3>
+      <p style="margin:0">The graph energy E(G) = &sum;|&lambda;<sub>i</sub>| (sum of absolute eigenvalues of the adjacency matrix) measures the total structural complexity. Per-node <strong>spectral centrality</strong> &epsilon; = degree/mean_degree identifies load-bearing modules whose removal would most change &lambda;&#x2082;. The project that formalizes the mass gap <em>has</em> a spectral gap &mdash; and you can watch it evolve as proofs are completed.</p>
+    </div>
+  </div>
+</div>
+
+<div id="darwinism-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
+  <div class="modal-content" style="max-width:620px">
+    <button class="modal-close" aria-label="Close" onclick="closeModal('darwinism-modal')">&times;</button>
+    <div class="modal-body" style="white-space:normal">
+      <h2 style="color:var(--green);margin:0 0 2px">QUANTUM DARWINISM</h2>
+      <div style="font-size:10px;color:var(--text3);margin-bottom:12px">Redundant encoding of proof interfaces &mdash; formalized in QuantumDarwinism/*.lean</div>
+      <p style="margin:0 0 10px">In quantum Darwinism (Zurek), classical objectivity emerges when many independent environment fragments each carry a copy of the system&rsquo;s information. We measure the <strong>same quantity</strong> on the proof graph: for each node, count how many independent downstream modules depend on its interface (redundancy R).</p>
+      <h3 style="color:var(--text2);margin:12px 0 6px">Classification</h3>
+      <pre style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:10px;line-height:1.6;margin:0 0 10px" id="darwinism-modal-calc"></pre>
+      <h3 style="color:var(--text2);margin:12px 0 6px">What it means</h3>
+      <p style="margin:0 0 10px"><strong>Classical (R&ge;5):</strong> These nodes have achieved classical objectivity &mdash; 5+ independent modules witness their interface, making their definitions well-tested by usage. Like a quantum state that has been redundantly copied into the environment, their &ldquo;information&rdquo; is stable.<br><strong>Decoherent (R=2&ndash;4):</strong> Partially witnessed &mdash; some downstream usage but not yet multiply confirmed.<br><strong>Quantum (R&lt;2):</strong> Unobserved or minimally observed by the rest of the codebase. Their interface is untested &mdash; they remain in a &ldquo;superposition&rdquo; of potentially correct states.</p>
+      <h3 style="color:var(--text2);margin:12px 0 6px">Bekenstein ratio</h3>
+      <p style="margin:0">Each node also has a <strong>Bekenstein ratio</strong> B = information / boundary&sup2;, where information is file size in bits and boundary is the edge count. The B&sup2; scaling reflects the holographic principle (formalized in <code>BekensteinBound.lean</code>, proved sorry-free): information should scale with boundary area, not volume. Nodes with low B are &ldquo;holographic&rdquo; &mdash; most of their information is accessible through their interface. Nodes with high B are &ldquo;bulk-heavy&rdquo; &mdash; lots of internal content but few connections.</p>
     </div>
   </div>
 </div>
@@ -638,18 +668,54 @@ function showStatTip(which) {
     var el = document.getElementById('energy-modal-calc');
     if (el) el.textContent = calc;
     openModal('energy-modal');
-  } else if (which === 'entropy' && um.entropy) {
-    var ent = um.entropy;
-    var maxE = Math.log2(ent.unique_tokens);
-    var calc = 'Unique tokens:  ' + ent.unique_tokens.toLocaleString() + '\\n'
-      + 'Total tokens:   ' + ent.total_tokens.toLocaleString() + '\\n'
-      + 'H =             ' + ent.entropy + ' bits/token' + '\\n'
+  } else if (which === 'entropy') {
+    var sp = um.spectral || {};
+    var ent = um.entropy || {};
+    var calc = 'Von Neumann entropy of graph Laplacian' + '\\n'
       + '\\n'
-      + 'Max possible:   log2(' + ent.unique_tokens.toLocaleString() + ') = ' + maxE.toFixed(1) + ' bits' + '\\n'
-      + 'Efficiency:     ' + (ent.entropy / maxE * 100).toFixed(1) + '%';
+      + 'Graph:          ' + (sp.node_count || '?') + ' nodes, ' + (sp.edge_count || '?') + ' edges' + '\\n'
+      + 'S_vN =          ' + (sp.von_neumann_entropy || '?') + ' bits' + '\\n'
+      + 'Max possible:   log2(' + (sp.node_count || '?') + ') = ' + (sp.von_neumann_max || '?') + ' bits' + '\\n'
+      + 'Saturation:     ' + ((sp.von_neumann_ratio || 0) * 100).toFixed(1) + '%' + '\\n'
+      + '\\n'
+      + 'Shannon (token stream for comparison):' + '\\n'
+      + '  H =           ' + (ent.entropy || '?') + ' bits/token' + '\\n'
+      + '  Unique:       ' + (ent.unique_tokens || 0).toLocaleString() + ' / ' + (ent.total_tokens || 0).toLocaleString();
     var el = document.getElementById('entropy-modal-calc');
     if (el) el.textContent = calc;
     openModal('entropy-modal');
+  } else if (which === 'spectral') {
+    var sp = um.spectral || {};
+    var calc = 'Graph Laplacian L = D - A' + '\\n'
+      + '\\n'
+      + 'Nodes:          ' + (sp.node_count || '?') + '\\n'
+      + 'Edges:          ' + (sp.edge_count || '?') + '\\n'
+      + 'Mean degree:    ' + (sp.mean_degree || '?') + '\\n'
+      + '\\n'
+      + 'Spectral gap:   \u03BB\u2082 = ' + (sp.spectral_gap || '?') + '\\n'
+      + 'Graph energy:   E(G) = ' + (sp.graph_energy || '?') + '\\n'
+      + '\\n'
+      + 'Top eigenvalues of adjacency matrix:' + '\\n'
+      + '  ' + (sp.top_eigenvalues || []).join(', ');
+    var el = document.getElementById('spectral-modal-calc');
+    if (el) el.textContent = calc;
+    openModal('spectral-modal');
+  } else if (which === 'darwinism') {
+    var dw = um.darwinism || {};
+    var calc = 'Darwinian redundancy R per node' + '\\n'
+      + '\\n'
+      + 'R = direct downstream witnesses of each interface' + '\\n'
+      + '\\n'
+      + 'Avg redundancy:   ' + (dw.avg_redundancy || '?') + '\\n'
+      + 'Max redundancy:   ' + (dw.max_redundancy || '?') + '\\n'
+      + '\\n'
+      + 'Classification:' + '\\n'
+      + '  Classical (R\u22655):  ' + (dw.classical_count || 0) + ' nodes' + '\\n'
+      + '  Decoherent (2-4): ' + (dw.decoherent_count || 0) + ' nodes' + '\\n'
+      + '  Quantum (R<2):    ' + (dw.quantum_count || 0) + ' nodes';
+    var el = document.getElementById('darwinism-modal-calc');
+    if (el) el.textContent = calc;
+    openModal('darwinism-modal');
   }
 }
 
@@ -1875,18 +1941,22 @@ function renderStats() {
   var extraHtml = '<div class="pp-stats-extra">';
   extraHtml += sep;
 
-  // 3. Velocity
-  // Energy per proof + entropy from universe metrics
+  // 3. Self-referential physics metrics
   var um = appData && appData.universeMetrics;
+  if (um && um.spectral) {
+    var sp = um.spectral;
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;spectral&quot;)" title="Spectral gap of the proof graph Laplacian"><div class="pp-stat-value" style="color:var(--cyan)">\u03BB\u2082=' + sp.spectral_gap + '</div><div class="pp-stat-label">spectral gap</div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;entropy&quot;)" title="Von Neumann entropy of graph Laplacian"><div class="pp-stat-value" style="color:var(--purple)">' + sp.von_neumann_entropy + '</div><div class="pp-stat-label">S<sub>vN</sub> bits</div></div>';
+  }
   if (um && um.energy) {
     var en = um.energy;
     var epj = en.est_joules_per_proof;
     var epStr = epj > 1000 ? Math.round(epj / 1000) + ' kJ' : epj + ' J';
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;energy&quot;)"><div class="pp-stat-value" style="color:var(--purple)">' + epStr + '</div><div class="pp-stat-label">energy / proof</div></div>';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;energy&quot;)" title="Landauer energy per proof"><div class="pp-stat-value" style="color:var(--purple)">' + epStr + '</div><div class="pp-stat-label">energy / proof</div></div>';
   }
-  if (um && um.entropy) {
-    var ent = um.entropy;
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;entropy&quot;)"><div class="pp-stat-value" style="color:var(--purple)">' + ent.entropy + '</div><div class="pp-stat-label">proof entropy</div></div>';
+  if (um && um.darwinism) {
+    var dw = um.darwinism;
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;darwinism&quot;)" title="Quantum Darwinism: classical vs quantum nodes"><div class="pp-stat-value" style="color:var(--green)">' + dw.classical_count + '/' + (dw.classical_count + dw.decoherent_count + dw.quantum_count) + '</div><div class="pp-stat-label">classical</div></div>';
   }
   extraHtml += '<div class="pp-stat"><div class="pp-stat-value" style="color:var(--text2)">' + sessionCount + '</div><div class="pp-stat-label">sessions</div></div>';
 
@@ -3922,12 +3992,6 @@ function renderDetail() {
     html += '</div>';
   }
 
-  // Secondary links row (blueprint + lean source available from meta)
-  if (n.file) {
-    html += '<div style="margin-top:2px">';
-    html += '<a href="#" class="blueprint-secondary-link" data-file="PhysProof/'+esc(n.file)+'" style="font-size:9px;color:var(--text3);text-decoration:underline;cursor:pointer" title="View proof blueprint">blueprint</a>';
-    html += '</div>';
-  }
 
   // 3. Kolmogorov density (top, right below meta)
   if (n.file && appData && appData.universeMetrics && appData.universeMetrics.kolmogorov) {
@@ -3966,6 +4030,82 @@ function renderDetail() {
       html += '<div style="height:100%;width:' + Math.min(kolPct, 200) + '%;max-width:100%;background:' + kolColor + ';opacity:0.6;border-radius:2px"></div>';
       html += '</div>';
       html += '<div style="font-size:8px;color:var(--text3);margin-top:2px">' + kolPct + '% of avg (' + kolAll.avg_density + ' B/decl across ' + kolAll.all_count + ' modules)</div>';
+      html += '</div>';
+    }
+  }
+
+  // 3b. Self-referential physics metrics per node
+  var um = appData && appData.universeMetrics;
+  if (n.id && um) {
+    var _physHtml = '';
+
+    // Darwinian redundancy
+    var dwData = um.darwinism && um.darwinism.per_node && um.darwinism.per_node[n.id];
+    if (dwData) {
+      var dwR = dwData.redundancy;
+      var dwClass = dwR >= 5 ? 'classical' : dwR >= 2 ? 'decoherent' : 'quantum';
+      var dwColor = dwR >= 5 ? 'var(--green)' : dwR >= 2 ? 'var(--amber)' : 'var(--purple)';
+      var dwIcon = dwR >= 5 ? '\u2713' : dwR >= 2 ? '\u223C' : '\u03C8';
+      _physHtml += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0">';
+      _physHtml += '<span style="font-size:14px;font-weight:700;color:' + dwColor + '">' + dwIcon + ' R=' + dwR + '</span>';
+      _physHtml += '<span style="font-size:9px;color:var(--text3)">' + dwClass + '</span>';
+      if (dwData.transitive > dwR) {
+        _physHtml += '<span style="font-size:8px;color:var(--text3)">(' + dwData.transitive + ' transitive)</span>';
+      }
+      _physHtml += '</div>';
+    }
+
+    // Bekenstein ratio
+    var bkData = um.bekenstein && um.bekenstein.per_node && um.bekenstein.per_node[n.id];
+    if (bkData) {
+      var bkAvg = um.bekenstein.avg_ratio || 1;
+      var bkPct = bkAvg > 0 ? Math.round(bkData.ratio / bkAvg * 100) : 100;
+      var bkColor = bkPct < 50 ? 'var(--green)' : bkPct < 150 ? 'var(--text2)' : 'var(--amber)';
+      var bkLabel = bkPct < 50 ? 'holographic' : bkPct < 150 ? 'balanced' : 'bulk-heavy';
+      _physHtml += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0">';
+      _physHtml += '<span style="font-size:11px;color:' + bkColor + '">B=' + (bkData.ratio > 10000 ? Math.round(bkData.ratio / 1000) + 'K' : bkData.ratio) + '</span>';
+      _physHtml += '<span style="font-size:8px;color:var(--text3)">' + bkLabel + ' \u00b7 ' + bkData.boundary + ' boundary edges \u00b7 ' + Math.round(bkData.info_bits / 8192) + ' KB</span>';
+      _physHtml += '</div>';
+    }
+
+    // Temperature
+    var tpFile = n.file && n.file.indexOf('PhysProof/') === 0 ? n.file.substring(10) : (n.file || '');
+    var tpData = um.temperature && um.temperature.per_node && um.temperature.per_node[tpFile];
+    if (tpData && tpData.temperature > 0) {
+      var tMax = um.temperature.global_temp || 0.1;
+      var tNorm = Math.min(tpData.temperature / (tMax * 3), 1);
+      var tColor = tNorm > 0.6 ? 'var(--red)' : tNorm > 0.3 ? 'var(--amber)' : 'var(--cyan)';
+      _physHtml += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0">';
+      _physHtml += '<span style="font-size:11px;color:' + tColor + '">T=' + tpData.temperature + '</span>';
+      _physHtml += '<span style="font-size:8px;color:var(--text3)">' + tpData.recent_proofs + ' recent / ' + tpData.total_proofs + ' total proofs \u00b7 peak session ' + tpData.peak_session + '</span>';
+      _physHtml += '</div>';
+    }
+
+    // Graph energy centrality
+    var geData = um.spectral && um.spectral.per_node_energy && um.spectral.per_node_energy[n.id];
+    if (geData && geData !== 1) {
+      var geColor = geData > 2 ? 'var(--cyan)' : geData > 1 ? 'var(--text2)' : 'var(--text3)';
+      _physHtml += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0">';
+      _physHtml += '<span style="font-size:11px;color:' + geColor + '">\u03B5=' + geData + '\u00d7</span>';
+      _physHtml += '<span style="font-size:8px;color:var(--text3)">spectral centrality (degree / mean)</span>';
+      _physHtml += '</div>';
+    }
+
+    // Per-node Shannon entropy
+    var enFile = n.file ? 'PhysProof/' + n.file : '';
+    var enData = um.entropy && um.entropy.per_node && um.entropy.per_node[enFile];
+    if (enData) {
+      var enColor = enData.efficiency > 0.7 ? 'var(--green)' : enData.efficiency > 0.5 ? 'var(--text2)' : 'var(--text3)';
+      _physHtml += '<div style="display:flex;align-items:center;gap:8px;margin:3px 0">';
+      _physHtml += '<span style="font-size:11px;color:' + enColor + '">H=' + enData.entropy + '</span>';
+      _physHtml += '<span style="font-size:8px;color:var(--text3)">' + enData.unique + ' unique tokens \u00b7 ' + Math.round(enData.efficiency * 100) + '% efficient</span>';
+      _physHtml += '</div>';
+    }
+
+    if (_physHtml) {
+      html += '<div class="detail-section">';
+      html += '<div class="detail-section-title" title="Self-referential physics: the same mathematics formalized in Lean, applied to the proof graph itself">Physics of this node</div>';
+      html += _physHtml;
       html += '</div>';
     }
   }
@@ -4850,14 +4990,6 @@ function renderDetail() {
     });
   });
 
-  // Bind blueprint secondary links
-  panel.querySelectorAll('.blueprint-secondary-link').forEach(function(el) {
-    el.addEventListener('click', function(e) {
-      e.preventDefault();
-      openBlueprint(el.getAttribute('data-file'));
-    });
-  });
-
   // Bind dependency navigation links
   panel.querySelectorAll('.dep-nav-link').forEach(function(el) {
     el.addEventListener('click', function(e) {
@@ -4886,7 +5018,7 @@ function renderDetail() {
 
 // ===== Semantic Search =====
 var _searchMode = false;
-var SEARCH_API = 'https://gsd.physproof.thisness.us/api/search';
+var SEARCH_API = '/api/search';
 
 function showSearchResults(results, query) {
   var panel = document.getElementById('detail-panel');
@@ -5011,58 +5143,6 @@ function bindSearchBar() {
       }
     });
   }
-}
-
-function openBlueprint(filePath) {
-  var body = document.getElementById('blueprint-body');
-  var title = document.getElementById('blueprint-title');
-  var shortName = filePath.split('/').pop().replace('.lean', '');
-  title.textContent = shortName + ' — Blueprint';
-  body.innerHTML = '<span style="color:var(--text3)">Loading blueprint...</span>';
-  openModal('blueprint-modal');
-
-  fetch('/api/blueprint?path=' + encodeURIComponent(filePath))
-    .then(function(r) {
-      if (!r.ok) throw new Error('Blueprint not found');
-      return r.text();
-    })
-    .then(function(bpHtml) {
-      if (typeof DOMPurify !== 'undefined') {
-        body.innerHTML = DOMPurify.sanitize(bpHtml);
-      } else {
-        body.textContent = 'Blueprint rendering requires DOMPurify (failed to load).';
-        return;
-      }
-      // Render KaTeX math in $...$ spans
-      if (!window.katex) {
-        var s = document.createElement('script');
-        s.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js';
-        s.onload = function() { renderBlueprintMath(body); };
-        document.head.appendChild(s);
-      } else {
-        renderBlueprintMath(body);
-      }
-    })
-    .catch(function(err) {
-      body.innerHTML = '<span style="color:var(--red)">' + esc(err.message) + '</span>';
-    });
-}
-
-function renderBlueprintMath(container) {
-  container.querySelectorAll('.bp-math').forEach(function(el) {
-    var tex = el.getAttribute('data-tex');
-    if (tex && window.katex) {
-      try { window.katex.render(tex, el, { throwOnError: false, displayMode: false }); }
-      catch(e) { /* keep text fallback */ }
-    }
-  });
-  container.querySelectorAll('.bp-math-block').forEach(function(el) {
-    var tex = el.getAttribute('data-tex');
-    if (tex && window.katex) {
-      try { window.katex.render(tex, el, { throwOnError: false, displayMode: true }); }
-      catch(e) { /* keep text fallback */ }
-    }
-  });
 }
 
 function openPaper(filePath) {

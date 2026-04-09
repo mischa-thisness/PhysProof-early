@@ -152,6 +152,47 @@ def chunk_lean_file(filepath: Path, relative_path: str) -> list[dict]:
     return chunks
 
 
+PAPERS_DB = PROJECT_ROOT / ".papers-db"
+
+
+def chunk_papers() -> list[dict]:
+    """Extract searchable chunks from .papers-db (generated HTML papers)."""
+    if not PAPERS_DB.exists():
+        return []
+    try:
+        db = json.loads(PAPERS_DB.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, IOError):
+        return []
+    chunks = []
+    files = db.get("files", {})
+    for file_path, entry in files.items():
+        paper_html = entry.get("paper", "")
+        if not paper_html:
+            continue
+        label = entry.get("label", file_path.split("/")[-1].replace(".lean", ""))
+        # Strip HTML tags for searchable text
+        text = re.sub(r"<[^>]+>", " ", paper_html)
+        text = re.sub(r"\s+", " ", text).strip()
+        # Split into ~1500 char chunks for better search granularity
+        offset = 0
+        chunk_idx = 0
+        while offset < len(text):
+            end = min(offset + 1500, len(text))
+            segment = text[offset:end].strip()
+            if len(segment) > 30:
+                chunks.append({
+                    "text": segment,
+                    "file": file_path,
+                    "lineStart": 0,
+                    "lineEnd": 0,
+                    "name": f"{label} (paper)" if chunk_idx == 0 else f"{label} (paper pt.{chunk_idx + 1})",
+                    "type": "paper",
+                })
+            offset = end
+            chunk_idx += 1
+    return chunks
+
+
 def main() -> None:
     env = load_env()
     # Shell env vars override .env file
@@ -172,6 +213,12 @@ def main() -> None:
         file_chunks = chunk_lean_file(filepath, relative)
         all_chunks.extend(file_chunks)
         print(f"  {relative}: {len(file_chunks)} chunks")
+
+    # Add paper chunks
+    paper_chunks = chunk_papers()
+    all_chunks.extend(paper_chunks)
+    if paper_chunks:
+        print(f"\nPaper chunks: {len(paper_chunks)}")
 
     print(f"\nTotal chunks: {len(all_chunks)}")
 

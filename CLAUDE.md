@@ -141,7 +141,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-08T13:59:32-06:00 -->
+<!-- Last updated: 2026-04-08T18:19:57-06:00 -->
 
 ## Current Project State
 
@@ -150,7 +150,7 @@ Build completed successfully.
 
 ### Sorry Stats
 - Open: 123
-- Done: 547 (genuine proofs)
+- Done: 546 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
 - Ready: 121
 - Blocked: 0
@@ -171,18 +171,7 @@ Build completed successfully.
 - `spectralMeasure_unique` — session 153
 
 ### Sessions Completed
-       162 sessions
+       163 sessions
 
 ### Next Priority
-Top 3 proof targets
-  Total: 121 open | 547 done | 2 stuck
- → 1. def pathVelocity
-      PhysProof/Geometry/FiberBundle/Connection.lean:518
-      Difficulty: medium  |  Unblocks: 3  |  Attempts: 0  |  Audit: true-fields:1
-      Strategy: Define as mfderiv (fun s => σ s) t applied to the unit tangent of [0,1]
-
-### Previous predictions
-(How did last session's predictions hold up? Format: `target`: predicted X, actual Y — reason.)
-
-### Predictions for next session
-(Format: `target` (file): DIFFICULT
+(check latest journal)

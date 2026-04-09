@@ -634,6 +634,74 @@ ${items}
         return new Response(svg, { headers: { ...corsHeaders, "Content-Type": "image/svg+xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
       }
 
+      // === Search Index ===
+
+      if (path === "/api/search-index" && request.method === "POST") {
+        const authErr = checkAuth(request, env);
+        if (authErr) return authErr;
+        const rlErr = checkRateLimit("/api/search-index");
+        if (rlErr) return rlErr;
+        var siRawBody;
+        try { siRawBody = await request.text(); } catch (e) {
+          return Response.json({ error: "Failed to read body" }, { status: 400, headers: apiHeaders });
+        }
+        if (siRawBody.length > 10 * 1024 * 1024) {
+          return new Response("Too large", { status: 413, headers: apiHeaders });
+        }
+        var siBody;
+        try { siBody = JSON.parse(siRawBody); } catch (e) {
+          return Response.json({ error: "Invalid JSON" }, { status: 400, headers: apiHeaders });
+        }
+        var chunks = siBody.chunks || [];
+        // Store full index in KV (chunked if needed for 25MB KV limit)
+        await env.PHYSPROOF.put("search-index", JSON.stringify(chunks));
+        await env.PHYSPROOF.put("search-index-meta", JSON.stringify({
+          count: chunks.length,
+          updated: new Date().toISOString(),
+        }));
+        return Response.json({ ok: true, indexed: chunks.length }, { headers: apiHeaders });
+      }
+
+      if (path === "/api/search") {
+        var q = (url.searchParams.get("q") || "").trim().toLowerCase();
+        var limit = Math.min(parseInt(url.searchParams.get("limit") || "15"), 50);
+        if (!q) return Response.json({ results: [], message: "Empty query" }, { headers: apiHeaders });
+        var index = await env.PHYSPROOF.get("search-index", "json");
+        if (!index || !index.length) {
+          return Response.json({ results: [], message: "Search index not built yet" }, { headers: apiHeaders });
+        }
+        // Tokenize query into words
+        var terms = q.split(/\s+/).filter(function(t) { return t.length > 1; });
+        if (!terms.length) return Response.json({ results: [], message: "Query too short" }, { headers: apiHeaders });
+        // Score each chunk by term matches
+        var scored = [];
+        for (var i = 0; i < index.length; i++) {
+          var chunk = index[i];
+          var haystack = ((chunk.text || "") + " " + (chunk.name || "") + " " + (chunk.file || "")).toLowerCase();
+          var hits = 0;
+          var totalWeight = 0;
+          for (var t = 0; t < terms.length; t++) {
+            var term = terms[t];
+            // Name match weighted 3x, file match 2x, text match 1x
+            var nameHay = (chunk.name || "").toLowerCase();
+            var fileHay = (chunk.file || "").toLowerCase();
+            var textHay = (chunk.text || "").toLowerCase();
+            if (nameHay.includes(term)) { hits++; totalWeight += 3; }
+            if (fileHay.includes(term)) { hits++; totalWeight += 2; }
+            if (textHay.includes(term)) { hits++; totalWeight += 1; }
+          }
+          if (hits > 0) {
+            scored.push({ idx: i, score: totalWeight / (terms.length * 6) });
+          }
+        }
+        scored.sort(function(a, b) { return b.score - a.score; });
+        var results = scored.slice(0, limit).map(function(s) {
+          var c = index[s.idx];
+          return { file: c.file, name: c.name, text: c.text, lineStart: c.lineStart, lineEnd: c.lineEnd, type: c.type || "source", score: Math.min(s.score, 1) };
+        });
+        return Response.json({ results: results }, { headers: apiHeaders });
+      }
+
       // Data pipeline routes (PDG, CODATA, HEPData)
       if (path.startsWith("/api/data/")) {
         return handleDataRequest(request, env, path, url);

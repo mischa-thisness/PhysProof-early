@@ -260,20 +260,23 @@ def compute_entropy():
     """Compute proof term entropy from .lean file token distribution."""
     from collections import Counter
     all_tokens = Counter()
+    per_file_tokens = {}  # file -> Counter
     for root, dirs, files in os.walk(LEAN_DIR):
         for fname in files:
             if not fname.endswith(".lean"):
                 continue
             fpath = os.path.join(root, fname)
+            rel = os.path.relpath(fpath, PROJECT_ROOT)
             with open(fpath) as f:
                 text = f.read()
-            # Tokenize on whitespace and punctuation
             tokens = re.findall(r'[a-zA-Z_]\w*|[^\s\w]', text)
+            file_counter = Counter(tokens)
+            per_file_tokens[rel] = file_counter
             all_tokens.update(tokens)
 
     total = sum(all_tokens.values())
     if total == 0:
-        return {"entropy": 0, "unique_tokens": 0, "total_tokens": 0}
+        return {"entropy": 0, "unique_tokens": 0, "total_tokens": 0, "per_node": {}}
 
     import math
     entropy = 0
@@ -282,10 +285,357 @@ def compute_entropy():
         if p > 0:
             entropy -= p * math.log2(p)
 
+    # Per-node entropy
+    per_node = {}
+    for rel, counter in per_file_tokens.items():
+        ftotal = sum(counter.values())
+        if ftotal < 10:
+            continue
+        h = 0
+        for count in counter.values():
+            p = count / ftotal
+            if p > 0:
+                h -= p * math.log2(p)
+        unique = len(counter)
+        max_h = math.log2(unique) if unique > 1 else 1
+        per_node[rel] = {
+            "entropy": round(h, 3),
+            "unique": unique,
+            "total": ftotal,
+            "efficiency": round(h / max_h, 3) if max_h > 0 else 0,
+        }
+
     return {
         "entropy": round(entropy, 3),
         "unique_tokens": len(all_tokens),
         "total_tokens": total,
+        "per_node": per_node,
+    }
+
+
+# ── Spectral metrics: λ₂, von Neumann entropy, graph energy ─────────
+
+def _build_adjacency(sorry_db_path):
+    """Build adjacency matrix from .sorry-db nodes (blockedBy edges)."""
+    if not os.path.exists(sorry_db_path):
+        return [], {}, []
+    with open(sorry_db_path) as f:
+        data = json.load(f)
+    nodes = data.get("nodes", [])
+    if not nodes:
+        return [], {}, []
+    # Build ID -> index map
+    id_to_idx = {}
+    for i, n in enumerate(nodes):
+        nid = n.get("id", "")
+        if nid:
+            id_to_idx[nid] = i
+    n = len(nodes)
+    # Build adjacency matrix (symmetric: if A blocks B, edge between them)
+    adj = [[0] * n for _ in range(n)]
+    for i, node in enumerate(nodes):
+        for dep in node.get("blockedBy", []):
+            j = id_to_idx.get(dep)
+            if j is not None and j != i:
+                adj[i][j] = 1
+                adj[j][i] = 1
+        for dep in node.get("blocks", []):
+            j = id_to_idx.get(dep)
+            if j is not None and j != i:
+                adj[i][j] = 1
+                adj[j][i] = 1
+    return adj, id_to_idx, nodes
+
+
+def _eigenvalues_symmetric(matrix):
+    """Compute eigenvalues of a real symmetric matrix. Pure Python Jacobi iteration."""
+    import math
+    n = len(matrix)
+    if n == 0:
+        return []
+    # Copy
+    a = [row[:] for row in matrix]
+    max_iter = 100 * n * n
+    for _ in range(max_iter):
+        # Find largest off-diagonal
+        p, q, mx = 0, 1, 0
+        for i in range(n):
+            for j in range(i + 1, n):
+                if abs(a[i][j]) > mx:
+                    mx = abs(a[i][j])
+                    p, q = i, j
+        if mx < 1e-10:
+            break
+        # Compute rotation
+        if abs(a[p][p] - a[q][q]) < 1e-15:
+            theta = math.pi / 4
+        else:
+            theta = 0.5 * math.atan2(2 * a[p][q], a[p][p] - a[q][q])
+        c, s = math.cos(theta), math.sin(theta)
+        # Apply rotation
+        new_a = [row[:] for row in a]
+        for i in range(n):
+            if i != p and i != q:
+                new_a[i][p] = c * a[i][p] + s * a[i][q]
+                new_a[p][i] = new_a[i][p]
+                new_a[i][q] = -s * a[i][p] + c * a[i][q]
+                new_a[q][i] = new_a[i][q]
+        new_a[p][p] = c * c * a[p][p] + 2 * s * c * a[p][q] + s * s * a[q][q]
+        new_a[q][q] = s * s * a[p][p] - 2 * s * c * a[p][q] + c * c * a[q][q]
+        new_a[p][q] = 0
+        new_a[q][p] = 0
+        a = new_a
+    return sorted(a[i][i] for i in range(n))
+
+
+def compute_spectral(sorry_db_path):
+    """Compute spectral gap λ₂, von Neumann entropy, and graph energy."""
+    import math
+    adj, id_to_idx, nodes = _build_adjacency(sorry_db_path)
+    n = len(adj)
+    if n < 3:
+        return {"spectral_gap": 0, "von_neumann_entropy": 0, "graph_energy": 0,
+                "node_count": n, "edge_count": 0, "eigenvalues": []}
+
+    # Degree matrix and Laplacian L = D - A
+    degrees = [sum(adj[i]) for i in range(n)]
+    edge_count = sum(degrees) // 2
+    laplacian = [[0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(n):
+            if i == j:
+                laplacian[i][j] = degrees[i]
+            else:
+                laplacian[i][j] = -adj[i][j]
+
+    # Eigenvalues of Laplacian
+    eigs = _eigenvalues_symmetric(laplacian)
+
+    # Spectral gap = smallest nonzero eigenvalue
+    spectral_gap = 0
+    for e in eigs:
+        if e > 1e-8:
+            spectral_gap = e
+            break
+
+    # Von Neumann entropy: ρ = L / tr(L), S = -tr(ρ log ρ)
+    tr_l = sum(eigs)
+    vn_entropy = 0
+    if tr_l > 1e-10:
+        for e in eigs:
+            p = e / tr_l
+            if p > 1e-15:
+                vn_entropy -= p * math.log2(p)
+
+    # Graph energy = sum |eigenvalues of adjacency matrix|
+    adj_eigs = _eigenvalues_symmetric(adj)
+    graph_energy = sum(abs(e) for e in adj_eigs)
+
+    # Max possible von Neumann entropy (complete graph)
+    max_vn = math.log2(n) if n > 1 else 1
+
+    # Per-node spectral centrality: contribution to graph energy
+    # Approximate: node energy ~ degree / mean_degree * (graph_energy / n)
+    mean_deg = sum(degrees) / n if n > 0 else 1
+    per_node_energy = {}
+    for i, node in enumerate(nodes):
+        nid = node.get("id", "")
+        if nid and mean_deg > 0:
+            per_node_energy[nid] = round(degrees[i] / mean_deg, 3)
+
+    return {
+        "spectral_gap": round(spectral_gap, 6),
+        "von_neumann_entropy": round(vn_entropy, 3),
+        "von_neumann_max": round(max_vn, 3),
+        "von_neumann_ratio": round(vn_entropy / max_vn, 3) if max_vn > 0 else 0,
+        "graph_energy": round(graph_energy, 2),
+        "node_count": n,
+        "edge_count": edge_count,
+        "mean_degree": round(mean_deg, 2),
+        "per_node_energy": per_node_energy,
+        "top_eigenvalues": [round(e, 4) for e in eigs[-5:]],
+    }
+
+
+# ── Quantum Darwinism redundancy ─────────────────────────────────────
+
+def compute_darwinism(sorry_db_path):
+    """Compute Darwinian redundancy: how many independent modules witness each node."""
+    if not os.path.exists(sorry_db_path):
+        return {"per_node": {}, "avg_redundancy": 0, "max_redundancy": 0}
+    with open(sorry_db_path) as f:
+        data = json.load(f)
+    nodes = data.get("nodes", [])
+    if not nodes:
+        return {"per_node": {}, "avg_redundancy": 0, "max_redundancy": 0}
+
+    # Build forward map: node_id -> set of nodes that directly depend on it
+    witnesses = {}
+    for n in nodes:
+        nid = n.get("id", "")
+        if nid:
+            witnesses[nid] = set()
+    for n in nodes:
+        for dep in n.get("blockedBy", []):
+            if dep in witnesses:
+                witnesses[dep].add(n.get("id", ""))
+
+    # Transitive witnesses: BFS from each node through blocks
+    id_to_node = {n.get("id"): n for n in nodes if n.get("id")}
+    per_node = {}
+    for nid in witnesses:
+        # BFS: all nodes transitively downstream
+        visited = set()
+        queue = list(witnesses.get(nid, []))
+        while queue:
+            cur = queue.pop(0)
+            if cur in visited:
+                continue
+            visited.add(cur)
+            for downstream in witnesses.get(cur, []):
+                if downstream not in visited:
+                    queue.append(downstream)
+        direct = len(witnesses.get(nid, []))
+        transitive = len(visited)
+        # Redundancy = direct witnesses (independent first-order observers)
+        per_node[nid] = {
+            "direct": direct,
+            "transitive": transitive,
+            "redundancy": direct,
+        }
+
+    redundancies = [v["redundancy"] for v in per_node.values()]
+    avg = round(sum(redundancies) / len(redundancies), 2) if redundancies else 0
+    mx = max(redundancies) if redundancies else 0
+
+    # Classify: R >= 5 = "classical", 2-4 = "decoherent", 0-1 = "quantum"
+    classical = sum(1 for r in redundancies if r >= 5)
+    decoherent = sum(1 for r in redundancies if 2 <= r < 5)
+    quantum = sum(1 for r in redundancies if r < 2)
+
+    return {
+        "per_node": per_node,
+        "avg_redundancy": avg,
+        "max_redundancy": mx,
+        "classical_count": classical,
+        "decoherent_count": decoherent,
+        "quantum_count": quantum,
+    }
+
+
+# ── Bekenstein ratio per module ──────────────────────────────────────
+
+def compute_bekenstein(sorry_db_path):
+    """Bekenstein ratio: information content vs boundary surface per node."""
+    import math
+    if not os.path.exists(sorry_db_path):
+        return {"per_node": {}}
+    with open(sorry_db_path) as f:
+        data = json.load(f)
+    nodes = data.get("nodes", [])
+    if not nodes:
+        return {"per_node": {}}
+
+    # Count edges (boundary surface) per node
+    edge_counts = {}
+    for n in nodes:
+        nid = n.get("id", "")
+        if not nid:
+            continue
+        incoming = len(n.get("blockedBy", []))
+        outgoing = len(n.get("blocks", []))
+        edge_counts[nid] = incoming + outgoing
+
+    # Get file sizes for information content
+    per_node = {}
+    for n in nodes:
+        nid = n.get("id", "")
+        fpath = n.get("file", "")
+        if not nid or not fpath:
+            continue
+        full_path = os.path.join(PROJECT_ROOT, fpath)
+        if not os.path.exists(full_path):
+            continue
+        raw_size = os.path.getsize(full_path)
+        info_bits = raw_size * 8
+        boundary = edge_counts.get(nid, 0) + 1  # +1 to avoid div by zero
+        # Bekenstein ratio: information / boundary^2 (holographic scaling)
+        ratio = info_bits / (boundary * boundary)
+        per_node[nid] = {
+            "info_bits": info_bits,
+            "boundary": boundary - 1,
+            "ratio": round(ratio, 2),
+        }
+
+    ratios = [v["ratio"] for v in per_node.values()]
+    avg = round(sum(ratios) / len(ratios), 2) if ratios else 0
+    mx = round(max(ratios), 2) if ratios else 0
+
+    return {
+        "per_node": per_node,
+        "avg_ratio": avg,
+        "max_ratio": mx,
+    }
+
+
+# ── Proof temperature per module ─────────────────────────────────────
+
+def compute_temperature(entries):
+    """Proof temperature: rate of sorry elimination per module over recent sessions."""
+    # Group proofs by file and session (from attempt_history success entries)
+    file_sessions = {}  # file -> {session -> count_proved}
+    for e in entries:
+        if e.get("status") != "done":
+            continue
+        fpath = e.get("file", "")
+        if not fpath:
+            continue
+        fpath = re.sub(r'^PhysProof/', '', fpath)
+        # Find the success session from attempt_history
+        session = None
+        for h in e.get("attempt_history", []):
+            if isinstance(h, dict) and h.get("result") == "success":
+                session = h.get("session")
+                break
+        if not session:
+            continue
+        if fpath not in file_sessions:
+            file_sessions[fpath] = {}
+        file_sessions[fpath][session] = file_sessions[fpath].get(session, 0) + 1
+
+    per_node = {}
+    all_sessions = set()
+    for fs in file_sessions.values():
+        all_sessions.update(fs.keys())
+    if not all_sessions:
+        return {"per_node": {}, "global_temp": 0}
+
+    max_session = max(all_sessions)
+    recent_window = 20  # last 20 sessions
+
+    for fpath, sessions in file_sessions.items():
+        recent = sum(v for s, v in sessions.items() if s > max_session - recent_window)
+        total = sum(sessions.values())
+        temp = round(recent / recent_window, 3)  # proofs per session in window
+        per_node[fpath] = {
+            "temperature": temp,
+            "recent_proofs": recent,
+            "total_proofs": total,
+            "peak_session": max(sessions, key=sessions.get),
+        }
+
+    temps = [v["temperature"] for v in per_node.values() if v["temperature"] > 0]
+    global_temp = round(sum(temps) / len(temps), 3) if temps else 0
+    hottest = max(per_node, key=lambda k: per_node[k]["temperature"]) if per_node else ""
+    hot_count = sum(1 for v in per_node.values() if v["temperature"] > 0)
+    cold_count = sum(1 for v in per_node.values() if v["temperature"] == 0)
+
+    return {
+        "per_node": per_node,
+        "global_temp": global_temp,
+        "hottest": hottest,
+        "hot_count": hot_count,
+        "cold_count": cold_count,
     }
 
 
@@ -339,6 +689,16 @@ def main():
     critical = compute_critical_path(entries)
     energy = compute_energy_estimate(entries)
     entropy = compute_entropy()
+    spectral = compute_spectral(SORRY_DB)
+    darwinism = compute_darwinism(SORRY_DB)
+    bekenstein = compute_bekenstein(SORRY_DB)
+    temperature = compute_temperature(entries)
+
+    print(f"  Spectral gap λ₂ = {spectral['spectral_gap']}", file=sys.stderr)
+    print(f"  Von Neumann entropy = {spectral['von_neumann_entropy']} bits", file=sys.stderr)
+    print(f"  Graph energy = {spectral['graph_energy']}", file=sys.stderr)
+    print(f"  Darwinian redundancy avg = {darwinism['avg_redundancy']}", file=sys.stderr)
+    print(f"  Bekenstein avg ratio = {bekenstein['avg_ratio']}", file=sys.stderr)
 
     metrics = {
         "computed_at": datetime.datetime.now().isoformat(),
@@ -348,6 +708,10 @@ def main():
         "critical_path": critical,
         "energy": energy,
         "entropy": entropy,
+        "spectral": spectral,
+        "darwinism": darwinism,
+        "bekenstein": bekenstein,
+        "temperature": temperature,
     }
 
     if "--local" in sys.argv:

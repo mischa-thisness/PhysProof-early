@@ -22,7 +22,7 @@ DOMAIN="physproof.thisness.us"
 
 # ── Pre-build guard: esbuild config ──
 # Session 163: minify:false caused blank page. Check before building.
-if grep -q 'minify.*false' "$PROJECT_DIR/dashboard/esbuild.config.mjs" 2>/dev/null; then
+if grep -q '^\s*minify.*false' "$PROJECT_DIR/dashboard/esbuild.config.mjs" 2>/dev/null; then
     echo "  ❌ ABORT: esbuild.config.mjs has minify:false — this WILL cause a blank page"
     echo "  Fix: set minify: true, then re-run: make deploy"
     exit 1
@@ -198,13 +198,35 @@ find "$PROJECT_DIR/PhysProof" -name "*.lean" -type f | while read -r f; do
 done
 echo "   $LEAN_COUNT Lean files synced"
 
-# Sync papers
+# Sync papers from .papers-db to KV (paper:<path> keys)
 echo "-> Syncing papers..."
-if [ -f "$PROJECT_DIR/scripts/sync-papers.py" ]; then
-    CF_API_KEY="$CF_API_KEY" python3 "$PROJECT_DIR/scripts/sync-papers.py" --kv-sync \
-        --account-id "$ACCOUNT_ID" \
-        --namespace-id "$KV_NAMESPACE_ID" \
-        --email "$CF_EMAIL" 2>/dev/null && echo "   Papers synced" || echo "   (paper sync failed)"
+PAPERS_DB="$PROJECT_DIR/.papers-db"
+if [ -f "$PAPERS_DB" ]; then
+    PAPER_COUNT=0
+    while IFS= read -r paper_path; do
+        # Extract HTML content for this file and write to temp file
+        paper_tmp=$(mktemp /tmp/paper-sync-XXXXXX)
+        python3 -c "
+import json, sys
+db = json.load(open('$PAPERS_DB'))
+html = db.get('files',{}).get('$paper_path',{}).get('paper','')
+sys.stdout.write(html)
+" > "$paper_tmp" 2>/dev/null
+        if [ -s "$paper_tmp" ]; then
+            kv_put_file "paper:${paper_path}" "$paper_tmp"
+            PAPER_COUNT=$((PAPER_COUNT + 1))
+        fi
+        rm -f "$paper_tmp"
+    done < <(python3 -c "
+import json
+db = json.load(open('$PAPERS_DB'))
+for f in sorted(db.get('files',{})):
+    if db['files'][f].get('paper'):
+        print(f)
+" 2>/dev/null)
+    echo "   $PAPER_COUNT papers synced"
+else
+    echo "   (no .papers-db found)"
 fi
 
 # ── Post-deploy verification (3 layers) ──
