@@ -372,34 +372,43 @@ theorem fieldStrength_gauge_covariant
     (hgd : ContDiff ℝ ⊤ (fun x : Fin 4 → ℝ =>
       fun μ : Fin 4 =>
         Ad.toFun (gauge x) (A.toFun x μ) + gaugeDeriv x μ))
+    -- Bracket bilinearity (Lie algebra structure):
+    (hbracket_add_left : ∀ a b c : gAlg, bracket (a + b) c = bracket a c + bracket b c)
+    (hbracket_add_right : ∀ a b c : gAlg, bracket a (b + c) = bracket a b + bracket a c)
     -- Maurer-Cartan equation for gaugeDeriv:
     -- ∂_μ ω_ν - ∂_ν ω_μ + [ω_μ, ω_ν] = 0
-    -- This relates gaugeDeriv to the gauge function and is
-    -- essential for the cancellation that yields F' = Ad(g)F.
     (hMC : ∀ (x : Fin 4 → ℝ) (μ ν : Fin 4),
       fderiv ℝ (fun y => gaugeDeriv y ν) x (Pi.single μ 1) -
       fderiv ℝ (fun y => gaugeDeriv y μ) x (Pi.single ν 1) +
       bracket (gaugeDeriv x μ) (gaugeDeriv x ν) = 0)
-    -- Ad-derivative compatibility: the derivative of Ad(g(x))
-    -- acting on A satisfies the product rule with gaugeDeriv.
-    -- This encodes: ∂_μ(Ad(g)·v) = Ad(g)(∂_μ v) + [ω_μ, Ad(g)v]
-    (hAdDeriv : ∀ (x : Fin 4 → ℝ) (μ : Fin 4) (v : gAlg),
-      fderiv ℝ (fun y => Ad.toFun (gauge y) v) x (Pi.single μ 1) =
-      bracket (gaugeDeriv x μ) (Ad.toFun (gauge x) v))
-    (x : Fin 4 → ℝ) (mu nu : Fin 4) :
+    -- Leibniz rule for fderiv of Ad(g(·))·A(·,ν):
+    -- ∂_μ(Ad(g)A_ν) = Ad(g)(∂_μ A_ν) + [ω_μ, Ad(g)A_ν]
+    (hAdDerivA : ∀ (x : Fin 4 → ℝ) (μ ν : Fin 4),
+      fderiv ℝ (fun y => Ad.toFun (gauge y) (A.toFun y ν)) x (Pi.single μ 1) =
+      (Ad.toFun (gauge x)) (fderiv ℝ (fun y => A.toFun y ν) x (Pi.single μ 1)) +
+      bracket (gaugeDeriv x μ) (Ad.toFun (gauge x) (A.toFun x ν)))
+    (x : Fin 4 → ℝ)
+    -- Differentiability of the gauge-transformed connection components at x
+    (hAdA_diff : ∀ ν, DifferentiableAt ℝ
+      (fun y => Ad.toFun (gauge y) (A.toFun y ν)) x)
+    (hω_diff : ∀ ν, DifferentiableAt ℝ (fun y => gaugeDeriv y ν) x)
+    (mu nu : Fin 4) :
     fieldStrength bracket
       (gaugeTransform Ad gauge gaugeDeriv A hgd) x mu nu =
       Ad.toFun (gauge x) (fieldStrength bracket A x mu nu) := by
   sorry
-  -- SORRY STATUS: Covariant transformation of field strength
-  -- DIFFICULTY: Hard (requires expanding fderiv of gauge-transformed
-  --   A, using chain rule for Ad(g(x)), Maurer-Cartan structure
-  --   equation for gaugeDeriv, and bracket equivariance of Ad)
-  -- STRATEGY: Expand F'_{μν} = ∂_μ A'_ν - ∂_ν A'_μ + [A'_μ, A'_ν],
-  --   substitute A'_μ = Ad(g)(A_μ) + ω_μ, use product rule for
-  --   fderiv (via hAdDeriv), Maurer-Cartan equation hMC for the
-  --   ω_μ cross terms, and Ad.bracket_equivariant for the [A,A]
-  --   terms. The 9 cross-terms reduce to Ad(g)(F_{μν}).
+  -- SORRY STATUS: Statement strengthened (session 168) with bracket bilinearity,
+  --   Leibniz rule, and differentiability hypotheses. Proof now structurally feasible.
+  -- DIFFICULTY: Medium (all ingredients are hypotheses, need tactic choreography)
+  -- STRATEGY:
+  --   1. Unfold fieldStrength, gaugeTransform; use fderiv_add to split sums
+  --   2. Apply hAdDerivA for Leibniz rule on Ad(g(·))·A(·,ν)
+  --   3. Expand bracket(a+b, c+d) via hbracket_add_left/right into 4 terms
+  --   4. bracket_equivariant gives [Ad(g)A_μ, Ad(g)A_ν] = Ad(g)[A_μ, A_ν]
+  --   5. Maurer-Cartan (hMC) cancels ∂_μ(ω_ν) - ∂_ν(ω_μ) + [ω_μ, ω_ν] = 0
+  --   6. Remaining = Ad(g)(∂_μA_ν - ∂_νA_μ + [A_μ,A_ν]) = Ad(g)(F_μν) by linearity
+  -- NOTE: fderiv_add pattern matching requires `have` statements (not `rw`)
+  --   because Lean can't decompose `fun y => f y + g y` into `f + g` syntactically.
   -- REFERENCE: Bleecker, Ch. 3 Thm 3.3.1; Nakahara, Eq. (11.21)
 
 /-- The Yang-Mills action is gauge-invariant:
@@ -436,7 +445,20 @@ theorem yangMillsAction_gauge_invariant {gAlg : Type*}
     (hAdDeriv : ∀ (x : Fin 4 → ℝ) (μ : Fin 4) (v : gAlg),
       fderiv ℝ (fun y => Ad.toFun (gauge y) v) x
         (Pi.single μ 1) =
-      bracket (gaugeDeriv x μ) (Ad.toFun (gauge x) v)) :
+      bracket (gaugeDeriv x μ) (Ad.toFun (gauge x) v))
+    -- Bracket bilinearity (session 168: needed for fieldStrength_gauge_covariant)
+    (hbracket_add_left : ∀ a b c : gAlg, bracket (a + b) c = bracket a c + bracket b c)
+    (hbracket_add_right : ∀ a b c : gAlg, bracket a (b + c) = bracket a b + bracket a c)
+    -- Leibniz rule for Ad·A product (session 168)
+    (hAdDerivA : ∀ (x : Fin 4 → ℝ) (μ ν : Fin 4),
+      fderiv ℝ (fun y => Ad.toFun (gauge y) (A.toFun y ν)) x (Pi.single μ 1) =
+      (Ad.toFun (gauge x)) (fderiv ℝ (fun y => A.toFun y ν) x (Pi.single μ 1)) +
+      bracket (gaugeDeriv x μ) (Ad.toFun (gauge x) (A.toFun x ν)))
+    -- Differentiability hypotheses (session 168)
+    (hAdA_diff : ∀ (x : Fin 4 → ℝ) (ν : Fin 4), DifferentiableAt ℝ
+      (fun y => Ad.toFun (gauge y) (A.toFun y ν)) x)
+    (hω_diff : ∀ (x : Fin 4 → ℝ) (ν : Fin 4), DifferentiableAt ℝ
+      (fun y => gaugeDeriv y ν) x) :
     yangMillsAction bracket killingForm g_coupling hg
       (gaugeTransform Ad gauge gaugeDeriv A hgd) =
     yangMillsAction bracket killingForm g_coupling hg A := by
@@ -447,9 +469,11 @@ theorem yangMillsAction_gauge_invariant {gAlg : Type*}
   filter_upwards with x
   congr 1; ext μ; congr 1; ext ν; congr 1; ext α; congr 1; ext β
   rw [fieldStrength_gauge_covariant Ad bracket killingForm
-    gauge gaugeDeriv A hgd hMC hAdDeriv x α β]
+    gauge gaugeDeriv A hgd hbracket_add_left hbracket_add_right hMC hAdDerivA
+    x (hAdA_diff x) (hω_diff x) α β]
   rw [fieldStrength_gauge_covariant Ad bracket killingForm
-    gauge gaugeDeriv A hgd hMC hAdDeriv x μ ν]
+    gauge gaugeDeriv A hgd hbracket_add_left hbracket_add_right hMC hAdDerivA
+    x (hAdA_diff x) (hω_diff x) μ ν]
   rw [hKilling_inv (gauge x)]
 
 /-! ### Yang-Mills equations (Euler-Lagrange) -/

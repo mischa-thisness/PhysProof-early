@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-08T20:32:28.772141",
+  "generated": "2026-04-08T21:02:59.095453",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -11980,63 +11980,63 @@
     },
     "yangMillsAction_gauge_invariant": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 415,
+      "line": 424,
       "kind": "theorem",
       "signature": "theorem yangMillsAction_gauge_invariant {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] {G : Type*} [TopologicalSpace G] [Group G] (Ad : AdjointRep G gAlg) (bracket : gAlg \u2192 gAlg \u2192 gAlg) (killingForm : gAlg \u2192\u2097[\u211d] gAlg \u2192\u2097[\u211d] \u211d) (hKilling_inv : \u2200 (g\u2080 : G) (X Y : gAlg), (killingForm (Ad.toFun g\u2080 X)) (Ad.toFun g\u2080 Y) = (killingForm X) Y) (g_coupling : \u211d) (hg : 0 < g_coupling) (gauge : (Fin 4 \u2192 \u211d) \u2192 G) (gaugeDeriv : (Fin 4 \u2192 \u211d) \u2192 Fin 4 \u2192 gAlg) (A : GaugeField gAlg) (hgd : ContDiff \u211d \u22a4 (f",
-      "hash": "59e739cf96bb29cb"
+      "hash": "c87f451758afbebb"
     },
     "covariantDerivative": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 458,
+      "line": 482,
       "kind": "def",
       "signature": "noncomputable def covariantDerivative {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (A : GaugeField gAlg) (omega : (Fin 4 \u2192 \u211d) \u2192 gAlg) : (Fin 4 \u2192 \u211d) \u2192 (Fin 4 \u2192 gAlg)",
       "hash": "d2ca66a5ee1cacba"
     },
     "isYangMillsSolution": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 467,
+      "line": 491,
       "kind": "def",
       "signature": "def isYangMillsSolution {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (A : GaugeField gAlg) : Prop",
       "hash": "ade1f6bd1a2cd4ef"
     },
     "schwarz_fderiv_apply": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 488,
+      "line": 512,
       "kind": "theorem",
       "signature": "theorem schwarz_fderiv_apply {E F : Type*} [NormedAddCommGroup E] [NormedSpace \u211d E] [NormedAddCommGroup F] [NormedSpace \u211d F] {f : E \u2192 F} (hf : ContDiff \u211d \u22a4 f) (x v w : E) : fderiv \u211d (fun y => fderiv \u211d f y v) x w = fderiv \u211d (fun y => fderiv \u211d f y w) x v",
       "hash": "5ba25543e5224ee8"
     },
     "BracketLeftAdd": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 525,
+      "line": 549,
       "kind": "abbrev",
       "signature": "abbrev BracketLeftAdd {gAlg : Type*} [AddCommGroup gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) : Prop",
       "hash": "19cb25391b9427d6"
     },
     "BracketRightAdd": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 530,
+      "line": 554,
       "kind": "abbrev",
       "signature": "abbrev BracketRightAdd {gAlg : Type*} [AddCommGroup gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) : Prop",
       "hash": "c2a9a4f243e5483c"
     },
     "BracketJacobi": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 535,
+      "line": 559,
       "kind": "abbrev",
       "signature": "abbrev BracketJacobi {gAlg : Type*} [AddCommGroup gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) : Prop",
       "hash": "a541c2a5a0eb8b76"
     },
     "BracketSkew": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 541,
+      "line": 565,
       "kind": "abbrev",
       "signature": "abbrev BracketSkew {gAlg : Type*} [AddCommGroup gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) : Prop",
       "hash": "d660a67d46b1fc72"
     },
     "bianchi_identity": {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 566,
+      "line": 590,
       "kind": "theorem",
       "signature": "theorem bianchi_identity {gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (_hla : BracketLeftAdd bracket) (_hra : BracketRightAdd bracket) (hJ : BracketJacobi bracket) (hskew : BracketSkew bracket) (bracketCLM : gAlg \u2192L[\u211d] gAlg \u2192L[\u211d] gAlg) (hbracket_eq : \u2200 a b, bracketCLM a b = bracket a b) (A : GaugeField gAlg) (x : Fin 4 \u2192 \u211d) (mu nu rho : Fin 4) : (covariantDerivative bracket A (fun y => fieldStrength bracket A y nu rho) x mu) + (covariantDerivative ",
       "hash": "6da28af97ca6f6b7"
@@ -12643,100 +12643,100 @@
       "signature": "def inclSM : StandardModelGroup \u2192* SU5 where toFun",
       "hash": "a4d52ea7894d3272"
     },
-    "inclSM_kernel_isZ6": {
-      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 276,
-      "kind": "theorem",
-      "signature": "theorem inclSM_kernel_isZ6 : \u2203 (f : ZMod 6 \u2243* (inclSM.ker : Subgroup StandardModelGroup)), True",
-      "hash": "b59bfaf77bcf62ae"
-    },
     "circle_zpow_neg2_mul_exp": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 288,
+      "line": 264,
       "kind": "lemma",
       "signature": "private lemma circle_zpow_neg2_mul_exp : (\u2191(Circle.exp (Real.pi / 3)) : \u2102) ^ (-(2 : \u2124)) * Complex.exp (2 * \u2191Real.pi * Complex.I / 3) = 1",
       "hash": "d494bbe8d8496fef"
     },
     "circle_exp_pi3_cubed": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 303,
+      "line": 279,
       "kind": "lemma",
       "signature": "private lemma circle_exp_pi3_cubed : (\u2191(Circle.exp (Real.pi / 3)) : \u2102) ^ (3 : \u2124) = -1",
       "hash": "5c25bc10e226faf9"
     },
     "inclSM_smKernelGenerator_eq_one": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 321,
+      "line": 297,
       "kind": "theorem",
       "signature": "theorem inclSM_smKernelGenerator_eq_one : inclSM smKernelGenerator = 1 := by apply Subtype.ext show inclSM_SU5 smKernelGenerator.1 smKernelGenerator.2.1 smKernelGenerator.2.2 = (1 : Matrix (Fin 5) (Fin 5) \u2102) unfold inclSM_SU5 suffices h : Matrix.fromBlocks ((\u2191(smKernelGenerator.2.2) : \u2102) ^ (-(2 : \u2124)) \u2022 (smKernelGenerator.1 : Matrix (Fin 3) (Fin 3) \u2102)) 0 0 ((\u2191(smKernelGenerator.2.2) : \u2102) ^ (3 : \u2124) \u2022 (smKernelGenerator.2.1 : Matrix (Fin 2) (Fin 2) \u2102)) = 1 by simp only [Matrix.reindex_apply] rw [h,",
       "hash": "e43760c2235155b3"
     },
     "smKernel_le_inclSM_ker": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 350,
+      "line": 326,
       "kind": "theorem",
       "signature": "theorem smKernel_le_inclSM_ker : SMKernel \u2264 inclSM.ker := by rw [SMKernel, Subgroup.zpowers_le, MonoidHom.mem_ker] exact inclSM_smKernelGenerator_eq_one /",
       "hash": "8bbf6cac71511a8d"
     },
     "inclSM_ker_eq_smKernel": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 411,
+      "line": 387,
       "kind": "theorem",
       "signature": "private theorem inclSM_ker_eq_smKernel : inclSM.ker = SMKernel := by",
       "hash": "92e4dea2d44c3524"
     },
+    "inclSM_kernel_isZ6": {
+      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+      "line": 439,
+      "kind": "theorem",
+      "signature": "theorem inclSM_kernel_isZ6 : \u2203 (f : Multiplicative (ZMod 6) \u2243* (inclSM.ker : Subgroup StandardModelGroup)), True",
+      "hash": "ddd872e573f54851"
+    },
     "inclSM_quotient_injective": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 450,
+      "line": 471,
       "kind": "theorem",
       "signature": "theorem inclSM_quotient_injective : Function.Injective (QuotientGroup.lift SMKernel inclSM smKernel_le_inclSM_ker)",
       "hash": "7ad1039756e6d7e5"
     },
     "fiveBarRep": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 472,
+      "line": 493,
       "kind": "def",
       "signature": "def fiveBarRep : LieGroupRep SU5 (Fin 5 \u2192 \u2102) where \u03c1",
       "hash": "ad97c9077bbaee88"
     },
     "tenRep_dim": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 515,
+      "line": 536,
       "kind": "theorem",
       "signature": "theorem tenRep_dim : Nat.choose 5 2 = 10 := by native_decide /-!",
       "hash": "5ffda3ac54715570"
     },
     "su5_adjointDim": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 540,
+      "line": 561,
       "kind": "theorem",
       "signature": "theorem su5_adjointDim : (5 : \u2115) ^ 2 - 1 = 24 := by norm_num /",
       "hash": "09655e4ca58b8c59"
     },
     "adjoint_decomposition_dim": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 547,
+      "line": 568,
       "kind": "theorem",
       "signature": "theorem adjoint_decomposition_dim : 8 + 3 + 1 + 3 * 2 + 3 * 2 = 24 := by norm_num /",
       "hash": "34b6e1253aa556d1"
     },
     "num_leptoquark_bosons": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 554,
+      "line": 575,
       "kind": "theorem",
       "signature": "theorem num_leptoquark_bosons : 3 * 2 + 3 * 2 = 12 := by norm_num /-!",
       "hash": "05bdfe00e6586d53"
     },
     "proton_decay_dimension6_operator": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 581,
+      "line": 602,
       "kind": "theorem",
       "signature": "theorem proton_decay_dimension6_operator : \u2203 (d : \u2115), d = 6 \u2227 d > 4",
       "hash": "d66222f6bafac0e1"
     },
     "protonLifetime_scaling": {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 586,
+      "line": 607,
       "kind": "def",
       "signature": "def protonLifetime_scaling (M_X : \u211d) (\u03b1_GUT : \u211d) (m_p : \u211d) (hM : 0 < M_X) (h\u03b1 : 0 < \u03b1_GUT) (hm : 0 < m_p) : \u211d",
       "hash": "fa4ee34b0bb7461d"

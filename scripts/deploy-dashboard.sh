@@ -118,13 +118,17 @@ else
     exit 1
 fi
 
-# ── Get API key from 1Password ──
-echo "-> Fetching Cloudflare API key from 1Password..."
+# ── Get API key + analytics token from 1Password ──
+echo "-> Fetching Cloudflare credentials from 1Password..."
 CF_API_KEY=$(op item get buzlgp6tlch7m26crxckb6kjcq --fields label="Global API Key" --reveal 2>/dev/null || echo "")
 if [ -z "$CF_API_KEY" ]; then
     echo "  Could not read Cloudflare API key from 1Password."
     echo "   Run: op signin"
     exit 1
+fi
+CF_ANALYTICS_TOKEN=$(op item get buzlgp6tlch7m26crxckb6kjcq --fields label="Analytics API Token" --reveal 2>/dev/null || echo "")
+if [ -z "$CF_ANALYTICS_TOKEN" ]; then
+    echo "  ⚠ No Analytics API Token in 1Password — analytics page will not work"
 fi
 
 # ── Deploy worker ──
@@ -148,7 +152,12 @@ DEPLOY_RESPONSE=$(curl -sf -X PUT \
       "name": "PHYSPROOF",
       "type": "kv_namespace",
       "namespace_id": "${KV_NAMESPACE_ID}"
-    }
+    }${CF_ANALYTICS_TOKEN:+,
+    {
+      "name": "CF_ANALYTICS_TOKEN",
+      "type": "secret_text",
+      "text": "${CF_ANALYTICS_TOKEN}"
+    }}
   ],
   "compatibility_date": "2025-12-01"
 }

@@ -141,7 +141,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/FRONTIER-RESEARCH.md](docs/FRONTIER-RESEARCH.md)** — Survey of 6 frontier areas (GR, RH, Hodge, constructive QFT, confinement, quantum gravity): existing formalizations, dependency trees, PhysProof readiness
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-08T20:38:04-06:00 -->
+<!-- Last updated: 2026-04-08T21:02:59-06:00 -->
 
 ## Current Project State
 
@@ -149,12 +149,12 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 119
-- Done: 550 (genuine proofs)
+- Open: 118
+- Done: 551 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 117
+- Ready: 112
 - Blocked: 0
-- Stuck: 2
+- Stuck: 6
 
 ### Recently Proven
 - `stepApprox_eq_of_proj_Ico_eq` — session 157
@@ -171,8 +171,17 @@ Build completed successfully.
 - `spectralMeasure_unique` — session 153
 
 ### Sessions Completed
-       167 sessions
+       168 sessions
 
 ### Next Priority
-1. **Clean up false/deprecated sorrys.** Mark `haltSimulation`, `brainfuck_simulates_register_machine`, `kraft_counting_lemma`, `tensorToLinearMap_basis_indep` as false in sorry-db. This doesn't change the math but makes the 119 count more honest.
-2. **Infrastructure investment.** The spectral convergence pipeline (`weighted_stepFun_L2_convergence`) is the single highest-leverage target. Proving it would cascade to 10+ downstream sorrys. Estimated effort: 200-400 lines of L^2 dominated convergen
+1. Check agent #2 result (weighted_stepFun_L2_convergence)
+2. Complete fieldStrength_gauge_covariant proof (medium, all hypotheses present)
+3. Continue spectral pipeline work
+
+**Sorry status changes:**
+- `inclSM_kernel_isZ6`: open → done (Z₆ isomorphism via zmodMulEquivOfGenerator)
+- `haltSimulation`: open → stuck (FALSE)
+- `brainfuck_simulates_register_machine`: open → stuck (FALSE)
+- `kraft_counting_lemma`: open → stuck (FALSE)
+- `tensorToLinearMap_basis_indep`: open → stuck (FALSE)
+- `fieldSt

@@ -259,30 +259,6 @@ def inclSM : StandardModelGroup →* SU5 where
     simp only [Circle.coe_mul, mul_zpow, Submonoid.coe_mul]
     congr 1 <;> exact (smul_mul_smul_comm _ _ _ _).symm
 
-/-- The kernel of the SM → SU(5) embedding is the Z₆ subgroup.
-
-    An element (h, g, α) maps to I₅ if and only if:
-    - α⁻² · h = I₃, i.e., h = α² · I₃, which requires α³ = 1 (since det(h) = 1 gives α⁶ = 1)
-    - α³ · g = I₂, i.e., g = α⁻³ · I₂, which requires α⁶ = 1
-
-    So the kernel consists of elements (α²·I₃, α⁻³·I₂, α) where α⁶ = 1,
-    which is isomorphic to Z₆.
-
-    This is THE group-theoretic fact that makes the Georgi-Glashow model work:
-    the SM gauge group is precisely SM/Z₆, not the naive product.
-
-    Reference: Baez & Huerta, Theorem 1 -/
-@[nolint vacuousDecl] -- placeholder: strengthen True body to real isomorphism
-theorem inclSM_kernel_isZ6 :
-    ∃ (f : ZMod 6 ≃* (inclSM.ker : Subgroup StandardModelGroup)), True := by
-  sorry
-  -- SORRY STATUS: Kernel of SM → SU(5) is Z₆
-  -- DIFFICULTY: Hard
-  -- STRATEGY: Construct the isomorphism explicitly. The generator of Z₆ maps to
-  --   (e^{2πi/3}·I₃, -I₂, e^{-iπ/3}) ∈ ker(inclSM). Verify order 6 and
-  --   that ker(inclSM) has exactly 6 elements.
-  -- REFERENCE: Baez & Huerta, Theorem 1
-
 /-- (Circle.exp(π/3))^(-2) · exp(2πi/3) = 1: the hypercharge phase cancels the SU(3) center.
     This is the key identity making the Z₆ kernel act trivially in the upper 3×3 block. -/
 private lemma circle_zpow_neg2_mul_exp :
@@ -443,6 +419,51 @@ private theorem inclSM_ker_eq_smKernel : inclSM.ker = SMKernel := by
   exact (Subgroup.eq_of_le_of_card_ge smKernel_le_inclSM_ker
     (smKernel_order ▸ hcard)).symm
 
+/-- The kernel of the SM → SU(5) embedding is isomorphic to Z₆.
+
+    An element (h, g, α) maps to I₅ if and only if:
+    - α⁻² · h = I₃, i.e., h = α² · I₃, which requires α⁶ = 1 (from det(h) = 1)
+    - α³ · g = I₂, i.e., g = α⁻³ · I₂, which also requires α⁶ = 1
+
+    So the kernel consists of elements (α²·I₃, α⁻³·I₂, α) where α⁶ = 1,
+    which is isomorphic to Z₆.
+
+    This is THE group-theoretic fact that makes the Georgi-Glashow model work:
+    the SM gauge group is precisely SM/Z₆, not the naive product.
+
+    Note: Uses `Multiplicative (ZMod 6)` since `ZMod 6` is naturally an additive group
+    and we need a multiplicative isomorphism with the kernel subgroup.
+
+    Reference: Baez & Huerta, Theorem 1 -/
+@[nolint vacuousDecl] -- True body is a placeholder; the MulEquiv witness IS the real content
+theorem inclSM_kernel_isZ6 :
+    ∃ (f : Multiplicative (ZMod 6) ≃* (inclSM.ker : Subgroup StandardModelGroup)), True := by
+  -- The kernel equals SMKernel = zpowers smKernelGenerator (proved in inclSM_ker_eq_smKernel),
+  -- and SMKernel has order 6 (smKernel_order). We transport the zpowers generator into
+  -- inclSM.ker via the equality, then use Mathlib's zmodMulEquivOfGenerator.
+  --
+  -- Step 1: Identify the generator as an element of inclSM.ker
+  have hker_eq : inclSM.ker = SMKernel := inclSM_ker_eq_smKernel
+  -- The generator smKernelGenerator is in SMKernel (it generates it)
+  have hgen_mem : smKernelGenerator ∈ inclSM.ker := by
+    rw [hker_eq]; exact Subgroup.mem_zpowers smKernelGenerator
+  -- View the generator as an element of inclSM.ker
+  set gen : (inclSM.ker : Subgroup StandardModelGroup) := ⟨smKernelGenerator, hgen_mem⟩
+  -- Step 2: Every element of inclSM.ker is a power of gen
+  have hgen : ∀ x : (inclSM.ker : Subgroup StandardModelGroup), x ∈ Subgroup.zpowers gen := by
+    intro ⟨x, hx⟩
+    rw [hker_eq] at hx
+    -- x ∈ SMKernel = zpowers smKernelGenerator, so x = smKernelGenerator ^ k
+    rw [SMKernel, Subgroup.mem_zpowers_iff] at hx
+    obtain ⟨k, rfl⟩ := hx
+    rw [Subgroup.mem_zpowers_iff]
+    exact ⟨k, Subtype.ext (by simp [gen, SubgroupClass.coe_zpow])⟩
+  -- Step 3: Nat.card inclSM.ker = 6
+  have hcard : Nat.card (inclSM.ker : Subgroup StandardModelGroup) = 6 := by
+    rw [hker_eq]; exact smKernel_order
+  -- Step 4: Apply Mathlib's zmodMulEquivOfGenerator
+  exact ⟨zmodMulEquivOfGenerator hgen hcard, trivial⟩
+
 /-- The SM → SU(5) embedding induces an injective homomorphism from SM/Z₆ to SU(5).
 
     This is the central result of the Georgi-Glashow model: the "true" Standard
@@ -599,5 +620,6 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry inclSM_SU5_mem
 assert_no_sorry inclSM_quotient_injective
+assert_no_sorry inclSM_kernel_isZ6
 end PhysProof
 -- ============================================================

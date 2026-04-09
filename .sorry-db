@@ -1,13 +1,13 @@
 {
-  "generated": "2026-04-08T20:38:04.065479",
+  "generated": "2026-04-08T21:02:59.584884",
   "stats": {
-    "total": 119,
-    "total_sorry_tokens": 155,
-    "done": 550,
+    "total": 118,
+    "total_sorry_tokens": 154,
+    "done": 551,
     "vacuous": 0,
-    "ready": 117,
+    "ready": 112,
     "blocked": 0,
-    "stuck": 2,
+    "stuck": 6,
     "in_progress": 0,
     "phases": {
       "0": {
@@ -59,10 +59,10 @@
         "done_tokens": 19
       },
       "8": {
-        "open": 6,
-        "done": 16,
-        "open_tokens": 9,
-        "done_tokens": 16
+        "open": 5,
+        "done": 17,
+        "open_tokens": 8,
+        "done_tokens": 17
       },
       "9": {
         "open": 6,
@@ -9986,7 +9986,7 @@
       "name": "theorem haltSimulation",
       "kind": "theorem",
       "decl_name": "haltSimulation",
-      "status": "open",
+      "status": "stuck",
       "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
@@ -10002,8 +10002,8 @@
         "kolmogorov_complexity"
       ],
       "attempts": 1,
-      "last_attempt": "2026-03-25T17:45:08.388862",
-      "last_attempt_notes": "[fail] Prove for both halt and invalid PC cases: FALSE as stated: rmStep=none covers invalid PC case where BF loops forever. Only haltSimulation_of_halt (explicit halt instruction) is provable",
+      "last_attempt": "2026-04-08T20:52:23.988695",
+      "last_attempt_notes": "FALSE for invalid-PC case. Deprecated.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -10607,7 +10607,7 @@
       "name": "theorem brainfuck_simulates_register_machine",
       "kind": "theorem",
       "decl_name": "brainfuck_simulates_register_machine",
-      "status": "open",
+      "status": "stuck",
       "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
@@ -10623,8 +10623,8 @@
         "kolmogorov_complexity"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "last_attempt": "2026-04-08T20:52:24.048887",
+      "last_attempt_notes": "FALSE for arbitrary s0. Deprecated.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -11173,7 +11173,7 @@
       "name": "theorem kraft_counting_lemma",
       "kind": "theorem",
       "decl_name": "kraft_counting_lemma",
-      "status": "open",
+      "status": "stuck",
       "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
@@ -11187,8 +11187,8 @@
         "born_rule_from_bits"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "last_attempt": "2026-04-08T20:52:24.105194",
+      "last_attempt_notes": "FALSE with current defs. Session 139 counterexample.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -11792,7 +11792,7 @@
       "name": "theorem tensorToLinearMap_basis_indep",
       "kind": "theorem",
       "decl_name": "tensorToLinearMap_basis_indep",
-      "status": "open",
+      "status": "stuck",
       "difficulty": "N/A",
       "sorry_count": 1,
       "description": "",
@@ -11806,8 +11806,8 @@
         "born_rule_from_bits"
       ],
       "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "last_attempt": "2026-04-08T20:52:24.164385",
+      "last_attempt_notes": "FALSE AS STATED. Bypassed by gram_eq_reducedDensity.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -15357,7 +15357,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 415,
+      "line": 424,
       "name": "theorem yangMillsAction_gauge_invariant",
       "kind": "theorem",
       "decl_name": "yangMillsAction_gauge_invariant",
@@ -15406,7 +15406,7 @@
     },
     {
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 566,
+      "line": 590,
       "name": "theorem bianchi_identity",
       "kind": "theorem",
       "decl_name": "bianchi_identity",
@@ -16365,13 +16365,13 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 276,
+      "line": 439,
       "name": "theorem inclSM_kernel_isZ6",
       "kind": "theorem",
       "decl_name": "inclSM_kernel_isZ6",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Construct isomorphism ZMod 6 \u2243* ker(inclSM) explicitly",
       "reference": "Baez & Huerta, Theorem 1",
@@ -16383,7 +16383,7 @@
         "grand_unification"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-08T21:01:34.514991",
       "last_attempt_notes": "",
       "tags": [
         "phase9",
@@ -16401,7 +16401,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 450,
+      "line": 471,
       "name": "theorem inclSM_quotient_injective",
       "kind": "theorem",
       "decl_name": "inclSM_quotient_injective",
@@ -16441,7 +16441,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 472,
+      "line": 493,
       "name": "def fiveBarRep",
       "kind": "def",
       "decl_name": "fiveBarRep",
@@ -28168,7 +28168,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
+      "status": "stuck",
       "sorry_count": 2
     },
     {
@@ -29140,7 +29140,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
+      "status": "stuck",
       "sorry_count": 2
     },
     {
@@ -30799,8 +30799,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
@@ -34795,6 +34795,6 @@
     }
   ],
   "meta": {
-    "vacuous_count": 0
+    "vacuous_count": 680
   }
 }
