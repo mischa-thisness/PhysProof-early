@@ -50,6 +50,19 @@ extern "C" {
 
     #[wasm_bindgen(js_name = getEditorInstance)]
     fn get_editor_instance() -> JsValue;
+
+    // Phase 6: Tactic search bridge functions
+    #[wasm_bindgen(js_name = runTacticSearch)]
+    pub async fn run_tactic_search(tactic_type: &str) -> JsValue;
+
+    #[wasm_bindgen(js_name = cancelTacticSearch)]
+    pub fn cancel_tactic_search();
+
+    #[wasm_bindgen(js_name = previewTacticSuggestion)]
+    pub async fn preview_tactic_suggestion(suggestion_text: &str) -> JsValue;
+
+    #[wasm_bindgen(js_name = applyTacticSuggestion)]
+    pub fn apply_tactic_suggestion(suggestion_text: &str);
 }
 
 /// JS Island component wrapping the lean4monaco editor renderer.
