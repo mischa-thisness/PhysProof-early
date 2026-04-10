@@ -8,6 +8,7 @@ mod server_main {
     use tower_http::services::ServeDir;
 
     use physproof_studio::server::api::{self, AppState};
+    use physproof_studio::server::lsp_proxy;
     use physproof_studio::server::watcher;
     use physproof_studio::server::ws;
 
@@ -77,6 +78,8 @@ mod server_main {
             .merge(api::api_router())
             // WebSocket endpoint
             .route("/ws", get(ws::ws_handler))
+            // LSP WebSocket proxy endpoint (D-03: browser <-> Lean4 LSP bridge)
+            .route("/ws/lsp", get(lsp_proxy::lsp_ws_handler))
             // Legacy health endpoint (alias)
             .route("/health", get(health_alias))
             // Static file serving (Trunk dist/)
