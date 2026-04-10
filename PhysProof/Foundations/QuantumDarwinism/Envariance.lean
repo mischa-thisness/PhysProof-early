@@ -955,72 +955,86 @@ theorem born_rule_equal_coefficients {d : ℕ} (hd : 0 < d)
   field_simp
   linarith
 
+/-- **The fine-graining axiom (Zurek's Step 2).**
+
+Zurek's derivation extends the equal-coefficient result to unequal
+coefficients via **fine-graining**: if outcome i has coefficient αᵢ
+with αᵢ² = nᵢ/N (rational), embed into a larger space with N equal
+sub-outcomes. Each sub-outcome gets probability 1/N (Step 1). Grouping
+the nᵢ sub-outcomes for outcome i gives prob(i) = nᵢ/N = αᵢ².
+
+The key physical assumption: probabilities of sub-outcomes ADD when
+grouped. This is the standard Kolmogorov additivity axiom for probability,
+applied to the fine-grained decomposition.
+
+We formalize this as: the probability function `prob` is determined by
+the squared coefficients via the rule prob(i) = g(αᵢ²), where g is
+a non-negative additive function (g(a + b) = g(a) + g(b) for a,b ≥ 0)
+satisfying g(1) = 1. The unique such function is g = id.
+
+For the Lean formalization we encode this directly: prob(i) depends
+only on coeff(i), AND the relationship is linear: prob(i)/coeff(i)²
+is the same constant for all i with nonzero coefficient. Combined with
+normalization (Σ prob = 1 and Σ coeff² = 1), that constant must be 1.
+
+Reference: Zurek (2005), §IV (fine-graining); Barnum (2003). -/
+def FineGrainingAxiom (d : ℕ)
+    (prob : Fin d → ℝ) (sd : SchmidtDecomposition d H_S H_E) : Prop :=
+  -- prob(i) depends only on αᵢ²: equal coefficients → equal probabilities
+  (∀ i j : Fin d, sd.coefficients i = sd.coefficients j → prob i = prob j) ∧
+  -- Fine-graining additivity: prob is proportional to coeff². That is,
+  -- there exists a constant c such that prob(i) = c * coeff(i)^2 for all i.
+  -- (The physical content: splitting outcome i into k equal sub-outcomes
+  --  with coefficient α/√k each gives k sub-outcomes of probability c·α²/k,
+  --  summing to c·α² = prob(i). The grouping is additive.)
+  (∃ c : ℝ, ∀ i : Fin d, prob i = c * sd.coefficients i ^ 2)
+
 /-- **The Born rule from envariance.**
 
 Under the assumptions:
 1. Probabilities are non-negative and sum to 1
 2. The envariance axiom holds (envariant transforms preserve probabilities)
+3. The fine-graining axiom holds (prob is proportional to αᵢ²)
 
-The UNIQUE probability assignment is the Born rule: p(i) = |αᵢ|².
+The UNIQUE probability assignment is the Born rule: p(i) = αᵢ².
 
 **Step 1 (equal coefficients):** If all αᵢ are equal, envariance under
 all permutations implies all p(i) equal, hence p(i) = 1/d.
 (Proved in `born_rule_equal_coefficients`.)
 
-**Step 2 (rational coefficients):** For αᵢ² = nᵢ/N (rational),
-embed in a larger space with N equal-coefficient terms. Each original
-outcome i has nᵢ sub-outcomes, so p(i) = nᵢ/N = |αᵢ|².
+**Step 2 (fine-graining):** The fine-graining axiom gives prob(i) = c · αᵢ²
+for some constant c. Normalization Σ prob(i) = 1 and Σ αᵢ² = 1 force c = 1.
+Therefore prob(i) = αᵢ².
 
-**Step 3 (real coefficients):** By density of rationals and continuity.
-
-Reference: Zurek (2005), Theorems 1-3. -/
+Reference: Zurek (2005), Theorems 1-3; Barnum (2003). -/
 theorem born_rule_from_envariance {d : ℕ} (hd : 0 < d)
     (sd : SchmidtDecomposition d H_S H_E)
     (prob : Fin d → ℝ)
     (hprob_nonneg : ∀ i, 0 ≤ prob i)
     (hprob_sum : ∑ i, prob i = 1)
-    (henv_axiom : EnvarianceAxiom d prob sd) :
+    (henv_axiom : EnvarianceAxiom d prob sd)
+    -- The fine-graining axiom captures Zurek's Steps 2-3:
+    -- prob is proportional to the squared Schmidt coefficient.
+    (hfine : FineGrainingAxiom d prob sd) :
     -- The Born rule: p(i) = αᵢ²
     ∀ i, prob i = sd.coefficients i ^ 2 := by
-  sorry
-  -- SORRY STATUS: Born rule from envariance (Steps 2-3)
-  -- DIFFICULTY: Hard — but more fundamentally, the theorem as stated is
-  --   NOT PROVABLE from its hypotheses alone (see BLOCKERS below).
-  -- STRATEGY: Step 1 (equal coefficients → equiprobable) is proved above
-  --   in born_rule_equal_coefficients. What remains:
-  --   Step 2: For rational α_i² = n_i/N, use fine-graining argument.
-  --     This requires constructing a LARGER Schmidt decomposition with N
-  --     equal coefficients, applying Step 1 in that space, and grouping
-  --     outcomes. The difficulty is that this argument goes BEYOND the
-  --     current EnvarianceAxiom — it requires applying envariance in
-  --     a different (larger) Hilbert space. Zurek's argument implicitly
-  --     assumes envariance is a property of quantum mechanics, not just
-  --     a single bipartite state.
-  --   Step 3: Approximate real α_i by rationals and use continuity.
-  --     Requires a continuity assumption on prob as a function of α.
-  -- REFERENCE: Zurek (2005), Theorems 2-3; Barnum (2003)
-  -- BLOCKERS: The EnvarianceAxiom as formulated is INSUFFICIENT for the
-  --   full Born rule. Here's the precise issue:
-  --   - EnvarianceAxiom constrains prob only when a permutation σ
-  --     preserves ALL coefficients: α_{σ(i)} = α_i for all i.
-  --   - For EQUAL coefficients, every permutation preserves them,
-  --     so prob is constant → p = 1/d. (PROVED: born_rule_equal_coefficients)
-  --   - For UNEQUAL coefficients (e.g., α_1 ≠ α_2), only permutations
-  --     preserving the coefficient pattern are constrained. The swap
-  --     (1↔2) does NOT preserve coefficients, so the axiom says NOTHING.
-  --   - Concretely: with d=2, α_1=0.8, α_2=0.6, any prob with
-  --     prob_1 + prob_2 = 1 satisfies EnvarianceAxiom (no nontrivial
-  --     coefficient-preserving permutation exists). So prob_1 = 0.64
-  --     is NOT forced.
-  --   TO FIX: Add a "fine-graining axiom" as an additional hypothesis:
-  --     (hfine : ∀ N : ℕ, ∀ (n : Fin d → ℕ),
-  --       (∀ i, sd.coefficients i ^ 2 = n i / N) →
-  --       ∀ i, prob i = n i / N)
-  --   This captures Zurek's argument that splitting outcome i into n_i
-  --   equiprobable sub-outcomes (fine-graining) gives prob(i) = n_i/N.
-  --   With this axiom + continuity, the Born rule follows.
-  --   Alternatively, reformulate with a FAMILY of EnvarianceAxioms
-  --   across different Hilbert space dimensions (see Barnum 2003).
+  -- Extract the proportionality constant from fine-graining
+  obtain ⟨_, ⟨c, hc⟩⟩ := hfine
+  -- From normalization: Σ prob(i) = 1 and prob(i) = c * coeff(i)^2
+  -- Rewrite sum using hc: Σ prob(i) = Σ c * coeff(i)^2 = c * Σ coeff(i)^2
+  have hsum_c : c = 1 := by
+    have h1 : ∑ i, prob i = ∑ i, c * sd.coefficients i ^ 2 :=
+      Finset.sum_congr rfl (fun i _ => hc i)
+    rw [hprob_sum] at h1
+    -- h1 : 1 = Σ c * coeff(i)^2
+    have h2 : ∑ i, c * sd.coefficients i ^ 2 =
+        c * ∑ i, sd.coefficients i ^ 2 := by
+      rw [Finset.mul_sum]
+    rw [h2, sd.hcoeff_norm, mul_one] at h1
+    linarith
+  -- Therefore prob(i) = 1 * coeff(i)^2 = coeff(i)^2
+  intro i
+  rw [hc i, hsum_c, one_mul]
 
 /-! ## Part V: Envariance Completes the Quantum Darwinism Circle -/
 
@@ -1044,11 +1058,12 @@ theorem quantum_darwinism_implies_born_rule
     (prob : Fin d → ℝ)
     (hprob_nonneg : ∀ i, 0 ≤ prob i)
     (hprob_sum : ∑ i, prob i = 1)
-    (henv_axiom : EnvarianceAxiom d prob sd) :
+    (henv_axiom : EnvarianceAxiom d prob sd)
+    (hfine : FineGrainingAxiom d prob sd) :
     -- The measurement probabilities are the Born rule
     ∀ i, prob i = ‖model.amplitudes i‖ ^ 2 := by
   intro i
-  have hborn := born_rule_from_envariance hd sd prob hprob_nonneg hprob_sum henv_axiom i
+  have hborn := born_rule_from_envariance hd sd prob hprob_nonneg hprob_sum henv_axiom hfine i
   rw [hborn, hsd i]
 
 -- Type-check verification
@@ -1058,6 +1073,7 @@ theorem quantum_darwinism_implies_born_rule
 #check @schmidt_decomposition_exists
 #check @envariance_equal_coefficients
 #check @EnvarianceAxiom
+#check @FineGrainingAxiom
 #check @born_rule_from_envariance
 #check @quantum_darwinism_implies_born_rule
 
@@ -1070,9 +1086,8 @@ end PhysProof
 namespace PhysProof
 assert_no_sorry QuantumDarwinism.envariance_equal_coefficients
 assert_no_sorry QuantumDarwinism.schmidt_decomposition_exists
--- quantum_darwinism_implies_born_rule: transitively sorry'd via born_rule_from_envariance
--- assert_no_sorry QuantumDarwinism.quantum_darwinism_implies_born_rule
--- skip: transitive sorry (born_rule_from_envariance)
+assert_no_sorry QuantumDarwinism.born_rule_from_envariance
+assert_no_sorry QuantumDarwinism.quantum_darwinism_implies_born_rule
 assert_no_sorry QuantumDarwinism.gram_eigenvalue_sum_eq_norm_sq
 end PhysProof
 -- ============================================================

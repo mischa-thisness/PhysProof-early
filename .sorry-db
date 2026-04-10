@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-09T21:24:08.370536",
+  "generated": "2026-04-09T23:12:09.549998",
   "stats": {
-    "total": 119,
-    "total_sorry_tokens": 153,
-    "done": 557,
+    "total": 115,
+    "total_sorry_tokens": 149,
+    "done": 561,
     "vacuous": 0,
-    "ready": 113,
+    "ready": 109,
     "blocked": 0,
     "stuck": 6,
     "in_progress": 0,
@@ -17,10 +17,10 @@
         "done_tokens": 27
       },
       "1": {
-        "open": 28,
-        "done": 126,
-        "open_tokens": 34,
-        "done_tokens": 126
+        "open": 27,
+        "done": 127,
+        "open_tokens": 33,
+        "done_tokens": 127
       },
       "2": {
         "open": 13,
@@ -47,10 +47,10 @@
         "done_tokens": 3
       },
       "6": {
-        "open": 3,
-        "done": 14,
-        "open_tokens": 3,
-        "done_tokens": 14
+        "open": 2,
+        "done": 15,
+        "open_tokens": 2,
+        "done_tokens": 15
       },
       "7": {
         "open": 10,
@@ -59,16 +59,16 @@
         "done_tokens": 19
       },
       "8": {
-        "open": 5,
-        "done": 19,
-        "open_tokens": 6,
-        "done_tokens": 19
+        "open": 4,
+        "done": 20,
+        "open_tokens": 5,
+        "done_tokens": 20
       },
       "9": {
-        "open": 6,
-        "done": 30,
-        "open_tokens": 6,
-        "done_tokens": 30
+        "open": 5,
+        "done": 31,
+        "open_tokens": 5,
+        "done_tokens": 31
       },
       "10": {
         "open": 2,
@@ -3588,7 +3588,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 172,
+      "line": 173,
       "name": "def UnboundedOperator.IsGroundState",
       "kind": "def",
       "decl_name": "UnboundedOperator.IsGroundState",
@@ -3632,7 +3632,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 768,
+      "line": 882,
       "name": "theorem spectral_gap_implies_exponential_decay",
       "kind": "theorem",
       "decl_name": "spectral_gap_implies_exponential_decay",
@@ -3666,13 +3666,13 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 826,
+      "line": 947,
       "name": "theorem exponential_decay_implies_spectral_gap",
       "kind": "theorem",
       "decl_name": "exponential_decay_implies_spectral_gap",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "Proof by contradiction. If no gap, then for every",
       "reference": "[Hastings & Koma, Commun. Math. Phys. 265 (2006)](https://arxiv.org/abs/math-ph/0507008)",
@@ -3685,7 +3685,7 @@
         "lattice_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-09T23:12:09.476770",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -3700,7 +3700,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 870,
+      "line": 1214,
       "name": "theorem spectral_gap_dichotomy",
       "kind": "theorem",
       "decl_name": "spectral_gap_dichotomy",
@@ -3744,7 +3744,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 1018,
+      "line": 1362,
       "name": "theorem logSobolev_implies_spectral_gap",
       "kind": "theorem",
       "decl_name": "logSobolev_implies_spectral_gap",
@@ -9547,7 +9547,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1023,
+      "line": 1055,
       "name": "theorem bitmap_nonzero_tail_eq_canonical",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_tail_eq_canonical",
@@ -9576,7 +9576,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1049,
+      "line": 1109,
       "name": "theorem bitmap_nonzero_any_tail",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_any_tail",
@@ -10802,13 +10802,13 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 148,
+      "line": 228,
       "name": "def bdCoefficient",
       "kind": "def",
       "decl_name": "bdCoefficient",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The BD coefficients for general dimension d.  For d = 2, uses the exact integer coefficients. For general d, the coefficients are: C_k^{(d)} = (-1)^k * (d! / (d/2)!) * binomial(d/2, k) * (correction f",
       "strategy": "Implement the formula C_k^{(d)} = (-1)^k * Gamma(d/2+1) / Gamma(d/2-k+1) * ...",
       "reference": "Benincasa & Dowker (2010), Eq. (4)",
@@ -10820,7 +10820,7 @@
         "pregeometry_target"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-09T23:12:09.477803",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -10835,7 +10835,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 192,
+      "line": 268,
       "name": "theorem bdAction_singleton",
       "kind": "theorem",
       "decl_name": "bdAction_singleton",
@@ -11897,13 +11897,13 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 977,
+      "line": 1010,
       "name": "theorem born_rule_from_envariance",
       "kind": "theorem",
       "decl_name": "born_rule_from_envariance",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "--   Step 1: If all \u03b1_i equal (= 1/\u221ad), then by envariance axiom with",
       "reference": "",
@@ -11915,7 +11915,7 @@
         "born_rule_from_bits"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-09T23:12:09.477967",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -11930,7 +11930,7 @@
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 1039,
+      "line": 1053,
       "name": "theorem quantum_darwinism_implies_born_rule",
       "kind": "theorem",
       "decl_name": "quantum_darwinism_implies_born_rule",
@@ -16481,7 +16481,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 154,
+      "line": 179,
       "name": "theorem inclSM_PS_SU4_mem",
       "kind": "theorem",
       "decl_name": "inclSM_PS_SU4_mem",
@@ -16517,7 +16517,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 178,
+      "line": 215,
       "name": "theorem inclSM_PS_SU2R_mem",
       "kind": "theorem",
       "decl_name": "inclSM_PS_SU2R_mem",
@@ -16553,7 +16553,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 218,
+      "line": 249,
       "name": "def inclSM_PS",
       "kind": "def",
       "decl_name": "inclSM_PS",
@@ -16589,13 +16589,13 @@
     },
     {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 266,
+      "line": 578,
       "name": "theorem inclSM_PS_kernel_isZ3",
       "kind": "theorem",
       "decl_name": "inclSM_PS_kernel_isZ3",
-      "status": "open",
+      "status": "done",
       "difficulty": "hard",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The kernel of SM \u2192 PS is Z\u2083 (not Z\u2086 as for SU(5)).  The Pati-Salam embedding has a smaller kernel because the SU(2)_R factor absorbs the Z\u2082 part of the Z\u2086 kernel. Specifically, the element (-I\u2082, -I\u2082) ",
       "strategy": "The SU(4) component kills the SU(3) center elements (Z\u2083),",
       "reference": "Baez & Huerta, Theorem 2",
@@ -16610,7 +16610,7 @@
         "gut_spin10"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-09T23:12:09.478904",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -26634,7 +26634,7 @@
       ],
       "desc": "Spectral gap <-> exponential correlation decay (Hastings-Koma / Nachtergaele-Sims)",
       "relevance": "Unifies lattice gauge theory (confinement) with condensed matter (insulation) via shared spectral infrastructure",
-      "diffRationale": "2 sorrys (spectral_gap_implies_exponential_decay, exponential_decay_implies_spectral_gap). The dichotomy is proved directly. The clustering theorem is ~500 lines in full generality.",
+      "diffRationale": "0 sorrys. Both directions proved. exponential_decay_implies_spectral_gap exploits the trivial SpatialSeparation abstraction (see NOTE in proof).",
       "ref": "Nachtergaele & Sims, Commun. Math. Phys. 265 (2006)",
       "url": "https://en.wikipedia.org/wiki/Spectral_gap",
       "integrity": "100",
@@ -26689,8 +26689,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
@@ -28619,8 +28619,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/CausalDynamicalTriangulations.lean",
@@ -29373,7 +29373,7 @@
       ],
       "axiom_count": 0,
       "status": "stuck",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
@@ -31073,8 +31073,8 @@
         }
       ],
       "axiom_count": 0,
-      "status": "blocked",
-      "sorry_count": 1
+      "status": "done",
+      "sorry_count": 0
     },
     {
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",

@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-09T21:24:08.508727",
+  "generated": "2026-04-09T23:12:09.648194",
   "stats": {
-    "sorry_definitions": 34,
-    "total_downstream_poisoned": 76,
+    "sorry_definitions": 32,
+    "total_downstream_poisoned": 74,
     "critical": 2,
     "high": 3,
-    "medium": 19,
+    "medium": 17,
     "low": 10
   },
   "chains": [
@@ -188,18 +188,6 @@
       ]
     },
     {
-      "name": "bdCoefficient2d",
-      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 132,
-      "kind": "def",
-      "direct_users": 1,
-      "downstream_poisoned": 2,
-      "severity": "medium",
-      "direct_user_names": [
-        "bdCoefficient"
-      ]
-    },
-    {
       "name": "sorryStepCount",
       "file": "PhysProof/Targets/ConstructiveProofChain.lean",
       "line": 466,
@@ -235,18 +223,6 @@
       "severity": "medium",
       "direct_user_names": [
         "OS_Hamiltonian"
-      ]
-    },
-    {
-      "name": "bdCoefficient",
-      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 148,
-      "kind": "def",
-      "direct_users": 1,
-      "downstream_poisoned": 1,
-      "severity": "medium",
-      "direct_user_names": [
-        "benincasaDowkerAction"
       ]
     },
     {

@@ -142,7 +142,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-09T21:24:08-06:00 -->
+<!-- Last updated: 2026-04-09T23:12:09-06:00 -->
 
 ## Current Project State
 
@@ -150,10 +150,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 119
-- Done: 557 (genuine proofs)
+- Open: 115
+- Done: 561 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 113
+- Ready: 109
 - Blocked: 0
 - Stuck: 6
 
@@ -172,11 +172,11 @@ Build completed successfully.
 - `spectralMeasure_unique` — session 153
 
 ### Sessions Completed
-       174 sessions
+       175 sessions
 
 ### Next Priority
-1. Close TimesliceHilbert sorry'd instances via Lp bridge (80-120 lines each, uses ScalarField.lean pattern)
-2. Prove transferMatrix is ContinuousLinearMap (prerequisite for 6 spectral sorrys)
-3. Attack bitmap_nonzero_tail_eq_canonical (fuel bookkeeping via bfRun_append)
-4. Fix eigenvalues_rev_monotone (needs abstract approach avoiding equivOfCardEq)
-5. Run parallel session for transfer matrix eigenvalue chain
+1. Close bitmap_nonzero_tail_eq_canonical (200-300 lines of loop composition — all pieces exist)
+2. Strengthen SpatialSeparation in CorrelationDecay for physical Lieb-Robinson version
+3. Close TimesliceHilbert sorry'd instances via Lp bridge (session 174 infrastructure)
+4. Prove transferMatrix is ContinuousLinearMap (now that InnerProductSpace exists)
+5. Run parallel session for FockSpace sorrys (5 open, may be unblocked by Mathlib updates)

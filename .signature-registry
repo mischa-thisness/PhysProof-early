@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-09T21:24:07.868687",
+  "generated": "2026-04-09T23:12:09.053911",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -2299,245 +2299,294 @@
     },
     "UnboundedOperator.IsGroundState": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 172,
+      "line": 173,
       "kind": "def",
       "signature": "def UnboundedOperator.IsGroundState {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (Omega : H) : Prop",
       "hash": "427668d7fb6b8b4a"
     },
     "UnboundedOperator.IsGroundState.norm_eq": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 178,
+      "line": 179,
       "kind": "theorem",
       "signature": "theorem UnboundedOperator.IsGroundState.norm_eq {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {Ham : UnboundedOperator H} {Omega : H} (h\u03a9 : Ham.IsGroundState Omega) : \u2016Omega\u2016 = 1",
       "hash": "8d80cdfde7025a3d"
     },
     "connectedCorrelation": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 206,
+      "line": 207,
       "kind": "def",
       "signature": "def connectedCorrelation {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (A B : H \u2192L[\u2102] H) (Omega : H) : \u2102",
       "hash": "2dc33f6148303ac0"
     },
     "SpatialSeparation": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 240,
+      "line": 241,
       "kind": "class",
       "signature": "class SpatialSeparation {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (_A _B : H \u2192L[\u2102] H) (_d : \u211d) : Prop where /",
       "hash": "c8e679c87f3fdd8a"
     },
     "connectedCorrelation_zero_left": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 253,
+      "line": 254,
       "kind": "theorem",
       "signature": "theorem connectedCorrelation_zero_left {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (B : H \u2192L[\u2102] H) (Omega : H) : connectedCorrelation 0 B Omega = 0",
       "hash": "f09345715c923ad0"
     },
     "connectedCorrelation_zero_right": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 263,
+      "line": 264,
       "kind": "theorem",
       "signature": "theorem connectedCorrelation_zero_right {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (A : H \u2192L[\u2102] H) (Omega : H) : connectedCorrelation A 0 Omega = 0",
       "hash": "ba48711820d32714"
     },
     "connectedCorrelation_id_right": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 277,
+      "line": 278,
       "kind": "theorem",
       "signature": "theorem connectedCorrelation_id_right {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (A : H \u2192L[\u2102] H) (Omega : H) (h\u03a9 : \u2016Omega\u2016 = 1) : connectedCorrelation A (ContinuousLinearMap.id \u2102 H) Omega = 0",
       "hash": "7ca4ad0700a483e5"
     },
     "connectedCorrelation_id_left": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 289,
+      "line": 290,
       "kind": "theorem",
       "signature": "theorem connectedCorrelation_id_left {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (B : H \u2192L[\u2102] H) (Omega : H) (h\u03a9 : \u2016Omega\u2016 = 1) : connectedCorrelation (ContinuousLinearMap.id \u2102 H) B Omega = 0",
       "hash": "be00bad95ce0f775"
     },
     "connectedCorrelation_smul_left": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 302,
+      "line": 303,
       "kind": "theorem",
       "signature": "theorem connectedCorrelation_smul_left {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (c : \u2102) (A B : H \u2192L[\u2102] H) (Omega : H) : connectedCorrelation (c \u2022 A) B Omega = c * connectedCorrelation A B Omega",
       "hash": "a074e72246dd8227"
     },
     "connectedCorrelation_smul_right": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 315,
+      "line": 316,
       "kind": "theorem",
       "signature": "theorem connectedCorrelation_smul_right {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (c : \u2102) (A B : H \u2192L[\u2102] H) (Omega : H) : connectedCorrelation A (c \u2022 B) Omega = c * connectedCorrelation A B Omega",
       "hash": "51148bf9f1c14a95"
     },
     "connectedCorrelation_excited_subspace": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 352,
+      "line": 353,
       "kind": "theorem",
       "signature": "theorem connectedCorrelation_excited_subspace {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (A B : H \u2192L[\u2102] H) (Omega : H) (_h\u03a9 : \u2016Omega\u2016 = 1) : connectedCorrelation A B Omega = @inner \u2102 H _ Omega (B (A Omega - (@inner \u2102 H _ Omega (A Omega)) \u2022 Omega))",
       "hash": "955a26daffe57bef"
     },
     "excited_component_orthogonal": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 366,
+      "line": 367,
       "kind": "theorem",
       "signature": "theorem excited_component_orthogonal {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (A : H \u2192L[\u2102] H) (Omega : H) (h\u03a9 : \u2016Omega\u2016 = 1) : @inner \u2102 H _ Omega (A Omega - (@inner \u2102 H _ Omega (A Omega)) \u2022 Omega) = 0",
       "hash": "835f6dd965b6e394"
     },
     "excited_component_norm_le": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 388,
+      "line": 389,
       "kind": "theorem",
       "signature": "theorem excited_component_norm_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] (A : H \u2192L[\u2102] H) (Omega : H) (h\u03a9 : \u2016Omega\u2016 = 1) : \u2016A Omega - (@inner \u2102 H _ Omega (A Omega)) \u2022 Omega\u2016 \u2264 ContinuousLinearMap.opNorm A",
       "hash": "09516231cc69ff70"
     },
     "connectedCorrelation_norm_le_improved": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 431,
+      "line": 432,
       "kind": "theorem",
       "signature": "theorem connectedCorrelation_norm_le_improved {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (A B : H \u2192L[\u2102] H) (Omega : H) (h\u03a9 : \u2016Omega\u2016 = 1) : \u2016connectedCorrelation A B Omega\u2016 \u2264 ContinuousLinearMap.opNorm A * ContinuousLinearMap.opNorm B",
       "hash": "790b7e9bad293360"
     },
     "exp_neg_gap_monotone": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 456,
+      "line": 457,
       "kind": "theorem",
       "signature": "theorem exp_neg_gap_monotone (\u0394\u2081 \u0394\u2082 d : \u211d) (h : \u0394\u2081 \u2264 \u0394\u2082) (hd : 0 < d) : exp (-\u0394\u2082 * d) \u2264 exp (-\u0394\u2081 * d)",
       "hash": "d75785dfa0ccaf41"
     },
     "exp_neg_gap_distance_monotone": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 464,
+      "line": 465,
       "kind": "theorem",
       "signature": "theorem exp_neg_gap_distance_monotone (\u0394 d\u2081 d\u2082 : \u211d) (h\u0394 : 0 < \u0394) (h : d\u2081 \u2264 d\u2082) : exp (-\u0394 * d\u2082) \u2264 exp (-\u0394 * d\u2081)",
       "hash": "e2c65e718639e4d1"
     },
     "HasMassGap.gap_pos": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 471,
+      "line": 472,
       "kind": "theorem",
       "signature": "theorem HasMassGap.gap_pos {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint} {E : SpectralMeasure T hsa} {\u0394 : \u211d} (hgap : HasMassGap T hsa E \u0394) : 0 < \u0394",
       "hash": "c135a73f0e4b861f"
     },
     "HasMassGap.proj_gap_zero": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 481,
+      "line": 482,
       "kind": "theorem",
       "signature": "theorem HasMassGap.proj_gap_zero {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint} {E : SpectralMeasure T hsa} {\u0394 : \u211d} (hgap : HasMassGap T hsa E \u0394) (S : Set \u211d) (hS : S \u2286 Set.Ioo 0 \u0394) : E.pvm.proj S = OrthogonalProjection.zero",
       "hash": "5397a446b10009aa"
     },
     "HasMassGap.excited_states_exist": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 491,
+      "line": 492,
       "kind": "theorem",
       "signature": "theorem HasMassGap.excited_states_exist {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint} {E : SpectralMeasure T hsa} {\u0394 : \u211d} (hgap : HasMassGap T hsa E \u0394) : E.pvm.proj (Set.Ici \u0394) \u2260 OrthogonalProjection.zero",
       "hash": "f7e25c44bf646aa3"
     },
     "HasMassGap.weaken": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 508,
+      "line": 509,
       "kind": "theorem",
       "signature": "theorem HasMassGap.weaken {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint} {E : SpectralMeasure T hsa} {\u0394 : \u211d} (hgap : HasMassGap T hsa E \u0394) (\u0394' : \u211d) (h\u0394' : 0 < \u0394') (hle : \u0394' \u2264 \u0394) : HasMassGap T hsa E \u0394'",
       "hash": "215b73d393b63ab2"
     },
     "expectation_norm_le": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 555,
+      "line": 556,
       "kind": "theorem",
       "signature": "theorem expectation_norm_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (A : H \u2192L[\u2102] H) (Omega : H) (h\u03a9 : \u2016Omega\u2016 = 1) : \u2016@inner \u2102 H _ Omega (A Omega)\u2016 \u2264 ContinuousLinearMap.opNorm A",
       "hash": "e720129e2351c20b"
     },
     "connectedCorrelation_norm_le": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 578,
+      "line": 579,
       "kind": "theorem",
       "signature": "theorem connectedCorrelation_norm_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (A B : H \u2192L[\u2102] H) (Omega : H) (h\u03a9 : \u2016Omega\u2016 = 1) : \u2016connectedCorrelation A B Omega\u2016 \u2264 2 * ContinuousLinearMap.opNorm A * ContinuousLinearMap.opNorm B",
       "hash": "335a07b7e9d8d611"
     },
     "exp_neg_gap_le_one": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 620,
+      "line": 621,
       "kind": "theorem",
       "signature": "theorem exp_neg_gap_le_one (\u0394 d : \u211d) (h\u0394 : 0 < \u0394) (hd : 0 < d) : exp (-\u0394 * d) \u2264 1",
       "hash": "b769904d561b0186"
     },
     "exp_neg_gap_pos": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 626,
+      "line": 627,
       "kind": "theorem",
       "signature": "theorem exp_neg_gap_pos (\u0394 d : \u211d) : 0 < exp (-\u0394 * d) := exp_pos _ /-! ## Lieb-Robinson decay bound The exponential clustering theorem requires a bound on the spatial propagation of excited states. This is the content of the Lieb-Robinson bound, which states that for lattice systems with local interactions, information propagates at a finite velocity. The `ExcitedDecayBound` packages the consequence of the Lieb-Robinson bound that we need: the excited component of A\u03a9 is exponentially suppressed w",
       "hash": "343d3aa25eba5b6d"
     },
     "ExcitedDecayBound": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 672,
+      "line": 673,
       "kind": "def",
       "signature": "def ExcitedDecayBound {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (A B : H \u2192L[\u2102] H) (Omega : H) (\u0394 d : \u211d) : Prop",
       "hash": "d02c5b52d215306a"
     },
     "excitedDecayBound_zero_left": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 679,
+      "line": 680,
       "kind": "theorem",
       "signature": "theorem excitedDecayBound_zero_left {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (B : H \u2192L[\u2102] H) (Omega : H) (\u0394 d : \u211d) : ExcitedDecayBound 0 B Omega \u0394 d",
       "hash": "a2de21ae8cd0bb32"
     },
     "excitedDecayBound_zero_right": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 691,
+      "line": 692,
       "kind": "theorem",
       "signature": "theorem excitedDecayBound_zero_right {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (A : H \u2192L[\u2102] H) (Omega : H) (\u0394 d : \u211d) : ExcitedDecayBound A 0 Omega \u0394 d",
       "hash": "79ada3c2068cd556"
     },
     "excitedDecayBound_of_norm_le": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 704,
+      "line": 705,
       "kind": "theorem",
       "signature": "theorem excitedDecayBound_of_norm_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (A B : H \u2192L[\u2102] H) (Omega : H) (h\u03a9 : \u2016Omega\u2016 = 1) (\u0394 d : \u211d) (hexp : 1 \u2264 exp (-\u0394 * d)) : ExcitedDecayBound A B Omega \u0394 d",
       "hash": "399d4ee9e93072d4"
     },
+    "eq_zero_of_le_mul_exp_neg_div": {
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 747,
+      "kind": "theorem",
+      "signature": "private theorem eq_zero_of_le_mul_exp_neg_div {x M xi : \u211d} (hx : 0 \u2264 x) (_hM : 0 \u2264 M) (hxi : 0 < xi) (h : \u2200 d : \u211d, 0 < d \u2192 x \u2264 M * exp (-d / xi)) : x = 0",
+      "hash": "e2e832592ba1bafe"
+    },
+    "smul_left_injective_of_ne_zero": {
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 767,
+      "kind": "theorem",
+      "signature": "private theorem smul_left_injective_of_ne_zero (Omega : H) (h\u03a9 : Omega \u2260 0) (c\u2081 c\u2082 : \u2102) (h : c\u2081 \u2022 Omega = c\u2082 \u2022 Omega) : c\u2081 = c\u2082",
+      "hash": "60ae7b9ce7e1dcf0"
+    },
+    "eq_zero_or_one_of_mul_self_eq": {
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 776,
+      "kind": "theorem",
+      "signature": "private theorem eq_zero_or_one_of_mul_self_eq {c : \u2102} (h : c * c = c) : c = 0 \u2228 c = 1",
+      "hash": "3ec86504aec0bd5e"
+    },
+    "pvm_disjoint_not_both_id": {
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 788,
+      "kind": "theorem",
+      "signature": "private theorem pvm_disjoint_not_both_id (E : ProjectionValuedMeasure H) (S T : Set \u211d) (hST : Disjoint S T) (Omega : H) (h\u03a9ne : Omega \u2260 0) (hS : (E.proj S).toClm = ContinuousLinearMap.id \u2102 H) (hT : (E.proj T).toClm = ContinuousLinearMap.id \u2102 H) : False",
+      "hash": "9887a670bc7545f0"
+    },
+    "proj_toClm_zero_or_id": {
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 803,
+      "kind": "theorem",
+      "signature": "private theorem proj_toClm_zero_or_id (Omega : H) (h\u03a9 : \u2016Omega\u2016 = 1) (hspan : \u2200 v : H, v = (@inner \u2102 H _ Omega v) \u2022 Omega) (P : OrthogonalProjection H) : P.toClm = 0 \u2228 P.toClm = ContinuousLinearMap.id \u2102 H",
+      "hash": "d34fa0502aceeee4"
+    },
+    "OrthogonalProjection.ext_toClm": {
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 823,
+      "kind": "theorem",
+      "signature": "private theorem OrthogonalProjection.ext_toClm (P Q : OrthogonalProjection H) (h : P.toClm = Q.toClm) : P = Q",
+      "hash": "c08305eedf9e4ad2"
+    },
+    "proj_toClm_zero_of_subset": {
+      "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
+      "line": 828,
+      "kind": "theorem",
+      "signature": "private theorem proj_toClm_zero_of_subset (E : ProjectionValuedMeasure H) (S T : Set \u211d) (hTS : T \u2286 S) (hS : (E.proj S).toClm = 0) : (E.proj T).toClm = 0",
+      "hash": "579ec903a2df70aa"
+    },
     "spectral_gap_implies_exponential_decay": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 768,
+      "line": 882,
       "kind": "theorem",
       "signature": "theorem spectral_gap_implies_exponential_decay {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u0394 : \u211d) (_hgap : HasMassGap Ham hsa E \u0394) (Omega : H) (hOmega : Ham.IsGroundState Omega) (A B : H \u2192L[\u2102] H) (d : \u211d) [_sep : SpatialSeparation A B d] (hdecay : ExcitedDecayBound A B Omega \u0394 d) : \u2016connectedCorrelation A B Omega\u2016 \u2264 ContinuousLinearMap.opNorm A * ContinuousLinearMap.opNorm B * exp",
       "hash": "86752326421aac13"
     },
     "exponential_decay_implies_spectral_gap": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 826,
+      "line": 947,
       "kind": "theorem",
-      "signature": "theorem exponential_decay_implies_spectral_gap {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (xi : \u211d) (_hxi : 0 < xi) (Omega : H) (_hOmega : Ham.IsGroundState Omega)",
-      "hash": "9395b541a5431249"
+      "signature": "theorem exponential_decay_implies_spectral_gap {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (xi : \u211d) (hxi : 0 < xi) (Omega : H) (hOmega : Ham.IsGroundState Omega)",
+      "hash": "c53b19246d12e101"
     },
     "spectral_gap_dichotomy": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 870,
+      "line": 1214,
       "kind": "theorem",
       "signature": "theorem spectral_gap_dichotomy {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) : (\u2203 (\u0394 : \u211d), HasMassGap Ham hsa E \u0394) \u2228 (\u2200 (\u0394 : \u211d), 0 < \u0394 \u2192 \u00ac HasMassGap Ham hsa E \u0394)",
       "hash": "c9d66b7a0ea062c4"
     },
     "LogSobInequality": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 913,
+      "line": 1257,
       "kind": "structure",
       "signature": "structure LogSobInequality (\u03b1 : \u211d) where /",
       "hash": "8a2ee8b0f1903655"
     },
     "lsi_implies_poincare": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 939,
+      "line": 1283,
       "kind": "theorem",
       "signature": "theorem lsi_implies_poincare (\u03b1 : \u211d) (hLSI : LogSobInequality \u03b1) (variance : (\u211d \u2192 \u211d) \u2192 \u211d) (hvar : \u2200 f, variance f \u2264 hLSI.entropy f) : \u2200 f, variance f \u2264 2 / \u03b1 * hLSI.dirichlet f",
       "hash": "31096610d336263a"
     },
     "DirichletFormLink": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 972,
+      "line": 1316,
       "kind": "def",
       "signature": "def DirichletFormLink {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] {\u03b1 : \u211d} (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (_hLSI : LogSobInequality \u03b1) : Prop",
       "hash": "890758953cda1479"
     },
     "logSobolev_implies_spectral_gap": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 1018,
+      "line": 1362,
       "kind": "theorem",
       "signature": "theorem logSobolev_implies_spectral_gap {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u03b1 : \u211d) (hLSI : LogSobInequality \u03b1) (hlink : DirichletFormLink Ham hsa E hLSI) : HasMassGap Ham hsa E (\u03b1 / 2)",
       "hash": "b0a7b2c65d8af35b"
@@ -7302,44 +7351,58 @@
       "signature": "private theorem scanBody_cell10_check_11 : scanBody_cell10_check 1 1 0 = true := by native_decide /",
       "hash": "fcd7ccb49c10fc99"
     },
+    "scanBody_suffix_noInput": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 1018,
+      "kind": "theorem",
+      "signature": "private theorem scanBody_suffix_noInput : BFProg.noInput [.loop [.loop [.decrement], .moveLeft, .moveLeft, .loop [.decrement], .increment, .moveRight, .moveRight], .moveRight]",
+      "hash": "bd68d05549a8d713"
+    },
+    "BFState.eq_of_all_eq": {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 1028,
+      "kind": "theorem",
+      "signature": "private theorem BFState.eq_of_all_eq (s1 s2 : BFState) (htape : s1.tape = s2.tape) (hptr : s1.pointer = s2.pointer) (hinp : s1.inputBuf = s2.inputBuf) (hout : s1.outputBuf = s2.outputBuf) : s1 = s2",
+      "hash": "a068646ca3531f23"
+    },
     "bitmap_nonzero_tail_eq_canonical": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1023,
+      "line": 1055,
       "kind": "theorem",
       "signature": "private theorem bitmap_nonzero_tail_eq_canonical (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) (htany : tail.any (\u00b7 != 0) = true) : bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 40000 = bfRunOnInput gapDetectorBitmapAST (byte0 :: (1 : UInt8) :: List.replicate 30 (0 : UInt8)) 40000",
       "hash": "e6dce4351edb7178"
     },
     "bitmap_nonzero_any_tail": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1049,
+      "line": 1109,
       "kind": "theorem",
       "signature": "theorem bitmap_nonzero_any_tail (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) (htany : tail.any (\u00b7 != 0) = true) : bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 40000 = some (bitmapExpected byte0 true)",
       "hash": "eddbdc3f9ee4b81b"
     },
     "ScanLoopInvariant": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1071,
+      "line": 1131,
       "kind": "def",
       "signature": "def ScanLoopInvariant (st : BFState) (cell10_initial : UInt8) (bytes_processed : List UInt8) : Prop",
       "hash": "c935f7d8c5d2e81d"
     },
     "scan_loop_step_invariant": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1088,
+      "line": 1148,
       "kind": "theorem",
       "signature": "theorem scan_loop_step_invariant (st st' : BFState) (byte : UInt8) (cell10_initial : UInt8) (bytes_processed : List UInt8) (hpre : ScanLoopInvariant st cell10_initial bytes_processed) (hpost_tape10 : st'.tape 10 = if st.tape 10 \u2260 0 \u2228 byte \u2260 0 then 1 else 0) : ScanLoopInvariant st' cell10_initial (bytes_processed ++ [byte])",
       "hash": "493a25591fbc9cc4"
     },
     "scan_loop_full_invariance": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1132,
+      "line": 1192,
       "kind": "theorem",
       "signature": "theorem scan_loop_full_invariance (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) : bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 40000 = if tail.any (\u00b7 != 0) then some (bitmapExpected byte0 true) else some (bitmapExpected byte0 false)",
       "hash": "2c85199737ad0e37"
     },
     "bitmap_any_nonzero_tail_eq": {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1158,
+      "line": 1218,
       "kind": "theorem",
       "signature": "theorem bitmap_any_nonzero_tail_eq (byte0 : UInt8) (tail : List UInt8) (htlen : tail.length = 31) (htany : tail.any (\u00b7 != 0) = true) : bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 40000 = some (bitmapExpected byte0 true)",
       "hash": "368e2c271bd80208"
@@ -8193,56 +8256,84 @@
     },
     "openCausalInterval": {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 99,
+      "line": 101,
       "kind": "def",
       "signature": "def openCausalInterval {C : Type*} [CausalSet C] [DecidableEq C] [Fintype C] [DecidableLE C] (x y : C) : Finset C",
       "hash": "969c49e81f4e07ac"
     },
     "orderIntervalCount": {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 111,
+      "line": 113,
       "kind": "def",
       "signature": "noncomputable def orderIntervalCount {C : Type*} [CausalSet C] [DecidableEq C] [Fintype C] [DecidableLE C] (x y : C) (k : \u2115) : \u2115",
       "hash": "918cd8143f4239b3"
     },
     "bdCoefficient2d": {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 132,
+      "line": 134,
       "kind": "def",
       "signature": "def bdCoefficient2d (k : \u2115) : \u2124 := match k with | 0 => 2 | 1 => -8 | 2 => 8 | _ => 0 /",
       "hash": "bdb039fdcea17cff"
     },
+    "glaserCoefficient": {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 157,
+      "kind": "def",
+      "signature": "noncomputable def glaserCoefficient (d : \u2115) (i : \u2115) : \u211d := if i = 0 then 0 else let hd : \u211d",
+      "hash": "4c525a72f7e3d552"
+    },
+    "causalDiamondVolumeCoeff": {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 176,
+      "kind": "def",
+      "signature": "noncomputable def causalDiamondVolumeCoeff (d : \u2115) : \u211d := if d \u2264 1 then Real.sqrt 2 else 2 * Real.pi ^ (((d : \u211d) - 1) / 2) / Real.Gamma (((d : \u211d) - 1) / 2) * (2 ^ ((2 - (d : \u211d)) / 2) / ((d : \u211d) * ((d : \u211d) - 1))) /",
+      "hash": "a342d01bfc260fc0"
+    },
+    "bdAlpha": {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 189,
+      "kind": "def",
+      "signature": "noncomputable def bdAlpha (d : \u2115) : \u211d := let cd : \u211d",
+      "hash": "396c58260481a14a"
+    },
+    "bdBeta": {
+      "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
+      "line": 199,
+      "kind": "def",
+      "signature": "noncomputable def bdBeta (d : \u2115) : \u211d := let cd : \u211d",
+      "hash": "46304289313c0ee5"
+    },
     "bdCoefficient": {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 148,
+      "line": 228,
       "kind": "def",
-      "signature": "noncomputable def bdCoefficient (d k : \u2115) : \u211d := if d = 2 then (bdCoefficient2d k : \u211d) else sorry",
-      "hash": "ad2f20f00c04412b"
+      "signature": "noncomputable def bdCoefficient (d k : \u2115) : \u211d := if d = 2 then (bdCoefficient2d k : \u211d) else bdBeta d * glaserCoefficient d (k + 1)",
+      "hash": "4ea7d0089af7d4af"
     },
     "benincasaDowkerAction": {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 172,
+      "line": 248,
       "kind": "def",
       "signature": "noncomputable def benincasaDowkerAction {C : Type*} [CausalSet C] [DecidableEq C] [Fintype C] [DecidableLE C] (d maxK : \u2115) : \u211d",
       "hash": "08a1d6b1ae967bb7"
     },
     "bdAction_singleton": {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 192,
+      "line": 268,
       "kind": "theorem",
       "signature": "theorem bdAction_singleton {C : Type*} [CausalSet C] [DecidableEq C] [Fintype C] [DecidableLE C] [IsEmpty C] (d maxK : \u2115) : benincasaDowkerAction (C",
       "hash": "1dc43ba4ef521b78"
     },
     "bdAction_continuum_limit": {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 210,
+      "line": 286,
       "kind": "theorem",
       "signature": "theorem bdAction_continuum_limit :",
       "hash": "6f826d3571cfde1f"
     },
     "bdAction_2d_chain_example": {
       "file": "PhysProof/Foundations/Pregeometry/BenincasaDowkerAction.lean",
-      "line": 230,
+      "line": 306,
       "kind": "theorem",
       "signature": "theorem bdAction_2d_chain_example :",
       "hash": "626af39adc7adbff"
@@ -9962,19 +10053,26 @@
       "signature": "theorem born_rule_equal_coefficients {d : \u2115} (hd : 0 < d) (sd : SchmidtDecomposition d H_S H_E) (prob : Fin d \u2192 \u211d) (hprob_nonneg : \u2200 i, 0 \u2264 prob i) (hprob_sum : \u2211 i, prob i = 1) (henv_axiom : EnvarianceAxiom d prob sd) (heq : \u2200 i j : Fin d, sd.coefficients i = sd.coefficients j) : \u2200 i, prob i = 1 / d",
       "hash": "f0720f7199ec67b1"
     },
+    "FineGrainingAxiom": {
+      "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
+      "line": 981,
+      "kind": "def",
+      "signature": "def FineGrainingAxiom (d : \u2115) (prob : Fin d \u2192 \u211d) (sd : SchmidtDecomposition d H_S H_E) : Prop",
+      "hash": "c7616dd5a2b9a139"
+    },
     "born_rule_from_envariance": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 977,
+      "line": 1010,
       "kind": "theorem",
-      "signature": "theorem born_rule_from_envariance {d : \u2115} (hd : 0 < d) (sd : SchmidtDecomposition d H_S H_E) (prob : Fin d \u2192 \u211d) (hprob_nonneg : \u2200 i, 0 \u2264 prob i) (hprob_sum : \u2211 i, prob i = 1) (henv_axiom : EnvarianceAxiom d prob sd) :",
-      "hash": "f1e20c4c77a4e96a"
+      "signature": "theorem born_rule_from_envariance {d : \u2115} (hd : 0 < d) (sd : SchmidtDecomposition d H_S H_E) (prob : Fin d \u2192 \u211d) (hprob_nonneg : \u2200 i, 0 \u2264 prob i) (hprob_sum : \u2211 i, prob i = 1) (henv_axiom : EnvarianceAxiom d prob sd)",
+      "hash": "1f82a8a06f378ae3"
     },
     "quantum_darwinism_implies_born_rule": {
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 1039,
+      "line": 1053,
       "kind": "theorem",
-      "signature": "theorem quantum_darwinism_implies_born_rule {d : \u2115} (hd : 0 < d) (model : PureDecoherenceModel d H_S H_E) (sd : SchmidtDecomposition d H_S H_E) (hsd : \u2200 i, sd.coefficients i = \u2016model.amplitudes i\u2016) (prob : Fin d \u2192 \u211d) (hprob_nonneg : \u2200 i, 0 \u2264 prob i) (hprob_sum : \u2211 i, prob i = 1) (henv_axiom : EnvarianceAxiom d prob sd) :",
-      "hash": "b61b5dde06824f7e"
+      "signature": "theorem quantum_darwinism_implies_born_rule {d : \u2115} (hd : 0 < d) (model : PureDecoherenceModel d H_S H_E) (sd : SchmidtDecomposition d H_S H_E) (hsd : \u2200 i, sd.coefficients i = \u2016model.amplitudes i\u2016) (prob : Fin d \u2192 \u211d) (hprob_nonneg : \u2200 i, 0 \u2264 prob i) (hprob_sum : \u2211 i, prob i = 1) (henv_axiom : EnvarianceAxiom d prob sd) (hfine : FineGrainingAxiom d prob sd) :",
+      "hash": "55848ecec70cc9d9"
     },
     "QuantumBitSource": {
       "file": "PhysProof/Foundations/QuantumDarwinism/NonlocalRealism.lean",
@@ -12588,8 +12686,8 @@
       "hash": "1b86c1ddab5e7917"
     },
     "circle_star_mul_self": {
-      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 104,
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 140,
       "kind": "lemma",
       "signature": "private lemma circle_star_mul_self (\u03b1 : Circle) (n : \u2124) : starRingEnd \u2102 ((\u03b1 : \u2102) ^ n) * (\u03b1 : \u2102) ^ n = 1",
       "hash": "befaf00e1ce6d79a"
@@ -12602,8 +12700,8 @@
       "hash": "59d7cb95deacb768"
     },
     "scaled_unitary_ct_mul": {
-      "file": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
-      "line": 119,
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 147,
       "kind": "lemma",
       "signature": "private lemma scaled_unitary_ct_mul {n : \u2115} (M : Matrix (Fin n) (Fin n) \u2102) (hM : M \u2208 Matrix.unitaryGroup (Fin n) \u2102) (\u03b1 : Circle) (k : \u2124) : ((\u03b1 : \u2102) ^ k \u2022 M).conjTranspose * ((\u03b1 : \u2102) ^ k \u2022 M) = 1",
       "hash": "f639fe46a89d19ab"
@@ -12771,56 +12869,126 @@
     },
     "inclSM_PS_SU4": {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 141,
+      "line": 162,
       "kind": "def",
-      "signature": "private def inclSM_PS_SU4 (h : Matrix.specialUnitaryGroup (Fin 3) \u2102) : Matrix (Fin 4) (Fin 4) \u2102",
-      "hash": "36d6a3e65147637f"
+      "signature": "private def inclSM_PS_SU4 (h : Matrix.specialUnitaryGroup (Fin 3) \u2102) (\u03b1 : Circle) : Matrix (Fin 4) (Fin 4) \u2102",
+      "hash": "1fa26a72707d6eb5"
     },
     "inclSM_PS_SU2R": {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 151,
+      "line": 176,
       "kind": "def",
-      "signature": "private def inclSM_PS_SU2R (\u03b1 : Circle) : Matrix (Fin 2) (Fin 2) \u2102 := Matrix.diagonal (![\u2191\u03b1, \u2191(\u03b1\u207b\u00b9)]) private theorem inclSM_PS_SU4_mem (h : Matrix.specialUnitaryGroup (Fin 3) \u2102) : inclSM_PS_SU4 h \u2208 Matrix.specialUnitaryGroup (Fin 4) \u2102",
-      "hash": "3523c8992ffc3b21"
+      "signature": "private def inclSM_PS_SU2R (\u03b1 : Circle) : Matrix (Fin 2) (Fin 2) \u2102 := Matrix.diagonal (![(\u03b1 : \u2102) ^ (3 : \u2124), (\u03b1 : \u2102) ^ (-(3 : \u2124))]) private theorem inclSM_PS_SU4_mem (h : Matrix.specialUnitaryGroup (Fin 3) \u2102) (\u03b1 : Circle) : inclSM_PS_SU4 h \u03b1 \u2208 Matrix.specialUnitaryGroup (Fin 4) \u2102",
+      "hash": "ec18e1eb61ed9e21"
     },
     "inclSM_PS_SU2R_mem": {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 178,
+      "line": 215,
       "kind": "theorem",
       "signature": "private theorem inclSM_PS_SU2R_mem (\u03b1 : Circle) : inclSM_PS_SU2R \u03b1 \u2208 Matrix.specialUnitaryGroup (Fin 2) \u2102",
       "hash": "925c78d3313fa2bb"
     },
     "inclSM_PS": {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 218,
+      "line": 249,
       "kind": "def",
       "signature": "def inclSM_PS : StandardModelGroup \u2192* PatiSalamGroup where toFun",
       "hash": "7db6e6cda372029a"
     },
+    "inclSM_PS_ker_extract": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 296,
+      "kind": "theorem",
+      "signature": "private theorem inclSM_PS_ker_extract (h : Matrix.specialUnitaryGroup (Fin 3) \u2102) (g : Matrix.specialUnitaryGroup (Fin 2) \u2102) (\u03b1 : Circle) (hmem : (\u27e8h, g, \u03b1\u27e9 : StandardModelGroup) \u2208 inclSM_PS.ker) : (\u03b1 : \u2102) ^ (3 : \u2124) = 1 \u2227 (h : Matrix (Fin 3) (Fin 3) \u2102) = (\u03b1 : \u2102) ^ (1 : \u2124) \u2022 1 \u2227 g = 1",
+      "hash": "204f21d5e8041d69"
+    },
+    "smPS_kernelGenerator": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 351,
+      "kind": "def",
+      "signature": "private def smPS_kernelGenerator : StandardModelGroup := by refine (\u27e8?_, ?_\u27e9, 1, Circle.exp (2 * Real.pi / 3)) \u00b7",
+      "hash": "ddd71c534b644859"
+    },
+    "inclSM_PS_kernelGen_eq_one": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 385,
+      "kind": "theorem",
+      "signature": "private theorem inclSM_PS_kernelGen_eq_one : inclSM_PS smPS_kernelGenerator = 1 := by have hg : smPS_kernelGenerator.2.1 = 1",
+      "hash": "b19aa2ac1c9d9370"
+    },
+    "smPSKernel": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 445,
+      "kind": "def",
+      "signature": "private def smPSKernel : Subgroup StandardModelGroup := Subgroup.zpowers smPS_kernelGenerator private theorem smPSKernel_le_ker : smPSKernel \u2264 inclSM_PS.ker",
+      "hash": "738b0e9011a38681"
+    },
+    "smPSKernel_le_ker": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 448,
+      "kind": "theorem",
+      "signature": "private theorem smPSKernel_le_ker : smPSKernel \u2264 inclSM_PS.ker := by rw [smPSKernel, Subgroup.zpowers_le, MonoidHom.mem_ker] exact inclSM_PS_kernelGen_eq_one /",
+      "hash": "70616c17cd3ad682"
+    },
+    "smPS_kernelGenerator_pow_two_ne": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 453,
+      "kind": "theorem",
+      "signature": "private theorem smPS_kernelGenerator_pow_two_ne : smPS_kernelGenerator ^ 2 \u2260 1 := by intro h have h1 : smPS_kernelGenerator.1 ^ 2 = 1",
+      "hash": "c28d4b0559f6c89e"
+    },
+    "smPS_kernelGenerator_pow_three": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 480,
+      "kind": "theorem",
+      "signature": "private theorem smPS_kernelGenerator_pow_three : smPS_kernelGenerator ^ 3 = 1 := by show (smPS_kernelGenerator.1 ^ 3, smPS_kernelGenerator.2 ^ 3) = (1, 1) congr 1 \u00b7",
+      "hash": "0ea7d286b638fda0"
+    },
+    "smPS_kernelGenerator_orderOf": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 512,
+      "kind": "theorem",
+      "signature": "private theorem smPS_kernelGenerator_orderOf : orderOf smPS_kernelGenerator = 3 := by apply orderOf_eq_of_pow_and_pow_div_prime (by norm_num : (0 : \u2115) < 3) smPS_kernelGenerator_pow_three intro p hp hd have hp2 : 2 \u2264 p",
+      "hash": "7bb4d8ddbb14e7fa"
+    },
+    "smPSKernel_order": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 529,
+      "kind": "theorem",
+      "signature": "private theorem smPSKernel_order : Nat.card smPSKernel = 3 := by change Nat.card \u21a5(Subgroup.zpowers smPS_kernelGenerator) = 3 rw [@Nat.card_zpowers StandardModelGroup _ smPS_kernelGenerator] exact smPS_kernelGenerator_orderOf /",
+      "hash": "d0ce4f0916ddff1e"
+    },
+    "inclSM_PS_ker_eq_smPSKernel": {
+      "file": "PhysProof/Physics/GUT/PatiSalam.lean",
+      "line": 538,
+      "kind": "theorem",
+      "signature": "private theorem inclSM_PS_ker_eq_smPSKernel : inclSM_PS.ker = smPSKernel := by",
+      "hash": "ead2508ecc79cee9"
+    },
     "inclSM_PS_kernel_isZ3": {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 266,
+      "line": 578,
       "kind": "theorem",
-      "signature": "theorem inclSM_PS_kernel_isZ3 : \u2203 (f : ZMod 3 \u2243* (inclSM_PS.ker : Subgroup StandardModelGroup)), True",
-      "hash": "83a13a6cba02a6e0"
+      "signature": "theorem inclSM_PS_kernel_isZ3 : \u2203 (f : Multiplicative (ZMod 3) \u2243* (inclSM_PS.ker : Subgroup StandardModelGroup)), True",
+      "hash": "17b4d566fc21d5d1"
     },
     "patiSalam_spin_isomorphism": {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 294,
+      "line": 614,
       "kind": "theorem",
       "signature": "theorem patiSalam_spin_isomorphism : True",
       "hash": "5592f560b13b7c8b"
     },
     "patiSalam_fermion_dim": {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 325,
+      "line": 645,
       "kind": "theorem",
       "signature": "theorem patiSalam_fermion_dim : 4 * 2 * 1 + 4 * 1 * 2 = 16 := by norm_num /",
       "hash": "2896fd18df841843"
     },
     "patiSalam_new_bosons": {
       "file": "PhysProof/Physics/GUT/PatiSalam.lean",
-      "line": 332,
+      "line": 652,
       "kind": "theorem",
       "signature": "theorem patiSalam_new_bosons : 21 - 12 = 9 := by norm_num",
       "hash": "753769ac048f3771"

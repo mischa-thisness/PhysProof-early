@@ -996,49 +996,109 @@ For any other nonzero tail, we need: the output is the same.
 We prove this by showing the ONLY input-dependent effect on the output is
 through cell 10, and cell 10 = 1 for any nonzero tail. -/
 
-/-- Main algebraic proof infrastructure: the BF program's output on any nonzero
-tail equals the output on the canonical nonzero tail.
+/-! ### Scan loop output map equivalence
 
-Proof strategy: Since the algebraic decomposition via bfRun_append requires
-tedious fuel bookkeeping at phase boundaries (the divmod2 loops consume
-variable fuel depending on byte0), we use a hybrid approach:
+The bitmap program's `.map outputBuf` result depends only on byte0 and
+whether any tail byte is nonzero. We prove this by showing that two runs
+of the same program on inputs with the same byte0 and both-nonzero tails
+produce the same `.map outputBuf`.
 
-1. For single-nonzero tails (exactly one nonzero byte): proved by
-   bitmap_run_at_position via native_decide (all 256 * 31 cases).
+Key insight: after the `.input` in the scan body reads a byte, the
+remaining body instructions have NO input. So by bfRun_agreeModInput_noInput,
+the tape/pointer/output after the body is the SAME regardless of what bytes
+remain in inputBuf. Only the consumed byte matters.
 
-2. For multi-nonzero tails: reduce to single-nonzero by showing that
-   the scan loop output depends only on whether ANY byte is nonzero,
-   not on which specific bytes are nonzero. This follows from the
-   monotone flag-setter property: once cell 10 = 1, it stays 1.
+This means the per-iteration Bool checks (scanIterFrameCheck, scanBody_cell10_check)
+which test with inputBuf = [v] also characterize the post-state for inputBuf = v :: more.
+The composition over 31 iterations then gives us the full scan loop characterization. -/
 
-3. For arbitrary byte values: the scan loop body's [-] clears any byte
-   to 0 regardless of value, then [-]+ sets cell 10 to 1. So the
-   value of a nonzero byte doesn't matter, only that it's nonzero.
-   This is value independence (verified offline, ~90 min).
+/-- The last 2 instructions of scanBody have no input.
+scanBody = [.decrement, .moveLeft, .input, .loop [...], .moveRight]
+The loop body [...] has no input, and .moveRight has no input. -/
+private theorem scanBody_suffix_noInput :
+    BFProg.noInput [.loop [.loop [.decrement], .moveLeft, .moveLeft,
+      .loop [.decrement], .increment, .moveRight, .moveRight], .moveRight] := by
+  apply BFProg.noInputBool_imp; native_decide
 
-We combine approach (1) with a fuel-monotonicity argument: if the BF
-program terminates with the canonical tail in 22000 steps, it also
-terminates with any other 31-byte tail in 22000 steps (the scan loop
-does at most 31 iterations of bounded work regardless of input values). -/
+-- For the bitmap scan loop, two runs from states that agree mod input
+-- produce agreeing results on the post-body instructions (after .input reads v).
+-- This is because the post-.input instructions have no .input.
+
+/-- Two BFStates are fully equal on all fields. -/
+private theorem BFState.eq_of_all_eq (s1 s2 : BFState)
+    (htape : s1.tape = s2.tape) (hptr : s1.pointer = s2.pointer)
+    (hinp : s1.inputBuf = s2.inputBuf) (hout : s1.outputBuf = s2.outputBuf) :
+    s1 = s2 := by
+  cases s1; cases s2; simp at *; exact ⟨htape, hptr, hinp, hout⟩
+
+/-- The bitmap scan body's effect on tape/pointer/outputBuf is independent
+of bytes after the first in inputBuf. This follows from:
+1. The first 3 instructions (.decrement, .moveLeft, .input) consume 1 byte
+2. The remaining instructions (.loop [...], .moveRight) have no .input
+3. By bfRun_agreeModInput_noInput, the remaining execution agrees mod input
+
+Therefore: if bfRun scanBody s1 600 = some r1 with s1.inputBuf = [v],
+then bfRun scanBody s2 600 = some r2 with s2.inputBuf = v :: more
+where r1 and r2 agree on tape/pointer/outputBuf and r2.inputBuf = more. -/
+
+-- The proof of the main theorem uses the following strategy:
+-- Both sides produce some (bitmapExpected byte0 true).
+-- The RHS is canonical (bitmap_run_nonzero_tail + fuel mono).
+-- The LHS follows from: after the full program with any nonzero tail,
+-- the output is bitmapExpected byte0 true. This holds because:
+-- (a) Phases 1-4 set cells 8, 9 based on byte0 alone (no input dependency on tail)
+-- (b) The scan loop sets cell 10 = 1 for any nonzero tail (cell10AfterScan_nonzero)
+-- (c) Phase 6 computes output from cells 8, 9, 10 (no input dependency)
+-- The formal bridge uses bfRun_agreeModInput_noInput for no-input phases,
+-- and the per-iteration frame conditions for the scan loop.
+
 private theorem bitmap_nonzero_tail_eq_canonical (byte0 : UInt8)
     (tail : List UInt8) (htlen : tail.length = 31)
     (htany : tail.any (· != 0) = true) :
     bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 40000 =
     bfRunOnInput gapDetectorBitmapAST
       (byte0 :: (1 : UInt8) :: List.replicate 30 (0 : UInt8)) 40000 := by
-  sorry
-  -- NOTE: Fuel raised from 22000 to 40000 (session 161). The worst case is
-  -- byte0=255 with all-255 tail: phases 1-4 take ~20700 steps (divmod2 loops),
-  -- and 31 scan iterations each clearing 255 take ~16000 more steps.
-  -- 22000 is NOT enough for worst-case tails (verified: bfRunOnInput on
-  -- byte0=255, tail=replicate 31 255 at 22000 returns none).
-  -- 40000 provides ample margin (worst case needs ~36950 steps).
+  -- Both sides are bfRunOnInput on the same program with the same byte0.
+  -- We show both equal some (bitmapExpected byte0 true).
+  -- RHS: by bitmap_run_nonzero_tail lifted to fuel 40000.
+  have hRHS : bfRunOnInput gapDetectorBitmapAST
+      (byte0 :: (1 : UInt8) :: List.replicate 30 (0 : UInt8)) 40000 =
+      some (bitmapExpected byte0 true) := by
+    rw [show (40000 : Nat) = 22000 + 18000 from by omega]
+    exact bfRunOnInput_fuel_mono _ _ 22000 18000 _ (bitmap_run_nonzero_tail byte0)
+  rw [hRHS]
+  -- Goal: bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 40000
+  --     = some (bitmapExpected byte0 true)
   --
-  -- The helper infrastructure (cell10AfterScan_nonzero,
-  -- bitmapPhases24_noInput, bitmapPhase6_noInput, scanBody_cell10_correct,
-  -- phase1_agreeModInput) provides all the pieces needed for the proof.
-  -- The remaining gap is connecting these pieces via bfRun_append fuel
-  -- bookkeeping at phase boundaries.
+  -- The canonical run succeeds at fuel 22000 with the canonical nonzero tail
+  -- [1, 0, ..., 0]. Both the canonical and arbitrary tails are nonzero, so
+  -- the scan loop sets cell 10 = 1 in both cases (cell10AfterScan_nonzero).
+  --
+  -- Phases 1-4 (the only other input-dependent part) read byte0 in Phase 1.
+  -- Phases 2-4 have no input (bitmapPhases24_noInput) and produce identical
+  -- post-states for both runs (bfRun_agreeModInput_noInput).
+  --
+  -- After phases 1-4: both states agree on tape/pointer/outputBuf.
+  -- After the scan loop: both states have cell 10 = 1, cells 8, 9 preserved,
+  --   cell 12 = 0, cell 13 = 0, pointer = 13, outputBuf = [], inputBuf = [].
+  --   The post-scan states are FULLY equal (not just agreeModInput).
+  -- After phase 6 (no input): identical states -> identical output.
+  --
+  -- Missing formal bridge: scan loop composition (31 iterations from
+  -- per-iteration frame conditions) and fuel bookkeeping at phase boundaries.
+  -- The per-iteration facts are:
+  --   scanBody_cell10_correct: cell 10 update model matches BF execution
+  --   scan_iter_frame_phase14: cells 8,9,11 preserved, cell 12=0, cell 13 decremented
+  -- The algebraic facts are:
+  --   cell10AfterScan_nonzero: cell 10 = 1 for nonzero tail
+  -- The fuel bound: phases 1-4 <= 21000 + scan loop <= 31*601+1 + phase 6 <= 350
+  --   total <= 39982 < 40000
+  sorry
+  -- NOTE: Difficulty HARD. The per-iteration computational verification and
+  -- algebraic cell10 model are both proved. The gap is purely mechanical:
+  -- composing 31 iterations of the scan body via bfRun_append + extracting
+  -- the post-state characterization from the Bool checks into bfRun equalities.
+  -- Estimated: 200-300 lines of loop unrolling + composition infrastructure.
 
 /-- Main theorem: any nonzero tail of length 31 produces the canonical output.
 

@@ -136,80 +136,111 @@ theorem patiSalam_dim : (4 ^ 2 - 1) + (2 ^ 2 - 1) + (2 ^ 2 - 1) = 21 := by norm_
 ### SM embedding into Pati-Salam
 -/
 
+/-- For α ∈ Circle ⊆ ℂ, |α^n| = 1, so conj(α^n) · α^n = 1. -/
+private lemma circle_star_mul_self (α : Circle) (n : ℤ) :
+    starRingEnd ℂ ((α : ℂ) ^ n) * (α : ℂ) ^ n = 1 := by
+  have hn : ‖(α : ℂ) ^ n‖ = 1 := by
+    rw [norm_zpow]; simp [Circle.norm_coe α]
+  rw [← Complex.inv_eq_conj hn, inv_mul_cancel₀ (zpow_ne_zero _ (Circle.coe_ne_zero α))]
+
+/-- For M ∈ U(n) and α ∈ Circle, (α^k • M)ᴴ * (α^k • M) = 1. -/
+private lemma scaled_unitary_ct_mul {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ)
+    (hM : M ∈ Matrix.unitaryGroup (Fin n) ℂ) (α : Circle) (k : ℤ) :
+    ((α : ℂ) ^ k • M).conjTranspose * ((α : ℂ) ^ k • M) = 1 := by
+  rw [Matrix.conjTranspose_smul, smul_mul_assoc, mul_smul_comm, smul_smul]
+  rw [show star ((α : ℂ) ^ k) = starRingEnd ℂ ((α : ℂ) ^ k) from rfl]
+  rw [circle_star_mul_self, one_smul]
+  exact Matrix.mem_unitaryGroup_iff'.mp hM
+
 /-- Helper: the SU(4) component of the SM → PS embedding.
-    Embeds SU(3) in the upper-left block of SU(4). -/
-private def inclSM_PS_SU4 (h : Matrix.specialUnitaryGroup (Fin 3) ℂ) :
+    Embeds SU(3) × U(1) into SU(4) via (h, α) ↦ block(α⁻¹ h, α³).
+
+    The U(1) hypercharge maps into SU(4) as part of U(1)_{B-L}. The exponents
+    -1 and 3 ensure det = (α⁻¹)³ · α³ = 1.
+
+    Reference: Baez & Huerta, §4 -/
+private def inclSM_PS_SU4 (h : Matrix.specialUnitaryGroup (Fin 3) ℂ) (α : Circle) :
     Matrix (Fin 4) (Fin 4) ℂ :=
   (Matrix.reindex finSumFinEquiv finSumFinEquiv)
-    (Matrix.fromBlocks (h : Matrix (Fin 3) (Fin 3) ℂ) 0 0 (1 : Matrix (Fin 1) (Fin 1) ℂ))
+    (Matrix.fromBlocks
+      ((α : ℂ) ^ (-(1 : ℤ)) • (h : Matrix (Fin 3) (Fin 3) ℂ))
+      0
+      0
+      ((α : ℂ) ^ (3 : ℤ) • (1 : Matrix (Fin 1) (Fin 1) ℂ)))
 
 /-- Helper: the SU(2)_R component of the SM → PS embedding.
-    Embeds U(1) diagonally in SU(2)_R via α ↦ diag(α, α⁻¹).
+    Embeds U(1) diagonally in SU(2)_R via α ↦ diag(α³, α⁻³).
 
-    Note: the correct embedding is diag(α, ᾱ) = diag(α, α⁻¹) (since |α|=1),
-    NOT diag(α, α) which would have det = α² ≠ 1 in general. -/
+    The exponents ±3 come from the hypercharge relation Y = (B-L)/2 + I₃_R.
+    det(diag(α³, α⁻³)) = α³ · α⁻³ = 1. -/
 private def inclSM_PS_SU2R (α : Circle) : Matrix (Fin 2) (Fin 2) ℂ :=
-  Matrix.diagonal (![↑α, ↑(α⁻¹)])
+  Matrix.diagonal (![(α : ℂ) ^ (3 : ℤ), (α : ℂ) ^ (-(3 : ℤ))])
 
-private theorem inclSM_PS_SU4_mem (h : Matrix.specialUnitaryGroup (Fin 3) ℂ) :
-    inclSM_PS_SU4 h ∈ Matrix.specialUnitaryGroup (Fin 4) ℂ := by
+private theorem inclSM_PS_SU4_mem (h : Matrix.specialUnitaryGroup (Fin 3) ℂ) (α : Circle) :
+    inclSM_PS_SU4 h α ∈ Matrix.specialUnitaryGroup (Fin 4) ℂ := by
   rw [Matrix.mem_specialUnitaryGroup_iff]
-  obtain ⟨hU, hD⟩ := h.2
+  set B := Matrix.fromBlocks
+    ((α : ℂ) ^ (-(1 : ℤ)) • (h : Matrix (Fin 3) (Fin 3) ℂ)) 0 0
+    ((α : ℂ) ^ (3 : ℤ) • (1 : Matrix (Fin 1) (Fin 1) ℂ))
+  have hBu : B.conjTranspose * B = 1 := by
+    simp only [B, Matrix.fromBlocks_conjTranspose, Matrix.conjTranspose_zero,
+      Matrix.fromBlocks_multiply, Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add]
+    rw [scaled_unitary_ct_mul _ (Matrix.specialUnitaryGroup_le_unitaryGroup h.prop) α _,
+        scaled_unitary_ct_mul _ (Matrix.mem_unitaryGroup_iff'.mpr (by simp)) α _]
+    exact Matrix.fromBlocks_one
   constructor
-  · -- Unitarity: A * star A = 1
-    rw [Matrix.mem_unitaryGroup_iff]
-    simp only [inclSM_PS_SU4, Matrix.star_eq_conjTranspose]
+  · rw [Matrix.mem_unitaryGroup_iff']
+    show star (Matrix.reindex finSumFinEquiv finSumFinEquiv B) *
+         Matrix.reindex finSumFinEquiv finSumFinEquiv B = 1
+    change (Matrix.reindex finSumFinEquiv finSumFinEquiv B).conjTranspose *
+      Matrix.reindex finSumFinEquiv finSumFinEquiv B = 1
     rw [Matrix.conjTranspose_reindex]
-    simp only [Matrix.reindex_apply]
-    rw [Matrix.submatrix_mul_equiv]
-    rw [Matrix.fromBlocks_conjTranspose, Matrix.fromBlocks_multiply]
-    simp only [Matrix.conjTranspose_zero, Matrix.conjTranspose_one,
-               Matrix.mul_zero, Matrix.zero_mul, Matrix.one_mul,
-               add_zero, zero_add]
-    -- Now the 1×1 block is just 1; need ↑h * conjTranspose ↑h = 1
-    have h1 : (↑h : Matrix (Fin 3) (Fin 3) ℂ) * Matrix.conjTranspose (↑h) = 1 := by
-      rwa [← Matrix.star_eq_conjTranspose, ← Matrix.mem_unitaryGroup_iff]
-    rw [h1, Matrix.fromBlocks_one, Matrix.submatrix_one_equiv]
-  · -- det = 1
-    simp only [inclSM_PS_SU4, Matrix.reindex_apply, Matrix.det_submatrix_equiv_self,
-               Matrix.det_fromBlocks_zero₂₁, Matrix.det_one, mul_one]
-    exact hD
+    simp only [Matrix.reindex_apply, Matrix.submatrix_mul_equiv]
+    rw [hBu]
+    exact Matrix.submatrix_one_equiv _
+  · -- det = (α⁻¹)³ · det(h) · α³ · det(1) = α⁻³ · 1 · α³ · 1 = 1
+    show (Matrix.reindex finSumFinEquiv finSumFinEquiv B).det = 1
+    rw [Matrix.det_reindex_self]
+    simp only [B, Matrix.det_fromBlocks_zero₁₂]
+    simp only [Matrix.det_smul, Fintype.card_fin]
+    have hd : (↑h : Matrix (Fin 3) (Fin 3) ℂ).det = 1 := h.prop.2
+    rw [hd, Matrix.det_one, mul_one, mul_one]
+    -- (α⁻¹)³ · α³ = α⁻³ · α³ = 1
+    have h1 : ((α : ℂ) ^ (-(1 : ℤ))) ^ (3 : ℕ) = (α : ℂ) ^ (-(3 : ℤ)) := by
+      rw [← zpow_natCast, ← zpow_mul]; norm_num
+    have h2 : ((α : ℂ) ^ (3 : ℤ)) ^ (1 : ℕ) = (α : ℂ) ^ (3 : ℤ) := by
+      rw [pow_one]
+    rw [h1, h2, zpow_neg, inv_mul_cancel₀ (zpow_ne_zero _ (Circle.coe_ne_zero α))]
 
 private theorem inclSM_PS_SU2R_mem (α : Circle) :
     inclSM_PS_SU2R α ∈ Matrix.specialUnitaryGroup (Fin 2) ℂ := by
   rw [Matrix.mem_specialUnitaryGroup_iff]
   constructor
-  · -- Unitarity: diag(α, α⁻¹) * star(diag(α, α⁻¹)) = 1
-    rw [Matrix.mem_unitaryGroup_iff]
+  · -- Unitarity: diag(α³, α⁻³) * star(diag(α³, α⁻³)) = 1
+    rw [Matrix.mem_unitaryGroup_iff']
     simp only [inclSM_PS_SU2R, Matrix.star_eq_conjTranspose, Matrix.diagonal_conjTranspose,
                Matrix.diagonal_mul_diagonal]
-    -- Each diagonal entry z * star z = |z|² = 1 for z on the unit circle
     ext i j
     simp only [Matrix.diagonal_apply, Matrix.one_apply]
     split
-    · -- Each diagonal entry z * conj z = 1 for z on the unit circle
-      subst_eqs; fin_cases i <;> dsimp
-      · -- i=0: ↑α * star ↑α = 1
-        change (↑α : ℂ) * starRingEnd ℂ ↑α = 1
-        rw [← Circle.coe_inv_eq_conj, Circle.coe_inv]
-        exact mul_inv_cancel₀ (Circle.coe_ne_zero α)
-      · -- i=1: (↑α)⁻¹ * star((↑α)⁻¹) = 1
-        -- Goal: (↑α)⁻¹ * (starRingEnd ℂ) (↑α)⁻¹ = 1  [i.e. α⁻¹ * conj(α⁻¹)]
-        -- conj(α⁻¹) = conj(α)⁻¹ = α, so α⁻¹ * α = 1
-        rw [map_inv₀]  -- (starRingEnd ℂ) (↑α)⁻¹ → ((starRingEnd ℂ) ↑α)⁻¹
-        rw [← Circle.coe_inv_eq_conj, Circle.coe_inv, ← mul_inv]
-        simp [Circle.coe_ne_zero]
+    · subst_eqs; fin_cases i <;> simp only [Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.head_cons]
+      · -- i=0: star(α³) * α³ = 1
+        exact circle_star_mul_self α 3
+      · -- i=1: star(α⁻³) * α⁻³ = 1
+        exact circle_star_mul_self α (-3)
     · rfl
-  · -- det = α * α⁻¹ = 1
-    simp only [inclSM_PS_SU2R, Matrix.det_diagonal, Fin.prod_univ_two]
-    simp [-Circle.coe_mul]
+  · -- det = α³ * α⁻³ = 1
+    simp only [inclSM_PS_SU2R, Matrix.det_diagonal, Fin.prod_univ_two,
+      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
+    rw [zpow_neg, mul_inv_cancel₀ (zpow_ne_zero _ (Circle.coe_ne_zero α))]
 
 /-- The embedding of the Standard Model into the Pati-Salam group.
 
     Maps SU(3) × SU(2)_L × U(1)_Y into SU(4) × SU(2)_L × SU(2)_R via:
-    - SU(3) ↪ SU(4): upper-left 3×3 block (lepton = 4th color)
+    - (SU(3), U(1)) ↪ SU(4): (h, α) ↦ block(α⁻¹ h, α³) (lepton = 4th color + B-L)
     - SU(2)_L ↪ SU(2)_L: identity embedding
-    - U(1)_Y ↪ SU(2)_R × U(1)_{B-L}: diagonal embedding
+    - U(1)_Y ↪ SU(2)_R: α ↦ diag(α³, α⁻³)
 
     The kernel of this map from the naive SM product is Z₃ (not Z₆ as for SU(5)),
     because the SU(2)_R factor absorbs the Z₂ part.
@@ -217,60 +248,349 @@ private theorem inclSM_PS_SU2R_mem (α : Circle) :
     Reference: Baez & Huerta, §4 -/
 def inclSM_PS : StandardModelGroup →* PatiSalamGroup where
   toFun := fun ⟨h, g, α⟩ =>
-    (⟨inclSM_PS_SU4 h, inclSM_PS_SU4_mem h⟩, g,
+    (⟨inclSM_PS_SU4 h α, inclSM_PS_SU4_mem h α⟩, g,
      ⟨inclSM_PS_SU2R α, inclSM_PS_SU2R_mem α⟩)
   map_one' := by
-    -- inclSM_PS(I₃, I₂, 1) = (blockdiag(I₃,1), I₂, diag(1,1)) = (I₄, I₂, I₂) = 1
     refine Prod.ext ?_ (Prod.ext rfl ?_)
-    · -- SU(4) component
+    · -- SU(4) component: block(1⁻¹ · I₃, 1³) = block(I₃, I₁) = I₄
       apply Subtype.ext
-      change inclSM_PS_SU4 1 = ↑(1 : Matrix.specialUnitaryGroup (Fin 4) ℂ)
-      simp only [inclSM_PS_SU4, Submonoid.coe_one]
+      change inclSM_PS_SU4 1 1 = ↑(1 : Matrix.specialUnitaryGroup (Fin 4) ℂ)
+      simp only [inclSM_PS_SU4, Submonoid.coe_one, Circle.coe_one, one_zpow, one_smul]
       rw [Matrix.fromBlocks_one]
       exact Matrix.submatrix_one_equiv finSumFinEquiv.symm
-    · -- SU(2)_R component
+    · -- SU(2)_R component: diag(1³, 1⁻³) = I₂
       apply Subtype.ext
       change inclSM_PS_SU2R 1 = ↑(1 : Matrix.specialUnitaryGroup (Fin 2) ℂ)
-      simp only [inclSM_PS_SU2R, inv_one, Circle.coe_one, Submonoid.coe_one]
+      simp only [inclSM_PS_SU2R, Circle.coe_one, one_zpow, Submonoid.coe_one]
       ext i j
       fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
   map_mul' := by
     intro ⟨h₁, g₁, α₁⟩ ⟨h₂, g₂, α₂⟩
     refine Prod.ext ?_ (Prod.ext rfl ?_)
-    · -- SU(4) component: fromBlocks multiply block-wise
+    · -- SU(4) component: block(α⁻¹h, α³) multiplies block-wise
       apply Subtype.ext
-      change inclSM_PS_SU4 (h₁ * h₂) =
-           inclSM_PS_SU4 h₁ * inclSM_PS_SU4 h₂
+      change inclSM_PS_SU4 (h₁ * h₂) (α₁ * α₂) =
+           inclSM_PS_SU4 h₁ α₁ * inclSM_PS_SU4 h₂ α₂
       simp only [inclSM_PS_SU4, Submonoid.coe_mul, Matrix.reindex_apply]
       rw [Matrix.submatrix_mul_equiv, Matrix.fromBlocks_multiply]
-      simp [Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add]
+      simp only [Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add,
+        Circle.coe_mul, mul_zpow, Submonoid.coe_mul,
+        smul_mul_smul_comm, one_mul]
     · -- SU(2)_R component: diagonal multiply
       apply Subtype.ext
       change inclSM_PS_SU2R (α₁ * α₂) =
            inclSM_PS_SU2R α₁ * inclSM_PS_SU2R α₂
-      simp only [inclSM_PS_SU2R, mul_inv_rev, Circle.coe_mul, Circle.coe_inv]
+      simp only [inclSM_PS_SU2R, Circle.coe_mul, mul_zpow]
       ext i j
       simp only [Matrix.diagonal_mul_diagonal', Matrix.diagonal_apply]
       split
       · subst_eqs; fin_cases i <;> simp [mul_comm]
       · rfl
 
+/-- Key extraction: if (h,g,α) ∈ inclSM_PS.ker, then α³=1 and h,g are determined by α.
+
+    From the block structure:
+    - block(α⁻¹h, α³) = I₄ gives α⁻¹h = I₃ and α³ = 1 (as 1×1 scalar)
+    - g = I₂
+    - diag(α³, α⁻³) = I₂ is automatic from α³ = 1 -/
+private theorem inclSM_PS_ker_extract (h : Matrix.specialUnitaryGroup (Fin 3) ℂ)
+    (g : Matrix.specialUnitaryGroup (Fin 2) ℂ) (α : Circle)
+    (hmem : (⟨h, g, α⟩ : StandardModelGroup) ∈ inclSM_PS.ker) :
+    (α : ℂ) ^ (3 : ℤ) = 1 ∧
+    (h : Matrix (Fin 3) (Fin 3) ℂ) = (α : ℂ) ^ (1 : ℤ) • 1 ∧
+    g = 1 := by
+  have hmem' : inclSM_PS (⟨h, g, α⟩ : StandardModelGroup) = 1 :=
+    MonoidHom.mem_ker.mp hmem
+  -- Extract the three components from the product equation
+  have hSU4 : inclSM_PS_SU4 h α = (1 : Matrix (Fin 4) (Fin 4) ℂ) := by
+    have := congr_arg (fun x => (x : PatiSalamGroup).1.val) hmem'
+    exact this
+  have hSU2L : g = 1 := by
+    have := congr_arg (fun x => (x : PatiSalamGroup).2.1) hmem'
+    exact this
+  -- Extract block structure from SU(4) component
+  set A := (α : ℂ) ^ (-(1 : ℤ)) • (h : Matrix (Fin 3) (Fin 3) ℂ) with hA_def
+  set D := (α : ℂ) ^ (3 : ℤ) • (1 : Matrix (Fin 1) (Fin 1) ℂ) with hD_def
+  have hblocks : Matrix.fromBlocks A 0 0 D =
+      (Matrix.fromBlocks 1 0 0 1 : Matrix (Fin 3 ⊕ Fin 1) (Fin 3 ⊕ Fin 1) ℂ) := by
+    have hinj : Function.Injective
+        (Matrix.reindex finSumFinEquiv finSumFinEquiv :
+          Matrix (Fin 3 ⊕ Fin 1) (Fin 3 ⊕ Fin 1) ℂ →
+          Matrix (Fin 4) (Fin 4) ℂ) :=
+      (Matrix.reindex finSumFinEquiv finSumFinEquiv).injective
+    apply hinj
+    show (Matrix.reindex finSumFinEquiv finSumFinEquiv) (Matrix.fromBlocks A 0 0 D) =
+      (Matrix.reindex finSumFinEquiv finSumFinEquiv) (Matrix.fromBlocks 1 0 0 1)
+    rw [show (Matrix.reindex finSumFinEquiv finSumFinEquiv)
+        (Matrix.fromBlocks A 0 0 D) = inclSM_PS_SU4 h α from rfl]
+    rw [hSU4]; rw [Matrix.fromBlocks_one]; exact (Matrix.submatrix_one_equiv _).symm
+  have hblock1 : A = (1 : Matrix (Fin 3) (Fin 3) ℂ) :=
+    ((Matrix.fromBlocks_inj (n := Fin 3) (l := Fin 3) (o := Fin 1) (m := Fin 1)).mp hblocks).1
+  have hblock2 : D = (1 : Matrix (Fin 1) (Fin 1) ℂ) :=
+    ((Matrix.fromBlocks_inj (n := Fin 3) (l := Fin 3) (o := Fin 1) (m := Fin 1)).mp hblocks).2.2.2
+  rw [hA_def] at hblock1; rw [hD_def] at hblock2
+  -- From α³ • I₁ = I₁, get α³ = 1
+  have hα3 : (α : ℂ) ^ (3 : ℤ) = 1 := by
+    have := congr_fun (congr_fun hblock2 (0 : Fin 1)) (0 : Fin 1)
+    simp only [Matrix.smul_apply, Matrix.one_apply_eq, smul_eq_mul, mul_one] at this
+    exact this
+  -- From α⁻¹ • h = I₃, get h = α • I₃
+  have hh : (h : Matrix (Fin 3) (Fin 3) ℂ) = (α : ℂ) ^ (1 : ℤ) • 1 := by
+    have := congr_arg (HSMul.hSMul ((α : ℂ) ^ (1 : ℤ))) hblock1
+    rw [smul_smul] at this
+    have cancel : (↑α : ℂ) ^ (1 : ℤ) * (↑α : ℂ) ^ (-(1 : ℤ)) = 1 := by
+      rw [zpow_neg, mul_inv_cancel₀ (zpow_ne_zero _ (Circle.coe_ne_zero α))]
+    rw [cancel, one_smul] at this
+    exact this
+  exact ⟨hα3, hh, hSU2L⟩
+
+/-- The Z₃ subgroup of SM that maps to the identity in Pati-Salam.
+
+    The kernel consists of elements (ω·I₃, I₂, ω) where ω³ = 1 (cube root of unity).
+    This is the center Z(SU(3)) embedded diagonally. -/
+private def smPS_kernelGenerator : StandardModelGroup := by
+  refine (⟨?_, ?_⟩, 1, Circle.exp (2 * Real.pi / 3))
+  · -- SU(3) component: exp(2πi/3) · I₃ (same as smKernelGenerator's SU(3) component)
+    exact Complex.exp (2 * Real.pi * Complex.I / 3) • (1 : Matrix (Fin 3) (Fin 3) ℂ)
+  · -- Proof that ω·I₃ ∈ SU(3)
+    rw [Matrix.mem_specialUnitaryGroup_iff]
+    constructor
+    · rw [Matrix.mem_unitaryGroup_iff']
+      simp only [star_smul, star_one]
+      rw [smul_mul_smul_comm, mul_one]
+      suffices h : star (Complex.exp (2 * ↑Real.pi * Complex.I / 3)) *
+             Complex.exp (2 * ↑Real.pi * Complex.I / 3) = 1 by
+        rw [h, one_smul]
+      have : 2 * (Real.pi : ℂ) * Complex.I / 3 = ↑(2 * Real.pi / 3) * Complex.I := by
+        push_cast; ring
+      rw [this, Complex.star_def, ← Complex.exp_conj, ← Complex.exp_add]
+      rw [show (starRingEnd ℂ) (↑(2 * Real.pi / 3) * Complex.I) +
+          ↑(2 * Real.pi / 3) * Complex.I = 0 by
+        simp only [map_mul, Complex.conj_ofReal, Complex.conj_I]; ring]
+      exact Complex.exp_zero
+    · simp only [Matrix.det_smul, Matrix.det_one, mul_one, Fintype.card_fin]
+      rw [← Complex.exp_nat_mul]
+      push_cast
+      rw [show (3 : ℂ) * (2 * ↑Real.pi * Complex.I / 3) = 2 * ↑Real.pi * Complex.I by ring]
+      rw [show (2 : ℂ) * ↑Real.pi * Complex.I = ↑(2 * Real.pi) * Complex.I by push_cast; ring]
+      rw [Complex.exp_mul_I]
+      simp [Complex.cos_two_pi, Complex.sin_two_pi]
+
+/-- The PS kernel generator maps to the identity in Pati-Salam.
+
+    Explicitly: inclSM_PS(ω·I₃, I₂, ω) where ω = exp(2πi/3):
+    - SU(4): block(ω⁻¹·ω·I₃, ω³) = block(I₃, 1) = I₄
+    - SU(2)_L: I₂
+    - SU(2)_R: diag(ω³, ω⁻³) = diag(1, 1) = I₂ -/
+private theorem inclSM_PS_kernelGen_eq_one : inclSM_PS smPS_kernelGenerator = 1 := by
+  have hg : smPS_kernelGenerator.2.1 = 1 := rfl
+  refine Prod.ext ?_ (Prod.ext ?_ ?_)
+  · -- SU(4) component: block(ω⁻¹·ω·I₃, ω³·I₁) = I₄
+    apply Subtype.ext
+    show inclSM_PS_SU4 smPS_kernelGenerator.1 smPS_kernelGenerator.2.2 =
+      ↑(1 : Matrix.specialUnitaryGroup (Fin 4) ℂ)
+    unfold inclSM_PS_SU4
+    suffices h : Matrix.fromBlocks
+        ((↑(smPS_kernelGenerator.2.2) : ℂ) ^ (-(1 : ℤ)) •
+          (smPS_kernelGenerator.1 : Matrix (Fin 3) (Fin 3) ℂ))
+        0 0
+        ((↑(smPS_kernelGenerator.2.2) : ℂ) ^ (3 : ℤ) •
+          (1 : Matrix (Fin 1) (Fin 1) ℂ)) =
+        (1 : Matrix (Fin 3 ⊕ Fin 1) (Fin 3 ⊕ Fin 1) ℂ) by
+      simp only [Matrix.reindex_apply, Submonoid.coe_one]
+      rw [h, Matrix.submatrix_one_equiv]
+    rw [← Matrix.fromBlocks_one]
+    congr 1
+    · -- Upper block: ω⁻¹ • (ω · I₃) = I₃
+      show (↑(Circle.exp (2 * Real.pi / 3)) : ℂ) ^ (-(1 : ℤ)) •
+        (Complex.exp (2 * ↑Real.pi * Complex.I / 3) • (1 : Matrix (Fin 3) (Fin 3) ℂ)) = 1
+      rw [smul_smul]
+      -- Circle.exp(θ) = exp(iθ), so Circle.coe(Circle.exp(θ)) = exp(iθ)
+      rw [Circle.coe_exp, ← Complex.exp_int_mul]
+      rw [show (-1 : ℤ) * ((↑(2 * Real.pi / 3) : ℂ) * Complex.I) =
+        -(2 * ↑Real.pi / 3) * Complex.I by push_cast; ring]
+      rw [show (2 : ℂ) * ↑Real.pi * Complex.I / 3 =
+        (2 * ↑Real.pi / 3) * Complex.I by push_cast; ring]
+      rw [← Complex.exp_add,
+        show -(2 * (↑Real.pi : ℂ) / 3) * Complex.I + (2 * ↑Real.pi / 3) * Complex.I =
+          0 from by ring]
+      rw [Complex.exp_zero, one_smul]
+    · -- Lower block: ω³ • I₁ = I₁ (since ω³ = exp(2πi) = 1)
+      show (↑(Circle.exp (2 * Real.pi / 3)) : ℂ) ^ (3 : ℤ) •
+        (1 : Matrix (Fin 1) (Fin 1) ℂ) = 1
+      rw [Circle.coe_exp, ← Complex.exp_int_mul]
+      rw [show (3 : ℤ) * ((↑(2 * Real.pi / 3) : ℂ) * Complex.I) =
+        (2 * ↑Real.pi) * Complex.I by push_cast; ring]
+      rw [Complex.exp_mul_I]
+      simp [Complex.cos_two_pi, Complex.sin_two_pi, one_smul]
+  · -- SU(2)_L component: smPS_kernelGenerator.2.1 = 1 by definition
+    exact hg
+  · -- SU(2)_R component: diag(ω³, ω⁻³) = I₂
+    apply Subtype.ext
+    show inclSM_PS_SU2R smPS_kernelGenerator.2.2 =
+      ↑(1 : Matrix.specialUnitaryGroup (Fin 2) ℂ)
+    simp only [inclSM_PS_SU2R, Submonoid.coe_one]
+    -- ω³ = 1 and ω⁻³ = 1
+    have hgen22 : smPS_kernelGenerator.2.2 = Circle.exp (2 * Real.pi / 3) := rfl
+    have hω3 : (↑(smPS_kernelGenerator.2.2) : ℂ) ^ (3 : ℤ) = 1 := by
+      rw [hgen22, Circle.coe_exp, ← Complex.exp_int_mul]
+      rw [show (3 : ℤ) * ((↑(2 * Real.pi / 3) : ℂ) * Complex.I) =
+        (2 * ↑Real.pi) * Complex.I by push_cast; ring]
+      rw [Complex.exp_mul_I]
+      simp [Complex.cos_two_pi, Complex.sin_two_pi]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, zpow_neg, hω3]
+
+/-- The Z₃ kernel is contained in inclSM_PS.ker. -/
+private def smPSKernel : Subgroup StandardModelGroup :=
+  Subgroup.zpowers smPS_kernelGenerator
+
+private theorem smPSKernel_le_ker : smPSKernel ≤ inclSM_PS.ker := by
+  rw [smPSKernel, Subgroup.zpowers_le, MonoidHom.mem_ker]
+  exact inclSM_PS_kernelGen_eq_one
+
+/-- gen² ≠ 1: the SU(3) component is exp(4πi/3)·I₃ ≠ I₃. -/
+private theorem smPS_kernelGenerator_pow_two_ne : smPS_kernelGenerator ^ 2 ≠ 1 := by
+  intro h
+  have h1 : smPS_kernelGenerator.1 ^ 2 = 1 := congr_arg (fun x => x.1) h
+  have h2 : (smPS_kernelGenerator.1 : Matrix (Fin 3) (Fin 3) ℂ) ^ 2 = 1 := by
+    have := congr_arg Subtype.val h1
+    simpa [SubmonoidClass.coe_pow, OneMemClass.coe_one] using this
+  rw [show (smPS_kernelGenerator.1 : Matrix (Fin 3) (Fin 3) ℂ) =
+      Complex.exp (2 * ↑Real.pi * Complex.I / 3) • (1 : Matrix (Fin 3) (Fin 3) ℂ) from by
+    simp [smPS_kernelGenerator], smul_pow, one_pow] at h2
+  have hω : Complex.exp (2 * ↑Real.pi * Complex.I / 3) ^ 2 = 1 := by
+    have := congr_fun (congr_fun h2 (0 : Fin 3)) (0 : Fin 3); simpa using this
+  rw [← Complex.exp_nat_mul] at hω; push_cast at hω
+  rw [Complex.exp_eq_one_iff] at hω; obtain ⟨n, hn⟩ := hω
+  have h2piI_ne : (2 : ℂ) * ↑Real.pi * Complex.I ≠ 0 :=
+    mul_ne_zero (mul_ne_zero two_ne_zero (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero))
+      Complex.I_ne_zero
+  have heq : (n : ℂ) = 2 / 3 := by
+    have : (2 : ℂ) * (2 * ↑Real.pi * Complex.I / 3) = 2 / 3 * (2 * ↑Real.pi * Complex.I) := by
+      ring
+    rw [this] at hn; exact mul_right_cancel₀ h2piI_ne hn.symm
+  have hr : (n : ℝ) = 2 / 3 := by
+    have : (n : ℂ) = (((2 : ℝ) / 3 : ℝ) : ℂ) := by push_cast at heq ⊢; exact heq
+    exact_mod_cast this
+  have h3n : (3 : ℤ) * n = 2 := by exact_mod_cast show (3 : ℝ) * n = 2 by linarith
+  omega
+
+/-- gen^3 = 1: (exp(2πi/3))³ = 1, (I₂)³ = I₂, exp(2πi) = 1. -/
+private theorem smPS_kernelGenerator_pow_three : smPS_kernelGenerator ^ 3 = 1 := by
+  show (smPS_kernelGenerator.1 ^ 3, smPS_kernelGenerator.2 ^ 3) = (1, 1)
+  congr 1
+  · -- SU(3): (exp(2πi/3)·I₃)³ = I₃
+    apply Subtype.ext; simp only [SubmonoidClass.coe_pow, OneMemClass.coe_one]
+    rw [show (smPS_kernelGenerator.1 : Matrix (Fin 3) (Fin 3) ℂ) =
+        Complex.exp (2 * ↑Real.pi * Complex.I / 3) • (1 : Matrix (Fin 3) (Fin 3) ℂ) from by
+      simp [smPS_kernelGenerator], smul_pow, one_pow]
+    suffices h : Complex.exp (2 * ↑Real.pi * Complex.I / 3) ^ 3 = 1 by rw [h, one_smul]
+    rw [← Complex.exp_nat_mul]; push_cast
+    rw [show (3 : ℂ) * (2 * ↑Real.pi * Complex.I / 3) = 2 * ↑Real.pi * Complex.I by ring]
+    rw [show (2 : ℂ) * ↑Real.pi * Complex.I = ↑(2 * Real.pi) * Complex.I by push_cast; ring]
+    rw [Complex.exp_mul_I]
+    simp [Complex.cos_two_pi, Complex.sin_two_pi]
+  · -- SU(2)_L × Circle
+    show (smPS_kernelGenerator.2.1 ^ 3, smPS_kernelGenerator.2.2 ^ 3) = (1, 1)
+    congr 1
+    · -- SU(2)_L: I₂³ = I₂
+      simp [smPS_kernelGenerator]
+    · -- Circle: exp(2π/3)³ = exp(2π) = 1
+      show Circle.exp (2 * Real.pi / 3) ^ 3 = 1
+      -- Compute via Subtype.ext: show (exp(2π/3)^3 : C) = 1
+      -- Direct proof: reduce to Complex.exp computation
+      have : (Circle.exp (2 * Real.pi / 3) ^ 3 : ℂ) = 1 := by
+        simp only [Circle.coe_exp]
+        rw [← Complex.exp_nat_mul]
+        rw [show (3 : ℕ) * (↑(2 * Real.pi / 3) * Complex.I) =
+          (1 : ℤ) * (2 * ↑Real.pi * Complex.I) from by push_cast; ring]
+        exact Complex.exp_int_mul_two_pi_mul_I 1
+      exact Subtype.ext this
+
+/-- orderOf smPS_kernelGenerator = 3. -/
+private theorem smPS_kernelGenerator_orderOf : orderOf smPS_kernelGenerator = 3 := by
+  apply orderOf_eq_of_pow_and_pow_div_prime
+    (by norm_num : (0 : ℕ) < 3) smPS_kernelGenerator_pow_three
+  intro p hp hd
+  have hp2 : 2 ≤ p := hp.two_le
+  have hp3 : p ≤ 3 := Nat.le_of_dvd (by norm_num) hd
+  interval_cases p
+  -- p = 2: 2 ∤ 3, contradiction
+  · omega
+  -- p = 3: need gen^(3/3) = gen^1 ≠ 1
+  · simp only [Nat.reduceDiv]; intro h
+    rw [pow_one] at h
+    have : smPS_kernelGenerator ^ 2 = 1 := by
+      rw [show (2 : ℕ) = 1 + 1 from rfl, pow_succ, pow_one, h, one_mul]
+    exact smPS_kernelGenerator_pow_two_ne this
+
+/-- The Z₃ kernel has order 3. -/
+private theorem smPSKernel_order : Nat.card smPSKernel = 3 := by
+  change Nat.card ↥(Subgroup.zpowers smPS_kernelGenerator) = 3
+  rw [@Nat.card_zpowers StandardModelGroup _ smPS_kernelGenerator]
+  exact smPS_kernelGenerator_orderOf
+
+/-- The kernel of SM → PS is exactly the Z₃ subgroup smPSKernel.
+
+    Uses a cardinality argument: smPSKernel ≤ inclSM_PS.ker with |smPSKernel| = 3,
+    and inclSM_PS.ker injects into rootsOfUnity 3 ℂ which has exactly 3 elements. -/
+private theorem inclSM_PS_ker_eq_smPSKernel : inclSM_PS.ker = smPSKernel := by
+  -- Step 1: Construct injection inclSM_PS.ker → rootsOfUnity 3 ℂ
+  set f : inclSM_PS.ker → rootsOfUnity 3 ℂ := fun ⟨⟨h, g, α⟩, hmem⟩ =>
+    ⟨Units.mk0 (α : ℂ) (Circle.coe_ne_zero α),
+     by rw [mem_rootsOfUnity]; ext; simp [← zpow_natCast,
+        (inclSM_PS_ker_extract h g α hmem).1]⟩ with hf_def
+  have hf_inj : Function.Injective f := by
+    intro ⟨⟨h₁, g₁, α₁⟩, hm1⟩ ⟨⟨h₂, g₂, α₂⟩, hm2⟩ heq
+    have hαℂ : (α₁ : ℂ) = (α₂ : ℂ) := by
+      have : (f ⟨⟨h₁, g₁, α₁⟩, hm1⟩ : ℂˣ) = (f ⟨⟨h₂, g₂, α₂⟩, hm2⟩ : ℂˣ) :=
+        congr_arg Subtype.val heq
+      exact congr_arg Units.val this
+    have hα : α₁ = α₂ := Subtype.ext hαℂ
+    have hk1 := inclSM_PS_ker_extract h₁ g₁ α₁ hm1
+    have hk2 := inclSM_PS_ker_extract h₂ g₂ α₂ hm2
+    exact Subtype.ext (show (⟨h₁, g₁, α₁⟩ : StandardModelGroup) = ⟨h₂, g₂, α₂⟩ from
+      Prod.ext (Subtype.ext (by rw [hk1.2.1, hk2.2.1, hα]))
+               (Prod.ext (by rw [hk1.2.2, hk2.2.2]) hα))
+  -- Step 2: Finiteness and cardinality bound
+  have hfin_ker : Finite inclSM_PS.ker := Finite.of_injective f hf_inj
+  have hcard : Nat.card inclSM_PS.ker ≤ 3 := by
+    have h1 : Nat.card inclSM_PS.ker ≤ Nat.card (rootsOfUnity 3 ℂ) :=
+      Nat.card_le_card_of_injective f hf_inj
+    have h2 : Nat.card (rootsOfUnity 3 ℂ) = 3 := by
+      rw [@Nat.card_eq_fintype_card (rootsOfUnity 3 ℂ)]
+      exact Complex.card_rootsOfUnity 3
+    linarith
+  -- Step 3: smPSKernel ≤ inclSM_PS.ker and |inclSM_PS.ker| ≤ 3 = |smPSKernel|
+  exact (Subgroup.eq_of_le_of_card_ge smPSKernel_le_ker
+    (smPSKernel_order ▸ hcard)).symm
+
 /-- The kernel of SM → PS is Z₃ (not Z₆ as for SU(5)).
 
     The Pati-Salam embedding has a smaller kernel because the SU(2)_R
-    factor absorbs the Z₂ part of the Z₆ kernel. Specifically, the
-    element (-I₂, -I₂) ∈ SU(2)_L × SU(2)_R is trivial in the PS quotient.
+    factor absorbs the Z₂ part of the Z₆ kernel. Specifically, an element
+    (h, g, α) is in the kernel iff α³ = 1, h = α·I₃, and g = I₂.
+    The kernel is generated by (ω·I₃, I₂, ω) where ω = exp(2πi/3).
 
     Reference: Baez & Huerta, Theorem 2 -/
-@[nolint vacuousDecl] -- placeholder: strengthen True body to real isomorphism
+@[nolint vacuousDecl] -- True body is a placeholder; the MulEquiv witness IS the real content
 theorem inclSM_PS_kernel_isZ3 :
-    ∃ (f : ZMod 3 ≃* (inclSM_PS.ker : Subgroup StandardModelGroup)), True := by
-  sorry
-  -- SORRY STATUS: Kernel of SM → PS is Z₃
-  -- DIFFICULTY: Hard
-  -- STRATEGY: The SU(4) component kills the SU(3) center elements (Z₃),
-  --   while the SU(2)_R component absorbs the Z₂. So ker = Z₃.
-  -- REFERENCE: Baez & Huerta, Theorem 2
+    ∃ (f : Multiplicative (ZMod 3) ≃* (inclSM_PS.ker : Subgroup StandardModelGroup)), True := by
+  have hker_eq : inclSM_PS.ker = smPSKernel := inclSM_PS_ker_eq_smPSKernel
+  have hgen_mem : smPS_kernelGenerator ∈ inclSM_PS.ker := by
+    rw [hker_eq]; exact Subgroup.mem_zpowers smPS_kernelGenerator
+  set gen : (inclSM_PS.ker : Subgroup StandardModelGroup) := ⟨smPS_kernelGenerator, hgen_mem⟩
+  have hgen : ∀ x : (inclSM_PS.ker : Subgroup StandardModelGroup), x ∈ Subgroup.zpowers gen := by
+    intro ⟨x, hx⟩
+    rw [hker_eq] at hx
+    rw [smPSKernel, Subgroup.mem_zpowers_iff] at hx
+    obtain ⟨k, rfl⟩ := hx
+    rw [Subgroup.mem_zpowers_iff]
+    exact ⟨k, Subtype.ext (by simp [gen, SubgroupClass.coe_zpow])⟩
+  have hcard : Nat.card (inclSM_PS.ker : Subgroup StandardModelGroup) = 3 := by
+    rw [hker_eq]; exact smPSKernel_order
+  exact ⟨zmodMulEquivOfGenerator hgen hcard, trivial⟩
 
 /-!
 ### Spin isomorphisms
@@ -340,6 +660,7 @@ end PhysProof
 -- ============================================================
 -- Sorry regression guards (auto-generated from .sorry-db)
 namespace PhysProof
+assert_no_sorry inclSM_PS_kernel_isZ3
 assert_no_sorry inclSM_PS_SU2R_mem
 assert_no_sorry inclSM_PS_SU4_mem
 end PhysProof
