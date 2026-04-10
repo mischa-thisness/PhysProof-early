@@ -1,29 +1,29 @@
 ---
 phase: 05-lean4-editor-core
-reviewed: 2026-04-08T00:00:00Z
+reviewed: 2026-04-09T14:30:00Z
 depth: standard
 files_reviewed: 20
 files_reviewed_list:
-  - dashboard/.planning/physproof-studio/index.html
-  - dashboard/.planning/physproof-studio/js/editor-island.js
-  - dashboard/.planning/physproof-studio/js/package.json
-  - dashboard/.planning/physproof-studio/js/vite.config.mjs
   - dashboard/.planning/physproof-studio/src/client/components/editor/editor_island.rs
-  - dashboard/.planning/physproof-studio/src/client/components/editor/file_tabs.rs
-  - dashboard/.planning/physproof-studio/src/client/components/editor/file_tree.rs
-  - dashboard/.planning/physproof-studio/src/client/components/editor/infoview_island.rs
-  - dashboard/.planning/physproof-studio/src/client/components/editor/lsp_banner.rs
-  - dashboard/.planning/physproof-studio/src/client/components/editor/mod.rs
-  - dashboard/.planning/physproof-studio/src/client/components/layout.rs
-  - dashboard/.planning/physproof-studio/src/client/components/mod.rs
-  - dashboard/.planning/physproof-studio/src/client/components/sidebar.rs
-  - dashboard/.planning/physproof-studio/src/client/components/status_bar.rs
-  - dashboard/.planning/physproof-studio/src/client/store.rs
-  - dashboard/.planning/physproof-studio/src/main.rs
+  - dashboard/.planning/physproof-studio/src/client/ws_client.rs
   - dashboard/.planning/physproof-studio/src/server/lean_process.rs
   - dashboard/.planning/physproof-studio/src/server/lsp_proxy.rs
-  - dashboard/.planning/physproof-studio/src/server/mod.rs
   - dashboard/.planning/physproof-studio/src/server/ws.rs
+  - dashboard/.planning/physproof-studio/src/server/mod.rs
+  - dashboard/.planning/physproof-studio/src/main.rs
+  - dashboard/.planning/physproof-studio/js/editor-island.js
+  - dashboard/.planning/physproof-studio/js/vite.config.mjs
+  - dashboard/.planning/physproof-studio/js/package.json
+  - dashboard/.planning/physproof-studio/src/client/components/editor/infoview_island.rs
+  - dashboard/.planning/physproof-studio/src/client/components/editor/file_tree.rs
+  - dashboard/.planning/physproof-studio/src/client/components/editor/file_tabs.rs
+  - dashboard/.planning/physproof-studio/src/client/components/editor/lsp_banner.rs
+  - dashboard/.planning/physproof-studio/src/client/components/editor/mod.rs
+  - dashboard/.planning/physproof-studio/src/client/store.rs
+  - dashboard/.planning/physproof-studio/src/client/components/mod.rs
+  - dashboard/.planning/physproof-studio/src/client/components/layout.rs
+  - dashboard/.planning/physproof-studio/src/client/components/sidebar.rs
+  - dashboard/.planning/physproof-studio/src/client/components/status_bar.rs
 findings:
   critical: 3
   warning: 5
@@ -34,104 +34,85 @@ status: issues_found
 
 # Phase 05: Code Review Report
 
-**Reviewed:** 2026-04-08T00:00:00Z
+**Reviewed:** 2026-04-09T14:30:00Z
 **Depth:** standard
 **Files Reviewed:** 20
 **Status:** issues_found
 
 ## Summary
 
-This phase implements the Lean4 editor core: a Monaco/lean4monaco JS island, wasm-bindgen bridge, Leptos UI components (editor, file tree, tabs, InfoView, LSP banner, layout), server-side Lean4 process management, an LSP WebSocket proxy, and the update loop. The overall architecture is sound and well-structured. Three critical issues were found: a hardcoded `ws://` URL that breaks TLS deployments and exposes path info to clients, an unguarded stdout takeover that breaks the shared-process design under concurrent connections, and a Content-Length-based DoS vector in the LSP message reader. Five warnings address logic bugs and correctness issues. Four informational items note code smells and improvement opportunities.
+Phase 05 implements the Lean4 editor core for PhysProof Studio: a Monaco/lean4monaco JS island with IIFE bridge, wasm-bindgen interop from Leptos, server-side Lean4 process lifecycle management with memory watchdog, a WebSocket-to-stdio LSP proxy, and the supporting UI components (file tree, tab bar, InfoView panel, LSP status banner, layout integration, status bar extensions). The architecture is well-designed with clear module boundaries and good documentation.
+
+Three critical issues were found: a hardcoded `ws://localhost:8080` URL in the WASM binary that breaks any non-localhost deployment, a shared Lean4 process design that takes stdin/stdout exclusively for the first connection and leaves subsequent connections dead, and an unbounded allocation in the LSP message reader that can OOM the server from malformed process output. Five warnings address a race condition in cross-navigation, dead diagnostics plumbing, non-adjacent tab activation on close, a shutdown-window race in the memory watchdog, and unsafe byte-offset string slicing. Four informational items cover an unused variable, signal recreation on re-render, a hardcoded magic number, and a minor redundancy in the InfoView empty state.
 
 ## Critical Issues
 
-### CR-01: Hardcoded plain-text `ws://` URL in Rust — breaks TLS and leaks origin
+### CR-01: Hardcoded `ws://localhost:8080` URL compiled into WASM binary
 
 **File:** `dashboard/.planning/physproof-studio/src/client/components/editor/editor_island.rs:79`
-
-**Issue:** The LSP WebSocket URL is hardcoded to `ws://localhost:8080/ws/lsp`. This causes two problems:
-1. Any deployment behind HTTPS silently fails — browsers block mixed-content (ws:// from https:// pages).
-2. The string is compiled into the WASM binary, so every user's browser connects back to `localhost:8080` rather than the actual serving host, meaning the editor is dead in any non-localhost deployment.
-
-**Fix:** Derive the URL from `window.location` at runtime so it works on any host and respects the current scheme:
+**Issue:** The LSP WebSocket URL is hardcoded as `ws://localhost:8080/ws/lsp`. This string is compiled into the WASM binary. In any non-localhost deployment (Docker, staging, production), the browser will attempt to connect back to `localhost:8080` instead of the actual serving host. Additionally, HTTPS pages block mixed-content `ws://` connections, so the editor LSP bridge is completely dead under TLS. The main WebSocket in `ws_client.rs:122-130` correctly derives the URL from `window.location` -- the same pattern must be used here.
+**Fix:**
 ```rust
-// In editor_island.rs — replace the hardcoded constant:
+// Replace the hardcoded constant with a runtime derivation:
 fn build_lsp_ws_url() -> String {
     if let Some(window) = web_sys::window() {
-        if let Ok(location) = window.location().href() {
-            // Replace http(s):// scheme with ws(s)://
-            let ws_scheme = if location.starts_with("https://") { "wss" } else { "ws" };
-            if let Ok(host) = window.location().host() {
-                return format!("{}://{}/ws/lsp", ws_scheme, host);
-            }
-        }
+        let location = window.location();
+        let host = location.host().unwrap_or_else(|_| "localhost:8080".into());
+        let protocol = location.protocol().unwrap_or_else(|_| "http:".into());
+        let ws_protocol = if protocol == "https:" { "wss:" } else { "ws:" };
+        return format!("{}://{}/ws/lsp", ws_protocol, host);
     }
-    // Fallback for dev only
     "ws://localhost:8080/ws/lsp".to_string()
 }
-
-// Then in the Effect:
-let ws_url = build_lsp_ws_url();
 ```
 
 ---
 
-### CR-02: Stdout is taken from the shared `LeanProcess` and never returned — second connection gets `None` stdin/stdout
+### CR-02: Shared LeanProcess stdout is taken by first connection and never returned -- second connection always fails
 
 **File:** `dashboard/.planning/physproof-studio/src/server/lsp_proxy.rs:69-97`
+**Issue:** `handle_lsp_connection` calls `guard.stdin.take()` and `guard.stdout.take()` on the globally shared `LeanProcess`. The first connection takes both handles successfully. In the cleanup block (lines 191-197), `stdin` is returned to the process, but `stdout` cannot be returned because it was moved into a `BufReader` inside the spawned `stdout_handle` task. The comment on line 196 acknowledges this: "stdout is consumed by the BufReader in the spawned task, so we cannot return it." The consequence is that any second WebSocket connection to `/ws/lsp` -- whether from a second browser tab or after the first client reconnects -- hits the `None` branch on line 85-97 and immediately disconnects with "Lean4 process stdout not available". This makes the editor a single-use connection that requires a full server restart to reconnect.
 
-**Issue:** `handle_lsp_connection` calls `guard.stdin.take()` and `guard.stdout.take()` on the globally shared `LeanProcess`. The design comment says "the process is shared across all WebSocket connections" (D-04), but the code removes stdin/stdout from the process struct for the duration of the connection. The cleanup block at line 191-196 returns `stdin` but explicitly *cannot* return `stdout` because it was moved into a `BufReader` in the spawned task. The consequence:
-
-- The **first** client successfully takes stdout and holds it for the entire session.
-- Any **second** client (or a reconnect after the first disconnects) hits the `None` stdout branch (line 85-97) and immediately disconnects, logging "Lean4 process stdout not available".
-
-This completely breaks the shared-process guarantee: only one editor session can ever use the LSP at a time.
-
-**Fix:** The canonical fix for a truly shared LSP is to use a multiplexer (fanout) pattern. Since this is clearly intended as single-session for now, the simpler safe fix is to document the single-client constraint, add a guard that rejects a second connection cleanly, and respawn stdout on reconnect by killing and re-spawning the process:
+**Fix:** Two viable approaches:
+1. **Single-session guard (immediate fix):** Add an `is_connected: bool` field to `LeanProcess`. Reject second connections cleanly with a user-visible error message. On disconnect, kill and respawn the process so stdout is fresh for the next connection.
+2. **Multiplexed stdout (proper fix):** Instead of taking stdout, spawn the stdout reader once at process creation time and use a broadcast channel to fan out LSP responses to all connected clients.
 
 ```rust
-// In LeanProcess, add a flag:
-is_connected: bool,
+// Approach 1 -- in LeanProcess:
+pub is_connected: bool,
 
 // In handle_lsp_connection, before taking stdin/stdout:
 {
-    let mut guard = process.lock().await;
+    let guard = process.lock().await;
     if guard.is_connected {
-        log::warn!("Second LSP client attempted to connect; rejecting (single-session limit)");
+        log::warn!("LSP already connected; rejecting second client");
+        lean_process::decrement_ref_count(&process).await;
+        let _ = socket.send(Message::Close(None)).await;
         return;
     }
-    guard.is_connected = true;
 }
 
-// In cleanup, reset the flag and respawn if stdout is gone:
-{
-    let mut guard = process.lock().await;
-    guard.stdin = Some(stdin);
-    guard.is_connected = false;
-    // stdout is consumed; respawn on next connect via get_or_spawn
-}
-// Reset the OnceCell isn't possible with OnceCell; use a Mutex<Option<LeanProcess>> instead.
+// After cleanup, trigger respawn on next connection:
+// Replace OnceCell with Mutex<Option<...>> to allow re-initialization.
 ```
-
-A longer-term fix replaces `OnceCell<Arc<Mutex<LeanProcess>>>` with `Arc<Mutex<Option<LeanProcess>>>` so the process can be torn down and re-created on reconnect.
 
 ---
 
-### CR-03: `read_lsp_message` allocates a `vec![0u8; length]` without an upper bound — OOM / DoS
+### CR-03: Unbounded allocation in `read_lsp_message` from `Content-Length` header
 
-**File:** `dashboard/.planning/physproof-studio/src/server/lsp_proxy.rs:241-245`
+**File:** `dashboard/.planning/physproof-studio/src/server/lsp_proxy.rs:244-246`
+**Issue:** The function parses `Content-Length` from Lean4's stdout and allocates `vec![0u8; length]` with no upper bound (line 244). A crashing or misbehaving Lean4 process could produce corrupted output where a garbage byte sequence parses as an enormous `Content-Length`. The server would attempt to allocate gigabytes of memory, causing an OOM that kills the entire server process. The WebSocket side has a 10MB limit (T-05-02, line 28), but the stdout reader has no equivalent guard.
 
-**Issue:** The LSP message reader parses `Content-Length` from Lean4's stdout and allocates a buffer of exactly that size with no maximum. A malformed or compromised Lean4 process could emit a header like `Content-Length: 10737418240` (10 GB), causing the server to attempt a 10 GB allocation before any data is read. While the threat surface is limited (this reads from a trusted child process's stdout), it can still cause server OOM from a misbehaving or crashing Lean4 process producing garbage output.
-
-**Fix:** Add a sanity cap before allocating:
+**Fix:**
 ```rust
 const MAX_LSP_MESSAGE_SIZE: usize = 50 * 1024 * 1024; // 50 MB
 
 let length = content_length.ok_or("No Content-Length header in LSP message")?;
 if length > MAX_LSP_MESSAGE_SIZE {
     return Err(format!(
-        "LSP Content-Length {} exceeds 50MB limit; possible corrupted output",
-        length
+        "LSP Content-Length {} exceeds {}MB limit",
+        length,
+        MAX_LSP_MESSAGE_SIZE / (1024 * 1024),
     ).into());
 }
 let mut body = vec![0u8; length];
@@ -141,60 +122,55 @@ let mut body = vec![0u8; length];
 
 ## Warnings
 
-### WR-01: `setCursorPosition` called before `openFile` resolves — race condition causes cursor jump to wrong position
+### WR-01: Navigation target calls `set_cursor_position` before `open_file` resolves -- race condition
 
-**File:** `dashboard/.planning/physproof-studio/src/client/components/editor/editor_island.rs:154-161`
+**File:** `dashboard/.planning/physproof-studio/src/client/components/editor/editor_island.rs:149-162`
+**Issue:** The navigation Effect spawns `open_file` asynchronously (line 154-157) then immediately calls `set_cursor_position(line, 0)` synchronously (line 158). `open_file` is async: it awaits `leanMonaco.whenReady` then `currentEditor.start(...)` (JS lines 137-142). `set_cursor_position` runs immediately against the old `currentEditor` that is about to be disposed by the async `openFile`. The cursor jump either does nothing (editor disposed) or targets the wrong file.
 
-**Issue:** The navigation target effect (line 149-162) spawns `open_file` asynchronously but calls `set_cursor_position` synchronously immediately after spawning. `open_file` is an `async fn` that awaits `leanMonaco.whenReady` and `currentEditor.start(...)`. `set_cursor_position` runs on the JS side synchronously against `currentEditor`, which has not yet been replaced. The cursor jump either silently does nothing (old editor has wrong content) or jumps to the correct line in the old file before the new one loads.
-
-**Fix:** Move `set_cursor_position` into the async block after `open_file` resolves:
+**Fix:**
 ```rust
-wasm_bindgen_futures::spawn_local(async move {
-    open_file(&path_clone, "").await;
-    set_cursor_position(line, 0); // Now runs after file is loaded
+Effect::new(move |_| {
+    let target = nav_target.get();
+    if let Some((path, line)) = target {
+        let path_clone = path.clone();
+        wasm_bindgen_futures::spawn_local(async move {
+            open_file(&path_clone, "").await;
+            set_cursor_position(line, 0); // After file is loaded
+        });
+        nav_target.set(None);
+    }
 });
-// Remove the synchronous set_cursor_position call outside the async block
 ```
 
 ---
 
-### WR-02: `onDiagnosticsCb` is registered but never called — diagnostics feature is silently dead
+### WR-02: `onDiagnosticsCb` is registered but never invoked -- dead callback chain
 
-**File:** `dashboard/.planning/physproof-studio/js/editor-island.js:13, 246-251`
+**File:** `dashboard/.planning/physproof-studio/js/editor-island.js:14, 246-251`
+**Issue:** The `registerCallbacks` function stores `onDiagnostics` in `onDiagnosticsCb` (line 250). The Rust side registers a callback that logs "Editor diagnostics received" (editor_island.rs:124-127). However, nowhere in `editor-island.js` is `onDiagnosticsCb` ever called. The `openFile` function wires up `onContentChangeCb` (line 160), `onSaveCb` (line 169), and `onCursorChangeCb` (line 186), but diagnostics are not connected to any lean4monaco event. This means the diagnostics callback is dead code on both the Rust and JS sides, and the system cannot relay Lean4 diagnostic information to the UI.
 
-**Issue:** `onDiagnosticsCb` is stored in module state (line 13), registered via `registerCallbacks` (line 250), and cleared on `dispose` (line 240). However, nothing in the `openFile` function — or anywhere else in the file — ever calls `onDiagnosticsCb(...)`. The lean4monaco library exposes diagnostic events but the hook is never wired up. The Rust side registers a callback (editor_island.rs:124-127) that logs "Editor diagnostics received" — but this log will never appear.
-
-This is a dead code path that silently misrepresents the system's capabilities (the LSP banner only reflects manual LSP status, not actual diagnostics from Lean4).
-
-**Fix:** Wire up the lean4monaco diagnostics event. Add to `openFile` after editor options are set:
+**Fix:** Wire up lean4monaco's diagnostic event in `openFile`:
 ```javascript
-// Register diagnostics listener (lean4monaco API -- check actual event name)
-if (leanMonaco && leanMonaco.onDiagnostics) {
-    leanMonaco.onDiagnostics((diags) => {
-        if (onDiagnosticsCb) onDiagnosticsCb(diags);
+// After registering cursor/content listeners:
+if (leanMonaco && leanMonaco.onDiagnosticsChange) {
+    leanMonaco.onDiagnosticsChange((diagnostics) => {
+        if (onDiagnosticsCb) onDiagnosticsCb(diagnostics);
     });
 }
 ```
 
 ---
 
-### WR-03: Closing the active tab reads stale `open_files` after mutation
+### WR-03: Tab close selects leftmost tab instead of adjacent tab
 
-**File:** `dashboard/.planning/physproof-studio/src/client/components/editor/file_tabs.rs:54-73`
+**File:** `dashboard/.planning/physproof-studio/src/client/components/editor/file_tabs.rs:61-71`
+**Issue:** When closing the active tab, the code calls `remaining.first()` (line 63) to pick the next active tab. This always selects the leftmost remaining tab regardless of which tab was closed. Standard IDE behavior is to select the adjacent tab (the one to the right, or if none, the one to the left). If a user has files A, B, C, D open with C active and closes C, they expect D (or B) to activate, not A.
 
-**Issue:** In `on_close_click`, the code:
-1. Calls `open_files.update(|files| files.retain(...))` — removes the closed file (line 57-59)
-2. Then reads `open_files.get_untracked()` to find the next tab to activate (line 63)
-
-In Leptos reactive semantics, `update` is synchronous, so `get_untracked()` on line 63 correctly reads the post-mutation state. However, the subsequent `active_file.set(Some(next_path.clone()))` on line 65 triggers a reactive update, and `editor_island::open_file` is spawned for `next_path`. If `next_path` is not in `open_files` at that moment (impossible given the logic) or if the user rapidly closes multiple tabs during the async `openFile` call, the async `openFile` for the activated tab may race against further close events. The deeper issue is that `open_files.get_untracked()` on line 63 is called outside the `update` closure (line 57), meaning two separate reactive writes occur — `.update(retain)` then `.set(Some(...))` — which could cause a double render.
-
-More critically, the `remaining.first()` on line 63 picks the *new* first file, which may not be the visually adjacent tab the user expects (e.g., if the active tab was in the middle).
-
-**Fix:** Pick the tab adjacent to the one being closed, not the first remaining:
+**Fix:**
 ```rust
-// Before the update, find the index of the closing path
-let files_before = open_files.get_untracked();
-let closing_idx = files_before.iter().position(|f| f.path == closing_path);
+// Before the retain, find the position of the closing tab
+let files_snapshot = open_files.get_untracked();
+let closing_idx = files_snapshot.iter().position(|f| f.path == closing_path);
 
 open_files.update(|files| {
     files.retain(|f| f.path != closing_path);
@@ -218,118 +194,104 @@ if active_file.get_untracked().as_deref() == Some(closing_path.as_str()) {
 
 ---
 
-### WR-04: LSP proxy drops the write-lock on `project_data` during a `5s` blocking sleep — starves all other readers
+### WR-04: Memory watchdog shutdown window allows new connections to a dying process
 
-**File:** `dashboard/.planning/physproof-studio/src/server/lean_process.rs:251-259`
+**File:** `dashboard/.planning/physproof-studio/src/server/lean_process.rs:237-280`
+**Issue:** When the watchdog detects an RSS breach, it sends the LSP `shutdown` message (lines 238-250), then sleeps for 5 seconds (line 254), then kills the process (lines 257-259). During that 5-second window, the process lock is released, so any new WebSocket connection arriving at `get_or_spawn_lean_process` will see a valid process (the `OnceCell` is initialized), increment `ref_count`, take `stdin`/`stdout`, and attempt to communicate with a process that is mid-shutdown. Messages sent to it will be lost or produce errors.
 
-**Issue:** In `memory_watchdog`, the code at lines 238-250 acquires `process.lock().await` to send the shutdown message (releasing it at end of block), then calls `tokio::time::sleep(Duration::from_secs(5)).await` (line 254), then re-acquires the lock to kill the process (line 257-259). This is actually correctly implemented — the lock is released before the sleep. However, during those 5 seconds the Lean4 process is shutting down while the `stdin`/`stdout` are still in `guard.stdin`/`guard.stdout`, and any LSP WebSocket connection that calls `get_or_spawn_lean_process` during that window will successfully increment `ref_count` and immediately try to take `stdin`/`stdout`, getting valid handles to a process that is mid-shutdown.
-
-**Fix:** Set a `shutting_down: bool` flag in `LeanProcess` before the sleep and check it in `get_or_spawn_lean_process`:
+**Fix:** Add a `shutting_down` flag to `LeanProcess` and check it before taking handles:
 ```rust
-// In LeanProcess:
+// In LeanProcess struct:
 shutting_down: bool,
 
-// In watchdog, before the sleep:
+// In watchdog, before sending shutdown:
 {
     let mut guard = process.lock().await;
     guard.shutting_down = true;
-    // send shutdown msg ...
+    if let Some(ref mut stdin) = guard.stdin {
+        // send shutdown ...
+    }
 }
 
-// In handle_lsp_connection:
-{
-    let guard = process.lock().await;
-    if guard.shutting_down {
-        log::warn!("LSP process is shutting down, rejecting connection");
-        lean_process::decrement_ref_count(&process).await;
-        return;
-    }
+// In handle_lsp_connection, after acquiring the lock:
+if guard.shutting_down {
+    log::warn!("Lean4 process is shutting down, cannot connect");
+    lean_process::decrement_ref_count(&process).await;
+    return;
 }
 ```
 
 ---
 
-### WR-05: `transform_uris_to_server` uses byte-offset slicing on a `&str` that may contain multi-byte UTF-8
+### WR-05: URI transformation uses byte-offset slicing that panics on non-ASCII project paths
 
 **File:** `dashboard/.planning/physproof-studio/src/server/lsp_proxy.rs:305-308`
+**Issue:** The URI replacement at line 306 slices with `&s[from_prefix.len()..]`. While the current prefix `"file:///project/"` is pure ASCII (so `from_prefix.len()` is a valid UTF-8 byte offset), the `server_prefix` is derived from the project root path. If the project is located at a path containing non-ASCII characters (e.g., `/home/muller/projet`), the `server_prefix` would contain multi-byte UTF-8 characters. `from_prefix.len()` returns byte count, not character count. If used as a slice offset on a string where that byte position falls within a multi-byte character, Rust panics at runtime.
 
-**Issue:** The URI replacement at line 306-308 slices the string with `&s[from_prefix.len()..]`. `from_prefix` is always ASCII (`"file:///project/"` etc.), so `from_prefix.len()` is a valid byte offset. However, if `from_prefix` ever contained non-ASCII characters (e.g., a project path with Unicode), this would panic with a byte-boundary error. While the current prefixes are ASCII-safe, this is a latent correctness issue that will cause a panic if the project is ever located in a path with non-ASCII characters (e.g., `/home/müller/project`).
-
-**Fix:** Use `strip_prefix` directly on the String to avoid manual offset arithmetic:
+**Fix:** Use `strip_prefix` which is both safe and more idiomatic:
 ```rust
 if let Some(rest) = s.strip_prefix(from_prefix) {
     *s = format!("{}{}", to_prefix, rest);
 }
 ```
-This is both safer (no byte-offset slicing) and more readable. The `starts_with` check on line 305 is then redundant and can be removed.
 
 ---
 
 ## Info
 
-### IN-01: `_lsp_status` signal is read but unused in `EditorIsland` — LspStatus is never updated from the server
+### IN-01: Unused `lsp_status` variable in `EditorIsland`
 
 **File:** `dashboard/.planning/physproof-studio/src/client/components/editor/editor_island.rs:65`
-
-**Issue:** `_lsp_status` is extracted from context with a leading underscore (indicating intentionally unused), but no code anywhere in the editor components updates `EditorLspStatus` based on `WsMessage::LspRestarting` or `WsMessage::LspConnected` from the server's WebSocket. The LSP banner and status bar both read `EditorLspStatus`, but it is initialized to `LspStatus::Connecting` (store.rs:242) and never changes, so the banner will never show and the status bar will always read "Connecting to Lean4 LSP...".
-
-**Fix:** In the WebSocket message handler (wherever `WsMessage` is deserialized on the client side), add arms for `lsp_restarting` and `lsp_connected` that update `EditorLspStatus`. Also wire up lean4monaco's connection lifecycle callbacks in `initEditor` to update the signal.
+**Issue:** `lsp_status` is extracted from context on line 65 but is never referenced anywhere in the component. It is not used in any Effect, closure, or view. This is dead code that adds a context dependency for no reason.
+**Fix:** Remove the unused binding: `// let lsp_status = expect_context::<EditorLspStatus>().0;`
 
 ---
 
-### IN-02: `build_project_tree` creates `RwSignal`s during a non-reactive context — potential Leptos signal leak
+### IN-02: `build_project_tree` recreates `RwSignal`s on every re-render, losing expand/collapse state
 
-**File:** `dashboard/.planning/physproof-studio/src/client/components/editor/file_tree.rs:36, 43`
+**File:** `dashboard/.planning/physproof-studio/src/client/components/editor/file_tree.rs:84`
+**Issue:** `build_project_tree()` is called in the body of the `FileTree` component (line 84). Each `FileTreeEntry::Directory` creates a fresh `RwSignal::new(true)` for its `expanded` field. When the user switches away from the Editor tab and back, the `Sidebar` component conditionally renders `<FileTree />` (sidebar.rs:38), causing `build_project_tree` to run again and create new signals -- resetting all expand/collapse state to the defaults.
 
-**Issue:** `build_project_tree()` is called from `FileTree`'s body (line 84), which is a reactive component. The function creates `RwSignal::new(true)` for each directory's `expanded` state (lines 36, 43). Leptos signals created inside a `view!` body rather than via a stable `create_rw_signal` / `RwSignal::new` at the component root are recreated on every render. Because `FileTree` can re-render when `active_tab` changes (sidebar.rs:35), `build_project_tree()` will be called again each time the Editor tab is activated, creating fresh signals with `expanded: true`, discarding the user's expand/collapse state.
-
-**Fix:** Move `build_project_tree()` call to before the `view!` macro at the component root level and store the tree in a signal or `StoredValue` so it survives re-renders:
+**Fix:** Use `StoredValue` or a stable signal to persist the tree across re-renders:
 ```rust
 #[component]
 pub fn FileTree() -> impl IntoView {
-    // Build tree once per component lifetime (not per render)
-    let tree = store_value(build_project_tree());
-
-    view! {
-        <div ...>
-            {tree.get_value().into_iter().map(|entry| ...)}
-        </div>
-    }
+    let tree = StoredValue::new(build_project_tree());
+    // ...
 }
 ```
 
 ---
 
-### IN-03: `status_bar.rs` hardcodes "/4 files parsed" — stale magic number
+### IN-03: Magic number "/4 files parsed" in status bar
 
 **File:** `dashboard/.planning/physproof-studio/src/client/components/status_bar.rs:67`
+**Issue:** The denominator `4` in `format!("{}/4 files parsed", files_parsed.get())` is a hardcoded magic number. If the number of DB files changes, this value becomes silently incorrect. The actual count should be derived from the server-side data or defined as a named constant.
 
-**Issue:** The status bar renders `format!("{}/4 files parsed", files_parsed.get())`. The `4` is a hardcoded magic number that will silently become incorrect as the project adds or removes Lean files. If the DB file count changes, the denominator will be wrong.
-
-**Fix:** Either derive the total from the DB, or at minimum extract it as a named constant:
+**Fix:** Extract to a constant or derive from data:
 ```rust
-// In store.rs or a constants module:
-pub const PROJECT_FILE_COUNT: u32 = 4;
-
-// In status_bar.rs:
-format!("{}/{} files parsed", files_parsed.get(), crate::client::store::PROJECT_FILE_COUNT)
+const EXPECTED_DB_FILES: u32 = 4;
+format!("{}/{} files parsed", files_parsed.get(), EXPECTED_DB_FILES)
 ```
 
 ---
 
-### IN-04: `graph-island.bundle.js` loaded without `defer` — blocks HTML parsing
+### IN-04: InfoView shows identical text for Connected and Disconnected/Failed states
 
-**File:** `dashboard/.planning/physproof-studio/index.html:10`
+**File:** `dashboard/.planning/physproof-studio/src/client/components/editor/infoview_island.rs:33-49`
+**Issue:** The `Connected` arm (lines 34-37) and the `Disconnected | Failed` arm (lines 39-42) both render the identical string "Move cursor to a tactic to see goals". The user cannot distinguish between a working LSP connection and a failed one from the InfoView panel alone. While the LSP banner and status bar provide separate indicators, the InfoView itself should show a more informative message when the LSP is down.
 
-**Issue:** The first script tag `<script src="/js/dist/graph-island.bundle.js">` has no `defer` or `async` attribute, while the other two bundles use `defer`. A large JS bundle loaded without `defer` blocks HTML parsing until the script is downloaded and executed. The WASM Trunk build already handles load ordering, but the non-deferred script will delay the time-to-first-paint.
-
-**Fix:** Add `defer` to match the other script tags:
-```html
-<script defer src="/js/dist/graph-island.bundle.js"></script>
+**Fix:** Differentiate the Disconnected/Failed message:
+```rust
+LspStatus::Disconnected | LspStatus::Failed => view! {
+    <p class="text-text-muted text-[13px] font-normal leading-normal">
+        "LSP not connected -- goals unavailable"
+    </p>
+}.into_any(),
 ```
 
 ---
 
-_Reviewed: 2026-04-08T00:00:00Z_
+_Reviewed: 2026-04-09T14:30:00Z_
 _Reviewer: Claude (gsd-code-reviewer)_
 _Depth: standard_
