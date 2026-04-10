@@ -3638,12 +3638,12 @@ function _renderGraphInner(graphEl) {
     }
     svg += '<text x="'+(px+nw/2-6)+'" y="'+(py+nh/2-5)+'" font-size="7" style="fill:'+bottomColor+'" text-anchor="end"'
       + ' font-weight="'+(isProven || isAxiomatized ? '700' : '400')+'"'
-      + ' font-family="\'JetBrains Mono\', monospace">'+bottomRight+'</text>';
+      + ' font-family="\\'JetBrains Mono\\', monospace">'+bottomRight+'</text>';
 
     var diffLabel = {millennium:"\u2605\u2605\u2605\u2605\u2605", "very-hard":"\u2605\u2605\u2605\u2605", hard:"\u2605\u2605\u2605", medium:"\u2605\u2605", easy:"\u2605"};
     var starColor = isAudit ? 'var(--node-stroke-audit)' : (isProvenNode && n.phase === 8) ? '#3d2e00' : 'var(--text4)';
     svg += '<text x="'+(px-nw/2+10)+'" y="'+(py+nh/2-5)+'" font-size="6.5" style="fill:'+starColor+'"'
-      + ' font-family="\'JetBrains Mono\', monospace">'+(diffLabel[n.difficulty] || "\u2605")+'</text>';
+      + ' font-family="\\'JetBrains Mono\\', monospace">'+(diffLabel[n.difficulty] || "\u2605")+'</text>';
 
     // Experimental evidence text lines (middle area of taller card)
     // Merge bundled dataset grounding + @experiment validation from node body
@@ -3668,12 +3668,12 @@ function _renderGraphInner(graphEl) {
         var evIcon = ev.status === 'proved' ? '\u2713' : ev.status === 'validated' ? '\u2714' : ev.status === 'formalized' ? '\u2611' : '\u25cb';
         var evFill = ev.status === 'proved' ? 'var(--success-text)' : ev.status === 'validated' ? 'var(--cyan)' : 'var(--text-dim)';
         svg += '<text x="'+evTextX+'" y="'+(evStartY + gi * 11)+'" font-size="8" font-weight="500" style="fill:'+evFill+'"'
-          + ' font-family="\'JetBrains Mono\', monospace">'
+          + ' font-family="\\'JetBrains Mono\\', monospace">'
           + evIcon + ' ' + esc(evName) + '</text>';
       });
       if (evItems.length > evMaxLines) {
         svg += '<text x="'+evTextX+'" y="'+(evStartY + evMaxLines * 11)+'" font-size="7" style="fill:var(--text2);opacity:0.7"'
-          + ' font-family="\'JetBrains Mono\', monospace">+' + (evItems.length - evMaxLines) + ' more</text>';
+          + ' font-family="\\'JetBrains Mono\\', monospace">+' + (evItems.length - evMaxLines) + ' more</text>';
       }
     } else if (!isAudit) {
       // Fallback: show description or file path so cards are not blank
@@ -3701,13 +3701,13 @@ function _renderGraphInner(graphEl) {
         descLines.forEach(function(dl, di) {
           if (dl.length > descMaxChars + 2) dl = dl.substring(0, descMaxChars) + '\u2026';
           svg += '<text x="'+evTextX+'" y="'+(midY + di * 10)+'" font-size="7.5" style="fill:var(--text3);opacity:0.7"'
-            + ' font-family="\'JetBrains Mono\', monospace">' + esc(dl) + '</text>';
+            + ' font-family="\\'JetBrains Mono\\', monospace">' + esc(dl) + '</text>';
         });
       } else if (fileText) {
         // Show file path as last resort
         var shortFile = fileText.length > descMaxChars + 2 ? '\u2026' + fileText.slice(-(descMaxChars)) : fileText;
         svg += '<text x="'+evTextX+'" y="'+midY+'" font-size="7" style="fill:var(--text4);opacity:0.5"'
-          + ' font-family="\'JetBrains Mono\', monospace">' + esc(shortFile) + '</text>';
+          + ' font-family="\\'JetBrains Mono\\', monospace">' + esc(shortFile) + '</text>';
       }
     }
 
@@ -3733,7 +3733,7 @@ function _renderGraphInner(graphEl) {
       var depText = depParts.join('  ');
       var depColor = depBlocks.some(function(bid) { return !!{ym_mass_gap:1,digital_physics:1,grand_unification:1,pregeometry_target:1}[bid]; }) ? 'var(--coral)' : 'var(--text2)';
       svg += '<text x="'+(px-nw/2+6)+'" y="'+depInfoY+'" font-size="8" font-weight="600" style="fill:'+depColor+'"'
-        + ' font-family="\'JetBrains Mono\', monospace">' + depText + '</text>';
+        + ' font-family="\\'JetBrains Mono\\', monospace">' + depText + '</text>';
     }
     // Last-touched session number + total attempts
     var lastSession = 0, totalAttempts = 0;
@@ -3756,7 +3756,7 @@ function _renderGraphInner(graphEl) {
       var attemptLabel = totalAttempts > 0 ? totalAttempts + 'a' : '';
       var sep = (sessionLabel && attemptLabel) ? ' ' : '';
       svg += '<text x="'+(px+nw/2-6)+'" y="'+depInfoY+'" font-size="8" font-weight="600" style="fill:var(--text2)" text-anchor="end"'
-        + ' font-family="\'JetBrains Mono\', monospace">' + sessionLabel + sep + attemptLabel + '</text>';
+        + ' font-family="\\'JetBrains Mono\\', monospace">' + sessionLabel + sep + attemptLabel + '</text>';
     }
 
     // Audit integrity labels (top-right corner) — split into proof + axiom
@@ -3766,17 +3766,17 @@ function _renderGraphInner(graphEl) {
       var ahColor = n.axiom_health < 26 ? 'var(--red)' : n.axiom_health < 51 ? 'var(--warning-text)' : n.axiom_health < 76 ? 'var(--amber)' : n.axiom_health < 91 ? 'var(--cyan)' : 'var(--text3)';
       if (n.proof_integrity < 100) {
         svg += '<text x="'+(px+nw/2-4)+'" y="'+(py-nh/2+10)+'" font-size="6.5" font-weight="600" style="fill:'+piColor+'" text-anchor="end"'
-          + ' font-family="\'JetBrains Mono\', monospace">prf ' + n.proof_integrity + '%</text>';
+          + ' font-family="\\'JetBrains Mono\\', monospace">prf ' + n.proof_integrity + '%</text>';
       }
       if (n.axiom_health < 100) {
         svg += '<text x="'+(px+nw/2-4)+'" y="'+(py-nh/2+18)+'" font-size="6.5" font-weight="600" style="fill:'+ahColor+'" text-anchor="end"'
-          + ' font-family="\'JetBrains Mono\', monospace">axm ' + n.axiom_health + '%</text>';
+          + ' font-family="\\'JetBrains Mono\\', monospace">axm ' + n.axiom_health + '%</text>';
       }
     } else if (typeof n.integrity === 'number' && n.integrity < 100) {
       // Fallback: single integrity score
       var intColor = n.integrity < 26 ? 'var(--red)' : n.integrity < 51 ? 'var(--warning-text)' : n.integrity < 76 ? 'var(--amber)' : n.integrity < 91 ? 'var(--cyan)' : 'var(--text3)';
       svg += '<text x="'+(px+nw/2-4)+'" y="'+(py-nh/2+10)+'" font-size="7" font-weight="600" style="fill:'+intColor+'" text-anchor="end"'
-        + ' font-family="\'JetBrains Mono\', monospace">int ' + n.integrity + '%</text>';
+        + ' font-family="\\'JetBrains Mono\\', monospace">int ' + n.integrity + '%</text>';
     }
 
     // Tainted badge rendered above as status icon (replaces normal status dot)
