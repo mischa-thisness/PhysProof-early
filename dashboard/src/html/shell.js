@@ -493,7 +493,7 @@ var PHASE_COLORS = { 0: "var(--phase-0)", 1: "var(--phase-1)", 2: "var(--phase-2
 var PHASE_NAMES = { 0: "Primordial Computation", 1: "Foundations", 2: "Classical Gauge", 3: "Axiomatic QFT", 4: "Lattice", 5: "The Prize", 6: "Pregeometry", 7: "Computable Physics", 8: "Grand Unified Proof", 9: "Simulation" };
 var PHASE_SUBTITLES = {
   0: "BF interpreter, Turing completeness, gap detector, It from Bit",
-  1: "Unbounded operators, spectral theory, PVMs, Stone\\'s theorem",
+  1: "Unbounded operators, spectral theory, PVMs, Stone&apos;s theorem",
   2: "Fiber bundles, connections, curvature, gauge transformations, Hodge star",
   3: "Wightman axioms, Poincar\\u00e9 group, operator-valued distributions",
   4: "Lattice gauge theory, transfer matrix, cluster expansion, continuum limit",
@@ -971,7 +971,7 @@ function buildNodes(apiNodes, sorrys) {
     apiNodes.forEach(function(n) {
       var node = {};
       Object.keys(n).forEach(function(k) { node[k] = n[k]; });
-      node.file = (node.file || "").replace(/^PhysProof\\//, "");
+      node.file = (node.file || "").replace("PhysProof/", "");
       node.sorry = node.sorry || 0;
       node.status = node.status || "open";
       node.phase = node.phase || 0;
@@ -1290,8 +1290,8 @@ function inlineMd(s) {
     // Skip if inside an HTML tag attribute (between < and >)
     if (before.lastIndexOf('<') > before.lastIndexOf('>')) return m;
     // Skip if inside an <a>...</a> element (already linkified text)
-    var openA = (before.match(/<a[\\s]/g) || []).length;
-    var closeA = (before.match(/<\\/a>/g) || []).length;
+    var openA = before.split('<a ').length - 1;
+    var closeA = before.split('</a>').length - 1;
     if (openA > closeA) return m;
     var p;
     if (m.indexOf('PhysProof') === 0) {
@@ -1302,7 +1302,7 @@ function inlineMd(s) {
     } else {
       p = 'PhysProof/' + m;
     }
-    return '<a href="#" onclick="openLeanFile(\\'' + p + '\\');return false" title="View Lean source file" style="color:var(--amber);text-decoration:underline;cursor:pointer">' + m + '</a>';
+    return '<a href="#" onclick="openLeanFile(&apos;' + p + '&apos;);return false" title="View Lean source file" style="color:var(--amber);text-decoration:underline;cursor:pointer">' + m + '</a>';
   });
   return s;
 }
@@ -1312,7 +1312,11 @@ function trunc(s, n) { return s.length > n ? s.slice(0, n-1) + "\\u2026" : s; }
 // @experiment block parser + renderer for node inspection panel
 function parseExperimentBlock(bodyText) {
   // Extract /- @experiment ... -/ block from body text
-  var match = bodyText.match(/\\/- @experiment\\s*\\n([\\s\\S]*?)(?:-\\/|$)/);
+  var expStart = bodyText.indexOf('/- @experiment');
+  if (expStart < 0) return [];
+  var expBody = bodyText.substring(expStart + 14);
+  var expEnd = expBody.indexOf('-/');
+  var match = [null, expEnd >= 0 ? expBody.substring(0, expEnd).trim() : expBody.trim()];
   if (!match) return [];
   var raw = match[1];
   var experiments = [];
@@ -1387,7 +1391,10 @@ function renderExperimentCards(experiments) {
 }
 
 function stripExperimentBlock(bodyText) {
-  return bodyText.replace(/\\/- @experiment[\\s\\S]*?(?:-\\/|$)/, '').trim();
+  var es = bodyText.indexOf('/- @experiment');
+  if (es < 0) return bodyText.trim();
+  var ee = bodyText.indexOf('-/', es + 14);
+  return (bodyText.substring(0, es) + (ee >= 0 ? bodyText.substring(ee + 2) : '')).trim();
 }
 
 // Cached per-node @experiment data (parsed from node body)
@@ -2261,7 +2268,7 @@ function mergeApiData(sorrys) {
   if (!sorrys || !sorrys.length) return;
   var fileMap = {};
   sorrys.forEach(function(s) {
-    var f = (s.file || "").replace(/^PhysProof\\//, "");
+    var f = (s.file || "").replace("PhysProof/", "");
     var sc = s.sorry_count || 1;
     if (!fileMap[f]) fileMap[f] = { total: 0, done: 0, tokens: 0, doneTokens: 0, statuses: [], difficulties: [] };
     fileMap[f].total++;
@@ -3128,7 +3135,7 @@ function _renderGraphInner(graphEl) {
     phaseLabelsHtml += '<g class="phase-title-link" data-phase="'+b.p+'" style="cursor:pointer">';
     var titleY = b.y + (compact ? 15 : 19);
     phaseLabelsHtml += '<text x="8" y="'+titleY+'" font-size="'+phLabelFontSize+'" style="fill:'+titleColor+'"'
-      + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="600" letter-spacing="0.08em"'
+      + ' font-family="&apos;JetBrains Mono&apos;, monospace" font-weight="600" letter-spacing="0.08em"'
       + ' text-decoration="underline" text-decoration-color="'+titleColor+'" text-decoration-style="dotted">'
       + '<tspan style="fill:'+statusColor+'">'+statusIcon+'</tspan> '
       + phLabel + '</text>';
@@ -3137,7 +3144,7 @@ function _renderGraphInner(graphEl) {
     if (!compact && subtitle) {
       var subtitleX = titlePixelW + 4;
       phaseLabelsHtml += '<text x="'+subtitleX+'" y="'+titleY+'" font-size="12" style="fill:var(--text2)"'
-        + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="400">'
+        + ' font-family="&apos;JetBrains Mono&apos;, monospace" font-weight="400">'
         + subtitle + '</text>';
     }
 
@@ -3145,7 +3152,7 @@ function _renderGraphInner(graphEl) {
     if (compact && subtitle) {
       var shortSub = subtitle.length > 40 ? subtitle.substring(0, 37) + '...' : subtitle;
       phaseLabelsHtml += '<text x="8" y="'+(b.y + 28)+'" font-size="9" style="fill:var(--text2)"'
-        + ' font-family="\\'JetBrains Mono\\', monospace">'
+        + ' font-family="&apos;JetBrains Mono&apos;, monospace">'
         + shortSub + '</text>';
     }
 
@@ -3165,7 +3172,7 @@ function _renderGraphInner(graphEl) {
     var statsText = compact ? ps.done+'/'+ps.total : ps.done+'/'+ps.total+' \u00b7 '+pct+'%';
     var statsColor = b.p === 9 ? 'var(--simulation-text-muted)' : phC;
     phaseLabelsHtml += '<text x="'+(barX - 6)+'" y="'+(barY + barH + 1)+'" text-anchor="end" font-size="'+statsFontSize+'" style="fill:'+statsColor+'"'
-      + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="400">'
+      + ' font-family="&apos;JetBrains Mono&apos;, monospace" font-weight="400">'
       + statsText+'</text>';
 
     // Metrics on same line as stats, to the left of the count
@@ -3173,7 +3180,7 @@ function _renderGraphInner(graphEl) {
       var mText = metricParts.map(function(mp) { return mp.label; }).join(' \\u00b7 ');
       var mX = barX - 6 - (statsText.length * 8) - 16;
       phaseLabelsHtml += '<text x="'+mX+'" y="'+(barY + barH + 1)+'" text-anchor="end" font-size="10" style="fill:var(--text2)"'
-        + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="600">';
+        + ' font-family="&apos;JetBrains Mono&apos;, monospace" font-weight="600">';
       metricParts.forEach(function(mp, mi) {
         phaseLabelsHtml += '<tspan style="fill:'+mp.color+'">' + mp.label + '</tspan>';
         if (mi < metricParts.length - 1) phaseLabelsHtml += '<tspan style="fill:var(--text3)"> \\u00b7 </tspan>';
@@ -3283,7 +3290,7 @@ function _renderGraphInner(graphEl) {
     var sorryToNode = {};
     allSorrysDep.forEach(function(s) {
       if (!s.file || !s.name) return;
-      var sf = (s.file || '').replace(/^PhysProof\\//, '').replace(/\\.lean$/, '');
+      var sf = (s.file || '').replace("PhysProof/", "").replace(/\\.lean$/, '');
       NODES.forEach(function(n) {
         var nf = (n.file || '').replace(/\.lean$/, '');
         if (sf.indexOf(nf) >= 0 || nf.indexOf(sf) >= 0) {
@@ -3439,7 +3446,7 @@ function _renderGraphInner(graphEl) {
   // Build sorry fill ratio lookup (file -> {total, done}) for progress fill bars
   var sorryFillMap = {};
   allSorrys.forEach(function(s) {
-    var sf = (s.file || '').replace(/^PhysProof\\//, '');
+    var sf = (s.file || '').replace("PhysProof/", "");
     if (!sorryFillMap[sf]) sorryFillMap[sf] = { total: 0, done: 0 };
     var sc = s.sorry_count || 1;
     sorryFillMap[sf].total += sc;
@@ -3592,12 +3599,12 @@ function _renderGraphInner(graphEl) {
     var nodeFontSize = fontSize;
     svg += '<text x="'+textX+'" y="'+textY1+'" font-size="'+nodeFontSize+'" style="fill:'+textFill+'"'
       + ' text-anchor="'+textAnchor+'"'
-      + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="'+fontW+'">'
+      + ' font-family="&apos;JetBrains Mono&apos;, monospace" font-weight="'+fontW+'">'
       + esc(line1) + '</text>';
     if (line2) {
       svg += '<text x="'+textX+'" y="'+textY2+'" font-size="'+nodeFontSize+'" style="fill:'+textFill+';opacity:0.85"'
         + ' text-anchor="'+textAnchor+'"'
-        + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="'+fontW+'">'
+        + ' font-family="&apos;JetBrains Mono&apos;, monospace" font-weight="'+fontW+'">'
         + esc(line2) + '</text>';
     }
 
@@ -3608,11 +3615,11 @@ function _renderGraphInner(graphEl) {
       var vBottomColor = (n.status === 'done' && n.sorry === 0) ? 'var(--amber)' : 'var(--text4)';
       svg += '<text x="'+(px+nw/2-10)+'" y="'+(py+nh/2-5)+'" font-size="7" style="fill:'+vBottomColor+'" text-anchor="end"'
         + ' font-weight="'+((n.status === 'done' && n.sorry === 0) ? '700' : '400')+'"'
-        + ' font-family="\\'JetBrains Mono\\', monospace">'+vBottomRight+'</text>';
+        + ' font-family="&apos;JetBrains Mono&apos;, monospace">'+vBottomRight+'</text>';
       // Bottom-left: difficulty stars
       var vDiffLabel = {millennium:"\u2605\u2605\u2605\u2605\u2605", "very-hard":"\u2605\u2605\u2605\u2605", hard:"\u2605\u2605\u2605", medium:"\u2605\u2605", easy:"\u2605"};
       svg += '<text x="'+(px-nw/2+10)+'" y="'+(py+nh/2-5)+'" font-size="6.5" style="fill:color-mix(in srgb, var(--amber) 50%, transparent)"'
-        + ' font-family="\\'JetBrains Mono\\', monospace">'+(vDiffLabel[n.difficulty] || "\u2605")+'</text>';
+        + ' font-family="&apos;JetBrains Mono&apos;, monospace">'+(vDiffLabel[n.difficulty] || "\u2605")+'</text>';
       // Dependency info
       var depBlocks = n.blocks || [];
       var depBlockedBy = n.blockedBy || [];
@@ -3621,7 +3628,7 @@ function _renderGraphInner(graphEl) {
       if (depBlockedBy.length > 0) {
         var bLabel = depBlockedBy.length + ' \u2192';
         svg += '<text x="'+(px-nw/2+10)+'" y="'+vDepInfoY+'" font-size="8" font-weight="600" style="fill:color-mix(in srgb, var(--amber) 60%, transparent)"'
-          + ' font-family="\\'JetBrains Mono\\', monospace">'+bLabel+'</text>';
+          + ' font-family="&apos;JetBrains Mono&apos;, monospace">'+bLabel+'</text>';
       }
       if (depBlocks.length > 0) {
         var unblocksMilestone = null;
@@ -3629,7 +3636,7 @@ function _renderGraphInner(graphEl) {
         var uLabel = unblocksMilestone ? '\u2192 ' + unblocksMilestone : '\u2192 ' + depBlocks.length;
         var uColor = unblocksMilestone ? 'var(--coral)' : 'var(--text2)';
         svg += '<text x="'+(px+nw/2-10)+'" y="'+vDepInfoY+'" font-size="8" font-weight="600" style="fill:'+uColor+'" text-anchor="end"'
-          + ' font-family="\\'JetBrains Mono\\', monospace">'+uLabel+'</text>';
+          + ' font-family="&apos;JetBrains Mono&apos;, monospace">'+uLabel+'</text>';
       }
       // @experiment validation entries on validation node cards
       var vExps = getNodeExperiments(n);
@@ -3645,12 +3652,12 @@ function _renderGraphInner(graphEl) {
           var evIcon = e.pass === true ? '\\u2714' : '\\u25cb';
           var evFill = e.pass === true ? 'var(--green)' : 'var(--text-dim)';
           svg += '<text x="'+vEvX+'" y="'+(vEvY + ei * 10)+'" font-size="7.5" font-weight="500" style="fill:'+evFill+'"'
-            + ' font-family="\\'JetBrains Mono\\', monospace">'
+            + ' font-family="&apos;JetBrains Mono&apos;, monospace">'
             + evIcon + ' ' + esc(evName) + '</text>';
         });
         if (vExps.length > vEvMax) {
           svg += '<text x="'+vEvX+'" y="'+(vEvY + vEvMax * 10)+'" font-size="7" style="fill:var(--text2);opacity:0.7"'
-            + ' font-family="\\'JetBrains Mono\\', monospace">+' + (vExps.length - vEvMax) + ' more</text>';
+            + ' font-family="&apos;JetBrains Mono&apos;, monospace">+' + (vExps.length - vEvMax) + ' more</text>';
         }
       }
       svg += '</g>';
@@ -3700,12 +3707,12 @@ function _renderGraphInner(graphEl) {
     }
     svg += '<text x="'+(px+nw/2-6)+'" y="'+(py+nh/2-5)+'" font-size="7" style="fill:'+bottomColor+'" text-anchor="end"'
       + ' font-weight="'+(isProven || isAxiomatized ? '700' : '400')+'"'
-      + ' font-family="\\'JetBrains Mono\\', monospace">'+bottomRight+'</text>';
+      + ' font-family="&apos;JetBrains Mono&apos;, monospace">'+bottomRight+'</text>';
 
     var diffLabel = {millennium:"\u2605\u2605\u2605\u2605\u2605", "very-hard":"\u2605\u2605\u2605\u2605", hard:"\u2605\u2605\u2605", medium:"\u2605\u2605", easy:"\u2605"};
     var starColor = isAudit ? 'var(--node-stroke-audit)' : (isProvenNode && n.phase === 8) ? '#3d2e00' : 'var(--text4)';
     svg += '<text x="'+(px-nw/2+10)+'" y="'+(py+nh/2-5)+'" font-size="6.5" style="fill:'+starColor+'"'
-      + ' font-family="\\'JetBrains Mono\\', monospace">'+(diffLabel[n.difficulty] || "\u2605")+'</text>';
+      + ' font-family="&apos;JetBrains Mono&apos;, monospace">'+(diffLabel[n.difficulty] || "\u2605")+'</text>';
 
     // Experimental evidence text lines (middle area of taller card)
     // Merge bundled dataset grounding + @experiment validation from node body
@@ -3730,17 +3737,17 @@ function _renderGraphInner(graphEl) {
         var evIcon = ev.status === 'proved' ? '\u2713' : ev.status === 'validated' ? '\u2714' : ev.status === 'formalized' ? '\u2611' : '\u25cb';
         var evFill = ev.status === 'proved' ? 'var(--success-text)' : ev.status === 'validated' ? 'var(--cyan)' : 'var(--text-dim)';
         svg += '<text x="'+evTextX+'" y="'+(evStartY + gi * 11)+'" font-size="8" font-weight="500" style="fill:'+evFill+'"'
-          + ' font-family="\\'JetBrains Mono\\', monospace">'
+          + ' font-family="&apos;JetBrains Mono&apos;, monospace">'
           + evIcon + ' ' + esc(evName) + '</text>';
       });
       if (evItems.length > evMaxLines) {
         svg += '<text x="'+evTextX+'" y="'+(evStartY + evMaxLines * 11)+'" font-size="7" style="fill:var(--text2);opacity:0.7"'
-          + ' font-family="\\'JetBrains Mono\\', monospace">+' + (evItems.length - evMaxLines) + ' more</text>';
+          + ' font-family="&apos;JetBrains Mono&apos;, monospace">+' + (evItems.length - evMaxLines) + ' more</text>';
       }
     } else if (!isAudit) {
       // Fallback: show description or file path so cards are not blank
       var descText = n.desc || n.description || '';
-      var fileText = (n.file || '').replace(/\.lean$/, '').replace(/\//g, '/');
+      var fileText = (n.file || '').replace('.lean', '');
       var descMaxChars = compact ? 14 : 18;
       var midY = evStartY;
       if (descText) {
@@ -3763,13 +3770,13 @@ function _renderGraphInner(graphEl) {
         descLines.forEach(function(dl, di) {
           if (dl.length > descMaxChars + 2) dl = dl.substring(0, descMaxChars) + '\u2026';
           svg += '<text x="'+evTextX+'" y="'+(midY + di * 10)+'" font-size="7.5" style="fill:var(--text3);opacity:0.7"'
-            + ' font-family="\\'JetBrains Mono\\', monospace">' + esc(dl) + '</text>';
+            + ' font-family="&apos;JetBrains Mono&apos;, monospace">' + esc(dl) + '</text>';
         });
       } else if (fileText) {
         // Show file path as last resort
         var shortFile = fileText.length > descMaxChars + 2 ? '\u2026' + fileText.slice(-(descMaxChars)) : fileText;
         svg += '<text x="'+evTextX+'" y="'+midY+'" font-size="7" style="fill:var(--text4);opacity:0.5"'
-          + ' font-family="\\'JetBrains Mono\\', monospace">' + esc(shortFile) + '</text>';
+          + ' font-family="&apos;JetBrains Mono&apos;, monospace">' + esc(shortFile) + '</text>';
       }
     }
 
@@ -3795,7 +3802,7 @@ function _renderGraphInner(graphEl) {
       var depText = depParts.join('  ');
       var depColor = depBlocks.some(function(bid) { return !!{ym_mass_gap:1,digital_physics:1,grand_unification:1,pregeometry_target:1}[bid]; }) ? 'var(--coral)' : 'var(--text2)';
       svg += '<text x="'+(px-nw/2+6)+'" y="'+depInfoY+'" font-size="8" font-weight="600" style="fill:'+depColor+'"'
-        + ' font-family="\\'JetBrains Mono\\', monospace">' + depText + '</text>';
+        + ' font-family="&apos;JetBrains Mono&apos;, monospace">' + depText + '</text>';
     }
     // Last-touched session number + total attempts
     var lastSession = 0, totalAttempts = 0;
@@ -3818,7 +3825,7 @@ function _renderGraphInner(graphEl) {
       var attemptLabel = totalAttempts > 0 ? totalAttempts + 'a' : '';
       var sep = (sessionLabel && attemptLabel) ? ' ' : '';
       svg += '<text x="'+(px+nw/2-6)+'" y="'+depInfoY+'" font-size="8" font-weight="600" style="fill:var(--text2)" text-anchor="end"'
-        + ' font-family="\\'JetBrains Mono\\', monospace">' + sessionLabel + sep + attemptLabel + '</text>';
+        + ' font-family="&apos;JetBrains Mono&apos;, monospace">' + sessionLabel + sep + attemptLabel + '</text>';
     }
 
     // Audit integrity labels (top-right corner) — split into proof + axiom
@@ -3828,17 +3835,17 @@ function _renderGraphInner(graphEl) {
       var ahColor = n.axiom_health < 26 ? 'var(--red)' : n.axiom_health < 51 ? 'var(--warning-text)' : n.axiom_health < 76 ? 'var(--amber)' : n.axiom_health < 91 ? 'var(--cyan)' : 'var(--text3)';
       if (n.proof_integrity < 100) {
         svg += '<text x="'+(px+nw/2-4)+'" y="'+(py-nh/2+10)+'" font-size="6.5" font-weight="600" style="fill:'+piColor+'" text-anchor="end"'
-          + ' font-family="\\'JetBrains Mono\\', monospace">prf ' + n.proof_integrity + '%</text>';
+          + ' font-family="&apos;JetBrains Mono&apos;, monospace">prf ' + n.proof_integrity + '%</text>';
       }
       if (n.axiom_health < 100) {
         svg += '<text x="'+(px+nw/2-4)+'" y="'+(py-nh/2+18)+'" font-size="6.5" font-weight="600" style="fill:'+ahColor+'" text-anchor="end"'
-          + ' font-family="\\'JetBrains Mono\\', monospace">axm ' + n.axiom_health + '%</text>';
+          + ' font-family="&apos;JetBrains Mono&apos;, monospace">axm ' + n.axiom_health + '%</text>';
       }
     } else if (typeof n.integrity === 'number' && n.integrity < 100) {
       // Fallback: single integrity score
       var intColor = n.integrity < 26 ? 'var(--red)' : n.integrity < 51 ? 'var(--warning-text)' : n.integrity < 76 ? 'var(--amber)' : n.integrity < 91 ? 'var(--cyan)' : 'var(--text3)';
       svg += '<text x="'+(px+nw/2-4)+'" y="'+(py-nh/2+10)+'" font-size="7" font-weight="600" style="fill:'+intColor+'" text-anchor="end"'
-        + ' font-family="\\'JetBrains Mono\\', monospace">int ' + n.integrity + '%</text>';
+        + ' font-family="&apos;JetBrains Mono&apos;, monospace">int ' + n.integrity + '%</text>';
     }
 
     // Tainted badge rendered above as status icon (replaces normal status dot)
@@ -3856,7 +3863,7 @@ function _renderGraphInner(graphEl) {
         + ' fill="none" stroke="'+gStroke+'" stroke-width="'+(gCount > 0 ? '2' : '0.8')+'" opacity="'+gOpacity+'"/>';
       if (gCount > 0) {
         svg += '<text x="'+(px+nw/2-6)+'" y="'+(py-nh/2+10)+'" font-size="7" style="fill:'+gStroke+'" text-anchor="end"'
-          + ' font-family="\\'JetBrains Mono\\', monospace" font-weight="700">' + gCount + '</text>';
+          + ' font-family="&apos;JetBrains Mono&apos;, monospace" font-weight="700">' + gCount + '</text>';
       }
     }
 
@@ -3893,7 +3900,7 @@ function _renderGraphInner(graphEl) {
       var pipColor = boundData.leanStatus === 'proved' ? 'var(--green)' : 'var(--amber)';
       svg += '<circle cx="'+(px+nw/2-4)+'" cy="'+(py+nh/2-4)+'" r="3" style="fill:'+pipColor+';opacity:0.85"/>';
       svg += '<text x="'+(px+nw/2-4)+'" y="'+(py+nh/2-2.5)+'" font-size="4" font-weight="700" style="fill:var(--bg)" text-anchor="middle"'
-        + ' font-family="\\'JetBrains Mono\\', monospace">\u2713</text>';
+        + ' font-family="&apos;JetBrains Mono&apos;, monospace">\u2713</text>';
     }
 
     // 4. Pipeline step number (top-left)
@@ -3903,7 +3910,7 @@ function _renderGraphInner(graphEl) {
       var stepY = py - nh/2 + 4;
       svg += '<circle cx="'+(stepX+5)+'" cy="'+(stepY+5)+'" r="6" style="fill:var(--purple);opacity:0.85"/>';
       svg += '<text x="'+(stepX+5)+'" y="'+(stepY+8)+'" font-size="7" font-weight="700" style="fill:var(--bg)" text-anchor="middle"'
-        + ' font-family="\\'JetBrains Mono\\', monospace">' + pipeData.step + '</text>';
+        + ' font-family="&apos;JetBrains Mono&apos;, monospace">' + pipeData.step + '</text>';
     }
 
     svg += '</g>';
@@ -4303,7 +4310,7 @@ function renderDetail() {
 
   // 3. Kolmogorov density (top, right below meta)
   if (n.file && appData && appData.universeMetrics && appData.universeMetrics.kolmogorov) {
-    var kolModName = n.file.replace(/\\.lean$/, '').replace(/\\//g, '.');
+    var kolModName = n.file.replace('.lean', '').split('/').join('.');
     var kolMods = appData.universeMetrics.kolmogorov.modules || [];
     var kolAll = appData.universeMetrics.kolmogorov;
     var kolMatch = null;
@@ -4785,8 +4792,8 @@ function renderDetail() {
         if (isNuclear) {
           html += '<span style="font-weight:600;color:var(--amber)">\u26A0 Mathlib</span> <span style="color:var(--text3)">(nuclear \u2014 should narrow)</span>';
         } else {
-          var docUrl = 'https://leanprover-community.github.io/mathlib4_docs/' + imp.replace(/\\./g, '/') + '.html';
-          var display = imp.replace(/^Mathlib\\./, '');
+          var docUrl = 'https://leanprover-community.github.io/mathlib4_docs/' + imp.split('.').join('/') + '.html';
+          var display = imp.indexOf('Mathlib.') === 0 ? imp.substring(8) : imp;
           html += '<a href="' + docUrl + '" target="_blank" rel="noopener" style="font-size:9px;color:var(--cyan);text-decoration:none" title="' + esc(imp) + '">' + esc(display) + '</a>';
         }
         html += '</div>';
@@ -5548,14 +5555,14 @@ function getSorrysForFile(filePath) {
   var sorrys = (appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) || [];
   return sorrys.filter(function(s) {
     if (!s.file) return false;
-    var sFile = s.file.replace(/^PhysProof\\//, '');
-    var fp = filePath.replace(/^PhysProof\\//, '');
+    var sFile = s.file.replace("PhysProof/", "");
+    var fp = filePath.replace("PhysProof/", "");
     return sFile === fp;
   });
 }
 
 function getNodeForFile(filePath) {
-  var fp = filePath.replace(/^PhysProof\\//, '');
+  var fp = filePath.replace("PhysProof/", "");
   return NODES.find(function(n) { return n.file === fp; });
 }
 
@@ -5600,7 +5607,7 @@ function annotateLeanHtml(shikiHtml, rawCode, filePath) {
       var mod = importMatch[1];
       var fp = mod.replace(/\\./g, '/') + '.lean';
       // Replace the module text wherever it appears in the highlighted HTML
-      lineContent = lineContent.replace(mod, '<a class="lean-import-link" onclick="openLeanFile(\\'' + esc(fp) + '\\');return false" href="#" title="Open ' + esc(fp) + '">' + mod + '</a>');
+      lineContent = lineContent.replace(mod, '<a class="lean-import-link" onclick="openLeanFile(&apos;' + esc(fp) + '&apos;);return false" href="#" title="Open ' + esc(fp) + '">' + mod + '</a>');
     }
     var mathlibMatch = rawLine.match(/^\\s*import\\s+(Mathlib\\.[\\w.]+)/);
     if (mathlibMatch) {
@@ -5610,7 +5617,19 @@ function annotateLeanHtml(shikiHtml, rawCode, filePath) {
     }
 
     // Annotate URLs in comments (match raw line first to avoid HTML tag URLs)
-    var urlMatches = rawLine.match(/https?:\\/\\/[^\\s<"']+/g);
+    var urlMatches = [];
+    var _ui = 0;
+    while (_ui < rawLine.length) {
+      var _h = rawLine.indexOf('http', _ui);
+      if (_h < 0) break;
+      var _proto = rawLine.substring(_h, _h + 8);
+      if (_proto.indexOf('https://') === 0 || _proto.indexOf('http://') === 0) {
+        var _ue = _h;
+        while (_ue < rawLine.length && rawLine[_ue] !== ' ' && rawLine[_ue] !== '<' && rawLine[_ue] !== '"') _ue++;
+        urlMatches.push(rawLine.substring(_h, _ue));
+        _ui = _ue;
+      } else { _ui = _h + 1; }
+    }
     if (urlMatches) {
       urlMatches.forEach(function(url) {
         // Only replace the first occurrence of the URL text in HTML (avoid matching inside href attrs)
@@ -5683,7 +5702,7 @@ function renderSorryBar(filePath) {
 
   if (node) {
     html += '<span style="margin-left:auto;font-size:9px">'
-      + '<a href="#" onclick="focusNode(\\'' + esc(node.id) + '\\');closeModal(\\'lean-file-modal\\');return false" '
+      + '<a href="#" onclick="focusNode(&apos;' + esc(node.id) + '&apos;);closeModal(&apos;lean-file-modal&apos;);return false" '
       + 'style="color:var(--blue);text-decoration:underline" title="Show on graph">'
       + esc(node.label) + ' (Phase ' + node.phase + ')</a></span>';
   }
@@ -6051,7 +6070,7 @@ function renderProofTimeline() {
       session: provedSession,
       difficulty: s.difficulty || 'medium',
       strategy: strategy,
-      file: (s.file || '').replace(/^PhysProof\\//, ''),
+      file: (s.file || '').replace("PhysProof/", ""),
     });
   });
 
@@ -6494,7 +6513,7 @@ function showBootstrapTip(idx, el) {
   if (!um || !um.bootstrap) return;
   var link = um.bootstrap.links[idx];
   if (!link) return;
-  var descs = ['BF Interpreter: Brainfuck syntax, semantics, and fuel-bounded interpreter. The base computation layer.','Turing Completeness: BF simulates register machines. Proves BF can compute anything computable.','Gap Detection: BF programs that detect spectral gaps. Computation reaches into physics.','Kolmogorov K(x): shortest program producing x. The BF gap detector has K<=95 bytes.','Solomonoff Prior: M(x) = sum 2^-|p|. Dominance theorem: M dominates all computable measures.','Born Rule from Bits: P = |<psi|outcome>|^2 derived from algorithmic probability.','Spectral Theory: T = integral lambda dE(lambda). Self-adjoint operators decomposed by PVMs.','Stone\\'s Theorem: U(t) = e^{-iHt}. Unitary evolution and Hamiltonians are equivalent.','Wightman Axioms: 7 axioms defining relativistic QFT rigorously.','Free Scalar Field: first complete QFT satisfying all Wightman axioms with mass gap = m.','Yang-Mills Mass Gap: the Millennium Prize Problem. Exists QFT with gauge group SU(n), gap > 0.','It from Bit: Wheeler\\'s thesis. The Lean kernel checking YM IS a BF-equivalent computation.'];
+  var descs = ['BF Interpreter: Brainfuck syntax, semantics, and fuel-bounded interpreter. The base computation layer.','Turing Completeness: BF simulates register machines. Proves BF can compute anything computable.','Gap Detection: BF programs that detect spectral gaps. Computation reaches into physics.','Kolmogorov K(x): shortest program producing x. The BF gap detector has K<=95 bytes.','Solomonoff Prior: M(x) = sum 2^-|p|. Dominance theorem: M dominates all computable measures.','Born Rule from Bits: P = |<psi|outcome>|^2 derived from algorithmic probability.','Spectral Theory: T = integral lambda dE(lambda). Self-adjoint operators decomposed by PVMs.','Stone&apos;s Theorem: U(t) = e^{-iHt}. Unitary evolution and Hamiltonians are equivalent.','Wightman Axioms: 7 axioms defining relativistic QFT rigorously.','Free Scalar Field: first complete QFT satisfying all Wightman axioms with mass gap = m.','Yang-Mills Mass Gap: the Millennium Prize Problem. Exists QFT with gauge group SU(n), gap > 0.','It from Bit: Wheeler&apos;s thesis. The Lean kernel checking YM IS a BF-equivalent computation.'];
   var desc = descs[idx] || link.name;
   // Remove existing
   var old = document.getElementById('bs-tip-popup');
@@ -6504,7 +6523,7 @@ function showBootstrapTip(idx, el) {
   var popup = document.createElement('div');
   popup.id = 'bs-tip-popup';
   popup.className = 'bs-tip-popup visible';
-  popup.innerHTML = '<button class="alffa-video-close" onclick="document.getElementById(\\'bs-tip-popup\\').remove()">&times;</button>'
+  popup.innerHTML = '<button class="alffa-video-close" onclick="document.getElementById(&apos;bs-tip-popup&apos;).remove()">&times;</button>'
     + '<div class="bs-tip-title">' + link.name + '</div>'
     + '<div class="bs-tip-stats">' + link.done + '/' + link.total + ' proved \\u2014 ' + Math.round(link.ratio * 100) + '%</div>'
     + '<div class="bs-tip-desc">' + desc + '</div>';
@@ -6886,7 +6905,7 @@ function renderLiveView() {
               var tf = resolveTargetFile(displayTarget);
               if (tf) {
                 var fp = 'PhysProof/' + tf;
-                return '<div class="event-target"><a href="#" onclick="openLeanFile(\\'' + fp + '\\');return false" title="View Lean source file" style="color:var(--amber);text-decoration:underline;cursor:pointer">' + esc(displayTarget) + '</a></div>';
+                return '<div class="event-target"><a href="#" onclick="openLeanFile(&apos;' + fp + '&apos;);return false" title="View Lean source file" style="color:var(--amber);text-decoration:underline;cursor:pointer">' + esc(displayTarget) + '</a></div>';
               }
               return '<div class="event-target">' + esc(displayTarget) + '</div>';
             })() : '')
