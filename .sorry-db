@@ -6487,7 +6487,7 @@
       "name": "theorem stepApprox_succ",
       "kind": "theorem",
       "decl_name": "stepApprox_succ",
-      "status": "open",
+      "status": "stuck",
       "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
@@ -6506,7 +6506,10 @@
       "attempts": 0,
       "last_attempt": null,
       "last_attempt_notes": "",
-      "tags": [],
+      "tags": [
+        "likely-false-statement",
+        "session-177-counterexample"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -6515,7 +6518,8 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true
+      "statement_typechecks": true,
+      "stuck_reason": "Likely false statement: concrete counterexample found in session 177. Boundary term decomposition fails for non-constant f across level-K intervals (K=1, f(-2)=0, f(-3/2)=1)."
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",

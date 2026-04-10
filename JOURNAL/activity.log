@@ -3046,3 +3046,36 @@
 [15:55:46] proved | scanBodyPrefix_run | Session 179 genuine proof: scanBodyPrefix_run. 3-step BF execution proved algebraically via bfRun_succ_exec decomposition + BFState.eq_of_all_eq + funext + split_ifs + simp_all [beq_iff_eq]. Also fixed 13 build errors (Nat.toUInt8_toNat nonexistent). Developed extraction approach for scanBody_postState_single through 8 iterations - none case passes, state alignment is the remaining gap. [rated unknown]
 [15:55:56] wrong | scanBody_postState_single | Spent 8 iterations on fullCheck extraction assuming rw would penetrate let-bindings. It doesnt. The fullCheck def uses let counter := ...; let s := { ... } and after List.all_eq_true extraction, these become beta-reduced but produce bfRun calls with syntactically different states than the goal. The fix is probably to case-split on c8/c9 (4 concrete cases) so the state is fully determined, or to prove state equality explicitly.
 [15:56:31] insight | session-179-summary | Session 179: 1 sorry proved (scanBodyPrefix_run), 13 build errors fixed. All 108 remaining sorrys confirmed as genuinely hard or Mathlib-blocked by 2 research agents. The BF algebraic proof chain in GapCorrectnessStructure is the most tractable frontier. Key technique discovered: bfRun_succ_exec + BFState.eq_of_all_eq + split_ifs + simp_all [beq_iff_eq] for step-by-step BF execution proofs.
+[15:59:52] session_end | 164 | Implement everything identified in session 177: TimesliceHilbert Lp refactor (3 sorry'd instances), all 10 emission infrastructure fixes, dashboard live feed redesign (new event types, thinking filter. 0 open, 0 done
+[15:59:53] context |  | 297645/1000000
+[15:59:54] limits |  | 5h:55/100/7207,7d:8/100/594007
+[15:59:54] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 2,
+  "session_proofs": 2,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 6058,
+  "tokens_per_proof": 159940,
+  "proof_velocity_h": 1.0,
+  "max_agent_ctx_pct": 15,
+  "max_agent_name": "accfca33c17d",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    118,
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113
+  ],
+  "session_elapsed_min": 116,
+  "ts": "2026-04-10T15:59:54"
+}
+[16:00:49] proved | eigenvalues₀_rev_monotone | Reformulated from unprovable eigenvalues_rev_monotone. Key insight: eigenvalues₀ is Antitone (Mathlib), Fin.revPerm is antitone, so the composition is Monotone. One-liner proof: H.isHermitian.eigenvalues₀_antitone.comp (fun _ _ h => Fin.rev_le_rev.mpr h). The original eigenvalues version was blocked by opaque equivOfCardEq/Trunc.out -- the fix was to work with eigenvalues₀ directly.
