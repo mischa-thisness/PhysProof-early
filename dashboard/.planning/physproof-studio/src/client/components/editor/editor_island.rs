@@ -29,7 +29,7 @@ extern "C" {
     async fn init_editor(editor_container: &HtmlDivElement, ws_url: &str);
 
     #[wasm_bindgen(js_name = openFile)]
-    async fn open_file(path: &str, content: &str);
+    pub async fn open_file(path: &str, content: &str);
 
     #[wasm_bindgen(js_name = getContent)]
     fn get_content() -> String;
@@ -62,7 +62,7 @@ pub fn EditorIsland() -> impl IntoView {
     let editor_ref = NodeRef::<leptos::html::Div>::new();
     let active_file = expect_context::<EditorActiveFile>().0;
     let open_files = expect_context::<EditorOpenFiles>().0;
-    let _lsp_status = expect_context::<EditorLspStatus>().0;
+    let lsp_status = expect_context::<EditorLspStatus>().0;
     let cursor_line = expect_context::<EditorCursorLine>().0;
     let cursor_col = expect_context::<EditorCursorColumn>().0;
     let nav_target = expect_context::<EditorNavigationTarget>().0;

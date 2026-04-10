@@ -15,7 +15,7 @@ use wasm_bindgen::prelude::*;
 use wasm_bindgen::JsCast;
 use web_sys::{CloseEvent, ErrorEvent, MessageEvent, WebSocket};
 
-use crate::client::store::{BuildStatus, ConnectionStatus};
+use crate::client::store::{BuildStatus, ConnectionStatus, EditorLspStatus, LspStatus};
 use crate::data::audit_db::AuditDb;
 use crate::data::contagion_db::{ContagionDb, ContagionStats};
 use crate::data::graph_data::DependencyGraph;
@@ -52,6 +52,12 @@ pub enum WsMessage {
     GraphUpdate {
         data: DependencyGraph,
     },
+    /// Lean4 LSP process is restarting (D-05 memory watchdog triggered).
+    #[serde(rename = "lsp_restarting")]
+    LspRestarting,
+    /// Lean4 LSP process has reconnected after a restart.
+    #[serde(rename = "lsp_connected")]
+    LspConnected,
 }
 
 /// Full project data payload. Now carries full DB structs, not just stats.
@@ -110,6 +116,9 @@ fn connect_with_retry(retry_count: u32) {
     // Phase 3: graph data signal for live graph updates (D-18, D-19)
     let graph_data_signal = expect_context::<RwSignal<Option<DependencyGraph>>>();
 
+    // Phase 5: LSP status signal for editor components
+    let lsp_status_signal = expect_context::<EditorLspStatus>().0;
+
     // Determine WebSocket URL from current page location
     let ws_url = {
         let window = web_sys::window().expect("no global window");
@@ -138,9 +147,13 @@ fn connect_with_retry(retry_count: u32) {
     // onopen: update connection status to Connected, reset retry count
     {
         let connection = connection_signal;
+        let lsp_status = lsp_status_signal;
         let onopen = Closure::<dyn FnMut()>::new(move || {
             log::info!("WebSocket connected");
             connection.set(ConnectionStatus::Connected);
+            // When the main WebSocket connects, assume LSP is connected
+            // (server only accepts WS after Lean4 process is ready)
+            lsp_status.set(LspStatus::Connected);
         });
         ws.set_onopen(Some(onopen.as_ref().unchecked_ref()));
         onopen.forget(); // prevent closure from being dropped
@@ -192,6 +205,14 @@ fn connect_with_retry(retry_count: u32) {
                             data.edges.len()
                         );
                         graph_data_signal.set(Some(data));
+                    }
+                    Ok(WsMessage::LspRestarting) => {
+                        log::info!("LSP restarting (watchdog triggered)");
+                        lsp_status_signal.set(LspStatus::Restarting);
+                    }
+                    Ok(WsMessage::LspConnected) => {
+                        log::info!("LSP connected");
+                        lsp_status_signal.set(LspStatus::Connected);
                     }
                     Err(e) => {
                         log::warn!("Failed to parse WebSocket message: {}", e);
