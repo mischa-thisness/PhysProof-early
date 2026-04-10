@@ -1226,16 +1226,50 @@ function renderMd(src) {
 function inlineMd(s) {
   s = esc(s);
   s = s.replace(/\`([^\`]+)\`/g, '<code style="background:var(--bg2);padding:1px 4px;border-radius:3px;font-size:0.9em;color:var(--text-code)">$1</code>');
-  s = s.replace(/\\*\\*([^*]+)\\*\\*/g, "<strong style=\\"color:var(--heading-color)\\">$1</strong>");
-  s = s.replace(/\\*([^*]+)\\*/g, "<em>$1</em>");
-  s = s.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, function(m, text, url) {
-    var docMatch = url.match(/^(?:\\.?\\/)?docs\\/(.+\\.md)$/);
-    if (docMatch) {
-      var docName = docMatch[1].replace(/\\.md$/, "");
-      return '<a href="#" onclick="loadDoc(&apos;' + docName + '&apos;,this);return false" style="color:var(--amber);text-decoration:underline;cursor:pointer">' + text + '</a>';
+  // Bold, italic, links — use indexOf to avoid regex escaping issues in template literals
+  var out = '', i = 0;
+  while (i < s.length) {
+    var bo = s.indexOf('**', i);
+    var it = s.indexOf('*', i);
+    var lo = s.indexOf('[', i);
+    // Skip italic match if it's actually bold
+    if (it >= 0 && it === bo) it = -1;
+    var candidates = [];
+    if (bo >= 0) candidates.push({pos: bo, type: 'b'});
+    if (it >= 0) candidates.push({pos: it, type: 'i'});
+    if (lo >= 0) candidates.push({pos: lo, type: 'l'});
+    if (candidates.length === 0) { out += s.substring(i); break; }
+    candidates.sort(function(a,b) { return a.pos - b.pos; });
+    var c = candidates[0];
+    out += s.substring(i, c.pos);
+    if (c.type === 'b') {
+      var bc = s.indexOf('**', c.pos + 2);
+      if (bc < 0) { out += s.substring(c.pos); break; }
+      out += '<strong style="color:var(--heading-color)">' + s.substring(c.pos + 2, bc) + '</strong>';
+      i = bc + 2;
+    } else if (c.type === 'i') {
+      var ic = s.indexOf('*', c.pos + 1);
+      if (ic < 0) { out += s.substring(c.pos); break; }
+      out += '<em>' + s.substring(c.pos + 1, ic) + '</em>';
+      i = ic + 1;
+    } else {
+      var rc = s.indexOf('](', c.pos + 1);
+      if (rc < 0) { out += s.substring(c.pos, c.pos + 1); i = c.pos + 1; continue; }
+      var pe = s.indexOf(')', rc + 2);
+      if (pe < 0) { out += s.substring(c.pos); break; }
+      var text = s.substring(c.pos + 1, rc);
+      var url = s.substring(rc + 2, pe);
+      var isDoc = url.indexOf('docs/') >= 0 && url.indexOf('.md') >= 0;
+      if (isDoc) {
+        var docName = url.replace(/^(?:\.?\/)?docs\//, '').replace(/\.md$/, '');
+        out += '<a href="#" onclick="loadDoc(&apos;' + docName + '&apos;,this);return false" style="color:var(--amber);text-decoration:underline;cursor:pointer">' + text + '</a>';
+      } else {
+        out += '<a href="' + url + '" style="color:var(--amber);text-decoration:underline" target="_blank">' + text + '</a>';
+      }
+      i = pe + 1;
     }
-    return '<a href="' + url + '" style="color:var(--amber);text-decoration:underline" target="_blank">' + text + '</a>';
-  });
+  }
+  s = out;
   // Make .lean file paths clickable — opens the file viewer modal
   // Build lookup from bare filename → full path using NODES data
   if (!inlineMd._fileMap) {
