@@ -44,7 +44,7 @@ Inherited from Phase 1 UI-SPEC verbatim:
 | 3xl | 64px | Not used in Phase 6 |
 
 Exceptions:
-- Gutter icon size: 14px (custom -- fits within Monaco gutter column without overlap)
+- Gutter icon dimensions: 14px x 14px (not a spacing/gap value -- this is the rendered size of the SVG icon within the Monaco glyph margin column, constrained by Monaco's glyph margin width)
 - Gutter icon hit target: 20px (Monaco glyph margin width, not configurable per icon)
 - Tactic search button height: 28px (sm vertical padding + 11px label text + rounding, matches file tree item height from Phase 5)
 - Collapsible section header height: 32px (sm vertical padding + 11px label text + 4px top/bottom)
@@ -65,6 +65,8 @@ Inherited from Phase 1 UI-SPEC verbatim:
 | Heading | 16px | 600 (semibold) | 1.25 | `text-[16px] font-semibold leading-tight` |
 | Display | 28px | 600 (semibold) | 1.2 | `text-[28px] font-semibold leading-none` |
 
+**11px vs 13px distinction:** The 2px size difference between Label (11px) and Body (13px) is intentional and reinforced by weight and case. Labels use 600 weight + uppercase (`TACTIC FINDER`, `STATEMENT VERIFIER`), while Body uses 400 weight + sentence case. The combination of size, weight, and case creates sufficient visual hierarchy without needing a third intermediate size.
+
 Phase 6 usage:
 - **Body (13px/400):** Tactic suggestion text, verification check detail text, proof state preview text, VS Code URI tooltip text
 - **Label (11px/600):** Sidebar section headers ("TACTIC FINDER", "STATEMENT VERIFIER"), tactic type button labels, check type labels (Vacuity, Circularity, Type Constraint, Counterexample), elapsed time indicator, result count
@@ -81,6 +83,11 @@ Phase 6 usage:
 ### Inherited Palette (Phase 1 -- No Changes)
 
 All surface, text, accent, status, and semantic colors are inherited from Phase 1 UI-SPEC. The Tailwind `@theme` block in `tailwind.css` is the single source of truth. Phase 6 adds no new color tokens.
+
+**60/30/10 split (inherited from Phase 1):**
+- **60% Dominant:** `space-dark` (#0d0d14) -- main editor background, panel backgrounds
+- **30% Secondary:** `space-mid` (#141420) -- sidebar background, button surfaces, tooltip backgrounds, card surfaces
+- **10% Accent:** `accent-cyan` (#00d4ff) -- reserved exclusively for interactive affordances and status highlights (see reservation list below)
 
 ### Phase 6 Color Application
 
@@ -99,7 +106,8 @@ All surface, text, accent, status, and semantic colors are inherited from Phase 
 | Tactic suggestion hover | `space-light` | `#1a1a2e` | Background on hover |
 | Tactic suggestion selected/preview | `space-light` | `#1a1a2e` | Background when previewing |
 | Tactic "Apply" button text | `accent-cyan` | `#00d4ff` | Apply action affordance |
-| Tactic "Cancel" text | `text-muted` | `#666666` | Cancel/dismiss affordance |
+| Tactic "Discard Tactic" text | `text-muted` | `#666666` | Dismiss affordance |
+| Tactic "Stop Search" text | `text-muted` | `#666666` | Cancel in-progress search affordance |
 | Verification check: pass icon | `status-proved` | `#22c55e` | Checkmark icon |
 | Verification check: fail icon | `status-blocked` | `#ef4444` | X icon |
 | Verification check: inconclusive icon | `warning` | `#eab308` | Question mark icon |
@@ -128,6 +136,8 @@ Accent reserved for: tactic suggestion code text, active search button border, "
 
 Phase 6 does not change the Phase 1 panel structure or Phase 5 editor layout. It adds two collapsible sections to the sidebar and gutter decorations to the Monaco editor.
 
+**Primary focal point:** The Tactic Finder section is the primary focal point of Phase 6 sidebar additions. It appears directly below the file tree and is expanded by default, placing tactic search buttons at the natural scan point where the user's eye lands after navigating files. The Statement Verifier is the secondary focal point, positioned below the Tactic Finder.
+
 ### Sidebar Additions (D-07)
 
 The sidebar content when Editor tab is active changes from Phase 5 (FileTree only) to Phase 6 (FileTree + TacticFinder + StatementVerifier):
@@ -143,15 +153,15 @@ The sidebar content when Editor tab is active changes from Phase 5 (FileTree onl
 |       Spectral.lean           |
 |       PVM.lean                |
 |-------------------------------|  <- border-dim divider
-| - TACTIC FINDER               |  <- Phase 6 collapsible section
+| - TACTIC FINDER               |  <- Phase 6 collapsible section (primary focal point)
 |   [exact?] [apply?] [rw?]    |
 |   Results (3):                |
 |     exact Nat.add_comm        |
 |     exact Nat.mul_comm        |
 |     exact List.length_nil     |
-|   [Preview] [Apply] [Cancel]  |
+|   [Preview] [Apply] [Discard] |
 |-------------------------------|  <- border-dim divider
-| - STATEMENT VERIFIER           |  <- Phase 6 collapsible section
+| - STATEMENT VERIFIER           |  <- Phase 6 collapsible section (secondary focal point)
 |   Target: massGap_equivalence |
 |   [Verify Statement]          |
 |   Vacuity ........... [PASS]  |
@@ -175,7 +185,7 @@ Each new sidebar section follows this pattern:
 
 VS Code deep-link icons appear in Monaco's glyph margin column:
 - Position: glyph margin (left of line numbers)
-- Icon size: 14px x 14px
+- Icon dimensions: 14px x 14px (rendered SVG size, constrained by Monaco glyph margin width)
 - Alignment: vertically centered within the glyph margin row
 - Visible on lines matching: `^(theorem|def|lemma|instance|class|structure)\b`
 - Click behavior: opens `vscode://file/{absolute_path}:{line}:1` in a new tab/window. If no handler registered, shows fallback tooltip.
@@ -254,14 +264,14 @@ impl Default for VerificationScorecard {
 | State | Visual |
 |-------|--------|
 | Idle (no search) | Three buttons ("exact?", "apply?", "rw?") in a horizontal row. No results shown. |
-| Search in progress | Active button gets `accent-cyan` 1px border. Below buttons: "Searching... {elapsed}s" in `text-muted` with 3-dot animation. Cancel link appears. |
-| Search timeout warning (>15s) | Text changes to "Still searching... {elapsed}s" with "[Cancel]" link in `text-muted`. |
+| Search in progress | Active button gets `accent-cyan` 1px border. Below buttons: "Searching... {elapsed}s" in `text-muted` with 3-dot animation. "Stop Search" link appears. |
+| Search timeout warning (>15s) | Text changes to "Still searching... {elapsed}s" with "Stop Search" link in `text-muted`. |
 | Search complete (results) | Result count in Label: "Results ({N}):" above the list. Each result: suggestion text in `accent-cyan` monospace on one line. Hover highlights row with `space-light` background. |
-| Search complete (no results) | "No suggestions found" in `text-muted`, Body size. |
+| Search complete (no results) | "No matching tactics found. Try a broader search with apply?, or check that the cursor is inside a proof context." in `text-muted`, Body size. |
 | Search failed/timeout (30s) | "Search timed out. The LSP may still be processing." in `warning`, Body size. Original file text restored. |
-| Preview active | Selected suggestion row has `space-light` background. Below the result list: "Preview" section showing the resulting goal state text in Body (13px/400), `text-primary`, indented, with a `border-dim` left border (4px width, 8px left margin). "Apply" and "Cancel" buttons below preview. |
+| Preview active | Selected suggestion row has `space-light` background. Below the result list: "Preview" section showing the resulting goal state text in Body (13px/400), `text-primary`, indented, with a `border-dim` left border (4px width, 8px left margin). "Apply" and "Discard Tactic" buttons below preview. |
 | Apply clicked | Suggestion text replaces the tactic/sorry at cursor. Results list clears. Auto-save resumes. |
-| Cancel clicked | Original file text restored via undo. Results list clears. Auto-save resumes. |
+| Discard Tactic clicked | Original file text restored via undo. Results list clears. Auto-save resumes. |
 
 ### Tactic Search Button States
 
@@ -339,14 +349,14 @@ Each of the 4 check rows renders as:
 | Tactic button: rw | "rw?" |
 | Tactic search in progress | "Searching... {N}s" |
 | Tactic search timeout warning | "Still searching... {N}s" |
-| Tactic search no results | "No suggestions found" |
+| Tactic search no results | "No matching tactics found. Try a broader search with apply?, or check that the cursor is inside a proof context." |
 | Tactic search timeout | "Search timed out. The LSP may still be processing." |
 | Tactic search error | "Tactic search failed: {error}. Try again or check LSP status." |
 | Tactic result count | "Results ({N}):" |
 | Tactic preview label | "Preview" |
 | Tactic apply button | "Apply" |
-| Tactic cancel button | "Cancel" |
-| Tactic cancel search link | "Cancel" |
+| Tactic discard button | "Discard Tactic" (discards the selected suggestion and closes preview, restoring original text) |
+| Tactic stop search link | "Stop Search" (stops the in-progress tactic search and restores original text) |
 | Verification empty (no target) | "Select a statement in the editor, then click Verify" |
 | Verification target label | "Target:" |
 | Verification button enabled | "Verify Statement" |
@@ -429,12 +439,13 @@ No loading spinners. No skeleton screens. No slide transitions for collapsible s
 - Sidebar collapsible sections use `<button>` for headers with `aria-expanded="true|false"` and `aria-controls="{section-id}"`
 - Tactic search buttons have `aria-label="Search with exact?"`, `aria-label="Search with apply?"`, `aria-label="Search with rw?"`
 - Tactic result list uses `role="listbox"` with individual results as `role="option"`
-- "Apply" and "Cancel" buttons have descriptive `aria-label` including the tactic name: `aria-label="Apply tactic: Nat.add_comm"`
+- "Apply" and "Discard Tactic" buttons have descriptive `aria-label` including the tactic name: `aria-label="Apply tactic: Nat.add_comm"`, `aria-label="Discard tactic suggestion and close preview"`
+- "Stop Search" link has `aria-label="Stop tactic search in progress"`
 - Verification check rows use `aria-live="polite"` so screen readers announce results as they arrive
 - Verification "Verify Statement" button has `aria-disabled="true"` when no target selected or LSP disconnected, with tooltip text accessible via `aria-describedby`
 - VS Code gutter icons use `aria-label="Open {declaration_name} in VS Code"` via Monaco decoration hover message
 - Fallback tooltip "Copy" button has `aria-label="Copy VS Code command to clipboard"`
-- Keyboard navigation: Tab cycles through tactic buttons, result list, Apply/Cancel. Enter activates focused element. Escape cancels active search or dismisses tooltip.
+- Keyboard navigation: Tab cycles through tactic buttons, result list, Apply/Discard Tactic. Enter activates focused element. Escape cancels active search or dismisses tooltip.
 - All text meets WCAG AA contrast (inherited from Phase 1 color audit). Phase 6-specific checks:
   - `accent-cyan` (#00d4ff) on `space-dark` (#0d0d14): ratio 11.2:1 -- PASS
   - `status-proved` (#22c55e) on `space-dark` (#0d0d14): ratio 7.8:1 -- PASS
