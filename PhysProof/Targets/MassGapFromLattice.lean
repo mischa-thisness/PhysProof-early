@@ -466,6 +466,60 @@ noncomputable def temporalPlaquetteAction {G : Type*}
   _β * ∑ x : SpatialSite N, ∑ i : Fin 3,
     (1 - (1 / (n : ℝ)) * trace (temporalPlaquetteHolonomy _U_spatial _U'_spatial _V_temporal x i))
 
+/-- The temporal plaquette action is bounded when the trace is bounded.
+
+    If `|trace g| ≤ M` for all g in the compact group G, then each plaquette
+    term satisfies `|1 - (1/n) trace(hol)| ≤ 1 + M/n`, and the total action
+    (a finite sum of 3N³ such terms scaled by β) is bounded by
+    `|β| * 3N³ * (1 + M/n)`.
+
+    This is the key estimate for bounding the transfer matrix kernel:
+    `|exp(-β S)| ≤ exp(|β| |S|) ≤ exp(β² * 3N³ * (1 + M/n))`.
+
+    **Reference:** Standard lattice gauge theory estimate;
+    Creutz, *Quarks, Gluons and Lattices*, Ch. 8 -/
+theorem temporalPlaquetteAction_abs_le {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G]
+    [CompactSimpleLieGroup G] {N : ℕ} (_β : ℝ) (trace : G → ℝ) (n : ℕ)
+    {M : ℝ} (hM : ∀ g : G, |trace g| ≤ M)
+    (U U' : SpatialGaugeConfig G N) (V : SpatialSite N → G) :
+    |temporalPlaquetteAction _β trace n U U' V| ≤
+      |_β| * (↑(Fintype.card (SpatialSite N)) * 3 * (1 + M / ↑n)) := by
+  unfold temporalPlaquetteAction
+  rw [abs_mul]
+  apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+  -- Goal: |∑_x ∑_i (1 - (1/n) trace(hol))| ≤ card * 3 * (1 + M/n)
+  calc |∑ x : SpatialSite N, ∑ i : Fin 3,
+        (1 - 1 / (↑n : ℝ) * trace (temporalPlaquetteHolonomy U U' V x i))|
+      ≤ ∑ x : SpatialSite N, |∑ i : Fin 3,
+        (1 - 1 / (↑n : ℝ) * trace (temporalPlaquetteHolonomy U U' V x i))| :=
+        Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ x : SpatialSite N, ∑ i : Fin 3,
+        |1 - 1 / (↑n : ℝ) * trace (temporalPlaquetteHolonomy U U' V x i)| := by
+        gcongr with x
+        exact Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ _x : SpatialSite N, ∑ _i : Fin 3, (1 + M / ↑n) := by
+        gcongr with x _ i _
+        -- |1 - (1/n) trace(g)| ≤ |1| + |1/n * trace(g)| = 1 + |1/n * trace(g)|
+        -- ≤ 1 + (1/n) * M ≤ 1 + M/n
+        set y := 1 / (↑n : ℝ) * trace (temporalPlaquetteHolonomy U U' V x i) with hy_def
+        calc |1 - y|
+            ≤ 1 + |y| := by
+              -- Triangle inequality: ‖a - b‖ ≤ ‖a‖ + ‖b‖, then ‖·‖ = |·| on ℝ
+              have h := norm_sub_le (1 : ℝ) y
+              simp only [Real.norm_eq_abs, abs_one] at h
+              exact h
+          _ = 1 + |1 / (↑n : ℝ)| * |trace (temporalPlaquetteHolonomy U U' V x i)| := by
+              rw [hy_def, abs_mul]
+          _ ≤ 1 + |1 / (↑n : ℝ)| * M := by
+              gcongr
+              exact hM _
+          _ = 1 + M / ↑n := by
+              rw [abs_of_nonneg (by positivity), one_div, mul_comm, div_eq_mul_inv]
+    _ = ↑(Fintype.card (SpatialSite N)) * 3 * (1 + M / ↑n) := by
+        simp [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+        ring
+
 /-- The transfer matrix kernel as a bare function (sorry-free).
     The transfer matrix T maps wavefunctions on one timeslice to the next via
     an integral kernel K(U,U') = ∫_V exp(-S_temporal(U,V,U')) dμ_Haar(V).
@@ -507,29 +561,49 @@ theorem transferMatrix_memLp {G : Type*}
       (transferMatrixFun _β trace n ψ.toFun)
       2 (spatialHaarMeasure G N) := by
   -- The product Haar measure on G^{spatial links} is finite (compact group).
-  haveI : MeasureTheory.IsFiniteMeasure (spatialHaarMeasure G N) := by
+  haveI hfin : MeasureTheory.IsFiniteMeasure (spatialHaarMeasure G N) := by
     unfold spatialHaarMeasure
     exact MeasureTheory.Measure.pi.instIsFiniteMeasure _
   -- Use MemLp.of_bound: AEStronglyMeasurable + pointwise bound → MemLp.
+  -- Both sub-goals require physical hypotheses not yet in CompactSimpleLieGroup:
+  --   (i)  SecondCountableTopology G (compact Lie groups are locally Euclidean)
+  --   (ii) Continuous trace (trace of fundamental representation is continuous)
+  -- These are mathematical facts about compact Lie groups, not open problems.
+  -- Once CompactSimpleLieGroup is extended with a continuous faithful representation,
+  -- both hypotheses become derivable.
   -- Sub-goal (A): AEStronglyMeasurable
   have hmeas : MeasureTheory.AEStronglyMeasurable
       (transferMatrixFun _β trace n ψ.toFun) (spatialHaarMeasure G N) := by
     sorry
-    -- NOTE: Requires showing the parameterized Bochner integral
-    --   U ↦ ∫_{U'} K(U,U') * psi(U') dmu(U')
-    -- is AEStronglyMeasurable. Mathlib has StronglyMeasurable.integral_prod_left
-    -- for alpha x beta products, but SpatialGaugeConfig is a Pi type (SpatialLink -> G).
-    -- Needs: jointly measurable (U, U') ↦ K(U,U') * psi(U') on the Pi product.
-    -- DIFFICULTY: Hard (Mathlib API bridge for Pi-type parameterized integrals)
+    -- NOTE: Requires two physical hypotheses:
+    --   (1) SecondCountableTopology G — gives Pi.borelSpace on SpatialGaugeConfig G N,
+    --       hence OpensMeasurableSpace, so continuous functions are measurable
+    --   (2) Continuous trace — makes temporalPlaquetteAction continuous in (U,U',V),
+    --       hence exp(-beta*S) continuous, hence kernel K(U,U') strongly measurable
+    --       (via StronglyMeasurable.integral_prod_right on the V-integral)
+    -- Given these, the chain:
+    --   K strongly measurable + psi AE strongly measurable (from L2)
+    --   → K * psi AE strongly measurable on product (by AEStronglyMeasurable.mul)
+    --   → AEStronglyMeasurable.integral_prod_right' gives the result
+    -- DIFFICULTY: Hard (many Mathlib API steps, each standard)
   -- Sub-goal (B): Pointwise bound (the integral is bounded by a constant AE)
   have hbound : ∃ C : ℝ, ∀ᵐ U ∂(spatialHaarMeasure G N),
       ‖transferMatrixFun _β trace n ψ.toFun U‖ ≤ C := by
     sorry
-    -- NOTE: |exp(-S)| <= exp(|beta| * 3 * N^3 * 2) since |1 - (1/n)*trace(g)| <= 2.
-    -- So |K(U,U')| <= mu_temporal(X) * exp(C_beta) for bounded beta.
-    -- Then |(T psi)(U)| <= K_bound * integral |psi| dmu <= K_bound * ||psi||_1
-    --   <= K_bound * mu_spatial(X)^{1/2} * ||psi||_2 by Cauchy-Schwarz.
-    -- DIFFICULTY: Medium (chain of inequalities, all standard)
+    -- NOTE: Requires Continuous trace (for trace boundedness on compact G).
+    -- Given htrace : Continuous trace, the proof is:
+    --   Step 1: Trace bounded — isCompact_univ.exists_isMaxOn gives M with |trace g| ≤ M
+    --   Step 2: Kernel bounded — |temporalPlaquetteAction| ≤ |β| * 3N³ * (1 + M/n),
+    --     so ‖exp(-(β : ℂ) * ↑S)‖ ≤ exp(β² * 3N³ * (1 + M/n)) =: B
+    --     (using Complex.norm_exp, real-valued exponent ≤ |exponent|)
+    --   Step 3: Inner integral bounded — ‖∫_V exp dμ_temporal‖ ≤ B * μ_temporal(univ)
+    --     (by norm_integral_le_of_norm_le + IsFiniteMeasure for temporal Haar)
+    --   Step 4: Outer integral bounded — by norm_integral_le_of_norm_le:
+    --     ‖∫ K(U,U') ψ(U') dμ(U')‖ ≤ ∫ ‖K‖ * ‖ψ(U')‖ dμ ≤ K_max * ‖ψ‖_{L¹}
+    --   Step 5: L2 → L1 — ‖ψ‖_{L¹} ≤ ‖ψ‖_{L²} * μ_spatial(X)^{1/2} by Holder
+    --     (via MemLp.integrable or snorm_le_snorm_mul_rpow_measure_univ)
+    --   Step 6: C = B * μ_temporal(X) * ‖ψ‖_{L²} * μ_spatial(X)^{1/2} is finite
+    -- DIFFICULTY: Medium (chain of standard Mathlib inequalities, ~50 lines)
   obtain ⟨C, hC⟩ := hbound
   exact MeasureTheory.MemLp.of_bound hmeas C hC
 
@@ -1182,6 +1256,7 @@ assert_no_sorry temporalPlaquetteHolonomy
 assert_no_sorry temporalPlaquetteHolonomy_one
 assert_no_sorry plaquetteHolonomy_one
 assert_no_sorry temporalPlaquetteAction
+assert_no_sorry temporalPlaquetteAction_abs_le
 assert_no_sorry transferMatrixFun
 -- assert_no_sorry TimesliceHilbert.toFun  -- skip: transitive sorry (auto)
 -- assert_no_sorry transferMatrix_memLp  -- skip: sorry (L2 membership)

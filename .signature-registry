@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-10T15:58:50.253805",
+  "generated": "2026-04-10T17:34:27.257293",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -15256,7 +15256,7 @@
     },
     "transferMatrix": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 542,
+      "line": 616,
       "kind": "def",
       "signature": "noncomputable def transferMatrix {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (_\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) : TimesliceHilbert G N \u2192 TimesliceHilbert G N",
       "hash": "c262feb708c8fd87"
@@ -18229,156 +18229,163 @@
       "signature": "noncomputable def temporalPlaquetteAction {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [CompactSimpleLieGroup G] {N : \u2115} (_\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (_U_spatial _U'_spatial : SpatialGaugeConfig G N) (_V_temporal : SpatialSite N \u2192 G) : \u211d",
       "hash": "d1dfdffc12fa5f6e"
     },
+    "temporalPlaquetteAction_abs_le": {
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 481,
+      "kind": "theorem",
+      "signature": "theorem temporalPlaquetteAction_abs_le {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [CompactSimpleLieGroup G] {N : \u2115} (_\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) {M : \u211d} (hM : \u2200 g : G, |trace g| \u2264 M) (U U' : SpatialGaugeConfig G N) (V : SpatialSite N \u2192 G) : |temporalPlaquetteAction _\u03b2 trace n U U' V| \u2264 |_\u03b2| * (\u2191(Fintype.card (SpatialSite N)) * 3 * (1 + M / \u2191n))",
+      "hash": "5543f35d9f34a861"
+    },
     "transferMatrixFun": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 475,
+      "line": 529,
       "kind": "def",
       "signature": "noncomputable def transferMatrixFun {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (_\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (\u03c8 : SpatialGaugeConfig G N \u2192 \u2102) (U : SpatialGaugeConfig G N) : \u2102",
       "hash": "7d64b8d79d059430"
     },
     "TimesliceHilbert.toFun": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 494,
+      "line": 548,
       "kind": "def",
       "signature": "noncomputable def TimesliceHilbert.toFun {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] {N : \u2115} (\u03c8 : TimesliceHilbert G N) : SpatialGaugeConfig G N \u2192 \u2102",
       "hash": "10c34dbf51c314fa"
     },
     "transferMatrix_memLp": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 501,
+      "line": 555,
       "kind": "theorem",
       "signature": "theorem transferMatrix_memLp {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (_\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (\u03c8 : TimesliceHilbert G N) : MeasureTheory.MemLp (transferMatrixFun _\u03b2 trace n \u03c8.toFun) 2 (spatialHaarMeasure G N)",
       "hash": "ebaa444ae64d4629"
     },
     "operatorLogTransferMatrix": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 572,
+      "line": 646,
       "kind": "def",
       "signature": "noncomputable def operatorLogTransferMatrix {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) : TimesliceHilbert G N \u2192 TimesliceHilbert G N",
       "hash": "66cdbeebcb6f9030"
     },
     "latticeHamiltonian": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 611,
+      "line": 685,
       "kind": "def",
       "signature": "noncomputable def latticeHamiltonian {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (_\u03b2 _a : \u211d) (trace : G \u2192 \u211d) (n : \u2115) : TimesliceHilbert G N \u2192 TimesliceHilbert G N",
       "hash": "b0e81e6ec801e9d5"
     },
     "transferMatrix_eigenvalues": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 634,
+      "line": 708,
       "kind": "def",
       "signature": "noncomputable def transferMatrix_eigenvalues {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) : Set \u211d",
       "hash": "d5302ca4fc5ea0be"
     },
     "transferMatrix_largestEigenvalue": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 661,
+      "line": 735,
       "kind": "def",
       "signature": "noncomputable def transferMatrix_largestEigenvalue {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) : \u211d",
       "hash": "29ddd8baaf345138"
     },
     "transferMatrix_secondEigenvalue": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 692,
+      "line": 766,
       "kind": "def",
       "signature": "noncomputable def transferMatrix_secondEigenvalue {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) : \u211d",
       "hash": "854d1853536c539c"
     },
     "latticeMassGap": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 723,
+      "line": 797,
       "kind": "def",
       "signature": "noncomputable def latticeMassGap {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (_\u03b2 _a : \u211d) (trace : G \u2192 \u211d) (n : \u2115) : \u211d",
       "hash": "d2880192fc5aacf3"
     },
     "sSup_pos_of_mem_pos": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 745,
+      "line": 819,
       "kind": "theorem",
       "signature": "theorem sSup_pos_of_mem_pos {S : Set \u211d} (hbdd : BddAbove S) {r : \u211d} (hr : r \u2208 S) (hrpos : 0 < r) : 0 < sSup S",
       "hash": "c5178a9c350342e6"
     },
     "sSup_sdiff_pos": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 752,
+      "line": 826,
       "kind": "theorem",
       "signature": "theorem sSup_sdiff_pos {S : Set \u211d} {r : \u211d} (hbdd : BddAbove (S \\ {sSup S})) (hr : r \u2208 S) (hrne : r \u2260 sSup S) (hrpos : 0 < r) : 0 < sSup (S \\ {sSup S})",
       "hash": "46a512f6fa9882a5"
     },
     "sSup_sdiff_singleton_lt_of_bound": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 767,
+      "line": 841,
       "kind": "theorem",
       "signature": "theorem sSup_sdiff_singleton_lt_of_bound {S : Set \u211d} (hne : (S \\ {sSup S}).Nonempty) {c : \u211d} (hc : c < sSup S) (hbound : \u2200 x \u2208 S \\ {sSup S}, x \u2264 c) : sSup (S \\ {sSup S}) < sSup S",
       "hash": "c0618894209bcbe0"
     },
     "transferMatrix_bounded": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 794,
+      "line": 868,
       "kind": "theorem",
       "signature": "theorem transferMatrix_bounded (G : Type*) [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] (_N : \u2115) (_\u03b2 : \u211d) (_h\u03b2 : 0 < _\u03b2) : \u2203 (C : \u211d), 0 < C \u2227 C \u2264 1",
       "hash": "cbfba34ec1f841bf"
     },
     "transferMatrix_eigenvalue_le_one": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 824,
+      "line": 898,
       "kind": "theorem",
       "signature": "theorem transferMatrix_eigenvalue_le_one {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (h\u03b2 : 0 < \u03b2) (r : \u211d) (hr : r \u2208 transferMatrix_eigenvalues (G",
       "hash": "d02beae8168c9877"
     },
     "transferMatrix_eigenvalues_bddAbove": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 855,
+      "line": 929,
       "kind": "theorem",
       "signature": "theorem transferMatrix_eigenvalues_bddAbove {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (h\u03b2 : 0 < \u03b2) : BddAbove (transferMatrix_eigenvalues (G",
       "hash": "5bee4353be3ce54e"
     },
     "transferMatrix_largestEigenvalue_pos": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 883,
+      "line": 957,
       "kind": "theorem",
       "signature": "theorem transferMatrix_largestEigenvalue_pos {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (h\u03b2 : 0 < \u03b2) (hN : 0 < N) : 0 < transferMatrix_largestEigenvalue (G",
       "hash": "973b9bfbdf138288"
     },
     "transferMatrix_secondEigenvalue_pos": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 930,
+      "line": 1004,
       "kind": "theorem",
       "signature": "theorem transferMatrix_secondEigenvalue_pos {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (h\u03b2 : 0 < \u03b2) (hN : 0 < N) : 0 < transferMatrix_secondEigenvalue (G",
       "hash": "63612dc93506f9f6"
     },
     "transferMatrix_eigenvalue_gap": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 980,
+      "line": 1054,
       "kind": "theorem",
       "signature": "theorem transferMatrix_eigenvalue_gap {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] {N : \u2115} (\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (h\u03b2 : 0 < \u03b2) (hN : 0 < N) : transferMatrix_secondEigenvalue (G",
       "hash": "84cbafc991b9c11d"
     },
     "massGap_pos_of_eigenvalue_gap": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1025,
+      "line": 1099,
       "kind": "theorem",
       "signature": "theorem massGap_pos_of_eigenvalue_gap {ev\u2080 ev\u2081 a : \u211d} (hev\u2081_pos : 0 < ev\u2081) (hgap : ev\u2081 < ev\u2080) (ha : 0 < a) : 0 < -(1 / a) * Real.log (ev\u2081 / ev\u2080)",
       "hash": "5e423e688aee5196"
     },
     "lattice_massGap_pos": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1061,
+      "line": 1135,
       "kind": "theorem",
       "signature": "theorem lattice_massGap_pos {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] (_N : \u2115) (_hN : 0 < _N) (_\u03b2 _a : \u211d) (trace : G \u2192 \u211d) (n : \u2115) (_h\u03b2 : 0 < _\u03b2) (_ha : 0 < _a) : 0 < latticeMassGap (G",
       "hash": "69123e4262925c4f"
     },
     "lattice_massGap_uniform": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1095,
+      "line": 1169,
       "kind": "theorem",
       "signature": "theorem lattice_massGap_uniform {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G] (_N : \u2115) (_\u03b2 : \u211d) (trace : G \u2192 \u211d) (n : \u2115) : \u2203 \u0394\u2080 : \u211d, 0 < \u0394\u2080 \u2227 \u2200 a : \u211d, 0 < a \u2192 latticeMassGap (G",
       "hash": "45a847653926fc74"
     },
     "lattice_to_wightman": {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1146,
+      "line": 1220,
       "kind": "theorem",
       "signature": "theorem lattice_to_wightman {G : Type*} [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] : \u2203 (H_space : Type) (_ : NormedAddCommGroup H_space) (_ : InnerProductSpace \u2102 H_space) (_ : CompleteSpace H_space) (qft : WightmanTheory (yangMillsFieldContent G) H_space), qft.isNontrivial \u2227 \u2203 \u0394 : \u211d, 0 < \u0394 \u2227 qft.hasMassGap \u0394",
       "hash": "8b3d2f99e3e78c06"

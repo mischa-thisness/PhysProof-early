@@ -1,13 +1,13 @@
 {
-  "generated": "2026-04-10T15:58:50.732130",
+  "generated": "2026-04-10T17:34:27.777602",
   "stats": {
     "total": 113,
     "total_sorry_tokens": 148,
     "done": 568,
     "vacuous": 0,
-    "ready": 107,
+    "ready": 106,
     "blocked": 0,
-    "stuck": 6,
+    "stuck": 7,
     "in_progress": 0,
     "phases": {
       "0": {
@@ -6518,8 +6518,7 @@
       "known_elaborator_errors": "",
       "required_mathlib_imports": [],
       "external_tracker_url": "",
-      "statement_typechecks": true,
-      "stuck_reason": "Likely false statement: concrete counterexample found in session 177. Boundary term decomposition fails for non-constant f across level-K intervals (K=1, f(-2)=0, f(-3/2)=1)."
+      "statement_typechecks": true
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
@@ -23937,7 +23936,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 501,
+      "line": 555,
       "name": "theorem transferMatrix_memLp",
       "kind": "theorem",
       "decl_name": "transferMatrix_memLp",
@@ -23969,7 +23968,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 542,
+      "line": 616,
       "name": "def transferMatrix",
       "kind": "def",
       "decl_name": "transferMatrix",
@@ -24001,7 +24000,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 572,
+      "line": 646,
       "name": "def operatorLogTransferMatrix",
       "kind": "def",
       "decl_name": "operatorLogTransferMatrix",
@@ -24033,7 +24032,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 611,
+      "line": 685,
       "name": "def latticeHamiltonian",
       "kind": "def",
       "decl_name": "latticeHamiltonian",
@@ -24075,7 +24074,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 661,
+      "line": 735,
       "name": "def transferMatrix_largestEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_largestEigenvalue",
@@ -24107,7 +24106,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 692,
+      "line": 766,
       "name": "def transferMatrix_secondEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_secondEigenvalue",
@@ -24139,7 +24138,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 723,
+      "line": 797,
       "name": "def latticeMassGap",
       "kind": "def",
       "decl_name": "latticeMassGap",
@@ -24181,7 +24180,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 794,
+      "line": 868,
       "name": "theorem transferMatrix_bounded",
       "kind": "theorem",
       "decl_name": "transferMatrix_bounded",
@@ -24223,7 +24222,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 824,
+      "line": 898,
       "name": "theorem transferMatrix_eigenvalue_le_one",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_le_one",
@@ -24255,7 +24254,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 855,
+      "line": 929,
       "name": "theorem transferMatrix_eigenvalues_bddAbove",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalues_bddAbove",
@@ -24287,7 +24286,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 883,
+      "line": 957,
       "name": "theorem transferMatrix_largestEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_largestEigenvalue_pos",
@@ -24319,7 +24318,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 930,
+      "line": 1004,
       "name": "theorem transferMatrix_secondEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_secondEigenvalue_pos",
@@ -24351,7 +24350,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 980,
+      "line": 1054,
       "name": "theorem transferMatrix_eigenvalue_gap",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_gap",
@@ -24383,7 +24382,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1095,
+      "line": 1169,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -24415,7 +24414,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1146,
+      "line": 1220,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -27378,7 +27377,7 @@
         }
       ],
       "axiom_count": 0,
-      "status": "ready",
+      "status": "stuck",
       "sorry_count": 15
     },
     {

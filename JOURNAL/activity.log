@@ -3079,3 +3079,1136 @@
   "ts": "2026-04-10T15:59:54"
 }
 [16:00:49] proved | eigenvalues₀_rev_monotone | Reformulated from unprovable eigenvalues_rev_monotone. Key insight: eigenvalues₀ is Antitone (Mathlib), Fin.revPerm is antitone, so the composition is Monotone. One-liner proof: H.isHermitian.eigenvalues₀_antitone.comp (fun _ _ h => Fin.rev_le_rev.mpr h). The original eigenvalues version was blocked by opaque equivOfCardEq/Trunc.out -- the fix was to work with eigenvalues₀ directly.
+[16:46:03] lakebuild | raw:full | scripts/lean-oracle.sh: line 24: lake: command not found
+[16:46:04] lakebuild | full | PASS (1 lines, 0
+0 warnings, 0
+0 sorry)
+[16:53:15] context |  | 0/1000000
+[16:53:17] context |  | 27805/1000000
+[16:53:17] limits |  | 5h:63/100/4003,7d:9/100/590803
+[16:53:18] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 434,
+  "tokens_per_proof": 1119,
+  "proof_velocity_h": 18.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 10,
+  "ts": "2026-04-10T16:53:18"
+}
+[16:53:18] build | 180 | session start: build clean (1 lines, 0
+0 sorry)
+[16:53:21] context |  | 27805/1000000
+[16:53:21] limits |  | 5h:63/100/3999,7d:9/100/590799
+[16:53:22] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 438,
+  "tokens_per_proof": 1119,
+  "proof_velocity_h": 18.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 10,
+  "ts": "2026-04-10T16:53:22"
+}
+[16:54:02] context |  | 0/1000000
+[16:54:02] context |  | 29222/1000000
+[16:54:03] limits |  | 5h:63/100/3958,7d:9/100/590758
+[16:54:03] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 479,
+  "tokens_per_proof": 1363,
+  "proof_velocity_h": 16.4,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 11,
+  "ts": "2026-04-10T16:54:03"
+}
+[16:54:04] build | 180 | session start: build clean (1 lines, 0
+0 sorry)
+[16:54:16] context |  | 36260/1000000
+[16:54:16] limits |  | 5h:63/100/3944,7d:9/100/590744
+[16:54:17] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 493,
+  "tokens_per_proof": 1398,
+  "proof_velocity_h": 16.4,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 11,
+  "ts": "2026-04-10T16:54:17"
+}
+[16:54:36] context |  | 46648/1000000
+[16:54:37] limits |  | 5h:63/100/3924,7d:9/100/590724
+[16:54:37] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 513,
+  "tokens_per_proof": 3155,
+  "proof_velocity_h": 16.4,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 11,
+  "ts": "2026-04-10T16:54:37"
+}
+[16:55:52] context |  | 49136/1000000
+[16:55:52] limits |  | 5h:63/100/3848,7d:9/100/590648
+[16:55:53] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 589,
+  "tokens_per_proof": 3155,
+  "proof_velocity_h": 13.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 13,
+  "ts": "2026-04-10T16:55:52"
+}
+[16:57:07] context |  | 59942/1000000
+[16:57:08] limits |  | 5h:63/100/3773,7d:9/100/590573
+[16:57:09] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 665,
+  "tokens_per_proof": 16665,
+  "proof_velocity_h": 12.9,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 14,
+  "ts": "2026-04-10T16:57:09"
+}
+[16:58:23] context |  | 77468/1000000
+[16:58:23] limits |  | 5h:65/100/3697,7d:9/100/590497
+[16:58:24] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 740,
+  "tokens_per_proof": 19095,
+  "proof_velocity_h": 12.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 15,
+  "ts": "2026-04-10T16:58:24"
+}
+[16:59:38] context |  | 0/1000000
+[16:59:39] limits |  | 5h:65/100/3621,7d:9/100/590421
+[16:59:39] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 816,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 18.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 10,
+  "ts": "2026-04-10T16:59:39"
+}
+[17:00:54] context |  | 27652/1000000
+[17:00:54] limits |  | 5h:65/100/3546,7d:9/100/590346
+[17:00:55] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 891,
+  "tokens_per_proof": 1078,
+  "proof_velocity_h": 15.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 12,
+  "ts": "2026-04-10T17:00:55"
+}
+[17:02:09] context |  | 197381/3000000
+[17:02:10] limits |  | 5h:66/100/3471,7d:9/100/590271
+[17:02:10] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 967,
+  "tokens_per_proof": 24835,
+  "proof_velocity_h": 9.5,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ab8f96c41691",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 19,
+  "ts": "2026-04-10T17:02:10"
+}
+[17:03:24] context |  | 387200/2000000
+[17:03:25] limits |  | 5h:66/100/3395,7d:9/100/590195
+[17:03:25] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 16,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 1042,
+  "tokens_per_proof": 119740,
+  "proof_velocity_h": 0.7,
+  "max_agent_ctx_pct": 14,
+  "max_agent_name": "abd3645a455f",
+  "compressions": 1,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 241,
+  "ts": "2026-04-10T17:03:25"
+}
+[17:04:40] context |  | 388481/2000000
+[17:04:41] limits |  | 5h:67/100/3320,7d:9/100/590120
+[17:04:41] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 16,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 1117,
+  "tokens_per_proof": 119903,
+  "proof_velocity_h": 0.7,
+  "max_agent_ctx_pct": 14,
+  "max_agent_name": "abd3645a455f",
+  "compressions": 1,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 243,
+  "ts": "2026-04-10T17:04:41"
+}
+[17:05:57] context |  | 388481/2000000
+[17:05:58] limits |  | 5h:67/100/3243,7d:9/100/590043
+[17:05:58] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 16,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 1195,
+  "tokens_per_proof": 119903,
+  "proof_velocity_h": 0.7,
+  "max_agent_ctx_pct": 14,
+  "max_agent_name": "abd3645a455f",
+  "compressions": 1,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 244,
+  "ts": "2026-04-10T17:05:58"
+}
+[17:07:13] context |  | 227295/3000000
+[17:07:13] limits |  | 5h:68/100/3167,7d:9/100/589967
+[17:07:14] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 1270,
+  "tokens_per_proof": 54700,
+  "proof_velocity_h": 7.5,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ab8f96c41691",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 24,
+  "ts": "2026-04-10T17:07:14"
+}
+[17:07:46] note |  | 
+[17:07:53] thinking | transferMatrix_memLp has two sorrys: (A) AEStronglyMeasurable and (B) pointwise bound. Both are UNPROVABLE without assum | 
+[17:08:29] context |  | 231950/3000000
+[17:08:29] limits |  | 5h:69/100/3091,7d:9/100/589891
+[17:08:30] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 1346,
+  "tokens_per_proof": 56998,
+  "proof_velocity_h": 7.2,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ab8f96c41691",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 25,
+  "ts": "2026-04-10T17:08:30"
+}
+[17:09:45] context |  | 232413/3000000
+[17:09:45] limits |  | 5h:69/100/3015,7d:10/100/589815
+[17:09:46] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 1422,
+  "tokens_per_proof": 56998,
+  "proof_velocity_h": 6.7,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ab8f96c41691",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 27,
+  "ts": "2026-04-10T17:09:46"
+}
+[17:11:00] context |  | 237297/3000000
+[17:11:01] limits |  | 5h:69/100/2940,7d:10/100/589740
+[17:11:01] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 1497,
+  "tokens_per_proof": 62428,
+  "proof_velocity_h": 6.4,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ab8f96c41691",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 28,
+  "ts": "2026-04-10T17:11:01"
+}
+[17:12:16] context |  | 34985/1000000
+[17:12:16] limits |  | 5h:69/100/2864,7d:10/100/589664
+[17:12:17] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 1573,
+  "tokens_per_proof": 2179,
+  "proof_velocity_h": 7.8,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 23,
+  "ts": "2026-04-10T17:12:17"
+}
+[17:13:12] discovery | transferMatrix_memLp is unprovable AS STATED. Without Continuous trace, the kernel exp(-beta*S) is unbounded (trace coul | 
+[17:13:31] context |  | 485879/4000000
+[17:13:31] limits |  | 5h:71/100/2789,7d:10/100/589589
+[17:13:32] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 18,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 1648,
+  "tokens_per_proof": 125190,
+  "proof_velocity_h": 0.7,
+  "max_agent_ctx_pct": 14,
+  "max_agent_name": "abd3645a455f",
+  "compressions": 1,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 252,
+  "ts": "2026-04-10T17:13:32"
+}
+[17:14:46] context |  | 216299/4000000
+[17:14:47] limits |  | 5h:74/100/2714,7d:10/100/589514
+[17:14:47] vitals |  | {
+  "active_agents": 3,
+  "total_agents": 3,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 1723,
+  "tokens_per_proof": 9042,
+  "proof_velocity_h": 7.2,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "af5d7f42beb2",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 25,
+  "ts": "2026-04-10T17:14:47"
+}
+[17:16:02] context |  | 546782/5000000
+[17:16:02] limits |  | 5h:75/100/2638,7d:10/100/589438
+[17:16:03] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 19,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 1799,
+  "tokens_per_proof": 127784,
+  "proof_velocity_h": 0.7,
+  "max_agent_ctx_pct": 14,
+  "max_agent_name": "abd3645a455f",
+  "compressions": 1,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 254,
+  "ts": "2026-04-10T17:16:03"
+}
+[17:17:17] context |  | 278911/5000000
+[17:17:18] limits |  | 5h:76/100/2563,7d:10/100/589363
+[17:17:18] vitals |  | {
+  "active_agents": 4,
+  "total_agents": 4,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 1874,
+  "tokens_per_proof": 16446,
+  "proof_velocity_h": 6.4,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "af5d7f42beb2",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 28,
+  "ts": "2026-04-10T17:17:18"
+}
+[17:18:33] context |  | 270112/3000000
+[17:18:33] limits |  | 5h:77/100/2487,7d:11/100/589287
+[17:18:34] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 1950,
+  "tokens_per_proof": 88087,
+  "proof_velocity_h": 5.1,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ab8f96c41691",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 35,
+  "ts": "2026-04-10T17:18:34"
+}
+[17:19:48] context |  | 275771/3000000
+[17:19:49] limits |  | 5h:78/100/2412,7d:11/100/589212
+[17:19:49] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 2025,
+  "tokens_per_proof": 93671,
+  "proof_velocity_h": 4.9,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ab8f96c41691",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 37,
+  "ts": "2026-04-10T17:19:49"
+}
+[17:21:04] context |  | 282783/3000000
+[17:21:04] limits |  | 5h:79/100/2336,7d:11/100/589136
+[17:21:05] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 2101,
+  "tokens_per_proof": 97735,
+  "proof_velocity_h": 4.7,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ab8f96c41691",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 38,
+  "ts": "2026-04-10T17:21:05"
+}
+[17:22:20] context |  | 322822/5000000
+[17:22:20] limits |  | 5h:79/100/2260,7d:11/100/589060
+[17:22:20] thinking | Now attempting to prove a concrete helper: the temporal plaquette action is bounded on compact groups with bounded trace | 
+[17:22:21] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 2177,
+  "tokens_per_proof": 103531,
+  "proof_velocity_h": 4.6,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ab8f96c41691",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 39,
+  "ts": "2026-04-10T17:22:21"
+}
+[17:23:36] context |  | 292684/3000000
+[17:23:36] limits |  | 5h:80/100/2184,7d:11/100/588984
+[17:23:37] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 2253,
+  "tokens_per_proof": 104697,
+  "proof_velocity_h": 4.5,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ab8f96c41691",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 40,
+  "ts": "2026-04-10T17:23:37"
+}
+[17:24:51] context |  | 301431/3000000
+[17:24:52] limits |  | 5h:81/100/2108,7d:11/100/588908
+[17:24:52] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 2329,
+  "tokens_per_proof": 108270,
+  "proof_velocity_h": 4.3,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ab8f96c41691",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 42,
+  "ts": "2026-04-10T17:24:52"
+}
+[17:26:07] context |  | 301991/3000000
+[17:26:08] limits |  | 5h:82/100/2033,7d:11/100/588833
+[17:26:08] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 2404,
+  "tokens_per_proof": 114080,
+  "proof_velocity_h": 4.2,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ab8f96c41691",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 43,
+  "ts": "2026-04-10T17:26:08"
+}
+[17:27:22] context |  | 310956/3000000
+[17:27:23] limits |  | 5h:83/100/1957,7d:11/100/588757
+[17:27:24] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 3,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 2480,
+  "tokens_per_proof": 115431,
+  "proof_velocity_h": 4.1,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ab8f96c41691",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 44,
+  "ts": "2026-04-10T17:27:24"
+}
+[17:27:49] proved | temporalPlaquetteAction_abs_le: Key lattice gauge estimate proved! The temporal plaquette action |beta * sum(1 - trace/n | 
+[17:28:38] context |  | 314797/3000000
+[17:28:39] limits |  | 5h:83/100/1882,7d:11/100/588682
+[17:28:39] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 4,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 2555,
+  "tokens_per_proof": 87582,
+  "proof_velocity_h": 5.2,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ab8f96c41691",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 46,
+  "ts": "2026-04-10T17:28:39"
+}
+[17:29:46] thinking | Session 180 strategy assessment: proved temporalPlaquetteAction_abs_le (the innermost bound). To complete the kernel bou | 
+[17:29:54] context |  | 318915/3000000
+[17:29:54] limits |  | 5h:83/100/1806,7d:11/100/588606
+[17:29:55] vitals |  | {
+  "active_agents": 2,
+  "total_agents": 2,
+  "session_proofs": 4,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 2631,
+  "tokens_per_proof": 88344,
+  "proof_velocity_h": 5.1,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ab8f96c41691",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 47,
+  "ts": "2026-04-10T17:29:55"
+}
+[17:30:38] discovery | transferMatrix_memLp hypothesis gap: The theorem as stated is UNPROVABLE because (1) without Continuous trace, the kerne | 
+[17:31:09] context |  | 257869/2000000
+[17:31:10] limits |  | 5h:84/100/1731,7d:12/100/588531
+[17:31:10] vitals |  | {
+  "active_agents": 1,
+  "total_agents": 2,
+  "session_proofs": 4,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 2706,
+  "tokens_per_proof": 88884,
+  "proof_velocity_h": 5.0,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ab8f96c41691",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113
+  ],
+  "session_elapsed_min": 48,
+  "ts": "2026-04-10T17:31:10"
+}
+[17:32:25] context |  | 206336/1000000
+[17:32:25] limits |  | 5h:84/100/1655,7d:12/100/588455
+[17:32:26] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 2,
+  "session_proofs": 4,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 2782,
+  "tokens_per_proof": 89534,
+  "proof_velocity_h": 4.9,
+  "max_agent_ctx_pct": 6,
+  "max_agent_name": "ab8f96c41691",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113,
+    113
+  ],
+  "session_elapsed_min": 49,
+  "ts": "2026-04-10T17:32:26"
+}
+[17:33:40] context |  | 706095/7000000
+[17:33:40] limits |  | 5h:85/100/1580,7d:12/100/588380
+[17:33:41] vitals |  | {
+  "active_agents": 6,
+  "total_agents": 22,
+  "session_proofs": 4,
+  "sorrys_open": 113,
+  "sorrys_done": 568,
+  "build_status": "clean",
+  "build_age_s": 2857,
+  "tokens_per_proof": 110615,
+  "proof_velocity_h": 0.9,
+  "max_agent_ctx_pct": 14,
+  "max_agent_name": "abd3645a455f",
+  "compressions": 1,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113,
+    113,
+    113
+  ],
+  "session_elapsed_min": 272,
+  "ts": "2026-04-10T17:33:41"
+}
