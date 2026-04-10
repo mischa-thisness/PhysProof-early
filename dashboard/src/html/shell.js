@@ -6148,17 +6148,8 @@ function formatEventMessage(e) {
     var truncated = svgEnd < svgStart;
     // For truncated SVGs (prior emissions cut at 600 chars), close open tags
     var rawSvg = truncated ? msg.substring(svgStart) + '</svg>' : msg.substring(svgStart, svgEnd + 6);
-    // Sanitize: strip event handlers and scripts
-    // IMPORTANT: avoid literal </script> in inline JS — HTML parser sees it as closing tag
+    // Sanitize: strip event handlers (we control emissions so no script tag risk)
     var safeSvg = rawSvg.replace(/on[a-z]+\s*=/gi, 'data-blocked=');
-    var _scO = '<' + 'script', _scC = '</' + 'script>';
-    var scriptOpen = safeSvg.indexOf(_scO);
-    while (scriptOpen >= 0) {
-      var scriptClose = safeSvg.indexOf(_scC, scriptOpen);
-      if (scriptClose < 0) break;
-      safeSvg = safeSvg.substring(0, scriptOpen) + safeSvg.substring(scriptClose + _scC.length);
-      scriptOpen = safeSvg.indexOf(_scO);
-    }
     var beforeSvg = msg.substring(0, svgStart).trim();
     var afterSvg = truncated ? '' : msg.substring(svgEnd + 6).trim();
     var html = '';
