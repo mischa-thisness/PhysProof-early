@@ -7,6 +7,7 @@ mod server_main {
     use tokio::sync::RwLock;
     use tower_http::services::ServeDir;
 
+    use physproof_studio::server::agent_proxy;
     use physproof_studio::server::api::{self, AppState};
     use physproof_studio::server::lsp_proxy;
     use physproof_studio::server::watcher;
@@ -76,6 +77,8 @@ mod server_main {
         let app = Router::new()
             // API routes
             .merge(api::api_router())
+            // Agent proxy routes (browser -> sidecar, MCP tool backends)
+            .merge(agent_proxy::agent_router())
             // WebSocket endpoint
             .route("/ws", get(ws::ws_handler))
             // LSP WebSocket proxy endpoint (D-03: browser <-> Lean4 LSP bridge)

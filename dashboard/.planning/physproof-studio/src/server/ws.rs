@@ -66,6 +66,55 @@ pub enum WsMessage {
     /// Clients should reinitialize their LSP session.
     #[serde(rename = "lsp_connected")]
     LspConnected,
+    /// Agent streaming text chunk (batched at 50ms intervals per Pitfall 4).
+    ///
+    /// `done` is true when the text stream for this session has ended.
+    /// Per RESEARCH.md Pattern 2: agent message types for the SSE-to-WS bridge.
+    #[serde(rename = "agent_text")]
+    AgentText {
+        session_id: String,
+        text: String,
+        done: bool,
+    },
+    /// Agent tool call notification (sent before tool execution).
+    #[serde(rename = "agent_tool_call")]
+    AgentToolCall {
+        session_id: String,
+        tool_name: String,
+        tool_input: serde_json::Value,
+    },
+    /// Agent tool result (sent after tool execution completes).
+    #[serde(rename = "agent_tool_result")]
+    AgentToolResult {
+        session_id: String,
+        tool_name: String,
+        result: serde_json::Value,
+    },
+    /// Agent session completed (proof succeeded or exhausted retries).
+    #[serde(rename = "agent_complete")]
+    AgentComplete {
+        session_id: String,
+        success: bool,
+        summary: String,
+    },
+    /// Agent error (connection failure, timeout, sidecar error).
+    ///
+    /// Per T-07-08: error messages are sanitized to prevent API key leakage.
+    #[serde(rename = "agent_error")]
+    AgentError {
+        session_id: String,
+        error: String,
+    },
+    /// Agent file lock state change (Pitfall 1: prevent concurrent edits).
+    ///
+    /// Broadcast when the agent acquires or releases a file lock so the
+    /// browser can show lock indicators and prevent user edits.
+    #[serde(rename = "agent_file_lock")]
+    AgentFileLock {
+        file: String,
+        locked: bool,
+        session_id: String,
+    },
 }
 
 /// Manages WebSocket client connections for broadcasting updates.

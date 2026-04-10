@@ -1,3 +1,4 @@
+pub mod agent_proxy;
 pub mod api;
 pub mod build;
 pub mod graph_builder;
