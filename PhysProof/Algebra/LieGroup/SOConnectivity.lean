@@ -2430,6 +2430,9 @@ private lemma su2_simple
       SpecialUnitaryGroup.connected 2 (by omega)
     exact connected_group_no_proper_finite_index N hcl
 
+-- Unitarity + det proofs for the Givens rotation involve large
+-- case splits; 1600000 heartbeats needed.
+set_option maxHeartbeats 1600000 in
 /-- The center of SU(n) (n >= 2) is finite.
 
     Center elements are scalar matrices (diagonal with all entries
@@ -2542,16 +2545,177 @@ private lemma sun_center_finite (n : ℕ) (hn : 2 ≤ n) :
             g.val.val r r = g.val.val s s := by
           intro r s; by_cases hrs : r = s
           · subst hrs; rfl
-          · -- Givens rotation R: e_r → e_s, e_s → -e_r
-            let R : Matrix (Fin n) (Fin n) ℂ := fun a b =>
+          · -- g diagonal + commutes with all SU(n) implies
+            -- g_{rr} = g_{ss}. Use Givens rotation witness.
+            -- Step 1: diagonal commutativity extraction
+            -- For diagonal g and any h in SU(n):
+            --   (h*g)_{rs} = h_{rs}*g_{ss},
+            --   (g*h)_{rs} = g_{rr}*h_{rs}.
+            -- Commutativity forces g_{rr}*h_{rs} = h_{rs}*g_{ss}.
+            have key : ∀ h : SpecialUnitaryGroup n,
+                g.val.val r r * h.val r s =
+                h.val r s * g.val.val s s := by
+              intro h
+              have hc := congr_fun (congr_fun (hcomm_su h) r) s
+              simp only [Matrix.mul_apply] at hc
+              -- Simplify LHS sum using g diagonal
+              have lhs_eq : ∀ k, h.val r k * g.val.val k s =
+                  if k = s then h.val r s * g.val.val s s
+                  else 0 := fun k => by
+                by_cases hk : k = s
+                · rw [hk, if_pos rfl]
+                · rw [hoff k s hk, mul_zero, if_neg hk]
+              have rhs_eq : ∀ k, g.val.val r k * h.val k s =
+                  if k = r then g.val.val r r * h.val r s
+                  else 0 := fun k => by
+                by_cases hk : k = r
+                · rw [hk, if_pos rfl]
+                · rw [hoff r k (Ne.symm hk), zero_mul, if_neg hk]
+              have hlhs : ∑ k, h.val r k * g.val.val k s =
+                  h.val r s * g.val.val s s :=
+                (Finset.sum_eq_single s
+                  (fun k _ hk => by rw [lhs_eq, if_neg hk])
+                  (fun h => absurd (Finset.mem_univ s) h)).trans
+                  (by rw [lhs_eq, if_pos rfl])
+              have hrhs : ∑ k, g.val.val r k * h.val k s =
+                  g.val.val r r * h.val r s :=
+                (Finset.sum_eq_single r
+                  (fun k _ hk => by rw [rhs_eq, if_neg hk])
+                  (fun h => absurd (Finset.mem_univ r) h)).trans
+                  (by rw [rhs_eq, if_pos rfl])
+              rw [hlhs, hrhs] at hc; exact hc.symm
+            -- Step 2: Givens rotation R in (r,s)-plane
+            -- Use `set` to keep R opaque in the goal
+            set R : Matrix (Fin n) (Fin n) ℂ := fun a b =>
               if a = r ∧ b = s then 1
               else if a = s ∧ b = r then -1
               else if a = b ∧ a ≠ r ∧ a ≠ s then 1
-              else 0
-            -- R is unitary with det 1 (sorry for proof of membership)
-            -- The key extraction only needs commutativity, which we get
-            -- once R ∈ SU(n).
-            sorry
+              else 0 with hR_def
+            -- Helper: simplified row form of R
+            have hR_entry : ∀ a k, R a k =
+                if a = r ∧ k = s then 1
+                else if a = s ∧ k = r then -1
+                else if a = k ∧ a ≠ r ∧ a ≠ s then 1
+                else 0 := fun a k => by rw [hR_def]
+            -- Step 3: R has real entries (star = id)
+            have hRreal : ∀ a b,
+                star (R a b) = R a b := fun a b => by
+              simp only [hR_entry]; split_ifs <;> simp
+            -- Step 4: R*Rstar = 1 (unitarity)
+            have hRu : R * Matrix.conjTranspose R = 1 := by
+              ext a b
+              simp only [Matrix.mul_apply, Matrix.conjTranspose_apply,
+                Matrix.one_apply]
+              simp_rw [hRreal]
+              -- Each entry of R*R^T = delta_{ab}
+              -- Use the row structure: each row has exactly one
+              -- nonzero entry, and different rows hit different
+              -- columns.
+              -- Use R*R^T computed entry-by-entry
+              -- Each row has exactly one nonzero entry,
+              -- so (R*R^T)_{ab} = delta_{ab}.
+              -- Column structure of R:
+              --   Column r: R(s,r)=-1, rest 0
+              --   Column s: R(r,s)=1, rest 0
+              --   Column c: R(c,c)=1, rest 0 (c/=r,s)
+              -- So R^T*R = 1 as well (columns orthonormal).
+              -- We use a direct Finset.sum calculation.
+              have hRsq : ∀ a b, ∑ k, R a k * R b k =
+                  if a = b then 1 else 0 := by
+                intro a b
+                by_cases hab : a = b
+                · rw [if_pos hab, hab]
+                  -- ||row b||^2 = 1
+                  have hsub : ∀ k, R b k * R b k =
+                      if b = r then (if k = s then 1 else 0)
+                      else if b = s then (if k = r then 1 else 0)
+                      else (if k = b then 1 else 0) := by
+                    intro k; simp only [hR_def]
+                    by_cases hbr : b = r <;> by_cases hbs : b = s <;>
+                      by_cases hkr : k = r <;> by_cases hks : k = s
+                    all_goals (try { simp_all; ring })
+                    all_goals (try simp_all)
+                    all_goals exact Ne.symm ‹_›
+                  simp_rw [hsub]
+                  split_ifs <;> exact Fintype.sum_ite_eq' _ _
+                · rw [if_neg hab]
+                  apply Finset.sum_eq_zero
+                  intro k _; simp only [hR_def]
+                  by_cases har : a = r <;> by_cases hbr : b = r <;>
+                    by_cases has' : a = s <;> by_cases hbs : b = s <;>
+                    by_cases hkr : k = r <;> by_cases hks : k = s
+                  all_goals (try { simp_all; ring })
+                  all_goals (try simp_all)
+                  all_goals exact Ne.symm ‹_›
+              simp_rw [hRsq]
+            -- Step 5: det R = 1
+            have hRd : R.det = 1 := by
+              rw [Matrix.det_apply',
+                ← Finset.add_sum_erase _ _
+                  (Finset.mem_univ (Equiv.swap r s))]
+              -- All σ /= swap(r,s) have zero product
+              rw [show ∑ σ ∈ Finset.univ.erase (Equiv.swap r s),
+                ↑(Equiv.Perm.sign σ) * ∏ i, R (σ i) i = 0 from by
+                apply Finset.sum_eq_zero; intro σ hσ
+                rw [Finset.mem_erase] at hσ
+                suffices ∏ i, R (σ i) i = 0 by
+                  rw [this, mul_zero]
+                by_contra hne
+                exact hσ.1 (Equiv.ext fun i => by
+                  have hpi : R (σ i) i ≠ 0 := fun h0 =>
+                    hne (Finset.prod_eq_zero (Finset.mem_univ i) h0)
+                  -- R(σ(i), i) /= 0 forces σ(i) to be the
+                  -- unique nonzero row in column i
+                  by_cases hir : i = r
+                  · -- Column r: only R(s,r) = -1 is nonzero
+                    rw [hir]; rw [hir] at hpi
+                    rw [Equiv.swap_apply_left]
+                    by_contra hne2
+                    apply hpi
+                    rw [hR_entry]
+                    simp [hrs, Ne.symm hrs, hne2]
+                  · by_cases his : i = s
+                    · -- Column s: only R(r,s) = 1 is nonzero
+                      rw [his]; rw [his] at hpi
+                      rw [Equiv.swap_apply_right]
+                      by_contra hne2
+                      apply hpi
+                      rw [hR_entry]
+                      simp [hrs, Ne.symm hrs, hne2]
+                    · -- Column i (i/=r,s): only R(i,i) = 1
+                      rw [Equiv.swap_apply_of_ne_of_ne hir his]
+                      by_contra hne2
+                      apply hpi
+                      rw [hR_entry]
+                      simp [hir, his, hne2])]
+              rw [add_zero, Equiv.Perm.sign_swap hrs]
+              simp only [Units.val_neg, Units.val_one,
+                Int.cast_neg, Int.cast_one]
+              rw [← Finset.mul_prod_erase _ _
+                    (Finset.mem_univ r),
+                ← Finset.mul_prod_erase _ _
+                  (Finset.mem_erase.mpr
+                    ⟨Ne.symm hrs, Finset.mem_univ s⟩)]
+              simp only [Equiv.swap_apply_left,
+                Equiv.swap_apply_right, hR_entry]
+              simp only [hrs, Ne.symm hrs, and_self, ite_true,
+                and_true, ite_false, and_false, not_true,
+                not_false_eq_true]
+              rw [Finset.prod_eq_one fun k hk => by
+                simp only [Finset.mem_erase] at hk
+                have hks : k ≠ s := hk.1
+                have hkr : k ≠ r := hk.2.1
+                rw [Equiv.swap_apply_of_ne_of_ne hkr hks]
+                simp only [hR_def]
+                simp [hkr, hks]]
+              ring
+            -- Step 6: Construct Rsu in SU(n) and extract
+            let Rsu : SpecialUnitaryGroup n := ⟨R, hRu, hRd⟩
+            have hRrs : Rsu.val r s = 1 := by
+              show R r s = 1
+              rw [hR_entry]; simp [hrs]
+            have := key Rsu
+            rw [hRrs, mul_one, one_mul] at this; exact this
         -- g is scalar
         have hscalar : g.val.val ∈
             Set.range (Matrix.scalar (Fin n)) :=
@@ -2914,5 +3078,6 @@ assert_no_sorry so3_iterate_to_pi_rotation
 -- assert_no_sorry SU2_is_compact_simple  -- skip: transitive sorry (center_finite)
 -- assert_no_sorry SU3_is_compact_simple  -- skip: transitive sorry
 -- assert_no_sorry sun_simple  -- depends on sun_center_finite (sorry'd)
+assert_no_sorry sun_center_finite
 end PhysProof
 -- ============================================================

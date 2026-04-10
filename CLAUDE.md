@@ -142,7 +142,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-09T17:59:40-06:00 -->
+<!-- Last updated: 2026-04-09T20:11:17-06:00 -->
 
 ## Current Project State
 
@@ -150,15 +150,14 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 115
-- Done: 556 (genuine proofs)
+- Open: 114
+- Done: 557 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 109
+- Ready: 108
 - Blocked: 0
 - Stuck: 6
 
 ### Recently Proven
-- `inclSM_mem_stabilizer` — session 172 (fin_cases brute force)
 - `stepApprox_eq_of_proj_Ico_eq` — session 157
 - `poincareAction` — session 155
 - `vacuum_invariant` — session 155
@@ -176,11 +175,6 @@ Build completed successfully.
        172 sessions
 
 ### Next Priority
-1. Prove `stabilizer_le_inclSM_range` (~150 lines) — block diagonal structure from centralizer of `diag(a,a,a,b,b)` with a≠b
-2. Prove `hdiag` in SOConnectivity.lean:2554 (~40 lines) — Givens rotation argument for diagonal equality in center(SU(n))
-3. Continue spectral pipeline work
-
-**Session 172 status changes:**
-- `inclSM_mem_stabilizer`: proved via `fin_cases i <;> fin_cases j` + `simp_all [Fin.addCases]` (key was adding `Fin.addCases` to simp set)
-- `assert_no_sorry stabilizer_is_standard_model` guard: disabled (incorrect — 2 transitive sorrys remain)
-- Build: fixed (was broken by incorrect guard)
+1. Prove `hdiag` in SOConnectivity.lean:2554 — retry with fixed tactics (`linear_combination` for ℂ, correct Mathlib API names)
+2. Prove `stabilizer_le_inclSM_range` (~150 lines) — the hard direction of stabilizer = SM
+3. Continue spectral pipeline: `weighted_stepFun_L2_convergence` is the bottleneck unblocking 10+ downstream sorrys

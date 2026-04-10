@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-09T17:59:39.800325",
+  "generated": "2026-04-09T20:11:16.906835",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -1284,70 +1284,70 @@
     },
     "sun_center_finite": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2449,
+      "line": 2452,
       "kind": "lemma",
       "signature": "private lemma sun_center_finite (n : \u2115) (hn : 2 \u2264 n) : Finite (Subgroup.center (SpecialUnitaryGroup n))",
       "hash": "60f3780cd9a8df1f"
     },
     "psu_simple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2585,
+      "line": 2749,
       "kind": "lemma",
       "signature": "private lemma psu_simple (n : \u2115) (hn : 2 \u2264 n) : \u2200 (M : Subgroup (SpecialUnitaryGroup n \u29f8 Subgroup.center (SpecialUnitaryGroup n))), M.Normal \u2192 M = \u22a5 \u2228 M = \u22a4",
       "hash": "b2b094fa62840ae3"
     },
     "sun_simple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2615,
+      "line": 2779,
       "kind": "lemma",
       "signature": "private lemma sun_simple (n : \u2115) (hn : 3 \u2264 n) : \u2200 (N : Subgroup (SpecialUnitaryGroup n)), N.Normal \u2192 IsClosed (N : Set (SpecialUnitaryGroup n)) \u2192 ConnectedSpace N \u2192 N = \u22a5 \u2228 N = \u22a4",
       "hash": "39587c6921b2b559"
     },
     "instIsTopologicalGroupSU": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2710,
+      "line": 2874,
       "kind": "instance",
       "signature": "instance instIsTopologicalGroupSU (n : \u2115) : IsTopologicalGroup (SpecialUnitaryGroup n) where continuous_mul",
       "hash": "534b7a40f7cdf83e"
     },
     "instCompactSimpleLieGroupSU": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2720,
+      "line": 2884,
       "kind": "instance",
       "signature": "instance instCompactSimpleLieGroupSU (n : \u2115) (hn : 2 \u2264 n) : CompactSimpleLieGroup (SpecialUnitaryGroup n) where topGroup",
       "hash": "7a3cf59d1527d159"
     },
     "son_simple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2766,
+      "line": 2930,
       "kind": "lemma",
       "signature": "private lemma son_simple (n : \u2115) (hn : 5 \u2264 n) : \u2200 (N : Subgroup (SpecialOrthogonalGroup n)), N.Normal \u2192 IsClosed (N : Set (SpecialOrthogonalGroup n)) \u2192 ConnectedSpace N \u2192 N = \u22a5 \u2228 N = \u22a4",
       "hash": "adf26d69cbdb745c"
     },
     "instIsTopologicalGroupSO": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2780,
+      "line": 2944,
       "kind": "instance",
       "signature": "instance instIsTopologicalGroupSO (n : \u2115) : IsTopologicalGroup (SpecialOrthogonalGroup n) where continuous_mul",
       "hash": "10ead8092d8e9031"
     },
     "SOSimple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2790,
+      "line": 2954,
       "kind": "instance",
       "signature": "instance SOSimple (n : \u2115) (hn : 3 \u2264 n) (h4 : n \u2260 4) : CompactSimpleLieGroup (SpecialOrthogonalGroup n) where topGroup",
       "hash": "6beac9c932f6bcc5"
     },
     "SU2_is_compact_simple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2893,
+      "line": 3057,
       "kind": "theorem",
       "signature": "theorem SU2_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 2) := instCompactSimpleLieGroupSU 2 (by omega) theorem SU3_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 3)",
       "hash": "f734b4c36f680c11"
     },
     "SU3_is_compact_simple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2896,
+      "line": 3060,
       "kind": "theorem",
       "signature": "theorem SU3_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 3) := instCompactSimpleLieGroupSU 3 (by omega)",
       "hash": "6c964f88d48e6109"
@@ -13037,91 +13037,91 @@
     },
     "inclSM_range_le_stabilizer": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 296,
+      "line": 277,
       "kind": "theorem",
       "signature": "theorem inclSM_range_le_stabilizer (v : \u211d) (hv : v \u2260 0) : inclSM.range \u2264 vevStabilizer v hv",
       "hash": "1680139bfd2f1817"
     },
     "stabilizer_le_inclSM_range": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 304,
+      "line": 285,
       "kind": "theorem",
       "signature": "private theorem stabilizer_le_inclSM_range (v : \u211d) (hv : v \u2260 0) : vevStabilizer v hv \u2264 inclSM.range",
       "hash": "b0704f22208c5eb8"
     },
     "inclSM_range_eq_stabilizer": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 311,
+      "line": 292,
       "kind": "theorem",
       "signature": "private theorem inclSM_range_eq_stabilizer (v : \u211d) (hv : v \u2260 0) : inclSM.range = vevStabilizer v hv",
       "hash": "4a93b5573ff5a2d7"
     },
     "inclSM_ker_eq_smKernel'": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 318,
+      "line": 299,
       "kind": "theorem",
       "signature": "private theorem inclSM_ker_eq_smKernel' : inclSM.ker = SMKernel",
       "hash": "6dd794b5ba259e8d"
     },
     "inclSM_to_stabilizer": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 338,
+      "line": 319,
       "kind": "def",
       "signature": "private def inclSM_to_stabilizer (v : \u211d) (hv : v \u2260 0) : StandardModelGroup \u2192* (vevStabilizer v hv) where toFun x",
       "hash": "ee392219627a44df"
     },
     "inclSM_to_stabilizer_surjective": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 348,
+      "line": 329,
       "kind": "theorem",
       "signature": "private theorem inclSM_to_stabilizer_surjective (v : \u211d) (hv : v \u2260 0) : Function.Surjective (inclSM_to_stabilizer v hv)",
       "hash": "409d5310233321dc"
     },
     "inclSM_to_stabilizer_ker": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 359,
+      "line": 340,
       "kind": "theorem",
       "signature": "private theorem inclSM_to_stabilizer_ker (v : \u211d) (hv : v \u2260 0) : (inclSM_to_stabilizer v hv).ker = SMKernel",
       "hash": "0f1c227986d2ec15"
     },
     "stabilizer_is_standard_model": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 382,
+      "line": 363,
       "kind": "theorem",
       "signature": "theorem stabilizer_is_standard_model (v : \u211d) (hv : v \u2260 0) : \u2203 (f : StandardModelGaugeGroup \u2243* (vevStabilizer v hv)), True",
       "hash": "e98c1a9785df8e81"
     },
     "massive_boson_count": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 411,
+      "line": 392,
       "kind": "theorem",
       "signature": "theorem massive_boson_count : (5 ^ 2 - 1) - (3 ^ 2 - 1 + (2 ^ 2 - 1) + 1) = 12 := by norm_num /",
       "hash": "cf7bd6771c630625"
     },
     "goldstone_count": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 420,
+      "line": 401,
       "kind": "theorem",
       "signature": "theorem goldstone_count : (5 ^ 2 - 1) - (3 ^ 2 - 1 + (2 ^ 2 - 1) + 1) = 12 := by norm_num /-!",
       "hash": "cbd5a683cecb5fab"
     },
     "elitzur_theorem_statement": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 442,
+      "line": 423,
       "kind": "theorem",
       "signature": "theorem elitzur_theorem_statement : True",
       "hash": "4667af51db8addd2"
     },
     "fms_mechanism_statement": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 467,
+      "line": 448,
       "kind": "theorem",
       "signature": "theorem fms_mechanism_statement : True",
       "hash": "ce05a5fd4df7da2a"
     },
     "hierarchy_ratio": {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 499,
+      "line": 480,
       "kind": "theorem",
       "signature": "theorem hierarchy_ratio : (16 : \u2115) - 2 = 14 := by norm_num",
       "hash": "0c5a662247f765e1"

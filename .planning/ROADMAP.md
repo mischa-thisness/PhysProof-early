@@ -105,9 +105,9 @@ Plans:
   3. User can navigate via go-to-definition (click to jump), hover documentation, and autocomplete suggestions from the LSP
 **Plans**: 3 plans
 Plans:
-- [ ] 05-01-PLAN.md -- Server-side LSP proxy: Lean4 process lifecycle, memory watchdog, WebSocket-to-stdio bridge
-- [ ] 05-02-PLAN.md -- Editor JS bundle: lean4monaco installation, Vite build config, editor-island.js interop bridge
-- [ ] 05-03-PLAN.md -- Leptos integration: editor components, store signals, layout wiring, cross-navigation
+- [x] 05-01-PLAN.md -- Server-side LSP proxy: Lean4 process lifecycle, memory watchdog, WebSocket-to-stdio bridge
+- [x] 05-02-PLAN.md -- Editor JS bundle: lean4monaco installation, Vite build config, editor-island.js interop bridge
+- [x] 05-03-PLAN.md -- Leptos integration: editor components, store signals, layout wiring, cross-navigation
 **UI hint**: yes
 
 ### Phase 6: Editor Advanced Features

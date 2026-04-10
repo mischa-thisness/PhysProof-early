@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-09T17:59:40.320570",
+  "generated": "2026-04-09T20:11:17.462865",
   "stats": {
-    "total": 116,
-    "total_sorry_tokens": 150,
-    "done": 555,
+    "total": 114,
+    "total_sorry_tokens": 148,
+    "done": 557,
     "vacuous": 0,
-    "ready": 110,
+    "ready": 108,
     "blocked": 0,
     "stuck": 6,
     "in_progress": 0,
@@ -23,10 +23,10 @@
         "done_tokens": 126
       },
       "2": {
-        "open": 14,
-        "done": 133,
-        "open_tokens": 14,
-        "done_tokens": 133
+        "open": 13,
+        "done": 134,
+        "open_tokens": 13,
+        "done_tokens": 134
       },
       "3": {
         "open": 26,
@@ -59,10 +59,10 @@
         "done_tokens": 19
       },
       "8": {
-        "open": 6,
-        "done": 18,
-        "open_tokens": 7,
-        "done_tokens": 18
+        "open": 5,
+        "done": 19,
+        "open_tokens": 6,
+        "done_tokens": 19
       },
       "9": {
         "open": 6,
@@ -2473,13 +2473,13 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2449,
+      "line": 2452,
       "name": "lemma sun_center_finite",
       "kind": "lemma",
       "decl_name": "sun_center_finite",
-      "status": "open",
+      "status": "done",
       "difficulty": "unknown",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "",
       "strategy": "",
       "reference": "",
@@ -2492,7 +2492,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-09T20:11:17.378616",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -2507,7 +2507,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2585,
+      "line": 2749,
       "name": "lemma psu_simple",
       "kind": "lemma",
       "decl_name": "psu_simple",
@@ -2541,7 +2541,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2720,
+      "line": 2884,
       "name": "instance instCompactSimpleLieGroupSU",
       "kind": "instance",
       "decl_name": "instCompactSimpleLieGroupSU",
@@ -2575,7 +2575,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2766,
+      "line": 2930,
       "name": "lemma son_simple",
       "kind": "lemma",
       "decl_name": "son_simple",
@@ -2609,7 +2609,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2790,
+      "line": 2954,
       "name": "instance SOSimple",
       "kind": "instance",
       "decl_name": "SOSimple",
@@ -16925,9 +16925,9 @@
       "name": "theorem inclSM_mem_stabilizer",
       "kind": "theorem",
       "decl_name": "inclSM_mem_stabilizer",
-      "status": "open",
+      "status": "done",
       "difficulty": "trivial",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Block diagonal matrices from inclSM commute with the diagonal VEV.",
       "strategy": "",
       "reference": "",
@@ -16941,7 +16941,7 @@
         "grand_unification"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-09T19:02:10.640227",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -16956,7 +16956,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 304,
+      "line": 285,
       "name": "theorem stabilizer_le_inclSM_range",
       "kind": "theorem",
       "decl_name": "stabilizer_le_inclSM_range",
@@ -16991,7 +16991,7 @@
     },
     {
       "file": "PhysProof/Physics/GUT/SymmetryBreaking.lean",
-      "line": 382,
+      "line": 363,
       "name": "theorem stabilizer_is_standard_model",
       "kind": "theorem",
       "decl_name": "stabilizer_is_standard_model",
@@ -25899,7 +25899,7 @@
       ],
       "axiom_count": 10,
       "status": "blocked",
-      "sorry_count": 5
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
@@ -31065,7 +31065,7 @@
       ],
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 2
+      "sorry_count": 1
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
