@@ -103,11 +103,12 @@ Plans:
   1. User can open and edit Lean4 files in a Monaco-based editor with syntax highlighting and red squiggles on errors from the Lean4 LSP
   2. User sees proof goal state in an InfoView panel that updates as the cursor moves through a tactic proof
   3. User can navigate via go-to-definition (click to jump), hover documentation, and autocomplete suggestions from the LSP
-**Plans**: 3 plans
+**Plans**: 4 plans
 Plans:
 - [x] 05-01-PLAN.md -- Server-side LSP proxy: Lean4 process lifecycle, memory watchdog, WebSocket-to-stdio bridge
 - [x] 05-02-PLAN.md -- Editor JS bundle: lean4monaco installation, Vite build config, editor-island.js interop bridge
 - [x] 05-03-PLAN.md -- Leptos integration: editor components, store signals, layout wiring, cross-navigation
+- [ ] 05-04-PLAN.md -- Gap closure: fix open_file visibility and wire EditorLspStatus to WebSocket messages
 **UI hint**: yes
 
 ### Phase 6: Editor Advanced Features
@@ -158,7 +159,7 @@ Plans:
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9
+Phases execute in numeric order: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9
 
 Note: Phases 2, 3, and 5 all depend only on Phase 1 and can execute in parallel after Phase 1 completes.
 
@@ -168,7 +169,7 @@ Note: Phases 2, 3, and 5 all depend only on Phase 1 and can execute in parallel 
 | 2. Proof Dashboard | 0/6 | Planning complete | - |
 | 3. Core Dependency Graph | 0/4 | Planning complete | - |
 | 4. Advanced Graph Features | 0/4 | Planning complete | - |
-| 5. Lean4 Editor Core | 0/3 | Planning complete | - |
+| 5. Lean4 Editor Core | 0/4 | Gap closure planned | - |
 | 6. Editor Advanced Features | 0/0 | Not started | - |
 | 7. AI Agent Integration | 0/0 | Not started | - |
 | 8. Physics & Experimental Data | 0/0 | Not started | - |
