@@ -540,6 +540,7 @@ theorem kraft_counting_lemma (U : UniversalInterpreter)
     (m n : ℕ) (hmn : m ≤ n) :
     (prefixesAt (compressibilityLevel U m) n).ncard ≤ 2 ^ (n - m) := by
   sorry
+  -- @audit severity:high type:false-statement target:kraft_counting_lemma session:139
   -- SORRY STATUS: Kraft counting — statement is FALSE with current defs
   -- DIFFICULTY: Impossible (statement is false, not merely hard)
   --
@@ -672,6 +673,7 @@ theorem martin_lof_random_incompressible (U : UniversalInterpreter)
     --   isIncompressible U s → EffectiveMLRandom U s
     -- which IS proved below as `incompressible_implies_effective_random`.
     sorry
+    -- @audit severity:high type:false-statement target:martin_lof_random_incompressible session:139
     -- SORRY STATUS: Statement is FALSE — cannot be proved
     -- DIFFICULTY: Impossible (statement is false, not merely hard)
     -- STRATEGY: No strategy — the conclusion `MLRandom s` is false for

@@ -506,12 +506,32 @@ theorem transferMatrix_memLp {G : Type*}
     MeasureTheory.MemLp
       (transferMatrixFun _β trace n ψ.toFun)
       2 (spatialHaarMeasure G N) := by
-  sorry
-  -- NOTE: Requires showing (1) AEStronglyMeasurable for the Bochner integral
-  -- and (2) L2-norm bound. On the compact space with finite measure, the
-  -- kernel is bounded by 1 (exp(-S) <= 1), so the result is bounded by
-  -- integral |psi| d mu <= ||psi||_1 <= mu(X)^{1/2} ||psi||_2 by Holder.
-  -- DIFFICULTY: Medium
+  -- The product Haar measure on G^{spatial links} is finite (compact group).
+  haveI : MeasureTheory.IsFiniteMeasure (spatialHaarMeasure G N) := by
+    unfold spatialHaarMeasure
+    exact MeasureTheory.Measure.pi.instIsFiniteMeasure _
+  -- Use MemLp.of_bound: AEStronglyMeasurable + pointwise bound → MemLp.
+  -- Sub-goal (A): AEStronglyMeasurable
+  have hmeas : MeasureTheory.AEStronglyMeasurable
+      (transferMatrixFun _β trace n ψ.toFun) (spatialHaarMeasure G N) := by
+    sorry
+    -- NOTE: Requires showing the parameterized Bochner integral
+    --   U ↦ ∫_{U'} K(U,U') * psi(U') dmu(U')
+    -- is AEStronglyMeasurable. Mathlib has StronglyMeasurable.integral_prod_left
+    -- for alpha x beta products, but SpatialGaugeConfig is a Pi type (SpatialLink -> G).
+    -- Needs: jointly measurable (U, U') ↦ K(U,U') * psi(U') on the Pi product.
+    -- DIFFICULTY: Hard (Mathlib API bridge for Pi-type parameterized integrals)
+  -- Sub-goal (B): Pointwise bound (the integral is bounded by a constant AE)
+  have hbound : ∃ C : ℝ, ∀ᵐ U ∂(spatialHaarMeasure G N),
+      ‖transferMatrixFun _β trace n ψ.toFun U‖ ≤ C := by
+    sorry
+    -- NOTE: |exp(-S)| <= exp(|beta| * 3 * N^3 * 2) since |1 - (1/n)*trace(g)| <= 2.
+    -- So |K(U,U')| <= mu_temporal(X) * exp(C_beta) for bounded beta.
+    -- Then |(T psi)(U)| <= K_bound * integral |psi| dmu <= K_bound * ||psi||_1
+    --   <= K_bound * mu_spatial(X)^{1/2} * ||psi||_2 by Cauchy-Schwarz.
+    -- DIFFICULTY: Medium (chain of inequalities, all standard)
+  obtain ⟨C, hC⟩ := hbound
+  exact MeasureTheory.MemLp.of_bound hmeas C hC
 
 /-- The transfer matrix T on TimesliceHilbert (L2).
     Wraps `transferMatrixFun` into the L2 space using `transferMatrix_memLp`.

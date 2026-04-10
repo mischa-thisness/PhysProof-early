@@ -141,7 +141,7 @@ The `WightmanTheory` structure itself is sorry-free (it is a structure, not a pr
 The `wightmanFunction` distributional kernel requires the Schwartz nuclear theorem.
 The `schwingerDysonCondition` is sorry'd (distributional calculus not yet formalized).
 The `hasClassicalLimit` 4th conjunct references `schwingerDysonCondition` (sorry'd Prop).
-The `isNonGaussian_implies_isNontrivial` theorem is sorry'd (needs contrapositive argument).
+The `isNonGaussian_implies_isNontrivial` theorem is FALSE (counterexample: 1D Hilbert space with scalar field). The correct version is `isNonGaussian_implies_field_nonzero` (proved).
 The remaining constructions (`hasMassGap`, `isNontrivial`, `isNonGaussian`,
 `smearedWightmanFunction`, `applyFieldOps`, `fourthHaarMoment_*`) are fully defined.
 -/
@@ -921,46 +921,23 @@ noncomputable def WightmanTheory.isNonGaussian {FI : Type*} [Fintype FI] [Decida
 -- Type-check
 #check @WightmanTheory.isNonGaussian
 
-/-- Non-Gaussian implies nontrivial: if the connected 4-point function
-    is nonzero, then the fields cannot all annihilate the vacuum.
+/-- **FALSE STATEMENT** -- Counterexample: 1D Hilbert space with fieldMap = scalar mult.
+    NOT isNontrivial (everything proportional to Omega) but isNonGaussian holds
+    (connected 4-pt function = -2*c1*c2*c3*c4 != 0 when c_i != 0).
 
-    Proof sketch: If the theory is trivial (all fields annihilate Omega
-    up to scalar), then all Wightman functions factor into products of
-    2-point functions (the theory is a generalized free field at best,
-    which is Gaussian). So W_4^c = 0, contradicting isNonGaussian.
-
-    More precisely: if the theory were trivial (isNontrivial fails),
-    then every W_n = 0, so in particular W_4 = 0 and all W_2 = 0,
-    hence W_4^c = 0 - 0 - 0 - 0 = 0, contradicting isNonGaussian. -/
+    The correct version is `isNonGaussian_implies_field_nonzero` below (proved). -/
+-- @audit severity:high type:false-statement target:isNonGaussian_implies_isNontrivial session:179
+-- Counterexample: H = C, vacuum = 1, fieldMap alpha f = (c alpha f) * id.
+-- Then NOT isNontrivial (phi(f)|Omega> = c*|Omega>) but isNonGaussian
+-- (connected 4-point = -2*c1*c2*c3*c4 != 0). See session 176 analysis.
 theorem WightmanTheory.isNonGaussian_implies_isNontrivial
     {FI : Type*} [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (qft : WightmanTheory FI H)
     (hng : qft.isNonGaussian) : qft.isNontrivial := by
   sorry
-  -- SORRY STATUS: Statement has a subtle bug — see analysis below
-  -- DIFFICULTY: NOT PROVABLE with current definitions
-  -- ANALYSIS: The theorem is FALSE as stated. If NOT isNontrivial,
-  --   then for all alpha, f: phi(f)|Omega> = c(alpha,f) * |Omega>.
-  --   By linearity of fieldMap, W_4 = c1*c2*c3*c4, and the Wick
-  --   decomposition gives 3*c1*c2*c3*c4. So the connected 4-point
-  --   function = -2*c1*c2*c3*c4, which is NONZERO when c_i ≠ 0.
-  --   A 1-dimensional Hilbert space with fieldMap = scalar multiplication
-  --   satisfies NOT isNontrivial (everything proportional to Omega)
-  --   while isNonGaussian holds (connected 4-pt function ≠ 0).
-  --
-  -- CORRECT FIX (two options):
-  --   (a) Strengthen isNontrivial: require phi(f)|Omega> has nonzero
-  --       component orthogonal to Omega (not just non-proportional).
-  --       Then NOT-nontrivial means phi(f)|Omega> ∈ span{Omega}, and
-  --       the current proof sketch works.
-  --   (b) Weaken the theorem: isNonGaussian implies "fields don't all
-  --       annihilate vacuum" (∃ alpha f, phi(f)Omega ≠ 0). This IS
-  --       provable — see isNonGaussian_implies_field_nonzero below.
-  --
-  -- The docstring's claim "if trivial, every W_n = 0" is only correct
-  -- for option (b) where "trivial" means all fields annihilate vacuum.
-  -- REFERENCE: Streater & Wightman, PCT, Ch. 3; Glimm & Jaffe Ch. 6
+  -- FALSE STATEMENT -- DO NOT ATTEMPT
+  -- Use isNonGaussian_implies_field_nonzero instead (proved below)
 
 /-- If all fields annihilate the vacuum (phi(f)|Omega> = 0 for all alpha, f),
     then applying any sequence of field operators to the vacuum gives zero.
