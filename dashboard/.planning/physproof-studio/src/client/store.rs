@@ -220,6 +220,48 @@ pub struct TacticPreviewIndex(pub RwSignal<Option<usize>>);
 #[derive(Debug, Clone)]
 pub struct TacticPreviewGoalState(pub RwSignal<Option<String>>);
 
+// ===// Phase 6: Statement verification types and signal wrappers
+
+/// Result of a single verification check.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum CheckResult {
+    Pass,
+    Fail(String),
+    Inconclusive(String),
+    Running,
+    NotStarted,
+}
+
+/// Scorecard for all 4 verification checks.
+#[derive(Debug, Clone)]
+pub struct VerificationScorecard {
+    pub vacuity: CheckResult,
+    pub circularity: CheckResult,
+    pub type_constraint: CheckResult,
+    pub counterexample: CheckResult,
+}
+
+impl Default for VerificationScorecard {
+    fn default() -> Self {
+        Self {
+            vacuity: CheckResult::NotStarted,
+            circularity: CheckResult::NotStarted,
+            type_constraint: CheckResult::NotStarted,
+            counterexample: CheckResult::NotStarted,
+        }
+    }
+}
+
+/// Newtype signal wrappers for Phase 6 verification state.
+#[derive(Debug, Clone)]
+pub struct VerificationResults(pub RwSignal<Option<VerificationScorecard>>);
+
+#[derive(Debug, Clone)]
+pub struct VerificationLoading(pub RwSignal<bool>);
+
+#[derive(Debug, Clone)]
+pub struct VerificationTarget(pub RwSignal<Option<String>>);
+
 /// Provide all application state signals via Leptos context.
 ///
 /// Call once at the root of the component tree (in `App`).
@@ -276,4 +318,9 @@ pub fn provide_app_store() {
     provide_context(TacticSearchActive(RwSignal::new(None)));
     provide_context(TacticPreviewIndex(RwSignal::new(None)));
     provide_context(TacticPreviewGoalState(RwSignal::new(None)));
+
+    // Phase 6: Verification state
+    provide_context(VerificationResults(RwSignal::new(None)));
+    provide_context(VerificationLoading(RwSignal::new(false)));
+    provide_context(VerificationTarget(RwSignal::new(None)));
 }

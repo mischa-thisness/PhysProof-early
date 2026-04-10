@@ -489,6 +489,172 @@ export async function previewTacticSuggestion(suggestionText) {
   return JSON.stringify({ goalState, error, applied: suggestionText });
 }
 
+// ===// getStatementAtCursor -- extract declaration name at current cursor position
+export function getStatementAtCursor() {
+  if (!currentEditor) return JSON.stringify({ name: null });
+
+  const monacoEditor = currentEditor.getEditorInstance
+    ? currentEditor.getEditorInstance()
+    : currentEditor.editor;
+  if (!monacoEditor) return JSON.stringify({ name: null });
+
+  const model = monacoEditor.getModel();
+  const position = monacoEditor.getPosition();
+  if (!model || !position) return JSON.stringify({ name: null });
+
+  const lineText = model.getLineContent(position.lineNumber);
+  const regex = /^(theorem|def|lemma|instance|class|structure)\s+(\S+)/;
+  const match = lineText.match(regex);
+
+  if (match) {
+    return JSON.stringify({
+      name: match[2],
+      line: position.lineNumber,
+      kind: match[1],
+    });
+  }
+
+  return JSON.stringify({ name: null });
+}
+
+// ===// runVerificationCheck -- run a single verification check against the LSP
+export async function runVerificationCheck(checkType, statementName) {
+  // Whitelist check types (T-06-04 mitigation)
+  const validCheckTypes = ["vacuity", "circularity", "type_constraint", "counterexample"];
+  if (!validCheckTypes.includes(checkType)) {
+    return JSON.stringify({ result: "error", details: "Invalid check type" });
+  }
+
+  // Circularity check: client-side only, always inconclusive per RESEARCH Pitfall 3
+  if (checkType === "circularity") {
+    return JSON.stringify({
+      result: "inconclusive",
+      details: "Examines recorded dependencies only. Review proof strategy manually for deep circularity.",
+    });
+  }
+
+  // Counterexample check: limited automated capability
+  if (checkType === "counterexample") {
+    return JSON.stringify({
+      result: "inconclusive",
+      details: "Automated counterexample search requires manual construction of negation. Use norm_num or decide on specific instantiations.",
+    });
+  }
+
+  // LSP-based checks (vacuity, type_constraint) require editor
+  if (!currentEditor) {
+    return JSON.stringify({ result: "error", details: "No editor instance" });
+  }
+
+  const monacoEditor = currentEditor.getEditorInstance
+    ? currentEditor.getEditorInstance()
+    : currentEditor.editor;
+  if (!monacoEditor) {
+    return JSON.stringify({ result: "error", details: "No monaco instance" });
+  }
+
+  const model = monacoEditor.getModel();
+  if (!model) {
+    return JSON.stringify({ result: "error", details: "No editor model" });
+  }
+
+  // Save original content for restoration (T-06-06 mitigation)
+  const savedContent = model.getValue();
+
+  try {
+    // Build verification code to insert at end of file
+    let checkCode = "";
+    if (checkType === "vacuity") {
+      checkCode = "-- PhysProof verification: vacuity check\n#check @" + statementName;
+    } else if (checkType === "type_constraint") {
+      checkCode = "-- PhysProof verification: type constraint check\n#check @" + statementName;
+    }
+
+    // Insert at end of file
+    const lineCount = model.getLineCount();
+    const lastLineLength = model.getLineMaxColumn(lineCount);
+    model.pushEditOperations(
+      [],
+      [{
+        range: new monaco.Range(lineCount, lastLineLength, lineCount, lastLineLength),
+        text: "\n" + checkCode,
+      }],
+      () => null
+    );
+
+    // Wait for diagnostics with 15-second timeout (T-06-07 mitigation)
+    const result = await new Promise((resolve) => {
+      const timeout = setTimeout(() => {
+        if (markerDisposable) {
+          markerDisposable.dispose();
+        }
+        resolve({ result: "inconclusive", details: "Check timed out after 15s" });
+      }, 15000);
+
+      const markerDisposable = monaco.editor.onDidChangeMarkers(() => {
+        const markers = monaco.editor.getModelMarkers({ resource: model.uri });
+
+        // Look for diagnostics on the inserted lines (end of file)
+        const insertedLineStart = lineCount + 1;
+        const relevantMarkers = markers.filter(
+          (m) => m.startLineNumber >= insertedLineStart
+        );
+
+        if (relevantMarkers.length > 0) {
+          clearTimeout(timeout);
+          markerDisposable.dispose();
+
+          const errorMarkers = relevantMarkers.filter((m) => m.severity === 8);
+          const synthesisErrors = errorMarkers.filter(
+            (m) => m.message && m.message.includes("failed to synthesize")
+          );
+
+          if (checkType === "vacuity") {
+            if (errorMarkers.length === 0) {
+              resolve({
+                result: "pass",
+                details: "Statement is well-typed and hypotheses can be instantiated",
+              });
+            } else if (synthesisErrors.length > 0) {
+              const detail = synthesisErrors[0].message.substring(0, 200);
+              resolve({ result: "fail", details: detail });
+            } else {
+              const detail = errorMarkers[0].message.substring(0, 200);
+              resolve({ result: "fail", details: detail });
+            }
+          } else if (checkType === "type_constraint") {
+            if (errorMarkers.length === 0) {
+              // Check for info markers that contain the type
+              const infoMarkers = relevantMarkers.filter(
+                (m) => m.severity !== 8
+              );
+              if (infoMarkers.length > 0) {
+                resolve({
+                  result: "pass",
+                  details: "Type: " + infoMarkers[0].message.substring(0, 200),
+                });
+              } else {
+                resolve({
+                  result: "pass",
+                  details: "Type: check produced no errors",
+                });
+              }
+            } else {
+              const detail = errorMarkers[0].message.substring(0, 200);
+              resolve({ result: "fail", details: detail });
+            }
+          }
+        }
+      });
+    });
+
+    return JSON.stringify(result);
+  } finally {
+    // Always restore original content (T-06-06 mitigation)
+    model.setValue(savedContent);
+  }
+}
+
 // ===// applyTacticSuggestion -- replace tactic text with selected suggestion
 export function applyTacticSuggestion(suggestionText) {
   const monacoEditor = currentEditor

@@ -14,6 +14,7 @@ pub mod file_tree;
 pub mod file_tabs;
 pub mod lsp_banner;
 pub mod tactic_finder;
+pub mod statement_verifier;
 
 pub use editor_island::EditorIsland;
 pub use infoview_island::InfoViewIsland;
@@ -21,6 +22,7 @@ pub use file_tree::FileTree;
 pub use file_tabs::EditorFileTabs;
 pub use lsp_banner::LspStatusBanner;
 pub use tactic_finder::TacticFinder;
+pub use statement_verifier::StatementVerifier;
 
 use leptos::prelude::*;
 
