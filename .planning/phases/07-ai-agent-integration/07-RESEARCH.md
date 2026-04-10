@@ -585,22 +585,25 @@ async fn start_proof_attempt(
 | A4 | Agent SDK v0.2.101 supports custom MCP servers running as stdio subprocess within the sidecar container | Architecture Patterns | HIGH if wrong -- would need to restructure tool delivery. But this is verified from official docs. |
 | A5 | The Agent SDK sidecar can run in a Docker container with only Node.js 18+ and network access to api.anthropic.com | Environment | LOW -- verified from official hosting docs |
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **LSP Contention Between Agent and User**
    - What we know: The Lean4 LSP is a single shared process (Phase 5, D-04). The agent needs to insert tactics and read diagnostics. The user may also be editing.
    - What's unclear: Whether the LSP can handle rapid tactic insertions from the agent without crashing or producing stale diagnostics.
    - Recommendation: Implement a file-level lock. When agent is working on a file, editor shows read-only. User can cancel agent to regain control. Agent edits should use a dedicated scratch file or namespace to avoid corrupting user work.
+   - RESOLVED: Plan 07-03 implements file-level lock via AgentFileLocked signal + agent_file_lock WebSocket message. Editor shows read-only when agent holds lock.
 
 2. **Agent SDK API Key Management in Docker**
    - What we know: The Agent SDK requires `ANTHROPIC_API_KEY` environment variable. The sidecar runs in Docker.
    - What's unclear: Whether the user provides their own API key or if the project bundles one.
    - Recommendation: User provides their own API key via `.env` file or Docker environment variable. The sidecar reads it from the environment. No key is bundled in the image or checked into git. Document this in setup instructions.
+   - RESOLVED: Plan 07-02 configures ANTHROPIC_API_KEY as Docker environment variable from user .env file. No key bundled. Documented in user_setup frontmatter of Plan 07-02.
 
 3. **Session Persistence Across Docker Restarts**
    - What we know: Agent SDK stores sessions as `.jsonl` files under `~/.claude/projects/`. Docker containers are ephemeral.
    - What's unclear: Whether proof attempt history should persist across container restarts.
    - Recommendation: Mount a Docker volume for `~/.claude/` in the agent sidecar. This preserves sessions across restarts. The sorry-db is the authoritative record (it lives in the project repo), but agent sessions provide useful context for resume.
+   - RESOLVED: Plan 07-02 Docker Compose config mounts a named volume for ~/.claude/ in the agent sidecar, preserving sessions across restarts.
 
 ## Environment Availability
 
