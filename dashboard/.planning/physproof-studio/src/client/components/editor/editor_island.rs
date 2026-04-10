@@ -70,6 +70,19 @@ extern "C" {
 
     #[wasm_bindgen(js_name = getStatementAtCursor)]
     pub fn get_statement_at_cursor() -> String;
+
+    // Phase 6: VS Code deep-link gutter bridge functions
+    #[wasm_bindgen(js_name = getDeclarationLines)]
+    pub fn get_declaration_lines() -> String;
+
+    #[wasm_bindgen(js_name = addGutterDecorations)]
+    pub fn add_gutter_decorations(lines_json: &str);
+
+    #[wasm_bindgen(js_name = setupGutterClickHandler)]
+    pub fn setup_gutter_click_handler(project_root: &str);
+
+    #[wasm_bindgen(js_name = refreshGutterDecorations)]
+    pub fn refresh_gutter_decorations();
 }
 
 /// JS Island component wrapping the lean4monaco editor renderer.
@@ -161,6 +174,9 @@ pub fn EditorIsland() -> impl IntoView {
             on_diagnostics.forget();
 
             initialized.set(true);
+
+            // Enable VS Code deep-link gutter icons (Phase 6 EDIT-06)
+            setup_gutter_click_handler("/repo");
         }
     });
 

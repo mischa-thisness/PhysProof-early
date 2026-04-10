@@ -17,6 +17,11 @@ let autoSaveTimer = null;
 let cursorDebounceTimer = null;
 let currentFilePath = null;
 
+// ===// VS Code gutter decoration state
+let gutterDecorationCollection = null;
+let gutterClickDisposable = null;
+let fallbackTooltipEl = null;
+
 // ===// Phase 6: Tactic search state
 let tacticSearchActive = false;
 let tacticSearchResolve = null;
@@ -202,7 +207,18 @@ export async function openFile(path, content) {
     });
   }
 
+  // Refresh gutter decorations on marker changes (RESEARCH Pitfall 5)
+  if (monacoEditor) {
+    monaco.editor.onDidChangeMarkers(() => {
+      const lines = getDeclarationLines();
+      addGutterDecorations(lines);
+    });
+  }
+
   currentFilePath = path;
+
+  // Initial gutter decoration scan for the newly opened file
+  refreshGutterDecorations();
 }
 
 // ===// getContent -- return current editor content
@@ -236,6 +252,18 @@ export function dispose() {
   if (cursorDebounceTimer) {
     clearTimeout(cursorDebounceTimer);
     cursorDebounceTimer = null;
+  }
+  if (gutterClickDisposable) {
+    gutterClickDisposable.dispose();
+    gutterClickDisposable = null;
+  }
+  if (gutterDecorationCollection) {
+    gutterDecorationCollection.clear();
+    gutterDecorationCollection = null;
+  }
+  if (fallbackTooltipEl && fallbackTooltipEl.parentNode) {
+    fallbackTooltipEl.parentNode.removeChild(fallbackTooltipEl);
+    fallbackTooltipEl = null;
   }
   if (currentEditor) {
     currentEditor.dispose();
@@ -703,4 +731,153 @@ export function applyTacticSuggestion(suggestionText) {
   tacticSearchActive = false;
   savedContentBeforeTacticSearch = null;
   savedPositionBeforeTacticSearch = null;
+}
+
+// ===// getDeclarationLines -- scan current file for theorem/def/lemma/instance/class/structure lines
+export function getDeclarationLines() {
+  if (!currentEditor) return "[]";
+  const monacoEditor = currentEditor.getEditorInstance
+    ? currentEditor.getEditorInstance()
+    : currentEditor.editor;
+  if (!monacoEditor) return "[]";
+  const model = monacoEditor.getModel();
+  if (!model) return "[]";
+
+  const lineCount = model.getLineCount();
+  const declRegex = /^(theorem|def|lemma|instance|class|structure)\s+(\S+)/;
+  const matches = [];
+
+  for (let i = 1; i <= lineCount; i++) {
+    const lineText = model.getLineContent(i);
+    const m = lineText.match(declRegex);
+    if (m) {
+      matches.push({ line: i, kind: m[1], name: m[2] });
+    }
+  }
+
+  return JSON.stringify(matches);
+}
+
+// ===// addGutterDecorations -- add VS Code link icons to declaration lines
+export function addGutterDecorations(linesJson) {
+  if (!currentEditor) return;
+  const monacoEditor = currentEditor.getEditorInstance
+    ? currentEditor.getEditorInstance()
+    : currentEditor.editor;
+  if (!monacoEditor) return;
+
+  const entries = JSON.parse(linesJson);
+
+  if (gutterDecorationCollection) {
+    gutterDecorationCollection.clear();
+  }
+
+  const decorations = entries.map((entry) => ({
+    range: new monaco.Range(entry.line, 1, entry.line, 1),
+    options: {
+      isWholeLine: true,
+      glyphMarginClassName: "vscode-link-gutter-icon",
+      glyphMarginHoverMessage: { value: "Open in VS Code" },
+    },
+  }));
+
+  gutterDecorationCollection = monacoEditor.createDecorationsCollection(decorations);
+}
+
+// ===// setupGutterClickHandler -- handle gutter clicks to open VS Code
+export function setupGutterClickHandler(projectRoot) {
+  if (!currentEditor) return;
+  const monacoEditor = currentEditor.getEditorInstance
+    ? currentEditor.getEditorInstance()
+    : currentEditor.editor;
+  if (!monacoEditor) return;
+
+  if (gutterClickDisposable) {
+    gutterClickDisposable.dispose();
+  }
+
+  gutterClickDisposable = monacoEditor.onMouseDown((e) => {
+    if (e.target.type !== monaco.editor.MouseTargetType.GUTTER_GLYPH_MARGIN) return;
+
+    const lineNumber = e.target.position.lineNumber;
+    if (!currentFilePath) return;
+
+    // Validate path contains only safe characters (T-06-08 mitigation)
+    const safePath = /^[a-zA-Z0-9/.\-_]+$/;
+    if (!safePath.test(currentFilePath)) return;
+
+    const absolutePath = projectRoot + "/" + currentFilePath;
+    const vsCodeUri = "vscode://file/" + absolutePath + ":" + lineNumber + ":1";
+    const fallbackCommand = "code --goto \"" + absolutePath + ":" + lineNumber + "\"";
+
+    // Try opening VS Code via URI scheme
+    window.open(vsCodeUri, "_blank");
+
+    // Detect handler failure after 500ms (RESEARCH Pitfall 4)
+    let blurDetected = false;
+    const blurHandler = () => { blurDetected = true; };
+    window.addEventListener("blur", blurHandler, { once: true });
+
+    setTimeout(() => {
+      window.removeEventListener("blur", blurHandler);
+      if (blurDetected) return;
+
+      // Show fallback tooltip
+      if (!fallbackTooltipEl) {
+        fallbackTooltipEl = document.createElement("div");
+        document.body.appendChild(fallbackTooltipEl);
+      }
+
+      fallbackTooltipEl.style.cssText = "position:fixed;background:#141420;border:1px solid #2a2a44;border-radius:4px;padding:8px;max-width:320px;z-index:9999;font-family:'JetBrains Mono',monospace";
+      fallbackTooltipEl.style.top = (e.event.posy || 100) + "px";
+      fallbackTooltipEl.style.left = (e.event.posx || 100) + "px";
+      fallbackTooltipEl.style.display = "block";
+
+      const headingDiv = document.createElement("div");
+      headingDiv.style.cssText = "font-size:11px;font-weight:600;color:#666666;margin-bottom:4px";
+      headingDiv.textContent = "VS Code not detected";
+
+      const commandDiv = document.createElement("div");
+      commandDiv.style.cssText = "font-size:13px;color:#00d4ff;font-family:monospace;user-select:all;margin-bottom:8px";
+      commandDiv.textContent = fallbackCommand;
+
+      const copyBtn = document.createElement("button");
+      copyBtn.style.cssText = "padding:4px 12px;font-size:11px;font-weight:600;background:#141420;border:1px solid #1e1e30;border-radius:4px;color:#cccccc;cursor:pointer";
+      copyBtn.textContent = "Copy";
+      copyBtn.onclick = () => {
+        navigator.clipboard.writeText(fallbackCommand);
+        copyBtn.textContent = "Copied!";
+        copyBtn.style.color = "#22c55e";
+        setTimeout(() => {
+          copyBtn.textContent = "Copy";
+          copyBtn.style.color = "#cccccc";
+        }, 1500);
+      };
+
+      fallbackTooltipEl.innerHTML = "";
+      fallbackTooltipEl.appendChild(headingDiv);
+      fallbackTooltipEl.appendChild(commandDiv);
+      fallbackTooltipEl.appendChild(copyBtn);
+
+      // Dismiss on click outside or Escape
+      const dismissHandler = (ev) => {
+        if (!fallbackTooltipEl.contains(ev.target)) {
+          fallbackTooltipEl.style.display = "none";
+          document.removeEventListener("click", dismissHandler);
+        }
+      };
+      setTimeout(() => document.addEventListener("click", dismissHandler), 100);
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key === "Escape") {
+          fallbackTooltipEl.style.display = "none";
+        }
+      }, { once: true });
+    }, 500);
+  });
+}
+
+// ===// refreshGutterDecorations -- convenience wrapper to rescan and update gutter icons
+export function refreshGutterDecorations() {
+  const lines = getDeclarationLines();
+  addGutterDecorations(lines);
 }
