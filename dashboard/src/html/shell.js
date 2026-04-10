@@ -3660,12 +3660,12 @@ function _renderGraphInner(graphEl) {
           if (evName.length > evMaxC) evName = evName.substring(0, evMaxC - 1) + '\\u2026';
           var evIcon = e.pass === true ? '\\u2714' : '\\u25cb';
           var evFill = e.pass === true ? 'var(--green)' : 'var(--text-dim)';
-          svg += '<text x="'+vEvX+'" y="'+(vEvY + ei * 10)+'" font-size="7.5" font-weight="500" style="fill:'+evFill+'"'
+          svg += '<text x="'+vEvX+'" y="'+(vEvY + ei * 10)+'" font-size="8.5" font-weight="600" style="fill:'+evFill+';paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round"'
             + ' font-family="&apos;JetBrains Mono&apos;, monospace">'
             + evIcon + ' ' + esc(evName) + '</text>';
         });
         if (vExps.length > vEvMax) {
-          svg += '<text x="'+vEvX+'" y="'+(vEvY + vEvMax * 10)+'" font-size="7" style="fill:var(--text2);opacity:0.7"'
+          svg += '<text x="'+vEvX+'" y="'+(vEvY + vEvMax * 10)+'" font-size="8" font-weight="600" style="fill:var(--text2);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round"'
             + ' font-family="&apos;JetBrains Mono&apos;, monospace">+' + (vExps.length - vEvMax) + ' more</text>';
         }
       }
@@ -3745,12 +3745,12 @@ function _renderGraphInner(graphEl) {
         if (evName.length > evMaxChars) evName = evName.substring(0, evMaxChars - 1) + '\u2026';
         var evIcon = ev.status === 'proved' ? '\u2713' : ev.status === 'validated' ? '\u2714' : ev.status === 'formalized' ? '\u2611' : '\u25cb';
         var evFill = ev.status === 'proved' ? 'var(--success-text)' : ev.status === 'validated' ? 'var(--cyan)' : 'var(--text-dim)';
-        svg += '<text x="'+evTextX+'" y="'+(evStartY + gi * 11)+'" font-size="8" font-weight="500" style="fill:'+evFill+'"'
+        svg += '<text x="'+evTextX+'" y="'+(evStartY + gi * 11)+'" font-size="9" font-weight="600" style="fill:'+evFill+';paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round"'
           + ' font-family="&apos;JetBrains Mono&apos;, monospace">'
           + evIcon + ' ' + esc(evName) + '</text>';
       });
       if (evItems.length > evMaxLines) {
-        svg += '<text x="'+evTextX+'" y="'+(evStartY + evMaxLines * 11)+'" font-size="7" style="fill:var(--text2);opacity:0.7"'
+        svg += '<text x="'+evTextX+'" y="'+(evStartY + evMaxLines * 11)+'" font-size="8" font-weight="600" style="fill:var(--text2);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round"'
           + ' font-family="&apos;JetBrains Mono&apos;, monospace">+' + (evItems.length - evMaxLines) + ' more</text>';
       }
     } else if (!isAudit) {
@@ -3776,15 +3776,22 @@ function _renderGraphInner(graphEl) {
         if (curLine) descLines.push(curLine);
         var maxDescLines = compact ? 2 : 3;
         descLines = descLines.slice(0, maxDescLines);
+        // Dark backdrop behind description text so it reads over wave patterns
+        var bdX = evTextX - 2;
+        var bdY = midY - 9;
+        var bdH = descLines.length * 10 + 4;
+        var bdW = nw - 12;
+        svg += '<rect x="'+bdX+'" y="'+bdY+'" width="'+bdW+'" height="'+bdH+'" rx="3" fill="var(--bg)" opacity="0.85"/>';
         descLines.forEach(function(dl, di) {
           if (dl.length > descMaxChars + 2) dl = dl.substring(0, descMaxChars) + '\u2026';
-          svg += '<text x="'+evTextX+'" y="'+(midY + di * 10)+'" font-size="7.5" style="fill:var(--text3);opacity:0.7"'
+          svg += '<text x="'+evTextX+'" y="'+(midY + di * 10)+'" font-size="8.5" font-weight="600" style="fill:#eee"'
             + ' font-family="&apos;JetBrains Mono&apos;, monospace">' + esc(dl) + '</text>';
         });
       } else if (fileText) {
         // Show file path as last resort
         var shortFile = fileText.length > descMaxChars + 2 ? '\u2026' + fileText.slice(-(descMaxChars)) : fileText;
-        svg += '<text x="'+evTextX+'" y="'+midY+'" font-size="7" style="fill:var(--text4);opacity:0.5"'
+        svg += '<rect x="'+(evTextX-2)+'" y="'+(midY-9)+'" width="'+(nw-12)+'" height="14" rx="3" fill="var(--bg)" opacity="0.85"/>';
+        svg += '<text x="'+evTextX+'" y="'+midY+'" font-size="8" font-weight="600" style="fill:var(--text2)"'
           + ' font-family="&apos;JetBrains Mono&apos;, monospace">' + esc(shortFile) + '</text>';
       }
     }
@@ -6253,7 +6260,7 @@ function formatEventMessage(e) {
       var exParts = exBody.split('||');
       afterSvg = afterSvg.substring(exTag1 + 10).trim();
       var eid = 'svgex' + Math.random().toString(36).slice(2, 8);
-      explainHtml = '<button class="svg-explain-btn" data-explain-target="' + eid + '" style="position:absolute;top:6px;right:6px;background:var(--bg3);border:1px solid var(--border2);border-radius:50%;width:20px;height:20px;color:var(--amber);font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0.7" title="Explain">?</button>';
+      explainHtml = '<button class="svg-explain-btn" data-explain-target="' + eid + '" style="position:absolute;top:6px;right:6px;z-index:10;background:var(--bg3);border:1px solid var(--border2);border-radius:50%;width:22px;height:22px;color:var(--amber);font-size:12px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0.8;pointer-events:auto" title="Explain this diagram">?</button>';
       explainHtml += '</div>';
       explainHtml += '<div id="' + eid + '" style="display:none;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:12px 16px;margin:4px 0;font-size:10px;line-height:1.6">';
       explainHtml += '<div style="color:var(--text);margin-bottom:8px">' + esc((exParts[0] || '').trim()) + '</div>';
@@ -6779,13 +6786,16 @@ function renderSysmetricsWidget() {
       moduleTags.push({ label: short, title: title });
     }
   });
+  html += '</div>';
+
+  // Module tags on their own row so they wrap cleanly above filters
   if (moduleTags.length > 0) {
+    html += '<div class="sysmetrics-row" style="flex-wrap:wrap;gap:3px;padding-top:2px">';
     moduleTags.forEach(function(t) {
       html += '<span class="sysmetrics-module" title="' + esc(t.title) + '">' + esc(t.label) + '</span>';
     });
+    html += '</div>';
   }
-
-  html += '</div>';
 
   html += '</div>';
   return html;
