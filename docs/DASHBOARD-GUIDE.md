@@ -70,7 +70,7 @@ Reference deduplication merges `@dashboard ref:`, `/- REFERENCES -/` blocks, and
 - **Diagnostics**: `lean-oracle.sh` for rich build feedback (`make check F=...`).
 - **Sorry scanner**: `scripts/sorry-scan.sh` groups sorrys by parent declaration, propagates blockedBy, derives node status. Database writes validated with backup/restore.
 - **Session journals**: `push-dashboard.sh` bulk-POSTs all `JOURNAL/session-*.md`. Proved count extracted from `## Sorry status changes`.
-- **Hypothesis annotations**: `make session` fetches from Hypothesis (hypothes.is), tags ingested as `phys-ingested`.
+- **Hypothesis annotations**: `make docs` fetches from Hypothesis via `fetch-hypothesis-docs.py`. Session start attempts to fetch but this is optional (fails silently if unavailable).
 
 ## Dashboard Smoke Test
 
@@ -121,12 +121,12 @@ Layer 1 warnings are expected during edge propagation (CDN takes ~30s). Layer 2 
 
 ## Live Feed Emit Protocol
 
-The live feed at `physproof.thisness.us/live` shows real-time session activity. **Emit frequently** — aim for 15-25 events per session. Infrastructure events are filtered by default.
+The live feed at `physproof.thisness.us/live` shows real-time session activity. **Emit when you have something to say** — no quotas, no filler. Infrastructure events are filtered by default.
 
 **Command:** `./scripts/emit.sh <type> <target> "<message>"`
 
-**Good event messages:** Name the theorem/lemma, explain the KEY INSIGHT, connect to physics.
-**Bad event messages:** Generic ("Launching 10 agents"), dry status ("Build clean"), no insight ("proved theorem_name").
+**Good event messages:** Show the reasoning that would be invisible if you only showed results. Show where you were wrong. Show what you learned. Show the question that changed your approach.
+**Bad event messages:** Generic ("Launching 10 agents"), dry status ("Build clean"), no insight ("proved theorem_name"), quota-filling decoration.
 
 **Event types:**
 
@@ -155,6 +155,9 @@ The live feed at `physproof.thisness.us/live` shows real-time session activity. 
 | `struggle` | Hitting friction | `"20 min on type unification — Lean wants ↥(Submodule.span ℝ S) but Mathlib gives ↥S"` |
 | `explain` | Educate viewers | `"A spectral measure decomposes an operator into frequencies — how abstract math becomes measurements"` |
 | `connection` | Cross-domain link | `"PVM integral convergence is structurally identical to bounded martingale convergence"` |
+| `wrong` | Was wrong, learned | `"Assumed norm_sq_stepApprox_diff_le was standard. Found counterexample at n=2. Statement is literally false."` |
+| `question` | Right question | `"Why does Mathlib define spectrum as Set but resolvent as function? 6 sorrys fight this mismatch."` |
+| `calibration` | Prediction vs reality | `"Predicted bitmap_nonzero_tail mechanical (200 lines). Actual: fuel bookkeeping at phase boundaries is the real blocker."` |
 
 **Depth parameter** (optional 4th arg to emit.sh): `1` = general audience, `2` = math-literate (default), `3` = Lean/Mathlib-specific.
 Example: `./scripts/emit.sh explain "born_rule" "Probability = |amplitude|². Gleason's theorem: it's the ONLY consistent assignment." 1`
@@ -163,14 +166,38 @@ Example: `./scripts/emit.sh explain "born_rule" "Probability = |amplitude|². Gl
 
 **Auto-enrichment**: `proved` events auto-append sorry-db metadata: difficulty rating, prior attempts, number of downstream sorrys unblocked.
 
+**SVG Diagrams in Events:**
+
+Inline SVG renders directly in event cards on the live feed. Use for physics explainers, proof celebrations, abstract art, session scoreboards, and dependency visualizations.
+
+Format: `viewBox="0 0 900 70"` (wide, short). Text 7-8px. Line spacing 14px. The API allows 4KB for SVG-containing messages (vs 500 chars for text-only). The renderer in `shell.js` (line ~6226) detects `<svg` tags and renders them inline with sanitization.
+
+Content types:
+- **Physics explainers:** spectral gaps, gauge symmetry, fiber bundles, causal sets, Born rule
+- **Proof celebrations:** victory cards with key insight when sorrys close
+- **Session intelligence:** scoreboards, agent deployment maps, dependency graphs
+- **Abstract art:** constellation graphs, wave-particle transitions, topology doodles
+- **Philosophy/meta:** strange loops, formalization paradoxes, self-reference
+
+Example:
+```bash
+./scripts/emit.sh insight "spectral_gap" '<svg viewBox="0 0 900 70" xmlns="http://www.w3.org/2000/svg">
+<text x="10" y="14" fill="#4a9eff" font-size="8">THE SPECTRAL GAP</text>
+<circle cx="100" cy="40" r="4" fill="#50fa7b"/>
+<rect x="120" y="34" width="200" height="12" fill="#2a1a2e" rx="2"/>
+<circle cx="340" cy="40" r="4" fill="#ff6b6b"/>
+</svg>'
+```
+
 **Rules:**
 - Emit IMMEDIATELY when an agent completes — don't batch
 - Each proved sorry gets its own `proved` event with key insight
 - Sub-agents emit directly from worktrees (`.env` copied by `setup-worktree.sh`)
-- **Reasoning events (6-10/session):** `discovery`, `pivot`, `pattern`, `counterexample`, `translation`, `axiom_alarm`, `difficulty_revision`, `dependency` — showcase intelligence
-- **Audience events (3-5/session):** `struggle`, `explain`, `connection` — educate and surprise viewers
+- **Thinking events** (`wrong`, `question`, `calibration`, `pivot`, `discovery`, `counterexample`, `connection`) — show visible reasoning: where you were wrong, what question changed your approach, how predictions held up. These are what make the feed show intelligence rather than status.
+- **Audience events** (`struggle`, `explain`) — show the friction and make it accessible. Emit when genuine, not to fill a quota.
 - **Never manually emit `session_end`** — `make end` handles it automatically
 - Build events auto-emit via PostToolUse hook on `lake build` — no need to emit manually
+- **No quotas.** Quality over quantity. One genuine `wrong` event is worth ten decorative SVGs.
 
 ## API Endpoints
 
@@ -192,7 +219,7 @@ Key endpoints in `dashboard/src/api/routes.js`:
 | `/api/analytics` | POST | Session analytics data |
 | `/feed.xml` | GET | RSS feed of recent events |
 
-All write endpoints require `X-Sync-Key` auth header and enforce 30 req/min rate limiting.
+All write endpoints require `X-Sync-Key` auth header and enforce 120 req/min rate limiting (raised from 30 to handle parallel sessions).
 
 ## JavaScript / HTML Editing Rules
 

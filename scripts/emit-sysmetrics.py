@@ -285,15 +285,17 @@ def emit(metrics):
     }
     data = json.dumps(event)
     try:
+        # Pass sync key via stdin (-H @-) to avoid leaking in ps aux.
+        # Data goes via -d arg (metrics are not sensitive, only the key is).
         subprocess.run(
-            ["curl", "-s"] + [
+            ["curl", "-s",
                 "-X", "POST", f"{dash_url}/api/event",
                 "-H", "Content-Type: application/json",
-                "-H", f"X-Sync-Key: {sync_key}",
-                "-d", "@-",
+                "-H", "@-",
+                "-d", data,
                 "--max-time", "5",
             ],
-            input=data,
+            input=f"X-Sync-Key: {sync_key}\n",
             timeout=8,
             capture_output=True,
             text=True,

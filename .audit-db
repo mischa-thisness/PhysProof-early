@@ -1,7 +1,7 @@
 {
-  "generated": "2026-04-10T01:07:38.041178",
+  "generated": "2026-04-10T11:51:29.414861",
   "stats": {
-    "total_findings": 26,
+    "total_findings": 27,
     "critical": 0,
     "high": 0,
     "medium": 4,
@@ -47,10 +47,19 @@
       "declaration": "id"
     },
     {
+      "severity": "high",
+      "type": "likely-false-statement",
+      "target": "stepApprox_succ",
+      "session": "176",
+      "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+      "line": 1413,
+      "declaration": "stepApprox_succ"
+    },
+    {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice,sorryAx",
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2632,
+      "line": 2629,
       "declaration": "functionalCalculus_polynomial"
     },
     {

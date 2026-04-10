@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Called by Claude after ingesting the session briefing.
-# Creates a flag file that the PreToolUse hook checks before allowing Agent calls.
+# Creates a flag file used as a convention gate (checked by Claude, not by a hook).
 #
 # Usage: bash scripts/mark-briefing-ingested.sh
 #

@@ -5,7 +5,8 @@ import { handleDataRequest } from './data.js';
 
 var apiHeaders = { ...corsHeaders, "Cache-Control": "no-cache, no-store" };
 
-// Simple in-memory rate limiter: 30 requests per minute per endpoint.
+// Simple in-memory rate limiter: 120 requests per minute per endpoint.
+// Raised from 30 to handle parallel sessions (6 agents * sysmetrics + manual emits).
 // Uses a Map of endpoint -> { timestamps[] }. Entries older than 60s are pruned on each check.
 var _rateBuckets = new Map();
 function checkRateLimit(endpoint) {
@@ -15,7 +16,7 @@ function checkRateLimit(endpoint) {
   if (!bucket) { bucket = []; _rateBuckets.set(endpoint, bucket); }
   // Prune old entries
   while (bucket.length > 0 && bucket[0] < cutoff) bucket.shift();
-  if (bucket.length >= 30) {
+  if (bucket.length >= 120) {
     return new Response(JSON.stringify({ error: "Rate limit exceeded" }), { status: 429, headers: apiHeaders });
   }
   bucket.push(now);
@@ -100,7 +101,9 @@ export async function handleApiRequest(request, env, path, url) {
           event.message = event.message.slice(13).trimStart();
         }
         // Truncate fields to prevent oversized events (skip sysmetrics — it needs full JSON payload)
-        if (event.type !== "sysmetrics" && event.type !== "vitals" && event.message && event.message.length > 500) event.message = event.message.slice(0, 500) + "...";
+        // SVG events get 4KB (they contain inline diagrams); others get 500 chars
+        const msgLimit = (event.message && event.message.includes("<svg")) ? 4000 : 500;
+        if (event.type !== "sysmetrics" && event.type !== "vitals" && event.message && event.message.length > msgLimit) event.message = event.message.slice(0, msgLimit) + "...";
         if (event.target && event.target.length > 120) event.target = event.target.slice(0, 120) + "...";
         // Gauge events: update KV directly, skip event list (shown as widgets instead)
         if (event.type === "context" && event.message) {

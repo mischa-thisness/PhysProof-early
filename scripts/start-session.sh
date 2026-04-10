@@ -254,7 +254,7 @@ PID_GIT=$!
 
 # 7. Hypothesis annotations (fetch phys tag only, retag after ingestion)
 (
-    python3 scripts/fetch-hypothesis.py --emit "$SESSION_ID" 2>"$TMPDIR_SESSION/hypothesis-errors" || echo ""
+    python3 scripts/fetch-hypothesis-docs.py --emit "$SESSION_ID" 2>"$TMPDIR_SESSION/hypothesis-errors" || echo ""
 ) > "$TMPDIR_SESSION/hypothesis.md" &
 PID_HYPOTHESIS=$!
 

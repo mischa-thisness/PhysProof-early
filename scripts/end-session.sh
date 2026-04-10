@@ -72,7 +72,7 @@ trap cleanup_on_exit EXIT
 
 # Temp dir for parallel output
 TMPDIR_END=$(mktemp -d /tmp/physproof-end-XXXXXX)
-trap 'rm -rf "$TMPDIR_END"' EXIT
+trap 'rm -rf "$TMPDIR_END"; cleanup_on_exit' EXIT
 
 echo "+==========================================+"
 echo "|   Session End — Full Pipeline            |"

@@ -3784,7 +3784,7 @@ function _renderGraphInner(graphEl) {
         svg += '<rect x="'+bdX+'" y="'+bdY+'" width="'+bdW+'" height="'+bdH+'" rx="3" fill="var(--bg)" opacity="0.85"/>';
         descLines.forEach(function(dl, di) {
           if (dl.length > descMaxChars + 2) dl = dl.substring(0, descMaxChars) + '\u2026';
-          svg += '<text x="'+evTextX+'" y="'+(midY + di * 10)+'" font-size="8.5" font-weight="600" style="fill:#eee"'
+          svg += '<text x="'+evTextX+'" y="'+(midY + di * 10)+'" font-size="8.5" font-weight="600" style="fill:var(--heading-color)"'
             + ' font-family="&apos;JetBrains Mono&apos;, monospace">' + esc(dl) + '</text>';
         });
       } else if (fileText) {
@@ -6214,7 +6214,9 @@ var ICONS = {
   context:'\\u25a8', limits:'\\u25a8', sysmetrics:'\\u2261',
   pivot:'\\u21bb', discovery:'\\u2603', translation:'\\u2194', counterexample:'\\u2298',
   dependency:'\\u2193', difficulty_revision:'\\u2195', axiom_alarm:'\\u26a0', pattern:'\\u2261',
-  goal_state:'?', tactic_progress:'\\u25b8', eureka:'!', loogle_hit:'L', leansearch_hit:'S'
+  goal_state:'?', tactic_progress:'\\u25b8', eureka:'!', loogle_hit:'L', leansearch_hit:'S',
+  struggle:'\\u2620', explain:'\\u2139', connection:'\\u2194',
+  wrong:'\\u2718', question:'\\u2753', calibration:'\\u2696'
 };
 var TYPE_LABELS = {
   attempt:'attempt', error:'error', insight:'insight', proved:'proved',
@@ -6223,7 +6225,9 @@ var TYPE_LABELS = {
   context:'context', limits:'limits', sysmetrics:'sysmetrics',
   pivot:'pivot', discovery:'discovery', translation:'translation', counterexample:'counterexample',
   dependency:'dependency', difficulty_revision:'difficulty', axiom_alarm:'axiom alarm', pattern:'pattern',
-  goal_state:'goal', tactic_progress:'tactic', eureka:'eureka', loogle_hit:'loogle', leansearch_hit:'leansearch'
+  goal_state:'goal', tactic_progress:'tactic', eureka:'eureka', loogle_hit:'loogle', leansearch_hit:'leansearch',
+  struggle:'struggle', explain:'explain', connection:'connection',
+  wrong:'wrong', question:'question', calibration:'calibration'
 };
 var TYPE_COLORS = {
   proved:'var(--green)', error:'var(--red)', insight:'#a28de8',
@@ -6233,7 +6237,9 @@ var TYPE_COLORS = {
   pivot:'var(--ev-pivot)', discovery:'var(--ev-discovery)', translation:'var(--ev-translation)', counterexample:'var(--ev-counterexample)',
   dependency:'var(--ev-dependency)', difficulty_revision:'var(--warning-text)', axiom_alarm:'var(--ev-axiom-alarm)', pattern:'var(--ev-pattern)',
   reasoning:'var(--ev-discovery)',
-  goal_state:'var(--cyan)', tactic_progress:'var(--text2)', eureka:'#FFD700', loogle_hit:'var(--ev-discovery)', leansearch_hit:'var(--ev-discovery)'
+  goal_state:'var(--cyan)', tactic_progress:'var(--text2)', eureka:'#FFD700', loogle_hit:'var(--ev-discovery)', leansearch_hit:'var(--ev-discovery)',
+  struggle:'var(--red)', explain:'var(--cyan)', connection:'var(--ev-translation)',
+  wrong:'#ff4444', question:'var(--amber)', calibration:'var(--warning-text)'
 };
 
 function formatEventMessage(e) {
@@ -6918,6 +6924,7 @@ function renderLiveView() {
     + '<div id="event-filters" style="padding:6px 16px;display:flex;gap:4px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--border)">'
     + '<button class="nav-link event-filter-btn active" data-filter="all" style="font-size:8px;padding:2px 8px">all</button>'
     + '<button class="nav-link event-filter-btn" data-filter="proofs" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['proved'] || 'var(--text3)') + '44">' + '\u2713 proofs</button>'
+    + '<button class="nav-link event-filter-btn" data-filter="thinking" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['question'] || 'var(--text3)') + '44">' + '\u2726 thinking</button>'
     + '<button class="nav-link event-filter-btn" data-filter="process" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['strategy'] || 'var(--text3)') + '44">' + '\u2699 process</button>'
     + '<button class="nav-link event-filter-btn" data-filter="build" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['error'] || 'var(--text3)') + '44">' + '\u2692 build</button>'
     + '<button class="nav-link event-filter-btn" data-filter="milestone" style="font-size:8px;padding:2px 8px;border-color:' + (TYPE_COLORS['milestone'] || 'var(--text3)') + '44">' + '\u2691 sessions</button>'
@@ -6970,7 +6977,8 @@ function renderLiveView() {
   var filterBtns = document.querySelectorAll('.event-filter-btn');
   var FILTER_GROUPS = {
     proofs: ['proved','eureka','discovery','insight','loogle_hit','leansearch_hit'],
-    process: ['strategy','pivot','stuck','attempt','pattern','difficulty_revision','counterexample','translation'],
+    thinking: ['pivot','wrong','question','calibration','connection','counterexample','struggle','explain','difficulty_revision','translation','dependency','pattern'],
+    process: ['strategy','stuck','attempt'],
     build: ['build','lakebuild','error','axiom_alarm'],
     milestone: ['milestone','session_start','session_end']
   };

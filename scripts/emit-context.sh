@@ -68,9 +68,8 @@ if os.path.isdir(sub_dir):
         if f.endswith('.jsonl'):
             agent_path = f'{sub_dir}/{f}'
             # Only count agents modified in the last 30 minutes (active)
-            age_s = os.time() - os.path.getmtime(agent_path) if hasattr(os, 'time') else 0
+            import time
             try:
-                import time
                 age_s = time.time() - os.path.getmtime(agent_path)
             except:
                 age_s = 0

@@ -107,8 +107,12 @@ if [ "$EVENT_TYPE" != "sysmetrics" ] && [ "$EVENT_TYPE" != "vitals" ]; then
     MESSAGE="${MESSAGE:0:$MAX_MESSAGE}"
 fi
 
+# Always log locally, even if dashboard is unreachable
+mkdir -p JOURNAL
+printf '[%s] %s | %s | %s\n' "$(date '+%H:%M:%S')" "$EVENT_TYPE" "$TARGET" "$MESSAGE" >> JOURNAL/activity.log
+
 if [ -z "$DASH_URL" ] || [ -z "$SYNC_KEY" ]; then
-    # Silently skip if dashboard not configured — don't interrupt Claude Code's flow
+    # Skip remote push if dashboard not configured
     exit 0
 fi
 
@@ -162,9 +166,6 @@ printf 'X-Sync-Key: %s\n' "$SYNC_KEY" | curl -s -X POST "${DASH_URL}/api/event" 
     --max-time 5 \
     > /dev/null 2>&1
 
-# Also append to local activity log
-mkdir -p JOURNAL
-printf '[%s] %s | %s | %s\n' "$(date '+%H:%M:%S')" "$EVENT_TYPE" "$TARGET" "$MESSAGE" >> JOURNAL/activity.log
-
-# Note: stats refresh is handled by the emit-sysmetrics.py daemon (every 60s).
-# No piggyback needed here — removed to avoid redundant API calls.
+# Note: Local activity log write is above (before DASH_URL check) so events
+# are always logged locally even when the dashboard is unreachable.
+# Stats refresh is handled by the emit-sysmetrics.py daemon (every 60s).

@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-10T11:47:15.716370",
+  "generated": "2026-04-10T12:19:03.582314",
   "stats": {
-    "total": 115,
-    "total_sorry_tokens": 149,
-    "done": 561,
+    "total": 113,
+    "total_sorry_tokens": 147,
+    "done": 563,
     "vacuous": 0,
-    "ready": 109,
+    "ready": 107,
     "blocked": 0,
     "stuck": 6,
     "in_progress": 0,
@@ -35,10 +35,10 @@
         "done_tokens": 82
       },
       "4": {
-        "open": 18,
-        "done": 63,
-        "open_tokens": 18,
-        "done_tokens": 63
+        "open": 16,
+        "done": 65,
+        "open_tokens": 16,
+        "done_tokens": 65
       },
       "5": {
         "open": 3,
@@ -23637,7 +23637,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 345,
+      "line": 352,
       "name": "def TimesliceHilbert",
       "kind": "def",
       "decl_name": "TimesliceHilbert",
@@ -23679,13 +23679,13 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 395,
+      "line": 375,
       "name": "instance timesliceHilbert_normedAddCommGroup",
       "kind": "instance",
       "decl_name": "timesliceHilbert_normedAddCommGroup",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The L\u00b2 norm on TimesliceHilbert: \u2016f\u2016 = (\u222b \u2016f(U)\u2016\u00b2 d\u03bc(U))^{1/2}. This makes TimesliceHilbert a normed abelian group under pointwise addition with the L\u00b2 norm from the product Haar measure.",
       "strategy": "Define norm via \u2016f\u2016\u00b2 = \u222b \u2016f(U)\u2016\u00b2 d(spatialHaarMeasure G N)(U),",
       "reference": "Reed & Simon Vol. I, Section II.2",
@@ -23696,7 +23696,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-10T12:19:03.512904",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -23711,13 +23711,13 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 410,
+      "line": 384,
       "name": "instance timesliceHilbert_innerProductSpace",
       "kind": "instance",
       "decl_name": "timesliceHilbert_innerProductSpace",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "The inner product on TimesliceHilbert: \u27eaf, g\u27eb = \u222b conj(f(U)) g(U) d\u03bc(U). This makes TimesliceHilbert an inner product space over \u2102.",
       "strategy": "Inner product \u27eaf, g\u27eb = \u222b conj(f(U)) \u00b7 g(U) d\u03bc(U).",
       "reference": "Reed & Simon Vol. I, Thm II.3",
@@ -23728,7 +23728,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-10T12:19:03.512923",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -23743,13 +23743,13 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 426,
+      "line": 393,
       "name": "instance timesliceHilbert_completeSpace",
       "kind": "instance",
       "decl_name": "timesliceHilbert_completeSpace",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "TimesliceHilbert is a complete normed space (Hilbert space). L\u00b2 on a finite (compact) measure space is always complete.",
       "strategy": "Riesz-Fischer theorem: L\u00b2 is complete. In Mathlib,",
       "reference": "Reed & Simon Vol. I, Thm II.6 (Riesz-Fischer)",
@@ -23760,7 +23760,7 @@
         "ym_mass_gap"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-10T12:19:03.512936",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -23775,7 +23775,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 498,
+      "line": 460,
       "name": "def temporalPlaquetteAction",
       "kind": "def",
       "decl_name": "temporalPlaquetteAction",
@@ -23817,14 +23817,14 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 534,
+      "line": 493,
       "name": "def transferMatrix",
       "kind": "def",
       "decl_name": "transferMatrix",
-      "status": "done",
+      "status": "open",
       "difficulty": "unknown",
-      "sorry_count": 0,
-      "description": "",
+      "sorry_count": 1,
+      "description": "The transfer matrix T on TimesliceHilbert (L\u00b2). Wraps `transferMatrixFun` into the L\u00b2 space.",
       "strategy": "Expand definitions and use associated mathematical physics structural theorems. Apply standard algebraic and analytic manipulations to construct the proof.",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
       "estimated_lines": 0,
@@ -23849,7 +23849,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 587,
+      "line": 527,
       "name": "def operatorLogTransferMatrix",
       "kind": "def",
       "decl_name": "operatorLogTransferMatrix",
@@ -23881,7 +23881,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 628,
+      "line": 568,
       "name": "def latticeHamiltonian",
       "kind": "def",
       "decl_name": "latticeHamiltonian",
@@ -23923,7 +23923,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 678,
+      "line": 618,
       "name": "def transferMatrix_largestEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_largestEigenvalue",
@@ -23955,7 +23955,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 709,
+      "line": 649,
       "name": "def transferMatrix_secondEigenvalue",
       "kind": "def",
       "decl_name": "transferMatrix_secondEigenvalue",
@@ -23987,7 +23987,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 740,
+      "line": 680,
       "name": "def latticeMassGap",
       "kind": "def",
       "decl_name": "latticeMassGap",
@@ -24029,7 +24029,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 811,
+      "line": 751,
       "name": "theorem transferMatrix_bounded",
       "kind": "theorem",
       "decl_name": "transferMatrix_bounded",
@@ -24071,7 +24071,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 841,
+      "line": 781,
       "name": "theorem transferMatrix_eigenvalue_le_one",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_le_one",
@@ -24103,7 +24103,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 874,
+      "line": 814,
       "name": "theorem transferMatrix_eigenvalues_bddAbove",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalues_bddAbove",
@@ -24135,7 +24135,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 902,
+      "line": 842,
       "name": "theorem transferMatrix_largestEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_largestEigenvalue_pos",
@@ -24167,7 +24167,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 949,
+      "line": 889,
       "name": "theorem transferMatrix_secondEigenvalue_pos",
       "kind": "theorem",
       "decl_name": "transferMatrix_secondEigenvalue_pos",
@@ -24199,7 +24199,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1001,
+      "line": 941,
       "name": "theorem transferMatrix_eigenvalue_gap",
       "kind": "theorem",
       "decl_name": "transferMatrix_eigenvalue_gap",
@@ -24231,7 +24231,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1119,
+      "line": 1059,
       "name": "theorem lattice_massGap_uniform",
       "kind": "theorem",
       "decl_name": "lattice_massGap_uniform",
@@ -24263,7 +24263,7 @@
     },
     {
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1170,
+      "line": 1110,
       "name": "theorem lattice_to_wightman",
       "kind": "theorem",
       "decl_name": "lattice_to_wightman",
@@ -33731,7 +33731,7 @@
       ],
       "axiom_count": 0,
       "status": "ready",
-      "sorry_count": 10
+      "sorry_count": 8
     },
     {
       "file": "PhysProof/Targets/MassGapFromOS.lean",

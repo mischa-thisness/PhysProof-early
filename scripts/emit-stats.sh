@@ -103,6 +103,6 @@ if [ -f "$DIR/session-vitals.py" ]; then
     fi
 fi
 
-# Mark stats as emitted (gates Agent spawning via enforce-briefing-ingestion hook)
+# Mark stats as emitted (convention gate checked by Claude, not by a hook)
 PROJECT_DIR="$(cd "$DIR/.." && pwd)"
 date -Iseconds > "${PROJECT_DIR}/.emit-stats-done"
