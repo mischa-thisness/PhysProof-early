@@ -99,7 +99,11 @@ fi
 MAX_TARGET=120
 TARGET="${TARGET:0:$MAX_TARGET}"
 if [ "$EVENT_TYPE" != "sysmetrics" ] && [ "$EVENT_TYPE" != "vitals" ]; then
-    MAX_MESSAGE=600
+    # SVG payloads need more room (typical insight SVG is 1-3KB)
+    case "$MESSAGE" in
+        *"<svg"*) MAX_MESSAGE=4000 ;;
+        *) MAX_MESSAGE=600 ;;
+    esac
     MESSAGE="${MESSAGE:0:$MAX_MESSAGE}"
 fi
 

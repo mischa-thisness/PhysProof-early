@@ -6141,6 +6141,31 @@ var TYPE_COLORS = {
 
 function formatEventMessage(e) {
   var msg = e.message || '';
+  // Render inline SVG: if message contains <svg...>, render it as a graphic
+  var svgStart = msg.indexOf('<svg');
+  if (svgStart >= 0) {
+    var svgEnd = msg.indexOf('</svg>');
+    var truncated = svgEnd < svgStart;
+    // For truncated SVGs (prior emissions cut at 600 chars), close open tags
+    var rawSvg = truncated ? msg.substring(svgStart) + '</svg>' : msg.substring(svgStart, svgEnd + 6);
+    // Sanitize: strip event handlers and scripts
+    var safeSvg = rawSvg.replace(/on[a-z]+\s*=/gi, 'data-blocked=');
+    var scriptOpen = safeSvg.indexOf('<script');
+    while (scriptOpen >= 0) {
+      var scriptClose = safeSvg.indexOf('</script>', scriptOpen);
+      if (scriptClose < 0) break;
+      safeSvg = safeSvg.substring(0, scriptOpen) + safeSvg.substring(scriptClose + 9);
+      scriptOpen = safeSvg.indexOf('<script');
+    }
+    var beforeSvg = msg.substring(0, svgStart).trim();
+    var afterSvg = truncated ? '' : msg.substring(svgEnd + 6).trim();
+    var html = '';
+    if (beforeSvg) html += '<div style="margin-bottom:4px">' + esc(beforeSvg) + '</div>';
+    html += '<div class="event-svg-render" style="background:var(--bg2);border-radius:6px;padding:8px;margin:4px 0;overflow-x:auto;max-width:100%">' + safeSvg + '</div>';
+    if (truncated) html += '<div style="font-size:8px;color:var(--text4);opacity:0.6;margin-top:2px">(truncated)</div>';
+    if (afterSvg) html += '<div style="margin-top:4px">' + esc(afterSvg) + '</div>';
+    return html;
+  }
   if (e.type !== 'hypothesis') return esc(msg);
   // Split on em-dash separator: source — "quote" — comment
   var parts = msg.split(' \u2014 ');
