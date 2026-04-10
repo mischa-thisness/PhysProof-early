@@ -108,7 +108,7 @@ Plans:
 - [x] 05-01-PLAN.md -- Server-side LSP proxy: Lean4 process lifecycle, memory watchdog, WebSocket-to-stdio bridge
 - [x] 05-02-PLAN.md -- Editor JS bundle: lean4monaco installation, Vite build config, editor-island.js interop bridge
 - [x] 05-03-PLAN.md -- Leptos integration: editor components, store signals, layout wiring, cross-navigation
-- [ ] 05-04-PLAN.md -- Gap closure: fix open_file visibility and wire EditorLspStatus to WebSocket messages
+- [x] 05-04-PLAN.md -- Gap closure: fix open_file visibility and wire EditorLspStatus to WebSocket messages
 **UI hint**: yes
 
 ### Phase 6: Editor Advanced Features

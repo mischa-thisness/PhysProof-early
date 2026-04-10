@@ -2629,19 +2629,20 @@ private lemma sun_center_finite (n : ℕ) (hn : 2 ≤ n) :
                   have hsub : ∀ k, R b k * R b k =
                       if b = r then (if k = s then 1 else 0)
                       else if b = s then (if k = r then 1 else 0)
-                      else (if k = b then 1 else 0) := by
+                      else (if b = k then 1 else 0) := by
                     intro k; simp only [hR_def]
                     by_cases hbr : b = r <;> by_cases hbs : b = s <;>
-                      by_cases hkr : k = r <;> by_cases hks : k = s
-                    -- Close as many as possible with simp_all
-                    all_goals simp_all
-                    -- Remaining: ring, Ne.symm, or ite eq_comm
-                    all_goals (first
-                      | ring
-                      | (intro h; simp_all)
-                      | (by_cases h : b = k <;> simp_all))
+                      by_cases hkr : k = r <;> by_cases hks : k = s <;>
+                      simp_all <;> ring
                   simp_rw [hsub]
-                  split_ifs <;> exact Fintype.sum_ite_eq' _ _
+                  split_ifs with hbr hbs
+                  · exact Fintype.sum_ite_eq' s _
+                  · exact Fintype.sum_ite_eq' r _
+                  · -- sum of if b = k: rewrite to if k = b
+                    have : (fun k => if b = k then (1:ℂ) else 0) =
+                        fun k => if k = b then 1 else 0 := by
+                      ext k; exact if_congr eq_comm rfl rfl
+                    rw [this]; exact Fintype.sum_ite_eq' b _
                 · rw [if_neg hab]
                   apply Finset.sum_eq_zero
                   intro k _; simp only [hR_def]

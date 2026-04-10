@@ -65,7 +65,7 @@ export const THEME_CSS = `
   --node-fill-proven: light-dark(#e8f5e9, #0f1f18);
   --node-fill-axiom: light-dark(#fef3c7, #1f1a0f);
   --node-fill-audit: light-dark(#fef9ee, #15120d);
-  --node-fill-planned: light-dark(#f0f0f8, #131318);
+  --node-fill-planned: light-dark(#f0f0f8, #18182a);
   --node-fill-gut: light-dark(#fdf6e3, #1a1608);
   --node-fill-simulation: light-dark(#ffffff, #111111);
   --simulation-stripe-bg: light-dark(#000000, #ffffff);
@@ -88,7 +88,7 @@ export const THEME_CSS = `
   --node-stroke-proven: light-dark(#177a5b, #1D9E75);
   --node-stroke-axiom: light-dark(#b08a14, #D4A017);
   --node-stroke-audit: light-dark(#b86406, #D97706);
-  --node-stroke-planned: light-dark(#adb5bd, #3a3a50);
+  --node-stroke-planned: light-dark(#adb5bd, #4a4a6a);
   --node-stroke-critical: light-dark(#a28de8, #a28de8);
   --node-stroke-simulation: light-dark(#333333, #cccccc);
 

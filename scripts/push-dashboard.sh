@@ -370,6 +370,11 @@ payload = {
 }
 with open(os.environ['PAYLOAD_FILE'], 'w') as f:
     json.dump(payload, f)
+
+# Validate: warn about nodes without labels
+blank_nodes = [n for n in sorry_db.get('nodes', []) if not n.get('label', '').strip()]
+if blank_nodes:
+    print(f"  WARNING: {len(blank_nodes)} nodes missing labels: {[n.get('id','?') for n in blank_nodes]}", file=sys.stderr)
 PYSCRIPT
 
 if [ ! -s "$PAYLOAD_FILE" ]; then

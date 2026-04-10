@@ -952,6 +952,7 @@ function buildNodes(apiNodes, sorrys) {
       node.phase = node.phase || 0;
       node.blocks = node.blocks || [];
       node.blockedBy = node.blockedBy || [];
+      if (!node.label) console.warn('[PhysProof] Node missing label:', node.id, node);
       nodeMap[node.id] = node;
     });
   }
@@ -3397,6 +3398,18 @@ function _renderGraphInner(graphEl) {
 
     var isActive = isSessionLive && !!activeFiles[n.file];
 
+    // Compute style and dimensions BEFORE any SVG output (avoid var-hoisting NaN bug)
+    var ns = getNodeStyle(n, isSelected);
+    var isPlanned = ns.isPlanned;
+    var isCriticalNode = ns.isCritical;
+    var isAudit = ns.isAudit;
+    var isProvenNode = ns.isProven;
+    var isAxiomNode = ns.isAxiom;
+    var nw = nodeW, nh = nodeH, nrx = 5;
+    if (ns.isValidation) {
+      nrx = 20;
+    }
+
     svg += '<g data-id="'+n.id+'" style="cursor:pointer" opacity="'+opacity+'" role="option" tabindex="-1" aria-selected="false" aria-label="'+esc(n.label)+'">';
 
     // Pulsing glow for the node currently being worked on
@@ -3408,7 +3421,7 @@ function _renderGraphInner(graphEl) {
     }
 
     if (n.milestone) {
-      svg += '<rect x="'+(px-nodeW/2-2)+'" y="'+(py-nodeH/2-2)+'" width="'+(nodeW+4)+'" height="'+(nodeH+4)+'" rx="7"'
+      svg += '<rect x="'+(px-nw/2-2)+'" y="'+(py-nh/2-2)+'" width="'+(nw+4)+'" height="'+(nh+4)+'" rx="7"'
         + ' fill="none" style="stroke:'+phColor+';stroke-width:1.5;opacity:0.6"'
         + (n.id === "ym_mass_gap" ? '' : ' stroke-dasharray="3 2"') + '/>';
     }
@@ -3418,17 +3431,6 @@ function _renderGraphInner(graphEl) {
       svg += '<rect x="'+(px-nw/2-3)+'" y="'+(py-nh/2-3)+'" width="'+(nw+6)+'" height="'+(nh+6)+'" rx="'+(nrx+2)+'"'
         + ' fill="none" stroke="var(--heat-glow)" stroke-width="2" filter="url(#proven-glow-filter)"'
         + ' style="opacity:0.6;animation:heatPulse 3s ease-in-out infinite"/>';
-    }
-
-    var ns = getNodeStyle(n, isSelected);
-    var isPlanned = ns.isPlanned;
-    var isCriticalNode = ns.isCritical;
-    var isAudit = ns.isAudit;
-    var isProvenNode = ns.isProven;
-    var isAxiomNode = ns.isAxiom;
-    var nw = nodeW, nh = nodeH, nrx = 5;
-    if (ns.isValidation) {
-      nrx = 20;
     }
     svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+nrx+'"'
       + ' style="fill:'+ns.fill+';stroke:'+ns.stroke+';stroke-width:'+ns.strokeW+'"'
@@ -3455,11 +3457,11 @@ function _renderGraphInner(graphEl) {
         }
       }
       if (fillRatio > 0 && fillRatio < 1) {
-        var fillH = Math.round(fillRatio * nodeH);
-        var fillY = py - nodeH/2 + (nodeH - fillH);
+        var fillH = Math.round(fillRatio * nh);
+        var fillY = py - nh/2 + (nh - fillH);
         var fillRx = ns.isValidation ? 16 : 4;
         var fillColor = ns.isValidation ? 'var(--amber)' : phColor;
-        svg += '<rect x="'+(px-nodeW/2+1)+'" y="'+fillY+'" width="'+(nodeW-2)+'" height="'+fillH+'" rx="'+fillRx+'"'
+        svg += '<rect x="'+(px-nw/2+1)+'" y="'+fillY+'" width="'+(nw-2)+'" height="'+fillH+'" rx="'+fillRx+'"'
           + ' style="fill:'+fillColor+';opacity:0.15"/>';
       }
     }
@@ -3467,7 +3469,7 @@ function _renderGraphInner(graphEl) {
     // Digital Physics Bootstrap: thick flowing rainbow border (only when selected)
     if (n.id === "digital_physics") {
       var dpSelected = selectedNode && selectedNode.id === 'digital_physics';
-      svg += '<rect x="'+(px-nodeW/2-1)+'" y="'+(py-nodeH/2-1)+'" width="'+(nodeW+2)+'" height="'+(nodeH+2)+'" rx="6"'
+      svg += '<rect x="'+(px-nw/2-1)+'" y="'+(py-nh/2-1)+'" width="'+(nw+2)+'" height="'+(nh+2)+'" rx="6"'
         + ' fill="none" stroke="url(#rainbow-grad)" stroke-width="3"'
         + ' stroke-dasharray="30 30"'
         + ' class="dp-rainbow-border"'
@@ -3496,7 +3498,7 @@ function _renderGraphInner(graphEl) {
 
     var textFill = ns.isValidation ? 'var(--amber)' : ns.isSimulation ? 'var(--simulation-text)' : (isProvenNode && n.phase === 8) ? '#1a1200' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text2)' : 'var(--heading-color)';
     // Two-line label: split at word boundary near midpoint
-    var fullLabel = n.label || '';
+    var fullLabel = n.label || n.id || '';
     var maxLineChars = compact ? 13 : 17;
     var line1 = fullLabel, line2 = '';
     if (fullLabel.length > maxLineChars) {
@@ -3621,27 +3623,27 @@ function _renderGraphInner(graphEl) {
       }
       var patRef = 'url(#' + patId + ')';
       var provenGlowColor = isCriticalNode ? 'var(--edge-critical)' : (n.phase === 8) ? phColor : 'var(--success-text)';
-      svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5" fill="'+patRef+'"/>';
+      svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+nrx+'" fill="'+patRef+'"/>';
       // Node heartbeat: proven nodes breathe with staggered animation-delay
       var breathDelay = (nodeBreathIdx * 0.7) % 4;
       nodeBreathIdx++;
-      svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5"'
+      svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+nrx+'"'
         + ' fill="none" stroke="'+provenGlowColor+'" stroke-width="2" filter="url(#proven-glow-filter)"'
         + ' style="animation:nodeBreath 4s ease-in-out infinite;animation-delay:'+breathDelay.toFixed(1)+'s"'
         + ' opacity="'+(isSelected ? '1' : '0.8')+'"/>';
     } else if (isAxiomatized) {
       var axPatId = 'pp-' + n.id;
-      svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5" fill="url(#'+axPatId+')"/>';
-      svg += '<rect x="'+(px-nodeW/2)+'" y="'+(py-nodeH/2)+'" width="'+nodeW+'" height="'+nodeH+'" rx="5" fill="none" stroke="var(--node-stroke-axiom)" stroke-width="1.4" opacity="0.5" stroke-dasharray="3 1.5"/>';
+      svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+nrx+'" fill="url(#'+axPatId+')"/>';
+      svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+nrx+'" fill="none" stroke="var(--node-stroke-axiom)" stroke-width="1.4" opacity="0.5" stroke-dasharray="3 1.5"/>';
     }
-    svg += '<text x="'+(px+nodeW/2-6)+'" y="'+(py+nodeH/2-5)+'" font-size="7" style="fill:'+bottomColor+'" text-anchor="end"'
+    svg += '<text x="'+(px+nw/2-6)+'" y="'+(py+nh/2-5)+'" font-size="7" style="fill:'+bottomColor+'" text-anchor="end"'
       + ' font-weight="'+(isProven || isAxiomatized ? '700' : '400')+'"'
-      + ' font-family="\\'JetBrains Mono\\', monospace">'+bottomRight+'</text>';
+      + ' font-family="\'JetBrains Mono\', monospace">'+bottomRight+'</text>';
 
-    var diffLabel = {millennium:"\\u2605\\u2605\\u2605\\u2605\\u2605", "very-hard":"\\u2605\\u2605\\u2605\\u2605", hard:"\\u2605\\u2605\\u2605", medium:"\\u2605\\u2605", easy:"\\u2605"};
+    var diffLabel = {millennium:"\u2605\u2605\u2605\u2605\u2605", "very-hard":"\u2605\u2605\u2605\u2605", hard:"\u2605\u2605\u2605", medium:"\u2605\u2605", easy:"\u2605"};
     var starColor = isAudit ? 'var(--node-stroke-audit)' : (isProvenNode && n.phase === 8) ? '#3d2e00' : 'var(--text4)';
-    svg += '<text x="'+(px-nodeW/2+10)+'" y="'+(py+nodeH/2-5)+'" font-size="6.5" style="fill:'+starColor+'"'
-      + ' font-family="\\'JetBrains Mono\\', monospace">'+(diffLabel[n.difficulty] || "\\u2605")+'</text>';
+    svg += '<text x="'+(px-nw/2+10)+'" y="'+(py+nh/2-5)+'" font-size="6.5" style="fill:'+starColor+'"'
+      + ' font-family="\'JetBrains Mono\', monospace">'+(diffLabel[n.difficulty] || "\u2605")+'</text>';
 
     // Experimental evidence text lines (middle area of taller card)
     // Merge bundled dataset grounding + @experiment validation from node body
@@ -3654,29 +3656,63 @@ function _renderGraphInner(graphEl) {
     nodeExps.forEach(function(e) {
       evItems.push({ name: e.display_name || e.name || '', status: e.pass === true ? 'validated' : 'referenced', pass: e.pass });
     });
+    var evTextX = px - nw/2 + 6;
+    var evStartY = py - nh/2 + 44;
     if (evItems.length > 0) {
-      var evTextX = px - nodeW/2 + 6;
-      var evStartY = py - nodeH/2 + 44;
       var evMaxLines = compact ? 3 : 5;
       var evShown = evItems.slice(0, evMaxLines);
       evShown.forEach(function(ev, gi) {
         var evName = ev.name;
         var evMaxChars = compact ? 16 : 20;
-        if (evName.length > evMaxChars) evName = evName.substring(0, evMaxChars - 1) + '\\u2026';
-        var evIcon = ev.status === 'proved' ? '\\u2713' : ev.status === 'validated' ? '\\u2714' : ev.status === 'formalized' ? '\\u2611' : '\\u25cb';
+        if (evName.length > evMaxChars) evName = evName.substring(0, evMaxChars - 1) + '\u2026';
+        var evIcon = ev.status === 'proved' ? '\u2713' : ev.status === 'validated' ? '\u2714' : ev.status === 'formalized' ? '\u2611' : '\u25cb';
         var evFill = ev.status === 'proved' ? 'var(--success-text)' : ev.status === 'validated' ? 'var(--cyan)' : 'var(--text-dim)';
         svg += '<text x="'+evTextX+'" y="'+(evStartY + gi * 11)+'" font-size="8" font-weight="500" style="fill:'+evFill+'"'
-          + ' font-family="\\'JetBrains Mono\\', monospace">'
+          + ' font-family="\'JetBrains Mono\', monospace">'
           + evIcon + ' ' + esc(evName) + '</text>';
       });
       if (evItems.length > evMaxLines) {
         svg += '<text x="'+evTextX+'" y="'+(evStartY + evMaxLines * 11)+'" font-size="7" style="fill:var(--text2);opacity:0.7"'
-          + ' font-family="\\'JetBrains Mono\\', monospace">+' + (evItems.length - evMaxLines) + ' more</text>';
+          + ' font-family="\'JetBrains Mono\', monospace">+' + (evItems.length - evMaxLines) + ' more</text>';
+      }
+    } else if (!isAudit) {
+      // Fallback: show description or file path so cards are not blank
+      var descText = n.desc || n.description || '';
+      var fileText = (n.file || '').replace(/\.lean$/, '').replace(/\//g, '/');
+      var descMaxChars = compact ? 14 : 18;
+      var midY = evStartY;
+      if (descText) {
+        // Word-wrap description into 2-3 lines
+        var descWords = descText.split(' ');
+        var descLines = [];
+        var curLine = '';
+        for (var dw = 0; dw < descWords.length; dw++) {
+          var test = curLine ? curLine + ' ' + descWords[dw] : descWords[dw];
+          if (test.length > descMaxChars && curLine) {
+            descLines.push(curLine);
+            curLine = descWords[dw];
+          } else {
+            curLine = test;
+          }
+        }
+        if (curLine) descLines.push(curLine);
+        var maxDescLines = compact ? 2 : 3;
+        descLines = descLines.slice(0, maxDescLines);
+        descLines.forEach(function(dl, di) {
+          if (dl.length > descMaxChars + 2) dl = dl.substring(0, descMaxChars) + '\u2026';
+          svg += '<text x="'+evTextX+'" y="'+(midY + di * 10)+'" font-size="7.5" style="fill:var(--text3);opacity:0.7"'
+            + ' font-family="\'JetBrains Mono\', monospace">' + esc(dl) + '</text>';
+        });
+      } else if (fileText) {
+        // Show file path as last resort
+        var shortFile = fileText.length > descMaxChars + 2 ? '\u2026' + fileText.slice(-(descMaxChars)) : fileText;
+        svg += '<text x="'+evTextX+'" y="'+midY+'" font-size="7" style="fill:var(--text4);opacity:0.5"'
+          + ' font-family="\'JetBrains Mono\', monospace">' + esc(shortFile) + '</text>';
       }
     }
 
     // Key dependency info + last session (bottom area of card)
-    var depInfoY = py + nodeH/2 - 16;
+    var depInfoY = py + nh/2 - 16;
     var depBlocks = n.blocks || [];
     var depBlockedBy = n.blockedBy || [];
     // Show dependency summary
@@ -3688,24 +3724,24 @@ function _renderGraphInner(graphEl) {
         var unblocksMilestone = null;
         depBlocks.forEach(function(bid) { if (cpMilestones[bid]) unblocksMilestone = cpMilestones[bid]; });
         if (unblocksMilestone) {
-          depParts.push('\\u2192 ' + unblocksMilestone);
+          depParts.push('\u2192 ' + unblocksMilestone);
         } else {
-          depParts.push('\\u2192 ' + depBlocks.length);
+          depParts.push('\u2192 ' + depBlocks.length);
         }
       }
-      if (depBlockedBy.length > 0) depParts.push(depBlockedBy.length + ' \\u2192');
+      if (depBlockedBy.length > 0) depParts.push(depBlockedBy.length + ' \u2192');
       var depText = depParts.join('  ');
       var depColor = depBlocks.some(function(bid) { return !!{ym_mass_gap:1,digital_physics:1,grand_unification:1,pregeometry_target:1}[bid]; }) ? 'var(--coral)' : 'var(--text2)';
-      svg += '<text x="'+(px-nodeW/2+6)+'" y="'+depInfoY+'" font-size="8" font-weight="600" style="fill:'+depColor+'"'
-        + ' font-family="\\'JetBrains Mono\\', monospace">' + depText + '</text>';
+      svg += '<text x="'+(px-nw/2+6)+'" y="'+depInfoY+'" font-size="8" font-weight="600" style="fill:'+depColor+'"'
+        + ' font-family="\'JetBrains Mono\', monospace">' + depText + '</text>';
     }
     // Last-touched session number + total attempts
     var lastSession = 0, totalAttempts = 0;
     if (n.file && appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.sorrys) {
-      var nodeP = n.file.replace(/\\.lean$/, '');
+      var nodeP = n.file.replace(/\.lean$/, '');
       appData.state.sorry_db.sorrys.forEach(function(s) {
         if (!s.file) return;
-        var sf = s.file.replace(/\\.lean$/, '');
+        var sf = s.file.replace(/\.lean$/, '');
         if (sf.indexOf(nodeP) < 0 && nodeP.indexOf(sf) < 0) return;
         if (s.attempt_history) {
           totalAttempts += s.attempt_history.length;
@@ -3719,8 +3755,8 @@ function _renderGraphInner(graphEl) {
       var sessionLabel = lastSession > 0 ? 'S' + lastSession : '';
       var attemptLabel = totalAttempts > 0 ? totalAttempts + 'a' : '';
       var sep = (sessionLabel && attemptLabel) ? ' ' : '';
-      svg += '<text x="'+(px+nodeW/2-6)+'" y="'+depInfoY+'" font-size="8" font-weight="600" style="fill:var(--text2)" text-anchor="end"'
-        + ' font-family="\\'JetBrains Mono\\', monospace">' + sessionLabel + sep + attemptLabel + '</text>';
+      svg += '<text x="'+(px+nw/2-6)+'" y="'+depInfoY+'" font-size="8" font-weight="600" style="fill:var(--text2)" text-anchor="end"'
+        + ' font-family="\'JetBrains Mono\', monospace">' + sessionLabel + sep + attemptLabel + '</text>';
     }
 
     // Audit integrity labels (top-right corner) — split into proof + axiom
@@ -3729,18 +3765,18 @@ function _renderGraphInner(graphEl) {
       var piColor = n.proof_integrity < 26 ? 'var(--red)' : n.proof_integrity < 51 ? 'var(--warning-text)' : n.proof_integrity < 76 ? 'var(--amber)' : n.proof_integrity < 91 ? 'var(--cyan)' : 'var(--text3)';
       var ahColor = n.axiom_health < 26 ? 'var(--red)' : n.axiom_health < 51 ? 'var(--warning-text)' : n.axiom_health < 76 ? 'var(--amber)' : n.axiom_health < 91 ? 'var(--cyan)' : 'var(--text3)';
       if (n.proof_integrity < 100) {
-        svg += '<text x="'+(px+nodeW/2-4)+'" y="'+(py-nodeH/2+10)+'" font-size="6.5" font-weight="600" style="fill:'+piColor+'" text-anchor="end"'
-          + ' font-family="\\'JetBrains Mono\\', monospace">prf ' + n.proof_integrity + '%</text>';
+        svg += '<text x="'+(px+nw/2-4)+'" y="'+(py-nh/2+10)+'" font-size="6.5" font-weight="600" style="fill:'+piColor+'" text-anchor="end"'
+          + ' font-family="\'JetBrains Mono\', monospace">prf ' + n.proof_integrity + '%</text>';
       }
       if (n.axiom_health < 100) {
-        svg += '<text x="'+(px+nodeW/2-4)+'" y="'+(py-nodeH/2+18)+'" font-size="6.5" font-weight="600" style="fill:'+ahColor+'" text-anchor="end"'
-          + ' font-family="\\'JetBrains Mono\\', monospace">axm ' + n.axiom_health + '%</text>';
+        svg += '<text x="'+(px+nw/2-4)+'" y="'+(py-nh/2+18)+'" font-size="6.5" font-weight="600" style="fill:'+ahColor+'" text-anchor="end"'
+          + ' font-family="\'JetBrains Mono\', monospace">axm ' + n.axiom_health + '%</text>';
       }
     } else if (typeof n.integrity === 'number' && n.integrity < 100) {
       // Fallback: single integrity score
       var intColor = n.integrity < 26 ? 'var(--red)' : n.integrity < 51 ? 'var(--warning-text)' : n.integrity < 76 ? 'var(--amber)' : n.integrity < 91 ? 'var(--cyan)' : 'var(--text3)';
       svg += '<text x="'+(px+nw/2-4)+'" y="'+(py-nh/2+10)+'" font-size="7" font-weight="600" style="fill:'+intColor+'" text-anchor="end"'
-        + ' font-family="\\'JetBrains Mono\\', monospace">int ' + n.integrity + '%</text>';
+        + ' font-family="\'JetBrains Mono\', monospace">int ' + n.integrity + '%</text>';
     }
 
     // Tainted badge rendered above as status icon (replaces normal status dot)

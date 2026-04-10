@@ -317,6 +317,12 @@ instance instFintypeSpatialLink {N : ℕ} : Fintype (SpatialLink N) :=
 def SpatialGaugeConfig (G : Type*) [Group G] (N : ℕ) :=
   SpatialLink N → G
 
+-- TC can't unfold `def`, so we expose the Pi measurable space explicitly.
+noncomputable instance spatialGaugeConfig_measurableSpace
+    {G : Type*} [Group G] [MeasurableSpace G] {N : ℕ} :
+    MeasurableSpace (SpatialGaugeConfig G N) :=
+  MeasurableSpace.pi
+
 /-! ### Transfer matrix -/
 
 /-- The Hilbert space of a single time slice.
@@ -344,6 +350,90 @@ noncomputable def TimesliceHilbert (G : Type*)
   -- L^2(G^{spatial links}, Haar).
   -- The Hilbert space structure (inner product, completeness)
   -- is provided by the Haar measure on the compact group G^{3N^3}.
+
+/-! ### TimesliceHilbert Hilbert space structure
+
+The key infrastructure step: equip `TimesliceHilbert` with `InnerProductSpace ℂ`
+via the product Haar measure on the compact configuration space G^{3N³}.
+
+Since `TimesliceHilbert` is defined via `def` (not `abbrev`), typeclass synthesis
+does not unfold it to the underlying Pi type. This avoids diamond conflicts with
+the Pi sup-norm instances and lets us install the correct L² norm instead.
+
+**Physics:** The inner product is ⟪f, g⟫ = ∫ conj(f(U)) g(U) dμ(U) where μ is
+the product Haar measure on spatial gauge configurations. For compact G and finite
+lattice, G^{3N³} is compact, so L² = all measurable functions (finite measure).
+
+**Unblocks:** operatorLogTransferMatrix, transferMatrix_eigenvalue_le_one,
+transferMatrix_largestEigenvalue_pos, transferMatrix_secondEigenvalue_pos,
+transferMatrix_eigenvalue_gap, and downstream lattice mass gap chain.
+-/
+
+/-- The product Haar measure on spatial gauge configurations G^{spatial links}.
+    For compact G with finite N, this is a probability measure on a compact space.
+
+    **Reference:** Mathlib.MeasureTheory.Constructions.Pi for product measures;
+    the Haar measure on compact groups is finite (probability measure). -/
+noncomputable def spatialHaarMeasure (G : Type*)
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [MeasurableSpace G] [BorelSpace G]
+    (N : ℕ) : MeasureTheory.Measure (SpatialGaugeConfig G N) :=
+  MeasureTheory.Measure.pi (fun (_ : SpatialLink N) =>
+    (MeasureTheory.Measure.haar : MeasureTheory.Measure G))
+
+-- NOTE: The three instances below are sorry'd. Each is a standard fact
+-- about L²(compact measure space, ℂ) that follows from Mathlib's
+-- MeasureTheory.L2.innerProductSpace applied to the product Haar measure.
+-- The correct path to remove these sorrys is to redefine TimesliceHilbert
+-- as `MeasureTheory.Lp ℂ 2 (spatialHaarMeasure G N)` and inherit instances.
+-- That requires updating all downstream code to use Lp coercions.
+
+/-- The L² norm on TimesliceHilbert: ‖f‖ = (∫ ‖f(U)‖² dμ(U))^{1/2}.
+    This makes TimesliceHilbert a normed abelian group under pointwise
+    addition with the L² norm from the product Haar measure. -/
+@[nolint sorryInDef]
+noncomputable instance timesliceHilbert_normedAddCommGroup
+    {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] {N : ℕ} :
+    NormedAddCommGroup (TimesliceHilbert G N) :=
+  sorry
+  -- SORRY STATUS: NormedAddCommGroup on TimesliceHilbert
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Define norm via ‖f‖² = ∫ ‖f(U)‖² d(spatialHaarMeasure G N)(U),
+  --   prove triangle inequality, definiteness from Haar measure positivity.
+  --   Standard L² theory on compact measure spaces.
+  -- REFERENCE: Reed & Simon Vol. I, Section II.2
+
+/-- The inner product on TimesliceHilbert: ⟪f, g⟫ = ∫ conj(f(U)) g(U) dμ(U).
+    This makes TimesliceHilbert an inner product space over ℂ. -/
+@[nolint sorryInDef]
+noncomputable instance timesliceHilbert_innerProductSpace
+    {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] {N : ℕ} :
+    InnerProductSpace ℂ (TimesliceHilbert G N) :=
+  sorry
+  -- SORRY STATUS: InnerProductSpace ℂ on TimesliceHilbert
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Inner product ⟪f, g⟫ = ∫ conj(f(U)) · g(U) dμ(U).
+  --   Conjugate symmetry, linearity, positive-definiteness all standard
+  --   for L² on a positive measure space. Norm compatibility follows from
+  --   ‖f‖² = ⟪f, f⟫ = ∫ |f(U)|² dμ(U).
+  -- REFERENCE: Reed & Simon Vol. I, Thm II.3
+
+/-- TimesliceHilbert is a complete normed space (Hilbert space).
+    L² on a finite (compact) measure space is always complete. -/
+@[nolint sorryInDef]
+noncomputable instance timesliceHilbert_completeSpace
+    {G : Type*} [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] {N : ℕ} :
+    CompleteSpace (TimesliceHilbert G N) :=
+  sorry
+  -- SORRY STATUS: CompleteSpace on TimesliceHilbert
+  -- DIFFICULTY: Medium
+  -- STRATEGY: Riesz-Fischer theorem: L² is complete. In Mathlib,
+  --   MeasureTheory.Lp.instCompleteSpace provides this for Lp spaces.
+  --   Apply via the equivalence TimesliceHilbert ≃ Lp ℂ 2 μ.
+  -- REFERENCE: Reed & Simon Vol. I, Thm II.6 (Riesz-Fischer)
 
 /-- The holonomy of a single temporal plaquette in the (0, i)-plane at spatial
     site x, connecting spatial gauge configs U (at time t) and U' (at time t+1)

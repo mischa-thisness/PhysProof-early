@@ -139,10 +139,8 @@ structure NontrivialZetaZero where
   /-- Real part is in (0, 1) -/
   re_pos : 0 < val.re
   re_lt_one : val.re < 1
-  /-- This is indeed a zero of zeta (abstract; see Mathlib's riemannZeta) -/
-  isZero : True -- NOTE: placeholder for zeta(val) = 0; Mathlib has riemannZeta but
-  -- connecting it requires the analytic continuation. sorry would be wrong here since
-  -- the property is a hypothesis on the structure, not a proof obligation.
+  /-- This is a zero of the Riemann zeta function (Mathlib's `riemannZeta`). -/
+  isZero : riemannZeta val = 0
 
 -- ============================================================
 -- BERRY-KEATING OPERATOR

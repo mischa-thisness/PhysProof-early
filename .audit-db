@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-09T20:15:08.351894",
+  "generated": "2026-04-09T20:42:52.980325",
   "stats": {
     "total_findings": 26,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 4,
     "weak": 0,
     "low": 0,
-    "files_audited": 166,
+    "files_audited": 167,
     "files_with_findings": 14,
-    "files_clean": 152,
+    "files_clean": 153,
     "integrity_avg": 92
   },
   "findings": [
@@ -1495,6 +1495,15 @@
       "phase": 6,
       "integrity": 100,
       "findings": 0
+    },
+    {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "id": "riemann_hypothesis",
+      "label": "Riemann Hypothesis (Spectral Bridge)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
     },
     {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",

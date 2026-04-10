@@ -142,7 +142,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-09T20:31:09-06:00 -->
+<!-- Last updated: 2026-04-09T21:24:08-06:00 -->
 
 ## Current Project State
 
@@ -150,10 +150,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 116
+- Open: 119
 - Done: 557 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 110
+- Ready: 113
 - Blocked: 0
 - Stuck: 6
 
@@ -172,11 +172,11 @@ Build completed successfully.
 - `spectralMeasure_unique` — session 153
 
 ### Sessions Completed
-       173 sessions
+       174 sessions
 
 ### Next Priority
-1. Attack GapCorrectnessStructure (3 sorrys, unknown difficulty)
-2. Attack transfer matrix chain (4 sorrys in MassGapFromLattice.lean)
-3. Fix SOConnectivity if-comm goals properly (currently sorry'd)
-4. Generate paper for RiemannHypothesis.lean
-5. Run parallel session using improved agent prompts
+1. Close TimesliceHilbert sorry'd instances via Lp bridge (80-120 lines each, uses ScalarField.lean pattern)
+2. Prove transferMatrix is ContinuousLinearMap (prerequisite for 6 spectral sorrys)
+3. Attack bitmap_nonzero_tail_eq_canonical (fuel bookkeeping via bfRun_append)
+4. Fix eigenvalues_rev_monotone (needs abstract approach avoiding equivOfCardEq)
+5. Run parallel session for transfer matrix eigenvalue chain

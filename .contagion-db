@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-09T20:31:09.801857",
+  "generated": "2026-04-09T21:24:08.508727",
   "stats": {
-    "sorry_definitions": 30,
+    "sorry_definitions": 34,
     "total_downstream_poisoned": 76,
     "critical": 2,
     "high": 3,
     "medium": 19,
-    "low": 6
+    "low": 10
   },
   "chains": [
     {
@@ -135,7 +135,7 @@
     {
       "name": "instCompactSimpleLieGroupSU",
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2887,
+      "line": 2888,
       "kind": "instance",
       "direct_users": 3,
       "downstream_poisoned": 3,
@@ -215,7 +215,7 @@
     {
       "name": "transferMatrix",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 444,
+      "line": 534,
       "kind": "def",
       "direct_users": 2,
       "downstream_poisoned": 2,
@@ -336,7 +336,7 @@
     {
       "name": "operatorLogTransferMatrix",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 497,
+      "line": 587,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -348,7 +348,7 @@
     {
       "name": "SOSimple",
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2957,
+      "line": 2958,
       "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,
@@ -400,6 +400,46 @@
       "file": "PhysProof/Physics/QFT/Renormalization/EpsteinGlaser.lean",
       "line": 227,
       "kind": "def",
+      "direct_users": 0,
+      "downstream_poisoned": 0,
+      "severity": "low",
+      "direct_user_names": []
+    },
+    {
+      "name": "spatialHaarMeasure",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 377,
+      "kind": "def",
+      "direct_users": 0,
+      "downstream_poisoned": 0,
+      "severity": "low",
+      "direct_user_names": []
+    },
+    {
+      "name": "timesliceHilbert_normedAddCommGroup",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 395,
+      "kind": "instance",
+      "direct_users": 0,
+      "downstream_poisoned": 0,
+      "severity": "low",
+      "direct_user_names": []
+    },
+    {
+      "name": "timesliceHilbert_innerProductSpace",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 410,
+      "kind": "instance",
+      "direct_users": 0,
+      "downstream_poisoned": 0,
+      "severity": "low",
+      "direct_user_names": []
+    },
+    {
+      "name": "timesliceHilbert_completeSpace",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 426,
+      "kind": "instance",
       "direct_users": 0,
       "downstream_poisoned": 0,
       "severity": "low",
