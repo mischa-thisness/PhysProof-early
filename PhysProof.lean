@@ -213,6 +213,7 @@ import PhysProof.Targets.DigitalPhysicsBootstrap
 import PhysProof.Targets.NeuralVerification
 import PhysProof.Targets.HolographicEntropy
 import PhysProof.Targets.PregeometryTarget
+import PhysProof.Targets.RiemannHypothesis
 import PhysProof.Targets.GrandUnification
 import PhysProof.Targets.ConstructiveProofChain
 

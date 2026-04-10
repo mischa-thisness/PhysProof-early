@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-09T20:11:17.462865",
+  "generated": "2026-04-09T20:31:09.792530",
   "stats": {
-    "total": 114,
-    "total_sorry_tokens": 148,
+    "total": 116,
+    "total_sorry_tokens": 150,
     "done": 557,
     "vacuous": 0,
-    "ready": 108,
+    "ready": 110,
     "blocked": 0,
     "stuck": 6,
     "in_progress": 0,
@@ -71,9 +71,9 @@
         "done_tokens": 30
       },
       "10": {
-        "open": 0,
+        "open": 2,
         "done": 2,
-        "open_tokens": 0,
+        "open_tokens": 2,
         "done_tokens": 2
       }
     }
@@ -2507,7 +2507,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2749,
+      "line": 2752,
       "name": "lemma psu_simple",
       "kind": "lemma",
       "decl_name": "psu_simple",
@@ -2541,7 +2541,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2884,
+      "line": 2887,
       "name": "instance instCompactSimpleLieGroupSU",
       "kind": "instance",
       "decl_name": "instCompactSimpleLieGroupSU",
@@ -2575,7 +2575,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2930,
+      "line": 2933,
       "name": "lemma son_simple",
       "kind": "lemma",
       "decl_name": "son_simple",
@@ -2609,7 +2609,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2954,
+      "line": 2957,
       "name": "instance SOSimple",
       "kind": "instance",
       "decl_name": "SOSimple",
@@ -24740,6 +24740,72 @@
       "statement_typechecks": true
     },
     {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 210,
+      "name": "theorem berryKeatingConjecture",
+      "kind": "theorem",
+      "decl_name": "berryKeatingConjecture",
+      "status": "open",
+      "difficulty": "unknown",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "No known approach. This is a research target, not a proof target.",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_thm",
+        "stones_thm",
+        "unbounded_basic"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 242,
+      "name": "theorem spectralBridge",
+      "kind": "theorem",
+      "decl_name": "spectralBridge",
+      "status": "open",
+      "difficulty": "trivial",
+      "sorry_count": 1,
+      "description": "",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [
+        "spectral_thm",
+        "stones_thm",
+        "unbounded_basic"
+      ],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": null,
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
       "line": 167,
       "name": "theorem atoms_form_crystals",
@@ -33768,6 +33834,73 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "body": "# Riemann Hypothesis: The Spectral Bridge\n\nThis file formalizes the Berry-Keating spectral interpretation of the\nRiemann Hypothesis as a bridge between number theory and quantum mechanics.\n\n## The Berry-Keating Conjecture\n\nThe nontrivial zeros of the Riemann zeta function lie on the critical\nline Re(s) = 1/2. Berry and Keating (1999) proposed that these zeros\nare eigenvalues of a self-adjoint operator -- a quantum Hamiltonian\nwhose classical limit is H = xp (position times momentum). If such\nan operator exists, the Riemann Hypothesis would follow from the\nspectral theorem: self-adjoint operators have REAL eigenvalues, and\nthe critical line becomes Re(s) = 1/2 via the substitution s = 1/2 + it.\n\n## Connection to PhysProof\n\nPhysProof has unique infrastructure for this connection:\n- `UnboundedOperator` -- the Berry-Keating operator is necessarily unbounded\n- `IsSelfAdjoint` -- self-adjointness is the key condition for real spectrum\n- `spectral_theorem` -- existence of spectral decomposition\n- `pointSpectrum` -- eigenvalue characterization\n\n## Main definitions\n\n* `BerryKeatingOperator` -- structure capturing a self-adjoint operator\n  whose point spectrum encodes the nontrivial zeta zeros\n* `berryKeatingConjecture` -- the nontrivial zeros of zeta are eigenvalues\n* `spectralBridge` -- from PhysProof's spectral theory to number theory:\n  self-adjointness implies all eigenvalues are real, hence Re(s) = 1/2\n\n## Status\n\nAll theorems are sorry'd. This is a Millennium Prize Problem. The type\nsignatures connecting spectral theory to zeta zeros are the contribution.",
+      "id": "riemann_hypothesis",
+      "label": "Riemann Hypothesis (Spectral Bridge)",
+      "phase": 10,
+      "difficulty": "millennium",
+      "blocks": [],
+      "blockedBy": [
+        "spectral_thm",
+        "stones_thm",
+        "unbounded_basic"
+      ],
+      "desc": "Berry-Keating spectral interpretation -- RH zeros as eigenvalues of self-adjoint operator. PhysProof's unique spectral infrastructure enables the first formal statement of this connection.",
+      "relevance": "The spectral bridge between number theory and quantum physics. If the nontrivial zeros of zeta are eigenvalues of a self-adjoint operator, then RH reduces to spectral theory -- which PhysProof uniquely formalizes for unbounded operators.",
+      "diffRationale": "Millennium-level. Both RH itself and the Berry-Keating conjecture are open. But the type signature connecting spectral theory to zeta zeros is a contribution even as a sorry.",
+      "ref": "Berry & Keating (1999); Connes (1999); Loeffler & Stoll (2025)",
+      "url": "https://en.wikipedia.org/wiki/Hilbert%E2%80%93P%C3%B3lya_conjecture",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Hilbert-Polya conjecture (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Hilbert%E2%80%93P%C3%B3lya_conjecture",
+          "type": "wiki"
+        },
+        {
+          "title": "Riemann hypothesis (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Riemann_hypothesis",
+          "type": "wiki"
+        },
+        {
+          "title": "Berry & Keating, H=xp and the Riemann zeros (1999)",
+          "url": "https://doi.org/10.1088/0951-7715/12/4/301",
+          "type": "paper"
+        },
+        {
+          "title": "Connes, Trace formula in noncommutative geometry (1999)",
+          "url": "https://arxiv.org/abs/math/9811068",
+          "type": "paper"
+        },
+        {
+          "title": "Montgomery pair correlation conjecture (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Montgomery%27s_pair_correlation_conjecture",
+          "type": "wiki"
+        },
+        {
+          "title": "Mathlib: Riemann zeta function",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LSeries/ZetaEquiv.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Loeffler & Stoll, Formalizing the Riemann zeta function (2025)",
+          "url": "https://arxiv.org/abs/2501.04348",
+          "type": "paper"
+        },
+        {
+          "title": "Spectral theorem (PhysProof)",
+          "url": "https://physproof.thisness.us/",
+          "type": "dashboard"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "blocked",
+      "sorry_count": 2
+    },
+    {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
       "body": "# The Spectral Gap Hierarchy\n\nThis file traces the philosophical hierarchy that connects the\n[Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\nto the computer verifying it:\n\n  QCD [mass gap](https://en.wikipedia.org/wiki/Mass_gap) -> stable hadrons ->\n  atoms -> crystals -> [band gap](https://en.wikipedia.org/wiki/Band_gap) ->\n  [transistors](https://en.wikipedia.org/wiki/Semiconductor) -> computation ->\n  this proof\n\nBoth the QCD mass gap and the semiconductor band gap are instances\nof `HasMassGap`. The [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics))\nis the unifying concept, and its\n[undecidability](https://en.wikipedia.org/wiki/Undecidable_problem)\n([Cubitt-Perez-Garcia-Wolf](https://doi.org/10.1038/nature16059)) closes the loop.\n\n## Main results\n\n* `PhysProof.confinement_implies_stable_hadrons` -- mass gap implies stable bound states (no sorry)\n* `PhysProof.atoms_form_crystals` -- hadrons -> nuclei -> atoms -> crystals -> band gap (sorry)\n* `PhysProof.spectral_gap_hierarchy` -- the full chain from QCD to band gap\n* `PhysProof.hierarchy_meets_undecidability` -- the hierarchy exists AND the general problem is undecidable (no sorry!)\n\n## The nested self-reference\n\nThis file is verified by a computer that runs on transistors.\nTransistors work because of a [band gap](https://en.wikipedia.org/wiki/Band_gap)\n(= [spectral gap](https://en.wikipedia.org/wiki/Spectral_gap_(physics))).\nThis file proves properties about spectral gaps.\nWhether an arbitrary spectral gap exists is\n[undecidable](https://doi.org/10.1038/nature16059).\nYet this specific spectral gap (silicon's band gap) demonstrably exists\n-- the computer running this proof is evidence.\n\n## Connection to Yang-Mills\n\nThis is where the entire PhysProof architecture reveals its self-referential\nstructure. The [Yang-Mills mass gap](https://www.claymath.org/millennium/yang-mills-the-maths-gap/)\ncreates the stable matter that builds the computers that verify\n`HasMassGap`. [QCD confinement](https://en.wikipedia.org/wiki/Color_confinement)\n(mass gap ~200 MeV) produces hadrons; hadrons form nuclei; nuclei form\natoms; atoms form crystals; crystal band gaps (~1 eV) enable semiconductors;\nsemiconductors enable transistors; transistors enable Lean 4; Lean 4\nverifies `HasMassGap`. Both ends are the same predicate.",
       "id": "spectral_hierarchy",
@@ -34865,6 +34998,6 @@
     }
   ],
   "meta": {
-    "vacuous_count": 680
+    "vacuous_count": 700
   }
 }

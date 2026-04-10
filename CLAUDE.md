@@ -142,7 +142,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-09T20:11:17-06:00 -->
+<!-- Last updated: 2026-04-09T20:31:09-06:00 -->
 
 ## Current Project State
 
@@ -150,10 +150,10 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 114
+- Open: 116
 - Done: 557 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 108
+- Ready: 110
 - Blocked: 0
 - Stuck: 6
 
@@ -172,9 +172,11 @@ Build completed successfully.
 - `spectralMeasure_unique` — session 153
 
 ### Sessions Completed
-       172 sessions
+       173 sessions
 
 ### Next Priority
-1. Prove `hdiag` in SOConnectivity.lean:2554 — retry with fixed tactics (`linear_combination` for ℂ, correct Mathlib API names)
-2. Prove `stabilizer_le_inclSM_range` (~150 lines) — the hard direction of stabilizer = SM
-3. Continue spectral pipeline: `weighted_stepFun_L2_convergence` is the bottleneck unblocking 10+ downstream sorrys
+1. Attack GapCorrectnessStructure (3 sorrys, unknown difficulty)
+2. Attack transfer matrix chain (4 sorrys in MassGapFromLattice.lean)
+3. Fix SOConnectivity if-comm goals properly (currently sorry'd)
+4. Generate paper for RiemannHypothesis.lean
+5. Run parallel session using improved agent prompts

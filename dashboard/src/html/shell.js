@@ -157,6 +157,49 @@ const HTML_BODY = `
 <div class="alffa-video-popup" id="alffa-video-popup"><button class="alffa-video-close" id="alffa-video-close" aria-label="Close">&times;</button><div id="alffa-video-content"></div></div>
 <div class="alffa-video-popup" id="wheeler-video-popup"><button class="alffa-video-close" id="wheeler-video-close" aria-label="Close">&times;</button><div id="wheeler-video-content"></div></div>
 
+<div class="itfrombit-tooltip" id="itfrombit-tooltip">
+  <button class="tooltip-close" id="itfrombit-close" aria-label="Close">&times;</button>
+  <h3>The Living Proof: It from Bit in Action</h3>
+  <svg viewBox="0 0 480 280" width="460" height="270" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit">
+    <defs>
+      <marker id="ifb-arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--amber)"/></marker>
+    </defs>
+    <!-- Central loop: three layers -->
+    <circle cx="240" cy="140" r="100" fill="none" stroke="var(--border3)" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>
+    <circle cx="240" cy="140" r="65" fill="none" stroke="var(--border3)" stroke-width="1" stroke-dasharray="3 4" opacity="0.4"/>
+    <circle cx="240" cy="140" r="30" fill="none" stroke="var(--amber)" stroke-width="1.5" opacity="0.6"/>
+    <!-- Layer labels -->
+    <text x="240" y="30" text-anchor="middle" fill="var(--text3)" font-size="8" font-weight="600" letter-spacing="0.5">LAYER 3: PHYSICS</text>
+    <text x="240" y="68" text-anchor="middle" fill="var(--text3)" font-size="8" font-weight="600" letter-spacing="0.5">LAYER 2: INFORMATION</text>
+    <text x="240" y="135" text-anchor="middle" fill="var(--amber)" font-size="9" font-weight="700">LAYER 1</text>
+    <text x="240" y="148" text-anchor="middle" fill="var(--amber)" font-size="8">COMPUTATION</text>
+    <!-- Three nodes on the outer ring -->
+    <circle cx="140" cy="100" r="18" fill="color-mix(in srgb, var(--bg2) 90%, transparent)" stroke="var(--green)" stroke-width="1.5"/>
+    <text x="140" y="97" text-anchor="middle" fill="var(--green)" font-size="7" font-weight="600">Yang</text>
+    <text x="140" y="107" text-anchor="middle" fill="var(--green)" font-size="7" font-weight="600">Mills</text>
+    <circle cx="340" cy="100" r="18" fill="color-mix(in srgb, var(--bg2) 90%, transparent)" stroke="var(--purple)" stroke-width="1.5"/>
+    <text x="340" y="97" text-anchor="middle" fill="var(--purple)" font-size="7" font-weight="600">Spectral</text>
+    <text x="340" y="107" text-anchor="middle" fill="var(--purple)" font-size="7" font-weight="600">Bridge</text>
+    <circle cx="240" cy="248" r="18" fill="color-mix(in srgb, var(--bg2) 90%, transparent)" stroke="var(--red)" stroke-width="1.5"/>
+    <text x="240" y="245" text-anchor="middle" fill="var(--red)" font-size="7" font-weight="600">BF Gap</text>
+    <text x="240" y="255" text-anchor="middle" fill="var(--red)" font-size="7" font-weight="600">Detector</text>
+    <!-- Arrows connecting the three -->
+    <path d="M158,108 Q240,80 322,100" fill="none" stroke="var(--amber)" stroke-width="1.2" marker-end="url(#ifb-arrow)" opacity="0.7"/>
+    <path d="M340,118 Q310,200 258,242" fill="none" stroke="var(--amber)" stroke-width="1.2" marker-end="url(#ifb-arrow)" opacity="0.7"/>
+    <path d="M222,242 Q170,200 140,118" fill="none" stroke="var(--amber)" stroke-width="1.2" marker-end="url(#ifb-arrow)" opacity="0.7"/>
+    <!-- Arrow labels -->
+    <text x="240" y="88" text-anchor="middle" fill="var(--text3)" font-size="6.5">mass gap &#x394; &gt; 0</text>
+    <text x="315" y="185" text-anchor="middle" fill="var(--text3)" font-size="6.5" transform="rotate(60,315,185)">spectral thm</text>
+    <text x="165" y="185" text-anchor="middle" fill="var(--text3)" font-size="6.5" transform="rotate(-60,165,185)">Turing complete</text>
+    <!-- Center: bootstrap symbol -->
+    <text x="240" y="164" text-anchor="middle" fill="var(--amber)" font-size="16" opacity="0.6">&#x221E;</text>
+  </svg>
+  <div class="ifb-section"><strong>1. Every session is a measurement.</strong> The orchestrator observes the sorry-db (superposition), spawns agents (branching), and collapses results (decoherence). Each proved sorry is an irreversible bit.</div>
+  <div class="ifb-section"><strong>2. The spectral gap narrows.</strong> As blockers fall, cascades unblock. The "energy" required to prove the next sorry decreases. Proof velocity accelerates &mdash; exactly as a physical system approaching a phase transition.</div>
+  <div class="ifb-section"><strong>3. The bootstrap tightens.</strong> Each proved sorry completes the chain from "BF is Turing-complete" through "the kernel is simulable" to "Yang-Mills has a mass gap." The project IS the computation it describes.</div>
+  <div class="ifb-section"><strong>4. The Landauer cost is real.</strong> Every <code>lake build</code> dissipates heat. The energy cost of type-checking PhysProof IS bounded by the Bekenstein bound. This is the content of the proved <code>landauer_bridge</code> theorem.</div>
+</div>
+
 <div id="wheeler-essay-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content" style="max-width:700px">
     <button class="modal-close" aria-label="Close" onclick="closeModal('wheeler-essay-modal')">&times;</button>
@@ -976,6 +1019,7 @@ function buildNodes(apiNodes, sorrys) {
   CRITICAL_NODES = {};
   CRITICAL_PATH.forEach(function(id) { CRITICAL_NODES[id] = true; });
   CRITICAL_PATH_ITFROMBIT.forEach(function(id) { CRITICAL_NODES[id] = true; });
+  CRITICAL_PATH_SPECTRAL_BRIDGE.forEach(function(id) { CRITICAL_NODES[id] = true; });
   AUDIT_NODES = {};
   NODES.forEach(function(n) { if (n.audit) AUDIT_NODES[n.id] = true; });
 
@@ -1013,6 +1057,7 @@ function buildNodes(apiNodes, sorrys) {
 // Critical path definitions
 var CRITICAL_PATH = ["unbounded_basic","adjoint","spectrum","pvm_bridge","spectral_measure","spectral_thm","stones_thm","ovd","wightman","ym_mass_gap"];
 var CRITICAL_PATH_ITFROMBIT = ["bf_syntax","bf_interpreter","bf_gap_detector","bf_gap_correctness","bf_it_from_bit","bf_bridge","ym_mass_gap","digital_physics","neural_verification"];
+var CRITICAL_PATH_SPECTRAL_BRIDGE = ["spectral_thm","riemann_hypothesis"];
 var CRITICAL_EDGES = {};
 for (var ci = 0; ci < CRITICAL_PATH.length - 1; ci++) {
   CRITICAL_EDGES[CRITICAL_PATH[ci] + "->" + CRITICAL_PATH[ci+1]] = true;
@@ -1021,6 +1066,9 @@ for (var ci = 0; ci < CRITICAL_PATH_ITFROMBIT.length - 1; ci++) {
   CRITICAL_EDGES[CRITICAL_PATH_ITFROMBIT[ci] + "->" + CRITICAL_PATH_ITFROMBIT[ci+1]] = true;
 }
 CRITICAL_EDGES["spectral_measure->bf_bridge"] = true;
+for (var ci = 0; ci < CRITICAL_PATH_SPECTRAL_BRIDGE.length - 1; ci++) {
+  CRITICAL_EDGES[CRITICAL_PATH_SPECTRAL_BRIDGE[ci] + "->" + CRITICAL_PATH_SPECTRAL_BRIDGE[ci+1]] = true;
+}
 var CRITICAL_NODES = {};
 var AUDIT_NODES = {};
 var EDGES = [];
@@ -1581,7 +1629,7 @@ function renderHeaderHtml(navHtml) {
     + '</div>'
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(\\u0027PhysProof.lean\\u0027);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span> <a href="#" onclick="loadFun100();openModal(\\u0027fun100-modal\\u0027,this);return false" title="First 100 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;margin-left:6px;align-self:center">Fun\u2011100\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCrazy200();openModal(\\u0027crazy200-modal\\u0027,this);return false" title="First 200 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Crazy\u2011200\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadCurious300();openModal(\\u0027curious300-modal\\u0027,this);return false" title="First 300 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Curious\u2011300\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadDeep400();openModal(\\u0027deep400-modal\\u0027,this);return false" title="First 400 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Deep\u2011400\u2011Done</a><span style="color:var(--text-muted);font-size:10px;margin:0 6px;align-self:center">|</span><a href="#" onclick="loadHonest500();openModal(\\u0027honest500-modal\\u0027,this);return false" title="First 500 proofs completed" style="font-size:10px;font-weight:600;color:var(--amber);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;align-self:center">Honest\u2011500\u2011Done</a></h1>'
-    + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(\\u0027wheeler-essay-modal\\u0027,this);return false" title="Wheeler\\u0027s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank">Christopher Strachey</a></div></div></span> toward a tractable, constructive \\u201cit from bit\\u201d</div>'
+    + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(\\u0027wheeler-essay-modal\\u0027,this);return false" title="Wheeler\\u0027s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank">Christopher Strachey</a></div></div></span> toward a tractable, constructive <span class="itfrombit-trigger" id="itfrombit-trigger" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</span></div>'
     + '<div id="stats-inline"></div>'
     + '</div>'
     + '</div>'
@@ -1827,6 +1875,31 @@ function initTooltips() {
     });
   }
 
+  // "It from Bit" tooltip: click to toggle
+  var ifbTrigger = document.getElementById('itfrombit-trigger');
+  var ifbTip = document.getElementById('itfrombit-tooltip');
+  var ifbClose = document.getElementById('itfrombit-close');
+  var ifbVisible = false;
+  if (ifbTrigger && ifbTip) {
+    ifbTrigger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      ifbVisible = !ifbVisible;
+      ifbTip.classList.toggle('visible');
+      if (ifbVisible) {
+        var rect = ifbTrigger.getBoundingClientRect();
+        ifbTip.style.top = (rect.bottom + 10) + 'px';
+        ifbTip.style.left = Math.max(8, Math.min(rect.left - 100, window.innerWidth - 580)) + 'px';
+      }
+    });
+  }
+  if (ifbClose) {
+    ifbClose.addEventListener('click', function(e) {
+      e.stopPropagation();
+      ifbVisible = false;
+      ifbTip.classList.remove('visible');
+    });
+  }
+
   // Click-away to close tooltips
   document.addEventListener('click', function(e) {
     if (logoTooltipVisible && logoTip && logoWrap && !logoWrap.contains(e.target)) {
@@ -1837,6 +1910,10 @@ function initTooltips() {
     if (stracheyVisible && stracheyTip && stracheyWrap && !stracheyWrap.contains(e.target)) {
       stracheyVisible = false;
       stracheyTip.classList.remove('visible');
+    }
+    if (ifbVisible && ifbTip && ifbTrigger && !ifbTrigger.contains(e.target) && !ifbTip.contains(e.target)) {
+      ifbVisible = false;
+      ifbTip.classList.remove('visible');
     }
   });
 }
@@ -2762,6 +2839,17 @@ function _renderGraphInner(graphEl) {
     + '<stop offset="85%" stop-color="#AA55FF"/>'
     + '<stop offset="100%" stop-color="#FF4444"/>'
     + '</linearGradient>'
+    // Glitter filter for critical path edges — gentle shimmer
+    + '<filter id="glitter-filter" x="-20%" y="-20%" width="140%" height="140%">'
+    + '<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="42" result="noise">'
+    + '<animate attributeName="seed" values="42;99;42" dur="4s" repeatCount="indefinite"/>'
+    + '</feTurbulence>'
+    + '<feColorMatrix type="saturate" values="0" in="noise" result="mono"/>'
+    + '<feComponentTransfer in="mono" result="thresh"><feFuncA type="discrete" tableValues="0 0 0 0 0 0 0.4 0.8 1"/></feComponentTransfer>'
+    + '<feComposite in="thresh" in2="SourceGraphic" operator="in" result="sparkles"/>'
+    + '<feGaussianBlur in="sparkles" stdDeviation="1.2" result="glow"/>'
+    + '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="glow"/><feMergeNode in="sparkles"/></feMerge>'
+    + '</filter>'
     // Glow filter for proof particles
     + '<filter id="particle-glow-filter" x="-100%" y="-100%" width="300%" height="300%">'
     + '<feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>'
@@ -3078,6 +3166,10 @@ function _renderGraphInner(graphEl) {
       svg += '<path d="'+d+'" fill="none" filter="url(#proven-glow-filter)"'
         + ' style="stroke:var(--edge-critical);stroke-width:3;display:'+vis+';animation:criticalPulse 3s ease-in-out infinite"'
         + dataAttr+' class="critical-pulse-edge"/>';
+      // Critical path glitter: gentle animated shimmer particles
+      svg += '<path d="'+d+'" fill="none" filter="url(#glitter-filter)"'
+        + ' style="stroke:var(--edge-critical);stroke-width:6;opacity:0.35;display:'+vis+';animation:glitterShimmer 2.5s ease-in-out infinite"'
+        + dataAttr+' class="critical-glitter-edge"/>';
     } else if (isAuditEdge) {
       svg += '<path d="'+d+'" fill="none" stroke-dasharray="4 3"'
         + ' style="stroke:var(--node-stroke-audit);stroke-width:1.2;opacity:0.7;display:'+vis+';animation:edgeFlow 3s linear infinite"'

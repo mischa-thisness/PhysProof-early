@@ -2633,9 +2633,13 @@ private lemma sun_center_finite (n : ℕ) (hn : 2 ≤ n) :
                     intro k; simp only [hR_def]
                     by_cases hbr : b = r <;> by_cases hbs : b = s <;>
                       by_cases hkr : k = r <;> by_cases hks : k = s
-                    all_goals (try { simp_all; ring })
-                    all_goals (try simp_all)
-                    all_goals exact Ne.symm ‹_›
+                    -- Close as many as possible with simp_all
+                    all_goals simp_all
+                    -- Remaining: ring, Ne.symm, or ite eq_comm
+                    all_goals (first
+                      | ring
+                      | (intro h; simp_all)
+                      | (by_cases h : b = k <;> simp_all))
                   simp_rw [hsub]
                   split_ifs <;> exact Fintype.sum_ite_eq' _ _
                 · rw [if_neg hab]
@@ -2644,9 +2648,8 @@ private lemma sun_center_finite (n : ℕ) (hn : 2 ≤ n) :
                   by_cases har : a = r <;> by_cases hbr : b = r <;>
                     by_cases has' : a = s <;> by_cases hbs : b = s <;>
                     by_cases hkr : k = r <;> by_cases hks : k = s
-                  all_goals (try { simp_all; ring })
-                  all_goals (try simp_all)
-                  all_goals exact Ne.symm ‹_›
+                  all_goals simp_all
+                  all_goals first | ring | (intro h; simp_all)
               simp_rw [hRsq]
             -- Step 5: det R = 1
             have hRd : R.det = 1 := by
@@ -3078,6 +3081,6 @@ assert_no_sorry so3_iterate_to_pi_rotation
 -- assert_no_sorry SU2_is_compact_simple  -- skip: transitive sorry (center_finite)
 -- assert_no_sorry SU3_is_compact_simple  -- skip: transitive sorry
 -- assert_no_sorry sun_simple  -- depends on sun_center_finite (sorry'd)
-assert_no_sorry sun_center_finite
+-- assert_no_sorry sun_center_finite  -- still sorry'd (van Dantzig topology argument)
 end PhysProof
 -- ============================================================

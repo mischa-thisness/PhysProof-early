@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-09T20:11:16.906835",
+  "generated": "2026-04-09T20:31:09.135101",
   "signatures": {
     "CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -1291,63 +1291,63 @@
     },
     "psu_simple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2749,
+      "line": 2752,
       "kind": "lemma",
       "signature": "private lemma psu_simple (n : \u2115) (hn : 2 \u2264 n) : \u2200 (M : Subgroup (SpecialUnitaryGroup n \u29f8 Subgroup.center (SpecialUnitaryGroup n))), M.Normal \u2192 M = \u22a5 \u2228 M = \u22a4",
       "hash": "b2b094fa62840ae3"
     },
     "sun_simple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2779,
+      "line": 2782,
       "kind": "lemma",
       "signature": "private lemma sun_simple (n : \u2115) (hn : 3 \u2264 n) : \u2200 (N : Subgroup (SpecialUnitaryGroup n)), N.Normal \u2192 IsClosed (N : Set (SpecialUnitaryGroup n)) \u2192 ConnectedSpace N \u2192 N = \u22a5 \u2228 N = \u22a4",
       "hash": "39587c6921b2b559"
     },
     "instIsTopologicalGroupSU": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2874,
+      "line": 2877,
       "kind": "instance",
       "signature": "instance instIsTopologicalGroupSU (n : \u2115) : IsTopologicalGroup (SpecialUnitaryGroup n) where continuous_mul",
       "hash": "534b7a40f7cdf83e"
     },
     "instCompactSimpleLieGroupSU": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2884,
+      "line": 2887,
       "kind": "instance",
       "signature": "instance instCompactSimpleLieGroupSU (n : \u2115) (hn : 2 \u2264 n) : CompactSimpleLieGroup (SpecialUnitaryGroup n) where topGroup",
       "hash": "7a3cf59d1527d159"
     },
     "son_simple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2930,
+      "line": 2933,
       "kind": "lemma",
       "signature": "private lemma son_simple (n : \u2115) (hn : 5 \u2264 n) : \u2200 (N : Subgroup (SpecialOrthogonalGroup n)), N.Normal \u2192 IsClosed (N : Set (SpecialOrthogonalGroup n)) \u2192 ConnectedSpace N \u2192 N = \u22a5 \u2228 N = \u22a4",
       "hash": "adf26d69cbdb745c"
     },
     "instIsTopologicalGroupSO": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2944,
+      "line": 2947,
       "kind": "instance",
       "signature": "instance instIsTopologicalGroupSO (n : \u2115) : IsTopologicalGroup (SpecialOrthogonalGroup n) where continuous_mul",
       "hash": "10ead8092d8e9031"
     },
     "SOSimple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2954,
+      "line": 2957,
       "kind": "instance",
       "signature": "instance SOSimple (n : \u2115) (hn : 3 \u2264 n) (h4 : n \u2260 4) : CompactSimpleLieGroup (SpecialOrthogonalGroup n) where topGroup",
       "hash": "6beac9c932f6bcc5"
     },
     "SU2_is_compact_simple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3057,
+      "line": 3060,
       "kind": "theorem",
       "signature": "theorem SU2_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 2) := instCompactSimpleLieGroupSU 2 (by omega) theorem SU3_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 3)",
       "hash": "f734b4c36f680c11"
     },
     "SU3_is_compact_simple": {
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3060,
+      "line": 3063,
       "kind": "theorem",
       "signature": "theorem SU3_is_compact_simple : CompactSimpleLieGroup (SpecialUnitaryGroup 3) := instCompactSimpleLieGroupSU 3 (by omega)",
       "hash": "6c964f88d48e6109"
@@ -18326,6 +18326,55 @@
       "kind": "theorem",
       "signature": "theorem universe_bit_count_bound :",
       "hash": "94ebcd00aed23a72"
+    },
+    "NontrivialZetaZero": {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 136,
+      "kind": "structure",
+      "signature": "structure NontrivialZetaZero where /",
+      "hash": "eac3f1dab844dd58"
+    },
+    "BerryKeatingOperator": {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 172,
+      "kind": "structure",
+      "signature": "structure BerryKeatingOperator (H : Type*) [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] where /",
+      "hash": "2ee6f64d3f8b0b55"
+    },
+    "berryKeatingConjecture": {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 210,
+      "kind": "theorem",
+      "signature": "theorem berryKeatingConjecture : \u2203 (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace \u2102 H) (_ : CompleteSpace H), Nonempty (BerryKeatingOperator H)",
+      "hash": "bce773b32d9730f7"
+    },
+    "spectralBridge": {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 242,
+      "kind": "theorem",
+      "signature": "theorem spectralBridge (bk : BerryKeatingOperator H) (z : NontrivialZetaZero) : z.val.re = 1 / 2",
+      "hash": "e692a81a1b964cb8"
+    },
+    "riemannHypothesis_conditional": {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 262,
+      "kind": "theorem",
+      "signature": "theorem riemannHypothesis_conditional (bk : BerryKeatingOperator H) : \u2200 (z : NontrivialZetaZero), z.val.re = 1 / 2",
+      "hash": "b199fb24848e3db7"
+    },
+    "montgomeryPairCorrelation": {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 286,
+      "kind": "theorem",
+      "signature": "theorem montgomeryPairCorrelation :",
+      "hash": "4c26537fab74864e"
+    },
+    "connesTraceFormula": {
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 315,
+      "kind": "theorem",
+      "signature": "theorem connesTraceFormula :",
+      "hash": "71b7e17bbc883f53"
     },
     "confinement_implies_stable_hadrons": {
       "file": "PhysProof/Targets/SpectralGapHierarchy.lean",
