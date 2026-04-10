@@ -25,9 +25,12 @@ use crate::client::theme;
 use crate::client::components::tabs::Tabs;
 use crate::client::components::sidebar::Sidebar;
 use crate::client::components::status_bar::StatusBar;
-use crate::client::components::placeholder::{
-    EditorPlaceholder, AgentPlaceholder,
+use crate::client::components::placeholder::AgentPlaceholder;
+use crate::client::components::editor::{
+    EditorIsland, EditorFileTabs, EditorEmptyState, LspStatusBanner,
+    InfoViewIsland, FileTree,
 };
+use crate::client::store::EditorActiveFile;
 use crate::client::components::dashboard::Dashboard;
 use crate::client::components::dashboard::terminal::BuildTerminal;
 use crate::client::components::dashboard::attempt_history::SorryDetail;
@@ -233,7 +236,23 @@ pub fn Layout() -> impl IntoView {
                     {move || {
                         match active_tab.get() {
                             TabId::Dashboard => Some(view! { <Dashboard /> }.into_any()),
-                            TabId::Editor => Some(view! { <EditorPlaceholder /> }.into_any()),
+                            TabId::Editor => Some(view! {
+                                <div class="flex flex-col h-full">
+                                    // LSP status banner (conditional -- only shows when disconnected/restarting)
+                                    <LspStatusBanner />
+                                    // Editor file tabs (28px)
+                                    <EditorFileTabs />
+                                    // Monaco editor or empty state
+                                    {move || {
+                                        let active_file = expect_context::<EditorActiveFile>().0;
+                                        if active_file.get().is_some() {
+                                            view! { <EditorIsland /> }.into_any()
+                                        } else {
+                                            view! { <EditorEmptyState /> }.into_any()
+                                        }
+                                    }}
+                                </div>
+                            }.into_any()),
                             TabId::Agent => Some(view! { <AgentPlaceholder /> }.into_any()),
                             TabId::Graph => None,
                         }
@@ -325,13 +344,20 @@ pub fn Layout() -> impl IntoView {
 ///
 /// Per D-08: clicking a sorry shows attempt history. Also handles contagion and audit
 /// detail views. Falls back to "Select an item to view details" when nothing selected.
+/// Per D-01: shows InfoView when Editor tab is active.
 #[component]
 fn RightPanelContent() -> impl IntoView {
     let selected = expect_context::<RwSignal<Option<SelectedItem>>>();
+    let active_tab = expect_context::<RwSignal<TabId>>();
 
     view! {
         <div class="flex flex-col h-full overflow-auto">
             {move || {
+                // When Editor tab is active, show InfoView in right panel (per D-01)
+                if active_tab.get() == TabId::Editor {
+                    return view! { <InfoViewIsland /> }.into_any();
+                }
+                // Otherwise, show selected item details (existing behavior)
                 match selected.get() {
                     Some(SelectedItem::Sorry(_)) => {
                         view! { <SorryDetail /> }.into_any()

@@ -1,20 +1,30 @@
 //! Status bar component (per UI-SPEC Status Bar section).
 //!
 //! Fixed 24px bar at very bottom. Shows connection status dot, label,
-//! files parsed count, and last update timestamp. All left-aligned.
+//! files parsed count, last update timestamp, and (Phase 5) cursor position
+//! and LSP status when Editor tab is active.
 
 use leptos::prelude::*;
-use crate::client::store::ConnectionStatus;
+use crate::client::store::{
+    ConnectionStatus, TabId,
+    EditorCursorLine, EditorCursorColumn, EditorLspStatus, LspStatus,
+};
 
-/// Status bar with connection indicator, parse progress, and timestamp.
+/// Status bar with connection indicator, parse progress, timestamp,
+/// and Phase 5 editor extensions (cursor position, LSP status).
 ///
 /// Reads `ConnectionStatus`, `u32` (files_parsed), and `String` (last_updated)
-/// from context.
+/// from context. When Editor tab is active, also shows cursor line/column
+/// and LSP connection status with colored dot.
 #[component]
 pub fn StatusBar() -> impl IntoView {
     let connection = expect_context::<RwSignal<ConnectionStatus>>();
     let files_parsed = expect_context::<RwSignal<u32>>();
     let last_updated = expect_context::<RwSignal<String>>();
+    let active_tab = expect_context::<RwSignal<TabId>>();
+    let cursor_line = expect_context::<EditorCursorLine>().0;
+    let cursor_col = expect_context::<EditorCursorColumn>().0;
+    let lsp_status = expect_context::<EditorLspStatus>().0;
 
     // Connection indicator dot classes
     let dot_class = move || match connection.get() {
@@ -68,6 +78,43 @@ pub fn StatusBar() -> impl IntoView {
                             {ts}
                         </span>
                     })
+                }
+            }}
+
+            // Spacer to push Phase 5 items to the right
+            <div class="flex-1"></div>
+
+            // Phase 5: Cursor position -- only visible on Editor tab
+            {move || {
+                if active_tab.get() == TabId::Editor {
+                    Some(view! {
+                        <span class="text-[11px] font-semibold leading-snug text-text-primary mr-4">
+                            {move || format!("Ln {}, Col {}", cursor_line.get(), cursor_col.get())}
+                        </span>
+                    })
+                } else {
+                    None
+                }
+            }}
+
+            // Phase 5: LSP status with colored dot -- only visible on Editor tab
+            {move || {
+                if active_tab.get() == TabId::Editor {
+                    let (dot_class, label) = match lsp_status.get() {
+                        LspStatus::Connecting => ("bg-warning animate-pulse", "Connecting to Lean4 LSP..."),
+                        LspStatus::Connected => ("bg-accent-green", "LSP: Connected"),
+                        LspStatus::Disconnected => ("bg-status-blocked", "LSP: Disconnected"),
+                        LspStatus::Restarting => ("bg-warning animate-pulse", "LSP: Restarting..."),
+                        LspStatus::Failed => ("bg-status-blocked", "LSP: Failed"),
+                    };
+                    Some(view! {
+                        <div class="flex items-center gap-2 mr-4" aria-live="polite">
+                            <span class=format!("w-2 h-2 rounded-full {}", dot_class)></span>
+                            <span class="text-[11px] font-semibold leading-snug text-text-primary">{label}</span>
+                        </div>
+                    })
+                } else {
+                    None
                 }
             }}
         </div>

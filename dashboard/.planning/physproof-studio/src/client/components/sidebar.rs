@@ -1,13 +1,21 @@
 //! Navigation sidebar (per UI-SPEC Sidebar section).
 //!
 //! Background: space-dark. Title: "PhysProof Studio" in Display size.
-//! Project path below title. Divider. File tree placeholder in remaining space.
+//! Project path below title. Divider. File tree or placeholder in remaining space.
+//! Per D-07: shows FileTree when Editor tab is active.
 
 use leptos::prelude::*;
+use crate::client::store::TabId;
+use crate::client::components::editor::FileTree;
 
-/// Sidebar component with title, project path, and file tree placeholder.
+/// Sidebar component with title, project path, and contextual content.
+///
+/// When the Editor tab is active, shows the FileTree component.
+/// Otherwise, shows the default placeholder.
 #[component]
 pub fn Sidebar() -> impl IntoView {
+    let active_tab = expect_context::<RwSignal<TabId>>();
+
     view! {
         <div class="flex flex-col h-full p-4">
             // Title: Display typography (28px semibold)
@@ -23,12 +31,24 @@ pub fn Sidebar() -> impl IntoView {
             // Divider
             <div class="h-px bg-border-dim my-4"></div>
 
-            // File tree placeholder (centered vertically in remaining space)
-            <div class="flex-1 flex items-center justify-center">
-                <span class="text-text-muted text-[11px] font-semibold leading-snug">
-                    "File tree will appear here"
-                </span>
-            </div>
+            // Contextual content: FileTree when Editor tab active, placeholder otherwise
+            {move || {
+                if active_tab.get() == TabId::Editor {
+                    view! {
+                        <div class="flex-1 overflow-hidden">
+                            <FileTree />
+                        </div>
+                    }.into_any()
+                } else {
+                    view! {
+                        <div class="flex-1 flex items-center justify-center">
+                            <span class="text-text-muted text-[11px] font-semibold leading-snug">
+                                "File tree will appear here"
+                            </span>
+                        </div>
+                    }.into_any()
+                }
+            }}
         </div>
     }
 }
