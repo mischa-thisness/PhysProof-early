@@ -2998,3 +2998,51 @@
   "session_elapsed_min": 66,
   "ts": "2026-04-10T14:19:19"
 }
+[14:41:19] context |  | 0/1000000
+[14:41:21] session_start | session-179 | Solo deep session: targeting GapCorrectnessStructure (6 sorrys), transferMatrix chain (MassGapFromLattice), FiniteDimSpectral eigenvalue pipeline. Hours of tokens, time to puzzle through hard ones.
+[14:41:21] context |  | 490221/4000000
+[14:41:22] limits |  | 5h:37/100/11919,7d:5/100/598719
+[14:41:22] vitals |  | {
+  "active_agents": 0,
+  "total_agents": 0,
+  "session_proofs": 0,
+  "sorrys_open": 114,
+  "sorrys_done": 566,
+  "build_status": "clean",
+  "build_age_s": 1346,
+  "tokens_per_proof": 0,
+  "proof_velocity_h": 0.0,
+  "max_agent_ctx_pct": 0,
+  "max_agent_name": "",
+  "compressions": 0,
+  "contagion_count": 27,
+  "sorry_trajectory": [
+    118,
+    117,
+    116,
+    115,
+    116,
+    119,
+    5,
+    115,
+    115,
+    113
+  ],
+  "session_elapsed_min": 37,
+  "ts": "2026-04-10T14:41:22"
+}
+[14:48:51] discovery | GapCorrectnessStructure | Fixed 13 build errors: Nat.toUInt8_toNat doesnt exist in Lean4. Correct pattern: rw [Nat.toUInt8, UInt8.ofNat_toNat]. Also removed an unused omega goal that tried to prove (if c10 = 0 then 0 else 1) < 2 without case-splitting on c10.
+[14:50:54] strategy | scanBodyPrefix_run | 3-step BF execution proof: decompose via bfRun_succ_exec, prove each bfExecOne step with simp, then funext the tape function to match the expected state. Pattern from line 866.
+[14:59:22] strategy | session-179 | Parallel work: (1) scanBodyPrefix_run proof attempt via bfRun_succ_exec decomposition building, (2) eigenvalues agent researching Mathlib eigenvalue defs, (3) exploration agent sweeping for tractable targets. Build clean after removing broken scanBody_postState_single proof.
+[15:01:16] insight | sorry-frontier | Both agents confirm: all 108 open sorrys are bare rock. Every easy/medium target has been picked clean over 178 sessions. Remaining frontier: missing Mathlib infra (SymmetricPower, Sylvester, Kato-Rellich), or genuinely hard proof obligations (Agmon inequality, Mercer theorem). The BF algebraic chain in GapCorrectnessStructure is the most tractable -- 3-step BF execution proof is compiling now.
+[15:10:19] struggle | scanBodyPrefix_run | Fighting BFState equality after 3-step bfRun decomposition. The bfRun_succ_exec steps work perfectly, but the final some(computed) = some(expected) wont unify via congr because simp[bfRun] produces a form that doesnt match congrArg/congr1. Trying simp with Option.some.injEq now.
+[15:13:34] question | scanBodyPrefix_run | Can simp_all [beq_iff_eq] close the split_ifs goals where omega fails? The tape equality has nested if-then-else on Int BEq -- omega doesnt understand j == 12 = true implies j = 12. If simp_all cant close it, decision procedure on the branching might work.
+[15:16:46] proved | scanBodyPrefix_run | 3-step BF execution proved algebraically! Decomposed via bfRun_succ_exec (each step is rfl for bfExecOne), then BFState.eq_of_all_eq + funext + split_ifs + simp_all [beq_iff_eq] for tape equality. Key insight: the nested BFState.write if-chains differ from the expected flat chain only in evaluation order, and simp_all with beq_iff_eq handles all branch contradictions. [rated unknown]
+[15:19:16] attempt | scanBody_postState_single | Retrying fullCheck extraction with simp only [] to unfold let-bindings before rw. Previous failure: rw didnt penetrate let counter := ... inside hv_check. Also switched from match hrun to rcases h_bf for the Option decomposition.
+[15:30:57] attempt | scanBody_postState_single | Take 4: inlined mkBitmapScanState in set (its private), using the explicit state literal. If set can unify the goal state with the same term in hv_check, then cases will substitute in both and the extraction should work.
+[15:34:24] attempt | scanBody_postState_single | Take 5: none case passes! The set + inline state literal unified both occurrences. Now fixing some case extraction: using direct simp [Bool.and_eq_true, beq_iff_eq] on hv_check then exact with tuple projection.
+[15:41:23] attempt | scanBody_postState_single | Take 6: none case PASSES. Some case close -- rw [h_bf_def] at hv_check forces substitution, then obtain for the And decomposition instead of tuple projection. If this works, 2 sorrys proved this session.
+[15:48:06] attempt | scanBody_postState_single | Take 7: replaced nonexistent List.beq_iff_eq with decide_eq_true_eq. The Int pointer BEq and List UInt8 outputBuf BEq need decidable equality conversion, not LawfulBEq. The none case passes, the set+rw approach works. Just need the right simp lemmas for the Bool→Prop conversion.
+[15:55:46] proved | scanBodyPrefix_run | Session 179 genuine proof: scanBodyPrefix_run. 3-step BF execution proved algebraically via bfRun_succ_exec decomposition + BFState.eq_of_all_eq + funext + split_ifs + simp_all [beq_iff_eq]. Also fixed 13 build errors (Nat.toUInt8_toNat nonexistent). Developed extraction approach for scanBody_postState_single through 8 iterations - none case passes, state alignment is the remaining gap. [rated unknown]
+[15:55:56] wrong | scanBody_postState_single | Spent 8 iterations on fullCheck extraction assuming rw would penetrate let-bindings. It doesnt. The fullCheck def uses let counter := ...; let s := { ... } and after List.all_eq_true extraction, these become beta-reduced but produce bfRun calls with syntactically different states than the goal. The fix is probably to case-split on c8/c9 (4 concrete cases) so the state is fully determined, or to prove state equality explicitly.
+[15:56:31] insight | session-179-summary | Session 179: 1 sorry proved (scanBodyPrefix_run), 13 build errors fixed. All 108 remaining sorrys confirmed as genuinely hard or Mathlib-blocked by 2 research agents. The BF algebraic proof chain in GapCorrectnessStructure is the most tractable frontier. Key technique discovered: bfRun_succ_exec + BFState.eq_of_all_eq + split_ifs + simp_all [beq_iff_eq] for step-by-step BF execution proofs.

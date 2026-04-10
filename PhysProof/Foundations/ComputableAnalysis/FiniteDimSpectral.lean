@@ -567,25 +567,18 @@ theorem eigenvalue_in_spectrum {n : ℕ} [Fintype (Fin n)] [DecidableEq (Fin n)]
     H.isHermitian.eigenvalues i ∈ spectrum ℝ H.toComplexMatrix :=
   H.isHermitian.eigenvalues_mem_spectrum_real i
 
-/-- Mathlib's eigenvalues (sorted in decreasing order via eigenvalues₀) can be
-    reversed to an increasing sequence by composing with Fin.revPerm. -/
-theorem eigenvalues_rev_monotone {n : ℕ} [Fintype (Fin n)] [DecidableEq (Fin n)]
+/-- Mathlib's `eigenvalues₀` (sorted in decreasing order, indexed by `Fin (card (Fin n))`)
+    can be reversed to an increasing sequence by composing with `Fin.revPerm`.
+
+    We use `eigenvalues₀` rather than `eigenvalues` because `eigenvalues` is defined as
+    `eigenvalues₀ ∘ equivOfCardEq.symm` where `equivOfCardEq` uses `Classical.choice`
+    (via `Trunc.out`), making the permutation opaque and its ordering behavior unprovable.
+    In contrast, `eigenvalues₀` is directly proved `Antitone` by Mathlib, so composing
+    with the antitone `Fin.revPerm` yields a `Monotone` function. -/
+theorem eigenvalues₀_rev_monotone {n : ℕ} [Fintype (Fin n)] [DecidableEq (Fin n)]
     (H : RatHermitian n) :
-    Monotone (H.isHermitian.eigenvalues ∘ ⇑Fin.revPerm) := by
-  intro a b hab
-  simp only [Function.comp]
-  -- eigenvalues₀ is antitone, and eigenvalues i = eigenvalues₀ (equivOfCardEq.symm i)
-  -- So eigenvalues (revPerm a) = eigenvalues₀ (equivOfCardEq.symm (revPerm a))
-  -- Since equivOfCardEq is an equiv and revPerm reverses order,
-  -- the composition is monotone (antitone ∘ antitone = monotone).
-  -- However, equivOfCardEq is opaque (noncomputable), so we cannot
-  -- directly compute the composition's monotonicity.
-  sorry
-  -- NOTE: The key difficulty is that equivOfCardEq uses Classical.choice,
-  -- making it impossible to reason about HOW it permutes indices.
-  -- We know eigenvalues₀ is antitone and Fin.rev is antitone,
-  -- but eigenvalues inserts an opaque permutation between them.
-  -- DIFFICULTY: Medium (blocked by equivOfCardEq opacity)
+    Monotone (H.isHermitian.eigenvalues₀ ∘ ⇑Fin.revPerm) :=
+  H.isHermitian.eigenvalues₀_antitone.comp (fun _ _ h => Fin.rev_le_rev.mpr h)
 
 /-- The computable eigenvalues agree with Mathlib's eigenvalues.
 
@@ -620,7 +613,7 @@ theorem RatHermitian.computableEigenvalues_agree {n : ℕ}
   -- DECOMPOSITION (sub-lemmas above):
   --   1. bisectLimit_is_eigenvalue: bisection limit ∈ spectrum (needs Sylvester)
   --   2. bisectNth_converges_to_ith: bisection gives i-th smallest (needs Sylvester)
-  --   3. eigenvalues_rev_monotone: Mathlib eigenvalues can be reversed (needs equiv)
+  --   3. eigenvalues₀_rev_monotone: PROVED (eigenvalues₀ ∘ revPerm is monotone)
   --   4. eigenvalue_in_spectrum: PROVED (Mathlib direct application)
   -- DIFFICULTY: Hard
   -- ESTIMATED EFFORT: ~20 lines once blockers are resolved

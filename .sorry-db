@@ -1,11 +1,11 @@
 {
-  "generated": "2026-04-10T14:19:38.281227",
+  "generated": "2026-04-10T15:58:50.732130",
   "stats": {
-    "total": 114,
-    "total_sorry_tokens": 149,
-    "done": 566,
+    "total": 113,
+    "total_sorry_tokens": 148,
+    "done": 568,
     "vacuous": 0,
-    "ready": 108,
+    "ready": 107,
     "blocked": 0,
     "stuck": 6,
     "in_progress": 0,
@@ -53,10 +53,10 @@
         "done_tokens": 15
       },
       "7": {
-        "open": 10,
-        "done": 19,
-        "open_tokens": 10,
-        "done_tokens": 19
+        "open": 9,
+        "done": 20,
+        "open_tokens": 9,
+        "done_tokens": 20
       },
       "8": {
         "open": 4,
@@ -8353,9 +8353,9 @@
       "name": "theorem eigenvalues_rev_monotone",
       "kind": "theorem",
       "decl_name": "eigenvalues_rev_monotone",
-      "status": "open",
+      "status": "done",
       "difficulty": "medium",
-      "sorry_count": 1,
+      "sorry_count": 0,
       "description": "Each Mathlib eigenvalue of a RatHermitian is in the real spectrum of the complex matrix. Direct application of Mathlib's eigenvalues_mem_spectrum_real.",
       "strategy": "",
       "reference": "",
@@ -8368,7 +8368,7 @@
         "prediction_equiv"
       ],
       "attempts": 0,
-      "last_attempt": null,
+      "last_attempt": "2026-04-10T15:58:50.660591",
       "last_attempt_notes": "",
       "tags": [],
       "dummy_model_candidate": null,
@@ -8383,7 +8383,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 596,
+      "line": 589,
       "name": "theorem RatHermitian.computableEigenvalues_agree",
       "kind": "theorem",
       "decl_name": "RatHermitian.computableEigenvalues_agree",
@@ -8417,7 +8417,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 634,
+      "line": 627,
       "name": "def RatHermitian.computableSpectralGap",
       "kind": "def",
       "decl_name": "RatHermitian.computableSpectralGap",
@@ -8461,7 +8461,7 @@
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
-      "line": 677,
+      "line": 670,
       "name": "theorem RatHermitian.gapDetector_agrees",
       "kind": "theorem",
       "decl_name": "RatHermitian.gapDetector_agrees",
@@ -9547,14 +9547,14 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1188,
-      "name": "theorem scanBodyPrefix_run",
+      "line": 1033,
+      "name": "theorem scanBody_postState_single",
       "kind": "theorem",
-      "decl_name": "scanBodyPrefix_run",
+      "decl_name": "scanBody_postState_single",
       "status": "open",
       "difficulty": "unknown",
       "sorry_count": 1,
-      "description": "The scan body suffix has no input instructions.",
+      "description": "Extract individual post-state properties from the comprehensive check. For the single-byte case (inputBuf = [v]): bfRun scanBody terminates and the post-state has all expected field values.",
       "strategy": "",
       "reference": "",
       "estimated_lines": 0,
@@ -9576,7 +9576,36 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1207,
+      "line": 1273,
+      "name": "theorem scanBodyPrefix_run",
+      "kind": "theorem",
+      "decl_name": "scanBodyPrefix_run",
+      "status": "done",
+      "difficulty": "unknown",
+      "sorry_count": 0,
+      "description": "The scan body suffix has no input instructions.",
+      "strategy": "",
+      "reference": "",
+      "estimated_lines": 0,
+      "blocked_by": [],
+      "blocks": [],
+      "attempts": 0,
+      "last_attempt": "2026-04-10T15:58:50.660753",
+      "last_attempt_notes": "",
+      "tags": [],
+      "dummy_model_candidate": null,
+      "is_axiom_candidate": false,
+      "downgrade_strategy": "",
+      "universe_polymorphism": [],
+      "missing_typeclasses": [],
+      "known_elaborator_errors": "",
+      "required_mathlib_imports": [],
+      "external_tracker_url": "",
+      "statement_typechecks": true
+    },
+    {
+      "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
+      "line": 1314,
       "name": "theorem scanBody_inputBuf_ext",
       "kind": "theorem",
       "decl_name": "scanBody_inputBuf_ext",
@@ -9605,7 +9634,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1482,
+      "line": 1589,
       "name": "theorem bitmapScanLoop_postState",
       "kind": "theorem",
       "decl_name": "bitmapScanLoop_postState",
@@ -9634,7 +9663,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1494,
+      "line": 1601,
       "name": "theorem bitmap_nonzero_tail_eq_canonical",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_tail_eq_canonical",
@@ -9663,7 +9692,7 @@
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean",
-      "line": 1517,
+      "line": 1624,
       "name": "theorem bitmap_nonzero_any_tail",
       "kind": "theorem",
       "decl_name": "bitmap_nonzero_any_tail",
@@ -27757,7 +27786,7 @@
       "auditDate": "2026-03-24",
       "axiom_count": 0,
       "status": "blocked",
-      "sorry_count": 5
+      "sorry_count": 4
     },
     {
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",

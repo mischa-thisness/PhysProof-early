@@ -123,8 +123,8 @@ Plans:
 Plans:
 - [x] 06-00-PLAN.md -- Wave 0: vitest installation, test configuration, three test stub files for EDIT-04/05/06
 - [x] 06-01-PLAN.md -- Tactic discovery: JS bridge (runTacticSearch, cancelTacticSearch, previewTacticSuggestion, applyTacticSuggestion), store types, TacticFinder sidebar component with goal-state preview
-- [ ] 06-02-PLAN.md -- Statement verification: JS bridge (runVerificationCheck, getStatementAtCursor), store types, StatementVerifier sidebar component
-- [ ] 06-03-PLAN.md -- VS Code deep-linking: gutter decorations (getDeclarationLines, addGutterDecorations, setupGutterClickHandler), CSS, fallback tooltip, human verification
+- [x] 06-02-PLAN.md -- Statement verification: JS bridge (runVerificationCheck, getStatementAtCursor), store types, StatementVerifier sidebar component
+- [x] 06-03-PLAN.md -- VS Code deep-linking: gutter decorations (getDeclarationLines, addGutterDecorations, setupGutterClickHandler), CSS, fallback tooltip, human verification
 **UI hint**: yes
 
 ### Phase 7: AI Agent Integration
