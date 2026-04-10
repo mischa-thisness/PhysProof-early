@@ -11,6 +11,7 @@ services:
       - PHYSPROOF_STUDIO_PORT=8080
       - PHYSPROOF_PROJECT_DIR=/repo
       - RUST_LOG=info
+      - AGENT_SIDECAR_URL=http://agent:8082
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
       interval: 10s
@@ -45,13 +46,17 @@ services:
       dockerfile: docker/Dockerfile.agent
     volumes:
       - ${PROJECT_DIR:-.}:/repo:ro
+      - agent-sessions:/root/.claude
     environment:
-      - AGENT_OS_PORT=8082
+      - AGENT_SIDECAR_PORT=8082
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - AXUM_URL=http://studio:8080
     healthcheck:
-      test: ["CMD", "node", "-e", "process.exit(0)"]
+      test: ["CMD", "curl", "-f", "http://localhost:8082/health"]
       interval: 15s
       timeout: 5s
       retries: 3
 
 volumes:
   mathlib-cache:
+  agent-sessions:

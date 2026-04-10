@@ -1,3 +1,4 @@
+pub mod agent_types;
 pub mod sorry_db;
 pub mod contagion_db;
 pub mod audit_db;
