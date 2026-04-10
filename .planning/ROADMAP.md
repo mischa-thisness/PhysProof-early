@@ -119,7 +119,11 @@ Plans:
   1. User can invoke `exact?`, `apply?`, `rw?` from a UI panel and see matching tactics/lemmas with one-click insertion
   2. User can run the statement verification protocol (vacuity, circularity, type constraint, counterexample) via a guided workflow panel that reports results
   3. User can click a deep-link on any theorem/definition to open the exact file and line in VS Code
-**Plans**: TBD
+**Plans**: 3 plans
+Plans:
+- [ ] 06-01-PLAN.md -- Tactic discovery: JS bridge (runTacticSearch, cancelTacticSearch, applyTacticSuggestion), store types, TacticFinder sidebar component
+- [ ] 06-02-PLAN.md -- Statement verification: JS bridge (runVerificationCheck, getStatementAtCursor), store types, StatementVerifier sidebar component
+- [ ] 06-03-PLAN.md -- VS Code deep-linking: gutter decorations (getDeclarationLines, addGutterDecorations, setupGutterClickHandler), CSS, fallback tooltip, human verification
 **UI hint**: yes
 
 ### Phase 7: AI Agent Integration
@@ -170,7 +174,7 @@ Note: Phases 2, 3, and 5 all depend only on Phase 1 and can execute in parallel 
 | 3. Core Dependency Graph | 0/4 | Planning complete | - |
 | 4. Advanced Graph Features | 0/4 | Planning complete | - |
 | 5. Lean4 Editor Core | 0/4 | Gap closure planned | - |
-| 6. Editor Advanced Features | 0/0 | Not started | - |
+| 6. Editor Advanced Features | 0/3 | Planning complete | - |
 | 7. AI Agent Integration | 0/0 | Not started | - |
 | 8. Physics & Experimental Data | 0/0 | Not started | - |
 | 9. Deployment & Any-Repo Support | 0/0 | Not started | - |
