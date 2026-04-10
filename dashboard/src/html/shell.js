@@ -1261,7 +1261,10 @@ function inlineMd(s) {
       var url = s.substring(rc + 2, pe);
       var isDoc = url.indexOf('docs/') >= 0 && url.indexOf('.md') >= 0;
       if (isDoc) {
-        var docName = url.replace(/^(?:\.?\/)?docs\//, '').replace(/\.md$/, '');
+        var docName = url;
+        var di = docName.indexOf('docs/');
+        if (di >= 0) docName = docName.substring(di + 5);
+        if (docName.indexOf('.md') === docName.length - 3) docName = docName.substring(0, docName.length - 3);
         out += '<a href="#" onclick="loadDoc(&apos;' + docName + '&apos;,this);return false" style="color:var(--amber);text-decoration:underline;cursor:pointer">' + text + '</a>';
       } else {
         out += '<a href="' + url + '" style="color:var(--amber);text-decoration:underline" target="_blank">' + text + '</a>';
