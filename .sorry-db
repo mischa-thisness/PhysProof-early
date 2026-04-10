@@ -1,5 +1,5 @@
 {
-  "generated": "2026-04-09T23:12:09.549998",
+  "generated": "2026-04-10T11:47:15.716370",
   "stats": {
     "total": 115,
     "total_sorry_tokens": 149,
@@ -6519,7 +6519,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1508,
+      "line": 1505,
       "name": "theorem ib_resolvent_left_inverse",
       "kind": "theorem",
       "decl_name": "ib_resolvent_left_inverse",
@@ -6555,7 +6555,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1890,
+      "line": 1887,
       "name": "theorem resolvent_integralBounded_agree",
       "kind": "theorem",
       "decl_name": "resolvent_integralBounded_agree",
@@ -6591,7 +6591,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 1964,
+      "line": 1961,
       "name": "theorem bounded_integrals_agree_of_represents",
       "kind": "theorem",
       "decl_name": "bounded_integrals_agree_of_represents",
@@ -6627,7 +6627,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2061,
+      "line": 2058,
       "name": "theorem scalarMeasure_eq_of_bounded_integrals_agree",
       "kind": "theorem",
       "decl_name": "scalarMeasure_eq_of_bounded_integrals_agree",
@@ -6663,7 +6663,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2143,
+      "line": 2140,
       "name": "theorem spectralMeasure_unique",
       "kind": "theorem",
       "decl_name": "spectralMeasure_unique",
@@ -6698,7 +6698,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2281,
+      "line": 2278,
       "name": "theorem norm_integralBounded_le",
       "kind": "theorem",
       "decl_name": "norm_integralBounded_le",
@@ -6734,7 +6734,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2336,
+      "line": 2333,
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "kind": "theorem",
       "decl_name": "stepApprox_prodInd_eventually_eq",
@@ -6770,7 +6770,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2381,
+      "line": 2378,
       "name": "theorem tendsto_product_tfc",
       "kind": "theorem",
       "decl_name": "tendsto_product_tfc",
@@ -6805,7 +6805,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2587,
+      "line": 2584,
       "name": "theorem functionalCalculus_comp",
       "kind": "theorem",
       "decl_name": "functionalCalculus_comp",
@@ -6840,7 +6840,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
-      "line": 2616,
+      "line": 2613,
       "name": "theorem functionalCalculus_polynomial",
       "kind": "theorem",
       "decl_name": "functionalCalculus_polynomial",
@@ -24875,10 +24875,10 @@
       "kind": "theorem",
       "decl_name": "spectralBridge",
       "status": "open",
-      "difficulty": "trivial",
+      "difficulty": "hard",
       "sorry_count": 1,
       "description": "",
-      "strategy": "",
+      "strategy": "NOT PROVABLE from current BerryKeatingOperator structure. zerosAreEigenvalues only constrains z.val.im (imaginary part), not z.val.re. Proving z.val.re = 1/2 requires adding a reconstruction field or solving the Hilbert-Polya program. Session 176.",
       "reference": "",
       "estimated_lines": 0,
       "blocked_by": [
@@ -24887,7 +24887,7 @@
         "unbounded_basic"
       ],
       "blocks": [],
-      "attempts": 0,
+      "attempts": 1,
       "last_attempt": null,
       "last_attempt_notes": "",
       "tags": [],
@@ -35092,8 +35092,5 @@
       "status": "done",
       "sorry_count": 0
     }
-  ],
-  "meta": {
-    "vacuous_count": 700
-  }
+  ]
 }

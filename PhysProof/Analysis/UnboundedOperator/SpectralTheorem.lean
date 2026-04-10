@@ -1410,21 +1410,18 @@ private theorem stepApprox_succ (E : ProjectionValuedMeasure H)
       f ((-(K + 1 : ℤ) : ℤ) : ℝ) • (E.proj (Ico ((-(K + 1 : ℤ) : ℤ) : ℝ) ((-(K + 1 : ℤ) : ℤ) + 1 : ℝ))).toClm x +
       f ((K : ℤ) : ℝ) • (E.proj (Ico ((K : ℤ) : ℝ) ((K : ℤ) + 1 : ℝ))).toClm x := by
   sorry
-  -- SORRY STATUS: Correct statement (with level-K dyadic constancy hypothesis)
-  -- DIFFICULTY: Hard (~80-120 lines)
-  -- STRATEGY: Three-part decomposition of stepApprox(f, K+1):
-  --   1. Interior refinement: The sum over [-K,K) at level K+1 equals stepApprox(f,K)
-  --      because f is constant on level-K dyadic intervals (by hf_const).
-  --      Each level-K interval [j/2^K, (j+1)/2^K) splits into two level-(K+1) intervals.
-  --      Both halves have the same coefficient by hf_const.
-  --      By PVM additivity, the two halves recombine.
-  --      This is the content of stepApprox_refine_one_step (proved in PVMIntegration.lean).
-  --   2. Left boundary: The 2^(K+1) terms over [-(K+1),-K) at level K+1 collapse to
-  --      f(-(K+1)) · E(Ico(-(K+1),-K)) by hf_const (f constant on each subinterval,
-  --      all equal to f(-(K+1))) + PVM finite additivity.
-  --   3. Right boundary: Similarly, the 2^(K+1) terms over [K,K+1) collapse to
-  --      f(K) · E(Ico(K,K+1)).
-  -- DEPENDENCIES: proj_finite_sum (PVM additivity), hf_const (hypothesis)
+  -- @audit severity:high type:likely-false-statement target:stepApprox_succ session:176
+  -- STATEMENT LIKELY FALSE. The interior decomposition (level-(K+1) sum over [-K,K)
+  -- recombining to stepApprox(f,K)) is correct under hf_const. However, the boundary
+  -- terms are wrong: the level-(K+1) sum over [-(K+1),-K) collapses (by hf_const +
+  -- PVM additivity) to a level-K sum Sigma_j f(j/2^K) * E(Ico(j/2^K,(j+1)/2^K)) x,
+  -- NOT the single term f(-(K+1)) * E(Ico(-(K+1),-K)) x claimed in the conclusion.
+  -- hf_const only guarantees constancy within each level-K interval, not across
+  -- different level-K intervals in the boundary region.
+  -- Counterexample: K=1, f(-2)=0, f(-3/2)=1 (both constant on their respective
+  -- [j/2,(j+1)/2) intervals). Boundary sum = 0*E([-2,-3/2))x + 1*E([-3/2,-1))x,
+  -- but theorem claims f(-2)*E([-2,-1))x = 0. Contradiction when E([-3/2,-1))x != 0.
+  -- The downstream NOTE already says callers need restructuring to avoid this lemma.
 
 /-- Integer-grid Bessel inequality: the sum of squared projection norms on
 disjoint unit intervals is bounded by ‖x‖².
