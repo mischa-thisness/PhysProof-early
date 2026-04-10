@@ -15,7 +15,12 @@ use wasm_bindgen::prelude::*;
 use wasm_bindgen::JsCast;
 use web_sys::{CloseEvent, ErrorEvent, MessageEvent, WebSocket};
 
-use crate::client::store::{BuildStatus, ConnectionStatus, EditorLspStatus, LspStatus};
+use crate::client::store::{
+    BuildStatus, ConnectionStatus, EditorLspStatus, LspStatus,
+    AgentStatusSignal, ChatMessagesSignal, AgentSessionId,
+    AgentToolName, AgentFileLocked,
+};
+use crate::data::agent_types::{AgentStatus, ChatMessage, ChatRole};
 use crate::data::audit_db::AuditDb;
 use crate::data::contagion_db::{ContagionDb, ContagionStats};
 use crate::data::graph_data::DependencyGraph;
@@ -58,6 +63,47 @@ pub enum WsMessage {
     /// Lean4 LSP process has reconnected after a restart.
     #[serde(rename = "lsp_connected")]
     LspConnected,
+    /// Agent streaming text chunk. Accumulates into the current agent message.
+    #[serde(rename = "agent_text")]
+    AgentText {
+        session_id: String,
+        text: String,
+        done: bool,
+    },
+    /// Agent called a tool. Renders as a collapsible tool disclosure.
+    #[serde(rename = "agent_tool_call")]
+    AgentToolCall {
+        session_id: String,
+        tool_name: String,
+        tool_input: String,
+    },
+    /// Tool returned a result. Updates the tool disclosure with output.
+    #[serde(rename = "agent_tool_result")]
+    AgentToolResult {
+        session_id: String,
+        tool_name: String,
+        result: String,
+    },
+    /// Agent completed its task (proof attempt finished).
+    #[serde(rename = "agent_complete")]
+    AgentComplete {
+        session_id: String,
+        success: bool,
+        summary: String,
+    },
+    /// Agent encountered an error.
+    #[serde(rename = "agent_error")]
+    AgentError {
+        session_id: String,
+        error: String,
+    },
+    /// Agent file lock notification (editor read-only during proof).
+    #[serde(rename = "agent_file_lock")]
+    AgentFileLock {
+        file: String,
+        locked: bool,
+        session_id: String,
+    },
 }
 
 /// Full project data payload. Now carries full DB structs, not just stats.
@@ -118,6 +164,13 @@ fn connect_with_retry(retry_count: u32) {
 
     // Phase 5: LSP status signal for editor components
     let lsp_status_signal = expect_context::<EditorLspStatus>().0;
+
+    // Phase 7: Agent signals for chat UI
+    let agent_status_signal = expect_context::<AgentStatusSignal>().0;
+    let chat_messages_signal = expect_context::<ChatMessagesSignal>().0;
+    let agent_session_signal = expect_context::<AgentSessionId>().0;
+    let agent_tool_name_signal = expect_context::<AgentToolName>().0;
+    let agent_file_locked_signal = expect_context::<AgentFileLocked>().0;
 
     // Determine WebSocket URL from current page location
     let ws_url = {
@@ -213,6 +266,160 @@ fn connect_with_retry(retry_count: u32) {
                     Ok(WsMessage::LspConnected) => {
                         log::info!("LSP connected");
                         lsp_status_signal.set(LspStatus::Connected);
+                    }
+                    Ok(WsMessage::AgentText { session_id, text, done }) => {
+                        log::debug!("Agent text chunk: session={}, done={}", session_id, done);
+                        agent_session_signal.set(Some(session_id.clone()));
+
+                        // Streaming accumulation: append to last Agent message if same session,
+                        // otherwise create a new Agent message.
+                        chat_messages_signal.update(|msgs| {
+                            let should_append = msgs.last().map_or(false, |last| {
+                                last.role == ChatRole::Agent && last.sorry_name.as_deref() == Some(&session_id)
+                            });
+                            if should_append {
+                                if let Some(last) = msgs.last_mut() {
+                                    last.content.push_str(&text);
+                                }
+                            } else {
+                                let id = format!("agent-{}", js_sys::Date::now() as u64);
+                                let timestamp = {
+                                    let date = js_sys::Date::new_0();
+                                    format!("{:02}:{:02}", date.get_hours(), date.get_minutes())
+                                };
+                                msgs.push(ChatMessage {
+                                    id,
+                                    role: ChatRole::Agent,
+                                    content: text,
+                                    timestamp,
+                                    sorry_name: Some(session_id.clone()),
+                                    tool_name: None,
+                                    tool_input: None,
+                                    tool_output: None,
+                                });
+                            }
+                            // T-07-10: Cap at 500 messages to prevent memory exhaustion
+                            if msgs.len() > 500 {
+                                let excess = msgs.len() - 500;
+                                msgs.drain(..excess);
+                            }
+                        });
+
+                        if done {
+                            agent_status_signal.set(AgentStatus::Complete);
+                        } else {
+                            agent_status_signal.set(AgentStatus::Thinking);
+                        }
+                    }
+                    Ok(WsMessage::AgentToolCall { session_id, tool_name, tool_input }) => {
+                        log::debug!("Agent tool call: {} (session={})", tool_name, session_id);
+                        agent_status_signal.set(AgentStatus::UsingTool);
+                        agent_tool_name_signal.set(Some(tool_name.clone()));
+
+                        chat_messages_signal.update(|msgs| {
+                            let id = format!("tool-call-{}", js_sys::Date::now() as u64);
+                            let timestamp = {
+                                let date = js_sys::Date::new_0();
+                                format!("{:02}:{:02}", date.get_hours(), date.get_minutes())
+                            };
+                            msgs.push(ChatMessage {
+                                id,
+                                role: ChatRole::ToolCall,
+                                content: String::new(),
+                                timestamp,
+                                sorry_name: Some(session_id),
+                                tool_name: Some(tool_name),
+                                tool_input: Some(tool_input),
+                                tool_output: None,
+                            });
+                        });
+                    }
+                    Ok(WsMessage::AgentToolResult { session_id, tool_name, result }) => {
+                        log::debug!("Agent tool result: {} (session={})", tool_name, session_id);
+                        agent_status_signal.set(AgentStatus::Thinking);
+                        agent_tool_name_signal.set(None);
+
+                        chat_messages_signal.update(|msgs| {
+                            let id = format!("tool-result-{}", js_sys::Date::now() as u64);
+                            let timestamp = {
+                                let date = js_sys::Date::new_0();
+                                format!("{:02}:{:02}", date.get_hours(), date.get_minutes())
+                            };
+                            msgs.push(ChatMessage {
+                                id,
+                                role: ChatRole::ToolResult,
+                                content: String::new(),
+                                timestamp,
+                                sorry_name: Some(session_id),
+                                tool_name: Some(tool_name),
+                                tool_input: None,
+                                tool_output: Some(result),
+                            });
+                        });
+                    }
+                    Ok(WsMessage::AgentComplete { session_id, success, summary }) => {
+                        log::info!("Agent complete: session={}, success={}", session_id, success);
+                        agent_status_signal.set(AgentStatus::Complete);
+
+                        // Append system message with summary
+                        chat_messages_signal.update(|msgs| {
+                            let id = format!("complete-{}", js_sys::Date::now() as u64);
+                            let timestamp = {
+                                let date = js_sys::Date::new_0();
+                                format!("{:02}:{:02}", date.get_hours(), date.get_minutes())
+                            };
+                            msgs.push(ChatMessage {
+                                id,
+                                role: ChatRole::System,
+                                content: summary,
+                                timestamp,
+                                sorry_name: Some(session_id),
+                                tool_name: None,
+                                tool_input: None,
+                                tool_output: None,
+                            });
+                        });
+
+                        // After 3 seconds, transition to Idle (per UI-SPEC animation budget)
+                        let window = web_sys::window().expect("no global window");
+                        let callback = Closure::<dyn FnMut()>::new(move || {
+                            agent_status_signal.set(AgentStatus::Idle);
+                        });
+                        let _ = window.set_timeout_with_callback_and_timeout_and_arguments_0(
+                            callback.as_ref().unchecked_ref(),
+                            3000,
+                        );
+                        callback.forget();
+                    }
+                    Ok(WsMessage::AgentError { session_id, error }) => {
+                        log::error!("Agent error: session={}, error={}", session_id, error);
+                        agent_status_signal.set(AgentStatus::Error);
+
+                        chat_messages_signal.update(|msgs| {
+                            let id = format!("error-{}", js_sys::Date::now() as u64);
+                            let timestamp = {
+                                let date = js_sys::Date::new_0();
+                                format!("{:02}:{:02}", date.get_hours(), date.get_minutes())
+                            };
+                            msgs.push(ChatMessage {
+                                id,
+                                role: ChatRole::System,
+                                content: format!("Agent encountered an error: {}. Try again or check the terminal panel.", error),
+                                timestamp,
+                                sorry_name: Some(session_id),
+                                tool_name: None,
+                                tool_input: None,
+                                tool_output: None,
+                            });
+                        });
+                    }
+                    Ok(WsMessage::AgentFileLock { file, locked, session_id }) => {
+                        log::debug!("Agent file lock: file={}, locked={}, session={}", file, locked, session_id);
+                        if locked {
+                            agent_file_locked_signal.set(Some(file));
+                        } else {
+                            agent_file_locked_signal.set(None);
+                        }
                     }
                     Err(e) => {
                         log::warn!("Failed to parse WebSocket message: {}", e);
