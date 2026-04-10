@@ -136,7 +136,12 @@ Plans:
   2. User can ask the agent to attempt a sorry -- agent proposes tactics, executes them against the live Lean4 LSP, and refines based on error feedback
   3. Agent receives full context for each sorry attempt: attempt history, failed strategies, dependency chain, contagion status, and blocker classification from the data layer
   4. Agent can explain theorems and proof strategies in natural language with LaTeX-rendered math, decompose complex sorrys into sub-lemmas, and maintain a strategy library that prevents re-attempting known dead ends
-**Plans**: TBD
+**Plans**: 4 plans
+Plans:
+- [ ] 07-01-PLAN.md -- Agent SDK sidecar: Dockerfile, MCP tools, shared types, Docker Compose update
+- [ ] 07-02-PLAN.md -- Server-side agent proxy: Axum routes, dossier assembly, SSE-to-WS bridge, file lock
+- [ ] 07-03-PLAN.md -- Client-side chat UI: store signals, KaTeX JS island, AgentPanel, ChatMessage, WebSocket routing
+- [ ] 07-04-PLAN.md -- Entry points (editor/dashboard/chat), decomposition tree, layout wiring, human verification
 **UI hint**: yes
 
 ### Phase 8: Physics & Experimental Data
@@ -176,6 +181,6 @@ Note: Phases 2, 3, and 5 all depend only on Phase 1 and can execute in parallel 
 | 4. Advanced Graph Features | 0/4 | Planning complete | - |
 | 5. Lean4 Editor Core | 0/4 | Gap closure planned | - |
 | 6. Editor Advanced Features | 0/4 | Planning complete | - |
-| 7. AI Agent Integration | 0/0 | Not started | - |
+| 7. AI Agent Integration | 0/4 | Planning complete | - |
 | 8. Physics & Experimental Data | 0/0 | Not started | - |
 | 9. Deployment & Any-Repo Support | 0/0 | Not started | - |
