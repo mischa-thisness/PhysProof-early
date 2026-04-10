@@ -4,7 +4,13 @@ import { viteStaticCopy } from "vite-plugin-static-copy";
 
 export default defineConfig({
   plugins: [
-    nodePolyfills({ include: ["path", "buffer", "process"] }),
+    nodePolyfills({
+      globals: { process: true, Buffer: true, global: true },
+      overrides: {
+        fs: "memfs",
+      },
+      protocolImports: true,
+    }),
     viteStaticCopy({
       targets: [
         {
