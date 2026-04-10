@@ -156,6 +156,44 @@ pub struct ContagionHighlightSignal(pub RwSignal<Option<String>>);
 #[derive(Debug, Clone)]
 pub struct FlyThroughActiveSignal(pub RwSignal<bool>);
 
+// ===// Phase 5: Editor types and signal wrappers
+
+/// Represents an open file in the editor tab bar.
+#[derive(Debug, Clone)]
+pub struct OpenFile {
+    pub path: String,
+    pub modified: bool,
+}
+
+/// LSP connection status (distinct from WebSocket ConnectionStatus).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LspStatus {
+    Connecting,
+    Connected,
+    Disconnected,
+    Restarting,
+    Failed,
+}
+
+/// Newtype signal wrappers for Phase 5 editor state (same pattern as Phase 3/4 graph signals).
+#[derive(Debug, Clone)]
+pub struct EditorActiveFile(pub RwSignal<Option<String>>);
+
+#[derive(Debug, Clone)]
+pub struct EditorOpenFiles(pub RwSignal<Vec<OpenFile>>);
+
+#[derive(Debug, Clone)]
+pub struct EditorLspStatus(pub RwSignal<LspStatus>);
+
+#[derive(Debug, Clone)]
+pub struct EditorCursorLine(pub RwSignal<u32>);
+
+#[derive(Debug, Clone)]
+pub struct EditorCursorColumn(pub RwSignal<u32>);
+
+#[derive(Debug, Clone)]
+pub struct EditorNavigationTarget(pub RwSignal<Option<(String, u32)>>);
+
 /// Provide all application state signals via Leptos context.
 ///
 /// Call once at the root of the component tree (in `App`).
@@ -197,4 +235,12 @@ pub fn provide_app_store() {
     provide_context(CriticalPathVisibleSignal(RwSignal::new(false)));
     provide_context(ContagionHighlightSignal(RwSignal::new(None)));
     provide_context(FlyThroughActiveSignal(RwSignal::new(false)));
+
+    // Phase 5: Editor state signals
+    provide_context(EditorActiveFile(RwSignal::new(None)));
+    provide_context(EditorOpenFiles(RwSignal::new(vec![])));
+    provide_context(EditorLspStatus(RwSignal::new(LspStatus::Connecting)));
+    provide_context(EditorCursorLine(RwSignal::new(1)));
+    provide_context(EditorCursorColumn(RwSignal::new(1)));
+    provide_context(EditorNavigationTarget(RwSignal::new(None)));
 }
