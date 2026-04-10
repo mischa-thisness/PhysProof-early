@@ -6,7 +6,9 @@
     "build": "node esbuild.config.mjs",
     "build:editor": "npx vite build",
     "build:all": "node esbuild.config.mjs && npx vite build",
-    "watch": "node esbuild.config.mjs --watch"
+    "watch": "node esbuild.config.mjs --watch",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "3d-force-graph": "^1.80.0",
@@ -23,6 +25,7 @@
     "esbuild": "0.24.2",
     "vite": "^6.0.0",
     "vite-plugin-node-polyfills": "^0.23.0",
-    "vite-plugin-static-copy": "^3.0.0"
+    "vite-plugin-static-copy": "^3.0.0",
+    "vitest": "^4.1.4"
   }
 }
