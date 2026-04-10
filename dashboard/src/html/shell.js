@@ -1611,6 +1611,15 @@ function initLinkDelegation() {
       if (cid && typeof launchContradiction === 'function') launchContradiction(cid);
       return;
     }
+    // SVG explainer buttons (toggle sibling explain panel)
+    var expBtn = e.target.closest('.svg-explain-btn[data-explain-target]');
+    if (expBtn) {
+      e.preventDefault();
+      var tid = expBtn.getAttribute('data-explain-target');
+      var panel = document.getElementById(tid);
+      if (panel) panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+      return;
+    }
   });
 }
 
@@ -6235,7 +6244,27 @@ function formatEventMessage(e) {
     var afterSvg = truncated ? '' : msg.substring(svgEnd + 6).trim();
     var html = '';
     if (beforeSvg) html += '<div style="margin-bottom:4px">' + esc(beforeSvg) + '</div>';
-    html += '<div class="event-svg-render" style="background:var(--bg2);border-radius:6px;padding:8px;margin:4px 0;overflow-x:auto;max-width:100%">' + safeSvg + '</div>';
+    // Parse [EXPLAIN]narrative||math[/EXPLAIN] from afterSvg
+    var explainHtml = '';
+    var exTag0 = afterSvg.indexOf('[EXPLAIN]');
+    var exTag1 = afterSvg.indexOf('[/EXPLAIN]');
+    if (exTag0 >= 0 && exTag1 > exTag0) {
+      var exBody = afterSvg.substring(exTag0 + 9, exTag1);
+      var exParts = exBody.split('||');
+      afterSvg = afterSvg.substring(exTag1 + 10).trim();
+      var eid = 'svgex' + Math.random().toString(36).slice(2, 8);
+      explainHtml = '<button class="svg-explain-btn" data-explain-target="' + eid + '" style="position:absolute;top:6px;right:6px;background:var(--bg3);border:1px solid var(--border2);border-radius:50%;width:20px;height:20px;color:var(--amber);font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0.7" title="Explain">?</button>';
+      explainHtml += '</div>';
+      explainHtml += '<div id="' + eid + '" style="display:none;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:12px 16px;margin:4px 0;font-size:10px;line-height:1.6">';
+      explainHtml += '<div style="color:var(--text);margin-bottom:8px">' + esc((exParts[0] || '').trim()) + '</div>';
+      if (exParts[1]) explainHtml += '<div style="color:var(--text3);font-style:italic;border-top:1px solid var(--border1);padding-top:8px;margin-top:4px">' + esc(exParts[1].trim()) + '</div>';
+      explainHtml += '</div>';
+    }
+    if (explainHtml) {
+      html += '<div class="event-svg-render" style="background:var(--bg2);border-radius:6px;padding:8px;margin:4px 0;overflow-x:auto;max-width:100%;position:relative">' + safeSvg + explainHtml;
+    } else {
+      html += '<div class="event-svg-render" style="background:var(--bg2);border-radius:6px;padding:8px;margin:4px 0;overflow-x:auto;max-width:100%">' + safeSvg + '</div>';
+    }
     if (truncated) html += '<div style="font-size:8px;color:var(--text4);opacity:0.6;margin-top:2px">(truncated)</div>';
     if (afterSvg) html += '<div style="margin-top:4px">' + esc(afterSvg) + '</div>';
     return html;
