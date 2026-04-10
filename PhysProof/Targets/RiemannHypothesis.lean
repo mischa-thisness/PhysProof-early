@@ -240,15 +240,22 @@ critical line -- is the mathematical content. -/
 theorem spectralBridge (bk : BerryKeatingOperator H) (z : NontrivialZetaZero) :
     z.val.re = 1 / 2 := by
   sorry
-  -- NOTE: Depends on berryKeatingConjecture. The proof structure would be:
+  -- SORRY STATUS: NOT PROVABLE from current BerryKeatingOperator structure
+  -- DIFFICULTY: Hard (structural gap, not a proof gap)
+  -- ANALYSIS (session 176): The BerryKeatingOperator.zerosAreEigenvalues field provides
+  --   (z.val.im : C) in op.pointSpectrum, which only constrains the IMAGINARY part of zeros.
+  --   Steps 1-4 below are all valid but vacuous: z.val.im is already real by construction.
+  --   The gap is step 5: nothing in the structure connects z.val.im being an eigenvalue
+  --   to z.val.re = 1/2. The structure would need an additional reconstruction field like
+  --   zerosReconstruct : forall z, z.val = (1/2 : C) + z.val.im * I, which IS the conclusion.
   -- 1. bk.zerosAreEigenvalues z gives (z.val.im : C) in op.pointSpectrum
   -- 2. pointSpectrum is contained in spectrum
   -- 3. spectrum_real bk.isSelfAdjoint gives spectrum is contained in {z | z.im = 0}
   -- 4. So (z.val.im : C).im = 0, which is trivially true (it is already real)
-  -- 5. The nontrivial step: connecting this back to Re(s) = 1/2 requires
-  --    the full bijection between zeta zeros and eigenvalues, not just one direction.
-  -- DIFFICULTY: The one-direction implication (eigenvalues -> zeros on critical line)
-  -- is formal given berryKeatingConjecture. The gap is the other direction.
+  -- 5. STRUCTURAL GAP: connecting z.val.im in pointSpectrum to z.val.re = 1/2
+  --    requires the full bijection s <-> 1/2 + it, not just the forward direction.
+  -- RESOLUTION: Either strengthen BerryKeatingOperator with a reconstruction axiom,
+  --   or accept this as a fundamental gap in the Hilbert-Polya formalization.
 
 /-- **Riemann Hypothesis** (conditional on Berry-Keating):
 All nontrivial zeros of the Riemann zeta function have real part 1/2.

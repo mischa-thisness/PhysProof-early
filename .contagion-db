@@ -1,12 +1,12 @@
 {
-  "generated": "2026-04-10T11:51:29.627756",
+  "generated": "2026-04-10T14:00:16.839800",
   "stats": {
-    "sorry_definitions": 32,
-    "total_downstream_poisoned": 74,
+    "sorry_definitions": 27,
+    "total_downstream_poisoned": 72,
     "critical": 2,
     "high": 3,
     "medium": 17,
-    "low": 10
+    "low": 5
   },
   "chains": [
     {
@@ -133,20 +133,6 @@
       ]
     },
     {
-      "name": "instCompactSimpleLieGroupSU",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2888,
-      "kind": "instance",
-      "direct_users": 3,
-      "downstream_poisoned": 3,
-      "severity": "medium",
-      "direct_user_names": [
-        "SU2_is_compact_simple",
-        "SU3_is_compact_simple",
-        "instCompactSimpleLieGroupSU_mathlib"
-      ]
-    },
-    {
       "name": "bosonSectorCore",
       "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
       "line": 700,
@@ -203,7 +189,7 @@
     {
       "name": "transferMatrix",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 534,
+      "line": 522,
       "kind": "def",
       "direct_users": 2,
       "downstream_poisoned": 2,
@@ -310,9 +296,21 @@
       ]
     },
     {
+      "name": "TimesliceHilbert.toFun",
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 494,
+      "kind": "def",
+      "direct_users": 1,
+      "downstream_poisoned": 1,
+      "severity": "medium",
+      "direct_user_names": [
+        "lattice_to_wightman"
+      ]
+    },
+    {
       "name": "operatorLogTransferMatrix",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 587,
+      "line": 552,
       "kind": "def",
       "direct_users": 1,
       "downstream_poisoned": 1,
@@ -320,16 +318,6 @@
       "direct_user_names": [
         "latticeHamiltonian"
       ]
-    },
-    {
-      "name": "SOSimple",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 2958,
-      "kind": "instance",
-      "direct_users": 0,
-      "downstream_poisoned": 0,
-      "severity": "low",
-      "direct_user_names": []
     },
     {
       "name": "GaugeTransformation.inv'",
@@ -380,46 +368,6 @@
       "downstream_poisoned": 0,
       "severity": "low",
       "direct_user_names": []
-    },
-    {
-      "name": "spatialHaarMeasure",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 377,
-      "kind": "def",
-      "direct_users": 0,
-      "downstream_poisoned": 0,
-      "severity": "low",
-      "direct_user_names": []
-    },
-    {
-      "name": "timesliceHilbert_normedAddCommGroup",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 395,
-      "kind": "instance",
-      "direct_users": 0,
-      "downstream_poisoned": 0,
-      "severity": "low",
-      "direct_user_names": []
-    },
-    {
-      "name": "timesliceHilbert_innerProductSpace",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 410,
-      "kind": "instance",
-      "direct_users": 0,
-      "downstream_poisoned": 0,
-      "severity": "low",
-      "direct_user_names": []
-    },
-    {
-      "name": "timesliceHilbert_completeSpace",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 426,
-      "kind": "instance",
-      "direct_users": 0,
-      "downstream_poisoned": 0,
-      "severity": "low",
-      "direct_user_names": []
     }
   ],
   "milestones": [
@@ -453,8 +401,10 @@
     },
     {
       "milestone": "lattice_to_wightman",
-      "poisoned_by": [],
-      "severity": "clean"
+      "poisoned_by": [
+        "TimesliceHilbert.toFun"
+      ],
+      "severity": "high"
     },
     {
       "milestone": "ym_wightman_from_os",

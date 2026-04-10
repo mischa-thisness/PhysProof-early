@@ -487,19 +487,44 @@ noncomputable def transferMatrixFun {G : Type*}
     ∂μ_temporal) * ψ U'
   ∂μ_spatial
 
-/-- The transfer matrix T on TimesliceHilbert (L²).
-    Wraps `transferMatrixFun` into the L² space. -/
+/-- Extract the bare function from a TimesliceHilbert element.
+    Since TimesliceHilbert is `def`'d (not `abbrev`), typeclass
+    synthesis does not unfold it, so we provide an explicit coercion
+    to the underlying L2 representative function. -/
+noncomputable def TimesliceHilbert.toFun {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G]
+    [MeasurableSpace G] [BorelSpace G]
+    {N : ℕ} (ψ : TimesliceHilbert G N) : SpatialGaugeConfig G N → ℂ :=
+  (show MeasureTheory.Lp ℂ 2 (spatialHaarMeasure G N) from ψ)
+
+@[nolint sorryInDef]
+theorem transferMatrix_memLp {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G]
+    [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
+    {N : ℕ} (_β : ℝ) (trace : G → ℝ) (n : ℕ)
+    (ψ : TimesliceHilbert G N) :
+    MeasureTheory.MemLp
+      (transferMatrixFun _β trace n ψ.toFun)
+      2 (spatialHaarMeasure G N) := by
+  sorry
+  -- NOTE: Requires showing (1) AEStronglyMeasurable for the Bochner integral
+  -- and (2) L2-norm bound. On the compact space with finite measure, the
+  -- kernel is bounded by 1 (exp(-S) <= 1), so the result is bounded by
+  -- integral |psi| d mu <= ||psi||_1 <= mu(X)^{1/2} ||psi||_2 by Holder.
+  -- DIFFICULTY: Medium
+
+/-- The transfer matrix T on TimesliceHilbert (L2).
+    Wraps `transferMatrixFun` into the L2 space using `transferMatrix_memLp`.
+
+    The function value is the actual Bochner integral from `transferMatrixFun`;
+    only the L2 membership proof (transferMatrix_memLp) is sorry'd. -/
 @[nolint sorryInDef]
 noncomputable def transferMatrix {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G]
     [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
     {N : ℕ} (_β : ℝ) (trace : G → ℝ) (n : ℕ) :
     TimesliceHilbert G N → TimesliceHilbert G N :=
-  sorry
-  -- NOTE: Mathematical content in transferMatrixFun (sorry-free).
-  -- This sorry is about constructing the Lp element: need to show
-  -- transferMatrixFun maps L2 functions to L2 functions.
-  -- DIFFICULTY: Medium
+  fun ψ => (transferMatrix_memLp _β trace n ψ).toLp _
 
 /-! ### Operator logarithm (sub-sorry for lattice Hamiltonian) -/
 
@@ -530,17 +555,15 @@ noncomputable def operatorLogTransferMatrix {G : Type*}
     {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ) :
     TimesliceHilbert G N → TimesliceHilbert G N :=
   sorry
-  -- SORRY STATUS: Operator logarithm of the transfer matrix
+  -- NOTE: Operator logarithm of the transfer matrix via CFC.
   -- DIFFICULTY: Hard
-  -- STRATEGY: Use CFC.log (Mathlib's continuous functional calculus logarithm,
-  --   defined in Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic)
-  --   once TimesliceHilbert has InnerProductSpace structure and transferMatrix
-  --   is expressed as a ContinuousLinearMap. Specifically:
-  --   1. Equip TimesliceHilbert G N with InnerProductSpace ℂ (via Haar measure on G^{3N³})
-  --   2. Show transferMatrix β trace n is a ContinuousLinearMap (bounded operator)
-  --   3. Show transferMatrix is IsStrictlyPositive (kernel exp(-S) > 0)
-  --   4. Apply CFC.log to get the operator logarithm
-  -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert, transferMatrix as ContinuousLinearMap
+  -- STRATEGY: InnerProductSpace on TimesliceHilbert is now AVAILABLE (session 178).
+  --   Use CFC.log (Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic).
+  --   Remaining steps:
+  --   1. Show transferMatrix is a ContinuousLinearMap (bounded operator)
+  --   2. Show transferMatrix is IsStrictlyPositive (kernel exp(-S) > 0)
+  --   3. Apply CFC.log to get the operator logarithm
+  -- BLOCKED BY: transferMatrix as ContinuousLinearMap (Schur's test not in Mathlib)
   -- REFERENCE: Reed & Simon, Vol. I, Thm VII.1 (functional calculus);
   --   Mathlib: CFC.log, CFC.exp_log
 
@@ -786,21 +809,19 @@ theorem transferMatrix_eigenvalue_le_one {G : Type*}
     (hr : r ∈ transferMatrix_eigenvalues (G := G) (N := N) β trace n) :
     r ≤ 1 := by
   sorry
-  -- SORRY STATUS: Individual eigenvalue bound
+  -- NOTE: Individual eigenvalue bound r <= 1 for the transfer matrix.
   -- DIFFICULTY: Medium-Hard
-  -- STRATEGY: (1) Equip TimesliceHilbert with InnerProductSpace ℂ (Haar measure
-  --   on the compact group G^{3N³}). This requires:
-  --   - MeasurableSpace on SpatialGaugeConfig via borel
-  --   - Product Haar measure on SpatialLink N → G
-  --   - L² inner product: ⟨ψ, φ⟩ = ∫ ψ(U)* φ(U) dμ(U)
-  --   (2) Show transferMatrix is a ContinuousLinearMap with ‖T‖_op ≤ 1:
-  --   - The kernel K(U,U') = ∫_V exp(-β S(U,V,U')) dμ(V) satisfies 0 ≤ K ≤ 1
-  --     (exp(-β S) ≤ 1 since S ≥ 0 for β > 0, and ∫ dμ = 1 for normalized Haar)
-  --   - Then ‖T ψ‖² = ∫|∫ K(U,U')ψ(U')dU'|² dU ≤ ∫(∫|ψ(U')|dU')² dU
-  --     ≤ ∫|ψ(U')|² dU' = ‖ψ‖² by Cauchy-Schwarz on the kernel
-  --   (3) Extract r ∈ eigenvalues means ∃ ψ ≠ 0, T ψ = r·ψ
-  --   (4) |r|·‖ψ‖ = ‖r·ψ‖ = ‖T ψ‖ ≤ ‖T‖·‖ψ‖ ≤ ‖ψ‖, so |r| ≤ 1, hence r ≤ 1
-  -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert, transferMatrix as CLM
+  -- STRATEGY: InnerProductSpace on TimesliceHilbert is now AVAILABLE (session 178).
+  --   Remaining steps:
+  --   (1) Show transferMatrix is a ContinuousLinearMap with ||T||_op <= 1:
+  --     - The kernel K(U,U') = integral_V exp(-beta S) d mu(V) satisfies 0 <= K <= 1
+  --       (exp(-beta S) <= 1 since S >= 0 for beta > 0, and integral d mu = 1)
+  --     - Schur's test: sup_U integral |K(U,U')| dU' <= 1 implies ||T|| <= 1
+  --     - Mathlib lacks Schur's test for integral operators (checked session 179)
+  --   (2) Extract r in eigenvalues means exists psi != 0, T psi = r * psi
+  --   (3) |r| * ||psi|| = ||r * psi|| = ||T psi|| <= ||T|| * ||psi|| <= ||psi||
+  --   (4) |r| <= 1 hence r <= 1
+  -- BLOCKED BY: No Schur's test in Mathlib, need transferMatrix as CLM
   -- REFERENCE: Reed & Simon, Vol. I, Prop. VI.1
 
 /-- The eigenvalue set of the transfer matrix is bounded above.
@@ -858,15 +879,15 @@ theorem transferMatrix_largestEigenvalue_pos {G : Type*}
   -- The Perron-Frobenius eigenvector (ground state) has eigenvalue ‖T‖ > 0.
   have hspec : ∃ r : ℝ, r ∈ transferMatrix_eigenvalues (G := G) (N := N) β trace n ∧ 0 < r := by
     sorry
-    -- SORRY STATUS: Eigenvalue set contains positive element
+    -- NOTE: Eigenvalue set contains positive element.
     -- DIFFICULTY: Hard
-    -- STRATEGY: (1) Equip TimesliceHilbert with InnerProductSpace from Haar measure
-    --   on G^{3N³}. (2) Show transferMatrix is a ContinuousLinearMap (bounded:
-    --   kernel ≤ 1 from exp(-S) ≤ 1). (3) Show T is compact (integral operator
-    --   with continuous kernel on compact space). (4) Show T ≠ 0 (constant function
-    --   gives ⟨1, T·1⟩ = ∫∫ exp(-S) > 0). (5) Apply perronFrobenius_simpleLargestEigenvalue
-    --   to get unit eigenvector v with T v = ‖T‖ v, ‖T‖ > 0.
-    -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert, transferMatrix as ContinuousLinearMap
+    -- STRATEGY: InnerProductSpace on TimesliceHilbert is now AVAILABLE (session 178).
+    --   Remaining steps:
+    --   (1) Show transferMatrix is a ContinuousLinearMap (bounded: kernel <= 1)
+    --   (2) Show T is compact (integral operator with continuous kernel on compact space)
+    --   (3) Show T != 0 (constant function gives <1, T*1> = integral exp(-S) > 0)
+    --   (4) Apply Perron-Frobenius to get eigenvector v with T v = ||T|| v, ||T|| > 0
+    -- BLOCKED BY: transferMatrix as ContinuousLinearMap + compactness
     -- REFERENCE: Reed & Simon, Vol. I, Thm VI.15; Glimm & Jaffe, Quantum Physics 3.4
   -- Spectral hypothesis (B): the eigenvalue set is bounded above.
   -- This is a shared prerequisite factored into transferMatrix_eigenvalues_bddAbove.
@@ -901,18 +922,16 @@ theorem transferMatrix_secondEigenvalue_pos {G : Type*}
   -- Spectral hypothesis: S \ {sSup S} contains a positive element
   have hspec : ∃ r : ℝ, r ∈ S \ {sSup S} ∧ 0 < r := by
     sorry
-    -- SORRY STATUS: Second eigenvalue exists and is positive
+    -- NOTE: Second eigenvalue exists and is positive.
     -- DIFFICULTY: Hard
-    -- STRATEGY: (1) Get the Perron-Frobenius eigenvector Ω with T Ω = λ₀ Ω.
-    --   (2) Restrict T to (span ℂ {Ω})⊥. The restricted operator T|_{Ω⊥} is
-    --   still compact, self-adjoint, and nonzero (because the kernel exp(-S) > 0
-    --   everywhere, so T maps Ω⊥-functions to functions with positive mass on Ω⊥).
-    --   (3) Apply perronFrobenius_simpleLargestEigenvalue to T|_{Ω⊥} to get
-    --   eigenvector v₁ with eigenvalue ‖T|_{Ω⊥}‖ > 0. This v₁ is also an
-    --   eigenvector of T (since Ω⊥ is T-invariant for self-adjoint T).
-    --   (4) ‖T|_{Ω⊥}‖ < ‖T‖ = λ₀ (from perronFrobenius_gap), so v₁'s
-    --   eigenvalue ≠ λ₀, hence it's in S \ {sSup S}.
-    -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert, T compact, T self-adjoint
+    -- STRATEGY: InnerProductSpace on TimesliceHilbert is now AVAILABLE (session 178).
+    --   Remaining steps:
+    --   (1) Get Perron-Frobenius eigenvector Omega with T Omega = lambda_0 Omega
+    --   (2) Restrict T to (span {Omega})^perp. T|_{Omega^perp} is still compact,
+    --       self-adjoint, nonzero (kernel exp(-S) > 0 maps Omega^perp nontrivially)
+    --   (3) Apply Perron-Frobenius to T|_{Omega^perp}: eigenvector v1 with
+    --       eigenvalue ||T|_{Omega^perp}|| > 0, and v1 != lambda_0 so in S \ {sSup S}
+    -- BLOCKED BY: transferMatrix as ContinuousLinearMap + compactness + self-adjointness
     -- REFERENCE: Seiler (1982), Theorem 2.1; Reed & Simon IV, Thm XIII.43
   -- BddAbove (S \ {sSup S}) follows from BddAbove S since S \ {sSup S} ⊆ S
   have hbdd : BddAbove (S \ {sSup S}) :=
@@ -958,18 +977,15 @@ theorem transferMatrix_eigenvalue_gap {G : Type*}
   have hgap : ∃ c : ℝ, c < sSup S ∧ (S \ {sSup S}).Nonempty ∧
       ∀ x ∈ S \ {sSup S}, x ≤ c := by
     sorry
-    -- SORRY STATUS: Perron-Frobenius spectral gap bound
+    -- NOTE: Perron-Frobenius spectral gap bound.
     -- DIFFICULTY: Hard
-    -- STRATEGY: (1) Show T is a positivity-improving compact self-adjoint
-    --   operator on L²(G^{3N³}, Haar). (2) By perronFrobenius_simpleLargestEigenvalue,
-    --   λ₀ = ‖T‖ is an eigenvalue with eigenvector Ω. (3) By positivity-improving,
-    --   the eigenspace for λ₀ is 1-dimensional (Krein-Rutman). (4) Eigenvalues of
-    --   compact operators are isolated: the next eigenvalue λ₁ satisfies λ₁ < λ₀.
-    --   Take c = (λ₀ + λ₁)/2 as the bound. (5) The existence of λ₁ comes from
-    --   the restriction argument (see transferMatrix_secondEigenvalue_pos).
-    --   Together: all eigenvalues in S \ {λ₀} are ≤ λ₁ ≤ c < λ₀ = sSup S.
-    -- DEPENDENCIES: InnerProductSpace on TimesliceHilbert, T compact + SA,
-    --   perronFrobenius_gap from PerronFrobenius.lean
+    -- STRATEGY: InnerProductSpace on TimesliceHilbert is now AVAILABLE (session 178).
+    --   Remaining steps:
+    --   (1) Show T is positivity-improving compact self-adjoint on L2
+    --   (2) By Perron-Frobenius, lambda_0 = ||T|| is simple eigenvalue
+    --   (3) Eigenvalues of compact operators are isolated: lambda_1 < lambda_0
+    --   (4) Take c = (lambda_0 + lambda_1)/2 as strict bound on S \ {lambda_0}
+    -- BLOCKED BY: transferMatrix as ContinuousLinearMap + compactness + self-adjointness
     -- REFERENCE: Seiler (1982), Thm 2.1; Reed & Simon IV, Thm XIII.43-44
   -- Real analysis conclusion
   obtain ⟨c, hc_lt, hne, hbound⟩ := hgap
@@ -1146,7 +1162,10 @@ assert_no_sorry temporalPlaquetteHolonomy
 assert_no_sorry temporalPlaquetteHolonomy_one
 assert_no_sorry plaquetteHolonomy_one
 assert_no_sorry temporalPlaquetteAction
--- assert_no_sorry transferMatrix  -- skip: transitive sorry (auto)
+assert_no_sorry transferMatrixFun
+-- assert_no_sorry TimesliceHilbert.toFun  -- skip: transitive sorry (auto)
+-- assert_no_sorry transferMatrix_memLp  -- skip: sorry (L2 membership)
+-- assert_no_sorry transferMatrix  -- skip: transitive sorry via transferMatrix_memLp
 -- assert_no_sorry transferMatrix_eigenvalues  -- skip: transitive sorry (auto)
 -- assert_no_sorry transferMatrix_largestEigenvalue  -- skip: transitive sorry via transferMatrix
 -- assert_no_sorry transferMatrix_secondEigenvalue  -- skip: transitive sorry via transferMatrix
@@ -1155,15 +1174,17 @@ assert_no_sorry massGap_pos_of_eigenvalue_gap
 assert_no_sorry sSup_pos_of_mem_pos
 assert_no_sorry sSup_sdiff_pos
 assert_no_sorry sSup_sdiff_singleton_lt_of_bound
--- transferMatrix is a genuine Bochner integral (temporalPlaquetteAction now sorry-free)
+-- transferMatrixFun: sorry-free Bochner integral kernel (temporalPlaquetteAction now sorry-free)
+-- TimesliceHilbert.toFun: sorry-free coercion from TimesliceHilbert to bare function
+-- transferMatrix: defined via MemLp.toLp of transferMatrixFun (sorry only in L2 membership proof)
 -- transferMatrix_eigenvalues, _largestEigenvalue, _secondEigenvalue defined via sSup (sorry-free)
 -- latticeMassGap is sorry-free (arithmetic on sSup-defined eigenvalues + Real.log)
--- massGap_pos_of_eigenvalue_gap: pure real analysis — proved via Real.log_neg + div_lt_one
--- sSup helpers: sSup_pos_of_mem_pos, sSup_sdiff_pos, sSup_sdiff_singleton_lt_of_bound — sorry-free
+-- massGap_pos_of_eigenvalue_gap: pure real analysis -- proved via Real.log_neg + div_lt_one
+-- sSup helpers: sSup_pos_of_mem_pos, sSup_sdiff_pos, sSup_sdiff_singleton_lt_of_bound -- sorry-free
 -- lattice_massGap_pos: reduces to 3 spectral facts + massGap_pos_of_eigenvalue_gap (no local sorry)
 -- spectral facts decomposed: each has sorry'd spectral hypothesis + proved sSup conclusion
 -- transferMatrix_eigenvalues_bddAbove: proved via transferMatrix_eigenvalue_le_one
--- transferMatrix_eigenvalue_le_one: sorry'd (needs InnerProductSpace)
+-- transferMatrix_eigenvalue_le_one: sorry'd (needs contraction bound, InnerProductSpace now available)
 -- latticeHamiltonian transitively depends on sorry'd operatorLogTransferMatrix
 -- assert_no_sorry transferMatrix_eigenvalues_bddAbove
 -- skip: transitive sorry via transferMatrix_eigenvalue_le_one

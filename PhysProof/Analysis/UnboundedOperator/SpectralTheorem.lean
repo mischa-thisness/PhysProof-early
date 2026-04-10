@@ -611,7 +611,12 @@ This exposes the preimage structure: each term uses `E_B.proj(ψ⁻¹(Ico(k,k+1)
 rather than `E_B.proj(Ico(k,k+1))`. This is the correct pointwise unfolding.
 
 **Not** the same as `E_B.stepApprox (f ∘ ψ) n x` — the function values (`f(k)`)
-and projections (`E_B(ψ⁻¹(Ico(k,k+1)))`) both differ from the RHS. -/
+and projections (`E_B(ψ⁻¹(Ico(k,k+1)))`) both differ from the RHS.
+
+-- @audit severity:low type:placeholder target:pushforward_stepApprox_unfold session:179
+-- PLACEHOLDER: The RHS is literally `sorry` (type-level sorry). This theorem has no
+-- meaningful content — it was intended to be filled in with the actual unfolded
+-- expression but was never completed. Not useful in its current form. -/
 private theorem pushforward_stepApprox_unfold (E_B : ProjectionValuedMeasure H) (f : ℝ → ℂ) (n : ℕ) (x : H) : (pushforwardPVM E_B).stepApprox f n x = sorry := by sorry
 
 /-- Change of variables for pushforward PVM bounded integrals (KEY LEMMA).
@@ -630,8 +635,23 @@ where ψ(t) = t/√(1+t²). With f = id (the identity function), we get
 ∫ λ dE_T(λ) = ∫ ψ(t) dE_B(t), connecting the unbounded integral to
 a bounded one (since |ψ(t)| < 1).
 
-Reference: Schmüdgen, *Unbounded Self-adjoint Operators*, Prop. 5.9. -/
-private theorem pushforward_integralBounded_eq (E_B : ProjectionValuedMeasure H) (f : ℝ → ℂ) (hf : ∃ C, ∀ t, ‖f t‖ ≤ C) (hfψ : ∃ C, ∀ t, ‖(f ∘ invBoundedTransformFun) t‖ ≤ C) : (pushforwardPVM E_B).integralBounded f hf = E_B.integralBounded (f ∘ invBoundedTransformFun) hfψ := by sorry
+Reference: Schmüdgen, *Unbounded Self-adjoint Operators*, Prop. 5.9.
+
+-- @audit severity:critical type:false-statement target:pushforward_integralBounded_eq session:179
+-- FALSE (confirmed session 095, 097). The change-of-variables identity is correct for
+-- Lebesgue-Stieltjes integrals but FALSE for integer-grid stepApprox-based
+-- integralBounded. The LHS uses stepApprox of (pushforwardPVM E_B) which samples f at
+-- integers and applies E_B(psi^{-1}(Ico(k,k+1))), while the RHS samples (f o psi)
+-- at integers and applies E_B(Ico(k,k+1)). These differ in BOTH the function values
+-- and the projections. See the ARCHITECTURAL NOTE block at line ~573 for full analysis.
+-- DO NOT ATTEMPT. -/
+private theorem pushforward_integralBounded_eq
+    (E_B : ProjectionValuedMeasure H) (f : ℝ → ℂ)
+    (hf : ∃ C, ∀ t, ‖f t‖ ≤ C)
+    (hfψ : ∃ C, ∀ t, ‖(f ∘ invBoundedTransformFun) t‖ ≤ C) :
+    (pushforwardPVM E_B).integralBounded f hf =
+    E_B.integralBounded (f ∘ invBoundedTransformFun) hfψ := by
+  sorry
 
 /-- The composition `idℂ ∘ invBoundedTransformFun` has values bounded by 1.
 
@@ -1410,18 +1430,19 @@ private theorem stepApprox_succ (E : ProjectionValuedMeasure H)
       f ((-(K + 1 : ℤ) : ℤ) : ℝ) • (E.proj (Ico ((-(K + 1 : ℤ) : ℤ) : ℝ) ((-(K + 1 : ℤ) : ℤ) + 1 : ℝ))).toClm x +
       f ((K : ℤ) : ℝ) • (E.proj (Ico ((K : ℤ) : ℝ) ((K : ℤ) + 1 : ℝ))).toClm x := by
   sorry
-  -- @audit severity:high type:likely-false-statement target:stepApprox_succ session:176
-  -- STATEMENT LIKELY FALSE. The interior decomposition (level-(K+1) sum over [-K,K)
-  -- recombining to stepApprox(f,K)) is correct under hf_const. However, the boundary
-  -- terms are wrong: the level-(K+1) sum over [-(K+1),-K) collapses (by hf_const +
-  -- PVM additivity) to a level-K sum Sigma_j f(j/2^K) * E(Ico(j/2^K,(j+1)/2^K)) x,
-  -- NOT the single term f(-(K+1)) * E(Ico(-(K+1),-K)) x claimed in the conclusion.
-  -- hf_const only guarantees constancy within each level-K interval, not across
-  -- different level-K intervals in the boundary region.
+  -- @audit severity:high type:false-statement target:stepApprox_succ session:179
+  -- CONFIRMED FALSE (session 179, upgrading from likely-false in session 176).
+  -- The boundary terms claim a single-interval contribution, but the level-(K+1)
+  -- sum over [-(K+1),-K) is a sum over 2^K sub-intervals, each with potentially
+  -- different f-values. hf_const guarantees constancy WITHIN each level-K interval,
+  -- not ACROSS different level-K intervals in the boundary region [-(K+1),-K).
   -- Counterexample: K=1, f(-2)=0, f(-3/2)=1 (both constant on their respective
-  -- [j/2,(j+1)/2) intervals). Boundary sum = 0*E([-2,-3/2))x + 1*E([-3/2,-1))x,
-  -- but theorem claims f(-2)*E([-2,-1))x = 0. Contradiction when E([-3/2,-1))x != 0.
-  -- The downstream NOTE already says callers need restructuring to avoid this lemma.
+  -- [j/2,(j+1)/2) intervals). Level-2 sum over [-2,-1) gives:
+  --   0*E([-2,-3/2))x + 1*E([-3/2,-1))x = E([-3/2,-1))x
+  -- but theorem claims f(-2)*E([-2,-1))x = 0*E([-2,-1))x = 0.
+  -- Contradiction when E([-3/2,-1))x != 0 (e.g., any PVM with nontrivial
+  -- spectral mass in [-3/2,-1)).
+  -- DO NOT ATTEMPT. Callers should restructure to avoid this lemma entirely.
 
 /-- Integer-grid Bessel inequality: the sum of squared projection norms on
 disjoint unit intervals is bounded by ‖x‖².
@@ -2580,8 +2601,18 @@ private theorem tendsto_product_tfc (E : ProjectionValuedMeasure H) (f g : ℝ �
 /- The functional calculus preserves multiplication: (fg)(T) = f(T)g(T) on appropriate domains.
 Proof via inner product + density: for z in D(f(T)), inner(LHS, z) = inner(RHS, z) using
 the adjoint identity and convergence of both y_n and w_n. -/
-/-- Composition of functional calculus: `(fg)(T) x = f(T)(g(T) x)` on appropriate domains. -/
-theorem functionalCalculus_comp (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (hrep : E.Represents T hsa) (f g : ℝ → ℂ) : (borelFunctionalCalculus T hsa E (f * g)).toFun = sorry := by sorry
+/-- Composition of functional calculus: `(fg)(T) x = f(T)(g(T) x)` on appropriate domains.
+
+-- @audit severity:low type:placeholder target:functionalCalculus_comp session:179
+-- PLACEHOLDER: The RHS is literally `sorry` (type-level sorry). The correct statement
+-- should equate (borelFunctionalCalculus T hsa E (f * g)).toFun with a composition
+-- of f(T) and g(T) on appropriate domains, but this requires operator composition
+-- infrastructure that does not yet exist. Not useful in its current form. -/
+theorem functionalCalculus_comp (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+    (E : SpectralMeasure T hsa) (hrep : E.Represents T hsa)
+    (f g : ℝ → ℂ) :
+    (borelFunctionalCalculus T hsa E (f * g)).toFun = sorry := by
+  sorry
 
 /-- Evaluate a real polynomial p ∈ ℝ[X] as a complex-valued function ℝ → ℂ.
 This is the function t ↦ p(t) viewed in ℂ, which is the integrand for the

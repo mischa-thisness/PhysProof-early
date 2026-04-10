@@ -2870,6 +2870,201 @@ private lemma sun_simple (n : ℕ) (hn : 3 ≤ n) :
       exact connected_group_no_proper_finite_index N hcl
 
 /-!
+### No-small-subgroups for matrix groups
+
+The matrix exponential is a local homeomorphism near 0 (by the inverse function
+theorem), and `exp(n • X) = (exp X) ^ n`. Any subgroup contained in the image of
+a small ball around 0 must be trivial, since non-zero `X` would give `n • X` escaping
+the ball. We use the L2 operator norm (`Matrix.Norms.L2Operator`), which is
+topology-compatible with the existing product topology on matrices.
+-/
+
+section MatrixNSS
+open scoped Matrix.Norms.L2Operator
+
+/-- No small subgroups for matrix groups over ℝ: there exists a neighborhood of `1` in
+    `Matrix (Fin m) (Fin m) ℝ` such that any subgroup of `Matrix (Fin m) (Fin m) ℝ`
+    (under multiplication) contained in that neighborhood is trivial.
+
+    This is the key technical lemma used for both SO(n) and SU(n).
+    The proof uses the inverse function theorem on the matrix exponential. -/
+private lemma matrix_noSmallSubgroups_real (m : ℕ) :
+    ∃ U ∈ nhds (1 : Matrix (Fin m) (Fin m) ℝ),
+      ∀ (X : Matrix (Fin m) (Fin m) ℝ), (∀ k : ℕ, X ^ k ∈ U) → X = 1 := by
+  -- Provide NormedAlgebra ℚ instance needed by exp_nsmul
+  haveI : NormedAlgebra ℚ (Matrix (Fin m) (Fin m) ℝ) :=
+    NormedAlgebra.restrictScalars ℚ ℝ _
+  -- The matrix exponential has strict Frechet derivative Id at 0.
+  have hexp : HasStrictFDerivAt NormedSpace.exp
+      (ContinuousLinearEquiv.refl ℝ (Matrix (Fin m) (Fin m) ℝ) :
+        Matrix (Fin m) (Fin m) ℝ →L[ℝ] Matrix (Fin m) (Fin m) ℝ)
+      (0 : Matrix (Fin m) (Fin m) ℝ) := by
+    convert @hasStrictFDerivAt_exp_zero ℝ (Matrix (Fin m) (Fin m) ℝ) _ _ _ _
+  -- By the IFT, exp is a local homeomorphism near 0.
+  let e := hexp.toOpenPartialHomeomorph NormedSpace.exp
+  -- e.source is open, contains 0; exp is injective on e.source.
+  have h0_src : (0 : Matrix (Fin m) (Fin m) ℝ) ∈ e.source :=
+    hexp.mem_toOpenPartialHomeomorph_source
+  have h1_tgt : NormedSpace.exp (0 : Matrix (Fin m) (Fin m) ℝ) ∈ e.target :=
+    hexp.image_mem_toOpenPartialHomeomorph_target
+  rw [NormedSpace.exp_zero] at h1_tgt
+  -- Find r > 0 with Metric.ball 0 r ⊆ e.source
+  obtain ⟨r, hr_pos, hr_sub⟩ : ∃ r > 0, Metric.ball 0 r ⊆ e.source := by
+    rcases Metric.isOpen_iff.mp e.open_source 0 h0_src with ⟨r, hr, hr_sub⟩
+    exact ⟨r, hr, hr_sub⟩
+  -- Define U = exp(Metric.ball 0 (r/2)).
+  -- Since exp is a homeomorphism from e.source to e.target, and
+  -- Metric.ball 0 (r/2) ⊆ e.source, its image is open in the matrix topology.
+  set halfr := r / 2 with halfr_def
+  have halfr_pos : 0 < halfr := by positivity
+  have ball_sub : Metric.ball 0 halfr ⊆ e.source := by
+    intro x hx; apply hr_sub
+    rw [Metric.mem_ball] at hx ⊢; linarith
+  -- U is the image of the half-ball under exp (via the partial homeomorphism)
+  set U := e '' (Metric.ball (0 : Matrix (Fin m) (Fin m) ℝ) halfr) with U_def
+  -- U is open: e maps open subsets of its source to open sets
+  have hU_open : IsOpen U := by
+    apply e.isOpen_image_of_subset_source (Metric.isOpen_ball) ball_sub
+  -- 1 ∈ U (since exp(0) = 1 and 0 ∈ ball)
+  have h1_U : (1 : Matrix (Fin m) (Fin m) ℝ) ∈ U := by
+    rw [U_def]; exact ⟨0, Metric.mem_ball_self halfr_pos,
+      (hexp.toOpenPartialHomeomorph_coe ▸ NormedSpace.exp_zero)⟩
+  -- U is a neighborhood of 1
+  refine ⟨U, hU_open.mem_nhds h1_U, ?_⟩
+  -- Now prove: if all powers of X are in U, then X = 1
+  intro X hX_pow
+  -- X = X^1 ∈ U, so X = exp(Y) for some Y in the half-ball
+  obtain ⟨Y, hY_ball, hY_eq⟩ : ∃ Y ∈ Metric.ball (0 : Matrix (Fin m) (Fin m) ℝ) halfr,
+      e Y = X := by
+    obtain ⟨Y, hY, hYe⟩ := hX_pow 1
+    rw [pow_one] at hYe
+    exact ⟨Y, hY, hYe⟩
+  -- Also X^0 = 1 ∈ U. We don't need this but it's useful context.
+  -- The key: X^k = exp(k • Y) for all k.
+  -- We use: e Y = exp(Y) (since e = exp on source)
+  have hY_src : Y ∈ e.source := ball_sub hY_ball
+  have hY_exp : NormedSpace.exp Y = X := by
+    rwa [← hexp.toOpenPartialHomeomorph_coe]
+  -- Claim: for all k, k • Y ∈ Metric.ball 0 halfr.
+  -- This is proved by induction using the NSS argument.
+  suffices hsmall : ∀ k : ℕ, k • Y ∈ Metric.ball (0 : Matrix (Fin m) (Fin m) ℝ) halfr by
+    -- If Y ≠ 0, then ‖k • Y‖ → ∞, contradicting membership in the ball.
+    by_contra hY_ne
+    push_neg at hY_ne
+    -- Y ≠ 0 means ‖Y‖ > 0
+    have hY_norm_pos : 0 < ‖Y‖ := norm_pos_iff.mpr (fun h => by
+      apply hY_ne; rw [← hY_exp, h, NormedSpace.exp_zero])
+    -- Choose k large enough that k * ‖Y‖ ≥ halfr
+    obtain ⟨k, hk⟩ := exists_nat_gt (halfr / ‖Y‖)
+    have hk_bound : halfr < k * ‖Y‖ := by
+      rwa [div_lt_iff₀ hY_norm_pos] at hk
+    -- But k • Y ∈ ball 0 halfr means ‖k • Y‖ < halfr
+    have := Metric.mem_ball.mp (hsmall k)
+    simp only [dist_zero_right] at this
+    -- ‖k • Y‖ = k * ‖Y‖ (using the NormedSpace structure)
+    rw [RCLike.norm_nsmul (K := ℝ), nsmul_eq_mul] at this
+    linarith
+  -- Prove all k, k • Y in ball 0 halfr by induction.
+  intro k; induction k with
+  | zero =>
+    simp only [zero_smul]
+    exact Metric.mem_ball.mpr (by simp [halfr_pos])
+  | succ k ih =>
+    -- We know X^(k+1) in U, so X^(k+1) = e(Z) for some Z in ball 0 halfr.
+    obtain ⟨Z, hZ_ball, hZ_eq⟩ := hX_pow (k + 1)
+    -- X^(k+1) = exp((k+1) • Y) by exp_nsmul.
+    have hpow_exp : X ^ (k + 1) = NormedSpace.exp ((k + 1) • Y) := by
+      rw [← hY_exp, ← NormedSpace.exp_nsmul]
+    -- (k+1) • Y in e.source: norm < r since k•Y and Y are each < r/2
+    have hk_norm : (k : ℝ) * ‖Y‖ < halfr := by
+      have h1 := Metric.mem_ball.mp ih
+      rwa [dist_zero_right, RCLike.norm_nsmul (K := ℝ), nsmul_eq_mul] at h1
+    have hY_norm : ‖Y‖ < halfr := by
+      rwa [Metric.mem_ball, dist_zero_right] at hY_ball
+    have hsucc_src : (k + 1) • Y ∈ e.source := by
+      apply hr_sub; rw [Metric.mem_ball, dist_zero_right]
+      rw [RCLike.norm_nsmul (K := ℝ), nsmul_eq_mul, Nat.cast_succ, add_mul, one_mul]
+      linarith
+    -- Z ∈ e.source
+    have hZ_src : Z ∈ e.source := ball_sub hZ_ball
+    -- e(Z) = X^(k+1) = exp((k+1)•Y) = e((k+1)•Y)
+    have heq : e Z = e ((k + 1) • Y) := by
+      rw [hZ_eq, hpow_exp, hexp.toOpenPartialHomeomorph_coe]
+    -- By injectivity of e on e.source: Z = (k+1)•Y
+    have hinj := e.injOn hZ_src hsucc_src heq
+    -- So (k+1)•Y = Z ∈ ball 0 halfr
+    rw [← hinj]; exact hZ_ball
+
+/-- No small subgroups for matrix groups over ℂ: parallel to the real case. -/
+private lemma matrix_noSmallSubgroups_complex (m : ℕ) :
+    ∃ U ∈ nhds (1 : Matrix (Fin m) (Fin m) ℂ),
+      ∀ (X : Matrix (Fin m) (Fin m) ℂ), (∀ k : ℕ, X ^ k ∈ U) → X = 1 := by
+  haveI : NormedAlgebra ℚ (Matrix (Fin m) (Fin m) ℂ) :=
+    NormedAlgebra.restrictScalars ℚ ℂ _
+  have hexp : HasStrictFDerivAt NormedSpace.exp
+      (ContinuousLinearEquiv.refl ℂ (Matrix (Fin m) (Fin m) ℂ) :
+        Matrix (Fin m) (Fin m) ℂ →L[ℂ] Matrix (Fin m) (Fin m) ℂ)
+      (0 : Matrix (Fin m) (Fin m) ℂ) := by
+    convert @hasStrictFDerivAt_exp_zero ℂ (Matrix (Fin m) (Fin m) ℂ) _ _ _ _
+  let e := hexp.toOpenPartialHomeomorph NormedSpace.exp
+  have h0_src : (0 : Matrix (Fin m) (Fin m) ℂ) ∈ e.source :=
+    hexp.mem_toOpenPartialHomeomorph_source
+  obtain ⟨r, hr_pos, hr_sub⟩ : ∃ r > 0, Metric.ball 0 r ⊆ e.source := by
+    rcases Metric.isOpen_iff.mp e.open_source 0 h0_src with ⟨r, hr, hr_sub⟩
+    exact ⟨r, hr, hr_sub⟩
+  set halfr := r / 2 with halfr_def
+  have halfr_pos : 0 < halfr := by positivity
+  have ball_sub : Metric.ball 0 halfr ⊆ e.source := by
+    intro x hx; apply hr_sub; rw [Metric.mem_ball] at hx ⊢; linarith
+  set U := e '' (Metric.ball (0 : Matrix (Fin m) (Fin m) ℂ) halfr)
+  have hU_open : IsOpen U :=
+    e.isOpen_image_of_subset_source Metric.isOpen_ball ball_sub
+  have h1_U : (1 : Matrix (Fin m) (Fin m) ℂ) ∈ U :=
+    ⟨0, Metric.mem_ball_self halfr_pos,
+      hexp.toOpenPartialHomeomorph_coe ▸ NormedSpace.exp_zero⟩
+  refine ⟨U, hU_open.mem_nhds h1_U, ?_⟩
+  intro X hX_pow
+  obtain ⟨Y, hY_ball, hY_eq⟩ : ∃ Y ∈ Metric.ball (0 : Matrix (Fin m) (Fin m) ℂ) halfr,
+      e Y = X := by
+    obtain ⟨Y, hY, hYe⟩ := hX_pow 1; rw [pow_one] at hYe; exact ⟨Y, hY, hYe⟩
+  have hY_src : Y ∈ e.source := ball_sub hY_ball
+  have hY_exp : NormedSpace.exp Y = X := by
+    rwa [← hexp.toOpenPartialHomeomorph_coe]
+  suffices hsmall : ∀ k : ℕ, k • Y ∈ Metric.ball (0 : Matrix (Fin m) (Fin m) ℂ) halfr by
+    by_contra hY_ne; push_neg at hY_ne
+    have hY_norm_pos : 0 < ‖Y‖ := norm_pos_iff.mpr (fun h => by
+      apply hY_ne; rw [← hY_exp, h, NormedSpace.exp_zero])
+    obtain ⟨k, hk⟩ := exists_nat_gt (halfr / ‖Y‖)
+    have hk_bound : halfr < k * ‖Y‖ := by rwa [div_lt_iff₀ hY_norm_pos] at hk
+    have := Metric.mem_ball.mp (hsmall k)
+    simp only [dist_zero_right] at this
+    rw [RCLike.norm_nsmul (K := ℂ), nsmul_eq_mul] at this
+    linarith
+  intro k; induction k with
+  | zero =>
+    simp only [zero_smul]
+    exact Metric.mem_ball.mpr (by simp [halfr_pos])
+  | succ k ih =>
+    obtain ⟨Z, hZ_ball, hZ_eq⟩ := hX_pow (k + 1)
+    have hpow_exp : X ^ (k + 1) = NormedSpace.exp ((k + 1) • Y) := by
+      rw [← hY_exp, ← NormedSpace.exp_nsmul]
+    have hk_norm : (k : ℝ) * ‖Y‖ < halfr := by
+      have h1 := Metric.mem_ball.mp ih
+      rwa [dist_zero_right, RCLike.norm_nsmul (K := ℂ), nsmul_eq_mul] at h1
+    have hY_norm : ‖Y‖ < halfr := by
+      rwa [Metric.mem_ball, dist_zero_right] at hY_ball
+    have hsucc_src : (k + 1) • Y ∈ e.source := by
+      apply hr_sub; rw [Metric.mem_ball, dist_zero_right]
+      rw [RCLike.norm_nsmul (K := ℂ), nsmul_eq_mul, Nat.cast_succ, add_mul, one_mul]
+      linarith
+    have hZ_src : Z ∈ e.source := ball_sub hZ_ball
+    have heq : e Z = e ((k + 1) • Y) := by
+      rw [hZ_eq, hpow_exp, hexp.toOpenPartialHomeomorph_coe]
+    rw [← e.injOn hZ_src hsucc_src heq]; exact hZ_ball
+
+end MatrixNSS
+
+/-!
 ### Simplicity of the classical groups
 -/
 
@@ -2902,33 +3097,30 @@ instance instCompactSimpleLieGroupSU (n : ℕ) (hn : 2 ≤ n) :
     · -- n ≥ 3: use sun_simple
       exact sun_simple n h3 N hN_normal hN_closed hN_conn
   noSmallSubgroups := by
-    -- gemini-suggest: To resolve the topology mismatch, define a Homeomorph between the
-    -- product topology and the operator norm topology (via finite-dim norm equivalence)
-    -- and use `IsOpen.preimage` for the NSS neighborhood.
-    -- See `Mathlib.Analysis.Normed.Group.Basic` for norm equivalence.
-    -- STATUS: DEFERRED — correct approach but requires smooth manifold infrastructure (topology Homeomorph between product and operator norm topologies in finite dimensions). Blocked on the same topology mismatch documented in the BLOCKER note below.
-    sorry
-    -- SORRY STATUS: No small subgroups for SU(n) (matrix groups)
-    -- DIFFICULTY: Hard (was Medium, upgraded after session 106 attempt)
-    -- STRATEGY: IFT on matrix exponential — fully proved in operator norm topology
-    --   (see session 106 journal for complete proof that compiles in standalone file).
-    --   exp has strict derivative Id at 0 (hasStrictFDerivAt_exp_zero), giving a local
-    --   homeomorphism via toOpenPartialHomeomorph. For X ≠ 0 in the source, the
-    --   integer multiples k•X eventually leave the source (‖k•X‖ → ∞), but exp is
-    --   injective on the source, giving a contradiction.
-    -- BLOCKER: SU(n) uses the product topology on Matrix (Fin n) (Fin n) ℂ, but
-    --   the IFT proof needs the operator norm topology (scoped Matrix.Norms.Operator),
-    --   which provides NormedRing. The two topologies agree in finite dimensions but
-    --   Lean treats them as distinct instances. Resolution paths:
-    --   1. Prove NSS directly in the product topology (needs custom arguments since
-    --      the product topology has no NormedRing instance)
-    --   2. Show topology equivalence via finite-dim norm equivalence
-    --      (Mathlib has the abstract statement but transferring instances is nontrivial)
-    --   3. Work entirely in the operator norm scope and prove CompactSimpleLieGroup
-    --      with that topology (but CompactSpace and ConnectedSpace instances differ)
-    -- REFERENCE: Montgomery-Zippin, Topological Transformation Groups, Ch. 4
-    -- ATTEMPTS: Session 106 — IFT proof compiles in standalone file with
-    --   `open scoped Matrix.Norms.Operator`, blocked by topology transfer to SU(n)
+    -- Use matrix_noSmallSubgroups_complex: there exists U ∈ nhds 1 in Matrix ℂ such that
+    -- any matrix with all powers in U is the identity.
+    obtain ⟨U_mat, hU_nhds, hU_triv⟩ := matrix_noSmallSubgroups_complex n
+    -- Pull U_mat back to SU(n) via the subtype embedding Subtype.val
+    refine ⟨Subtype.val ⁻¹' U_mat,
+      continuous_subtype_val.continuousAt.preimage_mem_nhds (by
+        convert hU_nhds using 1), ?_⟩
+    intro H hH_sub
+    ext g
+    simp only [Subgroup.mem_bot]
+    constructor
+    · intro hg_mem
+      -- Key: (g ^ k).val = g.val ^ k for subtype groups
+      have hval_pow : ∀ k : ℕ, (g ^ k).val = g.val ^ k := by
+        intro k; induction k with
+        | zero => rfl
+        | succ k ih => rw [pow_succ, pow_succ]; exact congr_arg (· * g.val) ih
+      have hpow : ∀ k : ℕ, g.val ^ k ∈ U_mat := by
+        intro k
+        have hk_sub := hH_sub (H.pow_mem hg_mem k)
+        rw [Set.mem_preimage, hval_pow] at hk_sub
+        exact hk_sub
+      exact Subtype.ext (hU_triv g.val hpow)
+    · intro h; rw [h]; exact H.one_mem
 
 /-- SO(n) simplicity for n ≥ 5 via block embedding of SO(3). -/
 private lemma son_simple (n : ℕ) (hn : 5 ≤ n) :
@@ -2977,15 +3169,29 @@ instance SOSimple (n : ℕ) (hn : 3 ≤ n) (h4 : n ≠ 4) :
       have h5 : 5 ≤ n := by omega
       exact son_simple n h5 N hN_normal hN_closed hN_conn
   noSmallSubgroups := by
-    sorry
-    -- SORRY STATUS: No small subgroups for SO(n) (matrix groups)
-    -- DIFFICULTY: Hard (was Medium, upgraded after session 106 attempt)
-    -- STRATEGY: Same IFT argument as SU(n), but over ℝ instead of ℂ.
-    --   hasStrictFDerivAt_exp_zero works for NormedAlgebra ℝ (Matrix (Fin n) (Fin n) ℝ).
-    -- BLOCKER: Same topology mismatch as SU(n) — SO(n) uses product topology,
-    --   IFT needs operator norm topology. See SU(n) sorry for resolution paths.
-    -- REFERENCE: Montgomery-Zippin, Topological Transformation Groups, Ch. 4
-    -- ATTEMPTS: Session 106 — blocked by same topology issue as SU(n)
+    -- Use matrix_noSmallSubgroups_real: there exists U ∈ nhds 1 in Matrix such that
+    -- any matrix with all powers in U is the identity.
+    obtain ⟨U_mat, hU_nhds, hU_triv⟩ := matrix_noSmallSubgroups_real n
+    -- Pull U_mat back to SO(n) via the subtype embedding Subtype.val
+    refine ⟨Subtype.val ⁻¹' U_mat,
+      continuous_subtype_val.continuousAt.preimage_mem_nhds (by
+        convert hU_nhds using 1), ?_⟩
+    intro H hH_sub
+    ext g
+    simp only [Subgroup.mem_bot]
+    constructor
+    · intro hg_mem
+      have hval_pow : ∀ k : ℕ, (g ^ k).val = g.val ^ k := by
+        intro k; induction k with
+        | zero => rfl
+        | succ k ih => rw [pow_succ, pow_succ]; exact congr_arg (· * g.val) ih
+      have hpow : ∀ k : ℕ, g.val ^ k ∈ U_mat := by
+        intro k
+        have hk_sub := hH_sub (H.pow_mem hg_mem k)
+        rw [Set.mem_preimage, hval_pow] at hk_sub
+        exact hk_sub
+      exact Subtype.ext (hU_triv g.val hpow)
+    · intro h; rw [h]; exact H.one_mem
 
 /-!
 ### The exceptional groups

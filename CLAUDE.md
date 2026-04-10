@@ -142,7 +142,7 @@ Detailed reference material in `docs/`. Read on demand:
 - **[docs/STRATEGY.md](docs/STRATEGY.md)** — "The Living Proof" vision: 4-pillar attack strategy (Yang-Mills, GUP, Bootstrap, Riemann), ecosystem positioning, attack order, self-referential metrics
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-04-09T23:12:09-06:00 -->
+<!-- Last updated: 2026-04-10T14:00:17-06:00 -->
 
 ## Current Project State
 
@@ -150,14 +150,17 @@ Detailed reference material in `docs/`. Read on demand:
 Build completed successfully.
 
 ### Sorry Stats
-- Open: 115
-- Done: 561 (genuine proofs)
+- Open: 114
+- Done: 566 (genuine proofs)
 - Vacuous: 0 (trivial/True — not real proofs)
-- Ready: 109
+- Ready: 108
 - Blocked: 0
 - Stuck: 6
 
 ### Recently Proven
+- `timesliceHilbert_normedAddCommGroup` — session 178
+- `timesliceHilbert_innerProductSpace` — session 178
+- `timesliceHilbert_completeSpace` — session 178
 - `stepApprox_eq_of_proj_Ico_eq` — session 157
 - `poincareAction` — session 155
 - `vacuum_invariant` — session 155
@@ -167,16 +170,14 @@ Build completed successfully.
 - `dispatchBlock_matching_decBranch_otherCells` — session 153
 - `processAllDispatchBlocks_dec` — session 153
 - `singleStepSimulation` — session 153
-- `multiStepSimulation` — session 153
-- `brainfuck_simulates_register_machine_from_zero` — session 153
-- `spectralMeasure_unique` — session 153
 
 ### Sessions Completed
-       175 sessions
+       178 sessions
 
 ### Next Priority
-1. Close bitmap_nonzero_tail_eq_canonical (200-300 lines of loop composition — all pieces exist)
-2. Strengthen SpatialSeparation in CorrelationDecay for physical Lieb-Robinson version
-3. Close TimesliceHilbert sorry'd instances via Lp bridge (session 174 infrastructure)
-4. Prove transferMatrix is ContinuousLinearMap (now that InnerProductSpace exists)
-5. Run parallel session for FockSpace sorrys (5 open, may be unblocked by Mathlib updates)
+1. **Prove transferMatrix L2 membership** — Show the integral kernel maps L² to L² via Schur's test (bounded kernel on compact space). This is the new sorry at MassGapFromLattice.lean:522.
+2. **Close remaining MassGapFromLattice sorrys** — With InnerProductSpace proved, the eigenvalue chain is unblocked.
+3. **Deploy dashboard** — New event types and thinking filter are in shell.js but need `make deploy`.
+
+### Predictions for next session
+- `transferMatrix` L2 membership: MEDIUM — Schur's test is

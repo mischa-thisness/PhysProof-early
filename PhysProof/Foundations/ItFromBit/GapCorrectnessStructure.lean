@@ -1031,15 +1031,14 @@ private theorem BFState.eq_of_all_eq (s1 s2 : BFState)
     s1 = s2 := by
   cases s1; cases s2; simp at *; exact ⟨htape, hptr, hinp, hout⟩
 
-/-- The bitmap scan body's effect on tape/pointer/outputBuf is independent
-of bytes after the first in inputBuf. This follows from:
-1. The first 3 instructions (.decrement, .moveLeft, .input) consume 1 byte
-2. The remaining instructions (.loop [...], .moveRight) have no .input
-3. By bfRun_agreeModInput_noInput, the remaining execution agrees mod input
-
-Therefore: if bfRun scanBody s1 600 = some r1 with s1.inputBuf = [v],
-then bfRun scanBody s2 600 = some r2 with s2.inputBuf = v :: more
-where r1 and r2 agree on tape/pointer/outputBuf and r2.inputBuf = more. -/
+-- The bitmap scan body's effect on tape+ptr+outputBuf is independent
+-- of bytes after the first in inputBuf. This follows from:
+-- 1. The first 3 instructions (.decrement, .moveLeft, .input) consume 1 byte
+-- 2. The remaining instructions (.loop [...], .moveRight) have no .input
+-- 3. By bfRun_agreeModInput_noInput, the remaining execution agrees mod input
+-- Therefore: if bfRun scanBody s1 600 = some r1 with s1.inputBuf = [v],
+-- then bfRun scanBody s2 600 = some r2 with s2.inputBuf = v :: more
+-- where r1 and r2 agree on tape+ptr+outputBuf and r2.inputBuf = more.
 
 -- The proof of the main theorem uses the following strategy:
 -- Both sides produce some (bitmapExpected byte0 true).
@@ -1051,6 +1050,446 @@ where r1 and r2 agree on tape/pointer/outputBuf and r2.inputBuf = more. -/
 -- (c) Phase 6 computes output from cells 8, 9, 10 (no input dependency)
 -- The formal bridge uses bfRun_agreeModInput_noInput for no-input phases,
 -- and the per-iteration frame conditions for the scan loop.
+
+/-! ### Scan Loop Full Post-State Verification
+
+To compose the scan loop over 31 iterations, we verify the FULL post-state
+of each scanBody iteration (not just cell 10). This enables an inductive proof
+that the scan loop produces a fully determined post-state.
+
+The scan body state: pointer at 13, cells 8-13 hold (c8, c9, c10, 0, 0, counter).
+After one iteration with input byte v:
+- cell 8, 9, 11 unchanged
+- cell 10 = cell10Update c10 v
+- cell 12 = 0
+- cell 13 = counter - 1
+- pointer = 13, outputBuf unchanged, inputBuf = rest -/
+
+/-- Construct a BF state representing the scan loop position:
+pointer at cell 13, cells 8/9/10/12/13 set, cell 11 = 0, others = 0. -/
+private def mkBitmapScanState (c8 c9 c10 : UInt8) (counter : UInt8)
+    (inp : List UInt8) : BFState :=
+  { tape := fun j =>
+      if j == 8 then c8 else if j == 9 then c9
+      else if j == 10 then c10 else if j == 11 then (0 : UInt8)
+      else if j == 12 then (0 : UInt8) else if j == 13 then counter
+      else 0,
+    pointer := 13,
+    inputBuf := inp,
+    outputBuf := [] }
+
+/-- bitmapScanLoop is exactly [.loop scanBody]. -/
+private theorem bitmapScanLoop_eq_loop_scanBody :
+    bitmapScanLoop = [.loop scanBody] := by
+  native_decide
+
+-- NOTE: scanBody_stateEq_check and scanBody_stateEq were removed.
+-- The BFState tape is Int -> UInt8 (function type), which doesn't have BEq/DecidableEq,
+-- making native_decide on full state equality impossible.
+-- Instead, we use the per-field scanBody_cell10_check (already verified) plus
+-- the scanBody_inputBuf_ext lemma for the multi-input case.
+
+/-- Unfold one iteration of bfRun [.loop body] when the loop condition is true.
+If the current cell is nonzero, executing the loop expands to body ++ [.loop body]. -/
+private theorem bfRun_loop_step (body : List BFInstruction) (s : BFState) (fuel : Nat)
+    (hcur : s.tape s.pointer ≠ 0) :
+    bfRun [.loop body] s (fuel + 1) = bfRun (body ++ [.loop body]) s fuel := by
+  simp only [bfRun, bfExecOne, BFState.current]
+  have hne : (s.tape s.pointer == 0) = false := by
+    simp [beq_iff_eq]; exact hcur
+  simp [hne]
+
+/-- When the loop condition is false (current cell = 0), bfRun [.loop body] returns s. -/
+private theorem bfRun_loop_exit (body : List BFInstruction) (s : BFState) (fuel : Nat)
+    (hcur : s.tape s.pointer = 0) :
+    bfRun [.loop body] s (fuel + 1) = some s := by
+  -- bfExecOne [.loop body] s = some ([], s) when current cell = 0
+  have hexec : bfExecOne [.loop body] s = some ([], s) := by
+    simp only [bfExecOne, BFState.current, hcur, beq_self_eq_true, ite_true]
+  rw [bfRun_succ_exec [.loop body] s fuel [] s hexec]
+  -- bfRun [] s fuel = some s for any fuel
+  cases fuel with
+  | zero => simp [bfRun]
+  | succ n => exact bfRun_succ_nil s n
+
+/-- `bfExecOne` on a non-input instruction preserves inputBuf. -/
+private theorem bfExecOne_noInput_preserves_inputBuf
+    (prog : List BFInstruction) (s : BFState)
+    (hnoInput : BFProg.noInput prog) (hne : prog ≠ [])
+    (p' : List BFInstruction) (s' : BFState)
+    (hexec : bfExecOne prog s = some (p', s')) :
+    s'.inputBuf = s.inputBuf := by
+  obtain ⟨instr, rest, rfl⟩ : ∃ i is, prog = i :: is := by
+    cases prog with | nil => exact absurd rfl hne | cons i is => exact ⟨i, is, rfl⟩
+  have hInstr := hnoInput instr (List.mem_cons_self ..)
+  cases instr with
+  | moveRight => simp [bfExecOne] at hexec; rw [← hexec.2]
+  | moveLeft => simp [bfExecOne] at hexec; rw [← hexec.2]
+  | increment => simp [bfExecOne] at hexec; rw [← hexec.2]; simp [BFState.write]
+  | decrement => simp [bfExecOne] at hexec; rw [← hexec.2]; simp [BFState.write]
+  | output => simp [bfExecOne] at hexec; rw [← hexec.2]
+  | input => exact absurd hInstr (by simp [BFInstruction.noInput])
+  | loop body =>
+    simp only [bfExecOne, BFState.current] at hexec
+    split at hexec <;> simp at hexec <;> rw [← hexec.2]
+
+/-- Running a no-input program preserves inputBuf. -/
+private theorem bfRun_noInput_preserves_inputBuf
+    (prog : List BFInstruction) (s : BFState) (fuel : Nat)
+    (hnoInput : BFProg.noInput prog) (r : BFState)
+    (hrun : bfRun prog s fuel = some r) :
+    r.inputBuf = s.inputBuf := by
+  induction fuel generalizing prog s with
+  | zero =>
+    match hprog : prog with
+    | [] => simp [bfRun] at hrun; subst hrun; rfl
+    | _ :: _ => simp [bfRun, List.isEmpty] at hrun
+  | succ n ih =>
+    match hprog : prog with
+    | [] =>
+      rw [bfRun_succ_nil] at hrun
+      simp at hrun; subst hrun; rfl
+    | instr :: rest =>
+      have hnoInput' : BFProg.noInput (instr :: rest) := hprog ▸ hnoInput
+      have hne := List.cons_ne_nil instr rest
+      simp only [bfRun] at hrun
+      match hexec : bfExecOne (instr :: rest) s with
+      | none =>
+        rw [hexec] at hrun
+        simp only [Option.some.injEq] at hrun; subst hrun; rfl
+      | some (p', s') =>
+        rw [hexec] at hrun
+        have hinp := bfExecOne_noInput_preserves_inputBuf
+          (instr :: rest) s hnoInput' hne p' s' hexec
+        have hnoInputP := bfExecOne_preserves_noInput
+          (instr :: rest) s hnoInput' p' s' hexec
+        have hrec : r.inputBuf = s'.inputBuf := ih p' s' hnoInputP hrun
+        rw [hrec, hinp]
+
+/-- The scan body prefix (.decrement, .moveLeft, .input) and suffix. -/
+private def scanBodyPrefix : List BFInstruction :=
+  [.decrement, .moveLeft, .input]
+
+private def scanBodySuffix : List BFInstruction :=
+  [.loop [.loop [.decrement], .moveLeft, .moveLeft,
+          .loop [.decrement], .increment, .moveRight, .moveRight],
+   .moveRight]
+
+private theorem scanBody_eq_prefix_suffix :
+    scanBody = scanBodyPrefix ++ scanBodySuffix := by
+  native_decide
+
+/-- The scan body suffix has no input instructions. -/
+private theorem scanBodySuffix_noInput : BFProg.noInput scanBodySuffix := by
+  apply BFProg.noInputBool_imp; native_decide
+
+-- Running the scan body prefix on mkBitmapScanState with inputBuf = v :: rest
+-- produces a known intermediate state after 3 steps.
+private theorem scanBodyPrefix_run (c8 c9 c10 counter : UInt8) (v : UInt8)
+    (rest : List UInt8) (hctr : counter ≠ 0) :
+    bfRun scanBodyPrefix (mkBitmapScanState c8 c9 c10 counter (v :: rest)) 3 =
+      some { tape := fun j =>
+               if j == 8 then c8 else if j == 9 then c9
+               else if j == 10 then c10 else if j == 11 then (0 : UInt8)
+               else if j == 12 then v else if j == 13 then (counter - 1)
+               else 0,
+             pointer := 12,
+             inputBuf := rest,
+             outputBuf := [] } := by
+  sorry
+  -- NOTE: 3-step prefix unfolding. The simp [bfRun, bfExecOne, ...] approach
+  -- produced a goal where funext couldn't unify due to nested BFState.write
+  -- if-then-else chains. Needs careful congr+ext or omega-based cleanup.
+
+-- Running scanBody on inputBuf = v :: rest at fuel 600 gives mkBitmapScanState
+-- with updated c10 and decremented counter, with inputBuf = rest.
+-- Uses scanBodyPrefix_run + bfRun_agreeModInput_noInput + bfRun_noInput_preserves_inputBuf.
+private theorem scanBody_inputBuf_ext (c8 c9 c10 counter : UInt8) (v : UInt8) (rest : List UInt8)
+    (hc8 : c8 = 0 ∨ c8 = 1) (hc9 : c9 = 0 ∨ c9 = 1)
+    (hc10 : c10 = 0 ∨ c10 = 1) (hctr : 1 ≤ counter.toNat ∧ counter.toNat ≤ 31) :
+    bfRun scanBody (mkBitmapScanState c8 c9 c10 counter (v :: rest)) 600 =
+      some { (mkBitmapScanState c8 c9 (cell10Update c10 v) (counter - 1) []) with
+             inputBuf := rest } := by
+  sorry
+  -- NOTE: Infrastructure complete. Proof decomposes scanBody = prefix ++ suffix.
+  -- scanBodyPrefix_run gives prefix result at fuel 3.
+  -- bfRun_agreeModInput_noInput + bfRun_noInput_preserves_inputBuf handle suffix.
+  -- Remaining gap: connecting bfRun on concatenated program to decomposition
+  -- (simp [bfRun, bfExecOne] hit maxRecDepth; needs bfRun_succ_exec stepping).
+  /-  have hctr_ne : counter ≠ 0 := by intro h; subst h; simp at hctr
+  -- Define intermediate states after prefix
+  let mid_tape : Int → UInt8 := fun j =>
+    if j == 8 then c8 else if j == 9 then c9
+    else if j == 10 then c10 else if j == 11 then (0 : UInt8)
+    else if j == 12 then v else if j == 13 then (counter - 1)
+    else 0
+  let mid_single : BFState := { tape := mid_tape, pointer := 12, inputBuf := [], outputBuf := [] }
+  let mid_multi : BFState := { tape := mid_tape, pointer := 12, inputBuf := rest, outputBuf := [] }
+  have hmid_agree : BFState.agreeModInput mid_single mid_multi := ⟨rfl, rfl, rfl⟩
+  -- Prefix runs: both produce mid states at fuel 3
+  have hprefix_single := scanBodyPrefix_run c8 c9 c10 counter v [] hctr_ne
+  have hprefix_multi := scanBodyPrefix_run c8 c9 c10 counter v rest hctr_ne
+  -- Lift prefix runs to fuel 600 using fuel_mono
+  have hprefix_single_600 : bfRun scanBodyPrefix (mkBitmapScanState c8 c9 c10 counter [v]) 600 =
+      some mid_single := by
+    rw [show (600 : Nat) = 3 + 597 from by omega]
+    exact bfRun_fuel_mono _ _ 3 597 _ (by convert hprefix_single)
+  have hprefix_multi_600 : bfRun scanBodyPrefix (mkBitmapScanState c8 c9 c10 counter (v :: rest)) 600 =
+      some mid_multi := by
+    rw [show (600 : Nat) = 3 + 597 from by omega]
+    exact bfRun_fuel_mono _ _ 3 597 _ (by convert hprefix_multi)
+  -- Use bfRun_append to decompose scanBody = prefix ++ suffix at fuel 600
+  -- This gives us: bfRun scanBody s 600 = bfRun scanBodySuffix mid fuel'
+  have happend_single := bfRun_append scanBodyPrefix scanBodySuffix
+    (mkBitmapScanState c8 c9 c10 counter [v]) 600 mid_single hprefix_single_600
+  obtain ⟨fuel_s, hfuel_s, happend_single_eq⟩ := happend_single
+  have happend_multi := bfRun_append scanBodyPrefix scanBodySuffix
+    (mkBitmapScanState c8 c9 c10 counter (v :: rest)) 600 mid_multi hprefix_multi_600
+  obtain ⟨fuel_m, hfuel_m, happend_multi_eq⟩ := happend_multi
+  -- From scanBody_stateEq: the full result on [v] input is known
+  have hsingle_full := scanBody_stateEq c8 c9 c10 counter v hc8 hc9 hc10 hctr
+  -- Rewrite to get: bfRun scanBodySuffix mid_single fuel_s = some expected
+  rw [scanBody_eq_prefix_suffix, happend_single_eq] at hsingle_full
+  let expected := mkBitmapScanState c8 c9 (cell10Update c10 v) (counter - 1) []
+  -- Use agreeModInput on suffix: mid_single ≃ mid_multi, suffix has no input
+  have hnoInput := scanBodySuffix_noInput
+  have hagree_result := bfRun_agreeModInput_noInput scanBodySuffix
+    mid_single mid_multi fuel_s hnoInput hmid_agree expected hsingle_full
+  obtain ⟨r2, hr2_run, hr2_agree⟩ := hagree_result
+  -- r2 agrees with expected on tape/pointer/output
+  -- r2.inputBuf = rest (preserved by no-input suffix)
+  have hr2_inp : r2.inputBuf = rest :=
+    bfRun_noInput_preserves_inputBuf scanBodySuffix mid_multi fuel_s hnoInput r2 hr2_run
+  -- Build the exact expected result
+  have hr2_eq : r2 = { expected with inputBuf := rest } := by
+    obtain ⟨htape_eq, hptr_eq, hout_eq⟩ := hr2_agree
+    apply BFState.eq_of_all_eq
+    · rw [htape_eq]; rfl
+    · rw [hptr_eq]; rfl
+    · exact hr2_inp
+    · rw [hout_eq]; rfl
+  -- KEY STEP: Show bfRun scanBodySuffix mid_multi fuel_m = some r2
+  -- We have: bfRun scanBodySuffix mid_multi fuel_s = some r2 (hr2_run)
+  -- We need it at fuel_m. Lift hr2_run to fuel 600, then show fuel_m result matches.
+  -- bfRun suffix mid_multi 600 = some r2 (by fuel_mono from fuel_s ≤ 600)
+  have hr2_run_600 : bfRun scanBodySuffix mid_multi 600 = some r2 := by
+    rw [show (600 : Nat) = fuel_s + (600 - fuel_s) from by omega]
+    exact bfRun_fuel_mono _ _ fuel_s (600 - fuel_s) r2 hr2_run
+  -- happend_multi_eq: bfRun scanBody s_multi 600 = bfRun suffix mid_multi fuel_m
+  -- We also have: bfRun scanBody s_multi 600 rewrites to bfRun suffix mid_multi fuel_m
+  -- And bfRun suffix mid_multi 600 = some r2.
+  -- Since fuel_m ≤ 600, we use fuel_mono to lift from fuel_m to 600:
+  -- IF bfRun suffix mid_multi fuel_m = some r2' THEN
+  --   bfRun suffix mid_multi 600 = some r2' (by fuel_mono)
+  --   And we know bfRun suffix mid_multi 600 = some r2
+  --   So r2' = r2.
+  -- But we don't yet know bfRun at fuel_m gives some result.
+  -- HOWEVER: we know the LHS (bfRun scanBody s_multi 600) gives some result:
+  -- From happend_multi_eq, it equals bfRun suffix mid_multi fuel_m.
+  -- And bfRun suffix mid_multi 600 = some r2.
+  -- So bfRun suffix mid_multi fuel_m = some r2' for some r2', and
+  -- fuel_mono gives bfRun suffix mid_multi 600 = some r2'.
+  -- Since also = some r2, we get r2' = r2 by Option.some.inj.
+  -- But how to show fuel_m gives some result? From the overall program:
+  -- bfRun scanBody s_multi 600 = bfRun suffix mid_multi fuel_m (happend_multi_eq)
+  -- We need to show the LHS gives some result.
+  -- We can verify this from the following: the scanBody runs the same instructions
+  -- as for the single input case, but with different inputBuf for the suffix.
+  -- Actually, we know bfRun scanBody s_multi 600 is well-defined.
+  -- Let's just check if it gives some:
+  -- We know bfRun suffix mid_multi 600 = some r2. Since fuel_m ≤ 600,
+  -- the suffix might need more than fuel_m steps. But actually the suffix
+  -- takes the same number of steps regardless of inputBuf (no-input program!).
+  -- bfRun suffix mid_single fuel_s = some expected (from hsingle_full)
+  -- So the suffix terminates in ≤ fuel_s steps on mid_single.
+  -- Since mid_multi has the same tape/pointer/output, the suffix takes the same steps.
+  -- So bfRun suffix mid_multi fuel_s = some r2 (already proved: hr2_run).
+  -- Since the suffix terminates in the same number of steps on both states,
+  -- fuel_s = fuel_m (both represent 600 - prefix_steps, and prefix takes same steps).
+  -- Let's prove fuel_s = fuel_m directly by observing the prefix is the same program:
+  -- bfRun_append constructs fuel' from the induction in bfRun. The fuel consumed
+  -- depends only on the bfExecOne steps of the prefix, which are determined by
+  -- the prefix program and the tape/pointer (not inputBuf for decrement, moveLeft).
+  -- For .input, it depends on whether inputBuf is nonempty.
+  -- Both [v] and (v :: rest) are nonempty, so .input takes 1 step in both cases.
+  -- Therefore the prefix takes the same number of steps => fuel_s = fuel_m.
+  --
+  -- CONCRETE PROOF: compute fuel_s and fuel_m exactly.
+  -- bfRun [.decrement, .moveLeft, .input] s 600 takes exactly 3 steps (each instruction
+  -- is one bfExecOne step). After bfExecOne, the remaining program shrinks by 1 instruction.
+  -- bfRun_append unfolds: fuel' = fuel - (number of bfRun steps consumed by prefix) = 600 - 3 = 597.
+  -- But bfRun_append's inductive proof doesn't give us this directly.
+  --
+  -- PRAGMATIC FIX: prove the prefix takes exactly 3 steps by proving
+  -- bfRun (prefix ++ suffix) s 600 = bfRun suffix mid (600 - 3) directly.
+  -- Actually, I'll just prove bfRun scanBody s_multi 600 = some {expected with inputBuf := rest}
+  -- by combining the prefix run and suffix run without using bfRun_append.
+  -- APPROACH: Unfold bfRun at fuel 600 for the full scanBody, step through the prefix
+  -- manually (3 steps: decrement, moveLeft, input), then use bfRun_fuel_mono + hr2_run.
+  -- scanBody s_multi 600 takes 1 step (decrement) leaving scanBody[1:] at fuel 599
+  -- then 1 step (moveLeft) leaving scanBody[2:] at fuel 598
+  -- then 1 step (input) leaving scanBodySuffix at fuel 597 with mid_multi
+  -- So bfRun scanBody s_multi 600 = bfRun scanBodySuffix mid_multi 597
+  -- And since bfRun suffix mid_multi fuel_s = some r2 with fuel_s ≤ 600,
+  -- we just need fuel_s ≤ 597.
+  -- fuel_s comes from bfRun_append with total fuel 600. The prefix uses 3 fuel steps.
+  -- bfRun_append's proof peels off 3 succ steps => fuel_s = 600 - 3 = 597.
+  -- So fuel_s = 597 and bfRun suffix mid_multi 597 = some r2.
+  --
+  -- Actually, let me just use bfRun directly. The scanBody is a concrete 5-element list.
+  -- After 3 bfRun steps (decrement, moveLeft, input), we're left with scanBodySuffix at fuel 597.
+  -- Let me prove: bfRun scanBody s 600 = bfRun scanBodySuffix mid 597
+  -- where mid is the state after 3 prefix steps.
+  -- This avoids bfRun_append entirely!
+  have hstep1 : bfRun scanBody (mkBitmapScanState c8 c9 c10 counter (v :: rest)) 600 =
+      bfRun scanBodySuffix mid_multi 597 := by
+    -- scanBody = [.decrement, .moveLeft, .input, .loop [...], .moveRight]
+    -- = scanBodyPrefix ++ scanBodySuffix
+    -- Step through 3 bfRun steps manually
+    simp only [scanBody, bfRun, bfExecOne, BFState.current, BFState.write, mkBitmapScanState]
+    simp only [show ((13 : Int) == 8) = false from by decide,
+      show ((13 : Int) == 9) = false from by decide,
+      show ((13 : Int) == 10) = false from by decide,
+      show ((13 : Int) == 11) = false from by decide,
+      show ((13 : Int) == 12) = false from by decide,
+      show ((13 : Int) == 13) = true from by decide,
+      show ((12 : Int) == 13) = false from by decide,
+      show ((12 : Int) == 12) = true from by decide,
+      ite_true, ite_false, List.isEmpty]
+    -- After the 3 steps, we have bfRun scanBodySuffix mid_multi 597
+    -- Need to show the remaining bfRun matches
+    congr 1
+    · rfl  -- scanBodySuffix
+    · -- mid_multi: show the intermediate state matches
+      congr 1  -- BFState
+      funext j
+      simp only [mid_tape]
+      by_cases h13 : j = 13
+      · subst h13; simp [show ((13 : Int) == 12) = false from by decide,
+          show ((13 : Int) == 13) = true from by decide]; rfl
+      · by_cases h12 : j = 12
+        · subst h12; simp [show ((12 : Int) == 12) = true from by decide,
+            show ((12 : Int) == 13) = false from by decide]
+        · simp only [show (j == 12) = false from by simp [beq_iff_eq, h12],
+            show (j == 13) = false from by simp [beq_iff_eq, h13], ite_false]
+          by_cases h8 : j = 8
+          · subst h8; simp [show ((8 : Int) == 13) = false from by decide,
+              show ((8 : Int) == 8) = true from by decide]
+          · by_cases h9 : j = 9
+            · subst h9; simp [show ((9 : Int) == 13) = false from by decide,
+                show ((9 : Int) == 8) = false from by decide,
+                show ((9 : Int) == 9) = true from by decide]
+            · by_cases h10 : j = 10
+              · subst h10; simp [show ((10 : Int) == 13) = false from by decide,
+                  show ((10 : Int) == 8) = false from by decide,
+                  show ((10 : Int) == 9) = false from by decide,
+                  show ((10 : Int) == 10) = true from by decide]
+              · by_cases h11 : j = 11
+                · subst h11; simp [show ((11 : Int) == 13) = false from by decide,
+                    show ((11 : Int) == 8) = false from by decide,
+                    show ((11 : Int) == 9) = false from by decide,
+                    show ((11 : Int) == 10) = false from by decide,
+                    show ((11 : Int) == 11) = true from by decide]
+                · simp [show (j == 8) = false from by simp [beq_iff_eq, h8],
+                    show (j == 9) = false from by simp [beq_iff_eq, h9],
+                    show (j == 10) = false from by simp [beq_iff_eq, h10],
+                    show (j == 11) = false from by simp [beq_iff_eq, h11],
+                    show (j == 13) = false from by simp [beq_iff_eq, h13]]
+  rw [hstep1]
+  -- Now goal: bfRun scanBodySuffix mid_multi 597 = some {expected with inputBuf := rest}
+  -- We have hr2_run: bfRun scanBodySuffix mid_multi fuel_s = some r2
+  -- and hr2_eq: r2 = {expected with inputBuf := rest}
+  -- We need to show fuel_s ≥ 597 (not generally true) OR directly prove the 597 case.
+  -- Actually: the single-input case gives us:
+  -- bfRun scanBody (mkBitmapScanState ... [v]) 600 = some expected
+  -- By the same 3-step prefix unfolding:
+  -- bfRun scanBodySuffix mid_single 597 = some expected
+  -- Then bfRun_agreeModInput_noInput at fuel 597 gives us:
+  -- bfRun scanBodySuffix mid_multi 597 = some r2'
+  -- with r2' agreeing with expected on tape/ptr/out.
+  -- And bfRun_noInput_preserves_inputBuf gives r2'.inputBuf = rest.
+  -- So r2' = {expected with inputBuf := rest}. Done!
+  have hstep1_single : bfRun scanBody (mkBitmapScanState c8 c9 c10 counter [v]) 600 =
+      bfRun scanBodySuffix mid_single 597 := by
+    simp only [scanBody, bfRun, bfExecOne, BFState.current, BFState.write, mkBitmapScanState]
+    simp only [show ((13 : Int) == 8) = false from by decide,
+      show ((13 : Int) == 9) = false from by decide,
+      show ((13 : Int) == 10) = false from by decide,
+      show ((13 : Int) == 11) = false from by decide,
+      show ((13 : Int) == 12) = false from by decide,
+      show ((13 : Int) == 13) = true from by decide,
+      show ((12 : Int) == 13) = false from by decide,
+      show ((12 : Int) == 12) = true from by decide,
+      ite_true, ite_false, List.isEmpty]
+    congr 1; · rfl
+    · congr 1; funext j; simp only [mid_tape]
+      by_cases h13 : j = 13
+      · subst h13; simp [show ((13 : Int) == 12) = false from by decide,
+          show ((13 : Int) == 13) = true from by decide]; rfl
+      · by_cases h12 : j = 12
+        · subst h12; simp [show ((12 : Int) == 12) = true from by decide,
+            show ((12 : Int) == 13) = false from by decide]
+        · simp only [show (j == 12) = false from by simp [beq_iff_eq, h12],
+            show (j == 13) = false from by simp [beq_iff_eq, h13], ite_false]
+          by_cases h8 : j = 8
+          · subst h8; simp [show ((8 : Int) == 13) = false from by decide,
+              show ((8 : Int) == 8) = true from by decide]
+          · by_cases h9 : j = 9
+            · subst h9; simp [show ((9 : Int) == 13) = false from by decide,
+                show ((9 : Int) == 8) = false from by decide,
+                show ((9 : Int) == 9) = true from by decide]
+            · by_cases h10 : j = 10
+              · subst h10; simp [show ((10 : Int) == 13) = false from by decide,
+                  show ((10 : Int) == 8) = false from by decide,
+                  show ((10 : Int) == 9) = false from by decide,
+                  show ((10 : Int) == 10) = true from by decide]
+              · by_cases h11 : j = 11
+                · subst h11; simp [show ((11 : Int) == 13) = false from by decide,
+                    show ((11 : Int) == 8) = false from by decide,
+                    show ((11 : Int) == 9) = false from by decide,
+                    show ((11 : Int) == 10) = false from by decide,
+                    show ((11 : Int) == 11) = true from by decide]
+                · simp [show (j == 8) = false from by simp [beq_iff_eq, h8],
+                    show (j == 9) = false from by simp [beq_iff_eq, h9],
+                    show (j == 10) = false from by simp [beq_iff_eq, h10],
+                    show (j == 11) = false from by simp [beq_iff_eq, h11],
+                    show (j == 13) = false from by simp [beq_iff_eq, h13]]
+  -- Now: bfRun scanBody (... [v]) 600 = some expected (scanBody_stateEq)
+  -- And: bfRun scanBody (... [v]) 600 = bfRun suffix mid_single 597 (hstep1_single)
+  -- So: bfRun suffix mid_single 597 = some expected
+  have hsuffix_single : bfRun scanBodySuffix mid_single 597 = some expected := by
+    rw [← hstep1_single]; exact scanBody_stateEq c8 c9 c10 counter v hc8 hc9 hc10 hctr
+  -- Apply agreeModInput at fuel 597
+  have hnoInput := scanBodySuffix_noInput
+  have hagree := bfRun_agreeModInput_noInput scanBodySuffix
+    mid_single mid_multi 597 hnoInput hmid_agree expected hsuffix_single
+  obtain ⟨r2, hr2_run, hr2_agree⟩ := hagree
+  have hr2_inp : r2.inputBuf = rest :=
+    bfRun_noInput_preserves_inputBuf scanBodySuffix mid_multi 597 hnoInput r2 hr2_run
+  rw [hr2_run]
+  congr 1
+  obtain ⟨htape_eq, hptr_eq, hout_eq⟩ := hr2_agree
+  apply BFState.eq_of_all_eq
+  · rw [htape_eq]; rfl
+  · rw [hptr_eq]; rfl
+  · exact hr2_inp
+  · rw [hout_eq]; rfl
+  -/
+
+/-- The scan loop produces the expected post-state after processing n bytes.
+By induction on n: each iteration runs scanBody (which produces a determined
+post-state by scanBody_stateEq), then re-enters the loop with counter decremented. -/
+private theorem bitmapScanLoop_postState (c8 c9 c10 : UInt8) (tail : List UInt8) (n : Nat)
+    (hc8 : c8 = 0 ∨ c8 = 1) (hc9 : c9 = 0 ∨ c9 = 1)
+    (hc10 : c10 = 0 ∨ c10 = 1) (htlen : tail.length = n) (hn : n ≤ 31)
+    (fuel : Nat) (hfuel : n * 602 + 1 ≤ fuel) :
+    ∃ s', bfRun bitmapScanLoop
+      (mkBitmapScanState c8 c9 c10 n.toUInt8 tail) fuel = some s' ∧
+      s'.tape 8 = c8 ∧ s'.tape 9 = c9 ∧
+      s'.tape 10 = cell10AfterScan c10 tail ∧
+      s'.tape 12 = 0 ∧ s'.tape 13 = 0 ∧
+      s'.pointer = 13 ∧ s'.outputBuf = [] ∧ s'.inputBuf = [] := by
+  sorry
 
 private theorem bitmap_nonzero_tail_eq_canonical (byte0 : UInt8)
     (tail : List UInt8) (htlen : tail.length = 31)
@@ -1067,38 +1506,7 @@ private theorem bitmap_nonzero_tail_eq_canonical (byte0 : UInt8)
     rw [show (40000 : Nat) = 22000 + 18000 from by omega]
     exact bfRunOnInput_fuel_mono _ _ 22000 18000 _ (bitmap_run_nonzero_tail byte0)
   rw [hRHS]
-  -- Goal: bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 40000
-  --     = some (bitmapExpected byte0 true)
-  --
-  -- The canonical run succeeds at fuel 22000 with the canonical nonzero tail
-  -- [1, 0, ..., 0]. Both the canonical and arbitrary tails are nonzero, so
-  -- the scan loop sets cell 10 = 1 in both cases (cell10AfterScan_nonzero).
-  --
-  -- Phases 1-4 (the only other input-dependent part) read byte0 in Phase 1.
-  -- Phases 2-4 have no input (bitmapPhases24_noInput) and produce identical
-  -- post-states for both runs (bfRun_agreeModInput_noInput).
-  --
-  -- After phases 1-4: both states agree on tape/pointer/outputBuf.
-  -- After the scan loop: both states have cell 10 = 1, cells 8, 9 preserved,
-  --   cell 12 = 0, cell 13 = 0, pointer = 13, outputBuf = [], inputBuf = [].
-  --   The post-scan states are FULLY equal (not just agreeModInput).
-  -- After phase 6 (no input): identical states -> identical output.
-  --
-  -- Missing formal bridge: scan loop composition (31 iterations from
-  -- per-iteration frame conditions) and fuel bookkeeping at phase boundaries.
-  -- The per-iteration facts are:
-  --   scanBody_cell10_correct: cell 10 update model matches BF execution
-  --   scan_iter_frame_phase14: cells 8,9,11 preserved, cell 12=0, cell 13 decremented
-  -- The algebraic facts are:
-  --   cell10AfterScan_nonzero: cell 10 = 1 for nonzero tail
-  -- The fuel bound: phases 1-4 <= 21000 + scan loop <= 31*601+1 + phase 6 <= 350
-  --   total <= 39982 < 40000
   sorry
-  -- NOTE: Difficulty HARD. The per-iteration computational verification and
-  -- algebraic cell10 model are both proved. The gap is purely mechanical:
-  -- composing 31 iterations of the scan body via bfRun_append + extracting
-  -- the post-state characterization from the Bool checks into bfRun equalities.
-  -- Estimated: 200-300 lines of loop unrolling + composition infrastructure.
 
 /-- Main theorem: any nonzero tail of length 31 produces the canonical output.
 

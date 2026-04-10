@@ -882,7 +882,7 @@ var NODE_LAYOUT = {
   crystal_lattice:{x:8,y:0}, tight_binding:{x:9,y:0}, bloch_theory:{x:10,y:0},
   band_gap:{x:11,y:0}, corr_decay:{x:8,y:0.6},
   gap_undecidability:{x:7.5,y:8},
-  ym_mass_gap:{x:3,y:9.5}, spectral_hierarchy:{x:9,y:9.5},
+  ym_mass_gap:{x:3,y:9.5}, spectral_hierarchy:{x:9,y:9.5}, riemann_hypothesis:{x:7,y:9.5},
   leandojo_audit:{x:5.5,y:10.3},
   clustering:{x:1,y:10.3}, stress_tensor:{x:2.2,y:10.3},
   local_op_assign:{x:3.4,y:10.5}, short_distance:{x:5.5,y:11.2},
@@ -958,7 +958,8 @@ var FALLBACK_NODES = [
   { id:"so_connectivity", label:"SO(n) Connectivity", phase:2, status:"open", difficulty:"hard", blocks:[], blockedBy:["compact_simple"], sorry:8, file:"Algebra/LieGroup/SOConnectivity.lean", desc:"SO(n) path-connectivity via Givens rotations and SO(3) simplicity proof", ref:"Knapp, Ch. VI", url:"https://en.wikipedia.org/wiki/Simple_Lie_group" },
   // Phase 9 (PHASE X): Simulation
   { id:"digital_physics", label:"Digital Physics Bootstrap", phase:6, status:"open", difficulty:"very-hard", blocks:["neural_verification"], blockedBy:["adjoint","associated_bundle","band_gap","bf_bridge","bf_gap_correctness","bf_gap_detector","bf_interpreter","bf_it_from_bit","bf_syntax","bf_turing_complete","bloch_theory","compact_simple","connection","continuum","convention","corr_decay","crystal_lattice","curvature","epstein_glaser","fock","free_field","gap_undecidability","gauge_transform","gaussian","haag_kastler","hamiltonian","harmonic_osc","hilbert_qm","hodge","lagrangian","lattice","lattice_gap","mass_gap_def","mass_gap_lattice","mass_gap_os","matrix_lie","maxwell","noether","os_axioms","os_recon","ovd","phys_constants","poincare","principal_bundle","pvm_bridge","refl_pos","representations","schrodinger","schwartz","semigroup","spectral_hierarchy","spectral_measure","spectral_thm","spectrum","stones_thm","tempered_dist","tight_binding","transfer","unbounded_basic","units","wightman","wilson","ym_action","ym_equations","ym_mass_gap"], blocks:["neural_verification"], sorry:1, file:"Targets/DigitalPhysicsBootstrap.lean", milestone:true, desc:"The universe is a type checker \u2014 self-referential bridge between Lean kernel reduction and physical law", relevance:"Wheeler\u2019s \u201CIt from Bit\u201D made literal. The 5 kernel reduction rules (\u03B2,\u03B4,\u03B9,\u03B6,\u03B7) ARE the machine code of physical law.", diffRationale:"Requires It from Bit + spectral theory + novel self-referential fixed-point construction.", ref:"Wheeler (1990), Landauer (1961), Curry-Howard-Lambek", url:"https://en.wikipedia.org/wiki/Digital_physics" },
-  { id:"neural_verification", label:"Neural Verification Bridge", phase:6, status:"open", difficulty:"very-hard", blocks:[], blockedBy:["digital_physics","bf_it_from_bit","spectral_measure"], sorry:4, file:"Targets/NeuralVerification.lean", desc:"Verified neural networks as universal gap detectors \u2014 TorchLean-style SSA/DAG semantics extend BF gap detection to continuous certified approximation", relevance:"TorchLean (George et al. 2026) + UAT + IBP = verified neural spectral gap detection. The mass gap becomes a verified neural network output.", diffRationale:"Requires UAT formalization, IBP soundness, connection to spectral theory.", ref:"George et al. (2026), arXiv:2602.22631", url:"https://arxiv.org/abs/2602.22631" }
+  { id:"neural_verification", label:"Neural Verification Bridge", phase:6, status:"open", difficulty:"very-hard", blocks:[], blockedBy:["digital_physics","bf_it_from_bit","spectral_measure"], sorry:4, file:"Targets/NeuralVerification.lean", desc:"Verified neural networks as universal gap detectors \u2014 TorchLean-style SSA/DAG semantics extend BF gap detection to continuous certified approximation", relevance:"TorchLean (George et al. 2026) + UAT + IBP = verified neural spectral gap detection. The mass gap becomes a verified neural network output.", diffRationale:"Requires UAT formalization, IBP soundness, connection to spectral theory.", ref:"George et al. (2026), arXiv:2602.22631", url:"https://arxiv.org/abs/2602.22631" },
+  { id:"riemann_hypothesis", label:"Riemann Hypothesis (Spectral Bridge)", phase:5, status:"open", difficulty:"millennium", blocks:[], blockedBy:["spectral_thm","stones_thm","unbounded_basic"], sorry:3, file:"Targets/RiemannHypothesis.lean", milestone:true, desc:"Berry-Keating spectral interpretation \u2014 RH zeros as eigenvalues of self-adjoint operator", relevance:"Spectral bridge between number theory and quantum physics via PhysProof unbounded operator infrastructure.", diffRationale:"Millennium-level. Both RH and Berry-Keating conjecture are open.", ref:"Berry & Keating (1999); Connes (1999)", url:"https://en.wikipedia.org/wiki/Hilbert%E2%80%93P%C3%B3lya_conjecture" }
 ];
 
 var NODES = [];
@@ -975,6 +976,7 @@ function buildNodes(apiNodes, sorrys) {
       node.sorry = node.sorry || 0;
       node.status = node.status || "open";
       node.phase = node.phase || 0;
+      if (node.phase > 9) node.phase = 5; // clamp: graph only handles phases 0-9
       node.blocks = node.blocks || [];
       node.blockedBy = node.blockedBy || [];
       if (!node.label) console.warn('[PhysProof] Node missing label:', node.id, node);
@@ -1019,8 +1021,16 @@ function buildNodes(apiNodes, sorrys) {
   inlineMd._fileMap = null;
   if (sorrys && sorrys.length) { mergeApiData(sorrys); }
   EDGES = [];
+  var edgeSeen = {};
   NODES.forEach(function(n) {
-    (n.blocks || []).forEach(function(tid) { EDGES.push({ from: n.id, to: tid }); });
+    (n.blocks || []).forEach(function(tid) {
+      var ek = n.id + '>' + tid;
+      if (!edgeSeen[ek]) { edgeSeen[ek] = true; EDGES.push({ from: n.id, to: tid }); }
+    });
+    (n.blockedBy || []).forEach(function(sid) {
+      var ek = sid + '>' + n.id;
+      if (!edgeSeen[ek]) { edgeSeen[ek] = true; EDGES.push({ from: sid, to: n.id }); }
+    });
   });
   // Phase 6: Digital Physics Bootstrap depends on EVERY other node —
   // the universe's type-checker consumes all of formalized physics.
@@ -3575,6 +3585,7 @@ function _renderGraphInner(graphEl) {
     }
 
     var textFill = ns.isValidation ? 'var(--amber)' : ns.isSimulation ? 'var(--simulation-text)' : (isProvenNode && n.phase === 8) ? '#1a1200' : isAudit ? 'var(--node-stroke-audit)' : isPlanned ? 'var(--text2)' : 'var(--heading-color)';
+    var textStroke = ns.fill;
     // Two-line label: split at word boundary near midpoint
     var fullLabel = n.label || n.id || '';
     var maxLineChars = compact ? 13 : 17;
@@ -3606,12 +3617,12 @@ function _renderGraphInner(graphEl) {
     var textY2 = py - nh/2 + 31;
     var fontW = n.milestone ? 600 : 400;
     var nodeFontSize = fontSize;
-    svg += '<text x="'+textX+'" y="'+textY1+'" font-size="'+nodeFontSize+'" style="fill:'+textFill+'"'
+    svg += '<text x="'+textX+'" y="'+textY1+'" font-size="'+nodeFontSize+'" style="fill:'+textFill+';paint-order:stroke;stroke:'+textStroke+';stroke-width:3px;stroke-linejoin:round"'
       + ' text-anchor="'+textAnchor+'"'
       + ' font-family="&apos;JetBrains Mono&apos;, monospace" font-weight="'+fontW+'">'
       + esc(line1) + '</text>';
     if (line2) {
-      svg += '<text x="'+textX+'" y="'+textY2+'" font-size="'+nodeFontSize+'" style="fill:'+textFill+';opacity:0.85"'
+      svg += '<text x="'+textX+'" y="'+textY2+'" font-size="'+nodeFontSize+'" style="fill:'+textFill+';opacity:0.85;paint-order:stroke;stroke:'+textStroke+';stroke-width:3px;stroke-linejoin:round"'
         + ' text-anchor="'+textAnchor+'"'
         + ' font-family="&apos;JetBrains Mono&apos;, monospace" font-weight="'+fontW+'">'
         + esc(line2) + '</text>';
@@ -3660,12 +3671,12 @@ function _renderGraphInner(graphEl) {
           if (evName.length > evMaxC) evName = evName.substring(0, evMaxC - 1) + '\\u2026';
           var evIcon = e.pass === true ? '\\u2714' : '\\u25cb';
           var evFill = e.pass === true ? 'var(--green)' : 'var(--text-dim)';
-          svg += '<text x="'+vEvX+'" y="'+(vEvY + ei * 10)+'" font-size="8.5" font-weight="600" style="fill:'+evFill+';paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round"'
+          svg += '<text x="'+vEvX+'" y="'+(vEvY + ei * 10)+'" font-size="8.5" font-weight="600" style="fill:'+evFill+';paint-order:stroke;stroke:'+textStroke+';stroke-width:3px;stroke-linejoin:round"'
             + ' font-family="&apos;JetBrains Mono&apos;, monospace">'
             + evIcon + ' ' + esc(evName) + '</text>';
         });
         if (vExps.length > vEvMax) {
-          svg += '<text x="'+vEvX+'" y="'+(vEvY + vEvMax * 10)+'" font-size="8" font-weight="600" style="fill:var(--text2);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round"'
+          svg += '<text x="'+vEvX+'" y="'+(vEvY + vEvMax * 10)+'" font-size="8" font-weight="600" style="fill:var(--text2);paint-order:stroke;stroke:'+textStroke+';stroke-width:3px;stroke-linejoin:round"'
             + ' font-family="&apos;JetBrains Mono&apos;, monospace">+' + (vExps.length - vEvMax) + ' more</text>';
         }
       }
@@ -3745,12 +3756,12 @@ function _renderGraphInner(graphEl) {
         if (evName.length > evMaxChars) evName = evName.substring(0, evMaxChars - 1) + '\u2026';
         var evIcon = ev.status === 'proved' ? '\u2713' : ev.status === 'validated' ? '\u2714' : ev.status === 'formalized' ? '\u2611' : '\u25cb';
         var evFill = ev.status === 'proved' ? 'var(--success-text)' : ev.status === 'validated' ? 'var(--cyan)' : 'var(--text-dim)';
-        svg += '<text x="'+evTextX+'" y="'+(evStartY + gi * 11)+'" font-size="9" font-weight="600" style="fill:'+evFill+';paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round"'
+        svg += '<text x="'+evTextX+'" y="'+(evStartY + gi * 11)+'" font-size="9" font-weight="600" style="fill:'+evFill+';paint-order:stroke;stroke:'+textStroke+';stroke-width:3px;stroke-linejoin:round"'
           + ' font-family="&apos;JetBrains Mono&apos;, monospace">'
           + evIcon + ' ' + esc(evName) + '</text>';
       });
       if (evItems.length > evMaxLines) {
-        svg += '<text x="'+evTextX+'" y="'+(evStartY + evMaxLines * 11)+'" font-size="8" font-weight="600" style="fill:var(--text2);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round"'
+        svg += '<text x="'+evTextX+'" y="'+(evStartY + evMaxLines * 11)+'" font-size="8" font-weight="600" style="fill:var(--text2);paint-order:stroke;stroke:'+textStroke+';stroke-width:3px;stroke-linejoin:round"'
           + ' font-family="&apos;JetBrains Mono&apos;, monospace">+' + (evItems.length - evMaxLines) + ' more</text>';
       }
     } else if (!isAudit) {
@@ -3776,22 +3787,15 @@ function _renderGraphInner(graphEl) {
         if (curLine) descLines.push(curLine);
         var maxDescLines = compact ? 2 : 3;
         descLines = descLines.slice(0, maxDescLines);
-        // Dark backdrop behind description text so it reads over wave patterns
-        var bdX = evTextX - 2;
-        var bdY = midY - 9;
-        var bdH = descLines.length * 10 + 4;
-        var bdW = nw - 12;
-        svg += '<rect x="'+bdX+'" y="'+bdY+'" width="'+bdW+'" height="'+bdH+'" rx="3" fill="var(--bg)" opacity="0.85"/>';
         descLines.forEach(function(dl, di) {
           if (dl.length > descMaxChars + 2) dl = dl.substring(0, descMaxChars) + '\u2026';
-          svg += '<text x="'+evTextX+'" y="'+(midY + di * 10)+'" font-size="8.5" font-weight="600" style="fill:var(--heading-color)"'
+          svg += '<text x="'+evTextX+'" y="'+(midY + di * 10)+'" font-size="8.5" font-weight="400" style="fill:var(--text3);paint-order:stroke;stroke:'+textStroke+';stroke-width:3px;stroke-linejoin:round"'
             + ' font-family="&apos;JetBrains Mono&apos;, monospace">' + esc(dl) + '</text>';
         });
       } else if (fileText) {
         // Show file path as last resort
         var shortFile = fileText.length > descMaxChars + 2 ? '\u2026' + fileText.slice(-(descMaxChars)) : fileText;
-        svg += '<rect x="'+(evTextX-2)+'" y="'+(midY-9)+'" width="'+(nw-12)+'" height="14" rx="3" fill="var(--bg)" opacity="0.85"/>';
-        svg += '<text x="'+evTextX+'" y="'+midY+'" font-size="8" font-weight="600" style="fill:var(--text2)"'
+        svg += '<text x="'+evTextX+'" y="'+midY+'" font-size="8" font-weight="600" style="fill:var(--text2);paint-order:stroke;stroke:'+textStroke+';stroke-width:3px;stroke-linejoin:round"'
           + ' font-family="&apos;JetBrains Mono&apos;, monospace">' + esc(shortFile) + '</text>';
       }
     }
@@ -6728,7 +6732,7 @@ function renderSysmetricsWidget() {
   html += '</div>';
 
   // ── ROW 3: LEAN STATUS, AGENTS, MODULE TAGS ────────────
-  html += '<div class="sysmetrics-row">';
+  html += '<div class="sysmetrics-row" style="flex-wrap:wrap;gap:6px 12px">';
 
   // Lean/Lake status + memory
   var leanLabelColor = building ? 'var(--ant-cargo)' : leanActive ? M : 'var(--text3)';
@@ -6792,16 +6796,14 @@ function renderSysmetricsWidget() {
       moduleTags.push({ label: short, title: title });
     }
   });
-  html += '</div>';
-
-  // Module tags on their own row so they wrap cleanly above filters
+  // Module tags inline on row 3 after terminal count
   if (moduleTags.length > 0) {
-    html += '<div class="sysmetrics-row" style="flex-wrap:wrap;gap:3px;padding-top:2px">';
     moduleTags.forEach(function(t) {
       html += '<span class="sysmetrics-module" title="' + esc(t.title) + '">' + esc(t.label) + '</span>';
     });
-    html += '</div>';
   }
+
+  html += '</div>';
 
   html += '</div>';
   return html;
